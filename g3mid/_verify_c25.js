@@ -26,6 +26,6 @@ const END = require('../score/_c25.js').END;
   }
   let [p, c] = await open('go25/index.html', after); n++; if (!/closed\.html/.test(p.url())) E.push('go25 11/5 以後 學生 還 看得到 QR'); await c.close();
   [p, c] = await open('go25/index.html', after, 1); n++; if (!/t25\.html/.test(await p.content()) || /home\.html/.test(await p.evaluate(() => document.getElementById('cards').innerHTML))) E.push('go25 老師 看到 的 不是 t25 網址'); await c.close();
-  [p, c] = await open('index.html', after); n++; if (await p.evaluate(() => [...document.querySelectorAll('a.h25')].some(a => getComputedStyle(a).display !== 'none'))) E.push('總首頁 11/5 以後 還有 25 題 闖關 連結'); await c.close();
+  [p, c] = await open('index.html', after); n++; if (await p.evaluate(() => [...document.querySelectorAll('a.h25:not(.hfin)')].some(a => getComputedStyle(a).display !== 'none'))) E.push('總首頁 11/5 以後 還有 25 題 闖關 連結'); await c.close();
   await br.close(); E.forEach(x => console.log('✗ ' + x)); console.log((E.length ? '✗ ' : '✓ ') + '25 題 闖關 下架：' + n + ' 項，' + E.length + ' 個 失敗');
 })();

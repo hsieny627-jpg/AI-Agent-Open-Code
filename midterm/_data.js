@@ -369,4 +369,52 @@ GAMES.forEach(g => { for (let j = XN0[g.id]; j < XB[g.id].length; j++) XORD.push
 for (let j = 0; j < XB.dc.length; j++) XORD.push(['dc', j]);   /* 🔓 解碼 任務 56 題 接 在 最後 */
 const XORD2 = [];   /* 新 25／新 50 的「第幾題」＝ n1～n6 照 順序，🔓 解碼 任務 在 最後 */
 ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'dc'].forEach(id => { for (let j = 0; j < XB2[id].length; j++) XORD2.push([id, j]); });
-module.exports = { DTUT, XORD2, NGAME, LES, XB2, XORD, XN0, XB, GAMES, SEC, WHO, JOB, PAS, PHOTO, TREE, SAY, SAYS: [...new Set(SAYS)], SAYM: [...new Set(SAYM)], GL, picZh };
+/* ══ 2026-11-26 第六十五次：🏁 四年級 期末 25 題 闖關（_fin_data.js；計畫 g3mid/2026-11-26_第六十五次_期末25題闖關_計畫.md）══
+   期末 的 字、圖、短文 只「加」進來（期中 的 不 改）；題庫 XBF、題號 XORDF（只 可以 接 在 後面 加）、關卡 FIN.GM、解碼 秘笈 LESF */
+const FIN = require('./_fin_data.js'); if (FIN.err.length) throw new Error('四年級 期末 題庫：\n' + FIN.err.join('\n'));
+Object.keys(FIN.GL).forEach(k => { if (GL[k] === undefined) GL[k] = FIN.GL[k]; });
+Object.keys(FIN.WHOX).forEach(k => { if (!WHO[k]) WHO[k] = FIN.WHOX[k]; });
+Object.keys(FIN.PAS).forEach(k => { PAS[k] = FIN.PAS[k]; });
+const picZhF = p => { if (/^h:/.test(p)) return FIN.HAL[p.slice(2)][1]; const m = /^(\w+)([@#])(\w+)$/.exec(p); if (m) return WHO[m[1]][1] + (m[2] === '@' ? '・在 ' + FIN.ROOM[m[3]][1] : '・養 ' + FIN.PET[m[3]][1]); return picZh(p); };
+const XBF = {};
+XBF.dc = mkDC(FIN.DC).map((q, j) => Object.assign(q, { ul: FIN.DC[j].ul }));
+XBF.m1 = FIN.X1.map(([sm, w, ic, zh, a, ds]) => ({ sim: sm, say: w, ic, w, q: '🔊 聽：' + w + '　第一個字母是？', o: [a].concat(ds.split('')), z: w + '（' + zh + '）', h: '第一個 音 ＝ ' + w[0], fe: w, fz: w + ' ＝ ' + zh + '；第一個 字母 ＝ ' + w[0], fs: [['M1', w]] }));
+XBF.m2 = FIN.X2.map(([sm, a, b]) => { const same = a[0] === b[0], z = a + ' 是 ' + a[0] + '，' + b + ' 是 ' + b[0] + ' ➜ ' + (same ? '一樣' : '不一樣');
+  return { sim: sm, say: a + '. ' + b + '.', pair: [a, b], q: '🔊 聽：' + a + '、' + b + '　第一個音？', o: same ? ['⭕ Same', '❌ Different'] : ['❌ Different', '⭕ Same'], z, h: a[0] + ' ／ ' + b[0], fe: a + ' ' + b, fz: z, fs: [['M1', a], ['M1', b]] }; });
+XBF.m5 = FIN.X5.map(([sm, w, ds, zh]) => ({ sim: sm, say: w, num: 1, q: '🔊 聽：' + w, o: [w].concat(ds), z: w + ' ＝ ' + zh, ae: w, fe: w, fz: w + ' ＝ ' + zh, fs: [['M1', w]] }));
+XBF.m3 = FIN.X3.map(([sm, t, a, b, zh]) => ({ sim: sm, say: t, pic: 1, q: '🔊 聽：' + t, o: [a].concat(b), oz: [a].concat(b).map(picZhF), z: zh, ae: t, fe: t, fz: zh, fs: [['', t]] }));
+XBF.m6 = FIN.X6.map(([sm, who, line, o, zh]) => { const L = who === 'A' ? [line, o[0]] : [o[0], line];
+  return { sim: sm, chat: who, line, q: who === 'A' ? 'A：' + line + '　B 要 回答？' : 'B 回答：' + line + '　A 問了 什麼？', o, z: zh, ae: o[0], fe: L.join(' '), fz: zhClean(zh), fs: [['', L[0]], ['m', L[1]]] }; });
+XBF.m7 = FIN.X7.map(([sm, w, ic, zh]) => ({ sim: sm, spell: w, ic, zhw: zh, q: '✍️ 拼字：' + zh + '（' + w[0] + '＿' + w.slice(-1) + '）', o: [w, '（拼錯）'], z: w + ' ＝ ' + zh, ae: w, fe: w, fz: w + ' ＝ ' + zh, fs: [['M1', w]], lc: FIN.LC[w] }));
+XBF.m8 = FIN.X8.map(([sm, p, q, o, ev]) => ({ sim: sm, pas: p, ev, q: '📖 ' + q, o, z: evT(p, ev) + '　' + evZ(p, ev), ae: evT(p, ev), fe: evT(p, ev), fz: evZ(p, ev), fs: evS(evT(p, ev)) }));
+XBF.m10 = FIN.X10.map(([sm, t, o, pic, zh]) => { const ae = t.replace('___', o[0]); return { sim: sm, blank: t, pic: pic || '', q: '🧩 ' + t, o, z: zh, ae, fe: noLab(ae), fz: zh, fs: [['', noLab(ae)]] }; });
+XBF.m11 = FIN.X11.map(([sm, pic, line, o, zh]) => ({ sim: sm, yn: 1, pic, line, q: '✅ 看圖：' + line, o, z: line + ' ➜ ' + o[0] + '（圖：' + picZhF(pic) + '）', ae: o[0], fe: line + ' ' + o[0], fz: zh, fs: [['', line], ['m', o[0]]] }));
+XBF.m12 = FIN.X12.map(([sm, t, o, fz, tip]) => { const ae = /___/.test(t) ? t.replace('___', o[0]) : ''; return { sim: sm, blank: t, q: '🪤 ' + t, o, z: tip, h: tip, ae, fz, tip, fe: ae, fs: [['', ae]] }; });
+Object.keys(XBF).forEach(id => XBF[id].forEach(c => { c.gx = c.gx || gxOf(c.fe || ''); const m = LABRE.exec(c.ae || ''); if (m) c.lab = [['L', 'A'], ['', m[1]], ['L', 'B'], ['m', m[2]]]; }));
+Object.keys(XBF).forEach(id => XBF[id].forEach(c => { if (id !== 'dc') [c.say, c.lab ? '' : c.ae, c.line].forEach(x => { if (x && !/^[⭕❌]/.test(x)) SAY.push(x); }); if (c.pair) c.pair.forEach(x => SAY.push(x)); if (c.spell) SAY.push(c.spell); if (c.w) SAY.push(c.w); if (c.chat) c.o.forEach(x => SAY.push(x));
+  (c.fs || []).concat((c.lab || []).filter(x => x[0] !== 'L')).forEach(([v, t]) => { if (v === 'M1') SAYM.push(t); else SAYS.push((v === 'm' ? 'm:' : '') + t); }); if (c.pair) c.pair.forEach(x => SAYM.push(x)); }));
+XBF.m1.forEach(c => SAYM.push(c.w)); XBF.m5.forEach(c => SAYM.push(c.say));
+Object.keys(FIN.PAS).forEach(k => FIN.PAS[k].t.forEach(x => { SAY.push(x); SAYS.push(x); }));
+XBF.dc.forEach(q => { SAYS.push(q.en); q.t.forEach((p, i) => { let w = p[0].replace(/[.?!,]+$/, ''); if (/^['’]/.test(w) && i > 0) w = q.t[i - 1][0].replace(/[.?!,]+$/, '') + w; if (/[A-Za-z]/.test(w)) SAYS.push(w); }); });
+const XORDF = []; ['dc', 'm1', 'm2', 'm5', 'm3', 'm6', 'm8', 'm11', 'm7', 'm10', 'm12'].forEach(id => XBF[id].forEach((q, j) => XORDF.push([id, j])));
+/* 🔓 解碼 秘笈（Lesson 3：Where’s ＝ Where is；Lesson 4：don’t ＝ do not）：每個 英文 字 正下方 中文＋圖示 */
+const ICF = { Where: '❓', '’s': '＝', '’m': '＝', is: '＝', are: '＝', I: '🙋', you: '👉', your: '👉', She: '👧', He: '👦', mom: '👩', in: '➡️', 'the kitchen.': '🍳', 'the bedroom.': '🛏️', 'the living room.': '🛋️', Do: '❓', have: '🤲', a: '1️⃣', 'dog?': '🐶', 'cat.': '🐱', Yes: '✅', 'Yes,': '✅', 'No,': '❌', 'don’t.': '🚫', 'do.': '✅', Happy: '😄', 'Halloween!': '🎃' };
+const tkF = s => s.split(' ').map(p => { const [e, z] = p.split('|'), en = e.replace(/_/g, ' ').replace(/'/g, '’'); return [en, z, ICF[en] || ICF[en.replace(/[.,?!]+$/, '')] || '']; });
+const lsF = (en, t, z) => { SAYS.push(en); return { en, v: '', t: tkF(t), z }; };
+const eqF = (tag, a, b, sa, sb, z) => { SAYS.push(sa, sb); return { eq: { tag, a: { t: a, say: sa }, b: { t: b, say: sb }, z } }; };
+const LESF = {
+  3: { key: 'g4F3', title: 'Lesson 3 解碼 秘笈', sub: 'Where’s your mom?　你的 媽媽 在 哪裡？', s: [
+    lsF('Where are you?', 'Where|哪裡 are|是 you?|你', '你 在 哪裡？'),
+    lsF("I'm in the kitchen.", 'I|我 ’m|是 in|在 the_kitchen.|廚房', '我 在 廚房。'),
+    eqF('✂️ 縮寫', [['Where', '哪裡', '❓'], ['is', '是', '＝', 0], ['______?', '', '']], [['Where', '哪裡', '❓'], ['’s', '是', '＝'], ['______?', '', '']], 'Where is', 'Where’s', 'Where is ＝ Where’s（i 不見了，換成 ’）'),
+    lsF("Where's your mom?", 'Where|哪裡 ’s|是 your|你的 mom?|媽媽', '你的 媽媽 在 哪裡？'),
+    lsF("She's in the bedroom.", 'She|她 ’s|是 in|在 the_bedroom.|臥室', '她 在 臥室。'),
+    lsF("He's in the living room.", 'He|他 ’s|是 in|在 the_living_room.|客廳', '他 在 客廳。')] },
+  4: { key: 'g4F4', title: 'Lesson 4 解碼 秘笈', sub: 'Do you have a dog?　你 養 狗 嗎？', s: [
+    lsF('Do you have a dog?', 'Do|嗎 you|你 have|養 a|一隻 dog?|狗', '你 養 狗 嗎？'),
+    lsF('Yes, I do.', 'Yes,|是的 I|我 do.|有', '是的，我 有。'),
+    eqF('✂️ 縮寫', [['do', '有', '✅'], ['not', '沒', '🚫', 1]], [['don’t', '沒有', '🚫']], 'do not', 'don’t', 'do not ＝ don’t（o 不見了，換成 ’）'),
+    lsF("No, I don't. I have a cat.", 'No,|不 I|我 don’t.|沒有 I|我 have|養 a|一隻 cat.|貓', '不，我 沒有。我 養 貓。'),
+    lsF('Happy Halloween!', 'Happy|快樂的 Halloween!|萬聖節', '萬聖節 快樂！')] } };
+const GMF = FIN.GM.map(f => Object.assign({}, GAMES.filter(g => g.id === f.id)[0] || {}, f, { B: [] }));
+module.exports = { FIN4: { XBF, XORDF, GMF, LESF, ROOM: FIN.ROOM, PET: FIN.PET, HAL: FIN.HAL, picZhF, BAN: FIN.BAN }, DTUT, XORD2, NGAME, LES, XB2, XORD, XN0, XB, GAMES, SEC, WHO, JOB, PAS, PHOTO, TREE, SAY, SAYS: [...new Set(SAYS)], SAYM: [...new Set(SAYM)], GL, picZh };

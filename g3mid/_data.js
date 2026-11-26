@@ -442,5 +442,14 @@ if (LF.length < 20) throw new Error('🔊 聽 字首音 寫：字 太 少 ' + LF
 /* 2026-11-14 第五十二次 第 7 點（老師）：🔠 A～Z 依序 背寫 ＝ 26 頁，一頁 一個 字母：① 寫 大寫 ➜ ② 寫 小寫（順序 不可以 錯；不 給 看、不 給 聽 ＝ 背 出來）*/
 var AZ = 'abcdefghijklmnopqrstuvwxyz'.split('').map(function (c, i) { var C = c.toUpperCase(); return { show: C, want: C, up: C, lo: c, say: c, en: C + ' ' + c, az: 1, n: i + 1, zh: '第 ' + (i + 1) + ' 個 字母：大寫 ' + C + '、小寫 ' + c + '。' }; });
 var LWP = { lw: LW0, lwh: LW, la: LA, lf: LF, az: AZ };
-module.exports = { LWP: LWP, LW: LW, DTUT: DTUT, LES: LES, SIL: require('../G3 - L1 + L2/_data.js').SIL, XB2: XB2, XORD: XORD, XORD2: XORD2, XN0: XN0, CB: CB, CSETS: CD.SETS, CZH: CZH, ORD: ORD, XB: XB, SAYM: SAYM, GL: GL, PH: PH, PHM: PHM, CE: CE, SC: SC, GAMES: GAMES, SAY: SAY, BOYS: BOYS, GIRLS: GIRLS, NUMW: NUMW,
+/* ══ 2026-11-26 第六十五次：🏁 三年級 期末 25 題 闖關（_fin_data.js；計畫 g3mid/2026-11-26_第六十五次_期末25題闖關_計畫.md）══
+   期末 的 字、圖、逐字 中文 只「加」進來（原本 的 不 改：期中 的 網頁 不受 影響）；挖礦 的 錯 圖 期中 只 用 原本 的 字（PHK0）*/
+var FIN = require('./_fin_data.js'); if (FIN.err.length) throw new Error('期末 題庫：\n' + FIN.err.join('\n'));
+var PHK0 = Object.keys(PHM);
+FIN.BOYS.forEach(function (n) { if (BOYS.indexOf(n) < 0) BOYS.push(n); });
+Object.keys(FIN.GL).forEach(function (k) { if (GL[k] === undefined) GL[k] = FIN.GL[k]; });
+Object.keys(FIN.PHM).forEach(function (k) { if (!PHM[k]) PHM[k] = FIN.PHM[k]; });
+FIN.SAY.forEach(function (t) { SAY.push(t); });
+SAYM = SAYM.concat(FIN.SAYM.filter(function (w, i, a) { return SAYM.indexOf(w) < 0 && a.indexOf(w) === i; }));
+module.exports = { FIN: FIN, PHK0: PHK0, LWP: LWP, LW: LW, DTUT: DTUT, LES: LES, SIL: require('../G3 - L1 + L2/_data.js').SIL, XB2: XB2, XORD: XORD, XORD2: XORD2, XN0: XN0, CB: CB, CSETS: CD.SETS, CZH: CZH, ORD: ORD, XB: XB, SAYM: SAYM, GL: GL, PH: PH, PHM: PHM, CE: CE, SC: SC, GAMES: GAMES, SAY: SAY, BOYS: BOYS, GIRLS: GIRLS, NUMW: NUMW,
   EXAM_A: EXAM_A, EXAM_D: EXAM_D, EXAM_E: EXAM_E };

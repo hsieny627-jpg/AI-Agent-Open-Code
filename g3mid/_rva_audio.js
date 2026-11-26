@@ -5,8 +5,11 @@
 const path = require('path');
 const { pack } = require('../tools/audio_pack');
 const one = t => !/[\s.,?!]/.test(t.replace(/^m:/, ''));
-[['g3mid', require('./_rva_data.js')], ['midterm', require('../midterm/_rva_data.js')]].forEach(([dir, R]) => {
-  if (R.err.length) { console.error('✗ ' + R.err.join('\n✗ ')); process.exit(1); }
+/* 2026-11-26 第六十五次：＋🏁 期末 25 題 闖關 的 動畫（_fin_rva.js；同 一個 資料夾，一起 做，舊 的 不會 被 刪）*/
+const fs = require('fs'), finOf = d => fs.existsSync(path.join(__dirname, '..', d, '_fin_rva.js')) ? require(path.join(__dirname, '..', d, '_fin_rva.js')) : { say: [], err: [] };
+[['g3mid', require('./_rva_data.js'), finOf('g3mid')], ['midterm', require('../midterm/_rva_data.js'), finOf('midterm')]].forEach(([dir, R0, RF]) => {
+  if (R0.err.length || RF.err.length) { console.error('✗ ' + R0.err.concat(RF.err).join('\n✗ ')); process.exit(1); }
+  const R = { say: R0.say.concat(RF.say) };
   const base = path.join(__dirname, '..', dir, 'audio');
   const a = pack({ texts: R.say.filter(t => !one(t)), dir: path.join(base, 'rv'), varName: 'ENAUDR', speed: 0.85 });
   const b = pack({ texts: R.say.filter(one), dir: path.join(base, 'rvw'), varName: 'ENAUDRW', speed: 0.92 });

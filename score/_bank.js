@@ -82,6 +82,9 @@ Object.keys(SITES).forEach(dir => {
   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰（g4gm_mt-x25／x50）：題庫 ＝ 12 種 遊戲 的 挑戰 題庫 照 順序 接起來（2026-10-28 起 照 MT.XORD（跟 網頁 的 XG 一樣））*/
   /* 2026-10-30 第三十四次：🏠 四年級 25 題 闖關（g4gm_mt-h25）＝ 題庫 A 的 全新 題（照 MT.XORD）*/
   put('g4gm_mt-h25', { name: '📝 四年級 複習｜🏠 25 題 闖關', qs: MT.XORD.map(([id, j]) => { const g = MT.GAMES.filter(x => x.id === id)[0] || { ic: '' }, c = MT.XB[id][j]; return { k: 'g', kn: '📝 四年級 複習', q: txt(g.ic + ' ' + c.q), o: (c.oz || c.o).map(txt), h: txt(c.z || ''), ae: c.ae || '' }; }) });
+  /* 2026-11-26 第六十五次：🏁 四年級 期末 25 題 闖關（g4gm_g4f-f25）＝ midterm/_fin_data.js（照 FIN4.XORDF）*/
+  put('g4gm_g4f-f25', { name: '🏁 四年級 期末｜🏁 期末 25 題 闖關', qs: MT.FIN4.XORDF.map(([id, j]) => { const g = MT.FIN4.GMF.filter(x => x.id === id)[0] || { ic: '🔓' }, c = MT.FIN4.XBF[id][j];
+    return { k: 'g', kn: '🏁 四年級 期末', q: txt(g.ic + ' ' + c.q), o: (c.oz || c.o).map(txt), h: txt(c.z || ''), ae: c.ae || '' }; }) });
   [25, 50].forEach(N => put('g4gm_mt-x' + N, { name: '📝 四年級 複習｜📝 ' + N + ' 題 挑戰', qs: MT.XORD.map(([id, j]) => { const g = MT.GAMES.filter(x => x.id === id)[0] || { ic: '' }, c = MT.XB[id][j]; return { k: 'g', kn: '📝 四年級 複習', q: txt(g.ic + ' ' + c.q), o: (c.oz || c.o).map(txt), h: txt(c.z || ''), ae: c.ae || '' }; }) }));   /* 2026-10-28：照 XORD */
   /* 2026-10-29 第 3、5 件：📝 新 25／新 50（g4gm_mt-n25／n50）＝ 題庫 B（6 種 新 遊戲＋🔓，照 XORD2）*/
   [25, 50].forEach(N => put('g4gm_mt-n' + N, { name: '📝 四年級 複習｜📝 新 ' + N + ' 題 挑戰', qs: MT.XORD2.map(([id, j]) => { const g = (MT.GAMES.concat(MT.NGAME)).filter(x => x.id === id)[0] || { ic: '' }, c = MT.XB2[id][j]; return { k: 'g', kn: '📝 四年級 複習', q: txt(g.ic + ' ' + c.q), o: (c.oz || c.o).map(txt), h: txt(c.z || ''), ae: c.ae || '' }; }) })); }
@@ -110,6 +113,14 @@ Object.keys(SITES).forEach(dir => {
   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰（g3gm_g3m-x25／x50）：題庫 ＝ 10 種 遊戲 的 挑戰 題庫 照 順序 接起來（跟 網頁 的 XALL 一樣）*/
   /* 2026-10-30 第三十四次 第 1～4 點：🏠 25 題 闖關（回家，g3gm_g3m-h25）＝ 題庫 A 的 全新 題（第幾題 ＝ 跟 25 題 挑戰 一樣 照 XORD）*/
   put('g3gm_g3m-h25', { name: '🏫 三年級 複習｜🏠 25 題 闖關', qs: G3.XORD.map(([id, j]) => { const g = G3.GAMES.filter(x => x.id === id)[0] || { ic: '🔓' }, c = G3.XB[id][j]; return { k: 'g', kn: '🏫 三年級 複習', q: txt(g.ic + ' ' + qOf(id, c)), o: oOf(id, c).map(x => txt(String(x))), h: txt(c.zh || ''), ae: c.en || '' }; }) });
+  /* 2026-11-26 第六十五次：🏁 三年級 期末 25 題 闖關（g3gm_g3f-f25）＝ g3mid/_fin_data.js（第幾題 照 FIN.XORDF，只 可以 接 在 後面 加）*/
+  { const F = G3.FIN, ADJZ = { tall: '高', short: '矮', strong: '強壯', thin: '瘦', tired: '疲累', angry: '生氣', happy: '快樂', sad: '難過' },
+      SCF = { reach: '拿不到 ➜ 高 的 來 幫忙', hungry: '肚子 餓', merry: '耶誕 快樂', maketree: '一起 做 耶誕樹', tryagain: '再 試 一次', howfine: '你 好 嗎？我 很 好', goodjob: '做得好' },
+      scz = k => SCF[k] || (ADJZ[k.slice(0, -1)] ? ADJZ[k.slice(0, -1)] + ' 的 ' + (k.slice(-1) === 'B' ? '男生' : '女生') : k),
+      qF = (id, c) => id === 'q6' && c.ctx === 'pic' ? '🧱 看 圖 拼字：' + c.want : id === 'q10' && c.sl ? '🔊 聽 3 個 字母：' + c.code : qOf(id, c),
+      oF = (id, c) => id === 'q2' ? c.o.map(x => scz(x.sc)) : id === 'q10' && c.sl ? c.o : oOf(id, c);
+    put('g3gm_g3f-f25', { name: '🏁 三年級 期末｜🏁 期末 25 題 闖關', qs: F.XORDF.map(([id, j]) => { const g = F.GM.filter(x => x.id === id)[0] || { ic: '🔓' }, c = F.XF[id][j];
+      return { k: 'g', kn: '🏁 三年級 期末', q: txt(g.ic + ' ' + qF(id, c)), o: oF(id, c).map(x => txt(String(x))), h: txt(c.zh || ''), ae: c.en || '' }; }) }); }
   [25, 50].forEach(N => put('g3gm_g3m-x' + N, { name: '🏫 三年級 複習｜📝 ' + N + ' 題 挑戰', qs: G3.XORD.map(([id, j]) => { const g = G3.GAMES.filter(x => x.id === id)[0] || { ic: '🔓' }, c = G3.XB[id][j]; return { k: 'g', kn: '🏫 三年級 複習', q: txt(g.ic + ' ' + qOf(id, c)), o: oOf(id, c).map(x => txt(String(x))), h: txt(c.zh || ''), ae: c.en || '' }; }) }));   /* 2026-10-28：照 XORD */
   /* 2026-10-29 第三十三次 第 3 件：📝 新 25／新 50（g3gm_g3m-n25／n50）＝ 題庫 B（XB2，照 XORD2）*/
   [25, 50].forEach(N => put('g3gm_g3m-n' + N, { name: '🏫 三年級 複習｜📝 新 ' + N + ' 題 挑戰', qs: G3.XORD2.map(([id, j]) => { const g = G3.GAMES.filter(x => x.id === id)[0] || { ic: '🔓' }, c = G3.XB2[id][j]; return { k: 'g', kn: '🏫 三年級 複習', q: txt(g.ic + ' ' + qOf(id, c)), o: oOf(id, c).map(x => txt(String(x))), h: txt(c.zh || ''), ae: c.en || '' }; }) })); 
@@ -182,8 +193,8 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
 { const G3 = require(path.join(ROOT, 'g3mid', '_data.js')), A3 = audOf('g3mid'), W3 = (() => { const f = path.join(ROOT, 'g3mid', 'audio', 'w', 'aud.js'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').replace(/^[\s\S]*?window\.\w*=/, '').replace(/;\s*$/, '')) : {}; })();
   const tk = e => { const r = [], re = /([A-Za-z][A-Za-z\-]*)(’|')(s|m|re)\b|[A-Za-z][A-Za-z\-’']*|\d+|[.,?!]/g; let m; while ((m = re.exec(e))) { if (m[2]) r.push(m[1], "'" + m[3]); else r.push(m[0]); } return r; };
   const zh = w => { const k = w.replace(/’/g, "'").toLowerCase(); return G3.GL[k] !== undefined ? G3.GL[k] : /^[.,?!]$/.test(w) ? '' : /^[A-Z][a-z]+$/.test(w) ? '（名字）' : ''; };
-  const XC = G3.XORD.map(([id, j]) => G3.XB[id][j]), XC2 = G3.XORD2.map(([id, j]) => G3.XB2[id][j]);   /* 2026-10-28：挑戰 題庫 照 XORD（舊 80 題 順序 不變，新 的 接 在 後面）*/
-  G3.GAMES.map(g => ['g3m-' + g.id, g.B]).concat([['g3m-x25', XC], ['g3m-x50', XC], ['g3m-h25', XC], ['g3m-n25', XC2], ['g3m-n50', XC2]]).concat([].concat(...G3.CSETS.map(x => G3.GAMES.map(g => [x[0] + '-' + g.id, G3.CB[x[0]][g.id]])))).forEach(([id, B]) => (BANK['g3gm_' + id] || { qs: [] }).qs.forEach((q, i) => { const c = B[i], e = String(c.en || ''); if (!e) return;
+  const XC = G3.XORD.map(([id, j]) => G3.XB[id][j]), XC2 = G3.XORD2.map(([id, j]) => G3.XB2[id][j]), XCF = G3.FIN.XORDF.map(([id, j]) => G3.FIN.XF[id][j]);   /* 第六十五次：＋期末 */   /* 2026-10-28：挑戰 題庫 照 XORD（舊 80 題 順序 不變，新 的 接 在 後面）*/
+  G3.GAMES.map(g => ['g3m-' + g.id, g.B]).concat([['g3m-x25', XC], ['g3m-x50', XC], ['g3m-h25', XC], ['g3m-n25', XC2], ['g3m-n50', XC2], ['g3f-f25', XCF]]).concat([].concat(...G3.CSETS.map(x => G3.GAMES.map(g => [x[0] + '-' + g.id, G3.CB[x[0]][g.id]])))).forEach(([id, B]) => (BANK['g3gm_' + id] || { qs: [] }).qs.forEach((q, i) => { const c = B[i], e = String(c.en || ''); if (!e) return;
     q.ae = e; q.ag = c.dc ? c.t.map(t => [t[0].replace(/'/g, '’'), t[1]]) : tk(e).map(t => [t.replace(/'/g, '’'), zh(t)]); q.az = c.zh || ''; const say = typeof c.say === 'string' ? c.say : e, k3 = A3[akey(say)] ? akey(say) : A3['m:' + akey(say)] ? 'm:' + akey(say) : '', f = k3 ? A3[k3] : W3[akey(say)];
     q.au = f ? '../g3mid/audio/' + (k3 ? '' : 'w/') + f[0] : ''; })); }
 /* 2026-11-04 第四十四次 第 1 點：老師看板〔🏫 課堂複習〕期中 挑戰 的 錯題 分析
@@ -193,20 +204,25 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
   const W3 = rd(path.join(ROOT, 'g3mid', 'audio', 'w', 'aud.js')), A3 = rd(path.join(ROOT, 'g3mid', 'audio', 'aud.js')), S4 = rd(path.join(ROOT, 'midterm', 'audio', 's', 'aud.js'));
   const wau = (g, w) => { const k = akey(w); if (g === 3) { const f = W3[k] || A3[k]; return f ? '../g3mid/audio/' + (W3[k] ? 'w/' : '') + f[0] : ''; } const f = S4[k]; return f ? '../midterm/audio/s/' + f[0] : ''; };
   const wOf = (t, i) => { let w = t[i][0].replace(/[.?!,]+$/, ''); if (/^['’]/.test(w) && i > 0) w = t[i - 1][0].replace(/[.?!,]+$/, '') + w; return w.replace(/'/g, '’'); };
-  [[3, require(path.join(ROOT, 'g3mid', '_data.js')), 'g3gm_g3m-'], [4, require(path.join(ROOT, 'midterm', '_data.js')), 'g4gm_mt-']].forEach(([g, D, pre]) => {
+  { const G3x = require(path.join(ROOT, 'g3mid', '_data.js')), MTx = require(path.join(ROOT, 'midterm', '_data.js'));
+  [[3, G3x, 'g3gm_g3m-'], [4, MTx, 'g4gm_mt-'],   /* 第六十五次：＋🏁 期末（g3gm_g3f-f25、g4gm_g4f-f25）*/
+   [3, Object.assign({}, G3x, { GAMES: G3x.FIN.GM, NGAME: [], SETS: [['f25', G3x.FIN.XORDF, G3x.FIN.XF]] }), 'g3gm_g3f-'],
+   [4, Object.assign({}, MTx, { GAMES: MTx.FIN4.GMF, NGAME: [], SETS: [['f25', MTx.FIN4.XORDF, MTx.FIN4.XBF]], PICF: MTx.FIN4 }), 'g4gm_g4f-']].forEach(([g, D, pre]) => {
     const GN = {}; D.GAMES.concat(D.NGAME || []).forEach(x => { GN[x.id] = x.ic + ' ' + x.nm; }); GN.dc = '🔓 句子 解碼 任務';
-    [['x25', D.XORD, D.XB], ['x50', D.XORD, D.XB], ['h25', D.XORD, D.XB], ['n25', D.XORD2, D.XB2], ['n50', D.XORD2, D.XB2]].forEach(([s, ORD, XB]) => { const B = BANK[pre + s]; if (!B) return;
+    (D.SETS || [['x25', D.XORD, D.XB], ['x50', D.XORD, D.XB], ['h25', D.XORD, D.XB], ['n25', D.XORD2, D.XB2], ['n50', D.XORD2, D.XB2]]).forEach(([s, ORD, XB]) => { const B = BANK[pre + s]; if (!B) return;
       B.qs.forEach((q, i) => { const o = ORD[i]; if (!o) return; const c = XB[o[0]][o[1]]; q.gid = o[0]; q.gn = GN[o[0]] || o[0];
         /* ③ 正確 答案 的 圖（照片 ＝ pimg、圖示 ＝ pe）＋四年級 逐字 中文 用 midterm 自己 的 字典（Show ＝ 給…看、homework ＝ 作業：以前 用 句型 網站 的 字典 查不到 ＝ 空白）*/
         if (c) { const o0 = String((c.o || [])[0] || ''), site = g === 3 ? 'g3mid' : 'midterm';
           if (fs.existsSync(path.join(ROOT, site, 'img', o0 + '.jpg'))) q.pimg = '../' + site + '/img/' + o0 + '.jpg';
           else if (g === 4 && /^\w+\|\w+$|^\w+$/.test(o0) && D.WHO[o0.split('|')[0]] && !c.dc) q.pe = D.WHO[o0.split('|')[0]][0] + (o0.split('|')[1] && D.JOB[o0.split('|')[1]] ? D.JOB[o0.split('|')[1]][0] : '');
+          else if (g === 4 && D.PICF && /^h:\w+$/.test(o0)) q.pe = D.PICF.HAL[o0.slice(2)][0];
+          else if (g === 4 && D.PICF && /^\w+[@#]\w+$/.test(o0)) { const m = /^(\w+)([@#])(\w+)$/.exec(o0); q.pe = D.WHO[m[1]][0] + (m[2] === '@' ? D.PICF.ROOM[m[3]][0] : D.PICF.PET[m[3]][0]); }
           else if (c.ic) q.pe = c.ic;
           if (g === 4 && !c.dc && D.GL && (c.fe || c.ae)) { const e = String(c.fe || c.ae), r = [], re = /([A-Za-z][A-Za-z\-]*)(’|')(s|m|re|t)\b|[A-Za-z][A-Za-z\-’']*|\d+/g; let m;
             while ((m = re.exec(e))) { if (m[2] && m[3] !== 't') r.push(m[1], "'" + m[3]); else r.push(m[0]); }
             q.ae = e; q.az = c.fz || q.az; q.ag = r.map((w, j) => { const k = w.replace(/’/g, "'").toLowerCase(), gx = (c.gx || {})[k], lt = k === "'s" && j > 0 && r[j - 1].toLowerCase() === 'let';
               return [w.replace(/'/g, '’'), lt ? '我們' : k === 'let' ? '讓' : gx || (D.GL[k] !== undefined ? D.GL[k] : /^[A-Z][a-z]+$/.test(w) ? '（名字）' : '')]; }); } }
-        if (c && c.dc && c.t) q.dt = c.t.map((t, j) => { const w = wOf(c.t, j); return [w, t[1], /[A-Za-z]/.test(w) ? wau(g, w) : '']; }); }); }); }); }
+        if (c && c.dc && c.t) q.dt = c.t.map((t, j) => { const w = wOf(c.t, j); return [w, t[1], /[A-Za-z]/.test(w) ? wau(g, w) : '']; }); }); }); }); } }
 /* 🔤 自然發音 遊戲（2026-11-12 第四十八次：老師「CVC 遊戲 要 記 成績、進 老師看板」）：g年級gm_ph-遊戲；三、四年級 都 可以 玩（年級 看 登入 的 5 碼）
  *   第幾題 ＝ phonics/games.html 的 ITEMS（_words.js 的 真的 字 ＋ _pseudo.json 的 🔮 魔法 咒語），課本 遊戲 ＝ _book.js 的 字（照 課本 順序）；聲音 ＝ phonics/au/ */
 (() => { const PH = require('../phonics/_ph.js'), W = require('../phonics/_words.js'), PSE = require('../phonics/_pseudo.json'), BK = require('../phonics/_book.js');

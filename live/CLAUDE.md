@@ -4,6 +4,9 @@
 > 根目錄 `AGENTS.md` 第四節同樣適用。
 
 
+## 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關〕（set `f25`）
+三、四年級 的 班 都 有（`live/_build.js` `CRD`／`CRD4`，放在〔📝 25 題 挑戰〕前面）；平板 跳 `g3mid`／`midterm` 的 `index.html?live=0班`（`XBK 'F'`）；`crX()` 認 `f`；⚡ 快速 模式 最常 錯 的 關 ＝ 讀 `g{年級}gm_g{年級}f-f25`、照 `CRD.xof`／`CRD4.xof`（`XORDF`）。量測 `node live/_verify_cr.js`（順便 把 第六十次 加 的 🗺️ 拼音 地圖 遊戲 補進 預期 清單）。
+
 ## 2026-11-19 第六十三次：〔🗺️ 拼音 地圖 遊戲〕多 12 個〔🃏 聽音 卡牌〕（sc0b～sc5a）。不用 重新 部署。
 
 ## 2026-11-19 第六十二次：〔🗺️ 拼音 地圖 遊戲〕多 13 個〔🔤 44 音〕遊戲（`_cr_host.js` `PMG` 的 sd0～sd12；平板 ＝ map.html?live，`mStart` ➜ `start('sdN')`）。不用 重新 部署。

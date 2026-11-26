@@ -1,5 +1,21 @@
 # 📝 三年級 複習（g3mid/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-11-26 第六十五次：🏁 期末 25 題 闖關（三、四年級；計畫 `g3mid/2026-11-26_第六十五次_期末25題闖關_計畫.md`）
+| 項目 | 做法 |
+|---|---|
+| 網頁 | 三年級 **`g3mid/fin.html`**、四年級 **`midterm/fin.html`**（同 一個 網頁＋`window.FIN25`）；QR／網址 頁 **`go25/fin.html`**（`?g=3`、`?g=4`；`go25/_build_fin.js`，總首頁 build 會 一起 跑）|
+| 題庫 F（全新，嚴禁 洩題）| 三年級 `g3mid/_fin_data.js`（161 題：🔓 解碼 27＋9 種 遊戲；範圍 Topic 2 We Can Help 第 3、4 課＋耶誕＋Phonics Fun 3、4 N～Z＋約 20% 第 1、2 課）、四年級 `midterm/_fin_data.js`（155 題：🔓 解碼 22＋10 種 遊戲；Topic 2 My Home 第 3、4 課＋萬聖節＋Phonics Fun 3、4、5 g／c v／f z／s）；人名 全新（`BAN` 擋 考卷、課本、用過 的 名字）；**考卷 原題 不 進 repo**，洩題 比對 只 在 雲端 暫存 區 做（題目＋答案／選項 跟 考卷 一模一樣 ＝ 0 題）|
+| 一回 | 25 題 ＝ 🔓 解碼 8 題（第 3 課 4＋第 4 課 4，四年級 萬聖節 算 第 4 課）＋其他 關 17 題；類似 約 30%；每 一題 自己 的 倒數、沒有 總 時間；答對 唸完 正確 答案 才 下一題；綠底 答錯頁、📒 錯題 總複習、中途 離開 存＋〔▶ 繼續〕、做過 先 不出（`g3m_xs25f_`／`g3m_seenf_`／`mt_xs25f_`），全部 照 🔒 6～11 |
+| 順序（題號 只 往 後面 加）| 三年級 `XORDF` dc q1 q4 q5 q6 q7 q8 q10 q3 q2；四年級 dc m1 m2 m5 m3 m6 m8 m11 m7 m10 m12 |
+| 新 樣子 | 三年級 q6 ＝ 🧱 看 圖 拼字（`ctx:'pic'`，`REN.q6` 包 一層）、q10 ＝ 聽 3 個 字母（`q.sl`）；四年級 m3／m11 的 圖 ＝ 誰＋房間／寵物／萬聖節（`picF`）；三年級 形容詞 圖 `g3mid/_fin_art.js`（tall short strong thin tired angry happy sad＋耶誕 場景，自己 畫 的 SVG）|
+| 🎬 秒懂 動畫 | 期末 自己 的 `g3mid/_fin_rva.js`（10 部）、`midterm/_fin_rva.js`（11 部）＝ `RVDF`；`rvaGo` 看 `XBK==='F'`；成績 `g3gm_g3f-rv`／`g4gm_g4f-rv`（突擊 題 照舊 關著 `QON`）|
+| 成績 | `g3gm_g3f-f25`、`g4gm_g4f-f25`；老師看板 類別 **🏁 期末 複習**、〔🏫 課堂複習〕多 一張〔🏁 期末 25 題 闖關〕（`score/CLAUDE.md`）|
+| 入口 | 總首頁 每 個 年級 標題 旁〔🏁 期末 25 題 闖關 QR ➜〕；在家複習 首頁 天藍色 大 按鈕〔🏁 X年級　期末 25題闖關〕；⚡ 現場任務〔🏁 期末 25 題 闖關〕（set `f25`）|
+| 截止 | `score/_cfin.js` 的 `END`、`DUE`（老師 還 沒 給 期末考 日期 ＝ 空白：不 下架、不 寫 期限）。給 了 ➜ 填 好、重新 build `g3mid`、`midterm`、總首頁、在家複習 |
+| 語音 | `node g3mid/_audio.js`、`node midterm/_audio.js`、`node g3mid/_rva_audio.js`（要 `TTS_MODELS`）；電腦 聽寫 聽錯 的 個別 重做 `tools/fin65_fix.py`：三年級 She’s thin.／You’re short.、tired 慢；四年級 m1／m2 的 zag gut fest have gas van sip、句子 Trick or treat!、Where’s your grandpa? He’s in the dining room.；**vet、vat 用 音標 送 `vːˈæt.` 做（`tools/fin65_ipa.py`，聽寫 對 才 換：vet m1 男聲 0.72、m2 女聲 0.6 `vːˈɛt.`；vat m1／m2 女聲 0.6 `vːˈæt.`）**。⚠ 重跑 `_audio.js` 不會 蓋掉（檔名 一樣）；換 語音 模型 ＝ 這幾個 要 重做 |
+| 整句 中文 空格 | `score/_zsp.js` 詞表 加 期末 的 詞（哪裡、客廳、沒有、萬聖節、耶誕…）＝ 以前 會 拆 成「哪 裡」「客 廳」|
+| 量測 | **`node g3mid/_verify_fin.js`**（兩個 年級 ✕ 三種 螢幕 174 項）；`ONLY=x VP=820 node g3mid/_verify.js`、`G=x VP=820 node midterm/_verify.js`、`node live/_verify_cr.js`、`node g3mid/_verify_c25.js`、`node score/_verify_g3c.js`、`node score/_test.js` |
+
 ## 2026-11-19 第六十四次（先讀）
 - 老師 3：**小寫 i、j 忘了 寫 點 ＝ 錯**（以前 標準 寫法 有「沒有 點」的 一種 ＝ 算 對）。`_hw.js` `idot()`（最 高 的 一筆 ＝ 直線；點 ＝ 另一筆、小、整個 在 直線 頭 上面）、`addDot()`（補 一個 點 再 判：補了 就 對 ＝「只是 忘了 點」）；`_build.js` `hwDecide` ➜ `k:'idot'`、答錯頁「⚠️ 小寫 i 忘了 寫 點 ✍️ 先 寫 直線 ➜ 最後 在 上面 點 一 點」；成績 第 7 格 記 `~draw`（伺服器 不用 重新 部署）。量測 `node g3mid/_verify_63.js` ⑩、`_hw_test.js` 97.7%。
 

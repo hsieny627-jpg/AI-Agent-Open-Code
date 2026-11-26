@@ -4,6 +4,9 @@
 > 根目錄 `AGENTS.md` 第四節（最高原則、品質、省額度）同樣適用。
 
 
+## 2026-11-26 第六十五次：🏁 四年級 期末 25 題 闖關
+全部 寫 在 `g3mid/CLAUDE.md` 最上面「第六十五次」（三、四年級 一起）。四年級 自己 的：`midterm/fin.html`、題庫 `midterm/_fin_data.js`（`_data.js` 的 `FIN4`）、動畫 `midterm/_fin_rva.js`、`XBK 'F'`、`crName()` 認 `f25`、短文 偵探 2 篇 新 的（My House、Halloween Night）。
+
 ## 2026-11-09 第四十五次（先讀這一節）
 
 跟 三年級 共用 的 在 `g3mid/CLAUDE.md`「第四十五次」。四年級：兩人 輪流 結束 頁 ＝ 秒懂 計分 小 卡（`DUOI.tallyR(號碼, 顏色, r.Q, 分數)`）；第 5 點「Yes, She is.」的 S 大寫 ＝ 老師看板 題庫 `score/_bank.js` 的 填空（不是 這個 網站），改 好 了。

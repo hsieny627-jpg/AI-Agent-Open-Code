@@ -8,7 +8,7 @@ var CRS={set:'c1',gs:null,m:'sync',on:false,cfg:null,stop:null,rv:false,ans:{},c
    CRDS ＝ {3: 三年級（g3mid/）, 4: 四年級（midterm/）}；only ＝ 每一套 有 哪幾種 遊戲；學生 平板 跳到 midterm/index.html?live=0402 */
 function crGr(){return H.cls&&/^[34]/.test(H.cls)?H.cls.charAt(0):''}
 function CD(){return CRDS[crGr()||'3']}
-function crLW(t){t=t||CRS.set;return t==='lw'||t==='la'||t==='lf'||t==='az'}function crX(){return /^[xng]\d+$/.test(CRS.set)||CRS.set==='c25'||CRS.set==='pm'||CRS.set==='vs'||crLW()}   /* 2026-11-02 第四十次 第 5 點：✍️ 字母 書寫 也 是 限時、即時 排行榜 */   /* 2026-10-29：n25／n50 ＝ 新 25／新 50 */   /* 2026-10-27 第三十二次 3-(3)：📝 25／50 題 挑戰 ＝ 只 能 學生 自己 答、全部 關卡 連著 玩（不用 選 遊戲）*/
+function crLW(t){t=t||CRS.set;return t==='lw'||t==='la'||t==='lf'||t==='az'}function crX(){return /^[xngf]\d+$/.test(CRS.set)||CRS.set==='c25'||CRS.set==='pm'||CRS.set==='vs'||crLW()}   /* 2026-11-02 第四十次 第 5 點：✍️ 字母 書寫 也 是 限時、即時 排行榜 */   /* 2026-10-29：n25／n50 ＝ 新 25／新 50 */   /* 2026-10-27 第三十二次 3-(3)：📝 25／50 題 挑戰 ＝ 只 能 學生 自己 答、全部 關卡 連著 玩（不用 選 遊戲）*/
 /* 2026-10-31 第三十六次 第 1-(5) 點：每 一關 前面 多 了 🎬 秒懂 複習 動畫（一部 約 1 分 10 秒，含 3 題 突擊 測驗）➜ 預設 限時 加上 動畫 的 時間：
    三年級 11 關 ≈ 13 分鐘 動畫 ➜ 25 題 20 分鐘、50 題 25 分鐘；四年級 13 關 ≈ 16 分鐘 ➜ 25 題 25 分鐘、50 題 30 分鐘（老師 可以 換）*/
 function crMin(){var n=+(/\d+/.exec(CRS.set)||[25])[0],g4=String((typeof H!=='undefined'&&H&&H.cls)||'').charAt(0)==='4',k=CRS.set+'|'+g4;if(!CRS.min||CRS.minSet!==k){CRS.minSet=k;CRS.min=CRS.set==='vs'?10:CRS.set==='az'?11:crLW()?5:CRS.set==='g25'?12:CRS.set==='c25'?15:CRS.set==='pm'?8:g4?(n>=50?20:15):(n>=50?15:10)}return CRS.min}   /* 2026-11-02 第四十次 第 4-(5) 點：現場任務 不 演 秒懂 動畫 了 ➜ 預設 時間 變 短（三年級 25 題 10、50 題 15；四年級 15、20；✍️ 字母 書寫 5 分鐘）*/   /* 第三十四次 第 12-(4) 點：25 題 5 分鐘、50 題 10 分鐘（老師 可以 換）*/
@@ -172,7 +172,7 @@ var crEnd0=crEnd;crEnd=function(){var g=$('#crgl');if(g){g.classList.remove('on'
 function crQG(cb){var d=CD(),done=0,fin=function(L){if(done)return;done=1;CRS.qg=L||[];cb(CRS.qg)};setTimeout(function(){fin([])},7000);
   if(!H.pw||typeof post!=='function'){fin([]);return}
   post({a:'teacher',pw:H.pw}).then(function(j){if(!j||!j.rows||!j.cols){fin([]);return}var ci=function(k){return j.cols.indexOf(k)},iS=ci('題組'),iC=ci('班級'),iQ=ci('每題'),iX=ci('作廢'),W={},N={},g=crGr();
-    j.rows.forEach(function(r){var set=String(r[iS]||''),m=new RegExp('^g'+g+'gm_(g3m|mt)-([xnh])(25|50)$').exec(set);if(!m||String(r[iC])!==String(H.cls)||r[iX])return;var xo=m[2]==='n'?d.xo2:d.xo,qs;
+    j.rows.forEach(function(r){var set=String(r[iS]||''),m=CRS.set==='f25'?new RegExp('^g'+g+'gm_g'+g+'f-(f)(25)$').exec(set):new RegExp('^g'+g+'gm_(g3m|mt)-([xnh])(25|50)$').exec(set);if(!m||String(r[iC])!==String(H.cls)||r[iX])return;var xo=m[1]==='f'?d.xof:m[2]==='n'?d.xo2:d.xo,qs;
       try{qs=typeof r[iQ]==='string'?JSON.parse(r[iQ]||'[]'):(r[iQ]||[])}catch(e){qs=[]}qs.forEach(function(q){var id=xo[+q[5]];if(!id)return;N[id]=(N[id]||0)+1;if(!q[0])W[id]=(W[id]||0)+1})});
     fin(Object.keys(N).filter(function(id){return N[id]>=3}).sort(function(a,b){return W[b]/N[b]-W[a]/N[a]||(W[b]||0)-(W[a]||0)}).slice(0,3))},function(){fin([])})}
 /* 作答 中：〔5／8／10 分鐘〕＝ 從 現在 起 */

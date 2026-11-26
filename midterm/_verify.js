@@ -34,7 +34,7 @@ const rdA = d => { const t = fs.readFileSync(path.join(__dirname, 'audio', d, 'a
 Object.keys(D.PHOTO).forEach(k => { n++; if (!fs.existsSync(path.join(__dirname, 'img', k + '.jpg'))) E.push('沒有 照片：' + k); });
 /* 2. 總首頁 有〔📝 四年級 期中複習〕，在家複習 沒有 */
 { n++; const hub = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'); if (!/href="midterm\/index\.html"[^>]*>📝 四年級 複習</.test(hub.replace(/<\/?span[^>]*>/g, ''))) E.push('總首頁 沒有〔四年級 期中複習〕');
-  for (const d of ['g3-review', 'g4-review']) for (const f of fs.readdirSync(path.join(ROOT, d)).filter(f => /\.html$/.test(f))) if (/midterm\/(?!home\.html)/.test(fs.readFileSync(path.join(ROOT, d, f), 'utf8'))) E.push(d + '/' + f + '：在家複習 連到 期中複習（只 可以 連 25 題 闖關 home.html，第三十五次 第 9 點）'); }
+  for (const d of ['g3-review', 'g4-review']) for (const f of fs.readdirSync(path.join(ROOT, d)).filter(f => /\.html$/.test(f))) if (/midterm\/(?!home\.html|fin\.html)/.test(fs.readFileSync(path.join(ROOT, d, f), 'utf8').replace(/midterm\/audio\//g, ''))) E.push(d + '/' + f + '：在家複習 連到 期中複習（只 可以 連 25 題 闖關 home.html，第三十五次 第 9 點）'); }
 (async () => {
   const br = await chromium.launch();
   for (const vp of [[1024, 768], [820, 1180], [1920, 1080]].filter(v => !process.env.VP || process.env.VP === String(v[0]))) {   /* VP＝1024 只 量 一種 螢幕 */

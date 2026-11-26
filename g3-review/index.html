@@ -33,6 +33,15 @@ h2 span{display:inline-flex;align-items:center;justify-content:center;width:1.5e
 #go25 .g5i{font-size:clamp(40px,6vh,56px)}#go25 .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#go25 b{font-size:clamp(28px,4.2vh,40px)}#go25 em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#7A1F00}
 #go25 .g5go{margin-left:auto;font-size:clamp(34px,5vh,48px);color:#7A1F00}#go25 .g5f{font-size:clamp(34px,5vh,48px);animation:g5f 1s ease-in-out infinite}
 #go25:active{transform:scale(.98)}
+/* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關〕大 按鈕（跟 期中 25 題 闖關 一樣 大、天藍色；score/_cfin.js 過了 期末 日期 自己 收起來 class cfin3／cfin4）*/
+#gof{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#062236;
+ background:linear-gradient(135deg,#B8F4FF,#5CD6FF 55%,#1FA2E0);border:4px solid #E6FBFF;box-shadow:0 0 0 0 #7FE3FF88,0 10px 28px #0009;animation:gfglow 2.2s ease-in-out infinite;overflow:hidden}
+#gof::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,#FFFFFFAA,transparent);animation:g5sh 3.2s ease-in-out infinite}
+#gof .g5i{font-size:clamp(40px,6vh,56px)}#gof .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#gof b{font-size:clamp(28px,4.2vh,40px)}#gof em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#08324F}
+#gof .g5go{margin-left:auto;font-size:clamp(34px,5vh,48px);color:#08324F}#gof .g5f{font-size:clamp(34px,5vh,48px);animation:g5f 1s ease-in-out infinite}
+#gof:active{transform:scale(.98)}
+@keyframes gfglow{0%,100%{box-shadow:0 0 0 0 #7FE3FF88,0 10px 28px #0009}50%{box-shadow:0 0 0 12px #7FE3FF00,0 10px 28px #0009}}
+#duef{width:100%;max-width:1000px;margin:6px 0 0;padding:8px 16px;border-radius:18px;background:#0E2A3A;border:4px solid #7FE3FF;color:#fff;font-size:clamp(24px,3.4vh,34px);font-weight:700;text-align:center}#duef b{color:#FFE07A}
 #due25{width:100%;max-width:1000px;margin:6px 0 0;padding:8px 16px;border-radius:18px;background:#3A1420;border:4px solid #FF8A8A;color:#fff;font-size:clamp(24px,3.4vh,34px);font-weight:700;text-align:center}#due25 b{color:#FFE07A}
 @keyframes g5glow{0%,100%{box-shadow:0 0 0 0 #FFD54A88,0 10px 28px #0009}50%{box-shadow:0 0 0 12px #FFD54A00,0 10px 28px #0009}}
 @keyframes g5sh{0%{left:-40%}60%,100%{left:120%}}@keyframes g5f{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
@@ -42,7 +51,7 @@ h2 span{display:inline-flex;align-items:center;justify-content:center;width:1.5e
 #bo25 .b5a{border-color:#FFD54A;background:#3A2E06}#bo25 .b5k{font-size:clamp(34px,5vh,48px);font-weight:700;color:#FFD54A;line-height:1;animation:b5k 1.6s ease-in-out infinite}#bo25 .b5c em{font-style:normal;font-size:clamp(16px,2.2vh,20px);color:#FFE9A8}
 @keyframes b5k{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 @media (max-width:520px){#bo25 .b5r{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){#go25,#go25::after,#go25 .g5f,#bo25 .b5k{animation:none}}
+@media (prefers-reduced-motion:reduce){#go25,#go25::after,#go25 .g5f,#bo25 .b5k,#gof,#gof::after,#gof .g5f{animation:none}}
 #bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:10px;background:linear-gradient(180deg,transparent,#000 40%)}
 #bar a{background:#1E1E1E;border:1px solid #4A4A4A;color:#F2F2F2;border-radius:99px;text-decoration:none;font-size:16px;padding:11px 20px}
 </style></head><body>
@@ -1539,7 +1548,7 @@ function scFetch(q,body,ms){
 /* 沒網路先存平板，連上網補送（同一筆有編號，伺服器不會重複存） */
 var SCBUSY=false,SCRES={};
 /* 2026-11-03 第四十二次 第 5 點：做到 一半 也 立刻 送（一樣 的 編號 ＝ 伺服器 蓋過去）＝ 佇列 裡 一樣 編號 的 舊 的 先 拿掉，只 送 最新 的 */
-function scQAdd(r){if(!r||!r.u)return;var Q=(scGet('q')||[]).filter(function(x){return x.u!==r.u});Q.push(r);scPut('q',Q.slice(-200));scFlush()}
+function scQAdd(r){if(!r||!r.u)return;if(scLiveCtx()&&r.id&&!scPk(r.id))r.lv=1;   /* 第四十五次：現場任務 沒有 打 密碼 的 成績（伺服器 看 老師 有沒有 開〔🔑 要 密碼〕）*/var Q=(scGet('q')||[]).filter(function(x){return x.u!==r.u});Q.push(r);scPut('q',Q.slice(-200));scFlush()}
 /* 做到 一半 ＝ 不 演 結束 畫面，只 送（o.part ＝ 一共 幾題；限時 遊戲 ＝ 999「沒有 玩完」）。頁面 正在 作答 的 時候 設 window.SCPARTF（回傳 o），切到 別的 畫面、關掉 分頁 ＝ 自己 送 */
 var SCPU='';function scPart(o){try{o=o||{};var m=o.m||'q',Q=o.qs||SCQ;if(!scLive()||!SCH||!SCPU||!Q.length||m==='mem'||m==='v'||m==='l'||Q.length>=(o.part||0))return;
   scQAdd({id:SCID,set:SCH.key(),name:SCH.name(),m:m,qs:Q,raw:Math.round(o.raw||0),fix:o.fix||0,mp:0,mw:0,sec:Math.round(o.sec||0),src:SCSRC,dev:SCDEV,u:SCPU,t:Date.now(),part:o.part})}catch(e){}}
@@ -1639,7 +1648,11 @@ function scWho(r){
 var SCPW=null;
 function scPk(id){var v='';try{v=sessionStorage.getItem('score_pks_'+id)||''}catch(e){}return v||scGet('pk_'+id)||''}
 function scPkSave(id,k,rem){try{sessionStorage.setItem('score_pks_'+id,k)}catch(e){}scPut('pk_'+id,rem?k:null);var H=scGet('qk')||[],B=H.filter(function(r){return r.id===id});if(B.length){scPut('qk',H.filter(function(r){return r.id!==id}));B.forEach(function(r){r.k=k});scPut('q',(scGet('q')||[]).concat(B).slice(-200));setTimeout(scFlush,300)}}   /* 第四十一次 第 3 點：密碼 對了 ➜ 之前 沒 送 進去 的 紀錄 補 送 */
-function scPwStep(id,done){if(/script\.test/.test(SCURL)&&!window.__SCORE_PW){done();return}   /* 量測 的 假 伺服器：別的 量測 不打 密碼（密碼 本身 在 score/_verify_pw.js 量，它 設 __SCORE_PW） */
+/* 2026-11-09 第四十五次 第 2-(4) 點：⚡ 現場任務 預設 不用 密碼（老師 在 大螢幕〔🔑 要 密碼〕才 要）＝ Firebase rooms/0班/lvpw；問不到（2.5 秒）＝ 不用 */
+function scLiveCtx(){return !!(window.SCLIVE||/[?&]live=/.test(location.search))}
+function scPwStep(id,done){if(scLiveCtx()&&!window.__SCLVASK){var LD=window.LDB,fin=false,go=function(np){if(fin)return;fin=true;clearTimeout(t);if(np)scPwStep0(id,done);else{scPut('lvnp_'+id,Date.now());done()}},t=setTimeout(function(){go(0)},window.__SCLVT||2500);
+   if(window.__SCLVPW!=null){go(window.__SCLVPW);return}if(!LD||!LD.on||!LD.on()){go(0);return}LD.get('rooms/0'+String(id).slice(0,3)+'/lvpw').then(function(v){go(v?1:0)},function(){go(0)});return}scPwStep0(id,done)}
+function scPwStep0(id,done){if(/script\.test/.test(SCURL)&&!window.__SCORE_PW){done();return}   /* 量測 的 假 伺服器：別的 量測 不打 密碼（密碼 本身 在 score/_verify_pw.js 量，它 設 __SCORE_PW） */
   SCPW={id:id,done:done,v:'',first:'',mode:'?',eye:false,rem:!!scGet('pk_'+id)};if(!SCH.on||!SCH.on())SCH.open();
   var ex='<span class="pwex">'+'ab123456'.split('').map(function(c,i){return '<i class="'+(i<2?'l':'d')+'" style="animation-delay:'+(i*.35).toFixed(2)+'s">'+c+'</i>'}).join('')+'</span>';
   SCH.box().innerHTML='<div class="sclog scpw"><h2>🔑 密碼</h2>'+
@@ -2167,6 +2180,10 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
 <script>var C25={END:1793808000000,off:0,now:function(){return (window.__C25NOW||Date.now())+C25.off},closed:function(){return C25.now()>=C25.END},
  tok:function(){try{return +localStorage.getItem('t25ok')>Date.now()}catch(e){return false}},
  srv:function(cb){if(window.__C25NOW||!window.fetch){cb&&cb();return}try{fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'}).then(function(r){var d=Date.parse(r.headers.get('Date')||'');if(d)C25.off=d-Date.now();cb&&cb()},function(){cb&&cb()})}catch(e){cb&&cb()}}};(function(){var h=function(){if(C25.closed()){var s=document.createElement('style');s.textContent='.c25{display:none!important}';document.head.appendChild(s)}};h();C25.srv(h)})();</script>
+<!-- 2026-11-26 第六十五次 第一件：〔🏁 期末 25 題 闖關〕（三年級、四年級 各自 的 fin.html）；期限 ＝ score/_cfin.js 的 DUE（老師 還 沒 給 ＝ 不 寫）-->
+
+
+<a id="gof" class="cfin3" href="../g3mid/fin.html"><span class="g5f">👉</span><span class="g5i">🏁</span><span class="g5x"><b>三年級　期末 25題闖關</b><em>請優先完成這一個任務！</em></span><span class="g5go">▶</span></a>
 <div id="due25" class="c25">📅 英語複習任務：<b>11 月 4 日 週三 晚上 11:59 前</b> 完成</div>
 <a id="go25" class="c25" href="../g3mid/home.html"><span class="g5f">👉</span><span class="g5i">🏠</span><span class="g5x"><b>三年級　25題闖關</b><em>請優先完成這一個任務！</em></span><span class="g5go">▶</span></a>
 <div id="bo25"><div class="b5t">⏰ 11月1日（星期日）晚上11:59以前</div><div class="b5r"><div class="b5c b5a"><span class="b5k">✖2</span><span>🏠 25題闖關</span><em>🪙金幣　⭐經驗值　兩倍</em></div><div class="b5c"><span class="b5k">✖1.5</span><span>🎮 其他主題和遊戲</span><em>🪙金幣　⭐經驗值　1.5倍</em></div></div></div>

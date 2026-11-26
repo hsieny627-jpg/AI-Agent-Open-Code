@@ -38,10 +38,10 @@ async function teacher(br, vp) {
   /* 2026-10-30 第三十四次 第 11 點：先 選 年級 ➜ 三張 大卡（有 新 成績 的 亮）➜ 點 一張 才 出 表 */
   n++; const cr0 = await p.evaluate(() => ({ g: [].map.call(document.querySelectorAll('[data-crg]'), b => b.textContent + (b.classList.contains('on') ? '*' : '')).join(), k: [].map.call(document.querySelectorAll('[data-crk]'), b => b.getAttribute('data-crk') + (b.classList.contains('new') ? '!' : '') + ':' + Math.round(b.getBoundingClientRect().height)).join(), t: document.querySelectorAll('.g3t').length,
     sm: [].filter.call(document.querySelectorAll('.crnav *,.crcards *'), x => [].some.call(x.childNodes, c => c.nodeType === 3 && c.textContent.trim()) && parseFloat(getComputedStyle(x).fontSize) < 18).length }));
-  if (!/三年級\*/.test(cr0.g) || !/四年級/.test(cr0.g) || !/^x!:\d+,h!:\d+,g!:\d+,v!:\d+$/.test(cr0.k) || cr0.t || cr0.sm || cr0.k.split(',').some(x => +x.split(':')[1] < 100)) e.push('〔課堂複習〕先 選 年級＋三張 大卡（有 新 成績 亮）不對 ' + JSON.stringify(cr0));
+  if (!/三年級\*/.test(cr0.g) || !/四年級/.test(cr0.g) || !/^x!:\d+,h!:\d+,f:\d+,g!:\d+,v!:\d+$/.test(cr0.k) || cr0.t || cr0.sm || cr0.k.split(',').some(x => +x.split(':')[1] < 100)) e.push('〔課堂複習〕先 選 年級＋三張 大卡（有 新 成績 亮）不對 ' + JSON.stringify(cr0));
   await p.click('[data-crk="g"]'); await p.waitForTimeout(250);
   n++; const cr1 = await p.evaluate(() => [].map.call(document.querySelectorAll('[data-crk]'), b => b.getAttribute('data-crk') + (b.classList.contains('new') ? '!' : '') + (b.classList.contains('on') ? '*' : '')).join());
-  if (cr1 !== 'x!,h!,g*,v!') e.push('點 遊戲 卡：那一張 不再 亮、其他 兩張 還 亮 ' + cr1);
+  if (cr1 !== 'x!,h!,f,g*,v!')   /* 第六十五次：多 一張 🏁 期末 25 題 闖關（還 沒 有 成績 ＝ 不 亮）*/ e.push('點 遊戲 卡：那一張 不再 亮、其他 兩張 還 亮 ' + cr1);
   /* ⚔️ 左右 對戰 卡（第五十四次）*/
   await p.click('[data-crk="v"]'); await p.waitForTimeout(300);
   n++; const vs = await p.evaluate(() => { const tr = [].find.call(document.querySelectorAll('.g3t tr'), t => /^01$/.test((t.children[0] || {}).textContent || '')); return { t: tr ? tr.innerText.replace(/\s+/g, ' ') : '', h: (document.querySelector('.fvhd') || {}).textContent || '' }; });

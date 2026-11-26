@@ -73,6 +73,7 @@ var SC = (function () {
     var m = SETRE.exec(String(set)); if (!m) return { k: '', t: '' };
     var x = m[2];
     if (x.charAt(0) === 'u') return { k: 'tq', t: '📝 複習題' };
+    if (x === 'gm' && /_(g3f|g4f)-/.test(String(set))) return { k: 'fin', t: '🏁 期末 複習' };   /* 2026-11-26 第六十五次：🏁 期末 25 題 闖關 */
     if (x === 'gm' && /_mt-/.test(String(set))) return { k: 'mt', t: '📝 四年級 複習' };   /* 2026-10-27 第三十次 2-(2)：改名 */   /* 2026-10-19 第十三次 3(11) */
     if (x === 'gm' && /_(g3m|c[123])-/.test(String(set))) return { k: 'g3c', t: '🏫 三年級 複習' };   /* 2026-10-26 第二十七次 第 1 點：三年級 複習（g3m）、課堂複習 1～3（c1～c3） */
     if (x === 'gm') return { k: 'game', t: '🎮 遊戲' };
@@ -106,7 +107,7 @@ var SC = (function () {
   function mean(a) { if (!a.length) return null; var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s / a.length; }
 
   /* 一題的紀錄：[答對 1/0, 選了第幾個（0 ＝ 正解，-1 ＝ 時間到）, 用了幾秒, 秒按 1/0, 剩下秒數 ÷ 總秒數] */
-  function xN(set) { var m = /_(g3m|mt)-[xnhg](25|50)$/.exec(String(set)); return m ? +m[2] : 0; }   /* 2026-10-30 第三十四次：h25 ＝ 🏠 25 題 闖關（回家）*/   /* 📝 25／50 題 挑戰 的 題數（2026-10-29：n25／n50 ＝ 新 25／新 50）*/
+  function xN(set) { var m = /_(g3m|mt|g3f|g4f)-[xnhgf](25|50)$/.exec(String(set)); return m ? +m[2] : 0; }   /* 2026-11-26 第六十五次：＋🏁 期末 25 題 闖關（g3gm_g3f-f25、g4gm_g4f-f25）*/   /* 2026-10-30 第三十四次：h25 ＝ 🏠 25 題 闖關（回家）*/   /* 📝 25／50 題 挑戰 的 題數（2026-10-29：n25／n50 ＝ 新 25／新 50）*/
   /* 2026-10-29 第三十三次：🔓 句子 解碼 任務「一個 字 一個 字 算」：答錯 的 題目 第 5 格 ＝ 放對 幾成（其他 答錯 ＝ 0）➜ 答對 題數 ＋ 放對 幾成 */
   function xOk(Q) { var k = 0; for (var i = 0; i < Q.length; i++) k += Q[i][0] ? 1 : Q[i][4]; return k; }
   function s100(qs) {
@@ -164,7 +165,7 @@ var SC = (function () {
     var ok = 0, f = 0; for (i = 0; i < Q.length; i++) { ok += Q[i][0]; f += Q[i][3]; }
     var t = +o.t; if (!(t > now - 30 * DAY && t < now + 5 * 6e4)) t = now;   /* 平板時間不對就用伺服器時間；沒網路補送的照當時 */
     return { t: t, id: c.id, g: c.g, cls: c.cls, seat: c.seat, set: set, name: String(o.name || '').slice(0, 60), m: m, n: Q.length, ok: ok,
-      acc: noQ(m) ? null : Math.round(ok / Q.length * 100), s: noQ(m) ? null : xN(set) ? Math.min(100, Math.round(xOk(Q) * 1000 / (o.lc === 1 && !/-h25$/.test(set) ? Q.length : xN(set))) / 10) : s100(Q),   /* 2026-11-01 第三十八次 第 7 點：⚡ 現場任務（lc:1）＝ 一律 正確率（答了 幾題 就 算 那幾題；提早 結束 也 公平）*/   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰 ＝ 答對 一題 4／2 分（沒 做完 的 算 0 分）*/ fix: lim(o.fix, 0, 999),
+      acc: noQ(m) ? null : Math.round(ok / Q.length * 100), s: noQ(m) ? null : xN(set) ? Math.min(100, Math.round(xOk(Q) * 1000 / (o.lc === 1 && !/-[hf]25$/.test(set) ? Q.length : xN(set))) / 10) : s100(Q),   /* 2026-11-01 第三十八次 第 7 點：⚡ 現場任務（lc:1）＝ 一律 正確率（答了 幾題 就 算 那幾題；提早 結束 也 公平）*/   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰 ＝ 答對 一題 4／2 分（沒 做完 的 算 0 分）*/ fix: lim(o.fix, 0, 999),
       mp: m === 'mem' ? lim(o.mp, 0, 999) : 0, mw: m === 'mem' ? lim(o.mw, 0, 9999) : 0, sec: m === 'l' ? 0 : lim(o.sec, 0, 3600),
       raw: lim(o.raw, 0, 1e8), fast: f,
       src: o.src === 'home' ? 'home' : 'school', dev: String(o.dev || '').replace(/[^\w]/g, '').slice(0, 12), u: String(o.u || '').replace(/[^\w]/g, '').slice(0, 24), qs: Q, x: false,
@@ -549,7 +550,7 @@ var SC = (function () {
   /* 🎉 加倍 時段（2026-10-26 第二十六次 第 2-4 點，老師選 B 簡單版：班級＋時間＋✖＋任務，不挑學生）：
      老師看板〔🎁 全班 獎勵〕最上面：〔🟢 全開〕＝ 全部班級、全部任務；〔⛔ 全關〕；〔⚙ 照 我 的 設定〕＝ 勾 的 班級、勾 的 任務（類別）。都 只在 從～到 這段 時間。
      答對 賺 的 練習 金幣 ✖ k（多出來 的 不算 進「一天 最多」）、做完 一次 的 經驗值 ✖ x。正確率、分數、排行榜 不變。伺服器 存 在 指令碼屬性 BOOST */
-  var BOOST = null, BOK = [1, 1.5, 2], BCAT = ['game', 'tq', 'mt', 'r1', 'l', 'lv', 'g3c'];
+  var BOOST = null, BOK = [1, 1.5, 2], BCAT = ['game', 'tq', 'mt', 'r1', 'l', 'lv', 'g3c', 'fin'];
   function bstClean(b) { b = b || {}; var m = b.m === 'all' || b.m === 'set' ? b.m : 'off', f = Math.round(+b.from || 0), t = Math.round(+b.to || 0);
     return { m: m, k: BOK.indexOf(+b.k) >= 0 ? +b.k : 1, x: BOK.indexOf(+b.x) >= 0 ? +b.x : 1, h: BOK.indexOf(+b.h) >= 0 ? +b.h : 1, from: f, to: t > f ? t : 0,
       cls: (b.cls || []).map(String).filter(function (c) { return /^\d{3}$/.test(c); }).slice(0, 40), cats: (b.cats || []).map(String).filter(function (c) { return BCAT.indexOf(c) >= 0; }) }; }
@@ -557,7 +558,7 @@ var SC = (function () {
   /* 這一筆（或 這一班、這個 時間）有沒有 加倍：回傳 [金幣 倍數, 經驗值 倍數] */
   function bstAt(cls, t, set, B) { B = B || BOOST; if (!B || B.m === 'off' || !B.to || t < B.from || t >= B.to) return [1, 1];
     /* 2026-10-31 第三十五次 第 9 點：🏠 25 題 闖關（…-h25）自己 的 倍數 h（金幣、經驗值 一樣；有 設 ＝ 不管 ③ 任務 勾 了 什麼）*/
-    var h25 = set != null && B.h > 1 && /-h25$/.test(String(set));
+    var h25 = set != null && B.h > 1 && /-[hf]25$/.test(String(set));
     if (B.m === 'set') { if (B.cls.indexOf(String(cls)) < 0) return [1, 1]; if (!h25 && set != null && B.cats.length && B.cats.indexOf(cat(set).k) < 0) return [1, 1]; }
     return h25 ? [B.h, B.h] : [B.k, B.x]; }
   /* 平板 的 金色 橫幅：這一班 現在 有沒有 加倍 */
