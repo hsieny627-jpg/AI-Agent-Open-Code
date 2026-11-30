@@ -267,3 +267,5 @@ const WH = require('./_section').indexHTML({
 fs.writeFileSync(path.join(DIR, 'index.html'), WH, 'utf8');
 require('../go25/_build_fin.js')();   /* 2026-11-26 第六十五次：🏁 期末 25 題 闖關 QR 頁（go25/fin.html）跟著 總首頁 一起 build */
 console.log('已產生 index.html（首頁）：三年級、四年級各 9 項（words/_grades.js）');
+/* 2026-11-30 第六十六次：老師 審查 頁（期末 闖關 動畫＋題目＋答案）跟著 一起 做 */
+require('../review/_build.js');

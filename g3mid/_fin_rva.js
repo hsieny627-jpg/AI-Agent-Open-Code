@@ -2,7 +2,7 @@
  * 規格 ＝ g3mid/CLAUDE.md「🔒 永久原則 6」（一頁 一個 重點、英文 唸 兩遍、每個 英文 字 正下方 中文、整句 中文＋💡；突擊 測驗 ≧ 8 題 ≧ 4 種，現在 QON 關著）。
  * 格式 ＝ g3mid/_rva_lib.js 最上面。嚴禁 洩題：考卷 的 人名（BAN）不 用；句子、字、形式 都 跟 考卷 不一樣。 */
 const D = require('./_data.js'), F = D.FIN, I = F.ART.ICON;
-const GL = Object.assign({}, D.GL, { o: '小寫', t: '小寫', s: '小寫', y: '小寫', n: '小寫', p: '小寫', q: '小寫', u: '小寫', v: '小寫', w: '小寫', z: '小寫', x: '小寫', r: '小寫', b: '小寫', d: '小寫', e: '小寫', j: '小寫', i: '小寫', g: '小寫', l: '小寫', f: '小寫', c: '小寫', a: '小寫', h: '小寫', k: '小寫', m: '小寫' });
+const GL = Object.assign({}, D.GL, { o: '小寫', t: '小寫', s: '小寫', y: '小寫', n: '小寫', p: '小寫', q: '小寫', u: '小寫', v: '小寫', w: '小寫', z: '小寫', x: '小寫', r: '小寫', b: '小寫', d: '小寫', e: '小寫', j: '小寫', g: '小寫', l: '小寫', f: '小寫', c: '小寫',  h: '小寫', k: '小寫', m: '小寫' });
 const PH = { 'santa claus': '耶誕老人', 'christmas tree': '耶誕樹', "don't be": '別', 'how old': '幾歲', 'years old': '歲' };
 const L = (a, b) => [[a, '大寫'], [b, '小寫']];
 const ANI = [
@@ -26,20 +26,20 @@ const ANI = [
   { at: 2, ty: 'tf', q: "She's strong. ＝ She is strong.", ok: true, en: 'She is strong.', z: '她 很 強壯。', why: 'She’s ＝ She is' }] },
 /* 🔨 字母 打地鼠：聽 第一個 音 ➜ 第一個 字母（N～Z、第 3、4 課 的 字）*/
 { id: 'q1', ic: '🔨', nm: '字母 打地鼠', sc: [
-  { h: '先 聽 第一個 音', pic: '🦓', big: 'Z', en: 'zebra', z: '斑馬：第一個 字母 Z z', n: '先 聽 第一個 音 /z/（蜜蜂 嗡嗡 聲）➜ 字母 Z' },
+  { h: '先 聽 第一個 音', pic: '0️⃣', big: 'Z', en: 'zero', z: '零：第一個 字母 Z z', n: '先 聽 第一個 音 /z/（蜜蜂 嗡嗡 聲）➜ 字母 Z' },
   { h: 'S 和 Z', pic: I.sad, big: 'S', en: 'sad', z: '難過的：第一個 字母 S s', n: 'S 像 蛇 嘶嘶 聲（喉嚨 不 震動）；Z 像 蜜蜂 嗡嗡 聲（喉嚨 震動）' },
   { h: 'T 和 D', pic: I.tall, big: 'T', en: 'tall', z: '高的：第一個 字母 T t', n: '/t/ 舌頭 碰 牙齒 後面 噴 一口 氣；D 喉嚨 會 震動' },
   { h: 'N 和 M', pic: '9️⃣', big: 'N', en: 'nine', z: '九：第一個 字母 N n', n: 'N 嘴巴 開開、鼻子 出聲；M 嘴巴 閉起來 嗯' },
-  { h: 'W 和 V', pic: '🪟', big: 'W', en: 'window', z: '窗戶：第一個 字母 W w', n: 'W 嘴巴 嘟 圓圓；V 上 牙 輕 咬 下唇' }],
+  { h: 'W 和 V', pic: '🕸️', big: 'W', en: 'web', z: '蜘蛛網：第一個 字母 W w', n: 'W 嘴巴 嘟 圓圓；V 上 牙 輕 咬 下唇' }],
  qz: [
   { at: 0, ty: 'hear', s: 'yes', o: ['y', 'j', 'i', 'v'], en: 'yes', z: '是的', why: 'yes 第一個 音 ➜ 字母 y' },
   { at: 2, ty: 'hear', s: 'ten', o: ['t', 'd', 'f', 'l'], en: 'ten', z: '十', why: 'ten ➜ t（噴 一口 氣）' },
   { at: 1, ty: 'hear', s: 'seven', o: ['s', 'z', 'c', 'x'], en: 'seven', z: '七', why: 'seven ➜ s（蛇 嘶嘶 聲）' },
-  { at: 4, ty: 'hear', s: 'vest', o: ['v', 'w', 'f', 'b'], en: 'vest', z: '背心', why: 'vest ➜ v（上 牙 咬 下唇、喉嚨 震動）' },
-  { at: 1, ty: 'hear2', s: 'sad', o: ['s', 'z', 'c', 'x'], p: [I.sad, '🦓', '🐂', '🪟'], en: 'sad', z: '難過的', why: 'sad 是 s 開頭' },
-  { at: 2, ty: 'hear2', s: 'tired', o: ['t', 'd', 'f', 'l'], p: [I.tired, '🦊', '🐷', '👸'], en: 'tired', z: '疲累的', why: 'tired 是 t 開頭' },
+  { at: 4, ty: 'hear', s: 'van', o: ['v', 'w', 'f', 'b'], en: 'van', z: '廂型車', why: 'van ➜ v（上 牙 咬 下唇、喉嚨 震動）' },
+  { at: 1, ty: 'hear2', s: 'sad', o: ['s', 'z', 'c', 'x'], p: [I.sad, '0️⃣', '🐂', '🕸️'], en: 'sad', z: '難過的', why: 'sad 是 s 開頭' },
+  { at: 2, ty: 'hear2', s: 'tired', o: ['t', 'd', 'f', 'l'], p: [I.tired, '🦊', '🐼', '🐃'], en: 'tired', z: '疲累的', why: 'tired 是 t 開頭' },
   { at: 3, ty: 'tf', s: 'nine', q: 'The first letter is M.', ok: false, en: 'nine', z: '九', why: 'nine 第一個 字母 是 N，不是 M' },
-  { at: 0, ty: 'tf', s: 'zebra', q: 'The first letter is Z.', ok: true, en: 'zebra', z: '斑馬', why: 'zebra 第一個 音 /z/ ➜ Z' },
+  { at: 0, ty: 'tf', s: 'zoo', q: 'The first letter is Z.', ok: true, en: 'zoo', z: '動物園', why: 'zoo 第一個 音 /z/ ➜ Z' },
   { at: 2, ty: 'ord', s: 'ten', w: ['t', 'e', 'n'], x: ['d'], en: 'ten', z: '十', why: '先 聽 第一個 音 /t/ ➜ t' }] },
 /* ⛏️ 挖礦 寫字母：先 點 圖，再 寫 第一個 字母（大寫 頂天 立地、小寫 g j p q y 尾巴 往下）*/
 { id: 'q4', ic: '⛏️', nm: '挖礦 寫字母', sc: [
@@ -52,7 +52,7 @@ const ANI = [
   { at: 2, ty: 'hear', s: 'ten', o: ['T', 'F', 'I', 'L'], en: 'ten', z: '十', why: 'ten ➜ T' },
   { at: 3, ty: 'hear', s: 'yes', o: ['y', 'j', 'g', 'v'], en: 'yes', z: '是的', why: 'yes ➜ y（尾巴 往下）' },
   { at: 0, ty: 'hear2', s: 'six', o: ['s', 'z', 'c', 'x'], p: ['6️⃣', '🦓', '🐷', '🦊'], en: 'six', z: '六', why: 'six 是 s 開頭' },
-  { at: 0, ty: 'tf', s: 'up', q: 'The first letter is O.', ok: false, en: 'up', z: '向上', why: 'up 第一個 字母 是 U' },
+  { at: 0, ty: 'tf', s: 'uncle', q: 'The first letter is O.', ok: false, en: 'uncle', z: '叔叔', why: 'uncle 第一個 字母 是 U' },
   { at: 1, ty: 'tf', s: 'seven', q: 'The first letter is S.', ok: true, en: 'seven', z: '七', why: 'seven ➜ S' },
   { at: 2, ty: 'mc', q: 'T ➜ ?', o: ['t', 'f', 'l', 'i'], en: 'T t', atk: L('T', 't'), z: 'T 的 小寫 是 t', why: 't 中間 一橫' },
   { at: 3, ty: 'mc', q: 'Y ➜ ?', o: ['y', 'v', 'j', 'g'], en: 'Y y', atk: L('Y', 'y'), z: 'Y 的 小寫 是 y', why: '小寫 y 的 尾巴 往下' },
@@ -90,7 +90,7 @@ const ANI = [
   { at: 4, ty: 'mc', q: 't_red', o: ['i', 'e', 'a', 'o'], en: 'tired', z: '疲累的', why: 'tired 中間 是 i' },
   { at: 4, ty: 'spot', w: ['a', 'n', 'g', 'r', 'i'], bad: 4, fix: 'y', en: 'angry', z: '生氣的', why: 'angry 最後 是 y' },
   { at: 0, ty: 'tf', q: 'tall ＝ t a l l', ok: true, en: 'tall', z: '高的', why: 'tall 兩個 l' },
-  { at: 3, ty: 'hear', s: 'happy', o: ['happy', 'hippy', 'hoppy', 'happen'], en: 'happy', z: '快樂的', why: '聽 a 的 聲音 ㄝㄚ' }] },
+  { at: 3, ty: 'hear', s: 'happy', o: ['happy', 'hippo', 'hoppy', 'happen'], en: 'happy', z: '快樂的', why: '聽 a 的 聲音 ㄝㄚ' }] },
 /* 🌱 皮克敏 搬字：is／am／are、not、can */
 { id: 'q7', ic: '🌱', nm: '皮克敏 搬字', sc: [
   { h: 'I 配 am', pic: '🙋', en: 'I am tall.', z: '我 很 高。', n: 'I ➜ am（I’m）' },
@@ -171,13 +171,29 @@ const ANI = [
   { at: 0, ty: 'dec', en: "He's tall.", x: ['她', '矮的'], z: '他 很 高。', why: 'He ＝ 他；tall ＝ 高的' },
   { at: 1, ty: 'spot', w: ['She', 'is', 'thin', 'tall.'], bad: 3, fix: '', en: 'She is thin.', z: '她 很 瘦。', why: '聽到 的 只有 thin' },
   { at: 2, ty: 'ord', w: ["I'm", 'angry.'], x: ['are'], en: "I'm angry.", z: '我 在 生氣。', why: 'I’m ➜ angry' },
-  { at: 1, ty: 'mc', q: 'Rosa is thin. ➜ ___ is thin.', o: ['She', 'He', 'I', 'You'], en: 'She is thin.', z: '她 很 瘦。', why: 'Rosa 是 女生 ➜ She' }] }
+  { at: 1, ty: 'mc', q: 'Rosa is thin. ➜ ___ is thin.', o: ['She', 'He', 'I', 'You'], en: 'She is thin.', z: '她 很 瘦。', why: 'Rosa 是 女生 ➜ She' }] },
+  /* 👂 開頭 的 音 一樣 嗎？（第六十六次 新 關：考卷 Listen and Mark O or X 的 能力；字 跟 考卷 不一樣）*/
+{ id: 'gs', ic: '👂', nm: '開頭 的 音', sc: [
+  { h: '只 聽 第一個 音', pic: '👂', en: 'pen', z: '筆：第一個 音 /p/', n: '先 只 聽 最 前面 的 那 一個 音，後面 的 先 不管' },
+  { h: '一樣 ➜ ⭕ Same', pic: '🐼', en: 'pizza, panda', z: '披薩、熊貓：都 是 /p/ 開頭 ➜ 一樣', n: '兩個 字 第一個 音 一樣 ＝ ⭕ Same' },
+  { h: '不一樣 ➜ ❌ Different', pic: '🛏️', en: 'pen, bed', z: '筆 /p/、床 /b/ ➜ 不一樣', n: '/p/ 噴 一口 氣、/b/ 喉嚨 震動：聽起來 很 像，其實 不一樣' },
+  { h: 'V 和 F', pic: '🚐', en: 'van, fan', z: '廂型車 /v/、扇子 /f/ ➜ 不一樣', n: 'v 喉嚨 震動；f 只 有 風 的 聲音' },
+  { h: 'Y 和 W', pic: '🐃', en: 'yak, web', z: '犛牛 /j/、蜘蛛網 /w/ ➜ 不一樣', n: 'y 嘴巴 扁扁 像 一；w 嘴巴 嘟 圓 像 ㄨ' }],
+ qz: [
+  { at: 1, ty: 'tf', s: 'zoo. zero.', q: 'Same', ok: true, en: 'zoo, zero', z: '動物園、零', why: '都 是 /z/ 開頭' },
+  { at: 2, ty: 'tf', s: 'boy. panda.', q: 'Same', ok: false, en: 'boy, panda', z: '男孩、熊貓', why: 'boy /b/、panda /p/ ➜ 不一樣' },
+  { at: 3, ty: 'tf', s: 'van. fan.', q: 'Same', ok: false, en: 'van, fan', z: '廂型車、扇子', why: 'van /v/、fan /f/ ➜ 不一樣' },
+  { at: 4, ty: 'tf', s: 'yak. yarn.', q: 'Same', ok: true, en: 'yak, yarn', z: '犛牛、毛線', why: '都 是 /j/ 開頭' },
+  { at: 0, ty: 'hear', s: 'pen', o: ['p', 'b', 'd', 'q'], en: 'pen', z: '筆', why: 'pen 第一個 音 /p/ ➜ p' },
+  { at: 3, ty: 'hear', s: 'van', o: ['v', 'f', 'w', 'b'], en: 'van', z: '廂型車', why: 'van ➜ v' },
+  { at: 4, ty: 'mc', q: 'web ➜ ?', o: ['w', 'y', 'v', 'u'], en: 'web', z: '蜘蛛網', why: 'web 第一個 字母 是 w' },
+  { at: 2, ty: 'ord', w: ['p', 'e', 'n'], x: ['b'], en: 'pen', z: '筆', why: '先 聽 第一個 音 /p/ ➜ p' }] }
 ];
 /* ✂️ spot 的 fix 不可以 空 ➜ 換 一題（上面 q2 最後 第二 題）*/
 ANI.forEach(a => a.qz = a.qz.filter(q => !(q.ty === 'spot' && !q.fix)));
 const R = require('./_rva_lib.js').mk(GL, PH, F.BAN, null)(ANI);
 /* 第二次 看 只 留 的 重點 頁（第幾頁，0 開始）*/
-const KEY = { dc: [1, 3, 5], q1: [1, 2], q4: [1, 3], q5: [1, 2], q6: [1, 3], q7: [2, 3], q8: [1, 4], q10: [1, 3], q3: [2, 4], q2: [0, 1] };
+const KEY = { dc: [1, 3, 5], q1: [1, 2], q4: [1, 3], q5: [1, 2], q6: [1, 3], q7: [2, 3], q8: [1, 4], q10: [1, 3], q3: [2, 4], q2: [0, 1], gs: [1, 2] };
 R.list.forEach(a => { const k = KEY[a.id]; if (!k) R.err.push('期末 第二次 看 的 重點 頁 沒有 設：' + a.id); else { if (k.some(i => i < 0 || i >= a.sc.length)) R.err.push('期末 重點 頁 超出：' + a.id); a.key = k; } });
 F.GM.forEach(g => { if (!R.list.some(a => a.id === g.id)) R.err.push('期末 這一關 沒有 秒懂 動畫：' + g.id); });
 module.exports = R;

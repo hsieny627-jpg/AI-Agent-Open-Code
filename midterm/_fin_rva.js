@@ -2,7 +2,7 @@
  * 規格 ＝ g3mid/CLAUDE.md「🔒 永久原則 6」；格式 ＝ g3mid/_rva_lib.js 最上面。考卷 的 人名（BAN）不 用；句子、形式 都 跟 考卷 不一樣。 */
 const D = require('./_data.js'), F = D.FIN4;
 const GL = Object.assign({}, D.GL, { g: '小寫', c: '小寫', v: '小寫', f: '小寫', z: '小寫', s: '小寫', j: '小寫', w: '小寫', x: '小寫', same: '一樣', different: '不一樣',
-  'jack-o’-lantern': '南瓜燈', "jack-o'-lantern": '南瓜燈', 'trick-or-treating': '要糖果', kitchen: '廚房', bedroom: '臥室', bathroom: '浴室', in: '在', the: '', 'it’s': '它是', not: '不', bath: '洗澡' });
+  'jack-o’-lantern': '南瓜燈', "jack-o'-lantern": '南瓜燈', 'trick-or-treating': '要糖果', kitchen: '廚房', bedroom: '臥室', bathroom: '浴室', in: '在', the: '這間', 'it’s': '它是', not: '不', bath: '洗澡' });
 const PH = { 'living room': '客廳', 'dining room': '飯廳', 'tea time': '下午茶時間', 'help yourself': '自便', 'come in': '進來', 'trick or treat': '不給糖就搗蛋', 'good afternoon': '午安' };
 const ANI = [
 /* 🔓 句子 解碼：哪裡、在、養、萬聖節 */
@@ -130,16 +130,16 @@ const ANI = [
   { h: '房間 的 字', pic: '🍳', en: 'kitchen', z: '廚房', n: 'k i t ch e n：t 不 發音（灰色）' },
   { h: '兩個 字 黏 起來', pic: '🛏️', en: 'bedroom', z: '臥室', n: 'bed（床）＋ room（房間）' },
   { h: '寵物 的 字', pic: '🐢', en: 'turtle', z: '烏龜', n: 'tur ＋ tle：ur ＝ ㄜㄦ' },
-  { h: '萬聖節 的 字', pic: '👻', en: 'ghost', z: '鬼', n: 'gh 的 h 不 發音' }],
+  { h: '寵物 的 字', pic: '🐟', en: 'fish', z: '魚', n: 'f ➜ i ➜ sh：s ＋ h 合起來 一個 聲音' }],
  qz: [
   { at: 0, ty: 'mc', q: 'ki_chen', o: ['t', 'd', 'c', 'k'], en: 'kitchen', z: '廚房', why: 'kitchen 有 一個 不 發音 的 t' },
   { at: 1, ty: 'mc', q: 'bed_oom', o: ['r', 'l', 'w', 'n'], en: 'bedroom', z: '臥室', why: 'bed ＋ room' },
   { at: 2, ty: 'mc', q: 't_rtle', o: ['u', 'a', 'e', 'i'], en: 'turtle', z: '烏龜', why: 'tur ＝ t u r' },
-  { at: 3, ty: 'mc', q: 'g_ost', o: ['h', 'o', 'a', 'w'], en: 'ghost', z: '鬼', why: 'gh：h 不 發音' },
+  { at: 3, ty: 'mc', q: 'fi_h', o: ['s', 'c', 'z', 'x'], en: 'fish', z: '魚', why: 'fish ＝ f i sh' },
   { at: 1, ty: 'ord', w: ['b', 'a', 't', 'h'], x: ['d'], en: 'bath', z: '洗澡', why: 'bath ＋ room ＝ bathroom' },
   { at: 2, ty: 'ord', w: ['r', 'a', 'b', 'b', 'i', 't'], en: 'rabbit', z: '兔子', why: 'rabbit 兩個 b' },
   { at: 0, ty: 'spot', w: ['b', 'i', 'r', 'b'], bad: 3, fix: 'd', en: 'bird', z: '鳥', why: 'bird 最後 是 d' },
-  { at: 3, ty: 'tf', q: 'spider ＝ s p i d e r', ok: true, en: 'spider', z: '蜘蛛', why: 's p i d e r' }] },
+  { at: 3, ty: 'tf', q: 'fish ＝ f i s h', ok: true, en: 'fish', z: '魚', why: 'f i s h' }] },
 /* 🧩 對話 工廠 */
 { id: 'm10', ic: '🧩', nm: '對話 工廠', sc: [
   { h: 'you ➜ are', pic: '👉', en: 'Where are you?', z: '你 在 哪裡？', n: 'you 配 are' },

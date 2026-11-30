@@ -396,7 +396,11 @@ Object.keys(XBF).forEach(id => XBF[id].forEach(c => { if (id !== 'dc') [c.say, c
 XBF.m1.forEach(c => SAYM.push(c.w)); XBF.m5.forEach(c => SAYM.push(c.say));
 Object.keys(FIN.PAS).forEach(k => FIN.PAS[k].t.forEach(x => { SAY.push(x); SAYS.push(x); }));
 XBF.dc.forEach(q => { SAYS.push(q.en); q.t.forEach((p, i) => { let w = p[0].replace(/[.?!,]+$/, ''); if (/^['’]/.test(w) && i > 0) w = q.t[i - 1][0].replace(/[.?!,]+$/, '') + w; if (/[A-Za-z]/.test(w)) SAYS.push(w); }); });
-const XORDF = []; ['dc', 'm1', 'm2', 'm5', 'm3', 'm6', 'm8', 'm11', 'm7', 'm10', 'm12'].forEach(id => XBF[id].forEach((q, j) => XORDF.push([id, j])));
+/* 2026-11-30 第六十六次：退休 的 題目 ＝ off（不 再 出）；第六十五次 的 題號 不 變，新 的 接 在 最 後面 */
+{ const SRC = { m1: FIN.X1, m2: FIN.X2, m5: FIN.X5, m7: FIN.X7, m10: FIN.X10 }; Object.keys(FIN.OFFQ).forEach(id => XBF[id].forEach((q, j) => { if (FIN.OFFQ[id](SRC[id][j])) q.off = 1; })); }
+const XORDF = []; ['dc', 'm1', 'm2', 'm5', 'm3', 'm6', 'm8', 'm11', 'm7', 'm10', 'm12'].forEach(id => XBF[id].slice(0, FIN.N65[id]).forEach((q, j) => XORDF.push([id, j])));
+['dc', 'm1', 'm2', 'm5', 'm3', 'm6', 'm8', 'm11', 'm7', 'm10', 'm12'].forEach(id => XBF[id].forEach((q, j) => { if (j >= FIN.N65[id]) XORDF.push([id, j]); }));
+{ const sp = XBF.m7.filter(q => !q.off).map(q => q.spell).filter(w => FIN.SPELL.indexOf(w) < 0); if (sp.length) throw new Error('四年級 期末 拼字 不是 Lesson 3、4 Words：' + sp.join('、')); }
 /* 🔓 解碼 秘笈（Lesson 3：Where’s ＝ Where is；Lesson 4：don’t ＝ do not）：每個 英文 字 正下方 中文＋圖示 */
 const ICF = { Where: '❓', '’s': '＝', '’m': '＝', is: '＝', are: '＝', I: '🙋', you: '👉', your: '👉', She: '👧', He: '👦', mom: '👩', in: '➡️', 'the kitchen.': '🍳', 'the bedroom.': '🛏️', 'the living room.': '🛋️', Do: '❓', have: '🤲', a: '1️⃣', 'dog?': '🐶', 'cat.': '🐱', Yes: '✅', 'Yes,': '✅', 'No,': '❌', 'don’t.': '🚫', 'do.': '✅', Happy: '😄', 'Halloween!': '🎃' };
 const tkF = s => s.split(' ').map(p => { const [e, z] = p.split('|'), en = e.replace(/_/g, ' ').replace(/'/g, '’'); return [en, z, ICF[en] || ICF[en.replace(/[.,?!]+$/, '')] || '']; });

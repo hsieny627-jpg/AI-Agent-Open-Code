@@ -117,8 +117,8 @@ Object.keys(SITES).forEach(dir => {
   { const F = G3.FIN, ADJZ = { tall: '高', short: '矮', strong: '強壯', thin: '瘦', tired: '疲累', angry: '生氣', happy: '快樂', sad: '難過' },
       SCF = { reach: '拿不到 ➜ 高 的 來 幫忙', hungry: '肚子 餓', merry: '耶誕 快樂', maketree: '一起 做 耶誕樹', tryagain: '再 試 一次', howfine: '你 好 嗎？我 很 好', goodjob: '做得好' },
       scz = k => SCF[k] || (ADJZ[k.slice(0, -1)] ? ADJZ[k.slice(0, -1)] + ' 的 ' + (k.slice(-1) === 'B' ? '男生' : '女生') : k),
-      qF = (id, c) => id === 'q6' && c.ctx === 'pic' ? '🧱 看 圖 拼字：' + c.want : id === 'q10' && c.sl ? '🔊 聽 3 個 字母：' + c.code : qOf(id, c),
-      oF = (id, c) => id === 'q2' ? c.o.map(x => scz(x.sc)) : id === 'q10' && c.sl ? c.o : oOf(id, c);
+      qF = (id, c) => id === 'gs' ? '🔊 ' + c.a + '、' + c.b + '：開頭 的 音 一樣 嗎？' : id === 'q6' && c.ctx === 'pic' ? '🧱 看 圖 拼字：' + c.want : id === 'q10' && c.sl ? '🔊 聽 3 個 字母：' + c.code : qOf(id, c),
+      oF = (id, c) => id === 'gs' ? c.o.map(x => x === 'same' ? '⭕ 一樣' : '❌ 不一樣') : id === 'q2' ? c.o.map(x => scz(x.sc)) : id === 'q10' && c.sl ? c.o : oOf(id, c);
     put('g3gm_g3f-f25', { name: '🏁 三年級 期末｜🏁 期末 25 題 闖關', qs: F.XORDF.map(([id, j]) => { const g = F.GM.filter(x => x.id === id)[0] || { ic: '🔓' }, c = F.XF[id][j];
       return { k: 'g', kn: '🏁 三年級 期末', q: txt(g.ic + ' ' + qF(id, c)), o: oF(id, c).map(x => txt(String(x))), h: txt(c.zh || ''), ae: c.en || '' }; }) }); }
   [25, 50].forEach(N => put('g3gm_g3m-x' + N, { name: '🏫 三年級 複習｜📝 ' + N + ' 題 挑戰', qs: G3.XORD.map(([id, j]) => { const g = G3.GAMES.filter(x => x.id === id)[0] || { ic: '🔓' }, c = G3.XB[id][j]; return { k: 'g', kn: '🏫 三年級 複習', q: txt(g.ic + ' ' + qOf(id, c)), o: oOf(id, c).map(x => txt(String(x))), h: txt(c.zh || ''), ae: c.en || '' }; }) }));   /* 2026-10-28：照 XORD */

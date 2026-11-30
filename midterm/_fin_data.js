@@ -45,15 +45,27 @@ const DC = [
 const X1 = [[1, 'gum', '🍬', '口香糖', 'g', 'cj'], [1, 'cap', '🧢', '帽子', 'c', 'gj'], [1, 'vet', '🐾', '獸醫', 'v', 'fw'], [1, 'sun', '☀️', '太陽', 's', 'zx'],
   [1, 'gas', '⛽', '瓦斯', 'g', 'cj'], [1, 'fox', '🦊', '狐狸', 'f', 'vw'], [0, 'cop', '👮', '警察', 'c', 'gj'], [0, 'van', '🚐', '廂型車', 'v', 'fw'],
   [0, 'zip', '🤐', '拉鍊', 'z', 'sx'], [0, 'sit', '🪑', '坐下', 's', 'zx'], [0, 'girl', '👧', '女孩', 'g', 'cj'], [0, 'five', '5️⃣', '五', 'f', 'vw'],
-  [0, 'zebra', '🦓', '斑馬', 'z', 'sx'], [0, 'cat', '🐱', '貓', 'c', 'gj'], [0, 'vest', '🦺', '背心', 'v', 'fw'], [0, 'six', '6️⃣', '六', 's', 'zx']];
+  [0, 'zebra', '🦓', '斑馬', 'z', 'sx'], [0, 'cat', '🐱', '貓', 'c', 'gj'], [0, 'vest', '🦺', '背心', 'v', 'fw'], [0, 'six', '6️⃣', '六', 's', 'zx'],
+  /* 第六十六次（老師 4-(2)）：考卷 唸 vest ➜ 闖關 唸 van 這種「第一個 字母 一樣、字 不一樣」；課本 Phonics Fun 的 字 不 唸 */
+  [1, 'goat', '🐐', '山羊', 'g', 'cj'], [1, 'cow', '🐄', '乳牛', 'c', 'gk'], [1, 'vase', '🏺', '花瓶', 'v', 'fw'], [1, 'farm', '🚜', '農場', 'f', 'vw'],
+  [1, 'zero', '0️⃣', '零', 'z', 'sx'], [1, 'soup', '🍲', '湯', 's', 'zx'], [0, 'game', '🎮', '遊戲', 'g', 'cj'], [0, 'cake', '🎂', '蛋糕', 'c', 'gk'],
+  [0, 'violin', '🎻', '小提琴', 'v', 'fw'], [0, 'sock', '🧦', '襪子', 's', 'zx']];
 /* ════ 👯 聲音 雙胞胎：兩個 字 第一個 音 一樣 ⭕／不一樣 ❌（不一樣 的 都 是 只 差 第一個 音）════ */
 const X2 = [['van', 'vest'], ['van', 'fan'], ['gum', 'gas'], ['gap', 'cap'], ['zip', 'zag'], ['zip', 'sip'], ['fan', 'fox'], ['vat', 'fat'],
-  ['cap', 'cop'], ['gut', 'cut'], ['sun', 'sit'], ['zit', 'sit'], ['girl', 'gum'], ['vet', 'fest'], ['five', 'fan'], ['sack', 'zag']].map(p => [0].concat(p));
+  ['cap', 'cop'], ['gut', 'cut'], ['sun', 'sit'], ['zit', 'sit'], ['girl', 'gum'], ['vet', 'fest'], ['five', 'fan'], ['sack', 'zag']].map(p => [0].concat(p))
+  /* 第六十六次：字 全部 換（不 用 考卷、課本 Phonics Fun 的 字）*/
+  .concat([['goat', 'game'], ['goat', 'coat'], ['cow', 'cake'], ['vase', 'violin'], ['vase', 'face'], ['farm', 'face'], ['zero', 'zoo'], ['zoo', 'soup']].map(p => [1].concat(p)),
+    [['sock', 'soup'], ['cake', 'game'], ['five', 'violin'], ['six', 'zero'], ['girl', 'game'], ['cow', 'goat'], ['farm', 'vase'], ['sock', 'zero']].map(p => [0].concat(p)));
 /* ════ 🎯 單字 神射手：聽 一個 字 ➜ 射中 那一個 字（4 個 靶 ＝ 只 差 一個 音）════ [sim, 字, 錯 3, 中文] */
 const X5 = [[1, 'gut', ['cut', 'gum', 'gas'], '腸道'], [1, 'sit', ['zit', 'sip', 'sun'], '坐下'], [1, 'vest', ['fest', 'vet', 'van'], '背心'], [0, 'gap', ['cap', 'gas', 'gum'], '間隙'],
   [0, 'cap', ['gap', 'cat', 'cop'], '帽子'], [0, 'cut', ['gut', 'cat', 'cap'], '切；剪'], [0, 'van', ['fan', 'vat', 'vet'], '廂型車'], [0, 'fan', ['van', 'fat', 'fox'], '電風扇'],
   [0, 'vat', ['fat', 'van', 'vet'], '大桶'], [0, 'fox', ['fat', 'fan', 'fest'], '狐狸'], [0, 'zip', ['sip', 'zit', 'zag'], '拉鍊'], [0, 'sip', ['zip', 'sit', 'sack'], '啜飲'],
-  [0, 'zag', ['zip', 'zit', 'sack'], '急轉'], [0, 'sun', ['sit', 'sip', 'zag'], '太陽'], [0, 'gum', ['gut', 'gap', 'cop'], '口香糖'], [0, 'fest', ['vest', 'fat', 'fox'], '節日']];
+  [0, 'zag', ['zip', 'zit', 'sack'], '急轉'], [0, 'sun', ['sit', 'sip', 'zag'], '太陽'], [0, 'gum', ['gut', 'gap', 'cop'], '口香糖'], [0, 'fest', ['vest', 'fat', 'fox'], '節日'],
+  /* 第六十六次：唸 的 字 不 用 考卷、課本 Phonics Fun 的 字（靶 ＝ 只 差 一個 音）*/
+  [1, 'goat', ['coat', 'boat', 'gate'], '山羊'], [1, 'coat', ['goat', 'cat', 'cut'], '外套'], [1, 'vase', ['face', 'base', 'case'], '花瓶'], [1, 'face', ['vase', 'fan', 'fish'], '臉'],
+  [1, 'zero', ['hero', 'zoo', 'seven'], '零'], [1, 'zoo', ['two', 'zero', 'shoe'], '動物園'], [0, 'game', ['came', 'gate', 'gum'], '遊戲'], [0, 'cow', ['how', 'cap', 'now'], '乳牛'],
+  [0, 'soup', ['zoo', 'sock', 'sun'], '湯'], [0, 'sock', ['rock', 'sack', 'sick'], '襪子'], [0, 'five', ['vine', 'fine', 'fire'], '五'], [0, 'gold', ['cold', 'goat', 'old'], '金子'],
+  [0, 'cold', ['gold', 'coat', 'cow'], '冷的'], [0, 'girl', ['curl', 'game', 'goat'], '女孩']];
 /* ════ 📸 聽句 找照片 ════ [sim, 英文, 正解圖, [錯圖 2], 中文] */
 const X3 = [
   [1, "Where's your dad? He's in the bedroom.", 'dad@bedroom', ['dad@bathroom', 'mom@bedroom'], '你的 爸爸 在 哪裡？他 在 臥室。'],
@@ -86,9 +98,10 @@ const X6 = [
   [0, 'A', "Let's go trick-or-treating!", ["OK! Let's go!", "No, I don't.", 'Yes, she is.'], '我們 去 要 糖果 吧！➜ 好！走 吧！']];
 /* ════ ✍️ 拼字 救援：看 圖 ➜ 點 中間 的 字母（頭、尾 給 了）════ [sim, 字, 圖, 中文] */
 const X7 = [[1, 'kitchen', '🍳', '廚房'], [1, 'bedroom', '🛏️', '臥室'], [1, 'bathroom', '🛁', '浴室'], [1, 'turtle', '🐢', '烏龜'], [1, 'rabbit', '🐰', '兔子'],
-  [1, 'bird', '🐦', '鳥'], [0, 'ghost', '👻', '鬼'], [0, 'spider', '🕷️', '蜘蛛'], [0, 'robot', '🤖', '機器人'], [0, 'where', '❓', '哪裡'], [0, 'have', '🤲', '有'], [0, 'afternoon', '🌤️', '下午']];
+  [1, 'bird', '🐦', '鳥'], [0, 'ghost', '👻', '鬼'], [0, 'spider', '🕷️', '蜘蛛'], [0, 'robot', '🤖', '機器人'], [0, 'where', '❓', '哪裡'], [0, 'have', '🤲', '有'], [0, 'afternoon', '🌤️', '下午'],
+  /* 第六十六次（老師 5-(2) A）：拼字 只 考 Lesson 3、4 Words */ [0, 'cat', '🐱', '貓'], [0, 'dog', '🐶', '狗'], [0, 'fish', '🐟', '魚']];
 /* 拼字 的 顏色：母音 紅、不發音 灰（照 phonics/_book.js 的 拆法；沒有 ＝ 母音 紅）*/
-const LC = { kitchen: '-v-s-v-', bedroom: '-v--vv-', bathroom: '-v---vv-', turtle: '-v--sv', rabbit: '-v-sv-', bird: '-v--', ghost: '-sv--', spider: '--v-v-', robot: '-v-v-', where: '-s-vs', have: '-v-s', afternoon: 'v--v--vv-' };
+const LC = { kitchen: '-v-s-v-', bedroom: '-v--vv-', bathroom: '-v---vv-', turtle: '-v--sv', rabbit: '-v-sv-', bird: '-v--', ghost: '-sv--', spider: '--v-v-', robot: '-v-v-', where: '-s-vs', have: '-v-s', afternoon: 'v--v--vv-', cat: '-v-', dog: '-v-', fish: '-v--' };
 /* ════ 🕵️ 短文 偵探：兩篇 新 對話 ════ */
 const PAS = {
   fhouse: { title: 'My House', sp: ['Olivia', 'Ethan', 'Olivia', 'Ethan', 'Olivia', 'Ethan'],
@@ -126,7 +139,8 @@ const X10 = [
   [0, 'Happy ___!', ['Halloween', 'Christmas', 'afternoon', 'time'], 'h:lantern', '萬聖節 快樂！'],
   [0, 'Trick or ___!', ['treat', 'tree', 'three', 'tea'], 'h:ghost', '不給糖 就 搗蛋！'],
   [0, 'A: Good ___. B: Good afternoon.', ['afternoon', 'morning', 'job', 'time'], '', '午安。午安。'],
-  [0, 'Welcome! Come ___, please.', ['in', 'on', 'up', 'at'], '', '歡迎！請 進。']];
+  [0, 'Welcome! Come ___, please.', ['in', 'on', 'up', 'at'], '', '歡迎！請 進。'],
+  [1, "A: Where ___ you? B: I'm in the kitchen.", ['are', 'is', 'am', 'do'], '', '你 在 哪裡？我 在 廚房。']];
 /* ════ ✅ 是不是 快問快答：看 圖 ➜ 選 對 的 回答 ════ [sim, 圖, 問句, 正解, 中文] */
 const YN = { do: ['Yes, I do.', "No, I don't.", 'Yes, I am.', "No, I'm not."], he: ['Yes, he is.', "No, he isn't.", 'Yes, she is.', "No, she isn't."], she: ['Yes, she is.', "No, she isn't.", 'Yes, he is.', "No, he isn't."] };
 const X11 = [
@@ -178,8 +192,12 @@ const GL = { where: '哪裡', bathroom: '浴室', bedroom: '臥室', kitchen: '�
   big: '大的', wow: '哇', and: '和', gum: '口香糖', cap: '帽子', vet: '獸醫', sun: '太陽', gas: '瓦斯', fox: '狐狸', cop: '警察', van: '廂型車', zip: '拉鍊', sit: '坐下',
   girl: '女孩', five: '五', zebra: '斑馬', vest: '背心', six: '六', gap: '間隙', cut: '切', fan: '電風扇', vat: '大桶', fat: '胖的', gut: '腸道', fest: '節日', sip: '啜飲',
   zag: '急轉', zit: '痘痘', sack: '麻布袋', "jack-o'-lantern": '南瓜燈', 'trick-or-treating': '要糖果', has: '有', does: '有', go: '去', merry: '快樂的', christmas: '耶誕節',
-  morning: '早上', job: '工作', sorry: '對不起', at: '在', ok: '好', yes: '是的', no: '不', sad: '難過的', old: '老的', look: '看', the: '', a: '一個' };
+  morning: '早上', job: '工作', goat: '山羊', coat: '外套', boat: '船', gate: '大門', cow: '乳牛', vase: '花瓶', base: '底座', case: '盒子', face: '臉', farm: '農場', zero: '零', hero: '英雄', zoo: '動物園', two: '二', shoe: '鞋子', soup: '湯', game: '遊戲', came: '來了', how: '怎麼', now: '現在', sock: '襪子', rock: '石頭', sick: '生病的', vine: '藤蔓', fine: '很好的', fire: '火', gold: '金子', cold: '冷的', curl: '捲髮', cake: '蛋糕', violin: '小提琴', seven: '七', fish: '魚', sorry: '對不起', at: '在', ok: '好', yes: '是的', no: '不', sad: '難過的', old: '老的', look: '看', the: '', a: '一個' };
 
+/* 第六十六次：退休 的 題目（off：不 再 出，題號 不 變）＝ 課本 Phonics Fun、考卷 唸 過 的 字（聽力 題）、不是 Lesson 3、4 Words 的 拼字 */
+const PHW = ['gap', 'cap', 'gut', 'cut', 'gum', 'cat', 'gas', 'cop', 'van', 'fan', 'vest', 'fest', 'vat', 'fat', 'vet', 'fox', 'zip', 'sip', 'zack', 'sack', 'zit', 'sit', 'zag', 'sun', 'bat'];
+const SPELL = ['bathroom', 'bedroom', 'kitchen', 'dining room', 'living room', 'where', 'bird', 'rabbit', 'turtle', 'cat', 'dog', 'fish'];
+const OFFQ = { m1: r => PHW.indexOf(r[1]) >= 0, m2: r => PHW.indexOf(r[1]) >= 0 || PHW.indexOf(r[2]) >= 0, m5: r => PHW.indexOf(r[1]) >= 0, m7: r => SPELL.indexOf(r[1]) < 0, m10: r => r[1] === "A: Where ___ you? B: I'm in the bedroom." };
 /* ── build 檢查 ── */
 const err = [];
 const ALL = { dc: DC, m1: X1, m2: X2, m5: X5, m3: X3, m6: X6, m7: X7, m8: X8, m10: X10, m11: X11, m12: X12 };
@@ -189,4 +207,4 @@ X7.forEach(r => { if (!LC[r[1]] || LC[r[1]].length !== r[1].length) err.push('�
 DC.forEach(q => { if (!q.t.every(p => p[1])) err.push('四年級 解碼 有 字 沒有 中文：' + q.en); if (q.x.some(x => q.t.some(p => p[1] === x))) err.push('四年級 解碼 錯 方塊 跟 答案 一樣：' + q.en); });
 [X6, X10, X12].forEach(L => L.forEach(r => { const o = r[3] || r[2]; if (Array.isArray(o) && new Set(o).size !== o.length) err.push('選項 重複：' + JSON.stringify(o)); }));
 
-module.exports = { BOYS, GIRLS, BAN, ROOM, PET, HAL, WHOX, DC, X1, X2, X3, X5, X6, X7, X8, X10, X11, X12, LC, PAS, GM, GL, err };
+module.exports = { OFFQ, PHW, SPELL, N65: { dc: 22, m1: 16, m2: 16, m5: 16, m3: 13, m6: 13, m8: 10, m11: 12, m7: 12, m10: 13, m12: 12 }, BOYS, GIRLS, BAN, ROOM, PET, HAL, WHOX, DC, X1, X2, X3, X5, X6, X7, X8, X10, X11, X12, LC, PAS, GM, GL, err };

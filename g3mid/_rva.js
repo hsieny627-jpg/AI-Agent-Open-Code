@@ -53,7 +53,7 @@ function RVASRC() {
     var p = a.play(); if (p && p.catch) p.catch(function (e) { if (!RVA.S || my !== RVA.S.rid || (e && e.name === 'AbortError')) return; est(); }); }
 
   /* ── 一排 英文 字（每個 字 正下方 中文）── */
-  function row(t, cls) { var r = h('div', 'rvrow' + (cls ? ' ' + cls : '')); t.forEach(function (p) { var c = h('span', 'rvk' + (/^'/.test(p[0]) ? ' ct' : '') + (/\S\s+\S/.test(p[0]) ? ' ph' : ''), '<b>' + ap(p[0]) + '</b><i>' + esc(p[1] || '　') + '</i>'); c.setAttribute('data-w', p[0]); r.appendChild(c); }); return r; }
+  function row(t, cls) { var r = h('div', 'rvrow' + (cls ? ' ' + cls : '')); t.forEach(function (p) { var c = h('span', 'rvk' + (/^'/.test(p[0]) ? ' ct' : '') + (/\S\s+\S/.test(p[0]) ? ' rvph' : ''), '<b>' + ap(p[0]) + '</b><i>' + esc(p[1] || '　') + '</i>'); c.setAttribute('data-w', p[0]); r.appendChild(c); }); return r; }
   function fit(box) { if (!box) return; box.style.removeProperty('--rz'); var z = 1; for (var i = 0; i < 14 && (box.scrollHeight > box.clientHeight + 2 || box.scrollWidth > box.clientWidth + 2); i++) { z *= .9; box.style.setProperty('--rz', z.toFixed(3)); } }
 
   /* ══ 開始 ══ spec ＝ {id, ic, nm, sc:[…], qz:[…]}；done() ＝ 看完（或 跳過） */
@@ -430,7 +430,7 @@ body.rvpz .rvcard *{animation-play-state:paused!important}
 .rvfx .nx{min-height:64px;min-width:240px;font:inherit;font-size:clamp(22px,3.2vh,32px);font-weight:700;border-radius:18px;border:4px solid #B6FFCB;background:linear-gradient(#5BE38A,#22A84F);color:#022;cursor:pointer}
 @media (max-aspect-ratio:1/1){.rvopts{grid-template-columns:1fr}.rvk b{font-size:calc(var(--rz) * clamp(34px,5.4vh,64px))}}
 /* 第四十次 3-(2)：How old ＝ 幾歲、years old ＝ 歲：英文 一個 方框、正下方 中文 一個 方框 */
-.rvk.ph b{outline:4px solid #FFD54A;outline-offset:2px;border-radius:12px;padding:0 8px}.rvk.ph i{outline:3px solid #FFD54A;outline-offset:2px;border-radius:10px;padding:0 8px;margin-top:8px;color:#FFE07A}
+.rvk.rvph b{outline:4px solid #FFD54A;outline-offset:2px;border-radius:12px;padding:0 8px}.rvk.rvph i{outline:3px solid #FFD54A;outline-offset:2px;border-radius:10px;padding:0 8px;color:#FFE07A}
 /* 第四十次 3-(1)：中英 語序 彩色 卡 */
 .rvso{margin:10px auto 4px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:2px solid #2C3A55;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;max-width:100%}
 .rvso.in{opacity:1;transform:none}.rvsr{display:flex;align-items:center;justify-content:center;gap:calc(var(--rz,1) * 10px);margin:6px 0;flex-wrap:nowrap}

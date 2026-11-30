@@ -350,12 +350,12 @@ function startX(N){var GM=XBK==='F'?GMF:XBK==='B'?NGM:LOB,XB=XBX(),U1=XBK==='F'?
   DCG.B=XB.dc;LVS=[DCG].concat(GM);var DN=N===25?8:N===50?15:Math.round(N*.3),M=N-DN;
   clr();var n=GM.length,c=GM.map(function(){return Math.floor(M/n)}),s=c.map(function(){return 0}),pick=GM.map(function(){return null}),I=GM.map(function(g,i){return i});
   shuf(I).slice(0,M-c[0]*n).forEach(function(i){c[i]++});var left=XBK==='H'?0:Math.round(N*(XBK==='B'?.5:.3));   /* 新 25／新 50 ＝ 50% 類似 */
-  GM.forEach(function(g,i){if(g.id!=='m8')return;var nh=function(q){return !(XBK==='H'&&q.sim)},ks=shuf(Object.keys(PAS).filter(function(k){return XB.m8.some(function(q){return q.pas===k&&nh(q)})})),L=XB.m8.map(function(q,j){return q.pas===ks[0]&&nh(q)?j:-1}).filter(function(j){return j>=0});
+  GM.forEach(function(g,i){if(g.id!=='m8')return;var nh=function(q){return !(XBK==='H'&&q.sim)},ks=shuf(Object.keys(PAS).filter(function(k){return XB.m8.some(function(q){return q.pas===k&&nh(q)})})),L=XB.m8.map(function(q,j){return q.pas===ks[0]&&nh(q)&&!q.off?j:-1}).filter(function(j){return j>=0});
     pick[i]=shuf(L).slice(0,c[i]);s[i]=pick[i].filter(function(j){return XB.m8[j].sim}).length;left-=s[i]});
-  var SIM=GM.map(function(g){return XB[g.id].map(function(q,j){return q.sim?j:-1}).filter(function(j){return j>=0})}),NEW=GM.map(function(g){return XB[g.id].map(function(q,j){return q.sim?-1:j}).filter(function(j){return j>=0})}),ord=shuf(I);
+  var SIM=GM.map(function(g){return XB[g.id].map(function(q,j){return q.sim&&!q.off?j:-1}).filter(function(j){return j>=0})}),NEW=GM.map(function(g){return XB[g.id].map(function(q,j){return q.sim||q.off?-1:j}).filter(function(j){return j>=0})}),ord=shuf(I);
   while(left>0){var mv=0;ord.forEach(function(i){if(left>0&&!pick[i]&&s[i]<c[i]&&s[i]<SIM[i].length){s[i]++;left--;mv=1}});if(!mv)break}
   var SEEN=xSeen(),un=function(L,i){L=shuf(L);var id=GM[i].id;return L.filter(function(j){return !SEEN[XGX(id,j)]}).concat(L.filter(function(j){return SEEN[XGX(id,j)]}))};   /* 第三十二次 3-(2)：做過 的 先 不出 */
-  var gs=[],idx=[],lvOf=[],d1=Math.ceil(DN/2),dcI=function(u){return XB.dc.map(function(q,j){return q.u===u?j:-1}).filter(function(j){return j>=0})},udc=function(L){L=shuf(L);return L.filter(function(j){return !SEEN[XGX('dc',j)]}).concat(L.filter(function(j){return SEEN[XGX('dc',j)]}))};
+  var gs=[],idx=[],lvOf=[],d1=Math.ceil(DN/2),dcI=function(u){return XB.dc.map(function(q,j){return q.u===u&&!q.off?j:-1}).filter(function(j){return j>=0})},udc=function(L){L=shuf(L);return L.filter(function(j){return !SEEN[XGX('dc',j)]}).concat(L.filter(function(j){return SEEN[XGX('dc',j)]}))};
   udc(dcI(U1)).slice(0,d1).concat(udc(dcI(U2)).slice(0,DN-d1)).forEach(function(j){gs.push(DCG);idx.push(j);lvOf.push(0)});
   GM.forEach(function(g,i){var X=Object.assign({},g,{B:XB[g.id]}),L=pick[i]||shuf(un(SIM[i],i).slice(0,s[i]).concat(un(NEW[i],i).slice(0,c[i]-s[i])));L.forEach(function(j){gs.push(X);idx.push(j);lvOf.push(i+1)})});c=[DN].concat(c);
   var QK=xQk(lvOf,[gs,idx]);gs=QK[1][0];idx=QK[1][1];lvOf=QK[0];
@@ -622,6 +622,10 @@ if(window.HOME25){XBK='H';document.title='四年級 25 題 闖關';crAuto=functi
 /* ══ 2026-11-26 第六十五次：🏁 四年級 期末 25 題 闖關（fin.html：window.FIN25；計畫 g3mid/2026-11-26_第六十五次_期末25題闖關_計畫.md）══
    題庫 F（_fin_data.js）：🔓 解碼 8 題（Lesson 3 一半、Lesson 4＋萬聖節 一半）＋10 種 遊戲 17 題；30% 類似、70% 全新；成績 g4gm_g4f-f25；存 進度、最高分 都 跟 期中 分開 */
 if(window.FIN25){XBK='F';document.title='四年級 期末 25 題 闖關';crAuto=function(){};
+ /* 2026-11-30 第六十六次 第 10 點：老師 審查頁（review/fin.html）一 點 就 看：tfin.html#rv=關卡 ＝ 直接 播 那一部 秒懂 動畫；#les=3／#les=4 ＝ 播 解碼 秘笈 */
+ (function(){var m=/^#(rv|les)=(\\w+)/.exec(location.hash||'');if(!m||!window.T25)return;setTimeout(function(){try{document.querySelectorAll('.scfull,#scov').forEach(function(x){x.remove()});var o=document.getElementById('hm25');if(o)o.hidden=true;
+  var back=function(){location.href='../review/fin.html'};if(m[1]==='rv'&&RVDF[m[2]])RVA.play(RVDF[m[2]],back);else if(m[1]==='les'&&LESF[m[2]])decLesson(LESF[m[2]],back)}catch(e){}},700)})();
+
  var FMS='老師依課本、習作自己設計的期末複習練習題。',FDUE=window.FINDUE||'';
  var fnEl=function(){var o=document.getElementById('hm25');if(!o){o=document.createElement('div');o.id='hm25';document.body.appendChild(o)}return o};
  var fnBanner=function(){try{var h=SCH.box().querySelector('h2');if(h)h.innerHTML='🏁 四年級 期末 25 題 闖關<br><span style="color:#FFE07A">'+FMS+'</span>'}catch(e){}};
@@ -666,7 +670,8 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), html);
   const C25 = require('../score/_c25.js'), i = html.lastIndexOf('<script>'), h25 = gate => (html.slice(0, i) + '<script>window.HOME25=1</script>' + html.slice(i)).replace('<title>四年級 複習</title>', '<title>四年級 25 題 闖關</title>').replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + gate);
   fs.writeFileSync(path.join(__dirname, 'home.html'), C25.closed() ? C25.closedPage(4) : h25(C25.gateHome(4)));
   /* 2026-11-26 第六十五次：🏁 四年級 期末 25 題 闖關（fin.html；截止 日期 score/_cfin.js）*/
-  const CF = require('../score/_cfin.js'), fin = (html.slice(0, i) + '<script>window.FIN25=1</script>' + html.slice(i)).replace('<title>四年級 複習</title>', '<title>四年級 期末 25 題 闖關</title>').replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + CF.gateHome(4));
-  fs.writeFileSync(path.join(__dirname, 'fin.html'), CF.closed(4) ? CF.closedPage(4) : fin);
+  const CF = require('../score/_cfin.js'), finT = gate => (html.slice(0, i) + '<script>window.FIN25=1</script>' + html.slice(i)).replace('<title>四年級 複習</title>', '<title>四年級 期末 25 題 闖關</title>').replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + gate);
+  fs.writeFileSync(path.join(__dirname, 'fin.html'), CF.HOLD[4] ? CF.holdPage(4) : CF.closed(4) ? CF.closedPage(4) : finT(CF.gateHome(4)));
+  fs.writeFileSync(path.join(__dirname, 'tfin.html'), finT(C25.gateTeacher(4)).replace('<title>四年級 期末 25 題 闖關</title>', '<title>四年級 期末 25 題 闖關（老師 專用）</title>'));   /* 第六十六次：老師 審查 用 */
   fs.writeFileSync(path.join(__dirname, 't25.html'), h25(C25.gateTeacher(4)).replace('<title>四年級 25 題 闖關</title>', '<title>四年級 25 題 闖關（老師 專用）</title>')); }
 console.log('midterm ok：' + GM.length + ' 種遊戲、' + GM.reduce((s, g) => s + g.B.length, 0) + ' 題；' + Math.round(html.length / 1024) + ' KB');

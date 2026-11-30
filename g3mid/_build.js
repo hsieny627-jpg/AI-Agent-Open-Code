@@ -662,7 +662,7 @@ ${require('../score/_wrev.js').js}
 ${RVX.page({ gr: 'g3', set: 'g3gm_g3m-rv', name: '🏫 三年級 複習｜🎬 秒懂 動畫 突擊 測驗', R: RVR, RF: RVF, setF: 'g3gm_g3f-rv', nameF: '🏁 三年級 期末｜🎬 秒懂 動畫 突擊 測驗' })}
 var SCSVG={${SCN.KEYS.map(k => J(k) + ':' + J(SCN.svg(k))).concat(Object.keys(D.FIN.ART.SCENE).map(k => J(k) + ':' + J('<svg class="scv sc-' + k + '" viewBox="0 0 200 130" role="img" aria-label="' + k + '" xmlns="http://www.w3.org/2000/svg">' + D.FIN.ART.SCENE[k] + '</svg>'))).join(',')}};   /* 第六十五次：＋期末 的 一格 漫畫（_fin_art.js）*/
 var LW=${J(D.LW)},LWP=${J(D.LWP)},LWM='lw',LWN={lw:['✍️','字母 書寫','看 字母 ➜ 寫 它 的 大寫 或 小寫'],lwh:['✍️','字母 書寫','看 字母 ➜ 寫 它 的 大寫 或 小寫'],la:['🔤','聽 字母 寫','🔊 聽 字母 ➜ 寫 它 的 大寫 或 小寫'],lf:['🎧','聽 字首音 寫','🔊 聽 單字 ➜ 寫 第一個 字母 的 大寫 或 小寫 · 🪄 寫得 愈好 魔法 獎勵 愈 豐盛'],az:['🔠','A～Z 依序 背寫','依 順序 背 寫 26 個 字母：A a ➜ B b ➜ … ➜ Z z（一頁 一個 字母：先 大寫、再 小寫）']},LES=${J(D.LES)},DTUT=${J(D.DTUT)},DCG={id:'dc',ic:'🔓',nm:'句子 解碼 任務',how:'👇 把 中文 方塊 拖到 英文 字 的 正下方（也 可以 先 點 方塊、再 點 格子）· 放對 幾個 ＝ 拿 幾成 分數',t:45,B:[],c1:'#5A2A8C',c2:'#E0A030'};DEC.SIL=${J(D.SIL)};
-var CB=${J(D.CB)},CSETS=${J(D.CSETS)},XB=${J(D.XB)},XALL=${J(D.XORD)}.map(function(x){return XB[x[0]][x[1]]}),LVS=null,XB2=${J(D.XB2)},XALL2=${J(D.XORD2)}.map(function(x){return XB2[x[0]][x[1]]}),XBF=${J(D.FIN.XF)},XALLF=${J(D.FIN.XORDF)}.map(function(x){return XBF[x[0]][x[1]]}),GMF=${J(GMF)},LESF=${J(D.FIN.LESF)},PHK0=${J(D.PHK0)},PHKF=${J(D.FIN.KEYS)},   /* 第六十五次：🏁 期末 題庫 F */XBK='A',   /* 2026-10-29 第 3 件：題庫 B ＝ 新 25／新 50（XBK ＝ 'B'）；存 進度、做過 的、最高分、成績 代號 都 分開 */
+var CB=${J(D.CB)},CSETS=${J(D.CSETS)},XB=${J(D.XB)},XALL=${J(D.XORD)}.map(function(x){return XB[x[0]][x[1]]}),LVS=null,XB2=${J(D.XB2)},XALL2=${J(D.XORD2)}.map(function(x){return XB2[x[0]][x[1]]}),XBF=${J(D.FIN.XF)},XALLF=${J(D.FIN.XORDF)}.map(function(x){return XBF[x[0]][x[1]]}),FINW=${J(D.FIN.W)},FINIPA=${J(D.FIN.SIPA)},XBFOFF=(function(){Object.keys(XBF).forEach(function(k){XBF[k]=XBF[k].filter(function(q){return !q.off})});return 1})(),   /* 2026-11-30 第六十六次：退休 的 題目（off）不 再 出，題號 不 變（老師看板 舊 成績 照樣 對得上）*/GMF=${J(GMF)},LESF=${J(D.FIN.LESF)},PHK0=${J(D.PHK0)},PHKF=${J(D.FIN.KEYS)},   /* 第六十五次：🏁 期末 題庫 F */XBK='A',   /* 2026-10-29 第 3 件：題庫 B ＝ 新 25／新 50（XBK ＝ 'B'）；存 進度、做過 的、最高分、成績 代號 都 分開 */
 XA=function(){return XBK==='F'?XALLF:XBK==='G'?GTALL:XBK==='B'?XALL2:XALL},XBX=function(){return XBK==='F'?XBF:XBK==='B'?XB2:XB},XS=function(){return XBK==='F'?'f':XBK==='B'?'n':XBK==='H'?'h':XBK==='G'?'g':''},XNM=function(n){return XBK==='F'?'期末 '+n+' 題 闖關':XBK==='G'?'成長測驗 '+n+' 題 挑戰':XBK==='H'?n+' 題 闖關':(XBK==='B'?'新 ':'')+n+' 題 挑戰'},GM=${J(GM)}, WAR=${J(WAR)}, WARALL=${J(WARALL)}, GL=${J(D.GL)}, PHM=${J(D.PHM)}, CE=${J(D.CE)}, SC=${J(D.SC)}, BOYS=${J(D.BOYS)}, NUMW=${J(D.NUMW)};
 ${HW.js}
 function $(s){return document.querySelector(s)}
@@ -1178,7 +1178,7 @@ REN.gs=function(q,st){var w=H('div','gsw','<div class="gsq"><button class="gsb" 
   [].forEach.call(bs,function(b){b.onclick=function(){if(!BUSY)one(+b.dataset.i)}});
   [['same','⭕','Same'],['diff','❌','Different']].forEach(function(x){var b=H('button','gsk '+x[0],'<b>'+x[1]+'</b><span>'+x[2]+'</span>');b.onclick=function(){if(BUSY)return;if(x[0]===q.o[0]){b.classList.add('ok');good(b)}else{b.classList.add('no');R.pick=x[0];miss(x[0])}};O.appendChild(b)});
   st.appendChild(w);setTimeout(function(){if(R.q!==q||my!==QID)return;tPause();both(function(){setTimeout(function(){if(my===QID)both(function(){if(R.q===q&&!BUSY)tGo()})},700)})},400)};
-FB.gs=function(q,p){var A=GT.GTW,f=function(w){return '<div class="gsf"><span class="gse">'+A[w][1]+'</span><b><u>'+esc(w[0])+'</u>'+esc(w.slice(1))+'</b><i>'+esc(A[w][0])+'</i><em>'+esc(GT.IPA[w[0]]||'')+'</em></div>'};
+FB.gs=function(q,p){var A=XBK==='F'?FINW:GT.GTW,f=function(w){return '<div class="gsf"><span class="gse">'+A[w][1]+'</span><b><u>'+esc(w[0])+'</u>'+esc(w.slice(1))+'</b><i>'+esc(A[w][0])+'</i><em>'+esc((XBK==='F'?FINIPA:GT.IPA)[w[0]]||'')+'</em></div>'};   /* 第六十六次：期末 的 👂 開頭 的 音 用 期末 的 字 */
   return {you:p?(p==='same'?'⭕ Same':'❌ Different'):'',body:'<div class="gsfb">'+f(q.a)+'<span class="gsx '+(q.same?'y':'n')+'">'+(q.same?'⭕ 一樣':'❌ 不一樣')+'</span>'+f(q.b)+'</div>'+(q.same&&q.a[0]!==q.b[0]?'<div class="lnh">💡 '+esc(q.a[0])+' 和 '+esc(q.b[0])+' 字母 不一樣，開頭 的 音 一樣 都 是 /k/</div>':''),
    say:q.say,sl:[[(window.ENAUDM||{})[akey(q.a)]?'M1':'',q.a],[(window.ENAUDM||{})[akey(q.b)]?'M1':'',q.b]],show:q.a+' ／ '+q.b+'（'+(q.same?'⭕ 一樣':'❌ 不一樣')+'）'}};
 /* 🖼 聽 一句 選 圖：三張 圖（照片 img/、漫畫 _scenes.js），錯 的 兩張 ＝ 相近 的（打開／闔上、早安／午安、哈囉／再見…）*/
@@ -1677,6 +1677,10 @@ if(window.HOME25){XBK='H';document.title='三年級 25 題 闖關';crAuto=functi
    題庫 F（_fin_data.js）：🔓 解碼 8 題（Lesson 3 一半、Lesson 4＋耶誕 一半）＋9 種 遊戲 17 題；30% 類似、70% 全新；每次 先 出 沒 做過 的；
    存 進度、最高分、成績（g3gm_g3f-f25）都 跟 期中 分開；第一頁 大字「老師依課本、習作自己設計的期末複習練習題。」；不限 總 時間；答對 唸完 答案 才 下一題 */
 if(window.FIN25){XBK='F';document.title='三年級 期末 25 題 闖關';crAuto=function(){};
+ /* 2026-11-30 第六十六次 第 10 點：老師 審查頁（review/fin.html）一 點 就 看：tfin.html#rv=關卡 ＝ 直接 播 那一部 秒懂 動畫；#les=3／#les=4 ＝ 播 解碼 秘笈 */
+ (function(){var m=/^#(rv|les)=(\\w+)/.exec(location.hash||'');if(!m||!window.T25)return;setTimeout(function(){try{document.querySelectorAll('.scfull,#scov').forEach(function(x){x.remove()});var o=document.getElementById('hm25');if(o)o.hidden=true;
+  var back=function(){location.href='../review/fin.html'};if(m[1]==='rv'&&RVDF[m[2]])RVA.play(RVDF[m[2]],back);else if(m[1]==='les'&&LESF[m[2]])decLesson(LESF[m[2]],back)}catch(e){}},700)})();
+
  var FMS='老師依課本、習作自己設計的期末複習練習題。',FDUE=window.FINDUE||'';
  var fnEl=function(){var o=document.getElementById('hm25');if(!o){o=document.createElement('div');o.id='hm25';document.body.appendChild(o)}return o};
  var fnBanner=function(){try{var h=SCH.box().querySelector('h2');if(h)h.innerHTML='🏁 三年級 期末 25 題 闖關<br><span style="color:#FFE07A">'+FMS+'</span>'}catch(e){}};
@@ -1744,7 +1748,9 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), html.replace('var SCG=3,', 
   fs.writeFileSync(path.join(__dirname, 'home.html'), C25.closed() ? C25.closedPage(3) : h25(C25.gateHome(3)));
   /* 2026-11-26 第六十五次：🏁 三年級 期末 25 題 闖關（fin.html；截止 日期 score/_cfin.js）*/
   const CF = require('../score/_cfin.js');
-  fs.writeFileSync(path.join(__dirname, 'fin.html'), CF.closed(3) ? CF.closedPage(3) : html.replace('<title>三年級 複習</title>', '<title>三年級 期末 25 題 闖關</title>').replace('<meta charset="utf-8">', '<meta charset="utf-8">' + CF.gateHome(3)).replace('<script>' + JS + '</script>', '<script>window.FIN25=1</script><script>' + JS + '</script>'));
+  const finT = gate => html.replace('<title>三年級 複習</title>', '<title>三年級 期末 25 題 闖關</title>').replace('<meta charset="utf-8">', '<meta charset="utf-8">' + gate).replace('<script>' + JS + '</script>', '<script>window.FIN25=1</script><script>' + JS + '</script>');
+  fs.writeFileSync(path.join(__dirname, 'fin.html'), CF.HOLD[3] ? CF.holdPage(3) : CF.closed(3) ? CF.closedPage(3) : finT(CF.gateHome(3)));
+  fs.writeFileSync(path.join(__dirname, 'tfin.html'), finT(C25.gateTeacher(3)).replace('<title>三年級 期末 25 題 闖關</title>', '<title>三年級 期末 25 題 闖關（老師 專用）</title>'));   /* 第六十六次：老師 審查 用 */
   /* 第四十一次：在家複習 的 ✍️ 字母 書寫 */
   fs.writeFileSync(path.join(__dirname, 'lw.html'), html.replace('<title>三年級 複習</title>', '<title>✍️ 字母 書寫</title>').replace('<script>' + JS + '</script>', '<script>window.HOMELW=1</script><script>' + JS + '</script>'));
   fs.writeFileSync(path.join(__dirname, 't25.html'), h25(C25.gateTeacher(3)).replace('<title>三年級 25 題 闖關</title>', '<title>三年級 25 題 闖關（老師 專用）</title>')); }

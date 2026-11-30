@@ -80,7 +80,7 @@ mark.dzm{background:#D32F2F;color:#fff;border-radius:8px;padding:0 .18em;box-sha
 #dcl .dlw{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(10px,1.6vh,18px) clamp(18px,2.6vw,38px);min-height:clamp(150px,26vh,260px)}
 #dcl .dlc{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(30px) scale(.7);transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1),filter .18s}
 #dcl .dlc.in{opacity:1;transform:none}#dcl .dlc.ct{margin-left:calc(-1 * clamp(12px,2vw,30px))}#dcl .dlc.spk{transform:scale(1.14);filter:brightness(1.4) drop-shadow(0 0 12px rgba(255,230,140,.6))}
-#dcl .dlc .ic{font-size:clamp(34px,6vh,62px);line-height:1;min-height:1em}   /* 第三十八次 第 10-(2) 點：沒有 圖示 的 格子（______）也 留 一樣 高，字 才 會 在 同一條 底線 */
+#dcl .dlc .ic{font-size:clamp(34px,6vh,62px);line-height:1;height:1.3em;display:flex;align-items:flex-end;justify-content:center}#dcl .dlc .ic svg{max-height:1.25em}#dcl .dlc .zh{min-height:1.35em}   /* 2026-11-30 第六十六次：圖示 一律 一樣 高（SVG 圖 比 emoji 高 ➜ 以前 英文 字 會 高高低低）*/   /* 第三十八次 第 10-(2) 點：沒有 圖示 的 格子（______）也 留 一樣 高，字 才 會 在 同一條 底線 */
 #dcl .dlc .en{font-size:clamp(46px,8.6vh,92px);line-height:1.04;white-space:nowrap}#dcl .dlc .en .dsl{color:#8C8C8C}#dcl .dlc .en .dap{color:#FF5A5A}
 #dcl .dlc .zh{font-size:clamp(26px,4.4vh,42px);color:#FFE38A;border-top:3px solid #3A5070;padding-top:4px;min-width:1.6em}
 #dcl .dlz{font-size:clamp(30px,5vh,50px);color:#BFFFD0;margin-top:clamp(10px,2.4vh,26px);min-height:1.3em;opacity:0;transition:opacity .5s}#dcl .dlz.on{opacity:1}
@@ -279,8 +279,10 @@ function decLesson(L,done){var A=DEC.A,o=$('#dcl'),k='dcl_seen_'+L.key+'_'+(A.si
  var sk=$('#dlsk');if(sk)sk.onclick=fin;
  var i=0;function one(){if(my!==DEC.lid)return;if(i>=L.s.length){wait();return}var S=L.s[i],dots=o.querySelectorAll('.dlp i');[].forEach.call(dots,function(d,j){d.className=j<i?'ok':j===i?'on':''});
   var w=$('#dlw'),z=$('#dlz');w.innerHTML='';z.classList.remove('on');z.classList.add('keepsp');z.textContent=decZ(S.z);
-  w.classList.remove('eqm');if(S.eq){decEq(S,w,z,K,function(){return my===DEC.lid},function(){decT(function(){i++;one()},900*decK())});return}
+  w.classList.remove('eqm');w.style.zoom='';w.style.flexWrap='';if(S.eq){decEq(S,w,z,K,function(){return my===DEC.lid},function(){decT(function(){i++;one()},900*decK())});return}
   var cs=S.t.map(function(p){var c=H('div','dlc'+(/^['\u2019]/.test(p[0])?' ct':''),'<div class="ic">'+(p[2]||'')+'</div><div class="en">'+decEN(p[0])+'</div><div class="zh">'+esc(p[1])+'</div>');c.setAttribute('data-w',p[0]);w.appendChild(c);return c});
+  /* 2026-11-30 第六十六次（老師：同一句 的 字 不在 同一條 水平線）：直立 iPad 放不下 ＝ 以前 折 成 兩行 ➜ 現在 一行 放不下 就 整句 等比 縮小 */
+  w.style.flexWrap='nowrap';w.style.zoom='';var ww=Math.min(innerWidth-24,(w.parentNode&&w.parentNode.clientWidth)||innerWidth);if(w.scrollWidth>ww)w.style.zoom=(ww/w.scrollWidth).toFixed(3);
   var j=0;(function pop(){if(my!==DEC.lid)return;if(j<cs.length){cs[j].classList.add('in');j++;decT(pop,420*decK());return}
    decT(function(){if(my!==DEC.lid)return;decRead(S.en,S.v||'',cs,function(){if(my!==DEC.lid)return;z.classList.add('on');
      decT(function(){if(my!==DEC.lid)return;decRead(S.en,S.v||'',cs,function(){decT(function(){i++;one()},900*decK())})},1100*decK())})},300*decK())})()}

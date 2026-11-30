@@ -18,10 +18,10 @@ const GRS = process.env.GR ? [+process.env.GR] : [3, 4], VPS = [[1024, 768], [82
       await ctx.addInitScript(([id, login]) => { Object.defineProperty(window, 'SCORE_URL', { get: () => 'https://script.test/exec', set: () => {} });
         Object.assign(window, { __NOUNLOCK: 1, __NODFXI: 1, __NOSNH: 1, __NOGO: 1, __NOTUT: 1, __NORVA: 1, __NOMEM: 1, __NOWHEEL: 1, __NOLIFE: 1, __FBWDG: 400, __WRVFAST: 1, __RD: 1 });
         HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 40); return Promise.resolve(); };
-        try { localStorage.setItem('g3m_war', 'b1'); } catch (e) {}
+        try { localStorage.setItem('g3m_war', 'b1'); localStorage.setItem('t25ok', String(Date.now() + 864e5)); } catch (e) {}   /* 第六十六次：學生 網址 收起來 ➜ 量 老師 專用 tfin.html */
         if (login) { localStorage.setItem('score_last', '"' + id + '"'); localStorage.setItem('score_id_g' + id[0], '"' + id + '"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', id); } }, [id, login]);
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-      await p.goto('file://' + path.join(ROOT, site, 'fin.html')); await p.waitForTimeout(900);
+      await p.goto('file://' + path.join(ROOT, site, 'tfin.html')); await p.waitForTimeout(900);
       if (!login) {
         n++; const l = await p.evaluate(() => { const b = document.querySelector('.sclog'); return b ? b.textContent : ''; });
         if (!/期末 25 題 闖關/.test(l) || !/老師依課本、習作自己設計的期末複習練習題。/.test(l)) E.push(tag + ' 沒 登入：登入 頁 最上面 沒有 期末 的 大字：' + l.slice(0, 60));
@@ -80,6 +80,9 @@ const GRS = process.env.GR ? [+process.env.GR] : [3, 4], VPS = [[1024, 768], [82
       await ctx.close();
     }
   }
+  /* 第六十六次：學生、家長 的 fin.html ＝「老師 正在 檢查 題目」；總首頁、在家複習 的 按鈕 收起來 */
+  { const fs = require('fs'); for (const [f, g] of [['g3mid/fin.html', 3], ['midterm/fin.html', 4]]) { n++; const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (!/老師 正在 檢查 題目/.test(h) || /FIN25/.test(h)) E.push(f + ' 學生 網址 沒有 收起來'); }
+    for (const f of ['index.html', 'g3-review/index.html', 'g4-review/index.html']) { n++; const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (!/\.cfin[34]\{display:none!important\}/.test(h)) E.push(f + ' 期末 按鈕 沒有 收起來'); } }
   await br.close();
   E.forEach(e => console.log('✗ ' + e)); console.log((E.length ? '❌' : '✅') + ' 期末 25 題 闖關（第六十五次）：' + n + ' 項，' + E.length + ' 個失敗'); process.exit(E.length ? 1 : 0);
 })();
