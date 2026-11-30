@@ -29,7 +29,7 @@ const CODA={b:'s_eb',d:'s_ed',g:'s_eg',p:'s_ep',t:'s_et',k:'s_ek',m:'s_em',n:'s_
 const UNASP={b_u:['ㄅ','p','b'],d_u:['ㄉ','t','d'],g_u:['ㄍ','k','g']};   /* s 後面 的 p t k：注音 ＝ ㄅ ㄉ ㄍ（老師：speech 的 p 實際 是 ㄅ）*/
 function auOf(t,coda){if(!t)return null;if(UNASP[t])return 's_'+UNASP[t][2];if(coda&&CODA[t])return CODA[t];if(t==='yu')return 's_uu';if(t==='ah')return 's_uh';if(t==='er1')return 's_uh';if(t==='rr'||t==='rr2')return 's_er';if(t==='dj')return 's_j';   /* 第五十八次 老師 (6)-8：ir er ur 的 i e u ＝ ㄜ；r 點 了 要 有 聲音 */return 's_'+t}
 /* 2026-11-17 第五十八次 老師 (4)：兩個 注音 一格 ＝ 大 的＋右上角 小 的（照 老師 雙語 注音 表 的 排法）：ㄝㄚ、一ㄝ、ㄨㄛ、ㄛ一、ㄊ〃 */
-const ZSPLIT={'ㄛ一':['ㄛ','一']};
+const ZSPLIT={'ㄛ一':['一','ㄛ'],'ㄝㄠ':['ㄠ','ㄝ'],'一ㄨ':['ㄨ','一'],'ㄨㄜ':['ㄜ','ㄨ']};   /* 第六十六次：[大, 右上 小]；小 的 先 唸（老師「66 注音積木」）*/
 function tileOf(t,coda){if(UNASP[t])return {zh:UNASP[t][0],sup:'',kk:UNASP[t][1],ipa:UNASP[t][1]};const T=TT[t]||{zh:t,kk:t,ipa:t};let o={zh:T.zh,sup:T.sup||'',kk:T.kk,ipa:T.ipa};if(ZSPLIT[o.zh]&&!o.sup){o.sup=ZSPLIT[o.zh][1];o.zh=ZSPLIT[o.zh][0]}
   if(coda){if(/^[bdgptk]$/.test(t))o.sup='〃';else if(t==='m'||t==='n')o.sup='～';else if(t==='l')o={zh:'ㄛ',sup:'',kk:'l',ipa:'l'};else if(t==='ng')o.sup=''}return o}
 function tileHTML(t,coda,hide){if(!t)return '<span class="tl sl0"></span>';const o=tileOf(t,coda),tx=MD==='zh'?o.zh:MD==='kk'?o.kk:o.ipa;
@@ -299,7 +299,7 @@ const XBS=new Set(typeof XBAD!=='undefined'?XBAD:[]),BDS=new Set(typeof BADC!=='
 const REALW=new Set('badge edge ledge hedge wedge ridge bridge judge fudge lodge dodge have give bell tell sell well fell yell hill fill will bill pill mill doll dull gull puff cuff cliff stiff stuff sniff fluff kiss miss boss moss toss less mess pass mass glass class grass dress press cross bliss ball tall fall call hall wall mall small stall good hood wood foot look cook hook took shook stood at an in on it up am and ant ask end ink'.split(' '));
 let MLV=LS.g('mlv','b'),MS=LS.g('ms2',{o:'b',v:'a',c:'t'}),MG={o:LS.g('mgo','b'),c:LS.g('mgc','b')};
 const VNM={e_e:'e_e',a:'a',e:'e',i:'i',o:'o',u:'u',a_e:'a_e',i_e:'i_e',o_e:'o_e',u_e:'u_e',ai:'ai',ay:'ay',ee:'ee',ea:'ea',oa:'oa',ow:'ow',ou:'ou',ow2:'ow',oi:'oi',oy:'oy',au:'au',aw:'aw',oo:'oo',oo2:'oo',ar:'ar',or:'or',er:'er',ir:'ir',ur:'ur'};
-const VSUB={ow:'ㄡ',ow2:'ㄠ',au:'ㄛ',aw:'ㄛ',oo:'長 ㄨ',oo2:'短 ㄛㄨ',ou:'ㄠ',oi:'ㄛ一',oy:'ㄛ一'};
+const VSUB={ow:'ㄜㄨ',ow2:'ㄝㄠ',au:'ㄛ',aw:'ㄛ',oo:'長 ㄨ',oo2:'短 ㄨㄜ',ou:'ㄝㄠ',oi:'ㄛ一',oy:'ㄛ一'};
 function codeOf(o,v,c){return MAPC.code(o,v,c)}function spellOf(o,v,c){return MAPC.spell(o,v,c)}
 /* 拼字 ➜ 方框 的 寫法 */
 function specOfMap(o,v,c){if(o==='無')o='';if(o==='th2')o='th=dh';const sh=VV.b.indexOf(v)>=0,cc=c==='無'?'':c;let cs=cc;if(sh){if(cc==='k')cs='ck';else if(cc==='z')cs='zz'}
@@ -323,8 +323,9 @@ function grpTabs(k,G0,cur){return '<div class="gtabs">'+G0.map(g=>'<button data-
 const ZON=['b','p','m','f','d','t','n','l','g','c','k','h','j','ch','sh','r','z','s','y','w','wh','qu','v','th','th2'];   /* 第六十三次：補 有聲 th（老師：少了）*/
 const ZCO=['b','p','m','f','ff','d','t','n','l','ll','g','k','x','dge','ch','tch','sh','z','s','ss','ng','th','ve'];
 /* 第六十三次 老師：母音 少了 很多 字母 ＝ 我 上次 只 列 這個 等級 有 的（🟢 基礎 只 有 a e i o u）➜ 注音 順序 一律 列 全部；照 老師 給 的 五 組 順序，剩下 的 照 我 的 建議（ㄞ、一ㄨ、ㄛ一、ㄛ、母音＋r）*/
-const ZVG=[['ㄝ 組合：e（ㄝ）、ai（ㄝ一）、a（ㄝㄚ）、ou ow（ㄝㄠ）',['e','ai','ay','a_e','a','ou','ow2']],['一 組合：ea ee e_e（一）、i（一ㄜ）',['ea','ee','e_e','i']],['ㄨ 組合：oo（長 ㄨ）、oo（短 ㄨㄛ）',['oo','oo2']],['ㄜ 組合：u（ㄜ）、o_e oa ow（ㄜㄨ）',['u','o_e','oa','ow']],['ㄚ 組合：o（ㄚ）',['o']],
-  ['其他（我 的 建議）：ㄞ i_e、一ㄨ u_e、ㄛ一 oi oy、ㄛ au aw、母音＋r ar or er ir ur',['i_e','u_e','oi','oy','au','aw','ar','or','er','ir','ur']]];
+/* 2026-11-30 第六十六次 老師 Q5 #2、#3：照 注音 的 聲音 分組（ㄝ／一／ㄨ／ㄜ／ㄛ／ㄚ）＋母音＋ㄦ（ar ➜ or ➜ er ir ur）。air、ear 地圖 上 沒有（字卡 才 有）*/
+const ZVG=[['ㄝ 組合：e（ㄝ）、a_e ai ay（ㄝ一）、a（ㄝㄚ）、ou ow（ㄝㄠ）',['e','a_e','ai','ay','a','ou','ow2']],['一 組合：e_e ea ee（一）、i（一ㄜ）、u_e（一ㄨ）',['e_e','ea','ee','i','u_e']],['ㄨ 組合：oo（長 ㄨ）、oo（短 ㄨㄜ）',['oo','oo2']],['ㄜ 組合：u（ㄜ）、o_e oa ow（ㄜㄨ）',['u','o_e','oa','ow']],['ㄛ 組合：au aw（ㄛ）、oi oy（ㄛ一）',['au','aw','oi','oy']],['ㄚ 組合：o（ㄚ）、i_e（ㄞ）',['o','i_e']],
+  ['母音＋ㄦ：ar（ㄚㄦ）、or（ㄛㄦ）、er ir ur（ㄜㄦ）',['ar','or','er','ir','ur']]];
 let ZO=LS.g('mzo',{o:0,v:0,c:0});
 function zyTxt(t){const T=TT[t];if(!T)return '';return (T.sup||'')+T.zh}
 function zyOn(x){return x==='無'?'':zyTxt(MAPC.ONC?MAPC.ONC(x):({c:'k',qu:'kw',wh:'w'}[x]||x))}

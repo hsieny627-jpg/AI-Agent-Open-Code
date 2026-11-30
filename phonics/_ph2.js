@@ -49,7 +49,7 @@
     'a_e': { zh: '一', sup: 'ㄝ', kk: 'e', ipa: 'eɪ', bg: 'var(--yellow)', magic: 1 },
     'i_e': { zh: 'ㄞ', kk: 'aɪ', ipa: 'aɪ', bg: 'var(--yellow)', magic: 1 },
     'o_e': { zh: 'ㄨ', sup: 'ㄜ', kk: 'o', ipa: 'oʊ', bg: 'var(--yellow)', magic: 1 },
-    'u_e': { zh: '一ㄨ', kk: 'ju', ipa: 'ju', bg: 'var(--yellow)', magic: 1, uu: { zh: 'ㄨ', kk: 'u', ipa: 'u' } },
+    'u_e': { zh: 'ㄨ', sup: '一', kk: 'ju',   /* 第六十六次：照 老師「66 注音積木」：一ㄨ ＝ 大 ㄨ＋右上 小 一 */ ipa: 'ju', bg: 'var(--yellow)', magic: 1, uu: { zh: 'ㄨ', kk: 'u', ipa: 'u' } },
     'ay': { zh: '一', sup: 'ㄝ', kk: 'e', ipa: 'eɪ', bg: 'var(--yellow)', team: 1 },
     'ea': { zh: '一', kk: 'i', ipa: 'i', bg: 'var(--yellow)', team: 1 },
     'ow': { zh: 'ㄨ', sup: 'ㄜ', kk: 'o', ipa: 'oʊ', bg: 'var(--yellow)', team: 1 }

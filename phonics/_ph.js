@@ -58,7 +58,7 @@
     'ee': { zh: '一', kk: 'i', ipa: 'i', bg: VC },
     'oa': { zh: 'ㄨ', sup: 'ㄜ', kk: 'o', ipa: 'oʊ', bg: VC },
     'oo_long': { zh: 'ㄨ', kk: 'u', ipa: 'u', bg: 'var(--red)' },
-    'oo_short': { zh: 'ㄛ', sup: 'ㄨ', kk: 'ʊ', ipa: 'ʊ', bg: 'var(--amber)' },
+    'oo_short': { zh: 'ㄜ', sup: 'ㄨ', kk: 'ʊ', ipa: 'ʊ', bg: 'var(--amber)' },   /* 2026-11-30 第六十六次 老師 Q2 乙：短 oo ＝ ㄨㄜ（注音＋聲音 都 改）*/
     'ou': { zh: 'ㄠ', sup: 'ㄝ', kk: 'aʊ', ipa: 'aʊ', bg: VC }
   };
   var RVOW = {

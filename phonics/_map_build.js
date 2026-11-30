@@ -16,7 +16,7 @@ Object.assign(TT, { ae: t(V.a), eh: t(V.e), ih: t(V.i), aa: t(V.o), uh: t(V.u), 
   ao: { zh: 'ㄛ', sup: '', kk: 'ɔ', ipa: 'ɔ' }, or: { zh: 'ㄛㄦ', sup: '', kk: 'ɔr', ipa: 'ɔɹ' }, ar: { zh: 'ㄚㄦ', sup: '', kk: 'ɑr', ipa: 'ɑɹ' }, er: { zh: 'ㄜㄦ', sup: '', kk: 'ɝ', ipa: 'ɜɹ' },
   el: { zh: 'ㄜㄛ', sup: '', kk: 'əl', ipa: 'əl' }, ah: { zh: 'ㄜ', sup: '', kk: 'ə', ipa: 'ə' },
   /* 第五十七次：母音＋r 的 r ＝ 子音 ㄦ（bird 的 ɜ＋ɹ：KK 空白，照 課本 字卡）、ou ㄠ、oy ㄛ一 */
-  rr: { zh: 'ㄦ', sup: '', kk: 'r', ipa: 'ɹ' }, rr2: { zh: 'ㄦ', sup: '', kk: '', ipa: 'ɹ' }, er1: { zh: 'ㄜ', sup: '', kk: 'ɝ', ipa: 'ɜ' }, ou: { zh: 'ㄠ', sup: '', kk: 'aʊ', ipa: 'aʊ' }, oy: { zh: 'ㄛ一', sup: '', kk: 'ɔɪ', ipa: 'ɔɪ' } });
+  rr: { zh: 'ㄦ', sup: '', kk: 'r', ipa: 'ɹ' }, rr2: { zh: 'ㄦ', sup: '', kk: '', ipa: 'ɹ' }, er1: { zh: 'ㄜ', sup: '', kk: 'ɝ', ipa: 'ɜ' }, ou: { zh: 'ㄠ', sup: 'ㄝ', kk: 'aʊ', ipa: 'aʊ' }, oy: { zh: '一', sup: 'ㄛ', kk: 'ɔɪ', ipa: 'ɔɪ' }   /* 第六十六次 老師：ou ow ＝ ㄝㄠ（大 ㄠ＋右上 小 ㄝ）；ㄛ一 ＝ 大 一＋右上 小 ㄛ（小 的 先 唸，照「66 注音積木」）*/ });
 const REALC = {}; REAL.forEach(r => REALC[r[0]] = r[1]); Object.assign(REALC, { 'k-oy': 'coy', 't-oy': 'toy', 'b-oy-s': 'boys' });   /* 第五十八次：真的 字 ✅ */
 /* 第五十七次：真的 英文 字 但 電腦 聽寫 照 規則 唸 不 對（wild、bolt、sword…＝ 例外 字）➜ 地圖 上 說「例外」、不 放 照 規則 的 聲音 */
 const XBAD = {}; for (let k = 0; k < 4; k++) { const f = path.join(D, '_asrbad57_' + k + '.json'); if (fs.existsSync(f)) Object.assign(XBAD, JSON.parse(fs.readFileSync(f, 'utf8'))); }
