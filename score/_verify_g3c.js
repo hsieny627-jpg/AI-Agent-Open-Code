@@ -19,7 +19,7 @@ function seed() { const G = make({ TEACHER_PW: PW });
   /* 2026-10-29 第 6 件：期中 挑戰：01 號 25 題 對 24（96 分）、02 號 新 25 題 對 20（80 分）*/ rec('30401', 'g3gm_g3m-x25', Q(24, 25), 'f'); rec('30402', 'g3gm_g3m-n25', Q(20, 25), 'g');
   /* 2026-10-30 第三十四次：🏠 25 題 闖關（h25）：01 號 對 20（80 分）、再 一次 對 23（92 分）*/ rec('30401', 'g3gm_g3m-h25', Q(20, 25), 'h'); rec('30401', 'g3gm_g3m-h25', Q(23, 25), 'i');
   /* 2026-11-14 第五十四次：⚔️ 左右 對戰：01 號 以前 3 次 50／60／70 分，這一次 100 分（比 平均 高 40 ➜ 👀 請 看一下）*/
-  [[50, 40, 3], [60, 50, 2], [70, 60, 1], [100, 95, 0]].forEach((x, i) => G.post({ a: 'rec', r: { id: '30401', set: 'g3gm_vs-q1', name: '⚔️ 左右 對戰｜x', m: 'q', qs: Q(x[0] / 10, 10), raw: x[1], fix: 1, lc: 1, src: 'school', dev: 'x', u: 'vs' + i, t: NOW - 6e4 - x[2] * 36e5 } }));
+  [[50, 40, 3], [60, 50, 2], [70, 60, 1], [100, 95, 0]].forEach((x, i) => G.post({ a: 'rec', r: { id: '30401', set: 'g3gm_vs-q1', name: '⚔️ 左右 對戰｜x', m: 'q', qs: Q(x[0] / 10, 10), raw: x[1], fix: 1, lc: 1, src: 'school', dev: 'x', u: 'vs' + i, t: NOW - 6e4 - x[2] * 3e5 } }));   /* 第六十六次：以前 差 幾 小時（台灣 半夜 跑 ＝ 跨 兩天 ➜ 給家長「練了 2 天」量測 誤判）➜ 改 差 5 分鐘 */
   return G; }
 let HTTP = '';
 function serve() { return new Promise(ok => { const T = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.css': 'text/css' };

@@ -5,7 +5,7 @@
  * 新 25／新 50 的 6 種 新 遊戲 ＝ 用 一樣 重點 的 那一部（NMAP）。 */
 const D = require('./_data.js');
 const GL = Object.assign({}, D.GL, { aunt: '阿姨', bear: '熊', thirty: '三十', who: '誰', sean: '（名字）', 'he’s': '他是' });
-const PH = { 'how old': '幾歲', 'years old': '歲', 'turn on': '打開', 'turn off': '關掉', 'hurry up': '快一點', 'have a seat': '請坐', 'come in': '進來', 'good morning': '早安' };
+const PH = { 'how old': '幾歲', 'years old': '歲', 'turn on': '打開', 'turn off': '關掉', 'hurry up': '快一點', 'have a seat': '請坐', 'come in': '進來', 'good morning': '早安', 'the light': '燈', 'nice to meet you': '很高興認識你' };   /* 2026-11-30 第六十六次：the、to 下面 沒有 中文（_verify_anim.js 抓到）➜ 片語 一格 */
 const T3 = [['Time', '時間'], ['’s', '是'], ['up.', '到了']];
 const ANI = [
 { id: 'dc', ic: '🔓', nm: '句子 解碼', sc: [
