@@ -12,6 +12,7 @@
 | 題號 | **退休 ＝ `off:1`（不 再 出），第六十五次 的 題號 一個 都 不 動**（三年級 `N65`、四年級 `FIN.N65`；新 題 接 在 最 後面）＝ 老師看板 舊 成績 照樣 對得上。三年級 161 ➜ 212、四年級 155 ➜ 199 |
 | 語音 | 新 字 用 電腦 聽寫（Whisper small.en）檢查：goat cow cake coat cold vase violin boy… 第一個 音 不 清楚 ➜ 換 聲音／速度 重做，聽寫 對 才 用（`tools/fin66_fixw.py`、`fin66_fixipa.py`、`fin66_install.py`）；**舊 的 字（老師 聽過 的）一個 都 沒 換**。兩個 字 一組 ＝ 兩個 對 的 字 中間 停 0.4 秒 接 起來 |
 | 10 審查 頁 | **`review/fin.html`**（`node review/_build.js`，總首頁 build 也 跑）：三、四年級 每 一部 動畫〔▶ 播放〕＝ `tfin.html#rv=關卡`／`#les=3`，每 一頁 的 英文＋中文＋💡 直接 列；每 一題 題號、🔁／🆕／⛔、題目、✅ 答案、其他 選項、中文。老師看板〔🏫 課堂複習〕🏁 卡 多〔🔍 審查〕|
+| 新 量測 抓到 的 舊 問題（也 修 了）| 四年級 期中 動畫：教室 指令王 的 the、聊天室 的 to 沒 中文 ➜ 片語 一格（the light、Nice to meet you）；🪄 問句 魔法 頁 直立 iPad「Is」擠 成 兩行 ➜ 字 不 折行、一排 放不下 整排 縮小；`score/_verify_g3c.js` 假 資料 差 幾 小時 ➜ 台灣 半夜 跑 ＝ 跨 兩天 誤判 ➜ 差 5 分鐘 |
 | 量測 | `node g3mid/_verify_fin.js`（量 tfin＋學生 網址 收起來）、`node g3mid/_verify_anim.js`、`SET=mid VP=1024x768 node g3mid/_verify_anim.js` |
 
 ## 🔒 永久原則 12：期中、期末 闖關 的 出題（老師 2026-11-30 第六十六次 第 4 點，以後 不用 再 說）

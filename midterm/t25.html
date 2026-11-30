@@ -626,7 +626,7 @@ mark.dzm{background:#D32F2F;color:#fff;border-radius:8px;padding:0 .18em;box-sha
 .rvmag .mgen{display:flex;gap:clamp(8px,1.4vw,16px);align-items:flex-end;justify-content:center;flex-wrap:nowrap}
 .rvmag .mgk{display:flex;flex-direction:column;align-items:center;border-radius:16px;padding:8px clamp(12px,1.6vw,22px) 6px;color:#fff;opacity:0;transform:scale(.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 rgba(0,0,0,.35)}
 .rvmag .mgk.in{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.7,.5,1)}
-.rvmag .mgk b{font-size:calc(clamp(44px,8.5vh,88px)*var(--rz,1));line-height:1.1;font-weight:700}.rvmag .mgk i{font-style:normal;font-size:calc(clamp(22px,3.4vh,34px)*var(--rz,1));color:#FFF6D0;line-height:1.2}
+.rvmag .mgk b{font-size:calc(clamp(44px,8.5vh,88px)*var(--rz,1));line-height:1.1;font-weight:700}.mgk b,.mgk i{white-space:nowrap}.rvmag .mgk i{font-style:normal;font-size:calc(clamp(22px,3.4vh,34px)*var(--rz,1));color:#FFF6D0;line-height:1.2}
 .rvmag .mgk.spk{filter:brightness(1.3);transform:scale(1.1)}
 .rvmag .mgk.glow{box-shadow:0 0 0 5px #FFE58A,0 0 30px #FFD54A,0 6px 0 rgba(0,0,0,.35)}
 .rvmag .mgcp{display:inline-block;color:#FFF;text-shadow:0 0 12px #fff,0 0 24px #FFE58A;animation:mgCp 1.4s ease-in-out 2}@keyframes mgCp{50%{transform:scale(1.5)}}
@@ -3488,7 +3488,7 @@ var RVA=(function(){function RVASRC() {
     var cards = t.map(function (p) { var k = h('span', 'mgk', '<b>' + ap(p[0]) + '</b><i>' + esc(p[1]) + '</i>'); k.style.background = col(p[0]); k.setAttribute('data-w', p[0]); en.appendChild(k); return k; });
     var pc = h('span', 'mgk mgp', '<b>' + pn + '</b><i>　</i>'); pc.style.background = MAGC.p; en.appendChild(pc);
     var zs = t.map(function (p) { var z = h('span', 'mgz', esc(p[1])); z.style.color = col(p[0]); zh.appendChild(z); return z; }), zp = h('span', 'mgz mgzp', '。'); zh.appendChild(zp);
-    stage.appendChild(cap); stage.appendChild(en); stage.appendChild(h('div', 'mgzl', '中文')); stage.appendChild(zh); stage.appendChild(wand); card.appendChild(stage);
+    stage.appendChild(cap); stage.appendChild(en); setTimeout(function () { var W = Math.min(innerWidth - 40, (card.clientWidth || innerWidth) - 20); en.style.zoom = ''; if (en.scrollWidth > W) en.style.zoom = (W / en.scrollWidth).toFixed(3); }, 0);   /* 2026-11-30 第六十六次：直立 iPad 一排 放不下 ＝ 整排 等比 縮小（不 折行）*/ stage.appendChild(h('div', 'mgzl', '中文')); stage.appendChild(zh); stage.appendChild(wand); card.appendChild(stage);
     var sum = h('div', 'mgsum', '<span>① <b>Is</b> 跳到 最前面（I 大寫）</span><span>② <b>' + esc(t[0][0].toLowerCase()) + '</b> 緊跟 在 Is 後面</span><span>③ <b>.</b> 變成 <b>?</b>　中文 加「嗎」</span>'); card.appendChild(sum);
     card.appendChild(h('div', 'rvcnt', S.once ? '🔊 <i>1</i>' : '🔊 <i>1</i><i>2</i>'));
     st.appendChild(card); fit(card);
