@@ -5,7 +5,7 @@
 const D = require('./_data.js');
 const NB = require('../sentences/_nametag.js').BADGE;   /* 第三十九次 第 3 點：name 圖示 ＝ 掛繩 名牌 */
 const GL = Object.assign({}, D.GL, { bus: '公車', pen: '筆', van: '廂型車', duck: '鴨子', panda: '貓熊', dog: '狗', sit: '坐', fox: '狐狸', queen: '女王', ox: '公牛', hat: '帽子', rabbit: '兔子', window: '窗戶', 'yo-yo': '溜溜球', nose: '鼻子', zebra: '斑馬', one: '一', won: '贏了' });
-const PH = { 'how old': '幾歲', 'years old': '歲', "you're welcome": '不客氣', 'good morning': '早安' };
+const PH = { 'how old': '幾歲', 'years old': '歲', "you're welcome": '不客氣', 'good morning': '早安', 'nice to meet': '很高興認識' };   /* 2026-11-30 第六十六次：to 下面 沒有 中文 ➜ 片語 一格 */
 const L = (a, b) => [[a, '大寫'], [b, '小寫']];
 const ANI = [
 /* 🔓 句子 解碼：What’s your name?／How old are you?／中英 順序／縮寫 */
