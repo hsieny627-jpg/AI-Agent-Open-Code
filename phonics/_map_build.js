@@ -44,6 +44,8 @@ fs.writeFileSync(path.join(D, 'map.html'), html);
 /* 第五十七次 老師 4-20：新 版本 拼音 地圖 map2.html（同 一套 程式，window.MAP2 ＝ 每 一個 方框 正下方 ▲▼ 直接 換）*/
 /* 2026-11-19 第六十二次 老師 2-(3)：🔤 字母 和 聲音（44 音 字卡）sounds.html ＝ 同 一套 程式，一 打開 就 是〔🔤 44 音 字卡〕*/
 fs.writeFileSync(path.join(D, 'sounds.html'), html.replace('<title>拼音 地圖</title>', '<title>字母 和 聲音</title>').replace('<body>', '<body><script>window.SNDP=1</script>'));
+/* 2026-11-30 第六十六次：新 路線 預覽（老師 同意 才 換 掉 sounds.html；學生 頁面 沒有 連結）*/
+fs.writeFileSync(path.join(D, 'sounds2.html'), html.replace('<title>拼音 地圖</title>', '<title>字母 和 聲音（新版 預覽）</title>').replace('<body>', '<body><script>window.SNDP=1;window.SND_V2=1</script>'));
 fs.writeFileSync(path.join(D, 'map2.html'), html.replace('<title>拼音 地圖</title>', '<title>新版 拼音 地圖</title>').replace('<body>', '<body class="m2"><script>window.MAP2=1</script>').replace('🗺️ 拼音 地圖：從 CVC 到 課本', '🗺️ 新版 拼音 地圖（▲▼ 直接 換）'));
 /* 2026-11-17 第五十八次 老師 (7)：第三 版 map3.html ＝ 聲音 積木 拼字台（window.MAP3）*/
 fs.writeFileSync(path.join(D, 'map3.html'), html.replace('<title>拼音 地圖</title>', '<title>聲音 積木 拼字台</title>').replace('<body>', '<body class="m3"><script>window.MAP3=1</script>').replace('🗺️ 拼音 地圖：從 CVC 到 課本', '🧱 聲音 積木 拼字台（第三 版）'));

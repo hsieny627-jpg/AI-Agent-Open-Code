@@ -1,5 +1,26 @@
 # 📝 三年級 複習（g3mid/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-11-30 第六十六次（先讀 這一節；老師 原文 13 點 ＋ 3 題 選擇題：期中 25 題 ＝ 甲、期末 先 收起來、大改版 先 預覽）
+| 老師 | 做法 |
+|---|---|
+| 5-(1) 期末 動畫、題目 很多 問題，為何 沒 同意 就 上架 | **老師 選「先 收起來」**：`score/_cfin.js` `HOLD{3,4}=true` ➜ 學生、家長 的 `g3mid/fin.html`、`midterm/fin.html` ＝「🛠️ 老師 正在 檢查 題目」頁；總首頁、在家複習 的〔🏁 期末〕按鈕 收起來（`hideLinks` 直接 `display:none`）；老師 專用 **`tfin.html`**（登入過 老師看板 的 電腦 才 打得開，跟 t25 一樣）。老師 說「同意」➜ `HOLD` 改 false、重新 build ＝ 上架。⚡ 現場任務 照樣 可以 開 |
+| 「null」 | 原因：三年級 `_fin_data.js` 的 🔓 解碼 秘笈（`LESF`）`ls()` 只 給 英文、沒有 中文 ➜ 每 個 字 下面 印 null；I’m 沒 拆。改 成「英文\|中文」＋build 檢查（每 個 字 一定 有 中文）。另外 抓到：三年級 期末 動畫 GL 把 **I（我）標 成「小寫」**、a 也 是（字母 用 的 覆寫 拿掉 i、a）|
+| 同一句 不在 同一條 水平線 | ① 解碼 秘笈 圖示：SVG 比 emoji 高 ➜ `.ic` 固定 高 1.3em、底 對齊；② 直立 iPad 長 句子 折 成 兩行 ➜ 一行 放不下 就 整句 等比 縮小（`decLesson` `w.style.zoom`）；③ 動畫 的 片語 格（the dining room）用 class `ph` ＝ 跟 照片 格子 `.ph{gap:12px}` 撞名 ➜ 中文 低 12px ➜ 改 `rvph`；④ 四年級 the ＝「這間」（老師 CSV 的 說法）|
+| 量測 | **新 `g3mid/_verify_anim.js`**：每 一部 秒懂 動畫、解碼 秘笈 的 **每 一頁** 真的 播（三種 螢幕）：畫面 上 有 null／undefined、同 一句 字 不在 同一條 線（用 版面 位置 量，不 受 放大 動畫 影響）、字 下面 沒 中文、超出 畫面 ＝ 失敗。`SET=mid` 量 期中。以後 新 動畫 一律 要 過 這一支 |
+| 4 出題 原則（🔒 永久，見 下面 🔒 12）| 三年級：打地鼠／挖礦／夾娃娃 考卷 唸 過 的 字（vest rabbit zebra pig queen window up…）退休 ➜ 換 同 一個 第一個 字母 的 別的 字（van robot zero panda yak web uncle quiz…）；新 關 **👂 開頭 的 音**（考卷 B 大題 能力；`XF.gs` 用 成長測驗 的 `REN.gs`，字 全 換：pen／bed、boy／panda…）；小精靈 加「Look! She’s strong.」這種 只 換 一個 地方 的；擂台 加 老師 的 兩個 例子；跟 考卷 整題 一樣 的 句子 退休（Let’s make a Christmas tree.、I’m OK.、Yes, I am.…）。四年級：聽力 的 字 不 用 課本 Phonics Fun 和 考卷 的 字（goat cow vase farm zero soup…，`PHW`）；m10「Where ___ you? I’m in the bedroom.」＝ 考卷 原句 ➜ 換 kitchen |
+| 5-(2) 拼字 只 Lesson 3、4 Words；最多 考卷 拼字 題數 一半；afternoon | 三年級 `SPELL`（strong thin short tall he she tired angry happy sad yes no not）、四年級 `SPELL`（5 個 房間＋where＋6 隻 動物）；不是 的 退休（gift six ten fox pig up；ghost spider robot have **afternoon**）。考卷 拼字：三年級 6 題 ➜ 一回 ≦ 3、四年級 8 題 ➜ ≦ 4（一回 25 題 每 關 1～2 題 ＝ 一定 ≦ 2）|
+| 題號 | **退休 ＝ `off:1`（不 再 出），第六十五次 的 題號 一個 都 不 動**（三年級 `N65`、四年級 `FIN.N65`；新 題 接 在 最 後面）＝ 老師看板 舊 成績 照樣 對得上。三年級 161 ➜ 212、四年級 155 ➜ 199 |
+| 語音 | 新 字 用 電腦 聽寫（Whisper small.en）檢查：goat cow cake coat cold vase violin boy… 第一個 音 不 清楚 ➜ 換 聲音／速度 重做，聽寫 對 才 用（`tools/fin66_fixw.py`、`fin66_fixipa.py`、`fin66_install.py`）；**舊 的 字（老師 聽過 的）一個 都 沒 換**。兩個 字 一組 ＝ 兩個 對 的 字 中間 停 0.4 秒 接 起來 |
+| 10 審查 頁 | **`review/fin.html`**（`node review/_build.js`，總首頁 build 也 跑）：三、四年級 每 一部 動畫〔▶ 播放〕＝ `tfin.html#rv=關卡`／`#les=3`，每 一頁 的 英文＋中文＋💡 直接 列；每 一題 題號、🔁／🆕／⛔、題目、✅ 答案、其他 選項、中文。老師看板〔🏫 課堂複習〕🏁 卡 多〔🔍 審查〕|
+| 量測 | `node g3mid/_verify_fin.js`（量 tfin＋學生 網址 收起來）、`node g3mid/_verify_anim.js`、`SET=mid VP=1024x768 node g3mid/_verify_anim.js` |
+
+## 🔒 永久原則 12：期中、期末 闖關 的 出題（老師 2026-11-30 第六十六次 第 4 點，以後 不用 再 說）
+1. **聽力 題 不 唸 考卷 的 字**：考卷 唸 vest ➜ 闖關 唸 van、vain（第一個 字母 一樣、字 不一樣）；考卷 pencil／box（相同 嗎）➜ 闖關 boy／Paris 這種 換 字 的 一組。課本 Phonics Fun 的 字 也 不 唸（考卷 都 從 這裡 出）。
+2. **聽 句子 選 圖**：只 換 一個 地方（Look! He’s strong. ➜ Look! She’s strong.／Look! She’s tall.；Are you happy, Ken? No, I’m not. I’m sad. ➜ Are you tired, …? No, I’m not. I’m angry.）。
+3. **讀 對話 選 句子**：同 一個 能力、換 問法 和 選項（How are you, Cindy? ➜ How are you?；選項 I’m Ken.／I’m fine.／I’m ten.）；問 什麼 的 題（___ ➜ No, I’m not. I’m tired.）正確 答案 不 可以 是 被 回答 的 那個 字（Are you tired? ✗、Are you angry? ✓）。
+4. **拼字 只 考 課本 Lesson 3、4 Words**（期中 ＝ 那 兩 課），可以 跟 考卷 的 拼字 相似；一回 最多 ＝ 考卷 拼字 題數 的 **一半**。
+5. 考卷 內容 只 在 對話 暫存區 比對（整題 一模一樣 ＝ 退休／換），**不 進 repo**。
+
 ## 2026-11-26 第六十五次：🏁 期末 25 題 闖關（三、四年級；計畫 `g3mid/2026-11-26_第六十五次_期末25題闖關_計畫.md`）
 | 項目 | 做法 |
 |---|---|

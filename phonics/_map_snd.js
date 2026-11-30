@@ -150,7 +150,7 @@ const SGI={card:['🃏','聽音 卡牌 對決','點 對 的 卡 ➜ 卡牌 飛 �
   jump:['🌋','熔岩 跳躍 總決戰','浮石 在 岩漿 上 漂 ➜ 對 的 浮石 漂 到 <b>腳 前面 的 光圈</b> 時 按〔🦘 跳〕',16]};
 /* 總複習 24 題：19 個 母音 每 個 都 考 到，還 留 位子 給 答錯 的 隔 1 題 再 考 */
 function sgN(gi){const g=SND.GS[gi];return g.rev===2?24:Math.max(10,g.items.length+1)}
-SND.GS.forEach((g,i)=>['b','a'].forEach(l=>{const s=SGI[g.g];GM['sc'+g.id+l]={N:sgN(i),ic:s[0],nm:'44 音 第 '+(i+1)+' 關 '+SCL[l]+'｜'+s[1],goal:g.n+(l==='b'?'：聽 ➜ 選 注音＋字母':'：聽 ➜ 只 看 字母 選'),how:'🔊 聽 一個 聲音 ➜ '+s[2]+(l==='b'?'（上面 有 注音 和 字母）':'（只 有 字母）'),T:s[3],q:()=>(g.g==='card'?scQ:SGQ[g.g])(i,l)};
+SND.GS.forEach((g,i)=>['b','a'].forEach(l=>{if(!SGI[g.g])return;const s=SGI[g.g];GM['sc'+g.id+l]={N:sgN(i),ic:s[0],nm:'44 音 第 '+(i+1)+' 關 '+SCL[l]+'｜'+s[1],goal:g.n+(l==='b'?'：聽 ➜ 選 注音＋字母':'：聽 ➜ 只 看 字母 選'),how:'🔊 聽 一個 聲音 ➜ '+s[2]+(l==='b'?'（上面 有 注音 和 字母）':'（只 有 字母）'),T:s[3],q:()=>(g.g==='card'?scQ:SGQ[g.g])(i,l)};
   GREV['sc'+g.id+l]=['sndS'+i,g.rev===2?'全部 母音 都 分 得 出來 ＝ 看 到 任何 字 都 唸 得 出 母音':g.rev?'學過 的 混 在 一起 也 分 得 出來 ＝ 真的 記住 了':'聽到 聲音 就 想到 字母 ＝ 拼字、唸 字 的 地基']}));
 function scConf(a,b,l){if(a===b)return true;if(l==='a'&&a.sp.some(s=>b.sp.indexOf(s)>=0))return true;if(l==='b'&&sdZy(a)===sdZy(b))return true;return false}
 function scPickX(gi){const L=SND.GS[gi].items.map(k=>SND.BY[k]);G.sdr=G.sdr||[];const k=G.sdr.findIndex(r=>r.at<=G.q);if(k>=0){G.re=1;return G.sdr.splice(k,1)[0].x}G.re=0;
@@ -180,10 +180,10 @@ sndReview=async function(ti,root){if(typeof ti==='string'&&/^S\d+$/.test(ti)){co
   sdCap(root,'✔ 複習 完 了！按〔▶ 開始〕');return}return sndReview0(ti,root)};
 /* 44 音 分頁 最 上面：🃏 練習 路線（6 關 ✕ 基礎 ➜ 進階；玩 過 ＝ ✔）*/
 /* 第六十四次：練習 路線 10 關（母音 7 關＝ 學 A ➜ 學 B ➜ 複習 ➜ 學 C ➜ 學 D ➜ 複習 ➜ 總複習；子音 3 關），每 一關 一個 完全 不同 的 遊戲 */
-function scRoute(){const h=$('#scRoute');if(!h)return;const card=(g,i)=>{const s=SGI[g.g];return '<div class="scrc'+(g.rev?' rv'+g.rev:'')+'"><div class="scrn"><em>第 '+(i+1)+' 關</em>'+g.n+'<span class="scgm">'+s[0]+' '+s[1]+'</span><span>'+(g.rev?'<b class="scrcnt">'+g.items.length+' 個 音 混 在 一起</b>':g.items.map(k=>sdTile(SND.BY[k])).join(''))+'</span></div><div class="scrb">'+['b','a'].map(l=>'<button class="btn'+(l==='b'?' go':' gold')+(LS.g('pl_sc'+g.id+l,0)?' dn':'')+'" data-scg="'+g.id+l+'">'+SCL[l]+(LS.g('pl_sc'+g.id+l,0)?' ✔':'')+'</button>').join('')+'</div></div>'};
+function scRoute(){const h=$('#scRoute');if(!h)return;const card=(g,i)=>{if(!SGI[g.g])return '<div class="scrc soon"><div class="scrn"><em>第 '+(i+1)+' 關</em>'+g.n+'<span class="scgm">🔜 這一關 的 全新 遊戲 製作 中</span><span>'+(g.rev?'<b class="scrcnt">'+g.items.length+' 個 音 混 在 一起</b>':g.items.map(k=>sdTile(SND.BY[k])).join(''))+'</span></div></div>';const s=SGI[g.g];return '<div class="scrc'+(g.rev?' rv'+g.rev:'')+'"><div class="scrn"><em>第 '+(i+1)+' 關</em>'+g.n+'<span class="scgm">'+s[0]+' '+s[1]+'</span><span>'+(g.rev?'<b class="scrcnt">'+g.items.length+' 個 音 混 在 一起</b>':g.items.map(k=>sdTile(SND.BY[k])).join(''))+'</span></div><div class="scrb">'+['b','a'].map(l=>'<button class="btn'+(l==='b'?' go':' gold')+(LS.g('pl_sc'+g.id+l,0)?' dn':'')+'" data-scg="'+g.id+l+'">'+SCL[l]+(LS.g('pl_sc'+g.id+l,0)?' ✔':'')+'</button>').join('')+'</div></div>'};
   h.innerHTML='<div class="scrt"><b>🎮 44 音 練習 路線</b><small>每 一關：先 看 動畫 ➜ 🟢 基礎（注音＋字母）➜ 🔵 進階（只 有 字母）；一次 只 練 4～5 個 新 的 音，學 兩 組 就 複習</small></div>'+
   '<div class="sckk">🔎 注音 下面 的 小字（例：<b>/æ/</b>）＝ <b>KK 音標</b>：雙語 注音 是 照 KK 音標 一個 一個 轉 出來 的</div>'+
-  '<div class="scgh">🔴 母音</div><div class="scrs">'+SND.GS.map((g,i)=>[g,i]).filter(z=>z[0].items.every(k=>SND.BY[k].v)).map(z=>card(z[0],z[1])).join('')+'</div>'+
+  (window.SND_V2?'<a class="v2why" href="why.html">🎬 先 看：為什麼 要 學 44 個 音？雙語 注音 是 什麼？拼音 的 結構</a>':'')+'<div class="scgh">🔴 母音</div><div class="scrs">'+SND.GS.map((g,i)=>[g,i]).filter(z=>z[0].items.every(k=>SND.BY[k].v)).map(z=>card(z[0],z[1])).join('')+'</div>'+
   '<div class="scgh">🔵 子音</div><div class="scrs">'+SND.GS.map((g,i)=>[g,i]).filter(z=>!z[0].items.every(k=>SND.BY[k].v)).map(z=>card(z[0],z[1])).join('')+'</div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scg]');if(b)start('sc'+b.dataset.scg)});
 const sdTab0=sdTab;sdTab=function(){sdTab0();scRoute()};

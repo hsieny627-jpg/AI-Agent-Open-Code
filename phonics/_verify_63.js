@@ -9,7 +9,7 @@ const ok = (c, m) => { n++; if (!c) E.push(m); };
 function serve() { return new Promise(r => { const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png' };
   const s = http.createServer((q, w) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (er, b) => { if (er) { w.writeHead(404); w.end(); return; } w.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); w.end(b); }); });
   s.listen(0, '127.0.0.1', () => { HTTP = 'http://127.0.0.1:' + s.address().port; r(s); }); }); }
-const ZV = 'e ai ay a_e a ou ow2 ea ee e_e i oo oo2 u o_e oa ow o i_e u_e oi oy au aw ar or er ir ur';
+const ZV = 'e a_e ai ay a ou ow2 e_e ea ee i u_e oo oo2 u o_e oa ow au aw oi oy o i_e ar or er ir ur';   /* 2026-11-30 第六十六次 老師 Q5 新 順序 */
 const HOST = fs.readFileSync(path.join(ROOT, 'live', 'host.html'), 'utf8'), BK = fs.readFileSync(path.join(ROOT, 'teacher', 'index.html'), 'utf8');
 /* 第六十四次：路線 改 10 關（代號 SND.GS[i].id）；卡牌 對決 ＝ g:'card' 的 關（第 1 關 短 母音＋子音 3 關）*/
 const SNDD = require('./_snd.js'), CARD = SNDD.GS.map((g, i) => [g, i]).filter(z => z[0].g === 'card');

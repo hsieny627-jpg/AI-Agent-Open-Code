@@ -3,6 +3,18 @@
 > 2026-11-12 第四十七次 第 2 點：老師 的 Phonics Master（原本 在 claude.ai 字卡 頁 https://claude.ai/artifact/PBkfDY3omYxT4VYRMaH4Yw）加進 網站。
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+## 2026-11-30 第六十六次（計畫＋狀態：`phonics/2026-11-30_第六十六次_計畫.md`）——先讀 這一節
+| 老師 | 做法 |
+|---|---|
+| 6 雙語 注音 兩個 符號 一格 ＝ 照「66 注音積木」| **右上 小 的 ＝ 先 唸、大 的 ＝ 後 唸**（ㄝㄚ＝大 ㄚ＋小 ㄝ、一ㄜ＝大 ㄜ＋小 一、ㄝ一、ㄜㄨ、ㄝㄠ、ㄨㄜ、一ㄨ）。改：短 oo ㄛ➜**ㄜ＋小 ㄨ**（`_ph.js`）、ou ow ＝ ㄠ＋小 ㄝ（`_map_build.js` `TT.ou`）、u_e ＝ ㄨ＋小 一（`_ph2.js`）、ㄛ一 ＝ 一＋小 ㄛ（`TT.oy`、`ZSPLIT`）。文字 ㄨㄛ ➜ ㄨㄜ（`_snd.js`）|
+| Q2 短 oo 聲音 也 改 ㄨㄜ；air、ear 聲音 錯 | 新 聲音 A／B／C 試聽頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-11-30_P66/ ➜ **老師 選 了 才 換**（`au/s_oo s_air s_ear` 現在 還是 舊 的）|
+| Q5 #2 #3 母音 順序 | 拼音 地圖〔ㄅㄆㄇ 注音 順序〕`ZVG` ＝ ㄝ（e、a_e ai ay、a、ou ow）➜ 一（e_e ea ee、i、u_e）➜ ㄨ（oo 長、oo 短）➜ ㄜ（u、o_e oa ow）➜ ㄛ（au aw、oi oy）➜ ㄚ（o、i_e）➜ 母音＋ㄦ（ar、or、er ir ur）。**igh、y、ue、ew、air、ear 地圖 上 還 沒有**（要 新 聲音）|
+| vowel team 顏色 | 唸 名字 的 母音 ＝ **紅 字＋黃 底**（`_map.html` `.ck.nm .L`、map3 `.m3l1.nm`），第二個 灰（以前 就 是）|
+| #4 ow 兩種 發音 比率 | `ref/ow_兩種發音_出現比率.md`（`tools/ow_count.py`：CMU 辭典＋wordfreq；全部 字 55%／45%、常用 3000 字 68%／32%）|
+| 7、8、9、第一件 子音 | **預覽**（老師 選「先 放 預覽 網址」）：`why.html`（`_why_build.js`＋`_why.html`：① 為什麼 44 音 ② 雙語 注音 是 什麼、可以 相信 嗎 ③ 注音 子音＋母音、英文 子音＋母音＋子音、一個 母音 一拍、沒有 母音 唸 不 出來；16 頁，字 的 聲音 用 `au/` 驗證 過 的）、`sounds2.html`（`window.SND_V2` ➜ `_snd.js` `GS2`：母音 9 關 照 老師 分組、子音 10 關 4～5 個 一組＋複習＋總複習；**12 關 `g:'soon'` ＝ 全新 遊戲 還 沒 做，不 拿 別 關 的 遊戲 充數**）|
+### 量測 `node phonics/_verify_62.js`、`_verify_63.js`（母音 順序 改 新 的）、`_verify_64.js`
+
+
 ## 2026-11-19 第六十四次（計畫＋狀態：`phonics/2026-11-19_第六十四次_計畫.md`）——先讀 這一節
 ### 🔒 永久 規則（老師 2-B：寫 進 需求 檔，以後 不用 再 說）
 | 規則 | 做法 |

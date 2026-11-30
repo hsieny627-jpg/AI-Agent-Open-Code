@@ -1,0 +1,2 @@
+/* phonics/_why_build.js 產生 */
+window.WHYAU={"cat":["k-ae-t.mp3",1.4],"cake":["k-ai-k.mp3",1.4],"car":["k-ar.mp3",1.4],"ball":["b-ao-l.mp3",1.4],"ship":["sh-ih-p.mp3",1.4],"chip":["ch-ih-p.mp3",1.4],"thin":["th-ih-n.mp3",1.4],"sing":["s-ih-ng.mp3",1.4],"van":["v-ae-n.mp3",1.4],"fan":["f-ae-n.mp3",1.4],"bat":["b-ae-t.mp3",1.4],"bet":["b-eh-t.mp3",1.4],"bit":["b-ih-t.mp3",1.4],"bot":["b-aa-t.mp3",1.4],"but":["b-uh-t.mp3",1.4],"blat":["bl-ae-t.mp3",1.4],"blast":["bl-ae-st.mp3",1.4],"rabbit":["bk_rabbit.mp3",1.4],"kitchen":["bk_kitchen.mp3",1.4]};

@@ -88,6 +88,34 @@
     { id: '3', n: '子音 ①：嘴唇、舌尖', items: ['b', 'p', 'm', 'f', 'v', 'd', 't', 'n'], g: 'card' },
     { id: '4', n: '子音 ②：舌尖、舌根、嘶嘶 聲', items: ['l', 'g', 'k', 'h', 'ng', 's', 'z', 'th'], g: 'card' },
     { id: '5', n: '子音 ③：有聲 th、嘟嘴、滑音', items: ['dh', 'j', 'ch', 'sh', 'zh', 'r', 'y', 'w'], g: 'card' }];
+  /* 2026-11-30 第六十六次（預覽 版 sounds2.html，老師 說「同意」才 換 掉 現在 的 路線）：
+     母音 照 老師 Q5 #1～#3 的 注音 分組：CVC ➜ ㄝ 組 ➜ 一 組 ➜ 🔁 ➜ ㄨ＋ㄜ 組 ➜ ㄚ＋ㄛ 組 ➜ 🔁 ➜ 母音＋ㄦ ➜ 🏆
+     子音 照 第六十四次 計畫 第七節：嘴唇 ➜ 舌尖 ➜ 🔁 ➜ 舌根 ➜ 嘶嘶 ➜ 🔁 ➜ 嘟嘴 ➜ 滑音 ➜ 🔁 ➜ 🏆（一次 4～5 個）
+     g:'soon' ＝ 那 一關 的「全新 遊戲」還在 做（不 拿 別 關 的 遊戲 充數）*/
+  var W1 = ['ae', 'eh', 'ih', 'aa', 'uh'], W2 = ['eh', 'ai', 'ae', 'ou'], W3 = ['ee', 'ih', 'yu'], W4 = ['uu', 'oo', 'uh', 'oa'], W5 = ['aa', 'ii', 'oy'], W6 = ['ar', 'or', 'er', 'air', 'ear'];
+  var K1 = ['b', 'p', 'm', 'f', 'v'], K2 = ['d', 't', 'n', 'l'], K3 = ['g', 'k', 'h', 'ng'], K4 = ['s', 'z', 'th', 'dh'], K5 = ['j', 'ch', 'sh', 'zh'], K6 = ['r', 'y', 'w'];
+  var U = function (a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; };
+  var GS2 = [
+    { id: 'w1', n: '母音 ①：CVC 中間 的 母音 a e i o u', items: W1, g: 'card' },
+    { id: 'w2', n: '母音 ②：ㄝ 組（e ㄝ、a_e ai ay ㄝ一、a ㄝㄚ、ou ow ㄝㄠ）', items: W2, g: 'bow' },
+    { id: 'w3', n: '母音 ③：一 組（ee ea e_e 一、i 一ㄜ、u_e 一ㄨ）', items: W3, g: 'orb' },
+    { id: 'wr1', n: '🔁 複習：ㄝ 組＋一 組', items: U(W2.concat(W3)), g: 'run', rev: 1 },
+    { id: 'w4', n: '母音 ④：ㄨ 組＋ㄜ 組（oo ㄨ、oo ㄨㄜ、u ㄜ、o_e oa ow ㄜㄨ）', items: W4, g: 'beat' },
+    { id: 'w5', n: '母音 ⑤：ㄚ 組＋ㄛ 組（o ㄚ、i_e ㄞ、oi oy ㄛ一）', items: W5, g: 'soon' },
+    { id: 'wr2', n: '🔁 複習：ㄨ ㄜ 組＋ㄚ ㄛ 組', items: U(W4.concat(W5)), g: 'orbit', rev: 1 },
+    { id: 'w6', n: '母音 ⑥：母音＋ㄦ（ar ㄚㄦ、or ㄛㄦ、er ir ur ㄜㄦ、air ㄝㄦ、ear 一ㄦ）', items: W6, g: 'soon' },
+    { id: 'wa', n: '🏆 母音 總複習', items: U(W1.concat(W2, W3, W4, W5, W6)), g: 'jump', rev: 2 },
+    { id: 'k1', n: '子音 ①：嘴唇（b p m f v）', items: K1, g: 'soon' },
+    { id: 'k2', n: '子音 ②：舌尖（d t n l）', items: K2, g: 'soon' },
+    { id: 'kr1', n: '🔁 複習：嘴唇＋舌尖', items: K1.concat(K2), g: 'soon', rev: 1 },
+    { id: 'k3', n: '子音 ③：舌根（g k h ng）', items: K3, g: 'soon' },
+    { id: 'k4', n: '子音 ④：嘶嘶 聲（s z th 有聲 th）', items: K4, g: 'soon' },
+    { id: 'kr2', n: '🔁 複習：舌根＋嘶嘶 聲', items: K3.concat(K4), g: 'soon', rev: 1 },
+    { id: 'k5', n: '子音 ⑤：嘟嘴（j ch sh ʒ）', items: K5, g: 'soon' },
+    { id: 'k6', n: '子音 ⑥：滑音（r y w）', items: K6, g: 'soon' },
+    { id: 'kr3', n: '🔁 複習：嘟嘴＋滑音', items: K5.concat(K6), g: 'soon', rev: 1 },
+    { id: 'ka', n: '🏆 子音 總複習（24 個）', items: K1.concat(K2, K3, K4, K5, K6), g: 'soon', rev: 2 }];
+  if (typeof window !== 'undefined' && window.SND_V2) GS = GS2;
   /* 第六十三次 的 母音 3 關（成績 代號 sc0～sc2）＝ 只 給 老師看板 看 舊 成績 */
   var GSOLD = [{ id: '0', n: '母音 ①：ㄝ 組、一 組（舊）' }, { id: '1', n: '母音 ②：ㄨ 組、ㄜ 組、ㄚ 組（舊）' }, { id: '2', n: '母音 ③：ㄞ、ㄛ一、ㄦ＋複習（舊）' }];
   var ALL = V.concat(C), BY = {}; ALL.forEach(function (x, i) { x.i = i; x.v = i < V.length; BY[x.k] = x; });
