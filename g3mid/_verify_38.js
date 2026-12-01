@@ -49,7 +49,7 @@ const ok = (c, m) => { n++; if (!c) E.push(m); };
     for (let i = 0; i < 60 && !(await p.evaluate(() => window.__lf)); i++) await p.waitForTimeout(150); ok(await p.evaluate(() => window.__lf === 1), tag + ' 生活 頁 唸完 沒有 自己 走');
     await p.evaluate(() => { window.__NOGO = 1; });
     /* 🔦 記憶 解碼：第 4 題 先 秒懂 說明 ➜ 我 準備好 了 ➜ 3 秒 後 英文 變暗＋〔👀 再看 一次〕*/
-    const mm = await p.evaluate(() => { const L = (window.XBX ? XBX() : XB).dc, st = document.createElement('div'); document.body.appendChild(st); DEC.rr = window.R; DEC.n = 3; decRender(L[0], st); return { mi: !!document.querySelector('.dcmi') }; });
+    const mm = await p.evaluate(() => { const L = (window.XBX ? XBX() : XB).dc, st = document.createElement('div'); document.body.appendChild(st); DEC.rr = window.R; DEC.n = 3; DEC.lm = null; decRender(L.find(q => decLong(q)) || L[0], st);   /* 第四十二次 起 記憶 解碼 只 給 長 句子（decLong）＝ 量測 跟著 改（2026-12-02 第六十八次）*/ return { mi: !!document.querySelector('.dcmi') }; });
     ok(mm.mi, tag + ' 記憶 解碼 沒有 先 秒懂 說明');
     if (mm.mi) { await p.waitForSelector('#dcmg:not([disabled])', { timeout: 8000 }).catch(() => {}); await p.click('#dcmg'); await p.waitForTimeout(400);
       const m2 = await p.evaluate(() => ({ dim: !!document.querySelector('.dcw.mem'), pk: !!document.querySelector('.dcpk:not([hidden])') })); ok(m2.dim && m2.pk, tag + ' 記憶 解碼 英文 沒有 變暗 或 沒有〔👀 再看 一次〕' + JSON.stringify(m2));
