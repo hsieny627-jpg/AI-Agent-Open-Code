@@ -42,9 +42,10 @@ const ok = (c, m) => { n++; if (!c) E.push(m); };
     ok(q && q.dy < 22 && q.red && q.zi && !q.sk, tag + ' 縮寫 動畫：______ 齊平、i 紅、沒有 跳過 ' + JSON.stringify(q));
     await p.evaluate(() => decClose());
     /* 解碼 生活 頁 */
-    await p.evaluate(() => { window.__NOGO = 0; LIFE.go({ en: "What's your name? My name is Bill.", z: '你叫什麼名字？我的名字是 Bill。' }, () => { window.__lf = 1; }); }); await p.waitForTimeout(1500);
-    const lf = await p.evaluate(() => { const o = document.getElementById('lifev'), r = o.querySelector('.lfw').getBoundingClientRect(); return { on: o.classList.contains('on'), b: o.querySelectorAll('.lb').length, c: o.querySelector('.lfc').textContent, z: o.querySelector('.lfz').textContent, in: r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 }; });
-    ok(lf.on && lf.b === 2 && /開學/.test(lf.c) && / /.test(lf.z) && lf.in, tag + ' 生活 頁 不對 ' + JSON.stringify(lf));
+    /* 2026-12-02 第六十八次：生活 頁 重做（細節 量測 在 _verify_life.js）＝ 這裡 只 量 有 演、對話框 2 個、情境 對、中文 有 空格、放得下、自己 走 */
+    await p.evaluate(s => { window.__NOGO = 0; LIFE.go({ en: s === 'g3mid' ? "What's your name? My name is Bill." : 'Who’s he? He’s my father.', v: '' }, () => { window.__lf = 1; }); }, site); await p.waitForTimeout(1500);
+    const lf = await p.evaluate(() => { const o = document.getElementById('lifev'), r = o.querySelector('.lfw').getBoundingClientRect(); return { on: o.classList.contains('on'), b: o.querySelectorAll('.lb').length, c: o.querySelector('.lfc').textContent, z: o.querySelector('.lbz').textContent, in: r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 }; });
+    ok(lf.on && lf.b === 2 && /認識|照片/.test(lf.c) && / /.test(lf.z) && lf.in, tag + ' 生活 頁 不對 ' + JSON.stringify(lf));
     for (let i = 0; i < 60 && !(await p.evaluate(() => window.__lf)); i++) await p.waitForTimeout(150); ok(await p.evaluate(() => window.__lf === 1), tag + ' 生活 頁 唸完 沒有 自己 走');
     await p.evaluate(() => { window.__NOGO = 1; });
     /* 🔦 記憶 解碼：第 4 題 先 秒懂 說明 ➜ 我 準備好 了 ➜ 3 秒 後 英文 變暗＋〔👀 再看 一次〕*/

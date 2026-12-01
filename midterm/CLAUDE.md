@@ -4,6 +4,9 @@
 > 根目錄 `AGENTS.md` 第四節（最高原則、品質、省額度）同樣適用。
 
 
+## 2026-12-02 第六十八次：🔓 解碼 的「🌟 生活 裡 什麼 時候 說？」重做（跟 三年級 共用 `g3mid/_life.js`；規格 `g3mid/CLAUDE.md` 最上面「第六十八次」）
+- 四年級 134 句 每 一句 自己 的 情境（🏠 房子 五間、🖼️ 家人 照片、👩‍🍳 工作、🐢 寵物、🎃 萬聖節…）；答錯 綠底頁 `miss()` 的「整句」下面 也 有 情境 條（`LIFE.strip`）。審查 `midterm/index.html?life=1`。量測 `node g3mid/_verify_life.js`。
+
 ## 2026-11-26 第六十五次：🏁 四年級 期末 25 題 闖關
 全部 寫 在 `g3mid/CLAUDE.md` 最上面「第六十五次」（三、四年級 一起）。四年級 自己 的：`midterm/fin.html`、題庫 `midterm/_fin_data.js`（`_data.js` 的 `FIN4`）、動畫 `midterm/_fin_rva.js`、`XBK 'F'`、`crName()` 認 `f25`、短文 偵探 2 篇 新 的（My House、Halloween Night）。
 
