@@ -267,6 +267,8 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
     q: txt((q.cuet ? q.cue + ' ' + q.cuet + '　' : q.cue + '　') + q.q), o: q.o.slice(), h: q.h.slice(1).filter(Boolean).join('；'), ae: q.say, ag: q.ag, az: q.az, au: AL[ak(q.say)] || '' })) }));
 })();
 /* 代號一定要是 _calc.js 認得的（以後新的教材登記錯了 build 就失敗） */
+/* 2026-12-02 第六十七次：三年級 第三、四課 句型 25 題 闖關（g3l34/，lesson/ 共用 引擎；第幾題 ＝ g3l34/_bank.json 的 位置，題型 A～H 接 下去，只 可以 接 在 後面）*/
+put('g3gm_l34-x25', { name: '📗 三年級 第三、四課｜25 題 闖關', qs: require('../g3l34/_bank.json') });
 const SC = require('./_calc.js');
 Object.keys(BANK).forEach(k => { if (!SC.cat(k.replace('g*', 'g3')).k) throw new Error('老師看板：題組代號 ' + k + ' 不合規則（score/_calc.js 的 SETRE）'); });
 module.exports = BANK;

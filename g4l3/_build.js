@@ -1,41 +1,54 @@
-/* g4l3/_build.js — 四年級 第三課（Where are you?）秒懂 動畫＋25 題 闖關（2026-11-30 第六十六次 第 12 點；規格 g4l3/CLAUDE.md）
- *   TTS_MODELS=<模型> node g4l3/_build.js   （第一次 要 做 語音；以後 沒有 新 句子 就 不用 模型）
- * 題庫 在 build 的 時候 做 好（每 一種 題型 很多 題），網頁 每 一回 照 題型 配額 隨機 抽 25 題（做過 的 先 不出）。 */
-const fs = require('fs'), path = require('path');
+/* g4l3/_build.js — 四年級 第三課（Where are you?）秒懂 動畫＋25 題 闖關（規格 g4l3/CLAUDE.md）
+ * 2026-11-30 第六十六次 第 12 點 做 的；2026-12-02 第六十七次 第 5 點 老師 改：**不 放** 總首頁／在家複習／現場任務（預覽 網址 照舊）；
+ *   動畫 太 長 ➜ 暫時 拿掉 單字（房間）部分（以後 要 再 加 回來：下面 ROOMS_ANI）；重點 ＝ 直述句、問答句（問句 主詞＋答句 主詞 顏色＋底色）、每 個 英文 字 正下方 中文、
+ *   縮寫 等式 照 老師 順序 Where’s What’s Who’s I’m You’re He’s She’s（i／a 和 ’ 紅色）；A 老師 上課 版（目次）、B 學生 自學 精簡 版。共用 引擎 lesson/（跟 三年級 g3l34 同 一套）
+ *   TTS_MODELS=<模型> node g4l3/_build.js */
 const D = require('./_data.js'), { ROOMS, RK, P, CAP, BE, ans, ansZ, ansN, ask, askZ, askN, answerWho } = D;
-const J = x => JSON.stringify(x);
-/* ── 逐字 中文：英文 句子 ➜ [[英文, 中文]…]（I'm ➜ I＋’m；dining room、living room、名字 一格）── */
-function gl(en) {
-  const out = []; let s = en.replace(/’/g, "'");
-  const W = s.match(/dining room|living room|[A-Za-z]+('[a-z]+)?|[.?!,]/g) || [];
-  W.forEach(w => { if (/^[.?!,]$/.test(w)) { if (out.length) out[out.length - 1][0] += w; return; }
-    const m = /^([A-Za-z]+)('m|'re|'s)$/.exec(w); if (m) { out.push([m[1], D.GL[m[1].toLowerCase()] || m[1]]); out.push(["’" + m[2].slice(1), '是']); return; }
-    out.push([w, D.GL[w.toLowerCase()] || (/^[A-Z]/.test(w) ? w : '')]); });
-  out.forEach(p => { if (!p[1]) throw new Error('沒有 中文：' + p[0] + '（' + en + '）'); });
-  return out;
-}
-const SAY = new Set(), sayA = (t, v) => { SAY.add((v === 'm' ? 'm:' : '') + t); return t; };
-/* ════ 秒懂 動畫（一頁 一個 重點；英文 一個 字 一個 字 跳出來、字 正下方 中文；唸 兩次；💡 一句）════ */
-const S = [];
-const sc = (o) => { if (o.en) { sayA(o.en, o.v); o.t = gl(o.en); } if (o.en2) { sayA(o.en2, o.v2); o.t2 = gl(o.en2); } S.push(o); };
-sc({ h: '這一課 學 什麼？', pic: '🏠', big: 'Where are you?', z: '問：你 在 哪裡？答：我 在 某 一個 房間。', n: '先 學 5 個 房間 ➜ 再 學 問 和 答' });
-sc({ h: '房間 ①：兩個 字 黏 在 一起', pic: '🛁', split: [['bath', '洗澡'], ['room', '房間'], ['bathroom', '浴室']], en: 'bathroom', z: '浴室（洗澡 的 房間）', n: 'bath＋room 黏 成 一個 字：bathroom（中間 不 空格！）' });
-sc({ h: '房間 ②：也 是 黏 在 一起', pic: '🛏️', split: [['bed', '床'], ['room', '房間'], ['bedroom', '臥室']], en: 'bedroom', z: '臥室（有 床 的 房間）', n: 'bed＋room ＝ bedroom（中間 不 空格）' });
-sc({ h: '房間 ③：一個 字', pic: '🍳', en: 'kitchen', z: '廚房', n: 'kitchen：k i t ch e n（t 不 發音）' });
-sc({ h: '房間 ④⑤：兩個 字 分開 寫', pic: '🍽️ 🛋️', en: 'dining room, living room', z: '飯廳、客廳', n: 'dining room、living room ＝ 兩個 字（中間 要 空格）；bathroom、bedroom ＝ 一個 字' });
-sc({ h: 'Where ＝ 在哪裡（問 地方）', pic: '❓🗺️', cmp: [['Where', '在哪裡', '📍 地方'], ['Who', '誰', '🧑 人'], ['What', '什麼', '📦 東西'], ['How', '怎麼樣', '🙂 好不好']], z: '問「在 哪裡」一定 用 Where', n: 'Where 在哪裡、Who 誰、What 什麼、How 怎麼樣：只 有 Where 問 地方' });
-sc({ h: '問：你 在 哪裡？', pic: '👉❓', en: 'Where are you?', z: '你 在 哪裡？', n: '英文 Where（在哪裡）放 最 前面；中文「在 哪裡」放 最 後面', ord: 1 });
-sc({ h: '答：我 在 臥室', pic: '🙋🛏️', en: "I'm in the bedroom.", v: 'm', z: '我 在 臥室。', n: 'I’m ＝ I am（我 是）；in the ＝ 在 這間；房間 名字 放 最 後面' });
-sc({ h: '縮寫：is 的 i 不見了', pic: '✂️', eq: [['Where is', "Where's"], ['He is', "He's"], ['She is', "She's"], ['I am', "I'm"], ['You are', "You're"]], z: '’ ＝ 不見 的 字母 躲 在 這裡', n: 'He’s 一定 要 有 ’（Hes ✗）' });
-sc({ h: '問 你 ➜ 答 我', pic: '👉➡️🙋', en: 'Where are you?', en2: "I'm in the kitchen.", v2: 'm', z: '你 在 哪裡？我 在 廚房。', n: '別人 問 you（你）➜ 你 回答 I’m（我）' });
-sc({ h: '問 男生 ➜ 答 He', pic: '👦', en: "Where's Ken?", en2: "He's in the living room.", v2: 'm', z: 'Ken 在 哪裡？他 在 客廳。', n: 'Ken 是 男生 ➜ He’s（他）' });
-sc({ h: '問 女生 ➜ 答 She', pic: '👩', en: "Where's your mom?", en2: "She's in the bathroom.", v2: 'm', z: '你的 媽媽 在 哪裡？她 在 浴室。', n: 'mom 是 女生 ➜ She’s（她）；不是 He’s' });
-sc({ h: '小心 陷阱！', pic: '⚠️', trap: [["Where are you", "Where are you?", '問句 最後 要 有 ?'], ["i'm in the bedroom.", "I'm in the bedroom.", 'I 永遠 大寫'], ['bath room', 'bathroom', '黏 在 一起'], ["I'm in living room.", "I'm in the living room.", 'in the 都 要 有'], ['He are in the kitchen.', 'He is in the kitchen.', 'He 配 is']], z: '寫 完 檢查：? 大寫 I、in the、He is', n: '這 5 個 是 最 常 錯 的 地方' });
-sc({ h: '課本 故事', pic: '🧸', en: "Where's Teddy now?", en2: "He's in your bedroom.", v2: 'm', z: 'Teddy 現在 在 哪裡？他 在 你的 臥室。', n: 'your bedroom ＝ 你的 臥室（the 換成 your）' });
+const GL = Object.assign({}, D.GL, { "'m": '是', "'re": '是', "'s": '是', what: '什麼', who: '誰', the: '這間', teddy: 'Teddy' });
+const HL = { i: 'gold', you: 'pink', he: 'blue', she: 'mag', ken: 'blue', teddy: 'blue', wendy: 'mag', dad: 'blue', mom: 'mag', brother: 'blue', sister: 'mag', grandpa: 'blue', grandma: 'mag' };
+const L = require('../lesson/_lib.js')(GL, HL), R = L.R;
+const sayA = (t, v) => { L.say(t, v); return t; };
+/* 問句／答句 自動 上色：Where's ___? 的 人、Where are you? 的 you、答句 開頭 的 I／He／She */
+const hlQ = s => s.replace(/^Where are you\?$/, 'Where are {you}?').replace(/^Where's (.+)\?$/, (m, x) => "Where's {" + x + '}?').replace(/^Where’s (.+)\?$/, (m, x) => 'Where’s {' + x + '}?');
+const hlA = s => s.replace(/^(I|He|She|You)(['’]m|['’]s|['’]re| is| am| are)/, '{$1}$2').replace(/^(Ken|Wendy|My \w+|Teddy) is/, '{$1} is');
+const SEC = ['✂️ 縮寫 等式', '📢 直述句：誰 在 哪裡', '❓ 問句 和 回答', '⚠️ 小心 陷阱'];
+const S = [], sc = o => { S.push(o); return S.length - 1; };
+const C = (k, t) => '<span class="c-' + k + '">' + t + '</span>';
+/* ── ✂️ 縮寫（老師 順序）── */
+const EQ = [['Where is', "Where's", '在哪裡 是 ＝ 在哪裡是', 'is 的 i 不見了 ➜ 換成 ’'], ['What is', "What's", '什麼 是 ＝ 什麼是', 'is 的 i 不見了 ➜ 換成 ’'], ['Who is', "Who's", '誰 是 ＝ 誰是', 'is 的 i 不見了 ➜ 換成 ’'],
+  ['I am', "I'm", '我 是 ＝ 我是', 'am 的 a 不見了 ➜ 換成 ’'], ['You are', "You're", '你 是 ＝ 你是', 'are 的 a 不見了 ➜ 換成 ’'], ['He is', "He's", '他 是 ＝ 他是', 'is 的 i 不見了 ➜ 換成 ’'], ['She is', "She's", '她 是 ＝ 她是', 'is 的 i 不見了 ➜ 換成 ’']];
+const eqO = e => ({ a: R(e[0]), b: R(e[1]), drop: [1, 0], pop: [1, 0] });
+EQ.forEach((e, k) => sc({ id: 'e' + k, sec: 0, kind: 'eq', eqs: [eqO(e)], toc: e[0] + ' ＝ ' + e[1].replace("'", '’'), h: '縮寫：' + e[0] + ' ＝ ' + e[1].replace("'", '’'), z: e[2], n: e[3] }));
+const iEqW = sc({ id: 'ew', sec: 0, kind: 'eq', eqs: EQ.slice(0, 3).map(eqO), toc: '問 的 字：Where’s What’s Who’s', h: '縮寫：is 的 i 不見了 ➜ ’', z: '在哪裡是、什麼是、誰是', n: 'Where／What／Who ＋ is ➜ ’s' });
+const iEqP = sc({ id: 'ep', sec: 0, kind: 'eq', eqs: EQ.slice(3).map(eqO), toc: '人：I’m You’re He’s She’s', h: '縮寫：紅色 的 字母 不見了 ➜ ’', z: '我是、你是、他是、她是', n: 'a 或 i 不見了 ➜ 那裡 放 一個 ’（紅色）' });
+/* ── 📢 直述句 ── */
+const ST = [['{I}’m in the bedroom.', '我 在 臥室（裡）。', 'I’m ＝ I am（我 是）；in the ＝ 在 這間'], ['{You}’re in the kitchen.', '你 在 廚房（裡）。', 'You’re ＝ You are（你 是）'],
+  ['{He}’s in the living room.', '他 在 客廳（裡）。', 'He’s ＝ He is（他 是）；living room ＝ 客廳（兩個 字）'], ['{She}’s in the bathroom.', '她 在 浴室（裡）。', 'She’s ＝ She is（她 是）；bathroom ＝ 浴室（一個 字）']];
+const iST = ST.map((x, k) => sc({ id: 'st' + k, sec: 1, kind: 'rows', pic: ['🛏️', '🍳', '🛋️', '🛁'][k], rows: [R(x[0], { v: 'm' })], toc: x[0].replace(/[{}]/g, ''), h: '誰 在 哪裡 ' + (k + 1), z: x[1], n: x[2] }));
+const iSTall = sc({ id: 'stall', sec: 1, kind: 'rows', rows: ST.map(x => R(x[0], { v: 'm' })), toc: '4 句 一起 看', h: '誰 ＋ 是 ＋ 在 這間 ＋ 房間', z: '我 在 臥室。你 在 廚房。他 在 客廳。她 在 浴室。', n: '房間 前面 一定 要 有 in the（在 這間）' });
+sc({ id: 'stken', sec: 1, kind: 'rows', rows: [R('{Ken} is in the dining room.', { v: 'm' }), R('{He} is in the dining room.', { v: 'm' }), R('{He}’s in the dining room.', { v: 'm' })], link: [[0, 0], [1, 0], C('blue', 'Ken') + ' ＝ ' + C('blue', 'He')], eqs: 1,
+  toc: 'Ken is … ＝ He is … ＝ He’s …', h: '換 名字：Ken ＝ He', z: 'Ken 在 飯廳。', n: '男生 的 名字 ➜ He；He is ＝ He’s' });
+/* ── ❓ 問答句 ── */
+const QA = [['Where are {you}?', '{I}’m in the kitchen.', '👉🍳', '你 在 哪裡？ 我 在 廚房。', '別人 問 you（你）➜ 你 回答 I’m（我）', '問 ' + C('pink', 'you（你）') + ' ➜ 答 ' + C('gold', 'I（我）')],
+  ['Where’s {Ken}?', '{He}’s in the living room.', '👦🛋️', 'Ken 在 哪裡？ 他 在 客廳。', 'Ken 是 男生 ➜ He’s（他）', '問 ' + C('blue', 'Ken') + ' ➜ 答 ' + C('blue', 'He（他）')],
+  ['Where’s {your mom}?', '{She}’s in the bathroom.', '👩🛁', '你的 媽媽 在 哪裡？ 她 在 浴室。', 'mom 是 女生 ➜ She’s（她）；不是 He’s', '問 ' + C('mag', 'your mom（你的 媽媽）') + ' ➜ 答 ' + C('mag', 'She（她）')],
+  ['Where’s {Teddy} now?', '{He}’s in your bedroom.', '🧸🛏️', 'Teddy 現在 在 哪裡？ 他 在 你的 臥室。', '課本 故事：your bedroom ＝ 你的 臥室（the 換成 your）', '問 ' + C('blue', 'Teddy') + ' ➜ 答 ' + C('blue', 'He（他）')]];
+const iQA = QA.map((x, k) => { const a = R(x[0], { sp: 'A' }), b = R(x[1], { sp: 'B', v: 'm' });
+  const ai = a.t.findIndex(t => t.h), bi = b.t.findIndex(t => t.h);
+  return sc({ id: 'qa' + k, sec: 2, kind: 'rows', pic: x[2], rows: [a, b], link: [[0, ai], [1, bi], x[5]], toc: a.en + ' ' + b.en, h: k < 3 ? '問 誰 在 哪裡 ➜ 回答' : '課本 故事', z: x[3], n: x[4] }); });
+/* ── ⚠️ 陷阱（老師 Word「G4 L3 句3」）── */
+const TR = [['Where are you', 'Where are you?', '問句 最後 要 有 ?'], ["i'm in the bedroom.", 'I’m in the bedroom.', 'I 永遠 大寫', 'm'], ['bath room', 'bathroom', '黏 在 一起'], ['I’m in living room.', 'I’m in the living room.', 'in the 都 要 有', 'm'], ['He are in the kitchen.', 'He is in the kitchen.', 'He 配 is', 'm'], ['Hes in the kitchen.', 'He’s in the kitchen.', 'He’s 一定 要 有 ’', 'm']];
+TR.forEach(t => sayA(t[1], t[3]));
+sc({ id: 'trap', sec: 3, kind: 'trap', tr: TR, toc: '6 個 最 常 錯 的 地方', h: '小心 陷阱！', z: '寫 完 檢查：? 大寫 I、in the、He is、’s', n: '這 6 個 是 最 常 錯 的 地方' });
+const STU = [iEqW, iEqP, iSTall, iQA[0], iQA[1], iQA[2]];
+/* 以後 要 加 回 單字（房間）的 頁：ROOMS_ANI（老師 2026-12-02：暫時 拿掉）*/
+const ROOMS_ANI = false;
 /* ════ 題庫（每 一種 很多 題）════ */
 const Q = { A: [], B: [], C: [], D: [], E: [], F: [], G: [] };
 const sh = (a, k) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (i * 7 + k * 13) % (i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const fb = (en, z, why, v) => ({ fe: en, ft: gl(en), fz: z, why, fv: v || '' });
+/* 答對／答錯 頁：一句 ＝ 一列；兩句（問＋答）＝ A／B 兩列 */
+const fb = (en, z, why, v) => { const pt = en.replace(/’/g, "'").split(/(?<=[?.!])\s+/), rows = pt.length > 1 && /\?$/.test(pt[0]) ? [R(hlQ(pt[0]), { sp: 'A' }), R(hlA(pt.slice(1).join(' ')), { sp: 'B', v: 'm' })] : pt.length === 1 && /\?$/.test(pt[0]) ? [R(hlQ(pt[0]))] : [R(hlA(en.replace(/’/g, "'")), { v: v || '' })];
+  return { fe: en.replace(/'/g, '’'), ft: rows, fz: z, why }; };
 const PZ = w => ({ I: '我', you: '你', he: '他', she: '她' }[w]);
 /* A：英文 句子 ➜ 逐字 中文（Blooket Q1-10）*/
 const subjA = [['I', 'I'], ['you', 'you'], ['he', 'he'], ['she', 'she'], ['Ken', 'he'], ['Wendy', 'she'], ['my sister', 'she'], ['my grandpa', 'he'], ['my mom', 'she'], ['my brother', 'he']];
@@ -102,10 +115,8 @@ const trap = (en) => { const t = [];
 const QUOTA = { A: 5, B: 3, C: 4, D: 3, E: 3, F: 4, G: 3 };   /* 25 題 */
 const err = []; Object.keys(QUOTA).forEach(k => { if (Q[k].length < QUOTA[k] * 2) err.push('題型 ' + k + ' 題目 太 少：' + Q[k].length); Q[k].forEach(q => { if (new Set(q.o).size !== q.o.length) err.push('選項 重複：' + J(q.o)); }); });
 if (err.length) { console.error(err.join('\n')); process.exit(1); }
-/* ── 語音 ── */
-const { pack } = require('../tools/audio_pack');
-const AUD = path.join(__dirname, 'audio'); fs.mkdirSync(AUD, { recursive: true });
-try { pack({ texts: [...SAY], dir: AUD, varName: 'L3AUD', speed: 0.9 }); } catch (e) { if (!fs.existsSync(path.join(AUD, 'aud.js'))) throw e; console.log('⚠ 語音：' + e.message.slice(0, 80)); }
-const html = fs.readFileSync(path.join(__dirname, '_page.html'), 'utf8').replace('/*__DATA__*/', 'var SC=' + J(S) + ',QB=' + J(Q) + ',QUOTA=' + J(QUOTA) + ';');
-fs.writeFileSync(path.join(__dirname, 'index.html'), html);
-console.log('g4l3 ok：動畫 ' + S.length + ' 頁、題庫 ' + Object.keys(Q).map(k => k + ' ' + Q[k].length).join('、') + '、語音 ' + SAY.size + ' 句');
+Q.A.forEach(q => { q.rd = q.q; q.rv = q.qv || ''; });
+const r = L.out({ dir: __dirname, title: '四年級 第三課 Where are you?', qb: Q, quota: QUOTA, scenes: S, stu: STU, secs: SEC,
+  cfg: { id: 'g4l3', t1: '🏠 四年級 第三課', t2: 'Where are you?', t3: '誰 在 哪裡：I’m in the bedroom.', stuMin: 2, gameName: '家人 捉迷藏・題目 每 次 都 不一樣',
+    note: '老師 依 課本、Blooket 題目 自己 設計 的 練習。每 個 英文 字 下面：雙語 注音＋中文；點 一個 字 ＝ 再 聽 一次。', trail: ['👨', '👩', '👦', '👧', '👴', '👵', '🐶', '🐱', '🐢', '🐟'] } });
+console.log('g4l3 ok：動畫 ' + S.length + ' 頁（學生 版 ' + STU.length + ' 頁）、題庫 ' + Object.keys(Q).map(k => k + ' ' + Q[k].length).join('、') + '、語音 ' + r.say + ' 句');

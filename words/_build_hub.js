@@ -189,7 +189,8 @@ h1{font-size:clamp(24px,3.6vh,40px)}
 .tbtn.mbtn.g3m{background:linear-gradient(#38C7A3,#12806A);box-shadow:0 0 0 3px #0B4A3C,0 0 18px #38C7A399}
 /* 2026-10-30 第三十四次 第 1～4 點：每個 年級 標題 旁邊〔📱 25 題 闖關 QR〕（go25/?g=3、?g=4；放 標題 那一行，總首頁 不 多 一行）*/
 #hub .gr h2 a.h25{color:#FFB84A;border-bottom-color:#FFB84A}
-#hub .gr h2 a.h25.hfin{color:#7FE3FF;border-bottom-color:#7FE3FF}   /* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關 QR〕（go25/fin.html?g=3、?g=4）*/
+#hub .gr h2 a.h25.hfin{color:#7FE3FF;border-bottom-color:#7FE3FF}
+#hub .gr h2 a.l34{display:inline-block;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:2px 14px;text-decoration:none;margin-left:.3em}   /* 2026-12-02 第六十七次：三年級 第三、四課 句型 動畫＋25 題 闖關（g3l34/）*/   /* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關 QR〕（go25/fin.html?g=3、?g=4）*/
 #hub .gr h2 a.bkbig{display:inline-block;font-size:1.05em;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:4px 14px;text-decoration:none;margin:4px}
 .tbtn.mbtn{white-space:nowrap;color:#fff;background:linear-gradient(#9C6BFF,#5A2BD6);box-shadow:0 0 0 3px #2A1070,0 0 18px #7C4DFF99;animation:none}
 body.scin .lbtn{display:inline-flex}   /* 2026-11-18 第六十一次 老師：總首頁 加回〔⚡ 現場任務〕＝ 一直 都 在；學生 登入 了 ＝ 連到 學生 的 現場任務（live/index.html），沒 登入 ＝ 老師 大螢幕 */   /* 按鈕 變長了：窄的 螢幕 不放 網址（一行 放得下，不 多出 捲軸） */
@@ -221,7 +222,7 @@ ${require('../score/_client.js').home(0, '', 'school', 1)}
 </header>
 
 <main id="hub">
-${require('./_grades').GRADES.map(G => require('./_grades').rows(G, '', 1).replace('年級首頁 ➜</a>', '年級首頁 ➜</a> <a class="h25 c25" href="go25/index.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">📱 25 題 闖關 QR ➜</a> <a class="h25 hfin cfin' + (/三/.test(G.g) ? 3 : 4) + '" href="go25/fin.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">🏁 期末 25 題 闖關 QR ➜</a>')).join('\n')}
+${require('./_grades').GRADES.map(G => require('./_grades').rows(G, '', 1).replace('年級首頁 ➜</a>', '年級首頁 ➜</a> <a class="h25 c25" href="go25/index.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">📱 25 題 闖關 QR ➜</a> <a class="h25 hfin cfin' + (/三/.test(G.g) ? 3 : 4) + '" href="go25/fin.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">🏁 期末 25 題 闖關 QR ➜</a>' + (/三/.test(G.g) ? ' <a class="l34" href="g3l34/index.html">📗 第三、四課 句型 動畫＋25 題 ➜</a>' : ''))).join('\n')}
 <section class="gr phm"><h2>🔤 自然發音 Phonics Master</h2><div class="phg">
 <a class="bkbig" href="phonics/games.html?book=3">📗 三年級 第三、四課 單字</a><a class="bkbig" href="phonics/games.html?book=4">📗 四年級 第三、四課 單字</a>
 <a href="phonics/index.html">🃏 字卡</a><a href="phonics/sounds.html">🔤 字母 和 聲音（44 音 字卡）</a><a href="phonics/games.html">🎮 CVC 遊戲</a>

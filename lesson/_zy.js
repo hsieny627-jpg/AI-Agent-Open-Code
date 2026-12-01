@@ -1,0 +1,74 @@
+/* lesson/_zy.js — 句型 秒懂 動畫 的「每 個 英文 字 正下方 雙語 注音」（2026-12-02 第六十七次；老師 Word 檔 主詞 表）
+ * 顏色（老師）：子音 ＝ 藍 方框、母音 ＝ 紅 方框、不 發音 字母 ＝ 灰、唸 字母 名字 的 母音 字母 ＝ 黃底（跟 phonics 字卡 一樣）
+ * 寫法 跟 phonics/_book.js 一樣：g ＝ '字母:音素 字母:音素'（'h:-' 不 發音），sy ＝ 音節（· 分開）
+ * 雙語 注音 規則 照 phonics/_games.js bkTile（字尾 塞音 〃、字尾 m n ～、字尾 l ＝ ㄛ、母音 後 的 r ＝ ㄦ；66 注音積木：小 的 在 右上角 ＝ 先 唸）
+ * 課本 字 用 phonics/_book.js（strong thin short tall he she tired angry happy sad yes no not、房間…），其他 字 寫 在 下面 W；查不到 ＝ build 失敗 */
+const BOOK = require('../phonics/_book.js');
+const W = {
+  /* 主詞（老師 Word 檔）*/
+  i: { g: 'I:AY', sy: 'I' }, you: { g: 'y:Y o:- u:UW', sy: 'you', nn: 1 }, it: { g: 'i:IH t:T', sy: 'it' }, we: { g: 'w:W e:IY', sy: 'we' },
+  they: { g: 'th:DH e:EH y:IY', sy: 'they' },   /* 老師 Word 檔：e ＝ ㄝ、y ＝ 一（分開 兩格）；you 的 u 紅色（不是 黃底）＝ nn */
+  am: { g: 'a:AE m:M', sy: 'am' }, is: { g: 'i:IH s:Z', sy: 'is' }, are: { g: 'a:AA r:RC e:-', sy: 'are' },
+  my: { g: 'm:M y:AY', sy: 'my' }, your: { g: 'y:Y o:AO u:- r:RC', sy: 'your' }, his: { g: 'h:HH i:IH s:Z', sy: 'his' }, her: { g: 'h:HH e:ERV r:RC', sy: 'her' },
+  /* 縮寫 的 後半（’ 自己 一格 不 寫 注音）*/
+  "'m": { g: "':- m:M", sy: "'m", tail: 1 }, "'re": { g: "':- r:RC e:-", sy: "'re", tail: 1 }, "'s": { g: "':- s:Z", sy: "'s", tail: 1 }, "'s.s": { g: "':- s:S", sy: "'s", tail: 1 },
+  /* 第四課、Daily Talk */
+  how: { g: 'h:HH ow:AW', sy: 'how' }, fine: { g: 'f:F i:AY n:N e:-', sy: 'fine' }, ok: { g: 'O:OW K:K+EY', sy: 'O·K' },
+  good: { g: 'g:G oo:UH d:D', sy: 'good' }, job: { g: 'j:JH o:AA b:B', sy: 'job' }, try: { g: 't:T r:R y:AY', sy: 'try' },
+  again: { g: 'a:AH0 g:G a:EH i:- n:N', sy: 'a·gain' }, what: { g: 'w:W h:- a:AH t:T', sy: 'what' }, who: { g: 'w:- h:HH o:UW', sy: 'who' },
+  name: { g: 'n:N a:EY m:M e:-', sy: 'name' }, look: { g: 'l:L oo:UH k:K', sy: 'look' }, can: { g: 'c:K a:AE n:N', sy: 'can' },
+  help: { g: 'h:HH e:EH l:L p:P', sy: 'help' }, me: { g: 'm:M e:IY', sy: 'me' }, mike: { g: 'M:M i:AY k:K e:-', sy: 'Mike' },
+  owen: { g: 'O:OW w:- e:AH0 n:N', sy: 'O·wen' }, ken: { g: 'K:K e:EH n:N', sy: 'Ken' }, amy: { g: 'A:EY m:M y:IY', sy: 'A·my' },
+  /* 四年級 第三課 */
+  where: { g: 'w:W h:- e:EH r:RC e:-', sy: 'where' }, in: { g: 'i:IH n:N', sy: 'in' }, the: { g: 'th:DH e:AH0', sy: 'the' },
+  dad: { g: 'd:D a:AE d:D', sy: 'dad' }, mom: { g: 'm:M o:AA m:M', sy: 'mom' }, brother: { g: 'b:B r:R o:AH th:DH e:AH0 r:RC', sy: 'bro·ther' },
+  sister: { g: 's:S i:IH s:S t:T e:AH0 r:RC', sy: 'sis·ter' }, grandpa: { g: 'g:G r:R a:AE n:N d:- p:P a:AA', sy: 'grand·pa' }, grandma: { g: 'g:G r:R a:AE n:N d:- m:M a:AA', sy: 'grand·ma' },
+  wendy: { g: 'W:W e:EH n:N d:D y:IY', sy: 'Wen·dy' }, teddy: { g: 'T:T e:EH dd:D y:IY', sy: 'Te·ddy' }, now: { g: 'n:N ow:AW', sy: 'now' },
+  dining: { g: 'd:D i:AY n:N i:IH ng:NG', sy: 'di·ning' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }
+};
+const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };
+const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'], Y: '一', V: 'v', NG: 'ㄥ' };
+/* 母音：[大, 右上 小（先 唸）]（第六十六次 66 注音積木）*/
+const BKV = { AE: ['ㄚ', 'ㄝ'], EH: ['ㄝ'], IH: ['ㄜ', '一'], AA: ['ㄚ'], AO: ['ㄛ'], AH: ['ㄜ'], IY: ['一'], UW: ['ㄨ'], AY: ['ㄞ'], OW: ['ㄨ', 'ㄜ'], EY: ['一', 'ㄝ'], AW: ['ㄠ', 'ㄝ'], UH: ['ㄜ', 'ㄨ'], ERV: ['ㄜ'], ER: ['ㄜ'] };
+/* KK、IPA：[KK, IPA]（phonics/_games.js 的 BKC／BKV；輕 的 母音 AH0 ＝ ə、IY0 ＝ ɪ／i）*/
+const KC = { B: ['b', 'b'], P: ['p', 'p'], M: ['m', 'm'], F: ['f', 'f'], D: ['d', 'd'], T: ['t', 't'], N: ['n', 'n'], L: ['l', 'l'], K: ['k', 'k'], G: ['g', 'ɡ'], HH: ['h', 'h'], S: ['s', 's'], Z: ['z', 'z'],
+  JH: ['dʒ', 'dʒ'], CH: ['tʃ', 'tʃ'], SH: ['ʃ', 'ʃ'], TH: ['θ', 'θ'], DH: ['ð', 'ð'], W: ['w', 'w'], R: ['r', 'ɹ'], Y: ['j', 'j'], V: ['v', 'v'], NG: ['ŋ', 'ŋ'], RC: ['r', 'ɹ'], ER0: ['ɚ', 'ɚ'] };
+const KV = { AE: ['æ', 'æ'], EH: ['ɛ', 'ɛ'], IH: ['ɪ', 'ɪ'], AA: ['ɑ', 'ɑː'], AO: ['ɔ', 'ɔː'], AH: ['ʌ', 'ʌ'], AH0: ['ə', 'ə'], IY: ['i', 'iː'], IY0: ['ɪ', 'i'], UW: ['u', 'uː'], AY: ['aɪ', 'aɪ'],
+  OW: ['o', 'oʊ'], EY: ['e', 'eɪ'], AW: ['aʊ', 'aʊ'], UH: ['ʊ', 'ʊ'], ERV: ['ɝ', 'ɜ'], ER: ['ɝ', 'ɝ'] };
+const kip = p => { const q = p.replace(/[12]/g, ''); return KV[q] || KC[q] || KV[q.replace(/\d/g, '')] || KC[q.replace(/\d/g, '')]; };
+const isV = p => p !== 'ER0' && p !== 'RC' && !!BKV[p.replace(/\d/g, '')];
+/* 一個 字 ➜ [{l 字母, k 種類, t [方塊]}]；方塊 {t, s(右上 小), c:'v'|'c', st(上下 疊)} */
+function groups(word) {
+  const key = word.toLowerCase().replace(/’/g, "'");
+  const B = BOOK.W[key] || (BOOK.WX || {})[key], x = W[key] || (B && { g: B.g, sy: B.sy }), NN = x && x.nn, TL = x && x.tail;
+  if (!x) return null;
+  const S = x.sy.split('·').map(s => s.replace(/[^A-Za-z']/g, '')); let si = 0, used = 0;
+  const G = x.g.split(' ').map(t => { const i = t.indexOf(':'), l = t.slice(0, i), p = t.slice(i + 1), o = { l, P: p === '-' ? [] : p.split('+'), s: si };
+    used += l.length; if (S[si] && used >= S[si].length) { si++; used = 0; } return o; });
+  return G.map((o, k) => {
+    const lo = o.l.toLowerCase(), v = o.P.length && isV(o.P[0]), first = o.P.length ? o.P[0].replace(/\d/g, '') : '';
+    const coda = !v && o.P.length && (TL || G.some((q, j) => j < k && q.s === o.s && q.P.length && isV(q.P[0])));
+    let cls = o.l === "'" ? 'apo' : !o.P.length ? 'x' : v ? (!NN && lo.length === 1 && NAMEV[lo] === first ? 'nm' : 'v') : (lo.length > 1 && lo[0] !== lo[1] && /^(th|sh|ch|ng|wh|ck)$/.test(lo) ? 'dg' : 'c');
+    if (cls === 'v' && !/^[aeiouy]+$/.test(lo)) cls = 'v';   /* 字母 是 子音 但 唸 母音（K 的 ㄝ一）*/
+    const T = o.P.map((p, j) => Object.assign(tile(p, j), { kk: kip(p)[0], ipa: kip(p)[1] }));
+    function tile(p, j) { const b = p.replace(/\d/g, '');
+      if (p === 'RC' || p === 'ER0') return { t: 'ㄦ', c: 'c' };
+      if (BKV[b]) return { t: BKV[b][0], s: BKV[b][1] || '', c: 'v' };
+      const z = BKC[b]; if (!z) throw new Error('沒有 注音：' + word + ' ' + b);
+      const cd = coda || (j > 0 && v) || (j > 0 && o.P.slice(0, j).some(isV));
+      if (cd) { if (b === 'L') return { t: 'ㄛ', c: 'c' }; if (b === 'R') return { t: 'ㄦ', c: 'c' };
+        return { t: Array.isArray(z) ? z[0] : z, s: { B: '〃', P: '〃', D: '〃', T: '〃', G: '〃', K: '〃', M: '~', N: '~' }[b] || '', c: 'c' }; }
+      return Array.isArray(z) ? { t: z[0], s: z[1], c: 'c', st: 1 } : { t: z, c: 'c' }; }
+    return { l: o.l, k: cls, t: T, s: o.s };
+  });
+}
+/* 拼字 一定 要 跟 原本 的 字 一樣（大小寫 照 原本）*/
+function zy(word) {
+  const w = word.replace(/’/g, "'"), lo = w.toLowerCase();
+  let key = lo; if (lo === "'s" && arguments[1] === 's') key = "'s.s";
+  const g = groups(key); if (!g) return null;
+  let i = 0; const out = g.map(o => { const l = w.substr(i, o.l.length); i += o.l.length; return Object.assign({}, o, { l: l.replace(/'/g, '’') }); });
+  if (out.map(o => o.l).join('').replace(/’/g, "'").toLowerCase() !== lo) throw new Error('拼字 對不上：' + word + ' ' + out.map(o => o.l).join(''));
+  return out;
+}
+module.exports = { zy, W };

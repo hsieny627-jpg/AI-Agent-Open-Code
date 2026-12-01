@@ -62,6 +62,8 @@ h2 span{display:inline-flex;align-items:center;justify-content:center;width:1.5e
 /* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關〕大 按鈕（跟 期中 25 題 闖關 一樣 大、天藍色；score/_cfin.js 過了 期末 日期 自己 收起來 class cfin3／cfin4）*/
 #gof{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#062236;
  background:linear-gradient(135deg,#B8F4FF,#5CD6FF 55%,#1FA2E0);border:4px solid #E6FBFF;box-shadow:0 0 0 0 #7FE3FF88,0 10px 28px #0009;animation:gfglow 2.2s ease-in-out infinite;overflow:hidden}
+#gol34{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#06301B;background:linear-gradient(135deg,#C8FFD9,#5BE38C 55%,#22C77E);border:4px solid #EFFFF4;box-shadow:0 10px 28px #0009}
+#gol34 .g5i{font-size:clamp(40px,6vh,56px)}#gol34 .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#gol34 b{font-size:clamp(28px,4.2vh,40px)}#gol34 em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#0E5A33}#gol34 .g5go{margin-left:auto;font-size:clamp(34px,5vh,48px)}
 #gof::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,#FFFFFFAA,transparent);animation:g5sh 3.2s ease-in-out infinite}
 #gof .g5i{font-size:clamp(40px,6vh,56px)}#gof .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#gof b{font-size:clamp(28px,4.2vh,40px)}#gof em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#08324F}
 #gof .g5go{margin-left:auto;font-size:clamp(34px,5vh,48px);color:#08324F}#gof .g5f{font-size:clamp(34px,5vh,48px);animation:g5f 1s ease-in-out infinite}
@@ -89,6 +91,7 @@ ${require('../score/_c25.js').hideLinks()}
 <!-- 2026-11-26 第六十五次 第一件：〔🏁 期末 25 題 闖關〕（三年級、四年級 各自 的 fin.html）；期限 ＝ score/_cfin.js 的 DUE（老師 還 沒 給 ＝ 不 寫）-->
 ${require('../score/_cfin.js').hideLinks(S.out === 'g3-review' ? 3 : 4)}
 ${require('../score/_cfin.js').DUE[S.out === 'g3-review' ? 3 : 4] ? '<div id="duef" class="cfin' + (S.out === 'g3-review' ? 3 : 4) + '">📅 期末 英語複習任務：<b>' + require('../score/_cfin.js').DUE[S.out === 'g3-review' ? 3 : 4] + '</b></div>' : ''}
+${S.out === 'g3-review' ? '<!-- 2026-12-02 第六十七次：三年級 第三、四課 句型 秒懂 動畫＋25 題 闖關（g3l34/，?home ＝ 🏠 回 在家複習）-->\n<a id="gol34" href="../g3l34/index.html?home=1"><span class="g5i">📗</span><span class="g5x"><b>第三、四課　句型 動畫＋25題</b><em>先看秒懂動畫 ➜ 再闖關</em></span><span class="g5go">▶</span></a>' : ''}
 <a id="gof" class="cfin${S.out === 'g3-review' ? 3 : 4}" href="../${S.out === 'g3-review' ? 'g3mid' : 'midterm'}/fin.html"><span class="g5f">👉</span><span class="g5i">🏁</span><span class="g5x"><b>${S.out === 'g3-review' ? '三' : '四'}年級　期末 25題闖關</b><em>請優先完成這一個任務！</em></span><span class="g5go">▶</span></a>
 <div id="due25" class="c25">📅 英語複習任務：<b>11 月 4 日 週三 晚上 11:59 前</b> 完成</div>
 <a id="go25" class="c25" href="../${S.out === 'g3-review' ? 'g3mid' : 'midterm'}/home.html"><span class="g5f">👉</span><span class="g5i">🏠</span><span class="g5x"><b>${S.out === 'g3-review' ? '三' : '四'}年級　25題闖關</b><em>請優先完成這一個任務！</em></span><span class="g5go">▶</span></a>
