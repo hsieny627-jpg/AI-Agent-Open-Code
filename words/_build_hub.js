@@ -190,7 +190,7 @@ h1{font-size:clamp(24px,3.6vh,40px)}
 /* 2026-10-30 第三十四次 第 1～4 點：每個 年級 標題 旁邊〔📱 25 題 闖關 QR〕（go25/?g=3、?g=4；放 標題 那一行，總首頁 不 多 一行）*/
 #hub .gr h2 a.h25{color:#FFB84A;border-bottom-color:#FFB84A}
 #hub .gr h2 a.h25.hfin{color:#7FE3FF;border-bottom-color:#7FE3FF}
-#hub .gr h2 a.l34{display:inline-block;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:2px 14px;text-decoration:none;margin-left:.3em}   /* 2026-12-02 第六十七次：三年級 第三、四課 句型 動畫＋25 題 闖關（g3l34/）*/   /* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關 QR〕（go25/fin.html?g=3、?g=4）*/
+#hub .gr h2 a.l34{display:inline-block;font-size:clamp(18px,2.6vh,24px);font-weight:900;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:2px 14px;text-decoration:none;margin-left:.3em}   /* 2026-12-02 第六十七次：三年級 第三、四課 句型 動畫＋25 題 闖關（g3l34/）*/   /* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關 QR〕（go25/fin.html?g=3、?g=4）*/
 #hub .gr h2 a.bkbig{display:inline-block;font-size:1.05em;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:4px 14px;text-decoration:none;margin:4px}
 .tbtn.mbtn{white-space:nowrap;color:#fff;background:linear-gradient(#9C6BFF,#5A2BD6);box-shadow:0 0 0 3px #2A1070,0 0 18px #7C4DFF99;animation:none}
 body.scin .lbtn{display:inline-flex}   /* 2026-11-18 第六十一次 老師：總首頁 加回〔⚡ 現場任務〕＝ 一直 都 在；學生 登入 了 ＝ 連到 學生 的 現場任務（live/index.html），沒 登入 ＝ 老師 大螢幕 */   /* 按鈕 變長了：窄的 螢幕 不放 網址（一行 放得下，不 多出 捲軸） */
