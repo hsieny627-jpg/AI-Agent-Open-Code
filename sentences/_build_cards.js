@@ -1966,6 +1966,8 @@ const SSPATCH = [
    只算每一題第一次（🔁 類似題、⭐ 加分題不算，另外記 ✨ 訂正成功）；做完接六幕（跟 📝 複習題一樣） */
 const PICK = require('./_pick.js');
 const SCC = require('../score/_client.js'), SITES = require('../score/_sites.js');
+/* 2026-12-03 第七十次：網頁 放 在 比較 深 的 資料夾（g3l34/teach）＝ 成績 系統 的 路徑 要 多 往 上 一層 */
+const SCURL = require('path').relative(DIR, require('path').join(__dirname, '..')).split(require('path').sep).join('/') + '/score/url.js';
 const RVPATCH = [
   ["   '<p class=\"lead\">20 秒一題，愈快答對分數愈高。題目和選項每一次都重洗。</p>'+",
    "   '<p class=\"lead\">20 秒一題，愈快答對分數愈高。題目和選項每一次都重洗。</p>'+scMeHTML()+"],
@@ -2105,7 +2107,7 @@ ${TABHTML}
 <button class="nav r" id="next" aria-label="下一張"><span><i>▶</i><b>下一張</b></span></button>
 <main id="stage"><section id="card"></section></main>
 
-<div id="rv"><div class="rvbox" id="rvbox"></div></div>${TQD ? '\n<div id="tqBar" class="wait"><button id="tqGo">📝 複習題 5 題</button><button id="tqNx" hidden>➡ 下一個主題</button></div>\n<script src="../score/url.js"></script>' : ''}${RVSC ? '\n<script src="../score/url.js"></script>' : ''}
+<div id="rv"><div class="rvbox" id="rvbox"></div></div>${TQD ? '\n<div id="tqBar" class="wait"><button id="tqGo">📝 複習題 5 題</button><button id="tqNx" hidden>➡ 下一個主題</button></div>\n<script src="' + SCURL + '"></script>' : ''}${RVSC ? '\n<script src="' + SCURL + '"></script>' : ''}
 <div id="toc" aria-label="目次"><div class="th"><h2 id="tocH">${String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</h2>
  <button class="tx">✕ 關閉</button></div><div class="tg" id="tocG"></div></div>
 

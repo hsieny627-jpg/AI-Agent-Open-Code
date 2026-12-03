@@ -145,7 +145,7 @@ const measure = () => {
   Object.keys(TA).forEach(k => { acts++; if (!AUD[k] || AUD[k][0] !== '../../audio/t/' + TA[k][0]) F('老師 錄音', k + ' 沒有 用 老師 的 錄音（' + (AUD[k] ? AUD[k][0] : '沒有') + '）'); });
   /* 連結、圖 */
   const html = fs.readFileSync(PAGE, 'utf8');
-  (html.match(/(?:href|src)="[^"#:]+"/g) || []).forEach(s => { const u = decodeURI(/"([^"]+)"/.exec(s)[1].split('?')[0]); acts++; if (!fs.existsSync(path.join(DIR, u))) F('連結', '找不到 ' + u); });
+  (html.match(/(?:href|src)="[^"#:]+"/g) || []).forEach(s => { const u = decodeURI(/"([^"]+)"/.exec(s)[1].split('?')[0]); if (/'\s*\+|\+\s*'/.test(u)) return; acts++;   /* 程式 組 出來 的 網址（成績 系統 的 圖）不 是 真的 連結 */ if (!fs.existsSync(path.join(DIR, u))) F('連結', '找不到 ' + u); });
 
   const br = await chromium.launch();
   for (const vp of VPS) {
