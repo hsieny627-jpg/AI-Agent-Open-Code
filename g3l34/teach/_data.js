@@ -232,13 +232,14 @@ var ALLW = [];
 (function walk(o) { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) { o.forEach(walk); return; }
   if (typeof o.en === 'string' && !o.blank) ALLW.push(o.en); for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7));
 var CZ = require('../../lesson/_cardzy.js')(ALLW);
-REP.push(['</body>', TP + CZ.HTML + '</body>', 1]);
+/* 第七十一次：四年級 g4l34/teach 也 用 同 一份（mkFix）➜ REP 先 不 放 </body>，各 頁 自己 放 自己 的〔無〕〔雙語注音〕… */
 /* 替換字：整句 中文 是「我 很 矮。」（不是「矮的」）➜ 換 不到 就 換「矮」➜「高」（把 字尾 的「的」拿掉 再 換）*/
 REP.push(["    if(c[k]){c[k]=rep(c[k],oldZh,z)}", "    if(c[k]){var o0=c[k];c[k]=rep(c[k],oldZh,z);if(c[k]===o0&&/的$/.test(oldZh))c[k]=rep(c[k],oldZh.replace(/的$/,''),String(z).replace(/的$/,''))}", 1]);
-var FIX = function (h) {
-  REP.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== r[2]) throw new Error('老師 上課 版：引擎 變了，找不到（' + n + ' 個）' + r[0].slice(0, 60)); h = h.split(r[0]).join(r[1]); });
+var mkFix = function (czHTML) { var RP = REP.concat([['</body>', TP + czHTML + '</body>', 1]]); return function (h) {
+  RP.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== r[2]) throw new Error('老師 上課 版：引擎 變了，找不到（' + n + ' 個）' + r[0].slice(0, 60)); h = h.split(r[0]).join(r[1]); });
   return h.split('src="avatars/').join('src="' + G3D + 'avatars/').split('src=\\"avatars/').join('src=\\"' + G3D + 'avatars/');
-};
+}; };
+var FIX = mkFix(CZ.HTML);
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '三年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
 
 /* 這一頁 自己 的 版面：Word 主詞 顏色、第三、四課 的 圖、陷阱 卡 劃掉 的 錯 句 */
@@ -261,9 +262,10 @@ var CSS = G3.CSS + ART.CSS +
   '@media (max-aspect-ratio:1/1){.focus:has(h2 .tp) .fgrid{grid-template-columns:auto auto;row-gap:clamp(2px,.5vh,6px)}.focus:has(h2 .tp) .fgrid .fb{margin-bottom:clamp(8px,1.8vh,20px)}}' +
   'svg.adj{background:#FFF3E3;box-shadow:0 0 0 2px rgba(255,255,255,.18)}' +
   /* 第七十次：替換字 按鈕 上 的 小 圖 不 蓋到 字 */
-  '.sub svg.scv{margin:0 .3em 0 0!important}' + CZ.CSS;
+  '.sub svg.scv{margin:0 .3em 0 0!important}';
+var baseCSS = CSS; CSS = baseCSS + CZ.CSS;
 
 /* 量測、語音 收集 用：全部 的 卡 */
 var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7);
 
-module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX, GLX: { we: '我們', they: '他們', good: '好的', job: '工作', try: '試', again: '再一次' }, ALL: ALL };
+module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX, GLX: { we: '我們', they: '他們', good: '好的', job: '工作', try: '試', again: '再一次' }, ALL: ALL, mkFix: mkFix, baseCSS: baseCSS };

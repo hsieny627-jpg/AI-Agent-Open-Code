@@ -220,8 +220,12 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
           else if (c.ic) q.pe = c.ic;
           if (g === 4 && !c.dc && D.GL && (c.fe || c.ae)) { const e = String(c.fe || c.ae), r = [], re = /([A-Za-z][A-Za-z\-]*)(’|')(s|m|re|t)\b|[A-Za-z][A-Za-z\-’']*|\d+/g; let m;
             while ((m = re.exec(e))) { if (m[2] && m[3] !== 't') r.push(m[1], "'" + m[3]); else r.push(m[0]); }
-            q.ae = e; q.az = c.fz || q.az; q.ag = r.map((w, j) => { const k = w.replace(/’/g, "'").toLowerCase(), gx = (c.gx || {})[k], lt = k === "'s" && j > 0 && r[j - 1].toLowerCase() === 'let';
+            /* 2026-12-03 第七十一次 第 1 點：🏁 期末（g4gm_g4f-）in ＝ 在、a ＝ 一隻…、問句 Do ＝ 嗎（midterm/_fin_zh.js）；期中 不 改 */
+            const FZ = require(path.join(ROOT, 'midterm', '_fin_zh.js')), fg = pre === 'g4gm_g4f-' ? FZ.gxFin(e) : null;
+            q.ae = e; q.az = c.fz || q.az; q.ag = r.map((w, j) => { const k = w.replace(/’/g, "'").toLowerCase(), fz = fg ? FZ.pz(r, j, fg) : undefined, gx = fz !== undefined ? fz : (c.gx || {})[k], lt = k === "'s" && j > 0 && r[j - 1].toLowerCase() === 'let';
               return [w.replace(/'/g, '’'), lt ? '我們' : k === 'let' ? '讓' : gx || (D.GL[k] !== undefined ? D.GL[k] : /^[A-Z][a-z]+$/.test(w) ? '（名字）' : '')]; }); } }
+        /* 2026-12-03 第七十一次 第 1 點：🏁 四年級 期末 的 🔓 解碼 題 ＝ 解碼 自己 的 逐字 中文（Do ＝ 嗎、in ＝ 在、a ＝ 一隻；以前 用 句型 網站 的 字典 ＝ Do 做、a 一位、in 空白）*/
+        if (pre === 'g4gm_g4f-' && c && c.dc && c.t) { q.ae = String(c.en || q.ae || ''); q.ag = c.t.map(t => [t[0].replace(/'/g, '’'), t[1]]); if (c.zh || c.z) q.az = c.zh || c.z; }
         if (c && c.dc && c.t) q.dt = c.t.map((t, j) => { const w = wOf(c.t, j); return [w, t[1], /[A-Za-z]/.test(w) ? wau(g, w) : '']; }); }); }); }); } }
 /* 🔤 自然發音 遊戲（2026-11-12 第四十八次：老師「CVC 遊戲 要 記 成績、進 老師看板」）：g年級gm_ph-遊戲；三、四年級 都 可以 玩（年級 看 登入 的 5 碼）
  *   第幾題 ＝ phonics/games.html 的 ITEMS（_words.js 的 真的 字 ＋ _pseudo.json 的 🔮 魔法 咒語），課本 遊戲 ＝ _book.js 的 字（照 課本 順序）；聲音 ＝ phonics/au/ */
@@ -269,6 +273,8 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
 /* 代號一定要是 _calc.js 認得的（以後新的教材登記錯了 build 就失敗） */
 /* 2026-12-02 第六十七次：三年級 第三、四課 句型 25 題 闖關（g3l34/，lesson/ 共用 引擎；第幾題 ＝ g3l34/_bank.json 的 位置，題型 A～H 接 下去，只 可以 接 在 後面）*/
 put('g3gm_l34-x25', { name: '📗 三年級 第三、四課｜25 題 闖關', qs: require('../g3l34/_bank.json') });
+/* 2026-12-03 第七十一次：四年級 第三、四課 25 題 闖關（g4l34/，預覽；老師 同意 才 上架）*/
+put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs: require('../g4l34/_bank.json') });
 /* 2026-12-03 第七十次：⚔️ 左右 對戰 新 主題（🎧 聽力 同 一句、🔤 自然發音 只 用 老師 准 的 考法）＝ vs/_lbank.json（node vs/_build.js 做；題號 只 可以 接 在 後面）*/
 if (fs.existsSync(path.join(ROOT, 'vs', '_lbank.json'))) { const LBK = JSON.parse(fs.readFileSync(path.join(ROOT, 'vs', '_lbank.json'), 'utf8')); Object.keys(LBK).forEach(k => put(k, LBK[k])); }
 const SC = require('./_calc.js');

@@ -1,4 +1,4 @@
-# tools/teacher_audio69.py — 老師 錄 的 主詞／主詞＋be／縮寫 20 個 錄音 ➜ 網站 用 的 檔（2026-12-02 第六十九次 第 6 點）
+# tools/teacher_audio69.py — 老師 錄 的 主詞／主詞＋be／縮寫 21 個 錄音（第七十一次 加 they） ➜ 網站 用 的 檔（2026-12-02 第六十九次 第 6 點）
 #   python3 tools/teacher_audio69.py            （原始 檔 在 ref/audio/teacher_g3l34/，老師 上傳 的 原 檔 不 改）
 # 做 的 事：① 剪掉 前後 空白（留 0.06 秒／0.14 秒）② 音量 跟 網站 美式 語音 一樣 大（說話 部分 的 RMS 對齊，最大 不 超過 -1 dB）
 #           ③ 淡入 淡出 15 毫秒 ④ 存 成 22050 Hz 單聲道 64 kbps ➜ g3l34/audio/t/<名字>.mp3、g3l34/audio/t/_t.json（鑰匙 ➜ [檔名, 秒數]）
@@ -9,7 +9,7 @@ SRC = os.path.join(ROOT, 'ref/audio/teacher_g3l34'); OUT = os.path.join(ROOT, 'g
 KEYS = {'i': 'I.mp3', 'you': 'You.mp3', 'he': 'He.mp3', 'she': 'She.mp3', 'it': 'it.mp3', 'we': 'we.mp3',
         'i am': 'I am.mp3', "i'm": "I'm.mp3", 'you are': 'You are.mp3', "you're": "You're.mp3", 'he is': 'He is.mp3', "he's": "He's.mp3",
         'she is': 'She is.mp3', "she's": "she's.mp3", 'it is': 'it is.mp3', "it's": "it's.mp3", 'we are': 'we are.mp3', "we're": "we're.mp3",
-        'they are': 'they are.mp3', "they're": "they're.mp3"}
+        'they': 'they.mp3', 'they are': 'they are.mp3', "they're": "they're.mp3"}
 SR = 22050
 def load(p):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True)

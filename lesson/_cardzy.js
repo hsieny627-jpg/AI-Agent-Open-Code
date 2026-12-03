@@ -26,8 +26,9 @@ module.exports = function (words) {
   const M = {}, miss = [];
   [...new Set(words)].forEach(w0 => {
     const w = String(w0).replace(/’/g, "'");
-    if (!/[A-Za-z]/.test(w) || /_/.test(w) || /[^A-Za-z']/.test(w)) return;
-    const h = wordHTML(w); if (h == null) { miss.push(w); return; } M[w] = h;
+    if (!/[A-Za-z]/.test(w) || /_/.test(w) || /[^A-Za-z' ]/.test(w)) return;
+    /* 第七十一次：兩個 字 一格（living room ＝ 客廳）➜ 兩個 字 各自 拆，中間 空 一格 */
+    const hs = w.split(' ').map(x => wordHTML(x)); if (hs.some(h => h == null)) { miss.push(w); return; } M[w] = hs.join('<span class="zq gsp"><b>&nbsp;</b></span>');
     if (/^'s$/i.test(w)) M["'s.s"] = wordHTML(w, 1);
   });
   if (miss.length) throw new Error('雙語 注音：這些 字 lesson/_zy.js 查不到（加 進 W）：' + miss.join(', '));

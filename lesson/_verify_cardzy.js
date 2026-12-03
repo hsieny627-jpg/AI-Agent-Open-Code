@@ -88,8 +88,8 @@ Object.keys(TQ).forEach(u => Object.keys(TQ[u]).forEach(k => TQ[u][k].forEach((q
           await p.waitForTimeout(150);
           const r = await p.evaluate(w => { stopPlay(); sayStop(); allNow(); const c = CARDS[i];
             const L = [].concat(c.tk || [], c.a || [], c.b || [], c.c || [], c.qtk || [], c.atk || []);
-            const sent = [c.tk, c.a, c.b, c.c, c.qtk].filter(Boolean).map(a => { const g = []; a.forEach(t => { if (t.tight && g.length) g[g.length - 1] += t.en; else g.push(t.en); }); return g.join(' '); });
-            return { has: L.some(t => t.en === w), zh: [c.zh, c.qzh].filter(Boolean).join('｜'), sz: (L.find(t => t.en === w) || {}).zh || '', sent }; }, w);
+            const sent = [c.tk, c.a, c.b, c.c, c.qtk, c.atk].filter(Boolean).map(a => { const g = []; a.forEach(t => { if (t.tight && g.length) g[g.length - 1] += t.en; else g.push(t.en); }); return g.join(' '); });
+            return { has: L.some(t => t.en === w), zh: [c.zh, c.qzh, c.azh].filter(Boolean).join('｜'), sz: (L.find(t => t.en === w) || {}).zh || '', sent }; }, w);
           const nm = vp.n + ' 分頁' + (d[0] + 1) + ' 第' + (k + 1) + '張 替換字 ' + w;
           acts += 3;
           if (!r.has) F(nm, '英文 沒有 換');

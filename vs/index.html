@@ -54,6 +54,8 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vb.wait{opacity:.45;pointer-events:none}
 body.lsn #h0{padding-right:calc(clamp(110px,15vh,150px)/2 + 14px)}body.lsn #h1{padding-left:calc(clamp(110px,15vh,150px)/2 + 14px)}
 .vaz{font-size:clamp(18px,2.7vh,28px)}.vnext{font-size:clamp(15px,2vh,19px);opacity:.85}
+/* 第七十一次：公布 頁 放不下 才 縮 */.vh.fb.t1 .vgl .w b{font-size:clamp(20px,3.2vh,34px)}.vh.fb.t1 .vfh{font-size:clamp(22px,3.4vh,36px)}.vh.fb.t1 .vgl{gap:2px 6px}.vh.fb.t1 .vgl .w{padding:2px 5px}.vh.fb.t1 .vgls{gap:2px}
+.vh.fb.t2 .vgl .w b{font-size:clamp(18px,2.6vh,28px)}.vh.fb.t2 .vgl .w small{font-size:clamp(13px,1.8vh,18px)}.vh.fb.t2 .vme,.vh.fb.t2 .vaz{font-size:clamp(16px,2.2vh,22px)}.vh.fb.t2 .vwhy{font-size:clamp(14px,2vh,19px);padding:3px 10px}
 .vh.endh{justify-content:center;gap:clamp(8px,1.4vh,14px)}.vet{text-align:center;font-size:clamp(24px,3.8vh,40px);color:var(--gold)}
 .vee{display:grid;grid-template-columns:1fr auto;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 14px}.vee span{font-size:clamp(16px,2.2vh,22px)}.vee b{font-size:clamp(28px,4.6vh,46px);color:#fff}.vee small{grid-column:1/3;font-size:clamp(13px,1.7vh,16px);opacity:.8}
 #vcv{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:rgba(12,8,40,.96);text-align:center}
@@ -2367,14 +2369,48 @@ var VS = (function () {
     h.className = 'vh'; h.innerHTML = '<div class="vtb"><i></i></div>' + (q.cue || q.cuet ? '' : '') + (c.rc ? '<div class="vrc">🔁 再 挑戰：剛剛 錯 的 句型</div>' : '') +
       (q.cue || q.cuet ? '<div class="vcue"><span class="vce">' + esc(q.cue) + '</span>' + (q.cuet ? '<span class="vct en">' + esc(q.cuet) + '</span>' : '') + '</div>' : '') +
       '<div class="vq en' + (q.gl ? ' rich' : '') + '">' + (q.html ? q.q : esc(q.q)).replace('___', '<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>') + '</div>' +
-      '<div class="vo' + (q.pk ? ' ' + q.pk : '') + '">' + c.ord.map(function (oi, j) { return '<button class="vb en" data-s="' + k + '" data-o="' + oi + '"><em>' + 'ABCD'.charAt(j) + '</em>' + (q.html ? q.o[oi] : esc(q.o[oi])) + '<i class="vlk">🔒</i></button>'; }).join('') + '</div>' +
-      '<div class="vst" id="vst' + k + '">👆 選 一個 答案</div>';
+      (q.dg ? dgHTML(k, q) : '<div class="vo' + (q.pk ? ' ' + q.pk : '') + '">' + c.ord.map(function (oi, j) { return '<button class="vb en" data-s="' + k + '" data-o="' + oi + '"><em>' + 'ABCD'.charAt(j) + '</em>' + (q.html ? q.o[oi] : esc(q.o[oi])) + '<i class="vlk">🔒</i></button>'; }).join('') + '</div>') +
+      '<div class="vst" id="vst' + k + '">' + (q.dg ? '👆 拖 中文 方塊 到 英文 字 下面（放錯 了 可以 再 拖、可以 互相 交換）' : '👆 選 一個 答案') + '</div>';
+    if (q.dg) dgUI(k, q, c);
   }
+  /* 2026-12-03 第七十一次：🔓 拖曳 題（左右 各自 一塊：自己 的 英文 句子＋自己 的 中文 方塊）。
+     拖 方塊 到 英文 字 正下方 的 空格；空格 裡 的 可以 拖 到 另 一格 互相 交換（🔒 永久 原則 7）、拖 出去 ＝ 拿 回來；點 一下 也 可以（放到 第一個 空格／拿 回來）。
+     每 一個 手指 各自 拖（pointerId），兩 個 人 同時 拖 不 會 互相 干擾。 */
+  function dgHTML(k, q) { var n = 0;
+    return '<div class="vdg"><div class="vdw en">' + q.dg.w.map(function (w) { return '<span class="vdx' + (w[1] ? '' : ' pu') + '"><b>' + esc(w[0]) + '</b>' + (w[1] ? '<i class="vds" data-n="' + (n++) + '"></i>' : '') + '</span>'; }).join('') + '</div>' +
+      '<div class="vdp">' + shuf(q.dg.pool.map(function (p, i) { return i; })).map(function (i) { return '<button class="vdc" data-p="' + i + '">' + esc(q.dg.pool[i]) + '</button>'; }).join('') + '</div>' +
+      '<button class="vdok" disabled>✔ 確定</button></div>'; }
+  function dgUI(k, q, c) { var h = $('#h' + k), slots = [].slice.call(h.querySelectorAll('.vds')), ok = h.querySelector('.vdok'), poolEl = h.querySelector('.vdp');
+    var val = function (s) { return s._c ? q.dg.pool[+s._c.getAttribute('data-p')] : null; };
+    var chk = function () { ok.disabled = slots.some(function (s) { return !s._c; }); };
+    var put = function (s, chip) { if (s._c) { s._c.classList.remove('used'); } s._c = chip; s.textContent = chip ? chip.textContent : ''; s.classList.toggle('f', !!chip); if (chip) chip.classList.add('used'); };
+    var free = function (s) { if (s._c) s._c.classList.remove('used'); s._c = null; s.textContent = ''; s.classList.remove('f'); };
+    var busy = function () { return !S || !S.cur || S.cur.rev || c.pick != null || S.cur.wait; };
+    var drop = function (src, chip, x, y) { var el = document.elementFromPoint(x, y), t = el && el.closest ? el.closest('.vds') : null; if (t && !h.contains(t)) t = null;
+      if (src === 'p') { if (t) put(t, chip); }
+      else if (t && t !== src) { var o = src._c, o2 = t._c; src._c = null; t._c = null; put(t, o); if (o2) { put(src, o2); } else { src.textContent = ''; src.classList.remove('f'); } }
+      else if (!t) free(src);
+      chk(); };
+    var start = function (e, src, chip) { if (busy() || !chip) return; e.preventDefault(); var x0 = e.clientX, y0 = e.clientY, pid = e.pointerId, g = null, moved = false;
+      var mv = function (ev) { if (ev.pointerId !== pid) return; if (!moved && Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) > 8) { moved = true; g = document.createElement('div'); g.className = 'vdgh'; g.textContent = chip.textContent; document.body.appendChild(g); }
+        if (g) { g.style.left = ev.clientX + 'px'; g.style.top = ev.clientY + 'px'; } };
+      var up = function (ev) { if (ev.pointerId !== pid) return; document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+        if (g) g.remove(); if (busy()) return;
+        if (moved) drop(src, chip, ev.clientX, ev.clientY);
+        else if (src === 'p') { var e2 = slots.filter(function (s) { return !s._c; })[0]; if (e2) put(e2, chip); chk(); }
+        else { free(src); chk(); } };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up); };
+    [].forEach.call(poolEl.children, function (b) { b.addEventListener('pointerdown', function (e) { if (!b.classList.contains('used')) start(e, 'p', b); }); });
+    slots.forEach(function (s) { s.addEventListener('pointerdown', function (e) { start(e, s, s._c); }); });
+    ok.onclick = function () { if (busy() || ok.disabled) return; var good = slots.every(function (s, i) { return val(s) === q.dg.ans[i]; });
+      slots.forEach(function (s, i) { s.classList.add(val(s) === q.dg.ans[i] ? 'good' : 'bad'); }); c.my = slots.map(val).join(' ');
+      ok.disabled = true; tap(k, good ? 0 : 1); }; }
   function tap(k, oi) {
     if (!S || !S.cur || S.cur.rev || S.cur.wait) return; var c = S.cur.q[k]; if (!c || c.pick != null) return;
     c.pick = oi; c.ms = Date.now() - S.cur.t0; var ok = oi === 0, b = $('#h' + k + ' [data-o="' + oi + '"]');
     [].forEach.call(document.querySelectorAll('#h' + k + ' .vb'), function (x) { x.disabled = true; x.classList.add('dim'); });
-    if (S.vm === 'b') { b.classList.remove('dim'); b.classList.add(ok ? 'ok' : 'no'); $('#vst' + k).innerHTML = ok ? '✅ 答對 了！等 對方…' : '❌ 答錯 了，等 對方…'; }
+    if (!b) { $('#vst' + k).innerHTML = '🔒 已 作答（對方 看不到 你 放 什麼）'; }
+    else if (S.vm === 'b') { b.classList.remove('dim'); b.classList.add(ok ? 'ok' : 'no'); $('#vst' + k).innerHTML = ok ? '✅ 答對 了！等 對方…' : '❌ 答錯 了，等 對方…'; }
     else { b.classList.remove('dim'); b.classList.add('lock'); $('#vst' + k).innerHTML = '🔒 已 作答（對方 看不到 你 選 什麼）'; }   /* 第五十五次 第 1 點：按了 ＝ 那一格 出現 大大 的 🔒（不 變色）*/
     if (ok && !S.cur.first) S.cur.first = k + 1;
     if (S.cur.q.every(function (x) { return !x || x.pick != null; })) setTimeout(reveal, 250);
@@ -2403,8 +2439,10 @@ var VS = (function () {
     h.className = 'vh fb ' + (ok ? 'good' : 'bad');
     h.innerHTML = ok ? '<div class="vfh">✅ 答對 了！<b>＋' + p + '</b>' + (S.cur.first === k + 1 && S.side[1 - k] ? '<i>⚡ 搶先！</i>' : '') + (c.rc ? '<i>✨ 學會 了！</i>' : '') + '</div>' + gl
       : '<div class="vfh">' + (c.pick == null ? '⏰ 時間 到' : '❌ 再 想 一下') + '</div>' +
-        (c.pick != null ? '<div class="vme en"><span>你 選 的</span><s>' + (q.html ? q.o[c.pick] : esc(q.o[c.pick])) + '</s></div>' + (q.h[c.pick] ? '<div class="vwhy">💡 ' + esc(q.h[c.pick]) + '</div>' : '') : '') +
+        (c.pick != null ? '<div class="vme en"><span>你 選 的</span><s>' + (q.dg ? esc(c.my || '') : q.html ? q.o[c.pick] : esc(q.o[c.pick])) + '</s></div>' + (q.h[c.pick] ? '<div class="vwhy">💡 ' + esc(q.h[c.pick]) + '</div>' : '') : '') +
         '<div class="vok">✅ 正確 答案</div>' + gl + '<div class="vnext">🔁 等一下 會 換 一個 字 再 考 一次</div>';
+    /* 2026-12-03 第七十一次：直立 iPad 半邊 放不下（對話 兩 行＋你 選 的＋💡）➜ 只有 放不下 時 才 縮小 一階、兩階 */
+    ['t1', 't2'].forEach(function (t) { if (h.scrollHeight > h.clientHeight + 2) h.classList.add(t); });
   }
   /* 2026-12-03 第六十九次：一行 一句（對話 兩 行）；每 一個 英文 字 正下方 中文；? 下面「嗎」緊靠 前 一個 字；一行 一行 唸，唸到 哪 亮到 哪 */
   function glHTML(q) { var n = 0; q.gl.forEach(function (l) { n += l.t.length; });
@@ -2490,7 +2528,8 @@ var VS = (function () {
       loadTopic(v.tp || '', function () { login(function (A, B) { begin(TOPIC && TOPIC.ls ? 'c' : CRP.vm, A, B); }); }); } }   /* 第七十次：聽力 ＝ 兩邊 同 一句（🔒 同 一題、位置 不同）*/
   /* 主題 題目：vs/t/年級_主題.js ➜ VST(資料)；載入 失敗 ＝ 用 專用 題 */
   function loadTopic(tp, cb) { TOPIC = null; if (!tp) { cb(); return; } var done = false, fin = function () { if (done) return; done = true; cb(); };
-    window.VST = function (d) { TOPIC = { k: d.k, nm: d.nm, B: d.qs.map(function (q) { return { f: 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, ls: q.ls }; }), ls: d.ls, max: d.max };
+    window.VST = function (d) { TOPIC = { k: d.k, nm: d.nm, B: d.qs.map(function (q) { return { f: 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, ls: q.ls, dg: q.dg }; }), ls: d.ls, max: d.max };
+      if (d.tmin && (!window.__VSFAST || window.__VSTMIN)) T = Math.max(T, d.tmin * 1000);   /* 第七十一次：拖曳、短文 一題 至少 幾 秒（老師 選 的 比較 短 也 一樣）*/
       var st = document.getElementById('vstcss'); if (!st) { st = document.createElement('style'); st.id = 'vstcss'; document.head.appendChild(st); } st.textContent = d.css || ''; fin(); };
     cover('⏳ 載入 題目…'); var sc = document.createElement('script'); sc.src = 't/' + gr() + '_' + tp + '.js'; sc.onerror = fin; document.head.appendChild(sc); setTimeout(fin, 8000); }
   function init() {

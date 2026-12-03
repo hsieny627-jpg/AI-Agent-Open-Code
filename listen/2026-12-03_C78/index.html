@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新對話開場白</title>
+<style>:root{--bg:#FFF8E7;--ink:#1F2A44;--btn:#1E7F4F}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:clamp(28px,5vw,44px);margin:.3em 0}
+#cp{display:block;width:100%;font-size:clamp(32px,6vw,52px);font-weight:900;padding:22px;border:0;border-radius:24px;background:var(--btn);color:#fff;box-shadow:0 8px 0 #0E4D2E;cursor:pointer}
+#cp:active{transform:translateY(4px);box-shadow:0 4px 0 #0E4D2E}#msg{font-size:28px;font-weight:800;text-align:center;min-height:1.5em;color:#1E7F4F}
+.st{font-size:clamp(20px,3.4vw,26px);line-height:1.6}textarea{width:100%;box-sizing:border-box;height:55vh;font-size:20px;line-height:1.6;border:3px solid #C9B98A;border-radius:16px;padding:12px;background:#fff;color:var(--ink)}</style></head>
+<body><main><h1>📋 下一個 對話 的 開場白</h1>
+<p class="st">① 按 綠色 大 按鈕 ➜ ② 打開 新 對話 ➜ ③ 長按 貼上 ➜ ④ 在「這次要修改的地方」寫 您 要 改 的。</p>
+<button id="cp">📋 一鍵 複製</button><div id="msg"></div>
+<textarea id="tx" readonly>照 AGENTS.md 第四節的規則（最高品質、最省額度）。我是國小英語老師、不懂程式、視力不佳：簡單繁體中文、大字表格、不講程式術語。全部用繁體中文回覆我。
+這次是第三批 C 組「第七十一次」以後的修改。B2（because）稍後再做；B3、男性英語發音確定不做。
+先確認：第七十一次的量測是否全部 0 失敗、是否已經推到 main（沒有就先量、修好、推上去）。
+先讀（給 AI 讀，不要請我去看）：ref/README.md、ref/雲端硬碟_清單.md（先用 Google 雲端硬碟連線列出我的資料夾，跟清單比對，告訴我有哪些新檔、你打算怎麼用）、g4l34/2026-12-03_第七十一次_計畫.md、g4l34/CLAUDE.md、g3l34/CLAUDE.md、lesson/CLAUDE.md、vs/CLAUDE.md 最上面「第七十一次」、live/CLAUDE.md、score/CLAUDE.md。
+我的雲端硬碟資料夾：https://drive.google.com/drive/folders/1l8gNyWhwvAQb62vRIv8yWmny-5wxPNeU
+⚠ 規則：我只說改一個地方，就只改那一個地方；其他特效只能疊上去、變更強。新圖片、新寶物、新頁面：先做預覽頁，我說「同意」才上架。複習、期末複習嚴禁洩題。「我的判斷」「建議」一律直接寫在對話裡，不要請我去看需求檔。計畫、清單一律寫進檔案。優化及增加其他功能之前，請先經過我的同意。自然發音嚴禁考中文意思。
+這個對話先做（上一個對話說好的）：
+第二次闖關（我同意了）：提早做完的學生做第二次、第三次以後：每次 10 題、刪除闖關前的秒懂複習動畫、錯題分析的秒懂動畫必須更用心製作、最後呈現「第（ ）次任務的全班前 10 名即時排行榜＋全班進步前 5 名排行榜」（節奏明快、真正有幫助）；放在 ⚡ 現場任務 和 25 題闖關。先把做法寫在對話裡給我看，我說「對」再做。
+我對第七十一次的回答：
+1.（四年級 第三、四課 預覽 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/g4l34/ 、老師上課版 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/g4l34/teach/ ）同意上架嗎？要改哪裡：
+2.（老師上課版 第三課 句子）You’re in the kitchen. 的聲音：可以／要換：
+3. 四年級 期末 No, I don’t. 的 don’t 下面「不要」改成「沒有」、老師看板 living room「生活 房間」改成「客廳」：要／不要：
+4.（⚡ 現場任務 ➜ ⚔️ 左右對戰 ➜ 📚 題目 ➜ 🔓 拖曳＋📖 短文）要改哪裡：
+5.（期末 25 題闖關審查 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/review/fin.html ）同意上架嗎？要改哪幾題：
+這次要修改的地方：
+1.
+工作方式：只量改到的頁；量測只印失敗項，0 失敗才推到 main。量測絕對不送到真的成績表、不連真的 Firebase；密碼、名單、學生姓名不可以寫進 repo。
+改到 score/_calc.js 或 score/_server.js：更新大字版部署頁（score/update.html），提醒我重新部署，給我網址。給我看的網頁一律給網址。
+每個決定寫回規格檔，AGENTS.md 更新進度。全部做完一次回報（大字表格：做了什麼、量測幾項幾個失敗、我還要做什麼）。
+對話結束前：把下一個對話的開場白整段貼在對話裡，也存進 新對話開場白_修改教學網站.md 最下面，並做〔📋 一鍵複製〕頁給我網址。</textarea></main>
+<script>document.getElementById('cp').onclick=function(){var t=document.getElementById('tx'),m=document.getElementById('msg');var ok=function(){m.textContent='✅ 複製 好 了！到 新 對話 貼上。'};
+try{navigator.clipboard.writeText(t.value).then(ok,function(){t.select();document.execCommand('copy');ok()})}catch(e){t.select();document.execCommand('copy');ok()}};</script></body></html>

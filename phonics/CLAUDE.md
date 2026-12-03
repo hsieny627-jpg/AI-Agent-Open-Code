@@ -3,6 +3,9 @@
 > 2026-11-12 第四十七次 第 2 點：老師 的 Phonics Master（原本 在 claude.ai 字卡 頁 https://claude.ai/artifact/PBkfDY3omYxT4VYRMaH4Yw）加進 網站。
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+## 2026-12-03 第七十一次：air、ear 老師 選 D
+`au/s_air.mp3`、`au/s_ear.mp3` ＝ 試聽 頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-03_P70/ 的 D。
+
 ## 2026-11-30 第六十六次（計畫＋狀態：`phonics/2026-11-30_第六十六次_計畫.md`）——先讀 這一節
 | 老師 | 做法 |
 |---|---|

@@ -4,7 +4,7 @@
  * 成績：跟 平常 的 遊戲 一樣（score/_client.js 的 佇列）：題組 g4gm_mt-遊戲（老師看板 類別「📝 期中複習」），一回 10 題，≧ 6 題 才 送。
  * 只放 在 老師 的 教學 總首頁（words/_build_hub.js 的〔📝 四年級 期中複習〕）；在家複習 沒有。 */
 const fs = require('fs'), path = require('path');
-const RVX = require('../g3mid/_rva.js'), RVR = require('./_rva_data.js'), RVF = require('./_fin_rva.js');   /* 第六十五次：＋🏁 期末 的 動畫 */
+const FZ = require('./_fin_zh.js'), RVX = require('../g3mid/_rva.js'), RVR = require('./_rva_data.js'), RVF = require('./_fin_rva.js');   /* 第六十五次：＋🏁 期末 的 動畫 */
 if (RVF.err.length) { console.error('✗ ' + RVF.err.join('\n✗ ')); process.exit(1); }   /* 2026-10-31 第三十六次 第 1 點：🎬 秒懂 複習 動畫＋⚡ 突擊 測驗 */
 if (RVR.err.length) { console.error('✗ ' + RVR.err.join('\n✗ ')); process.exit(1); }
 const DECX = require('../g3mid/_decode.js'), NGX = require('./_newgames.js'), D = require('./_data.js'), CL = require('../score/_client.js');
@@ -469,9 +469,11 @@ var FBN=0;
 function toks(s){var r=[],re=/years old|([A-Za-z][A-Za-z\\-]*)(’|')(s|m|re)\\b|[A-Za-z][A-Za-z\\-’']*|\\d+|[.,?!]/g,m;   /* 2026-10-28 第三十三次：原本 單 斜線 的 b、d 在 樣板 字串 裡 被 吃掉（Who’s、She’s 下面 一直 空白、數字 不見）➜ 兩條 斜線 */
   while((m=re.exec(s))){if(m[2]&&m[1].toLowerCase()!=='let')r.push(m[1],"'"+m[3]);else r.push(m[0])}return r}
 function zhOf(w,gx){var k=w.replace(/’/g,"'").toLowerCase();if(gx&&gx[k]!==undefined)return gx[k];if(GL[k]!==undefined)return GL[k];if(/^[A-Z][a-z]+$/.test(w))return '（名字）';return ''}
-function gloss(s,gx,red1){var T=toks(s),h='';for(var i=0;i<T.length;i++){var w=T[i];if(/^[.,?!]$/.test(w))continue;var p='';while(/^[.,?!]$/.test(T[i+1]||'')){p+=T[++i]}
+/* 2026-12-03 第七十一次 第 1 點：🏁 期末（XBK 'F'）的 in ＝ 在、a ＝ 一隻／一條／一個、問句 的 Do ＝ 嗎（midterm/_fin_zh.js；期中 不 改）*/
+var gxFin=${FZ.gxFin.toString()},pz=${FZ.pz.toString()};
+function gloss(s,gx,red1){var T=toks(s),h='',fg=(typeof XBK!=='undefined'&&XBK==='F')?gxFin(s):null;for(var i=0;i<T.length;i++){var w=T[i];if(/^[.,?!]$/.test(w))continue;var fz=fg?pz(T,i,fg):undefined;var p='';while(/^[.,?!]$/.test(T[i+1]||'')){p+=T[++i]}
     var W=esc(w.replace(/'/g,'’'));if(red1)W='<u>'+W.charAt(0)+'</u>'+W.slice(1);
-    h+='<span class="gw'+(/^'/.test(w)?' ct':'')+'"><b>'+W+esc(p)+'</b><i>'+esc(zhOf(w,gx))+'</i></span>'}return '<div class="gls" id="gls">'+h+'</div>'}
+    h+='<span class="gw'+(/^'/.test(w)?' ct':'')+'"><b>'+W+esc(p)+'</b><i>'+esc(fz!==undefined?fz:zhOf(w,gx))+'</i></span>'}return '<div class="gls" id="gls">'+h+'</div>'}
 /* 2026-10-28 第三十三次 第 7 點（老師：短文 偵探 答錯 的 講解 每一個 英文 單字 正下方 中文）：題目 填好 正確 答案 也 逐字 中文；名字 後面 的 ’s ＝ 的（Jason’s ＝ Jason 的） */
 function glossQ(s){return gloss(s,null,0).replace('id="gls"','id="glq"').replace(/(<b>(?!He<|She<|Who<|What<|That<|It<|Let<)([A-Z][a-z]+)<\\/b><i>（名字）<\\/i><\\/span><span class="gw ct"><b>’s([^<]*)<\\/b><i>)是(<\\/i>)/g,'$1的$4')}
 function m8Q(q){var o=q.o[0],t=q.q.replace(/^📖 /,'');return /___/.test(t)?t.replace('___',o):t+' '+o}

@@ -14,7 +14,7 @@ module.exports = function (GL, HL) {
     o = o || {}; const out = []; let hl = null;
     const s = en.replace(/’/g, "'");
     const PH = Object.keys(GL).filter(k => / /.test(k)).sort((a, b) => b.length - a.length);
-    const re = PH.length ? new RegExp(PH.map(k => k.replace(/ /g, ' ')).join('|') + '|' + /\{|\}|[A-Za-z]+(?:'(?:m|re|s))?|'(?:m|re|s)\b|[.?!,]/.source, 'gi') : /\{|\}|[A-Za-z]+(?:'(?:m|re|s))?|'(?:m|re|s)\b|[.?!,]/g; let m, prev = '';
+    const re = PH.length ? new RegExp(PH.map(k => k.replace(/ /g, ' ')).join('|') + '|' + /\{|\}|[A-Za-z]+(?:'(?:m|re|s|t))?|'(?:m|re|s)\b|[.?!,]/.source, 'gi') : /\{|\}|[A-Za-z]+(?:'(?:m|re|s|t))?|'(?:m|re|s)\b|[.?!,]/g; let m, prev = '';
     while ((m = re.exec(s))) {
       const w = m[0];
       if (w === '{') { const end = s.indexOf('}', m.index); const ph = s.slice(m.index + 1, end).toLowerCase(); hl = HL[ph] || HL[ph.split(' ').pop()]; if (!hl) throw new Error('沒有 主詞 顏色：' + ph); continue; }
@@ -47,13 +47,13 @@ module.exports = function (GL, HL) {
     const AUD = path.join(o.dir, 'audio'); fs.mkdirSync(AUD, { recursive: true });
     /* 2026-12-03 第六十九次 第 6 點：老師 自己 錄 的 音檔（audio/t/_t.json：鑰匙 ➜ [檔名, 秒數]）優先：
        那幾個 字（I you he she it we、I am、I’m、you are …）不 做 電腦 語音，aud.js 直接 指到 t/ 的 老師 錄音（男聲 也 一樣 用 老師 的）*/
-    const TF = path.join(AUD, 't', '_t.json'), TA = fs.existsSync(TF) ? JSON.parse(fs.readFileSync(TF, 'utf8')) : null;
+    const TD = o.tdir || path.join(AUD, 't'), TR = path.relative(AUD, TD).split(path.sep).join('/'), TF = path.join(TD, '_t.json'), TA = fs.existsSync(TF) ? JSON.parse(fs.readFileSync(TF, 'utf8')) : null;
     const mine = t => TA && TA[akey(String(t).replace(/^m:/, ''))];
     try { pack({ texts: [...SAY].filter(t => !mine(t)), dir: AUD, varName: 'L3AUD', speed: 0.9 }); }
     catch (e) { if (!fs.existsSync(path.join(AUD, 'aud.js'))) throw e; console.log('⚠ 語音：' + e.message.slice(0, 120)); }
     if (TA) { const ap = path.join(AUD, 'aud.js'), tx = fs.readFileSync(ap, 'utf8'), M = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(tx)[1]);
       Object.keys(M).filter(k => mine(k)).forEach(k => delete M[k]);
-      Object.keys(TA).forEach(k => { if (!fs.existsSync(path.join(AUD, 't', TA[k][0]))) throw new Error('老師 錄音 不見了：' + TA[k][0]); M[k] = ['t/' + TA[k][0], TA[k][1]]; });
+      Object.keys(TA).forEach(k => { if (!fs.existsSync(path.join(TD, TA[k][0]))) throw new Error('老師 錄音 不見了：' + TA[k][0]); M[k] = [TR + '/' + TA[k][0], TA[k][1]]; });
       const O = {}; Object.keys(M).sort().forEach(k => { O[k] = M[k]; });
       fs.writeFileSync(ap, tx.slice(0, tx.indexOf('{')) + JSON.stringify(O) + ';\n'); }
     /* 老師看板 題庫（第幾題 ＝ 下面 的 順序：題型 A、B、… 一題 一題 接 下去；以後 只 可以 接 在 後面）*/

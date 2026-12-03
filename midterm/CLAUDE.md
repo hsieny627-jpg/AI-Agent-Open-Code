@@ -4,6 +4,15 @@
 > 根目錄 `AGENTS.md` 第四節（最高原則、品質、省額度）同樣適用。
 
 
+## 2026-12-03 第七十一次：四年級 期末 3 個 中文 錯 改好（**只 改 期末**，期中 不 動）
+| 老師 | 做法 |
+|---|---|
+| in 寫成「進來」| in ＝ 在（Come in, please. 的 in 照舊 ＝ 進來）|
+| a 寫成「一位」| a ＝ 一隻；a fish ＝ 一條；a robot、a ghost ＝ 一個；a house ＝ 一間 |
+| 問句 裡 的 do 寫成「有」| 問句 最 前面 的 Do ＝ 嗎；回答 的 do（Yes, I do.）照舊 ＝ 有 |
+共用 `_fin_zh.js`（`gxFin`、`pz`）：期末 動畫 頁＋答錯 頁（`_build.js`，XBK＝'F'）、秒懂 複習（`_fin_rva.js` ➜ `g3mid/_rva_lib.js` 第 5 個 參數 FIX）、老師看板（`score/_bank.js` g4gm_g4f-）。量測 `node midterm/_verify_finzh.js`（1,005 項）。
+⚔️ 左右 對戰 本來 就 是 改 好 的 中文（`vs/_more.js` G4D）。
+
 ## 2026-12-02 第六十八次：🔓 解碼 的「🌟 生活 裡 什麼 時候 說？」重做（跟 三年級 共用 `g3mid/_life.js`；規格 `g3mid/CLAUDE.md` 最上面「第六十八次」）
 - 四年級 134 句 每 一句 自己 的 情境（🏠 房子 五間、🖼️ 家人 照片、👩‍🍳 工作、🐢 寵物、🎃 萬聖節…）；答錯 綠底頁 `miss()` 的「整句」下面 也 有 情境 條（`LIFE.strip`）。審查 `midterm/index.html?life=1`。量測 `node g3mid/_verify_life.js`。
 

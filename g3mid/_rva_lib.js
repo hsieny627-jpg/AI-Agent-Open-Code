@@ -8,7 +8,7 @@
  *   測驗 ＝ { at 第幾頁（0 起）以後 才 可以 考, ty mc|hear|tf|dec|ord|spot, q 題目（英文）, o [正解, 錯…], s 聽 的 句子, ok（tf）, w 字（ord、spot）, bad 錯 的 是 第幾個（spot）,
  *            x 多 的 錯 方塊（dec 中文、ord 英文）, en 正確 的 整句（答對／答錯 頁 唸 這一句）, z 整句 中文, why 💡 為什麼, v }
  */
-function mk(GL, PH, BAN, EXAM) {
+function mk(GL, PH, BAN, EXAM, FIX) {   /* FIX（可以 沒有）＝ (字 陣列, 句子) ➜ 字 陣列：2026-12-03 第七十一次 四年級 期末 用（in ＝ 在、a ＝ 一隻、問句 Do ＝ 嗎）*/
   const err = [], say = new Set();
   const norm = s => String(s).replace(/[’]/g, "'");
   const keyOf = w => norm(w).toLowerCase().replace(/[.,?!]+$/, '');
@@ -25,7 +25,8 @@ function mk(GL, PH, BAN, EXAM) {
       if (m && !KEEP.has(keyOf(w))) { const a = zh(m[1]); if (a == null) err.push(where + '：查不到 中文「' + m[1] + '」'); out.push([m[1], a || '']); out.push([m[2] + pu, GL[m[2]] != null ? GL[m[2]] : '是']); continue; }
       const z = zh(w); if (z == null) err.push(where + '：查不到 中文「' + w + '」'); out.push([w, z || '']);
     }
-    return out.map(([a, b]) => [a.replace(/'/g, '’'), b]);
+    const o2 = out.map(([a, b]) => [a.replace(/'/g, '’'), b]);
+    return FIX ? FIX(o2, en) : o2;
   }
   const chkBan = (s, where) => { if (BAN && BAN.test(s)) err.push(where + '：用了 考卷 的 名字 ' + s.match(BAN)[0]); if (EXAM && EXAM.has(norm(s).toLowerCase().replace(/\s+/g, ' ').trim())) err.push(where + '：跟 考卷 的 句子 一模一樣：' + s); };
   const sayAdd = (t, v) => { if (t) say.add((v === 'm' ? 'm:' : '') + norm(t).replace(/'/g, '’')); };

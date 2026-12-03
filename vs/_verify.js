@@ -212,11 +212,61 @@ async function listenTest(br, vp, room, tp) { const tag = vp.join('×') + ' ' + 
   ok(bk >= 10, tag + ' 題目 不夠 10 題 ' + bk); ok(!errs.length, tag + ' 程式 錯誤 ' + errs.slice(0, 2).join('｜'));
   await ctx.close(); }
 
+/* 2026-12-03 第七十一次：🔓 拖曳 題 —— 左邊 真的 用 手指（滑鼠）拖：方塊 ➜ 空格、空格 ➜ 空格 互相 交換、拖 出去 ＝ 拿 回來；右邊 用 點 的；版面 不 超出 自己 那 一半 */
+async function dragTest(br, vp, room) { const tag = vp.join('×') + ' ' + room + ' 🔓 拖曳';
+  const ctx = await ctxOf(br, vp), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+  const A = room.slice(1) + '01', B = room.slice(1) + '02';
+  await p.addInitScript(INIT, { u: URL0, ids: [A, B], cr: { on: 1, t: 1, set: 'vs', vm: 'e', d: 600000, left: 600000, tp: 'dg', qs: 10 }, hist: {} });
+  await p.addInitScript(() => { window.__VSTMIN = 1; });
+  await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
+  await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(120); await p.click('#vok');
+  for (let r = 0; r < 3; r++) {
+    await p.waitForFunction(() => { const S = VS.st(); return S && S.cur && !S.cur.rev && document.querySelector('#h0 .vds') && document.querySelector('#h1 .vds'); }, null, { timeout: 15000 });
+    const L = await p.evaluate(() => { const o = [], vw = innerWidth; [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
+      document.querySelectorAll('#h' + k + ' .vds,#h' + k + ' .vdc,#h' + k + ' .vdx,#h' + k + ' .vdok').forEach(e => { const b = e.getBoundingClientRect(); if (b.left < h.left - 1 || b.right > h.right + 1 || b.bottom > h.bottom + 1) o.push(k + ' 超出 自己 那 一半：' + e.className + ' ' + e.textContent.slice(0, 8)); });
+      document.querySelectorAll('#h' + k + ' .vdx').forEach(x => { const s = x.querySelector('.vds'), w = x.querySelector('b'); if (!s) return; const a = s.getBoundingClientRect(), c = w.getBoundingClientRect();
+        if (Math.abs((a.left + a.right) / 2 - (c.left + c.right) / 2) > 3 || a.top < c.bottom - 2) o.push(k + ' 空格 不在 ' + w.textContent + ' 正下方'); });
+      if (document.querySelectorAll('#h' + k + ' .vdc').length < 3) o.push(k + ' 中文 方塊 太 少'); });
+      if (document.documentElement.scrollWidth > vw + 1) o.push('整頁 左右 捲動'); return o; });
+    L.forEach(x => ok(false, tag + ' 第 ' + (r + 1) + ' 題 ' + x)); n += 4;
+    const q0 = await p.evaluate(() => { const S = VS.st(), B = VS.bk(); return B[S.cur.q[0].i].dg; }), center = async sel => { const b = await p.locator(sel).first().boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    const drag = async (from, to) => { const [x0, y0] = await center(from), [x1, y1] = await center(to); await p.mouse.move(x0, y0); await p.mouse.down(); await p.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, { steps: 4 }); await p.mouse.move(x1, y1, { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(40); };
+    const val = k => p.evaluate(k => [].map.call(document.querySelectorAll('#h' + k + ' .vds'), s => s.textContent), k);
+    /* 左邊：照 正確 答案 一個 一個 拖 */
+    for (let i = 0; i < q0.ans.length; i++) { const idx = await p.evaluate(([a]) => [].findIndex.call(document.querySelectorAll('#h0 .vdc'), b => b.textContent === a && !b.classList.contains('used')), [q0.ans[i]]);
+      await drag('#h0 .vdc >> nth=' + idx, '#h0 .vds[data-n="' + i + '"]'); }
+    let v = await val(0); ok(JSON.stringify(v) === JSON.stringify(q0.ans), tag + ' 拖 了 沒有 放進 空格 ' + JSON.stringify(v) + ' ≠ ' + JSON.stringify(q0.ans));
+    if (q0.ans.length > 1) { await drag('#h0 .vds[data-n="0"]', '#h0 .vds[data-n="1"]'); v = await val(0); ok(v[0] === q0.ans[1] && v[1] === q0.ans[0], tag + ' 空格 互相 拖 沒有 交換 ' + JSON.stringify(v));
+      await drag('#h0 .vds[data-n="1"]', '#h0 .vds[data-n="0"]'); v = await val(0); ok(v[0] === q0.ans[0] && v[1] === q0.ans[1], tag + ' 換 回來 不對 ' + JSON.stringify(v)); }
+    /* 拖 出去 ＝ 拿 回來；再 拖 回去 */
+    { const hb = await p.locator('#h0 .vfh,#h0 .vtb').first().boundingBox(); const [x0, y0] = await center('#h0 .vds[data-n="0"]'); await p.mouse.move(x0, y0); await p.mouse.down(); await p.mouse.move(x0, hb.y + 4, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(40);
+      v = await val(0); ok(v[0] === '', tag + ' 拖 出去 沒有 拿 回來 ' + JSON.stringify(v));
+      ok(await p.evaluate(() => document.querySelector('#h0 .vdok').disabled), tag + ' 沒 放滿 也 可以 按 確定');
+      const idx = await p.evaluate(([a]) => [].findIndex.call(document.querySelectorAll('#h0 .vdc'), b => b.textContent === a && !b.classList.contains('used')), [q0.ans[0]]);
+      await p.click('#h0 .vdc >> nth=' + idx); v = await val(0); ok(v[0] === q0.ans[0], tag + ' 點 方塊 沒有 放進 第一個 空格 ' + JSON.stringify(v)); }
+    /* 右邊：點 方塊（照 方塊 順序 ＝ 多半 是 錯 的）*/
+    const nR = await p.evaluate(() => document.querySelectorAll('#h1 .vds').length);
+    for (let i = 0; i < nR; i++) await p.click('#h1 .vdc:not(.used) >> nth=0');
+    const right = await p.evaluate(() => { const S = VS.st(), B = VS.bk(), q = B[S.cur.q[1].i].dg; return JSON.stringify([].map.call(document.querySelectorAll('#h1 .vds'), s => s.textContent)) === JSON.stringify(q.ans); });
+    await p.click('#h0 .vdok'); await p.click('#h1 .vdok');
+    await p.waitForFunction(() => { const S = VS.st(); return S.cur && S.cur.rev && document.querySelector('#h0.fb') && document.querySelector('#h1.fb'); }, null, { timeout: 8000 }).catch(() => {});
+    const f = await p.evaluate(() => ({ a: document.getElementById('h0').className, b: document.getElementById('h1').className, me: (document.querySelector('#h1 .vme s') || {}).textContent || '', gl: document.querySelectorAll('#h0 .vgl .w').length, zh: [].every.call(document.querySelectorAll('#h0 .vgl .w:not(.pu) small'), s => /\S/.test(s.textContent)) }));
+    ok(/good/.test(f.a), tag + ' 左邊 放 對 了 不是 答對 ' + f.a); ok(right ? /good/.test(f.b) : /bad/.test(f.b) && f.me.length > 0, tag + ' 右邊 答錯頁 沒有「你 放 的」' + f.b + ' ' + f.me);
+    ok(f.gl >= 2 && f.zh, tag + ' 答對頁 沒有 逐字 中文');
+    await waitNext(p, await p.evaluate(() => VS.st().r)); }
+  await p.evaluate(() => window.xForce()); await p.waitForTimeout(200);
+  const e = await p.evaluate(() => window.__VSREC.map(x => x.set + ':' + x.n));
+  ok(e.length === 2 && e.every(x => /gm_vs-dg:/.test(x)), tag + ' 成績 不對 ' + e.join(' ')); ok(await p.evaluate(() => VS.T() >= 30000), tag + ' 一題 不到 30 秒');
+  ok(!errs.length, tag + ' 程式 錯誤 ' + errs.slice(0, 2).join('｜'));
+  await ctx.close(); }
+
 (async () => { const srv = await serve(), br = await chromium.launch();
   for (const vp of [[1024, 768], [768, 1024], [1920, 1080]]) for (const vm of ['e', 'c']) await tablet(br, vp, vp[0] === 768 && vm !== 'e' ? '0402' : '0304', vm);
   /* 第五十五次 第 7 點：任何 主題 */ await tablet(br, [1024, 768], '0304', 'e', { tp: 'sg1', qs: 12 }); await tablet(br, [768, 1024], '0402', 'c', { tp: 'ri1_1' }); await tablet(br, [1920, 1080], '0402', 'e', { tp: 'rx4' });
   /* 第六十九次：課本、期末、自然發音 主題 */ for (const [sz, cl, tp] of [[[1024, 768], '0304', 'xl34-x25_m'], [[768, 1024], '0304', 'xl34-x25_cd'], [[1920, 1080], '0304', 'xg3f-f25_q8'], [[768, 1024], '0402', 'xg4f-f25_m'], [[1024, 768], '0402', 'xg4f-f25_l3'], [[1920, 1080], '0402', 'phzy'], [[768, 1024], '0304', 'phl3'], [[1024, 768], '0304', 'phbk'], [[1024, 768], '0304', 'lis'], [[768, 1024], '0402', 'lis'], [[1920, 1080], '0304', 'phl1']]) await tablet(br, sz, cl, 'c', { tp });
   for (const [vp, cl, tp] of [[[1024, 768], '0304', 'lis'], [[768, 1024], '0402', 'lis'], [[1920, 1080], '0304', 'phl3'], [[1024, 768], '0402', 'phbk']]) await listenTest(br, vp, cl, tp);
+  /* 第七十一次：🔓 拖曳、📖 短文 */ for (const [vp, cl] of [[[1024, 768], '0304'], [[768, 1024], '0402'], [[1920, 1080], '0402']]) await dragTest(br, vp, cl);
+  await tablet(br, [1024, 768], '0402', 'e', { tp: 'rd' }); await tablet(br, [768, 1024], '0402', 'c', { tp: 'rd' });
   await tablet(br, [1024, 768], '0402', 'e'); await tablet(br, [1024, 768], '0311', 'e', { solo: 1 }); await loginTest(br);
   for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp);
   await br.close(); srv.close();

@@ -24,7 +24,11 @@ const W = {
   dad: { g: 'd:D a:AE d:D', sy: 'dad' }, mom: { g: 'm:M o:AA m:M', sy: 'mom' }, brother: { g: 'b:B r:R o:AH th:DH e:AH0 r:RC', sy: 'bro·ther' },
   sister: { g: 's:S i:IH s:S t:T e:AH0 r:RC', sy: 'sis·ter' }, grandpa: { g: 'g:G r:R a:AE n:N d:- p:P a:AA', sy: 'grand·pa' }, grandma: { g: 'g:G r:R a:AE n:N d:- m:M a:AA', sy: 'grand·ma' },
   wendy: { g: 'W:W e:EH n:N d:D y:IY', sy: 'Wen·dy' }, emma: { g: 'E:EH mm:M a:AH0', sy: 'E·mma' }, teddy: { g: 'T:T e:EH dd:D y:IY', sy: 'Te·ddy' }, now: { g: 'n:N ow:AW', sy: 'now' },
-  dining: { g: 'd:D i:AY n:N i:IH ng:NG', sy: 'di·ning' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }
+  dining: { g: 'd:D i:AY n:N i:IH ng:NG', sy: 'di·ning' },
+  /* 2026-12-03 第七十一次：四年級 第四課 Do you have a dog?（don’t ＝ 一個 字；’ 自己 一格 不 發音）*/
+  do: { g: 'd:D o:UW', sy: 'do' }, "don't": { g: "d:D o:OW n:N ':- t:T", sy: 'don’t' }, have: { g: 'h:HH a:AE v:V e:-', sy: 'have' }, a: { g: 'a:AH0', sy: 'a' },
+  welcome: { g: 'w:W e:EH l:L c:K o:AH m:M e:-', sy: 'wel·come' }, come: { g: 'c:K o:AH m:M e:-', sy: 'come' },
+  please: { g: 'p:P l:L ea:IY s:Z e:-', sy: 'please' }, thank: { g: 'th:TH a:AE n:NG k:K', sy: 'thank' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }
 };
 const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };
 const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'], Y: '一', V: 'v', NG: 'ㄥ' };

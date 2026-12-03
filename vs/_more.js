@@ -13,7 +13,7 @@ const akey = s => String(s).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().t
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ERR = [];
 /* ── 語音：網站 已經 有 的 預錄 檔（聲音 ＝ m: 男聲；找不到 男聲 ＝ 用 同 一句 女聲，跟 原本 遊戲 一樣）── */
-const ADIR = ['g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio'];
+const ADIR = ['g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio'];
 const AM = ADIR.map(d => { const f = path.join(ROOT, d, 'aud.js'); return [d, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').match(/=(\{.*\})/s)[1]) : {}]; });
 function aud(text, v, pref) { const k = akey(text), ks = v ? [v + ':' + k, k] : [k, 'm:' + k], L = pref ? AM.filter(x => x[0] === pref).concat(AM.filter(x => x[0] !== pref)) : AM;
   for (const kk of ks) for (const [d, m] of L) if (m[kk] && fs.existsSync(path.join(ROOT, d, m[kk][0]))) return ['../' + d.split(' ').join('%20') + '/' + m[kk][0], m[kk][1]];
@@ -51,7 +51,7 @@ const G4D = { where: '哪裡', are: '是', is: '是', "'s": '是', "'m": '是', 
   mom: '媽媽', dad: '爸爸', 'the living room': '客廳', 'the dining room': '飯廳', 'the kitchen': '廚房', 'the bathroom': '浴室', 'the bedroom': '臥室', bedroom: '臥室', 'the cat': '貓',
   '^do': '嗎', do: '有', have: '養', a: '一隻', "don't": '沒有', "isn't": '不是', yes: '是的', no: '不', please: '請', 'help yourself': '自便', thank: '謝謝', welcome: '歡迎', 'come in': '進來',
   'good afternoon': '午安', 'trick or treat': '不給糖就搗蛋', happy: '快樂的', halloween: '萬聖節', "let's": '讓我們', go: '去', 'trick-or-treating': '要糖果', ok: '好', cool: '超酷的', robot: '機器人',
-  'tea time': '下午茶時間', bird: '鳥', rabbit: '兔子', turtle: '烏龜', cat: '貓', dog: '狗', fish: '魚' };
+  'tea time': '下午茶時間', hi: '嗨', name: '名字', his: '他的', her: '她的', grandma: '奶奶', grandpa: '爺爺', not: '不', 'the turtle': '烏龜', bird: '鳥', rabbit: '兔子', turtle: '烏龜', cat: '貓', dog: '狗', fish: '魚' };
 const G4P = ['the living room', 'the dining room', 'the kitchen', 'the bathroom', 'the bedroom', 'the cat', 'help yourself', 'come in', 'good afternoon', 'trick or treat', 'tea time'];
 function g4ov(en, fz) { const ov = {};
   [['brother', '哥哥', '弟弟'], ['sister', '姊姊', '妹妹'], ['grandma', '奶奶', '外婆'], ['grandpa', '爺爺', '外公']].forEach(([w, a, b]) => { ov[w] = fz.indexOf(b) >= 0 ? b : a; });
@@ -199,6 +199,27 @@ function phonL() { const PH = require('../phonics/_ph.js'), W = require('../phon
     bk.push(mk({ t: '<div class="vask">🎧 聽 ➜ 選 你 聽到 的 課本 單字</div><div class="vlsn">🔊 🔊</div>', o: [w].concat(d).map(esc), ot: [w].concat(d), ls: 1, gl: [{ au: ['../phonics/au/' + f, 1.1], t: [[w, BK.W[w].zh.replace(/ /g, '')]] }],
       az: w + '（' + BK.W[w].zh.replace(/ /g, '') + '）', ae: w, why: '再 聽 一次：' + w, i: bk.length })); });
   return { l1, l3, zp, bk }; }
+/* ════ 6 🔓 拖曳 解碼（三、四年級 第三、四課 25 題 闖關 的 解碼 題）＋📖 短文（四年級；2026-12-03 第七十一次）════
+ * 拖曳：左右 各自 一塊（自己 的 英文 句子、自己 的 中文 方塊）；o[0] ＝ 正確 的 中文 順序（老師看板 用），o[1] ＝ 放錯。
+ * 短文：課本 Review 2 的 題型「讀 一小段 ➜ 回答」，短文 是 網站 自己 寫 的（g4l34/_psg.json：Leo、Nina、Ken…，不 照 抄 課本）。 */
+const decRow = r => ({ w: r.t.reduce((a, t) => { if (t.p && t.z) a.push([t.p, 1]); else if (t.p) { if (a.length) a[a.length - 1][0] += t.p; else a.push([t.p, 0]); } else a.push([t.e, t.z ? 1 : 0]); return a; }, []) });
+function dragTopic(dir, pref, ART) { const html = fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8'), QB = JSON.parse(html.match(/,QB=(\{.*?\}),QUOTA=/s)[1]);
+  return [].concat(...Object.keys(QB).map(k => QB[k])).filter(q => q.dec).map(q => { const gl = q.ft.map(r => ({ au: aud(r.en, r.v, pref), t: r.t.reduce((a, t) => { if (t.p) { if (t.z) a.push([t.p, t.z, 1]); else if (a.length) a[a.length - 1][0] += t.p; } else a.push([t.e, t.z]); return a; }, []) }));
+    const dg = Object.assign(decRow(q.dec), { ans: q.ans, pool: q.pool });
+    if (dg.w.filter(w => w[1]).length !== q.ans.length) ERR.push(dir + ' 解碼 空格 數 不對：' + q.dec.en);
+    return mk({ t: '<div class="vask">🔓 拖 中文 方塊 ➜ 放到 英文 字 的 正下方</div>', dg, o: [q.ans.join(' '), '（放錯 了）'], ot: [q.ans.join(' '), '（放錯 了）'], gl, az: q.fz, ae: q.fe, why: q.why, i: q.n }); }); }
+function passTopic() { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'g4l34', '_psg.json'), 'utf8'));
+  return P.PQ.map((x, n) => { const ps = P.PSG.find(p => p.id === x.pid).s;
+    const ov = /turtle is/.test(x.row) ? {} : {}, L = [line(x.row.replace(/’/g, "'"), 'm', G4D, G4P, 'g4l34/audio', ov)];
+    return mk({ t: '<div class="vask">📖 讀 短文 ➜ 回答 問題</div><div class="vps">' + ps.map(esc).join(' ') + '</div><div class="vqq">❓ ' + esc(x.q) + '</div>', o: x.o.map(esc), ot: x.o, gl: L, az: x.z, ae: x.row, why: x.why, i: n }); }); }
+const DGCSS = '.vdg{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,20px);width:100%}' +
+  '.vdw{display:flex;flex-wrap:wrap;justify-content:center;gap:.25em .45em;font-size:clamp(26px,4.2vh,44px)}.vdx{display:inline-flex;flex-direction:column;align-items:center}.vdx>b{font-weight:700}' +
+  '.vds{display:flex;align-items:center;justify-content:center;min-width:2.6em;min-height:1.6em;margin-top:.15em;border:3px dashed #8AA0C8;border-radius:12px;font-style:normal;font-family:"Noto Sans TC",sans-serif;font-size:.78em;color:#FFE27A;background:rgba(255,255,255,.06);touch-action:none;user-select:none;-webkit-user-select:none}' +
+  '.vds.f{border-style:solid;border-color:#FFD24A;background:rgba(255,210,74,.16)}.vds.good{border-color:#3DDC84;color:#B9FFD6}.vds.bad{border-color:#FF6B6B;color:#FFC2C2}' +
+  '.vdp{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.2vh,14px)}.vdc{min-width:2.4em;min-height:56px;padding:4px 16px;border:3px solid #6F86A6;border-radius:14px;background:#22324A;color:#fff;font:700 clamp(24px,3.6vh,36px) "Noto Sans TC",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}' +
+  '.vdc.used{visibility:hidden}.vdok{min-height:60px;padding:4px 30px;border:0;border-radius:16px;background:#FFD24A;color:#3A2600;font:800 clamp(24px,3.4vh,34px) "Noto Sans TC",sans-serif}.vdok:disabled{opacity:.35}' +
+  '.vdgh{position:fixed;z-index:99;transform:translate(-50%,-60%);pointer-events:none;padding:6px 16px;border:3px solid #FFD24A;border-radius:14px;background:#2E4366;color:#fff;font:800 clamp(26px,4vh,40px) "Noto Sans TC",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}';
+const PSCSS = '.vps{max-width:94%;margin:0 auto clamp(8px,1.4vh,16px);padding:.5em .8em;border-radius:14px;background:#FFF8E1;color:#2B1D00;font-family:Andika,sans-serif;font-size:clamp(22px,3.4vh,34px);line-height:1.45;text-align:left}';
 const bankQ = (q, nm) => ({ k: 'g', kn: nm, q: String(q.t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), o: q.ot.slice(), h: q.h.filter(Boolean)[0] || '', ae: q.ae, ag: q.ag, az: q.az, au: q.au });
 
 /* ════ 主題 清單（新 的 放 在 最 前面）════ */
@@ -219,12 +240,17 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   add(4, SF, 'xg4f-f25_m10', '🧩 對話 工廠', f4.out.m10);
   add(4, SF, 'xg4f-f25_m11', '✅ 是不是 快問快答', f4.out.m11);
   add(4, SF, 'xg4f-f25_m12', '🪤 陷阱 偵測器', f4.out.m12);
+  /* 第七十一次：🔓 拖曳 解碼（三、四年級 第三、四課）、📖 短文（四年級）*/
+  const SD = '🔓 拖曳＋📖 短文';
+  T[3].push({ k: 'dg', nm: '🔓 拖曳 解碼：中文 放到 英文 字 下面（第三、四課）', sec: SD, qs: dragTopic('g3l34', 'g3l34/audio'), css: DGCSS, tmin: 30 });
+  T[4].push({ k: 'dg', nm: '🔓 拖曳 解碼：中文 放到 英文 字 下面（第三、四課）', sec: SD, qs: dragTopic('g4l34', 'g4l34/audio'), css: DGCSS, tmin: 30 });
+  T[4].push({ k: 'rd', nm: '📖 短文：讀 一小段 ➜ 回答（第三、四課）', sec: SD, qs: passTopic(), css: PSCSS, tmin: 30 });
   /* 第七十次：自然發音 嚴禁 考 意思 ➜ 看字 找圖、課本 單字 找圖 拿掉；換成 老師 准 的 考法 */
   const pl = phonL(), SL = '🎧 聽力（同 一句）';
   [3, 4].forEach(g => { add(g, SP, 'phl1', '🎧 聽 ➜ 選 對 的 字（CVC）', pl.l1); add(g, SP, 'phl3', '🎧 聽 ➜ 選 字首／字中／字尾 字母', pl.l3); add(g, SP, 'phbk', '🎧 聽 ➜ 選 課本 單字', pl.bk); add(g, SP, 'phzy', '👀 看 字 ➜ 選 音標', pl.zp, ZYCSS); });
-  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP).map(tp => tp.qs)); add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
+  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd').map(tp => tp.qs)); add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
   /* 新 主題：老師看板 題庫（只 可以 接 在 後面：題目 順序 ＝ 資料 順序）*/
-  [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis)$/.test(tp.k)) return; tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; LB['g' + g + 'gm_vs-' + tp.k] = { name: '⚔️ 左右 對戰｜' + tp.nm, qs: tp.qs.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }; }));
+  [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd)$/.test(tp.k)) return; tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; LB['g' + g + 'gm_vs-' + tp.k] = { name: '⚔️ 左右 對戰｜' + tp.nm, qs: tp.qs.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }; }));
   /* 聽力 主題 放 最 前面 */
   [3, 4].forEach(g => { const L = T[g].filter(tp => tp.k === 'lis'); T[g] = L.concat(T[g].filter(tp => tp.k !== 'lis')); });
   /* 檢查：選項 2～4 個 不一樣、每 一行 都 有 語音、每 一個 字 都 有 中文 */

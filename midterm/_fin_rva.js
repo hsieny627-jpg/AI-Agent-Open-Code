@@ -172,7 +172,10 @@ const ANI = [
 ];
 /* m2 第一題 的 選項（上面 寫 得 太 繞）＝ 直接 給 */
 ANI[2].qz[0].o = ['⭕ Same', '❌ Different', '🤔 Not sure', '🔁 Again'];
-const R = require('../g3mid/_rva_lib.js').mk(GL, PH, F.BAN, null)(ANI);
+/* 2026-12-03 第七十一次 第 1 點：in ＝ 在、a ＝ 一隻（a fish 一條…）、問句 開頭 Do ＝ 嗎（midterm/_fin_zh.js）*/
+const FZ = require('./_fin_zh.js');
+const FIX = (out, en) => { const g = FZ.gxFin(en), T = out.map(x => x[0]); return out.map((x, i) => { const z = /\s/.test(x[0]) ? undefined : FZ.pz(T, i, g); return z === undefined ? x : [x[0], z]; }); };
+const R = require('../g3mid/_rva_lib.js').mk(GL, PH, F.BAN, null, FIX)(ANI);
 const KEY = { dc: [1, 4, 5], m1: [3], m2: [1], m5: [0, 2], m3: [1, 3], m6: [1, 2], m8: [1, 2], m11: [1, 2], m7: [0, 3], m10: [1, 2], m12: [0, 2] };
 R.list.forEach(a => { const k = KEY[a.id]; if (!k) R.err.push('四年級 期末 第二次 看 的 重點 頁 沒有 設：' + a.id); else { if (k.some(i => i < 0 || i >= a.sc.length)) R.err.push('四年級 期末 重點 頁 超出：' + a.id); a.key = k; } });
 F.GMF.forEach(g => { if (!R.list.some(a => a.id === g.id)) R.err.push('四年級 期末 這一關 沒有 秒懂 動畫：' + g.id); });

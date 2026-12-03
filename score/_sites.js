@@ -17,7 +17,8 @@ const SITES = {
   'G3 - L1 + L2': { g: 3, game: 'gm', rv: 'r1', name: '三年級' },
   'review1':      { g: 0, game: 'r1', name: 'Review 1' },
   /* 2026-12-03 第七十次：老師 上課 版 的〔📝 複習題 5 題〕（題組 g3u34_分頁；資料夾 名字 寫 上一層／這一層）*/
-  'g3l34/teach':  { g: 3, game: 'gm', name: '三年級 第三、四課 老師 上課 版' }
+  'g3l34/teach':  { g: 3, game: 'gm', name: '三年級 第三、四課 老師 上課 版' },
+  'g4l34/teach':  { g: 4, game: 'gm', name: '四年級 第三、四課 老師 上課 版（預覽）' }
 };
 function of(dir) {
   const r = path.resolve(dir), k2 = path.basename(path.dirname(r)) + '/' + path.basename(r), k = SITES[k2] ? k2 : path.basename(r), s = SITES[k];
