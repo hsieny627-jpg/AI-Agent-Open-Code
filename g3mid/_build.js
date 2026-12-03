@@ -170,6 +170,7 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;touch-action:manip
 /* 放不下 ➜ 一級一級縮小（不用捲動）*/
 #fb .box.f1 .gw b{font-size:clamp(32px,5.4vh,58px)}#fb .box.f1 .gw i{font-size:clamp(20px,2.7vh,28px)}#fb .box.f1 .ph,#fb .box.f1 .ltr canvas{height:clamp(100px,16vh,170px)}#fb .box.f1 .pc{transform:scale(.8);margin:-14px 0}
 #fb .box.f2 .gw b{font-size:clamp(30px,4.4vh,48px)}#fb .box.f2 .gw i{font-size:clamp(19px,2.4vh,24px)}#fb .box.f2 .tr{font-size:clamp(21px,2.9vh,30px)}#fb .box.f2 .pc{transform:scale(.66);margin:-34px 0}#fb .box.f2 .yp .pc{display:none!important}
+#fb .box.f3 .gw b{font-size:clamp(26px,3.6vh,40px)}#fb .box.f3 .gw i{font-size:clamp(18px,2.1vh,22px)}#fb .box.f3 .tr{font-size:clamp(19px,2.5vh,26px)}
 #fb .say{min-height:56px;padding:4px 22px;border-radius:999px;border:3px solid #fff;background:transparent;font-size:clamp(20px,2.6vh,26px)}
 /* ── 結束 ── */
 .end{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-top:2vh}
@@ -870,7 +871,7 @@ function miss(pick){if(R.mg&&R.lw&&R.q&&R.mg[R.k]==null)R.mg[R.k]=0;if(R.pre){va
   if(o.dmr&&c===1)o.dmr($('#fbx'),function(){return my===FBN&&rd===c},nxt);else OKV.say($('#fbx'),L,nxt)}   /* 第三十八次：唸到 哪 個 字 那個 字 亮 */
  setTimeout(one,500)}
 var FBN=0;
-function fbFit(){var b=$('#fbx');b.classList.remove('f1','f2');['f1','f2'].forEach(function(c){if(b.scrollHeight>b.clientHeight+2)b.classList.add(c)})}
+function fbFit(){var b=$('#fbx');b.classList.remove('f1','f2','f3');['f1','f2','f3'].forEach(function(c){if(b.scrollHeight>b.clientHeight+2)b.classList.add(c)})}
 addEventListener('resize',function(){if($('#fb').classList.contains('on'))fbFit()});
 function fbGo(){FBN++;stopSay();$('#fb').classList.remove('on');next()}
 document.addEventListener('click',function(e){var t=e.target;if(t.id==='fbn')fbGo();if(t.id==='fbs'){var q=R.q,o=FB[G.id](q,R.pick||null);sayList(o.sl||[['',o.say||q.en]])}});

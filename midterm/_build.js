@@ -215,6 +215,7 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;touch-action:manip
 #wf .say{min-height:56px;padding:4px 22px;border-radius:999px;border:3px solid #fff;background:transparent;font-size:clamp(20px,2.6vh,26px)}
 #wf .box.f1 .gw b{font-size:clamp(32px,5.4vh,58px)}#wf .box.f1 .gw i{font-size:clamp(20px,2.7vh,28px)}#wf .box.f1 .ex img{height:clamp(90px,15vh,150px)}
 #wf .box.f2 .gw b{font-size:clamp(28px,4.2vh,46px)}#wf .box.f2 .gw i{font-size:clamp(18px,2.3vh,24px)}#wf .box.f2 .tr{font-size:clamp(20px,2.8vh,28px)}#wf .box.f2 .ex{display:none}
+#wf .box.f3 .gw b{font-size:clamp(26px,3.6vh,40px)}#wf .box.f3 .gw i{font-size:clamp(18px,2.1vh,22px)}#wf .box.f3 .tr{font-size:clamp(19px,2.5vh,26px)}
 .hear.slow{background:linear-gradient(#26A69A,#00796B);box-shadow:0 6px 0 #004D40}
 .hrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .q1p{font-size:clamp(70px,11vh,110px);line-height:1}
@@ -496,7 +497,7 @@ function miss(i,you,REP){var q=R.q,id=R.g.id,my=++FBN,ex=exHTML(q);tPause();
     WDG=setTimeout(function(){if(rd===c&&my===FBN){stopSay();one()}},window.__FBWDG||(dmb.length&&c===1?14000+dmb.length*7000:9000+(q.fs||[]).length*7000));
     if(dmb.length&&c===1)decMissRead($('#wbox'),q,dg,q.fs,ZS(q.fz),function(){return my===FBN&&rd===c},nxt);else OKV.say($('#wbox'),q.fs,nxt,id==='m2'?500:450)}   /* 第三十八次：唸到 哪 個 字 那個 字 亮 */
   setTimeout(one,500)}
-function wFit(){var b=$('#wbox');b.classList.remove('f1','f2');['f1','f2'].forEach(function(c){if(b.scrollHeight>b.clientHeight+2)b.classList.add(c)})}
+function wFit(){var b=$('#wbox');b.classList.remove('f1','f2','f3');['f1','f2','f3'].forEach(function(c){if(b.scrollHeight>b.clientHeight+2)b.classList.add(c)})}
 addEventListener('resize',function(){if($('#wf').classList.contains('on'))wFit()});
 function wGo(){FBN++;stopSay();$('#wf').classList.remove('on');next()}
 /* 2026-10-27 第三十二次 2-(1)B 老師：短文 偵探 答對 的 綠色 橫幅 太大、蓋住〔▶ 下一題〕➜ 短文 偵探 ＝ 小 一條、放 最上面、1.6 秒 自己 收起來 */

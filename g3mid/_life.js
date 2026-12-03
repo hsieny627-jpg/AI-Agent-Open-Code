@@ -33,6 +33,46 @@ const PETS = { turtle: ['烏龜', '🐢'], rabbit: ['兔子', '🐰'], bird: ['�
 const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 const GIRL = /\b(amy|mia|kate|lucy|ivy|nina|jane|zoe|sally|helen|molly|ruby|judy|gina|nancy|bella|penny|fiona|emma|anna|lily|tina|cindy|wendy)\b/;
 
+/* ══ 2026-12-02 第六十九次 第 4 點：每 一個 英文 字 正下方 ＝ 那個 字 的 中文（對話框、〔🔁 換 一個 字〕的 句子 都 一樣）══
+ *   ① 對話框 ＝ 解碼 題 自己 的 方塊（q.t，學生 剛剛 放 的 那一套 中文，最 準）。
+ *   ② 換 一個 字 的 句子：這一句 本來 就是 解碼 題 ＝ 用 它 的 方塊；不是 ＝ 一個 字 一個 字 找：主句 同 一個 字 ➜ 同 年級 解碼 題 最 常 用 的 中文 ➜ 下面 XZ；
+ *      a ＝ 看 下一個 字（動物 一隻、魚 一條、工作 一位）、do ＝ 句首 嗎／句尾 有；the kitchen、years old 這種 片語 ＝ 一格（照 解碼 題）。**找 不到 ＝ build 失敗**。 */
+const XZ = { dog: '狗' };
+const nk = w => String(w).toLowerCase().replace(/[’‘]/g, "'").replace(/[.,?!]+$/g, '').trim();
+const nq = s => String(s).replace(/[’‘]/g, "'").trim();
+function gdict(qs) {
+  const m = {}, ex = {};
+  qs.forEach(q => { if (!q || !q.t) return; ex[nq(q.en)] = q.t; q.t.forEach(p => { const k = nk(p[0]); (m[k] = m[k] || {})[p[1]] = (m[k][p[1]] || 0) + 1; }); });
+  const D = {}; Object.keys(m).forEach(k => { D[k] = Object.entries(m[k]).sort((a, b) => b[1] - a[1])[0][0]; });
+  return { D, ex, ph: Object.keys(D).filter(k => / /.test(k)).sort((a, b) => b.split(' ').length - a.split(' ').length) };
+}
+function toks(en, ph) {
+  const w = String(en).trim().split(/\s+/), out = [];
+  for (let i = 0; i < w.length; i++) {
+    const p = ph.find(x => nk(w.slice(i, i + x.split(' ').length).join(' ')) === x);
+    if (p) { const n = p.split(' ').length; out.push(w.slice(i, i + n).join(' ')); i += n - 1; continue; }
+    const m = /^([A-Za-z]+)(['’](?:m|s|re))([.,?!]*)$/.exec(w[i]);
+    if (m && !/^let$/i.test(m[1])) { out.push(m[1]); out.push('’' + m[2].slice(1) + m[3]); } else out.push(w[i]);
+  }
+  return out;
+}
+function gloss(en, ctx, G) {
+  const ex = G.ex[nq(en)]; if (ex) return { g: ex.map(p => [p[0], p[1]]), miss: [] };
+  const C = {}; (ctx || []).forEach(p => { C[nk(p[0])] = p[1]; });
+  const t = toks(en, G.ph), miss = [];
+  const g = t.map((w, i) => { const k = nk(w), nx = t[i + 1] ? nk(t[i + 1]) : '';
+    const z = /^_+$/.test(k) ? '______' : k === 'a' ? (PETS[nx] ? (nx === 'fish' ? '一條' : '一隻') : JOBS[nx] ? '一位' : (C.a || G.D.a)) : k === 'do' ? (i === 0 ? '嗎' : '有') : (C[k] || G.D[k] || XZ[k]);
+    if (!z) miss.push(w); return [w, z || '']; });
+  return { g, miss };
+}
+/* 兩個 人 的 對話：解碼 方塊 切 成 A 問 ／ B 答（切 的 地方 ＝ A 那一句 的 最後 一個 字）*/
+function splitT(t, bs) {
+  if (bs.length < 2) return [t];
+  let s = '';
+  for (let i = 0; i < t.length; i++) { s += (/^['’]/.test(t[i][0]) || !s ? '' : ' ') + t[i][0]; if (nq(s) === nq(bs[0].en)) return [t.slice(0, i + 1), t.slice(i + 1)]; }
+  return null;
+}
+
 
 /* ══ 一格 圖（node 量測 和 平板 同 一份 程式：平板 照 圖 鍵 自己 畫，網頁 不用 放 一百多 張 圖）══ */
 function PICSRC() {
@@ -223,7 +263,7 @@ function bubbles(en, z) {
 }
 /* build 用：全部 解碼 題 ➜ 表；配不到 ＝ 丟 錯 */
 function table(qs, gr) {
-  const S = {}, P = {}, bad = [];
+  const S = {}, P = {}, bad = [], G = gdict(qs);
   qs.forEach(q => {
     if (!q || !q.en || S[q.en]) return; const s = sit(q.en, gr);
     if (!s) { bad.push(q.en); return; }
@@ -233,7 +273,12 @@ function table(qs, gr) {
     (s.u ? s.u.a : []).forEach(x => { if (/^sv:/.test(x[2]) && !SVK.has(x[2].slice(3))) bad.push(q.en + '（活用 圖 ' + x[2] + '）'); });
     if (gr === 4 && s.u) s.u.a.forEach(x => { if (/^sv:/.test(x[2])) bad.push(q.en + '（四年級 活用 不能 用 一格 漫畫）'); });
     const z = String(q.z || q.zh || q.fz || '').trim(); if (!z) { bad.push(q.en + '（沒有 中文）'); return; }
-    S[q.en] = { c: s.c, k: s.k, b: bubbles(q.en, z), u: s.u, v: q.v || '' };
+    const b = bubbles(q.en, z), tt = (q.t || []).map(p => [p[0], p[1]]), sp = splitT(tt, b);
+    if (!tt.length || !sp) { bad.push(q.en + '（逐字 中文：解碼 方塊 切 不 成 ' + b.length + ' 個 對話框）'); return; }
+    b.forEach((x, i) => { x.g = sp[i]; });
+    let u = null;
+    if (s.u) u = { h: s.u.h, a: s.u.a.map(a => { const r = gloss(a[0], tt, G); if (r.miss.length) bad.push(q.en + ' ➜ 換 一個 字「' + a[0] + '」沒有 中文：' + r.miss.join(' ')); return [a[0], a[1], a[2], r.g]; }) };
+    S[q.en] = { c: s.c, k: s.k, b, u, v: q.v || '' };
   });
   if (bad.length) throw new Error('🌟 生活 頁：這幾句 配 不到 情境（g3mid/_life.js sit() 要 加 規則）：\n  ' + bad.join('\n  '));
   return { S, P };
@@ -249,7 +294,12 @@ function LIFESRC() {
   function picHTML(k, cls) { if (!k) return ''; if (k.indexOf('sv:') === 0) return (window.SCSVG && SCSVG[k.slice(3)]) || '';
     return '<svg class="lpsv ' + (cls || '') + '" viewBox="0 0 200 130" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' + LPIC(k) + '</svg>'; }
   function icon(x) { return /^sv:/.test(x) ? '<span class="lfmini">' + picHTML(x) + '</span>' : '<span class="lfem">' + esc(x) + '</span>'; }
-  function words(en) { return en.split(' ').map(function (w) { return '<span class="lw" data-w="' + esc(w) + '">' + esc(w.replace(/'/g, '’')) + '</span>'; }).join(' '); }
+  /* 第六十九次 第 4 點：一個 字 ＝ 一欄（英文 ➜ 正下方 中文）；’m ’s ’re 黏 在 前 一個 字 旁邊、正下方「是」（跟 解碼 方塊 一樣）*/
+  function en1(w) { return typeof decEN === 'function' ? decEN(w) : esc(String(w).replace(/'/g, '’')); }
+  /* I＋’m 包 在 同 一個 不 折行 的 盒子（.lwg）：長 句子 折行 的 時候 ’m 不會 被 擠 到 下一行 */
+  function words(g, cls) { var o = '', op = false; g.forEach(function (p, i) { var ct = /^['’]/.test(p[0]), pre = g[i + 1] && /^['’]/.test(g[i + 1][0]);
+    var one = '<span class="' + cls + (ct ? ' ct' : '') + (pre ? ' pre' : '') + '" data-w="' + esc(p[0]) + '"><b>' + en1(p[0]) + '</b><i>' + esc(p[1]) + '</i></span>';
+    if (pre && !op) { o += '<span class="lwg">'; op = true; } o += one; if (op && !pre) { o += '</span>'; op = false; } }); return o + (op ? '</span>' : ''); }
   L.sit = function (q) { return q && q.en && window.LIFESIT ? LIFESIT[q.en] || null : null; };
   /* 答錯 綠底頁：同一張 圖＋一句「什麼 時候 說」（不 多 一頁）*/
   L.strip = function (q) { var s = L.sit(q); if (!s) return '';
@@ -261,22 +311,30 @@ function LIFESRC() {
     var s = L.sit(q); if (window.__NOLIFE || !s) { done(); return; }
     var o = document.getElementById('lifev'); if (!o) { o = document.createElement('div'); o.id = 'lifev'; document.body.appendChild(o); }
     var two = s.b.length > 1;
-    var bub = s.b.map(function (b) { return '<div class="lb ' + (b.w === 'B' ? 'r dim' : 'l') + '">' + (b.w ? '<i class="lbw">' + b.w + '</i>' : '') + '<div class="lbe">' + words(b.en) + '</div><div class="lbz keepsp">' + esc(zs(b.z)) + '</div></div>'; }).join('');
-    var alt = s.u ? '<div class="lfu" id="lfu"><div class="lfuh">🔁 ' + esc(s.u.h) + '</div><div class="lfas">' + s.u.a.map(function (a) { return '<div class="lfa">' + icon(a[2]) + '<span><b>' + esc(a[0].replace(/'/g, '’')) + '</b><i class="keepsp">' + esc(zs(a[1])) + '</i></span></div>'; }).join('') + '</div></div>' : '';
+    var bub = s.b.map(function (b) { return '<div class="lb ' + (b.w === 'B' ? 'r dim' : 'l') + '">' + (b.w ? '<i class="lbw">' + b.w + '</i>' : '') + '<div class="lbe">' + words(b.g || [], 'lw') + '</div><div class="lbz keepsp">' + esc(zs(b.z)) + '</div></div>'; }).join('');
+    var alt = s.u ? '<div class="lfu" id="lfu"><div class="lfuh">🔁 ' + esc(s.u.h) + '</div><div class="lfas">' + s.u.a.map(function (a) { return '<div class="lfa">' + icon(a[2]) + '<span><span class="lfae">' + words(a[3] || [], 'law') + '</span><i class="keepsp lfaz">' + esc(zs(a[1])) + '</i></span></div>'; }).join('') + '</div></div>' : '';
     o.innerHTML = '<div class="lfw' + (two ? ' two' : '') + '" id="lfw"><div class="lfh"><small>🌟 生活 裡 什麼 時候 說？</small><b class="lfc">' + esc(s.c) + '</b></div>' +
       '<div class="lfm"><div class="lbs">' + bub + '</div><div class="lp" id="lfp">' + picHTML(s.k) + '</div></div>' + alt +
-      '<div class="lff"><button class="lfre" id="lfre" disabled>🔊 再聽</button><button class="lfgo" id="lfgo" disabled><span class="lfbar" id="lfbar"></span><b>▶ 下一題</b></button></div></div>';
+      '<div class="lff"><button class="lfre" id="lfre" disabled>🔊 再聽</button><button class="lfps" id="lfps">⏸️ 暫停</button><button class="lfgo" id="lfgo" disabled><span class="lfbar" id="lfbar"></span><b>▶ 下一題</b></button></div></div>';
     o.classList.add('on'); fit();
-    var fin = false, tm = 0, P = document.getElementById('lfp'), B = o.querySelector('.lb.r.dim'), cells = [].slice.call(o.querySelectorAll('.lw')), bar = document.getElementById('lfbar');
-    var go = function () { if (fin) return; fin = true; clearTimeout(tm); clearInterval(wb); try { if (typeof decStop === 'function') decStop(); } catch (e) { } o.classList.remove('on'); o.innerHTML = ''; done(); };
+    var fin = false, tm = 0, P = document.getElementById('lfp'), B = o.querySelector('.lb.r.dim'), cells = [].slice.call(o.querySelectorAll('.lbs .lw')), bar = document.getElementById('lfbar'), PS = document.getElementById('lfps');
+    /* 第六十九次 第 3 點〔⏸️ 暫停〕：唸 的 時候 ＝ 聲音 停住（解碼 的 decPause，不會 被 當成 卡住）；倒數 的 時候 ＝ 光條 停住、不會 自己 下一題；再 按〔▶️ 繼續〕接著 走 */
+    var pz = false, rd = false, cd = false, left = 0, t0 = 0;
+    function dp(on) { try { if (typeof decPause === 'function') decPause(on); } catch (e) { } }
+    function setPz(on) { pz = on; PS.textContent = on ? '▶️ 繼續' : '⏸️ 暫停'; PS.classList.toggle('on', on); o.classList.toggle('pz', on); }
+    var go = function () { if (fin) return; fin = true; clearTimeout(tm); clearInterval(wb); if (pz && rd) dp(false); try { if (typeof decStop === 'function') decStop(); } catch (e) { } o.classList.remove('on', 'pz'); o.innerHTML = ''; done(); };
     /* 答句（B）開口 ＝ 圖 上 的 答案 出現；只有 一個 人 ＝ 開始 唸 就 出現 */
     var wb = B ? setInterval(function () { if (B.querySelector('.spk')) { B.classList.remove('dim'); P.classList.add('on2'); clearInterval(wb); } }, 60) : 0;
-    function count() { var W = window.__NOGO ? .05 : L.WAIT * (window.DEC && DEC.slow ? 1.5 : 1); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = 'lfBar ' + W + 's linear forwards'; clearTimeout(tm); tm = setTimeout(go, W * 1000); }
-    function after() { if (fin) return; clearInterval(wb); if (B) B.classList.remove('dim'); P.classList.add('on2'); var u = document.getElementById('lfu'); if (u) u.classList.add('in');
+    function count() { var W = window.__NOGO ? .05 : L.WAIT * (window.DEC && DEC.slow ? 1.5 : 1); left = W * 1000; cd = true; bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = 'lfBar ' + W + 's linear forwards';
+      clearTimeout(tm); if (pz) { bar.style.animationPlayState = 'paused'; return; } bar.style.animationPlayState = 'running'; t0 = performance.now(); tm = setTimeout(go, left); }
+    function after() { if (fin) return; rd = false; if (pz) dp(false); clearInterval(wb); if (B) B.classList.remove('dim'); P.classList.add('on2'); var u = document.getElementById('lfu'); if (u) u.classList.add('in');
       document.getElementById('lfgo').disabled = false; document.getElementById('lfre').disabled = false; count(); }
-    function read() { if (fin) return; if (!B) P.classList.add('on2'); decRead(q.en, q.v || '', cells, after); }
+    function read() { if (fin) return; cd = false; rd = true; if (!B) P.classList.add('on2'); decRead(q.en, q.v || '', cells, after); if (pz) dp(true); }
+    PS.onclick = function () { if (fin) return; var on = !pz; setPz(on);
+      if (rd) { dp(on); return; }
+      if (cd) { if (on) { clearTimeout(tm); left -= performance.now() - t0; bar.style.animationPlayState = 'paused'; } else { t0 = performance.now(); bar.style.animationPlayState = 'running'; tm = setTimeout(go, Math.max(0, left)); } } };
     document.getElementById('lfgo').onclick = go;
-    document.getElementById('lfre').onclick = function () { clearTimeout(tm); bar.style.animation = 'none'; this.disabled = true; document.getElementById('lfgo').disabled = true; read(); };
+    document.getElementById('lfre').onclick = function () { clearTimeout(tm); cd = false; bar.style.animation = 'none'; if (pz) setPz(false); this.disabled = true; document.getElementById('lfgo').disabled = true; read(); };
     setTimeout(read, window.__NOGO ? 30 : 450);
   };
   /* 老師 審查 頁：網址 後面 加 ?life=1 ＝ 全部 句子 一張 表，點〔▶〕看 學生 答對 以後 的 那一頁（學生 頁面 沒有 連結）*/
@@ -300,8 +358,12 @@ const CSS = '#lifev{position:fixed;inset:0;z-index:9300;display:none;align-items
   '.lb::after{content:"";position:absolute;bottom:-14px;left:36px;border:10px solid transparent;border-top:14px solid #fff;border-bottom:0}.lb.r::after{left:auto;right:36px;border-top-color:#FFF2C2}.lfw:not(.two) .lb::after{display:none}' +
   '@keyframes lfPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}' +
   '.lbw{position:absolute;top:-12px;left:-10px;width:' + k('4.4vh', 30, 42) + ';height:' + k('4.4vh', 30, 42) + ';line-height:' + k('4.4vh', 30, 42) + ';border-radius:50%;background:#2E86DE;color:#fff;font-style:normal;font-weight:800;font-size:' + k('2.8vh', 20, 28) + ';box-shadow:0 2px 0 #134E8C}.lb.r .lbw{left:auto;right:-10px;background:#E67E22;box-shadow:0 2px 0 #8E4A12}' +
-  '.lbe{font-family:Andika,sans-serif;font-weight:700;font-size:' + k('5.6vh', 32, 58) + ';line-height:1.22;text-wrap:balance}.lbz{font-size:' + k('3vh', 20, 30) + ';font-weight:700;color:#5A4300;line-height:1.3;text-wrap:balance}' +
-  '.lw{display:inline-block;transition:transform .15s,color .15s,text-shadow .15s}.lw.spk{transform:scale(1.14);color:#C2410C;text-shadow:0 0 12px rgba(255,190,90,.9)}' +
+  '.lbe{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;row-gap:.12em;font-family:Andika,sans-serif;font-weight:700;font-size:' + k('5.6vh', 32, 58) + ';line-height:1.12}.lbz{font-size:' + k('3vh', 20, 30) + ';font-weight:700;color:#5A4300;line-height:1.3;text-wrap:balance;margin-top:2px;padding-top:2px;border-top:2px dashed rgba(90,67,0,.25)}' +
+  /* 第六十九次 第 4 點：一個 字 一欄：英文 ➜ 正下方 中文（’m ’s ’re 黏 在 前一個 字 旁邊）*/
+  '.lwg{display:inline-flex;flex-wrap:nowrap;align-items:flex-start}.lw,.law{display:inline-flex;flex-direction:column;align-items:center;margin:0 .14em;transition:transform .15s}.lw>b,.law>b{font-weight:700;white-space:nowrap;transition:color .15s,text-shadow .15s}' +
+  '.lw>i,.law>i{font-style:normal;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;font-weight:700;white-space:nowrap;line-height:1.15;padding:0 .06em}' +
+  '.lw>i{font-size:' + k('2.8vh', 19, 28) + ';color:#7A4A00}.lw.pre,.law.pre{margin-right:0}.lw.pre>b,.law.pre>b{align-self:flex-end}.lw.ct,.law.ct{margin-left:0}' +
+  '.lw.spk{transform:scale(1.12)}.lw.spk>b{color:#C2410C;text-shadow:0 0 12px rgba(255,190,90,.9)}.lw.spk>i{color:#C2410C}' +
   '.lp{width:min(100%,' + k('58vh', 300, 640) + ');border-radius:20px;overflow:hidden;border:4px solid #4A79B5;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4);line-height:0}.lp svg{display:block;width:100%;height:auto;border-radius:0}' +
   '@media (orientation:landscape){.lfm{flex-direction:row;align-items:center;justify-content:center;gap:' + k('2vw', 12, 28) + '}.lfm .lp{order:-1;flex:0 0 auto;width:' + k('46vw', 300, 640) + ';max-width:' + k('62vh', 280, 640) + '}.lfm .lbs{flex:1 1 0;min-width:0}}' +
   '.lpsv text{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}.lpsv text.zt{font-family:Andika,"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}' +
@@ -320,18 +382,20 @@ const CSS = '#lifev{position:fixed;inset:0;z-index:9300;display:none;align-items
   '.lfu{visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;background:rgba(255,255,255,.08);border:3px solid #5EC8FF;border-radius:18px;padding:4px 12px 8px}' +
   '.lfu.in{visibility:visible;opacity:1;transform:none}.lfuh{font-size:' + k('2.8vh', 20, 28) + ';font-weight:800;color:#9FF0B5;margin-bottom:2px}' +
   '.lfas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}.lfa{display:flex;align-items:center;gap:8px;text-align:left}' +
-  '.lfa b{display:block;font-family:Andika,sans-serif;font-size:' + k('3.8vh', 24, 40) + ';color:#fff;line-height:1.15}.lfa i{display:block;font-style:normal;font-size:' + k('2.5vh', 18, 26) + ';font-weight:700;color:#FFF4C2}' +
+  '.lfae{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:.1em;font-family:Andika,sans-serif;font-size:' + k('3.8vh', 24, 40) + ';color:#fff;line-height:1.12}.lfae .law{margin:0 .12em}.lfae .law.pre{margin-right:0}.lfae .law.ct{margin-left:0}' +
+  '.law>i{font-size:' + k('2.3vh', 18, 24) + ';color:#FFE48A}.lfaz{display:block;font-style:normal;font-size:' + k('2.4vh', 18, 26) + ';font-weight:700;color:#BFE6FF;margin-top:2px}' +
   '.lfem{font-size:' + k('5.4vh', 32, 54) + ';line-height:1}.lfmini{display:inline-block;width:' + k('12vh', 80, 130) + ';border-radius:10px;overflow:hidden;background:#fff;line-height:0}.lfmini svg{display:block;width:100%;height:auto}' +
   '.lff{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}' +
-  '.lfre,.lfgo{position:relative;overflow:hidden;min-height:64px;padding:0 30px;font:inherit;font-size:' + k('3.4vh', 24, 34) + ';font-weight:800;border-radius:18px;cursor:pointer}' +
+  '.lfre,.lfgo,.lfps{position:relative;overflow:hidden;min-height:64px;padding:0 30px;font:inherit;font-size:' + k('3.4vh', 24, 34) + ';font-weight:800;border-radius:18px;cursor:pointer}' +
+  '.lfps{border:4px solid #FFD54A;background:#3A2E05;color:#FFE07A}.lfps.on{background:#FFD54A;color:#2A1E00;box-shadow:0 0 0 6px rgba(255,213,74,.35)}' +
   '.lfre{border:4px solid #9FD6FF;background:#0E2A44;color:#CFEFFF}.lfgo{border:4px solid #B6FFCB;background:#15703A;color:#fff;min-width:' + k('30vh', 220, 300) + '}' +
   '.lfgo b{position:relative}.lfbar{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(#5BE38A,#22A84F);transform-origin:left;transform:scaleX(0)}' +
-  '.lfgo:disabled,.lfre:disabled{opacity:.45;cursor:default}@keyframes lfBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}' +
+  '.lfgo:disabled,.lfre:disabled,.lfps:disabled{opacity:.45;cursor:default}@keyframes lfBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}' +
   /* 答錯 綠底頁 的 小 條 */
   '.lfst{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px auto 2px;padding:6px 14px;max-width:min(96%,860px);background:#fff;border:3px solid #FFD54A;border-radius:16px;color:#1B1300;text-align:left}' +
   '.lfsp{flex:0 0 auto;width:clamp(120px,22vh,220px);border-radius:10px;overflow:hidden;line-height:0;border:2px solid #4A79B5}.lfsp svg{display:block;width:100%;height:auto}' +
   '.lfsx{display:flex;flex-direction:column;gap:2px}.lfsx small{font-size:clamp(16px,2.2vh,22px);font-weight:700;color:#1E5A8A}.lfsx b{font-size:clamp(22px,3.4vh,34px);font-weight:800;line-height:1.25}' +
-  '.f1 .lfsp{width:clamp(100px,17vh,170px)}.f2 .lfsp{width:clamp(90px,13vh,140px)}.f2 .lfsx b{font-size:clamp(20px,2.8vh,28px)}' +
+  '.f1 .lfsp{width:clamp(100px,17vh,170px)}.f2 .lfsp{width:clamp(90px,13vh,140px)}.f2 .lfsx b{font-size:clamp(20px,2.8vh,28px)}.f3 .lfsp{width:clamp(90px,11vh,130px)}.f3 .lfsx b{font-size:clamp(19px,2.5vh,26px)}.f3 .lfst{margin-top:2px;padding:4px 10px}' +
   '#lfrv{position:fixed;inset:0;z-index:9200;overflow:auto;background:#0B1B33;color:#fff;padding:12px 16px 40px}.lfrvh{font-size:22px;font-weight:700;color:#FFE07A;margin:4px 0 12px}' +
   '.lfrvr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #27466F}.lfrvr button{min-width:64px;min-height:56px;font-size:26px;border-radius:14px;border:3px solid #B6FFCB;background:#15703A;color:#fff;cursor:pointer}' +
   '.lfrvr>span{display:flex;flex-direction:column;flex:1 1 280px}.lfrvr b{font-family:Andika,sans-serif;font-size:26px}.lfrvr i{font-style:normal;font-size:20px;color:#9FD6FF}.lfrvr .lfst{margin:0;flex:0 1 520px}' +

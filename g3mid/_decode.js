@@ -21,7 +21,9 @@ mark.dzm{background:#D32F2F;color:#fff;border-radius:8px;padding:0 .18em;box-sha
 .dzwhy{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;font-size:clamp(20px,2.8vh,28px);font-weight:700;color:#fff;background:#5A1010;border:3px solid #FF6B6B;border-radius:14px;padding:6px 14px;margin:4px auto}
 .dzwhy span{white-space:nowrap;display:inline-block;transition:transform .2s,box-shadow .2s;border-radius:10px;padding:0 4px}.dzwhy span.dmr{transform:scale(1.12);box-shadow:0 0 0 3px #FFE07A,0 0 18px rgba(255,224,122,.8);background:rgba(255,224,122,.18)}
 .gls .gw.dmr b,.gls .gw.dmr i{display:inline-block;transform:scale(1.18);color:#FFF6C8;text-shadow:0 0 14px rgba(255,236,150,.95)}.gls .gw.dmr{filter:brightness(1.2)}.tr.dmr{display:inline-block;transform:scale(1.06);text-shadow:0 0 12px rgba(255,236,150,.8);transition:transform .2s}
-.dzwhy b{color:#FFB4B4}.dzwhy em{font-style:normal;color:#9FF0B5}.dzwhy small{font-size:.8em;color:#FFD0D0;margin-left:4px}
+.dzwhy b{color:#FFB4B4}
+/* 第六十九次：6 格 全部 放錯（剛才 放錯 的 地方 6 行）＋生活 情境 條，直立 iPad 放不下 ＝ 第三段 縮小 f3（只 在 f2 還是 放不下 才 用）：放錯 的 地方 一行 兩個、字 小 一點（≧ 18px）*/
+.box.f3 .dzwhy{font-size:clamp(18px,2vh,20px);gap:2px 12px;padding:4px 10px;margin:2px auto}
 /* 2026-11-01 第三十八次：🎰 幸運轉盤、🔦 記憶 解碼、小提示 */
 .dcwh{position:absolute;left:50%;top:50%;z-index:22;transform:translate(-50%,-50%);width:min(92vw,520px);padding:14px;border-radius:26px;background:#1A1030;border:4px solid #FFD54A;text-align:center;box-shadow:0 14px 40px #000c}
 .dcwh .wt{font-size:clamp(26px,3.8vh,36px);font-weight:700;color:#FFE07A}.dcwh .wd{position:relative;width:clamp(220px,34vh,320px);aspect-ratio:1;margin:10px auto}
@@ -161,7 +163,7 @@ function decRead(text,v,cells,done){var A=DEC.A;A.stop();var my=++DEC.rid,f=A.au
   var p=au.play();if(p&&p.catch)p.catch(function(e){if(my!==DEC.rid||(e&&e.name==='AbortError'))return;cancelAnimationFrame(raf);est()});return}
  est();
  function est(){var T=Math.max(1.2,tot*.085)*1000*(DEC.slow?1.35:1),s=performance.now();try{var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=DEC.slow?.6:.8;speechSynthesis.speak(u)}catch(e){}
-  (function lp(){if(my!==DEC.rid)return;var r=(performance.now()-s)/T;if(r>=1){fin();return}hl(r);requestAnimationFrame(lp)})()}}
+  var acc=0,ls=s;(function lp(){if(my!==DEC.rid)return;var nw=performance.now();if(!DEC.pz)acc+=nw-ls;ls=nw;var r=acc/T;if(r>=1){fin();return}hl(r);requestAnimationFrame(lp)})()}}   /* 第六十九次：沒有 語音檔 的 時候 也 照〔⏸️ 暫停〕停住 */
 DEC.rid=0;
 function decClose(){DEC.lid++;decStop();decPause(false);var o=document.getElementById('dcl');if(o){o.classList.remove('on');o.innerHTML=''}}   /* 回 大廳、老師 結束 ＝ 動畫 收起來 */
 function decStop(){DEC.rid++;if(DEC.au){try{DEC.au.onended=null;DEC.au.pause()}catch(e){}DEC.au=null}}
