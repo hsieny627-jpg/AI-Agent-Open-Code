@@ -15,10 +15,12 @@ const path = require('path');
 const SITES = {
   'sentences':    { g: 4, game: 'gm', rv: 'r1', name: '四年級' },
   'G3 - L1 + L2': { g: 3, game: 'gm', rv: 'r1', name: '三年級' },
-  'review1':      { g: 0, game: 'r1', name: 'Review 1' }
+  'review1':      { g: 0, game: 'r1', name: 'Review 1' },
+  /* 2026-12-03 第七十次：老師 上課 版 的〔📝 複習題 5 題〕（題組 g3u34_分頁；資料夾 名字 寫 上一層／這一層）*/
+  'g3l34/teach':  { g: 3, game: 'gm', name: '三年級 第三、四課 老師 上課 版' }
 };
 function of(dir) {
-  const k = path.basename(path.resolve(dir)), s = SITES[k];
+  const r = path.resolve(dir), k2 = path.basename(path.dirname(r)) + '/' + path.basename(r), k = SITES[k2] ? k2 : path.basename(r), s = SITES[k];
   if (!s) throw new Error('成績系統：score/_sites.js 沒有登記「' + k + '」（幾年級、代號），這個資料夾的題目和遊戲記不到成績');
   return Object.assign({ dir: k }, s);
 }

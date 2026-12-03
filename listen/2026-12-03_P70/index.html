@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第七十次 air／ear 新 聲音</title><style>
+body{margin:0;background:#0B1026;color:#fff;font-family:'Microsoft JhengHei','PingFang TC',sans-serif;padding:18px}
+h1{font-size:40px;margin:0 0 6px;color:#FFE07A}p{font-size:28px;line-height:1.6;color:#DCE4FF;margin:4px 0 14px}
+table{border-collapse:collapse;width:100%;max-width:1300px}td,th{border:1px solid #2A3570;padding:12px;font-size:28px;text-align:center}th{background:#141B3D;color:#FFE07A}
+td.w{font-size:40px;font-weight:700}button{font-size:30px;font-weight:900;border-radius:14px;padding:12px 20px;cursor:pointer;margin:4px;min-height:64px}
+.o{background:#2A2A2A;color:#ccc;border:2px solid #666}.n{background:#062A35;color:#9EF0FF;border:3px solid #22D3EE}
+.k{font-size:22px;color:#C9D3FF;text-align:left;line-height:1.5}
+</style></head><body>
+<h1>🎧 第七十次：air、ear 新 聲音（請 老師 選）</h1>
+<p>灰色 ＝ 網站 <b>現在</b> 用 的。藍色 D、E、F、G ＝ 這次 <b>換 了 做法</b> 新 做 的。<br>請 老師 告訴 我：air 選 哪一個、ear 選 哪一個（例：「air F、ear D」），或「都 不好」。選 了 我 才 換 進 網站。</p>
+<table id="t"><tr><th>聲音</th><th>現在</th><th>新 的</th></tr></table>
+<p class="k">D ＝ 女聲 把 整個 英文 字 自然 地 唸（像 唸 單字 air／ear）<br>E ＝ 男聲 同 D<br>F ＝ 女聲 唸 hair／hear，再 把 前面 的 h 切掉<br>G ＝ 女聲 先 把 母音 拉 清楚 再 捲舌（ㄝ…ㄦ、一…ㄦ 聽得 出 兩段）</p>
+<script>
+const A=new Audio();function pl(s){A.pause();A.src=s;A.currentTime=0;A.play().catch(()=>{})}
+const R=[['air ➜ ㄝㄦ','air'],['ear ➜ 一ㄦ','ear']];
+const t=document.getElementById('t');R.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML='<td class="w">'+r[0]+'</td><td><button class="o" onclick="pl(\'s_'+r[1]+'_old.mp3\')">🔊 現在</button></td><td>'+['D','E','F','G'].map(x=>'<button class="n" onclick="pl(\'s_'+r[1]+'_'+x+'.mp3\')">🔊 '+x+'</button>').join('')+'</td>';t.appendChild(tr)});
+</script></body></html>

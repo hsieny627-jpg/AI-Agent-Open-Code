@@ -60,6 +60,11 @@ var ONE = function (tk, kind) { return { type: 'sent', one: 1, tk: tk, kind: kin
 /* ── 形容詞（課本 Lesson 3／4 Words；中文 照 課本）＋ 這一句 用 的 圖 ── */
 var AZ = { short: '矮的', tall: '高的', strong: '強壯的', thin: '瘦的', tired: '疲累的', angry: '生氣的', happy: '快樂的', sad: '難過的' };
 var ADJ = function (w, pic) { return t(w, AZ[w], PIC(pic)); };
+/* 第七十次 試用 2（老師：要）：替換字 ＝ 卡片 最 下面 點 一個 形容詞，整句（英文、中文、發音）一起 換；男生 圖 B、女生 圖 G */
+var SUBX = {};
+['3', '4'].forEach(function (L) { ['B', 'G'].forEach(function (g) {
+  SUBX['adj' + L + g] = { basic: (L === '3' ? ['short', 'tall', 'strong', 'thin'] : ['tired', 'angry', 'happy', 'sad']).map(function (w) { return [w, AZ[w], PIC(w + g)]; }), adv: [] }; }); });
+var ADJS = function (w, pic, L) { var x = ADJ(w, pic); x.slot = 'adj' + L + pic.slice(-1); return x; };
 
 /* 情境（🎞）：跟 Unit 1 一樣 的 寫法 */
 function sc(o) { return o; }
@@ -116,8 +121,8 @@ var L3 = [
   { k: 'he', en: 'He', be: IS, ri: 'i', tail: S_, adj: 'strong', pic: 'strongB', zh: '他 很 強壯。' },
   { k: 'she', en: 'She', be: IS, ri: 'i', tail: S_, adj: 'thin', pic: 'thinG', zh: '她 很 瘦。' }
 ];
-var l3full = function (x) { return { type: 'sent', zh: x.zh, tk: [S(x.k, x.en), x.be(), ADJ(x.adj, x.pic), DOT()] }; };
-var l3con = function (x) { return { type: 'sent', zh: x.zh, tk: [S(x.k, x.en), x.tail(), ADJ(x.adj, x.pic), DOT()] }; };
+var l3full = function (x) { return { type: 'sent', zh: x.zh, slot: 'adj3' + x.pic.slice(-1), tk: [S(x.k, x.en), x.be(), ADJS(x.adj, x.pic, 3), DOT()] }; };
+var l3con = function (x) { return { type: 'sent', zh: x.zh, slot: 'adj3' + x.pic.slice(-1), tk: [S(x.k, x.en), x.tail(), ADJS(x.adj, x.pic, 3), DOT()] }; };
 var l3mor = function (x) {
   var a = [S(x.k, x.en), x.be({ ri: x.ri }), ADJ(x.adj, x.pic), DOT()], b = [S(x.k, x.en), x.tail(), ADJ(x.adj, x.pic), DOT()];
   var two = x.en + ' ' + a[1].en + ' ' + x.adj + '.', one = x.en + "'" + x.tail().en.slice(1) + ' ' + x.adj + '.';
@@ -128,11 +133,11 @@ var L3ALL = { type: 'cmp', title: '第三課：誰 ＋ 是 ＋ 怎麼樣',
   rows: L3.map(function (x) { return [kw(S(x.k, x.en)), kw(x.tail()), ADJ(x.adj, x.pic), DOT()]; }) };
 /* 換 名字：Ken ＝ He、Emma ＝ She（三行 靠 左；＝ 在 下面 兩行 的 左邊）*/
 var NM = function (en, ic, hl) { return t(en, en, ic, { hl: hl }); };
-var KEN = { type: 'eq', left: 1, kind: '等句', zh: 'Ken 很 高。',
-  a: [NM('Ken', ICON.ken, HL.he), IS(), ADJ('tall', 'tallB'), DOT()], b: [S('he', 'He'), IS({ ri: 'i' }), ADJ('tall', 'tallB'), DOT()], c: [S('he', 'He'), S_(), ADJ('tall', 'tallB'), DOT()],
+var KEN = { type: 'eq', left: 1, kind: '等句', zh: 'Ken 很 高。', slot: 'adj3B',
+  a: [NM('Ken', ICON.ken, HL.he), IS(), ADJS('tall', 'tallB', 3), DOT()], b: [S('he', 'He'), IS({ ri: 'i' }), ADJS('tall', 'tallB', 3), DOT()], c: [S('he', 'He'), S_(), ADJS('tall', 'tallB', 3), DOT()],
   scene: sc({ at: '👦 換 名字', bg: '🔁', l: '🧒', ln: 'Ken', b: 'Ken is tall.', r: '🧒', rn: 'He', b2: 'He’s tall.', use: '男生 的 名字 ➜ He；He is ＝ He’s' }) };
-var EMMA = { type: 'eq', left: 1, kind: '等句', zh: 'Emma 很 瘦。',
-  a: [NM('Emma', ICON.emma, HL.she), IS(), ADJ('thin', 'thinG'), DOT()], b: [S('she', 'She'), IS({ ri: 'i' }), ADJ('thin', 'thinG'), DOT()], c: [S('she', 'She'), S_(), ADJ('thin', 'thinG'), DOT()],
+var EMMA = { type: 'eq', left: 1, kind: '等句', zh: 'Emma 很 瘦。', slot: 'adj3G',
+  a: [NM('Emma', ICON.emma, HL.she), IS(), ADJS('thin', 'thinG', 3), DOT()], b: [S('she', 'She'), IS({ ri: 'i' }), ADJS('thin', 'thinG', 3), DOT()], c: [S('she', 'She'), S_(), ADJS('thin', 'thinG', 3), DOT()],
   scene: sc({ at: '👧 換 名字', bg: '🔁', l: '🧒', ln: 'Emma', b: 'Emma is thin.', r: '🧒', rn: 'She', b2: 'She’s thin.', use: '女生 的 名字 ➜ She；She is ＝ She’s' }) };
 var TAB4B = [ONE([ADJ('short', 'shortB')], '單字'), ONE([ADJ('tall', 'tallB')], '單字'), ONE([ADJ('strong', 'strongB')], '單字'), ONE([ADJ('thin', 'thinG')], '單字')]
   .concat([].concat.apply([], L3.map(function (x, k) { return [l3full(x), L3M[k], l3con(x)]; }))).concat([L3ALL, KEN, EMMA]);
@@ -148,8 +153,8 @@ var EMO = { tired: '😴', angry: '😠', happy: '😊', sad: '😢' };
 var MG = { type: 'swapdemo', kind: '🪄 問句 魔法',
   st: [S('you', 'You'), ARE(), ADJ('tired', 'tiredB'), DOT()], qu: [ARE1(), YOU(), ADJ('tired', 'tiredB'), QM()],
   stzh: '你 很 疲累。', quzh: '你 很 疲累 嗎？', note: '🪄 are 跳到 最 前面、句點 . 變成 ?（? ＝ 嗎）' };
-var QA = function (adj, pic, name, atk, azh, aic, qzh, use) {
-  var q = [ARE1(), YOU(), ADJ(adj, pic)].concat(name ? [CM(), t(name, name, name === 'Mike' ? ICON.mike : '🧒')] : []).concat([QM()]);
+var QA = function (adj, pic, name, atk, azh, aic, qzh, use, sl) {
+  var q = [ARE1(), YOU(), sl ? ADJS(adj, pic, 4) : ADJ(adj, pic)].concat(name ? [CM(), t(name, name, name === 'Mike' ? ICON.mike : '🧒')] : []).concat([QM()]);
   var qs = 'Are you ' + adj + (name ? ', ' + name : '') + '?';
   var as = atk.map(function (x, n) { return (x.tight || !n ? '' : ' ') + x.en; }).join('').replace(/'/g, '’');
   return { type: 'pair', qic: EMO[adj], aic: aic, qtk: q, atk: atk, qzh: qzh, azh: azh,
@@ -158,14 +163,14 @@ var QA = function (adj, pic, name, atk, azh, aic, qzh, use) {
 var A_YES = function () { return [YES(), CM(), S('I'), AM(), DOT()]; };
 var A_NO = function (adj, pic) { return [NO(), CM(), S('I'), M_(), NOT(), DOT(), S('I'), M_(), ADJ(adj, pic), DOT()]; };
 var QA4 = [
-  QA('tired', 'tiredB', '', A_YES(), '是的，我 是。', ICON.yes, '你 很 疲累 嗎？', 'Yes, I am. 最後 不 可以 縮寫（Yes, I’m. ✗）'),
+  Object.assign(QA('tired', 'tiredB', '', A_YES(), '是的，我 是。', ICON.yes, '你 很 疲累 嗎？', 'Yes, I am. 最後 不 可以 縮寫（Yes, I’m. ✗）', 1), { slot: 'adj4B' }),
   QA('tired', 'tiredB', '', A_NO('sad', 'sadB'), '不，我 不是。我 很 難過。', ICON.no, '你 很 疲累 嗎？', 'not ＝ 不：I’m not ＝ 我 是 不（我 不是）'),
   QA('angry', 'angryB', 'Mike', A_NO('tired', 'tiredB'), '不，我 沒有。我 累 了。', ICON.no, '你 在 生氣 嗎，Mike？', '課本 故事：Mike 不是 生氣，是 累 了'),
   QA('happy', 'happyB', 'Owen', A_YES(), '是的，我 很 開心。', ICON.yes, '你 開心 嗎，Owen？', '課本 故事：Owen 很 開心')
 ];
 var TAB5B = [ONE([ADJ('tired', 'tiredB')], '單字'), ONE([ADJ('angry', 'angryB')], '單字'), ONE([ADJ('happy', 'happyB')], '單字'), ONE([ADJ('sad', 'sadB')], '單字'),
   ONE([YES()], '單字'), ONE([NO()], '單字'), ONE([NOT()], '單字'),
-  { type: 'sent', zh: '你 很 疲累。', tk: [S('you', 'You'), ARE(), ADJ('tired', 'tiredB'), DOT()] }, MG].concat(QA4);
+  { type: 'sent', zh: '你 很 疲累。', slot: 'adj4B', tk: [S('you', 'You'), ARE(), ADJS('tired', 'tiredB', 4), DOT()] }, MG].concat(QA4);
 var TAB5A = [MG].concat(QA4);
 
 /* ════════ 分頁 6 每日 對話 Daily Talk ════════ */
@@ -222,12 +227,19 @@ var REP = [
    "  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;\n    var L=r.left,R=r.right;if(x.parentNode&&x.parentNode.classList&&x.parentNode.classList.contains('fgrid')){var c=(L+R)/2,hw=x.offsetWidth*(x.classList.contains('fa')?1.18:1)/2;L=c-hw;R=c+hw}\n    if(L<mn)mn=L;if(R>mx)mx=R});", 1]
 ];
 var TP = '<script>/* 老師 2026-12-03 第 2-(4)-6 點：句點、問號 緊 靠 最後 一個 字母。上面 那個 字 的 中文 比 英文 寬（例：OK ＝ 還好的）時，把 英文 旁邊 空 的 那 一段 收 回來；下面 的「。」「？」跟著 中文 走，不 疊 在 一起 */\n(function(){var PU=/^[.?,!]$/;function tp(){var cd=document.getElementById(\'card\');if(!cd)return;[].forEach.call(cd.querySelectorAll(\'.tk.tight\'),function(t){if(!PU.test(t.getAttribute(\'data-w\')||\'\'))return;t.style.marginLeft=\'\';var z=t.querySelector(\'.zh\');if(z)z.style.transform=\'\';var pv=t.previousElementSibling;if(!pv||!pv.classList||!pv.classList.contains(\'tk\'))return;var en=pv.querySelector(\'.en\');if(!en||!en.offsetWidth)return;var cs=getComputedStyle(pv),s=(pv.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-en.offsetWidth)/2;if(s<=.5)return;var base=parseFloat(getComputedStyle(t).marginLeft)||0;t.style.marginLeft=(base-s).toFixed(1)+\'px\';var pz=pv.querySelector(\'.zh\'),zs=pz&&pz.offsetWidth?Math.max(0,(pz.offsetWidth-en.offsetWidth)/2):0;if(z&&zs>.5)z.style.transform=\'translateX(\'+zs.toFixed(1)+\'px)\'})}var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;tp()})}var cd=document.getElementById(\'card\');if(cd&&window.MutationObserver)new MutationObserver(later).observe(cd,{childList:true,subtree:true,attributes:true,attributeFilter:[\'class\']});addEventListener(\'resize\',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);later()})();</script>';
-REP.push(['</body>', TP + '</body>', 1]);
+/* 第七十次 第 2 點：右上角〔無〕〔雙語注音〕〔KK〕〔IPA〕（lesson/_cardzy.js；每 一張 卡 的 每 一個 英文 字）*/
+var ALLW = [];
+(function walk(o) { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) { o.forEach(walk); return; }
+  if (typeof o.en === 'string' && !o.blank) ALLW.push(o.en); for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7));
+var CZ = require('../../lesson/_cardzy.js')(ALLW);
+REP.push(['</body>', TP + CZ.HTML + '</body>', 1]);
+/* 替換字：整句 中文 是「我 很 矮。」（不是「矮的」）➜ 換 不到 就 換「矮」➜「高」（把 字尾 的「的」拿掉 再 換）*/
+REP.push(["    if(c[k]){c[k]=rep(c[k],oldZh,z)}", "    if(c[k]){var o0=c[k];c[k]=rep(c[k],oldZh,z);if(c[k]===o0&&/的$/.test(oldZh))c[k]=rep(c[k],oldZh.replace(/的$/,''),String(z).replace(/的$/,''))}", 1]);
 var FIX = function (h) {
   REP.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== r[2]) throw new Error('老師 上課 版：引擎 變了，找不到（' + n + ' 個）' + r[0].slice(0, 60)); h = h.split(r[0]).join(r[1]); });
   return h.split('src="avatars/').join('src="' + G3D + 'avatars/').split('src=\\"avatars/').join('src=\\"' + G3D + 'avatars/');
 };
-var PAGES = [{ file: 'index.html', unit: '第三、四課', title: '三年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
+var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '三年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
 
 /* 這一頁 自己 的 版面：Word 主詞 顏色、第三、四課 的 圖、陷阱 卡 劃掉 的 錯 句 */
 var CSS = G3.CSS + ART.CSS +
@@ -247,9 +259,11 @@ var CSS = G3.CSS + ART.CSS +
   '.fgrid .gi .pi{margin:0 .06em 0 .34em}' +
   /* 2026-12-03 直立 iPad：小心 陷阱 的 一行 太 長（字 被 縮 到 一半）➜ 中文 放 到 英文 正下方（兩行）*/
   '@media (max-aspect-ratio:1/1){.focus:has(h2 .tp) .fgrid{grid-template-columns:auto auto;row-gap:clamp(2px,.5vh,6px)}.focus:has(h2 .tp) .fgrid .fb{margin-bottom:clamp(8px,1.8vh,20px)}}' +
-  'svg.adj{background:#FFF3E3;box-shadow:0 0 0 2px rgba(255,255,255,.18)}';
+  'svg.adj{background:#FFF3E3;box-shadow:0 0 0 2px rgba(255,255,255,.18)}' +
+  /* 第七十次：替換字 按鈕 上 的 小 圖 不 蓋到 字 */
+  '.sub svg.scv{margin:0 .3em 0 0!important}' + CZ.CSS;
 
 /* 量測、語音 收集 用：全部 的 卡 */
 var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7);
 
-module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: {}, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: {}, GLX: {}, ALL: ALL };
+module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX, GLX: { we: '我們', they: '他們', good: '好的', job: '工作', try: '試', again: '再一次' }, ALL: ALL };

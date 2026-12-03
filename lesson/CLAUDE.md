@@ -26,6 +26,7 @@
 | 19 | **＝ 在 下面 那 一句 第一個 字母 的 左邊** | 同上 |
 | 20 | **句點、問號 緊靠 最後 一個 字母**（全站）| 同上 |
 | 21 | I’m 的 中文「是」**對準 ’m**（往 右 一點點）| `.tk.ctr .zh`、lesson `_lib.js` |
+| 22 | 🔒（2026-12-03 第七十次）**每 一頁 秒懂 動畫＋字卡 右上角 都 有〔無〕〔雙語注音〕〔KK〕〔IPA〕**（按鈕 名字 老師 選 乙：保持「雙語注音」），預設「無」 | lesson 引擎 `.mdsw`；字卡 引擎（`sentences/_build_cards.js`）＝ **`lesson/_cardzy.js`**：`const CZ = require('../../lesson/_cardzy.js')(全部 字)`、`CSS += CZ.CSS`、`</body>` 前 塞 `CZ.HTML`；按鈕 放 在 字卡 右上角 裡面、字卡 上面 自動 留 按鈕 的 高度（字 不 會 被 蓋）；開 了 圖示 收起來、字 拉開；查不到 的 字 ＝ build 失敗（加 進 `_zy.js` 的 `W`）；量測 `node lesson/_verify_cardzy.js <資料夾>` |
 
 ## 二、怎麼 做 一課（新 的 一課 照 這個）
 1. 新 資料夾 `xxx/_build.js`：`GL`（逐字 中文）、`HL`（主詞 顏色）、`const L = require('../lesson/_lib.js')(GL, HL)`、場景 `S`（`kind`：`pron` 主詞 表、`eq` 縮寫 等式、`rows` 句子／問答（`link`、`eqs`）、`magic` 問句 魔法、`trap` 陷阱）、學生 版 `STU`、題庫 `Q`＋`QUOTA`（25 題）、`L.out({...})`。

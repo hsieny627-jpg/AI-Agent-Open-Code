@@ -23,7 +23,7 @@ const W = {
   where: { g: 'w:W h:- e:EH r:RC e:-', sy: 'where' }, in: { g: 'i:IH n:N', sy: 'in' }, the: { g: 'th:DH e:AH0', sy: 'the' },
   dad: { g: 'd:D a:AE d:D', sy: 'dad' }, mom: { g: 'm:M o:AA m:M', sy: 'mom' }, brother: { g: 'b:B r:R o:AH th:DH e:AH0 r:RC', sy: 'bro·ther' },
   sister: { g: 's:S i:IH s:S t:T e:AH0 r:RC', sy: 'sis·ter' }, grandpa: { g: 'g:G r:R a:AE n:N d:- p:P a:AA', sy: 'grand·pa' }, grandma: { g: 'g:G r:R a:AE n:N d:- m:M a:AA', sy: 'grand·ma' },
-  wendy: { g: 'W:W e:EH n:N d:D y:IY', sy: 'Wen·dy' }, teddy: { g: 'T:T e:EH dd:D y:IY', sy: 'Te·ddy' }, now: { g: 'n:N ow:AW', sy: 'now' },
+  wendy: { g: 'W:W e:EH n:N d:D y:IY', sy: 'Wen·dy' }, emma: { g: 'E:EH mm:M a:AH0', sy: 'E·mma' }, teddy: { g: 'T:T e:EH dd:D y:IY', sy: 'Te·ddy' }, now: { g: 'n:N ow:AW', sy: 'now' },
   dining: { g: 'd:D i:AY n:N i:IH ng:NG', sy: 'di·ning' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }
 };
 const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };

@@ -21,8 +21,10 @@ const fs = require('fs'), path = require('path');
    在家複習（RPAGES）照分頁名稱找教學網站同名的分頁（有分級就用進階那一組），「縮寫動畫」用 r4 */
 function map(DIR, D, P, asKey) {
   const f = path.join(DIR, '_tq_data.js');
-  if (!P.tabs || !fs.existsSync(f) || (P.unit !== 1 && P.unit !== 2)) return null;
-  const T = require(f)['u' + P.unit], MAIN = P.unit === 1 ? D.TABS1 : D.TABS2;
+  /* 2026-12-03 第七十次：老師 上課 版（g3l34/teach 這種 一課 一頁）用 P.tqUnit（例 34 ➜ 題組 g3u34_分頁、題目 u34）*/
+  const U = P.tqUnit || P.unit;
+  if (!P.tabs || !fs.existsSync(f) || (U !== 1 && U !== 2 && !P.tqUnit)) return null;
+  const T = require(f)['u' + U], MAIN = P.tqUnit ? D['TABS' + U] : U === 1 ? D.TABS1 : D.TABS2;
   const need = (k, why) => { if (!T[k]) throw new Error('複習題：找不到 ' + P.file + ' 「' + why + '」的題目（' + k + '）'); return asKey ? k : T[k]; };
   const isR = P.tabs !== MAIN;
   return P.tabs.map(tb => {
@@ -43,7 +45,7 @@ function scJS(DIR, D, P) {
   const S = SITES.of(DIR);
   if (!S.g) throw new Error('成績紀錄：📝 複習題要有固定的年級（' + S.dir + '）');
   return SCC.js(S, /^\.\.\//.test(P.file) ? 'home' : 'school') + `
-var SCKEYS=${JSON.stringify(map(DIR, D, P, true))},SCU=${JSON.stringify(P.unit)};
+var SCKEYS=${JSON.stringify(map(DIR, D, P, true))},SCU=${JSON.stringify(P.tqUnit || P.unit)};
 SCH={on:function(){return document.body.classList.contains('tqon')&&$('#rv').classList.contains('on')},
  open:function(){$('#rv').classList.add('on');document.body.classList.add('tqon')},box:function(){return $('#rvbox')},
  back:'<button id="tqBack">🃏 回到字卡</button>',

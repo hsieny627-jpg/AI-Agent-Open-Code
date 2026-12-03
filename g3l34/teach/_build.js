@@ -9,7 +9,7 @@ process.env.SITE_DIR = __dirname;
 const fs = require('fs'), path = require('path');
 const D = require('./_data');
 const { pack, akey } = require('../../tools/audio_pack');
-const T = require('../../sentences/_audio_collect').collect(D, null, null, null);
+const T = require('../../sentences/_audio_collect').collect(D, null, null, require('./_tq_data.js'));   /* 第七十次：📝 複習題 5 題 的 語音 */
 
 /* 比較 卡（cmp）：一行 一行 唸（空格 不 唸）＋ 每 一個 字（跟 g34/_audio.js 一樣） */
 const spoken = tk => { const g = []; tk.forEach(t => { if (t.tight && g.length) g[g.length - 1] += t.en; else g.push(t.en); });

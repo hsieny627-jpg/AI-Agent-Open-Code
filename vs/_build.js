@@ -38,7 +38,9 @@ const stripT = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]
   fs.writeFileSync(path.join(TDIR, file), 'VST(' + J({ k: tk, g, nm: G.nm, sec: G.sec, qs }) + ');');
   TLIST[g].push({ k: tk, nm: G.nm, sec: G.sec, n: qs.length }); }));
 /* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
-{ const MO = require('./_more.js').topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length }; }); TLIST[g] = L.concat(TLIST[g]); }); }
+{ const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0 }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
+  /* 第七十次：新 主題（🎧 聽力、🔤 自然發音 新 考法）的 老師看板 題庫 ＝ score/_bank.js 讀 */
+  fs.writeFileSync(path.join(__dirname, '_lbank.json'), JSON.stringify(MM.LB)); }
 fs.writeFileSync(path.join(TDIR, 'list.json'), JSON.stringify(TLIST));
 const CSS = `
 @font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format('woff2');font-weight:700}
@@ -86,6 +88,13 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vword{font-size:1.5em;letter-spacing:.04em}.vword i{font-style:normal;color:#E0245E}.vo.emo .vb{font-size:clamp(38px,7vh,64px)}
 .vgls{display:flex;flex-direction:column;gap:6px}.vgls.long .vgl .w b{font-size:clamp(22px,3.8vh,40px)}.vgls.long .vgl{gap:4px 8px}
 .vgl .w.pu{margin-left:-12px;padding-left:0;padding-right:2px}
+/* 2026-12-03 第七十次：🎧 聽力（同 一句）：中間 一個 大 喇叭、唸 兩次；唸完 才 可以 選 */
+.vlsn{font-size:clamp(34px,6vh,60px);letter-spacing:.3em;opacity:.35}
+#vspk{position:fixed;left:50%;top:calc(clamp(54px,8vh,74px) + 46%);transform:translate(-50%,-50%);z-index:6;width:clamp(110px,15vh,150px);height:clamp(110px,15vh,150px);border-radius:50%;border:6px solid #fff;background:radial-gradient(circle at 35% 30%,#FFE27A,#F5A800);color:#3A2600;font-size:clamp(46px,7vh,70px);box-shadow:0 0 0 8px rgba(255,210,74,.35),0 10px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer}
+#vspk[hidden]{display:none}#vspk small{font-size:clamp(14px,2vh,19px);font-weight:800;margin-top:4px}
+#vspk.play{animation:vspk .8s ease-in-out infinite}@keyframes vspk{0%,100%{box-shadow:0 0 0 8px rgba(255,210,74,.35),0 10px 24px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 26px rgba(255,210,74,.15),0 10px 24px rgba(0,0,0,.5);transform:translate(-50%,-50%) scale(1.08)}}
+.vb.wait{opacity:.45;pointer-events:none}
+body.lsn #h0{padding-right:calc(clamp(110px,15vh,150px)/2 + 14px)}body.lsn #h1{padding-left:calc(clamp(110px,15vh,150px)/2 + 14px)}
 .vaz{font-size:clamp(18px,2.7vh,28px)}.vnext{font-size:clamp(15px,2vh,19px);opacity:.85}
 .vh.endh{justify-content:center;gap:clamp(8px,1.4vh,14px)}.vet{text-align:center;font-size:clamp(24px,3.8vh,40px);color:var(--gold)}
 .vee{display:grid;grid-template-columns:1fr auto;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 14px}.vee span{font-size:clamp(16px,2.2vh,22px)}.vee b{font-size:clamp(28px,4.6vh,46px);color:#fff}.vee small{grid-column:1/3;font-size:clamp(13px,1.7vh,16px);opacity:.8}
@@ -112,6 +121,7 @@ ${CL.home(0, '../', 'school')}
 <script src="../live/fb.js"></script>
 <div id="vtop"><div class="vp" id="vp0"></div><div class="vmid"><span id="vrnd">⚔️ 左右 對戰</span><span id="vmode"></span></div><div class="vp" id="vp1"></div></div>
 <div id="vsplit"><div class="vh" id="h0"></div><div class="vh" id="h1"></div></div>
+<button id="vspk" hidden aria-label="再 聽 一次">🔊<small>聽</small></button>
 <div id="vmsg" hidden></div><div id="vcv" hidden></div>
 <script>var VSBANK=${J(D.BANK)},VSAUD=${J(AUD)};
 ${fs.readFileSync(path.join(ROOT, 'live', '_db.js'), 'utf8')}
