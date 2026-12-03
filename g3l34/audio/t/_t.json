@@ -1,0 +1,82 @@
+{
+"i": [
+"i.mp3",
+0.829
+],
+"you": [
+"you.mp3",
+0.799
+],
+"he": [
+"he.mp3",
+0.679
+],
+"she": [
+"she.mp3",
+0.978
+],
+"it": [
+"it.mp3",
+0.849
+],
+"we": [
+"we.mp3",
+0.799
+],
+"i am": [
+"i_am.mp3",
+1.367
+],
+"i'm": [
+"im.mp3",
+0.759
+],
+"you are": [
+"you_are.mp3",
+1.347
+],
+"you're": [
+"youre.mp3",
+0.809
+],
+"he is": [
+"he_is.mp3",
+1.387
+],
+"he's": [
+"hes.mp3",
+1.178
+],
+"she is": [
+"she_is.mp3",
+1.487
+],
+"she's": [
+"shes.mp3",
+1.248
+],
+"it is": [
+"it_is.mp3",
+1.248
+],
+"it's": [
+"its.mp3",
+0.898
+],
+"we are": [
+"we_are.mp3",
+1.278
+],
+"we're": [
+"were.mp3",
+0.908
+],
+"they are": [
+"they_are.mp3",
+1.228
+],
+"they're": [
+"theyre.mp3",
+0.789
+]
+}

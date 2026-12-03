@@ -346,7 +346,7 @@ async function freeDeck(p, f, vp, e, snap) {
     /* 「唸 1 次」唸的 ＝ 卡片上的每一句（縮寫動畫：兩行；比較：每一行） */
     if (vp.n === VPS[0].n && x.type !== 'focus') {
       const got = await p.evaluate(async () => {
-        const rev = {}; for (const k in AUD) rev[AUD[k][0]] = k;
+        const rev = {}; for (const k in AUD) { rev[AUD[k][0]] = k; rev[AUD[k][0].split('/').pop()] = k; }   /* 2026-12-03：老師 錄音 在 別的 資料夾（../../audio/t/i.mp3），用 檔名 也 認得 */
         const said = [], op = HTMLMediaElement.prototype.play;
         HTMLMediaElement.prototype.play = function () { const me = this, f = (me.src || '').split('/').pop(); said.push(rev[f] || ('?' + f)); setTimeout(() => me.dispatchEvent(new Event('playing')), 5); setTimeout(() => me.dispatchEvent(new Event('ended')), 60); return Promise.resolve(); };
         stopPlay(); sayStop(); await new Promise(z => setTimeout(z, 300)); said.length = 0;
@@ -566,7 +566,7 @@ async function cardsPage(p, f, vp, e) {
            一問一答「唸 3 次」＝ 問、答、問、答、問、答，答句不可以被切掉。攔下播放的語音檔，對回鑰匙 */
         if (vp.n === VPS[0].n && await p.evaluate(() => !!window.AUD)) {
           const r = await p.evaluate(async () => {
-            const rev = {}; for (const k in AUD) rev[AUD[k][0]] = k;
+            const rev = {}; for (const k in AUD) { rev[AUD[k][0]] = k; rev[AUD[k][0].split('/').pop()] = k; }   /* 2026-12-03：老師 錄音 在 別的 資料夾（../../audio/t/i.mp3），用 檔名 也 認得 */
             const said = [], op = HTMLMediaElement.prototype.play;
             HTMLMediaElement.prototype.play = function () { const me = this, f = (me.src || '').split('/').pop(); said.push(rev[f] || ('?' + f)); setTimeout(() => me.dispatchEvent(new Event('playing')), 5); setTimeout(() => me.dispatchEvent(new Event('ended')), 60); return Promise.resolve(); };
             const c = CARDS[i], want = [], bv = t => (window.boyV && boyV(t)) ? 'm:' : '';

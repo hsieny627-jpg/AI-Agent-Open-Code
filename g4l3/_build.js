@@ -26,7 +26,7 @@ const ST = [['{I}’m in the bedroom.', '我 在 臥室（裡）。', 'I’m ＝
   ['{He}’s in the living room.', '他 在 客廳（裡）。', 'He’s ＝ He is（他 是）；living room ＝ 客廳（兩個 字）'], ['{She}’s in the bathroom.', '她 在 浴室（裡）。', 'She’s ＝ She is（她 是）；bathroom ＝ 浴室（一個 字）']];
 const iST = ST.map((x, k) => sc({ id: 'st' + k, sec: 1, kind: 'rows', pic: ['🛏️', '🍳', '🛋️', '🛁'][k], rows: [R(x[0], { v: 'm' })], toc: x[0].replace(/[{}]/g, ''), h: '誰 在 哪裡 ' + (k + 1), z: x[1], n: x[2] }));
 const iSTall = sc({ id: 'stall', sec: 1, kind: 'rows', rows: ST.map(x => R(x[0], { v: 'm' })), toc: '4 句 一起 看', h: '誰 ＋ 是 ＋ 在 這間 ＋ 房間', z: '我 在 臥室。你 在 廚房。他 在 客廳。她 在 浴室。', n: '房間 前面 一定 要 有 in the（在 這間）' });
-sc({ id: 'stken', sec: 1, kind: 'rows', rows: [R('{Ken} is in the dining room.', { v: 'm' }), R('{He} is in the dining room.', { v: 'm' }), R('{He}’s in the dining room.', { v: 'm' })], link: [[0, 0], [1, 0], C('blue', 'Ken') + ' ＝ ' + C('blue', 'He')], eqs: 1,
+sc({ id: 'stken', sec: 1, kind: 'rows', rows: [R('{Ken} is in the dining room.', { v: 'm' }), R('{He} is in the dining room.', { v: 'm' }), R('{He}’s in the dining room.', { v: 'm' })], link: [[0, 0], [1, 0], C('blue', 'Ken') + ' ＝ ' + C('blue', 'He')], eqs: 1, dk: [[1, 1, 0]],
   toc: 'Ken is … ＝ He is … ＝ He’s …', h: '換 名字：Ken ＝ He', z: 'Ken 在 飯廳。', n: '男生 的 名字 ➜ He；He is ＝ He’s' });
 /* ── ❓ 問答句 ── */
 const QA = [['Where are {you}?', '{I}’m in the kitchen.', '👉🍳', '你 在 哪裡？ 我 在 廚房。', '別人 問 you（你）➜ 你 回答 I’m（我）', '問 ' + C('pink', 'you（你）') + ' ➜ 答 ' + C('gold', 'I（我）')],

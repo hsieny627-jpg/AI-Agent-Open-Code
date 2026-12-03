@@ -43,10 +43,19 @@ module.exports = function (GL, HL) {
     /* 單字 也 做 語音（點 一個 字 ＝ 唸 那 個 字）*/
     WORDS.forEach(w => SAY.add(w.toLowerCase() === 'i' ? 'I' : w.toLowerCase()));
     (o.extraSay || []).forEach(t => SAY.add(t));
-    const { pack } = require('../tools/audio_pack');
+    const { pack, akey } = require('../tools/audio_pack');
     const AUD = path.join(o.dir, 'audio'); fs.mkdirSync(AUD, { recursive: true });
-    try { pack({ texts: [...SAY], dir: AUD, varName: 'L3AUD', speed: 0.9 }); }
+    /* 2026-12-03 第六十九次 第 6 點：老師 自己 錄 的 音檔（audio/t/_t.json：鑰匙 ➜ [檔名, 秒數]）優先：
+       那幾個 字（I you he she it we、I am、I’m、you are …）不 做 電腦 語音，aud.js 直接 指到 t/ 的 老師 錄音（男聲 也 一樣 用 老師 的）*/
+    const TF = path.join(AUD, 't', '_t.json'), TA = fs.existsSync(TF) ? JSON.parse(fs.readFileSync(TF, 'utf8')) : null;
+    const mine = t => TA && TA[akey(String(t).replace(/^m:/, ''))];
+    try { pack({ texts: [...SAY].filter(t => !mine(t)), dir: AUD, varName: 'L3AUD', speed: 0.9 }); }
     catch (e) { if (!fs.existsSync(path.join(AUD, 'aud.js'))) throw e; console.log('⚠ 語音：' + e.message.slice(0, 120)); }
+    if (TA) { const ap = path.join(AUD, 'aud.js'), tx = fs.readFileSync(ap, 'utf8'), M = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(tx)[1]);
+      Object.keys(M).filter(k => mine(k)).forEach(k => delete M[k]);
+      Object.keys(TA).forEach(k => { if (!fs.existsSync(path.join(AUD, 't', TA[k][0]))) throw new Error('老師 錄音 不見了：' + TA[k][0]); M[k] = ['t/' + TA[k][0], TA[k][1]]; });
+      const O = {}; Object.keys(M).sort().forEach(k => { O[k] = M[k]; });
+      fs.writeFileSync(ap, tx.slice(0, tx.indexOf('{')) + JSON.stringify(O) + ';\n'); }
     /* 老師看板 題庫（第幾題 ＝ 下面 的 順序：題型 A、B、… 一題 一題 接 下去；以後 只 可以 接 在 後面）*/
     const FLAT = [], PICN = { B: '👦', G: '👧' };
     Object.keys(o.qb || {}).forEach(k => o.qb[k].forEach(q => { q.n = FLAT.length;

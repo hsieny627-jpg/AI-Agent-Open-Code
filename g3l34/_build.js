@@ -41,9 +41,9 @@ const L3 = [['{I}’m short.', 'shortB', '我 很 矮。', 'I’m ＝ I am（我
 const iL3 = L3.map((x, k) => sc({ id: 'l3' + k, sec: 2, kind: 'rows', pic: x[1], rows: [R(x[0])], toc: x[0].replace(/[{}]/g, ''), h: '第三課 句型 ' + (k + 1), z: x[2], n: x[3] }));
 const iL3all = sc({ id: 'l3all', sec: 2, kind: 'rows', rows: L3.map(x => R(x[0])), toc: '第三課 4 句 一起 看', tocE: 'I’m／You’re／He’s／She’s', h: '第三課：4 句 都 是「誰 ＋ 是 ＋ 怎麼樣」',
   z: '我 很 矮。你 很 高。他 很 強壯。她 很 瘦。', n: '中文 說「很」，英文 要 用 am／are／is（’m ’re ’s）' });
-sc({ id: 'l3ken', sec: 2, kind: 'rows', rows: [R('{Ken} is tall.'), R('{He} is tall.'), R('{He}’s tall.')], link: [[0, 0], [1, 0], C('blue', 'Ken') + ' ＝ ' + C('blue', 'He')], eqs: 1,
+sc({ id: 'l3ken', sec: 2, kind: 'rows', rows: [R('{Ken} is tall.'), R('{He} is tall.'), R('{He}’s tall.')], link: [[0, 0], [1, 0], C('blue', 'Ken') + ' ＝ ' + C('blue', 'He')], eqs: 1, dk: [[1, 1, 0]],
   toc: 'Ken is tall. ＝ He is tall. ＝ He’s tall.', h: '換 名字：Ken ＝ He', z: 'Ken 很 高。', n: '男生 的 名字 ➜ He；He is ＝ He’s' });
-sc({ id: 'l3emma', sec: 2, kind: 'rows', rows: [R('{Emma} is thin.'), R('{She} is thin.'), R('{She}’s thin.')], link: [[0, 0], [1, 0], C('mag', 'Emma') + ' ＝ ' + C('mag', 'She')], eqs: 1,
+sc({ id: 'l3emma', sec: 2, kind: 'rows', rows: [R('{Emma} is thin.'), R('{She} is thin.'), R('{She}’s thin.')], link: [[0, 0], [1, 0], C('mag', 'Emma') + ' ＝ ' + C('mag', 'She')], eqs: 1, dk: [[1, 1, 0]],
   toc: 'Emma is thin. ＝ She is thin. ＝ She’s thin.', h: '換 名字：Emma ＝ She', z: 'Emma 很 瘦。', n: '女生 的 名字 ➜ She；She is ＝ She’s' });
 /* ── ❓ 第四課 問句 和 回答 ── */
 const iMagic = sc({ id: 'mg', sec: 3, kind: 'magic', a: R('{You} are tired.'), b: R('Are {you} tired?', { q: '嗎' }), mv: [1, 0, 2, 3], hot: 0,
@@ -130,7 +130,7 @@ const err = []; Object.keys(QUOTA).forEach(k => { if (Q[k].length < QUOTA[k] * 2
 if (err.length) { console.error(err.join('\n')); process.exit(1); }
 const art = {}; Object.keys(ART.SCENE).forEach(k => { art[k] = ART.SCENE[k]; });
 const r = L.out({ dir: __dirname, title: '三年級 第三、四課 We Can Help', css: ART.CSS, art,
-  cfg: { id: 'g3l34', set: 'g3gm_l34-x25', kn: '📗 三年級 第三、四課｜25 題 闖關', home: '../g3-review/index.html', t1: '📗 三年級 第三、四課', t2: 'We Can Help', t3: '我們 可以 幫忙：I’m tall.／Are you happy?', stuMin: 3, gameName: '題目 每 次 都 不一樣・答錯 有 綠底 解說',
+  cfg: { id: 'g3l34', set: 'g3gm_l34-x25', kn: '📗 三年級 第三、四課｜25 題 闖關', home: '../g3-review/index.html', teach: 'teach/index.html', t1: '📗 三年級 第三、四課', t2: 'We Can Help', t3: '我們 可以 幫忙：I’m tall.／Are you happy?', stuMin: 3, gameName: '題目 每 次 都 不一樣・答錯 有 綠底 解說',
     note: '老師 依 課本、上課 PPT 設計 的 練習。每 個 英文 字 下面：雙語 注音（子音 藍、母音 紅、不 發音 灰、唸 字母 名字 黃底）＋中文；點 一個 字 ＝ 再 聽 一次。',
     trail: ['💪', '📏', '😊', '😢', '😠', '😴', '🙋', '⭐'] },
   scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
