@@ -37,6 +37,8 @@ const stripT = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]
   const tk = k.replace(/^[34]/, ''), file = g + '_' + tk + '.js';
   fs.writeFileSync(path.join(TDIR, file), 'VST(' + J({ k: tk, g, nm: G.nm, sec: G.sec, qs }) + ');');
   TLIST[g].push({ k: tk, nm: G.nm, sec: G.sec, n: qs.length }); }));
+/* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
+{ const MO = require('./_more.js').topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length }; }); TLIST[g] = L.concat(TLIST[g]); }); }
 fs.writeFileSync(path.join(TDIR, 'list.json'), JSON.stringify(TLIST));
 const CSS = `
 @font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format('woff2');font-weight:700}
@@ -77,6 +79,13 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vgl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}.vgl .w{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:12px;transition:transform .15s,background .15s}
 .vgl .w b{font-size:clamp(28px,5vh,52px);line-height:1.1}.vgl .w small{font-family:system-ui,"PingFang TC",sans-serif;font-size:clamp(15px,2.2vh,22px);color:#FFE38A}
 .vgl .w.rd{background:rgba(255,210,74,.28);transform:scale(1.12)}
+/* 2026-12-03 第六十九次：課本、期末、自然發音 主題 */
+.vq.rich{font-size:clamp(20px,3.4vh,34px);line-height:1.25}.vask{font-family:system-ui,"PingFang TC",sans-serif;font-size:.62em;color:#5B4BB7;font-weight:800;margin-bottom:4px}
+.vq .vpic{display:flex;justify-content:center}.vq .vpic svg.scv{height:clamp(84px,17vh,180px);width:auto}.vq .vem{font-size:clamp(44px,8vh,84px);line-height:1.1}
+.vdl{display:flex;flex-direction:column;gap:2px;text-align:left;display:inline-flex}.vbl{display:inline-block;min-width:3em;border-bottom:4px solid #7C5CFF}.vqq{font-weight:800}
+.vword{font-size:1.5em;letter-spacing:.04em}.vword i{font-style:normal;color:#E0245E}.vo.emo .vb{font-size:clamp(38px,7vh,64px)}
+.vgls{display:flex;flex-direction:column;gap:6px}.vgls.long .vgl .w b{font-size:clamp(22px,3.8vh,40px)}.vgls.long .vgl{gap:4px 8px}
+.vgl .w.pu{margin-left:-12px;padding-left:0;padding-right:2px}
 .vaz{font-size:clamp(18px,2.7vh,28px)}.vnext{font-size:clamp(15px,2vh,19px);opacity:.85}
 .vh.endh{justify-content:center;gap:clamp(8px,1.4vh,14px)}.vet{text-align:center;font-size:clamp(24px,3.8vh,40px);color:var(--gold)}
 .vee{display:grid;grid-template-columns:1fr auto;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 14px}.vee span{font-size:clamp(16px,2.2vh,22px)}.vee b{font-size:clamp(28px,4.6vh,46px);color:#fff}.vee small{grid-column:1/3;font-size:clamp(13px,1.7vh,16px);opacity:.8}

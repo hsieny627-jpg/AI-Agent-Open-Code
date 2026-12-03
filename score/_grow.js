@@ -110,7 +110,7 @@ const CSS = `
 .grslot.lit .grped{color:#fff;box-shadow:inset 0 0 40px rgba(255,255,255,.5),0 0 40px rgba(158,240,255,.6)}.grslot.s1.lit .grped{box-shadow:inset 0 0 50px rgba(255,255,255,.6),0 0 90px rgba(255,200,90,.9)}
 .grslot .grc.mini{width:100%;max-width:240px;animation:grIn .7s cubic-bezier(.2,1.5,.4,1) both}.grslot .grc.mini .grd,.grslot .grc.mini .grp,.grslot .grc.mini .grmeteor{display:none}
 .grslot .grc.mini .grhero{height:8vh}.grslot.s1 .grc.mini .grhero{height:11vh}.grslot .grc.mini .grstar{font-size:clamp(26px,4vh,44px)}.grslot .grc.mini .grrk{font-size:clamp(16px,2.2vh,24px)}
-.grslot .grc.mini .grnm{font-size:clamp(18px,2.6vh,30px)}.grslot .grc.mini .grpr{font-size:clamp(20px,3vh,34px)}
+.grslot .grc.mini .grnm{font-size:clamp(20px,2.6vh,30px)}.grslot .grc.mini .grpr{font-size:clamp(20px,3vh,34px)}
 @keyframes grIn{0%{opacity:0;transform:translateY(-40vh) scale(1.8)}100%{opacity:1;transform:none}}
 .grbig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .35s;z-index:3}
 .grbig.on,.grbig.cd{opacity:1}.grbig.on::before{content:'';position:absolute;inset:0;background:radial-gradient(42% 55% at 50% 50%,rgba(255,255,255,.18),rgba(0,0,0,.55) 70%)}

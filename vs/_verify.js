@@ -191,6 +191,7 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
 (async () => { const srv = await serve(), br = await chromium.launch();
   for (const vp of [[1024, 768], [768, 1024], [1920, 1080]]) for (const vm of ['e', 'c']) await tablet(br, vp, vp[0] === 768 && vm !== 'e' ? '0402' : '0304', vm);
   /* 第五十五次 第 7 點：任何 主題 */ await tablet(br, [1024, 768], '0304', 'e', { tp: 'sg1', qs: 12 }); await tablet(br, [768, 1024], '0402', 'c', { tp: 'ri1_1' }); await tablet(br, [1920, 1080], '0402', 'e', { tp: 'rx4' });
+  /* 第六十九次：課本、期末、自然發音 主題 */ for (const [sz, cl, tp] of [[[1024, 768], '0304', 'xl34-x25_m'], [[768, 1024], '0304', 'xl34-x25_cd'], [[1920, 1080], '0304', 'xg3f-f25_q8'], [[768, 1024], '0402', 'xg4f-f25_m'], [[1024, 768], '0402', 'xg4f-f25_l3'], [[1920, 1080], '0402', 'xph-pic'], [[768, 1024], '0304', 'xph-c25'], [[1024, 768], '0304', 'xph-bkp']]) await tablet(br, sz, cl, 'c', { tp });
   await tablet(br, [1024, 768], '0402', 'e'); await tablet(br, [1024, 768], '0311', 'e', { solo: 1 }); await loginTest(br);
   for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp);
   await br.close(); srv.close();

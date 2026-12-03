@@ -28,7 +28,7 @@ var VS = (function () {
   var AU = null, AUtok = 0;
   function akey(s) { return String(s).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); }
   function say(text, spans, cb, au) {
-    var a = au ? [au, Math.max(1, String(text).split(/\s+/).length * .42)] : VSAUD[akey(text)], my = ++AUtok, done = false, fin = function () { if (done) return; done = true; clearInterval(iv); spans.forEach(function (x) { x.classList.remove('rd'); }); if (my === AUtok) cb(); };
+    var a = au ? (au.push ? au : [au, Math.max(1, String(text).split(/\s+/).length * .42)]) : VSAUD[akey(text)], my = ++AUtok, done = false, fin = function () { if (done) return; done = true; clearInterval(iv); spans.forEach(function (x) { x.classList.remove('rd'); }); if (my === AUtok) cb(); };
     if (window.__VSMUTE || !a) { setTimeout(fin, window.__VSFAST ? 80 : 900); return; }
     var dur = Math.max(.6, +a[1] || 1.2), t0 = Date.now(), iv = setInterval(function () {
       var k = Math.min(spans.length - 1, Math.floor((Date.now() - t0) / 1000 / dur * spans.length));
@@ -72,8 +72,8 @@ var VS = (function () {
     var c = S.cur.q[k], q = BK()[c.i];
     h.className = 'vh'; h.innerHTML = '<div class="vtb"><i></i></div>' + (q.cue || q.cuet ? '' : '') + (c.rc ? '<div class="vrc">🔁 再 挑戰：剛剛 錯 的 句型</div>' : '') +
       (q.cue || q.cuet ? '<div class="vcue"><span class="vce">' + esc(q.cue) + '</span>' + (q.cuet ? '<span class="vct en">' + esc(q.cuet) + '</span>' : '') + '</div>' : '') +
-      '<div class="vq en">' + (q.html ? q.q : esc(q.q)).replace('___', '<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>') + '</div>' +
-      '<div class="vo">' + c.ord.map(function (oi, j) { return '<button class="vb en" data-s="' + k + '" data-o="' + oi + '"><em>' + 'ABCD'.charAt(j) + '</em>' + (q.html ? q.o[oi] : esc(q.o[oi])) + '<i class="vlk">🔒</i></button>'; }).join('') + '</div>' +
+      '<div class="vq en' + (q.gl ? ' rich' : '') + '">' + (q.html ? q.q : esc(q.q)).replace('___', '<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>') + '</div>' +
+      '<div class="vo' + (q.pk ? ' ' + q.pk : '') + '">' + c.ord.map(function (oi, j) { return '<button class="vb en" data-s="' + k + '" data-o="' + oi + '"><em>' + 'ABCD'.charAt(j) + '</em>' + (q.html ? q.o[oi] : esc(q.o[oi])) + '<i class="vlk">🔒</i></button>'; }).join('') + '</div>' +
       '<div class="vst" id="vst' + k + '">👆 選 一個 答案</div>';
   }
   function tap(k, oi) {
@@ -93,18 +93,18 @@ var VS = (function () {
     [0, 1].forEach(function (k) { var sd = S.side[k], c = S.cur.q[k]; if (!sd) return; var q = BK()[c.i], ok = c.pick === 0, p = pts(k);
       sd.n++; if (ok) sd.ok++; sd.pt += p; if (c.rc && ok) sd.lr++;
       if (!ok) sd.pend.push({ f: S.cur.f, i: c.i, r: S.r });
-      sd.Q.push([ok ? 1 : 0, c.pick == null ? -1 : c.pick, Math.round((c.ms == null ? T : c.ms) / 100) / 10, c.ms != null && c.ms < 1000 ? 1 : 0, ok ? Math.round(Math.max(0, T - c.ms) / T * 1000) / 1000 : 0, q.i != null ? q.i : c.i]);
+      sd.Q.push([ok ? 1 : 0, c.pick == null ? -1 : q.rec1 && c.pick ? 1 : c.pick, Math.round((c.ms == null ? T : c.ms) / 100) / 10, c.ms != null && c.ms < 1000 ? 1 : 0, ok ? Math.round(Math.max(0, T - c.ms) / T * 1000) / 1000 : 0, q.i != null ? q.i : c.i]);
       fb(k, q, c, ok, p); seq.push([k, q, ok]); });
     pub(); scores();
     var go = function (i) { if (!S || S.over) return; if (i >= seq.length) { setTimeout(round, window.__VSFAST ? 100 : 900); return; }
       var k = seq[i][0], q = seq[i][1], n = seq[i][2] ? 1 : 2, sp = [].slice.call(document.querySelectorAll('#h' + k + ' .vgl .w'));
       document.querySelectorAll('.vh').forEach(function (x) { x.classList.toggle('talk', x.id === 'h' + k); });
-      var rep = function (j) { if (j >= n) { go(i + 1); return; } say(q.say, sp, function () { setTimeout(function () { rep(j + 1); }, 300); }, q.au); }; rep(0); };
+      var rep = function (j) { if (j >= n) { go(i + 1); return; } if (q.gl) sayGL(q, k, function () { setTimeout(function () { rep(j + 1); }, 300); }); else say(q.say, sp, function () { setTimeout(function () { rep(j + 1); }, 300); }, q.au); }; rep(0); };
     setTimeout(function () { go(0); }, 500);
   }
   /* 答對頁／答錯頁（🔒 永久 原則 10：逐字 中文、整句 中文 詞 空 一格、唸到 哪 亮到 哪；答錯 唸 兩次、答對 唸 一次）*/
   function fb(k, q, c, ok, p) {
-    var gl = '<div class="vgl en">' + q.ag.map(function (x) { return '<span class="w"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') + '</div><div class="vaz keepsp">' + esc(q.az) + '</div>';
+    var gl = q.gl ? glHTML(q) : '<div class="vgl en">' + q.ag.map(function (x) { return '<span class="w"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') + '</div><div class="vaz keepsp">' + esc(q.az) + '</div>';
     var h = $('#h' + k);
     h.className = 'vh fb ' + (ok ? 'good' : 'bad');
     h.innerHTML = ok ? '<div class="vfh">✅ 答對 了！<b>＋' + p + '</b>' + (S.cur.first === k + 1 && S.side[1 - k] ? '<i>⚡ 搶先！</i>' : '') + (c.rc ? '<i>✨ 學會 了！</i>' : '') + '</div>' + gl
@@ -112,6 +112,12 @@ var VS = (function () {
         (c.pick != null ? '<div class="vme en"><span>你 選 的</span><s>' + (q.html ? q.o[c.pick] : esc(q.o[c.pick])) + '</s></div>' + (q.h[c.pick] ? '<div class="vwhy">💡 ' + esc(q.h[c.pick]) + '</div>' : '') : '') +
         '<div class="vok">✅ 正確 答案</div>' + gl + '<div class="vnext">🔁 等一下 會 換 一個 字 再 考 一次</div>';
   }
+  /* 2026-12-03 第六十九次：一行 一句（對話 兩 行）；每 一個 英文 字 正下方 中文；? 下面「嗎」緊靠 前 一個 字；一行 一行 唸，唸到 哪 亮到 哪 */
+  function glHTML(q) { var n = 0; q.gl.forEach(function (l) { n += l.t.length; });
+    return '<div class="vgls' + (n > 9 ? ' long' : '') + '">' + q.gl.map(function (l) { return '<div class="vgl en">' + l.t.map(function (x) { return '<span class="w' + (x[2] ? ' pu' : '') + '"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') + '</div>'; }).join('') + '</div><div class="vaz keepsp">' + esc(q.az) + '</div>'; }
+  function sayGL(q, k, cb) { var rows = [].slice.call(document.querySelectorAll('#h' + k + ' .vgls .vgl'));
+    var one = function (j) { if (j >= q.gl.length) { cb(); return; } var sp = rows[j] ? [].slice.call(rows[j].querySelectorAll('.w:not(.pu)')) : [];
+      say(q.gl[j].t.map(function (x) { return x[0]; }).join(' '), sp, function () { setTimeout(function () { one(j + 1); }, 200); }, q.gl[j].au); }; one(0); }
   function scores() { [0, 1].forEach(function (k) { var sd = S.side[k], e = $('#vp' + k); if (!e) return; if (!sd) { e.innerHTML = ''; return; }
     e.innerHTML = '<b>' + (k ? '👉 ' : '👈 ') + esc(seat(sd.id)) + '</b><span>💯 ' + acc(sd) + '</span><span>⚡ ' + gp(sd) + '</span>'; });
     var r = $('#vrnd'); if (r) r.textContent = '第 ' + S.r + ' 題'; }
@@ -190,7 +196,8 @@ var VS = (function () {
       loadTopic(v.tp || '', function () { login(function (A, B) { begin(CRP.vm, A, B); }); }); } }
   /* 主題 題目：vs/t/年級_主題.js ➜ VST(資料)；載入 失敗 ＝ 用 專用 題 */
   function loadTopic(tp, cb) { TOPIC = null; if (!tp) { cb(); return; } var done = false, fin = function () { if (done) return; done = true; cb(); };
-    window.VST = function (d) { TOPIC = { k: d.k, nm: d.nm, B: d.qs.map(function (q) { return { f: 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i }; }) }; fin(); };
+    window.VST = function (d) { TOPIC = { k: d.k, nm: d.nm, B: d.qs.map(function (q) { return { f: 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1 }; }) };
+      var st = document.getElementById('vstcss'); if (!st) { st = document.createElement('style'); st.id = 'vstcss'; document.head.appendChild(st); } st.textContent = d.css || ''; fin(); };
     cover('⏳ 載入 題目…'); var sc = document.createElement('script'); sc.src = 't/' + gr() + '_' + tp + '.js'; sc.onerror = fin; document.head.appendChild(sc); setTimeout(fin, 8000); }
   function init() {
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.vb'); if (b) tap(+b.getAttribute('data-s'), +b.getAttribute('data-o')); });

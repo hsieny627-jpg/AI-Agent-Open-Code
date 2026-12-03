@@ -2,6 +2,19 @@
 > 網址：https://hsieny627-jpg.github.io/AI-Agent-Open-Code/g3l34/ （老師：早上 8 點 師生 要 用 ＝ **直接 上架**：總首頁 三年級 標題 旁 綠 按鈕、三年級 在家複習 首頁 綠 大 按鈕 `?home=1`）
 > 共用 引擎 `lesson/`（四年級 第三課 `g4l3/` 同 一套）。根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+## 2026-12-03 第六十九次（老師 6 點；計畫 `g3l34/2026-12-03_第六十九次_計畫.md`）——先讀 這一節
+| 老師 | 做法（在 哪裡）|
+|---|---|
+| 老師 上課 版 100% 照 G3 Unit 1 字卡 格式＋全部 按鈕 | 新 頁 **https://hsieny627-jpg.github.io/AI-Agent-Open-Code/g3l34/teach/** （`g3l34/teach/_build.js`，用 `sentences/_build_cards.js` 同 一套 字卡 引擎）；7 個 分頁：主詞／主詞＋是／縮寫等式／第三課〔基礎｜進階〕／第四課〔基礎｜進階〕／Daily Talk／小心 陷阱。大廳〔📑 老師 上課 版〕連 過去 |
+| 縮寫 等式 100% 照 compare.html | 五拍 動畫（I am ______. ＝ I’m ______.）＋⚖️ 比較 卡 |
+| I’m 的「是」對準 ’m | 字卡 `.tk.ctr .zh`；學生 版／25 題（lesson 引擎）也 一樣 |
+| 🔒 直述句 縮寫 等式 規則 1～7（永久，以後 每 一課 一樣）| 寫 在 `lesson/CLAUDE.md` 第一節 最下面 15～21 條 |
+| 主詞 表 照 Word；you ＝ 你／你們；第一個 字母 對齊；I am／you are／he is 和 I’m／you’re／he’s 動畫 | 分頁 1、2、3 |
+| 用 老師 的 音檔（20 個）| `tools/teacher_audio69.py`（剪 前後 空白、音量 一致）➜ `g3l34/audio/t/`、原始 檔 `ref/audio/teacher_g3l34/`；`audio/aud.js` 先 查 老師 錄音 |
+| 優化、加 功能 前 先 問 | 新 功能（每 區 複習題 5 題、替換字、注音 開關）**沒有 做**，列 在 對話 給 老師 選 |
+量測 `node g3l34/teach/_build.js` ➜ `node g3l34/teach/_verify.js`（3,135 項 0 失敗；`SKIP_SHARED=1` 只 量 這一頁）、`node lesson/_verify.js g3l34`。
+
+
 ## 依據（老師 給 的）
 課本 第 78、79 頁（Lesson 3／4 Words、Sentences、Daily Talk、Story Time）；PPT G3 L3 第 1、2 份、G3 L4（文字 在 `ref/老師pptx_逐頁文字.md`）；Word 主詞 表（雙語 注音、am／is／are）。
 **逐字 中文 照 老師 PPT**：I am ＝ 我 是、not ＝ 不、Are you tired? ＝ 是 你 疲累的 嗎（? 下面 寫「嗎」）、How ＝ 問程度、fine ＝ 很好的；**yes ＝ 是的（課本）**、形容詞 照 課本（矮的、高的、強壯的、瘦的、疲累的、生氣的、快樂的、難過的）。
