@@ -41,6 +41,8 @@ const ALLOW = [
   { re: /複習題 第 [345] 題題型是 trap（要 (zh2en|en2zh|trap)）/, why: '第七十次 🔒 題目 選項 全 英文：中文 ➜ 英文、英文 ➜ 中文 要 中文 題目 ➜ 換成 全 英文 的 陷阱 題（第 1、2 題 照舊 認讀、聽力）', ok: () => true },
   { re: /沒有語音檔：/, why: '表、比較 卡 一行 一行 唸（每 一行 都 有 語音 檔，② 量），不會 唸 一整串',
     ok: c => c && (c.type === 'cmp' || (c.type === 'focus' && c.eqRow)) },
+  { re: /沒有語音檔：You have a dog\. Do you have a dog\?/, why: '🪄 魔法 變身 秀：〔唸〕＝ 重新 演 一次，You have a ___. 和 Do you have a ___? 分開 唸（5 種 寵物 ✕ 兩句＋Do 都 有 語音 檔，_build.js 第 24 行 收）',
+    ok: c => c && c.type === 'show' },
   { re: /等式卡上面一行縮掉的字母沒有標紅色/, why: 'Ken／Wendy 三行：第一行 換 名字、第二行 才 縮寫 ➜ 紅色 的 i 在 第二行',
     ok: c => c && c.type === 'eq' && c.c && (c.b || []).some(x => /"ri"|ri:/.test(JSON.stringify(x)) || x.ri) },
   { re: /等式卡下面沒有列替換字（(Ken is in the dining room|Wendy is in the bedroom)\.）/, why: '替換字 ＝ 新 功能，老師 還 沒 同意（問 老師）', ok: c => c && c.type === 'eq' }

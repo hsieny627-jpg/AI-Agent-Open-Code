@@ -663,6 +663,8 @@ body.hastabs #stage{padding-top:calc(var(--safeT) + var(--tabH,48px) + clamp(26p
 .tk.spk .en,.chip.spk .cen,.fa.spk,.w.spk,.ms.spk{transform:scale(1.14);filter:brightness(1.35);
  text-shadow:0 0 14px rgba(255,255,255,.75),0 0 30px rgba(159,180,200,.55)}
 .ms.spk{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,210,74,.55),0 0 26px rgba(255,210,74,.35)}
+/* 2026-12-05 第七十二次 量測：縮寫 變身 兩行 卡 整句 方框 放大 1.14 ➜ iPad 直立 右邊 壓到 翻頁 箭頭 5px ➜ 整句 方框 只 放大 1.07（還是 金框＋發亮）*/
+.moreq.rows .ms.spk:not(.big){transform:scale(1.07)}
 .tk.spk .zh{color:#DCEAF7}
 /* 2026-12-05 第七十二次 1(7)：唸到 的 字，它 的 中文 也 稍微 放大、稍微 發光（只 留 中文 的 時候 一眼 看到 唸到 哪裡）*/
 .tk .zh{transition:transform .16s ease,text-shadow .16s ease}
@@ -675,6 +677,9 @@ body.hastabs #stage{padding-top:calc(var(--safeT) + var(--tabH,48px) + clamp(26p
 .cmp .crow::before{content:'➜';position:absolute;left:-1.2em;top:.1em;font-size:clamp(24px,4.4vh,44px);line-height:1;color:var(--gold,#FFD24A);opacity:0;transform:translateX(-.3em);transition:opacity .2s,transform .25s;text-shadow:0 0 .3em rgba(255,210,74,.7);pointer-events:none}
 .cmp .crow.rdg::before{opacity:1;transform:none;animation:rdgA 1s ease-in-out infinite}
 @keyframes rdgA{50%{transform:translateX(.14em)}}
+/* 2026-12-05 第七十二次 量測：三句＋三個 生活 例句（共 6 行）在 橫放 iPad（高 768）整張 縮到 0.497 ➜ 字 太小；
+   只有 這種 卡、只有 矮 螢幕：字 下面 的 小 圖示 變小（英文、中文 不變）*/
+@media (max-height:820px){.cmp .cg:has(>.crow:nth-child(3)):has(>.crow.ex~.crow.ex~.crow.ex) .tk .ic{font-size:clamp(14px,2.4vh,20px);line-height:1}}
 .sbub.spk{transform:scale(1.08);box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(255,210,74,.4)}
 
 /* ── 📑 目次（使用者 2026-09-24 指定）：按了才蓋上來，平常完全不佔版面、不擋句子 ── */
