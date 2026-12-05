@@ -28,7 +28,7 @@ const W = {
   /* 2026-12-03 第七十一次：四年級 第四課 Do you have a dog?（don’t ＝ 一個 字；’ 自己 一格 不 發音）*/
   do: { g: 'd:D o:UW', sy: 'do' }, "don't": { g: "d:D o:OW n:N ':- t:T", sy: 'don’t' }, have: { g: 'h:HH a:AE v:V e:-', sy: 'have' }, a: { g: 'a:AH0', sy: 'a' },
   welcome: { g: 'w:W e:EH l:L c:K o:AH m:M e:-', sy: 'wel·come' }, come: { g: 'c:K o:AH m:M e:-', sy: 'come' },
-  please: { g: 'p:P l:L ea:IY s:Z e:-', sy: 'please' }, thank: { g: 'th:TH a:AE n:NG k:K', sy: 'thank' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }
+  please: { g: 'p:P l:L ea:IY s:Z e:-', sy: 'please' }, thank: { g: 'th:TH a:AE n:NG k:K', sy: 'thank' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }, know: { g: 'k:- n:N ow:OW', sy: 'know' }
 };
 const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };
 const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'], Y: '一', V: 'v', NG: 'ㄥ' };

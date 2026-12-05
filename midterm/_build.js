@@ -484,20 +484,23 @@ function exHTML(q){var id=R.g.id;
   if(id==='m1'||id==='m7')return '<span class="ic">'+q.ic+'</span>';if(id==='m5'||(id==='m12'&&!q.ae))return '<span class="num">'+esc(q.o[0])+'</span>';
   if(id==='m3')return picDiv(q.o[0]);if(id==='m11'||q.pic)return q.pic&&q.pic!==1?picDiv(q.pic):'';if(id==='m4')return '<img src="img/'+q.o[0]+'.jpg" alt="">';
   if(id==='m9')return picDiv(q.o[0]);return ''}
-function miss(i,you,REP){var q=R.q,id=R.g.id,my=++FBN,ex=exHTML(q);tPause();
-  var x=$('#wbox');x.className='box';x.innerHTML='<div class="hd">'+(i<0?'⏰ 時間到':'❌ 答錯了')+'</div>'+(i>=0&&you?'<div class="yp">你的答案：<s>'+esc(you)+'</s></div>':'')+(id==='dc'&&R.x&&R.frac>0?'<div class="yp">✅ 放對 '+Math.round(R.frac*q.t.length)+' ／ '+q.t.length+' 個 ➜ 拿 '+(Math.round(R.pt*R.frac*10)/10)+' 分</div>':'')+
+/* 2026-12-05 第七十二次 C2：錯題 分析 共用（score/_kw.js）*/
+${require('../score/_kw.js').JS}
+function miss(i,you,REP){if(REP!==1)REP=RP2()?2:1;var q=R.q,id=R.g.id,my=++FBN,ex=exHTML(q);tPause();
+  var x=$('#wbox');x.className='box';x.innerHTML='<div class="hd">'+(i<0?'⏰ 時間到':'❌ 答錯了')+'</div>'+(i>=0&&you?'<div class="yp">你的答案：<s class="ypv">'+esc(you)+'</s></div>':'')+(id==='dc'&&R.x&&R.frac>0?'<div class="yp">✅ 放對 '+Math.round(R.frac*q.t.length)+' ／ '+q.t.length+' 個 ➜ 拿 '+(Math.round(R.pt*R.frac*10)/10)+' 分</div>':'')+
     (id==='m8'?'<div class="ca">📝 題目</div>'+glossQ(m8Q(q)):'')+'<div class="ca">✅ 正確答案'+(id==='m8'?'（短文 裡 的 證據）':'')+'</div>'+(ex?'<div class="ex">'+ex+'</div>':'')+(id==='dc'&&i>=0&&R.dgot&&R.dgotq===q?decGls(q,R.dgot)+'<div><span class="tr keepsp">整句：'+decZhM(q,R.dgot,ZS(q.fz))+'</span></div>':gloss(q.fe,q.gx,id==='m1'||id==='m2')+'<div><span class="tr keepsp">整句：'+esc(ZS(q.fz))+'</span></div>')+(id==='dc'&&window.LIFE?LIFE.strip(q):'')+(q.tip?'<div class="tip">💡 '+esc(q.tip)+'</div>':'')+
-    '<div class="ft"><span class="n3" id="n3">'+(REP===1?'<span>1</span>':'<span>1</span><span>2</span>')+'</span><button class="say" id="wfs">🔊 再聽</button><span id="nxw"></span></div>';
+    '<div class="ft"><span class="n3" id="n3">'+(REP===1?'<span>1</span>':'<span>1</span><span>2</span>')+'</span><button class="say" id="wfs">🔊 再聽</button>'+(q.fs&&id!=='m8'?RP2BTN():'')+'<span id="nxw"></span></div>';
   if(id==='m7'||id==='n5'){var gb=$('#gls b');if(gb)gb.innerHTML=lcW(q.spell,q.lc)}   /* 第三十二次 第 4 點 */
-  $('#wf').classList.add('on');wFit();var c=0,WDG=0;
+  $('#wf').classList.add('on');KWM(x.querySelector('.ypv'),x.querySelectorAll('#gls .gw'));wFit();var c=0,WDG=0,T3=0;
   /* 2026-11-04 第四十四次 第 2、3 點：只 唸 兩次＋保險 計時（iPad 卡住 也 一定 接 下去）＋🔓 解碼 第 1 次 先 唸 放錯 的 字（英文 ➜ 中文）➜ 整句 英文 ➜ 整句 中文（g3mid/_decode.js decMissRead）*/
   var dmb=id==='dc'&&i>=0&&R.dgot&&R.dgotq===q?decBad(q,R.dgot):[],dg=R.dgot;
   function one(){clearTimeout(WDG);if(my!==FBN)return;if(c>=REP){var w=$('#nxw');w.innerHTML='<button class="nx" id="wfn">▶ 下一題</button>';
-      var n=3,b=$('#wfn');b.textContent='▶ 下一題 '+n;var t=setInterval(function(){if(my!==FBN){clearInterval(t);return}n--;if(n<=0){clearInterval(t);wGo()}else b.textContent='▶ 下一題 '+n},1000);return}
+      var n=3,b=$('#wfn');b.textContent='▶ 下一題 '+n;var t=T3=setInterval(function(){if(my!==FBN){clearInterval(t);return}n--;if(n<=0){clearInterval(t);wGo()}else b.textContent='▶ 下一題 '+n},1000);return}
     c++;var rd=c,s=$('#n3').children[c-1];s.classList.add('on');var g=$('#gls');if(g){g.classList.remove('spk');void g.offsetWidth;g.classList.add('spk')}
     var nxt=function(){if(rd!==c||my!==FBN)return;clearTimeout(WDG);setTimeout(one,700)};
     WDG=setTimeout(function(){if(rd===c&&my===FBN){stopSay();one()}},window.__FBWDG||(dmb.length&&c===1?14000+dmb.length*7000:9000+(q.fs||[]).length*7000));
     if(dmb.length&&c===1)decMissRead($('#wbox'),q,dg,q.fs,ZS(q.fz),function(){return my===FBN&&rd===c},nxt);else OKV.say($('#wbox'),q.fs,nxt,id==='m2'?500:450)}   /* 第三十八次：唸到 哪 個 字 那個 字 亮 */
+  var rb=x.querySelector('.rp2');if(rb)rb.onclick=function(){var on=!RP2();RP2(on);rb.classList.toggle('on',on);if(!on)return;if(REP<2){REP=2;var n3=$('#n3');if(n3&&n3.children.length<2)n3.insertAdjacentHTML('beforeend','<span>2</span>')}if(c>=1&&my===FBN&&$('#wfn')){clearInterval(T3);$('#nxw').innerHTML='';one()}};
   setTimeout(one,500)}
 function wFit(){var b=$('#wbox');b.classList.remove('f1','f2','f3');['f1','f2','f3'].forEach(function(c){if(b.scrollHeight>b.clientHeight+2)b.classList.add(c)})}
 addEventListener('resize',function(){if($('#wf').classList.contains('on'))wFit()});

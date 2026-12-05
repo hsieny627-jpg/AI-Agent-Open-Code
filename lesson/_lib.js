@@ -67,7 +67,7 @@ module.exports = function (GL, HL) {
     if (o.cfg.set) fs.writeFileSync(path.join(o.dir, '_bank.json'), JSON.stringify(FLAT));
     const tpl = fs.readFileSync(path.join(__dirname, '_page.html'), 'utf8');
     const SCORE = o.cfg.set ? require('../score/_client.js').home(+o.cfg.set.charAt(1), '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>' : '';
-    const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__CSS__*/', o.css || '')
+    const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS).replace('/*__CSS__*/', o.css || '')
       .replace('/*__DATA__*/', 'var CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
     fs.writeFileSync(path.join(o.dir, 'index.html'), html);
     return { say: SAY.size };

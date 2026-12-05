@@ -7,7 +7,7 @@ const END = { 3: null, 4: null }, DUE = { 3: '', 4: '' };
  * HOLD[g] ＝ true：學生、家長 的 網址（fin.html）只 剩「老師 審核 中」頁、總首頁／在家複習 的 按鈕 收起來；
  * 老師 專用 tfin.html（在 這台 電腦 登入過 老師看板 才 打得開，跟 t25.html 一樣）照樣 可以 玩、可以 審。
  * 老師 在 審查頁 說「同意」➜ 改成 false、重新 build ＝ 重新 上架。⚡ 現場任務 是 老師 自己 開，不 受 影響。 */
-const HOLD = { 3: true, 4: true };
+const HOLD = { 3: false, 4: false };   /* 2026-12-05 第七十二次：老師「期末 25 題 闖關 暫時 同意 上架」➜ 打開（要 再 收 ＝ 改 回 true 重 build）*/
 const C25 = require('./_c25.js');
 function gateHome(g) {
   const due = `<script>window.FINDUE=${JSON.stringify(DUE[g] || '')}</script>`;

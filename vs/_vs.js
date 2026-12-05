@@ -140,12 +140,12 @@ var VS = (function () {
       fb(k, q, c, ok, p); seq.push([k, q, ok]); });
     pub(); scores();
     var go = function (i) { if (!S || S.over) return; if (i >= seq.length) { if (TOPIC && TOPIC.max && S.r >= TOPIC.max) { send(); endView('🏁 ' + TOPIC.max + ' 題 做完 了！成績 送 給 老師 了。<br>👀 請 看 大螢幕'); return; } setTimeout(round, window.__VSFAST ? 100 : 900); return; }   /* 第七十次：一回 最多 10 題 */
-      var k = seq[i][0], q = seq[i][1], n = seq[i][2] ? 1 : 2, sp = [].slice.call(document.querySelectorAll('#h' + k + ' .vgl .w'));
+      var k = seq[i][0], q = seq[i][1], nOf = function () { return seq[i][2] ? 1 : (RP2() ? 2 : 1); }, sp = [].slice.call(document.querySelectorAll('#h' + k + ' .vgl .w'));
       document.querySelectorAll('.vh').forEach(function (x) { x.classList.toggle('talk', x.id === 'h' + k); });
-      var rep = function (j) { if (j >= n) { go(i + 1); return; } if (q.gl) sayGL(q, k, function () { setTimeout(function () { rep(j + 1); }, 300); }); else say(q.say, sp, function () { setTimeout(function () { rep(j + 1); }, 300); }, q.au); }; rep(0); };
+      var rep = function (j) { if (j >= nOf()) { go(i + 1); return; } if (q.gl) sayGL(q, k, function () { setTimeout(function () { rep(j + 1); }, 300); }); else say(q.say, sp, function () { setTimeout(function () { rep(j + 1); }, 300); }, q.au); }; rep(0); };
     setTimeout(function () { go(0); }, 500);
   }
-  /* 答對頁／答錯頁（🔒 永久 原則 10：逐字 中文、整句 中文 詞 空 一格、唸到 哪 亮到 哪；答錯 唸 兩次、答對 唸 一次）*/
+  /* 答對頁／答錯頁（🔒 永久 原則 10：逐字 中文、整句 中文 詞 空 一格、唸到 哪 亮到 哪；答錯 預設 唸 一次（〔🔁 唸 2 次〕可以 開）、答對 唸 一次）*/
   function fb(k, q, c, ok, p) {
     var gl = q.gl ? glHTML(q) : '<div class="vgl en">' + q.ag.map(function (x) { return '<span class="w"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') + '</div><div class="vaz keepsp">' + esc(q.az) + '</div>';
     var h = $('#h' + k);
@@ -153,7 +153,9 @@ var VS = (function () {
     h.innerHTML = ok ? '<div class="vfh">✅ 答對 了！<b>＋' + p + '</b>' + (S.cur.first === k + 1 && S.side[1 - k] ? '<i>⚡ 搶先！</i>' : '') + (c.rc ? '<i>✨ 學會 了！</i>' : '') + '</div>' + gl
       : '<div class="vfh">' + (c.pick == null ? '⏰ 時間 到' : '❌ 再 想 一下') + '</div>' +
         (c.pick != null ? '<div class="vme en"><span>你 選 的</span><s>' + (q.dg ? esc(c.my || '') : q.html ? q.o[c.pick] : esc(q.o[c.pick])) + '</s></div>' + (q.h[c.pick] ? '<div class="vwhy">💡 ' + esc(q.h[c.pick]) + '</div>' : '') : '') +
-        '<div class="vok">✅ 正確 答案</div>' + gl + '<div class="vnext">🔁 等一下 會 換 一個 字 再 考 一次</div>';
+        '<div class="vok">✅ 正確 答案</div>' + gl + '<div class="vnext">🔁 等一下 會 換 一個 字 再 考 一次 ' + RP2BTN() + '</div>';
+    /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光；預設 唸 1 次＋〔🔁 唸 2 次〕（score/_kw.js）*/
+    if (!ok) { KWM(h.querySelector('.vme s'), h.querySelectorAll('.vgl .w')); var rb = h.querySelector('.rp2'); if (rb) rb.onclick = function () { var on = !RP2(); RP2(on); document.querySelectorAll('.rp2').forEach(function (x) { x.classList.toggle('on', on); }); }; }
     /* 2026-12-03 第七十一次：直立 iPad 半邊 放不下（對話 兩 行＋你 選 的＋💡）➜ 只有 放不下 時 才 縮小 一階、兩階 */
     ['t1', 't2'].forEach(function (t) { if (h.scrollHeight > h.clientHeight + 2) h.classList.add(t); });
   }

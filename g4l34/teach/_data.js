@@ -41,7 +41,9 @@ var M_ = function () { return t("'m", '是', ICON.is, { tight: 1 }); };
 var RE_ = function () { return t("'re", '是', ICON.is, { tight: 1 }); };
 var ONE = function (tk, kind) { return { type: 'sent', one: 1, tk: tk, kind: kind }; };
 var WHERE = function (o) { return t('Where', '在哪裡', '🔎', o); };
-var IN = function () { return t('in', '在', '📍'); };
+/* 第七十二次 1(6)：in 的 圖示 原本 📍 像 棒棒糖 ➜ 自己 畫：一間 房子，黃色 的 人 在 裡面 ＝ 在…裡面 */
+var INIC = '<svg viewBox="0 0 44 40" aria-hidden="true" style="width:1.15em;height:1.05em;vertical-align:middle"><path d="M4 17 L22 3 L40 17" fill="none" stroke="#8FD0FF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="15" width="28" height="22" rx="2.5" fill="#173049" stroke="#8FD0FF" stroke-width="3.6"/><circle cx="22" cy="22" r="3.6" fill="#FFD24A"/><path d="M16.5 34 Q22 25 27.5 34 Z" fill="#FFD24A"/></svg>';
+var IN = function () { return t('in', '在', INIC); };
 var THE = function () { return t('the', '這間', '👉'); };
 var NM = function (en, ic, hl) { return t(en, en, ic, { hl: hl }); };
 var KEN = function () { return NM('Ken', ICON.ken, HL.he); };
@@ -75,7 +77,7 @@ var mor = function (S0, be, ri, tail, end, use) {
 };
 var DONT = function () { return t("don't", '沒有', '🚫'); };
 var DO = function (o) { return t('do', '有', '✅', o); };
-var NOT = function (o) { return t('not', '不', '🚫', o); };
+var NOT = function (o) { var x = t('not', '不', '🚫'); if (o) for (var k in o) x[k] = o[k]; return x; };
 var CON = [
   mor(function () { return WHERE(); }, IS, 'i', S_, Q, 'is 的 i 不見了 ➜ 換成 ’'),
   mor(function () { return S('I'); }, AM, 'a', M_, DOT, 'am 的 a 不見了 ➜ 換成 ’'),
@@ -84,11 +86,21 @@ var CON = [
   mor(function () { return S('she', 'She'); }, IS, 'i', S_, DOT, 'is 的 i 不見了 ➜ 換成 ’')
 ];
 /* do not ＝ don’t：not 的 o 不見了 ➜ ’（don’t 是 一個 字）*/
-var DONTM = { type: 'morph', rows: 1, a: [S('I'), DO(), NOT({ ri: 'o' }), BL(), DOT()], b: [S('I'), DONT(), BL(), DOT()], say: "I don't",
-  scene: SLOW('I do not', 'I don’t', 'not 的 o 不見了 ➜ 換成 ’；don’t ＝ 沒有') };
+/* 第七十二次 1(1)：I do not 這一課 ＝「我 沒有」➜ do 下面 不 寫 字、not 下面 ＝ 沒有（原本「有」「不」拼 起來 看不懂）；
+   另外 一種 意思「我 不」放 在 下一張 比較 卡 */
+var DONTM = { type: 'morph', rows: 1, a: [S('I'), t('do', '', '', { gl0: 1 }), NOT({ ri: 'o', zh: '沒有' }), BL(), DOT()], b: [S('I'), DONT(), BL(), DOT()], say: "I don't",
+  scene: SLOW('I do not', 'I don’t', 'not 的 o 不見了 ➜ 換成 ’；這一課 don’t ＝ 沒有') };
+/* don’t 的 兩 種 意思（這一課 ＝ 沒有；別 的 句子 ＝ 不）*/
+var DONT2 = { type: 'cmp', title: 'don’t ＝ 沒有／不',
+  rows: [[S('I'), kw(t("don't", '沒有', '🚫')), t('have', '養', '🤲'), t('a', '一隻', '1️⃣'), PET('cat'), DOT()], [S('I'), kw(t("don't", '不', '🚫')), t('know', '知道', '🤔'), DOT()]] };
+/* 第七十二次 1(10)：老師「You have a dog. ➜ Do you have a dog? 必須 是 最 好玩 最 有趣 的 變身 學習 動畫，一看 就 秒懂、永生 不忘」
+   ➜ 🪄 魔法 變身 秀（lesson/_magic.js）：直述句 ➜ 🎩 變出 Do ➜ Do 跳 到 最 前面 ➜ Y 變 y ➜ . 變 ? ➜ 🪞 嗎 飛 到 中文 最 後面 ➜ ↗ 唸 問句 ➜ 魔法 公式；可以 換 寵物、🐢 慢慢 變 */
+var DOSW = { type: 'show', fn: 'doq', kind: '🪄 魔法 變身', say: 'You have a dog. Do you have a dog?',
+  pets: ['dog', 'cat', 'bird', 'rabbit', 'turtle'].map(function (p) { return [p, PZ[p], '一隻', PE[p], '<svg viewBox="0 0 200 130" aria-hidden="true">' + ART.SCENE['pt_' + p] + '</svg>']; }),
+  lines: [[S('you', 'You'), t('have', '養', ''), t('a', '一隻', ''), PET('dog'), DOT()], [t('Do', '嗎', ''), S('you'), t('have', '養', ''), t('a', '一隻', ''), PET('dog'), Q()]].concat(['cat', 'bird', 'rabbit', 'turtle'].map(function (p) { return [PET(p)]; })) };
 var CMPC = [{ type: 'cmp', title: 'I’m ／ You’re ／ He’s ／ She’s',
   rows: [[kw(S('I')), kw(M_()), BL(), DOT()], [kw(S('you', 'You')), kw(RE_()), BL(), DOT()], [kw(S('he', 'He')), kw(S_()), BL(), DOT()], [kw(S('she', 'She')), kw(S_()), BL(), DOT()]] }];
-var TAB1 = CON.concat(CMPC, [DONTM]);
+var TAB1 = CON.concat(CMPC, [DONTM, DONT2]);
 
 /* ════════ 分頁 2 第三課 直述句：誰 ＋ 是 ＋ 在 這間 ＋ 房間 ════════ */
 var L3 = [
@@ -150,22 +162,27 @@ var QA4 = [
 ];
 var HAVES = { type: 'sent', zh: '我 養 一隻 狗。', slot: 'pet', tk: [S('I'), HAVE(), A(), PETS('dog'), DOT()] };
 var TAB4B = ['dog', 'cat', 'bird', 'rabbit', 'turtle', 'fish'].map(function (p) { return ONE([PET(p)], '單字'); })
-  .concat([ONE([HAVE()], '單字'), ONE([YES()], '單字'), ONE([NO()], '單字'), HAVES, DONTM]).concat(QA4);
-var TAB4A = [HAVES, DONTM].concat(QA4);
+  .concat([ONE([HAVE()], '單字'), ONE([YES()], '單字'), ONE([NO()], '單字'), HAVES, DOSW, DONTM, DONT2]).concat(QA4);
+var TAB4A = [HAVES, DOSW, DONTM, DONT2].concat(QA4);
 
 /* ════════ 分頁 5 ⚠️ 小心 陷阱（錯 的 英文 只 寫 在 上面、劃掉、不 唸；唸 的 是 對 的）════════ */
-var TRAP = function (bad, good, zh, why) {
-  return { type: 'focus', eqRow: 1, kind: '⚠️ 小心 陷阱', title: '✗ <s class="wrong">' + bad + '</s><i class="tp"></i>', rows: [[good, zh, '✅']], note: why };
+/* 第七十二次 1(11)：老師「學生 看不懂 意思，版面、文字、動線 雜亂」➜ 一張 卡 只 有 三 行、由 上 往 下 看：
+   ① ❌ 錯（錯 的 地方 紅 框；少 了 字 ＝ 紅 框 空格）② ✅ 對（＝ 中文 意思，會 唸）③ 💡 一句話 為什麼。問答 的 陷阱 先 放 問句（👧）。錯 的 英文 不 唸。*/
+var TRAP = function (bad, good, zh, why, q) {
+  return { type: 'focus', eqRow: 1, kind: '⚠️ 小心 陷阱', trap: 1,
+    title: (q ? '<span class="tpq">👧 ' + q + '</span>' : '') + '<span class="tpb"><b class="tpl">❌ 錯</b><span class="tpw">' + bad + '</span></span><i class="tp"></i>',
+    rows: [[good, zh, '✅']], note: '💡 ' + why };
 };
+var X = function (w) { return '<b class="tpx">' + (w || '&nbsp;?&nbsp;') + '</b>'; };
 var TAB5 = [
-  TRAP('Where are you', 'Where are you?', '你 在 哪裡？', '問句 最後 要 有 ?'),
-  TRAP('I’m in kitchen.', 'I’m in the kitchen.', '我 在 廚房。', 'in the 都 要 有'),
-  TRAP('He are in the kitchen.', 'He is in the kitchen.', '他 在 廚房。', 'He 配 is'),
-  TRAP('Yes, I am.', 'Yes, I do.', '是的，我 有。', 'Do you have …? ➜ 回答 Yes, I do.'),
-  TRAP('I have turtle.', 'I have a turtle.', '我 養 烏龜。', '不 可以 少 a'),
+  TRAP('Where are you' + X(), 'Where are you?', '你 在 哪裡？', '問 問題，最後 一定 要 有 ?'),
+  TRAP('I’m in ' + X() + ' kitchen.', 'I’m in the kitchen.', '我 在 廚房。', 'in 後面 要 有 the：in the kitchen'),
+  TRAP('He ' + X('are') + ' in the kitchen.', 'He is in the kitchen.', '他 在 廚房。', 'He 要 配 is'),
+  TRAP('Yes, I ' + X('am') + '.', 'Yes, I do.', '是的，我 有。', 'Do 問 ➜ do 答', 'Do you have a dog?'),
+  TRAP('I have ' + X() + ' turtle.', 'I have a turtle.', '我 養 一隻 烏龜。', '一隻 ＝ a，不 可以 少'),
   { type: 'focus', eqRow: 1, left: 1, kind: '⚠️ 小心 陷阱', title: '✅ 寫完 檢查<i class="tp"></i>',
     rows: [['Where are you?', '你 在 哪裡？', '✅'], ['I’m in the kitchen.', '我 在 廚房。', '✅'], ['He is in the kitchen.', '他 在 廚房。', '✅'], ['Yes, I do.', '是的，我 有。', '✅']],
-    note: '問句 最後 ?、in the 不 可以 少、He 配 is、Do 問 ➜ do 答、I have a ___.' }
+    note: '💡 ? 不 可以 少　in the 不 可以 少　He 配 is　Do 問 ➜ do 答' }
 ];
 
 var TABS1 = [
@@ -180,11 +197,15 @@ var TABS1 = [
 var G3T = require('../../g3l34/teach/_data.js');
 var ALLW = [];
 (function walk(o) { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) { o.forEach(walk); return; }
-  if (typeof o.en === 'string' && !o.blank) ALLW.push(o.en); for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5));
+  if (typeof o.en === 'string' && !o.blank) ALLW.push(o.en);
+  /* 第七十二次 C1：主詞 表（focus）每 一行 的 英文 字 也 要 有 雙語 注音／KK／IPA */
+  if (o.type === 'focus' && o.rows) o.rows.forEach(function (r) { String(r[0]).split(/\s+/).forEach(function (w) { w = w.replace(/[.,?!]/g, '').replace(/’/g, "'"); if (/^[A-Za-z']+$/.test(w)) w.split(/(?=')/).forEach(function (x) { ALLW.push(x); }); }); });
+  for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5));
 var CZ = require('../../lesson/_cardzy.js')(ALLW);
-var FIX = G3T.mkFix(CZ.HTML);
+var MAGIC = require('../../lesson/_magic.js');
+var FIX = G3T.mkFix(CZ.HTML + MAGIC.HTML);
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '四年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
-var CSS = G3T.baseCSS + CZ.CSS;
+var CSS = G3T.baseCSS + CZ.CSS + MAGIC.CSS;
 var ALL = [].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5);
 
 module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX,

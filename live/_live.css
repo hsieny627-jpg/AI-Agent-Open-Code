@@ -763,3 +763,16 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 .pmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
 .pmb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:72px;padding:8px 14px;border-radius:18px;border:3px solid rgba(255,255,255,.25);background:#14183A;color:#fff;text-align:left;cursor:pointer}
 .pmb b{font-size:22px}.pmb small{font-size:17px;color:#BFD0FF}.pmb.on{background:#FFD54A;color:#2A1B00;border-color:#fff}.pmb.on small{color:#5A3B00}
+
+/* 2026-12-05 第七十二次 D：🔎 搜尋＋📁 資料夾 */
+.crfd{display:flex;flex-direction:column;gap:12px;margin:4px 0 14px}
+.crq{display:flex;align-items:center;gap:10px;font-size:clamp(24px,2.4vw,34px);background:#0E1433;border:3px solid #4F5FB0;border-radius:18px;padding:6px 16px;max-width:980px}
+.crq input{flex:1;min-height:52px;font-size:clamp(22px,2.1vw,30px);font-family:inherit;background:transparent;border:0;outline:0;color:#fff}
+.crq:focus-within{border-color:#FFD24A;box-shadow:0 0 0 4px rgba(255,210,74,.25)}
+.crfdr .crfdb{min-height:56px;font-size:clamp(20px,1.9vw,28px);font-weight:900;border-radius:16px}
+.crfdr .crfdb.on{background:#FFD24A;color:#2A1A00;border-color:#FFD24A}
+.crnone{font-size:clamp(20px,2vw,28px);color:#FFD24A}
+#crsrow [hidden]{display:none!important}
+#vstp [hidden]{display:none!important}
+.crxb .crq,.sbox>.crq{margin:0 0 12px}
+.crq{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;width:100%;box-sizing:border-box;min-height:0!important}.crq input{min-width:0;width:auto;text-align:left}

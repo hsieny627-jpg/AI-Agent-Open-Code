@@ -102,10 +102,13 @@ button{font-family:inherit;color:inherit;background:none;border:0;padding:0;
  color:var(--ok);animation-delay:.55s;box-shadow:0 0 40px rgba(57,217,138,.22)}
 .mcmp .mi{flex:0 0 auto;font-size:.8em}
 .mcmp .mar{font-size:clamp(20px,3.4vh,34px);color:#4A4A4A;line-height:1;opacity:0;animation:mIn .4s ease .4s forwards}
-.mcmp .x{border-radius:8px;padding:0 .12em;background:rgba(255,94,94,.28);color:#fff;
+.mcmp .x{border-radius:8px;padding:0 .12em;background:#E53935;color:#fff;box-shadow:0 0 0 .06em #fff;
  text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:.1em}
-.mcmp .f{border-radius:8px;padding:0 .12em;background:var(--gold);color:#000;
- display:inline-block;animation:mFix 1.1s ease-in-out 1s 2}
+.mcmp .f{border-radius:8px;padding:0 .12em;background:#FFD400;color:#2A1A00;box-shadow:0 0 0 .07em #fff,0 0 .45em .1em rgba(255,212,0,.9);
+ display:inline-block;animation:mFix 1.1s ease-in-out 1s 2,mGlw 1.2s ease-in-out 3.2s infinite}
+@keyframes mGlw{50%{box-shadow:0 0 0 .07em #fff,0 0 .8em .25em rgba(255,212,0,1)}}
+.rp2{min-height:48px;padding:4px 16px;border-radius:14px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-weight:900;font-size:clamp(18px,2.6vh,24px);font-family:inherit;cursor:pointer}
+.rp2.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}
 @keyframes mFix{0%,100%{transform:none}50%{transform:scale(1.18)}}
 .mw{font-size:clamp(19px,3.4vh,34px);color:var(--fg);text-align:center;line-height:1.4;max-width:32ch;
  opacity:0;animation:mIn .45s ease 1s forwards}

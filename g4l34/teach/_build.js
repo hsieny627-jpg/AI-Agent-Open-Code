@@ -20,6 +20,8 @@ D.ALL.filter(c => c.type === 'cmp').forEach(c => c.rows.concat(c.ex || []).forEa
 /* 縮寫 變身（morph）：第 ① 拍 唸 上面（空格 不 唸）、第 ④ 拍 唸 下面 */
 D.ALL.filter(c => c.type === 'morph').forEach(c => { T.push(spoken(c.a), c.say || spoken(c.b)); });
 
+/* 第七十二次：🪄 魔法 變身 秀（show）：每 一種 寵物 的 直述句、問句＋Do */
+D.ALL.filter(c => c.type === 'show').forEach(c => { T.push('Do'); c.pets.forEach(p => T.push('You have a ' + p[0] + '.', 'Do you have a ' + p[0] + '?')); });
 /* 不會 唸 到 的 不 做：① 有 空格 的 整句（I am ______.：網頁 唸 的 是 I am）② 秒懂 重點 表 一整串（這一頁 一行 一行 唸，見 _data.js 的 FIX）*/
 const focusJoin = new Set();
 D.ALL.filter(c => c.type === 'focus' && c.rows.length > 1).forEach(c => { const s = c.rows.map(r => String(r[0]).replace(/[➜…]/g, ' '));

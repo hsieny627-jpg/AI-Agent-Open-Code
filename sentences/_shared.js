@@ -16,7 +16,7 @@
  *   ⬇
  *   ✅ 正確答案（最大、綠色、粗體，改對的那幾個字金色閃）＋ 🔊 發音
  *   💡 為什麼（一句話）
- * ① 一進來**倒數 8 秒**，這 8 秒不能跳過；正確答案的英文**自動唸 3 次**。
+ * ① 一進來**倒數 8 秒**，這 8 秒不能跳過；正確答案的英文**自動唸 1 次**（2026-12-05 第七十二次 C2：預設 1 次，〔🔁 唸 2 次〕開了 唸 2 次；以前 3 次）。
  * ② 🔊 發音：自己再聽。
  * ③ ⭐ 加分：再倒數 8 秒（再看仔細一點）➜ 出一題**字放大的類似題** ➜ 答對拿「原題分數 ✕ 2」；
  *    還是答錯 ➜ 再給一次錯題分析，一樣可以按 ⭐ 加分。
@@ -50,10 +50,13 @@ const MISSCSS = `
  color:var(--ok);animation-delay:.55s;box-shadow:0 0 40px rgba(57,217,138,.22)}
 .mcmp .mi{flex:0 0 auto;font-size:.8em}
 .mcmp .mar{font-size:clamp(20px,3.4vh,34px);color:#4A4A4A;line-height:1;opacity:0;animation:mIn .4s ease .4s forwards}
-.mcmp .x{border-radius:8px;padding:0 .12em;background:rgba(255,94,94,.28);color:#fff;
+.mcmp .x{border-radius:8px;padding:0 .12em;background:#E53935;color:#fff;box-shadow:0 0 0 .06em #fff;
  text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:.1em}
-.mcmp .f{border-radius:8px;padding:0 .12em;background:var(--gold);color:#000;
- display:inline-block;animation:mFix 1.1s ease-in-out 1s 2}
+.mcmp .f{border-radius:8px;padding:0 .12em;background:#FFD400;color:#2A1A00;box-shadow:0 0 0 .07em #fff,0 0 .45em .1em rgba(255,212,0,.9);
+ display:inline-block;animation:mFix 1.1s ease-in-out 1s 2,mGlw 1.2s ease-in-out 3.2s infinite}
+@keyframes mGlw{50%{box-shadow:0 0 0 .07em #fff,0 0 .8em .25em rgba(255,212,0,1)}}
+.rp2{min-height:48px;padding:4px 16px;border-radius:14px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-weight:900;font-size:clamp(18px,2.6vh,24px);font-family:inherit;cursor:pointer}
+.rp2.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}
 @keyframes mFix{0%,100%{transform:none}50%{transform:scale(1.18)}}
 .mw{font-size:clamp(19px,3.4vh,34px);color:var(--fg);text-align:center;line-height:1.4;max-width:32ch;
  opacity:0;animation:mIn .45s ease 1s forwards}
@@ -482,18 +485,22 @@ function mEl(){
   m.addEventListener('click',function(e){
    var t=e.target,b=t.closest?t.closest('button'):null;if(!b)return;
    if(b.classList.contains('say')){var t=b.getAttribute('data-say');say(t,null,{hl:gHL(t)});return}
+   if(b.classList.contains('rp2')){var on=!mRP2();mRP2(on);b.classList.toggle('on',on);if(on&&MS&&MS.sayT&&!MS.rd&&MS.k&&MS.k()===1){var t2=MS.sayT;MS.rd=1;say(t2,null,{hl:gHL(t2),done:function(){if(MS)MS.rd=0}})}return}
    if(b.classList.contains('bon')){missBonus();return}
    if(b.classList.contains('nxt')){missHide(true);return}
    if(b.hasAttribute('data-ok'))missPick(b);
   })}
  return m;
 }
-/* 正確答案的英文自動唸 3 次（使用者 2026-09-25 指定），頁面關掉就停 */
+/* 正確答案的英文自動唸：預設 1 次、〔🔁 唸 2 次〕開了 2 次（2026-12-05 第七十二次 C2；以前 3 次），頁面關掉就停 */
+/* 2026-12-05 第七十二次 C2（老師）：正確 答案 預設 只 唸 1 次；〔🔁 唸 2 次〕開了 ＝ 唸 2 次（記 在 這 台 平板 fbrep2，全站 一樣）*/
+function mRP2(v){try{if(v!==undefined)localStorage.setItem('fbrep2',v?'1':'');return localStorage.getItem('fbrep2')==='1'}catch(e){return false}}
+function mRP2B(){return '<button class="rp2'+(mRP2()?' on':'')+'" type="button">🔁 唸 2 次</button>'}
 function mSay3(t){
  if(!/[A-Za-z]/.test(t))return;
- var k=0,my=MS;
- var go=function(){if(MS!==my||!missOn()||k>=3)return;k++;
-  say(t,null,{keep:k>1?1:0,hl:gHL(t),done:function(){setTimeout(go,650)}})};
+ var k=0,my=MS;MS.sayT=t;MS.k=function(){return k};
+ var go=function(){if(MS!==my||!missOn()||k>=(mRP2()?2:1))return;k++;my.rd=1;
+  say(t,null,{keep:k>1?1:0,hl:gHL(t),done:function(){my.rd=0;setTimeout(go,650)}})};
  setTimeout(go,700);
 }
 function mCount(n,fn){
@@ -525,14 +532,14 @@ function mRead(reread){
   (p.tr?'<div class="mtr">整句：<b>'+mEsc(p.tr)+'</b></div>':'')+
   (o.why?'<div class="mw">💡 '+ap(o.why)+'</div>':'')+
   (mCan()?mStrip4(reread?1:null):'')+
-  '<div class="mft" id="mft">'+(p.st?'<button class="say" data-say="'+mEsc(p.st).replace(/"/g,'&quot;')+'">🔊 發音</button>':'')+
+  '<div class="mft" id="mft">'+(p.st?'<button class="say" data-say="'+mEsc(p.st).replace(/"/g,'&quot;')+'">🔊 發音</button>':'')+mRP2B()+
    '<span class="mcd" id="mcdn">'+MISSN+'</span></div></div>';
  m.scrollTop=0;m.classList.add('on');
  mSay3(o.sp!=null?o.sp:(/[A-Za-z]{2}/.test(p.ans)?p.ans:((gSrc(o)||{}).en||'')));
  mCount(MISSN,function(){
   if(reread){mQuiz();return}
   var f=document.getElementById('mft');if(!f)return;
-  f.innerHTML=(p.st?'<button class="say" data-say="'+mEsc(p.st).replace(/"/g,'&quot;')+'">🔊 發音</button>':'')+
+  f.innerHTML=(p.st?'<button class="say" data-say="'+mEsc(p.st).replace(/"/g,'&quot;')+'">🔊 發音</button>':'')+mRP2B()+
    (mCan()?'<button class="bon">⭐ 加分</button>':'')+'<button class="nxt">▶ 繼續</button>';
  });
 }

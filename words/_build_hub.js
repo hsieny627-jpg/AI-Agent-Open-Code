@@ -222,7 +222,7 @@ ${require('../score/_client.js').home(0, '', 'school', 1)}
 </header>
 
 <main id="hub">
-${require('./_grades').GRADES.map(G => require('./_grades').rows(G, '', 1).replace('年級首頁 ➜</a>', '年級首頁 ➜</a> <a class="h25 c25" href="go25/index.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">📱 25 題 闖關 QR ➜</a> <a class="h25 hfin cfin' + (/三/.test(G.g) ? 3 : 4) + '" href="go25/fin.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">🏁 期末 25 題 闖關 QR ➜</a>' + (/三/.test(G.g) ? ' <a class="l34" href="g3l34/index.html">📗 第三、四課 句型 動畫＋25 題 ➜</a>' : ''))).join('\n')}
+${require('./_grades').GRADES.map(G => require('./_grades').rows(G, '', 1).replace('年級首頁 ➜</a>', '年級首頁 ➜</a> <a class="h25 c25" href="go25/index.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">📱 25 題 闖關 QR ➜</a> <a class="h25 hfin cfin' + (/三/.test(G.g) ? 3 : 4) + '" href="go25/fin.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">🏁 期末 25 題 闖關 QR ➜</a>' + (/三/.test(G.g) ? ' <a class="l34" href="g3l34/index.html">📗 第三、四課 句型 動畫＋25 題 ➜</a>' : ' <a class="l34" href="g4l34/index.html">🏠 第三、四課 句型 動畫＋25 題 ➜</a>'))).join('\n')}
 <section class="gr phm"><h2>🔤 自然發音 Phonics Master</h2><div class="phg">
 <a class="bkbig" href="phonics/games.html?book=3">📗 三年級 第三、四課 單字</a><a class="bkbig" href="phonics/games.html?book=4">📗 四年級 第三、四課 單字</a>
 <a href="phonics/index.html">🃏 字卡</a><a href="phonics/sounds.html">🔤 字母 和 聲音（44 音 字卡）</a><a href="phonics/games.html">🎮 CVC 遊戲</a>

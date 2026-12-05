@@ -62,7 +62,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
         const o = document.getElementById('mgo'), t = o ? o.textContent : ''; await new Promise(s => setTimeout(s, 900)); return { t: t.slice(0, 120), tier: R.mg[0], sc: R.score - sc0, k: R.k }; });
       ok(/魔法/.test(win.t) && (win.tier === 3 || win.tier === 4) && win.sc >= 300, tag + ' 🎧 寫對 又 整齊 ＝ 💎／🌈 魔法＋積分 ' + JSON.stringify(win));
       const lose = await p.evaluate(async () => { await new Promise(s => setTimeout(s, 1500)); if (R.k < 1) return { k: R.k }; miss('draw'); await new Promise(s => setTimeout(s, 300)); const t = document.getElementById('fbx').textContent; return { k: R.k, mg: R.mg[R.k], no: /沒有 魔法 獎勵/.test(t), n3: document.querySelectorAll('#n3 span').length, pic: /🐷|🐶|🐟/.test(t) }; });
-      ok(lose.mg === 0 && lose.no && lose.n3 === 2, tag + ' 🎧 寫錯 ＝ 💨 沒有 獎勵＋答錯頁 只 唸 2 次 ' + JSON.stringify(lose));
+      ok(lose.mg === 0 && lose.no && lose.n3 === 1, tag + ' 🎧 寫錯 ＝ 💨 沒有 獎勵＋答錯頁 預設 只 唸 1 次（第七十二次 C2） ' + JSON.stringify(lose));
       ok(!errs.length, tag + ' 字母 書寫 JS 例外 ' + errs.slice(0, 2).join(' | '));
       await ctx.close(); }
     /* ④ 答錯頁：只 唸 2 次＋卡住 保險＋解碼 先 唸 放錯 的 字 */
@@ -75,7 +75,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
         if (site === 'g3mid') { start(0); await new Promise(s => setTimeout(s, 900)); miss(null); } else { start(GM.filter(g => g.id === 'm4')[0].id); await new Promise(s => setTimeout(s, 900)); pick(-1); }
         const box = site === 'g3mid' ? '#fb' : '#wf'; let seen = 0; for (let k = 0; k < 60; k++) { await new Promise(s => setTimeout(s, 200)); if (document.querySelector(site === 'g3mid' ? '#fbn' : '#wfn')) { seen = Date.now() - t0; break; } }
         return { n3: document.querySelectorAll('#n3 span').length, seen, on: document.querySelector(box) && document.querySelector(box).classList.contains('on') }; }, site).catch(e => ({ err: String(e) }));
-      ok(r.n3 === 2 && r.seen > 0 && r.seen < 9000, tag + ' ' + site + ' 答錯頁：只 唸 2 次＋聲音 卡住 也 要 出〔▶ 下一題〕 ' + JSON.stringify(r));
+      ok(r.n3 === 1 && r.seen > 0 && r.seen < 9000, tag + ' ' + site + ' 答錯頁：預設 只 唸 1 次（第七十二次 C2）＋聲音 卡住 也 要 出〔▶ 下一題〕 ' + JSON.stringify(r));
       ok(!errs.length, tag + ' ' + site + ' 答錯頁 JS 例外 ' + errs.slice(0, 2).join(' | '));
       await ctx.close(); }
     /* 解碼 答錯 的 唸 法（聲音 正常 結束）*/

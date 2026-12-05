@@ -121,6 +121,8 @@ function rev(m){clearTimeout(S.tm);var r=m.r||{},id=S.id,ok=!!(r.ok&&r.ok[id]),s
     (!ok&&r.ps&&r.ps[id]?'<div class="rps">🐾 寵物 護盾：連對 🔥 沒有 斷！（一場 一次）</div>':'')+ana+
     '<div class="rrk">🏆 總分 '+tot.toLocaleString()+'　｜　第 <b>'+RK.rk+'</b> 名'+(RK.rk>1?'<small>再 '+RK.gap.toLocaleString()+' 分 就 追上 第 '+(RK.rk-1)+' 名！</small>':'<small>你 是 第一名！保持 下去！</small>')+'</div></div>';
   $('#sqr').innerHTML='';
+  /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光（score/_kw.js）*/
+  if(!ok&&typeof KWM==='function')KWM(o.querySelector('.myou span'),o.querySelectorAll('.miss .gls .gw'));
   /* 2026-10-20 第十四次：答對 打魔王 ＝ 平板 上 演 你的 武器 特效（照 武器、寵物、5 碼，每一次 不一樣；沒有 聲音） */
   if(ok&&m.game==='boss'&&typeof RPFX!=='undefined'&&S.me&&S.me.st&&S.me.st.eq.h){var bx=o.querySelector('.rbx');if(bx)setTimeout(function(){var R0=bx.getBoundingClientRect();RPFX.attack(bx,{from:{x:R0.width*.15,y:R0.height*.5},to:{x:R0.width*.85,y:R0.height*.35},w:S.me.st.eq.w,id:S.id,p:S.me.st.eq.p,quick:true,noNum:true})},150)}
   now(ok?'✔ 答對了！👀 看 大螢幕':'📌 看 正確 答案','ok');

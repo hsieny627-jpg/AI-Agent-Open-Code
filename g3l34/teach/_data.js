@@ -223,19 +223,24 @@ var REP = [
    "var r=rs[k++];sayOne(r,r.getAttribute('data-say'),{keep:k>1?1:opt.keep,done:function(){morT.push(setTimeout(nx,380))}})};nx();return}\n" +
    "  if(c.type==='focus'){sayEls(A(c.eqRow?'.fgrid .fa':'.frow .fa'),opt);return}", 1],
   /* ③ 2026-12-03 直立 iPad：表、陷阱 卡 的 每 一格 一開始 是 縮小 0.7 倍 藏著（.fh），唸到 的 那 一行 又 會 放大 1.14 倍（.fa.spk，出現 時 還 會 彈 一下）➜ 排版 時 用「真正 的 大小」量，而且 英文 那 一格 先 留 1.18 倍 的 空間，才 不會 壓到 翻頁 箭頭 */
-  ["  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;\n    if(r.left<mn)mn=r.left;if(r.right>mx)mx=r.right});",
-   "  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;\n    var L=r.left,R=r.right;if(x.parentNode&&x.parentNode.classList&&x.parentNode.classList.contains('fgrid')){var c=(L+R)/2,hw=x.offsetWidth*(x.classList.contains('fa')?1.18:1)/2;L=c-hw;R=c+hw}\n    if(L<mn)mn=L;if(R>mx)mx=R});", 1]
+  ["  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*,.mqrow>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;\n    if(r.left<mn)mn=r.left;if(r.right>mx)mx=r.right});",
+   "  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*,.mqrow>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;\n    var L=r.left,R=r.right;if(x.parentNode&&x.parentNode.classList&&x.parentNode.classList.contains('fgrid')){var c=(L+R)/2,hw=x.offsetWidth*(x.classList.contains('fa')?1.18:1)/2;L=c-hw;R=c+hw}\n    if(L<mn)mn=L;if(R>mx)mx=R});", 1]
 ];
 var TP = '<script>/* 老師 2026-12-03 第 2-(4)-6 點：句點、問號 緊 靠 最後 一個 字母。上面 那個 字 的 中文 比 英文 寬（例：OK ＝ 還好的）時，把 英文 旁邊 空 的 那 一段 收 回來；下面 的「。」「？」跟著 中文 走，不 疊 在 一起 */\n(function(){var PU=/^[.?,!]$/;function tp(){var cd=document.getElementById(\'card\');if(!cd)return;[].forEach.call(cd.querySelectorAll(\'.tk.tight\'),function(t){if(!PU.test(t.getAttribute(\'data-w\')||\'\'))return;t.style.marginLeft=\'\';var z=t.querySelector(\'.zh\');if(z)z.style.transform=\'\';var pv=t.previousElementSibling;if(!pv||!pv.classList||!pv.classList.contains(\'tk\'))return;var en=pv.querySelector(\'.en\');if(!en||!en.offsetWidth)return;var cs=getComputedStyle(pv),s=(pv.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-en.offsetWidth)/2;if(s<=.5)return;var base=parseFloat(getComputedStyle(t).marginLeft)||0;t.style.marginLeft=(base-s).toFixed(1)+\'px\';var pz=pv.querySelector(\'.zh\'),zs=pz&&pz.offsetWidth?Math.max(0,(pz.offsetWidth-en.offsetWidth)/2):0;if(z&&zs>.5)z.style.transform=\'translateX(\'+zs.toFixed(1)+\'px)\'})}var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;tp()})}var cd=document.getElementById(\'card\');if(cd&&window.MutationObserver)new MutationObserver(later).observe(cd,{childList:true,subtree:true,attributes:true,attributeFilter:[\'class\']});addEventListener(\'resize\',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);later()})();</script>';
 /* 第七十次 第 2 點：右上角〔無〕〔雙語注音〕〔KK〕〔IPA〕（lesson/_cardzy.js；每 一張 卡 的 每 一個 英文 字）*/
 var ALLW = [];
 (function walk(o) { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) { o.forEach(walk); return; }
-  if (typeof o.en === 'string' && !o.blank) ALLW.push(o.en); for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7));
+  if (typeof o.en === 'string' && !o.blank) ALLW.push(o.en);
+  /* 第七十二次 C1：主詞 表（focus）每 一行 的 英文 字 也 要 有 雙語 注音／KK／IPA */
+  if (o.type === 'focus' && o.rows) o.rows.forEach(function (r) { String(r[0]).split(/\s+/).forEach(function (w) { w = w.replace(/[.,?!]/g, '').replace(/’/g, "'"); if (/^[A-Za-z']+$/.test(w)) w.split(/(?=')/).forEach(function (x) { ALLW.push(x); }); }); });
+  for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7));
 var CZ = require('../../lesson/_cardzy.js')(ALLW);
 /* 第七十一次：四年級 g4l34/teach 也 用 同 一份（mkFix）➜ REP 先 不 放 </body>，各 頁 自己 放 自己 的〔無〕〔雙語注音〕… */
 /* 替換字：整句 中文 是「我 很 矮。」（不是「矮的」）➜ 換 不到 就 換「矮」➜「高」（把 字尾 的「的」拿掉 再 換）*/
 REP.push(["    if(c[k]){c[k]=rep(c[k],oldZh,z)}", "    if(c[k]){var o0=c[k];c[k]=rep(c[k],oldZh,z);if(c[k]===o0&&/的$/.test(oldZh))c[k]=rep(c[k],oldZh.replace(/的$/,''),String(z).replace(/的$/,''))}", 1]);
-var mkFix = function (czHTML) { var RP = REP.concat([['</body>', TP + czHTML + '</body>', 1]]); return function (h) {
+/* 第七十二次 1(9)：〔📑 目次〕搬到 畫面 左上角（分頁 那 一排 的 左邊；金框，最 明顯；不 在 字卡 裡，不 搶 學習 重點，按鈕列 也 不 多 一排）*/
+var TOCMV = '<script>(function(){var t=document.getElementById("tocBtn");if(t){document.body.appendChild(t);t.classList.add("tocbig")}})()</script>';
+var mkFix = function (czHTML) { var RP = REP.concat([['</body>', TP + czHTML + TOCMV + '</body>', 1]]); return function (h) {
   RP.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== r[2]) throw new Error('老師 上課 版：引擎 變了，找不到（' + n + ' 個）' + r[0].slice(0, 60)); h = h.split(r[0]).join(r[1]); });
   return h.split('src="avatars/').join('src="' + G3D + 'avatars/').split('src=\\"avatars/').join('src=\\"' + G3D + 'avatars/');
 }; };
@@ -244,13 +249,21 @@ var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '
 
 /* 這一頁 自己 的 版面：Word 主詞 顏色、第三、四課 的 圖、陷阱 卡 劃掉 的 錯 句 */
 var CSS = G3.CSS + ART.CSS +
-  '.tk.wy .en,.fgrid .fa.wy{background:#FFC000;color:#2B1D00;border-radius:10px;padding:0 .18em}' +
-  '.tk.wg .en,.fgrid .fa.wg{background:#92D050;color:#173300;border-radius:10px;padding:0 .18em}' +
-  '.tk.wg.whe .en,.fgrid .fa.wg.whe{color:#0B3FA8}.tk.wg.wshe .en,.fgrid .fa.wg.wshe{color:#A3007A}' +
+  '.tk.wy .en,.fgrid .fa.wy{background:#FFD84A;color:#2B1D00;border-radius:10px;padding:0 .18em}' +
+  '.tk.wg .en,.fgrid .fa.wg{background:#CDF3A6;color:#173300;border-radius:10px;padding:0 .18em}' +
+  '.tk.wg.whe .en,.fgrid .fa.wg.whe{color:#0036B0}.tk.wg.wshe .en,.fgrid .fa.wg.wshe{color:#8E006C}' +
   '.tk.wp .en,.fgrid .fa.wp{background:#FFCCFF;color:#5A0A44;border-radius:10px;padding:0 .18em}' +
   '.tk.wy .en .sil,.tk.wg .en .sil,.tk.wp .en .sil,.fgrid .fa.wy .sil,.fgrid .fa.wg .sil,.fgrid .fa.wp .sil{color:rgba(0,0,0,.34)}' +
   '.fgrid .fa.wy,.fgrid .fa.wg,.fgrid .fa.wp{margin:.06em 0}' +
   '.focus h2 s.wrong{color:#FF6B6B;text-decoration-thickness:.09em}' +
+  /* 第七十二次 1(11)：小心 陷阱 ＝ 三 行（❌ 錯 ➜ ✅ 對 ➜ 💡 為什麼），一行 一件 事 */
+  '.focus h2 .tpq{display:block;font-size:.72em;color:#BFD8F2;font-weight:700;margin-bottom:.3em}' +
+  '.focus h2 .tpb{display:inline-flex;align-items:center;gap:.4em;padding:.12em .5em .12em .2em;border-radius:.4em;background:rgba(255,80,80,.12);border:2px solid rgba(255,107,107,.55)}' +
+  '.focus h2 .tpl{font-size:.68em;color:#fff;background:#D93030;border-radius:.35em;padding:.06em .4em;white-space:nowrap}' +
+  '.focus h2 .tpw{color:#FFB3B3;white-space:nowrap}' +
+  '.focus h2 .tpx{color:#fff;background:#E0242B;border-radius:.2em;padding:0 .12em;margin:0 .05em;box-shadow:0 0 .3em rgba(255,60,60,.6)}' +
+  '.focus:has(.tpb) .fgrid{margin-top:clamp(10px,2.2vh,26px)}' +
+  '.focus:has(.tpb) .note{font-size:clamp(22px,3.6vh,36px);color:#FFE27A;font-weight:700;margin-top:clamp(12px,2.4vh,28px)}' +
   /* 老師 第 2-(4)-6 點：句點、問號、逗號 靠近 最後 一個 字母（下面 的「。」「？」不 撐 寬 那一格，置中 在 標點 正下方）*/
   '.tk.tight[data-w="."] .zh,.tk.tight[data-w="?"] .zh,.tk.tight[data-w=","] .zh,.tk.tight[data-w="."] .ic,.tk.tight[data-w="?"] .ic,.tk.tight[data-w=","] .ic' +
   '{width:0;display:flex;justify-content:center;overflow:visible;white-space:nowrap}' +
@@ -262,7 +275,20 @@ var CSS = G3.CSS + ART.CSS +
   '@media (max-aspect-ratio:1/1){.focus:has(h2 .tp) .fgrid{grid-template-columns:auto auto;row-gap:clamp(2px,.5vh,6px)}.focus:has(h2 .tp) .fgrid .fb{margin-bottom:clamp(8px,1.8vh,20px)}}' +
   'svg.adj{background:#FFF3E3;box-shadow:0 0 0 2px rgba(255,255,255,.18)}' +
   /* 第七十次：替換字 按鈕 上 的 小 圖 不 蓋到 字 */
-  '.sub svg.scv{margin:0 .3em 0 0!important}';
+  '.sub svg.scv{margin:0 .3em 0 0!important}' +
+  /* 第七十二次 1(8)：字卡 下面 按鈕 的 字 放大（看得 清楚）*/
+  '#bar.cbar .r2 button,#bar.cbar .r2 a,#bar.cbar .r2 .grp button{font-size:clamp(14.5px,2.05vh,18px);padding:clamp(6px,.95vh,9px) clamp(6px,.8vw,11px)}' +
+  '#bar.cbar .r1 button{font-size:clamp(16px,2.3vh,19px)}' +
+  /* 1(9)：〔📑 目次〕畫面 左上角、金框 */
+  '#tocBtn.tocbig{position:fixed;z-index:37;top:calc(var(--safeT,0px) + 6px);left:calc(var(--edge,16px) + var(--safeL,0px));font-size:clamp(18px,2.7vh,23px);font-weight:700;color:#FFE27A;background:#2A2208;border:2px solid #FFD24A;border-radius:14px;padding:clamp(8px,1.2vh,12px) clamp(12px,1.6vw,20px)}' +
+  /* 1(2)：比較 卡 的 中文 放大 */
+  '.cmp .tk .zh{font-size:clamp(23px,4.4vh,42px)}' +
+  /* 1(2) 量測：四 行 的 比較 卡 整張 被 縮 到 一半 以下 ➜ 四 行 的 英文 小 一點，整張 就 不用 縮 那麼 多（中文 實際 看起來 反而 更 大）*/
+  '.cmp .cg:has(>.crow:nth-child(4)) .tk .en{font-size:clamp(30px,6.8vh,58px)}' +
+  /* 1(7)：比較 卡 唸到 的 每 一個 字 都 稍微 放大、稍微 發光（老師 上課 版）*/
+  'body .cmp .tk.spk:not(.kw) .en{transform:scale(1.12);filter:brightness(1.35)}body .cmp .tk.spk:not(.kw) .zh{color:#fff}' +
+  /* 1(5)：一個 字 一張 的 單字 卡，注音 方塊 不 用 那麼 大 */
+  '#card.one .zqz{font-size:.3em}';
 var baseCSS = CSS; CSS = baseCSS + CZ.CSS;
 
 /* 量測、語音 收集 用：全部 的 卡 */

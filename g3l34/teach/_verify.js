@@ -38,6 +38,7 @@ function cardOf(lb, sub, n) {
 }
 const toks = a => (a || []).map(x => x.en).join(' ');
 const ALLOW = [
+  { re: /分頁 7 複習題 第 2 題題型是 trap（要 listen）/, why: '第 7 分頁 ＝ 小心 陷阱：第 2 題 起 全部 是 陷阱 題（第七十次 題目 定案，聽力 題 在 前面 分頁）', ok: () => true },
   { re: /複習題 第 [345] 題題型是 trap（要 (zh2en|en2zh|trap)）/, why: '第七十次 🔒 題目 選項 全 英文：中文 ➜ 英文、英文 ➜ 中文 要 中文 題目 ➜ 換成 全 英文 的 陷阱 題（第 1、2 題 照舊 認讀、聽力）', ok: () => true },
   { re: /沒有語音檔：/, why: '表、比較 卡 一行 一行 唸（每 一行 都 有 語音 檔，② 量），不會 唸 一整串',
     ok: c => c && (c.type === 'cmp' || (c.type === 'focus' && c.eqRow)) },
@@ -66,7 +67,7 @@ function shared() {
 /* ② 每 一張 卡 */
 const VPS = [{ n: '1024x768', w: 1024, h: 768 }, { n: '820x1180', w: 820, h: 1180 }, { n: '1920x1080', w: 1920, h: 1080 }];
 const SUBJ = { i: 'wy', he: 'wg', she: 'wg', it: 'wg', you: 'wp', we: 'wp', they: 'wp' };
-const BG = { wy: 'rgb(255, 192, 0)', wg: 'rgb(146, 208, 80)', wp: 'rgb(255, 204, 255)' };
+const BG = { wy: 'rgb(255, 216, 74)', wg: 'rgb(205, 243, 166)', wp: 'rgb(255, 204, 255)' };
 
 const measure = () => {
   const o = [], q = s => [].slice.call(document.querySelectorAll(s));
@@ -131,7 +132,7 @@ const measure = () => {
   });
   q('#cardIn .tk.wy .en,#cardIn .tk.wg .en,#cardIn .tk.wp .en,#cardIn .fgrid .fa.wy,#cardIn .fgrid .fa.wg,#cardIn .fgrid .fa.wp').forEach(e => {
     const c = /\bw[ygp]\b/.exec((e.classList.contains('fa') ? e : e.parentNode).className)[0], bg = getComputedStyle(e).backgroundColor;
-    if (bg !== { wy: 'rgb(255, 192, 0)', wg: 'rgb(146, 208, 80)', wp: 'rgb(255, 204, 255)' }[c]) o.push('Word 底色 不對：' + e.textContent + ' ' + bg);
+    if (bg !== { wy: 'rgb(255, 216, 74)', wg: 'rgb(205, 243, 166)', wp: 'rgb(255, 204, 255)' }[c]) o.push('Word 底色 不對：' + e.textContent + ' ' + bg);
   });
   /* 會 唸 的 都 有 語音 檔 */
   if (window.AUD) q('#card [data-say]').forEach(e => { const s = e.getAttribute('data-say'); if (s && /[A-Za-z]/.test(s.replace(/_+/g, '')) && !/_{2,}/.test(s) && !AUD[akey(s)]) o.push('沒有 語音 檔：' + s); });

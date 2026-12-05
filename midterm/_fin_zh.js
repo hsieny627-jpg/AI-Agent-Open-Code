@@ -8,6 +8,10 @@ function gxFin(s) {
   if (/\bDo you\b/.test(s)) g['^do'] = '嗎';
   if (/\bin\b/i.test(s) && !/\bcome in\b/i.test(s)) g.in = '在';
   if (/\ba\b/i.test(s)) { g.a = '一隻'; g['a fish'] = '一條'; g['a robot'] = '一個'; g['a _ robot'] = '一個'; g['a ghost'] = '一個'; g['a _ ghost'] = '一個'; g['a house'] = '一間'; g['a _ house'] = '一間'; }
+  /* 2026-12-05 第七十二次 第 3 點：No, I don’t. 的 don’t ＝ 沒有（以前 期中 字典「不要」）；living room ＝ 客廳、dining room ＝ 飯廳（以前「生活 房間」）*/
+  if (/\bdon[’']t\b/i.test(s)) g["don't"] = '沒有';
+  if (/\bliving room\b/i.test(s)) { g['living room'] = '客廳'; g['^room'] = ''; }
+  if (/\bdining room\b/i.test(s)) { g['dining room'] = '飯廳'; g['^room'] = ''; }
   return g;
 }
 function pz(T, i, g) {
@@ -17,6 +21,7 @@ function pz(T, i, g) {
   while (j < T.length && /^[.,?!]+$/.test(T[j])) j++;
   var n1 = n(T[j]), n2 = n(T[j + 1]);
   if (w === 'Do' && g['^do'] !== undefined) return g['^do'];
+  if (k === 'room' && g['^room'] !== undefined && i > 0 && /^(living|dining)$/i.test(String(T[i - 1]))) return g['^room'];
   if (g[k + ' ' + n1] !== undefined) return g[k + ' ' + n1];
   if (g[k + ' _ ' + n2] !== undefined) return g[k + ' _ ' + n2];
   if (k !== 'do' && g[k] !== undefined) return g[k];

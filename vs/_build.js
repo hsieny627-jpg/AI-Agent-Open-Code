@@ -128,6 +128,7 @@ ${CL.home(0, '../', 'school')}
 <script>var VSBANK=${J(D.BANK)},VSAUD=${J(AUD)};
 ${fs.readFileSync(path.join(ROOT, 'live', '_db.js'), 'utf8')}
 ${fs.readFileSync(path.join(ROOT, 'live', '_xlive_rt.js'), 'utf8')}
+${require('../score/_kw.js').JS}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
 VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;

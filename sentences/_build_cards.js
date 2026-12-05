@@ -507,6 +507,17 @@ body.hastabs #stage{padding-top:calc(var(--safeT) + var(--tabH,48px) + clamp(26p
  text-shadow:0 0 14px rgba(255,255,255,.75),0 0 30px rgba(159,180,200,.55)}
 .ms.spk{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,210,74,.55),0 0 26px rgba(255,210,74,.35)}
 .tk.spk .zh{color:#DCEAF7}
+/* 2026-12-05 第七十二次 1(7)：唸到 的 字，它 的 中文 也 稍微 放大、稍微 發光（只 留 中文 的 時候 一眼 看到 唸到 哪裡）*/
+.tk .zh{transition:transform .16s ease,text-shadow .16s ease}
+.tk.spk .zh{transform:scale(1.08);text-shadow:0 0 .3em rgba(220,234,247,.45)}
+#card.no-en .tk.spk .zh{transform:scale(1.16);color:#fff;text-shadow:0 0 .35em rgba(255,255,255,.6)}
+/* 2026-12-05 第七十二次 1(7)：比較 卡 唸到 哪 一句，那 一句 左邊 一個 金色 箭頭 */
+.cmp .crow{position:relative}
+/* 量測：第一個 字 很 窄（I）的 時候，下面 的 圖 比 字 寬，字 被 置中 ➜ 第一個 字母 沒 對齊 ➜ 第一個 字 下面 的 圖 不 撐 寬（還是 置中 在 字 正下方）*/
+.cmp .crow .line>.tk:first-child>.ic{width:0;display:flex;justify-content:center;overflow:visible;white-space:nowrap}
+.cmp .crow::before{content:'\u279C';position:absolute;left:-1.2em;top:.1em;font-size:clamp(24px,4.4vh,44px);line-height:1;color:var(--gold,#FFD24A);opacity:0;transform:translateX(-.3em);transition:opacity .2s,transform .25s;text-shadow:0 0 .3em rgba(255,210,74,.7);pointer-events:none}
+.cmp .crow.rdg::before{opacity:1;transform:none;animation:rdgA 1s ease-in-out infinite}
+@keyframes rdgA{50%{transform:translateX(.14em)}}
 .sbub.spk{transform:scale(1.08);box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(255,210,74,.4)}
 
 /* ── 📑 目次（使用者 2026-09-24 指定）：按了才蓋上來，平常完全不佔版面、不擋句子 ── */
@@ -896,6 +907,9 @@ function draw(dir){
       c.rows.map(function(r){return crow(r,rn++,0)}).join('')+
       (c.ex&&c.ex.length?'<div class="cexl">例句</div>'+c.ex.map(function(r){return crow(r,rn++,1)}).join(''):'')+
       '</div><button class="swapbtn" id="cmpGo">🔁 再唸一次</button></div>';
+  } else if(c.type==='show'){
+    /* 2026-12-05 第七十二次：🪄 魔法 變身 秀（程式 在 lesson/_magic.js，頁面 自己 塞 進來；資料 有 寫 才 開）*/
+    kind=c.kind||'🪄 魔法 變身';h='<div class="shw" id="shw"></div>';
   } else if(c.type==='swap'||c.type==='swapdemo'){
     kind=c.type==='swap'?'變身術':'秒懂重點';
     c._cur=c._cur||'st';
@@ -921,6 +935,8 @@ function draw(dir){
   if(c.type==='eq')playEq();
   if(c.type==='echo')playEcho();
   if(c.type==='pair')playPair();
+  if(c.type==='show'&&window.SHOW&&SHOW[c.fn]){var shI=i,shA={fit:fit,T:function(f,ms){morT.push(setTimeout(function(){if(i===shI)f()},ms))}};
+    c._restart=function(){if(i!==shI)return;clearAnim();SHOW[c.fn]($('#shw'),c,shA)};SHOW[c.fn]($('#shw'),c,shA)}
   if(c.type==='swapdemo'){demoN=0;demoT=setTimeout(function(){doSwap(1)},1600)}
   if(reveal==='word'&&(c.type==='sent'||c.type==='swap')&&!c.one){startWord()}
   /* 一個字一張（2026-10-03）：字直接出現，切到這張自動唸一次 */
@@ -991,7 +1007,7 @@ function fit(){
   /* 置中的 grid（語序卡、秒懂重點、三句等式）太寬時是往「兩邊」溢出，scrollWidth 只算得到右邊，
      所以直接量裡面每一個東西最左、最右的位置（2026-09-25 直式 iPad 量到壓到翻頁箭頭） */
   var cr=card.getBoundingClientRect(), lo=cr.left+parseFloat(cs.paddingLeft||0), hi=cr.right-parseFloat(cs.paddingRight||0), mn=lo, mx=hi;
-  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;
+  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*,.mqrow>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;
     if(r.left<mn)mn=r.left;if(r.right>mx)mx=r.right});
   var ext=Math.max(hi-lo,2*Math.max(hi-(lo+hi)/2,mx-(lo+hi)/2,(lo+hi)/2-mn));
   if(ext>hi-lo+1){needW=Math.max(needW,ext);availW=hi-lo}
@@ -1197,8 +1213,8 @@ function playCmp(){
     if(r.classList.contains('ex')&&lb)lb.classList.add('on');
     r.classList.add('on');fit();
     var tk=$$('.tk',r);
-    morT.push(setTimeout(function(){if(i!==myI)return;
-      sayEls(tk,{keep:1,v:boyV(tk.map(function(x){return x.getAttribute('data-say')||''}).join(' ')),done:function(){morT.push(setTimeout(nx,700))}})},450))};
+    morT.push(setTimeout(function(){if(i!==myI)return;rs.forEach(function(x){x.classList.remove('rdg')});r.classList.add('rdg');
+      sayEls(tk,{keep:1,v:boyV(tk.map(function(x){return x.getAttribute('data-say')||''}).join(' ')),done:function(){r.classList.remove('rdg');morT.push(setTimeout(nx,700))}})},450))};
   morT.push(setTimeout(nx,350));
 }
 /* 唸一個東西（唸的時候它亮），唸完（或最多等 max 毫秒）才做下一件事；換卡了就不做 */
@@ -1310,6 +1326,7 @@ function sentOf(){
   var c=CARDS[i];
   if(c.type==='sent')return plain(c.tk);
   if(c.type==='swap'||c.type==='swapdemo')return plain(c[c._cur||'st']);
+  if(c.type==='show')return c.say||'';
   if(c.type==='eq')return plain(c.c||c.b);
   if(c.type==='morph')return c.say||spoken(c.b);
   if(c.type==='cmp')return c.rows.concat(c.ex||[]).map(spoken).join(' ');
@@ -1324,6 +1341,7 @@ function sayCard(opt){
   opt=opt||{};
   var c=CARDS[i], A=function(sel){return $$(sel,card)};
   if(c.type==='swap')capPop($('#cardIn .line .tk'));   /* 2026-10-10 第 3 點 C：中英語序分頁的變身術也提醒大寫 */
+  if(c.type==='show'){if(c._restart){c._done=opt.done||null;c._restart()}else if(opt.done)opt.done();return}
   if(c.type==='sent'||c.type==='swap'||c.type==='swapdemo'){var bv=c.type==='sent'?boyV(plain(c.tk)):undefined;sayEls(A('#cardIn .line .tk'),bv?Object.assign({},opt,{v:bv}):opt);return}
   /* all:1 ＝ 每一句都唸（使用者 2026-09-26 指定：I am ten years old. ＝ I’m ten years old. 兩句都要唸） */
   /* 2026-10-04 使用者指定：兩行、三行英文的卡（等句、縮寫），唸 1 次／唸 3 次每一行都唸（原本只有 all:1 的卡） */
@@ -1337,8 +1355,8 @@ function sayCard(opt){
   if(c.type==='morph'){sayEls(A('#morLine .tk'),opt);return}
   if(c.type==='cmp'){var rs=A('.cmp .crow'),k=0,myI=i;   /* 比較卡：一行一行唸（2026-10-07） */
     var nx=function(){if(i!==myI)return;if(k>=rs.length){if(opt.done)opt.done();return}
-      var r=rs[k++],tk=$$('.tk',r);sayEls(tk,{keep:k>1?1:opt.keep,v:boyV(tk.map(function(x){return x.getAttribute('data-say')||''}).join(' ')),
-        done:function(){if(k<rs.length)morT.push(setTimeout(nx,600));else nx()}})};
+      var r=rs[k++],tk=$$('.tk',r);rs.forEach(function(x){x.classList.remove('rdg')});r.classList.add('rdg');sayEls(tk,{keep:k>1?1:opt.keep,v:boyV(tk.map(function(x){return x.getAttribute('data-say')||''}).join(' ')),
+        done:function(){r.classList.remove('rdg');if(k<rs.length)morT.push(setTimeout(nx,600));else nx()}})};
     nx();return}
   if(c.type==='order'){sayOrd(A('.chip.ce'),opt);return}
   /* Review 1 全部的句子（卡片寫 rd:1，2026-10-10 使用者第 6 點）：一句一句唸，唸到哪一句那一句（圖示、英文、中文）才放大變亮，其他句變暗 */
@@ -1460,6 +1478,7 @@ function markSubs(){
 function tkLists(c){
   if(c.type==='pair')return [c.qtk,c.atk];
   if(c.type==='swap'||c.type==='swapdemo')return [c.st,c.qu];
+  if(c.type==='show')return c.lines||[];
   if(c.type==='eq')return [c.a,c.b].concat(c.c?[c.c]:[]);
   return c.tk?[c.tk]:[];
 }
