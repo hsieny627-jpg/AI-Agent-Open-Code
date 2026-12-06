@@ -66,6 +66,9 @@ const CSS =
   /* 🎰 拉霸機 */
   /* 🔍 找碴 */
   /* 🎰 句型 拉霸機（老師 2026-12-06 第二次：三個 關鍵字 一樣 大、水平 對齊；in the 小一點、不 強調；簡潔、舒適、高 質感）*/
+  '#card.gxdense2 .cmp .cg{grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(var(--gxr),auto);column-gap:clamp(40px,5vw,90px);align-items:start}' +
+  '#card .cmp .crow .line>.tk:first-child:not(.wy):not(.wg):not(.wp)>.en{padding-left:.18em}' +
+  '#card.gxdense .cmp .tk>.ic{display:none}#card.gxdense .cmp .cg{row-gap:clamp(2px,.6vh,8px)}' +
   '.gxsl{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,26px);width:100%;--gf:40px}' +
   '.gxsl .rl{display:grid;column-gap:clamp(10px,1.4vw,20px);row-gap:8px;align-items:center;padding:clamp(14px,2vh,22px) clamp(14px,2vw,26px);border-radius:26px;background:#141C2E;border:2px solid #34425E;box-shadow:0 12px 40px rgba(0,0,0,.45)}' +
   '.gxsl .lb{text-align:center;font-size:clamp(18px,2.4vh,24px);font-weight:800;color:#9FB2D3;letter-spacing:.05em}' +
@@ -196,6 +199,11 @@ const JS = function (GXD) {
   var deco = function () {
     var c = window.CARDS && CARDS[window.i]; if (!c) return;
     var cd = $('card'); if (!cd || !$('cardIn')) return;
+    /* 量測（2026-12-06）：比較 卡 5 行 以上（統整、替換字）縮 到 0.3～0.4 ＝ 字 太 小 ➜ 這種 卡 收起 圖示 那 一層、行 距 變 小（中文 照樣 在 字 下面）*/
+    cd.classList.toggle('gxdense', c.type === 'cmp' && (c.rows || []).length >= 5);
+    /* 6 行 以上、橫 的 螢幕 ＝ 分 左右 兩 欄（左 欄 先 唸），字 才 夠 大（每 一 欄 第一個 字母 對齊）*/
+    var nr = (c.rows || []).length, two = c.type === 'cmp' && nr >= 5 && innerWidth > innerHeight * 1.1;
+    cd.classList.toggle('gxdense2', two); if (two) cd.style.setProperty('--gxr', Math.ceil(nr / 2));
     /* 2026-12-06 第七十三次（截圖 量到：統整 頁 句子 被 按鈕 蓋住、縮 到 0.3 倍）：
        卡片 下面 只 留 一排 按鈕 ＝〔👤 主詞〕〔🔁 換 字〕〔說明／證據…〕；替換字 按了 才 從 下面 跳 出來（選好 自己 收 起來），
        句子 才有 位置。按鈕 放 在 卡片 縮放 的 外面（卡片 縮小 時 按鈕 不 會 跟著 變小）*/
@@ -278,7 +286,11 @@ const JS = function (GXD) {
     var Z = R.map(function (L) { var m = 1; L.forEach(function (x) { m = Math.max(m, mw(x[1])); }); return m; });
     ms.remove();
     var cs = getComputedStyle(rl), gap = parseFloat(cs.columnGap) || 14, pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-    var cdw = ($('card') || box).clientWidth, nav = Math.min(180, cdw * .16), avail = Math.max(box.clientWidth, cdw - nav) - pad - gap * (cols.length - 1) - 26 * R.length - 8;
+    /* 不 壓到 左右 翻頁 箭頭：整個 拉霸機 只 用 兩個 箭頭 中間 的 寬度 */
+    var nv = [].map.call(document.querySelectorAll('.nav'), function (n) { return n.getBoundingClientRect(); }).filter(function (r) { return r.width; }).sort(function (a, b) { return a.left - b.left; });
+    var cdw = ($('card') || box).clientWidth, inner = nv.length >= 2 ? Math.floor(nv[nv.length - 1].left - nv[0].right - 16) : Math.max(box.clientWidth, cdw - Math.min(180, cdw * .16));
+    root.style.maxWidth = inner + 'px'; root.style.marginLeft = root.style.marginRight = 'auto';
+    var avail = inner - pad - gap * (cols.length - 1) - 26 * R.length - 8;
     var rw = function (r, g) { return Math.max(W[r] * g / 100, Z[r] * Math.max(18, g * .55) / 100); };
     var tot = function (g) { return R.reduce(function (a, L, r) { return a + rw(r, g); }, 0) + F * g / 100; };
     var gf = Math.min(60, Math.round(innerHeight * .052)); while (gf > 20 && tot(gf) > avail) gf--;
@@ -320,7 +332,7 @@ const JS = function (GXD) {
         var ws = p[0].split(' ');
         h += '<span class="gky k' + x.r + '"><span class="gkw">' + ws.map(function (w, k) { return col(w, null, isLast && k === ws.length - 1); }).join('') + '</span><i class="gz">' + esc(p[1]) + '</i></span>';
       });
-      out0.innerHTML = '<div class="gsen" data-say="' + esc(LAST.en) + '">' + h + '</div><div class="gzl full">' + esc(LAST.zh) + '</div>';
+      out0.innerHTML = '<div class="gsen" data-tts="' + esc(LAST.en) + '">' + h + '</div><div class="gzl full">' + esc(LAST.zh) + '</div>';
       out0.firstChild.onclick = function () { read(); };
       /* 句子 一定 一行：太 寬 就 一點 一點 縮小（最 小 22px）*/
       var sen = out0.firstChild, fs = Math.min(54, Math.max(30, Math.round(innerHeight * .05)));

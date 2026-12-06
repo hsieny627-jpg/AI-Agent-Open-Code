@@ -288,7 +288,7 @@ async function freeDeck(p, f, vp, e, snap) {
     if (s.hit) e.push(w + ' ' + s.hit);
     /* 2026-10-10：比較第 16 張（How often do you go to the movies?，一行 1400px）直式 iPad 縮到 0.46，
        但英文字實際 41px 高 ＝ 橫式所有比較卡的大小（42px）➜ 比較卡改量「英文實際多高」：≧ 38px 才算過 */
-    const enH = await p.evaluate(() => { const x = document.querySelector('#cardIn .cmp .tk .en'); return x ? x.getBoundingClientRect().height : 0; });
+    const enH = await p.evaluate(() => { const x = document.querySelector('#cardIn .cmp .crow .tk .en') || document.querySelector('#cardIn .cmp .tk .en');   /* 2026-12-06：量 句子 那 一行，不是 標題 的 小 字 */ return x ? x.getBoundingClientRect().height : 0; });
     if (s.k < 0.5 && !(enH >= 38)) e.push(w + '被縮到 ' + s.k + '（字太小）');
     /* 2026-10-10 第 9(2) 點：問什麼？的母音紅色（vr），Where 最後的 e 淡灰 */
     const vr = await p.evaluate(() => { const c = CARDS[i]; if (!c.vr) return null; const out = [];

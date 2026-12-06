@@ -86,7 +86,9 @@ const measure = () => {
     navs.forEach(n => { if (r.left < n.right - 2 && r.right > n.left + 2 && r.top < n.bottom && r.bottom > n.top) o.push('壓到 翻頁 箭頭：' + (el.className || el.tagName) + ' ' + (el.textContent || '').trim().slice(0, 12)); });
   });
   const de = document.documentElement; if (de.scrollWidth > de.clientWidth + 1) o.push('整頁 左右 捲動');
-  const k = +card.getAttribute('data-k'); if (k && k < 0.5) o.push('字 被 縮 到 ' + k);
+  /* 比較 卡：跟 sentences/_verify 同 一個 規則 ＝ 句子 的 英文 實際 ≧ 38px 高 就 夠 大 */
+  const k = +card.getAttribute('data-k'), enR = document.querySelector('#cardIn .cmp .crow .tk .en'), enH = enR ? enR.getBoundingClientRect().height : 0;
+  if (k && k < 0.5 && !(enH >= 38)) o.push('字 被 縮 到 ' + k);
   /* 句點、問號 緊 靠 最後 一個 字母（有 Word 顏色 框 的 字：緊 靠 框）*/
   q('#cardIn .tk.tight').forEach(t => {
     const w = t.getAttribute('data-w'); if (!/^[.?,!]$/.test(w)) return;
@@ -125,7 +127,9 @@ const measure = () => {
   }
   /* 比較 卡：每 一行 第一個 字母 上下 對齊 */
   const crs = q('#cardIn .cmp .crow .line');
-  if (crs.length > 1) { const x0 = crs.map(l => tr(l.querySelector('.tk .en')).left); if (Math.max.apply(0, x0) - Math.min.apply(0, x0) > 1.5) o.push('比較 卡 第一個 字母 沒 對齊（' + x0.map(Math.round).join('／') + '）'); }
+  /* 2026-12-06：6 行 以上 的 比較 卡 在 橫 的 螢幕 分 兩 欄 ➜ 每 一 欄 自己 對齊 */
+  if (crs.length > 1) { const G = {}; crs.forEach(l => { const k = Math.round(l.closest('.crow').getBoundingClientRect().left / 20); (G[k] = G[k] || []).push(l); });
+    Object.keys(G).forEach(k => { const x0 = G[k].map(l => tr(l.querySelector('.tk .en')).left); if (x0.length > 1 && Math.max.apply(0, x0) - Math.min.apply(0, x0) > 1.5) o.push('比較 卡 第一個 字母 沒 對齊（' + x0.map(Math.round).join('／') + '）'); }); }
   /* Word 主詞 顏色 */
   q('#cardIn .tk').forEach(t => {
     const w = (t.getAttribute('data-w') || '').toLowerCase(), want = { i: 'wy', he: 'wg', she: 'wg', it: 'wg', you: 'wp', we: 'wp', they: 'wp' }[w]; if (!want) return;

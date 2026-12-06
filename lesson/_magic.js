@@ -48,7 +48,7 @@ const CSS =
   '.mqzh span{transition:transform .2s,color .2s}.mqzh .ma{color:#FFE14A;text-shadow:0 0 .3em rgba(255,225,74,.8)}.mqzh .ma.in{animation:mqLand .5s ease-out}' +
   '.mqfly{position:fixed;z-index:60;font-size:clamp(34px,6vh,60px);font-weight:900;color:#FFE14A;text-shadow:0 0 .35em rgba(255,225,74,.9);pointer-events:none;transition:left 1.1s cubic-bezier(.45,0,.4,1),top 1.1s cubic-bezier(.3,-.9,.5,1)}' +
   '.mqmir{position:absolute;inset:auto 0 -2px 0;height:0;z-index:1}' +
-  '.mt.pn{position:relative}.mqrise{position:absolute;left:85%;top:-.1em;font-size:clamp(56px,10vh,100px);font-weight:900;color:#7CF0A0;opacity:0;transform:translate(-.3em,.3em) scale(.5);transition:opacity .3s,transform .6s cubic-bezier(.3,1.6,.5,1)}.mqrise.on{opacity:1;transform:none}' +
+  '.mt.pn{position:relative}.mqrise{position:absolute;left:85%;top:-.1em;font-size:clamp(56px,10vh,100px);font-weight:900;color:#7CF0A0;opacity:0;transform:translate(-.3em,.3em) scale(.5);transition:opacity .3s,transform .6s cubic-bezier(.3,1.6,.5,1)}.mqrise.on{opacity:1;transform:none}@media (orientation:portrait){.mqrise{left:auto;right:0;top:-1.05em}}' +
   '.mqfx{font-size:clamp(24px,4vh,40px);font-weight:900;color:#3A2600;background:linear-gradient(180deg,#FFF2A8,#FFD23F);border-radius:.6em;padding:.12em .7em;visibility:hidden;text-align:center;white-space:nowrap}.mqfx.on{visibility:visible;animation:mqCap .5s cubic-bezier(.3,1.6,.5,1)}' +
   '.mqfx b{color:#8A4B00}' +
   '.mqbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}' +
