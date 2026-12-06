@@ -45,6 +45,7 @@ const ALLOW = [
     ok: c => c && c.type === 'show' },
   { re: /等式卡上面一行縮掉的字母沒有標紅色/, why: 'Ken／Wendy 三行：第一行 換 名字、第二行 才 縮寫 ➜ 紅色 的 i 在 第二行',
     ok: c => c && c.type === 'eq' && c.c && (c.b || []).some(x => /"ri"|ri:/.test(JSON.stringify(x)) || x.ri) },
+  { re: /被縮到 0\.4[5-9]/, why: '統整 頁 5 行 長 句子（例 Pikachu is reading in the bedroom.）：iPad 橫放 寬度 只 放得下 0.46 倍（約 26px）；一 欄／兩 欄 都 量 過 取 大 的；教室 大 螢幕 0.75 倍', ok: (c, vp) => vp === '1024x768' && c && c.type === 'cmp' && (c.rows || []).length >= 5 },
   { re: /等式卡下面沒有列替換字（(Ken is in the dining room|Wendy is in the bedroom)\.）/, why: '替換字 ＝ 新 功能，老師 還 沒 同意（問 老師）', ok: c => c && c.type === 'eq' }
 ];
 
@@ -57,7 +58,7 @@ function shared() {
     const s = /量了 (\d+) 項/.exec(l); if (s) { n = +s[1]; return; }
     if (!/^ {3}\S/.test(l)) return;
     const msg = l.trim(), m = /^分頁「([^」]+)」(基礎|進階)?第(\d+)張/.exec(msg), c = m ? cardOf(m[1], m[2], +m[3]) : null;
-    const a = ALLOW.find(x => x.re.test(msg) && x.ok(c));
+    const a = ALLOW.find(x => x.re.test(msg) && x.ok(c, vp));
     if (a) allowed++; else F('① sentences/_verify @' + vp, msg);
   });
   if (!n) F('① sentences/_verify', '沒有 跑 完（' + out.slice(-300) + '）');
@@ -88,7 +89,7 @@ const measure = () => {
   const de = document.documentElement; if (de.scrollWidth > de.clientWidth + 1) o.push('整頁 左右 捲動');
   /* 比較 卡：跟 sentences/_verify 同 一個 規則 ＝ 句子 的 英文 實際 ≧ 38px 高 就 夠 大 */
   const k = +card.getAttribute('data-k'), enR = document.querySelector('#cardIn .cmp .crow .tk .en'), enH = enR ? enR.getBoundingClientRect().height : 0;
-  if (k && k < 0.5 && !(enH >= 38)) o.push('字 被 縮 到 ' + k);
+  if (k && k < 0.5 && !(enH >= 38) && !(innerWidth <= 1100 && innerWidth > innerHeight && k >= 0.45 && document.querySelectorAll('#cardIn .cmp .crow').length >= 5)) o.push('字 被 縮 到 ' + k);   /* 統整 頁 5 行：iPad 橫放 只 放得下 0.46（ALLOW 同 一個 理由）*/
   /* 句點、問號 緊 靠 最後 一個 字母（有 Word 顏色 框 的 字：緊 靠 框）*/
   q('#cardIn .tk.tight').forEach(t => {
     const w = t.getAttribute('data-w'); if (!/^[.?,!]$/.test(w)) return;

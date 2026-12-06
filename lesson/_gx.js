@@ -66,10 +66,11 @@ const CSS =
   /* 🎰 拉霸機 */
   /* 🔍 找碴 */
   /* 🎰 句型 拉霸機（老師 2026-12-06 第二次：三個 關鍵字 一樣 大、水平 對齊；in the 小一點、不 強調；簡潔、舒適、高 質感）*/
-  '#card.gxdense2 .cmp .cg{grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(var(--gxr),auto);column-gap:clamp(40px,5vw,90px);align-items:start}' +
+  '#card.gxdense .cmp .crow .line>.tk:first-child{align-items:flex-start}' +   /* 中文 比 英文 寬（It ＝ 它（牠））：第一個 字 靠 左，每 一行 第一個 字母 才 對齊 */
+  '#card.gxdense2 .cmp .cg{grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(var(--gxr),auto);column-gap:clamp(28px,3.4vw,90px);align-items:start}' +
   '#card .cmp .crow .line>.tk:first-child:not(.wy):not(.wg):not(.wp)>.en{padding-left:.18em}' +
   '#card.gxdense .cmp .tk>.ic{display:none}#card.gxdense .cmp .cg{row-gap:clamp(2px,.6vh,8px)}' +
-  '.gxsl{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,26px);width:100%;--gf:40px}' +
+  '.gxsl{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,26px);width:100%;--gf:40px}' +
   '.gxsl .rl{display:grid;column-gap:clamp(10px,1.4vw,20px);row-gap:8px;align-items:center;padding:clamp(14px,2vh,22px) clamp(14px,2vw,26px);border-radius:26px;background:#141C2E;border:2px solid #34425E;box-shadow:0 12px 40px rgba(0,0,0,.45)}' +
   '.gxsl .lb{text-align:center;font-size:clamp(18px,2.4vh,24px);font-weight:800;color:#9FB2D3;letter-spacing:.05em}' +
   '.gxsl .rw{height:calc(var(--gf) * 3.15 + max(20px, var(--gf) * .66) + max(18px, var(--gf) * .55) + 18px);overflow:hidden;border-radius:18px;background:#FFFFFF;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.25)}' +
@@ -77,11 +78,11 @@ const CSS =
   '.gxsl .rs{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column}' +
   '.gxsl .rc{height:calc(var(--gf) * 3.15 + max(20px, var(--gf) * .66) + max(18px, var(--gf) * .55) + 18px);display:grid;grid-template-rows:calc(var(--gf) * 1) calc(max(20px, var(--gf) * .66) + 6px) calc(var(--gf) * 2.15) calc(max(18px, var(--gf) * .55) + 12px);align-items:center;justify-items:center;text-align:center;line-height:1.02;padding:0 4px}' +
   '.gxsl .rc s{text-decoration:none;font-family:Andika,"Andika New Basic",sans-serif;font-weight:700;font-size:max(20px,calc(var(--gf) * .66));color:#6B7489;white-space:nowrap}' +
-  '.gxsl .rc em{font-style:normal;font-size:calc(var(--gf) * .95)}' +
+  '.gxsl .rc em{font-style:normal;font-size:calc(var(--gf) * .9);line-height:1}' +
   '.gxsl .rc span{font-family:Andika,"Andika New Basic",sans-serif;font-weight:900;font-size:var(--gf);color:#1B2333;white-space:normal;text-wrap:balance}' +
   '.gxsl .rc i{font-style:normal;font-weight:800;font-size:max(18px,calc(var(--gf) * .55));white-space:nowrap;color:#5B6475}' +
-  '.gxsl .rc.fx{padding:0 2px}.gxsl .fx span{font-size:max(24px,calc(var(--gf) * .8));color:#D5DDEC;font-weight:700;white-space:nowrap}.gxsl .fx i{color:#9FB2D3;font-size:max(18px,calc(var(--gf) * .5))}' +
-  '.gxsl .gpl{min-height:64px;padding:4px 44px;border-radius:999px;border:0;background:#FFD24A;color:#2A1D00;font-weight:900;font-size:clamp(26px,4vh,38px);font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(255,210,74,.35)}' +
+  '.gxsl .rc.fx{padding:0 2px}.gxsl .fx span{font-size:max(18px,calc(var(--gf) * .8));color:#D5DDEC;font-weight:700;white-space:nowrap}.gxsl .fx i{color:#9FB2D3;font-size:max(18px,calc(var(--gf) * .5))}' +
+  '.gxsl .gpl{min-height:clamp(50px,7vh,64px);padding:4px 44px;border-radius:999px;border:0;background:#FFD24A;color:#2A1D00;font-weight:900;font-size:clamp(24px,3.6vh,38px);font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(255,210,74,.35)}' +
   '.gxsl .gpl:active{transform:scale(.97)}' +
   '.gxsl .lb.k0{color:#FFB48F}.gxsl .lb.k1{color:#7FDCA3}.gxsl .lb.k2{color:#8DBBFF}.gxsl .lb.k3{color:#BFA8FF}' +
   '.gxsl .rw.k0{box-shadow:inset 0 5px 0 #F4A47C,0 4px 14px rgba(0,0,0,.25)}.gxsl .rw.k1{box-shadow:inset 0 5px 0 #5CC287,0 4px 14px rgba(0,0,0,.25)}.gxsl .rw.k2{box-shadow:inset 0 5px 0 #6EA6F2,0 4px 14px rgba(0,0,0,.25)}.gxsl .rw.k3{box-shadow:inset 0 5px 0 #A58BEA,0 4px 14px rgba(0,0,0,.25)}' +
@@ -231,6 +232,8 @@ const JS = function (GXD) {
       cd.appendChild(bar); bar.style.bottom = '10px'; cd.style.paddingBottom = (pb + bar.offsetHeight + 12) + 'px';
     }
     try { if (window.fit) fit(); if (window.placeNav) placeNav(); } catch (e) {}
+    /* 量測（2026-12-06）：兩 欄 不 一定 比較 大（句子 很 長 的 時候 一 欄 反而 大）➜ 兩種 都 量，留 字 比較 大 的 那 一種 */
+    if (two && window.fit) try { var k2 = parseFloat(cd.getAttribute('data-k')) || 0; cd.classList.remove('gxdense2'); fit(); var k1 = parseFloat(cd.getAttribute('data-k')) || 0; if (k2 > k1) { cd.classList.add('gxdense2'); fit(); } if (window.placeNav) placeNav(); } catch (e) {}
     setPn();
   };
   /* 替換字 視窗 的 高度：從 按鈕 上面 到 卡片 上緣（也 避開 右上角〔無〕〔雙語注音〕…），太 多 ＝ 自己 捲 */
@@ -289,11 +292,13 @@ const JS = function (GXD) {
     /* 不 壓到 左右 翻頁 箭頭：整個 拉霸機 只 用 兩個 箭頭 中間 的 寬度 */
     var nv = [].map.call(document.querySelectorAll('.nav'), function (n) { return n.getBoundingClientRect(); }).filter(function (r) { return r.width; }).sort(function (a, b) { return a.left - b.left; });
     var cdw = ($('card') || box).clientWidth, inner = nv.length >= 2 ? Math.floor(nv[nv.length - 1].left - nv[0].right - 16) : Math.max(box.clientWidth, cdw - Math.min(180, cdw * .16));
+    /* 大 螢幕 的 翻頁 箭頭 在 卡片 外面 ➜ 也 不 可以 超過 卡片 本身 的 寬度 */
+    var cdc = $('card') ? getComputedStyle($('card')) : null; if (cdc) inner = Math.min(inner, Math.floor(cdw - parseFloat(cdc.paddingLeft) - parseFloat(cdc.paddingRight) - 8));
     root.style.maxWidth = inner + 'px'; root.style.marginLeft = root.style.marginRight = 'auto';
     var avail = inner - pad - gap * (cols.length - 1) - 26 * R.length - 8;
     var rw = function (r, g) { return Math.max(W[r] * g / 100, Z[r] * Math.max(18, g * .55) / 100); };
     var tot = function (g) { return R.reduce(function (a, L, r) { return a + rw(r, g); }, 0) + F * g / 100; };
-    var gf = Math.min(60, Math.round(innerHeight * .052)); while (gf > 20 && tot(gf) > avail) gf--;
+    var gf = Math.min(60, Math.round(innerHeight * .052)); while (gf > 18 && tot(gf) > avail) gf--;   /* 直 的 iPad（820 寬）：20px 還是 壓到 翻頁 箭頭 ➜ 可以 到 18 */
     var setG = function (g) { gf = g; root.style.setProperty('--gf', g + 'px'); W.forEach(function (w, r) { rl.style.setProperty('--w' + r, Math.ceil(rw(r, g) + 26) + 'px'); }); };
     setG(gf);
     /* 高度 不夠（句子＋注音 也 要 放得下）：先 縮 句子（最 小 28px）、再 縮 轉輪（最 小 24px）；只 縮 不 放，整頁 不 被 切掉、不 蓋到 右上角 按鈕 */

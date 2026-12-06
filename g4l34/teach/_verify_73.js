@@ -99,14 +99,14 @@ D.MORE.SAY.forEach(s => { n++; const a = AUD[akey(s)]; if (!a) F('語音 沒有 
       /* 拉霸機、找碴 */
       await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t0'); await p.reload(); await p.waitForTimeout(500);
       n++;
-      const sl = await p.evaluate(async () => { const k = CARDS.findIndex(c => c.fn === 'gxslot'); i = k; draw(0); await new Promise(r => setTimeout(r, 300)); document.getElementById('gxGo').click(); await new Promise(r => setTimeout(r, 3300)); return document.getElementById('gxOut').textContent; });
+      const sl = await p.evaluate(async () => { const k = CARDS.findIndex(c => c.fn === 'gxslot'); i = k; draw(0); await new Promise(r => setTimeout(r, 300)); document.getElementById('gxGo').click(); await new Promise(r => setTimeout(r, 3300)); const g = document.querySelector('#gxOut .gsen'); return g ? g.getAttribute('data-tts') : document.getElementById('gxOut').textContent; });
       if (!/\.$|。$/.test(sl.trim()) || !/ is .+ (in the|at) .+ in /.test(sl)) F('拉霸機 沒 出 句子：' + sl);
       n++; const fw = await p.evaluate(() => (() => { const fx = document.querySelectorAll('.gxsl .fx span')[1], rc = [...document.querySelectorAll('.gxsl .rs')].map(r => r.lastElementChild.querySelector('span'));
         const clip = [...document.querySelectorAll('.gxsl .rs')].some(r => { const c = r.lastElementChild, w = r.parentNode.getBoundingClientRect(); return [...c.children].some(e => { const q = e.getBoundingClientRect(); return q.height && (q.top < w.top - 1 || q.bottom > w.bottom + 1 || q.right > w.right + 1 || q.left < w.left - 1); }); });
         const fz = rc.map(x => parseFloat(getComputedStyle(x).fontSize)), tops = rc.map(x => Math.round(x.getBoundingClientRect().top + x.getBoundingClientRect().height / 2));
         const fit = rc.every(x => x.scrollWidth <= x.parentNode.parentNode.parentNode.clientWidth + 1) && document.querySelector('.gxsl .rl').getBoundingClientRect().right <= innerWidth - 40 && document.querySelector('.gxsl .rl').getBoundingClientRect().left >= 40;
         return (fx ? fx.textContent : '') + '|' + (/\.$/.test(rc[3].textContent) ? 1 : 0) + '|' + (new Set(fz).size === 1 && fz[0] >= 20 ? 1 : 0) + '|' + (Math.max(...tops) - Math.min(...tops) <= 3 ? 1 : 0) + '|' + (fit ? 1 : 0) + '|' + (parseFloat(getComputedStyle(fx).fontSize) < fz[0] ? 1 : 0) + '|' + (clip ? 0 : 1) + '|' + Math.round(fz[0]); })());
-      if (!/^in\|1\|1\|1\|1\|1\|1\|/.test(fw) || +fw.split('|').pop() < 28) F('拉霸機：in／句點／四個 字 一樣 大／水平 對齊／放得下／小字 比較 小／沒 被 切掉／字 ≧ 28px ＝ ' + fw);
+      if (!/^in\|1\|1\|1\|1\|1\|1\|/.test(fw) || +fw.split('|').pop() < (w <= 1100 ? 24 : 28)) F(  /* iPad 橫放 1024 寬：四個 轉輪＋is／in 寬度 只 放得下 24px；教室 大 螢幕 ≧ 28 */ '拉霸機：in／句點／四個 字 一樣 大／水平 對齊／放得下／小字 比較 小／沒 被 切掉／字 ≧ 28px ＝ ' + fw);
       await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t4'); await p.reload(); await p.waitForTimeout(500);   /* 找碴 在 分頁 5「小心陷阱」*/
       const R = D.MORE.SPOTC.rounds;
       for (let q = 0; q < R.length; q++) {

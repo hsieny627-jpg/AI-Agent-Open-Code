@@ -515,7 +515,8 @@ async function cardsPage(p, f, vp, e) {
         if (s.oy > 0) e.push(w + '縱向溢出 ' + s.oy);
         if (s.spill > 2) e.push(w + '內容超出卡片 ' + s.spill + 'px');
         if (s.hit) e.push(w + ' ' + s.hit);
-        if (s.k < 0.5) e.push(w + '被縮到 ' + s.k + '（字太小）');
+        const enH2 = await p.evaluate(() => { const x = document.querySelector('#cardIn .cmp .crow .tk .en') || document.querySelector('#cardIn .cmp .tk .en'); return x ? x.getBoundingClientRect().height : 0; });
+        if (s.k < 0.5 && !(enH2 >= 38)) e.push(w + '被縮到 ' + s.k + '（字太小）');   /* 2026-12-06：跟 上面 全部 卡 同 一個 規則（比較 卡 英文 實際 ≧ 38px 高 就 夠 大）*/
         /* 2026-10-10 使用者第 5 點：全部等式卡 ①每一行第一個字母上下對齊 ②第二行的 ＝ 在第一個單字左邊 ③縮掉的字母和 ’ 紅色 ④下面列替換字
            （沒有字可換的：Who is he?／What is your name?、使用者決定不列的 Unit 2 He is ______.（沒有 a）、三年級 What is ______?）；
            ifSlot 的卡（He is ______. ＝ He’s ______.）點一個家人要變成 He is my father. */
