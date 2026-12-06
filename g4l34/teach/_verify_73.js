@@ -1,0 +1,100 @@
+/* g4l34/teach/_verify_73.js — 第七十三次 新 的 卡＋按鈕 量測（只 印 失敗 ＋ 一行 總結；不 連 網路、不 送 成績）
+ *   node g4l34/teach/_verify_73.js
+ * 三種 螢幕（1024×768、820×1180 直立 iPad、1920×1080 教室 大 螢幕）✕ 每 一張 新 的 卡：
+ *   卡片 沒 超出 畫面、按鈕 都 在 而且 夠 大（≧ 52px 高、字 ≧ 20px）、主詞 切換 一排 跳 對 卡、
+ *   每 一顆 大 視窗 按鈕 打得開、內容 有 出來、關得掉；縮寫 魔法／問句 魔法 每 一行 變 成 對 的 句子；
+ *   比較 卡 的 替換字 換 了 以後 每 一行 都 換、整 頁 不 超出；the 卡 中文 ＝ 這；拉霸機 出 句子；找碴 每 一關 點 錯 的 ➜ 出現 對 的 句子；
+ *   新 句子 的 語音 檔 都 在。
+ */
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+const DIR = __dirname, D = require('./_data.js'), { akey } = require('../../tools/audio_pack');
+const E = []; let n = 0; const F = m => E.push(m);
+const AUD = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(fs.readFileSync(path.join(DIR, 'audio', 'aud.js'), 'utf8'))[1]);
+D.MORE.SAY.forEach(s => { n++; const a = AUD[akey(s)]; if (!a) F('語音 沒有 做：' + s); else if (!/^\.\.\//.test(a[0]) && !fs.existsSync(path.join(DIR, 'audio', a[0]))) F('語音 檔 不見：' + s); });
+(async () => {
+  const br = await chromium.launch();
+  for (const [w, h] of [[1024, 768], [820, 1180], [1920, 1080]]) {
+    const tag = w + '×' + h, p = await (await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 })).newPage();
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(() => { window.speechSynthesis && (speechSynthesis.speak = () => {}); HTMLMediaElement.prototype.play = function () { var a = this; setTimeout(() => a.dispatchEvent(new Event('ended')), 30); return Promise.resolve(); }; });
+    await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t0');
+    await p.waitForTimeout(600);
+    const ids = await p.evaluate(() => CARDS.map((c, k) => (c.gx || c.gxs || c.fn === 'gxslot' || c.fn === 'gxspot') ? k : -1).filter(k => k >= 0));
+    if (ids.length < 40) F(tag + ' 新 的 卡 太 少：' + ids.length);
+    for (const k of ids) {
+      n++;
+      const r = await p.evaluate(k => { try { stopPlay(); sayStop(); } catch (e) {} i = k; draw(0); const c = CARDS[k], cd = document.getElementById('card').getBoundingClientRect();
+        const bs = [...document.querySelectorAll('#card [data-gx],#card [data-gxj]')].map(b => { const r = b.getBoundingClientRect(), s = getComputedStyle(b); return [b.textContent, r.height, parseFloat(s.fontSize), r.right <= innerWidth + 1 && r.left >= -1 && r.bottom <= innerHeight + 1]; });
+        const over = [...document.querySelectorAll('#cardIn .crow, #cardIn .gxsl, #cardIn .gxsp')].some(e => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 2 || r.left < -2; });
+        return { t: c.title || c.kind, gx: (c.gx || []).length, gxs: !!c.gxs, bs: bs, over: over, ox: document.documentElement.scrollWidth - innerWidth }; }, k);
+      if (r.over || r.ox > 2) F(tag + ' 卡 ' + k + ' 超出 畫面：' + r.t);
+      r.bs.forEach(b => { if (b[1] < 50 || b[2] < 20 || !b[3]) F(tag + ' 卡 ' + k + ' 按鈕 太小 或 跑出 畫面：' + b[0] + ' ' + Math.round(b[1]) + 'px／' + b[2] + 'px'); });
+      if (r.gx && r.bs.filter(b => !/^\d+$/.test(b[0])).length < r.gx) F(tag + ' 卡 ' + k + ' 按鈕 沒 出來：' + r.t);
+      /* 主詞 切換：點 最後 一顆 ➜ 跳 到 那 一張 */
+      if (r.gxs && w === 1024) { const ok = await p.evaluate(k => { const b = [...document.querySelectorAll('#card [data-gxj]')].pop(); const to = +b.getAttribute('data-gxj'); b.click(); const r = i === to && CARDS[i].gxs.g === CARDS[k].gxs.g; i = k; draw(0); return r; }, k); n++; if (!ok) F(tag + ' 卡 ' + k + ' 主詞 切換 跳 錯'); }
+      /* 每 一顆 按鈕 打開 大 視窗 */
+      const keys = await p.evaluate(k => (CARDS[k].gx || []).map(g => g[1]), k);
+      for (const key of keys) {
+        n++;
+        await p.evaluate(key => document.querySelector('#card [data-gx="' + key + '"]').click(), key);
+        await p.waitForTimeout(key === 'magic' || key === 'qmagic' ? 4200 : 900);
+        const o = await p.evaluate(() => { const o = document.getElementById('gxo'), on = o.classList.contains('on'); const st = [...o.querySelectorAll('.gxst')].filter(x => x.classList.contains('in')).length;
+          const ml = [...o.querySelectorAll('.gml')].map(x => x.textContent.replace(/\s+/g, ' ').trim()); const x = o.querySelector('.gxx').getBoundingClientRect();
+          const ox = [...o.querySelectorAll('.gxst,.gmr,table')].some(e => e.getBoundingClientRect().right > innerWidth + 2); return { on, st, ml, xh: x.height, ox, t: o.querySelector('.gxt').textContent }; });
+        if (!o.on) F(tag + ' 卡 ' + k + ' 〔' + key + '〕打不開');
+        else if (key !== 'magic' && key !== 'qmagic' && o.st < 1) F(tag + ' 卡 ' + k + ' 〔' + key + '〕內容 沒 出來');
+        if (o.ox) F(tag + ' 卡 ' + k + ' 〔' + key + '〕大 視窗 超出 畫面');
+        if (o.xh < 56) F(tag + ' 〔✖ 關閉〕太 小');
+        if (key === 'magic' || key === 'qmagic') {   /* 第一行 已經 變 好 */
+          const want = await p.evaluate((a) => { const c = CARDS[a[0]]; if (c.mg) return c.mg[0][1]; return null; }, [k]);
+          const got = (o.ml[0] || '').replace(/’/g, "'");
+          if (want && got !== want) F(tag + ' 卡 ' + k + ' 魔法 第一行 「' + got + '」≠「' + want + '」');
+          if (!want && !/'(m|re|s)\b/.test(got)) F(tag + ' 卡 ' + k + ' 縮寫 魔法 第一行 沒 縮寫：' + got);
+        }
+        await p.evaluate(() => document.querySelector('#gxo .gxx').click());
+        if (await p.evaluate(() => document.getElementById('gxo').classList.contains('on'))) F(tag + ' 大 視窗 關不掉');
+      }
+    }
+    /* 比較 卡 替換字：點 精華 最後 一個 ➜ 每 一行 都 換 */
+    if (w === 1024) {
+      const subs = await p.evaluate(() => CARDS.map((c, k) => c.type === 'cmp' && (c.slot || c.slots) ? k : -1).filter(k => k >= 0));
+      for (const k of subs) {
+        n++;
+        const r = await p.evaluate(k => { i = k; draw(0); const bs = [...document.querySelectorAll('#card .subs .sub')]; if (!bs.length) return { no: 1 };
+          const b = bs[Math.floor(bs.length / 2)], wd = b.getAttribute('data-w'); b.click();
+          const rows = [...document.querySelectorAll('#cardIn .crow')].map(x => x.textContent); const hit = rows.filter(t => t.indexOf(wd.split(' ').pop()) >= 0).length;
+          const ox = [...document.querySelectorAll('#cardIn .crow')].some(e => e.getBoundingClientRect().right > innerWidth + 2);
+          return { wd, hit, rows: rows.length, ox, k: b.getAttribute('data-k'), need: CARDS[k].rows.filter(r => r.some(t => t.slot === b.getAttribute('data-k'))).length }; }, k);
+        if (r.no) F('卡 ' + k + ' 比較 卡 沒有 替換字');
+        else { if (r.hit < r.need) F('卡 ' + k + ' 換「' + r.wd + '」只 換 了 ' + r.hit + '／' + r.need + ' 行'); if (r.ox) F('卡 ' + k + ' 換 字 以後 超出'); }
+      }
+      /* the 卡 */
+      n++;
+      await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t2-0'); await p.waitForTimeout(500);
+      const th = await p.evaluate(() => { const k = CARDS.findIndex(c => c.one && c.tk[0].en === 'the'); if (k < 0) return null; i = k; draw(0); return { zh: CARDS[k].tk[0].zh, b: [...document.querySelectorAll('#card [data-gx]')].map(b => b.textContent) }; });
+      if (!th || th.zh !== '這' || th.b.length !== 3) F('#t2-0 the 卡：' + JSON.stringify(th));
+      /* 拉霸機、找碴 */
+      await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t0'); await p.waitForTimeout(500);
+      n++;
+      const sl = await p.evaluate(async () => { const k = CARDS.findIndex(c => c.fn === 'gxslot'); i = k; draw(0); await new Promise(r => setTimeout(r, 300)); document.getElementById('gxGo').click(); await new Promise(r => setTimeout(r, 3300)); return document.getElementById('gxOut').textContent; });
+      if (!/\.$|。$/.test(sl.trim()) || !/in the/.test(sl)) F('拉霸機 沒 出 句子：' + sl);
+      const R = D.MORE.SPOTC.rounds;
+      for (let q = 0; q < R.length; q++) {
+        n++;
+        const ok = await p.evaluate(async q => { const k = CARDS.findIndex(c => c.fn === 'gxspot'); i = k; CARDS[k]._k = q; draw(0); await new Promise(r => setTimeout(r, 300));
+          const r = CARDS[k].rounds[q]; const wl = document.querySelectorAll('#gxW button'); const bad = [...wl].findIndex((b, n) => !r.err.some(e => e[0] === n));
+          if (bad >= 0) wl[bad].click(); if (document.getElementById('gxOk').classList.contains('on')) return 'wrong-tap-finished';
+          r.err.forEach(e => wl[e[0]].click()); await new Promise(r => setTimeout(r, 900));
+          const o = document.getElementById('gxOk'); return o.classList.contains('on') && o.textContent.indexOf(r.ok.join(' ')) >= 0 ? 'ok' : 'no:' + o.textContent; }, q);
+        if (ok !== 'ok') F('找碴 第 ' + (q + 1) + ' 關：' + ok);
+      }
+    }
+    if (errs.length) F(tag + ' 網頁 錯誤：' + errs.slice(0, 3).join('｜'));
+    await p.close();
+  }
+  await br.close();
+  E.slice(0, 40).forEach(m => console.log('✗ ' + m));
+  console.log((E.length ? '✗' : '✅') + ' 第七十三次 老師 上課 版 新 卡：' + n + ' 項，失敗 ' + E.length);
+  process.exit(E.length ? 1 : 0);
+})();

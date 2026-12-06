@@ -3,6 +3,12 @@
 > 2026-11-12 第四十七次 第 2 點：老師 的 Phonics Master（原本 在 claude.ai 字卡 頁 https://claude.ai/artifact/PBkfDY3omYxT4VYRMaH4Yw）加進 網站。
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+## 2026-12-06 第七十三次
+| 老師 | 做法 |
+|---|---|
+| 3〔字卡〕改名〔CVC 字卡〕| `_games.html`、`_map.html`、`_exc.html`（⬅ CVC 字卡）、總首頁 |
+| 8 答錯 頁 紅底／金底 | `_games.js`、`_map_games.js` `phMark`：你的 答案 裡 錯 的 字母 ＝ 紅底 白字（`.phx`）；正確 答案 裡 你 沒有 的 部位 ＝ 金黃 底＋發光（`.phok`）|
+
 ## 2026-12-03 第七十一次：air、ear 老師 選 D
 `au/s_air.mp3`、`au/s_ear.mp3` ＝ 試聽 頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-03_P70/ 的 D。
 

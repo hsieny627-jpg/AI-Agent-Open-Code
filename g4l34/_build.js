@@ -70,7 +70,10 @@ const TR = [['Where are you', 'Where are you?', '問句 最後 要 有 ?'], ["i'
   ['He are in the kitchen.', 'He is in the kitchen.', 'He 配 is', 'm'], ['Yes, I am.（Do you have a dog?）', 'Yes, I do.', 'Do 問 ➜ do 答', 'm'], ['No, I don’t. I have turtle.', 'No, I don’t. I have a turtle.', '不 可以 少 a', 'm']];
 TR.forEach(t => L.say(t[1], t[3]));
 sc({ id: 'trap', sec: 4, kind: 'trap', tr: TR, toc: '6 個 最 常 錯 的 地方', h: '小心 陷阱！', z: '寫完 檢查：?、大寫 I、in the、He is、Do ➜ do、a', n: '這 6 個 是 最 常 錯 的 地方' });
-const STU = [iEqP, iSTall, iQA3[0], iQA3[1], iQA4[0], iQA4[1], iEqD];
+/* 第七十三次：🪄 魔法 變身（老師：魔法 變身 秀 放 進 學生 自學 版）You have a dog. ➜ Do you have a dog.?（Do 從 上面 掉 下來、You ➜ you、. ➜ ?）*/
+const iDoq = sc({ id: 'doq', sec: 3, kind: 'magic', a: R('{You} have a dog.'), b: RQ('Do {you} have a dog?'), mv: [-1, 0, 1, 2, 3, 4], hot: 0,
+  cap: '🪄 Do 跳 到 最 前面、句點 . 變成 ?（Do ＝ 嗎）', toc: 'You have a dog. ➜ Do you have a dog?', h: '🪄 魔法 變身：變 問句', z: '你 養 一隻 狗。➜ 你 養 一隻 狗 嗎？', n: 'Do ＋ 句子 ＋ ? ＝ … 嗎？' });
+const STU = [iEqP, iSTall, iQA3[0], iQA3[1], iDoq, iQA4[0], iQA4[1], iEqD];
 /* ════ 🏠 25 題 闖關「我家 尋寶 大冒險」（習作 題型；全 英文；意思 用 圖）════ */
 const Q = { A: [], B: [], C: [], D: [], E: [], F: [], G: [], H: [], I: [] };
 const fb = (rows, z, why, fp) => ({ ft: rows, fe: rows.map(r => r.en).join(' '), fz: z, why, fp: fp || '' });

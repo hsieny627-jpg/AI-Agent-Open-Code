@@ -66,7 +66,9 @@ module.exports = function (GL, HL) {
     function ART_LABEL(x) { const m = /^([a-z]+)([BG])$/.exec(x); return m ? PICN[m[2]] + ' ' + m[1] : ''; }
     if (o.cfg.set) fs.writeFileSync(path.join(o.dir, '_bank.json'), JSON.stringify(FLAT));
     const tpl = fs.readFileSync(path.join(__dirname, '_page.html'), 'utf8');
-    const SCORE = o.cfg.set ? require('../score/_client.js').home(+o.cfg.set.charAt(1), '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>' : '';
+    const SCORE = o.cfg.set ? require('../score/_client.js').home(+o.cfg.set.charAt(1), '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>'
+      /* 2026-12-06 第七十三次：⚡ 現場任務〔📗 第三、四課 25 題 闖關〕（?live=0班）＝ 跟 期中 挑戰 一樣 的 Firebase 小 工具 */
+      + '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script>' : '';
     const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS).replace('/*__CSS__*/', o.css || '')
       .replace('/*__DATA__*/', 'var CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
     fs.writeFileSync(path.join(o.dir, 'index.html'), html);

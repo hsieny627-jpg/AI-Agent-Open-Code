@@ -45,6 +45,8 @@ var WHERE = function (o) { return t('Where', '在哪裡', '🔎', o); };
 var INIC = '<svg viewBox="0 0 44 40" aria-hidden="true" style="width:1.15em;height:1.05em;vertical-align:middle"><path d="M4 17 L22 3 L40 17" fill="none" stroke="#8FD0FF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="15" width="28" height="22" rx="2.5" fill="#173049" stroke="#8FD0FF" stroke-width="3.6"/><circle cx="22" cy="22" r="3.6" fill="#FFD24A"/><path d="M16.5 34 Q22 25 27.5 34 Z" fill="#FFD24A"/></svg>';
 var IN = function () { return t('in', '在', INIC); };
 var THE = function () { return t('the', '這間', '👉'); };
+/* 第七十三次 第 2 點：分頁 3 基礎 的「the」單字 卡 中文 ＝ 這（句子 裡 照舊「這間」），多〔📖 說明〕〔⚖️ 比較〕〔🔬 證據〕*/
+var THE1 = function () { return t('the', '這', '👉'); };
 var NM = function (en, ic, hl) { return t(en, en, ic, { hl: hl }); };
 var KEN = function () { return NM('Ken', ICON.ken, HL.he); };
 var WENDY = function () { return NM('Wendy', ICON.wendy, HL.she); };
@@ -100,7 +102,9 @@ var DOSW = { type: 'show', fn: 'doq', kind: '🪄 魔法 變身', say: 'You have
   lines: [[S('you', 'You'), t('have', '養', ''), t('a', '一隻', ''), PET('dog'), DOT()], [t('Do', '嗎', ''), S('you'), t('have', '養', ''), t('a', '一隻', ''), PET('dog'), Q()]].concat(['cat', 'bird', 'rabbit', 'turtle'].map(function (p) { return [PET(p)]; })) };
 var CMPC = [{ type: 'cmp', title: 'I’m ／ You’re ／ He’s ／ She’s',
   rows: [[kw(S('I')), kw(M_()), BL(), DOT()], [kw(S('you', 'You')), kw(RE_()), BL(), DOT()], [kw(S('he', 'He')), kw(S_()), BL(), DOT()], [kw(S('she', 'She')), kw(S_()), BL(), DOT()]] }];
-var TAB1 = CON.concat(CMPC, [DONTM, DONT2]);
+/* 第七十三次 第 4、6、7、8 點：g4l34/teach/_more.js */
+var MORE = require('./_more.js')({ t: t, S: S, HL: HL, DOT: DOT, Q: Q, CM: CM, BL: BL, kw: kw });
+var TAB1 = CON.concat(CMPC, MORE.A, [DONTM, DONT2], MORE.B);
 
 /* ════════ 分頁 2 第三課 直述句：誰 ＋ 是 ＋ 在 這間 ＋ 房間 ════════ */
 var L3 = [
@@ -142,7 +146,7 @@ var QA3 = [
   QP([WHERE(), S_(), YOUR(), MOM(), Q()], [S('she', 'She'), S_(), IN(), THE(), ROOM('bath'), DOT()], '你的 媽媽 在 哪裡？', '她 在 浴室。', '🔎', PIC('r_bath_mom'), '👩 問 家人', 'mom 是 女生 ➜ She’s；不是 He’s'),
   QP([WHERE(), S_(), YOUR(), DAD(), Q()], [S('he', 'He'), S_(), IN(), THE(), ROOM('din'), DOT()], '你的 爸爸 在 哪裡？', '他 在 飯廳。', '🔎', PIC('r_din_dad'), '👨 問 家人', 'dad 是 男生 ➜ He’s')
 ];
-var TAB3B = [ONE([WHERE()], '單字'), ONE([IN()], '單字'), ONE([THE()], '單字')].concat(QA3);
+var TAB3B = [ONE([WHERE()], '單字'), ONE([IN()], '單字'), Object.assign(ONE([THE1()], '單字'), { gx: [['📖 說明', 'the-info'], ['⚖️ 比較', 'the-cmp'], ['🔬 證據', 'the-ev']] })].concat(QA3);
 var TAB3A = QA3.slice();
 
 /* ════════ 分頁 4 第四課：你 養 … 嗎？ 回答 Yes／No ════════ */
@@ -174,7 +178,7 @@ var TRAP = function (bad, good, zh, why, q) {
     rows: [[good, zh, '✅']], note: '💡 ' + why };
 };
 var X = function (w) { return '<b class="tpx">' + (w || '&nbsp;?&nbsp;') + '</b>'; };
-var TAB5 = [
+var TAB5OLD = [
   TRAP('Where are you' + X(), 'Where are you?', '你 在 哪裡？', '問 問題，最後 一定 要 有 ?'),
   TRAP('I’m in ' + X() + ' kitchen.', 'I’m in the kitchen.', '我 在 廚房。', 'in 後面 要 有 the：in the kitchen'),
   TRAP('He ' + X('are') + ' in the kitchen.', 'He is in the kitchen.', '他 在 廚房。', 'He 要 配 is'),
@@ -184,6 +188,10 @@ var TAB5 = [
     rows: [['Where are you?', '你 在 哪裡？', '✅'], ['I’m in the kitchen.', '我 在 廚房。', '✅'], ['He is in the kitchen.', '他 在 廚房。', '✅'], ['Yes, I do.', '是的，我 有。', '✅']],
     note: '💡 ? 不 可以 少　in the 不 可以 少　He 配 is　Do 問 ➜ do 答' }
 ];
+
+/* 第七十三次 第 8 點：小心 陷阱 ➜ 🔍 找碴 大師（舊 的 5 張 陷阱 卡 的 句子 都 放 進 找碴 裡；最後 一張「寫完 檢查」留著）*/
+var TAB5 = [MORE.SPOTC, TAB5OLD[TAB5OLD.length - 1]];
+SUBX = Object.assign(SUBX, MORE.SUB);
 
 var TABS1 = [
   { n: '1', lb: '縮寫等式', cards: TAB1 },
@@ -203,10 +211,15 @@ var ALLW = [];
   for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5));
 var CZ = require('../../lesson/_cardzy.js')(ALLW);
 var MAGIC = require('../../lesson/_magic.js');
-var FIX = G3T.mkFix(CZ.HTML + MAGIC.HTML);
+var GX = require('../../lesson/_gx.js');
+/* 第七十三次：比較 卡（cmp）也 可以 放 替換字（只 這 一頁：字卡 引擎 不 改，build 好 以後 換 兩個 地方）*/
+var CMPSUB = [["      '</div><button class=\"swapbtn\" id=\"cmpGo\">🔁 再唸一次</button></div>';", "      '</div><button class=\"swapbtn\" id=\"cmpGo\">🔁 再唸一次</button></div>';\n    subs=c.slots?subsHTML(c.slots):(c.slot?subsHTML(c.slot):'');"],
+  ["  if(c.type==='eq')return [c.a,c.b].concat(c.c?[c.c]:[]);\n  return c.tk?[c.tk]:[];", "  if(c.type==='eq')return [c.a,c.b].concat(c.c?[c.c]:[]);\n  if(c.type==='cmp')return c.rows.concat(c.ex||[]);\n  return c.tk?[c.tk]:[];"]];
+var FIX0 = G3T.mkFix(CZ.HTML + MAGIC.HTML + GX.html(MORE.GXD));
+var FIX = function (h) { h = FIX0(h); CMPSUB.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== 1) throw new Error('第七十三次 比較 卡 替換字：引擎 變了（' + n + '）' + r[0].slice(0, 50)); h = h.split(r[0]).join(r[1]); }); return h; };
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '四年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
-var CSS = G3T.baseCSS + CZ.CSS + MAGIC.CSS;
+var CSS = G3T.baseCSS + CZ.CSS + MAGIC.CSS + GX.CSS;
 var ALL = [].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5);
 
 module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX,
-  GLX: { where: '在哪裡', in: '在', the: '這間', have: '養', a: '一隻', do: '有', "don't": '沒有', your: '你的', mom: '媽媽', dad: '爸爸', yes: '是的', no: '不' }, ALL: ALL };
+  MORE: MORE, GLX: { where: '在哪裡', in: '在', the: '這間', have: '養', a: '一隻', do: '有', "don't": '沒有', your: '你的', mom: '媽媽', dad: '爸爸', yes: '是的', no: '不' }, ALL: ALL };

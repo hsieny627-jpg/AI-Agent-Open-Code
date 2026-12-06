@@ -213,7 +213,7 @@ footer .sep{color:#2A2A2A;font-size:12px}
 .phg a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#F2F2F2;background:#18222B;border:1px solid #3A4A58;border-radius:14px;
  padding:4px 10px;font-size:clamp(15px,2.2vh,20px);font-weight:700;min-height:44px;line-height:1.2}
 .phg a.bkbig{color:#0B1236;background:#5BE38C;border:2px solid #fff}
-</style>
+${require('./_hubfd').CSS}</style>
 ${require('../score/_c25.js').hideLinks()}${require('../score/_cfin.js').hideLinks(3)}${require('../score/_cfin.js').hideLinks(4)}</head>
 <body>
 ${require('../score/_client.js').home(0, '', 'school', 1)}
@@ -221,14 +221,10 @@ ${require('../score/_client.js').home(0, '', 'school', 1)}
  <h1>首頁 <a class="tbtn" href="teacher/index.html">老師看板</a><span id="scbar" class="inl" hidden></span><a class="tbtn lbtn" href="live/host.html">⚡ 現場任務</a><a class="tbtn mbtn g3m" href="g3mid/index.html"><span class="ix">📝 </span>三年級 複習</a><a class="tbtn mbtn" href="midterm/index.html"><span class="ix">📝 </span><span class="hx">四年級 </span>複習</a> <span class="url">🔗 <b>hsieny627-jpg.github.io/AI-Agent-Open-Code</b></span></h1>
 </header>
 
-<main id="hub">
-${require('./_grades').GRADES.map(G => require('./_grades').rows(G, '', 1).replace('年級首頁 ➜</a>', '年級首頁 ➜</a> <a class="h25 c25" href="go25/index.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">📱 25 題 闖關 QR ➜</a> <a class="h25 hfin cfin' + (/三/.test(G.g) ? 3 : 4) + '" href="go25/fin.html?g=' + (/三/.test(G.g) ? 3 : 4) + '">🏁 期末 25 題 闖關 QR ➜</a>' + (/三/.test(G.g) ? ' <a class="l34" href="g3l34/index.html">📗 第三、四課 句型 動畫＋25 題 ➜</a>' : ' <a class="l34" href="g4l34/index.html">🏠 第三、四課 句型 動畫＋25 題 ➜</a>'))).join('\n')}
-<section class="gr phm"><h2>🔤 自然發音 Phonics Master</h2><div class="phg">
-<a class="bkbig" href="phonics/games.html?book=3">📗 三年級 第三、四課 單字</a><a class="bkbig" href="phonics/games.html?book=4">📗 四年級 第三、四課 單字</a>
-<a href="phonics/index.html">🃏 字卡</a><a href="phonics/sounds.html">🔤 字母 和 聲音（44 音 字卡）</a><a href="phonics/games.html">🎮 CVC 遊戲</a>
-<a href="phonics/games.html?c25=3">🏁 三年級 CVC 25 題 闖關</a><a href="phonics/games.html?c25=4">🏁 四年級 CVC 25 題 闖關</a>
-<a href="phonics/map.html">🗺️ 拼音 地圖（動畫＋遊戲）</a><a href="phonics/map2.html">🗺️ 新版 拼音 地圖（▲▼）</a></div></section>
+<main id="hub" class="hf">
+${require('./_hubfd').HTML}
 </main>
+${require('./_hubfd').JS}
 
 <footer>
 ${TEACHER.map(x => `<a href="${x.href}">${x.t}</a>`).join('<span class="sep">·</span>\n')}

@@ -176,7 +176,7 @@ input[type=password]{display:block;margin:12px auto;font-size:32px;padding:10px 
 .sh{position:relative;width:min(100%,58vh);aspect-ratio:1;margin:0 auto}.sh svg{width:100%;height:100%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
 .ar{position:absolute;width:0;height:0;animation:arIn .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*.1s)}@keyframes arIn{from{transform:translate(60px,-60px) scale(2.5);opacity:0}}
 .ar::before{content:'';position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#111;border:3px solid #FFE07A}
-.ar b{position:absolute;left:0;transform:translateX(-50%);top:-34px;font-size:20px;background:#000c;color:#FFE07A;border-radius:8px;padding:0 6px;white-space:nowrap}
+.ar b{position:absolute;left:0;transform:translateX(-50%);top:-34px;font-size:20px;background:#000c;color:#FFE07A;border-radius:8px;padding:0 6px}
 /* 尋寶 */
 .ts{position:relative;aspect-ratio:10/6;border-radius:22px;background:radial-gradient(circle at 30% 30%,#6D4C2E,#3E2A17);border:4px solid #8D6E3F;overflow:hidden}.ts svg{position:absolute;inset:0;width:100%;height:100%}
 .chest{position:absolute;transform:translate(-50%,-50%);width:clamp(56px,8vh,92px);aspect-ratio:1;border-radius:16px;background:linear-gradient(#8D5A2B,#5A3414);border:4px solid #FFB300;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
@@ -503,7 +503,7 @@ body[data-scr=hq] .sqrc.hq2 .qrb{width:clamp(120px,15vh,170px);height:clamp(120p
 @keyframes glb{0%{transform:scale(.3);filter:none}40%{transform:scale(1.35);filter:drop-shadow(0 0 22px #FFE07A) brightness(1.4)}100%{transform:scale(1)}}
 @keyframes capIn2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.glh.ani,.glh .glb{animation:none;opacity:1}}
-.hpd{position:absolute;right:-10px;bottom:-6px;font-style:normal;font-size:18px;background:#0B1830;border:2px solid #7FD4FF;border-radius:999px;padding:0 6px;color:#BFF5FF;white-space:nowrap}
+.hpd{position:absolute;right:-10px;bottom:-6px;font-style:normal;font-size:18px;background:#0B1830;border:2px solid #7FD4FF;border-radius:999px;padding:0 6px;color:#BFF5FF}
 .rps{font-size:clamp(22px,2.8vh,30px);color:#BFF5FF;text-align:center;margin:4px 0}
 .rbx{position:relative}
 /* ⚡ 金幣、經驗值 ✖1.5（2026-10-20 第十五次） */
@@ -562,7 +562,7 @@ body.tshk{animation:tshk .45s linear 2}@keyframes tshk{25%{transform:translate(4
 /* ══ 🏰 全班 守城、🎣 英文 釣魚（2026-10-26 第二十九次 第 3 點）══ */
 .cs{position:relative;height:clamp(240px,46vh,520px);border-radius:22px;overflow:hidden;background:linear-gradient(#0E1A33,#1C2E14 75%)}.csg{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#3E7A2A,#22441A)}
 .csc{position:absolute;right:2%;bottom:12%;font-size:clamp(90px,16vh,170px)}.csw{position:absolute;right:calc(2% + clamp(90px,16vh,170px));bottom:16%;width:38px;height:60%;display:flex;flex-direction:column;justify-content:flex-end}
-.csw i{display:block;height:var(--h);background:repeating-linear-gradient(#B08A5A 0 18px,#5A4020 18px 21px);border-radius:4px;transition:height .8s}.csw b{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:22px;white-space:nowrap}
+.csw i{display:block;height:var(--h);background:repeating-linear-gradient(#B08A5A 0 18px,#5A4020 18px 21px);border-radius:4px;transition:height .8s}.csw b{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:22px}
 .csm{position:absolute;bottom:16%;left:var(--b);font-size:clamp(60px,10vh,110px);animation:csmv 1s ease-out;--a:0;--b:0}.csm.boss{font-size:clamp(90px,15vh,160px)}@keyframes csmv{from{left:var(--a)}to{left:var(--b)}}
 .cst{position:absolute;bottom:52%;font-size:42px;text-align:center}.cst b{display:block;font-size:20px;color:#FFE07A}
 .fs{display:flex;flex-direction:column;gap:8px;border-radius:22px;padding:12px;background:linear-gradient(#1E88E5,#0B3D6B)}.fsr{display:grid;grid-template-columns:90px 1fr 60px;align-items:center;font-size:26px;background:rgba(0,0,0,.2);border-radius:14px;padding:4px 12px}
@@ -585,7 +585,7 @@ body.host[data-scr=hq] .ring{box-shadow:0 0 0 6px rgba(255,255,255,.15)}
 .crxh{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.crxh h1{margin:0;font-size:clamp(30px,4.4vh,48px)}.crxs{font-size:clamp(20px,2.6vh,28px);color:#C9CFFF}
 .crclk{font:800 clamp(56px,9vh,110px)/1 system-ui,sans-serif;color:#FFE38A;padding:8px 28px;border-radius:28px;background:#1B1440;border:4px solid #7C5CFF;box-shadow:0 0 30px rgba(124,92,255,.5)}
 .crclk.lo{color:#fff;background:#5A1010;border-color:#FF5A5A;animation:crPl 1s infinite}@keyframes crPl{50%{transform:scale(1.07)}}
-.crdu{display:block;font-size:.6em;color:#80D8FF;font-weight:600}.crduo{display:block}.crduo .crdp{display:block;font-size:.8em;white-space:nowrap}.crduo .crdp i{font-style:normal;font-size:.8em;margin-right:2px}
+.crdu{display:block;font-size:.6em;color:#80D8FF;font-weight:600}.crduo{display:block}.crduo .crdp{display:block;font-size:.8em}.crduo .crdp i{font-style:normal;font-size:.8em;margin-right:2px}
 .crlead{height:0;overflow:visible;text-align:center;font-size:clamp(34px,5.6vh,64px);font-weight:900;color:#FFD54A;opacity:0;pointer-events:none;position:relative;z-index:5;text-shadow:0 4px 24px rgba(0,0,0,.6)}
 .crlead.on{animation:crLd 2.6s}@keyframes crLd{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:scale(1.25)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
 .crlbw{position:relative;height:min(62vh,760px);margin:10px 0}.crlbe{font-size:clamp(26px,3.6vh,40px);text-align:center;padding-top:16vh;color:#C9CFFF}
@@ -678,7 +678,7 @@ body.host #hlob .lobr{padding-top:62px}   /* 右上角〔🏠 總首頁〕〔老
 .crlbw.lbt .crtrk{box-shadow:inset 0 5px 8px rgba(0,0,0,.45),inset 0 -3px 0 rgba(255,255,255,.12)}
 .crveh{position:absolute;left:-.55em;bottom:-.35em;font-style:normal;font-size:1.05em;z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
 .crsh{position:absolute;left:10%;right:10%;bottom:-.45em;height:.35em;border-radius:50%;background:rgba(0,0,0,.45);animation:crShd .5s ease-in-out infinite alternate}@keyframes crShd{to{transform:scaleX(.75)}}
-.crok{width:10.5em!important;line-height:1.1}.crgap{display:block;font-size:.95em;font-weight:700;color:#FFE38A;white-space:nowrap}.crgap b{color:#fff;font-size:1.15em}
+.crok{width:10.5em!important;line-height:1.1}.crgap{display:block;font-size:.95em;font-weight:700;color:#FFE38A}.crgap b{color:#fff;font-size:1.15em}
 .lbt-rocket .crtrk{background:radial-gradient(circle at 20% 30%,#fff 1px,transparent 2px) 0 0/38px 26px,radial-gradient(circle at 70% 70%,#cfe3ff 1px,transparent 2px) 0 0/52px 30px,linear-gradient(90deg,#090B26,#1B1050)}
 .lbt-ocean .crtrk{background:repeating-linear-gradient(100deg,#0B4F8A 0 24px,#0E64AD 24px 48px);animation:crWv 2s linear infinite}@keyframes crWv{to{background-position:96px 0}}
 .lbt-balloon .crtrk{background:radial-gradient(ellipse at 30% 40%,#fff 0 18%,transparent 19%) 0 0/120px 100%,linear-gradient(90deg,#6FC3FF,#BDE6FF)}
@@ -699,7 +699,7 @@ body.host #hlob .lobr{padding-top:62px}   /* 右上角〔🏠 總首頁〕〔老
 /* ══ 2026-11-14 第五十四次：⚔️ 左右 對戰（live/_cr_host.js 最下面）══ */
 .vsmode{display:flex;flex-direction:column;gap:12px}
 .vsmb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;text-align:left;min-height:84px;padding:10px 18px;border-radius:20px;border:3px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font-size:clamp(18px,1.6vw,24px)}
-.vsmb b{font-size:1.2em;white-space:nowrap}.vsmb span{opacity:.9}.vsmb em{font-style:normal;font-size:.85em;background:rgba(0,0,0,.3);border-radius:999px;padding:2px 12px;white-space:nowrap}
+.vsmb b{font-size:1.2em}.vsmb span{opacity:.9}.vsmb em{font-style:normal;font-size:.85em;background:rgba(0,0,0,.3);border-radius:999px;padding:2px 12px}
 .vsmb.on{border-color:#FFD24A;background:rgba(255,210,74,.16);box-shadow:0 0 0 4px rgba(255,210,74,.2)}
 .vsw2{display:grid;grid-template-columns:6fr 4fr;gap:18px;align-items:start}
 .vsl,.vsr{min-width:0}.vsh{font-size:clamp(22px,2vw,32px);font-weight:900;color:#FFD24A;margin:0 0 6px}.vsh small{font-size:.6em;color:#C9CFFF;font-weight:700}
@@ -783,6 +783,30 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 #vstp [hidden]{display:none!important}
 .crxb .crq,.sbox>.crq{margin:0 0 12px}
 .crq{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;width:100%;box-sizing:border-box;min-height:0!important}.crq input{min-width:0;width:auto;text-align:left}
+/* 2026-12-06 第七十三次 第 5 點：② 哪一種 遊戲 ＝ 🔎 搜尋＋6 個 大 資料夾（照 總首頁 年級 資料夾 C79）*/
+.fdw{display:flex;flex-direction:column;gap:14px}
+.fdq{display:flex;align-items:center;gap:12px;padding:8px 18px;border-radius:22px;background:#0E1630;border:3px solid #7C8CFF;font-size:clamp(26px,3vh,34px)}
+.fdq input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:800 clamp(24px,2.8vh,32px)/1.3 inherit;padding:6px 0}
+.fdq input::placeholder{color:#8F9BC8;font-weight:700}
+.fdmsg{font-size:clamp(20px,2.4vh,26px);color:#FFD24A;font-weight:800;min-height:0}.fdmsg:empty{display:none}.fdmsg.go{animation:fdB .6s 2}
+@keyframes fdB{50%{transform:scale(1.06)}}
+.fdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:900px){.fdg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fdc{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:24px;min-height:118px;background:linear-gradient(160deg,#22305A,#141C38);border:4px solid #3E4E8A;color:#fff;position:relative;transition:transform .15s,border-color .15s}
+.fdc:active{transform:scale(.97)}.fdc.on{border-color:#FFD54A;background:linear-gradient(160deg,#4A3A08,#231A04);box-shadow:0 0 26px rgba(255,213,74,.35)}
+.fdc .fdi{flex:none;font-size:clamp(44px,5.4vh,58px);line-height:1}.fdc .fdtx{min-width:0}
+.fdc .fdtx{display:flex;flex-direction:column;gap:4px}.fdc .fdtx b{font-size:clamp(25px,2.9vh,32px);color:#FFE38A}.fdc .fdtx small{font-size:clamp(22px,2.4vh,24px);color:#C5D0EE;font-weight:700;line-height:1.4}
+.fdc em{align-self:flex-start;font-style:normal;font-weight:900;font-size:clamp(22px,2.4vh,24px);background:#7C5CFF;color:#fff;border-radius:999px;padding:2px 12px;margin-top:2px}
+.fdc.on em{background:#FFD54A;color:#2A1E00}.fdc.on em::after{content:'・打開 了'}
+.fdp{padding:14px 16px;border-radius:24px;background:#10183A;border:3px solid #FFD54A;display:flex;flex-direction:column;gap:12px;animation:fdIn .3s}
+@keyframes fdIn{from{opacity:0;transform:translateY(14px)}}
+.fdph{font-size:clamp(28px,3.4vh,38px);font-weight:900;color:#FFD54A}.fdph small{font-size:clamp(22px,2.4vh,24px);color:#C9CFFF;margin-left:10px}
+.fds{display:flex;flex-direction:column;gap:8px}.fdsh{font-size:clamp(24px,2.8vh,30px);font-weight:800;color:#9FE0FF}
+.fdtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.fdt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px 16px;border-radius:20px;min-height:96px;background:linear-gradient(#1F2C52,#141D3C);border:3px solid #5A6CC0;color:#fff}
+.fdt:active{transform:scale(.97)}.fdt b{font-size:clamp(24px,2.8vh,30px)}.fdt small{font-size:clamp(22px,2.4vh,24px);color:#C5D0EE;font-weight:700;line-height:1.4}
+.fdhint{font-size:clamp(22px,2.6vh,28px);color:#C9CFFF;text-align:center;padding:10px}
+.fdp .sgrp{margin:0}
+#fdpan[hidden]{display:none!important}
 
 </style></head><body class="stu">
 <script>window.SCLIVE=1;</script>
@@ -3286,8 +3310,8 @@ function ready(){if(!LDB.on()){scr('soff');return}
   if(S.unW)S.unW();S.unW=LDB.watch(S.code,700,onM);qrOn(true);
   /* 2026-10-26 第二十九次 第 1 點：老師 開了 🏫 三年級 課堂複習 ➜ 三年級 的 平板 自己 跳到 那 10 種 遊戲（g3mid/index.html?live=0304）*/
   if(S.unC)S.unC();if(/^[34]/.test(String(SCID)))S.unC=LDB.poll('rooms/'+S.code+'/cr',1500,function(v){if(!v||!v.on||Date.now()-(+v.t||0)>4*36e5)return;
-    var o=document.getElementById('crgo');if(!o){o=document.createElement('div');o.id='crgo';document.body.appendChild(o)}o.innerHTML='<div class="crgob"><div style="font-size:clamp(70px,12vh,120px)">'+(String(SCID).charAt(0)==='4'?'📝':'🏫')+'</div><div class="crgot">老師 開了 '+(v.set==='vs'?'⚔️ 左右 對戰':v.set==='f25'?'🏁 期末 25 題 闖關':v.set==='g25'?'成長測驗':v.set==='c25'?'CVC 單字 25 題 闖關':String(SCID).charAt(0)==='4'?'四年級 複習':'課堂複習')+'！</div><div class="note big2">⏳ 馬上 進去…</div></div>';o.className='on';
-    setTimeout(function(){location.href=v.set==='vs'?'../vs/index.html?live='+S.code:v.set==='c25'?'../phonics/games.html?live='+S.code:v.set==='pm'?'../phonics/map.html?live='+S.code:'../'+(String(SCID).charAt(0)==='4'&&v.set!=='g25'&&v.set!=='az'?'midterm':'g3mid')+'/index.html?live='+S.code},1600)   /* 第四十九次：c25 ＝ 🏁 CVC 單字 25 題 闖關（phonics/）*/   /* 2026-10-27 第三十次：四年級 ➜ 📝 四年級 複習（midterm/）*/});
+    var o=document.getElementById('crgo');if(!o){o=document.createElement('div');o.id='crgo';document.body.appendChild(o)}o.innerHTML='<div class="crgob"><div style="font-size:clamp(70px,12vh,120px)">'+(String(SCID).charAt(0)==='4'?'📝':'🏫')+'</div><div class="crgot">老師 開了 '+(v.set==='vs'?'⚔️ 左右 對戰':v.set==='f25'?'🏁 期末 25 題 闖關':v.set==='l34'?'📗 第三、四課 25 題 闖關':v.set==='g25'?'成長測驗':v.set==='c25'?'CVC 單字 25 題 闖關':String(SCID).charAt(0)==='4'?'四年級 複習':'課堂複習')+'！</div><div class="note big2">⏳ 馬上 進去…</div></div>';o.className='on';
+    setTimeout(function(){location.href=v.set==='vs'?'../vs/index.html?live='+S.code:v.set==='l34'?'../g'+String(SCID).charAt(0)+'l34/index.html?live='+S.code:v.set==='c25'?'../phonics/games.html?live='+S.code:v.set==='pm'?'../phonics/map.html?live='+S.code:'../'+(String(SCID).charAt(0)==='4'&&v.set!=='g25'&&v.set!=='az'?'midterm':'g3mid')+'/index.html?live='+S.code},1600)   /* 第四十九次：c25 ＝ 🏁 CVC 單字 25 題 闖關（phonics/）*/   /* 2026-10-27 第三十次：四年級 ➜ 📝 四年級 複習（midterm/）*/});
   try{S.introOK=sessionStorage.getItem('lv_intro')===SCID?1:0}catch(e){}
   wait()}
 /* 登入 以後 第一頁（3(4)）：先 用 動畫 說 現在 和 等一下 要 做 什麼；按〔我 懂了〕才 開始 小遊戲 */

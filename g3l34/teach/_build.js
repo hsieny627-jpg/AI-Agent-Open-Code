@@ -38,6 +38,8 @@ Object.keys(TA).forEach(k => {
   if (!fs.existsSync(path.join(__dirname, '..', 'audio', 't', TA[k][0]))) throw new Error('老師 錄音 不見了：' + TA[k][0]);
   M[k] = ['../../audio/t/' + TA[k][0], TA[k][1]];
 });
+/* 2026-12-06 第七十三次（老師 上傳 am、is、are 錄音）：只 放 這 一頁（老師 上課 版；分頁 2「主詞＋是」的 單字 卡），g3l34/audio/t2/（頭尾 靜音 切掉）*/
+[['am', 0.912], ['is', 0.912], ['are', 0.888]].forEach(x => { if (!fs.existsSync(path.join(__dirname, '..', 'audio', 't2', x[0] + '.mp3'))) throw new Error('老師 錄音 不見了：' + x[0]); M[x[0]] = ['../../audio/t2/' + x[0] + '.mp3', x[1]]; });
 const O = {}; Object.keys(M).sort().forEach(k => { O[k] = M[k]; });
 fs.writeFileSync(ap, tx.slice(0, tx.indexOf('{')) + JSON.stringify(O) + ';\n');
 console.log('老師 上課 版 語音：電腦 ' + r.total + ' 句（這次 新做 ' + r.made + '）＋ 老師 錄音 ' + Object.keys(TA).length + ' 個');

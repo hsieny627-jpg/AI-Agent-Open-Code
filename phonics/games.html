@@ -494,7 +494,7 @@ main{top:calc(66px + var(--sbh,0px))}
 .end{position:relative}
 #quit{font-size:clamp(22px,2.6vw,28px)!important;font-weight:900;min-height:60px;padding:6px 20px!important;border-radius:16px!important;background:#E53935!important;color:#fff!important;border:3px solid #fff!important;box-shadow:0 0 0 4px rgba(229,57,53,.35)}
 </style></head><body>
-<div id="top"><a href="index.html">🔤 拼讀 字卡</a><a href="map.html">🗺️ 拼音 地圖</a><a href="../index.html">🏠 總首頁</a><div class="ttl" id="ttl">🎮 自然發音 遊戲場</div>
+<div id="top"><a href="index.html">🔤 CVC 字卡</a><a href="map.html">🗺️ 拼音 地圖</a><a href="../index.html">🏠 總首頁</a><div class="ttl" id="ttl">🎮 自然發音 遊戲場</div>
 <div id="mdSw" title="字母 下面 的 音標"><button id="mdNo" title="不 顯示 音標">無</button><button data-md="zh">注音</button><button data-md="kk">KK</button><button data-md="ipa">IPA</button></div>
 <button class="tb" id="quit" hidden>✖ 離開</button></div>
 <main>
@@ -3162,12 +3162,18 @@ async function answer(g,okk,pick,w,o){o=o||{};if(g.lock===g.q)return;g.lock=g.q;
 /* ✅ 答對了！（一頁：字＋音標＋圖＋唸 一次）*/
 async function okPage(g,w,o){const f=H('div','fb','<div class="box pop"><h3>✅ 答對了！</h3>'+(o.okHTML||(parts(w)?letRow(w,96,'okr'):'<div class="cw">'+w+'</div>'))+(REAL[w]?'<div class="em">'+REAL[w].em+'</div><div class="zh">'+REAL[w].zh+'</div>':'')+'</div>');document.body.appendChild(f);
   if(o.okRun)await o.okRun(f);else if(parts(w))await blend(f.querySelector('.lt'),w);else await say(o.au||codeOf(w));await wait(500);f.remove()}
+/* 2026-12-06 第七十三次（老師：自然發音 的 答錯頁 也 要 紅底／金黃底）：你 選 的 字 裡 跟 正確 答案 不一樣 的 字母 ＝ 紅底 白字；正確 答案 裡 你 沒有 的 字母（那 一格）＝ 金黃 底＋發光。只 比 英文 字母（選 注音、聲音 的 題 不 標）*/
+function phMark(sEl,Ls){if(!sEl||!Ls||!Ls.length)return;const y=sEl.textContent.trim(),c=Ls.map(e=>e.textContent).join('');if(!/^[a-z]+$/i.test(y)||!/^[a-z]+$/i.test(c)||y.toLowerCase()===c.toLowerCase())return;
+  const a=y.toLowerCase(),b=c.toLowerCase(),D=[];for(let i=0;i<=a.length;i++){D.push(new Array(b.length+1).fill(0))}for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)D[i][j]=a[i]===b[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+  const ma=new Set(),mb=new Set();let i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){ma.add(i);mb.add(j);i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
+  sEl.innerHTML=[...y].map((ch,k)=>ma.has(k)?ch:'<b class="phx">'+ch+'</b>').join('');let k=0;Ls.forEach(e=>{const n=e.textContent.length;let miss=false;for(let t=0;t<n;t++)if(!mb.has(k+t))miss=true;k+=n;if(miss)(e.parentNode||e).classList.add('phok')})}
+(function(){const st=document.createElement('style');st.textContent='.phx{background:#E0283C;color:#fff!important;border-radius:.12em;padding:0 .06em;text-decoration:none;display:inline-block}.phok{background:rgba(255,210,74,.32)!important;box-shadow:0 0 0 4px #FFD24A,0 0 24px #FFD24A!important;border-radius:14px}';document.head.appendChild(st)})();
 /* ❌ 答錯頁（綠底）：你的 答案、正確 答案（字母＋音標）、為什麼、唸 兩次、唸完 才〔▶ 繼續〕*/
 function noPage(g,w,pick,o){return new Promise(async res=>{const yp=o.yours!=null?o.yours:(pick!=null&&typeof pick==='string'?pick:null);
   const f=H('div','fb no','<div class="box pop"><h3>'+(pick==null&&!o.yours?'⏰ 時間 到':'❌ 答錯 了')+'</h3>'+(yp?'<div class="yw">你的 答案：<s>'+yp+'</s></div>':'')+
    '<div style="font-size:22px;color:#9FF0C8;margin-top:6px">✅ 正確 答案</div>'+(o.noHTML||(parts(w)?letRow(w,100,'nor'):'<div class="cw">'+w+'</div>'))+(REAL[w]?'<div class="em">'+REAL[w].em+'</div><div class="zh">'+REAL[w].zh+'</div>':'')+
    '<div class="tip">'+(o.tip||diffTip(w,yp))+'</div><div class="row"><button class="say" id="fbRe">🔊 再聽一次</button><button class="big" id="fbGo" hidden>▶ 繼續</button></div></div>');
-  document.body.appendChild(f);const lr=f.querySelector('.lt');if(lr)bindLet(lr);
+  document.body.appendChild(f);const lr=f.querySelector('.lt');if(lr)bindLet(lr);phMark(f.querySelector('.yw s'),lr?[...lr.querySelectorAll('.L')]:[]);
   const run=async()=>{if(o.noRun){await o.noRun(f);return}if(lr){await blend(lr,w);await wait(300);await say(codeOf(w))}else{await say(o.au||codeOf(w));await wait(400);await say(o.au||codeOf(w))}};
   f.querySelector('#fbRe').onclick=()=>run();await run();if(!document.body.contains(f)){res();return}const b=f.querySelector('#fbGo');b.hidden=false;b.onclick=()=>{f.remove();res()};if(window.__PHAUTO)setTimeout(()=>b.click(),30)})}
 /* 結果 */
@@ -3738,6 +3744,7 @@ document.addEventListener('click',e=>{const rx=e.target.closest('[data-rx]');if(
   if(e.target.closest('#quit')){if(G&&G.t)G.t.stop();lobby()}});
 $$('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md===MD));$('#mdNo').classList.toggle('on',BT.no);
 lobby();crInit();{const sb=document.getElementById('scbar');if(sb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--sbh',(sb.hidden?0:sb.offsetHeight)+'px')).observe(sb)}{const m=/[?&]c25=([34])/.exec(location.search);if(m&&!/[?&]live=/.test(location.search))c25Start(+m[1])}{const b=/[?&]book=([34])/.exec(location.search);if(b)bridgeOpen(null,+b[1])}
+window.__phNo=noPage;   /* 量測 用（第七十三次 紅底／金黃底）*/
 window.PHG={cxOpen:cxOpen,BOOK:BOOK,get G(){return G},sOf:sOf,ESTOP:ESTOP,stepTxt:stepTxt,GM:GM,start:start,lobby:lobby,lessonOpen:lessonOpen,bridgeOpen:bridgeOpen,c25Start:c25Start,crGo:()=>CRP&&CRP.go&&CRP.go(),bkInfo:bkInfo,bkOrder:bkOrder,slotNear:slotNear,phAu:phAu,HARDV:HARDV,CNEAR:CNEAR,C25A:C25A,C25B:C25B,ITEMS:ITEMS,BWL:BWL,codeOf:codeOf,near:near,realOf:realOf,pseOf:pseOf};
 })();
 </script>

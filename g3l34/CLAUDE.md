@@ -2,6 +2,12 @@
 > 網址：https://hsieny627-jpg.github.io/AI-Agent-Open-Code/g3l34/ （老師：早上 8 點 師生 要 用 ＝ **直接 上架**：總首頁 三年級 標題 旁 綠 按鈕、三年級 在家複習 首頁 綠 大 按鈕 `?home=1`）
 > 共用 引擎 `lesson/`（四年級 第三課 `g4l3/` 同 一套）。根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+## 2026-12-06 第七十三次
+| 老師 | 做法 |
+|---|---|
+| 上傳 am／is／are 錄音 ➜ 老師 上課 版 #t1「2 主詞＋是：單字」| `g3l34/audio/t2/{am,is,are}.mp3`（頭尾 靜音 切掉；原始 檔 `ref/audio/teacher_20261206/`）；`teach/_build.js` 一律 播 老師 的。I am ＝ I’m Jane 的 錄音 暫時 不 用 |
+| 25 題 闖關 放 進 ⚡ 現場任務 | `live/CLAUDE.md` 第七十三次（set `l34`）|
+
 ## 2026-12-03 第七十一次
 - 老師 上傳 **they** 錄音 ➜ `g3l34/audio/t/they.mp3`（`tools/teacher_audio69.py`）；學生 版、老師 上課 版 的 they 改 播 老師 的（老師 錄音 共 21 個）。
 - `teach/_data.js` 多 匯出 `mkFix(注音開關HTML)`、`baseCSS`：四年級 `g4l34/teach/` 直接 用 同 一份（三年級 網頁 沒有 變）。

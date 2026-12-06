@@ -15,7 +15,7 @@ const DATA = [
     { ic: '📘', nm: 'Review 1', it: [['💬', '句型', 'sentences/review1.html'], ['🃏', '單字', 'review1/index.html'], ['🕹️', '遊戲', 'review1/games.html'], ['🌍', '別的 國家 怎麼 說', 'sentences/world.html']] },
     { ic: '🏠', nm: '在家 複習', it: [['🏠', '四年級 在家 複習', 'g4-review/index.html']] }] },
   { k: 'ph', ic: '🔤', nm: '自然 發音', col: '#39D98A', fd: [
-    { ic: '🔤', nm: '字母 和 聲音', it: [['🃏', '字卡', 'phonics/index.html'], ['🔤', '44 音 字卡', 'phonics/sounds.html']] },
+    { ic: '🔤', nm: '字母 和 聲音', it: [['🃏', 'CVC 字卡', 'phonics/index.html'], ['🔤', '44 音 字卡', 'phonics/sounds.html']] },
     { ic: '🗺️', nm: '拼音 地圖', it: [['🗺️', '拼音 地圖（動畫＋遊戲）', 'phonics/map.html'], ['🗺️', '新版 拼音 地圖', 'phonics/map2.html']] },
     { ic: '🎮', nm: 'CVC 遊戲', it: [['🎮', 'CVC 遊戲', 'phonics/games.html'], ['🏁', '三年級 CVC 25 題', 'phonics/games.html?c25=3'], ['🏁', '四年級 CVC 25 題', 'phonics/games.html?c25=4']] }] }];
 const TOP = [['', '老師看板', 'teacher/index.html'], ['⚡', '現場任務', 'live/host.html']];

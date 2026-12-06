@@ -21,7 +21,10 @@ D.ALL.filter(c => c.type === 'cmp').forEach(c => c.rows.concat(c.ex || []).forEa
 D.ALL.filter(c => c.type === 'morph').forEach(c => { T.push(spoken(c.a), c.say || spoken(c.b)); });
 
 /* 第七十二次：🪄 魔法 變身 秀（show）：每 一種 寵物 的 直述句、問句＋Do */
-D.ALL.filter(c => c.type === 'show').forEach(c => { T.push('Do'); c.pets.forEach(p => T.push('You have a ' + p[0] + '.', 'Do you have a ' + p[0] + '?')); });
+D.ALL.filter(c => c.type === 'show' && c.pets).forEach(c => { T.push('Do'); c.pets.forEach(p => T.push('You have a ' + p[0] + '.', 'Do you have a ' + p[0] + '?')); });
+/* 第七十三次：比較 卡 的 替換字、統整、否定、拉霸機、找碴（句子 清單 在 _more.js 的 SAY）＋ 每 一個 替換字 自己 */
+D.MORE.SAY.forEach(x => T.push(x));
+Object.keys(D.MORE.SUB).forEach(k => D.MORE.SUB[k].basic.concat(D.MORE.SUB[k].adv).forEach(w => T.push(w[0])));
 /* 不會 唸 到 的 不 做：① 有 空格 的 整句（I am ______.：網頁 唸 的 是 I am）② 秒懂 重點 表 一整串（這一頁 一行 一行 唸，見 _data.js 的 FIX）*/
 const focusJoin = new Set();
 D.ALL.filter(c => c.type === 'focus' && c.rows.length > 1).forEach(c => { const s = c.rows.map(r => String(r[0]).replace(/[➜…]/g, ' '));

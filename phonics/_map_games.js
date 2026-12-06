@@ -54,9 +54,15 @@ function info2spec(x){return x.spec||specOf(x)}
 async function readWord(spec,au,root){const S=parse(spec),cks=root.querySelectorAll('.ck');let k=0;for(const Bx of S)for(const b of Bx)for(const c of b.ch){const el=cks[k++];if(!c.t||b.type==='g'||!el)continue;el.classList.add('on');await say(auOf(c.t,b.coda));el.classList.remove('on')}await say(au)}
 function okPage(info){return new Promise(async res=>{if(window.__PHFAST&&!window.__PHFB){res();return}const f=$('#fb');f.className='ok';f.hidden=false;
   f.innerHTML='<h2>✅ 答對了！</h2>'+wordBoxHTML(info.x||info)+(info.zh?'<div class="tip">'+info.zh+'</div>':'');sparks(innerWidth/2,innerHeight/2,24);await say(info.au);if(info.twice){await wait(350);await say(info.au)}await wait(500);f.hidden=true;res()})}
+/* 2026-12-06 第七十三次（老師：自然發音 的 答錯頁 也 要 紅底／金黃底）：你 選 的 字 裡 跟 正確 答案 不一樣 的 字母 ＝ 紅底 白字；正確 答案 裡 你 沒有 的 字母（那 一格）＝ 金黃 底＋發光。只 比 英文 字母（選 注音、聲音 的 題 不 標）*/
+function phMark(sEl,Ls){if(!sEl||!Ls||!Ls.length)return;const y=sEl.textContent.trim(),c=Ls.map(e=>e.textContent).join('');if(!/^[a-z]+$/i.test(y)||!/^[a-z]+$/i.test(c)||y.toLowerCase()===c.toLowerCase())return;
+  const a=y.toLowerCase(),b=c.toLowerCase(),D=[];for(let i=0;i<=a.length;i++){D.push(new Array(b.length+1).fill(0))}for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)D[i][j]=a[i]===b[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+  const ma=new Set(),mb=new Set();let i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){ma.add(i);mb.add(j);i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
+  sEl.innerHTML=[...y].map((ch,k)=>ma.has(k)?ch:'<b class="phx">'+ch+'</b>').join('');let k=0;Ls.forEach(e=>{const n=e.textContent.length;let miss=false;for(let t=0;t<n;t++)if(!mb.has(k+t))miss=true;k+=n;if(miss)(e.parentNode||e).classList.add('phok')})}
+(function(){const st=document.createElement('style');st.textContent='.phx{background:#E0283C;color:#fff!important;border-radius:.12em;padding:0 .06em;text-decoration:none;display:inline-block}.phok{background:rgba(255,210,74,.32)!important;box-shadow:0 0 0 4px #FFD24A,0 0 24px #FFD24A!important;border-radius:14px}';document.head.appendChild(st)})();
 function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;
   f.innerHTML='<h2>'+(info.yours==null?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+(info.yours!=null?'<div class="yo">你 選 的：<s class="en">'+info.yours+'</s></div>':'')+'<div class="tip">✅ 正確：</div>'+wordBoxHTML(info.x||info)+
-    '<div class="sum">'+patTxt(info2spec(info.x||info))+'：<b>'+countOf(info2spec(info.x||info)).n+' 個 聲音</b></div>'+(info.tip?'<div class="tip">💡 '+info.tip+'</div>':'')+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';
+    '<div class="sum">'+patTxt(info2spec(info.x||info))+'：<b>'+countOf(info2spec(info.x||info)).n+' 個 聲音</b></div>'+(info.tip?'<div class="tip">💡 '+info.tip+'</div>':'')+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';phMark(f.querySelector('.yo s'),[...f.querySelectorAll('.wrow .L')]);
   const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}
 /* ── 開始／下一題／結束 ── */
 /* 第六十二次：30 秒 複習 ＝ 拼音 地圖 那 一段 動畫，或 44 音 字卡 主題 的 複習（GREV 的 第一 格 ＝ 'sndN'）*/
@@ -460,3 +466,4 @@ function cvRadar(){const x=pickW(y=>PATS.indexOf(y.pat)>=0),O=SH([x.pat].concat(
   G.hk={ok:()=>rd.querySelector('.blip[data-p="'+x.pat+'"]').click(),no:()=>[].find.call(rd.querySelectorAll('.blip'),b=>b.dataset.p!==x.pat).click()};begin(GM.cvA.T,()=>info);play1(x.c)}
 GM.cvB.q=cvSort;GM.cvB.T=14;GM.cvB.how='字 坐在 輸送帶 上 ➜ 用 手指 把 它 <b>拖 進</b> 對 的 結構 門（子 母 子、子 子 母 子…）';
 GM.cvA.q=cvRadar;GM.cvA.how='只 聽 🔊 ➜ 在 雷達 上 <b>鎖定</b> 對 的 結構 光點（光點 會 一直 飄）';
+window.__phNo=noPage;   /* 量測 用（第七十三次 紅底／金黃底）*/

@@ -119,9 +119,9 @@ function pwSet(on){var cls=H.cls;if(!cls||H.lvOld)return;H.lvpw=H.lvpw||{};H.lvp
 function setDraw(){allSets(H.qg);var G=LV.game(H.game),L=LIST[H.qg]||[],secs=[];L.forEach(function(k){var s=GR[k].sec;if(secs.indexOf(s)<0)secs.push(s)});
   var h='<div class="sett"><h1>⚡ 現場任務</h1>'+LV.stepsHTML(HSTEPS,0)+'</div>'+
   '<div class="sbox"><h2><b class="sn">1</b> 哪一班</h2><div class="row">'+[3,4].map(function(g){return CLS[g].map(function(c){return '<button data-sc="'+c+'" class="clsb'+(H.cls===c?' on':'')+'">'+c+(c==='400'?' 課後班':'')+'</button>'}).join('')}).join('<span class="gsep"></span>')+'</div>'+pwRow()+
-  '</div><div class="sbox"><h2><b class="sn">2</b> 哪一種 遊戲</h2>'+chBox()+legBox()+(typeof crBox==='function'?crBox():'')+GRP.map(function(g){return '<div class="sgrp"><div class="sgh"><span class="sgi">'+g[1]+'</span><b>'+g[2]+'</b><small>'+g[3]+'</small></div><div class="ggrid">'+
-    g[4].map(function(k){var x=LV.game(k);return '<button data-sk="'+k+'" class="gcd'+(H.game===k?' on':'')+'">'+LV.badge(k)+'<span class="gtx"><b>'+x.nm+(k==='classic'?' <em>推薦</em>':'')+'</b><small>'+x.d+'</small></span></button>'}).join('')+'</div></div>'}).join('')+
-  '</div><div class="sbox"><h2><b class="sn">3</b> 題目</h2><div class="row"><button data-qg="3" class="'+(H.qg===3?'on':'')+'">三年級 的 題目</button><button data-qg="4" class="'+(H.qg===4?'on':'')+'">四年級 的 題目</button>'+
+  '</div><div class="sbox"><h2><b class="sn">2</b> 哪一種 遊戲</h2>'+chBox()+legBox()+fdMain(GRP.map(function(g){return '<div class="sgrp"><div class="sgh"><span class="sgi">'+g[1]+'</span><b>'+g[2]+'</b><small>'+g[3]+'</small></div><div class="ggrid">'+
+    g[4].map(function(k){var x=LV.game(k);return '<button data-sk="'+k+'" class="gcd'+(H.game===k?' on':'')+'">'+LV.badge(k)+'<span class="gtx"><b>'+x.nm+(k==='classic'?' <em>推薦</em>':'')+'</b><small>'+x.d+'</small></span></button>'}).join('')+'</div></div>'}).join(''))+'</div>'+(fdShowCls()?
+  '<div class="sbox"><h2><b class="sn">3</b> 題目</h2><div class="row"><button data-qg="3" class="'+(H.qg===3?'on':'')+'">三年級 的 題目</button><button data-qg="4" class="'+(H.qg===4?'on':'')+'">四年級 的 題目</button>'+
     '<span class="gsep"></span><button data-sa="1">☑ 全選</button><button data-sa="0">☐ 全部 不選</button><span class="note">（每一行 後面 ＝ 那一組 有 幾題）</span></div>'+
   secs.map(function(s){return '<div class="secn">'+s+'</div><div class="row sets">'+L.filter(function(k){return GR[k].sec===s}).map(function(k){var on=!!H.sets[H.qg+'_'+k];
     return '<button data-sb="'+k+'" class="'+(on?'on':'')+'">'+(on?'☑ ':'☐ ')+esc(GR[k].nm)+'<em>'+GR[k].qs.length+' 題</em></button>'}).join('')+'</div>'}).join('')+
@@ -131,7 +131,7 @@ function setDraw(){allSets(H.qg);var G=LV.game(H.game),L=LIST[H.qg]||[],secs=[];
   /* 2026-10-21 老師再加第 2 點：多一顆〔✖2〕（三選一，預設 關）；H.x15 ＝ 倍數（0 ＝ 關、1.5、2） */
   '<div class="row">'+[[0,'✖ 加倍 關'],[1.5,'⚡ 金幣、經驗值 ✖1.5'],[2,'⚡ 金幣、經驗值 ✖2']].map(function(x){return '<button data-x15="'+x[0]+'" class="'+(H.x15===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'<span class="note">老師 決定：答對 5 題 ➜ 🪙 5／8／10、⭐ 10／15／20</span></div>'+
   (G.fx?'<div class="row"><button data-si="1" class="'+(H.int?'on':'')+'">'+G.fx.ic+' 干擾 開（不扣分、≦ 3 秒）</button><button data-si="0" class="'+(!H.int?'on':'')+'">✖ 干擾 關</button><span class="note">'+esc(G.fx.t)+'</span></div>':'')+
-  '</div><div class="row mkrow"><button id="mk" class="big">⚡ 建立 遊戲</button><span id="mkm" class="note"></span></div>';
+  '</div><div class="row mkrow"><button id="mk" class="big">⚡ 建立 遊戲</button><span id="mkm" class="note"></span></div>':'');   /* 第七十三次：③～⑤ 只 有 🏆 全班 搶答 遊戲 用 到 ➜ 打開 那個 資料夾 才 出現 */
   $('#hset .in').innerHTML=h}
 function selQs(){var a=[];(LIST[H.qg]||[]).forEach(function(k){if(H.sets[H.qg+'_'+k])a=a.concat(GR[k].qs)});return a}
 /* 題目：每 3 題 的 第 3 題 ＝ 🔥 挑戰題（🔤 拼字、🧩 排句子 輪流）；四選一 每題 重洗 選項 */

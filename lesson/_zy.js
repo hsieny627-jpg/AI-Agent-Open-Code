@@ -27,7 +27,14 @@ const W = {
   dining: { g: 'd:D i:AY n:N i:IH ng:NG', sy: 'di·ning' },
   /* 2026-12-03 第七十一次：四年級 第四課 Do you have a dog?（don’t ＝ 一個 字；’ 自己 一格 不 發音）*/
   do: { g: 'd:D o:UW', sy: 'do' }, "don't": { g: "d:D o:OW n:N ':- t:T", sy: 'don’t' }, have: { g: 'h:HH a:AE v:V e:-', sy: 'have' }, a: { g: 'a:AH0', sy: 'a' },
-  welcome: { g: 'w:W e:EH l:L c:K o:AH m:M e:-', sy: 'wel·come' }, come: { g: 'c:K o:AH m:M e:-', sy: 'come' },
+  welcome: { g: 'w:W e:EH l:L c:K o:AH m:M e:-', sy: 'wel·come' },
+  /* 2026-12-06 第七十三次：四年級 老師 上課 版 新 的 卡（比較、否定、統整）*/
+  father: { g: 'f:F a:AA th:DH e:AH0 r:RC', sy: 'fa·ther' }, six: { g: 's:S i:IH x:K+S', sy: 'six' }, ten: { g: 't:T e:EH n:N', sy: 'ten' },
+  student: { g: 's:S t:T u:UW d:D e:AH0 n:N t:T', sy: 'stu·dent' }, singing: { g: 's:S i:IH ng:NG i:IH ng:NG', sy: 'sing·ing' },
+  doctor: { g: 'd:D o:AA c:K t:T o:AH0 r:RC', sy: 'doc·tor' }, "aren't": { g: "a:AA r:RC e:- n:N ':- t:T", sy: 'aren’t' },
+  "isn't": { g: "i:IH s:Z n:AH0+N ':- t:T", sy: 'is·n’t' }, big: { g: 'b:B i:IH g:G', sy: 'big' }, does: { g: 'd:D o:AH e:- s:Z', sy: 'does' },
+  "doesn't": { g: "d:D o:AH e:- s:Z n:AH0+N ':- t:T", sy: 'does·n’t' }, reading: { g: 'r:R ea:IY d:D i:IH ng:NG', sy: 'rea·ding' },
+  taiwan: { g: 'T:T ai:AY w:W a:AA n:N', sy: 'Tai·wan' }, this: { g: 'th:DH i:IH s:S', sy: 'this' }, pikachu: { g: 'P:P i:IY k:K a:AH0 ch:CH u:UW', sy: 'Pi·ka·chu' }, come: { g: 'c:K o:AH m:M e:-', sy: 'come' },
   please: { g: 'p:P l:L ea:IY s:Z e:-', sy: 'please' }, thank: { g: 'th:TH a:AE n:NG k:K', sy: 'thank' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }, know: { g: 'k:- n:N ow:OW', sy: 'know' }
 };
 const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };

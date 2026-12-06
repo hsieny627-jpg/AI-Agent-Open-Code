@@ -1,0 +1,86 @@
+/* live/_verify_73.js — 2026-12-06 第七十三次 第 5 點：② 哪一種 遊戲 ＝ 🔎 搜尋＋6 個 資料夾；📗 第三、四課 25 題 闖關（l34）在 現場任務。只印失敗項和一行總結。
+ *   node live/_verify_73.js
+ * 假 的 Firebase（https://fake.test，記憶體 裡 的 JSON）、假 的 成績系統（script.test）；絕對 不 連 真的。 */
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const path = require('path'), fs = require('fs'), http = require('http');
+const ROOT = path.join(__dirname, '..'), E = []; let n = 0, HTTP = '';
+const { make } = require('../score/_gas_stub.js'), PW = 'pw-verify', URL0 = 'https://script.test/exec';
+function serve() { return new Promise(ok => { const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+  const s = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (er, b) => { if (er) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); });
+  s.listen(0, '127.0.0.1', () => { HTTP = 'http://127.0.0.1:' + s.address().port; ok(s); }); }); }
+/* 假 Firebase：GET／PUT／PATCH／DELETE 路徑 ＝ JSON 樹 */
+const DB = {}; const seg = p => p.replace(/^\/+|\.json$/g, '').split('/').filter(Boolean);
+function dget(p) { let o = DB; for (const k of seg(p)) { if (o == null || typeof o !== 'object') return null; o = o[k]; } return o === undefined ? null : o; }
+function dset(p, v, patch) { const S = seg(p); let o = DB; for (let i = 0; i < S.length - 1; i++) { if (typeof o[S[i]] !== 'object' || o[S[i]] === null) o[S[i]] = {}; o = o[S[i]]; } const k = S[S.length - 1];
+  if (patch && typeof o[k] === 'object' && o[k]) Object.assign(o[k], v); else if (v === null) delete o[k]; else o[k] = v; }
+const POSTS = [];
+async function ctxOf(br, vp, G) { const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] } });
+  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { E.push('想 連 真的：' + r.request().url().slice(0, 50)); r.abort(); });
+  await ctx.addInitScript(u => { window.__SCNOJIT = 1; window.__NOTUT = 1; window.__NOUNLOCK = 1; window.__NODFXI = 1; window.__NOSNH = 1;   /* 第四十二次：寶箱 說明、貪吃蛇 怎麼玩 在 _verify_42.js 量 */ window.__NOWB = 1; Object.defineProperty(window, 'SCORE_URL', { get: () => u, set: () => {}, configurable: true }); Object.defineProperty(window, 'LIVE_DB', { get: () => 'https://fake.test', set: () => {}, configurable: true });
+    window.__NOGO = 1; window.__FDREAL = 1; window.__NORVA = 1; HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 40); return Promise.resolve(); }; }, URL0);
+  await ctx.route(/fake\.test/, async r => { const u = new URL(r.request().url()), m = r.request().method(); let b = null;
+    if (m === 'GET') b = dget(u.pathname); else { const v = m === 'DELETE' ? null : JSON.parse(r.request().postData() || 'null'); dset(u.pathname, v, m === 'PATCH'); b = v; }
+    await r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(b) }); });
+  await ctx.route(URL0 + '**', async r => { const q = Object.fromEntries(new URL(r.request().url()).searchParams); if (r.request().method() === 'POST') POSTS.push(r.request().postData());
+    const body = r.request().method() === 'POST' ? G.post(r.request().postData()) : G.get(q); await r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) }); });
+  return ctx; }
+async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.newPage(); p.on('pageerror', e => E.push('平板 JS：' + e.message));
+  await p.addInitScript(id => { localStorage.setItem('score_last', '"' + id + '"'); localStorage.setItem('score_id_g' + id.charAt(0), '"' + id + '"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', id); try { sessionStorage.setItem('lv_intro', id); } catch (e) { } }, id);
+  await p.goto(url); return p; }
+
+(async () => { const srv = await serve(), br = await chromium.launch();
+  for (const vp of [[1920, 1080], [1024, 768]]) { const tag = vp.join('×'); for (const k in DB) delete DB[k];
+    const G = make({ TEACHER_PW: PW }), ctx = await ctxOf(br, vp, G);
+    const h = await ctx.newPage(); h.on('pageerror', e => E.push(tag + ' 大螢幕 JS：' + e.message));
+    await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); await h.fill('#pw', PW); await h.click('#pwgo'); await h.waitForTimeout(500);
+    /* ① 沒 選 班：6 個 資料夾、沒有 ③ 題目 */
+    n++; const a = await h.evaluate(() => ({ f: [].map.call(document.querySelectorAll('[data-fdo]'), b => b.textContent), q: !!document.querySelector('#fdq'), s3: /3 題目/.test(document.querySelector('#hset').textContent) }));
+    if (a.f.length !== 6 || !a.q || a.s3 || !/第一、二課/.test(a.f[0]) || !/第三、四課/.test(a.f[1]) || !/字母/.test(a.f[2]) || !/拼音/.test(a.f[3]) || !/對戰/.test(a.f[4]) || !/搶答/.test(a.f[5])) E.push(tag + ' 資料夾 ' + JSON.stringify(a));
+    /* 字 夠 大、不 超出 */
+    n++; const sz = await h.evaluate(() => [].filter.call(document.querySelectorAll('.fdc'), b => { const r = b.getBoundingClientRect(), t = b.querySelector('b').getBoundingClientRect(); return r.height < 90 || parseFloat(getComputedStyle(b.querySelector('b')).fontSize) < 24 || t.right > r.right + 1 || b.scrollWidth > b.clientWidth + 1; }).length);
+    if (sz) E.push(tag + ' 資料夾 卡 太小 或 字 超出 ' + sz);
+    for (const cls of ['304', '402']) { const g = cls.charAt(0);
+      await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200);
+      /* 每 一個 資料夾 打開 ＝ 對 的 任務 */
+      const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: ['l34', 'f25'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az'] : ['g25', 'az'], p: ['pm', 'c25'], v: ['vs'] };
+      for (const k of Object.keys(want)) { await h.click('[data-fdo="' + k + '"]'); await h.waitForTimeout(120);
+        n++; const got = await h.evaluate(() => [].map.call(document.querySelectorAll('#fdpan [data-crt]'), b => b.getAttribute('data-crt')));
+        if (got.slice().sort().join() !== want[k].slice().sort().join()) E.push(tag + ' ' + cls + ' 資料夾 ' + k + ' ' + got.join()); }
+      await h.click('[data-fdo="c"]'); await h.waitForTimeout(120);
+      n++; const c = await h.evaluate(() => ({ sk: document.querySelectorAll('#fdpan [data-sk]').length, s3: /3 題目/.test(document.querySelector('#hset').textContent), mk: !!document.querySelector('#mk') }));
+      if (c.sk !== 11 || !c.s3 || !c.mk) E.push(tag + ' 全班 搶答 資料夾 ' + JSON.stringify(c));
+      /* 搜尋 */
+      for (const [q, need] of [['期末', 'f25'], ['字母', 'g25'], ['對戰', 'vs'], ['拼音', 'pm'], ['第三', 'l34']]) { await h.fill('#fdq', q); await h.waitForTimeout(80);
+        n++; const r = await h.evaluate(() => ({ ids: [].map.call(document.querySelectorAll('#fdres [data-crt]'), b => b.getAttribute('data-crt')), pan: document.querySelector('#fdpan').hidden }));
+        if (r.ids.indexOf(need) < 0 || !r.pan) E.push(tag + ' ' + cls + ' 搜尋「' + q + '」' + JSON.stringify(r)); }
+      await h.fill('#fdq', 'zzz'); await h.waitForTimeout(60); n++; if (!/找不到/.test(await h.textContent('#fdres'))) E.push(tag + ' 搜尋 找不到 沒有 說');
+      await h.fill('#fdq', '搶答'); await h.waitForTimeout(60); n++; if (!(await h.$('#fdres [data-sk]'))) E.push(tag + ' 搜尋 找不到 全班 搶答 遊戲');
+      await h.fill('#fdq', ''); await h.waitForTimeout(60);
+      /* 點 任務 ＝ 直接 進 設定 */
+      await h.click('[data-fdo="f"]'); await h.waitForTimeout(100); await h.click('[data-crt="l34"]'); await h.waitForTimeout(300);
+      n++; const d = await h.evaluate(() => ({ scr: H.scr, h1: document.querySelector('#hcr h1').textContent, on: (document.querySelector('[data-crs].on') || {}).textContent, ds: /第三、四課/.test(document.querySelector('#hcr').textContent) }));
+      if (d.scr !== 'hcr' || !/第三、四課/.test(d.h1) || !/第三、四課 25 題/.test(d.on || '')) E.push(tag + ' ' + cls + ' 點 任務 ' + JSON.stringify(d));
+      /* 開始 ➜ 平板 跳 過去、開始 25 題、答 一題 ➜ crp、結束 ➜ 送 成績 */
+      if (vp[0] === 1920) {
+        await h.click('#crstart'); await h.waitForTimeout(600);
+        const room = '0' + cls, cr = dget('rooms/' + room + '/cr'); n++; if (!cr || cr.on !== 1 || cr.set !== 'l34') E.push(tag + ' ' + cls + ' 開始 Firebase ' + JSON.stringify(cr).slice(0, 120));
+        const sid = cls + '01', s = await stuPage(ctx, HTTP + '/live/index.html', sid);
+        await s.waitForURL(new RegExp('g' + g + 'l34/index\\.html\\?live=' + room), { timeout: 12000 }).catch(() => {});
+        n++; if (!new RegExp('g' + g + 'l34/index\\.html\\?live=' + room).test(s.url())) E.push(tag + ' ' + cls + ' 平板 沒有 跳到 第三、四課 ' + s.url());
+        await s.evaluate(() => { window.__L34FAST = 1; });
+        await s.waitForFunction(() => window.__L34 && __L34.g && __L34.g.Q && __L34.g.live, null, { timeout: 12000 }).catch(() => {});
+        n++; const g0 = await s.evaluate(() => ({ live: __L34.g && __L34.g.live, n: __L34.g && __L34.g.Q && __L34.g.Q.length, on: document.querySelector('#game').classList.contains('on') }));
+        if (!g0.live || g0.n !== 25 || !g0.on) E.push(tag + ' ' + cls + ' 平板 沒有 開始 25 題 ' + JSON.stringify(g0));
+        await s.evaluate(() => __L34.answer(0)); await s.waitForTimeout(900);
+        n++; const p = dget('rooms/' + room + '/crp/' + sid); if (!p || p.n !== 1 || p.ok !== 1 || p.g !== 'l34' || p.t !== cr.t) E.push(tag + ' ' + cls + ' 答 一題 沒有 寫 crp ' + JSON.stringify(p));
+        const before = POSTS.length; await h.click('#crend'); await h.waitForTimeout(400); if (await h.$('#crend')) { await h.click('#crend').catch(() => {}); }
+        await s.waitForTimeout(3500);
+        n++; const sent = POSTS.slice(before).join('|'); if (!new RegExp('g' + g + 'gm_l34-x25').test(sent)) E.push(tag + ' ' + cls + ' 結束 沒有 送 成績 ' + sent.slice(0, 160));
+        n++; const t = await s.evaluate(() => document.querySelector('#lmsg').textContent); if (!/結束|時間 到/.test(t)) E.push(tag + ' ' + cls + ' 平板 結束 沒有 說 ' + t.slice(0, 60));
+        await s.close(); await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); if (await h.$('#pw')) { await h.fill('#pw', PW).catch(() => {}); await h.click('#pwgo').catch(() => {}); await h.waitForTimeout(400); }
+      } else { await h.click('#crback'); await h.waitForTimeout(150); }
+    }
+    await ctx.close(); }
+  await br.close(); srv.close();
+  E.forEach(e => console.log('❌ ' + e)); console.log((E.length ? '❌' : '✅') + ' 第七十三次 現場任務 資料夾＋第三、四課 25 題：' + n + ' 項，失敗 ' + E.length);
+  process.exit(E.length ? 1 : 0); })();
