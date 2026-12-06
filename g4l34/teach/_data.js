@@ -208,7 +208,9 @@ var ALLW = [];
   if (typeof o.en === 'string' && !o.blank) ALLW.push(o.en);
   /* 第七十二次 C1：主詞 表（focus）每 一行 的 英文 字 也 要 有 雙語 注音／KK／IPA */
   if (o.type === 'focus' && o.rows) o.rows.forEach(function (r) { String(r[0]).split(/\s+/).forEach(function (w) { w = w.replace(/[.,?!]/g, '').replace(/’/g, "'"); if (/^[A-Za-z']+$/.test(w)) w.split(/(?=')/).forEach(function (x) { ALLW.push(x); }); }); });
-  for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5));
+  /* 第七十三次：🎰 拉霸機 造 出來 的 句子 每 個 字 也 要 有 注音（Spider-Man ＝ Spider＋Man）*/
+  if (o.fn === 'gxslot') { o.reel.forEach(function (L) { L.forEach(function (x) { (x[0] + ' ' + (x[3] || '')).split(/[\s-]+/).forEach(function (w) { if (w) ALLW.push(w); }); }); }); o.cols.forEach(function (x) { if (x.w) ALLW.push(x.w); }); }
+  for (var k in o) if (k !== 'scene' && k !== 'reel') walk(o[k]); })([].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5));
 var CZ = require('../../lesson/_cardzy.js')(ALLW);
 var MAGIC = require('../../lesson/_magic.js');
 var GX = require('../../lesson/_gx.js');

@@ -80,6 +80,6 @@ module.exports = function (words) {
     '[].forEach.call(this.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)});' +
     'if(MD!=="0"){var cd=document.getElementById("card");[].forEach.call(cd?cd.querySelectorAll(".en[data-zo]"):[],function(en){})}apply()});' +
     'var cd=document.getElementById("card");if(cd&&window.MutationObserver)new MutationObserver(later).observe(cd,{childList:true,subtree:true});' +
-    'window.ZYMD=function(){return MD};later()})();</script>';
+    'window.ZYMD=function(){return MD};window.ZYMAP=ZY;later()})();</script>';
   return { CSS, HTML, MAP: M };
 };
