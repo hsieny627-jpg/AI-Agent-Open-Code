@@ -93,7 +93,7 @@ const measure = () => {
   /* 句點、問號 緊 靠 最後 一個 字母（有 Word 顏色 框 的 字：緊 靠 框）*/
   q('#cardIn .tk.tight').forEach(t => {
     const w = t.getAttribute('data-w'); if (!/^[.?,!]$/.test(w)) return;
-    const pv = t.previousElementSibling, en = pv && pv.querySelector('.en'), me = t.querySelector('.en'); if (!en || !me || !en.offsetWidth || !me.offsetWidth) return;
+    const pv = t.previousElementSibling, en = pv && [...pv.querySelectorAll('.en')].pop(),   /* 第七十五次：一格 拆 成 好幾 個 字（at home）＝ 量 最後 一個 字 */ me = t.querySelector('.en'); if (!en || !me || !en.offsetWidth || !me.offsetWidth) return;
     const box = /\bw[ygp]\b/.test(pv.className) || parseFloat(getComputedStyle(en).paddingRight) > 1;
     const a = box ? en.getBoundingClientRect() : tr(en), b = tr(me), g = (b.left - a.right) / em(me);
     if (g > 0.035 || g < -0.06) o.push('標點 沒 靠近 最後 一個 字母：' + (pv.getAttribute('data-w') || '') + w + ' 差 ' + g.toFixed(3) + ' 個 字');

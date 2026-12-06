@@ -89,7 +89,7 @@ const measure = () => {
   /* 句點、問號 緊 靠 最後 一個 字母（有 Word 顏色 框 的 字：緊 靠 框）*/
   q('#cardIn .tk.tight').forEach(t => {
     const w = t.getAttribute('data-w'); if (!/^[.?,!]$/.test(w)) return;
-    const pv = t.previousElementSibling, en = pv && pv.querySelector('.en'), me = t.querySelector('.en'); if (!en || !me || !en.offsetWidth || !me.offsetWidth) return;
+    const pv = t.previousElementSibling, en = pv && [...pv.querySelectorAll('.en')].pop(),   /* 第七十五次：一格 拆 成 好幾 個 字（at home）＝ 量 最後 一個 字 */ me = t.querySelector('.en'); if (!en || !me || !en.offsetWidth || !me.offsetWidth) return;
     const box = /\bw[ygp]\b/.test(pv.className) || parseFloat(getComputedStyle(en).paddingRight) > 1;
     const a = box ? en.getBoundingClientRect() : tr(en), b = tr(me), g = (b.left - a.right) / em(me);
     if (g > 0.035 || g < -0.06) o.push('標點 沒 靠近 最後 一個 字母：' + (pv.getAttribute('data-w') || '') + w + ' 差 ' + g.toFixed(3) + ' 個 字');
@@ -124,7 +124,9 @@ const measure = () => {
   }
   /* 比較 卡：每 一行 第一個 字母 上下 對齊 */
   const crs = q('#cardIn .cmp .crow .line');
-  if (crs.length > 1) { const x0 = crs.map(l => tr(l.querySelector('.tk .en')).left); if (Math.max.apply(0, x0) - Math.min.apply(0, x0) > 1.5) o.push('比較 卡 第一個 字母 沒 對齊（' + x0.map(Math.round).join('／') + '）'); }
+  /* 第七十五次：第三課 第 17 張 橫 的 螢幕 分 左右 兩 欄 ➜ 每 一 欄 自己 對齊 */
+  if (crs.length > 1) { const G = {}; crs.forEach(l => { const k = Math.round(l.closest('.crow').getBoundingClientRect().left / 20); (G[k] = G[k] || []).push(l); });
+    Object.keys(G).forEach(k => { const x0 = G[k].map(l => tr(l.querySelector('.tk .en')).left); if (x0.length > 1 && Math.max.apply(0, x0) - Math.min.apply(0, x0) > 1.5) o.push('比較 卡 第一個 字母 沒 對齊（' + x0.map(Math.round).join('／') + '）'); }); }
   /* Word 主詞 顏色 */
   q('#cardIn .tk').forEach(t => {
     const w = (t.getAttribute('data-w') || '').toLowerCase(), want = { i: 'wy', he: 'wg', she: 'wg', it: 'wg', you: 'wp', we: 'wp', they: 'wp' }[w]; if (!want) return;

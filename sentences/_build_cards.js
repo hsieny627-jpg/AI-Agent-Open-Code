@@ -2086,7 +2086,7 @@ function page(unit, cards, title, other, otherName, P) {
     if (js.split(a).length !== 2) throw new Error('替換字切換：卡片引擎的程式變了，找不到 ' + a.slice(0, 50));
     js = js.replace(a, () => b.replace('__SUBSETS__', JSON.stringify(SS)));
   });
-  const hasGL = hasSS && D.GL && Object.keys(D.GL).length > 0;
+  const hasGL = (hasSS || D.GLON) && D.GL && Object.keys(D.GL).length > 0;   /* 第七十五次：沒有 替換字 切換 的 網站 寫 GLON:1 也 可以 拆 成 一個 字 一格（g4l34/teach 的 in the kitchen ＝ 在／這間／廚房）*/
   if (hasGL) GLPATCH.forEach(([a, b]) => {
     if (js.split(a).length !== 2) throw new Error('play ＋ 球類：卡片引擎的程式變了，找不到 ' + a.slice(0, 50));
     js = js.replace(a, () => b.replace('__GL__', JSON.stringify(D.GL)));

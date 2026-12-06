@@ -19,7 +19,7 @@ module.exports = function (H) {
   var C2 = 'https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the';
   var W2 = 'https://en.wikipedia.org/wiki/List_of_highest-grossing_media_franchises';
   var src = function (who, url, ok) { return '<span class="sm">📚 出處：' + who + '<br><a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>' + (ok ? '　✅ 打開 原文 核對 過（2026-12-06）' : '　⚠ 沒有 打開 核對') + '</span>'; };
-  var en = function (s, red) { return '<span class="en gxsay" data-say="' + esc(s.replace(/’/g, "'")) + '">' + esc(s).replace(/\[(.)\]/g, '<span class="ri">$1</span>') + '</span>'; };
+  var en = function (s, red) { return '<span class="en gxsay" data-say="' + esc(s.replace(/’/g, "'")) + '">' + esc(s).replace(/\[(.)\]/g, '<span class="ri">$1</span>').replace(/’/g, '<span class="ri">’</span>') + '</span>'; };   /* 第七十五次 第 10 點：’ 一律 紅色 */
 
   /* ── 主詞 ── */
   var EMMA = function () { return t('Emma', 'Emma', '👧', { hl: HL.she }); };
@@ -70,6 +70,7 @@ module.exports = function (H) {
     var c = { type: 'cmp', title: g[0], gx: [['🪄 縮寫 魔法', 'magic']], rows: g[1].map(function (x) {
       var w = SUB[x[1]].basic[0]; return row(x[0], [SL(x[1], w), DOT()], x[1] === 'ing' ? '正在' : undefined); }) };
     if (Array.isArray(g[2])) c.slots = g[2]; else c.slot = g[2];
+    if (g[2] === 'ing') c.ingf = 1; if (Array.isArray(g[2])) c.two2 = 1;   /* 第七十五次 第 2、3 點 */
     A.push(c);
     /* 語音：每 一個 替換字 ✕ 每 一行，完整＋縮寫 */
     g[1].forEach(function (x) { var s = SUB[x[1]]; s.basic.concat(s.adv).forEach(function (w) { var r = row(x[0], [SL(x[1], w), DOT()]), p = plain(r); SAY.push(p, contract(p)); }); });
@@ -99,7 +100,7 @@ module.exports = function (H) {
     { h: '③ 好處 一：<b>說 得 快</b>，聽起來 跟 外國 小朋友 一樣 自然 🗣️' },
     { h: '④ 好處 二：<b>聽 得 懂</b>：每天 說話 的 時候 大家 都 說 ' + en('I’m') + '、' + en('don’t') + '，學 過 就 聽得出來 👂' },
     { h: '⑤ 意思 一模一樣：' + en('I am Ken.') + ' ＝ ' + en('I’m Ken.') + '　' + en('I do not have a dog.') + ' ＝ ' + en('I don’t have a dog.') },
-    { h: '⑥ 小心：考卷、寫 正式 的 信 ➜ 照 老師 說 的 寫；<b>說話、聊天</b> ➜ 用 縮寫' }] };
+    { h: '⑥ 什麼 時候 <b>不</b> 縮寫？寫 很 正式 的 文章（例如 寫 給 校長 的 信）➜ 寫 完整 的 ' + en('I am') + '、' + en('do not') + '；平常 <b>說話、聊天、寫 卡片</b> ➜ 用 縮寫 ' + en('I’m') + '、' + en('don’t') + '（劍橋 字典：很 正式 的 文章 不 用 縮寫）' }] };
   GXD['con-ev'] = { t: '🔬 證據：縮寫 從 哪裡 來？', s: [
     { h: '英國 劍橋 字典 的 文法 書（English Grammar Today）寫：' },
     { h: '「We use contractions (I’m, we’re) in everyday speech and informal writing.」<br>＝ 每天 說話、輕鬆 的 書寫 都 用 縮寫。' },
@@ -109,7 +110,8 @@ module.exports = function (H) {
     { h: src('Cambridge Dictionary, English Grammar Today：Contractions', C1, 1) }] };
 
   /* ════ 第 6 點 (1)：Are you ___? 比 Do you ___? ════ */
-  var ARE = function () { return t('Are', '', '🟰'); }, DOQ = function () { return t('Do', '嗎', '❓'); };
+  /* 第七十五次 第 6 點：Are 天藍 框、Do 橘 框（一眼 看出 兩種 問句 開頭 不一樣）*/
+  var ARE = function () { return t('Are', '', '🟰', { hl: 'fra' }); }, DOQ = function () { return t('Do', '嗎', '❓', { hl: 'frd' }); };
   B.push({ type: 'cmp', title: 'Are you ___? ⚖️ Do you ___?', gx: [['🪄 變 問句', 'qmagic'], ['⚖️ 比較 表', 'aredo']],
     mg: [['You are happy.', 'Are you happy?', '你 快樂 嗎？'], ['You have a dog.', 'Do you have a dog?', '你 養 一隻 狗 嗎？', 'do']],
     rows: [[kw(ARE()), S('you'), t('happy', '快樂的', '😄'), t('?', '嗎？', '', { tight: 1 })], [kw(t('Yes', '是的', '')), CM(), S('I'), kw(t('am', '是', '')), DOT()], [t('No', '不', ''), CM(), S('I'), kw(CT("'m", '')), kw(t('not', '不是', '')), DOT()],
@@ -154,7 +156,9 @@ module.exports = function (H) {
       var m = /^(I|You|He|She|It)('m|'s|'re)$/.exec(w);
       if (m) { o.push(t(m[1], Z[m[1]], '', { hl: HL[m[1] === 'I' ? 'I' : m[1].toLowerCase()] || 'wg' }), CT(m[2], '')); return; }
       var hl = { I: HL.I, You: HL.you, He: HL.he, She: HL.she, Emma: HL.she, father: HL.he, It: 'wg' }[w];
-      var x = t(w, Z[w] !== undefined ? Z[w] : w, '', hl ? { hl: hl } : null); if (/^(not|isn't|aren't|don't|doesn't|'m|'s|'re)$/.test(w)) x = kw(x); o.push(x); });
+      var x = t(w, Z[w] !== undefined ? Z[w] : w, '', hl ? { hl: hl } : null); if (/^(not|isn't|aren't|don't|doesn't|'m|'s|'re)$/.test(w)) x = kw(x);
+      /* 第七十五次 第 5、8 點：not 的 o 紅色（＝ 縮寫 時 不見 的 o）；not、n’t 和 下面 的「不」「沒有」一起 用 紅框 框 起來 */
+      if (w === 'not') x.ri = 'o'; if (/^(not|isn't|aren't|don't|doesn't)$/.test(w)) x.hl = (x.hl ? x.hl + ' ' : '') + 'ngf'; o.push(x); });
     /* not 前面 的 am／is／are ＝ 中文 空白；not 一個 字 ＝ 不 是（這一頁 的 意思）*/
     o.forEach(function (x, n) { if (x.en === 'not' && o[n + 1] && /happy|big/.test(o[n + 1].en)) x.zh = '不'; });
     o.push(DOT()); return o; };
@@ -182,7 +186,7 @@ module.exports = function (H) {
   ];
   DN.forEach(function (n) {
     var lb = n[0] === 'YDad' ? 'Your father' : n[0];
-    B.push({ type: 'cmp', title: '🚫 ' + lb + '：' + (/^(I|You)$/.test(n[0]) ? 'not ⚖️ don’t' : 'not ⚖️ doesn’t'), gxs: { g: 'dneg', lb: lb }, gx: [['⚖️ 什麼 時候 用 do／does？', 'dodoes']], rows: n[1].map(tok) });
+    B.push({ type: 'cmp', title: '🚫 ' + lb + '：' + (/^(I|You)$/.test(n[0]) ? 'not ⚖️ don’t' : 'not ⚖️ doesn’t'), gxs: { g: 'dneg', lb: lb }, eq3: 1, gx: [['⚖️ 什麼 時候 用 do／does？', 'dodoes']], rows: n[1].map(tok) });
     SAY.push.apply(SAY, n[1]);
   });
   B.push({ type: 'cmp', title: '🚫 don’t ⚖️ doesn’t 統整', gxs: { g: 'dneg', lb: '📋 統整' }, gx: [['⚖️ 什麼 時候 用 do／does？', 'dodoes']],

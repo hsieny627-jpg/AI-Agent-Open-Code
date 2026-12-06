@@ -223,5 +223,11 @@ var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '
 var CSS = G3T.baseCSS + CZ.CSS + MAGIC.CSS + GX.CSS;
 var ALL = [].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5);
 
-module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX,
+/* 第七十五次 老師 第 3、4 點：替換字 片語 每 一個 字 正下方 對齊 它 自己 的 中文（引擎 GLMAP：一格 拆 成 好幾 個 字）*/
+var GL = { 'in the kitchen': [['in', '在'], ['the', '這間'], ['kitchen', '廚房']], 'in the bedroom': [['in', '在'], ['the', '這間'], ['bedroom', '臥室']],
+  'in the bathroom': [['in', '在'], ['the', '這間'], ['bathroom', '浴室']], 'in the living room': [['in', '在'], ['the', '這間'], ['living room', '客廳']],
+  'in the dining room': [['in', '在'], ['the', '這間'], ['dining room', '飯廳']], 'at school': [['at', '在'], ['school', '學校']], 'at home': [['at', '在'], ['home', '家']],
+  'in the park': [['in', '在'], ['the', '這座'], ['park', '公園']], 'an artist': [['an', '一位'], ['artist', '畫家']], 'a police officer': [['a', '一位'], ['police officer', '警察']] };
+['student 學生', 'teacher 老師', 'doctor 醫生', 'nurse 護理師', 'cook 廚師', 'farmer 農夫', 'singer 歌手', 'firefighter 消防員'].forEach(function (x) { var p = x.split(' '); GL['a ' + p[0]] = [['a', '一位'], [p[0], p[1]]]; });
+module.exports = { GL: GL, GLON: 1, SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX,
   MORE: MORE, GLX: { where: '在哪裡', in: '在', the: '這間', have: '養', a: '一隻', do: '有', "don't": '沒有', your: '你的', mom: '媽媽', dad: '爸爸', yes: '是的', no: '不' }, ALL: ALL };

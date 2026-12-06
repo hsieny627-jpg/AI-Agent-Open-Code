@@ -62,7 +62,8 @@ D.MORE.SAY.forEach(s => { n++; const a = AUD[akey(s)]; if (!a) F('語音 沒有 
         await p.evaluate(key => document.querySelector('#card [data-gx="' + key + '"]').click(), key);
         await p.waitForTimeout(key === 'magic' || key === 'qmagic' ? 4200 : 900);
         const o = await p.evaluate(() => { const o = document.getElementById('gxo'), on = o.classList.contains('on'); const st = [...o.querySelectorAll('.gxst')].filter(x => x.classList.contains('in')).length;
-          const ml = [...o.querySelectorAll('.gml')].map(x => x.textContent.replace(/\s+/g, ' ').trim()); const x = o.querySelector('.gxx').getBoundingClientRect();
+          const ml = [...o.querySelectorAll('.gml')].map(x => { const g = [...x.querySelectorAll('.ge')];   /* 第七十五次：一個 字 一欄（英文 .ge＋正下方 中文 .gz）➜ 只 讀 英文 */
+            return (g.length ? g.map(e => e.textContent).join(' ').replace(/ ([.?!,])/g, '$1') : x.textContent).replace(/\s+/g, ' ').trim(); }); const x = o.querySelector('.gxx').getBoundingClientRect();
           const ox = [...o.querySelectorAll('.gxst,.gmr,table')].some(e => e.getBoundingClientRect().right > innerWidth + 2); return { on, st, ml, xh: x.height, ox, t: o.querySelector('.gxt').textContent }; });
         if (!o.on) F(tag + ' 卡 ' + k + ' 〔' + key + '〕打不開');
         else if (key !== 'magic' && key !== 'qmagic' && o.st < 1) F(tag + ' 卡 ' + k + ' 〔' + key + '〕內容 沒 出來');

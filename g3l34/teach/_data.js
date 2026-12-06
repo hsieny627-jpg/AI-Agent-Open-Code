@@ -72,7 +72,7 @@ var SLOW = function (a, b, use) { return sc({ at: '⚡ 說快一點', bg: '💨'
 
 /* ════════ 分頁 1 主詞（老師 Word 主詞 表）════════ */
 var ORD = ['I', 'he', 'she', 'it', 'you', 'we', 'they'];
-var T_SUBJ = { type: 'focus', eqRow: 1, left: 1, kind: '主詞 表', title: '誰？（主詞）',
+var T_SUBJ = { type: 'focus', eqRow: 1, left: 1, kind: '主詞 表', title: '誰？（主詞）', note: '🟡 am 國：I　　🟢 is 國：he she it　　🩷 are 國：you we they',
   rows: ORD.map(function (k) { return [k, SZ[k], SIC[k], undefined, HL[k]]; }) };
 var TAB1 = ORD.map(function (k) { return ONE([t(k, SZ[k], SIC[k], { hl: HL[k] })], '主詞'); }).concat([T_SUBJ]);
 
@@ -134,10 +134,10 @@ var L3ALL = { type: 'cmp', title: '第三課：誰 ＋ 是 ＋ 怎麼樣',
 /* 換 名字：Ken ＝ He、Emma ＝ She（三行 靠 左；＝ 在 下面 兩行 的 左邊）*/
 var NM = function (en, ic, hl) { return t(en, en, ic, { hl: hl }); };
 var KEN = { type: 'eq', left: 1, kind: '等句', zh: 'Ken 很 高。', slot: 'adj3B',
-  a: [NM('Ken', ICON.ken, HL.he), IS(), ADJS('tall', 'tallB', 3), DOT()], b: [S('he', 'He'), IS({ ri: 'i' }), ADJS('tall', 'tallB', 3), DOT()], c: [S('he', 'He'), S_(), ADJS('tall', 'tallB', 3), DOT()],
+  a: [NM('Ken', ICON.ken, HL.he), IS({ ri: 'i' }), ADJS('tall', 'tallB', 3), DOT()], b: [S('he', 'He'), IS({ ri: 'i' }), ADJS('tall', 'tallB', 3), DOT()], c: [S('he', 'He'), S_(), ADJS('tall', 'tallB', 3), DOT()],
   scene: sc({ at: '👦 換 名字', bg: '🔁', l: '🧒', ln: 'Ken', b: 'Ken is tall.', r: '🧒', rn: 'He', b2: 'He’s tall.', use: '男生 的 名字 ➜ He；He is ＝ He’s' }) };
 var EMMA = { type: 'eq', left: 1, kind: '等句', zh: 'Emma 很 瘦。', slot: 'adj3G',
-  a: [NM('Emma', ICON.emma, HL.she), IS(), ADJS('thin', 'thinG', 3), DOT()], b: [S('she', 'She'), IS({ ri: 'i' }), ADJS('thin', 'thinG', 3), DOT()], c: [S('she', 'She'), S_(), ADJS('thin', 'thinG', 3), DOT()],
+  a: [NM('Emma', ICON.emma, HL.she), IS({ ri: 'i' }), ADJS('thin', 'thinG', 3), DOT()], b: [S('she', 'She'), IS({ ri: 'i' }), ADJS('thin', 'thinG', 3), DOT()], c: [S('she', 'She'), S_(), ADJS('thin', 'thinG', 3), DOT()],
   scene: sc({ at: '👧 換 名字', bg: '🔁', l: '🧒', ln: 'Emma', b: 'Emma is thin.', r: '🧒', rn: 'She', b2: 'She’s thin.', use: '女生 的 名字 ➜ She；She is ＝ She’s' }) };
 var TAB4B = [ONE([ADJ('short', 'shortB')], '單字'), ONE([ADJ('tall', 'tallB')], '單字'), ONE([ADJ('strong', 'strongB')], '單字'), ONE([ADJ('thin', 'thinG')], '單字')]
   .concat([].concat.apply([], L3.map(function (x, k) { return [l3full(x), L3M[k], l3con(x)]; }))).concat([L3ALL, KEN, EMMA]);
@@ -226,7 +226,7 @@ var REP = [
   ["  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*,.mqrow>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;\n    if(r.left<mn)mn=r.left;if(r.right>mx)mx=r.right});",
    "  $$('.ordgrid>*,.fgrid>*,.eqrow .line,.eqmark,.crow .line,.moreq.rows>*,.mqrow>*',inn).forEach(function(x){var r=x.getBoundingClientRect();if(!r.width)return;\n    var L=r.left,R=r.right;if(x.parentNode&&x.parentNode.classList&&x.parentNode.classList.contains('fgrid')){var c=(L+R)/2,hw=x.offsetWidth*(x.classList.contains('fa')?1.18:1)/2;L=c-hw;R=c+hw}\n    if(L<mn)mn=L;if(R>mx)mx=R});", 1]
 ];
-var TP = '<script>/* 老師 2026-12-03 第 2-(4)-6 點：句點、問號 緊 靠 最後 一個 字母。上面 那個 字 的 中文 比 英文 寬（例：OK ＝ 還好的）時，把 英文 旁邊 空 的 那 一段 收 回來；下面 的「。」「？」跟著 中文 走，不 疊 在 一起 */\n(function(){var PU=/^[.?,!]$/;function tp(){var cd=document.getElementById(\'card\');if(!cd)return;[].forEach.call(cd.querySelectorAll(\'.tk.tight\'),function(t){if(!PU.test(t.getAttribute(\'data-w\')||\'\'))return;t.style.marginLeft=\'\';var z=t.querySelector(\'.zh\');if(z)z.style.transform=\'\';var pv=t.previousElementSibling;if(!pv||!pv.classList||!pv.classList.contains(\'tk\'))return;var en=pv.querySelector(\'.en\');if(!en||!en.offsetWidth)return;var cs=getComputedStyle(pv),s=(pv.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-en.offsetWidth)/2;if(s<=.5)return;var base=parseFloat(getComputedStyle(t).marginLeft)||0;t.style.marginLeft=(base-s).toFixed(1)+\'px\';var pz=pv.querySelector(\'.zh\'),zs=pz&&pz.offsetWidth?Math.max(0,(pz.offsetWidth-en.offsetWidth)/2):0;if(z&&zs>.5)z.style.transform=\'translateX(\'+zs.toFixed(1)+\'px)\'})}var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;tp()})}var cd=document.getElementById(\'card\');if(cd&&window.MutationObserver)new MutationObserver(later).observe(cd,{childList:true,subtree:true,attributes:true,attributeFilter:[\'class\']});addEventListener(\'resize\',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);later()})();</script>';
+var TP = '<script>/* 老師 2026-12-03 第 2-(4)-6 點：句點、問號 緊 靠 最後 一個 字母。上面 那個 字 的 中文 比 英文 寬（例：OK ＝ 還好的）時，把 英文 旁邊 空 的 那 一段 收 回來；下面 的「。」「？」跟著 中文 走，不 疊 在 一起 */\n(function(){var PU=/^[.?,!]$/;function tp(){var cd=document.getElementById(\'card\');if(!cd)return;[].forEach.call(cd.querySelectorAll(\'.tk.tight\'),function(t){if(!PU.test(t.getAttribute(\'data-w\')||\'\'))return;t.style.marginLeft=\'\';var z=t.querySelector(\'.zh\');if(z)z.style.transform=\'\';var pv=t.previousElementSibling;if(!pv||!pv.classList||!pv.classList.contains(\'tk\'))return;if(pv.classList.contains(\'glw\'))return;var en=pv.querySelector(\'.en\');if(!en||!en.offsetWidth)return;var cs=getComputedStyle(pv),s=(pv.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-en.offsetWidth)/2;if(s<=.5)return;var base=parseFloat(getComputedStyle(t).marginLeft)||0;t.style.marginLeft=(base-s).toFixed(1)+\'px\';var pz=pv.querySelector(\'.zh\'),zs=pz&&pz.offsetWidth?Math.max(0,(pz.offsetWidth-en.offsetWidth)/2):0;if(z&&zs>.5)z.style.transform=\'translateX(\'+zs.toFixed(1)+\'px)\'})}var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;tp()})}var cd=document.getElementById(\'card\');if(cd&&window.MutationObserver)new MutationObserver(later).observe(cd,{childList:true,subtree:true,attributes:true,attributeFilter:[\'class\']});addEventListener(\'resize\',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);later()})();</script>';
 /* 第七十次 第 2 點：右上角〔無〕〔雙語注音〕〔KK〕〔IPA〕（lesson/_cardzy.js；每 一張 卡 的 每 一個 英文 字）*/
 var ALLW = [];
 (function walk(o) { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) { o.forEach(walk); return; }
@@ -240,11 +240,34 @@ var CZ = require('../../lesson/_cardzy.js')(ALLW);
 REP.push(["    if(c[k]){c[k]=rep(c[k],oldZh,z)}", "    if(c[k]){var o0=c[k];c[k]=rep(c[k],oldZh,z);if(c[k]===o0&&/的$/.test(oldZh))c[k]=rep(c[k],oldZh.replace(/的$/,''),String(z).replace(/的$/,''))}", 1]);
 /* 第七十二次 1(9)：〔📑 目次〕搬到 畫面 左上角（分頁 那 一排 的 左邊；金框，最 明顯；不 在 字卡 裡，不 搶 學習 重點，按鈕列 也 不 多 一排）*/
 var TOCMV = '<script>(function(){var t=document.getElementById("tocBtn");if(t){document.body.appendChild(t);t.classList.add("tocbig")}})()</script>';
-var mkFix = function (czHTML) { var RP = REP.concat([['</body>', TP + czHTML + TOCMV + '</body>', 1]]); return function (h) {
+var T75 = require('../../lesson/_t75.js');   /* 第七十五次 ⑪⑫⑬（三、四年級 共用）*/
+var mkFix = function (czHTML) { var RP = REP.concat([['</body>', TP + czHTML + TOCMV + T75.HTML + '</body>', 1]]); return function (h) {
   RP.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== r[2]) throw new Error('老師 上課 版：引擎 變了，找不到（' + n + ' 個）' + r[0].slice(0, 60)); h = h.split(r[0]).join(r[1]); });
   return h.split('src="avatars/').join('src="' + G3D + 'avatars/').split('src=\\"avatars/').join('src=\\"' + G3D + 'avatars/');
 }; };
-var FIX = mkFix(CZ.HTML);
+/* 第七十五次 第 21、22 點：主詞 表、主詞＋是 表（7 行）＝ 左半 I he she it、右半 you we they；主詞＋是 的 am／is／are 上下 對齊 */
+var H2CSS = '@media (min-aspect-ratio:1/1){.fgrid:has(>:nth-child(28)):not(:has(>:nth-child(29))){grid-template-columns:repeat(4,auto) clamp(24px,3.4vw,70px) repeat(4,auto)}.fgrid:has(>:nth-child(28)):not(:has(>:nth-child(29)))>.gi{display:none}';
+for (var hk = 0; hk < 28; hk++) { var hr = Math.floor(hk / 4), hc = hk % 4; H2CSS += '.fgrid:has(>:nth-child(28)):not(:has(>:nth-child(29)))>:nth-child(' + (hk + 1) + '){grid-row:' + (hr < 4 ? hr + 1 : hr - 3) + ';grid-column:' + (hr < 4 ? hc + 1 : hc + 6) + '}'; }
+H2CSS += '}';   /* 橫 的 螢幕 才 分 兩半（直立 iPad 照 原本 一 欄）；兩半 時 收起 小 圖示（字 才 不 會 被 縮 小、不 壓到 翻頁 箭頭）*/
+H2CSS += '.fgrid:has(>:nth-child(28)):not(:has(>:nth-child(29))){width:max-content;max-width:none}#card:has(.fgrid>:nth-child(28)) .note{font-size:clamp(22px,3.2vh,32px)!important;color:#fff;font-weight:800}';
+/* 第七十五次：左右 兩半 的 主詞 表 很 寬 ➜ 卡片 左右 留 出 翻頁 箭頭 的 位置（1024 橫 放 量到 壓到 箭頭）*/
+H2CSS += '@media (min-aspect-ratio:1/1) and (max-width:1300px){#card:has(.fgrid>:nth-child(28)):not(:has(.fgrid>:nth-child(29))){padding-left:11vw!important;padding-right:11vw!important}}';
+H2CSS += '.fgrid .fa .h2b .sil{color:rgba(0,0,0,.45)!important}';
+H2CSS += '.fgrid .fa .h2s{display:inline-block;min-width:2.35em}.fgrid .fa .h2b{display:inline-block}';
+var H2JS = '<script>(function(){function go(){var g=document.querySelector("#card .fgrid");if(!g||g.children.length!==28||(window.ZYMD&&ZYMD()!=="0"))return;[].forEach.call(g.querySelectorAll(".fa"),function(f){if(f.querySelector(".h2s"))return;var m=/^(\\S+) (am|is|are)$/.exec(f.textContent.trim());if(!m)return;f.innerHTML="<span class=\\"h2s\\">"+m[1]+"</span><span class=\\"h2b\\">"+(m[2]==="are"?"ar<span class=\\"sil\\">e</span>":m[2])+"</span>"})}var c=document.getElementById("card");if(c&&window.MutationObserver)new MutationObserver(function(){requestAnimationFrame(go)}).observe(c,{childList:true,subtree:true});go()})()</script>';
+/* 第七十五次 第 23、24、26、27 點（三年級 老師 版 自己 的）：
+   23 底色 上 的 灰色 不發音 字母（You 的 o、are 的 e）太 淡 ➜ 深 一點；24 第三課 4 句：I’m／You’re 左半、He’s／She’s 右半；
+   26 每 一句 下面 加 整句 中文（詞 和 詞 空 一格）；27 第四課：tired 的 i、No 的 o 黃底（唸 字母 本來 的 名字）*/
+H2CSS += '#card .tk.wy .en .sil,#card .tk.wg .en .sil,#card .tk.wp .en .sil{color:rgba(0,0,0,.5)!important}' +
+  '@media (min-aspect-ratio:1/1){#card .cg.l3two{grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(2,auto);column-gap:clamp(30px,5vw,90px)}#card .cg.l3two .tk .ic{display:none}}' +
+  '#card .l3fz{font-size:clamp(22px,3.6vh,36px);color:#FFE9A8;font-weight:800;margin-top:.15em;text-align:left;white-space:nowrap}' +
+  '#card .nmy{display:inline-block;line-height:1;color:#D00000;background:#FFE14A;border-radius:.12em;padding:0 .02em}';
+var L3FZ = ['我 很 矮。', '你 很 高。', '他 很 強壯。', '她 很 瘦。'];
+var H3JS = '<script>(function(){var FZ=' + JSON.stringify(L3FZ) + ';function go(){var cd=document.getElementById("card");if(!cd)return;var h=cd.querySelector(".cmp h2"),cg=cd.querySelector(".cmp .cg");' +
+  'if(h&&cg&&/第三課：誰/.test(h.textContent)&&!cg.classList.contains("l3two")){cg.classList.add("l3two");[].forEach.call(cg.querySelectorAll(".crow"),function(r,k){if(FZ[k])r.insertAdjacentHTML("beforeend","<div class=\\"l3fz\\">"+FZ[k]+"</div>")});if(window.fit)try{fit()}catch(e){}}' +
+  'if(window.ZYMD&&ZYMD()!=="0")return;[].forEach.call(cd.querySelectorAll(".tk[data-w=\\"tired\\"] .en,.tk[data-w=\\"No\\"] .en"),function(e){if(e.querySelector(".nmy"))return;var j=1,tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),nd,pos=0;while(nd=tw.nextNode()){var L=nd.nodeValue.length;if(j<pos+L){var r=document.createRange();r.setStart(nd,j-pos);r.setEnd(nd,j-pos+1);var sp=document.createElement("span");sp.className="nmy";r.surroundContents(sp);break}pos+=L}})}' +
+  'var c=document.getElementById("card");if(c&&window.MutationObserver)new MutationObserver(function(){requestAnimationFrame(go)}).observe(c,{childList:true,subtree:true});go()})()</script>';
+var FIX = mkFix(CZ.HTML + H2JS + H3JS);
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '三年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
 
 /* 這一頁 自己 的 版面：Word 主詞 顏色、第三、四課 的 圖、陷阱 卡 劃掉 的 錯 句 */
@@ -289,7 +312,8 @@ var CSS = G3.CSS + ART.CSS +
   'body .cmp .tk.spk:not(.kw) .en{transform:scale(1.12);filter:brightness(1.35)}body .cmp .tk.spk:not(.kw) .zh{color:#fff}' +
   /* 1(5)：一個 字 一張 的 單字 卡，注音 方塊 不 用 那麼 大 */
   '#card.one .zqz{font-size:.3em}';
-var baseCSS = CSS; CSS = baseCSS + CZ.CSS;
+CSS += T75.CSS + '#card.no-en .tk.tight .zh{width:auto!important;display:block!important}';
+var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS;
 
 /* 量測、語音 收集 用：全部 的 卡 */
 var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7);

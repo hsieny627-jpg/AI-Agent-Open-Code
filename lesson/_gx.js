@@ -51,22 +51,36 @@ const CSS =
   '#gxo .gxbt button.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}' +
   '#gxo .gxsay{cursor:pointer;border-bottom:3px dotted #8FD0FF}' +
   /* 縮寫 魔法／問句 魔法 */
-  '#gxo .gml{display:flex;align-items:center;gap:.5em;font-size:clamp(34px,6vh,64px);font-weight:900;font-family:Andika,"Andika New Basic",sans-serif;color:#fff;justify-content:flex-start;min-height:1.5em;flex-wrap:nowrap;white-space:nowrap}' +
-  '#gxo .gmr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.2em 1em;background:#141B3D;border:3px solid #34406E;border-radius:22px;padding:.2em .7em}' +
-  '#gxo .gmr.now{border-color:#FFD24A;box-shadow:0 0 24px rgba(255,210,74,.4)}' +
-  '#gxo .gmz{grid-column:2;font-size:clamp(22px,3.4vh,34px);color:#DCEAF7;font-weight:800}' +
+  '#gxo .gml{display:flex;align-items:flex-end;gap:.38em;font-size:clamp(34px,6vh,64px);font-weight:900;font-family:Andika,"Andika New Basic",sans-serif;color:#fff;justify-content:flex-start;min-height:1.5em;flex-wrap:nowrap;white-space:nowrap;padding-top:.35em}' +
+  '#gxo .gmtop{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;margin-bottom:4px}#gxo .gmtop span{display:flex;gap:6px;align-items:center;font-size:clamp(20px,2.6vh,26px);font-weight:900;color:#CFE0F0}' +
+  '#gxo .gmtop button{min-height:52px;padding:2px 14px;border-radius:14px;border:3px solid #5A6B7C;background:#1B2430;color:#fff;font-family:inherit;font-weight:900;font-size:clamp(20px,2.6vh,26px);cursor:pointer}#gxo .gmtop button.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}' +
+  '#gxo .gmr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.2em 1em;background:#141B3D;border:3px solid #34406E;border-radius:22px;padding:.2em .7em .2em clamp(48px,6vw,74px);position:relative;transition:transform .5s,box-shadow .5s,border-color .5s}' +
+  '#gxo .gmr.now{border-color:#FFD24A;box-shadow:0 0 26px rgba(255,210,74,.45);transform:scale(1.025);z-index:1}' +
+  '#gxo .gmr.now::before{content:"➜";position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:clamp(28px,4.4vh,44px);color:#FFD24A;font-weight:900}' +
   '#gxo .gmn{font-size:clamp(24px,3.6vh,36px);color:#FFE38A}' +
-  '#gxo .gw{display:inline-block;transition:transform .7s cubic-bezier(.4,1.4,.5,1),opacity .4s,color .3s,margin .5s;position:relative}' +
-  '#gxo .gw.hl{color:#FFE38A;text-shadow:0 0 .3em rgba(255,210,74,.8)}' +
+  '#gxo .gw{display:inline-flex;flex-direction:column;align-items:center;transition:transform .7s cubic-bezier(.4,1.4,.5,1),opacity .4s,color .3s,margin .5s;position:relative}' +
+  '#gxo .gw .ge{display:block;line-height:1.1;transition:transform .3s,filter .3s;transform-origin:50% 90%}#gxo .gw .gz{display:block;font-family:inherit;font-size:clamp(20px,3vh,32px);color:#DCEAF7;font-weight:800;line-height:1.2;transition:transform .3s,color .3s,text-shadow .3s}' +
+  '#gxo .gw.gp{margin-left:-.34em}#gxo .gw.gp .gz{width:0;display:flex;justify-content:center;overflow:visible}' +
+  '#gxo .gw.spk .ge{transform:scale(1.12);filter:brightness(1.3) drop-shadow(0 0 .12em rgba(255,226,122,.9))}#gxo .gw.spk .gz{transform:scale(1.15);color:#fff;text-shadow:0 0 .4em rgba(255,226,122,.85)}' +
+  '#gxo .gw.hl .ge{color:#FFE38A;text-shadow:0 0 .3em rgba(255,210,74,.8)}#gxo .gw.hl2 .ge{color:#BFE6FF}' +
+  '#gxo .gw .ap0,#gxo .gw .gl{color:#FF5A5A}#gxo .gw.pull{margin-left:-.42em}#gxo .gw.gdo{animation:gxDrop .8s cubic-bezier(.3,1.7,.5,1)}' +
+  '#gxo .gw.gp.flip .ge{animation:gxFlip .6s}@keyframes gxFlip{50%{transform:rotateY(90deg) scale(1.4);color:#FFD24A}}' +
+  '#gxo .gw .zq{font-size:.42em}#gxo .gw .gsil{color:#8C92A3}' +
   '#gxo .gl{display:inline-block;transition:transform .5s,opacity .5s,max-width .5s;max-width:1em;overflow:visible}' +
-  '#gxo .gl.red{color:#FF5A5A;transform:scale(1.6)}#gxo .gl.gone{opacity:0;max-width:0;transform:scale(.1)}' +
-  '#gxo .gap{display:inline-block;transition:max-width .5s;max-width:.5em;width:.5em}#gxo .gap.shut{max-width:0}' +
+  '#gxo .gl.red{transform:scale(1.6)}#gxo .gl.gone{opacity:0;max-width:0;transform:scale(.1)}' +
   '#gxo .ap{display:inline-block;color:#FF5A5A;animation:gxDrop .6s cubic-bezier(.3,1.7,.5,1)}@keyframes gxDrop{0%{transform:translateY(-1.4em) scale(1.8);opacity:0}100%{transform:none;opacity:1}}' +
   '#gxo .gmf{font-size:clamp(24px,3.8vh,40px);font-weight:900;color:#3A2600;background:linear-gradient(180deg,#FFF2A8,#FFD23F);border-radius:.6em;padding:.12em .7em;text-align:center;opacity:0;transition:opacity .5s}#gxo .gmf.on{opacity:1}' +
   /* 🎰 拉霸機 */
   /* 🔍 找碴 */
   /* 🎰 句型 拉霸機（老師 2026-12-06 第二次：三個 關鍵字 一樣 大、水平 對齊；in the 小一點、不 強調；簡潔、舒適、高 質感）*/
   '#card.gxdense .cmp .crow .line>.tk:first-child{align-items:flex-start}' +   /* 中文 比 英文 寬（It ＝ 它（牠））：第一個 字 靠 左，每 一行 第一個 字母 才 對齊 */
+  /* 第七十五次：否定 not／n’t＋不 紅框（第 8 點）、not 的 o 紅（第 5 點）、Are 天藍 框／Do 橘 框（第 6 點）、最 下面 一行 前面「＝」（第 9 點）*/
+  '#card .tk.ngf{box-shadow:inset 0 0 0 3px #FF5A5A;border-radius:12px}#card .tk[data-w="not"] .ri{color:#FF5A5A}' +
+  '#card .tk.fra{box-shadow:inset 0 0 0 3px #7FD8FF;border-radius:12px}#card .tk.frd{box-shadow:inset 0 0 0 3px #FFB347;border-radius:12px}' +
+  '#card.gxeq3 .cmp .crow:nth-child(3) .line>.tk:first-child{position:relative}' +
+  '#card.gxeq3 .cmp .crow:nth-child(3) .line>.tk:first-child::before{content:"＝";position:absolute;right:100%;top:0;margin-right:.25em;font-size:clamp(30px,6vh,58px);line-height:1.2;font-weight:900;color:#FFD24A}' +
+  '#card .ntf{display:inline-block;line-height:1;border-radius:.18em;box-shadow:0 0 0 .06em #FF5A5A;padding:0 .02em .04em}#card .ntf .ntr{color:#FF5A5A}#card .ntf.ntz{padding:.02em .06em}' +
+  '#card .ingf{display:inline-block;line-height:1;border-radius:.2em;box-shadow:0 0 0 .05em #8FE3D0;background:rgba(143,227,208,.14);padding:0 .02em .04em}' +
   '#card.gxdense2 .cmp .cg{grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(var(--gxr),auto);column-gap:clamp(28px,3.4vw,90px);align-items:start}' +
   '#card .cmp .crow .line>.tk:first-child:not(.wy):not(.wg):not(.wp)>.en{padding-left:.18em}' +
   '#card.gxdense .cmp .tk>.ic{display:none}#card.gxdense .cmp .cg{row-gap:clamp(2px,.6vh,8px)}' +
@@ -143,49 +157,102 @@ const JS = function (GXD) {
     $('gxAg').onclick = go; go();
   };
 
-  /* 🪄 縮寫 魔法（I am ➜ I’m）＋ ❓ 問句 魔法（He is ➜ Is he）*/
-  var span = function (w) { return '<span class="gw">' + esc(w) + '</span>'; };
+  /* 🪄 縮寫 魔法（I am ➜ I’m）＋ ❓ 問句 魔法（He is ➜ Is he）
+     第七十五次 老師 第 1、7 點：每 個 英文 字 正下方 對齊 中文；〔無〕〔雙語注音〕〔KK〕〔IPA〕可 切換；唸到 的 字 稍微 放大 發光（中文 一起）；
+     唸到 的 句子 左邊 箭頭＋方框 放大 發光；縮寫 的 字母 和 ’ 紅色；語速 0.5～1.0；問句 ＝ 主詞 和 be 動詞 真的 對調（be 跳 到 最 前面、主詞 往 後 滑）*/
+  var DIC = null, dic = function () { if (DIC) return DIC; DIC = {};
+    (window.CARDS || []).forEach(function (c) { (Array.isArray(c.rows) ? c.rows : []).forEach(function (r) { if (Array.isArray(r)) r.forEach(function (x) {
+      if (!x || typeof x.en !== 'string' || x.blank) return; var k = x.en.replace(/'/g, '’').toLowerCase(), z = String(x.zh || '').trim();
+      if (z && !/^_+$/.test(z) && !(k in DIC)) DIC[k] = z; }); }); });
+    return DIC; };
+  var PZ = { '.': '。', '?': '？', ',': '，', '!': '！' };
+  /* 一個 句子 ➜ 一格 一格（英文＋中文）：先 找 3 個 字 的 片語，再 2 個，再 1 個 */
+  var cellsOf = function (s, q) { var d = dic(), ws = s.replace(/'/g, '’').match(/[A-Za-z’\-]+|[.?!,]/g) || [], out = [];
+    for (var i = 0; i < ws.length;) { var hit = 0;
+      if (/^[.?!,]$/.test(ws[i])) { out.push({ en: ws[i], zh: PZ[ws[i]], p: 1 }); i++; continue; }
+      for (var n = 3; n >= 1 && !hit; n--) { var ph = ws.slice(i, i + n); if (ph.length < n || ph.some(function (w) { return /^[.?!,]$/.test(w); })) continue;
+        var k = ph.join(' ').toLowerCase(); if (k in d) { out.push({ en: ph.join(' '), zh: d[k] }); i += n; hit = 1; } }
+      if (!hit) { out.push({ en: ws[i], zh: '' }); i++; } }
+    if (q) { var f = out[0]; if (f && /^(am|is|are)$/i.test(f.en)) f.zh = '';
+      if (f && /^do(es)?$/i.test(f.en)) f.zh = '嗎';
+      var L = out[out.length - 1]; if (L && L.en === '?' && f && !/^do(es)?$/i.test(f.en)) L.zh = '嗎？'; }
+    return out; };
+  var rowCells = function (r) { return r.filter(function (x) { return x && typeof x.en === 'string'; }).map(function (x) {
+    var p = /^[.?!,]$/.test(x.en); return { en: x.blank ? '______' : x.en.replace(/'/g, '’'), zh: p ? (x.zh || PZ[x.en]) : (/^_+$/.test(x.zh || '') ? '' : (x.zh || '')), p: p }; }); };
+  /* 縮寫：I ＋ am ➜ I’m（中文 合 在 一起）*/
+  var cutCells = function (C) { var out = [], done = 0;
+    C.forEach(function (x, j) { if (!done && j > 0 && /^(am|is|are)$/.test(x.en)) { var pv = out[out.length - 1];
+        out[out.length - 1] = { en: pv.en + '’' + x.en.slice(1), zh: [pv.zh, x.zh].filter(Boolean).join(' '), cut: 1 }; done = 1; return; }
+      out.push(Object.assign({}, x)); });
+    return done ? out : null; };
+  var ZYW = function (w) { var Z = window.ZYMAP, M = window.ZYMD ? ZYMD() : '0'; if (!Z || M === '0') return null;
+    var h = ''; for (var ws = w.split(' '), i = 0; i < ws.length; i++) { var ps = ws[i].replace(/’/g, "'").split(/(?=')/), o = '';
+      for (var j = 0; j < ps.length; j++) { if (!Z[ps[j]] && !Z[ps[j].toLowerCase()]) return null; o += Z[ps[j]] || Z[ps[j].toLowerCase()]; }
+      h += (i ? '<span class="zq gsp"><b>&nbsp;</b></span>' : '') + o; }
+    return h; };
+  /* 英文：縮寫 的 ’ 紅色；mark ＝ 完整 句子 裡 要 被 縮寫 掉 的 那 一個 字母（am 的 a、is 的 i、are 的 a）紅色 */
+  var enH = function (x, mark) { var z = x.p ? null : ZYW(x.en); if (z) return z;
+    if (mark) return '<span class="gl">' + esc(x.en.charAt(0)) + '</span>' + esc(x.en.slice(1)).replace(/^re$/, 'r<span class="gsil">e</span>');
+    /* 老師：are、’re 的 e 灰色（不 發音）*/
+    return esc(x.en).replace(/(are|’re)$/i, function (m) { return m.slice(0, -1) + '<span class="gsil">e</span>'; }).replace(/’/g, '<span class="ap0">’</span>'); };
+  var cellH = function (x, n, mark) { return '<span class="gw' + (x.p ? ' gp' : '') + '" data-n="' + n + '"><span class="ge">' + enH(x, mark) + '</span><span class="gz">' + esc(x.zh || ' ') + '</span></span>'; };
+  var paint = function (box, C, bi) { box.innerHTML = C.map(function (x, n) { return cellH(x, n, n === bi); }).join(''); };
+  /* say 的 第 k 個 字 ➜ 第 幾 格 */
+  var sayHL = function (box, C, t, done) { var map = []; C.forEach(function (x, n) { if (x.p) return; x.en.split(' ').forEach(function () { map.push(n); }); });
+    var ok = 0, fin = function () { if (ok) return; ok = 1; [].forEach.call(box.querySelectorAll('.gw.spk'), function (e) { e.classList.remove('spk'); }); if (done) done(); };
+    try { window.say(t, null, { done: fin, hl: function (k) { var gi = k >= 0 ? map[k] : -1;
+      [].forEach.call(box.querySelectorAll('.gw'), function (e, n) { e.classList.toggle('spk', n === gi); }); } }); } catch (e) { fin(); }
+    T.push(setTimeout(fin, 9000)); };
   var magic = function (c, q) {
-    /* 沒有 寫 mg ＝ 照 卡片 現在 的 每 一行（替換字 換 過 的 也 一樣）：I am ten. ➜ I’m ten. */
-    var cut = function (x) { return x.replace(/\b(am|is|are)\b/, function (m) { return { am: "’m", is: "’s", are: "’re" }[m]; }).replace(/ ’/, '’'); };
-    var R = c.mg || (c.rows || []).map(function (r) { var en = window.plain ? plain(r) : r.map(function (x) { return x.en; }).join(' '); en = en.replace(/'/g, '’');
-      return [en, cut(en), r.map(function (x) { return x.zh; }).filter(function (z) { return z && !/^_+$/.test(z); }).join(' ')]; });
+    var R = c.mg ? c.mg.map(function (m) { var a = cellsOf(m[0]), b = cellsOf(m[1], 1); return { a: a, b: b, sa: m[0], sb: m[1], zh: m[2] || '', isDo: m[3] === 'do' }; })
+      : (c.rows || []).map(function (r) { var a = rowCells(r), b = cutCells(a); return b && { a: a, b: b, sa: (window.plain ? plain(r) : a.map(function (x) { return x.en; }).join(' ')).replace(/'/g, '’'), sb: '', zh: '' }; }).filter(Boolean);
+    R.forEach(function (r) { if (!r.sb) r.sb = r.b.map(function (x) { return x.p ? x.en : ' ' + x.en; }).join('').trim(); });
     if (!R.length) return;
-    open(q ? '❓ 問句 魔法' : '🪄 縮寫 魔法', R.map(function (r, n) {
-      return '<div class="gmr" data-n="' + n + '"><span class="gmn">' + (n + 1) + '</span><div class="gml" id="gml' + n + '"></div><div class="gmz" id="gmz' + n + '">' + esc(r[2] || '') + '</div></div>'; }).join('') +
-      '<div class="gmf" id="gmf">' + (q ? '❓ am／is／are 跳 到 最 前面 ＋ 句點 . 變 問號 ?' : '🪄 am／is／are 的 第一個 字母 不見 了 ➜ 換成 ’') + '</div>' +
+    var MDS = [['0', '無'], ['zh', '雙語注音'], ['kk', 'KK'], ['ip', 'IPA']], cur = window.ZYMD ? ZYMD() : '0';
+    open(q ? '❓ 問句 魔法' : '🪄 縮寫 魔法',
+      '<div class="gmtop"><span class="gmsw">' + MDS.map(function (m) { return '<button type="button" data-md="' + m[0] + '"' + (m[0] === cur ? ' class="on"' : '') + '>' + m[1] + '</button>'; }).join('') + '</span>' +
+      '<span class="gmrt">🗣 語速 ' + ['0.5', '0.6', '0.7', '0.8', '0.9', '1'].map(function (r) { return '<button type="button" data-r="' + r + '"' + (Math.abs(parseFloat(r) - (window.RATE || .9)) < .001 ? ' class="on"' : '') + '>' + (r === '1' ? '1.0' : r) + '</button>'; }).join('') + '</span></div>' +
+      R.map(function (r, n) { return '<div class="gmr" data-n="' + n + '"><span class="gmn">' + (n + 1) + '</span><div class="gml" id="gml' + n + '"></div></div>'; }).join('') +
+      '<div class="gmf" id="gmf">' + (q ? '❓ am／is／are 跳 到 最 前面（主詞 往 後 退 一格）＋ 句點 . 變 問號 ?' : '🪄 am／is／are 的 第一個 字母 不見 了 ➜ 換成 紅色 的 ’') + '</div>' +
       '<div class="gxbt"><button type="button" id="gxAg">🔁 再 變 一次</button><button type="button" id="gxSl">🐢 慢慢 變</button></div>');
-    var slow = 1;
+    var slow = 1, shown = [];   /* shown[n] ＝ 那 一行 現在 是 a（完整）還是 b（變 好 的）*/
+    var bi0 = function (C) { for (var j = 0; j < C.length; j++) if (/^(am|is|are)$/i.test(C[j].en)) return j; return -1; };
+    var redraw = function () { R.forEach(function (r, n) { var box = $('gml' + n); if (!box) return; var C = shown[n] === 'b' ? r.b : r.a; paint(box, C, shown[n] === 'b' || q ? -1 : bi0(C)); }); };
+    o.querySelector('.gmsw').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var m = $('mdsw') && $('mdsw').querySelector('[data-md="' + b.getAttribute('data-md') + '"]');
+      if (m) m.click(); [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); redraw(); };
+    o.querySelector('.gmrt').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var m = document.querySelector('#rateGrp button[data-r="' + b.getAttribute('data-r') + '"]');
+      if (m) m.click(); else if (window.setRate) setRate(b.getAttribute('data-r'));
+      [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); };
     var run = function () {
-      stop(); $('gmf').classList.remove('on');
-      R.forEach(function (r, n) { $('gml' + n).innerHTML = r[0].split(' ').map(span).join(' '); });
+      stop(); $('gmf').classList.remove('on'); shown = R.map(function () { return 'a'; }); redraw();
       var k = 0, nx = function () {
+        [].forEach.call(o.querySelectorAll('.gmr'), function (x) { x.classList.remove('now'); });
         if (k >= R.length) { $('gmf').classList.add('on'); return; }
         var n = k++, r = R[n], box = $('gml' + n), row = box.parentNode;
-        [].forEach.call(o.querySelectorAll('.gmr'), function (x) { x.classList.toggle('now', x === row); });
-        row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        var ws = [].slice.call(box.querySelectorAll('.gsw')), bi = -1;
-        ws.forEach(function (w, j) { if (bi < 0 && /^(am|is|are)$/i.test(w.textContent)) bi = j; });
-        var done = function () { sy(r[1], function () { W(nx, 500 * slow); }); };
-        sy(r[0], function () {
-          if (bi < 0 && q && r[3] === 'do') {   /* Do 從 上面 掉 下來 到 最 前面，Y 變 y、. 變 ? */
-            box.insertAdjacentHTML('afterbegin', '<span class="gw hl"><span class="ap" style="color:#FFE38A">Do</span></span> ');
-            W(function () { box.innerHTML = r[1].split(' ').map(span).join(' '); box.firstChild.classList.add('hl'); box.lastChild.classList.add('hl'); done(); }, 1500 * slow); return; }
-          if (bi < 0) { box.innerHTML = r[1].split(' ').map(span).join(' '); W(done, 400); return; }
-          if (!q) {
-            /* 縮寫：be 的 第一個 字母 變 紅、放大 ➜ 不見 ➜ ’ 掉 下來 ➜ 空格 合起來 */
-            var be = ws[bi], tx = be.textContent; be.innerHTML = '<span class="gl">' + tx.charAt(0) + '</span>' + esc(tx.slice(1));
-            ws[bi - 1].classList.add('hl'); be.classList.add('hl');
-            W(function () { be.querySelector('.gl').classList.add('red'); }, 500 * slow);
-            W(function () { be.querySelector('.gl').classList.add('gone'); }, 1300 * slow);
-            W(function () { be.insertAdjacentHTML('afterbegin', '<span class="ap">’</span>'); var g = be.previousSibling; if (g && g.nodeType === 3) { var s = document.createElement('span'); s.className = 'gap'; s.textContent = ' '; be.parentNode.replaceChild(s, g); W(function () { s.classList.add('shut'); }, 60); } }, 1900 * slow);
-            W(function () { box.innerHTML = r[1].split(' ').map(span).join(' '); box.firstChild.classList.add('hl'); done(); }, 2800 * slow);
-          } else {
-            /* 問句：be 跳 到 最 前面（FLIP）＋ 句點 變 問號 */
-            var be2 = ws[bi], first = ws[0], r0 = first.getBoundingClientRect(), r1 = be2.getBoundingClientRect();
-            be2.classList.add('hl'); be2.style.zIndex = 3;
-            W(function () { be2.style.transform = 'translate(' + (r0.left - r1.left) + 'px,-0.9em)'; for (var j = 0; j < bi; j++) ws[j].style.transform = 'translateX(' + (r1.width + 14) + 'px)'; }, 500 * slow);
-            W(function () { box.innerHTML = r[1].split(' ').map(span).join(' '); box.firstChild.classList.add('hl'); var L = box.lastChild; L.classList.add('hl'); done(); }, 1600 * slow);
+        row.classList.add('now'); row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        var after = function () { shown[n] = 'b'; paint(box, r.b, -1); var ws = box.querySelectorAll('.gw');
+          if (q) { if (ws[0]) ws[0].classList.add('hl'); if (ws.length) ws[ws.length - 1].classList.add('hl'); }
+          else [].forEach.call(box.querySelectorAll('.ap0'), function (a) { a.parentNode.parentNode.classList.add('hl'); });
+          sayHL(box, r.b, r.sb, function () { W(nx, 600 * slow); }); };
+        sayHL(box, r.a, r.sa, function () {
+          var ws = [].slice.call(box.querySelectorAll('.gw')), bi = bi0(r.a);
+          if (q && r.isDo) {   /* Do 從 上面 掉 下來 到 最 前面，You 的 Y 變 小寫、. 變 ? */
+            box.insertAdjacentHTML('afterbegin', cellH({ en: 'Do', zh: '嗎' }, -1).replace('class="gw"', 'class="gw hl gdo"'));
+            W(after, 1700 * slow); return; }
+          if (bi < 0) { W(after, 400); return; }
+          if (!q) {   /* 縮寫：紅 字母 放大 ➜ 不見 ➜ 紅色 ’ 掉 下來 ➜ 兩 格 合起來 */
+            var be = ws[bi], gl = be.querySelector('.gl'); ws[bi - 1].classList.add('hl'); be.classList.add('hl');
+            if (gl) { W(function () { gl.classList.add('red'); }, 400 * slow); W(function () { gl.classList.add('gone'); }, 1300 * slow); }
+            W(function () { be.querySelector('.ge').insertAdjacentHTML('afterbegin', '<span class="ap">’</span>'); be.classList.add('pull'); }, 1900 * slow);
+            W(after, 2900 * slow);
+          } else {   /* 問句：be 跳 到 最 前面（往 上 跳 一下 再 落下）、前面 的 主詞 一起 往 後 滑 */
+            var be2 = ws[bi], r0 = ws[0].getBoundingClientRect(), r1 = be2.getBoundingClientRect(), gap = r1.left - ws[bi - 1].getBoundingClientRect().right;
+            be2.classList.add('hl', 'jump'); for (var j = 0; j < bi; j++) ws[j].classList.add('hl2');
+            W(function () { be2.style.transform = 'translate(' + (r0.left - r1.left) + 'px,-1.1em) scale(1.15)'; }, 450 * slow);
+            W(function () { for (var j = 0; j < bi; j++) ws[j].style.transform = 'translateX(' + (r1.width + gap) + 'px)'; }, 800 * slow);
+            W(function () { be2.style.transform = 'translate(' + (r0.left - r1.left) + 'px,0)'; }, 1300 * slow);
+            W(function () { var L = ws[ws.length - 1]; if (L && L.classList.contains('gp')) L.classList.add('flip'); }, 1600 * slow);
+            W(after, 2300 * slow);
           }
         });
       };
@@ -203,7 +270,16 @@ const JS = function (GXD) {
     /* 量測（2026-12-06）：比較 卡 5 行 以上（統整、替換字）縮 到 0.3～0.4 ＝ 字 太 小 ➜ 這種 卡 收起 圖示 那 一層、行 距 變 小（中文 照樣 在 字 下面）*/
     cd.classList.toggle('gxdense', c.type === 'cmp' && (c.rows || []).length >= 5);
     /* 6 行 以上、橫 的 螢幕 ＝ 分 左右 兩 欄（左 欄 先 唸），字 才 夠 大（每 一 欄 第一個 字母 對齊）*/
-    var nr = (c.rows || []).length, two = c.type === 'cmp' && nr >= 5 && innerWidth > innerHeight * 1.1;
+    cd.classList.toggle('gxeq3', !!c.eq3);   /* 第七十五次 第 9 點：最 下面 一行 最 左邊 加「＝」*/
+    /* 第七十五次 老師 第 2 點：c.two2 ＝ 一定 分 左右 兩 欄（替換字 1：I／You 左半、He／She 右半）*/
+    var nr = (c.rows || []).length, two = !!(c.type === 'cmp' && ((nr >= 5 && innerWidth > innerHeight * 1.1) || (c.two2 && innerWidth > innerHeight)));   /* 第七十五次：替換字 1 左右 兩半 只 在 橫 的 螢幕（直 的 iPad 會 壓到 翻頁 箭頭）*/
+    /* 老師 2026-12-06（第七十五次 對話 中）：don’t、doesn’t 只要 框 出 n’t（isn’t、aren’t 一樣）；not 照舊 整個 字＋「不」紅框 */
+    [].forEach.call(cd.querySelectorAll('.tk.ngf'), function (tk) { var w = (tk.getAttribute('data-w') || '').replace(/'/g, '’'); if (!/n’t$/.test(w)) return;
+      tk.classList.remove('ngf'); if (window.ZYMD && ZYMD() !== '0') return; var e = tk.querySelector('.en'); if (!e || e.querySelector('.ntf')) return;
+      e.innerHTML = esc(w.slice(0, -3)) + '<span class="ntf">n<span class="ntr">’</span>t</span>';
+      /* 老師：中文「沒有」框「沒」（不是 ＝ 框「不」）*/ var z = tk.querySelector('.zh'); if (z && !z.querySelector('.ntf') && /^[沒不]/.test(z.textContent)) z.innerHTML = '<span class="ntf ntz">' + z.textContent.charAt(0) + '</span>' + esc(z.textContent.slice(1)); });
+    /* 第 3 點：-ing 的 ing 用 舒服 的 淡 青綠 框 起來（替換字 6）*/
+    if (c.ingf && (!window.ZYMD || ZYMD() === '0')) [].forEach.call(cd.querySelectorAll('.tk .en'), function (e) { var w = e.textContent; if (e.children.length || !/^[a-z]{2,}ing$/.test(w)) return; e.innerHTML = esc(w.slice(0, -3)) + '<span class="ingf">ing</span>'; });
     cd.classList.toggle('gxdense2', two); if (two) cd.style.setProperty('--gxr', Math.ceil(nr / 2));
     /* 2026-12-06 第七十三次（截圖 量到：統整 頁 句子 被 按鈕 蓋住、縮 到 0.3 倍）：
        卡片 下面 只 留 一排 按鈕 ＝〔👤 主詞〕〔🔁 換 字〕〔說明／證據…〕；替換字 按了 才 從 下面 跳 出來（選好 自己 收 起來），
@@ -233,7 +309,7 @@ const JS = function (GXD) {
     }
     try { if (window.fit) fit(); if (window.placeNav) placeNav(); } catch (e) {}
     /* 量測（2026-12-06）：兩 欄 不 一定 比較 大（句子 很 長 的 時候 一 欄 反而 大）➜ 兩種 都 量，留 字 比較 大 的 那 一種 */
-    if (two && window.fit) try { var k2 = parseFloat(cd.getAttribute('data-k')) || 0; cd.classList.remove('gxdense2'); fit(); var k1 = parseFloat(cd.getAttribute('data-k')) || 0; if (k2 > k1) { cd.classList.add('gxdense2'); fit(); } if (window.placeNav) placeNav(); } catch (e) {}
+    if (two && !c.two2 && window.fit) try { var k2 = parseFloat(cd.getAttribute('data-k')) || 0; cd.classList.remove('gxdense2'); fit(); var k1 = parseFloat(cd.getAttribute('data-k')) || 0; if (k2 > k1) { cd.classList.add('gxdense2'); fit(); } if (window.placeNav) placeNav(); } catch (e) {}
     setPn();
   };
   /* 替換字 視窗 的 高度：從 按鈕 上面 到 卡片 上緣（也 避開 右上角〔無〕〔雙語注音〕…），太 多 ＝ 自己 捲 */
