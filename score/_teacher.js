@@ -250,6 +250,7 @@ h3{margin:18px 0 8px;font-size:clamp(22px,1.8vw,32px)}
 .wq .r span{font-weight:700}
 #modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
 #modal.on{display:flex}
+/* 第七十四次 📈 每個人 歷程 */.hBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.hBar button{min-height:54px;min-width:96px;font-size:24px;font-weight:900;border-radius:12px;border:2px solid #3D4A80;background:#141B3D;color:#fff;cursor:pointer}.hBar button.on{background:#FFE07A;color:#2A1B00}.hLb,.hLb2{font-size:22px;color:#FFE07A;font-weight:900;margin-right:6px}.hLb2{display:block;margin:12px 0 6px}.hSeats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.hSeat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:3px solid transparent;cursor:pointer;font-size:20px;color:#10202A}.hSeat b{font-size:30px}.hSeat small{font-size:17px}.hSeat.hi{background:#43D18A}.hSeat.mid{background:#FFD54F}.hSeat.lo{background:#FF7A7A}.hSeat.none{background:#3A4260;color:#E8EEF8}.hSeat.on{border-color:#fff;transform:scale(1.06);box-shadow:0 0 22px #FFE07A}.hDet{margin-top:18px;padding:14px;border:2px solid #FFE07A;border-radius:18px;background:#0E1430}.hDet h2{margin:0 0 8px;font-size:30px}.hNums{display:grid;grid-template-columns:repeat(3,1fr) 2fr;gap:10px}.hNums>div{background:#141B3D;border-radius:14px;padding:10px;text-align:center}.hNums small{display:block;font-size:19px;color:#C9D3EE}.hNums b{font-size:30px}.hNums .hi{color:#43D18A}.hNums .mid{color:#FFD54F}.hNums .lo{color:#FF7A7A}.hNums em.up{color:#43D18A;font-style:normal}.hNums em.dn{color:#FF7A7A;font-style:normal}.hCh{width:100%;height:clamp(220px,34vh,340px);background:#0A0F26;border-radius:14px}.hLine{stroke-dasharray:1;stroke-dashoffset:1;animation:hDraw 1.8s ease-out forwards}@keyframes hDraw{to{stroke-dashoffset:0}}.hDot{opacity:0;animation:hPop .35s ease-out forwards}@keyframes hPop{from{opacity:0}to{opacity:1}}.hTb tr[data-hr]{cursor:pointer}.hTb tr[data-hr]:hover td{background:#1F2A55}@media (max-width:820px){.hNums{grid-template-columns:1fr 1fr}.hNums .wide{grid-column:1/-1}}
 /* 第五十九次 🔎 找 成績 */
 .tabS .fline,.tabS #tiles{display:none!important}
 .tabs button.stab{background:#FFD54A;color:#2B1A00;font-weight:900}.tabs button.stab.on{outline:4px solid #fff}
@@ -263,7 +264,7 @@ h3{margin:18px 0 8px;font-size:clamp(22px,1.8vw,32px)}
 .sL5t{font-size:18px;font-weight:900;color:#DCE4FF;margin-top:10px}.sMore{width:100%;font-size:20px;font-weight:900;padding:8px;border-radius:12px;border:2px dashed #7FD4FF;background:none;color:#7FD4FF;cursor:pointer;margin-top:6px}
 .sStu{border:3px solid #7FD4FF;border-radius:16px;padding:10px 14px;margin-bottom:12px}.sStu h3{margin:0 0 6px;font-size:24px}
 .hsBtn{float:right;margin:0 50px 6px 0;font-size:22px;font-weight:900;min-height:56px;border-radius:14px;border:3px solid #FFE07A;background:#3A2A00;color:#FFE07A;padding:6px 16px;cursor:pointer}
-.hsQ{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.hsQ button{min-width:70px;min-height:56px;font-size:24px;font-weight:900;border-radius:12px;border:2px solid #3D4A80;background:#141B3D;color:#fff;cursor:pointer}.hsQ button.on{background:#FFE07A;color:#2A1B00}.hsQ small{display:block;font-size:15px}
+.hsQ{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.hsLeg{font-size:22px;margin:6px 0;color:#E8EEF8}.hsLeg span{display:inline-block;margin:0 4px;padding:2px 10px;border-radius:8px;color:#10202A;font-weight:900}.hsLeg .hc2,.hsQ button.hc2{background:#43D18A!important;color:#06281A!important}.hsLeg .hc1,.hsQ button.hc1{background:#FFD54F!important;color:#2A1B00!important}.hsLeg .hc0,.hsQ button.hc0{background:#FF7A7A!important;color:#2B0606!important}.hsQ button.on{outline:6px solid #FFE07A;outline-offset:3px;transform:scale(1.12);box-shadow:0 0 18px #FFE07A}.hsQ button small{display:block;font-size:20px;color:inherit}.hsQ button{min-width:70px;min-height:56px;font-size:24px;font-weight:900;border-radius:12px;border:2px solid #3D4A80;background:#141B3D;color:#fff;cursor:pointer}.hsQ button.on{background:#FFE07A;color:#2A1B00}.hsQ small{display:block;font-size:15px}
 .hsTop{display:grid;grid-template-columns:auto 1fr;gap:16px}@media (max-width:900px){.hsTop{grid-template-columns:1fr}}.hsSec{background:#0E1430;border-radius:16px;padding:10px 14px}
 .hsOk{display:flex;gap:12px;flex-wrap:wrap}.hsL{display:flex;flex-direction:column;align-items:center;gap:4px}.hsL canvas,.hsShot canvas,.hsRow canvas{border-radius:10px;background:#fff}
 .cz{font-size:22px;font-weight:900;border-radius:10px;padding:2px 12px}.cz.up{background:#FFD54A;color:#2A1B00}.cz.lo{background:#7FD4FF;color:#00222B}
@@ -667,7 +668,7 @@ ${CERCSS}
   <select id="fs" aria-label="什麼時候做的"><option value="">上課＋課後</option><option value="in">🕘 上課 時間</option><option value="out">🌙 課後 時間</option></select>
  </div>
  <div class="tiles" id="tiles"></div>
- <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
+ <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
  <div class="pane" id="pane"></div>
 </div>
 <div id="modal"><div id="mbox"></div></div>
@@ -757,8 +758,8 @@ function draw(){
   /* 分頁上面的紅色數字：🔔 要關心 ＝ 🔴 幾個人（9 甲） */
   var red=ps.filter(function(p){return light(rowOf(p,{}))===0});$('#kbdg').hidden=!red.length;$('#kbdg').textContent=red.length;RED=red.map(function(p){return p.id}).sort();
   var h='';
-  document.body.classList.toggle('tabS',TAB==='s');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
-  if(TAB==='s')h=paneS();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='a')h=paneA();else h=paneK(ps,S);
+  document.body.classList.toggle('tabS',TAB==='s'||TAB==='h');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
+  if(TAB==='s')h=paneS();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='a')h=paneA();else h=paneK(ps,S);
   $('#pane').innerHTML=h;kanGo();
 }
 /* 2026-10-12 D6-A：只留 7 欄（其他點那個人看；Excel 照樣全部都有）。燈號：🔴 正確率不到 60 或太快亂按超過 3 成；🟡 正確率不到 80 或太快亂按超過 1 成；🟢 其他 */
@@ -1664,6 +1665,47 @@ function sRes(){var R=sRange(),q=SQ.q.trim(),rows=ALL.filter(function(r){return 
   var stu='';if(q){var ids={};rows.forEach(function(r){ids[r.id]=1});var I=Object.keys(ids);if(I.length>=1&&I.length<=3)stu=I.map(function(id){var rs=rows.filter(function(r){return r.id===id}).sort(function(a,b){return b.t-a.t}).slice(0,5);
     return '<div class="sStu"><h3>👤 '+id.slice(0,3)+' 班 '+(+id.slice(3))+' 號 '+esc(nm(id))+'：最近 5 次</h3><table class="sTb"><tr><th>時間</th><th>類</th><th>做 什麼</th><th>分數</th></tr>'+rs.map(function(r){var s=sScore(r);return '<tr><td>'+dt(r.t)+'</td><td>'+(r.src==='home'?'🏠':'⚡')+'</td><td class="l">'+esc(r.name)+(r.pt?'<small>（只 做到 第 '+r.pt+' 題）</small>':'')+'</td><td class="'+(s==null?'':s>=80?'hi':s>=60?'mid':'lo')+'">'+(s==null?'—':Math.round(s))+'</td></tr>'}).join('')+'</table></div>'}).join('')}
   $('#sres').innerHTML='<div class="sSum">找到 <b>'+rows.length+'</b> 筆　'+(q?'🔎「'+esc(q)+'」':'（'+(SQ.g?(SQ.g===3?'三':'四')+'年級':'三、四年級 全部')+'）')+'</div>'+stu+'<div class="s2c">'+sCol('L','⚡','現場 任務（上課）',live)+sCol('H','🏠','回家 任務',home)+'</div>';SQ.T={};live.concat(home).forEach(function(o){SQ.T[o.k]=o})}
+/* ══ 2026-12-06 第七十四次 老師 2：📈 每個人 歷程 ＝ 一秒 找到 各班 每 一個 人「從 最早 到 現在」的 作答 ══
+ * ① 選 年級 ➜ ② 選 班（大 按鈕）➜ ③ 全班 座號 格子（每 格：號碼、姓名、做 了 幾 次、最近 一次 分數 的 燈號）
+ * ④ 點 一格 ＝ 他 的 歷程：大 數字（第一次、最近 一次、做 了 幾 次、最早 5 次 平均 ➜ 最近 5 次 平均）＋ 折線 圖（從 左 到 右 一筆 一筆 畫 出來，綠 ≧ 80、黃 60～79、紅 ≦ 59）
+ *    ＋ 每 一次 一列（從 最早 到 現在）；點 一列 ＝ 那 一次 全班 的 成績＋他 的 錯題（＝〔🔎 找 成績〕同 一個 視窗）
+ * 資料 ＝ 老師 登入 時 拿到 的 全部 成績（ALL，作廢 的 不 算）；不 用 改 伺服器 */
+var HQ={g:0,c:'',id:''};
+function hCol(v){return v==null?'':v>=80?'hi':v>=60?'mid':'lo'}
+function hRows(id){return ALL.filter(function(r){return !r.x&&r.id===id}).sort(function(a,b){return a.t-b.t})}
+function paneH(){var g=HQ.g||F.g||3;HQ.g=g;var CC=SC.CLASSES[g]||[];if(CC.indexOf(HQ.c)<0)HQ.c=F.cls&&CC.indexOf(F.cls)>=0?F.cls:CC[0];var c=HQ.c;
+  var h='<div class="hBar"><span class="hLb">① 年級</span>'+[3,4].map(function(x){return '<button data-hg="'+x+'" class="'+(x===g?'on':'')+'">'+(x===3?'三':'四')+'年級</button>'}).join('')+'</div>'+
+    '<div class="hBar"><span class="hLb">② 班級</span>'+CC.map(function(x){return '<button data-hc="'+x+'" class="'+(x===c?'on':'')+'">'+SC.cname(x)+'</button>'}).join('')+'</div>';
+  var ids={};(RCLS[c]||[]).forEach(function(id){ids[id]=1});ALL.forEach(function(r){if(r.cls===c&&!r.x)ids[r.id]=1});var I=Object.keys(ids).sort();
+  if(!I.length)return h+'<div class="note">這 一班 還 沒有 名單、也 還 沒有 成績。</div>';
+  h+='<div class="hLb2">③ 👆 點 一個 人 ＝ 他 從 最早 到 現在 的 作答（格子 顏色 ＝ 最近 一次 分數：🟢 80 以上、🟡 60～79、🔴 59 以下、⚪ 還 沒 做）</div><div class="hSeats">'+I.map(function(id){var R=hRows(id),L=R[R.length-1],v=L?sScore(L):null;
+    return '<button data-hid="'+id+'" class="hSeat '+(L?hCol(v)||'none':'none')+(id===HQ.id?' on':'')+'"><b>'+(+id.slice(3))+'</b><span>'+esc(nm(id)||'')+'</span><small>'+(R.length?R.length+' 次':'還 沒 做')+'</small></button>'}).join('')+'</div>';
+  if(HQ.id&&HQ.id.slice(0,3)===c)h+=hDetail(HQ.id);
+  return h}
+function hAvg(a){a=a.map(sScore).filter(function(v){return v!=null});return a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length):null}
+function hDetail(id){var R=hRows(id);var hd='<div class="hDet" id="hDet"><h2>👤 '+SC.cname(id.slice(0,3))+' '+(+id.slice(3))+' 號 '+esc(nm(id)||'')+'</h2>';
+  if(!R.length)return hd+'<div class="note">還 沒有 任何 成績。</div></div>';
+  var f5=hAvg(R.slice(0,5)),l5=hAvg(R.slice(-5)),d=f5!=null&&l5!=null?l5-f5:null,F0=R[0],L=R[R.length-1];
+  hd+='<div class="hNums"><div><small>第一次</small><b>'+dt(F0.t).split(' ')[0]+'</b></div><div><small>最近 一次</small><b>'+dt(L.t).split(' ')[0]+'</b></div><div><small>一共 做 了</small><b>'+R.length+' 次</b></div>'+
+    '<div class="wide"><small>最早 5 次 平均 ➜ 最近 5 次 平均</small><b><span class="'+hCol(f5)+'">'+(f5==null?'—':f5)+'</span> ➜ <span class="'+hCol(l5)+'">'+(l5==null?'—':l5)+'</span>'+(d==null||R.length<2?'':' <em class="'+(d>=0?'up':'dn')+'">（'+(d>=0?'進步 ＋':'退步 ')+d+'）</em>')+'</b></div></div>';
+  /* 折線 圖：x ＝ 第 幾 次（照 時間），y ＝ 分數；線 從 左 畫 到 右，點 一個 一個 跳 出來 */
+  var P=R.map(function(r){return sScore(r)}),W=1000,H=300,pl=50,pr=20,pt=20,pb=40,n=P.length,X=function(i){return n<2?(pl+W-pr)/2:pl+(W-pl-pr)*i/(n-1)},Y=function(v){return pt+(H-pt-pb)*(1-v/100)};
+  var pts=[];P.forEach(function(v,i){if(v!=null)pts.push([X(i),Y(v),v,i])});
+  var sv='<svg class="hCh" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><rect x="'+pl+'" y="'+Y(100)+'" width="'+(W-pl-pr)+'" height="'+(Y(80)-Y(100))+'" fill="rgba(67,209,138,.14)"/><rect x="'+pl+'" y="'+Y(80)+'" width="'+(W-pl-pr)+'" height="'+(Y(60)-Y(80))+'" fill="rgba(255,213,79,.12)"/><rect x="'+pl+'" y="'+Y(60)+'" width="'+(W-pl-pr)+'" height="'+(Y(0)-Y(60))+'" fill="rgba(255,122,122,.10)"/>'+
+    [0,60,80,100].map(function(v){return '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#3D4A80" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(Y(v)+7)+'" text-anchor="end" fill="#C9D3EE" font-size="20">'+v+'</text>'}).join('')+
+    (pts.length>1?'<polyline class="hLine" pathLength="1" fill="none" stroke="#FFE07A" stroke-width="4" points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'"/>':'')+
+    pts.map(function(p,k){return '<circle class="hDot" style="animation-delay:'+(k/Math.max(1,pts.length)*1.6).toFixed(2)+'s" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(n>40?6:9)+'" fill="'+(p[2]>=80?'#43D18A':p[2]>=60?'#FFD54F':'#FF7A7A')+'"><title>第 '+(p[3]+1)+' 次 '+dt(R[p[3]].t)+' '+esc(R[p[3]].name||'')+'：'+Math.round(p[2])+' 分</title></circle>'}).join('')+
+    '<text x="'+pl+'" y="'+(H-8)+'" fill="#C9D3EE" font-size="20">'+dt(F0.t).split(' ')[0]+'（最早）</text><text x="'+(W-pr)+'" y="'+(H-8)+'" text-anchor="end" fill="#C9D3EE" font-size="20">'+dt(L.t).split(' ')[0]+'（現在）</text></svg>';
+  hd+='<h3 class="xh">📈 分數 走勢（從 左 ＝ 最早 到 右 ＝ 現在）</h3>'+sv;
+  hd+='<h3 class="xh">📋 每 一次（從 最早 到 現在）：👆 點 一列 ＝ 那 一次 全班 成績＋他 的 錯題</h3><table class="sTb big hTb"><tr><th>第 幾 次</th><th>時間</th><th>類</th><th>做 什麼</th><th>分數</th><th>答對／題數</th></tr>'+
+    R.map(function(r,i){var v=sScore(r),q=r.qs||[],ok=q.filter(function(x){return x[0]}).length;return '<tr data-hr="'+i+'"><td>'+(i+1)+'</td><td>'+dt(r.t)+'</td><td>'+(r.src==='home'?'🏠 回家':'⚡ 現場')+'</td><td class="l">'+esc(r.name||r.set)+(r.pt?'<small>（只 做到 第 '+r.pt+' 題）</small>':'')+'</td><td class="'+hCol(v)+'"><b>'+(v==null?'—':Math.round(v))+'</b></td><td>'+(q.length?ok+' ／ '+q.length:'—')+'</td></tr>'}).join('')+'</table></div>';
+  return hd}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-hg],[data-hc],[data-hid],[data-hr]');if(!b||TAB!=='h')return;
+  if(b.hasAttribute('data-hg')){HQ.g=+b.getAttribute('data-hg');HQ.c='';HQ.id='';draw();return}
+  if(b.hasAttribute('data-hc')){HQ.c=b.getAttribute('data-hc');HQ.id='';draw();return}
+  if(b.hasAttribute('data-hid')){HQ.id=HQ.id===b.getAttribute('data-hid')?'':b.getAttribute('data-hid');draw();var d=$('#hDet');if(d)d.scrollIntoView({behavior:'smooth',block:'start'});return}
+  var r=hRows(HQ.id)[+b.getAttribute('data-hr')];if(!r)return;var day=sDay(r.t),T=sTasks(ALL.filter(function(x){return !x.x&&x.set===r.set&&x.cls===r.cls&&sDay(x.t)===day&&(x.src==='home')===(r.src==='home')}));
+  SQ.T={};T.forEach(function(o){SQ.T[o.k]=o});var o=T.filter(function(o){return o.R.indexOf(r)>=0})[0];if(o){sOpen(o.k);SQ.per=r.id;var w=$('#sPerW');if(w){w.innerHTML=sPer(o,r.id);w.scrollIntoView({behavior:'smooth',block:'start'})}}});
 function paneS(){setTimeout(function(){sRes();var i=$('#sq');if(i&&SQ.foc){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},0);
   return '<div class="sBar"><input id="sq" type="search" autocomplete="off" placeholder="🔎 打 關鍵字：班級 406、5 碼 40612、姓名、遊戲 名字（例：成長測驗）" value="'+esc(SQ.q)+'">'+
    '<div class="sDt sCls"><b>🏫 班級 最近 成績：</b>'+[3,4].map(function(g){return (SC.CLASSES[g]||[]).map(function(c){return '<button data-scls="'+c+'" class="'+(SQ.q.trim()===c?'on':'')+'" style="--cc:'+ccol(c)+'">'+esc(SC.cname(c))+'</button>'}).join('')}).join('')+'</div>'+
@@ -1686,6 +1728,8 @@ function hsCanvas(sk,hpx,col,anim,fit){var u=hpx/3.5,W=Math.round(u*(fit?2.6:3.4
   c.play=function(){var k=0;bg();(function st(){for(var n=0;n<2&&k<P.length;n++,k++){var p=P[k];if(!p[2]){cx.beginPath();cx.moveTo(p[0],p[1]);if(p[3]===1){cx.lineTo(p[0]+.5,p[1]);cx.stroke()}}else{cx.lineTo(p[0],p[1]);cx.stroke();cx.beginPath();cx.moveTo(p[0],p[1])}}if(k<P.length)requestAnimationFrame(st)})()};
   if(anim)c.play();else all();return c}
 function hsTpl(ch){return HW.T[ch]?HW.T[ch][0].map(function(s){return s.map(function(p){return [p[0]+1.1,p[1]]})}):[]}
+/* 2026-12-06 第七十四次 老師 7-(1)：字母 答對率 底色 ＝ 80% 以上 綠、60～79 黃、59 以下 紅（只 這 一頁；g3Col 是 老師 另外 指定 的 60～80 黃）*/
+function hsCol(v){return v>=80?'hc2':v>=60?'hc1':'hc0'}
 var HSR=[['ok','✅ 寫對','#2EE59D'],['draw','✏️ 字形 寫錯','#FF6B6B'],['line','📏 沒 碰到 線／超出 線','#FFB84A'],['jbar','➖ 大寫 J 少 一橫','#B388FF'],['to','⏰ 時間 到（沒 寫完）','#8C92A3'],['un','❔ 寫錯（沒有 原因）','#FF8A80']];
 var HSTIP={draw:'字母 的 樣子 寫錯 了 ➜ 先 看 正確 的 筆 順 動畫，跟著 一筆 一筆 寫',line:'字 寫 得 對，但 是 沒有 頂天 立地 ➜ 高 的 頭 碰 最上面 的 線、站 在 紅線 上、g j p q y 的 腳 碰 最下面',jbar:'大寫 J 上面 要 有 一橫',to:'時間 到 還 沒 寫完 ➜ 多 練習 這個 字母，寫 快 一點',un:'寫錯 了 ➜ 看 正確 寫法 再 練一次'};
 function hsQs(o){var M={};o.P.slice().sort(function(a,b){return a.seat-b.seat}).forEach(function(r){(r.qs||[]).forEach(function(q,j){var i=q[5]==null?j:+q[5];var e=typeof q[7]==='string'&&q[7].charAt(0)==='*'?q[7]:'';var has=e||qOf(o.set+'#'+i);if(!has)return;
@@ -1696,7 +1740,7 @@ function hsLetters(o,m){var ks={};m.L.forEach(function(x){if(x.sk)Object.keys(x.
 function hsOpen(k){var o=SQ.T&&SQ.T[k];if(!o)return;HS.k=k;var Q=hsQs(o);if(!Q.length)return;if(HS.i<0||!Q.some(function(m){return m.i===HS.i}))HS.i=Q[0].i;var m=Q.filter(function(x){return x.i===HS.i})[0],L=hsLetters(o,m);
   var cnt={},N=m.L.length;HSR.forEach(function(r){cnt[r[0]]=0});m.L.forEach(function(x){cnt[x.why]=(cnt[x.why]||0)+1});var top=HSR.slice(1).filter(function(r){return cnt[r[0]]}).sort(function(a,b){return cnt[b[0]]-cnt[a[0]]})[0];
   var h='<button class="x" id="hsx">✕ 關閉</button><h2 style="margin:0 0 6px">✍️ 字母 書寫 截圖 分析：'+esc(o.name||o.set)+'</h2><div class="sMh"><em class="cls">'+SC.cname(o.cls)+'</em>📅 '+o.day+'　👥 '+o.P.length+' 人</div>'+
-    '<div class="hsQ">'+Q.map(function(x){var ok=x.L.filter(function(y){return y.ok}).length,v=Math.round(ok/x.L.length*100);return '<button data-hsi="'+x.i+'" class="'+(x.i===HS.i?'on':'')+'"><b class="en">'+esc(hsLetters(o,x).join(' '))+'</b><small class="'+g3Col(v)+'">'+v+'%</small></button>'}).join('')+'</div>'+
+    '<div class="hsLeg">每 個 字母 的 答對率：<span class="hc2">🟢 80% 以上</span><span class="hc1">🟡 60～79%</span><span class="hc0">🔴 59% 以下</span>　👆 點 一個 字母 ＝ 看 那 一題</div><div class="hsQ">'+Q.map(function(x){var ok=x.L.filter(function(y){return y.ok}).length,v=Math.round(ok/x.L.length*100);return '<button data-hsi="'+x.i+'" class="'+hsCol(v)+(x.i===HS.i?' on':'')+'"><b class="en">'+esc(hsLetters(o,x).join(' '))+'</b><small>'+v+'%</small></button>'}).join('')+'</div>'+
     '<div class="hsTop"><div class="hsSec"><h3 class="xh">① ✅ 正確 寫法（一筆 一筆）</h3><div class="hsOk" id="hsOk"></div><button class="h5b" id="hsRe">🔁 再 演 一次</button></div>'+
     '<div class="hsSec"><h3 class="xh">② 📊 這 一題 全班（'+N+' 人）</h3><div class="hsBars">'+HSR.filter(function(r){return cnt[r[0]]||r[0]==='ok'}).map(function(r,i){var w=Math.round(cnt[r[0]]/N*100);return '<div class="sOb"><b>'+r[1]+'</b><span class="t"><i style="width:'+w+'%;background:'+r[2]+';animation-delay:'+(i*.15)+'s"></i></span><span>'+cnt[r[0]]+' 人（'+w+'%）</span></div>'}).join('')+'</div>'+
     (top?'<div class="hsTip">🔎 最 需要 改進：<b>'+top[1]+'</b>（'+cnt[top[0]]+' 人）<br>💡 '+HSTIP[top[0]]+'</div>':'<div class="hsTip">🎉 全班 都 寫對 了！</div>')+'</div></div>'+

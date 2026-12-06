@@ -709,6 +709,16 @@ body.hastabs #stage{padding-top:calc(var(--safeT) + var(--tabH,48px) + clamp(26p
 #toc .tk2{font-size:clamp(11px,1.6vh,14px);color:var(--acc);letter-spacing:.08em}
 #toc .tt{font-size:clamp(15px,2.5vh,23px);font-weight:700;color:var(--fg);line-height:1.25;
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 2026-12-06 第七十四次 老師 5：分 群組 的 目次（卡片 有 tg 才 用）*/
+#toc.grp #tocG{width:100%;max-width:1180px;display:block}
+#toc.grp .tgs{margin:0 0 clamp(10px,1.8vh,18px)}
+#toc.grp .tgh{margin:0 0 6px;font-size:clamp(20px,3vh,28px);color:var(--gold);border-bottom:2px solid rgba(255,210,74,.35);padding-bottom:4px}
+#toc.grp .tg{grid-template-columns:repeat(auto-fill,minmax(clamp(200px,22vw,260px),1fr));max-width:none}
+#toc.grp .ti{min-height:clamp(46px,6.6vh,64px);padding:clamp(6px,1vh,10px) clamp(8px,1vw,12px);transition:transform .2s}
+#toc.grp .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:clamp(15px,2.3vh,21px)}
+#toc.grp .ti.cur{transform:scale(1.08);z-index:2;position:relative;border:3px solid var(--gold);background:#2A2208;
+ box-shadow:0 0 0 3px rgba(255,210,74,.45),0 0 26px rgba(255,210,74,.75);animation:tocGlow 1.6s ease-in-out infinite}
+@keyframes tocGlow{50%{box-shadow:0 0 0 3px rgba(255,210,74,.6),0 0 40px rgba(255,210,74,.95)}}
 
 /* ── 複習題（使用者 2026-09-21 指定新增）：20 秒限時，愈快答對分數愈高 ── */
 #rv{position:fixed;inset:0;z-index:70;background:#000;display:none;
@@ -3337,7 +3347,13 @@ function tocOpen(){
   stopPlay();sayStop();
   if(window.TABM&&typeof TCUR==='number'){var tb=TABM[TCUR];
     $('#tocH').textContent=tb.n+' '+tb.lb+(tb.sub?'　'+(tb.sub[LCUR].lb||(LCUR?'進階':'基礎')):'')}
-  $('#tocG').innerHTML=CARDS.map(function(c,n){
+  /* 2026-12-06 第七十四次 老師 5（g4l34/teach #t0 目次 太 亂，50 張）：卡片 有 tg（群組 名）＝ 分 群組：一個 群組 一行 大 標題＋下面 小 格子；
+     字 不 切掉（兩 行）、不 寫「比較」這種 種類；現在 這 張 ＝ 放大＋金色 發光。沒有 tg 的 網站 照舊 */
+  var grp=CARDS.some(function(c){return c.tg});$('#toc').classList.toggle('grp',grp);
+  if(grp){var h='',last=null;CARDS.forEach(function(c,n){if(c.tg!==last){if(last!==null)h+='</div></section>';last=c.tg;h+='<section class="tgs"><h3 class="tgh">'+c.tg+'</h3><div class="tg">'}
+      h+='<button class="ti'+(n===i?' cur':'')+'" data-n="'+n+'"><span class="tn">'+(n+1)+'</span><span class="tt">'+ap(c.tl||tocLabel(c))+'</span></button>'});
+    $('#tocG').className='';$('#tocG').innerHTML=h+'</div></section>'}
+  else $('#tocG').className='tg',$('#tocG').innerHTML=CARDS.map(function(c,n){
     return '<button class="ti'+(n===i?' cur':'')+'" data-n="'+n+'"><span class="tn">'+(n+1)+'</span>'+
       '<span class="tb"><span class="tk2">'+(KIND[c.type]||'')+'</span>'+
       '<span class="tt">'+ap(tocLabel(c))+'</span></span></button>'}).join('');
@@ -4259,7 +4275,7 @@ function scFetch(q,body,ms){
 /* 沒網路先存平板，連上網補送（同一筆有編號，伺服器不會重複存） */
 var SCBUSY=false,SCRES={};
 /* 2026-11-03 第四十二次 第 5 點：做到 一半 也 立刻 送（一樣 的 編號 ＝ 伺服器 蓋過去）＝ 佇列 裡 一樣 編號 的 舊 的 先 拿掉，只 送 最新 的 */
-function scQAdd(r){if(!r||!r.u)return;if(scLiveCtx()&&r.id&&!scPk(r.id))r.lv=1;   /* 第四十五次：現場任務 沒有 打 密碼 的 成績（伺服器 看 老師 有沒有 開〔🔑 要 密碼〕）*/var Q=(scGet('q')||[]).filter(function(x){return x.u!==r.u});Q.push(r);scPut('q',Q.slice(-200));scFlush()}
+function scQAdd(r){if(!r||!r.u)return;if(r.m==='q'&&r.qs&&r.qs.length>10)r.m='g';   /* 2026-12-06 第七十四次：伺服器 題目（q）一筆 最多 10 題，超過 ＝ 整筆 被 退回（⚔️ 左右 對戰 311、409 找不到 成績 的 原因）➜ 超過 10 題 一律 用 遊戲（g，最多 150 題）*/if(scLiveCtx()&&r.id&&!scPk(r.id))r.lv=1;   /* 第四十五次：現場任務 沒有 打 密碼 的 成績（伺服器 看 老師 有沒有 開〔🔑 要 密碼〕）*/var Q=(scGet('q')||[]).filter(function(x){return x.u!==r.u});Q.push(r);scPut('q',Q.slice(-200));scFlush()}
 /* 做到 一半 ＝ 不 演 結束 畫面，只 送（o.part ＝ 一共 幾題；限時 遊戲 ＝ 999「沒有 玩完」）。頁面 正在 作答 的 時候 設 window.SCPARTF（回傳 o），切到 別的 畫面、關掉 分頁 ＝ 自己 送 */
 var SCPU='';function scPart(o){try{o=o||{};var m=o.m||'q',Q=o.qs||SCQ;if(!scLive()||!SCH||!SCPU||!Q.length||m==='mem'||m==='v'||m==='l'||Q.length>=(o.part||0))return;
   scQAdd({id:SCID,set:SCH.key(),name:SCH.name(),m:m,qs:Q,raw:Math.round(o.raw||0),fix:o.fix||0,mp:0,mw:0,sec:Math.round(o.sec||0),src:SCSRC,dev:SCDEV,u:SCPU,t:Date.now(),part:o.part})}catch(e){}}

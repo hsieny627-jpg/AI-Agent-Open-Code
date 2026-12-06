@@ -348,7 +348,17 @@ const JS = function (GXD) {
       vfit(sen, reel); if (reel) setTimeout(function () { if (document.body.contains(sen)) vfit(sen, 0); }, 120);
     };
     var hl = function (k) { [].forEach.call(out0.querySelectorAll('.gsw'), function (g) { g.classList.toggle('on', +g.getAttribute('data-i') === k); }); };
+    /* 2026-12-06 第七十四次 老師 6：拉霸機 的 聲音 像 機器人（2 萬 多 句 只能 用 平板 聲音）＋ 亮 的 字 跟 聲音 對不上 ➜
+       一句 ＝ 四 段 先 做好 的 美式 語音（Pikachu is｜reading｜in the kitchen｜in Japan，g4l34/teach/_build.js 做），一段 一段 接 著 唸；
+       每 一段 自己 算 亮 字 ＝ 亮 的 字 跟 聲音 同步。有 一段 沒有 語音檔 ＝ 照舊 整句 用 平板 聲音 */
+    var chunks = function () { if (!LAST) return null; var P = LAST.P, A = []; cols.forEach(function (x, ci) { if (x.r == null) { if (A.length && ci > 0 && cols[ci - 1].r != null && x.w === 'is') A[A.length - 1] += ' is'; else A.push(x.w); return; } var p = P[x.r]; A.push((p[3] ? p[3] + ' ' : '') + p[0]); });
+      /* 國家 那 一段 前面 的 in 跟 國家 一起 唸（in Japan）*/
+      var B = []; A.forEach(function (t) { if (B.length && /^(in|at)$/.test(B[B.length - 1])) B[B.length - 1] += ' ' + t; else B.push(t); });
+      return window.AUD && typeof akey === 'function' && B.every(function (t) { return AUD[akey(t)]; }) ? B : null; };
     var read = function (done) { if (!LAST) return; var ok = 0, fin = function () { if (ok) return; ok = 1; hl(-1); if (done) done(); };
+      var C = chunks();
+      if (C) { var k = 0, base = 0; (function nx() { if (ok) return; if (k >= C.length) { fin(); return; } var t = C[k++], b0 = base; base += t.split(' ').length;
+          try { window.say(t, null, { hl: function (j) { if (j >= 0) hl(b0 + j); }, done: nx }); } catch (e) { fin(); } })(); api.T(fin, 12000); return; }
       try { window.say(LAST.en, null, { hl: hl, done: fin }); } catch (e) { fin(); } api.T(fin, 9000); };
     /* 右上角 換〔雙語注音〕〔KK〕〔IPA〕＝ 句子 馬上 重畫 */
     if (window.MutationObserver) { var mo = new MutationObserver(function () { if (!document.body.contains(out0)) { mo.disconnect(); return; } var md = window.ZYMD ? ZYMD() : '0'; if (md !== mo._m) { mo._m = md; paint(1); } }); mo._m = window.ZYMD ? ZYMD() : '0'; mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
@@ -357,9 +367,11 @@ const JS = function (GXD) {
     var busy = 0;
     /* 卡片 被 點 ＝「一次 出現 一個 字」會 清掉 計時（拉霸機 停 住）➜ 遊戲 裡 的 點 不 往 外 傳 */
     root.addEventListener('click', function (e) { e.stopPropagation(); });
+    /* 2026-12-06 第七十四次 老師 6：點 拉霸機 外框（四個 轉輪 那 一塊）＝ 四個 關鍵字 全部 換 成 另外 四個（跟〔🎰 Spin!〕一樣）*/
+    rl.addEventListener('click', function () { $('gxGo').click(); }); rl.style.cursor = 'pointer';
     $('gxGo').onclick = function () {
       if (busy) return; busy = 1; try { sayStop(); } catch (e) {}
-      var pick = R.map(function (L) { return Math.floor(Math.random() * L.length); });
+      var prevP = LAST ? LAST.P : [], pick = R.map(function (L, n) { var k, g = 0; do { k = Math.floor(Math.random() * L.length); } while (L.length > 1 && L[k] === prevP[n] && ++g < 20); return k; });   /* 四個 都 換 成 不一樣 的 */
       var out = $('gxOut'); out.style.visibility = 'hidden'; out.classList.remove('win');
       R.forEach(function (L, n) {
         var rs = $('gxr' + n), h = rs.parentNode.getBoundingClientRect().height, seq = '';

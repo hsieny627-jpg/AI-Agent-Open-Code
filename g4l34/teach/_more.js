@@ -284,7 +284,7 @@ module.exports = function (H) {
     var m = /^(at(?: the)?) (.+)$/.exec(x[0]); return [m[2], x[1].replace(/^在 /, ''), x[2], m[1], m[1] === 'at' ? ['在'] : ['在', THE[m[2]] || '這間']]; }));
   var RD = top('ct7'); if (!RD.some(function (x) { return x[0] === 'Taiwan'; })) RD.push(pk('ct7', 'Taiwan').slice(0, 3));
   B.push({ type: 'show', fn: 'gxslot', kind: '🎰 句型 拉霸機', reel: [top('ch7'), top('ac7'), RB, RD],
-    cols: [{ r: 0, lb: '誰' }, { w: 'is', z: '正在' }, { r: 1, lb: '做 什麼' }, { r: 2, lb: '在 哪裡' }, { w: 'in', z: '在' }, { r: 3, lb: '哪一國' }], lines: [] });
+    /* 2026-12-06 第七十四次 老師 6：上方 標題 ＝ 主角 動作 地點 國家 */ cols: [{ r: 0, lb: '主角' }, { w: 'is', z: '正在' }, { r: 1, lb: '動作' }, { r: 2, lb: '地點' }, { w: 'in', z: '在' }, { r: 3, lb: '國家' }], lines: [] });
 
   /* ════ 第 8 點：小心 陷阱 ➜ 🔍 找碴 大師（錯 的 英文 不 唸；找到 以後 唸 對 的）════ */
   var SPOT = [

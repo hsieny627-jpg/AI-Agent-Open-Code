@@ -24,6 +24,9 @@ D.ALL.filter(c => c.type === 'morph').forEach(c => { T.push(spoken(c.a), c.say |
 D.ALL.filter(c => c.type === 'show' && c.pets).forEach(c => { T.push('Do'); c.pets.forEach(p => T.push('You have a ' + p[0] + '.', 'Do you have a ' + p[0] + '?')); });
 /* 第七十三次：比較 卡 的 替換字、統整、否定、拉霸機、找碴（句子 清單 在 _more.js 的 SAY）＋ 每 一個 替換字 自己 */
 D.MORE.SAY.forEach(x => T.push(x));
+/* 第七十四次 老師 6：🎰 拉霸機 一段 一段 的 美式 語音（Pikachu is｜reading｜in the kitchen｜in Japan）＝ lesson/_gx.js chunks() 同 一個 切法 */
+D.ALL.filter(c => c.type === 'show' && c.fn === 'gxslot').forEach(c => { const R = c.reel;
+  R[0].forEach(x => T.push(x[0] + ' is')); R[1].forEach(x => T.push(x[0])); R[2].forEach(x => T.push((x[3] ? x[3] + ' ' : '') + x[0])); R[3].forEach(x => T.push('in ' + x[0])); });
 Object.keys(D.MORE.SUB).forEach(k => D.MORE.SUB[k].basic.concat(D.MORE.SUB[k].adv).forEach(w => T.push(w[0])));
 /* 不會 唸 到 的 不 做：① 有 空格 的 整句（I am ______.：網頁 唸 的 是 I am）② 秒懂 重點 表 一整串（這一頁 一行 一行 唸，見 _data.js 的 FIX）*/
 const focusJoin = new Set();
@@ -47,4 +50,16 @@ const O = {}; Object.keys(M).sort().forEach(k => { O[k] = M[k]; });
 fs.writeFileSync(ap, tx.slice(0, tx.indexOf('{')) + JSON.stringify(O) + ';\n');
 console.log('老師 上課 版 語音：電腦 ' + r.total + ' 句（這次 新做 ' + r.made + '）＋ 老師 錄音 ' + Object.keys(TA).length + ' 個');
 
+/* 2026-12-06 第七十四次 老師 5：#t0 縮寫等式 50 張 ➜ 目次 分 群組（tg）＋ 短 名字（tl）；sentences/_build_cards.js 看到 tg 才 分 群組 */
+(function () { var last = '⚖️ 縮寫 比較', TB = D.TABS1[0].cards;
+  var R = [[/^替換字/, '🔁 替換字 1～7（說 更多 句子）'], [/^統整：/, '📋 統整：I’m／You’re／He’s…'], [/祕笈/, '📜 縮寫 祕笈'],
+    [/^don’t|^don't|Are you|變 問句/, '❓ don’t、問句'], [/^🚫 否定/, '🚫 否定：not'], [/^🚫|don’t ⚖️ doesn’t/, '🚫 not ⚖️ don’t／doesn’t'], [/^🧩/, '🧩 統整＋🎰 拉霸機']];
+  TB.forEach(function (c, n) {
+    if (c.type === 'morph') { last = /don/.test(JSON.stringify(c.b)) ? '❓ don’t、問句' : '⚡ 縮寫 魔法（Where’s、I’m、You’re、He’s、She’s）';
+      var pl = function (x) { return (Array.isArray(x) ? x.map(function (k) { return k.en || ''; }).join(' ') : String(x)).replace(/_+/g, '').replace(/\s+([?.,])/g, '$1').replace(/[?.]$/, '').replace(/\s+/g, ' ').replace(/ (['’])/g, '$1').trim(); };
+      c.tl = pl(c.a) + ' ➜ ' + pl(c.b); }
+    else if (c.type === 'show') { last = '🧩 統整＋🎰 拉霸機'; c.tl = '🎰 句型 拉霸機'; }
+    else if (c.title) { var t = String(c.title); R.some(function (r) { if (r[0].test(t)) { last = r[1]; return true; } }); c.tl = t.replace(/^(替換字 \d+)：(.*?)（.*）$/, '$1：$2').replace(/^(🧩 )?統整：/, '').replace(/^🚫 否定：/, '').replace(/^🚫 /, ''); }
+    c.tg = last; });
+})();
 require('../../sentences/_build_cards');

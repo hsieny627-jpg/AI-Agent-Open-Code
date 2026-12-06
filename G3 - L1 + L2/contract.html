@@ -709,6 +709,16 @@ body.hastabs #stage{padding-top:calc(var(--safeT) + var(--tabH,48px) + clamp(26p
 #toc .tk2{font-size:clamp(11px,1.6vh,14px);color:var(--acc);letter-spacing:.08em}
 #toc .tt{font-size:clamp(15px,2.5vh,23px);font-weight:700;color:var(--fg);line-height:1.25;
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 2026-12-06 第七十四次 老師 5：分 群組 的 目次（卡片 有 tg 才 用）*/
+#toc.grp #tocG{width:100%;max-width:1180px;display:block}
+#toc.grp .tgs{margin:0 0 clamp(10px,1.8vh,18px)}
+#toc.grp .tgh{margin:0 0 6px;font-size:clamp(20px,3vh,28px);color:var(--gold);border-bottom:2px solid rgba(255,210,74,.35);padding-bottom:4px}
+#toc.grp .tg{grid-template-columns:repeat(auto-fill,minmax(clamp(200px,22vw,260px),1fr));max-width:none}
+#toc.grp .ti{min-height:clamp(46px,6.6vh,64px);padding:clamp(6px,1vh,10px) clamp(8px,1vw,12px);transition:transform .2s}
+#toc.grp .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:clamp(15px,2.3vh,21px)}
+#toc.grp .ti.cur{transform:scale(1.08);z-index:2;position:relative;border:3px solid var(--gold);background:#2A2208;
+ box-shadow:0 0 0 3px rgba(255,210,74,.45),0 0 26px rgba(255,210,74,.75);animation:tocGlow 1.6s ease-in-out infinite}
+@keyframes tocGlow{50%{box-shadow:0 0 0 3px rgba(255,210,74,.6),0 0 40px rgba(255,210,74,.95)}}
 
 /* ── 複習題（使用者 2026-09-21 指定新增）：20 秒限時，愈快答對分數愈高 ── */
 #rv{position:fixed;inset:0;z-index:70;background:#000;display:none;
@@ -2388,7 +2398,13 @@ function tocOpen(){
   stopPlay();sayStop();
   if(window.TABM&&typeof TCUR==='number'){var tb=TABM[TCUR];
     $('#tocH').textContent=tb.n+' '+tb.lb+(tb.sub?'　'+(tb.sub[LCUR].lb||(LCUR?'進階':'基礎')):'')}
-  $('#tocG').innerHTML=CARDS.map(function(c,n){
+  /* 2026-12-06 第七十四次 老師 5（g4l34/teach #t0 目次 太 亂，50 張）：卡片 有 tg（群組 名）＝ 分 群組：一個 群組 一行 大 標題＋下面 小 格子；
+     字 不 切掉（兩 行）、不 寫「比較」這種 種類；現在 這 張 ＝ 放大＋金色 發光。沒有 tg 的 網站 照舊 */
+  var grp=CARDS.some(function(c){return c.tg});$('#toc').classList.toggle('grp',grp);
+  if(grp){var h='',last=null;CARDS.forEach(function(c,n){if(c.tg!==last){if(last!==null)h+='</div></section>';last=c.tg;h+='<section class="tgs"><h3 class="tgh">'+c.tg+'</h3><div class="tg">'}
+      h+='<button class="ti'+(n===i?' cur':'')+'" data-n="'+n+'"><span class="tn">'+(n+1)+'</span><span class="tt">'+ap(c.tl||tocLabel(c))+'</span></button>'});
+    $('#tocG').className='';$('#tocG').innerHTML=h+'</div></section>'}
+  else $('#tocG').className='tg',$('#tocG').innerHTML=CARDS.map(function(c,n){
     return '<button class="ti'+(n===i?' cur':'')+'" data-n="'+n+'"><span class="tn">'+(n+1)+'</span>'+
       '<span class="tb"><span class="tk2">'+(KIND[c.type]||'')+'</span>'+
       '<span class="tt">'+ap(tocLabel(c))+'</span></span></button>'}).join('');

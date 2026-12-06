@@ -140,12 +140,16 @@ var HWSRC = function () {
   /* 沒有 點 的 字：補 一個 點 再 判 ➜ 補了 就 對 ＝「只是 忘了 寫 點」*/
   function addDot(strokes, want) { strokes = clean(strokes); var bx = strokes.map(sbox), k = 0; bx.forEach(function (b, i) { if (b.h > bx[k].h) k = i; }); var s = strokes[k], top = s.reduce(function (m, q) { return q[1] < m[1] ? q : m; }, s[0]);
     return strokes.concat([[[top[0], top[1] - .45], [top[0], top[1] - .44]]]); }
+  var SIM = {}; ['MN', 'mn', 'EF', 'PR'].forEach(function (k) { (SIM[k[0]] = SIM[k[0]] || []).push(k[1]); (SIM[k[1]] = SIM[k[1]] || []).push(k[0]); });
   function judge(strokes, want, noPos) { strokes = clean(strokes);
     var r = rank(strokes, noPos); if (!r.length) return { ok: false, got: '', r: r };
     var top = r[0], mine = null;
     r.forEach(function (x) { if (x.ch === want) mine = x; });
     var partner = want === want.toUpperCase() ? want.toLowerCase() : want.toUpperCase();
-    var ok = top.ch === want || (mine && (noPos || top.ch !== partner) && mine.d <= top.d * 1.12);
+    /* 2026-12-06 第七十四次 老師 7-(2)：8 號 要 寫 N 卻 寫 Mn，被 判 對（M 第一名、N 差 不到 12% ＝ 寬容 放過）➜
+       「長得 像 但是 是 不同 字母」的 一對（M／N、m／n、E／F、P／R；第七十四次 量測：W／V、M／W、O／Q、b／d… 放 進去 會 冤枉 寫對 的 v、m，所以 不 放；寫對 的 判對 97.6% 跟 以前 一樣）第一名 是 另外 那 一個 ＝ 一定 錯，不 給 12% 寬容 */
+    var near = SIM[want] && SIM[want].indexOf(top.ch) >= 0;
+    var ok = top.ch === want || (mine && !near && (noPos || top.ch !== partner) && mine.d <= top.d * 1.12);
     return { ok: !!ok, got: ok ? want : top.ch, r: r.slice(0, 4) };
   }
   /* ══ 頂天立地、不超線（2026-10-25 第二十五次 老師第 4、5 點）══

@@ -3,6 +3,15 @@
 > 2026-11-12 第四十七次 第 2 點：老師 的 Phonics Master（原本 在 claude.ai 字卡 頁 https://claude.ai/artifact/PBkfDY3omYxT4VYRMaH4Yw）加進 網站。
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+## 2026-12-06 第七十四次
+| 老師 | 做法 |
+|---|---|
+| 3／8(1) h、th 無聲、th 有聲 用 老師 錄音 | `ref/audio/teacher_20261206b/` ➜ `au/s_h.mp3`、`s_th.mp3`、`s_dh.mp3`（`tools/ph_fix74.py`：剪 頭尾、淡入淡出、音量 跟 舊 的 一樣；舊 檔 `listen/2026-12-06_P74/v73/`）|
+| 8(2) 聽力 不 用 太 像 的 聲音 | 🔒 **th（無聲／有聲）、s／ss、z／zz 不 同時 出現 在 同 一題 的 選項**：`_snd.js` cf（s ➜ sh f t、z ➜ dh zh j、th ➜ dh f t）、`_map_snd.js` TSZ、`_map_games.js` TZC、`_games.js` TWC、`vs/_more.js` TWC |
+| 1 25 題 闖關 成績 | 超過 10 題 送 m:'g'（`_games.js`、`_map_games.js`）|
+量測：`node phonics/_verify_74.js`
+
+
 ## 2026-12-06 第七十三次
 | 老師 | 做法 |
 |---|---|
