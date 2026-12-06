@@ -6,6 +6,7 @@
 | 老師 | 做法 |
 |---|---|
 | 卡片 上 的〔說明〕〔比較〕〔證據〕〔縮寫 魔法〕〔問句 魔法〕、主詞 切換 一排、🎰 句型 拉霸機、🔍 找碴 大師 | 新 **`lesson/_gx.js`**：卡片 資料 寫 `gx:[['📖 說明','key'],…]`（key ＝ `magic`／`qmagic`／大 視窗 內容）、`gxs:{g,lb}`、`type:'show', fn:'gxslot'／'gxspot'`；頁面 `CSS += GX.CSS`、`</body>` 前 塞 `GX.html(大 視窗 內容)`。字卡 引擎 不 改（包 一層 `draw`）|
+| 替換字 很多 類（統整 頁 5 類 ✕ 精華／更多）| 卡片 資料 寫 `tabs:[[slot,'🏠 房間'],…]` ➜ 替換字 上面 一排 分類 按鈕，一次 只 顯示 一類（不然 替換字 蓋住 句子）；`lesson/_gx.js` |
 | 比較 卡 也 可以 放 替換字 | 只 四年級 老師 上課 版：build 以後 換 兩個 地方（`g4l34/teach/_data.js` `CMPSUB`）|
 | 學生 版 🪄 魔法 變身 | `_page.html` magic：`mv` 是 -1 ＝ 新 的 字（Do）從 上面 掉 下來 |
 | 現場任務 25 題 | `_lib.js`／`_page.html`（見 `live/CLAUDE.md` 第七十三次）|

@@ -17,7 +17,7 @@ D.MORE.SAY.forEach(s => { n++; const a = AUD[akey(s)]; if (!a) F('語音 沒有 
   for (const [w, h] of [[1024, 768], [820, 1180], [1920, 1080]]) {
     const tag = w + '×' + h, p = await (await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 })).newPage();
     const errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.speechSynthesis && (speechSynthesis.speak = () => {}); HTMLMediaElement.prototype.play = function () { var a = this; setTimeout(() => a.dispatchEvent(new Event('ended')), 30); return Promise.resolve(); }; });
+    await p.addInitScript(() => { window.speechSynthesis && (speechSynthesis.speak = u => setTimeout(() => { u.onend && u.onend(); }, 60)); HTMLMediaElement.prototype.play = function () { var a = this; setTimeout(() => a.dispatchEvent(new Event('ended')), 30); return Promise.resolve(); }; });
     await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t0');
     await p.waitForTimeout(600);
     const ids = await p.evaluate(() => CARDS.map((c, k) => (c.gx || c.gxs || c.fn === 'gxslot' || c.fn === 'gxspot') ? k : -1).filter(k => k >= 0));
@@ -71,14 +71,15 @@ D.MORE.SAY.forEach(s => { n++; const a = AUD[akey(s)]; if (!a) F('語音 沒有 
       }
       /* the 卡 */
       n++;
-      await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t2-0'); await p.waitForTimeout(500);
+      await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t2-0'); await p.reload(); await p.waitForTimeout(500);
       const th = await p.evaluate(() => { const k = CARDS.findIndex(c => c.one && c.tk[0].en === 'the'); if (k < 0) return null; i = k; draw(0); return { zh: CARDS[k].tk[0].zh, b: [...document.querySelectorAll('#card [data-gx]')].map(b => b.textContent) }; });
       if (!th || th.zh !== '這' || th.b.length !== 3) F('#t2-0 the 卡：' + JSON.stringify(th));
       /* 拉霸機、找碴 */
-      await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t0'); await p.waitForTimeout(500);
+      await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t0'); await p.reload(); await p.waitForTimeout(500);
       n++;
       const sl = await p.evaluate(async () => { const k = CARDS.findIndex(c => c.fn === 'gxslot'); i = k; draw(0); await new Promise(r => setTimeout(r, 300)); document.getElementById('gxGo').click(); await new Promise(r => setTimeout(r, 3300)); return document.getElementById('gxOut').textContent; });
       if (!/\.$|。$/.test(sl.trim()) || !/in the/.test(sl)) F('拉霸機 沒 出 句子：' + sl);
+      await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t4'); await p.reload(); await p.waitForTimeout(500);   /* 找碴 在 分頁 5「小心陷阱」*/
       const R = D.MORE.SPOTC.rounds;
       for (let q = 0; q < R.length; q++) {
         n++;

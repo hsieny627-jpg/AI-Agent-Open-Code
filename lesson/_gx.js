@@ -11,15 +11,21 @@
  * 用法：頁面 </body> 前 塞 GX.html(資料)、CSS += GX.CSS。
  */
 const CSS =
+  '#card .gxabs{position:absolute;left:clamp(60px,7vw,90px);right:clamp(60px,7vw,90px);z-index:6;margin:0}' +
   '.gxbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:clamp(6px,1.2vh,14px) 0 0}' +
   '.gxbar button,.gxsb button{min-height:56px;padding:4px 20px;border-radius:16px;border:3px solid #FFD24A;background:#3A2A00;color:#FFE38A;font-family:inherit;font-weight:900;font-size:clamp(22px,3.2vh,30px);cursor:pointer}' +
   '.gxbar button:active,.gxsb button:active{transform:scale(.96)}' +
+  '#card .subs .gxtb{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 4px}' +
+  '#card .subs .gxtb button{min-height:52px;padding:2px 16px;border-radius:14px;border:3px solid #5A6B7C;background:#1B2430;color:#CFE0F0;font-family:inherit;font-weight:900;font-size:clamp(20px,2.6vh,26px);cursor:pointer}' +
+  '#card .subs .gxtb button.on{border-color:#FFD24A;background:#3A2A00;color:#FFE38A}' +
+  '#gxo .fqb{display:grid;gap:4px;margin-top:8px}#gxo .fqb>div{display:grid;grid-template-columns:minmax(7em,auto) 1fr 4.2em;align-items:center;gap:8px}' +
+  '#gxo .fqb b{font-family:Andika,sans-serif;color:#FFE38A}#gxo .fqb i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,#FFD24A,#FF8A3D)}#gxo .fqb em{font-style:normal;text-align:right;color:#CFE0F0}' +
   '.gxsb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 clamp(4px,1vh,10px)}' +
   '.gxsb button{border-color:#6F86A6;background:#22324A;color:#fff;min-height:52px;padding:2px 16px}.gxsb button.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}' +
   '#gxo{position:fixed;inset:0;z-index:90;background:rgba(6,10,28,.94);display:none;flex-direction:column;align-items:center;padding:clamp(10px,2vh,24px) clamp(10px,2vw,30px);overflow:auto}' +
   '#gxo.on{display:flex}' +
   '#gxo .gxt{font-size:clamp(30px,5vh,50px);font-weight:900;color:#FFD24A;text-align:center;margin:0 3.2em .3em}' +
-  '#gxo .gxx{position:fixed;top:clamp(8px,1.6vh,18px);right:clamp(8px,1.6vw,22px);min-height:60px;min-width:60px;padding:4px 18px;border-radius:18px;border:3px solid #fff;background:#B3262E;color:#fff;font:900 clamp(24px,3.4vh,32px) inherit;font-family:inherit;cursor:pointer;z-index:2}' +
+  '#gxo .gxx{position:fixed;top:clamp(8px,1.6vh,18px);right:clamp(8px,1.6vw,22px);min-height:60px;min-width:60px;padding:4px 18px;border-radius:18px;border:3px solid #fff;background:#B3262E;color:#fff;font-weight:900;font-size:clamp(24px,3.4vh,32px);font-family:inherit;cursor:pointer;z-index:2}' +
   '#gxo .gxs{width:min(1500px,100%);display:flex;flex-direction:column;gap:clamp(10px,1.8vh,20px);align-items:stretch}' +
   '#gxo .gxst{background:#141B3D;border:3px solid #34406E;border-radius:22px;padding:clamp(10px,1.6vh,18px) clamp(14px,2vw,26px);font-size:clamp(24px,3.6vh,36px);color:#fff;font-weight:700;line-height:1.45;opacity:0;transform:translateY(.6em);transition:opacity .45s,transform .45s}' +
   '#gxo .gxst.in{opacity:1;transform:none}' +
@@ -29,7 +35,7 @@ const CSS =
   '#gxo table{border-collapse:collapse;width:100%;font-size:clamp(22px,3.2vh,32px)}#gxo td,#gxo th{border:2px solid #34406E;padding:.25em .45em;text-align:center}#gxo th{background:#22324A;color:#FFE38A}' +
   '#gxo td.y{background:rgba(255,210,74,.18)}' +
   '#gxo .gxbt{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:clamp(8px,1.6vh,18px)}' +
-  '#gxo .gxbt button{min-height:60px;padding:4px 22px;border-radius:18px;border:3px solid #6F86A6;background:#22324A;color:#fff;font:900 clamp(22px,3.2vh,30px) inherit;font-family:inherit;cursor:pointer}' +
+  '#gxo .gxbt button{min-height:60px;padding:4px 22px;border-radius:18px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-weight:900;font-size:clamp(22px,3.2vh,30px);font-family:inherit;cursor:pointer}' +
   '#gxo .gxbt button.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}' +
   '#gxo .gxsay{cursor:pointer;border-bottom:3px dotted #8FD0FF}' +
   /* 縮寫 魔法／問句 魔法 */
@@ -52,7 +58,7 @@ const CSS =
   '.gxsl .rs{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column}' +
   '.gxsl .rc{height:clamp(110px,18vh,170px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1B1030;font-weight:900;font-size:clamp(26px,4.2vh,42px);font-family:Andika,"Andika New Basic",sans-serif;line-height:1.1;text-align:center}' +
   '.gxsl .rc i{font-style:normal;font-size:.62em;color:#6B3AA0;font-family:inherit}.gxsl .rc em{font-style:normal;font-size:1.2em}' +
-  '.gxsl .gpl{min-height:72px;padding:6px 40px;border-radius:999px;border:4px solid #fff;background:linear-gradient(180deg,#FF6B6B,#C8102E);color:#fff;font:900 clamp(28px,4.6vh,44px) inherit;font-family:inherit;cursor:pointer;box-shadow:0 8px 0 #7A0A1C}' +
+  '.gxsl .gpl{min-height:72px;padding:6px 40px;border-radius:999px;border:4px solid #fff;background:linear-gradient(180deg,#FF6B6B,#C8102E);color:#fff;font-weight:900;font-size:clamp(28px,4.6vh,44px);font-family:inherit;cursor:pointer;box-shadow:0 8px 0 #7A0A1C}' +
   '.gxsl .gpl:active{transform:translateY(5px);box-shadow:0 3px 0 #7A0A1C}' +
   '.gxsl .gout{min-height:2.6em;text-align:center}.gxsl .gout .e{font-size:clamp(32px,5.6vh,60px);font-weight:900;color:#FFE38A;font-family:Andika,"Andika New Basic",sans-serif;cursor:pointer}' +
   '.gxsl .gout .z{font-size:clamp(26px,4vh,40px);color:#fff;font-weight:800}' +
@@ -70,7 +76,7 @@ const CSS =
   '.gxsp .gok.on{opacity:1}.gxsp .gok .g{background:rgba(255,210,74,.3);box-shadow:0 0 0 4px #FFD24A,0 0 26px #FFD24A;border-radius:.2em;padding:0 .1em;color:#FFE38A}' +
   '.gxsp .okz{font-size:clamp(26px,4vh,40px);color:#DCEAF7;font-weight:800;text-align:center;min-height:1.2em}' +
   '.gxsp .st{font-size:clamp(28px,4.4vh,44px)}' +
-  '.gxsp .bt{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.gxsp .bt button{min-height:60px;padding:4px 22px;border-radius:18px;border:3px solid #6F86A6;background:#22324A;color:#fff;font:900 clamp(22px,3.2vh,30px) inherit;font-family:inherit;cursor:pointer}' +
+  '.gxsp .bt{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.gxsp .bt button{min-height:60px;padding:4px 22px;border-radius:18px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-weight:900;font-size:clamp(22px,3.2vh,30px);font-family:inherit;cursor:pointer}' +
   '.gxsp .bt button.nx{background:#FFD24A;color:#3A2600;border-color:#FFD24A}';
 
 /* 網頁 上 跑 的 程式（GXD ＝ 大 視窗 的 內容，頁面 塞 進來）*/
@@ -156,19 +162,40 @@ const JS = function (GXD) {
   /* 卡片 畫好 以後：加 按鈕（gx）、加 主詞 切換（gxs）*/
   var deco = function () {
     var c = window.CARDS && CARDS[window.i]; if (!c) return;
-    var host = $('cardIn'); if (!host) return;
+    var cd = $('card'); if (!cd || !$('cardIn')) return;
+    /* 按鈕 放 在 卡片 縮放 的 外面（不然 卡片 縮小 時 按鈕 也 跟著 變小）：上面 一排 主詞、下面 一排 按鈕，卡片 留 空間 */
+    /* 替換字 很多 類（統整 頁）➜ 上面 一排 分類 按鈕，一次 只 顯示 一類（不然 替換字 會 蓋住 句子）*/
+    var sb0 = cd.querySelector('.subs');
+    if (c.tabs && sb0) {
+      var K = c.tabs.map(function (x) { return x[0]; }), cur = K.indexOf(c._tab) >= 0 ? c._tab : K[0];
+      var tb = sb0.querySelector('.gxtb');
+      if (!tb) { tb = document.createElement('div'); tb.className = 'gxtb'; sb0.insertBefore(tb, sb0.firstChild); }
+      tb.innerHTML = c.tabs.map(function (x) { return '<button type="button" data-gxt="' + x[0] + '"' + (x[0] === cur ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('');
+      [].forEach.call(sb0.querySelectorAll('.subrow'), function (r) { var b = r.querySelector('.sub'); r.style.display = b && b.getAttribute('data-k') !== cur ? 'none' : ''; });
+      sb0.classList.remove('many');
+      try { padBottom(); } catch (e) {}
+    }
+    var cs = getComputedStyle(cd), pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0, sb = cd.querySelector('.subs');
     if (c.gxs) {
       var G = []; CARDS.forEach(function (x, n) { if (x.gxs && x.gxs.g === c.gxs.g) G.push([n, x.gxs.lb]); });
-      host.insertAdjacentHTML('afterbegin', '<div class="gxsb">' + G.map(function (g) { return '<button type="button" data-gxj="' + g[0] + '"' + (g[0] === window.i ? ' class="on"' : '') + '>' + esc(g[1]) + '</button>'; }).join('') + '</div>');
+      var top = document.createElement('div'); top.className = 'gxsb gxabs'; top.innerHTML = G.map(function (g) { return '<button type="button" data-gxj="' + g[0] + '"' + (g[0] === window.i ? ' class="on"' : '') + '>' + esc(g[1]) + '</button>'; }).join('');
+      cd.appendChild(top); top.style.top = pt + 'px'; cd.style.paddingTop = (pt + top.offsetHeight + 8) + 'px';
     }
-    if (c.gx && c.gx.length) host.insertAdjacentHTML('beforeend', '<div class="gxbar">' + c.gx.map(function (g) { return '<button type="button" data-gx="' + esc(g[1]) + '">' + g[0] + '</button>'; }).join('') + '</div>');
-    try { if (window.fit) fit(); } catch (e) {}
+    if (c.gx && c.gx.length) {
+      var bar = document.createElement('div'); bar.className = 'gxbar gxabs'; bar.innerHTML = c.gx.map(function (g) { return '<button type="button" data-gx="' + esc(g[1]) + '">' + g[0] + '</button>'; }).join('');
+      cd.appendChild(bar); bar.style.bottom = (sb ? sb.offsetHeight + 14 : 10) + 'px'; cd.style.paddingBottom = ((sb ? sb.offsetHeight + 14 : pb) + bar.offsetHeight + 12) + 'px';
+    }
+    try { if (window.fit) fit(); if (window.placeNav) placeNav(); } catch (e) {}
   };
-  if (typeof window.draw === 'function') { var d0 = window.draw; window.draw = function (d) { d0(d); deco(); }; }
+  var PT0 = 0;
+  if (typeof window.draw === 'function') { var d0 = window.draw; window.draw = function (d) { d0(d); var cd = $('card'); PT0 = cd ? cd.style.paddingTop : ''; deco(); }; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-gx]');
     if (b) { e.stopPropagation(); var k = b.getAttribute('data-gx'), c = CARDS[window.i];
       if (k === 'magic') magic(c, 0); else if (k === 'qmagic') magic(c, 1); else info(k); return; }
+    var tg = e.target.closest('[data-gxt]');
+    if (tg) { e.stopPropagation(); var cc = CARDS[window.i], cd = $('card'); cc._tab = tg.getAttribute('data-gxt');
+      [].forEach.call(cd.querySelectorAll('.gxabs'), function (x) { x.remove(); }); cd.style.paddingTop = PT0; deco(); return; }
     var j = e.target.closest('[data-gxj]');
     if (j) { e.stopPropagation(); var n = +j.getAttribute('data-gxj'); if (n !== window.i) { try { stopPlay(); sayStop(); } catch (er) {} window.i = n; window.draw(0); } }
   }, true);
@@ -181,6 +208,8 @@ const JS = function (GXD) {
     box.innerHTML = '<div class="gxsl"><div class="rl">' + [S, A, P].map(function (L, n) { return '<div class="rw"><div class="rs" id="gxr' + n + '">' + cell(L[0]) + '</div></div>'; }).join('') +
       '</div><button class="gpl" type="button" id="gxGo">🎰 拉！</button><div class="gout" id="gxOut"></div></div>';
     var busy = 0;
+    /* 卡片 被 點 ＝「一次 出現 一個 字」會 清掉 計時（拉霸機 停 住）➜ 遊戲 裡 的 點 不 往 外 傳 */
+    box.firstChild.addEventListener('click', function (e) { e.stopPropagation(); });
     $('gxGo').onclick = function () {
       if (busy) return; busy = 1; try { sayStop(); } catch (e) {}
       var pick = [S, A, P].map(function (L) { return Math.floor(Math.random() * L.length); });
@@ -222,6 +251,7 @@ const JS = function (GXD) {
       found[n] = 1; b.classList.add('bad'); $('gxWhy').insertAdjacentHTML('beforeend', '<div>❌ ' + esc(e[1]) + '</div>');
       if (Object.keys(found).length === need) { c._st = (c._st || 0) + 1; box.querySelector('.lv').innerHTML = '第 ' + (k + 1) + ' ／ ' + R.length + ' 關　⭐ ' + c._st; api.T(fin, 500); }
     };
+    box.firstChild.addEventListener('click', function (e) { e.stopPropagation(); });
     box.querySelector('#gxW').onclick = function (e) { var b = e.target.closest('[data-n]'); if (b) hit(+b.getAttribute('data-n')); };
     $('gxH').onclick = function () { var e = r.err.filter(function (x) { return !found[x[0]]; })[0]; if (!e) return; var b = box.querySelector('#gxW [data-n="' + e[0] + '"]'); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); b.style.outline = '4px solid #FFD24A'; };
     $('gxN').onclick = function () { c._k = (k + 1) % R.length; if (window.sayStop) sayStop(); c._restart(); };

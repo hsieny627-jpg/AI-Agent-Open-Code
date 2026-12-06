@@ -8,6 +8,7 @@ const W = {
   /* 主詞（老師 Word 檔）*/
   i: { g: 'I:AY', sy: 'I' }, you: { g: 'y:Y o:- u:UW', sy: 'you', nn: 1 }, it: { g: 'i:IH t:T', sy: 'it' }, we: { g: 'w:W e:IY', sy: 'we' },
   they: { g: 'th:DH e:EH y:IY', sy: 'they' },   /* 老師 Word 檔：e ＝ ㄝ、y ＝ 一（分開 兩格）；you 的 u 紅色（不是 黃底）＝ nn */
+  at: { g: 'a:AE t:T', sy: 'at' }, home: { g: 'h:HH o:OW m:M e:-', sy: 'home' },   /* 第七十三次 統整：at home */
   am: { g: 'a:AE m:M', sy: 'am' }, is: { g: 'i:IH s:Z', sy: 'is' }, are: { g: 'a:AA r:RC e:-', sy: 'are' },
   my: { g: 'm:M y:AY', sy: 'my' }, your: { g: 'y:Y o:AO u:- r:RC', sy: 'your' }, his: { g: 'h:HH i:IH s:Z', sy: 'his' }, her: { g: 'h:HH e:ERV r:RC', sy: 'her' },
   /* 縮寫 的 後半（’ 自己 一格 不 寫 注音）*/
