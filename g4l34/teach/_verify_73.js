@@ -25,14 +25,36 @@ D.MORE.SAY.forEach(s => { n++; const a = AUD[akey(s)]; if (!a) F('語音 沒有 
     for (const k of ids) {
       n++;
       const r = await p.evaluate(k => { try { stopPlay(); sayStop(); } catch (e) {} i = k; draw(0); const c = CARDS[k], cd = document.getElementById('card').getBoundingClientRect();
-        const bs = [...document.querySelectorAll('#card [data-gx],#card [data-gxj]')].map(b => { const r = b.getBoundingClientRect(), s = getComputedStyle(b); return [b.textContent, r.height, parseFloat(s.fontSize), r.right <= innerWidth + 1 && r.left >= -1 && r.bottom <= innerHeight + 1]; });
+        const bs = [...document.querySelectorAll('#card [data-gx],#card [data-gxsj],#card [data-gxt]')].map(b => { const r = b.getBoundingClientRect(), s = getComputedStyle(b); return [b.textContent, r.height, parseFloat(s.fontSize), r.right <= innerWidth + 1 && r.left >= -1 && r.bottom <= innerHeight + 1]; });
         const over = [...document.querySelectorAll('#cardIn .crow, #cardIn .gxsl, #cardIn .gxsp')].some(e => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 2 || r.left < -2; });
-        return { t: c.title || c.kind, gx: (c.gx || []).length, gxs: !!c.gxs, bs: bs, over: over, ox: document.documentElement.scrollWidth - innerWidth }; }, k);
+        const en = document.querySelector('#cardIn .crow .tk .en'), fz = en ? parseFloat(getComputedStyle(en).fontSize) * (+document.getElementById('card').getAttribute('data-k') || 1) : 99;
+        /* 按鈕 不 可以 蓋到 句子 */
+        const rows = [...document.querySelectorAll('#cardIn .crow')].map(e => e.getBoundingClientRect()), btn = [...document.querySelectorAll('#card .gxtb, #card .gxbar')].map(e => e.getBoundingClientRect());
+        const cover = rows.some(r => btn.some(b => r.bottom > b.top + 2 && r.top < b.bottom - 2 && r.right > b.left && r.left < b.right));
+        return { t: c.title || c.kind, gx: (c.gx || []).length, gxs: !!c.gxs, bs: bs, over: over, ox: document.documentElement.scrollWidth - innerWidth, fz, cover }; }, k);
+      if (r.cover) F(tag + ' 卡 ' + k + ' 按鈕 蓋到 句子：' + r.t);
+      if (r.fz < 15) F(tag + ' 卡 ' + k + ' 句子 太 小（' + r.fz.toFixed(1) + 'px）：' + r.t);
       if (r.over || r.ox > 2) F(tag + ' 卡 ' + k + ' 超出 畫面：' + r.t);
       r.bs.forEach(b => { if (b[1] < 50 || b[2] < 20 || !b[3]) F(tag + ' 卡 ' + k + ' 按鈕 太小 或 跑出 畫面：' + b[0] + ' ' + Math.round(b[1]) + 'px／' + b[2] + 'px'); });
       if (r.gx && r.bs.filter(b => !/^\d+$/.test(b[0])).length < r.gx) F(tag + ' 卡 ' + k + ' 按鈕 沒 出來：' + r.t);
       /* 主詞 切換：點 最後 一顆 ➜ 跳 到 那 一張 */
-      if (r.gxs && w === 1024) { const ok = await p.evaluate(k => { const b = [...document.querySelectorAll('#card [data-gxj]')].pop(); const to = +b.getAttribute('data-gxj'); b.click(); const r = i === to && CARDS[i].gxs.g === CARDS[k].gxs.g; i = k; draw(0); return r; }, k); n++; if (!ok) F(tag + ' 卡 ' + k + ' 主詞 切換 跳 錯'); }
+      if (r.gxs && w === 1024) { const ok = await p.evaluate(k => { document.querySelector('#card [data-gxsj]').click(); const b = [...document.querySelectorAll('#gxo [data-gxj]')].pop(); if (!b) return false; const to = +b.getAttribute('data-gxj'); b.click(); const r = i === to && CARDS[i].gxs.g === CARDS[k].gxs.g && !document.getElementById('gxo').classList.contains('on'); i = k; draw(0); return r; }, k); n++; if (!ok) F(tag + ' 卡 ' + k + ' 主詞 切換 跳 錯'); }
+      /* 替換字 視窗：每 一類 打開 ➜ 在 畫面 裡、不 被 右上角 蓋、選 一個 字 ➜ 收 起來 */
+      const tabs = await p.evaluate(() => [...document.querySelectorAll('#card [data-gxt]')].map(b => b.getAttribute('data-gxt')));
+      for (const tk of tabs) {
+        n++;
+        const q = await p.evaluate(tk => { document.querySelector('#card [data-gxt="' + tk + '"]').click(); const pn = document.querySelector('#card .gxpn'), r = pn.getBoundingClientRect(), md = document.getElementById('mdsw').getBoundingClientRect(), tb = document.querySelector('#card .gxtb').getBoundingClientRect();
+          const vis = [...pn.querySelectorAll('.sub')].filter(b => b.offsetParent && b.getAttribute('data-k') === tk); const bad = !pn.classList.contains('on') || r.top < md.bottom - 1 && r.right > md.left || r.bottom > tb.top + 1 || r.top < 0 || !vis.length;
+          const small = vis.filter(b => b.getBoundingClientRect().height < 44 || parseFloat(getComputedStyle(b).fontSize) < 20).length;
+          const pick = vis[vis.length - 1], wd = pick.getAttribute('data-w'); pick.click(); const pn2 = document.querySelector('#card .gxpn');
+          const shut = !pn2.classList.contains('on'), has = [...document.querySelectorAll('#cardIn .crow')].some(e => e.textContent.indexOf(wd.split(' ').pop()) >= 0);
+          return { bad, small, shut, has, wd }; }, tk);
+        if (q.bad) F(tag + ' 卡 ' + k + ' 替換字 視窗〔' + tk + '〕位置 不對');
+        if (q.small) F(tag + ' 卡 ' + k + ' 替換字〔' + tk + '〕按鈕 太 小 ' + q.small + ' 個');
+        if (!q.shut) F(tag + ' 卡 ' + k + ' 選 了 字 視窗 沒 收 起來');
+        if (!q.has) F(tag + ' 卡 ' + k + ' 選「' + q.wd + '」句子 沒 換');
+        await p.evaluate(k => { i = k; draw(0); }, k);
+      }
       /* 每 一顆 按鈕 打開 大 視窗 */
       const keys = await p.evaluate(k => (CARDS[k].gx || []).map(g => g[1]), k);
       for (const key of keys) {
@@ -78,7 +100,12 @@ D.MORE.SAY.forEach(s => { n++; const a = AUD[akey(s)]; if (!a) F('語音 沒有 
       await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t0'); await p.reload(); await p.waitForTimeout(500);
       n++;
       const sl = await p.evaluate(async () => { const k = CARDS.findIndex(c => c.fn === 'gxslot'); i = k; draw(0); await new Promise(r => setTimeout(r, 300)); document.getElementById('gxGo').click(); await new Promise(r => setTimeout(r, 3300)); return document.getElementById('gxOut').textContent; });
-      if (!/\.$|。$/.test(sl.trim()) || !/in the/.test(sl)) F('拉霸機 沒 出 句子：' + sl);
+      if (!/\.$|。$/.test(sl.trim()) || !/ is .+ (in the|at) .+ in /.test(sl)) F('拉霸機 沒 出 句子：' + sl);
+      n++; const fw = await p.evaluate(() => (() => { const fx = document.querySelectorAll('.gxsl .fx span')[1], rc = [...document.querySelectorAll('.gxsl .rs')].map(r => r.lastElementChild.querySelector('span'));
+        const fz = rc.map(x => parseFloat(getComputedStyle(x).fontSize)), tops = rc.map(x => Math.round(x.getBoundingClientRect().top + x.getBoundingClientRect().height / 2));
+        const fit = rc.every(x => x.scrollWidth <= x.parentNode.parentNode.parentNode.clientWidth + 1) && document.querySelector('.gxsl .rl').getBoundingClientRect().right <= innerWidth - 40 && document.querySelector('.gxsl .rl').getBoundingClientRect().left >= 40;
+        return (fx ? fx.textContent : '') + '|' + (/\.$/.test(rc[3].textContent) ? 1 : 0) + '|' + (new Set(fz).size === 1 && fz[0] >= 20 ? 1 : 0) + '|' + (Math.max(...tops) - Math.min(...tops) <= 3 ? 1 : 0) + '|' + (fit ? 1 : 0) + '|' + (parseFloat(getComputedStyle(fx).fontSize) < fz[0] ? 1 : 0); })());
+      if (fw !== 'in|1|1|1|1|1') F('拉霸機：in the／句點／三個 字 一樣 大／水平 對齊／放得下／in the 比較 小 ＝ ' + fw);
       await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href + '#t4'); await p.reload(); await p.waitForTimeout(500);   /* 找碴 在 分頁 5「小心陷阱」*/
       const R = D.MORE.SPOTC.rounds;
       for (let q = 0; q < R.length; q++) {

@@ -47,7 +47,7 @@ module.exports = function (H) {
     rows: SIX.map(function (k) { return row(k, [BL(), DOT()]).map(function (x, n) { return n < (k === 'Dad' ? 3 : 2) ? kw(x) : x; }); }) });
 
   /* 替換字（第 4 點 (2)）：一種 一頁；基礎 ＝ 精華、進階 ＝ 更多 */
-  var mkSub = function (k, lb, basic, adv) { SUB[k] = { basic: basic, adv: adv || [], lb: '精華', la: '更多' }; return k; };
+  var mkSub = function (k, lb, basic, adv) { SUB[k] = { basic: basic, adv: adv || [], lb: '精華', la: '更多', nm: lb }; return k; };
   mkSub('nb', '男生 名字', [['Ken', 'Ken', '👦'], ['Ben', 'Ben', '👦'], ['Tom', 'Tom', '👦'], ['Sam', 'Sam', '👦'], ['Leo', 'Leo', '👦']]);
   mkSub('ng', '女生 名字', [['Wendy', 'Wendy', '👧'], ['Amy', 'Amy', '👧'], ['Lily', 'Lily', '👧'], ['Mia', 'Mia', '👧'], ['Anna', 'Anna', '👧']]);
   mkSub('age', '年紀', ['six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map(function (w, n) { return [w, '六七八九十'.charAt(n) ? ['六', '七', '八', '九', '十', '十一', '十二'][n] + ' 歲' : '', String(n + 6)]; }));
@@ -196,32 +196,22 @@ module.exports = function (H) {
     { h: '⭐ doesn’t 是 五年級 以後 才 學 的（課本 第四課 只 學 I don’t），今天 先 認識 就好' }] };
 
   /* ════ 第 7 點：統整（一個 主詞 一頁）＋ 替換字（精華 10／更多 ≧ 20）＋ 🎰 拉霸機 ════ */
-  /* 第七十三次 老師 第 7 點：每 一類 依 「真的 使用 次數」排（SUBTLEX-US：美國 電影、電視 字幕 5,100 萬 字，Brysbaert & New 2009；
-     打開 原始 資料 查 過，數字 ＝ 每 一百萬 字 出現 幾 次）。課本 第三課 的 5 個 房間 放 最 前面。數字 寫 在 證據 視窗 */
-  var R20 = ['bedroom', '臥室', 'bathroom', '浴室', 'kitchen', '廚房', 'living room', '客廳', 'dining room', '飯廳', 'garage', '車庫', 'closet', '衣櫥', 'garden', '花園', 'yard', '院子', 'basement', '地下室',
-    'study', '書房', 'laundry room', '洗衣間', 'hallway', '走廊', 'porch', '門廊', 'attic', '閣樓', 'balcony', '陽台', 'family room', '家庭 起居室', 'guest room', '客房', 'home office', '家裡 的 辦公室', 'playroom', '遊戲室'];
+  /* 第七十三次 老師 第 7 點（2026-12-06 第二次 說明）：五類 替換字 全部「照 使用 次數 從 高 到 低」排（#1 ＝ 最 常用）。
+     🏠 房間「in the ___」、🗺️ 地點「at ___」、🌍 國家「in ___」＝ Google Books Ngram（美國 英文 2019 版，2015～2019 平均，每 百萬 個 詞 幾 次）；
+     🏃 動作 ＝ SUBTLEX-US（美國 電影 電視 字幕，口語；Brysbaert & New 2009）；⭐ 角色 ＝ 全球 最 賣座 系列 的 金額（Wikipedia）。
+     數字 ＝ 下面 FQ（量 的 程式：scratchpad 查 完 直接 寫 進 來）；證據 視窗 `w-ev` 有 長條圖＋網址 */
   var pairs = function (a, ic) { var o = []; for (var n = 0; n < a.length; n += 2) o.push([a[n], a[n + 1], ic ? ic[n / 2] || '' : '']); return o; };
-  var ROOMS = pairs(R20, ['🛏️', '🛁', '🍳', '🛋️', '🍽️', '🚗', '👕', '🌷', '🌳', '🪜', '📚', '🧺', '🚪', '🏡', '🏚️', '🌇', '📺', '🛌', '💻', '🧸']);
-  mkSub('rm7', '房間', ROOMS.slice(0, 10), ROOMS.slice(10));
-  /* 動作：要 能 直接 接 在「I'm ___ in the kitchen.」裡（going、doing、looking 後面 一定 要 再 接 字 ➜ 不 放）；哭 不 放（只 放 正向）*/
-  var A20 = ['talking', '說話', 'running', '跑步', 'playing', '玩', 'walking', '走路', 'reading', '讀書', 'eating', '吃東西', 'sleeping', '睡覺', 'writing', '寫字', 'dancing', '跳舞', 'drinking', '喝東西',
-    'laughing', '笑', 'singing', '唱歌', 'shopping', '買東西', 'painting', '畫畫（顏料）', 'cooking', '煮飯', 'cleaning', '打掃', 'swimming', '游泳', 'studying', '念書', 'drawing', '畫畫', 'jumping', '跳',
-    'watching TV', '看 電視', 'doing homework', '寫 功課', 'listening to music', '聽 音樂', 'playing the piano', '彈 鋼琴', 'taking a bath', '洗澡'];
-  var ACTS = pairs(A20, ['💬', '🏃', '🧸', '🚶', '📖', '🍙', '😴', '✏️', '💃', '🥤', '😂', '🎤', '🛍️', '🎨', '🍳', '🧹', '🏊', '📚', '🖍️', '🦘', '📺', '📝', '🎧', '🎹', '🛁']);
-  mkSub('ac7', '正在 做', ACTS.slice(0, 10), ACTS.slice(10));
-  /* 🗺️ 日常 生活 的 地點（老師 第 7 點 B(2)）：at ＋ 地方（in the ___ 只 適合 房間）；大人 才 常 去 的（bank、hotel、office、church）不 放 */
-  var L20 = ['at home', '在 家', 'at school', '在 學校', 'at the hospital', '在 醫院', 'at the store', '在 商店', 'at the train station', '在 火車站', 'at the park', '在 公園', 'at the beach', '在 海邊', 'at the pool', '在 游泳池', 'at the restaurant', '在 餐廳', 'at the movies', '在 電影院',
-    'at the airport', '在 機場', 'at the night market', '在 夜市', 'at the farm', '在 農場', 'at the library', '在 圖書館', 'at the mall', '在 購物中心', 'at the museum', '在 博物館', 'at the zoo', '在 動物園', 'at the playground', '在 遊樂場', 'at the supermarket', '在 超市', 'at the convenience store', '在 便利商店（7-11）'];
-  var PLS = pairs(L20, ['🏠', '🏫', '🏥', '🏪', '🚉', '🌳', '🏖️', '🏊', '🍽️', '🎬', '✈️', '🏮', '🐄', '📚', '🛍️', '🏛️', '🦁', '🛝', '🛒', '🏪']);
-  mkSub('pl7', '日常 地點', PLS.slice(0, 10), PLS.slice(10));
-  /* 國家：台灣（自己 的 國家）放 第一，其他 照 使用 次數；洲（Africa）不是 國家 不 放 */
-  var C20 = ['Taiwan', '台灣', 'America', '美國', 'England', '英格蘭（英國）', 'Mexico', '墨西哥', 'France', '法國', 'China', '中國', 'Vietnam', '越南', 'Japan', '日本', 'Germany', '德國', 'Korea', '韓國',
-    'Russia', '俄羅斯', 'Spain', '西班牙', 'Canada', '加拿大', 'Australia', '澳洲', 'Egypt', '埃及', 'Brazil', '巴西', 'Singapore', '新加坡', 'Thailand', '泰國', 'Sweden', '瑞典', 'New Zealand', '紐西蘭', 'Italy', '義大利', 'India', '印度'];
-  var CTS = pairs(C20, ['🏝️', '🗽', '💂', '🌮', '🗼', '🐼', '🍜', '🗻', '🥨', '🏯', '🪆', '💃', '🍁', '🦘', '🐫', '⚽', '🦁', '🐘', '🦌', '🥝', '🍕', '🕌']);
-  mkSub('ct7', '國家', CTS.slice(0, 10), CTS.slice(10));
-  var CH = ['Pikachu', '皮卡丘', 'Mickey Mouse', '米奇', 'Winnie the Pooh', '小熊維尼', 'Elsa', '艾莎', 'Anpanman', '麵包超人', 'Spider-Man', '蜘蛛人', 'Harry Potter', '哈利波特', 'Hello Kitty', '凱蒂貓', 'Batman', '蝙蝠俠', 'Naruto', '鳴人',
-    'Woody', '胡迪', 'SpongeBob', '海綿寶寶', 'Simba', '辛巴', 'Dora', '朵拉', 'Snoopy', '史努比', 'Pac-Man', '小精靈', 'Barbie', '芭比', 'Lightning McQueen', '閃電麥坤', 'Bugs Bunny', '兔巴哥', 'Optimus Prime', '柯博文'];
-  mkSub('ch7', '最愛 角色', pairs(CH).slice(0, 10), pairs(CH).slice(10));
+  mkSub('rm7', '房間', [["kitchen", "廚房", "🍳", "#1"], ["living room", "客廳", "🛋️", "#2"], ["garden", "花園", "🌷", "#3"], ["hallway", "走廊", "🚪", "#4"], ["bathroom", "浴室", "🛁", "#5"], ["basement", "地下室", "🪜", "#6"], ["yard", "院子", "🌳", "#7"], ["bedroom", "臥室", "🛏️", "#8"], ["dining room", "飯廳", "🍽️", "#9"], ["garage", "車庫", "🚗", "#10"]],
+    [["backyard", "後院", "🏡", "#11"], ["closet", "衣櫥", "👕", "#12"], ["attic", "閣樓", "🏚️", "#13"], ["cellar", "地窖", "🍷", "#14"], ["nursery", "嬰兒房", "🍼", "#15"], ["den", "小 起居室", "📺", "#16"], ["pantry", "食物 儲藏室", "🥫", "#17"], ["family room", "家庭 起居室", "🛋️", "#18"], ["guest room", "客房", "🛌", "#19"], ["laundry room", "洗衣間", "🧺", "#20"], ["playroom", "遊戲室", "🧸", "#21"]]);
+  mkSub('pl7', '日常 地點', [["at home", "在 家", "🏠", "#1"], ["at school", "在 學校", "🏫", "#2"], ["at the hospital", "在 醫院", "🏥", "#3"], ["at the airport", "在 機場", "✈️", "#4"], ["at the hotel", "在 飯店", "🏨", "#5"], ["at the station", "在 車站", "🚉", "#6"], ["at the beach", "在 海邊", "🏖️", "#7"], ["at the store", "在 商店", "🏪", "#8"], ["at the restaurant", "在 餐廳", "🍽️", "#9"], ["at the park", "在 公園", "🌳", "#10"]],
+    [["at the library", "在 圖書館", "📚", "#11"], ["at the market", "在 市場", "🧺", "#12"], ["at the farm", "在 農場", "🐄", "#13"], ["at the gym", "在 體育館", "🏀", "#14"], ["at the mall", "在 購物中心", "🛍️", "#15"], ["at the museum", "在 博物館", "🏛️", "#16"], ["at the pool", "在 游泳池", "🏊", "#17"], ["at the theater", "在 劇院", "🎭", "#18"], ["at the zoo", "在 動物園", "🦁", "#19"], ["at the bus stop", "在 公車站", "🚏", "#20"], ["at the supermarket", "在 超市", "🛒", "#21"], ["at the movies", "在 電影院", "🎬", "#22"], ["at the bakery", "在 麵包店", "🥐", "#23"], ["at the stadium", "在 體育場", "🏟️", "#24"], ["at the bookstore", "在 書店", "📖", "#25"], ["at the playground", "在 遊樂場", "🛝", "#26"], ["at the dentist", "在 牙醫 診所", "🦷", "#27"], ["at the convenience store", "在 便利商店（7-11）", "🏪", "#28"], ["at the night market", "在 夜市", "🏮", "#29"]]);
+  mkSub('ac7', '正在 做', [["talking", "說話", "💬", "#1"], ["thinking", "想", "🤔", "#2"], ["working", "工作", "🔨", "#3"], ["waiting", "等", "⏳", "#4"], ["running", "跑步", "🏃", "#5"], ["playing", "玩", "🧸", "#6"], ["sitting", "坐著", "🪑", "#7"], ["walking", "走路", "🚶", "#8"], ["reading", "讀書", "📖", "#9"], ["eating", "吃東西", "🍙", "#10"]],
+    [["sleeping", "睡覺", "😴", "#11"], ["writing", "寫字", "✏️", "#12"], ["dancing", "跳舞", "💃", "#13"], ["drinking", "喝東西", "🥤", "#14"], ["laughing", "笑", "😂", "#15"], ["helping", "幫忙", "🤝", "#16"], ["singing", "唱歌", "🎤", "#17"], ["shopping", "買東西", "🛍️", "#18"], ["painting", "畫畫（顏料）", "🎨", "#19"], ["cooking", "煮飯", "🍳", "#20"], ["cleaning", "打掃", "🧹", "#21"], ["learning", "學習", "🧠", "#22"], ["swimming", "游泳", "🏊", "#23"], ["studying", "念書", "📚", "#24"], ["smiling", "微笑", "😊", "#25"], ["drawing", "畫畫", "🖍️", "#26"], ["jumping", "跳", "🦘", "#27"]]);
+  mkSub('ct7', '國家', [["America", "美國", "🗽", "#1"], ["China", "中國", "🐼", "#2"], ["England", "英格蘭（英國）", "💂", "#3"], ["France", "法國", "🗼", "#4"], ["India", "印度", "🕌", "#5"], ["Germany", "德國", "🥨", "#6"], ["Japan", "日本", "🗻", "#7"], ["Mexico", "墨西哥", "🌮", "#8"], ["Canada", "加拿大", "🍁", "#9"], ["Italy", "義大利", "🍕", "#10"]],
+    [["Egypt", "埃及", "🐫", "#11"], ["Israel", "以色列", "🕍", "#12"], ["Russia", "俄羅斯", "🪆", "#13"], ["Vietnam", "越南", "🍜", "#14"], ["Australia", "澳洲", "🦘", "#15"], ["Spain", "西班牙", "💃", "#16"], ["Brazil", "巴西", "⚽", "#17"], ["Ireland", "愛爾蘭", "☘️", "#18"], ["Turkey", "土耳其", "🧿", "#19"], ["Korea", "韓國", "🏯", "#20"], ["the Philippines", "菲律賓", "🏝️", "#21"], ["Greece", "希臘", "🏛️", "#22"], ["Argentina", "阿根廷", "🥩", "#23"], ["Sweden", "瑞典", "🦌", "#24"], ["Indonesia", "印尼", "🌋", "#25"], ["Thailand", "泰國", "🐘", "#26"], ["Taiwan", "台灣", "🏝️", "#27"], ["Singapore", "新加坡", "🦁", "#28"], ["New Zealand", "紐西蘭", "🥝", "#29"]]);
+  mkSub('ch7', '最愛 角色', [["Pikachu", "皮卡丘", "⚡", "#1"], ["Mickey Mouse", "米奇", "🐭", "#2"], ["Winnie the Pooh", "小熊維尼", "🐻", "#3"], ["Anpanman", "麵包超人", "🍞", "#4"], ["Barbie", "芭比", "👗", "#5"], ["Harry Potter", "哈利波特", "🧙", "#6"], ["Hello Kitty", "凱蒂貓", "🎀", "#7"], ["Batman", "蝙蝠俠", "🦇", "#8"], ["Spider-Man", "蜘蛛人", "🕷️", "#9"], ["Optimus Prime", "柯博文", "🤖", "#10"]],
+    [["Naruto", "鳴人", "🍥", "#11"], ["Lightning McQueen", "閃電麥坤", "🏎️", "#12"], ["Bugs Bunny", "兔巴哥", "🐰", "#13"], ["SpongeBob", "海綿寶寶", "🧽", "#14"], ["Woody", "胡迪", "🤠", "#15"], ["Simba", "辛巴", "🦁", "#16"], ["Dora", "朵拉", "🎒", "#17"], ["Pac-Man", "小精靈", "🟡", "#18"], ["Snoopy", "史努比", "🐶", "#19"], ["Elsa", "艾莎", "❄️", "#20"], ["Mario", "瑪利歐", "🍄", "#21"], ["Stitch", "史迪奇", "👽", "#22"]]);
+  var FQ = {"rm": [["kitchen", 9.5], ["living room", 3.86], ["garden", 3.79], ["hallway", 2.79], ["bathroom", 2.65], ["basement", 2.58], ["yard", 1.9], ["bedroom", 1.58], ["dining room", 1.24], ["garage", 1.19], ["backyard", 1.16], ["closet", 1.16], ["attic", 0.86], ["cellar", 0.56], ["nursery", 0.37], ["den", 0.35], ["pantry", 0.34], ["family room", 0.23], ["guest room", 0.18], ["laundry room", 0.14], ["playroom", 0.09]], "pl": [["at home", 33.46], ["at school", 8.58], ["at the hospital", 3.35], ["at the airport", 2.1], ["at the hotel", 1.86], ["at the station", 1.35], ["at the beach", 1.18], ["at the store", 0.91], ["at the restaurant", 0.9], ["at the park", 0.81], ["at the library", 0.77], ["at the market", 0.63], ["at the farm", 0.63], ["at the gym", 0.6], ["at the mall", 0.48], ["at the museum", 0.47], ["at the pool", 0.4], ["at the theater", 0.38], ["at the zoo", 0.27], ["at the bus stop", 0.25], ["at the supermarket", 0.23], ["at the movies", 0.2], ["at the bakery", 0.17], ["at the stadium", 0.14], ["at the bookstore", 0.11], ["at the playground", 0.1], ["at the dentist", 0.07], ["at the convenience store", 0.04], ["at the night market", 0.01]], "ac": [["talking", 497.75], ["thinking", 281.43], ["working", 250.49], ["waiting", 211.12], ["running", 157.92], ["playing", 147.35], ["sitting", 94.39], ["walking", 75.02], ["reading", 61.43], ["eating", 60.82], ["sleeping", 59.35], ["writing", 55.92], ["dancing", 54.39], ["drinking", 52.65], ["laughing", 52.29], ["helping", 50.75], ["singing", 44.73], ["shopping", 30.0], ["painting", 29.2], ["cooking", 25.63], ["cleaning", 22.69], ["learning", 20.31], ["swimming", 19.98], ["studying", 19.35], ["smiling", 17.2], ["drawing", 16.02], ["jumping", 14.27]], "ct": [["America", 21.66], ["China", 16.14], ["England", 11.89], ["France", 11.73], ["India", 11.09], ["Germany", 9.81], ["Japan", 8.33], ["Mexico", 7.14], ["Canada", 6.17], ["Italy", 5.92], ["Egypt", 5.62], ["Israel", 5.55], ["Russia", 5.39], ["Vietnam", 4.8], ["Australia", 4.57], ["Spain", 4.41], ["Brazil", 4.31], ["Ireland", 3.08], ["Turkey", 2.61], ["Korea", 2.57], ["the Philippines", 2.18], ["Greece", 2.11], ["Argentina", 1.92], ["Sweden", 1.9], ["Indonesia", 1.88], ["Thailand", 1.64], ["Taiwan", 1.61], ["Singapore", 1.43], ["New Zealand", 1.41]], "ch": [["Pikachu（Pokémon）", 130.7], ["Mickey Mouse（Mickey Mouse & Friends）", 61.2], ["Winnie the Pooh（Winnie-the-Pooh）", 50.2], ["Anpanman（Anpanman）", 38.4], ["Barbie（Barbie）", 36.3], ["Harry Potter（Wizarding World）", 35.1], ["Hello Kitty（Hello Kitty）", 33.5], ["Batman（Batman）", 29.9], ["Spider-Man（Spider-Man）", 26.8], ["Optimus Prime（Transformers）", 25], ["Naruto（Naruto）", 22.8], ["Lightning McQueen（Cars）", 21.5], ["Bugs Bunny（Looney Tunes）", 17.46], ["SpongeBob（SpongeBob SquarePants）", 16.6], ["Woody（Toy Story）", 16], ["Simba（The Lion King）", 15.9], ["Dora（Dora the Explorer）", 15.8], ["Pac-Man（Pac-Man）", 15.43], ["Snoopy（Peanuts）", 14.4], ["Elsa（Frozen）", 13.9], ["Mario（Mario）", 9.74], ["Stitch（Lilo & Stitch）", 7.92]]};
   mkSub('nm7', '名字', [['Ken', 'Ken', '👦'], ['Wendy', 'Wendy', '👧'], ['Ben', 'Ben', '👦'], ['Amy', 'Amy', '👧'], ['Tom', 'Tom', '👦'], ['Lily', 'Lily', '👧'], ['Sam', 'Sam', '👦'], ['Mia', 'Mia', '👧'], ['Leo', 'Leo', '👦'], ['Anna', 'Anna', '👧']],
     [['Jack', 'Jack', '👦'], ['Lucy', 'Lucy', '👧'], ['Max', 'Max', '👦'], ['Emily', 'Emily', '👧'], ['Eric', 'Eric', '👦'], ['Grace', 'Grace', '👧'], ['Kevin', 'Kevin', '👦'], ['Judy', 'Judy', '👧'], ['Peter', 'Peter', '👦'], ['Sally', 'Sally', '👧']]);
   mkSub('nb7', '男生 名字', SUB.nm7.basic.concat(SUB.nm7.adv).filter(function (x) { return x[2] === '👦'; }));
@@ -240,7 +230,9 @@ module.exports = function (H) {
     if (p[0] === 'Emma' || p[0] === 'YDad') return row(p[0], []);
     return crow(p[0], []);
   };
-  var room0 = function () { return SL('rm7', SUB.rm7.basic[0]); }, act0 = function () { return SL('ac7', SUB.ac7.basic[4]); }, ct0 = function () { return SL('ct7', SUB.ct7.basic[0]); }, pl0 = function () { return SL('pl7', SUB.pl7.basic[0]); };   /* 動作 預設 reading（課本 學過）*/
+  var pk = function (k, w) { var L = SUB[k].basic.concat(SUB[k].adv); return L.filter(function (x) { return x[0] === w; })[0] || L[0]; };
+  /* 卡片 一 開始 的 字 ＝ 課本 學過 的（bedroom、reading、at home、Taiwan），替換字 照 次數 排 */
+  var room0 = function () { return SL('rm7', pk('rm7', 'bedroom')); }, act0 = function () { return SL('ac7', pk('ac7', 'reading')); }, ct0 = function () { return SL('ct7', pk('ct7', 'Taiwan')); }, pl0 = function () { return SL('pl7', pk('pl7', 'at home')); };
   P7.forEach(function (p) {
     var first;
     if (p[0] === 'Emma' || p[0] === 'YDad') first = [t('This', '這', '👉'), BE('is')].concat(p[0] === 'Emma' ? [EMMA()] : [YOUR(), FATHER()], [DOT()]);
@@ -251,7 +243,7 @@ module.exports = function (H) {
     R.forEach(function (r) { r.forEach(function (x) { if (/^(am|is|are|'m|'s|'re)$/.test(x.en) && r.indexOf(x) > 0 && r.some(function (y) { return y.slot === 'ac7'; })) x.zh = '正在'; }); });
     var sl = (p[2] ? [p[2]] : []).filter(function (k) { return k !== 'ch7'; }).concat(p[0] === 'CH' ? ['ch7'] : [], ['rm7', 'pl7', 'ac7', 'ct7']);
     var TB = { nm7: '🙂 名字', nb7: '👦 名字', ng7: '👧 名字', pt7: '🐾 動物', ch7: '⭐ 角色', rm7: '🏠 房間', pl7: '🗺️ 地點', ac7: '🏃 動作', ct7: '🌍 國家' };
-    B.push({ type: 'cmp', title: '🧩 統整：' + p[1], gxs: { g: 'tz7', lb: p[1] }, gx: [['📚 替換字 從 哪裡 來？', 'w-ev']], slots: sl, tabs: sl.map(function (k) { return [k, TB[k]]; }), rows: R });
+    B.push({ type: 'cmp', title: '🧩 統整：' + p[1], gxs: { g: 'tz7', lb: p[1] }, gx: [['📚 出處', 'w-ev']], slots: sl, tabs: sl.map(function (k) { return [k, TB[k]]; }), rows: R });
     /* 語音：精華 替換字 的 每 一句（更多 的 字 用 平板 自己 的 聲音）*/
     var sub0 = function (r, k, w) { return r.map(function (x) { return x.slot === k ? Object.assign({}, x, { en: w[0] }) : x; }); };
     var each = function (r, ks) { var L = [r]; ks.forEach(function (k) { var o = []; L.forEach(function (rr) { if (!rr.some(function (x) { return x.slot === k; })) { o.push(rr); return; } SUB[k].basic.forEach(function (w) { o.push(sub0(rr, k, w)); }); }); L = o; }); return L; };
@@ -259,28 +251,37 @@ module.exports = function (H) {
     R.forEach(function (r) { SAY.push(plain(r)); sl.forEach(function (k) { if (!r.some(function (x) { return x.slot === k; })) return; SUB[k].basic.forEach(function (w) { SAY.push(plain(sub0(r, k, w))); }); }); });
   });
   /* 第七十三次 老師 第 7 點：每 一類 的 證據（SUBTLEX-US 原始 資料 下載 下來 查 的 數字，2026-12-06）*/
-  var FQ = {"rm": [["bedroom", 36.7], ["bathroom", 61.7], ["kitchen", 58.3], ["garage", 27.2], ["closet", 27.1], ["garden", 26.6], ["yard", 25.1], ["basement", 21.1], ["study", 49.0], ["hallway", 9.6], ["porch", 9.6], ["attic", 7.8], ["balcony", 7.3], ["playroom", 0.8]], "pl": [["home", 774.3], ["school", 333.1], ["hospital", 124.2], ["store", 81.9], ["park", 72.1], ["beach", 56.6], ["pool", 47.0], ["restaurant", 46.5], ["movies", 46.0], ["library", 22.9], ["station", 79.1], ["airport", 38.0], ["market", 36.2], ["farm", 30.0], ["mall", 18.9], ["museum", 18.5], ["zoo", 13.7], ["playground", 5.1], ["supermarket", 5.0], ["convenience", 4.8]], "ac": [["talking", 497.8], ["running", 157.9], ["playing", 147.3], ["walking", 75.0], ["reading", 61.4], ["eating", 60.8], ["sleeping", 59.4], ["writing", 55.9], ["dancing", 54.4], ["singing", 44.7], ["drinking", 52.6], ["laughing", 52.3], ["shopping", 30.0], ["painting", 29.2], ["cooking", 25.6], ["cleaning", 22.7], ["swimming", 20.0], ["studying", 19.4], ["drawing", 16.0], ["jumping", 14.3]], "ct": [["Taiwan", 3.4], ["America", 77.9], ["England", 35.2], ["Mexico", 31.0], ["France", 27.1], ["China", 24.9], ["Vietnam", 16.0], ["Japan", 15.5], ["Germany", 13.7], ["Korea", 12.5], ["Russia", 12.3], ["Spain", 11.0], ["Canada", 10.8], ["Australia", 8.4], ["Egypt", 5.3], ["Brazil", 5.2], ["Singapore", 3.5], ["Thailand", 3.0], ["Sweden", 2.6], ["Zealand", 2.2], ["Italy", 1.5], ["India", 1.4]]};
   var SXU = 'https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus';
   var bars = function (L, zh) { var mx = Math.max.apply(null, L.map(function (x) { return x[1]; }));
     return '<div class="fqb">' + L.map(function (x) { return '<div><b>' + x[0] + '</b><i style="width:' + Math.max(2, Math.round(x[1] / mx * 100)) + '%"></i><em>' + x[1] + '</em></div>'; }).join('') + '</div>'; };
-  GXD['w-ev'] = { t: '📚 替換字 從 哪裡 來？', s: [
-    { h: '🔬 怎麼 知道「最 常用」？科學家 把 美國 電影、電視 的 字幕（5,100 萬 個 字）全部 數 一次：每 個 字 在 <b>一百萬 個 字</b> 裡 出現 幾 次。<b>次數 愈 多 ＝ 愈 常用</b>，替換字 就 照 這個 排' +
-      '<br>' + src('Brysbaert & New（2009）SUBTLEX-US，Behavior Research Methods 41(4)（原始 資料 下載 下來 查）', SXU, 1) },
-    { h: '🏠 房間（in the ___）：課本 第三課 的 5 個 放 最 前面，後面 照 次數' + bars(FQ.rm) },
-    { h: '🗺️ 日常 地點（at ___）：照 次數（兩 個 字 的 地點 看 最後 那 個 字：train station ➜ station）' + bars(FQ.pl) +
-      '<span class="sm">⭐ 夜市、便利商店（7-11）＝ 台灣 小朋友 每天 會 去，雖然 美國 字幕 少 也 放 進 更多；銀行、飯店、辦公室 ＝ 大人 去 的，不 放</span>' },
-    { h: '🏃 動作：照 次數（只 放 可以 直接 說「I’m ___.」的；going、doing、looking 後面 還要 接 字 ➜ 不 放）' + bars(FQ.ac) },
-    { h: '🌍 國家：台灣 ＝ 自己 的 國家 放 第一，其他 照 次數（New Zealand 看 Zealand）' + bars(FQ.ct) },
-    { h: '⭐ 最愛 角色：全世界 最 受歡迎 ＝ 全球 最 賣座 的 系列（Pokémon 第 1、Mickey Mouse 第 2、Winnie the Pooh 第 3…），只 放 適合 小學生 的' + '<br>' + src('Wikipedia：List of highest-grossing media franchises', W2, 1) },
-    { h: '⚠ 要 誠實 說 的 地方：① 字幕 是 美國 的 電影、電視，不是 台灣 小學生 的 調查（找不到 台灣 小學生 的 研究）② 一 個 字 有 好幾 個 意思 會 一起 算（park 也是「停車」、study 也是「念書」、store 也是「存」）③ 角色 是「全世界 賣 最 多」，不是「最 喜歡」的 問卷' },
+  var NGU = 'https://books.google.com/ngrams/', NGJ = function (q) { return 'https://books.google.com/ngrams/graph?content=' + encodeURIComponent(q) + '&year_start=2015&year_end=2019&corpus=en-US-2019&smoothing=0'; };
+  GXD['w-ev'] = { t: '📚 替換字 為什麼 這樣 排？', s: [
+    { h: '🏆 每 一類 都 照「<b>真的 被 用 了 幾 次</b>」從 高 排到 低：<b>#1 ＝ 最 常用</b>。數字 ＝ 每 <b>一百萬 個 字</b> 裡 出現 幾 次（角色 ＝ 賺 了 幾 億 美元）' },
+    { h: '🏠 房間：查 學生 要 說 的 整句 片語「<span class="en">in the ___</span>」' + bars(FQ.rm) +
+      '<span class="sm">📚 出處：Google Books Ngram（Google 圖書 美國 英文 2019 版，2015～2019 年 平均）　✅ 打開 查 過（2026-12-06）<br><a href="' + NGJ('in the kitchen,in the living room,in the bedroom') + '" target="_blank" rel="noopener">' + NGU + '</a><br>' +
+      '⚠ 不 放：in the study（大多 是「在 這個 研究 裡」）、in the hall（大多 是 大禮堂）、balcony／porch（要 說 on the，不是 in the）</span>' },
+    { h: '🗺️ 日常 地點：查「<span class="en">at ___</span>」' + bars(FQ.pl) +
+      '<span class="sm">📚 出處：Google Books Ngram（同上）<br><a href="' + NGJ('at home,at school,at the park') + '" target="_blank" rel="noopener">' + NGU + '</a><br>⚠ 不 放：at work、at the office、at the bank（大人 的）、at church、at the temple（宗教）、at the party（不是 地方）</span>' },
+    { h: '🏃 動作：一 個 字 ➜ 查「說話」的 資料（美國 電影、電視 字幕 5,100 萬 字，比 書本 更 像 每天 說 的 話）' + bars(FQ.ac) +
+      '<br>' + src('Brysbaert & New（2009）SUBTLEX-US，Behavior Research Methods 41(4)（原始 資料 下載 下來 查）', SXU, 1) +
+      '<span class="sm">⚠ 不 放：going、doing、looking（後面 一定 還要 接 字）、crying（只 放 正向 的）</span>' },
+    { h: '🌍 國家：查「<span class="en">in ___</span>」' + bars(FQ.ct) +
+      '<span class="sm">📚 出處：Google Books Ngram（同上）<br><a href="' + NGJ('in America,in China,in Taiwan') + '" target="_blank" rel="noopener">' + NGU + '</a><br>' +
+      '⚠ 為什麼 不 用 字幕：字幕 常 把 大寫 I 看成 小寫 l（Italy ➜ ltaly），Italy、India 會 被 算 太少；Africa 是 洲 不 放。卡片 一 開始 用 我們 的 Taiwan（第 27 名）</span>' },
+    { h: '⭐ 最愛 角色：全世界 最 受歡迎 ＝ 全球 最 賣座 的 系列（電影、卡通、玩具、遊戲 加 起來，單位 ＝ 十億 美元）' + bars(FQ.ch) + '<br>' + src('Wikipedia：List of highest-grossing media franchises', W2, 1) +
+      '<span class="sm">⚠ 只 放 有 一個 主角 的 系列（Star Wars、Call of Duty 這種 沒有 單 一 主角 或 不 適合 小學生 的 不 放）</span>' },
+    { h: '⚠ 要 誠實 說 的 地方：① 書本 和 字幕 都 是 美國 的 英文，不是 台灣 小學生 的 調查（找不到 台灣 小學生 的 研究）② 一 個 字 有 好幾 個 意思 會 一起 算（store 也是「存」）③ 角色 是「全世界 賣 最 多」，不是「最 喜歡」的 問卷' },
     { h: '🔊 精華 10 個 字 都 有 先 做好 的 美式 語音；「更多」的 字 用 平板 自己 的 聲音 唸' }] };
 
   /* 🎰 句型 拉霸機（全部 都是 好事、好笑）*/
-  var RS = [["I'm", '我'], ["You're", '你'], ["He's", '他'], ["She's", '她'], ['Pikachu is', '皮卡丘'], ['Snoopy is', '史努比']];
-  var RA = [['dancing', '跳舞', '💃'], ['singing', '唱歌', '🎤'], ['reading', '讀書', '📖'], ['drawing', '畫畫', '🖍️'], ['cooking', '煮飯', '🍳'], ['sleeping', '睡覺', '😴']];
-  var RP = [['kitchen', '廚房', '🍳'], ['bedroom', '臥室', '🛏️'], ['bathroom', '浴室', '🛁'], ['living room', '客廳', '🛋️'], ['dining room', '飯廳', '🍽️']];
-  B.push({ type: 'show', fn: 'gxslot', kind: '🎰 句型 拉霸機', reel: [RS.map(function (x) { return [x[0].replace(/'/g, '’'), x[1], '']; }), RA, RP], lines: [] });
-  RS.forEach(function (s) { RA.forEach(function (a) { RP.forEach(function (p) { SAY.push(s[0] + ' ' + a[0] + ' in the ' + p[0] + '.'); }); }); });
+  /* 老師 2026-12-06：拉霸機 ＝ 四種 關鍵字（A 人物、C 動作、B 地點〔房間 in the／日常 地點 at〕、D 國家），每 一類 用 排名 前 10 名；
+     小字（is、in the、at、in）＝ 不 強調。句子 組合 太 多（2 萬 多 句）➜ 用 平板 自己 的 聲音 唸 */
+  var top = function (k) { return SUB[k].basic.map(function (x) { return [x[0], x[1], x[2]]; }); };
+  var RB = top('rm7').map(function (x) { return [x[0], x[1], x[2], 'in the']; }).concat(top('pl7').map(function (x) {
+    var m = /^(at(?: the)?) (.+)$/.exec(x[0]); return [m[2], x[1].replace(/^在 /, ''), x[2], m[1]]; }));
+  var RD = top('ct7'); if (!RD.some(function (x) { return x[0] === 'Taiwan'; })) RD.push(pk('ct7', 'Taiwan').slice(0, 3));
+  B.push({ type: 'show', fn: 'gxslot', kind: '🎰 句型 拉霸機', reel: [top('ch7'), top('ac7'), RB, RD],
+    cols: [{ r: 0, lb: '誰' }, { w: 'is', z: '正在' }, { r: 1, lb: '做 什麼' }, { r: 2, lb: '在 哪裡' }, { w: 'in', z: '在' }, { r: 3, lb: '哪一國' }], lines: [] });
 
   /* ════ 第 8 點：小心 陷阱 ➜ 🔍 找碴 大師（錯 的 英文 不 唸；找到 以後 唸 對 的）════ */
   var SPOT = [
