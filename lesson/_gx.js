@@ -69,15 +69,15 @@ const CSS =
   '.gxsl{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,26px);width:100%;--gf:40px}' +
   '.gxsl .rl{display:grid;column-gap:clamp(10px,1.4vw,20px);row-gap:8px;align-items:center;padding:clamp(14px,2vh,22px) clamp(14px,2vw,26px);border-radius:26px;background:#141C2E;border:2px solid #34425E;box-shadow:0 12px 40px rgba(0,0,0,.45)}' +
   '.gxsl .lb{text-align:center;font-size:clamp(18px,2.4vh,24px);font-weight:800;color:#9FB2D3;letter-spacing:.05em}' +
-  '.gxsl .rw{height:calc(var(--gf) * 3.3);overflow:hidden;border-radius:18px;background:#FFFFFF;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.25)}' +
+  '.gxsl .rw{height:calc(var(--gf) * 3.15 + max(16px, var(--gf) * .5) + max(18px, var(--gf) * .55) + 18px);overflow:hidden;border-radius:18px;background:#FFFFFF;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.25)}' +
   '.gxsl .rw:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,28,46,.16),transparent 22%,transparent 78%,rgba(20,28,46,.16))}' +
   '.gxsl .rs{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column}' +
-  '.gxsl .rc,.gxsl .fx{height:calc(var(--gf) * 3.3);display:grid;grid-template-rows:1.25fr 1.1fr .85fr;align-items:center;justify-items:center;text-align:center;line-height:1}' +
+  '.gxsl .rc{height:calc(var(--gf) * 3.15 + max(16px, var(--gf) * .5) + max(18px, var(--gf) * .55) + 18px);display:grid;grid-template-rows:calc(var(--gf) * 1) calc(max(16px, var(--gf) * .5) + 6px) calc(var(--gf) * 2.15) calc(max(18px, var(--gf) * .55) + 12px);align-items:center;justify-items:center;text-align:center;line-height:1.02;padding:0 4px}' +
+  '.gxsl .rc s{text-decoration:none;font-family:Andika,"Andika New Basic",sans-serif;font-weight:700;font-size:max(16px,calc(var(--gf) * .5));color:#7A8499;white-space:nowrap}' +
   '.gxsl .rc em{font-style:normal;font-size:calc(var(--gf) * .95)}' +
-  '.gxsl .rc span,.gxsl .fx span{font-family:Andika,"Andika New Basic",sans-serif;font-weight:900;font-size:var(--gf);color:#1B2333;white-space:nowrap}' +
-  '.gxsl .rc i,.gxsl .fx i{font-style:normal;font-weight:800;font-size:calc(var(--gf) * .58);color:#5B6475}' +
-  '.gxsl .rc small{font-size:.62em;font-weight:700;color:#7A8499}' +
-  '.gxsl .fx{padding:0 2px}.gxsl .fx span{font-size:calc(var(--gf) * .72);color:#DCE4F2;font-weight:700}.gxsl .fx i{color:#9FB2D3;font-size:calc(var(--gf) * .5)}' +
+  '.gxsl .rc span{font-family:Andika,"Andika New Basic",sans-serif;font-weight:900;font-size:var(--gf);color:#1B2333;white-space:normal;text-wrap:balance}' +
+  '.gxsl .rc i{font-style:normal;font-weight:800;font-size:max(18px,calc(var(--gf) * .55));white-space:nowrap;color:#5B6475}' +
+  '.gxsl .rc.fx{padding:0 2px}.gxsl .fx span{font-size:max(20px,calc(var(--gf) * .62));color:#C9D3E6;font-weight:700;white-space:nowrap}.gxsl .fx i{color:#9FB2D3;font-size:max(16px,calc(var(--gf) * .45))}' +
   '.gxsl .gpl{min-height:64px;padding:4px 44px;border-radius:999px;border:0;background:#FFD24A;color:#2A1D00;font-weight:900;font-size:clamp(26px,4vh,38px);font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(255,210,74,.35)}' +
   '.gxsl .gpl:active{transform:scale(.97)}' +
   '.gxsl .gout{min-height:2.6em;text-align:center}.gxsl .gout .e{font-size:clamp(32px,5.4vh,58px);font-weight:900;color:#fff;font-family:Andika,"Andika New Basic",sans-serif;cursor:pointer}' +
@@ -243,25 +243,29 @@ const JS = function (GXD) {
     /* 老師 2026-12-06：四種 關鍵字（人物、動作、地點、國家）字 一樣 大、水平 對齊；小字 is／in the／at／in 縮小 不 強調；
        最後 一個 字 後面 直接 句點。c.cols ＝ [{r:轉輪},{w:'is',z:'正在'}…]；地點 的 項目 第 4 格 ＝ 前面 的 小字（in the／at the／at）*/
     var R = c.reel, cols = c.cols, last = cols[cols.length - 1].r;
-    var cell = function (x, r) { return '<div class="rc"><em>' + (x[2] || '') + '</em><span>' + (x[3] ? '<small>' + esc(x[3]) + ' </small>' : '') + esc(x[0]) + (r === last ? '.' : '') + '</span><i>' + esc(x[1]) + '</i></div>'; };
+    /* 一格 ＝ 圖示／小字（in the、at）／關鍵字（兩個 字 以上 可以 分 兩 行）／中文 */
+    var cell = function (x, r) { return '<div class="rc"><em>' + (x[2] || '') + '</em><s>' + esc(x[3] || '') + '</s><span>' + esc(x[0]) + (r === last ? '.' : '') + '</span><i>' + esc(x[1]) + '</i></div>'; };
     box.innerHTML = '<div class="gxsl"><div class="rl" style="grid-template-columns:' + cols.map(function (x) { return x.r == null ? 'auto' : 'var(--w' + x.r + ')'; }).join(' ') + '">' +
       cols.map(function (x) { return '<div class="lb">' + (x.lb || '') + '</div>'; }).join('') +
-      cols.map(function (x) { return x.r == null ? '<div class="fx"><b></b><span>' + esc(x.w) + '</span><i>' + esc(x.z) + '</i></div>' :
+      cols.map(function (x) { return x.r == null ? '<div class="rc fx"><em></em><s></s><span>' + esc(x.w) + '</span><i>' + esc(x.z) + '</i></div>' :
         '<div class="rw"><div class="rs" id="gxr' + x.r + '">' + cell(R[x.r][0], x.r) + '</div></div>'; }).join('') +
       '</div><button class="gpl" type="button" id="gxGo">🎰 拉！</button><div class="gout" id="gxOut"></div></div>';
     /* 字 一樣 大：先 量 每 個 轉輪 最 長 的 字（100px），再 算 整排 放得下 的 大小 */
-    var root = box.firstChild, rl = root.querySelector('.rl'), ms = document.createElement('div');
-    ms.className = 'gxsl'; ms.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;--gf:100px';
-    ms.innerHTML = '<div class="rc"><span id="gxMs"></span></div><div class="fx"><span id="gxMf"></span></div>'; document.body.appendChild(ms);
-    var W = R.map(function (L, r) { var m = 1; L.forEach(function (x) { var t = document.getElementById('gxMs'); t.innerHTML = (x[3] ? '<small>' + esc(x[3]) + ' </small>' : '') + esc(x[0]) + (r === last ? '.' : ''); m = Math.max(m, t.offsetWidth); }); return m; });
-    var F = cols.filter(function (x) { return x.r == null; }).reduce(function (a, x) { var t = document.getElementById('gxMf'); t.textContent = x.w; return a + t.offsetWidth; }, 0);
+    var root = box.firstChild, rl = root.querySelector('.rl'), ms = document.createElement('span');
+    ms.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;white-space:nowrap;font-family:Andika,"Andika New Basic",sans-serif;font-weight:900;font-size:100px';
+    document.body.appendChild(ms);
+    var mw = function (t) { ms.textContent = t; return ms.offsetWidth; };
+    /* 最 好 的 兩 行 切法（Winnie the ／ Pooh）＝ 比較 寬 的 那 一行 最 窄 */
+    var best = function (t) { var w = t.split(' '), b = mw(t); for (var k = 1; k < w.length; k++) b = Math.min(b, Math.max(mw(w.slice(0, k).join(' ')), mw(w.slice(k).join(' ')))); return b; };
+    var W = R.map(function (L, r) { var m = 1; L.forEach(function (x) { m = Math.max(m, best(x[0] + (r === last ? '.' : ''))); }); return m; });
+    var F = cols.filter(function (x) { return x.r == null; }).reduce(function (a, x) { return a + mw(x.w) * .62; }, 0);
     ms.remove();
     var cs = getComputedStyle(rl), gap = parseFloat(cs.columnGap) || 14, pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-    var avail = (box.clientWidth || innerWidth * .85) - pad - gap * (cols.length - 1) - 24 * R.length - 8;
+    var cdw = ($('card') || box).clientWidth, nav = Math.min(180, cdw * .16), avail = Math.max(box.clientWidth, cdw - nav) - pad - gap * (cols.length - 1) - 26 * R.length - 8;
     var sum = W.reduce(function (a, b) { return a + b; }, 0) + F;
-    var gf = Math.floor(avail / sum * 100); gf = Math.max(18, Math.min(gf, 56, Math.round(innerHeight * .065)));
+    var gf = Math.floor(avail / sum * 100); gf = Math.max(20, Math.min(gf, 60, Math.round(innerHeight * .052)));
     root.style.setProperty('--gf', gf + 'px');
-    W.forEach(function (w, r) { rl.style.setProperty('--w' + r, Math.ceil(w * gf / 100 + 24) + 'px'); });
+    W.forEach(function (w, r) { rl.style.setProperty('--w' + r, Math.ceil(w * gf / 100 + 26) + 'px'); });
     var busy = 0;
     /* 卡片 被 點 ＝「一次 出現 一個 字」會 清掉 計時（拉霸機 停 住）➜ 遊戲 裡 的 點 不 往 外 傳 */
     root.addEventListener('click', function (e) { e.stopPropagation(); });
