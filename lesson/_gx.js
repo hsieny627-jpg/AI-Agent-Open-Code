@@ -111,7 +111,8 @@ const CSS =
   '.gxsl .gky .zq.dg>b{color:#0A84B8}.gxsl .gky .zq.x>b{color:#9097A6}.gxsl .gdot>b{color:inherit}' +
   '.gxsl .gsw.on{transform:scale(1.13);filter:brightness(1.12)}.gxsl .gsw.on .ge{text-shadow:0 0 .32em rgba(255,214,90,.95)}.gxsl .gky .gw.on .ge{text-shadow:0 0 .3em rgba(255,190,40,.9)}' +
   '.gxsl.zon .rw,.gxsl.zon .rc{height:calc(max(20px, var(--gf) * .66) + var(--gf) * 2.15 + 22px)}.gxsl.zon .rc{grid-template-rows:8px calc(max(20px, var(--gf) * .66) + 6px) calc(var(--gf) * 2.15) 0}.gxsl.zon .rc em,.gxsl.zon .rc i{visibility:hidden;overflow:hidden}' +
-  '#card.no-zh .gxsl .gz{display:none}.gxsl .gsen .zqz{font-size:.56em}.gxsl .gsen .zq>b{padding:0 .04em}' +
+  '@media (max-height:820px){.gxsl.zon .lb{display:none}.gxsl.zon .gpl{min-height:46px;font-size:22px;padding:2px 30px}}' +
+  '#card.no-zh .gxsl .gz{display:none}.gxsl .gsen .zqz{font-size:.68em;margin-top:.2em}.gxsl .gsen .zqt{min-width:1.2em}.gxsl .gsen .zq>b{padding:0 .04em}' +
   '.gxsl .gout{min-height:2.6em;text-align:center}.gxsl .gout .e{font-size:clamp(32px,5.4vh,58px);font-weight:900;color:#fff;font-family:Andika,"Andika New Basic",sans-serif;cursor:pointer}' +
   '.gxsl .gout .gzl{font-size:clamp(24px,3.6vh,36px);color:#C9D4E8;font-weight:800;margin-top:.5em}' +
   '.gxsl .gout.win{animation:gxWin .5s ease-out}@keyframes gxWin{0%{transform:translateY(.3em);opacity:0}100%{transform:none;opacity:1}}' +
@@ -387,12 +388,14 @@ const JS = function (GXD) {
       if (reel && gf !== gf0) setG(gf0);
       if (reel) root.classList.toggle('zon', (window.ZYMD ? ZYMD() : '0') !== '0');
       var fs = sen ? parseFloat(sen.style.fontSize) : 0, on = (window.ZYMD ? ZYMD() : '0') !== '0', min = on ? 34 : 26;
-      while (need() > 0) { if (sen && fs > min) { fs -= 2; sen.style.fontSize = fs + 'px'; } else if (reel && gf > (on ? 20 : 24)) { setG(gf - 2); } else if (sen && fs > 20) { min = 20; } else break; }
+      while (need() > 0) { if (sen && fs > min) { fs -= 2; sen.style.fontSize = fs + 'px'; } else if (reel && gf > (on ? 16 : 24)) { setG(gf - 2); } else if (sen && fs > 20) { min = 20; } else break; }
       /* 量 的 時候 版面 還 在 動（右上角 按鈕 剛 換）＝ 縮 過頭 ➜ 再 放大 回去（轉輪 先、句子 後，放得下 為止）*/
       var ok = function () { if (need() > 0) return false; if (!sen) return true; var a = sen.children; return !a.length || a[a.length - 1].offsetTop - a[0].offsetTop < (on ? a[0].offsetHeight * 1.3 : 8); };
-      if (reel) while (gf < gf0) { setG(gf + 2); if (!ok()) { setG(gf - 2); break; } }
       var top = Math.min(54, Math.max(30, Math.round(innerHeight * .05)));
-      if (sen) while (fs < top) { fs += 2; sen.style.fontSize = fs + 'px'; if (!ok()) { fs -= 2; sen.style.fontSize = fs + 'px'; break; } }
+      var gR = function () { if (reel) while (gf < gf0) { setG(gf + 2); if (!ok()) { setG(gf - 2); break; } } };
+      var gS = function () { if (sen) while (fs < top) { fs += 2; sen.style.fontSize = fs + 'px'; if (!ok()) { fs -= 2; sen.style.fontSize = fs + 'px'; break; } } };
+      /* 第七十六次 老師 2(3)：開 了 注音／KK／IPA ＝ 先 把 句子（和 下面 的 注音）放大，轉輪 小 一點 沒關係 */
+      if (on) { gS(); gR(); } else { gR(); gS(); }
       if (reel) snap(); };
     /* 老師 2026-12-06 第 4～6 點：造 出來 的 句子 每 一個 英文 字 正下方 ＝ 中文（下面〔中文〕切換）＋〔無〕〔雙語注音〕〔KK〕〔IPA〕（右上角）；
        四種 關鍵字 ＝ 不同 顏色 的 框（跟 上面 轉輪 同 色）；唸 到 哪 一個 字，那 個 字 稍微 放大、稍微 發光 */
@@ -404,17 +407,21 @@ const JS = function (GXD) {
     var paint = function (reel) {
       if (!LAST) return; var P = LAST.P, n = 0, h = '', dot = '<span class="zq gdot"><b>.</b></span>';
       var col = function (w, z, isLast) { var md = window.ZYMD ? ZYMD() : '0';
-        return '<span class="gsw" data-i="' + (n++) + '"><b class="ge">' + zyh(w) + (isLast ? (md === '0' ? '.' : dot) : '') + '</b>' + (z != null ? '<i class="gz">' + esc(z) + '</i>' : '') + '</span>'; };
+        return '<span class="gsw" data-i="' + (n++) + '" data-w="' + esc(w) + '" data-z="' + esc(z == null ? '' : z) + '"><b class="ge">' + zyh(w) + (isLast ? (md === '0' ? '.' : dot) : '') + '</b>' + (z != null ? '<i class="gz">' + esc(z) + '</i>' : '') + '</span>'; };
       cols.forEach(function (x, ci) {
         var isLast = ci === cols.length - 1;
         if (x.r == null) { h += col(x.w, x.z, isLast); return; }
         var p = P[x.r], pre = p[3] ? p[3].split(' ') : [], pz = p[4] || [];
         pre.forEach(function (w, k) { h += col(w, pz[k] || '', false); });
         var ws = p[0].split(' ');
-        h += '<span class="gky k' + x.r + '"><span class="gkw">' + ws.map(function (w, k) { return col(w, null, isLast && k === ws.length - 1); }).join('') + '</span><i class="gz">' + esc(p[1]) + '</i></span>';
+        h += '<span class="gky k' + x.r + '" data-r="' + x.r + '"><span class="gkw">' + ws.map(function (w, k) { return col(w, null, isLast && k === ws.length - 1); }).join('') + '</span><i class="gz">' + esc(p[1]) + '</i></span>';
       });
       out0.innerHTML = '<div class="gsen" data-tts="' + esc(LAST.en) + '">' + h + '</div><div class="gzl full">' + esc(LAST.zh) + '</div>';
-      out0.firstChild.onclick = function () { read(); };
+      /* 第七十六次 老師 2(2)：點 句子 的 一個 字 ＝ 唸 那 個 字＋打開 那 個 字 的 秒懂 頁（lesson/_wpop.js）；點 字 和 字 中間 ＝ 唸 整句 */
+      out0.firstChild.onclick = function (e) { var t = e.target, g = t.closest && t.closest('.gky'), s = t.closest && t.closest('.gsw');
+        if (g) { var p = LAST.P[+g.getAttribute('data-r')]; if (window.WPOP) WPOP(p[0], p[1], p[2] || ''); else window.say(p[0]); return; }
+        if (s) { if (window.WPOP) WPOP(s.getAttribute('data-w'), s.getAttribute('data-z'), ''); else window.say(s.getAttribute('data-w')); return; }
+        read(); };
       /* 句子 一定 一行：太 寬 就 一點 一點 縮小（最 小 22px）*/
       var sen = out0.firstChild, fs = Math.min(54, Math.max(30, Math.round(innerHeight * .05)));
       /* 開 了 注音／KK／IPA：字 比較 寬 ➜ 可以 排 兩 行（字 不 可以 太 小）*/
@@ -438,8 +445,13 @@ const JS = function (GXD) {
       try { window.say(LAST.en, null, { hl: hl, done: fin }); } catch (e) { fin(); } api.T(fin, 9000); };
     /* 右上角 換〔雙語注音〕〔KK〕〔IPA〕＝ 句子 馬上 重畫 */
     if (window.MutationObserver) { var mo = new MutationObserver(function () { if (!document.body.contains(out0)) { mo.disconnect(); return; } var md = window.ZYMD ? ZYMD() : '0'; if (md !== mo._m) { mo._m = md; paint(1); } }); mo._m = window.ZYMD ? ZYMD() : '0'; mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
-    LAST = (function () { var P = R.map(function (L) { return L[0]; }); return { P: P, en: cols.map(function (x) { if (x.r == null) return x.w; var p = P[x.r]; return (p[3] ? p[3] + ' ' : '') + p[0]; }).join(' ') + '.', zh: c.zh ? c.zh(P) : P[0][1] + ' 正在 ' + P[3][1] + ' 的 ' + P[2][1] + ' ' + P[1][1] + '。' }; })();
-    setTimeout(function () { paint(1); }, 0);
+    /* 第七十六次：上一次 拉 出來 的 句子 記 在 卡片 上（〔🔊 唸 一次〕〔自動 播放〕會 重 畫 這 一張，句子 不 可以 變 回 第一 句）*/
+    LAST = (function () { var P = c._P || R.map(function (L) { return L[0]; }); return { P: P, en: cols.map(function (x) { if (x.r == null) return x.w; var p = P[x.r]; return (p[3] ? p[3] + ' ' : '') + p[0]; }).join(' ') + '.', zh: c.zh ? c.zh(P) : P[0][1] + ' 正在 ' + P[3][1] + ' 的 ' + P[2][1] + ' ' + P[1][1] + '。' }; })();
+    /* 第七十六次 老師 2(1)：按〔🔊 唸 一次〕〔▶ 自動 播放〕＝ 字卡 引擎 帶 著 c._done 重 畫 這 一張 ➜ 畫好 就 唸 拉 出來 的 句子（唸完 才 接 下一張）*/
+    /* 字卡 引擎 的 c._restart 只 有〔唸〕會 叫（sayCard）➜ 包 一層 記 下來：重 畫 完 就 唸（〔🔊 唸 1 次〕沒有 done 也 要 唸）*/
+    if (c._restart && !c._restart.__gx) { var r0 = c._restart; c._restart = function () { c.__rd = 1; r0(); }; c._restart.__gx = 1; }
+    var rd = c.__rd, dn = c._done; c.__rd = 0; c._done = null;
+    setTimeout(function () { paint(1); if (rd) setTimeout(function () { read(dn || null); }, 80); }, 0);
     var busy = 0;
     /* 卡片 被 點 ＝「一次 出現 一個 字」會 清掉 計時（拉霸機 停 住）➜ 遊戲 裡 的 點 不 往 外 傳 */
     root.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -460,7 +472,7 @@ const JS = function (GXD) {
         var en = cols.map(function (x) { if (x.r == null) return x.w; var p = P[x.r]; return (p[3] ? p[3] + ' ' : '') + p[0]; }).join(' ') + '.';
         /* 中文：誰 正在 哪一國 的 哪裡 做 什麼（皮卡丘 正在 日本 的 廚房 讀書。）*/
         var zh = c.zh ? c.zh(P) : P[0][1] + ' 正在 ' + P[3][1] + ' 的 ' + P[2][1] + ' ' + P[1][1] + '。';
-        LAST = { P: P, en: en, zh: zh }; paint(); out.style.visibility = ''; out.classList.add('win');
+        LAST = { P: P, en: en, zh: zh }; c._P = P; paint(); out.style.visibility = ''; out.classList.add('win');
         read(function () { busy = 0; }); api.T(function () { busy = 0; }, 6000);
       }, 2700);
     };
@@ -474,23 +486,27 @@ const JS = function (GXD) {
       '<div class="wl" id="gxW">' + r.w.map(function (w, n) { return '<button type="button" data-n="' + n + '">' + esc(w) + '</button>'; }).join('') + '</div>' +
       '<div class="why" id="gxWhy"></div><div class="gok" id="gxOk"></div><div class="okz" id="gxOz"></div>' +
       '<div class="bt"><button type="button" id="gxH">💡 提示</button><button type="button" class="nx" id="gxN" style="display:none">➡ 下一關</button></div></div>';
+    /* 2026-12-06 第七十六次（量測 抓到 的 明顯 錯誤）：iPad 橫放、教室 螢幕 找到 以後〔➡ 下一關〕被 切掉 一半 ➜ 放不下 就 整塊 等比 縮小 */
+    var fitS = function () { var cd = document.getElementById('card'), g = box.firstChild, z = 1; if (!cd || !g) return; g.style.zoom = 1;
+      while (z > .5 && (cd.scrollHeight > cd.clientHeight + 2 || cd.scrollWidth > cd.clientWidth + 2)) { z -= .04; g.style.zoom = z; } };
     var fin = function () {
       $('gxH').style.display = 'none';
       var ok = $('gxOk'); ok.innerHTML = '✅ ' + r.ok.map(function (w, n) { return r.g.indexOf(n) >= 0 ? '<span class="g">' + esc(w) + '</span>' : esc(w); }).join(' ');
       ok.setAttribute('data-say', r.ok.join(' ')); ok.classList.add('on'); $('gxOz').textContent = r.zh;
-      sy(r.ok.join(' ')); $('gxN').style.display = '';
+      $('gxN').style.display = ''; fitS(); sy(r.ok.join(' '));
     };
     var hit = function (n) {
       if (found[n]) return;
       var b = box.querySelector('#gxW [data-n="' + n + '"]'), e = r.err.filter(function (x) { return x[0] === n; })[0];
       if (!e) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); return; }
-      found[n] = 1; b.classList.add('bad'); $('gxWhy').insertAdjacentHTML('beforeend', '<div>❌ ' + esc(e[1]) + '</div>');
+      found[n] = 1; b.classList.add('bad'); $('gxWhy').insertAdjacentHTML('beforeend', '<div>❌ ' + esc(e[1]) + '</div>'); fitS();
       if (Object.keys(found).length === need) { c._st = (c._st || 0) + 1; box.querySelector('.lv').innerHTML = '第 ' + (k + 1) + ' ／ ' + R.length + ' 關　⭐ ' + c._st; api.T(fin, 500); }
     };
-    box.firstChild.addEventListener('click', function (e) { e.stopPropagation(); });
+    box.firstChild.addEventListener('click', function (e) { e.stopPropagation(); }); fitS();
     box.querySelector('#gxW').onclick = function (e) { var b = e.target.closest('[data-n]'); if (b) hit(+b.getAttribute('data-n')); };
     $('gxH').onclick = function () { var e = r.err.filter(function (x) { return !found[x[0]]; })[0]; if (!e) return; var b = box.querySelector('#gxW [data-n="' + e[0] + '"]'); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); b.style.outline = '4px solid #FFD24A'; };
     $('gxN').onclick = function () { c._k = (k + 1) % R.length; if (window.sayStop) sayStop(); c._restart(); };
   };
 };
-module.exports = { CSS, html: d => '<script>/* 🪄 lesson/_gx.js */\n(' + JS.toString() + ')(' + JSON.stringify(d).replace(/</g, '\\u003c') + ');</script>' };
+/* 2026-12-06 第七十六次（量測 抓到）：網址 直接 開 到 找碴／拉霸機 那 一頁（#t6）＝ 字卡 先 畫、這 段 程式 後 載入 ➜ 空白 一張 ＝ 載入 後 重 畫 一次 */
+module.exports = { CSS, html: d => '<script>/* 🪄 lesson/_gx.js */\n(' + JS.toString() + ')(' + JSON.stringify(d).replace(/</g, '\\u003c') + ');try{if(typeof CARDS!=="undefined"&&CARDS[i]&&CARDS[i].type==="show"&&SHOW[CARDS[i].fn])draw(0)}catch(e){}</script>' };

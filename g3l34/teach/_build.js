@@ -18,6 +18,8 @@ D.ALL.filter(c => c.type === 'cmp').forEach(c => c.rows.concat(c.ex || []).forEa
   T.push(spoken(r)); r.forEach((k, n) => { if (/[A-Za-z]/.test(k.en) && !k.blank) T.push(/^'/.test(k.en) && n ? r[n - 1].en + "'" + k.en.slice(1) : k.en); });
 }));
 /* 縮寫 變身（morph）：第 ① 拍 唸 上面（空格 不 唸）、第 ④ 拍 唸 下面 */
+/* 第七十六次：🔍 找碴 大師 對 的 句子 */
+D.SAY3.forEach(x => T.push(x));
 D.ALL.filter(c => c.type === 'morph').forEach(c => { T.push(spoken(c.a), c.say || spoken(c.b)); });
 
 /* 不會 唸 到 的 不 做：① 有 空格 的 整句（I am ______.：網頁 唸 的 是 I am）② 秒懂 重點 表 一整串（這一頁 一行 一行 唸，見 _data.js 的 FIX）*/
@@ -29,7 +31,9 @@ D.ALL.filter(c => c.type === 'focus' && c.rows.length > 1).forEach(c => { const 
 const TF = path.join(__dirname, '..', 'audio', 't', '_t.json');
 const TA = JSON.parse(fs.readFileSync(TF, 'utf8'));
 const mine = t => !!TA[akey(String(t).replace(/^m:/, ''))];
-const texts = T.filter(t => !/__/.test(String(t)) && !focusJoin.has(akey(String(t).replace(/^m:/, ''))) && !mine(t));
+/* 第七十六次（明顯 錯誤）：am、is、are 播 老師 的 錄音（t2，下面）➜ 不 做 電腦 語音（以前 每 build 一次 就 重做 3 個 用不到 的 檔）*/
+const T2W = new Set(['am', 'is', 'are']);
+const texts = T.filter(t => !/__/.test(String(t)) && !focusJoin.has(akey(String(t).replace(/^m:/, ''))) && !mine(t) && !T2W.has(akey(String(t))));
 
 const AUD = path.join(__dirname, 'audio');
 const r = pack({ texts, dir: AUD, lang: 'en', varName: 'AUD' });

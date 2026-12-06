@@ -189,12 +189,25 @@ var TAB6 = [HP('fine', '很好的', '😊', '我 很 好。'), HP('OK', '還好�
 var TRAP = function (bad, good, zh, why) {
   return { type: 'focus', eqRow: 1, kind: '⚠️ 小心 陷阱', title: '✗ <s class="wrong">' + bad + '</s><i class="tp"></i>', rows: [[good, zh, '✅']], note: why };
 };
-var TAB7 = [
-  TRAP('Yes, I’m.', 'Yes, I am.', '是的，我 是。', '回答 Yes 的 最後 不 可以 縮寫'),
-  TRAP('You are tired?', 'Are you tired?', '你 很 疲累 嗎？', '問句：are 放 最 前面'),
-  TRAP('Are you tired.', 'Are you tired?', '你 很 疲累 嗎？', '問句 最後 是 ?'),
-  TRAP('I short.', 'I’m short.', '我 很 矮。', '不 可以 少 ’m（是）'),
-  TRAP('i’m sad.', 'I’m sad.', '我 很 難過。', 'I 永遠 大寫'),
+/* 2026-12-06 第七十六次 老師 6：小心 陷阱 ➜ 🔍 找碴 大師（跟 四年級 g4l34/teach 同 一套 lesson/_gx.js gxspot）。
+   錯 的 英文 不 唸；點 到 錯 的 字 ＝ 紅底＋為什麼；全部 找到 ＝ 對 的 句子 金色＋唸。原本 的 5 張 陷阱 都 在 裡面（第 1～5 關），「寫完 檢查」卡 留著 */
+var SPOT3 = [
+  { w: ['Yes,', 'I’m.'], err: [[1, '回答 Yes 的 最後 不 可以 縮寫：Yes, I am.']], ok: ['Yes,', 'I', 'am.'], g: [1, 2], zh: '是的，我 是。' },
+  { w: ['You', 'are', 'tired?'], err: [[1, '問句：Are 放 最 前面（Are you…?）']], ok: ['Are', 'you', 'tired?'], g: [0], zh: '你 很 疲累 嗎？' },
+  { w: ['Are', 'you', 'tired.'], err: [[2, '問句 最後 是 ?']], ok: ['Are', 'you', 'tired?'], g: [2], zh: '你 很 疲累 嗎？' },
+  { w: ['I', 'short.'], err: [[0, 'I 後面 少 了 ’m（是）：I’m']], ok: ['I’m', 'short.'], g: [0], zh: '我 很 矮。' },
+  { w: ['i’m', 'sad.'], err: [[0, 'I（我）永遠 大寫']], ok: ['I’m', 'sad.'], g: [0], zh: '我 很 難過。' },
+  { w: ['Im', 'happy.'], err: [[0, 'Im 少 了 ’：要 寫 I’m']], ok: ['I’m', 'happy.'], g: [0], zh: '我 很 快樂。' },
+  { w: ['He', 'are', 'tall.'], err: [[1, 'He 要 配 is（He’s）']], ok: ['He’s', 'tall.'], g: [0], zh: '他 很 高。' },
+  { w: ['I’m', 'Tall.'], err: [[1, 'tall 不是 名字，不 大寫']], ok: ['I’m', 'tall.'], g: [1], zh: '我 很 高。' },
+  { w: ['she’s', 'thin'], err: [[0, '句子 第一個 字母 大寫'], [1, '句子 最後 要 有 句點 .']], ok: ['She’s', 'thin.'], g: [0, 1], zh: '她 很 瘦。' },
+  { w: ['Are', 'you', 'tired?', 'No,', 'I', 'not.'], err: [[4, 'I 後面 少 了 ’m：No, I’m not.']], ok: ['Are', 'you', 'tired?', 'No,', 'I’m', 'not.'], g: [4], zh: '你 很 疲累 嗎？不，我 不 是。' },
+  { w: ['Are', 'you', 'sad?', 'Yes,', 'I', 'are.'], err: [[5, 'I 要 配 am：Yes, I am.']], ok: ['Are', 'you', 'sad?', 'Yes,', 'I', 'am.'], g: [5], zh: '你 很 難過 嗎？是的，我 是。' },
+  { w: ['Ken', 'is', 'strong'], err: [[2, '句子 最後 要 有 句點 .']], ok: ['Ken', 'is', 'strong.'], g: [2], zh: 'Ken 很 強壯。' }
+];
+SPOT3.forEach(function (r, n) { r.err.forEach(function (e) { if (e[0] >= r.w.length) throw new Error('三年級 找碴 第 ' + (n + 1) + ' 關 錯 的 位置 不 對'); }); if (r.ok.join(' ') === r.w.join(' ')) throw new Error('三年級 找碴 第 ' + (n + 1) + ' 關 沒有 錯'); });
+var SAY3 = SPOT3.map(function (r) { return r.ok.join(' ').replace(/’/g, "'"); });
+var TAB7 = [{ type: 'show', fn: 'gxspot', kind: '🔍 找碴 大師', rounds: SPOT3, lines: [] },
   { type: 'focus', eqRow: 1, left: 1, kind: '⚠️ 小心 陷阱', title: '✅ 寫完 檢查<i class="tp"></i>',
     rows: [['Yes, I am.', '是的，我 是。', '✅'], ['Are you tired?', '你 很 疲累 嗎？', '✅'], ['I’m short.', '我 很 矮。', '✅'], ['I’m sad.', '我 很 難過。', '✅']],
     note: '’m ’s ’re 不 可以 少、問句 Are 在 最 前面 最後 ?、I 永遠 大寫、Yes 的 回答 不 縮寫' }
@@ -239,7 +252,8 @@ var CZ = require('../../lesson/_cardzy.js')(ALLW);
 /* 替換字：整句 中文 是「我 很 矮。」（不是「矮的」）➜ 換 不到 就 換「矮」➜「高」（把 字尾 的「的」拿掉 再 換）*/
 REP.push(["    if(c[k]){c[k]=rep(c[k],oldZh,z)}", "    if(c[k]){var o0=c[k];c[k]=rep(c[k],oldZh,z);if(c[k]===o0&&/的$/.test(oldZh))c[k]=rep(c[k],oldZh.replace(/的$/,''),String(z).replace(/的$/,''))}", 1]);
 /* 第七十二次 1(9)：〔📑 目次〕搬到 畫面 左上角（分頁 那 一排 的 左邊；金框，最 明顯；不 在 字卡 裡，不 搶 學習 重點，按鈕列 也 不 多 一排）*/
-var TOCMV = '<script>(function(){var t=document.getElementById("tocBtn");if(t){document.body.appendChild(t);t.classList.add("tocbig")}})()</script>';
+/* 第七十六次（量測 抓到 的 明顯 錯誤）：直立 iPad〔📑 目次〕蓋住 分頁「1 主詞」的 1 ➜ 分頁 那 一排 左右 各 留 目次 的 寬度（置中 不 變；真的 蓋到 才 留，橫 的 螢幕 照舊 一排）*/
+var TOCMV = '<script>(function(){var t=document.getElementById("tocBtn");if(t){document.body.appendChild(t);t.classList.add("tocbig");var tb=document.getElementById("tabs");function f(){if(!tb)return;tb.style.paddingLeft=tb.style.paddingRight="";var r=t.getBoundingClientRect(),hit=[].some.call(tb.querySelectorAll("button"),function(b){var q=b.getBoundingClientRect();return q.left<r.right+4&&q.top<r.bottom&&q.bottom>r.top});if(!hit)return;var w=Math.ceil(r.right)+6;tb.style.paddingLeft=tb.style.paddingRight=w+"px";tb.style.boxSizing="border-box"}f();addEventListener("resize",f)}})()</script>';
 var T75 = require('../../lesson/_t75.js');   /* 第七十五次 ⑪⑫⑬（三、四年級 共用）*/
 var mkFix = function (czHTML) { var RP = REP.concat([['</body>', TP + czHTML + TOCMV + T75.HTML + '</body>', 1]]); return function (h) {
   RP.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== r[2]) throw new Error('老師 上課 版：引擎 變了，找不到（' + n + ' 個）' + r[0].slice(0, 60)); h = h.split(r[0]).join(r[1]); });
@@ -267,7 +281,11 @@ var H3JS = '<script>(function(){var FZ=' + JSON.stringify(L3FZ) + ';function go(
   'if(h&&cg&&/第三課：誰/.test(h.textContent)&&!cg.classList.contains("l3two")){cg.classList.add("l3two");[].forEach.call(cg.querySelectorAll(".crow"),function(r,k){if(FZ[k])r.insertAdjacentHTML("beforeend","<div class=\\"l3fz\\">"+FZ[k]+"</div>")});if(window.fit)try{fit()}catch(e){}}' +
   'if(window.ZYMD&&ZYMD()!=="0")return;[].forEach.call(cd.querySelectorAll(".tk[data-w=\\"tired\\"] .en,.tk[data-w=\\"No\\"] .en"),function(e){if(e.querySelector(".nmy"))return;var j=1,tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),nd,pos=0;while(nd=tw.nextNode()){var L=nd.nodeValue.length;if(j<pos+L){var r=document.createRange();r.setStart(nd,j-pos);r.setEnd(nd,j-pos+1);var sp=document.createElement("span");sp.className="nmy";r.surroundContents(sp);break}pos+=L}})}' +
   'var c=document.getElementById("card");if(c&&window.MutationObserver)new MutationObserver(function(){requestAnimationFrame(go)}).observe(c,{childList:true,subtree:true});go()})()</script>';
-var FIX = mkFix(CZ.HTML + H2JS + H3JS);
+var GX = require('../../lesson/_gx.js');
+/* 第七十六次（老師 回答 第七十五次 第 2 題 A）：〔⬅ 回到 上一頁〕＝ 回到 上一張 字卡（跟 左邊 ◀ 一樣，可以 跨 分頁）；放 在〔⬅ 第三、四課 大廳〕左邊。只 三年級 這一頁 */
+var BACKJS = '<script>(function(){var b=document.getElementById("pgBack"),p=document.getElementById("prev");if(!b||!p)return;b.onclick=function(){if(!p.disabled)p.click()};function s(){b.disabled=p.disabled}s();if(window.MutationObserver)new MutationObserver(s).observe(p,{attributes:true})})()</script>';
+var FIX3 = mkFix(CZ.HTML + H2JS + H3JS + GX.html({}) + BACKJS);
+var FIX = function (h) { h = FIX3(h); var a = '<a href="../index.html">⬅ 第三、四課 大廳</a>'; if (h.split(a).length !== 2) throw new Error('老師 上課 版：找不到 大廳 按鈕'); return h.replace(a, '<button id="pgBack">⬅ 回到 上一頁</button>\n ' + a); };
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '三年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
 
 /* 這一頁 自己 的 版面：Word 主詞 顏色、第三、四課 的 圖、陷阱 卡 劃掉 的 錯 句 */
@@ -313,9 +331,9 @@ var CSS = G3.CSS + ART.CSS +
   /* 1(5)：一個 字 一張 的 單字 卡，注音 方塊 不 用 那麼 大 */
   '#card.one .zqz{font-size:.3em}';
 CSS += T75.CSS + '#card.no-en .tk.tight .zh{width:auto!important;display:block!important}';
-var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS;
+var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS + GX.CSS + '#pgBack:disabled{opacity:.35}';
 
 /* 量測、語音 收集 用：全部 的 卡 */
 var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7);
 
-module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX, GLX: { we: '我們', they: '他們', good: '好的', job: '工作', try: '試', again: '再一次' }, ALL: ALL, mkFix: mkFix, baseCSS: baseCSS };
+module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX, GLX: { we: '我們', they: '他們', good: '好的', job: '工作', try: '試', again: '再一次' }, ALL: ALL, SAY3: SAY3, mkFix: mkFix, baseCSS: baseCSS };

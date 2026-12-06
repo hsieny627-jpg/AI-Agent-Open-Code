@@ -211,16 +211,19 @@ var ALLW = [];
   /* 第七十三次：🎰 拉霸機 造 出來 的 句子 每 個 字 也 要 有 注音（Spider-Man ＝ Spider＋Man）*/
   if (o.fn === 'gxslot') { o.reel.forEach(function (L) { L.forEach(function (x) { (x[0] + ' ' + (x[3] || '')).split(/[\s-]+/).forEach(function (w) { if (w) ALLW.push(w); }); }); }); o.cols.forEach(function (x) { if (x.w) ALLW.push(x.w); }); }
   for (var k in o) if (k !== 'scene' && k !== 'reel') walk(o[k]); })([].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5));
+/* 第七十六次 老師 4：統整 頁「更多」替換字 換 進來 也 要 有 雙語 注音／KK／IPA（以前 只 收 卡片 一 開始 的 字）*/
+Object.keys(MORE.SUB).forEach(function (k) { MORE.SUB[k].basic.concat(MORE.SUB[k].adv).forEach(function (w) { ALLW.push(w[0]); String(w[0]).split(/[\s-]+/).forEach(function (x) { if (x) ALLW.push(x); }); }); });
 var CZ = require('../../lesson/_cardzy.js')(ALLW);
 var MAGIC = require('../../lesson/_magic.js');
 var GX = require('../../lesson/_gx.js');
 /* 第七十三次：比較 卡（cmp）也 可以 放 替換字（只 這 一頁：字卡 引擎 不 改，build 好 以後 換 兩個 地方）*/
 var CMPSUB = [["      '</div><button class=\"swapbtn\" id=\"cmpGo\">🔁 再唸一次</button></div>';", "      '</div><button class=\"swapbtn\" id=\"cmpGo\">🔁 再唸一次</button></div>';\n    subs=c.slots?subsHTML(c.slots):(c.slot?subsHTML(c.slot):'');"],
   ["  if(c.type==='eq')return [c.a,c.b].concat(c.c?[c.c]:[]);\n  return c.tk?[c.tk]:[];", "  if(c.type==='eq')return [c.a,c.b].concat(c.c?[c.c]:[]);\n  if(c.type==='cmp')return c.rows.concat(c.ex||[]);\n  return c.tk?[c.tk]:[];"]];
-var FIX0 = G3T.mkFix(CZ.HTML + MAGIC.HTML + GX.html(MORE.GXD));
+var WP = require('../../lesson/_wpop.js');   /* 第七十六次 老師 2：點 英文 字 ＝ 那 個 字 的 秒懂 頁 */
+var FIX0 = G3T.mkFix(CZ.HTML + MAGIC.HTML + GX.html(MORE.GXD) + WP.HTML);
 var FIX = function (h) { h = FIX0(h); CMPSUB.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== 1) throw new Error('第七十三次 比較 卡 替換字：引擎 變了（' + n + '）' + r[0].slice(0, 50)); h = h.split(r[0]).join(r[1]); }); return h; };
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '四年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
-var CSS = G3T.baseCSS + CZ.CSS + MAGIC.CSS + GX.CSS;
+var CSS = G3T.baseCSS + CZ.CSS + MAGIC.CSS + GX.CSS + WP.CSS;
 var ALL = [].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5);
 
 /* 第七十五次 老師 第 3、4 點：替換字 片語 每 一個 字 正下方 對齊 它 自己 的 中文（引擎 GLMAP：一格 拆 成 好幾 個 字）*/

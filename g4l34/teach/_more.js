@@ -249,11 +249,12 @@ module.exports = function (H) {
     var sl = (p[2] ? [p[2]] : []).filter(function (k) { return k !== 'ch7'; }).concat(p[0] === 'CH' ? ['ch7'] : [], ['rm7', 'pl7', 'ac7', 'ct7']);
     var TB = { nm7: '🙂 名字', nb7: '👦 名字', ng7: '👧 名字', pt7: '🐾 動物', ch7: '⭐ 角色', rm7: '🏠 房間', pl7: '🗺️ 地點', ac7: '🏃 動作', ct7: '🌍 國家' };
     B.push({ type: 'cmp', title: '🧩 統整：' + p[1], gxs: { g: 'tz7', lb: p[1] }, gx: [['📚 出處', 'w-ev']], slots: sl, tabs: sl.map(function (k) { return [k, TB[k]]; }), rows: R });
-    /* 語音：精華 替換字 的 每 一句（更多 的 字 用 平板 自己 的 聲音）*/
+    /* 語音：精華＋更多 替換字 的 每 一句 */
     var sub0 = function (r, k, w) { return r.map(function (x) { return x.slot === k ? Object.assign({}, x, { en: w[0] }) : x; }); };
     var each = function (r, ks) { var L = [r]; ks.forEach(function (k) { var o = []; L.forEach(function (rr) { if (!rr.some(function (x) { return x.slot === k; })) { o.push(rr); return; } SUB[k].basic.forEach(function (w) { o.push(sub0(rr, k, w)); }); }); L = o; }); return L; };
     /* 語音 檔 不 可以 太 多（repo 會 太 大）：一次 只 換 一種 替換字 的 句子 先 做好（其他 組合 ＝ 平板 自己 的 聲音）*/
-    R.forEach(function (r) { SAY.push(plain(r)); sl.forEach(function (k) { if (!r.some(function (x) { return x.slot === k; })) return; SUB[k].basic.forEach(function (w) { SAY.push(plain(sub0(r, k, w))); }); }); });
+    /* 第七十六次 老師 4：「更多」的 字 也 做 美式 語音（以前 只 做 精華 10 個）*/
+    R.forEach(function (r) { SAY.push(plain(r)); sl.forEach(function (k) { if (!r.some(function (x) { return x.slot === k; })) return; SUB[k].basic.concat(SUB[k].adv).forEach(function (w) { SAY.push(plain(sub0(r, k, w))); }); }); });
   });
   /* 第七十三次 老師 第 7 點：每 一類 的 證據（SUBTLEX-US 原始 資料 下載 下來 查 的 數字，2026-12-06）*/
   var SXU = 'https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus';
@@ -276,7 +277,7 @@ module.exports = function (H) {
     { h: '⭐ 最愛 角色：全世界 最 受歡迎 ＝ 全球 最 賣座 的 系列（電影、卡通、玩具、遊戲 加 起來，單位 ＝ 十億 美元）' + bars(FQ.ch) + '<br>' + src('Wikipedia：List of highest-grossing media franchises', W2, 1) +
       '<span class="sm">⚠ 只 放 有 一個 主角 的 系列（Star Wars、Call of Duty 這種 沒有 單 一 主角 或 不 適合 小學生 的 不 放）</span>' },
     { h: '⚠ 要 誠實 說 的 地方：① 書本 和 字幕 都 是 美國 的 英文，不是 台灣 小學生 的 調查（找不到 台灣 小學生 的 研究）② 一 個 字 有 好幾 個 意思 會 一起 算（store 也是「存」）③ 角色 是「全世界 賣 最 多」，不是「最 喜歡」的 問卷' },
-    { h: '🔊 精華 10 個 字 都 有 先 做好 的 美式 語音；「更多」的 字 用 平板 自己 的 聲音 唸' }] };
+    { h: '🔊 精華 和「更多」的 字 都 有 先 做好 的 美式 語音（一次 換 一種 替換字 的 句子）' }] };
 
   /* 🎰 句型 拉霸機（全部 都是 好事、好笑）*/
   /* 老師 2026-12-06：拉霸機 ＝ 四種 關鍵字（A 人物、C 動作、B 地點〔房間 in the／日常 地點 at〕、D 國家），每 一類 用 排名 前 10 名；

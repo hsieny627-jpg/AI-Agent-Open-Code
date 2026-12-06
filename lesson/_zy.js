@@ -62,15 +62,75 @@ const W = {
   india: { g: 'I:IH n:N d:D i:IY a:AH0', sy: 'In·di·a' }, germany: { g: 'G:JH e:ERV r:RC m:M a:AH0 n:N y:IY', sy: 'Ger·ma·ny' },
   japan: { g: 'J:JH a:AH0 p:P a:AE n:N', sy: 'Ja·pan' }, mexico: { g: 'M:M e:EH x:K+S i:AH0 c:K o:OW', sy: 'Me·xi·co' },
   canada: { g: 'C:K a:AE n:N a:AH0 d:D a:AH0', sy: 'Ca·na·da' }, italy: { g: 'I:IH t:T a:AH0 l:L y:IY', sy: 'I·ta·ly' },
-  please: { g: 'p:P l:L ea:IY s:Z e:-', sy: 'please' }, thank: { g: 'th:TH a:AE n:NG k:K', sy: 'thank' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }, know: { g: 'k:- n:N ow:OW', sy: 'know' }
+  please: { g: 'p:P l:L ea:IY s:Z e:-', sy: 'please' }, thank: { g: 'th:TH a:AE n:NG k:K', sy: 'thank' }, living: { g: 'l:L i:IH v:V i:IH ng:NG', sy: 'li·ving' }, room: { g: 'r:R oo:UW m:M', sy: 'room' }, know: { g: 'k:- n:N ow:OW', sy: 'know' },
+  /* 2026-12-06 第七十六次 老師 4：統整 頁「更多」替換字 也 要 雙語 注音（名字、數字、外表 心情、身分、動作、房間、地點、國家、角色、動物）*/
+  ben: { g: 'B:B e:EH n:N', sy: 'Ben' }, tom: { g: 'T:T o:AA m:M', sy: 'Tom' }, sam: { g: 'S:S a:AE m:M', sy: 'Sam' }, leo: { g: 'L:L e:IY o:OW', sy: 'Le·o' },
+  lily: { g: 'L:L i:IH l:L y:IY', sy: 'Li·ly' }, mia: { g: 'M:M i:IY a:AH0', sy: 'Mi·a' }, anna: { g: 'A:AE nn:N a:AH0', sy: 'A·nna' },
+  jack: { g: 'J:JH a:AE ck:K', sy: 'Jack' }, lucy: { g: 'L:L u:UW c:S y:IY', sy: 'Lu·cy' }, max: { g: 'M:M a:AE x:K+S', sy: 'Max' },
+  emily: { g: 'E:EH m:M i:AH0 l:L y:IY', sy: 'E·mi·ly' }, eric: { g: 'E:EH r:R i:IH c:K', sy: 'E·ric' }, grace: { g: 'G:G r:R a:EY c:S e:-', sy: 'Grace' },
+  kevin: { g: 'K:K e:EH v:V i:IH n:N', sy: 'Ke·vin' }, judy: { g: 'J:JH u:UW d:D y:IY', sy: 'Ju·dy' }, peter: { g: 'P:P e:IY t:T e:AH0 r:RC', sy: 'Pe·ter' },
+  sally: { g: 'S:S a:AE ll:L y:IY', sy: 'Sa·lly' },
+  seven: { g: 's:S e:EH v:V e:AH0 n:N', sy: 'se·ven' }, eight: { g: 'eigh:EY t:T', sy: 'eight' }, nine: { g: 'n:N i:AY n:N e:-', sy: 'nine' },
+  eleven: { g: 'e:IH l:L e:EH v:V e:AH0 n:N', sy: 'e·le·ven' }, twelve: { g: 't:T w:W e:EH l:L v:V e:-', sy: 'twelve' },
+  cute: { g: 'c:K+Y u:UW t:T e:-', sy: 'cute' }, small: { g: 's:S m:M a:AO ll:L', sy: 'small' }, young: { g: 'y:Y ou:AH ng:NG', sy: 'young' },
+  hungry: { g: 'h:HH u:AH n:NG g:G r:R y:IY', sy: 'hun·gry' }, thirsty: { g: 'th:TH i:ERV r:RC s:S t:T y:IY', sy: 'thirs·ty' },
+  sleepy: { g: 's:S l:L ee:IY p:P y:IY', sy: 'slee·py' }, scared: { g: 's:S c:K a:EH r:RC e:- d:D', sy: 'scared' },
+  excited: { g: 'e:IH x:K+S c:S i:AY t:T e:AH0 d:D', sy: 'ex·ci·ted' }, hot: { g: 'h:HH o:AA t:T', sy: 'hot' }, cold: { g: 'c:K o:OW l:L d:D', sy: 'cold' },
+  teacher: { g: 't:T ea:IY ch:CH e:AH0 r:RC', sy: 'tea·cher' }, cook: { g: 'c:K oo:UH k:K', sy: 'cook' }, farmer: { g: 'f:F a:AA r:RC m:M e:AH0 r:RC', sy: 'far·mer' },
+  singer: { g: 's:S i:IH ng:NG e:AH0 r:RC', sy: 'sing·er' }, firefighter: { g: 'f:F i:AY r:RC e:- f:F i:AY gh:- t:T e:AH0 r:RC', sy: 'fire·figh·ter' },
+  police: { g: 'p:P o:AH0 l:L i:IY c:S e:-', sy: 'po·lice' }, officer: { g: 'o:AO ff:F i:IH c:S e:AH0 r:RC', sy: 'o·ffi·cer' },
+  an: { g: 'a:AH0 n:N', sy: 'an' }, artist: { g: 'a:AA r:RC t:T i:IH s:S t:T', sy: 'ar·tist' },
+  dancing: { g: 'd:D a:AE n:N c:S i:IH ng:NG', sy: 'dan·cing' }, drawing: { g: 'd:D r:R aw:AO i:IH ng:NG', sy: 'draw·ing' },
+  cooking: { g: 'c:K oo:UH k:K i:IH ng:NG', sy: 'coo·king' }, swimming: { g: 's:S w:W i:IH mm:M i:IH ng:NG', sy: 'swi·mming' },
+  sleeping: { g: 's:S l:L ee:IY p:P i:IH ng:NG', sy: 'slee·ping' }, jumping: { g: 'j:JH u:AH m:M p:P i:IH ng:NG', sy: 'jum·ping' },
+  writing: { g: 'w:- r:R i:AY t:T i:IH ng:NG', sy: 'wri·ting' }, drinking: { g: 'd:D r:R i:IH n:NG k:K i:IH ng:NG', sy: 'drin·king' },
+  laughing: { g: 'l:L au:AE gh:F i:IH ng:NG', sy: 'laugh·ing' }, helping: { g: 'h:HH e:EH l:L p:P i:IH ng:NG', sy: 'hel·ping' },
+  shopping: { g: 'sh:SH o:AA pp:P i:IH ng:NG', sy: 'sho·pping' }, painting: { g: 'p:P ai:EY n:N t:T i:IH ng:NG', sy: 'pain·ting' },
+  cleaning: { g: 'c:K l:L ea:IY n:N i:IH ng:NG', sy: 'clea·ning' }, learning: { g: 'l:L ea:ERV r:RC n:N i:IH ng:NG', sy: 'lear·ning' },
+  studying: { g: 's:S t:T u:AH d:D y:IY i:IH ng:NG', sy: 'stu·dy·ing' }, smiling: { g: 's:S m:M i:AY l:L i:IH ng:NG', sy: 'smi·ling' },
+  backyard: { g: 'b:B a:AE ck:K y:Y a:AA r:RC d:D', sy: 'back·yard' }, closet: { g: 'c:K l:L o:AA s:Z e:AH0 t:T', sy: 'clo·set' },
+  attic: { g: 'a:AE tt:T i:IH c:K', sy: 'a·ttic' }, cellar: { g: 'c:S e:EH ll:L a:AH0 r:RC', sy: 'ce·llar' },
+  nursery: { g: 'n:N u:ERV r:RC s:S e:AH0 r:R y:IY', sy: 'nur·se·ry' }, den: { g: 'd:D e:EH n:N', sy: 'den' },
+  pantry: { g: 'p:P a:AE n:N t:T r:R y:IY', sy: 'pan·try' }, family: { g: 'f:F a:AE m:M i:AH0 l:L y:IY', sy: 'fa·mi·ly' },
+  guest: { g: 'g:G u:- e:EH s:S t:T', sy: 'guest' }, laundry: { g: 'l:L au:AO n:N d:D r:R y:IY', sy: 'laun·dry' },
+  playroom: { g: 'p:P l:L ay:EY r:R oo:UW m:M', sy: 'play·room' },
+  library: { g: 'l:L i:AY b:B r:R a:EH r:R y:IY', sy: 'li·bra·ry' }, market: { g: 'm:M a:AA r:RC k:K e:IH t:T', sy: 'mar·ket' },
+  farm: { g: 'f:F a:AA r:RC m:M', sy: 'farm' }, gym: { g: 'g:JH y:IH m:M', sy: 'gym' }, mall: { g: 'm:M a:AO ll:L', sy: 'mall' },
+  museum: { g: 'm:M+Y u:UW s:Z e:IY u:AH0 m:M', sy: 'mu·se·um' }, pool: { g: 'p:P oo:UW l:L', sy: 'pool' },
+  theater: { g: 'th:TH e:IY a:AH0 t:T e:AH0 r:RC', sy: 'the·a·ter' }, zoo: { g: 'z:Z oo:UW', sy: 'zoo' },
+  bus: { g: 'b:B u:AH s:S', sy: 'bus' }, stop: { g: 's:S t:T o:AA p:P', sy: 'stop' },
+  supermarket: { g: 's:S u:UW p:P e:AH0 r:RC m:M a:AA r:RC k:K e:IH t:T', sy: 'su·per·mar·ket' }, movies: { g: 'm:M o:UW v:V ie:IY s:Z', sy: 'mo·vies' },
+  bakery: { g: 'b:B a:EY k:K e:AH0 r:R y:IY', sy: 'ba·ke·ry' }, stadium: { g: 's:S t:T a:EY d:D i:IY u:AH0 m:M', sy: 'sta·di·um' },
+  bookstore: { g: 'b:B oo:UH k:K s:S t:T o:AO r:RC e:-', sy: 'book·store' }, playground: { g: 'p:P l:L ay:EY g:G r:R ou:AW n:N d:D', sy: 'play·ground' },
+  dentist: { g: 'd:D e:EH n:N t:T i:IH s:S t:T', sy: 'den·tist' }, convenience: { g: 'c:K o:AH0 n:N v:V e:IY n:N i:Y e:AH0 n:N c:S e:-', sy: 'con·ve·ni·ence' },
+  night: { g: 'n:N igh:AY t:T', sy: 'night' },
+  egypt: { g: 'E:IY g:JH y:IH p:P t:T', sy: 'E·gypt' }, israel: { g: 'I:IH s:Z r:R a:IY e:AH0 l:L', sy: 'Is·ra·el' },
+  russia: { g: 'R:R u:AH ss:SH i:- a:AH0', sy: 'Ru·ssia' }, vietnam: { g: 'V:V i:IY e:EH t:T n:N a:AA m:M', sy: 'Vi·et·nam' },
+  australia: { g: 'A:AO u:- s:S t:T r:R a:EY l:L i:Y a:AH0', sy: 'Aus·tra·lia' }, spain: { g: 'S:S p:P ai:EY n:N', sy: 'Spain' },
+  brazil: { g: 'B:B r:R a:AH0 z:Z i:IH l:L', sy: 'Bra·zil' }, ireland: { g: 'I:AY r:RC e:- l:L a:AH0 n:N d:D', sy: 'Ire·land' },
+  turkey: { g: 'T:T u:ERV r:RC k:K e:- y:IY', sy: 'Tur·key' }, korea: { g: 'K:K o:AH0 r:R e:IY a:AH0', sy: 'Ko·re·a' },
+  philippines: { g: 'Ph:F i:IH l:L i:AH0 pp:P i:IY n:N e:- s:Z', sy: 'Phi·li·ppines' }, greece: { g: 'G:G r:R ee:IY c:S e:-', sy: 'Greece' },
+  argentina: { g: 'A:AA r:RC g:JH e:AH0 n:N t:T i:IY n:N a:AH0', sy: 'Ar·gen·ti·na' }, sweden: { g: 'S:S w:W e:IY d:D e:AH0 n:N', sy: 'Swe·den' },
+  indonesia: { g: 'I:IH n:N d:D o:AH0 n:N e:IY s:ZH i:- a:AH0', sy: 'In·do·ne·sia' }, thailand: { g: 'T:T h:- ai:AY l:L a:AE n:N d:D', sy: 'Thai·land' },
+  singapore: { g: 'S:S i:IH n:NG g:G a:AH0 p:P o:AO r:RC e:-', sy: 'Sin·ga·pore' }, new: { g: 'n:N ew:UW', sy: 'new' }, zealand: { g: 'Z:Z ea:IY l:L a:AH0 n:N d:D', sy: 'Zea·land' },
+  naruto: { g: 'N:N a:AA r:R u:UW t:T o:OW', sy: 'Na·ru·to' }, lightning: { g: 'L:L igh:AY t:T n:N i:IH ng:NG', sy: 'Light·ning' },
+  mcqueen: { g: 'M:M+AH0 c:K Qu:K+W ee:IY n:N', sy: 'Mc·Queen' }, bugs: { g: 'B:B u:AH g:G s:Z', sy: 'Bugs' }, bunny: { g: 'B:B u:AH nn:N y:IY', sy: 'Bu·nny' },
+  spongebob: { g: 'S:S p:P o:AH n:N g:JH e:- B:B o:AA b:B', sy: 'Sponge·Bob' }, woody: { g: 'W:W oo:UH d:D y:IY', sy: 'Woo·dy' },
+  simba: { g: 'S:S i:IH m:M b:B a:AH0', sy: 'Sim·ba' }, dora: { g: 'D:D o:AO r:R a:AH0', sy: 'Do·ra' }, pac: { g: 'P:P a:AE c:K', sy: 'Pac' },
+  snoopy: { g: 'S:S n:N oo:UW p:P y:IY', sy: 'Snoo·py' }, elsa: { g: 'E:EH l:L s:S a:AH0', sy: 'El·sa' }, mario: { g: 'M:M a:AA r:R i:IY o:OW', sy: 'Ma·ri·o' },
+  stitch: { g: 'S:S t:T i:IH tch:CH', sy: 'Stitch' },
+  hamster: { g: 'h:HH a:AE m:M s:S t:T e:AH0 r:RC', sy: 'ham·ster' }, frog: { g: 'f:F r:R o:AA g:G', sy: 'frog' }, duck: { g: 'd:D u:AH ck:K', sy: 'duck' },
+  horse: { g: 'h:HH o:AO r:RC s:S e:-', sy: 'horse' }, pig: { g: 'p:P i:IH g:G', sy: 'pig' }, goat: { g: 'g:G oa:OW t:T', sy: 'goat' }, sheep: { g: 'sh:SH ee:IY p:P', sy: 'sheep' },
+  cow: { g: 'c:K ow:AW', sy: 'cow' }, chicken: { g: 'ch:CH i:IH ck:K e:AH0 n:N', sy: 'chi·cken' }, monkey: { g: 'm:M o:AH n:NG k:K e:- y:IY', sy: 'mon·key' },
+  panda: { g: 'p:P a:AE n:N d:D a:AH0', sy: 'pan·da' }, lion: { g: 'l:L i:AY o:AH0 n:N', sy: 'li·on' }, tiger: { g: 't:T i:AY g:G e:AH0 r:RC', sy: 'ti·ger' }
 };
 const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };
-const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'], Y: '一', V: 'v', NG: 'ㄥ' };
+const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'], Y: '一', V: 'v', NG: 'ㄥ', ZH: 'ʒ' };
 /* 母音：[大, 右上 小（先 唸）]（第六十六次 66 注音積木）*/
 const BKV = { AE: ['ㄚ', 'ㄝ'], EH: ['ㄝ'], IH: ['ㄜ', '一'], AA: ['ㄚ'], AO: ['ㄛ'], AH: ['ㄜ'], IY: ['一'], UW: ['ㄨ'], AY: ['ㄞ'], OW: ['ㄨ', 'ㄜ'], EY: ['一', 'ㄝ'], AW: ['ㄠ', 'ㄝ'], UH: ['ㄜ', 'ㄨ'], ERV: ['ㄜ'], ER: ['ㄜ'] };
 /* KK、IPA：[KK, IPA]（phonics/_games.js 的 BKC／BKV；輕 的 母音 AH0 ＝ ə、IY0 ＝ ɪ／i）*/
 const KC = { B: ['b', 'b'], P: ['p', 'p'], M: ['m', 'm'], F: ['f', 'f'], D: ['d', 'd'], T: ['t', 't'], N: ['n', 'n'], L: ['l', 'l'], K: ['k', 'k'], G: ['g', 'ɡ'], HH: ['h', 'h'], S: ['s', 's'], Z: ['z', 'z'],
-  JH: ['dʒ', 'dʒ'], CH: ['tʃ', 'tʃ'], SH: ['ʃ', 'ʃ'], TH: ['θ', 'θ'], DH: ['ð', 'ð'], W: ['w', 'w'], R: ['r', 'ɹ'], Y: ['j', 'j'], V: ['v', 'v'], NG: ['ŋ', 'ŋ'], RC: ['r', 'ɹ'], ER0: ['ɚ', 'ɚ'] };
+  JH: ['dʒ', 'dʒ'], CH: ['tʃ', 'tʃ'], SH: ['ʃ', 'ʃ'], TH: ['θ', 'θ'], DH: ['ð', 'ð'], W: ['w', 'w'], R: ['r', 'ɹ'], Y: ['j', 'j'], V: ['v', 'v'], NG: ['ŋ', 'ŋ'], ZH: ['ʒ', 'ʒ'], RC: ['r', 'ɹ'], ER0: ['ɚ', 'ɚ'] };
 const KV = { AE: ['æ', 'æ'], EH: ['ɛ', 'ɛ'], IH: ['ɪ', 'ɪ'], AA: ['ɑ', 'ɑː'], AO: ['ɔ', 'ɔː'], AH: ['ʌ', 'ʌ'], AH0: ['ə', 'ə'], IY: ['i', 'iː'], IY0: ['ɪ', 'i'], UW: ['u', 'uː'], AY: ['aɪ', 'aɪ'],
   OW: ['o', 'oʊ'], EY: ['e', 'eɪ'], AW: ['aʊ', 'aʊ'], UH: ['ʊ', 'ʊ'], ERV: ['ɝ', 'ɜ'], ER: ['ɝ', 'ɝ'] };
 const kip = p => { const q = p.replace(/[12]/g, ''); return KV[q] || KC[q] || KV[q.replace(/\d/g, '')] || KC[q.replace(/\d/g, '')]; };

@@ -42,4 +42,11 @@ console.log('沒 碰到／超出 太多：' + ok6 + '／' + n6 + ' 判錯 並 �
 if (ok6 / n6 < .97) bad4++;
 if (f4.length) console.log('✗ 頂天立地：' + f4.slice(0, 20).join('｜'));
 console.log('頂天立地：' + (n4 - bad4) + '／' + n4 + ' 判對');
+/* 2026-12-06 第七十六次 老師 5：老師 上傳 的 截圖（真的 小朋友 用 手指 寫 的 E e Q q W w N n G g H h，HW.K）＋手 抖 一點點 ➜ 形狀 和 頂天立地 都 要 判 對（以前 一半 以上 被 冤枉）*/
+let n7 = 0, ok7 = 0; const f7 = {}; seed = 3;
+for (const ch of Object.keys(HW.K)) HW.K[ch].forEach(v => { for (let k = 0; k < 30; k++) { n7++; const a = (rnd() - .5) * .12;
+  const j = v.map(s => s.map(([x, y]) => [x + (rnd() - .5) * .07 + (y - 1.5) * a, y + (rnd() - .5) * .07]));
+  const J = HW.judge(j, ch), J1 = HW.judge(j, ch, 1), l = HW.lines(j, ch); if ((J.ok || J1.ok) && l.ok) ok7++; else f7[ch] = (f7[ch] || '') + (l.ok ? J.got : '線'); } });
+console.log('老師 截圖（真的 小朋友 寫 的）：' + ok7 + '／' + n7 + ' 判對' + (Object.keys(f7).length ? '　✗ ' + JSON.stringify(f7) : ''));
+if (ok7 / n7 < .97) bad4++;
 process.exit(bad4 || bad / n > .03 || bad2 / n2 > .03 || bad3 / n3 > .01 ? 1 : 0);
