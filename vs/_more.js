@@ -164,13 +164,15 @@ function phonL() { const PH = require('../phonics/_ph.js'), W = require('../phon
   const pickN = (L, n) => { L = L.slice(); const r = []; while (L.length && r.length < n) r.push(L.splice(Math.floor(rnd() * L.length), 1)[0]); return r; };
   const auOf = w => { const p = parts(w), f = PH.code(p.i, VO[p.v], p.e) + '.mp3'; if (!fs.existsSync(path.join(ROOT, 'phonics', 'au', f))) ERR.push('沒有 自然發音 語音：' + w); return '../phonics/au/' + f; };
   /* 容易 混 的 字母（同 一個 聲音 的 c／k／ck／q 不 放 在 一起）*/
-  const CF = { b: 'pdvm', p: 'btfh', d: 'tbgn', t: 'dpkf', g: 'kdjb', c: 'gtpd', k: 'gtpd', m: 'nbwp', n: 'mldt', f: 'vhsp', v: 'fbwm', h: 'fwrl', s: 'zfth', z: 'sjvd', j: 'gzdy', l: 'nrdw', r: 'lwnh', w: 'vrhm', y: 'jwlh', x: 'sztk', ck: 'gtpd', qu: 'gwth', a: 'eiou', e: 'aiou', i: 'eauo', o: 'auei', u: 'oaei' };
+  const CF = { b: 'pdvm', p: 'btfh', d: 'tbgn', t: 'dpkf', g: 'kdjb', c: 'gtpd', k: 'gtpd', m: 'nbwp', n: 'mldt', f: 'vhsp', v: 'fbwm', h: 'fwrl', s: 'fpth', z: 'jvdg', j: 'gzdy', l: 'nrdw', r: 'lwnh', w: 'vrhm', y: 'jwlh', x: 'tkpd', ck: 'gtpd', qu: 'gwth', a: 'eiou', e: 'aiou', i: 'eauo', o: 'auei', u: 'oaei' };
   const SAME = { c: 'kq', k: 'cq', ck: 'ckq' };
+  /* 第七十四次（老師）：th（無聲）、s、z 只 差 這 一個 聲音 的 字 ＝ 不 同時 當 聽力 選項 */
+  const TWN = x => String(x).replace(/th|ss|zz|s|z/g, '§'), TWC = (a, b) => a !== b && TWN(a) === TWN(b);
   const words = W.map(x => x[0]).filter(parts);
   const l1 = [], l3 = [], zp = [];
   words.forEach((w, wi) => { const p = parts(w), au = auOf(w), zh = W[wi][1];
-    const one = words.filter(x => x !== w && (q => [q.i === p.i, q.v === p.v, q.e === p.e].filter(Boolean).length === 2)(parts(x)));
-    const same = words.filter(x => x !== w && one.indexOf(x) < 0 && parts(x).v === p.v);
+    const one = words.filter(x => x !== w && !TWC(x, w) && (q => [q.i === p.i, q.v === p.v, q.e === p.e].filter(Boolean).length === 2)(parts(x)));
+    const same = words.filter(x => x !== w && !TWC(x, w) && one.indexOf(x) < 0 && parts(x).v === p.v);
     let d = pickN(one, 3); d = d.concat(pickN(same, 3 - d.length));
     const G = [{ au: [au, .9], t: [[w, zh]] }];
     if (d.length === 3) l1.push(mk({ t: '<div class="vask">🎧 聽 ➜ 選 你 聽到 的 字</div><div class="vlsn">🔊 🔊</div>', o: [w].concat(d).map(esc), ot: [w].concat(d), ls: 1, gl: G, az: w + '（' + zh + '）', ae: w, why: '再 聽 一次：' + w, i: l1.length }));
@@ -195,7 +197,7 @@ function phonL() { const PH = require('../phonics/_ph.js'), W = require('../phon
   const near = (a, b) => { let n = 0; for (let k = 0; k < Math.max(a.length, b.length); k++) if (a[k] !== b[k]) n++; return n + Math.abs(a.length - b.length); };
   const bk = [];
   BWL.forEach(w => { const f = 'bk_' + w.replace(/ /g, '_') + '.mp3'; if (!fs.existsSync(path.join(ROOT, 'phonics', 'au', f))) return;
-    const d = BWL.filter(y => y !== w).map(y => [near(w, y) + (y[0] === w[0] ? -1 : 0), y]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]);
+    const d = BWL.filter(y => y !== w && !TWC(y, w)).map(y => [near(w, y) + (y[0] === w[0] ? -1 : 0), y]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]);
     bk.push(mk({ t: '<div class="vask">🎧 聽 ➜ 選 你 聽到 的 課本 單字</div><div class="vlsn">🔊 🔊</div>', o: [w].concat(d).map(esc), ot: [w].concat(d), ls: 1, gl: [{ au: ['../phonics/au/' + f, 1.1], t: [[w, BK.W[w].zh.replace(/ /g, '')]] }],
       az: w + '（' + BK.W[w].zh.replace(/ /g, '') + '）', ae: w, why: '再 聽 一次：' + w, i: bk.length })); });
   return { l1, l3, zp, bk }; }

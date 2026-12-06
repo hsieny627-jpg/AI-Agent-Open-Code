@@ -96,7 +96,7 @@ function endProg(ok,N,last,res,rk){const d=last==null?null:ok-last;
    '<div class="enext">'+(ok===N?'💯 全部 答對：你 已經 學會 了！':'💪 下一步：聽 錯 的 '+(N-ok)+' 個 字 ➜ 再 玩 一次，挑戰 '+N+' ／ '+N)+'</div>'}
 function rec(g){try{if(g.sent||!g.Q.length)return;g.sent=1;const gr=(typeof scGr==='function'&&scGr())||3;if(window.__PHREC)window.__PHREC.push({k:g.k,n:g.Q.length,set:'g'+gr+'gm_ph-'+g.k});
   if(typeof scLive!=='function'||!scLive())return;const fast=g.Q.reduce((t,x)=>t+x[3],0);
-  scQAdd({id:SCID,set:'g'+gr+'gm_ph-'+g.k,name:'🔤 自然發音｜'+(g.k==='q25'?'📝 拼音 25 題 闖關':GM[g.k].ic+' '+GM[g.k].nm),m:'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()})}catch(e){}}
+  scQAdd({id:SCID,set:'g'+gr+'gm_ph-'+g.k,name:'🔤 自然發音｜'+(g.k==='q25'?'📝 拼音 25 題 闖關':GM[g.k].ic+' '+GM[g.k].nm),m:g.Q.length>10?'g':'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()})}catch(e){}}
 function begin(sec,lead){gHud();G.lock=-1;G.t=timer(sec,()=>answer(false,lead()))}
 /* 每 個 字 的 資料：x（QW）、au、zh、idx */
 const inf=(x,o)=>Object.assign({x,w:x.w,au:x.c,idx:QI(x)},o||{});
@@ -118,7 +118,8 @@ function qVow(){const x=pickW(y=>y.on.length+y.co.length>=1&&(G.q<3?!y.long:true
   B().querySelectorAll('.pot').forEach(p=>{sdDrag(p,[cl],()=>pour(p));p.addEventListener('click',()=>{if(!p.classList.contains('drag')){cl.classList.remove('hint');void cl.offsetWidth;cl.classList.add('hint')}})});
   G.hk={ok:()=>pour(B().querySelector('.pot[data-v="'+vs+'"]')),no:()=>pour([].find.call(B().querySelectorAll('.pot'),p=>p.dataset.v!==vs))};begin(GM.mvow.T,()=>info);play1(x.c)}
 /* ══ 2 ⚔️ 聲音 結界（Monster Brawl）══ */
-function onNear(on){const all=[...new Set(QW.map(y=>y.on.join('')).filter(Boolean))];const sc=y=>(y[0]===on[0]?2:0)+(y.length===on.length?1:0)+(y.slice(-1)===on.slice(-1)?1:0);return SH(all.filter(y=>y!==on)).sort((a,b)=>sc(b)-sc(a)).slice(0,3)}
+const TZN=x=>String(x).replace(/th|ss|zz|s|z/g,'§'),TZC=(a,b)=>a!==b&&TZN(a)===TZN(b);   /* 第七十四次（老師）：th（無聲）、s、z 只 差 這 一個 聲音 的 ＝ 不 同時 當 聽力 選項 */
+function onNear(on){const all=[...new Set(QW.map(y=>y.on.join('')).filter(Boolean))];const sc=y=>(y[0]===on[0]?2:0)+(y.length===on.length?1:0)+(y.slice(-1)===on.slice(-1)?1:0);return SH(all.filter(y=>y!==on&&!TZC(y,on))).sort((a,b)=>sc(b)-sc(a)).slice(0,3)}
 /* 第六十四次（第六十一次 第 3 點：魔物 以前 走 一半 就 停 ＝ 假 的）➜ 魔物 從 四面 **一直 走 近**（走到 英雄 ＝ 時間 到）；點 魔物 ＝ 英雄 射 出 會 追蹤 的 魔法 彈，**飛 一段 時間** 才 打到（魔物 一直 在 動）；打 錯 ＝ 那 隻 衝 過來 撞 英雄 */
 function qOn(){const x=pickW(y=>y.on.length&&(G.q<2?y.ot.length>=1:y.ot.length>=2||Math.random()<.4));const on=x.on.join(''),O=SH([on].concat(onNear(on)));const info=inf(x,{tip:'字首 是 <b class="en">'+on+'</b>（'+x.ot.length+' 個 聲音）'});G.hp=G.hp==null?5:G.hp;
   B().innerHTML=reTag()+'<div class="gq">🔊 聽 ➜ 在 魔物 走到 你 以前，<b>點</b> 身上 是 <b>字首</b> 的 那 一隻</div><div class="arena brawl" id="ar" data-real="move"><div class="hp">'+'❤️'.repeat(G.hp)+'<span style="opacity:.25">'+'🖤'.repeat(5-G.hp)+'</span></div><div class="hero"><div class="aura"></div><div class="hcore">🧙</div></div></div>';B().appendChild(earBtn(x.c));
@@ -134,7 +135,7 @@ function qOn(){const x=pickW(y=>y.on.length&&(G.q<2?y.ot.length>=1:y.ot.length>=
 /* ══ 3 🧲 磁浮 打磚塊（Zorb Blitz）══ */
 function qCo(){const x=pickW(y=>y.co.length&&!y.mg);const co=x.co.join('');const all=[...new Set(QW.filter(y=>!y.mg).map(y=>y.co.join('')).filter(Boolean))];
   const sc=y=>(y[0]===co[0]?2:0)+(y.slice(-1)===co.slice(-1)?2:0)+(y.length===co.length?1:0);const HARD=a=>/^(th|s|ss|f|ff)$/.test(a);/* 第五十七次（老師）：path 的 th、pass 的 s 字尾 很 難 聽辨 ➜ th 不 跟 s ss f ff 一起 當 選項 */
-  const O=SH([co].concat(SH(all.filter(y=>y!==co&&!(HARD(co)&&HARD(y)&&(co==='th')!==(y==='th')))).sort((a,b)=>sc(b)-sc(a)).slice(0,5)));
+  const O=SH([co].concat(SH(all.filter(y=>y!==co&&!(HARD(co)&&HARD(y)&&(co==='th')!==(y==='th'))&&!TZC(y,co))).sort((a,b)=>sc(b)-sc(a)).slice(0,5)));
   const info=inf(x,{tip:'字尾 是 <b class="en">'+co+'</b>（'+x.ct.length+' 個 聲音）'});
   B().innerHTML=reTag()+'<div class="gq">🔊 聽 ➜ 打碎 寫著 <b>字尾</b> 的 磚塊</div><div class="arena zorb" id="ar"><div class="zh"><span>'+'❤️'.repeat(3)+'</span><b>'+String(G.score).padStart(5,'0')+'</b><span>第 '+(G.q+1)+' 關</span></div><div class="planet"></div><div class="wall en" style="grid-template-columns:repeat(3,1fr)">'+O.map(o=>'<button class="brick" data-o="'+o+'">'+o+'</button>').join('')+'</div><div class="paddle"><i></i></div><div class="ball" id="bl"></div></div>';B().appendChild(earBtn(x.c));
   const ar=$('#ar'),bl=$('#bl');bl.style.left=(ar.clientWidth/2-15)+'px';bl.style.top=(ar.clientHeight-70)+'px';bl.style.transition='left .35s,top .35s';
@@ -161,7 +162,7 @@ const TDP='M2 8 L30 8 L30 30 L60 30 L60 10 L85 10 L85 50 L40 50 L40 58',TDPT=[[2
 function tdMove(){const en=$('#en');if(!en)return;const L=[];let tot=0;for(let i=1;i<TDPT.length;i++){const d=Math.hypot(TDPT[i][0]-TDPT[i-1][0],TDPT[i][1]-TDPT[i-1][1]);L.push(d);tot+=d}const me=G,q=G.q;
   (function tk(){if(G!==me||G.q!==q||en.classList.contains('dead')||!G.t)return;const f=1-G.t.left();let d=f*tot,i=0;while(i<L.length-1&&d>L[i]){d-=L[i];i++}const a=TDPT[i],b=TDPT[i+1],k=Math.min(1,d/L[i]);en.style.left=(a[0]+(b[0]-a[0])*k)+'%';en.style.top=((a[1]+(b[1]-a[1])*k)/60*100)+'%';requestAnimationFrame(tk)})()}
 /* ══ 5 🥁 聲音 戰鼓 ══ */
-const CONF={b:'p',p:'b',d:'t',t:'d',m:'n',n:'m',s:'sh',sh:'s',th:'t',ch:'sh',ng:'n',k:'g',g:'k',f:'v',v:'f',l:'r',r:'l',ae:'eh',eh:'ih',ih:'ee',aa:'uh',uh:'aa',ai:'ee',ee:'ih',oa:'aa',ii:'ai',uu:'oa',z:'s',j:'ch',w:'r',h:'f',y:'ee',ks:'k',kw:'k',dh:'th'};
+const CONF={b:'p',p:'b',d:'t',t:'d',m:'n',n:'m',s:'sh',sh:'s',th:'t',ch:'sh',ng:'n',k:'g',g:'k',f:'v',v:'f',l:'r',r:'l',ae:'eh',eh:'ih',ih:'ee',aa:'uh',uh:'aa',ai:'ee',ee:'ih',oa:'aa',ii:'ai',uu:'oa',z:'v',j:'ch',w:'r',h:'f',y:'ee',ks:'k',kw:'k',dh:'th'};
 function seqOf(x){return x.ot.map(t=>[t,0]).concat([[x.vc,0]],x.ct.map(t=>[t,1]))}
 function rowHTML(S){return S.map(s=>tileHTML(s[0],s[1])).join('')}
 function qCnt(){const x=pickW(y=>G.q<2?y.n<=4:y.n>=4),S=seqOf(x);const n=S.length;let hits=0,step=1;
@@ -174,7 +175,7 @@ function qCnt(){const x=pickW(y=>G.q<2?y.n<=4:y.n>=4),S=seqOf(x);const n=S.lengt
   G.hk={ok:()=>{for(let k=0;k<n;k++)$('#dr').click();$('#cok').click();B().querySelectorAll('.trow')[O.indexOf(S)].click()},no:()=>{for(let k=0;k<n+1;k++)$('#dr').click();$('#cok').click()}};begin(GM.mcnt.T,()=>info);play1(x.c)}
 /* ══ 6 📜 咒語 卷軸（聽音 拼字）══ */
 const LCONF={b:'d',d:'b',p:'b',m:'n',n:'m',a:'e',e:'i',i:'e',o:'u',u:'o',sh:'s',s:'sh',th:'t',t:'th',ch:'sh',ng:'n',ck:'k',k:'ck',f:'v',v:'f',l:'r',r:'l',g:'k',x:'ks',ee:'ea',ea:'ee',ai:'ay',oa:'ow',ow:'oa',ay:'ai',w:'v',h:'f',j:'g',z:'s',y:'i',ss:'s',ll:'l',qu:'kw'};
-function qSpl(){const x=pickW(y=>G.q<2?y.n<=3:true),U=x.on.concat([x.v],x.co);const ex=SH(U.map(u=>LCONF[u]).filter(u=>u&&U.indexOf(u)<0)).slice(0,3);while(ex.length<3){const r=R(['b','d','p','m','n','s','t','a','e','i','o','u']);if(U.indexOf(r)<0&&ex.indexOf(r)<0)ex.push(r)}
+function qSpl(){const x=pickW(y=>G.q<2?y.n<=3:true),U=x.on.concat([x.v],x.co);const ex=SH(U.map(u=>LCONF[u]).filter(u=>u&&U.indexOf(u)<0&&!U.some(v=>TZC(u,v)))).slice(0,3);while(ex.length<3){const r=R(['b','d','p','m','n','s','t','a','e','i','o','u']);if(U.indexOf(r)<0&&ex.indexOf(r)<0&&!U.some(v=>TZC(r,v)))ex.push(r)}
   const tiles=SH(U.concat(ex));let put=[];const info=inf(x,{tip:x.w+' ＝ '+U.join(' ＋ ')+(x.mg?' ＋ e（不 唸）':'')});
   B().innerHTML=reTag()+'<div class="gq">🔊 聽 ➜ 照 聲音 的 順序 放 字母 塊</div><div class="scroll"><div class="slots" id="sl">'+U.map((u,k)=>'<div class="slot '+(k===x.on.length?'v0':'c0')+'" data-s="'+k+'"></div>').join('')+(x.mg?'<div class="slot f" style="color:#8C92A3;background:#E9E2CF">e</div>':'')+'</div></div><div class="opts">'+tiles.map((t,k)=>'<button class="op" data-k="'+k+'">'+t+'</button>').join('')+'</div>';B().appendChild(earBtn(x.c));
   const draw=()=>{B().querySelectorAll('#sl [data-s]').forEach((s,k)=>{s.textContent=put[k]!=null?tiles[put[k]]:'';s.classList.toggle('f',put[k]!=null)});B().querySelectorAll('.opts .op').forEach((b,k)=>b.style.visibility=put.indexOf(k)>=0?'hidden':'visible')};
@@ -318,10 +319,10 @@ function stgHelp(f,i){return f==='m'?'看到 沒 學 過 的 字 自己 會 唸�
 /* 課本 字 的 題目 */
 const ltrOf=s=>s.replace(/[.|]|!?=[a-z0-9]+|~|!/g,'');
 function bkFinal(w){const C=CHAIN[w];return {s:C[C.length-1][0],au:C[C.length-1][1]}}
-function bkNear(word){const v='aeiou',o=new Set(),sw={b:'d',d:'b',p:'b',t:'d',m:'n',n:'m',f:'v',s:'z',k:'g',g:'k',c:'k',h:'n',r:'l',l:'r',y:'j',w:'v',th:'t',sh:'s',ch:'sh'};
+function bkNear(word){const v='aeiou',o=new Set(),sw={b:'d',d:'b',p:'b',t:'d',m:'n',n:'m',f:'v',s:'sh',k:'g',g:'k',c:'k',h:'n',r:'l',l:'r',y:'j',w:'v',th:'t',sh:'s',ch:'sh'};
   for(let i=0;i<word.length;i++){if(v.indexOf(word[i])>=0){v.split('').filter(x=>x!==word[i]).forEach(x=>o.add(word.slice(0,i)+x+word.slice(i+1)))}}
   const f2=word.slice(0,2);if(sw[f2])o.add(sw[f2]+word.slice(2));if(sw[word[0]])o.add(sw[word[0]]+word.slice(1));const l=word.slice(-1);if(sw[l])o.add(word.slice(0,-1)+sw[l]);
-  o.delete(word);return SH([...o])}
+  o.delete(word);return SH([...o].filter(y=>!TZC(y,word)))}
 function boxL(b){return b.ch.filter(c=>!c.sil).map(c=>c.l).join('')}
 function bkMake(kind,w,pool){const F=bkFinal(w),S=parse(F.s),flat=[].concat(...S).filter(b=>b.type!=='g'),info={spec:F.s,au:F.au,w:ltrOf(F.s),zh:(BKZH[w]||'')},others=SH(pool.filter(x=>x!==w));
   if(kind==='bsp'){const O=SH([info.w].concat(bkNear(info.w).slice(0,2)));return {k:kind,q:'🔊 聽 ➜ 選 對 的 拼法',au:F.au,O,ans:info.w,key:kind+w,info:Object.assign(info,{tip:'聽 每 一個 聲音：'+patTxt(F.s)})}}
@@ -408,7 +409,7 @@ setTimeout(mInit,0);
 const SAME=c=>({tch:'ch',ck:'k',ll:'l',ss:'s',ff:'f',zz:'z'})[c]||c;
 function boQ(){const x=pickW(y=>y.co.length&&!y.mg);const co=x.co.join('');const all=[...new Set(QW.filter(y=>!y.mg).map(y=>y.co.join('')).filter(Boolean))];
   const sc=y=>(y[0]===co[0]?2:0)+(y.slice(-1)===co.slice(-1)?2:0)+(y.length===co.length?1:0),HARD=a=>/^(th|s|ss|f|ff)$/.test(a);
-  const O=SH([co].concat(SH(all.filter(y=>y!==co&&SAME(y)!==SAME(co)&&!(HARD(co)&&HARD(y)&&(co==='th')!==(y==='th')))).sort((a,b)=>sc(b)-sc(a)).slice(0,4)));
+  const O=SH([co].concat(SH(all.filter(y=>y!==co&&SAME(y)!==SAME(co)&&!(HARD(co)&&HARD(y)&&(co==='th')!==(y==='th'))&&!TZC(y,co))).sort((a,b)=>sc(b)-sc(a)).slice(0,4)));
   const info=inf(x,{tip:'字尾 是 <b class="en">'+co+'</b>（'+x.ct.length+' 個 聲音）'});
   B().innerHTML=reTag()+'<div class="gq">🔊 聽 ➜ 用 球 打碎 寫著 <b>字尾</b> 的 磚塊</div><div class="arena bo" id="ar"><canvas id="boc"></canvas><div class="bohint" id="boh">👆 拖 球拍 ＋ 往上 拉 瞄準 ➜ 放開 發射</div></div>';B().appendChild(earBtn(x.c));
   const ar=$('#ar'),cv=$('#boc'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=ar.clientWidth,Hh=ar.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr;cv.style.width=W+'px';cv.style.height=Hh+'px';cx.scale(dpr,dpr);

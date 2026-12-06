@@ -36,9 +36,10 @@ const realOf=()=>WORDS.map(x=>x[0]).filter(w=>VS().indexOf(parts(w).v)>=0&&ok(w)
 const pseOf=()=>PSEW.filter(w=>VS().indexOf(parts(w).v)>=0&&ok(w));
 const CO=['b','d','g','m','n','p','t','x'];
 function onOK(i,v){if(i==='c'||i==='g')return 'aou'.indexOf(v)>=0;if(i==='k')return 'ei'.indexOf(v)>=0;return true}
-const CF={b:'pd',d:'tb',p:'bt',t:'dp',m:'n',n:'m',g:'kd',k:'g',c:'g',f:'hp',s:'z',z:'s',h:'f',j:'g',l:'r',r:'l',w:'r',x:'kp'};
+const TSZ=c=>/^(th|s|ss|z|zz)$/.test(c),TSZX=(a,b)=>a!==b&&TSZ(a)&&TSZ(b),TWN=x=>String(x).replace(/th|ss|zz|s|z/g,'§'),TWC=(a,b)=>a!==b&&TWN(a)===TWN(b);   /* 第七十四次（老師）：th（無聲）、s、z 太 難 聽 出 差別 ＝ 聽力 題 不 同時 當 選項 */
+const CF={b:'pd',d:'tb',p:'bt',t:'dp',m:'n',n:'m',g:'kd',k:'g',c:'g',f:'hp',s:'f',z:'v',h:'f',j:'g',l:'r',r:'l',w:'r',x:'kp'};
 /* 跟 w 只 差 一個 音（母音、字首 或 字尾 換 成 容易 搞混 的）*/
-function near(w,n,realOnly){const p=parts(w),out=[];const add=x=>{if(x!==w&&out.indexOf(x)<0&&ok(x)&&(!realOnly||REAL[x]))out.push(x)};
+function near(w,n,realOnly){const p=parts(w),out=[];const add=x=>{if(x!==w&&out.indexOf(x)<0&&ok(x)&&!TWC(x,w)&&(!realOnly||REAL[x]))out.push(x)};
   SH(VS().filter(v=>v!==p.v)).forEach(v=>{if(onOK(p.i,v))add(p.i+v+p.e)});
   SH((CF[p.e]||'').split('')).forEach(e=>{if(CO.indexOf(e)>=0)add(p.i+p.v+e)});
   SH((CF[p.i]||'').split('')).forEach(i=>{if(onOK(i,p.v))add(i+p.v+p.e)});
@@ -50,7 +51,7 @@ function near(w,n,realOnly){const p=parts(w),out=[];const add=x=>{if(x!==w&&out.
    ③ 字尾 換 成「同 一個 地方 發音、但 方式 不同」：p／b ↔ m、t／d ↔ n、g ↔ d、x ↔ t（嘴型 一樣，耳朵 聽得 出 差別）*/
 const HARDV={a:'e',e:'ai',i:'e',o:'u',u:'o'};
 const CNEAR={b:'m',p:'m',m:'b',d:'n',t:'n',n:'d',g:'d',x:'t'};
-function slotNear(w){const p=parts(w),out=[];const okx=x=>x!==w&&out.indexOf(x)<0&&ok(x);
+function slotNear(w){const p=parts(w),out=[];const okx=x=>x!==w&&out.indexOf(x)<0&&ok(x)&&!TWC(x,w);
   const vs=SH(VS().filter(v=>v!==p.v&&HARDV[p.v].indexOf(v)<0&&!(p.i==='w'&&'ao'.indexOf(v)>=0&&'ao'.indexOf(p.v)>=0)&&onOK(p.i,v)));
   for(const v of vs){if(okx(p.i+v+p.e)){out.push(p.i+v+p.e);break}}
   const cs=SH([...(CNEAR[p.e]||'').split('').map(e=>p.i+p.v+e),...(CF[p.i]||'').split('').filter(i=>onOK(i,p.v)).map(i=>i+p.v+p.e)]);
@@ -166,7 +167,7 @@ function end(g){document.body.classList.remove('fever');const N=nq(g),fr=g.ok/N,
 const auOf=w=>BKW[w]?'bk_'+w.replace(/ /g,'_'):codeOf(w);
 /* 成績（老師看板）：g年級gm_ph-遊戲；一題 [答對, 0 對／1 錯／-1 時間到, 秒, 1 秒 內, 剩下 比例, 第幾題]；「題目」格式 ＝ 做完 5 題 就 算 練習 次數 */
 function rec(g){try{if(typeof scLive!=='function'||!scLive()||!g.Q.length||g.sent)return;g.sent=1;const fast=g.Q.reduce((t,x)=>t+x[3],0);
-  scQAdd({id:SCID,set:'g'+(g.k==='c25'&&g.gr?g.gr:scGr())+'gm_ph-'+g.k,name:'🔤 自然發音｜'+GM[g.k].ic+' '+GM[g.k].nm,m:'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});
+  scQAdd({id:SCID,set:'g'+(g.k==='c25'&&g.gr?g.gr:scGr())+'gm_ph-'+g.k,name:'🔤 自然發音｜'+GM[g.k].ic+' '+GM[g.k].nm,m:g.Q.length>10?'g':'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});
   if(window.__PHREC)window.__PHREC.push(g.k)}catch(e){}}
 /* 開始 一個 遊戲：先 登入（老師看板 要 記 名字）➜ 開場 ➜ 3 2 1 GO */
 function start(k,opt){opt=opt||{};if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();start(k,opt)});return}
@@ -248,7 +249,7 @@ function zhuQ(g){const w=R(Math.random()<.5?realOf():pseOf()),p=parts(w),U=unitT
   function pick(k){if(k!=null)$('#ops').children[k].classList.add(o[k].ok?'good':'wrong');answer(g,k!=null&&!!o[k].ok,k==null?null:'第 '+(k+1)+' 排',w,{tip:'<b>'+p.v+'</b> ＝ '+(PH.VOW[p.v].zh+(PH.VOW[p.v].sup||''))})}
   if(window.__PHAUTO)pick(o.findIndex(x=>window.__PHWRONG?!x.ok:x.ok))}
 /* ══ 🎈 字首音 氣球 ══ */
-function balQ(g){const w=R(realOf()),p=parts(w);g.w=w;const L=SH([p.i].concat(SH((CF[p.i]||'').split('').concat(SH(['b','m','s','h','r','l','f','t'])).filter((x,i,a)=>x!==p.i&&a.indexOf(x)===i)).slice(0,3)));
+function balQ(g){const w=R(realOf()),p=parts(w);g.w=w;const L=SH([p.i].concat(SH((CF[p.i]||'').split('').concat(SH(['b','m','s','h','r','l','f','t'])).filter((x,i,a)=>x!==p.i&&a.indexOf(x)===i&&!TSZX(x,p.i))).slice(0,3)));
   stage(g,'<div class="ask">🔊 聽 ➜ 戳破 <span class="k">第一個 字母</span> 的 氣球 <button class="say" id="rp">🔊 再 聽</button></div><div class="bsky" id="bs">'+L.map((x,k)=>'<button class="bal" data-l="'+x+'" style="left:'+(8+k*23)+'%;--c:'+['#FF4FA3','#3BE8FF','#FFD54A','#9B7BFF'][k]+';animation-delay:'+(-k*.7)+'s"><b>'+x+'</b><i></i></button>').join('')+'</div><div class="word0 sm">'+'<span class="wd"><span id="bi">_</span>'+p.v+p.e+'</span></div>',GM.bal.T,()=>pk(null));
   const play=()=>say(codeOf(w));play();$('#rp').onclick=play;$('#bs').onclick=e=>{const b=e.target.closest('.bal');if(b)pk(b)};
   function pk(b){if(b){b.classList.add(b.dataset.l===p.i?'popd':'shake');if(b.dataset.l===p.i)$('#bi').textContent=p.i}answer(g,!!b&&b.dataset.l===p.i,b?b.dataset.l:null,w,{yours:b?b.dataset.l+p.v+p.e:null,tip:b&&b.dataset.l!==p.i?'開頭：<s>'+b.dataset.l+'</s>'+cue(b.dataset.l)+' ➜ <b>'+p.i+'</b>'+cue(p.i):''})}
@@ -263,7 +264,7 @@ function vowQ(g){const w=R(realOf()),p=parts(w);g.w=w;const V=VS();
     noRun:async f=>{await say('s_'+PH.vowCode(VOWS[p.v]));await wait(300);if(v&&v!==p.v){await say('s_'+PH.vowCode(VOWS[v]));await wait(300)}await blend(f.querySelector('.lt'),w)}})}
   if(window.__PHAUTO)pk(window.__PHWRONG?V.find(x=>x!==p.v):p.v)}
 /* ══ 🎯 尾音 狙擊 ══ */
-function endQ(g){const w=R(realOf()),p=parts(w);g.w=w;const E=SH([p.e].concat((CF[p.e]||'').split('').filter(x=>CO.indexOf(x)>=0&&x!==p.e)).concat(SH(CO.filter(x=>x!==p.e))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,LV===1?3:4));
+function endQ(g){const w=R(realOf()),p=parts(w);g.w=w;const E=SH([p.e].concat((CF[p.e]||'').split('').filter(x=>CO.indexOf(x)>=0&&x!==p.e)).concat(SH(CO.filter(x=>x!==p.e&&!TSZX(x,p.e)))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,LV===1?3:4));
   stage(g,'<div class="ask">🔊 聽 ➜ <span class="k">最後 一個 音</span> 是 哪 一個？（瞄準 打下來）<button class="say" id="rp">🔊 再 聽</button></div><div class="word0 sm"><span class="wd">'+p.i+'<span class="v">'+p.v+'</span><span class="gap" id="eg">?</span></span></div><div class="tgts" id="tg">'+
    E.map(x=>'<button class="tgt" data-e="'+x+'"><span class="ring"></span><b>'+x+'</b><small>'+(CUE[x]?CUE[x].split('、')[0]:'')+'</small></button>').join('')+'</div>',GM.end.T,()=>pk(null));
   const play=()=>say(codeOf(w));play();$('#rp').onclick=play;$('#tg').onclick=e=>{const b=e.target.closest('.tgt');if(b)pk(b)};
@@ -347,7 +348,7 @@ const GM={
       直、橫、斜 三格 連 一線 ＝ ⭕ 連線 ＋150；🎲 先 擲 骰子 決定 誰 先；8 回合 */
 function ynQ(g){const W=realOf();let T,w,yes=Math.random()<.5,tries=0;
   do{T=R(W.map(x=>parts(x).i).filter((x,i,a)=>a.indexOf(x)===i));const sameW=W.filter(x=>parts(x).i===T),cf=(CF[T]||'').split(''),near=W.filter(x=>cf.indexOf(parts(x).i)>=0);
-    w=yes?R(sameW):(near.length?R(near):R(W.filter(x=>parts(x).i!==T)));tries++}while((!w||g.used&&g.used.indexOf(w)>=0&&tries<30));
+    w=yes?R(sameW):(near.length?R(near):R(W.filter(x=>parts(x).i!==T&&!TSZX(parts(x).i,T))));tries++}while((!w||g.used&&g.used.indexOf(w)>=0&&tries<30));
   (g.used=g.used||[]).push(w);g.w=w;const p=parts(w);yes=p.i===T;
   stage(g,'<div class="ask">🔊 聽 ➜ 這個 字 的 <span class="k">開頭</span> 是 <b class="yt">'+T+'</b> 嗎？ <button class="say" id="rp">🔊 再 聽</button></div>'+
    '<div class="ynT"><span class="ynL">'+T+'</span><small>'+(CUE[T]?CUE[T].split('、')[0]:'')+'</small></div><div class="ynF"><div class="ynC fly">🔊<b>? ? ?</b></div></div>'+
@@ -359,7 +360,7 @@ function ynQ(g){const W=realOf();let T,w,yes=Math.random()<.5,tries=0;
   if(window.__PHAUTO)pk(window.__PHWRONG?!yes:yes)}
 function twinQ(g){const W=realOf(),foc=Math.random()<.65?'i':'v',same=Math.random()<.5;let a,b,t=0;
   do{a=R(W);const pa=parts(a);if(same)b=R(W.filter(x=>x!==a&&parts(x)[foc]===pa[foc]));
-    else{const cf=foc==='i'?(CF[pa.i]||'').split(''):VS().filter(v=>v!==pa.v),near=W.filter(x=>cf.indexOf(parts(x)[foc])>=0&&(foc==='i'?parts(x).v===pa.v:true));b=near.length?R(near):R(W.filter(x=>parts(x)[foc]!==pa[foc]))}t++}while(!b&&t<30);
+    else{const cf=foc==='i'?(CF[pa.i]||'').split(''):VS().filter(v=>v!==pa.v),near=W.filter(x=>cf.indexOf(parts(x)[foc])>=0&&(foc==='i'?parts(x).v===pa.v:true));b=near.length?R(near):R(W.filter(x=>parts(x)[foc]!==pa[foc]&&!TSZX(parts(x)[foc],pa[foc])))}t++}while(!b&&t<30);
   g.w=a;const pa=parts(a),pb=parts(b),sm=pa[foc]===pb[foc],what=foc==='i'?'開頭':'中間 母音';
   stage(g,'<div class="ask">🔊 聽 A 和 B ➜ <span class="k">'+what+'</span> 的 聲音 一樣 嗎？</div><div class="twn"><button class="twc" id="ta"><i>A</i>🔊<b>? ? ?</b></button><span class="twv">'+(foc==='i'?'▢ ? ?':'? ▢ ?')+'</span><button class="twc" id="tb"><i>B</i>🔊<b>? ? ?</b></button></div>'+
    '<div class="ynB"><button class="ynb y" data-y="1">⭕ 一樣</button><button class="ynb n" data-y="0">❌ 不一樣</button></div>',GM.twin.T,()=>pk(null));
@@ -590,7 +591,7 @@ function blocksOf(w){return [].concat(...bkWords(bkInfo(w)).map(I=>I.S.length>1?
    橫條 顏色 ＝ 提示：紅 ＝ 母音、粉紅 ＝ 兩個 母音、水藍 ＝ th sh ch ng、灰 ＝ 不 發音（也 要 拼 出來）。
    鍵盤 ＝ 這個 字 的 字母 ＋ 容易 搞混 的 字母（b／d／p、m／n、a／e、e／i、o／u）；放錯 ＝ 那 一格 抖 一下、不 放 進去；同 一格 錯 2 次 ＝ 正確 字母 閃 一下（鷹架）。
    研究：拼字 練習 讓 學生 把 聲音 對到 字母（phoneme–grapheme mapping）對 拼讀 有 中 等 以上 效果（Graham & Santangelo 2014 後設分析 https://doi.org/10.1007/s11145-014-9517-0 ；這次 沒有 打開 原文 核對 數字）*/
-const CONF={b:'dp',d:'bt',p:'bq',m:'n',n:'mu',a:'e',e:'ia',i:'e',o:'ua',u:'o',t:'d',g:'q',h:'n',r:'l',l:'r',s:'z',c:'k',k:'c',y:'i',w:'v',f:'v',v:'f'};
+const CONF={b:'dp',d:'bt',p:'bq',m:'n',n:'mu',a:'e',e:'ia',i:'e',o:'ua',u:'o',t:'d',g:'q',h:'n',r:'l',l:'r',s:'f',c:'k',k:'c',y:'i',w:'v',f:'v',v:'f'};
 function bkSpQ(g){const w=bkPick(g),x=BOOK.W[w];g.w=w;const letters=w.replace(/ /g,'').split('');
   const ex=[];letters.forEach(c=>(CONF[c]||'').split('').forEach(z=>{if(z&&letters.indexOf(z)<0&&ex.indexOf(z)<0)ex.push(z)}));
   const keys=SH([...new Set(letters)].concat(SH(ex).slice(0,Math.max(3,8-new Set(letters).size))));
@@ -715,5 +716,5 @@ document.addEventListener('click',e=>{const rx=e.target.closest('[data-rx]');if(
 $$('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md===MD));$('#mdNo').classList.toggle('on',BT.no);
 lobby();crInit();{const sb=document.getElementById('scbar');if(sb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--sbh',(sb.hidden?0:sb.offsetHeight)+'px')).observe(sb)}{const m=/[?&]c25=([34])/.exec(location.search);if(m&&!/[?&]live=/.test(location.search))c25Start(+m[1])}{const b=/[?&]book=([34])/.exec(location.search);if(b)bridgeOpen(null,+b[1])}
 window.__phNo=noPage;   /* 量測 用（第七十三次 紅底／金黃底）*/
-window.PHG={cxOpen:cxOpen,BOOK:BOOK,get G(){return G},sOf:sOf,ESTOP:ESTOP,stepTxt:stepTxt,GM:GM,start:start,lobby:lobby,lessonOpen:lessonOpen,bridgeOpen:bridgeOpen,c25Start:c25Start,crGo:()=>CRP&&CRP.go&&CRP.go(),bkInfo:bkInfo,bkOrder:bkOrder,slotNear:slotNear,phAu:phAu,HARDV:HARDV,CNEAR:CNEAR,C25A:C25A,C25B:C25B,ITEMS:ITEMS,BWL:BWL,codeOf:codeOf,near:near,realOf:realOf,pseOf:pseOf};
+window.PHG={near:near,CF:CF,cxOpen:cxOpen,BOOK:BOOK,get G(){return G},sOf:sOf,ESTOP:ESTOP,stepTxt:stepTxt,GM:GM,start:start,lobby:lobby,lessonOpen:lessonOpen,bridgeOpen:bridgeOpen,c25Start:c25Start,crGo:()=>CRP&&CRP.go&&CRP.go(),bkInfo:bkInfo,bkOrder:bkOrder,slotNear:slotNear,phAu:phAu,HARDV:HARDV,CNEAR:CNEAR,C25A:C25A,C25B:C25B,ITEMS:ITEMS,BWL:BWL,codeOf:codeOf,near:near,realOf:realOf,pseOf:pseOf};
 })();

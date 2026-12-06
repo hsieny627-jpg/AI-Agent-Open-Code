@@ -186,7 +186,7 @@ var VS = (function () {
   function send() { if (!S || S.sent) return false; S.sent = 1; var any = false;
     S.side.forEach(function (sd) { if (!sd || !sd.Q.length) return; any = true;
       LS.s('vs_h_' + sd.id, LS.g('vs_h_' + sd.id, []).concat([[acc(sd), gp(sd)]]).slice(-10));
-      try { if (typeof scQAdd === 'function' && typeof SCON !== 'undefined' && SCON) scQAdd({ id: sd.id, set: setKey(), name: '⚔️ 左右 對戰｜' + (TOPIC ? TOPIC.nm : '⚔️ 左右 對戰 專用題') + '｜' + MODE[S.vm], m: 'q', qs: sd.Q, raw: gp(sd), fix: sd.lr, mp: 0, mw: 0,
+      try { if (typeof scQAdd === 'function' && typeof SCON !== 'undefined' && SCON) scQAdd({ id: sd.id, set: setKey(), name: '⚔️ 左右 對戰｜' + (TOPIC ? TOPIC.nm : '⚔️ 左右 對戰 專用題') + '｜' + MODE[S.vm], m: sd.Q.length > 10 ? 'g' : 'q', qs: sd.Q, raw: gp(sd), fix: sd.lr, mp: 0, mw: 0,
         sec: Math.round((Date.now() - S.t0) / 1000), src: 'school', dev: typeof SCDEV !== 'undefined' ? SCDEV : '', lc: 1, u: sd.id + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() }); } catch (e) { }
       if (window.__VSREC) window.__VSREC.push({ id: sd.id, set: setKey(), n: sd.Q.length, raw: gp(sd), fix: sd.lr }); });
     return any; }

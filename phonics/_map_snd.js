@@ -1,3 +1,4 @@
+const TSZK=['th','s','z'];
 /* ══ 2026-11-19 第六十二次 老師 2-(3)：🔤 字母 和 聲音（44 音 字卡）＝ 拼音 地圖 的 地基 ══
  * 老師：學生 操作 字首／字中／字尾 以前，一定 要 非常 熟悉 每 一個 字母 的 聲音 ↔ 字母（看 e ➜ 唸 ㄝ；聽 一 ➜ ea、ee、e_e）。
  * 每 一張 母音 字卡、子音 字卡 ＝ 一部 秒懂 動畫（照 老師 SoR 44 音 投影片：上面 注音 方塊、下面 字母、b_d 例字）；
@@ -92,7 +93,7 @@ function sdPool(ti){const t=SND.TH[ti];return (t.items.length?t.items:SND.ALL.ma
 function sdPick(ti){G.sdr=G.sdr||[];const k=G.sdr.findIndex(r=>r.at<=G.q);if(k>=0){G.re=1;return G.sdr.splice(k,1)[0].x}G.re=0;const L=sdPool(ti);let x;for(let i=0;i<6;i++){x=R(L);if(x!==G.sdl)break}G.sdl=x;return x}
 function sdInfo(x,yours){return {spec:x.ex[0],au:x.ex[1],zh:'',idx:x.i,yours,tip:'<b>'+sdZy(x)+'</b> ＝ <span class="en">'+x.sp.join('、')+'</span>　👄 '+x.cue,sdx:x}}
 function sdAns(ok,x,yours){if(!ok&&!G.re&&G.q<(G.N||NQ)-1){G.sdr=G.sdr||[];G.sdr.push({x,at:G.q+2})}answer(ok,sdInfo(x,ok?undefined:yours))}
-function sdDist(x,n){const own=new Set(x.sp);let L=[];x.cf.forEach(k=>SND.BY[k].sp.forEach(s=>{if(!own.has(s)&&L.indexOf(s)<0)L.push(s)}));
+function sdDist(x,n){const own=new Set(x.sp);if(TSZK.indexOf(x.k)>=0)TSZK.forEach(k=>{if(k!==x.k&&SND.BY[k])SND.BY[k].sp.forEach(t=>own.add(t))});['ss','zz'].forEach(t=>{if(TSZK.indexOf(x.k)>=0)own.add(t)});let L=[];x.cf.forEach(k=>SND.BY[k].sp.forEach(s=>{if(!own.has(s)&&L.indexOf(s)<0)L.push(s)}));
   SND.ALL.filter(y=>y.v===x.v&&y!==x&&!y.weak).forEach(y=>y.sp.forEach(s=>{if(!own.has(s)&&L.indexOf(s)<0)L.push(s)}));return L.slice(0,Math.max(n,3)).slice(0,n)}
 function sdQ(ti){const t=SND.TH[ti],x=sdPick(ti);return ({sort:sdSort,catch:sdCatch,shoot:sdShoot,pick:sdPickG})[t.g](x,ti)}
 /* 拖 的 共用：手指／滑鼠 拖 一個 東西，放開 時 回傳 碰到 的 目標 */
@@ -152,7 +153,7 @@ const SGI={card:['🃏','聽音 卡牌 對決','點 對 的 卡 ➜ 卡牌 飛 �
 function sgN(gi){const g=SND.GS[gi];return g.rev===2?24:Math.max(10,g.items.length+1)}
 SND.GS.forEach((g,i)=>['b','a'].forEach(l=>{if(!SGI[g.g])return;const s=SGI[g.g];GM['sc'+g.id+l]={N:sgN(i),ic:s[0],nm:'44 音 第 '+(i+1)+' 關 '+SCL[l]+'｜'+s[1],goal:g.n+(l==='b'?'：聽 ➜ 選 注音＋字母':'：聽 ➜ 只 看 字母 選'),how:'🔊 聽 一個 聲音 ➜ '+s[2]+(l==='b'?'（上面 有 注音 和 字母）':'（只 有 字母）'),T:s[3],q:()=>(g.g==='card'?scQ:SGQ[g.g])(i,l)};
   GREV['sc'+g.id+l]=['sndS'+i,g.rev===2?'全部 母音 都 分 得 出來 ＝ 看 到 任何 字 都 唸 得 出 母音':g.rev?'學過 的 混 在 一起 也 分 得 出來 ＝ 真的 記住 了':'聽到 聲音 就 想到 字母 ＝ 拼字、唸 字 的 地基']}));
-function scConf(a,b,l){if(a===b)return true;if(l==='a'&&a.sp.some(s=>b.sp.indexOf(s)>=0))return true;if(l==='b'&&sdZy(a)===sdZy(b))return true;return false}
+function scConf(a,b,l){if(a===b)return true;if(TSZK.indexOf(a.k)>=0&&TSZK.indexOf(b.k)>=0)return true;   /* 第七十四次（老師）：th（無聲）、s、z 太 難 聽 出 差別 ＝ 不 同時 當 選項 */if(l==='a'&&a.sp.some(s=>b.sp.indexOf(s)>=0))return true;if(l==='b'&&sdZy(a)===sdZy(b))return true;return false}
 function scPickX(gi){const L=SND.GS[gi].items.map(k=>SND.BY[k]);G.sdr=G.sdr||[];const k=G.sdr.findIndex(r=>r.at<=G.q);if(k>=0){G.re=1;return G.sdr.splice(k,1)[0].x}G.re=0;
   if(!G.scq||!G.scq.length){G.scq=SH(L);if(G.sdl&&G.scq[0]===G.sdl)G.scq.push(G.scq.shift())}const x=G.scq.shift();G.sdl=x;return x}
 function scOpts(x,gi,l){const NN=G.N||10,n=G.q<Math.round(NN*.3)?2:G.q<Math.round(NN*.6)?3:4,L=SND.GS[gi].items.map(k=>SND.BY[k]).filter(y=>!scConf(x,y,l)&&!L0(y)),cf=SH(L.filter(y=>x.cf.indexOf(y.k)>=0)),far=SH(L.filter(y=>x.cf.indexOf(y.k)<0&&y.v===x.v));
@@ -187,3 +188,4 @@ function scRoute(){const h=$('#scRoute');if(!h)return;const card=(g,i)=>{if(!SGI
   '<div class="scgh">🔵 子音</div><div class="scrs">'+SND.GS.map((g,i)=>[g,i]).filter(z=>!z[0].items.every(k=>SND.BY[k].v)).map(z=>card(z[0],z[1])).join('')+'</div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scg]');if(b)start('sc'+b.dataset.scg)});
 const sdTab0=sdTab;sdTab=function(){sdTab0();scRoute()};
+window.PHTSZ={onNear:onNear,bkNear:bkNear,scConf:scConf,sdDist:sdDist,SND:SND};   /* 第七十四次 量測 用（phonics/_verify_74.js）*/
