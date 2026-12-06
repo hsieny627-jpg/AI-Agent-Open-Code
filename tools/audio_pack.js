@@ -61,6 +61,9 @@ function pack(o) {
   }
   /* 要記住「實際唸的文字」的：有重音記號、照音標唸、或 speak 換過文字的（2026-10-04：she ➜ She.）；換了文字就重做 */
   const keep3 = k => marked(want[k]) || want[k][0] === '§' || SPOKE.has(k);
+  /* 2026-12-06：上一次 做到 一半 被 停掉（檔案 做好 了，查表 還沒 寫）➜ 檔案 在 就 直接 收 回來，不 重做（只 收 不用 記 文字 的） */
+  Object.keys(want).forEach(k => { const f = path.join(dir, fname(k) + '.mp3'); if (!old[k] && !keep3(k) && fs.existsSync(f) && fs.statSync(f).size > 500) {
+    try { const d = parseFloat(cp.execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString()); if (d > 0) old[k] = [fname(k) + '.mp3', Math.round(d * 1000) / 1000]; } catch (e) {} } });
   const todo = Object.keys(want).filter(k => !(old[k] && old[k][0] === fname(k) + '.mp3' && fs.existsSync(path.join(dir, old[k][0])) &&
     ((!keep3(k) && old[k][2] === undefined) || old[k][2] === want[k] ||   /* 2026-10-10：以前有記號（/）、現在拿掉的也要重做 */
     (old[k][2] === undefined && SPOKE.has(k)))));   /* 舊的 speak 檔（LEGO ➜ Lego）不重做；要重做就刪掉那一個 mp3 */
