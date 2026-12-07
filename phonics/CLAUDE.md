@@ -3,6 +3,14 @@
 > 2026-11-12 第四十七次 第 2 點：老師 的 Phonics Master（原本 在 claude.ai 字卡 頁 https://claude.ai/artifact/PBkfDY3omYxT4VYRMaH4Yw）加進 網站。
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+## 2026-12-07 第七十七次（先讀 `g4l34/2026-12-07_第七十七次_計畫.md`）
+| 項目 | 做法 |
+|---|---|
+| 老師 錄音 9 個 | `tools/ph_fix77.py` ➜ s_ai s_ng s_zh s_v s_eh s_ou s_z s_yu s_w（舊 的 `listen/2026-12-07_P77/v76/`）|
+| 44 音 | 刪 第二個 ㄜ（`ax`）＝ 45 部；刪「接住 每 一種 拼法」；嘴巴 提示 等 老師 |
+| 字卡 對齊 | `_map_snd.js` `sdAlign`：例字 的 那個 字母 對準 上面 拼法（ㄝ ➜ e ➜ bed）；點 例字 字母 ＝ 唸 音素＋金框 |
+| `map.html?play=遊戲` | 直接 試玩（不 登入、不 記 成績 `__PHPREV`）；預覽 頁 `listen/2026-12-07_C77/`（`node tools/pm_preview.js`、量測 `node tools/verify_pm_preview.js`）|
+
 ## 2026-12-06 第七十四次
 | 老師 | 做法 |
 |---|---|

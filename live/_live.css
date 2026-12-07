@@ -563,7 +563,7 @@ body.tshk{animation:tshk .45s linear 2}@keyframes tshk{25%{transform:translate(4
 /* 2026-10-27 第三十二次：課堂複習／25、50 題 進行中：誰 已經 連上（📱）、誰 開始 作答（✍️）；還沒 人 ＝ 大字 提醒 掃 QR */
 .crjn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px;padding:10px 14px;border-radius:18px;background:#0F2A1C;border:2px solid #2BD46A88}
 .crjt{font-size:clamp(22px,2.2vw,30px);font-weight:900;margin-right:6px}.crjt b{color:#7BF0A8;font-size:1.3em}
-.crj{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:44px;padding:0 10px;border-radius:12px;background:#1E3A2A;border:2px solid #2BD46A;font-size:clamp(20px,1.8vw,26px);font-weight:900}.crj.ok{background:#2BD46A;color:#06301A}
+.crj{display:inline-flex;align-items:center;justify-content:center;min-width:76px;height:60px;padding:0 12px;border-radius:14px;background:#1E3A2A;border:3px solid #2BD46A;font-size:clamp(28px,2.4vw,38px);font-weight:900}.crj.ok{background:#2BD46A;color:#06301A}
 .crjh{font-size:clamp(22px,2.2vw,30px);font-weight:900;color:#FFE07A}
 .crxb{border-color:#FFD54A!important}
 
@@ -735,9 +735,11 @@ body.host #hlob .lobr{padding-top:62px}   /* 右上角〔🏠 總首頁〕〔老
 .who{margin:10px auto;padding:10px 14px;border-radius:18px;border:3px solid #3C5598;background:#0E1533;max-width:1180px}.who.all{border-color:#4ADE80;box-shadow:0 0 30px rgba(74,222,128,.45)}
 .whoh{font-size:clamp(24px,2.4vw,34px);font-weight:900;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.whoh b{color:#5BE38C;font-size:1.3em}
 .whobar{flex:1;min-width:160px;height:18px;border-radius:9px;background:#22305F;overflow:hidden}.whobar i{display:block;height:100%;background:linear-gradient(90deg,#22C55E,#86EFAC);transition:width .6s}
-.whog{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:10px}
-.ws{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:14px;border:3px dashed #3C4A80;color:#6B7499;background:#0B1028}.ws b{font-size:28px;line-height:1}.ws img{width:34px;height:34px;object-fit:contain}.ws small{font-size:16px;min-height:1.1em}
-.ws.on{border:3px solid #4ADE80;background:linear-gradient(180deg,#16A34A,#0F5132);color:#fff}.ws.nw{animation:wsin .7s cubic-bezier(.2,1.6,.4,1)}@keyframes wsin{0%{transform:translateY(-40px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.whog{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:12px}
+/* 第七十七次 老師 1(2)：號碼、名字 方格 放大，一眼 看出 誰 登入 了 */
+.ws{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;border-radius:16px;border:3px dashed #3C4A80;color:#58618A;background:#0B1028;opacity:.75}.ws b{font-size:46px;line-height:1}.ws img{width:40px;height:40px;object-fit:contain}.ws small{font-size:24px;font-weight:900;min-height:1.1em;white-space:nowrap}
+.ws.on{opacity:1}
+.ws.on{border:4px solid #4ADE80;background:linear-gradient(180deg,#16A34A,#0F5132);color:#fff}.ws.nw{animation:wsin .7s cubic-bezier(.2,1.6,.4,1)}@keyframes wsin{0%{transform:translateY(-40px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
 .whoall{margin-top:10px;font-size:clamp(28px,3vw,42px);font-weight:900;color:#0B1236;background:linear-gradient(90deg,#FFD54A,#5BE38C,#FFD54A);background-size:200% 100%;border-radius:16px;padding:8px 14px;text-align:center;animation:whoall 1.4s ease-in-out 4}@keyframes whoall{50%{background-position:100% 0;transform:scale(1.03)}}
 .whowait{margin-top:8px;font-size:22px;color:#FFE07A}
 button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 40px #5BE38C!important}@keyframes allgo{50%{transform:scale(1.1)}}
@@ -762,6 +764,10 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 /* 2026-11-18 第六十次：🗺️ 拼音 地圖 遊戲（pm）選 一個 遊戲 */
 .pmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
 .pmb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:72px;padding:8px 14px;border-radius:18px;border:3px solid rgba(255,255,255,.25);background:#14183A;color:#fff;text-align:left;cursor:pointer}
+.pms{display:flex;flex-direction:column;gap:12px;margin:10px 0}.pmst{border:3px solid #3C5598;border-radius:18px;padding:8px 12px;background:#0E1533}
+.pmsh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.pmsh b{font-size:26px;color:#FFE07A}.pmsh small{font-size:19px;color:#BFD0FF}.pmsn{font-size:30px;font-weight:900;color:#fff;background:#3C5598;border-radius:50%;min-width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center}
+.pmb2{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:16px;background:#14183A;border:2px solid rgba(255,255,255,.18)}.pmbh b{font-size:20px;color:#fff;display:block}.pmbh small{font-size:16px;color:#BFD0FF}.pmbb{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pmbb .pmb{min-height:56px}
+.pmold{margin-top:4px;font-size:20px;color:#BFD0FF}.pmold summary{cursor:pointer;min-height:48px;display:flex;align-items:center}
 .pmb b{font-size:22px}.pmb small{font-size:17px;color:#BFD0FF}.pmb.on{background:#FFD54A;color:#2A1B00;border-color:#fff}.pmb.on small{color:#5A3B00}
 
 /* 2026-12-05 第七十二次 D：🔎 搜尋＋📁 資料夾 */

@@ -111,6 +111,7 @@ body.reduce .tqdone i{display:none}
 .tqlive{font-size:clamp(16px,2.6vh,24px);font-weight:700;color:var(--ok);white-space:nowrap}
 .tqshow{font-size:clamp(34px,7vh,72px);font-weight:700;text-align:center;line-height:1.2;color:#fff}
 .tqq{font-size:clamp(23px,4.4vh,44px);font-weight:700;text-align:center;line-height:1.3}
+.tqqz{font-size:clamp(18px,2.8vh,28px);font-weight:700;color:#B8C6E6;text-align:center;line-height:1.3;margin-top:-.2em}
 .tqq .em,.tqshow .em{color:var(--gold)}
 .tqsub{font-size:clamp(18px,3vh,28px);color:#CFCFCF;text-align:center;font-weight:700}
 .tqear{background:#0F2236;border:2px solid var(--acc);color:#fff;border-radius:999px;font-family:inherit;font-weight:700;
@@ -164,6 +165,8 @@ var TQK={read:'👀 認讀',listen:'🎧 聽力',zh2en:'🀄 ➜ 🔤 看中文�
 var tqQ=null,tqN=0,tqT=15,tqLeft=15,tqTick=null,tqScore=0,tqOK=0,tqBusy=false,tqKey='',tqHist=[];
 function tqSet(){if(!TQD)return null;var tb=TABM[TCUR];if(!tb)return null;var s=TQD[TCUR];return tb.sub?(s?s[LCUR]:null):s}
 function tqHas(){return !!tqSet()}
+/* 2026-12-07 第七十七次：題數 照 這 一組 真的 有 幾 題（「小心 陷阱」分頁 刪 掉，它 的 5 題 併 進 前 一個 分頁 ＝ 10 題）；其他 網站 一樣 是 5 */
+function tqCnt(){var s=tqSet();return s&&s.length?s.length:5}
 /* 2026-10-09（E16～E20）：這個分頁（這一級）講完了沒有 ＝ 有沒有看到最後一張卡；這台平板記住 */
 var TQSEEN=store('tqseen_'+TQPAGE)||{};
 function tqSk(){return TCUR+'_'+LCUR}
@@ -176,7 +179,7 @@ function tqFin(){stopPlay();sayStop();
     cf+='<i style="--cc:'+CC[n%5]+';--x:'+Math.round(Math.cos(a)*d*1.5)+'px;--y:'+Math.round(Math.sin(a)*d)+'px;--r:'+Math.round(Math.random()*720-360)+'deg;--d:'+(0.95+Math.random()*.15).toFixed(2)+'s"></i>'}
   $('#rvbox').innerHTML='<div class="tqfin"><div class="tqdone" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="c" cx="60" cy="60" r="52"/><path class="k" d="M35 62 L53 80 L87 43"/></svg>'+cf+'</div>'+
    '<h2>完成</h2><button class="tqen" id="tqEn">All done!</button><div class="tqsub">'+esc(tqNm())+'</div>'+
-   '<div class="rvbtns"><button class="go" id="tqDo">📝 做 5 題複習</button>'+(nxt?'<button class="go" id="tqNext">➡ 下一個主題</button>':'')+'</div>'+
+   '<div class="rvbtns"><button class="go" id="tqDo">📝 做 '+tqCnt()+' 題複習</button>'+(nxt?'<button class="go" id="tqNext">➡ 下一個主題</button>':'')+'</div>'+
    '<button id="tqBack">🃏 回到字卡</button></div>';
   clearTimeout(tqFin.t);tqFin.t=setTimeout(tqSayDone,1100)}   /* ✔ 畫好、彩帶噴出來的時候唸 All done!（點英文可以再聽） */
 function tqSayDone(){var b=$('#tqEn');if(!b||!document.body.classList.contains('tqon'))return;b.classList.remove('spk');void b.offsetWidth;b.classList.add('spk');say('All done!')}
@@ -195,7 +198,7 @@ function tqOpen(){
   tqKey='tq_'+TQPAGE+'_'+TCUR+'_'+LCUR;tqHist=store(tqKey)||[];
   $('#rv').classList.add('on');document.body.classList.add('tqon');
   /* 開場：秒懂說明（會動的時間條 ＋ 會往下掉的分數） */
-  $('#rvbox').innerHTML='<div class="tqintro"><h2>📝 複習題 5 題</h2><div class="tqsub">'+esc(tqNm())+'</div>'+
+  $('#rvbox').innerHTML='<div class="tqintro"><h2>📝 複習題 '+tqCnt()+' 題</h2><div class="tqsub">'+esc(tqNm())+'</div>'+
    '<div class="tqrow"><span>⏱ 每題 <b style="color:var(--gold)">15</b> 秒</span><span style="color:#9E9E9E">（👀 認讀 20 秒）</span></div>'+
    '<div class="tqrow"><span>✅ 答對</span><span>＋</span><span>⚡ 愈快</span><span>＝</span><span>🏆 分數愈高</span></div>'+
    '<div class="tqdemo"><i></i></div><div class="tqdn" id="tqdn">1000</div>'+
@@ -218,13 +221,13 @@ function tqAsk(){
   var q=tqQ[tqN];tqT=q.k==='read'?20:15;scAsk(q,tqN);
   var o=shuf(q.o.map(function(x,n){return{x:x,n:n}})), body='';
   if(q.k==='read'){
-    body='<div class="tqshow">'+ap(q.show)+'</div><div class="tqsub">'+q.q+'</div>'+
+    body='<div class="tqshow">'+ap(q.show)+'</div><div class="tqsub">'+q.q+'</div>'+(q.qz?'<div class="tqqz">'+esc(q.qz)+'</div>':'')+
      '<div class="tqo rd">'+o.map(function(t,n){return '<div class="tqr" data-i="'+n+'">'+
        '<button class="pl" data-say="'+esc(t.x)+'">🔊 '+(n+1)+'</button>'+
        '<button class="ch" data-ok="'+(t.n===0)+'" data-n="'+t.n+'" data-t="'+esc(t.x)+'">👆 選 '+(n+1)+'</button></div>'}).join('')+'</div>';
   }else{
     body=(q.k==='listen'?'<button class="tqear" id="tqear">🔊 再聽一次</button>':'')+
-     '<div class="tqq">'+ap(q.q)+'</div>'+
+     '<div class="tqq">'+ap(q.q)+'</div>'+(q.qz?'<div class="tqqz">'+esc(q.qz)+'</div>':'')+   /* 2026-12-07 第七十七次 老師 甲：題目 英文 下面 小字 中文（只 有 題目，選項 不 給）*/
      '<div class="tqo">'+o.map(function(t,n){
        return '<button data-ok="'+(t.n===0)+'" data-n="'+t.n+'" data-t="'+esc(t.x)+'"><span class="sh">'+SHP[n]+'</span><span>'+ap(t.x)+'</span></button>'}).join('')+'</div>';
   }
@@ -324,7 +327,7 @@ $('#tqNx').addEventListener('click',function(){if(TCUR<TABM.length-1)setDeck(TCU
 function tqMark(){var bar=$('#tqBar'),g=$('#tqGo');if(!bar||!TQSEEN||typeof TCUR!=='number')return;   /* 換卡引擎比這一段先跑：還沒準備好就先不畫 */var has=tqHas(),last=typeof i==='number'&&i===CARDS.length-1;
   if(has&&last&&!tqSeen()){TQSEEN[tqSk()]=1;store('tqseen_'+TQPAGE,TQSEEN)}
   bar.hidden=!has;bar.classList.toggle('wait',!tqSeen());
-  g.textContent=(window.SCH&&SCH.key&&!scTkOk(SCH.key())?'🔒 ':'📝 ')+(last?'做 5 題複習':'複習題 5 題');   /* 🔒 ＝ 老師現在沒有指定這一組（2026-10-09 E） */
+  g.textContent=(window.SCH&&SCH.key&&!scTkOk(SCH.key())?'🔒 ':'📝 ')+(last?'做 '+tqCnt()+' 題複習':'複習題 '+tqCnt()+' 題');   /* 🔒 ＝ 老師現在沒有指定這一組（2026-10-09 E） */
   $('#tqNx').hidden=!(has&&last&&TCUR<TABM.length-1);
   document.documentElement.style.setProperty('--tqH',(bar.hidden?0:g.offsetHeight)+'px')}
 `;

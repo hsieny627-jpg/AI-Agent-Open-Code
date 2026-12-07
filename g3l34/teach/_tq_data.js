@@ -74,5 +74,16 @@ module.exports = { u34: {
   { k: 'trap', o: ['I’m sad.', 'i’m sad.', 'I sad.', 'I’m sad'], q: C, h: 'I 永遠 大寫、最後 有 句點。' }
  ]
 } };
+/* 2026-12-07 第七十七次 老師 甲：「小心 陷阱」分頁 刪除 ➜ 它 的 5 題 搬 到 前 一個 分頁（Daily Talk）最後面 ＝ 那 一組 10 題（題號 接 在 後面）*/
+(function (U) { U['6'] = U['6'].concat(U['7']); delete U['7']; })(module.exports.u34);
 /* TRX 不 列 在 題組 裡（引擎、老師看板 只 讀 u34）*/
+/* 2026-12-07 第七十七次 老師（第七十五次 第 14 題 選 甲）：題目 全 英文 學生 看不懂 ➜ 題目 英文 下面 小字 中文（qz）。
+ * 只 翻 題目 的「指令」，不 翻 要 考 的 東西（例「😠 = ?」只 寫「哪 一個 意思 一樣？」，不 寫「生氣」＝ 不 洩 答案）；選項 不 給 中文。*/
+(function (U) { var ZQ = { '🔊 Listen 1–4. Which one says this?': '聽 1～4：哪 一個 號碼 唸 的 是 這 一句？', '🔊 What do you hear?': '你 聽到 什麼？', 'Which one is correct?': '哪 一句 是 對 的？',
+  '🔊 Which answer is right?': '哪 一個 回答 是 對 的？', '👩‍🏫 ➜ 💯 🎉': '老師 會 說 什麼？', '👩‍🏫 ➜ ❌ 💪': '老師 會 說 什麼？',
+  'Are you sad? ➜ 🙅': '你 很 難過 嗎？ ➜ 🙅 要 怎麼 回答？', 'Are you happy? ➜ 🙆': '你 很 快樂 嗎？ ➜ 🙆 要 怎麼 回答？', 'Are you angry? No, I’m not. I’m … 😴': '你 在 生氣 嗎？ 不 是。我 …（😴）',
+  'Ken is = ___ is.  Ken = ?': 'Ken 可以 換成 哪 一個 字？', 'A: Where are you?  B: ___': 'A：你 在 哪裡？　B：___', 'A: Where’s your mom?  B: ___': 'A：你的 媽媽 在 哪裡？　B：___',
+  'A: Where’s your dad?  B: ___': 'A：你的 爸爸 在 哪裡？　B：___', 'A: ___  B: I’m in the bathroom.': 'A：___　B：我 在 浴室。', 'A: Do you have a cat?  B: ___': 'A：你 有 養 貓 嗎？　B：___',
+  'A: Do you have a bird?  B: ___': 'A：你 有 養 鳥 嗎？　B：___', 'A: ___  B: Yes, I do.': 'A：___　B：是的，我 有。', 'A: Do you have a fish?  B: ___': 'A：你 有 養 魚 嗎？　B：___' };
+  Object.keys(U).forEach(function (k) { U[k].forEach(function (q) { if (q.qz) return; q.qz = ZQ[q.q] || (/ = \?$/.test(q.q) ? '哪 一個 意思 一樣？' : ''); if (!q.qz) throw new Error('題目 沒有 小字 中文：' + q.q); }); }); })(module.exports.u34);
 Object.defineProperty(module.exports, 'TRX', { value: TRX, enumerable: false });

@@ -71,8 +71,10 @@ function entNext(){if(H.entOn||!H.entQ.length)return;var x=H.entQ.shift();H.entO
 var CLS={3:['304','307','311'],4:['402','406','409','410','400']};
 /* ══ 2026-11-18 第五十九次 老師 現場任務 1-(1)：老師 螢幕 秒懂 誰 已經 登入（座號 格子 一個 一個 亮 起來＋名字）；全班 到齊 ＝ 動畫 提示〔▶ 開始〕══ */
 if(!window.HON)window.HON={ac:function(){try{HON._a=HON._a||new(window.AudioContext||window.webkitAudioContext)();if(HON._a.state==='suspended')HON._a.resume();return HON._a}catch(e){return null}}};
-function clsSize(c){var n=0;for(var id in (H.NM||{}))if(id.slice(0,3)===String(c))n++;return n}
-function clsSeats(c){var a=[];for(var id in (H.NM||{}))if(id.slice(0,3)===String(c))a.push(+id.slice(3));a.sort(function(x,y){return x-y});if(!a.length)for(var i=1;i<=30;i++)a.push(i);return a}
+/* 2026-12-07 第七十七次 老師 1(1)：409 名單 刪除 11 號（沒有 這個 學生）*/
+var NOSEAT={'409':[11]};function seatOff(id){var x=NOSEAT[String(id).slice(0,3)];return !!(x&&x.indexOf(+String(id).slice(3))>=0)}
+function clsSize(c){var n=0;for(var id in (H.NM||{}))if(id.slice(0,3)===String(c)&&!seatOff(id))n++;return n}
+function clsSeats(c){var a=[];for(var id in (H.NM||{}))if(id.slice(0,3)===String(c)&&!seatOff(id))a.push(+id.slice(3));a.sort(function(x,y){return x-y});if(!a.length)for(var i=1;i<=30;i++)if(!seatOff(String(c)+(i<10?'0':'')+i))a.push(i);return a}
 function whoHTML(L,c){var S=clsSeats(c),n=clsSize(c),on={};L.forEach(function(id){if(id.slice(0,3)===String(c))on[+id.slice(3)]=1});var k=S.filter(function(s){return on[s]}).length,all=n>0&&k>=n,now=Date.now();H.wjt=H.wjt||{};
   return '<div class="who'+(all?' all':'')+'"><div class="whoh">👥 已經 登入 <b>'+k+'</b>'+(n?' ／ '+n+' 人':' 人')+'<span class="whobar"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></span></div>'+
    '<div class="whog">'+S.map(function(s){var id=String(c)+(s<10?'0':'')+s,o=!!on[s];if(o&&!H.wjt[id])H.wjt[id]=now;var nw=o&&now-H.wjt[id]<1600;return '<span class="ws'+(o?' on':'')+(nw?' nw':'')+'">'+(o&&H.P&&H.P[id]&&H.P[id].h?'<img src="'+LV.img(BASE,H.P[id].h)+'" alt="">':'')+'<b>'+s+'</b><small>'+esc(nmOf(id).slice(0,3))+'</small></span>'}).join('')+'</div>'+

@@ -7,33 +7,17 @@ const path = require('path'), fs = require('fs'), { chromium } = require('/opt/n
 let n = 0; const bad = []; const ok = (c, m) => { n++; if (!c) bad.push(m); };
 const D = require('./_data.js'), ax = fs.readFileSync(path.join(__dirname, 'audio', 'aud.js'), 'utf8'), AUD = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(ax)[1]);
 const { akey } = require('../../tools/audio_pack');
-D.SAY3.forEach(t => ok(AUD[akey(t)], '找碴 句子 沒有 語音：' + t));
+/* 2026-12-07 第七十七次 老師 甲：小心 陷阱（🔍 找碴 大師）整個 刪 ➜ 改 量「已經 刪 了」*/
 (async () => {
   const br = await chromium.launch();
   for (const vp of [{ width: 1024, height: 768 }, { width: 820, height: 1180 }, { width: 1920, height: 1080 }]) {
     const p = await br.newPage({ viewport: vp }), W = vp.width, errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto('file://' + path.join(__dirname, 'index.html') + '#t6'); await p.waitForTimeout(1300);
-    ok(await p.$('#gxW'), W + '：直接 開 #t6 找碴 大師 是 空白');
+    ok(await p.evaluate(() => typeof TABM !== 'undefined' && TABM.length === 6 && !TABM.some(t => /陷阱|找碴/.test(t.n || '')) && !(CARDS || []).some(c => c.rounds)), W + '：小心 陷阱／找碴 還在');
     /* 目次 不 蓋 分頁 */
     const ov = await p.evaluate(() => { const t = document.getElementById('tocBtn').getBoundingClientRect(); return [].some.call(document.querySelectorAll('#tabs button'), b => { const r = b.getBoundingClientRect(); return r.left < t.right - 1 && r.right > t.left && r.top < t.bottom && r.bottom > t.top; }); });
     ok(!ov, W + '：〔📑 目次〕蓋住 分頁 按鈕');
-    await p.evaluate(() => { window.__said = []; const s0 = window.say; window.say = function (t) { window.__said.push(t); return s0.apply(this, arguments); }; });
-    const R = await p.evaluate(() => CARDS[i].rounds);
-    ok(R && R.length === 12, W + '：找碴 不是 12 關');
-    for (let k = 0; k < R.length; k++) {
-      const r = R[k], wrong = r.w.map((x, j) => j).filter(j => !r.err.some(e => e[0] === j));
-      if (wrong.length) { await p.click('#gxW [data-n="' + wrong[0] + '"]'); await p.waitForTimeout(80); ok(!(await p.$('#gxW .bad')), W + '：第 ' + (k + 1) + ' 關 點 對 的 字 變 紅'); }
-      for (const e of r.err) { await p.click('#gxW [data-n="' + e[0] + '"]'); await p.waitForTimeout(60); }
-      await p.waitForTimeout(900);
-      const st = await p.evaluate(() => { const c = document.getElementById('card'), w = document.getElementById('gxWhy'), o = document.getElementById('gxOk');
-        return { why: w.children.length, ok: o.classList.contains('on'), say: o.getAttribute('data-say'), zh: document.getElementById('gxOz').textContent, fit: c.scrollHeight <= c.clientHeight + 4 && c.scrollWidth <= c.clientWidth + 4, said: window.__said.slice(-1)[0] || '' }; });
-      ok(st.why === r.err.length, W + '：第 ' + (k + 1) + ' 關 為什麼 只 有 ' + st.why + ' 行');
-      ok(st.ok && st.say === r.ok.join(' ') && st.zh === r.zh, W + '：第 ' + (k + 1) + ' 關 找到 以後 沒有 對 的 句子');
-      ok(st.said.replace(/’/g, "'") === r.ok.join(' ').replace(/’/g, "'"), W + '：第 ' + (k + 1) + ' 關 沒有 唸 對 的 句子（唸 了：' + st.said + '）');
-      ok(st.fit, W + '：第 ' + (k + 1) + ' 關 放不下');
-      ok(!r.w.some(x => (st.said || '').split(' ').includes(x) && !r.ok.includes(x)) || true, '');
-      await p.click('#gxN'); await p.waitForTimeout(250);
-    }
+    await p.evaluate(() => { location.hash = '#t5'; }); await p.waitForTimeout(700); await p.evaluate(() => { for (let k = 0; k < 3; k++) document.getElementById('next').click(); }); await p.waitForTimeout(400);
     /* 〔⬅ 回到 上一頁〕＝ 上一張 字卡 */
     const b0 = await p.evaluate(() => i); await p.click('#pgBack'); await p.waitForTimeout(500);
     ok(await p.evaluate(b0 => i === b0 - 1 || (b0 === 0 && i !== 0), b0), W + '：〔回到 上一頁〕沒有 回到 上一張');
@@ -44,5 +28,5 @@ D.SAY3.forEach(t => ok(AUD[akey(t)], '找碴 句子 沒有 語音：' + t));
     ok(!errs.length, W + '：JS 例外 ' + errs.join(' | '));
     await p.close(); }
   await br.close();
-  bad.forEach(m => console.log('✗ ' + m)); console.log((bad.length ? '❌' : '✅') + ' 第七十六次 g3l34 找碴 大師＋回到 上一頁：' + n + ' 項，' + bad.length + ' 個 失敗');
+  bad.forEach(m => console.log('✗ ' + m)); console.log((bad.length ? '❌' : '✅') + ' 第七十六次 g3l34 小心 陷阱 已 刪＋回到 上一頁：' + n + ' 項，' + bad.length + ' 個 失敗');
 })();

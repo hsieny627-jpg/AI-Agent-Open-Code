@@ -69,9 +69,12 @@ module.exports = function (GL, HL) {
     const SCORE = o.cfg.set ? require('../score/_client.js').home(+o.cfg.set.charAt(1), '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>'
       /* 2026-12-06 第七十三次：⚡ 現場任務〔📗 第三、四課 25 題 闖關〕（?live=0班）＝ 跟 期中 挑戰 一樣 的 Firebase 小 工具 */
       + '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script>' : '';
-    const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS).replace('/*__CSS__*/', o.css || '')
+    /* 2026-12-07 第七十七次 老師：學生 自學 版 也 有「點 英文 字 ＝ 秒懂 頁」（lesson/_wpop.js；window.ZYMAP ＝ 這 一頁 全部 的 字）*/
+    const WPM = require('./_wpop.js'), ZYM = require('./_cardzy.js')([...WORDS].concat([...WORDS].flatMap(w => w.split(' ')))).MAP;
+    const WPH = '<script>window.ZYMAP=' + J(ZYM) + ';</script>' + WPM.html(path.relative(o.dir, path.join(__dirname, '..', 'phonics', 'au')).split(path.sep).join('/') + '/');
+    const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS).replace('/*__CSS__*/', () => (o.css || '') + WPM.CSS)
       .replace('/*__DATA__*/', 'var CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
-    fs.writeFileSync(path.join(o.dir, 'index.html'), html);
+    fs.writeFileSync(path.join(o.dir, 'index.html'), html.replace('</body></html>', () => WPH + '</body></html>'));
     return { say: SAY.size };
   }
   return { row, R, say, out, SAY };

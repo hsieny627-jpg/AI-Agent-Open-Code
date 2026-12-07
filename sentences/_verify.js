@@ -143,7 +143,7 @@ async function tqCheck(p, e, vp) {
       if (vis('tqGo')) out.push(nm + '：還沒看到最後一張卡，就看得到〔📝 複習題〕');
       if (CARDS.length > 2) { i = 1; draw(0); await wait(30); if (vis('tqGo')) out.push(nm + '：第 2 張就看得到〔📝 複習題〕（還不是最後一張）'); }
       i = CARDS.length - 1; draw(0); await wait(40);
-      if (!vis('tqGo') || !/做 5 題複習/.test(document.getElementById('tqGo').textContent)) out.push(nm + '：最後一張卡下面沒有〔📝 做 5 題複習〕');
+      if (!vis('tqGo') || !/做 \d+ 題複習/.test(document.getElementById('tqGo').textContent)) out.push(nm + '：最後一張卡下面沒有〔📝 做 5 題複習〕');
       if (vis('tqNx') !== (t < TABM.length - 1)) out.push(nm + '：最後一張卡〔➡ 下一個主題〕' + (t < TABM.length - 1 ? '沒有出現' : '不該出現（最後一個分頁）'));
       { const a = document.getElementById('tqGo').getBoundingClientRect(), n2 = document.getElementById('tqNx').getBoundingClientRect();
         if (vis('tqNx') && (a.right > n2.left + 1 || Math.abs(a.top - n2.top) > 2)) out.push(nm + '：〔📝 做 5 題複習〕〔➡ 下一個主題〕沒有排成一排');

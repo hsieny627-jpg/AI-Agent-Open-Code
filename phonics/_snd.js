@@ -19,7 +19,6 @@
     { k: 'uu', t: 'uu', sp: ['oo'], au: 's_uu', ex: ['b.oo=uu.t', 'b-uu-t', 'boot'], cue: '嘴巴 嘟 圓、長長 的 ㄨ', cf: ['oo', 'oa', 'yu'] },
     { k: 'oo', t: 'oo', sp: ['oo'], au: 's_oo', ex: ['b.oo=oo.k', 'b-oo-k', 'book'], cue: '嘴巴 放鬆、短短 的 ㄨㄜ', cf: ['uu', 'uh', 'oa'], short: 1 },
     { k: 'uh', t: 'uh', sp: ['u'], au: 's_uh', ex: ['b.u.t', 'b-uh-t', 'but'], cue: '嘴巴 放鬆、短短 的 ㄜ', cf: ['aa', 'ae', 'oo'] },
-    { k: 'ax', t: 'ah', sp: ['a', 'e', 'i', 'o', 'u'], au: 's_ax', ex: ['s.e|v.e=ah.n', 'w_c57_seven', 'seven'], cue: '沒有 重音 的 母音 變 輕 變 短 ＝ 輕輕 的 ㄜ（弱化音）', cf: ['uh', 'eh', 'ih'], weak: 1 },
     { k: 'oa', t: 'oa', sp: ['o_e', 'oa', 'ow'], au: 's_oa', ex: ['b.o!=oa.t.e~', 'b-oa-t', 'bote'], cue: 'ㄜ 滑 到 ㄨ（唸 字母 O 的 名字）', cf: ['ou', 'or', 'uu'] },
     { k: 'er', t: 'er', sp: ['er', 'ir', 'ur'], au: 's_er', ex: ['b.ir.d', 'b-er-d', 'bird'], cue: 'ㄜ＋舌頭 捲 起來 ㄦ', cf: ['ar', 'or', 'uh'] },
     { k: 'aa', t: 'aa', sp: ['o'], au: 's_aa', ex: ['b.o.d', 'b-aa-d', 'bod'], cue: '嘴巴 張 大、下巴 往 下 ＝ ㄚ', cf: ['uh', 'ae', 'ar'] },
@@ -57,15 +56,15 @@
   /* 13 個 學習 主題（由 基礎 到 進階）。g ＝ 那 一個 主題 的 遊戲 玩法：sort 分類 閘門／catch 拼法 接接樂／shoot 聽音 射擊／pick 看字 選聲 */
   var TH = [
     { n: '44 個 聲音 是 什麼？', ic: '🔤', items: [], g: 'sort', goal: '分 得 出 母音、子音', why: '先 知道 英文 有 44 個 聲音、看字 能 唸、聽音 能 寫 ＝ 拼音 地圖 的 地基' },
-    { n: 'ㄝ 組合 母音', ic: '🔴', items: ['eh', 'ai', 'ae', 'ou'], g: 'catch', goal: '聽 ㄝ、ㄝ一、ㄝㄚ、ㄝㄠ ➜ 接住 每 一種 拼法', why: '聽到 ㄝ一 就 知道 可能 是 a_e、ai、ay ＝ 拼字 不 會 漏' },
+    { n: 'ㄝ 組合 母音', ic: '🔴', items: ['eh', 'ai', 'ae', 'ou'], g: 'catch', goal: '聽 ㄝ、ㄝ一、ㄝㄚ、ㄝㄠ', why: '聽到 ㄝ一 就 知道 可能 是 a_e、ai、ay ＝ 拼字 不 會 漏' },
     { n: '一 組合 母音', ic: '🔴', items: ['ih', 'ee', 'yu'], g: 'shoot', goal: '聽 一ㄜ、一、一ㄨ ➜ 打中 對 的 拼法', why: 'i（一ㄜ）和 ee（一）分 得 清楚 ＝ ship／sheep 不 會 唸 錯' },
     { n: 'ㄨ 組合 母音', ic: '🔴', items: ['uu', 'oo'], g: 'pick', goal: '看 oo ➜ 分 得 出 長 ㄨ（boot）、短 ㄨㄜ（book）', why: '同 一個 oo 有 兩種 聲音 ＝ 看到 字 會 想 兩種 唸法' },
-    { n: 'ㄜ 組合 母音', ic: '🔴', items: ['uh', 'ax', 'oa', 'er'], g: 'catch', goal: '聽 ㄜ、ㄜㄨ、ㄜㄦ ➜ 接住 每 一種 拼法', why: 'ㄜㄨ 有 o_e、oa、ow 三種 拼法 ＝ 聽寫 會 想 到 全部' },
+    { n: 'ㄜ 組合 母音', ic: '🔴', items: ['uh', 'oa', 'er'], g: 'catch', goal: '聽 ㄜ、ㄜㄨ、ㄜㄦ', why: 'ㄜㄨ 有 o_e、oa、ow 三種 拼法 ＝ 聽寫 會 想 到 全部' },
     { n: 'ㄚ 組合 母音', ic: '🔴', items: ['aa', 'ar'], g: 'shoot', goal: '聽 ㄚ、ㄚㄦ ➜ 打中 o、ar', why: 'hot 的 o ＝ ㄚ（不是 ㄛ）＝ 唸 得 跟 美國人 一樣' },
     { n: 'ㄞ、ㄛ一、ㄦ 其他 母音', ic: '🔴', items: ['ii', 'oy', 'or', 'ear', 'air'], g: 'pick', goal: '看 i_e、oi、or、ear、air ➜ 選 對 的 聲音', why: '44 音 的 母音 全部 學完 ＝ 看 到 任何 母音 組合 都 唸 得 出來' },
     { n: '子音 ① 嘴唇', ic: '🔵', items: ['b', 'p', 'm', 'f', 'v'], g: 'shoot', goal: '聽 ㄅ ㄆ ㄇ ㄈ v ➜ 打中 對 的 字母', why: 'b／p、f／v 分 得 出來 ＝ 聽寫 不 會 寫 錯' },
     { n: '子音 ② 舌尖', ic: '🔵', items: ['d', 't', 'n', 'l'], g: 'pick', goal: '看 d t n l ➜ 選 對 的 聲音', why: 'd／t、n／l 分 得 出來 ＝ 唸 得 清楚' },
-    { n: '子音 ③ 舌根', ic: '🔵', items: ['g', 'k', 'h', 'ng'], g: 'catch', goal: '聽 ㄍ ㄎ ㄏ ㄥ ➜ 接住 每 一種 拼法（c、k、ck）', why: 'ㄎ 有 c、k、ck 三種 拼法 ＝ 拼字 會 選 對' },
+    { n: '子音 ③ 舌根', ic: '🔵', items: ['g', 'k', 'h', 'ng'], g: 'catch', goal: '聽 ㄍ ㄎ ㄏ ㄥ（ㄎ 有 c、k、ck）', why: 'ㄎ 有 c、k、ck 三種 拼法 ＝ 拼字 會 選 對' },
     { n: '子音 ④ 嘶嘶 聲', ic: '🔵', items: ['s', 'z', 'th', 'dh'], g: 'pick', goal: '看 s z th ➜ 選 對 的 聲音（th 有 兩種）', why: 'th 不是 ㄙ ＝ thin／sin 不 會 唸 錯' },
     { n: '子音 ⑤ 嘟嘴', ic: '🔵', items: ['j', 'ch', 'sh', 'zh'], g: 'shoot', goal: '聽 ㄓ ㄔ ㄕ ➜ 打中 對 的 字母', why: 'ch／sh 分 得 出來 ＝ chip／ship 不 會 唸 錯' },
     { n: '子音 ⑥ 滑音', ic: '🔵', items: ['r', 'y', 'w'], g: 'pick', goal: '看 r y w ➜ 選 對 的 聲音', why: 'r 不是 ㄌ ＝ red／led 分 得 出來' }];

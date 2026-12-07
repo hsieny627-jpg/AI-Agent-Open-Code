@@ -208,7 +208,7 @@ var SPOT3 = [
 SPOT3.forEach(function (r, n) { r.err.forEach(function (e) { if (e[0] >= r.w.length) throw new Error('三年級 找碴 第 ' + (n + 1) + ' 關 錯 的 位置 不 對'); }); if (r.ok.join(' ') === r.w.join(' ')) throw new Error('三年級 找碴 第 ' + (n + 1) + ' 關 沒有 錯'); });
 var SAY3 = SPOT3.map(function (r) { return r.ok.join(' ').replace(/’/g, "'"); });
 var TAB7 = [{ type: 'show', fn: 'gxspot', kind: '🔍 找碴 大師', rounds: SPOT3, lines: [] },
-  { type: 'focus', eqRow: 1, left: 1, kind: '⚠️ 小心 陷阱', title: '✅ 寫完 檢查<i class="tp"></i>',
+  { type: 'focus', eqRow: 1, left: 1, kind: '✅ 寫完 檢查', title: '✅ 寫完 檢查<i class="tp"></i>',
     rows: [['Yes, I am.', '是的，我 是。', '✅'], ['Are you tired?', '你 很 疲累 嗎？', '✅'], ['I’m short.', '我 很 矮。', '✅'], ['I’m sad.', '我 很 難過。', '✅']],
     note: '’m ’s ’re 不 可以 少、問句 Are 在 最 前面 最後 ?、I 永遠 大寫、Yes 的 回答 不 縮寫' }
 ];
@@ -220,8 +220,7 @@ var TABS1 = [
   { n: '3', lb: '縮寫等式', cards: TAB3 },
   { n: '4', lb: '第三課', sub: [{ lb: '基礎', cards: TAB4B }, { lb: '進階', cards: TAB4A }] },
   { n: '5', lb: '第四課', sub: [{ lb: '基礎', cards: TAB5B }, { lb: '進階', cards: TAB5A }] },
-  { n: '6', lb: 'Daily Talk', cards: TAB6 },
-  { n: '7', lb: '小心陷阱', cards: TAB7 }
+  { n: '6', lb: 'Daily Talk', cards: TAB6.concat([TAB7[1]]) }   /* 2026-12-07 第七十七次 老師 甲：「小心 陷阱」分頁（找碴 大師）刪除；「寫完 檢查」搬 到 這 一個 分頁 最後面 */
 ];
 
 /* 頁面 放 在 g3l34/teach/：字型、頭像、首頁 的 路徑 換 一下；引擎 的 兩個 小 地方（只 這一頁）：
@@ -284,7 +283,8 @@ var H3JS = '<script>(function(){var FZ=' + JSON.stringify(L3FZ) + ';function go(
 var GX = require('../../lesson/_gx.js');
 /* 第七十六次（老師 回答 第七十五次 第 2 題 A）：〔⬅ 回到 上一頁〕＝ 回到 上一張 字卡（跟 左邊 ◀ 一樣，可以 跨 分頁）；放 在〔⬅ 第三、四課 大廳〕左邊。只 三年級 這一頁 */
 var BACKJS = '<script>(function(){var b=document.getElementById("pgBack"),p=document.getElementById("prev");if(!b||!p)return;b.onclick=function(){if(!p.disabled)p.click()};function s(){b.disabled=p.disabled}s();if(window.MutationObserver)new MutationObserver(s).observe(p,{attributes:true})})()</script>';
-var FIX3 = mkFix(CZ.HTML + H2JS + H3JS + GX.html({}) + BACKJS);
+var WP = require('../../lesson/_wpop.js');   /* 第七十七次 老師：秒懂 頁 也 放 三年級 老師 版 */
+var FIX3 = mkFix(CZ.HTML + H2JS + H3JS + GX.html({}) + BACKJS + WP.html('../../phonics/au/'));
 var FIX = function (h) { h = FIX3(h); var a = '<a href="../index.html">⬅ 第三、四課 大廳</a>'; if (h.split(a).length !== 2) throw new Error('老師 上課 版：找不到 大廳 按鈕'); return h.replace(a, '<button id="pgBack">⬅ 回到 上一頁</button>\n ' + a); };
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '三年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
 
@@ -331,7 +331,7 @@ var CSS = G3.CSS + ART.CSS +
   /* 1(5)：一個 字 一張 的 單字 卡，注音 方塊 不 用 那麼 大 */
   '#card.one .zqz{font-size:.3em}';
 CSS += T75.CSS + '#card.no-en .tk.tight .zh{width:auto!important;display:block!important}';
-var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS + GX.CSS + '#pgBack:disabled{opacity:.35}';
+var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS + GX.CSS + '#pgBack:disabled{opacity:.35}' + WP.CSS;
 
 /* 量測、語音 收集 用：全部 的 卡 */
 var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7);

@@ -16,7 +16,7 @@ const L = require('../lesson/_lib.js')(GL, HL), R = L.R, row = L.row;
 const T1 = w => row(w)[0];
 const ADJ = ['tall', 'short', 'strong', 'thin', 'tired', 'angry', 'happy', 'sad'];
 const ZA = { tall: '高', short: '矮', strong: '強壯', thin: '瘦', tired: '疲累', angry: '生氣', happy: '快樂', sad: '難過' };
-const SEC = ['🧍 誰？主詞＋是（am／is／are）', '✂️ 縮寫 等式', '📢 第三課：直述句', '❓ 第四課：問句 和 回答', '💬 每日 對話 Daily Talk', '⚠️ 小心 陷阱'];
+const SEC = ['🧍 誰？主詞＋是（am／is／are）', '✂️ 縮寫 等式', '📢 第三課：直述句', '❓ 第四課：問句 和 回答', '💬 每日 對話 Daily Talk'];   /* 2026-12-07 第七十七次 老師 甲：「⚠️ 小心 陷阱」刪除（看 錯句 對 剛 學 的 學生 反而 不好）*/
 const S = [], sc = o => { S.push(o); return S.length - 1; };
 const C = (k, t) => '<span class="c-' + k + '">' + t + '</span>';
 /* ── 🧍 主詞 ── */
@@ -61,10 +61,9 @@ const iHow = sc({ id: 'how', sec: 4, kind: 'rows', pic: 'howfine', rows: [R('How
   toc: 'How are you? I’m fine.／I’m OK.', h: '你 好 嗎？', z: '你 好 嗎？ 我 很 好。／我 還 好。', n: 'How ＝ 問 程度（你 怎麼樣？）' });
 sc({ id: 'job', sec: 4, kind: 'rows', pic: 'tryagain', rows: [R('Good job.'), R('Try again.')], toc: 'Good job.／Try again.', h: '稱讚 和 加油', z: '做 得 好。／再 試 一次。', n: 'Good job. ＝ 稱讚；Try again. ＝ 沒 成功 ➜ 鼓勵 再 試' });
 /* ── ⚠️ 陷阱 ── */
+/* 第七十七次：陷阱 頁 刪除（TR 只 留 給 紀錄，不 放 進 頁面）*/
 const TR = [['Yes, I’m.', 'Yes, I am.', '回答 Yes 的 最後 不 可以 縮寫', 'm'], ['You are tired?', 'Are you tired?', '問句：are 放 最 前面'], ['Are you tired.', 'Are you tired?', '問句 最後 是 ?'],
   ['I short.', 'I’m short.', '不 可以 少 ’m（是）', 'm'], ['i’m sad.', 'I’m sad.', 'I 永遠 大寫', 'm']];
-TR.forEach(t => L.say(t[1], t[3]));
-sc({ id: 'trap', sec: 5, kind: 'trap', tr: TR, toc: '5 個 最 常 錯 的 地方', h: '小心 陷阱！', z: '寫完 檢查：’m ’s ’re、?、大寫 I', n: '這 5 個 是 最 常 錯 的' });
 const STU = [iBe, iEqAll, iL3all, iMagic, iQA[0], iQA[1], iHow];
 /* ════ 25 題 闖關（題目、選項 全 英文；意思 用 圖）════ */
 const NEAR = { tall: 'short', short: 'tall', strong: 'thin', thin: 'strong', tired: 'sad', sad: 'tired', angry: 'happy', happy: 'angry' };

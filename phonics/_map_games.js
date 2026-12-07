@@ -94,7 +94,7 @@ function endProg(ok,N,last,res,rk){const d=last==null?null:ok-last;
   return '<div class="res2" data-rk="'+rk+'">✅ 答對 <b>'+ok+'</b> ／ '+N+'</div><div class="eqd">'+res.map(x=>'<i class="'+(x?'y':'n')+'">'+(x?'✅':'❌')+'</i>').join('')+'</div>'+
    '<div class="eprog">'+(last==null?'🌱 第一次 玩：這 就 是 你 的 <b>起點</b>':'📈 上一次 <b>'+last+'</b> ➜ 這次 <b>'+ok+'</b>　'+(d>0?'<b class="up">進步 ＋'+d+' 題！</b>':d===0?(ok===N?'<b class="up">又 全對！穩穩 的！</b>':'<b>一樣，再 加油 1 題 就 進步！</b>'):'<b class="dn">差 '+(-d)+' 題，再 試 一次 一定 行！</b>'))+'</div>'+
    '<div class="enext">'+(ok===N?'💯 全部 答對：你 已經 學會 了！':'💪 下一步：聽 錯 的 '+(N-ok)+' 個 字 ➜ 再 玩 一次，挑戰 '+N+' ／ '+N)+'</div>'}
-function rec(g){try{if(g.sent||!g.Q.length)return;g.sent=1;const gr=(typeof scGr==='function'&&scGr())||3;if(window.__PHREC)window.__PHREC.push({k:g.k,n:g.Q.length,set:'g'+gr+'gm_ph-'+g.k});
+function rec(g){try{if(g.sent||!g.Q.length||window.__PHPREV)return;g.sent=1;const gr=(typeof scGr==='function'&&scGr())||3;if(window.__PHREC)window.__PHREC.push({k:g.k,n:g.Q.length,set:'g'+gr+'gm_ph-'+g.k});
   if(typeof scLive!=='function'||!scLive())return;const fast=g.Q.reduce((t,x)=>t+x[3],0);
   scQAdd({id:SCID,set:'g'+gr+'gm_ph-'+g.k,name:'🔤 自然發音｜'+(g.k==='q25'?'📝 拼音 25 題 闖關':GM[g.k].ic+' '+GM[g.k].nm),m:g.Q.length>10?'g':'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()})}catch(e){}}
 function begin(sec,lead){gHud();G.lock=-1;G.t=timer(sec,()=>answer(false,lead()))}
@@ -397,7 +397,8 @@ function mOn(v){if(!MP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e
   if(!v||!v.on||v.set!=='pm'||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.res.length){const g=G;rec(g);mPub(g);G=null;mMsg('✅ 老師 結束 了，謝謝！','<a class="btn go" href="../live/index.html">⬅ 回 現場任務</a>')}
     else if(!G||!G.live)mMsg('⏳ 等 老師 開始 拼音 地圖 遊戲…');return}
   if(v.t!==MP.t){MP.t=v.t;mStart(v.pk||'srA')}}
-function mInit(){const m=/[?&]live=(\d{4})/.exec(location.search);if(!m)return;MP={room:m[1],t:0};document.body.classList.add('crm');
+function mInit(){const pl=/[?&]play=([A-Za-z0-9]+)/.exec(location.search);if(pl&&!/[?&]live=/.test(location.search)){window.__PHNOLOGIN=1;window.__PHPREV=1;const k=pl[1],st=/^st([mb])(\d+)$/.exec(k);if(st)stgStart(st[1],st[2]==='25'?0:+st[2],st[2]==='25');else if(GM[k])start(k);return}  /* 2026-12-07 第七十七次 1-(5)：預覽 頁 點 一下 ＝ 直接 試玩 那 一個 遊戲（不 登入、不 記 成績）*/
+  const m=/[?&]live=(\d{4})/.exec(location.search);if(!m)return;MP={room:m[1],t:0};document.body.classList.add('crm');
   const go=()=>{const D=MLDB();if(!D){mMsg('📶 現場任務 還沒 開');return}mMsg('⏳ 等 老師 開始 拼音 地圖 遊戲…');D.poll('rooms/'+MP.room+'/cr',900,mOn)};
   if(typeof SCON!=='undefined'&&SCON&&(typeof SCID==='undefined'||!SCID)&&typeof scLogin==='function'&&!window.__PHNOLOGIN){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();go()});return}go()}
 setTimeout(mInit,0);

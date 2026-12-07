@@ -30,11 +30,11 @@ async function sdPlay(p,root,fast){root=root||$('#sdStage');const me=++TOK,it=SD
   const th=SND.TH[it.ti];
   if(it.intro===1){root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sd44"><div class="sdrow" id="sdV"></div><div class="sdrow" id="sdC"></div></div><div class="sdn" id="sdN">0</div><div class="sdcap"></div>';
     sdCap(root,'英文 有 <b>44</b> 個 聲音');if(!await sdW(900,me))return;
-    const N=root.querySelector('#sdN');let n=0;sdCap(root,'🔴 <b>20</b> 個 母音：嘴巴 打開，聲音 自由 出來');
+    const N=root.querySelector('#sdN');let n=0;sdCap(root,'🔴 <b>'+SND.V.length+'</b> 個 母音：嘴巴 打開，聲音 自由 出來');
     for(const x of SND.V){root.querySelector('#sdV').insertAdjacentHTML('beforeend',sdTile(x));N.textContent=++n;if(!await sdW(fast?40:130,me))return}
-    if(!await sdSay('s_eh',me))return;sdCap(root,'🔵 <b>24</b> 個 子音：嘴唇、舌頭、牙齒 擋 一下');
+    if(!await sdSay('s_eh',me))return;sdCap(root,'🔵 <b>'+SND.C.length+'</b> 個 子音：嘴唇、舌頭、牙齒 擋 一下');
     for(const x of SND.C){root.querySelector('#sdC').insertAdjacentHTML('beforeend',sdTile(x));N.textContent=++n;if(!await sdW(fast?40:110,me))return}
-    if(!await sdSay('s_b',me))return;sdCap(root,'20 ＋ 24 ＝ <b>44</b> 個 聲音　👆 點 任何 一個 聽聽看');return sdDone(p,root)}
+    if(!await sdSay('s_b',me))return;sdCap(root,SND.V.length+' ＋ '+SND.C.length+' ＝ <b>'+(SND.V.length+SND.C.length)+'</b> 個 聲音　👆 點 任何 一個 聽聽看');return sdDone(p,root)}
   if(it.intro===2){const E=SND.BY.ee,EH=SND.BY.eh;root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sdlane" id="sdL1"><span class="sdl">👀 看 字 ➜ 🔊 唸</span><span class="sdq"></span></div><div class="sdlane" id="sdL2"><span class="sdl">👂 聽 ➜ ✏️ 哪些 字母？</span><span class="sdq"></span></div><div class="sdcap"></div>';
     const q1=root.querySelector('#sdL1 .sdq'),q2=root.querySelector('#sdL2 .sdq');
     sdCap(root,'看到 字母 <b class="en">e</b> ➜ 唸 出 它 的 聲音');q1.innerHTML=sdSp('e')+'<span class="sdar">➜</span>';if(!await sdW(700,me))return;q1.insertAdjacentHTML('beforeend',sdTile(EH,1));if(!await sdSay(EH.au,me,q1.lastChild))return;if(!await sdSay(EH.au,me,q1.lastChild))return;
@@ -42,14 +42,14 @@ async function sdPlay(p,root,fast){root=root||$('#sdStage');const me=++TOK,it=SD
     for(const s of E.sp){q2.insertAdjacentHTML('beforeend',sdSp(s,E));if(!await sdSay(E.au,me,q2.lastChild))return;if(!await sdW(250,me))return}
     sdCap(root,'💪 這 是 最 重要 的 基本 能力：<b>看 字 ➜ 唸</b>、<b>聽 聲音 ➜ 知道 有 哪些 字母</b>');return sdDone(p,root)}
   const x=SND.BY[it.k],multi=x.sp.length>1;
-  root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sdcard '+(x.v?'v':'c')+'"><div class="sdtop">'+sdTile(x,1)+'<span class="sdbub">🔊</span></div><div class="sddn">⬇ <span>字母</span></div><div class="sdsps"></div></div><div class="sdcue" hidden>👄 '+x.cue+'</div><div class="sdex" hidden></div><div class="sdcap"></div>';
+  root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sdcard '+(x.v?'v':'c')+'"><div class="sdtop">'+sdTile(x,1)+'<span class="sdbub">🔊</span></div><div class="sddn">⬇ <span>字母</span></div><div class="sdsps"></div></div><div class="sdex" hidden></div><div class="sdcue" hidden>👄 '+x.cue+'</div><div class="sdcap"></div>';
   const tile=root.querySelector('.sdtile'),sps=root.querySelector('.sdsps');
   sdCap(root,'🔊 聽：<b>'+sdZy(x)+'</b>');tile.classList.add('in');if(!await sdSay(x.au,me,tile))return;if(!await sdW(300,me))return;if(!await sdSay(x.au,me,tile))return;
   root.querySelector('.sddn').classList.add('in');
   for(const s of x.sp){sps.insertAdjacentHTML('beforeend',sdSp(s,x));const el=sps.lastChild;el.classList.add('in');if(!await sdSay(x.au,me,el))return;if(!await sdW(250,me))return}
   sdCap(root,multi?'👂 聽到 <b>'+sdZy(x)+'</b> ➜ 可能 是 <b class="en">'+x.sp.join('、')+'</b>':'👀 看到 <b class="en">'+x.sp[0]+'</b> ➜ 唸 <b>'+sdZy(x)+'</b>');if(!await sdW(900,me))return;
   const cu=root.querySelector('.sdcue');cu.hidden=false;cu.classList.add('in');if(!await sdW(1200,me))return;
-  const ex=root.querySelector('.sdex');ex.hidden=false;ex.innerHTML='<div class="wrow">'+wordHTML(x.ex[0],{dots:1})+'</div><button class="wsay" data-sdw="'+p+'">🔊 '+x.ex[2]+'</button>';ex.classList.add('in');
+  const ex=root.querySelector('.sdex');ex.hidden=false;ex.innerHTML='<div class="wrow" data-ckspec="'+x.ex[0]+'">'+wordHTML(x.ex[0],{dots:1})+'</div><button class="wsay" data-sdw="'+p+'">🔊 '+x.ex[2]+'</button>';ex.classList.add('in');sdAlign(root,x);
   sdCap(root,'例字：<b class="en">'+x.ex[2]+'</b>'+(x.weak?'（第二個 e 唸 得 很 輕 ＝ 弱化音）':''));
   if(!await sdRead(x,ex,me))return;
   if(multi){sdCap(root,'👀 看 <b class="en">'+x.sp.join('、')+'</b> ➜ 都 唸 <b>'+sdZy(x)+'</b>　　👂 聽 <b>'+sdZy(x)+'</b> ➜ 想 到 '+x.sp.length+' 種 拼法')}
@@ -189,3 +189,17 @@ function scRoute(){const h=$('#scRoute');if(!h)return;const card=(g,i)=>{if(!SGI
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scg]');if(b)start('sc'+b.dataset.scg)});
 const sdTab0=sdTab;sdTab=function(){sdTab0();scRoute()};
 window.PHTSZ={onNear:onNear,bkNear:bkNear,scConf:scConf,sdDist:sdDist,SND:SND};   /* 第七十四次 量測 用（phonics/_verify_74.js）*/
+
+/* 2026-12-07 第七十七次 老師 3(2)C：注音 ㄝ 正下方 ＝ 字母 e，字母 e 正下方 ＝ 例字 bed 的 e（例字 左右 移，讓 那 個 字母 對準）*/
+function sdHits(x){const S=parse(x.ex[0]),o=[];let k=0;for(const Bx of S)for(const b of Bx)for(const c of b.ch){if(c.t&&b.type!=='g'&&c.t===x.t)o.push(k);k++}return o}
+function sdAlign(root,x){const ex=root.querySelector('.sdex'),w=ex&&ex.querySelector('.wrow'),sps=root.querySelector('.sdsps');if(!w||!sps)return;w.style.transform='';
+  const cks=qsa(w,'.ck'),H=sdHits(x).map(i=>cks[i]).filter(Boolean);if(!H.length)return;
+  const hx=H.map(e=>e.getBoundingClientRect()),hc=(Math.min.apply(null,hx.map(r=>r.left))+Math.max.apply(null,hx.map(r=>r.right)))/2,ht=H.map(e=>e.textContent.trim()).join('');
+  const ch=[].slice.call(sps.children);let tg=ch[0];ch.forEach(c=>{const t=c.textContent.replace(/_e|_/g,'').replace(/\s/g,'');if(t===ht)tg=c});if(!tg)return;
+  const r=tg.getBoundingClientRect(),dx=(r.left+r.right)/2-hc,wr=w.getBoundingClientRect(),vw=document.documentElement.clientWidth,d=Math.max(8-wr.left,Math.min(vw-8-wr.right,dx));
+  w.style.transform='translateX('+Math.round(d)+'px)';w.style.transition='transform .4s'}
+addEventListener('resize',()=>{const r=$('#sdStage'),i=SDLIST[SDP];if(r&&i&&i.k&&SND.BY[i.k])sdAlign(r,SND.BY[i.k])});
+/* 2026-12-07 第七十七次 老師 3(2)D：點 例字 的 每 一個 字母 ＝ 唸 那 個 字母 的 聲音（b ➜ ㄅ），金框＋放大＋發光 */
+document.addEventListener('click',e=>{const ck=e.target.closest('[data-ckspec] .ck');if(!ck)return;const w=ck.closest('[data-ckspec]'),cks=qsa(w,'.ck'),i=cks.indexOf(ck);if(i<0)return;e.stopPropagation();
+  const S=parse(w.dataset.ckspec);let k=0,au=null;for(const Bx of S)for(const b of Bx)for(const c of b.ch){if(k===i&&!c.sil&&b.type!=='g')au=c.au||auOf(c.t,b.coda);k++}if(!au)return;
+  cks.forEach(c=>c.classList.remove('ckgo'));ck.classList.add('ckgo');say(au).then(()=>ck.classList.remove('ckgo'))},true);

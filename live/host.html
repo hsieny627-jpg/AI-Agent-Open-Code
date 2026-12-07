@@ -570,7 +570,7 @@ body.tshk{animation:tshk .45s linear 2}@keyframes tshk{25%{transform:translate(4
 /* 2026-10-27 第三十二次：課堂複習／25、50 題 進行中：誰 已經 連上（📱）、誰 開始 作答（✍️）；還沒 人 ＝ 大字 提醒 掃 QR */
 .crjn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px;padding:10px 14px;border-radius:18px;background:#0F2A1C;border:2px solid #2BD46A88}
 .crjt{font-size:clamp(22px,2.2vw,30px);font-weight:900;margin-right:6px}.crjt b{color:#7BF0A8;font-size:1.3em}
-.crj{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:44px;padding:0 10px;border-radius:12px;background:#1E3A2A;border:2px solid #2BD46A;font-size:clamp(20px,1.8vw,26px);font-weight:900}.crj.ok{background:#2BD46A;color:#06301A}
+.crj{display:inline-flex;align-items:center;justify-content:center;min-width:76px;height:60px;padding:0 12px;border-radius:14px;background:#1E3A2A;border:3px solid #2BD46A;font-size:clamp(28px,2.4vw,38px);font-weight:900}.crj.ok{background:#2BD46A;color:#06301A}
 .crjh{font-size:clamp(22px,2.2vw,30px);font-weight:900;color:#FFE07A}
 .crxb{border-color:#FFD54A!important}
 
@@ -742,9 +742,11 @@ body.host #hlob .lobr{padding-top:62px}   /* 右上角〔🏠 總首頁〕〔老
 .who{margin:10px auto;padding:10px 14px;border-radius:18px;border:3px solid #3C5598;background:#0E1533;max-width:1180px}.who.all{border-color:#4ADE80;box-shadow:0 0 30px rgba(74,222,128,.45)}
 .whoh{font-size:clamp(24px,2.4vw,34px);font-weight:900;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.whoh b{color:#5BE38C;font-size:1.3em}
 .whobar{flex:1;min-width:160px;height:18px;border-radius:9px;background:#22305F;overflow:hidden}.whobar i{display:block;height:100%;background:linear-gradient(90deg,#22C55E,#86EFAC);transition:width .6s}
-.whog{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:10px}
-.ws{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:14px;border:3px dashed #3C4A80;color:#6B7499;background:#0B1028}.ws b{font-size:28px;line-height:1}.ws img{width:34px;height:34px;object-fit:contain}.ws small{font-size:16px;min-height:1.1em}
-.ws.on{border:3px solid #4ADE80;background:linear-gradient(180deg,#16A34A,#0F5132);color:#fff}.ws.nw{animation:wsin .7s cubic-bezier(.2,1.6,.4,1)}@keyframes wsin{0%{transform:translateY(-40px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.whog{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:12px}
+/* 第七十七次 老師 1(2)：號碼、名字 方格 放大，一眼 看出 誰 登入 了 */
+.ws{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;border-radius:16px;border:3px dashed #3C4A80;color:#58618A;background:#0B1028;opacity:.75}.ws b{font-size:46px;line-height:1}.ws img{width:40px;height:40px;object-fit:contain}.ws small{font-size:24px;font-weight:900;min-height:1.1em;white-space:nowrap}
+.ws.on{opacity:1}
+.ws.on{border:4px solid #4ADE80;background:linear-gradient(180deg,#16A34A,#0F5132);color:#fff}.ws.nw{animation:wsin .7s cubic-bezier(.2,1.6,.4,1)}@keyframes wsin{0%{transform:translateY(-40px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
 .whoall{margin-top:10px;font-size:clamp(28px,3vw,42px);font-weight:900;color:#0B1236;background:linear-gradient(90deg,#FFD54A,#5BE38C,#FFD54A);background-size:200% 100%;border-radius:16px;padding:8px 14px;text-align:center;animation:whoall 1.4s ease-in-out 4}@keyframes whoall{50%{background-position:100% 0;transform:scale(1.03)}}
 .whowait{margin-top:8px;font-size:22px;color:#FFE07A}
 button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 40px #5BE38C!important}@keyframes allgo{50%{transform:scale(1.1)}}
@@ -769,6 +771,10 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 /* 2026-11-18 第六十次：🗺️ 拼音 地圖 遊戲（pm）選 一個 遊戲 */
 .pmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
 .pmb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:72px;padding:8px 14px;border-radius:18px;border:3px solid rgba(255,255,255,.25);background:#14183A;color:#fff;text-align:left;cursor:pointer}
+.pms{display:flex;flex-direction:column;gap:12px;margin:10px 0}.pmst{border:3px solid #3C5598;border-radius:18px;padding:8px 12px;background:#0E1533}
+.pmsh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.pmsh b{font-size:26px;color:#FFE07A}.pmsh small{font-size:19px;color:#BFD0FF}.pmsn{font-size:30px;font-weight:900;color:#fff;background:#3C5598;border-radius:50%;min-width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center}
+.pmb2{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:16px;background:#14183A;border:2px solid rgba(255,255,255,.18)}.pmbh b{font-size:20px;color:#fff;display:block}.pmbh small{font-size:16px;color:#BFD0FF}.pmbb{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pmbb .pmb{min-height:56px}
+.pmold{margin-top:4px;font-size:20px;color:#BFD0FF}.pmold summary{cursor:pointer;min-height:48px;display:flex;align-items:center}
 .pmb b{font-size:22px}.pmb small{font-size:17px;color:#BFD0FF}.pmb.on{background:#FFD54A;color:#2A1B00;border-color:#fff}.pmb.on small{color:#5A3B00}
 
 /* 2026-12-05 第七十二次 D：🔎 搜尋＋📁 資料夾 */
@@ -2944,8 +2950,10 @@ function entNext(){if(H.entOn||!H.entQ.length)return;var x=H.entQ.shift();H.entO
 var CLS={3:['304','307','311'],4:['402','406','409','410','400']};
 /* ══ 2026-11-18 第五十九次 老師 現場任務 1-(1)：老師 螢幕 秒懂 誰 已經 登入（座號 格子 一個 一個 亮 起來＋名字）；全班 到齊 ＝ 動畫 提示〔▶ 開始〕══ */
 if(!window.HON)window.HON={ac:function(){try{HON._a=HON._a||new(window.AudioContext||window.webkitAudioContext)();if(HON._a.state==='suspended')HON._a.resume();return HON._a}catch(e){return null}}};
-function clsSize(c){var n=0;for(var id in (H.NM||{}))if(id.slice(0,3)===String(c))n++;return n}
-function clsSeats(c){var a=[];for(var id in (H.NM||{}))if(id.slice(0,3)===String(c))a.push(+id.slice(3));a.sort(function(x,y){return x-y});if(!a.length)for(var i=1;i<=30;i++)a.push(i);return a}
+/* 2026-12-07 第七十七次 老師 1(1)：409 名單 刪除 11 號（沒有 這個 學生）*/
+var NOSEAT={'409':[11]};function seatOff(id){var x=NOSEAT[String(id).slice(0,3)];return !!(x&&x.indexOf(+String(id).slice(3))>=0)}
+function clsSize(c){var n=0;for(var id in (H.NM||{}))if(id.slice(0,3)===String(c)&&!seatOff(id))n++;return n}
+function clsSeats(c){var a=[];for(var id in (H.NM||{}))if(id.slice(0,3)===String(c)&&!seatOff(id))a.push(+id.slice(3));a.sort(function(x,y){return x-y});if(!a.length)for(var i=1;i<=30;i++)if(!seatOff(String(c)+(i<10?'0':'')+i))a.push(i);return a}
 function whoHTML(L,c){var S=clsSeats(c),n=clsSize(c),on={};L.forEach(function(id){if(id.slice(0,3)===String(c))on[+id.slice(3)]=1});var k=S.filter(function(s){return on[s]}).length,all=n>0&&k>=n,now=Date.now();H.wjt=H.wjt||{};
   return '<div class="who'+(all?' all':'')+'"><div class="whoh">👥 已經 登入 <b>'+k+'</b>'+(n?' ／ '+n+' 人':' 人')+'<span class="whobar"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></span></div>'+
    '<div class="whog">'+S.map(function(s){var id=String(c)+(s<10?'0':'')+s,o=!!on[s];if(o&&!H.wjt[id])H.wjt[id]=now;var nw=o&&now-H.wjt[id]<1600;return '<span class="ws'+(o?' on':'')+(nw?' nw':'')+'">'+(o&&H.P&&H.P[id]&&H.P[id].h?'<img src="'+LV.img(BASE,H.P[id].h)+'" alt="">':'')+'<b>'+s+'</b><small>'+esc(nmOf(id).slice(0,3))+'</small></span>'}).join('')+'</div>'+
@@ -3581,7 +3589,22 @@ var PMG=[['srA','⚡ 音素 解碼 競速','你 來 拼 限時（4 個 選項）
  ['sd0','🔤 44 音 1｜分類 閘門','44 個 聲音：母音 子音'],['sd1','🔤 44 音 2｜拼法 接接樂','ㄝ 組合 母音'],['sd2','🔤 44 音 3｜聽音 射擊','一 組合 母音'],['sd3','🔤 44 音 4｜看字 選聲','ㄨ 組合 母音'],['sd4','🔤 44 音 5｜拼法 接接樂','ㄜ 組合 母音'],['sd5','🔤 44 音 6｜聽音 射擊','ㄚ 組合 母音'],['sd6','🔤 44 音 7｜看字 選聲','ㄞ ㄛ一 ㄦ 其他 母音'],
  ['sd7','🔤 44 音 8｜聽音 射擊','子音 ① 嘴唇'],['sd8','🔤 44 音 9｜看字 選聲','子音 ② 舌尖'],['sd9','🔤 44 音 10｜拼法 接接樂','子音 ③ 舌根'],['sd10','🔤 44 音 11｜看字 選聲','子音 ④ 嘶嘶 聲'],['sd11','🔤 44 音 12｜聽音 射擊','子音 ⑤ 嘟嘴'],['sd12','🔤 44 音 13｜看字 選聲','子音 ⑥ 滑音'],
  ['stb0','⚔️ 課本 單字 第 1 關',''],['stb1','⚔️ 課本 單字 第 2 關',''],['stb2','⚔️ 課本 單字 第 3 關',''],['stb3','⚔️ 課本 單字 第 4 關',''],['stb4','⚔️ 課本 單字 第 5 關',''],['stb25','📝 課本 單字 25 題 闖關','5 關 融合']];
-function pmBox(){var k=CRS.pk||'srA';return '🗺️ 選 一個 拼音 地圖 遊戲：<div class="pmg">'+PMG.map(function(x){return '<button data-pmk="'+x[0]+'" class="pmb'+(k===x[0]?' on':'')+'"><b>'+x[1]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</button>'}).join('')+'</div>每 一個 學生 題目 都 不一樣。<b>時間 到 準時 結束</b>，答了 幾題 就 送 幾題 ➜ 排行榜 先 比 <b>💯 正確率</b>。'}
+/* 2026-12-07 第七十七次 老師 1(6)：全部 拼音 地圖 遊戲 排 太 亂 ➜ 照「從 零 開始」的 學習 順序 分 8 站；每 一站 一行：站名＋學習 目標，按鈕 照 順序。
+   44 音 練習 路線 一關 一格：左 🟢 基礎、右 🔵 進階。學習 目標 跟 路線 重複 的 舊 遊戲（sd1～sd12）收 在 最後〔📦 同 樣 目標 的 其他 玩法〕。*/
+var PMS=[['①','🔤 聲音 和 字母（44 音）','聽到 聲音 ➜ 知道 是 哪 個 字母；看到 字母 ➜ 唸 得 出 聲音',['sd0','scv1','scv2','scvr1','scv3','scv4','scvr2','scva','sc3','sc4','sc5']],
+ ['②','🧩 CVC 短 母音 拼讀','一個 字母 一個 聲音 ➜ 合 起來 唸（c-a-t ➜ cat）',['stm0','stm1','cvB','cvA','srA','srB']],
+ ['③','👯 子音 群','兩、三 個 子音 連 在 一起 也 一個 一個 唸（st、str）',['stm2']],
+ ['④','🤝 兩 個 字母 一 個 聲音','sh ch th ng ck… 兩 個 字母 只 唸 一 個 聲音',['stm3']],
+ ['⑤','🪄 唸 名字 的 母音','magic e、ai ay ee ea oa ➜ 母音 唸 它 的 名字',['stm4']],
+ ['⑥','🎵 音節','長 的 字 一 拍 一 拍 切開 唸',['stm5']],
+ ['⑦','🔀 一 個 字母 多 個 聲音','同 一 個 字母 在 不同 字 裡 唸 法 不 一樣',['stm6']],
+ ['⑧','🏆 總複習＋課本 單字','學過 的 全部 混在一起；課本 的 字 也 會 拼',['stm25','stb0','stb1','stb2','stb3','stb4','stb25']]];
+var PMOLD=['sd1','sd2','sd3','sd4','sd5','sd6','sd7','sd8','sd9','sd10','sd11','sd12'];
+function pmBox(){var k=CRS.pk||'srA',M={};PMG.forEach(function(x){M[x[0]]=x});
+  var bt=function(id,nm,sm){return '<button data-pmk="'+id+'" class="pmb'+(k===id?' on':'')+'"><b>'+nm+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</button>'};
+  var one=function(id){if(M[id])return bt(id,M[id][1],M[id][2]);if(M[id+'b']){var x=M[id+'b'][1].split('｜'),t=x[0].replace(' 🟢 基礎','');return '<div class="pmb2"><div class="pmbh"><b>'+t+'｜'+(x[1]||'')+'</b><small>'+M[id+'b'][2]+'</small></div><div class="pmbb">'+bt(id+'b','🟢 基礎','注音＋字母')+bt(id+'a','🔵 進階','只有 字母')+'</div></div>'}return ''};
+  return '🗺️ 選 一個 拼音 地圖 遊戲（照 學習 順序，從 ① 開始）：<div class="pms">'+PMS.map(function(s){return '<div class="pmst"><div class="pmsh"><span class="pmsn">'+s[0]+'</span><b>'+s[1]+'</b><small>🎯 '+s[2]+'</small></div><div class="pmg">'+s[3].map(one).join('')+'</div></div>'}).join('')+
+   '<details class="pmold"'+(PMOLD.indexOf(k)>=0?' open':'')+'><summary>📦 同 樣 目標 的 其他 玩法（44 音 舊 的 13 個 主題 遊戲，跟 ① 重複）</summary><div class="pmg">'+PMOLD.map(one).join('')+'</div></details></div>每 一個 學生 題目 都 不一樣。<b>時間 到 準時 結束</b>，答了 幾題 就 送 幾題 ➜ 排行榜 先 比 <b>💯 正確率</b>。'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pmk]');if(!b)return;CRS.pk=b.getAttribute('data-pmk');crDraw()});
 function vsBox(){var m=CRS.vm==='c'?'c':'e',qs=CRS.vqs||15,g=String(H.cls||'').charAt(0)==='4'?4:3,TL=(typeof VSTL!=='undefined'&&VSTL[g])||[],tp=CRS.vtp||'';
   if(tp&&!TL.some(function(x){return x.k===tp}))tp=CRS.vtp='';

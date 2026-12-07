@@ -31,7 +31,7 @@ const R = (en, o) => { o = Object.assign({}, o || {}); if (/\ba fish\b/.test(en)
 const DOQ = { z: { do: '嗎' } };   /* 問句 最 前面 的 Do ＝ 嗎（? 下面 不 再 寫） */
 const RQ = (en, o) => R(en, Object.assign({}, /^Do /.test(en.replace(/[{}]/g, '')) ? DOQ : {}, o || {}));
 const C = (k, t) => '<span class="c-' + k + '">' + t + '</span>';
-const SEC = ['✂️ 縮寫 等式', '🏠 第三課：誰 在 哪裡', '❓ 第三課：問 在 哪裡 ➜ 回答', '🐶 第四課：你 養 … 嗎？ 回答 Yes／No', '⚠️ 小心 陷阱'];
+const SEC = ['✂️ 縮寫 等式', '🏠 第三課：誰 在 哪裡', '❓ 第三課：問 在 哪裡 ➜ 回答', '🐶 第四課：你 養 … 嗎？ 回答 Yes／No'];   /* 2026-12-07 第七十七次 老師 甲：「⚠️ 小心 陷阱」刪除（看 錯句 對 剛 學 的 學生 反而 不好）*/
 const S = [], sc = o => { S.push(o); return S.length - 1; };
 const RM = { bath: ['bathroom', '浴室'], bed: ['bedroom', '臥室'], kit: ['kitchen', '廚房'], din: ['dining room', '飯廳'], liv: ['living room', '客廳'] };
 const RK = Object.keys(RM);
@@ -66,10 +66,9 @@ const iQA4 = QA4.map((x, k) => { const a = RQ(x[0], { sp: 'A' }), b = R(x[1], { 
   return sc({ id: 'do' + k, sec: 3, kind: 'rows', pic: x[2], rows: [a, b], link: [[0, a.t.findIndex(t => t.h)], [1, b.t.findIndex(t => t.h)], LINKC], toc: a.en + ' ' + b.en, h: k ? '第四課：No 的 回答' : '第四課：你 養 … 嗎？', z: x[3], n: x[4] }); });
 sc({ id: 'have', sec: 3, kind: 'rows', pic: 'pt_fish', rows: [R('{I} have a fish.', { v: 'm' }), R('{I} have a cat.', { v: 'm' })], toc: 'I have a fish.／I have a cat.', h: '我 養 …', z: '我 養 一條 魚。我 養 一隻 貓。', n: 'have ＝ 養（有）；a ＝ 一（一隻、一條）', },);
 /* ── ⚠️ 陷阱（老師 Word「G4 L3 句3」＋第四課）── */
+/* 第七十七次：陷阱 頁 刪除（TR 只 留 給 紀錄，不 放 進 頁面）*/
 const TR = [['Where are you', 'Where are you?', '問句 最後 要 有 ?'], ["i'm in the bedroom.", 'I’m in the bedroom.', 'I 永遠 大寫', 'm'], ['I’m in living room.', 'I’m in the living room.', 'in the 都 要 有', 'm'],
   ['He are in the kitchen.', 'He is in the kitchen.', 'He 配 is', 'm'], ['Yes, I am.（Do you have a dog?）', 'Yes, I do.', 'Do 問 ➜ do 答', 'm'], ['No, I don’t. I have turtle.', 'No, I don’t. I have a turtle.', '不 可以 少 a', 'm']];
-TR.forEach(t => L.say(t[1], t[3]));
-sc({ id: 'trap', sec: 4, kind: 'trap', tr: TR, toc: '6 個 最 常 錯 的 地方', h: '小心 陷阱！', z: '寫完 檢查：?、大寫 I、in the、He is、Do ➜ do、a', n: '這 6 個 是 最 常 錯 的 地方' });
 /* 第七十三次：🪄 魔法 變身（老師：魔法 變身 秀 放 進 學生 自學 版）You have a dog. ➜ Do you have a dog.?（Do 從 上面 掉 下來、You ➜ you、. ➜ ?）*/
 const iDoq = sc({ id: 'doq', sec: 3, kind: 'magic', a: R('{You} have a dog.'), b: RQ('Do {you} have a dog?'), mv: [-1, 0, 1, 2, 3, 4], hot: 0,
   cap: '🪄 Do 跳 到 最 前面、句點 . 變成 ?（Do ＝ 嗎）', toc: 'You have a dog. ➜ Do you have a dog?', h: '🪄 魔法 變身：變 問句', z: '你 養 一隻 狗。➜ 你 養 一隻 狗 嗎？', n: 'Do ＋ 句子 ＋ ? ＝ … 嗎？' });

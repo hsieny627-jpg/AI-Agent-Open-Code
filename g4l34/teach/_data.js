@@ -184,7 +184,7 @@ var TAB5OLD = [
   TRAP('He ' + X('are') + ' in the kitchen.', 'He is in the kitchen.', '他 在 廚房。', 'He 要 配 is'),
   TRAP('Yes, I ' + X('am') + '.', 'Yes, I do.', '是的，我 有。', 'Do 問 ➜ do 答', 'Do you have a dog?'),
   TRAP('I have ' + X() + ' turtle.', 'I have a turtle.', '我 養 一隻 烏龜。', '一隻 ＝ a，不 可以 少'),
-  { type: 'focus', eqRow: 1, left: 1, kind: '⚠️ 小心 陷阱', title: '✅ 寫完 檢查<i class="tp"></i>',
+  { type: 'focus', eqRow: 1, left: 1, kind: '✅ 寫完 檢查', title: '✅ 寫完 檢查<i class="tp"></i>',
     rows: [['Where are you?', '你 在 哪裡？', '✅'], ['I’m in the kitchen.', '我 在 廚房。', '✅'], ['He is in the kitchen.', '他 在 廚房。', '✅'], ['Yes, I do.', '是的，我 有。', '✅']],
     note: '💡 ? 不 可以 少　in the 不 可以 少　He 配 is　Do 問 ➜ do 答' }
 ];
@@ -197,8 +197,7 @@ var TABS1 = [
   { n: '1', lb: '縮寫等式', cards: TAB1 },
   { n: '2', lb: '第三課 句子', sub: [{ lb: '基礎', cards: TAB2B }, { lb: '進階', cards: TAB2A }] },
   { n: '3', lb: '第三課 問答', sub: [{ lb: '基礎', cards: TAB3B }, { lb: '進階', cards: TAB3A }] },
-  { n: '4', lb: '第四課', sub: [{ lb: '基礎', cards: TAB4B }, { lb: '進階', cards: TAB4A }] },
-  { n: '5', lb: '小心陷阱', cards: TAB5 }
+  { n: '4', lb: '第四課', sub: [{ lb: '基礎', cards: TAB4B }, { lb: '進階', cards: TAB4A.concat([TAB5[TAB5.length - 1]]) }] }   /* 2026-12-07 第七十七次 老師 甲：「小心 陷阱」分頁（找碴 大師）刪除；「寫完 檢查」搬 到 第四課 進階 最後面 */
 ];
 
 /* 頁面 的 路徑、引擎 的 小 地方：跟 三年級 g3l34/teach 完全 一樣（那 一份 的 REP、TP、FIX 直接 拿 來 用）*/

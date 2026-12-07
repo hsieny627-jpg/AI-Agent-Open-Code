@@ -4,7 +4,7 @@
  *    看過 一次 ＝ 每一頁 只 唸 一遍；字母 大小寫、字首音 的 動畫 不 演；⚡ 現場任務（CR）不 演
  * ③ 解碼 教學：只 剩 2 步（沒有 小 測驗）
  * ④ 兩人 一台：DUOI.login 6 步 小 劇場
- * ⑤ ✍️ 字母 書寫：10 題（5 題 相似、5 題 其他）、四線格 比 平常 大、大寫／小寫 大 標籤、開始 前 秒懂 動畫 4 步、大寫 J 有 橫、題庫 不 洩題、老師看板 認得 g3gm_lw-q5
+ * ⑤ ✍️ 字母 書寫：10 題（5 題 相似、5 題 其他）、四線格 比 平常 大、大寫／小寫 大 標籤、開始 前 秒懂 動畫 7 步（第五十五次 起 多 了 正確 寫法、算 錯、獎勵 三 步）、大寫 J 有 橫、題庫 不 洩題、老師看板 認得 g3gm_lw-q5
  * ⑥ 現場任務 大螢幕：〔3 分鐘〕按鈕、✍️ 字母 書寫 在 三年級 的 選單、排行榜 同 正確率 比 積分 */
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), E = []; let n = 0; const ok = (c, m) => { n++; if (!c) E.push(m); };
@@ -47,8 +47,8 @@ const HO = fs.readFileSync(path.join(ROOT, 'live/host.html'), 'utf8'); ok(/\[3,5
     ok(r.mi >= 0, tag + ' 沒有 迷思 頁');
     const m = await p.evaluate(async () => { const o = {}; const sp = JSON.parse(JSON.stringify(RVD.dc)); sp.sc = sp.sc.filter(c => c.mis || /How old/.test(c.en)); localStorage.clear();
       RVA.play(sp, function () { o.done = 1; }); document.getElementById('rvgo').disabled = false; document.getElementById('rvgo').click();
-      for (let i = 0; i < 40 && !document.querySelector('.rvk.ph'); i++) await new Promise(r => setTimeout(r, 150));
-      const ph = document.querySelector('.rvk.ph'); o.ph = ph ? [ph.querySelector('b').textContent, ph.querySelector('i').textContent, getComputedStyle(ph.querySelector('b')).outlineStyle, getComputedStyle(ph.querySelector('i')).outlineStyle] : null;
+      for (let i = 0; i < 40 && !document.querySelector('.rvk.rvph'); i++) await new Promise(r => setTimeout(r, 150));
+      const ph = document.querySelector('.rvk.rvph'); o.ph = ph ? [ph.querySelector('b').textContent, ph.querySelector('i').textContent, getComputedStyle(ph.querySelector('b')).outlineStyle, getComputedStyle(ph.querySelector('i')).outlineStyle] : null;
       RVA.S.gen++; RVA.S.tm.forEach(t => clearTimeout(t.id)); RVA.S.tm = []; RVA.S.i = -1; RVA.S.i = 0;
       for (let k = 1; k < sp.sc.length && !sp.sc[RVA.S.i].mis; k++) RVA.S.i = k;
       const before = Date.now(); for (let i = 0; i < 60; i++) { if (document.querySelector('.rvmis.on')) break; await new Promise(r => setTimeout(r, 150)); if (i === 2 && !document.querySelector('.rvmis')) { RVA.close(); RVA.play(sp, function () {}); document.getElementById('rvgo').disabled = false; document.getElementById('rvgo').click(); } }
@@ -80,7 +80,7 @@ const HO = fs.readFileSync(path.join(ROOT, 'live/host.html'), 'utf8'); ok(/\[3,5
       o.n = R.qs.length; o.sim = R.qs.filter(q => q.sim).length; o.lw = !!R.lw; o.cls = document.body.classList.contains('lwm');
       const cz = document.querySelector('.ask .cz'); o.cz = cz ? cz.textContent : ''; o.czf = cz ? parseFloat(getComputedStyle(cz).fontSize) : 0;
       const pad = document.querySelector('.pad canvas'); o.ph = pad ? pad.getBoundingClientRect().height : 0; o.want = R.q.want; o.btn = [].every.call(document.querySelectorAll('.wbtn button,.pad canvas,.ask'), e => { const b = e.getBoundingClientRect(); return b.bottom <= innerHeight + 1 && b.right <= innerWidth + 1 && b.left >= -1; }); return o; });
-    ok(lw.intro && lw.dots === 4 && lw.go0 && lw.jbar && !lw.over, tag + ' ✍️ 開始 前 動畫 不對 ' + JSON.stringify(lw));
+    ok(lw.intro && lw.dots === 7 && lw.go0 && lw.jbar && !lw.over, tag + ' ✍️ 開始 前 動畫 不對 ' + JSON.stringify(lw));
     ok(lw.btn, tag + ' ✍️ 寫字板／按鈕 跑出 畫面'); ok(lw.n === 10 && lw.sim === 5 && lw.lw && lw.cls, tag + ' ✍️ 不是 10 題（5 相似）' + JSON.stringify(lw));
     ok(/寫/.test(lw.cz) && /(大寫|小寫)/.test(lw.cz) && lw.czf >= 26 && ((lw.want === lw.want.toUpperCase()) === /大寫/.test(lw.cz)), tag + ' 大寫／小寫 標籤 不對 ' + JSON.stringify(lw));
     const ph0 = await p.evaluate(async () => { lobby(); await new Promise(r => setTimeout(r, 100)); start(GM.findIndex(g => g.id === 'q5')); window.__NOGO = 1; await new Promise(r => setTimeout(r, 600)); const pad = document.querySelector('.pad canvas'); return pad ? pad.getBoundingClientRect().height : 0; });

@@ -5,12 +5,12 @@
 const R = '';
 const G3 = 'G3%20-%20L1%20+%20L2/';
 const DATA = [
-  { k: 'g3', ic: '🐣', nm: '三年級', col: '#3FB6FF', fd: [
+  { k: 'g3', ic: '', nm: '三年級', col: '#3FB6FF', fd: [
     { ic: '📘', nm: '第一、二課＋期中', it: [['🏠', '年級首頁', G3 + 'index.html'], ['💬', 'Unit 1 句型', G3 + 'unit1.html'], ['💬', 'Unit 2 句型', G3 + 'unit2.html'], ['👀', 'Sight Words', G3 + 'sight/index.html'], ['🔢', '數字 單字', G3 + 'numbers/index.html'], ['⚡', '縮寫 動畫', G3 + 'contract.html'], ['⚖️', '比較', G3 + 'compare.html'], ['🎯', '暖身 24 題', G3 + 'warmup.html'], ['🎮', '10 種 遊戲', G3 + 'games.html'], ['📝', '三年級 複習（期中）', 'g3mid/index.html'], ['📱', '期中 25 題 闖關 QR', 'go25/index.html?g=3', 'c25']] },
     { ic: '📗', nm: '第三、四課＋期末', it: [['📗', '第三、四課 句型 動畫＋25 題', 'g3l34/index.html'], ['📑', '第三、四課 老師 上課 版', 'g3l34/teach/index.html'], ['📗', '第三、四課 單字', 'phonics/games.html?book=3'], ['🏁', '期末 25 題 闖關 QR', 'go25/fin.html?g=3', 'cfin3']] },
     { ic: '📘', nm: 'Review 1', it: [['💬', '句型', G3 + 'review1.html'], ['🃏', '單字', 'review1/index.html'], ['🕹️', '遊戲', 'review1/games.html'], ['🌍', '別的 國家 怎麼 說', G3 + 'sight/sight-world.html']] },
     { ic: '🏠', nm: '在家 複習', it: [['🏠', '三年級 在家 複習', 'g3-review/index.html']] }] },
-  { k: 'g4', ic: '🦅', nm: '四年級', col: '#FF9A3C', fd: [
+  { k: 'g4', ic: '', nm: '四年級', col: '#FF9A3C', fd: [
     { ic: '📘', nm: '第一、二課＋期中', it: [['🏠', '年級首頁', 'sentences/index.html'], ['🔤', 'Unit 1 單字', 'words/index.html'], ['💬', 'Unit 1 句型', 'sentences/unit1.html'], ['💼', 'Unit 2 單字', 'words/jobs.html'], ['💬', 'Unit 2 句型', 'sentences/unit2.html'], ['🎮', '職業 單字 網站', 'https://hsieny627-jpg.github.io/English-Jobs-New/index.html'], ['⚡', '縮寫 動畫', 'sentences/contract.html'], ['⚖️', '比較', 'sentences/compare.html'], ['🔤', '單字 20 題', 'words/quiz.html'], ['💬', '句型 22 題', 'sentences/warmup.html'], ['🎮', '10 種 遊戲', 'sentences/games.html'], ['📝', '四年級 複習（期中）', 'midterm/index.html'], ['📱', '期中 25 題 闖關 QR', 'go25/index.html?g=4', 'c25']] },
     { ic: '📗', nm: '第三、四課＋期末', it: [['📗', '第三、四課 句型 動畫＋25 題', 'g4l34/index.html'], ['📑', '第三、四課 老師 上課 版', 'g4l34/teach/index.html'], ['📗', '第三、四課 單字', 'phonics/games.html?book=4'], ['🏁', '期末 25 題 闖關 QR', 'go25/fin.html?g=4', 'cfin4']] },
     { ic: '📘', nm: 'Review 1', it: [['💬', '句型', 'sentences/review1.html'], ['🃏', '單字', 'review1/index.html'], ['🕹️', '遊戲', 'review1/games.html'], ['🌍', '別的 國家 怎麼 說', 'sentences/world.html']] },
@@ -42,7 +42,7 @@ const CSS = `
 @media (max-width:800px){.hf-gr{grid-template-columns:1fr}.hf-gb{min-height:100px;flex-direction:row;gap:16px}}
 `;
 const D = DATA.map(g => ({ k: g.k, nm: g.nm, col: g.col, fd: g.fd.map(f => ({ ic: f.ic, nm: f.nm, it: f.it.map(x => [x[0], x[1], x[2], x[3] || '']) })) }));
-const HTML = '<div class="hf-sub">① 點 年級 ➜ ② 點 資料夾 ➜ ③ 點 要 上 的 內容</div><div class="hf-gr">' + DATA.map(g => '<button class="hf-gb" data-g="' + g.k + '" style="--c:' + g.col + '"><span class="i">' + g.ic + '</span><b>' + esc(g.nm) + '</b><small>' + g.fd.map(f => esc(f.nm)).join('・') + '</small></button>').join('') +
+const HTML = '<div class="hf-sub">① 點 年級 ➜ ② 點 資料夾 ➜ ③ 點 要 上 的 內容</div><div class="hf-gr">' + DATA.map(g => '<button class="hf-gb" data-g="' + g.k + '" style="--c:' + g.col + '">' + (g.ic ? '<span class="i">' + g.ic + '</span>' : '') + '<b>' + esc(g.nm) + '</b><small>' + g.fd.map(f => esc(f.nm)).join('・') + '</small></button>').join('') +
   '</div><div class="hf-w" id="hfw"><div class="hf-hint">👆 先 點 上面 的 年級</div></div>';
 const JS = `<script>(function(){var D=${JSON.stringify(D)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
