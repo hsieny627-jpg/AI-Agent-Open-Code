@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>四年級 Review 2｜一鍵 QR Code</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#0B1026}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#24305E,#0B1026 70%);color:#fff;font-family:"Andika","Noto Sans TC","PingFang TC",sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+h1{margin:0;font-size:clamp(28px,4.4vh,46px);color:#FFD54A;text-align:center}
+h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
+.top{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:rgba(0,0,0,.35);z-index:20;gap:8px}
+.tb{min-height:52px;border:2px solid #8FA4D8;border-radius:16px;background:#1C2650;color:#fff;font-size:clamp(17px,2.2vh,21px);font-weight:900;padding:4px 14px;text-decoration:none;display:inline-flex;align-items:center}
+.big{min-height:80px;width:min(100%,640px);border:0;border-radius:24px;font-size:clamp(23px,3.3vh,31px);font-weight:900;color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 8px 0 #B07A00;padding:8px 16px}
+.big small{display:block;font-size:.6em;font-weight:700;opacity:.85}
+.big.b2{background:linear-gradient(#7CE0FF,#2BA8E0);color:#062638;box-shadow:0 8px 0 #146C94}
+.big.b3{background:linear-gradient(#9BF5B8,#2BCB6C);color:#05301A;box-shadow:0 8px 0 #12783C}
+.big.b4{background:linear-gradient(#D6E4FF,#7FA6FF);color:#0A1E4A;box-shadow:0 8px 0 #3B5FB5}
+.big:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.big:disabled{filter:grayscale(1);opacity:.5}
+.row2{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:min(100%,1000px)}
+.row2 .big{width:auto;flex:1 1 220px}
+
+.wrap{padding:84px clamp(12px,3vw,40px) 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;width:min(100%,1300px)}
+.c{background:#141C3F;border:3px solid #3A4A86;border-radius:26px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.c.k1{border-color:#FFD54A}.c.k2{border-color:#2BCB6C}
+.c h2{font-size:clamp(24px,3.3vh,32px)}
+.c .how{font-size:clamp(18px,2.4vh,23px);color:#BFD3FF;font-weight:800;text-align:center;line-height:1.4}
+.qr{width:min(100%,340px);aspect-ratio:1;background:#fff;border-radius:18px;padding:10px;cursor:zoom-in}
+.qr svg{width:100%;height:100%;display:block}
+.u{font-size:16px;color:#9FB0DA;word-break:break-all;text-align:center}
+.b{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.b button,.b a{min-height:60px;border:0;border-radius:18px;background:#2BA8E0;color:#fff;font-size:clamp(19px,2.5vh,23px);font-weight:900;padding:4px 18px;text-decoration:none;display:inline-flex;align-items:center}
+.b a.go{background:#2BCB6C;color:#05301A}
+.sw{display:flex;align-items:center;gap:12px;font-size:clamp(19px,2.6vh,24px);font-weight:900;background:#1C2650;border-radius:18px;padding:10px 16px;cursor:pointer;text-align:left}
+.sw input{width:34px;height:34px}
+.full{position:fixed;inset:0;background:#fff;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#111}
+.full.on{display:flex}.full .qr{width:min(86vw,82vh);cursor:zoom-out;padding:0}.full h2{color:#111;font-size:clamp(26px,4vh,44px)}
+.note{width:min(100%,1300px);background:#FFF8E1;color:#2A1A00;border-radius:20px;padding:12px 18px;font-size:clamp(18px,2.4vh,22px);font-weight:800;line-height:1.5}
+</style></head><body>
+<script src="../score/qr.js"></script>
+<div class="top"><a class="tb" href="index.html">⬅ Review 2 大廳</a><b style="font-size:22px">📱 Review 2 一鍵 QR Code</b><a class="tb" href="result.html">📊 結果</a></div>
+<div class="wrap"><div class="cards" id="cards"></div>
+<div class="note">📌 學生 掃 QR ➜ 打 班級＋座號（5 碼）➜ <b>不用 密碼</b> 直接 開始。兩人 一台：第二位 也 打 自己 的 5 碼，分數 各 算 各 的。<br>
+😊 問卷、🎯 前測：<b>放在 開始 寫 以前</b>（先 問卷 ➜ 再 前測，約 10 分鐘；兩人 一組 輪流 約 20 分鐘）；做過 的 人 不會 再 做（同 一台 平板 或 雲端 有 紀錄）。</div></div>
+<div class="full" id="full" onclick="this.classList.remove('on')"><h2 id="ft"></h2><div class="qr" id="fq"></div><div class="u" id="fu"></div></div>
+<script>
+var PRE=localStorage.getItem('r2qrpre')!=='0';
+function abs(p){return location.href.replace(/[^/]*([?#].*)?$/,'')+p}
+function svg(u){try{var c=qrcode(0,'M');c.addData(u);c.make();return c.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){return 'QR Code 做不出來'}}
+var G=[['k1','✍️ 寫 寵物 短文','story.html','掃 ➜ 打 5 碼 ➜ 一個人／兩人 一組 寫 短文、打字、錄音、作品牆'],['k2','📝 後測＋英文 心情 問卷','test.html?f=post','Review 2 全部 學完 以後 才 掃（約 12 分鐘）']];
+function draw(){document.getElementById('cards').innerHTML=G.map(function(g,i){var u=abs(g[2]+(i===0&&PRE?'?pre=1':''));
+ return '<div class="c '+g[0]+'"><h2>'+g[1]+'</h2><div class="how">'+g[3]+'</div>'+(i===0?'<label class="sw"><input type="checkbox" id="pre" '+(PRE?'checked':'')+' onchange="PRE=this.checked;localStorage.setItem(\'r2qrpre\',PRE?\'1\':\'0\');draw()"> 🌟 第一次 進來 先 做 😊 問卷＋🎯 前測<br><small style="color:#BFD3FF">（打勾 ＝ 自動；不 打勾 ＝ 直接 寫 短文）</small></label>':'')+
+ '<div class="qr" data-i="'+i+'">'+svg(u)+'</div><div class="u">'+u+'</div><div class="b"><button data-u="'+u+'">📋 複製 網址</button><button data-i="'+i+'">🔍 放大</button><a class="go" href="'+u+'">▶ 打開</a></div></div>'}).join('')}
+draw();
+document.addEventListener('click',function(e){var b=e.target.closest('[data-u]');if(b&&b.tagName==='BUTTON'){var u=b.getAttribute('data-u'),t=b.textContent,d=function(){b.textContent='✅ 複製 好 了';setTimeout(function(){b.textContent=t},1500)};
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(d,function(){prompt('複製 這 個 網址',u)});else prompt('複製 這 個 網址',u);return}
+ var q=e.target.closest('[data-i]');if(q&&!q.closest('.full')){var i=+q.getAttribute('data-i'),g=G[i],u=abs(g[2]+(i===0&&PRE?'?pre=1':''));document.getElementById('ft').textContent=g[1];document.getElementById('fq').innerHTML=svg(u);document.getElementById('fu').textContent=u;document.getElementById('full').classList.add('on')}});
+</script></body></html>

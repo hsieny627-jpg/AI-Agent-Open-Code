@@ -9,6 +9,24 @@
 | https://hsieny627-jpg.github.io/AI-Agent-Open-Code/review2/cards/ | 句型 字卡（G3 Unit 1／Review 1 同 一套 字卡 引擎；〔🔤 選單字〕、〔無〕〔雙語注音〕〔KK〕〔IPA〕、點 字 ＝ 秒懂 頁）|
 | https://hsieny627-jpg.github.io/AI-Agent-Open-Code/review2/story.html | ✍️ 寫 短文（7 句 每 個 字 自己 打，100% 一樣 才 過）➜ 🎨 寵物 圖 ➜ 🧠 心智圖 ➜ 🤖 小老師 評語＋60～100 分 ➜ 🖼 全班 作品牆（❤）|
 
+## 2026-12-07 第八十次（老師 明天 早上 8 點 四年級 用）— 計畫＋建議＋研究：`2026-12-07_第八十次_計畫.md`
+| 網址 | 內容 |
+|---|---|
+| https://hsieny627-jpg.github.io/AI-Agent-Open-Code/review2/qr.html | 📱 一鍵 QR：① 寫 短文（`story.html?pre=1`，打勾 ＝ 第一次 進來 先 做 問卷＋前測）② 後測＋問卷（`test.html?f=post`）；📋 複製、🔍 放大 全螢幕 |
+| https://hsieny627-jpg.github.io/AI-Agent-Open-Code/review2/test.html?f=pre | 😊 問卷（前 8 題／後 13 題，四點 笑臉）➜ 🎯 前測／後測 19 題 100 分（A 聽 25、B 讀 25、C 打 25、D 說 25）；兩人 一台 輪流 |
+| https://hsieny627-jpg.github.io/AI-Agent-Open-Code/review2/result.html | 📊 老師：選 班 ➜ 前後測 平均、進步、每 部分、每 一位（只有 號碼）、每 一題 答對率、問卷 每 題 平均（反向 題 已 轉）、Cronbach α、學生 想 說 的 話、⬇ CSV |
+
+| 決定 | 做法 |
+|---|---|
+| 兩人 一組 打字／錄音 | 6 句（標題 自動 填好）**各 3 句**，打字、錄音 分開 抽；**不 事先 指定**：沒 輪到 的 句子 ＝ ❓，每 一句 出現 時 🎲 抽 1.3 秒 才 知道 輪到 誰（老師 第八十次）|
+| 打字 提醒 | ① 第一個 字母 大寫 ② 忘了 空格 ③ 句尾 句點（停 1.6 秒 才 提醒）④ 撇號／大寫／逗號／句點 怎麼 打（〔⌨️〕iPad 鍵盤 4 張 卡）|
+| 打字 分數 | 每 句：正確 70%（錯 1 次 扣 15）＋速度 30%（每 分鐘 10 個 字母 ＝ 0、40 ＝ 滿分）|
+| 錄音 分數 | `_rec.js`：發音 70%＋語調 30%；有 在 唸 那 一句 ＝ 70～100（正向）；校正：網站 女聲 ＝ 標準，男聲 同 句 90～100、別 句 平均 22 |
+| 成績 | `g4gm_r2-st` 作品、`g4gm_r2-ty` 打字、`g4gm_r2-sp` 發音、`g4gm_r2-pre`／`g4gm_r2-post` 前後測（全部 m:'g'，不用 重新 部署）|
+| 前後測 資料 | Firebase `rooms/9班級/r2t/號碼/pre｜post`（A B C D tot ans）、問卷 `rooms/9班級/r2q/號碼/pre｜post`；這 台 平板 `r2t:pre:號碼`（做過 不 再 做）|
+| 題目 | `_test_data.js`（前後測 同構 平行：只 換 字；題目 選項 全 英文＋小 中文；口說 題 不 先 播 正確 發音）|
+| Build／量測 | `node review2/_story_build.js`、`node review2/_test_build.js`；`node review2/_verify_80.js`（70）、`node review2/_verify_80b.js`（198）、`node review2/_verify_story.js`（195）|
+
 ## 句子（課本 第 69 頁）
 About My ___／My name is ___.／I have ___.／(His／Her) name is ___.／(He’s／She’s) ___.／(He／She) likes ___.／(He／She) can ___.
 替換字 ＝ `cards/_data.js` `SUBR2`（pet、nm4、pnm、col、lk、cn；basic ＋ adv ✨）。His／Her、He／She 每 一種 組合 都 做 語音。

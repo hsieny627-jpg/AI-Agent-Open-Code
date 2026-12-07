@@ -1,0 +1,125 @@
+/* 第八十次：兩人 分配、打字 秒懂 提醒、iPad 鍵盤、錄音 */
+.sbox{width:min(100%,1000px);display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.05);border-radius:18px;padding:8px 12px}
+.sl{display:flex;align-items:center;gap:10px;font-size:clamp(17px,2.3vh,22px);font-weight:800;color:#AFC0EA;padding:2px 6px;border-radius:12px;flex-wrap:wrap}
+.sl b{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#23305E;border:2px solid #56689E;flex:none}
+.sl .se{flex:1;min-width:200px}
+.sl.done{color:#9BF5B8}.sl.done b{background:#2BCB6C;border-color:#9BF5B8;color:#05301A}
+.sl.now{background:rgba(255,213,74,.16);color:#FFE38A;outline:3px solid #FFD54A}
+.ab{display:inline-flex;align-items:center;border-radius:999px;padding:2px 12px;font-weight:900;font-size:.9em;white-space:nowrap}
+.ab.A{background:#7C4DFF;color:#fff}.ab.B{background:#00A6A6;color:#fff}.ab.G{background:#2BCB6C;color:#05301A}
+.turn small{display:block;font-size:.55em;opacity:.9;text-align:center}
+/* 秒懂 提醒 */
+.thint{display:none;width:min(100%,900px);border-radius:22px;background:linear-gradient(#FFF6D6,#FFE7A3);color:#3A2600;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);flex-direction:column;align-items:center;gap:6px}
+.thint.on{display:flex}
+.thint.go{animation:hpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.thint .hc{display:flex;align-items:center;gap:10px;width:100%;flex-wrap:wrap;justify-content:center}
+.thint .hi{font-size:clamp(30px,4.4vh,44px);width:56px;height:56px;border-radius:50%;background:#FFD54A;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+.thint .ht{font-size:clamp(21px,2.9vh,29px);font-weight:900}
+.thint .ht b{color:#C2185B}
+.thint .hk{min-height:48px;border:0;border-radius:14px;background:#2BA8E0;color:#fff;font-size:clamp(17px,2.2vh,21px);font-weight:900;padding:2px 12px}
+.thint .ha{display:flex;align-items:center;gap:12px;font-size:clamp(36px,5.6vh,58px);font-weight:900;min-height:72px}
+.thint .hs{font-size:clamp(18px,2.4vh,23px);font-weight:800;color:#6A4A00}
+.kk{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:58px;padding:0 10px;border-radius:12px;background:#fff;color:#1C2650;border:3px solid #8FA4D8;box-shadow:0 5px 0 #8FA4D8;font-size:clamp(22px,3vh,30px);font-weight:900;animation:kpress 1.4s infinite}
+.kk.sp{min-width:200px}
+@keyframes kpress{0%,60%,100%{transform:translateY(0);box-shadow:0 5px 0 #8FA4D8}70%,85%{transform:translateY(5px);box-shadow:0 0 0 #8FA4D8;background:#FFE07A}}
+.ar{color:#C2185B}
+.hw{position:relative;display:inline-flex;align-items:baseline}
+.hw .lc{display:inline-block;animation:lcout 2.4s infinite;color:#E53935}
+.hw .uc{position:absolute;left:0;bottom:0;color:#1E8E3E;animation:ucin 2.4s infinite;text-shadow:0 0 14px #FFD54A}
+@keyframes lcout{0%,30%{opacity:1;transform:none}45%,100%{opacity:0;transform:translateY(-20px) scale(.5)}}
+@keyframes ucin{0%,35%{opacity:0;transform:scale(.4)}55%,100%{opacity:1;transform:scale(1.15)}}
+.sq{display:inline-flex;align-items:baseline}
+.sq .gap{display:inline-block;width:0;animation:gap 2.4s infinite;border-bottom:5px solid #1E8E3E}
+@keyframes gap{0%,35%{width:0}60%,100%{width:.6em}}
+.dt{display:inline-flex;align-items:baseline}
+.dt .pt{color:#E53935;display:inline-block;animation:drop 2.2s infinite;font-size:1.3em}
+@keyframes drop{0%,25%{transform:translateY(-70px);opacity:0}50%{transform:translateY(0);opacity:1}60%{transform:translateY(-10px)}70%,100%{transform:translateY(0);opacity:1}}
+.ap2{display:inline-flex;align-items:baseline}
+.ap2 .aq{color:#E53935;display:inline-block;animation:drop 2.2s infinite}
+/* iPad 鍵盤 說明 */
+.kbov{z-index:60}
+.kbw{width:min(100%,980px);display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%;overflow:auto}
+#kbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;width:100%}
+.kb{background:#141C3F;border:3px solid #56689E;border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.kb.hot{border-color:#FFD54A;box-shadow:0 0 0 4px rgba(255,213,74,.35);animation:hpop .45s}
+.kt{font-size:clamp(22px,3vh,30px);font-weight:900;color:#FFE38A}
+.kr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.ks{font-size:clamp(18px,2.4vh,23px);font-weight:800;color:#D6E4FF;text-align:center}
+/* 錄音 */
+.rbox{width:min(100%,1000px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.rsen{font-size:clamp(36px,6.4vh,66px);font-weight:900;text-align:center;color:#fff;line-height:1.2}
+.rsteps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rs{font-size:clamp(18px,2.4vh,23px);font-weight:900;padding:6px 14px;border-radius:999px;background:#23305E;color:#8FA4D8;border:2px solid #56689E}
+.rs.on{color:#FFE38A;border-color:#FFD54A}.rs.ok{background:#2BCB6C;color:#05301A;border-color:#9BF5B8}
+.big.pl{animation:pul 1s infinite}
+.big.glow{animation:pul 1.2s infinite}
+@keyframes pul{50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(255,213,74,.35)}}
+.rres{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rmsg{font-size:clamp(21px,2.9vh,28px);font-weight:900;color:#FFE38A;text-align:center}
+.rmsg small{font-size:.75em;color:#BFD3FF}
+.rmsg.think{animation:pul 1s infinite}
+.recing{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.mic{font-size:72px;animation:pul .8s infinite;filter:drop-shadow(0 0 16px #FF5252)}
+.lvl{width:min(100%,520px);height:24px;border-radius:12px;background:#23305E;overflow:hidden}
+.lvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2BCB6C,#FFD54A,#FF5252);transition:width .08s}
+.rcard{width:min(100%,900px);background:#141C3F;border:3px solid #FFD54A;border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:hpop .45s}
+.rtot{font-size:clamp(60px,10vh,104px);font-weight:900;color:#FFD54A;line-height:1}
+.rtot small{font-size:.4em;margin-left:6px}
+.rbar{display:grid;grid-template-columns:auto 1fr 56px;gap:10px;align-items:center;width:100%;font-size:clamp(19px,2.5vh,24px);font-weight:900}
+.rbar .t{height:22px;border-radius:11px;background:#23305E;overflow:hidden}
+.rbar .t i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#7CE0FF,#2BCB6C);animation:grow 1s ease-out}
+@keyframes grow{from{width:0}}
+.rws{font-size:clamp(30px,4.8vh,48px);font-weight:900}
+.rws .wok{color:#7CFFB2}.rws .wmiss{color:#FFA94D;text-decoration:underline wavy}
+.rtip{font-size:clamp(19px,2.5vh,24px);font-weight:800;color:#D6E4FF;text-align:center}
+.row3{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* 個人 成績 */
+.pers{width:min(100%,900px);display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.06);border-radius:18px;padding:10px}
+.pers:empty{display:none}
+.ptt{font-size:clamp(20px,2.7vh,26px);font-weight:900;color:#FFE38A;text-align:center}
+.prow{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:clamp(20px,2.7vh,26px);font-weight:900}
+.prow b{color:#FFD54A;font-size:1.25em}.prow small{color:#BFD3FF;font-size:.7em}
+/* 發音 分析（秒懂 圖表） */
+.rtop{display:flex;align-items:center;gap:14px;justify-content:center}
+.rtop .md{font-size:clamp(54px,8vh,84px);animation:hpop .6s .2s both}
+.rtop .mdt{font-size:clamp(28px,4.4vh,44px);font-weight:900;color:#FFE38A}
+.rup{font-size:clamp(20px,2.8vh,27px);font-weight:900;color:#05301A;background:#9BF5B8;border-radius:999px;padding:4px 16px;animation:hpop .5s .4s both}
+.rup.k{background:#FFE07A;color:#3A2600}
+.rleg{font-size:clamp(16px,2.1vh,20px);font-weight:800;color:#BFD3FF}
+.rleg .wok{color:#7CFFB2}.rleg .wmiss{color:#FFA94D}
+.cvbox{width:100%;background:#0E1533;border-radius:18px;padding:6px 10px}
+.cvt{font-size:clamp(18px,2.4vh,23px);font-weight:900;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.lg.r{color:#BFD3FF}.lg.s{color:#FFD54A}
+.cv{width:100%;height:auto;display:block}
+.cvr{fill:none;stroke:#BFD3FF;stroke-width:5;stroke-dasharray:4 8;stroke-linecap:round;opacity:.8}
+.cvs{fill:none;stroke:#FFD54A;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cvd 1.6s .4s ease-out forwards;filter:drop-shadow(0 0 6px rgba(255,213,74,.6))}
+@keyframes cvd{to{stroke-dashoffset:0}}
+.cvw{fill:#fff;font-size:22px;font-weight:900;font-family:Andika,sans-serif}
+.agrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+@media (max-width:900px){.agrid{grid-template-columns:repeat(3,1fr)}}
+.ai{background:#1C2650;border:2px solid #56689E;border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;animation:hpop .45s both}
+.aic{font-size:clamp(30px,4.4vh,42px)}
+.anm{font-size:clamp(16px,2.1vh,20px);font-weight:900;text-align:center}
+.stars{font-size:clamp(22px,3vh,30px);color:#FFD54A;letter-spacing:2px}.stars i{font-style:normal;color:#3A4675}
+.rcard .cmt{width:100%;font-size:clamp(20px,2.6vh,25px);font-weight:800;line-height:1.5;border-radius:16px;padding:8px 14px;background:rgba(43,203,108,.16);border:2px solid #2BCB6C}
+.rcard .cmt.sug{background:rgba(255,213,74,.14);border-color:#FFD54A}
+.tool.hot{background:#F5B829;color:#3A2600;border-color:#FFE07A;animation:pul 1.4s infinite}
+html{background:#0B1026;overflow-x:hidden}
+html,body{height:auto;min-height:100%}
+body{overflow-x:visible;background-attachment:fixed}
+.cbox{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.cc{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:999px;font-size:clamp(18px,2.4vh,22px);font-weight:900;border:3px solid transparent;color:#fff}
+.cc b{font-size:1em}
+.cc.A{background:#5B3BC4}.cc.B{background:#007C7C}.cc.G{background:#2E7D4F}
+.cc.done{background:#2BCB6C;color:#05301A}
+.cc.now{border-color:#FFD54A;box-shadow:0 0 0 4px rgba(255,213,74,.35);transform:scale(1.08)}
+.cleg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:clamp(15px,2vh,19px)}
+
+/* 第八十次：🎲 當下 才 抽 輪到 誰 */
+.ab.Q{background:#3A4A86;color:#fff}.cc.Q{background:#2A3466;color:#C9D6FF}
+.turn.spin{background:#3A4A86;animation:spsh .12s linear infinite}
+.turn .sp{display:inline-block;margin-left:10px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.18)}
+@keyframes spsh{50%{transform:translateX(3px)}}
+.turn.pop{animation:tpop .5s cubic-bezier(.4,1.8,.5,1)}
+@keyframes tpop{0%{transform:scale(.6)}100%{transform:scale(1)}}

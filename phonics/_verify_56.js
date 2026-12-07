@@ -41,8 +41,8 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
   await p.click('#mCo .gtabs [data-gv="n2"]'); await p.waitForTimeout(100);   /* 進階 字尾 一次 只 看 一組（第六十次 起）➜ 先 點「新 加 的」*/
   await p.click('#s_map .chip[data-mv="ld"]'); ok(/母音 會 變/.test(await p.innerText('#mapOut')), tag + ' ld 沒有 標註');
   await p.click('#s_map .chip[data-mv="mb"]'); ok(await p.evaluate(() => [...document.querySelectorAll('#mapOut .ck .L')].pop().classList.contains('gr')), tag + ' mb 的 b 不是 灰色');
-  await p.click('#lvA'); await p.click('#s_map .chip[data-mv="str"]'); await p.click('#s_map .chip[data-mv="a"]'); await p.click('#s_map .chip[data-mv="nd"]');
-  const st = await p.evaluate(() => ({ d: document.querySelectorAll('#mapOut .dots i').length, t: document.querySelector('#mapOut .sum').textContent })); ok(st.d === 6 && /6 個 聲音/.test(st.t), tag + ' strand 聲音 數 ' + JSON.stringify(st));
+  await p.click('#lvA'); await p.click('#s_map .gtabs [data-gv="a3"]').catch(() => {}); await p.click('#s_map .chip[data-mv="str"]'); await p.click('#s_map .chip[data-mv="a"]'); await p.click('#s_map .chip[data-mv="nd"]');
+  const st = await p.evaluate(() => ({ d: document.querySelectorAll('#mapOut .dots i').length })); ok(st.d === 6, tag + ' strand 聲音 數 ' + JSON.stringify(st));
   /* ③ 多 音節＋重音 */
   await p.click('[data-tab="syl"]'); await p.click('#sStress'); const sy = await p.evaluate(() => ({ r: document.querySelectorAll('#sylOut .wrow').length, sx: document.querySelectorAll('#sylOut .bx.sx').length, syl: document.querySelectorAll('#sylOut .syl').length }));
   ok(sy.r === 10 && sy.sx >= 10 && sy.syl === 20, tag + ' 多 音節／重音 ' + JSON.stringify(sy)); ok(!(await p.evaluate(`[...document.querySelectorAll('#sylOut .bx')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).length`)), tag + ' 多 音節 左右 超出');

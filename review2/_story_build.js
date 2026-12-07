@@ -30,6 +30,7 @@ T.push('My name is', 'His name is', 'Her name is');
 const AUD = path.join(__dirname, 'st');
 const r = pack({ texts: T, dir: AUD, lang: 'en', varName: 'STAUD', speed: 0.9 });
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
+const REC80 = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), S80 = fs.readFileSync(path.join(__dirname, '_story80.js'), 'utf8'), C80 = fs.readFileSync(path.join(__dirname, '_story80.css'), 'utf8');   /* 第八十次 */
 const SCORE = require('../score/_client.js').home(4, '../', 'school');
 
 const CSS = `
@@ -298,16 +299,16 @@ addEventListener('load',function(){if(location.hash==='#wall')scr('wall')});
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>四年級 Review 2｜寫 我 的 寵物 短文（預覽）</title>
-<style>${CSS}${ART.CSS}</style></head><body>
+<style>${CSS}${ART.CSS}@@C80@@</style></head><body>
 <script>window.SCNOPW=1</script>${SCORE}
 <script src="../live/fb.js"></script>
 <script>${LDB}</script>
 <script src="st/aud.js"></script>
 <div class="top"><a class="tb" href="index.html">⬅ Review 2 大廳</a><span class="who" id="topw"></span><a class="tb" href="#" onclick="scr('wall');return false">🖼 作品牆</a></div>
 <section class="scr on" id="home">
- <h1>✍️ 寫 我 的 寵物 短文</h1><div class="sub">選 單字 ➜ 7 句 自己 打 ➜ 🎨 生 出 你 的 寵物 圖 ➜ 🧠 心智圖 ➜ 🤖 小老師 評分 ➜ 🖼 全班 作品牆</div>
+ <h1>✍️ 寫 我 的 寵物 短文</h1><div class="sub">選 單字 ➜ 句子 自己 打 ➜ 🎤 錄音 ➜ 🎨 生 出 你 的 寵物 圖 ➜ 🧠 心智圖 ➜ 🤖 小老師 評分 ➜ 🖼 全班 作品牆</div>
  <button class="big" onclick="start(1)">🙋 一個人 寫<small>用 自己 的 號碼</small></button>
- <button class="big b2" onclick="start(2)">👥 兩人 一組（共用 一台 平板）<small>輪流 打 字；作品 的 分數 ＝ 兩個 人 各自 的 成績</small></button>
+ <button class="big b2" onclick="start(2)">👥 兩人 一組（共用 一台 平板）<small>電腦 隨機 分 句子：打字 3 句、錄音 3 句；作品 的 分數 ＝ 兩個 人 各自 的 成績</small></button>
  <button class="big b4" onclick="scr('wall')">🖼 全班 作品牆<small>看 同學 的 作品，按 ❤</small></button>
 </section>
 <section class="scr" id="pick"><h2>👆 每 一排 選 一個 字</h2><div class="who" id="pwho"></div><div id="picks" style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"></div>
@@ -315,20 +316,24 @@ const html = `<!DOCTYPE html>
 <section class="scr" id="type"><div class="who" id="twho"></div><div class="prog" id="tprog"></div><div class="turn" id="turn" hidden></div>
  <div class="tgt" id="tgt"></div><div class="tzh" id="tzh"></div>
  <input class="inp" id="inp" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" oninput="onType()" placeholder="⌨️ 在 這裡 打 上面 的 句子">
- <div class="tip" id="ttip"></div>
- <div class="row2"><button class="big b4" onclick="say(lines()[ST.li].en)">🔊 再 聽 一次</button><button class="big b3" id="tnext" hidden onclick="lineNext()">✅ 對了！下 一句 ➜</button></div></section>
+ <div class="tip" id="ttip"></div><div class="thint" id="thint"></div>
+ <div class="row2"><button class="big b4" onclick="say(lines()[ST.li].en)">🔊 再 聽 一次</button><button class="big b2" onclick="kbHelp('')">⌨️ 大寫、句點、’ 怎麼 打？</button><button class="big b3" id="tnext" hidden onclick="lineNext()">✅ 對了！下 一句 ➜</button></div></section>
+<section class="scr" id="rec"><h2>🎤 錄音：先 聽 ➜ 再 說</h2><div class="who" id="rwho"></div><div class="prog" id="rprog"></div><div class="rbox" id="rbox"></div></section>
 <section class="scr" id="art"><h2>🎨 你 的 寵物 圖</h2><div class="who" id="awho"></div><div class="artw" id="artw"></div>
  <div class="tools"><button class="tool" data-sty="0" onclick="ST.style=0;artPaint()">🌅 夕陽 公園</button><button class="tool" data-sty="1" onclick="ST.style=1;artPaint()">🌌 星空</button><button class="tool" data-sty="2" onclick="ST.style=2;artPaint()">🌈 彩虹 花園</button><button class="tool" data-sty="3" onclick="ST.style=3;artPaint()">🏠 溫暖 房間</button></div>
  <div class="tools"><button class="tool" data-fr="gold" onclick="ST.frame='gold';artPaint()">🖼 金 相框</button><button class="tool" data-fr="wood" onclick="ST.frame='wood';artPaint()">🪵 木 相框</button><button class="tool" data-fr="neon" onclick="ST.frame='neon';artPaint()">💡 霓虹</button><button class="tool" id="mg" onclick="ST.magic=!ST.magic;artPaint()">✨ 魔法</button><button class="tool" onclick="ST.seed=1+Math.floor(Math.random()*999);artPaint()">🎲 再 生 一張</button></div>
  <button class="big b3" onclick="$('#mmgo').disabled=true;mmGo()">🧠 看 我 的 心智圖 ➜</button></section>
 <section class="scr" id="mind"><h2>🧠 我 的 心智圖</h2><div class="mm" id="mm"></div><button class="big b3" id="mmgo" disabled onclick="rateGo()">🤖 小老師 評分 ➜</button></section>
 <section class="scr" id="rate"><h2>🤖 小老師 給 你 的 分數</h2><div class="sc" id="rsc">0</div><div class="bars" id="bars"></div>
- <div class="cmt" id="cg"></div><div class="cmt sug" id="cs"></div>
+ <div class="pers" id="pers"></div><div class="cmt" id="cg"></div><div class="cmt sug" id="cs"></div>
  <div class="row2"><button class="big b2" onclick="pickGo()">✏️ 改 一改 再 送（分數 會 更新）</button><button class="big b4" onclick="scr('wall')">🖼 放上 作品牆 ➜ 看 全班</button></div></section>
 <section class="scr" id="wall"><h2 id="wcls">🖼 全班 作品牆</h2><div class="sub">❤ 一個 作品 一個 人 按 一次（自己 的 不能 按）；號碼 下面 沒有 名字（老師 才 看得到）</div>
  <div class="row2"><button class="tool" onclick="scr('home')">✍️ 我 也 要 寫</button><button class="tool" onclick="tAsk()">👩‍🏫 老師（名字＋打 分數）</button></div><div class="wl" style="width:100%"></div></section>
 <div class="ov" id="kov"><div class="who" id="kmsg"></div><div class="kd" id="kd"></div><div class="kp">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="kpKey('${n}')">${n}</button>`).join('')}<button onclick="kpKey('del')">⌫</button><button onclick="kpKey('0')">0</button><button onclick="kpKey('ok')" style="background:#2BCB6C">✔</button></div><button class="tool" onclick="$('#kov').classList.remove('on')">✖ 取消</button></div>
+<div class="ov kbov" id="kbov" onclick="if(event.target===this)this.classList.remove('on')"><div class="kbw"><h2>⌨️ iPad 鍵盤 怎麼 打？</h2><div id="kbs"></div><button class="big b3" onclick="$('#kbov').classList.remove('on');$('#inp').focus()">👌 知道 了</button></div></div>
 <script>${JS}</script>
+<script>@@REC80@@</script>
+<script>@@S80@@</script>
 </body></html>`;
-fs.writeFileSync(path.join(__dirname, 'story.html'), html);
+fs.writeFileSync(path.join(__dirname, 'story.html'), html.replace('@@REC80@@', () => REC80).replace('@@S80@@', () => S80).replace('@@C80@@', () => C80));   /* 第八十次：不 經過 樣板 字串（\\d 才 不會 被 吃掉）*/
 console.log('story ok：寵物 ' + PETS.length + '、語音 ' + r.total + ' 句（新做 ' + r.made + '）');

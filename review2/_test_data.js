@@ -1,0 +1,60 @@
+/* review2/_test_data.js — 📝 Review 2 前測／後測＋😊 英語 學習 動機 問卷（2026-12-07 第八十次）
+ * 照 老師 參賽 教案 附錄一、二（前後測 同構 平行 複本：A 聽力 25、B 閱讀 25、C 書寫 25、D 口說 25）、附錄三（四點 量表＋反向 題）。
+ * 前測、後測：題型、題數、配分、難度 一樣，只 換 寵物、顏色、喜歡、會 做 的 字（兩 份 的 字 不 重複 當 正確 答案）。
+ * 題目、選項 全 英文；意思 用 圖；題目 下面 一行 小 中文（第七十七次 老師：英文 題目 下 小 中文）。
+ * 自然 的 口說 題 **不 先 播 正確 發音**（測 的 是 學生 自己 會 不會 唸）。 */
+const PIC = {   /* 圖：寵物、喜歡 的 東西、會 做 的 事（不 用 容易 搞混 的 ✏️／✍️ 放 同 一題）*/
+  rabbit: '🐰', bird: '🐦', cat: '🐱', dog: '🐶', fish: '🐟', turtle: '🐢', hamster: '🐹', parrot: '🦜', frog: '🐸', duck: '🦆',
+  carrots: '🥕', bones: '🦴', apples: '🍎', bananas: '🍌', cookies: '🍪', eggs: '🥚', seeds: '🌻', balls: '⚽', bugs: '🐛', worms: '🪱', cheese: '🧀',
+  sing: '🎤', read: '📖', dance: '💃', swim: '🏊', fly: '🕊️', run: '🏃', climb: '🧗', talk: '💬', jump: '🦘', draw: '🎨'
+};
+const COL = { red: '#E53935', blue: '#1E88E5', green: '#43A047', yellow: '#FDD835', purple: '#8E24AA', orange: '#FB8C00', pink: '#F48FB1', brown: '#8D5524', black: '#222', white: '#FAFAFA', gray: '#9E9E9E' };
+/* type：lw 聽 字 選 圖（3 分）、ls 聽 句子 選 圖（5 分）、rd 讀 短文 回答（5 分）、wr 照 規則 打 句子（5 分）、sp 唸 句子（12.5 分）
+ * o ＝ 選項（第一個 ＝ 正確，畫面 上 會 打亂）；c:1 ＝ 顏色 方塊 */
+function form(f) {
+  const P = f === 'pre';
+  const lw = (w, o, c) => ({ p: 'A', type: 'lw', au: w, o: o, c: c ? 1 : 0, pts: 3 });
+  const ls = (s, o) => ({ p: 'A', type: 'ls', au: s, o: o, pts: 5 });
+  const rd = (q, zh, o, kind) => ({ p: 'B', type: 'rd', q: q, zh: zh, o: o, k: kind || 'pic', pts: 5 });
+  const wr = (tiles, ans) => ({ p: 'C', type: 'wr', tiles: tiles, ans: ans, pts: 5 });
+  const sp = (s, pic) => ({ p: 'D', type: 'sp', s: s, pic: pic, pts: 12.5 });
+  const A = P ? [lw('rabbit', ['rabbit', 'turtle', 'cat', 'bird']), lw('carrots', ['carrots', 'cookies', 'apples', 'bones']), lw('dance', ['dance', 'sing', 'swim', 'read']),
+    lw('yellow', ['yellow', 'orange', 'green', 'pink'], 1), lw('bird', ['bird', 'fish', 'frog', 'dog']),
+    ls("She can sing.", ['sing', 'read', 'dance', 'swim']), ls("He likes apples.", ['apples', 'bananas', 'eggs', 'cookies'])]
+    : [lw('turtle', ['turtle', 'rabbit', 'cat', 'bird']), lw('bones', ['bones', 'cookies', 'apples', 'carrots']), lw('swim', ['swim', 'sing', 'dance', 'read']),
+    lw('purple', ['purple', 'pink', 'blue', 'red'], 1), lw('dog', ['dog', 'fish', 'frog', 'bird']),
+    ls("She can read.", ['read', 'sing', 'dance', 'fly']), ls("He likes cookies.", ['cookies', 'apples', 'eggs', 'carrots'])];
+  const story = P ? { t: 'About My Hamster', s: ['My name is Amy.', 'I have a hamster.', 'Her name is Mimi.', 'She’s brown.', 'She likes seeds.', 'She can climb.'] }
+    : { t: 'About My Parrot', s: ['My name is Leo.', 'I have a parrot.', 'His name is Kiki.', 'He’s green.', 'He likes bananas.', 'He can talk.'] };
+  const B = P ? [rd('What is Amy’s pet?', 'Amy 養 什麼？', ['hamster', 'rabbit', 'turtle', 'dog']), rd('What is her name?', '牠 叫 什麼 名字？', ['Mimi', 'Momo', 'Max', 'Coco'], 'txt'),
+    rd('What color is she?', '牠 是 什麼 顏色？', ['brown', 'black', 'orange', 'gray'], 'col'), rd('What does she like?', '牠 喜歡 什麼？', ['seeds', 'bones', 'apples', 'bugs']),
+    rd('What can she do?', '牠 會 做 什麼？', ['climb', 'swim', 'fly', 'sing'])]
+    : [rd('What is Leo’s pet?', 'Leo 養 什麼？', ['parrot', 'duck', 'frog', 'cat']), rd('What is his name?', '牠 叫 什麼 名字？', ['Kiki', 'Kitty', 'Lucky', 'Bobo'], 'txt'),
+    rd('What color is he?', '牠 是 什麼 顏色？', ['green', 'blue', 'yellow', 'white'], 'col'), rd('What does he like?', '牠 喜歡 什麼？', ['bananas', 'cheese', 'eggs', 'worms']),
+    rd('What can he do?', '牠 會 做 什麼？', ['talk', 'run', 'jump', 'read'])];
+  const C = P ? [wr(['my', 'name', 'is', 'amy'], 'My name is Amy.'), wr(['i', 'have', 'a', 'cat'], 'I have a cat.'), wr(['she’s', 'yellow'], 'She’s yellow.'),
+    wr(['he', 'likes', 'fish'], 'He likes fish.'), wr(['his', 'name', 'is', 'max'], 'His name is Max.')]
+    : [wr(['my', 'name', 'is', 'ken'], 'My name is Ken.'), wr(['i', 'have', 'a', 'dog'], 'I have a dog.'), wr(['he’s', 'blue'], 'He’s blue.'),
+    wr(['she', 'likes', 'balls'], 'She likes balls.'), wr(['her', 'name', 'is', 'coco'], 'Her name is Coco.')];
+  const D = P ? [sp('I have a rabbit.', 'rabbit'), sp('She likes carrots.', 'carrots')] : [sp('I have a turtle.', 'turtle'), sp('He likes worms.', 'worms')];
+  return { story: story, items: A.concat(B, C, D) };
+}
+/* 😊 英語 學習 動機 問卷（四點 量表：😄 4 非常 同意、🙂 3 同意、😐 2 不 同意、😟 1 非常 不 同意；rev:1 ＝ 反向 題，分析 時 5−分數）
+ * 核心 8 題 前測、後測 都 問（才 能 比 前後）；po:1 ＝ 後測 才 問（Review 2 的 學習 經驗，前測 還 沒 用 過）。
+ * 依據（老師 教案 附錄三 的 向度）：學習 興趣、自我 效能（Bandura）、口說 自信、書寫 自信、堅持、反向 題（焦慮）、SEL 安全感＋本 單元 的 操作、提醒、AI 分析、合作、作品 */
+const SV = [
+  { k: 'int', d: '興趣', t: '我 喜歡 上 英文 課。' },
+  { k: 'eff', d: '自信', t: '我 覺得 我 可以 學好 英文。' },
+  { k: 'rd', d: '閱讀', t: '我 看得懂 簡單 的 英文 短文。' },
+  { k: 'sp', d: '口說', t: '我 敢 開口 說 英文 句子。' },
+  { k: 'wr', d: '書寫', t: '我 會 自己 打 出 正確 的 英文 句子（大寫、空格、句點）。' },
+  { k: 'per', d: '堅持', t: '遇到 不會 的 英文，我 會 再 試 一次。' },
+  { k: 'anx', d: '反向', t: '上 英文 課 的 時候，我 常常 覺得 很 緊張。', rev: 1 },
+  { k: 'sel', d: '安全感', t: '在 英文 課 唸錯、寫錯 也 沒 關係，同學 和 老師 會 幫 我。' },
+  { k: 'qr', d: '操作', t: '掃 QR Code 進來 寫 短文 很 容易。', po: 1 },
+  { k: 'hint', d: '提醒', t: '打字 的 小 提醒（大寫、空格、句點）幫助 我 打對 句子。', po: 1 },
+  { k: 'ai', d: '錄音 分析', t: '錄音 的 分數 和 說明 讓 我 想 再 錄 一次。', po: 1 },
+  { k: 'pair', d: '合作', t: '跟 同學 一起 完成，讓 我 學得 更 好。', po: 1 },
+  { k: 'art', d: '作品', t: '看到 自己 的 寵物 圖 和 作品牆，我 更 想 寫 英文。', po: 1 }
+];
+module.exports = { form, SV, PIC, COL };
