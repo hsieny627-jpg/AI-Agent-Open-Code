@@ -65,7 +65,7 @@ const CSS =
   '#gxo .gw.hl .ge{color:#FFE38A;text-shadow:0 0 .3em rgba(255,210,74,.8)}#gxo .gw.hl2 .ge{color:#BFE6FF}' +
   '#gxo .gw .ap0,#gxo .gw .gl{color:#FF5A5A}#gxo .gw.pull{margin-left:-.42em}#gxo .gw.gdo{animation:gxDrop .8s cubic-bezier(.3,1.7,.5,1)}' +
   '#gxo .gw.gp.flip .ge{animation:gxFlip .6s}@keyframes gxFlip{50%{transform:rotateY(90deg) scale(1.4);color:#FFD24A}}' +
-  '#gxo .gw .zq{font-size:.42em}#gxo .gw .gsil{color:#8C92A3}' +
+  '#gxo .gw .zq{font-size:.62em}#gxo .gw .zqz{font-size:.8em!important;gap:.1em}#gxo .gml.gzon{gap:.5em}#gxo .gw.gct{margin-left:-.5em}#gxo .gml:not(.gzon) .gw.gct{margin-left:-.38em}#gxo .gw.gct .gz,#gxo .gw.gcp .gz{width:0;display:flex;justify-content:center;overflow:visible}#gxo .gw{cursor:pointer}#gxo .gmn{cursor:pointer}#gxo .gw .gsil{color:#8C92A3}' +
   '#gxo .gl{display:inline-block;transition:transform .5s,opacity .5s,max-width .5s;max-width:1em;overflow:visible}' +
   '#gxo .gl.red{transform:scale(1.6)}#gxo .gl.gone{opacity:0;max-width:0;transform:scale(.1)}' +
   '#gxo .ap{display:inline-block;color:#FF5A5A;animation:gxDrop .6s cubic-bezier(.3,1.7,.5,1)}@keyframes gxDrop{0%{transform:translateY(-1.4em) scale(1.8);opacity:0}100%{transform:none;opacity:1}}' +
@@ -183,7 +183,8 @@ const JS = function (GXD) {
   /* 縮寫：I ＋ am ➜ I’m（中文 合 在 一起）*/
   var cutCells = function (C) { var out = [], done = 0;
     C.forEach(function (x, j) { if (!done && j > 0 && /^(am|is|are)$/.test(x.en)) { var pv = out[out.length - 1];
-        out[out.length - 1] = { en: pv.en + '’' + x.en.slice(1), zh: [pv.zh, x.zh].filter(Boolean).join(' '), cut: 1 }; done = 1; return; }
+        /* 2026-12-07 第七十八次 老師：’re、’s 自己 一格，「是」對準 它 的 正下方（主詞 那 一格 緊緊 黏 著）*/
+        out[out.length - 1] = Object.assign({}, pv, { cp: 1 }); out.push({ en: '’' + x.en.slice(1), zh: x.zh, ct: 1 }); done = 1; return; }
       out.push(Object.assign({}, x)); });
     return done ? out : null; };
   var ZYW = function (w) { var Z = window.ZYMAP, M = window.ZYMD ? ZYMD() : '0'; if (!Z || M === '0') return null;
@@ -196,18 +197,18 @@ const JS = function (GXD) {
     if (mark) return '<span class="gl">' + esc(x.en.charAt(0)) + '</span>' + esc(x.en.slice(1)).replace(/^re$/, 'r<span class="gsil">e</span>');
     /* 老師：are、’re 的 e 灰色（不 發音）*/
     return esc(x.en).replace(/(are|’re)$/i, function (m) { return m.slice(0, -1) + '<span class="gsil">e</span>'; }).replace(/’/g, '<span class="ap0">’</span>'); };
-  var cellH = function (x, n, mark) { return '<span class="gw' + (x.p ? ' gp' : '') + '" data-n="' + n + '"><span class="ge">' + enH(x, mark) + '</span><span class="gz">' + esc(x.zh || ' ') + '</span></span>'; };
-  var paint = function (box, C, bi) { box.innerHTML = C.map(function (x, n) { return cellH(x, n, n === bi); }).join(''); };
+  var cellH = function (x, n, mark) { return '<span class="gw' + (x.p ? ' gp' : '') + (x.ct ? ' gct' : '') + (x.cp ? ' gcp' : '') + '" data-n="' + n + '" data-w="' + esc(x.en) + '" data-z="' + esc(x.zh || '') + '"><span class="ge">' + enH(x, mark) + '</span><span class="gz">' + esc(x.zh || ' ') + '</span></span>'; };
+  var paint = function (box, C, bi) { box.innerHTML = C.map(function (x, n) { return cellH(x, n, n === bi); }).join(''); box.classList.toggle('gzon', !!(window.ZYMD && ZYMD() !== '0')); };
   /* say 的 第 k 個 字 ➜ 第 幾 格 */
-  var sayHL = function (box, C, t, done) { var map = []; C.forEach(function (x, n) { if (x.p) return; x.en.split(' ').forEach(function () { map.push(n); }); });
+  var sayHL = function (box, C, t, done) { var map = []; C.forEach(function (x, n) { if (x.p || x.ct) return; x.en.split(' ').forEach(function () { map.push(n); }); });
     var ok = 0, fin = function () { if (ok) return; ok = 1; [].forEach.call(box.querySelectorAll('.gw.spk'), function (e) { e.classList.remove('spk'); }); if (done) done(); };
     try { window.say(t, null, { done: fin, hl: function (k) { var gi = k >= 0 ? map[k] : -1;
-      [].forEach.call(box.querySelectorAll('.gw'), function (e, n) { e.classList.toggle('spk', n === gi); }); } }); } catch (e) { fin(); }
+      [].forEach.call(box.querySelectorAll('.gw'), function (e, n) { e.classList.toggle('spk', n === gi || (n === gi + 1 && !!C[n] && !!C[n].ct)); }); } }); } catch (e) { fin(); }
     T.push(setTimeout(fin, 9000)); };
   var magic = function (c, q) {
     var R = c.mg ? c.mg.map(function (m) { var a = cellsOf(m[0]), b = cellsOf(m[1], 1); return { a: a, b: b, sa: m[0], sb: m[1], zh: m[2] || '', isDo: m[3] === 'do' }; })
       : (c.rows || []).map(function (r) { var a = rowCells(r), b = cutCells(a); return b && { a: a, b: b, sa: (window.plain ? plain(r) : a.map(function (x) { return x.en; }).join(' ')).replace(/'/g, '’'), sb: '', zh: '' }; }).filter(Boolean);
-    R.forEach(function (r) { if (!r.sb) r.sb = r.b.map(function (x) { return x.p ? x.en : ' ' + x.en; }).join('').trim(); });
+    R.forEach(function (r) { if (!r.sb) r.sb = r.b.map(function (x) { return x.p || x.ct ? x.en : ' ' + x.en; }).join('').trim(); });
     if (!R.length) return;
     var MDS = [['0', '無'], ['zh', '雙語注音'], ['kk', 'KK'], ['ip', 'IPA']], cur = window.ZYMD ? ZYMD() : '0';
     open(q ? '❓ 問句 魔法' : '🪄 縮寫 魔法',
@@ -261,6 +262,12 @@ const JS = function (GXD) {
     };
     $('gxAg').onclick = function () { slow = 1; run(); };
     $('gxSl').onclick = function () { slow = 1.8; run(); };
+    /* 2026-12-07 第七十八次 老師：點 一個 字 ＝ 那 個 字 的 秒懂 頁；點 句子（號碼 或 空白 的 地方）＝ 整句 的 秒懂 頁（lesson/_wpop.js；動畫 先 停）*/
+    o.querySelector('#gxs').addEventListener('click', function (e) { if (!window.WPOP || e.target.closest('button')) return;
+      var w = e.target.closest('.gw'), rw = e.target.closest('.gmr'); if (!rw) return;
+      if (w && !w.classList.contains('gp')) { var en = (w.getAttribute('data-w') || '').trim(); if (!/[A-Za-z]/.test(en)) return; stop(); WPOP(en, w.getAttribute('data-z') || ''); return; }
+      var n = +rw.getAttribute('data-n'), r = R[n]; if (!r) return; var C = shown[n] === 'b' ? r.b : r.a;
+      stop(); WPOP(shown[n] === 'b' ? r.sb : r.sa, C.map(function (x) { return x.zh || ''; }).filter(Boolean).join(' ').replace(/ ([。？！，])/g, '$1')); });
     run();
   };
 

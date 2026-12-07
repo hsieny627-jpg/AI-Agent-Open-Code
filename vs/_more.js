@@ -13,7 +13,7 @@ const akey = s => String(s).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().t
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ERR = [];
 /* ── 語音：網站 已經 有 的 預錄 檔（聲音 ＝ m: 男聲；找不到 男聲 ＝ 用 同 一句 女聲，跟 原本 遊戲 一樣）── */
-const ADIR = ['g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio'];
+const ADIR = ['g3l3/audio', 'g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio'];
 const AM = ADIR.map(d => { const f = path.join(ROOT, d, 'aud.js'); return [d, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').match(/=(\{.*\})/s)[1]) : {}]; });
 function aud(text, v, pref) { const k = akey(text), ks = v ? [v + ':' + k, k] : [k, 'm:' + k], L = pref ? AM.filter(x => x[0] === pref).concat(AM.filter(x => x[0] !== pref)) : AM;
   for (const kk of ks) for (const [d, m] of L) if (m[kk] && fs.existsSync(path.join(ROOT, d, m[kk][0]))) return ['../' + d.split(' ').join('%20') + '/' + m[kk][0], m[kk][1]];
@@ -79,6 +79,22 @@ function g3l34() { const html = fs.readFileSync(path.join(ROOT, 'g3l34', 'index.
     out[ty === 'A' ? 'A' : ty === 'E' || ty === 'F' ? 'EF' : 'CD'].push(o); }));
   return { css: ART.CSS, out }; }
 
+
+/* ════ 1b 三年級 第三課（g3l3，2026-12-07 第七十八次）：照 學習 順序（f ＝ 題型：U 主詞 ➜ N am/is/are ➜ E 縮寫 ➜ L/B/P/S 句子 ➜ W 書寫）════
+ * 聽力 題（ls）兩邊 一定 同 一題（_vs.js round）；圖 選項 ＝ SVG。三、四年級 的 班 都 有（老師：任何 年級 都 可以 玩）。 */
+function g3l3() { const html = fs.readFileSync(path.join(ROOT, 'g3l3', 'index.html'), 'utf8');
+  const QB = JSON.parse(html.match(/,QB=(\{.*?\}),QUOTA=/s)[1]), ART = require('../g3l3/_art.js'), out = {};
+  const svg = k => '<svg class="scv" viewBox="0 0 200 130">' + ART.SCENE[k] + '</svg>';
+  Object.keys(QB).forEach(ty => QB[ty].forEach(q => {
+    const gl = q.ft.map(r => ({ au: aud(r.en, r.v, 'g3l3/audio'), t: r.t.reduce((a, t) => { if (t.p) { if (t.z) a.push([t.p, t.z, 1]); else if (a.length) a[a.length - 1][0] += t.p; } else a.push([t.e, t.z]); return a; }, []) }));
+    if (q.dec) { const dg = Object.assign(decRow(q.dec), { ans: q.ans, pool: q.pool });
+      (out.G = out.G || []).push(Object.assign(mk({ t: '<div class="vask">🔓 拖 中文 方塊 ➜ 放到 英文 字 的 正下方</div>', dg, o: [q.ans.join(' '), '（放錯 了）'], ot: [q.ans.join(' '), '（放錯 了）'], gl, az: q.fz, ae: q.fe, why: q.why, i: q.n }), { f: ty })); return; }
+    const pic = q.pic ? '<div class="vpic">' + svg(q.pic) + '</div>' : '';
+    const o = mk({ t: '<div class="vask">' + esc(q.ask) + '</div>' + pic + (q.lis ? '<div class="vlsn">🔊 🔊</div>' : '') + (q.q ? '<div class="vqq">' + blank(q.q) + '</div>' : ''),
+      o: q.pics ? q.o.map(k => '<span class="vpo">' + svg(k) + '</span>') : q.o.map(esc), ot: q.pics ? q.o.map(k => ART.LABEL[k] || k) : q.o, gl, az: q.fz, ae: q.lis ? q.lis.replace(/'/g, '’') : q.fe, why: q.why, i: q.n });
+    if (q.lis) { o.ls = 1; const a = aud(q.lis, q.lv || '', 'g3l3/audio'); if (a) o.au = a[0]; }
+    o.f = ty; (out[ty] = out[ty] || []).push(o); }));
+  return out; }
 /* ════ 2 三年級 期末（🌱 q7、⚔️ q8）════ */
 function g3fin() { const F = require('../g3mid/_data.js').FIN, IX = {}; F.XORDF.forEach(([id, j], i) => { IX[id + ':' + j] = i; }); const out = { q7: [], q8: [] };
   F.XF.q7.forEach((c, j) => { if (c.off) return; const L = [line(c.en, '', G3D, G3P, 'g3mid/audio', g3ov(c.en))];
@@ -227,6 +243,14 @@ const bankQ = (q, nm) => ({ k: 'g', kn: nm, q: String(q.t).replace(/<[^>]+>/g, '
 /* ════ 主題 清單（新 的 放 在 最 前面）════ */
 function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) => { if (qs.length >= 4) T[g].push({ k, nm, sec, qs, css: css || '' }); };
   const a = g3l34(), f3 = g3fin(), f4 = g4fin(), ph = phon(), S3 = '📗 三年級 第三、四課', S4 = '📘 四年級 第三、四課', SF = '🏁 期末 25 題 闖關', SP = '🔤 自然發音 Phonics Master';
+  /* 第七十八次：📗 三年級 第三課（照 學習 順序）——三、四年級 的 班 都 放 */
+  const g33 = g3l3(), SN = '📗 三年級 第三課 I’m tall.（照 學習 順序）', SEQ = ['U', 'U', 'U', 'N', 'N', 'N', 'E', 'E', 'E', 'L', 'L', 'L', 'L', 'L', 'B', 'B', 'B', 'P', 'P', 'P', 'S', 'S', 'W', 'W', 'G'];
+  const L3ALL = [].concat(...['U', 'N', 'E', 'L', 'B', 'P', 'S', 'W', 'G'].map(k => g33[k] || []));
+  [3, 4].forEach(g => {
+    T[g].push({ k: 'l3m', nm: '🎮 第三課 25 題 闖關（照 學習 順序：主詞 ➜ am/is/are ➜ 縮寫 ➜ 聽 ➜ 看 ➜ 書寫 ➜ 解碼）', sec: SN, qs: L3ALL, css: DGCSS, seq: SEQ, max: 25, ls: 1, tmin: 0 });
+    T[g].push({ k: 'l3l', nm: '🎧 第三課 聽力：聽 ➜ 選 中文／選 圖（一回 10 題）', sec: SN, qs: [].concat(g33.U, g33.L, g33.B), ls: 1, max: 10 });
+    T[g].push({ k: 'l3s', nm: '👀 第三課 看：主詞 國、縮寫、看 圖、看 句子、書寫', sec: SN, qs: [].concat(g33.N, g33.E, g33.P, g33.S, g33.W), seq: ['N', 'E', 'P', 'S', 'W'] });
+    T[g].push({ k: 'l3d', nm: '🔓 第三課 拖曳 解碼', sec: SN, qs: g33.G, css: DGCSS, tmin: 30 }); });
   add(3, S3, 'xl34-x25_m', '🎮 25 題 闖關（混合）', a.out.A.concat(a.out.CD, a.out.EF), a.css);
   add(3, S3, 'xl34-x25_a', '👀 看 圖 選 句子', a.out.A, a.css);
   add(3, S3, 'xl34-x25_cd', '💬 對話：B 怎麼 回答／A 問 什麼', a.out.CD, a.css);
@@ -250,9 +274,9 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   /* 第七十次：自然發音 嚴禁 考 意思 ➜ 看字 找圖、課本 單字 找圖 拿掉；換成 老師 准 的 考法 */
   const pl = phonL(), SL = '🎧 聽力（同 一句）';
   [3, 4].forEach(g => { add(g, SP, 'phl1', '🎧 聽 ➜ 選 對 的 字（CVC）', pl.l1); add(g, SP, 'phl3', '🎧 聽 ➜ 選 字首／字中／字尾 字母', pl.l3); add(g, SP, 'phbk', '🎧 聽 ➜ 選 課本 單字', pl.bk); add(g, SP, 'phzy', '👀 看 字 ➜ 選 音標', pl.zp, ZYCSS); });
-  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd').map(tp => tp.qs)); add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
+  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^l3/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
   /* 新 主題：老師看板 題庫（只 可以 接 在 後面：題目 順序 ＝ 資料 順序）*/
-  [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd)$/.test(tp.k)) return; tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; LB['g' + g + 'gm_vs-' + tp.k] = { name: '⚔️ 左右 對戰｜' + tp.nm, qs: tp.qs.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }; }));
+  [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd|l3[a-z])$/.test(tp.k)) return; if (!/^l3/.test(tp.k)) { tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; } LB['g' + g + 'gm_vs-' + tp.k] = { name: '⚔️ 左右 對戰｜' + tp.nm, qs: tp.qs.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }; }));
   /* 聽力 主題 放 最 前面 */
   [3, 4].forEach(g => { const L = T[g].filter(tp => tp.k === 'lis'); T[g] = L.concat(T[g].filter(tp => tp.k !== 'lis')); });
   /* 檢查：選項 2～4 個 不一樣、每 一行 都 有 語音、每 一個 字 都 有 中文 */

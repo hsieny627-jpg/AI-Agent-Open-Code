@@ -21,13 +21,13 @@ const CSS =
   '#wpop .wph.go{opacity:1}' +
   '#wpop .wpl{font-family:Andika,"Andika New Basic",sans-serif;font-weight:900;line-height:1.05;color:#fff;white-space:nowrap;opacity:0;transform:translateY(-.5em) scale(.6);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.3,1.4)}' +
   '#wpop .wpl.go{opacity:1;transform:none}' +
-  '#wpop .wpl.v{color:#FF6B6B}#wpop .wpl.nm{color:#D00000;background:#FFE14A;border-radius:.1em;padding:0 .04em}#wpop .wpl.x{color:#8C92A3}#wpop .wpl.dg{color:#7FE3FF}#wpop .wpl.apo{color:#FF4D4D}' +
+  '#wpop .wpl.v{color:#FF6B6B}#wpop .wpl.nm{color:#C00000;background:#FFD400;border-radius:.1em;padding:0 .04em;box-shadow:0 0 .14em rgba(255,212,0,.85)}#wpop .wpl.x{color:#8C92A3}#wpop .wpl.dg{color:#7FE3FF}#wpop .wpl.apo{color:#FF4D4D}' +
   '#wpop .wpc{display:flex;gap:.12em;font-size:.36em;opacity:0;transform:translateY(.4em);transition:opacity .4s,transform .4s}#wpop .wpc.go{opacity:1;transform:none}' +
   '#wpop .wpc .zqt{display:inline-flex;align-items:center;justify-content:center;position:relative;min-width:1.25em;height:1.4em;padding:0 .14em;border-radius:.28em;font:900 1em/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25)}' +
   '#wpop .wpc .zqt.c{background:#3F86C9}#wpop .wpc .zqt.v{background:#D9574B}' +
   '#wpop .wpc .zqt i{font-style:normal}#wpop .wpc .zqt sup{position:absolute;top:.06em;right:.08em;font-size:.56em}#wpop .wpc .zqt:has(sup){padding-right:.62em;min-width:1.9em}' +
   '#wpop .wpc .zqt.st{flex-direction:column;line-height:.86}#wpop .wpc .zqt.st span{font-size:.66em}' +
-  '#wpop .wpc.kk .zqt,#wpop .wpc.ip .zqt{background:#24314F;border:2px solid #4D5E85;font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Segoe UI",sans-serif;font-weight:700}' +
+  /* 2026-12-07 第七十八次 老師：KK、IPA 也 一樣 子音 藍 框、母音 紅 框（三種 顏色 一致）；字型 不同、細 白邊 ＝ 有 質感 */ '#wpop .wpc.kk .zqt,#wpop .wpc.ip .zqt{border:1.5px solid rgba(255,255,255,.55);box-shadow:inset 0 -.08em 0 rgba(0,0,0,.18);font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Segoe UI",sans-serif;font-weight:700}' +
   '#wpop .wpc .zqt .k,#wpop .wpc .zqt .p{display:none}#wpop .wpc.kk .zqt .z,#wpop .wpc.ip .zqt .z{display:none}#wpop .wpc.kk .zqt .k,#wpop .wpc.ip .zqt .p{display:inline}' +
   '#wpop .wpc.zh .zqt .z{display:inline}#wpop .wpc.zh .zqt.st .z{display:flex;flex-direction:column}' +
   '#wpop .wpc.kk .zqt.st,#wpop .wpc.ip .zqt.st{flex-direction:row}' +
@@ -38,9 +38,12 @@ const CSS =
   '#wpop .wpbt .a{background:#FFD24A;color:#2A1D00}#wpop .wpbt .b{background:#2B3858;color:#fff;border:2px solid #6F86A6}' +
   '#wpop .wpg .on{text-shadow:0 0 .25em rgba(255,214,90,.95)}' +
   /* 2026-12-07 第七十七次 老師 5：右上角〔無〕〔雙語注音〕〔KK〕〔IPA〕、點 字母 ＝ 那 個 字母 的 聲音、〔🔤 拼讀〕*/
-  '#wpop .wpsw{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:#16213E;border:2px solid #4D5E85;border-radius:999px;padding:5px}' +
+  '#wpop .wptop{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;white-space:nowrap}' +
+  '#wpop .wpsp{min-height:56px;padding:2px 18px;border-radius:999px;border:3px solid #FFD24A;background:#3A2A00;color:#FFE27A;font:900 clamp(18px,2.4vh,24px)/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;cursor:pointer}#wpop .wpsp.on{background:#FFD24A;color:#2A1D00}' +
+  '#wpop .wpg .wpl.hd{color:transparent!important;background:none!important;box-shadow:inset 0 -.07em 0 #6F86A6}#wpop .wpg .wpl.shw{animation:wpShw .45s cubic-bezier(.2,.8,.3,1.5)}@keyframes wpShw{from{transform:scale(.3) translateY(-.4em);opacity:0}}' +
+  '#wpop .wpsw{display:flex;gap:6px;background:#16213E;border:2px solid #4D5E85;border-radius:999px;padding:5px}' +
   '#wpop .wpsw button{min-height:52px;padding:2px 16px;border-radius:999px;border:0;background:transparent;color:#C9D6F2;font:900 clamp(18px,2.4vh,24px)/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;cursor:pointer}#wpop .wpsw button.on{background:#FFD24A;color:#2A1D00}' +
-  '@media (min-width:900px){#wpop .wpsw{left:auto;right:96px;transform:none}}' +
+  '@media (min-width:900px){#wpop .wptop{left:auto;right:96px;transform:none}}' +
   '#wpop .wpb{padding-top:clamp(84px,11vh,100px)}' +
   '#wpop.m0 .wph,#wpop.m0 .wpc{display:none}#wpop.mzh .wpc.kk,#wpop.mzh .wpc.ip,#wpop.mzh .wph.kk,#wpop.mzh .wph.ip{display:none}#wpop.mkk .wpc.zh,#wpop.mkk .wpc.ip,#wpop.mkk .wph.zh,#wpop.mkk .wph.ip{display:none}#wpop.mip .wpc.zh,#wpop.mip .wpc.kk,#wpop.mip .wph.zh,#wpop.mip .wph.kk{display:none}' +
   '#wpop .wpl[data-n]{cursor:pointer;border-radius:.12em;transition:transform .2s,box-shadow .2s}' +
@@ -53,15 +56,17 @@ const JS = function () {
   var T = [], clr = function () { T.forEach(clearTimeout); T = []; };
   var box = document.createElement('div'); box.id = 'wpop';
   box.innerHTML = '<div class="wpb" role="dialog" aria-label="單字"><button type="button" class="wpx" aria-label="關閉">✖</button>' +
-    '<div class="wpsw" id="wpSW"><button type="button" data-wm="0">無</button><button type="button" data-wm="zh">雙語注音</button><button type="button" data-wm="kk">KK</button><button type="button" data-wm="ip">IPA</button></div>' +
+    '<div class="wptop"><button type="button" class="wpsp" id="wpSP">✏️ 拼字</button><div class="wpsw" id="wpSW"><button type="button" data-wm="0">無</button><button type="button" data-wm="zh">雙語注音</button><button type="button" data-wm="kk">KK</button><button type="button" data-wm="ip">IPA</button><button type="button" data-wm="all">全部符號</button></div></div>' +
     '<div class="wpg" id="wpG"></div><div class="wpt" id="wpT"><span class="wpi" id="wpI"></span><span id="wpZ"></span></div>' +
     '<div class="wpbt"><button type="button" class="a" id="wpB">🔤 拼讀</button><button type="button" class="a" id="wpS">🔊 再 聽 一次</button><button type="button" class="b" id="wpC">✖ 關閉</button></div></div>';
   document.body.appendChild(box);
   var W0 = '', SK = '';
-  var GEN = 0, AU = window.WPAU || '../../phonics/au/', A1 = null;
-  var stopA = function () { GEN++; try { if (A1) A1.pause(); } catch (e) {} A1 = null; [].forEach.call(box.querySelectorAll('.ckgo'), function (x) { x.classList.remove('ckgo'); }); var g = document.getElementById('wpG'); if (g) g.classList.remove('whole'); };
+  var GEN = 0, AU = window.WPAU || '../../phonics/au/', A1 = null, TW = { is: 1 };   /* 老師 錄 的 單字（phonics/au/tw_*.mp3）*/
+  var stopA = function () { GEN++; try { if (A1) A1.pause(); } catch (e) {} A1 = null; [].forEach.call(box.querySelectorAll('.ckgo'), function (x) { x.classList.remove('ckgo'); }); var g = document.getElementById('wpG'); if (g) g.classList.remove('whole'); [].forEach.call(box.querySelectorAll('.wpl.hd'), function (x) { x.classList.remove('hd'); }); var sp = document.getElementById('wpSP'); if (sp) sp.classList.remove('on'); };
   var close = function () { clr(); stopA(); box.classList.remove('on'); try { sayStop(); } catch (e) {} };
   var speak = function (done) { if (!W0) { done && done(); return; } try { sayStop(); } catch (e) {} var f = false, fin = function () { if (f) return; f = true; done && done(); };
+    /* 2026-12-07 第七十八次 老師：is 字卡 ＝ 老師 的 錄音（phonics/au/tw_is.mp3，tools/teacher_word78.py）*/
+    if (TW[String(W0).toLowerCase()]) { var a0 = new Audio(AU + 'tw_' + String(W0).toLowerCase() + '.mp3'); A1 = a0; a0.onended = fin; a0.onerror = fin; try { var pr0 = a0.play(); if (pr0 && pr0.catch) pr0.catch(fin); } catch (e) { fin(); } setTimeout(fin, 2600); return; }
     try { if (window.L3AUD) window.say(SK || W0, '', fin); else window.say(W0, null, { done: fin }); } catch (e) { fin(); } setTimeout(fin, 2600); };   /* L3AUD ＝ lesson 引擎（學生 自學 版）：say(字, 聲音, done) */
   /* 一個 聲音 檔（phonics/au），唸完 或 2.5 秒 才 往 下 */
   var play1 = function (c, g, done) { if (g !== GEN) return; var a = new Audio(AU + c + '.mp3'), f = false, fin = function () { if (f) return; f = true; if (g === GEN) done(); }; A1 = a; a.onended = function () { setTimeout(fin, 120); }; a.onerror = fin; try { var pr = a.play(); if (pr && pr.catch) pr.catch(fin); } catch (e) { fin(); } setTimeout(fin, 2500); };
@@ -75,13 +80,13 @@ const JS = function () {
   var auCols = function (C) { var A = C.map(function (c) { return c.sp ? null : auOfIp(c.ip); }), last = -1;
     A.forEach(function (a, i) { if (a && a.length) last = i; });
     A.forEach(function (a, i) { if (!a || !a.length) return; var nx = A.slice(i + 1).filter(function (x) { return x && x.length; })[0];
-      if (nx && nx[0] === 's_r' && RV[a[a.length - 1]] && C[i].k === 'v') { a[a.length - 1] = RV[a[a.length - 1]]; C.forEach(function () {}); a.r = 1; }
+      /* 2026-12-07 第七十八次 老師：your、short 拼讀 時 R 沒有 聲音 ➜ 母音 不再 跟 r 合成 一個 聲音（以前 o＋r ＝ s_or、r 不唸），r 自己 唸 s_r */
       if (i === last && a.length && CODA[a[a.length - 1]]) a[a.length - 1] = CODA[a[a.length - 1]]; });
     for (var i = 1; i < A.length; i++) { if (A[i] && A[i][0] === 's_r') { var j = i - 1; while (j >= 0 && (!A[j] || !A[j].length)) j--; if (j >= 0 && A[j].r) A[i].skip = 1; } }
     return A; };
   var AC = [];
   var MODE = (function () { try { return localStorage.getItem('wpmode') || 'zh'; } catch (e) { return 'zh'; } })();
-  var setMode = function (m) { MODE = m; try { localStorage.setItem('wpmode', m); } catch (e) {} box.classList.remove('m0', 'mzh', 'mkk', 'mip'); box.classList.add('m' + m);
+  var setMode = function (m) { MODE = m; try { localStorage.setItem('wpmode', m); } catch (e) {} box.classList.remove('m0', 'mzh', 'mkk', 'mip', 'mall'); box.classList.add('m' + m);
     [].forEach.call(box.querySelectorAll('#wpSW button'), function (b) { b.classList.toggle('on', b.getAttribute('data-wm') === m); }); fit(); };
   var fit = function () { var G = document.getElementById('wpG'); if (!G || !box.classList.contains('on')) return; var f = Math.min(170, Math.round(innerHeight * .17)); G.style.setProperty('--wf', f + 'px');
     var bw = box.querySelector('.wpb').clientWidth - 40, bh = innerHeight * .94;
@@ -95,8 +100,16 @@ const JS = function () {
     (function nx() { if (g !== GEN) return; while (k < LS.length) { var n = +LS[k].getAttribute('data-n'), a = AC[n]; if (a && a.length && !a.skip) break; k++; }
       if (k >= LS.length) { G.classList.add('whole'); speak(function () { if (g === GEN) setTimeout(function () { G.classList.remove('whole'); }, 400); }); return; }
       var L = LS[k++], a2 = AC[+L.getAttribute('data-n')]; L.classList.add('ckgo'); playL(a2, g, function () { L.classList.remove('ckgo'); setTimeout(nx, 160); }); })(); };
+  var spell = function () { stopA(); try { sayStop(); } catch (e) {} var g = GEN, G = document.getElementById('wpG'), LS = [].slice.call(G.querySelectorAll('.wpl[data-n]')), k = 0, SPb = document.getElementById('wpSP');
+    LS.forEach(function (L) { L.classList.remove('shw'); L.classList.add('hd'); }); SPb.classList.add('on');
+    var show = function (L) { L.classList.remove('hd'); void L.offsetWidth; L.classList.add('shw'); };
+    (function nx() { if (g !== GEN) { LS.forEach(function (L) { L.classList.remove('hd'); }); SPb.classList.remove('on'); return; }
+      if (k >= LS.length) { G.classList.add('whole'); speak(function () { SPb.classList.remove('on'); if (g === GEN) setTimeout(function () { G.classList.remove('whole'); }, 400); }); return; }
+      var L = LS[k++], a = AC[+L.getAttribute('data-n')];
+      if (!a || !a.length || a.skip) { show(L); setTimeout(nx, 380); return; }   /* 不 發音 的 字母（灰）：直接 出現 */
+      L.classList.add('ckgo'); playL(a, g, function () { L.classList.remove('ckgo'); show(L); setTimeout(nx, 420); }); })(); };
   box.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === box) close(); });
-  box.querySelector('.wpx').onclick = close; document.getElementById('wpC').onclick = close; document.getElementById('wpS').onclick = function () { stopA(); speak(); }; document.getElementById('wpB').onclick = blend;
+  box.querySelector('.wpx').onclick = close; document.getElementById('wpC').onclick = close; document.getElementById('wpS').onclick = function () { stopA(); speak(); }; document.getElementById('wpB').onclick = blend; document.getElementById('wpSP').onclick = spell;
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
   /* 一個 字（或 片語）➜ 欄：[{l 字母, k 顏色, t:[{z html, k, p}]}]；片語 中間 空 一欄 */
   var cols = function (w) { var Z = window.ZYMAP || {}, out = [];

@@ -92,7 +92,8 @@ function bindLet(root){root.addEventListener('click',e=>{const u=e.target.closes
 const CUE={b:'喉嚨 震動',p:'吹 氣',d:'喉嚨 震動',t:'吹 氣',m:'閉 嘴',n:'張 嘴',g:'喉嚨 震動',k:'吹 氣',c:'吹 氣',
   f:'吹 氣',v:'震動',s:'不 震動',z:'震動',a:'',e:'',i:'',o:'',u:''};
 /* 小學堂 的 母音 聚光燈 照舊（老師 只 說 改 錯題 解析）*/
-const LCUE={a:'😮 嘴巴 張 大 大（🍎 apple）',e:'🙂 嘴巴 張 小 一點（🥚 egg）',i:'😬 嘴巴 扁扁、小小 的（🐛 insect）',o:'😲 嘴巴 張 大 圓圓（🐙 octopus）',u:'😐 嘴巴 放鬆 ㄜ（☂️ umbrella）'};
+/* 第七十八次 老師 乙：「嘴巴 微開、嘴角 往 兩邊」這類 嘴型 句子 全部 刪 ➜ 只 留 例字 */
+const LCUE={a:'🍎 apple',e:'🥚 egg',i:'🐛 insect',o:'🐙 octopus',u:'☂️ umbrella'};
 const cue=x=>CUE[x]?'（'+CUE[x]+'）':'';
 const VKEY={a:['🍎','apple'],e:['🥚','egg'],i:['🐛','insect'],o:['🐙','octopus'],u:['☂️','umbrella']};
 function diffTip(w,x){if(!x||!parts(x))return '';const p=parts(w),q=parts(x),out=[];

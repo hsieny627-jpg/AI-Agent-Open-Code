@@ -44,6 +44,7 @@ var VS = (function () {
   function pickFam() {
     var P = S.side.map(function (sd, k) { return sd && sd.pend.filter(function (p) { return S.r - p.r >= 2; })[0]; });
     var p = P[0] || P[1]; if (p) return p.f;
+    if (TOPIC && TOPIC.seq) return TOPIC.seq[(S.r - 1) % TOPIC.seq.length];   /* 第七十八次：照 學習 順序（g3l3）*/
     if (!S.bag.length) { S.bag = shuf(Object.keys(S.F)); if (S.bag[0] === S.lastF && S.bag.length > 1) S.bag.push(S.bag.shift()); }
     return S.bag.shift();
   }
@@ -58,6 +59,8 @@ var VS = (function () {
     if (S.vm === 'e') { [0, 1].forEach(function (k) { if (!S.side[k] || items[k] != null) return; var o = items[1 - k]; items[k] = pickItem(f, (o != null ? [o] : []).concat(S.side[k].seen.slice(-6)), o != null ? A0(o) : null); });
       if (items[0] != null && items[1] != null && A0(items[0]) === A0(items[1])) items[1] = pickItem(f, [items[0]], A0(items[0])); }
     else { var one = items[0] != null ? items[0] : items[1] != null ? items[1] : pickItem(f, S.side[0].seen.slice(-6)); items = [one, one]; }
+    /* 第七十八次：聽力 題 兩邊 一定 同 一句（中間 喇叭 只 唸 一句）*/
+    var one2 = items[0] != null ? items[0] : items[1]; if (one2 != null && BK()[one2].ls && S.side[0] && S.side[1]) items = [one2, one2];
     var nO = function (i) { return BK()[i].o.length; }, base = function (n) { var b = []; for (var j = 0; j < n; j++) b.push(j); return b; };
     var ordL = shuf(base(nO(items[0] != null ? items[0] : items[1]))), ordR = S.vm === 'e' ? shuf(base(nO(items[1] != null ? items[1] : items[0]))) : derange(ordL.length, ordL);
     S.cur = { f: f, t0: Date.now(), q: [0, 1].map(function (k) { return S.side[k] ? { i: items[k], ord: k ? ordR : ordL, pick: null, ms: null, rc: rc[k] } : null; }) };
@@ -243,7 +246,7 @@ var VS = (function () {
       loadTopic(v.tp || '', function () { login(function (A, B) { begin(TOPIC && TOPIC.ls ? 'c' : CRP.vm, A, B); }); }); } }   /* 第七十次：聽力 ＝ 兩邊 同 一句（🔒 同 一題、位置 不同）*/
   /* 主題 題目：vs/t/年級_主題.js ➜ VST(資料)；載入 失敗 ＝ 用 專用 題 */
   function loadTopic(tp, cb) { TOPIC = null; if (!tp) { cb(); return; } var done = false, fin = function () { if (done) return; done = true; cb(); };
-    window.VST = function (d) { TOPIC = { k: d.k, nm: d.nm, B: d.qs.map(function (q) { return { f: 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, ls: q.ls, dg: q.dg }; }), ls: d.ls, max: d.max };
+    window.VST = function (d) { TOPIC = { k: d.k, nm: d.nm, seq: d.seq || 0, B: d.qs.map(function (q) { return { f: q.f || 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, ls: q.ls, dg: q.dg }; }), ls: d.ls, max: d.max };
       if (d.tmin && (!window.__VSFAST || window.__VSTMIN)) T = Math.max(T, d.tmin * 1000);   /* 第七十一次：拖曳、短文 一題 至少 幾 秒（老師 選 的 比較 短 也 一樣）*/
       var st = document.getElementById('vstcss'); if (!st) { st = document.createElement('style'); st.id = 'vstcss'; document.head.appendChild(st); } st.textContent = d.css || ''; fin(); };
     cover('⏳ 載入 題目…'); var sc = document.createElement('script'); sc.src = 't/' + gr() + '_' + tp + '.js'; sc.onerror = fin; document.head.appendChild(sc); setTimeout(fin, 8000); }

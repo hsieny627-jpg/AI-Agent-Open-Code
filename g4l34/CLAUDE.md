@@ -1,5 +1,12 @@
 # 🏠 四年級 第三、四課 My Home（g4l34/）— 規格（接手 的 Claude 先 讀完 再 動手）
 
+## 2026-12-07 第七十八次（先讀 `g4l34/2026-12-07_第七十八次_計畫.md`）
+| 老師 | 做法 |
+|---|---|
+| 替換字 3「He is tall.」is 的 s 聽不到 | 外表 8 字 ✕ He／She／Emma／My dad：`teach/_build.js` IS78 ➜ `speak` 加 ¶ ➜ `tools/tts_gen.py`「He is.」＋「tall.」分開 做 再 接 0.05 秒（舊 檔 在 `listen/2026-12-07_P78/old/`）|
+| 縮寫 魔法 | 注音 放大、點 字／句 ＝ 秒懂 頁、’s ’re 正下方 是（`lesson/_gx.js`）|
+| 比較 頁 My father ➜ My dad | `teach/_more.js` `DAD`；Your father 沒 改 |
+
 ## 2026-12-07 第七十七次（先讀 `g4l34/2026-12-07_第七十七次_計畫.md`）
 | 老師 | 做法 |
 |---|---|

@@ -42,13 +42,13 @@ async function sdPlay(p,root,fast){root=root||$('#sdStage');const me=++TOK,it=SD
     for(const s of E.sp){q2.insertAdjacentHTML('beforeend',sdSp(s,E));if(!await sdSay(E.au,me,q2.lastChild))return;if(!await sdW(250,me))return}
     sdCap(root,'💪 這 是 最 重要 的 基本 能力：<b>看 字 ➜ 唸</b>、<b>聽 聲音 ➜ 知道 有 哪些 字母</b>');return sdDone(p,root)}
   const x=SND.BY[it.k],multi=x.sp.length>1;
-  root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sdcard '+(x.v?'v':'c')+'"><div class="sdtop">'+sdTile(x,1)+'<span class="sdbub">🔊</span></div><div class="sddn">⬇ <span>字母</span></div><div class="sdsps"></div></div><div class="sdex" hidden></div><div class="sdcue" hidden>👄 '+x.cue+'</div><div class="sdcap"></div>';
+  root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sdcard '+(x.v?'v':'c')+'"><div class="sdtop">'+sdTile(x,1)+'<span class="sdbub">🔊</span></div><div class="sddn">⬇ <span>字母</span></div><div class="sdsps"></div></div><div class="sdex" hidden></div><div class="sdcap"></div>';
   const tile=root.querySelector('.sdtile'),sps=root.querySelector('.sdsps');
   sdCap(root,'🔊 聽：<b>'+sdZy(x)+'</b>');tile.classList.add('in');if(!await sdSay(x.au,me,tile))return;if(!await sdW(300,me))return;if(!await sdSay(x.au,me,tile))return;
   root.querySelector('.sddn').classList.add('in');
   for(const s of x.sp){sps.insertAdjacentHTML('beforeend',sdSp(s,x));const el=sps.lastChild;el.classList.add('in');if(!await sdSay(x.au,me,el))return;if(!await sdW(250,me))return}
   sdCap(root,multi?'👂 聽到 <b>'+sdZy(x)+'</b> ➜ 可能 是 <b class="en">'+x.sp.join('、')+'</b>':'👀 看到 <b class="en">'+x.sp[0]+'</b> ➜ 唸 <b>'+sdZy(x)+'</b>');if(!await sdW(900,me))return;
-  const cu=root.querySelector('.sdcue');cu.hidden=false;cu.classList.add('in');if(!await sdW(1200,me))return;
+  /* 第七十八次 老師 乙：嘴巴 提示 句子 全部 刪 */
   const ex=root.querySelector('.sdex');ex.hidden=false;ex.innerHTML='<div class="wrow" data-ckspec="'+x.ex[0]+'">'+wordHTML(x.ex[0],{dots:1})+'</div><button class="wsay" data-sdw="'+p+'">🔊 '+x.ex[2]+'</button>';ex.classList.add('in');sdAlign(root,x);
   sdCap(root,'例字：<b class="en">'+x.ex[2]+'</b>'+(x.weak?'（第二個 e 唸 得 很 輕 ＝ 弱化音）':''));
   if(!await sdRead(x,ex,me))return;
@@ -83,7 +83,7 @@ document.addEventListener('click',e=>{const sc=e.target.closest('[data-sdc]');if
 async function sndReview(ti,root){const me=++TOK,th=SND.TH[ti],L=th.items.length?th.items.map(k=>SND.BY[k]):[SND.BY.eh,SND.BY.ee,SND.BY.b];
   root.innerHTML='<div class="sdrev"></div><div class="sdcap"></div>';const R0=root.querySelector('.sdrev');
   if(!th.items.length){sdCap(root,'🔴 母音：嘴巴 打開　🔵 子音：嘴唇、舌頭、牙齒 擋 一下')}
-  for(const x of L){if(me!==TOK)return;R0.innerHTML='<div class="sdcard '+(x.v?'v':'c')+' sm"><div class="sdtop">'+sdTile(x,1)+'</div><div class="sdsps">'+x.sp.map(s=>sdSp(s,x)).join('')+'</div></div><div class="sdcue">👄 '+x.cue+'</div>';
+  for(const x of L){if(me!==TOK)return;R0.innerHTML='<div class="sdcard '+(x.v?'v':'c')+' sm"><div class="sdtop">'+sdTile(x,1)+'</div><div class="sdsps">'+x.sp.map(s=>sdSp(s,x)).join('')+'</div></div>';
     if(th.items.length)sdCap(root,(x.sp.length>1?'👂 聽到 <b>'+sdZy(x)+'</b> ➜ <b class="en">'+x.sp.join('、')+'</b>':'👀 <b class="en">'+x.sp[0]+'</b> ➜ 🔊 <b>'+sdZy(x)+'</b>'));
     if(!await sdSay(x.au,me,R0.querySelector('.sdtile')))return;if(!await sdW(250,me))return;if(!await sdSay(x.au,me,R0.querySelector('.sdsps')))return;if(!await sdW(Math.max(900,Math.round(24000/L.length)-2200),me))return}
   sdCap(root,'✔ 複習 完 了！按〔▶ 開始〕')}
@@ -91,7 +91,7 @@ async function sndReview(ti,root){const me=++TOK,th=SND.TH[ti],L=th.items.length
 SND.TH.forEach((t,i)=>{const g=SND.GN[t.g];GM['sd'+i]={ic:g[0],nm:'44 音 '+(i+1)+'｜'+g[1],goal:t.goal,how:g[2],T:t.g==='catch'?20:t.g==='sort'?12:15,q:()=>sdQ(i)};GREV['sd'+i]=['snd'+i,t.why]});
 function sdPool(ti){const t=SND.TH[ti];return (t.items.length?t.items:SND.ALL.map(x=>x.k)).map(k=>SND.BY[k]).filter(x=>t.g==='sort'||t.g==='pick'||!x.weak)}
 function sdPick(ti){G.sdr=G.sdr||[];const k=G.sdr.findIndex(r=>r.at<=G.q);if(k>=0){G.re=1;return G.sdr.splice(k,1)[0].x}G.re=0;const L=sdPool(ti);let x;for(let i=0;i<6;i++){x=R(L);if(x!==G.sdl)break}G.sdl=x;return x}
-function sdInfo(x,yours){return {spec:x.ex[0],au:x.ex[1],zh:'',idx:x.i,yours,tip:'<b>'+sdZy(x)+'</b> ＝ <span class="en">'+x.sp.join('、')+'</span>　👄 '+x.cue,sdx:x}}
+function sdInfo(x,yours){return {spec:x.ex[0],au:x.ex[1],zh:'',idx:x.i,yours,tip:'<b>'+sdZy(x)+'</b> ＝ <span class="en">'+x.sp.join('、')+'</span>',sdx:x}}
 function sdAns(ok,x,yours){if(!ok&&!G.re&&G.q<(G.N||NQ)-1){G.sdr=G.sdr||[];G.sdr.push({x,at:G.q+2})}answer(ok,sdInfo(x,ok?undefined:yours))}
 function sdDist(x,n){const own=new Set(x.sp);if(TSZK.indexOf(x.k)>=0)TSZK.forEach(k=>{if(k!==x.k&&SND.BY[k])SND.BY[k].sp.forEach(t=>own.add(t))});['ss','zz'].forEach(t=>{if(TSZK.indexOf(x.k)>=0)own.add(t)});let L=[];x.cf.forEach(k=>SND.BY[k].sp.forEach(s=>{if(!own.has(s)&&L.indexOf(s)<0)L.push(s)}));
   SND.ALL.filter(y=>y.v===x.v&&y!==x&&!y.weak).forEach(y=>y.sp.forEach(s=>{if(!own.has(s)&&L.indexOf(s)<0)L.push(s)}));return L.slice(0,Math.max(n,3)).slice(0,n)}

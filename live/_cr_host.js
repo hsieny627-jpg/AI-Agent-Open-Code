@@ -237,13 +237,15 @@ var PMS=[['①','🔤 聲音 和 字母（44 音）','聽到 聲音 ➜ 知道 �
  ['⑤','🪄 唸 名字 的 母音','magic e、ai ay ee ea oa ➜ 母音 唸 它 的 名字',['stm4']],
  ['⑥','🎵 音節','長 的 字 一 拍 一 拍 切開 唸',['stm5']],
  ['⑦','🔀 一 個 字母 多 個 聲音','同 一 個 字母 在 不同 字 裡 唸 法 不 一樣',['stm6']],
- ['⑧','🏆 總複習＋課本 單字','學過 的 全部 混在一起；課本 的 字 也 會 拼',['stm25','stb0','stb1','stb2','stb3','stb4','stb25']]];
+ ['⑧','🏆 總複習＋課本 單字','學過 的 全部 混在一起；課本 的 字 也 會 拼',['stm25','stb0','stb1','stb2','stb3','stb4','stb25','sd1','sd2','sd3','sd4','sd5','sd6','sd7','sd8','sd9','sd10','sd11','sd12']]];   /* 第七十八次 老師 3(2)：照 預覽 頁 listen/2026-12-07_C77/ 排（44 音 2～13 放 在 ⑧ 最後，不 再 收 進 📦）*/
 var PMOLD=['sd1','sd2','sd3','sd4','sd5','sd6','sd7','sd8','sd9','sd10','sd11','sd12'];
-function pmBox(){var k=CRS.pk||'srA',M={};PMG.forEach(function(x){M[x[0]]=x});
+function pmBox(){if(typeof PMV!=='undefined'&&PMV.length){var k0=CRS.pk||'srA';/* 第七十八次 老師：暫時 跟 預覽 頁 版面 完全 一致 */
+  return '<div class="pmv"><h1>🗺️ 拼音 地圖 全部 遊戲（照 學習 順序）</h1><div class="top">每 一格 ＝ 一個 遊戲。上面 寫 它 練 什麼；點 一下 ＝ 選 這個 遊戲。</div>'+PMV.map(function(s){return '<section><h2><span class="n">'+s[0]+'</span>'+s[1]+'</h2><p class="why">'+s[2]+'</p><div class="gs">'+s[3].map(function(g){return '<button type="button" class="g'+(k0===g[0]?' on':'')+'" data-pmk="'+g[0]+'"><span class="ic">'+g[1]+'</span><b>'+g[2]+'</b><span class="gl">'+g[3]+'</span><span class="go">'+(k0===g[0]?'✅ 已經 選 這個':'▶ 點 一下 選 這個')+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>每 一個 學生 題目 都 不一樣。<b>時間 到 準時 結束</b>，答了 幾題 就 送 幾題 ➜ 排行榜 先 比 <b>💯 正確率</b>。'}
+  var k=CRS.pk||'srA',M={};PMG.forEach(function(x){M[x[0]]=x});
   var bt=function(id,nm,sm){return '<button data-pmk="'+id+'" class="pmb'+(k===id?' on':'')+'"><b>'+nm+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</button>'};
   var one=function(id){if(M[id])return bt(id,M[id][1],M[id][2]);if(M[id+'b']){var x=M[id+'b'][1].split('｜'),t=x[0].replace(' 🟢 基礎','');return '<div class="pmb2"><div class="pmbh"><b>'+t+'｜'+(x[1]||'')+'</b><small>'+M[id+'b'][2]+'</small></div><div class="pmbb">'+bt(id+'b','🟢 基礎','注音＋字母')+bt(id+'a','🔵 進階','只有 字母')+'</div></div>'}return ''};
   return '🗺️ 選 一個 拼音 地圖 遊戲（照 學習 順序，從 ① 開始）：<div class="pms">'+PMS.map(function(s){return '<div class="pmst"><div class="pmsh"><span class="pmsn">'+s[0]+'</span><b>'+s[1]+'</b><small>🎯 '+s[2]+'</small></div><div class="pmg">'+s[3].map(one).join('')+'</div></div>'}).join('')+
-   '<details class="pmold"'+(PMOLD.indexOf(k)>=0?' open':'')+'><summary>📦 同 樣 目標 的 其他 玩法（44 音 舊 的 13 個 主題 遊戲，跟 ① 重複）</summary><div class="pmg">'+PMOLD.map(one).join('')+'</div></details></div>每 一個 學生 題目 都 不一樣。<b>時間 到 準時 結束</b>，答了 幾題 就 送 幾題 ➜ 排行榜 先 比 <b>💯 正確率</b>。'}
+   '</div>每 一個 學生 題目 都 不一樣。<b>時間 到 準時 結束</b>，答了 幾題 就 送 幾題 ➜ 排行榜 先 比 <b>💯 正確率</b>。'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pmk]');if(!b)return;CRS.pk=b.getAttribute('data-pmk');crDraw()});
 function vsBox(){var m=CRS.vm==='c'?'c':'e',qs=CRS.vqs||15,g=String(H.cls||'').charAt(0)==='4'?4:3,TL=(typeof VSTL!=='undefined'&&VSTL[g])||[],tp=CRS.vtp||'';
   if(tp&&!TL.some(function(x){return x.k===tp}))tp=CRS.vtp='';

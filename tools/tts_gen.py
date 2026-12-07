@@ -230,6 +230,12 @@ def a2_trim(y,sr):
     a=np.asarray(y,dtype=np.float32); pk=float(np.max(np.abs(a))) if len(a) else 0; idx=np.where(np.abs(a)>max(0.002,pk*0.015))[0]
     return a[max(0,idx[0]-int(.03*sr)):min(len(a),idx[-1]+int(.05*sr))] if len(idx) else a
 def gen_hf(text,v,spd,ASR):
+    # 2026-12-07 第七十八次 老師：He is tall. 的 is 的 s（/z/）幾乎 聽不到（後面 緊接 t、sh、th…，模型 把 z 吃掉）
+    # ➜ 文字 前面 加 ¶ 的：「He is.」和「tall.」分開 做（句尾 的 is，z 完整），中間 停 0.05 秒 接起來（只有 audio_pack 的 speak 加 ¶ 的 句子）
+    m=re.match(r"^¶(.*\bis) (.+)$",text.strip())
+    if m:
+        a,sr=gen_hf1(m.group(1)+'.',v,spd,ASR); b,_=gen_hf1(m.group(2),v,spd,ASR)
+        return np.concatenate([a2_trim(a,sr),np.zeros(int(.05*sr),dtype=np.float32),a2_trim(b,sr)]),sr
     # ③ 兩句話、第二句以 She 開頭：分開做再接起來（第一句、第二句各自照規則挑）
     m=re.match(r"^(.*?[.?!])\s+(She's\b.*)$",text.strip())
     if m and not text.startswith('§'):

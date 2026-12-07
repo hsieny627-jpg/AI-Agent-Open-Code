@@ -38,7 +38,7 @@ const stripT = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]
   fs.writeFileSync(path.join(TDIR, file), 'VST(' + J({ k: tk, g, nm: G.nm, sec: G.sec, qs }) + ');');
   TLIST[g].push({ k: tk, nm: G.nm, sec: G.sec, n: qs.length }); }));
 /* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
-{ const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0, tmin: tp.tmin || 0 }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
+{ const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0, tmin: tp.tmin || 0, seq: tp.seq || 0 }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
   /* 第七十次：新 主題（🎧 聽力、🔤 自然發音 新 考法）的 老師看板 題庫 ＝ score/_bank.js 讀 */
   fs.writeFileSync(path.join(__dirname, '_lbank.json'), JSON.stringify(MM.LB)); }
 fs.writeFileSync(path.join(TDIR, 'list.json'), JSON.stringify(TLIST));
@@ -83,7 +83,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vgl .w.rd{background:rgba(255,210,74,.28);transform:scale(1.12)}
 /* 2026-12-03 第六十九次：課本、期末、自然發音 主題 */
 .vq.rich{font-size:clamp(20px,3.4vh,34px);line-height:1.25}.vask{font-family:system-ui,"PingFang TC",sans-serif;font-size:.62em;color:#5B4BB7;font-weight:800;margin-bottom:4px}
-.vq .vpic{display:flex;justify-content:center}.vq .vpic svg.scv{height:clamp(84px,17vh,180px);width:auto}.vq .vem{font-size:clamp(44px,8vh,84px);line-height:1.1}
+.vb .vpo svg.scv{height:clamp(70px,13vh,150px);width:auto;border-radius:10px}/* 第七十八次：圖 選項 */.vq .vpic{display:flex;justify-content:center}.vq .vpic svg.scv{height:clamp(84px,17vh,180px);width:auto}.vq .vem{font-size:clamp(44px,8vh,84px);line-height:1.1}
 .vdl{display:flex;flex-direction:column;gap:2px;text-align:left;display:inline-flex}.vbl{display:inline-block;min-width:3em;border-bottom:4px solid #7C5CFF}.vqq{font-weight:800}
 .vword{font-size:1.5em;letter-spacing:.04em}.vword i{font-style:normal;color:#E0245E}.vo.emo .vb{font-size:clamp(38px,7vh,64px)}
 .vgls{display:flex;flex-direction:column;gap:6px}.vgls.long .vgl .w b{font-size:clamp(22px,3.8vh,40px)}.vgls.long .vgl{gap:4px 8px}

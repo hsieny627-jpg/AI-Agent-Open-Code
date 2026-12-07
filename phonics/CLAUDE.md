@@ -3,6 +3,10 @@
 > 2026-11-12 第四十七次 第 2 點：老師 的 Phonics Master（原本 在 claude.ai 字卡 頁 https://claude.ai/artifact/PBkfDY3omYxT4VYRMaH4Yw）加進 網站。
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+## 2026-12-07 第七十八次
+- 老師（第七十七次 1 乙）：**刪「嘴巴 微開，嘴角 往 兩邊」和 類似 的 嘴型 句子** ➜ `_snd.js` 44 個 cue 全 空、`_map_snd.js` 不 畫 👄、`_games.js` LCUE 只 留 例字、`_book.js` oo 刪「嘴巴 嘟 圓」。以後 **不要 再 寫 嘴型 句子**。th 舌頭、b／p 震動／吹氣 還 留著（❓ 等 老師）。
+- 秒懂 頁 is ＝ 老師 錄音 `au/tw_is.mp3`（`tools/teacher_word78.py`）。
+
 ## 2026-12-07 第七十七次（先讀 `g4l34/2026-12-07_第七十七次_計畫.md`）
 | 項目 | 做法 |
 |---|---|

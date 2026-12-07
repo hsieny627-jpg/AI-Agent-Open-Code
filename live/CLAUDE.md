@@ -4,6 +4,10 @@
 > 根目錄 `AGENTS.md` 第四節同樣適用。
 
 
+## 2026-12-07 第七十八次
+- 拼音 地圖 遊戲 選單 照 預覽 頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-07_C77/ ：44 音 2～13 放 在 ⑧ 最後（不 再 📦）。
+- 老師：「拼音 地圖 遊戲」**暫時 跟 預覽 頁 版面 完全 一致**：`_build.js` `PMVIEW()` 直接 讀 `listen/2026-12-07_C77/index.html` 的 8 段（號碼、標題、學 什麼、每 一格）➜ `var PMV`；`_cr_host.js` `pmBox` 照 同 樣子 畫（`.pmv`，CSS 在 `_live.css` 最下面）；點 一格 ＝ 選 這個 遊戲（✅ 已經 選 這個）。改 預覽 頁 ＝ 現場任務 跟著 變（重跑 `node live/_build.js`；不是 8 段 ＝ build 失敗）。
+
 ## 2026-12-07 第七十七次（先讀 `g4l34/2026-12-07_第七十七次_計畫.md`）
 409 刪 11 號（`_host_rt.js` `NOSEAT`）；登入 名單 格子 放大（`_live.css`）；拼音 地圖 遊戲 照 學習 順序 8 階段（`_cr_host.js` `PMS`，舊 13 個 收進〔📦〕`PMOLD`）。
 

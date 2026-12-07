@@ -27,11 +27,12 @@ module.exports = function (H) {
   var YOURC = function () { return t('Your', '你的', '🫵'); };
   var YOUR = function () { return t('your', '你的', '🫵'); };
   var FATHER = function () { return t('father', '爸爸', '👨', { hl: HL.he }); };
+  var DAD = function () { return t('dad', '爸爸', '👨', { hl: HL.he }); };   /* 2026-12-07 第七十八次 老師：比較 頁 My father ➜ My dad */
   var IT = function (cap) { return t(cap ? 'It' : 'it', '它／牠', '🐾', { hl: 'wg' }); };
   var SJ = {
     I: [function () { return [S('I')]; }, 'am', "'m"], You: [function () { return [S('you', 'You')]; }, 'are', "'re"],
     He: [function () { return [S('he', 'He')]; }, 'is', "'s"], She: [function () { return [S('she', 'She')]; }, 'is', "'s"],
-    Emma: [function () { return [EMMA()]; }, 'is', "'s"], Dad: [function () { return [MY(), FATHER()]; }, 'is', "'s"],
+    Emma: [function () { return [EMMA()]; }, 'is', "'s"], Dad: [function () { return [MY(), DAD()]; }, 'is', "'s"],
     YDad: [function () { return [YOURC(), FATHER()]; }, 'is', "'s"], It: [function () { return [IT(1)]; }, 'is', "'s"]
   };
   var BE = function (w, zh) { return t(w, zh === undefined ? '是' : zh, '🟰'); };
@@ -42,7 +43,7 @@ module.exports = function (H) {
   /* 縮寫：I am ➜ I’m（只 換 第一個 am／is／are）*/
   var contract = function (s) { return s.replace(/\b(am|is|are)\b/, function (m) { return { am: "'m", is: "'s", are: "'re" }[m]; }).replace(/ '/, "'"); };
 
-  /* ════ 第 4 點：I am ___. … My father is ___.（比較 第 5 頁 的 後面）════ */
+  /* ════ 第 4 點：I am ___. … My dad is ___.（比較 第 5 頁 的 後面）════ */
   var SIX = ['I', 'You', 'He', 'She', 'Emma', 'Dad'];
   A.push({ type: 'cmp', title: '誰 ＋ 是 ＋ ______', gx: [['🪄 縮寫 魔法', 'magic']],
     rows: SIX.map(function (k) { return row(k, [BL(), DOT()]).map(function (x, n) { return n < (k === 'Dad' ? 3 : 2) ? kw(x) : x; }); }) });
@@ -58,8 +59,8 @@ module.exports = function (H) {
   mkSub('ing', '正在 做', [['singing', '唱歌', '🎤'], ['dancing', '跳舞', '💃'], ['reading', '讀書', '📖'], ['drawing', '畫畫', '🖍️'], ['cooking', '煮飯', '🍳'], ['swimming', '游泳', '🏊'], ['sleeping', '睡覺', '😴'], ['eating', '吃東西', '🍙'], ['running', '跑步', '🏃'], ['jumping', '跳', '🦘']]);
   mkSub('plc', '在 哪裡', [['in the kitchen', '在 廚房', '🍳'], ['in the bedroom', '在 臥室', '🛏️'], ['in the bathroom', '在 浴室', '🛁'], ['in the living room', '在 客廳', '🛋️'], ['in the dining room', '在 飯廳', '🍽️'], ['at school', '在 學校', '🏫'], ['at home', '在 家', '🏠'], ['in the park', '在 公園', '🌳']]);
   var SPG = [
-    ['替換字 1：名字', [['I', 'nb'], ['You', 'nb'], ['He', 'nb'], ['She', 'ng']], ['nb', 'ng'], '名字 有 男生、女生：He 配 男生 名字、She 配 女生 名字（Emma、My father 這 一頁 不 放）'],
-    ['替換字 2：幾 歲（six～twelve）', ['I', 'You', 'He', 'She', 'Emma'].map(function (k) { return [k, 'age']; }), 'age', 'My father 不 會 是 十 歲 ➜ 這 一頁 不 放'],
+    ['替換字 1：名字', [['I', 'nb'], ['You', 'nb'], ['He', 'nb'], ['She', 'ng']], ['nb', 'ng'], '名字 有 男生、女生：He 配 男生 名字、She 配 女生 名字（Emma、My dad 這 一頁 不 放）'],
+    ['替換字 2：幾 歲（six～twelve）', ['I', 'You', 'He', 'She', 'Emma'].map(function (k) { return [k, 'age']; }), 'age', 'My dad 不 會 是 十 歲 ➜ 這 一頁 不 放'],
     ['替換字 3：外表', SIX.map(function (k) { return [k, 'adj']; }), 'adj'],
     ['替換字 4：心情', SIX.map(function (k) { return [k, 'emo']; }), 'emo'],
     ['替換字 5：身分、職業', SIX.map(function (k) { return [k, 'job']; }), 'job'],
@@ -86,7 +87,7 @@ module.exports = function (H) {
     if (k !== 'Dad') R.push(row(k, [t('ten', '十 歲', ''), DOT()]));
     R.push(row(k, [t('tall', '高的', ''), DOT()]), row(k, [t('happy', '快樂的', ''), DOT()]), row(k, [t('singing', '唱歌', ''), DOT()], '正在'),
       row(k, [t('singing', '唱歌', ''), t('in', '在', ''), t('the', '這間', ''), t('bathroom', '浴室', ''), DOT()], '正在'));
-    A.push({ type: 'cmp', title: '統整：' + (k === 'Dad' ? 'My father' : k), gxs: { g: 'tz4', lb: k === 'Dad' ? 'My father' : k }, gx: [['🪄 縮寫 魔法', 'magic']], rows: R });
+    A.push({ type: 'cmp', title: '統整：' + (k === 'Dad' ? 'My dad' : k), gxs: { g: 'tz4', lb: k === 'Dad' ? 'My dad' : k }, gx: [['🪄 縮寫 魔法', 'magic']], rows: R });
     R.forEach(function (r) { var p = plain(r); SAY.push(p, contract(p)); });
   });
 

@@ -40,7 +40,9 @@ const mine = t => !!TA[akey(String(t).replace(/^m:/, ''))];
 const texts = T.filter(t => !/__/.test(String(t)) && !focusJoin.has(akey(String(t).replace(/^m:/, ''))) && !mine(t));
 
 const AUD = path.join(__dirname, 'audio');
-const r = pack({ texts, dir: AUD, lang: 'en', varName: 'AUD' });
+/* 2026-12-07 第七十八次 老師：替換字 3 外表「He is tall.」is 的 s 幾乎 聽不到 ➜ 外表 8 個 字 的 句子：is 和 後面 分開 做 再 接（tools/tts_gen.py 的 ¶）*/
+const IS78 = /^(he|she|emma|my father|my dad|it) is (tall|short|thin|strong|cute|big|small|young)\.$/;
+const r = pack({ texts, dir: AUD, lang: 'en', varName: 'AUD', speak: s => IS78.test(akey(s)) ? '¶' + s : s });
 const ap = path.join(AUD, 'aud.js'), tx = fs.readFileSync(ap, 'utf8'), M = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(tx)[1]);
 Object.keys(TA).forEach(k => {
   if (!fs.existsSync(path.join(TD, TA[k][0]))) throw new Error('老師 錄音 不見了：' + TA[k][0]);

@@ -63,7 +63,7 @@ module.exports = function (GL, HL) {
       const qt = [q.pic ? '🖼 ' + (ART_LABEL(q.pic) || q.pic) : '', q.dlg ? q.dlg.map(d => d[0] + ': ' + d[1]).join('　') : '', q.q || '', q.lis ? '🔊 ' + q.lis : '', q.dec ? '🔓 ' + q.dec.en : '', q.ord ? '🧩 ' + q.ord.join(' ') : ''].filter(x => x).join('　') || q.rd || '';
       FLAT.push({ k: 'g', kn: o.cfg.kn || o.title, q: qt,
         o: opt, h: q.why || '', ae: q.fe, ag: [].concat(...q.ft.map(r => r.t.filter(t => !t.p || t.z).map(t => [t.e || t.p, t.z || '']))), az: q.fz, say: q.fe }); }));
-    function ART_LABEL(x) { const m = /^([a-z]+)([BG])$/.exec(x); return m ? PICN[m[2]] + ' ' + m[1] : ''; }
+    function ART_LABEL(x) { if (o.artLabel && o.artLabel[x]) return o.artLabel[x]; const m = /^([a-z]+)([BG])$/.exec(x); return m ? PICN[m[2]] + ' ' + m[1] : ''; }
     if (o.cfg.set) fs.writeFileSync(path.join(o.dir, '_bank.json'), JSON.stringify(FLAT));
     const tpl = fs.readFileSync(path.join(__dirname, '_page.html'), 'utf8');
     const SCORE = o.cfg.set ? require('../score/_client.js').home(+o.cfg.set.charAt(1), '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>'

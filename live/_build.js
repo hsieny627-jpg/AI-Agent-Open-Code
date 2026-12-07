@@ -4,6 +4,12 @@
  * 題目：live/_qbank.js（2026-10-18 第十二次：老師 選 三／四年級；10 種 句型遊戲 ＋ Review 1 遊戲 全部；錯題 分析 的 逐字中文、翻譯、語音 ＝ score/_bank.js 同一份）。同步 ＝ 輪詢（live/_db.js）。
  * 即時資料：Firebase Realtime Database（live/fb.js 的 LIVE_DB；空白 ＝ 關著）。老師密碼：成績系統同一個（{a:'pw'}）。獎勵：{a:'rpgb'}（要老師密碼）。 */
 const fs = require('fs'), path = require('path');
+const PMVIEW = () => { const h = require('fs').readFileSync(require('path').join(__dirname, '..', 'listen', '2026-12-07_C77', 'index.html'), 'utf8'), out = [];
+  h.split('<section>').slice(1).forEach(sec => { const n = (/<span class="n">([^<]*)<\/span>([^<]*)<\/h2>/.exec(sec) || []), why = (/<p class="why">([^<]*)<\/p>/.exec(sec) || [])[1] || '';
+    const g = []; sec.replace(/<a class="g" href="[^"]*play=([^"&]+)[^"]*"[^>]*><span class="ic">([^<]*)<\/span><b>([^<]*)<\/b><span class="gl">([^<]*)<\/span>/g, (m, k, ic, nm, gl) => { g.push([k, ic, nm, gl]); return m; });
+    if (n[1]) out.push([n[1], n[2], why, g]); });
+  if (out.length !== 8 || out.some(x => !x[3].length)) throw new Error('預覽 頁 C77 讀不 出 8 區');
+  return out; };
 const ROOT = path.join(__dirname, '..'), R = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const CL = require('../score/_client.js');
 const strip = h => String(h == null ? '' : h).replace(/\s+/g, ' ').trim();
@@ -83,6 +89,7 @@ var BASE='../',GR=${J(QB.GR)},LIST=${J(QB.LIST)},CHAL=${J(CHAL)},ICON=${J(QB.ICO
 ${RT}
 ${CERRT}
 ${R('_host_rt.js')}
+/* 第七十八次 老師：拼音 地圖 遊戲 選單 暫時 跟 預覽 頁 listen/2026-12-07_C77/ 版面 完全 一致（從 預覽 頁 讀 出 每 一區、每 一格）*/var PMV=${J(PMVIEW())};
 ${R('_cr_host.js')}
 /* 2026-10-30 第三十四次：〔🏠 總首頁〕〔老師看板〕只 在 密碼、設定、等人（大廳）、全班 錯題 分析 畫面 出現；出題、排行榜、頒獎、課堂複習 進行中 收起來 */
 (function(){var nv=document.getElementById('hnav'),ok={hpw:1,hset:1,hlob:1,hana:1},f=function(){var on=[].filter.call(document.querySelectorAll('body>.scr'),function(x){return !x.hidden}).map(function(x){return x.id});var h=!on.length||on.some(function(id){return !ok[id]});if(nv.hidden!==h)nv.hidden=h};new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});f()})();

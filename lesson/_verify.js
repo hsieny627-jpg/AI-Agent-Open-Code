@@ -51,7 +51,7 @@ const prog = m => { if (process.env.LOG) require('fs').appendFileSync(process.en
     }
     /* 闖關：每 一題 */
     const qchk = async lab => p.evaluate(lab => { const out = [], vw = innerWidth;
-      const q = window.__L34.g.q; if (q.o && document.querySelectorAll('.opts button').length !== (q.o.join('') === '⭕❌' || q.o.join('') === '❌⭕' ? 2 : 4))   /* 第七十一次：⭕❌ 題（課本 Review 2 聽 ○ ✕）＝ 2 個 */ out.push(lab + ' 選項 不是 4 個');
+      const q = window.__L34.g.q; if (q.o && document.querySelectorAll('.opts button').length !== (q.o.join('') === '⭕❌' || q.o.join('') === '❌⭕' ? 2 : q.o3 ? 3 : 4))   /* 第七十一次：⭕❌ 題（課本 Review 2 聽 ○ ✕）＝ 2 個 */ out.push(lab + ' 選項 不是 4 個');
       [...document.querySelectorAll('#game .qbox *')].forEach(el => { const r = el.getBoundingClientRect(); if (r.width && (r.right > vw + 1 || r.left < -1)) out.push(lab + ' 超出：' + el.className + ' ' + el.textContent.slice(0, 20)); });
       if (/null|undefined/.test(document.querySelector('#qbox').textContent)) out.push(lab + ' null');
       if (q.o) q.o.forEach(o => { if (!q.pics && /[一-鿿]/.test(o) && !window.__ZHOK) {} });

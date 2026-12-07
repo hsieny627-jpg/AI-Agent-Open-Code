@@ -46,6 +46,7 @@ const steam = (x, y) => `<g class="fst"><path d="M${x - 14},${y} q-6,-6 0,-11 q6
 const spark = (x, y, r) => `<path class="fsp" d="M${x},${y - r} L${x + r * .3},${y - r * .3} L${x + r},${y} L${x + r * .3},${y + r * .3} L${x},${y + r} L${x - r * .3},${y + r * .3} L${x - r},${y} L${x - r * .3},${y - r * .3}z" fill="#FFD54A"/>`;
 const cloud = (x, y) => `<g class="frain"><ellipse cx="${x}" cy="${y}" rx="16" ry="8" fill="#8FA3B8"/><ellipse cx="${x - 9}" cy="${y + 2}" rx="9" ry="6" fill="#8FA3B8"/><ellipse cx="${x + 10}" cy="${y + 2}" rx="9" ry="6" fill="#8FA3B8"/><path d="M${x - 8},${y + 11} v6 M${x},${y + 12} v6 M${x + 8},${y + 11} v6" stroke="#5DADE2" stroke-width="2" stroke-linecap="round"/></g>`;
 const barbell = (x, y) => `<g><path d="M${x - 30},${y} H${x + 30}" stroke="#555" stroke-width="4" stroke-linecap="round"/><rect x="${x - 38}" y="${y - 11}" width="9" height="22" rx="2" fill="#333"/><rect x="${x + 29}" y="${y - 11}" width="9" height="22" rx="2" fill="#333"/></g>`;
+const tape = (x, y) => `<g class="fsp2"><rect x="${x - 9}" y="${y - 3}" width="18" height="6" rx="1.5" fill="#FFD54A" stroke="#C99A00" stroke-width="1"/><path d="M${x - 6},${y - 3} v3 M${x - 2},${y - 3} v2 M${x + 2},${y - 3} v3 M${x + 6},${y - 3} v2" stroke="#8A6A00" stroke-width=".9"/><path d="M${x + 9},${y} q12,4 10,18 q-1,6 5,8" stroke="#FFD54A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x + 9},${y} q12,4 10,18 q-1,6 5,8" stroke="#C99A00" stroke-width="1" fill="none" stroke-dasharray="2 3"/></g>`;
 const squeeze = (x, y) => `<g class="fsq"><path d="M${x - 26},${y} h10 m-4,-4 l4,4 l-4,4" stroke="#FF8A00" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + 26},${y} h-10 m4,-4 l-4,4 l4,4" stroke="#FF8A00" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 
 /* ── 八 個 形容詞：一個 小朋友（B 男生、G 女生）── */
@@ -53,10 +54,14 @@ const COL = { B: { shirt: '#2E86DE', hair: '#3B2414' }, G: { shirt: '#E84393', h
 function adj(a, s, X, sc) {   /* X ＝ 小朋友 的 x；sc ＝ 一格 漫畫（有 背景） */
   const c = COL[s], o = Object.assign({}, c);
   let pre = '', post = '';
-  if (a === 'tall') { Object.assign(o, { h: 1.42, face: 'smile' }); const hy = headY(o); pre = ruler(X + 30, hy - 14); post = arrow(X - 32, hy - 2, 1, '#00B36B'); }
-  if (a === 'short') { Object.assign(o, { h: .68, face: 'smile' }); const hy = headY(o); pre = ruler(X + 30, hy - 14); post = arrow(X - 32, hy - 12, 0, '#FF6B00'); }
+  /* 2026-12-07 第七十八次 老師：學生 看 ↑↓ 箭頭 以為 是 Stand up.／Sit down.（矮 的 小朋友 腿 縮短 像 蹲 下）
+     ➜ 高／矮 不 放 箭頭；整個 人 等比 放大／縮小（腳 在 地上）＋尺＋頭頂 虛線 對到 尺 的 高度 */
+  if (a === 'tall' || a === 'short') { const sc2 = a === 'tall' ? 1.35 : .62, top = 112 - sc2 * 70, cc = a === 'tall' ? '#00A862' : '#F07B00';
+    Object.assign(o, { face: 'smile' });
+    return ruler(X + 30, Math.round(top)) + `<g transform="translate(${X},112) scale(${sc2}) translate(${-X},-112)">${kid(X, o)}</g>` + `<path d="M${X - 18},${top.toFixed(1)} H${X + 40}" stroke="${cc}" stroke-width="2.4" stroke-dasharray="5 4"/>`; }
   if (a === 'strong') { Object.assign(o, { w: 1.3, arm: 'lift', face: 'happy' }); post = barbell(X, headY(o) - 26) + `<path class="fsp" d="M${X - 34},${headY(o) - 4} l-6,-4 M${X + 34},${headY(o) - 4} l6,-4" stroke="#FFB300" stroke-width="3" stroke-linecap="round"/>`; }
-  if (a === 'thin') { Object.assign(o, { w: .55, face: 'smile' }); post = squeeze(X, (o.y || 112) - 20 - 12); }
+  /* 2026-12-07 第七十八次 老師：→ ← 箭頭 學生 看不懂 ➜ 不 放 箭頭；細細 的 身體＋腰 上 一條 黃色 捲尺（量 腰 ＝ 很 細）*/
+  if (a === 'thin') { Object.assign(o, { w: .42, face: 'smile' }); post = tape(X, (o.y || 112) - 20 - 4); }
   if (a === 'tired') { Object.assign(o, { face: 'tired', arm: 'down' }); post = zzz(X + 14, headY(o) - 12); }
   if (a === 'angry') { Object.assign(o, { face: 'angry', arm: 'fist' }); post = steam(X, headY(o) - 14); }
   if (a === 'happy') { Object.assign(o, { face: 'happy', arm: 'up', c: 'fjump' }); post = spark(X - 30, headY(o) - 6, 6) + spark(X + 31, headY(o) - 10, 5) + spark(X + 22, headY(o) - 28, 4); }
@@ -120,4 +125,4 @@ const CSS = `.scv .fup{animation:fup 1.3s ease-in-out infinite}@keyframes fup{0%
 .scv .fball{animation:fball 1.8s ease-in infinite}@keyframes fball{0%,40%{transform:translate(0,0)}70%{transform:translate(10px,-10px)}100%{transform:translate(22px,60px)}}
 .scv .fagain{transform-box:fill-box;transform-origin:center;animation:fagain 1.6s linear infinite}@keyframes fagain{to{transform:rotate(360deg)}}
 .scv .fthumb{transform-box:fill-box;transform-origin:center;animation:scthumb 1.2s ease-in-out infinite}`;
-module.exports = { kid, ICON, SCENE, CSS, ADJ };
+module.exports = { kid, ICON, SCENE, CSS, ADJ, tape };
