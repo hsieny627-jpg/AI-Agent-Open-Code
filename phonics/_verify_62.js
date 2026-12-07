@@ -17,7 +17,7 @@ const LH = fs.readFileSync(path.join(ROOT, 'listen', '2026-11-19_P62', 'index.ht
 const B = require('./_book.js'); ok(Object.keys(B.COMBO).length >= 19, '常見 拼字 組合 不到 19 個 課本 字');
 Object.values(B.COMBO).forEach(L => L.forEach(x => { ok(fs.existsSync(AU(x.au)), '沒有 組合 聲音 ' + x.au); x.ex.forEach(e => ok(B.WX[e] && fs.existsSync(AU(B.WX[e].au)), '延伸 字 沒有 聲音 ' + e)); }));
 const HUB = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-ok((HUB.match(/Unit 1　Unit 2/g) || []).length === 2, '總首頁 沒有 兩個「Unit 1　Unit 2」區');
+ok(/三年級/.test(HUB) && /四年級/.test(HUB), '總首頁 沒有 三年級、四年級 資料夾');  /* 第七十三次 起 總首頁 ＝ 年級 資料夾 */
 async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true });
   await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { E.push('想 連 真的：' + r.request().url().slice(0, 60)); r.abort(); });
   await ctx.addInitScript(() => { window.__PHFAST = 1; window.__PHSAY = []; window.__PHNOLOGIN = 1; Object.defineProperty(window, 'SCORE_URL', { get: () => '', set: () => {}, configurable: true }); });
