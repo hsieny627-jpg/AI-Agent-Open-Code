@@ -5,6 +5,29 @@
  * 課本 字 用 phonics/_book.js（strong thin short tall he she tired angry happy sad yes no not、房間…），其他 字 寫 在 下面 W；查不到 ＝ build 失敗 */
 const BOOK = require('../phonics/_book.js');
 const W = {
+  /* 2026-12-07 第七十九次：四年級 Review 2 About My Pet（review2/）*/
+  about: { g: 'a:AH0 b:B ou:AW t:T', sy: 'a·bout' }, like: { g: 'l:L i:AY k:K e:-', sy: 'like' }, likes: { g: 'l:L i:AY k:K e:- s:S', sy: 'likes' }, and: { g: 'a:AE n:N d:D', sy: 'and' },
+  red: { g: 'r:R e:EH d:D', sy: 'red' }, blue: { g: 'b:B l:L u:UW e:-', sy: 'blue' }, yellow: { g: 'y:Y e:EH ll:L ow:OW', sy: 'ye·llow' },
+  purple: { g: 'p:P u:ERV r:RC p:P l:AH0+L e:-', sy: 'pur·ple' }, orange: { g: 'o:AO r:R a:IH n:N g:JH e:-', sy: 'o·range' },
+  pink: { g: 'p:P i:IH n:NG k:K', sy: 'pink' }, black: { g: 'b:B l:L a:AE ck:K', sy: 'black' }, brown: { g: 'b:B r:R ow:AW n:N', sy: 'brown' },
+  gray: { g: 'g:G r:R ay:EY', sy: 'gray' }, gold: { g: 'g:G o:OW l:L d:D', sy: 'gold' }, silver: { g: 's:S i:IH l:L v:V e:AH0 r:RC', sy: 'sil·ver' },
+  balls: { g: 'b:B a:AO ll:L s:Z', sy: 'balls' }, apples: { g: 'a:AE pp:P l:AH0+L e:- s:Z', sy: 'a·pples' }, 'yo-yos': { g: 'y:Y o:OW -:- y:Y o:OW s:Z', sy: 'yo-·yos' },
+  carrots: { g: 'c:K a:AE rr:R o:AH0 t:T s:S', sy: 'ca·rrots' }, bones: { g: 'b:B o:OW n:N e:- s:Z', sy: 'bones' }, cookies: { g: 'c:K oo:UH k:K i:IY e:- s:Z', sy: 'coo·kies' },
+  bananas: { g: 'b:B a:AH0 n:N a:AE n:N a:AH0 s:Z', sy: 'ba·na·nas' }, eggs: { g: 'e:EH gg:G s:Z', sy: 'eggs' }, boxes: { g: 'b:B o:AA x:K+S e:AH0 s:Z', sy: 'box·es' },
+  seeds: { g: 's:S ee:IY d:D s:Z', sy: 'seeds' }, worms: { g: 'w:W o:ERV r:RC m:M s:Z', sy: 'worms' }, cheese: { g: 'ch:CH ee:IY s:Z e:-', sy: 'cheese' },
+  milk: { g: 'm:M i:IH l:L k:K', sy: 'milk' }, grass: { g: 'g:G r:R a:AE ss:S', sy: 'grass' },
+  read: { g: 'r:R ea:IY d:D', sy: 'read' }, draw: { g: 'd:D r:R aw:AO', sy: 'draw' }, write: { g: 'w:- r:R i:AY t:T e:-', sy: 'write' },
+  dance: { g: 'd:D a:AE n:N c:S e:-', sy: 'dance' }, swim: { g: 's:S w:W i:IH m:M', sy: 'swim' }, run: { g: 'r:R u:AH n:N', sy: 'run' },
+  jump: { g: 'j:JH u:AH m:M p:P', sy: 'jump' }, fly: { g: 'f:F l:L y:AY', sy: 'fly' }, climb: { g: 'c:K l:L i:AY m:M b:-', sy: 'climb' },
+  hop: { g: 'h:HH o:AA p:P', sy: 'hop' }, dig: { g: 'd:D i:IH g:G', sy: 'dig' }, talk: { g: 't:T a:AO l:- k:K', sy: 'talk' }, /* 2026-12-07 第七十九次 句子 結構 的 秘密 */ eat: { g: 'ea:IY t:T', sy: 'eat' }, sleep: { g: 's:S l:L ee:IY p:P', sy: 'sleep' }, study: { g: 's:S t:T u:AH d:D y:IY', sy: 'stu·dy' }, years: { g: 'y:Y ea:IH r:RC s:Z', sy: 'years' }, old: { g: 'o:OW l:L d:D', sy: 'old' },
+  roll: { g: 'r:R o:OW ll:L', sy: 'roll' }, play: { g: 'p:P l:L ay:EY', sy: 'play' },
+  puppy: { g: 'p:P u:AH pp:P y:IY', sy: 'pu·ppy' }, kitten: { g: 'k:K i:IH tt:T e:AH0 n:N', sy: 'ki·tten' }, parrot: { g: 'p:P a:AE rr:R o:AH0 t:T', sy: 'pa·rrot' },
+  goldfish: { g: 'g:G o:OW l:L d:D f:F i:IH sh:SH', sy: 'gold·fish' }, lizard: { g: 'l:L i:IH z:Z a:AH0 r:RC d:D', sy: 'li·zard' },
+  hedgehog: { g: 'h:HH e:EH dg:JH e:- h:HH o:AA g:G', sy: 'hedge·hog' }, pony: { g: 'p:P o:OW n:N y:IY', sy: 'po·ny' }, snake: { g: 's:S n:N a:EY k:K e:-', sy: 'snake' },
+  lucky: { g: 'L:L u:AH ck:K y:IY', sy: 'Lu·cky' }, coco: { g: 'C:K o:OW c:K o:OW', sy: 'Co·co' }, max: { g: 'M:M a:AE x:K+S', sy: 'Max' },
+  lulu: { g: 'L:L u:UW l:L u:UW', sy: 'Lu·lu' }, bella: { g: 'B:B e:EH ll:L a:AH0', sy: 'Be·lla' }, mimi: { g: 'M:M i:IY m:M i:IY', sy: 'Mi·mi' },
+  bobo: { g: 'B:B o:OW b:B o:OW', sy: 'Bo·bo' }, kiki: { g: 'K:K i:IY k:K i:IY', sy: 'Ki·ki' }, momo: { g: 'M:M o:OW m:M o:OW', sy: 'Mo·mo' },
+  sunny: { g: 'S:S u:AH nn:N y:IY', sy: 'Su·nny' }, oreo: { g: 'O:AO r:R e:IY o:OW', sy: 'O·re·o' }, tiger: { g: 'T:T i:AY g:G e:AH0 r:RC', sy: 'Ti·ger' },
   /* 主詞（老師 Word 檔）*/
   i: { g: 'I:AY', sy: 'I' }, you: { g: 'y:Y o:- u:UW', sy: 'you', nn: 1 }, it: { g: 'i:IH t:T', sy: 'it' }, we: { g: 'w:W e:IY', sy: 'we' },
   they: { g: 'th:DH e:EH y:IY', sy: 'they' },   /* 老師 Word 檔：e ＝ ㄝ、y ＝ 一（分開 兩格）；you 的 u 紅色（不是 黃底）＝ nn */

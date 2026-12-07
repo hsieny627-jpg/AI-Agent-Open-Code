@@ -3,6 +3,9 @@
 > 2026-12-07 第七十八次 建立（老師：緊急，明天 早上 上課 用）。計畫＋清單 `g4l34/2026-12-07_第七十八次_計畫.md`。
 > 共用 引擎 `lesson/`（規則 `lesson/CLAUDE.md` 全部 適用）。網址 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/g3l3/
 
+## 2026-12-07 第七十九次（先讀 `g4l34/2026-12-07_第七十九次_計畫.md`）
+💡 說明 行 全 刪；Are 的 e、You 的 o 灰（〔無〕也 灰）；7 個 縮寫 一頁 左右 兩半（I He She It｜We You They）、＝ 上下 對齊、全部 一起 變 再 快快 唸；唸 I am 的 I 時 I 發亮；句點 ＝ 🏁 終點線；學生 版 也 有〔📑 目次〕；「看完 才 能 按」暫時 取消；每 一句 第一個 字母 對齊（`lesson/_page.html` `lftFit`）；am／are ＝ 老師 錄音。總首頁 三年級「第三、四課＋期末」有 按鈕。
+
 ## 學習 順序（老師 指定）
 1. 主詞 三 國：🟡 I｜🟢 He She It｜🩷 We You They（三 色：`_build.js` `HL`）
 2. 為什麼 分 三 國：I ➜ am、He She It ➜ is、We You They ➜ are（每 國 一頁＋圖）

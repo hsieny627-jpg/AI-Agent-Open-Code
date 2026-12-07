@@ -89,8 +89,7 @@ async function blend2(root,w,m,dead){dead=dead||(()=>false);const p=parts(w),us=
 function bindLet(root){root.addEventListener('click',e=>{const u=e.target.closest('.u');if(!u)return;const w=u.closest('.lt').dataset.w,k=+u.dataset.u;u.classList.add('hl');say(sOf(parts(w),k)).then(()=>setTimeout(()=>u.classList.remove('hl'),150))})}
 /* ══ 嘴巴 提示（容易 搞混 的 音）══ */
 /* 第四十九次 老師：錯題 解析 刪 多餘 的 字、圖示、例字（例：「嘴巴 扁扁、小小 的（insect）」）➜ 只 留 一個 關鍵 差別；母音 不 寫 說明 */
-const CUE={b:'喉嚨 震動',p:'吹 氣',d:'喉嚨 震動',t:'吹 氣',m:'閉 嘴',n:'張 嘴',g:'喉嚨 震動',k:'吹 氣',c:'吹 氣',
-  f:'吹 氣',v:'震動',s:'不 震動',z:'震動',a:'',e:'',i:'',o:'',u:''};
+/* 2026-12-07 第七十九次 老師：th「舌頭 輕輕 咬、吹 氣」、b／p「喉嚨 震動／吹 氣」這種 子音 說明 ＝ 刪 */const CUE={};
 /* 小學堂 的 母音 聚光燈 照舊（老師 只 說 改 錯題 解析）*/
 /* 第七十八次 老師 乙：「嘴巴 微開、嘴角 往 兩邊」這類 嘴型 句子 全部 刪 ➜ 只 留 例字 */
 const LCUE={a:'🍎 apple',e:'🥚 egg',i:'🐛 insect',o:'🐙 octopus',u:'☂️ umbrella'};

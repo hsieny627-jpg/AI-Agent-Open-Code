@@ -60,7 +60,7 @@ const CSS = `
 /* 這幾段 JS 接進卡片引擎（找得到才換，次數不對 build 就失敗） */
 const JS = `
 /* ===== 〔🔤 選單字〕獨立頁（2026-10-11 B 組） ===== */
-var PK=null,SIDEK=['pr','cj'];
+var PK=null,SIDEK=['pr','cj','hh'];/* 2026-12-07 第七十九次：Review 2 的 His／Her（hh）也 是 旁邊 的 切換 */
 function pkMain(c){var L=c.slots||(c.slot?[c.slot]:[]);for(var n=0;n<L.length;n++)if(SIDEK.indexOf(L[n])<0)return L[n];return null}
 function pkCount(k){var s=SUB[k],ss=(typeof SUBSETS!=='undefined')&&SUBSETS[k],n=s.basic.length+s.adv.length;
   if(ss)ss.slice(1).forEach(function(x){x.rows.forEach(function(r){n+=r[1].length})});return n}

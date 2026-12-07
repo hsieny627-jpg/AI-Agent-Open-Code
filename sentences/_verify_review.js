@@ -31,7 +31,7 @@ const SITES = [{ d: 'g3-review', src: 'G3 - L1 + L2', games: 'g3,g5,g9,g2,g4,g1,
     r.links.forEach(h => { if (/^https?:/.test(h)) return; const q = path.resolve(path.dirname(f), decodeURIComponent(h.split('#')[0].split('?')[0])); if (!fs.existsSync(q)) e.push('連不到 ' + h);
       /* 2026-10-07 使用者第 12 點：在家複習的網站獨立，不可以連到老師教學用的頁面 */
       if (S.d === 'g3-review' && h === '../g3mid/lw.html') return;
-      if ((S.d === 'g3-review' && h === '../g3l34/index.html?home=1') || (S.d === 'g4-review' && h === '../g4l34/index.html?home=1')) return;   /* 2026-12-02 第六十七次：三年級 第三、四課 句型 動畫＋25 題（?home ＝ 🏠 回 在家複習；lesson/_verify.js 自己 量）*/   /* 2026-11-03 第四十一次：三年級 在家複習 的 ✍️ 字母 書寫 */
+      if ((S.d === 'g3-review' && h === '../g3l34/index.html?home=1') || (S.d === 'g3-review' && h === '../g3l3/index.html?home=1') || (S.d === 'g4-review' && h === '../g4l34/index.html?home=1')) return;   /* 2026-12-02 第六十七次：三年級 第三、四課 句型 動畫＋25 題（?home ＝ 🏠 回 在家複習；lesson/_verify.js 自己 量）*/   /* 2026-11-03 第四十一次：三年級 在家複習 的 ✍️ 字母 書寫 */
       if (/^\.\.\/(g3mid|midterm)\/fin\.html$/.test(h)) { if (h !== '../' + (S.d === 'g3-review' ? 'g3mid' : 'midterm') + '/fin.html') e.push('期末 25題闖關 連到 別的 年級'); return; }   /* 2026-11-26 第六十五次：〔🏁 期末 25題闖關〕（g3mid/_verify_fin.js 自己 量）*/
       if (/^\.\.\/(g3mid|midterm)\/home\.html$/.test(h)) { if (h !== '../' + (S.d === 'g3-review' ? 'g3mid' : 'midterm') + '/home.html') e.push('25題闖關 連到 別的 年級'); return; }   /* 2026-10-31 第三十五次 第 9 點：老師 指定 的 學生 頁 */
       if (path.dirname(q) !== path.join(ROOT, S.d) && path.dirname(q) !== path.join(ROOT, S.d, 'r1')) e.push('連到複習網站外面：' + h); });

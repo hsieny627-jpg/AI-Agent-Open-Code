@@ -1,5 +1,9 @@
 # 🏠 四年級 第三、四課 My Home（g4l34/）— 規格（接手 的 Claude 先 讀完 再 動手）
 
+## 2026-12-07 第七十九次（先讀 `g4l34/2026-12-07_第七十九次_計畫.md`）
+#t0 最後 加 5 張「🧩 句子 結構 的 秘密」（`lesson/_sstruct.js`，`teach/_data.js` TAB1 concat `SST.CARDS`；`teach/_build.js` 語音 加 `SST.SAYS`、目次 群組）。量測 `node lesson/_verify_sst.js`。
+Review 2 預覽 ＝ `review2/`（規格 `review2/CLAUDE.md`）。
+
 ## 2026-12-07 第七十八次（先讀 `g4l34/2026-12-07_第七十八次_計畫.md`）
 | 老師 | 做法 |
 |---|---|

@@ -1,5 +1,14 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
+## 2026-12-07 第七十九次（先讀 `g4l34/2026-12-07_第七十九次_計畫.md`）
+| 項目 | 做法 |
+|---|---|
+| 🧩 句子 結構 的 秘密（g4l34/teach #t0 最後 5 張）| 新 **`_sstruct.js`**：字卡 `type:'show', fn:'sst', sst:'a'…'e'`（找 動詞、拼圖、找 am、sleeping 變身、三選一＋專業 說明）；匯出 CSS、HTML、CARDS、SAYS、WORDS。⚠ 撞名：class 用 `ssgs ssgv ssgh ssap ssma`（`.gv` `.ap` 字卡 引擎 已 用）；點 卡片 會 重 來 ➜ `.ss` stopPropagation；計時 用 `c._gen` 世代 號碼；`ssFit` 縮放 |
+| `_page.html` | 學生 版 也 有〔📑 目次〕；「看完 才 能 按」暫時 取消；每 一句 第一個 字母 對齊（`lftFit` 一樣 大小）；7 個 縮寫 一頁 左右 兩半；句點 🏁 終點線（`.fmfin`）|
+| `_wpop.js` | am、are、is ＝ 老師 錄音（`TW`）；嘴型 說明 刪 |
+| `_zy.js` | 加 eat、sleep、study、years、old |
+量測 `node lesson/_verify_sst.js`（63）。
+
 ## 2026-12-07 第七十八次（先讀 `g4l34/2026-12-07_第七十八次_計畫.md`）
 | 項目 | 做法 |
 |---|---|

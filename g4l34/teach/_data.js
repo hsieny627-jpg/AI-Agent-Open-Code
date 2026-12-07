@@ -104,7 +104,8 @@ var CMPC = [{ type: 'cmp', title: 'I’m ／ You’re ／ He’s ／ She’s',
   rows: [[kw(S('I')), kw(M_()), BL(), DOT()], [kw(S('you', 'You')), kw(RE_()), BL(), DOT()], [kw(S('he', 'He')), kw(S_()), BL(), DOT()], [kw(S('she', 'She')), kw(S_()), BL(), DOT()]] }];
 /* 第七十三次 第 4、6、7、8 點：g4l34/teach/_more.js */
 var MORE = require('./_more.js')({ t: t, S: S, HL: HL, DOT: DOT, Q: Q, CM: CM, BL: BL, kw: kw });
-var TAB1 = CON.concat(CMPC, MORE.A, [DONTM, DONT2], MORE.B);
+var SST = require('../../lesson/_sstruct.js');   /* 2026-12-07 第七十九次 老師 第 5 點：#t0 新 主題「🧩 句子 結構 的 秘密」5 張（放 最 後面）*/
+var TAB1 = CON.concat(CMPC, MORE.A, [DONTM, DONT2], MORE.B, SST.CARDS);
 
 /* ════════ 分頁 2 第三課 直述句：誰 ＋ 是 ＋ 在 這間 ＋ 房間 ════════ */
 var L3 = [
@@ -212,6 +213,7 @@ var ALLW = [];
   for (var k in o) if (k !== 'scene' && k !== 'reel') walk(o[k]); })([].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5));
 /* 第七十六次 老師 4：統整 頁「更多」替換字 換 進來 也 要 有 雙語 注音／KK／IPA（以前 只 收 卡片 一 開始 的 字）*/
 Object.keys(MORE.SUB).forEach(function (k) { MORE.SUB[k].basic.concat(MORE.SUB[k].adv).forEach(function (w) { ALLW.push(w[0]); String(w[0]).split(/[\s-]+/).forEach(function (x) { if (x) ALLW.push(x); }); }); });
+SST.WORDS.forEach(function (w) { ALLW.push(w); });
 var CZ = require('../../lesson/_cardzy.js')(ALLW);
 var MAGIC = require('../../lesson/_magic.js');
 var GX = require('../../lesson/_gx.js');
@@ -219,10 +221,10 @@ var GX = require('../../lesson/_gx.js');
 var CMPSUB = [["      '</div><button class=\"swapbtn\" id=\"cmpGo\">🔁 再唸一次</button></div>';", "      '</div><button class=\"swapbtn\" id=\"cmpGo\">🔁 再唸一次</button></div>';\n    subs=c.slots?subsHTML(c.slots):(c.slot?subsHTML(c.slot):'');"],
   ["  if(c.type==='eq')return [c.a,c.b].concat(c.c?[c.c]:[]);\n  return c.tk?[c.tk]:[];", "  if(c.type==='eq')return [c.a,c.b].concat(c.c?[c.c]:[]);\n  if(c.type==='cmp')return c.rows.concat(c.ex||[]);\n  return c.tk?[c.tk]:[];"]];
 var WP = require('../../lesson/_wpop.js');   /* 第七十六次 老師 2：點 英文 字 ＝ 那 個 字 的 秒懂 頁 */
-var FIX0 = G3T.mkFix(CZ.HTML + MAGIC.HTML + GX.html(MORE.GXD) + WP.HTML);
+var FIX0 = G3T.mkFix(CZ.HTML + MAGIC.HTML + GX.html(MORE.GXD) + WP.HTML + SST.HTML);
 var FIX = function (h) { h = FIX0(h); CMPSUB.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== 1) throw new Error('第七十三次 比較 卡 替換字：引擎 變了（' + n + '）' + r[0].slice(0, 50)); h = h.split(r[0]).join(r[1]); }); return h; };
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '四年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
-var CSS = G3T.baseCSS + CZ.CSS + MAGIC.CSS + GX.CSS + WP.CSS;
+var CSS = G3T.baseCSS + CZ.CSS + MAGIC.CSS + GX.CSS + WP.CSS + SST.CSS;
 var ALL = [].concat(TAB1, TAB2B, TAB2A, TAB3B, TAB3A, TAB4B, TAB4A, TAB5);
 
 /* 第七十五次 老師 第 3、4 點：替換字 片語 每 一個 字 正下方 對齊 它 自己 的 中文（引擎 GLMAP：一格 拆 成 好幾 個 字）*/
@@ -232,4 +234,4 @@ var GL = { 'in the kitchen': [['in', '在'], ['the', '這間'], ['kitchen', '廚
   'in the park': [['in', '在'], ['the', '這座'], ['park', '公園']], 'an artist': [['an', '一位'], ['artist', '畫家']], 'a police officer': [['a', '一位'], ['police officer', '警察']] };
 ['student 學生', 'teacher 老師', 'doctor 醫生', 'nurse 護理師', 'cook 廚師', 'farmer 農夫', 'singer 歌手', 'firefighter 消防員'].forEach(function (x) { var p = x.split(' '); GL['a ' + p[0]] = [['a', '一位'], [p[0], p[1]]]; });
 module.exports = { GL: GL, GLON: 1, SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX,
-  MORE: MORE, GLX: { where: '在哪裡', in: '在', the: '這間', have: '養', a: '一隻', do: '有', "don't": '沒有', your: '你的', mom: '媽媽', dad: '爸爸', yes: '是的', no: '不' }, ALL: ALL };
+  MORE: MORE, GLX: { where: '在哪裡', in: '在', the: '這間', have: '養', a: '一隻', do: '有', "don't": '沒有', your: '你的', mom: '媽媽', dad: '爸爸', yes: '是的', no: '不' }, ALL: ALL, SST: SST };

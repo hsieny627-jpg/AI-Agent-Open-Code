@@ -43,7 +43,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
   { const p = await pg('phonics/map.html#map'); const r = await p.evaluate(async () => { const o = {}; o.btn = document.querySelectorAll('[data-zo]').length;
       for (const k of ['o', 'v', 'c']) { document.querySelector('[data-zo="' + k + '"]').click(); await new Promise(r => setTimeout(r, 60)); }
       const col = id => [...document.querySelectorAll(id + ' .chip.zc')]; o.on = col('#mOn').map(b => b.dataset.mv).join(' '); o.co = col('#mCo').map(b => b.dataset.mv).join(' '); o.v = col('#mV').map(b => b.dataset.mv).join(' ');
-      o.zy = col('#mOn').filter(b => b.dataset.mv !== '無').every(b => b.querySelector('.zy').textContent.trim().length > 0);
+      o.zy = col('#mOn').filter(b => b.dataset.mv !== '無').every(b => b.querySelector('.cph').textContent.trim().length > 0   /* 第七十九次：按鈕 下面 的 注音 改 叫 .cph（跟著 右上角 切換）*/);
       o.big = [...document.querySelectorAll('.zob')].every(b => b.getBoundingClientRect().height >= 40);
       document.getElementById('lvA').click(); await new Promise(r => setTimeout(r, 60)); o.vA = col('#mV').map(b => b.dataset.mv).join(' ');
       for (const k of ['o', 'v', 'c']) document.querySelector('[data-zo="' + k + '"]').click(); document.getElementById('lvB').click(); return o; });

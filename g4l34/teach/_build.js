@@ -24,6 +24,7 @@ D.ALL.filter(c => c.type === 'morph').forEach(c => { T.push(spoken(c.a), c.say |
 D.ALL.filter(c => c.type === 'show' && c.pets).forEach(c => { T.push('Do'); c.pets.forEach(p => T.push('You have a ' + p[0] + '.', 'Do you have a ' + p[0] + '?')); });
 /* 第七十三次：比較 卡 的 替換字、統整、否定、拉霸機、找碴（句子 清單 在 _more.js 的 SAY）＋ 每 一個 替換字 自己 */
 D.MORE.SAY.forEach(x => T.push(x));
+require('../../lesson/_sstruct.js').SAYS.forEach(x => T.push(x));   /* 第七十九次 句子 結構 的 秘密 */
 /* 第七十四次 老師 6：🎰 拉霸機 一段 一段 的 美式 語音（Pikachu is｜reading｜in the kitchen｜in Japan）＝ lesson/_gx.js chunks() 同 一個 切法 */
 D.ALL.filter(c => c.type === 'show' && c.fn === 'gxslot').forEach(c => { const R = c.reel;
   R[0].forEach(x => T.push(x[0] + ' is')); R[1].forEach(x => T.push(x[0])); R[2].forEach(x => T.push((x[3] ? x[3] + ' ' : '') + x[0])); R[3].forEach(x => T.push('in ' + x[0])); });
@@ -42,7 +43,7 @@ const texts = T.filter(t => !/__/.test(String(t)) && !focusJoin.has(akey(String(
 const AUD = path.join(__dirname, 'audio');
 /* 2026-12-07 第七十八次 老師：替換字 3 外表「He is tall.」is 的 s 幾乎 聽不到 ➜ 外表 8 個 字 的 句子：is 和 後面 分開 做 再 接（tools/tts_gen.py 的 ¶）*/
 const IS78 = /^(he|she|emma|my father|my dad|it) is (tall|short|thin|strong|cute|big|small|young)\.$/;
-const r = pack({ texts, dir: AUD, lang: 'en', varName: 'AUD', speak: s => IS78.test(akey(s)) ? '¶' + s : s });
+const r = pack({ texts, dir: AUD, lang: 'en', varName: 'AUD', /* 2026-12-07 第七十九次 老師 P78：都 用 舊 的（¶ 拿掉；My dad 8 句 照 舊 的 做法 重做）*/ });
 const ap = path.join(AUD, 'aud.js'), tx = fs.readFileSync(ap, 'utf8'), M = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(tx)[1]);
 Object.keys(TA).forEach(k => {
   if (!fs.existsSync(path.join(TD, TA[k][0]))) throw new Error('老師 錄音 不見了：' + TA[k][0]);
@@ -60,6 +61,7 @@ console.log('老師 上課 版 語音：電腦 ' + r.total + ' 句（這次 新�
     if (c.type === 'morph') { last = /don/.test(JSON.stringify(c.b)) ? '❓ don’t、問句' : '⚡ 縮寫 魔法（Where’s、I’m、You’re、He’s、She’s）';
       var pl = function (x) { return (Array.isArray(x) ? x.map(function (k) { return k.en || ''; }).join(' ') : String(x)).replace(/_+/g, '').replace(/\s+([?.,])/g, '$1').replace(/[?.]$/, '').replace(/\s+/g, ' ').replace(/ (['’])/g, '$1').trim(); };
       c.tl = pl(c.a) + ' ➜ ' + pl(c.b); }
+    else if (c.type === 'show' && c.sst) { last = '🧩 句子 結構 的 秘密'; c.tl = c.sstl; }
     else if (c.type === 'show') { last = '🧩 統整＋🎰 拉霸機'; c.tl = '🎰 句型 拉霸機'; }
     else if (c.title) { var t = String(c.title); R.some(function (r) { if (r[0].test(t)) { last = r[1]; return true; } }); c.tl = t.replace(/^(替換字 \d+)：(.*?)（.*）$/, '$1：$2').replace(/^(🧩 )?統整：/, '').replace(/^🚫 否定：/, '').replace(/^🚫 /, ''); }
     c.tg = last; });

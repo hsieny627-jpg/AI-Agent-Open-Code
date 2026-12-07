@@ -22,8 +22,8 @@ const CSS =
   '#wpop .wpl{font-family:Andika,"Andika New Basic",sans-serif;font-weight:900;line-height:1.05;color:#fff;white-space:nowrap;opacity:0;transform:translateY(-.5em) scale(.6);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.3,1.4)}' +
   '#wpop .wpl.go{opacity:1;transform:none}' +
   '#wpop .wpl.v{color:#FF6B6B}#wpop .wpl.nm{color:#C00000;background:#FFD400;border-radius:.1em;padding:0 .04em;box-shadow:0 0 .14em rgba(255,212,0,.85)}#wpop .wpl.x{color:#8C92A3}#wpop .wpl.dg{color:#7FE3FF}#wpop .wpl.apo{color:#FF4D4D}' +
-  '#wpop .wpc{display:flex;gap:.12em;font-size:.36em;opacity:0;transform:translateY(.4em);transition:opacity .4s,transform .4s}#wpop .wpc.go{opacity:1;transform:none}' +
-  '#wpop .wpc .zqt{display:inline-flex;align-items:center;justify-content:center;position:relative;min-width:1.25em;height:1.4em;padding:0 .14em;border-radius:.28em;font:900 1em/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25)}' +
+  '#wpop .wpc{display:flex;justify-content:center;gap:.12em;font-size:.36em;opacity:0;transform:translateY(.4em);transition:opacity .4s,transform .4s}#wpop .wpc.go{opacity:1;transform:none}' +
+  '#wpop .wpc .zqt{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;position:relative;min-width:1.25em;height:1.4em;padding:0 .14em;border-radius:.28em;font:900 1em/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25)}' +
   '#wpop .wpc .zqt.c{background:#3F86C9}#wpop .wpc .zqt.v{background:#D9574B}' +
   '#wpop .wpc .zqt i{font-style:normal}#wpop .wpc .zqt sup{position:absolute;top:.06em;right:.08em;font-size:.56em}#wpop .wpc .zqt:has(sup){padding-right:.62em;min-width:1.9em}' +
   '#wpop .wpc .zqt.st{flex-direction:column;line-height:.86}#wpop .wpc .zqt.st span{font-size:.66em}' +
@@ -61,7 +61,7 @@ const JS = function () {
     '<div class="wpbt"><button type="button" class="a" id="wpB">🔤 拼讀</button><button type="button" class="a" id="wpS">🔊 再 聽 一次</button><button type="button" class="b" id="wpC">✖ 關閉</button></div></div>';
   document.body.appendChild(box);
   var W0 = '', SK = '';
-  var GEN = 0, AU = window.WPAU || '../../phonics/au/', A1 = null, TW = { is: 1 };   /* 老師 錄 的 單字（phonics/au/tw_*.mp3）*/
+  var GEN = 0, AU = window.WPAU || '../../phonics/au/', A1 = null, TW = { is: 1, am: 1, are: 1 };   /* 第七十九次：am、are 也 是 老師 錄音｜老師 錄 的 單字（phonics/au/tw_*.mp3）*/
   var stopA = function () { GEN++; try { if (A1) A1.pause(); } catch (e) {} A1 = null; [].forEach.call(box.querySelectorAll('.ckgo'), function (x) { x.classList.remove('ckgo'); }); var g = document.getElementById('wpG'); if (g) g.classList.remove('whole'); [].forEach.call(box.querySelectorAll('.wpl.hd'), function (x) { x.classList.remove('hd'); }); var sp = document.getElementById('wpSP'); if (sp) sp.classList.remove('on'); };
   var close = function () { clr(); stopA(); box.classList.remove('on'); try { sayStop(); } catch (e) {} };
   var speak = function (done) { if (!W0) { done && done(); return; } try { sayStop(); } catch (e) {} var f = false, fin = function () { if (f) return; f = true; done && done(); };

@@ -56,13 +56,16 @@ const iSE = SE.map((x, k) => sc({ id: 's' + k, sec: 3, kind: 'rows', pic: x[2], 
 const WHY = ['🚂 大寫 ＝ 火車頭：新 句子 開始',
   '🚃 空 一格 ＝ 一節 車廂 一個 字',
   '💨 逗號 ＝ 停 一下，再 空 一格',
-  '🛑 . ＝ 說完 了　🙋 ? ＝ 問 你'];
+  '🏁 . ＝ 終點線：說完 了　🙋 ? ＝ 問 你'];
 const iF = [
   sc({ id: 'f1', sec: 4, kind: 'fmt', st: [1], rows: [R('{They}’re tall.'), R('{I}’m short.')], marks: [WHY[0]], toc: '為什麼 第一個 字母 大寫？🚂 火車頭', tocE: 'They’re tall. I’m short.', h: '① 為什麼 第一個 字母 要 大寫？', z: '他們 很 高。我 很 矮。', n: 'I 永遠 大寫' }),
   sc({ id: 'f2', sec: 4, kind: 'fmt', st: [2], rows: [R('{We} are tall.')], marks: [WHY[1]], toc: '為什麼 字 和 字 空 一格？', tocE: 'We are tall.', h: '② 為什麼 字 和 字 中間 要 空 一格？', z: '我們 很 高。', n: '' }),
   sc({ id: 'f3', sec: 4, kind: 'fmt', st: [3], rows: [R('Yes, {I} am.', { v: 'm' })], marks: [WHY[2]], toc: '為什麼 逗號 後面 空 一格？', tocE: 'Yes, I am.', h: '③ 為什麼 逗號 後面 要 空 一格？', z: '是的，我 是。', n: '' }),
-  sc({ id: 'f4', sec: 4, kind: 'fmt', st: [4], rows: [R('{He}’s strong.'), R('Are {you} strong?', { q: '嗎' })], marks: [WHY[3]], toc: '為什麼 要 句點、問號？', tocE: 'He’s strong. Are you strong?', h: '④ 為什麼 句子 最後 要 句點 或 問號？', z: '他 很 強壯。你 很 強壯 嗎？', n: '' }),
+  sc({ id: 'f4', sec: 4, kind: 'fmt', st: [4], rows: [R('{He}’s strong. Are {you} strong?', { q: '嗎' })], marks: [WHY[3]], toc: '為什麼 要 句點、問號？', tocE: 'He’s strong. Are you strong?', h: '④ 為什麼 句子 最後 要 句點 或 問號？', z: '他 很 強壯。你 很 強壯 嗎？', n: '' }),
   sc({ id: 'f5', sec: 4, kind: 'fmt', rows: [R('Are {you} tall?', { sp: 'A', q: '嗎' }), R('Yes, {I} am.', { sp: 'B', v: 'm' })], marks: WHY.map(x => x.split('：')[0]), toc: '4 條 書寫 規則 一起 看', tocE: 'Are you tall? Yes, I am.', h: '✍️ 4 條 書寫 規則 一起 看', z: '你 很 高 嗎？ 是的，我 是。', n: '' })];
+/* 2026-12-07 第七十九次 老師 (1)：每 一頁 刪去 字卡 下方 多餘 的 說明 文字（我、他、我們…一個、很多＋you）＝ 💡 那 一行 全 刪；
+   主詞 表、縮寫 頁 的 中文 那 一行 也 刪（每 個 英文 字 正下方 已經 有 中文）；句子 頁 的 整句 中文 留著 */
+S.forEach(x => { delete x.n; if (x.kind === 'pron' || x.kind === 'eq') delete x.z; });
 const STU = [p1, p2, p3, p4, p5, iEqAll, iSE[0], iSE[4], iSE[5]].concat(iF.slice(0, 4));
 
 /* ════ 25 題 闖關（題目、選項 全 英文；中文 意思 題 例外：老師 指定「聽 英文 句子 選 正確 的 中文 意思」）════ */

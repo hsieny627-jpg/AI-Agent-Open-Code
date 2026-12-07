@@ -18,7 +18,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
   const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(HTTP + '/phonics/map.html#ani'); await p.waitForTimeout(300);
   const R = await p.evaluate(async () => { const S = PHM.SC, out = {}, ix = k => S.findIndex(s => s.k === k), st = document.getElementById('stage'), Rr = e => e.getBoundingClientRect();
-    out.cv0 = ix('cv0') === 2 && ix('cvc') === 3 && ix('seg') === 4;
+    out.cv0 = ix('cv0') === 2 && ix('sec1') === 3 && ix('cvc') === 6 && ix('seg') === 7;   /* 第七十九次：秘密 ①②③ 插 在 cv0 後面 */
     PHM.scPlay(ix('cv0'), 'all'); out.cv4 = st.querySelectorAll('.cvp:not(.hid2)').length === 4 && st.querySelectorAll('.abc b.v').length === 5 && st.querySelectorAll('.abc b.c').length === 21;
     PHM.scPlay(ix('cvc'), 'all'); out.modeR = !!st.querySelector('.modeb.R'); PHM.scPlay(ix('seg'), 'all'); out.modeS = !!st.querySelector('.modeb.S');
     out.allSegCap = true; out.blb = true; out.dots = true; out.lab = true;
@@ -38,7 +38,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
     PHM.scPlay(ix('seg'), 'all'); out.prev = !!st.querySelector('.qzrow [data-prev]') && st.querySelector('.qzrow').firstElementChild.hasAttribute('data-prev');
     st.querySelector('.qzrow [data-prev]').click(); out.prev2 = PHM.SC.indexOf(PHM.SC[ix('cvc')]) >= 0 && /看字 讀音/.test(document.getElementById('stage').innerText);
     /* 階段 試煉 按鈕 在 第 5 段 */
-    PHM.scPlay(2, 'all'); out.stgBtn = !!st.querySelector('.qzrow [data-stg="m0"]');
+    PHM.scPlay(ix('sec3'), 'all'); out.stgBtn = !!st.querySelector('.qzrow [data-stg="m0"]');
     return out; });
   for (const k of ['cv0', 'cv4', 'modeR', 'modeS', 'allSegCap', 'blb', 'dots', 'lab', 'capRun', 'blend', 'many', 'prev', 'prev2', 'stgBtn']) ok(R[k] === true, tag + ' 拼音 地圖 ' + k + ' ' + JSON.stringify(R).slice(0, 300));
   /* 鏈：從 最 熟悉 的 一塊 開始、每 一列 都 有 聲音 */

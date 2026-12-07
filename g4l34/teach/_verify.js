@@ -134,6 +134,7 @@ const measure = () => {
     Object.keys(G).forEach(k => { const x0 = G[k].map(l => tr(l.querySelector('.tk .en')).left); if (x0.length > 1 && Math.max.apply(0, x0) - Math.min.apply(0, x0) > 1.5) o.push('比較 卡 第一個 字母 沒 對齊（' + x0.map(Math.round).join('／') + '）'); }); }
   /* Word 主詞 顏色 */
   q('#cardIn .tk').forEach(t => {
+    if (t.closest('.ss')) return;   /* 第七十九次：🧩 句子 結構 的 秘密 ＝ 顏色 照 句子 的 角色（主詞／動詞…），不是 Word 主詞 表 */
     const w = (t.getAttribute('data-w') || '').toLowerCase(), want = { i: 'wy', he: 'wg', she: 'wg', it: 'wg', you: 'wp', we: 'wp', they: 'wp' }[w]; if (!want) return;
     if (!t.classList.contains(want)) o.push('主詞 ' + t.getAttribute('data-w') + ' 不是 Word 的 顏色（' + t.className + '）');
   });

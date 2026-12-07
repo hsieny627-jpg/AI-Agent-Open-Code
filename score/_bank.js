@@ -275,6 +275,7 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
 put('g3gm_l34-x25', { name: '📗 三年級 第三、四課｜25 題 闖關', qs: require('../g3l34/_bank.json') });
 /* 2026-12-03 第七十一次：四年級 第三、四課 25 題 闖關（g4l34/，預覽；老師 同意 才 上架）*/
 put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs: require('../g4l34/_bank.json') });
+put('g4gm_r2-x25', { name: '🐾 四年級 Review 2｜25 題 闖關（預覽）', qs: require('../review2/_bank.json') });   /* 2026-12-07 第七十九次 */
 /* 2026-12-03 第七十次：⚔️ 左右 對戰 新 主題（🎧 聽力 同 一句、🔤 自然發音 只 用 老師 准 的 考法）＝ vs/_lbank.json（node vs/_build.js 做；題號 只 可以 接 在 後面）*/
 if (fs.existsSync(path.join(ROOT, 'vs', '_lbank.json'))) { const LBK = JSON.parse(fs.readFileSync(path.join(ROOT, 'vs', '_lbank.json'), 'utf8')); Object.keys(LBK).forEach(k => put(k, LBK[k])); }
 const SC = require('./_calc.js');

@@ -630,9 +630,21 @@ body.m3 main{top:64px}#m3{max-width:1200px;margin:0 auto;padding:12px 16px;text-
 .kknob{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#FFD54A 40%,#B8860B);box-shadow:0 6px 16px #000a,0 0 20px #FFE07A;display:flex;align-items:center;justify-content:center;font-size:34px;touch-action:none;cursor:grab;transition:transform .15s}
 @media (max-width:600px){.kgd{flex-direction:column}.klev{width:100%}}
 .scrc.soon{opacity:.75;border-style:dashed!important}.scrc.soon .scgm{color:#FFB347}.v2why{display:block;margin:10px 0 16px;padding:16px 20px;border-radius:20px;background:linear-gradient(#FFE07A,#F5B829);color:#3A2600;font-size:clamp(22px,3vh,30px);font-weight:900;text-decoration:none;text-align:center}
+/* 2026-12-07 第七十九次 老師 3：〔無〕、按鈕 放大＋注音、步驟 條、三 版本 連結 */
+body.nozy main .tl,body.nozy #m2w .tl{display:none!important}
+.mcol h3{font-size:clamp(24px,2.4vw,30px)!important}.mg{font-size:clamp(17px,1.6vw,20px)!important}
+.chip{font-size:clamp(26px,2.6vw,34px)!important;min-width:64px!important;min-height:60px!important;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:5px 10px!important}
+.chip .cl{display:block}.chip .cph{display:block;font-style:normal;font-family:var(--han);font-size:.6em;font-weight:900;color:#FFE9A8;margin-top:2px;letter-spacing:1px}.chip .cph.an{font-family:var(--an);letter-spacing:0}
+.mcol .chip.on .cph{color:#7A3B00}.chip .vy{padding:0 3px}.chip .vg{padding:0 3px}.chip small{font-size:13px!important}
+.mapw>.mcol.tgt{outline:5px solid #FFE07A;outline-offset:2px;animation:pTg 1.2s ease-in-out infinite}@keyframes pTg{50%{outline-color:rgba(255,224,122,.25);box-shadow:0 0 28px #FFE07A}}
+.psteps{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;align-items:center;margin:8px 0}.psteps span{font-size:clamp(19px,2vw,25px);font-weight:900;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);color:#C9D4FF}
+.psteps span.on{background:#FFE07A;color:#2A1B00;border-color:#fff;animation:pTs 1.1s ease-in-out infinite}.psteps span.ok{background:#1F7A3A;color:#fff}.psteps b{color:#FFE07A;font-size:22px}@keyframes pTs{50%{transform:scale(1.08);box-shadow:0 0 20px #FFE07A}}
+.bx.pglow{outline:5px solid #FFE07A;border-radius:14px;box-shadow:0 0 30px #FFE07A;transform:scale(1.08);transition:transform .25s}
+.vbtn.cur{background:linear-gradient(#FFE07A,#F5B829)!important;color:#2A1B00!important}.vbtn.hm{border-color:#9FB4FF!important;background:#1B2A6B!important;color:#fff!important}
+#mnav[hidden]{display:none}.vnav .vbtn:not(.cur):not(.hm){background:#2A3A80;color:#fff;border-color:#7F95E8;box-shadow:none}
 </style></head><body><script>window.SNDP=1;window.SND_V2=1</script>
 <div id="top"><a href="index.html">🔤 CVC 字卡</a><a href="games.html">🎮 遊戲場</a><div class="ttl">🗺️ 拼音 地圖：從 CVC 到 課本</div>
-<div id="mdSw" class="mdSw"><button data-md="zh">注音</button><button data-md="kk">KK</button><button data-md="ipa">IPA</button></div><a href="../index.html">🏠</a></div>
+<div id="mdSw" class="mdSw"><button data-md="no">無</button><button data-md="zh">雙語注音</button><button data-md="kk">KK</button><button data-md="ipa">IPA</button></div><a href="../index.html">🏠</a></div>
 <div id="tabs"><button data-tab="snd">🔤 44 音 字卡</button><button data-tab="ani">🎬 秒懂 動畫</button><button data-tab="map">🗺️ 拼音 地圖</button><button data-tab="syl">🪜 多 音節</button><button data-tab="many">🔤 一 字母 多 聲音</button><button data-tab="play">🎮 10 種 遊戲＋25 題 闖關</button></div>
 <main>
 <section class="scr" id="s_snd" hidden><div class="ctl top"><button id="sdIdxB" class="btn gold" data-sdc="idx">📑 目次</button><span class="sdtl">🔤 字母 和 聲音：先 熟悉 每 一個 字母 的 聲音，再 玩 拼音 地圖</span></div>
@@ -641,7 +653,7 @@ body.m3 main{top:64px}#m3{max-width:1200px;margin:0 auto;padding:12px 16px;text-
 <section class="scr" id="s_ani"><div class="ctl top"><button id="aIdx" class="btn gold">📑 目次</button><div id="scList"></div></div><div class="pnl" id="stage"></div>
   <div class="ctl"><button id="aAni">🎬 秒懂 動畫：開</button><button id="aPrev">◀ 上一段</button><button id="aStep">▶ 逐次 播放</button><button id="aAll">👀 全部 展示</button><button id="aThink">🤔 引導 思考</button><button id="aPause">⏸️ 暫停</button><button id="aSlow">🐢 慢速</button><button id="aAgain">🔁 再一次</button><button id="aOne">1️⃣ 單字 唸 一次：關</button><button id="aStress">🎵 重音：關</button><button id="aQz" class="btn gold">📝 隨堂 測驗</button><button id="aNext">下一段 ▶</button></div>
   <div id="scIdx" hidden></div></section>
-<section class="scr" id="s_map" hidden><div class="ctl"><button id="lvB" class="on">🟢 基礎</button><button id="lvA">🔵 進階</button><button id="mRand">🎲 隨機 換 一個</button><button id="pSpell" class="btn gold">🎧 你 來 拼</button><button id="pRead" class="btn gold">👀 你 來 讀</button><a class="btn" id="m2lnk" href="map2.html" style="text-decoration:none">🆕 新版（▲▼ 直接 換）</a><a class="btn" id="m3lnk" href="map3.html" style="text-decoration:none">🧱 第三 版：聲音 積木</a></div>
+<section class="scr" id="s_map" hidden><div class="ctl"><button id="lvB" class="on">🟢 基礎</button><button id="lvA">🔵 進階</button><button id="mRand">🎲 隨機 換 一個</button><button id="pSpell" class="btn gold">✏️ 聽音 拼字</button><button id="pRead" class="btn gold">👀 看字 讀音</button></div>
   <div class="pnl" id="prac" hidden></div><div class="pnl" id="mapOut"></div><div class="pnl" id="m2w"></div>
   <div class="mapw"><div class="pnl mcol c"><h3>① 字首（子音）</h3><div id="mOn"></div></div><div class="pnl mcol v"><h3>② 母音</h3><div id="mV"></div></div><div class="pnl mcol c"><h3>③ 字尾（子音）</h3><div id="mCo"></div></div></div></section>
 <section class="scr" id="s_syl" hidden><div class="ctl"><button data-syln="2">🟢 2 音節</button><button data-syln="3">🔵 3 音節（進階）</button><button data-syln="4">🟣 4 音節（進階）</button><button id="sStress">🎵 重音：關</button></div><div class="pnl" id="sylOut" style="max-width:1280px;margin:0 auto;padding:10px"></div></section>
@@ -2146,7 +2158,7 @@ function scFetch(q,body,ms){
 /* 沒網路先存平板，連上網補送（同一筆有編號，伺服器不會重複存） */
 var SCBUSY=false,SCRES={};
 /* 2026-11-03 第四十二次 第 5 點：做到 一半 也 立刻 送（一樣 的 編號 ＝ 伺服器 蓋過去）＝ 佇列 裡 一樣 編號 的 舊 的 先 拿掉，只 送 最新 的 */
-function scQAdd(r){if(!r||!r.u)return;if(r.m==='q'&&r.qs&&r.qs.length>10)r.m='g';   /* 2026-12-06 第七十四次：伺服器 題目（q）一筆 最多 10 題，超過 ＝ 整筆 被 退回（⚔️ 左右 對戰 311、409 找不到 成績 的 原因）➜ 超過 10 題 一律 用 遊戲（g，最多 150 題）*/if(scLiveCtx()&&r.id&&!scPk(r.id))r.lv=1;   /* 第四十五次：現場任務 沒有 打 密碼 的 成績（伺服器 看 老師 有沒有 開〔🔑 要 密碼〕）*/var Q=(scGet('q')||[]).filter(function(x){return x.u!==r.u});Q.push(r);scPut('q',Q.slice(-200));scFlush()}
+function scQAdd(r){if(!r||!r.u)return;if(window.SCNOPW&&r.lv==null)r.lv=1;if(r.m==='q'&&r.qs&&r.qs.length>10)r.m='g';   /* 2026-12-06 第七十四次：伺服器 題目（q）一筆 最多 10 題，超過 ＝ 整筆 被 退回（⚔️ 左右 對戰 311、409 找不到 成績 的 原因）➜ 超過 10 題 一律 用 遊戲（g，最多 150 題）*/if(scLiveCtx()&&r.id&&!scPk(r.id))r.lv=1;   /* 第四十五次：現場任務 沒有 打 密碼 的 成績（伺服器 看 老師 有沒有 開〔🔑 要 密碼〕）*/var Q=(scGet('q')||[]).filter(function(x){return x.u!==r.u});Q.push(r);scPut('q',Q.slice(-200));scFlush()}
 /* 做到 一半 ＝ 不 演 結束 畫面，只 送（o.part ＝ 一共 幾題；限時 遊戲 ＝ 999「沒有 玩完」）。頁面 正在 作答 的 時候 設 window.SCPARTF（回傳 o），切到 別的 畫面、關掉 分頁 ＝ 自己 送 */
 var SCPU='';function scPart(o){try{o=o||{};var m=o.m||'q',Q=o.qs||SCQ;if(!scLive()||!SCH||!SCPU||!Q.length||m==='mem'||m==='v'||m==='l'||Q.length>=(o.part||0))return;
   scQAdd({id:SCID,set:SCH.key(),name:SCH.name(),m:m,qs:Q,raw:Math.round(o.raw||0),fix:o.fix||0,mp:0,mw:0,sec:Math.round(o.sec||0),src:SCSRC,dev:SCDEV,u:SCPU,t:Date.now(),part:o.part})}catch(e){}}
@@ -2248,7 +2260,8 @@ function scPk(id){var v='';try{v=sessionStorage.getItem('score_pks_'+id)||''}cat
 function scPkSave(id,k,rem){try{sessionStorage.setItem('score_pks_'+id,k)}catch(e){}scPut('pk_'+id,rem?k:null);var H=scGet('qk')||[],B=H.filter(function(r){return r.id===id});if(B.length){scPut('qk',H.filter(function(r){return r.id!==id}));B.forEach(function(r){r.k=k});scPut('q',(scGet('q')||[]).concat(B).slice(-200));setTimeout(scFlush,300)}}   /* 第四十一次 第 3 點：密碼 對了 ➜ 之前 沒 送 進去 的 紀錄 補 送 */
 /* 2026-11-09 第四十五次 第 2-(4) 點：⚡ 現場任務 預設 不用 密碼（老師 在 大螢幕〔🔑 要 密碼〕才 要）＝ Firebase rooms/0班/lvpw；問不到（2.5 秒）＝ 不用 */
 function scLiveCtx(){return !!(window.SCLIVE||/[?&]live=/.test(location.search))}
-function scPwStep(id,done){if(scLiveCtx()&&!window.__SCLVASK){var LD=window.LDB,fin=false,go=function(np){if(fin)return;fin=true;clearTimeout(t);if(np)scPwStep0(id,done);else{scPut('lvnp_'+id,Date.now());done()}},t=setTimeout(function(){go(0)},window.__SCLVT||2500);
+/* 2026-12-07 第七十九次 老師：Review 2（window.SCNOPW）一個人、兩個人 登入 都 不用 密碼 ➜ 成績 帶 lv:1（伺服器 照 現場任務 一樣 收，不用 重新 部署）*/
+function scPwStep(id,done){if(window.SCNOPW){done();return}if(scLiveCtx()&&!window.__SCLVASK){var LD=window.LDB,fin=false,go=function(np){if(fin)return;fin=true;clearTimeout(t);if(np)scPwStep0(id,done);else{scPut('lvnp_'+id,Date.now());done()}},t=setTimeout(function(){go(0)},window.__SCLVT||2500);
    if(window.__SCLVPW!=null){go(window.__SCLVPW);return}if(!LD||!LD.on||!LD.on()){go(0);return}LD.get('rooms/0'+String(id).slice(0,3)+'/lvpw').then(function(v){go(v?1:0)},function(){go(0)});return}scPwStep0(id,done)}
 function scPwStep0(id,done){if(/script\.test/.test(SCURL)&&!window.__SCORE_PW){done();return}   /* 量測 的 假 伺服器：別的 量測 不打 密碼（密碼 本身 在 score/_verify_pw.js 量，它 設 __SCORE_PW） */
   SCPW={id:id,done:done,v:'',first:'',mode:'?',eye:false,rem:!!scGet('pk_'+id)};if(!SCH.on||!SCH.on())SCH.open();
@@ -3112,13 +3125,20 @@ const SC=[
  {k:'zy',t:'👂 聲音 可以 拆、可以 合',g:'ㄅ＋ㄚ ＝ ㄅㄚ',w:'拼 英文 也 是 這樣',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba'}],ask:'🤔 ㄅㄚ 有 幾 個 聲音？',cap:'ㄅ 和 ㄚ 兩個 聲音 ➜ 快快 合 起來 ＝ ㄅㄚ',ca:[{t:'先 唸 ㄅ',s:'[ㄅ]c',a:'zy_b'},{t:'再 唸 ㄚ',s:'[ㄚ]v',a:'zy_a'},{t:'快快 合 起來 ＝ ㄅㄚ',s:'[ㄅ]c.[ㄚ]v',a:'zy_ba'},{t:'✅ 2 個 聲音 ➜ 合 成 1 個 字'}],cap0:'<span class="cb">ㄅ</span> ＋ <span class="vb">ㄚ</span> ＝ ㄅㄚ',qz:'zy'},
  {k:'ab',t:'🔤 字母 也 有 聲音',g:'b ＝ ㄅ',w:'看到 字母 ➜ 想到 聲音',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba',dim:1},{s:'b.a.t',au:'b-ae-t'}],ask:'🤔 b 和 ㄅ 一樣 嗎？',cap:'英文 字母 b 的 聲音 ＝ 注音 ㄅ',ca:[{t:'注音 ㄅ',s:'[ㄅ]c',a:'zy_b'},{t:'英文 b 也 唸 ㄅ',s:'b',a:'s_b'},{t:'a 唸 ㄝㄚ',s:'a',a:'s_ae'},{t:'✅ 看到 字母 ➜ 想到 它 的 聲音'}],cap0:'<span class="cb">b ＝ ㄅ</span>　<span class="vb">a ＝ ㄝㄚ</span>',qz:'zy'},
  {k:'cv0',t:'🔴🔵 子音 和 母音 是 什麼？',g:'🔴 母音 ＝ 嘴巴 打開　🔵 子音 ＝ 擋 一下',w:'每 個 字 先 找 🔴 母音，就 會 分、會 唸',cv:1,rows:[],ask:'🤔 cat 的 母音 是 哪 一個？',cap:'<span class="vb">a e i o u</span> ＝ 母音（5 個）　其他 21 個 ＝ <span class="cb">子音</span>',qz:'cv',ca:[{t:'🔴 母音：嘴巴 打開，聲音 可以 拉 很 長',s:'a',a:'s_ae'},{t:'🔵 子音：嘴唇、舌頭、牙齒 先 擋 一下',s:'b',a:'s_b'},{t:'英文 只有 5 個 母音 字母',s:'a.e.i.o.u',p:1},{t:'cat ＝ 🔵 子 ＋ 🔴 母 ＋ 🔵 子',s:'c.a.t',p:1,a:'k-ae-t'},{t:'✅ 看到 字 ➜ 先 找 🔴 母音'}]},
+ /* 2026-12-07 第七十九次 老師 第 4 點：新 主題「英語 單字 拼音 拼字 結構 的 秘密」（子 ＝ 藍框、母 ＝ 紅框）：注音 ㄅ＋ㄚ ➜ be he me［子 母］➜ CVC bat bet bit bot but［子 母 子］*/
+ {k:'sec1',t:'🧩 拼字 結構 的 秘密 ①：注音 也 是 子＋母',g:'<span class="cb">ㄅ 子</span> ＋ <span class="vb">ㄚ 母</span> ＝ ㄅㄚ',w:'英文 的 字 也 是 這樣 拼',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba'}],ask:'🤔 ㄅ 是 子音 還是 母音？',cap:'<span class="cb">子 ＝ 藍框</span>　<span class="vb">母 ＝ 紅框</span>　ㄅ（子）＋ ㄚ（母）＝ ㄅㄚ',qz:'cv',
+  ca:[{t:'ㄅ ＝ 🔵 子音（藍框）',s:'[ㄅ]c',a:'zy_b'},{t:'ㄚ ＝ 🔴 母音（紅框）',s:'[ㄚ]v',a:'zy_a'},{t:'子 ＋ 母 ＝ ㄅㄚ',s:'[ㄅ]c.[ㄚ]v',a:'zy_ba'},{t:'✅ 拼音 的 秘密：子 ＋ 母'}]},
+ {k:'sec2',t:'🧩 拼字 結構 的 秘密 ②：子 ＋ 母',g:'be　he　me ＝ <span class="cb">子</span> <span class="vb">母</span>',w:'跟 ㄅㄚ 一樣：子 ＋ 母',rows:[{s:'b.e!=ee',au:'b-ee'},{s:'h.e!=ee',au:'h-ee'},{s:'m.e!=ee',au:'m-ee'}],ask:'🤔 be 的 母音 是 哪 一個？',cap:'be、he、me ＝ <span class="cb">子</span> ＋ <span class="vb">母</span>（e 唸 名字 ㄧ）',qz:'cv',
+  ca:[{t:'b ＝ 🔵 子',s:'b',a:'s_b'},{t:'e ＝ 🔴 母（唸 名字 ㄧ）',s:'e!=ee',a:'s_ee'},{t:'子 ＋ 母 ＝ be',s:'b.e!=ee',a:'b-ee'},{t:'換 子：he',s:'h.e!=ee',a:'h-ee'},{t:'換 子：me',s:'m.e!=ee',a:'m-ee'},{t:'✅ 子 ＋ 母'}]},
+ {k:'sec3',t:'🧩 拼字 結構 的 秘密 ③：子 ＋ 母 ＋ 子',g:'bat bet bit bot but ＝ <span class="cb">子</span> <span class="vb">母</span> <span class="cb">子</span>',w:'只 換 中間 的 母，就 是 新 的 字',rows:[{s:'b.a.t',au:'b-ae-t'},{s:'b.e.t',au:'b-eh-t'},{s:'b.i.t',au:'b-ih-t'},{s:'b.o.t',au:'b-aa-t'},{s:'b.u.t',au:'b-uh-t'}],ask:'🤔 5 個 字 哪裡 不一樣？',cap:'<span class="cb">子</span> ＋ <span class="vb">母</span> ＋ <span class="cb">子</span>：只 換 中間 的 🔴 母音 ＝ 5 個 字',qz:'cv',
+  ca:[{t:'bat ＝ 子 ＋ 母 ＋ 子',s:'b.a.t',a:'b-ae-t'},{t:'換 母：bet',s:'b.e.t',a:'b-eh-t'},{t:'換 母：bit',s:'b.i.t',a:'b-ih-t'},{t:'換 母：bot',s:'b.o.t',a:'b-aa-t'},{t:'換 母：but',s:'b.u.t',a:'b-uh-t'},{t:'✅ 子 ＋ 母 ＋ 子（CVC）'}]},
  {k:'cvc',t:'👀 看字 讀音：一個 一個 唸 ➜ 合 起來',g:'看到 字 ➜ 唸 出來',w:'沒 學 過 的 字 也 會 唸',how:'R',rows:[{s:'m.a.p',au:'m-ae-p'},{s:'p.i.g',au:'p-ih-g'}],ask:'🤔 紅框 在 哪裡？',cap:'👀 看 字 ➜ 🔴 找 母音 ➜ 一個 一個 唸 ➜ 🔗 合 起來',qz:'readA',ca:[{t:'① 👀 看 字',s:'m.a.p'},{t:'② 🔴 找 母音：a',s:'m.a.p',v:1},{t:'③ 一個 一個 唸：m ‧ a ‧ p',s:'m.a.p',p:1},{t:'④ 🔗 合 起來 ＝ map',s:'m.a.p',a:'m-ae-p'}]},
  {k:'seg',t:'✏️ 聽音 拼字：聽 ➜ 數 聲音 ➜ 寫 字母',g:'聽到 聲音 ➜ 寫 出 字母',w:'聽到 就 會 拼',how:'S',rows:[{s:'h.e.n',au:'h-eh-n'},{s:'c.u.p',au:'k-uh-p'}],ask:'🤔 有 幾 個 聲音？',cap:'👂 聽到 3 個 聲音 ➜ ✏️ 寫 3 個 字母',qz:'spellB',ca:[{t:'① 👂 聽：hen',a:'h-eh-n'},{t:'② 數 聲音：3 個',d:3},{t:'③ 一個 聲音 寫 一個 字母',s:'h.e.n',p:1},{t:'✅ 3 個 聲音 ➜ 3 個 字母',s:'h.e.n',a:'h-eh-n'}]},
  {k:'chg',t:'🔁 換 一個 方框',g:'bat ➜ cat ➜ cut ➜ cup',w:'會 一個 ＝ 會 很多 個',rows:[{s:'b.a.t',au:'b-ae-t'},{s:'c.a.t',au:'k-ae-t'},{s:'c.u.t',au:'k-uh-t'},{s:'c.u.p',au:'k-uh-p'}],ask:'🤔 換 了 哪 一個？',cap:'只 換 一個 字母 ➜ 變 成 一個 新 的 字',ca:[{t:'bat',s:'b.a.t',a:'b-ae-t'},{t:'換 第一個：b ➜ c ＝ cat',s:'c.a.t',a:'k-ae-t'},{t:'換 中間：a ➜ u ＝ cut',s:'c.u.t',a:'k-uh-t'},{t:'換 最後：t ➜ p ＝ cup',s:'c.u.p',a:'k-uh-p'}],cap0:'每 次 只 換 <b>一個</b> 方框',qz:'part'},
  {k:'d_ch',t:'👯 ch ＝ 一個 聲音',g:'ch ＝ ㄔ',w:'不 拆 開 唸',rows:[{s:'c.h',au:null,lab:'錯 的 唸法',x:1},{s:'ch',au:'s_ch',lab:'✅ ch ＝ 一個 聲音'},{s:'ch.i.n',au:'ch-ih-n'}],ask:'🤔 chin 有 幾 個 聲音？',cap:'c 和 h 放 在 一起 ➜ 只 唸 一個 聲音 ㄔ',ca:[{t:'❌ 不 是 c、h 分開 唸',s:'c.h',x:1},{t:'✅ ch ＝ 一個 聲音 ㄔ',s:'ch',a:'s_ch'},{t:'chin：ch ‧ i ‧ n ＝ 3 個 聲音',s:'ch.i.n',p:1,a:'ch-ih-n'}],cap0:'<b>ch</b> ＝ 1 個 聲音　chin ＝ ●●●',qz:'dig1'},
  {k:'d_sh',t:'👯 sh ＝ 一個 聲音',g:'sh ＝ ㄕ',w:'不 拆 開 唸',rows:[{s:'s.h',au:null,lab:'錯 的 唸法',x:1},{s:'sh',au:'s_sh',lab:'✅ sh ＝ 一個 聲音'},{s:'sh.i.p',au:'sh-ih-p'}],ask:'🤔 ship 有 幾 個 聲音？',cap:'s 和 h 放 在 一起 ➜ 只 唸 一個 聲音 ㄕ',ca:[{t:'❌ 不 是 s、h 分開 唸',s:'s.h',x:1},{t:'✅ sh ＝ 一個 聲音 ㄕ',s:'sh',a:'s_sh'},{t:'ship：sh ‧ i ‧ p ＝ 3 個 聲音',s:'sh.i.p',p:1,a:'sh-ih-p'}],cap0:'<b>sh</b> ＝ 1 個 聲音　ship ＝ ●●●',qz:'dig1'},
- {k:'d_th',t:'👯 th ＝ 一個 聲音（不 震動）',g:'舌頭 輕輕 咬、吹 氣',w:'thin、three',rows:[{s:'t.h',au:null,lab:'錯 的 唸法',x:1},{s:'th',au:'s_th',lab:'✅ th ＝ 一個 聲音'},{s:'th.i.n',au:'bk_thin'}],ask:'🤔 舌頭 在 哪裡？',cap:'th：舌頭 輕輕 咬 ＋ 吹 氣（不 是 t，也 不 是 h）',ca:[{t:'❌ 不 是 t、h 分開 唸',s:'t.h',x:1},{t:'👅 舌頭 放 在 上下 牙齒 中間',s:'th',a:'s_th'},{t:'💨 輕輕 吹 氣：thin',s:'th.i.n',p:1,a:'bk_thin'}],cap0:'👅 咬 舌 ＋ 💨 吹 氣',qz:'dig1'},
- {k:'d_dh',t:'👯 th（會 震動）',g:'this 的 th：喉嚨 會 震動',w:'this、that、the',rows:[{s:'th',au:'s_th',lab:'不 震動（thin）'},{s:'th=dh',au:'s_dh',lab:'會 震動（this）'},{s:'th=dh.i.s',au:'dh-ih-s'}],ask:'🤔 摸 喉嚨：哪 一個 會 震動？',cap:'thin 的 th：只 吹 氣 💨　this 的 th：喉嚨 會 震動 📳',ca:[{t:'👅 兩個 都 要 輕輕 咬 舌頭'},{t:'thin 的 th：只 吹 氣 💨（喉嚨 不 震動）',s:'th',a:'s_th'},{t:'this 的 th：喉嚨 會 震動 📳',s:'th=dh',a:'s_dh'},{t:'✋ 手 摸 喉嚨，唸 唸 看 this',s:'th=dh.i.s',a:'dh-ih-s'}],cap0:'thin 💨　this 📳',qz:'dig1'},
+ {k:'d_th',t:'👯 th ＝ 一個 聲音（不 震動）',g:'t＋h ＝ 一個 新 的 聲音',w:'thin、three',rows:[{s:'t.h',au:null,lab:'錯 的 唸法',x:1},{s:'th',au:'s_th',lab:'✅ th ＝ 一個 聲音'},{s:'th.i.n',au:'bk_thin'}],ask:'🤔 舌頭 在 哪裡？',cap:'th：舌頭 輕輕 咬 ＋ 吹 氣（不 是 t，也 不 是 h）',ca:[{t:'❌ 不 是 t、h 分開 唸',s:'t.h',x:1},{t:'👅 舌頭 放 在 上下 牙齒 中間',s:'th',a:'s_th'},{t:'💨 輕輕 吹 氣：thin',s:'th.i.n',p:1,a:'bk_thin'}],cap0:'👅 咬 舌 ＋ 💨 吹 氣',qz:'dig1'},
+ {k:'d_dh',t:'👯 th（會 震動）',g:'this 的 th ＝ 另一個 th 聲音',w:'this、that、the',rows:[{s:'th',au:'s_th',lab:'不 震動（thin）'},{s:'th=dh',au:'s_dh',lab:'會 震動（this）'},{s:'th=dh.i.s',au:'dh-ih-s'}],ask:'🤔 摸 喉嚨：哪 一個 會 震動？',cap:'thin 的 th：只 吹 氣 💨　this 的 th：喉嚨 會 震動 📳',ca:[{t:'👅 兩個 都 要 輕輕 咬 舌頭'},{t:'thin 的 th：只 吹 氣 💨（喉嚨 不 震動）',s:'th',a:'s_th'},{t:'this 的 th：喉嚨 會 震動 📳',s:'th=dh',a:'s_dh'},{t:'✋ 手 摸 喉嚨，唸 唸 看 this',s:'th=dh.i.s',a:'dh-ih-s'}],cap0:'thin 💨　this 📳',qz:'dig1'},
  {k:'d_ph',t:'👯 ph ＝ ㄈ',g:'ph ＝ f',w:'phone、photo',rows:[{s:'p.h',au:null,lab:'錯 的 唸法',x:1},{s:'ph',au:'s_f',lab:'✅ ph ＝ ㄈ'},{s:'ph.o!=oa.n.e~',au:'w_phone'}],ask:'🤔 ph 像 哪 一個 字母？',cap:'p 和 h 放 在 一起 ➜ 唸 ㄈ（跟 f 一樣）',ca:[{t:'❌ 不 是 p、h 分開 唸',s:'p.h',x:1},{t:'✅ ph ＝ ㄈ',s:'ph',a:'s_f'},{t:'phone',s:'ph.o!=oa.n.e~',a:'w_phone'}],cap0:'<b>ph ＝ f</b>',qz:'dig1'},
  {k:'d_ng',t:'👯 ng ＝ 一個 鼻音',g:'ng ＝ ㄥ',w:'ring、sing、king',rows:[{s:'n.g',au:null,lab:'錯 的 唸法',x:1},{s:'ng',au:'s_ng',lab:'✅ ng ＝ 一個 聲音'},{s:'r.i.ng',au:'r-ih-ng'}],ask:'🤔 ring 有 幾 個 聲音？',cap:'n 和 g 放 在 一起 ➜ 只 唸 一個 鼻音 ㄥ',ca:[{t:'❌ 不 是 n、g 分開 唸',s:'n.g',x:1},{t:'✅ ng ＝ 一個 聲音 ㄥ',s:'ng',a:'s_ng'},{t:'ring：r ‧ i ‧ ng ＝ 3 個 聲音',s:'r.i.ng',p:1,a:'r-ih-ng'}],cap0:'<b>ng</b> ＝ 1 個 聲音　ring ＝ ●●●',qz:'dig1'},
  {k:'d_wh',t:'👯 wh ＝ ㄨ',g:'h 不 發音（灰）',w:'what、where、when',rows:[{s:'wh',au:'s_w',lab:'✅ wh ＝ ㄨ'},{s:'wh.i.p',au:'w-ih-p'}],ask:'🤔 h 有 聲音 嗎？',cap:'wh 只 唸 w 的 聲音 ㄨ，h 不 唸（灰色）',ca:[{t:'wh：w 唸 ㄨ，h 灰色 不 唸',s:'wh',a:'s_w'},{t:'whip',s:'wh.i.p',p:1,a:'w-ih-p'}],cap0:'<b>wh ＝ ㄨ</b>　h 灰色 ＝ 不 唸',qz:'dig1'},
@@ -3342,8 +3362,12 @@ function why(o,v,c){if(MAPC.ok(o,v,c))return '';const sh=VV.b.indexOf(v)>=0;
   if(sh&&c==='無')return '短 母音 後面 一定 要 有 字尾（例：ca ➜ cat）';if(sh&&/^[lfs]$/.test(c))return '短 母音 後面 的 l、f、s 要 寫 兩個：ll、ff、ss（bell、puff、kiss）➜ 點 右邊 的 '+c+c;if(c==='dge')return 'dge 只 接 在 短 母音 後面（badge、edge、bridge）';if(c==='ve')return 've 這裡 只 配 a、i（have、give）；其他 的 ve 字 常常 是 magic e（gave、five）';if(/^(ll|ff|ss)$/.test(c))return c+' 只 接 在 短 母音 a e i o u 後面'+(c==='ll'?'（o＋ll 會 變 音：doll／poll）':'');if(v==='oo2')return '短 的 oo 常見 的 字：good、foot、look ➜ 字尾 選 d、t、k';if(sh&&(c==='ld'||c==='lk'))return 'a、o 後面 接 ld、lk 母音 會 變（old、talk）';if(sh&&c==='mb')return 'mb 只 跟 a、i、u（lamb、limb、thumb）';
   if(v==='ay'||v==='ow'||v==='oy'||v==='aw')return v+' 通常 在 字 的 最後（day、snow、boy、saw）';if(/_e$/.test(v))return 'magic e 後面 只 放 一個 子音（b d k l m n p t）';
   return '英文 很少 這樣 拼'}
+/* 2026-12-07 第七十九次 老師 3-(3)(5)：母音 按鈕 ai ay ee ea oa ow ＝ 第一個 黃、第二個 灰（不 發音）；每 一顆 按鈕 下面 ＝ 跟著 右上角 切換 的 雙語 注音／KK／IPA（〔無〕＝ 不 放）*/
+function chPh(k,x){if(NOZY||x==='無')return '';const tk=k==='o'?(MAPC.ONC?MAPC.ONC(x):({c:'k',qu:'kw',wh:'w'}[x]||x)):k==='c'?(({x:'ks',tch:'ch',ll:'l',ff:'f',ss:'s',dge:'dj',ve:'v',ck:'k',zz:'z'}[x])||x):MAPC.VC[x];
+  const f=t=>{const T=TT[t];return T?(MD==='zh'?(T.sup||'')+T.zh:MD==='kk'?T.kk:T.ipa):''};const r=String(tk||'').split('-').map(f).join(MD==='zh'?'':'');return r?'<i class="cph'+(MD==='zh'?'':' an')+'">'+(MD==='zh'?r:'/'+r+'/')+'</i>':''}
+function chLab(k,x){return k==='v'?vLab(x):x==='th2'?'th':x}
 function chipHTML(lab,list,k,tag){return '<div class="mg">'+lab+'</div><div class="chips">'+list.map(x=>{const t=Object.assign({},MS);t[k]=x;const ok=MAPC.ok(t.o,t.v,t.c);
-  return '<button class="chip en'+(MS[k]===x?' on':'')+(ok?'':' dim')+'" data-mk="'+k+'" data-mv="'+x+'">'+(k==='v'?VNM[x]:x==='th2'?'th<small>有聲</small>':x)+(k==='v'&&VSUB[x]?'<small>'+VSUB[x]+'</small>':tag?'<small>'+(x==='ld'||x==='lk'?'⚠ old talk':'新')+'</small>':'')+'</button>'}).join('')+'</div>'}
+  return '<button class="chip en'+(MS[k]===x?' on':'')+(ok?'':' dim')+'" data-mk="'+k+'" data-mv="'+x+'"><span class="cl">'+chLab(k,x)+'</span>'+chPh(k,x)+(x==='th2'?'<small>有聲</small>':'')+(k==='v'&&VSUB[x]?'<small>'+VSUB[x]+'</small>':tag?'<small>'+(x==='ld'||x==='lk'?'⚠ old talk':'新')+'</small>':'')+'</button>'}).join('')+'</div>'}
 const OG=[['b','一個 子音（無 ＝ 沒有 字首，例：at、up；sh ch th wh ＝ 兩個 字母 一個 聲音；wh 的 h 不 發音；qu ＝ 2 個 聲音）',ON.b],['a2','兩個 子音（2 個 聲音）',ON.a2],['a3','三個 子音（3 個 聲音）',ON.a3]];
 const VG=[['b','短 母音（紅）',VV.b],['a','唸 名字 的 母音（黃）：magic e、兩個 母音 字母（第二個 灰）',VV.a],['t','其他 母音 組合：兩個 一起 唸（紅）、母音＋r（r 藍）',VV.t]];
 const CG=[['b','一個 子音（無 ＝ 沒有 字尾）',CO.b],['d','兩個 字母 一個 聲音（tch 的 t 不 發音；ll ff ss ＝ 短 母音 後面 的 l f s；dge ＝ ㄓ、ve ＝ v）',CO.d],['a2','兩個 子音（2 個 聲音）',CO.a2],['n2','兩個 子音 新 加 的（mb 的 b 不 發音）',CO.n2.concat(CO.a3),1]];
@@ -3365,7 +3389,7 @@ function zyCo(x){return x==='無'?'':zyTxt(({x:'ks',tch:'ch',ll:'l',ff:'f',ss:'s
 function zyV(v){return zyTxt(MAPC.VC[v])}
 function zoBtn(k){return '<button class="zob'+(ZO[k]?' on':'')+'" data-zo="'+k+'">'+(ZO[k]?'ㄅㄆㄇ 注音 順序 ✔':'ㄅㄆㄇ 注音 順序')+'</button>'}
 function zChips(list,k){return '<div class="chips">'+list.map(x=>{const t=Object.assign({},MS);t[k]=x;const ok=MAPC.ok(t.o,t.v,t.c),z=k==='o'?zyOn(x):k==='c'?zyCo(x):zyV(x);
-  return '<button class="chip en zc'+(MS[k]===x?' on':'')+(ok?'':' dim')+'" data-mk="'+k+'" data-mv="'+x+'">'+(k==='v'?VNM[x]:x==='th2'?'th':x)+'<small class="zy">'+(z||'&nbsp;')+'</small></button>'}).join('')+'</div>'}
+  return '<button class="chip en zc'+(MS[k]===x?' on':'')+(ok?'':' dim')+'" data-mk="'+k+'" data-mv="'+x+'"><span class="cl">'+chLab(k,x)+'</span>'+(chPh(k,x)||'<i class="cph">&nbsp;</i>')+'</button>'}).join('')+'</div>'}
 function mapDrawZ(A){const has=(L,x)=>L.indexOf(x)>=0;
   if(ZO.o){const L=A?ON.b:ON.b;$('#mOn').innerHTML=zoBtn('o')+'<div class="mg">照 注音 ㄅ ㄆ ㄇ ㄈ… 的 順序（沒有 注音 的 在 最後）</div>'+zChips(['無'].concat(ZON.filter(x=>has(L,x))),'o')+(A?'<div class="mg">兩個、三個 子音：按 上面 切換 回 原本 順序</div>':'')}
   if(ZO.v){const L=VV.b.concat(VV.a,VV.t);$('#mV').innerHTML=zoBtn('v')+ZVG.map(g=>{const xs=g[1].filter(x=>has(L,x));return xs.length?'<div class="mg zg">'+g[0]+'</div>'+zChips(xs,'v'):''}).join('')}
@@ -3380,29 +3404,40 @@ function mapDraw(){const A=MLV==='a';$('#lvB').classList.toggle('on',!A);$('#lvA
 function mapSet(o,v,c){MS={o,v,c};LS.s('ms2',MS);if(TAB==='map')mapDraw()}
 async function mapOut(){TOK++;const o=MS.o,v=MS.v,c=MS.c,box=M2?$('#m2w'):$('#mapOut');const ok=MAPC.ok(o,v,c),spec=specOfMap(o,v,c),w=spellOf(o,v,c),code=codeOf(o,v,c),xb=XBS.has(code),bd=BDS.has(code),has=ok&&!xb&&!bd&&AV.has(code),real=REALC[code]===w||REALW.has(w),C=countOf(spec);
   const note=(c==='ld'||c==='lk')?'<span class="mtag p">⚠ old、talk 的 母音 會 變（a、o 不 接 ld、lk）</span>':c==='mb'?'<span class="mtag p">mb 的 b 不 發音</span>':c==='tch'?'<span class="mtag p">tch 的 t 不 發音</span>':(v==='au'||v==='aw')?'<span class="mtag p">au、aw ＝ ㄛ（嘴巴 大大 張開，像 talk 的 a）</span>':(v==='a'&&c==='ll')?'<span class="mtag p">all 的 a ＝ ㄛ（ball、tall、fall）</span>':v==='oo2'?'<span class="mtag p">短 的 oo ＝ ㄛㄨ（good、foot、look）</span>':/^(ll|ff|ss)$/.test(c)?'<span class="mtag p">'+c+' ＝ 兩個 字母 一個 聲音</span>':c==='dge'?'<span class="mtag p">dge ＝ ㄓ（d、e 不 發音）</span>':c==='ve'?'<span class="mtag p">ve ＝ v（英文 字 不 用 v 結尾，後面 加 不 發音 的 e）</span>':'';
-  box.innerHTML='<div class="wrow'+(ok?'':' bad')+'">'+wordHTML(spec,{lab:1,dots:1})+'</div><div class="sum">'+patTxt(spec)+'：'+C.b+' 個 方框、<b>'+C.n+' 個 聲音</b>'+(C.v>1?'、'+C.v+' 個 音節':'')+'</div>'+
+  box.innerHTML='<div class="wrow'+(ok?'':' bad')+'">'+wordHTML(spec,{lab:1,dots:1})+'</div>'+/* 2026-12-07 第七十九次 老師 3-(2)：「…3 個 方框、3 個 聲音」暫時 刪除 */
     '<div class="cap">'+(bd?'<span class="mtag w">⚠ 這個 組合 不 放（唸 起來 像 不 好 的 字）</span>':xb?'<span class="mtag w">⚠ '+w+' 是 真的 英文 字，但是 不 照 規則 唸（例外 字），所以 這裡 不 唸</span>':!ok?'<span class="mtag w">⚠ '+why(o,v,c)+'</span>':real?'<span class="mtag r">✅ 真的 英文 字</span>':'<span class="mtag p">🔮 練習 用 的 假字（照 規則 唸）</span>')+note+'</div>'+
     '<div class="ctl"><button id="mSay1"'+(has?'':' disabled')+'>🔤 拼讀（一個 一個 唸 ➜ 合 起來）</button><button id="mSay2"'+(has?'':' disabled')+'>🔊 整個 字</button></div>';
   if(M2)m2Arrows();$('#mSay2').onclick=()=>sayWhole(box,code,++TOK);   /* 第六十次 老師 4-(4)：整個 字 ＝ 金框＋每 個 字母 一起 放大 發光 */$('#mSay1').onclick=()=>mapSay(spec,code,box);if(has&&!FAST&&!PRAC)mapSay(spec,code,box)}
 async function mapSay(spec,code,box){const me=++TOK,S=parse(spec),cks=qsa(box,'.ck');let k=0;for(const B of S)for(const b of B)for(const c of b.ch){const el=cks[k++];const a=auOf(c.t,b.coda);if(!a||c.sil||b.type==='g')continue;if(me!==TOK)return;el.classList.add('on');await sayW(a,me);el.classList.remove('on')}
   await sayWhole(box,code,me)}
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zo]');if(z){ZO[z.dataset.zo]=ZO[z.dataset.zo]?0:1;LS.s('mzo',ZO);mapDraw();return}const g=e.target.closest('[data-gk]');if(g){MG[g.dataset.gk]=g.dataset.gv;LS.s('mg'+g.dataset.gk,g.dataset.gv);mapDraw();return}
-  const b=e.target.closest('[data-mk]');if(!b)return;MS[b.dataset.mk]=b.dataset.mv;LS.s('ms2',MS);mapDraw();if(PRAC)pracCheck()});
+  const b=e.target.closest('[data-mk]');if(!b)return;MS[b.dataset.mk]=b.dataset.mv;LS.s('ms2',MS);if(PRAC&&PRAC.k)PRAC.k[b.dataset.mk]=1;mapDraw();if(PRAC){pracCheck();pracSteps()}});
 $('#lvB').onclick=()=>{MLV='b';LS.s('mlv','b');if(VV.b.indexOf(MS.v)<0)MS.v='a';if(ON.b.indexOf(MS.o)<0)MS.o='b';if(CO.b.concat(CO.d).indexOf(MS.c)<0)MS.c='t';mapDraw()};$('#lvA').onclick=()=>{MLV='a';LS.s('mlv','a');mapDraw()};
 $('#mRand').onclick=()=>{const L=MAPC.all().filter(x=>AV.has(x.code)&&!XBS.has(x.code)&&!BDS.has(x.code)&&(MLV==='a'||(ON.b.indexOf(x.o)>=0&&VV.b.indexOf(x.v)>=0&&CO.b.concat(CO.d).indexOf(x.c)>=0)));const x=R(L);MS={o:x.o,v:x.v,c:x.c};LS.s('ms2',MS);mapDraw()};
 /* 🎧 你 來 拼（聽 ➜ 自己 點 字首、母音、字尾）／👀 你 來 讀（看 ➜ 先 自己 唸 ➜ 再 聽 對 不 對）：我 做 ➜ 一起 做 ➜ 你 做 */
 let PRAC=null;
 function pracPool(){return QW.filter(x=>MLV==='a'||(!x.long&&x.on.join('').length<=2&&x.co.join('').length<=2)).map(x=>{const o=x.on.join(''),c=x.co.join('')||'無',v=x.v+(x.mg?'_e':'');return {o,v,c:c==='ck'?'k':c==='zz'?'z':c,x}}).filter(y=>MAPC.ok(y.o,y.v,y.c)&&codeOf(y.o,y.v,y.c)===y.x.c)}
-function pracStart(kind){const y=R(pracPool());if(!y)return;PRAC={kind,y};if(M2&&kind==='spell')mapDraw();const P=$('#prac');P.hidden=false;
+/* 2026-12-07 第七十九次 老師 3-(6)B：一步 一步 的 步驟 條＋要 點 的 那 一欄 金框 呼吸（秒懂 下一步 做 什麼）*/
+const PSP=[['ear','🔊 ① 聽'],['o','🔵 ② 點 字首'],['v','🔴 ③ 點 母音'],['c','🔵 ④ 點 字尾'],['ok','🎉 ⑤ 拼 好 了']],PRD=['🔴 ① 找 母音','👆 ② 一格 一格 心裡 唸','🔗 ③ 合 起來 大聲 唸','🔊 ④ 聽 答案'];
+function pracCols(k){$$('.mapw>.mcol').forEach((e,i)=>e.classList.toggle('tgt',['o','v','c'][i]===k))}
+function pracSteps(){const P=PRAC,bar=$('#pSteps');if(!P||!bar)return;if(P.kind==='spell'){const cur=P.done?4:!P.ear?0:['o','v','c'].findIndex(k=>!P.k[k])+1||4;
+    bar.innerHTML=PSP.map((s,i)=>'<span class="'+(i<cur?'ok':i===cur?'on':'')+'">'+(i<cur?'✔ ':'')+s[1]+'</span>').join('<b>➜</b>');pracCols(cur>=1&&cur<=3?PSP[cur][0]:null)}
+  else{bar.innerHTML=PRD.map((s,i)=>'<span class="'+(i<P.st?'ok':i===P.st?'on':'')+'">'+(i<P.st?'✔ ':'')+s+'</span>').join('<b>➜</b>');pracCols(null)}}
+async function pracRead(){const P=PRAC,me=++TOK,box=M2?$('#m2w'):$('#mapOut'),bx=qsa(box,'.bx');bx.forEach(b=>b.classList.remove('pglow'));
+  if(P.st===0){bx.filter(b=>b.classList.contains('v')||b.classList.contains('n')).forEach(b=>b.classList.add('pglow'))}
+  else if(P.st===1){for(const b of bx){if(me!==TOK)return;b.classList.add('pglow');await wait(1300);b.classList.remove('pglow')}}
+  else if(P.st===2){bx.forEach(b=>b.classList.add('pglow'))}
+  else{$$('#mapOut .tl,#m2w .tl').forEach(t=>t.classList.remove('hide'));mapSay(specOfMap(P.y.o,P.y.v,P.y.c),P.y.x.c,box)}}
+function pracStart(kind){const y=R(pracPool());if(!y)return;PRAC={kind,y,k:{},st:0,ear:0};if(M2&&kind==='spell')mapDraw();const P=$('#prac');P.hidden=false;
   if(kind==='spell'){/* 2026-11-18 第六十次 老師 3-(2)C：〔🔊 再 聽 一次〕大大 的、會 呼吸 發光；拼 對／公布 答案 ＝ 整個 字 唸 兩次 就 停，等 學生 按〔🔊 再 聽 一次〕或〔➡ 下一題〕*/
-    P.innerHTML='<div class="tq">🎧 你 來 拼：聽 ➜ 自己 點 ① 字首 ② 母音 ③ 字尾，拼 出 這個 字</div><div class="ctl"><button class="btn bigear" id="pEar">🔊 再 聽 一次</button><button class="btn gold" id="pAns">👉 公布 答案</button><button class="btn go" id="pNx2">➡ 下一題</button><button class="btn" id="pX">✖ 結束 練習</button></div><div class="ctl"><button class="btn rush" id="pRush">⏱️ 限時 挑戰：⚡ 音素 解碼 競速（每 題 30 秒、不 看 提示 ✖5）</button></div><div id="pRes" class="cap"></div>';
-    say(y.x.c);$('#pEar').onclick=()=>{const b=$('#pEar');b.classList.add('on');say(y.x.c).then(()=>b.classList.remove('on'))};$('#pAns').onclick=()=>pracReveal();$('#pNx2').onclick=()=>pracStart('spell');$('#pRush').onclick=()=>{TOK++;start('srA')}}
+    P.innerHTML='<div class="tq">✏️ 聽音 拼字：聽 一個 字 ➜ 照 金框 一步 一步 點</div><div class="psteps" id="pSteps"></div><div class="ctl"><button class="btn bigear" id="pEar">🔊 再 聽 一次</button><button class="btn gold" id="pAns">👉 公布 答案</button><button class="btn go" id="pNx2">➡ 下一題</button><button class="btn" id="pX">✖ 結束 練習</button></div><div class="ctl"><button class="btn rush" id="pRush">⏱️ 限時 挑戰：⚡ 音素 解碼 競速（每 題 30 秒、不 看 提示 ✖5）</button></div><div id="pRes" class="cap"></div>';
+    pracSteps();say(y.x.c).then(()=>{if(PRAC&&PRAC.y===y){PRAC.ear=1;pracSteps()}});$('#pEar').onclick=()=>{const b=$('#pEar');b.classList.add('on');say(y.x.c).then(()=>{b.classList.remove('on');if(PRAC){PRAC.ear=1;pracSteps()}})};$('#pAns').onclick=()=>pracReveal();$('#pNx2').onclick=()=>pracStart('spell');$('#pRush').onclick=()=>{TOK++;start('srA')}}
   else{MS={o:y.o,v:y.v,c:y.c};mapDraw();$$('#mapOut .tl[data-t],#m2w .tl[data-t]').forEach(t=>t.classList.add('hide'));
-    P.innerHTML='<div class="tq">👀 你 來 讀：先 找 母音（紅），一個 方框 一個 方框 在 心裡 唸，再 合 起來 ➜ 大聲 唸 出來</div><div class="ctl"><button class="btn gold" id="pAns">🔊 聽 答案（對 不 對？）</button><button class="btn" id="pNx">➡ 下 一個</button><button class="btn" id="pX">✖ 結束 練習</button></div>';
-    $('#pAns').onclick=()=>{$$('#mapOut .tl,#m2w .tl').forEach(t=>t.classList.remove('hide'));mapSay(specOfMap(y.o,y.v,y.c),y.x.c,M2?$('#m2w'):$('#mapOut'))};$('#pNx').onclick=()=>pracStart('read')}
-  $('#pX').onclick=()=>{PRAC=null;P.hidden=true;mapDraw()}}
+    P.innerHTML='<div class="tq">👀 看字 讀音：照 步驟 一步 一步 來，最後 聽 答案 對 不 對</div><div class="psteps" id="pSteps"></div><div class="ctl"><button class="btn gold bigear" id="pStep">➡ 下一步</button><button class="btn" id="pAns">🔊 直接 聽 答案</button><button class="btn" id="pNx">➡ 下 一個 字</button><button class="btn" id="pX">✖ 結束 練習</button></div>';
+    pracSteps();pracRead();$('#pStep').onclick=()=>{if(PRAC.st<3){PRAC.st++;pracSteps();pracRead()}else pracRead()};$('#pAns').onclick=()=>{PRAC.st=3;pracSteps();pracRead()};$('#pNx').onclick=()=>pracStart('read')}
+  $('#pX').onclick=()=>{PRAC=null;P.hidden=true;pracCols(null);mapDraw()}}
 async function pracTwice(y){const box=M2?$('#m2w'):$('#mapOut'),me=++TOK;for(let k=0;k<2;k++){if(me!==TOK)return;await sayWhole(box,y.x.c,me);await wait(350)}}
-function pracDone(y,msg){PRAC.done=1;$('#pRes').innerHTML=msg+'<div class="pnext">👉 再 聽 一次？還是 ➡ 下一題？</div>';$('#pAns').hidden=true;$('#pNx2').classList.add('pulse');pracTwice(y)}
+function pracDone(y,msg){PRAC.done=1;pracSteps();$('#pRes').innerHTML=msg+'<div class="pnext">👉 再 聽 一次？還是 ➡ 下一題？</div>';$('#pAns').hidden=true;$('#pNx2').classList.add('pulse');pracTwice(y)}
 function pracCheck(){if(!PRAC||PRAC.kind!=='spell'||PRAC.done)return;const y=PRAC.y;if(MS.o===y.o&&MS.v===y.v&&MS.c===y.c)pracDone(y,'🎉 <b>拼 對 了！</b> <span class="en">'+y.x.w+'</span>')}
 function pracReveal(){const y=PRAC.y;PRAC.done=0;MS={o:y.o,v:y.v,c:y.c};mapDraw();PRAC.done=0;pracDone(y,'👉 答案 ＝ <b class="en">'+y.x.w+'</b>　下 一題 自己 拼 拼 看')}
 $('#pSpell').onclick=()=>pracStart('spell');$('#pRead').onclick=()=>pracStart('read');
@@ -3440,9 +3475,11 @@ function shadeOf(rows){const seen=[];return rows.map(r=>{const S=parse(r[0]);let
 function manyDraw(){$('#manyOut').innerHTML=MANY.map(g=>{const rs=g[1].filter(r=>AV.has(r[1])),sh=shadeOf(rs);return '<div class="pnl"><h3>'+g[0]+'</h3>'+rs.map((r,i)=>'<div class="mrow" data-ma="'+r[1]+'"><div class="wrow mw2">'+wordHTML(r[0],{dots:1,shade:sh[i]})+'</div><span class="mz">'+r[2]+'</span><span class="ms">🔊</span><button class="wsay blb" data-bsp="'+r[0]+'" data-bau="'+r[1]+'">🔤 拼讀</button></div>').join('')+'</div>'}).join('')}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-ma]');if(r&&!e.target.closest('.ck')&&!e.target.closest('[data-bsp]')){const wr=r.querySelector('.wrow');if(wr)sayWhole(wr,r.dataset.ma,++TOK);else say(r.dataset.ma)}});
 /* ══ 上面：注音／KK／IPA、分頁 ══ */
-function mdDraw(){$$('.mdSw button').forEach(b=>b.classList.toggle('on',b.dataset.md===MD))}
-$$('.mdSw button').forEach(b=>b.onclick=()=>{MD=b.dataset.md;LS.s('md',MD);mdDraw();retile()});
-let TAB='ani';function tab(t){TAB=t;TOK++;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['snd','ani','map','syl','many','play'].forEach(k=>$('#s_'+k).hidden=k!==t);if(t==='snd')sdTab();
+/* 2026-12-07 第七十九次 老師 3-(1)：〔無〕〔雙語注音〕〔KK〕〔IPA〕：〔無〕＝ 注音／音標 方塊 收起來（NOZY，記 在 這台 平板；MD 不 變，遊戲 照舊）*/
+let NOZY=LS.g('nozy',0);
+function mdDraw(){document.body.classList.toggle('nozy',!!NOZY);$$('.mdSw button').forEach(b=>b.classList.toggle('on',b.dataset.md==='no'?!!NOZY:(!NOZY||!b.closest('#mdSw'))&&b.dataset.md===MD))}
+$$('.mdSw button').forEach(b=>b.onclick=()=>{if(b.dataset.md==='no'){NOZY=1;LS.s('nozy',1);mdDraw();if(TAB==='map')mapDraw();return}NOZY=0;LS.s('nozy',0);MD=b.dataset.md;LS.s('md',MD);mdDraw();retile();if(TAB==='map')mapDraw()});
+let TAB='ani';function tab(t){TAB=t;TOK++;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['snd','ani','map','syl','many','play'].forEach(k=>$('#s_'+k).hidden=k!==t);if($('#mnav'))$('#mnav').hidden=t!=='map';if(t==='snd')sdTab();
   if(t==='ani')scCard(SCI);if(t==='map')mapDraw();if(t==='syl')sylDraw();if(t==='many')manyDraw();if(t==='play')gList();try{history.replaceState(null,'','#'+t)}catch(e){}}
 $$('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 /* ══ ⑤ 🎮 10 種 遊戲＋📝 25 題 闖關（放 進 _map.js 的 GAMES 位置）
@@ -3754,7 +3791,8 @@ function gList(){$('#gList').innerHTML='<button class="gc big" data-g="q25"><spa
  * 答錯 ＝ 綠底 答錯頁（noPage）；做完 ＝ 📊 能力 分析（每 一種 能力 ✅ 幾 ／ 幾）＋📒 錯題 聽完 才 能 再 玩。研究：間隔 重複 與 提取 練習（Adesope 等 2017 後設分析 https://doi.org/10.3102/0034654316689306 ；Cepeda 等 2006 https://doi.org/10.1037/0033-2909.132.3.354 ）；沒有 打開 原文 核對 數字。*/
 const CHW=Object.keys(CHAIN).filter(w=>w.indexOf(' ')<0);
 /* 2026-11-18 第六十一次 老師 5（對）：照「學習 主題」分 7 關（不再 每 5 部 一關）；數字 ＝ SC 的 第幾 段（從 0 開始），名字 ＝ STGN */
-const STGM=[[0,1,2],[3,4,5,23],[14,15,16],[6,7,8,9,10,11,12,13,21],[17,18,19,20,22],[24,25,29,30],[26,27,28]],
+/* 2026-12-07 第七十九次：秘密 ①②③ 插 在 第 3 段（cv0 後面）➜ 原本 3 以後 的 號碼 ＋3；秘密 ①②③ 放 第 1 關「聲音 和 字母」*/
+const STGM=[[0,1,2,3,4,5],[3,4,5,23],[14,15,16],[6,7,8,9,10,11,12,13,21],[17,18,19,20,22],[24,25,29,30],[26,27,28]].map((g,gi)=>gi?g.map(j=>j>=3?j+3:j):g),
   STGN=['聲音 和 字母','CVC 短 母音','子音 群（bl st str）','兩個 字母 一個 聲音','唸 名字 的 母音＋母音 組合','音節（長 的 字）','一 字母 多 聲音'],STGB=[[0,5],[5,10],[10,15],[15,20],[20,26]].concat([]);
 const STB=[CHW.slice(0,5),CHW.slice(5,10),CHW.slice(10,15),CHW.slice(15,20),CHW.slice(20,26)];
 const SKM={zy:'👂 注音 ↔ 字母',spell:'✏️ 聽音 拼字',spellB:'✏️ 聽音 拼字',count:'👂 數 聲音',part:'🔁 換 一個 方框',dig1:'👯 兩個 字母 一個 聲音',on:'➕ 字首 子音 群',co:'🔚 字尾 子音 群',magic:'🪄 magic e',team:'👫 兩個 母音 字母',syl:'🪜 音節',many:'🎨 一 字母 多 聲音',mix:'🏆 綜合',readA:'👀 看字 讀音',cv:'🔴🔵 子音／母音',
@@ -4256,7 +4294,7 @@ const M3=!!window.MAP3;let M3S=null,M3K=LS.g('m3k','spell'),M3F=0;
 /* 第六十次 老師 3-(3)：字尾 子音 選項 下面 一句 嘴巴 提示（只 寫 最 容易 搞混 的 那 一組 的 差別）*/
 function vLab(x){return TEAM2[x]?'<span class="vy">'+x[0]+'</span><span class="vg">'+x[1]+'</span>':VNM[x]}   /* ai ay ee ea oa ow：第一個 黃、第二個 灰 */
 const TAILON=false;   /* 第六十一次 老師 2-(2)：〔👂 聽 最後 的 聲音〕暫時 刪除（要 加 回來 ＝ 改 true）*/
-const ECUE={b:'喉嚨 震動',p:'吹 一口 氣',d:'喉嚨 震動',t:'吹 一口 氣',g:'喉嚨 震動',k:'吹 一口 氣',m:'閉 嘴',n:'舌頭 頂 上面',th:'舌頭 夾 牙齒',s:'牙齒 嘶 嘶',f:'上 牙 咬 下 唇',sh:'嘟 嘴 噓',ch:'先 閉 再 噴'};
+/* 2026-12-07 第七十九次 老師：子音 說明（喉嚨 震動、吹 氣、舌頭 咬…）＝ 刪 */const ECUE={};
 /* 只 聽 最後 的 聲音 ＝ 母音＋字尾（cab ➜ ab），少 了 字首 ＝ 耳朵 只 注意 最後 */
 function m3Rime(y){if(!y||y.c==='無')return null;const cd=codeOf(y.o,y.v,y.c).split('-').slice(1).join('-'),rc='0-'+cd;return AV.has(rc)&&!BDS.has(rc)?rc:null}
 /* 點 字母 ＝ 唸 那個 字母 的 聲音＋發光（看 ➜ 讀 公布 答案 以前 也 可以）*/
@@ -4311,9 +4349,11 @@ async function m3Blend(y){const me=++TOK;for(const e of qsa($('#m3sl'),'[data-m3
 function m3How(){capAni(M3K==='spell'?{cap:'🧱 聲音 積木：聽到 一個 字 ➜ 用 積木 拼 出來',ca:[{t:'🎯 這裡 練習「聽音 拼字」：聽到 字 就 會 拼'},{t:'① 🔊 先 聽（可以 一直 按 再 聽）',a:'f-ii-l'},{t:'② 黃點 ＝ 這 一格 有 幾 個 聲音',s:'f.i!=ii.l.e~',d:1},{t:'③ 點 積木 ＝ 聽 它 的 聲音＋放進 方框',s:'f.i!=ii.l.e~',p:1},{t:'magic e 會 自己 跑 到 最後：f i l e',s:'f.i!=ii.l.e~',a:'f-ii-l'},{t:'④ 按 ✅ 對 答案：錯 的 那 一格 變 紅'},{t:'💪 學會 了：沒 學 過 的 字，聽到 也 會 拼'}]}
   :{cap:'👀 看 ➜ 讀：看到 字 ➜ 自己 唸 出來',ca:[{t:'🎯 這裡 練習「看字 讀音」'},{t:'① 先 找 🔴 母音',s:'d.u.ck',v:1},{t:'② 點 每 一格 聽',s:'d.u.ck',p:1},{t:'③ 🔗 合 起來 唸',s:'d.u.ck',a:'d-uh-k'},{t:'💪 學會 了：新 的 字 自己 會 唸'}]})}
 /* 第六十次 老師 3-(1)(2)A：第三 版、新版 上面 明顯 的 按鈕 回到 原來 的 拼音 地圖／新版 拼音 地圖 */
-if(M2||M3){const nv=H('div','vnav','<a class="vbtn v1" href="map.html#map">⬅ 🗺️ 原來 的 拼音 地圖</a>'+(M3?'<a class="vbtn v2" href="map2.html#map">⬅ 🆕 新版 拼音 地圖</a>':''));document.body.insertBefore(nv,document.body.firstChild)}
+/* 2026-12-07 第七十九次 老師 3-(6)：三個 版本＋首頁 一排 連結（現在 這 一個 金色）*/
+{const cur=M3?3:M2?2:1,nv=H('div','vnav','<a class="vbtn'+(cur===1?' cur':'')+'" href="map.html#map">🗺️ 拼音 地圖</a><a class="vbtn'+(cur===2?' cur':'')+'" href="map2.html#map">🆕 新版（▲▼ 直接 換）</a><a class="vbtn'+(cur===3?' cur':'')+'" href="map3.html">🧱 聲音 積木 拼字台</a><a class="vbtn hm" href="index.html">🔤 自然發音 首頁</a><a class="vbtn hm" href="../index.html">🏠 總首頁</a>');
+  if(M2||M3)document.body.insertBefore(nv,document.body.firstChild);else{const sm=$('#s_map');nv.id='mnav';nv.hidden=TAB!=='map';sm.parentNode.insertBefore(nv,sm)}}
 if(M3){document.body.classList.add('m3');$('#m3').hidden=false;qsa(document,'main>.scr').forEach(e=>e.hidden=true);if($('#tabs'))$('#tabs').style.display='none';m3New();if(!LS.g('m3intro',0)&&!FAST){LS.s('m3intro',1);m3How()}}
-window.PHM={blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start,QW,GM,q25Seq,MAPC};
+window.PHM={STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start,QW,GM,q25Seq,MAPC};
 })();
 </script>
 </body></html>

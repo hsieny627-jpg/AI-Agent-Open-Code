@@ -7,7 +7,7 @@ const G3 = 'G3%20-%20L1%20+%20L2/';
 const DATA = [
   { k: 'g3', ic: '', nm: '三年級', col: '#3FB6FF', fd: [
     { ic: '📘', nm: '第一、二課＋期中', it: [['🏠', '年級首頁', G3 + 'index.html'], ['💬', 'Unit 1 句型', G3 + 'unit1.html'], ['💬', 'Unit 2 句型', G3 + 'unit2.html'], ['👀', 'Sight Words', G3 + 'sight/index.html'], ['🔢', '數字 單字', G3 + 'numbers/index.html'], ['⚡', '縮寫 動畫', G3 + 'contract.html'], ['⚖️', '比較', G3 + 'compare.html'], ['🎯', '暖身 24 題', G3 + 'warmup.html'], ['🎮', '10 種 遊戲', G3 + 'games.html'], ['📝', '三年級 複習（期中）', 'g3mid/index.html'], ['📱', '期中 25 題 闖關 QR', 'go25/index.html?g=3', 'c25']] },
-    { ic: '📗', nm: '第三、四課＋期末', it: [['📗', '第三、四課 句型 動畫＋25 題', 'g3l34/index.html'], ['📑', '第三、四課 老師 上課 版', 'g3l34/teach/index.html'], ['📗', '第三、四課 單字', 'phonics/games.html?book=3'], ['🏁', '期末 25 題 闖關 QR', 'go25/fin.html?g=3', 'cfin3']] },
+    { ic: '📗', nm: '第三、四課＋期末', it: [['📗', '第三、四課 句型 動畫＋25 題', 'g3l34/index.html'], ['📗', '第三課 I’m tall. 動畫＋25 題', 'g3l3/index.html'], ['📑', '第三、四課 老師 上課 版', 'g3l34/teach/index.html'], ['📗', '第三、四課 單字', 'phonics/games.html?book=3'], ['🏁', '期末 25 題 闖關 QR', 'go25/fin.html?g=3', 'cfin3']] },
     { ic: '📘', nm: 'Review 1', it: [['💬', '句型', G3 + 'review1.html'], ['🃏', '單字', 'review1/index.html'], ['🕹️', '遊戲', 'review1/games.html'], ['🌍', '別的 國家 怎麼 說', G3 + 'sight/sight-world.html']] },
     { ic: '🏠', nm: '在家 複習', it: [['🏠', '三年級 在家 複習', 'g3-review/index.html']] }] },
   { k: 'g4', ic: '', nm: '四年級', col: '#FF9A3C', fd: [

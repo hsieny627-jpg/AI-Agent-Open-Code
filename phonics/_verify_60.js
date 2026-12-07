@@ -79,7 +79,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
       o.rush = !!document.getElementById('pRush');
       window.__PHSAY.length = 0; document.getElementById('pAns').click(); await new Promise(r => setTimeout(r, 700)); const y = document.querySelector('#pRes').innerText; o.rev = /答案/.test(y) && !!document.querySelector('.pnext'); o.twice = window.__PHSAY.length;
       await new Promise(r => setTimeout(r, 500)); o.stay = /答案/.test(document.querySelector('#pRes').innerText); return o; });
-    ok(r.nav === 'map.html#map', tag + ' map2 回 原來 地圖 按鈕 ' + r.nav); ok(r.bg && r.bg[0] !== r.bg[1] && r.bg[0] !== r.bg[2], tag + ' map2 選項 底色 跟 音標 一樣 ' + JSON.stringify(r.bg));
+    ok(r.nav === 'map.html#map,map2.html#map,map3.html,index.html,../index.html', tag + ' map2 回 原來 地圖 按鈕 ' + r.nav); ok(r.bg && r.bg[0] !== r.bg[1] && r.bg[0] !== r.bg[2], tag + ' map2 選項 底色 跟 音標 一樣 ' + JSON.stringify(r.bg));
     ok(r.ear >= 28, tag + ' map2〔再 聽 一次〕太 小 ' + r.ear); ok(r.rev && r.twice >= 2 && r.stay, tag + ' map2 公布 答案 沒 唸 兩次 或 自己 跳 了 ' + JSON.stringify(r)); ok(r.rush, tag + ' map2 沒有〔⏱️ 限時 挑戰〕');
     await p.close(); }
   /* ⑤ map3 */
@@ -96,7 +96,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
       document.querySelector('[data-m3b="o"][data-v="' + y.o + '"]').click(); document.querySelector('[data-m3b="v"][data-v="' + y.v + '"]').click(); document.querySelector('[data-m3b="c"][data-v="' + wrong + '"]').click();
       await new Promise(r => setTimeout(r, 60)); document.getElementById('m3ck').click(); await new Promise(r => setTimeout(r, 1500)); o.bad = /不對/.test(document.getElementById('m3msg').innerText);
       return o; });
-    ok(r.nav === 'map.html#map,map2.html#map', tag + ' map3 回 去 按鈕 ' + r.nav); ok(r.lab === '字首 子音|母音|字尾 子音' || /^母音\|字尾 子音$/.test(r.lab), tag + ' map3 標籤 ' + r.lab);
+    ok(r.nav === 'map.html#map,map2.html#map,map3.html,index.html,../index.html', tag + ' map3 回 去 按鈕 ' + r.nav); ok(r.lab === '字首 子音|母音|字尾 子音' || /^母音\|字尾 子音$/.test(r.lab), tag + ' map3 標籤 ' + r.lab);
     ok(r.k1 && r.k2 && r.k3, tag + ' map3 換 模式／等級 題目 變 了 ' + JSON.stringify([r.k1, r.k2, r.k3])); ok(r.ck, tag + ' map3 看 ➜ 讀 點 字母 沒 聲音');
     ok(r.tail, tag + ' map3 沒有〔👂 聽 最後 的 聲音〕'); ok(r.rush, tag + ' map3 沒有〔⏱️ 限時 挑戰〕'); ok(r.bad, tag + ' map3 字尾 錯 沒有 回饋');
     await p.close(); }

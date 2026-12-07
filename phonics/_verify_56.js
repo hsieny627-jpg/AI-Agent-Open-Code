@@ -38,6 +38,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
   for (const lv of ['#lvB', '#lvA']) { await p.click(lv); await p.waitForTimeout(100); const ch = await p.$$eval('#s_map .chip', e => e.map(x => x.dataset.mk + ':' + x.dataset.mv));
     for (const c of ch.filter((c, i) => i % 3 === 0 || /^c:(pt|ct|xt|lp|lf|lt|sp|mb|ld|lk|nch)$/.test(c))) { await p.click('#s_map .chip[data-mk="' + c.split(':')[0] + '"][data-mv="' + c.split(':')[1] + '"]'); await p.waitForTimeout(30);
       const o = await p.evaluate(`(()=>({bx:document.querySelectorAll('#mapOut .bx').length,o:${over},t:document.querySelector('#mapOut').innerText}))()`); ok(o.bx >= 2 && !o.o.length, tag + ' 地圖 ' + lv + ' ' + c + ' 不對 ' + o.o.join('|')); } }
+  await p.click('#mCo .gtabs [data-gv="n2"]'); await p.waitForTimeout(100);   /* 進階 字尾 一次 只 看 一組（第六十次 起）➜ 先 點「新 加 的」*/
   await p.click('#s_map .chip[data-mv="ld"]'); ok(/母音 會 變/.test(await p.innerText('#mapOut')), tag + ' ld 沒有 標註');
   await p.click('#s_map .chip[data-mv="mb"]'); ok(await p.evaluate(() => [...document.querySelectorAll('#mapOut .ck .L')].pop().classList.contains('gr')), tag + ' mb 的 b 不是 灰色');
   await p.click('#lvA'); await p.click('#s_map .chip[data-mv="str"]'); await p.click('#s_map .chip[data-mv="a"]'); await p.click('#s_map .chip[data-mv="nd"]');

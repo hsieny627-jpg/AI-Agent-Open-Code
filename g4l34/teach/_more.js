@@ -33,7 +33,7 @@ module.exports = function (H) {
     I: [function () { return [S('I')]; }, 'am', "'m"], You: [function () { return [S('you', 'You')]; }, 'are', "'re"],
     He: [function () { return [S('he', 'He')]; }, 'is', "'s"], She: [function () { return [S('she', 'She')]; }, 'is', "'s"],
     Emma: [function () { return [EMMA()]; }, 'is', "'s"], Dad: [function () { return [MY(), DAD()]; }, 'is', "'s"],
-    YDad: [function () { return [YOURC(), FATHER()]; }, 'is', "'s"], It: [function () { return [IT(1)]; }, 'is', "'s"]
+    YDad: [function () { return [YOURC(), DAD()]; }, 'is', "'s"], It: [function () { return [IT(1)]; }, 'is', "'s"]
   };
   var BE = function (w, zh) { return t(w, zh === undefined ? '是' : zh, '🟰'); };
   var CT = function (w, zh) { return t(w, zh === undefined ? '是' : zh, '🟰', { tight: 1 }); };
@@ -130,7 +130,7 @@ module.exports = function (H) {
 
   /* 第 6 點 (2)：直述句 ➜ 問句（am／is／are 跳 到 最 前面）*/
   var QS = [['I', 'Am I happy?', '我 快樂 嗎？'], ['You', 'Are you happy?', '你 快樂 嗎？'], ['He', 'Is he happy?', '他 快樂 嗎？'], ['She', 'Is she happy?', '她 快樂 嗎？'],
-    ['Emma', 'Is Emma happy?', 'Emma 快樂 嗎？'], ['YDad', 'Is your father happy?', '你的 爸爸 快樂 嗎？'], ['It', 'Is it happy?', '牠 快樂 嗎？']];
+    ['Emma', 'Is Emma happy?', 'Emma 快樂 嗎？'], ['YDad', 'Is your dad happy?', '你的 爸爸 快樂 嗎？'], ['It', 'Is it happy?', '牠 快樂 嗎？']];
   var lowS = function (k) { var s = SJ[k][0](); s.forEach(function (x) { if (x.en !== 'I' && x.en !== 'Emma') x.en = x.en.charAt(0).toLowerCase() + x.en.slice(1); }); return s; };
   B.push({ type: 'cmp', title: '❓ 變 問句：am／is／are 跳 到 最 前面', gx: [['❓ 問句 魔法', 'qmagic'], ['📋 統整 表', 'qtab']],
     mg: QS.map(function (q) { var st = plain(row(q[0], [t('happy', '', ''), DOT()])); return [st, q[1], q[2]]; }),
@@ -147,16 +147,16 @@ module.exports = function (H) {
     ['He', ['He is not happy.', "He's not happy.", "He isn't happy."], '他 不 快樂。'],
     ['She', ['She is not happy.', "She's not happy.", "She isn't happy."], '她 不 快樂。'],
     ['Emma', ['Emma is not happy.', "Emma isn't happy."], 'Emma 不 快樂。', '名字 後面：說 isn’t 比較 常見（劍橋）'],
-    ['YDad', ['Your father is not happy.', "Your father isn't happy."], '你的 爸爸 不 快樂。', '名詞 後面：說 isn’t 比較 常見（劍橋）'],
+    ['YDad', ['Your dad is not happy.', "Your dad isn't happy."], '你的 爸爸 不 快樂。', '名詞 後面：說 isn’t 比較 常見（劍橋）'],
     ['It', ['It is not big.', "It's not big.", "It isn't big."], '它（牠）不 大。', 'it ＝ 東西（它）或 動物（牠）']
   ];
   var tok = function (s) {   /* 一句 英文 ➜ 字卡 的 字（逐字 中文）*/
-    var Z = { I: '我', You: '你', He: '他', She: '她', Emma: 'Emma', Your: '你的', father: '爸爸', It: '它（牠）', am: '', is: '', are: '', not: '不', happy: '快樂的', big: '大的', "isn't": '不是', "aren't": '不是', "'m": '', "'s": '', "'re": '',
+    var Z = { I: '我', You: '你', He: '他', She: '她', Emma: 'Emma', Your: '你的', father: '爸爸', dad: '爸爸', It: '它（牠）', am: '', is: '', are: '', not: '不', happy: '快樂的', big: '大的', "isn't": '不是', "aren't": '不是', "'m": '', "'s": '', "'re": '',
       do: '', does: '', "don't": '沒有', "doesn't": '沒有', have: '養', a: '一隻', dog: '狗' };
     var o = []; s.replace(/\.$/, '').split(' ').forEach(function (w) {
       var m = /^(I|You|He|She|It)('m|'s|'re)$/.exec(w);
       if (m) { o.push(t(m[1], Z[m[1]], '', { hl: HL[m[1] === 'I' ? 'I' : m[1].toLowerCase()] || 'wg' }), CT(m[2], '')); return; }
-      var hl = { I: HL.I, You: HL.you, He: HL.he, She: HL.she, Emma: HL.she, father: HL.he, It: 'wg' }[w];
+      var hl = { I: HL.I, You: HL.you, He: HL.he, She: HL.she, Emma: HL.she, father: HL.he, dad: HL.he, It: 'wg' }[w];
       var x = t(w, Z[w] !== undefined ? Z[w] : w, '', hl ? { hl: hl } : null); if (/^(not|isn't|aren't|don't|doesn't|'m|'s|'re)$/.test(w)) x = kw(x);
       /* 第七十五次 第 5、8 點：not 的 o 紅色（＝ 縮寫 時 不見 的 o）；not、n’t 和 下面 的「不」「沒有」一起 用 紅框 框 起來 */
       if (w === 'not') x.ri = 'o'; if (/^(not|isn't|aren't|don't|doesn't)$/.test(w)) x.hl = (x.hl ? x.hl + ' ' : '') + 'ngf'; o.push(x); });
@@ -164,17 +164,17 @@ module.exports = function (H) {
     o.forEach(function (x, n) { if (x.en === 'not' && o[n + 1] && /happy|big/.test(o[n + 1].en)) x.zh = '不'; });
     o.push(DOT()); return o; };
   NG.forEach(function (n) {
-    B.push({ type: 'cmp', title: '🚫 否定：' + (n[0] === 'YDad' ? 'Your father' : n[0]) + '　' + n[2], gxs: { g: 'neg', lb: n[0] === 'YDad' ? 'Your father' : n[0] }, gx: [['🔬 哪一個 常用？', 'neg-ev']], rows: n[1].map(tok) });
+    B.push({ type: 'cmp', title: '🚫 否定：' + (n[0] === 'YDad' ? 'Your dad' : n[0]) + '　' + n[2], gxs: { g: 'neg', lb: n[0] === 'YDad' ? 'Your dad' : n[0] }, gx: [['🔬 哪一個 常用？', 'neg-ev']], rows: n[1].map(tok) });
     SAY.push.apply(SAY, n[1]);
   });
   B.push({ type: 'cmp', title: '🚫 否定 統整：說話 最 常 用 的', gxs: { g: 'neg', lb: '📋 統整' }, gx: [['🔬 哪一個 常用？', 'neg-ev']],
-    rows: ["I'm not happy.", "You're not happy.", "He's not happy.", "She's not happy.", "Emma isn't happy.", "Your father isn't happy.", "It's not big."].map(tok) });
+    rows: ["I'm not happy.", "You're not happy.", "He's not happy.", "She's not happy.", "Emma isn't happy.", "Your dad isn't happy.", "It's not big."].map(tok) });
   GXD['neg-ev'] = { t: '🔬 is not 要 說 isn’t 還是 ’s not？', s: [
     { h: '劍橋 字典：「She is not ➜ she isn’t 或 she’s not（兩種 都 對）」', say: "She isn't. She's not." },
     { h: '「I am not is only contracted to I’m not.」＝ I am not 只 有 <b>I’m not</b> 一種', say: "I'm not." },
-    { h: '「The isn’t／aren’t contractions are more common after nouns.」<br>＝ <b>名字、名詞</b> 後面（Emma、your father、the cakes）➜ <b>isn’t／aren’t</b> 比較 常見', say: "Emma isn't happy." },
+    { h: '「The isn’t／aren’t contractions are more common after nouns.」<br>＝ <b>名字、名詞</b> 後面（Emma、your dad、the cakes）➜ <b>isn’t／aren’t</b> 比較 常見', say: "Emma isn't happy." },
     { h: '「The ’s／’re not contractions are more common after pronouns.」<br>＝ <b>I you he she it</b> 後面 ➜ <b>’s not／’re not</b> 比較 常見', say: "He's not happy." },
-    { h: '<table><tr><th>主詞</th><th>比較 常見</th><th>也 對</th></tr><tr><td>I</td><td class="y">I’m not</td><td>—</td></tr><tr><td>you</td><td class="y">you’re not</td><td>you aren’t</td></tr><tr><td>he／she／it</td><td class="y">he’s not</td><td>he isn’t</td></tr><tr><td>Emma、your father</td><td class="y">Emma isn’t</td><td>Emma is not</td></tr></table>', ms: 2200 },
+    { h: '<table><tr><th>主詞</th><th>比較 常見</th><th>也 對</th></tr><tr><td>I</td><td class="y">I’m not</td><td>—</td></tr><tr><td>you</td><td class="y">you’re not</td><td>you aren’t</td></tr><tr><td>he／she／it</td><td class="y">he’s not</td><td>he isn’t</td></tr><tr><td>Emma、your dad</td><td class="y">Emma isn’t</td><td>Emma is not</td></tr></table>', ms: 2200 },
     { h: '📊 百分比：老師 問 的「幾 %」——劍橋 只 寫「比較 常見」，沒有 寫 數字；有 數字 的 研究（Biber 等 1999《Longman Grammar of Spoken and Written English》）是 一本 書，<b>打不開 原文 核對</b> ➜ 照 規則 不 寫 數字。' },
     { h: src('Cambridge Dictionary, English Grammar Today：Contractions', C1, 1) }] };
 
@@ -182,16 +182,16 @@ module.exports = function (H) {
   var DN = [
     ['I', ["I'm not happy.", 'I do not have a dog.', "I don't have a dog."]], ['You', ["You're not happy.", 'You do not have a dog.', "You don't have a dog."]],
     ['He', ["He's not happy.", 'He does not have a dog.', "He doesn't have a dog."]], ['She', ["She's not happy.", 'She does not have a dog.', "She doesn't have a dog."]],
-    ['Emma', ["Emma isn't happy.", 'Emma does not have a dog.', "Emma doesn't have a dog."]], ['YDad', ["Your father isn't happy.", 'Your father does not have a dog.', "Your father doesn't have a dog."]],
+    ['Emma', ["Emma isn't happy.", 'Emma does not have a dog.', "Emma doesn't have a dog."]], ['YDad', ["Your dad isn't happy.", 'Your dad does not have a dog.', "Your dad doesn't have a dog."]],
     ['It', ["It's not big.", 'It does not have a dog.', "It doesn't have a dog."]]
   ];
   DN.forEach(function (n) {
-    var lb = n[0] === 'YDad' ? 'Your father' : n[0];
+    var lb = n[0] === 'YDad' ? 'Your dad' : n[0];
     B.push({ type: 'cmp', title: '🚫 ' + lb + '：' + (/^(I|You)$/.test(n[0]) ? 'not ⚖️ don’t' : 'not ⚖️ doesn’t'), gxs: { g: 'dneg', lb: lb }, eq3: 1, gx: [['⚖️ 什麼 時候 用 do／does？', 'dodoes']], rows: n[1].map(tok) });
     SAY.push.apply(SAY, n[1]);
   });
   B.push({ type: 'cmp', title: '🚫 don’t ⚖️ doesn’t 統整', gxs: { g: 'dneg', lb: '📋 統整' }, gx: [['⚖️ 什麼 時候 用 do／does？', 'dodoes']],
-    rows: ["I don't have a dog.", "You don't have a dog.", "He doesn't have a dog.", "She doesn't have a dog.", "Emma doesn't have a dog.", "Your father doesn't have a dog.", "It doesn't have a dog."].map(tok) });
+    rows: ["I don't have a dog.", "You don't have a dog.", "He doesn't have a dog.", "She doesn't have a dog.", "Emma doesn't have a dog.", "Your dad doesn't have a dog.", "It doesn't have a dog."].map(tok) });
   GXD.dodoes = { t: '⚖️ not ／ don’t ／ doesn’t', s: [
     { h: '<table><tr><th></th><th>🟰 心情、外表、身分</th><th>🤲 動作（have、like…）</th></tr>' +
       '<tr><td>I</td><td>' + en('I’m not happy.') + '</td><td class="y">' + en('I don’t have a dog.') + '</td></tr>' +
@@ -229,7 +229,7 @@ module.exports = function (H) {
   var IN = function () { return t('in', '在', ''); }, THE = function () { return t('the', '這間', ''); };
   var P7 = [
     ['I', 'I', 'nm7', '我'], ['You', 'You', 'nm7', '你'], ['He', 'He', 'nb7', '他'], ['She', 'She', 'ng7', '她'],
-    ['Emma', 'Emma', null, 'Emma'], ['YDad', 'Your father', null, '你的 爸爸'], ['It', 'It', 'pt7', '牠'], ['CH', '最愛 角色', 'ch7', '']
+    ['Emma', 'Emma', null, 'Emma'], ['YDad', 'Your dad', null, '你的 爸爸'], ['It', 'It', 'pt7', '牠'], ['CH', '最愛 角色', 'ch7', '']
   ];
   var subjOf = function (p) {   /* 主詞 ＋ 是（代名詞 縮寫、名字 不 縮寫）*/
     if (p[0] === 'CH') return [SL('ch7', SUB.ch7.basic[0]), BE('is')];
@@ -241,7 +241,7 @@ module.exports = function (H) {
   var room0 = function () { return SL('rm7', pk('rm7', 'bedroom')); }, act0 = function () { return SL('ac7', pk('ac7', 'reading')); }, ct0 = function () { return SL('ct7', pk('ct7', 'Taiwan')); }, pl0 = function () { return SL('pl7', pk('pl7', 'at home')); };
   P7.forEach(function (p) {
     var first;
-    if (p[0] === 'Emma' || p[0] === 'YDad') first = [t('This', '這', '👉'), BE('is')].concat(p[0] === 'Emma' ? [EMMA()] : [YOUR(), FATHER()], [DOT()]);
+    if (p[0] === 'Emma' || p[0] === 'YDad') first = [t('This', '這', '👉'), BE('is')].concat(p[0] === 'Emma' ? [EMMA()] : [YOUR(), DAD()], [DOT()]);
     else if (p[0] === 'It') first = crow('It', [t('my', '我的', ''), SL('pt7', SUB.pt7.basic[0]), DOT()]);
     else if (p[0] === 'CH') first = [t('This', '這', '👉'), BE('is'), SL('ch7', SUB.ch7.basic[0]), DOT()];
     else first = crow(p[0], [SL(p[2], SUB[p[2]].basic[0]), DOT()]);

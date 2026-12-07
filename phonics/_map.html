@@ -630,9 +630,21 @@ body.m3 main{top:64px}#m3{max-width:1200px;margin:0 auto;padding:12px 16px;text-
 .kknob{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#FFD54A 40%,#B8860B);box-shadow:0 6px 16px #000a,0 0 20px #FFE07A;display:flex;align-items:center;justify-content:center;font-size:34px;touch-action:none;cursor:grab;transition:transform .15s}
 @media (max-width:600px){.kgd{flex-direction:column}.klev{width:100%}}
 .scrc.soon{opacity:.75;border-style:dashed!important}.scrc.soon .scgm{color:#FFB347}.v2why{display:block;margin:10px 0 16px;padding:16px 20px;border-radius:20px;background:linear-gradient(#FFE07A,#F5B829);color:#3A2600;font-size:clamp(22px,3vh,30px);font-weight:900;text-decoration:none;text-align:center}
+/* 2026-12-07 第七十九次 老師 3：〔無〕、按鈕 放大＋注音、步驟 條、三 版本 連結 */
+body.nozy main .tl,body.nozy #m2w .tl{display:none!important}
+.mcol h3{font-size:clamp(24px,2.4vw,30px)!important}.mg{font-size:clamp(17px,1.6vw,20px)!important}
+.chip{font-size:clamp(26px,2.6vw,34px)!important;min-width:64px!important;min-height:60px!important;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:5px 10px!important}
+.chip .cl{display:block}.chip .cph{display:block;font-style:normal;font-family:var(--han);font-size:.6em;font-weight:900;color:#FFE9A8;margin-top:2px;letter-spacing:1px}.chip .cph.an{font-family:var(--an);letter-spacing:0}
+.mcol .chip.on .cph{color:#7A3B00}.chip .vy{padding:0 3px}.chip .vg{padding:0 3px}.chip small{font-size:13px!important}
+.mapw>.mcol.tgt{outline:5px solid #FFE07A;outline-offset:2px;animation:pTg 1.2s ease-in-out infinite}@keyframes pTg{50%{outline-color:rgba(255,224,122,.25);box-shadow:0 0 28px #FFE07A}}
+.psteps{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;align-items:center;margin:8px 0}.psteps span{font-size:clamp(19px,2vw,25px);font-weight:900;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);color:#C9D4FF}
+.psteps span.on{background:#FFE07A;color:#2A1B00;border-color:#fff;animation:pTs 1.1s ease-in-out infinite}.psteps span.ok{background:#1F7A3A;color:#fff}.psteps b{color:#FFE07A;font-size:22px}@keyframes pTs{50%{transform:scale(1.08);box-shadow:0 0 20px #FFE07A}}
+.bx.pglow{outline:5px solid #FFE07A;border-radius:14px;box-shadow:0 0 30px #FFE07A;transform:scale(1.08);transition:transform .25s}
+.vbtn.cur{background:linear-gradient(#FFE07A,#F5B829)!important;color:#2A1B00!important}.vbtn.hm{border-color:#9FB4FF!important;background:#1B2A6B!important;color:#fff!important}
+#mnav[hidden]{display:none}.vnav .vbtn:not(.cur):not(.hm){background:#2A3A80;color:#fff;border-color:#7F95E8;box-shadow:none}
 </style></head><body>
 <div id="top"><a href="index.html">🔤 CVC 字卡</a><a href="games.html">🎮 遊戲場</a><div class="ttl">🗺️ 拼音 地圖：從 CVC 到 課本</div>
-<div id="mdSw" class="mdSw"><button data-md="zh">注音</button><button data-md="kk">KK</button><button data-md="ipa">IPA</button></div><a href="../index.html">🏠</a></div>
+<div id="mdSw" class="mdSw"><button data-md="no">無</button><button data-md="zh">雙語注音</button><button data-md="kk">KK</button><button data-md="ipa">IPA</button></div><a href="../index.html">🏠</a></div>
 <div id="tabs"><button data-tab="snd">🔤 44 音 字卡</button><button data-tab="ani">🎬 秒懂 動畫</button><button data-tab="map">🗺️ 拼音 地圖</button><button data-tab="syl">🪜 多 音節</button><button data-tab="many">🔤 一 字母 多 聲音</button><button data-tab="play">🎮 10 種 遊戲＋25 題 闖關</button></div>
 <main>
 <section class="scr" id="s_snd" hidden><div class="ctl top"><button id="sdIdxB" class="btn gold" data-sdc="idx">📑 目次</button><span class="sdtl">🔤 字母 和 聲音：先 熟悉 每 一個 字母 的 聲音，再 玩 拼音 地圖</span></div>
@@ -641,7 +653,7 @@ body.m3 main{top:64px}#m3{max-width:1200px;margin:0 auto;padding:12px 16px;text-
 <section class="scr" id="s_ani"><div class="ctl top"><button id="aIdx" class="btn gold">📑 目次</button><div id="scList"></div></div><div class="pnl" id="stage"></div>
   <div class="ctl"><button id="aAni">🎬 秒懂 動畫：開</button><button id="aPrev">◀ 上一段</button><button id="aStep">▶ 逐次 播放</button><button id="aAll">👀 全部 展示</button><button id="aThink">🤔 引導 思考</button><button id="aPause">⏸️ 暫停</button><button id="aSlow">🐢 慢速</button><button id="aAgain">🔁 再一次</button><button id="aOne">1️⃣ 單字 唸 一次：關</button><button id="aStress">🎵 重音：關</button><button id="aQz" class="btn gold">📝 隨堂 測驗</button><button id="aNext">下一段 ▶</button></div>
   <div id="scIdx" hidden></div></section>
-<section class="scr" id="s_map" hidden><div class="ctl"><button id="lvB" class="on">🟢 基礎</button><button id="lvA">🔵 進階</button><button id="mRand">🎲 隨機 換 一個</button><button id="pSpell" class="btn gold">🎧 你 來 拼</button><button id="pRead" class="btn gold">👀 你 來 讀</button><a class="btn" id="m2lnk" href="map2.html" style="text-decoration:none">🆕 新版（▲▼ 直接 換）</a><a class="btn" id="m3lnk" href="map3.html" style="text-decoration:none">🧱 第三 版：聲音 積木</a></div>
+<section class="scr" id="s_map" hidden><div class="ctl"><button id="lvB" class="on">🟢 基礎</button><button id="lvA">🔵 進階</button><button id="mRand">🎲 隨機 換 一個</button><button id="pSpell" class="btn gold">✏️ 聽音 拼字</button><button id="pRead" class="btn gold">👀 看字 讀音</button></div>
   <div class="pnl" id="prac" hidden></div><div class="pnl" id="mapOut"></div><div class="pnl" id="m2w"></div>
   <div class="mapw"><div class="pnl mcol c"><h3>① 字首（子音）</h3><div id="mOn"></div></div><div class="pnl mcol v"><h3>② 母音</h3><div id="mV"></div></div><div class="pnl mcol c"><h3>③ 字尾（子音）</h3><div id="mCo"></div></div></div></section>
 <section class="scr" id="s_syl" hidden><div class="ctl"><button data-syln="2">🟢 2 音節</button><button data-syln="3">🔵 3 音節（進階）</button><button data-syln="4">🟣 4 音節（進階）</button><button id="sStress">🎵 重音：關</button></div><div class="pnl" id="sylOut" style="max-width:1280px;margin:0 auto;padding:10px"></div></section>
