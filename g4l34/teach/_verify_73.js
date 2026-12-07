@@ -112,11 +112,12 @@ D.MORE.SAY.forEach(s => { n++; const a = AUD[akey(s)]; if (!a) F('語音 沒有 
       const R = D.MORE.SPOTC.rounds;
       for (let q = 0; q < R.length; q++) {
         n++;
-        const ok = await p.evaluate(async q => { const k = CARDS.findIndex(c => c.fn === 'gxspot'); i = k; CARDS[k]._k = q; draw(0); await new Promise(r => setTimeout(r, 300));
+        const ok = await p.evaluate(async q => { const k = CARDS.findIndex(c => c.fn === 'gxspot'); if (k < 0) return 'gone'; i = k; CARDS[k]._k = q; draw(0); await new Promise(r => setTimeout(r, 300));
           const r = CARDS[k].rounds[q]; const wl = document.querySelectorAll('#gxW button'); const bad = [...wl].findIndex((b, n) => !r.err.some(e => e[0] === n));
           if (bad >= 0) wl[bad].click(); if (document.getElementById('gxOk').classList.contains('on')) return 'wrong-tap-finished';
           r.err.forEach(e => wl[e[0]].click()); await new Promise(r => setTimeout(r, 900));
           const o = document.getElementById('gxOk'); return o.classList.contains('on') && o.textContent.indexOf(r.ok.join(' ')) >= 0 ? 'ok' : 'no:' + o.textContent; }, q);
+        if (ok === 'gone') { n--; break; }   /* 第七十七次 老師 甲：小心陷阱（含 找碴）全部 刪 */
         if (ok !== 'ok') F('找碴 第 ' + (q + 1) + ' 關：' + ok);
       }
     }

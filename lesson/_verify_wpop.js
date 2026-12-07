@@ -13,7 +13,7 @@ const PAGES=['g3l34/teach/index.html','g4l34/teach/index.html','g3l34/index.html
     for(const [w,z] of WS){await p.evaluate(([w,z])=>window.WPOP(w,z,''),[w,z]);await p.waitForTimeout(350);const W=T+w+'：';
       const r=await p.evaluate(()=>{const o=document.getElementById('wpop'),sw=o&&o.querySelector('.wpsw');const bs=sw?[...sw.querySelectorAll('button')]:[];const bx=sw&&sw.getBoundingClientRect();
         return {open:!!o&&getComputedStyle(o).display!=='none',sw:bs.map(x=>x.textContent.trim()),in:bx?bx.left>=0&&bx.right<=innerWidth&&bx.top>=0:false,L:o?o.querySelectorAll('.wpl[data-n]').length:0,bt:!!document.getElementById('wpB')}});
-      n++;if(!r.open)F(W+'沒有 打開');n++;if(r.sw.join('|')!=='無|雙語注音|KK|IPA')F(W+'開關 不對 '+r.sw.join('|'));n++;if(!r.in)F(W+'開關 超出 畫面');n++;if(!r.L)F(W+'字母 不能 點');n++;if(!r.bt)F(W+'沒有 拼讀');
+      n++;if(!r.open)F(W+'沒有 打開');n++;if(r.sw.join('|')!=='無|雙語注音|KK|IPA|全部符號')F(W+'開關 不對 '+r.sw.join('|'));n++;if(!r.in)F(W+'開關 超出 畫面');n++;if(!r.L)F(W+'字母 不能 點');n++;if(!r.bt)F(W+'沒有 拼讀');
       for(const [i,c] of [[0,'mzh'],[1,'mzh'],[2,'mkk'],[3,'mip']].slice(1).concat([[0,'m0']])){await p.evaluate(i=>document.querySelectorAll('#wpop .wpsw button')[i].click(),i);await p.waitForTimeout(80);
         const s=await p.evaluate(()=>{const o=document.getElementById('wpop'),vis=s=>[...o.querySelectorAll(s)].some(e=>e.offsetParent!==null);return {c:o.className,zh:vis('.wph.zh'),kk:vis('.wph.kk'),ip:vis('.wph.ip')}});
         n++;if(s.c.indexOf(c)<0)F(W+'按 第 '+(i+1)+' 顆 沒有 換');
