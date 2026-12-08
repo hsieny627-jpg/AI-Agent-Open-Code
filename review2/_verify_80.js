@@ -6,7 +6,7 @@
  * ④ 個人 成績（打字、發音）在 評分 頁；送 出 的 成績（假 伺服器）有 r2-ty、r2-sp 兩 個 人 各 一筆
  * ⑤ 錄音 計分 校正：網站 女聲 ＝ 標準，男聲 8 句 同 一句 ≧ 70，別 句 平均 < 40 */
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'); const FXL = sc => [0, 80, 85, 88, 91, 94, 96, 98].filter(v => sc >= v).length; const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); };
+const ROOT = path.join(__dirname, '..'); const FXL = sc => [0, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 96, 98].filter(v => sc >= v).length; const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); };
 const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split('?')[0]), f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'Content-Type': /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : /\.mp3$/.test(f) ? 'audio/mpeg' : /\.wav$/.test(f) ? 'audio/wav' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -16,7 +16,7 @@ async function page(b, W, H) { const ctx = await b.newContext({ viewport: { widt
 (async () => {
   await new Promise(r => srv.listen(8766, r));
   /* ⑤ 校正（不用 麥克風）*/
-  { const b = await chromium.launch(), { p } = await page(b, 1180, 820);
+  { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), { p } = await page(b, 1180, 820);
     const R = await p.evaluate(async () => { const S = ["my name is ken.", "i have a dog.", "his name is lucky.", "he's brown.", "she likes bones.", "she can swim.", "he can play ball.", "i have a rabbit."];
       const ref = u => new Promise(r => REC.ref(u, r)); const RS = []; for (const k of S) RS.push(await ref('st/' + STAUD[k][0]));
       const pcm = async u => { const ab = await (await fetch(u)).arrayBuffer(); const a = new AudioContext(); const bf = await a.decodeAudioData(ab); return { pcm: bf.getChannelData(0), sr: bf.sampleRate, txt: [], srOk: false }; };
@@ -30,7 +30,7 @@ async function page(b, W, H) { const ctx = await b.newContext({ viewport: { widt
   /* ① ～ ④：兩種 螢幕 */
   for (const [W, H] of [[1180, 820], [820, 1180]]) {
     const tag = W + 'x' + H;
-    const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + path.join(__dirname, '_t', 'fake_ken.wav')] });
+    const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + path.join(__dirname, '_t', 'fake_ken.wav')] });
     const { p, errs } = await page(b, W, H);
     await p.evaluate(() => { window.__Q = []; window.scQAdd = function (r) { __Q.push(r); }; window.scLive = function () { return true; }; window.scFlush = function () {}; ST.ids = ['40201']; window.SCID = '40201'; });
     await p.evaluate(() => { ST.__r = 1; ST.mode = 2; ST.ids = ['40201']; pairAsk(); ['4', '0', '2', '1', '5'].forEach(k => kpKey(k)); kpKey('ok'); });
@@ -64,37 +64,38 @@ async function page(b, W, H) { const ctx = await b.newContext({ viewport: { widt
     const s1 = await p.evaluate(() => RC.best[1]);
     console.log('（' + tag + ' 錄音 同 一句 ' + (s1 && s1.tot) + '）');
     ok(s1 && s1.tot >= 60, tag + ' 同 一句 分數 太 低 ' + JSON.stringify(s1 && { tot: s1.tot, p: s1.pron, i: s1.inton, m: s1.m }));
-    ok(s1 && s1.tot === Math.round(0.7 * s1.pron + 0.3 * s1.inton), tag + ' 總分 不是 70％＋30％');
+    ok(s1 && s1.tot === Math.round(0.8 * s1.pron + 0.2 * s1.inton), tag + ' 總分 不是 80％＋20％');
     const an = await p.evaluate(() => ({ cv: !!document.querySelector('.rcard svg.cv .cvs'), it: document.querySelectorAll('.rcard .agrid .ai').length, good: /你 很 棒/.test(document.querySelector('.rcard').innerText), hot: !!document.querySelector('.tool.hot') }));
     ok(an.cv && an.it === 5 && an.good && an.hot, tag + ' 發音 分析 不 完整 ' + JSON.stringify(an));
     if (process.env.SHOT) { await p.waitForTimeout(2500); await p.screenshot({ path: process.env.SHOT + '/r80_' + tag + '.png', fullPage: true }); }
     const vis = await p.evaluate(() => { const c = document.querySelector('.rcard').getBoundingClientRect(); return c.left >= -1 && c.right <= innerWidth + 1; }); ok(vis, tag + ' 分數 卡 超出 畫面');
     /* 第 2 句 I have a dog.（假 麥克風 還是 唸 Ken ➜ 應該 比較 低）*/
-    await p.evaluate(() => recNext()); await p.waitForFunction(() => { const g = document.getElementById('rgo'); return g && !g.disabled; }, null, { timeout: 8000 }).catch(() => {});
+    await p.evaluate(() => { R85.useStep(RC.steps.findIndex(x => x.n === 2 && x.p === 0)); recLine(); }); await p.waitForFunction(() => { const g = document.getElementById('rgo'); return g && !g.disabled; }, null, { timeout: 8000 }).catch(() => {});
     await p.evaluate(() => { RC.busy = 0; recStart(); }); await p.waitForTimeout(4500); await p.evaluate(() => recStop());
     await p.waitForFunction(() => !!document.querySelector('.rcard') || /沒有 聽到/.test(document.getElementById('rres').textContent), null, { timeout: 15000 }).catch(() => {});
-    const s2 = await p.evaluate(() => RC.best[2]); ok(!s2 || !s1 || s2.tot < s1.tot, tag + ' 別 句 分數 沒有 比較 低 ' + (s2 && s2.tot) + ' vs ' + (s1 && s1.tot));
+    const s2 = await p.evaluate(() => RC.bp[0][2]); ok(!s2 || !s1 || s2.tot < s1.tot, tag + ' 別 句 分數 沒有 比較 低 ' + (s2 && s2.tot) + ' vs ' + (s1 && s1.tot));
     /* 其他 句 用 假 分數，走 到 評分 頁 */
     /* 第八十一次：錄音 平均 不到 80 ＝ 不能 做 3D 特效，叫 他 再 錄 最低 的 那 一句 */
-    await p.evaluate(() => { for (let k = 1; k <= 6; k++) RC.best[k] = { tot: 72, pron: 72, inton: 72 }; RC.li = 6; recNext(); });
+    await p.evaluate(() => { RC.bp.forEach(a => { for (let k = 1; k <= 6; k++) a[k] = { tot: 72, pron: 72, inton: 72 }; }); RC.li = 6; RC.si = RC.steps.length - 1; recNext(); });
     await p.waitForTimeout(400); const gt = await p.evaluate(() => ({ on: document.querySelector('#fx').classList.contains('on'), t: document.getElementById('fxmsg').innerText, ok: document.getElementById('fxok').hidden }));
     ok(gt.on && /72 分/.test(gt.t) && /再 錄/.test(gt.t) && gt.ok, tag + ' 不到 80 沒有 擋 ' + JSON.stringify(gt).slice(0, 120));
     await p.evaluate(() => { const b = document.querySelector('#fxmsg button'); b.click(); }); await p.waitForTimeout(300);
     ok(await p.evaluate(() => document.querySelector('#rec').classList.contains('on') && RC.fix === 1), tag + ' 再 錄 按鈕 沒 回 錄音');
-    await p.evaluate(() => { for (let k = 1; k <= 6; k++) RC.best[k] = { tot: k % 2 ? 96 : 94, pron: 95, inton: 95 }; TY.sc = TY.sc.map(x => x && Object.assign({}, x, { tot: 95 })); recNext(); });
-    await p.waitForTimeout(1500);
+    await p.evaluate(() => { RC.bp.forEach(a => { for (let k = 1; k <= 6; k++) a[k] = { tot: k % 2 ? 96 : 94, pron: 95, inton: 95 }; }); TY.sc = TY.sc.map(x => x && Object.assign({}, x, { tot: 95 })); recNext(); });
+    await p.waitForTimeout(1500); if (process.env.DBG) console.log(await p.evaluate(() => JSON.stringify({ m: ST.mode, ni: ST.noimg, P: persCalc(), fx: document.querySelector('#fx').className, st: document.getElementById('fxst').innerHTML.slice(0, 200), msg: document.getElementById('fxmsg').innerText.slice(0, 200) })));
     const fx = await p.evaluate(() => ({ on: document.querySelector('#fx').classList.contains('on'), cv: !!document.querySelector('#fxst canvas'), n: document.querySelectorAll('.r2fb').length, lock: document.querySelectorAll('.r2fb.lock').length, sc: FXS.sc,
       px: (() => { const c = document.querySelector('#fxst canvas'); const d = c.getContext('2d').getImageData(c.width / 2 - 40, c.height / 2 - 40, 80, 80).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2]; return s; })(),
       in: (() => { const r = document.getElementById('fxst').getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.height > 200; })() }));
-    ok(fx.on && fx.cv && fx.n === 8 && fx.px > 0 && fx.in, tag + ' 3D 特效 沒 出來 ' + JSON.stringify(fx));
+    ok(fx.on && fx.cv && fx.n === 18 && fx.px > 0 && fx.in, tag + ' 3D 特效 沒 出來 ' + JSON.stringify(fx));
     const fit = await p.evaluate(() => [...document.querySelectorAll('.r2fb'), document.getElementById('fxok')].every(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; }));
     ok(fit, tag + ' 特效 頁 按鈕 超出 一個 畫面');
     ok(await p.evaluate(() => { const e = document.querySelector('.r2fs'); return e && Math.round(e.getBoundingClientRect().height) < parseFloat(getComputedStyle(e).fontSize) * 2.2; }), tag + ' 分數 那 一行 斷 成 好 幾 行');
-    ok(fx.lock === 8 - FXL(fx.sc), tag + ' 解鎖 數 不對 ' + fx.sc + ' 鎖 ' + fx.lock);
+    ok(fx.lock === 18 - FXL(fx.sc), tag + ' 解鎖 數 不對 ' + fx.sc + ' 鎖 ' + fx.lock);
     /* 第八十一次 品質：8 種 特效 寵物 一定 完全 不 透明（以前 黃金 神光 的 寵物 只有 4%）*/
-    const fa = await p.evaluate(async () => { const o = CanvasRenderingContext2D.prototype.fillText, bad = []; let n = 0;
-      CanvasRenderingContext2D.prototype.fillText = function (s) { if (s === pi(ST.ch.pet) || s === '👑') { n++; if (this.globalAlpha < .99 || /rgba\([^)]*,\s*0?\.\d+\)/.test(String(this.fillStyle))) bad.push(FXS.k + ':' + s + ':' + this.globalAlpha + ':' + this.fillStyle); } return o.apply(this, arguments); };
-      const k0 = FXS.k; for (let i = 0; i < 8; i++) { fxSel(i); await new Promise(r => setTimeout(r, 1700)); } fxSel(k0); CanvasRenderingContext2D.prototype.fillText = o; return { n, bad: bad.slice(0, 3) }; });
+    /* 第八十五次：寵物 ＝ 真實 照片（drawImage），一定 完全 不 透明 */
+    const fa = await p.evaluate(async () => { const o = CanvasRenderingContext2D.prototype.drawImage, bad = []; let n = 0;
+      CanvasRenderingContext2D.prototype.drawImage = function (im) { if (im && im.src && /\/ph\//.test(im.src)) { n++; if (this.globalAlpha < .99) bad.push(FXS.k + ':' + this.globalAlpha); } return o.apply(this, arguments); };
+      const k0 = FXS.k, un = document.querySelectorAll('.r2fb:not(.lock)').length; for (let i = 0; i < un; i++) { fxSel(i); await new Promise(r => setTimeout(r, 900)); } fxSel(k0); CanvasRenderingContext2D.prototype.drawImage = o; return { n, bad: bad.slice(0, 3) }; });
     ok(fa.n > 40 && !fa.bad.length, tag + ' 特效 的 寵物 有 透明 ' + JSON.stringify(fa));
     await p.screenshot({ path: '/tmp/claude-0/s/395362064906/scratchpad/fxpage_' + tag + '.png' });
     await p.evaluate(() => { localStorage.setItem('r2fxn:40215', '5'); artGo(); }); await p.waitForTimeout(300);
@@ -107,7 +108,7 @@ async function page(b, W, H) { const ctx = await b.newContext({ viewport: { widt
     ok(!errs.length, tag + ' 錯誤：' + errs.join(' | ')); await b.close();
   }
   /* 沒 聲音 */
-  { const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + path.join(__dirname, '_t', 'fake_silent.wav')] });
+  { const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + path.join(__dirname, '_t', 'fake_silent.wav')] });
     const { p, errs } = await page(b, 1180, 820);
     await p.evaluate(() => { ST.mode = 1; ST.ids = ['40201']; Object.assign(ST.ch, { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Lucky', col: 'brown', lk: 'bones', cn: 'swim' }); typeGo(); recGo(); });
     await p.waitForTimeout(300); await p.evaluate(() => { RC.heard = 1; const g = document.getElementById('rgo'); g.disabled = false; }); await p.click('#rgo', { force: true }); await p.waitForTimeout(2500); await p.evaluate(() => recStop());

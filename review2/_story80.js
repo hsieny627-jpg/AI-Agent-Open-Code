@@ -123,8 +123,8 @@ function anaHTML(s, x, prev, b) { var it = anaItems(s), md = s.tot >= 90 ? ['�
   var up = prev != null ? (s.tot > prev ? '<div class="rup">📈 上次 最 高 ' + prev + ' ➜ 這次 ' + s.tot + '　⬆ 進步 ' + (s.tot - prev) + ' 分！🎉</div>' : '<div class="rup k">⭐ 你 的 最 高 紀錄：' + prev + ' 分　再 錄 一次 挑戰 破 紀錄！</div>') : '';
   var off = s.onTask === false ? '<div class="rtip">🤔 好像 唸 了 別 的 句子？先 按〔🔊 聽 正確 的〕，再 跟著 唸 一次！</div>' : '';
   return '<div class="rcard"><div class="rtop"><span class="md">' + md[0] + '</span><div class="rtot"><span id="rtn">0</span><small>分</small></div><span class="mdt">' + md[1] + '</span></div>' + up + off +
-    '<div class="rbar"><span>🗣 發音（70%）</span><span class="t"><i style="--w:' + s.pron + '%"></i></span><b>' + s.pron + '</b></div>' +
-    '<div class="rbar"><span>🎵 語調（30%）</span><span class="t"><i style="--w:' + s.inton + '%"></i></span><b>' + s.inton + '</b></div>' +
+    '<div class="rbar"><span>🗣 發音（80%）</span><span class="t"><i style="--w:' + s.pron + '%"></i></span><b>' + s.pron + '</b></div>' +
+    '<div class="rbar"><span>🎵 語調（20%）</span><span class="t"><i style="--w:' + s.inton + '%"></i></span><b>' + s.inton + '</b></div>' +
     '<div class="rws">' + ws + '</div><div class="rleg"><span class="wok">綠色</span> ＝ 清楚　<span class="wmiss">橘色</span> ＝ 再 清楚 一點</div>' + cvSVG(s, x) +
     '<div class="agrid">' + it.map(function (q, k) { return '<div class="ai" style="animation-delay:' + (0.3 + k * 0.25) + 's"><span class="aic">' + q.ic + '</span><span class="anm">' + q.nm + '</span>' + star(q.st) + '</div>'; }).join('') + '</div>' +
     '<div class="cmt"><b>🌟 你 很 棒 的 地方：</b><br>' + good.map(function (q) { return '✔ ' + q.good; }).join('<br>') + '</div>' +
@@ -169,7 +169,7 @@ window.pickGo = function () { var me = this, a = arguments;
     try { sessionStorage.setItem('r2res', JSON.stringify({ mode: ST.mode, ids: ST.ids })); } catch (e) {}
     need.sort(function (x, y) { return ST.ids.indexOf(x) - ST.ids.indexOf(y); }); location.href = 'test.html?f=pre&back=1&ids=' + need.join(','); }); }); };
 addEventListener('load', function () {
-  if (R2PRE) { var s = document.querySelector('#home .sub'); if (s) s.innerHTML += '<br><b style="color:#FFE38A">🌟 第一次 進來：先 做 😊 英文 心情 問卷＋🎯 暖身 挑戰（約 10 分鐘），再 開始 寫</b>'; }
+  if (R2PRE) { var s = document.querySelector('#home .sub'); if (s) s.innerHTML += '<br><b style="color:#FFE38A">🌟 第一次 進來：先 做 😊 英文 心情 問卷＋🎯 暖身 挑戰（約 6 分鐘），再 開始 寫</b>'; }
   if (/[?&]res=1/.test(location.search)) { var r = null; try { r = JSON.parse(sessionStorage.getItem('r2res') || 'null'); sessionStorage.removeItem('r2res'); } catch (e) {}
     if (r && r.ids && r.ids.length) { ST.mode = r.mode; ST.ids = r.ids; ST.__g = 1; window.pickGo(); } } });
 

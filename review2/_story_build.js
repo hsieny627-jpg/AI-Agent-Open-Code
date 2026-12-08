@@ -17,7 +17,10 @@ const SUB = require('./cards/_data.js').SUBR2;
 const { pack } = require('../tools/audio_pack');
 const W = k => SUB[k].basic.concat(SUB[k].adv).map(w => ({ en: w[0], zh: w[1], ic: /^</.test(w[2]) ? '' : w[2], x: SUB[k].basic.indexOf(w) < 0 ? 1 : 0 }));
 const PETS = W('pet').map(o => { const p = o.en.slice(2); return { en: p, zh: o.zh.replace(/^一[隻條] /, ''), a: o.zh.slice(0, 2), ic: ART.PET[p], x: o.x }; });
-const D = { pets: PETS, nm: W('nm4'), pnm: W('pnm'), col: W('col'), lk: W('lk'), cn: W('cn'), LK: ART.LK, CN: ART.CN, COL: ART.COL };
+/* 第八十五次：📸 寵物 真實 照片（review2/ph/credits.json，_photos.py 抓、人 看過 才 留）＝ [檔名, 作者, 授權, 出處 網址] */
+const PHC = fs.existsSync(path.join(__dirname, 'ph', 'credits.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'ph', 'credits.json'), 'utf8')) : {};
+const PH = {}; Object.keys(PHC).forEach(k => { PH[k] = PHC[k].map(c => [c.f, c.by, c.lic, c.url]); });
+const D = { PH: PH, pets: PETS, nm: W('nm4'), pnm: W('pnm'), col: W('col'), lk: W('lk'), cn: W('cn'), LK: ART.LK, CN: ART.CN, COL: ART.COL };
 /* 每 一種 可能 的 句子 都 做 語音（自己 打 的 名字 ＝ 沒有 語音，只 唸 前面）*/
 const T = [];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -272,7 +275,7 @@ function sendAll(r){var ok=Math.round(r.tot/5),qs=[];for(var i=0;i<20;i++)qs.pus
  if(typeof scQAdd==='function'&&typeof scLive==='function'&&scLive())ST.ids.forEach(function(id,n){if(!/^\\d{5}$/.test(id))return;scQAdd({id:id,set:'g4gm_r2-st',name:'🐾 Review 2 寫 短文'+(ST.mode===2?'（兩人 一組）':''),m:'g',qs:qs,raw:r.tot,fix:0,mp:0,mw:0,sec:ST.sec||0,src:SCSRC,dev:SCDEV,u:id+Date.now().toString(36)+n,t:Date.now()})});
  if(typeof scFlush==='function')try{scFlush()}catch(e){}
  var me=ST.ids[0];if(!/^\\d{5}$/.test(me)||!LDB.on())return;var cls=me.slice(0,3),wid=ST.ids.slice().sort().join('_');
- LDB.must('PUT','rooms/9'+cls+'/r2/'+wid,{m:ST.ids,c:ST.ch,st:ST.style,sd:ST.seed,mg:ST.magic?1:0,fr:ST.frame,ai:r.tot,fx:ST.fx==null?null:ST.fx,t:Date.now()})}
+ LDB.must('PUT','rooms/9'+cls+'/r2/'+wid,{m:ST.ids,c:ST.ch,st:ST.style,sd:ST.seed,mg:ST.magic?1:0,fr:ST.frame,ok:ST.noimg?0:1,ai:r.tot,fx:ST.fx==null?null:ST.fx,t:Date.now()})}
 /* ── 🖼 全班 作品牆 ── */
 var WS=null,WCLS='',TNM=null,TPW='';
 function wallGo(){var me=SCID&&/^\\d{5}$/.test(SCID)?SCID:'';WCLS=WCLS||(me?me.slice(0,3):'');if(!WCLS){$('#wall').querySelector('.wl').innerHTML='<div class="empty">👆 先 登入，或 老師 按〔👩‍🏫 老師〕選 班級</div>';return}
@@ -283,8 +286,8 @@ function wallStop(){if(WS){WS();WS=null}}
 function nm(id){return TNM&&TNM[id]?' '+esc(TNM[id]):''}
 function wallPaint(A,H){var me=SCID||'',ks=Object.keys(A).sort(function(a,b){return (A[b].t||0)-(A[a].t||0)});
  if(!ks.length){$('#wall').querySelector('.wl').innerHTML='<div class="empty">還 沒有 作品，第一個 寫完 的 就 出現 在 這裡！</div>';return}
- $('#wall').querySelector('.wl').innerHTML='<div class="wall">'+ks.map(function(k){var w=A[k],h=H[k]||{},n=Object.keys(h).length,mine=(w.m||[]).indexOf(me)>=0,L=lines(w.c),FXL=[['✨','星光 環繞'],['🔥','火焰 光環'],['⚡','雷霆 風暴'],['🌊','水龍捲'],['🌌','銀河 漩渦'],['🐉','神龍 盤旋'],['💎','水晶 結界'],['👑','黃金 神光']];
-  return '<div class="card"><div class="im">'+artSVG(w.c,{style:w.st,seed:w.sd,magic:w.mg})+(w.fx!=null&&FXL[w.fx]?'<span class="r2ft">'+FXL[w.fx].join(' ')+'</span>':'')+'</div><div class="tx"><div class="t1">'+esc(L[0].en)+'</div>'+L.slice(1).map(function(x){return esc(x.en)}).join('<br>')+'</div>'+
+ $('#wall').querySelector('.wl').innerHTML='<div class="wall">'+ks.map(function(k){var w=A[k],h=H[k]||{},n=Object.keys(h).length,mine=(w.m||[]).indexOf(me)>=0,L=lines(w.c),FXL=FX3.LIST;
+  return '<div class="card"><div class="im">'+(w.ok===0?R85.locked:artSVG(w.c,{style:w.st,seed:w.sd,magic:w.mg}))+(w.ok!==0&&w.fx!=null&&FXL[w.fx]?'<span class="r2ft">'+FXL[w.fx].slice(0,2).join(' ')+'</span>':'')+'</div><div class="tx"><div class="t1">'+esc(L[0].en)+'</div>'+L.slice(1).map(function(x){return esc(x.en)}).join('<br>')+'</div>'+
   '<div class="ft"><span class="id">'+(w.m||[]).map(function(id){return esc(id)+nm(id)}).join('＋')+'</span><button class="heart'+(h[me]?' on':'')+'" data-w="'+k+'"'+(mine||!/^\\d{5}$/.test(me)?' disabled':'')+'>❤ '+n+'</button>'+
   (TPW?'<span class="tsc">'+[60,70,80,90,100].map(function(v){return '<button data-ts="'+k+'" data-v="'+v+'" class="'+(w.ts===v?'on':'')+'">'+v+'</button>'}).join('')+'</span><span class="id">🤖 '+(w.ai||'')+'</span>':'')+'</div></div>'}).join('')+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.heart');if(b&&!b.disabled){var k=b.getAttribute('data-w'),on=b.classList.toggle('on'),me=SCID;b.textContent='❤ '+(parseInt(b.textContent.replace(/\\D/g,''),10)+(on?1:-1));
@@ -299,7 +302,7 @@ addEventListener('load',function(){if(location.hash==='#wall')scr('wall')});
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>四年級 Review 2｜寫 我 的 寵物 短文（預覽）</title>
-<style>${CSS}${ART.CSS}@@C80@@</style></head><body>
+<style>${CSS}${ART.CSS}@@C80@@@@C85@@</style></head><body>
 <script>window.SCNOPW=1</script>${SCORE}
 <script>${fs.readFileSync(path.join(__dirname, '_fastin.js'), 'utf8')}</script>
 <script src="../live/fb.js"></script>
@@ -320,7 +323,7 @@ const html = `<!DOCTYPE html>
  <div class="tip" id="ttip"></div><div class="thint" id="thint"></div>
  <div class="row2"><button class="big b4" onclick="say(lines()[ST.li].en)">🔊 再 聽 一次</button><button class="big b2" onclick="kbHelp('')">⌨️ 大寫、句點、’ 怎麼 打？</button><button class="big b3" id="tnext" hidden onclick="lineNext()">✅ 對了！下 一句 ➜</button></div></section>
 <section class="scr" id="rec"><h2>🎤 錄音：先 聽 ➜ 再 說</h2><div class="who" id="rwho"></div><div class="prog" id="rprog"></div><div class="rbox" id="rbox"></div></section>
-<section class="scr" id="fx"><h2>🪄 你 的 寵物 3D 特效 動畫</h2><div class="who" id="fxwho"></div><div id="fxmsg" class="r2fm"></div>
+<section class="scr" id="fx"><h2>📸 你 的 寵物 照片＋🪄 3D 特效</h2><div class="who" id="fxwho"></div><div id="fxmsg" class="r2fm"></div>
  <div class="r2frow"><div class="r2fst" id="fxst"></div><div class="r2fp" id="fxpick"></div></div><button class="big b3" id="fxok" onclick="fxDone()">✅ 就 用 這 個 特效 ➜ 🧠 心智圖</button></section>
 <section class="scr" id="art"><h2>🎨 你 的 寵物 圖</h2><div class="who" id="awho"></div><div class="artw" id="artw"></div>
  <div class="tools"><button class="tool" data-sty="0" onclick="ST.style=0;artPaint()">🌅 夕陽 公園</button><button class="tool" data-sty="1" onclick="ST.style=1;artPaint()">🌌 星空</button><button class="tool" data-sty="2" onclick="ST.style=2;artPaint()">🌈 彩虹 花園</button><button class="tool" data-sty="3" onclick="ST.style=3;artPaint()">🏠 溫暖 房間</button></div>
@@ -339,7 +342,10 @@ const html = `<!DOCTYPE html>
 <script>@@FX81@@</script>
 <script>@@REC80@@</script>
 <script>@@S80@@</script>
+<script>@@S85@@</script>
+<script>@@X85@@</script>
 <script>@@RES84@@</script>
 </body></html>`;
-fs.writeFileSync(path.join(__dirname, 'story.html'), html.replace('@@REC80@@', () => REC80).replace('@@S80@@', () => S80).replace('@@RES84@@', () => fs.readFileSync(path.join(__dirname, '_resume.js'), 'utf8')).replace('@@C80@@', () => C80).replace('@@RU81@@', () => RU81).replace('@@FX81@@', () => FX81));   /* 第八十次：不 經過 樣板 字串（\\d 才 不會 被 吃掉）*/
+fs.writeFileSync(path.join(__dirname, 'story.html'), html.replace('@@REC80@@', () => REC80).replace('@@S80@@', () => S80).replace('@@S85@@', () => fs.readFileSync(path.join(__dirname, '_story85.js'), 'utf8')).replace('@@C85@@', () => fs.readFileSync(path.join(__dirname, '_story85.css'), 'utf8')).replace('@@X85@@', () => fs.readFileSync(path.join(__dirname, '_x85.js'), 'utf8')).replace('@@RES84@@', () => fs.readFileSync(path.join(__dirname, '_resume.js'), 'utf8')).replace('@@C80@@', () => C80).replace('@@RU81@@', () => RU81).replace('@@FX81@@', () => FX81));   /* 第八十次：不 經過 樣板 字串（\\d 才 不會 被 吃掉）*/
 console.log('story ok：寵物 ' + PETS.length + '、語音 ' + r.total + ' 句（新做 ' + r.made + '）');
+require('./_andika.js')();

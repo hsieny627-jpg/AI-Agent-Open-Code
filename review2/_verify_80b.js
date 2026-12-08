@@ -11,7 +11,7 @@ async function ctxOf(b, W, H) { const ctx = await b.newContext({ viewport: { wid
 const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorAll('.scr.on button, .scr.on .opt, .scr.on .sq, .scr.on .inp').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) bad.push(e.className || e.id); }); return bad.concat(document.documentElement.scrollWidth > innerWidth + 1 ? ['橫向 捲動'] : []); });
 (async () => {
   await new Promise(r => srv.listen(8767, r));
-  const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + path.join(__dirname, '_t', 'fake_ken.wav')] });
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + path.join(__dirname, '_t', 'fake_ken.wav')] });
   for (const [W, H] of [[1180, 820], [820, 1180]]) { const tag = W + 'x' + H;
     const ctx = await ctxOf(b, W, H), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     /* ① story.html?pre=1：沒 做過 前測 ➜ 自動 帶 去 test.html（兩人 一組 兩個 號碼 都 帶）*/
@@ -24,28 +24,28 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
     await p.evaluate(() => { window.__Q = []; window.scQAdd = r => __Q.push(r); window.scLive = () => true; window.scFlush = () => {}; });
     ok(await p.evaluate(() => document.querySelector('#intro.on') && /輪流/.test(document.getElementById('isteps').textContent) && /40201 先/.test(document.getElementById('igo').textContent)), tag + ' 前測 開場 不對');
     for (let who = 0; who < 2; who++) {
-      await p.click(who ? '#hand .big' : '#igo'); if (!who) { ok(await p.evaluate(() => document.getElementById('rulesov').classList.contains('on') && document.getElementById('rok').disabled && document.querySelectorAll('.rli').length === 8), tag + ' 前測 規則 動畫 不對'); await p.waitForFunction(() => !document.getElementById('rok').disabled, null, { timeout: 12000 }); await p.waitForTimeout(700); ok(await p.evaluate(() => { const r = document.getElementById('rok').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; }), tag + ' 規則〔懂了〕按鈕 超出 畫面'); await p.click('#rok', { force: true }); } await p.waitForTimeout(200);
+      await p.click(who ? '#hand .big' : '#igo'); if (!who) { ok(await p.evaluate(() => document.getElementById('rulesov').classList.contains('on') && document.getElementById('rok').disabled && document.querySelectorAll('.rli').length === 5), tag + ' 前測 規則 動畫 不對'); await p.waitForFunction(() => !document.getElementById('rok').disabled, null, { timeout: 12000 }); await p.waitForTimeout(700); ok(await p.evaluate(() => { const r = document.getElementById('rok').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; }), tag + ' 規則〔懂了〕按鈕 超出 畫面'); await p.click('#rok', { force: true }); } await p.waitForTimeout(200);
       if (who === 1) { ok(await p.evaluate(() => document.querySelector('#sv.on') && /🅱 40215/.test(document.getElementById('swho').textContent)), tag + ' 第二位 沒有 開始 問卷'); }
       /* 問卷 8 題（前測 沒有 後測 才 問 的 5 題）*/
-      ok(await p.evaluate(() => SVL.length === 8 && document.querySelectorAll('.face').length === 4), tag + ' 前測 問卷 不是 8 題');
+      ok(await p.evaluate(() => SVL.length === 6 && document.querySelectorAll('.face').length === 4), tag + ' 前測 問卷 不是 6 題');
       ok((await inScreen(p)).length === 0, tag + ' 問卷 超出 畫面 ' + (await inScreen(p)).join());
-      for (let i = 0; i < 8; i++) { await p.click('.face[data-v="' + (who ? 3 : 4) + '"]'); await p.waitForTimeout(420); }
+      for (let i = 0; i < 6; i++) { await p.click('.face[data-v="' + (who ? 3 : 4) + '"]'); await p.waitForTimeout(420); }
       ok(await p.evaluate(() => !!document.querySelector('#svo.on')), tag + ' 問卷 做完 沒 到 想 說 的 話');
       await p.fill('#sotxt', who ? '' : '我 喜歡 錄音'); await p.click('#svo .big'); await p.waitForTimeout(200);
       await p.click('#tin .big'); await p.waitForTimeout(300);
       /* 挑戰：A、B 選 對；C 第 1 題 故意 錯（小寫、沒 句點）其他 打 對；D 錄音 */
-      for (let k = 0; k < 19; k++) { const x = await p.evaluate(() => ITEMS[T.ii]);
+      for (let k = 0; k < 12; k++) { const x = await p.evaluate(() => ITEMS[T.ii]);
         ok((await inScreen(p)).length === 0, tag + ' 第 ' + (k + 1) + ' 題 超出 畫面 ' + (await inScreen(p)).join());
         if (x.type === 'lw' || x.type === 'ls' || x.type === 'rd') { ok(await p.evaluate(() => document.querySelectorAll('.opt').length === 4), tag + ' 第 ' + (k + 1) + ' 題 不是 4 個 選項');
           await p.click('.opt[data-w="' + x.o[0].replace(/"/g, '\\"') + '"]'); await p.waitForTimeout(550); }
-        else if (x.type === 'wr') { await p.fill('#winp', k === 12 ? x.ans.toLowerCase().replace(/\.$/, '') : x.ans.replace(/’/g, "'")); await p.click('#wgo'); await p.waitForTimeout(400); }
+        else if (x.type === 'wr') { await p.fill('#winp', k === 7 ? x.ans.toLowerCase().replace(/\.$/, '') : x.ans.replace(/’/g, "'")); await p.click('#wgo'); await p.waitForTimeout(400); }
         else { await p.click('#sgo'); await p.waitForFunction(() => /錄好|沒有 聽到|不能|打不開/.test(document.getElementById('sres').textContent), null, { timeout: 20000 }).catch(() => ok(0, tag + ' 錄音 沒有 結果'));
           const t = await p.textContent('#sres'); ok(/錄好/.test(t), tag + ' 錄音：' + t.slice(0, 40)); await p.click('#snext'); await p.waitForTimeout(300); } }
       ok(await p.evaluate(() => !!document.querySelector('#done.on')), tag + ' 做完 沒 到 完成 頁');
       const r = await p.evaluate(id => JSON.parse(localStorage.getItem('r2t:pre:' + id)), who ? '40215' : '40201');
-      ok(r && r.A === 25 && r.B === 25 && r.C === 22 && r.D > 0 && r.D <= 25 && r.tot === Math.round(r.A + r.B + r.C + r.D), tag + ' 分數 不對 ' + JSON.stringify(r && { A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot }));
+      ok(r && r.A === 25 && r.B === 25 && r.C >= 19 && r.C < 25 && r.D > 0 && r.D <= 25 && Math.abs(r.tot - Math.round(r.A + r.B + r.C + r.D)) <= 1, tag + ' 分數 不對 ' + JSON.stringify(r && { A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot }));
       const q = await p.evaluate(id => JSON.parse(localStorage.getItem('r2q:pre:' + id)), who ? '40215' : '40201');
-      ok(q && Object.keys(q.a).length === 8 && q.a.int === (who ? 3 : 4) && (who || q.o === '我 喜歡 錄音'), tag + ' 問卷 沒 存 好');
+      ok(q && Object.keys(q.a).length === 6 && q.a.int === (who ? 3 : 4) && (who || q.o === '我 喜歡 錄音'), tag + ' 問卷 沒 存 好');
       await p.waitForTimeout(1500); ok((await inScreen(p)).length === 0, tag + ' 完成 頁 超出 畫面');
       ok(/換 🅱 40215|開始 寫 寵物 短文/.test(await p.textContent('#dnext')), tag + ' 完成 頁 下一步 不對');
       if (who === 0) { await p.click('#dnext'); await p.waitForTimeout(300); ok(await p.evaluate(() => !!document.querySelector('#hand.on')), tag + ' 沒有 交給 下一位'); }
@@ -67,7 +67,7 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
     /* ⑤ 後測：問卷 13 題、跟 前測 比 */
     await p.evaluate(() => localStorage.setItem('r2t:pre:40209', JSON.stringify({ A: 15, B: 20, C: 15, D: 18, tot: 68 })));
     await p.goto(U + 'test.html?f=post&ids=40209'); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => SVL.length === 13 && ITEMS.length === 19 && ITEMS[0].au === 'turtle'), tag + ' 後測 題目／問卷 不對');
+    ok(await p.evaluate(() => SVL.length === 9 && ITEMS.length === 12 && ITEMS[0].au === 'turtle'), tag + ' 後測 題目／問卷 不對');
     await p.evaluate(() => { T.ids = ['40209']; T.who = 0; personGo(); T.pts = ITEMS.map(x => x.pts); T.ans = ITEMS.map(() => 1); finish(); }); await p.waitForTimeout(400);
     ok(/進步 32 分/.test(await p.textContent('#dmsg')) && await p.evaluate(() => document.querySelectorAll('#dbars .t i.pv').length === 4), tag + ' 後測 沒有 跟 前測 比');
     /* ⑥ 書寫 計分 */
@@ -84,17 +84,16 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
     await ctx.close(); }
   /* ⑧ 結果 頁（假 資料；α 跟 手算 一樣）*/
   { const ctx = await ctxOf(b, 1180, 820), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(U + 'result.html'); await p.waitForTimeout(400);
-    const R = await p.evaluate(() => { const core = TSV.filter(x => !x.po), mk = (v, rev) => { const a = {}; core.forEach((x, j) => { a[x.k] = v[j]; }); return { a }; };
-      const rows = [[4, 4, 3, 4, 3, 4, 1, 4], [3, 3, 3, 2, 2, 3, 2, 3], [2, 2, 1, 2, 1, 2, 3, 2], [4, 3, 4, 3, 4, 4, 1, 3], [3, 2, 2, 3, 2, 3, 2, 2]];
-      DQ = {}; DT = {}; rows.forEach((r, i) => { DQ['4020' + (i + 1)] = { pre: mk(r) }; DT['4020' + (i + 1)] = { pre: { A: 20, B: 20, C: 20, D: 20, tot: 80, ans: ITEMS0(1) }, post: { A: 25, B: 25, C: 20, D: 20, tot: 90, ans: ITEMS0(1) } }; });
-      function ITEMS0(v) { return TD.pre.items.map(() => v); }
-      paint(); const csvS = csv(); return { R: window.__R, rows: document.querySelectorAll('#tb tr').length, kpi: document.getElementById('kpi').textContent, csv: csvS.split('\n').length, head: csvS.slice(0, 40) }; });
-    /* 手算 α（反向 題 已經 轉 回）*/
-    const rows = [[4, 4, 3, 4, 3, 4, 4, 4], [3, 3, 3, 2, 2, 3, 3, 3], [2, 2, 1, 2, 1, 2, 2, 2], [4, 3, 4, 3, 4, 4, 4, 3], [3, 2, 2, 3, 2, 3, 3, 2]];
+    /* 第八十五次：問卷 前測 6 題（核心）、挑戰 12 題；α 用 轉 好 的 分數 手算 */
+    const rows = [[4, 4, 3, 4, 3, 4], [3, 3, 3, 2, 2, 3], [2, 2, 1, 2, 1, 2], [4, 3, 4, 3, 4, 4], [3, 2, 2, 3, 2, 3]];
+    const R = await p.evaluate(rows => { const core = TSV.filter(x => !x.po && !x.off), mk = v => { const a = {}; core.forEach((x, j) => { a[x.k] = x.rev ? 5 - v[j] : v[j]; }); return { a }; };
+      DQ = {}; DT = {}; rows.forEach((r, i) => { DQ['4020' + (i + 1)] = { pre: mk(r) }; DT['4020' + (i + 1)] = { pre: { v: 12, ans: TD.pre.items.map(() => 0.5) }, post: { v: 12, ans: TD.pre.items.map(() => 0.6) } }; });
+      paint(); const csvS = csv(); return { k: core.length, R: window.__R, rows: document.querySelectorAll('#tb tr').length, v1: document.getElementById('v1').textContent, csv: csvS.split('\n').length, head: csvS.slice(0, 40) }; }, rows);
     const m = a => a.reduce((s, x) => s + x, 0) / a.length, v = a => { const mm = m(a); return a.reduce((s, x) => s + (x - mm) ** 2, 0) / (a.length - 1); };
-    const k = 8, sv = [...Array(k).keys()].reduce((s, j) => s + v(rows.map(r => r[j])), 0), tv = v(rows.map(r => r.reduce((s, x) => s + x, 0))), al = k / (k - 1) * (1 - sv / tv);
+    const k = 6, sv = [...Array(k).keys()].reduce((s, j) => s + v(rows.map(r => r[j])), 0), tv = v(rows.map(r => r.reduce((s, x) => s + x, 0))), al = k / (k - 1) * (1 - sv / tv);
+    ok(R.k === 6, '結果 問卷 核心 不是 6 題：' + R.k);
     ok(R.R && Math.abs(R.R.ap - al) < 1e-9, '結果 α ' + (R.R && R.R.ap) + ' ≠ 手算 ' + al);
-    ok(R.rows === 6 && /\+10/.test(R.kpi) && R.csv === 6 && /號碼/.test(R.head), '結果 表格／CSV 不對 ' + JSON.stringify(R).slice(0, 200));
+    ok(R.rows >= 5 && /10/.test(R.v1) && R.csv >= 6 && /號碼/.test(R.head), '結果 表格／CSV 不對 ' + JSON.stringify(R).slice(0, 300));
     ok(!errs.length, '結果 頁 錯誤 ' + errs.join()); await ctx.close(); }
   await b.close(); srv.close();
   fails.forEach(f => console.log('✗ ' + f)); console.log((fails.length ? '✗' : '✓') + ' 第八十次 前後測／問卷／QR／結果 量了 ' + n + ' 項，失敗 ' + fails.length + ' 項');

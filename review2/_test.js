@@ -5,7 +5,7 @@
 var $ = function (s) { return document.querySelector(s); };
 function qp(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; }
 var F = qp('f') === 'post' ? 'post' : 'pre', BACK = qp('back') === '1', BK = qp('back');   /* back：1 ＝ 回 寫 短文、2 ＝ 回 大廳、3 ＝ 回 作品牆（第八十四次）*/
-var FM = TD[F], ITEMS = FM.items, SVL = TSV.filter(function (x) { return F === 'post' || !x.po; });
+var FM = TD[F], ITEMS = FM.items, SVL = TSV.filter(function (x) { return !x.off && (F === 'post' || !x.po); });
 var T = { ids: [], who: 0, mode: 1, sv: {}, si: 0, ii: 0, ans: [], pts: [], t0: 0, recBest: [], wr: [] };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function scr(id) { [].forEach.call(document.querySelectorAll('.scr'), function (s) { s.classList.toggle('on', s.id === id); }); window.scrollTo(0, 0); }
@@ -54,7 +54,7 @@ function introGo() { if (T.__ck) return introGo0(); var ids = T.ids, left = [], 
 function introGo0() {
   var two = T.ids.length > 1;
   $('#iwho').textContent = two ? '👥 ' + T.ids[0] + ' ＋ ' + T.ids[1] : '🙋 ' + T.ids[0];
-  $('#isteps').innerHTML = (F === 'pre' ? '<div class="ist"><b>開始 學 Review 2 以前，先 做 兩件 小事</b>（約 10 分鐘）</div>' : '<div class="ist"><b>' + (BK === '3' ? '短文 寫完 了！' : 'Review 2 學完 了！') + '看看 自己 進步 多少</b>（約 12 分鐘）</div>') +
+  $('#isteps').innerHTML = (F === 'pre' ? '<div class="ist"><b>開始 學 Review 2 以前，先 做 兩件 小事</b>（約 6 分鐘）</div>' : '<div class="ist"><b>' + (BK === '3' ? '短文 寫完 了！' : 'Review 2 學完 了！') + '看看 自己 進步 多少</b>（約 12 分鐘）</div>') +
     '<div class="ist"><span class="n">①</span> 😊 我 的 英文 心情（' + SVL.length + ' 題）<small>沒有 對 錯，照 真心 選</small></div>' +
     '<div class="ist"><span class="n">②</span> 🎯 ' + (F === 'pre' ? '暖身' : '進步') + ' 挑戰（🎧 聽 ➜ 📖 讀 ➜ ⌨️ 打 ➜ 🎤 說）<small>' + (F === 'pre' ? '看看 你 現在 會 多少；不會 的 猜 一個 就好，' : '') + '老師 用來 看 你 進步 多少</small></div>' +
     (two ? '<div class="ist two">👥 兩個 人 <b>輪流</b>：🅰 ' + T.ids[0] + ' 先 做 完，再 把 平板 交給 🅱 ' + T.ids[1] + '（另一位 先 不要 看、不要 說 答案 喔）</div>' : '');
@@ -130,7 +130,7 @@ function wrCheck(v, t) { v = String(v).replace(/[‘’`´]/g, "'").replace(/\s+
   else { var a = body.replace(/\s+/g, ''), b = tw.join(''); cOther = a.length === b.length; for (var i = 1; cOther && i < b.length; i++) if (up(a.charAt(i)) !== up(b.charAt(i))) cOther = false; }
   var dot = /\.$/.test(v);
   return { c1: c1, cap: cOther, space: sp, word: lw, dot: dot, pts: (c1 ? 1 : 0) + (cOther ? 1 : 0) + (sp ? 1 : 0) + (lw ? 1 : 0) + (dot ? 1 : 0) }; }
-function wrGo() { if (T.lock) return; T.lock = 1; var x = ITEMS[T.ii], v = $('#winp').value, r = wrCheck(v, x.ans); rec(r.pts, r.pts / 5, v); $('#winp').blur(); setTimeout(nextIt, 300); }
+function wrGo() { if (T.lock) return; T.lock = 1; var x = ITEMS[T.ii], v = $('#winp').value, r = wrCheck(v, x.ans); rec(Math.round(r.pts / 5 * x.pts * 10) / 10, r.pts / 5, v); $('#winp').blur(); setTimeout(nextIt, 300); }
 /* 🎤 口說：不 先 播 正確 發音；最多 錄 2 次，取 比較 好 的 */
 var SP = { refs: {}, tries: 0, best: null, busy: 0 };
 var FOIL = ['my name is ken.', 'his name is lucky.', 'she can swim.', "he's brown.", 'i have a dog.'];
@@ -148,6 +148,7 @@ function spStop() { if (SP.busy !== 1) return; SP.busy = 2; $('#sres').innerHTML
   REC.stop(function (r) { var x = ITEMS[T.ii], k = akey(x.s); refOf(k, function (R) { var Fo = []; FOIL.concat(ITEMS.filter(function (i) { return i.type === 'sp' && i !== x; }).map(function (i) { return akey(i.s); })).forEach(function (f) { if (SP.refs[f] && f !== k) Fo.push(SP.refs[f]); });
     var s = REC.score(r, R, { text: x.s.replace(/[’]/g, "'"), foils: Fo }); SP.busy = 0; $('#sgo').disabled = false;
     if (s.silent) { $('#sres').innerHTML = '<div class="rmsg">👂 沒有 聽到 聲音，靠近 平板 再 大聲 一點，再 錄 一次（不 算 次數）</div>'; return; }
+    s.tot = Math.round(0.7 * s.pron + 0.3 * s.inton);   /* 第八十五次：寫 短文 改 80／20，前後測 維持 70／30（前測 已經 用 70／30 做 了，才 能 比）*/
     SP.tries++; if (!SP.best || s.tot > SP.best.tot) SP.best = s;
     var st = s.tot >= 90 ? '🌟🌟🌟' : s.tot >= 75 ? '🌟🌟' : '🌟';
     $('#sres').innerHTML = '<div class="sdone">✅ 錄好 了 ' + st + '<small>發音 ' + s.pron + '・語調 ' + s.inton + ' ➜ ' + s.tot + ' 分</small></div>';
@@ -163,7 +164,7 @@ function sum() { var P = { A: 0, B: 0, C: 0, D: 0 }, dSkip = 0;
   Object.keys(P).forEach(function (k) { P[k] = Math.round(P[k] * 10) / 10; });
   return { A: P.A, B: P.B, C: P.C, D: dSkip >= 2 ? null : P.D, tot: Math.round(tot), dSkip: dSkip }; }
 function finish() { var id = me(), r = sum(), sec = Math.round((Date.now() - T.t0) / 1000);
-  var rec2 = { A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot, ds: r.dSkip, ans: T.ans.map(function (v) { return v == null ? -1 : Math.round(v * 100) / 100; }), wr: T.wr.map(function (v, i) { return ITEMS[i].type === 'wr' ? String(v) : ''; }), sec: sec, t: Date.now() };
+  var rec2 = { v: 12, A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot, ds: r.dSkip, ans: T.ans.map(function (v) { return v == null ? -1 : Math.round(v * 100) / 100; }), wr: T.wr.map(function (v, i) { return ITEMS[i].type === 'wr' ? String(v) : ''; }), sec: sec, t: Date.now() };
   try { localStorage.setItem('r2t:' + F + ':' + id, JSON.stringify(rec2)); } catch (e) {} pClear();
   if (/^\d{5}$/.test(id)) {
     if (window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2t/' + id + '/' + F, rec2);

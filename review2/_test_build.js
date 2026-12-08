@@ -3,7 +3,7 @@
  * 量測：node review2/_verify_80b.js */
 const fs = require('fs'), path = require('path');
 const TDm = require('./_test_data.js');
-const TD = { pre: TDm.form('pre'), post: TDm.form('post') };
+const TD = { pre: TDm.form('pre'), post: TDm.form('post'), keep: TDm.KEEP };
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
 const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
 const SCORE = require('../score/_client.js').home(4, '../', 'school');
@@ -163,7 +163,7 @@ const qr = `<!DOCTYPE html>
 <div class="top"><a class="tb" href="index.html">⬅ Review 2 大廳</a><b style="font-size:22px">📱 Review 2 一鍵 QR Code</b><a class="tb" href="result.html">📊 結果</a></div>
 <div class="wrap"><div class="cards" id="cards"></div>
 <div class="note">📌 學生 掃 QR ➜ 打 班級＋座號（5 碼）➜ <b>不用 密碼</b> 直接 開始。兩人 一台：第二位 也 打 自己 的 5 碼，分數 各 算 各 的。<br>
-😊 問卷、🎯 前測：<b>放在 開始 寫 以前</b>（先 問卷 ➜ 再 前測，約 10 分鐘；兩人 一組 輪流 約 20 分鐘）；做過 的 人 不會 再 做（同 一台 平板 或 雲端 有 紀錄）。</div></div>
+😊 問卷、🎯 前測：<b>放在 開始 寫 以前</b>（先 問卷 ➜ 再 前測，約 6 分鐘；兩人 一組 輪流 約 12 分鐘）；做過 的 人 不會 再 做（同 一台 平板 或 雲端 有 紀錄）。</div></div>
 <div class="full" id="full" onclick="this.classList.remove('on')"><h2 id="ft"></h2><div class="qr" id="fq"></div><div class="u" id="fu"></div></div>
 <script>
 var PRE=localStorage.getItem('r2qrpre')!=='0';
@@ -208,65 +208,38 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 .dl{min-height:56px;border:0;border-radius:16px;background:#2BCB6C;color:#05301A;font-size:21px;font-weight:900;padding:4px 18px}
 .note{font-size:17px;color:#BFD3FF;line-height:1.5}
 .op{font-size:19px;line-height:1.6}
+.bx.hl{border-color:#FFD54A}.bx h3{color:#9BF5B8;font-size:21px;margin:12px 0 6px}
+.vd{background:#0E1533;border-radius:18px;padding:12px 16px;font-size:20px;font-weight:800;line-height:1.6}.vd .big{font-size:clamp(22px,2.8vh,30px)}.vd b{color:#FFD54A}
+.ok{color:#7CFFB2}.dn{color:#FFB4B4}.gy{color:#BFD3FF}.sm{font-size:16px;color:#BFD3FF;font-weight:600}
+.dmb{width:100%;max-width:900px;display:block}
+.qf{margin:8px 0 14px}.qf h3{margin:4px 0}.qf ol{font-size:19px;line-height:1.7;padding-left:1.6em}.qst{font-size:18px;background:#0E1533;border-radius:12px;padding:8px 12px}.pp{display:inline-block;background:#33407A;border-radius:8px;padding:0 8px;font-size:15px}
+.src p{margin:6px 0}.srct td{text-align:left;font-size:16px;vertical-align:top}.srct a{color:#7FDBFF;word-break:break-all}
 </style></head><body>
 <script src="../live/fb.js"></script>
 <script>@@LDB@@</script>
 <div class="top"><a class="tb" href="qr.html">⬅ QR Code</a><b style="font-size:22px">📊 Review 2 前後測＋英文 心情 問卷</b><span></span></div>
 <div class="wrap">
 <div class="bx"><h2>① 選 班級（可以 選 很多 班）</h2><div class="cls" id="cls"></div><div class="note" id="st">📶 讀取 中…</div></div>
-<div class="bx"><h2>② 🎯 前測 ➜ 後測</h2><div class="kpi" id="kpi"></div><div id="parts" class="ib" style="margin-top:12px"></div></div>
-<div class="bx"><h2>③ 每 一位（只有 號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div style="overflow:auto;margin-top:8px"><table id="tb"></table></div></div>
-<div class="bx"><h2>④ 每 一題 答對率（找 全班 要 再 教 的 地方）</h2><div id="items" class="ib"></div></div>
-<div class="bx"><h2>⑤ 😊 英文 心情 問卷（1～4 分，愈 高 愈 正向；反向 題 已經 轉 過）</h2><div id="sv" class="ib"></div><div class="note" id="alpha"></div></div>
+<div class="bx hl"><h2>② 🎯 學習 成效：有 沒有 進步？</h2><div id="v1"></div><h3>每 一 部分</h3><div id="parts" class="ib"></div>
+ <h3>每 一位（● 前測 ➜ ● 後測；綠 ＝ 進步、紅 ＝ 退步，進步 最多 的 在 上面）</h3><div id="dmb" style="overflow:auto"></div></div>
+<div class="bx hl"><h2>③ 😊 英語 學習 動機 和 興趣：有 沒有 提升？</h2><div id="v2"></div><div id="sv" class="ib"></div>
+ <h3>每 一位 的 動機（1～4）</h3><div id="dmb2" style="overflow:auto"></div><div class="note" id="alpha"></div></div>
+<div class="bx"><h2>④ 每 一位 的 數字（只有 號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div style="overflow:auto;margin-top:8px"><table id="tb"></table></div></div>
+<div class="bx"><h2>⑤ 📋 題目 和 答案</h2><div id="qa"></div></div>
 <div class="bx"><h2>⑥ ✏️ 學生 想 對 老師 說</h2><div id="op" class="op"></div></div>
+<div class="bx"><h2>⑦ 📚 怎麼 算、為什麼 可以 相信（出處＋網址）</h2><div class="note src">
+<p><b>看 法：</b>只 用「前測、後測 都 有 做」的 同 一批 學生 比（成對 比較）。<b>p &lt; .05</b> ＝ 進步 不 太 可能 是 運氣（統計 顯著）；<b>效果量 dz</b> ＝ 進步 有 多 大（0.2 小、0.5 中、0.8 大）；<b>進步 %</b> ＝ (後 − 前) ÷ 前。人數 少（一班 約 25 人）時 p 值 容易 不 顯著，請 同時 看 效果量 和 每 一位 的 圖。</p>
+<table class="srct"><tr><th>用 在 哪裡</th><th>出處</th><th>核對</th></tr>
+<tr><td>效果量 Cohen dz（成對）＝ 差 的 平均 ÷ 差 的 標準差；0.2／0.5／0.8 ＝ 小／中／大，而且「不要 死 板 解讀」</td><td>Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs. <i>Frontiers in Psychology, 4</i>, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863" target="_blank">https://doi.org/10.3389/fpsyg.2013.00863</a></td><td>✅ 打開 原文：0.2／0.5／0.8（Cohen 1988）原句 核對；dz 公式 只 核對 到 摘要</td></tr>
+<tr><td>問卷 信度 Cronbach α 建議 0.70～0.95；超過 0.90 可能 題目 重複、可以 縮短 題數；題數 太 少 α 會 偏 低</td><td>Tavakol, M., & Dennick, R. (2011). Making sense of Cronbach’s alpha. <i>International Journal of Medical Education, 2</i>, 53–55. <a href="https://doi.org/10.5116/ijme.4dfb.8dfd" target="_blank">https://doi.org/10.5116/ijme.4dfb.8dfd</a></td><td>✅ 打開 原文 PDF 核對</td></tr>
+<tr><td>題數 改變 時 信度 會 怎麼 變（縮短 題數 的 依據）：ρ* ＝ nρ ÷ (1 + (n−1)ρ)</td><td>Spearman (1910) <i>British Journal of Psychology, 3</i>, 271–295；Brown (1910) 同 刊 296–322。整理：<a href="https://en.wikipedia.org/wiki/Spearman%E2%80%93Brown_prediction_formula" target="_blank">Spearman–Brown prediction formula</a></td><td>✅ 核對 公式（維基 整理 頁；1910 原文 沒有 打開）</td></tr>
+<tr><td>成對 t 檢定、Wilcoxon 符號 等級 檢定（人數 少 的 保險）</td><td>統計 教科書 標準 方法（Wilcoxon, F. (1945). Individual comparisons by ranking methods. <i>Biometrics Bulletin, 1</i>(6), 80–83. <a href="https://doi.org/10.2307/3001968" target="_blank">https://doi.org/10.2307/3001968</a>）</td><td>⚠ 原文 沒有 打開 核對</td></tr>
+</table>
+<p>⚠ 誠實 說明：沒有 對照組，所以 只 能 說「學生 有 進步」，不能 說「進步 一定 是 因為 這 個 單元」（也 可能 是 練習 次數、題目 熟悉）。前後測 是 同構 平行 題（只 換 字），已經 盡量 減少「背 答案」。</p></div></div>
 </div>
 <script>var TD=${JSON.stringify(TD)},TSV=${JSON.stringify(TDm.SV)};</script>
-<script>
-var CL=['400','402','406','409','410'],SEL=JSON.parse(localStorage.getItem('r2rcls')||'["402"]'),DT={},DQ={};
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function clsUI(){document.getElementById('cls').innerHTML=CL.map(function(c){return '<button class="'+(SEL.indexOf(c)>=0?'on':'')+'" onclick="tog(\\''+c+'\\')">'+c+'</button>'}).join('')+'<input id="cx" placeholder="別 班（例 403）" onchange="if(/^4\\\\d\\\\d$/.test(this.value)){CL.push(this.value);tog(this.value)}">'}
-function tog(c){var i=SEL.indexOf(c);if(i>=0)SEL.splice(i,1);else SEL.push(c);localStorage.setItem('r2rcls',JSON.stringify(SEL));clsUI();load()}
-function load(){var st=document.getElementById('st');if(!LDB.on()){st.textContent='📶 雲端 資料庫 沒有 設定（現場任務 的 Firebase），讀不到';return}st.textContent='📶 讀取 中…';
- var k=0;DT={};DQ={};if(!SEL.length){paint();st.textContent='👆 選 一個 班';return}
- SEL.forEach(function(c){Promise.all([LDB.get('rooms/9'+c+'/r2t'),LDB.get('rooms/9'+c+'/r2q')]).then(function(v){Object.assign(DT,v[0]||{});Object.assign(DQ,v[1]||{});if(++k===SEL.length){paint();st.textContent='✅ 讀到 '+Object.keys(DT).length+' 人 的 前後測、'+Object.keys(DQ).length+' 人 的 問卷（'+new Date().toLocaleTimeString()+'）'}},function(){if(++k===SEL.length){paint();st.textContent='⚠ 有 一班 讀不到'}})})}
-function avg(a){a=a.filter(function(x){return x!=null&&!isNaN(x)});return a.length?a.reduce(function(s,x){return s+x},0)/a.length:null}
-function f1(x){return x==null?'—':(Math.round(x*10)/10)}
-function vr(a){var m=avg(a);return a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/(a.length-1)}
-/* Cronbach α（核心 8 題，前測、後測 各 算；只 用 8 題 都 有 答 的 人）*/
-function alpha(rows){var k=rows.length?rows[0].length:0;if(rows.length<3||k<2)return null;var it=[];for(var j=0;j<k;j++)it.push(rows.map(function(r){return r[j]}));var sv=it.reduce(function(s,c){return s+vr(c)},0),tv=vr(rows.map(function(r){return r.reduce(function(s,x){return s+x},0)}));return tv>0?k/(k-1)*(1-sv/tv):null}
-function svv(x,a){var v=a[x.k];return v==null?null:(x.rev?5-v:v)}
-function paint(){var ids=Object.keys(DT).sort(),pre=ids.filter(function(i){return DT[i].pre}),post=ids.filter(function(i){return DT[i].post}),both=ids.filter(function(i){return DT[i].pre&&DT[i].post});
- var g=both.map(function(i){return DT[i].post.tot-DT[i].pre.tot});
- document.getElementById('kpi').innerHTML='<div>前測 人數<b>'+pre.length+'</b></div><div>後測 人數<b>'+post.length+'</b></div><div>前測 平均<b>'+f1(avg(pre.map(function(i){return DT[i].pre.tot})))+'</b></div><div>後測 平均<b>'+f1(avg(post.map(function(i){return DT[i].post.tot})))+'</b></div><div>兩次 都 做（'+both.length+' 人）平均 進步<b>'+(g.length?(avg(g)>=0?'+':'')+f1(avg(g)):'—')+'</b></div><div>進步 的 人<b>'+g.filter(function(x){return x>0}).length+'</b></div>';
- document.getElementById('parts').innerHTML='<div></div><div class="leg"><i style="background:#8FA4D8"></i>前測 <i style="background:#FFD54A"></i>後測（每 部分 25 分）</div>'+[['A','🎧 A 聽'],['B','📖 B 讀'],['C','⌨️ C 打（大寫、空格、句點）'],['D','🎤 D 說（發音 70％＋語調 30％）']].map(function(p){var a=avg(pre.map(function(i){return DT[i].pre[p[0]]})),b=avg(post.map(function(i){return DT[i].post[p[0]]}));
-  return '<div>'+p[1]+'</div><div class="t"><i class="a" style="width:'+(a||0)*4+'%"></i><i class="b" style="width:'+(b||0)*4+'%"></i><span>'+f1(a)+' ➜ '+f1(b)+'</span></div>'}).join('');
- var h='<tr><th>號碼</th><th>前 A</th><th>前 B</th><th>前 C</th><th>前 D</th><th>前測</th><th>後 A</th><th>後 B</th><th>後 C</th><th>後 D</th><th>後測</th><th>進步</th></tr>';
- ids.forEach(function(i){var a=DT[i].pre||{},b=DT[i].post||{},d=(a.tot!=null&&b.tot!=null)?b.tot-a.tot:null;h+='<tr><td>'+esc(i)+'</td>'+['A','B','C','D'].map(function(k){return '<td>'+f1(a[k])+'</td>'}).join('')+'<td><b>'+f1(a.tot)+'</b></td>'+['A','B','C','D'].map(function(k){return '<td>'+f1(b[k])+'</td>'}).join('')+'<td><b>'+f1(b.tot)+'</b></td><td class="'+(d>0?'up':d<0?'dn':'')+'">'+(d==null?'—':(d>0?'+':'')+d)+'</td></tr>'});
- document.getElementById('tb').innerHTML=h;
- /* 每 一題 答對率 */
- var ih='<div></div><div class="leg"><i style="background:#8FA4D8"></i>前測 <i style="background:#FFD54A"></i>後測（同 一個 位置 的 平行 題）</div>';
- TD.pre.items.forEach(function(x,j){var y=TD.post.items[j],pa=avg(pre.map(function(i){var v=(DT[i].pre.ans||[])[j];return v<0?null:v})),pb=avg(post.map(function(i){var v=(DT[i].post.ans||[])[j];return v<0?null:v}));
-  var lab=function(x){return x.type==='lw'||x.type==='ls'?'聽「'+x.au+'」':x.type==='rd'?x.q:x.type==='wr'?x.ans:'唸「'+x.s+'」'};
-  ih+='<div>'+x.p+(j+1)+' '+esc(lab(x))+'<br><small style="color:#BFD3FF">後測：'+esc(lab(y))+'</small></div><div class="t"><i class="a" style="width:'+Math.round((pa||0)*100)+'%"></i><i class="b" style="width:'+Math.round((pb||0)*100)+'%"></i><span>'+(pa==null?'—':Math.round(pa*100)+'%')+' ➜ '+(pb==null?'—':Math.round(pb*100)+'%')+'</span></div>'});
- document.getElementById('items').innerHTML=ih;
- /* 問卷 */
- var qi=Object.keys(DQ),qp=qi.filter(function(i){return DQ[i].pre}),qq=qi.filter(function(i){return DQ[i].post});
- var sh='<div></div><div class="leg"><i style="background:#8FA4D8"></i>前（'+qp.length+' 人） <i style="background:#FFD54A"></i>後（'+qq.length+' 人）</div>';
- TSV.forEach(function(x){var a=x.po?null:avg(qp.map(function(i){return svv(x,DQ[i].pre.a||{})})),b=avg(qq.map(function(i){return svv(x,DQ[i].post.a||{})}));
-  sh+='<div>'+esc(x.d)+(x.rev?'（反向）':'')+(x.po?'（後測 才 問）':'')+'<br><small style="color:#BFD3FF">'+esc(x.t)+'</small></div><div class="t"><i class="a" style="width:'+((a||0)/4*100)+'%"></i><i class="b" style="width:'+((b||0)/4*100)+'%"></i><span>'+f1(a)+' ➜ '+f1(b)+'</span></div>'});
- document.getElementById('sv').innerHTML=sh;
- var core=TSV.filter(function(x){return !x.po}),rw=function(L,f){return L.map(function(i){var a=DQ[i][f].a||{};return core.map(function(x){return svv(x,a)})}).filter(function(r){return r.every(function(v){return v!=null})})};
- var ap=alpha(rw(qp,'pre')),aq=alpha(rw(qq,'post'));
- document.getElementById('alpha').innerHTML='📐 核心 8 題 內部 一致性 Cronbach α：前測 <b>'+(ap==null?'—（要 3 人 以上）':ap.toFixed(2))+'</b>、後測 <b>'+(aq==null?'—':aq.toFixed(2))+'</b>（≧ 0.70 ＝ 可以 接受；人數 少 的 時候 只 供 參考）';
- var op=[];qi.forEach(function(i){['pre','post'].forEach(function(f){if(DQ[i][f]&&DQ[i][f].o)op.push((f==='pre'?'前':'後')+'・'+esc(i)+'：'+esc(DQ[i][f].o))})});
- document.getElementById('op').innerHTML=op.length?op.join('<br>'):'（還 沒有）';window.__R={ap:ap,aq:aq,n:ids.length}}
-function csv(){var L=[['號碼','前A','前B','前C','前D','前測','後A','後B','後C','後D','後測','進步'].concat(TSV.map(function(x){return '前問卷_'+x.d}),TSV.map(function(x){return '後問卷_'+x.d}),['前_想說','後_想說'])];
- var ids=Object.keys(DT).concat(Object.keys(DQ)).filter(function(v,i,a){return a.indexOf(v)===i}).sort();
- ids.forEach(function(i){var a=(DT[i]||{}).pre||{},b=(DT[i]||{}).post||{},qa=(DQ[i]||{}).pre||{},qb=(DQ[i]||{}).post||{};
-  L.push([i,a.A,a.B,a.C,a.D,a.tot,b.A,b.B,b.C,b.D,b.tot,(a.tot!=null&&b.tot!=null)?b.tot-a.tot:''].concat(TSV.map(function(x){return svv(x,qa.a||{})}),TSV.map(function(x){return svv(x,qb.a||{})}),[qa.o||'',qb.o||'']))});
- var s='\\ufeff'+L.map(function(r){return r.map(function(v){v=v==null?'':String(v);return /[",\\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\\n');
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='Review2_前後測_問卷.csv';document.body.appendChild(a);a.click();a.remove();return s}
-clsUI();load();
+<script>@@R85@@
 </script></body></html>`;
-W('result.html', res.replace('@@LDB@@', () => LDB));
+W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8')));
 console.log('test／qr／result ok：前測 ' + TD.pre.items.length + ' 題、後測 ' + TD.post.items.length + ' 題、問卷 ' + TDm.SV.length + ' 題');
+require('./_andika.js')();

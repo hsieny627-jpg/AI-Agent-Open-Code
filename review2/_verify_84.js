@@ -40,7 +40,7 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     await p.reload(); await p.waitForTimeout(600); await p.evaluate(() => RULES.show = (k, n, f) => f()); await p.click('#igo'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => !!document.querySelector('#sv.on') && T.si === 3 && T.sv.int === 4), tag + ' 問卷 沒有 接著 第 4 題（' + (await p.evaluate(() => T.si)) + '）');
     ok(/接著 上次/.test(await p.evaluate(() => (document.querySelector('.r2toast') || {}).textContent || '')), tag + ' 問卷 接著 做 沒有 提示');
-    for (let i = 3; i < 8; i++) { await p.click('.face[data-v="3"]'); await p.waitForTimeout(450); }
+    for (let i = 3; i < 6; i++) { await p.click('.face[data-v="3"]'); await p.waitForTimeout(450); }
     await p.click('#svo .big'); await p.waitForTimeout(200); await p.click('#tin .big'); await p.waitForTimeout(300);
     for (let k = 0; k < 3; k++) { const x = await p.evaluate(() => ITEMS[T.ii]); await p.click('.opt[data-w="' + x.o[0] + '"]'); await p.waitForTimeout(550); }
     ok(await p.evaluate(() => !!(__MEM.rooms && __MEM.rooms['9402'].r2p['40201'].pre.ii === 3)), tag + ' 進度 沒有 存 到 Firebase');
@@ -82,11 +82,11 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     ok(await p.isVisible('#r2res') && /第 5 句/.test(await p.textContent('#r2res')), tag + ' 別 台 平板 存 的 沒有 問');
     await p.click('#r2rgo'); await p.waitForTimeout(400); ok(await p.evaluate(() => ST.li === 4 && ST.ch.pet === 'dog' && !!document.querySelector('#type.on')), tag + ' 別 台 平板 接著 做 不對');
     /* ⑤ 丙：送出 作品 ➜ 作品牆 ＝ 先 後測 */
-    await p.evaluate(() => { ST.ids = ['40205']; r2Wall(); }); await p.waitForURL(/test\.html\?f=post&back=3&ids=40205/, { timeout: 5000 }).catch(() => ok(0, tag + ' 作品牆 前 沒有 去 後測：' + p.url()));
+    await p.evaluate(() => { localStorage.setItem('r2x:40205', '1'); ST.ids = ['40205']; r2Wall(); }); await p.waitForURL(/test\.html\?f=post&back=3&ids=40205/, { timeout: 5000 }).catch(() => ok(0, tag + ' 作品牆 前 沒有 去 後測：' + p.url()));
     await p.waitForTimeout(500); ok(/短文 寫完 了/.test(await p.textContent('#isteps')), tag + ' 後測 開場 沒 說 短文 寫完');
     await p.evaluate(() => RULES.show = (k, n, f) => f()); await p.click('#igo'); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => SVL.length === 13), tag + ' 後測 問卷 不是 13 題');
-    for (let i = 0; i < 13; i++) { await p.click('.face[data-v="4"]'); await p.waitForTimeout(430); } await p.click('#svo .big'); await p.waitForTimeout(200); await p.click('#tin .big'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => SVL.length === 9), tag + ' 後測 問卷 不是 9 題');
+    for (let i = 0; i < 9; i++) { await p.click('.face[data-v="4"]'); await p.waitForTimeout(430); } await p.click('#svo .big'); await p.waitForTimeout(200); await p.click('#tin .big'); await p.waitForTimeout(300);
     await toEnd(); ok(/作品牆/.test(await p.textContent('#dnext')), tag + ' 後測 做完 按鈕 不是 回 作品牆');
     await p.click('#dnext'); await p.waitForURL(/story\.html#wall/, { timeout: 4000 }).catch(() => ok(0, tag + ' 後測 做完 沒有 回 作品牆'));
     await p.waitForTimeout(500); ok(await p.isVisible('#wall'), tag + ' 沒有 打開 作品牆');

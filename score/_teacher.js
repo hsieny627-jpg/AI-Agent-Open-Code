@@ -658,7 +658,7 @@ ${CERCSS}
  <!-- 2026-10-16 老師 C 組第 9 題 甲：上面一條（年級、Excel、⚙ 更多）、篩選縮成一行、大數字只留名字（說明收進〔❓〕）、分頁上面紅色數字 -->
  <div class="top bar1"><a class="thome" href="../index.html" title="回到 教師 總首頁">🏠 <span class="lvsm">回 </span>總首頁</a><h1>老師看板</h1>
   <span class="grp" id="fg"><button data-g="3" class="on">三年級</button><button data-g="4">四年級</button></span><span class="sp"></span>
-  <a class="lvgo" href="../live/host.html" target="_blank" rel="noopener">⚡ <span class="lvsm">開 </span><span class="lvlg">現場任務 </span>大螢幕</a><button id="lvqr" class="lvq" title="現場遊戲 QR Code">📱<span class="lvsm2"> <span class="lvsm">現場 </span>QR</span></button><button id="dl">⬇ Excel</button><span class="mwrap"><button id="more" aria-expanded="false">⚙ 更多</button>
+  <a class="lvgo" href="../live/host.html" target="_blank" rel="noopener">⚡ <span class="lvsm">開 </span><span class="lvlg">現場任務 </span>大螢幕</a><a class="lvgo" id="r2go" style="background:linear-gradient(#5BC0EB,#1F6FB2);box-shadow:0 0 0 3px #0B2E55" href="../review2/teacher.html" target="_blank" rel="noopener">🐾<span class="lvsm"> Review 2</span></a><button id="lvqr" class="lvq" title="現場遊戲 QR Code">📱<span class="lvsm2"> <span class="lvsm">現場 </span>QR</span></button><button id="dl">⬇ Excel</button><span class="mwrap"><button id="more" aria-expanded="false">⚙ 更多</button>
   <div id="morep" hidden><button id="rf">🔄 重新整理</button><span id="zm"><button id="zo" aria-label="字變小">A－</button><button id="zi" aria-label="字變大">A＋</button></span><button id="out">👋 登出</button></div></span></div>
  <div class="top fline"><span class="fic">🔎</span>
   <select id="fc" aria-label="班級"></select><i>·</i>

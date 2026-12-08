@@ -1,0 +1,40 @@
+/* 第八十五次：每 人 錄 6 句 的 進度、80 分 門檻、📸 寵物 照片 卡（class 一律 r85 開頭，不 撞名）*/
+.r85p{display:flex;flex-direction:column;gap:6px;width:100%;align-items:center}
+.r85r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.r85c{min-width:52px;height:46px;border-radius:12px;background:#1B2550;color:#BFD3FF;font-weight:900;font-size:22px;display:inline-flex;align-items:center;justify-content:center;border:3px solid #33407A}
+.r85c.ok{background:#1E7A45;color:#fff;border-color:#9BF5B8}.r85c.lo{background:#8A5A00;color:#fff;border-color:#FFD54A}
+.r85c.cur{border-color:#FF8DC0;box-shadow:0 0 14px #FF8DC0;animation:r85b 1s ease-in-out infinite}@keyframes r85b{50%{transform:scale(1.1)}}
+.r85a{font-weight:900;font-size:20px;color:#FFE38A;padding:4px 10px;border-radius:12px;background:#2A1E00}.r85a.ok{color:#05301A;background:#9BF5B8}
+.r85g{display:flex;flex-direction:column;gap:12px;align-items:center;width:min(100%,900px)}
+.r85gt{font-size:clamp(22px,3vh,30px);font-weight:900;color:#FFE38A;text-align:center;line-height:1.4}
+.r85gl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;background:#141C3F;border-radius:20px;padding:10px 16px;font-size:22px;font-weight:800;color:#fff}
+.r85m{position:relative;width:220px;height:26px;border-radius:13px;background:#33407A;overflow:visible}.r85m i{position:absolute;left:0;top:0;bottom:0;border-radius:13px;background:linear-gradient(90deg,#FFB300,#FFD54A);animation:r85f 1.4s ease-out}
+.r85m b{position:absolute;top:-6px;bottom:-6px;width:4px;background:#9BF5B8;border-radius:2px}.r85m b:after{content:'80';position:absolute;top:-24px;left:-10px;font-size:16px;color:#9BF5B8}
+@keyframes r85f{from{width:0}}
+.r85send{font-size:22px}
+/* 📸 照片 卡 */
+.r85ph{position:relative;width:100%;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#0B1026;box-shadow:0 0 0 5px var(--c1,#FFD54A),0 0 26px 6px var(--c2,#FFD54A)}
+.r85ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08) contrast(1.04)}
+.r85ph:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 110%,transparent 55%,rgba(0,0,0,.45));mix-blend-mode:multiply}
+.r85n{position:absolute;z-index:2;left:50%;bottom:9%;transform:translateX(-50%);background:rgba(8,12,30,.82);color:#fff;font-weight:900;font-size:clamp(18px,4.2cqw,30px);padding:4px 18px;border-radius:999px;border:3px solid var(--c1,#FFD54A);white-space:nowrap;font-family:Andika,sans-serif}
+.r85k{position:absolute;z-index:2;top:4%;font-size:clamp(26px,9cqw,52px);background:rgba(8,12,30,.7);border-radius:50%;width:1.6em;height:1.6em;display:flex;align-items:center;justify-content:center;border:3px solid var(--c1,#FFD54A)}
+.r85k.r85l{left:4%}.r85k.r85c2{right:4%}
+.r85cr{position:absolute;z-index:2;right:4px;bottom:3px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:6px;text-decoration:none;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r85ph .r85e{font-size:140px;display:flex;align-items:center;justify-content:center;height:100%}
+.r85lock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 0 4px #555;color:#BFD3FF;background:repeating-linear-gradient(45deg,#141C3F,#141C3F 14px,#1B2550 14px,#1B2550 28px)}
+.r85lock span{font-size:72px}.r85lock small{font-size:18px;font-weight:800;text-align:center}
+.card .im{container-type:inline-size}
+
+/* 第八十五次：18 種 特效 也 一個 畫面 放得下（按鈕 小一點：圖示 在 上、名字 在 下）*/
+#fx h2{margin:2px 0;font-size:clamp(24px,3.4vh,32px)}#fx .who{margin:0}
+#fx .r2fp{grid-template-columns:repeat(6,1fr);gap:6px}
+#fx .r2fb{min-height:54px;flex-direction:column;gap:0;font-size:clamp(14px,1.8vh,17px);line-height:1.15;border-width:2px;border-radius:14px;padding:3px 2px}
+#fx .r2fb span{font-size:1.35em}#fx .r2fb small{font-size:.75em}
+#fx .r2fst{width:min(100%,980px,calc((100vh - 520px) * 16 / 10))}
+#fx #fxok{min-height:64px;margin-top:2px}
+@media (orientation:landscape){
+  #fx.scr{padding-top:clamp(56px,7.5vh,76px);gap:6px}
+  #fx .r2frow .r2fst{width:min(62vw,calc((100vh - 300px) * 16 / 10))}
+  #fx .r2frow .r2fp{grid-template-columns:repeat(3,1fr);width:min(34vw,440px)}
+  #fx .r2fb{min-height:0;height:calc((100vh - 360px) / 6 - 6px);max-height:72px}
+}

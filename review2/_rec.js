@@ -1,5 +1,5 @@
 /* review2/_rec.js — 🎤 錄音 ＋ 發音／語調 計分（2026-12-07 第八十次；只寫 ES5，iPad iOS 14 也 能 跑）
- * 老師：「聆聽 該句 正確 發音 之後 進行 錄音；發音 70%＋語調 30% ＝ 該句 總分（百分制）」。
+ * 老師：「聆聽 該句 正確 發音 之後 進行 錄音；發音 70%＋語調 30% ＝ 該句 總分（百分制）」。2026-12-08 第八十五次 老師 改：發音 80%＋語調 20%。
  * ● 錄音 只 在 平板 上 分析，聲音 檔 不 存、不 上傳。
  * ● 發音：① 聲音 特徵 比對（MFCC＋DTW；跟 網站 的 正確 發音 比，平板 自己 算）
  *         ② 平板 有 語音 辨識（webkitSpeechRecognition：iPad Safari、Chrome）＝ 再 看 每 個 字 有沒有 被 聽 出來（辨識 由 Apple／Google 服務 做）
@@ -161,7 +161,7 @@ var REC = (function () {
     out.onTask = out.wm != null ? out.wm >= 50 : out.ac >= 35;
     out.pron = Math.round(out.wm != null ? (out.onTask ? 70 + 30 * (0.6 * out.wm + 0.4 * out.ac) / 100 : Math.min(69, lift(out.pron))) : lift(out.pron));
     out.inton = Math.round(out.onTask ? 70 + 0.3 * out.inton : out.inton * 0.6);
-    out.tot = Math.round(0.7 * out.pron + 0.3 * out.inton); return out;
+    out.tot = Math.round(0.8 * out.pron + 0.2 * out.inton); return out;
   }
   /* 聽 自己：PCM ➜ WAV 網址 */
   function wav(rec) { var x = rec.pcm, sr = rec.sr, n = x.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), i, w = function (o, s) { for (var k = 0; k < s.length; k++) v.setUint8(o + k, s.charCodeAt(k)); };

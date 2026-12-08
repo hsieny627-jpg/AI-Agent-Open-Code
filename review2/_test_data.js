@@ -11,6 +11,7 @@ const PIC = {   /* 圖：寵物、喜歡 的 東西、會 做 的 事（不 用 
 const COL = { red: '#E53935', blue: '#1E88E5', green: '#43A047', yellow: '#FDD835', purple: '#8E24AA', orange: '#FB8C00', pink: '#F48FB1', brown: '#8D5524', black: '#222', white: '#FAFAFA', gray: '#9E9E9E' };
 /* type：lw 聽 字 選 圖（3 分）、ls 聽 句子 選 圖（5 分）、rd 讀 短文 回答（5 分）、wr 照 規則 打 句子（5 分）、sp 唸 句子（12.5 分）
  * o ＝ 選項（第一個 ＝ 正確，畫面 上 會 打亂）；c:1 ＝ 顏色 方塊 */
+const KEEP = [0, 3, 5, 6, 7, 9, 11, 12, 14, 15, 17, 18];
 function form(f) {
   const P = f === 'pre';
   const lw = (w, o, c) => ({ p: 'A', type: 'lw', au: w, o: o, c: c ? 1 : 0, pts: 3 });
@@ -37,7 +38,11 @@ function form(f) {
     : [wr(['my', 'name', 'is', 'ken'], 'My name is Ken.'), wr(['i', 'have', 'a', 'dog'], 'I have a dog.'), wr(['he’s', 'blue'], 'He’s blue.'),
     wr(['she', 'likes', 'balls'], 'She likes balls.'), wr(['her', 'name', 'is', 'coco'], 'Her name is Coco.')];
   const D = P ? [sp('I have a rabbit.', 'rabbit'), sp('She likes carrots.', 'carrots')] : [sp('I have a turtle.', 'turtle'), sp('He likes worms.', 'worms')];
-  return { story: story, items: A.concat(B, C, D) };
+  /* 第八十五次（老師 選 A）：19 ➜ 12 題（A 聽 4、B 讀 3、C 打 3、D 說 2；四 部分 還是 各 25 分）。
+   * 留下 的 題目 ＝ 舊 題 的 第 KEEP 題（oi ＝ 舊 題號）：已經 做過 19 題 前測 的 班，分析 時 只 比 這 12 題（同 一批 題 前後 比，公平）。
+   * 挑 題 的 原則：四 部分 都 留（內容 效度）、每 個 句型 至少 一題（寵物／顏色／喜歡／會）、留 鑑別 力 高 的 句子 層次 題（聽 句子、讀 短文、打 句子），刪 跟 別 題 重複 的 單字 題。 */
+  const ALL = A.concat(B, C, D), PTS = [5, 5, 7.5, 7.5, 8, 8, 9, 8, 8, 9, 12.5, 12.5];
+  return { story: story, items: KEEP.map((oi, j) => Object.assign({}, ALL[oi], { oi: oi, pts: PTS[j] })), all19: ALL.length };
 }
 /* 😊 英語 學習 動機 問卷（四點 量表：😄 4 非常 同意、🙂 3 同意、😐 2 不 同意、😟 1 非常 不 同意；rev:1 ＝ 反向 題，分析 時 5−分數）
  * 核心 8 題 前測、後測 都 問（才 能 比 前後）；po:1 ＝ 後測 才 問（Review 2 的 學習 經驗，前測 還 沒 用 過）。
@@ -57,4 +62,7 @@ const SV = [
   { k: 'pair', d: '合作', t: '跟 同學 一起 完成，讓 我 學得 更 好。', po: 1 },
   { k: 'art', d: '作品', t: '看到 自己 的 寵物 圖 和 作品牆，我 更 想 寫 英文。', po: 1 }
 ];
-module.exports = { form, SV, PIC, COL };
+/* 第八十五次：問卷 核心 8 ➜ 6 題（留 興趣、自信、口說、書寫、堅持、反向 焦慮；刪 閱讀、安全感），後測 多 問 的 5 ➜ 3 題（留 錄音 分析、合作、作品；刪 操作、提醒）。
+ * 刪掉 的 題目 標 off:1（舊 資料 還 看得到，分析 不 算）。 */
+['rd', 'sel', 'qr', 'hint'].forEach(k => { SV.find(x => x.k === k).off = 1; });
+module.exports = { form, SV, PIC, COL, KEEP };

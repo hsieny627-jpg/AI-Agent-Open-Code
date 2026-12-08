@@ -1,0 +1,155 @@
+{
+ "cat": [
+  {
+   "f": "cat_1.jpg",
+   "title": "6311e3f7-5533-4cb7-9e54-9f71c8ef2c67",
+   "by": "sabianmaggy",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/40765798@N00/2384316081",
+   "name": "Maggy Cat"
+  },
+  {
+   "f": "cat_2.jpg",
+   "title": "8411638e-c6ce-4f22-a0c0-9221795e3139",
+   "by": "Lilachd",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/21593523@N04/3102495594",
+   "name": "Somebody Else's Cat"
+  },
+  {
+   "f": "cat_3.jpg",
+   "title": "8c0cb3a3-fae7-4e2f-8b78-4f7432b5095a",
+   "by": "A.Davey",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/40595948@N00/3506006424",
+   "name": "Lucy the Cat - April 24, 2009"
+  },
+  {
+   "f": "cat_4.jpg",
+   "title": "22634ea7-0e97-46e1-a1e5-08238a97846a",
+   "by": "zaimoku_woodpile",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/11250735@N07/8560837255",
+   "name": "Cats in the Spring"
+  },
+  {
+   "f": "cat_5.jpg",
+   "title": "7a99b62c-4c90-4f0c-a9e9-ef198c441b34",
+   "by": "Uriel 1998",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/21369563@N00/3554866769",
+   "name": "Cat in My Hat"
+  },
+  {
+   "f": "cat_6.jpg",
+   "title": "ba736956-65b7-4c10-99ce-ba58d9b3b259",
+   "by": "malfet_",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/74504731@N00/1413379559",
+   "name": "Tabby cat"
+  }
+ ],
+ "dog": [
+  {
+   "f": "dog_p1.jpg",
+   "title": "pexels-1490908",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/1490908/",
+   "name": ""
+  },
+  {
+   "f": "dog_p2.jpg",
+   "title": "pexels-356378",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/356378/",
+   "name": ""
+  },
+  {
+   "f": "dog_p3.jpg",
+   "title": "pexels-58997",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/58997/",
+   "name": ""
+  },
+  {
+   "f": "dog_p4.jpg",
+   "title": "pexels-2253275",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2253275/",
+   "name": ""
+  },
+  {
+   "f": "dog_p5.jpg",
+   "title": "pexels-1805164",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/1805164/",
+   "name": ""
+  },
+  {
+   "f": "dog_p6.jpg",
+   "title": "pexels-3361739",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/3361739/",
+   "name": ""
+  }
+ ],
+ "fish": [
+  {
+   "f": "fish_1.jpg",
+   "title": "96f6f770-eac1-488c-8abb-16bee7bcc874",
+   "by": "Mike Johnston",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/30412942@N00/65896352",
+   "name": "Georgia Aquarium Fish"
+  },
+  {
+   "f": "fish_2.jpg",
+   "title": "ce356fc9-399f-4a19-a5e7-296f4ef70d46",
+   "by": "david.torcivia",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/23643241@N05/3310995966",
+   "name": "Aquarium Fish"
+  },
+  {
+   "f": "fish_3.jpg",
+   "title": "ea5a70a6-b823-4182-b6e2-4709f8e9fff0",
+   "by": "Jangra Works",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/46488122@N05/15711912158",
+   "name": "Aquarium Fishes On Flow Shot#1"
+  },
+  {
+   "f": "fish_6.jpg",
+   "title": "87be1e7e-c875-4446-9e87-66f8594a6d38",
+   "by": "Oh-Barcelona.com",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/33831399@N04/4681040767",
+   "name": "Barcelona Aquarium fishes"
+  }
+ ],
+ "turtle": [],
+ "puppy": [
+  {
+   "f": "puppy_p1.jpg",
+   "title": "pexels-1108099",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/1108099/",
+   "name": ""
+  },
+  {
+   "f": "puppy_p2.jpg",
+   "title": "pexels-2023384",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2023384/",
+   "name": ""
+  }
+ ]
+}

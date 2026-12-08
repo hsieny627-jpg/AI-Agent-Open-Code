@@ -27,3 +27,4 @@ console.log('Review 2 字卡 語音：電腦 ' + r.total + ' 句（這次 新做
 require('../../sentences/_build_cards');
 /* 2026-12-07 第七十九次 老師：Review 2 登入 不用 密碼 */
 { const ip = path.join(__dirname, 'index.html'); let h = fs.readFileSync(ip, 'utf8'); if (!/<body[^>]*>/.test(h)) throw new Error('沒有 body'); if (h.indexOf('SCNOPW') < 0) h = h.replace(/<body([^>]*)>/, '<body$1><script>window.SCNOPW=1</script>'); fs.writeFileSync(ip, h); }
+require('../_andika.js')();

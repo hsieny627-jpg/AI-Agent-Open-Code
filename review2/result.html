@@ -42,7 +42,13 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 .dl{min-height:56px;border:0;border-radius:16px;background:#2BCB6C;color:#05301A;font-size:21px;font-weight:900;padding:4px 18px}
 .note{font-size:17px;color:#BFD3FF;line-height:1.5}
 .op{font-size:19px;line-height:1.6}
-</style></head><body>
+.bx.hl{border-color:#FFD54A}.bx h3{color:#9BF5B8;font-size:21px;margin:12px 0 6px}
+.vd{background:#0E1533;border-radius:18px;padding:12px 16px;font-size:20px;font-weight:800;line-height:1.6}.vd .big{font-size:clamp(22px,2.8vh,30px)}.vd b{color:#FFD54A}
+.ok{color:#7CFFB2}.dn{color:#FFB4B4}.gy{color:#BFD3FF}.sm{font-size:16px;color:#BFD3FF;font-weight:600}
+.dmb{width:100%;max-width:900px;display:block}
+.qf{margin:8px 0 14px}.qf h3{margin:4px 0}.qf ol{font-size:19px;line-height:1.7;padding-left:1.6em}.qst{font-size:18px;background:#0E1533;border-radius:12px;padding:8px 12px}.pp{display:inline-block;background:#33407A;border-radius:8px;padding:0 8px;font-size:15px}
+.src p{margin:6px 0}.srct td{text-align:left;font-size:16px;vertical-align:top}.srct a{color:#7FDBFF;word-break:break-all}
+</style><style id="r2andika">@font-face{font-family:Andika;src:url(../words/fonts/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}</style></head><body>
 <script src="../live/fb.js"></script>
 <script>/* live/_db.js — ⚡ 現場任務的「即時資料庫」：Firebase Realtime Database（老師 C8 第 16 題：Firebase）。只寫 ES5（iPad iOS 14）。
    網址在 live/fb.js 的 window.LIVE_DB（空白 ＝ 現場任務關著）。量測（live/_verify.js）：LIVE_DB 指到量測自己開的假伺服器，**絕對不連真的 Firebase**。
@@ -82,57 +88,137 @@ var LDB=(function(){
 <div class="top"><a class="tb" href="qr.html">⬅ QR Code</a><b style="font-size:22px">📊 Review 2 前後測＋英文 心情 問卷</b><span></span></div>
 <div class="wrap">
 <div class="bx"><h2>① 選 班級（可以 選 很多 班）</h2><div class="cls" id="cls"></div><div class="note" id="st">📶 讀取 中…</div></div>
-<div class="bx"><h2>② 🎯 前測 ➜ 後測</h2><div class="kpi" id="kpi"></div><div id="parts" class="ib" style="margin-top:12px"></div></div>
-<div class="bx"><h2>③ 每 一位（只有 號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div style="overflow:auto;margin-top:8px"><table id="tb"></table></div></div>
-<div class="bx"><h2>④ 每 一題 答對率（找 全班 要 再 教 的 地方）</h2><div id="items" class="ib"></div></div>
-<div class="bx"><h2>⑤ 😊 英文 心情 問卷（1～4 分，愈 高 愈 正向；反向 題 已經 轉 過）</h2><div id="sv" class="ib"></div><div class="note" id="alpha"></div></div>
+<div class="bx hl"><h2>② 🎯 學習 成效：有 沒有 進步？</h2><div id="v1"></div><h3>每 一 部分</h3><div id="parts" class="ib"></div>
+ <h3>每 一位（● 前測 ➜ ● 後測；綠 ＝ 進步、紅 ＝ 退步，進步 最多 的 在 上面）</h3><div id="dmb" style="overflow:auto"></div></div>
+<div class="bx hl"><h2>③ 😊 英語 學習 動機 和 興趣：有 沒有 提升？</h2><div id="v2"></div><div id="sv" class="ib"></div>
+ <h3>每 一位 的 動機（1～4）</h3><div id="dmb2" style="overflow:auto"></div><div class="note" id="alpha"></div></div>
+<div class="bx"><h2>④ 每 一位 的 數字（只有 號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div style="overflow:auto;margin-top:8px"><table id="tb"></table></div></div>
+<div class="bx"><h2>⑤ 📋 題目 和 答案</h2><div id="qa"></div></div>
 <div class="bx"><h2>⑥ ✏️ 學生 想 對 老師 說</h2><div id="op" class="op"></div></div>
+<div class="bx"><h2>⑦ 📚 怎麼 算、為什麼 可以 相信（出處＋網址）</h2><div class="note src">
+<p><b>看 法：</b>只 用「前測、後測 都 有 做」的 同 一批 學生 比（成對 比較）。<b>p &lt; .05</b> ＝ 進步 不 太 可能 是 運氣（統計 顯著）；<b>效果量 dz</b> ＝ 進步 有 多 大（0.2 小、0.5 中、0.8 大）；<b>進步 %</b> ＝ (後 − 前) ÷ 前。人數 少（一班 約 25 人）時 p 值 容易 不 顯著，請 同時 看 效果量 和 每 一位 的 圖。</p>
+<table class="srct"><tr><th>用 在 哪裡</th><th>出處</th><th>核對</th></tr>
+<tr><td>效果量 Cohen dz（成對）＝ 差 的 平均 ÷ 差 的 標準差；0.2／0.5／0.8 ＝ 小／中／大，而且「不要 死 板 解讀」</td><td>Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs. <i>Frontiers in Psychology, 4</i>, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863" target="_blank">https://doi.org/10.3389/fpsyg.2013.00863</a></td><td>✅ 打開 原文：0.2／0.5／0.8（Cohen 1988）原句 核對；dz 公式 只 核對 到 摘要</td></tr>
+<tr><td>問卷 信度 Cronbach α 建議 0.70～0.95；超過 0.90 可能 題目 重複、可以 縮短 題數；題數 太 少 α 會 偏 低</td><td>Tavakol, M., & Dennick, R. (2011). Making sense of Cronbach’s alpha. <i>International Journal of Medical Education, 2</i>, 53–55. <a href="https://doi.org/10.5116/ijme.4dfb.8dfd" target="_blank">https://doi.org/10.5116/ijme.4dfb.8dfd</a></td><td>✅ 打開 原文 PDF 核對</td></tr>
+<tr><td>題數 改變 時 信度 會 怎麼 變（縮短 題數 的 依據）：ρ* ＝ nρ ÷ (1 + (n−1)ρ)</td><td>Spearman (1910) <i>British Journal of Psychology, 3</i>, 271–295；Brown (1910) 同 刊 296–322。整理：<a href="https://en.wikipedia.org/wiki/Spearman%E2%80%93Brown_prediction_formula" target="_blank">Spearman–Brown prediction formula</a></td><td>✅ 核對 公式（維基 整理 頁；1910 原文 沒有 打開）</td></tr>
+<tr><td>成對 t 檢定、Wilcoxon 符號 等級 檢定（人數 少 的 保險）</td><td>統計 教科書 標準 方法（Wilcoxon, F. (1945). Individual comparisons by ranking methods. <i>Biometrics Bulletin, 1</i>(6), 80–83. <a href="https://doi.org/10.2307/3001968" target="_blank">https://doi.org/10.2307/3001968</a>）</td><td>⚠ 原文 沒有 打開 核對</td></tr>
+</table>
+<p>⚠ 誠實 說明：沒有 對照組，所以 只 能 說「學生 有 進步」，不能 說「進步 一定 是 因為 這 個 單元」（也 可能 是 練習 次數、題目 熟悉）。前後測 是 同構 平行 題（只 換 字），已經 盡量 減少「背 答案」。</p></div></div>
 </div>
-<script>var TD={"pre":{"story":{"t":"About My Hamster","s":["My name is Amy.","I have a hamster.","Her name is Mimi.","She’s brown.","She likes seeds.","She can climb."]},"items":[{"p":"A","type":"lw","au":"rabbit","o":["rabbit","turtle","cat","bird"],"c":0,"pts":3},{"p":"A","type":"lw","au":"carrots","o":["carrots","cookies","apples","bones"],"c":0,"pts":3},{"p":"A","type":"lw","au":"dance","o":["dance","sing","swim","read"],"c":0,"pts":3},{"p":"A","type":"lw","au":"yellow","o":["yellow","orange","green","pink"],"c":1,"pts":3},{"p":"A","type":"lw","au":"bird","o":["bird","fish","frog","dog"],"c":0,"pts":3},{"p":"A","type":"ls","au":"She can sing.","o":["sing","read","dance","swim"],"pts":5},{"p":"A","type":"ls","au":"He likes apples.","o":["apples","bananas","eggs","cookies"],"pts":5},{"p":"B","type":"rd","q":"What is Amy’s pet?","zh":"Amy 養 什麼？","o":["hamster","rabbit","turtle","dog"],"k":"pic","pts":5},{"p":"B","type":"rd","q":"What is her name?","zh":"牠 叫 什麼 名字？","o":["Mimi","Momo","Max","Coco"],"k":"txt","pts":5},{"p":"B","type":"rd","q":"What color is she?","zh":"牠 是 什麼 顏色？","o":["brown","black","orange","gray"],"k":"col","pts":5},{"p":"B","type":"rd","q":"What does she like?","zh":"牠 喜歡 什麼？","o":["seeds","bones","apples","bugs"],"k":"pic","pts":5},{"p":"B","type":"rd","q":"What can she do?","zh":"牠 會 做 什麼？","o":["climb","swim","fly","sing"],"k":"pic","pts":5},{"p":"C","type":"wr","tiles":["my","name","is","amy"],"ans":"My name is Amy.","pts":5},{"p":"C","type":"wr","tiles":["i","have","a","cat"],"ans":"I have a cat.","pts":5},{"p":"C","type":"wr","tiles":["she’s","yellow"],"ans":"She’s yellow.","pts":5},{"p":"C","type":"wr","tiles":["he","likes","fish"],"ans":"He likes fish.","pts":5},{"p":"C","type":"wr","tiles":["his","name","is","max"],"ans":"His name is Max.","pts":5},{"p":"D","type":"sp","s":"I have a rabbit.","pic":"rabbit","pts":12.5},{"p":"D","type":"sp","s":"She likes carrots.","pic":"carrots","pts":12.5}]},"post":{"story":{"t":"About My Parrot","s":["My name is Leo.","I have a parrot.","His name is Kiki.","He’s green.","He likes bananas.","He can talk."]},"items":[{"p":"A","type":"lw","au":"turtle","o":["turtle","rabbit","cat","bird"],"c":0,"pts":3},{"p":"A","type":"lw","au":"bones","o":["bones","cookies","apples","carrots"],"c":0,"pts":3},{"p":"A","type":"lw","au":"swim","o":["swim","sing","dance","read"],"c":0,"pts":3},{"p":"A","type":"lw","au":"purple","o":["purple","pink","blue","red"],"c":1,"pts":3},{"p":"A","type":"lw","au":"dog","o":["dog","fish","frog","bird"],"c":0,"pts":3},{"p":"A","type":"ls","au":"She can read.","o":["read","sing","dance","fly"],"pts":5},{"p":"A","type":"ls","au":"He likes cookies.","o":["cookies","apples","eggs","carrots"],"pts":5},{"p":"B","type":"rd","q":"What is Leo’s pet?","zh":"Leo 養 什麼？","o":["parrot","duck","frog","cat"],"k":"pic","pts":5},{"p":"B","type":"rd","q":"What is his name?","zh":"牠 叫 什麼 名字？","o":["Kiki","Kitty","Lucky","Bobo"],"k":"txt","pts":5},{"p":"B","type":"rd","q":"What color is he?","zh":"牠 是 什麼 顏色？","o":["green","blue","yellow","white"],"k":"col","pts":5},{"p":"B","type":"rd","q":"What does he like?","zh":"牠 喜歡 什麼？","o":["bananas","cheese","eggs","worms"],"k":"pic","pts":5},{"p":"B","type":"rd","q":"What can he do?","zh":"牠 會 做 什麼？","o":["talk","run","jump","read"],"k":"pic","pts":5},{"p":"C","type":"wr","tiles":["my","name","is","ken"],"ans":"My name is Ken.","pts":5},{"p":"C","type":"wr","tiles":["i","have","a","dog"],"ans":"I have a dog.","pts":5},{"p":"C","type":"wr","tiles":["he’s","blue"],"ans":"He’s blue.","pts":5},{"p":"C","type":"wr","tiles":["she","likes","balls"],"ans":"She likes balls.","pts":5},{"p":"C","type":"wr","tiles":["her","name","is","coco"],"ans":"Her name is Coco.","pts":5},{"p":"D","type":"sp","s":"I have a turtle.","pic":"turtle","pts":12.5},{"p":"D","type":"sp","s":"He likes worms.","pic":"worms","pts":12.5}]}},TSV=[{"k":"int","d":"興趣","t":"我 喜歡 上 英文 課。"},{"k":"eff","d":"自信","t":"我 覺得 我 可以 學好 英文。"},{"k":"rd","d":"閱讀","t":"我 看得懂 簡單 的 英文 短文。"},{"k":"sp","d":"口說","t":"我 敢 開口 說 英文 句子。"},{"k":"wr","d":"書寫","t":"我 會 自己 打 出 正確 的 英文 句子（大寫、空格、句點）。"},{"k":"per","d":"堅持","t":"遇到 不會 的 英文，我 會 再 試 一次。"},{"k":"anx","d":"反向","t":"上 英文 課 的 時候，我 常常 覺得 很 緊張。","rev":1},{"k":"sel","d":"安全感","t":"在 英文 課 唸錯、寫錯 也 沒 關係，同學 和 老師 會 幫 我。"},{"k":"qr","d":"操作","t":"掃 QR Code 進來 寫 短文 很 容易。","po":1},{"k":"hint","d":"提醒","t":"打字 的 小 提醒（大寫、空格、句點）幫助 我 打對 句子。","po":1},{"k":"ai","d":"錄音 分析","t":"錄音 的 分數 和 說明 讓 我 想 再 錄 一次。","po":1},{"k":"pair","d":"合作","t":"跟 同學 一起 完成，讓 我 學得 更 好。","po":1},{"k":"art","d":"作品","t":"看到 自己 的 寵物 圖 和 作品牆，我 更 想 寫 英文。","po":1}];</script>
-<script>
-var CL=['400','402','406','409','410'],SEL=JSON.parse(localStorage.getItem('r2rcls')||'["402"]'),DT={},DQ={};
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function clsUI(){document.getElementById('cls').innerHTML=CL.map(function(c){return '<button class="'+(SEL.indexOf(c)>=0?'on':'')+'" onclick="tog(\''+c+'\')">'+c+'</button>'}).join('')+'<input id="cx" placeholder="別 班（例 403）" onchange="if(/^4\\d\\d$/.test(this.value)){CL.push(this.value);tog(this.value)}">'}
-function tog(c){var i=SEL.indexOf(c);if(i>=0)SEL.splice(i,1);else SEL.push(c);localStorage.setItem('r2rcls',JSON.stringify(SEL));clsUI();load()}
-function load(){var st=document.getElementById('st');if(!LDB.on()){st.textContent='📶 雲端 資料庫 沒有 設定（現場任務 的 Firebase），讀不到';return}st.textContent='📶 讀取 中…';
- var k=0;DT={};DQ={};if(!SEL.length){paint();st.textContent='👆 選 一個 班';return}
- SEL.forEach(function(c){Promise.all([LDB.get('rooms/9'+c+'/r2t'),LDB.get('rooms/9'+c+'/r2q')]).then(function(v){Object.assign(DT,v[0]||{});Object.assign(DQ,v[1]||{});if(++k===SEL.length){paint();st.textContent='✅ 讀到 '+Object.keys(DT).length+' 人 的 前後測、'+Object.keys(DQ).length+' 人 的 問卷（'+new Date().toLocaleTimeString()+'）'}},function(){if(++k===SEL.length){paint();st.textContent='⚠ 有 一班 讀不到'}})})}
-function avg(a){a=a.filter(function(x){return x!=null&&!isNaN(x)});return a.length?a.reduce(function(s,x){return s+x},0)/a.length:null}
-function f1(x){return x==null?'—':(Math.round(x*10)/10)}
-function vr(a){var m=avg(a);return a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/(a.length-1)}
-/* Cronbach α（核心 8 題，前測、後測 各 算；只 用 8 題 都 有 答 的 人）*/
-function alpha(rows){var k=rows.length?rows[0].length:0;if(rows.length<3||k<2)return null;var it=[];for(var j=0;j<k;j++)it.push(rows.map(function(r){return r[j]}));var sv=it.reduce(function(s,c){return s+vr(c)},0),tv=vr(rows.map(function(r){return r.reduce(function(s,x){return s+x},0)}));return tv>0?k/(k-1)*(1-sv/tv):null}
-function svv(x,a){var v=a[x.k];return v==null?null:(x.rev?5-v:v)}
-function paint(){var ids=Object.keys(DT).sort(),pre=ids.filter(function(i){return DT[i].pre}),post=ids.filter(function(i){return DT[i].post}),both=ids.filter(function(i){return DT[i].pre&&DT[i].post});
- var g=both.map(function(i){return DT[i].post.tot-DT[i].pre.tot});
- document.getElementById('kpi').innerHTML='<div>前測 人數<b>'+pre.length+'</b></div><div>後測 人數<b>'+post.length+'</b></div><div>前測 平均<b>'+f1(avg(pre.map(function(i){return DT[i].pre.tot})))+'</b></div><div>後測 平均<b>'+f1(avg(post.map(function(i){return DT[i].post.tot})))+'</b></div><div>兩次 都 做（'+both.length+' 人）平均 進步<b>'+(g.length?(avg(g)>=0?'+':'')+f1(avg(g)):'—')+'</b></div><div>進步 的 人<b>'+g.filter(function(x){return x>0}).length+'</b></div>';
- document.getElementById('parts').innerHTML='<div></div><div class="leg"><i style="background:#8FA4D8"></i>前測 <i style="background:#FFD54A"></i>後測（每 部分 25 分）</div>'+[['A','🎧 A 聽'],['B','📖 B 讀'],['C','⌨️ C 打（大寫、空格、句點）'],['D','🎤 D 說（發音 70％＋語調 30％）']].map(function(p){var a=avg(pre.map(function(i){return DT[i].pre[p[0]]})),b=avg(post.map(function(i){return DT[i].post[p[0]]}));
-  return '<div>'+p[1]+'</div><div class="t"><i class="a" style="width:'+(a||0)*4+'%"></i><i class="b" style="width:'+(b||0)*4+'%"></i><span>'+f1(a)+' ➜ '+f1(b)+'</span></div>'}).join('');
- var h='<tr><th>號碼</th><th>前 A</th><th>前 B</th><th>前 C</th><th>前 D</th><th>前測</th><th>後 A</th><th>後 B</th><th>後 C</th><th>後 D</th><th>後測</th><th>進步</th></tr>';
- ids.forEach(function(i){var a=DT[i].pre||{},b=DT[i].post||{},d=(a.tot!=null&&b.tot!=null)?b.tot-a.tot:null;h+='<tr><td>'+esc(i)+'</td>'+['A','B','C','D'].map(function(k){return '<td>'+f1(a[k])+'</td>'}).join('')+'<td><b>'+f1(a.tot)+'</b></td>'+['A','B','C','D'].map(function(k){return '<td>'+f1(b[k])+'</td>'}).join('')+'<td><b>'+f1(b.tot)+'</b></td><td class="'+(d>0?'up':d<0?'dn':'')+'">'+(d==null?'—':(d>0?'+':'')+d)+'</td></tr>'});
- document.getElementById('tb').innerHTML=h;
- /* 每 一題 答對率 */
- var ih='<div></div><div class="leg"><i style="background:#8FA4D8"></i>前測 <i style="background:#FFD54A"></i>後測（同 一個 位置 的 平行 題）</div>';
- TD.pre.items.forEach(function(x,j){var y=TD.post.items[j],pa=avg(pre.map(function(i){var v=(DT[i].pre.ans||[])[j];return v<0?null:v})),pb=avg(post.map(function(i){var v=(DT[i].post.ans||[])[j];return v<0?null:v}));
-  var lab=function(x){return x.type==='lw'||x.type==='ls'?'聽「'+x.au+'」':x.type==='rd'?x.q:x.type==='wr'?x.ans:'唸「'+x.s+'」'};
-  ih+='<div>'+x.p+(j+1)+' '+esc(lab(x))+'<br><small style="color:#BFD3FF">後測：'+esc(lab(y))+'</small></div><div class="t"><i class="a" style="width:'+Math.round((pa||0)*100)+'%"></i><i class="b" style="width:'+Math.round((pb||0)*100)+'%"></i><span>'+(pa==null?'—':Math.round(pa*100)+'%')+' ➜ '+(pb==null?'—':Math.round(pb*100)+'%')+'</span></div>'});
- document.getElementById('items').innerHTML=ih;
- /* 問卷 */
- var qi=Object.keys(DQ),qp=qi.filter(function(i){return DQ[i].pre}),qq=qi.filter(function(i){return DQ[i].post});
- var sh='<div></div><div class="leg"><i style="background:#8FA4D8"></i>前（'+qp.length+' 人） <i style="background:#FFD54A"></i>後（'+qq.length+' 人）</div>';
- TSV.forEach(function(x){var a=x.po?null:avg(qp.map(function(i){return svv(x,DQ[i].pre.a||{})})),b=avg(qq.map(function(i){return svv(x,DQ[i].post.a||{})}));
-  sh+='<div>'+esc(x.d)+(x.rev?'（反向）':'')+(x.po?'（後測 才 問）':'')+'<br><small style="color:#BFD3FF">'+esc(x.t)+'</small></div><div class="t"><i class="a" style="width:'+((a||0)/4*100)+'%"></i><i class="b" style="width:'+((b||0)/4*100)+'%"></i><span>'+f1(a)+' ➜ '+f1(b)+'</span></div>'});
- document.getElementById('sv').innerHTML=sh;
- var core=TSV.filter(function(x){return !x.po}),rw=function(L,f){return L.map(function(i){var a=DQ[i][f].a||{};return core.map(function(x){return svv(x,a)})}).filter(function(r){return r.every(function(v){return v!=null})})};
- var ap=alpha(rw(qp,'pre')),aq=alpha(rw(qq,'post'));
- document.getElementById('alpha').innerHTML='📐 核心 8 題 內部 一致性 Cronbach α：前測 <b>'+(ap==null?'—（要 3 人 以上）':ap.toFixed(2))+'</b>、後測 <b>'+(aq==null?'—':aq.toFixed(2))+'</b>（≧ 0.70 ＝ 可以 接受；人數 少 的 時候 只 供 參考）';
- var op=[];qi.forEach(function(i){['pre','post'].forEach(function(f){if(DQ[i][f]&&DQ[i][f].o)op.push((f==='pre'?'前':'後')+'・'+esc(i)+'：'+esc(DQ[i][f].o))})});
- document.getElementById('op').innerHTML=op.length?op.join('<br>'):'（還 沒有）';window.__R={ap:ap,aq:aq,n:ids.length}}
-function csv(){var L=[['號碼','前A','前B','前C','前D','前測','後A','後B','後C','後D','後測','進步'].concat(TSV.map(function(x){return '前問卷_'+x.d}),TSV.map(function(x){return '後問卷_'+x.d}),['前_想說','後_想說'])];
- var ids=Object.keys(DT).concat(Object.keys(DQ)).filter(function(v,i,a){return a.indexOf(v)===i}).sort();
- ids.forEach(function(i){var a=(DT[i]||{}).pre||{},b=(DT[i]||{}).post||{},qa=(DQ[i]||{}).pre||{},qb=(DQ[i]||{}).post||{};
-  L.push([i,a.A,a.B,a.C,a.D,a.tot,b.A,b.B,b.C,b.D,b.tot,(a.tot!=null&&b.tot!=null)?b.tot-a.tot:''].concat(TSV.map(function(x){return svv(x,qa.a||{})}),TSV.map(function(x){return svv(x,qb.a||{})}),[qa.o||'',qb.o||'']))});
- var s='\ufeff'+L.map(function(r){return r.map(function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='Review2_前後測_問卷.csv';document.body.appendChild(a);a.click();a.remove();return s}
-clsUI();load();
+<script>var TD={"pre":{"story":{"t":"About My Hamster","s":["My name is Amy.","I have a hamster.","Her name is Mimi.","She’s brown.","She likes seeds.","She can climb."]},"items":[{"p":"A","type":"lw","au":"rabbit","o":["rabbit","turtle","cat","bird"],"c":0,"pts":5,"oi":0},{"p":"A","type":"lw","au":"yellow","o":["yellow","orange","green","pink"],"c":1,"pts":5,"oi":3},{"p":"A","type":"ls","au":"She can sing.","o":["sing","read","dance","swim"],"pts":7.5,"oi":5},{"p":"A","type":"ls","au":"He likes apples.","o":["apples","bananas","eggs","cookies"],"pts":7.5,"oi":6},{"p":"B","type":"rd","q":"What is Amy’s pet?","zh":"Amy 養 什麼？","o":["hamster","rabbit","turtle","dog"],"k":"pic","pts":8,"oi":7},{"p":"B","type":"rd","q":"What color is she?","zh":"牠 是 什麼 顏色？","o":["brown","black","orange","gray"],"k":"col","pts":8,"oi":9},{"p":"B","type":"rd","q":"What can she do?","zh":"牠 會 做 什麼？","o":["climb","swim","fly","sing"],"k":"pic","pts":9,"oi":11},{"p":"C","type":"wr","tiles":["my","name","is","amy"],"ans":"My name is Amy.","pts":8,"oi":12},{"p":"C","type":"wr","tiles":["she’s","yellow"],"ans":"She’s yellow.","pts":8,"oi":14},{"p":"C","type":"wr","tiles":["he","likes","fish"],"ans":"He likes fish.","pts":9,"oi":15},{"p":"D","type":"sp","s":"I have a rabbit.","pic":"rabbit","pts":12.5,"oi":17},{"p":"D","type":"sp","s":"She likes carrots.","pic":"carrots","pts":12.5,"oi":18}],"all19":19},"post":{"story":{"t":"About My Parrot","s":["My name is Leo.","I have a parrot.","His name is Kiki.","He’s green.","He likes bananas.","He can talk."]},"items":[{"p":"A","type":"lw","au":"turtle","o":["turtle","rabbit","cat","bird"],"c":0,"pts":5,"oi":0},{"p":"A","type":"lw","au":"purple","o":["purple","pink","blue","red"],"c":1,"pts":5,"oi":3},{"p":"A","type":"ls","au":"She can read.","o":["read","sing","dance","fly"],"pts":7.5,"oi":5},{"p":"A","type":"ls","au":"He likes cookies.","o":["cookies","apples","eggs","carrots"],"pts":7.5,"oi":6},{"p":"B","type":"rd","q":"What is Leo’s pet?","zh":"Leo 養 什麼？","o":["parrot","duck","frog","cat"],"k":"pic","pts":8,"oi":7},{"p":"B","type":"rd","q":"What color is he?","zh":"牠 是 什麼 顏色？","o":["green","blue","yellow","white"],"k":"col","pts":8,"oi":9},{"p":"B","type":"rd","q":"What can he do?","zh":"牠 會 做 什麼？","o":["talk","run","jump","read"],"k":"pic","pts":9,"oi":11},{"p":"C","type":"wr","tiles":["my","name","is","ken"],"ans":"My name is Ken.","pts":8,"oi":12},{"p":"C","type":"wr","tiles":["he’s","blue"],"ans":"He’s blue.","pts":8,"oi":14},{"p":"C","type":"wr","tiles":["she","likes","balls"],"ans":"She likes balls.","pts":9,"oi":15},{"p":"D","type":"sp","s":"I have a turtle.","pic":"turtle","pts":12.5,"oi":17},{"p":"D","type":"sp","s":"He likes worms.","pic":"worms","pts":12.5,"oi":18}],"all19":19},"keep":[0,3,5,6,7,9,11,12,14,15,17,18]},TSV=[{"k":"int","d":"興趣","t":"我 喜歡 上 英文 課。"},{"k":"eff","d":"自信","t":"我 覺得 我 可以 學好 英文。"},{"k":"rd","d":"閱讀","t":"我 看得懂 簡單 的 英文 短文。","off":1},{"k":"sp","d":"口說","t":"我 敢 開口 說 英文 句子。"},{"k":"wr","d":"書寫","t":"我 會 自己 打 出 正確 的 英文 句子（大寫、空格、句點）。"},{"k":"per","d":"堅持","t":"遇到 不會 的 英文，我 會 再 試 一次。"},{"k":"anx","d":"反向","t":"上 英文 課 的 時候，我 常常 覺得 很 緊張。","rev":1},{"k":"sel","d":"安全感","t":"在 英文 課 唸錯、寫錯 也 沒 關係，同學 和 老師 會 幫 我。","off":1},{"k":"qr","d":"操作","t":"掃 QR Code 進來 寫 短文 很 容易。","po":1,"off":1},{"k":"hint","d":"提醒","t":"打字 的 小 提醒（大寫、空格、句點）幫助 我 打對 句子。","po":1,"off":1},{"k":"ai","d":"錄音 分析","t":"錄音 的 分數 和 說明 讓 我 想 再 錄 一次。","po":1},{"k":"pair","d":"合作","t":"跟 同學 一起 完成，讓 我 學得 更 好。","po":1},{"k":"art","d":"作品","t":"看到 自己 的 寵物 圖 和 作品牆，我 更 想 寫 英文。","po":1}];</script>
+<script>/* review2/_result85.js — 📊 老師 秒懂 分析（第八十五次 老師 第 6 點）：前測、後測、問卷 一 完成 就 自動 更新（每 15 秒 看 一次 雲端）。
+ * 算 什麼（只 用 前後 都 有 做 的 人 ＝ 成對 比較）：
+ *  ① 成績：同 一批 12 題（舊 的 19 題 前測 只 取 這 12 題，`TD.keep`）➜ 平均、進步 分數、進步 百分率 ＝ (後−前)÷前、
+ *     成對 t 檢定（雙尾 p）、Wilcoxon 符號 等級 檢定（人數 少、分數 不 常態 時 的 保險；n ≧ 10 用 常態 近似）、效果量 Cohen dz ＝ 差 的 平均 ÷ 差 的 標準差（Lakens 2013）。
+ *  ② 問卷：6 題 核心 動機（反向 題 先 轉）每 人 平均 ➜ 前後 一樣 算；Cronbach α。
+ * 只寫 ES5。 */
+var CL = ['400', '402', '406', '409', '410'], SEL = JSON.parse(localStorage.getItem('r2rcls') || '["402"]'), DT = {}, DQ = {}, STOPS = [];
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function $(q) { return document.getElementById(q); }
+function clsUI() { $('cls').innerHTML = CL.map(function (c) { return '<button class="' + (SEL.indexOf(c) >= 0 ? 'on' : '') + '" onclick="tog(\'' + c + '\')">' + c + '</button>'; }).join('') + '<input id="cx" placeholder="別 班（例 403）" onchange="if(/^4\\d\\d$/.test(this.value)){CL.push(this.value);tog(this.value)}">'; }
+function tog(c) { var i = SEL.indexOf(c); if (i >= 0) SEL.splice(i, 1); else SEL.push(c); localStorage.setItem('r2rcls', JSON.stringify(SEL)); clsUI(); load(); }
+function load() { var st = $('st'); STOPS.forEach(function (f) { f(); }); STOPS = []; DT = {}; DQ = {};
+  if (!LDB.on()) { st.textContent = '📶 雲端 資料庫 沒有 設定（現場任務 的 Firebase），讀不到'; return; }
+  if (!SEL.length) { paint(); st.textContent = '👆 選 一個 班'; return; }
+  var got = {}; SEL.forEach(function (c) { ['r2t', 'r2q'].forEach(function (k) { STOPS.push(LDB.poll('rooms/9' + c + '/' + k, 15000, function (v) { got[c + k] = v || {};
+    DT = {}; DQ = {}; SEL.forEach(function (c2) { Object.assign(DT, got[c2 + 'r2t'] || {}); Object.assign(DQ, got[c2 + 'r2q'] || {}); });
+    paint(); st.innerHTML = '✅ 自動 更新 中（每 15 秒）：' + Object.keys(DT).length + ' 人 有 測驗、' + Object.keys(DQ).length + ' 人 有 問卷・' + new Date().toLocaleTimeString(); })); }); }); }
+/* ── 統計 ── */
+function avg(a) { a = a.filter(function (x) { return x != null && !isNaN(x); }); return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : null; }
+function sd(a) { var m = avg(a), n = a.length; if (n < 2) return null; return Math.sqrt(a.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (n - 1)); }
+function f1(x) { return x == null || isNaN(x) ? '—' : (Math.round(x * 10) / 10); }
+function f2(x) { return x == null || isNaN(x) ? '—' : x.toFixed(2); }
+function lgam(z) { var g = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; var a = 0.99999999999980993, t = z + 7.5; for (var i = 0; i < 8; i++) a += g[i] / (z + i + 1); return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(a); }
+function betacf(a, b, x) { var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap, m, h; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; h = d;
+  for (m = 1; m <= 200; m++) { var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; var del = d * c; h *= del; if (Math.abs(del - 1) < 3e-12) break; } return h; }
+function ibeta(x, a, b) { if (x <= 0) return 0; if (x >= 1) return 1; var bt = Math.exp(lgam(a + b) - lgam(a) - lgam(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
+function pT(t, df) { return ibeta(df / (df + t * t), df / 2, 0.5); }   /* 雙尾 */
+function tq(df) { var lo = 0, hi = 50; for (var i = 0; i < 80; i++) { var m = (lo + hi) / 2; if (pT(m, df) > 0.05) lo = m; else hi = m; } return (lo + hi) / 2; }   /* 95% 的 t 臨界 值 */
+function ncdf(z) { var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
+function paired(pre, post) { var d = [], i; for (i = 0; i < pre.length; i++) d.push(post[i] - pre[i]); var n = d.length; if (n < 2) return { n: n };
+  var md = avg(d), s = sd(d), mp = avg(pre), mq = avg(post), o = { n: n, pre: mp, post: mq, md: md, sdd: s, pct: mp ? md / mp * 100 : null, up: d.filter(function (v) { return v > 0; }).length, same: d.filter(function (v) { return v === 0; }).length };
+  if (s > 0) { o.t = md / (s / Math.sqrt(n)); o.df = n - 1; o.p = pT(Math.abs(o.t), n - 1); o.dz = md / s; var h = tq(n - 1) * s / Math.sqrt(n); o.ci = [md - h, md + h]; } else if (md !== 0) { o.p = 0; o.dz = Infinity; }
+  /* Wilcoxon 符號 等級（不 算 0；同分 給 平均 等級；常態 近似＋連續 校正）*/
+  var nz = d.filter(function (v) { return v !== 0; }).map(function (v) { return { v: v, a: Math.abs(v) }; }).sort(function (a, b) { return a.a - b.a; }), r = 0;
+  for (i = 0; i < nz.length;) { var j = i; while (j < nz.length && nz[j].a === nz[i].a) j++; for (var q = i; q < j; q++) nz[q].r = (i + j + 1) / 2; i = j; }
+  nz.forEach(function (x) { if (x.v > 0) r += x.r; }); var m = nz.length; if (m >= 6) { var mu = m * (m + 1) / 4, sg = Math.sqrt(m * (m + 1) * (2 * m + 1) / 24), z = (Math.abs(r - mu) - 0.5) / sg; o.wz = z; o.wp = 2 * (1 - ncdf(z)); o.wn = m; }
+  return o; }
+function sizeTxt(dz) { if (dz == null || isNaN(dz)) return '—'; var a = Math.abs(dz); return a >= 0.8 ? '大' : a >= 0.5 ? '中' : a >= 0.2 ? '小' : '很 小'; }
+function sigTxt(o) { if (o.n < 2 || o.p == null) return '<span class="gy">人數 不夠（要 2 人 以上 前後 都 做）</span>';
+  return o.p < 0.05 ? (o.md > 0 ? '<span class="ok">✅ 進步 達到 統計 顯著（p ' + (o.p < 0.001 ? '< .001' : '= ' + o.p.toFixed(3).replace(/^0/, '')) + '）</span>' : '<span class="dn">⚠ 顯著 下降（p = ' + o.p.toFixed(3).replace(/^0/, '') + '）</span>') : '<span class="gy">➖ 還 沒有 達到 統計 顯著（p = ' + o.p.toFixed(3).replace(/^0/, '') + '）</span>'; }
+/* ── 12 題 核心 分數（舊 19 題 紀錄 用 TD.keep 對 回 同 一批 題）── */
+function core(r) { if (!r) return null; var ans = r.ans || [], P = { A: 0, B: 0, C: 0, D: 0 }, ds = 0, ok = 0;
+  TD.pre.items.forEach(function (x, j) { var v = r.v === 12 ? ans[j] : ans[TD.keep[j]]; if (v == null || v < 0) { if (x.p === 'D') ds++; return; } ok = 1; P[x.p] += v * x.pts; });
+  if (!ok) return null; var tot = P.A + P.B + P.C + P.D; if (ds >= 2) tot = (P.A + P.B + P.C) * 100 / 75; else if (ds === 1) tot = (P.A + P.B + P.C) * 100 / 75 * 0.75 + P.D * 2;
+  return { A: P.A, B: P.B, C: P.C, D: ds >= 2 ? null : P.D, tot: Math.round(tot * 10) / 10, old: r.v !== 12 }; }
+function svv(x, a) { var v = a[x.k]; return v == null ? null : (x.rev ? 5 - v : v); }
+var CORE = TSV.filter(function (x) { return !x.po && !x.off; });
+function mot(a) { var v = CORE.map(function (x) { return svv(x, a || {}); }).filter(function (v) { return v != null; }); return v.length >= Math.ceil(CORE.length / 2) ? avg(v) : null; }
+function alpha(rows) { var k = rows.length ? rows[0].length : 0; if (rows.length < 3 || k < 2) return null; var vr = function (a) { var s = sd(a); return s * s; }, sv = 0;
+  for (var j = 0; j < k; j++) sv += vr(rows.map(function (r) { return r[j]; })); var tv = vr(rows.map(function (r) { return r.reduce(function (s, x) { return s + x; }, 0); })); return tv > 0 ? k / (k - 1) * (1 - sv / tv) : null; }
+/* ── 圖 ── */
+function dumb(rows, max, lab) {   /* 每 一位：前 ● ➜ 後 ●（綠 ＝ 進步、紅 ＝ 退步）*/
+  var H = 26 * rows.length + 40, W = 760, X = function (v) { return 90 + v / max * 640; }, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="dmb">';
+  for (var g = 0; g <= 4; g++) { var gx = X(max * g / 4); s += '<line x1="' + gx + '" y1="20" x2="' + gx + '" y2="' + (H - 8) + '" stroke="#2A3466"/><text x="' + gx + '" y="14" fill="#8FA4D8" font-size="13" text-anchor="middle">' + (max * g / 4) + '</text>'; }
+  rows.forEach(function (r, i) { var y = 34 + i * 26, a = X(r[1]), b = X(r[2]), c = r[2] > r[1] ? '#2BCB6C' : r[2] < r[1] ? '#FF6B6B' : '#BFD3FF';
+    s += '<text x="84" y="' + (y + 5) + '" fill="#fff" font-size="15" text-anchor="end">' + esc(r[0]) + '</text><line x1="' + a + '" y1="' + y + '" x2="' + b + '" y2="' + y + '" stroke="' + c + '" stroke-width="6" stroke-linecap="round"><animate attributeName="x2" from="' + a + '" to="' + b + '" dur="1s" fill="freeze"/></line>' +
+      '<circle cx="' + a + '" cy="' + y + '" r="7" fill="#8FA4D8"/><circle cx="' + b + '" cy="' + y + '" r="8" fill="#FFD54A"><animate attributeName="cx" from="' + a + '" to="' + b + '" dur="1s" fill="freeze"/></circle><text x="' + (Math.max(a, b) + 14) + '" y="' + (y + 5) + '" fill="' + c + '" font-size="14">' + (r[2] - r[1] > 0 ? '+' : '') + f1(r[2] - r[1]) + (lab || '') + '</text>'; });
+  return s + '</svg>'; }
+function bars2(L, max) { return L.map(function (p) { return '<div>' + p[0] + '</div><div class="t"><i class="a" style="width:' + ((p[1] || 0) / max * 100) + '%"></i><i class="b" style="width:' + ((p[2] || 0) / max * 100) + '%"></i><span>' + f1(p[1]) + ' ➜ ' + f1(p[2]) + (p[3] ? '　' + p[3] : '') + '</span></div>'; }).join(''); }
+function verdict(o, unit, what) { if (!o || o.n < 2) return '<div class="vd gy">前後 都 做 的 人 還 不 到 2 位，先 等 學生 做完 後測。</div>';
+  return '<div class="vd"><div class="big">' + what + '：平均 <b>' + f1(o.pre) + '</b> ➜ <b>' + f1(o.post) + '</b>' + unit + '（' + (o.md >= 0 ? '+' : '') + f1(o.md) + '，進步 <b>' + (o.pct == null ? '—' : (o.pct >= 0 ? '+' : '') + f1(o.pct) + '%') + '</b>）</div>' +
+    '<div>' + sigTxt(o) + '　效果量 dz = <b>' + (o.dz === Infinity ? '∞' : f2(o.dz)) + '</b>（' + sizeTxt(o.dz) + '）　' + o.up + '／' + o.n + ' 人 進步</div>' +
+    '<div class="sm">成對 t(' + (o.df || '—') + ') = ' + f2(o.t) + '、95% 信賴 區間 [' + (o.ci ? f1(o.ci[0]) + ', ' + f1(o.ci[1]) : '—') + ']、Wilcoxon 符號 等級 ' + (o.wp == null ? '（不 為 0 的 人 要 6 位 以上 才 算）' : 'z = ' + f2(o.wz) + '、p = ' + o.wp.toFixed(3)) + '</div></div>'; }
+function paint() {
+  var ids = Object.keys(DT).sort(), both = ids.filter(function (i) { return DT[i].pre && DT[i].post; }), C = {}, old = 0;
+  ids.forEach(function (i) { C[i] = { pre: core(DT[i].pre), post: core(DT[i].post) }; if (C[i].pre && C[i].pre.old) old++; });
+  both = both.filter(function (i) { return C[i].pre && C[i].post; });
+  var T = paired(both.map(function (i) { return C[i].pre.tot; }), both.map(function (i) { return C[i].post.tot; }));
+  $('v1').innerHTML = verdict(T, ' 分', '🎯 英文 成績（100 分）') + (old ? '<div class="sm">📌 有 ' + old + ' 人 的 前測 是 舊 的 19 題：只 取 跟 現在 一樣 的 12 題 來 算，前後 才 公平。</div>' : '');
+  var parts = [['A', '🎧 聽'], ['B', '📖 讀'], ['C', '⌨️ 打'], ['D', '🎤 說']].map(function (p) { var a = [], b = []; both.forEach(function (i) { var x = C[i].pre[p[0]], y = C[i].post[p[0]]; if (x != null && y != null) { a.push(x); b.push(y); } });
+    var o = paired(a, b); return [p[1] + '（25 分）', o.pre, o.post, o.n >= 2 && o.p != null ? (o.p < 0.05 && o.md > 0 ? '✅ 顯著' : '➖') + ' dz ' + (o.dz === Infinity ? '∞' : f2(o.dz)) : '']; });
+  $('parts').innerHTML = '<div></div><div class="leg"><i style="background:#8FA4D8"></i>前測 <i style="background:#FFD54A"></i>後測</div>' + bars2(parts, 25);
+  $('dmb').innerHTML = both.length ? dumb(both.map(function (i) { return [i, C[i].pre.tot, C[i].post.tot]; }).sort(function (a, b) { return (b[2] - b[1]) - (a[2] - a[1]); }), 100) : '<div class="gy">還 沒有 前後 都 做 的 人</div>';
+  var h = '<tr><th>號碼</th><th>前測</th><th>後測</th><th>進步</th><th>進步 %</th><th>前 動機</th><th>後 動機</th><th>動機 %</th></tr>';
+  ids.concat(Object.keys(DQ)).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort().forEach(function (i) { var a = (C[i] || {}).pre, b = (C[i] || {}).post, d = a && b ? b.tot - a.tot : null, qa = mot(((DQ[i] || {}).pre || {}).a), qb = mot(((DQ[i] || {}).post || {}).a), dm = qa != null && qb != null ? qb - qa : null;
+    h += '<tr><td>' + esc(i) + '</td><td>' + f1(a && a.tot) + '</td><td>' + f1(b && b.tot) + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : (d > 0 ? '+' : '') + f1(d)) + '</td><td>' + (d == null || !a.tot ? '—' : (d >= 0 ? '+' : '') + f1(d / a.tot * 100) + '%') + '</td><td>' + f2(qa) + '</td><td>' + f2(qb) + '</td><td class="' + (dm > 0 ? 'up' : dm < 0 ? 'dn' : '') + '">' + (dm == null ? '—' : (dm >= 0 ? '+' : '') + f1(dm / qa * 100) + '%') + '</td></tr>'; });
+  $('tb').innerHTML = h;
+  /* 問卷 */
+  var qi = Object.keys(DQ).filter(function (i) { return DQ[i].pre && DQ[i].post; }), mp = [], mq = [];
+  qi.forEach(function (i) { var a = mot(DQ[i].pre.a), b = mot(DQ[i].post.a); if (a != null && b != null) { mp.push(a); mq.push(b); } });
+  var M = paired(mp, mq); $('v2').innerHTML = verdict(M, '（1～4）', '😊 英語 學習 動機＋興趣（6 題 平均）');
+  var it = CORE.map(function (x) { var a = [], b = []; qi.forEach(function (i) { var u = svv(x, DQ[i].pre.a || {}), v = svv(x, DQ[i].post.a || {}); if (u != null && v != null) { a.push(u); b.push(v); } }); var o = paired(a, b);
+    return [esc(x.d) + (x.rev ? '（反向，已 轉）' : '') + '<br><small>' + esc(x.t) + '</small>', o.pre, o.post, o.n >= 2 ? ((o.pct >= 0 ? '+' : '') + f1(o.pct) + '%' + (o.p != null && o.p < 0.05 ? ' ✅' : '')) : '']; });
+  var po = TSV.filter(function (x) { return x.po && !x.off; }).map(function (x) { var b = avg(Object.keys(DQ).filter(function (i) { return DQ[i].post; }).map(function (i) { return svv(x, DQ[i].post.a || {}); })); return [esc(x.d) + '（後測 才 問）<br><small>' + esc(x.t) + '</small>', null, b, b == null ? '' : '同意 以上 ' + Math.round(Object.keys(DQ).filter(function (i) { return DQ[i].post && (DQ[i].post.a || {})[x.k] >= 3; }).length / Math.max(1, Object.keys(DQ).filter(function (i) { return DQ[i].post && (DQ[i].post.a || {})[x.k] != null; }).length) * 100) + '%']; });
+  $('sv').innerHTML = '<div></div><div class="leg"><i style="background:#8FA4D8"></i>前 <i style="background:#FFD54A"></i>後（4 ＝ 非常 同意）</div>' + bars2(it.concat(po), 4);
+  $('dmb2').innerHTML = mp.length ? dumb(qi.filter(function (i) { return mot(DQ[i].pre.a) != null && mot(DQ[i].post.a) != null; }).map(function (i) { return [i, mot(DQ[i].pre.a), mot(DQ[i].post.a)]; }).sort(function (a, b) { return (b[2] - b[1]) - (a[2] - a[1]); }), 4) : '<div class="gy">還 沒有 前後 都 填 的 人</div>';
+  var rw = function (f) { return Object.keys(DQ).filter(function (i) { return DQ[i][f]; }).map(function (i) { return CORE.map(function (x) { return svv(x, DQ[i][f].a || {}); }); }).filter(function (r) { return r.every(function (v) { return v != null; }); }); };
+  var ap = alpha(rw('pre')), aq = alpha(rw('post'));
+  $('alpha').innerHTML = '📐 問卷 信度 Cronbach α（6 題）：前 <b>' + (ap == null ? '—' : ap.toFixed(2)) + '</b>、後 <b>' + (aq == null ? '—' : aq.toFixed(2)) + '</b>　建議 範圍 0.70～0.95（Tavakol & Dennick 2011）；人數 少 於 20 只 供 參考';
+  var op = []; Object.keys(DQ).forEach(function (i) { ['pre', 'post'].forEach(function (f) { if (DQ[i][f] && DQ[i][f].o) op.push((f === 'pre' ? '前' : '後') + '・' + esc(i) + '：' + esc(DQ[i][f].o)); }); });
+  $('op').innerHTML = op.length ? op.join('<br>') : '（還 沒有）';
+  window.__R = { T: T, M: M, ap: ap, aq: aq, n: ids.length, C: C };
+}
+/* 題目 和 答案（老師：看不到 題目 和 答案）*/
+function qa() { var lab = function (x) { var o = (x.o || []).slice(), a = o[0];
+    if (x.type === 'lw') return '🎧 聽 一個 字「<b>' + esc(x.au) + '</b>」選 圖：' + o.map(esc).join('／') + ' ➜ ✅ <b>' + esc(a) + '</b>';
+    if (x.type === 'ls') return '🎧 聽 句子「<b>' + esc(x.au) + '</b>」選 圖：' + o.map(esc).join('／') + ' ➜ ✅ <b>' + esc(a) + '</b>';
+    if (x.type === 'rd') return '📖 ' + esc(x.q) + '（' + esc(x.zh) + '）：' + o.map(esc).join('／') + ' ➜ ✅ <b>' + esc(a) + '</b>';
+    if (x.type === 'wr') return '⌨️ 照 規則 打：' + x.tiles.map(esc).join(' ') + ' ➜ ✅ <b>' + esc(x.ans) + '</b>（大寫、空格、句點 各 算 分）';
+    return '🎤 唸 出 句子：<b>' + esc(x.s) + '</b>（發音 70%＋語調 30%）'; };
+  var h = ''; ['pre', 'post'].forEach(function (f) { var M = TD[f]; h += '<div class="qf"><h3>' + (f === 'pre' ? '📝 前測' : '📝 後測') + '（12 題，100 分）</h3><div class="qst">📖 短文：<b>' + esc(M.story.t) + '</b> ' + M.story.s.map(esc).join(' ') + '</div><ol>' +
+    M.items.map(function (x) { return '<li><span class="pp">' + x.p + '・' + x.pts + ' 分</span> ' + lab(x) + '</li>'; }).join('') + '</ol></div>'; });
+  h += '<div class="qf"><h3>😊 問卷（四點：😄 4 非常 同意、🙂 3 同意、😐 2 不 同意、😟 1 非常 不 同意）</h3><ol>' + TSV.filter(function (x) { return !x.off; }).map(function (x) { return '<li><b>' + esc(x.d) + '</b>' + (x.rev ? '（反向 題：分析 時 5 − 分數）' : '') + (x.po ? '（只有 後測 問）' : '') + '：' + esc(x.t) + '</li>'; }).join('') + '<li>✏️ 想 對 老師 說 的 話（可以 跳過）</li></ol></div>';
+  $('qa').innerHTML = h; }
+function csv() { var L = [['號碼', '前測(12題)', '後測(12題)', '進步', '進步%', '前A', '前B', '前C', '前D', '後A', '後B', '後C', '後D', '前動機', '後動機'].concat(TSV.filter(function (x) { return !x.off; }).map(function (x) { return '前_' + x.d; }), TSV.filter(function (x) { return !x.off; }).map(function (x) { return '後_' + x.d; }), ['前_想說', '後_想說'])];
+  var C = (window.__R || {}).C || {}, ids = Object.keys(DT).concat(Object.keys(DQ)).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+  ids.forEach(function (i) { var a = (C[i] || {}).pre || {}, b = (C[i] || {}).post || {}, qa2 = (DQ[i] || {}).pre || {}, qb = (DQ[i] || {}).post || {}, d = a.tot != null && b.tot != null ? b.tot - a.tot : '';
+    L.push([i, a.tot, b.tot, d, d === '' || !a.tot ? '' : Math.round(d / a.tot * 1000) / 10, a.A, a.B, a.C, a.D, b.A, b.B, b.C, b.D, mot(qa2.a), mot(qb.a)].concat(TSV.filter(function (x) { return !x.off; }).map(function (x) { return svv(x, qa2.a || {}); }), TSV.filter(function (x) { return !x.off; }).map(function (x) { return svv(x, qb.a || {}); }), [qa2.o || '', qb.o || ''])); });
+  var s = '﻿' + L.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = 'Review2_前後測_問卷_分析.csv'; document.body.appendChild(a); a.click(); a.remove(); return s; }
+clsUI(); qa(); load();
+
 </script></body></html>

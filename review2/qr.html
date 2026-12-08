@@ -36,12 +36,12 @@ h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
 .full{position:fixed;inset:0;background:#fff;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#111}
 .full.on{display:flex}.full .qr{width:min(86vw,82vh);cursor:zoom-out;padding:0}.full h2{color:#111;font-size:clamp(26px,4vh,44px)}
 .note{width:min(100%,1300px);background:#FFF8E1;color:#2A1A00;border-radius:20px;padding:12px 18px;font-size:clamp(18px,2.4vh,22px);font-weight:800;line-height:1.5}
-</style></head><body>
+</style><style id="r2andika">@font-face{font-family:Andika;src:url(../words/fonts/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}</style></head><body>
 <script src="../score/qr.js"></script>
 <div class="top"><a class="tb" href="index.html">⬅ Review 2 大廳</a><b style="font-size:22px">📱 Review 2 一鍵 QR Code</b><a class="tb" href="result.html">📊 結果</a></div>
 <div class="wrap"><div class="cards" id="cards"></div>
 <div class="note">📌 學生 掃 QR ➜ 打 班級＋座號（5 碼）➜ <b>不用 密碼</b> 直接 開始。兩人 一台：第二位 也 打 自己 的 5 碼，分數 各 算 各 的。<br>
-😊 問卷、🎯 前測：<b>放在 開始 寫 以前</b>（先 問卷 ➜ 再 前測，約 10 分鐘；兩人 一組 輪流 約 20 分鐘）；做過 的 人 不會 再 做（同 一台 平板 或 雲端 有 紀錄）。</div></div>
+😊 問卷、🎯 前測：<b>放在 開始 寫 以前</b>（先 問卷 ➜ 再 前測，約 6 分鐘；兩人 一組 輪流 約 12 分鐘）；做過 的 人 不會 再 做（同 一台 平板 或 雲端 有 紀錄）。</div></div>
 <div class="full" id="full" onclick="this.classList.remove('on')"><h2 id="ft"></h2><div class="qr" id="fq"></div><div class="u" id="fu"></div></div>
 <script>
 var PRE=localStorage.getItem('r2qrpre')!=='0';
