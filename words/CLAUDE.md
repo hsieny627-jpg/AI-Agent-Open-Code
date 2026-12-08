@@ -8,6 +8,8 @@
 > 重做：`pip install sherpa-onnx lameenc numpy onnxruntime espeakng-loader phonemizer-fork`，下載 `vits-piper-en_US-hfc_female-medium`、`vits-piper-en_US-hfc_male-medium`（sherpa-onnx tts-models）、`sherpa-onnx-whisper-small.en`（asr-models）到 `$TTS_MODELS`，再跑各網站的 `_audio.js`。細節 `sentences/CLAUDE.md` 最上面「2026-10-10 第二批 A 組」。下面寫 Kokoro 的段落是以前的紀錄。
 
 
+## 2026-12-08 第八十三次：四年級 多 一個 資料夾〔🐾 Review 2〕＝ `review2/index.html`（老師 指定；量測 `node words/_verify_hub83.js`）。舊 的 `node words/_verify.js ../index.html` 還 在 量 第七十三次 以前 的 總首頁，會 報 失敗（不是 這次 造成 的）。
+
 ## 2026-12-06 第七十三次：總首頁 換成「年級 資料夾」（老師 同意 C79 預覽）
 `words/_hubfd.js`（內容 ＝ C79 預覽 的 DATA；CSS 一律 `hf-` 開頭，不 撞名）＋`words/_build_hub.js` 的 `<main id="hub" class="hf">`。舊 的 總首頁 內容 不 再 用。改 連結 只 改 `_hubfd.js` 的 DATA ➜ `node words/_build_hub.js`。
 

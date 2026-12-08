@@ -14,6 +14,7 @@ const DATA = [
     { ic: '📘', nm: '第一、二課＋期中', it: [['🏠', '年級首頁', 'sentences/index.html'], ['🔤', 'Unit 1 單字', 'words/index.html'], ['💬', 'Unit 1 句型', 'sentences/unit1.html'], ['💼', 'Unit 2 單字', 'words/jobs.html'], ['💬', 'Unit 2 句型', 'sentences/unit2.html'], ['🎮', '職業 單字 網站', 'https://hsieny627-jpg.github.io/English-Jobs-New/index.html'], ['⚡', '縮寫 動畫', 'sentences/contract.html'], ['⚖️', '比較', 'sentences/compare.html'], ['🔤', '單字 20 題', 'words/quiz.html'], ['💬', '句型 22 題', 'sentences/warmup.html'], ['🎮', '10 種 遊戲', 'sentences/games.html'], ['📝', '四年級 複習（期中）', 'midterm/index.html'], ['📱', '期中 25 題 闖關 QR', 'go25/index.html?g=4', 'c25']] },
     { ic: '📗', nm: '第三、四課＋期末', it: [['📗', '第三、四課 句型 動畫＋25 題', 'g4l34/index.html'], ['📑', '第三、四課 老師 上課 版', 'g4l34/teach/index.html'], ['📗', '第三、四課 單字', 'phonics/games.html?book=4'], ['🏁', '期末 25 題 闖關 QR', 'go25/fin.html?g=4', 'cfin4']] },
     { ic: '📘', nm: 'Review 1', it: [['💬', '句型', 'sentences/review1.html'], ['🃏', '單字', 'review1/index.html'], ['🕹️', '遊戲', 'review1/games.html'], ['🌍', '別的 國家 怎麼 說', 'sentences/world.html']] },
+    { ic: '🐾', nm: 'Review 2', it: [['🐾', 'Review 2 About My Pet', 'review2/index.html']] },   /* 2026-12-08 第八十三次 老師：review2/index.html 放 總首頁 */
     { ic: '🏠', nm: '在家 複習', it: [['🏠', '四年級 在家 複習', 'g4-review/index.html']] }] },
   { k: 'ph', ic: '🔤', nm: '自然 發音', col: '#39D98A', fd: [
     { ic: '🔤', nm: '字母 和 聲音', it: [['🃏', 'CVC 字卡', 'phonics/index.html'], ['🔤', '44 音 字卡', 'phonics/sounds.html']] },
