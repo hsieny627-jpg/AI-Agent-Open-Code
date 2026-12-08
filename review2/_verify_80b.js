@@ -24,7 +24,7 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
     await p.evaluate(() => { window.__Q = []; window.scQAdd = r => __Q.push(r); window.scLive = () => true; window.scFlush = () => {}; });
     ok(await p.evaluate(() => document.querySelector('#intro.on') && /輪流/.test(document.getElementById('isteps').textContent) && /40201 先/.test(document.getElementById('igo').textContent)), tag + ' 前測 開場 不對');
     for (let who = 0; who < 2; who++) {
-      await p.click(who ? '#hand .big' : '#igo'); await p.waitForTimeout(200);
+      await p.click(who ? '#hand .big' : '#igo'); if (!who) { ok(await p.evaluate(() => document.getElementById('rulesov').classList.contains('on') && document.getElementById('rok').disabled && document.querySelectorAll('.rli').length === 8), tag + ' 前測 規則 動畫 不對'); await p.waitForFunction(() => !document.getElementById('rok').disabled, null, { timeout: 12000 }); await p.click('#rok', { force: true }); } await p.waitForTimeout(200);
       if (who === 1) { ok(await p.evaluate(() => document.querySelector('#sv.on') && /🅱 40215/.test(document.getElementById('swho').textContent)), tag + ' 第二位 沒有 開始 問卷'); }
       /* 問卷 8 題（前測 沒有 後測 才 問 的 5 題）*/
       ok(await p.evaluate(() => SVL.length === 8 && document.querySelectorAll('.face').length === 4), tag + ' 前測 問卷 不是 8 題');
@@ -54,14 +54,15 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
     ok(Q.length === 2 && Q.every(s => /:g4gm_r2-pre:\d+:20$/.test(s)), tag + ' 前測 成績 沒 送 ' + JSON.stringify(Q));
     /* ② 做完 ➜ 回 短文 頁，直接 到 選 單字（兩個 號碼 都 在）*/
     await p.click('#dnext'); await p.waitForURL(/story\.html/, { timeout: 5000 }).catch(() => ok(0, tag + ' 沒有 回 短文 頁')); await p.waitForTimeout(600);
+    await p.evaluate(() => { const b = document.getElementById('rok'); if (b) { b.disabled = false; b.click(); } }); await p.waitForTimeout(200);
     ok(await p.evaluate(() => document.querySelector('#pick.on') && ST.ids.join() === '40201,40215' && ST.mode === 2), tag + ' 回來 沒 接著 選 單字');
     /* ③ 做過 的 人 再 進來 不會 再 做 */
     await p.goto(U + 'story.html?pre=1'); await p.waitForTimeout(400);
-    await p.evaluate(() => { window.SCID = '40201'; start(1); }); await p.waitForTimeout(700);
+    await p.evaluate(() => { window.SCID = '40201'; start(1); }); await p.waitForTimeout(700); await p.evaluate(() => { const b = document.getElementById('rok'); if (b) { b.disabled = false; b.click(); } }); await p.waitForTimeout(200);
     ok(/story\.html/.test(p.url()) && await p.evaluate(() => !!document.querySelector('#pick.on')), tag + ' 做過 前測 還 被 帶 去');
     /* ④ 沒有 ?pre=1（老師 關掉）＝ 不 帶 去 */
     await p.evaluate(() => localStorage.clear()); await p.goto(U + 'story.html'); await p.waitForTimeout(400);
-    await p.evaluate(() => { window.SCID = '40203'; start(1); }); await p.waitForTimeout(500);
+    await p.evaluate(() => { window.SCID = '40203'; start(1); }); await p.waitForTimeout(500); await p.evaluate(() => { const b = document.getElementById('rok'); if (b) { b.disabled = false; b.click(); } }); await p.waitForTimeout(200);
     ok(/story\.html/.test(p.url()) && await p.evaluate(() => !!document.querySelector('#pick.on')), tag + ' 沒 打勾 也 被 帶 去');
     /* ⑤ 後測：問卷 13 題、跟 前測 比 */
     await p.evaluate(() => localStorage.setItem('r2t:pre:40209', JSON.stringify({ A: 15, B: 20, C: 15, D: 18, tot: 68 })));

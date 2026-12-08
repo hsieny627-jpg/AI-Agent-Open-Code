@@ -435,6 +435,7 @@ var SC = (function () {
      🪙 金幣：第一次就答對 1 題 ＋1、答錯以後改對 1 題 ＋3、同一組比自己上一次正確率高 ＋10；一天最多 100（保護沒時間的孩子）；
              每週保底寶箱：那一週練了 3 天以上 ＋60（跟成績好不好無關）
      等級 Lv ＝ ⌊√(經驗值 ÷ 16)⌋ ＋ 1（Lv 5 ＝ 256、Lv 10 ＝ 1296、Lv 20 ＝ 5776 經驗值；一週練 4 天約 200 經驗值） */
+  var R2XEND = Date.UTC(2026, 11, 13, 15, 59, 59);   /* 台灣 2026-12-13 23:59:59 */
   var RPX = { rec: 10, day: 20 }, RPC = { fix: 3, prog: 10, cap: 100, chest: 60, chestDays: 3 }, RPCHAL = 1.5;
   /* 📅 今日任務、📈 我的 進步（2026-10-26 第二十七次 第 2 點，老師 選 C30 第 2 題「1、2、3」）：只 給 自己 的（沒有 姓名）
      s ＝ { 題組: [第一次 做, 最好 正確率, 一週 以後 還 ≧ 80, 做了 幾次, 最後 一次] } ➜ ⭐ 做過、⭐⭐ 會了（≧ 80）、⭐⭐⭐ 一週 以後 還 會（第一次 做 7 天 以後 又 ≧ 80）
@@ -568,7 +569,9 @@ var SC = (function () {
     L.forEach(function (r) {
       var d = day(r.t), ck = d + '|' + r.set, fast = (+r.fast || 0) * 2 > r.n;
       var bo = bstAt(r.cls || String(r.id || '').slice(0, 3), r.t, r.set);   /* 🎉 加倍 時段 */
-      if (r.m !== 'lv' && counts(r.ok, r.n, r.m, r.fast, r.pt)) { cnt[ck] = (cnt[ck] || 0) + 1; if (cnt[ck] <= CAP) xp += Math.round(RPX.rec * bo[1]); }
+      /* 2026-12-08 第八十一次 老師 第 5 點：🐾 Review 2 回家 時間 完成 一個 🪄 3D 特效 動畫（打字＋錄音 平均 ≧ 80）＝ 經驗值、金幣 ✖5（到 2026-12-13 星期日 23:59 台灣）*/
+      var r2x = r.set === 'g4gm_r2-fx' && when(r) === 'out' && r.t <= R2XEND && (+r.raw || 0) >= 80 ? 5 : 1;
+      if (r.m !== 'lv' && counts(r.ok, r.n, r.m, r.fast, r.pt)) { cnt[ck] = (cnt[ck] || 0) + 1; if (cnt[ck] <= CAP) xp += Math.round(RPX.rec * bo[1] * r2x); }
       if (!days[d]) { days[d] = 1; xp += RPX.day; var w0 = weekStart(r.t); wk[w0] = (wk[w0] || 0) + 1; }
       if (r.m === 'l' || r.m === 'lv' || r.m === 'mem' || fast) return;
       var c = 0;
@@ -579,6 +582,7 @@ var SC = (function () {
       if (tk) c = Math.round(c * (100 + RPTB[tk][0]) / 100);
       var room = RPTB[tk][1] - (dayCoin[d] || 0), g = Math.max(0, Math.min(room, c)); dayCoin[d] = (dayCoin[d] || 0) + g; coin += g;
       if (bo[0] > 1) coin += Math.round(g * (bo[0] - 1));   /* 🎉 加倍 多出來 的 不算 進 一天 最多 */
+      if (r2x > 1) coin += g * (r2x - 1);   /* 🪄 Review 2 ✖5：多出來 的 不算 進 一天 最多 */
     });
     var chests = 0; for (var w in wk) if (wk[w] >= RPC.chestDays) chests++;
     return { xp: xp, coin: coin + chests * RPC.chest, chests: chests, days: Object.keys(days).length, dd: days };

@@ -6,7 +6,7 @@
  * ④ 個人 成績（打字、發音）在 評分 頁；送 出 的 成績（假 伺服器）有 r2-ty、r2-sp 兩 個 人 各 一筆
  * ⑤ 錄音 計分 校正：網站 女聲 ＝ 標準，男聲 8 句 同 一句 ≧ 70，別 句 平均 < 40 */
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'); const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); };
+const ROOT = path.join(__dirname, '..'); const FXL = sc => [0, 80, 85, 88, 91, 94, 96, 98].filter(v => sc >= v).length; const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); };
 const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split('?')[0]), f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'Content-Type': /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : /\.mp3$/.test(f) ? 'audio/mpeg' : /\.wav$/.test(f) ? 'audio/wav' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -33,7 +33,7 @@ async function page(b, W, H) { const ctx = await b.newContext({ viewport: { widt
     const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + path.join(__dirname, '_t', 'fake_ken.wav')] });
     const { p, errs } = await page(b, W, H);
     await p.evaluate(() => { window.__Q = []; window.scQAdd = function (r) { __Q.push(r); }; window.scLive = function () { return true; }; window.scFlush = function () {}; ST.ids = ['40201']; window.SCID = '40201'; });
-    await p.evaluate(() => { ST.mode = 2; ST.ids = ['40201']; pairAsk(); ['4', '0', '2', '1', '5'].forEach(k => kpKey(k)); kpKey('ok'); });
+    await p.evaluate(() => { ST.__r = 1; ST.mode = 2; ST.ids = ['40201']; pairAsk(); ['4', '0', '2', '1', '5'].forEach(k => kpKey(k)); kpKey('ok'); });
     ok(await p.evaluate(() => ST.ids.join() === '40201,40215' && document.querySelector('#pick').classList.contains('on')), tag + ' 兩人 登入 沒 到 選 字');
     await p.evaluate(() => { Object.assign(ST.ch, { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Lucky', col: 'brown', lk: 'bones', cn: 'swim' }); pickChk(); });
     ok(/當下/.test(await p.textContent('#pgo')), tag + ' 開始 按鈕 沒 寫 當下 才 抽');
@@ -75,9 +75,24 @@ async function page(b, W, H) { const ctx = await b.newContext({ viewport: { widt
     await p.waitForFunction(() => !!document.querySelector('.rcard') || /沒有 聽到/.test(document.getElementById('rres').textContent), null, { timeout: 15000 }).catch(() => {});
     const s2 = await p.evaluate(() => RC.best[2]); ok(!s2 || !s1 || s2.tot < s1.tot, tag + ' 別 句 分數 沒有 比較 低 ' + (s2 && s2.tot) + ' vs ' + (s1 && s1.tot));
     /* 其他 句 用 假 分數，走 到 評分 頁 */
-    await p.evaluate(() => { for (let k = 2; k <= 6; k++) RC.best[k] = RC.best[k] || { tot: 80, pron: 80, inton: 80 }; RC.li = 6; recNext(); });
-    await p.waitForTimeout(400); ok(await p.evaluate(() => document.querySelector('#art').classList.contains('on')), tag + ' 錄完 沒 到 圖');
-    await p.evaluate(() => { mmGo = function () {}; rateGo(); }); await p.waitForTimeout(500);
+    /* 第八十一次：錄音 平均 不到 80 ＝ 不能 做 3D 特效，叫 他 再 錄 最低 的 那 一句 */
+    await p.evaluate(() => { for (let k = 1; k <= 6; k++) RC.best[k] = { tot: 72, pron: 72, inton: 72 }; RC.li = 6; recNext(); });
+    await p.waitForTimeout(400); const gt = await p.evaluate(() => ({ on: document.querySelector('#fx').classList.contains('on'), t: document.getElementById('fxmsg').innerText, ok: document.getElementById('fxok').hidden }));
+    ok(gt.on && /72 分/.test(gt.t) && /再 錄/.test(gt.t) && gt.ok, tag + ' 不到 80 沒有 擋 ' + JSON.stringify(gt).slice(0, 120));
+    await p.evaluate(() => { const b = document.querySelector('#fxmsg button'); b.click(); }); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => document.querySelector('#rec').classList.contains('on') && RC.fix === 1), tag + ' 再 錄 按鈕 沒 回 錄音');
+    await p.evaluate(() => { for (let k = 1; k <= 6; k++) RC.best[k] = { tot: k % 2 ? 96 : 94, pron: 95, inton: 95 }; TY.sc = TY.sc.map(x => x && Object.assign({}, x, { tot: 95 })); recNext(); });
+    await p.waitForTimeout(1500);
+    const fx = await p.evaluate(() => ({ on: document.querySelector('#fx').classList.contains('on'), cv: !!document.querySelector('#fxst canvas'), n: document.querySelectorAll('.fxb').length, lock: document.querySelectorAll('.fxb.lock').length, sc: FXS.sc,
+      px: (() => { const c = document.querySelector('#fxst canvas'); const d = c.getContext('2d').getImageData(c.width / 2 - 40, c.height / 2 - 40, 80, 80).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2]; return s; })(),
+      in: (() => { const r = document.getElementById('fxst').getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.height > 200; })() }));
+    ok(fx.on && fx.cv && fx.n === 8 && fx.px > 0 && fx.in, tag + ' 3D 特效 沒 出來 ' + JSON.stringify(fx));
+    ok(fx.lock === 8 - FXL(fx.sc), tag + ' 解鎖 數 不對 ' + fx.sc + ' 鎖 ' + fx.lock);
+    await p.evaluate(() => { localStorage.setItem('r2fxn:40215', '5'); artGo(); }); await p.waitForTimeout(300);
+    ok(/40215 已經 做 了 5 個/.test(await p.textContent('#fxmsg')), tag + ' 5 個 上限 沒 說');
+    await p.evaluate(() => { mmGo = function () {}; fxSel(7 < FX3.unlocked(FXS.sc) ? 7 : 0); fxDone(); rateGo(); }); await p.waitForTimeout(500);
+    const fq = await p.evaluate(() => __Q.filter(r => r.set === 'g4gm_r2-fx').map(r => r.id + ':' + r.raw)); ok(fq.length === 1 && /^40201:9\d$/.test(fq[0]), tag + ' 3D 特效 成績 ' + JSON.stringify(fq));
+    ok(await p.evaluate(() => localStorage.getItem('r2fxn:40201') === '1' && localStorage.getItem('r2fxn:40215') === '5'), tag + ' 5 個 計數 不對');
     const pr = await p.evaluate(() => document.getElementById('pers').innerText); ok(/40201[\s\S]*打字[\s\S]*40215/.test(pr), tag + ' 個人 成績 沒 顯示 ' + pr.slice(0, 80));
     const Q = await p.evaluate(() => __Q.map(r => r.id + ':' + r.set)); ['40201:g4gm_r2-ty', '40215:g4gm_r2-ty', '40201:g4gm_r2-sp', '40215:g4gm_r2-sp', '40201:g4gm_r2-st', '40215:g4gm_r2-st'].forEach(k => ok(Q.indexOf(k) >= 0, tag + ' 沒有 送 ' + k));
     ok(!errs.length, tag + ' 錯誤：' + errs.join(' | ')); await b.close();

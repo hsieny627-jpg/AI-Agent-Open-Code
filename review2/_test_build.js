@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 const TDm = require('./_test_data.js');
 const TD = { pre: TDm.form('pre'), post: TDm.form('post') };
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
-const REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
+const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
 const SCORE = require('../score/_client.js').home(4, '../', 'school');
 const W = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
 const BASE = `*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -113,7 +113,7 @@ const test = `<!DOCTYPE html>
 <section class="scr" id="home"><h1 id="htl">📝 Review 2 挑戰</h1>
  <button class="big" onclick="start(1)">🙋 一個人 做</button><button class="big b2" onclick="start(2)">👥 兩人 一台（輪流 做）</button></section>
 <section class="scr" id="intro"><h1>🌟 小小 準備</h1><div class="who" id="iwho"></div><div id="isteps" style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"></div>
- <button class="big b3" id="igo" onclick="personGo()">👉 開始</button></section>
+ <button class="big b3" id="igo" onclick="RULES.show('test',T.ids.length,personGo)">👉 開始</button></section>
 <section class="scr" id="hand"><h1>🤝 交給 下一位</h1><div class="who" id="hwho" style="font-size:40px"></div><div class="cmt">換 你 了！一樣 先 😊 問卷、再 🎯 挑戰。<br>剛剛 那 位 同學：先 不要 說 答案 喔 🤫</div><button class="big b3" onclick="personGo()">👉 我 準備 好 了</button></section>
 <section class="scr" id="sv"><div class="who">😊 我 的 英文 心情　<span id="swho"></span></div><div class="sprog" id="sprog"></div>
  <div class="sq" id="sq"></div><div class="faces" id="sfaces"></div>
@@ -129,10 +129,11 @@ const test = `<!DOCTYPE html>
  <button class="big b3" id="dnext" onclick="dNext()"></button></section>
 <div class="ov" id="kov"><div class="who" id="kmsg"></div><div class="kd" id="kd"></div><div class="kp">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="kpKey('${n}')">${n}</button>`).join('')}<button onclick="kpKey('del')">⌫</button><button onclick="kpKey('0')">0</button><button onclick="kpKey('ok')" style="background:#2BCB6C">✔</button></div><button class="tool" onclick="$('#kov').classList.remove('on')">✖ 取消</button></div>
 <script>var TD=${JSON.stringify(TD)},TSV=${JSON.stringify(TDm.SV)},TPIC=${JSON.stringify(TDm.PIC)},TCOL=${JSON.stringify(TDm.COL)};</script>
+<script>@@RU@@</script>
 <script>@@REC@@</script>
 <script>@@TJS@@</script>
 </body></html>`;
-W('test.html', test.replace('@@LDB@@', () => LDB).replace('@@REC@@', () => REC).replace('@@TJS@@', () => TJS));
+W('test.html', test.replace('@@LDB@@', () => LDB).replace('@@RU@@', () => RU).replace('@@REC@@', () => REC).replace('@@TJS@@', () => TJS));
 
 /* ── 📱 一鍵 QR ── */
 const qr = `<!DOCTYPE html>

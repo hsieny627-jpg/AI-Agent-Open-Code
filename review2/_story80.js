@@ -149,6 +149,9 @@ window.sendAll = function (r) { _sendAll80(r); persPaint(); var P = persCalc();
   if (typeof scFlush === 'function') try { scFlush(); } catch (e) {} };
 var _pickChk80 = window.pickChk;
 window.pickChk = function () { _pickChk80(); var b = $('#pgo'); if (!b.disabled) b.innerHTML = ST.mode === 2 ? '✍️ 開始 打字（6 句：每 一句 🎲 當下 才 抽 輪到 誰，兩個 人 都 要 準備 好！）' : '✍️ 開始 打字（7 句）'; };
+/* ── 第八十一次 老師 第 2 點：開始 前 先 看 規則 秒懂 動畫，按〔👌 懂了〕才 能 開始（兩人 一組 多 兩條）── */
+var _pickGoR = window.pickGo;
+window.pickGo = function () { var me = this, a = arguments; if (ST.__r) return _pickGoR.apply(me, a); ST.__r = 1; RULES.show('story', ST.mode === 2 ? 2 : 1, function () { _pickGoR.apply(me, a); }); };
 /* ── 第八十次（老師 問：第一次 進來 自動 做 前測＋問卷）：QR 網址 帶 ?pre=1 才 開（老師 在 qr.html 可以 關）──
  * 選 單字 以前 先 看 這 一位（兩位）做過 前測 沒有：這 台 平板 記得 或 Firebase 有 ＝ 做過；沒 做過 ＝ 去 test.html?f=pre，做完 自動 回來 接著 選 單字。 */
 var R2PRE = /[?&]pre=1/.test(location.search);
@@ -168,3 +171,37 @@ addEventListener('load', function () {
   if (R2PRE) { var s = document.querySelector('#home .sub'); if (s) s.innerHTML += '<br><b style="color:#FFE38A">🌟 第一次 進來：先 做 😊 英文 心情 問卷＋🎯 暖身 挑戰（約 10 分鐘），再 開始 寫</b>'; }
   if (/[?&]res=1/.test(location.search)) { var r = null; try { r = JSON.parse(sessionStorage.getItem('r2res') || 'null'); sessionStorage.removeItem('r2res'); } catch (e) {}
     if (r && r.ids && r.ids.length) { ST.mode = r.mode; ST.ids = r.ids; ST.__g = 1; window.pickGo(); } } });
+
+/* ── 第八十一次 老師 第 3～5 點：錄音 平均 80 ➜ 🪄 3D 特效 動畫（分數 愈 高 解鎖 愈 多）、每 人 最多 5 個、回家 做 ✖5 ── */
+var FXS = { stop: null, k: 0, sc: 0, can: [] };
+function fxN(id) { try { return +localStorage.getItem('r2fxn:' + id) || 0; } catch (e) { return 0; } }
+function homeNow() { var d = new Date(Date.now() + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(), end = String(ST.ids[0] || '').slice(0, 3) === '400' ? 1050 : 960; return !(wd >= 1 && wd <= 5 && m >= 460 && m < end); }
+var R2X_END = Date.UTC(2026, 11, 13, 15, 59, 59);   /* 台灣 12/13（日）23:59:59 */
+window.artGo = function () { try { REC.close(); } catch (e) {} var P = persCalc(), low = [];
+  P.forEach(function (p, i) { if (p.sp != null && p.sp < 80) low.push(i); });
+  if (low.length && !RC.nomic) { var i = low[0], worst = 0, ws = 101; for (var n = 1; n <= 6; n++) if (owner(RC.a, n) === i && RC.best[n] && RC.best[n].tot < ws) { ws = RC.best[n].tot; worst = n; }
+    scr('fx'); $('#fxwho').textContent = whoTxt(); $('#fxpick').innerHTML = ''; $('#fxst').innerHTML = ''; $('#fxok').hidden = true;
+    $('#fxmsg').innerHTML = '<div class="fxgate">🎤 ' + badge(i) + ' 的 錄音 平均 <b>' + P[i].sp + ' 分</b>，還 差 <b>' + (80 - P[i].sp) + ' 分</b> 到 80<br>再 錄 一次 <b>第 ' + worst + ' 句</b>（' + ws + ' 分）就 能 解鎖 🪄 3D 特效！</div><button class="big b3" onclick="fxFix(' + worst + ')">🎤 再 錄 第 ' + worst + ' 句</button>';
+    return; }
+  var sc = 0; P.forEach(function (p) { sc += p.sp == null ? (p.ty || 0) : ((p.ty || 0) + p.sp) / 2; }); sc = Math.round(sc / P.length); FXS.sc = sc;
+  FXS.can = ST.ids.filter(function (id) { return !/^\d{5}$/.test(id) || fxN(id) < 5; });
+  var un = FX3.unlocked(sc); FXS.k = Math.min(FXS.k, un - 1); scr('fx'); $('#fxwho').textContent = whoTxt(); $('#fxok').hidden = false;
+  var full = ST.ids.filter(function (id) { return /^\d{5}$/.test(id) && fxN(id) >= 5; });
+  $('#fxmsg').innerHTML = '<div class="fxsc">🏅 打字＋錄音 平均 <b>' + sc + '</b> 分 ➜ 解鎖 <b>' + un + '／' + FX3.LIST.length + '</b> 種 特效</div>' +
+    (homeNow() && Date.now() <= R2X_END && sc >= 80 ? '<div class="fxx">🏠 現在 是 回家 時間：完成 這 個 動畫 ＝ ⭐ 經驗值、🪙 金幣 ✖5！</div>' : '') +
+    (full.length ? '<div class="fxgate">🎬 ' + full.join('、') + ' 已經 做 了 5 個 3D 動畫（每 人 最多 5 個），這次 不 再 算</div>' : '');
+  $('#fxpick').innerHTML = FX3.LIST.map(function (f, i) { var on = i < un; return '<button class="fxb' + (on ? '' : ' lock') + (i === FXS.k ? ' on' : '') + '" ' + (on ? 'onclick="fxSel(' + i + ')"' : 'disabled') + '><span>' + (on ? f[0] : '🔒') + '</span>' + f[1] + (on ? '' : '<small>' + f[2] + ' 分 解鎖</small>') + '</button>'; }).join('');
+  fxSel(FXS.k); };
+function fxSel(i) { FXS.k = i; [].forEach.call(document.querySelectorAll('.fxb'), function (b, j) { b.classList.toggle('on', j === i); }); if (FXS.stop) FXS.stop();
+  FXS.stop = FX3.play($('#fxst'), { pet: pi(ST.ch.pet), name: ST.ch.pnm, k: i }); }
+function fxFix(n) { RC.fix = 1; RC.li = n; scr('rec'); recLine(); }
+var _recNext81 = window.recNext;
+window.recNext = function () { if (RC.fix) { RC.fix = 0; artGo(); return; } _recNext81(); };
+var _recNo81 = window.recNo; window.recNo = function (w) { RC.nomic = 1; return _recNo81.apply(this, arguments); };
+function fxDone() { if (FXS.stop) { FXS.stop(); FXS.stop = null; } ST.fx = FXS.k; var P = persCalc(), now = Date.now();
+  ST.ids.forEach(function (id, i) { if (!/^\d{5}$/.test(id) || fxN(id) >= 5) return; try { localStorage.setItem('r2fxn:' + id, fxN(id) + 1); } catch (e) {}
+    var p = P[i], av = p.sp == null ? (p.ty || 0) : Math.round(((p.ty || 0) + p.sp) / 2);
+    if (typeof scQAdd === 'function' && typeof scLive === 'function' && scLive()) { var ok = Math.round(av / 5), qs = []; for (var q = 0; q < 20; q++) qs.push([q < ok ? 1 : 0, 0, 3, 0, q < ok ? 1 : 0, q]);
+      scQAdd({ id: id, set: 'g4gm_r2-fx', name: '🪄 Review 2 3D 特效 動畫', m: 'g', qs: qs, raw: av, fix: 0, mp: 0, mw: 0, sec: ST.sec || 0, src: SCSRC, dev: SCDEV, u: id + 'fx' + now.toString(36) + i, t: now }); } });
+  if (typeof scFlush === 'function') try { scFlush(); } catch (e) {}
+  $('#mmgo').disabled = true; mmGo(); }

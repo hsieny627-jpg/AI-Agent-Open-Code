@@ -21,6 +21,7 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
     if (mode === 2) { for (const k of '40230') await p.click('#kov .kp button:has-text("' + k + '")'); await p.click('#kov .kp button:has-text("✔")'); ok(/重複|第二位/.test(await p.textContent('#kmsg')), tag + ' 第二位 打 同一個 號碼 沒有 擋');
       for (const k of ['⌫', '⌫', '1', '5']) await p.click('#kov .kp button:has-text("' + k + '")'); await p.click('#kov .kp button:has-text("✔")'); await p.waitForTimeout(300); }
     ok(await p.evaluate(() => window.SCNOPW === 1 && !document.querySelector('.scpw')), tag + ' 登入 還 要 密碼');
+    await p.waitForFunction(() => { const b = document.getElementById('rok'); return b && !b.disabled; }, null, { timeout: 12000 }).catch(() => {}); ok(await p.evaluate(() => document.querySelectorAll('.rli').length) === (mode === 2 ? 7 : 5), tag + ' 規則 條數 不對'); await p.click('#rok', { force: true });
     ok(await p.isVisible('#pick'), tag + ' 沒有 到 選 字：' + (await p.textContent('#kmsg')) + errs.join('|')); if (!(await p.isVisible('#pick'))) { await p.close(); continue; }
     for (const [k, v] of [['pet', 'dog'], ['sx', 'b'], ['nm', 'Ken'], ['pnm', 'Max'], ['col', 'black and white'], ['lk', 'bones'], ['cn', 'play ball']]) { await p.click(`.chip[data-k="${k}"][data-v="${v}"]`); }
     ok(!(await p.isDisabled('#pgo')), tag + ' 選 完 按鈕 沒有 開'); await p.click('#pgo'); await p.waitForTimeout(300);
@@ -30,7 +31,7 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
       if (mode === 2) ok((await p.textContent('#turn')).indexOf(await p.evaluate(() => TY.a[ST.li] ? '🅱' : '🅰')) >= 0, tag + ' 第 ' + (i + 1) + ' 句 輪 錯 人');
       await p.type('#inp', t.replace('’', "'")); ok(await p.isVisible('#tnext'), tag + ' 第 ' + (i + 1) + ' 句 打 對 了 不能 下一句：' + t); await p.click('#tnext'); await p.waitForFunction(() => !document.getElementById('inp').disabled || document.querySelector('#rec.on'), null, { timeout: 5000 }); }
     /* 第八十次：打完 字 ➜ 🎤 錄音（這 個 量測 不 錄，直接 跳過；錄音 在 _verify_80.js 量）*/
-    ok(await p.isVisible('#rec'), tag + ' 打完 沒 到 錄音'); await p.evaluate(() => { REC.close && REC.close(); artGo(); });
+    ok(await p.isVisible('#rec'), tag + ' 打完 沒 到 錄音'); await p.evaluate(() => { REC.close && REC.close(); RC.nomic = 1; artGo(); }); await p.waitForTimeout(300); await p.evaluate(() => { const c = document.getElementById('fxst'); }); await p.evaluate(() => { if (FXS.stop) FXS.stop(); artPaint(); scr('art'); });
     ok(await p.isVisible('#art'), tag + ' 沒有 到 生 圖'); ok(await p.evaluate(() => document.querySelectorAll('#artw svg text').length > 5), tag + ' 圖 沒有 畫 出來');
     for (const s of ['星空', '彩虹 花園', '溫暖 房間', '霓虹', '再 生 一張']) await p.click('text=' + s);
     await p.click('text=看 我 的 心智圖'); await p.evaluate(() => { window.say = (s, cb) => { if (cb) setTimeout(cb, 10); }; }); await p.waitForTimeout(4500);
