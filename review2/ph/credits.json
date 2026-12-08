@@ -133,7 +133,40 @@
    "name": "Barcelona Aquarium fishes"
   }
  ],
- "turtle": [],
+ "turtle": [
+  {
+   "f": "turtle_p1.jpg",
+   "title": "pexels-3652958",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/3652958/",
+   "name": ""
+  },
+  {
+   "f": "turtle_p2.jpg",
+   "title": "pexels-2253789",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2253789/",
+   "name": ""
+  },
+  {
+   "f": "turtle_p3.jpg",
+   "title": "pexels-4148186",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/4148186/",
+   "name": ""
+  },
+  {
+   "f": "turtle_p4.jpg",
+   "title": "pexels-3753182",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/3753182/",
+   "name": ""
+  }
+ ],
  "puppy": [
   {
    "f": "puppy_p1.jpg",
@@ -150,6 +183,620 @@
    "lic": "Pexels License",
    "url": "https://www.pexels.com/photo/2023384/",
    "name": ""
+  }
+ ],
+ "bird": [
+  {
+   "f": "bird_p1.jpg",
+   "title": "pexels-16147936",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/16147936/",
+   "name": ""
+  },
+  {
+   "f": "bird_p2.jpg",
+   "title": "pexels-12565371",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/12565371/",
+   "name": ""
+  },
+  {
+   "f": "bird_p3.jpg",
+   "title": "pexels-13550346",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/13550346/",
+   "name": ""
+  },
+  {
+   "f": "bird_p4.jpg",
+   "title": "pexels-28914189",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/28914189/",
+   "name": ""
+  }
+ ],
+ "rabbit": [
+  {
+   "f": "rabbit_p1.jpg",
+   "title": "pexels-6845996",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/6845996/",
+   "name": ""
+  },
+  {
+   "f": "rabbit_p2.jpg",
+   "title": "pexels-6546558",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/6546558/",
+   "name": ""
+  },
+  {
+   "f": "rabbit_p3.jpg",
+   "title": "pexels-7945943",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/7945943/",
+   "name": ""
+  }
+ ],
+ "kitten": [
+  {
+   "f": "kitten_p1.jpg",
+   "title": "pexels-15534058",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/15534058/",
+   "name": ""
+  },
+  {
+   "f": "kitten_p2.jpg",
+   "title": "pexels-2181171",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2181171/",
+   "name": ""
+  },
+  {
+   "f": "kitten_p3.jpg",
+   "title": "pexels-14215163",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/14215163/",
+   "name": ""
+  }
+ ],
+ "hamster": [
+  {
+   "f": "hamster_p1.jpg",
+   "title": "pexels-33914110",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/33914110/",
+   "name": ""
+  },
+  {
+   "f": "hamster_p2.jpg",
+   "title": "pexels-4520481",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/4520481/",
+   "name": ""
+  },
+  {
+   "f": "hamster_p3.jpg",
+   "title": "pexels-4520482",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/4520482/",
+   "name": ""
+  },
+  {
+   "f": "hamster_p4.jpg",
+   "title": "pexels-2013665",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2013665/",
+   "name": ""
+  },
+  {
+   "f": "hamster_p5.jpg",
+   "title": "pexels-3586056",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/3586056/",
+   "name": ""
+  }
+ ],
+ "parrot": [
+  {
+   "f": "parrot_p1.jpg",
+   "title": "pexels-1059823",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/1059823/",
+   "name": ""
+  },
+  {
+   "f": "parrot_p2.jpg",
+   "title": "pexels-16147932",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/16147932/",
+   "name": ""
+  },
+  {
+   "f": "parrot_p3.jpg",
+   "title": "pexels-1661179",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/1661179/",
+   "name": ""
+  }
+ ],
+ "goldfish": [
+  {
+   "f": "goldfish_p1.jpg",
+   "title": "pexels-2053815",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2053815/",
+   "name": ""
+  },
+  {
+   "f": "goldfish_p2.jpg",
+   "title": "pexels-3513235",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/3513235/",
+   "name": ""
+  },
+  {
+   "f": "goldfish_p3.jpg",
+   "title": "pexels-8434726",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/8434726/",
+   "name": ""
+  }
+ ],
+ "frog": [
+  {
+   "f": "frog_p1.jpg",
+   "title": "pexels-26690575",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/26690575/",
+   "name": ""
+  },
+  {
+   "f": "frog_p2.jpg",
+   "title": "pexels-3458154",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/3458154/",
+   "name": ""
+  },
+  {
+   "f": "frog_p3.jpg",
+   "title": "pexels-8188044",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/8188044/",
+   "name": ""
+  },
+  {
+   "f": "frog_p4.jpg",
+   "title": "pexels-29091941",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/29091941/",
+   "name": ""
+  }
+ ],
+ "duck": [
+  {
+   "f": "duck_p1.jpg",
+   "title": "pexels-1024510",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/1024510/",
+   "name": ""
+  },
+  {
+   "f": "duck_p2.jpg",
+   "title": "pexels-16973277",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/16973277/",
+   "name": ""
+  },
+  {
+   "f": "duck_p3.jpg",
+   "title": "pexels-28001280",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/28001280/",
+   "name": ""
+  },
+  {
+   "f": "duck_p4.jpg",
+   "title": "pexels-4624698",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/4624698/",
+   "name": ""
+  }
+ ],
+ "mouse": [
+  {
+   "f": "mouse_p1.jpg",
+   "title": "pexels-8434662",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/8434662/",
+   "name": ""
+  },
+  {
+   "f": "mouse_p2.jpg",
+   "title": "pexels-301448",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/301448/",
+   "name": ""
+  }
+ ],
+ "lizard": [
+  {
+   "f": "lizard_p1.jpg",
+   "title": "pexels-2078845",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2078845/",
+   "name": ""
+  },
+  {
+   "f": "lizard_p2.jpg",
+   "title": "pexels-5048577",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/5048577/",
+   "name": ""
+  },
+  {
+   "f": "lizard_p3.jpg",
+   "title": "pexels-1618659",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/1618659/",
+   "name": ""
+  }
+ ],
+ "hedgehog": [
+  {
+   "f": "hedgehog_p1.jpg",
+   "title": "pexels-7133412",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/7133412/",
+   "name": ""
+  },
+  {
+   "f": "hedgehog_p2.jpg",
+   "title": "pexels-7060929",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/7060929/",
+   "name": ""
+  },
+  {
+   "f": "hedgehog_p3.jpg",
+   "title": "pexels-2196593",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2196593/",
+   "name": ""
+  },
+  {
+   "f": "hedgehog_p4.jpg",
+   "title": "pexels-356173",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/356173/",
+   "name": ""
+  }
+ ],
+ "pony": [
+  {
+   "f": "pony_p1.jpg",
+   "title": "pexels-13075459",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/13075459/",
+   "name": ""
+  }
+ ],
+ "snake": [
+  {
+   "f": "snake_p1.jpg",
+   "title": "pexels-2694056",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2694056/",
+   "name": ""
+  },
+  {
+   "f": "snake_p2.jpg",
+   "title": "pexels-28962119",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/28962119/",
+   "name": ""
+  },
+  {
+   "f": "snake_p3.jpg",
+   "title": "pexels-29378241",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/29378241/",
+   "name": ""
+  }
+ ],
+ "panda": [
+  {
+   "f": "panda_p1.jpg",
+   "title": "pexels-7619819",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/7619819/",
+   "name": ""
+  },
+  {
+   "f": "panda_p2.jpg",
+   "title": "pexels-9745602",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/9745602/",
+   "name": ""
+  }
+ ],
+ "penguin": [
+  {
+   "f": "penguin_p1.jpg",
+   "title": "pexels-9657071",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/9657071/",
+   "name": ""
+  },
+  {
+   "f": "penguin_p2.jpg",
+   "title": "pexels-5745353",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/5745353/",
+   "name": ""
+  }
+ ],
+ "koala": [
+  {
+   "f": "koala_p1.jpg",
+   "title": "pexels-2943232",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2943232/",
+   "name": ""
+  },
+  {
+   "f": "koala_p2.jpg",
+   "title": "pexels-11854212",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/11854212/",
+   "name": ""
+  },
+  {
+   "f": "koala_p3.jpg",
+   "title": "pexels-8787623",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/8787623/",
+   "name": ""
+  }
+ ],
+ "dolphin": [
+  {
+   "f": "dolphin_p1.jpg",
+   "title": "pexels-11342081",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/11342081/",
+   "name": ""
+  },
+  {
+   "f": "dolphin_p2.jpg",
+   "title": "pexels-11335847",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/11335847/",
+   "name": ""
+  },
+  {
+   "f": "dolphin_p3.jpg",
+   "title": "pexels-3354346",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/3354346/",
+   "name": ""
+  },
+  {
+   "f": "dolphin_p4.jpg",
+   "title": "pexels-1986374",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/1986374/",
+   "name": ""
+  }
+ ],
+ "chick": [
+  {
+   "f": "chick_p1.jpg",
+   "title": "pexels-5263995",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/5263995/",
+   "name": ""
+  },
+  {
+   "f": "chick_p2.jpg",
+   "title": "pexels-7440694",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/7440694/",
+   "name": ""
+  }
+ ],
+ "piglet": [
+  {
+   "f": "piglet_p1.jpg",
+   "title": "pexels-4767458",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/4767458/",
+   "name": ""
+  },
+  {
+   "f": "piglet_p2.jpg",
+   "title": "pexels-133468",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/133468/",
+   "name": ""
+  }
+ ],
+ "lamb": [
+  {
+   "f": "lamb_p1.jpg",
+   "title": "pexels-891607",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/891607/",
+   "name": ""
+  },
+  {
+   "f": "lamb_p2.jpg",
+   "title": "pexels-2156310",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/2156310/",
+   "name": ""
+  },
+  {
+   "f": "lamb_p3.jpg",
+   "title": "pexels-7630362",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/7630362/",
+   "name": ""
+  }
+ ],
+ "goat": [
+  {
+   "f": "goat_p1.jpg",
+   "title": "pexels-18741546",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/18741546/",
+   "name": ""
+  },
+  {
+   "f": "goat_p2.jpg",
+   "title": "pexels-22863546",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/22863546/",
+   "name": ""
+  },
+  {
+   "f": "goat_p3.jpg",
+   "title": "pexels-10012867",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/10012867/",
+   "name": ""
+  },
+  {
+   "f": "goat_p4.jpg",
+   "title": "pexels-4520158",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/4520158/",
+   "name": ""
+  }
+ ],
+ "guinea pig": [
+  {
+   "f": "guineapig_p1.jpg",
+   "title": "pexels-18578091",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/18578091/",
+   "name": ""
+  },
+  {
+   "f": "guineapig_p2.jpg",
+   "title": "pexels-18035076",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/18035076/",
+   "name": ""
+  },
+  {
+   "f": "guineapig_p3.jpg",
+   "title": "pexels-20330605",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/20330605/",
+   "name": ""
+  },
+  {
+   "f": "guineapig_p4.jpg",
+   "title": "pexels-4383756",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/4383756/",
+   "name": ""
+  },
+  {
+   "f": "guineapig_p5.jpg",
+   "title": "pexels-30655164",
+   "by": "Pexels",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/photo/30655164/",
+   "name": ""
+  }
+ ],
+ "unicorn": [
+  {
+   "f": "unicorn_1.jpg",
+   "title": "affd80ee-89c1-4bba-a137-c12272c85f47",
+   "by": "~Brenda-Starr~",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/37753256@N08/4676245147",
+   "name": "Unicorn_4"
+  },
+  {
+   "f": "unicorn_2.jpg",
+   "title": "3e16609b-5f6a-4642-acd3-7041ca37baa2",
+   "by": "~Brenda-Starr~",
+   "lic": "CC BY 2.0",
+   "url": "https://www.flickr.com/photos/37753256@N08/4673961330",
+   "name": "Unicorn_2"
   }
  ]
 }

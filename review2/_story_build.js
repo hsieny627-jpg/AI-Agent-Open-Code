@@ -16,14 +16,14 @@ const ART = require('./_art.js');
 const SUB = require('./cards/_data.js').SUBR2;
 const { pack } = require('../tools/audio_pack');
 const W = k => SUB[k].basic.concat(SUB[k].adv).map(w => ({ en: w[0], zh: w[1], ic: /^</.test(w[2]) ? '' : w[2], x: SUB[k].basic.indexOf(w) < 0 ? 1 : 0 }));
-const PETS = W('pet').map(o => { const p = o.en.slice(2); return { en: p, zh: o.zh.replace(/^一[隻條] /, ''), a: o.zh.slice(0, 2), ic: ART.PET[p], x: o.x }; });
+const PETS = W('pet').map(o => { const p = o.en.slice(2);   /* 第八十六次：guinea pig ＝ 兩個 字，題目 About My Guinea Pig 每 個 字 大寫（cap 下面）*/ return { en: p, zh: o.zh.replace(/^一[隻條] /, ''), a: o.zh.slice(0, 2), ic: ART.PET[p], x: o.x }; });
 /* 第八十五次：📸 寵物 真實 照片（review2/ph/credits.json，_photos.py 抓、人 看過 才 留）＝ [檔名, 作者, 授權, 出處 網址] */
 const PHC = fs.existsSync(path.join(__dirname, 'ph', 'credits.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'ph', 'credits.json'), 'utf8')) : {};
 const PH = {}; Object.keys(PHC).forEach(k => { PH[k] = PHC[k].map(c => [c.f, c.by, c.lic, c.url]); });
 const D = { PH: PH, pets: PETS, nm: W('nm4'), pnm: W('pnm'), col: W('col'), lk: W('lk'), cn: W('cn'), LK: ART.LK, CN: ART.CN, COL: ART.COL };
 /* 每 一種 可能 的 句子 都 做 語音（自己 打 的 名字 ＝ 沒有 語音，只 唸 前面）*/
 const T = [];
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const cap = s => s.replace(/(^| )([a-z])/g, (m, a, b) => a + b.toUpperCase());
 PETS.forEach(p => { T.push('About My ' + cap(p.en), 'I have a ' + p.en + '.', p.en); });
 D.nm.forEach(n => T.push('My name is ' + n.en + '.'));
 ['His', 'Her'].forEach(h => D.pnm.forEach(n => T.push(h + ' name is ' + n.en + '.')));
@@ -152,7 +152,7 @@ var D=${JSON.stringify(D)},SC=${JSON.stringify(ART.SCENE)};
 var $=function(s){return document.querySelector(s)};
 var ST={mode:1,ids:[],own:0,ch:{pet:null,sx:'b',nm:null,pnm:null,col:null,lk:null,cn:null},li:0,miss:0,mt:[],t0:0,style:0,frame:'gold',magic:1,seed:1,sent:0};
 function scr(id){[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});window.scrollTo(0,0);if(id==='wall')wallGo();else wallStop()}
-function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function cap(s){return s.replace(/(^| )([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* 聲音 */
 var AU=new Audio(),AUT=null;

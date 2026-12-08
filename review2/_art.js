@@ -6,9 +6,15 @@
  *   sx_<寵物>_b／_g       ＝ 寵物 戴 藍色 👦 牌（男生 ➜ His／He）／粉紅 👧 牌（女生 ➜ Her／She）
  *   co_<顏色>             ＝ 那個 顏色 的 小 寵物 剪影 */
 const PET = { cat: '🐱', dog: '🐶', fish: '🐟', turtle: '🐢', bird: '🐦', rabbit: '🐰', puppy: '🐶', kitten: '🐱', hamster: '🐹', parrot: '🦜', goldfish: '🐠', frog: '🐸',
-  duck: '🦆', mouse: '🐭', lizard: '🦎', hedgehog: '🦔', pony: '🐴', snake: '🐍' };
-const LK = { fish: '🐟', balls: '⚽', apples: '🍎', bugs: '🐛', 'yo-yos': '🪀', carrots: '🥕', bones: '🦴', cookies: '🍪', bananas: '🍌', eggs: '🥚', boxes: '📦', seeds: '🌻', worms: '🪱', cheese: '🧀', milk: '🥛', grass: '🌿' };
-const CN = { sing: '🎤', read: '📖', draw: '✏️', write: '✍️', dance: '💃', swim: '🌊', run: '💨', jump: '⤴️', fly: '☁️', climb: '🌳', hop: '🐾', dig: '🕳️', talk: '💬', roll: '🔄', 'play ball': '⚽', play: '🎈' };
+  duck: '🦆', mouse: '🐭', lizard: '🦎', hedgehog: '🦔', pony: '🐴', snake: '🐍',
+  /* 第八十六次：新 動物 10（guinea pig 天竺鼠 沒有 emoji ➜ 🐹；解鎖 以後 看 真的 照片 分得 出來）*/
+  panda: '🐼', penguin: '🐧', koala: '🐨', dolphin: '🐬', unicorn: '🦄', chick: '🐥', piglet: '🐷', lamb: '🐑', goat: '🐐', 'guinea pig': '🐹' };
+const LK = { fish: '🐟', balls: '⚽', apples: '🍎', bugs: '🐛', 'yo-yos': '🪀', carrots: '🥕', bones: '🦴', cookies: '🍪', bananas: '🍌', eggs: '🥚', boxes: '📦', seeds: '🌻', worms: '🪱', cheese: '🧀', milk: '🥛', grass: '🌿',
+  strawberries: '🍓', music: '🎵', books: '📚', 'stuffed animals': '🧸', basketball: '🏀', soccer: '🥅', comics: '💥', TV: '📺', dogs: '🐕', cats: '🐈',
+  socks: '🧦', hugs: '🤗', toys: '🧩', flowers: '🌸', leaves: '🍃', watermelon: '🍉', corn: '🌽', shoes: '👟', baths: '🛁', peanuts: '🥜' };
+const CN = { sing: '🎤', read: '📖', draw: '✏️', write: '✍️', dance: '💃', swim: '🌊', run: '💨', jump: '⤴️', fly: '☁️', climb: '🌳', hop: '🐾', dig: '🕳️', talk: '💬', roll: '🔄', 'play ball': '⚽', play: '🎈',
+  'play basketball': '🏀', 'play soccer': '🥅', 'play the piano': '🎹', 'play the drums': '🥁', 'play the guitar': '🎸', 'do taekwondo': '🥋', 'speak English': '🔤',
+  'do magic tricks': '🎩', 'play tag': '👉', cook: '🍳', skate: '🛹', surf: '🏄', ski: '⛷️', spin: '🌀', wave: '👋', smile: '😊', clap: '👏', catch: '🥎', 'shake hands': '🤝', sit: '🪑' };
 const COL = { red: '#E53935', blue: '#1E88E5', green: '#43A047', yellow: '#FDD835', purple: '#8E24AA', orange: '#FB8C00', pink: '#F48FB1', black: '#222', white: '#FAFAFA', brown: '#8D5524', gray: '#9E9E9E', gold: '#D4AF37', silver: '#C0C0C0' };
 const bg = (c1, c2) => `<rect x="0" y="0" width="200" height="130" rx="12" fill="${c1}"/><rect x="0" y="108" width="200" height="22" rx="0" fill="${c2}"/>`;
 const em = (e, x, y, s, cls) => `<text class="${cls || ''}" x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;

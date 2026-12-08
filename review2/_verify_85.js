@@ -59,7 +59,10 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     ok(await p.evaluate(() => ST.noimg === 0 && !document.querySelector('.r85g') && document.querySelectorAll('.r2fb').length === 18), tag + ' 到 80 沒有 到 18 種 特效 頁');
     await p.evaluate(() => { window.persCalc = window.__pc; if (FXS.stop) FXS.stop(); });
     /* ⑦ 照片 卡 */
-    const ph = await p.evaluate(ch => { const a = artSVG(ch, { seed: 2 }), t = artSVG(Object.assign({}, ch, { pet: 'turtle' }), { seed: 2 }); return { a, t }; }, CH);
+    /* 第八十六次：每 一種 寵物 都 有 照片 了 ➜ 拿掉 turtle 的 照片 模擬「沒有 照片」，確定 還是 用 原本 的 圖；另外 量 28 種 都 有 照片 */
+    const ph = await p.evaluate(ch => { const a = artSVG(ch, { seed: 2 }), sv = D.PH.turtle; delete D.PH.turtle; const t = artSVG(Object.assign({}, ch, { pet: 'turtle' }), { seed: 2 }); D.PH.turtle = sv;
+      return { a, t, miss: D.pets.filter(x => !(D.PH[x.en] || []).length).map(x => x.en), n: D.pets.length }; }, CH);
+    ok(ph.n === 28 && !ph.miss.length, tag + ' 28 種 寵物 都 有 照片（少：' + ph.miss.join(',') + '）');
     ok(/src="ph\/dog_p?\d\.jpg"/.test(ph.a) && /class="r85cr"[^>]*href="https?:/.test(ph.a) && /CC|Public|Pexels/.test(ph.a), tag + ' 狗 照片 卡 沒有 照片 或 出處');
     ok(/<svg/.test(ph.t), tag + ' 沒有 照片 的 寵物（turtle）沒有 用 原本 的 圖');
     /* ⑧ 18 種 特效 */

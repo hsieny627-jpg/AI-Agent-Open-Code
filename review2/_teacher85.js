@@ -3,7 +3,7 @@ var CL = ['400', '402', '406', '409', '410'], CLS = localStorage.getItem('r2tcls
 function $(q) { return document.getElementById(q); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function avg(a) { a = a.filter(function (x) { return x != null && !isNaN(x); }); return a.length ? Math.round(a.reduce(function (s, x) { return s + x; }, 0) / a.length) : null; }
-function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function cap(s) { return s.replace(/(^| )([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
 function lines(c) { var b = c.sx === 'b'; return ['About My ' + cap(c.pet), 'My name is ' + c.nm + '.', 'I have a ' + c.pet + '.', (b ? 'His' : 'Her') + ' name is ' + c.pnm + '.', (b ? 'He’s ' : 'She’s ') + c.col + '.', (b ? 'He' : 'She') + ' likes ' + c.lk + '.', (b ? 'He' : 'She') + ' can ' + c.cn + '.']; }
 function clsUI() { $('cls').innerHTML = CL.map(function (c) { return '<button class="' + (c === CLS ? 'on' : '') + '" onclick="pick(\'' + c + '\')">' + c + '</button>'; }).join(''); }
 function pick(c) { CLS = c; localStorage.setItem('r2tcls', c); clsUI(); load(); }

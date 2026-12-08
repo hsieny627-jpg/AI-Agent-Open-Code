@@ -45,7 +45,9 @@ const STU = P.concat([pB, pG, pE, pL, pC, pAll]);
 
 /* ════ 25 題 闖關 ════ */
 const PETS6 = ['cat', 'dog', 'fish', 'turtle', 'bird', 'rabbit'], PETX = ['puppy', 'kitten', 'hamster', 'parrot', 'frog', 'duck', 'mouse', 'hedgehog'];
-const LKS = Object.keys(ART.LK).filter(x => x !== 'yo-yos'), CNS = Object.keys(ART.CN).filter(x => x !== 'play'), COLS = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'black', 'white', 'brown', 'gray'];
+/* 第八十六次：新 加 的 40 個 字 不 進 25 題（題目 跟 以前 一樣，前後 成績 才 比得 了）＝ 只 用 原本 的 16＋16 */
+const LK0 = ['fish', 'balls', 'apples', 'bugs', 'yo-yos', 'carrots', 'bones', 'cookies', 'bananas', 'eggs', 'boxes', 'seeds', 'worms', 'cheese', 'milk', 'grass'], CN0 = ['sing', 'read', 'draw', 'write', 'dance', 'swim', 'run', 'jump', 'fly', 'climb', 'hop', 'dig', 'talk', 'roll', 'play ball', 'play'];
+const LKS = LK0.filter(x => x !== 'yo-yos'), CNS = CN0.filter(x => x !== 'play'), COLS = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'black', 'white', 'brown', 'gray'];
 const pk = (arr, n, seed, not) => { const a = arr.filter(x => (not || []).indexOf(x) < 0); const o = []; let k = seed; while (o.length < n && o.length < a.length) { const x = a[k % a.length]; if (o.indexOf(x) < 0) o.push(x); k += 3; } return o; };
 const art = (p) => (p === 'fish' || p === 'goldfish' ? { a: '一條' } : null);
 const fb = (rows, z, why, fp) => ({ ft: rows, fe: rows.map(r => r.en).join(' '), fz: z, why, fp: fp || '' });
@@ -105,7 +107,9 @@ const err = []; Object.keys(QUOTA).forEach(k => { if (Q[k].length < QUOTA[k] * 2
     if (q.pic && !ART.SCENE[q.pic]) err.push('沒有 圖：' + q.pic);
     if (q.q && /[一-鿿]/.test(q.q)) err.push('題目 有 中文：' + q.q); }); });
 if (err.length) { console.error(err.join('\n')); process.exit(1); }
-const r = L.out({ dir: __dirname, title: '四年級 Review 2 About My Pet', css: ART.CSS, art: ART.SCENE, artLabel: ART.LABEL, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
+/* 第八十六次：圖 只 放 用得到 的（新 字 加進來 以後 全部 放 會 變 4 倍 大）*/
+const USED = JSON.stringify([S, STU, Q]); const ARTU = {}; Object.keys(ART.SCENE).forEach(k => { if (USED.indexOf('"' + k + '"') >= 0) ARTU[k] = ART.SCENE[k]; });
+const r = L.out({ dir: __dirname, title: '四年級 Review 2 About My Pet', css: ART.CSS, art: ARTU, artLabel: ART.LABEL, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
   cfg: { id: 'review2', set: 'g4gm_r2-x25', inOrder: 1, kn: '🐾 四年級 Review 2｜25 題 闖關', home: '../g4-review/index.html', t1: '🐾 四年級 Review 2', t2: 'About My Pet', t3: '介紹 我 的 寵物：名字、顏色、喜歡、會', stuMin: 3,
     gameName: '照 學習 順序 出題・每 次 都 不一樣・答錯 有 綠底 解說', note: '老師 依 課本 Review 2（第 69 頁）設計 的 練習（預覽）。右上角〔雙語注音〕〔KK〕〔IPA〕可以 切換；點 一個 英文 字 ＝ 秒懂 頁。',
     trail: ['🐶', '❤️', '💪', '👀', '👦', '✂️', '🧩', '🎧', '⭐'] },

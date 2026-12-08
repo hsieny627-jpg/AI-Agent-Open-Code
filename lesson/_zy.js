@@ -28,6 +28,25 @@ const W = {
   lulu: { g: 'L:L u:UW l:L u:UW', sy: 'Lu·lu' }, bella: { g: 'B:B e:EH ll:L a:AH0', sy: 'Be·lla' }, mimi: { g: 'M:M i:IY m:M i:IY', sy: 'Mi·mi' },
   bobo: { g: 'B:B o:OW b:B o:OW', sy: 'Bo·bo' }, kiki: { g: 'K:K i:IY k:K i:IY', sy: 'Ki·ki' }, momo: { g: 'M:M o:OW m:M o:OW', sy: 'Mo·mo' },
   sunny: { g: 'S:S u:AH nn:N y:IY', sy: 'Su·nny' }, oreo: { g: 'O:AO r:R e:IY o:OW', sy: 'O·re·o' }, tiger: { g: 'T:T i:AY g:G e:AH0 r:RC', sy: 'Ti·ger' },
+  /* 2026-12-08 第八十六次：Review 2 新 字（動物 丙、喜歡＋20、會做＋20；Cambridge 美式；音節 照 全站 規則：一個 子音 的 聲音 搬到 後面）*/
+  penguin: { g: 'p:P e:EH n:NG g:G u:W i:IH n:N', sy: 'pen·guin' }, koala: { g: 'k:K o:OW a:AA l:L a:AH0', sy: 'ko·a·la' },
+  dolphin: { g: 'd:D o:AA l:L ph:F i:IH n:N', sy: 'dol·phin' }, unicorn: { g: 'u:Y+UW n:N i:IH c:K o:AO r:RC n:N', sy: 'u·ni·corn' },
+  chick: { g: 'ch:CH i:IH ck:K', sy: 'chick' }, piglet: { g: 'p:P i:IH g:G l:L e:AH0 t:T', sy: 'pig·let' }, lamb: { g: 'l:L a:AE m:M b:-', sy: 'lamb' },
+  guinea: { g: 'g:G u:- i:IH n:N ea:IY', sy: 'gui·nea' },
+  strawberries: { g: 's:S t:T r:R aw:AA b:B e:EH rr:R i:IY e:- s:Z', sy: 'straw·be·rries' }, music: { g: 'm:M u:Y+UW s:Z i:IH c:K', sy: 'mu·sic' },
+  books: { g: 'b:B oo:UH k:K s:S', sy: 'books' }, stuffed: { g: 's:S t:T u:AH ff:F e:- d:T', sy: 'stuffed' }, animals: { g: 'a:AE n:N i:AH0 m:M a:AH0 l:L s:Z', sy: 'a·ni·mals' },
+  basketball: { g: 'b:B a:AE s:S k:K e:IH t:T b:B a:AO ll:L', sy: 'bas·ket·ball' }, soccer: { g: 's:S o:AA cc:K e:AH0 r:RC', sy: 'so·ccer' },
+  comics: { g: 'c:K o:AA m:M i:IH c:K s:S', sy: 'co·mics' }, tv: { g: 'T:T+IY V:V+IY', sy: 'T·V' }, dogs: { g: 'd:D o:AA g:G s:Z', sy: 'dogs' }, cats: { g: 'c:K a:AE t:T s:S', sy: 'cats' },
+  socks: { g: 's:S o:AA ck:K s:S', sy: 'socks' }, hugs: { g: 'h:HH u:AH g:G s:Z', sy: 'hugs' }, toys: { g: 't:T oy:OY s:Z', sy: 'toys' },
+  flowers: { g: 'f:F l:L ow:AW e:AH0 r:RC s:Z', sy: 'flow·ers' }, leaves: { g: 'l:L ea:IY v:V e:- s:Z', sy: 'leaves' },
+  watermelon: { g: 'w:W a:AA t:T e:AH0 r:RC m:M e:EH l:L o:AH0 n:N', sy: 'wa·ter·me·lon' }, shoes: { g: 'sh:SH oe:UW s:Z', sy: 'shoes' },
+  baths: { g: 'b:B a:AE th:TH s:S', sy: 'baths' }, peanuts: { g: 'p:P ea:IY n:N u:AH t:T s:S', sy: 'pea·nuts' },
+  piano: { g: 'p:P i:IY a:AE n:N o:OW', sy: 'pi·a·no' }, drums: { g: 'd:D r:R u:AH m:M s:Z', sy: 'drums' }, guitar: { g: 'g:G u:- i:IH t:T a:AA r:RC', sy: 'gui·tar' },
+  taekwondo: { g: 't:T ae:AY k:K w:W o:AA n:N d:D o:OW', sy: 'tae·kwon·do' }, speak: { g: 's:S p:P ea:IY k:K', sy: 'speak' },
+  english: { g: 'E:IH n:NG g:G l:L i:IH sh:SH', sy: 'Eng·lish' }, magic: { g: 'm:M a:AE g:JH i:IH c:K', sy: 'ma·gic' }, tricks: { g: 't:T r:R i:IH ck:K s:S', sy: 'tricks' },
+  tag: { g: 't:T a:AE g:G', sy: 'tag' }, skate: { g: 's:S k:K a:EY t:T e:-', sy: 'skate' }, surf: { g: 's:S u:ERV r:RC f:F', sy: 'surf' }, ski: { g: 's:S k:K i:IY', sy: 'ski' },
+  spin: { g: 's:S p:P i:IH n:N', sy: 'spin' }, wave: { g: 'w:W a:EY v:V e:-', sy: 'wave' }, smile: { g: 's:S m:M i:AY l:L e:-', sy: 'smile' },
+  clap: { g: 'c:K l:L a:AE p:P', sy: 'clap' }, shake: { g: 'sh:SH a:EY k:K e:-', sy: 'shake' }, hands: { g: 'h:HH a:AE n:N d:D s:Z', sy: 'hands' }, sit: { g: 's:S i:IH t:T', sy: 'sit' },
   /* 主詞（老師 Word 檔）*/
   i: { g: 'I:AY', sy: 'I' }, you: { g: 'y:Y o:- u:UW', sy: 'you', nn: 1 }, it: { g: 'i:IH t:T', sy: 'it' }, we: { g: 'w:W e:IY', sy: 'we' },
   they: { g: 'th:DH e:EH y:IY', sy: 'they' },   /* 老師 Word 檔：e ＝ ㄝ、y ＝ 一（分開 兩格）；you 的 u 紅色（不是 黃底）＝ nn */
@@ -150,11 +169,11 @@ const W = {
 const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };
 const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'], Y: '一', V: 'v', NG: 'ㄥ', ZH: 'ʒ' };
 /* 母音：[大, 右上 小（先 唸）]（第六十六次 66 注音積木）*/
-const BKV = { AE: ['ㄚ', 'ㄝ'], EH: ['ㄝ'], IH: ['ㄜ', '一'], AA: ['ㄚ'], AO: ['ㄛ'], AH: ['ㄜ'], IY: ['一'], UW: ['ㄨ'], AY: ['ㄞ'], OW: ['ㄨ', 'ㄜ'], EY: ['一', 'ㄝ'], AW: ['ㄠ', 'ㄝ'], UH: ['ㄜ', 'ㄨ'], ERV: ['ㄜ'], ER: ['ㄜ'] };
+const BKV = { OY: ['一', 'ㄛ'] /* 第八十六次 toys：ㄛ一（44 音 字卡；小 的 ㄛ 先 唸）*/, AE: ['ㄚ', 'ㄝ'], EH: ['ㄝ'], IH: ['ㄜ', '一'], AA: ['ㄚ'], AO: ['ㄛ'], AH: ['ㄜ'], IY: ['一'], UW: ['ㄨ'], AY: ['ㄞ'], OW: ['ㄨ', 'ㄜ'], EY: ['一', 'ㄝ'], AW: ['ㄠ', 'ㄝ'], UH: ['ㄜ', 'ㄨ'], ERV: ['ㄜ'], ER: ['ㄜ'] };
 /* KK、IPA：[KK, IPA]（phonics/_games.js 的 BKC／BKV；輕 的 母音 AH0 ＝ ə、IY0 ＝ ɪ／i）*/
 const KC = { B: ['b', 'b'], P: ['p', 'p'], M: ['m', 'm'], F: ['f', 'f'], D: ['d', 'd'], T: ['t', 't'], N: ['n', 'n'], L: ['l', 'l'], K: ['k', 'k'], G: ['g', 'ɡ'], HH: ['h', 'h'], S: ['s', 's'], Z: ['z', 'z'],
   JH: ['dʒ', 'dʒ'], CH: ['tʃ', 'tʃ'], SH: ['ʃ', 'ʃ'], TH: ['θ', 'θ'], DH: ['ð', 'ð'], W: ['w', 'w'], R: ['r', 'ɹ'], Y: ['j', 'j'], V: ['v', 'v'], NG: ['ŋ', 'ŋ'], ZH: ['ʒ', 'ʒ'], RC: ['r', 'ɹ'], ER0: ['ɚ', 'ɚ'] };
-const KV = { AE: ['æ', 'æ'], EH: ['ɛ', 'ɛ'], IH: ['ɪ', 'ɪ'], AA: ['ɑ', 'ɑː'], AO: ['ɔ', 'ɔː'], AH: ['ʌ', 'ʌ'], AH0: ['ə', 'ə'], IY: ['i', 'iː'], IY0: ['ɪ', 'i'], UW: ['u', 'uː'], AY: ['aɪ', 'aɪ'],
+const KV = { OY: ['ɔɪ', 'ɔɪ'], AE: ['æ', 'æ'], EH: ['ɛ', 'ɛ'], IH: ['ɪ', 'ɪ'], AA: ['ɑ', 'ɑː'], AO: ['ɔ', 'ɔː'], AH: ['ʌ', 'ʌ'], AH0: ['ə', 'ə'], IY: ['i', 'iː'], IY0: ['ɪ', 'i'], UW: ['u', 'uː'], AY: ['aɪ', 'aɪ'],
   OW: ['o', 'oʊ'], EY: ['e', 'eɪ'], AW: ['aʊ', 'aʊ'], UH: ['ʊ', 'ʊ'], ERV: ['ɝ', 'ɜ'], ER: ['ɝ', 'ɝ'] };
 const kip = p => { const q = p.replace(/[12]/g, ''); return KV[q] || KC[q] || KV[q.replace(/\d/g, '')] || KC[q.replace(/\d/g, '')]; };
 const isV = p => p !== 'ER0' && p !== 'RC' && !!BKV[p.replace(/\d/g, '')];

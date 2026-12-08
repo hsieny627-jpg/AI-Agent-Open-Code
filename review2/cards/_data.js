@@ -25,8 +25,11 @@ var SUB = {};
 var PZ = { cat: '貓', dog: '狗', fish: '魚', turtle: '烏龜', bird: '鳥', rabbit: '兔子' };
 var PB = ['cat', 'dog', 'fish', 'turtle', 'bird', 'rabbit'];
 var PX = [['puppy', '小狗', '🐶'], ['kitten', '小貓', '🐱'], ['hamster', '倉鼠', '🐹'], ['parrot', '鸚鵡', '🦜'], ['goldfish', '金魚', '🐠'], ['frog', '青蛙', '🐸'],
-  ['duck', '鴨子', '🦆'], ['mouse', '老鼠', '🐭'], ['lizard', '蜥蜴', '🦎'], ['hedgehog', '刺蝟', '🦔'], ['pony', '小馬', '🐴'], ['snake', '蛇', '🐍']];
-var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  ['duck', '鴨子', '🦆'], ['mouse', '老鼠', '🐭'], ['lizard', '蜥蜴', '🦎'], ['hedgehog', '刺蝟', '🦔'], ['pony', '小馬', '🐴'], ['snake', '蛇', '🐍'],
+  /* 2026-12-08 第八十六次（老師 選 丙：夢想 寵物 5＋真的 可以 養 5）*/
+  ['panda', '熊貓', '🐼'], ['penguin', '企鵝', '🐧'], ['koala', '無尾熊', '🐨'], ['dolphin', '海豚', '🐬'], ['unicorn', '獨角獸', '🦄'],
+  ['chick', '小雞', '🐥'], ['piglet', '小豬', '🐷'], ['lamb', '小羊', '🐑'], ['goat', '山羊', '🐐'], ['guinea pig', '天竺鼠', '🐹']];
+var cap = function (s) { return s.replace(/(^| )([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); };   /* guinea pig ➜ Guinea Pig（題目 每 個 字 第一個 字母 大寫）*/
 SUB.pt1 = { lb: '📘 課本', la: '✨ 還有', basic: PB.map(function (p) { return [cap(p), PZ[p], PIC('pt_' + p)]; }), adv: PX.map(function (x) { return [cap(x[0]), x[1], x[2]]; }) };
 SUB.pet = { lb: '📘 課本', la: '✨ 還有', basic: PB.map(function (p) { return ['a ' + p, (p === 'fish' ? '一條 ' : '一隻 ') + PZ[p], PIC('pt_' + p)]; }),
   adv: PX.map(function (x) { return ['a ' + x[0], (x[0] === 'goldfish' || x[0] === 'snake' ? '一條 ' : '一隻 ') + x[1], x[2]]; }) };
@@ -42,17 +45,32 @@ SUB.col = { lb: '📘 課本', la: '🎨 還有',
 SUB.lk = { lb: '📘 課本', la: '✨ 還有',
   basic: [['fish', '魚', '🐟'], ['balls', '球', '⚽'], ['apples', '蘋果', '🍎'], ['bugs', '蟲', '🐛'], ['yo-yos', '溜溜球', '🪀']],
   adv: [['carrots', '紅蘿蔔', '🥕'], ['bones', '骨頭', '🦴'], ['cookies', '餅乾', '🍪'], ['bananas', '香蕉', '🍌'], ['eggs', '蛋', '🥚'], ['boxes', '箱子', '📦'],
-    ['seeds', '種子', '🌻'], ['worms', '蟲蟲', '🪱'], ['cheese', '起司', '🧀'], ['milk', '牛奶', '🥛'], ['grass', '草', '🌿']] };
+    ['seeds', '種子', '🌻'], ['worms', '蟲蟲', '🪱'], ['cheese', '起司', '🧀'], ['milk', '牛奶', '🥛'], ['grass', '草', '🌿'],
+    /* 2026-12-08 第八十六次：Review 1 的 字 10（中文 照 review1/_data.js）＋動物 新 字 10；不 放 甜食 */
+    ['strawberries', '草莓', '🍓'], ['music', '音樂', '🎵'], ['books', '書', '📚'], ['stuffed animals', '絨毛娃娃', '🧸'], ['basketball', '籃球', '🏀'],
+    ['soccer', '足球', '🥅'], ['comics', '漫畫', '💥'], ['TV', '電視', '📺'], ['dogs', '狗', '🐕'], ['cats', '貓', '🐈'],
+    ['socks', '襪子', '🧦'], ['hugs', '抱抱', '🤗'], ['toys', '玩具', '🧩'], ['flowers', '花', '🌸'], ['leaves', '葉子', '🍃'],
+    ['watermelon', '西瓜', '🍉'], ['corn', '玉米', '🌽'], ['shoes', '鞋子', '👟'], ['baths', '洗澡', '🛁'], ['peanuts', '花生', '🥜']] };
 SUB.cn = { lb: '📘 課本', la: '✨ 還有',
   basic: [['sing', '唱歌', '🎤'], ['read', '閱讀', '📖'], ['draw', '畫畫', '✏️'], ['write', '寫字', '✍️'], ['dance', '跳舞', '💃']],
   adv: [['swim', '游泳', '🏊'], ['run', '跑步', '🏃'], ['jump', '跳', '🦘'], ['fly', '飛', '🕊️'], ['climb', '爬', '🧗'], ['hop', '單腳 跳', '🐇'],
-    ['dig', '挖洞', '⛏️'], ['talk', '說話', '🗣️'], ['roll', '打滾', '🔄'], ['play ball', '玩 球', '⚽'], ['play', '玩', '🎈']] };
+    ['dig', '挖洞', '⛏️'], ['talk', '說話', '🗣️'], ['roll', '打滾', '🔄'], ['play ball', '玩 球', '⚽'], ['play', '玩', '🎈'],
+    /* 2026-12-08 第八十六次：Review 1 的 字 10（中文 照 review1/_data.js）＋動物 新 字 10 */
+    ['play basketball', '打 籃球', '🏀'], ['play soccer', '踢 足球', '🥅'], ['play the piano', '彈 鋼琴', '🎹'], ['play the drums', '打 鼓', '🥁'], ['play the guitar', '彈 吉他', '🎸'],
+    ['do taekwondo', '學 跆拳道', '🥋'], ['speak English', '說 英文', '🔤'], ['do magic tricks', '變 魔術', '🎩'], ['play tag', '玩 鬼抓人', '👉'], ['cook', '做菜', '🍳'],
+    ['skate', '溜滑板', '🛹'], ['surf', '衝浪', '🏄'], ['ski', '滑雪', '⛷️'], ['spin', '轉圈圈', '🌀'], ['wave', '揮手', '👋'],
+    ['smile', '微笑', '😊'], ['clap', '拍手', '👏'], ['catch', '接住', '🥎'], ['shake hands', '握手', '🤝'], ['sit', '坐下', '🪑']] };
 
 /* 片語：每 一個 字 正下方 對齊 它 自己 的 中文（引擎 GLMAP）*/
 var GL = { 'black and white': [['black', '黑'], ['and', '和'], ['white', '白的']], 'brown and white': [['brown', '咖啡色'], ['and', '和'], ['white', '白色的']],
   'orange and white': [['orange', '橘色'], ['and', '和'], ['white', '白色的']], 'gray and white': [['gray', '灰色'], ['and', '和'], ['white', '白色的']],
-  'play ball': [['play', '玩'], ['ball', '球']] };
-SUB.pet.basic.concat(SUB.pet.adv).forEach(function (w) { var z = w[1].split(' '); GL[w[0]] = [['a', z[0]], [w[0].slice(2), z[1]]]; });
+  'play ball': [['play', '玩'], ['ball', '球']],
+  /* 第八十六次：照 review1/_data.js 的 逐字 中文（play＋球類 ＝ 玩，B 組 規則；the 下面 空白）*/
+  'stuffed animals': [['stuffed', '塞滿的'], ['animals', '動物']], 'play basketball': [['play', '玩'], ['basketball', '籃球']], 'play soccer': [['play', '玩'], ['soccer', '足球']],
+  'play the piano': [['play', '彈'], ['the', ''], ['piano', '鋼琴']], 'play the drums': [['play', '打'], ['the', ''], ['drums', '鼓']], 'play the guitar': [['play', '彈'], ['the', ''], ['guitar', '吉他']],
+  'do taekwondo': [['do', '學'], ['taekwondo', '跆拳道']], 'speak English': [['speak', '說'], ['English', '英文']], 'do magic tricks': [['do', '變'], ['magic', '魔術的'], ['tricks', '把戲']],
+  'play tag': [['play', '玩'], ['tag', '鬼抓人']], 'shake hands': [['shake', '握'], ['hands', '手']] };
+SUB.pet.basic.concat(SUB.pet.adv).forEach(function (w) { var z = w[1].split(' '); GL[w[0]] = w[0] === 'a guinea pig' ? [['a', z[0]], ['guinea', z[1]], ['pig', '']] : [['a', z[0]], [w[0].slice(2), z[1]]]; });
 
 /* ── 句型卡（一句 一張；pick:1 ＝〔🔤 選單字〕）── */
 var HE = function () { return t('He', '牠', ICON.he, { slot: 'pr' }); };
