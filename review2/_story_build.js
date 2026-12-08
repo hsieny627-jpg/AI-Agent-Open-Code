@@ -329,7 +329,7 @@ const html = `<!DOCTYPE html>
 <section class="scr" id="mind"><h2>🧠 我 的 心智圖</h2><div class="mm" id="mm"></div><button class="big b3" id="mmgo" disabled onclick="rateGo()">🤖 小老師 評分 ➜</button></section>
 <section class="scr" id="rate"><h2>🤖 小老師 給 你 的 分數</h2><div class="sc" id="rsc">0</div><div class="bars" id="bars"></div>
  <div class="pers" id="pers"></div><div class="cmt" id="cg"></div><div class="cmt sug" id="cs"></div>
- <div class="row2"><button class="big b2" onclick="pickGo()">✏️ 改 一改 再 送（分數 會 更新）</button><button class="big b4" onclick="scr('wall')">🖼 放上 作品牆 ➜ 看 全班</button></div></section>
+ <div class="row2"><button class="big b2" onclick="pickGo()">✏️ 改 一改 再 送（分數 會 更新）</button><button class="big b4" onclick="r2Wall()">🖼 放上 作品牆 ➜ 看 全班</button></div></section>
 <section class="scr" id="wall"><h2 id="wcls">🖼 全班 作品牆</h2><div class="sub">❤ 一個 作品 一個 人 按 一次（自己 的 不能 按）；號碼 下面 沒有 名字（老師 才 看得到）</div>
  <div class="row2"><button class="tool" onclick="scr('home')">✍️ 我 也 要 寫</button><button class="tool" onclick="tAsk()">👩‍🏫 老師（名字＋打 分數）</button></div><div class="wl" style="width:100%"></div></section>
 <div class="ov" id="kov"><div class="who" id="kmsg"></div><div class="kd" id="kd"></div><div class="kp">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="kpKey('${n}')">${n}</button>`).join('')}<button onclick="kpKey('del')">⌫</button><button onclick="kpKey('0')">0</button><button onclick="kpKey('ok')" style="background:#2BCB6C">✔</button></div><button class="tool" onclick="$('#kov').classList.remove('on')">✖ 取消</button></div>
@@ -339,6 +339,7 @@ const html = `<!DOCTYPE html>
 <script>@@FX81@@</script>
 <script>@@REC80@@</script>
 <script>@@S80@@</script>
+<script>@@RES84@@</script>
 </body></html>`;
-fs.writeFileSync(path.join(__dirname, 'story.html'), html.replace('@@REC80@@', () => REC80).replace('@@S80@@', () => S80).replace('@@C80@@', () => C80).replace('@@RU81@@', () => RU81).replace('@@FX81@@', () => FX81));   /* 第八十次：不 經過 樣板 字串（\\d 才 不會 被 吃掉）*/
+fs.writeFileSync(path.join(__dirname, 'story.html'), html.replace('@@REC80@@', () => REC80).replace('@@S80@@', () => S80).replace('@@RES84@@', () => fs.readFileSync(path.join(__dirname, '_resume.js'), 'utf8')).replace('@@C80@@', () => C80).replace('@@RU81@@', () => RU81).replace('@@FX81@@', () => FX81));   /* 第八十次：不 經過 樣板 字串（\\d 才 不會 被 吃掉）*/
 console.log('story ok：寵物 ' + PETS.length + '、語音 ' + r.total + ' 句（新做 ' + r.made + '）');

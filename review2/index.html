@@ -2427,7 +2427,7 @@ var XLV=(function(){
   <button class="big b2" id="goS">🎬 學生 自學 精簡 版<small id="stuN"></small></button>
   <button class="big b3" id="goG">🎮 25 題 闖關<small id="gmN"></small></button>
   <button class="big b4" id="goR" hidden></button>
-  <div class="r2x"><a class="r2b1" href="cards/index.html">🃏 句型 字卡<small>選 單字、秒懂 頁</small></a><a class="r2b2" href="story.html">✍️ 寫 我 的 寵物 短文<small>打字 ➜ 生 圖 ➜ 心智圖</small></a><a class="r2b3" href="story.html#wall">🖼 全班 作品牆<small>按 ❤ 給 同學</small></a></div>
+  <div class="r2x"><a class="r2b1" href="cards/index.html">🃏 句型 字卡<small>選 單字、秒懂 頁</small></a><a class="r2b2" href="story.html?pre=1">✍️ 寫 我 的 寵物 短文<small>打字 ➜ 生 圖 ➜ 心智圖</small></a><a class="r2b3" href="story.html#wall">🖼 全班 作品牆<small>按 ❤ 給 同學</small></a></div>
   <div class="note" id="lnote"></div>
 </section>
 <!-- 目次（老師 版）-->
@@ -2827,4 +2827,9 @@ setTimeout(lInit,0);
     var z = k.querySelector('.zh'), ic = k.querySelector('.ic');
     window.WPOP(w, z ? z.textContent.trim() : '', ic ? ic.innerHTML : '');
   });
-})();</script></body></html>
+})();</script><script>(function(){var did={};function ok(i){return /^4\d{2}(0[1-9]|[12]\d|30)$/.test(String(i||''))}
+setInterval(function(){var id=window.SCID;if(!ok(id)||did[id]||document.getElementById('r2pre84'))return;did[id]=1;var d=null;try{d=localStorage.getItem('r2t:pre:'+id)}catch(e){}if(d)return;
+var o=document.createElement('div');o.id='r2pre84';o.setAttribute('style','position:fixed;inset:0;z-index:90;background:rgba(5,8,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;color:#fff;font-family:inherit');
+o.innerHTML='<div style="font-size:clamp(34px,6vh,56px);font-weight:900;color:#FFE38A">🌟 第一次 進來</div><div style="font-size:clamp(24px,3.6vh,34px);font-weight:900">🙋 '+id+'：開始 學 Review 2 以前<br>先 做 <b style="color:#FFE38A">😊 英文 心情 問卷</b>＋<b style="color:#7CE0FF">🎯 暖身 挑戰（前測）</b><br><small style="font-size:.75em;color:#BFD3FF">約 10 分鐘・做完 自動 回 這裡</small></div><button id="r2pre84go" style="min-height:84px;width:min(100%,560px);border:0;border-radius:24px;font-size:clamp(26px,3.8vh,34px);font-weight:900;color:#05301A;background:linear-gradient(#9BF5B8,#2BCB6C);box-shadow:0 8px 0 #12783C">👉 現在 去（<span id="r2pre84n">5</span>）</button>';
+document.body.appendChild(o);var n=5,u='test.html?f=pre&back=2&ids='+id,go=function(){clearInterval(t);location.href=u};document.getElementById('r2pre84go').onclick=go;
+var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)e.textContent=n;if(n<=0)go()},1000)},700)})()</script></body></html>

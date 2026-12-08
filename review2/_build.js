@@ -114,10 +114,19 @@ const r = L.out({ dir: __dirname, title: '四年級 Review 2 About My Pet', css:
 const ip = path.join(__dirname, 'index.html'); let h = fs.readFileSync(ip, 'utf8');
 const MK = '<button class="big b4" id="goR" hidden></button>';
 if (h.split(MK).length !== 2) throw new Error('大廳 找不到 位置');
-h = h.replace(MK, MK + '\n  <div class="r2x"><a class="r2b1" href="cards/index.html">🃏 句型 字卡<small>選 單字、秒懂 頁</small></a><a class="r2b2" href="story.html">✍️ 寫 我 的 寵物 短文<small>打字 ➜ 生 圖 ➜ 心智圖</small></a><a class="r2b3" href="story.html#wall">🖼 全班 作品牆<small>按 ❤ 給 同學</small></a></div>');
+h = h.replace(MK, MK + '\n  <div class="r2x"><a class="r2b1" href="cards/index.html">🃏 句型 字卡<small>選 單字、秒懂 頁</small></a><a class="r2b2" href="story.html?pre=1">✍️ 寫 我 的 寵物 短文<small>打字 ➜ 生 圖 ➜ 心智圖</small></a><a class="r2b3" href="story.html#wall">🖼 全班 作品牆<small>按 ❤ 給 同學</small></a></div>');
 h = h.replace('</style>', '.r2x{display:flex;gap:10px;width:min(100%,900px);justify-content:center;flex-wrap:wrap;margin:4px auto}.r2x a{flex:1 1 200px;min-height:70px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-weight:900;font-size:clamp(20px,2.8vh,26px);color:#2A1300;padding:6px 10px}.r2x a small{font-size:.6em;font-weight:700;opacity:.85}.r2b1{background:linear-gradient(#FFD1E8,#FF8DC0);box-shadow:0 6px 0 #B24C7E}.r2b2{background:linear-gradient(#C8F7C5,#5BD86A);box-shadow:0 6px 0 #2E8B3A}.r2b3{background:linear-gradient(#D6E4FF,#7FA6FF);box-shadow:0 6px 0 #3B5FB5}</style>');
 /* 2026-12-07 第七十九次 老師：Review 2 登入 不用 密碼 */
 if (!/<body[^>]*>/.test(h)) throw new Error('沒有 body');
 h = h.replace(/<body([^>]*)>/, '<body$1><script>window.SCNOPW=1</script>');
+/* 2026-12-08 第八十四次（老師：學生 登入 以後 都 沒 看見 前測、後測、問卷）：大廳 登入 以後，這 位 還 沒 做 前測 ＝ 自動 去 😊 問卷＋🎯 前測（做完 回 大廳）。
+ * 別 台 平板 做過：test.html 查 Firebase ➜「✅ 已經 做過」＋記 在 這 台，下次 不再 跳。 */
+const PRE84 = `<script>(function(){var did={};function ok(i){return /^4\\d{2}(0[1-9]|[12]\\d|30)$/.test(String(i||''))}
+setInterval(function(){var id=window.SCID;if(!ok(id)||did[id]||document.getElementById('r2pre84'))return;did[id]=1;var d=null;try{d=localStorage.getItem('r2t:pre:'+id)}catch(e){}if(d)return;
+var o=document.createElement('div');o.id='r2pre84';o.setAttribute('style','position:fixed;inset:0;z-index:90;background:rgba(5,8,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;color:#fff;font-family:inherit');
+o.innerHTML='<div style="font-size:clamp(34px,6vh,56px);font-weight:900;color:#FFE38A">🌟 第一次 進來</div><div style="font-size:clamp(24px,3.6vh,34px);font-weight:900">🙋 '+id+'：開始 學 Review 2 以前<br>先 做 <b style="color:#FFE38A">😊 英文 心情 問卷</b>＋<b style="color:#7CE0FF">🎯 暖身 挑戰（前測）</b><br><small style="font-size:.75em;color:#BFD3FF">約 10 分鐘・做完 自動 回 這裡</small></div><button id="r2pre84go" style="min-height:84px;width:min(100%,560px);border:0;border-radius:24px;font-size:clamp(26px,3.8vh,34px);font-weight:900;color:#05301A;background:linear-gradient(#9BF5B8,#2BCB6C);box-shadow:0 8px 0 #12783C">👉 現在 去（<span id="r2pre84n">5</span>）</button>';
+document.body.appendChild(o);var n=5,u='test.html?f=pre&back=2&ids='+id,go=function(){clearInterval(t);location.href=u};document.getElementById('r2pre84go').onclick=go;
+var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)e.textContent=n;if(n<=0)go()},1000)},700)})()</script>`;
+h = h.replace('</body>', () => PRE84 + '</body>');
 fs.writeFileSync(ip, h);
 console.log('review2 ok：動畫 ' + S.length + ' 頁（學生 版 ' + STU.length + ' 頁）、題庫 ' + Object.keys(Q).map(k => k + ' ' + Q[k].length).join('、') + '、語音 ' + r.say + ' 句');
