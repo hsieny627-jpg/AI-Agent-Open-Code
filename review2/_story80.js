@@ -163,8 +163,9 @@ window.pickGo = function () { var me = this, a = arguments;
   if (!R2PRE || ST.__g) return _pickGo80.apply(me, a); ST.__g = 1;
   var ids = ST.ids.filter(function (id) { return /^\d{5}$/.test(id); }), need = [], k = 0;
   if (!ids.length) return _pickGo80.apply(me, a);
+  if (typeof r2Wait === 'function') r2Wait(1);   /* 第八十二次：查 前測 的 時候 蓋「⏳ 準備 中…」，學生 知道 有 在 動 */
   ids.forEach(function (id) { preDone(id, function (d) { if (!d) need.push(id); if (++k < ids.length) return;
-    if (!need.length) { _pickGo80.apply(me, a); return; }
+    if (!need.length) { if (typeof r2Wait === 'function') r2Wait(0); _pickGo80.apply(me, a); return; }
     try { sessionStorage.setItem('r2res', JSON.stringify({ mode: ST.mode, ids: ST.ids })); } catch (e) {}
     need.sort(function (x, y) { return ST.ids.indexOf(x) - ST.ids.indexOf(y); }); location.href = 'test.html?f=pre&back=1&ids=' + need.join(','); }); }); };
 addEventListener('load', function () {

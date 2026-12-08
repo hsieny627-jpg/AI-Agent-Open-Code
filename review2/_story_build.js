@@ -301,6 +301,7 @@ const html = `<!DOCTYPE html>
 <title>四年級 Review 2｜寫 我 的 寵物 短文（預覽）</title>
 <style>${CSS}${ART.CSS}@@C80@@</style></head><body>
 <script>window.SCNOPW=1</script>${SCORE}
+<script>${fs.readFileSync(path.join(__dirname, '_fastin.js'), 'utf8')}</script>
 <script src="../live/fb.js"></script>
 <script>${LDB}</script>
 <script src="st/aud.js"></script>

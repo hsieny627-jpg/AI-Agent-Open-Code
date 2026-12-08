@@ -2383,6 +2383,21 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
  back:'<div class="scnav"><button data-sca="close">⬅ 回首頁</button></div>',key:function(){return ''},name:function(){return ''},reopen:function(){SCH.close();scBar()},act:function(){SCH.close()},btns:function(){return ''},miss:function(){return ''}};
 </script>
 
+<script>/* review2/_fastin.js — 2026-12-08 第八十二次（緊急）：Review 2 登入 按 ✅ 以後「完全 沒 反應」。
+ * 原因：共用 成績 引擎 按 ✅ 以後 先 等 成績 伺服器 回答「老師 的 任務」（最多 7 秒）才 往下 走；前測 網址（?pre=1）再 等 Firebase 查 做過 前測 沒有（最多 2.5 秒）。
+ *       全班 同時 按 ＝ 伺服器 排隊，畫面 一直 停在「✅ 402 班 30 號」，學生 以為 壞掉。
+ * 現在（只 有 Review 2，window.SCNOPW）：按 ✅ ➜ 0.15 秒 馬上 關掉 登入 框、往下 走；任務、冠軍 寶箱 改在 背後 拿；查 前測 的 時候 蓋 一層「⏳ 準備 中…」。 */
+function scWho(r){
+  var go=function(){SCID=r.id;scPut('id_g'+r.g,SCID);scPut('last',SCID);SCGUEST=false;scOk();scAct();scBar();var a=SCLOGAFTER;SCLOGAFTER=null;
+    if(SCH&&SCH.close)SCH.close();if(a)a();
+    setTimeout(function(){scTkLoad(function(){if(SCH&&SCH.tk)SCH.tk();scChamp(1)})},50)};
+  var m=$('#scMsg');if(m){m.className='scmsg ok';m.textContent='✅ '+scCn(r.cls)+' '+r.seat+' 號'}
+  setTimeout(function(){scPwStep(r.id,go)},150);
+}
+function r2Wait(on){var o=document.getElementById('r2wait');if(!o){o=document.createElement('div');o.id='r2wait';
+  o.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(5,8,20,.85);display:none;align-items:center;justify-content:center;color:#FFE38A;font:900 clamp(30px,5vh,48px) sans-serif';
+  o.textContent='⏳ 準備 中…';document.body.appendChild(o)}o.style.display=on?'flex':'none'}
+</script>
 <script src="../live/fb.js"></script>
 <script>/* live/_db.js — ⚡ 現場任務的「即時資料庫」：Firebase Realtime Database（老師 C8 第 16 題：Firebase）。只寫 ES5（iPad iOS 14）。
    網址在 live/fb.js 的 window.LIVE_DB（空白 ＝ 現場任務關著）。量測（live/_verify.js）：LIVE_DB 指到量測自己開的假伺服器，**絕對不連真的 Firebase**。
@@ -3088,8 +3103,9 @@ window.pickGo = function () { var me = this, a = arguments;
   if (!R2PRE || ST.__g) return _pickGo80.apply(me, a); ST.__g = 1;
   var ids = ST.ids.filter(function (id) { return /^\d{5}$/.test(id); }), need = [], k = 0;
   if (!ids.length) return _pickGo80.apply(me, a);
+  if (typeof r2Wait === 'function') r2Wait(1);   /* 第八十二次：查 前測 的 時候 蓋「⏳ 準備 中…」，學生 知道 有 在 動 */
   ids.forEach(function (id) { preDone(id, function (d) { if (!d) need.push(id); if (++k < ids.length) return;
-    if (!need.length) { _pickGo80.apply(me, a); return; }
+    if (!need.length) { if (typeof r2Wait === 'function') r2Wait(0); _pickGo80.apply(me, a); return; }
     try { sessionStorage.setItem('r2res', JSON.stringify({ mode: ST.mode, ids: ST.ids })); } catch (e) {}
     need.sort(function (x, y) { return ST.ids.indexOf(x) - ST.ids.indexOf(y); }); location.href = 'test.html?f=pre&back=1&ids=' + need.join(','); }); }); };
 addEventListener('load', function () {
