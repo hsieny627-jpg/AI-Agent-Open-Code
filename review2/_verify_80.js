@@ -83,11 +83,20 @@ async function page(b, W, H) { const ctx = await b.newContext({ viewport: { widt
     ok(await p.evaluate(() => document.querySelector('#rec').classList.contains('on') && RC.fix === 1), tag + ' 再 錄 按鈕 沒 回 錄音');
     await p.evaluate(() => { for (let k = 1; k <= 6; k++) RC.best[k] = { tot: k % 2 ? 96 : 94, pron: 95, inton: 95 }; TY.sc = TY.sc.map(x => x && Object.assign({}, x, { tot: 95 })); recNext(); });
     await p.waitForTimeout(1500);
-    const fx = await p.evaluate(() => ({ on: document.querySelector('#fx').classList.contains('on'), cv: !!document.querySelector('#fxst canvas'), n: document.querySelectorAll('.fxb').length, lock: document.querySelectorAll('.fxb.lock').length, sc: FXS.sc,
+    const fx = await p.evaluate(() => ({ on: document.querySelector('#fx').classList.contains('on'), cv: !!document.querySelector('#fxst canvas'), n: document.querySelectorAll('.r2fb').length, lock: document.querySelectorAll('.r2fb.lock').length, sc: FXS.sc,
       px: (() => { const c = document.querySelector('#fxst canvas'); const d = c.getContext('2d').getImageData(c.width / 2 - 40, c.height / 2 - 40, 80, 80).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2]; return s; })(),
       in: (() => { const r = document.getElementById('fxst').getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.height > 200; })() }));
     ok(fx.on && fx.cv && fx.n === 8 && fx.px > 0 && fx.in, tag + ' 3D 特效 沒 出來 ' + JSON.stringify(fx));
+    const fit = await p.evaluate(() => [...document.querySelectorAll('.r2fb'), document.getElementById('fxok')].every(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; }));
+    ok(fit, tag + ' 特效 頁 按鈕 超出 一個 畫面');
+    ok(await p.evaluate(() => { const e = document.querySelector('.r2fs'); return e && Math.round(e.getBoundingClientRect().height) < parseFloat(getComputedStyle(e).fontSize) * 2.2; }), tag + ' 分數 那 一行 斷 成 好 幾 行');
     ok(fx.lock === 8 - FXL(fx.sc), tag + ' 解鎖 數 不對 ' + fx.sc + ' 鎖 ' + fx.lock);
+    /* 第八十一次 品質：8 種 特效 寵物 一定 完全 不 透明（以前 黃金 神光 的 寵物 只有 4%）*/
+    const fa = await p.evaluate(async () => { const o = CanvasRenderingContext2D.prototype.fillText, bad = []; let n = 0;
+      CanvasRenderingContext2D.prototype.fillText = function (s) { if (s === pi(ST.ch.pet) || s === '👑') { n++; if (this.globalAlpha < .99 || /rgba\([^)]*,\s*0?\.\d+\)/.test(String(this.fillStyle))) bad.push(FXS.k + ':' + s + ':' + this.globalAlpha + ':' + this.fillStyle); } return o.apply(this, arguments); };
+      const k0 = FXS.k; for (let i = 0; i < 8; i++) { fxSel(i); await new Promise(r => setTimeout(r, 1700)); } fxSel(k0); CanvasRenderingContext2D.prototype.fillText = o; return { n, bad: bad.slice(0, 3) }; });
+    ok(fa.n > 40 && !fa.bad.length, tag + ' 特效 的 寵物 有 透明 ' + JSON.stringify(fa));
+    await p.screenshot({ path: '/tmp/claude-0/s/395362064906/scratchpad/fxpage_' + tag + '.png' });
     await p.evaluate(() => { localStorage.setItem('r2fxn:40215', '5'); artGo(); }); await p.waitForTimeout(300);
     ok(/40215 已經 做 了 5 個/.test(await p.textContent('#fxmsg')), tag + ' 5 個 上限 沒 說');
     await p.evaluate(() => { mmGo = function () {}; fxSel(7 < FX3.unlocked(FXS.sc) ? 7 : 0); fxDone(); rateGo(); }); await p.waitForTimeout(500);

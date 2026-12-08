@@ -181,18 +181,18 @@ window.artGo = function () { try { REC.close(); } catch (e) {} var P = persCalc(
   P.forEach(function (p, i) { if (p.sp != null && p.sp < 80) low.push(i); });
   if (low.length && !RC.nomic) { var i = low[0], worst = 0, ws = 101; for (var n = 1; n <= 6; n++) if (owner(RC.a, n) === i && RC.best[n] && RC.best[n].tot < ws) { ws = RC.best[n].tot; worst = n; }
     scr('fx'); $('#fxwho').textContent = whoTxt(); $('#fxpick').innerHTML = ''; $('#fxst').innerHTML = ''; $('#fxok').hidden = true;
-    $('#fxmsg').innerHTML = '<div class="fxgate">🎤 ' + badge(i) + ' 的 錄音 平均 <b>' + P[i].sp + ' 分</b>，還 差 <b>' + (80 - P[i].sp) + ' 分</b> 到 80<br>再 錄 一次 <b>第 ' + worst + ' 句</b>（' + ws + ' 分）就 能 解鎖 🪄 3D 特效！</div><button class="big b3" onclick="fxFix(' + worst + ')">🎤 再 錄 第 ' + worst + ' 句</button>';
+    $('#fxmsg').innerHTML = '<div class="r2fg">🎤 ' + badge(i) + ' 的 錄音 平均 <b>' + P[i].sp + ' 分</b>，還 差 <b>' + (80 - P[i].sp) + ' 分</b> 到 80<br>再 錄 一次 <b>第 ' + worst + ' 句</b>（' + ws + ' 分）就 能 解鎖 🪄 3D 特效！</div><button class="big b3" onclick="fxFix(' + worst + ')">🎤 再 錄 第 ' + worst + ' 句</button>';
     return; }
   var sc = 0; P.forEach(function (p) { sc += p.sp == null ? (p.ty || 0) : ((p.ty || 0) + p.sp) / 2; }); sc = Math.round(sc / P.length); FXS.sc = sc;
   FXS.can = ST.ids.filter(function (id) { return !/^\d{5}$/.test(id) || fxN(id) < 5; });
   var un = FX3.unlocked(sc); FXS.k = Math.min(FXS.k, un - 1); scr('fx'); $('#fxwho').textContent = whoTxt(); $('#fxok').hidden = false;
   var full = ST.ids.filter(function (id) { return /^\d{5}$/.test(id) && fxN(id) >= 5; });
-  $('#fxmsg').innerHTML = '<div class="fxsc">🏅 打字＋錄音 平均 <b>' + sc + '</b> 分 ➜ 解鎖 <b>' + un + '／' + FX3.LIST.length + '</b> 種 特效</div>' +
-    (homeNow() && Date.now() <= R2X_END && sc >= 80 ? '<div class="fxx">🏠 現在 是 回家 時間：完成 這 個 動畫 ＝ ⭐ 經驗值、🪙 金幣 ✖5！</div>' : '') +
-    (full.length ? '<div class="fxgate">🎬 ' + full.join('、') + ' 已經 做 了 5 個 3D 動畫（每 人 最多 5 個），這次 不 再 算</div>' : '');
-  $('#fxpick').innerHTML = FX3.LIST.map(function (f, i) { var on = i < un; return '<button class="fxb' + (on ? '' : ' lock') + (i === FXS.k ? ' on' : '') + '" ' + (on ? 'onclick="fxSel(' + i + ')"' : 'disabled') + '><span>' + (on ? f[0] : '🔒') + '</span>' + f[1] + (on ? '' : '<small>' + f[2] + ' 分 解鎖</small>') + '</button>'; }).join('');
+  $('#fxmsg').innerHTML = '<div class="r2fs">🏅 打字＋錄音 平均 <b>' + sc + '</b> 分 ➜ 解鎖 <b>' + un + '／' + FX3.LIST.length + '</b> 種 特效</div>' +
+    (homeNow() && Date.now() <= R2X_END && sc >= 80 ? '<div class="r2f5">🏠 現在 是 回家 時間：完成 這 個 動畫 ＝ ⭐ 經驗值、🪙 金幣 ✖5！</div>' : '') +
+    (full.length ? '<div class="r2fg">🎬 ' + full.join('、') + ' 已經 做 了 5 個 3D 動畫（每 人 最多 5 個），這次 不 再 算</div>' : '');
+  $('#fxpick').innerHTML = FX3.LIST.map(function (f, i) { var on = i < un; return '<button class="r2fb' + (on ? '' : ' lock') + (i === FXS.k ? ' on' : '') + '" ' + (on ? 'onclick="fxSel(' + i + ')"' : 'disabled') + '><span>' + (on ? f[0] : '🔒') + '</span>' + f[1] + (on ? '' : '<small>' + f[2] + ' 分 解鎖</small>') + '</button>'; }).join('');
   fxSel(FXS.k); };
-function fxSel(i) { FXS.k = i; [].forEach.call(document.querySelectorAll('.fxb'), function (b, j) { b.classList.toggle('on', j === i); }); if (FXS.stop) FXS.stop();
+function fxSel(i) { FXS.k = i; [].forEach.call(document.querySelectorAll('.r2fb'), function (b, j) { b.classList.toggle('on', j === i); }); if (FXS.stop) FXS.stop();
   FXS.stop = FX3.play($('#fxst'), { pet: pi(ST.ch.pet), name: ST.ch.pnm, k: i }); }
 function fxFix(n) { RC.fix = 1; RC.li = n; scr('rec'); recLine(); }
 var _recNext81 = window.recNext;

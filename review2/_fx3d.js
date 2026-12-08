@@ -8,7 +8,7 @@ var FX3 = (function () {
   function unlocked(sc) { var n = 0; for (var i = 0; i < LIST.length; i++) if (sc >= LIST[i][2]) n = i + 1; return Math.max(1, n); }
   function play(host, o) {
     o = o || {}; var k = o.k || 0, C = PAL[k], cv = document.createElement('canvas'), x = cv.getContext('2d'), stop = false, t0 = 0, P = [], bolts = [], flash = 0, shake = 0;
-    host.innerHTML = ''; host.appendChild(cv); cv.className = 'fx3c';
+    host.innerHTML = ''; host.appendChild(cv); cv.className = 'r2f3c';
     var W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
     function size() { var r = host.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; x.setTransform(DPR, 0, 0, DPR, 0, 0); }
     size(); var RS = function () { size(); }; window.addEventListener('resize', RS);
@@ -19,7 +19,7 @@ var FX3 = (function () {
     function add(p) { P.push(p); if (P.length > 900) P.shift(); }
     function R(a, b) { return a + Math.random() * (b - a); }
     function emit(t) {
-      var n = k >= 6 ? 6 : 4;
+      var n = k === 7 ? 3 : k >= 6 ? 6 : 4;   /* 彩帶 少 一點，不 變成 一片 霧 */
       for (var i = 0; i < n; i++) {
         var a = R(0, 6.283);
         if (k === 0) add({ x: Math.cos(a) * 150, y: R(-200, 120), z: Math.sin(a) * 150, vx: 0, vy: R(-.4, -.1), vz: 0, orb: R(.6, 1.2), r: R(2, 5), c: C[R(0, 1) > .5 ? 1 : 2], l: R(2, 4), st: 1 });
@@ -72,31 +72,40 @@ var FX3 = (function () {
       x.globalCompositeOperation = 'source-over';
       /* 寵物（主角）*/
       var big = Math.min(W, H) * .34 * (t < 1.1 ? .2 + .8 * easeOutBack(intro) : 1) * (1 + .03 * Math.sin(t * 3));
+      x.globalAlpha = 1; x.fillStyle = '#FFFFFF';   /* 寵物 一定 完全 不 透明：透明度、畫筆 顏色 都 不要 接 前面 的（彩色 emoji 會 跟著 畫筆 的 透明度 變 淡）*/
       x.save(); x.translate(pet.x, pet.y); x.scale(Math.cos(cam * .5) > 0 ? 1 : -1, 1);
       x.shadowColor = C[1]; x.shadowBlur = 40 + 20 * Math.sin(t * 4); x.font = big + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.fillText(o.pet || '🐾', 0, 0); x.restore();
       /* 寵物 的 顏色 蝴蝶結 光環 */
-      x.globalCompositeOperation = 'lighter'; front.forEach(dot); dragon.filter(function (d) { return d[0].z < pet.z; }).forEach(drg);
+      PZ = [pet.x, pet.y, big * .62];   /* 主角 保護 區：前面 的 粒子 在 這 一圈 裡 變 很 淡，寵物 永遠 看得 清楚 */
+      x.globalCompositeOperation = 'lighter'; front.forEach(dot); dragon.filter(function (d) { return d[0].z < pet.z; }).forEach(drg); PZ = null;
       bolts.forEach(function (bo) { bo.l -= dt; x.beginPath(); bo.p.forEach(function (pp, n) { var q = pj(pp[0], pp[1], pp[2]); if (n) x.lineTo(q.x, q.y); else x.moveTo(q.x, q.y); });
         x.strokeStyle = '#FFFFFF'; x.lineWidth = 4; x.shadowColor = C[2]; x.shadowBlur = 30; x.globalAlpha = Math.max(0, bo.l / .35); x.stroke(); x.lineWidth = 10; x.strokeStyle = C[1]; x.globalAlpha *= .35; x.stroke(); });
       bolts = bolts.filter(function (bo) { return bo.l > 0; }); x.globalAlpha = 1; x.shadowBlur = 0; x.globalCompositeOperation = 'source-over';
       x.restore();
       if (flash > 0) { x.fillStyle = 'rgba(255,255,255,' + flash + ')'; x.fillRect(0, 0, W, H); flash *= .86; if (flash < .02) flash = 0; }
       /* 名字 */
-      if (t > 1.2) { var na = Math.min(1, (t - 1.2) / .6); x.globalAlpha = na; x.font = '900 ' + Math.round(Math.min(W, H) * .075) + 'px Andika,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = C[1]; x.shadowBlur = 20;
-        x.fillText((o.name || '') , W / 2, H * .93); x.font = '900 ' + Math.round(Math.min(W, H) * .05) + 'px "Noto Sans TC",sans-serif'; x.fillStyle = C[1]; x.fillText(LIST[k][0] + ' ' + LIST[k][1].replace(/ /g, ''), W / 2, H * .09); x.globalAlpha = 1; x.shadowBlur = 0; }
+      if (t > 1.2) { var na = Math.min(1, (t - 1.2) / .6), u2 = Math.min(W, H);
+        /* 名字、特效 名稱：深色 圓角 底，粒子 再 多 也 看得 清楚 */
+        var lab = function (txt, font, col, cy) { x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle'; var tw = x.measureText(txt).width, ph = u2 * .1, pw = tw + u2 * .08;
+          x.globalAlpha = na * .72; x.shadowBlur = 0; x.fillStyle = '#05071A'; x.beginPath(); if (x.roundRect) x.roundRect(W / 2 - pw / 2, cy - ph / 2, pw, ph, ph / 2); else x.rect(W / 2 - pw / 2, cy - ph / 2, pw, ph); x.fill();
+          x.globalAlpha = na; x.fillStyle = col; x.shadowColor = C[1]; x.shadowBlur = 14; x.fillText(txt, W / 2, cy); x.shadowBlur = 0; };
+        if (o.name) lab(o.name, '900 ' + Math.round(u2 * .075) + 'px Andika,sans-serif', '#fff', H * .92);
+        lab(LIST[k][0] + ' ' + LIST[k][1].replace(/ /g, ''), '900 ' + Math.round(u2 * .05) + 'px "Noto Sans TC",sans-serif', C[1], H * .08); x.globalAlpha = 1; x.textBaseline = 'alphabetic'; }
       requestAnimationFrame(frame);
     }
     function easeOutBack(v) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }
+    var PZ = null;
     function dot(d) { var q = d[0], p = d[1], r = Math.max(.6, p.r * q.s); x.globalAlpha = Math.min(1, p.l * 1.5);
+      if (PZ) { var dd = Math.hypot(q.x - PZ[0], q.y - PZ[1]) / PZ[2]; if (dd < 1.25) { if (p.conf && dd < .9) return; x.globalAlpha *= Math.max(.08, (dd - .45) / .8); } }
       if (p.fire) { var gr = x.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 2.2); gr.addColorStop(0, C[0]); gr.addColorStop(.4, C[1]); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.beginPath(); x.arc(q.x, q.y, r * 2.2, 0, 6.283); x.fill(); return; }
-      if (p.conf) { x.save(); x.translate(q.x, q.y); x.rotate(p.sp); x.fillStyle = p.c; x.fillRect(-r, -r / 2, r * 2, r); x.restore(); return; }
+      if (p.conf) { x.save(); x.globalCompositeOperation = 'source-over'; x.translate(q.x, q.y); x.rotate(p.sp); x.fillStyle = p.c; x.fillRect(-r, -r / 2, r * 2, r); x.restore(); return; }
       x.fillStyle = p.c; x.shadowColor = p.c; x.shadowBlur = r * 3; x.beginPath(); x.arc(q.x, q.y, r, 0, 6.283); x.fill(); x.shadowBlur = 0; }
-    function drg(d) { var q = d[0], j = d[1], r = (34 - j) * .9 * q.s + 4; x.globalAlpha = .9; x.fillStyle = j % 2 ? C[1] : C[2]; x.shadowColor = C[1]; x.shadowBlur = 18; x.beginPath(); x.arc(q.x, q.y, r, 0, 6.283); x.fill();
+    function drg(d) { var q = d[0], j = d[1], r = (34 - j) * .9 * q.s + 4; x.globalAlpha = .9; if (PZ) { var dz = Math.hypot(q.x - PZ[0], q.y - PZ[1]) / PZ[2]; if (dz < 1.25) x.globalAlpha *= Math.max(.12, (dz - .45) / .8); } x.fillStyle = j % 2 ? C[1] : C[2]; x.shadowColor = C[1]; x.shadowBlur = 18; x.beginPath(); x.arc(q.x, q.y, r, 0, 6.283); x.fill();
       if (j === 0) { x.globalCompositeOperation = 'source-over'; x.font = (r * 3) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('🐉', q.x, q.y); x.globalCompositeOperation = 'lighter'; } x.shadowBlur = 0; }
     function rays(t) { var c = pj(0, -10, 0); for (var i = 0; i < 14; i++) { var a = i / 14 * 6.283 + t * .3, L = Math.max(W, H); x.beginPath(); x.moveTo(c.x, c.y); x.lineTo(c.x + Math.cos(a - .06) * L, c.y + Math.sin(a - .06) * L); x.lineTo(c.x + Math.cos(a + .06) * L, c.y + Math.sin(a + .06) * L); x.closePath();
       x.fillStyle = 'rgba(255,213,74,' + (.10 + .06 * Math.sin(t * 3 + i)) + ')'; x.fill(); }
-      var cr = pj(0, -200 + Math.min(0, (t - 2) * 60) * 0, 0); x.globalCompositeOperation = 'source-over'; x.font = Math.min(W, H) * .1 + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.fillText('👑', cr.x, cr.y + Math.sin(t * 2) * 6); x.globalCompositeOperation = 'lighter'; }
+      var cr = pj(0, -150, 0); x.fillStyle = '#FFFFFF'; x.globalAlpha = 1; x.textBaseline = 'middle'; x.globalCompositeOperation = 'source-over'; x.font = Math.min(W, H) * .1 + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.fillText('👑', cr.x, cr.y + Math.sin(t * 2) * 6); x.globalCompositeOperation = 'lighter'; }
     function shell(t) { for (var i = 0; i < 18; i++) { var a = i / 18 * 6.283 + t * .5, e = Math.sin(i * 1.7) * .9, rr = 230, q = pj(Math.cos(a) * rr * Math.cos(e), -40 + Math.sin(e) * rr * .8, Math.sin(a) * rr * Math.cos(e)), s = 16 * q.s + 4;
       x.save(); x.translate(q.x, q.y); x.rotate(t + i); x.beginPath(); x.moveTo(0, -s * 1.6); x.lineTo(s, 0); x.lineTo(0, s * 1.6); x.lineTo(-s, 0); x.closePath(); x.fillStyle = 'rgba(143,242,255,.35)'; x.strokeStyle = '#E8FFFF'; x.lineWidth = 2; x.shadowColor = '#8FF2FF'; x.shadowBlur = 14; x.fill(); x.stroke(); x.restore(); } }
     requestAnimationFrame(frame);
