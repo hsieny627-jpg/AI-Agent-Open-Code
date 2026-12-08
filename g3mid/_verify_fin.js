@@ -81,8 +81,9 @@ const GRS = process.env.GR ? [+process.env.GR] : [3, 4], VPS = [[1024, 768], [82
     }
   }
   /* 第六十六次：學生、家長 的 fin.html ＝「老師 正在 檢查 題目」；總首頁、在家複習 的 按鈕 收起來 */
-  { const fs = require('fs'); for (const [f, g] of [['g3mid/fin.html', 3], ['midterm/fin.html', 4]]) { n++; const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (!/老師 正在 檢查 題目/.test(h) || /FIN25/.test(h)) E.push(f + ' 學生 網址 沒有 收起來'); }
-    for (const f of ['index.html', 'g3-review/index.html', 'g4-review/index.html']) { n++; const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (!/\.cfin[34]\{display:none!important\}/.test(h)) E.push(f + ' 期末 按鈕 沒有 收起來'); } }
+  /* 2026-12-08：第七十二次 老師 同意 上架（score/_cfin.js HOLD false）➜ 照 現在 的 開關 量：收著 ＝ 審核 頁、打開 ＝ 真的 闖關 */
+  { const fs = require('fs'), HOLD = require('../score/_cfin.js').HOLD || {}; for (const [f, g] of [['g3mid/fin.html', 3], ['midterm/fin.html', 4]]) { n++; const h = fs.readFileSync(path.join(ROOT, f), 'utf8'), held = /老師 正在 檢查 題目/.test(h) && !/FIN25/.test(h); if (held !== !!HOLD[g]) E.push(f + ' 學生 網址 跟 開關 不一樣（HOLD ' + !!HOLD[g] + '）'); }
+    for (const [f, gs] of [['index.html', [3, 4]], ['g3-review/index.html', [3]], ['g4-review/index.html', [4]]]) { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); gs.forEach(g => { n++; if (new RegExp('\\.cfin' + g + '\\{display:none!important\\}').test(h) !== !!HOLD[g]) E.push(f + ' ' + g + ' 年級 期末 按鈕 跟 開關 不一樣'); }); } }
   await br.close();
   E.forEach(e => console.log('✗ ' + e)); console.log((E.length ? '❌' : '✅') + ' 期末 25 題 闖關（第六十五次）：' + n + ' 項，' + E.length + ' 個失敗'); process.exit(E.length ? 1 : 0);
 })();
