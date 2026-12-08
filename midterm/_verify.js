@@ -102,7 +102,7 @@ Object.keys(D.PHOTO).forEach(k => { n++; if (!fs.existsSync(path.join(__dirname,
             return { on: w.classList.contains('on'), bg: getComputedStyle(w.querySelector('.box')).backgroundImage, gw, tr: (w.querySelector('.tr') || {}).textContent || '', n3: w.querySelectorAll('#n3 span').length, nx: !!document.getElementById('wfn'), run: TM.run,
               big: parseFloat(getComputedStyle(w.querySelector('.gw b') || w).fontSize), out: w.querySelector('.box').scrollHeight > w.querySelector('.box').clientHeight + 2 }; });
           const zhN = f.gw.filter(x => x[1]).length;
-          if (!f.on || !/14, 122, 58|0E7A3A/i.test(f.bg) || !f.gw.length || zhN < Math.min(1, f.gw.length) || !/^整句：\S/.test(f.tr) || f.n3 !== (g.id === 'm8' ? 1 : 2) || f.nx || f.run || f.big < 28 || f.out)
+          if (!f.on || !/14, 122, 58|0E7A3A/i.test(f.bg) || !f.gw.length || zhN < Math.min(1, f.gw.length) || !/^整句：\S/.test(f.tr) || f.n3 !== 1 /* 2026-12-05 第七十二次：答錯頁 預設 唸 1 次（〔🔁 唸 2 次〕才 2 次）*/ || f.nx || f.run || f.big < 28 || f.out)
             E.push(tag + ' ' + g.id + '：答錯頁 不對 ' + JSON.stringify(f).slice(0, 220));
           if (SHOT && vp[0] === 820) await p.screenshot({ path: path.join(SHOT, 'mt_' + g.id + '_no.png') });
           /* 唸 的 時候 點〔🔊 再聽〕不會 卡住 */
