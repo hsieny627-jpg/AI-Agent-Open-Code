@@ -460,7 +460,7 @@ function page(o) { const mk = L => { const map = {}, off = {}; let k = 0; (L || 
     'var Rr={id:ID,set:FX?' + J(o.setF || o.set) + ':' + J(o.set) + ',name:FX?' + J(o.nameF || o.name) + ':' + J(o.name) + ',m:"g",qs:rows.map(function(r){return [r[0],r[1],r[2],r[3],r[4],o+r[5]]}),raw:rows.filter(function(r){return r[0]}).length,fix:0,mp:0,mw:0,sec:secs,src:"school",dev:SCDEV,u:u,t:Date.now()};' +
     'var QQ=scGet("q")||[];QQ.push(Rr);scPut("q",QQ.slice(-200));scFlush()}catch(e){}}};' +
     /* 每 換 一關（一個 題型）先 演；量測 設 window.__NORVA 跳過 */
-    'function rvaGo(id,done){var s=(typeof XBK!=="undefined"&&XBK==="F")?RVDF[id]:(RVD[id]||RVD[RVMAP[id]]);if(!s||window.__NORVA||RVA.SKIP[s.id]||RVA.SKIP[id]||(typeof CR!=="undefined"&&CR&&CR.cfg&&!window.__RVLIVE)){done();return}if(typeof R!=="undefined"&&R&&R.qk){if(R.qkd){done();return}R.qkd=1}' +
+    'function rvaGo(id,done){var s=(typeof XBK!=="undefined"&&XBK==="F")?RVDF[id]:(RVD[id]||RVD[RVMAP[id]]);if(!s||window.__NORVA||(typeof R!=="undefined"&&R&&R.rn>1)||RVA.SKIP[s.id]||RVA.SKIP[id]||(typeof CR!=="undefined"&&CR&&CR.cfg&&!window.__RVLIVE)){done();return}if(typeof R!=="undefined"&&R&&R.qk){if(R.qkd){done();return}R.qkd=1}' +
     'var DU=typeof DUO!=="undefined"&&DUO;if(DU){DU.rv=DU.rv||{};if(DU.rv[s.id]){done();return}DU.rv[s.id]=1}' +   /* 兩人 輪流：同一部 動畫 只 演 一次；突擊 測驗 答了 單數 題 ＝ 下一題 換人 */
     'RVA.play(s,function(){if(DU&&RVA.odd&&typeof duoAfterRv==="function"&&duoAfterRv())return;done()})}' +
     'var _rvDc=decClose;decClose=function(){if(window.RVA)RVA.close();_rvDc()};'; }

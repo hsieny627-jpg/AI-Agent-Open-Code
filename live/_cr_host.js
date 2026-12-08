@@ -117,9 +117,13 @@ function crMM(ms){var x=Math.ceil(ms/1000);return Math.floor(x/60)+':'+('0'+x%60
 function crTick(){clearInterval(CRS.tk);var last=0;CRS.tk=setInterval(function(){var c=CRS.cfg;if(!c||!c.d||c.fin){clearInterval(CRS.tk);return}var l=crLeft(),k=$('#crclk');
   if(k){k.textContent='⏱ '+crMM(l);k.classList.toggle('lo',l<60000)}
   if(Date.now()-last>5000){last=Date.now();LDB.must('PATCH','rooms/'+H.code+'/cr',{left:l},3)}if(l<=0)crUp()},500)}
-function crRows(){var c=CRS.cfg,L=[];Object.keys(CRS.crp).forEach(function(id){var p=CRS.crp[id];if(p&&p.t===c.t)L.push({id:id,s:+p.s||0,ok:+p.ok||0,n:+p.n||0,p:p.p||'',gp:+p.gp||0,b0:p.b0,b1:p.b1,lr:+p.lr||0})});
+/* 2026-12-08 第八十三次（老師：第 2 次 以後 10 題；最後 呈現「第（N）次 任務 的 全班 前 10 名＋進步 前 5 名」）：
+   平板 送 r ＝ 現在 第 幾 次、rh ＝ 前面 每 一次 做完 的 {s,ok,n}。crRows(第幾次)：預設 ＝ 大螢幕 上面 選 的〔第 N 次〕（CRS.lbr，沒 選 ＝ 第 1 次）；
+   第 2 次 以後 的 📈 進步 ＝ 跟 自己 上一次（第 N－1 次）比。*/
+function crRows(rr){var c=CRS.cfg,L=[];rr=rr||CRS.lbr||1;Object.keys(CRS.crp).forEach(function(id){var p=CRS.crp[id];if(!p||p.t!==c.t)return;var r=+p.r||1,o=r===rr?{s:+p.s||0,ok:+p.ok||0,n:+p.n||0}:rr<r&&p.rh&&p.rh[rr-1]?p.rh[rr-1]:null;if(!o)return;
+  var pv=rr>1&&p.rh&&p.rh[rr-2];L.push({id:id,s:+o.s||0,ok:+o.ok||0,n:+o.n||0,p:p.p||'',gp:r===rr?+p.gp||0:0,b0:rr>1?(pv?+pv.s||0:null):p.b0,b1:rr>1?null:p.b1,lr:+p.lr||0,rr:rr})});
   /* 2026-11-01 第三十九次（老師 C45 ③ 甲）：正確率 計分，答 1～2 題 也 可能 100 分 ➜ 答不到 CRMIN（5）題 的 不 排 名次、不上 前 10 名（分數 照樣 記），排在 最 後面、寫「答 N 題」 */
-  crHB(c,L);L.forEach(function(x){x.few=x.n<CRMIN});var VSO=c.set==='vs';L.sort(function(a,b){return (a.few-b.few)||b.s-a.s||(VSO?b.gp-a.gp||b.ok-a.ok:b.ok-a.ok||b.gp-a.gp)||a.n-b.n||(a.id<b.id?-1:1)});var rk=0,pv=null;L.forEach(function(x,i){if(x.few){x.rk=0;return}if(!pv||x.s!==pv.s||(!VSO&&x.ok!==pv.ok)||x.gp!==pv.gp)rk=i+1;x.rk=rk;pv=x});return L}
+  if(rr===1)crHB(c,L);L.forEach(function(x){x.few=x.n<CRMIN});var VSO=c.set==='vs';L.sort(function(a,b){return (a.few-b.few)||b.s-a.s||(VSO?b.gp-a.gp||b.ok-a.ok:b.ok-a.ok||b.gp-a.gp)||a.n-b.n||(a.id<b.id?-1:1)});var rk=0,pv=null;L.forEach(function(x,i){if(x.few){x.rk=0;return}if(!pv||x.s!==pv.s||(!VSO&&x.ok!==pv.ok)||x.gp!==pv.gp)rk=i+1;x.rk=rk;pv=x});return L}
 var CRMIN=5;
 function crWho(x){return x.p?'<span class="crduo"><span class="crdp">'+nmI(x.id)+'</span><span class="crdp"><i>👥</i>'+nmI(x.p)+'</span></span>':nmI(x.id)}   /* 2026-11-09 第四十五次 第 2-(2) 點：兩人 一台 ＝ 兩個 名字 一樣 大（以前 第二位 是 0.6 倍 的 小字）*/
 /* 2026-11-09 第四十五次 第 2-(1) 點（老師：排行榜 讓 教室 充滿 鬥志 和 笑聲 ➜ 每一次 呈現 都 不一樣、更 有趣 更 刺激）：
@@ -134,12 +138,16 @@ function crLBT(){var l=-1;try{l=+(localStorage.getItem('cr_lbt')||-1)}catch(e){}
 /* 差 幾題：要 再 對 k 題（一直 對）才 會 超過 上一名 的 分數 */
 function crNeed(x,a){if(!a)return 0;for(var k=1;k<=9;k++)if((x.ok+k)*100/(x.n+k)>a.s+1e-9)return k;return 0}
 function crGap(x,i,top){if(i===0){var b=top[1];return b?'🛡 守住！第 2 名 差 '+Math.max(0,Math.round((x.s-b.s)*10)/10)+' 分':'👑 領先 中！'}var k=crNeed(x,top[i-1]);return k?'🎯 再 對 <b>'+k+'</b> 題 ➜ 超車！':'💪 全 對 衝 衝 衝！'}
+function crRndTabs(){var c=CRS.cfg,e=$('#crrnd');if(!e||!c)return;if(CRS.lbrT!==c.t){CRS.lbrT=c.t;CRS.lbr=1}var mx=1;Object.keys(CRS.crp).forEach(function(id){var p=CRS.crp[id];if(p&&p.t===c.t)mx=Math.max(mx,+p.r||1)});
+  var LR=CRS.lbr||1,k=mx+':'+LR;if(e.getAttribute('data-k')===k)return;e.setAttribute('data-k',k);if(mx<2){e.innerHTML='';return}
+  e.innerHTML='<span class="crrndt">🔁 已經 有 人 做 第 2 次：看</span>'+Array.apply(null,Array(mx)).map(function(_,i){var n=0;Object.keys(CRS.crp).forEach(function(id){var p=CRS.crp[id];if(p&&p.t===c.t&&(+p.r||1)>=i+1)n++});return '<button data-crr="'+(i+1)+'" class="'+(LR===i+1?'on':'')+'">第 '+(i+1)+' 次 <small>'+n+' 人</small></button>'}).join('')}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-crr]');if(!b)return;CRS.lbr=+b.getAttribute('data-crr');CRS.built='';crLB()});
 function crLB(){var c=CRS.cfg,o=$('#hcrr .in');if(!c)return;
   if(CRS.built!==c.t||!$('#crlbw')){CRS.built=c.t;CRS.lbp={};CRS.lsc={};CRS.ovt='';CRS.lead='';var hh=$('#hcrr');if(hh)hh.classList.toggle('simp',!!CRS.simp);if(CRS.lbtT!==c.t){CRS.lbtT=c.t;CRS.lbt=crLBT();CRS.cav=null;caLoad(c.set,function(M){CRS.cav=M;crCls()})}
-    o.innerHTML='<div class="crxh"><div><h1>'+esc(crName())+'</h1><div class="crxs">'+esc(H.cls)+' 班 · 分數 ＝ 正確率（答對 ÷ 已經 答 的 題數）'+(crLW(c.set)?' · 一樣 再 比 ⚡ 遊戲 積分':c.set==='vs'?' · 一樣 再 比 ⚡ 正確＋速度 · '+esc(VSM[c.vm==='c'?'c':'e'])+' · 一題 '+(c.qs||15)+' 秒':'')+(c.qk?' · ⚡ 快速 模式':'')+' · 時間 到 自動 結束</div></div><div class="crxr"><button id="crsimp" class="crsimp">'+(CRS.simp?'🎨 完整版':'🧹 簡潔版')+'</button><div id="crclk" class="crclk">⏱ '+crMM(crLeft())+'</div></div></div><div id="crcls" class="crcls"></div>'+
-      '<div id="crjb" class="crjn"></div><div id="crlead" class="crlead"></div>'+'<div class="vsw2"><div class="vsl"><div class="vsh">🏆 全班 排行榜 <small>前 10 名</small></div>'+'<div id="crlbw" class="crlbw lbt lbt-'+CRS.lbt.k+'"><div class="crlbe">👀 學生 一 開始 答題，名次 就 會 出現 在 這裡</div></div>'+'</div><div class="vsr"><div class="vsh pg">🚀 進步 排行榜 <small>前 5 名・跟 最近 的 自己 比</small></div><div id="crpg" class="crpg"></div></div></div>'+'<div id="crrest" class="crrest"></div>'+
+    var LR=CRS.lbr||1;o.innerHTML='<div class="crxh"><div><h1>'+esc(crName())+(LR>1?' · 🔁 第 '+LR+' 次（10 題）':'')+'</h1><div class="crxs">'+esc(H.cls)+' 班 · 分數 ＝ 正確率（答對 ÷ 已經 答 的 題數）'+(crLW(c.set)?' · 一樣 再 比 ⚡ 遊戲 積分':c.set==='vs'?' · 一樣 再 比 ⚡ 正確＋速度 · '+esc(VSM[c.vm==='c'?'c':'e'])+' · 一題 '+(c.qs||15)+' 秒':'')+(c.qk?' · ⚡ 快速 模式':'')+' · 時間 到 自動 結束</div></div><div class="crxr"><button id="crsimp" class="crsimp">'+(CRS.simp?'🎨 完整版':'🧹 簡潔版')+'</button><div id="crclk" class="crclk">⏱ '+crMM(crLeft())+'</div></div></div><div id="crcls" class="crcls"></div><div id="crrnd" class="crrnd"></div>'+
+      '<div id="crjb" class="crjn"></div><div id="crlead" class="crlead"></div>'+'<div class="vsw2"><div class="vsl"><div class="vsh">🏆 全班 排行榜 <small>前 10 名</small></div>'+'<div id="crlbw" class="crlbw lbt lbt-'+CRS.lbt.k+'"><div class="crlbe">👀 學生 一 開始 答題，名次 就 會 出現 在 這裡</div></div>'+'</div><div class="vsr"><div class="vsh pg">🚀 進步 排行榜 <small>前 5 名・'+(LR>1?'跟 自己 第 '+(LR-1)+' 次 比':'跟 最近 的 自己 比')+'</small></div><div id="crpg" class="crpg"></div></div></div>'+'<div id="crrest" class="crrest"></div>'+
       '<div class="hbar"><span class="crlf">⏱ 只 剩：</span>'+[1,2,3,5,8,10].map(function(m){return '<button data-crleft="'+m+'" class="'+(m===3?'ghost cr3':'ghost')+'">'+m+' 分鐘</button>'}).join('')+'<button id="crend" class="big stopb">⏹ 提早 結束</button></div>'}
-  var L=crRows(),on=online().filter(function(id){return id.slice(0,3)===String(H.cls)}),ids={};on.forEach(function(id){ids[id]=1});L.forEach(function(x){ids[x.id]=1;if(x.p)ids[x.p]=1});
+  crRndTabs();var L=crRows(),on=online().filter(function(id){return id.slice(0,3)===String(H.cls)}),ids={};on.forEach(function(id){ids[id]=1});L.forEach(function(x){ids[x.id]=1;if(x.p)ids[x.p]=1});
   var pair={};L.forEach(function(x){if(x.p)pair[x.id]=x.p});var sh={},chips=Object.keys(ids).sort().filter(function(id){if(sh[id])return false;sh[id]=1;if(pair[id])sh[pair[id]]=1;return true}).map(function(id){var st=L.some(function(x){return x.id===id||x.id===pair[id]});
     return '<span class="crj'+(st?' ok':'')+'">'+(+id.slice(3))+(pair[id]?' 👥 '+(+String(pair[id]).slice(3)):'')+(st?' ✍️':'')+'</span>'});
   $('#crjb').innerHTML='<span class="crjt">📱 已經 連上 <b>'+Object.keys(ids).length+'</b> 人</span>'+(chips.length?chips.join(''):'<span class="crjh">👉 請 學生 掃 右下角 QR Code ➜ 登入 ➜ 自動 進來</span>');
@@ -273,7 +281,7 @@ function crHK(c,id){return 'crh_'+c.set+(c.set==='vs'?'_'+(c.tp||''):'')+'_'+id}
 function crHL(k){try{return JSON.parse(localStorage.getItem(k)||'[]')||[]}catch(e){return []}}
 function crHB(c,L){L.forEach(function(x){if(x.b0!=null)return;var h=crHL(crHK(c,x.id)).filter(function(r){return r.t!==c.t}).slice(-3);if(!h.length)return;
   var a=0,b=0,nb=0;h.forEach(function(r){a+=+r.s||0;if(r.g!=null){b+=+r.g;nb++}});x.b0=Math.round(a/h.length*10)/10;if(nb)x.b1=Math.round(b/nb*10)/10})}
-function crHSave(c){if(!c||!c.t||CRS.hsv===c.t)return;CRS.hsv=c.t;crRows().forEach(function(x){if(x.n<CRMIN)return;var k=crHK(c,x.id),h=crHL(k).filter(function(r){return r.t!==c.t});
+function crHSave(c){if(!c||!c.t||CRS.hsv===c.t)return;CRS.hsv=c.t;crRows(1).forEach(function(x){if(x.n<CRMIN)return;var k=crHK(c,x.id),h=crHL(k).filter(function(r){return r.t!==c.t});
   h.push({t:c.t,s:x.s,g:crGP(c.set)?x.gp:null});try{localStorage.setItem(k,JSON.stringify(h.slice(-10)))}catch(e){}})}
 function vsP(x){var t=(CRS.cfg||CRS.lastX||{}).set;if(x.n<CRMIN||x.b0==null)return null;if(!crGP(t)||x.b1==null)return Math.round((x.s-(+x.b0))*10)/10;return Math.round(((x.s-(+x.b0))+(x.gp-(+x.b1)))/2*10)/10}
 function vsKeep(x){return x.n>=CRMIN&&+x.b0===100&&x.s===100}
