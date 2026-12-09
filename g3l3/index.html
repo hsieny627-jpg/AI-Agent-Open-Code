@@ -2472,7 +2472,9 @@ var XLV=(function(){
   function pool(o) { if (PC) return PC; var seen = {}; PC = [];
     var P = (o.pool() || []).map(function (s) { return String(s || '').trim(); }), CAP = NAMES;
     /* 有 錄音 的 句子（ENAUD 的 鑰匙 是 小寫）也 拿來 當 候選：大寫 照 題庫 裡 看過 的 寫法（句子 中間 大寫 的 字 ＝ 名字），I 一律 大寫 */
-    P.forEach(function (s) { (s.match(/[A-Za-z’']+/g) || []).forEach(function (w, i) { if (i && /^[A-Z]/.test(w)) CAP[w.toLowerCase().replace(/’/g, "'")] = w.replace(/'/g, '’'); }); });
+    var LOW = {}; P.forEach(function (s) { (s.match(/[A-Za-z’']+/g) || []).forEach(function (w) { if (/^[a-z]/.test(w)) LOW[w.replace(/’/g, "'")] = 1; }); });
+    /* 第九十一次：對話 的「A:」、句首 的 Your 不 是 名字 ＝ 小寫 出現 過 的 字、一個 字母 的 字 不 算 名字（以前 會 變成 Is Your sister A student?）*/
+    P.forEach(function (s) { (s.match(/[A-Za-z’']+/g) || []).forEach(function (w, i) { var l = w.toLowerCase().replace(/’/g, "'"); if (i && /^[A-Z]/.test(w) && w.length > 1 && !LOW[l]) CAP[l] = w.replace(/'/g, '’'); }); });
     (o.keys ? o.keys() : []).forEach(function (k) { var t = String(k).replace(/[a-z’']+/gi, function (w) { var l = w.toLowerCase().replace(/’/g, "'"); return /^i('|$)/.test(l) ? 'I' + w.slice(1).replace(/'/g, '’') : CAP[l] || w.replace(/'/g, '’'); }); P.push(t.charAt(0).toUpperCase() + t.slice(1)); });
     var sp = function (s) { return String(s).split(/(?<=[.?!])\s+/); };
     P.slice().forEach(function (s) { var L = sp(s); if (L.length > 1) L.forEach(function (x) { P.push(x.charAt(0).toUpperCase() + x.slice(1)); }); });
@@ -2511,7 +2513,7 @@ var XLV=(function(){
           /* 只 放 ② 不 計時、不 唸（⚡ 現場任務 平板 不 出聲、⚔️ 左右 對戰 自己 有「換 一個 字 再 考」）*/
           show: function (at) { var slot = document.createElement('div'); slot.className = 'w3 w3s'; slot.innerHTML = h2; if (at && at.parentNode) at.parentNode.insertBefore(slot, at.nextSibling); else box.appendChild(slot); if (o.fit) o.fit(); return slot; },
           run: function (alive, done, nxw) {
-            var fin = false, T = 0, end = function (sk) { if (fin) return; fin = true; clearTimeout(T); if (nxw) nxw.innerHTML = ''; done(!!sk); };
+            var fin = false, T = 0, SH = null, end = function (sk) { if (fin) return; fin = true; clearTimeout(T); if (nxw) nxw.innerHTML = ''; done(!!sk); if (SH) { SH(); setTimeout(SH, 60); setTimeout(SH, 400); } };   /* 〔▶ 下一題〕出來 以後 再 量 一次 */
             var slot = document.createElement('div'); slot.className = 'w3'; slot.innerHTML = h2;
             var ft = box.querySelector('.ft'); if (ft) box.insertBefore(slot, ft); else box.appendChild(slot); if (o.fit) o.fit();
             if (nxw) { nxw.innerHTML = '<button class="w3nx" type="button">⏭ 我 懂了</button>'; nxw.firstChild.onclick = function (e) { e.stopPropagation(); if (o.stop) o.stop(); if (alive()) end(1); }; }
@@ -2521,7 +2523,9 @@ var XLV=(function(){
               slot.innerHTML = '<div class="w3h">🔁 換 一個 字 再 看 一次</div>' + o.gloss(sb.s);
               var g = slot.querySelectorAll(CEL), K = {}; ok.forEach(function (w) { var z = nz(w), m = /^(.+)(['][a-z]+)$/.exec(z); K[z] = 1; if (m) { K[m[1]] = 1; K[m[2]] = 1; } });   /* 縮寫 拆 兩格（He＋’s）也 亮 */
               [].forEach.call(g, function (e) { var w = nz(WOF(e)), m = o.mark ? o.mark(e) : e.querySelector('b'); if (w === sb.w) e.classList.add('w3n'); else if (K[w] && m) m.classList.add('kwok', 'kwself'); });
-              if (o.fit) o.fit();
+              var shrink = SH = function () { if (!slot.parentNode) return; if (o.fit) o.fit(); slot.style.zoom = ''; var over = function () { for (var e = box; e && e !== document.body; e = e.parentElement) { if (e.scrollHeight > e.clientHeight + 2 && (e === box || getComputedStyle(e).overflowY !== 'visible')) return true; } return false; };   /* 捲動 的 外框 可能 是 box 外面 那 一層（四年級 #wbox）*/
+                [.86, .74].forEach(function (z) { if (over()) slot.style.zoom = z; }); };
+              shrink(); setTimeout(shrink, 80); setTimeout(shrink, 400);   /* 第九十一次：③ 長 句子 放不下（1024×768 四年級「Is your sister a doctor?」超出 9px）＝ 縮小 一階、兩階 */
               T = setTimeout(function () { if (alive()) end(); }, fast || 12000);
               o.say(slot, sb.s, function () { if (fin || !alive()) return; clearTimeout(T); T = setTimeout(function () { if (alive()) end(); }, fast || 900); }, '.w3 ' + CEL); };
             var kw = ok[0];
