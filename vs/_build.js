@@ -98,7 +98,7 @@ body.lsn #h0{padding-right:calc(clamp(110px,15vh,150px)/2 + 14px)}body.lsn #h1{p
 .vaz{font-size:clamp(18px,2.7vh,28px)}.vnext{font-size:clamp(15px,2vh,19px);opacity:.85}
 /* 第七十一次：公布 頁 放不下 才 縮 */.vh.fb.t1 .vgl .w b{font-size:clamp(20px,3.2vh,34px)}.vh.fb.t1 .vfh{font-size:clamp(22px,3.4vh,36px)}.vh.fb.t1 .vgl{gap:2px 6px}.vh.fb.t1 .vgl .w{padding:2px 5px}.vh.fb.t1 .vgls{gap:2px}
 .vh.fb.t2 .vgl .w b{font-size:clamp(18px,2.6vh,28px)}.vh.fb.t2 .vgl .w small{font-size:clamp(13px,1.8vh,18px)}.vh.fb.t2 .vme,.vh.fb.t2 .vaz{font-size:clamp(16px,2.2vh,22px)}.vh.fb.t2 .vwhy{font-size:clamp(14px,2vh,19px);padding:3px 10px}
-.vh.endh{justify-content:center;gap:clamp(8px,1.4vh,14px)}.vet{text-align:center;font-size:clamp(24px,3.8vh,40px);color:var(--gold)}
+.vh.endh{justify-content:center;gap:clamp(8px,1.4vh,14px)}.vrn{text-align:center;font-size:clamp(20px,3vh,30px);font-weight:900;color:#fff;background:#6B3FD8;border-radius:14px;padding:4px 12px}.vet{text-align:center;font-size:clamp(24px,3.8vh,40px);color:var(--gold)}
 .vee{display:grid;grid-template-columns:1fr auto;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 14px}.vee span{font-size:clamp(16px,2.2vh,22px)}.vee b{font-size:clamp(28px,4.6vh,46px);color:#fff}.vee small{grid-column:1/3;font-size:clamp(13px,1.7vh,16px);opacity:.8}
 #vcv{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:rgba(12,8,40,.96);text-align:center}
 #vcv[hidden]{display:none}.vci{font-size:clamp(28px,4.6vh,48px)}.vci b{color:var(--gold)}.vcs{font-size:clamp(18px,2.6vh,26px);opacity:.9}

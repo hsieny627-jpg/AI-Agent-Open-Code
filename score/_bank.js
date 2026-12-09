@@ -255,6 +255,12 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
   [3, 4].forEach(g => Object.keys(QNM).forEach(k => put('g' + g + 'gm_ph-' + k, { name: '🔤 自然發音｜' + QNM[k], qs: QI })));
   /* 2026-11-19 第六十二次：🔤 44 音 字卡 13 個 主題 遊戲（phonics/map.html#snd、sounds.html）：第幾題 ＝ phonics/_snd.js 的 ALL（20 母音＋24 子音，只 可以 接 在 後面）*/
   const SN = require('../phonics/_snd.js'), SQ = SN.ALL.map(x => { const au = '../phonics/au/' + x.ex[1] + '.mp3'; return { k: 'g', kn: '🔤 44 音', q: '🔊 ' + x.sp.join('、'), o: [x.sp.join('、'), '（答錯）'], h: x.cue, ae: x.ex[2], ag: [[x.ex[2], '']], az: '', au, al: '../phonics/au/' + x.au + '.mp3', say: x.ex[2] }; });
+  /* 2026-12-09 第九十二次：🔤 字母 的 聲音 A～Z（9 個 遊戲 ✕ 基礎／進階）：第幾題 ＝ 音素 phonics/_abc.js 的 A 位置、字首音／異同 ＝ W 位置（只 可以 接 在 後面）*/
+  const AB = require('../phonics/_abc.js'), AZN = { p1: '⚔️ 光刃 斬擊', i1: '🧭 星門 羅盤', s1: '🪐 雙星 合體', p2: '🧊 熔冰 寶庫', i2: '🌈 光橋 繪師', s2: '🚂 魔法 列車 轉轍器', p3: '⛏️ 水晶 礦脈', i3: '🎳 星光 保齡球', s3: '🎡 命運 轉輪' },
+    AZT = { p: '音素 聽辨', i: '字首音 聽辨', s: '字首音 一樣 嗎' }, AZR = ['Aa～Ll', 'Mm～Zz', 'Aa～Zz'],
+    AQA = AB.A.map(x => ({ k: 'g', kn: '🔤 字母 的 聲音', q: '🔊 ' + x.L.toUpperCase() + x.L, o: [x.L.toUpperCase() + x.L, '（答錯）'], ae: x.L, ag: [[x.L, '']], az: '', au: '../phonics/au/' + x.au + '.mp3' })),
+    AQW = AB.W.map(w => ({ k: 'g', kn: '🔤 字首音', q: '🔊 ' + w.w + '（' + w.zh + '）', o: [w.L.toUpperCase() + w.L, '（答錯）'], ae: w.w, ag: [[w.w, w.zh]], az: w.zh, au: '../phonics/au/' + w.au + '.mp3' }));
+  [3, 4].forEach(g => Object.keys(AZN).forEach(id => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-az' + id + l, { name: '🔤 自然發音｜字母 的 聲音 ' + AZR[+id[1] - 1] + ' ' + AZT[id[0]] + ' ' + (l === 'b' ? '基礎' : '進階') + '｜' + AZN[id], qs: id[0] === 'p' ? AQA : AQW }))));
   /* 第六十四次：練習 路線 10 關（代號 v1 v2 vr1 v3 v4 vr2 va 3 4 5）＋舊 的 sc0～sc2（只 看 舊 成績）*/
   const SGN = { card: '🃏 聽音 卡牌 對決', bow: '🏹 星弓 神射手', run: '🏃 極速 跑酷 傳送門', beat: '🥁 雷霆 節奏', orb: '🔮 共鳴 水晶', orbit: '🛰️ 軌道 狙擊', jump: '🌋 熔岩 跳躍 總決戰' };
   [3, 4].forEach(g => SN.GS.forEach((t, i) => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-sc' + t.id + l, { name: '🔤 自然發音｜44 音 第 ' + (i + 1) + ' 關 ' + (l === 'b' ? '基礎' : '進階') + '｜' + SGN[t.g] + '：' + t.n, qs: SQ }))));
