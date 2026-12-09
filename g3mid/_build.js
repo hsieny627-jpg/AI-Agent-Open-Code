@@ -860,6 +860,12 @@ function gloss(s){var T=toks(s),h='';for(var i=0;i<T.length;i++){var w=T[i];if(/
 /* 2026-12-05 第七十二次 C2：錯題 分析 共用（score/_kw.js）：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光；預設 唸 1 次＋〔🔁 唸 2 次〕*/
 ${require('../score/_kw.js').JS}
 ${require('../score/_round.js').js}
+/* 2026-12-09 第八十九次 C 第二部分：錯題 分析 三拍（score/_why3.js；老師 1 甲 2 甲 3 甲）*/
+${require('../score/_why3.js').js}
+function w3Pool(){var o=[],seen=[];function walk(x,d){if(d>4||x==null)return;if(typeof x==='string'){o.push(x);return}if(typeof x!=='object'||seen.indexOf(x)>=0)return;seen.push(x);if(Array.isArray(x))x.forEach(function(y){walk(y,d+1)});else for(var k in x)walk(x[k],d+1)}
+ try{[XALL,XALL2,XALLF].forEach(function(A){walk(A,0)})}catch(e){}return o}
+function w3Make(box,o,q){if(!window.W3)return null;return W3.make(box,{zh:zhOf,gloss:function(s){return gloss(s).replace(' id="gls"','')},has:function(s){return !!aud(s,'')},
+ say:function(b,s,done,sel){if(b)OKV.say(b,[['',s]],done,450,sel);else sayList([['',s]],done)},stop:stopSay,pool:w3Pool,keys:function(){return Object.keys(window.ENAUD||{})},right:o.say||q.en,swap:G.id!=='dc',fit:fbFit})}
 /* 2026-12-08 第八十三次：第 2 次 以後 ＝ 10 題（score/_round.js）。rndT ＝ 任務 代號：在家 ＝ 同一天、現場任務 ＝ 同一場（CR.t）*/
 function rndT(N){return GPF(XBK)+(XBK==='F'?'f':XBK==='B'?'n':XBK==='H'?'h':'x')+N+(typeof CR!=='undefined'&&CR&&CR.cfg&&CR.t?'_L'+CR.t:'')}
 function startR(N,RV){var XB=XBX(),GMX=XBK==='F'?GMF:GM,A=XA();DCG.B=XB.dc;LVS=[DCG].concat(GMX);document.body.classList.add('ing');
@@ -874,10 +880,10 @@ function miss(pick){var REP0;if(R.mg&&R.lw&&R.q&&R.mg[R.k]==null)R.mg[R.k]=0;if(
  var x=$('#fbx');x.innerHTML='<div class="hd">'+(pick==null?'⏰ 時間到':'❌ 答錯了')+'</div>'+(o.you?'<div class="yp">你的答案：<span class="ypv">'+o.you+'</span></div>':'')+
   (R.x&&R.bmax&&R.bhp>0?'<div class="bsr">👾 魔王 還在：答錯 不扣分 ➜ 💪 下一題 再試一次！</div>':'')+(R.lw&&R.mg?'<div class="mgno">💨 寫錯 ＝ 這一題 沒有 '+MT().w+'（下一題 寫好 就 有！）</div>':'')+'<div class="ca">✅ 正確答案</div>'+o.body+'<div><span class="tr keepsp">整句：'+(o.zhh||esc(ZS(q.zh)))+'</span></div>'+(G.id==='dc'&&window.LIFE?LIFE.strip(q):'')+   /* 第六十八次（老師 選 甲）：答錯 也 看 生活 情境 圖＋什麼 時候 說 */
   '<div class="ft"><span class="n3" id="n3">'+(REP0===1?'<span>1</span>':'<span>1</span><span>2</span>')+'</span><button class="say" id="fbs">🔊 再聽</button>'+(o.rep===1?'':RP2BTN())+'<span id="nxw"></span></div>';
- $('#fb').classList.add('on');if(o.after)o.after();KWM(x.querySelector('.ypv'),x.querySelectorAll('.gls .gw'));fbFit();
+ $('#fb').classList.add('on');if(o.after)o.after();KWM(x.querySelector('.ypv'),x.querySelectorAll('.gls .gw'));fbFit();var W3I=w3Make(x,o,q),W3D=0;
  /* 2026-11-04 第四十四次 第 2-(1) 點（老師：學生 容易 失去 耐心）：答錯頁 一律 只 唸 兩次（以前 3 次）；第 2-(2) 點（iPad 唸到 一半 卡住、到 不了 下一題）：每一次 唸 都 有 保險 計時（WDG），時間 到 一定 接 下去；
     第 3 點：🔓 解碼（拖曳）第 1 次 ＝ 先 唸 放錯 的 字＋中文 ➜ 整句 英文 ➜ 整句 中文（o.dmr，decMissRead），第 2 次 ＝ 整句 英文 */
- var c=0,my=++FBN,REP=REP0,WDG=0,T3=0;function one(){clearTimeout(WDG);if(my!==FBN)return;if(c>=REP){var w=$('#nxw');w.innerHTML='<button class="nx" id="fbn">▶ 下一題</button>';
+ var c=0,my=++FBN,REP=REP0,WDG=0,T3=0;function one(){clearTimeout(WDG);if(my!==FBN)return;if(c>=REP&&W3I&&!W3D){W3D=1;W3I.run(function(){return my===FBN},function(sk){if(sk)fbGo();else one()},$('#nxw'));return}if(c>=REP){var w=$('#nxw');w.innerHTML='<button class="nx" id="fbn">▶ 下一題</button>';
    var n=3,b=$('#fbn');b.textContent='▶ 下一題 '+n;var t=T3=setInterval(function(){if(my!==FBN){clearInterval(t);return}n--;if(n<=0){clearInterval(t);fbGo()}else b.textContent='▶ 下一題 '+n},1000);return}
   c++;var rd=c,s=$('#n3').children[c-1];s.classList.add('on');var g=$('#gls');if(g){g.classList.remove('spk');void g.offsetWidth;g.classList.add('spk')}
   var nxt=function(){if(rd!==c||my!==FBN)return;clearTimeout(WDG);setTimeout(one,700)},L=o.sl||[['',o.say||q.en]];

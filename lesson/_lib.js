@@ -72,7 +72,7 @@ module.exports = function (GL, HL) {
     /* 2026-12-07 第七十七次 老師：學生 自學 版 也 有「點 英文 字 ＝ 秒懂 頁」（lesson/_wpop.js；window.ZYMAP ＝ 這 一頁 全部 的 字）*/
     const WPM = require('./_wpop.js'), ZYM = require('./_cardzy.js')([...WORDS].concat([...WORDS].flatMap(w => w.split(' ')))).MAP;
     const WPH = '<script>window.ZYMAP=' + J(ZYM) + ';</script>' + WPM.html(path.relative(o.dir, path.join(__dirname, '..', 'phonics', 'au')).split(path.sep).join('/') + '/');
-    const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS).replace('/*__CSS__*/', () => (o.css || '') + WPM.CSS)
+    const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS + '\n' + require('../score/_why3.js').js).replace('/*__CSS__*/', () => (o.css || '') + WPM.CSS)
       .replace('/*__DATA__*/', 'var CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
     fs.writeFileSync(path.join(o.dir, 'index.html'), html.replace('</body></html>', () => WPH + '</body></html>'));
     return { say: SAY.size };

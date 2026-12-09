@@ -4833,6 +4833,97 @@ var RND={N:10,WMAX:5,
  ban:function(rn,nr,cb){if(window.__NOGO||window.__NORNDB){cb();return}var b=document.createElement('div');b.className='rndb';b.innerHTML='🔁 第 '+rn+' 次 挑戰：10 題<small>'+(nr?'前面 '+nr+' 題 ＝ 上次 錯 的 題型 換 一題':'都 是 還沒 做過 的 題目')+'</small><small>不 看 動畫，直接 開始！</small>';document.body.appendChild(b);setTimeout(function(){b.remove()},3300);setTimeout(cb,2500)},
  tag:function(){return '<span class="rndt">🔁 上次 錯 的 題型</span>'}};
 
+/* 2026-12-09 第八十九次 C 第二部分：錯題 分析 三拍（score/_why3.js；老師 1 甲 2 甲 3 甲）*/
+(function () {
+  if (window.W3) return;
+  var st = document.createElement('style');
+  st.textContent =
+    '.w3{margin:.35em auto 0;max-width:96%;border-radius:18px;background:rgba(10,40,24,.55);border:3px solid #FFD400;padding:.3em .6em;text-align:center;animation:w3in .35s ease-out both}' +
+    '.w3 .w3h{font-weight:900;color:#FFE680;font-size:clamp(18px,2.4vh,24px)}' +
+    '.w3 .w3r{display:flex;align-items:flex-end;justify-content:center;gap:.5em;flex-wrap:wrap}' +
+    '.w3 .w3c{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}' +
+    '.w3 .w3c b{font-size:clamp(30px,5vh,52px);font-family:Andika,inherit;padding:0 .18em;border-radius:.2em}' +
+    '.w3 .w3c i{font-style:normal;font-size:clamp(20px,2.8vh,28px);color:#fff;font-weight:800}' +
+    '.w3 .w3c.no b{background:#E53935;color:#fff;text-decoration:line-through;text-decoration-thickness:.08em}' +
+    '.w3 .w3c.ok b{background:#FFD400;color:#2A1A00;box-shadow:0 0 0 .07em #fff,0 0 .5em .15em rgba(255,212,0,.9);animation:w3z 1.1s ease-in-out .25s 2}' +
+    '.w3 .w3a{font-size:clamp(28px,4.4vh,44px);color:#FFE680;align-self:center}' +
+    '.w3 .w3y{font-size:clamp(18px,2.4vh,24px);color:#E8FFE8;font-weight:800;margin-top:.15em}' +
+    '.w3 .gls{margin:.1em auto 0}.w3 .w3n .lt b,.w3 .gw.w3n b{background:#2E7DFF;color:#fff;border-radius:.2em;padding:0 .12em}' +
+    '.w3nx{min-height:48px;padding:4px 18px;border-radius:14px;border:3px solid #FFD400;background:#2A1A00;color:#FFE680;font-weight:900;font-size:clamp(18px,2.6vh,24px);font-family:inherit;cursor:pointer;margin-left:.4em}' +
+    '@keyframes w3in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}' +
+    '@keyframes w3z{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';
+  (document.head || document.documentElement).appendChild(st);
+  var nz = function (w) { return String(w || '').replace(/[’‘]/g, "'").replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, '').toLowerCase(); };
+  var wds = function (s) { return (String(s || '').replace(/[’]/g, "'").match(/[A-Za-z0-9]+(?:'[A-Za-z]+)?/g) || []).map(nz); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var PC = null, NAMES = {};
+  /* 候選 句子：只 留 有 錄音、2 個 字 以上、大寫 開頭、句點／問號 結尾 */
+  function pool(o) { if (PC) return PC; var seen = {}; PC = [];
+    var P = (o.pool() || []).map(function (s) { return String(s || '').trim(); }), CAP = NAMES;
+    /* 有 錄音 的 句子（ENAUD 的 鑰匙 是 小寫）也 拿來 當 候選：大寫 照 題庫 裡 看過 的 寫法（句子 中間 大寫 的 字 ＝ 名字），I 一律 大寫 */
+    P.forEach(function (s) { (s.match(/[A-Za-z’']+/g) || []).forEach(function (w, i) { if (i && /^[A-Z]/.test(w)) CAP[w.toLowerCase().replace(/’/g, "'")] = w.replace(/'/g, '’'); }); });
+    (o.keys ? o.keys() : []).forEach(function (k) { var t = String(k).replace(/[a-z’']+/gi, function (w) { var l = w.toLowerCase().replace(/’/g, "'"); return /^i('|$)/.test(l) ? 'I' + w.slice(1).replace(/'/g, '’') : CAP[l] || w.replace(/'/g, '’'); }); P.push(t.charAt(0).toUpperCase() + t.slice(1)); });
+    var sp = function (s) { return String(s).split(/(?<=[.?!])\s+/); };
+    P.slice().forEach(function (s) { var L = sp(s); if (L.length > 1) L.forEach(function (x) { P.push(x.charAt(0).toUpperCase() + x.slice(1)); }); });
+    P.forEach(function (s) { if (!/^[A-Z][A-Za-z’' ,]+[.?!]$/.test(s) || seen[s.replace(/'/g, '’')]) return; seen[s.replace(/'/g, '’')] = 1; if (wds(s).length >= 2 && o.has(s)) PC.push(s); });
+    return PC; }
+  /* ③：跟 正確 句子 只 差 一個 字、那 個 字 不是 關鍵字（老師 3 甲：關鍵字 留著、換 別 的 字）*/
+  /* 正確 答案 是 兩 句 ＝ 只 看 有 關鍵字 的 那 一句（Hello, I’m Bill. I’m six years old. ➜ I’m six years old.）*/
+  function sib(o, right, key) { var K = {}; key.forEach(function (k) { K[k] = 1; }); var cl = String(right).split(/(?<=[.?!])\s+/), out = [];
+    if (cl.length > 1) right = cl.filter(function (c) { return wds(c).some(function (w) { return K[w]; }); })[0] || cl[0];
+    var R = wds(right);
+    pool(o).forEach(function (s) { var S = wds(s); if (S.length !== R.length || S.length < 2) return; var d = -1, n = 0;
+      for (var i = 0; i < S.length; i++) if (S[i] !== R[i]) { n++; d = i; }
+      if (n === 1 && !K[R[d]] && !K[S[d]] && /^[a-z]+$/.test(S[d]) && /^[a-z]+$/.test(R[d])) out.push({ s: s, d: d, w: S[d] }); });
+    /* 先 換 一般 的 字（sister ➜ aunt），找不到 才 換 人名 */
+    var nn = out.filter(function (x) { return !NAMES[x.w]; }); if (nn.length) out = nn;
+    return out.length ? out[Math.floor(Math.random() * out.length)] : null; }
+  window.W3 = {
+    make: function (box, o) {
+      try {
+        if (!box || window.__NOW3) return null;
+        var you = [].slice.call(box.querySelectorAll('.ypv .kwx')).map(function (e) { return e.textContent.replace(/[,.?!]+$/, '').trim(); }).filter(Boolean),
+          CEL = o.cell || '.gw', WOF = o.word || function (g) { var b = g.querySelector('b'); return (b || g).textContent; },
+          ok = [].slice.call(box.querySelectorAll(o.okSel || '.gls .kwok')).map(function (e) { var g = e.closest(CEL) || e; return WOF(g).replace(/[,.?!]+$/, '').trim(); }).filter(Boolean);
+        /* 縮寫 拆 兩格（Who＋’s）＝ 合 成 一個 */
+        var ok2 = []; ok.forEach(function (w) { if (/^[’']/.test(w) && ok2.length) ok2[ok2.length - 1] += w; else if (ok2.indexOf(w) < 0) ok2.push(w); }); ok = ok2.slice(0, 2); you = you.slice(0, 2);
+        if (!ok.length) return null;
+        var zh = function (w) { var z = o.zh(w.replace(/’/g, "'")) || o.zh(w) || ''; return /名字/.test(z) ? '' : z; },
+          cell = function (w, c) { var z = zh(w); return '<span class="w3c ' + c + '"><b>' + esc(w.replace(/'/g, '’')) + '</b><i>' + esc(z || '　') + '</i></span>'; };
+        var why = '';
+        if (you.length && zh(you[0]) && zh(ok[0])) why = '你 的 ' + you[0] + ' ＝ ' + zh(you[0]) + ' ✖ ➜ 這 題 要 ' + ok[0].replace(/'/g, '’') + ' ＝ ' + zh(ok[0]) + ' ✔';
+        else if (!you.length && zh(ok[0])) why = '少 了 ' + ok[0].replace(/'/g, '’') + ' ＝ ' + zh(ok[0]);
+        var h2 = '<div class="w3h">🔍 關鍵 在 這裡</div><div class="w3r">' + you.map(function (w) { return cell(w, 'no'); }).join('') + (you.length ? '<span class="w3a">➜</span>' : '') + ok.map(function (w) { return cell(w, 'ok'); }).join('') + '</div>' + (why ? '<div class="w3y">' + esc(why) + '</div>' : '');
+        var sb = o.swap === false || !o.right ? null : sib(o, o.right, ok.map(nz));
+        return {
+          sib: sb, why: why,
+          run: function (alive, done, nxw) {
+            var fin = false, T = 0, end = function (sk) { if (fin) return; fin = true; clearTimeout(T); if (nxw) nxw.innerHTML = ''; done(!!sk); };
+            var slot = document.createElement('div'); slot.className = 'w3'; slot.innerHTML = h2;
+            var ft = box.querySelector('.ft'); if (ft) box.insertBefore(slot, ft); else box.appendChild(slot); if (o.fit) o.fit();
+            if (nxw) { nxw.innerHTML = '<button class="w3nx" type="button">⏭ 我 懂了</button>'; nxw.firstChild.onclick = function (e) { e.stopPropagation(); if (o.stop) o.stop(); if (alive()) end(1); }; }
+            var fast = window.__W3FAST || window.__L34FAST ? 60 : 0;
+            /* ② 唸 正確 的 關鍵字（有 錄音 才 唸），停 約 2 秒 */
+            var step3 = function () { if (fin || !alive()) return; if (!sb) { end(); return; }
+              slot.innerHTML = '<div class="w3h">🔁 換 一個 字 再 看 一次</div>' + o.gloss(sb.s);
+              var g = slot.querySelectorAll(CEL), K = {}; ok.forEach(function (w) { var z = nz(w), m = /^(.+)(['][a-z]+)$/.exec(z); K[z] = 1; if (m) { K[m[1]] = 1; K[m[2]] = 1; } });   /* 縮寫 拆 兩格（He＋’s）也 亮 */
+              [].forEach.call(g, function (e) { var w = nz(WOF(e)), m = o.mark ? o.mark(e) : e.querySelector('b'); if (w === sb.w) e.classList.add('w3n'); else if (K[w] && m) m.classList.add('kwok', 'kwself'); });
+              if (o.fit) o.fit();
+              T = setTimeout(function () { if (alive()) end(); }, fast || 12000);
+              o.say(slot, sb.s, function () { if (fin || !alive()) return; clearTimeout(T); T = setTimeout(function () { if (alive()) end(); }, fast || 900); }, '.w3 ' + CEL); };
+            var kw = ok[0];
+            if (!fast && o.has(kw)) { T = setTimeout(function () { if (alive()) step3(); }, 8000); o.say(null, kw, function () { if (fin || !alive()) return; clearTimeout(T); T = setTimeout(step3, 1300); }); }
+            else T = setTimeout(step3, fast || 2200);
+          }
+        };
+      } catch (e) { return null; }
+    }
+  };
+})();
+function w3Pool(){var o=[],seen=[];function walk(x,d){if(d>4||x==null)return;if(typeof x==='string'){o.push(x);return}if(typeof x!=='object'||seen.indexOf(x)>=0)return;seen.push(x);if(Array.isArray(x))x.forEach(function(y){walk(y,d+1)});else for(var k in x)walk(x[k],d+1)}
+ try{[XALL,XALL2,XALLF].forEach(function(A){walk(A,0)})}catch(e){}return o}
+function w3Make(box,o,q){if(!window.W3)return null;return W3.make(box,{zh:zhOf,gloss:function(s){return gloss(s).replace(' id="gls"','')},has:function(s){return !!aud(s,'')},
+ say:function(b,s,done,sel){if(b)OKV.say(b,[['',s]],done,450,sel);else sayList([['',s]],done)},stop:stopSay,pool:w3Pool,keys:function(){return Object.keys(window.ENAUD||{})},right:o.say||q.en,swap:G.id!=='dc',fit:fbFit})}
 /* 2026-12-08 第八十三次：第 2 次 以後 ＝ 10 題（score/_round.js）。rndT ＝ 任務 代號：在家 ＝ 同一天、現場任務 ＝ 同一場（CR.t）*/
 function rndT(N){return GPF(XBK)+(XBK==='F'?'f':XBK==='B'?'n':XBK==='H'?'h':'x')+N+(typeof CR!=='undefined'&&CR&&CR.cfg&&CR.t?'_L'+CR.t:'')}
 function startR(N,RV){var XB=XBX(),GMX=XBK==='F'?GMF:GM,A=XA();DCG.B=XB.dc;LVS=[DCG].concat(GMX);document.body.classList.add('ing');
@@ -4847,10 +4938,10 @@ function miss(pick){var REP0;if(R.mg&&R.lw&&R.q&&R.mg[R.k]==null)R.mg[R.k]=0;if(
  var x=$('#fbx');x.innerHTML='<div class="hd">'+(pick==null?'⏰ 時間到':'❌ 答錯了')+'</div>'+(o.you?'<div class="yp">你的答案：<span class="ypv">'+o.you+'</span></div>':'')+
   (R.x&&R.bmax&&R.bhp>0?'<div class="bsr">👾 魔王 還在：答錯 不扣分 ➜ 💪 下一題 再試一次！</div>':'')+(R.lw&&R.mg?'<div class="mgno">💨 寫錯 ＝ 這一題 沒有 '+MT().w+'（下一題 寫好 就 有！）</div>':'')+'<div class="ca">✅ 正確答案</div>'+o.body+'<div><span class="tr keepsp">整句：'+(o.zhh||esc(ZS(q.zh)))+'</span></div>'+(G.id==='dc'&&window.LIFE?LIFE.strip(q):'')+   /* 第六十八次（老師 選 甲）：答錯 也 看 生活 情境 圖＋什麼 時候 說 */
   '<div class="ft"><span class="n3" id="n3">'+(REP0===1?'<span>1</span>':'<span>1</span><span>2</span>')+'</span><button class="say" id="fbs">🔊 再聽</button>'+(o.rep===1?'':RP2BTN())+'<span id="nxw"></span></div>';
- $('#fb').classList.add('on');if(o.after)o.after();KWM(x.querySelector('.ypv'),x.querySelectorAll('.gls .gw'));fbFit();
+ $('#fb').classList.add('on');if(o.after)o.after();KWM(x.querySelector('.ypv'),x.querySelectorAll('.gls .gw'));fbFit();var W3I=w3Make(x,o,q),W3D=0;
  /* 2026-11-04 第四十四次 第 2-(1) 點（老師：學生 容易 失去 耐心）：答錯頁 一律 只 唸 兩次（以前 3 次）；第 2-(2) 點（iPad 唸到 一半 卡住、到 不了 下一題）：每一次 唸 都 有 保險 計時（WDG），時間 到 一定 接 下去；
     第 3 點：🔓 解碼（拖曳）第 1 次 ＝ 先 唸 放錯 的 字＋中文 ➜ 整句 英文 ➜ 整句 中文（o.dmr，decMissRead），第 2 次 ＝ 整句 英文 */
- var c=0,my=++FBN,REP=REP0,WDG=0,T3=0;function one(){clearTimeout(WDG);if(my!==FBN)return;if(c>=REP){var w=$('#nxw');w.innerHTML='<button class="nx" id="fbn">▶ 下一題</button>';
+ var c=0,my=++FBN,REP=REP0,WDG=0,T3=0;function one(){clearTimeout(WDG);if(my!==FBN)return;if(c>=REP&&W3I&&!W3D){W3D=1;W3I.run(function(){return my===FBN},function(sk){if(sk)fbGo();else one()},$('#nxw'));return}if(c>=REP){var w=$('#nxw');w.innerHTML='<button class="nx" id="fbn">▶ 下一題</button>';
    var n=3,b=$('#fbn');b.textContent='▶ 下一題 '+n;var t=T3=setInterval(function(){if(my!==FBN){clearInterval(t);return}n--;if(n<=0){clearInterval(t);fbGo()}else b.textContent='▶ 下一題 '+n},1000);return}
   c++;var rd=c,s=$('#n3').children[c-1];s.classList.add('on');var g=$('#gls');if(g){g.classList.remove('spk');void g.offsetWidth;g.classList.add('spk')}
   var nxt=function(){if(rd!==c||my!==FBN)return;clearTimeout(WDG);setTimeout(one,700)},L=o.sl||[['',o.say||q.en]];
