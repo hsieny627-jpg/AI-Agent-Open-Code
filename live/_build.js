@@ -10,6 +10,17 @@ const PMVIEW = () => { const h = require('fs').readFileSync(require('path').join
     if (n[1]) out.push([n[1], n[2], why, g]); });
   if (out.length !== 8 || out.some(x => !x[3].length)) throw new Error('預覽 頁 C77 讀不 出 8 區');
   return out; };
+/* 2026-12-09 第九十一次（老師 2 甲）：⚡ 等人 小遊戲 ＝ 拼音 地圖 真的 遊戲（照 8 個 學習 階段 輪流；25 題 闖關 太 長 不 放）＋三年級 第三課 題目（g3l3/_bank.json 四選一，🔓 拖曳 不 放）*/
+const MINIPM = () => PMVIEW().map(s => [s[0] + ' ' + s[1].trim(), s[3].filter(g => !/25$/.test(g[0])).map(g => [g[0], g[2]])]).filter(s => s[1].length);
+const MINIL3 = () => { const { akey } = require('../tools/audio_pack'), A = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(fs.readFileSync(path.join(__dirname, '..', 'g3l3', 'audio', 'aud.js'), 'utf8'))[1]);
+  const out = []; require('../g3l3/_bank.json').forEach((q, i) => { if (!q.o || q.o[1] === '（答錯）' || q.o.length < 3) return;
+    const lis = /^🔊 /.test(q.q), t = q.q.replace(/^🔊 /, '').replace(/'/g, '’'), a = A[akey(lis ? t : q.say || '')];
+    if (lis && !a) throw new Error('三年級 第三課 小遊戲：聽力 題 沒有 語音 ' + t);
+    out.push({ i, t: lis ? '🔊 ' + t : t, o: q.o, ag: q.ag, az: q.az, ae: q.ae, h: q.h, au: a ? a[0] : '' }); });
+  if (out.length < 60) throw new Error('三年級 第三課 小遊戲 題目 太少 ' + out.length); return out; };
+/* 三年級 第三課 單字 語音（② 關鍵字 唸 兩次 用）*/
+const MINIL3W = () => { const A = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(fs.readFileSync(path.join(__dirname, '..', 'g3l3', 'audio', 'aud.js'), 'utf8'))[1]), o = {};
+  Object.keys(A).forEach(k => { if (/^[a-z']+$/.test(k)) o[k] = A[k][0]; }); return o; };
 const ROOT = path.join(__dirname, '..'), R = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const CL = require('../score/_client.js');
 const strip = h => String(h == null ? '' : h).replace(/\s+/g, ' ').trim();
@@ -110,7 +121,7 @@ ${CL.home(0, '../', 'school')}
 <div class="scr" id="send" hidden><div class="in"><h1>🏁 任務 完成！</h1><div id="ew"></div></div></div>
 <div id="sqrc" class="sqrc" hidden><div class="qrb"></div><span>📱 掃 我<br>登入</span></div>
 <div id="res"></div><div id="gift"></div><div id="fxo"></div>
-<script>var BASE='../',MINIB=${J(QB.MINI)};
+<script>var BASE='../',MINIB=${J(QB.MINI)},MINIPM=${J(MINIPM())},MINIL3=${J(MINIL3())},MINIL3W=${J(MINIL3W())};
 ${RT}
 ${R('_mini.js')}
 ${R('_stu_rt.js')}

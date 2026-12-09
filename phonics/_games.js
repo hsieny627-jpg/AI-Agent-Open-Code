@@ -116,7 +116,7 @@ function timer(sec,onEnd){const bar=H('div','tmr','<i></i><b></b>'),i=bar.firstC
 function hud(g){const N=nq(g),big=N>5;const gems=big?'':Array.from({length:N},(_,k)=>'<i class="'+(k<g.res.length?(g.res[k]?'ok':'no'):k===g.q?'now':'')+(k===N-1?' boss':'')+'">'+(k<g.res.length?(g.res[k]?'✔':'✖'):k===N-1?'👑':'')+'</i>').join('');
   const fv=g.combo>=2;document.body.classList.toggle('fever',fv);const cur=g.k==='c25'&&g.seq?GM[g.seq[g.q]]:null;
   return '<div class="hud">'+(big?'<div class="c25p"><b>第 '+(g.q+1)+' ／ '+N+' 題</b><span class="c25b"><i style="width:'+Math.round(g.q/N*100)+'%"></i></span><span>✅ '+g.ok+'</span></div>':'<div class="gems">'+gems+'</div>')+'<span class="chip sc">⭐ <b>'+g.score+'</b></span><span class="chip fv'+(fv?' on':'')+'">'+(fv?'🔥 連對 加倍：這一題 ✖2':'🔥 再 對 '+(2-g.combo)+' 題 ➜ 加倍')+'</span>'+(g.q===N-1?'<span class="chip" style="color:#FFB25B">👑 最後 一題 ✖2</span>':'')+'</div>'+
-   (cur?'<div class="c25g">'+(g.q>=15?'📗 課本 單字　':'')+cur.ic+' '+cur.nm+'<small>'+cur.how.split('。')[0]+'</small></div>':'')}
+   (cur?'<div class="c25g">'+(C25B.indexOf(g.seq[g.q])>=0?'📗 課本 單字　':'')+cur.ic+' '+cur.nm+'<small>'+cur.how.split('。')[0]+'</small></div>':'')}
 function stage(g,html,sec,onEnd){const s=$('#game');s.innerHTML=hud(g)+'<div id="tm"></div>'+html;{const N=nq(g),b=g.q===N-1?'👑 最後 一題：答對 分數 ✖2':g.combo===2?'🔥 連對 2 題！這一題 答對 分數 ✖2':'';if(b&&!window.__PHFAST){const e=H('div','qban',b);document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}if(sec){const t=timer(sec,onEnd);g.t=t;$('#tm').appendChild(t.el)}else g.t=null}
 function conf(n){const C=['#FFD54A','#2EE59D','#3BE8FF','#FF4FA3','#9B7BFF','#FF9F43'];for(let k=0;k<n;k++){const c=H('div','conf');c.style.left=(Math.random()*98)+'vw';c.style.background=R(C);c.style.animationDuration=(1.4+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
 async function countdown(){for(const n of ['3','2','1','GO!']){const c=H('div','cnt','<b>'+n+'</b>');document.body.appendChild(c);await wait(n==='GO!'?650:700);c.remove()}}
@@ -147,7 +147,7 @@ function pkcTx(T){return T.map(x=>(x.sup&&x.sup!=='〃'&&x.sup!=='～'?x.sup:'')
 function pkcHTML(w,K){const U=unitTiles(w),V=unitTiles(K.y),L=(P,j)=>[P.i,P.v,P.e][j],cell=(l,T,tw,c)=>'<span class="pk2c '+c+'"><b class="en">'+l+'</b><i>'+tileHTML(T,null,tw)+'</i></span>';
   const ys=K.d.map(j=>L(K.q,j)).join(' '),os=K.d.map(j=>L(K.p,j)).join(' '),yt=K.d.map(j=>pkcTx(V[j])).join(' '),ot=K.d.map(j=>pkcTx(U[j])).join(' ');
   return '<div class="pk2" id="pk2"><div class="pk2h">🔍 關鍵 在 這裡</div><div class="pk2r">'+K.d.map(j=>cell(L(K.q,j),V[j],K.y+'|'+j,'no')).join('')+'<span class="pk2a">➜</span>'+K.d.map(j=>cell(L(K.p,j),U[j],w+'|'+j,'ok')).join('')+'</div><div class="pk2y">你 的 '+ys+' ＝ '+yt+' ✖ ➜ 這 題 要 '+os+' ＝ '+ot+' ✔</div></div>'}
-async function pkcSay(f,K,dead){const cs=[...f.querySelectorAll('.pk2c.ok')];for(let r=0;r<3;r++){for(let n=0;n<K.d.length;n++){if(dead())return;const c=cs[n];if(c){c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}await say(sOf(K.p,K.d[n]))}await wait(380)}}
+async function pkcSay(f,K,dead,first){const cs=[...f.querySelectorAll('.pk2c.ok')];for(let r=0;r<2;r++){for(let n=0;n<K.d.length;n++){if(dead())return;const c=cs[n];if(c){c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}await say(sOf(K.p,K.d[n]))}if(r===0&&first)first();await wait(380)}}   /* 第九十一次 老師 3 乙：唸 兩次；第 1 次 唸完〔⏭ 我 懂了〕*/
 (function(){const st=document.createElement('style');st.textContent='.pk2{margin:6px auto 0;max-width:96%;border-radius:18px;background:rgba(10,40,24,.55);border:3px solid #FFD400;padding:4px 14px 6px;animation:pk2in .35s ease-out both}'+
   '.pk2h{font-weight:900;color:#FFE680;font-size:clamp(18px,2.4vh,24px)}.pk2r{display:flex;align-items:flex-end;justify-content:center;gap:14px;flex-wrap:wrap}'+
   '.pk2c{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}.pk2c b{font-family:var(--andika);font-size:clamp(34px,5.4vh,56px);padding:0 .2em;border-radius:.2em}.pk2c i{font-style:normal;margin-top:4px}'+
@@ -162,13 +162,14 @@ function noPage(g,w,pick,o){return new Promise(async res=>{const yp=o.yours!=nul
    '<div class="tip">'+(o.tip||diffTip(w,yp))+'</div><div class="row"><button class="say" id="fbRe">🔊 再聽一次</button><button class="big" id="fbGo" hidden>▶ 繼續</button></div></div>');
   document.body.appendChild(f);const lr=f.querySelector('.lt');if(lr)bindLet(lr);phMark(f.querySelector('.yw s'),lr?[...lr.querySelectorAll('.L')]:[]);
   const run=async()=>{if(o.noRun){await o.noRun(f);return}if(lr){await blend(lr,w);await wait(300);await say(codeOf(w))}else{await say(o.au||codeOf(w));await wait(400);await say(o.au||codeOf(w))}};
-  f.querySelector('#fbRe').onclick=()=>run();await run();if(!document.body.contains(f)){res();return}{const K=pkcKey(w,yp);if(K){const tp=f.querySelector('.tip');const e=document.createElement('div');e.innerHTML=pkcHTML(w,K);if(tp){tp.hidden=true;tp.parentNode.insertBefore(e.firstChild,tp)}else f.querySelector('.box').appendChild(e.firstChild);const bx=f.querySelector('.box');if(bx.getBoundingClientRect().height>innerHeight-24)f.classList.add('pk2s');await pkcSay(f,K,()=>!document.body.contains(f));   /* 第九十次：現場任務 也 唸 三次 */if(!document.body.contains(f)){res();return}}}const b=f.querySelector('#fbGo');b.hidden=false;b.onclick=()=>{f.remove();res()};if(window.__PHAUTO)setTimeout(()=>b.click(),30)})}
+  f.querySelector('#fbRe').onclick=()=>run();await run();if(!document.body.contains(f)){res();return}{const K=pkcKey(w,yp);if(K){const tp=f.querySelector('.tip');const e=document.createElement('div');e.innerHTML=pkcHTML(w,K);if(tp){tp.hidden=true;tp.parentNode.insertBefore(e.firstChild,tp)}else f.querySelector('.box').appendChild(e.firstChild);const bx=f.querySelector('.box');if(bx.getBoundingClientRect().height>innerHeight-24)f.classList.add('pk2s');{const b=f.querySelector('#fbGo');await pkcSay(f,K,()=>!document.body.contains(f),()=>{b.hidden=false;b.textContent='⏭ 我 懂了';b.onclick=()=>{f.remove();res()};if(window.__PHAUTO)setTimeout(()=>b.isConnected&&b.click(),30)})}if(f.querySelector('#fbGo'))f.querySelector('#fbGo').textContent='▶ 繼續';   /* 第九十次：現場任務 也 唸 三次 */if(!document.body.contains(f)){res();return}}}const b=f.querySelector('#fbGo');b.hidden=false;b.onclick=()=>{f.remove();res()};if(window.__PHAUTO)setTimeout(()=>b.click(),30)})}
 /* 結果 */
 function end(g){document.body.classList.remove('fever');const N=nq(g),fr=g.ok/N,st=fr>=1?3:fr>=.8?2:fr>=.6?1:0,rk=fr>=1?'S':fr>=.8?'A':fr>=.6?'B':'C',best=LS.g('best_'+g.k,0),nb=g.score>best;if(nb)LS.s('best_'+g.k,g.score);
   rec(g);if(typeof g.onEnd==='function')g.onEnd();const W=[...new Set(g.wrong)];
   /* 2026-11-17 第五十八次 老師 (9)：黃色 S 看不懂 ➜「跟 上一次 的 自己 比」＋每 一題 ✅❌＋下一步；〔✖ 離開〕放大 在 右上角 */
   const last=LS.g('last_'+g.k,null);LS.s('last_'+g.k,g.ok);const d=last==null?null:g.ok-last;
-  const s=$('#game');s.innerHTML='<div class="end"><button class="bigx2" id="back2">✖ 離開</button><div style="font-size:30px;font-weight:900">'+GM[g.k].ic+' '+GM[g.k].nm+'</div><div class="rk" data-rk="'+rk+'">✅ 答對 <b>'+g.ok+'</b> ／ '+N+'</div><div class="eqd">'+g.Q.map(x=>'<i>'+(x[0]?'✅':'❌')+'</i>').join('')+'</div>'+
+  const pv0=g.rh&&g.rh.length?g.rh[g.rh.length-1].s:null;c25RndDone(g);
+  const s=$('#game');s.innerHTML='<div class="end">'+(g.rn>1&&typeof RND!=='undefined'?RND.head(g.rn,pv0,Math.round(g.ok/N*1000)/10):'')+'<button class="bigx2" id="back2">✖ 離開</button><div style="font-size:30px;font-weight:900">'+GM[g.k].ic+' '+GM[g.k].nm+'</div><div class="rk" data-rk="'+rk+'">✅ 答對 <b>'+g.ok+'</b> ／ '+N+'</div><div class="eqd">'+g.Q.map(x=>'<i>'+(x[0]?'✅':'❌')+'</i>').join('')+'</div>'+
    '<div class="eprog">'+(last==null?'🌱 第一次 玩：這 就 是 你 的 <b>起點</b>':'📈 上一次 <b>'+last+'</b> ➜ 這次 <b>'+g.ok+'</b>　'+(d>0?'<b class="up">進步 ＋'+d+' 題！</b>':d===0?(g.ok===N?'<b class="up">又 全對！穩穩 的！</b>':'<b>一樣，再 1 題 就 進步！</b>'):'<b class="dn">差 '+(-d)+' 題，再 試 一次 一定 行！</b>'))+'</div>'+
    '<div class="sc">✅ '+g.ok+' ／ '+N+'　⭐ 遊戲 積分 <b>'+g.score+'</b></div>'+(nb?'<div class="nb">🏆 新 紀錄！</div>':'<div class="nb" style="color:#C9D4FF">最佳 紀錄 ⭐ '+best+'</div>')+
    '<div class="enext">'+(g.ok===N?'💯 全部 答對：你 已經 學會 了！':'💪 下一步：聽 錯 的 字 ➜ 再 玩 一次，挑戰 '+N+' ／ '+N)+'</div>'+
@@ -183,13 +184,14 @@ function end(g){document.body.classList.remove('fever');const N=nq(g),fr=g.ok/N,
 const auOf=w=>BKW[w]?'bk_'+w.replace(/ /g,'_'):codeOf(w);
 /* 成績（老師看板）：g年級gm_ph-遊戲；一題 [答對, 0 對／1 錯／-1 時間到, 秒, 1 秒 內, 剩下 比例, 第幾題]；「題目」格式 ＝ 做完 5 題 就 算 練習 次數 */
 function rec(g){try{if(typeof scLive!=='function'||!scLive()||!g.Q.length||g.sent)return;g.sent=1;const fast=g.Q.reduce((t,x)=>t+x[3],0);
-  scQAdd({id:SCID,set:'g'+(g.k==='c25'&&g.gr?g.gr:scGr())+'gm_ph-'+g.k,name:'🔤 自然發音｜'+GM[g.k].ic+' '+GM[g.k].nm,m:g.Q.length>10?'g':'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});
+  scQAdd({id:SCID,set:'g'+(g.k==='c25'&&g.gr?g.gr:scGr())+'gm_ph-'+g.k,name:'🔤 自然發音｜'+GM[g.k].ic+' '+GM[g.k].nm+(g.rn>1?'・🔁 第 '+g.rn+' 次 10 題':''),m:g.Q.length>10?'g':'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});
   if(window.__PHREC)window.__PHREC.push(g.k)}catch(e){}}
 /* 開始 一個 遊戲：先 登入（老師看板 要 記 名字）➜ 開場 ➜ 3 2 1 GO */
 function start(k,opt){opt=opt||{};if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();start(k,opt)});return}
-  G={k:k,q:0,ok:0,score:0,combo:0,res:[],wrong:[],Q:[],t0:Date.now(),lock:-1};if(k==='c25'){G.N=C25N;G.seq=c25Seq();G.gr=opt.gr||c25Gr();G.bw=bkOrder(G.gr)}Object.assign(G,opt.g||{});const g=G,M=GM[k];$('#lobby').hidden=true;const s=$('#game');s.hidden=false;s.onclick=null;$('#quit').hidden=false;$('#ttl').textContent=M.ic+' '+M.nm;
+  G={k:k,q:0,ok:0,score:0,combo:0,res:[],wrong:[],Q:[],t0:Date.now(),lock:-1};if(k==='c25'){G.N=C25N;G.seq=c25Seq();G.gr=opt.gr||c25Gr();G.bw=bkOrder(G.gr);c25Rnd(G)}Object.assign(G,opt.g||{});const g=G,M=GM[k];$('#lobby').hidden=true;const s=$('#game');s.hidden=false;s.onclick=null;$('#quit').hidden=false;$('#ttl').textContent=M.ic+' '+M.nm;
   s.innerHTML='<div class="intro pnl pop"><div class="ie">'+M.ic+'</div><h2>'+M.nm+'</h2><div class="how">'+M.how+'</div><div class="rules">'+(k==='c25'?'<span>📝 25 題：前 15 題 CVC＋最後 10 題 課本（'+(G.gr===4?'四年級 My Home':'三年級 We Can Help')+'）</span><span>🎲 每 一回合 遊戲 組合 都 不一樣</span>':''+(k==='line'?'<span>⚔️ 8 回合</span><span>⏱ 每 回合 30 秒</span>':'<span>📝 一局 5 題</span><span>⏱ 每題 '+M.T+' 秒</span>'))+'<span>⚡ 愈 快 分數 愈 高</span></div><div class="rxb"><button class="say" data-rx="fever">🔥 連對 加倍 是 什麼？</button><button class="say" data-rx="boss">👑 最後 一題 ✖2 是 什麼？</button></div><button class="big" id="go">▶ 開始！</button></div>';
   $('#go').onclick=async()=>{await countdown();if(alive(g))M.q(g)};if(window.__PHAUTO){$('#go').click();return}
+  if(g.rn>1&&typeof RND!=='undefined'){s.innerHTML='';RND.ban(g.rn,g.re||0,async()=>{if(!alive(g))return;await countdown();if(alive(g))M.q(g)});return}   /* 第九十一次：第 2 次 以後 不 看 說明，直接 開始 */
   if(!LS.g('rx_seen',0)){LS.s('rx_seen',1);ruleShow('fever',()=>ruleShow('boss'))}}
 /* ══ 🎰 拉霸機 ══ */
 function slotQ(g){const real=Math.random()<.5&&realOf().length,w=real?R(realOf()):R(pseOf()),p=parts(w);g.w=w;
@@ -637,6 +639,13 @@ const nq=g=>g.N||NQ;
 function c25Gr(){if(typeof SCID!=='undefined'&&/^[34]/.test(String(SCID||'')))return +String(SCID).charAt(0);const m=/[?&]c25=([34])/.exec(location.search);return m?+m[1]:LS.g('c25gr',3)}
 GM.c25={ic:'🏁',nm:'CVC 單字 25 題 闖關',T:0,c:['#7A5A00','#2A1E00'],how:'25 題 一關 一關 闖：前 15 題 ＝ CVC 遊戲（每 一回合 組合 都 不一樣），最後 10 題 ＝ 課本 單字。',tag:'闖關',
   q:g=>{const k=g.seq[g.q];g.cur=k;return GM[k].q(g)}};
+/* 2026-12-09 第九十一次（老師 1 甲；照 g3mid/CLAUDE.md「第八十三次」，共用 score/_round.js）：同一天（在家）／同一場 ⚡ 現場任務 第 2 次 以後 ＝ 10 題（CVC 6＋課本 4）、
+   前面 最多 5 題 ＝ 上一次 答錯 的 那 一種 遊戲 換 一題、不 看 說明、結束 頁「上一次 ➜ 這一次」*/
+function c25RndT(){return 'ph_c25'+(typeof CRP!=='undefined'&&CRP&&CRP.t?'_L'+CRP.room+'_'+CRP.t:'')}
+function c25Rnd(g){if(typeof RND==='undefined')return;g.rk=c25RndT();const id=typeof SCID!=='undefined'&&SCID?SCID:'',V=RND.get(g.rk,id);g.rn=V.n+1;g.rh=V.h;if(g.rn<2)return;
+  const W=[...new Set((V.w||[]).map(x=>x[0]))].filter(x=>C25A.indexOf(x)>=0||C25B.indexOf(x)>=0).slice(0,RND.WMAX);let a=SH(C25A).slice(0,6),b=SH(C25B.concat(C25B)).slice(0,4);
+  W.forEach(x=>{const L=C25B.indexOf(x)>=0?b:a,i=L.indexOf(x);if(i>=0)L.splice(i,1);else L.pop()});g.seq=W.concat(a.concat(b)).slice(0,RND.N);g.N=RND.N;g.re=W.length}
+function c25RndDone(g){if(g.k!=='c25'||!g.rk||g.rdone||typeof RND==='undefined')return;g.rdone=1;const N=nq(g),sc=Math.round(g.ok/N*1000)/10;RND.done(g.rk,typeof SCID!=='undefined'&&SCID?SCID:'',{s:sc,ok:g.ok,n:N},g.seq.map((k,i)=>[k,i]).filter((x,i)=>g.Q[i]&&!g.Q[i][0]))}
 function c25Start(gr){gr=gr||c25Gr();LS.s('c25gr',gr);start('c25',{gr})}
 
 
@@ -646,7 +655,7 @@ function c25Start(gr){gr=gr||c25Gr();LS.s('c25gr',gr);start('c25',{gr})}
    學生 已經 在 這一頁（不是 從 現場任務 來 的）＝ 每 2 秒 看 自己 班，老師 一 開 就 自己 跳 進去。測試 開關 window.__PHLIVE（不 連 真的 Firebase）*/
 let CRP=null;
 const LDBx=()=>window.__PHLIVE||(typeof LDB!=='undefined'&&LDB.on&&LDB.on()?LDB:null);
-function crPub(g){const D=LDBx();if(!CRP||!D||typeof SCID==='undefined'||!SCID)return;const n=g.res.length,ok=g.ok;const o={n,ok,s:n?Math.round(ok/n*1000)/10:0,g:'c25',gp:g.score};
+function crPub(g){const D=LDBx();if(!CRP||!D||typeof SCID==='undefined'||!SCID)return;const n=g.res.length,ok=g.ok;const o={n,ok,s:n?Math.round(ok/n*1000)/10:0,g:'c25',gp:g.score,r:g.rn||1,rh:(g.rh||[]).slice(-9)};
   if(typeof XLV!=='undefined'&&D===LDB)XLV.prog(CRP.room,CRP.t,SCID,o);else D.set('rooms/'+CRP.room+'/crp/'+SCID,Object.assign(o,{t:CRP.t}))}
 function crMsg(t,extra){$('#lobby').hidden=true;const s=$('#game');s.hidden=false;s.onclick=null;s.innerHTML='<div class="intro pnl pop"><div class="ie">🏁</div><h2>'+t+'</h2>'+(extra||'')+'</div>'}
 window.xForce=function(){const g=G;if(!g||g.k!=='c25'||g.sent)return false;g.fz=1;if(g.t)g.t.stop();AUtok++;rec(g);crPub(g);crMsg('⏰ 時間 到！','<div class="how">答了 '+g.res.length+' 題，對 '+g.ok+' 題，成績 送 給 老師 了。</div>');G=null;return true};
@@ -725,7 +734,7 @@ async function ruleShow(kind,then){const tok=++RXn,ov=H('div','rx'),gem=(c,t)=>'
   if(!dead())cap('按〔✔ 懂了〕')}
 let RXn=0;
 document.addEventListener('click',e=>{const rx=e.target.closest('[data-rx]');if(rx){ruleShow(rx.dataset.rx,rx.dataset.rx==='fever'&&rx.classList.contains('rxq')?()=>ruleShow('boss'):null);return}const dw=e.target.closest('[data-dw]');if(dw){dw.classList.add('tap');say(auOf(dw.dataset.dw)).then(()=>dw.classList.remove('tap'));return}const l=e.target.closest('[data-lv]');if(l){LV=+l.dataset.lv;LS.s('lv',LV);lobby();return}
-  const g=e.target.closest('[data-go]');if(g){start(g.dataset.go);return}const ls=e.target.closest('[data-ls]');if(ls){lessonOpen(+ls.dataset.ls);return}const br=e.target.closest('[data-br]');if(br){bridgeOpen(br.dataset.br);return}const c5=e.target.closest('[data-c25]');if(c5){c25Start(+c5.dataset.c25);return}
+  const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='c25'&&G&&G.k==='c25'){const o=G;start('c25',{gr:o.gr,g:o.live?{live:1,onQ:o.onQ,onEnd:o.onEnd}:{}});return}start(g.dataset.go);return}const ls=e.target.closest('[data-ls]');if(ls){lessonOpen(+ls.dataset.ls);return}const br=e.target.closest('[data-br]');if(br){bridgeOpen(br.dataset.br);return}const c5=e.target.closest('[data-c25]');if(c5){c25Start(+c5.dataset.c25);return}
   if(e.target.closest('#mdNo')){BT.no=!BT.no;LS.s('bt',BT);$('#mdNo').classList.toggle('on',BT.no);const r=document.querySelector('.brg');if(r){r.classList.toggle('notile',BT.no);bkLabs(r,r.dataset.w)}return}
   const md=e.target.closest('[data-md]');if(md){MD=md.dataset.md;LS.s('md',MD);$$('[data-md]').forEach(b=>b.classList.toggle('on',b===md));retile();if(G&&G.k==='bridge')$('#cR').click();return}
   if(e.target.closest('#quit')){if(G&&G.t)G.t.stop();lobby()}});
@@ -733,4 +742,5 @@ $$('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md===MD));$('#mdNo'
 lobby();crInit();{const sb=document.getElementById('scbar');if(sb&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--sbh',(sb.hidden?0:sb.offsetHeight)+'px')).observe(sb)}{const m=/[?&]c25=([34])/.exec(location.search);if(m&&!/[?&]live=/.test(location.search))c25Start(+m[1])}{const b=/[?&]book=([34])/.exec(location.search);if(b)bridgeOpen(null,+b[1])}
 window.__phNo=noPage;window.__pkcK=pkcKey;window.__pkcLive=v=>{CRP=v?{room:'0000',t:0}:null};   /* 量測 用（第七十三次 紅底／金黃底）*/
 window.PHG={near:near,CF:CF,cxOpen:cxOpen,BOOK:BOOK,get G(){return G},sOf:sOf,ESTOP:ESTOP,stepTxt:stepTxt,GM:GM,start:start,lobby:lobby,lessonOpen:lessonOpen,bridgeOpen:bridgeOpen,c25Start:c25Start,crGo:()=>CRP&&CRP.go&&CRP.go(),bkInfo:bkInfo,bkOrder:bkOrder,slotNear:slotNear,phAu:phAu,HARDV:HARDV,CNEAR:CNEAR,C25A:C25A,C25B:C25B,ITEMS:ITEMS,BWL:BWL,codeOf:codeOf,near:near,realOf:realOf,pseOf:pseOf};
+window.__phC={start:(k,o)=>start(k,o),end:g=>end(g),G:()=>G};   /* 第九十一次 量測 用 */
 })();

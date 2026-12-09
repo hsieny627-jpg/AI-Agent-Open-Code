@@ -818,6 +818,9 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 
 /* 2026-12-08 第八十三次：〔第 1 次｜第 2 次〕切換 */
 .crrnd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:2px 0 6px}.crrnd:empty{display:none}.crrndt{font-size:22px;font-weight:900;color:#E9D8FF}.crrnd button{font-size:24px;font-weight:900;padding:6px 16px;border-radius:14px;border:3px solid #B79CFF;background:#2A1A5E;color:#fff;cursor:pointer}.crrnd button.on{background:#FFD54A;color:#2A1A00;border-color:#FFD54A;box-shadow:0 0 14px #FFD54A}.crrnd button small{font-size:16px;opacity:.85}
+/* 2026-12-09 第九十一次：⚡ 等人 小遊戲 ＝ 拼音 地圖 真的 遊戲（iframe）＋三年級 第三課 聽力 題〔🔊〕*/
+.mgpm .mgfr{display:block;width:100%;height:calc(100vh - 250px);min-height:440px;border:0;border-radius:16px;background:#0b1a2a;margin:6px 0}
+.mau{font-size:34px;border:0;border-radius:14px;padding:4px 14px;background:#FFD400;color:#2A1A00;vertical-align:middle;cursor:pointer}
 
 /* ══ 🏆 頒獎 典禮（score/_awd.js）══ */
 .awd{position:relative;overflow:hidden;width:100%;height:100%;min-height:520px;perspective:1300px;font-family:inherit;color:#fff;--aw1:#FFD54A;--aw2:#fff;--awf:#FFB300}
@@ -1964,7 +1967,7 @@ var LV={
         /* 縮寫 拆 兩格（Who＋’s）＝ 合 成 一個 */
         var ok2 = []; ok.forEach(function (w) { if (/^[’']/.test(w) && ok2.length) ok2[ok2.length - 1] += w; else if (ok2.indexOf(w) < 0) ok2.push(w); }); ok = ok2.slice(0, 2); you = you.slice(0, 2);
         if (!ok.length) return null;
-        var zh = function (w) { var z = o.zh(w.replace(/’/g, "'")) || o.zh(w) || ''; return /名字/.test(z) ? '' : z; },
+        var zh = function (w) { var z = o.zh(w.replace(/’/g, "'")) || o.zh(w) || '', m = !z && /^(.+?)['’]([a-z]+)$/i.exec(w); if (m) { var za = o.zh(m[1]) || '', zb = o.zh("'" + m[2]) || o.zh('’' + m[2]) || ''; if (za && zb) z = za + zb; } return /名字/.test(z) ? '' : z; },   /* 第九十一次：縮寫 查不到 ＝ 拆 兩半（Who’s ＝ 誰＋是）*/
           cell = function (w, c) { var z = zh(w); return '<span class="w3c ' + c + '"><b>' + esc(w.replace(/'/g, '’')) + '</b><i>' + esc(z || '　') + '</i></span>'; };
         var why = '';
         if (you.length && zh(you[0]) && zh(ok[0])) why = '你 的 ' + you[0] + ' ＝ ' + zh(you[0]) + ' ✖ ➜ 這 題 要 ' + ok[0].replace(/'/g, '’') + ' ＝ ' + zh(ok[0]) + ' ✔';
@@ -1990,7 +1993,7 @@ var LV={
               T = setTimeout(function () { if (alive()) end(); }, fast || 12000);
               o.say(slot, sb.s, function () { if (fin || !alive()) return; clearTimeout(T); T = setTimeout(function () { if (alive()) end(); }, fast || 900); }, '.w3 ' + CEL); };
             var kw = ok[0];
-            if (!fast && o.has(kw)) { T = setTimeout(function () { if (alive()) step3(); }, 8000); o.say(null, kw, function () { if (fin || !alive()) return; clearTimeout(T); T = setTimeout(step3, 1300); }); }
+            if (!fast && o.has(kw)) { T = setTimeout(function () { if (alive()) step3(); }, 12000); o.say(null, kw, function () { if (fin || !alive()) return; clearTimeout(T); T = setTimeout(function () { if (fin || !alive()) return; T = setTimeout(function () { if (alive()) step3(); }, 8000); o.say(null, kw, function () { if (fin || !alive()) return; clearTimeout(T); T = setTimeout(step3, 1300); }); }, 600); }); }   /* 2026-12-09 第九十一次 老師：關鍵字 唸 兩次 */
             else T = setTimeout(step3, fast || 2200);
           }
         };

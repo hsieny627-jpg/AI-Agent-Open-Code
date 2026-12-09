@@ -36,7 +36,7 @@ const CL = require('../score/_client.js');
 let html = fs.readFileSync(path.join(D, '_map.html'), 'utf8');
 const MAPCJS = fs.readFileSync(path.join(D, '_map_combos.js'), 'utf8');
 html = html.split('/*__DATA__*/').join('var QW=' + JSON.stringify(QW) + ',TT=' + JSON.stringify(TT) + ',REALC=' + JSON.stringify(REALC) + ',XBAD=' + JSON.stringify(Object.keys(XBAD)) + ',BADC=' + JSON.stringify(require('./_map_combos.js').all().filter(x => PH2.bad2(x.code)).map(x => x.code)) + ',AVL=' + JSON.stringify(AVL) + ';')
-  .split('/*__SCORE__*/').join(CL.home(0, '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>' +
+  .split('/*__SCORE__*/').join("<script>if(/[?&]mini=1/.test(location.search))window.SCLIVE=1</script><style>" + require('../score/_round.js').css + "</style><script>" + require('../score/_round.js').js + "</script>" /* 2026-12-09 第九十一次：⚡ 等人 小遊戲 放 在 現場任務 平板 裡（mini＝不 可以 登出 平板）*/ + CL.home(0, '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>' +
     /* 2026-11-18 第六十次：〔⚡ 現場任務〕🗺️ 拼音 地圖 遊戲（Firebase 網址、讀寫、時間 到 自動 送）*/
     '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script>')
   .split('/*__JS__*/').join(MAPCJS + '\n' + fs.readFileSync(path.join(D, '_snd.js'), 'utf8') + '\n' + js.split('/*__GAMES__*/').join(gjs + '\n' + fs.readFileSync(path.join(D, '_map_snd.js'), 'utf8') + '\n' + fs.readFileSync(path.join(D, '_map_snd2.js'), 'utf8')));

@@ -9,11 +9,11 @@ function serve() { return new Promise(r => { const T = { '.html': 'text/html', '
   s.listen(0, '127.0.0.1', () => { HTTP = 'http://127.0.0.1:' + s.address().port; r(s); }); }); }
 async function run(br, vp, gr) { const tag = gr + '年級 ' + vp.join('×'), ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true });
   await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com|gstatic\.com/, r => r.abort());
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(HTTP + '/live/index.html'); await p.waitForTimeout(600);
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(HTTP + '/live/index.html'); await p.waitForTimeout(600); await p.evaluate(() => { window.scr = function () {}; });
   /* ① 等人 小遊戲：一直 選 錯 的 */
   const r = await p.evaluate(async gr => { const box = document.createElement('div'); box.id = 'vbox'; box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#123;overflow:auto';
     document.body.appendChild(box); const got = []; const t0 = Date.now(); let per = 99;
-    while (got.length < 12 && Date.now() - t0 < 100000) { if (per >= 3) { MINI.stop(); box.innerHTML = ''; MINI.start(box, MINIB[gr] || {}, gr); per = 0; await new Promise(r => setTimeout(r, 300)); } await new Promise(r => setTimeout(r, 150)); const b = box.querySelector('[data-mo]:not([data-mo="0"]):not(.ok):not(.no)');
+    while (got.length < 12 && Date.now() - t0 < 100000) { if (per >= 3) { MINI.stop(); box.innerHTML = ''; MINI.start(box, MINIB[gr] || {}, gr); MINI.t.round({ l3: 'g1' }); { const R = MINI.t.R(); R.qs = [R.qs[0]].concat(MINIL3.filter(q => /^[A-Z]/.test(q.o[0])).sort(() => Math.random() - .5).slice(0, 7)); } /* 第九十一次：等人 小遊戲 ＝ 拼音 地圖＋三年級 第三課（② 只 比 英文 選項）*/ per = 0; await new Promise(r => setTimeout(r, 300)); } await new Promise(r => setTimeout(r, 150)); const b = box.querySelector('[data-mo]:not([data-mo="0"]):not(.ok):not(.no)');
       if (!b) { const sw = box.querySelector('[data-mg="again"]'); if (sw) sw.dispatchEvent(new MouseEvent('click', { bubbles: true })); continue; }
       b.dispatchEvent(new MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 400)); const fb = document.getElementById('mfb'), w = fb && fb.querySelector('.w3');
       const o = { you: b.textContent.trim().slice(0, 40), has: !!w };

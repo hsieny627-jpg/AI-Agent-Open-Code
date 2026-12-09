@@ -99,7 +99,7 @@ function pk2HTML(d){const L=a=>a.map(u=>u.l).join(' '),T=a=>a.map(pk2Tx).join(' 
   const why=d.sd&&!d.y.length?'這 題 的 聲音 是 '+T(d.o)+' ＝ '+L(d.o)+' ✔':d.y.length&&d.o.length?'你 的 '+L(d.y)+' ＝ '+T(d.y)+' ✖ ➜ 這 題 要 '+L(d.o)+' ＝ '+T(d.o)+' ✔':d.o.length?'少 了 '+L(d.o)+' ＝ '+T(d.o)+' 這個 聲音':'多 了 '+L(d.y)+' ＝ '+T(d.y)+'，這 題 沒有 這個 聲音';
   return '<div class="pk2" id="pk2"><div class="pk2h">🔍 關鍵 在 這裡</div><div class="pk2r">'+d.y.map(u=>pk2Cell(u,'no')).join('')+(d.y.length&&d.o.length?'<span class="pk2a">➜</span>':'')+d.o.map(u=>pk2Cell(u,'ok')).join('')+'</div><div class="pk2y">'+why+'</div></div>'}
 /* 正確 的 聲音 唸 三次（老師 1 甲：正確 發音 唸 三次）；唸 的 時候 金黃 那 格 跳 一下 */
-async function pk2Say(d,f){if(!d.o.length)return;const cs=[...f.querySelectorAll('.pk2c.ok')];for(let r=0;r<3;r++){for(let k=0;k<d.o.length;k++){const u=d.o[k],c=cs[k];if(c){c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}await say(auOf(u.t,u.cd))}await wait(380)}}
+async function pk2Say(d,f,first,dead){if(!d.o.length)return;const cs=[...f.querySelectorAll('.pk2c.ok')];for(let r=0;r<2;r++){for(let k=0;k<d.o.length;k++){if(dead&&dead())return;const u=d.o[k],c=cs[k];if(c){c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}await say(auOf(u.t,u.cd))}if(r===0&&first)first();await wait(380)}}   /* 2026-12-09 第九十一次 老師 3 乙：唸 兩次；第 1 次 唸完 就 出現〔⏭ 我 懂了〕*/
 (function(){const st=document.createElement('style');st.textContent='.pk2{margin:2px auto 0;max-width:96%;border-radius:18px;background:rgba(10,40,24,.55);border:3px solid #FFD400;padding:4px 14px 6px;animation:pk2in .35s ease-out both}'+
   '.pk2h{font-weight:900;color:#FFE680;font-size:clamp(18px,2.4vh,24px)}.pk2r{display:flex;align-items:flex-end;justify-content:center;gap:14px;flex-wrap:wrap}'+
   '.pk2c{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}.pk2c b{font-size:clamp(34px,5.4vh,56px);padding:0 .2em;border-radius:.2em}.pk2c i{font-style:normal;margin-top:4px}.pk2c i .tl{font-size:clamp(22px,3vh,30px)}'+
@@ -110,7 +110,7 @@ async function pk2Say(d,f){if(!d.o.length)return;const cs=[...f.querySelectorAll
 function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;
   f.innerHTML='<h2>'+(info.yours==null?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+(info.yours!=null?'<div class="yo">你 選 的：<s class="en">'+info.yours+'</s></div>':'')+'<div class="tip">✅ 正確：</div>'+wordBoxHTML(info.x||info)+
     '<div class="sum">'+patTxt(info2spec(info.x||info))+'：<b>'+countOf(info2spec(info.x||info)).n+' 個 聲音</b></div>'+(info.tip?'<div class="tip">💡 '+info.tip+'</div>':'')+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';phMark(f.querySelector('.yo s'),[...f.querySelectorAll('.wrow .L')]);
-  const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);{const d=pk2Key(info);if(d&&f.contains(go)){const e=document.createElement('div');e.innerHTML=pk2HTML(d);f.insertBefore(e.firstChild,go);if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');await pk2Say(d,f)   /* 2026-12-09 第九十次：老師「② 現場任務 也 唸出來（正確 聲音 唸 三次）」*/}}go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}
+  const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);{const d=pk2Key(info);if(d&&f.contains(go)){const e=document.createElement('div');e.innerHTML=pk2HTML(d);f.insertBefore(e.firstChild,go);if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');let sk=false;await pk2Say(d,f,()=>{go.disabled=false;go.textContent='⏭ 我 懂了';go.onclick=()=>{sk=true;f.hidden=true;res()}},()=>sk);if(sk)return   /* 第九十次：現場任務 也 唸出來；第九十一次：唸 兩次＋〔⏭ 我 懂了〕*/}}go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}
 /* ── 開始／下一題／結束 ── */
 /* 第六十二次：30 秒 複習 ＝ 拼音 地圖 那 一段 動畫，或 44 音 字卡 主題 的 複習（GREV 的 第一 格 ＝ 'sndN'）*/
 function revPlay(k){const g=GREV[k][0];if(/^sndS\d+$/.test(g))return sndReview(g.slice(3),$('#grevS'));if(/^snd\d+$/.test(g))return sndReview(+g.slice(3),$('#grevS'));return scPlay(SC.findIndex(x=>x.k===g),'step',$('#grevS'))}
@@ -143,7 +143,7 @@ function endProg(ok,N,last,res,rk){const d=last==null?null:ok-last;
    '<div class="enext">'+(ok===N?'💯 全部 答對：你 已經 學會 了！':'💪 下一步：聽 錯 的 '+(N-ok)+' 個 字 ➜ 再 玩 一次，挑戰 '+N+' ／ '+N)+'</div>'}
 function rec(g){try{if(g.sent||!g.Q.length||window.__PHPREV)return;g.sent=1;const gr=(typeof scGr==='function'&&scGr())||3;if(window.__PHREC)window.__PHREC.push({k:g.k,n:g.Q.length,set:'g'+gr+'gm_ph-'+g.k});
   if(typeof scLive!=='function'||!scLive())return;const fast=g.Q.reduce((t,x)=>t+x[3],0);
-  scQAdd({id:SCID,set:'g'+gr+'gm_ph-'+g.k,name:'🔤 自然發音｜'+(g.k==='q25'?'📝 拼音 25 題 闖關':GM[g.k].ic+' '+GM[g.k].nm),m:g.Q.length>10?'g':'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()})}catch(e){}}
+  scQAdd({id:SCID,set:'g'+gr+'gm_ph-'+g.k,name:'🔤 自然發音｜'+(g.k==='q25'?'📝 拼音 25 題 闖關':GM[g.k].ic+' '+GM[g.k].nm)+(g.rn>1?'・🔁 第 '+g.rn+' 次 10 題':''),m:g.Q.length>10?'g':'q',qs:g.Q,raw:g.score,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-g.t0)/1000),src:'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()})}catch(e){}}
 function begin(sec,lead){gHud();G.lock=-1;G.t=timer(sec,()=>answer(false,lead()))}
 /* 每 個 字 的 資料：x（QW）、au、zh、idx */
 const inf=(x,o)=>Object.assign({x,w:x.w,au:x.c,idx:QI(x)},o||{});
@@ -400,13 +400,18 @@ function stgOne(){const me=G,f=G.fam,i=G.sq?G.sq[G.q].i:G.stg,want=G.sq?G.sq[G.q
 /* 錯題 庫：答錯 ＝ 記 下來（題型＋段／階段＋字）；下 一次 25 題 闖關 先 出 類似 題；類似 題 答對 ＝ 拿掉 */
 function stgBank(f,q,ok,want){const k='wb_'+f;let L=LS.g(k,[]);const it={kind:q.sk,i:q.stg,seg:q.seg,w:q.bw};const same=x=>x.kind===it.kind&&x.i===it.i&&(f==='m'?x.seg===it.seg:true);
   if(!ok){if(!L.some(same))L.push(it)}else if(want)L=L.filter(x=>!same(x));LS.s(k,L.slice(-20))}
-function stgStart(f,i,q25){const n=q25?25:8;const T=q25?{ic:'📝',nm:(f==='m'?'🗺️ 拼音 地圖':'📗 課本 單字')+' 25 題 闖關',goal:(f==='m'?'7':'5')+' 個 階段 全部 融合（上 一次 錯 的 先 出 類似 題）',how:''}:{ic:'⚔️',nm:stgName(f,i)+'：試煉',goal:f==='b'?'數 聲音・看字 讀音・聽音 拼字':stgSkills(f,i).slice(0,3).join('・'),how:''};
+/* 2026-12-09 第九十一次（老師 1 甲：第 2 次 以後 10 題；照 g3mid/CLAUDE.md「第八十三次」，共用 score/_round.js）：
+ * 🗺️ 拼音 地圖／📗 課本 單字 25 題 闖關：同一天（在家）／同一場 ⚡ 現場任務 第 2 次 以後 ＝ 10 題、不 演 快速 複習、前面 最多 5 題 ＝ 上一次 錯 的 類似 題、結束 頁「上一次 ➜ 這一次」*/
+function phRndT(k){return 'ph_'+k+(MP&&MP.t?'_L'+MP.room+'_'+MP.t:'')}
+function phRndId(){return typeof SCID!=='undefined'&&SCID?SCID:''}
+function stgStart(f,i,q25){const rk=q25?phRndT('st'+f+'25'):'',RV=q25&&typeof RND!=='undefined'?RND.get(rk,phRndId()):null,rn=RV?RV.n+1:1;const n=q25?(rn>1?RND.N:25):8;const T=q25?{ic:'📝',nm:(f==='m'?'🗺️ 拼音 地圖':'📗 課本 單字')+' 25 題 闖關',goal:(f==='m'?'7':'5')+' 個 階段 全部 融合（上 一次 錯 的 先 出 類似 題）',how:''}:{ic:'⚔️',nm:stgName(f,i)+'：試煉',goal:f==='b'?'數 聲音・看字 讀音・聽音 拼字':stgSkills(f,i).slice(0,3).join('・'),how:''};
   const k='st'+f+(q25?'25':i);GM[k]=Object.assign({T:15,q:stgOne},T);
   if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'&&!window.__PHNOLOGIN){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();stgStart(f,i,q25)});return}
-  G={k,q:0,ok:0,score:0,combo:0,res:[],wrong:[],Q:[],t0:Date.now(),lock:-1,tw:0,N:n,fam:f,stg:i,keys:new Set(),sk:{},stg9:1,bossN:q25?'25 題 闖關 守護者':'第 '+(i+1)+' 關 守護者'};TOK++;
-  if(q25){const W=SH(LS.g('wb_'+f,[])).slice(0,8),last=new Set(LS.g('lk_'+f,[])),ns=(f==='m'?STGM:STB).length,seq=W.map(w=>({i:w.i,want:w}));let r=0;while(seq.length<n){seq.push({i:r%ns,want:null});r++}
+  G={k,q:0,ok:0,score:0,combo:0,res:[],wrong:[],Q:[],t0:Date.now(),lock:-1,tw:0,N:n,fam:f,stg:i,keys:new Set(),sk:{},stg9:1,bossN:q25?(rn>1?'第 '+rn+' 次 挑戰 守護者':'25 題 闖關 守護者'):'第 '+(i+1)+' 關 守護者',rn,rk,rh:RV?RV.h:[],live:MP&&MP.t?1:undefined};TOK++;
+  if(q25){const W=SH(LS.g('wb_'+f,[])).slice(0,rn>1?RND.WMAX:8),last=new Set(LS.g('lk_'+f,[])),ns=(f==='m'?STGM:STB).length,seq=W.map(w=>({i:w.i,want:w}));let r=rn>1?Math.floor(Math.random()*ns):0;while(seq.length<n){seq.push({i:r%ns,want:null});r++}
     G.sq=[].concat(seq.slice(0,W.length),SH(seq.slice(W.length)));G.keys=last;G.re=W.length}
-  $('#game').hidden=false;$('#gq').textContent='';$('#gt').textContent=T.ic+' '+T.nm;$('#gsc').textContent='⭐ 0';
+  $('#game').hidden=false;$('#gq').textContent='';$('#gt').textContent=T.ic+' '+T.nm+(rn>1?'・🔁 第 '+rn+' 次':'');$('#gsc').textContent='⭐ 0';
+  if(rn>1){B().innerHTML='';RND.ban(rn,G.re||0,async()=>{for(const c of ['3','2','1','GO!']){B().innerHTML='<div class="big3">'+c+'</div>';await wait(window.__PHFAST?5:650)}next()});return}   /* 第 2 次 以後：不 演 快速 複習、不 看 說明，直接 開始 */
   const sk=q25?['🗺️／📗 6 個 階段 的 全部 能力']:stgSkills(f,i),wb=LS.g('wb_'+f,[]).length;
   B().innerHTML='<div class="pnl stgin" style="padding:18px 24px;text-align:center;max-width:960px"><div style="font-size:60px">'+T.ic+'</div><h2 class="st">'+T.nm+'</h2>'+
     '<div class="stgk"><b>🎯 這 一關 練 什麼？</b>'+sk.map(s=>'<span>'+s+'</span>').join('')+'</div><div class="cap">💪 學會 了：'+stgHelp(f,i)+'</div>'+(q25&&wb?'<div class="cap" style="color:#FFB4A8">🔁 上一次 錯 的 '+Math.min(8,wb)+' 題，這次 會 先 出「類似 題」</div>':'')+
@@ -421,6 +426,7 @@ function stgReview(f,i){let fr=[];const IS=i==null?(f==='m'?STGM:STB).map((_,k)=
   capAni({cap:'🎬 快速 複習：'+(i==null?'全部 階段':stgName(f,i)),ca:fr})}
 /* 結束 頁 多 一塊：📊 能力 分析 */
 const _endOld=end;end=async function(){const g=G;const p=_endOld();if(g&&g.stg9){if(g.sq)LS.s('lk_'+g.fam,[...g.keys].slice(-60));const pn=B().querySelector('.pnl');if(pn){const K=Object.keys(g.sk);pn.insertAdjacentHTML('afterbegin','<div class="skan"><div class="skt">📊 能力 分析</div>'+K.map(k=>{const v=g.sk[k],r=Math.round(v[0]/v[1]*100);return '<div class="skr"><span>'+(SKM[k]||k)+'</span><span class="skb"><i class="'+(r>=80?'hi':r>=60?'mid':'lo')+'" style="width:'+Math.max(4,r)+'%"></i></span><b>'+v[0]+' ／ '+v[1]+'</b></div>'}).join('')+'<div class="skn">'+(K.some(k=>g.sk[k][0]<g.sk[k][1])?'💡 紅色 的 能力：下 一次 25 題 闖關 會 先 出 類似 題 幫 你 練':'🎉 每 一種 能力 都 全對！')+'</div></div>')}
+    if(g.sq&&typeof RND!=='undefined'){const N=g.N||NQ,sc=Math.round(g.ok/N*1000)/10,pv=g.rh&&g.rh.length?g.rh[g.rh.length-1].s:null;if(!g.rdone){g.rdone=1;RND.done(g.rk,phRndId(),{s:sc,ok:g.ok,n:N},g.wrong.map(w=>[w.i,0]))}const pn2=B().querySelector('.pnl');if(pn2&&g.rn>1)pn2.insertAdjacentHTML('afterbegin',RND.head(g.rn,pv,sc))}   /* 第九十一次 */
     const ag=$('#again');if(ag)ag.onclick=()=>stgStart(g.fam,g.stg,!!g.sq)}return p};
 /* 遊戲 列表 多 兩區：⚔️ 階段 試煉（照 動畫 順序）＋兩個 25 題 闖關 */
 const _gListOld=gList;gList=function(){_gListOld();$('#gList').insertAdjacentHTML('afterbegin','<div class="stgL"><h3>⚔️ 階段 試煉：每 5 部 動畫 一關（先 看 動畫 ➜ 再 闖關）</h3>'+
@@ -435,7 +441,7 @@ function stgOfSeg(j){for(let i=0;i<STGM.length;i++)if(STGM[i].indexOf(j)>=0)retu
  * 每 答 一題 ＝ 寫 crp/5碼（大螢幕 即時 排行榜：答了 幾題、對 幾題、💯 正確率）；老師 時間 到（xForce）或 結束 ＝ 答了 幾題 就 送 幾題。測試 開關 window.__PHLIVE（不 連 真的 Firebase）*/
 let MP=null;
 const MLDB=()=>window.__PHLIVE||(typeof LDB!=='undefined'&&LDB.on&&LDB.on()?LDB:null);
-function mPub(g){const D=MLDB();if(!MP||!D||!g||!g.live||typeof SCID==='undefined'||!SCID)return;const n=g.res.length,o={n,ok:g.ok,s:n?Math.round(g.ok/n*1000)/10:0,g:'pm',gp:g.score};
+function mPub(g){const D=MLDB();if(!MP||!D||!g||!g.live||typeof SCID==='undefined'||!SCID)return;const n=g.res.length,o={n,ok:g.ok,s:n?Math.round(g.ok/n*1000)/10:0,g:'pm',gp:g.score,r:g.rn||1,rh:(g.rh||[]).slice(-9)};
   if(typeof XLV!=='undefined'&&D===LDB)XLV.prog(MP.room,MP.t,SCID,o);else D.set('rooms/'+MP.room+'/crp/'+SCID,Object.assign(o,{t:MP.t}))}
 function mMsg(t,extra){$('#game').hidden=false;B().innerHTML='<div class="pnl" style="padding:26px 30px;text-align:center;max-width:900px"><div style="font-size:72px">🗺️</div><h2 class="st">'+t+'</h2>'+(extra||'')+'</div>'}
 function mStart(pk){const st=/^st([mb])(\d+)$/.exec(pk);if(st)stgStart(st[1],st[2]==='25'?0:+st[2],st[2]==='25');else if(GM[pk])start(pk);else return;
@@ -445,7 +451,9 @@ function mOn(v){if(!MP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e
   if(!v||!v.on||v.set!=='pm'||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.res.length){const g=G;rec(g);mPub(g);G=null;mMsg('✅ 老師 結束 了，謝謝！','<a class="btn go" href="../live/index.html">⬅ 回 現場任務</a>')}
     else if(!G||!G.live)mMsg('⏳ 等 老師 開始 拼音 地圖 遊戲…');return}
   if(v.t!==MP.t){MP.t=v.t;mStart(v.pk||'srA')}}
-function mInit(){const pl=/[?&]play=([A-Za-z0-9]+)/.exec(location.search);if(pl&&!/[?&]live=/.test(location.search)){window.__PHNOLOGIN=1;window.__PHPREV=1;const k=pl[1],st=/^st([mb])(\d+)$/.exec(k);if(st)stgStart(st[1],st[2]==='25'?0:+st[2],st[2]==='25');else if(GM[k])start(k);return}  /* 2026-12-07 第七十七次 1-(5)：預覽 頁 點 一下 ＝ 直接 試玩 那 一個 遊戲（不 登入、不 記 成績）*/
+function mInit(){const pl=/[?&]play=([A-Za-z0-9]+)/.exec(location.search);if(pl&&!/[?&]live=/.test(location.search)){const mini=/[?&]mini=1/.test(location.search);window.__PHNOLOGIN=1;if(!mini||typeof SCID==='undefined'||!SCID)window.__PHPREV=1;const k=pl[1],st=/^st([mb])(\d+)$/.exec(k);if(mini)document.body.classList.add('mgmini');
+  /* 2026-12-09 第九十一次（老師 2 甲）：⚡ 等人 小遊戲 ＝ 拼音 地圖 真的 遊戲（現場任務 平板 的 iframe，?mini=1）：有 登入 就 記 成績（g年級gm_ph-遊戲）；先 點〔▶ 開始〕（iPad 要 在 這 一頁 點 一下 才 會 出 聲音）*/
+  if(st)stgStart(st[1],st[2]==='25'?0:+st[2],st[2]==='25');else if(GM[k]){if(mini){mMsg('⚡ 等人 小遊戲','<button class="btn go" id="mgGo" style="font-size:34px;padding:14px 40px;margin-top:10px">▶ 開始</button>');$('#mgGo').onclick=()=>start(k)}else start(k)}return}  /* 2026-12-07 第七十七次 1-(5)：預覽 頁 點 一下 ＝ 直接 試玩 那 一個 遊戲（不 登入、不 記 成績）*/
   const m=/[?&]live=(\d{4})/.exec(location.search);if(!m)return;MP={room:m[1],t:0};document.body.classList.add('crm');
   const go=()=>{const D=MLDB();if(!D){mMsg('📶 現場任務 還沒 開');return}mMsg('⏳ 等 老師 開始 拼音 地圖 遊戲…');D.poll('rooms/'+MP.room+'/cr',900,mOn)};
   if(typeof SCON!=='undefined'&&SCON&&(typeof SCID==='undefined'||!SCID)&&typeof scLogin==='function'&&!window.__PHNOLOGIN){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();go()});return}go()}
@@ -517,3 +525,4 @@ function cvRadar(){const x=pickW(y=>PATS.indexOf(y.pat)>=0),O=SH([x.pat].concat(
 GM.cvB.q=cvSort;GM.cvB.T=14;GM.cvB.how='字 坐在 輸送帶 上 ➜ 用 手指 把 它 <b>拖 進</b> 對 的 結構 門（子 母 子、子 子 母 子…）';
 GM.cvA.q=cvRadar;GM.cvA.how='只 聽 🔊 ➜ 在 雷達 上 <b>鎖定</b> 對 的 結構 光點（光點 會 一直 飄）';
 window.__phNo=noPage;window.__pk2G=(k,lv)=>{G={cur:GM[k],live:lv?1:0,q:0}};window.__pk2Q=w=>QW.find(y=>y.w===w);window.__pk2S=()=>typeof SND!=='undefined'?SND:null;   /* 第八十九次 量測 用 */   /* 量測 用（第七十三次 紅底／金黃底）*/
+window.__phStg={start:(f,i,q)=>stgStart(f,i,q),end:()=>end(),G:()=>G};   /* 第九十一次 量測 用 */

@@ -811,3 +811,6 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 
 /* 2026-12-08 第八十三次：〔第 1 次｜第 2 次〕切換 */
 .crrnd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:2px 0 6px}.crrnd:empty{display:none}.crrndt{font-size:22px;font-weight:900;color:#E9D8FF}.crrnd button{font-size:24px;font-weight:900;padding:6px 16px;border-radius:14px;border:3px solid #B79CFF;background:#2A1A5E;color:#fff;cursor:pointer}.crrnd button.on{background:#FFD54A;color:#2A1A00;border-color:#FFD54A;box-shadow:0 0 14px #FFD54A}.crrnd button small{font-size:16px;opacity:.85}
+/* 2026-12-09 第九十一次：⚡ 等人 小遊戲 ＝ 拼音 地圖 真的 遊戲（iframe）＋三年級 第三課 聽力 題〔🔊〕*/
+.mgpm .mgfr{display:block;width:100%;height:calc(100vh - 250px);min-height:440px;border:0;border-radius:16px;background:#0b1a2a;margin:6px 0}
+.mau{font-size:34px;border:0;border-radius:14px;padding:4px 14px;background:#FFD400;color:#2A1A00;vertical-align:middle;cursor:pointer}
