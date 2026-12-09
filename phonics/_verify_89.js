@@ -1,6 +1,6 @@
 /* phonics/_verify_89.js — 第八十九次 拼音 地圖 遊戲 錯題 分析「② 🔍 關鍵 在 這裡」量測（只 印 失敗＋一行 總結）。node phonics/_verify_89.js
  * 綠底 答錯頁（noPage）：紅 ＝ 你 的 聲音、金黃 ＝ 正確 的 聲音＋注音、一句 ✖ ➜ ✔、正確 聲音 唸 三次（唸完 整個 字 以後）、〔▶ 繼續〕看得到、放得下；
- * 子母 結構／開 城門 唸 對 ＝ 不 演；⚡ 現場任務 ＝ 有 ② 不 唸。三個 頁（map、map3、sounds）✕ 三種 螢幕 */
+ * 子母 結構／開 城門 唸 對 ＝ 不 演；⚡ 現場任務 ＝ 也 唸 三次（第九十次）。三個 頁（map、map3、sounds）✕ 三種 螢幕 */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const path = require('path'), fs = require('fs'), http = require('http');
 const ROOT = path.join(__dirname, '..'), E = []; let n = 0, HTTP = '';
@@ -36,7 +36,7 @@ async function run(br, vp, page) { const tag = page + ' ' + vp.join('×'), ctx =
     if (red !== '') ok(r.red === red && r.gold === gold, tag + ' ' + nm + ' 紅／金 ' + r.red + ' ➜ ' + r.gold); else ok(r.red && r.gold && r.red !== r.gold, tag + ' ' + nm + ' 紅／金 ' + r.red + ' ➜ ' + r.gold);
     ok(r.zy >= 1, tag + ' ' + nm + ' 金黃 下面 沒有 注音'); ok(/✖.*➜.*✔|少 了|多 了/.test(r.why), tag + ' ' + nm + ' 一句 話 ' + r.why);
     const wi = r.say.lastIndexOf(r.say.filter(s => /^w_|^bk_|-/.test(s) || s === undefined).pop()), tail = r.say.slice(r.say.lastIndexOf(r.say.find(s => s && !/^s_/.test(s))) + 1);
-    if (ex && ex.live) ok(r.say.filter(s => /^s_/.test(s)).length <= 6, tag + ' 現場任務 不該 唸 三次'); else { const af = r.say.slice(r.say.lastIndexOf(r.au) + 1).filter(s => /^s_/.test(s)), cn = {}; af.forEach(s => cn[s] = (cn[s] || 0) + 1); ok(Math.max(0, ...Object.values(cn)) >= 3, tag + ' ' + nm + ' 正確 聲音 沒有 唸 三次 ' + af.join(','));   /* map3 背景 示範 會 插 別 的 聲音 ➜ 只 數 最多 的 那個 */ }
+    { /* 第九十次：現場任務 也 唸 三次 */ const af = r.say.slice(r.say.lastIndexOf(r.au) + 1).filter(s => /^s_/.test(s)), cn = {}; af.forEach(s => cn[s] = (cn[s] || 0) + 1); ok(Math.max(0, ...Object.values(cn)) >= 3, tag + ' ' + nm + ' 正確 聲音 沒有 唸 三次 ' + af.join(','));   /* map3 背景 示範 會 插 別 的 聲音 ➜ 只 數 最多 的 那個 */ }
   }
   ok(!errs.length, tag + ' 錯誤 ' + errs.join(' | ')); await ctx.close(); }
 
@@ -59,8 +59,7 @@ async function runG(br, vp) { const tag = 'games.html ' + vp.join('×'), ctx = a
     if (!want || !r.has) continue;
     ok(r.kIn && r.fs >= 18, tag + ' ' + nm + ' ② 超出 或 字 太小 ' + r.fs); ok(r.red === red && r.gold === gold, tag + ' ' + nm + ' 紅／金 ' + r.red + ' ➜ ' + r.gold); ok(r.zy >= 1, tag + ' ' + nm + ' 沒有 注音 方塊');
     ok(/✖.*➜.*✔/.test(r.why) && !r.tip, tag + ' ' + nm + ' 一句 話／舊 提示 ' + r.why + ' | ' + r.tip);
-    const st = r.say.slice(-3 * gold.split(' ').length); if (live) ok(r.say.length <= 6, tag + ' 現場任務 不該 唸 三次 ' + r.say.join(','));
-    else ok(st.length && st.every(s => /^s_/.test(s)) && new Set(st).size === gold.split(' ').length, tag + ' ' + nm + ' 正確 聲音 沒有 唸 三次 ' + r.say.slice(-6).join(','));
+    const st = r.say.slice(-3 * gold.split(' ').length); /* 第九十次：現場任務 也 唸 三次 */ ok(st.length && st.every(s => /^s_/.test(s)) && new Set(st).size === gold.split(' ').length, tag + ' ' + nm + ' 正確 聲音 沒有 唸 三次 ' + r.say.slice(-6).join(','));
   }
   ok(!errs.length, tag + ' 錯誤 ' + errs.join(' | ')); await ctx.close(); }
 
