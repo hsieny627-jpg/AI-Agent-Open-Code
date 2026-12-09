@@ -300,7 +300,7 @@ function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 
   const spl = x => x.sp.join('／');
   const face = (x, lv) => '<span class="vaz">' + (lv === 'b' ? '<span class="vazz"><span><b>' + (TT[x.t] || { zh: x.t }).zh + ((TT[x.t] || {}).sup ? '<sup>' + TT[x.t].sup + '</sup>' : '') + '</b><small>/' + ((TT[x.t] || {}).kk || x.t) + '/</small></span></span>' : '') + '<b class="vazL">' + esc(spl(x)) + '</b></span>';
   const G44 = {};
-  S.GS.forEach((g, gi) => ['b', 'a'].forEach(lv => { const L = g.items.map(k => S.BY[k]), qs = [], rounds = L.length <= 5 ? 2 : 1;
+  S.GS.forEach((g, gi) => ['b', 'a'].forEach(lv => { const L = g.items.map(k => S.BY[k]), qs = [], rounds = Math.ceil(10 / L.length);
     for (let r = 0; r < rounds; r++) L.forEach(x => { const P = L.filter(y => !conf(x, y)), out = [x], ok = y => out.every(z => !conf(y, z));
       SH(P.filter(y => x.cf.indexOf(y.k) >= 0)).forEach(y => { if (out.length < (lv === 'a' ? 3 : 2) && ok(y)) out.push(y); });
       SH(P).forEach(y => { if (out.length < 4 && ok(y)) out.push(y); });
