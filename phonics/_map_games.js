@@ -60,10 +60,57 @@ function phMark(sEl,Ls){if(!sEl||!Ls||!Ls.length)return;const y=sEl.textContent.
   const ma=new Set(),mb=new Set();let i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){ma.add(i);mb.add(j);i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
   sEl.innerHTML=[...y].map((ch,k)=>ma.has(k)?ch:'<b class="phx">'+ch+'</b>').join('');let k=0;Ls.forEach(e=>{const n=e.textContent.length;let miss=false;for(let t=0;t<n;t++)if(!mb.has(k+t))miss=true;k+=n;if(miss)(e.parentNode||e).classList.add('phok')})}
 (function(){const st=document.createElement('style');st.textContent='.phx{background:#E0283C;color:#fff!important;border-radius:.12em;padding:0 .06em;text-decoration:none;display:inline-block}.phok{background:rgba(255,210,74,.32)!important;box-shadow:0 0 0 4px #FFD24A,0 0 24px #FFD24A!important;border-radius:14px}';document.head.appendChild(st)})();
+/* ══ 2026-12-09 第八十九次 C 第二部分：拼音 地圖 遊戲 的 錯題 分析「② 🔍 關鍵 在 這裡」（老師 回答 phonics/2026-12-09_第八十九次_問題.md：1 甲＋正確 發音 唸 三次、2 ③ 暫時 不 需要、3 甲）
+ * 綠底 答錯頁：正確 答案 一個 一個 唸＋整個 字 唸 兩次（🔒 永久原則 10，照舊）➜ ② 你 選 的 那 一個 聲音（紅、劃掉）➜ 正確 的 那 一個 聲音（金黃、放大）＋正下方 注音（跟著 右上角〔注音／KK／IPA〕）
+ * ＋一句「你 的 p ＝ ㄆ ✖ ➜ 這 題 要 b ＝ ㄅ ✔」＋正確 的 聲音 唸 三次 ➜〔▶ 繼續〕。⚡ 現場任務（G.live）＝ 只 放 ②、不 唸。
+ * 只 比「聲音」：選 子母 結構、數 聲音、開／關 城門（唸 對 的 時候）、音節 順序 ＝ 不是 一個 聲音 ➜ 不 演 ②（照舊）。*/
+let PK2L=null;
+function pk2Long(){if(PK2L)return PK2L;PK2L={};QW.forEach(y=>{if(y.mg&&y.long)PK2L[y.v]=y.vc});return PK2L}
+/* 一個 字（spec）➜ 會 發 聲音 的 單位：{l 字母, t 聲音 碼, cd 字尾, p 位置 on／v／co} */
+function pk2Units(spec){const U=[];let mg=false;parse(spec).forEach(B=>B.forEach(b=>{if(b.type==='g'&&/^e$/.test(b.ch[0].l))mg=true}));
+  parse(spec).forEach(B=>{let seenV=false;B.forEach(b=>{if(b.type==='g'||b.zy)return;const isV=b.type!=='c';if(isV)seenV=true;let pre='';const mine=[];
+    b.ch.forEach(c=>{if(c.sil||!c.t){if(mine.length)mine[mine.length-1].l+=c.l;else pre+=c.l;return}mine.push({l:pre+c.l,t:c.t,cd:!!b.coda,p:isV?'v':seenV?'co':'on'});pre=''});
+    if(isV&&mg&&mine.length)mine[0].l+='_e';U.push(...mine)})});return U}
+/* 不是 真的 字 的 一串 字母（拼 錯 的）➜ 單位（字母 塊 照 CHK，母音 照 VMAP；子音＋e 結尾 ＝ magic e）*/
+function pk2Pseudo(s){s=s.toLowerCase();let mg=false;if(/[aeiou][^aeiou]+e$/.test(s)&&!/[aeiou]{2}[^aeiou]+e$/.test(s)){mg=true;s=s.slice(0,-1)}const U=[];let seenV=false;
+  while(s){const c=CHK.find(x=>s.startsWith(x))||s[0];s=s.slice(c.length);const isV=/^[aeiou]/.test(c);if(isV)seenV=true;
+    if(c==='ck'){U.push({l:c,t:'k',cd:seenV,p:seenV?'co':'on'});continue}
+    let t=isV?(VMAP[c]||c):(CMAP[c]||c);if(isV&&mg&&pk2Long()[c])t=pk2Long()[c];
+    U.push({l:c+(isV&&mg?'_e':''),t,cd:!isV&&seenV,p:isV?'v':seenV?'co':'on'})}return U}
+function pk2Of(w){w=String(w||'').toLowerCase();const y=QW.find(z=>z.w===w);return y?pk2Units(specOf(y)):pk2Pseudo(w)}
+/* 你 的 答案 ➜ 整個 字（只 選 字首／母音／字尾 的 遊戲：放回 正確 的 字 裡）*/
+function pk2Full(x,y){y=String(y).toLowerCase();if(QW.some(z=>z.w===y))return y;const on=x.on.join(''),co=x.co.join(''),vs=x.v+(x.mg?'_e':'');
+  const g=G&&G.cur,isVow=/^[aeiou]+(_e)?$/.test(y);
+  if(isVow&&y!==vs)return on+y.replace('_e','')+co+(/_e$/.test(y)?'e':'');
+  if(/^[^aeiou]+$/.test(y)){const asCo=g===GM.mco||(g!==GM.mon&&x.co.length&&!x.on.length);if(asCo&&co)return on+x.v+y+(x.mg?'e':'');if(on||g===GM.mon)return y+x.v+co+(x.mg?'e':'')}
+  return y}
+/* 兩邊 的 單位 對齊（LCS），找 第一 段 不一樣 的 地方 */
+function pk2Diff(A,Bv){const n=A.length,m=Bv.length,D=[];for(let i=0;i<=n;i++)D.push(new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=A[i].t===Bv[j].t?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+  const op=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&A[i].t===Bv[j].t){op.push(0);i++;j++}else if(j>=m||(i<n&&D[i+1][j]>=D[i][j+1])){op.push(A[i]&&{y:A[i]});i++}else{op.push({o:Bv[j]});j++}}
+  const k=op.findIndex(x=>x);if(k<0)return null;const y=[],o=[];for(let t=k;t<op.length&&op[t];t++){if(op[t].y)y.push(op[t].y);else o.push(op[t].o)}return {y:y.slice(0,2),o:o.slice(0,2)}}
+function pk2Key(info){try{if(info&&info.sdx){const x=info.sdx,y=typeof info.yours==='string'?info.yours.split(/[、（]/)[0]:null;if(typeof y!=='string'||!/^[a-z_]+$/.test(y)||x.sp.indexOf(y)>=0)return null;const z=SND.ALL.find(q=>q!==x&&q.sp.indexOf(y)>=0);   /* 🔤 44 音：你 選 的 拼法 是 哪 一個 聲音 ➜ 正確 的 聲音 */
+    return {y:z?[{l:y,t:z.t,cd:false}]:[],o:[{l:x.sp.slice(0,2).join(' '),t:x.t,cd:false}],sd:1}}const x=info&&info.x;if(!x||!x.w||!x.on)return null;let yw=info.pk2;   /* pk2 ＝ 遊戲 自己 給 的「你 以為 的 字」（拼音 王國：使者 唸 錯 你 卻 開門）*/
+  if(yw==null){const y=info.yours;if(typeof y!=='string'||!/^[a-z_]+$/i.test(y.trim()))return null;yw=pk2Full(x,y.trim())}
+  if(String(yw).toLowerCase()===x.w)return null;const d=pk2Diff(pk2Of(yw),pk2Units(specOf(x)));if(!d||!d.o.length&&!d.y.length)return null;return d}catch(e){return null}}
+function pk2Tx(u){const o=tileOf(u.t,u.cd);return MD==='zh'?(o.sup&&o.sup!=='〃'&&o.sup!=='～'?o.sup:'')+o.zh:MD==='kk'?o.kk:o.ipa}
+function pk2Cell(u,c){return '<span class="pk2c '+c+'"><b class="en">'+u.l+'</b><i>'+tileHTML(u.t,u.cd)+'</i></span>'}
+function pk2HTML(d){const L=a=>a.map(u=>u.l).join(' '),T=a=>a.map(pk2Tx).join(' ');
+  const why=d.sd&&!d.y.length?'這 題 的 聲音 是 '+T(d.o)+' ＝ '+L(d.o)+' ✔':d.y.length&&d.o.length?'你 的 '+L(d.y)+' ＝ '+T(d.y)+' ✖ ➜ 這 題 要 '+L(d.o)+' ＝ '+T(d.o)+' ✔':d.o.length?'少 了 '+L(d.o)+' ＝ '+T(d.o)+' 這個 聲音':'多 了 '+L(d.y)+' ＝ '+T(d.y)+'，這 題 沒有 這個 聲音';
+  return '<div class="pk2" id="pk2"><div class="pk2h">🔍 關鍵 在 這裡</div><div class="pk2r">'+d.y.map(u=>pk2Cell(u,'no')).join('')+(d.y.length&&d.o.length?'<span class="pk2a">➜</span>':'')+d.o.map(u=>pk2Cell(u,'ok')).join('')+'</div><div class="pk2y">'+why+'</div></div>'}
+/* 正確 的 聲音 唸 三次（老師 1 甲：正確 發音 唸 三次）；唸 的 時候 金黃 那 格 跳 一下 */
+async function pk2Say(d,f){if(!d.o.length)return;const cs=[...f.querySelectorAll('.pk2c.ok')];for(let r=0;r<3;r++){for(let k=0;k<d.o.length;k++){const u=d.o[k],c=cs[k];if(c){c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}await say(auOf(u.t,u.cd))}await wait(380)}}
+(function(){const st=document.createElement('style');st.textContent='.pk2{margin:2px auto 0;max-width:96%;border-radius:18px;background:rgba(10,40,24,.55);border:3px solid #FFD400;padding:4px 14px 6px;animation:pk2in .35s ease-out both}'+
+  '.pk2h{font-weight:900;color:#FFE680;font-size:clamp(18px,2.4vh,24px)}.pk2r{display:flex;align-items:flex-end;justify-content:center;gap:14px;flex-wrap:wrap}'+
+  '.pk2c{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}.pk2c b{font-size:clamp(34px,5.4vh,56px);padding:0 .2em;border-radius:.2em}.pk2c i{font-style:normal;margin-top:4px}.pk2c i .tl{font-size:clamp(22px,3vh,30px)}'+
+  '.pk2c.no b{background:#E53935;color:#fff;text-decoration:line-through;text-decoration-thickness:.08em}.pk2c.ok b{background:#FFD400;color:#2A1A00;box-shadow:0 0 0 .07em #fff,0 0 .5em .15em rgba(255,212,0,.9)}.pk2c.ok.on b{animation:pk2z .7s ease-in-out}'+
+  '.pk2a{font-size:clamp(28px,4.4vh,44px);color:#FFE680;align-self:center}.pk2y{font-size:clamp(18px,2.4vh,24px);color:#E8FFE8;font-weight:800;margin-top:2px}'+
+  '#fb.no.pk2s{gap:4px}#fb.no.pk2s .wrow{transform:scale(.8);margin:-12px 0}#fb.no.pk2s .tip,#fb.no.pk2s .sum{font-size:18px}'+
+  '@keyframes pk2in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes pk2z{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';document.head.appendChild(st)})();
 function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;
   f.innerHTML='<h2>'+(info.yours==null?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+(info.yours!=null?'<div class="yo">你 選 的：<s class="en">'+info.yours+'</s></div>':'')+'<div class="tip">✅ 正確：</div>'+wordBoxHTML(info.x||info)+
     '<div class="sum">'+patTxt(info2spec(info.x||info))+'：<b>'+countOf(info2spec(info.x||info)).n+' 個 聲音</b></div>'+(info.tip?'<div class="tip">💡 '+info.tip+'</div>':'')+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';phMark(f.querySelector('.yo s'),[...f.querySelectorAll('.wrow .L')]);
-  const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}
+  const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);{const d=pk2Key(info);if(d&&f.contains(go)){const e=document.createElement('div');e.innerHTML=pk2HTML(d);f.insertBefore(e.firstChild,go);if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');if(!(G&&G.live))await pk2Say(d,f)}}go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}
 /* ── 開始／下一題／結束 ── */
 /* 第六十二次：30 秒 複習 ＝ 拼音 地圖 那 一段 動畫，或 44 音 字卡 主題 的 複習（GREV 的 第一 格 ＝ 'sndN'）*/
 function revPlay(k){const g=GREV[k][0];if(/^sndS\d+$/.test(g))return sndReview(g.slice(3),$('#grevS'));if(/^snd\d+$/.test(g))return sndReview(+g.slice(3),$('#grevS'));return scPlay(SC.findIndex(x=>x.k===g),'step',$('#grevS'))}
@@ -224,7 +271,7 @@ function qKing(){const x=pickW(()=>true),alt=R(near(x,'v',2).concat(near(x,'on',
   (function walk(now){if(G!==me||G.q!==q||G.lock===q)return;if(!t0)t0=now;if(PAUSED)t0+=16;const f=Math.min(1,(now-t0)/dur);env.style.left=(4+f*58)+'%';requestAnimationFrame(walk)})(performance.now());
   const decide=open=>{if(!G||G!==me||G.lock===G.q)return;const ok=open===right;kn.style.transform='translateY('+(open?-1:1)*sl.clientHeight*.36+'px)';gate.classList.add(open?'open':'shut');if(open)env.classList.add('in');else env.classList.add('stop');
     G.kr=G.kr.map(v=>Math.max(5,Math.min(100,v+(ok?8:-10))));B().querySelectorAll('.res').forEach((r,k)=>{r.querySelector('i').style.width=G.kr[k]+'%';const c=ctr(r);fx(ok?'＋8':'－10',c[0]-20,c[1]-30,ok?'#2EE59D':'#FF6B6B')});
-    setTimeout(()=>G===me&&answer(ok,Object.assign(info,{yours:ok?undefined:(open?'⬆ 開門（唸 對 了）':'⬇ 關門（唸 錯 了）')})),window.__PHFAST?1:650)};
+    setTimeout(()=>G===me&&answer(ok,Object.assign(info,{yours:ok?undefined:(open?'⬆ 開門（唸 對 了）':'⬇ 關門（唸 錯 了）'),pk2:!ok&&open&&alt?alt.w:undefined})),window.__PHFAST?1:650)};
   kn.style.touchAction='none';kn.onpointerdown=e=>{if(G.lock===G.q)return;y0=e.clientY;kn.setPointerCapture(e.pointerId)};
   kn.onpointermove=e=>{if(y0==null)return;const lim=sl.clientHeight*.36;off=Math.max(-lim,Math.min(lim,e.clientY-y0));kn.style.transform='translateY('+off+'px)'};
   kn.onpointerup=()=>{if(y0==null)return;y0=null;const lim=sl.clientHeight*.36;if(off<-lim*.6)decide(true);else if(off>lim*.6)decide(false);else{kn.style.transform='';off=0;sl.classList.remove('hint');void sl.offsetWidth;sl.classList.add('hint')}};
@@ -469,4 +516,4 @@ function cvRadar(){const x=pickW(y=>PATS.indexOf(y.pat)>=0),O=SH([x.pat].concat(
   G.hk={ok:()=>rd.querySelector('.blip[data-p="'+x.pat+'"]').click(),no:()=>[].find.call(rd.querySelectorAll('.blip'),b=>b.dataset.p!==x.pat).click()};begin(GM.cvA.T,()=>info);play1(x.c)}
 GM.cvB.q=cvSort;GM.cvB.T=14;GM.cvB.how='字 坐在 輸送帶 上 ➜ 用 手指 把 它 <b>拖 進</b> 對 的 結構 門（子 母 子、子 子 母 子…）';
 GM.cvA.q=cvRadar;GM.cvA.how='只 聽 🔊 ➜ 在 雷達 上 <b>鎖定</b> 對 的 結構 光點（光點 會 一直 飄）';
-window.__phNo=noPage;   /* 量測 用（第七十三次 紅底／金黃底）*/
+window.__phNo=noPage;window.__pk2G=(k,lv)=>{G={cur:GM[k],live:lv?1:0,q:0}};window.__pk2Q=w=>QW.find(y=>y.w===w);window.__pk2S=()=>typeof SND!=='undefined'?SND:null;   /* 第八十九次 量測 用 */   /* 量測 用（第七十三次 紅底／金黃底）*/

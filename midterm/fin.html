@@ -4457,6 +4457,7 @@ var RND={N:10,WMAX:5,
     '.w3 .w3y{font-size:clamp(18px,2.4vh,24px);color:#E8FFE8;font-weight:800;margin-top:.15em}' +
     '.w3 .gls{margin:.1em auto 0}.w3 .w3n .lt b,.w3 .gw.w3n b{background:#2E7DFF;color:#fff;border-radius:.2em;padding:0 .12em}' +
     '.w3nx{min-height:48px;padding:4px 18px;border-radius:14px;border:3px solid #FFD400;background:#2A1A00;color:#FFE680;font-weight:900;font-size:clamp(18px,2.6vh,24px);font-family:inherit;cursor:pointer;margin-left:.4em}' +
+    '.w3.w3s{padding:.15em .4em}.w3.w3s .w3c b{font-size:clamp(24px,3.6vh,40px)}.w3.w3s .w3c i{font-size:clamp(18px,2.4vh,24px)}.w3.w3s .w3h,.w3.w3s .w3y{font-size:clamp(16px,2.1vh,22px)}' +
     '@keyframes w3in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}' +
     '@keyframes w3z{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';
   (document.head || document.documentElement).appendChild(st);
@@ -4489,7 +4490,7 @@ var RND={N:10,WMAX:5,
     make: function (box, o) {
       try {
         if (!box || window.__NOW3) return null;
-        var you = [].slice.call(box.querySelectorAll('.ypv .kwx')).map(function (e) { return e.textContent.replace(/[,.?!]+$/, '').trim(); }).filter(Boolean),
+        var you = [].slice.call(box.querySelectorAll(o.youSel || '.ypv .kwx,.myou .kwx,.vme .kwx')).map(function (e) { return e.textContent.replace(/[,.?!]+$/, '').trim(); }).filter(Boolean),
           CEL = o.cell || '.gw', WOF = o.word || function (g) { var b = g.querySelector('b'); return (b || g).textContent; },
           ok = [].slice.call(box.querySelectorAll(o.okSel || '.gls .kwok')).map(function (e) { var g = e.closest(CEL) || e; return WOF(g).replace(/[,.?!]+$/, '').trim(); }).filter(Boolean);
         /* 縮寫 拆 兩格（Who＋’s）＝ 合 成 一個 */
@@ -4504,6 +4505,8 @@ var RND={N:10,WMAX:5,
         var sb = o.swap === false || !o.right ? null : sib(o, o.right, ok.map(nz));
         return {
           sib: sb, why: why,
+          /* 只 放 ② 不 計時、不 唸（⚡ 現場任務 平板 不 出聲、⚔️ 左右 對戰 自己 有「換 一個 字 再 考」）*/
+          show: function (at) { var slot = document.createElement('div'); slot.className = 'w3 w3s'; slot.innerHTML = h2; if (at && at.parentNode) at.parentNode.insertBefore(slot, at.nextSibling); else box.appendChild(slot); if (o.fit) o.fit(); return slot; },
           run: function (alive, done, nxw) {
             var fin = false, T = 0, end = function (sk) { if (fin) return; fin = true; clearTimeout(T); if (nxw) nxw.innerHTML = ''; done(!!sk); };
             var slot = document.createElement('div'); slot.className = 'w3'; slot.innerHTML = h2;

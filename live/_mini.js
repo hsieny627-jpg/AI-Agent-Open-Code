@@ -6,6 +6,9 @@
    一回合 8 題、每題 有 時間條；答對 愈快 分數 愈高、連擊 加分；答錯 ＝ 1.8 秒 看 正確 答案（逐字 中文）＋ 💡
    一回合 做完（≧ 6 題）＝ 記進 成績（跟 平常 的 遊戲 一樣：正確率、練習次數 ＋1、錯題、經驗值 金幣）；1 秒 內 亂按 超過 一半 ＝ 不算（成績 系統 本來 的 規則）
    沒有 音效（老師 7）。 */
+/* 2026-12-09 第八十九次：② 的「你 的 aunt ＝ 阿姨」中文 ＝ 這 一題 的 字表 找不到 ➜ 從 兩個 年級 小遊戲 題庫 所有 字表 找（逐字 中文 ag；一個 字 取 最 常 用 的 中文）*/
+var LZHD=null;function LZH(w){if(!LZHD){LZHD={};var C={};try{Object.keys(MINIB||{}).forEach(function(g){Object.keys(MINIB[g]||{}).forEach(function(k){((MINIB[g][k]||{}).qs||[]).forEach(function(q){(q.ag||[]).forEach(function(x){if(!x||!x[0]||!x[1]||/\s/.test(x[0]))return;var a=String(x[0]).toLowerCase().replace(/’/g,"'");C[a]=C[a]||{};C[a][x[1]]=(C[a][x[1]]||0)+1})})})})}catch(e){}
+  Object.keys(C).forEach(function(a){var b=Object.keys(C[a]).sort(function(x,y){return C[a][y]-C[a][x]});LZHD[a]=b[0]})}var k=String(w||'').toLowerCase().replace(/’/g,"'"),m=/^([a-z]+)('[a-z]+)$/.exec(k);if(LZHD[k])return LZHD[k];if(m&&LZHD[m[1]]&&LZHD[m[2]])return LZHD[m[1]]+LZHD[m[2]];return ''}   /* 縮寫 I’m ＝ 我＋是 */
 var MINI=(function(){
   var EL=null,B={},G=4,ON=false,T=[],K=0,ORD=['g1','g10','g2','g3','g4','g7','g8','g9'],R=null;
   /* 2026-10-19 第十三次 3(4)：說明 改成 通順 的 一句話；圖示 改成 自己 畫 的 線條 圖示（不用 幼稚 的 emoji） */
@@ -92,7 +95,10 @@ var MINI=(function(){
       var mq=document.getElementById('mq');if(mq&&R.id==='g4')mq.classList.add('go');if(R.id==='g8'&&mq)mq.innerHTML=String(mq.innerHTML).replace('＿＿','<b class="mfill">'+(q.ot?esc(q.ot[0]):'')+'</b>');
       if(R.id==='g10'){var bo=EL.querySelector('.mboss');if(bo){bo.classList.add('hit');bo.querySelector('i').style.width=(R.hp/8*100)+'%';bo.querySelector('b').textContent='❤ '+R.hp+' ／ 8'}}
       later(go,ok&&R.id==='g4'?1000:750)}
-    else{if(fb)fb.innerHTML='<div class="mno">'+(i<0?'⏰ 時間 到':'再 看 一次 正確 答案')+'</div>'+LV.glHTML({ag:q.ag,az:q.az,ae:q.ae,ans:q.ot?q.ot[0]:q.a,h:q.h});later(go,Math.round(2600*SLW()))}
+    else{var w3=null;if(fb){var okT=q.ot?q.ot[0]:q.a,you=i>=0&&b?b.textContent.trim():'';fb.innerHTML='<div class="mno">'+(i<0?'⏰ 時間 到':'再 看 一次 正確 答案')+'</div>'+(you?'<div class="myou">❌ <span>'+LV.diffHTML(you,okT)+'</span></div>':'')+'<div class="miss">'+LV.glHTML({ag:q.ag,az:q.az,ae:q.ae,ans:okT,h:q.h})+'</div>';
+      /* 2026-12-09 第八十九次 C 第二部分：等人 小遊戲 答錯 也 有 ② 🔍 關鍵 在 這裡（平板 不 出聲 ➜ 只 放 ②；有 ② 多 看 1.2 秒）*/
+      try{if(you&&typeof KWM==='function'){KWM(fb.querySelector('.myou span'),fb.querySelectorAll('.miss .gls .gw'));if(window.W3){var ZG={};(q.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});w3=W3.make(fb,{okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||LZH(w)},swap:false});if(w3)w3.show(fb.querySelector('.miss .gls'))}}}catch(e){w3=null}}
+      later(go,Math.round((w3?3800:2600)*SLW()))}
     var bar=document.getElementById('mgbar');if(bar){bar.style.transition='none';bar.style.width=bar.getBoundingClientRect().width+'px'}}
   function go(){R.k++;R.dg=null;if(R.k>=R.qs.length||(R.id==='g10'&&R.hp<=0)){fin();return}show()}
   /* 一回合 結束：星星、答對 幾題、最高 連擊、記進 成績 */

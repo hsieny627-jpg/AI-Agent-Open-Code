@@ -124,7 +124,7 @@ function rev(m){clearTimeout(S.tm);var r=m.r||{},id=S.id,ok=!!(r.ok&&r.ok[id]),s
   /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光（score/_kw.js）*/
   if(!ok&&typeof KWM==='function')KWM(o.querySelector('.myou span'),o.querySelectorAll('.miss .gls .gw'));
   /* 2026-12-09 第八十九次 C 第二部分：② 🔍 關鍵 在 這裡（平板 不 出聲、老師 控制 節奏 ➜ 只 放 ②，不 唸、不 換 字）*/
-  if(!ok&&window.W3){var ZG={};(V.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});var w3=W3.make(o,{okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||''},swap:false});if(w3)w3.show(o.querySelector('.miss .gls'))}
+  if(!ok&&window.W3){var ZG={};(V.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});var w3=W3.make(o,{okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||(typeof LZH==='function'?LZH(w):'')},swap:false});if(w3)w3.show(o.querySelector('.miss .gls'))}
   /* 2026-10-20 第十四次：答對 打魔王 ＝ 平板 上 演 你的 武器 特效（照 武器、寵物、5 碼，每一次 不一樣；沒有 聲音） */
   if(ok&&m.game==='boss'&&typeof RPFX!=='undefined'&&S.me&&S.me.st&&S.me.st.eq.h){var bx=o.querySelector('.rbx');if(bx)setTimeout(function(){var R0=bx.getBoundingClientRect();RPFX.attack(bx,{from:{x:R0.width*.15,y:R0.height*.5},to:{x:R0.width*.85,y:R0.height*.35},w:S.me.st.eq.w,id:S.id,p:S.me.st.eq.p,quick:true,noNum:true})},150)}
   now(ok?'✔ 答對了！👀 看 大螢幕':'📌 看 正確 答案','ok');
