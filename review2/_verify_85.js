@@ -86,16 +86,16 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     await p.waitForURL(/test\.html\?f=post&back=3&ids=40201/, { timeout: 5000 }).catch(() => ok(0, tag + ' 玩過 闖關 沒有 去 後測：' + p.url()));
     /* ⑨ 大廳：25 題 做完 */
     await p.goto(U + 'index.html'); await p.waitForTimeout(500); await fake();
-    await p.evaluate(() => { localStorage.clear(); localStorage.setItem('r2t:pre:40202', '1'); localStorage.setItem('r2t:pre:40203', '1'); localStorage.setItem('r2st:40202', '1');
+    await p.evaluate(() => { localStorage.clear(); localStorage.setItem('r2t2:pre:40202', '1'); localStorage.setItem('r2t2:pre:40203', '1'); localStorage.setItem('r2st:40202', '1');
       scQAdd({ id: '40203', set: 'g4gm_r2-x25', m: 'g', qs: [[1]], raw: 90, u: 'u1', t: Date.now(), part: 9 }); scQAdd({ id: '40202', set: 'g4gm_r2-x25', m: 'g', qs: [[1]], raw: 90, u: 'u2', t: Date.now() }); });
     await p.waitForTimeout(3200);
     ok(await p.evaluate(() => !!localStorage.getItem('r2x:40202') && !localStorage.getItem('r2x:40203') && !!(__MEM.rooms && __MEM.rooms['9402'].r2x && __MEM.rooms['9402'].r2x['40202'])), tag + ' 25 題 做完 沒有 記 下來（或 做 一半 也 記）');
     ok(await p.isVisible('#r2x85'), tag + ' 短文＋闖關 都 做完 沒有 問 後測');
     ok(await p.evaluate(() => (r => r.bottom <= innerHeight && r.height >= 60)(document.getElementById('r2x85go').getBoundingClientRect())), tag + ' 後測 按鈕 超出 或 太 小');
     await p.click('#r2x85go'); await p.waitForURL(/test\.html\?f=post&back=2&ids=40202/, { timeout: 4000 }).catch(() => ok(0, tag + ' 大廳 沒有 去 後測：' + p.url()));
-    /* ③ 前後測 錄音 維持 70／30 ＋ 規則 4＋1 */
+    /* ③ 前後測 錄音 80／20（第八十八次）＋ 規則 4＋1 */
     await p.goto(U + 'test.html?f=pre'); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => /0\.7 \* s\.pron \+ 0\.3 \* s\.inton/.test(document.documentElement.innerHTML)), tag + ' 前後測 錄音 不是 70／30（前測 已經 用 70／30）');
+    ok(await p.evaluate(() => /0\.8 \* s\.pron \+ 0\.2 \* s\.inton/.test(document.documentElement.innerHTML)), tag + ' 前後測 錄音 不是 80／20（第八十八次 老師：前後測 也 80／20）');
     await p.evaluate(() => RULES.show('test', 2, () => {})); await p.waitForFunction(() => !document.getElementById('rok').disabled, null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700);
     ok(await p.evaluate(() => document.querySelectorAll('.rli').length === 5 && (r => r.bottom <= innerHeight + 1)(document.getElementById('rok').getBoundingClientRect())), tag + ' 前後測 規則 不是 5 條 或〔懂了〕超出');
     /* ⑩ 老師 專區 */

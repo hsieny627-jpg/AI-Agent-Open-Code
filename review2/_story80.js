@@ -155,9 +155,9 @@ window.pickGo = function () { var me = this, a = arguments; if (ST.__r) return _
 /* ── 第八十次（老師 問：第一次 進來 自動 做 前測＋問卷）：QR 網址 帶 ?pre=1 才 開（老師 在 qr.html 可以 關）──
  * 選 單字 以前 先 看 這 一位（兩位）做過 前測 沒有：這 台 平板 記得 或 Firebase 有 ＝ 做過；沒 做過 ＝ 去 test.html?f=pre，做完 自動 回來 接著 選 單字。 */
 var R2PRE = /[?&]pre=1/.test(location.search);
-function preDone(id, cb) { try { if (localStorage.getItem('r2t:pre:' + id)) { cb(1); return; } } catch (e) {}
+function preDone(id, cb) { try { if (localStorage.getItem('r2t2:pre:' + id)) { cb(1); return; } } catch (e) {}
   if (!(window.LDB && LDB.on())) { cb(0); return; } var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; cb(0); } }, 2500);
-  LDB.get('rooms/9' + id.slice(0, 3) + '/r2t/' + id + '/pre').then(function (v) { if (fin) return; fin = 1; clearTimeout(t); cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
+  LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/pre').then(function (v) { if (fin) return; fin = 1; clearTimeout(t); cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
 var _pickGo80 = window.pickGo;
 window.pickGo = function () { var me = this, a = arguments;
   if (!R2PRE || ST.__g) return _pickGo80.apply(me, a); ST.__g = 1;

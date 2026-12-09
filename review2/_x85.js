@@ -21,7 +21,7 @@
     try { if (r && r.set === 'g4gm_r2-x25' && !r.part && ok(r.id)) { var id = r.id;
       try { localStorage.setItem('r2x:' + id, String(Date.now())); } catch (e) {}
       if (fb()) LDB.set('rooms/9' + id.slice(0, 3) + '/r2x/' + id, Date.now());
-      has('r2t:post:' + id, 'rooms/9' + id.slice(0, 3) + '/r2t/' + id + '/post', function (post) { if (post) return;
+      has('r2t2:post:' + id, 'rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/post', function (post) { if (post) return;
         has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { if (st) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
     return x; };
 })();

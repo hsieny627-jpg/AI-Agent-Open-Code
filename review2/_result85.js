@@ -5,6 +5,17 @@
  *  ② 問卷：6 題 核心 動機（反向 題 先 轉）每 人 平均 ➜ 前後 一樣 算；Cronbach α。
  * 只寫 ES5。 */
 var CL = ['400', '402', '406', '409', '410'], SEL = JSON.parse(localStorage.getItem('r2rcls') || '["402"]'), DT = {}, DQ = {}, STOPS = [];
+/* 第八十八次（老師：每 一班 重新 前後測 甲＋錄音 80／20）：VER 'new' ＝ 重新 一輪（r2t2／r2q2）、'old' ＝ 舊版（r2t／r2q，只 給 老師 看）。
+ * AFTER ＝ 上過 Review 2 才 做 前測 的 班（老師：410 已經 寫過 短文、幾乎 都 沒 前測）：預設 不 算進 進步 分析（前測 已經 不 是 起點），只 看 現在 程度、標 出來。*/
+var VER = localStorage.getItem('r2rver') === 'old' ? 'old' : 'new', AFTER = ['410'], INCA = localStorage.getItem('r2rinca') === '1';
+function KT() { return VER === 'old' ? 'r2t' : 'r2t2'; } function KQ() { return VER === 'old' ? 'r2q' : 'r2q2'; }
+function isA(i) { return VER === 'new' && !INCA && AFTER.indexOf(String(i).slice(0, 3)) >= 0; }
+function verUI() { var e = $('ver'); if (!e) { e = document.createElement('div'); e.id = 'ver'; e.className = 'ver'; $('cls').parentNode.insertBefore(e, $('st')); }
+  e.innerHTML = '<button class="' + (VER === 'new' ? 'on' : '') + '" onclick="setVer(\'new\')">🆕 重新 一輪（錄音 80／20）</button><button class="' + (VER === 'old' ? 'on' : '') + '" onclick="setVer(\'old\')">📦 舊版（錄音 70／30，只 給 老師 看）</button>' +
+    (VER === 'new' ? '<button class="' + (INCA ? 'on' : '') + '" onclick="setInca()">' + (INCA ? '✅' : '⬜') + ' 410（上過 課 才 前測）也 算進 進步</button>' : '') +
+    '<div class="sm">' + (VER === 'new' ? '📌 410 班 上過 Review 2 才 做 前測：前測 已經 不 是「起點」，預設 不 算進 進步，只 在 表 裡 標 <b>⚠ 上過 課</b>。' : '📦 舊版 只 存 錄音 總分（70／30），不能 改算 80／20，所以 不 跟 新的 一起 算。') + '</div>'; }
+function setVer(v) { VER = v; localStorage.setItem('r2rver', v); verUI(); qa(); load(); }
+function setInca() { INCA = !INCA; localStorage.setItem('r2rinca', INCA ? '1' : '0'); verUI(); paint(); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function $(q) { return document.getElementById(q); }
 function clsUI() { $('cls').innerHTML = CL.map(function (c) { return '<button class="' + (SEL.indexOf(c) >= 0 ? 'on' : '') + '" onclick="tog(\'' + c + '\')">' + c + '</button>'; }).join('') + '<input id="cx" placeholder="別 班（例 403）" onchange="if(/^4\\d\\d$/.test(this.value)){CL.push(this.value);tog(this.value)}">'; }
@@ -12,8 +23,8 @@ function tog(c) { var i = SEL.indexOf(c); if (i >= 0) SEL.splice(i, 1); else SEL
 function load() { var st = $('st'); STOPS.forEach(function (f) { f(); }); STOPS = []; DT = {}; DQ = {};
   if (!LDB.on()) { st.textContent = '📶 雲端 資料庫 沒有 設定（現場任務 的 Firebase），讀不到'; return; }
   if (!SEL.length) { paint(); st.textContent = '👆 選 一個 班'; return; }
-  var got = {}; SEL.forEach(function (c) { ['r2t', 'r2q'].forEach(function (k) { STOPS.push(LDB.poll('rooms/9' + c + '/' + k, 15000, function (v) { got[c + k] = v || {};
-    DT = {}; DQ = {}; SEL.forEach(function (c2) { Object.assign(DT, got[c2 + 'r2t'] || {}); Object.assign(DQ, got[c2 + 'r2q'] || {}); });
+  var got = {}; SEL.forEach(function (c) { [KT(), KQ()].forEach(function (k) { STOPS.push(LDB.poll('rooms/9' + c + '/' + k, 15000, function (v) { got[c + k] = v || {};
+    DT = {}; DQ = {}; SEL.forEach(function (c2) { Object.assign(DT, got[c2 + KT()] || {}); Object.assign(DQ, got[c2 + KQ()] || {}); });
     paint(); st.innerHTML = '✅ 自動 更新 中（每 15 秒）：' + Object.keys(DT).length + ' 人 有 測驗、' + Object.keys(DQ).length + ' 人 有 問卷・' + new Date().toLocaleTimeString(); })); }); }); }
 /* ── 統計 ── */
 function avg(a) { a = a.filter(function (x) { return x != null && !isNaN(x); }); return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : null; }
@@ -43,9 +54,9 @@ function sigTxt(o) { if (o.n < 2 || o.p == null) return '<span class="gy">人數
   return o.p < 0.05 ? (o.md > 0 ? '<span class="ok">✅ 進步 達到 統計 顯著（p ' + (o.p < 0.001 ? '< .001' : '= ' + o.p.toFixed(3).replace(/^0/, '')) + '）</span>' : '<span class="dn">⚠ 顯著 下降（p = ' + o.p.toFixed(3).replace(/^0/, '') + '）</span>') : '<span class="gy">➖ 還 沒有 達到 統計 顯著（p = ' + o.p.toFixed(3).replace(/^0/, '') + '）</span>'; }
 /* ── 12 題 核心 分數（舊 19 題 紀錄 用 TD.keep 對 回 同 一批 題）── */
 function core(r) { if (!r) return null; var ans = r.ans || [], P = { A: 0, B: 0, C: 0, D: 0 }, ds = 0, ok = 0;
-  TD.pre.items.forEach(function (x, j) { var v = r.v === 12 ? ans[j] : ans[TD.keep[j]]; if (v == null || v < 0) { if (x.p === 'D') ds++; return; } ok = 1; P[x.p] += v * x.pts; });
+  TD.pre.items.forEach(function (x, j) { var v = r.v === 12 || r.v === 20 ? ans[j] : ans[TD.keep[j]]; if (v == null || v < 0) { if (x.p === 'D') ds++; return; } ok = 1; P[x.p] += v * x.pts; });
   if (!ok) return null; var tot = P.A + P.B + P.C + P.D; if (ds >= 2) tot = (P.A + P.B + P.C) * 100 / 75; else if (ds === 1) tot = (P.A + P.B + P.C) * 100 / 75 * 0.75 + P.D * 2;
-  return { A: P.A, B: P.B, C: P.C, D: ds >= 2 ? null : P.D, tot: Math.round(tot * 10) / 10, old: r.v !== 12 }; }
+  return { A: P.A, B: P.B, C: P.C, D: ds >= 2 ? null : P.D, tot: Math.round(tot * 10) / 10, old: r.v !== 12 && r.v !== 20 }; }
 function svv(x, a) { var v = a[x.k]; return v == null ? null : (x.rev ? 5 - v : v); }
 var CORE = TSV.filter(function (x) { return !x.po && !x.off; });
 function mot(a) { var v = CORE.map(function (x) { return svv(x, a || {}); }).filter(function (v) { return v != null; }); return v.length >= Math.ceil(CORE.length / 2) ? avg(v) : null; }
@@ -65,7 +76,7 @@ function verdict(o, unit, what) { if (!o || o.n < 2) return '<div class="vd gy">
     '<div>' + sigTxt(o) + '　效果量 dz = <b>' + (o.dz === Infinity ? '∞' : f2(o.dz)) + '</b>（' + sizeTxt(o.dz) + '）　' + o.up + '／' + o.n + ' 人 進步</div>' +
     '<div class="sm">成對 t(' + (o.df || '—') + ') = ' + f2(o.t) + '、95% 信賴 區間 [' + (o.ci ? f1(o.ci[0]) + ', ' + f1(o.ci[1]) : '—') + ']、Wilcoxon 符號 等級 ' + (o.wp == null ? '（不 為 0 的 人 要 6 位 以上 才 算）' : 'z = ' + f2(o.wz) + '、p = ' + o.wp.toFixed(3)) + '</div></div>'; }
 function paint() {
-  var ids = Object.keys(DT).sort(), both = ids.filter(function (i) { return DT[i].pre && DT[i].post; }), C = {}, old = 0;
+  var ids = Object.keys(DT).sort(), both = ids.filter(function (i) { return DT[i].pre && DT[i].post && !isA(i); }), C = {}, old = 0;
   ids.forEach(function (i) { C[i] = { pre: core(DT[i].pre), post: core(DT[i].post) }; if (C[i].pre && C[i].pre.old) old++; });
   both = both.filter(function (i) { return C[i].pre && C[i].post; });
   var T = paired(both.map(function (i) { return C[i].pre.tot; }), both.map(function (i) { return C[i].post.tot; }));
@@ -76,10 +87,10 @@ function paint() {
   $('dmb').innerHTML = both.length ? dumb(both.map(function (i) { return [i, C[i].pre.tot, C[i].post.tot]; }).sort(function (a, b) { return (b[2] - b[1]) - (a[2] - a[1]); }), 100) : '<div class="gy">還 沒有 前後 都 做 的 人</div>';
   var h = '<tr><th>號碼</th><th>前測</th><th>後測</th><th>進步</th><th>進步 %</th><th>前 動機</th><th>後 動機</th><th>動機 %</th></tr>';
   ids.concat(Object.keys(DQ)).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort().forEach(function (i) { var a = (C[i] || {}).pre, b = (C[i] || {}).post, d = a && b ? b.tot - a.tot : null, qa = mot(((DQ[i] || {}).pre || {}).a), qb = mot(((DQ[i] || {}).post || {}).a), dm = qa != null && qb != null ? qb - qa : null;
-    h += '<tr><td>' + esc(i) + '</td><td>' + f1(a && a.tot) + '</td><td>' + f1(b && b.tot) + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : (d > 0 ? '+' : '') + f1(d)) + '</td><td>' + (d == null || !a.tot ? '—' : (d >= 0 ? '+' : '') + f1(d / a.tot * 100) + '%') + '</td><td>' + f2(qa) + '</td><td>' + f2(qb) + '</td><td class="' + (dm > 0 ? 'up' : dm < 0 ? 'dn' : '') + '">' + (dm == null ? '—' : (dm >= 0 ? '+' : '') + f1(dm / qa * 100) + '%') + '</td></tr>'; });
+    h += '<tr' + (isA(i) ? ' class="aft"' : '') + '><td>' + esc(i) + (isA(i) ? '<br><small>⚠ 上過 課</small>' : '') + '</td><td>' + f1(a && a.tot) + '</td><td>' + f1(b && b.tot) + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : (d > 0 ? '+' : '') + f1(d)) + '</td><td>' + (d == null || !a.tot ? '—' : (d >= 0 ? '+' : '') + f1(d / a.tot * 100) + '%') + '</td><td>' + f2(qa) + '</td><td>' + f2(qb) + '</td><td class="' + (dm > 0 ? 'up' : dm < 0 ? 'dn' : '') + '">' + (dm == null ? '—' : (dm >= 0 ? '+' : '') + f1(dm / qa * 100) + '%') + '</td></tr>'; });
   $('tb').innerHTML = h;
   /* 問卷 */
-  var qi = Object.keys(DQ).filter(function (i) { return DQ[i].pre && DQ[i].post; }), mp = [], mq = [];
+  var qi = Object.keys(DQ).filter(function (i) { return DQ[i].pre && DQ[i].post && !isA(i); }), mp = [], mq = [];
   qi.forEach(function (i) { var a = mot(DQ[i].pre.a), b = mot(DQ[i].post.a); if (a != null && b != null) { mp.push(a); mq.push(b); } });
   var M = paired(mp, mq); $('v2').innerHTML = verdict(M, '（1～4）', '😊 英語 學習 動機＋興趣（6 題 平均）');
   var it = CORE.map(function (x) { var a = [], b = []; qi.forEach(function (i) { var u = svv(x, DQ[i].pre.a || {}), v = svv(x, DQ[i].post.a || {}); if (u != null && v != null) { a.push(u); b.push(v); } }); var o = paired(a, b);
@@ -100,7 +111,7 @@ function qa() { var lab = function (x) { var o = (x.o || []).slice(), a = o[0];
     if (x.type === 'ls') return '🎧 聽 句子「<b>' + esc(x.au) + '</b>」選 圖：' + o.map(esc).join('／') + ' ➜ ✅ <b>' + esc(a) + '</b>';
     if (x.type === 'rd') return '📖 ' + esc(x.q) + '（' + esc(x.zh) + '）：' + o.map(esc).join('／') + ' ➜ ✅ <b>' + esc(a) + '</b>';
     if (x.type === 'wr') return '⌨️ 照 規則 打：' + x.tiles.map(esc).join(' ') + ' ➜ ✅ <b>' + esc(x.ans) + '</b>（大寫、空格、句點 各 算 分）';
-    return '🎤 唸 出 句子：<b>' + esc(x.s) + '</b>（發音 70%＋語調 30%）'; };
+    return '🎤 唸 出 句子：<b>' + esc(x.s) + '</b>（' + (VER === 'old' ? '發音 70%＋語調 30%' : '發音 80%＋語調 20%') + '）'; };
   var h = ''; ['pre', 'post'].forEach(function (f) { var M = TD[f]; h += '<div class="qf"><h3>' + (f === 'pre' ? '📝 前測' : '📝 後測') + '（12 題，100 分）</h3><div class="qst">📖 短文：<b>' + esc(M.story.t) + '</b> ' + M.story.s.map(esc).join(' ') + '</div><ol>' +
     M.items.map(function (x) { return '<li><span class="pp">' + x.p + '・' + x.pts + ' 分</span> ' + lab(x) + '</li>'; }).join('') + '</ol></div>'; });
   h += '<div class="qf"><h3>😊 問卷（四點：😄 4 非常 同意、🙂 3 同意、😐 2 不 同意、😟 1 非常 不 同意）</h3><ol>' + TSV.filter(function (x) { return !x.off; }).map(function (x) { return '<li><b>' + esc(x.d) + '</b>' + (x.rev ? '（反向 題：分析 時 5 − 分數）' : '') + (x.po ? '（只有 後測 問）' : '') + '：' + esc(x.t) + '</li>'; }).join('') + '<li>✏️ 想 對 老師 說 的 話（可以 跳過）</li></ol></div>';
@@ -111,4 +122,4 @@ function csv() { var L = [['號碼', '前測(12題)', '後測(12題)', '進步',
     L.push([i, a.tot, b.tot, d, d === '' || !a.tot ? '' : Math.round(d / a.tot * 1000) / 10, a.A, a.B, a.C, a.D, b.A, b.B, b.C, b.D, mot(qa2.a), mot(qb.a)].concat(TSV.filter(function (x) { return !x.off; }).map(function (x) { return svv(x, qa2.a || {}); }), TSV.filter(function (x) { return !x.off; }).map(function (x) { return svv(x, qb.a || {}); }), [qa2.o || '', qb.o || ''])); });
   var s = '﻿' + L.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = 'Review2_前後測_問卷_分析.csv'; document.body.appendChild(a); a.click(); a.remove(); return s; }
-clsUI(); qa(); load();
+clsUI(); verUI(); qa(); load();

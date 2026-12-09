@@ -42,9 +42,9 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
         else { await p.click('#sgo'); await p.waitForFunction(() => /錄好|沒有 聽到|不能|打不開/.test(document.getElementById('sres').textContent), null, { timeout: 20000 }).catch(() => ok(0, tag + ' 錄音 沒有 結果'));
           const t = await p.textContent('#sres'); ok(/錄好/.test(t), tag + ' 錄音：' + t.slice(0, 40)); await p.click('#snext'); await p.waitForTimeout(300); } }
       ok(await p.evaluate(() => !!document.querySelector('#done.on')), tag + ' 做完 沒 到 完成 頁');
-      const r = await p.evaluate(id => JSON.parse(localStorage.getItem('r2t:pre:' + id)), who ? '40215' : '40201');
+      const r = await p.evaluate(id => JSON.parse(localStorage.getItem('r2t2:pre:' + id)), who ? '40215' : '40201');
       ok(r && r.A === 25 && r.B === 25 && r.C >= 19 && r.C < 25 && r.D > 0 && r.D <= 25 && Math.abs(r.tot - Math.round(r.A + r.B + r.C + r.D)) <= 1, tag + ' 分數 不對 ' + JSON.stringify(r && { A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot }));
-      const q = await p.evaluate(id => JSON.parse(localStorage.getItem('r2q:pre:' + id)), who ? '40215' : '40201');
+      const q = await p.evaluate(id => JSON.parse(localStorage.getItem('r2q2:pre:' + id)), who ? '40215' : '40201');
       ok(q && Object.keys(q.a).length === 6 && q.a.int === (who ? 3 : 4) && (who || q.o === '我 喜歡 錄音'), tag + ' 問卷 沒 存 好');
       await p.waitForTimeout(1500); ok((await inScreen(p)).length === 0, tag + ' 完成 頁 超出 畫面');
       ok(/換 🅱 40215|開始 寫 寵物 短文/.test(await p.textContent('#dnext')), tag + ' 完成 頁 下一步 不對');
@@ -65,7 +65,7 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
     await p.evaluate(() => { window.SCID = '40203'; start(1); }); await p.waitForTimeout(500); await p.evaluate(() => { const b = document.getElementById('rok'); if (b) { b.disabled = false; b.click(); } }); await p.waitForTimeout(200);
     ok(/story\.html/.test(p.url()) && await p.evaluate(() => !!document.querySelector('#pick.on')), tag + ' 沒 打勾 也 被 帶 去');
     /* ⑤ 後測：問卷 13 題、跟 前測 比 */
-    await p.evaluate(() => localStorage.setItem('r2t:pre:40209', JSON.stringify({ A: 15, B: 20, C: 15, D: 18, tot: 68 })));
+    await p.evaluate(() => localStorage.setItem('r2t2:pre:40209', JSON.stringify({ A: 15, B: 20, C: 15, D: 18, tot: 68 })));
     await p.goto(U + 'test.html?f=post&ids=40209'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => SVL.length === 9 && ITEMS.length === 12 && ITEMS[0].au === 'turtle'), tag + ' 後測 題目／問卷 不對');
     await p.evaluate(() => { T.ids = ['40209']; T.who = 0; personGo(); T.pts = ITEMS.map(x => x.pts); T.ans = ITEMS.map(() => 1); finish(); }); await p.waitForTimeout(400);

@@ -188,7 +188,7 @@ const res = `<!DOCTYPE html>
 .wrap{padding:84px clamp(10px,2.5vw,36px) 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .bx{width:min(100%,1300px);background:#141C3F;border:2px solid #3A4A86;border-radius:22px;padding:14px 18px}
 .bx h2{text-align:left;margin-bottom:8px}
-.cls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ver{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.ver button{min-height:54px;padding:6px 16px;border-radius:14px;border:2px solid #4A5A9A;background:#1B2550;color:#fff;font-size:20px;font-weight:900;font-family:inherit}.ver button.on{background:#FFD54A;color:#2A1A00;border-color:#FFD54A}.ver .sm{flex-basis:100%;font-size:18px;color:#BFD3FF}tr.aft td{background:rgba(255,213,74,.08)}tr.aft small{color:#FFD54A}
 .cls button{min-height:56px;min-width:84px;border:2px solid #8FA4D8;border-radius:16px;background:#1C2650;color:#fff;font-size:22px;font-weight:900}
 .cls button.on{background:#FFD54A;color:#2A1A00}
 .cls input{min-height:56px;width:9em;font-size:22px;border-radius:16px;border:2px solid #8FA4D8;background:#0E1533;color:#fff;padding:0 10px}

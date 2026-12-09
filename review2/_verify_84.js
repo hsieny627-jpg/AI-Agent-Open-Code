@@ -43,20 +43,20 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     for (let i = 3; i < 6; i++) { await p.click('.face[data-v="3"]'); await p.waitForTimeout(450); }
     await p.click('#svo .big'); await p.waitForTimeout(200); await p.click('#tin .big'); await p.waitForTimeout(300);
     for (let k = 0; k < 3; k++) { const x = await p.evaluate(() => ITEMS[T.ii]); await p.click('.opt[data-w="' + x.o[0] + '"]'); await p.waitForTimeout(550); }
-    ok(await p.evaluate(() => !!(__MEM.rooms && __MEM.rooms['9402'].r2p['40201'].pre.ii === 3)), tag + ' 進度 沒有 存 到 Firebase');
+    ok(await p.evaluate(() => !!(__MEM.rooms && __MEM.rooms['9402'].r2p2['40201'].pre.ii === 3)), tag + ' 進度 沒有 存 到 Firebase');
     await p.reload(); await p.waitForTimeout(600); await p.evaluate(() => RULES.show = (k, n, f) => f()); await p.click('#igo'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => !!document.querySelector('#tst.on') && T.ii === 3 && T.ans.slice(0, 3).join() === '1,1,1'), tag + ' 挑戰 沒有 接著 第 4 題、或 問卷 又 問 一次');
     await toEnd(); ok(await p.isVisible('#done'), tag + ' 前測 沒有 做完');
-    ok(await p.evaluate(() => !localStorage.getItem('r2p:pre:40201') && !(__MEM.rooms['9402'].r2p && __MEM.rooms['9402'].r2p['40201'] && __MEM.rooms['9402'].r2p['40201'].pre)), tag + ' 做完 了 進度 沒有 清掉');
+    ok(await p.evaluate(() => !localStorage.getItem('r2p2:pre:40201') && !(__MEM.rooms['9402'].r2p2 && __MEM.rooms['9402'].r2p2['40201'] && __MEM.rooms['9402'].r2p2['40201'].pre)), tag + ' 做完 了 進度 沒有 清掉');
     ok(/回 Review 2 大廳/.test(await p.textContent('#dnext')), tag + ' 做完 按鈕 不是 回 大廳');
     await p.click('#dnext'); await p.waitForURL(/index\.html/, { timeout: 4000 }).catch(() => ok(0, tag + ' 沒有 回 大廳'));
     await p.evaluate(() => { window.SCID = '40201'; }); await p.waitForTimeout(1200); ok(!(await p.$('#r2pre84')), tag + ' 做過 前測 大廳 還 跳');
     /* ③ 別 台 平板 做過（只有 Firebase）*/
     await p.goto(U + 'test.html?f=pre&back=2&ids=40202'); await fake();
-    await p.evaluate(() => { __MEM.rooms['9402'].r2t = __MEM.rooms['9402'].r2t || {}; __MEM.rooms['9402'].r2t['40202'] = { pre: { tot: 70 } }; sessionStorage.setItem('__mem', JSON.stringify(__MEM)); });
+    await p.evaluate(() => { __MEM.rooms['9402'].r2t2 = __MEM.rooms['9402'].r2t2 || {}; __MEM.rooms['9402'].r2t2['40202'] = { pre: { tot: 70 } }; sessionStorage.setItem('__mem', JSON.stringify(__MEM)); });
     await p.reload(); await p.waitForTimeout(700);
     ok(/已經 做過/.test(await p.textContent('#dmsg')) && await p.isVisible('#done'), tag + ' Firebase 做過 還 要 再 做');
-    ok(await p.evaluate(() => !!localStorage.getItem('r2t:pre:40202')), tag + ' Firebase 做過 沒有 記 在 這 台');
+    ok(await p.evaluate(() => !!localStorage.getItem('r2t2:pre:40202')), tag + ' Firebase 做過 沒有 記 在 這 台');
     /* ④ 寫 短文 存 一半 */
     await p.goto(U + 'story.html'); await p.waitForTimeout(500); await p.evaluate(() => { window.SCID = '40203'; RULES.show = (k, n, f) => f(); });
     await p.click('text=一個人 寫'); await p.waitForTimeout(400);

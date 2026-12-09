@@ -65,10 +65,10 @@
     return r; };
 
   /* 🏁 丙：送出 作品 ➜〔🖼 放上 作品牆〕＝ 還 沒 做 後測 的 人 先 做 後測＋問卷 */
-  function postDone(id, cb) { try { if (localStorage.getItem('r2t:post:' + id)) { cb(1); return; } } catch (e) {}
+  function postDone(id, cb) { try { if (localStorage.getItem('r2t2:post:' + id)) { cb(1); return; } } catch (e) {}
     if (!(window.LDB && LDB.on())) { cb(0); return; } var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; cb(0); } }, 2500);
-    LDB.get('rooms/9' + id.slice(0, 3) + '/r2t/' + id + '/post').then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
-      if (v) try { localStorage.setItem('r2t:post:' + id, JSON.stringify(v)); } catch (e) {} cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
+    LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/post').then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
+      if (v) try { localStorage.setItem('r2t2:post:' + id, JSON.stringify(v)); } catch (e) {} cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
   window.r2Wall = function () { var ids = (ST.ids || []).filter(okId), need = [], k = 0;
     if (!ids.length) { scr('wall'); return; } if (typeof r2Wait === 'function') r2Wait(1);
     var wait = [];   /* 第八十五次（老師）：還 要 25 題 闖關 至少 玩 一次 才 做 後測 */

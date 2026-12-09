@@ -40,7 +40,7 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
     ok(await p.evaluate(() => Object.keys((__MEM.rooms && __MEM.rooms['9402'] && __MEM.rooms['9402'].r2) || {}).length === 1), tag + ' 作品 沒有 放上 作品牆');
     if (mode === 2) ok(await p.evaluate(() => { const k = Object.keys(__MEM.rooms['9402'].r2)[0]; return __MEM.rooms['9402'].r2[k].m.length === 2; }), tag + ' 兩人 作品 沒有 記 兩個 號碼');
     await p.evaluate(() => { __MEM.rooms['9402'].r2['40211'] = { m: ['40211'], c: { pet: 'cat', sx: 'g', nm: 'Amy', pnm: 'Coco', col: 'white', lk: 'fish', cn: 'sing' }, st: 1, sd: 5, mg: 1, ai: 85, t: 1 }; });
-    await p.evaluate(() => ST.ids.forEach(id => localStorage.setItem('r2t:post:' + id, '{"tot":80}')));   /* 第八十四次：做過 後測 ＝ 直接 到 作品牆（沒 做過 ＝ 先 去 後測，_verify_84.js 量）*/
+    await p.evaluate(() => ST.ids.forEach(id => localStorage.setItem('r2t2:post:' + id, '{"tot":80}')));   /* 第八十四次：做過 後測 ＝ 直接 到 作品牆（沒 做過 ＝ 先 去 後測，_verify_84.js 量）*/
     await p.click('text=放上 作品牆'); await p.waitForTimeout(900);
     const hs = await p.$$eval('.heart', x => x.map(h => h.disabled)); ok(hs.length === 2 && hs.filter(x => x).length === 1, tag + ' 作品牆 ❤ 不對：' + JSON.stringify(hs));
     await p.click('.heart:not([disabled])'); await p.waitForTimeout(700); ok(await p.evaluate(() => !!(__MEM.rooms['9402'].r2h && __MEM.rooms['9402'].r2h['40211'] && __MEM.rooms['9402'].r2h['40211']['40230'])), tag + ' ❤ 沒有 存');

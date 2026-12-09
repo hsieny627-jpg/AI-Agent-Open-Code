@@ -2498,7 +2498,7 @@ var REC = (function () {
 <script>/* review2/_test.js — 📝 前測／後測＋😊 動機 問卷 的 畫面（ES5；review2/_test_build.js 塞進 test.html）
  * 網址：test.html?f=pre｜post（&ids=40201,40215&back=1 ＝ 從 短文 頁 自動 帶 過來，做完 回 短文 頁）
  * 順序：每 一個 人 ① 😊 問卷 ➜ ② 🎯 挑戰（A 聽 ➜ B 讀 ➜ C 打 ➜ D 說）➜ 下 一個 人。
- * 成績：g4gm_r2-pre／g4gm_r2-post（m:'g'，20 格 ＝ 每 格 5 分）；Firebase rooms/9班級/r2t/號碼/pre｜post、問卷 rooms/9班級/r2q/號碼/pre｜post（只有 5 碼）。 */
+ * 成績：g4gm_r2-pre／g4gm_r2-post（m:'g'，20 格 ＝ 每 格 5 分）；Firebase rooms/9班級/r2t2/號碼/pre｜post、問卷 rooms/9班級/r2q2/號碼/pre｜post（只有 5 碼）。 */
 var $ = function (s) { return document.querySelector(s); };
 function qp(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; }
 var F = qp('f') === 'post' ? 'post' : 'pre', BACK = qp('back') === '1', BK = qp('back');   /* back：1 ＝ 回 寫 短文、2 ＝ 回 大廳、3 ＝ 回 作品牆（第八十四次）*/
@@ -2538,10 +2538,10 @@ function kpOk() { if (!okId(KP)) { $('#kmsg').textContent = '❌ 5 碼：班級�
   if (KW && KP === T.ids[0]) { $('#kmsg').textContent = '❌ 這 是 第一位 同學 的 號碼'; return; }
   $('#kov').classList.remove('on'); if (KW) { T.ids = [T.ids[0], KP]; introGo(); } else { T.ids = [KP]; if (T.mode === 2) kpAsk(1); else introGo(); } }
 /* ── 第八十四次：做過 的 不 再 做（這 台 平板 或 Firebase）── */
-function tDone(id, cb) { try { if (localStorage.getItem('r2t:' + F + ':' + id)) { cb(1); return; } } catch (e) {}
+function tDone(id, cb) { try { if (localStorage.getItem('r2t2:' + F + ':' + id)) { cb(1); return; } } catch (e) {}
   if (!(/^\d{5}$/.test(id) && window.LDB && LDB.on())) { cb(0); return; } var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; cb(0); } }, 2500);
-  LDB.get('rooms/9' + id.slice(0, 3) + '/r2t/' + id + '/' + F).then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
-    if (v) try { localStorage.setItem('r2t:' + F + ':' + id, JSON.stringify(v)); } catch (e) {} cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
+  LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/' + F).then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
+    if (v) try { localStorage.setItem('r2t2:' + F + ':' + id, JSON.stringify(v)); } catch (e) {} cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
 function backGo() { if (BK === '1') location.replace('story.html?pre=1&res=1'); else if (BK === '2') location.replace('index.html'); else if (BK === '3') location.replace('story.html#wall'); else location.href = F === 'post' ? 'story.html#wall' : 'story.html'; }
 function introGo() { if (T.__ck) return introGo0(); var ids = T.ids, left = [], k = 0;
   ids.forEach(function (id) { tDone(id, function (d) { if (!d) left.push(id); if (++k < ids.length) return; T.__ck = 1;
@@ -2565,16 +2565,16 @@ function personGo() { T.sv = {}; T.si = 0; T.ii = 0; T.ans = []; T.pts = []; T.r
       pToast('✅ 😊 問卷 已經 做過 了 ➜ 直接 🎯 挑戰'); tIntro(); return; }
     if (o && +o.si > 0) { T.sv = o.sv || {}; T.si = Math.min(+o.si, SVL.length - 1); pToast('💾 接著 上次：😊 問卷 第 ' + (T.si + 1) + ' 題'); }
     svGo(); }); }
-/* ── 第八十四次：做 一半 自動 存（每 選 一題 就 存；這 台 平板＋Firebase rooms/9班級/r2p/號碼/pre｜post）──*/
+/* ── 第八十四次：做 一半 自動 存（每 選 一題 就 存；這 台 平板＋Firebase rooms/9班級/r2p2/號碼/pre｜post）──*/
 function pArr(x, n) { var a = []; for (var i = 0; i < n; i++) a[i] = x && x[i] != null ? x[i] : null; return a; }
-function pPath() { var id = me(); return /^\d{5}$/.test(id) && window.LDB && LDB.on() ? 'rooms/9' + id.slice(0, 3) + '/r2p/' + id + '/' + F : ''; }
+function pPath() { var id = me(); return /^\d{5}$/.test(id) && window.LDB && LDB.on() ? 'rooms/9' + id.slice(0, 3) + '/r2p2/' + id + '/' + F : ''; }
 function pSave(st) { var id = me(); if (!okId(id)) return; var o = { si: T.si, sv: T.sv, svd: T.svd ? 1 : 0, ii: T.ii, ans: pArr(T.ans, T.ii), pts: pArr(T.pts, T.ii), wr: pArr(T.wr, T.ii), el: Date.now() - T.t0, st: st || '', t: Date.now() };
-  try { localStorage.setItem('r2p:' + F + ':' + id, JSON.stringify(o)); } catch (e) {} var p = pPath(); if (p) try { LDB.set(p, o); } catch (e) {} }
-function pClear() { var id = me(); try { localStorage.removeItem('r2p:' + F + ':' + id); } catch (e) {} var p = pPath(); if (p) try { LDB.del(p); } catch (e) {} }
-function pLoad(cb) { var id = me(), o = null, q = null; try { o = JSON.parse(localStorage.getItem('r2p:' + F + ':' + id) || 'null'); q = localStorage.getItem('r2q:' + F + ':' + id); } catch (e) {}
+  try { localStorage.setItem('r2p2:' + F + ':' + id, JSON.stringify(o)); } catch (e) {} var p = pPath(); if (p) try { LDB.set(p, o); } catch (e) {} }
+function pClear() { var id = me(); try { localStorage.removeItem('r2p2:' + F + ':' + id); } catch (e) {} var p = pPath(); if (p) try { LDB.del(p); } catch (e) {} }
+function pLoad(cb) { var id = me(), o = null, q = null; try { o = JSON.parse(localStorage.getItem('r2p2:' + F + ':' + id) || 'null'); q = localStorage.getItem('r2q2:' + F + ':' + id); } catch (e) {}
   if (o || q || !pPath()) { cb(o, !!q); return; } var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; cb(null, false); } }, 2500);
-  Promise.all([LDB.get(pPath()), LDB.get('rooms/9' + id.slice(0, 3) + '/r2q/' + id + '/' + F)]).then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
-    if (v[1]) try { localStorage.setItem('r2q:' + F + ':' + id, JSON.stringify(v[1])); } catch (e) {} cb(v[0] || null, !!v[1]); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(null, false); }); }
+  Promise.all([LDB.get(pPath()), LDB.get('rooms/9' + id.slice(0, 3) + '/r2q2/' + id + '/' + F)]).then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
+    if (v[1]) try { localStorage.setItem('r2q2:' + F + ':' + id, JSON.stringify(v[1])); } catch (e) {} cb(v[0] || null, !!v[1]); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(null, false); }); }
 function pToast(t) { var d = document.createElement('div'); d.className = 'r2toast'; d.textContent = t;
   d.setAttribute('style', 'position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:70;background:#FFD54A;color:#2A1A00;font-size:clamp(20px,2.8vh,26px);font-weight:900;padding:10px 22px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:92vw;text-align:center');
   document.body.appendChild(d); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3200); }
@@ -2591,8 +2591,8 @@ function svBack() { if (T.si > 0) { T.si--; svGo(); } }
 function openGo() { scr('svo'); $('#sotxt').value = ''; }
 function svDone() { var o = String($('#sotxt').value || '').slice(0, 200); saveSv(o); T.svd = 1; pSave('t'); tIntro(); }
 function saveSv(o) { var id = me(), rec = { a: T.sv, o: o, n: SVL.length, t: Date.now() };
-  try { localStorage.setItem('r2q:' + F + ':' + id, JSON.stringify(rec)); } catch (e) {}
-  if (/^\d{5}$/.test(id) && window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2q/' + id + '/' + F, rec); }
+  try { localStorage.setItem('r2q2:' + F + ':' + id, JSON.stringify(rec)); } catch (e) {}
+  if (/^\d{5}$/.test(id) && window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2q2/' + id + '/' + F, rec); }
 /* ── ② 🎯 挑戰 ── */
 var PART = { A: ['🎧', 'Listen and choose.', '聽 ➜ 選 圖'], B: ['📖', 'Read and choose.', '讀 短文 ➜ 回答'], C: ['⌨️', 'Type it the right way.', '照 規則 打 句子（大寫、空格、句點）'], D: ['🎤', 'Read it out loud.', '大聲 唸 出 句子'] };
 function tIntro() { scr('tin'); $('#tiwho').textContent = tag(); }
@@ -2645,7 +2645,7 @@ function spStop() { if (SP.busy !== 1) return; SP.busy = 2; $('#sres').innerHTML
   REC.stop(function (r) { var x = ITEMS[T.ii], k = akey(x.s); refOf(k, function (R) { var Fo = []; FOIL.concat(ITEMS.filter(function (i) { return i.type === 'sp' && i !== x; }).map(function (i) { return akey(i.s); })).forEach(function (f) { if (SP.refs[f] && f !== k) Fo.push(SP.refs[f]); });
     var s = REC.score(r, R, { text: x.s.replace(/[’]/g, "'"), foils: Fo }); SP.busy = 0; $('#sgo').disabled = false;
     if (s.silent) { $('#sres').innerHTML = '<div class="rmsg">👂 沒有 聽到 聲音，靠近 平板 再 大聲 一點，再 錄 一次（不 算 次數）</div>'; return; }
-    s.tot = Math.round(0.7 * s.pron + 0.3 * s.inton);   /* 第八十五次：寫 短文 改 80／20，前後測 維持 70／30（前測 已經 用 70／30 做 了，才 能 比）*/
+    s.tot = Math.round(0.8 * s.pron + 0.2 * s.inton);   /* 第八十八次（老師：每 一班 重新 前後測＋前後測 也 80／20）：全網站 一把 尺 ＝ 發音 80％＋語調 20％ */
     SP.tries++; if (!SP.best || s.tot > SP.best.tot) SP.best = s;
     var st = s.tot >= 90 ? '🌟🌟🌟' : s.tot >= 75 ? '🌟🌟' : '🌟';
     $('#sres').innerHTML = '<div class="sdone">✅ 錄好 了 ' + st + '<small>發音 ' + s.pron + '・語調 ' + s.inton + ' ➜ ' + s.tot + ' 分</small></div>';
@@ -2661,16 +2661,16 @@ function sum() { var P = { A: 0, B: 0, C: 0, D: 0 }, dSkip = 0;
   Object.keys(P).forEach(function (k) { P[k] = Math.round(P[k] * 10) / 10; });
   return { A: P.A, B: P.B, C: P.C, D: dSkip >= 2 ? null : P.D, tot: Math.round(tot), dSkip: dSkip }; }
 function finish() { var id = me(), r = sum(), sec = Math.round((Date.now() - T.t0) / 1000);
-  var rec2 = { v: 12, A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot, ds: r.dSkip, ans: T.ans.map(function (v) { return v == null ? -1 : Math.round(v * 100) / 100; }), wr: T.wr.map(function (v, i) { return ITEMS[i].type === 'wr' ? String(v) : ''; }), sec: sec, t: Date.now() };
-  try { localStorage.setItem('r2t:' + F + ':' + id, JSON.stringify(rec2)); } catch (e) {} pClear();
+  var rec2 = { v: 20, w: 80, A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot, ds: r.dSkip, ans: T.ans.map(function (v) { return v == null ? -1 : Math.round(v * 100) / 100; }), wr: T.wr.map(function (v, i) { return ITEMS[i].type === 'wr' ? String(v) : ''; }), sec: sec, t: Date.now() };
+  try { localStorage.setItem('r2t2:' + F + ':' + id, JSON.stringify(rec2)); } catch (e) {} pClear();
   if (/^\d{5}$/.test(id)) {
-    if (window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2t/' + id + '/' + F, rec2);
+    if (window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/' + F, rec2);
     if (typeof scQAdd === 'function' && typeof scLive === 'function' && scLive()) { var ok = Math.round(r.tot / 5), qs = []; for (var i = 0; i < 20; i++) qs.push([i < ok ? 1 : 0, 0, Math.round(sec / 20), 0, i < ok ? 1 : 0, i]);
       scQAdd({ id: id, set: 'g4gm_r2-' + F, name: F === 'pre' ? '📝 Review 2 前測' : '📝 Review 2 後測', m: 'g', qs: qs, raw: r.tot, fix: 0, mp: 0, mw: 0, sec: sec, src: window.SCSRC, dev: window.SCDEV, u: id + F + Date.now().toString(36), t: Date.now() });
       if (typeof scFlush === 'function') try { scFlush(); } catch (e) {} } }
   doneShow(r); }
 function doneShow(r) { scr('done'); $('#dwho').textContent = tag(); var pre = null;
-  if (F === 'post') try { pre = JSON.parse(localStorage.getItem('r2t:pre:' + me()) || 'null'); } catch (e) {}
+  if (F === 'post') try { pre = JSON.parse(localStorage.getItem('r2t2:pre:' + me()) || 'null'); } catch (e) {}
   $('#dsc').textContent = '0'; var n = 0, t = setInterval(function () { n = Math.min(r.tot, n + 2); $('#dsc').textContent = n; if (n >= r.tot) clearInterval(t); }, 25);
   var L = [['A', '🎧 聽', r.A, 25], ['B', '📖 讀', r.B, 25], ['C', '⌨️ 打', r.C, 25], ['D', '🎤 說', r.D, 25]];
   $('#dbars').innerHTML = L.map(function (p) { var pv = pre ? pre[p[0]] : null; return '<div class="bar"><span>' + p[1] + '</span><span class="t">' + (pv != null ? '<i class="pv" style="width:' + Math.round(pv / p[3] * 100) + '%"></i>' : '') + '<i data-w="' + (p[2] == null ? 0 : Math.round(p[2] / p[3] * 100)) + '"></i></span><b>' + (p[2] == null ? '—' : p[2] + '／' + p[3]) + '</b></div>'; }).join('') +
