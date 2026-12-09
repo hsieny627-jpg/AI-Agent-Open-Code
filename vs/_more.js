@@ -281,6 +281,70 @@ function abcTopics() { const ABC = require('../phonics/_abc.js'), H = fs.readFil
 const AZCSS = '.vo.az .vb{padding-left:40px}.vaz{display:inline-flex;align-items:center;gap:.35em}.vazz{display:inline-flex;gap:.1em}.vazz>span{display:inline-flex;flex-direction:column;align-items:center;line-height:1}' +
   '.vazz b{position:relative;font-family:"Noto Sans TC",sans-serif;font-weight:900;border-radius:.25em;padding:.06em .2em;background:#90C2E7;color:#12213A;font-size:.9em}.vazz sup{position:absolute;top:-.35em;right:-.45em;font-size:.5em}' +
   '.vazz small{font-family:"Noto Sans",sans-serif;font-size:max(13px,.38em);opacity:.8;margin-top:.12em}.vazL{font-family:Andika,sans-serif;font-weight:700;font-size:max(26px,1.1em)}';
+/* ════ 第九十三次 A（老師 1 丙）：🗺️ 拼音 地圖 8 階段＋🔤 44 音 10 關 也 進 ⚔️ ════
+ * 只 考 聲音（嚴禁 考 意思、嚴禁 單字 圖）：兩邊 聽 同 一題（ls）➜ 選 拼法／選 字／數 音節。
+ * 🔒 th／s／z 只 差 這 一個 聲音 的 不 一起 當 選項（TWC）；拼法 一樣 的 兩個 音（oo、ow、th）不 一起 出；聲音 碼 一樣（同音字）不 一起 出；每 一題 一定 有 音檔。 */
+function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 'map.html'), 'utf8'), TT = JSON.parse(H.match(/,TT=(\{.*?\}),REALC=/)[1]);
+  Object.assign(TT, { ear: { zh: 'ㄦ', sup: '一', kk: 'ɪr' }, air: { zh: 'ㄦ', sup: 'ㄝ', kk: 'ɛr' }, zh: { zh: 'ʒ', sup: '', kk: 'ʒ' } });   /* ＝ phonics/_map_snd.js 第 7 行 */
+  const S = (() => { const had = 'window' in global, w0 = global.window; if (!had) global.window = {}; try { return require('../phonics/_snd.js'); } finally { if (!had) delete global.window; else global.window = w0; } })();
+  const Q = require('../phonics/_qwords.json');
+  let seed = 93; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }, SH = L => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+  const AU = c => { if (!fs.existsSync(path.join(ROOT, 'phonics', 'au', c + '.mp3'))) { ERR.push('沒有 自然發音 語音：' + c); return null; } return ['../phonics/au/' + c + '.mp3', 1]; };
+  const zt = t => { const o = TT[t] || { zh: t }; return (o.sup || '') + o.zh; };
+  const tok = s => { const r = []; s = s === '0' ? '' : s; while (s) { const m = /^(ch|sh|th|dh|ng|ks|kw|dj)/.exec(s); const k = m && !(m[1] === 'ng' && false) ? m[1] : s[0]; r.push(k); s = s.slice(k.length); } return r; };
+  const zyOf = c => { const [o, v, d] = c.split('-'); return tok(o).concat([v], tok((d || '').replace(/^nk$/, 'ngk'))).filter(Boolean).map(zt).join(' '); };
+  const TWN = x => String(x).replace(/th|ss|zz|s|z/g, '§'), TWC = (a, b) => a !== b && TWN(a) === TWN(b);
+  const SAY = '<div class="vlsn">🔊 🔊</div>', T = {};
+  /* ── 🔤 44 音 10 關（phonics/_snd.js GS）✕ 🟢 基礎（注音＋小 KK＋拼法）／🔵 進階（只有 拼法）── */
+  const TSZ = ['th', 's', 'z'], conf = (a, b) => a === b || (TSZ.indexOf(a.k) >= 0 && TSZ.indexOf(b.k) >= 0) || a.sp.some(s => b.sp.indexOf(s) >= 0) || zt(a.t) === zt(b.t);
+  const spl = x => x.sp.join('／');
+  const face = (x, lv) => '<span class="vaz">' + (lv === 'b' ? '<span class="vazz"><span><b>' + (TT[x.t] || { zh: x.t }).zh + ((TT[x.t] || {}).sup ? '<sup>' + TT[x.t].sup + '</sup>' : '') + '</b><small>/' + ((TT[x.t] || {}).kk || x.t) + '/</small></span></span>' : '') + '<b class="vazL">' + esc(spl(x)) + '</b></span>';
+  const G44 = {};
+  S.GS.forEach((g, gi) => ['b', 'a'].forEach(lv => { const L = g.items.map(k => S.BY[k]), qs = [], rounds = L.length <= 5 ? 2 : 1;
+    for (let r = 0; r < rounds; r++) L.forEach(x => { const P = L.filter(y => !conf(x, y)), out = [x], ok = y => out.every(z => !conf(y, z));
+      SH(P.filter(y => x.cf.indexOf(y.k) >= 0)).forEach(y => { if (out.length < (lv === 'a' ? 3 : 2) && ok(y)) out.push(y); });
+      SH(P).forEach(y => { if (out.length < 4 && ok(y)) out.push(y); });
+      if (out.length < 2) { ERR.push('44 音 選項 不夠：' + x.k); return; }
+      const o = SH(out.slice(1)); o.splice(r % (o.length + 1), 0, out[0]); o.unshift(o.splice(o.indexOf(out[0]), 1)[0]);   /* 正確 答案 放 第一個（⚔️ 自己 會 洗）*/
+      const a = AU(x.au), ex = x.ex && x.ex[1] ? AU(x.ex[1]) : null; if (!a) return;
+      qs.push(mk({ t: '<div class="vask">🎧 聽 這個 聲音 ➜ 選 它 的 拼法</div>' + SAY, o: o.map(y => face(y, lv)), ot: o.map(spl), ls: 1, pk: 'az', f: 'p', gl: [{ au: a, t: [[spl(x), zt(x.t)]] }].concat(ex ? [{ au: ex, t: [[x.ex[2], zt(x.t)]] }] : []),
+        az: zt(x.t) + '（/' + ((TT[x.t] || {}).kk || x.t) + '/）的 拼法 ＝ ' + spl(x) + (x.ex ? '，例 ' + x.ex[2] : ''), ae: spl(x), why: zt(x.t) + ' ＝ ' + spl(x), i: S.ALL.indexOf(x) + 43 * r })); });
+    G44['phs' + g.id + lv] = { nm: (lv === 'b' ? '🟢 基礎' : '🔵 進階') + '｜' + g.n, qs }; }));
+  /* ── 🗺️ 拼音 地圖 8 階段（live/_cr_host.js PMS 的 順序）：聽 ➜ 選 字 ── */
+  const has = c => fs.existsSync(path.join(ROOT, 'phonics', 'au', c + '.mp3'));
+  const QW = Q.filter(x => has(x.c)), sim = (a, b) => (a.c.split('-')[0] === b.c.split('-')[0]) + (a.vc === b.vc) + (a.c.split('-')[2] === b.c.split('-')[2]) + (a.v === b.v) * .5;
+  const pickW = (x, n, pool, pref) => { const c = SH((pool || QW).filter(y => y.w !== x.w && y.c !== x.c && !TWC(y.c, x.c) && (!pref || pref(y)))).sort((p, q) => sim(q, x) - sim(p, x)), out = [];
+    for (const y of c) { if (out.length >= n) break; if (out.every(z => z.c !== y.c && !TWC(z.c, y.c))) out.push(y); } return out; };
+  const wq = (x, d, ask, ix, extra) => mk({ t: '<div class="vask">' + (ask || '🎧 聽 ➜ 選 你 聽到 的 字') + '</div>' + SAY, o: [x.w].concat(d.map(y => y.w)).map(esc), ot: [x.w].concat(d.map(y => y.w)), ls: 1, gl: [{ au: AU(x.c), t: [[x.w, zyOf(x.c)]] }],
+    az: x.w + ' 聽 起來 ＝ ' + zyOf(x.c) + (extra || ''), ae: x.w, why: '再 聽 一次：' + x.w + '（' + zyOf(x.c) + '）', i: ix });
+  const STG = {};
+  { const cvc = QW.filter(x => x.pat === 'CVC' && !x.mg && !x.long && x.on.length === 1 && x.co.length === 1 && x.co[0].length === 1 && x.v.length === 1);
+    STG.phm2 = ['② 🧩 CVC 短 母音 拼讀：聽 ➜ 選 字', cvc.map(x => wq(x, pickW(x, 3, cvc), 0, Q.indexOf(x)))];
+    const cl = QW.filter(x => x.ot.length > 1 || x.ct.length > 1);
+    STG.phm3 = ['③ 👯 子音 群（st、str、nd…）：聽 ➜ 選 字', cl.map(x => wq(x, pickW(x, 3), 0, Q.indexOf(x)))];
+    const dg = QW.filter(x => x.on.concat(x.co).some(p => /^(sh|ch|th|ng|ck|tch|wh)$/.test(p)));
+    STG.phm4 = ['④ 🤝 兩 個 字母 一 個 聲音（sh ch th ng ck）：聽 ➜ 選 字', dg.map(x => wq(x, pickW(x, 3), 0, Q.indexOf(x)))];
+    const lg = QW.filter(x => x.long);
+    STG.phm5 = ['⑤ 🪄 唸 名字 的 母音（magic e、ai ee oa…）：聽 ➜ 選 字', lg.map(x => wq(x, pickW(x, 3), 0, Q.indexOf(x)))];
+    /* ⑥ 音節：聽 ➜ 幾 個 音節（phonics/_map.js SYL／SYL3／SYL4＋一 音節 CVC）*/
+    const src = fs.readFileSync(path.join(ROOT, 'phonics', '_map.js'), 'utf8'), arr = n => eval(new RegExp('const ' + n + '=(\\[\\[.*?\\]\\]);').exec(src)[1]);
+    const sw = w => ['bk_' + w, 'w_c58_' + w, 'w_c55_' + w].filter(has)[0], sy = [], NO = ['1 個', '2 個', '3 個', '4 個'];
+    [[arr('SYL'), 2], [arr('SYL3'), 3], [arr('SYL4'), 4]].forEach(([L, n]) => L.forEach(x => { const c = sw(x[0]); if (!c) { ERR.push('沒有 音節 語音：' + x[0]); return; } const parts = x[1].split('|').map(p => p.replace(/!?=[a-z0-9]+/g, '').replace(/[.~]/g, ''));
+      sy.push(mk({ t: '<div class="vask">🎧 聽 ➜ 有 幾 個 音節（幾 拍）？</div>' + SAY, o: NO.slice(), ot: NO.slice(), ls: 1, gl: [{ au: AU(c), t: [[x[0], x[2]]] }], az: x[0] + ' ＝ ' + parts.join('·') + '：' + n + ' 個 音節', ae: x[0], why: parts.join(' · ') + ' ＝ ' + n + ' 拍', i: sy.length })); }));
+    SH(cvc).slice(0, 8).forEach(x => sy.push(mk({ t: '<div class="vask">🎧 聽 ➜ 有 幾 個 音節（幾 拍）？</div>' + SAY, o: NO.slice(), ot: NO.slice(), ls: 1, gl: [{ au: AU(x.c), t: [[x.w, zyOf(x.c)]] }], az: x.w + ' ＝ 1 個 母音 聲音 ＝ 1 個 音節', ae: x.w, why: x.w + ' ＝ 1 拍', i: 100 + Q.indexOf(x) })));
+    STG.phm6 = ['⑥ 🎵 音節：聽 ➜ 有 幾 個 音節', sy];
+    /* ⑦ 一 個 字母 多 個 聲音：MANY 每 一組＋同 一個 母音 字母、不同 聲音 的 字（hop／hope）*/
+    const MANY = eval(/const MANY=(\[\[[\s\S]*?\]\]\]\]);/.exec(src)[1]), sp = s => s.replace(/!?=[a-z0-9]+/g, '').replace(/[.~|]/g, ''), mn = [];
+    MANY.forEach((g, gi) => { const rs = g[1].filter(r => has(r[1])); rs.forEach((r, ri) => { const d = SH(rs.filter(y => y !== r)).slice(0, 3); if (!d.length) return;
+      mn.push(mk({ t: '<div class="vask">🎧 聽 ➜ 選 你 聽到 的 字（' + esc(g[0].split('，')[0]) + '）</div>' + SAY, o: [sp(r[0])].concat(d.map(y => sp(y[0]))).map(esc), ot: [sp(r[0])].concat(d.map(y => sp(y[0]))), ls: 1, gl: [{ au: AU(r[1]), t: [[sp(r[0]), r[2]]] }],
+        az: sp(r[0]) + '：' + r[2] + '（' + g[0] + '）', ae: sp(r[0]), why: '再 聽 一次：' + sp(r[0]) + '（' + r[2] + '）', i: gi * 10 + ri })); }); });
+    QW.forEach(x => { const d = QW.filter(y => y.v === x.v && y.vc !== x.vc && y.c.split('-')[0] === x.c.split('-')[0] && y.c.split('-')[2] === x.c.split('-')[2] && !TWC(y.c, x.c)); if (!d.length) return;
+      const dd = d.slice(0, 2).concat(pickW(x, 1, QW, y => y.v === x.v && d.indexOf(y) < 0)).slice(0, 3); mn.push(wq(x, dd, '🎧 聽 ➜ 選 字（同 一個 母音 字母 ' + x.v + '，聲音 不 一樣）', 100 + Q.indexOf(x))); });
+    STG.phm7 = ['⑦ 🔀 一 個 字母 多 個 聲音：聽 ➜ 選 字', mn];
+    /* ① 聲音 和 字母（44 音 全部）＝ 10 關 的 基礎 題 混 在 一起（每 個 音 一次）；⑧ 總複習 ＝ ②～⑦ 各 抽＋課本 單字 */
+    const seen = new Set(); STG.phm1 = ['① 🔤 聲音 和 字母（44 音 全部）：聽 ➜ 選 拼法', [].concat(...S.GS.map(g => G44['phs' + g.id + 'b'].qs)).filter(q => !seen.has(q.gl[0].au[0]) && seen.add(q.gl[0].au[0])).map((q, n) => Object.assign({}, q, { i: n }))];
+    STG.phm8 = ['⑧ 🏆 總複習（②～⑦ 混合＋課本 單字）', null]; }
+  return { G44, STG }; }
 /* ════ 主題 清單（新 的 放 在 最 前面）════ */
 /* ════ 🐾 四年級 Review 2（第八十一次 老師 第 6 點：「Review 2 25 題 闖關 要 包含 2 人 左右 對戰」）════
  * 題目 ＝ review2/_bank.json（25 題 闖關 的 題庫，第幾題 ＝ 原本 題號）：🖼 看 圖 選 句子、✂️ 縮寫、I ___ a cat. 填空、🎧 聽 句子 選 圖（兩人 同 一句）。🔓 解碼 題 不 放（另 有 拖曳）。 */
@@ -325,8 +389,12 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   /* 第七十次：自然發音 嚴禁 考 意思 ➜ 看字 找圖、課本 單字 找圖 拿掉；換成 老師 准 的 考法 */
   const pl = phonL(), SL = '🎧 聽力（同 一句）';
   { const Z = abcTopics(), SZ = '🔤 字母 的 聲音 A～Z（9 個 遊戲 ✕ 🟢 基礎／🔵 進階）'; [3, 4].forEach(g => Object.keys(Z).forEach(k => add(g, SZ, k, Z[k].nm, Z[k].qs, AZCSS))); }
+  { const P = phStageTopics(), SM = '🗺️ 拼音 地圖 8 階段（只 考 聲音）', S44 = '🔤 44 音 10 關 ✕ 🟢 基礎／🔵 進階（只 考 聲音）';
+    const mix = [].concat(...['phm2', 'phm3', 'phm4', 'phm5', 'phm6', 'phm7'].map(k => P.STG[k][1].filter((q, n) => n % 4 === 0))).concat(pl.bk);
+    P.STG.phm8[1] = mix.map((q, n) => Object.assign({}, q, { i: n }));
+    [3, 4].forEach(g => { Object.keys(P.STG).sort().forEach(k => add(g, SM, k, P.STG[k][0], P.STG[k][1], k === 'phm1' ? AZCSS : '')); Object.keys(P.G44).forEach(k => add(g, S44, k, P.G44[k].nm, P.G44[k].qs, AZCSS)); }); }
   [3, 4].forEach(g => { add(g, SP, 'phl1', '🎧 聽 ➜ 選 對 的 字（CVC）', pl.l1); add(g, SP, 'phl3', '🎧 聽 ➜ 選 字首／字中／字尾 字母', pl.l3); add(g, SP, 'phbk', '🎧 聽 ➜ 選 課本 單字', pl.bk); add(g, SP, 'phzy', '👀 看 字 ➜ 選 音標', pl.zp, ZYCSS); });
-  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2|phaz)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
+  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2|ph)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
   /* 新 主題：老師看板 題庫（只 可以 接 在 後面：題目 順序 ＝ 資料 順序）*/
   [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd|l3[a-z]|r2[a-z])$/.test(tp.k)) return; if (!/^l3/.test(tp.k)) { tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; } LB['g' + g + 'gm_vs-' + tp.k] = { name: '⚔️ 左右 對戰｜' + tp.nm, qs: tp.qs.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }; }));
   /* 聽力 主題 放 最 前面 */

@@ -955,7 +955,8 @@ function hPrint(){var d=new Date(DATA.now+288e5),dt0=d.getUTCFullYear()+' 年 '+
       '<div class="ca">'+esc(c.aw)+'</div><div class="cl">'+esc(c.l)+'</div><div class="cd">'+dt0+'</div></div>'}).join('');
   window.print()}
 /* 題庫：三、四年級共用的（Review 1 遊戲）存成 g*r1_… */
-function bankOf(set){var mx=/^g(\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set);if(mx)return BANK['g'+mx[1]+'gm_'+mx[2]]||null;var m=/^g(\\d)gm_vs-([sr])(.+)$/.exec(set);if(m)return BANK['g'+m[1]+'gm_'+m[3]]||BANK['g*r1_'+m[3]]||null;   /* 第五十五次 第 7 點：⚔️ 左右 對戰 用 某個 主題 ＝ 原本 那個 遊戲 的 題庫 */
+function bankOf(set){var mo=/^g([34])gm_vs-o(.+)$/.exec(set);if(mo)return bankOf('g'+(mo[1]==='3'?4:3)+'gm_vs-'+mo[2]);   /* 第九十三次 H：別的 年級 的 題目 ＝ 換回 那 一個 年級 的 題庫 */
+  var mx=/^g(\\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set);if(mx)return BANK['g'+mx[1]+'gm_'+mx[2]]||null;var m=/^g(\\d)gm_vs-([sr])(.+)$/.exec(set);if(m)return BANK['g'+m[1]+'gm_'+m[3]]||BANK['g*r1_'+m[3]]||null;   /* 第五十五次 第 7 點：⚔️ 左右 對戰 用 某個 主題 ＝ 原本 那個 遊戲 的 題庫 */
   return BANK[set]||BANK[String(set).replace(/^g\\d/,'g*')]||null}
 function qOf(k){var a=k.split('#'),b=bankOf(a[0]);return b&&b.qs[+a[1]]?{set:b,q:b.qs[+a[1]]}:null}
 function kn(q){return q.kn||KN[q.k]||''}
@@ -973,7 +974,7 @@ function play(url,text,cb){var done=false,fin=function(){if(!done){done=true;if(
   if(!url){tts();return}
   try{var a=new Audio(url);AEL=a;a.onended=fin;a.onerror=function(){if(AEL===a)tts()};var pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(AEL===a)tts()});setTimeout(fin,8000)}catch(e){tts()}}
 function stopSnd(){try{speechSynthesis.cancel()}catch(e){}if(AEL){try{AEL.pause()}catch(e){}AEL=null}}
-function lsn(q){play(q.al,q.say)}
+function lsn(q){play(q.al,q.say,q.al2?function(){setTimeout(function(){play(q.al2,'')},500)}:null)}   /* 第九十三次：兩個 字 的 題（開頭 一樣 嗎）＝ 先 唸 第 1 個 再 唸 第 2 個 */
 /* 正確答案：每一個英文字正下方是中文（第三批 四-3 (3)） */
 function ansHTML(q){if(!q.ae)return '';return '<div class="sans" id="sans">'+q.ag.map(function(x){return '<span><b>'+esc(x[0])+'</b><i>'+(x[1]?esc(x[1]):'&nbsp;')+'</i></span>'}).join('')+'</div>'+(q.az?'<div class="saz">'+esc(q.az)+'</div>':'')}
 /* 唸 3 次：每唸一次，英文放大＋變亮一次（第三批 四-3 (2)） */

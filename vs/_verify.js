@@ -149,8 +149,16 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
     small: [].filter.call(document.querySelectorAll('[data-vsm],[data-vtp],[data-vqs]'), b => b.getBoundingClientRect().height < 48).length, tp: document.querySelectorAll('[data-vtp]').length, qs: [].map.call(document.querySelectorAll('[data-vqs]'), b => b.textContent).join(), txt: document.body.innerText }));
   ok(md.b.join() === 'e*,c' && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /10 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
   await h.click('[data-vsm="c"]'); await h.waitForTimeout(100); await h.click('[data-vsm="e"]'); await h.waitForTimeout(100); await h.click('[data-vqs="12"]'); await h.waitForTimeout(100);
+  /* 第九十三次 H：〔三年級 的 題目〕〔四年級 的 題目〕兩顆；三年級 班 選 四年級 ➜ 主題 換成 四年級 的、有 ⚠ 提醒、cfg.tg＝4；換 回 三年級 */
+  const tg = async () => h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vtg]'), b => b.getAttribute('data-vtg') + (b.classList.contains('on') ? '*' : '')).join(), tp: [].map.call(document.querySelectorAll('[data-vtp]'), b => b.getAttribute('data-vtp')), warn: !!document.querySelector('.vtgn'), small: [].filter.call(document.querySelectorAll('[data-vtg]'), b => b.getBoundingClientRect().height < 48).length }));
+  const t3 = await tg(); ok(t3.b === '3*,4' && !t3.warn && !t3.small, tag + ' 三年級 班 一開始 不是〔三年級 的 題目〕 ' + JSON.stringify(t3).slice(0, 200));
+  await h.click('[data-vtg="4"]'); await h.waitForTimeout(150); const t4 = await tg();
+  ok(t4.b === '3,4*' && t4.warn && t4.tp.indexOf('rd') >= 0 && t3.tp.indexOf('rd') < 0, tag + ' 選〔四年級 的 題目〕主題 沒有 換 ' + JSON.stringify({ b: t4.b, w: t4.warn, n: t4.tp.length }));
+  await h.click('[data-vtp="phm2"]'); await h.waitForTimeout(100);
+  ok(await h.evaluate(() => vsTg() === 4 && CRS.vtp === 'phm2'), tag + ' 四年級 的 題目 沒有 選到');
+  await h.click('[data-vtg="3"]'); await h.waitForTimeout(150); ok(await h.evaluate(() => vsTg() === 3 && CRS.vtp === ''), tag + ' 換 回 三年級 主題 沒有 清掉');
   await h.click('#crstart'); await h.waitForTimeout(800);
-  const cr = dget('/rooms/0304/cr'); ok(cr && cr.on && cr.set === 'vs' && cr.vm === 'e' && cr.qs === 12 && cr.tp === '' && cr.d === 600000 && !cr.qk, tag + ' Firebase cr 不對 ' + JSON.stringify(cr));
+  const cr = dget('/rooms/0304/cr'); ok(cr && cr.on && cr.set === 'vs' && cr.vm === 'e' && cr.qs === 12 && cr.tp === '' && cr.tg === 3 && cr.d === 600000 && !cr.qk, tag + ' Firebase cr 不對 ' + JSON.stringify(cr));
   ok(/vs\/index\.html\?live=0304/.test(await h.evaluate(() => taskURL())), tag + ' QR 網址 不是 vs 頁');
   /* 平板：從 現場任務 的 g3mid 頁 也 會 自己 跳 過來 */
   const t = await ctx.newPage(); t.on('pageerror', e => errs.push('平板 ' + e.message));
@@ -189,11 +197,12 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await ctx.close(); }
 
 /* 2026-12-03 第七十次：🎧 聽力（同 一句）＋自然發音 新 考法 */
-async function listenTest(br, vp, room, tp) { const tag = vp.join('×') + ' ' + room + ' 🎧 ' + tp;
+async function listenTest(br, vp, room, tp, tg) { const tag = vp.join('×') + ' ' + room + ' 🎧 ' + tp + (tg ? ' 〔' + tg + ' 年級 的 題目〕' : '');
   const ctx = await ctxOf(br, vp), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   const A = room.slice(1) + '01', B = room.slice(1) + '02';
-  await p.addInitScript(INIT, { u: URL0, ids: [A, B], cr: { on: 1, t: 1, set: 'vs', vm: 'e', d: 600000, left: 600000, tp, qs: 15 }, hist: {} });
+  await p.addInitScript(INIT, { u: URL0, ids: [A, B], cr: { on: 1, t: 1, set: 'vs', vm: 'e', d: 600000, left: 600000, tp, qs: 15, tg: tg || 0 }, hist: {} });
   await p.addInitScript(() => { window.__VSLSNSLOW = 1; });
+  const scr = []; p.on('request', r => { if (/\/vs\/t\/\d_/.test(r.url())) scr.push(r.url().replace(/.*\/t\//, '')); });
   await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(120); await p.click('#vok');
   await p.waitForFunction(() => { const S = VS.st(); return S && S.cur && S.cur.wait; }, null, { timeout: 8000 }).catch(() => {});
@@ -203,19 +212,22 @@ async function listenTest(br, vp, room, tp) { const tag = vp.join('×') + ' ' + 
   ok(w.vm === 'c', tag + ' 聽力 沒有 變成 同 一題 ' + w.vm); ok(w.wait && w.sp && w.wt >= 4, tag + ' 一開始 沒有 大 喇叭／選項 沒有 先 鎖住 ' + JSON.stringify(w));
   ok(w.pick == null, tag + ' 還在 唸 就 可以 選'); ok(w.same && w.ord, tag + ' 兩邊 不是 同一句／選項 位置 一樣'); ok(!w.ov.length, tag + ' 大 喇叭 蓋到 ' + w.ov.slice(0, 3).join('、'));
   /* 第九十二次：🔤 字母 的 聲音 ── 選項（注音 方塊＋字母）不 超出 按鈕、按鈕 不 超出 自己 那 一半；基礎 有 注音＋KK、進階 沒有 */
-  if (/^phaz/.test(tp)) { const z = await p.evaluate(() => { const o = []; [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
+  if (/^ph(az|s|m1)/.test(tp)) { const z = await p.evaluate(() => { const o = []; [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
       document.querySelectorAll('#h' + k + ' .vb').forEach(b => { const r = b.getBoundingClientRect(); if (r.left < h.left - 1 || r.right > h.right + 1 || r.bottom > h.bottom + 1) o.push(k + ' 按鈕 超出 一半');
         b.querySelectorAll('.vaz,.vazL').forEach(e => { const c = e.getBoundingClientRect(); if (c.right > r.right + 1 || c.left < r.left - 1) o.push(k + ' 字 超出 按鈕 ' + b.innerText.replace(/\s+/g, ' ')); }); }); });
       return { o, zz: document.querySelectorAll('#h0 .vazz').length, kk: document.querySelectorAll('#h0 .vazz small').length, fs: Math.min.apply(null, [].map.call(document.querySelectorAll('.vazL'), e => parseFloat(getComputedStyle(e).fontSize)).concat([99])) }; });
-    z.o.forEach(x => ok(false, tag + ' ' + x)); const bs = /b$/.test(tp), sm = /phazs/.test(tp);
+    z.o.forEach(x => ok(false, tag + ' ' + x)); const bs = /b$/.test(tp) || tp === 'phm1', sm = /phazs/.test(tp);
     if (!sm) { ok(bs ? z.zz >= 2 && z.kk >= 2 : z.zz === 0, tag + (bs ? ' 基礎 沒有 注音／KK ' : ' 進階 出現 注音 ') + JSON.stringify(z)); ok(z.fs >= 24, tag + ' 字母 太 小 ' + z.fs); } }
   const bk = await p.evaluate(() => VS.bk().length);
-  if (/^(lis|phl1|phl3|phbk|phaz.*)$/.test(tp)) ok(await p.evaluate(() => VS.bk().every(q => q.ls)), tag + ' 不是 每 一題 都 是 聽力');
+  if (/^(lis|phl1|phl3|phbk|phaz.*|phm\d|phs.*)$/.test(tp)) ok(await p.evaluate(() => VS.bk().every(q => q.ls)), tag + ' 不是 每 一題 都 是 聽力');
   /* 一回 最多 10 題：第 10 題 公布 完 ＝ 結束、送 成績 */
   for (let i = 0; i < 12; i++) { const ov = await p.evaluate(() => VS.st().over); if (ov) break; await playRound(p, [i % 3 ? 1 : 0, 1]);
     await p.waitForFunction(r => { const S = VS.st(); return S.over || (S.cur && S.cur.rev); }, null, { timeout: 15000 }); await waitNext(p, await p.evaluate(() => VS.st().r)); }
   const e = await p.evaluate(() => ({ over: VS.st().over, r: VS.st().r, end: !!document.querySelector('.vh.endh'), rec: window.__VSREC.map(x => x.set + ':' + x.n) }));
   ok(e.over && e.r === 10 && e.end, tag + ' 10 題 沒有 結束 ' + JSON.stringify(e)); ok(e.rec.length === 2 && e.rec.every(x => /gm_vs-/.test(x) && /:10$/.test(x)), tag + ' 成績 不對 ' + e.rec.join(' '));
+  /* 第九十三次 H：別的 年級 的 題目 ＝ 載入 t/那個年級_主題.js、成績 ＝ 自己 年級＋vs-o主題 */
+  const g0 = +room.charAt(1); ok(scr.indexOf((tg || g0) + '_' + tp + '.js') >= 0, tag + ' 載入 的 題目 檔 不對 ' + scr.join(' '));
+  ok(e.rec.every(x => x.indexOf('g' + g0 + 'gm_vs-' + (tg && tg !== g0 ? 'o' : '') + tp + ':') === 0), tag + ' 成績 代號 不對 ' + e.rec.join(' '));
   ok(bk >= 10, tag + ' 題目 不夠 10 題 ' + bk); ok(!errs.length, tag + ' 程式 錯誤 ' + errs.slice(0, 2).join('｜'));
   await ctx.close(); }
 
@@ -276,10 +288,15 @@ async function dragTest(br, vp, room) { const tag = vp.join('×') + ' ' + room +
   }
   for (const [vp, cl, tp] of [[[1024, 768], '0304', 'lis'], [[768, 1024], '0402', 'lis'], [[1920, 1080], '0304', 'phl3'], [[1024, 768], '0402', 'phbk'],
     /* 第九十二次：🔤 字母 的 聲音 18 個 主題 */ ...['p1', 'i1', 's1', 'p2', 'i2', 's2', 'p3', 'i3', 's3'].map((id, j) => [[[1024, 768], [768, 1024], [1920, 1080]][j % 3], j % 2 ? '0402' : '0304', 'phaz' + id + 'b']).concat(['p1', 'i1', 's1', 'p2', 'i2', 's2', 'p3', 'i3', 's3'].map((id, j) => [[[768, 1024], [1920, 1080], [1024, 768]][j % 3], j % 2 ? '0304' : '0402', 'phaz' + id + 'a']))].filter(x => !ONLY || x[2].indexOf(ONLY) === 0)) await listenTest(br, vp, cl, tp);
+  /* 第九十三次 A：🗺️ 拼音 地圖 8 階段＋🔤 44 音 10 關 ✕ 基礎／進階；H：三年級 班 玩 四年級 的 題目、四年級 班 玩 三年級 的 */
+  const VP3 = [[1024, 768], [768, 1024], [1920, 1080]], NEW = ['phm1', 'phm2', 'phm3', 'phm4', 'phm5', 'phm6', 'phm7', 'phm8'].concat(...['v1', 'v2', 'vr1', 'v3', 'v4', 'vr2', 'va', '3', '4', '5'].map(id => ['phs' + id + 'b', 'phs' + id + 'a']));
+  for (const [j, tp] of NEW.entries()) if (!ONLY || tp.indexOf(ONLY) === 0) await listenTest(br, VP3[j % 3], j % 2 ? '0402' : '0304', tp);
+  if (!ONLY || ONLY === 'H') { await listenTest(br, [1024, 768], '0304', 'phm2', 4); await listenTest(br, [768, 1024], '0402', 'lis', 3); await listenTest(br, [1920, 1080], '0402', 'phazp1b', 3); }
   if (!ONLY) {
   /* 第七十一次：🔓 拖曳、📖 短文 */ for (const [vp, cl] of [[[1024, 768], '0304'], [[768, 1024], '0402'], [[1920, 1080], '0402']]) await dragTest(br, vp, cl);
   await tablet(br, [1024, 768], '0402', 'e', { tp: 'rd' }); await tablet(br, [768, 1024], '0402', 'c', { tp: 'rd' });
   await tablet(br, [1024, 768], '0402', 'e'); await tablet(br, [1024, 768], '0311', 'e', { solo: 1 }); await loginTest(br);
   for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp); }
+  if (ONLY === 'HOST') for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp);
   await br.close(); srv.close();
   E.forEach(e => console.log('✗ ' + e)); console.log((E.length ? '❌' : '✅') + ' ⚔️ 左右 對戰：' + n + ' 項，' + E.length + ' 個 失敗'); process.exit(E.length ? 1 : 0); })();

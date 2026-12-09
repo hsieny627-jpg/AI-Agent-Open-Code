@@ -258,8 +258,8 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
   /* 2026-12-09 第九十二次：🔤 字母 的 聲音 A～Z（9 個 遊戲 ✕ 基礎／進階）：第幾題 ＝ 音素 phonics/_abc.js 的 A 位置、字首音／異同 ＝ W 位置（只 可以 接 在 後面）*/
   const AB = require('../phonics/_abc.js'), AZN = { p1: '⚔️ 光刃 斬擊', i1: '🧭 星門 羅盤', s1: '🪐 雙星 合體', p2: '🧊 熔冰 寶庫', i2: '🌈 光橋 繪師', s2: '🚂 魔法 列車 轉轍器', p3: '⛏️ 水晶 礦脈', i3: '🎳 星光 保齡球', s3: '🎡 命運 轉輪' },
     AZT = { p: '音素 聽辨', i: '字首音 聽辨', s: '字首音 一樣 嗎' }, AZR = ['Aa～Ll', 'Mm～Zz', 'Aa～Zz'],
-    AQA = AB.A.map(x => ({ k: 'g', kn: '🔤 字母 的 聲音', q: '🔊 ' + x.L.toUpperCase() + x.L, o: [x.L.toUpperCase() + x.L, '（答錯）'], ae: x.L, ag: [[x.L, '']], az: '', au: '../phonics/au/' + x.au + '.mp3' })),
-    AQW = AB.W.map(w => ({ k: 'g', kn: '🔤 字首音', q: '🔊 ' + w.w + '（' + w.zh + '）', o: [w.L.toUpperCase() + w.L, '（答錯）'], ae: w.w, ag: [[w.w, w.zh]], az: w.zh, au: '../phonics/au/' + w.au + '.mp3' }));
+    AQA = AB.A.map(x => ({ k: 'g', kn: '🔤 字母 的 聲音', q: '🔊 ' + x.L.toUpperCase() + x.L, o: [x.L.toUpperCase() + x.L, '（答錯）'], ae: x.L, ag: [[x.L, '']], az: '', au: '../phonics/au/' + x.au + '.mp3', al: '../phonics/au/' + x.au + '.mp3', say: x.L.toUpperCase() + x.L })),   /* 第九十三次 老師 5：錯題 分析 附 題目 的 聲音（al／say ＝ 聽力 題〔🔊 再聽一次〕）*/
+    AQW = AB.W.map(w => ({ k: 'g', kn: '🔤 字首音', q: '🔊 ' + w.w + '（' + w.zh + '）', o: [w.L.toUpperCase() + w.L, '（答錯）'], ae: w.w, ag: [[w.w, w.zh]], az: w.zh, au: '../phonics/au/' + w.au + '.mp3', al: '../phonics/au/' + w.au + '.mp3', say: w.w }));
   [3, 4].forEach(g => Object.keys(AZN).forEach(id => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-az' + id + l, { name: '🔤 自然發音｜字母 的 聲音 ' + AZR[+id[1] - 1] + ' ' + AZT[id[0]] + ' ' + (l === 'b' ? '基礎' : '進階') + '｜' + AZN[id], qs: id[0] === 'p' ? AQA : AQW }))));
   /* 第六十四次：練習 路線 10 關（代號 v1 v2 vr1 v3 v4 vr2 va 3 4 5）＋舊 的 sc0～sc2（只 看 舊 成績）*/
   const SGN = { card: '🃏 聽音 卡牌 對決', bow: '🏹 星弓 神射手', run: '🏃 極速 跑酷 傳送門', beat: '🥁 雷霆 節奏', orb: '🔮 共鳴 水晶', orbit: '🛰️ 軌道 狙擊', jump: '🌋 熔岩 跳躍 總決戰' };
@@ -285,7 +285,10 @@ put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs
 ['g3', 'g4'].forEach(g => put(g + 'gm_lm-l3', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜📗 三年級 第三課', lm: 1, qs: require('../g3l3/_bank.json') }));
 put('g4gm_r2-x25', { name: '🐾 四年級 Review 2｜25 題 闖關（預覽）', qs: require('../review2/_bank.json') });   /* 2026-12-07 第七十九次 */
 /* 2026-12-03 第七十次：⚔️ 左右 對戰 新 主題（🎧 聽力 同 一句、🔤 自然發音 只 用 老師 准 的 考法）＝ vs/_lbank.json（node vs/_build.js 做；題號 只 可以 接 在 後面）*/
-if (fs.existsSync(path.join(ROOT, 'vs', '_lbank.json'))) { const LBK = JSON.parse(fs.readFileSync(path.join(ROOT, 'vs', '_lbank.json'), 'utf8')); Object.keys(LBK).forEach(k => put(k, LBK[k])); }
+if (fs.existsSync(path.join(ROOT, 'vs', '_lbank.json'))) { const LBK = JSON.parse(fs.readFileSync(path.join(ROOT, 'vs', '_lbank.json'), 'utf8')); Object.keys(LBK).forEach(k => put(k, LBK[k]));
+  /* 第九十三次 老師 5：⚔️ 字母 的 聲音（phaz）錯題 分析 附 題目 的 聲音 ＝ al（異同 題 兩個 字 ＝ al＋al2）*/
+  const ABW = require('../phonics/_abc.js').W, abAu = w => { const x = ABW.find(y => y.w === w); return x ? '../phonics/au/' + x.au + '.mp3' : ''; };
+  Object.keys(LBK).filter(k => /_vs-ph(az|m\d|s)/.test(k)).forEach(k => LBK[k].qs.forEach(q => { const ws = q.ae.split(' / '); q.say = q.ae; if (ws.length === 2) { q.al = abAu(ws[0]); q.al2 = abAu(ws[1]); } else q.al = q.au; })); }
 const SC = require('./_calc.js');
 Object.keys(BANK).forEach(k => { if (!SC.cat(k.replace('g*', 'g3')).k) throw new Error('老師看板：題組代號 ' + k + ' 不合規則（score/_calc.js 的 SETRE）'); });
 module.exports = BANK;

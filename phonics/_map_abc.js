@@ -60,7 +60,7 @@ async function azPairSay(S){const p=S.item,A=$('#azpa'),Bv=$('#azpb');if(A)A.cla
 function azEar(S){if(S.z.t!=='s')return earBtn(S.z.t==='p'?S.x.au:S.w.au);const b=H('button','ear','🔊 再 聽 一次（兩 個 字）');b.onclick=()=>azPlay(S);return b}
 function azAsk(S,t){const z=S.z,tl=z.t==='p'?'🔊 聽 一個 聲音 ➜ ':z.t==='i'?'🎧 聽 一個 字 ➜ 它 開頭 的 字母？ ':'👯 聽 兩 個 字 ➜ 開頭 的 聲音 一樣 嗎？ ';
   return '<div class="gq sgask">'+tl+t+(G.combo>=2?'　<span class="scfire">🔥 連對 '+G.combo+'</span>':'')+'</div>'+reTag().replace('剛才 錯 的 字','剛才 錯 的')}
-function azPairHTML(S){const p=S.item,bs=S.l==='b';return '<div class="azpair"><span class="azpw" id="azpa"><em>1</em>🔊'+(bs?'<i>'+p.a.ic+'</i>':'')+'</span><span class="azpw" id="azpb"><em>2</em>🔊'+(bs?'<i>'+p.b.ic+'</i>':'')+'</span></div>'}
+function azPairHTML(S){const p=S.item,bs=S.l==='b';return '<div class="azpair"><span class="azpw" id="azpa"><em>1</em>🔊'+'</span><span class="azpw" id="azpb"><em>2</em>🔊'+'</span></div>'}
 function azGo(S,sec){begin(sec,()=>{if(!G.re&&G.q<(G.N||10)-1){G.azr=G.azr||[];G.azr.push({x:S.item,at:G.q+2})}return azInfo(S,null)});azPlay(S)}
 const AZQ={};
 /* ── 1 ⚔️ 光刃 斬擊（Aa～Ll 音素）：光球 從 下面 拋 上來，手指 劃 過 對 的 那 一顆 ── */
@@ -81,8 +81,9 @@ AZQ.blade=S=>{const {O}=S;B().innerHTML=azAsk(S,'手指 <b>劃 過</b> 對 的 �
     if(run>28){const o=T.find(o=>o.on&&seg(last,p,o));if(o){cut(o);down=null}}last=p};
   A.onpointerup=()=>{if(down&&run<=28)sgMsg('✋ 不是 點，要 用 手指 <b>劃 過去</b>！');down=null};
   addEventListener('resize',fit);G.hk={ok:()=>cut(T.find(o=>o.y===S.x)),no:()=>cut(T.find(o=>o.y!==S.x))};raf=requestAnimationFrame(step);azGo(S,AZI.blade[3])};
+/* 🔒 第九十三次 老師：所有 聽辨 字首音 的 題目 一律 嚴禁 出現 英文 單字 的 圖案（只 能 靠 聽；答對／答錯 頁 才 有 圖）*/
 /* ── 2 🧭 星門 羅盤（Aa～Ll 字首音）：手指 轉 指針，放開 ＝ 打開 那 個 星門 ── */
-AZQ.compass=S=>{const {O}=S,n=O.length,off=-90-(n===2?90:0);B().innerHTML=azAsk(S,'在 羅盤 上 <b>轉</b> 指針，對準 字母 ➜ <b>放開</b>')+(S.l==='b'?'<div class="azpic">'+S.w.ic+'</div>':'')+
+AZQ.compass=S=>{const {O}=S,n=O.length,off=-90-(n===2?90:0);B().innerHTML=azAsk(S,'在 羅盤 上 <b>轉</b> 指針，對準 字母 ➜ <b>放開</b>')+   /* 第九十三次 老師：羅盤 上方 嚴禁 出現 任何 單字 的 圖案 */
   '<div class="sgA azComp" id="sgA" data-real="1"><div class="azdial" id="azdial"><div class="azring"></div>'+O.map((y,i)=>{const a=(off+360*i/n)*Math.PI/180;return '<div class="azgate" data-i="'+i+'" style="left:'+(50+40*Math.cos(a))+'%;top:'+(50+40*Math.sin(a))+'%">'+azFace(y,S.l)+'</div>'}).join('')+
   '<div class="azneedle" id="azn"><i></i></div><div class="azhub">🧭</div></div><div class="sgmsg" id="sgmsg"></div></div>';
   B().appendChild(azEar(S));const A=$('#sgA'),D=$('#azdial'),N=$('#azn'),gs=[...A.querySelectorAll('.azgate')];let ang=off+(n===2?45:180/n),drag=0,moved=0,done=0;
@@ -97,7 +98,7 @@ AZQ.compass=S=>{const {O}=S,n=O.length,off=-90-(n===2?90:0);B().innerHTML=azAsk(
   show();G.hk={ok:()=>pick(O.indexOf(S.x)),no:()=>pick(O.findIndex(y=>y!==S.x))};azGo(S,AZI.compass[3])};
 /* ── 3 🪐 雙星 合體（Aa～Ll 異同）：一樣 ＝ 拖 在 一起 合體；不一樣 ＝ 甩 出 邊界 ── */
 AZQ.planet=S=>{B().innerHTML=azAsk(S,'')+'<div class="sgA azPlan" id="sgA" data-real="1"><div class="azedge l">❌<br>甩 出去<br>＝ 不一樣</div><div class="azedge r">❌<br>甩 出去<br>＝ 不一樣</div><div class="azmid">⭕ 拖 在 一起 ＝ 一樣</div>'+
-  '<div class="azpl p1" id="azpa"><b>1</b><span>🔊</span>'+(S.l==='b'?'<i>'+S.item.a.ic+'</i>':'')+'</div><div class="azpl p2" id="azpb"><b>2</b><span>🔊</span>'+(S.l==='b'?'<i>'+S.item.b.ic+'</i>':'')+'</div><div class="sgmsg" id="sgmsg"></div></div>';
+  '<div class="azpl p1" id="azpa"><b>1</b><span>🔊</span>'+'</div><div class="azpl p2" id="azpb"><b>2</b><span>🔊</span>'+'</div><div class="sgmsg" id="sgmsg"></div></div>';
   B().appendChild(azEar(S));const A=$('#sgA'),P=[$('#azpa'),$('#azpb')];let dr=null,done=0;
   const fin=same=>{if(done||!azLive(S))return;done=1;const ok=same===S.ans;A.classList.add(same?'merge':'fling');const r=P[1].getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2,ok?40:10,ok?'#FFB0F0':'#888');if(ok)sgShake();azEnd(S,ok,same,700)};
   A.style.touchAction='none';
@@ -118,7 +119,7 @@ AZQ.ice=S=>{const {O}=S;B().innerHTML=azAsk(S,'<b>按住</b> 對 的 冰塊 不 
     const rel=()=>{if(hold&&hold.c===c){hold=null;c.classList.remove('hold');c.style.setProperty('--p',0);sgMsg('🧊 要 <b>一直 按住</b>，等 光圈 繞 滿 一圈')}else c.classList.remove('hold')};c.onpointerup=rel;c.onpointercancel=rel});
   G.hk={ok:()=>fin(O.indexOf(S.x)),no:()=>fin(O.findIndex(y=>y!==S.x))};azGo(S,AZI.ice[3])};
 /* ── 5 🌈 光橋 繪師（Mm～Zz 字首音）：從 戰士 畫 光橋 到 浮島 ── */
-AZQ.bridge=S=>{const {O}=S,n=O.length;B().innerHTML=azAsk(S,'從 🦸 戰士 開始 <b>畫 一條 光橋</b> 到 開頭 字母 的 浮島')+(S.l==='b'?'<div class="azpic">'+S.w.ic+'</div>':'')+
+AZQ.bridge=S=>{const {O}=S,n=O.length;B().innerHTML=azAsk(S,'從 🦸 戰士 開始 <b>畫 一條 光橋</b> 到 開頭 字母 的 浮島')+
   '<div class="sgA azSky" id="sgA" data-real="1"><div class="azcloud c1"></div><div class="azcloud c2"></div><svg class="azbr" id="azbr"><polyline id="azpl" points=""/></svg><div class="azhero" id="azh">🦸</div>'+
   O.map((y,i)=>'<div class="azisl" data-i="'+i+'" style="top:'+(10+80*(i+.5)/n-9)+'%">'+azFace(y,S.l)+'<i></i></div>').join('')+'<div class="sgmsg" id="sgmsg"></div></div>';
   B().appendChild(azEar(S));const A=$('#sgA'),hero=$('#azh'),pl=$('#azpl'),is=[...A.querySelectorAll('.azisl')];let pts=null,done=0;
@@ -158,7 +159,7 @@ AZQ.mine=S=>{const {O}=S,k=O.length>=4?3:2,cells=SH([].concat(Array(k).fill(S.x)
     if(y===S.x){r.classList.add('got');got++;$('#azcnt').textContent='💎 '+got+' ／ '+k;sparks(b.left+b.width/2,b.top+b.height/2,22,'#7CF7FF');if(got>=k)fin(true,y)}else{r.classList.add('no');sparks(b.left+b.width/2,b.top+b.height/2,10,'#888');fin(false,y)}};
   rs.forEach((r,i)=>r.onclick=()=>hit(i));G.hk={ok:()=>{cells.forEach((y,i)=>{if(y===S.x)hit(i)})},no:()=>hit(cells.findIndex(y=>y!==S.x))};azGo(S,AZI.mine[3])};
 /* ── 8 🎳 星光 保齡球（Aa～Zz 字首音）：按住 球 往 前 推，球 滾 向 哪 支 瓶 ── */
-AZQ.bowl=S=>{const {O}=S,n=O.length;B().innerHTML=azAsk(S,'按住 🎳 <b>往 前 一推</b>，打 開頭 字母 的 那 支 瓶')+(S.l==='b'?'<div class="azpic">'+S.w.ic+'</div>':'')+
+AZQ.bowl=S=>{const {O}=S,n=O.length;B().innerHTML=azAsk(S,'按住 🎳 <b>往 前 一推</b>，打 開頭 字母 的 那 支 瓶')+
   '<div class="sgA azLane" id="sgA" data-real="1"><div class="azlanes"></div>'+O.map((y,i)=>'<div class="azpin" data-i="'+i+'" style="left:'+(100*(i+.5)/n)+'%">'+azFace(y,S.l)+'<i>🎳</i></div>').join('')+'<div class="azball" id="azball"></div><div class="sgmsg" id="sgmsg"></div></div>';
   B().appendChild(azEar(S));const A=$('#sgA'),ball=$('#azball'),ps=[...A.querySelectorAll('.azpin')];let dn=null,roll=null,done=0;
   const home=()=>{ball.style.transition='';ball.style.left='50%';ball.style.top='86%';ball.style.transform='translate(-50%,-50%)'};home();
@@ -194,9 +195,13 @@ async function azReview(gi,t,root){const me=++TOK,L=azGr(gi).L.map(c=>ABC.BY[c])
   cap.innerHTML='✔ 複習 完 了！按〔▶ 開始〕'}
 /* ── 答對／答錯 頁（綠底 答錯頁＋② 🔍 關鍵 在 這裡＋正確 聲音 唸 兩次）── */
 const okPage0=okPage,noPage0=noPage;
+/* 第九十三次 老師 4：答對頁／錯題頁 點 單字 ＝ 唸 正確 的 發音；點 字母 ＝ 唸 那 個 字母 的 聲音 */
+function azTap(f,info){const w1=info.t==='s'?null:info.au;f.querySelectorAll('.azbig .azw,.azrw').forEach(e=>{if(!w1)return;e.style.cursor='pointer';e.onclick=ev=>{ev.stopPropagation();e.classList.add('say');say(w1).then(()=>e.classList.remove('say'))}});
+  if(info.t==='s')f.querySelectorAll('.azpbw[data-pw]').forEach(e=>{const w=e.dataset.pw==='0'?info.p.a:info.p.b;e.style.cursor='pointer';e.onclick=()=>{e.classList.add('say');say(w.au).then(()=>e.classList.remove('say'))}});
+  f.querySelectorAll('.azf[data-az],.pk2c[data-az]').forEach(e=>{const x=ABC.BY[e.dataset.az];if(!x)return;e.style.cursor='pointer';e.onclick=ev=>{ev.stopPropagation();e.classList.add('say');say(x.au).then(()=>e.classList.remove('say'))}})}
 okPage=function(info){if(!info.az)return okPage0(info);return new Promise(async res=>{if(window.__PHFAST&&!window.__PHFB){res();return}const f=$('#fb');f.className='ok';f.hidden=false;
-  if(info.t==='s'){const p=info.p;f.innerHTML='<h2>✅ 答對了！</h2>'+azPairBig(p);sparks(innerWidth/2,innerHeight/2,24);await azSayPair(f,p,0);await wait(300);f.hidden=true;res();return}
-  const x=ABC.BY[info.L];f.innerHTML='<h2>✅ 答對了！</h2><div class="azbig">'+azFace(x,'b','big')+(info.t==='i'?'<span class="azrw">'+info.wd.ic+' '+azWordHTML(info.wd)+'<small>'+info.wd.zh+'</small></span>':'')+'</div>';sparks(innerWidth/2,innerHeight/2,24);
+  if(info.t==='s'){const p=info.p;f.innerHTML='<h2>✅ 答對了！</h2>'+azPairBig(p);azTap(f,info);sparks(innerWidth/2,innerHeight/2,24);await azSayPair(f,p,0);await wait(300);f.hidden=true;res();return}
+  const x=ABC.BY[info.L];f.innerHTML='<h2>✅ 答對了！</h2><div class="azbig">'+azFace(x,'b','big')+(info.t==='i'?'<span class="azrw">'+info.wd.ic+' '+azWordHTML(info.wd)+'<small>'+info.wd.zh+'</small></span>':'')+'</div>';sparks(innerWidth/2,innerHeight/2,24);azTap(f,info);
   const c=f.querySelector('.azf');if(info.t==='i'){const e=f.querySelector('.azw');e.classList.add('say');await say(info.au);e.classList.remove('say');await wait(200)}c.classList.add('say');await say(x.au);c.classList.remove('say');await wait(300);f.hidden=true;res()})};
 function azPairBig(p){const a=ABC.BY[p.a.L],b=ABC.BY[p.b.L],same=a.k===b.k;return '<div class="azpb">'+[[p.a,a],[p.b,b]].map((q,i)=>'<span class="azpbw" data-pw="'+i+'">'+q[0].ic+' '+azWordHTML(q[0])+'<span class="azpbz">'+azTile(q[1])+'</span></span>').join('<b class="azvs">'+(same?'＝':'≠')+'</b>')+'</div><div class="azvd '+(same?'y':'n')+'">'+(same?'⭕ 一樣：開頭 都 是 '+azZy(a):'❌ 不一樣：'+azZy(a)+' ≠ '+azZy(b))+'</div>'}
 async function azSayPair(f,p,rep,dead){for(const [i,w] of [[0,p.a],[1,p.b]]){if(dead&&dead())return;const e=f.querySelector('[data-pw="'+i+'"]');if(e)e.classList.add('say');await say(w.au);await wait(150);await say(ABC.BY[w.L].au);if(e)e.classList.remove('say');await wait(250)}}
@@ -205,14 +210,14 @@ noPage=function(info){if(!info.az)return noPage0(info);return new Promise(async 
     const a=ABC.BY[p.a.L],b=ABC.BY[p.b.L];key='<div class="pk2" id="pk2"><div class="pk2h">🔍 關鍵 在 這裡</div><div class="pk2r">'+azCell(a,'ok')+'<span class="pk2a">'+(a.k===b.k?'＝':'≠')+'</span>'+azCell(b,a.k===b.k?'ok':'no2')+'</div><div class="pk2y">'+(a.k===b.k?p.a.w+' 和 '+p.b.w+' 開頭 都 是 '+azZy(a)+' ➜ ⭕ 一樣 ✔':p.a.w+' 開頭 '+azZy(a)+'，'+p.b.w+' 開頭 '+azZy(b)+' ➜ ❌ 不一樣 ✔')+'</div></div>'}
   else{const x=ABC.BY[info.L],y=info.yl&&ABC.BY[info.yl];body=(yn?'':'<div class="yo">你 選 的：'+azFace(y,'a','x')+'</div>')+'<div class="tip">✅ 正確：</div><div class="azbig">'+azFace(x,'b','big')+(info.t==='i'?'<span class="azrw">'+info.wd.ic+' '+azWordHTML(info.wd)+'<small>'+info.wd.zh+'</small></span>':'')+'</div>';
     key='<div class="pk2" id="pk2"><div class="pk2h">🔍 關鍵 在 這裡</div><div class="pk2r">'+(y?azCell(y,'no')+'<span class="pk2a">➜</span>':'')+azCell(x,'ok')+'</div><div class="pk2y">'+(y?'你 的 '+azUp(y.L)+' ＝ '+azZy(y)+' ✖ ➜ 這 題 要 '+azUp(x.L)+' ＝ '+azZy(x)+' ✔':'這 題 的 聲音 是 '+azZy(x)+' ＝ '+azUp(x.L)+' ✔')+(info.t==='i'?'（'+info.wd.w+' 開頭 的 聲音）':'')+'</div></div>'}
-  f.innerHTML='<h2>'+(yn?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+body+key+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');
+  f.innerHTML='<h2>'+(yn?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+body+key+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');azTap(f,info);
   const go=$('#fbGo');let sk=false;const first=()=>{go.disabled=false;go.textContent='⏭ 我 懂了';go.onclick=()=>{sk=true;f.hidden=true;res()}};
   if(window.__PHFAST&&!window.__PHFB){f.hidden=true;res();return}
   if(info.t==='s'){for(let r=0;r<2&&!sk;r++){await azSayPair(f,info.p,r,()=>sk);if(r===0&&!sk)first();await wait(380)}}
   else{const x=ABC.BY[info.L],cs=[...f.querySelectorAll('.pk2c.ok')],big=f.querySelector('.azbig .azf');if(info.t==='i'){const e=f.querySelector('.azbig .azw');if(e)e.classList.add('say');await say(info.au);if(e)e.classList.remove('say');await wait(250)}
     for(let r=0;r<2&&!sk;r++){cs.forEach(c=>{c.classList.remove('on');void c.offsetWidth;c.classList.add('on')});if(big)big.classList.add('say');await say(x.au);if(big)big.classList.remove('say');if(r===0&&!sk)first();await wait(420)}}   /* 第九十一次：正確 聲音 唸 兩次＋第 1 次 唸完〔⏭ 我 懂了〕*/
   if(sk)return;go.disabled=false;go.textContent='▶ 繼續';go.onclick=()=>{f.hidden=true;res()}})};
-function azCell(x,c){return '<span class="pk2c '+c+'"><b class="en">'+azUp(x.L)+'</b><i>'+azTile(x)+'</i></span>'}
+function azCell(x,c){return '<span class="pk2c '+c+'" data-az="'+x.L+'"><b class="en">'+azUp(x.L)+'</b><i>'+azTile(x)+'</i></span>'}
 /* 44 音 練習 路線 最 上面：🔤 字母 的 聲音（先 學 這個）*/
 const scRoute0=scRoute;
 scRoute=function(){scRoute0();const h=$('#scRoute');if(!h)return;const g=h.querySelector('.scgh');if(!g)return;const d=document.createElement('div');d.id='azRoute';

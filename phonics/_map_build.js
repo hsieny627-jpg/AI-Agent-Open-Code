@@ -5,7 +5,8 @@ const PH = require('./_ph.js'), PH2 = require('./_ph2.js'), QW = require('./_qwo
 const have = fs.readdirSync(path.join(D, 'au')).map(f => f.replace(/\.mp3$/, ''));
 /* 第六十二次：44 音 字卡 的 聲音（_snd.js：單獨 的 音＋例字）一定 要 在 名單 裡 */
 const SNDA = [], SNDM = require('./_snd.js'); SNDM.ALL.forEach(x => { SNDA.push(x.au, x.ex[1]); x.cf.forEach(k => { if (!SNDM.BY[k]) { console.error('✗ 44 音 容易 搞混 的 音 寫 錯：', x.k, k); process.exit(1); } }); }); SNDA.forEach(a => { if (have.indexOf(a) < 0) { console.error('✗ 44 音 沒有 音檔：', a); process.exit(1); } });
-const AVL = [...new Set(SNDA)].concat(have.filter(c => /^(s_|w_|zy_|bk_|sy_|cv_)/.test(c) || /^([a-z]+|0)-(ae|eh|ih|aa|uh|ai|ee|ii|oa|uu|oo|yu|or|ou|oy|ao|ar|er)(-[a-z]+)?$/.test(c)).filter(c => SNDA.indexOf(c) < 0));   /* 第五十七次：多 ou oy ao ar er */
+const ABCAU = require('./_abc.js').A.map(x => x.au).concat(require('./_abc.js').W.map(w => w.au));   /* 2026-12-09 第九十三次：🔤 字母 的 聲音 的 az_ 字 以前 不 在 名單 ＝ 沒 聲音（insect…）*/
+const AVL = [...new Set(SNDA.concat(ABCAU))].concat(have.filter(c => /^(s_|w_|zy_|bk_|sy_|cv_)/.test(c) || /^([a-z]+|0)-(ae|eh|ih|aa|uh|ai|ee|ii|oa|uu|oo|yu|or|ou|oy|ao|ar|er)(-[a-z]+)?$/.test(c)).filter(c => SNDA.indexOf(c) < 0));   /* 第五十七次：多 ou oy ao ar er */
 const J = a => Array.isArray(a) ? a.join('') : a, C = PH.CONS, V = PH.VOW, V2 = PH2.VOW2, C2 = PH2.CONS2 || {};
 const t = (o, sup) => ({ zh: J(o.zh), sup: sup != null ? sup : (Array.isArray(o.sup) ? '' : o.sup || ''), kk: J(o.kk), ipa: J(o.ipa) });
 const TT = {};

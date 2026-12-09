@@ -14,7 +14,7 @@
     { L: 'e', k: 'eh', au: 's_eh', cf: ['i', 'a'], w: [['egg', 'e.gg', 'az_egg', '蛋', '🥚']] },
     { L: 'f', k: 'f', au: 's_f', cf: ['v', 'h'], w: [['fan', 'f.a.n', 'f-ae-n', '電風扇', '🪭'], ['fox', 'f.o.x', 'az_fox', '狐狸', '🦊'], ['fish', 'f.i.sh', 'az_fish', '魚', '🐟'], ['fun', 'f.u.n', 'f-uh-n', '好玩', '🎉']] },
     { L: 'g', k: 'g', au: 's_g', cf: ['c', 'k', 'd'], w: [['gas', 'g.a.s', 'g-ae-s', '汽油', '⛽'], ['gum', 'g.u.m', 'g-uh-m', '口香糖', '🍬'], ['gift', 'g.i.f.t', 'az_gift', '禮物', '🎁']] },
-    { L: 'h', k: 'h', au: 's_h', cf: ['f'], w: [['hat', 'h.a.t', 'h-ae-t', '帽子', '👒'], ['hot', 'h.o.t', 'h-aa-t', '熱的', '🔥'], ['hop', 'h.o.p', 'h-aa-p', '跳', '🐇']] },
+    { L: 'h', k: 'h', au: 's_h', cf: ['f'], w: [['hat', 'h.a.t', 'az_hat', '帽子', '👒'], ['hot', 'h.o.t', 'az_hot', '熱的', '🔥'], ['hop', 'h.o.p', 'az_hop', '跳', '🐇']] },
     { L: 'i', k: 'ih', au: 's_ih', cf: ['e'], w: [['insect', 'i.n|s.e.c.t', 'az_insect', '昆蟲', '🐛']] },
     { L: 'j', k: 'j', au: 's_j', cf: ['y', 'z'], w: [['jam', 'j.a.m', 'j-ae-m', '果醬', '🍓'], ['jet', 'j.e.t', 'j-eh-t', '噴射機', '✈️'], ['jump', 'j.u.mp', 'j-uh-mp', '跳', '🤸']] },
     { L: 'k', k: 'k', au: 's_k', cf: ['g'], w: [['kid', 'k.i.d', 'k-ih-d', '小孩', '🧒'], ['king', 'k.i.ng', 'k-ih-ng', '國王', '🤴'], ['kite', 'k.i!=ii.t.e~', 'az_kite', '風箏', '🪁'], ['kit', 'k.i.t', 'k-ih-t', '工具組', '🧰']] },

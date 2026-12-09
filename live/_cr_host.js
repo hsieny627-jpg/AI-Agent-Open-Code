@@ -59,7 +59,7 @@ function crShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Ma
 function crStart(){var m=$('#crmsg');if(!crGr()){m.textContent='請 先 選 班';return}var gs=crGs().map(function(g){return g[0]}).filter(function(id){return CRS.gs.indexOf(id)>=0});
   if(!gs.length&&!crX()){m.textContent='② 請 選 遊戲';return}if(crX())CRS.m='self';if(!LDB.on()){m.textContent='📶 現場任務 還沒 設定 Firebase';return}
   var deck=[];if(CRS.m==='sync')gs.forEach(function(id){var B=CD().B[CRS.set][id]||[];crShuf(B.map(function(_,i){return i})).slice(0,8).forEach(function(i){deck.push([id,i])})});
-  var cfg={on:1,t:Date.now(),set:CRS.set,gs:gs,m:CRS.m,q:CRS.m==='sync'?0:-1,deck:deck};if(crX()){cfg.d=crMin()*60000;cfg.left=cfg.d;cfg.fin=0}if(CRS.set==='az')cfg.as=CRS.as||25;if(CRS.set==='pm')cfg.pk=CRS.pk||'srA';if(CRS.set==='vs'){cfg.vm=CRS.vm==='c'?'c':'e';cfg.qs=CRS.vqs||15;cfg.tp=CRS.vtp||''}H.code=LV.room(H.cls);m.textContent='⏳ 開始 中…';
+  var cfg={on:1,t:Date.now(),set:CRS.set,gs:gs,m:CRS.m,q:CRS.m==='sync'?0:-1,deck:deck};if(crX()){cfg.d=crMin()*60000;cfg.left=cfg.d;cfg.fin=0}if(CRS.set==='az')cfg.as=CRS.as||25;if(CRS.set==='pm')cfg.pk=CRS.pk||'srA';if(CRS.set==='vs'){cfg.vm=CRS.vm==='c'?'c':'e';cfg.qs=CRS.vqs||15;cfg.tp=CRS.vtp||'';cfg.tg=vsTg()}H.code=LV.room(H.cls);m.textContent='⏳ 開始 中…';
   if(crX()&&!crLW()&&CRS.set!=='c25'&&CRS.set!=='l34'&&CRS.set!=='pm'&&CRS.set!=='vs'&&crMin()<=10&&!CRS.qgDone){m.textContent='⏳ 找 這一班 最常 錯 的 3 關…';crQG(function(qg){CRS.qgDone=1;crStart();CRS.qgDone=0},1);return}if(crX()&&!crLW()&&CRS.set!=='c25'&&CRS.set!=='l34'&&CRS.set!=='pm'&&CRS.set!=='vs'&&crMin()<=10){cfg.qk=1;cfg.qg=CRS.qg||[]}   /* 第三十八次 C44 ④ B：5／8／10 分鐘 ＝ ⚡ 快速 模式 */
   LDB.must('PUT','rooms/'+H.code+'/cr',cfg,6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}CRS.cfg=cfg;CRS.ended=0;CRS.rv=false;CRS.ans={};CRS.crp={};CRS.lbp={};CRS.t0=Date.now();crPrevB();crRun();scr('hcrr');crPoll();if(cfg.d)crTick()})}
 function crPoll(){if(CRS.stop)CRS.stop();var room=H.code,cfg=CRS.cfg;if(!cfg)return;
@@ -255,14 +255,14 @@ function pmBox(){if(typeof PMV!=='undefined'&&PMV.length){var k0=CRS.pk||'srA';/
   return '🗺️ 選 一個 拼音 地圖 遊戲（照 學習 順序，從 ① 開始）：<div class="pms">'+PMS.map(function(s){return '<div class="pmst"><div class="pmsh"><span class="pmsn">'+s[0]+'</span><b>'+s[1]+'</b><small>🎯 '+s[2]+'</small></div><div class="pmg">'+s[3].map(one).join('')+'</div></div>'}).join('')+
    '</div>每 一個 學生 題目 都 不一樣。<b>時間 到 準時 結束</b>，答了 幾題 就 送 幾題 ➜ 排行榜 先 比 <b>💯 正確率</b>。'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pmk]');if(!b)return;CRS.pk=b.getAttribute('data-pmk');crDraw()});
-function vsBox(){var m=CRS.vm==='c'?'c':'e',qs=CRS.vqs||15,g=String(H.cls||'').charAt(0)==='4'?4:3,TL=(typeof VSTL!=='undefined'&&VSTL[g])||[],tp=CRS.vtp||'';
+function vsBox(){var m=CRS.vm==='c'?'c':'e',qs=CRS.vqs||15,g=String(H.cls||'').charAt(0)==='4'?4:3,tg=vsTg(),TL=(typeof VSTL!=='undefined'&&VSTL[tg])||[],tp=CRS.vtp||'';
   if(tp&&!TL.some(function(x){return x.k===tp}))tp=CRS.vtp='';
   var D=[['e','🎯 各自 闖關 PK','左右 題目 不一樣、正確 答案 也 不一樣 ➜ 偷看 沒有 用；兩 人 是 對手 ➜ 不會 想 告訴 對方','✅ 建議'],
    ['c','🔒 同 一題','同 一題、選項 位置 不同；按了 只 顯示 🔒，兩 人 都 答完 才 一起 公布','程度 差不多 的 兩 人']];
   var sec={};TL.forEach(function(x){(sec[x.sec]=sec[x.sec]||[]).push(x)});
   return '<div class="sbox crxb"><h2><b class="sn">2</b> ⚔️ 左右 對戰：選 模式</h2><div class="vsmode">'+D.map(function(x){return '<button data-vsm="'+x[0]+'" class="vsmb'+(m===x[0]?' on':'')+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><em>'+x[3]+'</em></button>'}).join('')+'</div>'+
    '<div class="note big2">兩 人 一台 iPad：左半 ＝ 坐 左邊 的 人、右半 ＝ 坐 右邊 的 人（也 可以 一個 人）。兩 人 都 答完 才 公布；答錯 的 題目 等一下 換 一題 再 考（答對 ＝ ✨ 學會 了）。<br>🏆 全班 排行榜：💯 正確率，一樣 再 比 ⚡ 正確＋速度。🚀 進步 排行榜：跟 自己 最近 3 次 的 平均 比。</div></div>'+
-   '<div class="sbox"><h2><b class="sn">3</b> 📚 題目：哪 一個 主題</h2><label class="crq">🔎<input id="vsq" type="search" placeholder="搜尋 主題（例：第三課、期末）" value="'+esc(CRS.vq||'')+'" autocomplete="off"></label><div class="vstp" id="vstp"><button data-vtp="" class="vtpb vtp0'+(tp===''?' on':'')+'"><b>⚔️ 左右 對戰 專用 題</b><small>同 一個 句型 只 換 一個 字（建議）</small></button>'+
+   '<div class="sbox"><h2><b class="sn">3</b> 📚 題目：哪 一個 主題</h2><div class="row vtgr">'+[3,4].map(function(n){return '<button data-vtg="'+n+'" class="crmin vtgb'+(tg===n?' on':'')+'">'+(n===3?'三':'四')+'年級 的 題目'+(n===g?'':'')+'</button>'}).join('')+(tg!==g?'<span class="vtgn">⚠ 這一班 是 '+(g===3?'三':'四')+'年級，現在 玩 '+(tg===3?'三':'四')+'年級 的 題目</span>':'')+'</div><label class="crq">🔎<input id="vsq" type="search" placeholder="搜尋 主題（例：第三課、期末）" value="'+esc(CRS.vq||'')+'" autocomplete="off"></label><div class="vstp" id="vstp"><button data-vtp="" class="vtpb vtp0'+(tp===''?' on':'')+'"><b>⚔️ 左右 對戰 專用 題</b><small>同 一個 句型 只 換 一個 字（建議）</small></button>'+
      Object.keys(sec).map(function(s0){return '<div class="vtps"><span>'+esc(s0)+'</span>'+sec[s0].map(function(x){return '<button data-vtp="'+esc(x.k)+'" class="vtpb'+(tp===x.k?' on':'')+'">'+esc(x.nm)+'<small>'+x.n+' 題</small></button>'}).join('')+'</div>'}).join('')+
      '<div class="note">🎧 聽力題 不 放（兩 人 一台，同時 放 聲音 會 互相 干擾）。</div></div></div>'+
    '<div class="sbox"><h2><b class="sn">4</b> ⏱ 每一題 幾 秒</h2><div class="row">'+[10,12,15,20,25].map(function(n){return '<button data-vqs="'+n+'" class="crmin'+(qs===n?' on':'')+'">'+n+' 秒</button>'}).join('')+'</div></div>'+
@@ -271,7 +271,9 @@ function vsBox(){var m=CRS.vm==='c'?'c':'e',qs=CRS.vqs||15,g=String(H.cls||'').c
 function vsqApply(){var q=String(CRS.vq||'').replace(/\s+/g,'').toLowerCase();[].forEach.call(document.querySelectorAll('#vstp .vtps'),function(g){var sn=g.firstChild?g.firstChild.textContent:'',n=0;
   [].forEach.call(g.querySelectorAll('.vtpb'),function(b){var ok=!q||(sn+b.textContent).replace(/\s+/g,'').toLowerCase().indexOf(q)>=0;b.hidden=!ok;if(ok)n++});g.hidden=!n})}
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='vsq'){CRS.vq=e.target.value;vsqApply()}});
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vtp],[data-vqs]');if(!b)return;if(b.hasAttribute('data-vtp'))CRS.vtp=b.getAttribute('data-vtp');else CRS.vqs=+b.getAttribute('data-vqs');crDraw()});
+/* 第九十三次 H（老師 2 甲）：大螢幕〔三年級 的 題目〕〔四年級 的 題目〕兩顆 切換；三年級 班 可以 選 四年級 的 題目，四年級 班 也 可以 選 三年級 的 ➜ cfg.tg */
+function vsTg(){var g=String(H.cls||'').charAt(0)==='4'?4:3;return (CRS.vtg===3||CRS.vtg===4)&&CRS.vtgc===H.cls?CRS.vtg:g}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vtp],[data-vqs],[data-vtg]');if(!b)return;if(b.hasAttribute('data-vtg')){var n=+b.getAttribute('data-vtg');if(n!==vsTg()){CRS.vtg=n;CRS.vtgc=H.cls;CRS.vtp=''}}else if(b.hasAttribute('data-vtp'))CRS.vtp=b.getAttribute('data-vtp');else CRS.vqs=+b.getAttribute('data-vqs');crDraw()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vsm]');if(b){CRS.vm=b.getAttribute('data-vsm');crDraw()}});
 /* 2026-11-16 第五十六次（老師：每一次 現場任務 都 要 全班 前 10 名＋進步 前 5 名 即時 排行榜、兩場 頒獎 典禮）：
    進步 ＝ 跟 自己 最近 3 次 同一個 任務 的 平均 比。⚔️ 左右 對戰 照舊 用 平板 送 來 的（伺服器 最近 3 次）；其他 任務 ＝ 這台 大螢幕 電腦 記 的（crh_任務_5碼，localStorage，不用 部署）。

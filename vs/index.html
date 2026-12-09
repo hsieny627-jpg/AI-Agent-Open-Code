@@ -2434,8 +2434,10 @@ var VS = (function () {
   var S = null;    /* 這一場 */
   var CRP = null;  /* {room, t} */
   var gr = function () { return CRP ? +String(CRP.room).charAt(1) : 3; };
-  var setKey = function () { return 'g' + gr() + 'gm_vs-' + (TOPIC ? TOPIC.k : 'q1'); };
-  var BK = function () { return TOPIC ? TOPIC.B : VSBANK[gr()]; };
+  /* 第九十三次 H：老師 選 別的 年級 的 題目（cfg.tg）➜ 題目 從 那 一個 年級 拿；成績 ＝ 自己 年級＋「vs-o主題」（老師看板 bankOf 換回 那 一個 年級 的 題庫）*/
+  var TG = function () { return CRP && (CRP.tg === 3 || CRP.tg === 4) ? CRP.tg : gr(); };
+  var setKey = function () { return 'g' + gr() + 'gm_vs-' + (TG() !== gr() ? 'o' : '') + (TOPIC ? TOPIC.k : 'q1'); };
+  var BK = function () { return TOPIC ? TOPIC.B : VSBANK[TG()]; };
   var A0 = function (i) { var q = BK()[i]; return (q.ot || q.o)[0]; };   /* 正確 答案（比較 用）*/
   var OT = function (q, j) { return (q.ot || q.o)[j]; };
   var DB = function () { return window.__VSLIVE || (typeof LDB !== 'undefined' && LDB.on && LDB.on() ? LDB : null); };
@@ -2676,7 +2678,7 @@ var VS = (function () {
   /* ── 現場任務：rooms/0班/cr（set 'vs'）── */
   function crOn(v) { if (typeof XLV !== 'undefined') try { XLV.cfg(v); } catch (e) { }
     if (!v || !v.on || v.set !== 'vs' || Date.now() - (+v.t || 0) > 4 * 36e5) { if (S && !S.over) { send(); endView('✅ 老師 結束 了，成績 送 給 老師 了。<br>👀 請 看 大螢幕'); } else if (!S) cover('⏳ 等 老師 開始 ⚔️ 左右 對戰…'); return; }
-    if (v.t !== CRP.t) { CRP.t = v.t; CRP.vm = v.vm === 'e' ? 'e' : 'c'; if (S && !S.over) { send(); } S = null;
+    if (v.t !== CRP.t) { CRP.t = v.t; CRP.tg = +v.tg || 0; CRP.vm = v.vm === 'e' ? 'e' : 'c'; if (S && !S.over) { send(); } S = null;
       T = window.__VSFAST ? 4000 : Math.max(5, Math.min(60, +v.qs || 15)) * 1000;
       loadTopic(v.tp || '', function () { login(function (A, B) { begin(TOPIC && TOPIC.ls ? 'c' : CRP.vm, A, B); }); }); } }   /* 第七十次：聽力 ＝ 兩邊 同 一句（🔒 同 一題、位置 不同）*/
   /* 主題 題目：vs/t/年級_主題.js ➜ VST(資料)；載入 失敗 ＝ 用 專用 題 */
@@ -2684,7 +2686,7 @@ var VS = (function () {
     window.VST = function (d) { TOPIC = { k: d.k, nm: d.nm, seq: d.seq || 0, B: d.qs.map(function (q) { return { f: q.f || 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, ls: q.ls, dg: q.dg }; }), ls: d.ls, max: d.max };
       if (d.tmin && (!window.__VSFAST || window.__VSTMIN)) T = Math.max(T, d.tmin * 1000);   /* 第七十一次：拖曳、短文 一題 至少 幾 秒（老師 選 的 比較 短 也 一樣）*/
       var st = document.getElementById('vstcss'); if (!st) { st = document.createElement('style'); st.id = 'vstcss'; document.head.appendChild(st); } st.textContent = d.css || ''; fin(); };
-    cover('⏳ 載入 題目…'); var sc = document.createElement('script'); sc.src = 't/' + gr() + '_' + tp + '.js'; sc.onerror = fin; document.head.appendChild(sc); setTimeout(fin, 8000); }
+    cover('⏳ 載入 題目…'); var sc = document.createElement('script'); sc.src = 't/' + TG() + '_' + tp + '.js'; sc.onerror = fin; document.head.appendChild(sc); setTimeout(fin, 8000); }
   function init() {
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.vb'); if (b) tap(+b.getAttribute('data-s'), +b.getAttribute('data-o'));
       if (e.target.closest && e.target.closest('#vspk') && S && S.cur && !S.cur.rev && !S.cur.wait) { var q = BK()[S.cur.q[0] ? S.cur.q[0].i : S.cur.q[1].i]; if (q && q.ls) say(q.say, [], function () { }, q.au); } });
