@@ -243,6 +243,24 @@ var SC = (function () {
   function dili(p) { p = p || {}; var q = +p.q || 0, fq = +p.fastQ || 0, W = +p.W || 0, F = Math.min(+p.F || 0, W);
     var okA = q > 0 && (q - fq) * 100 >= DILI * q, okB = !W || F * 100 >= DILI * W;
     return { a: q ? Math.floor((q - fq) / q * 100) : null, b: W ? Math.floor(F / W * 100) : 100, q: q, fq: fq, W: W, F: F, okA: okA, okB: okB, ok: okA && okB }; }
+  /* 📊 班級 總 平均（2026-12-09 第九十四次 F，老師 選 甲）：從 開學 到 現在 每 一個 學生 0～100
+     總 平均 ＝ 🎯 正確率 ✕ ½ ＋ ⏰ 時間 分數 ✕ ½；時間 分數 ＝ 自己 的 練習 時間 ÷ 全班 前 10% 的 練習 時間 ✕ 100（最高 100）。
+     練習 時間 只 算 非 上課 時間（老師：一、二、四 16:00～隔天 08:00；三、五 12:40～下週一 08:00；六、日 整天）＝ offF，
+     而且 A 👀 看完 才 按、B ✏️ 錯了 會 改 都 ≧ 90%（dili，開學 到 現在 全部 合起來）才 算；沒 做到 ＝ 時間 分數 0。
+     全班 前 10% ＝ 全班 人數（名單＋有 成績 的 人）✕ 10% 無條件 進位 那 一名 的 時間（30 人 ＝ 第 3 名）。正確率 ＝ 每 一組 最近 一次 的 平均（跟 個人 頁 一樣）。
+     只 有 老師看板 用（伺服器 沒用到 ➜ 不用 重新 部署）*/
+  function offF(t) { var d = new Date((+t || 0) + TZ), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+    if (wd === 0 || wd === 6) return true; return m < 480 || m >= (wd === 3 || wd === 5 ? 760 : 960); }
+  function favg(rs, ids) { var by = {}; ids.forEach(function (id) { by[id] = { sec: 0, rs: [] }; });
+    rs.forEach(function (r) { var p = by[r.id]; if (!p) return; p.rs.push(r); if (offF(r.t)) p.sec += secOf(r); });
+    var L = ids.map(function (id) { var p = by[id], st = students(p.rs)[0] || {}, d = dili(st);
+      return { id: id, acc: st.acc == null ? null : st.acc, sec: Math.round(p.sec), ok: d.ok, a: d.a, b: d.b, q: d.q, n: p.rs.length }; });
+    var T = L.filter(function (x) { return x.ok && x.sec > 0; }).map(function (x) { return x.sec; }).sort(function (a, b) { return b - a; });
+    var k = Math.max(1, Math.ceil(ids.length * .1)), top = T.length ? T[Math.min(k, T.length) - 1] : 0;
+    L.forEach(function (x) { x.ts = x.ok && top ? Math.min(100, r1(x.sec / top * 100)) : 0; x.tot = r1(.5 * (x.acc || 0) + .5 * x.ts); });
+    var D = L.filter(function (x) { return x.n; });
+    return { L: L, top: top, k: k, avg: D.length ? r1(mean(D.map(function (x) { return x.tot; }))) : null,
+      acc: D.length ? r1(mean(D.map(function (x) { return x.acc || 0; }))) : null, ts: D.length ? r1(mean(D.map(function (x) { return x.ts; }))) : null, nd: D.length }; }
   /* 👑 每一班 上一週 最認真練習 第 1 名（A、B 都做到；同分比正確率、再比總分；還是一樣 ＝ 一起）➜ 現場任務 選 1 次 遊戲（2026-10-21 老師再加第 3 點） */
   function champs(rs, now) { var w = weekStart(now), w0 = w - 7 * DAY, o = {};
     [3, 4].forEach(function (g) { var ps = students(pick(rs, { g: g, from: w0, to: w }));
@@ -676,7 +694,7 @@ var SC = (function () {
     else if (k === 't') { var i = st.eq.t.indexOf(id); if (i >= 0) st.eq.t.splice(i, 1); else { st.eq.t.push(id); rpWear(st, id); } }
     else { if (k === 'p' && st.eq.p !== id) st.pt = now || 0; st.eq[k] = id; }
     return { st: st }; }
-  return { PTRE: PTRE, PTS: PTS, CLASSES: CLASSES, AFTER: AFTER, cname: cname, SEAT: SEAT, COLS: COLS, CI: CI, CAP: CAP, TOP: TOP, GMIN: GMIN, MT: MT, checkId: checkId, cat: cat, when: when, me: me, STAR: STAR, RPCHAL: RPCHAL, counts: counts, need: need, day: day, weekStart: weekStart,
+  return { PTRE: PTRE, PTS: PTS, CLASSES: CLASSES, AFTER: AFTER, cname: cname, SEAT: SEAT, COLS: COLS, CI: CI, CAP: CAP, TOP: TOP, GMIN: GMIN, MT: MT, checkId: checkId, cat: cat, when: when, offF: offF, favg: favg, me: me, STAR: STAR, RPCHAL: RPCHAL, counts: counts, need: need, day: day, weekStart: weekStart,
     AW: AW, care: care, CAREMAX: CAREMAX, s100: s100, xN: xN, fromRow: fromRow, toRow: toRow, clean: clean, pick: pick, students: students, rank: rank, classes: classes, clsAwards: clsAwards, secOf: secOf, questions: questions, gtop: gtop, view: view,
     lkClean: lkClean, lkSet: lkSet, lkAny: lkAny, lkFor: lkFor, LKRE: LKRE, lktClean: lktClean, lktSet: lktSet, lkNow: lkNow,
     tkClean: tkClean, tkFor: tkFor, tkDone: tkDone, tkLock: tkLock, TKGRACE: TKGRACE,
