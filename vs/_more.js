@@ -240,6 +240,47 @@ const DGCSS = '.vdg{display:flex;flex-direction:column;align-items:center;gap:cl
 const PSCSS = '.vps{max-width:94%;margin:0 auto clamp(8px,1.4vh,16px);padding:.5em .8em;border-radius:14px;background:#FFF8E1;color:#2B1D00;font-family:Andika,sans-serif;font-size:clamp(22px,3.4vh,34px);line-height:1.45;text-align:left}';
 const bankQ = (q, nm) => ({ k: 'g', kn: nm, q: String(q.t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), o: q.ot.slice(), h: q.h.filter(Boolean)[0] || '', ae: q.ae, ag: q.ag, az: q.az, au: q.au });
 
+
+/* ════ 7 🔤 字母 的 聲音 A～Z（2026-12-09 第九十二次 老師：「這個 對話 的 全部 遊戲 都 要 套用 左右 對戰」＝ 甲 題目 進 ⚔️、分開 18 個 主題）════
+ * 9 個 遊戲（phonics/_map_abc.js AZG）的 題目 ✕ 🟢 基礎（注音＋小 KK＋字母、錯 的 聲音 差 很 多）／🔵 進階（只有 字母、一定 有 容易 搞混 的）。
+ * 音素 ＝ 聽 聲音 ➜ 選 字母；字首音 ＝ 聽 字 ➜ 選 開頭 字母；異同 ＝ 聽 兩個 字 ➜ ⭕ 一樣／❌ 不一樣。🔒 c／k／q／x 永遠 不 一起 當 選項、不 一起 出 異同 題。
+ * 玩法（光刃、羅盤…）不 搬：⚔️ 用 自己 的 左右 大 按鈕，比 正確率＋速度；兩邊 聽 同 一題（ls）。 */
+function abcTopics() { const ABC = require('../phonics/_abc.js'), H = fs.readFileSync(path.join(ROOT, 'phonics', 'map.html'), 'utf8'), TT = JSON.parse(H.match(/,TT=(\{.*?\}),REALC=/)[1]);
+  const GRL = ['abcdefghijkl', 'mnopqrstuvwxyz', 'abcdefghijklmnopqrstuvwxyz'];
+  let seed = 92; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }, SH = L => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+  const clash = (a, b) => a === b || (ABC.SAME[a] || []).indexOf(b) >= 0, cf = (a, b) => ABC.BY[a].cf.indexOf(b) >= 0 || ABC.BY[b].cf.indexOf(a) >= 0;
+  const au = f => { if (!fs.existsSync(path.join(ROOT, 'phonics', 'au', f + '.mp3'))) ERR.push('沒有 字母 聲音：' + f); return ['../phonics/au/' + f + '.mp3', 1]; };
+  const zo = L => { const x = ABC.BY[L], ks = x.k === 'kw' ? ['k', 'w'] : x.k === 'ks' ? ['k', 's'] : [x.k]; return ks.map(k => TT[k]).map(o => ({ zh: o.zh, sup: o.sup || '', kk: o.kk })); };
+  const zt = L => zo(L).map(o => (o.sup || '') + o.zh).join(''), Up = L => L.toUpperCase() + L;
+  const face = (L, lv) => '<span class="vaz">' + (lv === 'b' ? '<span class="vazz">' + zo(L).map(o => '<span><b>' + o.zh + (o.sup ? '<sup>' + o.sup + '</sup>' : '') + '</b><small>/' + o.kk + '/</small></span>').join('') + '</span>' : '') + '<b class="vazL">' + Up(L) + '</b></span>';
+  /* 選項：正確 的＋3 個（彼此 也 不 撞 c／k／q／x）；進階 第一個 一定 是 容易 搞混 的（這 一組 沒有 ＝ 從 26 個 找）*/
+  const opts = (L, gl, lv) => { const P = gl.split('').filter(c => c !== L), out = [L], ok = c => out.every(y => !clash(c, y));
+    if (lv === 'a') { let c = SH(P.filter(c => cf(c, L) && ok(c))); if (!c.length) c = SH('abcdefghijklmnopqrstuvwxyz'.split('').filter(c => c !== L && cf(c, L) && ok(c))); if (c.length) out.push(c[0]); else ERR.push('進階 沒有 容易 搞混 的：' + L); }
+    SH(P.filter(c => !cf(c, L))).forEach(c => { if (out.length < 4 && ok(c)) out.push(c); });
+    if (out.length < 4) SH(P).forEach(c => { if (out.length < 4 && ok(c) && (lv === 'a' || !cf(c, L))) out.push(c); });
+    return out; };
+  const SAY = '<div class="vlsn">🔊 🔊</div>', T = {};
+  const AZG = [['p1', 0, 'p', '⚔️ 光刃 斬擊'], ['i1', 0, 'i', '🧭 星門 羅盤'], ['s1', 0, 's', '🪐 雙星 合體'], ['p2', 1, 'p', '🧊 熔冰 寶庫'], ['i2', 1, 'i', '🌈 光橋 繪師'], ['s2', 1, 's', '🚂 魔法 列車 轉轍器'], ['p3', 2, 'p', '⛏️ 水晶 礦脈'], ['i3', 2, 'i', '🎳 星光 保齡球'], ['s3', 2, 's', '🎡 命運 轉輪']];
+  AZG.forEach(([id, gr, t, g]) => ['b', 'a'].forEach(lv => { const GL = GRL[gr], qs = [], rng = GL[0].toUpperCase() + GL[0] + '～' + GL.slice(-1).toUpperCase() + GL.slice(-1);
+    if (t === 'p') GL.split('').forEach(L => { const x = ABC.BY[L], o = opts(L, GL, lv);
+      qs.push(mk({ t: '<div class="vask">🎧 聽 字母 的 聲音 ➜ 選 字母</div>' + SAY, o: o.map(c => face(c, lv)), ot: o.map(Up), ls: 1, pk: 'az', f: 'p', gl: [{ au: au(x.au), t: [[Up(L), zt(L)]] }],
+        az: Up(L) + ' 的 聲音 ＝ ' + zt(L), ae: Up(L), why: Up(L) + ' 的 聲音 ＝ ' + zt(L), i: x.i })); });
+    if (t === 'i') ABC.W.forEach((w, wi) => { if (GL.indexOf(w.L) < 0) return; const o = opts(w.L, GL, lv);
+      qs.push(mk({ t: '<div class="vask">🎧 聽 一個 字 ➜ 選 開頭 的 字母</div>' + SAY, o: o.map(c => face(c, lv)), ot: o.map(Up), ls: 1, pk: 'az', f: 'i', gl: [{ au: au(w.au), t: [[w.w, w.zh]] }],
+        az: w.w + '（' + w.zh + '）開頭 ＝ ' + Up(w.L) + '（' + zt(w.L) + '）', ae: w.w, why: w.w + ' 開頭 的 聲音 ＝ ' + zt(w.L) + ' ＝ ' + Up(w.L), i: wi })); });
+    if (t === 's') { let n = 0; ABC.W.forEach((w, wi) => { if (GL.indexOf(w.L) < 0) return; n++;
+      const same = ABC.W.filter(y => y.L === w.L && y.w !== w.w), dif = ABC.W.filter(y => GL.indexOf(y.L) >= 0 && !clash(y.L, w.L) && (lv === 'a' ? cf(y.L, w.L) : !cf(y.L, w.L)));
+      const sm = n % 2 && same.length ? 1 : 0, b = sm ? SH(same)[0] : SH(dif.length ? dif : ABC.W.filter(y => GL.indexOf(y.L) >= 0 && !clash(y.L, w.L) && !cf(y.L, w.L)))[0]; if (!b) return;
+      const o = sm ? ['⭕ 一樣', '❌ 不一樣'] : ['❌ 不一樣', '⭕ 一樣'];
+      qs.push(mk({ t: '<div class="vask">🎧 聽 兩個 字 ➜ 開頭 的 聲音 一樣 嗎？</div>' + SAY, o: o.map(esc), ot: o, ls: 1, f: 's', gl: [{ au: au(w.au), t: [[w.w, w.zh]] }, { au: au(b.au), t: [[b.w, b.zh]] }],
+        az: w.w + ' 開頭 ＝ ' + zt(w.L) + '、' + b.w + ' 開頭 ＝ ' + zt(b.L) + ' ➜ ' + (sm ? '一樣' : '不一樣'), ae: w.w + ' / ' + b.w, why: w.w + ' ' + zt(w.L) + '｜' + b.w + ' ' + zt(b.L), i: wi })); }); }
+    qs.forEach(q => { const L = q.ot.filter(x => /^[A-Z][a-z]$/.test(x)).map(x => x[1]); for (let a = 0; a < L.length; a++) for (let b = a + 1; b < L.length; b++) if (clash(L[a], L[b])) ERR.push('c／k／q／x 一起 當 選項：' + q.ot.join(' '));
+      if (q.pk === 'az' && lv === 'a' && !L.slice(1).some(c => cf(c, L[0]))) ERR.push('進階 沒有 容易 搞混 的：' + q.ot.join(' ')); });
+    T['phaz' + id + lv] = { nm: (lv === 'b' ? '🟢 基礎' : '🔵 進階') + '｜' + g + '：' + rng + ' ' + { p: '聽 聲音 ➜ 選 字母', i: '聽 字 ➜ 選 開頭 字母', s: '開頭 的 聲音 一樣 嗎？' }[t], qs }; }));
+  return T; }
+const AZCSS = '.vo.az .vb{padding-left:40px}.vaz{display:inline-flex;align-items:center;gap:.35em}.vazz{display:inline-flex;gap:.1em}.vazz>span{display:inline-flex;flex-direction:column;align-items:center;line-height:1}' +
+  '.vazz b{position:relative;font-family:"Noto Sans TC",sans-serif;font-weight:900;border-radius:.25em;padding:.06em .2em;background:#90C2E7;color:#12213A;font-size:.9em}.vazz sup{position:absolute;top:-.35em;right:-.45em;font-size:.5em}' +
+  '.vazz small{font-family:"Noto Sans",sans-serif;font-size:max(13px,.38em);opacity:.8;margin-top:.12em}.vazL{font-family:Andika,sans-serif;font-weight:700;font-size:max(26px,1.1em)}';
 /* ════ 主題 清單（新 的 放 在 最 前面）════ */
 /* ════ 🐾 四年級 Review 2（第八十一次 老師 第 6 點：「Review 2 25 題 闖關 要 包含 2 人 左右 對戰」）════
  * 題目 ＝ review2/_bank.json（25 題 闖關 的 題庫，第幾題 ＝ 原本 題號）：🖼 看 圖 選 句子、✂️ 縮寫、I ___ a cat. 填空、🎧 聽 句子 選 圖（兩人 同 一句）。🔓 解碼 題 不 放（另 有 拖曳）。 */
@@ -283,8 +324,9 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   { const r2 = r2Topic(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2m', '🎮 Review 2 25 題 闖關 題目（看 圖、縮寫、填空）', r2.vis); add(4, SR, 'r2l', '🎧 Review 2 聽力：兩人 聽 同 一句 ➜ 選 圖（一回 10 題）', r2.lis); }
   /* 第七十次：自然發音 嚴禁 考 意思 ➜ 看字 找圖、課本 單字 找圖 拿掉；換成 老師 准 的 考法 */
   const pl = phonL(), SL = '🎧 聽力（同 一句）';
+  { const Z = abcTopics(), SZ = '🔤 字母 的 聲音 A～Z（9 個 遊戲 ✕ 🟢 基礎／🔵 進階）'; [3, 4].forEach(g => Object.keys(Z).forEach(k => add(g, SZ, k, Z[k].nm, Z[k].qs, AZCSS))); }
   [3, 4].forEach(g => { add(g, SP, 'phl1', '🎧 聽 ➜ 選 對 的 字（CVC）', pl.l1); add(g, SP, 'phl3', '🎧 聽 ➜ 選 字首／字中／字尾 字母', pl.l3); add(g, SP, 'phbk', '🎧 聽 ➜ 選 課本 單字', pl.bk); add(g, SP, 'phzy', '👀 看 字 ➜ 選 音標', pl.zp, ZYCSS); });
-  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
+  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2|phaz)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
   /* 新 主題：老師看板 題庫（只 可以 接 在 後面：題目 順序 ＝ 資料 順序）*/
   [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd|l3[a-z]|r2[a-z])$/.test(tp.k)) return; if (!/^l3/.test(tp.k)) { tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; } LB['g' + g + 'gm_vs-' + tp.k] = { name: '⚔️ 左右 對戰｜' + tp.nm, qs: tp.qs.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }; }));
   /* 聽力 主題 放 最 前面 */
