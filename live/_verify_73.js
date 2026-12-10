@@ -42,7 +42,7 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
     for (const cls of ['304', '402']) { const g = cls.charAt(0);
       await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200);
       /* 每 一個 資料夾 打開 ＝ 對 的 任務 */
-      const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: ['l34', 'f25'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az'] : ['g25', 'az'], p: ['pm', 'c25'], v: ['vs'] };
+      const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: g === '4' ? ['l34', 'f25', 'r2s'] : ['l34', 'f25'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az'] : ['g25', 'az'], p: ['pm', 'c25'], v: ['vs'] };
       for (const k of Object.keys(want)) { await h.click('[data-fdo="' + k + '"]'); await h.waitForTimeout(120);
         n++; const got = await h.evaluate(() => [].map.call(document.querySelectorAll('#fdpan [data-crt]'), b => b.getAttribute('data-crt')));
         if (got.slice().sort().join() !== want[k].slice().sort().join()) E.push(tag + ' ' + cls + ' 資料夾 ' + k + ' ' + got.join()); }
@@ -56,6 +56,11 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
       await h.fill('#fdq', 'zzz'); await h.waitForTimeout(60); n++; if (!/找不到/.test(await h.textContent('#fdres'))) E.push(tag + ' 搜尋 找不到 沒有 說');
       await h.fill('#fdq', '搶答'); await h.waitForTimeout(60); n++; if (!(await h.$('#fdres [data-sk]'))) E.push(tag + ' 搜尋 找不到 全班 搶答 遊戲');
       await h.fill('#fdq', ''); await h.waitForTimeout(60);
+      /* 2026-12-10 第一百零三次 ⑤：四年級〔🧩 句子 的 秘密〕＝ 11 個 遊戲、點 一個 ＝ 亮 */
+      if (g === '4') { await h.click('[data-fdo="f"]'); await h.waitForTimeout(100); await h.click('[data-crt="r2s"]'); await h.waitForTimeout(250);
+        n++; const r2 = await h.evaluate(() => { const L = document.querySelectorAll('[data-r2k]'); const sm = [].filter.call(L, b => b.getBoundingClientRect().height < 56 || b.getBoundingClientRect().right > innerWidth + 1).length; const b3 = document.querySelector('[data-r2k="3"]'); if (b3) b3.click(); return { n: L.length, on: (document.querySelector('[data-r2k].on') || {}).getAttribute ? document.querySelector('[data-r2k].on').getAttribute('data-r2k') : '', min: (document.querySelector('[data-crmin].on') || {}).textContent, small: sm }; });
+        if (r2.n !== 11 || r2.on !== '3' || !/8 分鐘/.test(r2.min || '') || r2.small) E.push(tag + ' 句子 的 秘密 設定 ' + JSON.stringify(r2));
+        await h.evaluate(() => { FDS.o = ''; scr('hset'); if (typeof crDraw === 'function') crDraw(); }); await h.waitForTimeout(200); }
       /* 點 任務 ＝ 直接 進 設定 */
       await h.click('[data-fdo="f"]'); await h.waitForTimeout(100); await h.click('[data-crt="l34"]'); await h.waitForTimeout(300);
       n++; const d = await h.evaluate(() => ({ scr: H.scr, h1: document.querySelector('#hcr h1').textContent, on: (document.querySelector('[data-crs].on') || {}).textContent, ds: /第三、四課/.test(document.querySelector('#hcr').textContent) }));

@@ -230,10 +230,14 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 .vd{background:#0E1533;border-radius:18px;padding:12px 16px;font-size:20px;font-weight:800;line-height:1.6}.vd .big{font-size:clamp(22px,2.8vh,30px)}.vd b{color:#FFD54A}
 .ok{color:#7CFFB2}.dn{color:#FFB4B4}.gy{color:#BFD3FF}.sm{font-size:16px;color:#BFD3FF;font-weight:600}
 .dmb{width:100%;max-width:900px;display:block}
+.prg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;margin:12px 0}.prg h3{margin:4px 0 8px}.prs{width:100%;max-width:640px;display:block;background:#0E1533;border-radius:18px;margin-bottom:8px}
+.prd{animation:prd .5s ease-out both}@keyframes prd{from{opacity:0;transform:scale(.2);transform-origin:center;transform-box:fill-box}}.prl{animation:prl 1.2s .6s ease-out both}@keyframes prl{from{opacity:0}}
+.prt{border-collapse:collapse;font-size:20px;font-weight:800;min-width:min(100%,560px)}.prt th,.prt td{border:1px solid #3A4A86;padding:8px 14px;text-align:center}.prt th{background:#1C2650;color:#FFD54A}
+.prb{margin-left:10px;min-height:56px}
 .qf{margin:8px 0 14px}.qf h3{margin:4px 0}.qf ol{font-size:19px;line-height:1.7;padding-left:1.6em}.qst{font-size:18px;background:#0E1533;border-radius:12px;padding:8px 12px}.pp{display:inline-block;background:#33407A;border-radius:8px;padding:0 8px;font-size:15px}
 .src p{margin:6px 0}.srct td{text-align:left;font-size:16px;vertical-align:top}.srct a{color:#7FDBFF;word-break:break-all}
 </style></head><body>
-<script src="../live/fb.js"></script>
+<script src="../live/fb.js"></script><script src="../score/url.js"></script>
 <script>@@LDB@@</script>
 <div class="top"><a class="tb" href="qr.html">⬅ QR Code</a><b style="font-size:22px">📊 Review 2 前後測＋英文 心情 問卷</b><span></span></div>
 <div class="wrap">
@@ -242,10 +246,12 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
  <h3>每 一位（● 前測 ➜ ● 後測；綠 ＝ 進步、紅 ＝ 退步，進步 最多 的 在 上面）</h3><div id="dmb" style="overflow:auto"></div></div>
 <div class="bx hl"><h2>③ 😊 英語 學習 動機 和 興趣：有 沒有 提升？</h2><div id="v2"></div><div id="sv" class="ib"></div>
  <h3>每 一位 的 動機（1～4）</h3><div id="dmb2" style="overflow:auto"></div><div class="note" id="alpha"></div></div>
-<div class="bx"><h2>④ 每 一位 的 數字（只有 班級＋號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div class="tbw"><table id="tb"></table></div></div>
-<div class="bx"><h2>⑤ 📋 題目 和 答案</h2><div id="qa"></div></div>
-<div class="bx"><h2>⑥ ✏️ 學生 想 對 老師 說</h2><div id="op" class="op"></div></div>
-<div class="bx"><h2>⑦ 📚 怎麼 算、為什麼 可以 相信（秒懂 動畫）</h2>
+<!-- 2026-12-10 第一百零三次 ③ 老師：練習量 丙 ＝ 次數、時間 兩個 都 畫（_prac103.js）-->
+<div class="bx hl"><h2>④ 🏃 練習量 和 進步：練 得 多，進步 也 多 嗎？</h2><div id="pr"></div></div>
+<div class="bx"><h2>⑤ 每 一位 的 數字（只有 班級＋號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div class="tbw"><table id="tb"></table></div></div>
+<div class="bx"><h2>⑥ 📋 題目 和 答案</h2><div id="qa"></div></div>
+<div class="bx"><h2>⑦ ✏️ 學生 想 對 老師 說</h2><div id="op" class="op"></div></div>
+<div class="bx"><h2>⑧ 📚 怎麼 算、為什麼 可以 相信（秒懂 動畫）</h2>
 <!-- 2026-12-10 第九十五次 老師：看不懂 ➜ 6 幕 秒懂 動畫（一幕 一件 事）；出處 表 收 進〔📚 出處＋網址〕-->
 <div class="hw"><div class="hwst" id="hwst"></div><div class="hwbar"><button id="hwp">⬅</button><span id="hwn"></span><button id="hwpa">⏸ 暫停</button><button id="hwr">🔁 再 一次</button><button id="hwx">➡</button></div></div>
 <details class="hwsrc"><summary>📚 出處＋網址（打開 原文 核對 的 結果）</summary><div class="note src"><table class="srct"><tr><th>用 在 哪裡</th><th>出處</th><th>核對</th></tr>
@@ -259,6 +265,6 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 <script>var TD=${JSON.stringify(TD)},TSV=${JSON.stringify(TDm.SV)};</script>
 <script>@@R85@@
 </script></body></html>`;
-W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8')));
+W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_prac103.js'), 'utf8')));
 console.log('test／qr／result ok：前測 ' + TD.pre.items.length + ' 題、後測 ' + TD.post.items.length + ' 題、問卷 ' + TDm.SV.length + ' 題');
 require('./_andika.js')();

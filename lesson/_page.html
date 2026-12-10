@@ -240,7 +240,7 @@ body.crm #again,body.crm #toLobby{display:none!important}
 /*__DATA__*/
 var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
 function lsg(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function show(id){[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});document.body.classList.toggle('noscb',id!=='lobby'&&id!=='end');scrollTo(0,0)}
+function show(id){if(id!=='ani'&&typeof qzFlush==='function')qzFlush(1);[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});document.body.classList.toggle('noscb',id!=='lobby'&&id!=='end');scrollTo(0,0)}
 /* ── 聲音：預先 做好 的 語音檔（L3AUD，HiFi-Captain）；每 一次 都 有 安全 計時（iPad 擋 聲音 也 不會 卡住）── */
 var AU=new Audio(),RATE=1,SID=0;function akey(s){return String(s).replace(/[’]/g,"'").replace(/[{}=＝≠➜→⇒…＿_　]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
 function say(t,v,done,onT){var my=++SID,k=(v==='m'?'m:':'')+akey(t),m=(window.L3AUD||{})[k]||(window.L3AUD||{})[akey(t)],fin=false,end=function(){if(fin||my!==SID)return;fin=true;clearTimeout(g);done&&done()};
@@ -414,7 +414,7 @@ $('#cPause').onclick=function(){A.pause=!A.pause;this.classList.toggle('on',A.pa
 
 /* ══ 2026-12-10 第一百零二次（老師：字卡 功能 套到 三、四年級 第三、四課 秒懂 動畫）══
    ⚡ 全部 出來 ＝ 這 一頁 每 一步 馬上 出來（不 唸、不 等；自動 播放 不 會 因為 這樣 自己 翻頁）；
-   📝 隨堂 練習 ＝ 這 一頁 2 題，從 這 一頁 的 句子／單字 自動 出（甲）：① 句子 裡 點 出「中文」的 英文 字 ② 英文 字 選 中文；每 次 不 一樣，錯 2 次 給 答案，不 記 成績。*/
+   📝 隨堂 練習 ＝ 這 一頁 2 題，從 這 一頁 的 句子／單字 自動 出（甲）：① 句子 裡 點 出「中文」的 英文 字 ② 英文 字 選 中文；每 次 不 一樣，錯 2 次 給 答案；第一百零三次 起 記 成績（題組 -qz）。*/
 $('#cAll').onclick=function(){if(this.disabled)return;if(A.pause)$('#cPause').click();scene(A.n,true)};
 function qzToks(o,R,W){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(function(x){qzToks(x,R,W)});return}
   if(Array.isArray(o.t)&&o.en&&o.t.some(function(t){return t.g})){R.push(o)}
@@ -431,19 +431,27 @@ function qzTap(P,not){var L=[];P.R.forEach(function(r){var ws=r.t.map(function(t
 function qzZh(P,not){var L=P.W.filter(function(w){return w.e.toLowerCase()!==not});if(!L.length)L=P.W;if(!L.length)return null;var w=qzPick(L),o=[w.z],add=function(src){qzShuf(src).forEach(function(x){if(o.length<4&&o.indexOf(x.z)<0&&x.e.toLowerCase()!==w.e.toLowerCase())o.push(x.z)})};add(P.W);add(qzAll());if(o.length<2)return null;var oo=qzShuf(o);return {w:w,o:oo,a:oo.indexOf(w.z)}}
 function qzMake(c){var P=qzPage(c),q1=qzTap(P,''),L=[];if(q1)L.push({tap:q1});var q2=qzZh(P,q1?q1.e.toLowerCase():'');if(q2)L.push({zh:q2});if(L.length<2){var q3=q1?qzTap(P,q1.e.toLowerCase()):qzZh(P,q2?q2.w.e.toLowerCase():'');if(q3)L.push(q1?{tap:q3}:{zh:q3})}return L.slice(0,2)}
 function qzCan(c){return qzMake(c).length>0}
-$('#cQz').onclick=function(){var c=SC[A.list[A.n]];var L=qzMake(c);if(!L.length)return;clearT();var k=0,right=0;
+/* 2026-12-10 第一百零三次（老師：📝 隨堂 練習 改成 算 成績）：每 一題 記 下來，滿 10 題 送 一筆；離開 動畫（回 大廳、25 題、關 分頁）把 剩下 的 送 出去。
+   題組 ＝ CFG.set 的 -x25 換成 -qz（例 g3gm_l34-qz，伺服器 認得，不用 重新 部署）；跟 25 題 一樣 登入 了 才 送（在家 可以〔👀 先練習，不記成績〕）。 */
+var QZR=[],QZT0=0;function qzSet(){return CFG.set?String(CFG.set).replace(/-[a-z0-9]+$/,'')+'-qz':''}
+function qzRec(ok,pick,sec){QZR.push([ok?1:0,pick,Math.round(sec*10)/10,ok&&sec<1?1:0,ok?Math.round(Math.max(0,Math.min(1,1-sec/20))*1000)/1000:0,QZR.length]);if(window.__QZREC)window.__QZREC.push(ok?1:0);if(QZR.length>=10)qzFlush(1)}
+function qzFlush(force){try{if(!QZR.length)return;var st=qzSet(),L=QZR;QZR=[];if(!st||typeof scQAdd!=='function'||typeof scLive!=='function'||!scLive()||typeof SCID==='undefined'||!SCID)return;
+  var ok=L.filter(function(x){return x[0]}).length;scQAdd({id:SCID,set:st,name:'📝 隨堂 練習｜'+(CFG.t1||CFG.kn||''),m:'q',qs:L,raw:Math.round(ok/L.length*100),fix:0,mp:0,mw:0,sec:Math.round(L.reduce(function(t,x){return t+(+x[2]||0)},0)),src:/[?&]home/.test(location.search)?'home':'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});
+  if(window.__QZSENT)window.__QZSENT.push({set:st,n:L.length});if(typeof scFlush==='function')scFlush()}catch(e){}}
+addEventListener('pagehide',function(){qzFlush(1)});document.addEventListener('visibilitychange',function(){if(document.hidden)qzFlush(1)});
+$('#cQz').onclick=function(){if(CFG.set&&typeof SCON!=='undefined'&&SCON&&(typeof SCID==='undefined'||!SCID)&&typeof scLogin==='function'&&!window.__L34NOLOGIN&&!(typeof SCGUEST!=='undefined'&&SCGUEST)){var me=this;scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();me.onclick()});return}var c=SC[A.list[A.n]];var L=qzMake(c);if(!L.length)return;clearT();var k=0,right=0;
   var box=document.createElement('div');box.id='qzb';document.body.appendChild(box);
   var close=function(){hush();box.remove();scene(A.n,true)};
   (function one(){if(k>=L.length){box.innerHTML='<div class="qc"><h2>📝 隨堂 練習 完成！</h2><div class="qa">'+(right===L.length?'🌟 全部 答對！':'答對 '+right+' ／ '+L.length+' 題')+'</div><div class="qn"><button id="qzA">🔁 再 練 一次</button><button id="qzX" class="qx">✖ 回到 這一頁</button><button id="qzN" class="nx">▶ 下一頁</button></div></div>';
       box.querySelector('#qzA').onclick=function(){L=qzMake(c);k=0;right=0;one()};box.querySelector('#qzX').onclick=close;
       var nb=box.querySelector('#qzN');if(A.n+1>=A.list.length)nb.remove();else nb.onclick=function(){hush();box.remove();scene(A.n+1)};return}
-    var Q=L[k],tries=0,first=true,html='<div class="qc"><button class="qxx" id="qzXX" aria-label="離開">✖</button><h2>📝 隨堂 練習 '+(k+1)+' ／ '+L.length+'</h2>';
+    var Q=L[k],tries=0,first=true,t0=Date.now(),html='<div class="qc"><button class="qxx" id="qzXX" aria-label="離開">✖</button><h2>📝 隨堂 練習 '+(k+1)+' ／ '+L.length+'</h2>';
     if(Q.tap)html+='<div class="qa">👆 點 出「<b class="qzz">'+esc(Q.tap.z)+'</b>」的 英文 字</div><div class="qs qzt"></div>';
     else html+='<div class="qa">「<b class="qze">'+esc(Q.zh.w.e)+'</b>」<button class="qsp" id="qzS">🔊</button> 的 中文 是？</div><div class="qo">'+Q.zh.o.map(function(o,j){return '<button data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>';
     html+='<div class="qr"></div><div class="qn" hidden><button id="qzX" class="qx">✖ 離開</button><button id="qzG" class="nx">▶ 下一題</button></div></div>';box.innerHTML=html;box.__Q=Q;/* 量測 用 */
     box.querySelector('#qzG').onclick=function(){hush();k++;one()};box.querySelector('#qzX').onclick=close;box.querySelector('#qzXX').onclick=close;
     var msg=function(t,cl){var r=box.querySelector('.qr');r.className='qr '+cl;r.textContent=t};
-    var fin=function(ok){if(ok&&first)right++;msg(ok?'✅ 答對 了！':'💡 答案 在 這裡：跟著 唸 一次',ok?'ok':'no');box.querySelector('.qn').hidden=false};
+    var fin=function(ok){if(ok&&first)right++;qzRec(ok&&first,ok&&first?0:1,(Date.now()-t0)/1000);msg(ok?'✅ 答對 了！':'💡 答案 在 這裡：跟著 唸 一次',ok?'ok':'no');box.querySelector('.qn').hidden=false};
     if(Q.tap){var el=rowEl(Q.tap.r);el.classList.add('qzrow');box.querySelector('.qzt').appendChild(el);el.style.zoom='';var Wm=Math.min(innerWidth-80,1080);if(el.scrollWidth>Wm)el.style.zoom=(Wm/el.scrollWidth).toFixed(3);
       [].forEach.call(el.children,function(w){w.classList.add('in');if(!w.classList.contains('w')||w.classList.contains('pu'))return;w.addEventListener('click',function(e){e.stopPropagation();if(!box.querySelector('.qn').hidden)return;var i=+w.getAttribute('data-i');
         if(i===Q.tap.i){w.classList.add('qhit');el.classList.add('qzdone');fin(true);readRow(Q.tap.r.en,Q.tap.r.v,wordsOf(el));return}

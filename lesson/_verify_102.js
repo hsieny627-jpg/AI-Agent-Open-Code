@@ -10,7 +10,7 @@ const SITES = process.env.VSITE ? process.env.VSITE.split(',') : ['g3l34', 'g4l3
   for (const d of SITES) for (const vp of [[1024, 768], [820, 1180], [1920, 1080]]) for (const md of ['S', 'T']) { const tag0 = d + ' ' + vp.join('×') + ' ' + md;
     const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true }); await ctx.route(/firebase|script\.google/, r => r.abort());
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => { window.__L34FAST = 1; window.__SCNOJIT = 1; localStorage.setItem('l34auto', '0'); HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 20); return Promise.resolve(); }; });
+    await p.addInitScript(() => { window.__L34FAST = 1; window.__SCNOJIT = 1; window.__L34NOLOGIN = 1; localStorage.setItem('l34auto', '0'); HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 20); return Promise.resolve(); }; });
     await p.goto('file://' + path.join(ROOT, d, 'index.html') + '?home=1');
     await p.evaluate(md => { if (md === 'S') document.getElementById('goS').click(); else playMode('T', 0); }, md); await p.waitForTimeout(200);
     const N = await p.evaluate(() => A.list.length);

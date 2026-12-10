@@ -96,6 +96,8 @@ ${SCORE}
 <script>${REC}</script>
 <script>window.SSD=${JSON.stringify(SSD)};</script>
 <script>${fs.readFileSync(path.join(__dirname, '_secret.js'), 'utf8')}</script>
+<script src="../live/fb.js"></script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8')}</script>
+<script>${fs.readFileSync(path.join(__dirname, '_ss_live.js'), 'utf8')}</script>
 <script>/* 登入 條 放 在 上面 那 一排 */(function(){var b=document.getElementById('scbar'),w=document.getElementById('scbarW');if(b&&w)w.appendChild(b)})();</script>
 </body></html>`;
 const out = path.join(__dirname, 'secret.html');

@@ -1,5 +1,13 @@
 # 🐾 四年級 Review 2「About My Pet」（review2/）— 規格（接手 的 Claude 先 讀完）
 
+## 2026-12-10 第一百零三次（先讀 這一節）— 計畫＋判斷＋還沒做 `2026-12-10_第一百零三次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 背誦 提醒 | `_rc102.js` 文字 改 禮貌 精簡：「😊 寫得 很 棒！請 背 一背 你 的 短文」／隔天「😊 請 再 背 一次 短文」|
+| result.html ④ 練習量 | `_prac103.js`（`_test_build.js` 插 在 `_result85.js` 後面；result 多 載 `../score/url.js`）：老師 密碼（tpw）讀 伺服器 a:'teacher'，題組 `g4gm_r2-…` 排除 pre／post／fx、作廢；前測 t ➜ 後測 t（沒 有 ＝ 現在）；次數／時間 照 `_calc.js` counts／secOf（⏸ 做 一半 不 算 次數、時間 照 算）；兩張 散佈 圖＋r、t 檢定 p、Spearman ρ；CSV 多 兩欄。量測 `node review2/_verify_103.js` |
+| 句子 的 秘密 進 ⚡ | `_ss_live.js`（`_secret_build.js` 加 fb.js、live/_db.js、_xlive_rt.js）：`secret.html?live=0班` 看 rooms 的 cr，set 'r2s' 新 t ＝ `SSstart(cfg.pk)`，每題 送 crp，xForce ＝ `SSforce`；`_secret.js` 加 `SSLV.ans/end`、`sendG`（part ＝ 沒 做完）、`SScur`。量測 `node review2/_verify_103b.js` |
+
+
 ## 2026-12-10 第九十九次（老師 回答 第九十八次 A～E＋5 點）— 計畫＋判斷＋還沒做 `2026-12-10_第九十九次_計畫.md`（先讀 這一節）
 | 項目 | 做法 |
 |---|---|

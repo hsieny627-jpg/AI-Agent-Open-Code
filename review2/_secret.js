@@ -156,7 +156,7 @@
   function rep2() { return ls('fbrep2') === '1'; }
   function answer(ok, you) {
     if (G.done) return; G.done = true; clearInterval(TMR); hush(); var q = G.qs[G.k];
-    G.res.push([ok ? 1 : 0, 0, Math.round((Date.now() - G.qt) / 1000), 0, ok ? 1 : 0, G.k]); if (ok) G.ok++; else G.wrong.push(q);
+    G.res.push([ok ? 1 : 0, 0, Math.round((Date.now() - G.qt) / 1000), 0, ok ? 1 : 0, G.k]); if (ok) G.ok++; else G.wrong.push(q); if (window.SSLV) try { SSLV.ans(ok); } catch (e) {}
     var fb = $('#fb'), W = q.W, en = q.en || enOf(W);
     fb.className = 'on' + (ok ? ' okp' : '');
     fb.innerHTML = '<div class="fh">' + (ok ? '🎉 答對 了！' : '💡 正確 答案') + '</div>' + (ok || !you ? '' : '<div class="yx">你 的 答案：<s>' + esc(you) + '</s></div>') +
@@ -170,13 +170,17 @@
     $('#fbR').onclick = function () { var on = !rep2(); ls('fbrep2', on ? '1' : ''); this.classList.toggle('on', on); };
     nb.onclick = function () { if (nb.disabled) return; hush(); fb.className = ''; G.k++; next(); };
   }
+  /* 2026-12-10 第一百零三次 ⑤：送 成績 拆 出來（⚡ 現場任務 時間 到 ＝ 答了 幾題 就 送 幾題，SSforce）*/
+  function sendG(sc, sec) { if (!G || G.sent) return false; var u = me(), id = G.id, RC13 = id === '13' || id === '14'; if (!u || typeof scQAdd !== 'function' || (typeof scLive === 'function' && !scLive()) || !G.res.length) return false;
+    try { scQAdd({ id: u, set: 'g4gm_r2-s' + id, name: '🧩 句子 的 秘密｜' + G.def.nm + (RC13 ? (id === '14' ? '・第 2 次（隔天）' : '・第 1 次（馬上）') : ''), m: 'g', part: G.res.length < G.qs.length ? G.qs.length : 0, qs: G.res, raw: sc, fix: 0, mp: 0, mw: 0, sec: sec, src: window.SCSRC, dev: window.SCDEV, u: u + 's' + id + Date.now().toString(36), t: Date.now() }); G.sent = 1; if (typeof scFlush === 'function') scFlush(); return true; } catch (e) { return false; } }
+  window.SSforce = function () { if (!G || G.sent || G.ended) return false; clearInterval(TMR); hush(); G.done = true; $('#fb').className = ''; var n = G.res.length; G.ended = 1; if (!n) return false; sendG(Math.round(G.ok / n * 100), Math.round((Date.now() - G.t0) / 1000)); return true; };
+  window.SScur = function () { return G; };
   function end() {
+    G.ended = 1; if (window.SSLV) try { SSLV.end(); } catch (e) {}
     var RC13 = G.id === '13' || G.id === '14'; if (RC13) { var rc0 = rcGet(); if (!rc0.d1) rc0.d1 = today(); if (G.id === '14') rc0.d2 = today(); rcSet(rc0); }   /* 第九十九次 背誦 總驗收 */
     var id = G.id, tot = G.qs.length, sc = RC13 && G.rcs && G.rcs.length ? Math.round(G.rcs.reduce(function (a, b) { return a + b; }, 0) / G.rcs.length) : Math.round(G.ok / tot * 100), last = ls('r2ss_last_' + id), best = +(ls('r2ss_best_' + id) || 0), sec = Math.round((Date.now() - G.t0) / 1000);
     ls('r2ss_last_' + id, sc); if (sc > best) ls('r2ss_best_' + id, sc);
-    var rc = '（沒有 登入：沒有 記 成績）', u = me();
-    if (u && typeof scQAdd === 'function' && (typeof scLive !== 'function' || scLive())) {
-      try { scQAdd({ id: u, set: 'g4gm_r2-s' + id, name: '🧩 句子 的 秘密｜' + G.def.nm + (RC13 ? (id === '14' ? '・第 2 次（隔天）' : '・第 1 次（馬上）') : ''), m: 'g', qs: G.res, raw: sc, fix: 0, mp: 0, mw: 0, sec: sec, src: window.SCSRC, dev: window.SCDEV, u: u + 's' + id + Date.now().toString(36), t: Date.now() }); if (typeof scFlush === 'function') scFlush(); rc = '📝 記進 成績 了'; } catch (e) {} }
+    var rc = sendG(sc, sec) ? '📝 記進 成績 了' : '（沒有 登入：沒有 記 成績）';
     show('end'); var stars = sc >= 90 ? 3 : sc >= 70 ? 2 : 1;
     $('#endc').innerHTML = '<div class="rcn">' + rc + '</div><div class="stars">' + [0, 1, 2].map(function (k) { return k < stars ? '⭐' : '☆'; }).join('') + '</div>' +
       '<div class="bigs">' + G.def.ic + ' 答對 ' + G.ok + ' ／ ' + tot + '　💯 ' + sc + '</div>' + (last != null ? '<div class="cmp">上一次 ' + last + ' ➜ 這一次 ' + sc + (sc > +last ? '　🚀 進步 了！' : '') + '</div>' : '') +
