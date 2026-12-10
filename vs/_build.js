@@ -153,6 +153,7 @@ body.lsn #h0{padding-right:calc(clamp(110px,15vh,150px)/2 + 14px)}body.lsn #h1{p
 @media (orientation:portrait){.vo{grid-template-columns:1fr}.vb{min-height:60px}.vce{font-size:clamp(44px,6vh,80px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #xlvT{top:auto!important;bottom:8px}
+#xlvT{pointer-events:none}#vcv{padding-bottom:78px;overflow-y:auto;justify-content:safe center}   /* 第一百零一次：開場 多 一行 🎯 ➜〔開始〕不 可以 被 底下 ⏱ 蓋住 */
 /* 這 一頁 自己 問 左邊、右邊 登入 ➜ 不 用「請問 這是您嗎？」*/#scwho,#scbar{display:none!important}`;
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
