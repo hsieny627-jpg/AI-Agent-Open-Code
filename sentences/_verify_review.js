@@ -10,7 +10,7 @@ const NOGAS = p => p.route(/script\.google(usercontent)?\.com/, r => r.abort());
 const fs = require('fs'), path = require('path'), cp = require('child_process'), { pathToFileURL } = require('url');
 const ROOT = path.join(__dirname, '..');
 /* 2026-10-16 C4 第 8 題：遊戲 3 ➜ 6 種；第 7 題：📘 Review 1（r1.html、r1/）、四年級〔💼 職業單字網站 ↗〕 */
-const SITES = [{ d: 'g3-review', src: 'G3 - L1 + L2', games: 'g3,g5,g9,g2,g4,g1,g6,g7,g8,g10', adv: 'x3' }, { d: 'g4-review', src: 'sentences', games: 'g3,g4,g5,g2,g9,g1,g6,g7,g8,g10', adv: 'x4', jobs: 1 }];
+const SITES = [{ d: 'g3-review', src: 'G3 - L1 + L2', games: 'g3,g5,g9,g2,g4,g1,g6,g7,g8,g10', adv: 'x3' }, { d: 'g4-review', src: 'sentences', games: 'g3,g4,g5,g2,g9,g1,g6,g7,g8,g10', adv: 'x4', jobs: 1 }].filter(s => !process.env.ONLY || s.d === process.env.ONLY);   /* ONLY=g4-review 只 量 一個 */
 (async () => {
   let fails = 0, n = 0;
   const br = await chromium.launch();
