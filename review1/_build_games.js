@@ -151,5 +151,5 @@ MANY.forEach(([a, b, c]) => {
 });
 if (h.split('</style>').length - 1 < 1) throw new Error('review1 遊戲：找不到 </style>');
 h = h.replace('</style>', () => CSS + '</style>');
-fs.writeFileSync(FP, h, 'utf8');
+fs.writeFileSync(FP, require('../lesson/_wrongzoom.js').inject(h, require('path').resolve(FP)), 'utf8');   /* 第九十七次：答錯頁〔🔍〕*/
 if (!process.env.GAMES_OUT) console.log('review1 遊戲：' + GD.GAMES.length + ' 個（' + GD.GAMES.map(g => g.id + ' ' + g.n).join('／') + '），補了 ' + n + ' 處');

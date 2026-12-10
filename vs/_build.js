@@ -136,5 +136,5 @@ ${require('../score/_why3.js').js}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
 VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
-fs.writeFileSync(path.join(__dirname, 'index.html'), html);
+fs.writeFileSync(path.join(__dirname, 'index.html'), require('../lesson/_wrongzoom.js').inject(html, path.join(__dirname, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
 console.log('vs ok：主題 三年級 ' + TLIST[3].length + ' 個、四年級 ' + TLIST[4].length + ' 個；三年級 ' + D.BANK[3].length + ' 題、四年級 ' + D.BANK[4].length + ' 題；語音 ' + Object.keys(AUD).length + ' 句；' + Math.round(html.length / 1024) + ' KB');

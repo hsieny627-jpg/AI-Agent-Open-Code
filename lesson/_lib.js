@@ -74,7 +74,7 @@ module.exports = function (GL, HL) {
     const WPH = '<script>window.ZYMAP=' + J(ZYM) + ';</script>' + WPM.html(path.relative(o.dir, path.join(__dirname, '..', 'phonics', 'au')).split(path.sep).join('/') + '/');
     const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS + '\n' + require('../score/_why3.js').js + '\n' + require('../score/_round.js').js).replace('/*__CSS__*/', () => (o.css || '') + WPM.CSS + require('../score/_round.js').css)
       .replace('/*__DATA__*/', 'var CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
-    fs.writeFileSync(path.join(o.dir, 'index.html'), html.replace('</body></html>', () => WPH + '</body></html>'));
+    fs.writeFileSync(path.join(o.dir, 'index.html'), require('./_wrongzoom.js').inject(html.replace('</body></html>', () => WPH + '</body></html>'), path.join(o.dir, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
     return { say: SAY.size };
   }
   return { row, R, say, out, SAY };

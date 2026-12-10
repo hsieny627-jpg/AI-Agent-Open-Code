@@ -23,7 +23,7 @@ const cvc = [...have].filter(c => /^s_|^bk_|^bc_|^sy_|^cv_|^rm_|^cl_|^[a-z0]+-(a
 const put = (f, o, rep) => { let s = fs.readFileSync(path.join(D, f), 'utf8'); for (const k in rep) s = s.split(k).join(rep[k]); fs.writeFileSync(path.join(D, o), s); };
 /* 第九十五次 E（老師 2 甲）：自然發音 字卡 也 有〔🔍〕秒懂 頁 ➜ 拼 出來 的 是 真的 字（_words.js 的 CVC、課本 字）才 出現〔🔍〕 */
 const WPZ = require('../lesson/_wpzoom.js'), PHZH = {}; W.forEach(x => { PHZH[x[0]] = [x[1], x[2]]; });
-const ZP = WPZ(W.map(x => x[0]), 'au/', { sel: '#card', css: '#card>.wpz{top:10px;right:10px;transform:none;width:56px;height:56px;font-size:28px}#card>.wpz:active{transform:scale(.9)}',
+const ZP = WPZ(W.map(x => x[0]), 'au/', { sel: '#card', css: '#card>.wpz{top:12px;right:12px;transform:none;width:40px;height:40px;min-width:40px;min-height:40px}',
   w: 'function(t){return [].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("")}',
   zh: 'function(t){var w=[].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("");return (window.PHZH[w]||[])[0]||""}',
   ic: 'function(t){var w=[].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("");return (window.PHZH[w]||[])[1]||""}' });

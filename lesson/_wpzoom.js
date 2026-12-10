@@ -14,24 +14,30 @@ module.exports = function (texts, base, o) {
   /* 一個 字 ＝ 整個 查 ➜ 有 - 的 拆開（yo-yos 整個 查得到）➜ 縮寫 拆 成 He ＋ ’s（’s ’m ’re ’t 在 _zy.js 裡）*/
   const add = w => add1(w) || (w.indexOf('-') > 0 && w.split('-').every(x => !x || add(x))) || (/^[A-Za-z]+'[A-Za-z]+$/.test(w) && (m => add1(m[1]) && add1(m[2]))(/^(.+?)('.+)$/.exec(w)));
   [].concat(texts).forEach(t => split(t).forEach(w => { if (!add(w)) { miss.push(w); MISS.add(w.toLowerCase()); } }));
+  /* 第九十七次（老師：〔🔍〕太 明顯、干擾 學生 專心 看 字）➜ 平常 ＝ 很 淡 的 灰色 細線 小 放大鏡（看得到 圖 約 18px、不 搶 眼）；
+     手指 點 的 範圍 32px（透明）；學生 點 字（唸）以後 這 個 字 的〔🔍〕才 亮 起來 4 秒（金色）＝ 想 知道 更多 的 人 馬上 找得到 */
   const CSS = WP.CSS +
-    '.wpz{position:absolute;z-index:6;top:-.1em;right:-.15em;transform:translate(50%,-35%);width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:50%;' +
-    'border:3px solid #FFD24A;background:#13213F;color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45);font-family:inherit}' +
-    '.wpz:active{transform:translate(50%,-35%) scale(.9)}.wpzh{position:relative}' + (o.css || '');
+    '.wpz{position:absolute;z-index:6;top:0;right:0;transform:translate(62%,-55%);width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:50%;' +
+    'border:0;background:transparent;color:#8A94A8;opacity:.38;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;font-family:inherit;transition:opacity .25s,color .25s,background .25s;-webkit-tap-highlight-color:transparent}' +
+    '.wpz svg{width:56%;height:56%;display:block;pointer-events:none}' +
+    '.wpz.on{opacity:1;color:#F2B200;background:rgba(255,210,74,.26)}' +
+    '.wpz:active{opacity:1;color:#F2B200}.wpzh{position:relative}' + (o.css || '');
   const JS = function (SEL, WF, ZF, IF) {
     window.WPZOOM = 1; var Z = window.ZYMAP || {};
     var ok = function (w) { var p = String(w || '').replace(/’/g, "'").replace(/[.,?!]+$/g, '').split(/[\s-]+/).filter(Boolean); return p.length && p.every(function (x) { x = x.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ''); var f = function (y) { return Z[y] || Z[y.toLowerCase()]; }, m = /^(.+?)('.+)$/.exec(x); return !x || f(x) || (m && f(m[1]) && f(m[2])); }) && /[A-Za-z]/.test(w) && !/_/.test(w); };
     var deco = function () { [].forEach.call(document.querySelectorAll(SEL), function (t) {
       var w = WF(t), good = ok(w), b0 = t.querySelector(':scope > .wpz');   /* 同 一個 元素 換 字（自然發音 字卡）➜ 查得到 才 顯示 */
       if (b0) { b0.style.display = good ? '' : 'none'; return; } if (!good) return;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'wpz'; b.textContent = '🔍'; b.setAttribute('aria-label', '秒懂 ' + w);
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'wpz'; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>'; b.setAttribute('aria-label', '秒懂 ' + w);
       var stop = function (e) { e.stopPropagation(); }; b.addEventListener('pointerdown', stop); b.addEventListener('mousedown', stop); b.addEventListener('touchstart', stop, { passive: true });
       b.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); try { if (window.sayStop) sayStop(); } catch (er) {} window.WPOP(WF(t), ZF(t), IF(t)); });
+      /* 點 字（照舊 唸）＝ 這 個 字 的〔🔍〕亮 4 秒 */
+      t.addEventListener('click', function () { [].forEach.call(document.querySelectorAll('.wpz.on'), function (x) { if (x !== b) x.classList.remove('on'); }); b.classList.add('on'); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('on'); }, 4000); });
       t.classList.add('wpzh'); t.appendChild(b); }); };
-    /* 卡片 被 引擎 縮小（transform）時〔🔍〕也 跟著 變小 ➜ 反過來 放大，畫面 上 永遠 ≧ 44px */
+    /* 卡片 被 引擎 縮小（transform）時〔🔍〕也 跟著 變小 ➜ 反過來 放大，畫面 上 永遠 一樣 大（32px） */
     var keep = function () { [].forEach.call(document.querySelectorAll('.wpz'), function (b) { var p = b.parentNode; if (!p || !p.offsetWidth) return; var r = p.getBoundingClientRect().width / p.offsetWidth; if (!r || !isFinite(r)) return;
-      var base = parseFloat(b.getAttribute('data-px') || (b.setAttribute('data-px', b.offsetWidth || 44), b.offsetWidth || 44)), px = Math.max(base, Math.ceil(base / Math.min(1, r)));
-      if (b.style.width !== px + 'px') { b.style.width = b.style.height = b.style.minWidth = b.style.minHeight = px + 'px'; b.style.fontSize = Math.round(px * .5) + 'px'; } }); };
+      var base = parseFloat(b.getAttribute('data-px') || (b.setAttribute('data-px', b.offsetWidth || 32), b.offsetWidth || 32)), px = Math.max(base, Math.ceil(base / Math.min(1, r)));
+      if (b.style.width !== px + 'px') { b.style.width = b.style.height = b.style.minWidth = b.style.minHeight = px + 'px'; } }); };
     var d0 = deco; deco = function () { d0(); keep(); }; addEventListener('resize', function () { setTimeout(keep, 60); }); setInterval(keep, 700);
     var q = 0; var later = function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; deco(); }); };
     if (window.MutationObserver) new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true }); deco();

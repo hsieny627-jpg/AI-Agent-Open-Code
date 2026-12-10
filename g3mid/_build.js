@@ -1750,7 +1750,7 @@ const BORROWJS = 'window.ENAUD=window.ENAUD||{};(function(X){for(var k in X)if(!
   [D.DTUT.demo, D.DTUT.ord].concat(D.DTUT.quiz).forEach(q => need.push([q.en, q.v]));
   [3, 4].forEach(u => D.FIN.LESF[u].s.forEach(S => { if (S.eq) need.push([S.eq.a.say], [S.eq.b.say]); else need.push([S.en, S.v]); }));   /* 第六十五次：期末 解碼 秘笈 */
   const miss = need.filter(([t, v]) => AUD && !MYA[(v === 'm' ? 'm:' : '') + AK(t)] && !MYA[AK(t)] && !BX[AK(t)]).map(x => x[0]); if (miss.length) { console.error('✗ 解碼 動畫 沒有 語音檔：' + miss.join('、')); process.exit(1); } }
-const html = `<!doctype html>
+let html = `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>三年級 複習</title>
@@ -1767,6 +1767,7 @@ ${AUD ? '<script src="audio/aud.js"></script><script src="audio/w/aud.js"></scri
 <script>${JS}</script>
 <script>${require('../score/_dsp.js').js()}</script>
 </body></html>`;
+html = require('../lesson/_wrongzoom.js').inject(html, path.join(__dirname, 'index.html'));   /* 第九十七次 甲：答錯頁〔🔍〕*/
 if (html.indexOf('var SCG=3,') < 0) throw new Error('找不到 var SCG=3');
 fs.writeFileSync(path.join(__dirname, 'index.html'), html.replace('var SCG=3,', 'var SCG=/[?&]live=04\\d\\d/.test(location.search)?4:3,'));   /* 第四十六次：四年級 班 的 成長測驗 */
 /* 2026-10-30 第三十四次 第 1～4 點：🏠 三年級 25 題 闖關 的 專屬 網址（同一個 網頁，多 一個 HOME25）*/

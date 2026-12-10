@@ -1341,5 +1341,6 @@ ${S.RATEJS}
 </body>
 </html>`;
 
-fs.writeFileSync(process.env.GAMES_OUT || (DIR + '/games.html'), S.HEAD(process.env.GAMES_TITLE || '複習遊戲 10 種｜英文句型', CSS + SK.CSS + SCC.CSS) + (process.env.GAMES_FIX ? require(process.env.GAMES_FIX)(body) : body));
+/* 第九十七次 甲：答錯頁 點 字 以後 那 個 字 旁邊 出現 小〔🔍〕＝ 秒懂 頁（lesson/_wrongzoom.js）*/
+{ const GOUT = process.env.GAMES_OUT || (DIR + '/games.html'); fs.writeFileSync(GOUT, require('../lesson/_wrongzoom.js').inject(S.HEAD(process.env.GAMES_TITLE || '複習遊戲 10 種｜英文句型', CSS + SK.CSS + SCC.CSS) + (process.env.GAMES_FIX ? require(process.env.GAMES_FIX)(body) : body), require('path').resolve(GOUT))); }
 console.log('games ok  ' + B.GAMES.length + ' 種，題數 ' + B.GAMES.map(g => g.n).join('/'));

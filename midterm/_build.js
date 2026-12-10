@@ -672,7 +672,7 @@ if(window.FIN25){XBK='F';document.title='四年級 期末 25 題 闖關';crAuto=
 hub();crInit();
 `;
 
-const html = `<!DOCTYPE html>
+let html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -695,6 +695,7 @@ ${AUDX.map(d => '<script src="audio/' + d + '/aud.js"></script>').join('')}<scri
   ['A', 'B'].forEach(b => [1, 2].forEach(u => D.LES[b][u].s.forEach(S => { if (S.eq) need.push(S.eq.a.say, S.eq.b.say); else need.push(S.en); }))); [D.DTUT.demo, D.DTUT.ord].concat(D.DTUT.quiz).forEach(q => need.push(q.en));
   [3, 4].forEach(u => D.FIN4.LESF[u].s.forEach(S => { if (S.eq) need.push(S.eq.a.say, S.eq.b.say); else need.push(S.en); }));   /* 第六十五次：期末 解碼 秘笈 */
   const miss = AUD ? need.filter(t => !M[AK(t)]) : []; if (miss.length) { console.error('✗ 解碼 動畫 沒有 語音檔：' + miss.join('、')); process.exit(1); } }
+html = require('../lesson/_wrongzoom.js').inject(html, path.join(__dirname, 'index.html'));   /* 第九十七次 甲：答錯頁〔🔍〕*/
 fs.writeFileSync(path.join(__dirname, 'index.html'), html);
 /* 2026-10-30 第三十四次 第 1～4 點：🏠 四年級 25 題 闖關 的 專屬 網址（同一個 網頁，多 一個 HOME25）*/
 { /* 2026-11-01 第三十八次 ①：home.html ＝ 學生（11/5 00:00 下架）、t25.html ＝ 老師 專用（score/_c25.js）*/
