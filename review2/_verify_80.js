@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..'); const FXL = sc => [0, 80, 81, 82, 83, 8
 const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split('?')[0]), f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'Content-Type': /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : /\.mp3$/.test(f) ? 'audio/mpeg' : /\.wav$/.test(f) ? 'audio/wav' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
-async function page(b, W, H) { const ctx = await b.newContext({ viewport: { width: W, height: H }, permissions: ['microphone'] }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+async function page(b, W, H) { const ctx = await b.newContext({ viewport: { width: W, height: H }, permissions: ['microphone'] }); await ctx.addInitScript(() => { window.__R2ANIOK = 1; }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.route('**/*', r => /score\/url\.js|googleapis|firebaseio|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
   await p.goto('http://localhost:8766/review2/story.html'); await p.waitForTimeout(600); return { p, errs, ctx }; }
 (async () => {

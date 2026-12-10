@@ -154,7 +154,7 @@ var _pickGoR = window.pickGo;
 window.pickGo = function () { var me = this, a = arguments; if (ST.__r) return _pickGoR.apply(me, a); ST.__r = 1; RULES.show('story', ST.mode === 2 ? 2 : 1, function () { _pickGoR.apply(me, a); }); };
 /* ── 第八十次（老師 問：第一次 進來 自動 做 前測＋問卷）：QR 網址 帶 ?pre=1 才 開（老師 在 qr.html 可以 關）──
  * 選 單字 以前 先 看 這 一位（兩位）做過 前測 沒有：這 台 平板 記得 或 Firebase 有 ＝ 做過；沒 做過 ＝ 去 test.html?f=pre，做完 自動 回來 接著 選 單字。 */
-var R2PRE = /[?&]pre=1/.test(location.search);
+var R2PRE = /[?&]pre=1/.test(location.search) && !window.R2TOFF;   /* 第九十八次：前測 先 隱藏（_toff.js）*/
 function preDone(id, cb) { try { if (localStorage.getItem('r2t2:pre:' + id)) { cb(1); return; } } catch (e) {}
   if (!(window.LDB && LDB.on())) { cb(0); return; } var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; cb(0); } }, 2500);
   LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/pre').then(function (v) { if (fin) return; fin = 1; clearTimeout(t); cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
@@ -209,3 +209,19 @@ function fxDone() { if (FXS.stop) { FXS.stop(); FXS.stop = null; } ST.fx = FXS.k
       scQAdd({ id: id, set: 'g4gm_r2-fx', name: '🪄 Review 2 3D 特效 動畫', m: 'g', qs: qs, raw: av, fix: 0, mp: 0, mw: 0, sec: ST.sec || 0, src: SCSRC, dev: SCDEV, u: id + 'fx' + now.toString(36) + i, t: now }); } });
   if (typeof scFlush === 'function') try { scFlush(); } catch (e) {}
   $('#mmgo').disabled = true; mmGo(); }
+
+/* ── 2026-12-10 第九十八次（老師 第 3 點＋回答 3 甲）：寫 短文 前 一定 先 看 🧩 句子 的 秘密 動畫 第 1～12 段 ──
+ * 這 台 平板 看完 過（secret.html 每 一段 唸完 記 r2ss_seen）＝ 直接 寫；沒 看完 ＝ 蓋 一張 大 卡〔▶ 先 看 動畫〕➜ secret.html?ani=1&back=1，
+ * 看完 第 12 段 ➜〔✍️ 回去 寫 短文〕➜ story.html?res=1（r2res 記 住 一人／兩人、號碼，接著 選 單字）。 */
+function r2AniOk() { var o = {}; try { o = JSON.parse(localStorage.getItem('r2ss_seen') || '{}') || {}; } catch (e) {} for (var i = 1; i <= 12; i++) if (!o['s' + i]) return false; return true; }
+var _pickGo98 = window.pickGo;
+window.pickGo = function () { var me = this, a = arguments;
+  if (!window.R2TOFF || r2AniOk() || window.__R2ANIOK) return _pickGo98.apply(me, a);
+  try { sessionStorage.setItem('r2res', JSON.stringify({ mode: ST.mode, ids: ST.ids })); } catch (e) {}
+  if (document.getElementById('r2ani98')) return; var o = document.createElement('div'); o.id = 'r2ani98';
+  o.setAttribute('style', 'position:fixed;inset:0;z-index:95;background:rgba(5,8,20,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;text-align:center;color:#fff;font-family:inherit');
+  o.innerHTML = '<div style="font-size:clamp(36px,6.4vh,60px);font-weight:900;color:#FFE38A">🎬 先 看 動畫</div>' +
+    '<div style="font-size:clamp(24px,3.6vh,34px);font-weight:900;line-height:1.6">寫 短文 以前，先 看 <b style="color:#C9A8FF">🧩 句子 的 秘密</b><br>看完 就 知道 句子 怎麼 寫 才 對</div>' +
+    '<div style="font-size:clamp(20px,2.8vh,26px);color:#BFD3FF">看完 自動 回來 寫 ✍️</div>' +
+    '<button id="r2ani98go" style="font:inherit;font-size:clamp(28px,4.2vh,38px);font-weight:900;min-height:84px;padding:10px 40px;border-radius:999px;border:0;background:linear-gradient(180deg,#B98CFF,#7B4BE0);color:#fff;box-shadow:0 0 30px rgba(185,140,255,.6)">▶ 先 看 動畫</button>';
+  document.body.appendChild(o); document.getElementById('r2ani98go').onclick = function () { location.href = 'secret.html?ani=1&back=1'; }; };

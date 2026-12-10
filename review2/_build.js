@@ -125,7 +125,7 @@ if (!/<body[^>]*>/.test(h)) throw new Error('沒有 body');
 h = h.replace(/<body([^>]*)>/, '<body$1><script>window.SCNOPW=1</script>');
 /* 2026-12-08 第八十四次（老師：學生 登入 以後 都 沒 看見 前測、後測、問卷）：大廳 登入 以後，這 位 還 沒 做 前測 ＝ 自動 去 😊 問卷＋🎯 前測（做完 回 大廳）。
  * 別 台 平板 做過：test.html 查 Firebase ➜「✅ 已經 做過」＋記 在 這 台，下次 不再 跳。 */
-const PRE84 = `<script>(function(){var did={};function ok(i){return /^4\\d{2}(0[1-9]|[12]\\d|30)$/.test(String(i||''))}
+const PRE84 = `<script>${fs.readFileSync(path.join(__dirname, '_toff.js'), 'utf8')}</script><script>(function(){if(window.R2TOFF)return;var did={};function ok(i){return /^4\\d{2}(0[1-9]|[12]\\d|30)$/.test(String(i||''))}
 setInterval(function(){var id=window.SCID;if(!ok(id)||did[id]||document.getElementById('r2pre84'))return;did[id]=1;var d=null;try{d=localStorage.getItem('r2t2:pre:'+id)}catch(e){}if(d)return;
 var o=document.createElement('div');o.id='r2pre84';o.setAttribute('style','position:fixed;inset:0;z-index:90;background:rgba(5,8,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;color:#fff;font-family:inherit');
 o.innerHTML='<div style="font-size:clamp(34px,6vh,56px);font-weight:900;color:#FFE38A">🌟 第一次 進來</div><div style="font-size:clamp(24px,3.6vh,34px);font-weight:900">🙋 '+id+'：開始 學 Review 2 以前<br>先 做 <b style="color:#FFE38A">😊 英文 心情 問卷</b>＋<b style="color:#7CE0FF">🎯 暖身 挑戰（前測）</b><br><small style="font-size:.75em;color:#BFD3FF">約 6 分鐘・做完 自動 回 這裡</small></div><button id="r2pre84go" style="min-height:84px;width:min(100%,560px);border:0;border-radius:24px;font-size:clamp(26px,3.8vh,34px);font-weight:900;color:#05301A;background:linear-gradient(#9BF5B8,#2BCB6C);box-shadow:0 8px 0 #12783C">👉 現在 去（<span id="r2pre84n">5</span>）</button>';

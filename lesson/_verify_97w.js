@@ -1,4 +1,4 @@
-/* lesson/_verify_97w.js — 2026-12-10 第九十七次 甲：答錯頁 點 字 ➜ 旁邊 出現 小〔🔍〕（平常 沒有）➜ 點〔🔍〕＝ 秒懂 頁（大 字母、注音），點 字母 會 唸。
+/* lesson/_verify_97w.js — 【2026-12-10 第九十八次 改：〔🔍〕一直 看得到，點 ＝ 1 秒 內 秒懂 頁】2026-12-10 第九十七次 甲：答錯頁 點 字 ➜ 旁邊 出現 小〔🔍〕（平常 沒有）➜ 點〔🔍〕＝ 秒懂 頁（大 字母、注音），點 字母 會 唸。
  * 答錯頁 清單 ＝ score/_verify_94t.js 的 C（自然發音 兩種 本來 就 點 字母，不 量）。三種 螢幕，只 印 失敗。用法：node lesson/_verify_97w.js */
 const { chromium } = require('playwright'), path = require('path'), http = require('http'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
@@ -15,11 +15,11 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split
     for (const [nm, url, prep] of C) { const T = vp.join('x') + ' ' + nm + '：', pg = await ctx.newPage(), er = []; pg.on('pageerror', e => er.push(e.message));
       try { await pg.goto(B + url.split('/').map(encodeURIComponent).join('/'), { waitUntil: 'load', timeout: 30000 }); await pg.waitForTimeout(400); await pg.evaluate(prep);
         await pg.evaluate(() => { const t = document.getElementById('T'); let e = t; while (e && e !== document.body) { if (getComputedStyle(e).display === 'none') e.style.display = 'block'; if (getComputedStyle(e).visibility === 'hidden') e.style.visibility = 'visible'; e = e.parentNode; } t.scrollIntoView({ block: 'center' }); });
-        n++; if (await pg.evaluate(() => document.querySelectorAll('.wrz').length)) F.push(T + '還 沒 點 就 有〔🔍〕');
-        await pg.evaluate(() => { const t = document.getElementById('T'); (t.querySelector('b') || t).click(); }); await pg.waitForTimeout(800);
+        /* 第九十八次：不 用 先 點 字，答錯頁 一 出現 就 有〔🔍〕；點 了 1 秒 內 打開 */
+        await pg.waitForTimeout(800);
         const z = await pg.evaluate(() => { const b = document.querySelector('#T .wrz'); if (!b) return null; const r = b.getBoundingClientRect(); return [r.width, r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight]; });
-        n++; if (!z) { F.push(T + '點 字 以後 沒有〔🔍〕'); await pg.close(); continue; } n++; if (z[0] < 30 || z[0] > 42) F.push(T + '〔🔍〕大小 ' + z[0]); n++; if (!z[1]) F.push(T + '〔🔍〕超出 畫面');
-        await pg.evaluate(() => document.querySelector('#T .wrz').click()); await pg.waitForTimeout(1500);
+        n++; if (!z) { F.push(T + '答錯頁 沒有〔🔍〕'); await pg.close(); continue; } n++; if (z[0] < 30 || z[0] > 42) F.push(T + '〔🔍〕大小 ' + z[0]); n++; if (!z[1]) F.push(T + '〔🔍〕超出 畫面');
+        await pg.waitForTimeout(1500); await pg.evaluate(() => document.querySelector('#T .wrz').click()); await pg.waitForTimeout(1000);
         const o = await pg.evaluate(() => { const w = document.getElementById('wpop'); const wb = w && w.querySelector('.wpb').getBoundingClientRect(); return { on: !!w && w.classList.contains('on'), L: w ? w.querySelectorAll('.wpl[data-n]').length : 0, fit: wb ? wb.right <= innerWidth + 1 && wb.bottom <= innerHeight + 1 : false, z: w ? getComputedStyle(w).zIndex : 0 }; });
         n++; if (!o.on) F.push(T + '點〔🔍〕沒有 打開 秒懂 頁'); n++; if (!o.L) F.push(T + '秒懂 頁 沒有 字母'); n++; if (!o.fit) F.push(T + '秒懂 頁 超出 畫面');
         n++; const top = await pg.evaluate(() => { const w = document.getElementById('wpop'); if (!w) return false; const b = w.querySelector('.wpl[data-n]'); if (!b) return false; const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && !!e.closest('#wpop'); });

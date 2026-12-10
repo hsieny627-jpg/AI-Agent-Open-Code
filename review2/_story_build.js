@@ -33,7 +33,7 @@ T.push('My name is', 'His name is', 'Her name is');
 const AUD = path.join(__dirname, 'st');
 const r = pack({ texts: T, dir: AUD, lang: 'en', varName: 'STAUD', speed: 0.9 });
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
-const REC80 = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), S80 = fs.readFileSync(path.join(__dirname, '_story80.js'), 'utf8'), C80 = fs.readFileSync(path.join(__dirname, '_story80.css'), 'utf8'), RU81 = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), FX81 = fs.readFileSync(path.join(__dirname, '_fx3d.js'), 'utf8');   /* 第八十次 */
+const REC80 = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), S80 = fs.readFileSync(path.join(__dirname, '_toff.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_story80.js'), 'utf8'), C80 = fs.readFileSync(path.join(__dirname, '_story80.css'), 'utf8'), RU81 = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), FX81 = fs.readFileSync(path.join(__dirname, '_fx3d.js'), 'utf8');   /* 第八十次 */
 const SCORE = require('../score/_client.js').home(4, '../', 'school');
 
 const CSS = `

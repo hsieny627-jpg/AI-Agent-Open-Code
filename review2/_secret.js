@@ -37,11 +37,14 @@
   /* ══ 🎬 動畫 ══ */
   var A = { i: 0, gen: 0, pause: false, held: null, seen: JSON.parse(ls('r2ss_seen') || '{}') };
   function T(f, ms) { var g = A.gen, left = ms * (RATE < 1 ? 1.3 : 1), tick = function () { if (g !== A.gen) return; if (A.pause) { setTimeout(tick, 150); return; } left -= 150; if (left <= 0) f(); else setTimeout(tick, 150); }; setTimeout(tick, 150); }
+  /* 2026-12-10 第九十八次（老師 第 3 點）：寫 短文 前 一定 先 看 動畫 ＝ secret.html?ani=1&back=1：第 1～12 段、〔🧩 選單〕藏起來（不能 跳過）*/
+  var BACK98 = /[?&]back=1/.test(location.search) && /[?&]ani=1/.test(location.search);
+  if (BACK98) { var h98 = document.getElementById('aH'); if (h98) h98.style.display = 'none'; }
   function scene(i) {
     A.gen++; hush(); A.i = i; A.pause = false; $('#aP').classList.remove('on'); $('#aP').textContent = '⏸ 暫停';
     var S = D.scenes[i], st = $('#stage'), nx = $('#aN'); st.innerHTML = ''; nx.disabled = true; nx.classList.remove('glow');
     $('#aT').textContent = S.t; $('#aDots').innerHTML = D.scenes.map(function (x, k) { return '<i class="' + (k < i ? 'd' : k === i ? 'n' : '') + '"></i>'; }).join('');
-    $('#aB').disabled = i === 0; nx.textContent = i === D.scenes.length - 1 ? '🎮 去 玩 遊戲 ➜' : '▶ 下一頁';
+    $('#aB').disabled = i === 0; nx.textContent = (BACK98 && i >= 11) ? '✍️ 回去 寫 短文 ➜' : i === D.scenes.length - 1 ? '🎮 去 玩 遊戲 ➜' : '▶ 下一頁';   /* 第九十八次：從 寫 短文 來 ＝ 看完 第 12 段 回去 寫 */
     var steps = S.my ? myScene() : S.steps, k = 0, g = A.gen;
     (function run() { if (g !== A.gen) return; if (k >= steps.length) { A.seen[S.id] = 1; ls('r2ss_seen', JSON.stringify(A.seen)); nx.disabled = false; nx.classList.add('glow'); return; }
       var s = steps[k++]; if (s.clr) st.innerHTML = '';
@@ -62,7 +65,7 @@
   $('#aR').onclick = function () { scene(A.i); };
   $('#aS').onclick = function () { RATE = RATE < 1 ? 1 : 0.75; this.classList.toggle('on', RATE < 1); };
   $('#aB').onclick = function () { if (A.i > 0) scene(A.i - 1); };
-  $('#aN').onclick = function () { if (this.disabled) return; if (A.i < D.scenes.length - 1) scene(A.i + 1); else { A.gen++; hush(); hub(); } };
+  $('#aN').onclick = function () { if (this.disabled) return; if (BACK98 && A.i >= 11) { A.gen++; hush(); location.href = 'story.html?res=1'; return; } if (A.i < D.scenes.length - 1) scene(A.i + 1); else { A.gen++; hush(); hub(); } };
   $('#aH').onclick = function () { A.gen++; hush(); hub(); };
   /* 點 動畫 裡 的 英文 字 ＝ 唸 那 個 字 */
   document.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('#stage .wd,#fb .gls .gw'); if (!w) return; var b = w.querySelector('b'); if (!b) return; var t = b.textContent.trim();

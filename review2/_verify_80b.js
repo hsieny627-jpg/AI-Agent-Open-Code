@@ -6,7 +6,7 @@ const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.spl
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'Content-Type': /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : /\.mp3$/.test(f) ? 'audio/mpeg' : /\.wav$/.test(f) ? 'audio/wav' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 const U = 'http://localhost:8767/review2/';
-async function ctxOf(b, W, H) { const ctx = await b.newContext({ viewport: { width: W, height: H }, permissions: ['microphone'] });
+async function ctxOf(b, W, H) { const ctx = await b.newContext({ viewport: { width: W, height: H }, permissions: ['microphone'] }); await ctx.addInitScript(() => { window.__R2ANIOK = 1; });
   await ctx.route('**/*', r => /score\/url\.js|googleapis|firebaseio|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue()); return ctx; }
 const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorAll('.scr.on button, .scr.on .opt, .scr.on .sq, .scr.on .inp').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) bad.push(e.className || e.id); }); return bad.concat(document.documentElement.scrollWidth > innerWidth + 1 ? ['橫向 捲動'] : []); });
 (async () => {

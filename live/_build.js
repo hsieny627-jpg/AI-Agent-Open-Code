@@ -72,6 +72,13 @@ const RT = R('_db.js') + '\n' + R('_common.js') + '\n' + require('../score/_kw.j
 /* ── 老師大螢幕 ── */
 const CER = require('../score/_awd.js').CSS + require('../score/_grow.js').CSS + fs.readFileSync(path.join(ROOT, 'score/_clsx.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'score/_cer.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'rpg/_fx.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'score/_honor.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'score/_glory.css'), 'utf8'), CERRT = fs.readFileSync(path.join(ROOT, 'score/_cer_rt.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'rpg/_fx_rt.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'score/_glory_rt.js'), 'utf8') + require('../score/_awd.js').JS + require('../score/_grow.js').JS + fs.readFileSync(path.join(ROOT, 'score/_clsx_rt.js'), 'utf8');   /* 第五十九次：🏫 班級 頒獎 典禮 CLSX */   /* 2026-11-03 第四十二次 第 4 點：🏆 新 頒獎 典禮 AWD */   /* 2026-10-30 第三十四次 第 12-(4) 點：期中 挑戰 時間 到 ＝ 🏆 前 10 名（榮譽榜 那一套 GLORY，沒有 聲音）   /* 2026-10-20 第十四次：特效引擎＋自己畫的 金幣（大螢幕） */
 const J = o => JSON.stringify(o).replace(/</g, '\\u003c');
+/* 2026-12-10 第九十八次：〔🔍 錯題 分析〕的 題庫 ＝ score/_bank.js 一個 題組 一個 檔（live/qb/），大螢幕 只 下載 要 用 的；內容 沒 變 ＝ 不 重寫 */
+const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir)) fs.mkdirSync(dir); const used = new Set();
+  Object.keys(BK).forEach(k => { const f = k.replace(/\*/g, 'A').replace(/[^A-Za-z0-9_-]/g, '_'); if (used.has(f)) throw new Error('qb 檔名 重複 ' + f); used.add(f); QBF[k] = f;
+    const pick = q => { const o = {}; ['k', 'q', 'o', 'h', 'ae', 'ag', 'az', 'au', 'al', 'say', 'show'].forEach(x => { if (q[x] != null && q[x] !== '') o[x] = q[x]; }); return o; };
+    const body = JSON.stringify({ name: BK[k].name, qs: (BK[k].qs || []).map(pick) }), fp = path.join(dir, f + '.json');
+    if (!fs.existsSync(fp) || fs.readFileSync(fp, 'utf8') !== body) fs.writeFileSync(fp, body); });
+  fs.readdirSync(dir).forEach(x => { if (!used.has(x.replace(/\.json$/, ''))) fs.unlinkSync(path.join(dir, x)); }); }
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
 const host = head('現場任務 大螢幕', CER) + `<body class="host">
 <script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script>
@@ -102,6 +109,8 @@ ${CERRT}
 ${R('_host_rt.js')}
 /* 第七十八次 老師：拼音 地圖 遊戲 選單 暫時 跟 預覽 頁 listen/2026-12-07_C77/ 版面 完全 一致（從 預覽 頁 讀 出 每 一區、每 一格）*/var PMV=${J(PMVIEW())};
 ${R('_cr_host.js')}
+var QBF=${J(QBF)};
+${R('_wa98.js')}
 /* 2026-10-30 第三十四次：〔🏠 總首頁〕〔老師看板〕只 在 密碼、設定、等人（大廳）、全班 錯題 分析 畫面 出現；出題、排行榜、頒獎、課堂複習 進行中 收起來 */
 (function(){var nv=document.getElementById('hnav'),ok={hpw:1,hset:1,hlob:1,hana:1},f=function(){var on=[].filter.call(document.querySelectorAll('body>.scr'),function(x){return !x.hidden}).map(function(x){return x.id});var h=!on.length||on.some(function(id){return !ok[id]});if(nv.hidden!==h)nv.hidden=h};new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});f()})();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;

@@ -39,7 +39,12 @@ module.exports = function (BANK) {
     add(q.q); (q.o || []).forEach(o => { add(o); const r = r2En(o, q.ae, R2); if (r) add(r); }); }));
   const fsz = f => { try { return fs.statSync(path.join(ROOT, f.replace(/^\.\.\//, ''))).size > 600; } catch (e) { return false; } };
   [LN, PH, PS, PW].forEach(o => Object.keys(o).forEach(k => { if (!fsz(o[k])) delete o[k]; }));
-  return { PRE: PRE.map(d => '../' + d + '/'), M, LN, PH, PS, PW, EM, R2 };
+  /* 2026-12-10 第九十八次（老師 第 7 點：聽力 題 的 喇叭 只 聽到 中文）：「🎧 聽 句子 ➜ 選 中文 意思」的 中文 選項 ➜ 別 題 整句 翻譯 一樣 的 那 一句 英文＋錄音
+   ZE ＝ { 去掉 空白 的 中文: [英文, 錄音] }，只 收 聽力 題 的 中文 選項 用 得 到 的 */
+  const nz = t => String(t || '').replace(/[\s　]+/g, ''), need = new Set(), ZE = {};
+  Object.keys(BANK).forEach(s => BANK[s].qs.forEach(q => { if (q.au && !q.al && /🎧|聽/.test(String(q.q || '')) && !enOf(q.q)) (q.o || []).forEach(o => { if (/[㐀-鿿]/.test(o) && !/[A-Za-z]/.test(o)) need.add(nz(o)); }); }));
+  Object.keys(BANK).forEach(s => BANK[s].qs.forEach(q => { const k = nz(q.az); if (k && need.has(k) && q.ae && q.au && !ZE[k]) ZE[k] = [q.ae, q.au]; }));
+  return { PRE: PRE.map(d => '../' + d + '/'), M, LN, PH, PS, PW, EM, R2, ZE };
 };
 module.exports.enOf = enOf;
 /* Review 2 的 圖 選項（🐱❤🐛 ＝ 牠 喜歡 蟲、🐟 🎤 ＝ 牠 會 唱歌）➜ 換掉 正確 句子 的 東西／動作（老師看板 _teacher.js r2En 同 一個 規則）*/

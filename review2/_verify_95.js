@@ -20,7 +20,7 @@ const R = path.join(__dirname, '..');
     const ord = await p.evaluate(() => { var a = []; for (var i = 0; i < 40; i++) { WSEED = Math.floor(Math.random() * 1e9); a.push(['a1', 'a2', 'a3'].sort(function (x, y) { return wHash(x) - wHash(y); }).join()); } return new Set(a).size; });
     ok(ord >= 3, w + ' 作品 順序 沒有 隨機（' + ord + ' 種）');
     /* 選 單字 */
-    await p.evaluate(() => { ST.ids = ['40230']; ST.mode = 1; ST.__r = 1; ST.__g = 1; ST.ch = { sx: 'b' }; ST.pk = null; pickGo(); var o = document.getElementById('rulesov'); if (o) o.remove(); });
+    await p.evaluate(() => { window.__R2ANIOK = 1; /* 第九十八次：假設 看完 動畫 */ ST.ids = ['40230']; ST.mode = 1; ST.__r = 1; ST.__g = 1; ST.ch = { sx: 'b' }; ST.pk = null; pickGo(); var o = document.getElementById('rulesov'); if (o) o.remove(); });
     await p.waitForTimeout(400);
     const st = await p.evaluate(() => ({ vis: [].filter.call(document.querySelectorAll('#picks>.pkrow'), r => r.offsetParent).length, tr: document.querySelectorAll('#picks .p9tab tr').length, pk: ST.pk, go: getComputedStyle(document.getElementById('pgo')).display }));
     ok(st.vis === 1 && st.tr === 7 && st.pk === 0 && st.go === 'none', w + ' 一次 一步 不對 ' + JSON.stringify(st));
