@@ -15,7 +15,7 @@ module.exports = function (texts, base, o) {
   const add = w => add1(w) || (w.indexOf('-') > 0 && w.split('-').every(x => !x || add(x))) || (/^[A-Za-z]+'[A-Za-z]+$/.test(w) && (m => add1(m[1]) && add1(m[2]))(/^(.+?)('.+)$/.exec(w)));
   [].concat(texts).forEach(t => split(t).forEach(w => { if (!add(w)) { miss.push(w); MISS.add(w.toLowerCase()); } }));
   const CSS = WP.CSS +
-    '.wpz{position:absolute;z-index:6;top:-.1em;right:-.15em;transform:translate(50%,-35%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;' +
+    '.wpz{position:absolute;z-index:6;top:-.1em;right:-.15em;transform:translate(50%,-35%);width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:50%;' +
     'border:3px solid #FFD24A;background:#13213F;color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45);font-family:inherit}' +
     '.wpz:active{transform:translate(50%,-35%) scale(.9)}.wpzh{position:relative}' + (o.css || '');
   const JS = function (SEL, WF, ZF, IF) {
