@@ -351,6 +351,7 @@ function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 
 function r2Topic() { const B = require('../review2/_bank.json'), vis = [], lis = [];
   const au2 = t => { const k = akey(t); for (const [d, m] of AM) if (m[k] && fs.existsSync(path.join(ROOT, d, m[k][0]))) return ['../' + d + '/' + m[k][0], m[k][1]]; return null; };
   B.forEach((x, n) => { if (/^🔓/.test(x.q)) return; const say = x.say || x.ae, a = au2(say); if (!a || !x.ag || !x.ag.length) return;
+    if (!x.az || x.o.length < 3 || x.o.some(o => /答錯/.test(o))) return;   /* 第一百零一次：第九十九次 新 題型（找 主詞 方塊、✍️ 打字、🎤 錄音）不 適合 ⚔️ 四選一，跳過（舊 題號 不 變）*/
     const gl = [{ au: a, t: x.ag.map(w => [w[0], String(w[1]).replace(/ /g, '')]) }], o = x.o.slice(0, 4);
     if (/^🔊/.test(x.q)) lis.push(mk({ t: '<div class="vask">🎧 聽 中間 的 大 喇叭 ➜ 選 對 的 圖</div><div class="vlsn">🔊 🔊</div>', o: o.map(esc), ot: o, ls: 1, gl, az: x.az, ae: x.ae, why: x.h, i: n }));
     else vis.push(mk({ t: '<div class="vask">' + (/^🖼/.test(x.q) ? '🖼 看 圖 ➜ 選 對 的 句子' : /＝/.test(x.q) ? '✂️ 縮寫：選 一樣 的' : '✏️ 選 對 的 字 填 進去') + '</div><div class="vword">' + blank(x.q.replace(/^🖼 /, '')) + '</div>', o: o.map(esc), ot: o, gl, az: x.az, ae: x.ae, why: x.h, i: n })); });

@@ -223,8 +223,12 @@ async function listenTest(br, vp, room, tp, tg) { const tag = vp.join('×') + ' 
   /* 一回 最多 10 題：第 10 題 公布 完 ＝ 結束、送 成績 */
   for (let i = 0; i < 12; i++) { const ov = await p.evaluate(() => VS.st().over); if (ov) break; await playRound(p, [i % 3 ? 1 : 0, 1]);
     await p.waitForFunction(r => { const S = VS.st(); return S.over || (S.cur && S.cur.rev); }, null, { timeout: 15000 }); await waitNext(p, await p.evaluate(() => VS.st().r)); }
+  /* 第一百零一次（老師 1 甲、2 乙）：目標 10 題 做完 不 停 ➜ 繼續 出 題 到 時間 到（xForce）、全部 送 */
+  const e0 = await p.evaluate(() => ({ over: VS.st().over, r: VS.st().r, gd: VS.st().gd, txt: document.getElementById('vrnd').textContent }));
+  ok(!e0.over && e0.r >= 12 && e0.gd && /挑戰/.test(e0.txt), tag + ' 目標 10 題 做完 沒有 繼續 ' + JSON.stringify(e0));
+  await p.evaluate(() => window.xForce()); await p.waitForTimeout(200);
   const e = await p.evaluate(() => ({ over: VS.st().over, r: VS.st().r, end: !!document.querySelector('.vh.endh'), rec: window.__VSREC.map(x => x.set + ':' + x.n) }));
-  ok(e.over && e.r === 10 && e.end, tag + ' 10 題 沒有 結束 ' + JSON.stringify(e)); ok(e.rec.length === 2 && e.rec.every(x => /gm_vs-/.test(x) && /:10$/.test(x)), tag + ' 成績 不對 ' + e.rec.join(' '));
+  ok(e.over && e.end, tag + ' 時間 到 沒有 結束 ' + JSON.stringify(e)); ok(e.rec.length === 2 && e.rec.every(x => /gm_vs-/.test(x) && +x.split(':')[1] >= 12), tag + ' 成績 不對 ' + e.rec.join(' '));
   /* 第九十三次 H：別的 年級 的 題目 ＝ 載入 t/那個年級_主題.js、成績 ＝ 自己 年級＋vs-o主題 */
   const g0 = +room.charAt(1); ok(scr.indexOf((tg || g0) + '_' + tp + '.js') >= 0, tag + ' 載入 的 題目 檔 不對 ' + scr.join(' '));
   ok(e.rec.every(x => x.indexOf('g' + g0 + 'gm_vs-' + (tg && tg !== g0 ? 'o' : '') + tp + ':') === 0), tag + ' 成績 代號 不對 ' + e.rec.join(' '));

@@ -26,7 +26,7 @@ async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = [
     await p.waitForFunction(r => { const S = VS.st(); return S.over || (S.r > r && S.cur && !S.cur.rev); }, st.r, { timeout: 30000 }).catch(() => E.push(tag + ' 等 下一題 太 久'));
   }
   await p.waitForTimeout(300);
-  const end = await p.evaluate(() => ({ over: VS.st().over, rec: window.__VSREC, max: VS.st().max, txt: document.body.innerText, mem: Object.keys(localStorage).filter(k => /^vsr_/.test(k)).map(k => [k, JSON.parse(localStorage.getItem(k))]) }));
+  const end = await p.evaluate(() => ({ over: VS.st().over, rec: window.__VSREC, max: VS.st().max, gd: VS.st().gd, r: VS.st().r, txt: document.body.innerText, mem: Object.keys(localStorage).filter(k => /^vsr_/.test(k)).map(k => [k, JSON.parse(localStorage.getItem(k))]) }));
   errs.forEach(e => E.push(tag + ' 錯誤 ' + e)); await p.close(); return { R, end, intro }; }
 (async () => { const br = await chromium.launch();
   try { for (const [vm, tp, room] of [['e', '', '0304'], ['c', '', '0402'], ['c', 'l3l', '0304']]) {
@@ -36,18 +36,18 @@ async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = [
       const cls = room.slice(1), A = cls + '01', B = cls + '02';
       /* 第 1 次：左 錯 3、右 錯 5 */
       const P1 = [[0, 0], [1, 0], [0, 0], [1, 0], [0, 0], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1]];
-      const g1 = await game(ctx, { room, vm, tp, t: 1001, ids: [A, B], stopAt: tp ? 0 : 12 }, P1, tag + ' 第 1 次');
-      const lim1 = tp ? 10 : 0; ok(!g1.end.max, tag + ' 第 1 次 不 應該 有 10 題 限制'); ok(tp ? g1.R.length === 10 : g1.R.length === 12, tag + ' 第 1 次 題數 ' + g1.R.length);
+      const g1 = await game(ctx, { room, vm, tp, t: 1001, ids: [A, B], stopAt: 12 }, P1, tag + ' 第 1 次');
+      const lim1 = tp ? 10 : 0; ok(!g1.end.max, tag + ' 第 1 次 不 應該 有 10 題 限制'); ok(g1.R.length === 12 && g1.end.gd, tag + ' 第 1 次 題數 ' + g1.R.length);
       const wA = g1.R.map((r, i) => (P1[i] || [1, 1])[0] ? null : r.q[0]).filter(Boolean), wB = g1.R.map((r, i) => (P1[i] || [1, 1])[1] ? null : r.q[1]).filter(Boolean);
       const mA = g1.end.mem.find(m => m[0].endsWith('_' + A)), mB = g1.end.mem.find(m => m[0].endsWith('_' + B));
       ok(mA && mA[1].n === 1 && mA[1].w.length === wA.length && mB && mB[1].w.length === wB.length, tag + ' 第 1 次 錯題 沒有 記 ' + JSON.stringify(g1.end.mem).slice(0, 200) + ' 要 ' + wA.length + '／' + wB.length);
       { const pq = await ctx.newPage(); await pq.goto('file://' + path.join(ROOT, 'vs', 'index.html')); if (process.env.DBG) console.log(await pq.evaluate(() => JSON.stringify(Object.keys(localStorage).filter(k => /vsr/.test(k)).map(k => k + '=' + localStorage.getItem(k))))); await pq.close(); }
       /* 第 2 次：全部 答對 */
-      const g2 = await game(ctx, { room, vm, tp, t: 1002, ids: [A, B] }, null, tag + ' 第 2 次');
-      ok(g2.end.max === 10 && g2.R.length === 10 && g2.end.over, tag + ' 第 2 次 不是 10 題 ' + g2.R.length + ' max ' + g2.end.max);
+      const g2 = await game(ctx, { room, vm, tp, t: 1002, ids: [A, B], stopAt: 12 }, null, tag + ' 第 2 次');
+      ok(g2.end.max === 10 && g2.R.length === 12 && g2.end.gd && g2.end.over, tag + ' 第 2 次 目標 10 題 做完 沒有 繼續 到 時間 到 ' + g2.R.length + ' max ' + g2.end.max);
       ok(/第 2 次/.test(g2.intro) && /10 題/.test(g2.intro), tag + ' 開場 沒有 說 第 2 次 10 題 ' + g2.intro.slice(0, 200));
-      ok(/第 2 次 挑戰/.test(g2.end.txt), tag + ' 結束 頁 沒有 第 2 次');
-      ok(g2.end.rec.length === 2 && g2.end.rec.every(x => x.n === 10), tag + ' 第 2 次 成績 沒有 送 ' + JSON.stringify(g2.end.rec));
+      
+      ok(g2.end.rec.length === 2 && g2.end.rec.every(x => x.n === 12), tag + ' 第 2 次 成績 沒有 送 ' + JSON.stringify(g2.end.rec));
       for (const [k, W, nm] of [[0, wA, '左'], [1, wB, '右']]) { const rd = g2.R.map(r => r.q[k]).filter(c => c.rd);
         const want = vm === 'e' ? W.length : null;
         if (want != null) { ok(g2.R.slice(0, want).every(r => r.q[k].rd) && rd.length === want, tag + ' ' + nm + ' 前 ' + want + ' 題 不是 類似 題 ' + g2.R.map(r => r.q[k].rd ? 1 : 0).join(''));
@@ -59,8 +59,8 @@ async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = [
       const pg = await ctx.newPage(); await pg.goto('file://' + path.join(ROOT, 'vs', 'index.html'));
       await pg.evaluate(([A, B, f, items]) => { const ks = Object.keys(localStorage).filter(k => /^vsr_/.test(k)); ks.forEach(k => { const v = JSON.parse(localStorage.getItem(k)); if (k.endsWith('_' + A)) v.w = items; else v.w = []; localStorage.setItem(k, JSON.stringify(v)); }); },
         [A, B, f0, Array.from({ length: 12 }, (_, i) => g1.R[i % g1.R.length].q[0]).map(c => ({ f: c.f, i: c.i }))]); await pg.close();
-      const g3 = await game(ctx, { room, vm, tp, t: 1003, ids: [A, B] }, null, tag + ' 第 3 次');
-      ok(g3.R.length === 10 && g3.R.every(r => r.q[0].rd), tag + ' 錯 12 題 ➜ 10 題 沒有 全部 類似 題 ' + g3.R.map(r => r.q[0].rd ? 1 : 0).join(''));
+      const g3 = await game(ctx, { room, vm, tp, t: 1003, ids: [A, B], stopAt: 12 }, null, tag + ' 第 3 次');
+      ok(g3.R.length === 12 && g3.R.slice(0, 10).every(r => r.q[0].rd), tag + ' 錯 12 題 ➜ 10 題 沒有 全部 類似 題 ' + g3.R.map(r => r.q[0].rd ? 1 : 0).join(''));
       ok(/第 3 次/.test(g3.intro), tag + ' 第 3 次 開場 沒有 寫 第 3 次');
       await ctx.close(); } }
   finally { await br.close(); }
