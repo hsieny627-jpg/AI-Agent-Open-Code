@@ -99,7 +99,7 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     await p.evaluate(() => RULES.show('test', 2, () => {})); await p.waitForFunction(() => !document.getElementById('rok').disabled, null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700);
     ok(await p.evaluate(() => document.querySelectorAll('.rli').length === 5 && (r => r.bottom <= innerHeight + 1)(document.getElementById('rok').getBoundingClientRect())), tag + ' 前後測 規則 不是 5 條 或〔懂了〕超出');
     /* ⑩ 老師 專區 */
-    const now = Date.now(), sat = new Date(2026, 11, 12, 15, 0).getTime(), mon = new Date(2026, 11, 8, 10, 0).getTime();
+    const now = Date.now(), sat = Date.parse('2026-12-12T15:00:00+08:00'), mon = Date.parse('2026-12-08T10:00:00+08:00');   /* 第九十五次：老師 專區 照 台灣 時間 重新 算 課後 */
     await p.goto(U + 'teacher.html'); await p.waitForTimeout(400);
     await p.evaluate(({ CH, sat, mon }) => { const ln = n => ({ n, en: 'My name is Ken.', tot: 90 - n, acc: 100, spd: 60, cpm: 20, sec: 15, miss: 0, h: n === 2 ? { cap: 1 } : {} });
       const sp = n => ({ n, en: 'I have a dog.', tot: 84, pr: 86, in: 78, it: [['發音', 3, '很 清楚'], ['語調', 2, '句尾 往下']], weak: n === 3 ? ['dog'] : [], miss: [] });
