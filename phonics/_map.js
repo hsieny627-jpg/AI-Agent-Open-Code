@@ -287,6 +287,8 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-sc]');if(s
   const cb=e.target.closest('[data-capani]');if(cb){capAni(SC[+cb.dataset.capani]);return}
   /* 點 字母／注音／音標 ＝ 聽＋放大＋發亮（老師 第五十七次 4-4：以後 全部 字卡 都 這樣）*/
   const ck=e.target.closest('#s_ani .ck,#mapOut .ck,#sylOut .ck,#manyOut .ck,#more2w .ck,#fb .ck,#gbody .ck,#m2w .ck');if(ck){const tl=ck.querySelector('.tl[data-t]'),a=ck.dataset.zy||(tl&&auOf(tl.dataset.t,tl.dataset.cd==='1'));if(a&&!ck.classList.contains('sil')){ck.classList.add('on');say(a).then(()=>ck.classList.remove('on'))}return}
+  /* 第九十四次：答對／答錯 頁 點 單字（字母 以外 的 地方）＝ 唸 整個 單字 */
+  const fw=e.target.closest('#fb .wrow');if(fw&&!e.target.closest('button')){const fb=$('#fb'),a=fb&&fb.dataset.au;if(a){fw.classList.add('tapw');say(a).then(()=>setTimeout(()=>fw.classList.remove('tapw'),150))}return}
   const w=e.target.closest('[data-m]');if(w&&w.closest('#more2w')&&!e.target.closest('[data-bsp]')){say(MORE2[+w.dataset.m].au)}});
 $('#aPrev').onclick=()=>scCard(Math.max(0,SCI-1));$('#aNext').onclick=()=>{const nb=$('#chNx');if(nb&&SC[SCI]&&SC[SCI].k==='chain'){nb.click();return}scCard(Math.min(SC.length-1,SCI+1))};   /* 第六十一次 老師 2-(2)：從 CVC 到 課本 的 動畫 頁〔下一頁〕＝ 下 一個 單字 的 動畫 */$('#aAgain').onclick=()=>scPlay(SCI,SMODE);$('#aIdx').onclick=idxDraw;
 $('#aPause').onclick=()=>{PAUSED=!PAUSED;$('#aPause').textContent=PAUSED?'▶️ 繼續':'⏸️ 暫停';$('#aPause').classList.toggle('on',PAUSED);if(PAUSED)AU.pause()};

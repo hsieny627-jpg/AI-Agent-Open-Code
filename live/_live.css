@@ -328,6 +328,7 @@ button.big.go,button.go{background:linear-gradient(#FFE07A,#E8A900);color:#23160
 .ant,.mok{display:flex;align-items:center;gap:14px;font-size:clamp(24px,3vh,32px);color:#7BF0A8;margin-top:8px}.ant button,.mok button{min-height:52px;font-size:22px}
 .gls{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:flex-end;justify-content:center;margin:6px 0}
 .gw{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.miss .gw:not(.gp){cursor:pointer;border-radius:10px}.gw.tap{background:rgba(255,224,122,.35)}
 .gw b{font-size:clamp(34px,5vh,58px);color:#fff}.gw i{font-style:normal;font-size:clamp(20px,2.6vh,30px);color:#FFE07A;min-height:1.2em}
 .gls.big .gw b{font-size:clamp(42px,7vh,80px)}.gls.big .gw i{font-size:clamp(24px,3.2vh,38px)}
 .gw.gp{margin-left:-12px}.gw.gp i{display:none}

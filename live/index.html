@@ -335,6 +335,7 @@ button.big.go,button.go{background:linear-gradient(#FFE07A,#E8A900);color:#23160
 .ant,.mok{display:flex;align-items:center;gap:14px;font-size:clamp(24px,3vh,32px);color:#7BF0A8;margin-top:8px}.ant button,.mok button{min-height:52px;font-size:22px}
 .gls{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:flex-end;justify-content:center;margin:6px 0}
 .gw{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.miss .gw:not(.gp){cursor:pointer;border-radius:10px}.gw.tap{background:rgba(255,224,122,.35)}
 .gw b{font-size:clamp(34px,5vh,58px);color:#fff}.gw i{font-style:normal;font-size:clamp(20px,2.6vh,30px);color:#FFE07A;min-height:1.2em}
 .gls.big .gw b{font-size:clamp(42px,7vh,80px)}.gls.big .gw i{font-size:clamp(24px,3.2vh,38px)}
 .gw.gp{margin-left:-12px}.gw.gp i{display:none}
@@ -3171,6 +3172,7 @@ var LV={
     '.w3{margin:.35em auto 0;max-width:96%;border-radius:18px;background:rgba(10,40,24,.55);border:3px solid #FFD400;padding:.3em .6em;text-align:center;animation:w3in .35s ease-out both}' +
     '.w3 .w3h{font-weight:900;color:#FFE680;font-size:clamp(18px,2.4vh,24px)}' +
     '.w3 .w3r{display:flex;align-items:flex-end;justify-content:center;gap:.5em;flex-wrap:wrap}' +
+    '.w3 .w3c{cursor:pointer;border-radius:10px}.w3 .w3c.tap{background:rgba(255,224,122,.35)}' +
     '.w3 .w3c{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}' +
     '.w3 .w3c b{font-size:clamp(30px,5vh,52px);font-family:Andika,inherit;padding:0 .18em;border-radius:.2em}' +
     '.w3 .w3c i{font-style:normal;font-size:clamp(20px,2.8vh,28px);color:#fff;font-weight:800}' +
@@ -3211,10 +3213,15 @@ var LV={
     /* 先 換 一般 的 字（sister ➜ aunt），找不到 才 換 人名 */
     var nn = out.filter(function (x) { return !NAMES[x.w]; }); if (nn.length) out = nn;
     return out.length ? out[Math.floor(Math.random() * out.length)] : null; }
+  /* 2026-12-09 第九十四次：② 🔍 關鍵 在 這裡 的 字 點 一下 ＝ 唸（英文 用 那 一頁 給 的 o.tap；沒 給 ＝ 瀏覽器 美式 語音）*/
+  var TAPF = null;
+  document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.w3c'); if (!c) return; var b = c.querySelector('b'), w = b ? b.textContent.trim() : '';
+    if (!/[A-Za-z]/.test(w)) return; if (TAPF) { try { TAPF(w); } catch (x) { } } else { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .8; speechSynthesis.speak(u); } catch (x) { } }
+    c.classList.add('tap'); setTimeout(function () { c.classList.remove('tap'); }, 800); });
   window.W3 = {
     make: function (box, o) {
       try {
-        if (!box || window.__NOW3) return null;
+        if (!box || window.__NOW3) return null; if (o.tap) TAPF = o.tap;
         var you = [].slice.call(box.querySelectorAll(o.youSel || '.ypv .kwx,.myou .kwx,.vme .kwx')).map(function (e) { return e.textContent.replace(/[,.?!]+$/, '').trim(); }).filter(Boolean),
           CEL = o.cell || '.gw', WOF = o.word || function (g) { var b = g.querySelector('b'); return (b || g).textContent; },
           ok = [].slice.call(box.querySelectorAll(o.okSel || '.gls .kwok')).map(function (e) { var g = e.closest(CEL) || e; return WOF(g).replace(/[,.?!]+$/, '').trim(); }).filter(Boolean);
@@ -3378,7 +3385,7 @@ var MINI=(function(){
       /* 2026-12-09 第九十一次：答錯 ＝ 四個 選項 收起來（「❌ 你 選 的」已經 寫 在 下面），正確 答案＋② 才 放得下 iPad 一個 畫面 */
       {var mos=EL.querySelector('.mos');if(mos)mos.style.display='none'}
       /* 2026-12-09 第八十九次 C 第二部分：等人 小遊戲 答錯 也 有 ② 🔍 關鍵 在 這裡（平板 不 出聲 ➜ 只 放 ②；有 ② 多 看 1.2 秒）*/
-      try{if(you&&typeof KWM==='function'){KWM(fb.querySelector('.myou span'),fb.querySelectorAll('.miss .gls .gw'));if(window.W3){var ZG={};(q.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});w3=W3.make(fb,{okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||LZH(w)},swap:false});if(w3)w3.show(fb.querySelector('.miss .gls'))}}}catch(e){w3=null}}
+      try{if(you&&typeof KWM==='function'){KWM(fb.querySelector('.myou span'),fb.querySelectorAll('.miss .gls .gw'));if(window.W3){var ZG={};(q.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});w3=W3.make(fb,{tap:function(w){LV.say(null,w,1)},okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||LZH(w)},swap:false});if(w3)w3.show(fb.querySelector('.miss .gls'))}}}catch(e){w3=null}}
       /* 2026-12-09 第九十一次（我的判斷，老師 同意）：三年級 第三課 題目 的 ② ＝ 正確 關鍵字 唸 兩次（老師 3：唸 兩次 即可）*/
       var kw=w3&&R.D&&R.D.l3?fb.querySelector('.w3c.ok b'):null,kf=kw?(typeof MINIL3W!=='undefined'?MINIL3W:{})[String(kw.textContent).toLowerCase().replace(/’/g,"'").replace(/[^a-z']/g,'')]:'';
       if(kf){var k0=R.k;auPlay(kf,function(){if(!R||R.k!==k0)return;later(function(){auPlay(kf,function(){if(R&&R.k===k0)later(go,Math.round(1500*SLW()))})},500)})}
@@ -3542,7 +3549,7 @@ function rev(m){clearTimeout(S.tm);var r=m.r||{},id=S.id,ok=!!(r.ok&&r.ok[id]),s
   /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光（score/_kw.js）*/
   if(!ok&&typeof KWM==='function')KWM(o.querySelector('.myou span'),o.querySelectorAll('.miss .gls .gw'));
   /* 2026-12-09 第八十九次 C 第二部分：② 🔍 關鍵 在 這裡（平板 不 出聲、老師 控制 節奏 ➜ 只 放 ②，不 唸、不 換 字）*/
-  if(!ok&&window.W3){var ZG={};(V.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});var w3=W3.make(o,{okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||(typeof LZH==='function'?LZH(w):'')},swap:false});if(w3)w3.show(o.querySelector('.miss .gls'))}
+  if(!ok&&window.W3){var ZG={};(V.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});var w3=W3.make(o,{tap:function(w){LV.say(null,w,1)},okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||(typeof LZH==='function'?LZH(w):'')},swap:false});if(w3)w3.show(o.querySelector('.miss .gls'))}
   /* 2026-10-20 第十四次：答對 打魔王 ＝ 平板 上 演 你的 武器 特效（照 武器、寵物、5 碼，每一次 不一樣；沒有 聲音） */
   if(ok&&m.game==='boss'&&typeof RPFX!=='undefined'&&S.me&&S.me.st&&S.me.st.eq.h){var bx=o.querySelector('.rbx');if(bx)setTimeout(function(){var R0=bx.getBoundingClientRect();RPFX.attack(bx,{from:{x:R0.width*.15,y:R0.height*.5},to:{x:R0.width*.85,y:R0.height*.35},w:S.me.st.eq.w,id:S.id,p:S.me.st.eq.p,quick:true,noNum:true})},150)}
   now(ok?'✔ 答對了！👀 看 大螢幕':'📌 看 正確 答案','ok');
@@ -3597,6 +3604,10 @@ function fxOff(){var q=$('#sq');['fog','float','shake'].forEach(function(c){q.cl
 function kingBtn(){var b=$('#kch');if(!b)return;var m=S.m,on=m&&m.game==='king'&&m.phase==='q';
   if(on){var T=(m.r&&m.r.tot)||{},L=Object.keys(T).sort(function(a,c){return T[c]-T[a]});on=L.slice(0,3).indexOf(S.id)<0}b.hidden=!on}
 document.addEventListener('click',function(e){var t=e.target,c=function(s){return t.closest?t.closest(s):null},b;
+  /* 2026-12-09 第九十四次：答錯頁 點 一個 英文 字 ＝ 唸 那 個 字 */
+  if((b=c('.gls .gw'))&&!b.classList.contains('gp')&&!c('button')){var wb=b.querySelector('b'),w=wb?wb.textContent.trim().replace(/[.,!?]+$/,''):'';
+    if(/^['’]/.test(w)&&b.previousElementSibling&&b.previousElementSibling.querySelector('b'))w=b.previousElementSibling.querySelector('b').textContent.trim()+w;
+    if(/[A-Za-z]/.test(w)){LV.say(null,w,1);b.classList.add('tap');setTimeout(function(){b.classList.remove('tap')},800)}return}
   if(c('#sIn')){scLogin(loginDone);return}
   if(c('#sigo')){if($('#sigo').disabled)return;S.introOK=1;try{sessionStorage.setItem('lv_intro',S.id)}catch(e){}scr('swait');wait();return}
   if(c('#howb')){var hw=$('#whow');hw.hidden=!hw.hidden;return}

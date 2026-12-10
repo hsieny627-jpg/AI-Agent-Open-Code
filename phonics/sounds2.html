@@ -168,6 +168,7 @@ h2.st{margin:4px 0 8px;font-size:clamp(24px,3vw,34px);color:#FFE07A;text-align:c
 #fb{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
 #fb[hidden]{display:none}#fb.no{background:linear-gradient(180deg,#0E5E3A,#063A23)}#fb.ok{background:rgba(5,12,40,.94)}
 #fb h2{margin:0;font-size:clamp(30px,4vw,46px)}#fb .yo{font-size:24px;color:#FFD0D0}#fb .yo s{font-family:var(--an);font-size:34px}
+#fb .wrow{cursor:pointer;border-radius:14px}#fb .wrow.tapw{background:rgba(255,224,122,.3);box-shadow:0 0 0 4px rgba(255,224,122,.45)}
 #fb .tip{font-size:clamp(20px,2.4vw,26px);color:#FFFBE0;max-width:1000px;line-height:1.5}
 #fb .btn{margin-top:6px}
 .res2{font-size:clamp(70px,10vw,120px);font-weight:900;color:#FFE07A;text-shadow:0 0 30px rgba(255,213,74,.6)}
@@ -3406,6 +3407,8 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-sc]');if(s
   const cb=e.target.closest('[data-capani]');if(cb){capAni(SC[+cb.dataset.capani]);return}
   /* 點 字母／注音／音標 ＝ 聽＋放大＋發亮（老師 第五十七次 4-4：以後 全部 字卡 都 這樣）*/
   const ck=e.target.closest('#s_ani .ck,#mapOut .ck,#sylOut .ck,#manyOut .ck,#more2w .ck,#fb .ck,#gbody .ck,#m2w .ck');if(ck){const tl=ck.querySelector('.tl[data-t]'),a=ck.dataset.zy||(tl&&auOf(tl.dataset.t,tl.dataset.cd==='1'));if(a&&!ck.classList.contains('sil')){ck.classList.add('on');say(a).then(()=>ck.classList.remove('on'))}return}
+  /* 第九十四次：答對／答錯 頁 點 單字（字母 以外 的 地方）＝ 唸 整個 單字 */
+  const fw=e.target.closest('#fb .wrow');if(fw&&!e.target.closest('button')){const fb=$('#fb'),a=fb&&fb.dataset.au;if(a){fw.classList.add('tapw');say(a).then(()=>setTimeout(()=>fw.classList.remove('tapw'),150))}return}
   const w=e.target.closest('[data-m]');if(w&&w.closest('#more2w')&&!e.target.closest('[data-bsp]')){say(MORE2[+w.dataset.m].au)}});
 $('#aPrev').onclick=()=>scCard(Math.max(0,SCI-1));$('#aNext').onclick=()=>{const nb=$('#chNx');if(nb&&SC[SCI]&&SC[SCI].k==='chain'){nb.click();return}scCard(Math.min(SC.length-1,SCI+1))};   /* 第六十一次 老師 2-(2)：從 CVC 到 課本 的 動畫 頁〔下一頁〕＝ 下 一個 單字 的 動畫 */$('#aAgain').onclick=()=>scPlay(SCI,SMODE);$('#aIdx').onclick=idxDraw;
 $('#aPause').onclick=()=>{PAUSED=!PAUSED;$('#aPause').textContent=PAUSED?'▶️ 繼續':'⏸️ 暫停';$('#aPause').classList.toggle('on',PAUSED);if(PAUSED)AU.pause()};
@@ -3610,7 +3613,7 @@ async function answer(ok,info){if(G.lock===G.q)return;G.lock=G.q;if(G.t)G.t.stop
 function wordBoxHTML(x,o){return '<div class="wrow">'+wordHTML(info2spec(x),Object.assign({dots:1},o||{}))+'</div>'}
 function info2spec(x){return x.spec||specOf(x)}
 async function readWord(spec,au,root){const S=parse(spec),cks=root.querySelectorAll('.ck');let k=0;for(const Bx of S)for(const b of Bx)for(const c of b.ch){const el=cks[k++];if(!c.t||b.type==='g'||!el)continue;el.classList.add('on');await say(auOf(c.t,b.coda));el.classList.remove('on')}await say(au)}
-function okPage(info){return new Promise(async res=>{if(window.__PHFAST&&!window.__PHFB){res();return}const f=$('#fb');f.className='ok';f.hidden=false;
+function okPage(info){return new Promise(async res=>{if(window.__PHFAST&&!window.__PHFB){res();return}const f=$('#fb');f.className='ok';f.hidden=false;f.dataset.au=info.au||'';
   f.innerHTML='<h2>✅ 答對了！</h2>'+wordBoxHTML(info.x||info)+(info.zh?'<div class="tip">'+info.zh+'</div>':'');sparks(innerWidth/2,innerHeight/2,24);await say(info.au);if(info.twice){await wait(350);await say(info.au)}await wait(500);f.hidden=true;res()})}
 /* 2026-12-06 第七十三次（老師：自然發音 的 答錯頁 也 要 紅底／金黃底）：你 選 的 字 裡 跟 正確 答案 不一樣 的 字母 ＝ 紅底 白字；正確 答案 裡 你 沒有 的 字母（那 一格）＝ 金黃 底＋發光。只 比 英文 字母（選 注音、聲音 的 題 不 標）*/
 function phMark(sEl,Ls){if(!sEl||!Ls||!Ls.length)return;const y=sEl.textContent.trim(),c=Ls.map(e=>e.textContent).join('');if(!/^[a-z]+$/i.test(y)||!/^[a-z]+$/i.test(c)||y.toLowerCase()===c.toLowerCase())return;
@@ -3665,7 +3668,7 @@ async function pk2Say(d,f,first,dead){if(!d.o.length)return;const cs=[...f.query
   '.pk2a{font-size:clamp(28px,4.4vh,44px);color:#FFE680;align-self:center}.pk2y{font-size:clamp(18px,2.4vh,24px);color:#E8FFE8;font-weight:800;margin-top:2px}'+
   '#fb.no.pk2s{gap:4px}#fb.no.pk2s .wrow{transform:scale(.8);margin:-12px 0}#fb.no.pk2s .tip,#fb.no.pk2s .sum{font-size:18px}'+
   '@keyframes pk2in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes pk2z{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';document.head.appendChild(st)})();
-function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;
+function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;f.dataset.au=info.au||'';
   f.innerHTML='<h2>'+(info.yours==null?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+(info.yours!=null?'<div class="yo">你 選 的：<s class="en">'+info.yours+'</s></div>':'')+'<div class="tip">✅ 正確：</div>'+wordBoxHTML(info.x||info)+
     '<div class="sum">'+patTxt(info2spec(info.x||info))+'：<b>'+countOf(info2spec(info.x||info)).n+' 個 聲音</b></div>'+(info.tip?'<div class="tip">💡 '+info.tip+'</div>':'')+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';phMark(f.querySelector('.yo s'),[...f.querySelectorAll('.wrow .L')]);
   const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);{const d=pk2Key(info);if(d&&f.contains(go)){const e=document.createElement('div');e.innerHTML=pk2HTML(d);f.insertBefore(e.firstChild,go);if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');let sk=false;await pk2Say(d,f,()=>{go.disabled=false;go.textContent='⏭ 我 懂了';go.onclick=()=>{sk=true;f.hidden=true;res()}},()=>sk);if(sk)return   /* 第九十次：現場任務 也 唸出來；第九十一次：唸 兩次＋〔⏭ 我 懂了〕*/}}go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}

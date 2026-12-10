@@ -3142,6 +3142,10 @@ const lbTxt=w=>{const p=parts(w);return LBM===1?p.i+' ➜ '+p.i+p.v+' ➜ '+w:p.
 async function blend2(root,w,m,dead){dead=dead||(()=>false);const p=parts(w),us=[...root.querySelectorAll('.u')],c=codeOf(w),on=a=>{us.forEach((u,k)=>u.classList.toggle('hl',a.indexOf(k)>=0))};
   const steps=m===1?[[[0],sOf(p,0)],[[0,1],PH2.partCode(c,'iv')],[[0,1,2],c]]:[[[0],sOf(p,0)],[[1,2],PH2.partCode(c,'ve')],[[0,1,2],c]];
   root.classList.add('j1');for(const [ks,au] of steps){if(dead())break;on(ks);if(ks.length===3)root.classList.add('j2');await say(au);await wait(450)}on([])}
+/* 2026-12-09 第九十四次：答錯頁／答對頁 點 單字（圖、中文、整個 字、你 選 的 字）＝ 唸 那 個 字；點 字母 ＝ 唸 那 個 字母 的 聲音（bindLet）*/
+window.__wTap=(...a)=>wTap(...a);function wTap(f,w,au,yp){const wc=au||(parts(w)?codeOf(w):null),yc=yp&&parts(yp)?codeOf(yp):null;
+  f.addEventListener('click',e=>{const t=e.target;if(t.closest('button')||t.closest('.u'))return;const c=t.closest('.cw,.em,.zh'),y=t.closest('.yw');const x=c&&wc?[c,wc]:y&&yc?[y,yc]:null;if(!x)return;
+    x[0].classList.add('tapw');say(x[1]).then(()=>setTimeout(()=>x[0].classList.remove('tapw'),150))})}
 function bindLet(root){root.addEventListener('click',e=>{const u=e.target.closest('.u');if(!u)return;const w=u.closest('.lt').dataset.w,k=+u.dataset.u;u.classList.add('hl');say(sOf(parts(w),k)).then(()=>setTimeout(()=>u.classList.remove('hl'),150))})}
 /* ══ 嘴巴 提示（容易 搞混 的 音）══ */
 /* 第四十九次 老師：錯題 解析 刪 多餘 的 字、圖示、例字（例：「嘴巴 扁扁、小小 的（insect）」）➜ 只 留 一個 關鍵 差別；母音 不 寫 說明 */
@@ -3187,7 +3191,7 @@ async function answer(g,okk,pick,w,o){o=o||{};if(g.lock===g.q)return;g.lock=g.q;
   else{g.combo=0;g.wrong.push(o.bw||w);await (o.noPage||noPage)(g,w,pick,o)}
   if(!alive(g))return;g.q++;if(typeof g.onQ==='function')g.onQ();if(g.q>=nq(g)){end(g);return}GM[g.k].q(g)}
 /* ✅ 答對了！（一頁：字＋音標＋圖＋唸 一次）*/
-async function okPage(g,w,o){const f=H('div','fb','<div class="box pop"><h3>✅ 答對了！</h3>'+(o.okHTML||(parts(w)?letRow(w,96,'okr'):'<div class="cw">'+w+'</div>'))+(REAL[w]?'<div class="em">'+REAL[w].em+'</div><div class="zh">'+REAL[w].zh+'</div>':'')+'</div>');document.body.appendChild(f);
+async function okPage(g,w,o){const f=H('div','fb','<div class="box pop"><h3>✅ 答對了！</h3>'+(o.okHTML||(parts(w)?letRow(w,96,'okr'):'<div class="cw">'+w+'</div>'))+(REAL[w]?'<div class="em">'+REAL[w].em+'</div><div class="zh">'+REAL[w].zh+'</div>':'')+'</div>');document.body.appendChild(f);wTap(f,w,o.au,null);
   if(o.okRun)await o.okRun(f);else if(parts(w))await blend(f.querySelector('.lt'),w);else await say(o.au||codeOf(w));await wait(500);f.remove()}
 /* 2026-12-06 第七十三次（老師：自然發音 的 答錯頁 也 要 紅底／金黃底）：你 選 的 字 裡 跟 正確 答案 不一樣 的 字母 ＝ 紅底 白字；正確 答案 裡 你 沒有 的 字母（那 一格）＝ 金黃 底＋發光。只 比 英文 字母（選 注音、聲音 的 題 不 標）*/
 function phMark(sEl,Ls){if(!sEl||!Ls||!Ls.length)return;const y=sEl.textContent.trim(),c=Ls.map(e=>e.textContent).join('');if(!/^[a-z]+$/i.test(y)||!/^[a-z]+$/i.test(c)||y.toLowerCase()===c.toLowerCase())return;
@@ -3209,6 +3213,7 @@ async function pkcSay(f,K,dead,first){const cs=[...f.querySelectorAll('.pk2c.ok'
   '.pk2c{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}.pk2c b{font-family:var(--andika);font-size:clamp(34px,5.4vh,56px);padding:0 .2em;border-radius:.2em}.pk2c i{font-style:normal;margin-top:4px}'+
   '.pk2c.no b{background:#E53935;color:#fff;text-decoration:line-through;text-decoration-thickness:.08em}.pk2c.ok b{background:#FFD400;color:#2A1A00;box-shadow:0 0 0 .07em #fff,0 0 .5em .15em rgba(255,212,0,.9)}.pk2c.ok.on b{animation:pk2z .7s ease-in-out}'+
   '.pk2a{font-size:clamp(28px,4.4vh,44px);color:#FFE680;align-self:center}.pk2y{font-size:clamp(18px,2.4vh,24px);color:#E8FFE8;font-weight:800;margin-top:2px}'+
+  '.fb .cw,.fb .em,.fb .zh,.fb .yw{cursor:pointer;border-radius:12px}.fb .tapw{background:rgba(255,224,122,.4);box-shadow:0 0 0 4px rgba(255,224,122,.5)}',
   '.fb.pk2s .box{padding:10px 14px}.fb.pk2s .lt .L{font-size:70px!important}.fb.pk2s .cw{font-size:64px}.fb.pk2s .em{font-size:48px}.fb.pk2s .zh{font-size:22px}'+
   '@keyframes pk2in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes pk2z{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';document.head.appendChild(st)})();
 /* ❌ 答錯頁（綠底）：你的 答案、正確 答案（字母＋音標）、為什麼、唸 兩次、唸完 才〔▶ 繼續〕*/
@@ -3216,7 +3221,7 @@ function noPage(g,w,pick,o){return new Promise(async res=>{const yp=o.yours!=nul
   const f=H('div','fb no','<div class="box pop"><h3>'+(pick==null&&!o.yours?'⏰ 時間 到':'❌ 答錯 了')+'</h3>'+(yp?'<div class="yw">你的 答案：<s>'+yp+'</s></div>':'')+
    '<div style="font-size:22px;color:#9FF0C8;margin-top:6px">✅ 正確 答案</div>'+(o.noHTML||(parts(w)?letRow(w,100,'nor'):'<div class="cw">'+w+'</div>'))+(REAL[w]?'<div class="em">'+REAL[w].em+'</div><div class="zh">'+REAL[w].zh+'</div>':'')+
    '<div class="tip">'+(o.tip||diffTip(w,yp))+'</div><div class="row"><button class="say" id="fbRe">🔊 再聽一次</button><button class="big" id="fbGo" hidden>▶ 繼續</button></div></div>');
-  document.body.appendChild(f);const lr=f.querySelector('.lt');if(lr)bindLet(lr);phMark(f.querySelector('.yw s'),lr?[...lr.querySelectorAll('.L')]:[]);
+  document.body.appendChild(f);const lr=f.querySelector('.lt');if(lr)bindLet(lr);wTap(f,w,o.au,yp);phMark(f.querySelector('.yw s'),lr?[...lr.querySelectorAll('.L')]:[]);
   const run=async()=>{if(o.noRun){await o.noRun(f);return}if(lr){await blend(lr,w);await wait(300);await say(codeOf(w))}else{await say(o.au||codeOf(w));await wait(400);await say(o.au||codeOf(w))}};
   f.querySelector('#fbRe').onclick=()=>run();await run();if(!document.body.contains(f)){res();return}{const K=pkcKey(w,yp);if(K){const tp=f.querySelector('.tip');const e=document.createElement('div');e.innerHTML=pkcHTML(w,K);if(tp){tp.hidden=true;tp.parentNode.insertBefore(e.firstChild,tp)}else f.querySelector('.box').appendChild(e.firstChild);const bx=f.querySelector('.box');if(bx.getBoundingClientRect().height>innerHeight-24)f.classList.add('pk2s');{const b=f.querySelector('#fbGo');await pkcSay(f,K,()=>!document.body.contains(f),()=>{b.hidden=false;b.textContent='⏭ 我 懂了';b.onclick=()=>{f.remove();res()};if(window.__PHAUTO)setTimeout(()=>b.isConnected&&b.click(),30)})}if(f.querySelector('#fbGo'))f.querySelector('#fbGo').textContent='▶ 繼續';   /* 第九十次：現場任務 也 唸 三次 */if(!document.body.contains(f)){res();return}}}const b=f.querySelector('#fbGo');b.hidden=false;b.onclick=()=>{f.remove();res()};if(window.__PHAUTO)setTimeout(()=>b.click(),30)})}
 /* 結果 */

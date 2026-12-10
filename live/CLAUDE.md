@@ -1,5 +1,8 @@
 # ⚡ 現場任務（live/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-09 第九十四次：答錯頁 點 單字 會 唸
+平板 答錯頁 `.gls .gw` 點 ＝ `LV.say` 唸 那 個 字（`_stu_rt.js`），② 也 是（`_mini.js`）。量測 `node score/_verify_94t.js`。
+
 ## 2026-12-09 第九十三次：⚔️ 左右 對戰 設定 頁〔三年級 的 題目〕〔四年級 的 題目〕（老師 2 甲）
 `_cr_host.js` `vsTg()`、`data-vtg`、`.vtgr`（`_live.css`）：預設 ＝ 這 一班 的 年級（`CRS.vtgc` 記 是 哪 一班 選 的，換 班 自動 回 自己 年級）；點 另 一顆 ＝ 主題 清單 換 成 那 個 年級 的（`VSTL[tg]`）、主題 清掉、黃字 提醒；`cfg.tg`。量測 `VSONLY=HOST node vs/_verify.js`。
 

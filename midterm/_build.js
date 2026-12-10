@@ -194,6 +194,7 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;touch-action:manip
 #wf .yp{margin:8px auto 0;font-size:clamp(20px,2.8vh,28px);color:#FFD6D6;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 #wf .yp s{color:#FFB3B3;text-decoration-thickness:3px}
 #wf .ca{margin-top:clamp(8px,1.6vh,16px);font-size:clamp(22px,3vh,30px);color:#C8FFD9}
+.gls .gw{cursor:pointer;border-radius:10px}.gls .gw.tap{background:rgba(255,224,122,.35);transform:scale(1.12)}
 #wf .gls{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(6px,1vw,16px) clamp(10px,1.6vw,22px);margin:8px 0}
 #wf .gw{display:flex;flex-direction:column;align-items:center;min-width:1.2em;transition:transform .2s}
 #wf .gw b{font-size:clamp(38px,7.4vh,76px);line-height:1.12;color:#fff;letter-spacing:.01em}
@@ -278,6 +279,10 @@ function tts(t,fin,dog){if(dog)dog(Math.max(2500,String(t).length*110+1800));try
 /* L ＝ [[聲音, 英文], …]；gap ＝ 兩個 之間 停 幾毫秒（聲音 雙胞胎 ＝ 500：老師「唸完 第一個 字 停 0.5 秒」） */
 function sayList(L,done,gap){var pv=PD;stopSay();var cb=pv||done?function(){if(pv)pv();if(done)done()}:null;PD=cb;var i=0,my=SID;
   (function nx(){if(my!==SID)return;if(i>=L.length){PD=null;if(cb)cb();return}var x=L[i++];say1(x[1],x[0],function(){ST=setTimeout(nx,x[2]||gap||450)})})()}
+/* 2026-12-09 第九十四次：答錯頁（綠底）、錯題 總複習 點 一個 英文 字 ＝ 唸 那 個 字（’s 縮寫 尾巴 ＝ 連 前面 的 字）*/
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#wf .gls .gw,#wrvh .gls .gw,#end .gls .gw');if(!g||e.target.closest('button'))return;var b=g.querySelector('b');if(!b)return;
+ var w=b.textContent.trim().replace(/[.,!?。？！]+$/,'');if(/^['’]/.test(w)&&g.previousElementSibling&&g.previousElementSibling.querySelector('b'))w=g.previousElementSibling.querySelector('b').textContent.trim().replace(/[.,!?]+$/,'')+w;
+ if(!/[A-Za-z]/.test(w))return;sayList([['',w]]);g.classList.add('tap');setTimeout(function(){g.classList.remove('tap')},800)});
 function say(t){sayList([['',t]])}
 /* 題目 的 聲音：字首音 氣球、數字 ＝ 男聲 慢；聲音 雙胞胎 ＝ 第一個 字 ➜ 停 0.5 秒 ➜ 第二個 字；自動 唸 2 次，唸 的 時候 倒數 停住 */
 function qList(q,sl){var v=sl?'M2':'M1';if(q.pair)return [[v,q.pair[0]],[v,q.pair[1]]];if(R.g.id==='m1'||R.g.id==='m5'||R.g.id==='n1'||(R.g.id==='n3'&&!/\\s/.test(q.say)))return [[v,q.say]];return [['',q.say]]}
@@ -492,7 +497,7 @@ ${require('../score/_round.js').js}
 ${require('../score/_why3.js').js}
 function w3Pool(){var o=[],seen=[];function walk(x,d){if(d>5||x==null)return;if(typeof x==='string'){o.push(x);return}if(typeof x!=='object'||seen.indexOf(x)>=0)return;seen.push(x);if(Array.isArray(x))x.forEach(function(y){walk(y,d+1)});else for(var k in x)walk(x[k],d+1)}
  try{[XB,XB2,XBF].forEach(function(A){walk(A,0)})}catch(e){}return o}
-function w3Make(box,q,id){if(!window.W3||!q.fe)return null;return W3.make(box,{zh:function(w){return zhOf(w,q.gx)},gloss:function(s){return gloss(s,q.gx).replace(' id="gls"','')},has:function(s){return !!aud(s,'')},
+function w3Make(box,q,id){if(!window.W3||!q.fe)return null;return W3.make(box,{tap:function(w){sayList([['',w]])},zh:function(w){return zhOf(w,q.gx)},gloss:function(s){return gloss(s,q.gx).replace(' id="gls"','')},has:function(s){return !!aud(s,'')},
  say:function(b,s,done,sel){if(b)OKV.say(b,[['',s]],done,450,sel);else sayList([['',s]],done)},stop:stopSay,pool:w3Pool,keys:function(){return Object.keys(window.ENAUDF||{}).concat(Object.keys(window.ENAUD||{}))},right:q.fe,swap:id!=='dc'&&id!=='m8',fit:wFit})}
 /* 2026-12-08 第八十三次：第 2 次 以後 ＝ 10 題（score/_round.js）。在家 ＝ 同一天、現場任務 ＝ 同一場（CR.t）；短文 偵探 只 用 一篇（上次 錯 的 那 一篇 優先）*/
 function rndT(N){return (XBK==='F'?'g4gm_g4f-f':'g4gm_mt-'+(XBK==='B'?'n':XBK==='H'?'h':'x'))+N+(typeof CR!=='undefined'&&CR&&CR.cfg&&CR.t?'_L'+CR.t:'')}

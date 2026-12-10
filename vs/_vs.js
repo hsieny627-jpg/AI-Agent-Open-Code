@@ -176,7 +176,7 @@ var VS = (function () {
     if (!ok) { KWM(h.querySelector('.vme s'), h.querySelectorAll('.vgl .w'));
       /* 2026-12-09 第八十九次 C 第二部分：② 🔍 關鍵 在 這裡（⚔️ 本來 就 會「換 一個 字 再 考 一次」＝ ③，所以 只 放 ②）*/
       if (window.W3) { var ZG = {}; (q.gl ? [].concat.apply([], q.gl.map(function (l) { return l.t; })) : q.ag || []).forEach(function (x) { if (x && x[0]) ZG[String(x[0]).toLowerCase().replace(/’/g, "'")] = x[1]; });
-        var w3 = W3.make(h, { cell: '.w', okSel: '.vgl .kwok', zh: function (w) { return ZG[String(w).toLowerCase().replace(/’/g, "'")] || ''; }, swap: false }); if (w3) w3.show(h.querySelector('.vaz')); } var rb = h.querySelector('.rp2'); if (rb) rb.onclick = function () { var on = !RP2(); RP2(on); document.querySelectorAll('.rp2').forEach(function (x) { x.classList.toggle('on', on); }); }; }
+        var w3 = W3.make(h, { tap: tapSay, cell: '.w', okSel: '.vgl .kwok', zh: function (w) { return ZG[String(w).toLowerCase().replace(/’/g, "'")] || ''; }, swap: false }); if (w3) w3.show(h.querySelector('.vaz')); } var rb = h.querySelector('.rp2'); if (rb) rb.onclick = function () { var on = !RP2(); RP2(on); document.querySelectorAll('.rp2').forEach(function (x) { x.classList.toggle('on', on); }); }; }
     /* 2026-12-03 第七十一次：直立 iPad 半邊 放不下（對話 兩 行＋你 選 的＋💡）➜ 只有 放不下 時 才 縮小 一階、兩階 */
     ['t1', 't2'].forEach(function (t) { if (h.scrollHeight > h.clientHeight + 2) h.classList.add(t); });
   }
@@ -270,8 +270,16 @@ var VS = (function () {
       if (d.tmin && (!window.__VSFAST || window.__VSTMIN)) T = Math.max(T, d.tmin * 1000);   /* 第七十一次：拖曳、短文 一題 至少 幾 秒（老師 選 的 比較 短 也 一樣）*/
       var st = document.getElementById('vstcss'); if (!st) { st = document.createElement('style'); st.id = 'vstcss'; document.head.appendChild(st); } st.textContent = d.css || ''; fin(); };
     cover('⏳ 載入 題目…'); var sc = document.createElement('script'); sc.src = 't/' + TG() + '_' + tp + '.js'; sc.onerror = fin; document.head.appendChild(sc); setTimeout(fin, 8000); }
+  /* 2026-12-09 第九十四次：答錯頁 點 一個 英文 字 ＝ 唸 那 個 字（另外 一個 播放器；正在 唸 的 先 停，原本 的 流程 有 保險 計時 照樣 往下 走）*/
+  var TAU = null;
+  function tapSay(w) { try { if (AU) AU.pause(); } catch (x) { } try { speechSynthesis.cancel(); } catch (x) { } var a = VSAUD[akey(w)];
+    if (a) { try { TAU = TAU || new Audio(); TAU.src = a[0]; var p = TAU.play(); if (p && p.catch) p.catch(function () { }); } catch (x) { } return; }
+    try { var u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .8; speechSynthesis.speak(u); } catch (x) { } }
   function init() {
-    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.vb'); if (b) tap(+b.getAttribute('data-s'), +b.getAttribute('data-o'));
+    document.addEventListener('click', function (e) { var tw = e.target.closest && e.target.closest('.vh.fb .vgl .w'); if (tw && !tw.classList.contains('pu') && !e.target.closest('button')) { var tb = tw.querySelector('b'), w = tb ? tb.textContent.trim().replace(/[.,!?]+$/, '') : '';
+        if (/^['’]/.test(w) && tw.previousElementSibling && tw.previousElementSibling.querySelector('b')) w = tw.previousElementSibling.querySelector('b').textContent.trim() + w;
+        if (/[A-Za-z]/.test(w)) { tapSay(w); tw.classList.add('tap'); setTimeout(function () { tw.classList.remove('tap'); }, 800); } return; }
+      var b = e.target.closest && e.target.closest('.vb'); if (b) tap(+b.getAttribute('data-s'), +b.getAttribute('data-o'));
       if (e.target.closest && e.target.closest('#vspk') && S && S.cur && !S.cur.rev && !S.cur.wait) { var q = BK()[S.cur.q[0] ? S.cur.q[0].i : S.cur.q[1].i]; if (q && q.ls) say(q.say, [], function () { }, q.au); } });
     var m = /[?&]live=(\d{4})/.exec(location.search); if (!m) { cover('⚔️ 左右 對戰 只 在〔⚡ 現場任務〕開', '請 從 現場任務 進來', '<a class="vbig" href="../live/index.html">⚡ 去 現場任務</a>'); return; }
     CRP = { room: m[1], t: 0 }; var D = DB(); if (!D) { cover('📶 現場任務 還沒 開'); return; }

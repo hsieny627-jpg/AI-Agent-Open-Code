@@ -122,6 +122,7 @@ const MISSCSS = `
 .mv.glw,.ma.gl .mv{display:inline-flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:0 .32em}
 .gw{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
 .gw b{font-weight:700}
+#miss .gw:not(.gp),#rvbox .gw:not(.gp){cursor:pointer;border-radius:10px}#miss .gw.tap,#rvbox .gw.tap{background:rgba(255,224,122,.35);transform:scale(1.12)}
 .gw i{font-style:normal;font-size:.46em;color:#FFE9A8;font-weight:700;margin-top:.12em;white-space:nowrap;letter-spacing:.02em}
 .gw b,.gw i{transition:transform .16s ease,filter .16s ease,text-shadow .16s ease}
 .gw.spk b{transform:scale(1.14);filter:brightness(1.4);text-shadow:0 0 .35em rgba(255,236,160,.75)}
@@ -478,12 +479,17 @@ function mPair(o){ /* 你選的（紅框）／正確答案（金框）＋ 逐字
  var st=/[A-Za-z]/.test(ans)?ans:(src&&src.en?src.en:'');
  return {p:(pick==null?'⏰ 時間到，沒有作答':(pick===''?'（沒有選）':dp)),a:da,g:g,tr:tr,gq:o._gq||'',en:/[A-Za-z]/.test(ans),ans:ans,st:st};
 }
+function gwSay(gw){var w=(gw.querySelector('b')||gw).textContent.trim();if(gw.classList.contains('gc')&&gw.previousElementSibling&&gw.previousElementSibling.querySelector('b'))w=gw.previousElementSibling.querySelector('b').textContent.trim()+w;
+ if(!/[A-Za-z]/.test(w))return;try{speechSynthesis.cancel()}catch(x){}say(w,null,{});gw.classList.add('tap');setTimeout(function(){gw.classList.remove('tap')},800)}
 var MISSLOG=[], missT=null, missCB=null, MS=null, MISSN=8;
 function mEl(){
  var m=document.getElementById('miss');
  if(!m){m=document.createElement('div');m.id='miss';document.body.appendChild(m);
   m.addEventListener('click',function(e){
-   var t=e.target,b=t.closest?t.closest('button'):null;if(!b)return;
+   var t=e.target,b=t.closest?t.closest('button'):null;
+   /* 2026-12-09 第九十四次：答錯頁 點 一個 英文 字 ＝ 唸 那 個 字（’s 這種 縮寫 尾巴 ＝ 連 前面 的 字 一起 唸）*/
+   var gw=!b&&t.closest?t.closest('.gw'):null;if(gw&&!gw.classList.contains('gp')){gwSay(gw);return}
+   if(!b)return;
    if(b.classList.contains('say')){var t=b.getAttribute('data-say');say(t,null,{hl:gHL(t)});return}
    if(b.classList.contains('rp2')){var on=!mRP2();mRP2(on);b.classList.toggle('on',on);if(on&&MS&&MS.sayT&&!MS.rd&&MS.k&&MS.k()===1){var t2=MS.sayT;MS.rd=1;say(t2,null,{hl:gHL(t2),done:function(){if(MS)MS.rd=0}})}return}
    if(b.classList.contains('bon')){missBonus();return}

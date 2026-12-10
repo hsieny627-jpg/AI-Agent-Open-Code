@@ -149,6 +149,7 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;touch-action:manip
 #fb .yp s{color:#FFB3B3;text-decoration-thickness:3px}
 #fb .yp canvas{background:#fff;border-radius:10px;height:clamp(70px,11vh,110px);width:auto}
 #fb .ca{margin-top:clamp(8px,1.6vh,16px);font-size:clamp(22px,3vh,30px);color:#C8FFD9}
+.gls .gw{cursor:pointer;border-radius:10px}.gls .gw.tap{background:rgba(255,224,122,.35);transform:scale(1.12)}
 #fb .gls{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(6px,1vw,16px) clamp(10px,1.6vw,22px);margin:8px 0}
 #fb .gw{display:flex;flex-direction:column;align-items:center;min-width:1.2em;transition:transform .2s}
 #fb .gw b{font-size:clamp(38px,7.4vh,76px);line-height:1.12;color:#fff;letter-spacing:.01em}
@@ -864,7 +865,7 @@ ${require('../score/_round.js').js}
 ${require('../score/_why3.js').js}
 function w3Pool(){var o=[],seen=[];function walk(x,d){if(d>4||x==null)return;if(typeof x==='string'){o.push(x);return}if(typeof x!=='object'||seen.indexOf(x)>=0)return;seen.push(x);if(Array.isArray(x))x.forEach(function(y){walk(y,d+1)});else for(var k in x)walk(x[k],d+1)}
  try{[XALL,XALL2,XALLF].forEach(function(A){walk(A,0)})}catch(e){}return o}
-function w3Make(box,o,q){if(!window.W3)return null;return W3.make(box,{zh:zhOf,gloss:function(s){return gloss(s).replace(' id="gls"','')},has:function(s){return !!aud(s,'')},
+function w3Make(box,o,q){if(!window.W3)return null;return W3.make(box,{tap:function(w){sayList([['',w]])},zh:zhOf,gloss:function(s){return gloss(s).replace(' id="gls"','')},has:function(s){return !!aud(s,'')},
  say:function(b,s,done,sel){if(b)OKV.say(b,[['',s]],done,450,sel);else sayList([['',s]],done)},stop:stopSay,pool:w3Pool,keys:function(){return Object.keys(window.ENAUD||{})},right:o.say||q.en,swap:G.id!=='dc',fit:fbFit})}
 /* 2026-12-08 第八十三次：第 2 次 以後 ＝ 10 題（score/_round.js）。rndT ＝ 任務 代號：在家 ＝ 同一天、現場任務 ＝ 同一場（CR.t）*/
 function rndT(N){return GPF(XBK)+(XBK==='F'?'f':XBK==='B'?'n':XBK==='H'?'h':'x')+N+(typeof CR!=='undefined'&&CR&&CR.cfg&&CR.t?'_L'+CR.t:'')}
@@ -894,6 +895,10 @@ function miss(pick){var REP0;if(R.mg&&R.lw&&R.q&&R.mg[R.k]==null)R.mg[R.k]=0;if(
 var FBN=0;
 function fbFit(){var b=$('#fbx');b.classList.remove('f1','f2','f3');['f1','f2','f3'].forEach(function(c){if(b.scrollHeight>b.clientHeight+2)b.classList.add(c)})}
 addEventListener('resize',function(){if($('#fb').classList.contains('on'))fbFit()});
+/* 2026-12-09 第九十四次：答錯頁（綠底）、錯題 總複習 點 一個 英文 字 ＝ 唸 那 個 字（’s 縮寫 尾巴 ＝ 連 前面 的 字）*/
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#fb .gls .gw,#fbx .gls .gw,#end .gls .gw');if(!g||e.target.closest('button'))return;var b=g.querySelector('b');if(!b)return;
+ var w=b.textContent.trim().replace(/[.,!?。？！]+$/,'');if(/^['’]/.test(w)&&g.previousElementSibling&&g.previousElementSibling.querySelector('b'))w=g.previousElementSibling.querySelector('b').textContent.trim().replace(/[.,!?]+$/,'')+w;
+ if(!/[A-Za-z]/.test(w))return;sayList([['',w]]);g.classList.add('tap');setTimeout(function(){g.classList.remove('tap')},800)});
 function fbGo(){FBN++;stopSay();$('#fb').classList.remove('on');next()}
 document.addEventListener('click',function(e){var t=e.target;if(t.id==='fbn')fbGo();if(t.id==='fbs'){var q=R.q,o=FB[G.id](q,R.pick||null);sayList(o.sl||[['',o.say||q.en]])}});
 /* ── 結束 ── */

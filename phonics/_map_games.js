@@ -52,7 +52,7 @@ async function answer(ok,info){if(G.lock===G.q)return;G.lock=G.q;if(G.t)G.t.stop
 function wordBoxHTML(x,o){return '<div class="wrow">'+wordHTML(info2spec(x),Object.assign({dots:1},o||{}))+'</div>'}
 function info2spec(x){return x.spec||specOf(x)}
 async function readWord(spec,au,root){const S=parse(spec),cks=root.querySelectorAll('.ck');let k=0;for(const Bx of S)for(const b of Bx)for(const c of b.ch){const el=cks[k++];if(!c.t||b.type==='g'||!el)continue;el.classList.add('on');await say(auOf(c.t,b.coda));el.classList.remove('on')}await say(au)}
-function okPage(info){return new Promise(async res=>{if(window.__PHFAST&&!window.__PHFB){res();return}const f=$('#fb');f.className='ok';f.hidden=false;
+function okPage(info){return new Promise(async res=>{if(window.__PHFAST&&!window.__PHFB){res();return}const f=$('#fb');f.className='ok';f.hidden=false;f.dataset.au=info.au||'';
   f.innerHTML='<h2>✅ 答對了！</h2>'+wordBoxHTML(info.x||info)+(info.zh?'<div class="tip">'+info.zh+'</div>':'');sparks(innerWidth/2,innerHeight/2,24);await say(info.au);if(info.twice){await wait(350);await say(info.au)}await wait(500);f.hidden=true;res()})}
 /* 2026-12-06 第七十三次（老師：自然發音 的 答錯頁 也 要 紅底／金黃底）：你 選 的 字 裡 跟 正確 答案 不一樣 的 字母 ＝ 紅底 白字；正確 答案 裡 你 沒有 的 字母（那 一格）＝ 金黃 底＋發光。只 比 英文 字母（選 注音、聲音 的 題 不 標）*/
 function phMark(sEl,Ls){if(!sEl||!Ls||!Ls.length)return;const y=sEl.textContent.trim(),c=Ls.map(e=>e.textContent).join('');if(!/^[a-z]+$/i.test(y)||!/^[a-z]+$/i.test(c)||y.toLowerCase()===c.toLowerCase())return;
@@ -107,7 +107,7 @@ async function pk2Say(d,f,first,dead){if(!d.o.length)return;const cs=[...f.query
   '.pk2a{font-size:clamp(28px,4.4vh,44px);color:#FFE680;align-self:center}.pk2y{font-size:clamp(18px,2.4vh,24px);color:#E8FFE8;font-weight:800;margin-top:2px}'+
   '#fb.no.pk2s{gap:4px}#fb.no.pk2s .wrow{transform:scale(.8);margin:-12px 0}#fb.no.pk2s .tip,#fb.no.pk2s .sum{font-size:18px}'+
   '@keyframes pk2in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes pk2z{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';document.head.appendChild(st)})();
-function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;
+function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;f.dataset.au=info.au||'';
   f.innerHTML='<h2>'+(info.yours==null?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+(info.yours!=null?'<div class="yo">你 選 的：<s class="en">'+info.yours+'</s></div>':'')+'<div class="tip">✅ 正確：</div>'+wordBoxHTML(info.x||info)+
     '<div class="sum">'+patTxt(info2spec(info.x||info))+'：<b>'+countOf(info2spec(info.x||info)).n+' 個 聲音</b></div>'+(info.tip?'<div class="tip">💡 '+info.tip+'</div>':'')+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';phMark(f.querySelector('.yo s'),[...f.querySelectorAll('.wrow .L')]);
   const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);{const d=pk2Key(info);if(d&&f.contains(go)){const e=document.createElement('div');e.innerHTML=pk2HTML(d);f.insertBefore(e.firstChild,go);if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');let sk=false;await pk2Say(d,f,()=>{go.disabled=false;go.textContent='⏭ 我 懂了';go.onclick=()=>{sk=true;f.hidden=true;res()}},()=>sk);if(sk)return   /* 第九十次：現場任務 也 唸出來；第九十一次：唸 兩次＋〔⏭ 我 懂了〕*/}}go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}

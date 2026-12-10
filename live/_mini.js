@@ -119,7 +119,7 @@ var MINI=(function(){
       /* 2026-12-09 第九十一次：答錯 ＝ 四個 選項 收起來（「❌ 你 選 的」已經 寫 在 下面），正確 答案＋② 才 放得下 iPad 一個 畫面 */
       {var mos=EL.querySelector('.mos');if(mos)mos.style.display='none'}
       /* 2026-12-09 第八十九次 C 第二部分：等人 小遊戲 答錯 也 有 ② 🔍 關鍵 在 這裡（平板 不 出聲 ➜ 只 放 ②；有 ② 多 看 1.2 秒）*/
-      try{if(you&&typeof KWM==='function'){KWM(fb.querySelector('.myou span'),fb.querySelectorAll('.miss .gls .gw'));if(window.W3){var ZG={};(q.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});w3=W3.make(fb,{okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||LZH(w)},swap:false});if(w3)w3.show(fb.querySelector('.miss .gls'))}}}catch(e){w3=null}}
+      try{if(you&&typeof KWM==='function'){KWM(fb.querySelector('.myou span'),fb.querySelectorAll('.miss .gls .gw'));if(window.W3){var ZG={};(q.ag||[]).forEach(function(x){if(x&&x[0])ZG[String(x[0]).toLowerCase().replace(/’/g,"'")]=x[1]});w3=W3.make(fb,{tap:function(w){LV.say(null,w,1)},okSel:'.miss .gls .kwok',zh:function(w){return ZG[String(w).toLowerCase().replace(/’/g,"'")]||LZH(w)},swap:false});if(w3)w3.show(fb.querySelector('.miss .gls'))}}}catch(e){w3=null}}
       /* 2026-12-09 第九十一次（我的判斷，老師 同意）：三年級 第三課 題目 的 ② ＝ 正確 關鍵字 唸 兩次（老師 3：唸 兩次 即可）*/
       var kw=w3&&R.D&&R.D.l3?fb.querySelector('.w3c.ok b'):null,kf=kw?(typeof MINIL3W!=='undefined'?MINIL3W:{})[String(kw.textContent).toLowerCase().replace(/’/g,"'").replace(/[^a-z']/g,'')]:'';
       if(kf){var k0=R.k;auPlay(kf,function(){if(!R||R.k!==k0)return;later(function(){auPlay(kf,function(){if(R&&R.k===k0)later(go,Math.round(1500*SLW()))})},500)})}

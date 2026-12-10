@@ -80,6 +80,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vme{display:flex;align-items:center;gap:10px;justify-content:center;font-size:clamp(20px,3vh,30px)}.vme span{font-family:system-ui,sans-serif;font-size:.7em;opacity:.85}.vme s{color:#FFB3B3;text-decoration-color:var(--no);text-decoration-thickness:3px}
 .vwhy{background:rgba(0,0,0,.28);border-radius:14px;padding:6px 14px;font-size:clamp(17px,2.4vh,24px);color:#FFF3B0}
 .vok{font-size:clamp(17px,2.3vh,22px);color:#B8FFD8}
+.vh.fb .vgl .w{cursor:pointer;border-radius:10px}.vh.fb .vgl .w.tap{background:rgba(255,224,122,.35)}
 .vgl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}.vgl .w{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:12px;transition:transform .15s,background .15s}
 .vgl .w b{font-size:clamp(28px,5vh,52px);line-height:1.1}.vgl .w small{font-family:system-ui,"PingFang TC",sans-serif;font-size:clamp(15px,2.2vh,22px);color:#FFE38A}
 .vgl .w.rd{background:rgba(255,210,74,.28);transform:scale(1.12)}

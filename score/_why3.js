@@ -18,6 +18,7 @@ const JS = function () {
     '.w3{margin:.35em auto 0;max-width:96%;border-radius:18px;background:rgba(10,40,24,.55);border:3px solid #FFD400;padding:.3em .6em;text-align:center;animation:w3in .35s ease-out both}' +
     '.w3 .w3h{font-weight:900;color:#FFE680;font-size:clamp(18px,2.4vh,24px)}' +
     '.w3 .w3r{display:flex;align-items:flex-end;justify-content:center;gap:.5em;flex-wrap:wrap}' +
+    '.w3 .w3c{cursor:pointer;border-radius:10px}.w3 .w3c.tap{background:rgba(255,224,122,.35)}' +
     '.w3 .w3c{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}' +
     '.w3 .w3c b{font-size:clamp(30px,5vh,52px);font-family:Andika,inherit;padding:0 .18em;border-radius:.2em}' +
     '.w3 .w3c i{font-style:normal;font-size:clamp(20px,2.8vh,28px);color:#fff;font-weight:800}' +
@@ -58,10 +59,15 @@ const JS = function () {
     /* 先 換 一般 的 字（sister ➜ aunt），找不到 才 換 人名 */
     var nn = out.filter(function (x) { return !NAMES[x.w]; }); if (nn.length) out = nn;
     return out.length ? out[Math.floor(Math.random() * out.length)] : null; }
+  /* 2026-12-09 第九十四次：② 🔍 關鍵 在 這裡 的 字 點 一下 ＝ 唸（英文 用 那 一頁 給 的 o.tap；沒 給 ＝ 瀏覽器 美式 語音）*/
+  var TAPF = null;
+  document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.w3c'); if (!c) return; var b = c.querySelector('b'), w = b ? b.textContent.trim() : '';
+    if (!/[A-Za-z]/.test(w)) return; if (TAPF) { try { TAPF(w); } catch (x) { } } else { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .8; speechSynthesis.speak(u); } catch (x) { } }
+    c.classList.add('tap'); setTimeout(function () { c.classList.remove('tap'); }, 800); });
   window.W3 = {
     make: function (box, o) {
       try {
-        if (!box || window.__NOW3) return null;
+        if (!box || window.__NOW3) return null; if (o.tap) TAPF = o.tap;
         var you = [].slice.call(box.querySelectorAll(o.youSel || '.ypv .kwx,.myou .kwx,.vme .kwx')).map(function (e) { return e.textContent.replace(/[,.?!]+$/, '').trim(); }).filter(Boolean),
           CEL = o.cell || '.gw', WOF = o.word || function (g) { var b = g.querySelector('b'); return (b || g).textContent; },
           ok = [].slice.call(box.querySelectorAll(o.okSel || '.gls .kwok')).map(function (e) { var g = e.closest(CEL) || e; return WOF(g).replace(/[,.?!]+$/, '').trim(); }).filter(Boolean);
