@@ -152,6 +152,27 @@ body.md0 .gp>b{color:#fff;background:none}body.md0 .gp.apo>b,body.md0 .gp.dk>b,.
 .wl b{font:700 clamp(24px,3.4vh,32px) var(--en)}.wl i{font-style:normal;color:#BDE7FF}
 .boom{position:fixed;left:50%;top:40%;font-size:90px;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;z-index:60}
 .boom.go{animation:boom .8s ease-out}@keyframes boom{40%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+
+/* 第一百零二次：📝 隨堂 練習 */
+#qzb{position:fixed;inset:0;z-index:60;background:rgba(6,12,24,.94);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+#qzb .qc{width:min(1100px,96vw);max-height:96vh;overflow:auto;background:#14213A;border:4px solid #6F86A6;border-radius:28px;padding:2.4vh 2vw;text-align:center;color:#fff}
+#qzb h2{margin:0 0 1.4vh;font-size:clamp(26px,3.6vh,40px);color:#FFE38A}
+#qzb .qa{font-size:clamp(28px,4.2vh,48px);margin:1vh 0 2vh;line-height:1.5}
+#qzb .qzz{color:#FFE38A;font-size:1.25em}#qzb .qze{color:#9FE7FF;font-size:1.3em;font-family:Andika,inherit}
+#qzb .qsp{min-height:60px;min-width:72px;font-size:30px;border-radius:16px;border:3px solid #6F86A6;background:#22324A;color:#fff;vertical-align:middle}
+#qzb .qs{display:flex;justify-content:center;margin:1vh 0 2vh}
+#qzb .qzrow{--fs:clamp(44px,8vh,96px)}#qzb .qzrow .w{cursor:pointer}#qzb .qzrow:not(.qzdone) .zh{visibility:hidden}
+#qzb .qzrow .w.qhit{outline:5px solid var(--ok,#4CD964);outline-offset:4px;border-radius:12px;background:rgba(76,217,100,.18)}
+#qzb .qzrow .w.qmiss{animation:qzsh .45s;outline:5px solid var(--ng,#FF5A5A);outline-offset:4px;border-radius:12px}
+@keyframes qzsh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#qzb .qo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1vh 0 2vh}
+#qzb .qo button{min-height:84px;font-size:clamp(28px,4.4vh,50px);border-radius:20px;border:4px solid #6F86A6;background:#22324A;color:#fff}
+#qzb .qo button.ok{border-color:#4CD964;background:#1F4A2A}#qzb .qo button.no{border-color:#FF5A5A;background:#4A1F24}
+#qzb .qr{min-height:1.6em;font-size:clamp(24px,3.6vh,40px);margin:1vh 0}#qzb .qr.ok{color:#7CF29A}#qzb .qr.no{color:#FF9A9A}
+#qzb .qn{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}#qzb .qn[hidden]{display:none}#qzb .qc{position:relative}#qzb .qxx{position:absolute;top:10px;right:10px;min-height:56px;min-width:56px;font-size:26px;border-radius:14px;border:3px solid #6F86A6;background:#22324A;color:#fff}
+#qzb .qn button{min-height:64px;padding:4px 24px;font-size:clamp(22px,3vh,32px);border-radius:16px;border:3px solid #6F86A6;background:#22324A;color:#fff}
+#qzb .qn .nx{background:linear-gradient(#FFE07A,#F5B829);color:#3A2600;border-color:#B07A00}
+.ctl #cAll:disabled{opacity:.45}
 /*__CSS__*/
 /* 第七十三次：⚡ 現場任務 */
 #lmsg .lmb{max-width:900px;margin:12vh auto 0;padding:28px 30px;border-radius:28px;background:#14224A;border:4px solid #7C8CFF;text-align:center;color:#fff}
@@ -195,7 +216,7 @@ body.crm #again,body.crm #toLobby{display:none!important}
 <section class="scr" id="ani">
   <div class="atop"><button class="tb" id="aHome">🏠</button><button class="tb toc" id="aToc">📑 目次</button><span id="aSec" style="flex:1;text-align:center"></span><span id="pg"></span><div class="mdsw"><button data-md="0" class="on">無</button><button data-md="zh">雙語注音</button><button data-md="kk">KK</button><button data-md="ip">IPA</button></div></div>
   <div class="card" id="card"></div>
-  <div class="ctl"><button id="cAuto">▶ 自動 播放</button><button id="cPause">⏸️ 暫停</button><button id="cSlow">🐢 慢速</button><button id="cAgain">🔁 再一次</button>
+  <div class="ctl"><button id="cAuto">▶ 自動 播放</button><button id="cPause">⏸️ 暫停</button><button id="cSlow">🐢 慢速</button><button id="cAgain">🔁 再一次</button><button id="cAll">⚡ 全部 出來</button><button id="cQz">📝 隨堂 練習</button>
     <button id="cPrev">◀ 上一個</button><button class="nx" id="cNext">▶ 下一個</button></div>
 </section>
 <!-- 遊戲 -->
@@ -224,6 +245,7 @@ function show(id){[].forEach.call(document.querySelectorAll('.scr'),function(s){
 var AU=new Audio(),RATE=1,SID=0;function akey(s){return String(s).replace(/[’]/g,"'").replace(/[{}=＝≠➜→⇒…＿_　]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
 function say(t,v,done,onT){var my=++SID,k=(v==='m'?'m:':'')+akey(t),m=(window.L3AUD||{})[k]||(window.L3AUD||{})[akey(t)],fin=false,end=function(){if(fin||my!==SID)return;fin=true;clearTimeout(g);done&&done()};
   var est=Math.max(1.2,String(t).split(/\s+/).length*.5)/RATE,g=setTimeout(end,(m?m[1]/RATE:est)*1000+2500);
+  if(window.A&&A.fast){if(onT)onT(.999);setTimeout(end,0);return}
   if(window.__L34FAST){window.__L34SAID=(window.__L34SAID||[]);window.__L34SAID.push([k,!!m]);if(onT)onT(.5);setTimeout(end,40);return}
   if(m){try{AU.pause()}catch(e){}AU.src='audio/'+m[0];AU.playbackRate=RATE;AU.onended=end;AU.onerror=end;var pl=AU.play();if(pl&&pl.catch)pl.catch(function(){});
     if(onT)(function lp(){if(fin||my!==SID)return;if(AU.duration>0)onT(Math.min(.999,AU.currentTime/AU.duration));requestAnimationFrame(lp)})()}
@@ -264,7 +286,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   [].forEach.call(document.querySelectorAll('.mdsw button'),function(x){x.classList.toggle('on',x.getAttribute('data-md')===m)});refitAll()});
 /* ══ 動畫 ══ */
 var A={i:0,mode:'T',list:[],pause:false,gen:0,seen:lsg('l34seen_'+CFG.id)||{},busy:false},TM=[];
-function T(f,ms){var g=A.gen,id=setTimeout(function(){if(g!==A.gen)return;if(A.pause){A.held=f;return}f()},window.__L34FAST?Math.min(ms,25):ms/(RATE<1?.75:1));TM.push(id)}
+function T(f,ms){var g=A.gen,id=setTimeout(function(){if(g!==A.gen)return;if(A.pause){A.held=f;return}f()},A.fast?0:window.__L34FAST?Math.min(ms,25):ms/(RATE<1?.75:1));TM.push(id)}
 function clearT(){A.gen++;TM.forEach(clearTimeout);TM=[];hush();A.held=null}
 function tocBuild(){var h='';SEC.forEach(function(s,si){var its=SC.map(function(c,i){return [c,i]}).filter(function(x){return x[0].sec===si&&(A.mode!=='S'||STU.indexOf(x[1])>=0)});if(!its.length)return;
   h+='<div class="tocs"><h3>'+esc(s)+'</h3><div class="tocg">'+its.map(function(x){var c=x[0],i=x[1];return '<button data-s="'+i+'" class="'+(A.seen[c.id]?'seen':'')+'"><b>'+(i+1)+'</b>'+esc(c.toc)+(c.tocE?'<i>'+esc(c.tocE)+'</i>':'')+'</button>'}).join('')+'</div></div>'});
@@ -274,19 +296,19 @@ $('#goT').onclick=function(){/* 老師 2026-12-03：老師 上課 版 ＝ 跟 G3
 $('#goS').onclick=function(){playMode('S',STU[0])};
 $('#aToc').onclick=function(){clearT();tocBuild();show('toc')};$('#aHome').onclick=function(){clearT();show('lobby')};
 function picHTML(p){if(!p)return '';return '<div class="ap">'+(ART[p]?'<svg class="scv" viewBox="0 0 200 130">'+ART[p]+'</svg>':esc(p))+'</div>'}
-function scene(n){clearT();clearTimeout(A.at);A.n=n;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=true;
+function scene(n,fast){clearT();clearTimeout(A.at);A.n=n;A.fast=!!fast;$('#cAll').disabled=false;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=true;$('#cQz').hidden=!qzCan(c);/* 這 一頁 沒有 英文 字 ＝ 不 放 📝 */
   $('#pg').textContent=(n+1)+' ／ '+A.list.length;$('#aSec').textContent=SEC[c.sec]||'';
   if($('#dots'))$('#dots').innerHTML=A.list.length<=16?A.list.map(function(x,k){return '<i class="'+(k<n?'ok':k===n?'on':'')+'"></i>'}).join(''):'';
   var nx=$('#cNext'),pv=$('#cPrev'),stu=A.mode==='S',last=n+1>=A.list.length;pv.hidden=false;pv.disabled=n===0;pv.textContent=stu?'⬅ 回到 上一頁':'◀ 上一個';/* 第七十五次 第 16 點：學生 版 也 可以 回到 上一頁 */
   nx.classList.remove('rdy');/* 第七十九次 老師：「看完 才 能 按」暫時 取消（老師 上課 用 學生 版 講解）*/if(stu){nx.disabled=false;nx.textContent=last?'🎮 開始 25 題 闖關':'▶ 下一頁'}else{nx.disabled=last;nx.textContent=last?'（最後 一個）':'▶ 下一個'}
   cd.innerHTML='<div class="ah"><span>'+(stu?'重點 '+(n+1):(i+1))+'</span>'+esc(c.h)+'</div>'+picHTML(c.pic);
-  var steps=[],twice=stu&&!A.seen[c.id];
+  var steps=[],twice=stu&&!A.seen[c.id]&&!fast;
   KIND[c.kind](c,cd,steps,twice);
   var az=document.createElement('div');az.className='az';az.textContent=c.z||'';if(c.z)cd.appendChild(az);var an=document.createElement('div');an.className='an';an.innerHTML='💡 '+esc(c.n||'');if(c.n)cd.appendChild(an);
   fitCard(cd);
   steps.push(function(nn){az.classList.add('on');an.classList.add('on');T(nn,700)});
   if(twice&&c.again)steps.push(function(nn){c.again(nn)});
-  steps.push(function(){A.busy=false;A.seen[c.id]=1;lss('l34seen_'+CFG.id,A.seen);if(stu){nx.disabled=false;nx.classList.add('rdy');nx.textContent=last?'🎮 開始 25 題 闖關':'▶ 下一頁'}autoNext(n,last)});
+  steps.push(function(){A.busy=false;A.seen[c.id]=1;lss('l34seen_'+CFG.id,A.seen);if(stu){nx.disabled=false;nx.classList.add('rdy');nx.textContent=last?'🎮 開始 25 題 闖關':'▶ 下一頁'}var wf=A.fast;A.fast=false;$('#cAll').disabled=true;if(!wf)autoNext(n,last)});
   var s=0;(function run(){if(s<steps.length){var f=steps[s++];f(run)}})()}
 /* 每 一種 頁 怎麼 演 */
 function addRows(c,cd){var box=document.createElement('div');box.className='rows'+(c.eqs?' eqrows':'')+(!c.eqs&&c.rows.length>1?' lft':'');/* 第七十九次 老師：每 一句 的 第一個 字母 上下 對齊（每 一頁）*/cd.appendChild(box);var R=[];
@@ -389,6 +411,48 @@ $('#cNext').onclick=function(){if(A.n+1<A.list.length)scene(A.n+1);else{clearT()
 $('#cPrev').onclick=function(){if(A.n>0)scene(A.n-1)};
 $('#cAgain').onclick=function(){scene(A.n)};
 $('#cPause').onclick=function(){A.pause=!A.pause;this.classList.toggle('on',A.pause);this.textContent=A.pause?'▶ 繼續':'⏸️ 暫停';document.body.classList.toggle('paused',A.pause);if(A.pause){try{AU.pause()}catch(e){}}else{try{if(AU.src&&!AU.ended)AU.play()}catch(e){}if(A.held){var f=A.held;A.held=null;f()}}};
+
+/* ══ 2026-12-10 第一百零二次（老師：字卡 功能 套到 三、四年級 第三、四課 秒懂 動畫）══
+   ⚡ 全部 出來 ＝ 這 一頁 每 一步 馬上 出來（不 唸、不 等；自動 播放 不 會 因為 這樣 自己 翻頁）；
+   📝 隨堂 練習 ＝ 這 一頁 2 題，從 這 一頁 的 句子／單字 自動 出（甲）：① 句子 裡 點 出「中文」的 英文 字 ② 英文 字 選 中文；每 次 不 一樣，錯 2 次 給 答案，不 記 成績。*/
+$('#cAll').onclick=function(){if(this.disabled)return;if(A.pause)$('#cPause').click();scene(A.n,true)};
+function qzToks(o,R,W){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(function(x){qzToks(x,R,W)});return}
+  if(Array.isArray(o.t)&&o.en&&o.t.some(function(t){return t.g})){R.push(o)}
+  if(o.e&&o.g&&!o.p){var e=String(o.e),z=String(o.z||'').trim();if(/^[A-Za-z]/.test(e)&&z&&!/^[＝=，。？！、…]+$/.test(z))W.push({e:e,z:z,k:o.k||e})}
+  Object.keys(o).forEach(function(k){if(k!=='t'&&k!=='g'&&o[k]&&typeof o[k]==='object')qzToks(o[k],R,W)});if(Array.isArray(o.t))o.t.forEach(function(t){qzToks(t,R,W)})}
+function qzPage(c){var R=[],W=[];qzToks(c,R,W);var seen={},WU=W.filter(function(w){var k=w.e.toLowerCase()+'|'+w.z;if(seen[k])return false;seen[k]=1;return true});return {R:R,W:WU}}
+var QZALL=null;function qzAll(){if(QZALL)return QZALL;var m={};SC.forEach(function(c){qzPage(c).W.forEach(function(w){var k=w.e.toLowerCase();if(!m[k])m[k]=w})});QZALL=Object.keys(m).map(function(k){return m[k]});return QZALL}
+function qzShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function qzPick(a){return a[Math.floor(Math.random()*a.length)]}
+/* 點字 題：句子 裡 這 個 中文 只 對 到 一個 英文 字 才 出 */
+function qzTap(P,not){var L=[];P.R.forEach(function(r){var ws=r.t.map(function(t,i){return {t:t,i:i}}).filter(function(x){return x.t.g&&!x.t.p&&/^[A-Za-z]/.test(x.t.e)&&String(x.t.z||'').trim()});if(ws.length<2)return;
+    var all=r.t.filter(function(t){return !t.p&&String(t.z||'').trim()});/* ’s ’m 也 算（中文 一樣 ＝ 兩 個 答案 ➜ 不 出）*/ws.forEach(function(x){var z=String(x.t.z).trim();if(all.filter(function(y){return String(y.z).trim()===z}).length===1&&x.t.e.toLowerCase()!==not)L.push({r:r,i:x.i,z:z,e:x.t.e})})});return L.length?qzPick(L):null}
+/* 選中文 題：3 個 錯 的 先 從 這 一頁、再 從 這 一課（中文 不 一樣）*/
+function qzZh(P,not){var L=P.W.filter(function(w){return w.e.toLowerCase()!==not});if(!L.length)L=P.W;if(!L.length)return null;var w=qzPick(L),o=[w.z],add=function(src){qzShuf(src).forEach(function(x){if(o.length<4&&o.indexOf(x.z)<0&&x.e.toLowerCase()!==w.e.toLowerCase())o.push(x.z)})};add(P.W);add(qzAll());if(o.length<2)return null;var oo=qzShuf(o);return {w:w,o:oo,a:oo.indexOf(w.z)}}
+function qzMake(c){var P=qzPage(c),q1=qzTap(P,''),L=[];if(q1)L.push({tap:q1});var q2=qzZh(P,q1?q1.e.toLowerCase():'');if(q2)L.push({zh:q2});if(L.length<2){var q3=q1?qzTap(P,q1.e.toLowerCase()):qzZh(P,q2?q2.w.e.toLowerCase():'');if(q3)L.push(q1?{tap:q3}:{zh:q3})}return L.slice(0,2)}
+function qzCan(c){return qzMake(c).length>0}
+$('#cQz').onclick=function(){var c=SC[A.list[A.n]];var L=qzMake(c);if(!L.length)return;clearT();var k=0,right=0;
+  var box=document.createElement('div');box.id='qzb';document.body.appendChild(box);
+  var close=function(){hush();box.remove();scene(A.n,true)};
+  (function one(){if(k>=L.length){box.innerHTML='<div class="qc"><h2>📝 隨堂 練習 完成！</h2><div class="qa">'+(right===L.length?'🌟 全部 答對！':'答對 '+right+' ／ '+L.length+' 題')+'</div><div class="qn"><button id="qzA">🔁 再 練 一次</button><button id="qzX" class="qx">✖ 回到 這一頁</button><button id="qzN" class="nx">▶ 下一頁</button></div></div>';
+      box.querySelector('#qzA').onclick=function(){L=qzMake(c);k=0;right=0;one()};box.querySelector('#qzX').onclick=close;
+      var nb=box.querySelector('#qzN');if(A.n+1>=A.list.length)nb.remove();else nb.onclick=function(){hush();box.remove();scene(A.n+1)};return}
+    var Q=L[k],tries=0,first=true,html='<div class="qc"><button class="qxx" id="qzXX" aria-label="離開">✖</button><h2>📝 隨堂 練習 '+(k+1)+' ／ '+L.length+'</h2>';
+    if(Q.tap)html+='<div class="qa">👆 點 出「<b class="qzz">'+esc(Q.tap.z)+'</b>」的 英文 字</div><div class="qs qzt"></div>';
+    else html+='<div class="qa">「<b class="qze">'+esc(Q.zh.w.e)+'</b>」<button class="qsp" id="qzS">🔊</button> 的 中文 是？</div><div class="qo">'+Q.zh.o.map(function(o,j){return '<button data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>';
+    html+='<div class="qr"></div><div class="qn" hidden><button id="qzX" class="qx">✖ 離開</button><button id="qzG" class="nx">▶ 下一題</button></div></div>';box.innerHTML=html;box.__Q=Q;/* 量測 用 */
+    box.querySelector('#qzG').onclick=function(){hush();k++;one()};box.querySelector('#qzX').onclick=close;box.querySelector('#qzXX').onclick=close;
+    var msg=function(t,cl){var r=box.querySelector('.qr');r.className='qr '+cl;r.textContent=t};
+    var fin=function(ok){if(ok&&first)right++;msg(ok?'✅ 答對 了！':'💡 答案 在 這裡：跟著 唸 一次',ok?'ok':'no');box.querySelector('.qn').hidden=false};
+    if(Q.tap){var el=rowEl(Q.tap.r);el.classList.add('qzrow');box.querySelector('.qzt').appendChild(el);el.style.zoom='';var Wm=Math.min(innerWidth-80,1080);if(el.scrollWidth>Wm)el.style.zoom=(Wm/el.scrollWidth).toFixed(3);
+      [].forEach.call(el.children,function(w){w.classList.add('in');if(!w.classList.contains('w')||w.classList.contains('pu'))return;w.addEventListener('click',function(e){e.stopPropagation();if(!box.querySelector('.qn').hidden)return;var i=+w.getAttribute('data-i');
+        if(i===Q.tap.i){w.classList.add('qhit');el.classList.add('qzdone');fin(true);readRow(Q.tap.r.en,Q.tap.r.v,wordsOf(el));return}
+        w.classList.add('qmiss');setTimeout(function(){w.classList.remove('qmiss')},450);tries++;first=false;var k2=w.getAttribute('data-k')||w.getAttribute('data-w');if(k2)say(k2==='i'?'I':k2,'');
+        if(tries>=2){el.children[Q.tap.i].classList.add('qhit');el.classList.add('qzdone');fin(false);setTimeout(function(){readRow(Q.tap.r.en,Q.tap.r.v,wordsOf(el))},500)}else msg('❌ 再 想 一次（這 個 字 是「'+(w.querySelector('.zh')||{}).textContent+'」）','no')},true)})}
+    else{var sw=function(){say(Q.zh.w.k==='i'?'I':Q.zh.w.e,'')};box.querySelector('#qzS').onclick=sw;setTimeout(sw,250);
+      [].forEach.call(box.querySelectorAll('.qo button'),function(b){b.onclick=function(){if(!box.querySelector('.qn').hidden)return;var ok=+b.getAttribute('data-j')===Q.zh.a;b.classList.add(ok?'ok':'no');
+        if(ok){fin(true);sw();return}tries++;first=false;if(tries>=2){box.querySelectorAll('.qo button')[Q.zh.a].classList.add('ok');fin(false);sw()}else msg('❌ 再 想 一次','no')}})}
+  })()};
 $('#cSlow').onclick=function(){RATE=RATE<1?1:.75;this.classList.toggle('on',RATE<1);this.textContent=RATE<1?'🐢 慢速：開':'🐢 慢速'};
 
 /* ══ 25 題 闖關 ══ */

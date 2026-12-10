@@ -467,6 +467,8 @@ function buildSet(WL,SET){
   Z.miss.forEach(x=>zmiss.add(x));
   if(h.split('</body>').length!==2)throw new Error('🔍 找不到 </body>：'+w.f);
   h=h.replace('</style>',Z.CSS+'</style>').replace('</body>',Z.HTML+'</body>');
+  /* 第一百零二次：⚡ 全部 出來、📝 隨堂 練習（words/_qz.js；SET.qz 開 的 那 一組 才 有，現在 ＝ 三年級 數字 單字）*/
+  if(SET.qz){const QZ=require('./_qz.js');h=h.replace('</style>',QZ.CSS+'</style>').replace('</body>',QZ.html(SET.list.map(x=>({f:x.f,zh:x.zh,k:x.k})),w.f)+'</body>')}
   fs.writeFileSync(path.join(SET.dir||DIR,w.f+'.html'),h,'utf8')});
  if(zmiss.size)console.log('🔍 秒懂 頁 查不到（'+zmiss.size+' 個，lesson/_zy.js W 加了 才 有〔🔍〕）：'+[...zmiss].sort().join(' '));
  return WL;

@@ -150,7 +150,7 @@ const JS = function () {
   };
   /* 第七十七次 老師：三、四年級 學生 自學 版（lesson 引擎）：點 秒懂 動畫 的 英文 字（.w[data-w]）＝ 打開（動畫 先 暫停）*/
   document.addEventListener('click', function (e) {
-    var t = e.target; if (!t.closest) return; var k = t.closest('#ani #card .w[data-w]'); if (!k || t.closest('button,#wpop')) return;
+    var t = e.target; if (!t.closest) return; if (window.WPZOOM) return;   /* 第一百零二次：改 成〔🔍〕才 打開（lesson/_wpzoom.js）*/ var k = t.closest('#ani #card .w[data-w]'); if (!k || t.closest('button,#wpop')) return;
     var w = k.getAttribute('data-w') || ''; if (!/[A-Za-z]/.test(w) || /^’/.test(w)) return;
     var pb = document.getElementById('cPause'); if (pb && window.A && A.busy && !A.pause) pb.click();
     var z = k.querySelector('.zh'), kk = k.getAttribute('data-k') || ''; window.WPOP(w, z ? z.textContent.trim() : '', '', kk === 'i' ? 'I' : kk);

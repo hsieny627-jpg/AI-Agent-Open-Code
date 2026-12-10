@@ -305,7 +305,7 @@ Object.assign({file:'en-de-nl.html',css:require('../words/_pages2').CSS},require
 
 const out = [];
 out.push.apply(out, build({
-  dir: path.join(__dirname, 'numbers'), font: '../../words/fonts/', home: '../index.html', suffix: '數字單字',
+  dir: path.join(__dirname, 'numbers'), font: '../../words/fonts/', home: '../index.html', suffix: '數字單字', qz: 1,
   words: NUM, srcW: NUMW, pages: NUMPAGES, head: SV, svjs: SV,
   index: { file: 'index.html', title: '🔢 數字單字', sub: 'zero　one　two …… eleven　twelve',
     links: [

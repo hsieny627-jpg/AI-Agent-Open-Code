@@ -156,6 +156,8 @@ const W = {
   kevin: { g: 'K:K e:EH v:V i:IH n:N', sy: 'Ke·vin' }, judy: { g: 'J:JH u:UW d:D y:IY', sy: 'Ju·dy' }, peter: { g: 'P:P e:IY t:T e:AH0 r:RC', sy: 'Pe·ter' },
   sally: { g: 'S:S a:AE ll:L y:IY', sy: 'Sa·lly' },
   seven: { g: 's:S e:EH v:V e:AH0 n:N', sy: 'se·ven' }, eight: { g: 'eigh:EY t:T', sy: 'eight' }, nine: { g: 'n:N i:AY n:N e:-', sy: 'nine' },
+  /* 第一百零二次：三年級 數字 單字〔🔍〕（CMU 美式 字典：Z IH1 R OW0 / W AH1 N / T UW1 / TH R IY1 / F AO1 R / F AY1 V）*/
+  zero: { g: 'z:Z e:IH r:R o:OW', sy: 'ze·ro' }, one: { g: 'o:W+AH n:N e:-', sy: 'one' }, two: { g: 't:T w:- o:UW', sy: 'two' }, three: { g: 'th:TH r:R ee:IY', sy: 'three' }, four: { g: 'f:F ou:AO r:RC', sy: 'four' }, five: { g: 'f:F i:AY v:V e:-', sy: 'five' },
   eleven: { g: 'e:IH l:L e:EH v:V e:AH0 n:N', sy: 'e·le·ven' }, twelve: { g: 't:T w:W e:EH l:L v:V e:-', sy: 'twelve' },
   cute: { g: 'c:K+Y u:UW t:T e:-', sy: 'cute' }, small: { g: 's:S m:M a:AO ll:L', sy: 'small' }, young: { g: 'y:Y ou:AH ng:NG', sy: 'young' },
   hungry: { g: 'h:HH u:AH n:NG g:G r:R y:IY', sy: 'hun·gry' }, thirsty: { g: 'th:TH i:ERV r:RC s:S t:T y:IY', sy: 'thirs·ty' },
