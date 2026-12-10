@@ -73,7 +73,7 @@
   /* 送 作品 的 時候：每 個 人 一筆 詳細 資料（老師 專區）*/
   var _send = window.sendAll;
   window.sendAll = function (r) { _send(r); try { R85.detail(r); } catch (e) {} };
-  window.R85.detail = function (r) { if (!(window.LDB && LDB.on())) return; var P = persCalc(), now = Date.now(), home = homeNow() ? 1 : 0;
+  window.R85.detail = function (r) { if (!(window.LDB && LDB.on())) return; var P = persCalc(), now = Date.now(), home = r2Home() ? 1 : 0;
     ST.ids.forEach(function (id, i) { if (!okId(id)) return; var ty = [], sp = [];
       for (var n = 0; n <= 6; n++) { if (TY.sc[n] && !(ST.mode === 2 && n === 0) && owner(TY.a, n) === i) { var q = TY.sc[n]; ty.push({ n: n, en: lines()[n].en, tot: q.tot, acc: q.acc, spd: q.spd, cpm: q.cpm, miss: ST.mt[n] || 0, h: (TY.hn && TY.hn[n]) || {} }); }
         var b = RC.bp[i] && RC.bp[i][n]; if (n && b) sp.push(Object.assign({ n: n, en: lines()[n].en }, b.det || spDet(b))); }

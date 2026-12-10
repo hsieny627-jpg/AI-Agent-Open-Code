@@ -85,10 +85,11 @@ function paint() {
     var o = paired(a, b); return [p[1] + '（25 分）', o.pre, o.post, o.n >= 2 && o.p != null ? (o.p < 0.05 && o.md > 0 ? '✅ 顯著' : '➖') + ' dz ' + (o.dz === Infinity ? '∞' : f2(o.dz)) : '']; });
   $('parts').innerHTML = '<div></div><div class="leg"><i style="background:#8FA4D8"></i>前測 <i style="background:#FFD54A"></i>後測</div>' + bars2(parts, 25);
   $('dmb').innerHTML = both.length ? dumb(both.map(function (i) { return [i, C[i].pre.tot, C[i].post.tot]; }).sort(function (a, b) { return (b[2] - b[1]) - (a[2] - a[1]); }), 100) : '<div class="gy">還 沒有 前後 都 做 的 人</div>';
-  var h = '<tr><th>號碼</th><th>前測</th><th>後測</th><th>進步</th><th>進步 %</th><th>前 動機</th><th>後 動機</th><th>動機 %</th></tr>';
+  /* 2026-12-10 第九十五次 老師：號碼、數字 擠 在 一起（截圖）➜ 原因 ＝ 表頭 sticky top:64px 在 捲動 框 裡 蓋住 第一 列；改 兩層 表頭、班 和 號 分開、一列 一個 人 斑馬紋 */
+  var h = '<thead><tr><th rowspan="2" class="g0">班</th><th rowspan="2" class="g0">號</th><th colspan="4" class="g1">🎯 英文 成績（100 分）</th><th colspan="3" class="g2">😊 學習 動機（1～4）</th></tr><tr><th class="g1">前測</th><th class="g1">後測</th><th class="g1">進步</th><th class="g1">進步 %</th><th class="g2">前</th><th class="g2">後</th><th class="g2">變化 %</th></tr></thead><tbody>';
   ids.concat(Object.keys(DQ)).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort().forEach(function (i) { var a = (C[i] || {}).pre, b = (C[i] || {}).post, d = a && b ? b.tot - a.tot : null, qa = mot(((DQ[i] || {}).pre || {}).a), qb = mot(((DQ[i] || {}).post || {}).a), dm = qa != null && qb != null ? qb - qa : null;
-    h += '<tr' + (isA(i) ? ' class="aft"' : '') + '><td>' + esc(i) + (isA(i) ? '<br><small>⚠ 上過 課</small>' : '') + '</td><td>' + f1(a && a.tot) + '</td><td>' + f1(b && b.tot) + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : (d > 0 ? '+' : '') + f1(d)) + '</td><td>' + (d == null || !a.tot ? '—' : (d >= 0 ? '+' : '') + f1(d / a.tot * 100) + '%') + '</td><td>' + f2(qa) + '</td><td>' + f2(qb) + '</td><td class="' + (dm > 0 ? 'up' : dm < 0 ? 'dn' : '') + '">' + (dm == null ? '—' : (dm >= 0 ? '+' : '') + f1(dm / qa * 100) + '%') + '</td></tr>'; });
-  $('tb').innerHTML = h;
+    h += '<tr' + (isA(i) ? ' class="aft"' : '') + '><td class="c0">' + esc(String(i).slice(0, 3)) + '</td><td class="c0 cn">' + esc(String(i).slice(3)) + (isA(i) ? '<small>⚠ 上過 課</small>' : '') + '</td><td>' + f1(a && a.tot) + '</td><td>' + f1(b && b.tot) + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : (d > 0 ? '+' : '') + f1(d)) + '</td><td>' + (d == null || !a.tot ? '—' : (d >= 0 ? '+' : '') + f1(d / a.tot * 100) + '%') + '</td><td>' + f2(qa) + '</td><td>' + f2(qb) + '</td><td class="' + (dm > 0 ? 'up' : dm < 0 ? 'dn' : '') + '">' + (dm == null ? '—' : (dm >= 0 ? '+' : '') + f1(dm / qa * 100) + '%') + '</td></tr>'; });
+  $('tb').innerHTML = h + '</tbody>';
   /* 問卷 */
   var qi = Object.keys(DQ).filter(function (i) { return DQ[i].pre && DQ[i].post && !isA(i); }), mp = [], mq = [];
   qi.forEach(function (i) { var a = mot(DQ[i].pre.a), b = mot(DQ[i].post.a); if (a != null && b != null) { mp.push(a); mq.push(b); } });
@@ -123,3 +124,19 @@ function csv() { var L = [['號碼', '前測(12題)', '後測(12題)', '進步',
   var s = '﻿' + L.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = 'Review2_前後測_問卷_分析.csv'; document.body.appendChild(a); a.click(); a.remove(); return s; }
 clsUI(); verUI(); qa(); load();
+/* 2026-12-10 第九十五次 老師：⑦「怎麼 算、為什麼 可以 相信」看不懂 ➜ 6 幕 秒懂 動畫（一幕 一件 事；⏸ 暫停、🔁 再 一次、⬅ ➡）*/
+(function () {
+  var S = [
+    ['① 同 一批 學生 比 自己', '<div class="hk"><div class="k"><div class="bar" style="--h:110px"></div>前測</div><div class="k"><div class="bar b" style="--h:160px"></div>後測</div></div>', '只 算 <b>前測、後測 都 有 做</b> 的 人：<br>每 一個 人 跟 <b>自己</b> 比（不是 跟 別人 比）'],
+    ['② 進步 % 怎麼 算', '<div class="s hpop" style="font-size:34px">60 分 ➜ 75 分</div><div class="s hpop" style="animation-delay:1s">(75 − 60) ÷ 60 ＝ <b>+25%</b></div>', '進步 了 <b>多少</b> ÷ 原本 <b>幾 分</b>'],
+    ['③ p ＜ .05 ＝ 不是 運氣', '<div class="hdots">' + new Array(24).join('<i></i>') + '<i></i></div>', '<b>大部分</b> 的 人 都 進步 ➜ 不太 可能 只是 運氣好<br><small>（p ＜ .05：如果 其實 沒 進步，看到 這 種 結果 的 機會 不到 5%）</small>'],
+    ['④ 效果量 dz ＝ 進步 有 多 大', '<div class="hsz"><div class="hpop" style="width:50px;height:50px">小</div><div class="hpop" style="width:80px;height:80px;animation-delay:.6s">中</div><div class="hpop" style="width:120px;height:120px;font-size:28px;animation-delay:1.2s">大</div></div><div class="s">0.2 ＝ 小　0.5 ＝ 中　0.8 ＝ 大</div>', '一班 只有 25 人，p 不一定 顯著 ➜ <b>一起 看 效果量</b>'],
+    ['⑤ 問卷 可不可靠：α', '<div class="hq"><span>我 喜歡 英文</span><span>英文 好玩</span><span>想 多 學</span></div><div class="s hpop" style="animation-delay:1s">α 0.70～0.95 ＝ <b>可靠</b></div>', '問 同 一件 事 的 題目，學生 回答 <b>一致</b> ＝ 問卷 可靠'],
+    ['⑥ 誠實 說明', '<div class="s hpop" style="font-size:40px">✅ 學生 有 進步</div><div class="s hpop" style="animation-delay:1s;color:#FFB4B4">❓ 不能 說 一定 是 因為 這 一課</div>', '沒有 <b>對照組</b>（沒 上 這 課 的 班），也 可能 是 多 練習、題目 熟了']];
+  var i = 0, tm = null, pa = false, E = function (q) { return document.getElementById(q); };
+  function show(n) { i = (n + S.length) % S.length; var x = S[i]; E('hwst').innerHTML = '<h3>' + x[0] + '</h3>' + x[1] + '<div class="s">' + x[2] + '</div>'; E('hwn').textContent = (i + 1) + '／' + S.length; clearTimeout(tm); if (!pa && i < S.length - 1) tm = setTimeout(function () { show(i + 1); }, 7000); }
+  if (!E('hwst')) return;
+  E('hwp').onclick = function () { show(i - 1); }; E('hwx').onclick = function () { show(i + 1); }; E('hwr').onclick = function () { pa = false; E('hwpa').textContent = '⏸ 暫停'; show(0); };
+  E('hwpa').onclick = function () { pa = !pa; this.textContent = pa ? '▶ 繼續' : '⏸ 暫停'; if (pa) clearTimeout(tm); else show(i); };
+  window.HW95 = { show: show, n: S.length }; show(0);
+})();

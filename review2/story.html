@@ -90,6 +90,9 @@ h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
 .cmt b{color:#C2185B}
 .sug{background:#E3F2FD}
 /* 作品牆 */
+.wrule{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:900px;margin:0 auto 16px}.wrule>div{display:flex;align-items:center;gap:10px;justify-content:center;background:#1B2A44;border:3px solid #3D5A86;border-radius:18px;padding:10px 12px;font-size:clamp(18px,2.4vw,24px)}.wrule .wi{font-size:clamp(28px,3.6vw,40px)}
+.mine{font-weight:900;color:#3A2600;background:#FFD54A;border-radius:12px;padding:4px 12px;font-size:20px}
+@media (max-width:640px){.wrule{grid-template-columns:1fr}}
 .wall{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{background:#141C3F;border:2px solid #3A4A86;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .card .im{aspect-ratio:4/3}
@@ -300,6 +303,58 @@ body{overflow-x:visible;background-attachment:fixed}
   #fx .r2frow .r2fst{width:min(62vw,calc((100vh - 300px) * 16 / 10))}
   #fx .r2frow .r2fp{grid-template-columns:repeat(3,1fr);width:min(34vw,440px)}
   #fx .r2fb{min-height:0;height:calc((100vh - 360px) / 6 - 6px);max-height:72px}
+}
+/* 2026-12-10 第九十五次：選 單字 ＝ 一次 一步（_pick95.js）*/
+#picks{max-width:1100px}
+#picks>.pkrow{display:none}#picks>.pkrow.p9on{display:block;width:100%;animation:p9in .35s ease-out}
+@keyframes p9in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.p9tab{width:100%;background:#0F1834;border:3px solid #3D5A86;border-radius:20px;padding:10px 12px 6px}
+.p9h{font-size:clamp(20px,2.6vh,26px);font-weight:900;color:#FFE38A;margin:0 4px 6px}.p9h small{font-size:.66em;color:#BFD3FF;font-weight:700}
+.p9tab table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.p9tab tr{cursor:pointer}.p9tab td{padding:8px 10px;background:#18244A;font-size:clamp(18px,2.4vh,24px);font-weight:800;vertical-align:middle}
+.p9tab td:first-child{border-radius:14px 0 0 14px;width:52px;text-align:center}.p9tab td:last-child{border-radius:0 14px 14px 0}
+.p9tab .p9z{color:#BFD3FF;white-space:nowrap;width:1%;font-size:clamp(16px,2.1vh,20px)}
+.p9tab .p9e{font-family:Andika,'Andika',sans-serif;color:#fff}
+.p9tab .p9i span{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#2A3A66;align-items:center;justify-content:center;font-size:18px}
+.p9tab tr.ok td{background:#14361F}.p9tab tr.now td{background:#3A2E00;box-shadow:inset 0 3px 0 #FFD54A,inset 0 -3px 0 #FFD54A}
+.p9tab tr.now td:first-child{box-shadow:inset 3px 3px 0 #FFD54A,inset 0 -3px 0 #FFD54A}.p9tab tr.now td:last-child{box-shadow:inset -3px 3px 0 #FFD54A,inset 0 -3px 0 #FFD54A}
+.p9v{color:#FFD54A}.p9b{color:#7F8FB8;letter-spacing:2px}
+#picks .pkrow.p9on{background:#101A3A;border:3px solid #FFD54A;border-radius:22px;padding:14px 16px}
+#picks .pkh{font-size:clamp(22px,3vh,30px);font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.p9n{display:inline-flex;width:44px;height:44px;border-radius:50%;background:#FFD54A;color:#2A1A00;align-items:center;justify-content:center;font-size:26px;flex:none}
+#picks .pkrow .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+#picks .pkrow .chips .lbl{grid-column:1/-1;font-size:20px;font-weight:900;color:#BFD3FF;border-bottom:2px dashed #3D5A86;padding:6px 2px 4px;margin-top:4px}
+#picks .pkrow .chip{min-height:78px;flex-direction:column;justify-content:center;gap:2px;font-size:clamp(22px,2.8vh,28px);padding:6px 8px;text-align:center;line-height:1.15}
+#picks .pkrow .chip small{font-size:.66em}
+#picks .pkrow .own{grid-column:1/-1;min-height:64px;font-size:24px}
+#picks .p9own{display:block;width:100%;min-height:72px!important;font-size:clamp(24px,3vh,30px)!important;border:4px solid #FFD54A!important;border-radius:18px;margin:0 0 14px;padding:0 18px;box-sizing:border-box}
+.p9nav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.p9nav button{min-height:64px;min-width:170px;border-radius:18px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-size:24px;font-weight:900}
+.p9nav .p9next{background:#2BCB6C;border-color:#BDF5D2;color:#06301B}.p9nav button:disabled{opacity:.35}
+.p9st{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.p9meter{display:inline-block;width:160px;height:14px;border-radius:8px;background:#22324A;overflow:hidden}.p9meter i{display:block;height:100%;background:linear-gradient(90deg,#2BCB6C,#FFD54A);transition:width .4s}
+#pgo.p9hide{display:none}
+.p9hint{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:0 0 14px}
+.p9c{background:#18244A;border:3px solid #3D5A86;border-radius:18px;padding:10px 12px;text-align:center}
+.p9k{font-size:22px;font-weight:900;color:#FFE38A}.p9t{font-size:20px;font-weight:800;color:#DDE7FF}.p9t b{color:#FFD54A}
+.p9s{font-family:Andika,'Andika',sans-serif;font-size:clamp(24px,3vh,32px);font-weight:700;margin:6px 0;color:#fff}
+.p9box{display:inline-block;min-width:3.4em;border-bottom:4px solid #FFD54A;text-align:left;padding:0 4px;position:relative}
+.p9ty{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;color:#FFD54A;animation:p9type 4s steps(4) infinite;width:0}
+@keyframes p9type{0%,10%{width:0}45%,85%{width:2.2em}100%{width:0}}
+.p9cur{display:inline-block;width:3px;height:1em;background:#fff;vertical-align:-2px;animation:p9bl .8s step-end infinite}@keyframes p9bl{50%{opacity:0}}
+.p9or{align-self:center;font-size:22px;font-weight:900;color:#BFD3FF}
+.p9sug{display:flex;justify-content:center;gap:10px}.p9sug span{border:2px solid #56689E;border-radius:12px;padding:0 10px;background:#141C3F;position:relative}
+.p9tap{animation:p9pick 3s ease-in-out infinite}.p9tap i{position:absolute;right:-14px;bottom:-26px;font-style:normal;font-size:28px;animation:p9fin 3s ease-in-out infinite}
+@keyframes p9pick{0%,40%{background:#141C3F;color:#fff}55%,90%{background:#FFD54A;color:#2A1A00}}
+@keyframes p9fin{0%,30%{transform:translate(14px,14px);opacity:0}45%{transform:none;opacity:1}55%{transform:scale(.85)}90%{opacity:1}100%{opacity:0}}
+@media (max-width:700px){.p9hint{grid-template-columns:1fr}.p9or{justify-self:center}.p9tab .p9z{display:none}#picks .pkrow .chips{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+/* 橫放 iPad／大 螢幕：左 ＝ 我的短文 表格（跟著 畫面 走）、右 ＝ 這 一步 */
+@media (min-width:1000px){
+ #picks{display:grid!important;grid-template-columns:minmax(330px,38%) 1fr;column-gap:16px;row-gap:12px;align-items:start;max-width:1400px}
+ #picks .p9tab{grid-column:1;grid-row:1/span 2;position:sticky;top:76px}
+ #picks>.pkrow.p9on{grid-column:2;grid-row:1}#picks .p9nav{grid-column:2;grid-row:2}
+ #picks .p9tab .p9z{display:none}
+ #picks .p9tab td{padding:7px 8px}
 }
 </style><style id="r2andika">@font-face{font-family:Andika;src:url(../words/fonts/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}</style></head><body>
 <script>window.SCNOPW=1</script><div id="scbar" hidden></div>
@@ -2482,7 +2537,7 @@ var LDB=(function(){
  <button class="big b2" onclick="start(2)">👥 兩人 一組（共用 一台 平板）<small>電腦 隨機 分 句子：打字 3 句、錄音 3 句；作品 的 分數 ＝ 兩個 人 各自 的 成績</small></button>
  <button class="big b4" onclick="scr('wall')">🖼 全班 作品牆<small>看 同學 的 作品，按 ❤</small></button>
 </section>
-<section class="scr" id="pick"><h2>👆 每 一排 選 一個 字</h2><div class="who" id="pwho"></div><div id="picks" style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"></div>
+<section class="scr" id="pick"><h2>👆 一步 一步 選 字，短文 就 完成</h2><div class="who" id="pwho"></div><div id="picks" style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"></div>
  <button class="big b3" id="pgo" disabled onclick="typeGo();scr('type')"></button></section>
 <section class="scr" id="type"><div class="who" id="twho"></div><div class="prog" id="tprog"></div><div class="turn" id="turn" hidden></div>
  <div class="tgt" id="tgt"></div><div class="tzh" id="tzh"></div>
@@ -2500,8 +2555,9 @@ var LDB=(function(){
 <section class="scr" id="rate"><h2>🤖 小老師 給 你 的 分數</h2><div class="sc" id="rsc">0</div><div class="bars" id="bars"></div>
  <div class="pers" id="pers"></div><div class="cmt" id="cg"></div><div class="cmt sug" id="cs"></div>
  <div class="row2"><button class="big b2" onclick="pickGo()">✏️ 改 一改 再 送（分數 會 更新）</button><button class="big b4" onclick="r2Wall()">🖼 放上 作品牆 ➜ 看 全班</button></div></section>
-<section class="scr" id="wall"><h2 id="wcls">🖼 全班 作品牆</h2><div class="sub">❤ 一個 作品 一個 人 按 一次（自己 的 不能 按）；號碼 下面 沒有 名字（老師 才 看得到）</div>
- <div class="row2"><button class="tool" onclick="scr('home')">✍️ 我 也 要 寫</button><button class="tool" onclick="tAsk()">👩‍🏫 老師（名字＋打 分數）</button></div><div class="wl" style="width:100%"></div></section>
+<section class="scr" id="wall"><h2 id="wcls">🖼 全班 作品牆</h2>
+ <div class="wrule"><div><span class="wi">👀</span><b>看 同學 的 作品</b></div><div><span class="wi">❤</span><b>喜歡 ➜ 按 一次</b></div><div><span class="wi">⭐</span><b>自己 的 不能 按</b></div></div>
+ <div class="wl" style="width:100%"></div></section>
 <div class="ov" id="kov"><div class="who" id="kmsg"></div><div class="kd" id="kd"></div><div class="kp"><button onclick="kpKey('1')">1</button><button onclick="kpKey('2')">2</button><button onclick="kpKey('3')">3</button><button onclick="kpKey('4')">4</button><button onclick="kpKey('5')">5</button><button onclick="kpKey('6')">6</button><button onclick="kpKey('7')">7</button><button onclick="kpKey('8')">8</button><button onclick="kpKey('9')">9</button><button onclick="kpKey('del')">⌫</button><button onclick="kpKey('0')">0</button><button onclick="kpKey('ok')" style="background:#2BCB6C">✔</button></div><button class="tool" onclick="$('#kov').classList.remove('on')">✖ 取消</button></div>
 <div class="ov kbov" id="kbov" onclick="if(event.target===this)this.classList.remove('on')"><div class="kbw"><h2>⌨️ iPad 鍵盤 怎麼 打？</h2><div id="kbs"></div><button class="big b3" onclick="$('#kbov').classList.remove('on');$('#inp').focus()">👌 知道 了</button></div></div>
 <script>
@@ -2635,18 +2691,20 @@ function sendAll(r){var ok=Math.round(r.tot/5),qs=[];for(var i=0;i<20;i++)qs.pus
  LDB.must('PUT','rooms/9'+cls+'/r2/'+wid,{m:ST.ids,c:ST.ch,st:ST.style,sd:ST.seed,mg:ST.magic?1:0,fr:ST.frame,ok:ST.noimg?0:1,ai:r.tot,fx:ST.fx==null?null:ST.fx,t:Date.now()})}
 /* ── 🖼 全班 作品牆 ── */
 var WS=null,WCLS='',TNM=null,TPW='';
-function wallGo(){var me=SCID&&/^\d{5}$/.test(SCID)?SCID:'';WCLS=WCLS||(me?me.slice(0,3):'');if(!WCLS){$('#wall').querySelector('.wl').innerHTML='<div class="empty">👆 先 登入，或 老師 按〔👩‍🏫 老師〕選 班級</div>';return}
- $('#wcls').textContent=WCLS+' 班 作品牆';if(!LDB.on()){$('#wall').querySelector('.wl').innerHTML='<div class="empty">📶 作品牆 還沒 開（現場任務 的 資料庫 沒有 設定）</div>';return}
+function wallGo(){var me=SCID&&/^\d{5}$/.test(SCID)?SCID:'';WCLS=WCLS||(me?me.slice(0,3):'');if(!WCLS){$('#wall').querySelector('.wl').innerHTML='<div class="empty">👆 先 登入，就 看得到 全班 的 作品</div>';return}
+ $('#wcls').textContent='🖼 全班 作品牆';if(!LDB.on()){$('#wall').querySelector('.wl').innerHTML='<div class="empty">📶 作品牆 還沒 開（現場任務 的 資料庫 沒有 設定）</div>';return}
  wallStop();var A=null,H=null,dr=function(){if(A!==null&&H!==null)wallPaint(A||{},H||{})};
  var s1=LDB.poll('rooms/9'+WCLS+'/r2',4000,function(v){A=v||{};dr()}),s2=LDB.poll('rooms/9'+WCLS+'/r2h',3000,function(v){H=v||{};dr()});WS=function(){s1();s2()}}
 function wallStop(){if(WS){WS();WS=null}}
 function nm(id){return TNM&&TNM[id]?' '+esc(TNM[id]):''}
-function wallPaint(A,H){var me=SCID||'',ks=Object.keys(A).sort(function(a,b){return (A[b].t||0)-(A[a].t||0)});
+/* 2026-12-10 第九十五次 老師：作品牆 嚴禁 班級、號碼；作品 隨機 排（每 個 人 打開 的 順序 不 一樣，4 秒 更新 不 會 跳）*/
+var WSEED=Math.floor(Math.random()*1e9);function wHash(k){var h=WSEED|0;for(var i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),2654435761);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return h>>>0}
+function wallPaint(A,H){var me=SCID||'',ks=Object.keys(A).sort(function(a,b){return wHash(a)-wHash(b)});
  if(!ks.length){$('#wall').querySelector('.wl').innerHTML='<div class="empty">還 沒有 作品，第一個 寫完 的 就 出現 在 這裡！</div>';return}
  $('#wall').querySelector('.wl').innerHTML='<div class="wall">'+ks.map(function(k){var w=A[k],h=H[k]||{},n=Object.keys(h).length,mine=(w.m||[]).indexOf(me)>=0,L=lines(w.c),FXL=FX3.LIST;
   return '<div class="card"><div class="im">'+(w.ok===0?R85.locked:artSVG(w.c,{style:w.st,seed:w.sd,magic:w.mg}))+(w.ok!==0&&w.fx!=null&&FXL[w.fx]?'<span class="r2ft">'+FXL[w.fx].slice(0,2).join(' ')+'</span>':'')+'</div><div class="tx"><div class="t1">'+esc(L[0].en)+'</div>'+L.slice(1).map(function(x){return esc(x.en)}).join('<br>')+'</div>'+
-  '<div class="ft"><span class="id">'+(w.m||[]).map(function(id){return esc(id)+nm(id)}).join('＋')+'</span><button class="heart'+(h[me]?' on':'')+'" data-w="'+k+'"'+(mine||!/^\d{5}$/.test(me)?' disabled':'')+'>❤ '+n+'</button>'+
-  (TPW?'<span class="tsc">'+[60,70,80,90,100].map(function(v){return '<button data-ts="'+k+'" data-v="'+v+'" class="'+(w.ts===v?'on':'')+'">'+v+'</button>'}).join('')+'</span><span class="id">🤖 '+(w.ai||'')+'</span>':'')+'</div></div>'}).join('')+'</div>'}
+  '<div class="ft">'+(mine?'<span class="mine">⭐ 我 的 作品</span>':'<span></span>')+'<button class="heart'+(h[me]?' on':'')+'" data-w="'+k+'"'+(mine||!/^\d{5}$/.test(me)?' disabled':'')+'>❤ '+n+'</button>'+
+  '</div></div>'}).join('')+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.heart');if(b&&!b.disabled){var k=b.getAttribute('data-w'),on=b.classList.toggle('on'),me=SCID;b.textContent='❤ '+(parseInt(b.textContent.replace(/\D/g,''),10)+(on?1:-1));
   if(on)LDB.set('rooms/9'+WCLS+'/r2h/'+k+'/'+me,1);else LDB.del('rooms/9'+WCLS+'/r2h/'+k+'/'+me);return}
  var t=e.target.closest&&e.target.closest('[data-ts]');if(t){LDB.patch('rooms/9'+WCLS+'/r2/'+t.getAttribute('data-ts'),{ts:+t.getAttribute('data-v')});[].forEach.call(document.querySelectorAll('[data-ts="'+t.getAttribute('data-ts')+'"]'),function(x){x.classList.toggle('on',x===t)})}});
@@ -3251,6 +3309,9 @@ addEventListener('load', function () {
 /* ── 第八十一次 老師 第 3～5 點：錄音 平均 80 ➜ 🪄 3D 特效 動畫（分數 愈 高 解鎖 愈 多）、每 人 最多 5 個、回家 做 ✖5 ── */
 var FXS = { stop: null, k: 0, sc: 0, can: [] };
 function fxN(id) { try { return +localStorage.getItem('r2fxn:' + id) || 0; } catch (e) { return 0; } }
+/* 2026-12-10 第九十五次 老師（永久）：Review 2 的「🌙 課後 時間」＝ 週一、二、四 16:00～隔天 08:00；週三 12:40～隔天 08:00；週五 12:40～下週一 08:00（400 班 也 一樣）。
+ * 只 用 在 Review 2 記「課後 主動 完成」；經驗值 金幣 ✖5 是 成績 伺服器 自己 算 的（homeNow 照舊，跟 伺服器 一樣）*/
+function r2Home(t) { var d = new Date((t || Date.now()) + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; return m >= (wd === 3 || wd === 5 ? 760 : 960); }
 function homeNow() { var d = new Date(Date.now() + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(), end = String(ST.ids[0] || '').slice(0, 3) === '400' ? 1050 : 960; return !(wd >= 1 && wd <= 5 && m >= 460 && m < end); }
 var R2X_END = Date.UTC(2026, 11, 13, 15, 59, 59);   /* 台灣 12/13（日）23:59:59 */
 window.artGo = function () { try { REC.close(); } catch (e) {} var P = persCalc(), low = [];
@@ -3357,7 +3418,7 @@ function fxDone() { if (FXS.stop) { FXS.stop(); FXS.stop = null; } ST.fx = FXS.k
   /* 送 作品 的 時候：每 個 人 一筆 詳細 資料（老師 專區）*/
   var _send = window.sendAll;
   window.sendAll = function (r) { _send(r); try { R85.detail(r); } catch (e) {} };
-  window.R85.detail = function (r) { if (!(window.LDB && LDB.on())) return; var P = persCalc(), now = Date.now(), home = homeNow() ? 1 : 0;
+  window.R85.detail = function (r) { if (!(window.LDB && LDB.on())) return; var P = persCalc(), now = Date.now(), home = r2Home() ? 1 : 0;
     ST.ids.forEach(function (id, i) { if (!okId(id)) return; var ty = [], sp = [];
       for (var n = 0; n <= 6; n++) { if (TY.sc[n] && !(ST.mode === 2 && n === 0) && owner(TY.a, n) === i) { var q = TY.sc[n]; ty.push({ n: n, en: lines()[n].en, tot: q.tot, acc: q.acc, spd: q.spd, cpm: q.cpm, miss: ST.mt[n] || 0, h: (TY.hn && TY.hn[n]) || {} }); }
         var b = RC.bp[i] && RC.bp[i][n]; if (n && b) sp.push(Object.assign({ n: n, en: lines()[n].en }, b.det || spDet(b))); }
@@ -3424,6 +3485,72 @@ function fxDone() { if (FXS.stop) { FXS.stop(); FXS.stop = null; } ST.fx = FXS.k
   window.R85.phUrl = function (c, seed) { var L = (D.PH || {})[c.pet] || []; return L.length ? 'ph/' + L[(seed || 1) % L.length][0] : ''; };
   window.fxSel = function (i) { FXS.k = i; [].forEach.call(document.querySelectorAll('.r2fb'), function (b, j) { b.classList.toggle('on', j === i); }); if (FXS.stop) FXS.stop();
     FXS.stop = FX3.play($('#fxst'), { pet: pi(ST.ch.pet), img: R85.phUrl(ST.ch, ST.seed), name: ST.ch.pnm, k: i, seed: ST.seed }); };
+})();
+</script>
+<script>/* review2/_pick95.js — 2026-12-10 第九十五次 老師：選 單字 那 一頁「每 一個 句子 和 選項 用 表格＋圖表，秒懂 現在 該 做 什麼、不要 擠 在 一起」
+ *  ＋「My name is ___. 用 秒懂 動畫 提醒：填 自己 的 英文 名字；沒有 ＝ 選 一個 建議 的 名字」。只寫 ES5。
+ *  做法：原本 的 7 排（chipRow）照樣 產生（點選 程式 不 動），這裡 只 改 樣子：
+ *   ① 上面 ＝「📝 我 的 短文」表格（7 個 步驟，一行 一句，選 好 的 字 填 進 空格，現在 這 一步 金框 發亮）
+ *   ② 下面 ＝ 只 放「這 一步」的 選項（大 卡片、一格 一個、中間 有 空隙）
+ *   ③ 點 一個 ＝ 0.45 秒 自動 到 下 一步；〔⬅ 上 一步〕〔下 一步 ➜〕；點 表格 的 哪 一行 ＝ 回 那 一步 改
+ */
+(function () {
+  var K = ['pet', 'sx', 'nm', 'pnm', 'col', 'lk', 'cn'];
+  function sx() { return ST.ch.sx === 'b'; }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function row(i) {
+    var c = ST.ch, b = sx(), H = b ? 'He' : 'She', bl = function (v) { return v ? '<b class="p9v">' + esc(v) + '</b>' : '<b class="p9b">＿＿＿</b>'; };
+    return [
+      ['🐾', '寵物', 'I have a ' + bl(c.pet) + '.'],
+      ['👦👧', '男生／女生', c.sx ? (b ? '<b class="p9v">👦 男生</b> ➜ His・He' : '<b class="p9v">👧 女生</b> ➜ Her・She') : '<b class="p9b">＿＿＿</b>'],
+      ['🙋', '你 的 英文 名字', 'My name is ' + bl(c.nm) + '.'],
+      ['🏷', '寵物 的 名字', (c.sx ? (b ? 'His' : 'Her') : 'His／Her') + ' name is ' + bl(c.pnm) + '.'],
+      ['🎨', '顏色', (c.sx ? H + '’s ' : 'He’s／She’s ') + bl(c.col) + '.'],
+      ['❤️', '喜歡 什麼', (c.sx ? H : 'He／She') + ' likes ' + bl(c.lk) + '.'],
+      ['💪', '會 做 什麼', (c.sx ? H : 'He／She') + ' can ' + bl(c.cn) + '.']][i];
+  }
+  function done(i) { return !!ST.ch[K[i]]; }
+  function deco() {
+    var P = document.getElementById('picks'); if (!P) return; var rows = [].slice.call(P.querySelectorAll(':scope > .pkrow')); if (rows.length !== 7) return;
+    if (ST.pk == null) { ST.pk = 0; while (ST.pk < 6 && done(ST.pk)) ST.pk++; }
+    var bar = P.querySelector('.p9tab');
+    if (!bar) {
+      bar = document.createElement('div'); bar.className = 'p9tab'; P.insertBefore(bar, P.firstChild);
+      var nav = document.createElement('div'); nav.className = 'p9nav'; nav.innerHTML = '<button class="p9prev">⬅ 上 一步</button><span class="p9st"></span><button class="p9next">下 一步 ➜</button>'; P.appendChild(nav);
+      rows.forEach(function (r, i) { var h = r.querySelector('.pkh'); if (h) h.insertAdjacentHTML('afterbegin', '<span class="p9n">' + (i + 1) + '</span>'); });
+      var nr = rows[2], ch = nr.querySelector('.chips'), own = nr.querySelector('.own');
+      if (own && ch) { own.placeholder = '✏️ 在 這裡 打 你 的 英文 名字'; own.classList.add('p9own'); nr.insertBefore(own, ch); }
+      if (ch) nr.insertBefore(hint(), own || ch);
+      [rows[2], rows[3]].forEach(function (r) { [].forEach.call(r.querySelectorAll('.chip small'), function (m) { if (m.textContent.trim() === (m.parentNode.getAttribute('data-v') || '')) m.remove(); }); });
+      var pr = rows[3].querySelector('.own'); if (pr) pr.placeholder = '✏️ 自己 幫 寵物 取 名字（英文）';
+    }
+    bar.innerHTML = '<div class="p9h">📝 我 的 短文　<small>選 好 的 字 會 自己 填 進去；點 一行 ＝ 回去 改</small></div><table>' + K.map(function (k, i) { var r = row(i);
+      return '<tr data-p9="' + i + '" class="' + (i === ST.pk ? 'now' : done(i) ? 'ok' : '') + '"><td class="p9i">' + (done(i) ? '✅' : i === ST.pk ? '👉' : '<span>' + (i + 1) + '</span>') + '</td><td class="p9z">' + r[0] + ' ' + r[1] + '</td><td class="p9e">' + r[2] + '</td></tr>'; }).join('') + '</table>';
+    rows.forEach(function (r, i) { r.classList.toggle('p9on', i === ST.pk); });
+    var n = K.filter(function (k, i) { return done(i); }).length;
+    P.querySelector('.p9st').innerHTML = '第 <b>' + (ST.pk + 1) + '</b> 步／共 7 步　<span class="p9meter"><i style="width:' + Math.round(n / 7 * 100) + '%"></i></span>';
+    P.querySelector('.p9prev').disabled = ST.pk === 0; var nx = P.querySelector('.p9next'); nx.disabled = !done(ST.pk) || ST.pk === 6; nx.hidden = ST.pk === 6;
+    var g = document.getElementById('pgo'); if (g) g.classList.toggle('p9hide', n < 7);
+  }
+  /* 🙋 秒懂 動畫：自己 的 英文 名字 ➜ 打 進 空格；沒有 ➜ 點 一個 建議 的 名字 */
+  function hint() {
+    var d = document.createElement('div'); d.className = 'p9hint';
+    d.innerHTML = '<div class="p9c"><div class="p9k">✏️ 有 英文 名字</div><div class="p9s">My name is <span class="p9box"><span class="p9ty">Amy</span><i class="p9cur"></i></span>.</div><div class="p9t">打 <b>自己 的</b> 英文 名字</div></div>' +
+      '<div class="p9or">或</div><div class="p9c"><div class="p9k">💡 還 沒有</div><div class="p9s p9sug"><span>Ken</span><span class="p9tap">Mia<i>👆</i></span><span>Leo</span></div><div class="p9t">點 一個 <b>建議 的</b> 名字</div></div>';
+    return d;
+  }
+  var _ck = window.pickChk; window.pickChk = function () { var r = _ck.apply(this, arguments); try { deco(); } catch (e) {} return r; };
+  var _pg = window.pickGo; window.pickGo = function () { if (!document.querySelector('#picks .p9tab')) ST.pk = null; return _pg.apply(this, arguments); };
+  function go(i) { ST.pk = Math.max(0, Math.min(6, i)); deco(); var t = document.getElementById('picks'); if (t) { var r = t.querySelector('.pkrow.p9on'); if (r) { var y = (innerWidth >= 1000 ? t : r).getBoundingClientRect().top + window.scrollY - 76; window.scrollTo(0, Math.max(0, y)); } } }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest) return;
+    var tr = t.closest('#picks tr[data-p9]'); if (tr) { go(+tr.getAttribute('data-p9')); return; }
+    if (t.closest('.p9prev')) { go(ST.pk - 1); return; } if (t.closest('.p9next')) { go(ST.pk + 1); return; }
+    var c = t.closest('#picks .chip'); if (c && ST.pk != null && K[ST.pk] === c.getAttribute('data-k') && ST.pk < 6) { var my = ST.pk; setTimeout(function () { if (ST.pk !== my) return; var j = my + 1; while (j < 6 && done(j)) j++; go(j); }, 450); }
+    else if (c) deco();
+  });
+  document.addEventListener('keydown', function (e) { var o = e.target; if (e.key === 'Enter' && o.classList && o.classList.contains('own') && ST.ch[o.getAttribute('data-k')]) { o.blur(); go(ST.pk + 1); } });
+  window.P95 = { deco: deco, go: go };
 })();
 </script>
 <script>/* review2/_x85.js — 2026-12-08 第八十五次（老師：寫完 短文＋25 題 闖關 至少 一次 才 能 做 後測＋問卷）

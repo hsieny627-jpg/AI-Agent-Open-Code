@@ -176,6 +176,9 @@ addEventListener('load', function () {
 /* ── 第八十一次 老師 第 3～5 點：錄音 平均 80 ➜ 🪄 3D 特效 動畫（分數 愈 高 解鎖 愈 多）、每 人 最多 5 個、回家 做 ✖5 ── */
 var FXS = { stop: null, k: 0, sc: 0, can: [] };
 function fxN(id) { try { return +localStorage.getItem('r2fxn:' + id) || 0; } catch (e) { return 0; } }
+/* 2026-12-10 第九十五次 老師（永久）：Review 2 的「🌙 課後 時間」＝ 週一、二、四 16:00～隔天 08:00；週三 12:40～隔天 08:00；週五 12:40～下週一 08:00（400 班 也 一樣）。
+ * 只 用 在 Review 2 記「課後 主動 完成」；經驗值 金幣 ✖5 是 成績 伺服器 自己 算 的（homeNow 照舊，跟 伺服器 一樣）*/
+function r2Home(t) { var d = new Date((t || Date.now()) + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; return m >= (wd === 3 || wd === 5 ? 760 : 960); }
 function homeNow() { var d = new Date(Date.now() + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(), end = String(ST.ids[0] || '').slice(0, 3) === '400' ? 1050 : 960; return !(wd >= 1 && wd <= 5 && m >= 460 && m < end); }
 var R2X_END = Date.UTC(2026, 11, 13, 15, 59, 59);   /* 台灣 12/13（日）23:59:59 */
 window.artGo = function () { try { REC.close(); } catch (e) {} var P = persCalc(), low = [];

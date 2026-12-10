@@ -125,6 +125,9 @@ h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
 .cmt b{color:#C2185B}
 .sug{background:#E3F2FD}
 /* 作品牆 */
+.wrule{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:900px;margin:0 auto 16px}.wrule>div{display:flex;align-items:center;gap:10px;justify-content:center;background:#1B2A44;border:3px solid #3D5A86;border-radius:18px;padding:10px 12px;font-size:clamp(18px,2.4vw,24px)}.wrule .wi{font-size:clamp(28px,3.6vw,40px)}
+.mine{font-weight:900;color:#3A2600;background:#FFD54A;border-radius:12px;padding:4px 12px;font-size:20px}
+@media (max-width:640px){.wrule{grid-template-columns:1fr}}
 .wall{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{background:#141C3F;border:2px solid #3A4A86;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .card .im{aspect-ratio:4/3}
@@ -278,18 +281,20 @@ function sendAll(r){var ok=Math.round(r.tot/5),qs=[];for(var i=0;i<20;i++)qs.pus
  LDB.must('PUT','rooms/9'+cls+'/r2/'+wid,{m:ST.ids,c:ST.ch,st:ST.style,sd:ST.seed,mg:ST.magic?1:0,fr:ST.frame,ok:ST.noimg?0:1,ai:r.tot,fx:ST.fx==null?null:ST.fx,t:Date.now()})}
 /* ── 🖼 全班 作品牆 ── */
 var WS=null,WCLS='',TNM=null,TPW='';
-function wallGo(){var me=SCID&&/^\\d{5}$/.test(SCID)?SCID:'';WCLS=WCLS||(me?me.slice(0,3):'');if(!WCLS){$('#wall').querySelector('.wl').innerHTML='<div class="empty">👆 先 登入，或 老師 按〔👩‍🏫 老師〕選 班級</div>';return}
- $('#wcls').textContent=WCLS+' 班 作品牆';if(!LDB.on()){$('#wall').querySelector('.wl').innerHTML='<div class="empty">📶 作品牆 還沒 開（現場任務 的 資料庫 沒有 設定）</div>';return}
+function wallGo(){var me=SCID&&/^\\d{5}$/.test(SCID)?SCID:'';WCLS=WCLS||(me?me.slice(0,3):'');if(!WCLS){$('#wall').querySelector('.wl').innerHTML='<div class="empty">👆 先 登入，就 看得到 全班 的 作品</div>';return}
+ $('#wcls').textContent='🖼 全班 作品牆';if(!LDB.on()){$('#wall').querySelector('.wl').innerHTML='<div class="empty">📶 作品牆 還沒 開（現場任務 的 資料庫 沒有 設定）</div>';return}
  wallStop();var A=null,H=null,dr=function(){if(A!==null&&H!==null)wallPaint(A||{},H||{})};
  var s1=LDB.poll('rooms/9'+WCLS+'/r2',4000,function(v){A=v||{};dr()}),s2=LDB.poll('rooms/9'+WCLS+'/r2h',3000,function(v){H=v||{};dr()});WS=function(){s1();s2()}}
 function wallStop(){if(WS){WS();WS=null}}
 function nm(id){return TNM&&TNM[id]?' '+esc(TNM[id]):''}
-function wallPaint(A,H){var me=SCID||'',ks=Object.keys(A).sort(function(a,b){return (A[b].t||0)-(A[a].t||0)});
+/* 2026-12-10 第九十五次 老師：作品牆 嚴禁 班級、號碼；作品 隨機 排（每 個 人 打開 的 順序 不 一樣，4 秒 更新 不 會 跳）*/
+var WSEED=Math.floor(Math.random()*1e9);function wHash(k){var h=WSEED|0;for(var i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),2654435761);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return h>>>0}
+function wallPaint(A,H){var me=SCID||'',ks=Object.keys(A).sort(function(a,b){return wHash(a)-wHash(b)});
  if(!ks.length){$('#wall').querySelector('.wl').innerHTML='<div class="empty">還 沒有 作品，第一個 寫完 的 就 出現 在 這裡！</div>';return}
  $('#wall').querySelector('.wl').innerHTML='<div class="wall">'+ks.map(function(k){var w=A[k],h=H[k]||{},n=Object.keys(h).length,mine=(w.m||[]).indexOf(me)>=0,L=lines(w.c),FXL=FX3.LIST;
   return '<div class="card"><div class="im">'+(w.ok===0?R85.locked:artSVG(w.c,{style:w.st,seed:w.sd,magic:w.mg}))+(w.ok!==0&&w.fx!=null&&FXL[w.fx]?'<span class="r2ft">'+FXL[w.fx].slice(0,2).join(' ')+'</span>':'')+'</div><div class="tx"><div class="t1">'+esc(L[0].en)+'</div>'+L.slice(1).map(function(x){return esc(x.en)}).join('<br>')+'</div>'+
-  '<div class="ft"><span class="id">'+(w.m||[]).map(function(id){return esc(id)+nm(id)}).join('＋')+'</span><button class="heart'+(h[me]?' on':'')+'" data-w="'+k+'"'+(mine||!/^\\d{5}$/.test(me)?' disabled':'')+'>❤ '+n+'</button>'+
-  (TPW?'<span class="tsc">'+[60,70,80,90,100].map(function(v){return '<button data-ts="'+k+'" data-v="'+v+'" class="'+(w.ts===v?'on':'')+'">'+v+'</button>'}).join('')+'</span><span class="id">🤖 '+(w.ai||'')+'</span>':'')+'</div></div>'}).join('')+'</div>'}
+  '<div class="ft">'+(mine?'<span class="mine">⭐ 我 的 作品</span>':'<span></span>')+'<button class="heart'+(h[me]?' on':'')+'" data-w="'+k+'"'+(mine||!/^\\d{5}$/.test(me)?' disabled':'')+'>❤ '+n+'</button>'+
+  '</div></div>'}).join('')+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.heart');if(b&&!b.disabled){var k=b.getAttribute('data-w'),on=b.classList.toggle('on'),me=SCID;b.textContent='❤ '+(parseInt(b.textContent.replace(/\\D/g,''),10)+(on?1:-1));
   if(on)LDB.set('rooms/9'+WCLS+'/r2h/'+k+'/'+me,1);else LDB.del('rooms/9'+WCLS+'/r2h/'+k+'/'+me);return}
  var t=e.target.closest&&e.target.closest('[data-ts]');if(t){LDB.patch('rooms/9'+WCLS+'/r2/'+t.getAttribute('data-ts'),{ts:+t.getAttribute('data-v')});[].forEach.call(document.querySelectorAll('[data-ts="'+t.getAttribute('data-ts')+'"]'),function(x){x.classList.toggle('on',x===t)})}});
@@ -302,7 +307,7 @@ addEventListener('load',function(){if(location.hash==='#wall')scr('wall')});
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>四年級 Review 2｜寫 我 的 寵物 短文（預覽）</title>
-<style>${CSS}${ART.CSS}@@C80@@@@C85@@</style></head><body>
+<style>${CSS}${ART.CSS}@@C80@@@@C85@@@@CP95@@</style></head><body>
 <script>window.SCNOPW=1</script>${SCORE}
 <script>${fs.readFileSync(path.join(__dirname, '_fastin.js'), 'utf8')}</script>
 <script src="../live/fb.js"></script>
@@ -315,7 +320,7 @@ const html = `<!DOCTYPE html>
  <button class="big b2" onclick="start(2)">👥 兩人 一組（共用 一台 平板）<small>電腦 隨機 分 句子：打字 3 句、錄音 3 句；作品 的 分數 ＝ 兩個 人 各自 的 成績</small></button>
  <button class="big b4" onclick="scr('wall')">🖼 全班 作品牆<small>看 同學 的 作品，按 ❤</small></button>
 </section>
-<section class="scr" id="pick"><h2>👆 每 一排 選 一個 字</h2><div class="who" id="pwho"></div><div id="picks" style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"></div>
+<section class="scr" id="pick"><h2>👆 一步 一步 選 字，短文 就 完成</h2><div class="who" id="pwho"></div><div id="picks" style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"></div>
  <button class="big b3" id="pgo" disabled onclick="typeGo();scr('type')"></button></section>
 <section class="scr" id="type"><div class="who" id="twho"></div><div class="prog" id="tprog"></div><div class="turn" id="turn" hidden></div>
  <div class="tgt" id="tgt"></div><div class="tzh" id="tzh"></div>
@@ -333,8 +338,9 @@ const html = `<!DOCTYPE html>
 <section class="scr" id="rate"><h2>🤖 小老師 給 你 的 分數</h2><div class="sc" id="rsc">0</div><div class="bars" id="bars"></div>
  <div class="pers" id="pers"></div><div class="cmt" id="cg"></div><div class="cmt sug" id="cs"></div>
  <div class="row2"><button class="big b2" onclick="pickGo()">✏️ 改 一改 再 送（分數 會 更新）</button><button class="big b4" onclick="r2Wall()">🖼 放上 作品牆 ➜ 看 全班</button></div></section>
-<section class="scr" id="wall"><h2 id="wcls">🖼 全班 作品牆</h2><div class="sub">❤ 一個 作品 一個 人 按 一次（自己 的 不能 按）；號碼 下面 沒有 名字（老師 才 看得到）</div>
- <div class="row2"><button class="tool" onclick="scr('home')">✍️ 我 也 要 寫</button><button class="tool" onclick="tAsk()">👩‍🏫 老師（名字＋打 分數）</button></div><div class="wl" style="width:100%"></div></section>
+<section class="scr" id="wall"><h2 id="wcls">🖼 全班 作品牆</h2>
+ <div class="wrule"><div><span class="wi">👀</span><b>看 同學 的 作品</b></div><div><span class="wi">❤</span><b>喜歡 ➜ 按 一次</b></div><div><span class="wi">⭐</span><b>自己 的 不能 按</b></div></div>
+ <div class="wl" style="width:100%"></div></section>
 <div class="ov" id="kov"><div class="who" id="kmsg"></div><div class="kd" id="kd"></div><div class="kp">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="kpKey('${n}')">${n}</button>`).join('')}<button onclick="kpKey('del')">⌫</button><button onclick="kpKey('0')">0</button><button onclick="kpKey('ok')" style="background:#2BCB6C">✔</button></div><button class="tool" onclick="$('#kov').classList.remove('on')">✖ 取消</button></div>
 <div class="ov kbov" id="kbov" onclick="if(event.target===this)this.classList.remove('on')"><div class="kbw"><h2>⌨️ iPad 鍵盤 怎麼 打？</h2><div id="kbs"></div><button class="big b3" onclick="$('#kbov').classList.remove('on');$('#inp').focus()">👌 知道 了</button></div></div>
 <script>${JS}</script>
@@ -343,9 +349,10 @@ const html = `<!DOCTYPE html>
 <script>@@REC80@@</script>
 <script>@@S80@@</script>
 <script>@@S85@@</script>
+<script>@@P95@@</script>
 <script>@@X85@@</script>
 <script>@@RES84@@</script>
 </body></html>`;
-fs.writeFileSync(path.join(__dirname, 'story.html'), html.replace('@@REC80@@', () => REC80).replace('@@S80@@', () => S80).replace('@@S85@@', () => fs.readFileSync(path.join(__dirname, '_story85.js'), 'utf8')).replace('@@C85@@', () => fs.readFileSync(path.join(__dirname, '_story85.css'), 'utf8')).replace('@@X85@@', () => fs.readFileSync(path.join(__dirname, '_x85.js'), 'utf8')).replace('@@RES84@@', () => fs.readFileSync(path.join(__dirname, '_resume.js'), 'utf8')).replace('@@C80@@', () => C80).replace('@@RU81@@', () => RU81).replace('@@FX81@@', () => FX81));   /* 第八十次：不 經過 樣板 字串（\\d 才 不會 被 吃掉）*/
+fs.writeFileSync(path.join(__dirname, 'story.html'), html.replace('@@REC80@@', () => REC80).replace('@@S80@@', () => S80).replace('@@P95@@', () => fs.readFileSync(path.join(__dirname, '_pick95.js'), 'utf8')).replace('@@S85@@', () => fs.readFileSync(path.join(__dirname, '_story85.js'), 'utf8')).replace('@@CP95@@', () => fs.readFileSync(path.join(__dirname, '_pick95.css'), 'utf8')).replace('@@C85@@', () => fs.readFileSync(path.join(__dirname, '_story85.css'), 'utf8')).replace('@@X85@@', () => fs.readFileSync(path.join(__dirname, '_x85.js'), 'utf8')).replace('@@RES84@@', () => fs.readFileSync(path.join(__dirname, '_resume.js'), 'utf8')).replace('@@C80@@', () => C80).replace('@@RU81@@', () => RU81).replace('@@FX81@@', () => FX81));   /* 第八十次：不 經過 樣板 字串（\\d 才 不會 被 吃掉）*/
 console.log('story ok：寵物 ' + PETS.length + '、語音 ' + r.total + ' 句（新做 ' + r.made + '）');
 require('./_andika.js')();

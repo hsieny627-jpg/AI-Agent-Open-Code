@@ -993,6 +993,8 @@ function sOf(q,t,i,g){t=String(t==null?'':t);if(!t)return null;
   if(ph&&i>=0&&SAL.PS[t.trim()]&&!/^[A-Za-z]{3,}$/.test(t.trim()))return {u:(i===0&&q.au)?q.au:SAL.PS[t.trim()],t:t};
   if(!/[A-Za-z\\u3400-\\u9fff]/.test(t)){var tt=t.trim(),pz={'?':'問號','.':'句點',',':'逗號','!':'驚嘆號','’':'縮寫 符號',"'":'縮寫 符號'};if(pz[tt])return {z:pz[tt]};if((i<=0)&&q.ae&&tt)return {u:q.au||'',t:q.ae};var em=SAL.EM[tt]||SAL.EM['g'+g+':'+tt];if(em)return {u:em[1],t:em[0]};var r2=r2En(tt,q.ae,SAL.R2);if(r2){var f2=SAL.M[sAk(r2)];return {u:f2?sUrl(f2):'',t:r2}}}
   var e=sEn(t);
+  /* 2026-12-10 第九十五次 老師：「是 你 生氣的 Ricky」按 🔊 只 聽到 Ricky ➜ 中文 為主、英文 只有 一個 字（名字）的 選項 ＝ 整句 用 中文 唸 */
+  if(e&&/[㐀-鿿]/.test(t)&&!/\\s/.test(e.trim())&&(t.match(/[㐀-鿿]/g)||[]).length>=2){var zz=t.replace(/[\\s　]+/g,'').replace(/[（(][^）)]*[）)]/g,'');if(zz)return {z:zz}}
   if(e){var k=sAk(e);if(q.au&&q.ae&&k===sAk(q.ae))return {u:q.au,t:e};if(!/\\s/.test(k)&&SAL.PW[k.replace(/[.?!]+$/,'')])return {u:SAL.PW[k.replace(/[.?!]+$/,'')],t:e};var f=SAL.M[k];return {u:f?sUrl(f):'',t:e}}
   var z=t.replace(/[^㐀-鿿，。？，。？、0-9]+/g,' ').replace(/\\s+/g,'').trim();if(z)return {z:z};
   if(/⭕/.test(t))return {z:'對'};if(/❌/.test(t))return {z:'不對'};return null}

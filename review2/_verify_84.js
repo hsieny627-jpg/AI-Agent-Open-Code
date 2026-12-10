@@ -60,7 +60,7 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     /* ④ 寫 短文 存 一半 */
     await p.goto(U + 'story.html'); await p.waitForTimeout(500); await p.evaluate(() => { window.SCID = '40203'; RULES.show = (k, n, f) => f(); });
     await p.click('text=一個人 寫'); await p.waitForTimeout(400);
-    for (const [k, v] of [['pet', 'cat'], ['sx', 'g'], ['nm', 'Amy'], ['pnm', 'Coco'], ['col', 'white'], ['lk', 'fish'], ['cn', 'sing']]) await p.click(`.chip[data-k="${k}"][data-v="${v}"]`);
+    for (const [k, v] of [['pet', 'cat'], ['sx', 'g'], ['nm', 'Amy'], ['pnm', 'Coco'], ['col', 'white'], ['lk', 'fish'], ['cn', 'sing']]) await p.evaluate(k => window.P95 && P95.go(['pet', 'sx', 'nm', 'pnm', 'col', 'lk', 'cn'].indexOf(k)), k), await p.click(`.chip[data-k="${k}"][data-v="${v}"]`);
     await p.click('#pgo'); await p.waitForFunction(() => !document.getElementById('inp').disabled, null, { timeout: 5000 });
     for (let i = 0; i < 2; i++) { const t = await p.evaluate(() => lines()[ST.li].en); await p.type('#inp', t.replace('’', "'")); await p.click('#tnext'); await p.waitForTimeout(400); }
     ok(await p.evaluate(() => JSON.parse(localStorage.getItem('r2s:40203')).li === 2), tag + ' 打 2 句 沒有 存');

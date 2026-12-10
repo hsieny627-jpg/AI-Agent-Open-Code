@@ -26,6 +26,11 @@ button{font-family:inherit;cursor:pointer}
 .kp div{background:#141C3F;border:2px solid #3A4A86;border-radius:18px;padding:10px;text-align:center;font-size:19px;font-weight:800;color:#BFD3FF}.kp b{display:block;font-size:40px;color:#FFD54A}
 .home{background:#2A1E50;border:3px solid #B388FF;border-radius:18px;padding:10px 14px;font-size:20px;font-weight:800;line-height:1.7}.home h2{margin:0 0 4px;font-size:24px;color:#E1CCFF}
 .chip{display:inline-block;background:#B388FF;color:#1A0638;border-radius:12px;padding:2px 10px;margin:2px 4px;font-weight:900;cursor:pointer}
+.hrule{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}.hrule span{background:#3B2A6E;border-radius:12px;padding:4px 12px;font-size:19px}
+.gal h2{font-size:26px;margin:18px 0 8px;color:#FFE38A}.gal h2 small{display:block;font-size:17px;color:#BFD3FF}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.gw{background:#141C3F;border:3px solid #33407A;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.gwh{display:flex;flex-wrap:wrap;gap:6px}.gid{background:#FFD54A;color:#2A1A00;border-radius:10px;padding:3px 10px;font-size:20px;font-weight:900}
+.gws{font-family:Andika,sans-serif;font-size:19px;line-height:1.5}.gwf{font-size:19px;font-weight:800}.tsc button{min-width:52px;min-height:44px;margin:2px;border-radius:10px;border:2px solid #56689E;background:#22324A;color:#fff;font-size:18px;font-weight:900}.tsc button.on{background:#FFD54A;color:#2A1A00}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px}
 .seat{background:#141C3F;border:3px solid #33407A;border-radius:18px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:3px;font-size:18px;font-weight:800;min-height:120px}
 .seat:hover{border-color:#FFD54A}.seat.no{opacity:.55}.seat .n{font-size:22px;color:#FFD54A}.seat .nm{color:#fff}.seat .r{display:flex;gap:8px;flex-wrap:wrap}
@@ -46,7 +51,7 @@ table{border-collapse:collapse;width:100%;font-size:18px}th,td{border-bottom:1px
 <script src="../live/fb.js"></script><script src="../score/url.js"></script>
 <script>${LDB}</script>
 <div class="top"><h1>🐾 Review 2 老師 專區</h1><span class="cls" id="cls"></span><button class="tb" id="nmb" onclick="names(1)">🔑 顯示 姓名</button><a href="result.html" target="_blank">📊 前後測＋問卷 分析</a><a href="../teacher/index.html">⬅ 老師看板</a></div>
-<div class="wrap"><div class="note" id="st">📶 讀取 中…</div><div class="kp" id="kp"></div><div class="home" id="home"></div><div class="grid" id="grid"></div></div>
+<div class="wrap"><div class="note" id="st">📶 讀取 中…</div><div class="kp" id="kp"></div><div class="home" id="home"></div><div class="grid" id="grid"></div><div class="gal" id="gal"></div></div>
 <div class="ov" id="ov"><div class="dlg"><button class="x" onclick="closeD()">✕</button><div id="dd"></div></div></div>
 <script>var PH=${JSON.stringify(PH)},ZH=${JSON.stringify(ZH)},FXL=${JSON.stringify(FXL)},LK=${JSON.stringify(ART.LK)},CN=${JSON.stringify(ART.CN)},COL=${JSON.stringify(ART.COL)};</script>
 <script>${JS}</script>

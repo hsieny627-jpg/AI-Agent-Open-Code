@@ -23,7 +23,7 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
     ok(await p.evaluate(() => window.SCNOPW === 1 && !document.querySelector('.scpw')), tag + ' 登入 還 要 密碼');
     await p.waitForFunction(() => { const b = document.getElementById('rok'); return b && !b.disabled; }, null, { timeout: 12000 }).catch(() => {}); ok(await p.evaluate(() => document.querySelectorAll('.rli').length) === (mode === 2 ? 7 : 6), tag + ' 規則 條數 不對'); await p.waitForTimeout(700); ok(await p.evaluate(() => { const r = document.getElementById('rok').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; }), tag + ' 規則〔懂了〕按鈕 超出 畫面'); await p.click('#rok', { force: true });
     ok(await p.isVisible('#pick'), tag + ' 沒有 到 選 字：' + (await p.textContent('#kmsg')) + errs.join('|')); if (!(await p.isVisible('#pick'))) { await p.close(); continue; }
-    for (const [k, v] of [['pet', 'dog'], ['sx', 'b'], ['nm', 'Ken'], ['pnm', 'Max'], ['col', 'black and white'], ['lk', 'bones'], ['cn', 'play ball']]) { await p.click(`.chip[data-k="${k}"][data-v="${v}"]`); }
+    for (const [k, v] of [['pet', 'dog'], ['sx', 'b'], ['nm', 'Ken'], ['pnm', 'Max'], ['col', 'black and white'], ['lk', 'bones'], ['cn', 'play ball']]) { await p.evaluate(k => window.P95 && P95.go(['pet', 'sx', 'nm', 'pnm', 'col', 'lk', 'cn'].indexOf(k)), k), await p.click(`.chip[data-k="${k}"][data-v="${v}"]`); }
     ok(!(await p.isDisabled('#pgo')), tag + ' 選 完 按鈕 沒有 開'); await p.click('#pgo'); await p.waitForTimeout(300);
     await p.waitForFunction(() => !document.getElementById('inp').disabled, null, { timeout: 5000 });
     for (let i = 0; i < (mode === 2 ? 6 : 7); i++) { const t = await p.evaluate(() => lines()[ST.li].en);

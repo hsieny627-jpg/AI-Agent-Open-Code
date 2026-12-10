@@ -198,6 +198,24 @@ const res = `<!DOCTYPE html>
 table{border-collapse:collapse;width:100%;font-size:clamp(17px,2.2vh,21px)}
 th,td{border-bottom:1px solid #2A3466;padding:6px 8px;text-align:center}
 th{color:#FFD54A;position:sticky;top:64px;background:#141C3F}
+.hw{background:#0E1533;border-radius:18px;padding:14px;margin-top:6px}.hwst{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.hwst h3{font-size:clamp(24px,3vh,32px);color:#FFE38A;margin:0}.hwst .s{font-size:clamp(20px,2.6vh,26px);font-weight:800;line-height:1.5}.hwst .s b{color:#FFD54A}
+.hwbar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}.hwbar button{min-height:52px;min-width:64px;border-radius:14px;border:2px solid #56689E;background:#22324A;color:#fff;font-size:20px;font-weight:900;padding:0 14px}#hwn{font-size:20px;font-weight:800}
+.hwsrc{margin-top:12px}.hwsrc summary{font-size:20px;font-weight:900;color:#7FDBFF;cursor:pointer;min-height:44px}
+.hk{display:flex;gap:18px;align-items:flex-end;justify-content:center}.hk .k{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:20px;font-weight:800}
+.hk .bar{width:70px;border-radius:12px 12px 0 0;background:#8FA4D8;height:0;animation:hgrow 1.2s ease-out forwards}.hk .bar.b{background:#FFD54A;animation-delay:.9s}
+@keyframes hgrow{to{height:var(--h)}}.hpop{opacity:0;animation:hpop .6s ease-out forwards}@keyframes hpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.hdots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:520px}.hdots i{width:26px;height:26px;border-radius:50%;background:#8FA4D8;animation:hdot 2.4s ease-in-out infinite}
+@keyframes hdot{0%,40%{background:#8FA4D8;transform:none}60%,100%{background:#7CFFB2;transform:translateY(-10px)}}
+.hsz{display:flex;gap:10px;align-items:flex-end}.hsz div{border-radius:50%;background:#FFD54A;display:flex;align-items:center;justify-content:center;color:#2A1A00;font-weight:900}
+.hq{display:flex;gap:10px}.hq span{padding:6px 12px;border-radius:12px;background:#33407A;font-size:20px;font-weight:800;animation:hq 2s ease-in-out infinite}.hq span:nth-child(2){animation-delay:.2s}.hq span:nth-child(3){animation-delay:.4s}
+@keyframes hq{50%{background:#2BCB6C;color:#06301B}}
+.tbw{overflow:auto;max-height:72vh;margin-top:10px;border-radius:16px;border:2px solid #2A3466}
+#tb{min-width:760px}#tb th{position:sticky;top:0;z-index:1;padding:10px 8px;white-space:nowrap;font-size:clamp(17px,2.1vh,20px)}#tb tr:nth-child(2) th{top:46px}
+#tb th.g0{background:#1E2A55;color:#fff}#tb th.g1{background:#3A2E00;color:#FFE38A}#tb th.g2{background:#123A2A;color:#9BF5B8}
+#tb td{padding:12px 10px;white-space:nowrap;line-height:1.3}#tb tbody tr:nth-child(odd) td{background:#18224A}#tb tbody tr:nth-child(even) td{background:#121A3A}
+#tb td.c0{font-weight:900;color:#fff}#tb td.cn{font-size:1.15em}#tb td small{display:block;font-size:14px;color:#FFB4B4}
+#tb td:nth-child(3),#tb td:nth-child(7){border-left:3px solid #2A3466}
 td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 .ib{display:grid;grid-template-columns:minmax(10em,2fr) 3fr;gap:8px 14px;align-items:center;font-size:clamp(17px,2.2vh,21px);font-weight:800}
 .ib .t{position:relative;height:30px;background:#23305E;border-radius:10px}
@@ -224,18 +242,19 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
  <h3>每 一位（● 前測 ➜ ● 後測；綠 ＝ 進步、紅 ＝ 退步，進步 最多 的 在 上面）</h3><div id="dmb" style="overflow:auto"></div></div>
 <div class="bx hl"><h2>③ 😊 英語 學習 動機 和 興趣：有 沒有 提升？</h2><div id="v2"></div><div id="sv" class="ib"></div>
  <h3>每 一位 的 動機（1～4）</h3><div id="dmb2" style="overflow:auto"></div><div class="note" id="alpha"></div></div>
-<div class="bx"><h2>④ 每 一位 的 數字（只有 號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div style="overflow:auto;margin-top:8px"><table id="tb"></table></div></div>
+<div class="bx"><h2>④ 每 一位 的 數字（只有 班級＋號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div class="tbw"><table id="tb"></table></div></div>
 <div class="bx"><h2>⑤ 📋 題目 和 答案</h2><div id="qa"></div></div>
 <div class="bx"><h2>⑥ ✏️ 學生 想 對 老師 說</h2><div id="op" class="op"></div></div>
-<div class="bx"><h2>⑦ 📚 怎麼 算、為什麼 可以 相信（出處＋網址）</h2><div class="note src">
-<p><b>看 法：</b>只 用「前測、後測 都 有 做」的 同 一批 學生 比（成對 比較）。<b>p &lt; .05</b> ＝ 進步 不 太 可能 是 運氣（統計 顯著）；<b>效果量 dz</b> ＝ 進步 有 多 大（0.2 小、0.5 中、0.8 大）；<b>進步 %</b> ＝ (後 − 前) ÷ 前。人數 少（一班 約 25 人）時 p 值 容易 不 顯著，請 同時 看 效果量 和 每 一位 的 圖。</p>
-<table class="srct"><tr><th>用 在 哪裡</th><th>出處</th><th>核對</th></tr>
+<div class="bx"><h2>⑦ 📚 怎麼 算、為什麼 可以 相信（秒懂 動畫）</h2>
+<!-- 2026-12-10 第九十五次 老師：看不懂 ➜ 6 幕 秒懂 動畫（一幕 一件 事）；出處 表 收 進〔📚 出處＋網址〕-->
+<div class="hw"><div class="hwst" id="hwst"></div><div class="hwbar"><button id="hwp">⬅</button><span id="hwn"></span><button id="hwpa">⏸ 暫停</button><button id="hwr">🔁 再 一次</button><button id="hwx">➡</button></div></div>
+<details class="hwsrc"><summary>📚 出處＋網址（打開 原文 核對 的 結果）</summary><div class="note src"><table class="srct"><tr><th>用 在 哪裡</th><th>出處</th><th>核對</th></tr>
 <tr><td>效果量 Cohen dz（成對）＝ 差 的 平均 ÷ 差 的 標準差；0.2／0.5／0.8 ＝ 小／中／大，而且「不要 死 板 解讀」</td><td>Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs. <i>Frontiers in Psychology, 4</i>, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863" target="_blank">https://doi.org/10.3389/fpsyg.2013.00863</a></td><td>✅ 打開 原文：0.2／0.5／0.8（Cohen 1988）原句 核對；dz 公式 只 核對 到 摘要</td></tr>
 <tr><td>問卷 信度 Cronbach α 建議 0.70～0.95；超過 0.90 可能 題目 重複、可以 縮短 題數；題數 太 少 α 會 偏 低</td><td>Tavakol, M., & Dennick, R. (2011). Making sense of Cronbach’s alpha. <i>International Journal of Medical Education, 2</i>, 53–55. <a href="https://doi.org/10.5116/ijme.4dfb.8dfd" target="_blank">https://doi.org/10.5116/ijme.4dfb.8dfd</a></td><td>✅ 打開 原文 PDF 核對</td></tr>
 <tr><td>題數 改變 時 信度 會 怎麼 變（縮短 題數 的 依據）：ρ* ＝ nρ ÷ (1 + (n−1)ρ)</td><td>Spearman (1910) <i>British Journal of Psychology, 3</i>, 271–295；Brown (1910) 同 刊 296–322。整理：<a href="https://en.wikipedia.org/wiki/Spearman%E2%80%93Brown_prediction_formula" target="_blank">Spearman–Brown prediction formula</a></td><td>✅ 核對 公式（維基 整理 頁；1910 原文 沒有 打開）</td></tr>
 <tr><td>成對 t 檢定、Wilcoxon 符號 等級 檢定（人數 少 的 保險）</td><td>統計 教科書 標準 方法（Wilcoxon, F. (1945). Individual comparisons by ranking methods. <i>Biometrics Bulletin, 1</i>(6), 80–83. <a href="https://doi.org/10.2307/3001968" target="_blank">https://doi.org/10.2307/3001968</a>）</td><td>⚠ 原文 沒有 打開 核對</td></tr>
 </table>
-<p>⚠ 誠實 說明：沒有 對照組，所以 只 能 說「學生 有 進步」，不能 說「進步 一定 是 因為 這 個 單元」（也 可能 是 練習 次數、題目 熟悉）。前後測 是 同構 平行 題（只 換 字），已經 盡量 減少「背 答案」。</p></div></div>
+<p>⚠ 誠實 說明：沒有 對照組，所以 只 能 說「學生 有 進步」，不能 說「進步 一定 是 因為 這 個 單元」（也 可能 是 練習 次數、題目 熟悉）。前後測 是 同構 平行 題（只 換 字），已經 盡量 減少「背 答案」。</p></div></details></div>
 </div>
 <script>var TD=${JSON.stringify(TD)},TSV=${JSON.stringify(TDm.SV)};</script>
 <script>@@R85@@

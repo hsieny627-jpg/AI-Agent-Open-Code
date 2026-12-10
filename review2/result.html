@@ -32,6 +32,24 @@ h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
 table{border-collapse:collapse;width:100%;font-size:clamp(17px,2.2vh,21px)}
 th,td{border-bottom:1px solid #2A3466;padding:6px 8px;text-align:center}
 th{color:#FFD54A;position:sticky;top:64px;background:#141C3F}
+.hw{background:#0E1533;border-radius:18px;padding:14px;margin-top:6px}.hwst{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.hwst h3{font-size:clamp(24px,3vh,32px);color:#FFE38A;margin:0}.hwst .s{font-size:clamp(20px,2.6vh,26px);font-weight:800;line-height:1.5}.hwst .s b{color:#FFD54A}
+.hwbar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}.hwbar button{min-height:52px;min-width:64px;border-radius:14px;border:2px solid #56689E;background:#22324A;color:#fff;font-size:20px;font-weight:900;padding:0 14px}#hwn{font-size:20px;font-weight:800}
+.hwsrc{margin-top:12px}.hwsrc summary{font-size:20px;font-weight:900;color:#7FDBFF;cursor:pointer;min-height:44px}
+.hk{display:flex;gap:18px;align-items:flex-end;justify-content:center}.hk .k{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:20px;font-weight:800}
+.hk .bar{width:70px;border-radius:12px 12px 0 0;background:#8FA4D8;height:0;animation:hgrow 1.2s ease-out forwards}.hk .bar.b{background:#FFD54A;animation-delay:.9s}
+@keyframes hgrow{to{height:var(--h)}}.hpop{opacity:0;animation:hpop .6s ease-out forwards}@keyframes hpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.hdots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:520px}.hdots i{width:26px;height:26px;border-radius:50%;background:#8FA4D8;animation:hdot 2.4s ease-in-out infinite}
+@keyframes hdot{0%,40%{background:#8FA4D8;transform:none}60%,100%{background:#7CFFB2;transform:translateY(-10px)}}
+.hsz{display:flex;gap:10px;align-items:flex-end}.hsz div{border-radius:50%;background:#FFD54A;display:flex;align-items:center;justify-content:center;color:#2A1A00;font-weight:900}
+.hq{display:flex;gap:10px}.hq span{padding:6px 12px;border-radius:12px;background:#33407A;font-size:20px;font-weight:800;animation:hq 2s ease-in-out infinite}.hq span:nth-child(2){animation-delay:.2s}.hq span:nth-child(3){animation-delay:.4s}
+@keyframes hq{50%{background:#2BCB6C;color:#06301B}}
+.tbw{overflow:auto;max-height:72vh;margin-top:10px;border-radius:16px;border:2px solid #2A3466}
+#tb{min-width:760px}#tb th{position:sticky;top:0;z-index:1;padding:10px 8px;white-space:nowrap;font-size:clamp(17px,2.1vh,20px)}#tb tr:nth-child(2) th{top:46px}
+#tb th.g0{background:#1E2A55;color:#fff}#tb th.g1{background:#3A2E00;color:#FFE38A}#tb th.g2{background:#123A2A;color:#9BF5B8}
+#tb td{padding:12px 10px;white-space:nowrap;line-height:1.3}#tb tbody tr:nth-child(odd) td{background:#18224A}#tb tbody tr:nth-child(even) td{background:#121A3A}
+#tb td.c0{font-weight:900;color:#fff}#tb td.cn{font-size:1.15em}#tb td small{display:block;font-size:14px;color:#FFB4B4}
+#tb td:nth-child(3),#tb td:nth-child(7){border-left:3px solid #2A3466}
 td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 .ib{display:grid;grid-template-columns:minmax(10em,2fr) 3fr;gap:8px 14px;align-items:center;font-size:clamp(17px,2.2vh,21px);font-weight:800}
 .ib .t{position:relative;height:30px;background:#23305E;border-radius:10px}
@@ -92,18 +110,19 @@ var LDB=(function(){
  <h3>每 一位（● 前測 ➜ ● 後測；綠 ＝ 進步、紅 ＝ 退步，進步 最多 的 在 上面）</h3><div id="dmb" style="overflow:auto"></div></div>
 <div class="bx hl"><h2>③ 😊 英語 學習 動機 和 興趣：有 沒有 提升？</h2><div id="v2"></div><div id="sv" class="ib"></div>
  <h3>每 一位 的 動機（1～4）</h3><div id="dmb2" style="overflow:auto"></div><div class="note" id="alpha"></div></div>
-<div class="bx"><h2>④ 每 一位 的 數字（只有 號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div style="overflow:auto;margin-top:8px"><table id="tb"></table></div></div>
+<div class="bx"><h2>④ 每 一位 的 數字（只有 班級＋號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div class="tbw"><table id="tb"></table></div></div>
 <div class="bx"><h2>⑤ 📋 題目 和 答案</h2><div id="qa"></div></div>
 <div class="bx"><h2>⑥ ✏️ 學生 想 對 老師 說</h2><div id="op" class="op"></div></div>
-<div class="bx"><h2>⑦ 📚 怎麼 算、為什麼 可以 相信（出處＋網址）</h2><div class="note src">
-<p><b>看 法：</b>只 用「前測、後測 都 有 做」的 同 一批 學生 比（成對 比較）。<b>p &lt; .05</b> ＝ 進步 不 太 可能 是 運氣（統計 顯著）；<b>效果量 dz</b> ＝ 進步 有 多 大（0.2 小、0.5 中、0.8 大）；<b>進步 %</b> ＝ (後 − 前) ÷ 前。人數 少（一班 約 25 人）時 p 值 容易 不 顯著，請 同時 看 效果量 和 每 一位 的 圖。</p>
-<table class="srct"><tr><th>用 在 哪裡</th><th>出處</th><th>核對</th></tr>
+<div class="bx"><h2>⑦ 📚 怎麼 算、為什麼 可以 相信（秒懂 動畫）</h2>
+<!-- 2026-12-10 第九十五次 老師：看不懂 ➜ 6 幕 秒懂 動畫（一幕 一件 事）；出處 表 收 進〔📚 出處＋網址〕-->
+<div class="hw"><div class="hwst" id="hwst"></div><div class="hwbar"><button id="hwp">⬅</button><span id="hwn"></span><button id="hwpa">⏸ 暫停</button><button id="hwr">🔁 再 一次</button><button id="hwx">➡</button></div></div>
+<details class="hwsrc"><summary>📚 出處＋網址（打開 原文 核對 的 結果）</summary><div class="note src"><table class="srct"><tr><th>用 在 哪裡</th><th>出處</th><th>核對</th></tr>
 <tr><td>效果量 Cohen dz（成對）＝ 差 的 平均 ÷ 差 的 標準差；0.2／0.5／0.8 ＝ 小／中／大，而且「不要 死 板 解讀」</td><td>Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs. <i>Frontiers in Psychology, 4</i>, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863" target="_blank">https://doi.org/10.3389/fpsyg.2013.00863</a></td><td>✅ 打開 原文：0.2／0.5／0.8（Cohen 1988）原句 核對；dz 公式 只 核對 到 摘要</td></tr>
 <tr><td>問卷 信度 Cronbach α 建議 0.70～0.95；超過 0.90 可能 題目 重複、可以 縮短 題數；題數 太 少 α 會 偏 低</td><td>Tavakol, M., & Dennick, R. (2011). Making sense of Cronbach’s alpha. <i>International Journal of Medical Education, 2</i>, 53–55. <a href="https://doi.org/10.5116/ijme.4dfb.8dfd" target="_blank">https://doi.org/10.5116/ijme.4dfb.8dfd</a></td><td>✅ 打開 原文 PDF 核對</td></tr>
 <tr><td>題數 改變 時 信度 會 怎麼 變（縮短 題數 的 依據）：ρ* ＝ nρ ÷ (1 + (n−1)ρ)</td><td>Spearman (1910) <i>British Journal of Psychology, 3</i>, 271–295；Brown (1910) 同 刊 296–322。整理：<a href="https://en.wikipedia.org/wiki/Spearman%E2%80%93Brown_prediction_formula" target="_blank">Spearman–Brown prediction formula</a></td><td>✅ 核對 公式（維基 整理 頁；1910 原文 沒有 打開）</td></tr>
 <tr><td>成對 t 檢定、Wilcoxon 符號 等級 檢定（人數 少 的 保險）</td><td>統計 教科書 標準 方法（Wilcoxon, F. (1945). Individual comparisons by ranking methods. <i>Biometrics Bulletin, 1</i>(6), 80–83. <a href="https://doi.org/10.2307/3001968" target="_blank">https://doi.org/10.2307/3001968</a>）</td><td>⚠ 原文 沒有 打開 核對</td></tr>
 </table>
-<p>⚠ 誠實 說明：沒有 對照組，所以 只 能 說「學生 有 進步」，不能 說「進步 一定 是 因為 這 個 單元」（也 可能 是 練習 次數、題目 熟悉）。前後測 是 同構 平行 題（只 換 字），已經 盡量 減少「背 答案」。</p></div></div>
+<p>⚠ 誠實 說明：沒有 對照組，所以 只 能 說「學生 有 進步」，不能 說「進步 一定 是 因為 這 個 單元」（也 可能 是 練習 次數、題目 熟悉）。前後測 是 同構 平行 題（只 換 字），已經 盡量 減少「背 答案」。</p></div></details></div>
 </div>
 <script>var TD={"pre":{"story":{"t":"About My Hamster","s":["My name is Amy.","I have a hamster.","Her name is Mimi.","She’s brown.","She likes seeds.","She can climb."]},"items":[{"p":"A","type":"lw","au":"rabbit","o":["rabbit","turtle","cat","bird"],"c":0,"pts":5,"oi":0},{"p":"A","type":"lw","au":"yellow","o":["yellow","orange","green","pink"],"c":1,"pts":5,"oi":3},{"p":"A","type":"ls","au":"She can sing.","o":["sing","read","dance","swim"],"pts":7.5,"oi":5},{"p":"A","type":"ls","au":"He likes apples.","o":["apples","bananas","eggs","cookies"],"pts":7.5,"oi":6},{"p":"B","type":"rd","q":"What is Amy’s pet?","zh":"Amy 養 什麼？","o":["hamster","rabbit","turtle","dog"],"k":"pic","pts":8,"oi":7},{"p":"B","type":"rd","q":"What color is she?","zh":"牠 是 什麼 顏色？","o":["brown","black","orange","gray"],"k":"col","pts":8,"oi":9},{"p":"B","type":"rd","q":"What can she do?","zh":"牠 會 做 什麼？","o":["climb","swim","fly","sing"],"k":"pic","pts":9,"oi":11},{"p":"C","type":"wr","tiles":["my","name","is","amy"],"ans":"My name is Amy.","pts":8,"oi":12},{"p":"C","type":"wr","tiles":["she’s","yellow"],"ans":"She’s yellow.","pts":8,"oi":14},{"p":"C","type":"wr","tiles":["he","likes","fish"],"ans":"He likes fish.","pts":9,"oi":15},{"p":"D","type":"sp","s":"I have a rabbit.","pic":"rabbit","pts":12.5,"oi":17},{"p":"D","type":"sp","s":"She likes carrots.","pic":"carrots","pts":12.5,"oi":18}],"all19":19},"post":{"story":{"t":"About My Parrot","s":["My name is Leo.","I have a parrot.","His name is Kiki.","He’s green.","He likes bananas.","He can talk."]},"items":[{"p":"A","type":"lw","au":"turtle","o":["turtle","rabbit","cat","bird"],"c":0,"pts":5,"oi":0},{"p":"A","type":"lw","au":"purple","o":["purple","pink","blue","red"],"c":1,"pts":5,"oi":3},{"p":"A","type":"ls","au":"She can read.","o":["read","sing","dance","fly"],"pts":7.5,"oi":5},{"p":"A","type":"ls","au":"He likes cookies.","o":["cookies","apples","eggs","carrots"],"pts":7.5,"oi":6},{"p":"B","type":"rd","q":"What is Leo’s pet?","zh":"Leo 養 什麼？","o":["parrot","duck","frog","cat"],"k":"pic","pts":8,"oi":7},{"p":"B","type":"rd","q":"What color is he?","zh":"牠 是 什麼 顏色？","o":["green","blue","yellow","white"],"k":"col","pts":8,"oi":9},{"p":"B","type":"rd","q":"What can he do?","zh":"牠 會 做 什麼？","o":["talk","run","jump","read"],"k":"pic","pts":9,"oi":11},{"p":"C","type":"wr","tiles":["my","name","is","ken"],"ans":"My name is Ken.","pts":8,"oi":12},{"p":"C","type":"wr","tiles":["he’s","blue"],"ans":"He’s blue.","pts":8,"oi":14},{"p":"C","type":"wr","tiles":["she","likes","balls"],"ans":"She likes balls.","pts":9,"oi":15},{"p":"D","type":"sp","s":"I have a turtle.","pic":"turtle","pts":12.5,"oi":17},{"p":"D","type":"sp","s":"He likes worms.","pic":"worms","pts":12.5,"oi":18}],"all19":19},"keep":[0,3,5,6,7,9,11,12,14,15,17,18]},TSV=[{"k":"int","d":"興趣","t":"我 喜歡 上 英文 課。"},{"k":"eff","d":"自信","t":"我 覺得 我 可以 學好 英文。"},{"k":"rd","d":"閱讀","t":"我 看得懂 簡單 的 英文 短文。","off":1},{"k":"sp","d":"口說","t":"我 敢 開口 說 英文 句子。"},{"k":"wr","d":"書寫","t":"我 會 自己 打 出 正確 的 英文 句子（大寫、空格、句點）。"},{"k":"per","d":"堅持","t":"遇到 不會 的 英文，我 會 再 試 一次。"},{"k":"anx","d":"反向","t":"上 英文 課 的 時候，我 常常 覺得 很 緊張。","rev":1},{"k":"sel","d":"安全感","t":"在 英文 課 唸錯、寫錯 也 沒 關係，同學 和 老師 會 幫 我。","off":1},{"k":"qr","d":"操作","t":"掃 QR Code 進來 寫 短文 很 容易。","po":1,"off":1},{"k":"hint","d":"提醒","t":"打字 的 小 提醒（大寫、空格、句點）幫助 我 打對 句子。","po":1,"off":1},{"k":"ai","d":"錄音 分析","t":"錄音 的 分數 和 說明 讓 我 想 再 錄 一次。","po":1},{"k":"pair","d":"合作","t":"跟 同學 一起 完成，讓 我 學得 更 好。","po":1},{"k":"art","d":"作品","t":"看到 自己 的 寵物 圖 和 作品牆，我 更 想 寫 英文。","po":1}];</script>
 <script>/* review2/_result85.js — 📊 老師 秒懂 分析（第八十五次 老師 第 6 點）：前測、後測、問卷 一 完成 就 自動 更新（每 15 秒 看 一次 雲端）。
@@ -193,10 +212,11 @@ function paint() {
     var o = paired(a, b); return [p[1] + '（25 分）', o.pre, o.post, o.n >= 2 && o.p != null ? (o.p < 0.05 && o.md > 0 ? '✅ 顯著' : '➖') + ' dz ' + (o.dz === Infinity ? '∞' : f2(o.dz)) : '']; });
   $('parts').innerHTML = '<div></div><div class="leg"><i style="background:#8FA4D8"></i>前測 <i style="background:#FFD54A"></i>後測</div>' + bars2(parts, 25);
   $('dmb').innerHTML = both.length ? dumb(both.map(function (i) { return [i, C[i].pre.tot, C[i].post.tot]; }).sort(function (a, b) { return (b[2] - b[1]) - (a[2] - a[1]); }), 100) : '<div class="gy">還 沒有 前後 都 做 的 人</div>';
-  var h = '<tr><th>號碼</th><th>前測</th><th>後測</th><th>進步</th><th>進步 %</th><th>前 動機</th><th>後 動機</th><th>動機 %</th></tr>';
+  /* 2026-12-10 第九十五次 老師：號碼、數字 擠 在 一起（截圖）➜ 原因 ＝ 表頭 sticky top:64px 在 捲動 框 裡 蓋住 第一 列；改 兩層 表頭、班 和 號 分開、一列 一個 人 斑馬紋 */
+  var h = '<thead><tr><th rowspan="2" class="g0">班</th><th rowspan="2" class="g0">號</th><th colspan="4" class="g1">🎯 英文 成績（100 分）</th><th colspan="3" class="g2">😊 學習 動機（1～4）</th></tr><tr><th class="g1">前測</th><th class="g1">後測</th><th class="g1">進步</th><th class="g1">進步 %</th><th class="g2">前</th><th class="g2">後</th><th class="g2">變化 %</th></tr></thead><tbody>';
   ids.concat(Object.keys(DQ)).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort().forEach(function (i) { var a = (C[i] || {}).pre, b = (C[i] || {}).post, d = a && b ? b.tot - a.tot : null, qa = mot(((DQ[i] || {}).pre || {}).a), qb = mot(((DQ[i] || {}).post || {}).a), dm = qa != null && qb != null ? qb - qa : null;
-    h += '<tr' + (isA(i) ? ' class="aft"' : '') + '><td>' + esc(i) + (isA(i) ? '<br><small>⚠ 上過 課</small>' : '') + '</td><td>' + f1(a && a.tot) + '</td><td>' + f1(b && b.tot) + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : (d > 0 ? '+' : '') + f1(d)) + '</td><td>' + (d == null || !a.tot ? '—' : (d >= 0 ? '+' : '') + f1(d / a.tot * 100) + '%') + '</td><td>' + f2(qa) + '</td><td>' + f2(qb) + '</td><td class="' + (dm > 0 ? 'up' : dm < 0 ? 'dn' : '') + '">' + (dm == null ? '—' : (dm >= 0 ? '+' : '') + f1(dm / qa * 100) + '%') + '</td></tr>'; });
-  $('tb').innerHTML = h;
+    h += '<tr' + (isA(i) ? ' class="aft"' : '') + '><td class="c0">' + esc(String(i).slice(0, 3)) + '</td><td class="c0 cn">' + esc(String(i).slice(3)) + (isA(i) ? '<small>⚠ 上過 課</small>' : '') + '</td><td>' + f1(a && a.tot) + '</td><td>' + f1(b && b.tot) + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : (d > 0 ? '+' : '') + f1(d)) + '</td><td>' + (d == null || !a.tot ? '—' : (d >= 0 ? '+' : '') + f1(d / a.tot * 100) + '%') + '</td><td>' + f2(qa) + '</td><td>' + f2(qb) + '</td><td class="' + (dm > 0 ? 'up' : dm < 0 ? 'dn' : '') + '">' + (dm == null ? '—' : (dm >= 0 ? '+' : '') + f1(dm / qa * 100) + '%') + '</td></tr>'; });
+  $('tb').innerHTML = h + '</tbody>';
   /* 問卷 */
   var qi = Object.keys(DQ).filter(function (i) { return DQ[i].pre && DQ[i].post && !isA(i); }), mp = [], mq = [];
   qi.forEach(function (i) { var a = mot(DQ[i].pre.a), b = mot(DQ[i].post.a); if (a != null && b != null) { mp.push(a); mq.push(b); } });
@@ -231,5 +251,21 @@ function csv() { var L = [['號碼', '前測(12題)', '後測(12題)', '進步',
   var s = '﻿' + L.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = 'Review2_前後測_問卷_分析.csv'; document.body.appendChild(a); a.click(); a.remove(); return s; }
 clsUI(); verUI(); qa(); load();
+/* 2026-12-10 第九十五次 老師：⑦「怎麼 算、為什麼 可以 相信」看不懂 ➜ 6 幕 秒懂 動畫（一幕 一件 事；⏸ 暫停、🔁 再 一次、⬅ ➡）*/
+(function () {
+  var S = [
+    ['① 同 一批 學生 比 自己', '<div class="hk"><div class="k"><div class="bar" style="--h:110px"></div>前測</div><div class="k"><div class="bar b" style="--h:160px"></div>後測</div></div>', '只 算 <b>前測、後測 都 有 做</b> 的 人：<br>每 一個 人 跟 <b>自己</b> 比（不是 跟 別人 比）'],
+    ['② 進步 % 怎麼 算', '<div class="s hpop" style="font-size:34px">60 分 ➜ 75 分</div><div class="s hpop" style="animation-delay:1s">(75 − 60) ÷ 60 ＝ <b>+25%</b></div>', '進步 了 <b>多少</b> ÷ 原本 <b>幾 分</b>'],
+    ['③ p ＜ .05 ＝ 不是 運氣', '<div class="hdots">' + new Array(24).join('<i></i>') + '<i></i></div>', '<b>大部分</b> 的 人 都 進步 ➜ 不太 可能 只是 運氣好<br><small>（p ＜ .05：如果 其實 沒 進步，看到 這 種 結果 的 機會 不到 5%）</small>'],
+    ['④ 效果量 dz ＝ 進步 有 多 大', '<div class="hsz"><div class="hpop" style="width:50px;height:50px">小</div><div class="hpop" style="width:80px;height:80px;animation-delay:.6s">中</div><div class="hpop" style="width:120px;height:120px;font-size:28px;animation-delay:1.2s">大</div></div><div class="s">0.2 ＝ 小　0.5 ＝ 中　0.8 ＝ 大</div>', '一班 只有 25 人，p 不一定 顯著 ➜ <b>一起 看 效果量</b>'],
+    ['⑤ 問卷 可不可靠：α', '<div class="hq"><span>我 喜歡 英文</span><span>英文 好玩</span><span>想 多 學</span></div><div class="s hpop" style="animation-delay:1s">α 0.70～0.95 ＝ <b>可靠</b></div>', '問 同 一件 事 的 題目，學生 回答 <b>一致</b> ＝ 問卷 可靠'],
+    ['⑥ 誠實 說明', '<div class="s hpop" style="font-size:40px">✅ 學生 有 進步</div><div class="s hpop" style="animation-delay:1s;color:#FFB4B4">❓ 不能 說 一定 是 因為 這 一課</div>', '沒有 <b>對照組</b>（沒 上 這 課 的 班），也 可能 是 多 練習、題目 熟了']];
+  var i = 0, tm = null, pa = false, E = function (q) { return document.getElementById(q); };
+  function show(n) { i = (n + S.length) % S.length; var x = S[i]; E('hwst').innerHTML = '<h3>' + x[0] + '</h3>' + x[1] + '<div class="s">' + x[2] + '</div>'; E('hwn').textContent = (i + 1) + '／' + S.length; clearTimeout(tm); if (!pa && i < S.length - 1) tm = setTimeout(function () { show(i + 1); }, 7000); }
+  if (!E('hwst')) return;
+  E('hwp').onclick = function () { show(i - 1); }; E('hwx').onclick = function () { show(i + 1); }; E('hwr').onclick = function () { pa = false; E('hwpa').textContent = '⏸ 暫停'; show(0); };
+  E('hwpa').onclick = function () { pa = !pa; this.textContent = pa ? '▶ 繼續' : '⏸ 暫停'; if (pa) clearTimeout(tm); else show(i); };
+  window.HW95 = { show: show, n: S.length }; show(0);
+})();
 
 </script></body></html>

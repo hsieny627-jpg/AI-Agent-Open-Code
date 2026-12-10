@@ -1,0 +1,52 @@
+/* 2026-12-10 第九十五次：選 單字 ＝ 一次 一步（_pick95.js）*/
+#picks{max-width:1100px}
+#picks>.pkrow{display:none}#picks>.pkrow.p9on{display:block;width:100%;animation:p9in .35s ease-out}
+@keyframes p9in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.p9tab{width:100%;background:#0F1834;border:3px solid #3D5A86;border-radius:20px;padding:10px 12px 6px}
+.p9h{font-size:clamp(20px,2.6vh,26px);font-weight:900;color:#FFE38A;margin:0 4px 6px}.p9h small{font-size:.66em;color:#BFD3FF;font-weight:700}
+.p9tab table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.p9tab tr{cursor:pointer}.p9tab td{padding:8px 10px;background:#18244A;font-size:clamp(18px,2.4vh,24px);font-weight:800;vertical-align:middle}
+.p9tab td:first-child{border-radius:14px 0 0 14px;width:52px;text-align:center}.p9tab td:last-child{border-radius:0 14px 14px 0}
+.p9tab .p9z{color:#BFD3FF;white-space:nowrap;width:1%;font-size:clamp(16px,2.1vh,20px)}
+.p9tab .p9e{font-family:Andika,'Andika',sans-serif;color:#fff}
+.p9tab .p9i span{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#2A3A66;align-items:center;justify-content:center;font-size:18px}
+.p9tab tr.ok td{background:#14361F}.p9tab tr.now td{background:#3A2E00;box-shadow:inset 0 3px 0 #FFD54A,inset 0 -3px 0 #FFD54A}
+.p9tab tr.now td:first-child{box-shadow:inset 3px 3px 0 #FFD54A,inset 0 -3px 0 #FFD54A}.p9tab tr.now td:last-child{box-shadow:inset -3px 3px 0 #FFD54A,inset 0 -3px 0 #FFD54A}
+.p9v{color:#FFD54A}.p9b{color:#7F8FB8;letter-spacing:2px}
+#picks .pkrow.p9on{background:#101A3A;border:3px solid #FFD54A;border-radius:22px;padding:14px 16px}
+#picks .pkh{font-size:clamp(22px,3vh,30px);font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.p9n{display:inline-flex;width:44px;height:44px;border-radius:50%;background:#FFD54A;color:#2A1A00;align-items:center;justify-content:center;font-size:26px;flex:none}
+#picks .pkrow .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+#picks .pkrow .chips .lbl{grid-column:1/-1;font-size:20px;font-weight:900;color:#BFD3FF;border-bottom:2px dashed #3D5A86;padding:6px 2px 4px;margin-top:4px}
+#picks .pkrow .chip{min-height:78px;flex-direction:column;justify-content:center;gap:2px;font-size:clamp(22px,2.8vh,28px);padding:6px 8px;text-align:center;line-height:1.15}
+#picks .pkrow .chip small{font-size:.66em}
+#picks .pkrow .own{grid-column:1/-1;min-height:64px;font-size:24px}
+#picks .p9own{display:block;width:100%;min-height:72px!important;font-size:clamp(24px,3vh,30px)!important;border:4px solid #FFD54A!important;border-radius:18px;margin:0 0 14px;padding:0 18px;box-sizing:border-box}
+.p9nav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.p9nav button{min-height:64px;min-width:170px;border-radius:18px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-size:24px;font-weight:900}
+.p9nav .p9next{background:#2BCB6C;border-color:#BDF5D2;color:#06301B}.p9nav button:disabled{opacity:.35}
+.p9st{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.p9meter{display:inline-block;width:160px;height:14px;border-radius:8px;background:#22324A;overflow:hidden}.p9meter i{display:block;height:100%;background:linear-gradient(90deg,#2BCB6C,#FFD54A);transition:width .4s}
+#pgo.p9hide{display:none}
+.p9hint{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:0 0 14px}
+.p9c{background:#18244A;border:3px solid #3D5A86;border-radius:18px;padding:10px 12px;text-align:center}
+.p9k{font-size:22px;font-weight:900;color:#FFE38A}.p9t{font-size:20px;font-weight:800;color:#DDE7FF}.p9t b{color:#FFD54A}
+.p9s{font-family:Andika,'Andika',sans-serif;font-size:clamp(24px,3vh,32px);font-weight:700;margin:6px 0;color:#fff}
+.p9box{display:inline-block;min-width:3.4em;border-bottom:4px solid #FFD54A;text-align:left;padding:0 4px;position:relative}
+.p9ty{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;color:#FFD54A;animation:p9type 4s steps(4) infinite;width:0}
+@keyframes p9type{0%,10%{width:0}45%,85%{width:2.2em}100%{width:0}}
+.p9cur{display:inline-block;width:3px;height:1em;background:#fff;vertical-align:-2px;animation:p9bl .8s step-end infinite}@keyframes p9bl{50%{opacity:0}}
+.p9or{align-self:center;font-size:22px;font-weight:900;color:#BFD3FF}
+.p9sug{display:flex;justify-content:center;gap:10px}.p9sug span{border:2px solid #56689E;border-radius:12px;padding:0 10px;background:#141C3F;position:relative}
+.p9tap{animation:p9pick 3s ease-in-out infinite}.p9tap i{position:absolute;right:-14px;bottom:-26px;font-style:normal;font-size:28px;animation:p9fin 3s ease-in-out infinite}
+@keyframes p9pick{0%,40%{background:#141C3F;color:#fff}55%,90%{background:#FFD54A;color:#2A1A00}}
+@keyframes p9fin{0%,30%{transform:translate(14px,14px);opacity:0}45%{transform:none;opacity:1}55%{transform:scale(.85)}90%{opacity:1}100%{opacity:0}}
+@media (max-width:700px){.p9hint{grid-template-columns:1fr}.p9or{justify-self:center}.p9tab .p9z{display:none}#picks .pkrow .chips{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+/* 橫放 iPad／大 螢幕：左 ＝ 我的短文 表格（跟著 畫面 走）、右 ＝ 這 一步 */
+@media (min-width:1000px){
+ #picks{display:grid!important;grid-template-columns:minmax(330px,38%) 1fr;column-gap:16px;row-gap:12px;align-items:start;max-width:1400px}
+ #picks .p9tab{grid-column:1;grid-row:1/span 2;position:sticky;top:76px}
+ #picks>.pkrow.p9on{grid-column:2;grid-row:1}#picks .p9nav{grid-column:2;grid-row:2}
+ #picks .p9tab .p9z{display:none}
+ #picks .p9tab td{padding:7px 8px}
+}
