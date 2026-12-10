@@ -2591,7 +2591,7 @@ var RND={N:10,WMAX:5,
 <section class="scr" id="ani">
   <div class="atop"><button class="tb" id="aHome">🏠</button><button class="tb toc" id="aToc">📑 目次</button><span id="aSec" style="flex:1;text-align:center"></span><span id="pg"></span><div class="mdsw"><button data-md="0" class="on">無</button><button data-md="zh">雙語注音</button><button data-md="kk">KK</button><button data-md="ip">IPA</button></div></div>
   <div class="card" id="card"></div>
-  <div class="ctl"><button id="cPause">⏸️ 暫停</button><button id="cSlow">🐢 慢速</button><button id="cAgain">🔁 再一次</button>
+  <div class="ctl"><button id="cAuto">▶ 自動 播放</button><button id="cPause">⏸️ 暫停</button><button id="cSlow">🐢 慢速</button><button id="cAgain">🔁 再一次</button>
     <button id="cPrev">◀ 上一個</button><button class="nx" id="cNext">▶ 下一個</button></div>
 </section>
 <!-- 遊戲 -->
@@ -2670,7 +2670,7 @@ $('#goT').onclick=function(){/* 老師 2026-12-03：老師 上課 版 ＝ 跟 G3
 $('#goS').onclick=function(){playMode('S',STU[0])};
 $('#aToc').onclick=function(){clearT();tocBuild();show('toc')};$('#aHome').onclick=function(){clearT();show('lobby')};
 function picHTML(p){if(!p)return '';return '<div class="ap">'+(ART[p]?'<svg class="scv" viewBox="0 0 200 130">'+ART[p]+'</svg>':esc(p))+'</div>'}
-function scene(n){clearT();A.n=n;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=true;
+function scene(n){clearT();clearTimeout(A.at);A.n=n;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=true;
   $('#pg').textContent=(n+1)+' ／ '+A.list.length;$('#aSec').textContent=SEC[c.sec]||'';
   if($('#dots'))$('#dots').innerHTML=A.list.length<=16?A.list.map(function(x,k){return '<i class="'+(k<n?'ok':k===n?'on':'')+'"></i>'}).join(''):'';
   var nx=$('#cNext'),pv=$('#cPrev'),stu=A.mode==='S',last=n+1>=A.list.length;pv.hidden=false;pv.disabled=n===0;pv.textContent=stu?'⬅ 回到 上一頁':'◀ 上一個';/* 第七十五次 第 16 點：學生 版 也 可以 回到 上一頁 */
@@ -2682,7 +2682,7 @@ function scene(n){clearT();A.n=n;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=tr
   fitCard(cd);
   steps.push(function(nn){az.classList.add('on');an.classList.add('on');T(nn,700)});
   if(twice&&c.again)steps.push(function(nn){c.again(nn)});
-  steps.push(function(){A.busy=false;A.seen[c.id]=1;lss('l34seen_'+CFG.id,A.seen);if(stu){nx.disabled=false;nx.classList.add('rdy');nx.textContent=last?'🎮 開始 25 題 闖關':'▶ 下一頁'}});
+  steps.push(function(){A.busy=false;A.seen[c.id]=1;lss('l34seen_'+CFG.id,A.seen);if(stu){nx.disabled=false;nx.classList.add('rdy');nx.textContent=last?'🎮 開始 25 題 闖關':'▶ 下一頁'}autoNext(n,last)});
   var s=0;(function run(){if(s<steps.length){var f=steps[s++];f(run)}})()}
 /* 每 一種 頁 怎麼 演 */
 function addRows(c,cd){var box=document.createElement('div');box.className='rows'+(c.eqs?' eqrows':'')+(!c.eqs&&c.rows.length>1?' lft':'');/* 第七十九次 老師：每 一句 的 第一個 字母 上下 對齊（每 一頁）*/cd.appendChild(box);var R=[];
@@ -2774,6 +2774,13 @@ function drawLink(cd,a,b){var zm=parseFloat(cd.style.zoom)||1,C=cd.getBoundingCl
   var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','link');s.setAttribute('width',cd.scrollWidth);s.setAttribute('height',cd.scrollHeight);
   var x1=p.x,y1=p.b+4,x2=q.x,y2=q.t-6,cy=(y1+y2)/2;
   s.innerHTML='<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#FFD54A"/></marker></defs><path d="M'+x1+','+y1+' C'+x1+','+(cy+18)+' '+x2+','+(cy-18)+' '+x2+','+y2+'" stroke="#FFD54A" stroke-width="5" fill="none" stroke-dasharray="10 8" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="200" to="0" dur="1.2s" fill="freeze"/></path>';cd.appendChild(s)}
+/* 2026-12-11 第一百次（老師：三、四年級 第三、四課 秒懂 動畫 加〔自動 播放〕）：開了 ＝ 這 一頁 演完、唸完 停 2 秒 自己 到 下一頁；
+   最後 一頁 演完 就 停（不 自己 進 25 題，按鈕 保持 開 著）；按〔⏸️ 暫停〕＝ 先 停 著 等；記 在 這 台（l34auto）。共用 ＝ g3l34、g4l34、g3l3、g4l3、review2 都 有。*/
+A.auto=lsg('l34auto')===1;
+function autoDraw(){var b=$('#cAuto');if(!b)return;b.classList.toggle('on',!!A.auto);b.textContent=A.auto?'⏹ 停止 自動':'▶ 自動 播放'}
+function autoNext(n,last){clearTimeout(A.at);if(!A.auto)return;if(last)return;
+  A.at=setTimeout(function go(){if(!A.auto||A.n!==n||!$('#ani').classList.contains('on'))return;if(A.pause){A.at=setTimeout(go,500);return}scene(n+1)},window.__L34FAST?50:2000)}
+$('#cAuto').onclick=function(){A.auto=!A.auto;lss('l34auto',A.auto?1:0);autoDraw();if(A.auto&&!A.busy)autoNext(A.n,A.n+1>=A.list.length)};autoDraw();
 $('#cNext').onclick=function(){if(A.n+1<A.list.length)scene(A.n+1);else{clearT();startGame()}};
 $('#cPrev').onclick=function(){if(A.n>0)scene(A.n-1)};
 $('#cAgain').onclick=function(){scene(A.n)};
