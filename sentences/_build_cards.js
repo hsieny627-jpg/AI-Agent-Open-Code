@@ -2221,6 +2221,21 @@ const PAGES = D.PAGES || [
     });
   });
 });
-PAGES.concat(D.XPAGES || []).concat(D.RPAGES || []).forEach(P => fs.writeFileSync(DIR + '/' + P.file,
-  (P.fix || (h => h))(page(P.unit, P.cards || (P.unit === 1 ? D.U1 : D.U2), P.title, P.other, P.otherName, P))));
+/* 第九十五次 E（老師 1 乙）：每 一個 英文 字 旁邊〔🔍〕＝ 秒懂 頁（lesson/_wpzoom.js）；點 字 照舊 唸。
+   已經 有 秒懂 頁 的（三、四年級 老師 上課 版：點 字 就 打開）不 再 加 */
+const WPZ = require('../lesson/_wpzoom.js'), pathM = require('path');
+function zoomWords(cards) { const out = []; (function walk(o) { if (!o || typeof o !== 'object') return;
+  if (Array.isArray(o)) { if (typeof o[0] === 'string' && typeof o[1] === 'string' && /[A-Za-z]/.test(o[0])) out.push(o[0]); o.forEach(walk); return; }
+  if (typeof o.en === 'string') out.push(o.en); for (const k in o) if (k !== 'scene') walk(o[k]); })(cards); return out; }
+const ZMISS = new Set();
+function zoom(h, P, cards) {
+  if (h.indexOf('/* 🔍 lesson/_wpop.js */') >= 0 || P.noZoom) return h;
+  const f = pathM.resolve(DIR, P.file), base = pathM.relative(pathM.dirname(f), pathM.join(__dirname, '..', 'phonics', 'au')).split(pathM.sep).join('/') + '/';
+  const Z = WPZ(zoomWords([cards, D.SUBS || {}, D.SUB || {}]), base); Z.miss.forEach(w => ZMISS.add(w));
+  if (h.split('</body>').length !== 2) throw new Error('🔍 找不到 </body>：' + P.file);
+  return h.replace('</style>', Z.CSS + '</style>').replace('</body>', Z.HTML + '</body>');
+}
+PAGES.concat(D.XPAGES || []).concat(D.RPAGES || []).forEach(P => { const cs = P.cards || (P.unit === 1 ? D.U1 : D.U2); fs.writeFileSync(DIR + '/' + P.file,
+  zoom((P.fix || (h => h))(page(P.unit, cs, P.title, P.other, P.otherName, P)), P, [cs, P.tabs || [], P.unit === 1 ? D.TABS1 || [] : D.TABS2 || []])); });
+if (ZMISS.size) console.log('🔍 秒懂 頁 查不到（' + ZMISS.size + ' 個，lesson/_zy.js W 加了 才 有〔🔍〕）：' + [...ZMISS].sort().join(' '));
 console.log('cards ok  unit1=' + D.U1.length + ' 張  unit2=' + D.U2.length + ' 張');

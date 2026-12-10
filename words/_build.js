@@ -460,7 +460,15 @@ function buildSet(WL,SET){
  SET.list=WL.map(w=>({f:w.now||w.f,zh:w.zh,icon:w.icon,href:w.f+'.html',k:w.f}));
  /* ⏳ 單字時光機（2026-09-28）：有資料的字，字卡多一顆「⏳ 時光機」 */
  WL.forEach(w=>{const k=w.evoOf||w.f;if(require('./_evo_data').EVO.some(r=>r.w===k))w.evo=k+'-evo.html'});   /* evoOf：同一個字出現第二次（is-2 ＝ is，2026-10-04） */
- WL.forEach(w=>fs.writeFileSync(path.join(SET.dir||DIR,w.f+'.html'),tpl(w,SET),'utf8'));
+ /* 第九十五次 E（老師 1 乙）：字卡 的 大 英文 字 旁邊〔🔍〕＝ 秒懂 頁（lesson/_wpzoom.js）；點 字 照舊 唸 */
+ const WPZ=require('../lesson/_wpzoom.js'),zmiss=new Set();
+ const base=path.relative(SET.dir||DIR,path.join(__dirname,'..','phonics','au')).split(path.sep).join('/')+'/';
+ WL.forEach(w=>{let h=tpl(w,SET);const Z=WPZ([w.now||w.f],base,{sel:'.word.in:not(.past),.r1grp.in',w:'function(t){return (window.W&&W.now)||""}',zh:'function(t){return (window.W&&W.zh)||""}',ic:'function(t){return (window.W&&W.icon)||""}'});
+  Z.miss.forEach(x=>zmiss.add(x));
+  if(h.split('</body>').length!==2)throw new Error('🔍 找不到 </body>：'+w.f);
+  h=h.replace('</style>',Z.CSS+'</style>').replace('</body>',Z.HTML+'</body>');
+  fs.writeFileSync(path.join(SET.dir||DIR,w.f+'.html'),h,'utf8')});
+ if(zmiss.size)console.log('🔍 秒懂 頁 查不到（'+zmiss.size+' 個，lesson/_zy.js W 加了 才 有〔🔍〕）：'+[...zmiss].sort().join(' '));
  return WL;
 }
 module.exports={buildSet,tpl};

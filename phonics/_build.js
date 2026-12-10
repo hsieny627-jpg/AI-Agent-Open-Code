@@ -21,9 +21,19 @@ if (bad.length) { console.error('✗ ' + bad.join('；')); process.exit(1); }
 /* 遊戲 要 的 碼：CVC（短 母音）＋ 部位 ＋ 單獨 的 音 ＋ 課本 */
 const cvc = [...have].filter(c => /^s_|^bk_|^bc_|^sy_|^cv_|^rm_|^cl_|^[a-z0]+-(ae|eh|ih|aa|uh)(-[a-z]+)?$/.test(c)).sort();
 const put = (f, o, rep) => { let s = fs.readFileSync(path.join(D, f), 'utf8'); for (const k in rep) s = s.split(k).join(rep[k]); fs.writeFileSync(path.join(D, o), s); };
+/* 第九十五次 E（老師 2 甲）：自然發音 字卡 也 有〔🔍〕秒懂 頁 ➜ 拼 出來 的 是 真的 字（_words.js 的 CVC、課本 字）才 出現〔🔍〕 */
+const WPZ = require('../lesson/_wpzoom.js'), PHZH = {}; W.forEach(x => { PHZH[x[0]] = [x[1], x[2]]; });
+const ZP = WPZ(W.map(x => x[0]), 'au/', { sel: '#card', css: '#card>.wpz{top:10px;right:10px;transform:none;width:56px;height:56px;font-size:28px}#card>.wpz:active{transform:scale(.9)}',
+  w: 'function(t){return [].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("")}',
+  zh: 'function(t){var w=[].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("");return (window.PHZH[w]||[])[0]||""}',
+  ic: 'function(t){var w=[].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("");return (window.PHZH[w]||[])[1]||""}' });
+if (ZP.miss.length) console.log('🔍 秒懂 頁 查不到（' + ZP.miss.length + ' 個）：' + ZP.miss.join(' '));
+const zoomP = f => { const p = path.join(D, f); let h = fs.readFileSync(p, 'utf8'); if (h.split('</body>').length !== 2) throw new Error('🔍 ' + f);
+  h = h.replace('</style>', ZP.CSS + '</style>').replace('</body>', '<script>window.PHZH=' + JSON.stringify(PHZH) + '</script>' + ZP.HTML + '</body>'); fs.writeFileSync(p, h); };
 put('_card.html', 'index.html', { '/*__PH__*/': phJS, '/*__PH2__*/': ph2JS, '/*__DECK__*/': exJS });
 for (const id in PH2.DECKS) { const dk = Object.assign({ id, adv: id === 'advanced' }, PH2.DECKS[id]);
   put('_card.html', dk.file, { '/*__PH__*/': phJS, '/*__PH2__*/': ph2JS, '/*__DECK__*/': exJS + 'window.DECK=' + JSON.stringify(dk) + ';' }); }
+['index.html'].concat(Object.keys(PH2.DECKS).map(id => PH2.DECKS[id].file)).forEach(zoomP);
 /* ⚠ 例外 字 清單 頁 */
 const exRows = Object.keys(EXSHOW).map(k => { const [w, c] = k.split('|'); return { w, c, ph: EXSHOW[k][0] }; }).filter((x, i, a) => a.findIndex(y => y.w === x.w) === i).sort((a, b) => a.w < b.w ? -1 : 1);
 const exHTML = fs.readFileSync(path.join(D, '_exc.html'), 'utf8').split('/*__PH__*/').join(phJS).split('/*__PH2__*/').join(ph2JS).split('/*__ROWS__*/').join('var ROWS=' + JSON.stringify(exRows) + ';');

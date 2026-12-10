@@ -121,7 +121,8 @@ const JS = function () {
     var parts = String(w).replace(/[.,?!]+$/g, '').replace(/’/g, "'").split(/([\s-])/).filter(function (x) { return x !== ''; });
     if (one(String(w).replace(/[.,?!]+$/g, '').replace(/’/g, "'"))) return out;
     out = []; var ok = true;
-    parts.forEach(function (p) { if (/^\s$/.test(p)) { out.push({ l: ' ', sp: 1 }); return; } if (p === '-') { out.push({ l: '-', sp: 1 }); return; } if (!one(p)) { ok = false; out.push({ l: p, k: '', t: [], kk: '', ip: '' }); } });
+    parts.forEach(function (p) { if (/^\s$/.test(p)) { out.push({ l: ' ', sp: 1 }); return; } if (p === '-') { out.push({ l: '-', sp: 1 }); return; } var m = /^(.+?)('.+)$/.exec(p), f = function (y) { return Z[y] || Z[y.toLowerCase()]; }; if (m && !f(p) && f(m[1]) && f(m[2])) { one(m[1]); one(m[2]); return; }   /* 第九十五次：He’s ＝ He ＋ ’s */
+      if (!one(p)) { ok = false; out.push({ l: p, k: '', t: [], kk: '', ip: '' }); } });
     return out; };
   window.WPOP = function (w, zh, ic, sk) {
     clr(); stopA(); W0 = String(w || '').trim(); SK = sk || ''; if (!W0) return;
@@ -157,6 +158,7 @@ const JS = function () {
   /* 老師 上課 版：點 卡片 上 的 英文 字（.tk）＝ 打開（引擎 本來 就 會 唸 那 個 字 ➜ 這裡 再 唸 一次 的 時候 先 停）*/
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
+    if (window.WPZOOM) return;   /* 第九十五次 E 老師 乙：句型卡、Review 1、單字 網站 ＝ 點 字 照舊 唸，旁邊〔🔍〕才 打開（lesson/_wpzoom.js）*/
     var k = t.closest('#card .tk[data-w]'); if (!k || t.closest('button,.sub,.chip,#wpop')) return;
     var w = k.getAttribute('data-w') || ''; if (!/[A-Za-z]/.test(w) || /_/.test(w)) return;
     var z = k.querySelector('.zh'), ic = k.querySelector('.ic');

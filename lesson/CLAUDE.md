@@ -1,5 +1,16 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
+## 2026-12-10 第九十六次 E：〔🔍〕秒懂 頁（老師 1 乙、2 甲）— 計畫 `review2/2026-12-10_第九十六次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 共用 | 新 **`_wpzoom.js`**：`require(…)(全部 英文, 到 phonics/au/ 的 路, {sel, w, zh, ic, css})` ➜ `CSS`、`HTML`（ZYMAP＋`_wpop.js`＋〔🔍〕）、`miss`（查不到 的 字）。`window.WPZOOM=1` ＝ `_wpop.js` 不 再 點 字 就 打開（點 字 照舊 唸）|
+| 句型卡 | `sentences/_build_cards.js` 寫 檔 時 `zoom()`：每 個 `.tk[data-w]` 右上角〔🔍〕44px（sentences、G3 - L1 + L2、g34、在家 複習 的 複製 頁）；已經 有 秒懂 頁 的 老師 上課 版 不 加 |
+| 單字 網站＋Review 1 字卡 | `words/_build.js` `buildSet`：大 英文 字（`.word.in:not(.past)`）右上角〔🔍〕，字 ＝ `W.now`、中文 `W.zh`、圖示 `W.icon` |
+| 自然發音 字卡 | `phonics/_build.js`：卡片 右上角〔🔍〕56px，**拼 出來 是 真的 字（`_words.js`）才 出現**，中文／圖示 ＝ `PHZH` |
+| 縮寫 | He’s ＝ He ＋ ’s（`_wpzoom.js`、`_wpop.js` cols 拆 開 查）|
+| 字 | `_zy.js` W 加 167 個（音素 用 CMU 美式 字典 自動 比對，157 個 一模一樣；品牌 名 照 官方 唸法；log ＝ AA 跟 自然發音 一樣）。build 最後 一行 印「🔍 查不到」＝ 還 沒 加 的（PE、TCG 是 字母 縮寫，不 加）|
+量測 **`node lesson/_verify_95z.js`**（14 頁 ✕ 3 螢幕）。
+
 ## 2026-12-09 第九十四次：答錯頁 點 單字 會 唸
 錯題 三拍 ② 點 字 ＝ 這 一頁 的 `say`（`W3.make` 的 `tap`）。量測 `node score/_verify_94t.js`。
 

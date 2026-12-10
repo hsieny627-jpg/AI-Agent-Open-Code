@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第九十五次 hat 的 h 試聽</title>
+<style>body{margin:0;background:#0E1730;color:#fff;font:22px/1.55 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:20px}h1{font-size:36px;color:#FFE27A;margin:.2em 0}
+.big{background:#1B2A55;border:3px solid #FFD24A;border-radius:20px;padding:14px 18px;font-size:24px;margin-bottom:18px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.c{background:#16224A;border-radius:18px;padding:16px;text-align:center}
+.c b{display:block;font-size:56px;color:#FFE27A}.c .w{font-family:Andika,sans-serif;font-size:44px}.c i{display:block;font-style:normal;font-size:18px;color:#C9D6F0;margin-top:6px}
+.bar{height:16px;border-radius:8px;background:#2A3A66;margin:8px 0;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#7BD3FF,#FFD24A)}
+button{min-height:64px;min-width:150px;font-size:26px;font-weight:800;border-radius:16px;border:0;background:#1E9E5A;color:#fff;cursor:pointer;margin-top:8px}button.on{outline:5px solid #FFE27A}.c.now button{background:#3A4A7A}</style></head><body>
+<h1>🔊 hat 的 h：選 A、B、C</h1>
+<div class="big">三種 都 ＝ <b>老師 錄音 的 h</b> 接 hat 的 母音，只 差 <b>h 有 多 大聲</b>。<br>
+⚠ 試 過：h 拉 得 更 長（≧ 0.14 秒）電腦 聽寫 就 聽 成「at」（像 先 吐 一口 氣 再 說 at），所以 長度 都 一樣，只 加 音量。<br>
+三種 電腦 聽寫 都 還是 <b>hat</b> ✅。請 老師 回答：<b>A、B、C 或 現在 的</b>。</div>
+<div class="g">
+<div class="c now"><b>現在</b><span class="w">hat</span><div class="bar"><span style="width:40%"></span></div><button data-a="now.mp3">🔊 聽</button><i>h ＝ 母音 的 4 成</i></div>
+<div class="c"><b>A</b><span class="w">hat</span><div class="bar"><span style="width:70%"></span></div><button data-a="A.mp3">🔊 聽</button><i>h ＝ 母音 的 7 成</i></div>
+<div class="c"><b>B</b><span class="w">hat</span><div class="bar"><span style="width:85%"></span></div><button data-a="B.mp3">🔊 聽</button><i>h ＝ 母音 的 8.5 成</i></div>
+<div class="c"><b>C</b><span class="w">hat</span><div class="bar"><span style="width:100%"></span></div><button data-a="C.mp3">🔊 聽</button><i>h ＝ 跟 母音 一樣 大聲（最 強）</i></div>
+</div>
+<script>var A=new Audio();document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;[].forEach.call(document.querySelectorAll('button.on'),function(x){x.classList.remove('on')});b.classList.add('on');A.pause();A.src=b.getAttribute('data-a');A.play().catch(function(){});A.onended=function(){b.classList.remove('on')}})</script>
+</body></html>

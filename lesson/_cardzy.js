@@ -83,3 +83,4 @@ module.exports = function (words) {
     'window.ZYMD=function(){return MD};window.ZYMAP=ZY;later()})();</script>';
   return { CSS, HTML, MAP: M };
 };
+module.exports.word = wordHTML;   /* 第九十五次 E：lesson/_wpzoom.js 一個 字 一個 字 查（查不到 ＝ null，不 throw）*/
