@@ -132,6 +132,9 @@ body.md0 .gp>b{color:#fff;background:none}body.md0 .gp.apo>b,body.md0 .gp.dk>b,.
 .pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pool button{min-height:66px;min-width:90px;padding:4px 16px;border-radius:16px;background:linear-gradient(#FFF3C4,#F5D46A);color:#3A2600;font:900 clamp(24px,3.4vh,34px) var(--zh);box-shadow:0 5px 0 #B08A20}.pool button.en{font-family:var(--en)}.pool button.used{visibility:hidden}
 .slots .w.pu:not(.q) .zh{border:0;min-width:0}.slots .w:not(.pu) .zh,.slots .w.pu.q .zh{min-width:2.6em;min-height:1.45em;border:3px dashed #7CE0FF;border-radius:.2em;cursor:pointer}.slots .zh.f{border-style:solid;border-color:var(--gold);color:#FFE38A}.slots .zh.bad{border-color:var(--ng);background:rgba(255,80,80,.18)}.slots .zh.good{border-color:var(--ok)}
 .ordl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:84px;width:100%;border:3px dashed #7CE0FF;border-radius:18px;padding:8px}.ordl button{min-height:64px;padding:4px 18px;border-radius:14px;background:#22324A;border:3px solid var(--gold);color:#fff;font:700 clamp(26px,3.8vh,40px) var(--en)}
+.typw{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px auto;width:min(100%,760px)}.typw input{flex:1 1 300px;min-height:76px;font-size:38px;border-radius:18px;border:4px solid var(--gold);padding:4px 18px;text-align:center;font-family:Andika,var(--mix)}
+.typh{text-align:center;color:#BFD0EA;font-size:22px;margin:6px}.spkw{text-align:center;margin:8px auto;width:min(100%,900px)}.spks{font-size:clamp(34px,5.4vh,50px);font-weight:900;color:#fff;background:#1D2A5C;border:4px solid var(--gold);border-radius:22px;padding:10px 18px}
+.spkz{font-size:24px;color:#FFE38A;margin:6px}.spkb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.spkv{height:14px;border-radius:7px;background:#22324A;margin:10px auto;width:min(80%,500px);overflow:hidden}.spkv i{display:block;height:100%;width:0;background:#22C77E;transition:width .1s}
 .okb{min-height:70px;padding:4px 30px;border-radius:20px;font-size:28px;font-weight:900;background:linear-gradient(#8CF5B8,#22C77E);color:#06301B}.okb:disabled{background:#33405A;color:#8E9AB3}
 /* 答對／答錯 頁 */
 .fbk{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(4,8,20,.8);padding:12px;overflow:auto}
@@ -2798,7 +2801,7 @@ function goG(){show('game');trailDraw();if(G.rn>1){var nr=G.Q.filter(function(x)
 function startGame(){hush();if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();startGame()});return}G=newG(!!(LP&&LP.t));goG()}
 $('#goG').onclick=startGame;
 function optsHTML(q){var ord=shuf(q.o.map(function(o,i){return i}));return '<div class="opts">'+ord.map(function(i){var o=q.o[i];var sv=q.pics&&ART[o];return '<button data-i="'+i+'" class="'+(sv?'pic':q.pics?'emo':'')+'">'+(sv?'<svg class="scv" viewBox="0 0 200 130">'+ART[o]+'</svg>':esc(o))+'</button>'}).join('')+'</div>'}
-function next(){clearInterval(TMR);hush();G.k++;if(G.k>=G.Q.length){end();return}var x=G.Q[G.k],q=QB[x[0]][x[1]];G.q=q;G.lock=false;
+function next(){clearInterval(TMR);hush();G.k++;if(G.k>=G.Q.length){end();return}var x=G.Q[G.k],q=QB[x[0]][x[1]];G.q=q;G.lock=false;G.my=null;
   $('#gno').textContent='第 '+(G.k+1)+' ／ '+G.Q.length+' 題';var b=$('#qbox'),h=(x[2]?'<div style="text-align:center">'+RND.tag()+'</div>':'')+'<div class="qask">'+esc(q.ask)+'</div>';
   if(q.pic)h+='<div class="qpic"><svg class="scv" viewBox="0 0 200 130">'+ART[q.pic]+'</svg></div>';
   if(q.dlg)h+='<div class="dlg">'+q.dlg.map(function(d){return '<div class="'+d[0]+'"><b>'+d[0]+'</b><span class="'+(d[1]==='____'?'bl':'')+'">'+esc(d[1])+'</span></div>'}).join('')+'</div>';
@@ -2806,10 +2809,13 @@ function next(){clearInterval(TMR);hush();G.k++;if(G.k>=G.Q.length){end();return
   if(q.q)h+='<div class="qq">'+esc(q.q)+'</div>';
   if(q.dec)h+='<div class="slots" id="slots"></div><div class="pool" id="pool"></div><button class="okb" id="okb" disabled>✔ 確定</button>';
   else if(q.ord)h+='<div class="ordl" id="ordl"></div><div class="pool" id="pool"></div><button class="okb" id="okb" disabled>✔ 確定</button>';
+  else if(q.typ)h+='<div class="typw"><input id="typi" class="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="⌨️ 打 在 這裡"><button class="okb" id="okb" disabled>✔ 確定</button></div><div class="typh">💡 只 打 空格 的 那 一個 字（不用 打 句點）</div>';
+  else if(q.spk&&spkOK())h+='<div class="spkw"><div class="spks en">'+esc(q.spk)+'</div><div class="spkz">'+esc(q.fz)+'</div><div class="spkb"><button class="lis" id="spkL">🔊 先 聽</button><button class="okb" id="spkR">🎤 按 我 開始 說</button></div><div class="spkv"><i id="spkV"></i></div><div class="typh" id="spkM">🎤 看 著 句子，大聲 說 一次（說 完 會 自己 停）</div></div>';
+  else if(q.spk)h+='<div class="typh">🙉 這 台 沒有 麥克風 ➜ 改 成：選 一句 跟 圖 一樣 的</div>'+optsHTML(q);
   else h+=optsHTML(q);
   b.innerHTML=h;var T0=q.sec||20,t0=Date.now();$('#tb').style.transform='scaleX(1)';
   var startT=function(){t0=Date.now();G.t1=t0;clearInterval(TMR);TMR=setInterval(function(){var l=T0-(Date.now()-t0)/1000;$('#tb').style.transform='scaleX('+Math.max(0,l/T0)+')';if(l<=0){clearInterval(TMR);answer(-1)}},100)};
-  if(q.dec)decUI(q);if(q.ord)ordUI(q);
+  if(q.dec)decUI(q);if(q.ord)ordUI(q);if(q.typ)typUI(q);if(q.spk&&spkOK())spkUI(q);
   if(q.lis){$('#lis').onclick=function(){say(q.lis,q.lv||'')};say(q.lis,q.lv||'',startT)}else if(q.rd)say(q.rd,q.rv||'',startT);else startT();
   [].forEach.call(b.querySelectorAll('.opts button'),function(bt){bt.onclick=function(){answer(+bt.getAttribute('data-i'),bt)}})}
 /* 🔓 解碼：點 中文 方塊 ➜ 放到 第一個 空格；點 空格 ＝ 拿 回來 */
@@ -2820,6 +2826,24 @@ function decUI(q){var sl=$('#slots'),el=rowEl(q.dec);sl.appendChild(el);[].forEa
   [].forEach.call(pool.children,function(bt){bt.onclick=function(){if(G.lock)return;var z=boxes.find(function(z){return !z.getAttribute('data-v')});if(!z)return;z.textContent=bt.getAttribute('data-p');z.setAttribute('data-v',bt.getAttribute('data-p'));z.classList.add('f');z._b=bt;bt.classList.add('used');chk()}});
   boxes.forEach(function(z){z.onclick=function(e){e.stopPropagation();if(G.lock||!z._b)return;z._b.classList.remove('used');z._b=null;z.textContent='';z.removeAttribute('data-v');z.classList.remove('f');chk()}});
   $('#okb').onclick=function(){var ok=boxes.every(function(z,i){return z.getAttribute('data-v')===q.ans[i]});boxes.forEach(function(z,i){z.classList.add(z.getAttribute('data-v')===q.ans[i]?'good':'bad')});G.my=boxes.map(function(z){return z.getAttribute('data-v')}).join(' ');answer(ok?0:1)}}
+/* 2026-12-10 第九十九次 第 5 點（老師：25 題 平均 有 聽、說、讀、寫）：
+   ✍️ 寫（q.typ）＝ 自己 打 空格 的 那 一個 字（大小寫、’ 不 算 錯；拼字 要 對）；🎤 說（q.spk）＝ 看 句子 大聲 說（review2/_rec.js：發音＋語調 ≧ 70 ＝ 答對，跟 寫 短文 一樣 的 量法）。
+   沒有 麥克風（或 不 允許）＝ 那 一題 改 成 選 一句（q.o）。 */
+function typNorm(t){return String(t||'').replace(/[’‘`]/g,"'").replace(/[.!?。]+$/,'').replace(/\s+/g,' ').trim().toLowerCase()}
+function typUI(q){var i=$('#typi'),ok=$('#okb'),go=function(){if(G.lock||!i.value.trim())return;G.my=i.value.trim();answer(typNorm(i.value)===typNorm(q.typ)?0:1)};
+  i.oninput=function(){ok.disabled=!i.value.trim()};i.onkeydown=function(e){if(e.key==='Enter')go()};ok.onclick=go;setTimeout(function(){try{i.focus()}catch(e){}},200)}
+function spkOK(){return !window.__SPKNO&&!!(window.REC&&REC.supported()||window.__SPKFAKE)}
+function spkUI(q){var R=null,m=(window.L3AUD||{})[akey(q.spk)],b=$('#spkR'),M=$('#spkM'),best=-1;if(m&&window.REC)REC.ref('audio/'+m[0],function(x){R=x});
+  $('#spkL').onclick=function(){say(q.spk,'')};
+  var fin=function(sc){if(G.lock)return;G.my='🎤 '+sc+' 分';answer(sc>=70?0:1)};
+  b.onclick=function(){if(G.lock||b.disabled)return;if(window.__SPKFAKE){fin(window.__SPKFAKE);return}b.disabled=true;M.textContent='⏳ 打開 麥克風…';
+    REC.open(function(e){if(e){window.__SPKNO=1;M.textContent='🙉 麥克風 打不開 ➜ 改 成 選 一句';G.lock=false;setTimeout(function(){G.k--;next()},900);return}
+      M.textContent='🔴 說 吧！說 完 會 自己 停';b.textContent='⏹ 說 完 了';b.disabled=false;
+      var stop=function(){b.disabled=true;M.textContent='⏳ 聽聽 看…';REC.stop(function(rec){var s=REC.score(rec,R,{text:q.spk.replace(/[’]/g,"'")});
+        if(s.silent){M.textContent='🙉 沒有 聽到 聲音，大聲 一點 再 說 一次';b.textContent='🎤 再 說 一次';b.disabled=false;b.onclick=again;return}fin(s.tot)})};
+      var again=function(){if(G.lock)return;b.disabled=false;b.textContent='⏹ 說 完 了';M.textContent='🔴 說 吧！';REC.start(lv,stop);b.onclick=stop};
+      var lv=function(v){var e=document.getElementById('spkV');if(e)e.style.width=Math.round(v*100)+'%'};
+      REC.start(lv,stop);b.onclick=stop})}}
 /* 🧩 排 句子：點 字 ➜ 放到 上面；點 上面 的 字 ＝ 拿 回來 */
 function ordUI(q){var L=$('#ordl'),pool=$('#pool');pool.innerHTML=shuf(q.ord.concat(q.extra||[])).map(function(p){return '<button class="en" data-p="'+esc(p)+'">'+esc(p)+'</button>'}).join('');
   var chk=function(){$('#okb').disabled=L.children.length!==q.ord.length};
@@ -2830,7 +2854,7 @@ function answer(i,bt){if(G.lock)return;G.lock=true;clearInterval(TMR);var q=G.q,
   if(ok){G.st++;var add=G.st>=3?8:4;G.sc+=add;G.ok++;$('#fire').textContent=G.st>=3?'🔥 ✖2':'';var bm=$('#boom');bm.textContent=G.st>=3?'🔥':'⭐';bm.classList.remove('go');void bm.offsetWidth;bm.classList.add('go')}
   else{G.st=0;$('#fire').textContent='';G.wrong.push(G.k)}
   var sec=Math.round((Date.now()-(G.t1||Date.now()))/100)/10,T0=q.sec||20;(G.rec=G.rec||[]).push([ok?1:0,ok?0:(i<0?-1:1),sec,sec<1?1:0,ok?Math.max(0,Math.round((T0-sec)/T0*1000)/1000):0,q.n||0]);
-  G.res[G.k]=ok?1:0;trailDraw();lPub();var my=i<0?'（時間 到）':q.dec||q.ord?(G.my||''):(q.pics?'':String(q.o[i]||''));lss(RUNK,G);
+  G.res[G.k]=ok?1:0;trailDraw();lPub();var my=i<0?'（時間 到）':q.dec||q.ord||q.typ||(q.spk&&G.my)?(G.my||''):(q.pics?'':String(q.o[i]||''));lss(RUNK,G);
   setTimeout(function(){fbShow(ok,my)},window.__L34FAST?20:ok?500:700)}
 /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光；預設 唸 1 次＋〔🔁 唸 2 次〕（score/_kw.js）*/
 function fbShow(ok,my){var q=G.q,o=$('#fbk'),b=$('#fbi');o.className='fbk on '+(ok?'good':'bad');

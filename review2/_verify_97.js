@@ -17,7 +17,7 @@ const U = 'file://' + __dirname + '/';
       localStorage.setItem('r2my:40230', JSON.stringify(['About My Dog', 'My name is Leo.', 'I have a dog.', 'His name is Max.', "He's brown.", 'He likes balls.', 'He can run.'])); });
     /* 大廳 */
     const hb = await p.evaluate(() => { const c = [...document.querySelectorAll('.gc[data-g]')].map(e => e.getBoundingClientRect()); return { n: c.length, out: c.filter(r => r.right > innerWidth + 1 || r.left < -1).length, minH: Math.min(...c.map(r => r.height)), on: document.getElementById('hub').classList.contains('on') }; });
-    ok(hb.on && hb.n === 12 && hb.out === 0 && hb.minH >= 64, w + ' 大廳 遊戲 卡 ' + JSON.stringify(hb));
+    ok(hb.on && hb.n === 13 && hb.out === 0 && hb.minH >= 64, w + ' 大廳 遊戲 卡 ' + JSON.stringify(hb));
     /* 動畫 每 一段：跳 到 最後 一步 看 畫面 */
     const NS = await p.evaluate(() => SSD.scenes.length); ok(NS === 13, '動畫 段 數 ' + NS);
     for (let i = 0; i < NS; i++) {
@@ -29,7 +29,7 @@ const U = 'file://' + __dirname + '/';
         else { st.innerHTML = '<div class="beat">' + SSmy().map(q => SSsen(q.W, { tag: 1 })).join('') + '</div>'; }
         st.style.zoom = ''; let z = 1; while ((st.scrollHeight > st.clientHeight + 2 || st.scrollWidth > st.clientWidth + 2) && z > 0.5) { z -= 0.06; st.style.zoom = z; }
         const tx = st.innerText, sr = st.getBoundingClientRect(), fs = [...st.querySelectorAll('.wd b,.lead,.zz,.ex')].map(e => parseFloat(getComputedStyle(e).fontSize) * z);
-        const ctl = [...document.querySelectorAll('.ctl .cb')].map(e => e.getBoundingClientRect());
+        const ctl = [...document.querySelectorAll('.ctl .cb')].filter(e => !e.hidden).map(e => e.getBoundingClientRect());
         return { bad: /undefined|NaN|\{\{|null/.test(tx), empty: tx.trim().length < 3 && !st.querySelector('svg'), fit: st.scrollHeight <= st.clientHeight + 2, z, minF: fs.length ? Math.min(...fs) : 99, sb: sr.bottom, ctlOut: ctl.filter(c => c.bottom > innerHeight + 1 || c.right > innerWidth + 1).length, ctlOv: ctl.some(c => c.top < sr.bottom - 2) }; }, i);
       ok(!r.bad && !r.empty, w + ' 動畫 ' + (i + 1) + ' 內容 不對');
       ok(r.fit && r.minF >= 15, w + ' 動畫 ' + (i + 1) + ' 放不下／字 太 小 ' + JSON.stringify(r));
@@ -46,7 +46,11 @@ const U = 'file://' + __dirname + '/';
       await p.evaluate(() => { sayStop(); document.getElementById('fb').className = ''; SShub(); });
       await p.evaluate(g => SSstart(String(g)), g); await p.waitForTimeout(2900);
       for (const want of [true, false]) {
-        if (g === 10) { await p.waitForFunction(() => document.querySelector('.cards3'), null, { timeout: 15000 }).catch(() => {}); }
+        if (g === 10) { /* 第九十九次：⚡ 消失 接力 ➜ 每 一回 按〔🗣 說 完 了〕，記 第一個 消失 的 字 */
+          await p.waitForFunction(() => document.querySelector('#rlyOk'), null, { timeout: 15000 }).catch(() => {});
+          await p.evaluate(() => { const g = document.querySelector('#gst .wd.gap'); window.__g10 = g ? +g.dataset.i : -1; });
+          for (let t = 0; t < 12; t++) { const more = await p.evaluate(() => { const b = document.querySelector('#rlyOk'); if (b) { b.click(); return 1; } return document.querySelector('#gst .opts') ? 0 : 1; }); if (!more) break; await p.waitForTimeout(150); }
+          await p.waitForFunction(() => document.querySelector('#gst .opts'), null, { timeout: 8000 }).catch(() => {}); }
         const did = await p.evaluate(([g, want]) => {
           const st = document.getElementById('gst'), q = window.__q || null; const G = window.SSG[g];
           const fire = (el) => { if (el) el.click(); return !!el; };
@@ -75,7 +79,7 @@ const U = 'file://' + __dirname + '/';
             if (g === 6) { const parts = cur.W.map(w => w[0].replace(/'/g, '’')); let order = parts.slice(); if (!want) order = order.slice().reverse(); const used = new Set();
               btn('.slot').forEach((s, i) => { const c = btn('#ftray .chip, .slot .chip').find(x => x.textContent === order[i] && !used.has(x)); used.add(c); dragTo(c, s); }); return; }
             if (g === 9) { const k = want ? cur.k : (cur.k === '1' ? '2' : '1'); dragTo(st.querySelector('.chip'), st.querySelector('.bk[data-b="' + k + '"]')); return; }
-            if (g === 10) { const gi = +st.querySelector('.wd.gap').dataset.i, ans = cur.W[gi][0]; const c = btn('.fc').find(b => (b.dataset.o === ans) === want); c.click(); c.click(); return; }
+            if (g === 10) { const ans = cur.W[window.__g10][0]; const c = btn('.op').find(b => (b.dataset.o === ans) === want); c.click(); return; }
           }, [g, want]);
         }
         await p.waitForTimeout(1300);

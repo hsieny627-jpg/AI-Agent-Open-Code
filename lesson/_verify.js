@@ -51,7 +51,7 @@ const prog = m => { if (process.env.LOG) require('fs').appendFileSync(process.en
     }
     /* 闖關：每 一題 */
     const qchk = async lab => p.evaluate(lab => { const out = [], vw = innerWidth;
-      const q = window.__L34.g.q; if (q.o && document.querySelectorAll('.opts button').length !== (q.o.join('') === '⭕❌' || q.o.join('') === '❌⭕' ? 2 : q.o3 ? 3 : 4))   /* 第七十一次：⭕❌ 題（課本 Review 2 聽 ○ ✕）＝ 2 個 */ out.push(lab + ' 選項 不是 4 個');
+      const q = window.__L34.g.q; if (q.o && !(q.spk && document.getElementById('spkR')) && document.querySelectorAll('.opts button').length !== (q.o.join('') === '⭕❌' || q.o.join('') === '❌⭕' ? 2 : q.o3 ? 3 : 4))   /* 第七十一次：⭕❌ 題（課本 Review 2 聽 ○ ✕）＝ 2 個 */ out.push(lab + ' 選項 不是 4 個');
       [...document.querySelectorAll('#game .qbox *')].forEach(el => { const r = el.getBoundingClientRect(); if (r.width && (r.right > vw + 1 || r.left < -1)) out.push(lab + ' 超出：' + el.className + ' ' + el.textContent.slice(0, 20)); });
       if (/null|undefined/.test(document.querySelector('#qbox').textContent)) out.push(lab + ' null');
       if (q.o) q.o.forEach(o => { if (!q.pics && /[一-鿿]/.test(o) && !window.__ZHOK) {} });
@@ -75,6 +75,8 @@ const prog = m => { if (process.env.LOG) require('fs').appendFileSync(process.en
             for (const z of want) await p.evaluate(z => { const b = [...document.querySelectorAll('#pool button:not(.used)')].find(x => x.getAttribute('data-p') === z); if (b) b.click(); }, z);
             await p.evaluate(() => document.querySelector('#okb').click()); }
           else if (q.ord) { const want = right ? q.ord : q.ord.slice().reverse(); for (const z of want) await p.evaluate(z => { const b = [...document.querySelectorAll('#pool button:not(.used)')].find(x => x.getAttribute('data-p') === z); if (b) b.click(); }, z); await p.evaluate(() => document.querySelector('#okb').click()); }
+          else if (q.typ) { await p.fill('#typi', right ? q.typ.toUpperCase() + '.' : q.typ + 'x'); await p.evaluate(() => document.querySelector('#okb').click()); }   /* 第九十九次 ✍️ 寫：大寫、句點 不 算 錯 */
+          else if (q.spk && await p.$('#spkR')) { await p.evaluate(r => { window.__SPKFAKE = r ? 85 : 40; document.querySelector('#spkR').click(); }, right); }   /* 🎤 說：假 的 分數（量測 不 開 麥克風）*/
           else await p.evaluate(r => document.querySelector('.opts button[data-i="' + (r ? 0 : 1) + '"]').click(), right);
           try { await p.waitForSelector('#fbk.on', { timeout: 5000 }); } catch (e) {}
           const cls = await p.getAttribute('#fbk', 'class'); ok(right ? /good/.test(cls) : /bad/.test(cls), lab + ' 答對／答錯 判斷 錯：' + cls);

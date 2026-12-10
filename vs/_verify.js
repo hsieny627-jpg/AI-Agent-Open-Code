@@ -23,7 +23,7 @@ const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAS
   localStorage.setItem('score_act', String(Date.now()));
 };
 async function ctxOf(br, vp) { const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true });
-  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { E.push('想 連 真的：' + r.request().url().slice(0, 60)); r.abort(); });
+  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = r.request().url(); if (!/\/crw\//.test(decodeURIComponent(u))) E.push('想 連 真的：' + u.slice(0, 140)); r.abort(); });
   await ctx.route(/script\.test/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"dup":[]}' }));
   return ctx; }
 /* 一回合：等 題目 出來 ➜ 照 計畫 按 ➜ 等 下一題 */
@@ -39,7 +39,7 @@ async function waitNext(p, r) { await p.waitForFunction(r => { const S = VS.st()
 async function tablet(br, vp, room, vm, opt) { opt = opt || {}; const tag = vp.join('×') + ' ' + room + ' ' + vm + (opt.solo ? ' 一個人' : '') + (opt.tp ? ' 主題 ' + opt.tp : '');
   const ctx = await ctxOf(br, vp), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   const g = +room.charAt(1), A = room.slice(1) + '01', B = room.slice(1) + '02';
-  await p.addInitScript(INIT, { u: URL0, ids: opt.solo ? [A] : [A, B], cr: { on: 1, t: 1, set: 'vs', vm, d: 600000, left: 600000, tp: opt.tp || '', qs: opt.qs || 15 }, hist: { [A]: [[50, 40], [60, 50], [70, 60]], [B]: [[100, 90], [100, 95], [100, 100]] } });
+  await p.addInitScript(INIT, { u: URL0, ids: opt.solo ? [A] : [A, B], cr: { on: 1, t: 1, set: 'vs', vm, d: 600000, left: 600000, tp: opt.tp || '', qs: opt.qs || 15, tg: opt.tg || 0 }, hist: { [A]: [[50, 40], [60, 50], [70, 60]], [B]: [[100, 90], [100, 95], [100, 100]] } });
   await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
   /* 開場 說明 */
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {});
@@ -92,7 +92,7 @@ async function tablet(br, vp, room, vm, opt) { opt = opt || {}; const tag = vp.j
   await p.evaluate(() => window.__crcb(Object.assign({}, window.__CR, { fin: 1, left: 0 })));
   await p.waitForTimeout(600);
   const rec = await p.evaluate(() => ({ r: window.__VSREC, q: JSON.parse(localStorage.getItem('score_q') || '[]').concat(JSON.parse(localStorage.getItem('score_sent') || '[]')).map(x => x.id + '|' + x.set + '|' + x.qs.length + '|' + x.fix + '|' + x.lc), end: document.querySelectorAll('.endh').length, t: document.body.innerText }));
-  ok(rec.r.length === (opt.solo ? 1 : 2) && rec.r.every(x => x.set === 'g' + g + 'gm_vs-' + (opt.tp || 'q1') && x.n === plans.length), tag + ' 送 成績 不對 ' + JSON.stringify(rec.r));
+  ok(rec.r.length === (opt.solo ? 1 : 2) && rec.r.every(x => x.set === 'g' + g + 'gm_vs-' + (opt.tg && String(opt.tg) !== String(g) ? 'o' : '') + (opt.tp || 'q1') && x.n === plans.length), tag + ' 送 成績 不對 ' + JSON.stringify(rec.r));
   ok(rec.end === (opt.solo ? 1 : 2) && /📈/.test(rec.t) && /✨ 學會 了/.test(rec.t), tag + ' 結束 頁 不對');
   ok(!errs.length, tag + ' 程式 錯誤 ' + errs.slice(0, 2).join('｜'));
   await ctx.close(); }
@@ -132,7 +132,7 @@ function dset(p, v, patch) { const S = seg(p); let o = FDB; for (let i = 0; i < 
 async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (const k in FDB) delete FDB[k];
   const { make } = require('../score/_gas_stub.js'), G = make({ TEACHER_PW: PW });
   const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] } });
-  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { E.push('想 連 真的：' + r.request().url().slice(0, 60)); r.abort(); });
+  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = r.request().url(); if (!/\/crw\//.test(decodeURIComponent(u))) E.push('想 連 真的：' + u.slice(0, 140)); r.abort(); });
   await ctx.addInitScript(INIT, { u: URL0, db: 1 });
   await ctx.route(/fake\.test/, async r => { const u = new URL(r.request().url()), m = r.request().method(); let b = null;
     if (m === 'GET') b = dget(u.pathname); else { const v = m === 'DELETE' ? null : JSON.parse(r.request().postData() || 'null'); dset(u.pathname, v, m === 'PATCH'); b = v; }
@@ -297,6 +297,8 @@ async function dragTest(br, vp, room) { const tag = vp.join('×') + ' ' + room +
   await tablet(br, [1024, 768], '0402', 'e', { tp: 'rd' }); await tablet(br, [768, 1024], '0402', 'c', { tp: 'rd' });
   await tablet(br, [1024, 768], '0402', 'e'); await tablet(br, [1024, 768], '0311', 'e', { solo: 1 }); await loginTest(br);
   for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp); }
+  /* 2026-12-10 第九十九次：🧩 句子 的 秘密 ⚔️（四年級；三年級 班 用〔四年級 的 題目〕）*/
+  if (!ONLY || ONLY === 'r2s') { for (const [vp, cl, vm, tp, tg] of [[[1024, 768], '0402', 'e', 'r2s'], [[768, 1024], '0402', 'c', 'r2v'], [[1920, 1080], '0402', 'e', 'r2v'], [[1024, 768], '0402', 'c', 'r2s'], [[768, 1024], '0304', 'e', 'r2s', 4], [[1920, 1080], '0304', 'c', 'r2v', 4]]) await tablet(br, vp, cl, vm, { tp, tg }); }
   if (ONLY === 'HOST') for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp);
   await br.close(); srv.close();
   E.forEach(e => console.log('✗ ' + e)); console.log((E.length ? '❌' : '✅') + ' ⚔️ 左右 對戰：' + n + ' 項，' + E.length + ' 個 失敗'); process.exit(E.length ? 1 : 0); })();

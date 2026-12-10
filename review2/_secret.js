@@ -28,10 +28,10 @@
   }
   window.SSsay = say;
   /* ══ 句子 → 字 格子 ══ w ＝ [英文, 中文, 類 s／b／v／h／'', 小 尾巴 s] */
-  var TAG = { s: '🧠 主詞', b: '＝ be 動詞', v: '➜ 動作', h: '幫手' };
+  var TAG = { s: '🧠 主詞', b: '＝ 是（be 動詞）', v: '動作（動詞）', h: '幫手' };
   function wd(w, i, o) { o = o || {}; var en = esc(w[0]).replace(/'/g, '’'); if (w[3]) en = en.replace(/s$/, '<span class="tail">s</span>');
     return '<span class="wd ' + (o.nc ? '' : (w[2] || '')) + (o.gap && o.gap.indexOf(i) >= 0 ? ' gap' : '') + '" data-i="' + i + '">' + (o.tag && w[2] && !o.nc ? '<em class="tg">' + TAG[w[2]] + '</em>' : '') + '<b>' + en + '</b><i>' + esc(w[1]) + '</i></span>'; }
-  function sen(W, o) { o = o || {}; return '<div class="sen' + (o.cls ? ' ' + o.cls : '') + '">' + W.map(function (w, i) { return wd(w, i, o); }).join('') + (o.end === false ? '' : '') + '</div>'; }
+  function sen(W, o) { o = o || {}; return '<div class="sen' + (o.cls ? ' ' + o.cls : '') + '">' + W.map(function (w, i) { return wd(w, i, o); }).join('') + (o.p ? '<span class="pd">' + o.p + '</span>' : '') + '</div>'; }
   window.SSsen = sen;
   function enOf(W) { return W.map(function (w) { return w[0]; }).join(' ').replace(/ ’/g, '’').replace(/ '/g, "'"); }
   /* ══ 🎬 動畫 ══ */
@@ -44,9 +44,10 @@
     A.gen++; hush(); A.i = i; A.pause = false; $('#aP').classList.remove('on'); $('#aP').textContent = '⏸ 暫停';
     var S = D.scenes[i], st = $('#stage'), nx = $('#aN'); st.innerHTML = ''; nx.disabled = true; nx.classList.remove('glow');
     $('#aT').textContent = S.t; $('#aDots').innerHTML = D.scenes.map(function (x, k) { return '<i class="' + (k < i ? 'd' : k === i ? 'n' : '') + '"></i>'; }).join('');
+    $('#aQ').hidden = true; $('#aF').disabled = false;
     $('#aB').disabled = i === 0; nx.textContent = (BACK98 && i >= 11) ? '✍️ 回去 寫 短文 ➜' : i === D.scenes.length - 1 ? '🎮 去 玩 遊戲 ➜' : '▶ 下一頁';   /* 第九十八次：從 寫 短文 來 ＝ 看完 第 12 段 回去 寫 */
     var steps = S.my ? myScene() : S.steps, k = 0, g = A.gen;
-    (function run() { if (g !== A.gen) return; if (k >= steps.length) { A.seen[S.id] = 1; ls('r2ss_seen', JSON.stringify(A.seen)); nx.disabled = false; nx.classList.add('glow'); return; }
+    (function run() { if (g !== A.gen) return; if (k >= steps.length) { done99(S); return; }
       var s = steps[k++]; if (s.clr) st.innerHTML = '';
       var bt = null; if (s.h != null) { bt = document.createElement('div'); bt.className = 'beat'; bt.innerHTML = s.h.replace(/\{\{WAR:([^}]*)\}\}/g, function (m, c) { return WAR(c); }); st.appendChild(bt); fit(); }
       (s.act || []).forEach(function (a) { $$(a[0]).forEach(function (e) { if (a[1]) a[1].split(' ').forEach(function (c) { e.classList.add(c); }); if (a[2]) a[2].split(' ').forEach(function (c) { e.classList.remove(c); }); }); });
@@ -56,8 +57,8 @@
   }
   /* 🎬 我 的 短文 三色 秀：寫 短文 的 句子（沒有 ＝ 範例）一句 一句 上色＋唸 */
   function myScene() { var L = myStory(), o = [{ h: '<div class="lead">🎬 <span class="k">' + (L.mine ? '我 的 短文' : '範例 短文') + '</span>：一句 一句 看 顏色、跟著 說</div>', w: 1400 }];
-    L.forEach(function (q) { o.push({ h: sen(q.W, { tag: 1 }) + (q.zh ? '<div class="zz">' + esc(q.zh) + '</div>' : ''), say: q.en }); });
-    o.push({ h: '<div class="lead">👏 <span class="bl">🧠 主詞</span> ＋ <span class="gd">＝ be</span>／<span class="gr">➜ 動作</span>：你 的 短文 每 一句 都 是 完整 的 戰士！</div>', w: 2500 }); return o; }
+    L.forEach(function (q) { o.push({ h: sen(q.W, { tag: 1, p: (/[.?!]$/.exec(q.en || '') || [''])[0] }) + (q.zh ? '<div class="zz">' + esc(q.zh) + '</div>' : ''), say: q.en }); });
+    o.push({ h: '<div class="lead">👏 <span class="bl">🧠 主詞</span> ＋ <span class="gd">＝ 是</span>／<span class="gr">動作</span>：你 的 短文 每 一句 都 是 完整 的 戰士！</div>', w: 2500 }); return o; }
   function fit() { var st = $('#stage'); st.style.zoom = ''; var z = 1; while ((st.scrollHeight > st.clientHeight + 2 || st.scrollWidth > st.clientWidth + 2) && z > 0.5) { z -= 0.06; st.style.zoom = z; } }
   addEventListener('resize', function () { if ($('#ani').classList.contains('on')) fit(); });
   $('#aP').onclick = function () { A.pause = !A.pause; this.classList.toggle('on', A.pause); this.textContent = A.pause ? '▶ 繼續' : '⏸ 暫停';
@@ -70,6 +71,53 @@
   /* 點 動畫 裡 的 英文 字 ＝ 唸 那 個 字 */
   document.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('#stage .wd,#fb .gls .gw'); if (!w) return; var b = w.querySelector('b'); if (!b) return; var t = b.textContent.trim();
     if (!/[A-Za-z]/.test(t) || /^[’']/.test(t)) return; if (A.pause === false && $('#ani').classList.contains('on')) return; say(t.replace(/[.,!?]+$/, '')); w.classList.add('tap'); setTimeout(function () { w.classList.remove('tap'); }, 700); });
+  /* ══ 2026-12-10 第九十九次（老師 1-1、1-4）：▶ 自動 播放、⚡ 全部 出來、📝 隨堂 練習 ══ */
+  A.auto = ls('r2ss_auto') === '1'; $('#aA').classList.toggle('on', A.auto); $('#aA').textContent = A.auto ? '⏹ 停止 自動' : '▶ 自動 播放';
+  function done99(S) { A.seen[S.id] = 1; ls('r2ss_seen', JSON.stringify(A.seen)); var nx = $('#aN'); nx.disabled = false; nx.classList.add('glow'); $('#aF').disabled = true;
+    $('#aQ').hidden = !QZ[S.id];
+    if (A.auto && !(BACK98 && A.i >= 11) && A.i < D.scenes.length - 1) { var g = A.gen; setTimeout(function () { if (g !== A.gen || !A.auto || $('#qzb') || A.pause) return; scene(A.i + 1); }, 2200); } }
+  $('#aA').onclick = function () { A.auto = !A.auto; ls('r2ss_auto', A.auto ? '1' : '0'); this.classList.toggle('on', A.auto); this.textContent = A.auto ? '⏹ 停止 自動' : '▶ 自動 播放';
+    if (A.auto && !$('#aN').disabled && A.i < D.scenes.length - 1 && !(BACK98 && A.i >= 11)) scene(A.i + 1); };
+  /* ⚡ 全部 出來：這 一段 每 一步 一次 出現（不 唸、不 等），可以 直接 下一頁 */
+  $('#aF').onclick = function () { if (this.disabled) return; A.gen++; hush(); var S = D.scenes[A.i], steps = S.my ? myScene() : S.steps, st = $('#stage'); st.innerHTML = '';
+    steps.forEach(function (s) { if (s.h != null) { var bt = document.createElement('div'); bt.className = 'beat'; bt.innerHTML = s.h.replace(/\{\{WAR:([^}]*)\}\}/g, function (m, c) { return WAR(c); }); st.appendChild(bt); }
+      (s.act || []).forEach(function (a) { $$(a[0]).forEach(function (e) { if (a[1]) a[1].split(' ').forEach(function (c) { e.classList.add(c); }); if (a[2]) a[2].split(' ').forEach(function (c) { e.classList.remove(c); }); }); }); });
+    fit(); done99(S); };
+  /* 📝 隨堂 練習：每 一段 2 題（每 次 句子 不 一樣）；點 字 或 選 答案；答對 ＝ 上 顏色＋唸；錯 2 次 ＝ 給 答案 */
+  var P3 = function () { var P = D.pool; return [].concat(P.name, P.pnm, P.col, P.have, P.lk, P.like, D.story).filter(function (q) { return q.W.length === 3; }); };
+  /* who：s ＝ 主詞、b ＝ be 動詞、v ＝ 真正 的 動作、V ＝ 動詞（是 或 動作；can 句 ＝ can、run 都 算）*/
+  var hit = function (who, w) { return who === 'V' ? (w[2] === 'b' || w[2] === 'v' || w[2] === 'h') : w[2] === who; };
+  var tap = function (who, src) { return function () { var L = (src ? src() : P3()).filter(function (q) { return q.W.some(function (w) { return hit(who, w); }); }), q = pick(L), ans = [];
+    q.W.forEach(function (w, i) { if (hit(who, w)) ans.push(i); });
+    return { q: q, ans: ans, ask: who === 's' ? '👆 點 出 <span class="bl">🧠 主詞（誰？）</span>' : who === 'b' ? '👆 點 出 <span class="gd">＝ 是（be 動詞）</span>' : who === 'v' ? '👆 點 出 <span class="gr">真正 的 動作</span>' : '👆 點 出 <span class="gr">❤️ 動詞（是？做 什麼？）</span>' }; }; };
+    var bvQ = function () { var q = pick(P3()), be = q.W.some(function (w) { return w[2] === 'b'; }); return { q: q, o: ['＝ 是（be 動詞）', '動作（一般 動詞）'], a: be ? 0 : 1, ask: '❤️ 這 一句 的 動詞 是 哪 一種？', show: 1 }; };
+  var missQ = function () { var q = pick(P3()), cut = Math.random() < .5 ? 0 : 1; return { q: q, gap: [cut], o: ['🧠 頭（主詞）', '❤️ 心臟（動詞）'], a: cut, ask: '🤔 這 一句 少 了 什麼？' }; };
+  var likeQ = function () { var L = [].concat(D.pool.lk, D.pool.like), q = pick(L), ans = q.W[1][0]; return { q: q, gap: [1], o: ['like', 'likes'], a: ans === 'likes' ? 1 : 0, ask: '✏️ 空格 要 填 哪 一個？', show: 1 }; };
+  var nounQ = function () { var q = pick(D.nouns), en = q.en, o = q.k === '1' ? [en, en.replace(/^a /, '') + 's'] : q.k === '2' ? [en, /^two /.test(en) ? en.replace(/s$/, '') : en.replace(/s$/, '')] : [en, en + 's'];
+    return { nq: q, o: o, a: 0, ask: '📦 「' + esc(q.W[0][1]) + '」英文 是？' }; };
+  var cnQ = tap('v', function () { return D.pool.cn; });
+  var QZ = { s1: [tap('s'), tap('V')], s2: [tap('s'), tap('V')], s3: [missQ, missQ], s4: [tap('V'), tap('s')], s5: [tap('s'), tap('V')], s6: [tap('b'), bvQ], s7: [tap('b'), bvQ],
+    s8: [tap('v', function () { return [].concat(D.pool.have, D.pool.lk, D.pool.like); }), bvQ], s9: [bvQ, tap('V')], s10: [likeQ, likeQ], s11: [cnQ, cnQ], s12: [nounQ, nounQ] };
+  $('#aQ').onclick = function () { var S = D.scenes[A.i], L = QZ[S.id]; if (!L) return; A.gen++; hush(); var k = 0, right = 0;
+    var box = document.createElement('div'); box.id = 'qzb'; document.body.appendChild(box);
+    var close = function () { hush(); box.remove(); $('#aN').disabled = false; };
+    (function one() { if (k >= L.length) { box.innerHTML = '<div class="qc"><h2>📝 隨堂 練習 完成！</h2><div class="qa">' + (right === L.length ? '🌟 全部 答對！' : '答對 ' + right + ' ／ ' + L.length + ' 題') + '</div><div class="qn"><button id="qzA">🔁 再 練 一次</button><button id="qzN">▶ 下一頁</button></div></div>';
+        box.querySelector('#qzA').onclick = function () { k = 0; right = 0; one(); }; box.querySelector('#qzN').onclick = function () { close(); $('#aN').click(); }; return; }
+      var Q = L[k](), q = Q.q, tries = 0, p = q ? (/[.?!]$/.exec(q.en) || [''])[0] : '', firstOk = true;
+      var reveal = function (ok) { var tg = box.querySelector('.qs'); if (q) tg.innerHTML = sen(q.W, { tag: 1, p: p }) + '<div class="zz">' + esc(q.zh) + '</div>'; else tg.innerHTML = sen(Q.nq.W, {}) ;
+        var r = box.querySelector('.qr'); r.className = 'qr ' + (ok ? 'ok' : 'no'); r.innerHTML = ok ? '✅ 答對 了！' : '💡 答案 在 這裡：跟著 唸 一次';
+        if (ok && firstOk) right++; say(q ? q.en : Q.nq.en, null, [].slice.call(box.querySelectorAll('.qs .wd'))); box.querySelector('.qn').hidden = false; };
+      box.innerHTML = '<div class="qc"><h2>📝 隨堂 練習 ' + (k + 1) + ' ／ ' + L.length + '</h2><div class="qa">' + Q.ask + '</div><div class="qs">' +
+        (q ? sen(q.W.map(function (w) { return [w[0], w[1], Q.show ? w[2] : '', w[3]]; }), { gap: Q.gap, p: p }) + (Q.show || Q.gap ? '<div class="zz">' + esc(q.zh) + '</div>' : '') : '<div class="zz" style="font-size:clamp(40px,7vh,70px)">' + esc(Q.nq.W[0][1]) + '</div>') + '</div>' +
+        (Q.o ? '<div class="qo">' + Q.o.map(function (o, j) { return '<button data-j="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div>' : '') +
+        '<div class="qr"></div><div class="qn" hidden><button id="qzX" class="qx">✖ 離開</button><button id="qzG">▶ 下一題</button></div></div>';
+      box.querySelector('#qzG').onclick = function () { k++; one(); }; box.querySelector('#qzX').onclick = close;
+      if (Q.o) [].forEach.call(box.querySelectorAll('.qo button'), function (b) { b.onclick = function () { if (!box.querySelector('.qn').hidden) return; var ok = +b.getAttribute('data-j') === Q.a; b.classList.add(ok ? 'ok' : 'no');
+        if (ok) { reveal(true); return; } tries++; firstOk = false; if (tries >= 2) { box.querySelectorAll('.qo button')[Q.a].classList.add('ok'); reveal(false); } else { var r = box.querySelector('.qr'); r.className = 'qr no'; r.textContent = '❌ 再 想 一次'; } }; });
+      else [].forEach.call(box.querySelectorAll('.qs .wd'), function (w) { w.onclick = function (e) { e.stopPropagation(); if (!box.querySelector('.qn').hidden) return; var i = +w.getAttribute('data-i');
+        if (Q.ans.indexOf(i) >= 0) { w.classList.add('hit'); reveal(true); return; } w.classList.add('miss'); setTimeout(function () { w.classList.remove('miss'); }, 450); tries++; firstOk = false;
+        if (tries >= 2) reveal(false); else { var r = box.querySelector('.qr'); r.className = 'qr no'; r.textContent = '❌ 再 想 一次'; } }; });
+    })(); };
   /* ══ 大廳 ══ */
   function hub() { show('hub'); $$('.gc[data-g]').forEach(function (c) { var g = c.getAttribute('data-g'), b = ls('r2ss_best_' + g); var e = c.querySelector('.gbest'); if (e) e.textContent = b ? '🏆 ' + b : ''; }); }
   window.SShub = hub;
@@ -77,6 +125,12 @@
   /* ══ 🎮 遊戲 共用 ══ */
   var G = null;
   function me() { return window.SCID && /^\d{5}$/.test(String(SCID)) ? String(SCID) : ''; }
+  /* 第九十九次：背誦 總驗收 用 */
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function rcGet() { try { return JSON.parse(localStorage.getItem('r2rc:' + (me() || 'x')) || '{}'); } catch (e) { return {}; } }
+  function rcSet(o) { try { localStorage.setItem('r2rc:' + (me() || 'x'), JSON.stringify(o)); } catch (e) {} }
+  function petPhoto() { var L = myStory(), m = null; L.some(function (q) { m = /^I have (?:an? |two |three )?(.+?)s?\.?$/i.exec(String(q.en).replace(/’/g, "'")); return !!m; });
+    if (!m) return ''; var k = m[1].toLowerCase(), P = D.ph || {}; return P[k] ? 'ph/' + P[k] : P[k + 's'] ? 'ph/' + P[k + 's'] : ''; }
   function startGame(id) {
     var def = GAMES[id]; if (!def) return; hush();
     if (def.link) { location.href = def.link; return; }
@@ -117,11 +171,12 @@
     nb.onclick = function () { if (nb.disabled) return; hush(); fb.className = ''; G.k++; next(); };
   }
   function end() {
-    var id = G.id, tot = G.qs.length, sc = Math.round(G.ok / tot * 100), last = ls('r2ss_last_' + id), best = +(ls('r2ss_best_' + id) || 0), sec = Math.round((Date.now() - G.t0) / 1000);
+    var RC13 = G.id === '13' || G.id === '14'; if (RC13) { var rc0 = rcGet(); if (!rc0.d1) rc0.d1 = today(); if (G.id === '14') rc0.d2 = today(); rcSet(rc0); }   /* 第九十九次 背誦 總驗收 */
+    var id = G.id, tot = G.qs.length, sc = RC13 && G.rcs && G.rcs.length ? Math.round(G.rcs.reduce(function (a, b) { return a + b; }, 0) / G.rcs.length) : Math.round(G.ok / tot * 100), last = ls('r2ss_last_' + id), best = +(ls('r2ss_best_' + id) || 0), sec = Math.round((Date.now() - G.t0) / 1000);
     ls('r2ss_last_' + id, sc); if (sc > best) ls('r2ss_best_' + id, sc);
     var rc = '（沒有 登入：沒有 記 成績）', u = me();
     if (u && typeof scQAdd === 'function' && (typeof scLive !== 'function' || scLive())) {
-      try { scQAdd({ id: u, set: 'g4gm_r2-s' + id, name: '🧩 句子 的 秘密｜' + G.def.nm, m: 'g', qs: G.res, raw: sc, fix: 0, mp: 0, mw: 0, sec: sec, src: window.SCSRC, dev: window.SCDEV, u: u + 's' + id + Date.now().toString(36), t: Date.now() }); if (typeof scFlush === 'function') scFlush(); rc = '📝 記進 成績 了'; } catch (e) {} }
+      try { scQAdd({ id: u, set: 'g4gm_r2-s' + id, name: '🧩 句子 的 秘密｜' + G.def.nm + (RC13 ? (id === '14' ? '・第 2 次（隔天）' : '・第 1 次（馬上）') : ''), m: 'g', qs: G.res, raw: sc, fix: 0, mp: 0, mw: 0, sec: sec, src: window.SCSRC, dev: window.SCDEV, u: u + 's' + id + Date.now().toString(36), t: Date.now() }); if (typeof scFlush === 'function') scFlush(); rc = '📝 記進 成績 了'; } catch (e) {} }
     show('end'); var stars = sc >= 90 ? 3 : sc >= 70 ? 2 : 1;
     $('#endc').innerHTML = '<div class="rcn">' + rc + '</div><div class="stars">' + [0, 1, 2].map(function (k) { return k < stars ? '⭐' : '☆'; }).join('') + '</div>' +
       '<div class="bigs">' + G.def.ic + ' 答對 ' + G.ok + ' ／ ' + tot + '　💯 ' + sc + '</div>' + (last != null ? '<div class="cmp">上一次 ' + last + ' ➜ 這一次 ' + sc + (sc > +last ? '　🚀 進步 了！' : '') + '</div>' : '') +
@@ -180,24 +235,24 @@
           if (h && v) { var ok = h.getAttribute('data-k') === 'h' && v.getAttribute('data-k') === 'v'; if (ok) { war.classList.add('up'); setTimeout(function () { fin(true); }, 900); } else fin(false, '頭 ＝ ' + h.textContent + '、心臟 ＝ ' + v.textContent); } }); },
       why: '🧠 頭 ＝ 主詞（誰？）　❤️ 心臟 ＝ 動詞（是 什麼？做 什麼？）' },
     /* 2 三色 魔法 刷 */
-    2: { ic: '🎨', nm: '三色 魔法 刷', ask: '選 刷子 ➜ 點 字：<b style="color:#8CC3FF">藍 ＝ 主詞</b>　<b style="color:#FFD54A">金 ＝ be 動詞</b>　<b style="color:#7CF0B0">綠 ＝ 動作</b>', sec: 30, make: std,
+    2: { ic: '🎨', nm: '三色 魔法 刷', ask: '選 刷子 ➜ 點 字：<b style="color:#8CC3FF">藍 ＝ 主詞</b>　<b style="color:#FF8A80">紅 ＝ 是（be 動詞）</b>　<b style="color:#FFB199">橘紅 ＝ 動作</b>', sec: 30, make: std,
       play: function (q, st, fin) { var W = q.W, cur = 's';
-        st.innerHTML = '<div class="brush"><button class="bs on" data-c="s">🖌 藍 主詞</button><button class="bb" data-c="b">🖌 金 be</button><button class="bv" data-c="v">🖌 綠 動作</button><button class="b0" data-c="">🧽 擦掉</button></div>' +
+        st.innerHTML = '<div class="brush"><button class="bs on" data-c="s">🖌 藍 主詞</button><button class="bb" data-c="b">🖌 紅 ＝ 是</button><button class="bv" data-c="v">🖌 橘紅 動作</button><button class="b0" data-c="">🧽 擦掉</button></div>' +
           '<div class="paint">' + sen(W.map(function (w) { return [w[0], w[1], w[2] === 'h' ? 'h' : '', w[3]]; })) + '</div><button class="big2 b3" id="pOk">✔ 完成</button>';
         st.querySelectorAll('.brush button').forEach(function (b) { b.onclick = function () { cur = b.getAttribute('data-c'); st.querySelectorAll('.brush button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
         st.querySelectorAll('.paint .wd').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); if (W[+e.getAttribute('data-i')][2] === 'h') return; e.className = 'wd ' + cur; say(W[+e.getAttribute('data-i')][0]); }; });
         st.querySelector('#pOk').onclick = function () { var ok = true, bad = []; st.querySelectorAll('.paint .wd').forEach(function (e) { var i = +e.getAttribute('data-i'), want = W[i][2] === 'h' ? 'h' : (W[i][2] || ''), got = (e.className.match(/\b(s|b|v|h)\b/) || [, ''])[1]; if (want !== got) { ok = false; bad.push(W[i][0]); } }); fin(ok, ok ? '' : '這 幾 個 字 顏色 不對：' + bad.join('、')); }; },
-      why: '主詞 藍、be 動詞（is、’s）金、動作（have、likes、run）綠；can ＝ 🤝 幫手' },
+      why: '主詞 藍、be 動詞（is、’s ＝ 是）紅、動作（have、likes、run）橘紅；can ＝ 🤝 幫手' },
     /* 3 等號 還是 箭頭 */
-    3: { ic: '⚖️', nm: '等號 還是 箭頭', ask: '句子 飛 過來 了！是 <b style="color:#FFD54A">＝ be 動詞</b>　還是 <b style="color:#7CF0B0">➜ 動作</b>？（再 點 出 那 一個 字）', sec: 22, make: std,
+    3: { ic: '⚖️', nm: '是 還是 動作', ask: '句子 飛 過來 了！是 <b style="color:#FF8A80">＝ 是（be 動詞）</b>　還是 <b style="color:#FFB199">動作</b>？（再 點 出 那 一個 字）', sec: 22, make: std,
       play: function (q, st, fin) { var be = q.W.some(function (w) { return w[2] === 'b'; });
-        st.innerHTML = '<div class="lane"><div class="sen" id="fly">' + q.W.map(function (w, i) { return wd([w[0], w[1], '', w[3]], i); }).join('') + '</div></div><div class="gates"><button class="gate eq" data-g="b">＝<small>be 動詞（是）</small></button><button class="gate ar" data-g="v">➜<small>動作（做 什麼）</small></button></div>';
+        st.innerHTML = '<div class="lane"><div class="sen" id="fly">' + q.W.map(function (w, i) { return wd([w[0], w[1], '', w[3]], i); }).join('') + '</div></div><div class="gates"><button class="gate eq" data-g="b">＝ 是<small>be 動詞</small></button><button class="gate ar" data-g="v">做<small>動作（做 什麼）</small></button></div>';
         var f = st.querySelector('#fly'); f.animate([{ transform: 'translate(100vw,-50%)' }, { transform: 'translate(-110%,-50%)' }], { duration: 12000, easing: 'linear', fill: 'forwards' });
         say(q.en || enOf(q.W));
         st.querySelectorAll('.gate').forEach(function (g) { g.onclick = function () { var ok = (g.getAttribute('data-g') === 'b') === be, t = g.textContent.slice(0, 1); if (!ok) { fin(false, t); return; }
           var gi = []; q.W.forEach(function (w, i) { if (w[2] === (be ? 'b' : 'v')) gi.push(i); });
-          step2(st, q, be ? '點 那 一個 <b style="color:#FFD54A">＝（是）</b>的 字' : '點 真正 的 <b style="color:#7CF0B0">➜ 動作</b>（做 什麼）', gi, fin, '選 ' + t); }; }); },
-      why: 'is、’s ＝ 是 ＝ 等號 ＝；have、likes、can run ＝ 做 什麼 ＝ 箭頭 ➜' },
+          step2(st, q, be ? '點 那 一個 <b style="color:#FF8A80">＝（是）</b>的 字' : '點 真正 的 <b style="color:#FFB199">動作</b>（做 什麼）', gi, fin, '選 ' + t); }; }); },
+      why: 'is、’s ＝ 是（等號 ＝）；have、likes、can run ＝ 做 什麼 ＝ 動作' },
     /* 4 少了 什麼 */
     4: { ic: '🔍', nm: '少了 什麼？', ask: '句子 少了 一塊！點 對 的 那 一塊 補 上', sec: 20, make: std,
       play: function (q, st, fin) { var W = q.W, s = si(W), v = vi(W), miss = Math.random() < .5 ? s : v, ans = W[miss][0];
@@ -247,15 +302,24 @@
         say(q.W[0][0]);
         drag(st, function (c, slot) { if (!slot || !slot.classList.contains('bk')) return; slot.appendChild(c); var ok = slot.getAttribute('data-b') === q.k; fin(ok, slot.querySelector('b').textContent); }); },
       why: '' },
-    /* 10 我 的 短文 記憶 翻牌 */
-    10: { ic: '🃏', nm: '我 的 短文 記憶 翻牌', ask: '先 看 ＋ 聽 這 一句，記住！', sec: 0, n: 6, make: function (n) { return myStory().slice(0, n); },
-      play: function (q, st, fin) { var W = q.W, cand = []; W.forEach(function (w, i) { if (w[2] || i === W.length - 1) cand.push(i); }); var hid = pick(cand), ans = W[hid][0];
-        st.innerHTML = '<div id="mm">' + sen(W) + '</div>'; say(q.en, function () { setTimeout(function () { if (G.done) return; $('#gA').innerHTML = '藏 起來 的 是 哪 一個？先 <b style="color:#FFE07A">說 出來</b>，再 翻 牌！';
-          st.querySelector('#mm').innerHTML = sen(W, { gap: [hid] });
-          var others = shuf(D.distract.filter(function (x) { return x.toLowerCase() !== ans.toLowerCase(); })).slice(0, 2), ops = shuf([ans].concat(others));
-          var c3 = document.createElement('div'); c3.className = 'cards3'; c3.innerHTML = ops.map(function (o) { return '<button class="fc" data-o="' + esc(o) + '"><span class="f1">❓</span><span class="f2">' + esc(o).replace(/'/g, '’') + '</span></button>'; }).join(''); st.appendChild(c3);
-          var flipped = 0; c3.querySelectorAll('.fc').forEach(function (b) { b.onclick = function () { if (!b.classList.contains('op2')) { b.classList.add('op2'); flipped++; if (flipped === 1) $$('.fc').forEach(function (x) { x.classList.add('op2'); }); return; } var ok = b.getAttribute('data-o') === ans; fin(ok, b.getAttribute('data-o')); }; }); }, 1500); }, [].slice.call(st.querySelectorAll('.wd'))); },
-      why: '自己 的 短文 背 起來 ➜ 說 得 出來' },
+    /* 10 ⚡ 字 一個 一個 消失 接力（2026-12-10 第九十九次 老師 E：取代 記憶 翻牌）
+       整句 唸 一次 ➜ 每 一回 藏 一個 字（＿）➜ 學生 大聲 說 整句 ➜〔🗣 說 完 了〕➜ 全部 藏完 ➜ 最後 點 出 第一個 藏 起來 的 字 */
+    10: { ic: '⚡', nm: '字 一個 一個 消失 接力', ask: '先 看 ＋ 聽，等一下 字 會 一個 一個 消失！', sec: 0, n: 6, make: function (n) { return myStory().slice(0, n); },
+      play: function (q, st, fin) { var W = q.W, p = (/[.?!]$/.exec(q.en || '') || [''])[0], order = shuf(W.map(function (w, i) { return i; })), hid = [], round = 0, fire = G.fire || 0;
+        var draw = function () { st.innerHTML = '<div id="mm">' + sen(W, { gap: hid, p: p }) + '</div>' + (q.zh ? '<div class="zz">' + esc(q.zh) + '</div>' : '') +
+          '<div class="rly">' + W.map(function (w, i) { return '<i class="' + (i < hid.length ? 'on' : '') + '"></i>'; }).join('') + '</div>' + (fire >= 2 ? '<div class="fire">🔥 連 對 ' + fire + '</div>' : '') +
+          (hid.length ? '<div class="fbb"><button class="big2 b3" id="rlyOk">🗣 我 說 完 了</button></div><div class="tbar2"><i id="rlyT"></i></div>' : ''); };
+        var nextHide = function () { if (G.done) return; if (hid.length >= W.length) { ask(); return; } hid.push(order[hid.length]); round++; draw();
+          $('#gA').innerHTML = '🗣 第 ' + round + ' 回：大聲 說 出 <b style="color:#FFE07A">整句</b>（藏 起來 的 字 也 要 說）';
+          var T0 = Date.now(), lim = 7000 + W.length * 600, bar = st.querySelector('#rlyT'), iv = setInterval(function () { if (G.done || !bar.isConnected) { clearInterval(iv); return; } var r = 1 - (Date.now() - T0) / lim; bar.style.width = Math.max(0, r * 100) + '%'; if (r <= 0) { clearInterval(iv); nextHide(); } }, 120);
+          st.querySelector('#rlyOk').onclick = function () { clearInterval(iv); nextHide(); }; };
+        var ask = function () { var ans = W[order[0]][0], ops = shuf([ans].concat(shuf(D.distract.filter(function (x) { return x.toLowerCase() !== ans.toLowerCase(); })).slice(0, 3)));
+          $('#gA').innerHTML = '🎯 最後 一關：<b style="color:#FFE07A">第一個 消失 的 字</b> 是 哪 一個？';
+          st.querySelector('.fbb') && st.querySelector('.fbb').remove(); var t = st.querySelector('.tbar2'); if (t) t.remove();
+          var o = document.createElement('div'); o.className = 'opts'; o.innerHTML = ops.map(function (x) { return '<button class="op" data-o="' + esc(x) + '">' + esc(x).replace(/'/g, '’') + '</button>'; }).join(''); st.appendChild(o);
+          o.querySelectorAll('.op').forEach(function (b) { b.onclick = function () { var ok = b.getAttribute('data-o') === ans; G.fire = ok ? fire + 1 : 0; b.classList.add(ok ? 'ok' : 'no'); setTimeout(function () { fin(ok, b.getAttribute('data-o')); }, 350); }; }); };
+        draw(); say(q.en, function () { setTimeout(nextHide, 700); }, [].slice.call(st.querySelectorAll('.wd'))); },
+      why: '自己 的 短文：字 一個 一個 消失 也 說 得 出來 ＝ 真的 背 起來 了' },
     /* 11 三色 跟讀 擂台（錄音）*/
     11: { ic: '🎤', nm: '三色 跟讀 擂台', ask: '先 聽 ➜ 再 跟著 說（70 分 以上 ＝ 過關）', sec: 0, n: 5, make: function (n) { return window.REC && REC.supported() ? std(n) : []; },
       play: function (q, st, fin) { var en = q.en || enOf(q.W);
@@ -271,7 +335,33 @@
             REC.start(function (v) { var l = document.getElementById('rLv'); if (l) l.style.width = Math.round(v * 100) + '%'; }, stop); $('#rS').onclick = stop; }); };
         setTimeout(function () { st.querySelector('#rL').click(); }, 400); },
       why: '跟著 網站 的 聲音 說：主詞 ➜ 動詞 ➜ 後面 的 字' },
-    12: { ic: '📝', nm: '25 題 闖關', link: 'index.html?go=g' }
+    12: { ic: '📝', nm: '25 題 闖關', link: 'index.html?go=g' },
+    /* 13 🏅 背誦 總驗收（2026-12-10 第九十九次：老師 B 甲、C 甲、總驗收 丙）
+       一句 一句：看 英文＋中文＋照片、聽 一次 ➜〔🙈 藏 起來〕英文 變 ＿ ➜ 看 中文＋照片 說（錄音，發音 80％＋語調 20％）；
+       錄音 不 限 次數、只 留 最高 分；80 分 以上 ＝ 過關。第 1 次 ＝ 送出 作品 以後 馬上（s13）、第 2 次 ＝ 隔天 以後（s14）。 */
+    13: { ic: '🏅', nm: '背誦 總驗收', ask: '先 看 ＋ 聽 這 一句', sec: 0, n: 7, make: function (n) { return window.REC && REC.supported() ? myStory().slice(0, n) : []; },
+      play: function (q, st, fin) { var en = q.en || enOf(q.W), p = (/[.?!]$/.exec(en) || [''])[0], best = 0, tries = 0, R = null, f = find(en), ph = petPhoto();
+        if (G.k === 0) { var rc = rcGet(); G.id = rc.d1 && rc.d1 !== today() ? '14' : '13'; $('#gT').textContent = '🏅 背誦 總驗收・第 ' + (G.id === '14' ? 2 : 1) + ' 次' + (G.id === '14' ? '（隔天）' : '（馬上）'); }
+        if (f) REC.ref(f[0], function (x) { R = x; });
+        var pic = ph ? '<img class="rcph" src="' + ph + '" alt="">' : '';
+        st.innerHTML = '<div class="rcw">' + pic + '<div class="rcs"><div id="rcS">' + sen(q.W, { tag: 1, p: p }) + '</div>' + (q.zh ? '<div class="zz">' + esc(q.zh) + '</div>' : '') + '</div></div>' +
+          '<div class="fbb"><button class="big2 b2" id="rcL">🔊 再 聽</button><button class="big2 b3" id="rcH" disabled>🙈 藏 起來，換 我 說</button></div><div id="rcR" class="lead"></div>';
+        var cells = function () { return [].slice.call(st.querySelectorAll('#rcS .wd')); };
+        st.querySelector('#rcL').onclick = function () { say(en, function () { st.querySelector('#rcH').disabled = false; }, cells()); };
+        var rec = function () { var b = st.querySelector('#rcG'); if (b) b.disabled = true; $('#rcR').innerHTML = '🎤 打開 麥克風…';
+          REC.open(function (e) { if (e) { $('#rcR').innerHTML = '🙉 麥克風 打不開'; fin(false, '麥克風 打不開'); return; }
+            $('#rcR').innerHTML = '<div class="mic">🎤</div><div class="lvl"><i id="rLv"></i></div><button class="big2 b3" id="rS">⏹ 說 好 了</button>';
+            var stop = function () { var sb = $('#rS'); if (sb) sb.disabled = true; REC.stop(function (x) { var sc = REC.score(x, R, { text: en.replace(/[’]/g, "'") });
+              if (sc.silent) { $('#rcR').innerHTML = '🙉 沒有 聽到 聲音，大聲 一點 再 說 一次' + btns(); wire(); return; }
+              tries++; var v = Math.round(sc.tot); best = Math.max(best, v);
+              $('#rcR').innerHTML = '🎯 這 次 <b>' + v + '</b> 分　🏆 最高 <b>' + best + '</b> 分（第 ' + tries + ' 次）' + (best >= 80 ? '　✅ 過關！' : '　（80 分 過關）') + btns(); wire(); }); };
+            REC.start(function (v) { var l = document.getElementById('rLv'); if (l) l.style.width = Math.round(v * 100) + '%'; }, stop); $('#rS').onclick = stop; }); };
+        var btns = function () { return '<div class="fbb"><button class="big2" id="rcG">🎤 ' + (tries ? '再 錄 一次（只 留 最高 分）' : '開始 說') + '</button>' + (tries ? '<button class="big2 b3" id="rcN">▶ 下 一句（最高 ' + best + ' 分）</button>' : '') + '</div>'; };
+        var wire = function () { var g = st.querySelector('#rcG'), n = st.querySelector('#rcN'); if (g) g.onclick = rec; if (n) n.onclick = function () { G.rcs = (G.rcs || []).concat([best]); fin(best >= 80, '最高 ' + best + ' 分（80 分 過關）'); }; };
+        st.querySelector('#rcH').onclick = function () { hush(); st.querySelector('#rcS').innerHTML = sen(q.W, { gap: q.W.map(function (w, i) { return i; }), p: p }); this.parentNode.remove(); $('#gA').innerHTML = '🙈 英文 藏 起來 了：看 <b style="color:#FFE07A">中文＋照片</b> 說 出 整句';
+          $('#rcR').innerHTML = btns(); wire(); };
+        setTimeout(function () { st.querySelector('#rcL').click(); }, 400); },
+      why: '看 中文＋照片 就 說 得 出 英文 ＝ 真的 記 住 了（隔天 再 說 一次 更 記得 久）' }
   };
   /* 自己 的 短文（寫 短文 存 在 這 台：r2my:號碼）；沒有 ＝ 範例 */
   function myStory() { var u = me(), raw = null; try { raw = (u && localStorage.getItem('r2my:' + u)) || localStorage.getItem('r2my:last'); } catch (e) {}

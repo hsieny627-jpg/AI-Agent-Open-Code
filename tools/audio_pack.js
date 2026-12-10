@@ -69,6 +69,7 @@ function pack(o) {
     (old[k][2] === undefined && SPOKE.has(k)))));   /* 舊的 speak 檔（LEGO ➜ Lego）不重做；要重做就刪掉那一個 mp3 */
   if (todo.length) {
     const models = process.env.TTS_MODELS;
+    if (!models && process.env.AUDTODO) console.log('缺 語音：' + todo.join(' ｜ '));
     if (!models) throw new Error('要做 ' + todo.length + ' 個新語音檔，但沒有設定 TTS_MODELS（模型資料夾），見 tools/tts_gen.py');
     const tmp = path.join(dir, '_todo.json');
     fs.writeFileSync(tmp, JSON.stringify(todo.map(k => LANG === 'sv' ? [fname(k), want[k]] : [fname(k), want[k], VOICE[vOf(k)], SPEED])));

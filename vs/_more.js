@@ -13,7 +13,7 @@ const akey = s => String(s).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().t
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ERR = [];
 /* ── 語音：網站 已經 有 的 預錄 檔（聲音 ＝ m: 男聲；找不到 男聲 ＝ 用 同 一句 女聲，跟 原本 遊戲 一樣）── */
-const ADIR = ['review2/audio', 'review2/st', 'g3l3/audio', 'g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio'];
+const ADIR = ['review2/audio', 'review2/st', 'g3l3/audio', 'g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio', 'review2/ss'];
 const AM = ADIR.map(d => { const f = path.join(ROOT, d, 'aud.js'); return [d, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').match(/=(\{.*\})/s)[1]) : {}]; });
 function aud(text, v, pref) { const k = akey(text), ks = v ? [v + ':' + k, k] : [k, 'm:' + k], L = pref ? AM.filter(x => x[0] === pref).concat(AM.filter(x => x[0] !== pref)) : AM;
   for (const kk of ks) for (const [d, m] of L) if (m[kk] && fs.existsSync(path.join(ROOT, d, m[kk][0]))) return ['../' + d.split(' ').join('%20') + '/' + m[kk][0], m[kk][1]];
@@ -355,6 +355,31 @@ function r2Topic() { const B = require('../review2/_bank.json'), vis = [], lis =
     if (/^🔊/.test(x.q)) lis.push(mk({ t: '<div class="vask">🎧 聽 中間 的 大 喇叭 ➜ 選 對 的 圖</div><div class="vlsn">🔊 🔊</div>', o: o.map(esc), ot: o, ls: 1, gl, az: x.az, ae: x.ae, why: x.h, i: n }));
     else vis.push(mk({ t: '<div class="vask">' + (/^🖼/.test(x.q) ? '🖼 看 圖 ➜ 選 對 的 句子' : /＝/.test(x.q) ? '✂️ 縮寫：選 一樣 的' : '✏️ 選 對 的 字 填 進去') + '</div><div class="vword">' + blank(x.q.replace(/^🖼 /, '')) + '</div>', o: o.map(esc), ot: o, gl, az: x.az, ae: x.ae, why: x.h, i: n })); });
   return { vis, lis }; }
+
+/* ════ 2026-12-10 第九十九次：🧩 句子 的 秘密 ➜ ⚔️（四年級；句子 ＝ review2/_secret_data.js，語音 review2/st、ss）
+ * r2s ＝ 找 🧠 主詞／❤️ 動詞（選項 ＝ 這 一句 的 字塊）；r2v ＝ 填 動詞（是／動作／幫手、like／likes）＋ 名詞 一個／很多個／一樣 ════ */
+function r2SecretTopics() { const SD = require('../review2/_secret_data.js'), P = SD.pool, s = [], v = [];
+  const en1 = W => W.map(w => w[0]).join(' ').replace(/ '/g, "'"), shown = q => esc(q.en).replace(/'/g, '’');
+  const gl1 = q => [{ au: aud(q.en), t: q.W.map((w, j) => [(w[0] + (j === q.W.length - 1 ? q.en.slice(-1) : '')).replace(/'/g, '’'), String(w[1]).replace(/ /g, '')]) }];
+  const add = (L, o) => L.push(mk(Object.assign(o, { i: L.length })));
+  const SV = [].concat(SD.story.slice(0, 5), P.name, P.pnm.filter((x, j) => j % 3 === 0), P.col.filter((x, j) => j % 3 === 0), P.have, P.lk.filter((x, j) => j % 2 === 0), P.like.filter((x, j) => j % 2 === 0));
+  const seen = {};
+  SV.forEach(q => { if (seen[q.en] || q.W.length !== 3) return; seen[q.en] = 1; const W = q.W, o4 = [W[0][0], W[1][0], W[2][0], en1(W.slice(0, 2))].map(x => x.replace(/'/g, '’'));
+    if (new Set(o4).size < 4) return; const vtyp = W[1][2] === 'b' ? '＝ 是（be 動詞）' : '動作（一般 動詞）';
+    add(s, { t: '<div class="vask">🧠 主詞（誰？）是 哪 一塊？</div><div class="vword">' + shown(q) + '</div><div class="vqq">' + esc(q.zh) + '</div>', o: o4.map(esc), ot: o4, gl: gl1(q), az: q.zh, ae: q.en, why: '🧠 主詞 ＝ 句子 的 頭（誰？）＝ ' + W[0][0].replace(/'/g, '’') + '（' + W[0][1] + '）' });
+    const o5 = [W[1][0], W[0][0], W[2][0], en1(W.slice(0, 2))].map(x => x.replace(/'/g, '’'));
+    add(s, { t: '<div class="vask">❤️ 動詞（是？做 什麼？）是 哪 一塊？</div><div class="vword">' + shown(q) + '</div><div class="vqq">' + esc(q.zh) + '</div>', o: o5.map(esc), ot: o5, gl: gl1(q), az: q.zh, ae: q.en, why: '❤️ 動詞 ＝ ' + W[1][0].replace(/'/g, '’') + '（' + W[1][1] + '）＝ ' + vtyp }); });
+  /* 填 動詞：每 一題 的 錯 選項 都 不 能 剛好 也 對（He can fish. 是 對 的 ➜ 不 放 can）*/
+  const FILL = [[P.colF, ['is', 'likes', 'can', 'have'], '＝ 是：牠 是 什麼 顏色 ➜ is'], [P.lk, ['likes', 'like', 'is', 'have'], 'He／She ＋ 動作 ➜ 加 小 尾巴 s ＝ likes'],
+    [P.like, ['like', 'likes', 'is', 'can'], 'I／We ＋ 動作 ➜ 不 加 s ＝ like'], [P.have, ['have', 'is', 'can', 'likes'], '動作：養 ＝ have'], [P.cn, ['can', 'likes', 'is', 'have'], 'can（會）＝ 🤝 幫手，後面 的 動作 不 加 s']];
+  FILL.forEach(([L, opts, why]) => L.filter((x, j) => j % 2 === 0).forEach(q => { const W = q.W, ans = W[1][0];
+    const shownQ = esc(W[0][0]).replace(/'/g, '’') + ' ____ ' + esc(W[2][0]) + q.en.slice(-1);
+    add(v, { t: '<div class="vask">✏️ 選 對 的 動詞 填 進去</div><div class="vword">' + blank(shownQ) + '</div><div class="vqq">' + esc(q.zh) + '</div>', o: opts.map(esc), ot: opts, gl: gl1(q), az: q.zh, ae: q.en, why }); if (opts[0] !== ans) ERR.push('r2v 答案 不對：' + q.en); }));
+  const NO = { 1: x => [x, x.replace(/^a /, ''), x.replace(/^a /, '') + 's', x.replace(/^a /, 'a ') + 's'], 2: x => /^two /.test(x) ? [x, x.replace(/s$/, ''), 'a ' + x.replace(/^two /, '').replace(/s$/, ''), 'a ' + x.replace(/^two /, '')] : [x, x.replace(/s$/, ''), 'a ' + x.replace(/s$/, ''), 'a ' + x],
+    3: x => [x, x + 's', 'a ' + x.replace(/^\w+ /, ''), x.replace(/^\w+ /, '')] };
+  SD.nouns.forEach(q => { const o = NO[q.k](q.en); if (new Set(o).size < 4) { ERR.push('r2v 名詞 選項 重複：' + q.en); return; }
+    add(v, { t: '<div class="vask">🧮 一個？很多個？選 對 的 英文</div><div class="vword">' + esc(q.W[0][1]) + '</div>', o: o.map(esc), ot: o, gl: [{ au: aud(q.en), t: [[q.en, q.W[0][1].replace(/ /g, '')]] }], az: q.W[0][1], ae: q.en, why: q.why }); });
+  return { s, v }; }
 function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) => { if (qs.length >= 4) T[g].push({ k, nm, sec, qs, css: css || '' }); };
   const a = g3l34(), f3 = g3fin(), f4 = g4fin(), ph = phon(), S3 = '📗 三年級 第三、四課', S4 = '📘 四年級 第三、四課', SF = '🏁 期末 25 題 闖關', SP = '🔤 自然發音 Phonics Master';
   /* 第七十八次：📗 三年級 第三課（照 學習 順序）——三、四年級 的 班 都 放 */
@@ -386,6 +411,7 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   T[4].push({ k: 'dg', nm: '🔓 拖曳 解碼：中文 放到 英文 字 下面（第三、四課）', sec: SD, qs: dragTopic('g4l34', 'g4l34/audio'), css: DGCSS, tmin: 30 });
   T[4].push({ k: 'rd', nm: '📖 短文：讀 一小段 ➜ 回答（第三、四課）', sec: SD, qs: passTopic(), css: PSCSS, tmin: 30 });
   { const r2 = r2Topic(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2m', '🎮 Review 2 25 題 闖關 題目（看 圖、縮寫、填空）', r2.vis); add(4, SR, 'r2l', '🎧 Review 2 聽力：兩人 聽 同 一句 ➜ 選 圖（一回 10 題）', r2.lis); }
+  { const r2s = r2SecretTopics(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2s', '🧩 句子 的 秘密：找 🧠 主詞、❤️ 動詞', r2s.s); add(4, SR, 'r2v', '🧩 句子 的 秘密：填 動詞（是／動作／can）＋ 一個／很多個', r2s.v); }   /* 2026-12-10 第九十九次 */
   /* 第七十次：自然發音 嚴禁 考 意思 ➜ 看字 找圖、課本 單字 找圖 拿掉；換成 老師 准 的 考法 */
   const pl = phonL(), SL = '🎧 聽力（同 一句）';
   { const Z = abcTopics(), SZ = '🔤 字母 的 聲音 A～Z（9 個 遊戲 ✕ 🟢 基礎／🔵 進階）'; [3, 4].forEach(g => Object.keys(Z).forEach(k => add(g, SZ, k, Z[k].nm, Z[k].qs, AZCSS))); }

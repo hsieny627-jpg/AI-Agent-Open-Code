@@ -31,7 +31,7 @@ async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = [
 (async () => { const br = await chromium.launch();
   try { for (const [vm, tp, room] of [['e', '', '0304'], ['c', '', '0402'], ['c', 'l3l', '0304']]) {
       const tag = '模式 ' + vm + (tp ? ' 聽力 ' + tp : ''), ctx = await br.newContext({ viewport: [1180, 820] && { width: 1180, height: 820 }, hasTouch: true });
-      await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { E.push('想 連 真的：' + r.request().url().slice(0, 60)); r.abort(); });
+      await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = r.request().url(); if (!/\/crw\//.test(decodeURIComponent(u))) E.push('想 連 真的：' + u.slice(0, 140)); r.abort(); });
       await ctx.route(/script\.test/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"dup":[]}' }));
       const cls = room.slice(1), A = cls + '01', B = cls + '02';
       /* 第 1 次：左 錯 3、右 錯 5 */

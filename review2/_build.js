@@ -52,7 +52,7 @@ const pk = (arr, n, seed, not) => { const a = arr.filter(x => (not || []).indexO
 const art = (p) => (p === 'fish' || p === 'goldfish' ? { a: '一條' } : null);
 const fb = (rows, z, why, fp) => ({ ft: rows, fe: rows.map(r => r.en).join(' '), fz: z, why, fp: fp || '' });
 const ZP = p => GL[p], ZL = k => GL[k] || GL[k.split(' ').pop()], ZC = k => k === 'play ball' ? '玩 球' : GL[k];
-const Q = { A: [], B: [], C: [], D: [], H: [], E: [], V: [], L: [], G: [] };
+const Q = { A: [], B: [], C: [], D: [], H: [], E: [], V: [], L: [], G: [], N: [], T: [], W: [], S: [], U: [] };   /* 第九十九次：N T W S 接 在 後面（題號 不 變）*/
 /* A 🎧 聽 I have a ___. ➜ 選 寵物 圖 */
 PETS6.concat(PETX).forEach((p, k) => { const en = 'I have a ' + p + '.';
   Q.A.push(Object.assign({ ty: 'A', ask: '🎧 聽 ➜ 選 對 的 圖', lis: en, pics: 1, o: ['p_' + p].concat(pk(PETS6.concat(PETX), 3, k + 1, [p, p === 'puppy' ? 'dog' : p === 'dog' ? 'puppy' : p === 'kitten' ? 'cat' : p === 'cat' ? 'kitten' : '']).map(x => 'p_' + x)) },
@@ -99,7 +99,37 @@ LKS.slice(0, 8).forEach((k, n) => { const s = n % 2 ? 'He' : 'She', d = pk(LKS, 
 [['{He} likes apples.', ['會', '球']], ['{She} can swim.', ['喜歡', '跑步']], ['{I} have a rabbit.', ['喜歡', '烏龜']], ['{Her} name is Coco.', ['我的', '顏色']], ['{He} can fly.', ['養', '游泳']], ['{She} likes bones.', ['會', '蛋']]].forEach(([en, d]) => {
   const r = R(en), ans = r.t.filter(t => t.z).map(t => t.z), zz = r.t.filter(t => t.z).map(t => t.z).join(' ') + '。';
   Q.G.push(Object.assign({ ty: 'G', ask: '🔓 解碼：把 中文 方塊 放到 英文 字 的 正下方', dec: r, ans, pool: ans.concat(d), sec: 40 }, fb([r], zz, '一個 字 一個 字 對：' + r.t.filter(t => t.z).map(t => (t.e || t.p) + ' ＝ ' + t.z).join('、')))); });
-const QUOTA = { A: 3, B: 3, C: 3, D: 3, H: 3, E: 2, V: 3, L: 3, G: 2 };
+/* ════ 2026-12-10 第九十九次 第 5 點（老師：25 題 要 平均 有 聽、說、讀、寫、句子 結構、兩種 動詞、名詞 分類）════
+   🎧 聽 4（A B C L 各 1）｜🎤 說 3（S）｜👀 讀 4（D H 各 2）｜✍️ 寫 4（W）｜🧩 句子 結構 4（E 1、T 2、G 1）｜❤️ 兩種 動詞 3（V：is／likes／can／have）｜🍎 名詞 分類 3（N）
+   新 題 只 用 已經 有 語音 的 句子（寫、說 都 是 原本 25 題 的 句子）；題目、選項 全 英文（說明 用 中文）。*/
+/* N 🍎 名詞：一個 ➜ 很多個 加 s；fish、milk、cheese、grass 不 加 s */
+[['apples', 'apple', 'an apple'], ['bananas', 'banana', 'a banana'], ['cookies', 'cookie', 'a cookie'], ['eggs', 'egg', 'an egg'], ['carrots', 'carrot', 'a carrot'], ['bones', 'bone', 'a bone'], ['balls', 'ball', 'a ball'], ['boxes', 'boxs', 'box']].forEach(([k, a1, a2], n) => { const s = LKS.indexOf(k) % 2 ? 'She' : 'He', p = PETS6[n % 6];   /* 主詞 跟 B 題 一樣（有 語音）*/
+  Q.N.push(Object.assign({ ty: 'N', ask: '🍎 名詞：喜歡 的 東西 ＝ 很多個（加 s）', pic: 'lk_' + p + '_' + k, q: s + ' likes ______.', o3: 1, o: [k, a1, a2] }, fb([R('{' + s + '} likes ' + k + '.')], '牠 喜歡 ' + ZL(k) + '。', k + ' ＝ 很多個 ' + ZL(k) + '（' + (k === 'boxes' ? 'box ＋ es' : a1 + ' ＋ s') + '）'))); });
+[['fish', 'fishs', 'a fishs'], ['milk', 'milks', 'a milks'], ['cheese', 'cheeses', 'a cheeses'], ['grass', 'grasses', 'a grasses']].forEach(([k, a1, a2], n) => { const s = LKS.indexOf(k) % 2 ? 'She' : 'He', p = ['cat', 'cat', 'mouse', 'rabbit'][n];
+  Q.N.push(Object.assign({ ty: 'N', ask: '🍎 名詞：' + k + ' 很多 的 時候 也 一樣（不 加 s）', pic: 'lk_' + p + '_' + k, q: s + ' likes ______.', o3: 1, o: [k, a1, a2] }, fb([R('{' + s + '} likes ' + k + '.')], '牠 喜歡 ' + ZL(k) + '。', k + ' 很多 的 時候 也 是 ' + k + '（不 加 s）'))); });
+/* T 🧩 句子 結構：🧠 主詞（頭）、❤️ 動詞（心臟）*/
+[['Her name is Coco.', 'Her name', ['is', 'Coco']], ['His name is Max.', 'His name', ['is', 'Max']], ['He likes bones.', 'He', ['likes', 'bones']], ['She can swim.', 'She', ['can swim', 'swim']], ['I have a rabbit.', 'I', ['have', 'a rabbit']], ['She’s white.', 'She', ['’s', 'white']]].forEach(([en, sj, d]) => {
+  Q.T.push(Object.assign({ ty: 'T', ask: '🧠 主詞 ＝ 句子 的 頭（誰？）：哪 一個？', q: en, o3: 1, o: [sj].concat(d) }, fb([R(en.replace(/^(Her|His|He|She|I)\b/, '{$1}'))], '', '🧠 主詞 ＝ ' + sj))); });
+[['He likes bones.', 'likes', ['He', 'bones']], ['She likes fish.', 'likes', ['She', 'fish']], ['I have a dog.', 'have', ['I', 'a dog']], ['Her name is Lulu.', 'is', ['Her name', 'Lulu']], ['He can run.', 'can run', ['He', 'run']], ['He’s red.', '’s', ['He', 'red']]].forEach(([en, v, d]) => {
+  Q.T.push(Object.assign({ ty: 'T', ask: '❤️ 動詞 ＝ 句子 的 心臟：哪 一個？', q: en, o3: 1, o: [v].concat(d) }, fb([R(en.replace(/^(Her|His|He|She|I)\b/, '{$1}'))], '', '❤️ 動詞 ＝ ' + v + (v === 'is' || v === '’s' ? '（＝ 是）' : v === 'can run' ? '（can ＋ 動作）' : '（動作）')))); });
+/* U（接 在 最 後面，題號 不 變）＝ V 的 be 動詞 is（兩種 動詞：is ＝ 是、likes／can／have ＝ 動作）*/
+COLS.slice(0, 5).forEach((c, n) => { const s = n % 2 ? 'He' : 'She';
+  Q.U.push(Object.assign({ ty: 'U', ask: '🧩 空格 放 哪 一個 字？', q: s + ' ______ ' + c + '.', o3: 1, o: ['is', 'likes', 'can'] }, fb([R('{' + s + '} is ' + c + '.')], '牠 是 ' + GL[c] + '。', 'is ＝ 是（be 動詞）；顏色 前面 用 is'))); });
+/* W ✍️ 寫：自己 打 空格 的 字 */
+PETS6.forEach((p, n) => Q.W.push(Object.assign({ ty: 'W', ask: '✍️ 看 圖：打 出 空格 的 字', pic: 'p_' + p, q: 'I have a ______.', typ: p, sec: 40 }, fb([R('{I} have a ' + p + '.', { z: art(p) })], '我 養 ' + (art(p) ? '一條 ' : '一隻 ') + ZP(p) + '。', p + ' ＝ ' + ZP(p)))));
+LKS.slice(0, 6).forEach((k, n) => { const s = n % 2 ? 'He' : 'She', p = PETS6[n % 6];
+  Q.W.push(Object.assign({ ty: 'W', ask: '✍️ 看 圖：打 出 空格 的 字', pic: 'lk_' + p + '_' + k, q: s + ' ______ ' + k + '.', typ: 'likes', sec: 40 }, fb([R('{' + s + '} likes ' + k + '.')], '牠 喜歡 ' + ZL(k) + '。', s + ' ＋ likes（要 加 s）'))); });
+CNS.filter(k => k.indexOf(' ') < 0).slice(0, 6).forEach((k, n) => { const s = n % 2 ? 'She' : 'He', p = PETS6[(n + 2) % 6];
+  Q.W.push(Object.assign({ ty: 'W', ask: '✍️ 看 圖：打 出 空格 的 字', pic: 'cn_' + p + '_' + k, q: s + ' can ______.', typ: k, sec: 40 }, fb([R('{' + s + '} can ' + k + '.')], '牠 會 ' + ZC(k) + '。', 'can ' + k + ' ＝ 會 ' + ZC(k)))); });
+/* S 🎤 說：看 圖＋句子 ➜ 大聲 說（沒有 麥克風 ＝ 選 一句 跟 圖 一樣 的）*/
+LKS.slice(0, 5).forEach((k, n) => { const s = n % 2 ? 'He' : 'She', p = PETS6[(n + 1) % 6], en = s + ' likes ' + k + '.', o2 = pk(LKS, 2, n + 4, [k]);
+  Q.S.push(Object.assign({ ty: 'S', ask: '🎤 看 圖：大聲 說 出 這 一句', pic: 'lk_' + p + '_' + k, spk: en, sec: 45, o: [en].concat(o2.map(x => s + ' likes ' + x + '.')), o3: 1 }, fb([R('{' + s + '} likes ' + k + '.')], '牠 喜歡 ' + ZL(k) + '。', 'likes ' + k + ' ＝ 喜歡 ' + ZL(k)))); });
+CNS.slice(0, 5).forEach((k, n) => { const s = n % 2 ? 'She' : 'He', p = PETS6[(n + 2) % 6], en = s + ' can ' + k + '.', o2 = pk(CNS, 2, n + 5, [k]);
+  Q.S.push(Object.assign({ ty: 'S', ask: '🎤 看 圖：大聲 說 出 這 一句', pic: 'cn_' + p + '_' + k, spk: en, sec: 45, o: [en].concat(o2.map(x => s + ' can ' + x + '.')), o3: 1 }, fb([R('{' + s + '} can ' + k + '.')], '牠 會 ' + ZC(k) + '。', 'can ' + k + ' ＝ 會 ' + ZC(k)))); });
+const QUOTA = { A: 1, B: 1, C: 1, L: 1, D: 2, H: 2, V: 2, U: 1, N: 3, E: 1, T: 2, G: 1, W: 4, S: 3 };
+const SKILL = { A: '🎧 聽', B: '🎧 聽', C: '🎧 聽', L: '🎧 聽', S: '🎤 說', D: '👀 讀', H: '👀 讀', W: '✍️ 寫', E: '🧩 結構', T: '🧩 結構', G: '🧩 結構', V: '❤️ 兩種 動詞', U: '❤️ 兩種 動詞', N: '🍎 名詞 分類' };
+{ const sum = {}; Object.keys(QUOTA).forEach(k => { sum[SKILL[k]] = (sum[SKILL[k]] || 0) + QUOTA[k]; }); const tot = Object.values(sum).reduce((a, b) => a + b, 0);
+  if (tot !== 25 || Object.values(sum).some(v => v < 3 || v > 4)) throw new Error('25 題 沒有 平均：' + JSON.stringify(sum)); }
 const err = []; Object.keys(QUOTA).forEach(k => { if (Q[k].length < QUOTA[k] * 2) err.push('題型 ' + k + ' 題目 太 少：' + Q[k].length);
   Q[k].forEach(q => { if (q.o && new Set(q.o).size !== q.o.length) err.push('選項 重複：' + JSON.stringify(q.o)); if (q.o && (q.o.length < 3 || q.o.length > 4)) err.push('選項 數 不對：' + JSON.stringify(q.o));
     if (q.o && !q.pics && k !== 'L' && q.o.some(o => /[一-鿿]/.test(o))) err.push('選項 有 中文：' + JSON.stringify(q.o));
@@ -132,6 +162,8 @@ o.innerHTML='<div style="font-size:clamp(34px,6vh,56px);font-weight:900;color:#F
 document.body.appendChild(o);var n=5,u='test.html?f=pre&back=2&ids='+id,go=function(){clearInterval(t);location.href=u};document.getElementById('r2pre84go').onclick=go;
 var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)e.textContent=n;if(n<=0)go()},1000)},700)})()</script>`;
 h = h.replace('</body>', () => PRE84 + '<script>' + fs.readFileSync(path.join(__dirname, '_x85.js'), 'utf8') + '</script><script>/* 🧩 句子 的 秘密 第 12 個 遊戲 ＝ ?go=g 直接 開 25 題 */if(/[?&]go=g\\b/.test(location.search))setTimeout(function(){var b=document.getElementById(\'goG\');if(b)b.click()},300);</script></body>');   /* 第八十五次 */
+/* 第九十九次：25 題 的 🎤 說 ＝ 用 寫 短文 一樣 的 錄音 計分（_rec.js）*/
+if (h.indexOf('var REC = (function') < 0) h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8') + '</script>\n</body>');
 fs.writeFileSync(ip, h);
 console.log('review2 ok：動畫 ' + S.length + ' 頁（學生 版 ' + STU.length + ' 頁）、題庫 ' + Object.keys(Q).map(k => k + ' ' + Q[k].length).join('、') + '、語音 ' + r.say + ' 句');
 require('./_andika.js')();

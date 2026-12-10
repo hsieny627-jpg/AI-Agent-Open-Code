@@ -1651,7 +1651,7 @@ function paneVS(g){var CC=SC.CLASSES[g]||[],c=G3C&&CC.indexOf(G3C)>=0?G3C:(F.g==
   var AL=ALL.filter(function(x){return kre.test(x.set)&&!x.x&&x.cls===c}).sort(function(a,b){return a.t-b.t}),P={};
   AL.forEach(function(x){var p=P[x.id]=P[x.id]||{h:[],k:0},inR=(r.from==null||x.t>=r.from)&&(r.to==null||x.t<r.to);
     if(inR){var pv=p.h.slice(-3),b0=null,b1=null;if(pv.length){b0=0;b1=0;pv.forEach(function(y){b0+=y[0];b1+=y[1]});b0/=pv.length;b1/=pv.length}
-      p.k++;p.acc=x.acc;p.gp=Math.round(+x.raw||0);p.fix=+x.fix||0;p.n=x.n;p.t=x.t;p.pr=(pv.length&&x.n>=5)?Math.round(((x.acc-b0)+(p.gp-b1))/2*10)/10:null;p.look=pv.length&&x.acc-b0>=30;p.b0=b0}
+      p.k++;if((+x.n||0)>=5)p.kk=(p.kk||0)+1;else p.sh=(p.sh||0)+1;   /* 2026-12-10 第九十九次：答 不到 5 題（老師 重新 開始、改 設定 被 中斷）不 算 1 次 */p.acc=x.acc;p.gp=Math.round(+x.raw||0);p.fix=+x.fix||0;p.n=x.n;p.t=x.t;p.pr=(pv.length&&x.n>=5)?Math.round(((x.acc-b0)+(p.gp-b1))/2*10)/10:null;p.look=pv.length&&x.acc-b0>=30;p.b0=b0}
     p.h.push([x.acc||0,Math.round(+x.raw||0)])});
   var ids=(RCLS[c]||[]).slice();Object.keys(P).forEach(function(id){if(P[id].k&&ids.indexOf(id)<0)ids.push(id)});ids.sort();
   var td=function(v,sm){return v==null?'<td>—</td>':'<td class="'+g3Col(v)+'">'+v+(sm?'<small>'+sm+'</small>':'')+'</td>'};
@@ -1661,7 +1661,7 @@ function paneVS(g){var CC=SC.CLASSES[g]||[],c=G3C&&CC.indexOf(G3C)>=0?G3C:(F.g==
     '<div class="g3sw">'+CC.map(function(x){return '<button data-g3c="'+x+'" class="'+(x===c?'on':'')+'" style="border-color:'+ccol(x)+'">'+esc(SC.cname(x))+'</button>'}).join('')+'</div>'+
     '<div class="vslg"><span class="vsl1">⚠️ 突然 高 30 分</span> ＝ 這一次 💯 比 自己 平常 高 30 分 以上 ➜ <b>請 老師 看一下</b>（可能 偷看、被 告訴，也 可能 真的 進步；不 扣分、不 公開）<br><span class="vsl2">🚀 進步 35%</span> ＝ 這一班 這一次 進步 最多 的 前 5 名（跟 自己 最近 3 次 的 平均 比）<br>點 名字 ＝ 成績卡（錯題）</div>'+
     '<div class="g3w"><table class="g3t"><tr><th>號碼</th><th>姓名</th><th><b>💯</b>正確率</th><th><b>⚡</b>正確＋速度</th><th><b>📈</b>跟 自己 比</th><th><b>✨</b>學會 了</th><th><b>⚠️</b>請 看一下</th><th><b>🔁</b>做 了 幾 次</th></tr>';
-  ids.forEach(function(id){var p=P[id];h+='<tr><td>'+id.slice(3)+'</td><td class="nm" data-pid="'+id+'">'+esc(nm(id)||'')+(p&&p.k&&p.look?'<span class="vsl1">⚠️ 突然 高 30 分</span>':'')+(TOP5.indexOf(id)>=0?'<span class="vsl2">🚀 進步 '+P[id].pr+'%</span>':'')+'</td>'+(p&&p.k?td(p.acc,'答 '+p.n+' 題')+td(p.gp)+'<td>'+(p.pr==null?'<small>第一次／答 不到 5 題</small>':(p.pr>0?'＋':'')+p.pr)+'</td><td>'+p.fix+'</td><td>'+(p.look?'<b style="color:#FFB020">⚠️ 請 看一下</b><small>突然 高 '+Math.round(p.acc-p.b0)+' 分</small>':'')+'</td><td>'+p.k+'</td>':'<td>—</td><td>—</td><td>—</td><td>—</td><td></td><td>—</td>')+'</tr>'});
+  ids.forEach(function(id){var p=P[id];h+='<tr><td>'+id.slice(3)+'</td><td class="nm" data-pid="'+id+'">'+esc(nm(id)||'')+(p&&p.k&&p.look?'<span class="vsl1">⚠️ 突然 高 30 分</span>':'')+(TOP5.indexOf(id)>=0?'<span class="vsl2">🚀 進步 '+P[id].pr+'%</span>':'')+'</td>'+(p&&p.k?td(p.acc,'答 '+p.n+' 題')+td(p.gp)+'<td>'+(p.pr==null?'<small>第一次／答 不到 5 題</small>':(p.pr>0?'＋':'')+p.pr)+'</td><td>'+p.fix+'</td><td>'+(p.look?'<b style="color:#FFB020">⚠️ 請 看一下</b><small>突然 高 '+Math.round(p.acc-p.b0)+' 分</small>':'')+'</td><td>'+(p.kk||0)+(p.sh?'<small>另外 '+p.sh+' 次 被 中斷（不到 5 題）</small>':'')+'</td>':'<td>—</td><td>—</td><td>—</td><td>—</td><td></td><td>—</td>')+'</tr>'});
   h+='</table></div>';if(!AL.length)h+='<div class="note">這一班 還沒有 人 做「⚔️ 左右 對戰」（在〔⚡ 現場任務 大螢幕〕開）。</div>';return h}
 /* ══ 2026-10-30 第三十四次 第 11 點（老師：〔課堂複習〕主題 太多 看不懂 ➜ 照 建議）══
    先 選〔三年級〕〔四年級〕➜ 三張 大卡：⚡ 期中 挑戰（上課：25／50、新 25／新 50）、🏠 25 題 闖關（回家：h25）、🎮 期中複習 遊戲（三年級 複習＋課堂複習 1～3／四年級 複習 12 種）；

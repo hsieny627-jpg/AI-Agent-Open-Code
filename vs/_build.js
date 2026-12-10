@@ -45,6 +45,41 @@ const stripT = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]
 Object.keys(TLIST).forEach(g => TLIST[g].forEach(x => { if (/^o/.test(x.k)) throw new Error('⚔️ 主題 不 可以 o 開頭：' + x.k); if (('vs-o' + x.k).length > 16) throw new Error('⚔️ 主題 名字 太 長（vs-o' + x.k + ' > 16）'); }));
 fs.writeFileSync(path.join(TDIR, 'list.json'), JSON.stringify(TLIST));
 const CSS = `
+
+/* 2026-12-10 第九十九次：⚔️ 5 種 新 玩法 */
+.vh.pm .vq.pmhide{display:none}
+.vpmq{font-size:clamp(20px,3.2vh,30px);font-weight:800;color:#FFD24A;text-align:center;margin:4px 0}.vpmq small{display:block;color:#fff;font-weight:700;font-size:.85em;opacity:.9}
+.vpond,.vsky{position:relative;flex:1;min-height:clamp(240px,42vh,460px);border-radius:24px;overflow:hidden}
+.vpond{background:radial-gradient(ellipse at 50% 110%,#3B1C7A 0,#170C3E 60%,#0B0624 100%);box-shadow:inset 0 0 40px rgba(124,92,255,.5)}
+.vpond .vdrg{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:clamp(54px,9vh,90px);filter:drop-shadow(0 0 14px #FF6A3D);animation:vdrg 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes vdrg{50%{transform:translateX(-50%) translateY(-8px) scale(1.06)}}
+.vb.vstar{position:absolute;width:46%;min-height:64px;padding:10px 12px;border-radius:999px;background:linear-gradient(135deg,#FFF6C8,#FFD24A);color:#1B1640;border:4px solid #FFF;box-shadow:0 0 22px rgba(255,210,74,.8);font-size:clamp(18px,2.8vh,28px);animation:vfl 3.2s ease-in-out infinite}
+.vstar.s0{left:3%;top:6%}.vstar.s1{right:3%;top:22%;animation-delay:-.8s}.vstar.s2{left:3%;top:44%;animation-delay:-1.6s}.vstar.s3{right:3%;top:58%;animation-delay:-2.4s}
+.vstar::before{content:'⭐';margin-right:6px}
+@keyframes vfl{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-8px)}50%{transform:translate(-4px,6px)}75%{transform:translate(-8px,-4px)}}
+.vsky{background:linear-gradient(#5FB4FF,#B9E3FF 70%,#E9F7FF)}
+.vb.vbal{position:absolute;bottom:-30%;width:44%;min-height:72px;padding:12px 10px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;color:#fff;border:3px solid rgba(255,255,255,.85);font-size:clamp(18px,2.7vh,27px);text-shadow:0 2px 3px rgba(0,0,0,.35);animation:vbal 7s linear infinite;animation-delay:calc(-1 * var(--d))}
+.vb.vbal::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:40px;background:rgba(0,0,0,.35)}
+.vbal.b0{left:4%;background:radial-gradient(circle at 30% 30%,#FF8FB1,#E0245E)}.vbal.b1{right:4%;background:radial-gradient(circle at 30% 30%,#9DE7FF,#1E88E5)}.vbal.b2{left:28%;background:radial-gradient(circle at 30% 30%,#B8F5A0,#2E9D3A)}.vbal.b3{right:28%;background:radial-gradient(circle at 30% 30%,#FFE08A,#E08A00)}
+@keyframes vbal{0%{bottom:-30%}100%{bottom:110%}}
+.vsky:hover .vbal,.vbal.lock,.vbal.ok,.vbal.no,.vbal.dim{animation-play-state:paused}
+.vtf{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.vtfc{background:#fff;color:#1B1640;border-radius:22px;padding:18px;text-align:center;font-size:clamp(24px,4vh,40px);font-weight:800;box-shadow:0 0 0 5px #FFD24A,0 0 30px rgba(255,210,74,.7);animation:vzap .5s ease-out}
+@keyframes vzap{0%{transform:scale(.6);filter:brightness(3)}100%{transform:scale(1)}}
+.vtfb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vb.vyes,.vb.vno{min-height:clamp(90px,15vh,150px);font-size:clamp(40px,7vh,70px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:22px}
+.vb.vyes small,.vb.vno small{font-size:clamp(18px,2.6vh,26px)}.vb.vyes{background:#E8FFF1;color:#14803F}.vb.vno{background:#FFECEC;color:#C62828}
+.vspot{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.vsen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#fff;border-radius:22px;padding:16px;font-size:clamp(24px,4vh,40px);font-weight:800;color:#1B1640}
+.vsw{font:inherit;color:inherit;background:#F1EEFF;border:3px solid #C9BEFF;border-radius:14px;padding:4px 12px;min-height:56px;cursor:pointer}.vsw.p{background:none;border:0;padding:4px 0}
+.vsw.hit{background:#FFE0E0;border-color:#E53935;text-decoration:line-through;text-decoration-color:#E53935}.vsw.miss{background:#eee;border-color:#999}
+.vfix{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:vzap .4s}.vfix .vfxq{grid-column:1/-1;text-align:center;color:#FFD24A;font-weight:800;font-size:clamp(20px,3vh,28px)}
+.vtrain{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.vcars{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:linear-gradient(#2A1E66,#170C3E);border-radius:22px;padding:16px 12px;border-bottom:8px solid #8B7BD8}
+.vcar{font:inherit;font-size:clamp(22px,3.6vh,36px);font-weight:800;min-height:64px;padding:6px 14px;border-radius:14px 14px 8px 8px;background:linear-gradient(#fff,#E8E2FF);color:#1B1640;border:3px solid #7C5CFF;box-shadow:0 6px 0 #3D2B99;cursor:pointer;transition:transform .2s}
+.vcar.sel{background:#FFD24A;border-color:#fff;transform:translateY(-8px)}.vcar.sw{animation:vzap .35s}
+.vloco{font-size:clamp(40px,6vh,60px)}.vcars.go{animation:vgo 1s ease-in forwards}@keyframes vgo{100%{transform:translateX(30%);opacity:.3}}
+.vb.vgo{min-height:72px;font-size:clamp(22px,3.4vh,32px);background:linear-gradient(#FFE27A,#FFB800);color:#1B1640;border-radius:20px;text-align:center}
 @font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format('woff2');font-weight:700}
 :root{--bg:#120B33;--l:#2F6BFF;--r:#FF4F8B;--gold:#FFD24A;--ok:#2BB673;--no:#FF5A5A;--card:#FFFFFF;--ink:#1B1640}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;-webkit-text-size-adjust:100%}

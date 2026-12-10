@@ -59,7 +59,7 @@ function crShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Ma
 function crStart(){var m=$('#crmsg');if(!crGr()){m.textContent='請 先 選 班';return}var gs=crGs().map(function(g){return g[0]}).filter(function(id){return CRS.gs.indexOf(id)>=0});
   if(!gs.length&&!crX()){m.textContent='② 請 選 遊戲';return}if(crX())CRS.m='self';if(!LDB.on()){m.textContent='📶 現場任務 還沒 設定 Firebase';return}
   var deck=[];if(CRS.m==='sync')gs.forEach(function(id){var B=CD().B[CRS.set][id]||[];crShuf(B.map(function(_,i){return i})).slice(0,8).forEach(function(i){deck.push([id,i])})});
-  var cfg={on:1,t:Date.now(),set:CRS.set,gs:gs,m:CRS.m,q:CRS.m==='sync'?0:-1,deck:deck};if(crX()){cfg.d=crMin()*60000;cfg.left=cfg.d;cfg.fin=0}if(CRS.set==='az')cfg.as=CRS.as||25;if(CRS.set==='pm')cfg.pk=CRS.pk||'srA';if(CRS.set==='vs'){cfg.vm=CRS.vm==='c'?'c':'e';cfg.qs=CRS.vqs||15;cfg.tp=CRS.vtp||'';cfg.tg=vsTg()}H.code=LV.room(H.cls);m.textContent='⏳ 開始 中…';
+  var cfg={on:1,t:Date.now(),set:CRS.set,gs:gs,m:CRS.m,q:CRS.m==='sync'?0:-1,deck:deck};if(crX()){cfg.d=crMin()*60000;cfg.left=cfg.d;cfg.fin=0}if(CRS.set==='az')cfg.as=CRS.as||25;if(CRS.set==='pm')cfg.pk=CRS.pk||'srA';if(CRS.set==='vs'){cfg.vm=CRS.vm==='c'?'c':'e';cfg.qs=CRS.vqs||15;cfg.tp=CRS.vtp||'';cfg.tg=vsTg();cfg.pm=CRS.vpm||''}H.code=LV.room(H.cls);m.textContent='⏳ 開始 中…';
   if(crX()&&!crLW()&&CRS.set!=='c25'&&CRS.set!=='l34'&&CRS.set!=='pm'&&CRS.set!=='vs'&&crMin()<=10&&!CRS.qgDone){m.textContent='⏳ 找 這一班 最常 錯 的 3 關…';crQG(function(qg){CRS.qgDone=1;crStart();CRS.qgDone=0},1);return}if(crX()&&!crLW()&&CRS.set!=='c25'&&CRS.set!=='l34'&&CRS.set!=='pm'&&CRS.set!=='vs'&&crMin()<=10){cfg.qk=1;cfg.qg=CRS.qg||[]}   /* 第三十八次 C44 ④ B：5／8／10 分鐘 ＝ ⚡ 快速 模式 */
   LDB.must('PUT','rooms/'+H.code+'/cr',cfg,6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}CRS.cfg=cfg;CRS.ended=0;CRS.rv=false;CRS.ans={};CRS.crp={};CRS.lbp={};CRS.t0=Date.now();crPrevB();crRun();scr('hcrr');crPoll();if(cfg.d)crTick()})}
 function crPoll(){if(CRS.stop)CRS.stop();var room=H.code,cfg=CRS.cfg;if(!cfg)return;
@@ -262,11 +262,16 @@ function vsBox(){var m=CRS.vm==='c'?'c':'e',qs=CRS.vqs||15,g=String(H.cls||'').c
   var sec={};TL.forEach(function(x){(sec[x.sec]=sec[x.sec]||[]).push(x)});
   return '<div class="sbox crxb"><h2><b class="sn">2</b> ⚔️ 左右 對戰：選 模式</h2><div class="vsmode">'+D.map(function(x){return '<button data-vsm="'+x[0]+'" class="vsmb'+(m===x[0]?' on':'')+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><em>'+x[3]+'</em></button>'}).join('')+'</div>'+
    '<div class="note big2">兩 人 一台 iPad：左半 ＝ 坐 左邊 的 人、右半 ＝ 坐 右邊 的 人（也 可以 一個 人）。兩 人 都 答完 才 公布；答錯 的 題目 等一下 換 一題 再 考（答對 ＝ ✨ 學會 了）。<br>🏆 全班 排行榜：💯 正確率，一樣 再 比 ⚡ 正確＋速度。🚀 進步 排行榜：跟 自己 最近 3 次 的 平均 比。</div></div>'+
-   '<div class="sbox"><h2><b class="sn">3</b> 📚 題目：哪 一個 主題</h2><div class="row vtgr">'+[3,4].map(function(n){return '<button data-vtg="'+n+'" class="crmin vtgb'+(tg===n?' on':'')+'">'+(n===3?'三':'四')+'年級 的 題目'+(n===g?'':'')+'</button>'}).join('')+(tg!==g?'<span class="vtgn">⚠ 這一班 是 '+(g===3?'三':'四')+'年級，現在 玩 '+(tg===3?'三':'四')+'年級 的 題目</span>':'')+'</div><label class="crq">🔎<input id="vsq" type="search" placeholder="搜尋 主題（例：第三課、期末）" value="'+esc(CRS.vq||'')+'" autocomplete="off"></label><div class="vstp" id="vstp"><button data-vtp="" class="vtpb vtp0'+(tp===''?' on':'')+'"><b>⚔️ 左右 對戰 專用 題</b><small>同 一個 句型 只 換 一個 字（建議）</small></button>'+
+   vpmBox()+'<div class="sbox"><h2><b class="sn">4</b> 📚 題目：哪 一個 主題</h2><div class="row vtgr">'+[3,4].map(function(n){return '<button data-vtg="'+n+'" class="crmin vtgb'+(tg===n?' on':'')+'">'+(n===3?'三':'四')+'年級 的 題目'+(n===g?'':'')+'</button>'}).join('')+(tg!==g?'<span class="vtgn">⚠ 這一班 是 '+(g===3?'三':'四')+'年級，現在 玩 '+(tg===3?'三':'四')+'年級 的 題目</span>':'')+'</div><label class="crq">🔎<input id="vsq" type="search" placeholder="搜尋 主題（例：第三課、期末）" value="'+esc(CRS.vq||'')+'" autocomplete="off"></label><div class="vstp" id="vstp"><button data-vtp="" class="vtpb vtp0'+(tp===''?' on':'')+'"><b>⚔️ 左右 對戰 專用 題</b><small>同 一個 句型 只 換 一個 字（建議）</small></button>'+
      Object.keys(sec).map(function(s0){return '<div class="vtps"><span>'+esc(s0)+'</span>'+sec[s0].map(function(x){return '<button data-vtp="'+esc(x.k)+'" class="vtpb'+(tp===x.k?' on':'')+'">'+esc(x.nm)+'<small>'+x.n+' 題</small></button>'}).join('')+'</div>'}).join('')+
      '<div class="note">🎧 聽力題 不 放（兩 人 一台，同時 放 聲音 會 互相 干擾）。</div></div></div>'+
-   '<div class="sbox"><h2><b class="sn">4</b> ⏱ 每一題 幾 秒</h2><div class="row">'+[10,12,15,20,25].map(function(n){return '<button data-vqs="'+n+'" class="crmin'+(qs===n?' on':'')+'">'+n+' 秒</button>'}).join('')+'</div></div>'+
-   '<div class="sbox"><h2><b class="sn">5</b> ⏱ 整個 任務 限時 幾 分鐘</h2><div class="row">'+[5,8,10,15].map(function(n){return '<button data-crmin="'+n+'" class="crmin'+(crMin()===n?' on':'')+'">'+n+' 分鐘</button>'}).join('')+'</div></div>'}
+   '<div class="sbox"><h2><b class="sn">5</b> ⏱ 每一題 幾 秒</h2><div class="row">'+[10,12,15,20,25].map(function(n){return '<button data-vqs="'+n+'" class="crmin'+(qs===n?' on':'')+'">'+n+' 秒</button>'}).join('')+'</div></div>'+
+   '<div class="sbox"><h2><b class="sn">6</b> ⏱ 整個 任務 限時 幾 分鐘</h2><div class="row">'+[5,8,10,15].map(function(n){return '<button data-crmin="'+n+'" class="crmin'+(crMin()===n?' on':'')+'">'+n+' 分鐘</button>'}).join('')+'</div></div>'}
+/* 2026-12-10 第九十九次（老師：明天 8:20 三、四年級 用 ⚔️ 5 種 新 遊戲 模式）＝ 第七十二次 E 計畫 A（先 選 主題 再 選 玩法；四選一 留著）＋B（每 回合 自動 換）。
+   同 一套 題目、計分、答錯頁；平板 vs/_vs.js PMS 依 cfg.pm 畫。題目 不 適合 的（沒有 英文 句子）自動 改 🐉。*/
+var VPM=[['','🅰 四選一（原本）','點 A B C D'],['dragon','🐉 魔龍 撈星','星星 在 魔龍 池 裡 飄，點 對 的 那 一顆'],['tf','⚡ 閃電 真假','只 出現 一個 答案：⭕ 對 還是 ❌ 不對？'],['spot','🔍 找碴 大師','句子 裡 有 一個 字 錯 了：① 點 錯 的 字 ➜ ② 選 對 的'],['train','🚂 句子 列車','車廂（字）亂 了：點 兩節 交換 ➜〔🚂 開車〕'],['balloon','🎈 魔法 氣球','答案 寫 在 往上 飄 的 氣球 上，點 對 的'],['auto','🔀 每 回合 自動 換','5 種 新 玩法 輪流（建議：最 新鮮）']];
+function vpmBox(){var pm=CRS.vpm||'';return '<div class="sbox"><h2><b class="sn">3</b> 🎮 玩法</h2><div class="vpmg">'+VPM.map(function(x){return '<button data-vpm="'+x[0]+'" class="vpmb'+(pm===x[0]?' on':'')+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join('')+'</div><div class="note">同 一套 題目、同 一套 計分（💯 正確率＋⚡ 速度）；只 換「怎麼 作答」。🔍／🚂 要 有 英文 句子 才 能 玩：那 一題 不 適合 ＝ 自動 換 成 另 一種（🔍 ↔ 🚂），都 不 適合 ＝ 🐉。</div></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vpm]');if(b){CRS.vpm=b.getAttribute('data-vpm');crDraw()}});
 /* 第七十二次 D：⚔️ 主題 搜尋（名字＋分類 名字；空白 不算）*/
 function vsqApply(){var q=String(CRS.vq||'').replace(/\s+/g,'').toLowerCase();[].forEach.call(document.querySelectorAll('#vstp .vtps'),function(g){var sn=g.firstChild?g.firstChild.textContent:'',n=0;
   [].forEach.call(g.querySelectorAll('.vtpb'),function(b){var ok=!q||(sn+b.textContent).replace(/\s+/g,'').toLowerCase().indexOf(q)>=0;b.hidden=!ok;if(ok)n++});g.hidden=!n})}
@@ -356,3 +361,22 @@ function fdFind(q){q=String(q).replace(/\s+/g,'').toLowerCase();if(!q)return '';
   return hit.length?'<div class="fdsh">🔎 找到 '+hit.length+' 個</div><div class="fdtg">'+hit.join('')+'</div>':'<div class="fdhint">🔎 找不到「'+esc(FDS.q)+'」：換 一個 字 試試看</div>'}
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='fdq'){FDS.q=e.target.value;var r=$('#fdres'),p=$('#fdpan');if(r)r.innerHTML=fdFind(FDS.q);if(p)p.hidden=!!FDS.q}});
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-sk]');if(b){FDS.o='c';FDS.q=''}},true);
+/* ══ 2026-12-10 第九十九次 第 4 點（老師：現場任務 每 一個 步驟、每 一頁 都 要〔前一頁〕〔後一頁〕〔回 設定 首頁〕）══
+   每 一頁 最 上面 一排 三顆（設定 首頁 只有 按了〔⬅ 前一頁〕回來 時 出現〔後一頁 ➡〕；放 在 那 一頁 裡面、不 蓋住 任何 東西；任務 進行 中 ＝ 左上角 固定；密碼 頁、設定 首頁 不 出現）：
+   ⬅ 前一頁 ＝ 回到 剛剛 那 一頁（記 走過 的 頁）；任務 進行 中（#hcrr）＝ 跟〔⬅ 回 上一頁〕一樣：先 問「這一場 先 結束？」再 回 這一套 的 設定。
+   後一頁 ➡ ＝ 按了 前一頁 以後 再 回去（沒有 後一頁 ＝ 灰色 按不了）。
+   🏠 回 設定 首頁 ＝ 選 班級、選 任務 的 那 一頁；任務 還 在 進行 ＝ 先 問、確定 才 結束。*/
+(function(){var BK=[],FW=[],nav=0,old=scr;
+  scr=function(id){var cur=H.scr;if(!nav&&cur&&cur!==id&&cur!=='hpw'){BK.push(cur);if(BK.length>30)BK.shift();FW=[]}if(id==='hset'||id==='hpw'){BK=[];if(!nav)FW=[]}old(id);navDraw()};
+  window.scr=scr;
+  function run(){var c=CRS.cfg;return H.scr==='hcrr'&&c&&c.on&&!c.fin&&!CRS.ended}
+  function navDraw(){var b=document.getElementById('lvnav');if(!b){b=document.createElement('div');b.id='lvnav';b.innerHTML='<button id="hnvP">⬅ 前一頁</button><button id="hnvN">後一頁 ➡</button><button id="hnvH">🏠 回 設定 首頁</button>';document.body.appendChild(b)}
+    var id=H.scr,fx=id==='hcrr',w=fx?document.body:document.getElementById(id);b.hidden=!id||id==='hpw'||(id==='hset'&&!FW.length);b.classList.toggle('fx',fx);if(w&&!b.hidden&&b.parentNode!==w){if(fx)w.appendChild(b);else w.insertBefore(b,w.firstChild)}document.getElementById('hnvP').disabled=!BK.length&&id!=='hcrr'&&id!=='hcr';document.getElementById('hnvN').disabled=!FW.length}
+  window.hnavDraw=navDraw;
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#lvnav button');if(!t||t.disabled)return;e.stopPropagation();var id=H.scr;
+    if(t.id==='hnvH'){if(run()&&!(window.__CRPREVOK||confirm('這一場 還 在 進行。\n回 設定 首頁 ＝ 先 結束 這一場（已經 答 的 題目 都 會 記 成績）。\n確定 嗎？')))return;
+      if(id==='hcrr'){var ok0=window.__CRPREVOK;window.__CRPREVOK=1;crPrev();window.__CRPREVOK=ok0}FW=[];nav=1;setDraw();scr('hset');nav=0;return}
+    if(t.id==='hnvP'){if(id==='hcrr'){var b0=BK.slice();crPrev();if(H.scr!=='hcrr'){BK=b0.filter(function(x){return x!=='hcr'});FW=[];navDraw()}return}
+      var p=BK.pop();if(!p){p='hset'}FW.push(id);nav=1;if(p==='hset')setDraw();if(p==='hcr')crDraw();scr(p);nav=0;return}
+    if(t.id==='hnvN'){var n2=FW.pop();if(!n2)return;if(n2==='hcrr'&&!CRS.cfg){FW=[];navDraw();return}BK.push(id);nav=1;scr(n2);nav=0}},true);
+  setTimeout(navDraw,0);setInterval(function(){var b=document.getElementById('lvnav');if(!b||!b.isConnected||(H.scr!=='hcrr'&&b.parentNode!==document.getElementById(H.scr)))navDraw()},400)})();
