@@ -1,5 +1,13 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
+## 2026-12-10 第九十七次：〔🔍〕不 干擾＋答錯頁 點 字（老師 甲）
+| 項目 | 做法 |
+|---|---|
+| 〔🔍〕縮小 變淡 | `_wpzoom.js`：32px 細線 放大鏡、透明度 0.38、沒有 框、在 字 的 右上角 外面；**點 了 那 個 字 才 亮 4 秒**（`.wpz.on`）；自然發音 字卡 40px |
+| 答錯頁 點 字 | 新 **`_wrongzoom.js`** `inject(html, 檔案)`：平常 看不到 〔🔍〕；點 答錯頁 的 字（唸）以後 旁邊 出現 金色〔🔍〕5 秒 ➜ 秒懂 頁（點 字母 ＝ 那 個 聲音）。字 ＝ `_zy.js`＋`phonics/_book.js`（`node lesson/_wrongzoom.js` 產生 `_zyall.js`）。接 在：sentences 遊戲、review1 遊戲、g3mid、midterm、vs、live 平板、`_lib.js`（g3l34／g4l34／g3l3／g4l3／review2）、review2/secret.html |
+| hat | `phonics/au/az_hat.mp3` ＝ 老師 錄音 |
+量測 `node lesson/_verify_95z.js`（366）、`node lesson/_verify_97w.js`（360）、`node score/_verify_94t.js`（39）。
+
 ## 2026-12-10 第九十六次 E：〔🔍〕秒懂 頁（老師 1 乙、2 甲）— 計畫 `review2/2026-12-10_第九十六次_計畫.md`
 | 項目 | 做法 |
 |---|---|

@@ -81,6 +81,8 @@
         ty: { tot: P[i].ty, ln: ty }, sp: { tot: P[i].sp, ln: sp } };
       LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2d/' + id + '/' + now.toString(36), JSON.parse(JSON.stringify(d)));
       try { localStorage.setItem('r2st:' + id, String(now)); } catch (e) {} }); };
+  /* 🧩 句子 的 秘密：記 下 自己 的 短文（⑬ 我 的 短文 三色 秀、⑩ 記憶 翻牌 用）*/
+  var _send2 = window.sendAll; window.sendAll = function (r) { _send2(r); try { var my = JSON.stringify(lines().map(function (x) { return x.en; })); ST.ids.forEach(function (id) { localStorage.setItem('r2my:' + id, my); }); localStorage.setItem('r2my:last', my); } catch (e) {} };
   /* 📸 寵物 照片（取代 畫 的 圖）：照片 由 作品 的 seed 決定（每 個 作品 不 一樣），顏色 ＝ 光暈＋外框 */
   var art0 = window.artSVG;   /* 還 沒有 真實 照片 的 寵物 ＝ 用 原本 網站 畫 的 圖 */
   window.artSVG = function (c, o) { o = o || {}; var L = (D.PH || {})[c.pet] || [], f = L.length ? L[(o.seed || 1) % L.length] : null;
