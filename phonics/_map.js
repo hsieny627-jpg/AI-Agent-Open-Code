@@ -456,7 +456,7 @@ const TAILON=false;   /* 第六十一次 老師 2-(2)：〔👂 聽 最後 的 �
 function m3Rime(y){if(!y||y.c==='無')return null;const cd=codeOf(y.o,y.v,y.c).split('-').slice(1).join('-'),rc='0-'+cd;return AV.has(rc)&&!BDS.has(rc)?rc:null}
 /* 點 字母 ＝ 唸 那個 字母 的 聲音＋發光（看 ➜ 讀 公布 答案 以前 也 可以）*/
 function ckSay(row,spec){if(!row)return;const S=parse(spec),cks=qsa(row,'.ck');let k=0;for(const B of S)for(const b of B)for(const c of b.ch){const el=cks[k++];if(!el)continue;const a=c.sil||b.type==='g'?null:(c.au||auOf(c.t,b.coda));if(!a)continue;el.style.cursor='pointer';el.onclick=ev=>{ev.stopPropagation();el.classList.add('on');say(a).then(()=>el.classList.remove('on'))}}}
-function m3Opts(y,k){const L=m2List(k).filter(x=>x!==y[k]),near=L.filter(x=>x[0]===y[k][0]||x.slice(-1)===y[k].slice(-1)),far=L.filter(x=>near.indexOf(x)<0);
+function m3Opts(y,k){/* 第一百零五次 字尾 甲：字尾 b／p、d／t、g／k（ck）雙胞胎 不 一起 當 選項 */const vt=x=>String(x).replace(/(ck|[bdgpkt])$/,(m,c,o,s)=>/n$/.test(s.slice(0,o))&&/[gk]/.test(m)?m:({b:'p',d:'t',g:'k',ck:'k'})[m]||m);const L=m2List(k).filter(x=>x!==y[k]&&!(k==='c'&&vt(x)===vt(y[k]))),near=L.filter(x=>x[0]===y[k][0]||x.slice(-1)===y[k].slice(-1)),far=L.filter(x=>near.indexOf(x)<0);
   return SH([y[k]].concat(SH(near).concat(SH(far)).filter(x=>{const T=Object.assign({},y);T[k]=x;return MAPC.ok(T.o,T.v,T.c)&&(k!=='v'||!/_e$/.test(x)===!/_e$/.test(y.v))}).slice(0,5)))}
 function m3Part(k,val,y){/* 一塊 的 聲音：照 方框 的 字母 一個 一個 唸 */const T=Object.assign({},y);T[k]=val;const sp=specOfMap(T.o,T.v,T.c),S=parse(sp)[0];let i=k==='o'?0:k==='v'?(T.o?1:0):(T.o?2:1);const b=S[i];return b?b.ch.map(c=>c.sil?null:auOf(c.t,b.coda)).filter(Boolean):[]}
 async function m3SayParts(a){const me=++TOK;for(const f of a){if(me!==TOK)return;await sayW(f,me)}}
@@ -510,5 +510,5 @@ function m3How(){capAni(M3K==='spell'?{cap:'🧱 聲音 積木：聽到 一個 �
 {const cur=M3?3:M2?2:1,nv=H('div','vnav','<a class="vbtn'+(cur===1?' cur':'')+'" href="map.html#map">🗺️ 拼音 地圖</a><a class="vbtn'+(cur===2?' cur':'')+'" href="map2.html#map">🆕 新版（▲▼ 直接 換）</a><a class="vbtn'+(cur===3?' cur':'')+'" href="map3.html">🧱 聲音 積木 拼字台</a><a class="vbtn hm" href="index.html">🔤 自然發音 首頁</a><a class="vbtn hm" href="../index.html">🏠 總首頁</a>');
   if(M2||M3)document.body.insertBefore(nv,document.body.firstChild);else{const sm=$('#s_map');nv.id='mnav';nv.hidden=TAB!=='map';sm.parentNode.insertBefore(nv,sm)}}
 if(M3){document.body.classList.add('m3');$('#m3').hidden=false;qsa(document,'main>.scr').forEach(e=>e.hidden=true);if($('#tabs'))$('#tabs').style.display='none';m3New();if(!LS.g('m3intro',0)&&!FAST){LS.s('m3intro',1);m3How()}}
-window.PHM={STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start,QW,GM,q25Seq,MAPC};
+window.PHM={pracPool,m3Opts,STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start,QW,GM,q25Seq,MAPC};
 })();

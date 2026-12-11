@@ -184,17 +184,20 @@ function phonL() { const PH = require('../phonics/_ph.js'), W = require('../phon
   const SAME = { c: 'kq', k: 'cq', ck: 'ckq' };
   /* 第七十四次（老師）：th（無聲）、s、z 只 差 這 一個 聲音 的 字 ＝ 不 同時 當 聽力 選項 */
   const TWN = x => String(x).replace(/th|ss|zz|s|z/g, '§'), TWC = (a, b) => a !== b && TWN(a) === TWN(b);
+  /* 2026-12-11 第一百零五次 老師 字尾 甲：字尾 b／p、d／t、g／k（ck）雙胞胎 不 同時 當 聽力 選項（bad／bat、bag／back；ng／nk 不算）*/
+  const VTN = x => String(x).replace(/(ck|[bdgpkt])$/, (m, c, o, s) => /n$/.test(s.slice(0, o)) && /[gk]/.test(m) ? m : ({ b: 'p', d: 't', g: 'k', ck: 'k' })[m] || m), VTW = (a, b) => a !== b && VTN(a) === VTN(b);
   const words = W.map(x => x[0]).filter(parts);
   const l1 = [], l3 = [], zp = [];
   words.forEach((w, wi) => { const p = parts(w), au = auOf(w), zh = W[wi][1];
-    const one = words.filter(x => x !== w && !TWC(x, w) && (q => [q.i === p.i, q.v === p.v, q.e === p.e].filter(Boolean).length === 2)(parts(x)));
-    const same = words.filter(x => x !== w && !TWC(x, w) && one.indexOf(x) < 0 && parts(x).v === p.v);
+    const one = words.filter(x => x !== w && !TWC(x, w) && !VTW(x, w) && (q => [q.i === p.i, q.v === p.v, q.e === p.e].filter(Boolean).length === 2)(parts(x)));
+    const same = words.filter(x => x !== w && !TWC(x, w) && !VTW(x, w) && one.indexOf(x) < 0 && parts(x).v === p.v);
     let d = pickN(one, 3); d = d.concat(pickN(same, 3 - d.length));
     const G = [{ au: [au, .9], t: [[w, zh]] }];
     if (d.length === 3) l1.push(mk({ t: '<div class="vask">🎧 聽 ➜ 選 你 聽到 的 字</div><div class="vlsn">🔊 🔊</div>', o: [w].concat(d).map(esc), ot: [w].concat(d), ls: 1, gl: G, az: w + '（' + zh + '）', ae: w, why: '再 聽 一次：' + w, i: l1.length }));
     /* (3) 字首／字中／字尾 字母：一個 字 輪流 考 一個 位置 */
     const pos = ['i', 'v', 'e'][wi % 3], ans = p[pos], nm = { i: '字首', v: '字中', e: '字尾' }[pos];
-    const cand = (CF[ans] || '').split('').filter(x => x !== ans && (SAME[ans] || '').indexOf(x) < 0 && !(pos === 'e' && x === 'h'));
+    const cand = (CF[ans] || '').split('').filter(x => x !== ans && (SAME[ans] || '').indexOf(x) < 0 && !(pos === 'e' && (x === 'h' || VTW(x, ans))));
+    if (pos === 'e') 'mnsdgtbx'.split('').forEach(x => { if (cand.length < 3 && x !== ans && cand.indexOf(x) < 0 && !VTW(x, ans)) cand.push(x); });   /* 第一百零五次：拿掉 雙胞胎 以後 不夠 3 個 ＝ 補 聽得 清楚 的（題號 不 變）*/
     const opts = [ans].concat(cand.slice(0, 3));
     const shown = (pos === 'i' ? '<u class="vbl"></u>' : esc(p.i)) + (pos === 'v' ? '<u class="vbl"></u>' : '<i>' + p.v + '</i>') + (pos === 'e' ? '<u class="vbl"></u>' : esc(p.e));
     if (opts.length === 4) l3.push(mk({ t: '<div class="vask">🎧 聽 ➜ 選 ' + nm + ' 的 字母</div><div class="vword">' + shown + '</div>', o: opts.map(esc), ot: opts, ls: 1, gl: G, az: w + '：' + nm + ' ＝ ' + ans, ae: w,
@@ -294,6 +297,8 @@ function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 
   const tok = s => { const r = []; s = s === '0' ? '' : s; while (s) { const m = /^(ch|sh|th|dh|ng|ks|kw|dj)/.exec(s); const k = m && !(m[1] === 'ng' && false) ? m[1] : s[0]; r.push(k); s = s.slice(k.length); } return r; };
   const zyOf = c => { const [o, v, d] = c.split('-'); return tok(o).concat([v], tok((d || '').replace(/^nk$/, 'ngk'))).filter(Boolean).map(zt).join(' '); };
   const TWN = x => String(x).replace(/th|ss|zz|s|z/g, '§'), TWC = (a, b) => a !== b && TWN(a) === TWN(b);
+  /* 2026-12-11 第一百零五次 老師 字尾 甲：字尾 b／p、d／t、g／k（ck）雙胞胎 不 同時 當 聽力 選項（bad／bat、bag／back；ng／nk 不算）*/
+  const VTN = x => String(x).replace(/(ck|[bdgpkt])$/, (m, c, o, s) => /n$/.test(s.slice(0, o)) && /[gk]/.test(m) ? m : ({ b: 'p', d: 't', g: 'k', ck: 'k' })[m] || m), VTW = (a, b) => a !== b && VTN(a) === VTN(b);
   const SAY = '<div class="vlsn">🔊 🔊</div>', T = {};
   /* ── 🔤 44 音 10 關（phonics/_snd.js GS）✕ 🟢 基礎（注音＋小 KK＋拼法）／🔵 進階（只有 拼法）── */
   const TSZ = ['th', 's', 'z'], conf = (a, b) => a === b || (TSZ.indexOf(a.k) >= 0 && TSZ.indexOf(b.k) >= 0) || a.sp.some(s => b.sp.indexOf(s) >= 0) || zt(a.t) === zt(b.t);
@@ -313,7 +318,7 @@ function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 
   /* ── 🗺️ 拼音 地圖 8 階段（live/_cr_host.js PMS 的 順序）：聽 ➜ 選 字 ── */
   const has = c => fs.existsSync(path.join(ROOT, 'phonics', 'au', c + '.mp3'));
   const QW = Q.filter(x => has(x.c)), sim = (a, b) => (a.c.split('-')[0] === b.c.split('-')[0]) + (a.vc === b.vc) + (a.c.split('-')[2] === b.c.split('-')[2]) + (a.v === b.v) * .5;
-  const pickW = (x, n, pool, pref) => { const c = SH((pool || QW).filter(y => y.w !== x.w && y.c !== x.c && !TWC(y.c, x.c) && (!pref || pref(y)))).sort((p, q) => sim(q, x) - sim(p, x)), out = [];
+  const pickW = (x, n, pool, pref) => { const c = SH((pool || QW).filter(y => y.w !== x.w && y.c !== x.c && !TWC(y.c, x.c) && !VTW(y.w, x.w) && (!pref || pref(y)))).sort((p, q) => sim(q, x) - sim(p, x)), out = [];
     for (const y of c) { if (out.length >= n) break; if (out.every(z => z.c !== y.c && !TWC(z.c, y.c))) out.push(y); } return out; };
   const wq = (x, d, ask, ix, extra) => mk({ t: '<div class="vask">' + (ask || '🎧 聽 ➜ 選 你 聽到 的 字') + '</div>' + SAY, o: [x.w].concat(d.map(y => y.w)).map(esc), ot: [x.w].concat(d.map(y => y.w)), ls: 1, gl: [{ au: AU(x.c), t: [[x.w, zyOf(x.c)]] }],
     az: x.w + ' 聽 起來 ＝ ' + zyOf(x.c) + (extra || ''), ae: x.w, why: '再 聽 一次：' + x.w + '（' + zyOf(x.c) + '）', i: ix });
