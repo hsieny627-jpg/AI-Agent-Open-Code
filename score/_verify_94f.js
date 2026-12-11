@@ -52,7 +52,7 @@ const mk = (id, t, sec, ok1) => ({ id, g: 3, cls: id.slice(0, 3), seat: +id.slic
     ok(r.grown, W + '：長條 沒有 長 出來');
     ok(r.none, W + '：6 號 沒 做 沒有 寫「還 沒 做」');
     await p.click('[data-vhelp]'); await p.waitForTimeout(200);
-    ok(/16:00/.test(await p.textContent('.vHlp')) && /77\.5/.test(await p.textContent('.vHlp')), W + '：〔❓ 怎麼 算〕沒有 時間 規則 或 例子');
+    ok(/16:00/.test(await p.textContent('.vHlp')) && /81/.test(await p.textContent('.vHlp')), W + '：〔❓ 怎麼 算〕沒有 時間 規則 或 例子');
     await p.click('[data-vso="tot"]'); await p.waitForTimeout(300);
     const tots = await p.$$eval('.vRow .vTot', a => a.map(e => parseFloat(e.textContent) || -1));
     ok(tots.every((v, i) => !i || tots[i - 1] >= v), W + '：照 總平均 排 不對 ' + tots);
