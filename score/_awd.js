@@ -46,7 +46,8 @@ function AWDSRC() {
     function r() { sd = (sd + 0x6D2B79F5) >>> 0; var t = sd; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
     try { if (AC && !window.__AWDMUTE) { ctx = new AC(); out = ctx.createGain(); out.gain.value = .55; var comp = ctx.createDynamicsCompressor(); out.connect(comp); comp.connect(ctx.destination); if (ctx.state === 'suspended') ctx.resume(); } } catch (e) { ctx = null; }
     var SC = [[0, 2, 4, 5, 7, 9, 11], [0, 2, 4, 5, 7, 9, 10], [0, 2, 4, 6, 7, 9, 11]][Math.floor(r() * 3)], root = 48 + Math.floor(r() * 12), bpm = 88 + Math.floor(r() * 38), beat = 60 / bpm;
-    var PR = [[0, 5, 3, 4], [0, 3, 4, 0], [0, 4, 5, 3], [5, 3, 0, 4], [0, 2, 3, 4], [0, 5, 1, 4]][Math.floor(r() * 6)], LW = ['sawtooth', 'square', 'triangle'][Math.floor(r() * 3)], PW = ['sawtooth', 'triangle'][Math.floor(r() * 2)];
+    var pi = Math.floor(r() * 6), li = Math.floor(r() * 3), mlast = ls('awd_mlast') || ''; if (mlast.charAt(0) === String(pi)) pi = (pi + 1 + Math.floor(r() * 5)) % 6; if (mlast.charAt(1) === String(li)) li = (li + 1 + Math.floor(r() * 2)) % 3; ls('awd_mlast', '' + pi + li);   /* 第一百零四次：和弦 進行、主旋律 音色 跟 上一場 都 不 一樣 */
+    var PR = [[0, 5, 3, 4], [0, 3, 4, 0], [0, 4, 5, 3], [5, 3, 0, 4], [0, 2, 3, 4], [0, 5, 1, 4]][pi], LW = ['sawtooth', 'square', 'triangle'][li], PW = ['sawtooth', 'triangle'][Math.floor(r() * 2)];
     var MOT = [0, 1, 2, 3, 4, 5].map(function () { return Math.floor(r() * 5); }), det = 4 + Math.floor(r() * 10);
     M.info = { root: root, bpm: bpm, pr: PR, lw: LW, mot: MOT.join('') };
     function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
@@ -130,7 +131,12 @@ function AWDSRC() {
   A.stop = function (host) { if (!host) return; var S = host._aw; if (S) { S.gen++; S.tm.forEach(clearTimeout); S.tm = []; if (S.pt) S.pt.stop(); if (S.bg) S.bg.stop(); } if (A.M) { A.M.stop(); A.M = null; } host._aw = null; host.classList.remove('awd'); host.innerHTML = ''; };
   A.skip = function (host) { var S = host && host._aw; if (!S || S.fin) return; S.gen++; S.tm.forEach(clearTimeout); S.tm = []; [].forEach.call(host.querySelectorAll('.awgrp'), function (g) { g.classList.add('seat', 'shown'); }); finale(host, S, 1); };
   A.play = function (host, data, opt) { A.stop(host); opt = opt || {};
-    var last = +(ls('awd_last') || -1), ti = rnd(A.TH.length); if (ti === last) ti = (ti + 1 + rnd(A.TH.length - 1)) % A.TH.length; ls('awd_last', String(ti)); var th = A.TH[ti];
+    /* 2026-12-11 第一百零四次 老師 9：每 一次 完全 不同 ＝ 最近 5 場 用過 的 主題 都 不 再 用（10 個 主題 輪 一圈 才 會 回來）*/
+    /* 抽籤 袋：10 個 主題 全部 輪 過 一次 才 重來；新 一袋 最近 5 場 用過 的 排 在 最 後面 ＝ 任何 連續 6 場 都 不 重複 */
+    var NT = A.TH.length, keep = Math.min(5, NT - 1), hist = [], bag = []; try { hist = JSON.parse(ls('awd_hist') || '[]'); bag = JSON.parse(ls('awd_bag') || '[]'); } catch (e) {} if (!Array.isArray(hist)) hist = []; if (!Array.isArray(bag)) bag = [];
+    bag = bag.filter(function (i) { return i >= 0 && i < NT; });
+    if (!bag.length) { var rec = hist.slice(-keep), fr = shuf(A.TH.map(function (_, i) { return i; }).filter(function (i) { return rec.indexOf(i) < 0; })); bag = fr.concat(rec.filter(function (i) { return i < NT; })); }
+    var ti = bag.shift(); hist.push(ti); ls('awd_hist', JSON.stringify(hist.slice(-keep))); ls('awd_bag', JSON.stringify(bag)); ls('awd_last', String(ti)); var th = A.TH[ti];
     var fx = shuf(A.FX.map(function (f) { return f[0]; })), sh = A.SH(), K = (window.__AWDFAST ? .05 : 1) * .62;   /* 2026-11-17 第五十七次 第 2 點（老師）：節奏 更 緊湊 ＝ 全部 時間 ✕ 0.62（約 60 秒 ➜ 37 秒）*/
     var S = { gen: 1, tm: [], th: th, fx: fx, fin: 0, rows: data.rows || [], data: data, opt: opt }; host._aw = S;
     host.className = (host.className.replace(/\bawd\b|\bno-\w\b|\bth-\w+/g, '') + ' awd th-' + th.k).trim(); ['h', 'p', 'w'].forEach(function (k) { if (!sh[k]) host.classList.add('no-' + k); });

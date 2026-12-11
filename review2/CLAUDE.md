@@ -1,5 +1,14 @@
 # 🐾 四年級 Review 2「About My Pet」（review2/）— 規格（接手 的 Claude 先 讀完）
 
+## 2026-12-11 第一百零四次（先讀 這一節）— 計畫＋判斷＋還沒做 `2026-12-11_第一百零四次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 背誦 提醒 | 「😊 寫得 很 棒！請 背 你 的 短文。」、按鈕〔🏅 請背 短文〕（`_rc102.js`）|
+| 句子 的 秘密 三年級 | `_secret_build.js` `SCORE3`：網址 `?live=03…` ＝ `SCG=3`（成績 `g3gm_r2-s…`）；`live/_build.js` 三年級 CRD 也 有 `r2s` |
+| 🏁 25 題 闖關 | `_secret.js` `GAMES[15]`：遊戲 1～9 每 個 2～3 題 洗 在一起（`q.__g`），`next()` 每 題 用 `GAMES[q.__g]` 的 ask／play／sec；成績 `g?gm_r2-s15`；現場任務 選單 第 12 個（`live/_cr_host.js` R2SG）|
+| 量測 | `node review2/_verify_104.js`（三年級 25 題 做完 送 25 題、四年級 SCG 4）、`node review2/_verify_103b.js`、`node live/_verify_73.js`（304 也 有、12 個）|
+| 人物 介紹 He’s／She’s | 老師 檔案 存 在 `ref/人物介紹_HeShe/`；還 沒 做（計畫 檔 B'）|
+
 ## 2026-12-10 第一百零三次（先讀 這一節）— 計畫＋判斷＋還沒做 `2026-12-10_第一百零三次_計畫.md`
 | 項目 | 做法 |
 |---|---|

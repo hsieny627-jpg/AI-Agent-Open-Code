@@ -79,6 +79,9 @@ const gdesc = { 1: '頭、心臟 拖 進 戰士', 2: '主詞、be、動作 刷 �
 const PH = (() => { const c = JSON.parse(fs.readFileSync(path.join(__dirname, 'ph', 'credits.json'), 'utf8')), o = {}; Object.keys(c).forEach(k => { if (c[k][0]) o[k] = c[k][0].f; }); return o; })();
 const SSD = { scenes, pool, nouns, story, distract, Z, gdesc, ph: PH };
 const SCORE = require('../score/_client.js').home(4, '../', 'school');
+/* 第一百零四次 老師 3(1)：三年級 也 可以 在 ⚡ 現場任務 玩（網址 ?live=03xx ＝ 三年級：登入 三年級 的 號碼、成績 g3gm_r2-s…）*/
+const SCORE3 = SCORE.replace('var SCG=4,', "var SCG=/[?&]live=03/.test(location.search)?3:4,");
+if (SCORE3 === SCORE) throw new Error('SCG 換不掉');
 const REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8');
 let html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>🧩 句子 的 秘密｜Review 2</title>
 <style>${fs.readFileSync(path.join(__dirname, '_secret.css'), 'utf8')}</style></head><body><script>window.SCNOPW=1</script>
@@ -91,7 +94,7 @@ let html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><met
 <section class="scr" id="game"><div class="gbar"><button class="cb" id="gH">🧩 選單</button><span id="gT"></span><span class="qn" id="gN"></span><span class="sc" id="gS"></span></div><div class="tbar"><i id="gTm"></i></div><div class="gask" id="gA"></div><div id="gst"></div></section>
 <section class="scr" id="end"><div class="endc" id="endc"></div></section>
 <div id="fb"></div>
-${SCORE}
+${SCORE3}
 <script src="st/aud.js"></script><script src="ss/aud.js"></script>
 <script>${REC}</script>
 <script>window.SSD=${JSON.stringify(SSD)};</script>

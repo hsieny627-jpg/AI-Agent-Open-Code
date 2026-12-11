@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>秒懂英語互動學習動畫（5 大主題全重點＋10 題進階闖關升級版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #05070D;
+    --bg-card: #111625;
+    --bg-card-2: #182036;
+    --border-subtle: #263352;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --cyan: #22D3EE;
+    --cyan-bg: rgba(34, 211, 238, 0.14);
+    --yellow: #FACC15;
+    --yellow-bg: rgba(250, 204, 21, 0.14);
+    --orange: #FB923C;
+    --orange-bg: rgba(251, 146, 60, 0.14);
+    --emerald: #34D399;
+    --emerald-bg: rgba(52, 211, 153, 0.14);
+    --coral: #FB7185;
+    --coral-bg: rgba(251, 113, 133, 0.14);
+    --purple: #A78BFA;
+    --purple-bg: rgba(167, 139, 250, 0.16);
+    --font-en: 'Andika', 'Comic Sans MS', sans-serif;
+    --font-zh: 'BiauKai', 'DFKai-SB', '標楷體', 'Kaiti TC', serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-zh);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  .en {
+    font-family: var(--font-en);
+    letter-spacing: 0.02em;
+  }
+
+  /* ==================== HEADER & TOOLBAR ==================== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(5, 7, 13, 0.94);
+    border-bottom: 1.5px solid var(--border-subtle);
+    padding: 10px 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0891B2, #E11D48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .brand p {
+    margin: 2px 0 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    min-height: 48px;
+    border: 1.5px solid var(--border-subtle);
+    background: var(--bg-card-2);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.96rem;
+    font-family: var(--font-zh);
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn:active { transform: scale(0.96); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0284C7, #7C3AED);
+    border-color: var(--cyan);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.25);
+  }
+
+  .btn-emerald {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .btn-yellow {
+    background: rgba(250, 204, 21, 0.18);
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+
+  .btn-active {
+    background: #0F766E;
+    border-color: var(--emerald);
+    color: #fff;
+  }
+
+  /* Soundwave indicator */
+  .wave-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 20px;
+    padding: 0 4px;
+  }
+
+  .wave-bar {
+    width: 3.5px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--cyan);
+    transition: height 0.15s ease;
+  }
+
+  .speaking .wave-bar {
+    animation: waveDance 0.55s infinite ease-in-out alternate;
+  }
+  .speaking .wave-bar:nth-child(2) { animation-delay: 0.12s; background: var(--emerald); }
+  .speaking .wave-bar:nth-child(3) { animation-delay: 0.24s; background: var(--yellow); }
+  .speaking .wave-bar:nth-child(4) { animation-delay: 0.36s; background: var(--coral); }
+
+  @keyframes waveDance {
+    0% { height: 5px; }
+    100% { height: 20px; }
+  }
+
+  /* ==================== CHAPTER TABS ==================== */
+  .chapter-nav {
+    max-width: 1120px;
+    margin: 14px auto 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .chapter-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-subtle);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-family: var(--font-zh);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn .num {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #1E293B;
+    color: #CBD5E1;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-en);
+    font-size: 0.85rem;
+  }
+
+  .tab-btn.active {
+    background: #162344;
+    border-color: var(--cyan);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
+  }
+
+  .tab-btn.active .num {
+    background: var(--cyan);
+    color: #05070D;
+  }
+
+  /* ==================== AUTOPLAY BANNER ==================== */
+  .autoplay-bar {
+    max-width: 1120px;
+    margin: 12px auto 0 auto;
+    padding: 0 16px;
+    display: none;
+  }
+  .autoplay-bar.show { display: block; }
+
+  .autoplay-inner {
+    background: linear-gradient(90deg, rgba(8, 145, 178, 0.24), rgba(124, 58, 237, 0.24));
+    border: 1.5px solid var(--cyan);
+    border-radius: 16px;
+    padding: 12px 16px;
+  }
+
+  .autoplay-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .autoplay-text {
+    font-size: 1.05rem;
+    color: #E0F2FE;
+    font-weight: 700;
+  }
+
+  .autoplay-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .autoplay-controls .btn {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--yellow), var(--coral));
+    transition: width 0.35s ease;
+  }
+
+  /* ==================== MAIN LAYOUT ==================== */
+  main {
+    max-width: 1120px;
+    margin: 16px auto 48px auto;
+    padding: 0 16px;
+  }
+
+  .chapter {
+    display: none;
+    animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .chapter.active { display: block; }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    margin: 0 0 6px 0;
+    font-size: 1.42rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .section-sub {
+    margin: 0 0 16px 0;
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+
+  /* ==================== CHAPTER 1: CONTRACTION & FORMULA ==================== */
+  .contraction-lab {
+    background: #0A0F1D;
+    border: 1.5px solid var(--cyan);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .contraction-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-en);
+    font-size: 2.5rem;
+    font-weight: 700;
+    min-height: 76px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  .morph-word {
+    display: inline-flex;
+    align-items: baseline;
+    padding: 6px 18px;
+    border-radius: 14px;
+    background: #141C31;
+    border: 2px solid var(--border-subtle);
+  }
+
+  .letter-i {
+    display: inline-block;
+    color: var(--coral);
+    transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 30px;
+    overflow: hidden;
+  }
+
+  .letter-i.vanish {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.2);
+    max-width: 0;
+  }
+
+  .fly-apos {
+    display: inline-block;
+    color: var(--yellow);
+    text-shadow: 0 0 16px rgba(250, 204, 21, 0.85);
+    opacity: 0;
+    transform: translateY(-34px) scale(2);
+    max-width: 0;
+    overflow: hidden;
+    transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .fly-apos.land {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    max-width: 24px;
+  }
+
+  .formula-stage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 740px) { .formula-stage { grid-template-columns: 1fr; } }
+
+  .brick {
+    background: #0A0F1D;
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.25s ease;
+  }
+  .brick:active { transform: scale(0.97); }
+  .brick.pop { animation: brickPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  @keyframes brickPop {
+    0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .brick-tag {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+
+  .brick-en {
+    font-family: var(--font-en);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 4px 0;
+  }
+
+  .brick-zh { font-size: 1.05rem; color: #CBD5E1; }
+
+  .full-sentence-box {
+    background: #080C17;
+    border: 2px dashed var(--cyan);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .full-sentence-en {
+    font-family: var(--font-en);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+
+  .laser-hi {
+    display: inline-block;
+    color: var(--yellow);
+    background: rgba(250, 204, 21, 0.24);
+    border: 1px solid var(--yellow);
+    border-radius: 6px;
+    padding: 0 4px;
+    animation: laserPulse 1.3s infinite;
+  }
+
+  @keyframes laserPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 6px rgba(250, 204, 21, 0.4); }
+    50% { transform: scale(1.12); box-shadow: 0 0 16px rgba(250, 204, 21, 0.85); }
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  @media (max-width: 760px) { .rules-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .rule-chip {
+    background: var(--bg-card-2);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .rule-chip.lit {
+    border-color: var(--yellow);
+    background: var(--yellow-bg);
+    transform: translateY(-2px);
+  }
+  .rule-chip h4 { margin: 0 0 4px 0; color: var(--yellow); font-size: 1.05rem; }
+  .rule-chip p { margin: 0; font-size: 0.92rem; color: #E2E8F0; }
+
+  /* ==================== CHAPTER 2: CAMERA FOCUS DECODER ==================== */
+  .lens-group-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .lens-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 16px;
+    align-items: center;
+  }
+  @media (max-width: 780px) { .lens-layout { grid-template-columns: 1fr; } }
+
+  .camera-viewport {
+    background: radial-gradient(circle at center, #13243E 0%, #05070D 74%);
+    border: 2px solid var(--emerald);
+    border-radius: 20px;
+    height: 290px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 16px;
+  }
+
+  .lens-ring {
+    position: absolute;
+    border: 2px dashed rgba(52, 211, 153, 0.55);
+    border-radius: 50%;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+
+  .lens-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: var(--emerald);
+    border-style: solid;
+  }
+  .lc-tl { top: 14px; left: 14px; border-width: 3px 0 0 3px; }
+  .lc-tr { top: 14px; right: 14px; border-width: 3px 3px 0 0; }
+  .lc-bl { bottom: 14px; left: 14px; border-width: 0 0 3px 3px; }
+  .lc-br { bottom: 14px; right: 14px; border-width: 0 3px 3px 0; }
+
+  .lens-mode-pill {
+    position: absolute;
+    top: 14px;
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid var(--emerald);
+    color: var(--emerald);
+    padding: 4px 14px;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .lens-word-big {
+    font-family: var(--font-en);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--emerald);
+    z-index: 2;
+  }
+
+  .lens-zh-big {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    z-index: 2;
+  }
+
+  .lens-slogan {
+    margin-top: 10px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--yellow);
+    font-size: 1rem;
+    font-weight: 700;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .lens-detail-box {
+    background: var(--bg-card-2);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .lens-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .word-pill {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-subtle);
+    background: #0A0F1D;
+    color: #E2E8F0;
+    font-family: var(--font-en);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .word-pill.active-app {
+    background: var(--emerald-bg);
+    border-color: var(--emerald);
+    color: var(--emerald);
+    transform: translateY(-2px);
+  }
+
+  /* ==================== CHAPTER 3: RUSSELL RADAR ==================== */
+  .radar-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 840px) { .radar-layout { grid-template-columns: 1fr; } }
+
+  .radar-box {
+    background: #080C17;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 12px;
+  }
+
+  .radar-canvas {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    background:
+      linear-gradient(to right, rgba(251, 113, 133, 0.07), rgba(52, 211, 153, 0.08)),
+      radial-gradient(circle at center, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+    background-size: 100% 100%, 26px 26px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .axis-h { position: absolute; top: 50%; left: 0; right: 0; height: 1.5px; background: rgba(148, 163, 184, 0.45); }
+  .axis-v { position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: rgba(148, 163, 184, 0.45); }
+
+  .axis-label {
+    position: absolute;
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: rgba(5, 7, 13, 0.88);
+    padding: 2px 8px;
+    border-radius: 6px;
+    z-index: 1;
+  }
+
+  .emo-dot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1.5px solid #475569;
+    background: #111625;
+    color: #E2E8F0;
+    font-family: var(--font-en);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    z-index: 2;
+    white-space: nowrap;
+  }
+
+  .emo-dot.selected {
+    background: var(--yellow);
+    color: #05070D;
+    border-color: #fff;
+    transform: translate(-50%, -50%) scale(1.2);
+    z-index: 20;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.75);
+  }
+
+  .meter-bar {
+    height: 12px;
+    background: #1E293B;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 6px 0 12px 0;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .synonym-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 820px) { .synonym-cards { grid-template-columns: 1fr; } }
+
+  .syn-card {
+    background: #0A0F1D;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .syn-card h4 { margin: 0 0 8px 0; font-size: 1.08rem; }
+  .syn-card p { margin: 0; font-size: 0.94rem; color: #CBD5E1; }
+
+  /* ==================== CHAPTER 4: DECK & SLOT MACHINE ==================== */
+  .slot-machine {
+    background: linear-gradient(135deg, #111834, #1E1130);
+    border: 2px solid var(--purple);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .slot-reels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+  @media (max-width: 680px) { .slot-reels { grid-template-columns: 1fr; } }
+
+  .reel {
+    background: #05070D;
+    border: 2px solid #3B4B75;
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    min-height: 94px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .reel.spinning { border-color: var(--yellow); animation: reelShake 0.12s infinite alternate; }
+  @keyframes reelShake { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 760px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .char-card {
+    background: #0A0F1D;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .char-card.he-card { border-left: 5px solid var(--cyan); }
+  .char-card.she-card { border-left: 5px solid var(--coral); }
+
+  .char-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .anime-tag {
+    font-size: 0.84rem;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: #1E293B;
+    color: #E2E8F0;
+  }
+
+  .char-sent-en {
+    font-family: var(--font-en);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .char-sent-zh { font-size: 0.96rem; color: var(--text-muted); }
+
+  /* ==================== CHAPTER 5: PADLET GUIDE + 10-Q QUIZ ==================== */
+  .padlet-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 780px) { .padlet-steps { grid-template-columns: repeat(2, 1fr); } }
+
+  .p-step {
+    background: #0A0F1D;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .p-step-num {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    margin-bottom: 6px;
+  }
+  .p-step h4 { margin: 4px 0; font-size: 1.05rem; color: #fff; }
+  .p-step p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+
+  .check-lights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(250, 204, 21, 0.08);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: #FEF08A;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Quiz Arena */
+  .quiz-arena {
+    background: #0A0F1D;
+    border: 2px solid var(--yellow);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .quiz-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 14px;
+  }
+
+  .hud-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hud-pill {
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--bg-card-2);
+    border: 1.5px solid var(--border-subtle);
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .quiz-progress-10 {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .q-cell {
+    height: 12px;
+    border-radius: 99px;
+    background: #1E293B;
+    transition: all 0.25s ease;
+  }
+  .q-cell.current { background: var(--yellow); box-shadow: 0 0 10px rgba(250, 204, 21, 0.7); }
+  .q-cell.right { background: var(--emerald); }
+  .q-cell.wrong { background: var(--coral); }
+
+  .quiz-stage-box {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .bug-box {
+    background: rgba(251, 113, 133, 0.12);
+    border: 1.5px dashed var(--coral);
+    border-radius: 14px;
+    padding: 14px;
+    margin: 12px 0;
+    font-family: var(--font-en);
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: #FFE4E6;
+    text-align: center;
+  }
+
+  .clue-lights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .clue-tag {
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: var(--orange-bg);
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .quiz-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .quiz-options-grid.single-col { grid-template-columns: 1fr; }
+  @media (max-width: 640px) { .quiz-options-grid { grid-template-columns: 1fr; } }
+
+  .q-opt {
+    min-height: 54px;
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-subtle);
+    background: #0A0F1D;
+    color: #fff;
+    font-family: var(--font-en);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--cyan); background: #142038; }
+  .q-opt.correct { border-color: var(--emerald); background: rgba(52, 211, 153, 0.22); color: #ECFDF5; }
+  .q-opt.wrong { border-color: var(--coral); background: rgba(251, 113, 133, 0.22); color: #FFF1F2; }
+
+  .typing-area {
+    margin-top: 14px;
+    background: #080C17;
+    border: 1.5px solid var(--cyan);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .typing-input {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border-subtle);
+    background: #111625;
+    color: #fff;
+    font-family: var(--font-en);
+    font-size: 1.25rem;
+    font-weight: 700;
+    outline: none;
+  }
+  .typing-input:focus { border-color: var(--cyan); }
+
+  .char-diff-preview {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #111625;
+    font-family: var(--font-en);
+    font-size: 1.2rem;
+    font-weight: 700;
+    min-height: 44px;
+    word-break: break-word;
+  }
+
+  .diff-ok { color: var(--emerald); }
+  .diff-err { color: var(--coral); text-decoration: underline wavy var(--coral); background: rgba(251, 113, 133, 0.2); border-radius: 3px; }
+  .diff-fix-old { color: var(--coral); text-decoration: line-through; margin-right: 8px; }
+  .diff-fix-new { color: var(--emerald); background: rgba(52, 211, 153, 0.16); padding: 2px 6px; border-radius: 6px; }
+
+  .feedback-panel {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #080C17;
+    border: 1.5px solid var(--border-subtle);
+    display: none;
+  }
+  .feedback-panel.show { display: block; animation: fadeSlideUp 0.28s ease; }
+
+  .podium-box {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #111834, #1B1230);
+    border: 2px solid var(--yellow);
+    border-radius: 18px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: #0F766E;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 1rem;
+    z-index: 120;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">He/She</div>
+      <div>
+        <h1>秒懂英語互動學習動畫</h1>
+        <p>5 大主題全重點 × 美式英語發音 × 10 題進階闖關升級版</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="speedBtn" onclick="toggleSpeed()">
+        <span>語速：正常 (0.9x)</span>
+        <span class="wave-box" id="headerWave">
+          <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+        </span>
+      </button>
+      <button class="btn btn-primary" id="autoPlayBtn" onclick="startAutoPlay()">▶ 全自動導覽動畫（8 幕）</button>
+    </div>
+  </div>
+</header>
+
+<nav class="chapter-nav" aria-label="五大主題分頁">
+  <button class="tab-btn" data-ch="1" onclick="switchChapter(1)"><span class="num">1</span> 黃金三句動畫</button>
+  <button class="tab-btn" data-ch="2" onclick="switchChapter(2)"><span class="num">2</span> 外貌相機焦距</button>
+  <button class="tab-btn" data-ch="3" onclick="switchChapter(3)"><span class="num">3</span> 情緒能量雷達</button>
+  <button class="tab-btn" data-ch="4" onclick="switchChapter(4)"><span class="num">4</span> 20組點讀＋抽卡機</button>
+  <button class="tab-btn active" data-ch="5" onclick="switchChapter(5)"><span class="num">5</span> Padlet 指南＋10 題闖關</button>
+</nav>
+
+<div class="autoplay-bar" id="autoplayBar">
+  <div class="autoplay-inner">
+    <div class="autoplay-top">
+      <div class="autoplay-text" id="autoplayCaption">第 1 / 8 幕準備播放……</div>
+      <div class="autoplay-controls">
+        <button class="btn" onclick="prevAutoStep()">⏮ 上一幕</button>
+        <button class="btn btn-yellow" id="pauseAutoBtn" onclick="togglePauseAuto()">⏸ 暫停</button>
+        <button class="btn" onclick="nextAutoStep()">⏭ 下一幕</button>
+        <button class="btn" onclick="stopAutoPlay()">⏹ 關閉導覽</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="autoplayFill"></div></div>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <section class="chapter" id="ch-1">
+    <div class="section-card">
+      <h2 class="section-title">主題一：黃金三句動畫組裝（He's / She's 結構解碼）</h2>
+      <p class="section-sub">先按下方「啟動縮寫變身」，看字母 <strong class="en" style="color:var(--coral);">i</strong> 如何消失、發光撇號 <strong class="en" style="color:var(--yellow);">'</strong> 飛入補位，再點擊三塊英文積木聽標準美式英語！</p>
+
+      <div class="contraction-lab">
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+          <button class="btn btn-active" id="btnMorphHe" onclick="setFormulaGender('he')">男生主角：He is → He's</button>
+          <button class="btn" id="btnMorphShe" onclick="setFormulaGender('she')">女生主角：She is → She's</button>
+          <button class="btn btn-yellow" onclick="triggerContractionAnim()">✨ 啟動縮寫變身動畫</button>
+        </div>
+        <div class="contraction-stage">
+          <span class="morph-word">
+            <span id="morphPron" style="color:var(--cyan);">He</span>
+            <span id="morphSpace">&nbsp;</span>
+            <span class="letter-i" id="morphI">i</span>
+            <span class="fly-apos" id="morphApos">'</span>
+            <span style="color:#fff;">s</span>
+          </span>
+        </div>
+        <div id="morphNote" style="color:var(--text-muted); font-size:0.96rem;">點擊「啟動縮寫變身動畫」，感受英美母語口語最自然的縮寫方式！</div>
+      </div>
+
+      <div class="formula-stage">
+        <div class="brick pop" id="brick1" onclick="speakFormulaPart(0)" style="border-color:var(--cyan);">
+          <span class="brick-tag" style="background:var(--cyan-bg); color:var(--cyan);">第 1 句：人名</span>
+          <div class="brick-en" id="b1En">He's Doraemon.</div>
+          <div class="brick-zh" id="b1Zh">他是哆啦A夢。</div>
+        </div>
+        <div class="brick pop" id="brick2" onclick="speakFormulaPart(1)" style="border-color:var(--emerald);">
+          <span class="brick-tag" style="background:var(--emerald-bg); color:var(--emerald);">第 2 句：正向外貌</span>
+          <div class="brick-en" id="b2En">He's cute.</div>
+          <div class="brick-zh" id="b2Zh">他很可愛。</div>
+        </div>
+        <div class="brick pop" id="brick3" onclick="speakFormulaPart(2)" style="border-color:var(--yellow);">
+          <span class="brick-tag" style="background:var(--yellow-bg); color:var(--yellow);">第 3 句：情緒</span>
+          <div class="brick-en" id="b3En">He's happy.</div>
+          <div class="brick-zh" id="b3Zh">他很開心。</div>
+        </div>
+      </div>
+
+      <div class="full-sentence-box">
+        <div class="full-sentence-en" id="formulaHighlight"></div>
+        <div style="color:#CBD5E1; margin-bottom:12px; font-size:1.05rem;" id="formulaFullZh">他是哆啦A夢。他很可愛。他很開心。</div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="speakFormulaAll()">🔊 朗讀完整三句 (en-US)</button>
+          <button class="btn" onclick="cycleFormulaExample()">🔄 換一位示範角色</button>
+        </div>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-chip lit" id="rule0" onclick="highlightRule(0)">
+          <h4>① 句首大寫</h4>
+          <p>每句第一個字母 <strong class="en">H / S</strong> 與 <strong>人名首字</strong> 都要大寫。</p>
+        </div>
+        <div class="rule-chip" id="rule1" onclick="highlightRule(1)">
+          <h4>② 發光撇號 '</h4>
+          <p><strong class="en">He's / She's</strong> 中間撇號緊貼字母，絕不漏打。</p>
+        </div>
+        <div class="rule-chip" id="rule2" onclick="highlightRule(2)">
+          <h4>③ 空白鍵隔開</h4>
+          <p>單字之間與每個句點後面，都要按一下空白鍵。</p>
+        </div>
+        <div class="rule-chip" id="rule3" onclick="highlightRule(3)">
+          <h4>④ 3 個半形句點</h4>
+          <p>三句結尾各加 1 個英文半形句點 <strong class="en">.</strong>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <section class="chapter" id="ch-2">
+    <div class="section-card">
+      <h2 class="section-title">主題二：外貌近義字「相機焦距」解碼器</h2>
+      <p class="section-sub">母語外貌形容詞不是重複，而是「鏡頭焦距與觀察重點」不同！切換三大鏡頭組，點選單字立即看焦距動畫與母語常見搭配詞（Collocation）。</p>
+
+      <div class="lens-group-tabs">
+        <button class="btn btn-active" id="lgBtnBeauty" onclick="setLensGroup('beauty')">✨ 美感鏡頭組 (5)</button>
+        <button class="btn" id="lgBtnCool" onclick="setLensGroup('cool')">😎 帥氣有型組 (2)</button>
+        <button class="btn" id="lgBtnVital" onclick="setLensGroup('vital')">⚡ 活力體態組 (5)</button>
+      </div>
+
+      <div class="lens-layout">
+        <div class="camera-viewport">
+          <div class="lens-corner lc-tl"></div>
+          <div class="lens-corner lc-tr"></div>
+          <div class="lens-corner lc-bl"></div>
+          <div class="lens-corner lc-br"></div>
+          <div class="lens-ring" id="lensRing" style="width:210px; height:210px;"></div>
+          <div class="lens-mode-pill" id="lensMode">廣角大片氣場美</div>
+          <div class="lens-word-big" id="lensWord">beautiful</div>
+          <div class="lens-zh-big" id="lensZh">美麗的</div>
+          <div class="lens-slogan" id="lensSlogan">廣角大片氣場美</div>
+        </div>
+
+        <div class="lens-detail-box">
+          <div class="lens-chips" id="appChips"></div>
+          <div style="border-top:1px solid var(--border-subtle); padding-top:12px;">
+            <p style="margin:0 0 8px 0; font-size:1.02rem;"><strong style="color:var(--cyan);">母語常見搭配詞 (Collocation)：</strong><span class="en" id="lensColloc" style="color:#fff; font-weight:700;"></span></p>
+            <p style="margin:0 0 12px 0; font-size:1.02rem;"><strong style="color:var(--yellow);">秒懂中文解說：</strong><span id="lensDiff"></span></p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button class="btn btn-emerald" onclick="speakCurrentApp()">🔊 朗讀單字與美式例句</button>
+              <span class="en" id="lensExample" style="color:#fff; font-weight:700; font-size:1.1rem;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3 ==================== -->
+  <section class="chapter" id="ch-3">
+    <div class="section-card">
+      <h2 class="section-title">主題三：情緒能量座標雷達（Russell 環狀模型視覺化）</h2>
+      <p class="section-sub">橫軸看「負向 ↔ 正向」，縱軸看「低能量 ↔ 高能量」。點擊雷達上任一發光節點，立刻秒懂 20 個情緒單字的大腦能量定位！</p>
+
+      <div class="radar-layout">
+        <div class="radar-box">
+          <div class="radar-canvas" id="radarCanvas">
+            <div class="axis-h"></div>
+            <div class="axis-v"></div>
+            <div class="axis-label" style="top:6px; left:50%; transform:translateX(-50%); color:var(--yellow);">▲ 高能量 High Energy</div>
+            <div class="axis-label" style="bottom:6px; left:50%; transform:translateX(-50%); color:var(--cyan);">▼ 低能量 Low Energy</div>
+            <div class="axis-label" style="top:50%; left:6px; transform:translateY(-50%); color:var(--coral);">◀ 負向 Negative</div>
+            <div class="axis-label" style="top:50%; right:6px; transform:translateY(-50%); color:var(--emerald);">正向 Positive ▶</div>
+          </div>
+        </div>
+
+        <div class="lens-detail-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div>
+                <span class="en" id="emoTitle" style="font-size:2.1rem; font-weight:700; color:var(--yellow);">excited</span>
+                <span id="emoZh" style="font-size:1.3rem; font-weight:700; color:#fff; margin-left:8px;">興奮的</span>
+              </div>
+              <span id="emoFace" style="font-size:2.4rem;">🤩</span>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.94rem; color:#CBD5E1;">
+                <span>⚡ 能量指數（High / Low Energy）</span>
+                <span id="energyText">94%</span>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="energyFill" style="width:94%; background:linear-gradient(90deg,var(--yellow),var(--orange));"></div></div>
+
+              <div style="display:flex; justify-content:space-between; font-size:0.94rem; color:#CBD5E1;">
+                <span>💛 心情愉悅度（Positive / Negative）</span>
+                <span id="valenceText">正向高</span>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="valenceFill" style="width:88%; background:linear-gradient(90deg,var(--cyan),var(--emerald));"></div></div>
+            </div>
+
+            <p style="margin:8px 0; font-size:1rem;"><strong style="color:var(--yellow);">秒懂解析：</strong><span id="emoExplain"></span></p>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="speakCurrentEmo()">🔊 美式發音</button>
+            <span class="en" id="emoSentence" style="font-weight:700; color:#fff; font-size:1.05rem;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="synonym-cards">
+        <div class="syn-card" style="border-top:3px solid var(--emerald);">
+          <h4 style="color:var(--emerald);">😊 開心家族一秒分</h4>
+          <p><strong class="en">happy</strong> 穩定萬用開心；<strong class="en">joyful</strong> 充滿喜悅；<strong class="en">cheerful</strong> 開朗寫在臉上；<strong class="en">excited</strong> 能量爆表期待；<strong class="en">proud</strong> 做到厲害事的自豪。<br><span style="color:var(--yellow);">※ 附註：glad 常用於後接原因（glad to see you）。</span></p>
+        </div>
+        <div class="syn-card" style="border-top:3px solid var(--orange);">
+          <h4 style="color:var(--orange);">😨 恐懼焦慮家族一秒分</h4>
+          <p><strong class="en">scared</strong> 當下突然受驚（口語最常用）；<strong class="en">nervous</strong> 上台比賽前手心冒汗；<strong class="en">worried</strong> 腦中反覆想「萬一怎麼辦」。<br><span style="color:var(--yellow);">※ 附註：afraid 常用於後接 of（afraid of ghosts）。</span></p>
+        </div>
+        <div class="syn-card" style="border-top:3px solid var(--cyan);">
+          <h4 style="color:var(--cyan);">😴 低落疲憊家族一秒分</h4>
+          <p><strong class="en">sad</strong> 單純難過想哭；<strong class="en">upset</strong> 受委屈心煩（難過帶點氣）；<strong class="en">lonely</strong> 沒人陪伴的孤單；<strong class="en">tired</strong> 體力耗盡的累；<strong class="en">sleepy</strong> 眼皮重想睡覺。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4 ==================== -->
+  <section class="chapter" id="ch-4">
+    <div class="slot-machine">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 class="section-title" style="margin:0;">🎲 爆笑混搭召喚機（自動配對 He's / She's）</h2>
+          <p style="margin:4px 0 0 0; font-size:0.95rem; color:#CBD5E1;">隨機抽取「人氣角色 × 正向外貌 × 情緒」，一鍵複製到 Padlet 生圖！</p>
+        </div>
+        <button class="btn btn-primary" onclick="spinSlotMachine()">🎲 隨機抽一組！</button>
+      </div>
+
+      <div class="slot-reels">
+        <div class="reel" id="reelRole">
+          <div style="font-size:0.84rem; color:var(--text-muted);">① 人氣角色</div>
+          <div class="en" id="rRoleEn" style="font-size:1.35rem; font-weight:700; color:#fff;">Pikachu</div>
+          <div id="rRoleZh" style="font-size:0.92rem; color:#CBD5E1;">皮卡丘｜《寶可夢》</div>
+        </div>
+        <div class="reel" id="reelApp">
+          <div style="font-size:0.84rem; color:var(--text-muted);">② 正向外貌</div>
+          <div class="en" id="rAppEn" style="font-size:1.35rem; font-weight:700; color:var(--emerald);">lively</div>
+          <div id="rAppZh" style="font-size:0.92rem; color:#CBD5E1;">活潑有朝氣的</div>
+        </div>
+        <div class="reel" id="reelEmo">
+          <div style="font-size:0.84rem; color:var(--text-muted);">③ 真實情緒</div>
+          <div class="en" id="rEmoEn" style="font-size:1.35rem; font-weight:700; color:var(--yellow);">excited</div>
+          <div id="rEmoZh" style="font-size:0.92rem; color:#CBD5E1;">興奮的</div>
+        </div>
+      </div>
+
+      <div style="background:#05070D; border:1.5px solid #4C1D95; border-radius:14px; padding:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div class="en" id="slotFullEn" style="font-size:1.3rem; font-weight:700; color:#fff;">He's Pikachu. He's lively. He's excited.</div>
+          <div id="slotFullZh" style="font-size:0.96rem; color:#CBD5E1;">他是皮卡丘。他活潑有朝氣。他很興奮。</div>
+          <label style="display:inline-flex; align-items:center; gap:8px; margin-top:8px; font-size:0.92rem; color:var(--yellow); cursor:pointer;">
+            <input type="checkbox" id="chkCartoon" checked style="width:18px; height:18px; accent-color:var(--yellow);">
+            複製時自動加上 <span class="en">, cute cartoon</span>（提升 Padlet 生圖可愛度）
+          </label>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-emerald" onclick="speakSlot()">🔊 朗讀</button>
+          <button class="btn btn-yellow" onclick="copySlot()">📋 一鍵複製到 Padlet</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <div>
+          <h2 class="section-title" style="margin:0;">主題四：20 組／Top 10 人氣角色點讀牆</h2>
+          <p style="margin:4px 0 0 0; font-size:0.94rem; color:var(--text-muted);">全數為正向外貌字與 100% 可獨立成句的母語情緒字（已升級 joyful / curious）。</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-active" id="mode20Btn" onclick="setDeckMode('20')">20 組完整版</button>
+          <button class="btn" id="mode10Btn" onclick="setDeckMode('10')">Top 10 精華版</button>
+          <button class="btn btn-active" id="filterAllBtn" onclick="setDeckGender('all')">全部</button>
+          <button class="btn" id="filterHeBtn" onclick="setDeckGender('he')" style="color:var(--cyan);">男生 He's</button>
+          <button class="btn" id="filterSheBtn" onclick="setDeckGender('she')" style="color:var(--coral);">女生 She's</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 5 (UPGRADED 10-Q QUIZ) ==================== -->
+  <section class="chapter active" id="ch-5">
+    <div class="section-card">
+      <h2 class="section-title">主題五：Padlet 4 步驟上機指南 ＋ 10 題進階互動闖關</h2>
+      <p class="section-sub">先看懂 4 步驟與 4 大標點檢查燈，馬上挑戰下方「聽音辨情緒 ＋ 標點修錯」10 題闖關！</p>
+
+      <div class="padlet-steps">
+        <div class="p-step" style="border-top:3px solid var(--cyan);">
+          <span class="p-step-num" style="background:var(--cyan-bg); color:var(--cyan);">步驟 1</span>
+          <h4>掃 QR Code 點 ＋</h4>
+          <p>掃描白板條碼，點右下角粉紅色「＋」新增貼文。</p>
+        </div>
+        <div class="p-step" style="border-top:3px solid var(--coral);">
+          <span class="p-step-num" style="background:var(--coral-bg); color:var(--coral);">步驟 2</span>
+          <h4>輸入黃金三句</h4>
+          <p>主題打座號，內文親自打出三句完整英文。</p>
+        </div>
+        <div class="p-step" style="border-top:3px solid var(--yellow);">
+          <span class="p-step-num" style="background:var(--yellow-bg); color:var(--yellow);">步驟 3</span>
+          <h4>檢查大小寫與標點</h4>
+          <p>確認大寫、撇號、空白鍵與 3 個半形句點全對。</p>
+        </div>
+        <div class="p-step" style="border-top:3px solid var(--emerald);">
+          <span class="p-step-num" style="background:var(--emerald-bg); color:var(--emerald);">步驟 4</span>
+          <h4>I Can't Draw 生圖</h4>
+          <p>拷貝三句英文貼進 AI 畫圖，選最棒的圖按發布！</p>
+        </div>
+      </div>
+
+      <div class="check-lights">
+        <span>💡 <strong>4 大標點檢查燈：</strong></span>
+        <span>① 句首＆人名大寫</span>
+        <span>② 撇號 <strong class="en">'</strong> 緊貼不漏</span>
+        <span>③ 字間＆句點後空一格</span>
+        <span>④ 結尾 3 個半形句點 <strong class="en">.</strong></span>
+      </div>
+    </div>
+
+    <!-- 10-QUESTION QUIZ ARENA -->
+    <div class="quiz-arena">
+      <div class="quiz-hud">
+        <div>
+          <h3 style="margin:0; font-size:1.35rem; color:var(--yellow);">🏆 10 題進階互動闖關測驗</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-active" id="qmAll" onclick="startQuizMode('all')">全部 10 題完整闖關</button>
+            <button class="btn" id="qmA" onclick="startQuizMode('partA')">只練 Part A 聽音辨情緒 (1–5)</button>
+            <button class="btn" id="qmB" onclick="startQuizMode('partB')">只練 Part B 標點修錯 (6–10)</button>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <div class="hud-pill" style="border-color:var(--emerald); color:var(--emerald);">得分：<span id="hudScore">0</span> / <span id="hudMax">100</span></div>
+          <div class="hud-pill" style="border-color:var(--orange); color:var(--orange);">🔥 連擊：<span id="hudCombo">0</span></div>
+        </div>
+      </div>
+
+      <div class="quiz-progress-10" id="quizProgressBar"></div>
+
+      <div class="quiz-stage-box" id="quizStage"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">已複製！</div>
+
+<script>
+  // ==================== WEB AUDIO API SYNTHESIZED SFX ====================
+  var audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type, delay, gainVal) {
+    try {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + (delay || 0));
+      gain.gain.setValueAtTime(gainVal || 0.14, ctx.currentTime + (delay || 0));
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (delay || 0) + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + (delay || 0));
+      osc.stop(ctx.currentTime + (delay || 0) + duration);
+    } catch (e) {}
+  }
+
+  function sfxCorrect(combo) {
+    var base = 523.25 + Math.min(combo, 6) * 35;
+    playTone(base, 0.14, 'triangle', 0, 0.16);
+    playTone(base * 1.25, 0.22, 'triangle', 0.11, 0.18);
+  }
+
+  function sfxWrong() {
+    playTone(230, 0.18, 'sawtooth', 0, 0.1);
+    playTone(175, 0.26, 'sawtooth', 0.14, 0.1);
+  }
+
+  function sfxVictory() {
+    var notes = [523.25, 659.25, 783.99, 1046.5];
+    for (var i = 0; i < notes.length; i++) {
+      playTone(notes[i], 0.28, 'triangle', i * 0.12, 0.16);
+    }
+  }
+
+  // ==================== US ENGLISH TTS ENGINE ====================
+  var speechRate = 0.9;
+
+  function setWaveActive(active) {
+    var w1 = document.getElementById('headerWave');
+    var w2 = document.getElementById('quizWave');
+    if (w1) w1.classList.toggle('speaking', active);
+    if (w2) w2.classList.toggle('speaking', active);
+  }
+
+  function speakUS(text, customRate) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = customRate || speechRate;
+      u.pitch = 1.0;
+
+      var voices = window.speechSynthesis.getVoices();
+      if (voices && voices.length > 0) {
+        var preferredNames = ['Samantha', 'Google US English', 'Alex', 'Aaron'];
+        var picked = null;
+        for (var p = 0; p < preferredNames.length && !picked; p++) {
+          for (var i = 0; i < voices.length; i++) {
+            if (voices[i].name.indexOf(preferredNames[p]) !== -1) { picked = voices[i]; break; }
+          }
+        }
+        if (!picked) {
+          for (var j = 0; j < voices.length; j++) {
+            if (voices[j].lang && voices[j].lang.indexOf('en-US') === 0) { picked = voices[j]; break; }
+          }
+        }
+        if (picked) u.voice = picked;
+      }
+
+      u.onstart = function () { setWaveActive(true); };
+      u.onend = function () { setWaveActive(false); };
+      u.onerror = function () { setWaveActive(false); };
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function toggleSpeed() {
+    var btn = document.getElementById('speedBtn');
+    if (speechRate > 0.8) {
+      speechRate = 0.72;
+      btn.querySelector('span').textContent = '語速：慢速清楚 (0.72x)';
+      btn.classList.add('btn-active');
+    } else {
+      speechRate = 0.9;
+      btn.querySelector('span').textContent = '語速：正常 (0.9x)';
+      btn.classList.remove('btn-active');
+    }
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+
+  function copyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('已複製：' + text);
+    } catch (e) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast('已複製！'); });
+      }
+    }
+    document.body.removeChild(ta);
+  }
+
+  function switchChapter(num) {
+    var chapters = document.querySelectorAll('.chapter');
+    for (var i = 0; i < chapters.length; i++) chapters[i].classList.remove('active');
+    var target = document.getElementById('ch-' + num);
+    if (target) target.classList.add('active');
+    var tabs = document.querySelectorAll('.tab-btn');
+    for (var j = 0; j < tabs.length; j++) {
+      tabs[j].classList.toggle('active', Number(tabs[j].getAttribute('data-ch')) === num);
+    }
+  }
+
+  // ==================== MASTER DATA (EXACT 20 CHARACTERS) ====================
+  var DECK_20 = [
+    { id: 1, top10: true, g: 'he', enName: 'Doraemon', zhName: '哆啦A夢', anime: '《哆啦A夢》', app: 'cute', appZh: '可愛', emo: 'happy', emoZh: '開心' },
+    { id: 2, top10: true, g: 'he', enName: 'Pikachu', zhName: '皮卡丘', anime: '《寶可夢》', app: 'lively', appZh: '活潑有朝氣', emo: 'excited', emoZh: '興奮' },
+    { id: 3, top10: true, g: 'he', enName: 'Super Mario', zhName: '超級瑪利歐', anime: '《超級瑪利歐兄弟》', app: 'strong', appZh: '強壯', emo: 'proud', emoZh: '驕傲' },
+    { id: 4, top10: true, g: 'he', enName: 'Spider-Man', zhName: '蜘蛛人', anime: '《蜘蛛人》', app: 'tall', appZh: '高挑挺拔', emo: 'worried', emoZh: '擔心' },
+    { id: 5, top10: true, g: 'he', enName: 'Tanjiro', zhName: '炭治郎', anime: '《鬼滅之刃》', app: 'handsome', appZh: '帥氣', emo: 'angry', emoZh: '生氣' },
+    { id: 6, top10: false, g: 'he', enName: 'Shin-chan', zhName: '蠟筆小新', anime: '《蠟筆小新》', app: 'young', appZh: '年輕有活力', emo: 'cheerful', emoZh: '開朗愉快' },
+    { id: 7, top10: false, g: 'he', enName: 'Conan', zhName: '名偵探柯南', anime: '《名偵探柯南》', app: 'neat', appZh: '整齊有條理', emo: 'surprised', emoZh: '驚訝' },
+    { id: 8, top10: false, g: 'he', enName: 'SpongeBob', zhName: '海綿寶寶', anime: '《海綿寶寶》', app: 'clean', appZh: '乾淨清爽', emo: 'nervous', emoZh: '緊張' },
+    { id: 9, top10: false, g: 'he', enName: 'Luffy', zhName: '魯夫', anime: '《航海王》', app: 'sporty', appZh: '陽光運動風', emo: 'sleepy', emoZh: '想睡' },
+    { id: 10, top10: false, g: 'he', enName: 'Santa Claus', zhName: '聖誕老人', anime: '《經典聖誕動畫》', app: 'healthy', appZh: '健康紅潤', emo: 'tired', emoZh: '疲累' },
+    { id: 11, top10: true, g: 'she', enName: 'Elsa', zhName: '艾莎', anime: '《冰雪奇緣》', app: 'beautiful', appZh: '美麗', emo: 'sad', emoZh: '難過' },
+    { id: 12, top10: true, g: 'she', enName: 'Anna', zhName: '安娜', anime: '《冰雪奇緣》', app: 'pretty', appZh: '漂亮', emo: 'joyful', emoZh: '喜悅開心' },
+    { id: 13, top10: true, g: 'she', enName: 'Anya', zhName: '安妮亞', anime: '《間諜家家酒》', app: 'sweet', appZh: '甜美親切', emo: 'confused', emoZh: '困惑' },
+    { id: 14, top10: true, g: 'she', enName: 'Kuromi', zhName: '酷洛米', anime: '《三麗鷗》', app: 'cool', appZh: '酷炫有型', emo: 'bored', emoZh: '無聊' },
+    { id: 15, top10: true, g: 'she', enName: 'Hello Kitty', zhName: '凱蒂貓', anime: '《三麗鷗》', app: 'lovely', appZh: '迷人討喜', emo: 'scared', emoZh: '害怕' },
+    { id: 16, top10: false, g: 'she', enName: 'Nezuko', zhName: '禰豆子', anime: '《鬼滅之刃》', app: 'adorable', appZh: '超萌可愛', emo: 'shy', emoZh: '害羞' },
+    { id: 17, top10: false, g: 'she', enName: 'My Melody', zhName: '美樂蒂', anime: '《三麗鷗》', app: 'charming', appZh: '有魅力', emo: 'calm', emoZh: '冷靜' },
+    { id: 18, top10: false, g: 'she', enName: 'Shizuka', zhName: '靜香', anime: '《哆啦A夢》', app: 'stylish', appZh: '時尚有型', emo: 'curious', emoZh: '好奇' },
+    { id: 19, top10: false, g: 'she', enName: 'Snow White', zhName: '白雪公主', anime: '《白雪公主》', app: 'bright', appZh: '亮眼有精神', emo: 'lonely', emoZh: '孤單' },
+    { id: 20, top10: false, g: 'she', enName: 'Judy Hopps', zhName: '哈茱蒂', anime: '《動物方城市》', app: 'fit', appZh: '健康結實', emo: 'upset', emoZh: '沮喪難過' }
+  ];
+
+  // ==================== CHAPTER 1: FORMULA & CONTRACTION ====================
+  var currentFormulaGender = 'he';
+  var formulaIdx = 0;
+  var activeRuleIdx = 0;
+
+  function triggerContractionAnim() {
+    var elI = document.getElementById('morphI');
+    var elApos = document.getElementById('morphApos');
+    var elSpace = document.getElementById('morphSpace');
+    elI.classList.remove('vanish');
+    elApos.classList.remove('land');
+    elSpace.style.display = 'inline';
+
+    setTimeout(function () {
+      elI.classList.add('vanish');
+      elSpace.style.display = 'none';
+      elApos.classList.add('land');
+      playTone(660, 0.14, 'triangle', 0, 0.12);
+      speakUS(currentFormulaGender === 'he' ? "He is. He's." : "She is. She's.");
+    }, 320);
+  }
+
+  function getFormulaPool() {
+    return DECK_20.filter(function (x) { return x.g === currentFormulaGender; });
+  }
+
+  function renderFormula() {
+    var pool = getFormulaPool();
+    var item = pool[formulaIdx % pool.length];
+    var pron = item.g === 'he' ? "He's" : "She's";
+    var pronZh = item.g === 'he' ? '他' : '她';
+
+    document.getElementById('morphPron').textContent = item.g === 'he' ? 'He' : 'She';
+    document.getElementById('morphPron').style.color = item.g === 'he' ? 'var(--cyan)' : 'var(--coral)';
+    document.getElementById('b1En').textContent = pron + ' ' + item.enName + '.';
+    document.getElementById('b1Zh').textContent = pronZh + '是' + item.zhName + '。';
+    document.getElementById('b2En').textContent = pron + ' ' + item.app + '.';
+    document.getElementById('b2Zh').textContent = pronZh + '很' + item.appZh + '。';
+    document.getElementById('b3En').textContent = pron + ' ' + item.emo + '.';
+    document.getElementById('b3Zh').textContent = pronZh + '很' + item.emoZh + '。';
+
+    ['brick1', 'brick2', 'brick3'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    });
+
+    renderFormulaHighlight(item);
+    document.getElementById('formulaFullZh').textContent =
+      pronZh + '是' + item.zhName + '。' + pronZh + '很' + item.appZh + '。' + pronZh + '很' + item.emoZh + '。';
+  }
+
+  function renderFormulaHighlight(item) {
+    var pron = item.g === 'he' ? "He's" : "She's";
+    var cap = item.g === 'he' ? 'H' : 'S';
+    var rest = item.g === 'he' ? 'e' : 'he';
+    var html = '';
+    if (activeRuleIdx === 0) {
+      html = '<span class="laser-hi">' + cap + '</span>' + rest + "'s " +
+             '<span class="laser-hi">' + item.enName.charAt(0) + '</span>' + item.enName.slice(1) + '. ' +
+             '<span class="laser-hi">' + cap + '</span>' + rest + "'s " + item.app + '. ' +
+             '<span class="laser-hi">' + cap + '</span>' + rest + "'s " + item.emo + '.';
+    } else if (activeRuleIdx === 1) {
+      html = cap + rest + '<span class="laser-hi">\'</span>s ' + item.enName + '. ' +
+             cap + rest + '<span class="laser-hi">\'</span>s ' + item.app + '. ' +
+             cap + rest + '<span class="laser-hi">\'</span>s ' + item.emo + '.';
+    } else if (activeRuleIdx === 2) {
+      var sp = '<span class="laser-hi">␣</span>';
+      html = pron + sp + item.enName + '.' + sp + pron + sp + item.app + '.' + sp + pron + sp + item.emo + '.';
+    } else {
+      html = pron + ' ' + item.enName + '<span class="laser-hi">.</span> ' +
+             pron + ' ' + item.app + '<span class="laser-hi">.</span> ' +
+             pron + ' ' + item.emo + '<span class="laser-hi">.</span>';
+    }
+    document.getElementById('formulaHighlight').innerHTML = html;
+  }
+
+  function setFormulaGender(g) {
+    currentFormulaGender = g;
+    formulaIdx = 0;
+    document.getElementById('btnMorphHe').classList.toggle('btn-active', g === 'he');
+    document.getElementById('btnMorphShe').classList.toggle('btn-active', g === 'she');
+    renderFormula();
+    triggerContractionAnim();
+  }
+
+  function cycleFormulaExample() {
+    formulaIdx++;
+    renderFormula();
+    speakFormulaAll();
+  }
+
+  function highlightRule(idx) {
+    activeRuleIdx = idx;
+    for (var i = 0; i < 4; i++) document.getElementById('rule' + i).classList.toggle('lit', i === idx);
+    var pool = getFormulaPool();
+    renderFormulaHighlight(pool[formulaIdx % pool.length]);
+  }
+
+  function speakFormulaPart(idx) {
+    var ids = ['b1En', 'b2En', 'b3En'];
+    speakUS(document.getElementById(ids[idx]).textContent);
+  }
+
+  function speakFormulaAll() {
+    speakUS(
+      document.getElementById('b1En').textContent + ' ' +
+      document.getElementById('b2En').textContent + ' ' +
+      document.getElementById('b3En').textContent
+    );
+  }
+
+  // ==================== CHAPTER 2: CAMERA FOCUS DECODER ====================
+  var LENS_DATA = {
+    beauty: [
+      { w: 'beautiful', zh: '美麗的', mode: '廣角大片氣場美', ring: 225, colloc: 'beautiful woman / view / music', diff: '看整體比例、和諧與經典大氣場，境界最宏大。', ex: "She's Elsa. She's beautiful." },
+      { w: 'pretty', zh: '漂亮的', mode: '特寫精緻五官美', ring: 155, colloc: 'pretty girl / dress / flower', diff: '強調五官清秀、輕盈甜美，不用來形容壯麗高山。', ex: "She's Anna. She's pretty." },
+      { w: 'cute', zh: '可愛的', mode: '微距萌感討喜', ring: 115, colloc: 'cute baby / puppy / cartoon', diff: '圓潤大眼、讓人看了微笑，男女與卡通角色皆通用。', ex: "He's Doraemon. He's cute." },
+      { w: 'lovely', zh: '迷人討喜的', mode: '柔光氣質好感', ring: 185, colloc: 'lovely smile / person / day', diff: '外型加上溫柔親切的好感度，英式英語超高頻。', ex: "She's Hello Kitty. She's lovely." },
+      { w: 'sweet', zh: '甜美親切的', mode: '暖色甜美親切', ring: 140, colloc: 'sweet smile / girl / voice', diff: '像糖果一樣溫暖沒距離感，令人想親近。', ex: "She's Anya. She's sweet." }
+    ],
+    cool: [
+      { w: 'handsome', zh: '帥氣的', mode: '英挺端正帥', ring: 175, colloc: 'handsome boy / hero / prince', diff: '專指男性五官立體、英挺端正的正派帥氣。', ex: "He's Tanjiro. He's handsome." },
+      { w: 'cool', zh: '酷炫有型的', mode: '個性時尚有型', ring: 205, colloc: 'cool style / hero / character', diff: '強調個性態度與時尚酷炫感，男女角色都通用。', ex: "She's Kuromi. She's cool." }
+    ],
+    vital: [
+      { w: 'strong', zh: '強壯的', mode: '力量強壯焦點', ring: 215, colloc: 'strong hero / arms / body', diff: '強調力氣大、體格強健、能保護大家。', ex: "He's Super Mario. He's strong." },
+      { w: 'fit', zh: '健康結實的', mode: '健康結實焦點', ring: 175, colloc: 'fit runner / body / police', diff: '指常運動、體能狀態極佳的健康結實感。', ex: "She's Judy Hopps. She's fit." },
+      { w: 'sporty', zh: '陽光運動風的', mode: '陽光運動風焦點', ring: 195, colloc: 'sporty look / kid / style', diff: '充滿運動穿搭與陽光敏捷活力，100% 正向詞。', ex: "He's Luffy. He's sporty." },
+      { w: 'neat', zh: '整齊有條理的', mode: '整齊有條理焦點', ring: 145, colloc: 'neat hair / uniform / room', diff: '強調髮型與服儀整齊不凌亂，井然有序。', ex: "He's Conan. He's neat." },
+      { w: 'clean', zh: '乾淨清爽的', mode: '乾淨清爽焦點', ring: 160, colloc: 'clean hands / clothes / face', diff: '強調沒有灰塵污漬、乾乾淨淨亮晶晶。', ex: "He's SpongeBob. He's clean." }
+    ]
+  };
+
+  var currentLensGroup = 'beauty';
+  var currentLensIdx = 0;
+
+  function setLensGroup(grp) {
+    currentLensGroup = grp;
+    currentLensIdx = 0;
+    document.getElementById('lgBtnBeauty').classList.toggle('btn-active', grp === 'beauty');
+    document.getElementById('lgBtnCool').classList.toggle('btn-active', grp === 'cool');
+    document.getElementById('lgBtnVital').classList.toggle('btn-active', grp === 'vital');
+
+    var list = LENS_DATA[grp];
+    var wrap = document.getElementById('appChips');
+    wrap.innerHTML = '';
+    for (var i = 0; i < list.length; i++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        b.className = 'word-pill' + (idx === 0 ? ' active-app' : '');
+        b.textContent = list[idx].w;
+        b.onclick = function () { selectLensItem(idx, true); };
+        wrap.appendChild(b);
+      })(i);
+    }
+    selectLensItem(0, false);
+  }
+
+  function selectLensItem(idx, doSpeak) {
+    currentLensIdx = idx;
+    var item = LENS_DATA[currentLensGroup][idx];
+    var pills = document.querySelectorAll('#appChips .word-pill');
+    for (var i = 0; i < pills.length; i++) pills[i].classList.toggle('active-app', i === idx);
+
+    var ring = document.getElementById('lensRing');
+    ring.style.width = item.ring + 'px';
+    ring.style.height = item.ring + 'px';
+    document.getElementById('lensMode').textContent = item.mode;
+    document.getElementById('lensWord').textContent = item.w;
+    document.getElementById('lensZh').textContent = item.zh;
+    document.getElementById('lensSlogan').textContent = '焦距重點：' + item.mode;
+    document.getElementById('lensColloc').textContent = item.colloc;
+    document.getElementById('lensDiff').textContent = item.diff;
+    document.getElementById('lensExample').textContent = item.ex;
+    if (doSpeak) speakUS(item.w + '. ' + item.ex);
+  }
+
+  function speakCurrentApp() {
+    var item = LENS_DATA[currentLensGroup][currentLensIdx];
+    speakUS(item.w + '. ' + item.ex);
+  }
+
+  // ==================== CHAPTER 3: RUSSELL EMOTION RADAR ====================
+  var EMO_RADAR = [
+    { w: 'excited', zh: '興奮的', face: '🤩', x: 84, y: 14, energy: 94, val: 88, desc: '高能量正向！期待大事、心跳加速、開心到坐不住。', ex: "He's Pikachu. He's excited." },
+    { w: 'cheerful', zh: '開朗愉快的', face: '😄', x: 78, y: 26, energy: 78, val: 84, desc: '把快樂寫在臉上，聲音開朗、元氣滿滿。', ex: "He's Shin-chan. He's cheerful." },
+    { w: 'joyful', zh: '喜悅開心的', face: '🥳', x: 88, y: 34, energy: 74, val: 92, desc: '內心充滿喜悅幸福；100% 獨立成句且超道地。', ex: "She's Anna. She's joyful." },
+    { w: 'happy', zh: '開心的', face: '😊', x: 82, y: 46, energy: 60, val: 88, desc: '最萬用、穩定的整體開心。', ex: "He's Doraemon. He's happy." },
+    { w: 'proud', zh: '驕傲的', face: '😤', x: 72, y: 36, energy: 68, val: 78, desc: '因為完成厲害挑戰而抬頭挺胸的自信自豪。', ex: "He's Super Mario. He's proud." },
+    { w: 'curious', zh: '好奇的', face: '🧐', x: 64, y: 24, energy: 74, val: 68, desc: '睜大眼睛想探索新事物，畫面感十足。', ex: "She's Shizuka. She's curious." },
+    { w: 'surprised', zh: '驚訝的', face: '😲', x: 56, y: 14, energy: 88, val: 58, desc: '遇到意料之外的事，瞬間睜大眼、張大嘴。', ex: "He's Conan. He's surprised." },
+    { w: 'calm', zh: '冷靜的', face: '😌', x: 76, y: 78, energy: 22, val: 76, desc: '正向但低能量！深呼吸、心平氣和不慌張。', ex: "She's My Melody. She's calm." },
+    { w: 'angry', zh: '生氣的', face: '😠', x: 16, y: 14, energy: 92, val: 14, desc: '高能量負向情緒！眉頭深鎖、火冒三丈。', ex: "He's Tanjiro. He's angry." },
+    { w: 'scared', zh: '害怕的', face: '😱', x: 18, y: 26, energy: 86, val: 18, desc: '當下突然受驚的直覺恐懼，孩童口語最常用。', ex: "She's Hello Kitty. She's scared." },
+    { w: 'nervous', zh: '緊張的', face: '😬', x: 30, y: 24, energy: 80, val: 30, desc: '上台或比賽前手心冒汗、心跳加速。', ex: "He's SpongeBob. He's nervous." },
+    { w: 'worried', zh: '擔心的', face: '😟', x: 28, y: 38, energy: 64, val: 28, desc: '腦中反覆思考「萬一怎麼辦」的憂慮感。', ex: "He's Spider-Man. He's worried." },
+    { w: 'confused', zh: '困惑的', face: '😕', x: 38, y: 46, energy: 54, val: 40, desc: '歪頭滿臉問號，暫時想不通發生什麼事。', ex: "She's Anya. She's confused." },
+    { w: 'shy', zh: '害羞的', face: '😳', x: 42, y: 62, energy: 38, val: 46, desc: '臉紅紅、有點不好意思的感覺。', ex: "She's Nezuko. She's shy." },
+    { w: 'upset', zh: '沮喪難過的', face: '😣', x: 22, y: 54, energy: 48, val: 22, desc: '受委屈、心煩意亂（難過帶點生氣）。', ex: "She's Judy Hopps. She's upset." },
+    { w: 'sad', zh: '難過的', face: '😢', x: 18, y: 74, energy: 26, val: 16, desc: '單純傷心低落、想哭的感覺。', ex: "She's Elsa. She's sad." },
+    { w: 'lonely', zh: '孤單的', face: '🥺', x: 26, y: 82, energy: 20, val: 22, desc: '覺得身邊沒有朋友陪伴的寂寞感。', ex: "She's Snow White. She's lonely." },
+    { w: 'bored', zh: '無聊的', face: '🥱', x: 38, y: 84, energy: 18, val: 34, desc: '沒事做、提不起勁、托著下巴放空。', ex: "She's Kuromi. She's bored." },
+    { w: 'tired', zh: '疲累的', face: '😫', x: 34, y: 72, energy: 24, val: 32, desc: '體力或腦力耗盡的累（不一定想睡）。', ex: "He's Santa Claus. He's tired." },
+    { w: 'sleepy', zh: '想睡的', face: '😴', x: 52, y: 90, energy: 10, val: 50, desc: '眼皮快閉起來、猛打哈欠想睡覺。', ex: "He's Luffy. He's sleepy." }
+  ];
+
+  var currentEmoIdx = 0;
+
+  function initRadar() {
+    var canvas = document.getElementById('radarCanvas');
+    for (var i = 0; i < EMO_RADAR.length; i++) {
+      (function (idx) {
+        var e = EMO_RADAR[idx];
+        var dot = document.createElement('button');
+        dot.className = 'emo-dot';
+        dot.id = 'emoDot' + idx;
+        dot.style.left = e.x + '%';
+        dot.style.top = e.y + '%';
+        dot.textContent = e.w;
+        dot.onclick = function () { selectEmo(idx, true); };
+        canvas.appendChild(dot);
+      })(i);
+    }
+    selectEmo(0, false);
+  }
+
+  function selectEmo(idx, doSpeak) {
+    currentEmoIdx = idx;
+    var e = EMO_RADAR[idx];
+    for (var i = 0; i < EMO_RADAR.length; i++) {
+      var d = document.getElementById('emoDot' + i);
+      if (d) d.classList.toggle('selected', i === idx);
+    }
+    document.getElementById('emoTitle').textContent = e.w;
+    document.getElementById('emoZh').textContent = e.zh;
+    document.getElementById('emoFace').textContent = e.face;
+    document.getElementById('energyText').textContent = e.energy + '%';
+    document.getElementById('energyFill').style.width = e.energy + '%';
+    document.getElementById('valenceText').textContent = e.val >= 65 ? '正向愉悅' : (e.val <= 35 ? '負向低落' : '中性平衡');
+    document.getElementById('valenceFill').style.width = e.val + '%';
+    document.getElementById('emoExplain').textContent = e.desc;
+    document.getElementById('emoSentence').textContent = e.ex;
+    if (doSpeak) speakUS(e.w + '. ' + e.ex);
+  }
+
+  function speakCurrentEmo() {
+    var e = EMO_RADAR[currentEmoIdx];
+    speakUS(e.w + '. ' + e.ex);
+  }
+
+  // ==================== CHAPTER 4: DECK & SLOT MACHINE ====================
+  var deckMode = '20';
+  var deckGender = 'all';
+  var currentSlotSentence = "He's Pikachu. He's lively. He's excited.";
+
+  function renderDeck() {
+    var grid = document.getElementById('cardsGrid');
+    grid.innerHTML = '';
+    for (var i = 0; i < DECK_20.length; i++) {
+      var item = DECK_20[i];
+      if (deckMode === '10' && !item.top10) continue;
+      if (deckGender !== 'all' && item.g !== deckGender) continue;
+
+      var pron = item.g === 'he' ? "He's" : "She's";
+      var pronZh = item.g === 'he' ? '他' : '她';
+      var pronColor = item.g === 'he' ? 'var(--cyan)' : 'var(--coral)';
+      var plainEn = pron + ' ' + item.enName + '. ' + pron + ' ' + item.app + '. ' + pron + ' ' + item.emo + '.';
+      var plainZh = pronZh + '是' + item.zhName + '。' + pronZh + '很' + item.appZh + '。' + pronZh + '很' + item.emoZh + '。';
+
+      var card = document.createElement('div');
+      card.className = 'char-card ' + (item.g === 'he' ? 'he-card' : 'she-card');
+      card.innerHTML =
+        '<div class="char-head">' +
+          '<strong style="font-size:1.12rem; color:#fff;">' + item.id + '. ' + item.zhName + '</strong>' +
+          '<span class="anime-tag">' + item.anime + (item.top10 ? ' ★Top10' : '') + '</span>' +
+        '</div>' +
+        '<div class="char-sent-en">' +
+          '<span style="color:' + pronColor + '">' + pron + '</span> ' + item.enName + '. ' +
+          '<span style="color:' + pronColor + '">' + pron + '</span> <span style="color:var(--emerald)">' + item.app + '</span>. ' +
+          '<span style="color:' + pronColor + '">' + pron + '</span> <span style="color:var(--yellow)">' + item.emo + '</span>.' +
+        '</div>' +
+        '<div class="char-sent-zh">' + plainZh + '</div>' +
+        '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+          '<button class="btn" style="min-height:42px; padding:6px 12px; font-size:0.9rem;" onclick="speakUS(\'' + plainEn.replace(/'/g, "\\'") + '\')">🔊 朗讀</button>' +
+          '<button class="btn" style="min-height:42px; padding:6px 12px; font-size:0.9rem;" onclick="copyText(\'' + plainEn.replace(/'/g, "\\'") + '\')">📋 複製</button>' +
+        '</div>';
+      grid.appendChild(card);
+    }
+  }
+
+  function setDeckMode(m) {
+    deckMode = m;
+    document.getElementById('mode20Btn').classList.toggle('btn-active', m === '20');
+    document.getElementById('mode10Btn').classList.toggle('btn-active', m === '10');
+    renderDeck();
+  }
+
+  function setDeckGender(g) {
+    deckGender = g;
+    document.getElementById('filterAllBtn').classList.toggle('btn-active', g === 'all');
+    document.getElementById('filterHeBtn').classList.toggle('btn-active', g === 'he');
+    document.getElementById('filterSheBtn').classList.toggle('btn-active', g === 'she');
+    renderDeck();
+  }
+
+  function spinSlotMachine() {
+    var reels = ['reelRole', 'reelApp', 'reelEmo'].map(function (id) { return document.getElementById(id); });
+    reels.forEach(function (r) { r.classList.add('spinning'); });
+    var ticks = 0;
+    var timer = setInterval(function () {
+      var rRole = DECK_20[Math.floor(Math.random() * DECK_20.length)];
+      var rApp = DECK_20[Math.floor(Math.random() * DECK_20.length)];
+      var rEmo = EMO_RADAR[Math.floor(Math.random() * EMO_RADAR.length)];
+
+      document.getElementById('rRoleEn').textContent = rRole.enName;
+      document.getElementById('rRoleZh').textContent = rRole.zhName + '｜' + rRole.anime;
+      document.getElementById('rAppEn').textContent = rApp.app;
+      document.getElementById('rAppZh').textContent = rApp.appZh;
+      document.getElementById('rEmoEn').textContent = rEmo.w;
+      document.getElementById('rEmoZh').textContent = rEmo.zh;
+      playTone(300 + ticks * 30, 0.05, 'sine', 0, 0.06);
+
+      ticks++;
+      if (ticks >= 10) {
+        clearInterval(timer);
+        reels.forEach(function (r) { r.classList.remove('spinning'); });
+        var pron = rRole.g === 'he' ? "He's" : "She's";
+        var pronZh = rRole.g === 'he' ? '他' : '她';
+        currentSlotSentence = pron + ' ' + rRole.enName + '. ' + pron + ' ' + rApp.app + '. ' + pron + ' ' + rEmo.w + '.';
+        document.getElementById('slotFullEn').textContent = currentSlotSentence;
+        document.getElementById('slotFullZh').textContent = pronZh + '是' + rRole.zhName + '。' + pronZh + '很' + rApp.appZh + '。' + pronZh + '很' + rEmo.zh + '。';
+        speakUS(currentSlotSentence);
+      }
+    }, 75);
+  }
+
+  function speakSlot() { speakUS(currentSlotSentence); }
+  function copySlot() {
+    var addCartoon = document.getElementById('chkCartoon').checked;
+    copyText(addCartoon ? currentSlotSentence + ', cute cartoon' : currentSlotSentence);
+  }
+
+  // ==================== CHAPTER 5: 10-QUESTION ADVANCED QUIZ ====================
+  var MASTER_QUIZ = [
+    // Part A: Listening (1-5)
+    {
+      id: 1, part: 'A',
+      display: "He's Pikachu. He's lively. He's _______.",
+      audio: "He's Pikachu. He's lively. He's excited.",
+      correct: 'excited',
+      opts: [
+        { w: 'excited', zh: '興奮的' },
+        { w: 'tired', zh: '疲累的' },
+        { w: 'bored', zh: '無聊的' },
+        { w: 'calm', zh: '冷靜的' }
+      ],
+      explain: 'excited（興奮的）屬於高能量正向情緒，形容皮卡丘充滿電、期待開心的模樣！'
+    },
+    {
+      id: 2, part: 'A',
+      display: "She's Hello Kitty. She's lovely. She's _______.",
+      audio: "She's Hello Kitty. She's lovely. She's scared.",
+      correct: 'scared',
+      opts: [
+        { w: 'scared', zh: '害怕的' },
+        { w: 'proud', zh: '驕傲的' },
+        { w: 'cheerful', zh: '開朗愉快的' },
+        { w: 'sleepy', zh: '想睡的' }
+      ],
+      explain: 'scared（害怕的）是當下突然受驚的直覺恐懼，屬於高能量負向情緒。'
+    },
+    {
+      id: 3, part: 'A',
+      display: "He's SpongeBob. He's clean. He's _______.",
+      audio: "He's SpongeBob. He's clean. He's nervous.",
+      correct: 'nervous',
+      opts: [
+        { w: 'nervous', zh: '緊張的' },
+        { w: 'calm', zh: '冷靜的' },
+        { w: 'joyful', zh: '喜悅開心的' },
+        { w: 'lonely', zh: '孤單的' }
+      ],
+      explain: 'nervous（緊張的）是面對考試或上台前手心冒汗、心跳加速的高能量緊張感。'
+    },
+    {
+      id: 4, part: 'A',
+      display: "She's Anya. She's sweet. She's _______.",
+      audio: "She's Anya. She's sweet. She's confused.",
+      correct: 'confused',
+      opts: [
+        { w: 'confused', zh: '困惑的' },
+        { w: 'angry', zh: '生氣的' },
+        { w: 'excited', zh: '興奮的' },
+        { w: 'happy', zh: '開心的' }
+      ],
+      explain: 'confused（困惑的）是歪頭滿臉問號、暫時想不通發生什麼事的情緒。'
+    },
+    {
+      id: 5, part: 'A',
+      display: "She's Anna. She's pretty. She's _______.",
+      audio: "She's Anna. She's pretty. She's joyful.",
+      correct: 'joyful',
+      opts: [
+        { w: 'joyful', zh: '喜悅開心的' },
+        { w: 'upset', zh: '沮喪難過的' },
+        { w: 'worried', zh: '擔心的' },
+        { w: 'shy', zh: '害羞的' }
+      ],
+      explain: 'joyful（喜悅開心的）是高愉悅度正向情緒，100% 可以獨立成句且超道地！'
+    },
+    // Part B: Punctuation & Capitalization Repair (6-10)
+    {
+      id: 6, part: 'B',
+      title: '抓出「缺縮寫撇號」Bug！',
+      clues: ['缺撇號 \''],
+      bug: "Hes Doraemon. Hes cute. Hes happy.",
+      correct: "He's Doraemon. He's cute. He's happy.",
+      opts: [
+        "He's Doraemon. He's cute. He's happy.",
+        "He's doraemon. He's cute. He's happy.",
+        "Hes Doraemon. He's cute. He's happy.",
+        "He' s Doraemon. He' s cute. He' s happy."
+      ],
+      explain: "He is 縮寫成 He's 時，字母 e 與 s 中間一定要緊貼加上撇號 '，不能漏掉也不能加空格！"
+    },
+    {
+      id: 7, part: 'B',
+      title: '抓出「句首與人名未大寫」Bug！',
+      clues: ['句首未大寫', '人名未大寫'],
+      bug: "she's elsa. she's beautiful. she's sad.",
+      correct: "She's Elsa. She's beautiful. She's sad.",
+      opts: [
+        "She's Elsa. She's beautiful. She's sad.",
+        "She's elsa. She's beautiful. She's sad.",
+        "She's Elsa. she's beautiful. she's sad.",
+        "she's Elsa. She's Beautiful. She's Sad."
+      ],
+      explain: '每一個句子的開頭字母（She\'s）以及人物名字（Elsa）第一個字母都要大寫！'
+    },
+    {
+      id: 8, part: 'B',
+      title: '抓出「缺少 3 個句點」Bug！',
+      clues: ['缺少 3 個英文半形句點 .'],
+      bug: "He's Spider-Man He's tall He's worried",
+      correct: "He's Spider-Man. He's tall. He's worried.",
+      opts: [
+        "He's Spider-Man. He's tall. He's worried.",
+        "He's Spider-Man. He's tall. He's worried",
+        "He's Spider-Man, He's tall, He's worried.",
+        "He's Spider-Man。 He's tall。 He's worried。"
+      ],
+      explain: '三句獨立的英文句子，每句結尾都要加上英文半形句點（.），不可用逗號或中文句號「。」。'
+    },
+    {
+      id: 9, part: 'B',
+      title: '抓出「空白鍵位置錯誤」Bug！',
+      clues: ['撇號旁誤加空格', '句點後漏空格'],
+      bug: "She' s Kuromi.She's cool.She's bored.",
+      correct: "She's Kuromi. She's cool. She's bored.",
+      opts: [
+        "She's Kuromi. She's cool. She's bored.",
+        "She' s Kuromi. She's cool. She's bored.",
+        "She's Kuromi.She's cool.She's bored.",
+        "She's Kuromi . She's cool . She's bored ."
+      ],
+      explain: "撇號前後「不能」加空格（She's），而每個英文句點「後面」一定要空一格！"
+    },
+    {
+      id: 10, part: 'B', isBoss: true,
+      title: '🔥 終極魔王題：全能大修錯（性別＋大寫＋撇號＋句點）！',
+      clues: ['性別代名詞錯配', '人名未大寫', '缺撇號 \'', '缺句點 .'],
+      bug: "He's judy hopps. shes fit. She's upset",
+      correct: "She's Judy Hopps. She's fit. She's upset.",
+      opts: [
+        "She's Judy Hopps. She's fit. She's upset.",
+        "He's Judy Hopps. She's fit. She's upset.",
+        "She's judy hopps. She's fit. She's upset.",
+        "She's Judy Hopps. Shes fit. She's upset."
+      ],
+      explain: '哈茱蒂（Judy Hopps）是女生，三句都要用 She\'s，名與姓首字皆大寫，且三句結尾都要有半形句點！'
+    }
+  ];
+
+  var quizMode = 'all';
+  var activeQuestions = [];
+  var qIndex = 0;
+  var qScore = 0;
+  var qCombo = 0;
+  var qMaxCombo = 0;
+  var qResults = []; // 'right' | 'wrong' | null
+  var wrongList = [];
+  var q10TypingMode = false;
+  var qAnswered = false;
+
+  function shuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function startQuizMode(mode) {
+    quizMode = mode;
+    document.getElementById('qmAll').classList.toggle('btn-active', mode === 'all');
+    document.getElementById('qmA').classList.toggle('btn-active', mode === 'partA');
+    document.getElementById('qmB').classList.toggle('btn-active', mode === 'partB');
+
+    if (mode === 'partA') activeQuestions = MASTER_QUIZ.filter(function (q) { return q.part === 'A'; });
+    else if (mode === 'partB') activeQuestions = MASTER_QUIZ.filter(function (q) { return q.part === 'B'; });
+    else activeQuestions = MASTER_QUIZ.slice();
+
+    qIndex = 0;
+    qScore = 0;
+    qCombo = 0;
+    qMaxCombo = 0;
+    qResults = activeQuestions.map(function () { return null; });
+    wrongList = [];
+    q10TypingMode = false;
+    updateQuizHUD();
+    renderQuizQuestion();
+  }
+
+  function updateQuizHUD() {
+    document.getElementById('hudScore').textContent = qScore;
+    document.getElementById('hudMax').textContent = activeQuestions.length * 10;
+    document.getElementById('hudCombo').textContent = qCombo;
+
+    var bar = document.getElementById('quizProgressBar');
+    bar.style.gridTemplateColumns = 'repeat(' + activeQuestions.length + ', 1fr)';
+    bar.innerHTML = '';
+    for (var i = 0; i < activeQuestions.length; i++) {
+      var c = document.createElement('div');
+      c.className = 'q-cell';
+      if (qResults[i] === 'right') c.classList.add('right');
+      else if (qResults[i] === 'wrong') c.classList.add('wrong');
+      else if (i === qIndex) c.classList.add('current');
+      bar.appendChild(c);
+    }
+  }
+
+  function renderQuizQuestion() {
+    qAnswered = false;
+    if (qIndex >= activeQuestions.length) {
+      renderPodium();
+      return;
+    }
+    updateQuizHUD();
+    var q = activeQuestions[qIndex];
+    var stage = document.getElementById('quizStage');
+
+    if (q.part === 'A') {
+      var shuffled = shuffleArr(q.opts);
+      var html =
+        '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+          '<span style="color:var(--cyan); font-weight:700; font-size:1.05rem;">🎧 Part A 聽音辨情緒｜第 ' + (qIndex + 1) + ' / ' + activeQuestions.length + ' 題</span>' +
+          '<span class="wave-box" id="quizWave"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></span>' +
+        '</div>' +
+        '<div class="en" style="font-size:1.45rem; font-weight:700; text-align:center; padding:14px; background:#0A0F1D; border-radius:14px; border:1.5px solid var(--border-subtle); color:#fff;">' +
+          q.display.replace('_______', '<span style="color:var(--yellow); border-bottom:3px solid var(--yellow); padding:0 12px;">_______</span>') +
+        '</div>' +
+        '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:14px 0;">' +
+          '<button class="btn btn-primary" onclick="speakUS(\'' + q.audio.replace(/'/g, "\\'") + '\', 0.9)">🔊 播放美式英語語音</button>' +
+          '<button class="btn btn-yellow" onclick="speakUS(\'' + q.audio.replace(/'/g, "\\'") + '\', 0.72)">🐢 慢速清楚重播 (0.72x)</button>' +
+        '</div>' +
+        '<div class="quiz-options-grid" id="qOptsWrap"></div>' +
+        '<div class="feedback-panel" id="qFeedback"></div>';
+      stage.innerHTML = html;
+
+      var wrap = document.getElementById('qOptsWrap');
+      shuffled.forEach(function (opt, idx) {
+        var btn = document.createElement('button');
+        btn.className = 'q-opt';
+        btn.setAttribute('data-val', opt.w);
+        btn.innerHTML = '<span>' + String.fromCharCode(65 + idx) + '. ' + opt.w + '</span><span class="opt-zh" style="display:none; font-family:var(--font-zh); font-size:0.95rem; color:var(--yellow);">' + opt.zh + '</span>';
+        btn.onclick = function () { submitAnswer(opt.w, btn); };
+        wrap.appendChild(btn);
+      });
+    } else {
+      // Part B
+      var shuffledB = shuffleArr(q.opts);
+      var clueHtml = q.clues.map(function (c) { return '<span class="clue-tag">🔍 診斷線索：' + c + '</span>'; }).join('');
+      var bossSwitch = q.isBoss
+        ? '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">' +
+            '<button class="btn ' + (!q10TypingMode ? 'btn-active' : '') + '" onclick="toggleQ10Mode(false)">🖱️ 點擊選修模式</button>' +
+            '<button class="btn ' + (q10TypingMode ? 'btn-active' : '') + '" onclick="toggleQ10Mode(true)">⌨️ iPad 親自打字修錯模式</button>' +
+          '</div>'
+        : '';
+
+      var bodyHtml = '';
+      if (q.isBoss && q10TypingMode) {
+        bodyHtml =
+          '<div class="typing-area">' +
+            '<label style="display:block; margin-bottom:8px; color:var(--cyan); font-weight:700;">請在下方輸入 100% 正確的完整三句英文（即時紅綠逐字比對）：</label>' +
+            '<input type="text" id="bossInput" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="She\'s Judy Hopps. ..." oninput="updateBossDiff()">' +
+            '<div class="char-diff-preview" id="bossDiffPreview"><span style="color:var(--text-muted); font-family:var(--font-zh); font-size:0.95rem;">開始打字即可看到即時紅綠對照提示……</span></div>' +
+            '<button class="btn btn-primary" style="margin-top:12px;" onclick="submitBossTyping()">✅ 送出我的修錯答案</button>' +
+          '</div>';
+      } else {
+        bodyHtml = '<div class="quiz-options-grid single-col" id="qOptsWrap"></div>';
+      }
+
+      stage.innerHTML =
+        '<div style="color:var(--orange); font-weight:700; font-size:1.05rem; margin-bottom:8px;">🔧 Part B 標點修錯｜第 ' + (qIndex + 1) + ' / ' + activeQuestions.length + ' 題：' + q.title + '</div>' +
+        '<div class="clue-lights">' + clueHtml + '</div>' +
+        '<div class="bug-box">🐛 Bug 句子：' + q.bug + '</div>' +
+        bossSwitch +
+        bodyHtml +
+        '<div class="feedback-panel" id="qFeedback"></div>';
+
+      if (!(q.isBoss && q10TypingMode)) {
+        var wrapB = document.getElementById('qOptsWrap');
+        shuffledB.forEach(function (optStr, idx) {
+          var btn = document.createElement('button');
+          btn.className = 'q-opt';
+          btn.setAttribute('data-val', optStr);
+          btn.textContent = String.fromCharCode(65 + idx) + '. ' + optStr;
+          btn.onclick = function () { submitAnswer(optStr, btn); };
+          wrapB.appendChild(btn);
+        });
+      }
+    }
+  }
+
+  function toggleQ10Mode(isTyping) {
+    if (qAnswered) return;
+    q10TypingMode = isTyping;
+    renderQuizQuestion();
+  }
+
+  function updateBossDiff() {
+    var input = document.getElementById('bossInput').value;
+    var target = activeQuestions[qIndex].correct;
+    var preview = document.getElementById('bossDiffPreview');
+    if (!input) {
+      preview.innerHTML = '<span style="color:var(--text-muted); font-family:var(--font-zh); font-size:0.95rem;">開始打字即可看到即時紅綠對照提示……</span>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < input.length; i++) {
+      var ch = input.charAt(i);
+      var safeCh = ch === ' ' ? '&nbsp;' : ch.replace(/</g, '&lt;');
+      if (i < target.length && ch === target.charAt(i)) {
+        html += '<span class="diff-ok">' + safeCh + '</span>';
+      } else {
+        html += '<span class="diff-err">' + safeCh + '</span>';
+      }
+    }
+    preview.innerHTML = html;
+  }
+
+  function submitBossTyping() {
+    if (qAnswered) return;
+    var val = document.getElementById('bossInput').value.trim();
+    submitAnswer(val, null);
+  }
+
+  function submitAnswer(chosen, btnEl) {
+    if (qAnswered) return;
+    qAnswered = true;
+    var q = activeQuestions[qIndex];
+    var isRight = (chosen === q.correct);
+
+    // Reveal Chinese on Part A options & lock all buttons
+    var btns = document.querySelectorAll('#qOptsWrap .q-opt');
+    btns.forEach(function (b) {
+      b.disabled = true;
+      var zhSpan = b.querySelector('.opt-zh');
+      if (zhSpan) zhSpan.style.display = 'inline';
+      if (b.getAttribute('data-val') === q.correct) b.classList.add('correct');
+      else if (b === btnEl && !isRight) b.classList.add('wrong');
+    });
+
+    if (isRight) {
+      qScore += 10;
+      qCombo++;
+      if (qCombo > qMaxCombo) qMaxCombo = qCombo;
+      qResults[qIndex] = 'right';
+      sfxCorrect(qCombo);
+    } else {
+      qCombo = 0;
+      qResults[qIndex] = 'wrong';
+      wrongList.push({ q: q, userAns: chosen || '(未作答)' });
+      sfxWrong();
+    }
+    updateQuizHUD();
+
+    var fb = document.getElementById('qFeedback');
+    var audioSentence = q.part === 'A' ? q.audio : q.correct;
+    var diffHtml = q.part === 'B'
+      ? '<div style="margin:8px 0; font-family:var(--font-en); font-size:1.12rem;"><span class="diff-fix-old">' + q.bug + '</span> ➔ <span class="diff-fix-new">' + q.correct + '</span></div>'
+      : '<div style="margin:8px 0; font-family:var(--font-en); font-size:1.18rem; color:var(--emerald); font-weight:700;">' + q.audio + '</div>';
+
+    fb.innerHTML =
+      '<div style="font-size:1.15rem; font-weight:700; color:' + (isRight ? 'var(--emerald)' : 'var(--coral)') + ';">' +
+        (isRight ? '🎉 答對了！＋10 分' + (qCombo >= 2 ? '（🔥 ' + qCombo + ' 連擊！）' : '') : '💡 差一點點！一起看正確解答：') +
+      '</div>' +
+      diffHtml +
+      '<p style="margin:6px 0 12px 0; color:#E2E8F0; font-size:0.98rem;">' + q.explain + '</p>' +
+      '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+        '<button class="btn" onclick="speakUS(\'' + audioSentence.replace(/'/g, "\\'") + '\')">🔊 朗讀正確三句</button>' +
+        '<button class="btn btn-primary" onclick="nextQuizQuestion()">' + (qIndex < activeQuestions.length - 1 ? '下一題 ➔' : '🏆 查看闖關頒獎台') + '</button>' +
+      '</div>';
+    fb.classList.add('show');
+    speakUS(audioSentence);
+  }
+
+  function nextQuizQuestion() {
+    qIndex++;
+    renderQuizQuestion();
+  }
+
+  function renderPodium() {
+    sfxVictory();
+    var maxScore = activeQuestions.length * 10;
+    var pct = Math.round((qScore / maxScore) * 100);
+    var rank = pct >= 90 ? '🏆 S 級英語造句神探' : (pct >= 70 ? '🌟 A 級 Padlet 黃金達人' : '🚀 B 級潛力挑戰者');
+
+    var wrongHtml = '';
+    if (wrongList.length === 0) {
+      wrongHtml = '<p style="color:var(--emerald); font-size:1.1rem; font-weight:700;">✨ 太強了！零失誤全對通關，直接上 Padlet 大展身手吧！</p>';
+    } else {
+      wrongHtml = '<div style="text-align:left; margin-top:14px; background:#0A0F1D; border-radius:14px; padding:14px; border:1px solid var(--border-subtle);">' +
+        '<h4 style="margin:0 0 10px 0; color:var(--coral);">📌 專屬錯題一鍵複習清單（共 ' + wrongList.length + ' 題）</h4>' +
+        wrongList.map(function (item) {
+          var ans = item.q.part === 'A' ? item.q.audio : item.q.correct;
+          return '<div style="padding:8px 0; border-bottom:1px solid #1E293B;">' +
+            '<div class="en" style="color:var(--emerald); font-weight:700;">✔ ' + ans + '</div>' +
+            '<div style="font-size:0.9rem; color:#CBD5E1;">' + item.q.explain + '</div>' +
+            '<button class="btn" style="min-height:36px; padding:4px 10px; font-size:0.85rem; margin-top:6px;" onclick="speakUS(\'' + ans.replace(/'/g, "\\'") + '\')">🔊 重聽這句</button>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+    }
+
+    document.getElementById('quizStage').innerHTML =
+      '<div class="podium-box">' +
+        '<div style="font-size:2rem; font-weight:700; color:var(--yellow); margin-bottom:6px;">' + rank + '</div>' +
+        '<div style="font-size:1.3rem; color:#fff; margin-bottom:10px;">總分：<strong style="color:var(--emerald);">' + qScore + ' / ' + maxScore + '</strong> 分　｜　最高連擊：<strong style="color:var(--orange);">🔥 ' + qMaxCombo + '</strong></div>' +
+        wrongHtml +
+        '<div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
+          '<button class="btn btn-primary" onclick="startQuizMode(quizMode)">🔄 重新挑戰（選項自動洗牌）</button>' +
+          '<button class="btn btn-emerald" onclick="switchChapter(4)">🎲 去玩爆笑混搭召喚機</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // ==================== 8-SCENE AUTO-PLAY GUIDED ANIMATION ====================
+  var AUTO_SCENES = [
+    { ch: 1, text: '第 1 / 8 幕｜黃金三句縮寫變身：He is 變成 He\'s，發光撇號飛入補位！', run: function () { setFormulaGender('he'); highlightRule(1); } },
+    { ch: 1, text: '第 2 / 8 幕｜女生主角三句都用 She\'s，別忘了 3 個英文半形句點！', run: function () { setFormulaGender('she'); highlightRule(3); } },
+    { ch: 2, text: '第 3 / 8 幕｜外貌相機焦距：beautiful 廣角大片美、pretty 特寫五官美！', run: function () { setLensGroup('beauty'); selectLensItem(0, true); } },
+    { ch: 2, text: '第 4 / 8 幕｜活力體態組：strong 看力量、fit 看健康、sporty 陽光運動風！', run: function () { setLensGroup('vital'); selectLensItem(0, true); } },
+    { ch: 3, text: '第 5 / 8 幕｜情緒能量雷達：excited 能量最高，joyful 100% 獨立成句！', run: function () { selectEmo(0, true); } },
+    { ch: 3, text: '第 6 / 8 幕｜恐懼焦慮區分：scared 是當下嚇到，nervous 是上台前緊張！', run: function () { selectEmo(9, true); } },
+    { ch: 4, text: '第 7 / 8 幕｜啟動爆笑混搭召喚機，一鍵複製去 Padlet 生圖！', run: function () { spinSlotMachine(); } },
+    { ch: 5, text: '第 8 / 8 幕｜進入主題五：挑戰 10 題聽音辨情緒與標點修錯大關卡！', run: function () { startQuizMode('all'); } }
+  ];
+
+  var autoTimer = null;
+  var autoIdx = 0;
+  var autoPaused = false;
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    autoIdx = 0;
+    autoPaused = false;
+    document.getElementById('autoplayBar').classList.add('show');
+    document.getElementById('pauseAutoBtn').textContent = '⏸ 暫停';
+    runAutoScene();
+    autoTimer = setInterval(function () {
+      if (autoPaused) return;
+      autoIdx++;
+      if (autoIdx >= AUTO_SCENES.length) {
+        stopAutoPlay();
+        showToast('🎉 8 幕全自動導覽動畫播放完成！');
+        return;
+      }
+      runAutoScene();
+    }, 5200);
+  }
+
+  function runAutoScene() {
+    var s = AUTO_SCENES[autoIdx];
+    switchChapter(s.ch);
+    document.getElementById('autoplayCaption').textContent = s.text;
+    document.getElementById('autoplayFill').style.width = Math.round(((autoIdx + 1) / AUTO_SCENES.length) * 100) + '%';
+    s.run();
+  }
+
+  function togglePauseAuto() {
+    autoPaused = !autoPaused;
+    document.getElementById('pauseAutoBtn').textContent = autoPaused ? '▶ 繼續播放' : '⏸ 暫停';
+  }
+
+  function prevAutoStep() {
+    if (autoIdx > 0) { autoIdx--; runAutoScene(); }
+  }
+
+  function nextAutoStep() {
+    if (autoIdx < AUTO_SCENES.length - 1) { autoIdx++; runAutoScene(); }
+  }
+
+  function stopAutoPlay() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    document.getElementById('autoplayBar').classList.remove('show');
+  }
+
+  // ==================== INIT ====================
+  window.addEventListener('DOMContentLoaded', function () {
+    renderFormula();
+    setLensGroup('beauty');
+    initRadar();
+    renderDeck();
+    startQuizMode('all');
+    if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+  });
+</script>
+</body>
+</html>
