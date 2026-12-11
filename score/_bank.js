@@ -284,6 +284,9 @@ put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs
 /* 2026-12-09 第九十一次：⚡ 等人 小遊戲 的 三年級 第三課 題目（三、四年級 都 玩；第幾題 ＝ g3l3/_bank.json 的 位置）*/
 ['g3', 'g4'].forEach(g => put(g + 'gm_lm-l3', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜📗 三年級 第三課', lm: 1, qs: require('../g3l3/_bank.json') }));
 put('g4gm_r2-x25', { name: '🐾 四年級 Review 2｜25 題 闖關（預覽）', qs: require('../review2/_bank.json') });   /* 2026-12-07 第七十九次 */
+/* 2026-12-11 第一百零五次 B：🌟 我 的 夢想 25 題 闖關（dream/、dream/g3/，lesson/ 共用 引擎；第幾題 ＝ _bank.json 的 位置）*/
+put('g4gm_dr-x25', { name: '🌟 四年級 我 的 夢想｜25 題 闖關', qs: require('../dream/_bank.json') });
+put('g3gm_dr-x25', { name: '🌟 三年級 我 的 夢想｜25 題 闖關', qs: require('../dream/g3/_bank.json') });
 /* 2026-12-03 第七十次：⚔️ 左右 對戰 新 主題（🎧 聽力 同 一句、🔤 自然發音 只 用 老師 准 的 考法）＝ vs/_lbank.json（node vs/_build.js 做；題號 只 可以 接 在 後面）*/
 if (fs.existsSync(path.join(ROOT, 'vs', '_lbank.json'))) { const LBK = JSON.parse(fs.readFileSync(path.join(ROOT, 'vs', '_lbank.json'), 'utf8')); Object.keys(LBK).forEach(k => put(k, LBK[k]));
   /* 第九十三次 老師 5：⚔️ 字母 的 聲音（phaz）錯題 分析 附 題目 的 聲音 ＝ al（異同 題 兩個 字 ＝ al＋al2）*/

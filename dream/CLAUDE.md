@@ -1,0 +1,56 @@
+# dream/ — 🌟 我 的 夢想 My Dream（規格）
+
+> 2026-12-11 第一百零五次 B（老師：夢想 句型 甲 三句＋丙＋真實 照片 ➜ 輸入 自己 專屬 的 短文 ➜ 照片 動畫＋3D 特效；
+> 25 題 用 Review 2 秒懂 單字 選項 方式；🎰 拉霸機 只 當 上課 引起 動機）。計畫 `review2/2026-12-11_第一百零五次_計畫.md`。
+
+## 一、網址
+
+| 頁 | 網址 |
+|---|---|
+| 四年級 秒懂 動畫＋25 題 | https://hsieny627-jpg.github.io/AI-Agent-Open-Code/dream/ |
+| 三年級 秒懂 動畫＋25 題 | https://hsieny627-jpg.github.io/AI-Agent-Open-Code/dream/g3/ |
+| ✍️ 寫 我 的 夢想 短文 | https://hsieny627-jpg.github.io/AI-Agent-Open-Code/dream/write.html?g=4 （三年級 `?g=3`）|
+| 🎰 夢想 拉霸機 | https://hsieny627-jpg.github.io/AI-Agent-Open-Code/dream/slot.html （三年級 `?g=3`）|
+
+## 二、句型（老師 選 甲 三句）
+
+| 年級 | 句子 |
+|---|---|
+| 三年級 | I’m Ken.／I want to be a baseball player. |
+| 四年級 | I’m Ken.／I want to be a baseball player.／I’m playing baseball in the park in America. |
+
+- 職業 20 個、地點、國家 6 個（國旗 `lesson/_flags.js`）、建議 名字 男 10 女 10：全部 在 `_dream.js`（**改 內容 只 改 這裡**）。
+- a／an 自動（母音 開頭 ＝ an）。astronaut、pilot 不加 國家（`nc`：在 太空、在 天空）。
+- 中文 語序：「我 在 日本 的 公園 正在 打 棒球。」；我的 房間：「我 在 美國，在 我的 房間 正在 …」。
+
+## 三、照片（真實 照片＝Pexels）
+
+- `ph/<職業>_<n>_s.jpg`（720 正方形，3D 特效 用）、`_w.jpg`（960×720，卡片＋成果秀）。出處 `ph/credits.json`（Pexels License，成果秀 左下角 有 出處 連結）。
+- **每 一張 都 先 看過 才 用**：不放 赤裸 上身、戴 口罩、太 暗 的。換 照片：放進 `ph/` ➜ 改 `credits.json` ➜ build。
+- 學生 資料 不 外流：**不用 外面 的 AI 生圖**；「AI 照片 動畫」＝ 網站 自己 用 真實 照片 做 的 推近 鏡頭＋光束＋金粉＋3D 特效（`review2/_fx3d.js` 18 種）。
+
+## 四、✍️ 寫 短文（write.html，`_write_build.js`）
+
+1. 一次 一步：① 名字（自己 打 英文，或 點 建議 名字）② 職業（20 張 照片 卡，點 了 唸）③ 地點（只 給 跟 職業 合 的）④ 國家（三年級 只有 ①②）。
+2. 左邊「📝 我 的 短文」表格：空格 ＝ 黃 底線；點 一行 回去 改。全部 選好 才 出現〔⌨️ 開始 打字！〕（要 登入：`scGate`）。
+3. 打字：一句 一句、**100% 一樣 才 過**（’ 和 ' 都 算 對）；打錯 ＝ 紅框＋一句 提示（大寫／空格／句點／’ 怎麼 打）。
+4. 分數 ＝ 正確 80%＋速度 20%（照 Review 2 第八十五次；打錯 一次 扣 15、速度 每 分鐘 10～40 個 字母）。
+5. 🎬 成果秀：寬 照片 慢慢 推近、名字 放大、句子 一句 一句 出來＋唸（自己 打 的 名字 沒有 語音 ＝ 不唸）➜ 🪄 3D 特效（分數 愈 高 解鎖 愈 多，可以 自己 換）。
+6. 成績 `g3gm_dr-st`／`g4gm_dr-st`（m:'g'，20 題 ＝ 分數÷5；不用 重新 部署）。
+
+## 五、25 題 闖關（`_build.js`，lesson/ 共用 引擎）
+
+- 四年級 J3 A2 L4 P3 S3 N2 E3 C2 W1 G2；三年級 J5 A3 L6 P5 S4 G2。題目、選項 全 英文（聽 句子 選 中文 例外）；錯 的 選項 是 對 的 英文 只是 意思 不對；選項 重複 ➜ build 失敗。
+- 成績 `g4gm_dr-x25`、`g3gm_dr-x25`（`score/_bank.js` 已 登記；第 2 次 以後 10 題 ＝ `score/_round.js` 照舊）。
+
+## 六、build／量測
+
+```
+TTS_MODELS=<模型資料夾> node dream/_build.js
+node dream/_verify.js
+node lesson/_verify.js dream
+node lesson/_verify.js dream/g3
+```
+- 語音 HiFi-Captain 女聲（`tools/tts_gen.py hf`），每 一句 Whisper 聽寫 對 了 才 留（模型 `sherpa-onnx-whisper-small.en` 放 在 TTS_MODELS）。
+  ⚠ sherpa-onnx 2.x 不能 用（Piper 模型 讀 不到 音標）➜ `pip install sherpa-onnx==1.12.40 lameenc`。
+- 連結：總首頁（`words/_hubfd.js`：三年級／四年級「第三、四課＋期末」資料夾）。

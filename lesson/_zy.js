@@ -5,6 +5,19 @@
  * 課本 字 用 phonics/_book.js（strong thin short tall he she tired angry happy sad yes no not、房間…），其他 字 寫 在 下面 W；查不到 ＝ build 失敗 */
 const BOOK = require('../phonics/_book.js');
 const W = {
+  /* 2026-12-11 第一百零五次 B 🌟 夢想 短文（dream/）要 的 字（音素 照 CMU 美式 字典；名字 照 常見 美式 唸法）*/
+  want: { g: 'w:W a:AA n:N t:T', sy: 'want' }, be: { g: 'b:B e:IY', sy: 'be' }, esports: { g: 'e:IY s:S p:P o:AO r:RC t:T s:S', sy: 'e·sports' },
+  cartoonist: { g: 'c:K a:AA r:RC t:T oo:UW n:N i:IH s:S t:T', sy: 'car·too·nist' }, astronaut: { g: 'a:AE s:S t:T r:R o:AH0 n:N au:AO t:T', sy: 'as·tro·naut' },
+  engineer: { g: 'e:EH n:N g:JH i:AH0 n:N ee:IH r:RC', sy: 'en·gi·neer' }, sick: { g: 's:S i:IH ck:K', sy: 'sick' }, people: { g: 'p:P eo:IY p:P l:AH0+L e:-', sy: 'peo·ple' },
+  teaching: { g: 't:T ea:IY ch:CH i:IH ng:NG', sy: 'tea·ching' }, making: { g: 'm:M a:EY k:K i:IH ng:NG', sy: 'ma·king' }, baking: { g: 'b:B a:EY k:K i:IH ng:NG', sy: 'ba·king' },
+  cake: { g: 'c:K a:EY k:K e:-', sy: 'cake' }, doing: { g: 'd:D o:UW i:IH ng:NG', sy: 'do·ing' }, experiment: { g: 'e:IH x:K+S p:P e:EH r:R i:AH0 m:M e:AH0 n:N t:T', sy: 'ex·pe·ri·ment' },
+  flying: { g: 'f:F l:L y:AY i:IH ng:NG', sy: 'fly·ing' }, spaceship: { g: 's:S p:P a:EY c:S e:- sh:SH i:IH p:P', sy: 'space·ship' }, plane: { g: 'p:P l:L a:EY n:N e:-', sy: 'plane' },
+  building: { g: 'b:B u:- i:IH l:L d:D i:IH ng:NG', sy: 'buil·ding' }, robot: { g: 'r:R o:OW b:B o:AA t:T', sy: 'ro·bot' }, taking: { g: 't:T a:EY k:K i:IH ng:NG', sy: 'ta·king' },
+  care: { g: 'c:K a:EH r:RC e:-', sy: 'care' }, of: { g: 'o:AH f:V', sy: 'of' }, on: { g: 'o:AA n:N', sy: 'on' }, field: { g: 'f:F ie:IY l:L d:D', sy: 'field' },
+  classroom: { g: 'c:K l:L a:AE ss:S r:R oo:UW m:M', sy: 'class·room' }, stage: { g: 's:S t:T a:EY g:JH e:-', sy: 'stage' }, lab: { g: 'l:L a:AE b:B', sy: 'lab' },
+  space: { g: 's:S p:P a:EY c:S e:-', sy: 'space' }, sky: { g: 's:S k:K y:AY', sy: 'sky' },
+  ryan: { g: 'R:R y:AY a:AH0 n:N', sy: 'Ry·an' }, alex: { g: 'A:AE l:L e:AH0 x:K+S', sy: 'A·lex' }, zoe: { g: 'Z:Z o:OW e:IY', sy: 'Zo·e' }, kate: { g: 'K:K a:EY t:T e:-', sy: 'Kate' },
+  ivy: { g: 'I:AY v:V y:IY', sy: 'I·vy' }, ella: { g: 'E:EH ll:L a:AH0', sy: 'E·lla' }, nina: { g: 'N:N i:IY n:N a:AH0', sy: 'Ni·na' },
   /* 2026-12-10 第九十五次 E：句型卡、Review 1、單字 網站、自然發音 字卡 的〔🔍〕秒懂 頁 要 的 字（音素 對照 CMU 美式 字典；品牌 名 對照 官方 唸法）*/
   alan: { g: 'A:AE l:L a:AH0 n:N', sy: 'A·lan' }, animal: { g: 'A:AE n:N i:AH0 m:M a:AH0 l:L', sy: 'A·ni·mal' }, beyblade: { g: 'B:B ey:EY b:B l:L a:EY d:D e:-', sy: 'Bey·blade' }, beyblades: { g: 'B:B ey:EY b:B l:L a:EY d:D e:- s:Z', sy: 'Bey·blades' },
   crossing: { g: 'C:K r:R o:AO ss:S i:IH ng:NG', sy: 'Cro·ssing' }, french: { g: 'F:F r:R e:EH n:N ch:CH', sy: 'French' }, hi: { g: 'H:HH i:AY', sy: 'Hi' }, kart: { g: 'K:K a:AA r:RC t:T', sy: 'Kart' },

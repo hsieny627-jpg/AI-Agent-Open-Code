@@ -1,0 +1,126 @@
+/* dream/_build.js — 🌟 我 的 夢想（2026-12-11 第一百零五次 B；規格 dream/CLAUDE.md）
+ *   TTS_MODELS=<模型> node dream/_build.js
+ * 產生：dream/index.html（四年級：秒懂 動畫＋25 題 闖關，lesson/ 共用 引擎）、dream/g3/index.html（三年級）、
+ *       dream/write.html（✍️ 寫 我 的 夢想 短文：一步 一步 點 選 ➜ 打字 ➜ 📸 照片 動畫＋🪄 3D 特效；?g=3／4）、dream/slot.html（🎰 上課 引起 動機）
+ * 🔒 題目、選項 全 英文（聽 句子 選 中文 意思 例外，照 g3l3）；錯 的 選項 都 是 對 的 英文，只是 意思 不對。 */
+const fs = require('fs'), path = require('path');
+const D = require('./_dream.js'), FL = require('../lesson/_flags.js');
+const J = x => JSON.stringify(x);
+const SH = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const pick = (a, n, s) => a.map((x, i) => [x, SH(s + i)]).sort((p, q) => p[1] - q[1]).slice(0, n).map(x => x[0]);
+/* 照片 ＝ ART（lesson 的 圖 是 <svg viewBox 0 0 200 130> 裡面 的 東西）；國旗 ＝ lesson/_flags.js */
+function mkArt(pre) {
+  const A = {}, L = {};
+  D.JOBS.forEach((j, i) => { A['j' + i] = '<image href="' + pre + 'ph/' + j.ph[0] + '_w.jpg" x="0" y="0" width="200" height="130" preserveAspectRatio="xMidYMid slice"/>'; L['j' + i] = '📸 ' + j.en; });
+  D.C.forEach(c => { A['f' + c[0]] = FL.flag(c[0]).replace('<svg class="flg"', '<svg x="40" y="15" width="120" height="80"').replace(' aria-hidden="true"', '') + '<rect x="40" y="15" width="120" height="80" fill="none" stroke="#333" stroke-width="1.5"/>'; L['f' + c[0]] = '🏳 ' + c[0]; });
+  return { A, L };
+}
+/* 逐字 中文（片語 一塊：want to be、playing baseball、in the park、in America）*/
+function gloss() {
+  const GL = { i: '我', "'m": '是', a: '一位', an: '一位', 'want to be': '想要 當', ken: 'Ken', emma: 'Emma' };
+  D.JOBS.forEach(j => { GL[j.en.toLowerCase()] = j.zh.replace(/（.*）/, ''); GL[j.act.toLowerCase()] = j.actz; j.pl.forEach(p => { GL[p[0].toLowerCase()] = p[1]; }); });
+  D.C.forEach(c => { GL['in ' + c[0].toLowerCase()] = '在 ' + c[1].replace(/（.*）/, ''); });
+  return GL;
+}
+const HL = { i: 'gold' };
+const ING = { z: { "'m": '正在' } };
+function build(g) {
+  const dir = g === 4 ? __dirname : path.join(__dirname, 'g3'); fs.mkdirSync(dir, { recursive: true });
+  const pre = g === 4 ? '' : '../';
+  const GL = gloss(), Lb = require('../lesson/_lib.js')(GL, HL), R = Lb.R, ART = mkArt(pre);
+  const JI = en => D.JOBS.findIndex(j => j.en === en), JO = en => D.JOBS[JI(en)];
+  const r2 = j => R('{I} want to be ' + j.a + ' ' + j.en + '.'), r1 = nm => R('{I}’m ' + nm + '.');
+  const r3 = (j, p, c) => R('{I}’m ' + j.act + (p ? ' ' + p[0] : '') + (p && c && !j.nc ? ' in ' + c[0] : '') + '.', ING);
+  const t3 = (j, p, c) => 'I’m ' + j.act + (p ? ' ' + p[0] : '') + (p && c && !j.nc ? ' in ' + c[0] : '') + '.';
+  const z3s = j => '我 正在 ' + j.actz + '。';
+  const S = [], sc = o => { S.push(o); return S.length - 1; };
+  const SEC = g === 4 ? ['🌟 I want to be ___.（我 想要 當…）', '🔤 a 還是 an？', '🏃 I’m ___ing.（我 正在…）', '📍 在 哪裡？', '🌍 在 哪 一國？', '📝 我 的 夢想 短文']
+    : ['🌟 I want to be ___.（我 想要 當…）', '🔤 a 還是 an？', '📝 我 的 夢想 短文'];
+  const sD = g === 4 ? [0, 1, 2, 3, 4, 5] : [0, 1, null, null, null, 2];
+  /* 一 I want to be ___. */
+  const pA = ['doctor', 'baseball player', 'teacher', 'singer'].map((en, k) => { const j = JO(en); return sc({ id: 'w' + k, sec: sD[0], kind: 'rows', pic: 'j' + JI(en), rows: [r2(j)], toc: 'I want to be ' + j.a + ' ' + en + '.', h: '🌟 I want to be ＝ 我 想要 當', z: D.z2(j) }); });
+  /* 二 a 還是 an（第一個 聲音 是 a e i o u ➜ an）*/
+  const pB = [sc({ id: 'a0', sec: sD[1], kind: 'rows', pic: 'j' + JI('artist'), rows: [r2(JO('artist')), r2(JO('astronaut')), r2(JO('engineer'))], toc: 'an artist／an astronaut／an engineer', h: '🔤 a e i o u 的 聲音 開頭 ➜ an', z: '我 想要 當 一位 畫家。我 想要 當 一位 太空人。我 想要 當 一位 工程師。' }),
+    sc({ id: 'a1', sec: sD[1], kind: 'rows', pic: 'j' + JI('pilot'), rows: [r2(JO('pilot')), r2(JO('nurse')), r2(JO('vet'))], toc: 'a pilot／a nurse／a vet', h: '🔤 其他 聲音 開頭 ➜ a', z: '我 想要 當 一位 飛行員。我 想要 當 一位 護理師。我 想要 當 一位 獸醫。' })];
+  const pC = [], pD = [], pE = [];
+  if (g === 4) {
+    ['baseball player', 'singer', 'cook'].forEach((en, k) => { const j = JO(en); pC.push(sc({ id: 'i' + k, sec: 2, kind: 'rows', pic: 'j' + JI(en), rows: [r3(j)], toc: t3(j), h: '🏃 I’m ___ing. ＝ 我 正在…', z: z3s(j) })); });
+    [['baseball player', 0], ['baseball player', 1], ['singer', 0]].forEach((x, k) => { const j = JO(x[0]), p = j.pl[x[1]];
+      pD.push(sc({ id: 'p' + k, sec: 3, kind: 'rows', pic: 'j' + JI(x[0]), rows: [r3(j, p)], toc: t3(j, p), h: '📍 ' + p[0] + ' ＝ ' + p[1], z: '我 ' + p[1] + ' 正在 ' + j.actz + '。' })); });
+    [['baseball player', 0, 0], ['singer', 0, 1]].forEach((x, k) => { const j = JO(x[0]), p = j.pl[x[1]], c = D.C[x[2]];
+      pE.push(sc({ id: 'c' + k, sec: 4, kind: 'rows', pic: 'f' + c[0], rows: [r3(j, p, c)], toc: t3(j, p, c), h: '🌍 in ' + c[0] + ' ＝ 在 ' + c[1], z: D.z3(j, p, c) })); });
+  }
+  /* 最後 我 的 夢想 短文（兩個 例子）*/
+  const ex = [['Ken', 'baseball player', 0, 0], ['Emma', 'singer', 0, 1]];
+  const pF = ex.map((x, k) => { const j = JO(x[1]), p = j.pl[x[2]], c = D.C[x[3]];
+    const rows = [r1(x[0]), r2(j)].concat(g === 4 ? [r3(j, p, c)] : []);
+    return sc({ id: 'd' + k, sec: sD[5], kind: 'rows', pic: 'j' + JI(x[1]), rows, toc: rows.map(r => r.en).join(' '), h: '📝 ' + x[0] + ' 的 夢想', z: ['我 是 ' + x[0] + '。', D.z2(j)].concat(g === 4 ? [D.z3(j, p, c)] : []).join('') }); });
+  const STU = [pA[0], pA[1], pB[0], pB[1]].concat(g === 4 ? [pC[0], pD[0], pE[0]] : []).concat(pF);
+  /* ════ 25 題 ════ */
+  const fb = (rows, z, why, fp) => ({ ft: rows, fe: rows.map(r => r.en).join(' '), fz: z, why, fp: fp || '' });
+  const Q = { J: [], A: [], L: [], P: [], S: [] }; if (g === 4) Object.assign(Q, { N: [], E: [], C: [], W: [] }); Q.G = [];
+  const near = (j, n) => pick(D.JOBS.filter(x => x !== j), n, j.en);
+  /* J 🎧 聽 職業 ➜ 選 照片 */
+  D.JOBS.forEach((j, i) => Q.J.push(Object.assign({ ty: 'J', ask: '🎧 Listen and choose the picture.', lis: j.en, pics: 1, sec: 20, o: ['j' + i].concat(near(j, 3).map(x => 'j' + JI(x.en))) },
+    fb([r2(j)], D.z2(j), j.en + ' ＝ ' + j.zh, 'j' + i))));
+  /* A a 還是 an（選項 a／an／the：the 也 是 真的 英文，但 這裡 是「一位」）*/
+  D.JOBS.forEach(j => Q.A.push(Object.assign({ ty: 'A', ask: '🔤 a or an?', q: 'I want to be ______ ' + j.en + '.', o3: 1, o: [j.a, j.a === 'a' ? 'an' : 'a', 'the'] },
+    fb([r2(j)], D.z2(j), j.a === 'an' ? j.en + ' 第一個 聲音 是 母音 ➜ an' : j.en + ' 第一個 聲音 不是 母音 ➜ a'))));
+  /* L 🎧 聽 句子 ➜ 選 中文 意思 */
+  D.JOBS.forEach((j, i) => { const ds = near(j, 3);
+    Q.L.push(Object.assign({ ty: 'L', ask: '🎧 聽 句子 ➜ 選 中文 意思', lis: D.s2(j).replace(/’/g, "'"), o: [D.z2(j)].concat(ds.map(D.z2)) }, fb([r2(j)], D.z2(j), j.en + ' ＝ ' + j.zh)));
+    if (g === 4) { const p = j.pl[0], c = D.C[i % D.C.length], c2 = D.C[(i + 2) % D.C.length];
+      const o = [D.z3(j, p, c), D.z3(ds[0], ds[0].pl[0], c), j.nc ? D.z3(ds[1], ds[1].pl[0], c) : D.z3(j, p, c2), D.z3(ds[2], ds[2].pl[0], c2)];
+      if (new Set(o).size === 4) Q.L.push(Object.assign({ ty: 'L', ask: '🎧 聽 句子 ➜ 選 中文 意思', lis: D.s3(j, p, c).replace(/’/g, "'"), o }, fb([r3(j, p, c)], D.z3(j, p, c), j.act + ' ＝ ' + j.actz + '；' + p[0] + ' ＝ ' + p[1]))); } });
+  /* P 👀 看 照片 ➜ 選 句子 */
+  D.JOBS.forEach((j, i) => Q.P.push(Object.assign({ ty: 'P', ask: '👀 Look and choose.', pic: 'j' + i, o: [D.s2(j)].concat(near(j, 3).map(D.s2)) }, fb([r2(j)], D.z2(j), j.en + ' ＝ ' + j.zh))));
+  /* S 👀 看 句子 ➜ 選 照片 */
+  D.JOBS.forEach((j, i) => { const four = g === 4; Q.S.push(Object.assign({ ty: 'S', ask: '👀 Read and choose the picture.', q: four ? t3(j) : D.s2(j), pics: 1, o: ['j' + i].concat(near(j, 3).map(x => 'j' + JI(x.en))) },
+    fb([four ? r3(j) : r2(j)], four ? z3s(j) : D.z2(j), four ? j.act + ' ＝ ' + j.actz : j.en + ' ＝ ' + j.zh, 'j' + i))); });
+  if (g === 4) {
+    /* N 👀 看 照片 ➜ 選 正在 做 什麼 */
+    D.JOBS.forEach((j, i) => Q.N.push(Object.assign({ ty: 'N', ask: '👀 What are you doing?', pic: 'j' + i, q: 'I’m ______.', o: [j.act].concat(near(j, 3).map(x => x.act)) }, fb([r3(j)], z3s(j), j.act + ' ＝ ' + j.actz))));
+    /* E 🎧 聽 ➜ 在 哪裡（選項 ＝ 中文 地點）*/
+    const PL = Object.values(D.P);
+    D.JOBS.forEach((j, i) => j.pl.forEach((p, k) => { const c = D.C[(i + k) % D.C.length];
+      const o = [p[1]].concat(pick(PL.filter(x => x[0] !== p[0] && !j.pl.some(y => y[0] === x[0])), 3, j.en + k).map(x => x[1]));
+      Q.E.push(Object.assign({ ty: 'E', ask: '🎧 Where? 在 哪裡？', lis: D.s3(j, p, c).replace(/’/g, "'"), o }, fb([r3(j, p, c)], D.z3(j, p, c), p[0] + ' ＝ ' + p[1]))); }));
+    /* C 🌍 看 國旗 ➜ 選 國家 */
+    D.JOBS.filter(j => !j.nc).forEach((j, i) => { const c = D.C[i % D.C.length], p = j.pl[0];
+      Q.C.push(Object.assign({ ty: 'C', ask: '🌍 Look at the flag. Choose.', pic: 'f' + c[0], q: 'I’m ' + j.act + ' ' + p[0] + ' in ______.', o: [c[0]].concat(pick(D.C.filter(x => x !== c), 3, j.en).map(x => x[0])) },
+        fb([r3(j, p, c)], D.z3(j, p, c), c[0] + ' ＝ ' + c[1], 'f' + c[0]))); });
+    /* W ✍️ 標點 */
+    [['I’m Ken', '.', '我 是 Ken。'], ['I’m Emma', '.', '我 是 Emma。'], ['I want to be a doctor', '.', '我 想要 當 一位 醫生。'], ['I’m dancing on the stage', '.', '我 在 舞台 上 正在 跳舞。']].forEach(x =>
+      Q.W.push(Object.assign({ ty: 'W', ask: '✍️ Choose the mark.', q: x[0] + ' __', o3: 1, o: ['.', '?', ','] }, fb([R(x[0].replace(/^I/, '{I}') + '.', /ing/.test(x[0]) ? ING : {})], x[2], '說完 一句 ➜ 句點 .'))));
+  }
+  /* G 🔓 解碼（中文 方塊 放到 英文 正下方）*/
+  ['doctor', 'pilot', 'singer', 'scientist', 'teacher', 'engineer'].forEach(en => { const j = JO(en), r = r2(j), ans = r.t.filter(t => t.z).map(t => t.z);
+    const d = [near(j, 1)[0].zh.replace(/（.*）/, ''), '是'];
+    Q.G.push(Object.assign({ ty: 'G', ask: '🔓 解碼：把 中文 方塊 放到 英文 的 正下方', dec: r, ans, pool: ans.concat(d), sec: 40 }, fb([r], D.z2(j), r.t.filter(t => t.z).map(t => (t.e || t.p) + ' ＝ ' + t.z).join('、')))); });
+  const QUOTA = g === 4 ? { J: 3, A: 2, L: 4, P: 3, S: 3, N: 2, E: 3, C: 2, W: 1, G: 2 } : { J: 5, A: 3, L: 6, P: 5, S: 4, G: 2 };
+  const err = [];
+  Object.keys(QUOTA).forEach(k => { if (Q[k].length < QUOTA[k] * 2) err.push('題型 ' + k + ' 太 少：' + Q[k].length);
+    Q[k].forEach(q => { if (q.o && new Set(q.o).size !== q.o.length) err.push('選項 重複：' + J(q.o)); if (q.o && (q.o.length < 3 || q.o.length > 4)) err.push('選項 數：' + J(q.o));
+      if (q.o && !q.pics && !/^[LE]$/.test(k) && q.o.some(o => /[一-鿿]/.test(o))) err.push('選項 有 中文：' + J(q.o));
+      if (q.pics && q.o.some(o => !ART.A[o])) err.push('沒有 圖：' + q.o); if (q.q && /[一-鿿]/.test(q.q)) err.push('題目 有 中文：' + q.q); }); });
+  if (Object.values(QUOTA).reduce((a, b) => a + b, 0) !== 25) err.push('不是 25 題');
+  if (err.length) { console.error(err.join('\n')); process.exit(1); }
+  const CSS = '.ap image,.qpic image{}#lobby a.big{display:block;text-decoration:none;text-align:center;box-sizing:border-box}';
+  const r = Lb.out({ dir, title: (g === 4 ? '四' : '三') + '年級 🌟 我 的 夢想 My Dream', css: CSS, art: ART.A, artLabel: ART.L, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
+    extraSay: g === 4 ? D.allSay() : D.NB.concat(D.NG).map(D.s1).concat(D.JOBS.map(D.s2)),
+    cfg: { id: 'dream' + g, set: 'g' + g + 'gm_dr-x25', inOrder: 1, kn: '🌟 ' + (g === 4 ? '四' : '三') + '年級 我 的 夢想｜25 題 闖關', home: '../' + (g === 4 ? 'g4' : 'g3') + '-review/index.html',
+      t1: '🌟 我 的 夢想 My Dream', t2: g === 4 ? 'I want to be a ___.　I’m ___ing ___.' : 'I want to be a ___.', t3: g === 4 ? '20 個 夢想 職業＋正在 做 什麼＋在 哪裡＋在 哪 一國' : '20 個 夢想 職業＋a／an',
+      stuMin: g === 4 ? 4 : 2, gameName: '照 學習 順序 出題・每 次 都 不一樣', note: '老師 設計 的 夢想 練習。照片 來自 Pexels（免費 授權）。右上角〔雙語注音〕〔KK〕〔IPA〕可以 切換。',
+      trail: g === 4 ? ['📸', '🔤', '🎧', '👀', '📷', '🏃', '📍', '🌍', '✍️', '🔓', '⭐'] : ['📸', '🔤', '🎧', '👀', '📷', '🔓', '⭐'] },
+    scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
+  /* 大廳 多 兩個 按鈕：✍️ 寫 短文、🎰 拉霸機（上課 引起 動機）*/
+  const ip = path.join(dir, 'index.html'); let h = fs.readFileSync(ip, 'utf8');
+  const BT = '<a class="big b4" id="goW" href="' + pre + 'write.html?g=' + g + '">✍️ 寫 我 的 夢想 短文<small>選 字 ➜ 打字 ➜ 📸 夢想 照片 動畫＋🪄 3D 特效</small></a>' +
+    '<a class="big" id="goSl" href="' + pre + 'slot.html?g=' + g + '" style="background:linear-gradient(#B388FF,#7C4DFF)">🎰 夢想 拉霸機<small>上課 一起 玩（引起 動機）</small></a>';
+  if (h.indexOf('<button class="big b4" id="goR" hidden></button>') < 0) throw new Error('大廳 版面 改了');
+  h = h.replace('<button class="big b4" id="goR" hidden></button>', BT + '<button class="big b4" id="goR" hidden></button>');
+  fs.writeFileSync(ip, h);
+  console.log('dream g' + g + ' ok：動畫 ' + S.length + ' 頁（學生 ' + STU.length + '）、題庫 ' + Object.keys(Q).map(k => k + Q[k].length).join(' ') + '、語音 ' + r.say);
+}
+build(4); build(3);
+require('./_write_build.js');
