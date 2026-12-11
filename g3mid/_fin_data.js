@@ -1,7 +1,7 @@
 /* g3mid/_fin_data.js — 🏁 三年級 期末 25 題 闖關 的 題庫（2026-11-26 第六十五次；計畫 g3mid/2026-11-26_第六十五次_期末25題闖關_計畫.md）
  *
  * 範圍：Topic 2 We Can Help（L3 strong thin short tall he she、L4 tired angry happy sad yes no not、Daily Talk、Story Time）、
- *       Christmas（Christmas tree、stocking、gift、Santa Claus、Merry Christmas.、I’m hungry.、Let’s make a Christmas tree.）、
+ *       Christmas（Christmas tree、stocking、gift、Santa Claus、Merry Christmas.、I’m hungry.）、
  *       Phonics Fun 3、4（N～Z：nose ox pig queen rabbit six ten up vest window fox yo-yo zebra）；約 20% 複習 第 1、2 課（名字、幾歲）。
  * 🔒 嚴禁 洩題：考卷 的 題目、選項 一題 都 不 一樣（考卷 的 字 可以 用，句子、問法、選項 都 換）；考卷 的 人名 不 用（BAN，build 檢查）；
  *    比對 腳本 放 在 對話 暫存區（考卷 內容 不 進 這個 公開 的 資料夾）。
@@ -138,8 +138,8 @@ const X8 = [
 
 /* ════ 🪂 字母 密碼箱：聽 3 個 字母（一個 一個 唸）➜ 打開 對的 空投箱（3 個 箱子 ＝ 一樣 的 字母、不一樣 的 順序）════ */
 /* 第六十六次：題目 退休（考卷 唸 過 的 字、跟 考卷 一模一樣 的 句子；拼字 不是 Lesson 3、4 Words）➜ off，題號 不 變 */
-const OFF = { dc: ["Let's make a Christmas tree.", "I'm OK.", 'Try again.', 'Yes, I am.', 'We wish you a merry Christmas.'], q7: ["Let's make a Christmas tree."], q2: ["Let's make a Christmas tree."], q1: ['queen', 'window', 'zebra', 'pig', 'vest', 'rabbit', 'up'], q4: ['zebra', 'queen', 'window', 'vest', 'up', 'pig'],
-  q6: ['gift', 'six', 'ten', 'fox', 'pig', 'up'], q3: ['queen', 'zebra', 'vest', 'window'] };
+/* 退休 的 題（off）＝ 題號（第幾題）；第一百零五次 改 用 題號，公開 檔案 不 寫 考卷 的 句子、字 */
+const OFF = {"dc":[13,17,19,25,26],"q1":[1,2,3,4,5,6,7],"q4":[1,2,3,5,6,7],"q6":[8,10,11,12,13,15],"q7":[11],"q3":[12,13,14,15],"q2":[11]};
 const X10 = ['NQZ', 'PRV', 'TUW', 'SXY', 'OPQ', 'WVU', 'RNZ', 'YVT', 'QOS', 'XZN', 'UWN', 'PTQ'].map(c => [0, c]);
 
 /* ════ 🧸 夾娃娃：聽 一個 字 ➜ 夾 對的 扭蛋 ════ [sim, 唸 的 字, 正解, 錯 3] */
@@ -221,11 +221,12 @@ XF.gs = XS.map(([s, a, b]) => { SAYM.push(a, b); addS(a); addS(b); const same = 
 XF.q2 = X2.map(([s, say, a, b, c, z]) => { say.forEach(([v, t]) => addS(t, v)); return { sim: s, say, o: [a, b, c].map(k => ({ sc: k })), en: say.map(x => x[1]).join(' '), zh: z }; });
 /* 第一百零四次（老師：最 嚴格 檢查 洩題 ➜「和 考卷 幾乎 一樣 的 3 題：放入 現場任務」）：
  * 這 3 題 lv:1 ＝ 只有 ⚡ 現場任務（網址 ?live=）才 出；在家、公開 網址、審查 頁 都 不 出。*/
-const LVONLY = { q7: ['She is sad.'], q8: ['How are you, Rosa?', "I'm fine. Thank you."] };
-Object.keys(LVONLY).forEach(id => XF[id].forEach(q => { if (LVONLY[id].indexOf(id === 'q7' ? q.en : q.say) >= 0) q.lv = 1; }));
-if (Object.keys(XF).reduce((n, id) => n + XF[id].filter(q => q.lv).length, 0) !== 3) throw new Error('現場任務 專用 題 不是 3 題');
+/* 第一百零五次（老師 上傳 期末 聽力 稿 ➜ 再 比對 一次）：聽 一句 選 圖 有 12 題 跟 聽力 稿 只 差 人名／一個 字 ➜ 也 只 在 現場任務。題號 寫 法，不 寫 句子 */
+const LVONLY = { q7: [9], q8: [9, 15], q2: [3, 5, 6, 8, 12, 13, 15, 16, 17, 18, 19, 20] };
+Object.keys(LVONLY).forEach(id => LVONLY[id].forEach(j => { XF[id][j].lv = 1; }));
+if (Object.keys(XF).reduce((n, id) => n + XF[id].filter(q => q.lv).length, 0) !== 15) throw new Error('現場任務 專用 題 不是 15 題');
 /* 題庫 第幾題（成績、錯題 分析 用；只可以 接 在 後面 加，不可以 改 順序）*/
-Object.keys(OFF).forEach(id => XF[id].forEach(q => { const k = id === 'dc' || id === 'q7' ? q.en : id === 'q2' ? q.en : q.say; if (OFF[id].indexOf(k) >= 0) q.off = 1; }));
+Object.keys(OFF).forEach(id => OFF[id].forEach(j => { XF[id][j].off = 1; }));
 const XORDF = [];
 /* 第六十五次 的 161 題 題號 不 變；第六十六次 新 的 題目 接 在 最 後面 */
 const N65 = { dc: 27, q1: 16, q4: 16, q5: 14, q6: 16, q7: 15, q8: 13, q10: 12, q3: 16, q2: 16 };

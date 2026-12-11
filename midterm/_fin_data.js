@@ -127,7 +127,7 @@ const X8 = [
   [0, 'fparty', 'Hannah: ___ Kyle!', ['Happy Halloween,', 'Merry Christmas,', 'Good afternoon,'], 1]];
 /* ════ 🧩 對話 工廠：從 字庫 選 一個 字 填 空格 ════ [sim, 句子, [正解, 錯 3], 圖, 中文] */
 const X10 = [
-  [1, "A: Where ___ you? B: I'm in the bedroom.", ['are', 'is', 'am', 'do'], '', '你 在 哪裡？我 在 臥室。'],
+  [1, "A: Where ___ you? B: I'm in the kitchen.", ['are', 'is', 'am', 'do'], '', '你 在 哪裡？我 在 廚房。'],
   [1, "A: ___ your mom? B: She's in the kitchen.", ["Where's", "Who's", "What's", 'Where'], '', '你的 媽媽 在 哪裡？她 在 廚房。'],
   [1, "A: Do you have a turtle? B: No, I ___. I have a fish.", ["don't", 'do', 'am', "isn't"], '', '你 養 烏龜 嗎？不，我 沒有。我 養 魚。'],
   [0, 'A: Do you ___ a rabbit? B: Yes, I do.', ['have', 'has', 'are', 'do'], 'me#rabbit', '你 養 兔子 嗎？是的，我 有。'],
@@ -197,7 +197,7 @@ const GL = { where: '哪裡', bathroom: '浴室', bedroom: '臥室', kitchen: '�
 /* 第六十六次：退休 的 題目（off：不 再 出，題號 不 變）＝ 課本 Phonics Fun、考卷 唸 過 的 字（聽力 題）、不是 Lesson 3、4 Words 的 拼字 */
 const PHW = ['gap', 'cap', 'gut', 'cut', 'gum', 'cat', 'gas', 'cop', 'van', 'fan', 'vest', 'fest', 'vat', 'fat', 'vet', 'fox', 'zip', 'sip', 'zack', 'sack', 'zit', 'sit', 'zag', 'sun', 'bat'];
 const SPELL = ['bathroom', 'bedroom', 'kitchen', 'dining room', 'living room', 'where', 'bird', 'rabbit', 'turtle', 'cat', 'dog', 'fish'];
-const OFFQ = { m1: r => PHW.indexOf(r[1]) >= 0, m2: r => PHW.indexOf(r[1]) >= 0 || PHW.indexOf(r[2]) >= 0, m5: r => PHW.indexOf(r[1]) >= 0, m7: r => SPELL.indexOf(r[1]) < 0, m10: r => r[1] === "A: Where ___ you? B: I'm in the bedroom." };
+const OFFQ = { m1: r => PHW.indexOf(r[1]) >= 0, m2: r => PHW.indexOf(r[1]) >= 0 || PHW.indexOf(r[2]) >= 0, m5: r => PHW.indexOf(r[1]) >= 0, m7: r => SPELL.indexOf(r[1]) < 0, m10: r => r === X10[0] };   /* 第一百零五次：用 題號，不 寫 句子 */
 /* ── build 檢查 ── */
 const err = [];
 const ALL = { dc: DC, m1: X1, m2: X2, m5: X5, m3: X3, m6: X6, m7: X7, m8: X8, m10: X10, m11: X11, m12: X12 };

@@ -283,6 +283,48 @@ async function dragTest(br, vp, room) { const tag = vp.join('×') + ' ' + room +
   ok(!errs.length, tag + ' 程式 錯誤 ' + errs.slice(0, 2).join('｜'));
   await ctx.close(); }
 
+/* 2026-12-11 第一百零五次 D：✍️ 字母 書寫 —— 真的 用 滑鼠 照 標準 筆畫 寫：左邊 寫 對、右邊 寫 錯；聽 的 時候 寫 不 進去；版面 不 超出 自己 那 一半；答錯頁 有 正確 寫法 */
+async function hwTest(br, vp, room, tp) { const tag = vp.join('×') + ' ' + room + ' ✍️ ' + tp;
+  const ctx = await ctxOf(br, vp), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+  const A = room.slice(1) + '01', B = room.slice(1) + '02', HWT = require('../g3mid/_hw.js').HW.T;
+  await p.addInitScript(INIT, { u: URL0, ids: [A, B], cr: { on: 1, t: 1, set: 'vs', vm: 'e', d: 600000, left: 600000, tp, qs: 15 }, hist: {} });
+  await p.addInitScript(() => { window.__VSLSNSLOW = 1; window.__VSTMIN = 1; });
+  await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
+  await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(120); await p.click('#vok');
+  await p.waitForFunction(() => { const S = VS.st(); return S && S.cur && S.cur.wait && document.querySelector('#h1 .vpad canvas'); }, null, { timeout: 8000 }).catch(() => {});
+  const draw = async (k, ch) => { const r = await p.evaluate(k => { const c = document.querySelector('#h' + k + ' .vpad canvas').getBoundingClientRect(); return { x: c.left, y: c.top, u: c.height / 3.5, w: c.width }; }, k);
+    const st = HWT[ch][0], xs = [].concat(...st.map(s => s.map(q => q[0]))), ox = (r.w / r.u - (Math.max(...xs) - Math.min(...xs))) / 2 - Math.min(...xs);
+    for (const s of st) { await p.mouse.move(r.x + (s[0][0] + ox) * r.u, r.y + (s[0][1] + .25) * r.u); await p.mouse.down();
+      for (const q of s.slice(1)) await p.mouse.move(r.x + (q[0] + ox) * r.u, r.y + (q[1] + .25) * r.u, { steps: 2 }); await p.mouse.up(); } };
+  /* 聽 的 時候 寫 不 進去 */
+  const w0 = await p.evaluate(() => VS.st().cur.wait); await draw(0, 'o');
+  const lk = await p.evaluate(() => VS.st().cur.q[0].pad.empty());
+  ok(w0 && lk, tag + ' 還在 唸 就 可以 寫');
+  await p.waitForFunction(() => { const S = VS.st(); return S.cur && !S.cur.wait; }, null, { timeout: 15000 });
+  const L = await p.evaluate(() => { const o = []; [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
+      document.querySelectorAll('#h' + k + ' .vpad canvas,#h' + k + ' .vhwb button,#h' + k + ' .vq').forEach(e => { const r = e.getBoundingClientRect(); if (r.left < h.left - 1 || r.right > h.right + 1 || r.bottom > h.bottom + 1 || r.top < h.top - 1) o.push(k + ' 超出 一半 ' + e.className + ' ' + Math.round(r.bottom) + '>' + Math.round(h.bottom)); });
+      document.querySelectorAll('#h' + k + ' .vhwb button').forEach(b => { if (b.getBoundingClientRect().height < 60) o.push(k + ' 按鈕 太 小'); });
+      const c = document.querySelector('#h' + k + ' .vpad canvas').getBoundingClientRect(); if (c.height < 150) o.push(k + ' 寫字 格 太 小 ' + Math.round(c.height)); }); return { o, want: VS.bk()[VS.st().cur.q[0].i].hw, same: VS.st().cur.q[0].i === VS.st().cur.q[1].i }; });
+  L.o.forEach(x => ok(false, tag + ' ' + x)); ok(L.same, tag + ' 兩邊 不是 同 一題');
+  const bad = L.want.toLowerCase() === 'o' ? 'x' : (L.want === L.want.toUpperCase() ? 'O' : 'o');
+  await draw(0, L.want); await p.click('#h0 .vhwb .go'); await draw(1, bad); await p.click('#h1 .vhwb .go');
+  await p.waitForFunction(() => VS.st().cur.rev, null, { timeout: 8000 }).catch(() => {});
+  const R = await p.evaluate(() => { const S = VS.st(); return { pk: S.cur.q.map(c => c.pick), my: S.cur.q[1].my, c0: !!document.querySelector('#h0 .vhwok canvas'), c1: !!document.querySelector('#h1 .vhwok canvas'), me: (document.querySelector('#h1 .vhwme') || {}).textContent || '', g0: document.getElementById('h0').className }; });
+  ok(R.pk[0] === 0, tag + ' 寫 對 的 ' + L.want + ' 被 判 錯 ' + JSON.stringify(R)); ok(R.pk[1] === 1, tag + ' 寫 錯 的 ' + bad + '（要 ' + L.want + '）被 判 對');
+  ok(R.c0 && R.c1, tag + ' 答對頁／答錯頁 沒有 正確 寫法'); ok(/寫成|看不出|頂天|點|一橫|格/.test(R.me), tag + ' 答錯頁 沒有 說 錯 在 哪裡 ' + R.me);
+  const ov = await p.evaluate(() => [0, 1].map(k => { const h = document.getElementById('h' + k); return h.scrollHeight > h.clientHeight + 4; }));
+  ok(!ov[0] && !ov[1], tag + ' 公布 頁 放不下 ' + ov);
+  /* 一回 10 題 ＋ 繼續 到 時間 到 ➜ 兩 人 成績 */
+  for (let i = 0; i < 14; i++) { const r0 = await p.evaluate(() => VS.st().r); await waitNext(p, r0);
+    const done = await p.evaluate(() => VS.st().over); if (done) break;
+    await p.waitForFunction(() => { const S = VS.st(); return S.over || (S.cur && !S.cur.wait && !S.cur.rev); }, null, { timeout: 15000 });
+    await p.evaluate(i => { VS.tap(0, i % 3 ? 0 : 1); VS.tap(1, 1); }, i); }
+  await p.evaluate(() => window.xForce()); await p.waitForTimeout(200);
+  const e = await p.evaluate(() => window.__VSREC.map(x => x.set + ':' + x.n));
+  ok(e.length === 2 && e.every(x => x.indexOf('g' + room.charAt(1) + 'gm_vs-' + tp + ':') === 0 && +x.split(':')[1] >= 12), tag + ' 成績 不對 ' + e.join(' '));
+  ok(await p.evaluate(() => VS.T() >= 20000), tag + ' 一題 不到 20 秒'); ok(!errs.length, tag + ' 程式 錯誤 ' + errs.slice(0, 2).join('｜'));
+  await ctx.close(); }
+
 (async () => { const srv = await serve(), br = await chromium.launch();
   const ONLY = process.env.VSONLY;   /* VSONLY=phaz ＝ 只 量 字母 的 聲音 主題 */
   if (!ONLY) {
@@ -303,6 +345,7 @@ async function dragTest(br, vp, room) { const tag = vp.join('×') + ' ' + room +
   for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp); }
   /* 2026-12-10 第九十九次：🧩 句子 的 秘密 ⚔️（四年級；三年級 班 用〔四年級 的 題目〕）*/
   if (!ONLY || ONLY === 'r2s') { for (const [vp, cl, vm, tp, tg] of [[[1024, 768], '0402', 'e', 'r2s'], [[768, 1024], '0402', 'c', 'r2v'], [[1920, 1080], '0402', 'e', 'r2v'], [[1024, 768], '0402', 'c', 'r2s'], [[768, 1024], '0304', 'e', 'r2s', 4], [[1920, 1080], '0304', 'c', 'r2v', 4]]) await tablet(br, vp, cl, vm, { tp, tg }); }
+  if (!ONLY || ONLY === 'HW') { const VP3b = [[1024, 768], [768, 1024], [1920, 1080]]; let j = 0; for (const tp of ['hwa', 'hwf', 'hwm']) for (const vp of VP3b) await hwTest(br, vp, j++ % 2 ? '0402' : '0304', tp); }
   if (ONLY === 'HOST') for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp);
   await br.close(); srv.close();
   E.forEach(e => console.log('✗ ' + e)); console.log((E.length ? '❌' : '✅') + ' ⚔️ 左右 對戰：' + n + ' 項，' + E.length + ' 個 失敗'); process.exit(E.length ? 1 : 0); })();
