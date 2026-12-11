@@ -125,7 +125,7 @@ function setNm(v){ST.nm=v.charAt(0).toUpperCase()+v.slice(1).toLowerCase();say(s
 function later(){paint();setTimeout(nextOpen,450)}
 function scGateW(f){if(typeof scGate==='function')scGate(f);else f()}
 /* ⌨️ 打字 */
-function norm(s){return String(s).replace(/[’‘`´]/g,"'")}
+function norm(s){return String(s).replace(/[’‘\x60´]/g,"'")}
 function startType(){ST.line=0;ST.miss=[0,0,0];show('type');lineGo()}
 function show(id){['pick','type'].forEach(function(x){$('#'+x).classList.toggle('on',x===id)})}
 function lineGo(){var n=ST.line,t=sent(n,ST);$('#tAsk').innerHTML='⌨️ 第 '+(n+1)+' 句：照著 打 一模一樣 的 英文<small style="display:block;font-size:20px;color:#C9D6F0;font-weight:400">大寫、空格、’、句點 都 要 一樣</small>';

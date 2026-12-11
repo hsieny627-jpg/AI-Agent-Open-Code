@@ -138,6 +138,9 @@ def mp3(samples,sr,path):
 HF={}; HFTOK={}; PHZ=None
 HFBASE=0.95
 HFLEX={'taekwondo':'tˈaɪkwˈɑːndˈoʊ',
+       'vet':'vvˈɛt',   # 2026-12-11 第一百零五次：單獨 vet 聽寫 聽成 that ➜ v 拉長（6 次 2 次 對，重做 會 挑 對 的）
+       'esports':'ˈiːspˌɔːɹts',   # 2026-12-11 第一百零五次：espeak 唸 ɛspˈɔːɹts（聽寫 聽成 a sports）➜ Merriam-Webster ˈē-ˌspȯrts
+
        'three':'θθθɹˈiː'}   # 2026-10-11 A2：θ 拉長（女聲 three 原本 8 次 6 次聽成 free；θθ 使用者聽了還像 free ➜ θθθ，使用者試聽 A：OK）
 def hf_dir(v): return T+'/vits-piper-en_US-hfc_'+('male' if v==1 else 'female')+'-medium'
 def hf(v):

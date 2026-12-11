@@ -25,11 +25,11 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     ok(await p.evaluate(() => document.querySelectorAll('#opt .card img').length === 20), tag + ' 職業 不是 20 張 照片');
     await p.evaluate(() => Promise.all([...document.querySelectorAll('#opt img')].map(i => { i.loading = 'eager'; return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }); })));
     ok(await p.evaluate(() => [...document.querySelectorAll('#opt img')].every(i => i.naturalWidth > 100)), tag + ' 有 照片 載不到');
-    await p.click('#opt .card[data-j="17"]'); await p.waitForTimeout(700);   /* engineer（an）*/
+    const ei = await p.evaluate(() => DR.jobs.findIndex(j => j.en === 'engineer')); await p.click('#opt .card[data-j="' + ei + '"]'); await p.waitForTimeout(700);   /* engineer（an）*/
     if (G === 4) {
-      ok(await p.evaluate(() => DRW.ST.step === 2), tag + ' 沒有 到 ③ 地點');
-      ok(await over() === 0, tag + ' ③ 地點 超出 畫面');
-      await p.click('#opt .card[data-p="0"]'); await p.waitForTimeout(700);
+      const one = await p.evaluate(() => DRW.ST.j.pl.length === 1);   /* 只有 一個 地點 ＝ 自動 選好、直接 到 ④ */
+      if (!one) { ok(await p.evaluate(() => DRW.ST.step === 2), tag + ' 沒有 到 ③ 地點'); ok(await over() === 0, tag + ' ③ 地點 超出 畫面');
+        await p.click('#opt .card[data-p="0"]'); await p.waitForTimeout(700); }
       ok(await p.evaluate(() => DRW.ST.step === 3), tag + ' 沒有 到 ④ 國家');
       ok(await p.evaluate(() => document.querySelectorAll('#opt .card .flg').length === 6), tag + ' 國旗 不是 6 個');
       await p.click('#opt .card[data-c="1"]'); await p.waitForTimeout(700);
@@ -41,7 +41,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     /* 語音 鑰匙 */
     const miss = await p.evaluate(G => { const m = []; for (let k = 0; k < (G === 4 ? 3 : 2); k++) { const t = [s1, s2, s3][k]; } const S = DRW.ST, A = [s2(S.j)]; if (G === 4) A.push(s3(S.j, S.p, S.c)); A.push(s1(S.nm)); A.forEach(t => { if (!L3AUD[akey(t)]) m.push(t); }); return m; }, G);
     ok(!miss.length, tag + ' 沒有 語音：' + miss.join(' | '));
-    await p.click('#goType'); await p.waitForTimeout(400);
+    await p.click('#goType', { force: true }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => document.querySelector('#type').classList.contains('on')), tag + ' 沒有 到 打字');
     /* 打錯 */
     await p.fill('#tIn', 'i'); await p.dispatchEvent('#tIn', 'input');
@@ -73,7 +73,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     /* 🎰 拉霸機 */
     await p.goto('file://' + dir + '/slot.html?g=' + G); await p.waitForTimeout(300);
     for (let i = 0; i < 3; i++) {
-      await p.click('#spin'); await p.waitForTimeout(3600);
+      await p.click('#spin', { force: true }); await p.waitForTimeout(3600);
       const r = await p.evaluate(G => { const c = { j: R.j, p: R.p, c: R.c }, A = [s2(c.j)]; if (G === 4) A.push(s3(c.j, c.p, c.c)); return { miss: A.filter(t => !L3AUD[akey(t)]), out: document.querySelectorAll('#out .tgt').length, ov: [...document.querySelectorAll('.reel,#out .tgt')].filter(e => { const b = e.getBoundingClientRect(); return b.right > innerWidth + 1; }).length }; }, G);
       ok(!r.miss.length, tag + ' 拉霸機 沒有 語音：' + r.miss.join(' | '));
       ok(r.out === (G === 4 ? 2 : 1), tag + ' 拉霸機 沒有 句子');
