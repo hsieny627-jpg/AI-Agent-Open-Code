@@ -1,5 +1,5 @@
 /* review2/_verify_97.js — 🧩 句子 的 秘密（第九十七次）量測：只 印 失敗＋一行 總結
- *  3 種 螢幕：大廳 12 個 遊戲 卡、動畫 13 段（每 段 畫 得 出來、沒有 亂碼、放得下、字 夠 大；一段 真的 演完 ➜〔▶ 下一頁〕亮）、
+ *  3 種 螢幕：大廳 遊戲 卡（第一百零四次 多 🏁 25 題 ＝ 14 張）、動畫 13 段（每 段 畫 得 出來、沒有 亂碼、放得下、字 夠 大；一段 真的 演完 ➜〔▶ 下一頁〕亮）、
  *  ⑬ 我 的 短文（r2my）、遊戲 1～10 每 一個 答對 一題＋答錯 一題（綠底 答錯頁、藍 答對頁 放得下）、結束 頁 送 成績（假 scQAdd）、
  *  大廳 有〔🧩 句子 的 秘密〕、?go=g 直接 開 25 題、沒有 JS 錯誤。 */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
@@ -17,7 +17,7 @@ const U = 'file://' + __dirname + '/';
       localStorage.setItem('r2my:40230', JSON.stringify(['About My Dog', 'My name is Leo.', 'I have a dog.', 'His name is Max.', "He's brown.", 'He likes balls.', 'He can run.'])); });
     /* 大廳 */
     const hb = await p.evaluate(() => { const c = [...document.querySelectorAll('.gc[data-g]')].map(e => e.getBoundingClientRect()); return { n: c.length, out: c.filter(r => r.right > innerWidth + 1 || r.left < -1).length, minH: Math.min(...c.map(r => r.height)), on: document.getElementById('hub').classList.contains('on') }; });
-    ok(hb.on && hb.n === 13 && hb.out === 0 && hb.minH >= 64, w + ' 大廳 遊戲 卡 ' + JSON.stringify(hb));
+    ok(hb.on && hb.n === 14 && hb.out === 0 && hb.minH >= 64, w + ' 大廳 遊戲 卡 ' + JSON.stringify(hb));
     /* 動畫 每 一段：跳 到 最後 一步 看 畫面 */
     const NS = await p.evaluate(() => SSD.scenes.length); ok(NS === 13, '動畫 段 數 ' + NS);
     for (let i = 0; i < NS; i++) {
