@@ -1759,7 +1759,7 @@ function sRes(){var R=sRange(),q=SQ.q.trim(),rows=ALL.filter(function(r){return 
  * ④ 點 一格 ＝ 他 的 歷程：大 數字（第一次、最近 一次、做 了 幾 次、最早 5 次 平均 ➜ 最近 5 次 平均）＋ 折線 圖（從 左 到 右 一筆 一筆 畫 出來，綠 ≧ 80、黃 60～79、紅 ≦ 59）
  *    ＋ 每 一次 一列（從 最早 到 現在）；點 一列 ＝ 那 一次 全班 的 成績＋他 的 錯題（＝〔🔎 找 成績〕同 一個 視窗）
  * 資料 ＝ 老師 登入 時 拿到 的 全部 成績（ALL，作廢 的 不 算）；不 用 改 伺服器 */
-var HQ={g:0,c:'',id:'',sc:'all',m:'acc'};   /* 第一百零四次：sc ＝ 在校／在家／合計、m ＝ 🎯 正確率／💪 最認真 */
+var HQ={g:0,c:'',id:'',sc:'all',m:'acc'};   /* sc 固定 all（老師：正確率 不 切）*/   /* 第一百零四次：sc ＝ 在校／在家／合計、m ＝ 🎯 正確率／💪 最認真 */
 function hCol(v){return v==null?'':v>=80?'hi':v>=60?'mid':'lo'}
 function hRows(id){return ALL.filter(function(r){return !r.x&&r.id===id}).sort(function(a,b){return a.t-b.t})}
 function paneH(){var g=HQ.g||F.g||3;HQ.g=g;var CC=SC.CLASSES[g]||[];if(CC.indexOf(HQ.c)<0)HQ.c=F.cls&&CC.indexOf(F.cls)>=0?F.cls:CC[0];var c=HQ.c;
@@ -1768,9 +1768,9 @@ function paneH(){var g=HQ.g||F.g||3;HQ.g=g;var CC=SC.CLASSES[g]||[];if(CC.indexO
   var ids={};(RCLS[c]||[]).forEach(function(id){ids[id]=1});ALL.forEach(function(r){if(r.cls===c&&!r.x)ids[r.id]=1});var I=Object.keys(ids).sort();
   if(!I.length)return h+'<div class="note">這 一班 還 沒有 名單、也 還 沒有 成績。</div>';
   /* 第一百零四次（老師）：格子 顏色 ＝ 從 最早 到 最近 的 平均（不再 只 看 最近 一次）；〔🏫 在校〕〔🏠 在家〕〔🏫＋🏠〕✕〔🎯 正確率〕〔💪 最認真〕*/
-  h+='<div class="hBar"><span class="hLb">③ 看 什麼</span>'+[['acc','🎯 正確率（從 最早 到 最近 平均）'],['eff','💪 最認真（時間＋天數＋👀＋✏️）']].map(function(x){return '<button data-hm="'+x[0]+'" class="scB'+(HQ.m===x[0]?' on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+(HQ.m==='eff'?'<div class="hLb2">💪 最認真 只 算 非 上課 時段（星期 一、二、四 16:00 以後；三、五 12:40 以後；六、日 整天）</div>':scBar('h','④ 🎯 正確率 算 哪裡'));
+  h+='<div class="hBar"><span class="hLb">③ 看 什麼</span>'+[['acc','🎯 正確率（從 最早 到 最近 平均）'],['eff','💪 最認真（時間＋天數＋👀＋✏️）']].map(function(x){return '<button data-hm="'+x[0]+'" class="scB'+(HQ.m===x[0]?' on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+(HQ.m==='eff'?'<div class="hLb2">💪 最認真 只 算 非 上課 時段（星期 一、二、四 16:00 以後；三、五 12:40 以後；六、日 整天）</div>':'');
   var E=effCls(c,HQ.sc),EM={};E.L.forEach(function(x){EM[x.id]=x});
-  h+='<div class="hLb2">⑤ 👆 點 一個 人 ＝ 他 從 最早 到 現在 的 作答（'+(HQ.m==='eff'?'非 上課 時段':SCN[HQ.sc])+'）　🟢 80 以上　🟡 60～79　🔴 59 以下　⚪ 還 沒 做　⬜ 只 看 字卡（沒有 分數）</div><div class="hSeats">'+I.map(function(id){var R=scRs(hRows(id),HQ.m==='eff'?'home':HQ.sc),x=EM[id]||{},v=HQ.m==='eff'?x.eff:hAvg(R),cl=!R.length?'none':v==null?'card':hCol(v);
+  h+='<div class="hLb2">⑤ 👆 點 一個 人 ＝ 他 從 最早 到 現在 的 作答（'+(HQ.m==='eff'?'💪 只 算 非 上課 時段':'🎯 全部 的 正確率')+'）　🟢 80 以上　🟡 60～79　🔴 59 以下　⚪ 還 沒 做　⬜ 只 看 字卡（沒有 分數）</div><div class="hSeats">'+I.map(function(id){var R=scRs(hRows(id),HQ.m==='eff'?'home':HQ.sc),x=EM[id]||{},v=HQ.m==='eff'?x.eff:hAvg(R),cl=!R.length?'none':v==null?'card':hCol(v);
     return '<button data-hid="'+id+'" class="hSeat '+cl+(id===HQ.id?' on':'')+'"><b>'+(+id.slice(3))+'</b><span>'+esc(nm(id)||'')+'</span><i class="hNum">'+(!R.length?'⚪':v==null?'⬜':vIc(v)+' '+v)+'</i><small>'+(R.length?R.length+' 次':'還 沒 做')+'</small></button>'}).join('')+'</div>';
   if(HQ.id&&HQ.id.slice(0,3)===c)h+=hDetail(HQ.id);
   return h}
@@ -1799,25 +1799,25 @@ function vCol(v){return v==null?'none':v>=80?'hi':v>=60?'mid':'lo'}
 function vIc(v){return v==null?'⚪':v>=80?'🟢':v>=60?'🟡':'🔴'}
 function vMin(sec){return sec<60?(sec?'不到 1':'0'):Math.round(sec/60)}
 function scBar(q,key){return '<div class="hBar"><span class="hLb">'+key+'</span>'+['inn','home','all'].map(function(x){return '<button data-'+q+'sc="'+x+'" class="scB'+(x===(q==='v'?VQ.sc:HQ.sc)?' on':'')+'">'+SCN[x]+'</button>'}).join('')+'</div>'}
-var VQ={g:0,c:'',so:'seat',help:0,sc:'home'};
+var VQ={g:0,c:'',so:'seat',help:0,sc:'all'};   /* 老師：正確率 單純 就是 正確率（不 切 在校／在家）➜ sc 固定 all；💪 固定 非 上課 時段 */
 function paneV(){var g=VQ.g||F.g||3;VQ.g=g;var CC=SC.CLASSES[g]||[];if(CC.indexOf(VQ.c)<0)VQ.c=F.cls&&CC.indexOf(F.cls)>=0?F.cls:CC[0];var c=VQ.c,sc=VQ.sc;
-  var h='<div class="hBar"><span class="hLb">① 年級</span>'+[3,4].map(function(x){return '<button data-vg="'+x+'" class="'+(x===g?'on':'')+'">'+(x===3?'三':'四')+'年級</button>'}).join('')+'</div>'+scBar('v','② 🎯 正確率 算 哪裡')+
-    '<div class="hBar"><span class="hLb">③ 👆 點 班級</span>'+CC.map(function(x){return '<button data-vc="'+x+'" class="'+(x===c?'on':'')+'">'+SC.cname(x)+'</button>'}).join('')+'</div>';
+  var h='<div class="hBar"><span class="hLb">① 年級</span>'+[3,4].map(function(x){return '<button data-vg="'+x+'" class="'+(x===g?'on':'')+'">'+(x===3?'三':'四')+'年級</button>'}).join('')+'</div>'+
+    '<div class="hBar"><span class="hLb">② 👆 點 班級</span>'+CC.map(function(x){return '<button data-vc="'+x+'" class="'+(x===c?'on':'')+'">'+SC.cname(x)+'</button>'}).join('')+'</div>';
   /* 各班 總平均（修改 過後 的 算法）＋〔🏆 頒獎〕*/
   var CA=CC.map(function(x){var d=effCls(x,sc);return [x,d.avg,d.acc,d.eff]});
-  h+='<div class="vClsH">'+(g===3?'三':'四')+'年級 各班 總平均（'+SCN[sc]+'）<button class="awB" data-vaw="s">🏆 頒獎：最認真 的 學生</button><button class="awB" data-vaw="c">🏆 頒獎：最認真 的 班級</button></div>'+
+  h+='<div class="vClsH">'+(g===3?'三':'四')+'年級 各班 總平均<button class="awB" data-vaw="s">🏆 頒獎：最認真 的 學生</button><button class="awB" data-vaw="c">🏆 頒獎：最認真 的 班級</button></div>'+
     '<div class="vCls">'+CA.map(function(a,i){return '<button data-vc="'+a[0]+'" class="vCb'+(a[0]===c?' on':'')+'"><span class="vCn">'+SC.cname(a[0])+'</span><span class="vTr"><i class="vFl '+vCol(a[1])+'" style="--w:'+(a[1]||0)+'%;animation-delay:'+(i*.12).toFixed(2)+'s"></i></span><b>'+vIc(a[1])+' '+(a[1]==null?'—':a[1])+'</b><small class="vCs">🎯 '+(a[2]==null?'—':a[2])+'　💪 '+(a[3]==null?'—':a[3])+'</small></button>'}).join('')+'</div>';
   var R=effCls(c,sc);
   if(!R.I.length)return h+'<div class="note">這 一班 還 沒有 名單、也 還 沒有 成績。</div>';
-  h+='<div class="vTop"><div class="vBig '+vCol(R.avg)+'"><small>'+SC.cname(c)+' 全班 總平均（'+SCN[sc]+'）</small><b class="vNum" data-n="'+(R.avg||0)+'">0</b></div>'+
+  h+='<div class="vTop"><div class="vBig '+vCol(R.avg)+'"><small>'+SC.cname(c)+' 全班 總平均</small><b class="vNum" data-n="'+(R.avg||0)+'">0</b></div>'+
     '<div><small>🎯 平均 正確率</small><b>'+(R.acc==null?'—':R.acc)+'</b></div><div><small>💪 平均 最認真</small><b>'+(R.eff==null?'—':R.eff)+'</b></div>'+
     '<div><small>🏁 非 上課 時段 全班 前 10%（第 '+R.k+' 名）</small><b>'+vMin(R.tT)+' 分鐘・'+R.tD+' 天</b></div></div>';
   h+='<div class="vFm"><b>總平均</b> ＝ <span class="cA">🎯 正確率 ✕ ½</span> ＋ <span class="cT">💪 最認真 ✕ ½</span>　<button class="vHelp" data-vhelp="1">❓ 怎麼 算</button></div>'+
     '<div class="vFm2">💪 最認真（<b>只 算 非 上課 時段</b>）＝ <span class="e1">⏱ 用心 練習 時間 40%</span> ＋ <span class="e2">📅 練習 天數 20%</span> ＋ <span class="e3">👀 看完 才 按 20%</span> ＋ <span class="e4">✏️ 錯了 會 改 20%</span></div>';
   if(VQ.help)h+=effHelp(R);
   var L=R.L.slice();if(VQ.so==='tot')L.sort(function(a,b){return (b.tot||-1)-(a.tot||-1)});else if(VQ.so==='eff')L.sort(function(a,b){return (b.eff||-1)-(a.eff||-1)});
-  h+='<div class="hBar"><span class="hLb">④ 每 一個 人</span><button data-vso="seat" class="'+(VQ.so==='seat'?'on':'')+'">照 座號</button><button data-vso="tot" class="'+(VQ.so==='tot'?'on':'')+'">照 總平均</button><button data-vso="eff" class="'+(VQ.so==='eff'?'on':'')+'">照 💪 最認真</button></div>'+
-    '<div class="vLeg"><span class="cA">■ 🎯 正確率（'+SCN[sc]+'）的 一半</span><span class="cT">■ 💪 最認真（非 上課 時段）的 一半</span>合起來 ＝ 總平均　🟢 80 以上　🟡 60～79　🔴 59 以下　⚪ 還 沒 做</div><div class="vRows">'+
+  h+='<div class="hBar"><span class="hLb">③ 每 一個 人</span><button data-vso="seat" class="'+(VQ.so==='seat'?'on':'')+'">照 座號</button><button data-vso="tot" class="'+(VQ.so==='tot'?'on':'')+'">照 總平均</button><button data-vso="eff" class="'+(VQ.so==='eff'?'on':'')+'">照 💪 最認真</button></div>'+
+    '<div class="vLeg"><span class="cA">■ 🎯 正確率 的 一半</span><span class="cT">■ 💪 最認真（非 上課 時段）的 一半</span>合起來 ＝ 總平均　🟢 80 以上　🟡 60～79　🔴 59 以下　⚪ 還 沒 做</div><div class="vRows">'+
     L.map(function(x,i){return '<div class="vRow" data-vid="'+x.id+'"><span class="vWho"><b>'+(+x.id.slice(3))+'</b>'+esc(nm(x.id)||'')+'</span>'+
         '<span class="vTr"><i class="vA" style="--w:'+((x.acc||0)/2)+'%;animation-delay:'+(i*.05).toFixed(2)+'s"></i><i class="vT" style="--w:'+((x.eff||0)/2)+'%;animation-delay:'+(i*.05+.5).toFixed(2)+'s"></i></span>'+
         '<b class="vTot '+(x.tot!=null?vCol(x.tot):'none')+'">'+(x.tot!=null?vIc(x.tot)+' '+x.tot:'⚪ —')+'</b>'+
@@ -1830,7 +1830,7 @@ function effHelp(R){return '<div class="vHlp"><p>💪 <b>最認真</b> 看 四�
     '<p><span class="e3">👀 看完 才 按（20%）</span>＝ 不是 太快 亂按 的 題目 有 幾 %。　<span class="e4">✏️ 錯了 會 改（20%）</span>＝ 答錯 以後 有 再 做 對 的 有 幾 %。</p>'+
     '<p>📝 作答 次數 <b>不 算 分</b>：按 得 快、按 得 多，次數 就 多，不 代表 認真。</p>'+
     '<p>🧮 例：小華 用心 時間 300 分鐘、前 10% ＝ 400 ➜ 75；練 6 天、前 10% ＝ 8 天 ➜ 75；👀 95；✏️ 90 ➜ 💪 ＝ 75✕0.4＋75✕0.2＋95✕0.2＋90✕0.2 ＝ <b>82</b>；正確率 80 ➜ 總平均 ＝ 80✕½＋82✕½ ＝ <b>81</b></p>'+
-    '<p>🕓 💪 最認真 <b>只 算 非 上課 時段</b>：星期 一、二、四 16:00～隔天 08:00；星期 三、五 12:40～下週 一 08:00；星期 六、日 整天。上課 時間 的 練習 只 算 🎯 正確率。</p><p>〔🏫 在校〕〔🏠 在家〕〔🏫＋🏠 合計〕只 換 🎯 正確率 算 哪 一段。</p></div>'}
+    '<p>🕓 💪 最認真 <b>只 算 非 上課 時段</b>：星期 一、二、四 16:00～隔天 08:00；星期 三、五 12:40～下週 一 08:00；星期 六、日 整天。上課 時間 的 練習 只 算 🎯 正確率。</p><p>🎯 正確率 ＝ 全部 的 正確率（上課、在家 都 算）。</p></div>'}
 /* 🏆 頒獎：最認真 的 學生（全年級 前 10 名）／最認真 的 班級（全班 平均 💪）＝ 榮譽榜 同一套 GLORY（每一次 風格、音樂 都 不一樣）*/
 function effGlory(k){var g=VQ.g||3,sc=VQ.sc,CC=SC.CLASSES[g]||[],T={},rows=[],cert=[],per='非 上課 時段';if(HN)clearTimeout(HN.tm);
   var rk=function(L,f){L.sort(function(a,b){return f(b)-f(a)});var r=0,o=[];L.forEach(function(x,i){if(!i||f(x)!==f(L[i-1]))r=i+1;o.push([r,x])});return o};

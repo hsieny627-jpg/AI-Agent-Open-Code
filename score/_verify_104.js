@@ -43,11 +43,9 @@ async function teacher(br, vp) {
     cls: [].map.call(document.querySelectorAll('.vCb'), b => b.innerText.replace(/\s+/g, ' ')).join('｜'), big: (document.querySelector('.vNum') || {}).getAttribute ? document.querySelector('.vNum').getAttribute('data-n') : '',
     rows: [].map.call(document.querySelectorAll('.vRow'), r => r.innerText.replace(/\s+/g, ' ')) }));
   let a = await st();
-  ok(/🏠 在家\*/.test(a.sc) && a.sc.split('|').length === 3, '預設 在家 ' + a.sc, E); ok(a.aw === 2, '頒獎 按鈕 ' + a.aw, E); ok(/304/.test(a.cls) && /307/.test(a.cls), '各班 總平均 ' + a.cls, E);
-  ok(a.rows.some(r => /^1\s*測試01/.test(r) && /💪/.test(r)), '01 號 在家 有 💪 ' + a.rows[0], E); ok(a.rows.some(r => /^2\s*測試02.*還 沒 做/.test(r)), '02 號 在家 ＝ 還 沒 做 ' + a.rows[1], E);
+  ok(a.sc === '', '不 該 有 在校／在家 按鈕 ' + a.sc, E); ok(a.aw === 2, '頒獎 按鈕 ' + a.aw, E); ok(/304/.test(a.cls) && /307/.test(a.cls), '各班 總平均 ' + a.cls, E);
+  ok(a.rows.some(r => /^2\s*測試02.*🎯 60.*💪 0/.test(r)), '02 號 只 在校 ➜ 🎯 60、💪 0 ' + a.rows[1], E);
   (await look(p)).forEach(x => E.push('📊 ' + x));
-  await p.click('[data-vsc="inn"]'); await p.waitForTimeout(200); a = await st(); ok(a.rows.some(r => /^2\s*測試02/.test(r) && /🎯 60/.test(r)), '02 號 在校 正確率 60 ' + a.rows[1], E); ok(a.rows.some(r => /^1\s*測試01.*🎯 —.*💪 \d/.test(r)), '01 號 在校：🎯 沒有、💪 照 非 上課 時段 ' + a.rows[0], E); ok(a.rows.some(r => /^2\s*測試02.*💪 0/.test(r)), '02 號 只 在校 ➜ 💪 0 ' + a.rows[1], E);
-  await p.click('[data-vsc="all"]'); await p.waitForTimeout(200); a = await st(); ok(a.rows.filter(r => /💪/.test(r)).length >= 2, '合計 兩 人 都 有 💪', E);
   /* 01 號：4 天 在家 ✕ 300 秒，👀 100（fast 0）、✏️ 沒 錯 也 0？ 至少 💪 > 0 */
   const r1 = a.rows.find(r => /^1\s*測試01/.test(r)) || ''; ok(/📅 4 天/.test(r1) && /👀 100%/.test(r1), '01 號 細節 ' + r1, E);
   await p.click('[data-vhelp]'); await p.waitForTimeout(150); ok(await p.evaluate(() => /40%/.test(document.querySelector('.vHlp').innerText) && /不 算 分/.test(document.querySelector('.vHlp').innerText)), '❓ 怎麼 算', E);
@@ -60,7 +58,7 @@ async function teacher(br, vp) {
   ok(+h[0].match(/[🟢🟡🔴] (\d+)/u)[1] > +h[1].match(/[🟢🟡🔴] (\d+)/u)[1], '01 號 平均 應該 比 02 號 高', E);
   await p.click('[data-hm="eff"]'); await p.waitForTimeout(200); h = await hs(); ok(/💪|🟢|🟡|🔴/.test(h[0]) && /\d/.test(h[0].split('測試01')[1]), '歷程 最認真 ' + h[0], E);
   ok(await p.evaluate(() => !document.querySelector('[data-hsc]')), '💪 模式 不 該 有 在校／在家 按鈕', E);
-  await p.click('[data-hm="acc"]'); await p.waitForTimeout(200); await p.click('[data-hsc="inn"]'); await p.waitForTimeout(200); h = await hs(); ok(/^none/.test(h[0]), '歷程 在校 01 號 ＝ 還 沒 做 ' + h[0], E);
+  await p.click('[data-hm="acc"]'); await p.waitForTimeout(200); ok(await p.evaluate(() => !document.querySelector('[data-hsc]')), '🎯 模式 也 不 該 有 在校／在家 按鈕', E);
   (await look(p)).forEach(x => E.push('📈 ' + x));
   await ctx.close(); if (E.length) { fails += E.length; console.log('✗ ' + vp.join('x')); E.forEach(x => console.log('   ' + x)); } }
 (async () => { const s = await serve(), br = await chromium.launch();
