@@ -93,7 +93,7 @@ const JS = function () {
             var fast = window.__W3FAST || window.__L34FAST ? 60 : 0;
             /* ② 唸 正確 的 關鍵字（有 錄音 才 唸），停 約 2 秒 */
             var step3 = function () { if (fin || !alive()) return; if (!sb) { end(); return; }
-              slot.innerHTML = '<div class="w3h">🔁 換 一個 字 再 看 一次</div>' + o.gloss(sb.s);
+              slot.innerHTML = '<div class="w3h">🔁 換 一個 字 再 看 一次</div>' + o.gloss(sb.s); if (o.fit) o.fit(slot);   /* 2026-12-11 第一百零五次：長 句子 縮 到 放得下 */
               var g = slot.querySelectorAll(CEL), K = {}; ok.forEach(function (w) { var z = nz(w), m = /^(.+)(['][a-z]+)$/.exec(z); K[z] = 1; if (m) { K[m[1]] = 1; K[m[2]] = 1; } });   /* 縮寫 拆 兩格（He＋’s）也 亮 */
               [].forEach.call(g, function (e) { var w = nz(WOF(e)), m = o.mark ? o.mark(e) : e.querySelector('b'); if (w === sb.w) e.classList.add('w3n'); else if (K[w] && m) m.classList.add('kwok', 'kwself'); });
               var shrink = SH = function () { if (!slot.parentNode) return; if (o.fit) o.fit(); slot.style.zoom = ''; var over = function () { for (var e = box; e && e !== document.body; e = e.parentElement) { if (e.scrollHeight > e.clientHeight + 2 && (e === box || getComputedStyle(e).overflowY !== 'visible')) return true; } return false; };   /* 捲動 的 外框 可能 是 box 外面 那 一層（四年級 #wbox）*/

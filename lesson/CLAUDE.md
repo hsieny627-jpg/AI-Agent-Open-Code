@@ -1,5 +1,13 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
+
+## 2026-12-11 第一百零五次（我 的 夢想 量測 抓到 的 共用 引擎 錯，先讀 這一節）
+| 項目 | 做法 |
+|---|---|
+| 答錯頁 長 句子 超出 畫面 | 關鍵字 黃框 加 了 以後 句子 變 寬 ➜ `fbShow` 黃框 加 好 再 `fitRow` 一次；③「🔁 換 一個 字 再 看 一次」的 句子 也 縮（`score/_why3.js` 插入 後 呼叫 `o.fit(slot)`，lesson 給 `fit`；別的 網站 沒給 ＝ 照舊）|
+| 🔍 關鍵 在 這裡 整句 都 亮 | 選項 只 是 一個 字／片語（Japan vs America）＝ 只 亮 正確 選項（`q.o[0]`）裡 你 沒 選 的 字 那 幾 格（例 Japan ➜ in America）；找不到 ＝ 照舊 |
+| 量測 | `node lesson/_verify.js` dream、dream/g3、g3l34、g4l34、g3l3、g4l3、review2 |
+
 ## 2026-12-10 第一百零三次：〔📝 隨堂 練習〕記 成績（先讀 這一節）
 `_page.html`：題組 ＝ CFG.set 的 `-x25` 換 `-qz`；每 10 題 送 一筆（m 'q'，名字「📝 隨堂 練習｜課名」），離開 動畫／pagehide 送 剩下；沒 登入 ＝ 先 scLogin（`__L34NOLOGIN` 測試 用）；沒 CFG.set（g4l3）＝ 不 送。第一次 作答 才 算 對。量測 `node lesson/_verify_103.js`（34）、`_verify_102.js` 加 `__L34NOLOGIN`。**不用 重新 部署**。
 
