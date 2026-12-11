@@ -4,7 +4,7 @@
 ## 2026-12-11 第一百零五次（我 的 夢想 量測 抓到 的 共用 引擎 錯，先讀 這一節）
 | 項目 | 做法 |
 |---|---|
-| 答錯頁 長 句子 超出 畫面 | 關鍵字 黃框 加 了 以後 句子 變 寬 ➜ `fbShow` 黃框 加 好 再 `fitRow` 一次；③「🔁 換 一個 字 再 看 一次」的 句子 也 縮（`score/_why3.js` 插入 後 呼叫 `o.fit(slot)`，lesson 給 `fit`；別的 網站 沒給 ＝ 照舊）|
+| 答錯頁 長 句子 超出 畫面 | 關鍵字 黃框 加 了 以後 句子 變 寬 ➜ `fbShow` 黃框 加 好 再 `fitRow` 一次；③「🔁 換 一個 字 再 看 一次」的 句子 也 縮（`score/_why3.js` 插入 後 呼叫 `o.fit3(slot)`，lesson 給 `fit3`（`fit` 已經 有 別的 用途）；別的 網站 沒給 ＝ 照舊）|
 | 🔍 關鍵 在 這裡 整句 都 亮 | 選項 只 是 一個 字／片語（Japan vs America）＝ 只 亮 正確 選項（`q.o[0]`）裡 你 沒 選 的 字 那 幾 格（例 Japan ➜ in America）；找不到 ＝ 照舊 |
 | 量測 | `node lesson/_verify.js` dream、dream/g3、g3l34、g4l34、g3l3、g4l3、review2 |
 

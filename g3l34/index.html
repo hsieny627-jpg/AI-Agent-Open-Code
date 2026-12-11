@@ -2555,7 +2555,7 @@ var XLV=(function(){
             var fast = window.__W3FAST || window.__L34FAST ? 60 : 0;
             /* ② 唸 正確 的 關鍵字（有 錄音 才 唸），停 約 2 秒 */
             var step3 = function () { if (fin || !alive()) return; if (!sb) { end(); return; }
-              slot.innerHTML = '<div class="w3h">🔁 換 一個 字 再 看 一次</div>' + o.gloss(sb.s); if (o.fit) o.fit(slot);   /* 2026-12-11 第一百零五次：長 句子 縮 到 放得下 */
+              slot.innerHTML = '<div class="w3h">🔁 換 一個 字 再 看 一次</div>' + o.gloss(sb.s); if (o.fit3) o.fit3(slot);   /* 2026-12-11 第一百零五次：長 句子 縮 到 放得下 */
               var g = slot.querySelectorAll(CEL), K = {}; ok.forEach(function (w) { var z = nz(w), m = /^(.+)(['][a-z]+)$/.exec(z); K[z] = 1; if (m) { K[m[1]] = 1; K[m[2]] = 1; } });   /* 縮寫 拆 兩格（He＋’s）也 亮 */
               [].forEach.call(g, function (e) { var w = nz(WOF(e)), m = o.mark ? o.mark(e) : e.querySelector('b'); if (w === sb.w) e.classList.add('w3n'); else if (K[w] && m) m.classList.add('kwok', 'kwself'); });
               var shrink = SH = function () { if (!slot.parentNode) return; if (o.fit) o.fit(); slot.style.zoom = ''; var over = function () { for (var e = box; e && e !== document.body; e = e.parentElement) { if (e.scrollHeight > e.clientHeight + 2 && (e === box || getComputedStyle(e).overflowY !== 'visible')) return true; } return false; };   /* 捲動 的 外框 可能 是 box 外面 那 一層（四年級 #wbox）*/
@@ -2952,7 +2952,7 @@ function fbShow(ok,my){var q=G.q,o=$('#fbk'),b=$('#fbi');o.className='fbk on '+(
 var W3R=null;function w3Rows(){if(W3R)return W3R;W3R={r:{},z:{}};Object.keys(QB).forEach(function(k){QB[k].forEach(function(q){(q.ft||[]).forEach(function(r){if(!r||!r.en||!r.t)return;W3R.r[r.en]=r;r.t.forEach(function(t){if(t.e&&t.z&&!t.p)W3R.z[t.e.toLowerCase().replace(/’/g,"'")]=t.z})})})});return W3R}
 function w3Make(b,q){if(!window.W3)return null;var D=w3Rows(),right=(q.ft||[]).map(function(r){return r.en||''}).join(' ');
   return W3.make(b,{tap:function(w){say(w)},cell:'.w',okSel:'#fbrows .kwok',word:function(w){return [].map.call(w.querySelectorAll('.lt b'),function(x){return x.textContent}).join('')||w.textContent},mark:function(w){return w.querySelector('.lt')},
-    zh:function(w){return D.z[String(w).toLowerCase().replace(/’/g,"'")]||''},fit:function(el){[].forEach.call(el.querySelectorAll('.row'),function(r){fitRow(r,Math.min(innerWidth-120,1040))})},gloss:function(s){var r=D.r[s];if(!r)return '';var d=document.createElement('div');d.className='rows';var rw=document.createElement('div');rw.className='rw';rw.appendChild(rowEl(r));d.appendChild(rw);return d.outerHTML},
+    zh:function(w){return D.z[String(w).toLowerCase().replace(/’/g,"'")]||''},fit3:function(el){[].forEach.call(el.querySelectorAll('.row'),function(r){fitRow(r,Math.min(innerWidth-120,1040))})},gloss:function(s){var r=D.r[s];if(!r)return '';var d=document.createElement('div');d.className='rows';var rw=document.createElement('div');rw.className='rw';rw.appendChild(rowEl(r));d.appendChild(rw);return d.outerHTML},
     has:function(s){return !!D.r[s]&&!!((window.L3AUD||{})[akey(s)])},pool:function(){return Object.keys(D.r)},right:right,swap:!q.dec,
     say:function(bx,s,done){var r=D.r[s];if(bx&&r){var el=bx.querySelector('.row');readRow(s,r.v,el?wordsOf(el):[],done)}else say(s,'',done)},stop:hush})}
 /* 成績 送到 老師看板（登入 了 才 送；跟 自然發音 遊戲 一樣 的「題目」格式：做完 就 算 練習 次數 ＋1）*/
