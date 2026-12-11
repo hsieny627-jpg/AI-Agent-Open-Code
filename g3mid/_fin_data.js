@@ -77,7 +77,7 @@ const DC = [
 const X1 = [[1, 'nose', 'N', 'MHW'], [1, 'queen', 'Q', 'OGP'], [1, 'window', 'W', 'VMU'], [1, 'zebra', 'Z', 'SXC'], [1, 'pig', 'P', 'BQD'], [1, 'vest', 'V', 'FWB'],
   [1, 'rabbit', 'R', 'LWN'], [1, 'up', 'U', 'OAN'], [0, 'tall', 'T', 'DFL'], [0, 'sad', 'S', 'ZCX'], [0, 'yes', 'Y', 'JIV'], [0, 'no', 'N', 'MUH'],
   [0, 'ten', 'T', 'DLF'], [0, 'seven', 'S', 'ZCF'], [0, 'tired', 'T', 'FDL'], [0, 'nine', 'N', 'MHW'],
-  /* 第六十六次（老師 4-(2)）：考卷 唸 vest ➜ 闖關 唸 van（第一個 字母 一樣、字 不一樣）*/
+  /* 第六十六次（老師 4-(2)）：聽力 題 不 唸 考卷 的 字（第一個 字母 一樣、字 不一樣）*/
   [1, 'van', 'V', 'FWB'], [1, 'robot', 'R', 'LWB'], [1, 'zero', 'Z', 'SXC'], [1, 'panda', 'P', 'BQD'], [1, 'yak', 'Y', 'JIV'], [1, 'web', 'W', 'VMU'], [1, 'uncle', 'U', 'OAN'], [1, 'quiz', 'Q', 'OGP']];
 
 /* ════ ⛏️ 挖礦 寫字母：聽 ➜ ① 點 對的 圖 ➜ ② 手指 寫 第一個 字母 ════ [sim, 字, 要寫 的 字母]
@@ -176,7 +176,7 @@ const X2 = [
   [1, [['m', 'Are you tired, Gina?'], ['', "No, I'm not. I'm sad."]], 'sadG', 'tiredG', 'sadB', '你 很 疲累 嗎，Gina？不，我 不是。我 很 難過。'],
   [1, [['', "Look! He's thin."]], 'thinB', 'thinG', 'strongB', '看！他 很 瘦。']];
 
-/* ════ 👂 開頭 的 音 一樣 嗎？（第六十六次 新 關：考卷 Listen and Mark O or X 的 能力；考卷 pencil／box ➜ 闖關 pen／bed、boy／panda）════
+/* ════ 👂 開頭 的 音 一樣 嗎？（第六十六次 新 關：開頭 的 音 一樣 嗎；字 全部 換 過）════
    [sim, 字 1, 字 2]；字 一律 不 用 考卷、課本 Phonics Fun 的 字 */
 const XS = [[1, 'pen', 'bed'], [1, 'boy', 'panda'], [1, 'quiz', 'quack'], [1, 'yak', 'web'], [1, 'uncle', 'under'], [1, 'robot', 'rocket'],
   [0, 'van', 'fan'], [0, 'zoo', 'zero'], [0, 'six', 'zero'], [0, 'nut', 'net'], [0, 'ten', 'dog'], [0, 'yak', 'yarn'], [0, 'web', 'wolf'], [0, 'van', 'web'], [0, 'pizza', 'panda'], [0, 'nine', 'nose']];
@@ -219,6 +219,11 @@ XF.q3 = X3.map(([s, w, k, d]) => { addS(w); return { sim: s, say: w, o: [k].conc
 XF.gs = XS.map(([s, a, b]) => { SAYM.push(a, b); addS(a); addS(b); const same = a[0] === b[0]; return { sim: s, a, b, on: a[0], on2: b[0], same: same ? 1 : 0, say: a + '. ' + b + '.', o: same ? ['same', 'diff'] : ['diff', 'same'], en: a + ', ' + b,
   zh: a + '（' + W[a][0] + '）的 開頭 是 ' + SIPA[a[0]] + '，' + b + '（' + W[b][0] + '）的 開頭 是 ' + SIPA[b[0]] + ' ➜ ' + (same ? '一樣' : '不一樣') + '。' }; });
 XF.q2 = X2.map(([s, say, a, b, c, z]) => { say.forEach(([v, t]) => addS(t, v)); return { sim: s, say, o: [a, b, c].map(k => ({ sc: k })), en: say.map(x => x[1]).join(' '), zh: z }; });
+/* 第一百零四次（老師：最 嚴格 檢查 洩題 ➜「和 考卷 幾乎 一樣 的 3 題：放入 現場任務」）：
+ * 這 3 題 lv:1 ＝ 只有 ⚡ 現場任務（網址 ?live=）才 出；在家、公開 網址、審查 頁 都 不 出。*/
+const LVONLY = { q7: ['She is sad.'], q8: ['How are you, Rosa?', "I'm fine. Thank you."] };
+Object.keys(LVONLY).forEach(id => XF[id].forEach(q => { if (LVONLY[id].indexOf(id === 'q7' ? q.en : q.say) >= 0) q.lv = 1; }));
+if (Object.keys(XF).reduce((n, id) => n + XF[id].filter(q => q.lv).length, 0) !== 3) throw new Error('現場任務 專用 題 不是 3 題');
 /* 題庫 第幾題（成績、錯題 分析 用；只可以 接 在 後面 加，不可以 改 順序）*/
 Object.keys(OFF).forEach(id => XF[id].forEach(q => { const k = id === 'dc' || id === 'q7' ? q.en : id === 'q2' ? q.en : q.say; if (OFF[id].indexOf(k) >= 0) q.off = 1; }));
 const XORDF = [];

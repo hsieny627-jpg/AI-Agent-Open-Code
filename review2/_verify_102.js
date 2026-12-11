@@ -14,7 +14,7 @@ const td = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMo
         try { sendAll({ tot: 80, sec: 60 }); } catch (e) {} const c = document.getElementById('rcRem'); if (!c) return { no: 1 }; const a = c.querySelector('a'), q = a.getBoundingClientRect();
         return { t: c.textContent, href: a.getAttribute('href'), h: q.height, out: q.right > innerWidth + 1 || q.left < -1, fs: parseFloat(getComputedStyle(c.querySelector('span')).fontSize) }; });
       ok(!r.no, tag + ' story 沒有 提醒 卡 ' + JSON.stringify(st)); if (!r.no) { ok(r.href === 'secret.html?g=13', tag + ' 連結 ' + r.href); ok(r.h >= 56 && !r.out, tag + ' 按鈕 太小／超出'); ok(r.fs >= 18, tag + ' 字 太小');
-        ok(st.d1 ? /再 背 一次/.test(r.t) : /現在 去 背/.test(r.t), tag + ' 文字 不對 ' + r.t.slice(0, 40)); }
+        ok(st.d1 ? /再 背 一次/.test(r.t) : /請 背 你 的 短文。/.test(r.t) && /請背 短文/.test(r.t), tag + ' 文字 不對 ' + r.t.slice(0, 40)); }
       ok(!errs.filter(e => !/firebase|fetch|network/i.test(e)).length, tag + ' story 錯誤 ' + errs.join('｜').slice(0, 200)); await p.close(); }
     const y = new Date(Date.now() - 864e5), yd = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
     for (const [st, want] of [[{ d1: yd }, true], [{ d1: td() }, false], [{ d1: yd, d2: td() }, false], [{}, false]]) { const p = await ctx.newPage();

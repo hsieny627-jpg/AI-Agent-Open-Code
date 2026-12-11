@@ -25,7 +25,8 @@ function grade(g) {
   /* ② 題目 */
   let qs = '';
   lv.forEach(l => { const rows = []; XORD.forEach(([id, j], k) => { if (id !== l.id) return; const c = XB[id][j], b = B.qs[k] || {};
-      const st = c.off ? '<span class="off">⛔ 不再 出</span>' : c.sim ? '<span class="sim">🔁 類似</span>' : '<span class="nw">🆕 全新</span>';
+      if (c.lv) return '';   /* 第一百零四次：只 在 現場任務 出 的 3 題 不 列 在 公開 審查 頁 */
+      const st = c.off ? '<span class="off">⛔ 不再 出</span>' : '';   /* 第一百零四次：這 一頁 是 公開 的，不 再 標「🔁 類似」（會 讓 人 以為 跟 考卷 一樣）*/
       const o = (b.o || []).map(x => strip(x));
       rows.push('<tr class="' + (c.off ? 'offr' : '') + '"><td class="no">' + (k + 1) + '</td><td>' + st + '</td><td class="qq">' + esc(strip(b.q).replace(/^\S+\s/, '')) + '</td><td class="ok">✅ ' + esc(o[0] || '') + '</td><td class="ng">' + o.slice(1).map(x => '<span>' + esc(x) + '</span>').join('') + '</td><td class="zh">' + esc(strip(b.h)) + '</td></tr>'); });
     if (!rows.length) return; const on = rows.filter(r => !/offr/.test(r)).length;
@@ -59,7 +60,7 @@ td.ng span{display:inline-block;margin:2px 8px 2px 0;padding:0 8px;border-radius
 @media(max-width:820px){table,tr,td,th{display:block}th{display:none}td{border:0;padding:2px 4px}tr{border-bottom:2px solid #2A3A66;padding:8px 0}}
 </style></head><body>
 <h1>🔍 期末 25 題 闖關：老師 審查 頁</h1>
-<div class="sub">點〔▶ 播放〕＝ 馬上 看 那一部 動畫（新 分頁）。題目：✅ 正確 答案、🔁 類似、🆕 全新、⛔ 不再 出（舊 題 換掉 了）。<br>學生、家長 現在 看不到 期末 闖關（老師 審核 中）；您 說「同意」才 重新 打開。</div>
+<div class="sub">點〔▶ 播放〕＝ 馬上 看 那一部 動畫（新 分頁）。題目：✅ 正確 答案、⛔ 不再 出（舊 題 換掉 了）。全部 題目 都 是 老師 依 課本 自己 設計 的 練習 題。</div>
 <div class="top"><button class="tab on" data-g="3">三年級</button><button class="tab" data-g="4">四年級</button><a href="../teacher/index.html">回 老師看板</a><a href="../index.html">🏠 總首頁</a></div>
 ${G.map((x, i) => `<div class="g${i ? '' : ' on'}" id="g${i + 3}"><h2>🎬 秒懂 動畫（${i ? '四' : '三'}年級）</h2>${x.an}<h2>📝 題目 和 答案（${i ? '四' : '三'}年級）</h2>${x.qs}</div>`).join('')}
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tab');if(!b)return;[].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('.g'),function(x){x.classList.toggle('on',x.id==='g'+b.dataset.g)})});</script>
