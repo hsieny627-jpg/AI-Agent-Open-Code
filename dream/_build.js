@@ -124,7 +124,9 @@ function build(g) {
   /* 大廳 多 兩個 按鈕：✍️ 寫 短文、🎰 拉霸機（上課 引起 動機）*/
   const ip = path.join(dir, 'index.html'); let h = fs.readFileSync(ip, 'utf8');
   const BT = '<a class="big b4" id="goW" href="' + pre + 'write.html?g=' + g + '">✍️ 寫 我 的 夢想 短文<small>選 字 ➜ 打字 ➜ 📸 夢想 照片 動畫＋🪄 3D 特效</small></a>' +
-    '<a class="big" id="goSl" href="' + pre + 'slot.html?g=' + g + '" style="background:linear-gradient(#B388FF,#7C4DFF)">🎰 夢想 拉霸機<small>上課 一起 玩（引起 動機）</small></a>';
+    '<a class="big" id="goSl" href="' + pre + 'slot.html?g=' + g + '" style="background:linear-gradient(#B388FF,#7C4DFF)">🎰 夢想 拉霸機<small>上課 一起 玩（引起 動機）</small></a>' +
+    /* 2026-12-12 第一百一十一次 老師 4：baker 和 pastry chef 不一樣（秒懂 動畫＋出處）*/
+    '<a class="big" id="goBk" href="' + pre + 'baker.html" style="background:linear-gradient(#FFB74D,#F57C00)">🍞 baker 🆚 🎂 pastry chef<small>麵包師 和 糕點師 哪裡 不一樣？</small></a>';
   if (h.indexOf('<button class="big b4" id="goR" hidden></button>') < 0) throw new Error('大廳 版面 改了');
   h = h.replace('<button class="big b4" id="goR" hidden></button>', BT + '<button class="big b4" id="goR" hidden></button>');
   fs.writeFileSync(ip, h);

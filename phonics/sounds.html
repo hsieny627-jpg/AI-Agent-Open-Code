@@ -3447,7 +3447,7 @@ function why(o,v,c){if(MAPC.ok(o,v,c))return '';const sh=VV.b.indexOf(v)>=0;
   if(v==='ay'||v==='ow'||v==='oy'||v==='aw')return v+' 通常 在 字 的 最後（day、snow、boy、saw）';if(/_e$/.test(v))return 'magic e 後面 只 放 一個 子音（b d k l m n p t）';
   return '英文 很少 這樣 拼'}
 /* 2026-12-07 第七十九次 老師 3-(3)(5)：母音 按鈕 ai ay ee ea oa ow ＝ 第一個 黃、第二個 灰（不 發音）；每 一顆 按鈕 下面 ＝ 跟著 右上角 切換 的 雙語 注音／KK／IPA（〔無〕＝ 不 放）*/
-function chPh(k,x){if(NOZY||x==='無')return '';const tk=k==='o'?(MAPC.ONC?MAPC.ONC(x):({c:'k',qu:'kw',wh:'w'}[x]||x)):k==='c'?(({x:'ks',tch:'ch',ll:'l',ff:'f',ss:'s',dge:'dj',ve:'v',ck:'k',zz:'z'}[x])||x):MAPC.VC[x];
+function chPh(k,x){if(NOZY||x==='無')return '';if(k==='c'&&x==='ll'&&MD==='zh')return '<i class="cph">ㄛ</i>';/* 2026-12-12 第一百一十一次 老師 3：字尾 ll 正下方 ＝ ㄛ（m n 暫時 不改）*/const tk=k==='o'?(MAPC.ONC?MAPC.ONC(x):({c:'k',qu:'kw',wh:'w'}[x]||x)):k==='c'?(({x:'ks',tch:'ch',ll:'l',ff:'f',ss:'s',dge:'dj',ve:'v',ck:'k',zz:'z'}[x])||x):MAPC.VC[x];
   const f=t=>{const T=TT[t];return T?(MD==='zh'?(T.sup||'')+T.zh:MD==='kk'?T.kk:T.ipa):''};const r=String(tk||'').split('-').map(f).join(MD==='zh'?'':'');return r?'<i class="cph'+(MD==='zh'?'':' an')+'">'+(MD==='zh'?r:'/'+r+'/')+'</i>':''}
 function chLab(k,x){return k==='v'?vLab(x):x==='th2'?'th':x}
 function chipHTML(lab,list,k,tag){return '<div class="mg">'+lab+'</div><div class="chips">'+list.map(x=>{const t=Object.assign({},MS);t[k]=x;const ok=MAPC.ok(t.o,t.v,t.c);
@@ -3469,7 +3469,7 @@ const ZVG=[['ㄝ 組合：e（ㄝ）、a_e ai ay（ㄝ一）、a（ㄝㄚ）、o
 let ZO=LS.g('mzo',{o:0,v:0,c:0});
 function zyTxt(t){const T=TT[t];if(!T)return '';return (T.sup||'')+T.zh}
 function zyOn(x){return x==='無'?'':zyTxt(MAPC.ONC?MAPC.ONC(x):({c:'k',qu:'kw',wh:'w'}[x]||x))}
-function zyCo(x){return x==='無'?'':zyTxt(({x:'ks',tch:'ch',ll:'l',ff:'f',ss:'s',dge:'dj',ve:'v'}[x])||x)}
+function zyCo(x){if(x==='ll')return 'ㄛ';/* 2026-12-12 第一百一十一次 老師：字尾 ll 正下方 ＝ ㄛ（只 改 ll；m n 暫時 不改）*/return x==='無'?'':zyTxt(({x:'ks',tch:'ch',ll:'l',ff:'f',ss:'s',dge:'dj',ve:'v'}[x])||x)}
 function zyV(v){return zyTxt(MAPC.VC[v])}
 function zoBtn(k){return '<button class="zob'+(ZO[k]?' on':'')+'" data-zo="'+k+'">'+(ZO[k]?'ㄅㄆㄇ 注音 順序 ✔':'ㄅㄆㄇ 注音 順序')+'</button>'}
 function zChips(list,k){return '<div class="chips">'+list.map(x=>{const t=Object.assign({},MS);t[k]=x;const ok=MAPC.ok(t.o,t.v,t.c),z=k==='o'?zyOn(x):k==='c'?zyCo(x):zyV(x);

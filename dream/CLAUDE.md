@@ -41,6 +41,8 @@
 | ✍️ 寫 我 的 夢想 短文 | https://hsieny627-jpg.github.io/AI-Agent-Open-Code/dream/write.html?g=4 （三年級 `?g=3`）|
 | 🎰 夢想 拉霸機 | https://hsieny627-jpg.github.io/AI-Agent-Open-Code/dream/slot.html （三年級 `?g=3`）|
 
+- 2026-12-12 第一百一十一次：`baker.html`（`_baker_build.js`、語音 `bk/`、量測 `_verify_baker.js`）＝ baker 🆚 pastry chef 比較 動畫；大廳 `#goBk`。
+
 ## 二、句型（老師 選 甲 三句）
 
 | 年級 | 句子 |

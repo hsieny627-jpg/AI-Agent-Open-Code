@@ -4,6 +4,8 @@
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
 
+## 2026-12-12 第一百一十一次：字尾 ll 正下方 ＝ ㄛ（`_map.js` chPh）；W letter sound ＝ 老師 錄音（`tools/ph_fix111.py`）。
+
 ## 2026-12-12 第一百一十次（先讀 這一節）
 - map／map2／map3／sounds：`_map_build.js` 把 `#scbar`、`.vnav` 搬進 `main` 最 上面（以前 被 上面 固定 的 標題 蓋住 學習 內容）。
 
