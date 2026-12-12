@@ -17,10 +17,10 @@ function mkArt(pre) {
   return { A, L };
 }
 /* 逐字 中文（第一百零六次 老師 3：每 個 英文 字 正下方 ＝ 這 個 字 的 中文；只 有 taking care of 一塊 ＝ 照顧）
- * want to be ＝ 想／要／當（合起來 讀 ＝ 想要 當）；職業 兩個 字 ＝ 各 寫 各 的；正在 做 的 事、地點 的 the ＝ 每 一句 自己 的（_dream.js AW、PW）*/
+ * want to be ＝ 想／（to 下方 不放 中文：第一百零七次 老師）／當；職業 兩個 字 ＝ 各 寫 各 的；正在 做 的 事、地點 的 the ＝ 每 一句 自己 的（_dream.js AW、PW）*/
 const JW = { baseball: '棒球', soccer: '足球', basketball: '籃球', player: '選手', esports: '電競', police: '警察', officer: '人員' };
 function gloss() {
-  const GL = { i: '我', "'m": '是', a: '一位', an: '一位', want: '想', to: '要', be: '當', ken: 'Ken', emma: 'Emma', in: '在', 'taking care of': '照顧' };
+  const GL = { i: '我', "'m": '是', a: '一位', an: '一位', want: '想', to: '', be: '當', ken: 'Ken', emma: 'Emma', in: '在', 'taking care of': '照顧' };
   D.JOBS.forEach(j => { const w = j.en.split(' '); if (w.length === 1) GL[w[0].toLowerCase()] = j.zh.replace(/（.*）/, ''); else w.forEach(x => { if (!JW[x.toLowerCase()]) throw new Error('沒有 逐字 中文：' + x); GL[x.toLowerCase()] = JW[x.toLowerCase()]; }); });
   D.C.forEach(c => { GL[c[0].toLowerCase()] = c[1].replace(/（.*）/, ''); });
   return GL;

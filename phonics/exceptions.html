@@ -196,6 +196,8 @@ Object.assign(PH.EXC,{"bach|b-ae-ch":"B AA K","bair|b-ai-r":"B EH R","barch|b-ar
     'v': { zh: 'v', kk: 'v', ipa: 'v' },
     'y': { zh: '一', kk: 'j', ipa: 'j' },
     'k_end': { zh: 'ㄎ', sup: '〃', kk: 'k', ipa: 'k' },
+    /* 2026-12-12 第一百零七次 老師 1(2)：字首 st、str 的 t ＝ ㄉ（s 後面 的 t 不 送氣）；字尾 st（fast、best）老師：照舊 ㄙ ㄊ〃 */
+    't_st': { zh: 'ㄉ', kk: 't', ipa: 't' },
     'st': { zh: ['ㄙ', 'ㄊ'], sup: [null, '〃'], kk: ['s', 't'], ipa: ['s', 't'] },
     'sk': { zh: ['ㄙ', 'ㄎ'], sup: [null, '〃'], kk: ['s', 'k'], ipa: ['s', 'k'] },
     'ft': { zh: ['ㄈ', 'ㄊ'], sup: ['〃', '〃'], kk: ['f', 't'], ipa: ['f', 't'] },
@@ -222,8 +224,8 @@ Object.assign(PH.EXC,{"bach|b-ae-ch":"B AA K","bair|b-ai-r":"B EH R","barch|b-ar
   /* 雙子音、三子音 ＝ 一個 一個 子音 的 方塊 接 起來（r 一樣 是 疊 起來 的 ㄖ／ㄨ）*/
   var BLEND = { bl: ['b', 'l'], cl: ['c_hard', 'l'], fl: ['f', 'l'], pl: ['p', 'l'], sl: ['s', 'l'],
     br: ['b', 'r'], cr: ['c_hard', 'r'], dr: ['d', 'r'], fr: ['f', 'r'], gr: ['g_hard', 'r'], pr: ['p', 'r'], tr: ['t', 'r'],
-    sk: ['s', 'k'], sm: ['s', 'm'], sn: ['s', 'n'], sp: ['s', 'p'], st: ['s', 't'], sw: ['s', 'w'],
-    scr: ['s', 'c_hard', 'r'], spl: ['s', 'p', 'l'], spr: ['s', 'p', 'r'], str: ['s', 't', 'r'] };
+    sk: ['s', 'k'], sm: ['s', 'm'], sn: ['s', 'n'], sp: ['s', 'p'], st: ['s', 't_st'], sw: ['s', 'w'],
+    scr: ['s', 'c_hard', 'r'], spl: ['s', 'p', 'l'], spr: ['s', 'p', 'r'], str: ['s', 't_st', 'r'] };
   var BCODE = { cl: 'kl', cr: 'kr', scr: 'skr' };
   /* ── 新 的 母音 ── */
   var VOW2 = {
@@ -320,7 +322,7 @@ Object.assign(PH.EXC,{"bach|b-ae-ch":"B AA K","bair|b-ai-r":"B EH R","barch|b-ar
       if (mode === 'zh') {
         if (x === 'L') out.push({ pi: k, t: 'ㄛ', bg: CC });
         else if (x === 'R') out.push({ pi: k, t: 'ㄦ', bg: CC });
-        else out.push({ pi: k, t: c[0], bg: CC, sup: (x === 'M' || x === 'N') ? '~' : (STOPS[x] && last) ? '〃' : null });
+        else out.push({ pi: k, t: (x === 'T' && P[k - 1] === 'S' && !last) ? 'ㄉ' : c[0], bg: CC, sup: (x === 'M' || x === 'N') ? '~' : (STOPS[x] && last) ? '〃' : null });   /* 第一百零七次：st 的 t ＝ ㄉ（字尾 照舊 ㄊ〃）*/
       } else out.push({ pi: k, t: c[m], bg: CC });
     }
     return out;

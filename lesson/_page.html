@@ -503,7 +503,7 @@ function next(){clearInterval(TMR);hush();G.k++;if(G.k>=G.Q.length){end();return
   [].forEach.call(b.querySelectorAll('.opts button'),function(bt){bt.onclick=function(){answer(+bt.getAttribute('data-i'),bt)}})}
 /* 🔓 解碼：點 中文 方塊 ➜ 放到 第一個 空格；點 空格 ＝ 拿 回來 */
 function decUI(q){var sl=$('#slots'),el=rowEl(q.dec);sl.appendChild(el);[].forEach.call(el.children,function(w){w.classList.add('in')});fitRow(el,Math.min(innerWidth-60,1000));
-  var boxes=[].slice.call(el.querySelectorAll('.w:not(.pu) .zh,.w.pu.q .zh'));boxes.forEach(function(z){z.textContent='';z.removeAttribute('data-v')});
+  var boxes=[].slice.call(el.querySelectorAll('.w:not(.pu) .zh,.w.pu.q .zh')).filter(function(z){var w=z.closest('.w');return (window.NOZH||[]).indexOf(String(w&&w.getAttribute('data-w')||'').toLowerCase())<0});/* 第一百零七次：to 下方 不放 中文 ＝ 不 做 格子 */boxes.forEach(function(z){z.textContent='';z.removeAttribute('data-v')});
   var pool=$('#pool');pool.innerHTML=shuf(q.pool).map(function(p,i){return '<button data-p="'+esc(p)+'">'+esc(p)+'</button>'}).join('');
   var chk=function(){$('#okb').disabled=boxes.some(function(z){return !z.getAttribute('data-v')})};
   [].forEach.call(pool.children,function(bt){bt.onclick=function(){if(G.lock)return;var z=boxes.find(function(z){return !z.getAttribute('data-v')});if(!z)return;z.textContent=bt.getAttribute('data-p');z.setAttribute('data-v',bt.getAttribute('data-p'));z.classList.add('f');z._b=bt;bt.classList.add('used');chk()}});

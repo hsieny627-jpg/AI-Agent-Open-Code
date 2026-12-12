@@ -483,6 +483,7 @@ function bkTiles(w,k,md){md=md||MD;const o=bkInfo(w).G[k];if(!o.P.length)return 
   const I=bkInfo(w),pv=I.G[k-1];let T=o.P.map((p,j)=>bkTile(p,o.coda||(j>0&&o.v),md));
   if(o.P[0]==='RC'&&md==='kk'&&pv&&pv.P[0]==='ERV')T=[{t:'',bg:PH.CC}];   /* KK 的 ɝ 已經 有 r */
   if(o.l==='r')T.forEach(t=>t.bg=PH.CC);   /* tired 的 r（ㄦ）＝ 藍底 */
+  if(md==='zh'&&!o.coda&&o.P[0]==='T'&&T[0]&&T[0].t==='ㄊ'&&pv&&pv.P.length&&pv.P[pv.P.length-1]==='S')T[0]=Object.assign({},T[0],{t:'ㄉ'});   /* 2026-12-12 第一百零七次 老師 1(2)：st 的 t ＝ ㄉ；字尾 st 照舊 ㄊ〃 */
   return tileHTML(T,md).replace('<span class="tls"','<span class="tls" data-bt="'+w+'|'+k+'"')}
 function bkInner(I){return '<span class="bwd" data-w="'+I.w+'">'+I.S.map((s,si)=>'<span class="bsy" data-s="'+si+'">'+I.G.map((g,k)=>g.s!==si?'':'<span class="bgp '+g.cls+(g.nm?' nm':'')+'" data-g="'+k+'"><span class="bgl">'+[...g.l].map(ch=>'<i class="'+lcls(g,ch)+'">'+ch+'</i>').join('')+'</span>'+bkTiles(I.w,k)+'</span>').join('')+'</span>').join('<span class="bdot">·</span>')+'</span>'}
 function bkWordHTML(w,o){o=o||{};const I=bkInfo(w);return '<div class="bw2'+(o.cls?' '+o.cls:'')+'" style="--fs:'+(o.fs||(w.length>9?60:w.length>6?72:88))+'px">'+(I.parts?I.parts.map(bkInner).join('<span class="bsp"></span>'):bkInner(I))+'</div>'}

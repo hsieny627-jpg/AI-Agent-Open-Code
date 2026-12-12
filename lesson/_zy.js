@@ -267,9 +267,9 @@ function zy(word) {
   const g = groups(key); if (!g) return null;
   let i = 0; const out = g.map(o => { const l = w.substr(i, o.l.length); i += o.l.length; return Object.assign({}, o, { l: l.replace(/'/g, '’') }); });
   if (out.map(o => o.l).join('').replace(/’/g, "'").toLowerCase() !== lo) throw new Error('拼字 對不上：' + word + ' ' + out.map(o => o.l).join(''));
-  /* 第一百零六次（老師，只 有 🌟 我的夢想 網站 開 OPT.stD）：st 連在一起 ➜ t 的 雙語 注音 ＝ ㄉ（s 後面 的 t 不 送氣）*/
-  if (OPT.stD) out.forEach((o, k) => { const pv = out[k - 1]; if (k && /^t$/i.test(o.l) && pv && /^s$/i.test(pv.l) && o.t[0] && o.t[0].t === 'ㄊ') o.t = [Object.assign({}, o.t[0], { t: 'ㄉ' })].concat(o.t.slice(1)); });
+  /* 第一百零六次（夢想）➜ 第一百零七次 老師：全站 st 的 t ＝ ㄉ（s 後面 的 t 不 送氣）；字尾 st（fast、best）照舊 ㄙ ㄊ〃（t 有 〃 ＝ 字尾，不改）*/
+  if (OPT.stD) out.forEach((o, k) => { const pv = out[k - 1]; if (k && /^t$/i.test(o.l) && pv && /^s$/i.test(pv.l) && o.t[0] && o.t[0].t === 'ㄊ' && !o.t[0].s) o.t = [Object.assign({}, o.t[0], { t: 'ㄉ' })].concat(o.t.slice(1)); });
   return out;
 }
-const OPT = { stD: false };
+const OPT = { stD: true };   /* 2026-12-12 第一百零七次 老師 1(2)：全站 st 的 t ＝ ㄉ（以前 只有 夢想）*/
 module.exports = { zy, W, OPT };

@@ -27,10 +27,10 @@ module.exports = function (GL, HL) {
       const tailOnly = /^'/.test(w);
       parts.forEach((pt, i) => {
         const lo = pt.toLowerCase(), zz = (o.z && o.z[lo]) || GL[lo] || (/^[A-Z]/.test(pt) && GL[lo] === undefined ? null : null);
-        if (!zz) throw new Error('沒有 中文：' + pt + '（' + en + '）');
+        if (!zz && GL[lo] !== '') throw new Error('沒有 中文：' + pt + '（' + en + '）');   /* 第一百零七次：GL 寫 '' ＝ 老師 指定 這 個 字 下方 不放 中文（夢想 want to 的 to）*/
         const g = zy(pt, c && /^'/.test(pt) && /^what$/i.test(c[1]) ? 's' : '');
         if (!g) throw new Error('沒有 雙語 注音：' + pt + '（' + en + '）');
-        const tk = { e: pt.replace(/'/g, '’'), z: zz, g, h: hl || '' };
+        const tk = { e: pt.replace(/'/g, '’'), z: zz || '', g, h: hl || '' };
         if (!/^'/.test(pt)) { tk.k = lo; WORDS.add(pt); }
         out.push(tk);
       });
@@ -75,7 +75,7 @@ module.exports = function (GL, HL) {
     const WPZ = require('./_wpzoom.js')([...WORDS], path.relative(o.dir, path.join(__dirname, '..', 'phonics', 'au')).split(path.sep).join('/') + '/', { sel: '#ani #card .w[data-w]:not(.pu):not(.ct)', w: 'function(t){var k=t.getAttribute("data-k");return k==="i"?"I":(t.getAttribute("data-w")||"")}' });
     const WPH = '<script>window.ZYMAP=' + J(ZYM) + ';</script>' + WPZ.HTML;
     const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS + '\n' + require('../score/_why3.js').js + '\n' + require('../score/_round.js').js).replace('/*__CSS__*/', () => (o.css || '') + WPZ.CSS + require('../score/_round.js').css)
-      .replace('/*__DATA__*/', 'var CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
+      .replace('/*__DATA__*/', 'var NOZH=' + J(Object.keys(GL).filter(k => GL[k] === '')) + ',CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
     fs.writeFileSync(path.join(o.dir, 'index.html'), require('./_wrongzoom.js').inject(html.replace('</body></html>', () => WPH + '</body></html>'), path.join(o.dir, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
     return { say: SAY.size };
   }

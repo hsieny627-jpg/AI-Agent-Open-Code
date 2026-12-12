@@ -25,7 +25,7 @@ const prog = m => { if (process.env.LOG) require('fs').appendFileSync(process.en
       [...card.querySelectorAll('.w,.eqm,.traps div,.cap,.az.on,.an.on,.ah,.pg')].forEach(el => { const r = el.getBoundingClientRect(); if (r.width === 0) return;
         if (r.right > vw + 1 || r.left < -1) out.push(lab + ' 超出 左右：' + (el.getAttribute('data-w') || el.textContent.slice(0, 20)));
         if (r.bottom > ctl.top + 2) out.push(lab + ' 蓋到 下面 按鈕：' + (el.getAttribute('data-w') || el.className + ' ' + el.textContent.slice(0, 20))); });
-      [...card.querySelectorAll('.w:not(.pu)')].forEach(w => { if (!w.querySelector('.zh').textContent.trim()) out.push(lab + ' 沒有 中文：' + w.getAttribute('data-w')); });
+      [...card.querySelectorAll('.w:not(.pu)')].forEach(w => { if (!w.querySelector('.zh').textContent.trim() && (window.NOZH || []).indexOf(String(w.getAttribute('data-w')).toLowerCase()) < 0) out.push(lab + ' 沒有 中文：' + w.getAttribute('data-w')); });
       if (/null|undefined/.test(card.textContent)) out.push(lab + ' 畫面 有 null／undefined');
       [...card.querySelectorAll('.row')].forEach(r => { const zs = [...r.querySelectorAll('.w .zh')].filter(z => z.textContent.trim()).map(z => { let y = 0, e = z; while (e && e !== card) { y += e.offsetTop; e = e.offsetParent; } return Math.round(y); });
         if (zs.length && Math.max(...zs) - Math.min(...zs) > 3) out.push(lab + ' 中文 不在 同一條 線：' + r.textContent.slice(0, 30)); });
@@ -58,7 +58,7 @@ const prog = m => { if (process.env.LOG) require('fs').appendFileSync(process.en
       return out; }, lab);
     const fbchk = async lab => { try { await p.waitForFunction(() => !document.querySelector('#fbgo').disabled, null, { timeout: 15000 }); } catch (e) { return [lab + ' 答對／答錯 頁 按鈕 沒 解鎖']; }
       return p.evaluate(lab => { const out = [], vw = innerWidth; [...document.querySelectorAll('#fbi .w')].forEach(w => { const r = w.getBoundingClientRect(); if (r.right > vw + 1 || r.left < -1) out.push(lab + ' 答案 頁 超出：' + w.getAttribute('data-w'));
-        if (!w.classList.contains('pu') && !w.querySelector('.zh').textContent.trim()) out.push(lab + ' 答案 頁 沒 中文：' + w.getAttribute('data-w')); });
+        if (!w.classList.contains('pu') && !w.querySelector('.zh').textContent.trim() && (window.NOZH || []).indexOf(String(w.getAttribute('data-w')).toLowerCase()) < 0) out.push(lab + ' 答案 頁 沒 中文：' + w.getAttribute('data-w')); });
         [...document.querySelectorAll('#fbi .row')].forEach(r => { const zs = [...r.querySelectorAll('.w .zh')].filter(z => z.textContent.trim()).map(z => Math.round(z.offsetTop + z.parentNode.offsetTop)); if (zs.length && Math.max(...zs) - Math.min(...zs) > 3) out.push(lab + ' 答案 頁 中文 不 同 一條 線'); });
         (window.__L34SAID || []).forEach(s => { if (!s[1]) out.push(lab + ' 沒有 聲音 檔：' + s[0]); }); window.__L34SAID = []; return out; }, lab); };
     const full = tag === '1024x768';

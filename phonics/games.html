@@ -641,6 +641,8 @@ Object.assign(PH.EXC,{"bach|b-ae-ch":"B AA K","bair|b-ai-r":"B EH R","barch|b-ar
     'v': { zh: 'v', kk: 'v', ipa: 'v' },
     'y': { zh: '一', kk: 'j', ipa: 'j' },
     'k_end': { zh: 'ㄎ', sup: '〃', kk: 'k', ipa: 'k' },
+    /* 2026-12-12 第一百零七次 老師 1(2)：字首 st、str 的 t ＝ ㄉ（s 後面 的 t 不 送氣）；字尾 st（fast、best）老師：照舊 ㄙ ㄊ〃 */
+    't_st': { zh: 'ㄉ', kk: 't', ipa: 't' },
     'st': { zh: ['ㄙ', 'ㄊ'], sup: [null, '〃'], kk: ['s', 't'], ipa: ['s', 't'] },
     'sk': { zh: ['ㄙ', 'ㄎ'], sup: [null, '〃'], kk: ['s', 'k'], ipa: ['s', 'k'] },
     'ft': { zh: ['ㄈ', 'ㄊ'], sup: ['〃', '〃'], kk: ['f', 't'], ipa: ['f', 't'] },
@@ -667,8 +669,8 @@ Object.assign(PH.EXC,{"bach|b-ae-ch":"B AA K","bair|b-ai-r":"B EH R","barch|b-ar
   /* 雙子音、三子音 ＝ 一個 一個 子音 的 方塊 接 起來（r 一樣 是 疊 起來 的 ㄖ／ㄨ）*/
   var BLEND = { bl: ['b', 'l'], cl: ['c_hard', 'l'], fl: ['f', 'l'], pl: ['p', 'l'], sl: ['s', 'l'],
     br: ['b', 'r'], cr: ['c_hard', 'r'], dr: ['d', 'r'], fr: ['f', 'r'], gr: ['g_hard', 'r'], pr: ['p', 'r'], tr: ['t', 'r'],
-    sk: ['s', 'k'], sm: ['s', 'm'], sn: ['s', 'n'], sp: ['s', 'p'], st: ['s', 't'], sw: ['s', 'w'],
-    scr: ['s', 'c_hard', 'r'], spl: ['s', 'p', 'l'], spr: ['s', 'p', 'r'], str: ['s', 't', 'r'] };
+    sk: ['s', 'k'], sm: ['s', 'm'], sn: ['s', 'n'], sp: ['s', 'p'], st: ['s', 't_st'], sw: ['s', 'w'],
+    scr: ['s', 'c_hard', 'r'], spl: ['s', 'p', 'l'], spr: ['s', 'p', 'r'], str: ['s', 't_st', 'r'] };
   var BCODE = { cl: 'kl', cr: 'kr', scr: 'skr' };
   /* ── 新 的 母音 ── */
   var VOW2 = {
@@ -765,7 +767,7 @@ Object.assign(PH.EXC,{"bach|b-ae-ch":"B AA K","bair|b-ai-r":"B EH R","barch|b-ar
       if (mode === 'zh') {
         if (x === 'L') out.push({ pi: k, t: 'ㄛ', bg: CC });
         else if (x === 'R') out.push({ pi: k, t: 'ㄦ', bg: CC });
-        else out.push({ pi: k, t: c[0], bg: CC, sup: (x === 'M' || x === 'N') ? '~' : (STOPS[x] && last) ? '〃' : null });
+        else out.push({ pi: k, t: (x === 'T' && P[k - 1] === 'S' && !last) ? 'ㄉ' : c[0], bg: CC, sup: (x === 'M' || x === 'N') ? '~' : (STOPS[x] && last) ? '〃' : null });   /* 第一百零七次：st 的 t ＝ ㄉ（字尾 照舊 ㄊ〃）*/
       } else out.push({ pi: k, t: c[m], bg: CC });
     }
     return out;
@@ -3545,6 +3547,7 @@ function bkTiles(w,k,md){md=md||MD;const o=bkInfo(w).G[k];if(!o.P.length)return 
   const I=bkInfo(w),pv=I.G[k-1];let T=o.P.map((p,j)=>bkTile(p,o.coda||(j>0&&o.v),md));
   if(o.P[0]==='RC'&&md==='kk'&&pv&&pv.P[0]==='ERV')T=[{t:'',bg:PH.CC}];   /* KK 的 ɝ 已經 有 r */
   if(o.l==='r')T.forEach(t=>t.bg=PH.CC);   /* tired 的 r（ㄦ）＝ 藍底 */
+  if(md==='zh'&&!o.coda&&o.P[0]==='T'&&T[0]&&T[0].t==='ㄊ'&&pv&&pv.P.length&&pv.P[pv.P.length-1]==='S')T[0]=Object.assign({},T[0],{t:'ㄉ'});   /* 2026-12-12 第一百零七次 老師 1(2)：st 的 t ＝ ㄉ；字尾 st 照舊 ㄊ〃 */
   return tileHTML(T,md).replace('<span class="tls"','<span class="tls" data-bt="'+w+'|'+k+'"')}
 function bkInner(I){return '<span class="bwd" data-w="'+I.w+'">'+I.S.map((s,si)=>'<span class="bsy" data-s="'+si+'">'+I.G.map((g,k)=>g.s!==si?'':'<span class="bgp '+g.cls+(g.nm?' nm':'')+'" data-g="'+k+'"><span class="bgl">'+[...g.l].map(ch=>'<i class="'+lcls(g,ch)+'">'+ch+'</i>').join('')+'</span>'+bkTiles(I.w,k)+'</span>').join('')+'</span>').join('<span class="bdot">·</span>')+'</span>'}
 function bkWordHTML(w,o){o=o||{};const I=bkInfo(w);return '<div class="bw2'+(o.cls?' '+o.cls:'')+'" style="--fs:'+(o.fs||(w.length>9?60:w.length>6?72:88))+'px">'+(I.parts?I.parts.map(bkInner).join('<span class="bsp"></span>'):bkInner(I))+'</div>'}

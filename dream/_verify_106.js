@@ -21,10 +21,12 @@ const F = []; let n = 0; const ok = (c, m) => { n++; if (!c) F.push(m); };
   }
   const H4 = fs.readFileSync('dream/index.html', 'utf8');
   ok(/"e":"singing","z":"唱歌"/.test(H4), 'singing 下面 不是 唱歌');
-  ok(/"e":"want","z":"想"/.test(H4) && /"e":"to","z":"要"/.test(H4) && /"e":"be","z":"當"/.test(H4), 'want／to／be 逐字 中文 不對');
+  ok(/"e":"want","z":"想"/.test(H4) && /"e":"to","z":""/.test(H4) && /"e":"be","z":"當"/.test(H4), 'want／to／be 逐字 中文 不對');
   /* st ➜ ㄉ */
   const { zy, OPT } = require('../lesson/_zy.js'); OPT.stD = true;
-  for (const w of ['stadium', 'scientist', 'astronaut', 'stage']) { const g = zy(w), i = g.findIndex((o, k) => k && /^t$/i.test(o.l) && /^s$/i.test(g[k - 1].l)); ok(i > 0 && g[i].t[0].t === 'ㄉ', w + ' 的 st 不是 ㄉ'); }
+  for (const w of ['stadium', 'astronaut', 'stage']) { const g = zy(w), i = g.findIndex((o, k) => k && /^t$/i.test(o.l) && /^s$/i.test(g[k - 1].l)); ok(i > 0 && g[i].t[0].t === 'ㄉ', w + ' 的 st 不是 ㄉ'); }
+  /* 第一百零七次 老師：字尾 st（scientist 最後、fast、best）照舊 ㄊ〃；to 下方 不放 中文 */
+  for (const w of ['scientist', 'fast', 'best']) { const g = zy(w); if (!g) continue; const L = g[g.length - 1]; ok(/^t$/i.test(L.l) && L.t[0].t === 'ㄊ', w + ' 字尾 st 應該 照舊 ㄊ〃'); }
   const a = zy('astronaut'), au = a.slice(-3); ok(au[0].l === 'a' && au[0].t[0].t === 'ㄚ' && au[1].l === 'u' && au[1].k === 'x', 'astronaut au 不對 ' + JSON.stringify(au.map(o => [o.l, o.k, o.t.map(t => t.t)])));
   ok(au[0].t[0].kk === 'ɑ', 'astronaut KK 不是 ɑ');
   OPT.stD = false; ok(zy('stage')[1].t[0].t === 'ㄊ', '別 的 網站 st 也 被 改 了');

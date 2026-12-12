@@ -3,6 +3,16 @@
 > 2026-11-12 第四十七次 第 2 點：老師 的 Phonics Master（原本 在 claude.ai 字卡 頁 https://claude.ai/artifact/PBkfDY3omYxT4VYRMaH4Yw）加進 網站。
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 
+
+## 2026-12-12 第一百零七次（先讀 這一節）：st 的 t ＝ ㄉ（老師 1(2)）— 計畫 `../review2/2026-12-12_第一百零七次_計畫.md`
+| 地方 | 做法 |
+|---|---|
+| 字首 st、str（stop、strong）| `_ph2.js` BLEND 用 `t_st`（ㄉ，KK／IPA 照舊 t）；`_card.html` BLEND 先 找 CONS 再 找 CONS2 |
+| 字尾 st（fast、best）| **老師：照舊 ㄙ ㄊ〃**（CONS2.st 不改）|
+| 例外 字 `realTiles`、課本 字 `_games.js` bkTiles | S 後面 的 T ＝ ㄉ；字 的 最後（coda）不改 |
+| 拼音 地圖 `_map.js` | 字首 本來 就 是 `d_u`（ㄉ）；字尾 不改 |
+| 秒懂 頁〔🔤 拼讀〕〔✏️ 拼字〕 | 改 在 `lesson/_wpop.js`（見 `lesson/CLAUDE.md` 第一百零七次）|
+
 ## 2026-12-11 第一百零五次：🔒 字尾 聽力 選項 不 放 有聲／無聲 雙胞胎（老師 字尾 甲，永久）
 b／p、d／t、g／k（ck）在 字尾 聽 很 難 分（Flege 1989 https://pubmed.ncbi.nlm.nih.gov/2808918/ ）➜ **正確 答案 和 錯 的 選項 不 可以 是 字尾 雙胞胎**（bad／bat、bag／back、字尾 d／t）。共用 規則 `VTW`（最後 的 b d g ck ➜ p t k k 一樣 ＝ 雙胞胎；ng／nk 不算）：`_games.js`（near、slotNear、🎯 尾音 狙擊）、`_map_games.js`（🧲 打磚塊、⚡🧱 限時 字尾）、`_map.js` `m3Opts`（map2／map3）、`vs/_more.js`。**新 的 字尾 聽辨 遊戲 一律 加 `!VTW(選項, 答案)`**。字首 不 受 影響。量測 **`node phonics/_verify_105.js`**（7,425 項）。不用 重新 部署。
 

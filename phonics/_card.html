@@ -263,7 +263,7 @@ function build(){
     const e=PH2.BLEND[I]?null:(CONS[key]||CONS2[I]||CONS[I]);
     if(PH2.BLEND[I]){
       /* 第四十九次 老師 第 8 點：兩個、三個 字首音 ＝ 每 一個 字母 正下方 對齊 它 自己 的 音標 */
-      PH2.BLEND[I].forEach((c,k)=>pushUnit(g,[txtSpan(I.charAt(k),'#fff')],phon(CONS[c],false),hI));
+      PH2.BLEND[I].forEach((c,k)=>pushUnit(g,[txtSpan(I.charAt(k),'#fff')],phon(CONS[c]||CONS2[c],false),hI));
     } else if(e){
       if(I==='wh'){
         pushUnit(g,[txtSpan('w','#fff')],phon(e,false),hI);

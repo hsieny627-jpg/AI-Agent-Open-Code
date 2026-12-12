@@ -21,7 +21,7 @@ const PAGES=['g3l34/teach/index.html','g4l34/teach/index.html','g3l34/index.html
       au.length=0;await p.evaluate(()=>document.querySelector('#wpop .wpl[data-n]').click());await p.waitForTimeout(250);
       const g=await p.evaluate(()=>{const e=document.querySelector('#wpop .wpl[data-n]');return e.classList.contains('ckgo')||!!e.querySelector('.ckgo')||!!document.querySelector('#wpop .ckgo')});
       n++;if(!au.length)F(W+'點 字母 沒有 聲音');n++;if(!g)F(W+'點 字母 沒有 金框');
-      au.length=0;await p.evaluate(()=>document.getElementById('wpB').click());let whole=false;for(let t=0;t<40&&!whole;t++){await p.waitForTimeout(150);whole=await p.evaluate(()=>!!document.querySelector('#wpop .wpg.whole'))}
+      au.length=0;await p.evaluate(()=>document.getElementById('wpB').click());let whole=false;for(let t=0;t<120&&!whole;t++){await p.waitForTimeout(150);whole=await p.evaluate(()=>!!document.querySelector('#wpop .wpg.whole,#wpop .wpg.fin'))}
       n++;if(au.length<(w==='are'?1:2))F(W+'拼讀 只 唸 '+au.length+' 個 聲音');  /* are ＝ 一個 聲音 ar */n++;if(!whole)F(W+'拼讀 最後 沒有 整個 字 金框');
       await p.evaluate(()=>{const c=document.getElementById('wpC');if(c)c.click()});await p.waitForTimeout(150)}
     n++;if(er.length)F(T+'錯誤 '+er[0]);await p.close()}
