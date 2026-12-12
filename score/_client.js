@@ -900,7 +900,7 @@ function scHeard(st,k,n,nm){if(!SCON||!SCID||SCGUEST||SCSRC!=='home'||!(n>0)||!/
     u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});scPut('q',QQ.slice(-200));scFlush()}
   scPut('hd',H)}
 /* 首頁的橫幅（只有首頁有 #scbar） */
-function scBar(){var b=document.getElementById('scbar');if(!b)return;document.body.classList.toggle('scq',!!(SCON&&SCID&&!scAsked()));document.body.classList.toggle('scin',!!(SCON&&SCID));   /* scin ＝ 有 學生 登入（總首頁：不放 老師 的〔⚡ 開 現場任務 大螢幕〕，2026-10-18 第十二次） */
+function scBar(){var b=document.getElementById('scbar');if(!b)return;if(scLiveCtx())document.body.classList.add('sclvx');   /* 2026-12-12 第一百一十次 老師 8：現場任務 中 螢幕 上方 不 出現〔戰神之路〕 */document.body.classList.toggle('scq',!!(SCON&&SCID&&!scAsked()));document.body.classList.toggle('scin',!!(SCON&&SCID));   /* scin ＝ 有 學生 登入（總首頁：不放 老師 的〔⚡ 開 現場任務 大螢幕〕，2026-10-18 第十二次） */
   if(!SCON){b.innerHTML='';b.hidden=true;return}b.hidden=false;
   /* 在家複習首頁：大大的兩個好習慣（2026-10-17 C8 另 6） */
   var hab=SCSRC==='home'&&!b.classList.contains('inl');b.classList.toggle('hab',hab);b.classList.toggle('in',hab&&!!SCID);
@@ -913,7 +913,7 @@ function scBar(){var b=document.getElementById('scbar');if(!b)return;document.bo
     scAsked()?'<span>👤 <b>'+SCID+'</b></span>'+scHeroA()+'<button class="scN" id="scBarOut">👋 登出</button>':
     '<span>請問 這是您嗎？<b>'+SCID+'</b></span><button class="scY" id="scBarY">✅ 是</button><button class="scN" id="scBarOut">👋 不是，登出</button>'}
 /* 登入以後橫幅上〔🦸 我的英雄〕（2026-10-17 第八次）；在〔🦸 我的英雄〕那一頁、總首頁（一行的小橫幅，量過放了會多出捲軸）不放 */
-function scHeroA(){var b=document.getElementById('scbar');return window.SCLIVE||location.pathname.indexOf('/rpg/')>=0||(b&&b.classList.contains('inl'))?'':'<a class="scH" role="button" tabindex="0" data-rpg="1">'+scCovI()+'戰神之路</a>'}
+function scHeroA(){var b=document.getElementById('scbar');return window.SCLIVE||scLiveCtx()||location.pathname.indexOf('/rpg/')>=0||(b&&b.classList.contains('inl'))?'':'<a class="scH" role="button" tabindex="0" data-rpg="1">'+scCovI()+'戰神之路</a>'}
 /* 連結用點的（不寫 href：在家複習 r1/ 的複製程式會把 href 換路徑） */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-rpg]');if(a){e.preventDefault();location.href=SCRPB+'rpg/index.html'}});
 function scHomeLogin(){if(!SCH)return;scFullOff('scbye2');scLogin(SCH.reopen)}
@@ -974,7 +974,7 @@ setTimeout(function(){if(SCID)scChamp(0)},1600);
 function js(S, src) { return JS.replace('__SCG__', S.g).replace('__SCSRC__', JSON.stringify(src === 'home' ? 'home' : 'school')).replace('__TKLOCK__', () => require('./_calc.js').tkLock.toString()) +
   '\n;' + require('./_dsp.js').js('#scov,#scbar,.scme,.scbanner,#scHomeBar') + '\n'; }   /* 2026-10-31 第三十五次 第 11 點：登入 框、成績 畫面 的 中文 不 空格（整頁 的 另外 在 各 網頁 加）*/
 
-const CSSALL = CSS + require('fs').readFileSync(require('path').join(__dirname, '..', 'rpg', '_wear.css'), 'utf8') + require('fs').readFileSync(require('path').join(__dirname, '..', 'rpg', '_fx.css'), 'utf8') + require('fs').readFileSync(require('path').join(__dirname, '_honor.css'), 'utf8') + require('fs').readFileSync(require('path').join(__dirname, '_report.css'), 'utf8');
+const CSSALL = CSS + 'body.sclvx [data-rpg],body.sclvx .scH,body.sclvx .shgo{display:none!important}\n' + require('fs').readFileSync(require('path').join(__dirname, '..', 'rpg', '_wear.css'), 'utf8') + require('fs').readFileSync(require('path').join(__dirname, '..', 'rpg', '_fx.css'), 'utf8') + require('fs').readFileSync(require('path').join(__dirname, '_honor.css'), 'utf8') + require('fs').readFileSync(require('path').join(__dirname, '_report.css'), 'utf8');
 /* 首頁（總首頁、三年級、四年級、在家複習首頁）：最上面的登入橫幅＋「請問 這是您嗎？」＋10 分鐘登出（2026-10-12 D 第 6 件；2026-10-23 改 10 分鐘）
    g ＝ 年級（0 ＝ 總首頁：看最後登入的號碼）、rel ＝ 到 repo 根目錄的相對路徑（例 '../'）、src ＝ school／home。登入用遊戲那一種蓋滿整頁的 #scov */
 function home(g, rel, src, inl) {

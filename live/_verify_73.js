@@ -33,9 +33,9 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
     const G = make({ TEACHER_PW: PW }), ctx = await ctxOf(br, vp, G);
     const h = await ctx.newPage(); h.on('pageerror', e => E.push(tag + ' 大螢幕 JS：' + e.message));
     await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); await h.fill('#pw', PW); await h.click('#pwgo'); await h.waitForTimeout(500);
-    /* ① 沒 選 班：6 個 資料夾、沒有 ③ 題目 */
+    /* ① 沒 選 班：7 個 資料夾（第一百一十次 加 🏅 比賽 練習）、沒有 ③ 題目 */
     n++; const a = await h.evaluate(() => ({ f: [].map.call(document.querySelectorAll('[data-fdo]'), b => b.textContent), q: !!document.querySelector('#fdq'), s3: /3 題目/.test(document.querySelector('#hset').textContent) }));
-    if (a.f.length !== 6 || !a.q || a.s3 || !/第一、二課/.test(a.f[0]) || !/第三、四課/.test(a.f[1]) || !/字母/.test(a.f[2]) || !/拼音/.test(a.f[3]) || !/對戰/.test(a.f[4]) || !/搶答/.test(a.f[5])) E.push(tag + ' 資料夾 ' + JSON.stringify(a));
+    if (a.f.length !== 7 || !/比賽/.test(a.f[6]) || !a.q || a.s3 || !/第一、二課/.test(a.f[0]) || !/第三、四課/.test(a.f[1]) || !/字母/.test(a.f[2]) || !/拼音/.test(a.f[3]) || !/對戰/.test(a.f[4]) || !/搶答/.test(a.f[5])) E.push(tag + ' 資料夾 ' + JSON.stringify(a));
     /* 字 夠 大、不 超出 */
     n++; const sz = await h.evaluate(() => [].filter.call(document.querySelectorAll('.fdc'), b => { const r = b.getBoundingClientRect(), t = b.querySelector('b').getBoundingClientRect(); return r.height < 90 || parseFloat(getComputedStyle(b.querySelector('b')).fontSize) < 24 || t.right > r.right + 1 || b.scrollWidth > b.clientWidth + 1; }).length);
     if (sz) E.push(tag + ' 資料夾 卡 太小 或 字 超出 ' + sz);

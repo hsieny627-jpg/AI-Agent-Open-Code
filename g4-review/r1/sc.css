@@ -307,6 +307,7 @@ body.scq .url{display:none}
 @media (max-height:860px){.scn{min-height:0;gap:clamp(6px,1.1vh,10px)}
  .scpod .p1 .st{height:clamp(60px,9vh,80px)}.scpod .p2 .st{height:clamp(44px,6.6vh,60px)}.scpod .p3 .st{height:clamp(32px,4.8vh,44px)}
  .sctabs button,.scscope button{min-height:44px;padding:5px 14px}}
+body.sclvx [data-rpg],body.sclvx .scH,body.sclvx .shgo{display:none!important}
 /* rpg/_wear.css — 🏪 商城寶物穿在英雄身上（rpg/_wear_rt.js）。放在英雄卡（.rw-host）裡面；後面的用 z-index:-1（英雄卡要 isolation:isolate） */
 .rw-host{isolation:isolate}
 /* 前面加 .rw-host img：英雄卡自己的「img 寬 100%、框、陰影、跳進來動畫」不可以蓋過來 */

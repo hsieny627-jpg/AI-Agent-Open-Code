@@ -1,5 +1,9 @@
 # ⚡ 現場任務（live/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-12 第一百一十次（先讀 這一節）
+- 新 資料夾 第 7 個「🏅 比賽 練習」：set `spl` ✏️ 拼字 比賽（`_cr_host.js` `splBox` 選 第 1～5 次 ＝ `cfg.pk`，時間 3／5／8 分）；平板 ➜ `spell/index.html?live=0班`（`_stu_rt.js`）。量測 `node live/_verify_73.js`（7 個 資料夾）、`node spell/_verify.js`。
+- 現場任務 裡 永遠 沒有 戰神之路（`score/_client.js`）。
+
 ## 2026-12-11 第一百零四次（先讀 這一節）
 | 項目 | 做法 |
 |---|---|

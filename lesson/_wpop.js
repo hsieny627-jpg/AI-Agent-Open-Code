@@ -72,7 +72,7 @@ const CSS =
   '#wpop .wpyc{font-size:clamp(28px,4.6vh,46px);opacity:0;transform:scale(.7);transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.3,1.4)}#wpop .wpyc.go{opacity:1;transform:none}' +
   '#wpop .wpyc i,#wpop .wpyl i{font-style:normal;display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#fff;margin:0 .12em;vertical-align:.05em}' +
   '#wpop .wpyl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}' +
-  '#wpop .wpyl span{display:inline-flex;align-items:center;gap:.35em;padding:6px 16px;border-radius:999px;background:#16213E;border:2px solid #4D5E85;font-size:clamp(20px,3vh,28px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}#wpop .wpyl span.go{opacity:1;transform:none}' +
+  '#wpop .wpyl>span{display:inline-flex;align-items:center;gap:.35em;padding:6px 16px;border-radius:999px;background:#16213E;border:2px solid #4D5E85;font-size:clamp(20px,3vh,28px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}#wpop .wpyl>span.go{opacity:1;transform:none}' +
   '#wpop .wpyl .kS{font-family:Andika,sans-serif;color:#FF4E4E;font-size:1.35em;line-height:1;transform:translateY(-.1em)}#wpop .wpyl .ky{font-family:Andika,sans-serif;color:#FFD43B;font-size:1.2em;line-height:1}' +
   '#wpop .wpq{display:flex;flex-direction:column;align-items:center;gap:12px}' +
   '#wpop .wpq .qq{font-size:clamp(26px,4vh,40px);color:#FFE27A}' +

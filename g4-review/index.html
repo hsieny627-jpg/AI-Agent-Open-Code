@@ -36,6 +36,7 @@ h2 span{display:inline-flex;align-items:center;justify-content:center;width:1.5e
 /* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關〕大 按鈕（跟 期中 25 題 闖關 一樣 大、天藍色；score/_cfin.js 過了 期末 日期 自己 收起來 class cfin3／cfin4）*/
 #gof{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#062236;
  background:linear-gradient(135deg,#B8F4FF,#5CD6FF 55%,#1FA2E0);border:4px solid #E6FBFF;box-shadow:0 0 0 0 #7FE3FF88,0 10px 28px #0009;animation:gfglow 2.2s ease-in-out infinite;overflow:hidden}
+#gospl{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#3A1E00;background:linear-gradient(135deg,#FFF1C4,#FFC94A 55%,#FF9E2C);border:4px solid #FFF8E6;box-shadow:0 10px 28px #0009}#gospl .g5i{font-size:clamp(40px,6vh,56px)}#gospl .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#gospl b{font-size:clamp(28px,4.2vh,40px)}#gospl em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#6A3B00}#gospl .g5go{margin-left:auto;font-size:36px}
 #gol34{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#06301B;background:linear-gradient(135deg,#C8FFD9,#5BE38C 55%,#22C77E);border:4px solid #EFFFF4;box-shadow:0 10px 28px #0009}
 #gol34 .g5i{font-size:clamp(40px,6vh,56px)}#gol34 .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#gol34 b{font-size:clamp(28px,4.2vh,40px)}#gol34 em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#0E5A33}#gol34 .g5go{margin-left:auto;font-size:clamp(34px,5vh,48px)}
 #gor2{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#3A1A00;background:linear-gradient(135deg,#FFE7C2,#FFB45C 55%,#F28A1E);border:4px solid #FFF4E3;box-shadow:0 10px 28px #0009}
@@ -372,6 +373,7 @@ body.scq .url{display:none}
 @media (max-height:860px){.scn{min-height:0;gap:clamp(6px,1.1vh,10px)}
  .scpod .p1 .st{height:clamp(60px,9vh,80px)}.scpod .p2 .st{height:clamp(44px,6.6vh,60px)}.scpod .p3 .st{height:clamp(32px,4.8vh,44px)}
  .sctabs button,.scscope button{min-height:44px;padding:5px 14px}}
+body.sclvx [data-rpg],body.sclvx .scH,body.sclvx .shgo{display:none!important}
 /* rpg/_wear.css — 🏪 商城寶物穿在英雄身上（rpg/_wear_rt.js）。放在英雄卡（.rw-host）裡面；後面的用 z-index:-1（英雄卡要 isolation:isolate） */
 .rw-host{isolation:isolate}
 /* 前面加 .rw-host img：英雄卡自己的「img 寬 100%、框、陰影、跳進來動畫」不可以蓋過來 */
@@ -2103,7 +2105,7 @@ function scHeard(st,k,n,nm){if(!SCON||!SCID||SCGUEST||SCSRC!=='home'||!(n>0)||!/
     u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});scPut('q',QQ.slice(-200));scFlush()}
   scPut('hd',H)}
 /* 首頁的橫幅（只有首頁有 #scbar） */
-function scBar(){var b=document.getElementById('scbar');if(!b)return;document.body.classList.toggle('scq',!!(SCON&&SCID&&!scAsked()));document.body.classList.toggle('scin',!!(SCON&&SCID));   /* scin ＝ 有 學生 登入（總首頁：不放 老師 的〔⚡ 開 現場任務 大螢幕〕，2026-10-18 第十二次） */
+function scBar(){var b=document.getElementById('scbar');if(!b)return;if(scLiveCtx())document.body.classList.add('sclvx');   /* 2026-12-12 第一百一十次 老師 8：現場任務 中 螢幕 上方 不 出現〔戰神之路〕 */document.body.classList.toggle('scq',!!(SCON&&SCID&&!scAsked()));document.body.classList.toggle('scin',!!(SCON&&SCID));   /* scin ＝ 有 學生 登入（總首頁：不放 老師 的〔⚡ 開 現場任務 大螢幕〕，2026-10-18 第十二次） */
   if(!SCON){b.innerHTML='';b.hidden=true;return}b.hidden=false;
   /* 在家複習首頁：大大的兩個好習慣（2026-10-17 C8 另 6） */
   var hab=SCSRC==='home'&&!b.classList.contains('inl');b.classList.toggle('hab',hab);b.classList.toggle('in',hab&&!!SCID);
@@ -2116,7 +2118,7 @@ function scBar(){var b=document.getElementById('scbar');if(!b)return;document.bo
     scAsked()?'<span>👤 <b>'+SCID+'</b></span>'+scHeroA()+'<button class="scN" id="scBarOut">👋 登出</button>':
     '<span>請問 這是您嗎？<b>'+SCID+'</b></span><button class="scY" id="scBarY">✅ 是</button><button class="scN" id="scBarOut">👋 不是，登出</button>'}
 /* 登入以後橫幅上〔🦸 我的英雄〕（2026-10-17 第八次）；在〔🦸 我的英雄〕那一頁、總首頁（一行的小橫幅，量過放了會多出捲軸）不放 */
-function scHeroA(){var b=document.getElementById('scbar');return window.SCLIVE||location.pathname.indexOf('/rpg/')>=0||(b&&b.classList.contains('inl'))?'':'<a class="scH" role="button" tabindex="0" data-rpg="1">'+scCovI()+'戰神之路</a>'}
+function scHeroA(){var b=document.getElementById('scbar');return window.SCLIVE||scLiveCtx()||location.pathname.indexOf('/rpg/')>=0||(b&&b.classList.contains('inl'))?'':'<a class="scH" role="button" tabindex="0" data-rpg="1">'+scCovI()+'戰神之路</a>'}
 /* 連結用點的（不寫 href：在家複習 r1/ 的複製程式會把 href 換路徑） */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-rpg]');if(a){e.preventDefault();location.href=SCRPB+'rpg/index.html'}});
 function scHomeLogin(){if(!SCH)return;scFullOff('scbye2');scLogin(SCH.reopen)}
@@ -2196,6 +2198,8 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
 <!-- 2026-11-26 第六十五次 第一件：〔🏁 期末 25 題 闖關〕（三年級、四年級 各自 的 fin.html）；期限 ＝ score/_cfin.js 的 DUE（老師 還 沒 給 ＝ 不 寫）-->
 
 
+<!-- 2026-12-12 第一百一十次 老師 1：✏️ 拼字 比賽 練習（spell/）-->
+<a id="gospl" href="../spell/index.html?g=4"><span class="g5i">✏️</span><span class="g5x"><b>四年級　拼字 比賽 練習</b><em>看 中文 拼 英文｜練功集 P5～15 分 5 次</em></span><span class="g5go">▶</span></a>
 <!-- 2026-12-05 第七十二次：老師 同意 上架 四年級 第三、四課（g4l34/）-->
 <a id="gol34" href="../g4l34/index.html?home=1"><span class="g5i">🏠</span><span class="g5x"><b>第三、四課　句型 動畫＋25題</b><em>先看秒懂動畫 ➜ 再闖關</em></span><span class="g5go">▶</span></a>
 <!-- 2026-12-10 第九十五次 老師：學生 回家 找不到 Review 2 ➜ 四年級 在家複習 放 大 按鈕 -->

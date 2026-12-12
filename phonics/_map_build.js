@@ -41,6 +41,8 @@ html = html.split('/*__DATA__*/').join('var QW=' + JSON.stringify(QW) + ',TT=' +
     /* 2026-11-18 第六十次：〔⚡ 現場任務〕🗺️ 拼音 地圖 遊戲（Firebase 網址、讀寫、時間 到 自動 送）*/
     '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script>')
   .split('/*__JS__*/').join(MAPCJS + '\n' + fs.readFileSync(path.join(D, '_snd.js'), 'utf8') + '\n' + fs.readFileSync(path.join(D, '_abc.js'), 'utf8') + '\n' + js.split('/*__GAMES__*/').join(gjs + '\n' + fs.readFileSync(path.join(D, '_map_snd.js'), 'utf8') + '\n' + fs.readFileSync(path.join(D, '_map_snd2.js'), 'utf8') + '\n' + fs.readFileSync(path.join(D, '_map_abc.js'), 'utf8')));
+/* 2026-12-12 第一百一十次 老師 9：上方〔班級 號碼〕〔戰神之路〕〔登入／登出〕和〔自然發音 首頁〕那 一排 在 固定 標題列 下面 一層 ＝ 被 蓋住 又 擋住 內容 ➜ 搬進 main 最 上面（跟著 內容 一起 捲動，不 再 疊在 一起）*/
+html = html.replace('</body>', '<script>(function(){function mv(){var m=document.querySelector("main");if(!m)return;var s=document.getElementById("scbar"),v=document.querySelector(".vnav");if(s&&s.parentNode!==m)m.insertBefore(s,m.firstChild);if(v&&v.parentNode!==m)m.insertBefore(v,m.firstChild)}mv();document.addEventListener("DOMContentLoaded",mv)})()</script></body>');
 fs.writeFileSync(path.join(D, 'map.html'), html);
 /* 第五十七次 老師 4-20：新 版本 拼音 地圖 map2.html（同 一套 程式，window.MAP2 ＝ 每 一個 方框 正下方 ▲▼ 直接 換）*/
 /* 2026-11-19 第六十二次 老師 2-(3)：🔤 字母 和 聲音（44 音 字卡）sounds.html ＝ 同 一套 程式，一 打開 就 是〔🔤 44 音 字卡〕*/
