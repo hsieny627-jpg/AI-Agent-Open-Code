@@ -20,7 +20,7 @@ const F = []; let n = 0; const ok = (c, m) => { n++; if (!c) F.push(m); };
     await p.close();
   }
   const H4 = fs.readFileSync('dream/index.html', 'utf8');
-  ok(/"e":"singing","z":"唱歌"/.test(H4), 'singing 下面 不是 唱歌');
+  ok(/"e":"sing","z":"唱歌"/.test(H4), 'sing 下面 不是 唱歌（第一百零八次 I want to sing）');
   ok(/"e":"want","z":"想"/.test(H4) && /"e":"to","z":""/.test(H4) && /"e":"be","z":"當"/.test(H4), 'want／to／be 逐字 中文 不對');
   /* st ➜ ㄉ */
   const { zy, OPT } = require('../lesson/_zy.js'); OPT.stD = true;

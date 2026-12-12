@@ -1,6 +1,5 @@
 /* dream/_dream.js — 🌟 我 的 夢想（2026-12-11 第一百零五次 B；老師：夢想 句型 甲 三句＋丙 field、照片 甲、三年級 甲 兩句）
- * 四年級：I’m Ken. I want to be a baseball player. I’m playing baseball in the park in America.
- * 三年級：I’m Ken. I want to be a baseball player.（want to be ＝ 一整塊 學）
+ * 三、四年級（第一百零八次 老師 Q1 乙＋三年級 固定 必寫）：I’m Ken. I want to be a baseball player. I want to play baseball in the park in America.
  * 20 個 職業 ＝ dream/_jobs.js（研究 dream/研究_兒童夢想職業.md）；照片 ＝ dream/ph/（Pexels，一張 一張 看過，credits.json）
  * act ＝ 正在 做 的 事（I’m ___.）；pl ＝ 跟 這個 職業 合 的 地點（老師 第七節：拉霸機 亂 轉 會 出現 playing baseball in the kitchen ➜ 地點 只 給 合 的）
  * nc ＝ 不 加 國家（太空人 in space、飛行員 in the sky 再 加 in Japan 不 自然）*/
@@ -49,16 +48,21 @@ const C = [['America', '美國'], ['Japan', '日本'], ['England', '英格蘭（
 const NB = ['Ken', 'Leo', 'Max', 'Ben', 'Sam', 'Tom', 'Jack', 'Eric', 'Ryan', 'Alex'], NG = ['Emma', 'Amy', 'Mia', 'Lily', 'Anna', 'Zoe', 'Kate', 'Ivy', 'Ella', 'Nina'];
 const CRED = require('./ph/credits.json');
 const art = en => /^[aeiou]/i.test(en) ? 'an' : 'a';
-const JOBS = J.map(x => ({ en: x[0], zh: x[1], ic: x[2], act: x[3], actz: x[4], aw: AW[x[3]], pl: x[5].map(k => P[k]), nc: !!x[6], a: art(x[0]),
+/* 2026-12-12 第一百零八次 老師 Q1 乙：第三句 ＝ I want to ___ in／at／on the ___ in 國家.（do ＝ 原形：playing ➜ play）*/
+const VB = { playing: 'play', helping: 'help', teaching: 'teach', making: 'make', baking: 'bake', cooking: 'cook', drawing: 'draw', singing: 'sing', dancing: 'dance', doing: 'do', flying: 'fly', taking: 'take', building: 'build' };
+const base = act => { const w = act.split(' '); if (!VB[w[0]]) throw new Error('沒有 原形：' + act); return [VB[w[0]]].concat(w.slice(1)).join(' '); };
+const JOBS = J.map(x => ({ en: x[0], zh: x[1], ic: x[2], act: x[3], do: base(x[3]), actz: x[4], aw: AW[x[3]], pl: x[5].map(k => P[k]), nc: !!x[6], a: art(x[0]),
   ph: (CRED[x[0]] || []).map(c => c.f), cr: CRED[x[0]] || [] }));
 JOBS.forEach(j => { if (!j.ph.length) throw new Error('沒有 照片：' + j.en); if (!j.aw || j.aw.length !== j.act.replace('taking care of', 'taking_care_of').split(' ').length) throw new Error('沒有 逐字 中文：' + j.act); });
 /* 三 句 */
 const s1 = nm => 'I’m ' + nm + '.';
 const s2 = j => 'I want to be ' + j.a + ' ' + j.en + '.';
-const s3 = (j, p, c) => 'I’m ' + j.act + ' ' + p[0] + (j.nc ? '' : ' in ' + c[0]) + '.';
+const s3 = (j, p, c) => 'I want to ' + j.do + ' ' + p[0] + (j.nc ? '' : ' in ' + c[0]) + '.';
+/* 語音 乙（老師）：地點 句 預錄（沒有 句點）＋「in 國家.」接 在 後面 唸 */
+const s3p = (j, p) => 'I want to ' + j.do + ' ' + p[0] + (j.nc ? '.' : '');
 const z2 = j => '我 想要 當 一位 ' + j.zh.replace(/（.*）/, '') + '。';
 /* 中文 照 中文 的 順序：我 在 美國 的 公園 正在 打 棒球。（我的 房間 ＝ 我 在 美國，在 我的 房間 正在 …）*/
-const z3 = (j, p, c) => { const pl = p[1].replace(/^在 /, ''); return '我 ' + (j.nc ? p[1] : '在 ' + c[1].replace(/（.*）/, '') + (/^我的/.test(pl) ? '，在 ' : ' 的 ') + pl) + ' 正在 ' + j.actz + '。'; };
+const z3 = (j, p, c) => { const pl = p[1].replace(/^在 /, ''); return '我 想要 ' + (j.nc ? p[1] : '在 ' + c[1].replace(/（.*）/, '') + (/^我的/.test(pl) ? '，在 ' : ' 的 ') + pl) + ' ' + j.actz + '。'; };
 /* 全部 會 唸到 的 句子（語音 檔）*/
-function allSay() { const S = []; NB.concat(NG).forEach(n => S.push(s1(n))); JOBS.forEach(j => { S.push(s2(j)); j.pl.forEach(p => (j.nc ? [null] : C).forEach(c => S.push(s3(j, p, c)))); }); return S; }
-module.exports = { P, JOBS, C, NB, NG, s1, s2, s3, z2, z3, allSay };
+function allSay() { const S = []; NB.concat(NG).forEach(n => S.push(s1(n))); JOBS.forEach(j => { S.push(s2(j)); j.pl.forEach(p => S.push(s3p(j, p))); }); C.forEach(c => S.push('in ' + c[0] + '.')); return S; }
+module.exports = { P, JOBS, C, NB, NG, s1, s2, s3, s3p, z2, z3, allSay };

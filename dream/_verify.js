@@ -26,7 +26,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     await p.evaluate(() => Promise.all([...document.querySelectorAll('#opt img')].map(i => { i.loading = 'eager'; return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }); })));
     ok(await p.evaluate(() => [...document.querySelectorAll('#opt img')].every(i => i.naturalWidth > 100)), tag + ' 有 照片 載不到');
     const ei = await p.evaluate(() => DR.jobs.findIndex(j => j.en === 'engineer')); await p.click('#opt .card[data-j="' + ei + '"]'); await p.waitForTimeout(700);   /* engineer（an）*/
-    if (G === 4) {
+    if (true) {   /* 第一百零八次：三年級 也 三句 */
       const one = await p.evaluate(() => DRW.ST.j.pl.length === 1);   /* 只有 一個 地點 ＝ 自動 選好、直接 到 ④ */
       if (!one) { ok(await p.evaluate(() => DRW.ST.step === 2), tag + ' 沒有 到 ③ 地點'); ok(await over() === 0, tag + ' ③ 地點 超出 畫面');
         await p.click('#opt .card[data-p="0"]'); await p.waitForTimeout(700); }
@@ -35,18 +35,18 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
       await p.click('#opt .card[data-c="1"]'); await p.waitForTimeout(700);
     }
     const my = await p.evaluate(() => [...document.querySelectorAll('#my .ln .s')].map(e => e.textContent));
-    ok(my.length === (G === 4 ? 3 : 2) && !my.join('').includes('　'), tag + ' 短文 表格 不 完整：' + my.join(' | '));
+    ok(my.length === 3 && !my.join('').includes('　'), tag + ' 短文 表格 不 完整：' + my.join(' | '));
     ok(my[1] === 'I want to be an engineer.', tag + ' a／an 錯：' + my[1]);
     ok(await p.evaluate(() => !!document.querySelector('#goType')), tag + ' 全部 選好 沒有〔開始 打字〕');
     /* 語音 鑰匙 */
-    const miss = await p.evaluate(G => { const m = []; for (let k = 0; k < (G === 4 ? 3 : 2); k++) { const t = [s1, s2, s3][k]; } const S = DRW.ST, A = [s2(S.j)]; if (G === 4) A.push(s3(S.j, S.p, S.c)); A.push(s1(S.nm)); A.forEach(t => { if (!L3AUD[akey(t)]) m.push(t); }); return m; }, G);
+    const miss = await p.evaluate(G => { const m = []; for (let k = 0; k < 3; k++) { const t = [s1, s2, s3][k]; } const S = DRW.ST, A = [s2(S.j)]; A.push(s3(S.j, S.p, S.c)); A.push(s1(S.nm)); A.forEach(t => { const sp = /^(.*) (in [A-Z][A-Za-z ]+\.)$/.exec(t); if (!L3AUD[akey(t)] && !(sp && L3AUD[akey(sp[1])] && L3AUD[akey(sp[2])])) m.push(t); }); return m; }, G);
     ok(!miss.length, tag + ' 沒有 語音：' + miss.join(' | '));
     await p.click('#goType', { force: true }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => document.querySelector('#type').classList.contains('on')), tag + ' 沒有 到 打字');
     /* 打錯 */
     await p.fill('#tIn', 'i'); await p.dispatchEvent('#tIn', 'input');
     ok(await p.evaluate(() => document.querySelector('#tIn').classList.contains('bad') && /大寫/.test(document.querySelector('#tHint').textContent)), tag + ' 打 小寫 i 沒有 紅框＋大寫 提示');
-    const NL = G === 4 ? 3 : 2;
+    const NL = 3;
     for (let k = 0; k < NL; k++) {
       const t = await p.evaluate(k => [s1, s2, s3][k] === s3 ? s3(DRW.ST.j, DRW.ST.p, DRW.ST.c) : k === 0 ? s1(DRW.ST.nm) : s2(DRW.ST.j), k);
       await p.fill('#tIn', t.replace(/’/g, "'")); await p.dispatchEvent('#tIn', 'input');
@@ -59,7 +59,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     ok(await p.evaluate(() => document.querySelector('#show').classList.contains('on')), tag + ' 沒有 成果秀');
     ok(await p.evaluate(() => /ph\/engineer_\d_w\.jpg/.test(document.querySelector('#kb').style.backgroundImage)), tag + ' 成果秀 照片 不 對');
     ok(await p.evaluate(() => document.querySelector('#who').textContent === 'Zoe'), tag + ' 名字 沒 出現');
-    await p.waitForTimeout(G === 4 ? 9000 : 7000);
+    await p.waitForTimeout(9000);
     const L = await p.evaluate(() => { const r = [...document.querySelectorAll('#lines .tgt')].map(e => e.getBoundingClientRect()); return { n: r.length, over: r.filter(x => x.right > innerWidth + 1 || x.left < -1 || x.bottom > innerHeight).length }; });
     ok(L.over === 0, tag + ' 成果秀 句子 超出 畫面');
     await p.evaluate(() => DRW.fxGo()); await p.waitForTimeout(1200);
@@ -74,9 +74,9 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     await p.goto('file://' + dir + '/slot.html?g=' + G); await p.waitForTimeout(300);
     for (let i = 0; i < 3; i++) {
       await p.click('#spin', { force: true }); await p.waitForTimeout(3600);
-      const r = await p.evaluate(G => { const c = { j: R.j, p: R.p, c: R.c }, A = [s2(c.j)]; if (G === 4) A.push(s3(c.j, c.p, c.c)); return { miss: A.filter(t => !L3AUD[akey(t)]), out: document.querySelectorAll('#out .tgt').length, ov: [...document.querySelectorAll('.reel,#out .tgt')].filter(e => { const b = e.getBoundingClientRect(); return b.right > innerWidth + 1; }).length }; }, G);
+      const r = await p.evaluate(G => { const c = { j: R.j, p: R.p, c: R.c }, A = [s2(c.j)]; A.push(s3(c.j, c.p, c.c)); return { miss: A.filter(t => { const sp = /^(.*) (in [A-Z][A-Za-z ]+\.)$/.exec(t); return !L3AUD[akey(t)] && !(sp && L3AUD[akey(sp[1])] && L3AUD[akey(sp[2])]); }), out: document.querySelectorAll('#out .tgt').length, ov: [...document.querySelectorAll('.reel,#out .tgt')].filter(e => { const b = e.getBoundingClientRect(); return b.right > innerWidth + 1; }).length }; }, G);
       ok(!r.miss.length, tag + ' 拉霸機 沒有 語音：' + r.miss.join(' | '));
-      ok(r.out === (G === 4 ? 2 : 1), tag + ' 拉霸機 沒有 句子');
+      ok(r.out === 2, tag + ' 拉霸機 沒有 句子');
       ok(r.ov === 0, tag + ' 拉霸機 超出 畫面');
     }
     ok(!errs.length, tag + ' 拉霸機 JS 錯誤：' + errs.slice(0, 2).join(' | '));

@@ -1,5 +1,11 @@
 # dream/ — 🌟 我 的 夢想 My Dream（規格）
 
+## 2026-12-12 第一百零八次（先讀）：第三句 ＝ I want to ___ in（at, on）the ___ in 國家.（Q1 乙；三、四年級 都 三句、固定 必寫）
+- `_dream.js` `VB`／`j.do`／`s3`／`s3p`（地點 句）／`z3`；語音 乙 ＝ 地點 句＋「in 國家.」連 播（write、slot 的 `say()`）。
+- 三年級 25 題 ＝ J4 A3 L4 P3 S3 N2 E2 C2 G2；N 題 What do you want to do?。量測 `node dream/_verify.js`、`_verify_106.js`、`node lesson/_verify.js dream`、`dream/g3`。
+- 還沒做：30 職業、每 職業 10 地點、國家 ≧20、獨立 學習 頁、寫 短文 前 動畫、🎤 錄音（Q2 丙）、3D 優雅 版（Q3 乙）。計畫 `review2/2026-12-12_第一百零八次_計畫.md`。
+
+
 > 2026-12-11 第一百零五次 B（老師：夢想 句型 甲 三句＋丙＋真實 照片 ➜ 輸入 自己 專屬 的 短文 ➜ 照片 動畫＋3D 特效；
 > 25 題 用 Review 2 秒懂 單字 選項 方式；🎰 拉霸機 只 當 上課 引起 動機）。計畫 `review2/2026-12-11_第一百零五次_計畫.md`。
 

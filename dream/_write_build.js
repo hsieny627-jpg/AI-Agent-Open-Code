@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const D = require('./_dream.js'), FL = require('../lesson/_flags.js');
 const J = x => JSON.stringify(x);
 const FX3 = fs.readFileSync(path.join(__dirname, '..', 'review2', '_fx3d.js'), 'utf8');
-const DATA = 'var DR=' + J({ jobs: D.JOBS.map(j => ({ en: j.en, zh: j.zh.replace(/（.*）/, ''), zf: j.zh, ic: j.ic, act: j.act, actz: j.actz, pl: j.pl, nc: j.nc ? 1 : 0, a: j.a, ph: j.ph, cr: j.cr.map(c => c.url) })),
+const DATA = 'var DR=' + J({ jobs: D.JOBS.map(j => ({ en: j.en, zh: j.zh.replace(/（.*）/, ''), zf: j.zh, ic: j.ic, act: j.act, do: j.do, actz: j.actz, pl: j.pl, nc: j.nc ? 1 : 0, a: j.a, ph: j.ph, cr: j.cr.map(c => c.url) })),
   C: D.C.map(c => [c[0], c[1], FL.flag(c[0])]), NB: D.NB, NG: D.NG }) + ';\nvar s1=' + D.s1 + ',s2=' + D.s2 + ',s3=' + D.s3 + ',z2=' + D.z2 + ',z3=' + D.z3 + ';';
 const CSS = `
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{background:radial-gradient(circle at 50% 0,#24305E,#0B1026 70%);color:#fff;font:24px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-user-select:none;user-select:none}
@@ -67,12 +67,14 @@ var $=window.$||function(s){return document.querySelector(s)};function esc(s){re
 var G=+((/[?&]g=(\d)/.exec(location.search)||[])[1]||4);if(G!==3)G=4;
 var AU=new Audio(),SID=0;function akey(s){return String(s).replace(/[’]/g,"'").replace(/[{}=＝≠➜→⇒…＿_　]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
 function say(t,done){var my=++SID,m=(window.L3AUD||{})[akey(t)],fin=false,end=function(){if(fin||my!==SID)return;fin=true;clearTimeout(g);done&&done()};
-  if(!m){var g=setTimeout(end,600);return}try{AU.pause()}catch(e){}AU=new Audio('audio/'+m[0]);AU.onended=end;AU.onerror=end;var g=setTimeout(end,(m[1]||2)*1000+2500);var p=AU.play();if(p&&p.catch)p.catch(end)}
+  if(!m){var sp=/^(.*) (in [A-Z][A-Za-z ]+\.)$/.exec(String(t));   /* 第一百零八次 語音 乙：地點 句（預錄）＋「in 國家.」接 著 唸 */
+    if(sp&&(window.L3AUD||{})[akey(sp[1])]&&(window.L3AUD||{})[akey(sp[2])]){fin=true;say(sp[1],function(){if(my+1!==SID)return;say(sp[2],done)});return}
+    var g=setTimeout(end,600);return}try{AU.pause()}catch(e){}AU=new Audio('audio/'+m[0]);AU.onended=end;AU.onerror=end;var g=setTimeout(end,(m[1]||2)*1000+2500);var p=AU.play();if(p&&p.catch)p.catch(end)}
 function hush(){SID++;try{AU.pause()}catch(e){}}
 /* 一句 ➜ 片語 塊（英文＋正下方 中文）*/
 function chunks(n,c){var j=c.j,p=c.p,co=c.c;if(n===0)return [['I’m','我 是',0],[c.nm||'＿＿','名字',1]];
   if(n===1)return [['I','我',0],['want to be','想要 當',1],[j?j.a:'a','一位',2],[j?j.en:'＿＿',j?j.zh:'職業',3]];
-  var r=[['I’m','我 正在',0],[j?j.act:'＿＿',j?j.actz:'做 什麼',1],[p?p[0]:'＿＿',p?p[1]:'在 哪裡',2]];if(!j||!j.nc)r.push([co?'in '+co[0]:'in ＿＿',co?'在 '+co[1].replace(/（.*）/,''):'哪 一國',3]);return r}
+  var r=[['I want to','我 想要',0],[j?j.do:'＿＿',j?j.actz:'做 什麼',1],[p?p[0]:'＿＿',p?p[1]:'在 哪裡',2]];if(!j||!j.nc)r.push([co?'in '+co[0]:'in ＿＿',co?'在 '+co[1].replace(/（.*）/,''):'哪 一國',3]);return r}
 function chHTML(n,c){var a=chunks(n,c);return a.map(function(x,i){return '<span class="ch k'+x[2]+'"><span class="e">'+esc(x[0])+(i===a.length-1?'.':'')+'</span><span class="zz">'+esc(x[1])+'</span></span>'}).join('')}
 function sent(n,c){return n===0?s1(c.nm):n===1?s2(c.j):s3(c.j,c.p,c.c)}
 function zh(n,c){return n===0?'我 是 '+c.nm+'。':n===1?z2(c.j):z3(c.j,c.p,c.c)}
@@ -90,10 +92,10 @@ const WBODY = `
  <div class="sbar" id="sbar"></div><div class="cr" id="cr"></div></section>`;
 const WJS = COMMON + FX3 + String.raw`
 var ST={step:0,nm:'',j:null,p:null,c:null,line:0,miss:[0,0,0],t0:[0,0,0],t1:[0,0,0],sent:0};
-var STEPS=G===4?['① 名字','② 夢想 職業','③ 在 哪裡','④ 哪 一國']:['① 名字','② 夢想 職業'];
-var NL=G===4?3:2;
+var STEPS=['① 名字','② 夢想 職業','③ 在 哪裡','④ 哪 一國'];   /* 第一百零八次：三年級 第三句 固定 必寫（老師 甲）*/
+var NL=3;
 if(/[?&]home/.test(location.search))$('#home').href='index.html?home=1';if(G===3)$('#home').href='g3/index.html'+(/[?&]home/.test(location.search)?'?home=1':'');
-function stepsOf(){var a=STEPS.slice();if(G===4&&ST.j&&ST.j.nc)a=a.slice(0,3);return a}
+function stepsOf(){var a=STEPS.slice();if(ST.j&&ST.j.nc)a=a.slice(0,3);return a}
 function done(i){return i===0?!!ST.nm:i===1?!!ST.j:i===2?!!ST.p:!!ST.c}
 function paintMy(){var h='<h2>📝 我 的 短文</h2>';for(var n=0;n<NL;n++){h+='<div class="ln'+(lineOfStep(ST.step)===n?' cur':'')+'" data-n="'+n+'"><span class="no">'+(lineDone(n)?'✅':n+1)+'</span><div><div class="s en">'+lineTxt(n)+'</div><div class="z">'+(lineDone(n)?esc(zh(n,ST)):'')+'</div></div></div>'}
   $('#my').innerHTML=h;[].forEach.call(document.querySelectorAll('#my .ln'),function(e){e.onclick=function(){var n=+e.getAttribute('data-n');go(n===0?0:n===1?1:2)}})}
@@ -101,7 +103,7 @@ function lineOfStep(s){return s===0?0:s===1?1:2}
 function lineDone(n){return n===0?!!ST.nm:n===1?!!ST.j:!!(ST.j&&ST.p&&(ST.j.nc||ST.c))}
 function bl(t){return '<span class="blank">'+esc(t||'　')+'</span>'}
 function lineTxt(n){if(n===0)return 'I’m '+(ST.nm?esc(ST.nm):bl())+'.';if(n===1)return 'I want to be '+(ST.j?esc(ST.j.a+' '+ST.j.en):bl())+'.';
-  return 'I’m '+(ST.j?esc(ST.j.act):bl())+' '+(ST.p?esc(ST.p[0]):bl())+(ST.j&&ST.j.nc?'':' in '+(ST.c?esc(ST.c[0]):bl()))+'.'}
+  return 'I want to '+(ST.j?esc(ST.j.do):bl())+' '+(ST.p?esc(ST.p[0]):bl())+(ST.j&&ST.j.nc?'':' in '+(ST.c?esc(ST.c[0]):bl()))+'.'}
 function paintSteps(){var a=stepsOf();$('#steps').innerHTML=a.map(function(s,i){return '<b class="'+(i===ST.step?'on':done(i)?'ok':'')+'">'+(done(i)&&i!==ST.step?'✔ ':'')+s+'</b>'}).join('')}
 function allDone(){return stepsOf().every(function(s,i){return done(i)})}
 function go(s){ST.step=Math.max(0,Math.min(stepsOf().length-1,s));paint()}
@@ -110,7 +112,7 @@ function paint(){paintSteps();paintMy();var s=ST.step,h='';
   if(s===0){h='<div class="ask">① 你 的 英文 名字<small>✏️ 有 英文 名字 ➜ 自己 打；💡 還 沒有 ➜ 點 一個</small></div><div class="nm"><input class="en" id="nmIn" maxlength="12" placeholder="例：Amy" value="'+esc(ST.nm)+'" autocomplete="off" autocorrect="off" spellcheck="false"><button id="nmOk" style="background:#39D98A;color:#08301A;font-weight:900;padding:10px 22px;min-height:60px">✔ 好了</button></div>'+
     '<div class="nmh">👦 男生</div><div class="nmg">'+DR.NB.map(function(n){return '<button class="'+(ST.nm===n?'on':'')+'" data-nm="'+n+'">'+n+'</button>'}).join('')+'</div><div class="nmh">👧 女生</div><div class="nmg">'+DR.NG.map(function(n){return '<button class="'+(ST.nm===n?'on':'')+'" data-nm="'+n+'">'+n+'</button>'}).join('')+'</div>'}
   else if(s===1){h='<div class="ask">② 你 的 夢想 職業 是 什麼？<small>👆 點 一張（🔊 會 唸）</small></div><div class="grid">'+DR.jobs.map(function(j,i){return '<button class="card'+(ST.j===j?' on':'')+'" data-j="'+i+'"><img src="ph/'+j.ph[0]+'_w.jpg" alt="" loading="lazy"><b class="en">'+esc(j.en)+'</b><i>'+esc(j.zf)+'</i></button>'}).join('')+'</div>'}
-  else if(s===2){h='<div class="ask">③ 你 在 哪裡 '+esc(ST.j.actz)+'？<small>只 放 跟 '+esc(ST.j.zh)+' 合 的 地方</small></div><div class="grid">'+ST.j.pl.map(function(p,i){return '<button class="card'+(ST.p===p?' on':'')+'" data-p="'+i+'">'+(p[3]?'<img src="ph/'+p[3]+'_w.jpg" alt="" loading="lazy">':'<span class="ic">📍</span>')+'<b class="en">'+esc(p[0])+'</b><i>'+esc(p[1])+'</i></button>'}).join('')+'</div>'}
+  else if(s===2){h='<div class="ask">③ 你 想要 在 哪裡 '+esc(ST.j.actz)+'？<small>只 放 跟 '+esc(ST.j.zh)+' 合 的 地方</small></div><div class="grid">'+ST.j.pl.map(function(p,i){return '<button class="card'+(ST.p===p?' on':'')+'" data-p="'+i+'">'+(p[3]?'<img src="ph/'+p[3]+'_w.jpg" alt="" loading="lazy">':'<span class="ic">📍</span>')+'<b class="en">'+esc(p[0])+'</b><i>'+esc(p[1])+'</i></button>'}).join('')+'</div>'}
   else {h='<div class="ask">④ 在 哪 一國？</div><div class="grid">'+DR.C.map(function(c,i){return '<button class="card'+(ST.c===c?' on':'')+'" data-c="'+i+'">'+c[2]+'<b class="en">in '+esc(c[0])+'</b><i>在 '+esc(c[1])+'</i></button>'}).join('')+'</div>'}
   h+='<div class="nav"><button id="nPrev"'+(s?'':' disabled')+'>⬅ 上 一步</button><button id="nNext"'+(s<stepsOf().length-1&&done(s)?'':' disabled')+'>下 一步 ➜</button></div>';
   if(allDone())h+='<button class="go" id="goType">⌨️ 開始 打字！</button>';
@@ -181,13 +183,13 @@ var R={j:null,p:null,c:null};
 function reelHTML(k){if(k===0){var j=R.j;return j?'<img src="ph/'+j.ph[0]+'_w.jpg" alt=""><b>'+esc(j.en)+'</b><i>'+esc(j.zh)+'</i>':'<span class="ic">❓</span>'}
   if(k===1){var p=R.p;return p?(p[3]?'<img src="ph/'+p[3]+'_w.jpg" alt="">':'<span class="ic">📍</span>')+'<b>'+esc(p[0])+'</b><i>'+esc(p[1])+'</i>':'<span class="ic">📍</span>'}
   var c=R.c;return R.j&&R.j.nc?'<span class="ic">🚀</span><i>（不用 國家）</i>':c?c[2]+'<b>in '+esc(c[0])+'</b><i>在 '+esc(c[1])+'</i>':'<span class="ic">🌍</span>'}
-var NR=G===4?3:1;function paint(){$('#reels').innerHTML=Array.apply(null,Array(NR)).map(function(x,k){return '<div class="reel" id="r'+k+'">'+reelHTML(k)+'</div>'}).join('')}
+var NR=3;function paint(){$('#reels').innerHTML=Array.apply(null,Array(NR)).map(function(x,k){return '<div class="reel" id="r'+k+'">'+reelHTML(k)+'</div>'}).join('')}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 $('#spin').onclick=function(){hush();$('#out').innerHTML='';var b=this;b.disabled=true;var t0=Date.now(),stopAt=[1400,2200,3000];
   (function f(){var el=Date.now()-t0;for(var k=0;k<NR;k++){if(el<stopAt[k]){if(k===0)R.j=rnd(DR.jobs);if(k===1)R.p=rnd(R.j.pl);if(k===2)R.c=R.j.nc?null:rnd(DR.C);var e=$('#r'+k);e.innerHTML=reelHTML(k);e.className='reel run'}
     else if(!$('#r'+k).classList.contains('stop')){if(k===1)R.p=rnd(R.j.pl);if(k===2)R.c=R.j.nc?null:rnd(DR.C);$('#r'+k).innerHTML=reelHTML(k);$('#r'+k).className='reel stop'}}
    if(el<stopAt[NR-1])setTimeout(f,110);else{b.disabled=false;result()}})()};
-function result(){var c={nm:'',j:R.j,p:R.p,c:R.c},L=G===4?[1,2]:[1];$('#out').innerHTML=L.map(function(n){return '<div class="tgt" id="o'+n+'">'+chHTML(n,c)+'</div><div style="text-align:center;font-size:22px;color:#C9D6F0">'+esc(zh(n,c))+'</div>'}).join('')+'<button class="go" id="again" style="animation:none;background:#2A3A6E;color:#fff">🔊 再 聽 一次</button>';
+function result(){var c={nm:'',j:R.j,p:R.p,c:R.c},L=[1,2];$('#out').innerHTML=L.map(function(n){return '<div class="tgt" id="o'+n+'">'+chHTML(n,c)+'</div><div style="text-align:center;font-size:22px;color:#C9D6F0">'+esc(zh(n,c))+'</div>'}).join('')+'<button class="go" id="again" style="animation:none;background:#2A3A6E;color:#fff">🔊 再 聽 一次</button>';
   var i=0;(function nx(){if(i>=L.length)return;var n=L[i++],e=$('#o'+n);e.classList.add('sp');say(sent(n,c),function(){setTimeout(nx,300)})})();$('#again').onclick=result}
 paint();
 `;

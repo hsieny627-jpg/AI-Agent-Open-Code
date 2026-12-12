@@ -6,7 +6,7 @@
 const BOOK = require('../phonics/_book.js');
 const W = {
   /* 2026-12-11 第一百零五次 B 🌟 夢想 短文（dream/）要 的 字（音素 照 CMU 美式 字典；名字 照 常見 美式 唸法）*/
-  want: { g: 'w:W a:AA n:N t:T', sy: 'want' }, be: { g: 'b:B e:IY', sy: 'be' }, esports: { g: 'e:IY s:S p:P o:AO r:RC t:T s:S', sy: 'e·sports' },
+  want: { g: 'w:W a:AA n:N t:T', sy: 'want' }, /* 第一百零八次 夢想 第三句 I want to ___（CMU：T IY1 CH／S IH1 NG）*/ teach: { g: 't:T ea:IY ch:CH', sy: 'teach' }, sing: { g: 's:S i:IH ng:NG', sy: 'sing' }, be: { g: 'b:B e:IY', sy: 'be' }, esports: { g: 'e:IY s:S p:P o:AO r:RC t:T s:S', sy: 'e·sports' },
   cartoonist: { g: 'c:K a:AA r:RC t:T oo:UW n:N i:IH s:S t:T', sy: 'car·too·nist' }, astronaut: { g: 'a:AE s:S t:T r:R o:AH0 n:N a:AA u:- t:T', sy: 'as·tro·naut' } /* 第一百零六次 老師：au 的 u 灰（不 發音）、a ＝ ㄚ（美式 /ˈæstrəˌnɑt/，Merriam-Webster 也 列 -ˌnät）*/,
   engineer: { g: 'e:EH n:N g:JH i:AH0 n:N ee:IH r:RC', sy: 'en·gi·neer' }, sick: { g: 's:S i:IH ck:K', sy: 'sick' }, people: { g: 'p:P eo:IY p:P l:AH0+L e:-', sy: 'peo·ple' },
   teaching: { g: 't:T ea:IY ch:CH i:IH ng:NG', sy: 'tea·ching' }, making: { g: 'm:M a:EY k:K i:IH ng:NG', sy: 'ma·king' }, baking: { g: 'b:B a:EY k:K i:IH ng:NG', sy: 'ba·king' },
