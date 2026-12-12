@@ -6,7 +6,7 @@ const VP = [[1180, 820], [820, 1180], [1920, 1080]]; let F = [], n = 0; const ck
     await p.route('**/score/url.js', r => r.fulfill({ body: 'window.SCORE_URL="";', contentType: 'text/javascript' })); await p.route('**/live/fb.js', r => r.fulfill({ body: '', contentType: 'text/javascript' }));
     await p.goto('file://' + path.join(__dirname, 'index.html') + '?g=4'); await p.waitForTimeout(400);
     ck(await p.$$eval('.card', a => a.length) === 5, T + '5 張 卡');
-    ck((await p.textContent('.card')).includes('四年級 拼字 比賽 P5～7'), T + '名稱');
+    ck((await p.textContent('.card')).includes('練功集 第 5～7 頁'), T + '名稱');
     for (const g of [3, 4]) for (let t = 1; t <= 5; t++) { const L = await p.evaluate(([g, t]) => __SPL.make(g, t), [g, t]);
       ck(L.length === 20, T + g + '-' + t + ' 20 題'); ck(new Set(L.map(x => x.e.toLowerCase())).size === 20, T + g + '-' + t + ' 不 重複');
       ck(L.every(x => x.p >= 5 && x.p <= [7, 9, 11, 13, 15][t - 1]), T + g + '-' + t + ' 頁 範圍');
@@ -26,6 +26,37 @@ const VP = [[1180, 820], [820, 1180], [1920, 1080]]; let F = [], n = 0; const ck
     ck(await p.isVisible('#res.on'), T + '結果 頁'); ck(await p.$$eval('.wc', a => a.length) === 5, T + '錯題 5 張');
     ck(await p.$eval('#again', e => e.disabled), T + '錯題 聽完 前 鎖住');
     const ov = await p.evaluate(() => [...document.querySelectorAll('#res *')].filter(e => e.getBoundingClientRect().right > innerWidth + 2).length); ck(ov === 0, T + '結果 頁 不 超出');
+    await p.close(); }
+  /* 2026-12-12 第一百一十二次：✍️ 書寫 練習／🏆 模擬 比賽（電腦 自動 改：用 標準 寫法 的 筆畫 寫 進 格子）*/
+  for (const [w, h] of VP) { const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true }); const T = w + 'x' + h + ' ✍️ ';
+    await p.route('**/score/url.js', r => r.fulfill({ body: 'window.SCORE_URL="";', contentType: 'text/javascript' })); await p.route('**/live/fb.js', r => r.fulfill({ body: '', contentType: 'text/javascript' }));
+    await p.goto('file://' + path.join(__dirname, 'index.html') + '?g=4&m=wr'); await p.waitForTimeout(400);
+    ck(await p.$$eval('.msel button', a => a.length) === 3, T + '三種 答法'); ck((await p.textContent('.msel button.on')).includes('書寫 練習'), T + '書寫 練習 亮');
+    ck((await p.textContent('.card')).includes('練功集 第 5～7 頁'), T + '卡片 寫 頁數'); ck((await p.textContent('.rule')).includes('前 5 名') && (await p.textContent('.rule')).includes('不能 擦'), T + '規則 前 5 名＋不能 擦');
+    await p.click('.card[data-t="1"]'); await p.waitForTimeout(300); await p.click('#go'); await p.waitForTimeout(2600);
+    ck(await p.isVisible('#padw canvas'), T + '四線格'); ck(!(await p.$('[data-k="bk"]')) && !(await p.$('.kb')), T + '沒有 擦掉／鍵盤');
+    const bx = await p.$$eval('#padw canvas,.wbtn button,#zh', a => a.map(e => { const r = e.getBoundingClientRect(); return [r.bottom, r.right, r.height]; }));
+    ck(bx.every(x => x[0] <= h + 1 && x[1] <= w + 1), T + '格子、按鈕 不 超出 畫面 ' + JSON.stringify(bx)); const ch = await p.$eval('#padw canvas', e => e.getBoundingClientRect().height); ck(ch >= 200, T + '格子 夠 大 ' + ch);
+    for (let i = 0; i < 4; i++) { const q = await p.evaluate(() => { const Q = __SPL.Q(); return Q.L[Q.i]; });
+      const word = (i === 3 ? 'zzz' : q.e).replace(/[^A-Za-z ]/g, ''), st = q.h ? 1 : 0;
+      for (const c of word.slice(st)) { if (c === ' ') { await p.evaluate(() => __SPL.wKey('sp')); continue; } await p.evaluate(c => { __SPL.PAD().set(HW.T[c][0].map(s => s.map(q => [q[0] + .6, q[1]]))); __SPL.wKey('nx'); }, c); }
+      await p.evaluate(() => __SPL.wKey('ok')); await p.waitForTimeout(i === 3 ? 2400 : 1000);
+      const r = await p.evaluate(() => { const Q = __SPL.Q(); return Q.res[Q.res.length - 1]; }); ck(r && r[0] === (i === 3 ? 0 : 1), T + '第 ' + (i + 1) + ' 題 ' + word + ' 判 ' + JSON.stringify(r)); }
+    /* 手指 真的 畫 一筆（l）：格子 收得到 */
+    const cb = await p.$eval('#padw canvas', e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+    await p.mouse.move(cb[0] + cb[2] * .4, cb[1] + cb[3] * .12); await p.mouse.down(); await p.mouse.move(cb[0] + cb[2] * .4, cb[1] + cb[3] * .5, { steps: 6 }); await p.mouse.move(cb[0] + cb[2] * .4, cb[1] + cb[3] * .64, { steps: 4 }); await p.mouse.up();
+    ck(await p.evaluate(() => __SPL.PAD().strokes().length === 1), T + '手指 寫 一筆 收到');
+    await p.close(); }
+  { const p = await b.newPage({ viewport: { width: 1180, height: 820 } }); const T = '🏆 模擬 比賽 ';
+    await p.route('**/score/url.js', r => r.fulfill({ body: 'window.SCORE_URL="";', contentType: 'text/javascript' })); await p.route('**/live/fb.js', r => r.fulfill({ body: '', contentType: 'text/javascript' }));
+    await p.goto('file://' + path.join(__dirname, 'index.html') + '?g=3&m=mk&t=5'); await p.waitForTimeout(500); await p.click('#go'); await p.waitForTimeout(2600);
+    ck(await p.isVisible('[data-k="skip"]'), T + '〔下一題〕'); ck((await p.textContent('#tm')).includes('10:') || (await p.textContent('#tm')).includes('9:'), T + '10 分鐘');
+    const L = await p.evaluate(() => __SPL.Q().L.length); ck(L >= 30, T + '題目 夠 多 ' + L);
+    await p.evaluate(() => __SPL.wKey('skip')); await p.waitForTimeout(2500);
+    const q = await p.evaluate(() => { const Q = __SPL.Q(); return Q.L[Q.i]; }); for (const c of q.e.replace(/[^A-Za-z]/g, '').slice(q.h ? 1 : 0)) await p.evaluate(c => { __SPL.PAD().set(HW.T[c][0]); __SPL.wKey('nx'); }, c);
+    await p.evaluate(() => __SPL.wKey('ok')); await p.waitForTimeout(1100); await p.evaluate(() => __SPL.finish('time')); await p.waitForTimeout(300);
+    const s = await p.evaluate(() => __SPL.score()); ck(s.ok === 1 && s.n === 2, T + '拼對 1、寫了 2：' + JSON.stringify(s));
+    ck((await p.textContent('.big')).includes('1 題'), T + '結果 寫 拼對 幾 題'); ck((await p.textContent('#lb')).includes('前 5 名'), T + '前 5 名');
     await p.close(); }
   /* ⚡ 現場任務：假 資料庫 */
   const p = await b.newPage({ viewport: { width: 1180, height: 820 } });

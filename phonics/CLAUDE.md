@@ -1,5 +1,13 @@
 # 🔤 Phonics Master（phonics/）— 規格（接手 的 Claude 先 讀完 再 動手）
 
+## 2026-12-12 第一百一十二次（先讀 這一節）— 計畫 `review2/2026-12-12_第一百一十二次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 字尾 單一個 l | 正下方 ＝ ㄛ（跟 ll 一樣，老師 乙）`_map.js` chPh／zyCo |
+| 🔤 44 音 兩個 子音 專區 | `_snd.js` ZH（🔗 H 家族：Hch Hsh Hph Hth Hdh）、ZD（🎭 雙面人：Dl Dm Dn Dr Dy，sides ＝ 字首／字尾 各 一面，y 字尾 有 ee／ii 兩面）；**不 算進 44 個 聲音**（ALL 不變，只 放 BY＋TH 第 14、15 個）；動畫 `_map_snd.js` sdPlayH／sdPlayD；遊戲 sd13 聽音 射擊、sd14 `sdSide` 雙面人 大門（字 裡 發亮 的 字母 拖 進 字首／字尾 門）；my 的 音 `au/w_c112_my.mp3`（從 spell 複製）|
+| 量測 | `node phonics/_verify_62.js`（189：15 個 主題、55 部、15 個 遊戲）|
+
+
 > 2026-11-12 第四十七次 第 2 點：老師 的 Phonics Master（原本 在 claude.ai 字卡 頁 https://claude.ai/artifact/PBkfDY3omYxT4VYRMaH4Yw）加進 網站。
 > 根目錄 `AGENTS.md` 第四節 同樣 適用。⚠ 老師：只 說 改 一個 地方 就 只 改 那 一個 地方。
 

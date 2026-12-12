@@ -118,6 +118,31 @@
   /* 第六十三次 的 母音 3 關（成績 代號 sc0～sc2）＝ 只 給 老師看板 看 舊 成績 */
   var GSOLD = [{ id: '0', n: '母音 ①：ㄝ 組、一 組（舊）' }, { id: '1', n: '母音 ②：ㄨ 組、ㄜ 組、ㄚ 組（舊）' }, { id: '2', n: '母音 ③：ㄞ、ㄛ一、ㄦ＋複習（舊）' }];
   var ALL = V.concat(C), BY = {}; ALL.forEach(function (x, i) { x.i = i; x.v = i < V.length; BY[x.k] = x; });
-  var M = { V: V, C: C, ALL: ALL, BY: BY, TH: TH, GN: GN, GS: GS, GSOLD: GSOLD };
+  /* ══ 2026-12-12 第一百一十二次 老師：增加 兩個 子音 專區（不 算進 44 個 聲音，ALL 不變；只 放 BY＋TH）══
+     ① 🔗 H 家族：ch（tch）、sh、ph、兩種 th ＝ 子音＋h 變成 一個 新 的 聲音（pair ＝ 拆開 的 兩個 字母，ex2 ＝ 第二個 例字）
+     ② 🎭 雙面人：l m n r（有時候 y）＝ 字首、字尾 唸法 不同（sides ＝ 每 一面：w 位置、t 聲音 碼、coda 字尾、au 單獨 的 聲音、ex 例字；pool ＝ 遊戲 用 的 字）*/
+  function zi(base, o) { var x = {}; for (var q in BY[base]) x[q] = BY[base][q]; for (q in o) x[q] = o[q]; BY[o.k] = x; return x; }
+  var ZH = [
+    zi('ch', { k: 'Hch', zone: 'h', sp: ['ch', 'tch'], pair: ['c', 'h'], own: 'k', ex: ['ch.i.p', 'ch-ih-p', 'chip'], ex2: ['m.a.tch', 'cx_match', 'match'], cf: ['Hsh', 'Hth', 'Hph'], note: 'tch 的 t 不 發音（灰色），一樣 唸 ch' }),
+    zi('sh', { k: 'Hsh', zone: 'h', sp: ['sh'], pair: ['s', 'h'], own: 's', ex: ['sh.i.p', 'sh-ih-p', 'ship'], ex2: ['f.i.sh', 'f-ih-sh', 'fish'], cf: ['Hch', 'Hth', 'Hph'], note: '噓～ 安靜！嘴巴 嘟 起來' }),
+    zi('f', { k: 'Hph', zone: 'h', sp: ['ph'], pair: ['p', 'h'], own: 'p', ex: ['ph.o!=oa.n.e~', 'w_phone', 'phone'], cf: ['Hch', 'Hsh', 'Hth'], note: 'ph 唸 起來 跟 f 一樣' }),
+    zi('th', { k: 'Hth', zone: 'h', sp: ['th'], pair: ['t', 'h'], own: 't', ex: ['th.i.n', 'th-ih-n', 'thin'], ex2: ['b.a.th', 'b-ae-th', 'bath'], cf: ['Hch', 'Hsh', 'Hph'], note: '第 1 種 th：舌頭 輕輕 咬住，只 吹氣（喉嚨 不 震動）' }),
+    zi('dh', { k: 'Hdh', zone: 'h', sp: ['th'], pair: ['t', 'h'], own: 't', ex: ['th=dh.a.t', 'dh-ae-t', 'that'], cf: ['Hch', 'Hsh', 'Hph'], note: '第 2 種 th：舌頭 輕輕 咬住，喉嚨 會 震動' })];
+  var ZD = [
+    zi('l', { k: 'Dl', zone: 'd', L: 'l', sides: [{ w: 0, t: 'l', au: 's_l', ex: ['l.e.g', 'l-eh-g', 'leg'] }, { w: 1, t: 'l', coda: 1, au: 's_el', ex: ['b.a=ao.ll', 'cx_ball', 'ball'] }],
+      pool: [[0, 'l.i.p', 'l-ih-p', 'lip'], [0, 'l.o.g', 'l-aa-g', 'log'], [1, 'b.e.ll', 'b-eh-l', 'bell'], [1, 'h.i.ll', 'h-ih-l', 'hill'], [1, 'd.o.ll', 'd-aa-l', 'doll']] }),
+    zi('m', { k: 'Dm', zone: 'd', L: 'm', sides: [{ w: 0, t: 'm', au: 's_m', ex: ['m.a.p', 'm-ae-p', 'map'] }, { w: 1, t: 'm', coda: 1, au: 's_em', ex: ['h.a.m', 'h-ae-m', 'ham'] }],
+      pool: [[0, 'm.o.p', 'm-aa-p', 'mop'], [0, 'm.u.d', 'm-uh-d', 'mud'], [1, 'g.u.m', 'g-uh-m', 'gum'], [1, 'j.a.m', 'j-ae-m', 'jam']] }),
+    zi('n', { k: 'Dn', zone: 'd', L: 'n', sides: [{ w: 0, t: 'n', au: 's_n', ex: ['n.e.t', 'n-eh-t', 'net'] }, { w: 1, t: 'n', coda: 1, au: 's_en', ex: ['t.e.n', 't-eh-n', 'ten'] }],
+      pool: [[0, 'n.a.p', 'n-ae-p', 'nap'], [0, 'n.u.t', 'n-uh-t', 'nut'], [1, 'p.e.n', 'p-eh-n', 'pen'], [1, 's.u.n', 's-uh-n', 'sun'], [1, 'h.e.n', 'h-eh-n', 'hen']] }),
+    zi('r', { k: 'Dr', zone: 'd', L: 'r', sides: [{ w: 0, t: 'r', au: 's_r', ex: ['r.e.d', 'r-eh-d', 'red'] }, { w: 1, t: 'rr', coda: 1, au: 's_er', ex: ['c.ar', 'w_car', 'car'] }],
+      pool: [[0, 'r.a.t', 'r-ae-t', 'rat'], [0, 'r.u.n', 'r-uh-n', 'run'], [1, 'f.or.k', 'cx_fork', 'fork'], [1, 'b.ir.d', 'b-er-d', 'bird']] }),
+    zi('y', { k: 'Dy', zone: 'd', L: 'y', sides: [{ w: 0, t: 'y', au: 's_y', lab: '子音：短短 滑過去', ex: ['y.e.s', 'y-eh-s', 'yes'] }, { w: 1, t: 'ee', au: 's_ee', lab: '母音：拉長', ex: ['h.a|pp.y', 'bk_happy', 'happy'] }, { w: 1, t: 'ii', au: 's_ii', lab: '母音', ex: ['m.y=ii', 'w_c112_my', 'my'] }],
+      pool: [[0, 'y.e.t', 'y-eh-t', 'yet'], [1, 'b.a!=ai|b.y', 'w_baby', 'baby'], [1, 's.u|nn.y', 'cx_sunny', 'sunny'], [1, 'f.u|nn.y', 'cx_funny', 'funny']] })];
+  ZD.forEach(function (x) { x.sp = [x.L]; x.cf = []; x.ex = x.sides[0].ex; });
+  TH.push({ n: 'H 家族：ch（tch）、sh、ph、兩種 th', ic: '🔗', items: ZH.map(function (x) { return x.k; }), g: 'shoot', zone: 'h', goal: '子音＋h ➜ 變成 一個 新 的 聲音', why: 'sh 不是 s＋h、ph 唸 f ＝ 看到 字 就 唸 對' });
+  TH.push({ n: '雙面人：l m n r（有時候 y）', ic: '🎭', items: ZD.map(function (x) { return x.k; }), g: 'side', zone: 'd', goal: '字首、字尾 唸法 不一樣', why: 'ball 的 l 唸 ㄛ、car 的 r 唸 ㄦ ＝ 字尾 唸 對 才 像 美國人' });
+  GN.side = ['🎭', '雙面人 大門', '看 字 裡 發亮 的 字母 ➜ 把 它 <b>拖</b> 進 🟢 字首 門 或 🔴 字尾 門（門 上 的 聲音 可以 先 點 來 聽）'];
+  var M = { V: V, C: C, ALL: ALL, BY: BY, TH: TH, GN: GN, GS: GS, GSOLD: GSOLD, ZH: ZH, ZD: ZD };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.SND = M;
 })(typeof window !== 'undefined' ? window : this);

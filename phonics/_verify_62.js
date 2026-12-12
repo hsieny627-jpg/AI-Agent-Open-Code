@@ -54,13 +54,13 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
       for (let i = 0; i < o.n; i++) { PHSND.sdCard(i); await PHSND.sdPlay(i); const st = document.getElementById('sdStage'); if (!st.querySelector('.sdend')) o.bad.push(i + 1);
         const W = innerWidth; [...st.querySelectorAll('.sp,.sdtile,.wrow,.sdcap,.sdcue')].forEach(e => { const q = e.getBoundingClientRect(); if (q.right > W + 1 || q.left < -1) o.over.push(i + 1); }); }
       o.big = parseFloat(getComputedStyle(document.querySelector('#sdStage .sdcap')).fontSize); o.sx = document.documentElement.scrollWidth > innerWidth + 1; return o; });
-    ok(r.tab && r.th === 13 && r.n === 45  /* 第七十七次 刪 第二個 ㄜ ➜ 45 部 */, tag + ' 44 音 字卡 頁 不對 ' + JSON.stringify(r)); ok(!r.bad.length, tag + ' 動畫 沒 演完：' + r.bad); ok(!r.over.length, tag + ' 動畫 超出 畫面：' + [...new Set(r.over)]); ok(r.big >= 24 && !r.sx, tag + ' 字 太 小／橫向 超出');
-    for (let i = 0; i < 13; i++) { const g = await p.evaluate(async i => { const o = {}; PHSND.start('sd' + i); await new Promise(r => setTimeout(r, 120)); o.rev = !!document.getElementById('grevS') || !!document.getElementById('grevB'); const b = document.getElementById('gGo'); if (b) b.click(); await new Promise(r => setTimeout(r, 1300));
+    ok(r.tab && r.th === 15 && r.n === 55  /* 第七十七次 刪 第二個 ㄜ ➜ 45 部；第一百一十二次 多 兩個 子音 專區 10 部 */, tag + ' 44 音 字卡 頁 不對 ' + JSON.stringify(r)); ok(!r.bad.length, tag + ' 動畫 沒 演完：' + r.bad); ok(!r.over.length, tag + ' 動畫 超出 畫面：' + [...new Set(r.over)]); ok(r.big >= 24 && !r.sx, tag + ' 字 太 小／橫向 超出');
+    for (let i = 0; i < 15; i++) { const g = await p.evaluate(async i => { const o = {}; PHSND.start('sd' + i); await new Promise(r => setTimeout(r, 120)); o.rev = !!document.getElementById('grevS') || !!document.getElementById('grevB'); const b = document.getElementById('gGo'); if (b) b.click(); await new Promise(r => setTimeout(r, 1300));
         for (let q = 0; q < 5; q++) { let G = PHSND.G(); for (let w = 0; w < 40 && G && (G.Q.length < q || G.lock === G.q); w++) { await new Promise(r => setTimeout(r, 100)); G = PHSND.G(); } if (!G || !G.hk) { o.stuck = q; break; } (q % 2 ? G.hk.no : G.hk.ok)(); for (let w = 0; w < 40 && G.Q.length <= q; w++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 250)); }
         const G = PHSND.G(); o.q = G && G.Q.length; o.ok = G && G.ok; o.idx = G && G.Q.every(x => x[5] >= 0 && x[5] < 44); o.end = /答對/.test(document.getElementById('gbody').textContent); document.getElementById('gx').click(); return o; }, i);
       ok(g.q === 5 && g.ok === 3 && g.idx && g.end && g.rev, tag + ' 遊戲 sd' + i + ' 不對 ' + JSON.stringify(g)); }
     await p.close(); }
-  { const HOST = fs.readFileSync(path.join(ROOT, 'live', 'host.html'), 'utf8'); for (let i = 0; i < 13; i++) ok(HOST.indexOf("'sd" + i + "'") >= 0, '現場任務 沒有 sd' + i); }
+  { const HOST = fs.readFileSync(path.join(ROOT, 'live', 'host.html'), 'utf8'); for (let i = 0; i < 15; i++) ok(HOST.indexOf("'sd" + i + "'") >= 0, '現場任務 沒有 sd' + i); }
   { const BK = fs.readFileSync(path.join(ROOT, 'teacher', 'index.html'), 'utf8'); ok(BK.indexOf('g3gm_ph-sd12') >= 0 && BK.indexOf('g4gm_ph-sd0') >= 0, '老師看板 沒有 44 音 遊戲 題組'); }
   errs.forEach(e => E.push(tag + ' 錯誤：' + e)); await ctx.close(); }
 global.fs_exists = h => fs.existsSync(path.join(ROOT, decodeURIComponent(h.split('?')[0].split('#')[0])));

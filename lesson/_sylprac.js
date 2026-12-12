@@ -59,7 +59,7 @@ const G = {
   tomorrow: 't:T o:AH0 m:M o:AA rr:R ow:OW',
   together: 't:T o:AH0 g:G e:EH th:DH e:AH0 r:RC',
   violin: 'v:V i:AY o:AH0 l:L i:IH n:N',
-  volunteer: 'v:V o:AA l:L u:AH0 n:N t:T ee:IH r:RC',
+  volunteer: 'v:V o:AA l:L u:AH0 n:N t:T e:IY e:- r:RC',   /* 2026-12-12 第一百一十二次 老師 D 甲：跟 pioneer 一樣（第一個 e ＝ 一、第二個 e 灰）*/
   pioneer: 'p:P i:AY o:AH0 n:N e:IY e:- r:RC',   /* 2026-12-12 第一百一十次 老師 7：ee 的 第一個 e ＝ 一、第二個 e 灰（不發音）。Merriam-Webster \\ˌpī-ə-ˈnir\\（r 前面 聽起來 是 一）*/
   avocado: 'a:AE v:V o:AH0 c:K a:AA d:D o:OW',
   alligator: 'a:AE ll:L i:AH0 g:G a:EY t:T o:AH0 r:RC'

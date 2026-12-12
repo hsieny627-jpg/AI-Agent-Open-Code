@@ -2044,20 +2044,22 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 var QSMSG='';
 /* 2026-12-12 第一百一十次 老師 1、2：〔🏅 比賽 練習〕獨立 專區（✏️ 拼字 比賽 spl-1～5；🎤 朗讀 比賽 rdc-1～5 做好 以後 也 在 這裡）。不 算進 其他 分數。
    一眼 看 出：誰 在 🏠 回家 時段（非 上課 時間，SC.when＝out）練 了、每 一次 的 成績（🟢 ≧80 🟡 60～79 🔴 <60）；排行榜（每 人 最好 那 一次：💯 正確率 ➜ ⏱ 秒數 少）＋〔🎉 頒獎 典禮〕老師 決定 */
-var XS=[],XSRE=/^g[34]gm_(spl|rdc)-/,XQ={k:'spl',t:1,g:0};
+var XS=[],XSRE=/^g[34]gm_(spl|splw|splm|rdc)-/,XQ={k:'spl',t:1,g:0};
 function xCol(a){return a==null?'#5B6478':a>=80?'#1F9D57':a>=60?'#C9A100':'#C0392B'}
 function xMs(s){s=+s||0;return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
-function xName(k,g,t){var R=[[5,7],[5,9],[5,11],[5,13],[5,15]][t-1];return k==='spl'?(g===3?'三':'四')+'年級 拼字 比賽 P'+R[0]+'～'+R[1]:(g===3?'三':'四')+'年級 朗讀 比賽 第 '+t+' 次'}
-function xBest(L){var b={};L.forEach(function(r){var x=b[r.id];if(!x||r.acc>x.acc||(r.acc===x.acc&&(+r.sec||0)<(+x.sec||0)))b[r.id]=r});var A=[];for(var k in b)A.push(b[k]);
-  A.sort(function(a,b){return b.acc-a.acc||(+a.sec||0)-(+b.sec||0)});var rk=0;A.forEach(function(x,i){if(!i||x.acc!==A[i-1].acc||(+x.sec||0)!==(+A[i-1].sec||0))rk=i+1;x.rk=rk});return A}
+function xName(k,g,t){var R=[[5,7],[5,9],[5,11],[5,13],[5,15]][t-1];return /^spl/.test(k)?(g===3?'三':'四')+'年級 拼字 '+(k==='splw'?'✍️ 書寫 練習':k==='splm'?'🏆 書寫 模擬 比賽':'⌨️ 打字 練習')+' 練功集 P'+R[0]+'～'+R[1]:(g===3?'三':'四')+'年級 朗讀 比賽 第 '+t+' 次'}
+/* 2026-12-12 第一百一十二次：🏆 書寫 模擬 比賽（splm）＝ 比 拼對 幾 題（raw），一樣 再 比 時間；其他 ＝ 正確率 ➜ 時間 */
+function xV(r){return /gm_splm-/.test(r.set)?(+r.raw||0):r.acc}
+function xBest(L){var b={};L.forEach(function(r){var x=b[r.id];if(!x||xV(r)>xV(x)||(xV(r)===xV(x)&&(+r.sec||0)<(+x.sec||0)))b[r.id]=r});var A=[];for(var k in b)A.push(b[k]);
+  A.sort(function(a,b){return xV(b)-xV(a)||(+a.sec||0)-(+b.sec||0)});var rk=0;A.forEach(function(x,i){if(!i||xV(x)!==xV(A[i-1])||(+x.sec||0)!==(+A[i-1].sec||0))rk=i+1;x.rk=rk});return A}
 function paneX(){var g=XQ.g||F.g||3,k=XQ.k,t=XQ.t,set='g'+g+'gm_'+k+'-'+t,L=XS.filter(function(r){return r.set===set}),CC=SC.CLASSES[g]||[],day=function(x){var d=new Date(x+288e5);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)};
   var who={},home={};L.forEach(function(r){who[r.id]=1;if(SC.when(r)==='out')home[r.id]=(home[r.id]||0)+1});var nW=Object.keys(who).length,nH=Object.keys(home).length,av=L.length?Math.round(L.reduce(function(a,r){return a+r.acc},0)/L.length*10)/10:null;
   var h='<div class="xs"><div class="xrow"><b>🏅 比賽 練習（暫時 不 算進 其他 分數）</b></div>'+
-  '<div class="xrow">'+[['spl','✏️ 拼字 比賽'],['rdc','🎤 朗讀 比賽']].map(function(x){return '<button data-xk="'+x[0]+'" class="xb'+(k===x[0]?' on':'')+'">'+x[1]+'</button>'}).join('')+'<span class="xsp"></span>'+[3,4].map(function(x){return '<button data-xg="'+x+'" class="xb'+(g===x?' on':'')+'">'+(x===3?'三':'四')+'年級</button>'}).join('')+'</div>'+
-  '<div class="xrow">'+[1,2,3,4,5].map(function(x){var n=XS.filter(function(r){return r.set==='g'+g+'gm_'+k+'-'+x}).length;return '<button data-xt="'+x+'" class="xb'+(t===x?' on':'')+'">第 '+x+' 次<small>'+(k==='spl'?'P5～'+[7,9,11,13,15][x-1]:'')+'（'+n+' 筆）</small></button>'}).join('')+'</div>'+
+  '<div class="xrow">'+[['spl','⌨️ 拼字 打字'],['splw','✍️ 拼字 書寫'],['splm','🏆 拼字 模擬 比賽'],['rdc','🎤 朗讀 比賽']].map(function(x){return '<button data-xk="'+x[0]+'" class="xb'+(k===x[0]?' on':'')+'">'+x[1]+'</button>'}).join('')+'<span class="xsp"></span>'+[3,4].map(function(x){return '<button data-xg="'+x+'" class="xb'+(g===x?' on':'')+'">'+(x===3?'三':'四')+'年級</button>'}).join('')+'</div>'+
+  '<div class="xrow">'+[1,2,3,4,5].map(function(x){var n=XS.filter(function(r){return r.set==='g'+g+'gm_'+k+'-'+x}).length;return '<button data-xt="'+x+'" class="xb'+(t===x?' on':'')+'">第 '+x+' 次<small>'+(/^spl/.test(k)?'P5～'+[7,9,11,13,15][x-1]:'')+'（'+n+' 筆）</small></button>'}).join('')+'</div>'+
   '<div class="xtiles"><div><b>'+nW+'</b>👥 有 練 的 人</div><div><b>'+nH+'</b>🏠 回家 時段 有 練 的 人</div><div><b>'+L.length+'</b>📝 練習 次數</div><div><b style="color:'+xCol(av)+'">'+(av==null?'—':av+'%')+'</b>💯 平均 正確率</div></div>'+
   '<div class="xleg">🏠 ＝ 回家 時段（非 上課 時間）練 的　🏫 ＝ 在 學校　｜　<i style="background:#1F9D57"></i>80 以上　<i style="background:#C9A100"></i>60～79　<i style="background:#C0392B"></i>60 以下　｜　一格 ＝ 一次 練習（日期 時間、正確率、用 多久）</div>'+
-  '<div class="xrow"><button data-xaw="1" class="xb gold">🏆 排行榜 ＋ 🎉 頒獎 典禮（'+esc(xName(k,g,t))+'）</button></div>';
+  '<div class="xrow"><button data-xaw="1" class="xb gold">🏆 排行榜 前 5 名 ＋ 🎉 頒獎 典禮（'+esc(xName(k,g,t))+'）</button></div>';
   if(k==='rdc'&&!L.length)h+='<p class="xnote">🎤 朗讀 比賽 練習 網頁 還 在 做，做好 以後 成績 會 出現 在 這裡。</p>';
   CC.forEach(function(c){var ids=(RCLS[c]||[]).slice();L.forEach(function(r){if(r.cls===c&&ids.indexOf(r.id)<0)ids.push(r.id)});ids.sort();if(!ids.length)return;
     var did=ids.filter(function(id){return who[id]}).length;
@@ -2066,17 +2068,17 @@ function paneX(){var g=XQ.g||F.g||3,k=XQ.k,t=XQ.t,set='g'+g+'gm_'+k+'-'+t,L=XS.f
       return '<tr class="'+(R.length?'':'x0')+'"><td>'+cidH(id)+'</td><td class="nm">'+esc(nm(id))+'</td><td class="xh">'+(hn?'<b class="xy">✅ '+hn+' 次</b>':'<span class="xn">⚪ 沒有</span>')+'</td><td>'+(best==null?'—':'<b class="xbad" style="background:'+xCol(best)+'">'+best+'%</b>')+'</td><td><div class="xch">'+
       (R.length?R.map(function(r){return '<span class="xc" style="border-color:'+xCol(r.acc)+'">'+(SC.when(r)==='out'?'🏠':'🏫')+' '+day(r.t)+'<b style="background:'+xCol(r.acc)+'">'+r.acc+'%</b>⏱ '+xMs(r.sec)+'</span>'}).join(''):'<span class="xn">還 沒 練</span>')+'</div></td></tr>'}).join('')+'</table></div>'});
   return h+'</div>'}
-function xGlory(){var g=XQ.g||F.g||3,set='g'+g+'gm_'+XQ.k+'-'+XQ.t,A=xBest(XS.filter(function(r){return r.set===set})).filter(function(x){return x.rk<=10}),T={},rows=[],cert=[],nmS=xName(XQ.k,g,XQ.t);
+function xGlory(){var g=XQ.g||F.g||3,set='g'+g+'gm_'+XQ.k+'-'+XQ.t,A=xBest(XS.filter(function(r){return r.set===set})).filter(function(x){return x.rk<=5}),T={},rows=[],cert=[],nmS=xName(XQ.k,g,XQ.t);
   if(!A.length){alert('還 沒有 成績，不能 頒獎。');return}if(HN)clearTimeout(HN.tm);
-  A.forEach(function(x){var e={rk:x.rk,w:hwhoC(x.id),v:'💯 '+x.acc+'%　⏱ '+xMs(x.sec)};if(x.rk<=3)(T[x.rk]=T[x.rk]||[]).push(e);else rows.push(e);cert.push({id:x.id,aw:nmS+' 第 '+x.rk+' 名',l:'正確率 '+x.acc+'%，用 '+xMs(x.sec)})});
+  A.forEach(function(x){var e={rk:x.rk,w:hwhoC(x.id),v:(XQ.k==='splm'?'✅ '+(+x.raw||0)+' 題':'💯 '+x.acc+'%')+'　⏱ '+xMs(x.sec)};if(x.rk<=3)(T[x.rk]=T[x.rk]||[]).push(e);else rows.push(e);cert.push({id:x.id,aw:nmS+' 第 '+x.rk+' 名',l:'正確率 '+x.acc+'%，用 '+xMs(x.sec)})});
   rows.sort(function(a,b){return a.rk-b.rk});
   HN={i:0,tm:null,key:'eff',st:HON.pick('t'),gst:GLORY.pick(),cert:cert};
-  HN.gd={kick:(g===3?'三':'四')+'年級',aw:XQ.k==='spl'?'拼字 比賽 練習':'朗讀 比賽 練習',per:nmS,ic:'🏅',title:nmS+' 頒獎典禮',rows:rows,top:T,lab:null};
+  HN.gd={kick:(g===3?'三':'四')+'年級',aw:/^spl/.test(XQ.k)?'拼字 比賽 練習':'朗讀 比賽 練習',per:nmS,ic:'🏅',title:nmS+' 頒獎典禮',rows:rows,top:T,lab:null};
   var P=[{g:0,t:5600}];if(rows.length)P.push({g:1,t:1800+rows.length*1250+1600});if(T[3])P.push({g:2,t:6800});if(T[2])P.push({g:3,t:7400});P.push({g:4,t:11500});P.push({g:5,t:9000});
   HN.P=P;$('#honov').classList.add('on');hCtl();hShow()}
-function xLB(){var g=XQ.g||F.g||3,set='g'+g+'gm_'+XQ.k+'-'+XQ.t,A=xBest(XS.filter(function(r){return r.set===set})).filter(function(x){return x.rk<=10});
+function xLB(){var g=XQ.g||F.g||3,set='g'+g+'gm_'+XQ.k+'-'+XQ.t,A=xBest(XS.filter(function(r){return r.set===set})).filter(function(x){return x.rk<=5});
   var o=document.getElementById('xlb');if(!o){o=document.createElement('div');o.id='xlb';document.body.appendChild(o)}
-  o.innerHTML='<div class="xlbb"><h2>🏆 '+esc(xName(XQ.k,g,XQ.t))+'　前 10 名</h2><p>先 比 💯 正確率，一樣 再 比 ⏱ 用 的 時間（少 的 贏）。每 個 人 算 最好 的 那 一次。</p><ol>'+(A.length?A.map(function(x){return '<li><span class="rk">第 '+x.rk+' 名</span><span>'+whoC(x.id)+'</span><b style="background:'+xCol(x.acc)+'">💯 '+x.acc+'%</b><span>⏱ '+xMs(x.sec)+'</span></li>'}).join(''):'<li>還 沒有 成績</li>')+'</ol><div class="xrow"><button data-xgo="1" class="xb gold"'+(A.length?'':' disabled')+'>🎉 開始 頒獎 典禮</button><button data-xcl="1" class="xb">✕ 關閉</button></div></div>';o.classList.add('on')}
+  o.innerHTML='<div class="xlbb"><h2>🏆 '+esc(xName(XQ.k,g,XQ.t))+'　前 5 名</h2><p>'+(XQ.k==='splm'?'先 比 ✅ 拼對 幾 題':'先 比 💯 正確率')+'，一樣 再 比 ⏱ 用 的 時間（少 的 贏）。每 個 人 算 最好 的 那 一次。</p><ol>'+(A.length?A.map(function(x){return '<li><span class="rk">第 '+x.rk+' 名</span><span>'+whoC(x.id)+'</span>'+(XQ.k==='splm'?'<b style="background:#1F9D57">✅ '+(+x.raw||0)+' 題</b>':'<b style="background:'+xCol(x.acc)+'">💯 '+x.acc+'%</b>')+'<span>⏱ '+xMs(x.sec)+'</span></li>'}).join(''):'<li>還 沒有 成績</li>')+'</ol><div class="xrow"><button data-xgo="1" class="xb gold"'+(A.length?'':' disabled')+'>🎉 開始 頒獎 典禮</button><button data-xcl="1" class="xb">✕ 關閉</button></div></div>';o.classList.add('on')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xk],[data-xg],[data-xt],[data-xaw],[data-xgo],[data-xcl]');if(!b)return;
   if(b.hasAttribute('data-xaw')){xLB();return}if(b.hasAttribute('data-xcl')){$('#xlb').classList.remove('on');return}if(b.hasAttribute('data-xgo')){$('#xlb').classList.remove('on');xGlory();return}
   if(TAB!=='x')return;if(b.hasAttribute('data-xk'))XQ.k=b.getAttribute('data-xk');else if(b.hasAttribute('data-xg'))XQ.g=+b.getAttribute('data-xg');else XQ.t=+b.getAttribute('data-xt');draw()});

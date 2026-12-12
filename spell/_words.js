@@ -25,7 +25,7 @@ module.exports = [
 [10,'thirty','三十',4],[10,'forty','四十',4],[10,'fifty','五十',4],[10,'sixty','六十',4],[10,'seventy','七十',4],[10,'eighty','八十',4],[10,'ninety','九十',4],[10,'one hundred','一百',4],[10,'one thousand','一千',5],
 [11,'Easter','復活節',4],[11,'Halloween','萬聖節',4],[11,'Dragon Boat Festival','端午節',4],[11,'Moon Festival','中秋節',5],[11,'Chinese New Year','新年',5],[11,'Thanksgiving','感恩節',5],[11,"Teachers' Day",'教師節',4],[11,"Father's Day",'父親節',4],[11,"Mother's Day",'母親節',4],[11,'Christmas','聖誕節',4],[11,'Double Tenth Day','雙十節',4],[11,"Children's Day",'兒童節',4],[11,'Earth Day','地球日',4],[11,'Lantern Festival','元宵節',4],
 [11,'lantern','燈籠',4],[11,'bell','鈴鐺',3],[11,'moon cake','月餅',4],[11,'pomelo','柚子',4],[11,'barbecue','烤肉',4],[11,'firecracker','鞭炮',4],[11,'card','卡片',3],[11,'gift','禮物',3],[11,'flowers','花',3],[11,'carnation','康乃馨',4],[11,'witch','巫婆',3],[11,'ghost','鬼',3],[11,'vampire','吸血鬼',4],[11,'Christmas tree','聖誕樹',4],[11,'Santa Claus','聖誕老公公',4],[11,'candy cane','拐杖糖',4],[11,'stockings','襪子',4],[11,'star','星星',3],
-[11,'rice dumpling','粽子',5],[11,'dragon boat','龍船',5],[11,'row','划（船）',4],[11,'spring couplets','春聯',5],[11,'lion dance','舞獅',5],[11,'hot pot','火鍋',5],[11,'rice cake','年糕',5],[11,'lucky money','壓歲錢',5],
+[11,'rice dumpling','粽子',5],[11,'dragon boat','龍船',5],[11,'row','槳；划（船）',4],[11,'spring couplets','春聯',5],[11,'lion dance','舞獅',5],[11,'hot pot','火鍋',5],[11,'rice cake','年糕',5],[11,'lucky money','壓歲錢',5],
 [12,'breakfast','早餐',4],[12,'lunch','中餐',4],[12,'dinner','晚餐',4],
 [12,'big','大的',3],[12,'tall','高的',3],[12,'short','矮的；短的',3],[12,'small','小的',3],[12,'fat','胖的',5],[12,'thin','瘦的；薄的',3],[12,'thick','厚的',5],[12,'new','新的',5],[12,'old','舊的；老的',5],[12,'long','長的',5],
 [12,'name','名字',3],[12,'time','時間',4],
