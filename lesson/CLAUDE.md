@@ -8,6 +8,7 @@
 | 〔📝 練一練〕**先 不 看 字**：① 幾 個 音節 ② 重音 第 幾 節（● • • 節奏 點）③ 重音節 母音 的 雙語 注音（4 選 1，容易 搞混 的）➜ 答 完 才 公布 字＋秒懂 動畫 統整 | 題目 ＝ **網站 沒 教過 的 新 字** `_sylprac.js`（39 個；`node lesson/_sylprac.js cmudict.dict` 跟 CMU 比＋檢查 網站 沒 教過）；語音 `phonics/au/sy_<字>.mp3`（聽寫 對 了 才 留）；頁面 資料 `window.SYPRAC`／`SYVZ`／`SYCF`；一次 3 個 字、`localStorage sypu` 先 出 沒 練過 的 |
 | 換 全站 | **`node lesson/_wpop_swap.js`**（已經 build 好 的 頁 直接 換 CSS／程式）；g3l34、g4l34 學生 版／老師 版 用 自己 的 `_build.js` 重 build |
 | 量測 | **`node lesson/_verify_109.js`**（4 頁 ✕ 3 螢幕）|
+| 老師 中途 5 點 | **非重音 母音 字母 一律 黃**＋正下方 注音／KK／IPA 黃底（`q.un` ＝ 角色 y、v）；唸 到 哪 個 母音 那 個 字母 發光（`sP`）：重音 同時 變 大 變 高（`sS` 1.36）、非重音 同時 變 黃 大小 不變；說明「黃 ＝ 輕 輕 唸（不是 重音）」；大寫 字（America、Japan）查 SYLMAP 用 小寫 補查；練一練 公布 其他 母音 黃。量測 **`node lesson/_verify_109b.js`**。❓ play 的 y 灰 範圍 等 老師（計畫 檔 第四節）|
 
 
 ## 2026-12-12 第一百零八次（先讀 這一節）— 計畫＋建議＋研究 `review2/2026-12-12_第一百零八次_計畫.md`

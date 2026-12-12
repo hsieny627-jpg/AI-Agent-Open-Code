@@ -60,7 +60,8 @@ const CSS =
   '#wpop .wpl,#wpop .wpc{transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.3,1.3),margin .45s ease,color .5s}' +
   '#wpop.msy .sb{margin-left:.42em}#wpop.msy .wpg{padding-top:.42em}' +
   '#wpop .wpl{position:relative}' +
-  '#wpop .wpl.sS{transform:translateY(-.13em) scale(1.2);color:#FF4E4E;text-shadow:0 0 .12em rgba(255,90,90,.45)}' +
+  '#wpop .wpl.sS{transform:translateY(-.2em) scale(1.36);color:#FF4E4E;text-shadow:0 0 .12em rgba(255,90,90,.45)}' +
+  /* 第一百零九次 老師：唸到 哪 一個 母音 那 個 字母 稍微 發光（重音 ＝ 變 大 變 高＋發光；非重音 ＝ 黃色＋發光、大小 不變）*/ '#wpop .wpl.sP{text-shadow:0 0 .1em #fff,0 0 .22em rgba(255,236,150,.95),0 0 .42em rgba(255,212,59,.7)}#wpop .wpl.sS.sP{text-shadow:0 0 .1em #fff,0 0 .24em rgba(255,140,140,.95),0 0 .46em rgba(255,78,78,.75)}' +
   '#wpop .wpl.sy{color:#FFD43B!important}' +
   '#wpop .sdot{position:absolute;left:50%;top:-.16em;transform:translate(-50%,-50%);width:.15em;height:.15em;border-radius:50%;background:#FFFFFF;box-shadow:0 0 .1em rgba(255,255,255,.9);animation:wpDot .5s cubic-bezier(.2,.8,.3,1.6);pointer-events:none}' +
   '#wpop .sdot b{position:absolute;left:50%;bottom:120%;transform:translateX(-50%);font:900 .9em/1 "Noto Sans TC",sans-serif;color:#fff;display:none}' +
@@ -83,7 +84,7 @@ const CSS =
   /* 第一百零九次 練一練：原本 的 字 收起來；先 不 看 字（👂）➜ 公布 時 白色 大 字；答對 綠框、答錯 紅框 */
   '#wpop.mpr #wpG,#wpop.mpr .wptop{display:none}#wpop.mpr .wpb{padding-top:clamp(20px,3vh,36px)}' +
   '#wpop .sph{display:flex;align-items:center;gap:16px;font-size:clamp(24px,3.6vh,36px);color:#9FD8FF}#wpop .sphe{min-height:60px;padding:2px 24px;border-radius:999px;border:3px solid #FFD24A;background:#3A2A00;color:#FFE27A;font:900 clamp(22px,3vh,30px)/1 "Noto Sans TC",sans-serif;cursor:pointer}' +
-  '#wpop .spw{position:relative;display:flex;align-items:flex-end;padding:.45em 0 .62em;font-size:clamp(64px,13vh,140px)}#wpop .spw .wpl{color:#fff}#wpop .spw .wpl.v{color:#FF6B6B}#wpop .spw .wpl.sS{color:#FF4E4E}' +
+  '#wpop .spw{position:relative;display:flex;align-items:flex-end;padding:.45em 0 .62em;font-size:clamp(64px,13vh,140px)}#wpop .spw .wpl{color:#fff}#wpop .spw .wpl.v{color:#FFD43B}#wpop .spw .wpl.sS{color:#FF4E4E}' +
   '#wpop .spw.spm{padding:.2em 0}#wpop .spmq{font:900 .42em/1.2 "Noto Sans TC",sans-serif;color:#9FD8FF;padding:.3em .8em;border:3px dashed #4D5E85;border-radius:.4em}' +
   '#wpop .spzq{position:absolute;bottom:0;transform:translateX(-50%) scale(.6);opacity:0;font-size:.4em;transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.3,1.4)}#wpop .spzq.go{opacity:1;transform:translateX(-50%)}' +
   '#wpop .spz{font-size:clamp(28px,4.4vh,46px);color:#FFE27A;min-height:1.1em}' +
@@ -93,7 +94,7 @@ const CSS =
   '#wpop .spd{display:inline-flex;align-items:center;gap:.22em}#wpop .spd i{display:inline-block;width:.3em;height:.3em;border-radius:50%;background:#C9D6F2}#wpop .spd i.S{width:.62em;height:.62em;background:#FFD24A;box-shadow:0 0 .2em rgba(255,210,74,.9)}' +
   '#wpop .wpq .qo button.spo3{font-size:clamp(36px,5.4vh,56px)}#wpop .spdt i{font-style:normal;display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#fff;margin:0 .12em;vertical-align:.05em}' +
   '#wpop .wpq .qr.ng{color:#FFB3B3}#wpop .wpq .qr .zqt{font-size:1.1em}' +
-'#wpop .wpq .qo button.ok{background:#1E7B45;border:5px solid #7CF0A8;box-shadow:0 0 0 3px rgba(124,240,168,.45)}#wpop .wpq .qo button.ng{background:#7A2330;border:5px solid #FF6B6B;box-shadow:0 0 0 3px rgba(255,107,107,.45);animation:wpNg .4s}' +
+'#wpop .wpq .qo button.ok{background:#1E7B45;transition:none;border:5px solid #7CF0A8;box-shadow:0 0 0 3px rgba(124,240,168,.45)}#wpop .wpq .qo button.ng{background:#7A2330;transition:none;border:5px solid #FF6B6B;box-shadow:0 0 0 3px rgba(255,107,107,.45);animation:wpNg .4s}' +
   '@keyframes wpNg{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}' +
   '#wpop .wpq .qr{font-size:clamp(22px,3.2vh,32px);min-height:1.2em}' +
   '#wpop .wpbt .c{background:#2B3858;color:#FFE27A;border:3px solid #FFD24A}#wpop .wpbt .c.on{background:#FFD24A;color:#2A1D00}';
@@ -161,27 +162,28 @@ const JS = function () {
 
   /* ===== 2026-12-12 第一百零八次 老師：〔🎵 音節＋重音〕（資料 window.SYLMAP ＝ lesson/_syl.js：每 欄「音節 號碼＋角色」）=====
      ① 母音 聲音 一個 一個 點 亮（白 點＋唸 那 個 母音）➜「● ● ● ＝ 3 個 音節」② 音節 之間 拉開 ③ 重音 母音 變 高 變 大＋唸 整個 字（高 大 長）
-     ④ 非重音 唸 ㄜ 的 母音 字母 變 黃 ➜〔📝 練一練〕3 題（老師 丙：幾 個 音節／重音 在 哪 一節／哪 個 母音 唸 ㄜ）；這 個 模式 黃底（唸 名字）先 拿掉（老師 甲）*/
+     ④ 非重音 的 母音 字母 變 黃（第一百零九次 老師：一律 黃，不 只 ㄜ；正下方 注音／音標 也 黃底） ➜〔📝 練一練〕3 題（老師 丙：幾 個 音節／重音 在 哪 一節／哪 個 母音 唸 ㄜ）；這 個 模式 黃底（唸 名字）先 拿掉（老師 甲）*/
   var SY = null, VW = { s_ae: 1, s_eh: 1, s_ih: 1, s_aa: 1, s_ao: 1, s_uh: 1, s_ee: 1, s_uu: 1, s_ii: 1, s_oa: 1, s_ai: 1, s_ou: 1, s_oo: 1, s_er: 1, s_ar: 1, s_or: 1, s_ear: 1, s_air: 1, s_oy: 1 };
   var sylOf = function (C) { var SM = window.SYLMAP || {}, ks = {}; C.forEach(function (c) { if (!c.sp && c.wk) ks[c.wk] = 1; }); var K = Object.keys(ks); if (K.length !== 1 || C.some(function (c) { return c.sp; })) return null;
-    var code = SM[K[0]]; if (!code) return null; var R = code.match(/\d[A-Za-z-]\+?/g) || [], idx = []; C.forEach(function (c, n) { idx.push(n); }); if (R.length !== idx.length) return null;
+    var code = SM[K[0]] || SM[String(K[0]).toLowerCase()]; if (!code) return null; var R = code.match(/\d[A-Za-z-]\+?/g) || [], idx = []; C.forEach(function (c, n) { idx.push(n); }); if (R.length !== idx.length) return null;
     var o = { s: [], r: [], N: [] }; R.forEach(function (x, i) { var sI = +x[0], r = x.slice(1); o.s.push(sI); o.r.push(r);
-      if (/^[SyvnN]$/.test(r)) o.N.push({ n: i, s: sI, S: /^[SN]$/.test(r), c: [i], y: r === 'y', vl: /^[Syv]$/.test(r) }); else if (/\+$/.test(r) && o.N.length) { var q = o.N[o.N.length - 1]; q.c.push(i); if (r === 'y+') q.y = true; } });
+      if (/^[SyvnN]$/.test(r)) o.N.push({ n: i, s: sI, S: /^[SN]$/.test(r), c: [i], y: r === 'y', vl: /^[Syv]$/.test(r), un: /^[yv]$/.test(r) }); else if (/\+$/.test(r) && o.N.length) { var q = o.N[o.N.length - 1]; q.c.push(i); if (r === 'y+') q.y = true; } });
     o.cnt = o.N.length; o.st = (o.N.filter(function (q) { return q.S; })[0] || {}).s; return o; };
   var LE = function (n) { return document.querySelector('#wpG .wpl[data-n="' + n + '"]'); }, CE = function (n) { return [].slice.call(document.querySelectorAll('#wpG .wpc[data-c="' + n + '"]')); };
   var mkDot = function (q, k) { var L = LE(q.n); if (!L || L.querySelector('.sdot')) return; var d = document.createElement('span'); d.className = 'sdot' + (q.S && SY.cnt > 1 ? ' S' : ''); d.innerHTML = '<b>' + k + '</b>'; L.appendChild(d); };
   var mkGap = function () { SY.s.forEach(function (sI, i) { if (i && sI !== SY.s[i - 1]) { var L = LE(i); if (L) L.classList.add('sb'); CE(i).forEach(function (x) { x.classList.add('sb'); }); } }); };
   var mkUp = function () { SY.N.forEach(function (q) { if (q.S) q.c.forEach(function (i) { var L = LE(i); if (L) L.classList.add('sS'); }); }); };
-  var mkY = function () { SY.N.forEach(function (q) { if (q.y) q.c.forEach(function (i) { var L = LE(i); if (L && /[aeiouy]/i.test(L.textContent)) { L.classList.add('sy'); CE(i).forEach(function (x) { x.classList.add('syc'); }); } }); }); };
-  var clrMk = function () { [].forEach.call(box.querySelectorAll('.sdot'), function (x) { x.remove(); }); [].forEach.call(box.querySelectorAll('.sb,.sS,.sy,.syc'), function (x) { x.classList.remove('sb', 'sS', 'sy', 'syc'); }); };
+  var mkY1 = function (q) { q.c.forEach(function (i) { var L = LE(i); if (L && /[aeiouy]/i.test(L.textContent)) { L.classList.add('sy'); CE(i).forEach(function (x) { x.classList.add('syc'); }); } }); };
+  var mkY = function () { SY.N.forEach(function (q) { if (q.un) q.c.forEach(function (i) { var L = LE(i); if (L && /[aeiouy]/i.test(L.textContent)) { L.classList.add('sy'); CE(i).forEach(function (x) { x.classList.add('syc'); }); } }); }); };
+  var clrMk = function () { [].forEach.call(box.querySelectorAll('.sdot'), function (x) { x.remove(); }); [].forEach.call(box.querySelectorAll('.sb,.sS,.sy,.syc,.sP'), function (x) { x.classList.remove('sb', 'sS', 'sy', 'syc', 'sP'); }); };
   var sylOff = function () { box.classList.remove('msy', 'mpr'); var b = document.getElementById('wpY'); if (b) b.classList.remove('on'); clrMk(); var P = document.getElementById('wpYP'); if (P) P.innerHTML = ''; };
   var vowAu = function (q) { var a = []; q.c.forEach(function (i) { (AC[i] || []).forEach(function (x) { if (VW[x]) a.push(x); }); }); return a; };
   var chunks = function () { var T = []; SY.s.forEach(function (sI, i) { var L = LE(i); T[sI] = (T[sI] || '') + (L ? L.firstChild ? L.firstChild.textContent : L.textContent : ''); }); return T; };
   var dotsTxt = function () { var h = ''; for (var i = 0; i < SY.cnt; i++) h += '<i></i>'; return h + ' ＝ ' + SY.cnt + ' 個 音節'; };
-  var legend = function () { var V = SY.N.filter(function (q) { return q.S; })[0], Lv = V && LE(V.n), Y = SY.N.filter(function (q) { return q.y; })[0], Ly = Y && LE(Y.c.filter(function (i) { var L = LE(i); return L && /[aeiouy]/i.test(L.textContent); })[0]);
+  var legend = function () { var V = SY.N.filter(function (q) { return q.S; })[0], Lv = V && LE(V.n), Y = SY.N.filter(function (q) { return q.un; })[0], Ly = Y && LE(Y.c.filter(function (i) { var L = LE(i); return L && /[aeiouy]/i.test(L.textContent); })[0]);
     return '<span id="wpL1">' + dotsTxt().replace(' ＝ ', '&nbsp;＝ ') + '</span>' +
       (SY.cnt > 1 ? '<span id="wpL2"><b class="kS">' + esc(Lv ? Lv.firstChild.textContent : '') + '</b>高 大 長 ＝ 重音</span>' : '') +
-      (Ly ? '<span id="wpL3"><b class="ky">' + esc(Ly.firstChild.textContent) + '</b>唸 ㄜ</span>' : ''); };
+      (Ly ? '<span id="wpL3"><b class="ky">' + esc(Ly.firstChild.textContent) + '</b>黃 ＝ 輕 輕 唸（不是 重音）</span>' : ''); };
   var sylShow = function (P) { P.innerHTML = '<div class="wpyl">' + legend() + '</div><div class="wpq" id="wpQ"><div class="qo"><button type="button" id="wpQgo">📝 練一練</button></div></div>';
     [].forEach.call(P.querySelectorAll('.wpyl span'), function (x) { x.classList.add('go'); }); document.getElementById('wpQgo').onclick = quiz; fit(); };
   var sylRun = function () { clr(); stopA(); try { sayStop(); } catch (e) {} sylOff(); if (!SY) return; var g = GEN, G = document.getElementById('wpG'), P = document.getElementById('wpYP');
@@ -189,11 +191,16 @@ const JS = function () {
     P.innerHTML = '<div class="wpyl"></div>'; fit(); var Lg = P.querySelector('.wpyl'), k = 0;
     var chip = function (h) { var sp = document.createElement('span'); sp.innerHTML = h; Lg.appendChild(sp); void sp.offsetWidth; sp.classList.add('go'); fit(); };
     var step = function (fn, ms) { T.push(setTimeout(function () { if (g === GEN) fn(); }, ms)); };
-    (function dot() { if (g !== GEN) return; if (k >= SY.cnt) { chip(dotsTxt()); step(gap, 700); return; } var q = SY.N[k++]; mkDot(q, k); var a = vowAu(q); if (a.length) playL(a, g, function () { step(dot, 220); }); else step(dot, 650); })();
+    (function dot() { if (g !== GEN) return; if (k >= SY.cnt) { chip(dotsTxt()); step(gap, 700); return; } var q = SY.N[k++]; mkDot(q, k);
+      /* 第一百零九次 老師：唸 到 這 個 母音 ＝ 字母 發光；重音 ＝ 同時 變 大 變 高；非重音 母音 字母 ＝ 同時 變 黃（大小 不變）*/
+      if (q.S) q.c.forEach(function (i) { var L = LE(i); if (L) L.classList.add('sS'); }); else if (q.un) mkY1(q);
+      var Lq = q.c.map(LE).filter(function (L) { return L && (q.S || /[aeiouy]/i.test(L.textContent)); }); Lq.forEach(function (L) { L.classList.add('sP'); });
+      var off = function () { Lq.forEach(function (L) { L.classList.remove('sP'); }); };
+      var a = vowAu(q); if (a.length) playL(a, g, function () { off(); step(dot, 220); }); else T.push(setTimeout(function () { off(); if (g === GEN) dot(); }, 650)); })();
     function gap() { mkGap(); step(up, 900); }
     function up() { if (SY.cnt > 1) { mkUp(); var V = SY.N.filter(function (q) { return q.S; })[0], Lv = LE(V.n); chip('<b class="kS">' + esc(Lv ? Lv.firstChild.textContent : '') + '</b>高 大 長 ＝ 重音'); }
       else mkUp(); speak(function () { step(yel, 450); }); }
-    function yel() { if (SY.N.some(function (q) { return q.y; })) { mkY(); var P3 = legend().match(/<span id="wpL3">([\s\S]*?)<\/span>$/); if (P3) chip(P3[1]); step(fin, 900); } else fin(); }
+    function yel() { if (SY.N.some(function (q) { return q.un; })) { mkY(); var P3 = legend().match(/<span id="wpL3">([\s\S]*?)<\/span>$/); if (P3) chip(P3[1]); step(fin, 900); } else fin(); }
     function fin() { sylShow(P); }
   };
   /* 📝 練一練 — 2026-12-12 第一百零九次 老師（第二次 指定 的 出題 方式）：
