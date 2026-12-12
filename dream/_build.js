@@ -114,7 +114,7 @@ function build(g) {
   if (err.length) { console.error(err.join('\n')); process.exit(1); }
   const CSS = '.ap image,.qpic image{}#lobby a.big{display:block;text-decoration:none;text-align:center;box-sizing:border-box}';
   const r = Lb.out({ dir, title: (g === 4 ? '四' : '三') + '年級 🌟 我 的 夢想 My Dream', css: CSS, art: ART.A, artLabel: ART.L, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
-    extraSay: g === 4 ? D.allSay() : D.NB.concat(D.NG).map(D.s1).concat(D.JOBS.map(D.s2)),
+    extraSay: (g === 4 ? D.allSay() : D.NB.concat(D.NG).map(D.s1).concat(D.JOBS.map(D.s2))).concat(D.JOBS.map(j => j.en), D.JOBS.map(j => j.act), ['want to be'], Object.values(D.P).map(p => p[0]), D.C.map(c => 'in ' + c[0])),
     cfg: { id: 'dream' + g, set: 'g' + g + 'gm_dr-x25', inOrder: 1, kn: '🌟 ' + (g === 4 ? '四' : '三') + '年級 我 的 夢想｜25 題 闖關', home: '../' + (g === 4 ? 'g4' : 'g3') + '-review/index.html',
       t1: '🌟 我 的 夢想 My Dream', t2: g === 4 ? 'I want to be a ___.　I’m ___ing ___.' : 'I want to be a ___.', t3: g === 4 ? '20 個 夢想 職業＋正在 做 什麼＋在 哪裡＋在 哪 一國' : '20 個 夢想 職業＋a／an',
       stuMin: g === 4 ? 4 : 2, gameName: '照 學習 順序 出題・每 次 都 不一樣', note: '老師 設計 的 夢想 練習。照片 來自 Pexels（免費 授權）。右上角〔雙語注音〕〔KK〕〔IPA〕可以 切換。',
