@@ -3,6 +3,18 @@
 > 2026-12-11 第一百零五次 B（老師：夢想 句型 甲 三句＋丙＋真實 照片 ➜ 輸入 自己 專屬 的 短文 ➜ 照片 動畫＋3D 特效；
 > 25 題 用 Review 2 秒懂 單字 選項 方式；🎰 拉霸機 只 當 上課 引起 動機）。計畫 `review2/2026-12-11_第一百零五次_計畫.md`。
 
+## 2026-12-12 第一百零六次（先讀 這一節）— 計畫＋判斷＋還沒做 `review2/2026-12-12_第一百零六次_計畫.md`
+| 老師 | 做法 |
+|---|---|
+| 3 例句 每 個 英文 字 正下方 中文 | `_build.js` `gloss()`／`zOf()`：want／to／be ＝ 想／要／當；正在 做 的 事 每 個 字 ＝ `_dream.js` `AW`（playing ＝ 打／踢／玩 看 句子）；地點 ＝ `PW`（in／the／park ＝ 在／這座／公園）；只有 taking care of 一塊 ＝ 照顧（片語 動詞）。AW、PW 字數 對不上 ＝ build 失敗 |
+| 4 st 的 t ＝ ㄉ | **只有 這個 網站**：`_build.js` 第一行 `require('../lesson/_zy.js').OPT.stD = true`（別 的 網站 照舊 ㄊ）|
+| 5 astronaut | `lesson/_zy.js`：`a:AA u:-`（a ＝ ㄚ／KK ɑ／IPA ɑː、u 灰）——全站 一樣 |
+| 6(8) I’m singing. | singer 的 act ＝ singing（唱歌）；新 語音 已 做（聽寫 驗證）|
+| 6(9) 地點 真實 照片 | `_places.py`（Pexels 15 張＋NASA 太空 1 張，一張 一張 看過）➜ `ph/pl_<地點>_w.jpg`、`_s.jpg`、`ph/places.json`；`_dream.js` P[k][3] ＝ 照片、P[k][4] ＝ 出處；拉霸機 第 2 格、寫 短文 ③ 地點 卡 都 有 照片 |
+| 2 文字 | 成果秀 下面「🎬 你 的 夢想 電影：你 的 名字 和 句子 一句 一句 出來，唸 給 你 聽」；特效「🪄 分數 愈 高，解鎖 的 特效 愈 多（🎤 錄音 做好 以後 ＝ 打字＋錄音 合起來 算）」|
+| 還沒做 | 前 30 名 職業、地點 ≧ 10、國家 ≧ 20、地點／國家 獨立 學習 頁、錄音、寫 前 秒懂 動畫、3D 特效 優雅 版、照片 換 最 帥 最 美（計畫 檔 第四、五節）|
+量測 `node dream/_verify_106.js`（44 項）＋`node dream/_verify.js`＋`node lesson/_verify.js dream`、`dream/g3`。語音：`pip install sherpa-onnx==1.12.40 lameenc espeakng-loader phonemizer`。
+
 ## 一、網址
 
 | 頁 | 網址 |

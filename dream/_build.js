@@ -4,6 +4,7 @@
  *       dream/write.html（✍️ 寫 我 的 夢想 短文：一步 一步 點 選 ➜ 打字 ➜ 📸 照片 動畫＋🪄 3D 特效；?g=3／4）、dream/slot.html（🎰 上課 引起 動機）
  * 🔒 題目、選項 全 英文（聽 句子 選 中文 意思 例外，照 g3l3）；錯 的 選項 都 是 對 的 英文，只是 意思 不對。 */
 const fs = require('fs'), path = require('path');
+require('../lesson/_zy.js').OPT.stD = true;   /* 第一百零六次 老師 4：這個 網站 st 的 t ＝ ㄉ */
 const D = require('./_dream.js'), FL = require('../lesson/_flags.js');
 const J = x => JSON.stringify(x);
 const SH = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -15,22 +16,28 @@ function mkArt(pre) {
   D.C.forEach(c => { A['f' + c[0]] = FL.flag(c[0]).replace('<svg class="flg"', '<svg x="40" y="15" width="120" height="80"').replace(' aria-hidden="true"', '') + '<rect x="40" y="15" width="120" height="80" fill="none" stroke="#333" stroke-width="1.5"/>'; L['f' + c[0]] = '🏳 ' + c[0]; });
   return { A, L };
 }
-/* 逐字 中文（片語 一塊：want to be、playing baseball、in the park、in America）*/
+/* 逐字 中文（第一百零六次 老師 3：每 個 英文 字 正下方 ＝ 這 個 字 的 中文；只 有 taking care of 一塊 ＝ 照顧）
+ * want to be ＝ 想／要／當（合起來 讀 ＝ 想要 當）；職業 兩個 字 ＝ 各 寫 各 的；正在 做 的 事、地點 的 the ＝ 每 一句 自己 的（_dream.js AW、PW）*/
+const JW = { baseball: '棒球', soccer: '足球', basketball: '籃球', player: '選手', esports: '電競', police: '警察', officer: '人員' };
 function gloss() {
-  const GL = { i: '我', "'m": '是', a: '一位', an: '一位', 'want to be': '想要 當', ken: 'Ken', emma: 'Emma' };
-  D.JOBS.forEach(j => { GL[j.en.toLowerCase()] = j.zh.replace(/（.*）/, ''); GL[j.act.toLowerCase()] = j.actz; j.pl.forEach(p => { GL[p[0].toLowerCase()] = p[1]; }); });
-  D.C.forEach(c => { GL['in ' + c[0].toLowerCase()] = '在 ' + c[1].replace(/（.*）/, ''); });
+  const GL = { i: '我', "'m": '是', a: '一位', an: '一位', want: '想', to: '要', be: '當', ken: 'Ken', emma: 'Emma', in: '在', 'taking care of': '照顧' };
+  D.JOBS.forEach(j => { const w = j.en.split(' '); if (w.length === 1) GL[w[0].toLowerCase()] = j.zh.replace(/（.*）/, ''); else w.forEach(x => { if (!JW[x.toLowerCase()]) throw new Error('沒有 逐字 中文：' + x); GL[x.toLowerCase()] = JW[x.toLowerCase()]; }); });
+  D.C.forEach(c => { GL[c[0].toLowerCase()] = c[1].replace(/（.*）/, ''); });
   return GL;
 }
+/* 一句「I’m ___ing ＋ 地點 ＋ 國家」每 個 字 的 中文（同 一個 字 在 不同 句子 中文 不同：playing ＝ 打／踢／玩、a ＝ 一部／一個…）*/
+function zOf(j, p) { const z = { "'m": '正在' }, aw = j.act.replace('taking care of', 'taking_care_of').split(' ');
+  aw.forEach((w, k) => { if (w !== 'taking_care_of') z[w.toLowerCase()] = j.aw[k]; });
+  if (p) p[0].split(' ').forEach((w, k) => { z[w.toLowerCase()] = p[2][k]; });
+  return z; }
 const HL = { i: 'gold' };
-const ING = { z: { "'m": '正在' } };
 function build(g) {
   const dir = g === 4 ? __dirname : path.join(__dirname, 'g3'); fs.mkdirSync(dir, { recursive: true });
   const pre = g === 4 ? '' : '../';
   const GL = gloss(), Lb = require('../lesson/_lib.js')(GL, HL), R = Lb.R, ART = mkArt(pre);
   const JI = en => D.JOBS.findIndex(j => j.en === en), JO = en => D.JOBS[JI(en)];
   const r2 = j => R('{I} want to be ' + j.a + ' ' + j.en + '.'), r1 = nm => R('{I}’m ' + nm + '.');
-  const r3 = (j, p, c) => R('{I}’m ' + j.act + (p ? ' ' + p[0] : '') + (p && c && !j.nc ? ' in ' + c[0] : '') + '.', ING);
+  const r3 = (j, p, c) => R('{I}’m ' + j.act + (p ? ' ' + p[0] : '') + (p && c && !j.nc ? ' in ' + c[0] : '') + '.', { z: zOf(j, p) });
   const t3 = (j, p, c) => 'I’m ' + j.act + (p ? ' ' + p[0] : '') + (p && c && !j.nc ? ' in ' + c[0] : '') + '.';
   const z3s = j => '我 正在 ' + j.actz + '。';
   const S = [], sc = o => { S.push(o); return S.length - 1; };
@@ -91,7 +98,7 @@ function build(g) {
         fb([r3(j, p, c)], D.z3(j, p, c), c[0] + ' ＝ ' + c[1], 'f' + c[0]))); });
     /* W ✍️ 標點 */
     [['I’m Ken', '.', '我 是 Ken。'], ['I’m Emma', '.', '我 是 Emma。'], ['I want to be a doctor', '.', '我 想要 當 一位 醫生。'], ['I’m dancing on the stage', '.', '我 在 舞台 上 正在 跳舞。']].forEach(x =>
-      Q.W.push(Object.assign({ ty: 'W', ask: '✍️ Choose the mark.', q: x[0] + ' __', o3: 1, o: ['.', '?', ','] }, fb([R(x[0].replace(/^I/, '{I}') + '.', /ing/.test(x[0]) ? ING : {})], x[2], '說完 一句 ➜ 句點 .'))));
+      Q.W.push(Object.assign({ ty: 'W', ask: '✍️ Choose the mark.', q: x[0] + ' __', o3: 1, o: ['.', '?', ','] }, fb([R(x[0].replace(/^I/, '{I}') + '.', /ing/.test(x[0]) ? { z: zOf(JO('dancer'), D.P.stage) } : {})], x[2], '說完 一句 ➜ 句點 .'))));
   }
   /* G 🔓 解碼（中文 方塊 放到 英文 正下方）*/
   ['doctor', 'pilot', 'singer', 'scientist', 'teacher', 'engineer'].forEach(en => { const j = JO(en), r = r2(j), ans = r.t.filter(t => t.z).map(t => t.z);

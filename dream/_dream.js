@@ -20,7 +20,7 @@ const J = [
   ['cook', '廚師', '🍳', 'cooking noodles', '煮 麵', ['kitchen', 'restaurant']],
   ['artist', '畫家', '🎨', 'drawing a picture', '畫 一幅 圖', ['park', 'room']],
   ['cartoonist', '漫畫家', '✏️', 'drawing comics', '畫 漫畫', ['room']],
-  ['singer', '歌手', '🎤', 'singing a song', '唱 一首 歌', ['stage', 'park']],
+  ['singer', '歌手', '🎤', 'singing', '唱歌', ['stage', 'park']]  /* 第一百零六次 老師：I’m singing a song. ➜ I’m singing. */,
   ['dancer', '舞者', '💃', 'dancing', '跳舞', ['stage', 'park']],
   ['vet', '獸醫', '🐶', 'helping a sick dog', '幫助 一隻 生病 的 狗', ['ahosp']],
   ['scientist', '科學家', '🔬', 'doing an experiment', '做 一個 實驗', ['lab']],
@@ -29,15 +29,29 @@ const J = [
   ['nurse', '護理師', '🏥', 'taking care of a sick girl', '照顧 一個 生病 的 女孩', ['hospital']],
   ['engineer', '工程師', '🛠️', 'building a robot', '做 一個 機器人', ['lab']],
   ['pilot', '飛行員', '✈️', 'flying a plane', '開 飛機', ['sky'], 1]];
+/* 第一百零六次 老師 3：秒懂 動畫 例句 每 個 英文 字 正下方 ＝ 這 個 字 的 中文（逐字）。
+ * AW ＝ 正在 做 的 事 每 個 字 的 中文（taking care of ＝ 一個 片語 動詞，一塊 ＝ 照顧）；PW ＝ 地點 的 the 要 寫 的 量詞 */
+const AW = { 'playing baseball': ['打', '棒球'], 'playing soccer': ['踢', '足球'], 'playing basketball': ['打', '籃球'], 'helping sick people': ['幫助', '生病的', '人'],
+  'teaching English': ['教', '英文'], 'making a video': ['做', '一部', '影片'], 'playing video games': ['玩', '電動', '遊戲'], 'baking a cake': ['烤', '一個', '蛋糕'],
+  'cooking noodles': ['煮', '麵'], 'drawing a picture': ['畫', '一幅', '圖'], 'drawing comics': ['畫', '漫畫'], 'singing': ['唱歌'], 'dancing': ['跳舞'],
+  'helping a sick dog': ['幫助', '一隻', '生病的', '狗'], 'doing an experiment': ['做', '一個', '實驗'], 'flying a spaceship': ['開', '一艘', '太空船'], 'helping people': ['幫助', '別人'],
+  'taking care of a sick girl': ['照顧', '一個', '生病的', '女孩'], 'building a robot': ['做', '一個', '機器人'], 'flying a plane': ['開', '一架', '飛機'] };
+const PW = { park: ['在', '這座', '公園'], field: ['在', '這片', '空地'], stadium: ['在', '這座', '球場'], gym: ['在', '這間', '體育館'], hospital: ['在', '這間', '醫院'], classroom: ['在', '這間', '教室'],
+  room: ['在', '我的', '房間'], stage: ['在…上', '這個', '舞台'], bakery: ['在', '這間', '麵包店'], kitchen: ['在', '這間', '廚房'], restaurant: ['在', '這間', '餐廳'], ahosp: ['在', '這間', '動物', '醫院'],
+  lab: ['在', '這間', '實驗室'], space: ['在', '太空'], sky: ['在', '這片', '天空'], street: ['在', '這條', '街'] };
+/* 第一百零六次 老師 6(9)：地點 也 有 真實 照片（dream/_places.py ➜ ph/pl_<地點>_w.jpg，出處 ph/places.json）＝ P[k][3]、P[k][4] 出處 網址 */
+const PLC = require('./ph/places.json');
+Object.keys(P).forEach(k => { if (!PLC[k]) throw new Error('地點 沒有 照片：' + k); P[k][3] = PLC[k].f; P[k][4] = PLC[k].url; });
+Object.keys(PW).forEach(k => { if (P[k][0].split(' ').length !== PW[k].length) throw new Error('地點 逐字 中文 數 不對：' + k); P[k][2] = PW[k]; });
 /* 國家：第三、四課 🎰 拉霸機 國家（g4l34/teach/_more.js ct7）裡 選 5 個＋台灣 */
 const C = [['America', '美國'], ['Japan', '日本'], ['England', '英格蘭（英國）'], ['France', '法國'], ['Canada', '加拿大'], ['Taiwan', '台灣']];
 /* 建議 名字（老師 第九十五次：沒有 英文 名字 ＝ 點 一個 建議 的）*/
 const NB = ['Ken', 'Leo', 'Max', 'Ben', 'Sam', 'Tom', 'Jack', 'Eric', 'Ryan', 'Alex'], NG = ['Emma', 'Amy', 'Mia', 'Lily', 'Anna', 'Zoe', 'Kate', 'Ivy', 'Ella', 'Nina'];
 const CRED = require('./ph/credits.json');
 const art = en => /^[aeiou]/i.test(en) ? 'an' : 'a';
-const JOBS = J.map(x => ({ en: x[0], zh: x[1], ic: x[2], act: x[3], actz: x[4], pl: x[5].map(k => P[k]), nc: !!x[6], a: art(x[0]),
+const JOBS = J.map(x => ({ en: x[0], zh: x[1], ic: x[2], act: x[3], actz: x[4], aw: AW[x[3]], pl: x[5].map(k => P[k]), nc: !!x[6], a: art(x[0]),
   ph: (CRED[x[0]] || []).map(c => c.f), cr: CRED[x[0]] || [] }));
-JOBS.forEach(j => { if (!j.ph.length) throw new Error('沒有 照片：' + j.en); });
+JOBS.forEach(j => { if (!j.ph.length) throw new Error('沒有 照片：' + j.en); if (!j.aw || j.aw.length !== j.act.replace('taking care of', 'taking_care_of').split(' ').length) throw new Error('沒有 逐字 中文：' + j.act); });
 /* 三 句 */
 const s1 = nm => 'I’m ' + nm + '.';
 const s2 = j => 'I want to be ' + j.a + ' ' + j.en + '.';

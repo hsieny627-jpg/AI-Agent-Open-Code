@@ -7,7 +7,7 @@ const BOOK = require('../phonics/_book.js');
 const W = {
   /* 2026-12-11 第一百零五次 B 🌟 夢想 短文（dream/）要 的 字（音素 照 CMU 美式 字典；名字 照 常見 美式 唸法）*/
   want: { g: 'w:W a:AA n:N t:T', sy: 'want' }, be: { g: 'b:B e:IY', sy: 'be' }, esports: { g: 'e:IY s:S p:P o:AO r:RC t:T s:S', sy: 'e·sports' },
-  cartoonist: { g: 'c:K a:AA r:RC t:T oo:UW n:N i:IH s:S t:T', sy: 'car·too·nist' }, astronaut: { g: 'a:AE s:S t:T r:R o:AH0 n:N au:AO t:T', sy: 'as·tro·naut' },
+  cartoonist: { g: 'c:K a:AA r:RC t:T oo:UW n:N i:IH s:S t:T', sy: 'car·too·nist' }, astronaut: { g: 'a:AE s:S t:T r:R o:AH0 n:N a:AA u:- t:T', sy: 'as·tro·naut' } /* 第一百零六次 老師：au 的 u 灰（不 發音）、a ＝ ㄚ（美式 /ˈæstrəˌnɑt/，Merriam-Webster 也 列 -ˌnät）*/,
   engineer: { g: 'e:EH n:N g:JH i:AH0 n:N ee:IH r:RC', sy: 'en·gi·neer' }, sick: { g: 's:S i:IH ck:K', sy: 'sick' }, people: { g: 'p:P eo:IY p:P l:AH0+L e:-', sy: 'peo·ple' },
   teaching: { g: 't:T ea:IY ch:CH i:IH ng:NG', sy: 'tea·ching' }, making: { g: 'm:M a:EY k:K i:IH ng:NG', sy: 'ma·king' }, baking: { g: 'b:B a:EY k:K i:IH ng:NG', sy: 'ba·king' },
   cake: { g: 'c:K a:EY k:K e:-', sy: 'cake' }, doing: { g: 'd:D o:UW i:IH ng:NG', sy: 'do·ing' }, experiment: { g: 'e:IH x:K+S p:P e:EH r:R i:AH0 m:M e:AH0 n:N t:T', sy: 'ex·pe·ri·ment' },
@@ -267,6 +267,9 @@ function zy(word) {
   const g = groups(key); if (!g) return null;
   let i = 0; const out = g.map(o => { const l = w.substr(i, o.l.length); i += o.l.length; return Object.assign({}, o, { l: l.replace(/'/g, '’') }); });
   if (out.map(o => o.l).join('').replace(/’/g, "'").toLowerCase() !== lo) throw new Error('拼字 對不上：' + word + ' ' + out.map(o => o.l).join(''));
+  /* 第一百零六次（老師，只 有 🌟 我的夢想 網站 開 OPT.stD）：st 連在一起 ➜ t 的 雙語 注音 ＝ ㄉ（s 後面 的 t 不 送氣）*/
+  if (OPT.stD) out.forEach((o, k) => { const pv = out[k - 1]; if (k && /^t$/i.test(o.l) && pv && /^s$/i.test(pv.l) && o.t[0] && o.t[0].t === 'ㄊ') o.t = [Object.assign({}, o.t[0], { t: 'ㄉ' })].concat(o.t.slice(1)); });
   return out;
 }
-module.exports = { zy, W };
+const OPT = { stD: false };
+module.exports = { zy, W, OPT };

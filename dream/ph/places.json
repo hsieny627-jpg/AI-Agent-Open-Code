@@ -1,0 +1,114 @@
+{
+ "park": {
+  "f": "pl_park",
+  "id": 34962520,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/34962520/"
+ },
+ "field": {
+  "f": "pl_field",
+  "id": 22710670,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/22710670/"
+ },
+ "stadium": {
+  "f": "pl_stadium",
+  "id": 264279,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/264279/"
+ },
+ "gym": {
+  "f": "pl_gym",
+  "id": 7156048,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/7156048/"
+ },
+ "hospital": {
+  "f": "pl_hospital",
+  "id": 29948395,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/29948395/"
+ },
+ "classroom": {
+  "f": "pl_classroom",
+  "id": 36650154,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/36650154/"
+ },
+ "room": {
+  "f": "pl_room",
+  "id": 34992953,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/34992953/"
+ },
+ "stage": {
+  "f": "pl_stage",
+  "id": 17815566,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/17815566/"
+ },
+ "bakery": {
+  "f": "pl_bakery",
+  "id": 29380150,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/29380150/"
+ },
+ "kitchen": {
+  "f": "pl_kitchen",
+  "id": 6035312,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/6035312/"
+ },
+ "restaurant": {
+  "f": "pl_restaurant",
+  "id": 33948377,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/33948377/"
+ },
+ "ahosp": {
+  "f": "pl_ahosp",
+  "id": 6234618,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/6234618/"
+ },
+ "lab": {
+  "f": "pl_lab",
+  "id": 18471461,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/18471461/"
+ },
+ "sky": {
+  "f": "pl_sky",
+  "id": 33836585,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/33836585/"
+ },
+ "street": {
+  "f": "pl_street",
+  "id": 109919,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/109919/"
+ },
+ "space": {
+  "f": "pl_space",
+  "id": "iss048e046902",
+  "by": "NASA",
+  "lic": "公有領域（NASA）",
+  "url": "https://images.nasa.gov/details/iss048e046902"
+ }
+}

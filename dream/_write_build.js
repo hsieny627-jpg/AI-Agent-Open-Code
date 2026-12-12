@@ -110,7 +110,7 @@ function paint(){paintSteps();paintMy();var s=ST.step,h='';
   if(s===0){h='<div class="ask">① 你 的 英文 名字<small>✏️ 有 英文 名字 ➜ 自己 打；💡 還 沒有 ➜ 點 一個</small></div><div class="nm"><input class="en" id="nmIn" maxlength="12" placeholder="例：Amy" value="'+esc(ST.nm)+'" autocomplete="off" autocorrect="off" spellcheck="false"><button id="nmOk" style="background:#39D98A;color:#08301A;font-weight:900;padding:10px 22px;min-height:60px">✔ 好了</button></div>'+
     '<div class="nmh">👦 男生</div><div class="nmg">'+DR.NB.map(function(n){return '<button class="'+(ST.nm===n?'on':'')+'" data-nm="'+n+'">'+n+'</button>'}).join('')+'</div><div class="nmh">👧 女生</div><div class="nmg">'+DR.NG.map(function(n){return '<button class="'+(ST.nm===n?'on':'')+'" data-nm="'+n+'">'+n+'</button>'}).join('')+'</div>'}
   else if(s===1){h='<div class="ask">② 你 的 夢想 職業 是 什麼？<small>👆 點 一張（🔊 會 唸）</small></div><div class="grid">'+DR.jobs.map(function(j,i){return '<button class="card'+(ST.j===j?' on':'')+'" data-j="'+i+'"><img src="ph/'+j.ph[0]+'_w.jpg" alt="" loading="lazy"><b class="en">'+esc(j.en)+'</b><i>'+esc(j.zf)+'</i></button>'}).join('')+'</div>'}
-  else if(s===2){h='<div class="ask">③ 你 在 哪裡 '+esc(ST.j.actz)+'？<small>只 放 跟 '+esc(ST.j.zh)+' 合 的 地方</small></div><div class="grid">'+ST.j.pl.map(function(p,i){return '<button class="card'+(ST.p===p?' on':'')+'" data-p="'+i+'"><span class="ic">📍</span><b class="en">'+esc(p[0])+'</b><i>'+esc(p[1])+'</i></button>'}).join('')+'</div>'}
+  else if(s===2){h='<div class="ask">③ 你 在 哪裡 '+esc(ST.j.actz)+'？<small>只 放 跟 '+esc(ST.j.zh)+' 合 的 地方</small></div><div class="grid">'+ST.j.pl.map(function(p,i){return '<button class="card'+(ST.p===p?' on':'')+'" data-p="'+i+'">'+(p[3]?'<img src="ph/'+p[3]+'_w.jpg" alt="" loading="lazy">':'<span class="ic">📍</span>')+'<b class="en">'+esc(p[0])+'</b><i>'+esc(p[1])+'</i></button>'}).join('')+'</div>'}
   else {h='<div class="ask">④ 在 哪 一國？</div><div class="grid">'+DR.C.map(function(c,i){return '<button class="card'+(ST.c===c?' on':'')+'" data-c="'+i+'">'+c[2]+'<b class="en">in '+esc(c[0])+'</b><i>在 '+esc(c[1])+'</i></button>'}).join('')+'</div>'}
   h+='<div class="nav"><button id="nPrev"'+(s?'':' disabled')+'>⬅ 上 一步</button><button id="nNext"'+(s<stepsOf().length-1&&done(s)?'':' disabled')+'>下 一步 ➜</button></div>';
   if(allDone())h+='<button class="go" id="goType">⌨️ 開始 打字！</button>';
@@ -152,12 +152,12 @@ function reveal(){var j=ST.j,ph=j.ph[SEED%j.ph.length];hush();if(FXS){FXS();FXS=
   $('#who').textContent=ST.nm;$('#bdg').innerHTML='<span style="font-size:34px">'+j.ic+'</span>'+(ST.c?ST.c[2]:'');
   $('#cr').innerHTML='📸 Photo: <a href="'+esc(j.cr[j.ph.indexOf(ph)]||'')+'" target="_blank" rel="noopener">Pexels</a>';
   var L=$('#lines');L.innerHTML='';for(var n=0;n<NL;n++)L.innerHTML+='<div class="tgt" id="sl'+n+'">'+chHTML(n,ST)+'</div>';
-  $('#sbar').innerHTML='<button id="bAgain">🔁 再 看 一次</button><button id="bFx">🪄 3D 特效 ➜</button>';$('#bAgain').onclick=reveal;$('#bFx').onclick=fxGo;
+  $('#sbar').innerHTML='<span class="res" style="background:rgba(0,0,0,.6);border-radius:16px;padding:6px 14px">🎬 你 的 夢想 電影：你 的 名字 和 句子 一句 一句 出來，唸 給 你 聽</span><button id="bAgain">🔁 再 看 一次</button><button id="bFx">🪄 3D 特效 ➜</button>';$('#bAgain').onclick=reveal;$('#bFx').onclick=fxGo;
   var n=0;setTimeout(function nx(){if(n>=NL){setTimeout(fxGo,1600);return}var e=$('#sl'+n);if(!e||!$('#show').classList.contains('on'))return;e.classList.add('in');var k=n;say(sent(k,ST),function(){n++;setTimeout(nx,350)})},1700)}
 function fxGo(){hush();$('#lines').innerHTML='';$('#fxw').classList.add('on');var sc=ST.score||0,un=FX3.unlocked(sc);
   $('#fxl').innerHTML=FX3.LIST.map(function(x,i){return '<button data-k="'+i+'"'+(i<un?'':' disabled')+'>'+x[0]+' '+x[1]+(i<un?'':' 🔒'+x[2])+'</button>'}).join('');
   [].forEach.call(document.querySelectorAll('#fxl button'),function(b){b.onclick=function(){fxPlay(+b.getAttribute('data-k'))}});
-  $('#sbar').innerHTML='<span class="res" style="background:rgba(0,0,0,.6);border-radius:16px;padding:6px 14px">⌨️ 打字 '+sc+' 分 ➜ 解鎖 '+un+' 種 特效</span><button id="bAgain">🎬 再 看 照片 動畫</button><button id="bNew">📝 再 寫 一篇</button><button id="bOut">🏠 回 大廳</button>';
+  $('#sbar').innerHTML='<span class="res" style="background:rgba(0,0,0,.6);border-radius:16px;padding:6px 14px">🪄 分數 愈 高，解鎖 的 特效 愈 多：⌨️ 打字 '+sc+' 分 ➜ 解鎖 '+un+' 種<small style="display:block;font-size:.75em;opacity:.85">（🎤 錄音 功能 做好 以後 ＝ 打字＋錄音 合起來 算）</small></span><button id="bAgain">🎬 再 看 照片 動畫</button><button id="bNew">📝 再 寫 一篇</button><button id="bOut">🏠 回 大廳</button>';
   $('#bAgain').onclick=reveal;$('#bNew').onclick=function(){stopShow();ST.j=null;ST.p=null;ST.c=null;ST.sent=0;show('pick');go(1)};$('#bOut').onclick=function(){location.href=$('#home').href};
   fxPlay(Math.max(0,un-1))}
 function fxPlay(k){if(FXS)FXS();[].forEach.call(document.querySelectorAll('#fxl button'),function(b){b.classList.toggle('on',+b.getAttribute('data-k')===k)});
@@ -179,7 +179,7 @@ const SJS = COMMON + String.raw`
 if(G===3)$('#home').href='g3/index.html';
 var R={j:null,p:null,c:null};
 function reelHTML(k){if(k===0){var j=R.j;return j?'<img src="ph/'+j.ph[0]+'_w.jpg" alt=""><b>'+esc(j.en)+'</b><i>'+esc(j.zh)+'</i>':'<span class="ic">❓</span>'}
-  if(k===1){var p=R.p;return p?'<span class="ic">📍</span><b>'+esc(p[0])+'</b><i>'+esc(p[1])+'</i>':'<span class="ic">📍</span>'}
+  if(k===1){var p=R.p;return p?(p[3]?'<img src="ph/'+p[3]+'_w.jpg" alt="">':'<span class="ic">📍</span>')+'<b>'+esc(p[0])+'</b><i>'+esc(p[1])+'</i>':'<span class="ic">📍</span>'}
   var c=R.c;return R.j&&R.j.nc?'<span class="ic">🚀</span><i>（不用 國家）</i>':c?c[2]+'<b>in '+esc(c[0])+'</b><i>在 '+esc(c[1])+'</i>':'<span class="ic">🌍</span>'}
 var NR=G===4?3:1;function paint(){$('#reels').innerHTML=Array.apply(null,Array(NR)).map(function(x,k){return '<div class="reel" id="r'+k+'">'+reelHTML(k)+'</div>'}).join('')}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
