@@ -1,6 +1,8 @@
 # 🐾 四年級 Review 2「About My Pet」（review2/）— 規格（接手 的 Claude 先 讀完）
 
 
+## 2026-12-13 第一百一十五次（先讀）— 計畫 `review2/2026-12-13_第一百一十五次_計畫.md`：〔🔍〕回來 一直 看得到（淡 金色，點 字 ＝ 唸）；老師看板 正確率 全部／非上課 兩種；頒獎 名字 實心 金色；⚡ 結束 畫面 ＝ 本班 排行榜＋再一次（`live/_lb.js` LB.auto）；朗讀 學生 版 s.html；44 音 腳；句子 結構 I eat rice./I am Ken.。
+
 ## 2026-12-13 第一百一十四次：🔒 Review 2 先 隱藏（老師 甲，先讀 這一節）— 計畫 `2026-12-13_第一百一十四次_計畫.md`
 - `_andika.js` `R2HIDE = 1`：每 個 review2 頁（teacher、result、qr 以外）`</head>` 前 放 `<script id="r2hide">`：學生 ＝ 整頁「🔒 老師 還沒 開放」＋〔🏠 回 首頁〕（`?home=1` ＝ 回 四年級 在家複習），每 0.4 秒 停 聲音；**這台 電腦 登入 過 老師看板（localStorage t25ok）＝ 打得開**；量測 可 設 `window.__R2OPEN`。
 - 入口 拿掉：總首頁（`words/_hubfd.js`）、四年級 在家複習 `#gor2`（`sentences/_build_review.js` `R2H`）、⚡〔🧩 句子 的 秘密〕（`live/_cr_host.js`）、⚔️ r2m r2l r2s r2v（`vs/_more.js`）。
