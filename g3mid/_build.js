@@ -1445,7 +1445,7 @@ function crFlush(){if(!CR||!CR.cfg)return;if(DUO&&R&&(R.x||R.lw)&&!R.crs){try{xF
 function crProg(ok){if(!CR||!CR.cfg||CR.cfg.m!=='self'||typeof LDB==='undefined'||!SCID)return;var P=CR.pn=CR.pn||{},c=P[SCID]=P[SCID]||{n:0,ok:0};c.n++;if(ok)c.ok++;CR.n++;if(ok)CR.ok++;xPub(c)}   /* 2026-10-30 第三十四次：兩人 一台 各 算 各 的＋分數 s＋另一個 人 p（大螢幕 即時 排行榜） */
 /* 第三十八次 第 7 點：現場任務 的 分數 ＝ 正確率（答對 ÷ 已經 答 的 題數；聽力 部分 給分 照舊）*/
 function xAcc(){var Q=R&&R.Q||[];if(!Q.length)return 0;var k=0;Q.forEach(function(x){k+=x[0]?1:(+x[4]||0)});return Math.round(k/Q.length*1000)/10}
-function xPub(c){if(!CR||!CR.cfg||!SCID)return;c=c||(CR.pn||{})[SCID]||{n:0,ok:0};var o={n:c.n,ok:c.ok,g:G?G.id:'',s:R&&(R.x||R.lw)?xAcc():0};if(R&&R.lw)o.gp=R.score;if(R&&R.x&&!DUO){o.r=R.rn||1;var rh=rndRH();if(rh&&rh.length)o.rh=rh;o.okt=c.ok;(rh||[]).forEach(function(h){o.okt+=h.ok})}if(DUO)o.p=DUO.id[1-DUO.cur];XLV.prog(CR.room,CR.t,SCID,o)}
+function xPub(c){if(!CR||!CR.cfg||!SCID)return;c=c||(CR.pn||{})[SCID]||{n:0,ok:0};var o={n:c.n,ok:c.ok,g:G?G.id:'',s:R&&(R.x||R.lw)?xAcc():(c.n?Math.round(c.ok/c.n*1000)/10:0)};if(R&&R.lw)o.gp=R.score;if(R&&R.x&&!DUO){o.r=R.rn||1;var rh=rndRH();if(rh&&rh.length)o.rh=rh;o.okt=c.ok;(rh||[]).forEach(function(h){o.okt+=h.ok})}if(DUO)o.p=DUO.id[1-DUO.cur];XLV.prog(CR.room,CR.t,SCID,o)}
 /* 2026-10-30 第三十四次 第 10、12-(4) 點：老師 大螢幕 時間 到 ➜ 答了 幾題 就 送 幾題（沒 答 的 0 分；兩人 一台 兩個 人 都 送）*/
 window.xForce=function(){if(!R||!(R.x||R.lw)||R.crs||R.fz)return false;var sent=false;QID++;stopSay();try{decClose()}catch(e){}cancelAnimationFrame(TM.raf);TM.run=false;BUSY=true;$('#fb').classList.remove('on');
   var one=function(){R.fz=1;if(R.az&&R.Q.length)azPad();if(R.Q.length){var a=rec1();if(a)sent=true}xDel(R.x);xPub()};
@@ -1761,7 +1761,7 @@ ${D.FIN.ART.CSS}
 <body>
 ${CL.home(3, '../', 'school')}
 ${BODY}
-<script src="../live/fb.js"></script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8')}</script>
+<script src="../live/fb.js"></script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_lb.js'), 'utf8')}</script><script>/* 第一百一十五次：⚡ 現場任務 結束 ＝ 本班 即時 排行榜＋〔🔁 再一次〕*/LB.auto(function(){if(typeof CR==='undefined'||!CR||!CR.cfg||!CR.room)return null;var id=typeof SCID!=='undefined'?String(SCID||''):'',c=(CR.pn||{})[id];return {room:CR.room,t:CR.t,id:id,mine:id&&c?{id:id,n:c.n,ok:c.ok,s:c.n?Math.round(c.ok/c.n*1000)/10:0,gp:0}:null}});</script>
 ${AUD ? '<script src="audio/aud.js"></script><script src="audio/w/aud.js"></script>' : ''}${['rv', 'rvw'].filter(d => fs.existsSync(path.join(__dirname, 'audio', d, 'aud.js'))).map(d => '<script src="audio/' + d + '/aud.js"></script>').join('')}${['m1', 'm2'].filter(d => fs.existsSync(path.join(__dirname, 'audio', d, 'aud.js'))).map(d => '<script src="audio/' + d + '/aud.js"></script>').join('')}
 <script>${BORROWJS}</script>
 <script>${JS}</script>

@@ -32,4 +32,12 @@ var LB=(function(){
     function go(){if(stop||!document.body.contains(w))return;var D=DB();if(!D||!D.get||!o.room){setTimeout(go,2000);return}
       D.get('rooms/'+o.room+'/crp').then(function(v){if(!stop&&document.body.contains(w)){var a=rows(v,o);if(o.mine&&!a.some(function(x){return x.id===String(o.id)}))a=rows(v,o).concat([o.mine]).sort(function(p,q){return q.s-p.s||q.ok-p.ok||q.gp-p.gp});paint(w,a,o)}},function(){}).then(function(){setTimeout(go,2000)},function(){setTimeout(go,2000)})}
     go();return w}
-  return {show:show,rows:rows}})();
+  /* 2026-12-13 第一百一十五次（老師 順序 第 1 件）：⚡ 現場任務 的 其他 學習 遊戲（三、四年級 期中／期末 的 每 一種 遊戲、25／50 題、兩人 一台）
+     結束 畫面 一 出現〔再玩一次／再 挑戰 一次〕＋〔換 一個 遊戲／回 大廳〕➜ 等 錯題 聽完（按鈕 解鎖）➜ 那 兩顆 藏 起來，換 成 本班 即時 排行榜＋〔🔁 再一次〕（＝ 原本 的「再 玩」）。
+     get() ＝ 現在 是 現場任務 就 回 {room,t,id,mine}，不是 ＝ null（平常 在家 照舊）。 */
+  var RA=/再\s*玩\s*一\s*次|再\s*挑戰\s*一\s*次|再\s*玩\s*一\s*回/,RH=/換\s*一\s*個\s*遊戲|回\s*大廳|換\s*遊戲|玩\s*其他\s*遊戲/;
+  function auto(get){setInterval(function(){var o=get&&get();if(!o)return;var L=document.querySelectorAll('button');for(var i=0;i<L.length;i++){var b=L[i];
+      if(!b.offsetParent||b.closest('.lbw')||b.getAttribute('data-lbx')||!RA.test(b.textContent))continue;var g=b.parentNode;if(!g)continue;
+      var hub=[].filter.call(g.querySelectorAll('button'),function(x){return RH.test(x.textContent)});if(!hub.length)continue;if(b.disabled)continue;
+      b.setAttribute('data-lbx','1');g.style.display='none';var bb=b;o.again=function(){bb.removeAttribute('data-lbx');g.style.display='';bb.click()};show(g.parentNode,o)}},700)}
+  return {show:show,rows:rows,auto:auto}})();
