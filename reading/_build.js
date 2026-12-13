@@ -154,6 +154,16 @@ lobby();
  *   學生 版 s.html   ＝ 暫時 拿掉 注音 切換（只 留〔中文〕）和〔🔍〕 */
 const ZW = require('../lesson/_wpzoom.js')([3, 4].map(g => S[g].segs.map(x => String(x.en || x[0] || '').replace(/\*/g, '')).join(' ')).join(' '), '../phonics/au/',
   { sel: '.wl .w', w: 'function(t){var w=t.querySelector(".wt");return w?w.textContent.replace(/[“”"]/g,""):""}', zh: 'function(t){var z=t.querySelector(".wg");return z?z.textContent.trim():""}', ic: 'function(){return ""}' });
+/* 2026-12-13 第一百一十六次（老師：點〔🔍〕進 秒懂 頁 聽不到 單字 的 聲音）：朗讀 頁 原本 沒有 window.say ➜ 秒懂 頁 唸 不 出來。
+ * 教師 版 加 一個 只 唸 單字 的 say：reading/au/w/<字>.mp3（node reading/_words_audio.js 做 的、Whisper 聽寫 核對）；沒有 檔 的 ＝ 瀏覽器 美式 語音。 */
+const WLIST = fs.readdirSync(path.join(D, 'au', 'w')).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4));
+const SAYW = `<script>/* 🔊 reading 單字 say */(function(){if(window.say)return;var HAS=${JSON.stringify(WLIST)},A=null,T=0;
+window.sayStop=function(){try{if(A)A.pause()}catch(e){}A=null;try{speechSynthesis.cancel()}catch(e){}};
+window.say=function(w,x,o){var done=(o&&o.done)||(typeof x==='function'?x:null),f=0,fin=function(){if(f)return;f=1;clearTimeout(T);done&&done()};sayStop();
+ var k=String(w||'').toLowerCase().replace(/[’']/g,'_').replace(/[^a-z_.]/g,'').replace(/[.]$/,'');
+ if(HAS.indexOf(k)>=0){var a=new Audio('au/w/'+k+'.mp3');A=a;a.onended=fin;a.onerror=fin;try{var p=a.play();if(p&&p.catch)p.catch(fin)}catch(e){fin()}}
+ else{try{var u=new SpeechSynthesisUtterance(String(w));u.lang='en-US';u.rate=.85;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}}
+ T=setTimeout(fin,3000)}})();</script>`;
 const STU = `<script>/* 學生 版 */(function(){var d=document.getElementById('rsw');if(d){var r=d.querySelector('.r2');if(r)r.remove()}MD='0';try{localStorage.setItem('rdmd','0')}catch(e){}mdA()})();</script>`;
 const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🎤 朗讀 比賽 練功 秘笈</title><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -162,7 +172,7 @@ ${SCORE}
 <script>${rd('review2/_rec.js')}</script>
 <div id="app"></div><div id="ov"></div>
 <script>${JS}</script></body></html>`;
-fs.writeFileSync(path.join(D, 'index.html'), html.replace('%ZCSS%', ZW.CSS).replace('</body></html>', ZW.HTML + '</body></html>'));
+fs.writeFileSync(path.join(D, 'index.html'), html.replace('%ZCSS%', ZW.CSS).replace('</body></html>', SAYW + ZW.HTML + '</body></html>'));
 fs.writeFileSync(path.join(D, 's.html'), html.replace('%ZCSS%', '').replace('<title>🎤 朗讀 比賽 練功 秘笈</title>', '<title>🎤 朗讀 比賽 練功 秘笈（學生 版）</title>').replace('</body></html>', STU + '</body></html>'));
 if (ZW.miss.length) console.log('🔍 查不到 的 字（沒有〔🔍〕）：' + [...new Set(ZW.miss)].join(' '));
 console.log('reading/index.html ok：三年級', S[3].segs.length, '段、四年級', S[4].segs.length, '段');

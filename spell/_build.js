@@ -122,11 +122,16 @@ function mset(){NQ=MODE==='mk'?60:20;DUR=MODE==='mk'?600000:300000}mset();
 function pool(g,t){var r=RANGES[t-1];return ITEMS.filter(function(x){return x.p>=r[0]&&x.p<=r[1]&&(g===4?x.g<=4:x.g===3)})}
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 /* 出題：第 1 次 全部 從 P5～7；第 2 次 起 12 題 從 新 的 頁、8 題 從 前面 的 頁（從 第 5 頁 開始 複習）；同 一個 英文 字 不 出 兩次 */
-function make(g,t){var r=RANGES[t-1],prev=t>1?RANGES[t-2][1]:0,P=pool(g,t),hd=function(a){a.forEach(function(x){x.k=x.d+Math.random()*3});return a.sort(function(a,b){return b.k-a.k})},nw=hd(P.filter(function(x){return x.p>prev})),old=hd(P.filter(function(x){return x.p<=prev})),
+/* 2026-12-13 第一百一十六次 老師 第 1 點：每一次 測驗 題目 必須 不同 ➜ 這台 記 每 一個 字 是 第 幾 次 出 的（spl_seen，年級＋第幾次）；
+ * 上一次 出過 的 字 ＝ 這一次 一律 不 出（字 庫 ≧ 63 個，一定 夠）；再 來 是 從來 沒 出過 的 ➜ 最 久 以前 出 的；同 一層 裡 才 照 難度。 */
+function seenGet(g,t){try{var A=JSON.parse(localStorage.getItem('spl_seen')||'{}');return A['g'+g+'t'+t]||{_n:0}}catch(e){return{_n:0}}}
+function seenPut(g,t,L){try{var A=JSON.parse(localStorage.getItem('spl_seen')||'{}'),S=A['g'+g+'t'+t]||{_n:0};S._n++;L.forEach(function(q){S[q.id]=S._n});A['g'+g+'t'+t]=S;localStorage.setItem('spl_seen',JSON.stringify(A))}catch(e){}}
+function tier(S,it){var n=S[nz(it.e[0])];return !n?0:n===S._n?9:Math.max(1,8-(S._n-n))}
+function make(g,t){var S=seenGet(g,t),r=RANGES[t-1],prev=t>1?RANGES[t-2][1]:0,P=pool(g,t),hd=function(a){a.forEach(function(x){x.k=x.d+Math.random()*3;x.tr=tier(S,x)});return a.sort(function(a,b){return a.tr-b.tr||b.k-a.k})},nw=hd(P.filter(function(x){return x.p>prev})),old=hd(P.filter(function(x){return x.p<=prev})),
   want=MODE==='mk'?0:t>1?Math.min(12,nw.length):NQ,L=[],used={};
   function take(src,n){for(var i=0;i<src.length&&n>0;i++){var it=src[i],e=it.e[Math.floor(Math.random()*it.e.length)],k=nz(e);if(used[k])continue;used[k]=1;
-    var acc=it.h?it.e.filter(function(x){return x.charAt(0).toLowerCase()===e.charAt(0).toLowerCase()}):it.e;L.push({e:e,acc:acc,z:it.z,p:it.p,h:it.h?e.charAt(0):''});n--}}
-  if(MODE==='mk'){take(shuf(nw.concat(old)),NQ);return L}take(nw,want);take(old,NQ-L.length);take(nw.slice(),NQ-L.length);return shuf(L)}   /* 先 拿 難 的（d 大）*/
+    var acc=it.h?it.e.filter(function(x){return x.charAt(0).toLowerCase()===e.charAt(0).toLowerCase()}):it.e;L.push({e:e,acc:acc,z:it.z,p:it.p,h:it.h?e.charAt(0):'',id:nz(it.e[0]),tr:it.tr});n--}}
+  if(MODE==='mk'){take(hd(nw.concat(old)),NQ);return shuf(L)}take(nw.filter(function(x){return x.tr<9}),want);take(old.filter(function(x){return x.tr<9}),NQ-L.length);take(hd(nw.concat(old)),NQ-L.length);return shuf(L)}   /* 先 拿 難 的（d 大）*/
 function hist(){try{return JSON.parse(localStorage.getItem('spl_h')||'{}')}catch(e){return{}}}
 function lobby(){document.body.classList.remove('live');var H=hist();
   $('#app').innerHTML='<div class="top"><h1>✏️ 拼字 比賽 練習</h1><span><a class="tb" href="../'+(G===3?'g3':'g4')+'-review/index.html">🏠 回 在家 複習</a> <a class="tb" href="../index.html">🏠 總首頁</a></span></div>'+
@@ -139,7 +144,7 @@ function intro(){var r=RANGES[TN-1];ov(MODE==='ty'?'⌨️':'✍️',MN[MODE][0]
 function ov(i,t,x){$('#ov').innerHTML='<div class="b"><div class="i">'+i+'</div><h2>'+t+'</h2>'+(x||'')+'</div>';$('#ov').classList.add('on')}
 function ovx(){$('#ov').classList.remove('on')}
 function count(cb){var n=3;(function s(){if(n<1){ovx();cb();return}ov(n===3?'3️⃣':n===2?'2️⃣':'1️⃣','準備…');n--;setTimeout(s,700)})()}
-function start(end0){Q={L:make(G,TN),i:0,res:[],t0:Date.now(),end:end0||Date.now()+DUR,typ:'',qt:Date.now(),done:0,sent:0};
+function start(end0){var L0=make(G,TN);seenPut(G,TN,L0);Q={L:L0,i:0,res:[],t0:Date.now(),end:end0||Date.now()+DUR,typ:'',qt:Date.now(),done:0,sent:0};
   $('#app').innerHTML='<div id="qz" class="on"><div class="bar"><span>'+(LIVE?'⚡ ':'')+esc(tName(G,TN))+'</span><span class="tm" id="tm"></span></div><div class="bar"><span id="qn"></span><div class="prog"><i id="pb"></i></div><span id="okn"></span></div>'+
   '<div class="zh" id="zh"></div><div class="pg" id="pg"></div><div class="ans en" id="ans"></div><div class="hint" id="hint"></div><div class="fb" id="fb"></div><div class="kb" id="kb"></div></div><div id="res"></div>';
   if(MODE!=='ty'){$('#ans').outerHTML='<div class="wline" id="ans"></div>';$('#kb').outerHTML='<div class="padw" id="padw"></div><div class="wbtn"><button class="go" data-k="ok">✅ 寫完 了</button>'+(MODE==='mk'?'<button class="sk" data-k="skip">⏭ 下一題</button>':'')+'</div>';PAD=new Pad($('#padw'))}
@@ -260,7 +265,7 @@ function boot(){if(!LIVE){lobby();if(TN)scGateX(intro);return}
   document.body.classList.add('live','crm');G=+LIVE[1].charAt(1)===3?3:4;
   var go=function(){var D=LDBX();if(!D){ov('📶','現場任務 還沒 開');return}ov('⏳','等 老師 開始〔✏️ 拼字 比賽〕…');D.poll('rooms/'+LP.room+'/cr',900,lvOn)};
   setTimeout(function(){if(typeof SCON!=='undefined'&&SCON&&!scMe()&&typeof scLogin==='function'&&!window.__SPNOLOGIN){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();go()});return}go()},0)}
-window.__SPL={wJudge:wJudge,wKey:wKey,PAD:function(){return PAD},mode:function(m){MODE=m;mset()},make:make,pool:pool,ITEMS:ITEMS,Q:function(){return Q},key:key,finish:finish,lvOn:lvOn,LP:LP,score:score};
+window.__SPL={wJudge:wJudge,wKey:wKey,PAD:function(){return PAD},mode:function(m){MODE=m;mset()},make:make,seenPut:seenPut,pool:pool,ITEMS:ITEMS,Q:function(){return Q},key:key,finish:finish,lvOn:lvOn,LP:LP,score:score};
 boot();
 `;
 

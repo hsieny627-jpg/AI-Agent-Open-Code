@@ -13,6 +13,10 @@ const VP = [[1180, 820], [820, 1180], [1920, 1080]]; let F = [], n = 0; const ck
       if (g === 3) { const ok = await p.evaluate(L => L.every(x => __SPL.ITEMS.some(i => i.e.indexOf(x.e) >= 0 && i.g === 3)), L); ck(ok, T + '三年級 只有 3 年級 的 字'); }
       if (t > 1) ck(L.filter(x => x.p <= [7, 9, 11, 13][t - 2]).length >= 6, T + g + '-' + t + ' 有 複習 前面 的 頁');
       ck(L.every(x => !x.h || x.acc.every(a => a[0].toLowerCase() === x.h.toLowerCase())), T + '提示 字母 對'); }
+    /* 2026-12-13 第一百一十六次：每一次 題目 不同（連 做 6 次：跟 上一次 0 個 一樣；三種 答法 都 量）*/
+    if (w === 1180) for (const m of ['ty', 'wr']) for (const g of [3, 4]) for (let t = 1; t <= 5; t++) { const r = await p.evaluate(([m, g, t]) => { __SPL.mode(m); localStorage.removeItem('spl_seen'); let last = null, worst = 0, all = new Set(), n = 0; for (let k = 0; k < 6; k++) { const L = __SPL.make(g, t); __SPL.seenPut(g, t, L); const ids = L.map(x => x.id); if (last) worst = Math.max(worst, ids.filter(x => last.includes(x)).length); ids.forEach(x => all.add(x)); last = ids; } __SPL.mode('ty'); return [worst, all.size]; }, [m, g, t]);
+      ck(r[0] === 0, T + m + ' ' + g + '-' + t + ' 跟 上一次 一樣 的 題：' + r[0]); ck(r[1] >= 60, T + m + ' ' + g + '-' + t + ' 6 次 出過 的 字 ≧ 60：' + r[1]); }
+    await p.evaluate(() => localStorage.removeItem('spl_seen'));
     await p.click('.card[data-t="2"]'); await p.waitForTimeout(300);
     ck(await p.isVisible('#go'), T + '開始 按鈕'); await p.click('#go'); await p.waitForTimeout(2600);
     ck(await p.isVisible('#zh'), T + '題目 出來'); ck(await p.evaluate(() => !document.querySelector('audio')), T + '測驗 中 沒有 聲音');
@@ -23,7 +27,7 @@ const VP = [[1180, 820], [820, 1180], [1920, 1080]]; let F = [], n = 0; const ck
       for (const c of ans.toLowerCase().slice(start)) await p.evaluate(c => __SPL.key(c === ' ' || c === '-' || c === "'" ? ' ' : c), c);
       await p.evaluate(() => __SPL.key('ok')); await p.waitForTimeout(i % 4 === 3 ? 1900 : 700); }
     const s = await p.evaluate(() => __SPL.score()); ck(s.ok === 15 && s.acc === 75, T + '計分 15/20＝75%：' + JSON.stringify(s));
-    ck(await p.isVisible('#res.on'), T + '結果 頁'); ck(await p.$$eval('.wc', a => a.length) === 5, T + '錯題 5 張'); ck(await p.$$eval('.wc', a => a.every(c => c.querySelectorAll('.dg .t').length >= 2)), T + '錯題 字母 對齊 方塊（Q4 樣品）'); if (!global.__shot) { global.__shot = 1; await p.screenshot({ path: '/tmp/claude-0/s/136210516149/scratchpad/sp.png' }); }
+    ck(await p.isVisible('#res.on'), T + '結果 頁'); ck(await p.$$eval('.wc', a => a.length) === 5, T + '錯題 5 張'); ck(await p.$$eval('.wc', a => a.every(c => c.querySelectorAll('.dg .t').length >= 2)), T + '錯題 字母 對齊 方塊（Q4 樣品）'); if (!global.__shot) { global.__shot = 1; await p.screenshot({ path: '/tmp/claude-0/s/948657905588/scratchpad/sp.png' }); }
     ck(await p.$eval('#again', e => e.disabled), T + '錯題 聽完 前 鎖住');
     const ov = await p.evaluate(() => [...document.querySelectorAll('#res *')].filter(e => e.getBoundingClientRect().right > innerWidth + 2).length); ck(ov === 0, T + '結果 頁 不 超出');
     await p.close(); }

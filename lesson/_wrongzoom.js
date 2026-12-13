@@ -50,9 +50,10 @@ function inject(html, outFile) {
   if (!LIST) LIST = Object.keys(words());
   if (html.indexOf('/* 🔍 lesson/_wrongzoom.js */') >= 0) return html;
   const dir = path.dirname(outFile), rel = p => path.relative(dir, p).split(path.sep).join('/');
-  const css = '<style>.wrz{position:absolute;z-index:8;top:0;right:0;transform:translate(40%,-45%);width:34px;height:34px;min-width:34px;padding:0;border:0;border-radius:50%;' +
-    'background:rgba(255,210,74,.92);color:#2A1D00;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3);animation:wrzIn .25s ease-out;-webkit-tap-highlight-color:transparent}' +
-    '.wrz svg{width:58%;height:58%;pointer-events:none}@keyframes wrzIn{from{transform:translate(40%,-45%) scale(.3);opacity:0}}' +
+  /* 2026-12-13 第一百一十六次（老師：〔🔍〕很 小、很 淡，嚴禁 干擾）：看得到 的 只有 約 15px 很 淡 的 金色 小 圓；點 的 範圍 30px 透明 */
+  const css = '<style>.wrz{position:absolute;z-index:8;top:0;right:0;transform:translate(44%,-48%);width:30px;height:30px;min-width:30px;padding:0;border:0;border-radius:50%;' +
+    'background:transparent;color:rgba(150,100,0,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;animation:wrzIn .25s ease-out;-webkit-tap-highlight-color:transparent}' +
+    '.wrz svg{width:11px;height:11px;padding:2px;box-sizing:content-box;border-radius:50%;background:rgba(255,210,74,.16);pointer-events:none}.wrz:active svg{background:rgba(255,210,74,.6)}@keyframes wrzIn{from{opacity:0}}' +
     (html.indexOf('/* 🔍 lesson/_wpop.js */') >= 0 ? '' : WP.CSS) + '</style>';
   const pop = html.indexOf('/* 🔍 lesson/_wpop.js */') >= 0 ? '' : '<script>window.WPZOOM=1;</script>' + WP.html(rel(path.join(ROOT, 'phonics', 'au')) + '/');
   const js = '<script>/* 🔍 lesson/_wrongzoom.js */(' + JS.toString() + ')(' + JSON.stringify(SEL) + ',' + JSON.stringify(LIST) + ',' + JSON.stringify(rel(path.join(__dirname, '_zyall.js'))) + ');</script>';

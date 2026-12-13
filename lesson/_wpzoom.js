@@ -16,12 +16,14 @@ module.exports = function (texts, base, o) {
   [].concat(texts).forEach(t => split(t).forEach(w => { if (!add(w)) { miss.push(w); MISS.add(w.toLowerCase()); } }));
   /* 第一百一十五次（老師：太 淡 ＝ 完全 不見）➜ 一直 看得到 的 淡 金色 小 圓（第九十七次 很 淡 的 灰色 已 取消）（看得到 圖 約 18px、不 搶 眼）；
      手指 點 的 範圍 32px（透明）；學生 點 字（唸）以後 這 個 字 的〔🔍〕才 亮 起來 4 秒（金色）＝ 想 知道 更多 的 人 馬上 找得到 */
+  /* 2026-12-13 第一百一十六次（老師：〔🔍〕圖案 太 大；淡 金色 小 圓圈 必須 很 小、顏色 必須 很 淡，嚴禁 視覺 干擾、嚴禁 讓 單字 重點 失焦）
+     ➜ 看得到 的 只有 一個 約 15px 的 很 淡 的 金色 小 圓（底 透明度 .12、放大鏡 線 .38）；手指 點 的 範圍 還是 30px（透明、看不到）；點 字 以後 才 亮 一點 4 秒 */
   const CSS = WP.CSS +
-    '.wpz{position:absolute;z-index:6;top:0;right:0;transform:translate(62%,-55%);width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:50%;' +
-    'border:0;background:rgba(255,210,74,.30);color:#B07800;opacity:1;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;font-family:inherit;transition:opacity .25s,color .25s,background .25s;-webkit-tap-highlight-color:transparent}' +
-    '.wpz svg{width:56%;height:56%;display:block;pointer-events:none}' +
-    '.wpz.on{opacity:1;color:#2A1D00;background:rgba(255,210,74,.92)}' +
-    '.wpz:active{opacity:1;color:#F2B200}.wpzh{position:relative}' + (o.css || '');
+    '.wpz{position:absolute;z-index:6;top:0;right:0;transform:translate(60%,-56%);width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border-radius:50%;' +
+    'border:0;background:transparent;color:rgba(176,120,0,.38);opacity:1;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;font-family:inherit;transition:color .25s;-webkit-tap-highlight-color:transparent}' +
+    '.wpz svg{width:37%;height:37%;padding:2px;box-sizing:content-box;border-radius:50%;background:rgba(255,210,74,.12);display:block;pointer-events:none;transition:background .25s}' +
+    '.wpz.on{color:rgba(138,94,0,.85)}.wpz.on svg{background:rgba(255,210,74,.5)}' +
+    '.wpz:active svg{background:rgba(255,210,74,.6)}.wpzh{position:relative}' + (o.css || '');
   const JS = function (SEL, WF, ZF, IF, HIT) {
     window.WPZOOM = 1; var Z = window.ZYMAP || {};
     var ok = function (w) { var p = String(w || '').replace(/’/g, "'").replace(/[.,?!]+$/g, '').split(/[\s-]+/).filter(Boolean); return p.length && p.every(function (x) { x = x.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ''); var f = function (y) { return Z[y] || Z[y.toLowerCase()]; }, m = /^(.+?)('.+)$/.exec(x); return !x || f(x) || (m && f(m[1]) && f(m[2])); }) && /[A-Za-z]/.test(w) && !/_/.test(w); };
