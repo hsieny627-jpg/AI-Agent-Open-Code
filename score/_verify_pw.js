@@ -11,15 +11,16 @@ const ROOT = path.join(__dirname, '..'), URL0 = 'https://script.test/exec';
 const E = []; let n = 0; const ck = (w, c) => { n++; if (!c) E.push(w); };
 /* ── 伺服器 ── */
 { const G = make({ TEACHER_PW: 't' }); let j = G.post({ a: 'sp', id: '30412' }); ck('伺服器：還沒 設 ＝ has false', j.ok && j.has === false);
-  ck('伺服器：格式 不對 不收', G.post({ a: 'sp', id: '30412', p: 'AB123456', set: 1 }).err === 'fmt');
-  j = G.post({ a: 'sp', id: '30412', p: 'ab123456', set: 1 }); const tk = j.tk; ck('伺服器：第一次 設', j.ok && tk);
-  ck('伺服器：登入', G.post({ a: 'sp', id: '30412', p: 'ab123456' }).tk === tk); ck('伺服器：打錯', G.post({ a: 'sp', id: '30412', p: 'ab123457' }).err === 'wrong');
+  ck('伺服器：格式 不對 不收', G.post({ a: 'sp', id: '30412', p: 'ABC1234', set: 1 }).err === 'fmt');
+  j = G.post({ a: 'sp', id: '30412', p: 'abc1234', set: 1 }); const tk = j.tk; ck('伺服器：第一次 設', j.ok && tk);
+  ck('伺服器：登入', G.post({ a: 'sp', id: '30412', p: 'abc1234' }).tk === tk); ck('伺服器：打錯', G.post({ a: 'sp', id: '30412', p: 'abc1235' }).err === 'wrong');
   const r = { id: '30412', set: 'g3u1_1-1b', name: 'x', m: 't', qs: [[1, 0, 3, 0, .5, 0]], sec: 10, src: 'home', dev: 'd', u: 'u1', t: Date.now() };
   ck('伺服器：沒 通行證 的 成績 不收', G.post({ a: 'rec', r }).err === 'spk'); ck('伺服器：通行證 對 ＝ 收', G.post({ a: 'rec', r: Object.assign({}, r, { k: tk }) }).saved);
   ck('伺服器：買東西 沒 通行證 不收', G.post({ a: 'rpg', id: '30412', op: 'eq', item: 'x' }).err === 'spk');
-  ck('伺服器：老師 看 密碼', G.post({ a: 'spl', pw: 't', id: '30412' }).p === 'ab123456'); ck('伺服器：老師 密碼 錯 看不到', G.post({ a: 'spl', pw: 'x', id: '30412' }).err === 'pw');
+  ck('伺服器：老師 看 密碼', G.post({ a: 'spl', pw: 't', id: '30412' }).p === 'abc1234'); ck('伺服器：老師 密碼 錯 看不到', G.post({ a: 'spl', pw: 'x', id: '30412' }).err === 'pw');
   ck('伺服器：老師 清除', G.post({ a: 'spr', pw: 't', id: '30412' }).ok && G.post({ a: 'sp', id: '30412' }).has === false);
-  G.post({ a: 'sp', id: '30413', p: 'ab111111', set: 1 }); for (let i = 0; i < 8; i++) G.post({ a: 'sp', id: '30413', p: 'zz000000' }); ck('伺服器：打錯 8 次 鎖', G.post({ a: 'sp', id: '30413', p: 'zz000000' }).err === 'lock');
+  ck('第一百一十三次：舊 8 碼 格式 不收', G.post({ a: 'sp', id: '30414', p: 'ab123456', set: 1 }).err === 'fmt'); ck('第一百一十三次：伺服器 告訴 平板 新 格式 f:7', G.post({ a: 'sp', id: '30414' }).f === 7);
+  G.post({ a: 'sp', id: '30413', p: 'abc1111', set: 1 }); for (let i = 0; i < 8; i++) G.post({ a: 'sp', id: '30413', p: 'zzz0000' }); ck('伺服器：打錯 8 次 鎖', G.post({ a: 'sp', id: '30413', p: 'zzz0000' }).err === 'lock');
   ck('伺服器：沒 設 密碼 的 人 照收（舊 平板）', G.post({ a: 'rec', r: Object.assign({}, r, { id: '30414', u: 'u9' }) }).saved); }
 /* ── 網頁 ── */
 let HTTP = '';
@@ -44,13 +45,13 @@ const pwState = p => p.evaluate(() => { const c = document.getElementById('scPwC
     await p.click('#scBarIn'); await p.waitForTimeout(300);
     for (const k of '30412') await p.click('.sckey button[data-k="' + k + '"]'); await p.click('.sckey button[data-k="ok"]'); await p.waitForTimeout(1300);
     let s = await pwState(p); ck(tag + ' 5 碼 以後 有 密碼 頁', !!s);
-    if (s) { ck(tag + ' 第一次 ＝ 設 密碼：' + s.t, /第一次/.test(s.t)); ck(tag + ' 粉紅 2 格＋藍 6 格 ' + s.cells, s.cells === 'llddddddd'.slice(0, 2) + 'dddddd');
-      ck(tag + ' 動畫 範例 8 個 字', s.ex === 8); ck(tag + ' 先 字母 鍵盤', s.letters && s.nk >= 26); ck(tag + ' 按鈕 ≧ 48px（' + s.small + ' 個 太小）', !s.small);
+    if (s) { ck(tag + ' 第一次 ＝ 設 密碼：' + s.t, /第一次/.test(s.t)); ck(tag + ' 第一百一十三次：粉紅 3 格＋藍 4 格 ' + s.cells, s.cells === 'llldddd');
+      ck(tag + ' 動畫 範例 7 個 字', s.ex === 7); ck(tag + ' 先 字母 鍵盤', s.letters && s.nk >= 26); ck(tag + ' 按鈕 ≧ 48px（' + s.small + ' 個 太小）', !s.small);
       ck(tag + ' 密碼 頁 放得下', !s.out); ck(tag + ' 不 左右 捲', s.ox <= 1);
-      await typeP(p, 'ab'); s = await pwState(p); ck(tag + ' 第三十八次 4-(1)：打 的 時候 看不到 字（●●）', await p.evaluate(() => document.getElementById('scPwC').textContent === '●●')); ck(tag + ' 2 個 字母 以後 ＝ 數字 鍵盤', !s.letters && s.nk >= 12); ck(tag + ' 數字 鍵盤 按鈕 ≧ 48px', !s.small); ck(tag + ' 數字 鍵盤 放得下', !s.out);
-      await typeP(p, '123456'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(200); s = await pwState(p); ck(tag + ' 再 打 一次：' + s.t, /再 打 一次/.test(s.t));
-      await typeP(p, 'ab123457'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(200); s = await pwState(p); ck(tag + ' 兩次 不一樣 ＝ 重設：' + s.m, /不一樣/.test(s.m) && /第一次/.test(s.t));
-      await typeP(p, 'ab123456'); await p.click('#scPwK button[data-p="ok"]'); await typeP(p, 'ab123456'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(1400);
+      await typeP(p, 'abc'); s = await pwState(p); ck(tag + ' 第三十八次 4-(1)：打 的 時候 看不到 字（●●●）', await p.evaluate(() => document.getElementById('scPwC').textContent === '●●●')); ck(tag + ' 3 個 字母 以後 ＝ 數字 鍵盤', !s.letters && s.nk >= 12); ck(tag + ' 數字 鍵盤 按鈕 ≧ 48px', !s.small); ck(tag + ' 數字 鍵盤 放得下', !s.out);
+      await typeP(p, '1234'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(200); s = await pwState(p); ck(tag + ' 再 打 一次：' + s.t, /再 打 一次/.test(s.t));
+      await typeP(p, 'abc1235'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(200); s = await pwState(p); ck(tag + ' 兩次 不一樣 ＝ 重設：' + s.m, /不一樣/.test(s.m) && /第一次/.test(s.t));
+      await typeP(p, 'abc1234'); await p.click('#scPwK button[data-p="ok"]'); await typeP(p, 'abc1234'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(1400);
       /* 2026-10-31 第三十五次 第 12 點：設好 ＝ 一定 先 勾「我為自己的密碼：記憶和負責。」 */
       { const v = await p.evaluate(() => { const b = document.getElementById('scVowB'), l = document.getElementById('scVowL'); return b && l ? { dis: b.disabled, t: l.textContent, id: window.SCID || '', fs: parseFloat(getComputedStyle(l).fontSize), bh: b.getBoundingClientRect().height, ov: document.getElementById('scovb').scrollHeight - document.getElementById('scovb').clientHeight } : null; });
         ck(tag + ' 設好 密碼 ＝ 先 勾 才 進得去 ' + JSON.stringify(v), v && v.dis && v.t.replace(/^👉/, '') === '我會為自己的密碼記憶和負責。' && !v.id && v.fs >= 24 && v.bh >= 56);
@@ -59,13 +60,13 @@ const pwState = p => p.evaluate(() => { const c = document.getElementById('scPwC
         /* 2026-11-01 第三十八次 第 4-(3) 點：勾了 按 ➜ 獨立 一頁「你很棒！」*/ ck(tag + ' 勾了 按 ＝「你很棒！」那一頁', await p.evaluate(() => /你很棒！/.test((document.querySelector('.vgood') || {}).textContent || '') && !/謝謝你/.test(document.body.innerText)));
         await p.waitForTimeout(2200); }
       const L = await p.evaluate(() => ({ id: SCID, pk: !!sessionStorage.getItem('score_pks_30412'), rem: !!localStorage.getItem('score_pk_30412') && localStorage.getItem('score_pk_30412') !== 'null' }));
-      ck(tag + ' 設好 ＝ 登入 了 ' + JSON.stringify(L), L.id === '30412' && L.pk && !L.rem); ck(tag + ' 伺服器 存 了 密碼', G.post({ a: 'spl', pw: 't', id: '30412' }).p === 'ab123456');
+      ck(tag + ' 設好 ＝ 登入 了 ' + JSON.stringify(L), L.id === '30412' && L.pk && !L.rem); ck(tag + ' 伺服器 存 了 密碼', G.post({ a: 'spl', pw: 't', id: '30412' }).p === 'abc1234');
       /* 新 分頁（沒有 這個 分頁 的 通行證）：「這是您嗎 ✅」＝ 要 打 密碼 */
       const p2 = await ctx.newPage(); p2.on('pageerror', e => er.push(e.message)); await p2.goto(HTTP + '/g3-review/index.html'); await p2.waitForTimeout(600);
       const yb = await p2.$('#scWhoY') || await p2.$('#scBarY'); ck(tag + ' 新 分頁 問「這是您嗎」', !!yb);
       if (yb) { await yb.click(); await p2.waitForTimeout(900); s = await pwState(p2); ck(tag + ' ✅ 是 ＝ 打 密碼：' + (s && s.t), s && /打 你 的 密碼/.test(s.t));
-        await typeP(p2, 'ab999999'); await p2.click('#scPwK button[data-p="ok"]'); await p2.waitForTimeout(500); s = await pwState(p2); ck(tag + ' 打錯 ＝ 不對：' + s.m, /不對/.test(s.m));
-        await p2.click('#scRem'); await p2.keyboard.type('AB123456'); await p2.keyboard.press('Enter'); await p2.waitForTimeout(1400);   /* 第三十八次 4-(2)：實體 鍵盤 打 也 可以 */
+        await typeP(p2, 'abc9999'); await p2.click('#scPwK button[data-p="ok"]'); await p2.waitForTimeout(500); s = await pwState(p2); ck(tag + ' 打錯 ＝ 不對：' + s.m, /不對/.test(s.m));
+        await p2.click('#scRem'); await p2.keyboard.type('ABC1234'); await p2.keyboard.press('Enter'); await p2.waitForTimeout(1400);   /* 第三十八次 4-(2)：實體 鍵盤 打 也 可以 */
         /* 2026-10-31 C42 Q1 乙：每一次 登入（打對 密碼）也 要 勾「我為自己的密碼：記憶和負責。」*/
         { const v2 = await p2.evaluate(() => { const b = document.getElementById('scVowB'), h = document.querySelector('.scvow h2'); return b ? { dis: b.disabled, h: h ? h.textContent : '' } : null; });
           ck(tag + ' 打對 密碼 以後 也 要 勾 那一句（每次 登入）' + JSON.stringify(v2), v2 && v2.dis && /密碼對了/.test(v2.h)); if (v2) { await p2.click('#scVowL'); await p2.click('#scVowB'); await p2.waitForTimeout(2300); } }

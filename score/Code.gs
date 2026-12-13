@@ -416,7 +416,10 @@ var SC = (function () {
         /* 2026-11-14 第五十四次：⚔️ 左右 對戰 的 📈 進步 ＝ 跟「最近 3 次 的 平均」比 ➜ 不 限 這一週（全部 時間）最近 3 次 [💯 正確率, ⚡ 正確＋速度（raw）]；只給 自己 的 */
         h: /_vs-/.test(String(o.set)) ? all.filter(function (r) { return r.set === o.set && r.id === c.id && r.acc != null && !r.x; }).sort(function (a, b) { return a.t - b.t; }).slice(-3).map(function (r) { return [r.acc, Math.round(+r.raw || 0)]; }) : undefined };
       /* 遊戲：這個遊戲本班前 10 名（這週，每個人最好的一次：正確率，同分比總分） */
-      if (o.gt && boardsOn) out.gtop = gtop(W.filter(function (r) { return r.set === o.set && r.cls === c.cls && r.acc != null; }), c.id);
+      /* 2026-12-13 第一百一十三次 老師 Q1 乙：🏅 拼字 比賽 練習 ＝ 全年級 參賽 的 人 一起 排（不 限 這週、不 限 班）；🏆 模擬 比賽 比 拼對 題數（raw）*/
+      if (o.gt && boardsOn && /^g[34]gm_spl[wm]?-/.test(String(o.set))) { var mkS = /_splm-/.test(String(o.set));
+        out.gtop = gtop(pick(all, { g: c.g }).filter(function (r) { return r.set === o.set && r.acc != null; }).map(function (r) { return mkS ? { id: r.id, acc: +r.raw || 0, s: r.s } : r; }), c.id); out.gtop.grade = 1; }
+      else if (o.gt && boardsOn) out.gtop = gtop(W.filter(function (r) { return r.set === o.set && r.cls === c.cls && r.acc != null; }), c.id);
     }
     /* 班級長條（我幫全班）：這週各班平均正確率 */
     var cl = classes(ps, c.g, sizes || null);
@@ -751,7 +754,7 @@ function rows() {
 /* 🔑 學生 密碼（2026-10-28 第三十三次 第 4 點，老師 選 A：5 碼 ➜ 8 碼 密碼、學生 第一次 自己 設、全部 登入 都 要、忘記 ＝ 老師 一鍵 清除）
    平板 不存 密碼 本身，只存 伺服器 給 的 通行證 tk（＝ 5 碼＋密碼＋只有 伺服器 知道 的 SPSEC 算出來 的 雜湊）；送 成績、買 東西 都 要 帶 tk */
 function spMap() { var s = sheet(SPW), n = s.getLastRow(), o = {}; if (n < 2) return o;
-  s.getRange(2, 1, n - 1, 2).getValues().forEach(function (v, i) { var id = String(v[0]).replace(/\D/g, ''); if (/^\d{5}$/.test(id) && v[1] !== '') o[id] = { p: String(v[1]), r: i + 2 }; }); return o; }
+  s.getRange(2, 1, n - 1, 2).getValues().forEach(function (v, i) { var id = String(v[0]).replace(/\D/g, ''); if (/^\d{5}$/.test(id) && /^[a-z]{3}[0-9]{4}$/.test(String(v[1]))) o[id] = { p: String(v[1]), r: i + 2 }; }); return o; }   /* 2026-12-13 第一百一十三次 老師 12 乙：新 格式 7 碼（3 個 小寫 字母＋4 個 數字）；舊 的 8 碼 一列 留 在 試算表 但 不 算 ＝ 部署 好 那一刻 全部 清空，學生 下次 登入 自己 重設 */
 function spSec() { var P = PropertiesService.getScriptProperties(), k = P.getProperty('SPSEC'); if (!k) { k = Utilities.getUuid() + Utilities.getUuid(); P.setProperty('SPSEC', k); } return k; }
 function spTok(id, pw) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, id + '|' + pw + '|' + spSec())).slice(0, 24); }
 function lvpwOn(id) { var m = {}; try { m = JSON.parse(PropertiesService.getScriptProperties().getProperty('LVPW') || '{}'); } catch (x) { } return !!m[String(id).slice(0, 3)]; }   /* 2026-11-09 第四十五次 */
@@ -906,8 +909,8 @@ function doPost(e) {
   try {
     /* 🔑 學生 密碼：{a:'sp', id} ＝ 有沒有 設 過；{a:'sp', id, p} ＝ 登入；{a:'sp', id, p, set:1} ＝ 第一次 設。打錯 8 次 ＝ 鎖 10 分鐘 */
     if (o.a === 'sp') { var cs = SC.checkId(o.id); if (cs.err) return out({ err: cs.err }); var M = spMap(), me = M[cs.id], p = String(o.p || '');
-      if (!o.p) return out({ ok: true, has: !!me });
-      if (!/^[a-z]{2}[0-9]{6}$/.test(p)) return out({ err: 'fmt' });
+      if (!o.p) return out({ ok: true, has: !!me, f: 7 });   /* f:7 ＝ 新 格式（3 字母＋4 數字）；舊 伺服器 沒有 f ＝ 平板 照 舊 的 8 碼 */
+      if (!/^[a-z]{3}[0-9]{4}$/.test(p)) return out({ err: 'fmt' });
       var C = CacheService.getScriptCache(), fk = 'spf_' + cs.id, nf = +(C.get(fk) || 0); if (nf >= 8) return out({ err: 'lock' });
       if (!me) { if (!o.set) return out({ ok: true, has: false });
         var lkS = LockService.getScriptLock(); lkS.waitLock(20000); try { if (!spMap()[cs.id]) sheet(SPW).appendRow([cs.id, p, new Date()]); } finally { lkS.releaseLock(); }
