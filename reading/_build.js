@@ -149,12 +149,20 @@ function mdA(){var B=document.body;B.className=B.className.replace(/\\bmd(0|zh|k
 window.__RD={DATA:DATA,mdA:mdA,words:words,sHTML:sHTML,best:best,send:send};
 lobby();
 `;
+/* 2026-12-13 第一百一十五次（老師 第 8 點）：兩個 網址
+ *   教師 版 index.html ＝〔中文〕〔無〕〔雙語注音〕〔KK〕〔IPA〕＋每 個 字 右上角〔🔍〕（點〔🔍〕＝ 單字 發音 秒懂 頁；點 字 照舊）
+ *   學生 版 s.html   ＝ 暫時 拿掉 注音 切換（只 留〔中文〕）和〔🔍〕 */
+const ZW = require('../lesson/_wpzoom.js')([3, 4].map(g => S[g].segs.map(x => String(x.en || x[0] || '').replace(/\*/g, '')).join(' ')).join(' '), '../phonics/au/',
+  { sel: '.wl .w', w: 'function(t){var w=t.querySelector(".wt");return w?w.textContent.replace(/[“”"]/g,""):""}', zh: 'function(t){var z=t.querySelector(".wg");return z?z.textContent.trim():""}', ic: 'function(){return ""}' });
+const STU = `<script>/* 學生 版 */(function(){var d=document.getElementById('rsw');if(d){var r=d.querySelector('.r2');if(r)r.remove()}MD='0';try{localStorage.setItem('rdmd','0')}catch(e){}mdA()})();</script>`;
 const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🎤 朗讀 比賽 練功 秘笈</title><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-<style>${CSS}</style></head><body>
+<style>${CSS}%ZCSS%</style></head><body>
 ${SCORE}
 <script>${rd('review2/_rec.js')}</script>
 <div id="app"></div><div id="ov"></div>
 <script>${JS}</script></body></html>`;
-fs.writeFileSync(path.join(D, 'index.html'), html);
+fs.writeFileSync(path.join(D, 'index.html'), html.replace('%ZCSS%', ZW.CSS).replace('</body></html>', ZW.HTML + '</body></html>'));
+fs.writeFileSync(path.join(D, 's.html'), html.replace('%ZCSS%', '').replace('<title>🎤 朗讀 比賽 練功 秘笈</title>', '<title>🎤 朗讀 比賽 練功 秘笈（學生 版）</title>').replace('</body></html>', STU + '</body></html>'));
+if (ZW.miss.length) console.log('🔍 查不到 的 字（沒有〔🔍〕）：' + [...new Set(ZW.miss)].join(' '));
 console.log('reading/index.html ok：三年級', S[3].segs.length, '段、四年級', S[4].segs.length, '段');
