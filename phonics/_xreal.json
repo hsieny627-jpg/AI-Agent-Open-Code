@@ -1,0 +1,707 @@
+{
+"b-aa-lt": {
+"w": "bolt",
+"real": [
+"b",
+"oa",
+"l",
+"t"
+],
+"rule": [
+"b",
+"aa",
+"l",
+"t"
+]
+},
+"m-ae-lt": {
+"w": "malt",
+"real": [
+"m",
+"ao",
+"l",
+"t"
+],
+"rule": [
+"m",
+"ae",
+"l",
+"t"
+]
+},
+"m-ih-ld": {
+"w": "mild",
+"real": [
+"m",
+"ii",
+"l",
+"d"
+],
+"rule": [
+"m",
+"ih",
+"l",
+"d"
+]
+},
+"h-aa-lt": {
+"w": "holt",
+"real": [
+"h",
+"oa",
+"l",
+"t"
+],
+"rule": [
+"h",
+"aa",
+"l",
+"t"
+]
+},
+"w-ih-ld": {
+"w": "wild",
+"real": [
+"w",
+"ii",
+"l",
+"d"
+],
+"rule": [
+"w",
+"ih",
+"l",
+"d"
+]
+},
+"g-ih-st": {
+"w": "gist",
+"real": [
+"j",
+"ih",
+"s",
+"t"
+],
+"rule": [
+"g",
+"ih",
+"s",
+"t"
+]
+},
+"ch-ih-ld": {
+"w": "child",
+"real": [
+"ch",
+"ii",
+"l",
+"d"
+],
+"rule": [
+"ch",
+"ih",
+"l",
+"d"
+]
+},
+"sw-or-d": {
+"w": "sword",
+"real": [
+"s",
+"ao",
+"r",
+"d"
+],
+"rule": [
+"s",
+"w",
+"or",
+"d"
+]
+},
+"str-aa-l": {
+"w": "stroll",
+"real": [
+"s",
+"t",
+"r",
+"oa",
+"l"
+],
+"rule": [
+"s",
+"t",
+"r",
+"aa",
+"l"
+]
+},
+"r-uh-th": {
+"w": "ruth",
+"real": [
+"r",
+"uu",
+"th"
+],
+"rule": [
+"r",
+"uh",
+"th"
+]
+},
+"th-aa-ng": {
+"w": "thong",
+"real": [
+"th",
+"ao",
+"ng"
+],
+"rule": [
+"th",
+"aa",
+"ng"
+]
+},
+"j-ih-lt": {
+"w": "gilt",
+"real": [
+"g",
+"ih",
+"l",
+"t"
+],
+"rule": [
+"j",
+"ih",
+"l",
+"t"
+]
+},
+"k-aa-lt": {
+"w": "colt",
+"real": [
+"k",
+"oa",
+"l",
+"t"
+],
+"rule": [
+"k",
+"aa",
+"l",
+"t"
+]
+},
+"v-aa-lt": {
+"w": "volt",
+"real": [
+"v",
+"oa",
+"l",
+"t"
+],
+"rule": [
+"v",
+"aa",
+"l",
+"t"
+]
+},
+"g-eh-n": {
+"w": "gen",
+"real": [
+"j",
+"eh",
+"n"
+],
+"rule": [
+"g",
+"eh",
+"n"
+]
+},
+"h-ih-nd": {
+"w": "hind",
+"real": [
+"h",
+"ii",
+"n",
+"d"
+],
+"rule": [
+"h",
+"ih",
+"n",
+"d"
+]
+},
+"t-ae-l": {
+"w": "tall",
+"real": [
+"t",
+"ao",
+"l"
+],
+"rule": [
+"t",
+"ae",
+"l"
+]
+},
+"v-ou-s": {
+"w": "vous",
+"real": [
+"v",
+"uu"
+],
+"rule": [
+"v",
+"ou",
+"s"
+]
+},
+"ch-ii-l": {
+"w": "chile",
+"real": [
+"ch",
+"ih",
+"l",
+"ee"
+],
+"rule": [
+"ch",
+"ii",
+"l"
+]
+},
+"th-ii-n": {
+"w": "thine",
+"real": [
+"dh",
+"ii",
+"n"
+],
+"rule": [
+"th",
+"ii",
+"n"
+]
+},
+"pr-ih-ks": {
+"w": "prix",
+"real": [
+"p",
+"r",
+"ee"
+],
+"rule": [
+"p",
+"r",
+"ih",
+"k",
+"s"
+]
+},
+"st-ae-l": {
+"w": "stall",
+"real": [
+"s",
+"t",
+"ao",
+"l"
+],
+"rule": [
+"s",
+"t",
+"ae",
+"l"
+]
+},
+"h-ae-lf": {
+"w": "half",
+"real": [
+"h",
+"ae",
+"f"
+],
+"rule": [
+"h",
+"ae",
+"l",
+"f"
+]
+},
+"w-aa-lf": {
+"w": "wolf",
+"real": [
+"w",
+"oo",
+"l",
+"f"
+],
+"rule": [
+"w",
+"aa",
+"l",
+"f"
+]
+},
+"j-uh-ng": {
+"w": "jung",
+"real": [
+"y",
+"oo",
+"ng"
+],
+"rule": [
+"j",
+"uh",
+"ng"
+]
+},
+"ch-aa-ng": {
+"w": "chong",
+"real": [
+"ch",
+"ao",
+"ng"
+],
+"rule": [
+"ch",
+"aa",
+"ng"
+]
+},
+"m-oo-t": {
+"w": "moot",
+"real": [
+"m",
+"uu",
+"t"
+],
+"rule": [
+"m",
+"oo",
+"t"
+]
+},
+"t-oo-t": {
+"w": "toot",
+"real": [
+"t",
+"uu",
+"t"
+],
+"rule": [
+"t",
+"oo",
+"t"
+]
+},
+"br-oo-d": {
+"w": "brood",
+"real": [
+"b",
+"r",
+"uu",
+"d"
+],
+"rule": [
+"b",
+"r",
+"oo",
+"d"
+]
+},
+"k-ae-v": {
+"w": "cave",
+"real": [
+"k",
+"ai",
+"v"
+],
+"rule": [
+"k",
+"ae",
+"v"
+]
+},
+"d-ae-v": {
+"w": "dave",
+"real": [
+"d",
+"ai",
+"v"
+],
+"rule": [
+"d",
+"ae",
+"v"
+]
+},
+"d-ih-v": {
+"w": "dive",
+"real": [
+"d",
+"ii",
+"v"
+],
+"rule": [
+"d",
+"ih",
+"v"
+]
+},
+"f-ae-v": {
+"w": "fave",
+"real": [
+"f",
+"ai",
+"v"
+],
+"rule": [
+"f",
+"ae",
+"v"
+]
+},
+"g-ae-v": {
+"w": "gave",
+"real": [
+"g",
+"ai",
+"v"
+],
+"rule": [
+"g",
+"ae",
+"v"
+]
+},
+"h-ih-v": {
+"w": "hive",
+"real": [
+"h",
+"ii",
+"v"
+],
+"rule": [
+"h",
+"ih",
+"v"
+]
+},
+"j-ih-v": {
+"w": "jive",
+"real": [
+"j",
+"ii",
+"v"
+],
+"rule": [
+"j",
+"ih",
+"v"
+]
+},
+"n-ae-v": {
+"w": "nave",
+"real": [
+"n",
+"ai",
+"v"
+],
+"rule": [
+"n",
+"ae",
+"v"
+]
+},
+"p-ae-v": {
+"w": "pave",
+"real": [
+"p",
+"ai",
+"v"
+],
+"rule": [
+"p",
+"ae",
+"v"
+]
+},
+"r-ae-v": {
+"w": "rave",
+"real": [
+"r",
+"ai",
+"v"
+],
+"rule": [
+"r",
+"ae",
+"v"
+]
+},
+"s-ae-v": {
+"w": "save",
+"real": [
+"s",
+"ai",
+"v"
+],
+"rule": [
+"s",
+"ae",
+"v"
+]
+},
+"w-ae-v": {
+"w": "wave",
+"real": [
+"w",
+"ai",
+"v"
+],
+"rule": [
+"w",
+"ae",
+"v"
+]
+},
+"sh-ae-v": {
+"w": "shave",
+"real": [
+"sh",
+"ai",
+"v"
+],
+"rule": [
+"sh",
+"ae",
+"v"
+]
+},
+"kl-ih-v": {
+"w": "clive",
+"real": [
+"k",
+"l",
+"ii",
+"v"
+],
+"rule": [
+"k",
+"l",
+"ih",
+"v"
+]
+},
+"sl-ae-v": {
+"w": "slave",
+"real": [
+"s",
+"l",
+"ai",
+"v"
+],
+"rule": [
+"s",
+"l",
+"ae",
+"v"
+]
+},
+"br-ae-v": {
+"w": "brave",
+"real": [
+"b",
+"r",
+"ai",
+"v"
+],
+"rule": [
+"b",
+"r",
+"ae",
+"v"
+]
+},
+"kr-ae-v": {
+"w": "crave",
+"real": [
+"k",
+"r",
+"ai",
+"v"
+],
+"rule": [
+"k",
+"r",
+"ae",
+"v"
+]
+},
+"dr-ih-v": {
+"w": "drive",
+"real": [
+"d",
+"r",
+"ii",
+"v"
+],
+"rule": [
+"d",
+"r",
+"ih",
+"v"
+]
+},
+"gr-ae-v": {
+"w": "grave",
+"real": [
+"g",
+"r",
+"ai",
+"v"
+],
+"rule": [
+"g",
+"r",
+"ae",
+"v"
+]
+},
+"st-ae-v": {
+"w": "stave",
+"real": [
+"s",
+"t",
+"ai",
+"v"
+],
+"rule": [
+"s",
+"t",
+"ae",
+"v"
+]
+},
+"str-ih-v": {
+"w": "strive",
+"real": [
+"s",
+"t",
+"r",
+"ii",
+"v"
+],
+"rule": [
+"s",
+"t",
+"r",
+"ih",
+"v"
+]
+}
+}

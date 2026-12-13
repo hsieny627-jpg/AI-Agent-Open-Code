@@ -12,7 +12,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
   await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { E.push('想 連 真的：' + r.request().url().slice(0, 60)); r.abort(); });
   const errs = [], pg = async u => { const p = await ctx.newPage(); p.on('pageerror', e => errs.push(u + '：' + e.message)); await p.goto(HTTP + '/' + u); await p.waitForTimeout(400); return p; };
   /* 第一百一十三次 Q7：子＋母（sec1、sec2）在 秒懂 動畫 最 前面 */
-  { const p = await pg('phonics/map.html#map'); const k = await p.evaluate(() => PHM.SC.slice(0, 3).map(s => s.k).join()); ok(k === 'sec1,sec2,zy', tag + ' 動畫 前 三段 ' + k); await p.close(); }
+  { const p = await pg('phonics/map.html#map'); const k = await p.evaluate(() => PHM.SC.slice(0, 3).map(s => s.k).join()); ok(k === 'hh,sec1,sec2', tag + ' 動畫 前 三段 ' + k); await p.close(); }
   /* Q8：map3 聽 ➜ 拼，同 聲音 的 拼法 也 算 對 */
   { const p = await pg('phonics/map3.html'); await p.evaluate(() => { localStorage.setItem('phm_m3intro', '1'); localStorage.setItem('phm_mlv', '"a"'); localStorage.setItem('phm_m3k', '"spell"'); }); await p.reload(); await p.waitForTimeout(400);
     const r = await p.evaluate(async () => { const G = { a_e: 1, ai: 1, ay: 1, e_e: 2, ee: 2, ea: 2, o_e: 3, oa: 3, ow: 3 }; let y = null, tries = 0;

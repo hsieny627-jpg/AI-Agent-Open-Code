@@ -58,6 +58,7 @@ const CSS =
   /* 2026-12-12 第一百零八次 老師：〔🎵 音節＋重音〕＝ 母音 聲音 一個 一個 點 亮（幾 個 母音 聲音 ＝ 幾 個 音節）➜ 切開 ➜ 重音 母音 變 高 變 大（高 大 長）➜ 非重音 的 ㄜ 變 黃 ➜ 📝 練一練 3 題 */
   '#wpop.msy .wpl.nm{background:none;box-shadow:none;color:#FF6B6B}' +
   '#wpop .wpl,#wpop .wpc{transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.3,1.3),margin .45s ease,color .5s}' +
+  '#wpop.msy .wpl.sb::after{content:"";position:absolute;left:-.24em;top:.02em;bottom:-.12em;border-left:.06em dashed #9FD8FF;opacity:.9;pointer-events:none}' + /* 第一百一十三次 第 11 點：音節 之間 虛線 */
   '#wpop.msy .sb{margin-left:.42em}#wpop.msy .wpg{padding-top:.42em}' +
   '#wpop .wpl{position:relative}' +
   '#wpop .wpl.sS{transform:translateY(-.2em) scale(1.36);color:#FF4E4E;text-shadow:0 0 .12em rgba(255,90,90,.45)}' +

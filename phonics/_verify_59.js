@@ -18,7 +18,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
   const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(HTTP + '/phonics/map.html#ani'); await p.waitForTimeout(300);
   const R = await p.evaluate(async () => { const S = PHM.SC, out = {}, ix = k => S.findIndex(s => s.k === k), st = document.getElementById('stage'), Rr = e => e.getBoundingClientRect();
-    out.cv0 = ix('sec1') === 0 && ix('sec2') === 1 && ix('cv0') === 4 && ix('cvc') === 6 && ix('seg') === 7;   /* 第七十九次：秘密 ①②③ 插 在 cv0 後面 */
+    out.cv0 = ix('hh') === 0 && ix('sec1') === 1 && ix('sec2') === 2 && ix('cv0') === 5 && ix('cvc') === 7 && ix('seg') === 8;   /* 第七十九次：秘密 ①②③ 插 在 cv0 後面 */
     PHM.scPlay(ix('cv0'), 'all'); out.cv4 = st.querySelectorAll('.cvp:not(.hid2)').length === 4 && st.querySelectorAll('.abc b.v').length === 5 && st.querySelectorAll('.abc b.c').length === 21;
     PHM.scPlay(ix('cvc'), 'all'); out.modeR = !!st.querySelector('.modeb.R'); PHM.scPlay(ix('seg'), 'all'); out.modeS = !!st.querySelector('.modeb.S');
     out.allSegCap = true; out.blb = true; out.dots = true; out.lab = true;

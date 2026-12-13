@@ -7,7 +7,7 @@ const have = fs.readdirSync(path.join(D, 'au')).map(f => f.replace(/\.mp3$/, '')
 const SNDA = [], SNDM = require('./_snd.js'); SNDM.ALL.forEach(x => { SNDA.push(x.au, x.ex[1]); x.cf.forEach(k => { if (!SNDM.BY[k]) { console.error('✗ 44 音 容易 搞混 的 音 寫 錯：', x.k, k); process.exit(1); } }); }); SNDM.ZH.forEach(x => { SNDA.push(x.ex[1]); if (x.ex2) SNDA.push(x.ex2[1]); }); SNDM.ZD.forEach(x => { x.sides.forEach(y => SNDA.push(y.au, y.ex[1])); x.pool.forEach(y => SNDA.push(y[2])); });   /* 第一百一十二次 兩個 子音 專區 */
 SNDA.forEach(a => { if (have.indexOf(a) < 0) { console.error('✗ 44 音 沒有 音檔：', a); process.exit(1); } });
 const ABCAU = require('./_abc.js').A.map(x => x.au).concat(require('./_abc.js').W.map(w => w.au));   /* 2026-12-09 第九十三次：🔤 字母 的 聲音 的 az_ 字 以前 不 在 名單 ＝ 沒 聲音（insect…）*/
-const AVL = [...new Set(SNDA.concat(ABCAU))].concat(have.filter(c => /^(s_|w_|zy_|bk_|sy_|cv_)/.test(c) || /^([a-z]+|0)-(ae|eh|ih|aa|uh|ai|ee|ii|oa|uu|oo|yu|or|ou|oy|ao|ar|er)(-[a-z]+)?$/.test(c)).filter(c => SNDA.indexOf(c) < 0));   /* 第五十七次：多 ou oy ao ar er */
+const AVL = [...new Set(SNDA.concat(ABCAU))].concat(have.filter(c => /^(s_|w_|zy_|bk_|sy_|cv_|xr_)/.test(c) || /^([a-z]+|0)-(ae|eh|ih|aa|uh|ai|ee|ii|oa|uu|oo|yu|or|ou|oy|ao|ar|er)(-[a-z]+)?$/.test(c)).filter(c => SNDA.indexOf(c) < 0));   /* 第五十七次：多 ou oy ao ar er */
 const J = a => Array.isArray(a) ? a.join('') : a, C = PH.CONS, V = PH.VOW, V2 = PH2.VOW2, C2 = PH2.CONS2 || {};
 const t = (o, sup) => ({ zh: J(o.zh), sup: sup != null ? sup : (Array.isArray(o.sup) ? '' : o.sup || ''), kk: J(o.kk), ipa: J(o.ipa) });
 const TT = {};
@@ -37,7 +37,7 @@ const CL = require('../score/_client.js');
   if (dup.length) { console.error('✗ 同名 函式：', [...new Set(dup)].join(' ')); process.exit(1); } }
 let html = fs.readFileSync(path.join(D, '_map.html'), 'utf8');
 const MAPCJS = fs.readFileSync(path.join(D, '_map_combos.js'), 'utf8');
-html = html.split('/*__DATA__*/').join('var QW=' + JSON.stringify(QW) + ',TT=' + JSON.stringify(TT) + ',REALC=' + JSON.stringify(REALC) + ',XBAD=' + JSON.stringify(Object.keys(XBAD)) + ',BADC=' + JSON.stringify(require('./_map_combos.js').all().filter(x => PH2.bad2(x.code)).map(x => x.code)) + ',AVL=' + JSON.stringify(AVL) + ';')
+html = html.split('/*__DATA__*/').join('var QW=' + JSON.stringify(QW) + ',TT=' + JSON.stringify(TT) + ',REALC=' + JSON.stringify(REALC) + ',XBAD=' + JSON.stringify(Object.keys(XBAD)) + ',XREAL=' + (fs.existsSync(path.join(D, '_xreal.json')) ? fs.readFileSync(path.join(D, '_xreal.json'), 'utf8').replace(/\s+/g, '') : '{}') + ',BADC=' + JSON.stringify(require('./_map_combos.js').all().filter(x => PH2.bad2(x.code)).map(x => x.code)) + ',AVL=' + JSON.stringify(AVL) + ';')
   .split('/*__SCORE__*/').join("<script>if(/[?&]mini=1/.test(location.search))window.SCLIVE=1</script><style>" + require('../score/_round.js').css + "</style><script>" + require('../score/_round.js').js + "</script>" /* 2026-12-09 第九十一次：⚡ 等人 小遊戲 放 在 現場任務 平板 裡（mini＝不 可以 登出 平板）*/ + CL.home(0, '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>' +
     /* 2026-11-18 第六十次：〔⚡ 現場任務〕🗺️ 拼音 地圖 遊戲（Firebase 網址、讀寫、時間 到 自動 送）*/
     '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script>')

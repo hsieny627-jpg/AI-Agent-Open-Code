@@ -23,7 +23,7 @@ const VP = [[1180, 820], [820, 1180], [1920, 1080]]; let F = [], n = 0; const ck
       for (const c of ans.toLowerCase().slice(start)) await p.evaluate(c => __SPL.key(c === ' ' || c === '-' || c === "'" ? ' ' : c), c);
       await p.evaluate(() => __SPL.key('ok')); await p.waitForTimeout(i % 4 === 3 ? 1900 : 700); }
     const s = await p.evaluate(() => __SPL.score()); ck(s.ok === 15 && s.acc === 75, T + '計分 15/20＝75%：' + JSON.stringify(s));
-    ck(await p.isVisible('#res.on'), T + '結果 頁'); ck(await p.$$eval('.wc', a => a.length) === 5, T + '錯題 5 張');
+    ck(await p.isVisible('#res.on'), T + '結果 頁'); ck(await p.$$eval('.wc', a => a.length) === 5, T + '錯題 5 張'); ck(await p.$$eval('.wc', a => a.every(c => c.querySelectorAll('.dg .t').length >= 2)), T + '錯題 字母 對齊 方塊（Q4 樣品）'); if (!global.__shot) { global.__shot = 1; await p.screenshot({ path: '/tmp/claude-0/s/136210516149/scratchpad/sp.png' }); }
     ck(await p.$eval('#again', e => e.disabled), T + '錯題 聽完 前 鎖住');
     const ov = await p.evaluate(() => [...document.querySelectorAll('#res *')].filter(e => e.getBoundingClientRect().right > innerWidth + 2).length); ck(ov === 0, T + '結果 頁 不 超出');
     await p.close(); }
