@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌟 希望 力量 ｜ 老師 看 結果</title>
+<!-- hope/teacher.html — 2026-12-13 第一百一十六次：兒童 希望 量表 結果（只 有 登入 過 老師看板 的 電腦 打得開：localStorage t25ok）。
+  讀 Firebase rooms/9班/hope（沒有 姓名，只有 號碼）；一班 一張 表：號碼、日期、⚡ 動力、🛣️ 方法、總分、6 題；全班 平均；〔⬇ CSV〕。 -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B1226;color:#F4F7FF;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;padding:16px}
+h1{margin:0 0 10px;font-size:34px;color:#FFE27A}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.bar button,.bar a{min-height:56px;padding:8px 20px;border-radius:16px;border:3px solid #4D5E95;background:#16224A;color:#fff;font-size:22px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.bar button.on{background:#FFD54A;color:#2A1D00;border-color:#FFD54A}
+table{border-collapse:collapse;width:100%;font-size:22px}th,td{border:2px solid #2E3D6B;padding:8px 10px;text-align:center}th{background:#1A2650;color:#FFE27A}
+td.n{font-weight:900}.avg td{background:#12305A;font-weight:900}
+.note{font-size:20px;color:#BFD0F5;line-height:1.6;margin:12px 0}
+.lock{font-size:30px;text-align:center;margin-top:20vh}
+.ex{padding:12px 14px;border-radius:16px;background:#121C3E;border:2px solid #34477E;font-size:20px;line-height:1.6;margin-top:14px}
+</style></head><body>
+<div id="app"></div>
+<script src="../live/fb.js"></script><script src="../live/_db.js"></script>
+<script>
+var CLS=['304','307','311','402','406','409','410','400'],CUR=CLS[0],DATA={};
+function $(s){return document.querySelector(s)}
+function ok(){try{return window.__HOPET||+localStorage.getItem('t25ok')>Date.now()}catch(e){return false}}
+function d2(t){var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function rows(c){var o=DATA[c]||{},R=[];Object.keys(o).forEach(function(id){Object.keys(o[id]||{}).forEach(function(t){var r=o[id][t];if(r&&r.it)R.push(r)})});return R.sort(function(a,b){return a.id<b.id?-1:a.id>b.id?1:a.t-b.t})}
+function draw(){var R=rows(CUR),av=function(k){if(!R.length)return '–';var s=0;R.forEach(function(r){s+=r[k]});return (s/R.length).toFixed(1)};
+ $('#app').innerHTML='<h1>🌟 希望 力量（兒童 希望 量表）</h1><div class="bar">'+CLS.map(function(c){return '<button data-c="'+c+'" class="'+(c===CUR?'on':'')+'">'+c+'</button>'}).join('')+'<button id="csv">⬇ CSV</button><a href="../teacher/index.html">🏠 老師看板</a></div>'+
+ (R.length?'<table><tr><th>號碼</th><th>日期</th><th>⚡ 動力<br><small>1、3、5 題</small></th><th>🛣️ 方法<br><small>2、4、6 題</small></th><th>總分<br><small>6～36</small></th>'+[1,2,3,4,5,6].map(function(i){return '<th>'+i+'</th>'}).join('')+'<th>人數</th></tr>'+
+  R.map(function(r){return '<tr><td class="n">'+r.id.slice(3)+'</td><td>'+d2(r.t)+'</td><td>'+r.a+'</td><td>'+r.p+'</td><td class="n">'+r.s+'</td>'+r.it.map(function(x){return '<td>'+x+'</td>'}).join('')+'<td>'+(r.n===2?'👥':'🙋')+'</td></tr>'}).join('')+
+  '<tr class="avg"><td>平均</td><td>'+R.length+' 份</td><td>'+av('a')+'</td><td>'+av('p')+'</td><td>'+av('s')+'</td><td colspan="7"></td></tr></table>':'<p class="note">這 一班 還 沒有 人 做。</p>')+
+ '<div class="ex">📖 怎麼 看：每 題 1～6 分（1 從來 沒有 ➜ 6 一直 都 是）。<b>⚡ 動力</b>（agency，相信 自己 做得到）＝ 1、3、5 題；<b>🛣️ 方法</b>（pathways，想得到 辦法）＝ 2、4、6 題；總分 6～36。<br>'+
+ '出處：Snyder, C. R., Hoza, B., Pelham, W. E., Rapoff, M., et al. (1997). The development and validation of the Children’s Hope Scale. <i>Journal of Pediatric Psychology</i>, 22(3), 399–421. https://doi.org/10.1093/jpepsy/22.3.399<br>'+
+ '⚠ 中文 ＝ 本 網站 自己 翻 的，<b>不是</b> 已經 驗證 過 的 中文版；同 一個 學生 前後 比較 比較 有 意義，不要 拿來 跟 原文 研究 的 常模 比。</div>';
+ [].forEach.call(document.querySelectorAll('[data-c]'),function(b){b.onclick=function(){CUR=b.getAttribute('data-c');draw()}});
+ $('#csv').onclick=function(){var L=[['班級','座號','時間','動力','方法','總分','q1','q2','q3','q4','q5','q6','人數']];CLS.forEach(function(c){rows(c).forEach(function(r){L.push([c,r.id.slice(3),new Date(r.t).toISOString(),r.a,r.p,r.s].concat(r.it,[r.n]))})});
+  var b=new Blob(['﻿'+L.map(function(x){return x.join(',')}).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='希望力量_'+new Date().toISOString().slice(0,10)+'.csv';a.click()}}
+function load(){if(!ok()){$('#app').innerHTML='<div class="lock">🔒 只有 老師 的 電腦 打得開<br><small>請 先 在 這台 電腦 登入 老師看板</small></div>';return}
+ $('#app').innerHTML='<p class="note">⏳ 讀取 中…</p>';var n=0;CLS.forEach(function(c){LDB.get('rooms/9'+c+'/hope').then(function(v){DATA[c]=v||{}},function(){DATA[c]={}}).then(function(){if(++n===CLS.length)draw()})})}
+window.__HOPEDRAW=function(d){DATA=d;draw()};
+load();
+</script></body></html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🌟 我的 希望 力量</title>
+<!-- hope/index.html — 2026-12-13 第一百一十六次（老師 回答 第一百一十五次 Q1 甲、Q2 甲）
+  Q1 甲：把「選 動物 看 力量」（沒有 研究 證明 準）換 成 真的 量表 ＝ 兒童 希望 量表 Children’s Hope Scale 6 題（Snyder 等 1997，給 8～16 歲 編 的）。
+  Q2 甲：可以 一個 人 一台，也 可以 兩 人 一台 左右 兩半（各自 作答；點 了 只 亮 一下 就 換 下一題 ＝ 旁邊 的 人 看不到 選 什麼；中間 一條 隔板）。
+  只 放 ⚡ 現場任務（第一百一十四次 老師 乙）：大螢幕 資料夾〔🌟 希望 力量〕秀 QR／網址。結果 只 寫 正向（沒有「低」「不好」）。
+  資料：Firebase rooms/9班/hope/座號/時間（沒有 姓名）；老師 看 hope/teacher.html（登入 過 老師看板 的 電腦）。量測 node hope/_verify.js -->
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 0,#21386B,#0A1024 72%);color:#F5F8FF;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.en{font-family:Andika,"Noto Sans TC",sans-serif}
+#app{height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;flex:0 0 auto}
+.top h1{margin:0;font-size:clamp(26px,3.6vh,38px);color:#FFE27A}
+.tb{min-height:54px;padding:8px 18px;border-radius:999px;border:3px solid #5D74B8;background:#16224A;color:#fff;font-size:22px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:12px 18px;text-align:center;min-height:0}
+.big{font-size:clamp(30px,4.6vh,48px);font-weight:900;line-height:1.35}
+.sub{font-size:clamp(22px,3vh,30px);color:#CFE0FF;line-height:1.5}
+.mega{min-height:84px;min-width:280px;padding:10px 34px;border-radius:24px;border:0;background:linear-gradient(135deg,#FFE07A,#FFB300);color:#2E1E00;font-size:clamp(28px,3.8vh,38px);font-weight:900;box-shadow:0 6px 0 #B07800}
+.mega:active{transform:translateY(4px);box-shadow:0 2px 0 #B07800}
+.two{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.two button{min-width:300px;min-height:180px;border-radius:28px;border:4px solid #5D74B8;background:#16224A;color:#fff;font-size:clamp(28px,3.6vh,36px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px}
+.two button span{font-size:72px;line-height:1}.two button small{font-size:22px;color:#BFD0F5;font-weight:700}
+/* 秒懂 動畫（3 幕：目標 🎯 ➜ 方法 🛣️ ➜ 動力 ⚡）*/
+.scn{font-size:clamp(90px,16vh,150px);line-height:1;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.road{display:flex;align-items:center;gap:10px;font-size:clamp(46px,8vh,80px)}
+.road i{font-style:normal;animation:pop .6s both}.road i:nth-child(2){animation-delay:.35s}.road i:nth-child(3){animation-delay:.7s}.road i:nth-child(4){animation-delay:1.05s}.road i:nth-child(5){animation-delay:1.4s}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ctl button{min-height:64px;padding:8px 24px;border-radius:18px;border:3px solid #5D74B8;background:#16224A;color:#fff;font-size:24px;font-weight:700}
+.ctl button.go{background:linear-gradient(135deg,#FFE07A,#FFB300);color:#2E1E00;border-color:#FFB300;font-weight:900}
+.ctl button:disabled{opacity:.35}
+.dots{display:flex;gap:10px}.dots b{width:16px;height:16px;border-radius:50%;background:#33457A}.dots b.on{background:#FFD54A}
+/* 作答：左右 兩半（兩 人）或 一整 片（一 人）*/
+#pads{flex:1;display:flex;min-height:0}
+.pad{flex:1;display:flex;flex-direction:column;min-width:0;padding:10px 14px 14px;gap:10px}
+.pad+.pad{border-left:10px solid #0A1024;box-shadow:inset 6px 0 0 #3A4E86}   /* 中間 隔板 */
+.who{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;color:#FFE27A;min-height:40px}
+.who .pg{margin-left:auto;font-size:22px;color:#BFD0F5}
+.q{flex:0 0 auto;padding:14px 16px;border-radius:22px;background:#16224A;border:3px solid #3A4E86}
+.q b{display:block;font-size:clamp(26px,3.6vh,36px);line-height:1.4}
+.q i{display:block;font-style:normal;margin-top:6px;font-size:clamp(17px,2.2vh,21px);color:#9FB4E0}
+.opts{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.opt{flex:1;min-height:56px;display:flex;align-items:center;gap:14px;padding:6px 16px;border-radius:18px;border:3px solid #3A4E86;background:#111A3A;color:#fff;font-size:clamp(22px,3vh,30px);font-weight:700;text-align:left}
+.opt .bar{display:flex;gap:4px;flex:0 0 auto}.opt .bar u{width:14px;height:26px;border-radius:5px;background:#2A3966}.opt .bar u.f{background:#FFD54A}
+.opt.hit{background:#2B3F78;border-color:#FFD54A}
+.one .opt{font-size:clamp(24px,3.2vh,32px)}
+/* 號碼 小 鍵盤（每 一半 自己 一個）*/
+.idb{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;justify-content:center}
+.idv{min-width:260px;min-height:76px;padding:6px 18px;border-radius:20px;background:#0B1130;border:4px solid #5B6FA8;font-size:48px;letter-spacing:.12em;font-weight:900;display:flex;align-items:center;justify-content:center}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(76px,96px));gap:8px}
+.kp button{min-height:64px;border-radius:16px;border:3px solid #3A4E86;background:#16224A;color:#fff;font-size:30px;font-weight:900}
+.kp button.ok{background:#1E7A4A;border-color:#39D98A}
+.msg{font-size:21px;color:#FFB0B0;min-height:30px}
+/* 結果（只 寫 正向）*/
+.res{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;align-items:stretch;text-align:left}
+.res h2{margin:0;font-size:clamp(28px,3.8vh,40px);color:#FFE27A;text-align:center}
+.rb{padding:10px 14px;border-radius:20px;background:#16224A;border:3px solid #3A4E86}
+.rb .t{font-size:clamp(23px,3vh,30px);font-weight:900;display:flex;align-items:center;gap:10px}
+.rb .t em{font-style:normal;margin-left:auto;color:#FFE27A}
+.rb .meter{height:26px;border-radius:13px;background:#0B1130;margin-top:8px;overflow:hidden}
+.rb .meter s{display:block;height:100%;width:0;border-radius:13px;background:linear-gradient(90deg,#7CF0A8,#FFD54A);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.rb p{margin:6px 0 0;font-size:clamp(19px,2.4vh,24px);color:#CFE0FF;line-height:1.45}
+.tip{padding:12px 14px;border-radius:20px;background:#0E3B27;border:3px solid #39D98A;font-size:clamp(20px,2.6vh,26px);line-height:1.5}
+.done{font-size:30px;font-weight:900;color:#7CF0A8;text-align:center}
+.wait{font-size:24px;color:#CFE0FF;text-align:center}
+</style></head><body>
+<div id="app"></div>
+<script src="../live/fb.js"></script><script src="../live/_db.js"></script>
+<script>
+/* 只寫 ES5（iPad iOS 14）。 */
+var ITEMS=[   /* Snyder 等（1997）Children’s Hope Scale：1、3、5 ＝ 動力（agency）；2、4、6 ＝ 方法（pathways）。中文 ＝ 本 網站 自己 翻 的（不是 已 驗證 的 中文版，見 hope/CLAUDE.md）*/
+ ['我 覺得 自己 做得 不錯。','I think I am doing pretty well.','a'],
+ ['對 我 最 重要 的 事，我 想得到 很多 辦法 去 得到。','I can think of many ways to get the things in life that are most important to me.','p'],
+ ['我 跟 同年紀 的 小朋友 做得 一樣 好。','I am doing just as well as other kids my age.','a'],
+ ['遇到 問題 時，我 想得出 很多 方法 解決。','When I have a problem, I can come up with lots of ways to solve it.','p'],
+ ['我 以前 做過 的 事，會 幫助 我 的 未來。','I think the things I have done in the past will help me in the future.','a'],
+ ['就算 別人 想 放棄，我 知道 我 可以 找到 方法 解決 問題。','Even when others want to quit, I know that I can find ways to solve the problem.','p']];
+var SCALE=[['從來 沒有','None of the time'],['很少','A little of the time'],['有時候','Some of the time'],['常常','A lot of the time'],['大部分 時候','Most of the time'],['一直 都 是','All of the time']];
+var ROOM=(/[?&]live=0?(\d{3})/.exec(location.search)||[])[1]||'';
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var APP=$('#app'),ST={n:1,p:[]};
+function hdr(){return '<div class="top"><h1>🌟 我 的 希望 力量</h1><span><a class="tb" href="../index.html">🏠 總首頁</a></span></div>'}
+/* ① 秒懂 動畫：希望 ＝ 🎯 目標＋🛣️ 方法＋⚡ 動力（Snyder 2002 希望 理論）；〔⏸ 暫停〕〔🔁 再一次〕〔🐢 慢〕 */
+var SC=[['🎯','希望 ＝ 心裡 有 一個 <b style="color:#FFE27A">目標</b>','例：我 想 把 英文 單字 背 起來'],
+ ['🛣️','<b style="color:#7CF0A8">方法</b>：想得到 很多 條 路','<div class="road"><i>🙂</i><i>➜</i><i>🎧</i><i>✏️</i><i>🎮</i></div>聽 字卡、寫 一寫、玩 遊戲'],
+ ['⚡','<b style="color:#FFB0E0">動力</b>：相信「我 做得到」，一直 走 下去','卡住 了 ➜ 換 一條 路 再 試'],
+ ['📝','等一下 有 <b style="color:#FFE27A">6 題</b>','<b>沒有 對 錯</b>、不 是 考試、不 算 成績<br>照 你 <b>真的</b> 的 感覺 選 就 好']];
+var AN={i:0,t:null,slow:0,pause:0};
+function intro(){AN.i=0;scene()}
+function scene(){clearTimeout(AN.t);var s=SC[AN.i];
+ APP.innerHTML=hdr()+'<div class="mid"><div class="scn">'+s[0]+'</div><div class="big">'+s[1]+'</div><div class="sub">'+s[2]+'</div><div class="dots">'+SC.map(function(x,i){return '<b class="'+(i<=AN.i?'on':'')+'"></b>'}).join('')+'</div>'+
+ '<div class="ctl"><button id="pz">'+(AN.pause?'▶ 繼續':'⏸ 暫停')+'</button><button id="rp">🔁 再一次</button><button id="sl">'+(AN.slow?'🐇 正常':'🐢 慢')+'</button><button id="nx" class="go">'+(AN.i<SC.length-1?'▶ 下一幕':'👌 懂了，開始！')+'</button></div></div>';
+ $('#pz').onclick=function(){AN.pause=!AN.pause;scene()};$('#rp').onclick=function(){AN.pause=0;intro()};$('#sl').onclick=function(){AN.slow=!AN.slow;scene()};
+ $('#nx').onclick=function(){if(AN.i<SC.length-1){AN.i++;scene()}else pick()};
+ if(!AN.pause&&AN.i<SC.length-1)AN.t=setTimeout(function(){AN.i++;scene()},AN.slow?7000:4500)}
+/* ② 一個 人 還是 兩個 人 */
+function pick(){clearTimeout(AN.t);APP.innerHTML=hdr()+'<div class="mid"><div class="big">幾 個 人 用 這 台？</div><div class="two"><button id="m1"><span>🙋</span>一個 人<small>整個 畫面 自己 用</small></button><button id="m2"><span>👥</span>兩個 人<small>左邊 一個、右邊 一個（各自 作答）</small></button></div></div>';
+ $('#m1').onclick=function(){go(1)};$('#m2').onclick=function(){go(2)}}
+function go(n){ST.n=n;ST.p=[];APP.innerHTML=hdr()+'<div id="pads" class="'+(n===1?'one':'')+'"></div>';for(var i=0;i<n;i++){var d=document.createElement('div');d.className='pad';$('#pads').appendChild(d);var P={el:d,k:i,id:'',q:0,a:[],side:n===1?'':(i===0?'⬅ 左邊':'右邊 ➡')};ST.p.push(P);idPad(P)}}
+/* ③ 每 一半 自己 打 號碼（5 碼：班級 3＋座號 2）；沒有 密碼（問卷 不 算 成績）*/
+function idPad(P){var d=P.el;d.innerHTML='<div class="who">'+(P.side?P.side+'｜':'')+'🔢 打 你 的 號碼</div><div class="idb"><div class="sub">班級＋座號（例 40612）</div><div class="idv en">'+(P.id||'&nbsp;')+'</div><div class="kp">'+[1,2,3,4,5,6,7,8,9].map(function(x){return '<button data-k="'+x+'">'+x+'</button>'}).join('')+'<button data-k="b">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">✅</button></div><div class="msg"></div></div>';
+ [].forEach.call(d.querySelectorAll('.kp button'),function(b){b.onclick=function(){var k=b.getAttribute('data-k');if(k==='b')P.id=P.id.slice(0,-1);else if(k==='ok'){if(!/^[34]\d{2}(0[1-9]|[12]\d|30)$/.test(P.id)){d.querySelector('.msg').textContent='請 打 5 個 數字（例 40612）';return}
+   if(ROOM&&P.id.slice(0,3)!==ROOM){d.querySelector('.msg').textContent='班級 不對（這 一場 是 '+ROOM+'）';return}
+   var o=ST.p.filter(function(x){return x!==P&&x.id===P.id})[0];if(o){d.querySelector('.msg').textContent='兩 個 人 號碼 不 可以 一樣';return}P.q=0;ask(P);return}else if(P.id.length<5)P.id+=k;d.querySelector('.idv').innerHTML=P.id||'&nbsp;'}})}
+/* ④ 6 題：點 一下 ＝ 亮 0.35 秒 就 換 下一題（旁邊 的 人 看不到 你 選 什麼）*/
+function ask(P){var d=P.el,it=ITEMS[P.q];
+ d.innerHTML='<div class="who">'+(P.side?P.side+'｜':'')+'<span class="en">'+P.id+'</span><span class="pg">第 '+(P.q+1)+'／6 題</span></div><div class="q"><b>'+esc(it[0])+'</b><i class="en">'+esc(it[1])+'</i></div><div class="opts">'+
+  SCALE.map(function(s,i){var u='';for(var j=0;j<6;j++)u+='<u class="'+(j<=i?'f':'')+'"></u>';return '<button class="opt" data-v="'+(i+1)+'"><span class="bar">'+u+'</span><span>'+s[0]+'</span></button>'}).join('')+'</div>';
+ [].forEach.call(d.querySelectorAll('.opt'),function(b){b.onclick=function(){if(P.lock)return;P.lock=1;b.classList.add('hit');setTimeout(function(){P.lock=0;P.a[P.q]=+b.getAttribute('data-v');P.q++;if(P.q<6)ask(P);else fin(P)},350)}})}
+function sum(a,k){var s=0;ITEMS.forEach(function(x,i){if(x[2]===k)s+=a[i]});return s}
+/* ⑤ 結果：只 寫 正向；兩 個 力量 都 有（長條 從 0 長 出來）＋一個 練習 方法 */
+function fin(P){var A=sum(P.a,'a'),Pw=sum(P.a,'p'),rec={t:Date.now(),id:P.id,it:P.a.slice(),a:A,p:Pw,s:A+Pw,n:ST.n};
+ save(rec);var d=P.el,big=A>=Pw?'a':'p';
+ d.innerHTML='<div class="who">'+(P.side?P.side+'｜':'')+'<span class="en">'+P.id+'</span><span class="pg">✔ 做完 了</span></div><div class="res"><h2>🌟 你 的 希望 力量</h2>'+
+  '<div class="rb"><div class="t">⚡ 動力（我 做得到）<em>'+A+'／18</em></div><div class="meter"><s style="--w:'+(A/18*100)+'%"></s></div>'+(big==='a'?'<p>✨ 你 的 <b>動力</b> 特別 亮！</p>':'')+'</div>'+
+  '<div class="rb"><div class="t">🛣️ 方法（我 想得到 辦法）<em>'+Pw+'／18</em></div><div class="meter"><s style="--w:'+(Pw/18*100)+'%"></s></div>'+(big==='p'?'<p>✨ 你 的 <b>方法</b> 特別 亮！</p>':'')+'</div>'+
+  '<div class="tip">💡 希望 力量 可以 練習：<br>① 定 一個 小 目標 ② 想 <b>3 種</b> 方法 ③ 卡住 了 ➜ 換 一種 再 試</div><div class="done" id="ok'+P.k+'">📮 送出 中…</div></div>';
+ setTimeout(function(){[].forEach.call(d.querySelectorAll('.meter s'),function(s){s.style.width=s.style.getPropertyValue('--w')})},80)}
+/* 存：Firebase（沒有 姓名）＋這台 也 留 一份；送 不 出去 ＝ 下次 打開 補 送 */
+function path(r){return 'rooms/9'+r.id.slice(0,3)+'/hope/'+r.id+'/'+r.t}
+function save(r){var Q=[];try{Q=JSON.parse(localStorage.getItem('hope_q')||'[]')}catch(e){}Q.push(r);try{localStorage.setItem('hope_q',JSON.stringify(Q))}catch(e){}flush()}
+function flush(){var Q=[];try{Q=JSON.parse(localStorage.getItem('hope_q')||'[]')}catch(e){}if(!Q.length)return;
+ if(!(window.LDB&&LDB.on())){mark('📶 沒有 網路（這 台 先 留著）');return}
+ Q.forEach(function(r){LDB.must('PUT',path(r),r).then(function(ok){if(!ok)return;var L=[];try{L=JSON.parse(localStorage.getItem('hope_q')||'[]')}catch(e){}L=L.filter(function(x){return !(x.t===r.t&&x.id===r.id)});try{localStorage.setItem('hope_q',JSON.stringify(L))}catch(e){}
+   ST.p.forEach(function(P){if(P.id===r.id){var e=document.getElementById('ok'+P.k);if(e)e.textContent='✅ 老師 收到 了'}})})})}
+function mark(t){[].forEach.call(document.querySelectorAll('.done'),function(e){e.textContent=t})}
+window.__HOPE={ITEMS:ITEMS,SCALE:SCALE,ST:ST,sum:sum,go:go,pick:pick};
+intro();setTimeout(flush,1500);
+</script></body></html>
