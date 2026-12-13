@@ -68,7 +68,7 @@ module.exports = function (GL, HL) {
     const tpl = fs.readFileSync(path.join(__dirname, '_page.html'), 'utf8');
     const SCORE = o.cfg.set ? require('../score/_client.js').home(+o.cfg.set.charAt(1), '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>'
       /* 2026-12-06 第七十三次：⚡ 現場任務〔📗 第三、四課 25 題 闖關〕（?live=0班）＝ 跟 期中 挑戰 一樣 的 Firebase 小 工具 */
-      + '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script>' : '';
+      + '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '..', 'live', '_lb.js'), 'utf8') + '</script>' : '';
     /* 2026-12-07 第七十七次 老師：學生 自學 版 也 有「點 英文 字 ＝ 秒懂 頁」（lesson/_wpop.js；window.ZYMAP ＝ 這 一頁 全部 的 字）*/
     const WPM = require('./_wpop.js'), ZYM = require('./_cardzy.js')([...WORDS].concat([...WORDS].flatMap(w => w.split(' ')))).MAP;
     /* 2026-12-10 第一百零二次（老師：字卡 功能 ＝ 每 個 字〔🔍〕）：跟 句型卡 一樣（第九十五次 E 乙）＝ 點 字 照舊 唸，字 右上角〔🔍〕才 打開 秒懂 頁（lesson/_wpzoom.js）*/

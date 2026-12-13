@@ -569,7 +569,7 @@ function end(){hush();rec();try{localStorage.removeItem(RUNK)}catch(e){}resumeBt
   var best=lsg('l34best_'+CFG.id)||0;if(G.sc>best)lss('l34best_'+CFG.id,G.sc);
   var W=G.wrong.map(function(k){var x=G.Q[k];return QB[x[0]][x[1]]});$('#endNote').textContent=W.length?'📒 錯題 總複習：每 一題 按 🔊 聽完，才 能 再 玩 一次':'🏆 全部 答對！太 厲害 了！';
   $('#wl').innerHTML=W.map(function(q,i){return '<div data-k="'+i+'"><button>🔊</button><b>'+esc(q.fe)+'</b><i>'+esc(q.fz)+'</i></div>'}).join('');
-  var heard={},ag=$('#again');ag.disabled=true;ag.textContent='🔒 聽完 每 一題 錯題 才 能 再 玩';var chk=function(){if(Object.keys(heard).length>=W.length){ag.disabled=false;ag.textContent='🔁 再 玩 一次（題目 會 換）'}};chk();
+  var heard={},ag=$('#again');ag.disabled=true;ag.textContent='🔒 聽完 每 一題 錯題 才 能 再 玩';var chk=function(){if(Object.keys(heard).length>=W.length){ag.disabled=false;ag.textContent='🔁 再 玩 一次（題目 會 換）';lbEnd()}};chk();
   [].forEach.call(document.querySelectorAll('#wl div'),function(d){d.querySelector('button').onclick=function(){var q=W[+d.getAttribute('data-k')],k=0;(function one(){if(k>=q.ft.length){heard[d.getAttribute('data-k')]=1;d.classList.add('heard');chk();return}var r=q.ft[k++];say(r.en,r.v,one)})()}})}
 $('#again').onclick=startGame;$('#toLobby').onclick=function(){hush();resumeBtn();show('lobby')};
 /* ══ 2026-12-06 第七十三次：⚡ 現場任務〔📗 第三、四課 25 題 闖關〕（set 'l34'）══
@@ -588,6 +588,9 @@ function lOn(v){if(!LP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e
 function lInit(){var m=/[?&]live=(\d{4})/.exec(location.search);if(!m)return;LP={room:m[1],t:0};document.body.classList.add('crm');
   var go=function(){var D=lDB();if(!D){lMsg('📶 現場任務 還沒 開');return}lMsg('⏳ 等 老師 開始 25 題 闖關…');D.poll('rooms/'+LP.room+'/cr',900,lOn)};
   if(typeof SCON!=='undefined'&&SCON&&(typeof SCID==='undefined'||!SCID)&&typeof scLogin==='function'&&!window.__L34NOLOGIN){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();go()});return}go()}
+/* 2026-12-13 第一百一十五次（老師 順序 第 1 件）：⚡ 現場任務 25 題 錯題 聽完 ➜ 不 出現〔再 玩 一次〕〔回 這一課 首頁〕，換 成 本班 即時 排行榜＋〔🔁 再一次〕（live/_lb.js）*/
+function lbEnd(){if(!LP||!LP.room||typeof LB==='undefined'||document.querySelector('#end .lbw'))return;var ag=$('#again'),tl=$('#toLobby');if(!ag)return;var sec=ag.parentNode;ag.style.display='none';if(tl)tl.style.display='none';
+  var id=typeof SCID!=='undefined'?String(SCID||''):'',n=G&&G.rec?G.rec.length:0;LB.show(sec,{room:LP.room,t:LP.t,id:id,mine:id?{id:id,n:n,ok:G.ok||0,s:n?Math.round((G.ok||0)/n*1000)/10:0,gp:G.sc||0}:null,again:function(){ag.style.display='';if(tl)tl.style.display='';startGame()}})}
 setTimeout(lInit,0);
 /* 量測 用 */window.__L34={A:A,scene:scene,playMode:playMode,startGame:startGame,get g(){return G},startWith:function(Q){G={Q:Q,k:-1,sc:0,st:0,wrong:[],ok:0,res:[]};show('game');trailDraw();next()},answer:function(i){answer(i)},fin:function(){end()}};
 </script>
