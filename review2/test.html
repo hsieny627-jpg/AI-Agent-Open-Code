@@ -92,11 +92,23 @@ textarea{width:min(100%,860px);min-height:140px;font-size:clamp(22px,3vh,28px);b
 .kp button{height:76px;border:0;border-radius:18px;background:#23305E;color:#fff;font-size:34px;font-weight:900}
 .kd{font-size:52px;font-weight:900;letter-spacing:.15em;min-height:64px;color:#FFD54A}
 @media (max-width:700px){.opts,.faces{grid-template-columns:repeat(2,1fr)}}
-</style><style id="r2andika">@font-face{font-family:Andika;src:url(../words/fonts/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}</style><script id="r2hide">(function(){try{if(window.__R2OPEN||+localStorage.getItem("t25ok")>Date.now())return}catch(e){}var css="#r2lock{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 35%,#2B3A67,#0B1020);color:#fff;font-family:Andika,\"PingFang TC\",\"Noto Sans TC\",\"Microsoft JhengHei\",sans-serif}#r2lock .lk{font-size:clamp(90px,18vh,160px);animation:r2lk 1.6s ease-in-out infinite}#r2lock b{font-size:clamp(34px,6vh,58px)}#r2lock em{font-style:normal;font-size:clamp(22px,3.4vh,32px);color:#CFE0FF}#r2lock a{display:inline-flex;align-items:center;min-height:60px;padding:10px 30px;border-radius:999px;background:linear-gradient(135deg,#FFE07A,#FFB300);color:#3A2600;font-weight:700;font-size:clamp(24px,3.4vh,32px);text-decoration:none}@keyframes r2lk{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}";function go(){if(document.getElementById("r2lock"))return;var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);var d=document.createElement("div");d.id="r2lock";var h=/home=1/.test(location.search)?"../g4-review/index.html":(/\/cards\//.test(location.pathname)?"../../index.html":"../index.html");d.innerHTML="<div class=lk>🔒</div><b>老師 還沒 開放</b><em>請 先 練習 其他 主題 喔！</em><a href=\""+h+"\">🏠 回 首頁</a>";document.body.appendChild(d);setInterval(function(){try{speechSynthesis.cancel()}catch(e){}var a=document.querySelectorAll("audio");for(var i=0;i<a.length;i++)try{a[i].pause()}catch(e){}},400)}if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})()</script></head><body>
+</style><style id="r2andika">@font-face{font-family:Andika;src:url(../words/fonts/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}</style><script id="r2hide">(function lockFn(DB) {
+  try { if (window.__R2OPEN || +localStorage.getItem('t25ok') > Date.now()) return; } catch (e) {}
+  var id = '', C = {}; try { id = String(JSON.parse(localStorage.getItem('score_id_g4') || '""') || ''); } catch (e) {} try { C = JSON.parse(localStorage.getItem('r2open') || '{}') || {}; } catch (e) {}
+  if (window.__R2CLS) id = window.__R2CLS;
+  var cls = /^4\d{4}$/.test(id) ? id.slice(0, 3) : '', m = cls && C[cls] || '';
+  if (m) window.R2MODE = m;
+  var css = '#r2lock{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 35%,#2B3A67,#0B1020);color:#fff;font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}#r2lock .lk{font-size:clamp(90px,18vh,160px);animation:r2lk 1.6s ease-in-out infinite}#r2lock b{font-size:clamp(34px,6vh,58px)}#r2lock em{font-style:normal;font-size:clamp(22px,3.4vh,32px);color:#CFE0FF}#r2lock a{display:inline-flex;align-items:center;min-height:60px;padding:10px 30px;border-radius:999px;background:linear-gradient(135deg,#FFE07A,#FFB300);color:#3A2600;font-weight:700;font-size:clamp(24px,3.4vh,32px);text-decoration:none}@keyframes r2lk{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}';
+  function go() { if (document.getElementById('r2lock')) return; var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); var d = document.createElement('div'); d.id = 'r2lock';
+    var h = /home=1/.test(location.search) || !cls ? (/\/cards\//.test(location.pathname) ? '../../g4-review/index.html' : '../g4-review/index.html') : (/\/cards\//.test(location.pathname) ? '../../index.html' : '../index.html');
+    d.innerHTML = cls ? '<div class=lk>🔒</div><b>老師 還沒 開放</b><em>請 先 練習 其他 主題 喔！</em><a href="' + h + '">🏠 回 首頁</a>' : '<div class=lk>🔑</div><b>請 先 登入</b><em>到〔在家 複習〕按〔🔑 先 登入〕，再 回來</em><a href="' + h + '">🔑 去 登入</a>';
+    document.body.appendChild(d); setInterval(function () { try { speechSynthesis.cancel(); } catch (e) {} var a = document.querySelectorAll('audio'); for (var i = 0; i < a.length; i++) try { a[i].pause(); } catch (e) {} }, 400); }
+  if (!m) { if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); }
+  if (DB && cls && window.fetch) fetch(DB + '/rooms/9000/r2open.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { v = v || {}; try { localStorage.setItem('r2open', JSON.stringify(v)); } catch (e) {} if ((v[cls] || '') !== m) location.reload(); }, function () {});
+})("https://english-live-4b775-default-rtdb.asia-southeast1.firebasedatabase.app");</script></head><body>
 <script>window.SCNOPW=1</script><div id="scbar" hidden></div>
 <script src="../score/url.js"></script>
 <style>
-body.sclvx [data-rpg],body.sclvx .scH,body.sclvx .shgo{display:none!important}
 #scov{--btn:#1E1E1E;--line:#4A4A4A;--ok:#39D98A;--gold:#FFD24A;--acc:#9FB4C8}
 
 
@@ -417,6 +429,7 @@ body.scq .url{display:none}
 @media (max-height:860px){.scn{min-height:0;gap:clamp(6px,1.1vh,10px)}
  .scpod .p1 .st{height:clamp(60px,9vh,80px)}.scpod .p2 .st{height:clamp(44px,6.6vh,60px)}.scpod .p3 .st{height:clamp(32px,4.8vh,44px)}
  .sctabs button,.scscope button{min-height:44px;padding:5px 14px}}
+body.sclvx [data-rpg],body.sclvx .scH,body.sclvx .shgo{display:none!important}
 /* rpg/_wear.css — 🏪 商城寶物穿在英雄身上（rpg/_wear_rt.js）。放在英雄卡（.rw-host）裡面；後面的用 z-index:-1（英雄卡要 isolation:isolate） */
 .rw-host{isolation:isolate}
 /* 前面加 .rw-host img：英雄卡自己的「img 寬 100%、框、陰影、跳進來動畫」不可以蓋過來 */
@@ -2159,7 +2172,7 @@ function scHeard(st,k,n,nm){if(!SCON||!SCID||SCGUEST||SCSRC!=='home'||!(n>0)||!/
     u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});scPut('q',QQ.slice(-200));scFlush()}
   scPut('hd',H)}
 /* 首頁的橫幅（只有首頁有 #scbar） */
-function scBar(){var b=document.getElementById('scbar');if(!b)return;if(scLiveCtx())document.body.classList.add('sclvx');document.body.classList.toggle('scq',!!(SCON&&SCID&&!scAsked()));document.body.classList.toggle('scin',!!(SCON&&SCID));   /* scin ＝ 有 學生 登入（總首頁：不放 老師 的〔⚡ 開 現場任務 大螢幕〕，2026-10-18 第十二次） */
+function scBar(){var b=document.getElementById('scbar');if(!b)return;if(scLiveCtx())document.body.classList.add('sclvx');   /* 2026-12-12 第一百一十次 老師 8：現場任務 中 螢幕 上方 不 出現〔戰神之路〕 */document.body.classList.toggle('scq',!!(SCON&&SCID&&!scAsked()));document.body.classList.toggle('scin',!!(SCON&&SCID));   /* scin ＝ 有 學生 登入（總首頁：不放 老師 的〔⚡ 開 現場任務 大螢幕〕，2026-10-18 第十二次） */
   if(!SCON){b.innerHTML='';b.hidden=true;return}b.hidden=false;
   /* 在家複習首頁：大大的兩個好習慣（2026-10-17 C8 另 6） */
   var hab=SCSRC==='home'&&!b.classList.contains('inl');b.classList.toggle('hab',hab);b.classList.toggle('in',hab&&!!SCID);

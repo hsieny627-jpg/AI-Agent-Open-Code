@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('❌ ' + m); } };
 const U = 'file://' + __dirname + '/';
 (async () => {
-  const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required'] });
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required'] }); /* 第一百一十六次：Review 2 每 班 鎖（_andika.js）➜ 量測 一律 開 */ const _np = b.newPage.bind(b), _nc = b.newContext.bind(b); b.newPage = async o => { const q = await _np(o); await q.addInitScript(() => { window.__R2OPEN = 1; }); return q; }; b.newContext = async o => { const c = await _nc(o); await c.addInitScript(() => { window.__R2OPEN = 1; }); return c; };
   for (const [w, h] of [[1180, 820], [820, 1180]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage(); const er = []; const nav = [];
     p.on('pageerror', e => er.push(e.message)); p.on('framenavigated', f => { if (f === p.mainFrame()) nav.push(f.url()); });

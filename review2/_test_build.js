@@ -251,7 +251,9 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 <div class="bx"><h2>⑤ 每 一位 的 數字（只有 班級＋號碼）</h2><button class="dl" onclick="csv()">⬇ 下載 Excel（CSV）</button><div class="tbw"><table id="tb"></table></div></div>
 <div class="bx"><h2>⑥ 📋 題目 和 答案</h2><div id="qa"></div></div>
 <div class="bx"><h2>⑦ ✏️ 學生 想 對 老師 說</h2><div id="op" class="op"></div></div>
-<div class="bx"><h2>⑧ 📚 怎麼 算、為什麼 可以 相信（秒懂 動畫）</h2>
+<!-- 2026-12-13 第一百一十六次 老師 Q3 甲：410／409／402／400 ＝ 第一次 vs 最近 一次＋回顧 問卷；一鍵 Word 報告（_retro116.js）-->
+<div class="bx hl"><h2>⑧ 🔁 回顧 問卷＋🆚 第一次 vs 最近 一次</h2><button class="dl" id="wordb" onclick="rtWord()">📄 一鍵 下載 Word 報告</button><div id="rt"></div><div id="fl"></div></div>
+<div class="bx"><h2>⑨ 📚 怎麼 算、為什麼 可以 相信（秒懂 動畫）</h2>
 <!-- 2026-12-10 第九十五次 老師：看不懂 ➜ 6 幕 秒懂 動畫（一幕 一件 事）；出處 表 收 進〔📚 出處＋網址〕-->
 <div class="hw"><div class="hwst" id="hwst"></div><div class="hwbar"><button id="hwp">⬅</button><span id="hwn"></span><button id="hwpa">⏸ 暫停</button><button id="hwr">🔁 再 一次</button><button id="hwx">➡</button></div></div>
 <details class="hwsrc"><summary>📚 出處＋網址（打開 原文 核對 的 結果）</summary><div class="note src"><table class="srct"><tr><th>用 在 哪裡</th><th>出處</th><th>核對</th></tr>
@@ -265,6 +267,6 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 <script>var TD=${JSON.stringify(TD)},TSV=${JSON.stringify(TDm.SV)};</script>
 <script>@@R85@@
 </script></body></html>`;
-W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_prac103.js'), 'utf8')));
+W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_prac103.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_retro116.js'), 'utf8')));
 console.log('test／qr／result ok：前測 ' + TD.pre.items.length + ' 題、後測 ' + TD.post.items.length + ' 題、問卷 ' + TDm.SV.length + ' 題');
 require('./_andika.js')();
