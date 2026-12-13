@@ -236,6 +236,7 @@ const KV = { OY: ['ɔɪ', 'ɔɪ'], AE: ['æ', 'æ'], EH: ['ɛ', 'ɛ'], IH: ['ɪ'
 const kip = p => { const q = p.replace(/[12]/g, ''); return KV[q] || KC[q] || KV[q.replace(/\d/g, '')] || KC[q.replace(/\d/g, '')]; };
 const isV = p => p !== 'ER0' && p !== 'RC' && !!BKV[p.replace(/\d/g, '')];
 /* 一個 字 ➜ [{l 字母, k 種類, t [方塊]}]；方塊 {t, s(右上 小), c:'v'|'c', st(上下 疊)} */
+Object.assign(W, require('./_zy_read.js'));   /* 第一百一十三次：朗讀 比賽 稿 的 字 */
 function groups(word) {
   const key = word.toLowerCase().replace(/’/g, "'");
   const B = BOOK.W[key] || (BOOK.WX || {})[key], x = W[key] || (B && { g: B.g, sy: B.sy }), NN = x && x.nn, TL = x && x.tail;

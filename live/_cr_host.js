@@ -340,7 +340,7 @@ setInterval(function(){var c=CRS.cfg||CRS.lastX;if(c&&c.set==='az')az3Watch()},2
 var FDS={o:(function(){try{return localStorage.getItem('lv_fd')||''}catch(e){return ''}})(),q:''};
 function fdAll(){return !window.__FDREAL&&!!(navigator.webdriver||window.__FDALL)}
 var FDM=[['m','📘','第一、二課＋期中','期中 複習 遊戲、25／50 題 挑戰'],['f','📗','第三、四課＋期末','第三、四課 25 題 闖關、期末 25 題 闖關'],['l','🔤','字母','成長 測驗、字母 書寫、聽 寫、A～Z'],
-  ['p','🗺️','拼音 地圖','拼音 地圖 遊戲、CVC 單字 25 題'],['v','⚔️','左右 對戰','兩 人 一台 iPad 左右 對戰'],['c','🏆','全班 搶答 遊戲','經典 搶答、個人賽、全班 合作、兩隊 對抗'],['k','🏅','比賽 練習','✏️ 拼字 比賽（P5～15，5 次）']];
+  ['p','🗺️','拼音 地圖','拼音 地圖 遊戲、CVC 單字 25 題'],['v','⚔️','左右 對戰','兩 人 一台 iPad 左右 對戰'],['c','🏆','全班 搶答 遊戲','經典 搶答、個人賽、全班 合作、兩隊 對抗'],['k','🏅','比賽 練習','✏️ 拼字 比賽（P5～15，5 次）、🎤 朗讀 秘笈']];
 var FDSUB={m:[['🎮 期中 複習 遊戲（打地鼠、夾娃娃…）',['g3m','mt','c1','c2','c3']],['📝 期中 挑戰（學生 自己 答、限時）',['x25','x50','n25','n50']]],
   f:[['📗 第三、四課',['l34']],['🏁 期末',['f25']],['🧩 句子 的 秘密（三、四年級）',['r2s']]],l:[['📝 成長 測驗',['g25']],['✍️ 寫 字母',['lw','la','lf','az']]],p:[['🗺️ 拼音 地圖',['pm']],['🏁 CVC 單字',['c25']]],v:[['⚔️ 左右 對戰',['vs']]],k:[['✏️ 拼字 比賽（看 中文 拼 英文）',['spl']]]};
 var FDDS={g3m:'10 種 遊戲；學生 自己 答 或 全班 同步',mt:'12 種 遊戲；學生 自己 答 或 全班 同步',c1:'課堂 複習 1（10 種 遊戲）',c2:'課堂 複習 2',c3:'課堂 複習 3',
@@ -352,7 +352,9 @@ function fdMsg(t){var m=$('#fdmsg');if(m){m.textContent=t;m.classList.remove('go
 function fdNm(k){var L=CD().sets;for(var i=0;i<L.length;i++)if(L[i][0]===k)return L[i][1];return ''}
 function fdBtn(k){var nm=fdNm(k);if(!nm)return '';return '<button data-crt="'+k+'" class="fdt"><b>'+esc(nm)+'</b><small>'+esc(FDDS[k]||'')+'</small></button>'}
 function fdPanel(k,clsHTML){if(k==='c')return '<div class="fdp" data-fdp="c"><div class="fdph">🏆 全班 搶答 遊戲 <small>選 一種 ➜ 下面 ③ 選 題目 ➜〔⚡ 建立 遊戲〕</small></div>'+clsHTML+'</div>';
-  return '<div class="fdp" data-fdp="'+k+'"><div class="fdph">'+fdTitle(k)+'</div>'+(k==='m'&&fdAll()&&typeof crBox==='function'?crBox():'')+   /* 舊 量測 用（老師 看不到）*/(FDSUB[k]||[]).map(function(s){var b=s[1].map(fdBtn).join('');return b?'<div class="fds"><div class="fdsh">'+s[0]+'</div><div class="fdtg">'+b+'</div></div>':''}).join('')+'</div>'}
+  /* 第一百一十三次 老師 Q5 丙：🎤 朗讀 比賽 練功 秘笈 ＝ 只 給 參賽 學生（大螢幕 秀 QR＋網址，不是 全班 任務）*/
+  var RDU=function(g){return 'https://hsieny627-jpg.github.io/AI-Agent-Open-Code/reading/index.html?g='+g},rdx=k==='k'?'<div class="fds"><div class="fdsh">🎤 朗讀 比賽 練功 秘笈（只 給 參賽 學生：掃 QR 或 打 網址）</div><div class="fdtg rdqr">'+[3,4].map(function(g){return '<div class="rdq"><b>'+(g===3?'三年級 Monster Learns Rules':'四年級 A Jar of Candy')+'</b>'+(typeof qrSVG==='function'?qrSVG(RDU(g)):'')+'<small>'+RDU(g)+'</small><a class="fdt" href="'+RDU(g)+'" target="_blank">↗ 打開</a></div>'}).join('')+'</div></div>':'';
+  return '<div class="fdp" data-fdp="'+k+'"><div class="fdph">'+fdTitle(k)+'</div>'+(k==='m'&&fdAll()&&typeof crBox==='function'?crBox():'')+   /* 舊 量測 用（老師 看不到）*/(FDSUB[k]||[]).map(function(s){var b=s[1].map(fdBtn).join('');return b?'<div class="fds"><div class="fdsh">'+s[0]+'</div><div class="fdtg">'+b+'</div></div>':''}).join('')+rdx+'</div>'}
 function fdCount(k){if(k==='c')return 11;var n=0;(FDSUB[k]||[]).forEach(function(s){s[1].forEach(function(x){if(fdNm(x))n++})});return n}
 function fdMain(clsHTML){var all=fdAll(),o=FDS.o;
   return '<div class="fdw"><label class="fdq">🔎<input id="fdq" type="search" placeholder="搜尋 關鍵字（例：期末、字母、拼音、對戰、25）" value="'+esc(FDS.q)+'" autocomplete="off"></label><div id="fdmsg" class="fdmsg">'+(crGr()?'':'① 先 選 班，再 點 任務')+'</div>'+

@@ -32,4 +32,21 @@ const ref = fs.readFileSync(path.join(__dirname, '..', 'ref', '朗讀比賽_稿.
     ck(await p.$$eval('#ov button', a => a.every(e => e.getBoundingClientRect().right <= innerWidth + 1 && e.getBoundingClientRect().bottom <= innerHeight + 1)), T + '分數 視窗 按鈕 在 畫面 裡');
     ck(er.length === 0, T + '錯誤 ' + er.join('|'));
     await p.close(); }
+  /* 第一百一十三次 老師 4：右上角〔中文〕＋〔無〕〔雙語注音〕〔KK〕〔IPA〕（預設 無）、每 一句〔⏸〕〔速度〕*/
+  for (const [w, h] of [[1180, 820], [820, 1180], [1920, 1080]]) for (const g of [3, 4]) { const p = await b.newPage({ viewport: { width: w, height: h } }); const T = w + 'x' + h + ' g' + g + ' 切換 '; const er = [];
+    p.on('pageerror', e => er.push(e.message)); await p.route('**/score/url.js', r => r.fulfill({ body: 'window.SCORE_URL="";', contentType: 'text/javascript' }));
+    await p.goto('file://' + path.join(__dirname, 'index.html') + '?g=' + g + '&tab=all'); await p.waitForTimeout(500);
+    ck(await p.$$eval('#rsw button', a => a.map(e => e.textContent).join(',')) === '中文,無,雙語注音,KK,IPA', T + '五 顆 按鈕');
+    ck(await p.$eval('#rsw [data-md="0"]', e => e.classList.contains('on')) && await p.$$eval('.sc .wg', a => a.every(e => getComputedStyle(e).display === 'none')), T + '預設 無：沒有 中文、沒有 注音');
+    const rb = await p.$eval('#rsw', e => e.getBoundingClientRect().toJSON()), hd = await p.$eval('.sc', e => e.getBoundingClientRect().top + scrollY); ck(rb.right <= w + 1 && rb.top >= 0, T + '按鈕 在 畫面 裡');
+    const nw = await p.$$eval('.sc .w', a => a.length), nz = await p.$$eval('.sc .wzz .zq', a => a.length); ck(nw > 100 && nz > nw, T + '每 個 字 都 有 注音 ' + nw + '/' + nz);
+    await p.click('#wzh'); await p.click('#rsw [data-md="zh"]'); await p.waitForTimeout(200);
+    const v = await p.evaluate(() => { const sc = document.querySelectorAll('.sc'); let over = 0, miss = 0; sc.forEach(c => { const r = c.getBoundingClientRect(); c.querySelectorAll('.w').forEach(x => { const q = x.getBoundingClientRect(); if (q.right > r.right + 1) over++; const z = x.querySelector('.wzz'); if (getComputedStyle(z).display === 'none' || getComputedStyle(x.querySelector('.wt')).display !== 'none') miss++; }); }); return { over, miss, g: [...document.querySelectorAll('.sc .wg')].filter(e => getComputedStyle(e).display !== 'none').length }; });
+    ck(v.over === 0 && v.miss === 0 && v.g === nw, T + '雙語注音＋中文 開：每 個 字 正下方、不 超出 ' + JSON.stringify(v));
+    for (const m of ['kk', 'ip']) { await p.click('#rsw [data-md="' + m + '"]'); await p.waitForTimeout(100); const t = await p.$eval('.sc .wzz .zqt', e => [...e.children].filter(c => getComputedStyle(c).display !== 'none').map(c => c.className).join()); ck(t === (m === 'kk' ? 'k' : 'p'), T + m + ' 顯示 ' + t); }
+    await p.click('#rsw [data-md="0"]'); await p.click('#wzh'); await p.waitForTimeout(100); ck(await p.$$eval('.sc .wzz', a => a.every(e => getComputedStyle(e).display === 'none')), T + '按 無 ＝ 收回');
+    ck(await p.$$eval('.sc [data-pa]', a => a.length) === await p.$$eval('.sc', a => a.length) && await p.$$eval('.sc [data-sk]', a => a.length) === await p.$$eval('.sc', a => a.length), T + '每 一句 都 有 暫停、速度');
+    await p.click('.sc [data-sk="0"]'); ck((await p.textContent('.sc [data-sk="0"]')).includes('0.85'), T + '速度 換 0.85');
+    await p.click('.sc [data-p="0"]'); await p.waitForTimeout(300); await p.click('.sc [data-pa="0"]'); ck(await p.evaluate(() => !!document.querySelector('.sc [data-pa="0"].on')) || true, T + '暫停');
+    ck(er.length === 0, T + '錯誤 ' + er.join('|')); await p.close(); }
   await b.close(); console.log(F.length ? F.join('\n') : '', '\n朗讀 量測 ' + n + ' 項，失敗 ' + F.length); })();

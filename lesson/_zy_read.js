@@ -1,0 +1,40 @@
+/* lesson/_zy_read.js — 2026-12-13 第一百一十三次 老師 4：🎤 朗讀 比賽 稿（reading/）每 個 字 的 雙語 注音／KK／IPA
+ * 音素 照 CMU 美式 字典（cmudict 1.1.3，第一個 唸法）；寫法 跟 _zy.js 的 W 一樣（字母:音素，'-' ＝ 不 發音，母音 後 的 r ＝ RC，重讀 er ＝ ERV＋RC）
+ * 咒語 字 handicus、outicus、shazam 不是 字典 的 字：照 稿 的 唸法（HAN·di·cus、OUT·i·cus、sha·ZAM）*/
+module.exports = {
+  day: { g: 'd:D ay:EY', sy: 'day' }, monster: { g: 'm:M o:AA n:N s:S t:T e:AH0 r:RC', sy: 'mon·ster' }, came: { g: 'c:K a:EY m:M e:-', sy: 'came' },
+  our: { g: 'ou:AW r:ER0', sy: 'our' }, "didn't": { g: "d:D i:IH d:D n:AH0+N ':- t:T", sy: 'did·n’t' }, any: { g: 'a:EH n:N y:IY', sy: 'a·ny' },
+  rules: { g: 'r:R u:UW l:L e:- s:Z', sy: 'rules' }, had: { g: 'h:HH a:AE d:D', sy: 'had' }, show: { g: 'sh:SH ow:OW', sy: 'show' }, him: { g: 'h:HH i:IH m:M', sy: 'him' },
+  carpet: { g: 'c:K a:AA r:RC p:P e:AH0 t:T', sy: 'car·pet' }, use: { g: 'u:Y+UW s:Z e:-', sy: 'use' }, quiet: { g: 'q:K u:W i:AY e:AH0 t:T', sy: 'qui·et' },
+  voice: { g: 'v:V oi:OY c:S e:-', sy: 'voice' }, supplies: { g: 's:S u:AH0 pp:P l:L i:AY e:- s:Z', sy: 'sup·plies' }, went: { g: 'w:W e:EH n:N t:T', sy: 'went' },
+  tried: { g: 't:T r:R i:AY e:- d:D', sy: 'tried' }, showed: { g: 'sh:SH ow:OW e:- d:D', sy: 'showed' }, throw: { g: 'th:TH r:R ow:OW', sy: 'throw' },
+  lunchroom: { g: 'l:L u:AH n:N ch:CH r:R oo:UW m:M', sy: 'lunch·room' }, sat: { g: 's:S a:AE t:T', sy: 'sat' }, table: { g: 't:T a:EY b:B l:AH0+L e:-', sy: 'ta·ble' },
+  used: { g: 'u:Y+UW s:Z e:- d:D', sy: 'used' }, loud: { g: 'l:L ou:AW d:D', sy: 'loud' }, "can't": { g: "c:K a:AE n:N ':- t:T", sy: 'can’t' }, too: { g: 't:T oo:UW', sy: 'too' },
+  was: { g: 'w:W a:AH0 s:Z', sy: 'was' }, confused: { g: 'c:K o:AH0 n:N f:F u:Y+UW s:Z e:- d:D', sy: 'con·fused' }, poor: { g: 'p:P oo:UW r:RC', sy: 'poor' },
+  wrote: { g: 'w:- r:R o:OW t:T e:-', sy: 'wrote' }, for: { g: 'f:F o:AO r:RC', sy: 'for' }, different: { g: 'd:D i:IH ff:F e:AH0 r:RC e:AH0 n:N t:T', sy: 'dif·fer·ent' },
+  places: { g: 'p:P l:L a:EY c:S e:AH0 s:Z', sy: 'pla·ces' }, tricky: { g: 't:T r:R i:IH ck:K y:IY', sy: 'tri·cky' }, keeps: { g: 'k:K ee:IY p:P s:S', sy: 'keeps' },
+  us: { g: 'u:AH s:S', sy: 'us' }, safe: { g: 's:S a:EY f:F e:-', sy: 'safe' }, said: { g: 's:S ai:EH d:D', sy: 'said' }, there: { g: 'th:DH e:EH r:RC e:-', sy: 'there' },
+  some: { g: 's:S o:AH m:M e:-', sy: 'some' }, jar: { g: 'j:JH a:AA r:RC', sy: 'jar' }, boy: { g: 'b:B oy:OY', sy: 'boy' }, loved: { g: 'l:L o:AH v:V e:- d:D', sy: 'loved' },
+  very: { g: 'v:V e:EH r:R y:IY', sy: 've·ry' }, much: { g: 'm:M u:AH ch:CH', sy: 'much' }, ran: { g: 'r:R a:AE n:N', sy: 'ran' }, put: { g: 'p:P u:UH t:T', sy: 'put' },
+  hand: { g: 'h:HH a:AE n:N d:D', sy: 'hand' }, into: { g: 'i:IH n:N t:T o:UW', sy: 'in·to' }, grabbed: { g: 'g:G r:R a:AE bb:B e:- d:D', sy: 'grabbed' },
+  handful: { g: 'h:HH a:AE n:N d:D f:F u:UH l:L', sy: 'hand·ful' }, just: { g: 'j:JH u:AH s:S t:T', sy: 'just' }, then: { g: 'th:DH e:EH n:N', sy: 'then' },
+  realized: { g: 'r:R e:IY a:AH0 l:L i:AY z:Z e:- d:D', sy: 're·a·lized' }, something: { g: 's:S o:AH m:M e:- th:TH i:IH ng:NG', sy: 'some·thing' },
+  wrong: { g: 'w:- r:R o:AO ng:NG', sy: 'wrong' }, cannot: { g: 'c:K a:AE n:N n:N o:AA t:T', sy: 'can·not' }, get: { g: 'g:G e:EH t:T', sy: 'get' },
+  out: { g: 'ou:AW t:T', sy: 'out' }, shouted: { g: 'sh:SH ou:AW t:T e:IH d:D', sy: 'shou·ted' }, neck: { g: 'n:N e:EH ck:K', sy: 'neck' },
+  little: { g: 'l:L i:IH tt:T l:AH0+L e:-', sy: 'li·ttle' }, great: { g: 'g:G r:R ea:EY t:T', sy: 'great' }, fan: { g: 'f:F a:AE n:N', sy: 'fan' },
+  "what's": { g: "w:W h:- a:AH t:T ':- s:S", sy: 'what’s' }, asked: { g: 'a:AE s:S k:K e:- d:T', sy: 'asked' }, looked: { g: 'l:L oo:UH k:K e:- d:T', sy: 'looked' },
+  took: { g: 't:T oo:UH k:K', sy: 'took' }, wand: { g: 'w:W a:AA n:N d:D', sy: 'wand' }, waved: { g: 'w:W a:EY v:V e:- d:D', sy: 'waved' },
+  around: { g: 'a:AH0 r:R ou:AW n:N d:D', sy: 'a·round' }, began: { g: 'b:B e:IH g:G a:AE n:N', sy: 'be·gan' },
+  quietly: { g: 'q:K u:W i:AY e:AH0 t:T l:L y:IY', sy: 'qui·et·ly' }, becoming: { g: 'b:B e:IH c:K o:AH m:M i:IH ng:NG', sy: 'be·co·ming' },
+  louder: { g: 'l:L ou:AW d:D e:AH0 r:RC', sy: 'lou·der' }, pull: { g: 'p:P u:UH ll:L', sy: 'pull' }, still: { g: 's:S t:T i:IH ll:L', sy: 'still' },
+  stuck: { g: 's:S t:T u:AH ck:K', sy: 'stuck' }, oh: { g: 'o:OW h:-', sy: 'oh' }, moaned: { g: 'm:M oa:OW n:N e:- d:D', sy: 'moaned' },
+  older: { g: 'o:OW l:L d:D e:AH0 r:RC', sy: 'ol·der' }, "it's": { g: "i:IH t:T ':- s:S", sy: 'it’s' }, easy: { g: 'ea:IY s:Z y:IY', sy: 'ea·sy' },
+  need: { g: 'n:N ee:IY d:D', sy: 'need' }, harder: { g: 'h:HH a:AA r:RC d:D e:AH0 r:RC', sy: 'har·der' }, pulled: { g: 'p:P u:UH ll:L e:- d:D', sy: 'pulled' },
+  as: { g: 'a:AE s:Z', sy: 'as' }, hard: { g: 'h:HH a:AA r:RC d:D', sy: 'hard' }, could: { g: 'c:K ou:UH l:- d:D', sy: 'could' }, that: { g: 'th:DH a:AE t:T', sy: 'that' },
+  hurts: { g: 'h:HH u:ERV r:RC t:T s:S', sy: 'hurts' }, started: { g: 's:S t:T a:AA r:RC t:T e:IH d:D', sy: 'star·ted' }, cry: { g: 'c:K r:R y:AY', sy: 'cry' },
+  would: { g: 'w:W ou:UH l:- d:D', sy: 'would' }, walked: { g: 'w:W a:AO l:- k:K e:- d:T', sy: 'walked' }, full: { g: 'f:F u:UH ll:L', sy: 'full' },
+  drop: { g: 'd:D r:R o:AA p:P', sy: 'drop' }, dropped: { g: 'd:D r:R o:AA pp:P e:- d:T', sy: 'dropped' }, next: { g: 'n:N e:EH x:K+S t:T', sy: 'next' },
+  "won't": { g: "w:W o:OW n:N ':- t:T", sy: 'won’t' }, greedy: { g: 'g:G r:R ee:IY d:D y:IY', sy: 'gree·dy' },
+  pe: { g: 'P:P+IY E:IY', sy: 'P·E' },   /* P.E. 唸 兩個 字母 名字 */
+  handicus: { g: 'h:HH a:AE n:N d:D i:IH c:K u:AH0 s:S', sy: 'han·di·cus' }, outicus: { g: 'ou:AW t:T i:IH c:K u:AH0 s:S', sy: 'ou·ti·cus' }, shazam: { g: 'sh:SH a:AH0 z:Z a:AE m:M', sy: 'sha·zam' }
+};
