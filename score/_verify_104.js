@@ -16,7 +16,7 @@ let HOME = [], SCH = [];
 function seed() { const G = make({ TEACHER_PW: PW });
   for (let s = 1; s <= 3; s++) G.books['名單'].d.push(['304', s, '測試' + String(s).padStart(2, '0')]); G.books['名單'].d.push(['307', 1, '測試七']);
   const rec = (id, qs, raw, t, sec, u) => G.post({ a: 'rec', r: { id, set: 'g3gm_l34-x25', name: '三年級 第三、四課｜25 題', m: 'q', qs, raw, src: 'home', dev: 'x', u, t, sec } });
-  HOME = [], SCH = []; for (let d = 1; d <= 6; d++) { const h = tw(d, 19), s = tw(d, 10); (isHome(h) ? HOME : SCH).push(h); (isHome(s) ? HOME : SCH).push(s); }
+  HOME = [], SCH = []; for (let d = 1; d <= 6; d++) { const h = tw(d, 19), s = tw(d, 10); (isHome(h) ? HOME : SCH).push(h); if (!isHome(s)) SCH.push(s); else if (!isHome(h)) HOME.push(s); }   /* 第一百一十六次：週末 一天 兩筆 在家 ＝ 只 算 1 天 ➜ 一天 只 放 一筆 在家（量測 不 再 看 今天 星期幾）*/
   HOME.slice(0, 4).forEach((t, i) => rec('30401', Q(9, 10), 90, t, 300, 'h' + i));
   SCH.slice(0, 2).forEach((t, i) => rec('30402', Q(6, 10), 60, t, 200, 's' + i));
   rec('30701', Q(5, 10), 50, (HOME[0] || SCH[0]) + 6e4, 100, 'c1');
@@ -41,8 +41,9 @@ async function teacher(br, vp) {
   await p.evaluate(() => { const b = document.querySelector('#tabs button[data-t="v"]'); b && b.click(); }); await p.waitForTimeout(300);
   const st = () => p.evaluate(() => ({ sc: [].map.call(document.querySelectorAll('[data-vsc]'), b => b.textContent + (b.classList.contains('on') ? '*' : '')).join('|'), aw: document.querySelectorAll('[data-vaw]').length,
     cls: [].map.call(document.querySelectorAll('.vCb'), b => b.innerText.replace(/\s+/g, ' ')).join('｜'), big: (document.querySelector('.vNum') || {}).getAttribute ? document.querySelector('.vNum').getAttribute('data-n') : '',
-    rows: [].map.call(document.querySelectorAll('.vRow'), r => r.innerText.replace(/\s+/g, ' ')) }));
+    rows: [].map.call(document.querySelectorAll('.vRow'), r => r.innerText.replace(/\s+/g, ' ')), big2: [].map.call(document.querySelectorAll('.vBig small'), e => e.textContent), t2: document.querySelectorAll('.vTot .vT2').length }));
   let a = await st();
+  ok(a.big2.length === 2 && /全部/.test(a.big2[0]) && /非 上課/.test(a.big2[1]) && a.t2 >= 3, '兩個 總平均（Q5 甲＋乙）' + JSON.stringify(a.big2), E);
   ok(a.sc === '', '不 該 有 在校／在家 按鈕 ' + a.sc, E); ok(a.aw === 2, '頒獎 按鈕 ' + a.aw, E); ok(/304/.test(a.cls) && /307/.test(a.cls), '各班 總平均 ' + a.cls, E);
   ok(a.rows.some(r => /^2\s*測試02.*🎯 全部 60\s*🌙 非上課 —\s*0 ⏱/.test(r)), '02 號 只 在校 ➜ 🎯 全部 60、🌙 非上課 —、最認真 0（第一百一十五次）' + a.rows[1], E);
   (await look(p)).forEach(x => E.push('📊 ' + x));
