@@ -23,7 +23,17 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
       r.o.forEach(x => ok(0, tag + ' ' + md + ' ' + r.sst + ' ' + x)); ok(1, '');
       if (md === 'zh') continue;
       const wpOpen = () => p.evaluate(() => { const w = document.querySelector('#wpop,.wpop'); return !!(w && w.offsetParent && getComputedStyle(w).display !== 'none' && w.getBoundingClientRect().width > 50); });
-      if (r.sst === 'h') { ok(/eats/.test(await p.textContent('#card')), tag + ' 頭心 卡 沒有 eats'); ok(await p.evaluate(() => document.querySelectorAll('#card [data-hh]').length >= 9), tag + ' 頭心 卡 主詞 按鈕 不到 9'); }
+      /* 第一百一十五次：句點 緊接 最後 一個 字母（字母 右邊 到 句點 左邊 ≦ 0.15 個 字 寬）*/
+      const gap = () => p.evaluate(() => [...document.querySelectorAll('#card .sw.pn')].filter(x => x.offsetParent && !x.classList.contains('hid')).map(pn => { const pv = pn.previousElementSibling; if (!pv) return 0; const en = pv.querySelector('.en'), pe = pn.querySelector('.en');
+        const rg = document.createRange(), tn = [...en.querySelectorAll('*')].concat([en]).map(e => [...e.childNodes].filter(c => c.nodeType === 3 && c.textContent.trim())).flat().pop(); if (!tn) return 0; rg.setStart(tn, tn.textContent.length - 1); rg.setEnd(tn, tn.textContent.length);
+        const r1 = rg.getBoundingClientRect(), t2 = [...pe.childNodes].find(c => c.nodeType === 3); const r2 = document.createRange(); r2.selectNodeContents(t2); const q = r2.getBoundingClientRect(); return (q.left - r1.right) / parseFloat(getComputedStyle(pe).fontSize); }));
+      (await gap()).forEach(g => ok(g <= 0.15, tag + ' ' + r.sst + ' 句點 離 最後 字母 太 遠 ' + g.toFixed(2) + ' 個 字'));
+      if (r.sst === 'h') { await p.click('[data-hh="2"]'); await p.waitForTimeout(4200); ok(/eats/.test(await p.textContent('#ssrow')), tag + ' He eats rice. 沒有 eats'); await p.click('[data-hh="0"]'); await p.waitForTimeout(4200); let L = await p.evaluate(() => [...document.querySelectorAll('#card .ssb.on')].map(x => x.textContent).join('|'));
+        ok(/I eat rice\./.test((await p.textContent('#ssrow')).replace(/\s+/g, ' ').replace(/[我吃米飯]+/g, '').replace(/ \./, '.').trim()) || /rice/.test(await p.textContent('#ssrow')), tag + ' 頭心腳 沒有 I eat rice.'); ok(/頭/.test(L) && /心/.test(L) && /腳/.test(L), tag + ' I eat rice. 標籤 ' + L);
+        (await gap()).forEach(g => ok(g <= 0.15, tag + ' rice. 句點 太 遠 ' + g.toFixed(2)));
+        await p.click('[data-hh="ken"]'); await p.waitForTimeout(4200); L = await p.evaluate(() => [...document.querySelectorAll('#card .ssb.on')].map(x => x.textContent).join('|'));
+        ok(/Ken/.test(await p.textContent('#ssrow')) && /頭/.test(L) && /心/.test(L) && /腳/.test(L), tag + ' I am Ken. 頭心腳 ' + L); }
+      if (r.sst === 'h') { ok(await p.evaluate(() => document.querySelectorAll('#card [data-hh]').length >= 9), tag + ' 頭心 卡 主詞 按鈕 不到 9'); }
       if (r.sst === 'a') { await p.click('#ssFind'); await p.click('.sw[data-r="s"]'); let t = await p.textContent('#ssok'); ok(/主詞/.test(t), tag + ' 找 動詞 點 I ' + t);
         ok(!(await wpOpen()), tag + ' 找 動詞 時 打開 了 秒懂 頁');
         await p.click('.sw[data-r="v"]'); t = await p.textContent('#ssok'); ok(/✅ 對/.test(t), tag + ' 找 動詞 點 eat ' + t); }

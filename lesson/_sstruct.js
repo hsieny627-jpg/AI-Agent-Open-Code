@@ -19,13 +19,13 @@ const CSS =
   '.sw .tk .en{font-size:clamp(52px,10vh,112px);font-weight:900;line-height:1.05;color:#fff;white-space:nowrap;transition:transform .16s,filter .16s}' +
   '.sw .tk .zh,.sw .tk .ic{display:none!important}' +
   '.sw .sz{font-style:normal;white-space:nowrap;font-size:clamp(30px,5.2vh,52px);font-weight:900;color:#DCEAF7;margin-top:.1em;min-height:1.2em}' +
-  '.sw.pn{margin-left:calc(-1 * clamp(8px,1.4vw,24px))}.sw.pn .sz{visibility:hidden}' +
+  '.sw.pn{margin-left:calc(-1 * clamp(10px,1.6vw,26px))}.sw.pn .sz{visibility:hidden}.sw.pn .tk .en{margin-left:-.06em;padding:0!important}.sw:has(+.sw.pn) .tk .en{padding-right:.02em!important}' +
   '.sw.hid{opacity:0;transform:translateY(-.8em) scale(.7)}' +
   '.sw .tk.spk .en{transform:scale(1.14);filter:brightness(1.3);text-shadow:0 0 .25em rgba(255,255,255,.6)}' +
   /* 2026-12-13 第一百一十三次 第 9 點：主詞 ＝ 金黃 底框、一般 動詞 ＝ 紅 底框、be 動詞 ＝ 玫瑰 紅（接近 紅、但 一看 就 不同）*/
-  '.sw.r-s .tk .en,.sw.r-v .tk .en,.sw.r-b .tk .en{border-radius:.16em;padding:0 .14em;box-shadow:0 0 0 .05em #fff,0 0 .3em rgba(255,255,255,.25)}.sw.r-s .tk .en{background:#FFD84A;color:#2A1D00}.sw.r-v .tk .en{background:#E0283C;color:#fff}.sw.r-b .tk .en{background:#C2185B;color:#fff;box-shadow:0 0 0 .05em #FFB3D1,0 0 .3em rgba(255,120,180,.45)}.sw.r-h .tk .en{color:#7FDBFF}.sw.r-x .tk .en{color:#D9C8FF}' +
+  '.sw.r-s .tk .en,.sw.r-v .tk .en,.sw.r-b .tk .en{border-radius:.16em;padding:0 .14em;box-shadow:0 0 0 .05em #fff,0 0 .3em rgba(255,255,255,.25)}.sw.r-s .tk .en{background:#FFD84A;color:#2A1D00}.sw.r-v .tk .en{background:#E0283C;color:#fff}.sw.r-b .tk .en{background:#C2185B;color:#fff;box-shadow:0 0 0 .05em #FFB3D1,0 0 .3em rgba(255,120,180,.45)}.sw.r-f .tk .en{background:#2E9E4A;color:#fff;border-radius:.16em;padding:0 .14em;box-shadow:0 0 0 .05em #fff}.sw.r-h .tk .en{color:#7FDBFF}.sw.r-x .tk .en{color:#D9C8FF}' +
   '.ssb{position:absolute;bottom:100%;left:50%;transform:translateX(-50%) scale(0);white-space:nowrap;font-size:clamp(22px,3.6vh,36px);font-weight:900;border-radius:.6em;padding:.05em .55em;transition:transform .45s cubic-bezier(.3,1.7,.5,1);color:#1B1300}' +
-  '.ssb.lo{bottom:calc(100% + 1.45em)}.ssb.on{transform:translateX(-50%) scale(1)}.ssb.x{left:0;transform:scale(0);transform-origin:left bottom}.ssb.x.on{transform:scale(1)}.ssb.s{background:#FFD84A}.ssb.v{background:#E0283C;color:#fff}.ssb.b{background:#C2185B;color:#fff}.ssb.h{background:#7FDBFF}.ssb.x{background:#D9C8FF}' +
+  '.ssb.lo{bottom:calc(100% + 1.45em)}.ssb.on{transform:translateX(-50%) scale(1)}.ssb.x{left:0;transform:scale(0);transform-origin:left bottom}.ssb.x.on{transform:scale(1)}.ssb.s{background:#FFD84A}.ssb.v{background:#E0283C;color:#fff}.ssb.b{background:#C2185B;color:#fff}.ssb.f{background:#2E9E4A;color:#fff}.ssb.h{background:#7FDBFF}.ssb.x{background:#D9C8FF}' +
   '.ssgap{display:inline-flex;align-items:center;justify-content:center;min-width:3.2em;height:1.1em;font-size:clamp(44px,8.4vh,90px);border:.06em dashed #FFE14A;border-radius:.2em;color:#FFE14A;font-weight:900;animation:ssGap 1.1s ease-in-out infinite}' +
   '@keyframes ssGap{50%{box-shadow:0 0 .35em #FFE14A;background:rgba(255,225,74,.12)}}' +
   '.ssq{font-size:clamp(60px,12vh,120px);line-height:1;color:#FF7A7A;font-weight:900;animation:ssShk .5s ease-in-out 3}@keyframes ssShk{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}' +
@@ -34,7 +34,7 @@ const CSS =
   '.ssok{font-size:clamp(22px,min(4.4vh,3.6vw),44px);font-weight:900;color:#0B3A1C;background:#7CF0A0;border-radius:.6em;padding:.05em .6em;visibility:hidden}.ssok.on{visibility:visible;animation:ssStamp .55s cubic-bezier(.3,1.9,.5,1)}' +
   '.ssok.no{background:#FF9A9A;color:#4A0000}@keyframes ssStamp{0%{transform:scale(2.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}' +
   '.ssfx{font-size:clamp(19px,min(3.6vh,3vw),36px);font-weight:900;color:#3A2600;background:linear-gradient(180deg,#FFF2A8,#FFD23F);border-radius:.6em;padding:.12em .7em;visibility:hidden;text-align:center;line-height:1.35}.ssfx.on{visibility:visible;animation:ssCap .5s cubic-bezier(.3,1.6,.5,1)}' +
-  '.ssfx b{color:#8A4B00}.ssfx .ssgs{color:#7A5A00;background:#FFD84A;border-radius:.3em;padding:0 .2em}.ssfx .ssgv{color:#fff;background:#E0283C;border-radius:.3em;padding:0 .2em}.ssfx .ssgb{color:#fff;background:#C2185B;border-radius:.3em;padding:0 .2em}.ssfx .ssgh{color:#06607A}' +
+  '.ssfx b{color:#8A4B00}.ssfx .ssgs{color:#7A5A00;background:#FFD84A;border-radius:.3em;padding:0 .2em}.ssfx .ssgv{color:#fff;background:#E0283C;border-radius:.3em;padding:0 .2em}.ssfx .ssgb{color:#fff;background:#C2185B;border-radius:.3em;padding:0 .2em}.ssfx .ssgh{color:#06607A}.ssfx .ssgf{color:#fff;background:#2E9E4A;border-radius:.3em;padding:0 .2em}' +
   '.ssbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}' +
   '.ssbar button{min-height:56px;padding:4px 18px;border-radius:16px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-family:inherit;font-weight:900;font-size:clamp(20px,3vh,28px);line-height:1.1;cursor:pointer}' +
   '.ssbar button.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}.ssbar button.pc{background:#3B2A66;border-color:#B79CFF}.ssbar button.pc.used{opacity:.4}' +
@@ -53,7 +53,7 @@ const JS = function () {
   /* 一個 字 ＝ 一格：英文（.tk[data-w]）＋正下方 中文；role ＝ s 主詞／v 動詞／h 幫手 動詞／x 補充 */
   var tile = function (w) { var en = w[0], zh = w[1] || '', pn = /^[.?!]$/.test(en);
     return '<span class="sw hid' + (pn ? ' pn' : '') + '" data-r="' + (w[2] || '') + '"><span class="ssb"></span><span class="tk" data-w="' + esc(en) + '"><span class="en">' + (w[3] || esc(en)) + '</span><span class="zh"></span><span class="ic"></span></span><i class="sz">' + esc(zh) + '</i></span>'; };
-  var ROLE = { s: '🙂 主詞', v: '❤ 動詞', h: '🤝 幫手 動詞', x: '📍 在 哪裡', b: '❤ be 動詞' };   /* 標籤 短 一點，不 互相 蓋住 */
+  var ROLE = { f: '🦶 腳', s: '🙂 主詞', v: '❤ 動詞', h: '🤝 幫手 動詞', x: '📍 在 哪裡', b: '❤ be 動詞' };   /* 標籤 短 一點，不 互相 蓋住 */
   var VERB = [['eat', '吃'], ['sleep', '睡覺'], ['study', '讀書'], ['talk', '說話']];
   SHOW.sst = function (box, c, api) {
     /* 世代 號碼：重 演、換 一張、按 互動 按鈕 ＝ 舊 的 計時 全部 作廢（不然 兩段 動畫 搶 同 一排 字）*/
@@ -98,17 +98,20 @@ const JS = function () {
     /* 卡片 裡 的 按鈕、找 動詞 的 字：點 了 不要 傳 到 字卡 引擎（不然 引擎 當成「點 卡片」重 演 一次、或 打開 秒懂 頁）；平常 點 英文 字 ＝ 秒懂 頁 照舊 */
     ss.addEventListener('click', function (e) { if (!e.target.closest('.tk') || ss.classList.contains('find')) e.stopPropagation(); });
     var K = c.sst; ss.classList.toggle('noeq', K === 'a' || K === 'c' || K === 'e' || K === 'h');
-    if (K === 'h') { /* 2026-12-13 第一百一十三次 第 9 點：最 前面 的 小 故事 ＝ 主詞 是 頭、動詞 是 心（頭 一直 換，心 都 一樣）*/
+    if (K === 'h') { /* 2026-12-13 第一百一十三次 第 9 點：主詞 ＝ 頭、動詞 ＝ 心；第一百一十五次（老師）：I eat. ➜ I eat rice.（rice ＝ 🦶 腳），I am. ➜ I am Ken.（Ken ＝ 🦶 腳）＝ 有 頭、心、腳 才 是 意義 完整 的 句子 */
       var HS = [['I', '我', '🧒'], ['You', '你', '👧'], ['He', '他', '👦'], ['She', '她', '👩'], ['It', '牠', '🐶'], ['Emma', '艾瑪', '👧'], ['My dad', '我的 爸爸', '👨'], ['We', '我們', '🧑‍🤝‍🧑'], ['They', '他們', '👨‍👩‍👧']];
-      var one3 = function (n) { var h = HS[n], s3 = /^(He|She|It|Emma|My dad)$/.test(h[0]), ws = [[h[0], h[1], 's']];
-        ws.push([s3 ? 'eats' : 'eat', '吃', 'v', s3 ? 'eat<span class="ssing">s</span>' : null]); ws.push(['.', '']); return ws; };
-      var shw = function (n, done) { clr(); var ws = one3(n); put(ws); var ts = tiles(); ts[0]._lab = { s: '🙂 頭' }; ts[ws.length - 2]._lab = { v: '❤ 心' };
-        drop(function () { badge(ts[0], 's'); W(function () { badge(ts[ws.length - 2], 'v'); say(plain(ws), words(), function () { if (done) W(done, 700); }); }, 600); }); };
-      sb.classList.add('hh'); if (ss) ss.classList.add('hhc'); sb.innerHTML = HS.map(function (h, n) { return '<button data-hh="' + n + '">' + h[2] + ' ' + h[0] + '</button>'; }).join('');
-      [].forEach.call(sb.querySelectorAll('[data-hh]'), function (b) { b.onclick = function () { stop(); [].forEach.call(sb.querySelectorAll('[data-hh]'), function (x) { x.classList.toggle('on', x === b); }); shw(+b.getAttribute('data-hh'), function () { fxS('🙂 頭 換 了，❤ 心 還是 <span class="ssgv">動詞</span>'); }); }; });
-      capS('🙂 主詞 ＝ 頭　❤ 動詞 ＝ 心');
-      var k0 = 0; (function nx() { if (k0 >= HS.length) { capS('🙂 頭 一直 換，❤ 心 都 一樣'); fxS('每 一句 都 要 有 <span class="ssgs">🙂 頭（主詞）</span> ＋ <span class="ssgv">❤ 心（動詞）</span>'); stamp('✅ 有 頭 有 心 ＝ 完整 的 句子'); return; }
-        [].forEach.call(sb.querySelectorAll('[data-hh]'), function (x) { x.classList.toggle('on', +x.getAttribute('data-hh') === k0); }); var n = k0++; W(function () { shw(n, nx); }, n ? 200 : 400); })();
+      var one3 = function (n) { if (n === 'ken') return [['I', '我', 's'], ['am', '是', 'b'], ['Ken', '肯', 'f'], ['.', '']];
+        var h = HS[n], s3 = /^(He|She|It|Emma|My dad)$/.test(h[0]), ws = [[h[0], h[1], 's']];
+        ws.push([s3 ? 'eats' : 'eat', '吃', 'v', s3 ? 'eat<span class="ssing">s</span>' : null]); ws.push(['rice', '米飯', 'f']); ws.push(['.', '']); return ws; };
+      var shw = function (n, done) { clr(); var ws = one3(n); put(ws); var ts = tiles(), kb = n === 'ken'; ts[0]._lab = { s: '🙂 頭' }; ts[1]._lab = kb ? { b: '❤ 心（be 動詞）' } : { v: '❤ 心' }; ts[2]._lab = { f: '🦶 腳' };
+        drop(function () { badge(ts[0], 's'); W(function () { badge(ts[1], kb ? 'b' : 'v'); W(function () { badge(ts[2], 'f'); say(plain(ws), words(), function () { if (done) W(done, 700); }); }, 600); }, 600); }); };
+      sb.classList.add('hh'); if (ss) ss.classList.add('hhc'); sb.innerHTML = HS.map(function (h, n) { return '<button data-hh="' + n + '">' + h[2] + ' ' + h[0] + '</button>'; }).join('') + '<button data-hh="ken">🧒 I am Ken.</button>';
+      [].forEach.call(sb.querySelectorAll('[data-hh]'), function (b) { b.onclick = function () { stop(); [].forEach.call(sb.querySelectorAll('[data-hh]'), function (x) { x.classList.toggle('on', x === b); }); var v = b.getAttribute('data-hh'), kn = v === 'ken';
+        shw(kn ? 'ken' : +v, function () { fxS(kn ? 'I am.（我 是。）✖ 沒有 🦶 腳 ➜ I am <span class="ssgf">Ken</span>. ✔ 意思 完整' : '🙂 頭 換 了，❤ 心 還是 <span class="ssgv">動詞</span>，🦶 腳 讓 意思 更 清楚'); }); }; });
+      capS('🙂 主詞 ＝ 頭　❤ 動詞 ＝ 心　🦶 ＝ 腳');
+      var k0 = 0; (function nx() { if (k0 > HS.length) { capS('🙂 頭 ＋ ❤ 心 ＋ 🦶 腳'); fxS('<span class="ssgs">🙂 頭（主詞）</span> ＋ <span class="ssgv">❤ 心（動詞）</span> ＋ <span class="ssgf">🦶 腳</span>'); stamp('✅ 有 頭、心、腳 ＝ 意義 完整 的 句子'); return; }
+        var n = k0++, key = n === HS.length ? 'ken' : n; [].forEach.call(sb.querySelectorAll('[data-hh]'), function (x) { x.classList.toggle('on', x.getAttribute('data-hh') === String(key)); });
+        W(function () { if (key === 'ken') capS('I am.（我 是。）不 完整 ➜ 加 上 🦶 腳'); shw(key, nx); }, n ? 200 : 400); })();
     } else if (K === 'a') { /* ① 主詞 ＋ 動詞 */
       var vk = c._v || 0, V = VERB[vk], S = [['I', '我', 's'], [V[0], V[1], 'v'], ['.', '']];
       sb.innerHTML = VERB.map(function (v, n) { return '<button class="' + (n === vk ? 'on' : '') + '" data-v="' + n + '">I ' + v[0] + '.</button>'; }).join('') + '<button id="ssFind">👆 你 來 找 動詞</button>';
@@ -172,6 +175,6 @@ const JS = function () {
 };
 module.exports = { CSS, HTML: '<script>/* 🧩 lesson/_sstruct.js */\n(' + JS.toString() + ')();</script>',
   /* 卡片 資料（四年級 老師 上課 版 #t0）*/
-  CARDS: [['h', '🙂❤ 主詞 ＝ 頭、動詞 ＝ 心'], ['a', '① 主詞 ＋ 動詞'], ['b', '② I am. 完整 嗎？'], ['c', '③ be 動詞 也 是 動詞'], ['d', '④ I sleep. ➜ I am sleeping…'], ['e', '⑤ 動詞 是 am 還是 sleeping？']].map(x => ({ type: 'show', fn: 'sst', sst: x[0], kind: '🧩 句子 結構 的 秘密', sstl: x[1] })),
-  SAYS: ['You eat.', 'He eats.', 'She eats.', 'It eats.', 'Emma eats.', 'My dad eats.', 'We eat.', 'They eat.', 'I eat.', 'I sleep.', 'I study.', 'I talk.', 'eat', 'sleep', 'study', 'talk', 'I am.', 'I am Ken.', 'I am ten.', 'I am in the bedroom.', 'I am sleeping in the bedroom.', 'I am sleeping.', 'am', 'is', 'are', 'am, is, are', 'sleeping', 'am sleeping'],
+  CARDS: [['h', '🙂❤🦶 頭、心、腳'], ['a', '① 主詞 ＋ 動詞'], ['b', '② I am. 完整 嗎？'], ['c', '③ be 動詞 也 是 動詞'], ['d', '④ I sleep. ➜ I am sleeping…'], ['e', '⑤ 動詞 是 am 還是 sleeping？']].map(x => ({ type: 'show', fn: 'sst', sst: x[0], kind: '🧩 句子 結構 的 秘密', sstl: x[1] })),
+  SAYS: ['I eat rice.', 'You eat rice.', 'He eats rice.', 'She eats rice.', 'It eats rice.', 'Emma eats rice.', 'My dad eats rice.', 'We eat rice.', 'They eat rice.', 'rice', 'Ken', 'You eat.', 'He eats.', 'She eats.', 'It eats.', 'Emma eats.', 'My dad eats.', 'We eat.', 'They eat.', 'I eat.', 'I sleep.', 'I study.', 'I talk.', 'eat', 'sleep', 'study', 'talk', 'I am.', 'I am Ken.', 'I am ten.', 'I am in the bedroom.', 'I am sleeping in the bedroom.', 'I am sleeping.', 'am', 'is', 'are', 'am, is, are', 'sleeping', 'am sleeping'],
   WORDS: ['You', 'He', 'She', 'It', 'Emma', 'My', 'dad', 'We', 'They', 'eats', 'I', 'am', 'is', 'are', 'eat', 'sleep', 'study', 'talk', 'Ken', 'ten', 'in', 'the', 'bedroom', 'sleeping'] };

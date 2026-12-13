@@ -78,8 +78,8 @@ function patTxt(spec){return parse(spec).map(B=>B.filter(x=>x.type!=='g').map(x=
  * g ＝ 🎯 學 什麼、w ＝ 💪 對 英文 有 什麼 幫助、ask ＝ 🤔 引導 思考 的 最後 一個 問題、qz ＝ 隨堂 測驗 的 題型 */
 const SC=[
  /* 2026-12-13 第一百一十三次 第 10-(1) 點：最 前面 一個 小 故事：子音 ＝ 頭（藍框）、母音 ＝ 心（紅框）；人 一定 有 心 ➜ 每 個 字 一定 有 母音（a 自己 就 是 一個 字）*/
- {k:'hh',hh:1,t:'🙂❤ 子音 ＝ 頭、母音 ＝ 心',g:'<span class="cb">子音 ＝ 頭（藍框）</span>　<span class="vb">母音 ＝ 心（紅框）</span>',w:'每 個 字 一定 有 心（母音）',rows:[{s:'a!=ai',au:'s_ai'},{s:'b.e!=ee',au:'b-ee'},{s:'b.a.t',au:'b-ae-t'}],ask:'🤔 每 個 字 一定 有 哪 一種？',cap:'人 一定 有 <span class="vb">心</span> ➜ 每 個 英文 字 一定 有 <span class="vb">母音</span>',
-  ca:[{t:'🙂 頭 ＝ 子音（藍框）',s:'b',a:'s_b'},{t:'❤ 心 ＝ 母音（紅框）',s:'e!=ee',a:'s_ee'},{t:'a 只有 心 ➜ 自己 就 是 一個 字',s:'a!=ai',a:'s_ai'},{t:'頭 ＋ 心 ＝ be',s:'b.e!=ee',p:1,a:'b-ee'},{t:'頭 ＋ 心 ＋ 頭 ＝ bat',s:'b.a.t',p:1,a:'b-ae-t'},{t:'✅ 沒有 心 不能 活；沒有 母音 不能 唸'}]},
+ {k:'hh',hh:1,t:'🙂❤🦶 頭、心、腳',g:'<span class="cb">開頭 子音 ＝ 頭</span>　<span class="vb">母音 ＝ 心</span>　<span class="cb">結尾 子音 ＝ 🦶 腳</span>',w:'每 個 字 一定 有 心（母音）；有 🦶 腳（結尾 子音）＝ 基本 完整',rows:[{s:'a!=ai',au:'s_ai'},{s:'b.e!=ee',au:'b-ee'},{s:'b.a.t',au:'b-ae-t'}],ask:'🤔 每 個 字 一定 有 哪 一種？',cap:'人 一定 有 <span class="vb">心</span> ➜ 每 個 英文 字 一定 有 <span class="vb">母音</span>；有 了 結尾 子音 ＝ 有 了 🦶 腳 ➜ 基本 完整',
+  ca:[{t:'🙂 頭 ＝ 子音（藍框）',s:'b',a:'s_b'},{t:'❤ 心 ＝ 母音（紅框）',s:'e!=ee',a:'s_ee'},{t:'a 只有 心 ➜ 自己 就 是 一個 字',s:'a!=ai',a:'s_ai'},{t:'頭 ＋ 心 ＝ be',s:'b.e!=ee',p:1,a:'b-ee'},{t:'頭 ＋ 心 ＋ 🦶 腳 ＝ bat',s:'b.a.t',p:1,a:'b-ae-t'},{t:'🦶 結尾 的 子音 ＝ 腳：有 頭、心、腳 ＝ 基本 完整 的 個體',s:'b.a.t',p:1,a:'b-ae-t'},{t:'✅ 沒有 心 不能 活；沒有 母音 不能 唸'}]},
  /* 2026-12-13 第一百一十三次 Q7 甲：子＋母（ㄅㄚ、be he me）移到 秒懂 動畫 最 前面 */
  /* 2026-12-07 第七十九次 老師 第 4 點：新 主題「英語 單字 拼音 拼字 結構 的 秘密」（子 ＝ 藍框、母 ＝ 紅框）：注音 ㄅ＋ㄚ ➜ be he me［子 母］➜ CVC bat bet bit bot but［子 母 子］*/
  {k:'sec1',t:'🧩 拼字 結構 的 秘密 ①：注音 也 是 子＋母',g:'<span class="cb">ㄅ 子</span> ＋ <span class="vb">ㄚ 母</span> ＝ ㄅㄚ',w:'英文 的 字 也 是 這樣 拼',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba'}],ask:'🤔 ㄅ 是 子音 還是 母音？',cap:'<span class="cb">子 ＝ 藍框</span>　<span class="vb">母 ＝ 紅框</span>　ㄅ（子）＋ ㄚ（母）＝ ㄅㄚ',qz:'cv',
