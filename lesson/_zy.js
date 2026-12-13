@@ -75,7 +75,7 @@ const W = {
   read: { g: 'r:R ea:IY d:D', sy: 'read' }, draw: { g: 'd:D r:R aw:AO', sy: 'draw' }, write: { g: 'w:- r:R i:AY t:T e:-', sy: 'write' },
   dance: { g: 'd:D a:AE n:N c:S e:-', sy: 'dance' }, swim: { g: 's:S w:W i:IH m:M', sy: 'swim' }, run: { g: 'r:R u:AH n:N', sy: 'run' },
   jump: { g: 'j:JH u:AH m:M p:P', sy: 'jump' }, fly: { g: 'f:F l:L y:AY', sy: 'fly' }, climb: { g: 'c:K l:L i:AY m:M b:-', sy: 'climb' },
-  hop: { g: 'h:HH o:AA p:P', sy: 'hop' }, dig: { g: 'd:D i:IH g:G', sy: 'dig' }, talk: { g: 't:T a:AO l:- k:K', sy: 'talk' }, /* 2026-12-07 第七十九次 句子 結構 的 秘密 */ eat: { g: 'ea:IY t:T', sy: 'eat' }, sleep: { g: 's:S l:L ee:IY p:P', sy: 'sleep' }, study: { g: 's:S t:T u:AH d:D y:IY', sy: 'stu·dy' }, years: { g: 'y:Y ea:IH r:RC s:Z', sy: 'years' }, old: { g: 'o:OW l:L d:D', sy: 'old' },
+  hop: { g: 'h:HH o:AA p:P', sy: 'hop' }, dig: { g: 'd:D i:IH g:G', sy: 'dig' }, talk: { g: 't:T a:AO l:- k:K', sy: 'talk' }, /* 2026-12-07 第七十九次 句子 結構 的 秘密 */ eat: { g: 'ea:IY t:T', sy: 'eat' }, eats: { g: 'ea:IY t:T s:S', sy: 'eats' }, sleep: { g: 's:S l:L ee:IY p:P', sy: 'sleep' }, study: { g: 's:S t:T u:AH d:D y:IY', sy: 'stu·dy' }, years: { g: 'y:Y ea:IH r:RC s:Z', sy: 'years' }, old: { g: 'o:OW l:L d:D', sy: 'old' },
   roll: { g: 'r:R o:OW ll:L', sy: 'roll' }, play: { g: 'p:P l:L a:EY y:-', sy: 'play' },
   puppy: { g: 'p:P u:AH pp:P y:IY', sy: 'pu·ppy' }, kitten: { g: 'k:K i:IH tt:T e:AH0 n:N', sy: 'ki·tten' }, parrot: { g: 'p:P a:AE rr:R o:AH0 t:T', sy: 'pa·rrot' },
   goldfish: { g: 'g:G o:OW l:L d:D f:F i:IH sh:SH', sy: 'gold·fish' }, lizard: { g: 'l:L i:IH z:Z a:AH0 r:RC d:D', sy: 'li·zard' },

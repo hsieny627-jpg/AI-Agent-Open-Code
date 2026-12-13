@@ -11,11 +11,11 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
     await p.goto('file://' + __dirname + '/../g4l34/teach/index.html#t0'); await p.waitForTimeout(800);
     await p.evaluate(() => { window.say = function (t, x, o) { if (o && o.done) setTimeout(o.done, 30); return Promise.resolve(); }; });
     const idx = await p.evaluate(() => CARDS.map((c, k) => c.fn === 'sst' ? k : -1).filter(k => k >= 0));
-    ok(idx.length === 5, tag + ' #t0 沒有 5 張 句子 結構 卡 ' + idx.length);
+    ok(idx.length === SST.CARDS.length, tag + ' #t0 沒有 '+SST.CARDS.length+' 張 句子 結構 卡 ' + idx.length);
     const miss = await p.evaluate(L => L.filter(t => !AUD[String(t).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase()]), SST.SAYS); ok(!miss.length, tag + ' 沒有 語音 ' + miss.join('|'));
     for (const md of ['0', 'zh']) for (const k of idx) {
       await p.evaluate(([k, md]) => { const b = document.querySelector('[data-md="' + md + '"]'); if (b) b.click(); try { stopPlay(); } catch (e) {} window.i = k; draw(1); }, [k, md]);
-      await p.waitForTimeout(k === idx[3] ? 17000 : 9500);
+      await p.waitForTimeout(k === idx[idx.length - 2] ? 17000 : 9500);
       const r = await p.evaluate(() => { const o = [], cd = document.getElementById('card'), V = { w: innerWidth, h: innerHeight };
         [...cd.querySelectorAll('.sw .tk .en,.ssbar button,.sscap,.ssfx.on,.sseq.on,.ssb.on')].forEach(e => { const q = e.getBoundingClientRect(); if (q.width && (q.left < -2 || q.right > V.w + 2 || q.bottom > V.h + 2)) o.push('超出 畫面：' + e.textContent.slice(0, 18)); });
         [...cd.querySelectorAll('.sw:not(.pn)')].forEach(m => { if (!m.querySelector('.sz').textContent.trim()) o.push('沒有 中文：' + m.textContent.slice(0, 12)); });
@@ -23,6 +23,7 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
       r.o.forEach(x => ok(0, tag + ' ' + md + ' ' + r.sst + ' ' + x)); ok(1, '');
       if (md === 'zh') continue;
       const wpOpen = () => p.evaluate(() => { const w = document.querySelector('#wpop,.wpop'); return !!(w && w.offsetParent && getComputedStyle(w).display !== 'none' && w.getBoundingClientRect().width > 50); });
+      if (r.sst === 'h') { ok(/eats/.test(await p.textContent('#card')), tag + ' 頭心 卡 沒有 eats'); ok(await p.evaluate(() => document.querySelectorAll('#card [data-hh]').length >= 9), tag + ' 頭心 卡 主詞 按鈕 不到 9'); }
       if (r.sst === 'a') { await p.click('#ssFind'); await p.click('.sw[data-r="s"]'); let t = await p.textContent('#ssok'); ok(/主詞/.test(t), tag + ' 找 動詞 點 I ' + t);
         ok(!(await wpOpen()), tag + ' 找 動詞 時 打開 了 秒懂 頁');
         await p.click('.sw[data-r="v"]'); t = await p.textContent('#ssok'); ok(/✅ 對/.test(t), tag + ' 找 動詞 點 eat ' + t); }

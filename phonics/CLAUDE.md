@@ -1,5 +1,14 @@
 # 🔤 Phonics Master（phonics/）— 規格（接手 的 Claude 先 讀完 再 動手）
 
+
+## 2026-12-13 第一百一十三次（先讀 這一節）— 計畫 `review2/2026-12-13_第一百一十三次_計畫.md`
+- 🗺️ 拼音 地圖 秒懂 動畫 順序：**hh（🙂 子音 ＝ 頭、❤ 母音 ＝ 心）➜ sec1 ➜ sec2（Q7 子＋母 最 前面）➜ zy（ㄅ一／be、ㄅㄚ／bat）➜ ab ➜ cv0 ➜ sec3 …**；試煉 關卡 號碼 `phonics/_map_games.js` STGM 已經 跟著 搬（hh 放 第 1 關）。
+- Q8：ㄝ一 a_e／ai 等 同 聲音 拼法 都 算 對，再 告訴 學生 真的 拼法（`SAMEV`、`sameV`、`altV`；隨堂 測驗、map2、map3）。
+- sounds.html#map：注音 一排 一家族（「無」第一排、ㄅㄆㄇㄈ…）、〔注音 開／關〕、〔1／2／3 個 子音〕、a_e 第一個 母音 黃＋最後 e 灰、au 的 u 灰、aw 的 w 灰；聽音 拼字 4 個 選項＋注音 提示；th2 一律 顯示 看得懂 的 字。
+- 每 個 組合 都 有 聲音（`tools/ph_gen113.py` 補 152 個；量 19,104 個 組合 0 個 沒 聲音）；**50 個 真的 例外 字**（CMU＋wordfreq Zipf ≧ 3）＝ 規則 唸法 ↔ 真的 唸法 圖表＋〔🔊 真的 唸法〕（`tools/ph_xreal113.py`、`phonics/_xreal.json`、音檔 `xr_*.mp3`）。
+- ch ＝ ㄎ（Christmas…）、🎭 雙面人 門 位置 中立、L R M N 老師 錄音（`tools/ph_fix113.py`）。量測 `node phonics/_verify_113.js`、`node phonics/_verify_59.js`。
+- 語音 產生：sherpa-onnx 一定 用 `<1.13`（2.0.4 會 產生 空 聲音）。
+
 ## 2026-12-12 第一百一十二次（先讀 這一節）— 計畫 `review2/2026-12-12_第一百一十二次_計畫.md`
 | 項目 | 做法 |
 |---|---|

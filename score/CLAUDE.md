@@ -1,5 +1,11 @@
 # 成績紀錄（score/）— 規格（接手的 Claude 先讀完再動手）
 
+
+## 2026-12-13 第一百一十三次（先讀 這一節）— 計畫 `review2/2026-12-13_第一百一十三次_計畫.md`
+- 密碼 ＝ **3 個 小寫 字母＋4 個 數字（7 碼）**；舊 8 碼 一律 不 收 ＝ 老師 重新 部署 那一刻 全部 學生 自動 重設（第 12 點 乙；`_server.js` 回 `f:7`，`_client.js` 換 進 全部 網頁 `tools/swap113_client.js`；量測 `node score/_verify_pw.js`）。
+- 🏅 拼字 前 5 名 ＝ 全 年級（Q1 乙，`_calc.js` gtop）。**要 重新 部署** https://hsieny627-jpg.github.io/AI-Agent-Open-Code/score/update.html 。
+- Q3 正向 心理 小遊戲 老師看板 專區 ＝ 還 是 預覽（`listen/2026-12-13_Q3/`），老師 同意 才 做。
+
 ## 2026-12-12 第一百一十二次（先讀 這一節）— 計畫 `review2/2026-12-12_第一百一十二次_計畫.md`
 - 老師看板〔🏅 比賽 練習〕分頁：⌨️ 拼字 打字（spl）／✍️ 拼字 書寫（splw）／🏆 拼字 模擬 比賽（splm，看 raw 拼對 題數）／🎤 朗讀 比賽（rdc）；前 5 名。`_calc.js` 沒 改 ＝ **不用 重新 部署**。
 - 44 音 遊戲 題組 自動 多 `g?gm_ph-sd13`、`sd14`（`_bank.js` 照 SND.TH）。

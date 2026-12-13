@@ -1,5 +1,10 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
+
+## 2026-12-13 第一百一十三次（先讀 這一節）— 計畫 `review2/2026-12-13_第一百一十三次_計畫.md`
+- 秒懂 頁〔🎵〕非重音 母音 黃＋縮 到 84%（Q6 乙）、音節 之間 天藍 虛線（第 11 點）；`node lesson/_wpop_swap.js` 換 全站（g3l34／g4l34 要 跑 自己 的 build）。
+- 🧩 句子 結構 的 秘密（`_sstruct.js`）：新 第一張 `h`「🙂 主詞 ＝ 頭、❤ 動詞 ＝ 心」（I／You／He／She／It／Emma／My dad／We／They ＋ eat／eats）；字 放大；主詞 金黃 框、一般 動詞 紅 框（#E0283C）、be 動詞 玫瑰紅 框（#C2185B）。`_zy.js` 加 eats。量測 `node lesson/_verify_sst.js`（卡 數 ＝ SST.CARDS.length）。
+
 ## 2026-12-12 第一百一十二次 — 計畫 `review2/2026-12-12_第一百一十二次_計畫.md`
 - engineer、volunteer：第一個 e ＝ 一、第二個 e 灰（跟 pioneer 一樣）；play 等 8 個 ay 字 的 y 灰（老師 乙）。
 

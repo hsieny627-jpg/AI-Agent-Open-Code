@@ -1,4 +1,9 @@
 # 🎤 朗讀 比賽 練功 秘笈（reading/）— 規格（2026-12-12 第一百一十二次 建立）
+
+## 2026-12-13 第一百一十三次（先讀 這一節）— 計畫 `review2/2026-12-13_第一百一十三次_計畫.md`
+- 右上角〔中文〕＋〔無〕〔雙語注音〕〔KK〕〔IPA〕（預設 無）；全文 聽 每 一句〔⏸️ 暫停〕〔速度〕（第 4 點，`lesson/_zy_read.js`、`reading/_gloss.js`）。
+- 只 給 參賽 學生（Q5 丙）：⚡〔🏅 比賽 練習〕資料夾 裡 有 QR／網址（`live/_cr_host.js`）；總首頁 不 放。
+
 計畫＋等老師：`review2/2026-12-12_第一百一十二次_計畫.md`。網址 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/reading/index.html?g=3 、`?g=4`
 | 項目 | 做法 |
 |---|---|
