@@ -38,6 +38,8 @@ const CSS =
   '.ssbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}' +
   '.ssbar button{min-height:56px;padding:4px 18px;border-radius:16px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-family:inherit;font-weight:900;font-size:clamp(20px,3vh,28px);line-height:1.1;cursor:pointer}' +
   '.ssbar button.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}.ssbar button.pc{background:#3B2A66;border-color:#B79CFF}.ssbar button.pc.used{opacity:.4}' +
+  '.ss.hhc{gap:clamp(4px,1vh,10px)}.ss.hhc .ssrow{padding-top:2.4em}.ss.hhc .ssb.lo{bottom:100%}.ss.hhc .ssrow{padding-top:2.6em}.ss.hhc .sw .tk .en{font-size:clamp(44px,8.6vh,96px)}.ss.hhc .ssok:empty{min-height:0;height:0}' +
+  '.ssbar.hh{flex-wrap:wrap;gap:6px;max-width:calc(100% - 150px);margin:0 auto}@media (min-aspect-ratio:1/1){.ssbar.hh{flex-wrap:nowrap;max-width:calc(100% - 270px)}.ssbar.hh button{font-size:clamp(16px,min(2.6vh,1.55vw),26px)!important;padding:2px 7px!important}}.ssbar.hh button{min-height:50px;padding:2px 10px;font-size:clamp(17px,min(2.6vh,1.9vw),26px);white-space:nowrap}' +
   '.ssbar button.ok{background:#1F7A3A;border-color:#7CF0A0}.ssbar button.no{background:#7A1F1F;border-color:#FF9A9A}' +
   '.ss.find .sw{cursor:pointer}.ss.find .sw .tk .en{outline:.05em dashed rgba(255,255,255,.45);border-radius:.15em}' +
   '.sw.bad{animation:ssShk .4s ease-in-out 2}' +
@@ -67,7 +69,7 @@ const JS = function () {
       var aw = cd.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) - 16, ts = [].slice.call(row.children), gp = parseFloat(getComputedStyle(row).columnGap) || 0;
       var need = ts.reduce(function (a, x) { return a + x.offsetWidth + (parseFloat(getComputedStyle(x).marginLeft) || 0); }, 0) + gp * Math.max(0, ts.length - 1); if (need > aw && aw > 0) row.style.zoom = (aw / need).toFixed(3);
       var ah = cd.clientHeight - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0), top = ss.getBoundingClientRect().top - cd.getBoundingClientRect().top - parseFloat(cs.paddingTop || 0);
-      if (ss.scrollHeight + top > ah && ah > 0) ss.style.zoom = Math.max(.45, (ah - top) / ss.scrollHeight).toFixed(3); };
+      if (ss.scrollHeight + top > ah - 14 && ah > 0) ss.style.zoom = Math.max(.45, (ah - top - 14) / ss.scrollHeight).toFixed(3); };
     var put = function (ws) { row.innerHTML = ws.map(tile).join(''); ssFit(); };
     var tiles = function () { return [].slice.call(row.querySelectorAll('.sw')); };
     var words = function () { return tiles().filter(function (m) { return !m.classList.contains('pn'); }).map(function (m) { return m.querySelector('.tk'); }); };
@@ -82,7 +84,7 @@ const JS = function () {
       api.T(fin, 6000); };
     var stamp = function (s, no) { ok.className = 'ssok' + (no ? ' no' : ''); ok.innerHTML = s; void ok.offsetWidth; ok.classList.add('on'); };
     var eqS = function (h) { eq.classList.remove('on'); eq.innerHTML = h; void eq.offsetWidth; eq.classList.add('on'); };
-    var fxS = function (h) { fx.classList.remove('on'); fx.innerHTML = h; void fx.offsetWidth; fx.classList.add('on'); };
+    var fxS = function (h) { fx.classList.remove('on'); fx.innerHTML = h; void fx.offsetWidth; fx.classList.add('on'); if (ss && ss.classList.contains('hhc')) ssFit(); };
     var clr = function () { ok.classList.remove('on'); eq.classList.remove('on'); fx.classList.remove('on'); ss.classList.remove('find'); };
     var plain = function (ws) { return ws.map(function (w) { return w[0]; }).join(' ').replace(/ ([.?!])/g, '$1'); };
     var stop = function () { c._gen++; if (window.sayStop) sayStop(); };
@@ -100,9 +102,9 @@ const JS = function () {
       var HS = [['I', '我', '🧒'], ['You', '你', '👧'], ['He', '他', '👦'], ['She', '她', '👩'], ['It', '牠', '🐶'], ['Emma', '艾瑪', '👧'], ['My dad', '我的 爸爸', '👨'], ['We', '我們', '🧑‍🤝‍🧑'], ['They', '他們', '👨‍👩‍👧']];
       var one3 = function (n) { var h = HS[n], s3 = /^(He|She|It|Emma|My dad)$/.test(h[0]), ws = [[h[0], h[1], 's']];
         ws.push([s3 ? 'eats' : 'eat', '吃', 'v', s3 ? 'eat<span class="ssing">s</span>' : null]); ws.push(['.', '']); return ws; };
-      var shw = function (n, done) { clr(); var ws = one3(n); put(ws); var ts = tiles(); ts[0]._lab = { s: HS[n][2] + ' 頭（主詞）' }; ts[ws.length - 2]._lab = { v: '❤ 心（動詞）' };
+      var shw = function (n, done) { clr(); var ws = one3(n); put(ws); var ts = tiles(); ts[0]._lab = { s: '🙂 頭' }; ts[ws.length - 2]._lab = { v: '❤ 心' };
         drop(function () { badge(ts[0], 's'); W(function () { badge(ts[ws.length - 2], 'v'); say(plain(ws), words(), function () { if (done) W(done, 700); }); }, 600); }); };
-      sb.innerHTML = HS.map(function (h, n) { return '<button data-hh="' + n + '">' + h[2] + ' ' + h[0] + '</button>'; }).join('');
+      sb.classList.add('hh'); if (ss) ss.classList.add('hhc'); sb.innerHTML = HS.map(function (h, n) { return '<button data-hh="' + n + '">' + h[2] + ' ' + h[0] + '</button>'; }).join('');
       [].forEach.call(sb.querySelectorAll('[data-hh]'), function (b) { b.onclick = function () { stop(); [].forEach.call(sb.querySelectorAll('[data-hh]'), function (x) { x.classList.toggle('on', x === b); }); shw(+b.getAttribute('data-hh'), function () { fxS('🙂 頭 換 了，❤ 心 還是 <span class="ssgv">動詞</span>'); }); }; });
       capS('🙂 主詞 ＝ 頭　❤ 動詞 ＝ 心');
       var k0 = 0; (function nx() { if (k0 >= HS.length) { capS('🙂 頭 一直 換，❤ 心 都 一樣'); fxS('每 一句 都 要 有 <span class="ssgs">🙂 頭（主詞）</span> ＋ <span class="ssgv">❤ 心（動詞）</span>'); stamp('✅ 有 頭 有 心 ＝ 完整 的 句子'); return; }
