@@ -77,14 +77,15 @@ function patTxt(spec){return parse(spec).map(B=>B.filter(x=>x.type!=='g').map(x=
 /* ══ ① 秒懂 動畫：從 零 開始 的 鷹架（每 段 一個 新 觀念，都 站 在 前 一段 上面）══
  * g ＝ 🎯 學 什麼、w ＝ 💪 對 英文 有 什麼 幫助、ask ＝ 🤔 引導 思考 的 最後 一個 問題、qz ＝ 隨堂 測驗 的 題型 */
 const SC=[
- {k:'zy',t:'👂 聲音 可以 拆、可以 合',g:'ㄅ＋ㄚ ＝ ㄅㄚ',w:'拼 英文 也 是 這樣',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba'}],ask:'🤔 ㄅㄚ 有 幾 個 聲音？',cap:'ㄅ 和 ㄚ 兩個 聲音 ➜ 快快 合 起來 ＝ ㄅㄚ',ca:[{t:'先 唸 ㄅ',s:'[ㄅ]c',a:'zy_b'},{t:'再 唸 ㄚ',s:'[ㄚ]v',a:'zy_a'},{t:'快快 合 起來 ＝ ㄅㄚ',s:'[ㄅ]c.[ㄚ]v',a:'zy_ba'},{t:'✅ 2 個 聲音 ➜ 合 成 1 個 字'}],cap0:'<span class="cb">ㄅ</span> ＋ <span class="vb">ㄚ</span> ＝ ㄅㄚ',qz:'zy'},
- {k:'ab',t:'🔤 字母 也 有 聲音',g:'b ＝ ㄅ',w:'看到 字母 ➜ 想到 聲音',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba',dim:1},{s:'b.a.t',au:'b-ae-t'}],ask:'🤔 b 和 ㄅ 一樣 嗎？',cap:'英文 字母 b 的 聲音 ＝ 注音 ㄅ',ca:[{t:'注音 ㄅ',s:'[ㄅ]c',a:'zy_b'},{t:'英文 b 也 唸 ㄅ',s:'b',a:'s_b'},{t:'a 唸 ㄝㄚ',s:'a',a:'s_ae'},{t:'✅ 看到 字母 ➜ 想到 它 的 聲音'}],cap0:'<span class="cb">b ＝ ㄅ</span>　<span class="vb">a ＝ ㄝㄚ</span>',qz:'zy'},
- {k:'cv0',t:'🔴🔵 子音 和 母音 是 什麼？',g:'🔴 母音 ＝ 嘴巴 打開　🔵 子音 ＝ 擋 一下',w:'每 個 字 先 找 🔴 母音，就 會 分、會 唸',cv:1,rows:[],ask:'🤔 cat 的 母音 是 哪 一個？',cap:'<span class="vb">a e i o u</span> ＝ 母音（5 個）　其他 21 個 ＝ <span class="cb">子音</span>',qz:'cv',ca:[{t:'🔴 母音：嘴巴 打開，聲音 可以 拉 很 長',s:'a',a:'s_ae'},{t:'🔵 子音：嘴唇、舌頭、牙齒 先 擋 一下',s:'b',a:'s_b'},{t:'英文 只有 5 個 母音 字母',s:'a.e.i.o.u',p:1},{t:'cat ＝ 🔵 子 ＋ 🔴 母 ＋ 🔵 子',s:'c.a.t',p:1,a:'k-ae-t'},{t:'✅ 看到 字 ➜ 先 找 🔴 母音'}]},
+ /* 2026-12-13 第一百一十三次 Q7 甲：子＋母（ㄅㄚ、be he me）移到 秒懂 動畫 最 前面 */
  /* 2026-12-07 第七十九次 老師 第 4 點：新 主題「英語 單字 拼音 拼字 結構 的 秘密」（子 ＝ 藍框、母 ＝ 紅框）：注音 ㄅ＋ㄚ ➜ be he me［子 母］➜ CVC bat bet bit bot but［子 母 子］*/
  {k:'sec1',t:'🧩 拼字 結構 的 秘密 ①：注音 也 是 子＋母',g:'<span class="cb">ㄅ 子</span> ＋ <span class="vb">ㄚ 母</span> ＝ ㄅㄚ',w:'英文 的 字 也 是 這樣 拼',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba'}],ask:'🤔 ㄅ 是 子音 還是 母音？',cap:'<span class="cb">子 ＝ 藍框</span>　<span class="vb">母 ＝ 紅框</span>　ㄅ（子）＋ ㄚ（母）＝ ㄅㄚ',qz:'cv',
   ca:[{t:'ㄅ ＝ 🔵 子音（藍框）',s:'[ㄅ]c',a:'zy_b'},{t:'ㄚ ＝ 🔴 母音（紅框）',s:'[ㄚ]v',a:'zy_a'},{t:'子 ＋ 母 ＝ ㄅㄚ',s:'[ㄅ]c.[ㄚ]v',a:'zy_ba'},{t:'✅ 拼音 的 秘密：子 ＋ 母'}]},
  {k:'sec2',t:'🧩 拼字 結構 的 秘密 ②：子 ＋ 母',g:'be　he　me ＝ <span class="cb">子</span> <span class="vb">母</span>',w:'跟 ㄅㄚ 一樣：子 ＋ 母',rows:[{s:'b.e!=ee',au:'b-ee'},{s:'h.e!=ee',au:'h-ee'},{s:'m.e!=ee',au:'m-ee'}],ask:'🤔 be 的 母音 是 哪 一個？',cap:'be、he、me ＝ <span class="cb">子</span> ＋ <span class="vb">母</span>（e 唸 名字 ㄧ）',qz:'cv',
   ca:[{t:'b ＝ 🔵 子',s:'b',a:'s_b'},{t:'e ＝ 🔴 母（唸 名字 ㄧ）',s:'e!=ee',a:'s_ee'},{t:'子 ＋ 母 ＝ be',s:'b.e!=ee',a:'b-ee'},{t:'換 子：he',s:'h.e!=ee',a:'h-ee'},{t:'換 子：me',s:'m.e!=ee',a:'m-ee'},{t:'✅ 子 ＋ 母'}]},
+ {k:'zy',t:'👂 聲音 可以 拆、可以 合',g:'ㄅ＋ㄚ ＝ ㄅㄚ',w:'拼 英文 也 是 這樣',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba'}],ask:'🤔 ㄅㄚ 有 幾 個 聲音？',cap:'ㄅ 和 ㄚ 兩個 聲音 ➜ 快快 合 起來 ＝ ㄅㄚ',ca:[{t:'先 唸 ㄅ',s:'[ㄅ]c',a:'zy_b'},{t:'再 唸 ㄚ',s:'[ㄚ]v',a:'zy_a'},{t:'快快 合 起來 ＝ ㄅㄚ',s:'[ㄅ]c.[ㄚ]v',a:'zy_ba'},{t:'✅ 2 個 聲音 ➜ 合 成 1 個 字'}],cap0:'<span class="cb">ㄅ</span> ＋ <span class="vb">ㄚ</span> ＝ ㄅㄚ',qz:'zy'},
+ {k:'ab',t:'🔤 字母 也 有 聲音',g:'b ＝ ㄅ',w:'看到 字母 ➜ 想到 聲音',rows:[{s:'[ㄅ]c.[ㄚ]v',au:'zy_ba',dim:1},{s:'b.a.t',au:'b-ae-t'}],ask:'🤔 b 和 ㄅ 一樣 嗎？',cap:'英文 字母 b 的 聲音 ＝ 注音 ㄅ',ca:[{t:'注音 ㄅ',s:'[ㄅ]c',a:'zy_b'},{t:'英文 b 也 唸 ㄅ',s:'b',a:'s_b'},{t:'a 唸 ㄝㄚ',s:'a',a:'s_ae'},{t:'✅ 看到 字母 ➜ 想到 它 的 聲音'}],cap0:'<span class="cb">b ＝ ㄅ</span>　<span class="vb">a ＝ ㄝㄚ</span>',qz:'zy'},
+ {k:'cv0',t:'🔴🔵 子音 和 母音 是 什麼？',g:'🔴 母音 ＝ 嘴巴 打開　🔵 子音 ＝ 擋 一下',w:'每 個 字 先 找 🔴 母音，就 會 分、會 唸',cv:1,rows:[],ask:'🤔 cat 的 母音 是 哪 一個？',cap:'<span class="vb">a e i o u</span> ＝ 母音（5 個）　其他 21 個 ＝ <span class="cb">子音</span>',qz:'cv',ca:[{t:'🔴 母音：嘴巴 打開，聲音 可以 拉 很 長',s:'a',a:'s_ae'},{t:'🔵 子音：嘴唇、舌頭、牙齒 先 擋 一下',s:'b',a:'s_b'},{t:'英文 只有 5 個 母音 字母',s:'a.e.i.o.u',p:1},{t:'cat ＝ 🔵 子 ＋ 🔴 母 ＋ 🔵 子',s:'c.a.t',p:1,a:'k-ae-t'},{t:'✅ 看到 字 ➜ 先 找 🔴 母音'}]},
  {k:'sec3',t:'🧩 拼字 結構 的 秘密 ③：子 ＋ 母 ＋ 子',g:'bat bet bit bot but ＝ <span class="cb">子</span> <span class="vb">母</span> <span class="cb">子</span>',w:'只 換 中間 的 母，就 是 新 的 字',rows:[{s:'b.a.t',au:'b-ae-t'},{s:'b.e.t',au:'b-eh-t'},{s:'b.i.t',au:'b-ih-t'},{s:'b.o.t',au:'b-aa-t'},{s:'b.u.t',au:'b-uh-t'}],ask:'🤔 5 個 字 哪裡 不一樣？',cap:'<span class="cb">子</span> ＋ <span class="vb">母</span> ＋ <span class="cb">子</span>：只 換 中間 的 🔴 母音 ＝ 5 個 字',qz:'cv',
   ca:[{t:'bat ＝ 子 ＋ 母 ＋ 子',s:'b.a.t',a:'b-ae-t'},{t:'換 母：bet',s:'b.e.t',a:'b-eh-t'},{t:'換 母：bit',s:'b.i.t',a:'b-ih-t'},{t:'換 母：bot',s:'b.o.t',a:'b-aa-t'},{t:'換 母：but',s:'b.u.t',a:'b-uh-t'},{t:'✅ 子 ＋ 母 ＋ 子（CVC）'}]},
  {k:'cvc',t:'👀 看字 讀音：一個 一個 唸 ➜ 合 起來',g:'看到 字 ➜ 唸 出來',w:'沒 學 過 的 字 也 會 唸',how:'R',rows:[{s:'m.a.p',au:'m-ae-p'},{s:'p.i.g',au:'p-ih-g'}],ask:'🤔 紅框 在 哪裡？',cap:'👀 看 字 ➜ 🔴 找 母音 ➜ 一個 一個 唸 ➜ 🔗 合 起來',qz:'readA',ca:[{t:'① 👀 看 字',s:'m.a.p'},{t:'② 🔴 找 母音：a',s:'m.a.p',v:1},{t:'③ 一個 一個 唸：m ‧ a ‧ p',s:'m.a.p',p:1},{t:'④ 🔗 合 起來 ＝ map',s:'m.a.p',a:'m-ae-p'}]},
@@ -308,6 +309,10 @@ const XBS=new Set(typeof XBAD!=='undefined'?XBAD:[]),BDS=new Set(typeof BADC!=='
 const REALW=new Set('badge edge ledge hedge wedge ridge bridge judge fudge lodge dodge have give bell tell sell well fell yell hill fill will bill pill mill doll dull gull puff cuff cliff stiff stuff sniff fluff kiss miss boss moss toss less mess pass mass glass class grass dress press cross bliss ball tall fall call hall wall mall small stall good hood wood foot look cook hook took shook stood at an in on it up am and ant ask end ink'.split(' '));
 let MLV=LS.g('mlv','b'),MS=LS.g('ms2',{o:'b',v:'a',c:'t'}),MG={o:LS.g('mgo','b'),c:LS.g('mgc','b')};
 const VNM={e_e:'e_e',a:'a',e:'e',i:'i',o:'o',u:'u',a_e:'a_e',i_e:'i_e',o_e:'o_e',u_e:'u_e',ai:'ai',ay:'ay',ee:'ee',ea:'ea',oa:'oa',ow:'ow',ou:'ou',ow2:'ow',oi:'oi',oy:'oy',au:'au',aw:'aw',oo:'oo',oo2:'oo',ar:'ar',or:'or',er:'er',ir:'ir',ur:'ur'};
+/* 2026-12-13 第一百一十三次 Q8 甲：聽 ➜ 拼 的 時候，聲音 一樣 的 拼法（a_e／ai／ay ㄝ一…）都 算 對，再 告訴 學生 這個 字 真的 拼法 */
+const SAMEV={a_e:1,ai:1,ay:1,e_e:2,ee:2,ea:2,o_e:3,oa:3,ow:3,oi:4,oy:4,au:5,aw:5,er:6,ir:6,ur:6};const sameV=(a,b)=>a!==b&&SAMEV[a]&&SAMEV[a]===SAMEV[b];
+function altV(y){/* 同 聲音 的 另 一個 拼法（拼 起來 也 合 拼字 習慣）*/return SH(Object.keys(SAMEV).filter(x=>sameV(x,y.v)&&MAPC.ok(y.o,x,y.c)))[0]||null}
+const sameMsg=(put,y)=>'✅ <b>聲音 對 了！</b> '+VNM[put]+' 也 唸 這個 聲音 👍　這個 字 真的 拼法 ＝ <span class="en">'+y.x.w+'</span>（'+VNM[y.v]+'）';
 const VSUB={ow:'ㄜㄨ',ow2:'ㄝㄠ',au:'ㄛ',aw:'ㄛ',oo:'長 ㄨ',oo2:'短 ㄨㄜ',ou:'ㄝㄠ',oi:'ㄛ一',oy:'ㄛ一'};
 function codeOf(o,v,c){return MAPC.code(o,v,c)}function spellOf(o,v,c){return MAPC.spell(o,v,c)}
 /* 拼字 ➜ 方框 的 寫法 */
@@ -395,14 +400,14 @@ function pracStart(kind){const y=R(pracPool());if(!y)return;PRAC={kind,y,k:{},st
   $('#pX').onclick=()=>{PRAC=null;P.hidden=true;pracCols(null);mapDraw()}}
 async function pracTwice(y){const box=M2?$('#m2w'):$('#mapOut'),me=++TOK;for(let k=0;k<2;k++){if(me!==TOK)return;await sayWhole(box,y.x.c,me);await wait(350)}}
 function pracDone(y,msg){PRAC.done=1;pracSteps();$('#pRes').innerHTML=msg+'<div class="pnext">👉 再 聽 一次？還是 ➡ 下一題？</div>';$('#pAns').hidden=true;$('#pNx2').classList.add('pulse');pracTwice(y)}
-function pracCheck(){if(!PRAC||PRAC.kind!=='spell'||PRAC.done)return;const y=PRAC.y;if(MS.o===y.o&&MS.v===y.v&&MS.c===y.c)pracDone(y,'🎉 <b>拼 對 了！</b> <span class="en">'+y.x.w+'</span>')}
+function pracCheck(){if(!PRAC||PRAC.kind!=='spell'||PRAC.done)return;const y=PRAC.y;if(MS.o===y.o&&MS.c===y.c&&sameV(MS.v,y.v)){const pv=MS.v;MS.v=y.v;LS.s('ms2',MS);mapDraw();pracDone(y,sameMsg(pv,y));return}if(MS.o===y.o&&MS.v===y.v&&MS.c===y.c)pracDone(y,'🎉 <b>拼 對 了！</b> <span class="en">'+y.x.w+'</span>')}
 function pracReveal(){const y=PRAC.y;PRAC.done=0;MS={o:y.o,v:y.v,c:y.c};mapDraw();PRAC.done=0;pracDone(y,'👉 答案 ＝ <b class="en">'+y.x.w+'</b>　下 一題 自己 拼 拼 看')}
 $('#pSpell').onclick=()=>pracStart('spell');$('#pRead').onclick=()=>pracStart('read');
 /* map2（新 版本）：每 一個 方框 正下方〔▲〕〔▼〕直接 換（照 Phonics Master 字卡 的 操作，字 在 最 上面 大大 的）*/
 function m2List(k){const A=MLV==='a';return k==='o'?(A?ON.b.concat(ON.a2,ON.a3):ON.b):k==='v'?(A?VV.b.concat(VV.a,VV.t):VV.b):(A?CO.b.concat(CO.d,CO.a2,CO.n2,CO.a3):CO.b.concat(CO.d))}
 /* 2026-11-17 第五十八次 老師 (7)：你 來 拼 的 時候 不 用 一直 轉 ▲▼ ➜ 每 個 方框 下面 直接 4 個 選項（對 的＋3 個 只 差 一點 的），點 一下 就 放 進去 */
 function m2Pick(k){const y=PRAC.y,L=m2List(k).filter(x=>x!==y[k]),near=L.filter(x=>x!==y[k]&&(x[0]===y[k][0]||x.length===y[k].length)),far=L.filter(x=>x!==y[k]&&near.indexOf(x)<0);
-  const O=SH([y[k]].concat(SH(near).concat(SH(far)).filter(x=>{const T=Object.assign({},y);T[k]=x;return MAPC.ok(T.o,T.v,T.c)}).slice(0,3)));PRAC.op=PRAC.op||{};PRAC.op[k]=PRAC.op[k]||O;return PRAC.op[k]}
+  const O=SH([y[k]].concat(SH(near).concat(SH(far)).filter(x=>{const T=Object.assign({},y);T[k]=x;return MAPC.ok(T.o,T.v,T.c)}).slice(0,3)));if(k==='v'){const a2=altV(y);if(a2&&O.indexOf(a2)<0){const r=O.findIndex(x=>x!==y.v);if(r>=0)O[r]=a2}}PRAC.op=PRAC.op||{};PRAC.op[k]=PRAC.op[k]||O;return PRAC.op[k]}
 function m2Arrows(){const box=$('#m2w');let seenV=false;const PK=PRAC&&PRAC.kind==='spell';qsa(box,'.bx').forEach(b=>{if(b.classList.contains('g')||b.classList.contains('rr'))return;const k=b.classList.contains('c')?(seenV?'c':'o'):(seenV=true,'v');
   if(PK){b.appendChild(H('div','m2p',m2Pick(k).map(x=>'<button data-m2p="'+k+'" data-v="'+x+'" class="'+(MS[k]===x?'on':'')+'">'+(k==='v'?VNM[x]:x)+'</button>').join('')));return}
   b.appendChild(H('div','m2a','<button data-m2="'+k+'" data-d="-1">▲</button><span>'+(k==='o'?'字首':k==='v'?'母音':'字尾')+'</span><button data-m2="'+k+'" data-d="1">▼</button>'))})}
@@ -456,8 +461,9 @@ const TAILON=false;   /* 第六十一次 老師 2-(2)：〔👂 聽 最後 的 �
 function m3Rime(y){if(!y||y.c==='無')return null;const cd=codeOf(y.o,y.v,y.c).split('-').slice(1).join('-'),rc='0-'+cd;return AV.has(rc)&&!BDS.has(rc)?rc:null}
 /* 點 字母 ＝ 唸 那個 字母 的 聲音＋發光（看 ➜ 讀 公布 答案 以前 也 可以）*/
 function ckSay(row,spec){if(!row)return;const S=parse(spec),cks=qsa(row,'.ck');let k=0;for(const B of S)for(const b of B)for(const c of b.ch){const el=cks[k++];if(!el)continue;const a=c.sil||b.type==='g'?null:(c.au||auOf(c.t,b.coda));if(!a)continue;el.style.cursor='pointer';el.onclick=ev=>{ev.stopPropagation();el.classList.add('on');say(a).then(()=>el.classList.remove('on'))}}}
-function m3Opts(y,k){/* 第一百零五次 字尾 甲：字尾 b／p、d／t、g／k（ck）雙胞胎 不 一起 當 選項 */const vt=x=>String(x).replace(/(ck|[bdgpkt])$/,(m,c,o,s)=>/n$/.test(s.slice(0,o))&&/[gk]/.test(m)?m:({b:'p',d:'t',g:'k',ck:'k'})[m]||m);const L=m2List(k).filter(x=>x!==y[k]&&!(k==='c'&&vt(x)===vt(y[k]))),near=L.filter(x=>x[0]===y[k][0]||x.slice(-1)===y[k].slice(-1)),far=L.filter(x=>near.indexOf(x)<0);
-  return SH([y[k]].concat(SH(near).concat(SH(far)).filter(x=>{const T=Object.assign({},y);T[k]=x;return MAPC.ok(T.o,T.v,T.c)&&(k!=='v'||!/_e$/.test(x)===!/_e$/.test(y.v))}).slice(0,5)))}
+let m3Opts=function(y,k){/* 第一百零五次 字尾 甲：字尾 b／p、d／t、g／k（ck）雙胞胎 不 一起 當 選項 */const vt=x=>String(x).replace(/(ck|[bdgpkt])$/,(m,c,o,s)=>/n$/.test(s.slice(0,o))&&/[gk]/.test(m)?m:({b:'p',d:'t',g:'k',ck:'k'})[m]||m);const L=m2List(k).filter(x=>x!==y[k]&&!(k==='c'&&vt(x)===vt(y[k]))),near=L.filter(x=>x[0]===y[k][0]||x.slice(-1)===y[k].slice(-1)),far=L.filter(x=>near.indexOf(x)<0);
+  return SH([y[k]].concat(SH(near).concat(SH(far)).filter(x=>{const T=Object.assign({},y);T[k]=x;return MAPC.ok(T.o,T.v,T.c)&&(k!=='v'||!/_e$/.test(x)===!/_e$/.test(y.v)||(M3K==='spell'&&sameV(x,y.v)))}).slice(0,5)));}
+const m3Opts0=m3Opts;m3Opts=function(y,k){const O=m3Opts0(y,k);if(k==='v'&&M3K==='spell'){const a2=altV(y);if(a2&&O.indexOf(a2)<0){const r=O.findIndex(x=>x!==y.v);if(r>=0)O[r]=a2}}return O};
 function m3Part(k,val,y){/* 一塊 的 聲音：照 方框 的 字母 一個 一個 唸 */const T=Object.assign({},y);T[k]=val;const sp=specOfMap(T.o,T.v,T.c),S=parse(sp)[0];let i=k==='o'?0:k==='v'?(T.o?1:0):(T.o?2:1);const b=S[i];return b?b.ch.map(c=>c.sil?null:auOf(c.t,b.coda)).filter(Boolean):[]}
 async function m3SayParts(a){const me=++TOK;for(const f of a){if(me!==TOK)return;await sayW(f,me)}}
 function m3New(){const y=R(pracPool().filter(z=>MLV==='a'||z.c!=='無'));M3S={y,put:{o:null,v:null,c:null},tries:0};m3Draw();if(M3K==='spell')say(y.x.c)}
@@ -489,7 +495,8 @@ function m3Draw(){const W=$('#m3'),S=M3S,y=S.y,ks=['o','v','c'].filter(k=>k!=='o
   qsa(W,'#m3sl [data-m3a]').forEach(e=>e.onclick=()=>{e.classList.add('on');say(e.dataset.m3a).then(()=>e.classList.remove('on'))});
   const msgTop=()=>{const m=$('#m3msg');if(m&&m.scrollIntoView)try{m.scrollIntoView({block:'center',behavior:FAST?'auto':'smooth'})}catch(x){}};
   if(g('#m3sk'))g('#m3sk').onclick=()=>{M3F=0;S.put={o:y.o||null,v:y.v,c:y.c};S.good=1;S.bad=null;S.msg='👉 答案 ＝ <b class="en">'+y.x.w+'</b>　再 聽 一次，下 一題 自己 拼 拼 看';m3Draw();msgTop();blendRow($('#m3sl'),specOfMap(y.o,y.v,y.c),y.x.c)};
-  if(g('#m3ck'))g('#m3ck').onclick=async()=>{const bad={};ks.forEach(k=>{if(S.put[k]!==y[k])bad[k]=1});S.tries++;
+  if(g('#m3ck'))g('#m3ck').onclick=async()=>{const bad={};ks.forEach(k=>{if(S.put[k]!==y[k]&&!(k==='v'&&M3K==='spell'&&sameV(S.put[k],y[k])))bad[k]=1});S.tries++;
+    if(!Object.keys(bad).length&&S.put.v!==y.v){const pv=S.put.v;S.put.v=y.v;M3F++;S.good=1;S.bad=null;S.msg=sameMsg(pv,y);m3Draw();msgTop();await m3Blend(y);return}
     if(!Object.keys(bad).length){M3F++;S.good=1;S.bad=null;S.msg='🎉 <b>拼 對 了！</b> <span class="en">'+y.x.w+'</span>';m3Draw();msgTop();await m3Blend(y);return}
     M3F=0;S.bad=bad;const k=Object.keys(bad)[0];S.msg='❌ <b>'+nm[k]+'</b> 不對：你 放 的 '+(S.put[k]==='無'?'—':k==='v'?VNM[S.put[k]]:S.put[k])+' ➜ 聽 一次 對 的 聲音，再 試 一次';m3Draw();msgTop();
     await m3SayParts(m3Part(k,S.put[k],y));await wait(350);await m3SayParts(m3Part(k,y[k],y));

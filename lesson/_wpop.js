@@ -62,7 +62,7 @@ const CSS =
   '#wpop .wpl{position:relative}' +
   '#wpop .wpl.sS{transform:translateY(-.2em) scale(1.36);color:#FF4E4E;text-shadow:0 0 .12em rgba(255,90,90,.45)}' +
   /* 第一百零九次 老師：唸到 哪 一個 母音 那 個 字母 稍微 發光（重音 ＝ 變 大 變 高＋發光；非重音 ＝ 黃色＋發光、大小 不變）*/ '#wpop .wpl.sP{text-shadow:0 0 .1em #fff,0 0 .22em rgba(255,236,150,.95),0 0 .42em rgba(255,212,59,.7)}#wpop .wpl.sS.sP{text-shadow:0 0 .1em #fff,0 0 .24em rgba(255,140,140,.95),0 0 .46em rgba(255,78,78,.75)}' +
-  '#wpop .wpl.sy{color:#FFD43B!important}' +
+  '#wpop .wpl.sy{color:#FFD43B!important;transform:scale(.84);transform-origin:50% 88%}' + /* 第一百一十三次 Q6 乙：非 重音 母音 黃＋稍微 縮小（重音 大、非 重音 小 ＝ Gilbert Clear Speech 大點／小點 節奏 教法）*/
   '#wpop .sdot{position:absolute;left:50%;top:-.16em;transform:translate(-50%,-50%);width:.15em;height:.15em;border-radius:50%;background:#FFFFFF;box-shadow:0 0 .1em rgba(255,255,255,.9);animation:wpDot .5s cubic-bezier(.2,.8,.3,1.6);pointer-events:none}' +
   '#wpop .sdot b{position:absolute;left:50%;bottom:120%;transform:translateX(-50%);font:900 .9em/1 "Noto Sans TC",sans-serif;color:#fff;display:none}' +
   '#wpop .sdot.S{width:.2em;height:.2em;background:#FFD24A;box-shadow:0 0 .16em rgba(255,210,74,.95)}' +
@@ -73,7 +73,7 @@ const CSS =
   '#wpop .wpyc i,#wpop .wpyl i{font-style:normal;display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#fff;margin:0 .12em;vertical-align:.05em}' +
   '#wpop .wpyl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}' +
   '#wpop .wpyl>span{display:inline-flex;align-items:center;gap:.35em;padding:6px 16px;border-radius:999px;background:#16213E;border:2px solid #4D5E85;font-size:clamp(20px,3vh,28px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}#wpop .wpyl>span.go{opacity:1;transform:none}' +
-  '#wpop .wpyl .kS{font-family:Andika,sans-serif;color:#FF4E4E;font-size:1.35em;line-height:1;transform:translateY(-.1em)}#wpop .wpyl .ky{font-family:Andika,sans-serif;color:#FFD43B;font-size:1.2em;line-height:1}' +
+  '#wpop .wpyl .kS{font-family:Andika,sans-serif;color:#FF4E4E;font-size:1.35em;line-height:1;transform:translateY(-.1em)}#wpop .wpyl .ky{font-family:Andika,sans-serif;color:#FFD43B;font-size:1em;line-height:1}' +
   '#wpop .wpq{display:flex;flex-direction:column;align-items:center;gap:12px}' +
   '#wpop .wpq .qq{font-size:clamp(26px,4vh,40px);color:#FFE27A}' +
   '#wpop .wpq .qo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}' +
@@ -84,7 +84,7 @@ const CSS =
   /* 第一百零九次 練一練：原本 的 字 收起來；先 不 看 字（👂）➜ 公布 時 白色 大 字；答對 綠框、答錯 紅框 */
   '#wpop.mpr #wpG,#wpop.mpr .wptop{display:none}#wpop.mpr .wpb{padding-top:clamp(20px,3vh,36px)}' +
   '#wpop .sph{display:flex;align-items:center;gap:16px;font-size:clamp(24px,3.6vh,36px);color:#9FD8FF}#wpop .sphe{min-height:60px;padding:2px 24px;border-radius:999px;border:3px solid #FFD24A;background:#3A2A00;color:#FFE27A;font:900 clamp(22px,3vh,30px)/1 "Noto Sans TC",sans-serif;cursor:pointer}' +
-  '#wpop .spw{position:relative;display:flex;align-items:flex-end;padding:.45em 0 .62em;font-size:clamp(64px,13vh,140px)}#wpop .spw .wpl{color:#fff}#wpop .spw .wpl.v{color:#FFD43B}#wpop .spw .wpl.sS{color:#FF4E4E}' +
+  '#wpop .spw{position:relative;display:flex;align-items:flex-end;padding:.45em 0 .62em;font-size:clamp(64px,13vh,140px)}#wpop .spw .wpl{color:#fff}#wpop .spw .wpl.v{color:#FFD43B;transform:scale(.84);transform-origin:50% 88%}#wpop .spw .wpl.sS{color:#FF4E4E}' +
   '#wpop .spw.spm{padding:.2em 0}#wpop .spmq{font:900 .42em/1.2 "Noto Sans TC",sans-serif;color:#9FD8FF;padding:.3em .8em;border:3px dashed #4D5E85;border-radius:.4em}' +
   '#wpop .spzq{position:absolute;bottom:0;transform:translateX(-50%) scale(.6);opacity:0;font-size:.4em;transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.3,1.4)}#wpop .spzq.go{opacity:1;transform:translateX(-50%)}' +
   '#wpop .spz{font-size:clamp(28px,4.4vh,46px);color:#FFE27A;min-height:1.1em}' +
