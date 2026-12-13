@@ -30,6 +30,13 @@ function serve() { return new Promise(ok => { const T = { '.html': 'text/html', 
     r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   s.listen(0, '127.0.0.1', () => { HTTP = 'http://127.0.0.1:' + s.address().port; ok(s); }); }); }
 const typeP = async (p, s) => { for (const c of s) { await p.click('#scPwK button[data-p="' + c + '"]'); } };
+/* 第一百一十四次：新 密碼 秒懂 動畫（還 沒 設 ＋ 伺服器 f:7 才 出現）➜ 量 一次、等 按鈕 亮、按 ➜ 進 密碼 頁 */
+const NEWS = { seen: 0 };
+async function newsSkip(p, tag) { const h = await p.evaluate(() => { const g = document.getElementById('scPwGo'); if (!g) return null; const r = g.getBoundingClientRect(), b = document.querySelector('.scpw').getBoundingClientRect();
+    return { on: g.classList.contains('on'), h: r.height, out: r.bottom > innerHeight + 1 || b.right > innerWidth + 1, txt: document.querySelector('.pwnw').textContent }; });
+  if (!h) return false; NEWS.seen++; ck(tag + ' 新 密碼 動畫：按鈕 一開始 還 不能 按', !h.on); ck(tag + ' 新 密碼 動畫：放得下、按鈕 ≧ 48px', !h.out && h.h >= 48);
+  ck(tag + ' 新 密碼 動畫：寫 清空＋親師生 平台＋abc1234', /清空/.test(h.txt) && /親師生/.test(h.txt) && /3 個 小寫 字母/.test(h.txt) && /4 個 數字/.test(h.txt));
+  await p.waitForTimeout(5600); await p.click('#scPwGo'); await p.waitForTimeout(250); return true; }
 const pwState = p => p.evaluate(() => { const c = document.getElementById('scPwC'); if (!c) return null; const r = [].map.call(c.children, i => i.className.split(' ')[0]),
   keys = [].map.call(document.querySelectorAll('#scPwK button'), b => b.getBoundingClientRect()), lo = document.querySelector('.scpw').getBoundingClientRect();
   return { t: document.getElementById('scPwT').textContent, m: document.getElementById('scPwM').textContent, cells: r.join(''), ex: document.querySelectorAll('.pwex i').length, nk: keys.length,
@@ -44,13 +51,14 @@ const pwState = p => p.evaluate(() => { const c = document.getElementById('scPwC
     await p.goto(HTTP + '/g3-review/index.html'); await p.waitForTimeout(500);
     await p.click('#scBarIn'); await p.waitForTimeout(300);
     for (const k of '30412') await p.click('.sckey button[data-k="' + k + '"]'); await p.click('.sckey button[data-k="ok"]'); await p.waitForTimeout(1300);
+    ck(tag + ' 第一百一十四次：還 沒 設 ＝ 先 看 新 密碼 動畫', await newsSkip(p, tag));
     let s = await pwState(p); ck(tag + ' 5 碼 以後 有 密碼 頁', !!s);
-    if (s) { ck(tag + ' 第一次 ＝ 設 密碼：' + s.t, /第一次/.test(s.t)); ck(tag + ' 第一百一十三次：粉紅 3 格＋藍 4 格 ' + s.cells, s.cells === 'llldddd');
+    if (s) { ck(tag + ' 第一次 ＝ 設 密碼：' + s.t, /第一次|新 密碼/.test(s.t)); ck(tag + ' 第一百一十三次：粉紅 3 格＋藍 4 格 ' + s.cells, s.cells === 'llldddd');
       ck(tag + ' 動畫 範例 7 個 字', s.ex === 7); ck(tag + ' 先 字母 鍵盤', s.letters && s.nk >= 26); ck(tag + ' 按鈕 ≧ 48px（' + s.small + ' 個 太小）', !s.small);
       ck(tag + ' 密碼 頁 放得下', !s.out); ck(tag + ' 不 左右 捲', s.ox <= 1);
       await typeP(p, 'abc'); s = await pwState(p); ck(tag + ' 第三十八次 4-(1)：打 的 時候 看不到 字（●●●）', await p.evaluate(() => document.getElementById('scPwC').textContent === '●●●')); ck(tag + ' 3 個 字母 以後 ＝ 數字 鍵盤', !s.letters && s.nk >= 12); ck(tag + ' 數字 鍵盤 按鈕 ≧ 48px', !s.small); ck(tag + ' 數字 鍵盤 放得下', !s.out);
       await typeP(p, '1234'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(200); s = await pwState(p); ck(tag + ' 再 打 一次：' + s.t, /再 打 一次/.test(s.t));
-      await typeP(p, 'abc1235'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(200); s = await pwState(p); ck(tag + ' 兩次 不一樣 ＝ 重設：' + s.m, /不一樣/.test(s.m) && /第一次/.test(s.t));
+      await typeP(p, 'abc1235'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(200); s = await pwState(p); ck(tag + ' 兩次 不一樣 ＝ 重設：' + s.m, /不一樣/.test(s.m) && /第一次|新 密碼/.test(s.t));
       await typeP(p, 'abc1234'); await p.click('#scPwK button[data-p="ok"]'); await typeP(p, 'abc1234'); await p.click('#scPwK button[data-p="ok"]'); await p.waitForTimeout(1400);
       /* 2026-10-31 第三十五次 第 12 點：設好 ＝ 一定 先 勾「我為自己的密碼：記憶和負責。」 */
       { const v = await p.evaluate(() => { const b = document.getElementById('scVowB'), l = document.getElementById('scVowL'); return b && l ? { dis: b.disabled, t: l.textContent, id: window.SCID || '', fs: parseFloat(getComputedStyle(l).fontSize), bh: b.getBoundingClientRect().height, ov: document.getElementById('scovb').scrollHeight - document.getElementById('scovb').clientHeight } : null; });

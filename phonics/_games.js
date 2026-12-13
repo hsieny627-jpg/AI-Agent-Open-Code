@@ -182,10 +182,13 @@ function end(g){document.body.classList.remove('fever');const N=nq(g),fr=g.ok/N,
    '<div class="enext">'+(g.ok===N?'💯 全部 答對：你 已經 學會 了！':'💪 下一步：聽 錯 的 字 ➜ 再 玩 一次，挑戰 '+N+' ／ '+N)+'</div>'+
    (W.length?'<h2>📒 錯題 再 聽 一次</h2><div class="rv">'+W.map(w=>'<div class="r" data-rv="'+w+'">'+(parts(w)?wordHTML(w)+allTiles(w):'<span class="wd" style="font-size:40px">'+w+'</span>')+'<span class="zh">'+(REAL[w]?REAL[w].em+' '+REAL[w].zh:BKW[w]?ICON(BKW[w].ic)+' '+BKW[w].zh:'🔮 魔法 咒語')+'</span><button data-rw="'+w+'">🔊</button></div>').join('')+'</div>':'<h2>💯 全部 答對！太 厲害 了！</h2>')+
    (W.length?'<div class="lk" id="lk">🔒 先 聽完 每 一個 錯題 的 正確 發音</div>':'')+
-   '<div class="row" id="endRow"'+(W.length?' hidden':'')+'><button class="big" data-go="'+g.k+'">🔁 再 玩 一次</button><button class="big cy" id="back">🎮 換 遊戲</button></div></div>';
+   (g.live&&CRP?'<div id="endRow"'+(W.length?' hidden':'')+'></div></div>':'<div class="row" id="endRow"'+(W.length?' hidden':'')+'><button class="big" data-go="'+g.k+'">🔁 再 玩 一次</button><button class="big cy" id="back">🎮 換 遊戲</button></div></div>');
   /* 第四十九次 老師：遊戲 結束 一定 要 聽 過 一次 剛才 答錯 的 字 的 正確 發音 ➜ 每 一個 都 唸 完（✔）才 出現〔再 玩〕〔換 遊戲〕*/
-  const heard=new Set(),unlock=()=>{if(heard.size>=W.length){const r=s.querySelector('#endRow'),l=s.querySelector('#lk');if(r)r.hidden=false;if(l)l.remove()}};
+  const heard=new Set(),unlock=()=>{if(heard.size>=W.length){const r=s.querySelector('#endRow'),l=s.querySelector('#lk');if(r)r.hidden=false;if(l)l.remove();
+    /* 2026-12-13 第一百一十四次 老師 6：⚡ 現場任務 ＝ 錯題 聽完 ➜ 本班 即時 排行榜＋〔🔁 再一次〕（不 出現〔再 玩 一次〕〔換 遊戲〕）*/
+    if(r&&g.live&&CRP&&typeof LB!=='undefined'&&!r.querySelector('.lbw')){const n=g.res.length;LB.show(r,{room:CRP.room,t:CRP.t,id:typeof SCID!=='undefined'?SCID:'',mine:typeof SCID!=='undefined'&&SCID?{id:String(SCID),n:n,ok:g.ok,s:n?Math.round(g.ok/n*1000)/10:0,gp:g.score}:null,again:()=>{const o=g;start(o.k,{gr:o.gr,g:{live:1,onQ:o.onQ,onEnd:o.onEnd}});const go=$('#go');if(go)go.click()}})}}};
   const hear=async w=>{const r=s.querySelector('[data-rv="'+w+'"]');if(r)r.classList.add('on');await say(auOf(w));if(r){r.classList.remove('on');r.classList.add('heard')}heard.add(w);unlock()};
+  if(!W.length)unlock();
   s.onclick=e=>{const rw=e.target.closest('[data-rw]');if(rw)hear(rw.dataset.rw);if(e.target.closest('#back')||e.target.closest('#back2'))lobby()};if(st>=2)conf(60);
   (async()=>{for(const w of W){if(!alive(g))return;await hear(w);await wait(500)}})()}
 const auOf=w=>BKW[w]?'bk_'+w.replace(/ /g,'_'):codeOf(w);

@@ -1,6 +1,10 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
 
+## 2026-12-13 第一百一十四次（先讀 這一節）
+- **〔🔍〕完全 不見**：`_wpzoom.js` 不 再 放 按鈕，字 加 `data-wpz`＋`.wpzh`，點 字 ＝ 直接 `WPOP`（停 自動 播放、停 聲音；秒懂 頁 自己 會 唸）；第 5 個 參數 `hit` ＝ 只有 點 到 這個 選擇器 才 開（自然發音 字卡 ＝ `#grid`）。`_wrongzoom.js`：答錯頁 字 `data-wrz`，點 ＝ 秒懂 頁（舊 `.wrz` 跟 `score/_wrev.js` 撞名，拿掉）。已 build 的 頁 用 `node tools/swap114_zoom.js <舊 _wpzoom.js> <舊 _wrongzoom.js>` 換（這次 419 頁）。
+- 〔📝 練一練〕公布：唸到 的 母音 `.wpl.pk`（放大 1.24＋金光），重音 留 `.sG`（紅光 放大），非重音 最後 照舊 `.v` 縮小。量測 `node lesson/_verify_109.js`。
+
 ## 2026-12-13 第一百一十三次（先讀 這一節）— 計畫 `review2/2026-12-13_第一百一十三次_計畫.md`
 - 秒懂 頁〔🎵〕非重音 母音 黃＋縮 到 84%（Q6 乙）、音節 之間 天藍 虛線（第 11 點）；`node lesson/_wpop_swap.js` 換 全站（g3l34／g4l34 要 跑 自己 的 build）。
 - 🧩 句子 結構 的 秘密（`_sstruct.js`）：新 第一張 `h`「🙂 主詞 ＝ 頭、❤ 動詞 ＝ 心」（I／You／He／She／It／Emma／My dad／We／They ＋ eat／eats）；字 放大；主詞 金黃 框、一般 動詞 紅 框（#E0283C）、be 動詞 玫瑰紅 框（#C2185B）。`_zy.js` 加 eats。量測 `node lesson/_verify_sst.js`（卡 數 ＝ SST.CARDS.length）。

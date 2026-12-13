@@ -22,18 +22,21 @@ module.exports = function (texts, base, o) {
     '.wpz svg{width:56%;height:56%;display:block;pointer-events:none}' +
     '.wpz.on{opacity:1;color:#F2B200;background:rgba(255,210,74,.26)}' +
     '.wpz:active{opacity:1;color:#F2B200}.wpzh{position:relative}' + (o.css || '');
-  const JS = function (SEL, WF, ZF, IF) {
+  const JS = function (SEL, WF, ZF, IF, HIT) {
     window.WPZOOM = 1; var Z = window.ZYMAP || {};
     var ok = function (w) { var p = String(w || '').replace(/’/g, "'").replace(/[.,?!]+$/g, '').split(/[\s-]+/).filter(Boolean); return p.length && p.every(function (x) { x = x.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ''); var f = function (y) { return Z[y] || Z[y.toLowerCase()]; }, m = /^(.+?)('.+)$/.exec(x); return !x || f(x) || (m && f(m[1]) && f(m[2])); }) && /[A-Za-z]/.test(w) && !/_/.test(w); };
     var deco = function () { [].forEach.call(document.querySelectorAll(SEL), function (t) {
-      var w = WF(t), good = ok(w), b0 = t.querySelector(':scope > .wpz');   /* 同 一個 元素 換 字（自然發音 字卡）➜ 查得到 才 顯示 */
-      if (b0) { b0.style.display = good ? '' : 'none'; return; } if (!good) return;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'wpz'; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>'; b.setAttribute('aria-label', '秒懂 ' + w);
-      var stop = function (e) { e.stopPropagation(); }; b.addEventListener('pointerdown', stop); b.addEventListener('mousedown', stop); b.addEventListener('touchstart', stop, { passive: true });
-      b.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); try { if (window.sayStop) sayStop(); } catch (er) {} window.WPOP(WF(t), ZF(t), IF(t)); });
-      /* 點 字（照舊 唸）＝ 這 個 字 的〔🔍〕亮 4 秒 */
-      t.addEventListener('click', function () { [].forEach.call(document.querySelectorAll('.wpz.on'), function (x) { if (x !== b) x.classList.remove('on'); }); b.classList.add('on'); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('on'); }, 4000); });
-      t.classList.add('wpzh'); t.appendChild(b); }); };
+      if (t.getAttribute('data-wpz')) return;   /* 同 一個 元素 換 字（自然發音 字卡）➜ 點 的 時候 才 查 */
+      /* 2026-12-13 第一百一十四次（老師：單字 右上角 的 小 符號 完全 不見，點 單字 ＝ 直接 進 秒懂 頁）➜ 不 再 放〔🔍〕；
+         點 字 本身（capture 先 攔，原本 的「唸」不 再 跑，秒懂 頁 打開 時 自己 會 唸）。按鈕、替換字、語序 方塊、隨堂 練習 裡面 照舊。 */
+      t.setAttribute('data-wpz', '1'); t.classList.add('wpzh');
+      t.addEventListener('click', function (e) { var x = e.target; if (!x || !x.closest) return;
+        var no = x.closest('button,input,select,textarea,a,.sub,.chip,#wpop,#qzb,.wpnoz'); if (no && no !== t && t.contains(no)) return; if (x.closest('#qzb,#wpop')) return;
+        if (HIT && !x.closest(HIT)) return; var w2 = WF(t); if (!ok(w2)) return;
+        e.stopImmediatePropagation(); e.stopPropagation(); e.preventDefault();
+        try { var pb = document.getElementById('cPause'); if (pb && window.A && A.busy && !A.pause) pb.click(); } catch (er) {}
+        try { if (window.sayStop) sayStop(); } catch (er) {} try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (er) {}
+        window.WPOP(w2, ZF(t), IF(t)); }, true); }); };
     /* 卡片 被 引擎 縮小（transform）時〔🔍〕也 跟著 變小 ➜ 反過來 放大，畫面 上 永遠 一樣 大（32px） */
     var keep = function () { [].forEach.call(document.querySelectorAll('.wpz'), function (b) { var p = b.parentNode; if (!p || !p.offsetWidth) return; var r = p.getBoundingClientRect().width / p.offsetWidth; if (!r || !isFinite(r)) return;
       var base = parseFloat(b.getAttribute('data-px') || (b.setAttribute('data-px', b.offsetWidth || 32), b.offsetWidth || 32)), px = Math.max(base, Math.ceil(base / Math.min(1, r)));
@@ -45,7 +48,7 @@ module.exports = function (texts, base, o) {
   const fn = s => (s || 'function(t){return ""}');
   const HTML = '<script>window.ZYMAP=Object.assign(window.ZYMAP||{},' + JSON.stringify(M) + ');</script>' + WP.html(base) +
     '<script>/* 🔍 lesson/_wpzoom.js */(' + JS.toString() + ')(' + JSON.stringify(o.sel || '#card .tk[data-w]') + ',' + fn(o.w || 'function(t){return t.getAttribute("data-w")||""}') + ',' +
-    fn(o.zh || 'function(t){var z=t.querySelector(".zh");return z?z.textContent.trim():""}') + ',' + fn(o.ic || 'function(t){var z=t.querySelector(".ic");return z?z.innerHTML:""}') + ');</script>';
+    fn(o.zh || 'function(t){var z=t.querySelector(".zh");return z?z.textContent.trim():""}') + ',' + fn(o.ic || 'function(t){var z=t.querySelector(".ic");return z?z.innerHTML:""}') + ',' + JSON.stringify(o.hit || '') + ');</script>';
   return { CSS, HTML, miss: [...new Set(miss)] };
 };
 module.exports.MISS = MISS;

@@ -443,8 +443,9 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   T[3].push({ k: 'dg', nm: '🔓 拖曳 解碼：中文 放到 英文 字 下面（第三、四課）', sec: SD, qs: dragTopic('g3l34', 'g3l34/audio'), css: DGCSS, tmin: 30 });
   T[4].push({ k: 'dg', nm: '🔓 拖曳 解碼：中文 放到 英文 字 下面（第三、四課）', sec: SD, qs: dragTopic('g4l34', 'g4l34/audio'), css: DGCSS, tmin: 30 });
   T[4].push({ k: 'rd', nm: '📖 短文：讀 一小段 ➜ 回答（第三、四課）', sec: SD, qs: passTopic(), css: PSCSS, tmin: 30 });
-  { const r2 = r2Topic(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2m', '🎮 Review 2 25 題 闖關 題目（看 圖、縮寫、填空）', r2.vis); add(4, SR, 'r2l', '🎧 Review 2 聽力：兩人 聽 同 一句 ➜ 選 圖（一回 10 題）', r2.lis); }
-  { const r2s = r2SecretTopics(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2s', '🧩 句子 的 秘密：找 🧠 主詞、❤️ 動詞', r2s.s); add(4, SR, 'r2v', '🧩 句子 的 秘密：填 動詞（是／動作／can）＋ 一個／很多個', r2s.v); }   /* 2026-12-10 第九十九次 */
+  /* 2026-12-13 第一百一十四次 老師（甲）：Review 2 先 隱藏 ➜ ⚔️ 的 🐾 Review 2 四 個 主題 也 拿掉（R2HIDE 改 0 就 回來）*/
+  if (!require('../review2/_andika.js').R2HIDE) { const r2 = r2Topic(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2m', '🎮 Review 2 25 題 闖關 題目（看 圖、縮寫、填空）', r2.vis); add(4, SR, 'r2l', '🎧 Review 2 聽力：兩人 聽 同 一句 ➜ 選 圖（一回 10 題）', r2.lis); }
+  if (!require('../review2/_andika.js').R2HIDE) { const r2s = r2SecretTopics(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2s', '🧩 句子 的 秘密：找 🧠 主詞、❤️ 動詞', r2s.s); add(4, SR, 'r2v', '🧩 句子 的 秘密：填 動詞（是／動作／can）＋ 一個／很多個', r2s.v); }   /* 2026-12-10 第九十九次 */
   /* 第七十次：自然發音 嚴禁 考 意思 ➜ 看字 找圖、課本 單字 找圖 拿掉；換成 老師 准 的 考法 */
   const pl = phonL(), SL = '🎧 聽力（同 一句）';
   { const Z = abcTopics(), SZ = '🔤 字母 的 聲音 A～Z（9 個 遊戲 ✕ 🟢 基礎／🔵 進階）'; [3, 4].forEach(g => Object.keys(Z).forEach(k => add(g, SZ, k, Z[k].nm, Z[k].qs, AZCSS))); }

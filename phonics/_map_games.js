@@ -132,11 +132,13 @@ async function end(){const g=G,N=g.N||NQ,fr=g.ok/N,rk=fr>=1?'S':fr>=.8?'A':fr>=.
   if(typeof mPub==='function')mPub(g);const last=LS.g('last_'+g.k,null);LS.s('last_'+g.k,g.ok);
   B().innerHTML='<div class="pnl" style="padding:16px 24px;text-align:center;max-width:980px;max-height:100%;overflow:auto">'+endProg(g.ok,N,last,g.Q.map(x=>x[0]),rk)+'<div class="cap">⭐ 遊戲 積分 '+g.score+(g.score>best?'　🏆 新 紀錄！':'　（最佳 '+best+'）')+'</div>'+
     (g.wrong.length?'<div class="cap">📒 先 聽完 每 一個 錯題 的 正確 發音</div><div id="wl">'+g.wrong.map((w,i)=>'<div class="mrow" data-wi="'+i+'"><div class="wrow mw2">'+wordHTML(info2spec(w.x||w),{dots:1})+'</div><span class="mz">'+(w.zh||'')+'</span><span class="ms">🔊</span></div>').join('')+'</div>':'')+
-    '<div class="ctl" id="endB" style="'+(g.wrong.length?'visibility:hidden':'')+'"><button class="btn go" id="again">🔁 再 玩</button><button class="btn" id="back">🎮 換 遊戲</button></div></div>';
-  $('#again').onclick=()=>start(g.k);$('#back').onclick=()=>gQuit();
+    (g.live&&MP?'<div id="endB"></div></div>':'<div class="ctl" id="endB" style="'+(g.wrong.length?'visibility:hidden':'')+'"><button class="btn go" id="again">🔁 再 玩</button><button class="btn" id="back">🎮 換 遊戲</button></div></div>');
+  if(!(g.live&&MP)){$('#again').onclick=()=>start(g.k);$('#back').onclick=()=>gQuit()}
   B().querySelectorAll('[data-wi]').forEach(r=>r.onclick=()=>say(g.wrong[+r.dataset.wi].au));
   for(let i=0;i<g.wrong.length;i++){if(G!==g)return;const r=B().querySelector('[data-wi="'+i+'"]');if(r)r.style.background='rgba(255,224,122,.25)';await say(g.wrong[i].au);await wait(300);if(r){r.style.background='';r.querySelector('.ms').textContent='✔'}}
-  const e=$('#endB');if(e)e.style.visibility='visible'}
+  const e=$('#endB');if(e)e.style.visibility='visible';
+  /* 2026-12-13 第一百一十四次 老師 6：⚡ 現場任務 ＝ 錯題 聽完 ➜ 本班 即時 排行榜＋〔🔁 再一次〕（不 出現〔再 玩〕〔換 遊戲〕）*/
+  if(g.live&&MP&&e&&typeof LB!=='undefined'){const n=g.res.length;LB.show(e,{room:MP.room,t:MP.t,id:typeof SCID!=='undefined'?SCID:'',mine:typeof SCID!=='undefined'&&SCID?{id:String(SCID),n:n,ok:g.ok,s:n?Math.round(g.ok/n*1000)/10:0,gp:g.score}:null,again:()=>{mStart(g.pk||g.k)}})}}
 function endProg(ok,N,last,res,rk){const d=last==null?null:ok-last;
   return '<div class="res2" data-rk="'+rk+'">✅ 答對 <b>'+ok+'</b> ／ '+N+'</div><div class="eqd">'+res.map(x=>'<i class="'+(x?'y':'n')+'">'+(x?'✅':'❌')+'</i>').join('')+'</div>'+
    '<div class="eprog">'+(last==null?'🌱 第一次 玩：這 就 是 你 的 <b>起點</b>':'📈 上一次 <b>'+last+'</b> ➜ 這次 <b>'+ok+'</b>　'+(d>0?'<b class="up">進步 ＋'+d+' 題！</b>':d===0?(ok===N?'<b class="up">又 全對！穩穩 的！</b>':'<b>一樣，再 加油 1 題 就 進步！</b>'):'<b class="dn">差 '+(-d)+' 題，再 試 一次 一定 行！</b>'))+'</div>'+
@@ -448,7 +450,7 @@ function mPub(g){const D=MLDB();if(!MP||!D||!g||!g.live||typeof SCID==='undefine
   if(typeof XLV!=='undefined'&&D===LDB)XLV.prog(MP.room,MP.t,SCID,o);else D.set('rooms/'+MP.room+'/crp/'+SCID,Object.assign(o,{t:MP.t}))}
 function mMsg(t,extra){$('#game').hidden=false;B().innerHTML='<div class="pnl" style="padding:26px 30px;text-align:center;max-width:900px"><div style="font-size:72px">🗺️</div><h2 class="st">'+t+'</h2>'+(extra||'')+'</div>'}
 function mStart(pk){const st=/^st([mb])(\d+)$/.exec(pk);if(st)stgStart(st[1],st[2]==='25'?0:+st[2],st[2]==='25');else if(GM[pk])start(pk);else return;
-  if(G){G.live=1;if(!st)G.N=10}const go=$('#gGo');if(go)go.click()}
+  if(G){G.live=1;G.pk=pk;if(!st)G.N=10}const go=$('#gGo');if(go)go.click()}
 window.xForce=function(){const g=G;if(!g||!g.live||g.sent)return false;if(g.t)g.t.stop();TOK++;rec(g);mPub(g);G=null;$('#fb').hidden=true;mMsg('⏰ 時間 到！','<div class="cap">答了 '+g.res.length+' 題，對 '+g.ok+' 題，成績 送 給 老師 了。👀 抬頭 看 大螢幕</div>');return true};
 function mOn(v){if(!MP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e){}
   if(!v||!v.on||v.set!=='pm'||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.res.length){const g=G;rec(g);mPub(g);G=null;mMsg('✅ 老師 結束 了，謝謝！','<a class="btn go" href="../live/index.html">⬅ 回 現場任務</a>')}

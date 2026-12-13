@@ -6,6 +6,9 @@
 根目錄 `AGENTS.md` 第四節（品質與省額度的固定規則）同樣適用。
 
 
+## 2026-12-13 第一百一十四次：在家複習 首頁 順序
+`_build_review.js`：目前 學習 重點（第三、四課／第三課／期末 25 題）在 最 上面 ➜〔✏️ 拼字 比賽 練習〕➜〔🎤 朗讀 比賽 練功 秘笈〕（`#gord` ➜ `../reading/index.html?g=年級&home=1`）；四年級〔🐾 Review 2〕先 拿掉（`R2H`）。`_verify_review.js` 允許 spell／reading 兩個 連結。
+
 ## 2026-12-09 第九十四次：答錯頁 點 單字 會 唸
 答錯頁（`#miss`、在家複習／Review 1 也 是 這 一份）點 一個 英文 字 ＝ 唸 那 個 字（`_shared.js` `gwSay`；’s 連 前面 的 字）。量測 `node score/_verify_94t.js`。
 

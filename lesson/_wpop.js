@@ -86,6 +86,7 @@ const CSS =
   '#wpop.mpr #wpG,#wpop.mpr .wptop{display:none}#wpop.mpr .wpb{padding-top:clamp(20px,3vh,36px)}' +
   '#wpop .sph{display:flex;align-items:center;gap:16px;font-size:clamp(24px,3.6vh,36px);color:#9FD8FF}#wpop .sphe{min-height:60px;padding:2px 24px;border-radius:999px;border:3px solid #FFD24A;background:#3A2A00;color:#FFE27A;font:900 clamp(22px,3vh,30px)/1 "Noto Sans TC",sans-serif;cursor:pointer}' +
   '#wpop .spw{position:relative;display:flex;align-items:flex-end;padding:.45em 0 .62em;font-size:clamp(64px,13vh,140px)}#wpop .spw .wpl{color:#fff}#wpop .spw .wpl.v{color:#FFD43B;transform:scale(.84);transform-origin:50% 88%}#wpop .spw .wpl.sS{color:#FF4E4E}' +
+  '#wpop .spw .wpl{transition:transform .28s ease,text-shadow .28s ease,color .28s}#wpop .spw .wpl.pk{transform:scale(1.24);transform-origin:50% 88%;text-shadow:0 0 .2em #FFE38A,0 0 .45em rgba(255,227,138,.75)}#wpop .spw .wpl.sG{transform:scale(1.24);transform-origin:50% 88%;text-shadow:0 0 .2em rgba(255,110,110,.95),0 0 .5em rgba(255,140,140,.6)}' +
   '#wpop .spw.spm{padding:.2em 0}#wpop .spmq{font:900 .42em/1.2 "Noto Sans TC",sans-serif;color:#9FD8FF;padding:.3em .8em;border:3px dashed #4D5E85;border-radius:.4em}' +
   '#wpop .spzq{position:absolute;bottom:0;transform:translateX(-50%) scale(.6);opacity:0;font-size:.4em;transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.3,1.4)}#wpop .spzq.go{opacity:1;transform:translateX(-50%)}' +
   '#wpop .spz{font-size:clamp(28px,4.4vh,46px);color:#FFE27A;min-height:1.1em}' +
@@ -257,7 +258,9 @@ const JS = function () {
         var Lg = document.getElementById('spL'), chip = function (h) { var sp = document.createElement('span'); sp.innerHTML = h; Lg.appendChild(sp); void sp.offsetWidth; sp.classList.add('go'); fit(); };
         var i = 0; (function let1() { if (g !== GEN) return; if (i < Ls.length) { LE2(i++).classList.add('go'); step(let1, 120); return; } hear(1, function () { step(dot0, 400); }); })();
         var k = 0; function dot0() { if (k >= cnt) { chip('<span class="spdt">' + dots() + '</span>'); step(gap, 700); return; } var q = k++, L = LE2(nucl(q)[0]), d = document.createElement('span'); d.className = 'sdot'; d.innerHTML = '<b>' + (q + 1) + '</b>'; L.appendChild(d);
-          playL([sndOf(nKK[q])], g, function () { step(dot0, 220); }); }
+          /* 第一百一十四次 老師：唸到 哪 個 母音 字母，那 個 字母 放大 發亮；重音 的 一直 大 亮，非 重音 的 唸完 退回（最後 fin 再 縮小 變 黃）*/
+          var Jq = nucl(q); Jq.forEach(function (j) { LE2(j).classList.add('pk'); });
+          playL([sndOf(nKK[q])], g, function () { Jq.forEach(function (j) { var e = LE2(j); e.classList.remove('pk'); if (q === st) e.classList.add('sG'); }); step(dot0, 220); }); }
         function gap() { Ls.forEach(function (l, j) { if (j && l.s !== Ls[j - 1].s) LE2(j).classList.add('sb'); }); step(up, 900); }
         function up() { nucl(st).forEach(function (j) { LE2(j).classList.add('sS'); }); var d0 = LE2(nucl(st)[0]).querySelector('.sdot'); if (d0) d0.classList.add('S');
           chip('第 ' + (st + 1) + ' 節「' + esc(CH[st]) + '」＝ 重音（高 大 長）'); hear(1, function () { step(zy, 500); }); }

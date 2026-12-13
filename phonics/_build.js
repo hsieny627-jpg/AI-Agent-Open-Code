@@ -23,7 +23,7 @@ const cvc = [...have].filter(c => /^s_|^bk_|^bc_|^sy_|^cv_|^rm_|^cl_|^[a-z0]+-(a
 const put = (f, o, rep) => { let s = fs.readFileSync(path.join(D, f), 'utf8'); for (const k in rep) s = s.split(k).join(rep[k]); fs.writeFileSync(path.join(D, o), s); };
 /* 第九十五次 E（老師 2 甲）：自然發音 字卡 也 有〔🔍〕秒懂 頁 ➜ 拼 出來 的 是 真的 字（_words.js 的 CVC、課本 字）才 出現〔🔍〕 */
 const WPZ = require('../lesson/_wpzoom.js'), PHZH = {}; W.forEach(x => { PHZH[x[0]] = [x[1], x[2]]; });
-const ZP = WPZ(W.map(x => x[0]), 'au/', { sel: '#card', css: '#card>.wpz{top:12px;right:12px;transform:none;width:40px;height:40px;min-width:40px;min-height:40px}',
+const ZP = WPZ(W.map(x => x[0]), 'au/', { sel: '#card', hit: '#grid', css: '',
   w: 'function(t){return [].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("")}',
   zh: 'function(t){var w=[].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("");return (window.PHZH[w]||[])[0]||""}',
   ic: 'function(t){var w=[].map.call(t.querySelectorAll("#grid .letter"),function(x){return x.textContent}).join("");return (window.PHZH[w]||[])[1]||""}' });
@@ -44,6 +44,6 @@ put('_games.html', 'games.html', { '/*__PH__*/': phJS, '/*__PH2__*/': ph2JS, '/*
   '/*__SCORE__*/': CL.home(0, '../', 'school') + '<script>' + require('../score/_dsp.js').js('') + '</script>' +
     /* 第四十九次：〔⚡ 現場任務〕🏁 CVC 單字 25 題 闖關（Firebase 網址、讀寫、時間 到 自動 送）*/
     '<style>' + require('../score/_round.js').css + '</style><script>' + require('../score/_round.js').js + '</script>' /* 第九十一次：第 2 次 以後 10 題 */ +
-    '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script>', '/*__GAMECSS__*/': fs.readFileSync(path.join(D, '_games.css'), 'utf8'), '/*__GAMEJS__*/': fs.readFileSync(path.join(D, '_games.js'), 'utf8') });
+    '<script src="../live/fb.js"></script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_db.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_xlive_rt.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(D, '..', 'live', '_lb.js'), 'utf8') + '</script>', '/*__GAMECSS__*/': fs.readFileSync(path.join(D, '_games.css'), 'utf8'), '/*__GAMEJS__*/': fs.readFileSync(path.join(D, '_games.js'), 'utf8') });
 console.log('phonics ok：字卡＋基礎版＋進階版＋例外 字', exRows.length, '個（放回 字卡 的 組合', Object.keys(EXSHOW).length, '）＋遊戲；遊戲 單字', W.length, '個；遊戲 用 的 音檔', cvc.length, '個');
 require('./_map_build.js');   /* 2026-11-16 第五十六次：🗺️ 拼音 地圖 map.html */

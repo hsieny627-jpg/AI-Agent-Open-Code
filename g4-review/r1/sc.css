@@ -46,6 +46,17 @@
 #sctkOk{font-family:inherit;font-weight:700;font-size:clamp(24px,4.2vh,40px);border-radius:999px;border:3px solid var(--ok);background:#0F3323;color:#fff;
  padding:clamp(10px,1.8vh,18px) clamp(30px,4vw,56px);min-height:64px;cursor:pointer}
 /* ── 🔑 8 碼 密碼（2026-10-28 第三十三次 第 4 點）── */
+.scpw .pwnw{display:flex;flex-direction:column;align-items:center;gap:1.6vh;padding:1vh 0;font-size:clamp(22px,3.4vh,34px);color:#EAF2F8}
+.scpw .pwnw>div{opacity:0;transform:translateY(14px);animation:pwnIn .6s ease forwards}.scpw .pwn1{animation-delay:.2s!important}.scpw .pwn2{animation-delay:1.5s!important}.scpw .pwn3{animation-delay:3s!important}.scpw .pwn4{animation-delay:4.2s!important}
+@keyframes pwnIn{to{opacity:1;transform:none}}
+.scpw .pwn1{display:flex;align-items:center;gap:.4em;position:relative}.scpw .pwk0{font-size:1.5em;filter:grayscale(.6)}.scpw .pwx{position:absolute;left:.15em;color:#FF5A5A;font-size:1.6em;font-weight:900;animation:pwxIn .5s .9s ease both}
+@keyframes pwxIn{from{transform:scale(2.6);opacity:0}to{transform:none;opacity:1}}
+.scpw .pwn2{display:flex;align-items:center;gap:.5em;flex-wrap:wrap;justify-content:center}.scpw .pwcd{display:inline-block;text-align:center;padding:.4em .8em;border-radius:.5em;background:#16222E;border:3px solid #3C5A78;line-height:1.5;font-weight:700}
+.scpw .pwcd i{font-style:normal;font-family:Andika,ui-monospace,monospace;font-size:1.25em;letter-spacing:.06em}.scpw .pwcd .l,.scpw .pwn3 .l{color:#FF9BD0}.scpw .pwcd .d,.scpw .pwn3 .d{color:#7FD8FF}
+.scpw .pwnew{border-color:#FFD24A;box-shadow:0 0 18px rgba(255,210,74,.45)}.scpw .pweq{font-size:1.8em;font-weight:900;color:#FFD24A}
+.scpw .pwn3{font-weight:800}.scpw .pwn4 b{color:#FFD24A}
+.scpw .pwgo{min-height:64px;padding:0 1.2em;font-size:clamp(22px,3.2vh,30px);font-weight:900;border:0;border-radius:18px;background:#3A4652;color:#8FA3B5;transition:background .3s,color .3s,transform .3s}
+.scpw .pwgo.on{background:#2FBF71;color:#fff;transform:scale(1.04);box-shadow:0 0 20px rgba(47,191,113,.6)}
 .scpw .pwani{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;font-size:clamp(20px,3.2vh,30px);font-weight:700;color:#DDE6EE;background:#0E141A;border:2px solid #2E3A46;border-radius:18px;padding:8px 14px}
 .scpw .pwani b{color:var(--gold)}.scpw .pwani .ar{color:#8FA3B5}
 .scpw .pwex{display:inline-flex;gap:4px}.scpw .pwex i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.6em;border-radius:8px;opacity:0;animation:scPwEx 6s infinite}

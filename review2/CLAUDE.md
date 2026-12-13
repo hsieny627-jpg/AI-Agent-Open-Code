@@ -1,6 +1,12 @@
 # 🐾 四年級 Review 2「About My Pet」（review2/）— 規格（接手 的 Claude 先 讀完）
 
 
+## 2026-12-13 第一百一十四次：🔒 Review 2 先 隱藏（老師 甲，先讀 這一節）— 計畫 `2026-12-13_第一百一十四次_計畫.md`
+- `_andika.js` `R2HIDE = 1`：每 個 review2 頁（teacher、result、qr 以外）`</head>` 前 放 `<script id="r2hide">`：學生 ＝ 整頁「🔒 老師 還沒 開放」＋〔🏠 回 首頁〕（`?home=1` ＝ 回 四年級 在家複習），每 0.4 秒 停 聲音；**這台 電腦 登入 過 老師看板（localStorage t25ok）＝ 打得開**；量測 可 設 `window.__R2OPEN`。
+- 入口 拿掉：總首頁（`words/_hubfd.js`）、四年級 在家複習 `#gor2`（`sentences/_build_review.js` `R2H`）、⚡〔🧩 句子 的 秘密〕（`live/_cr_host.js`）、⚔️ r2m r2l r2s r2v（`vs/_more.js`）。
+- **重新 開放**：`R2HIDE` 改 0 ➜ `node review2/_andika.js`、`node sentences/_build_review.js`、`node vs/_build.js`；總首頁、現場任務 照 註解 放回 再 build。
+- 新 的 前後測／問卷 ＝ 用 在 下一個 還沒 教 的 單元；Review 2 這 一輪 報告 ＝「第一次 vs 最近 一次」＋回溯 問卷（下一個 對話）。量測 `node review2/_verify_114.js`（115 項）。
+
 ## 2026-12-13 第一百一十三次（先讀 這一節）— 計畫 `review2/2026-12-13_第一百一十三次_計畫.md`
 - 老師 問「Review 2 開放 了 嗎」：作品（寫 短文、作品牆、25 題、句子 的 秘密）＝ 已經 開放（四年級 在家複習 大 按鈕＋總首頁）；前測／後測／問卷 ＝ 還 藏著（`_toff.js` R2TOFF = 1）。
 

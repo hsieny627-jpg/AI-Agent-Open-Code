@@ -1,6 +1,10 @@
 # 成績紀錄（score/）— 規格（接手的 Claude 先讀完再動手）
 
 
+## 2026-12-13 第一百一十四次（先讀 這一節）
+- **新 密碼 秒懂 動畫** `_client.js` `scPwNews`：打完 5 碼、伺服器 回 `f:7` 而且 `has` false（還 沒 設 新 密碼）才 演 4 行（🔑✖ 以前 的 密碼 清空／親師生 帳號 abc1234 ＝ 新 密碼／3 小寫 字母＋4 數字／打 一樣 的 7 個 字），5 秒 後〔👌 我懂了，開始 設 新 密碼〕；設好 的 不 再 出現。**伺服器 要 先 重新 部署（第一百一十三次）才 會 出現**。量測 `node score/_verify_pw.js`（112）。
+- `_calc.js`、`_server.js` 這次 沒 改。
+
 ## 2026-12-13 第一百一十三次（先讀 這一節）— 計畫 `review2/2026-12-13_第一百一十三次_計畫.md`
 - 密碼 ＝ **3 個 小寫 字母＋4 個 數字（7 碼）**；舊 8 碼 一律 不 收 ＝ 老師 重新 部署 那一刻 全部 學生 自動 重設（第 12 點 乙；`_server.js` 回 `f:7`，`_client.js` 換 進 全部 網頁 `tools/swap113_client.js`；量測 `node score/_verify_pw.js`）。
 - 🏅 拼字 前 5 名 ＝ 全 年級（Q1 乙，`_calc.js` gtop）。**要 重新 部署** https://hsieny627-jpg.github.io/AI-Agent-Open-Code/score/update.html 。

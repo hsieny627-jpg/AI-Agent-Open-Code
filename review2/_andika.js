@@ -4,11 +4,22 @@
 const fs = require('fs'), path = require('path');
 const TAG = '<style id="r2andika">@font-face{font-family:Andika;src:url(%F%/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(%F%/andika-700.woff2) format("woff2");font-weight:700 900}' +
   'html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}</style>';
-function fix(file, fontDir) { let s = fs.readFileSync(file, 'utf8'); s = s.replace(/<style id="r2andika">[\s\S]*?<\/style>/, '');
-  const t = TAG.replace(/%F%/g, fontDir); if (!/<\/head>/i.test(s)) return 0; s = s.replace(/<\/head>/i, t + '</head>'); fs.writeFileSync(file, s); return 1; }
+/* 2026-12-13 第一百一十四次 老師（甲）：Review 2 先 隱藏，學生 全部 看不到。
+ * R2HIDE = 1 ＝ 學生 打開 任何 Review 2 頁 只 看到「🔒 老師 還沒 開放」；
+ * 老師 專用（teacher.html、result.html、qr.html）不 鎖；在 這台 電腦 登入 過 老師看板（localStorage t25ok，30 天）也 打得開。
+ * 要 重新 開放：R2HIDE 改 0，再 跑 node review2/_andika.js（或 任何 review2 build）。 */
+const R2HIDE = 1, NOLOCK = /^(teacher|result|qr)\.html$/;
+const LOCK = '<script id="r2hide">(function(){try{if(window.__R2OPEN||+localStorage.getItem("t25ok")>Date.now())return}catch(e){}' +
+  'var css="#r2lock{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 35%,#2B3A67,#0B1020);color:#fff;font-family:Andika,\\"PingFang TC\\",\\"Noto Sans TC\\",\\"Microsoft JhengHei\\",sans-serif}#r2lock .lk{font-size:clamp(90px,18vh,160px);animation:r2lk 1.6s ease-in-out infinite}#r2lock b{font-size:clamp(34px,6vh,58px)}#r2lock em{font-style:normal;font-size:clamp(22px,3.4vh,32px);color:#CFE0FF}#r2lock a{display:inline-flex;align-items:center;min-height:60px;padding:10px 30px;border-radius:999px;background:linear-gradient(135deg,#FFE07A,#FFB300);color:#3A2600;font-weight:700;font-size:clamp(24px,3.4vh,32px);text-decoration:none}@keyframes r2lk{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}";' +
+  'function go(){if(document.getElementById("r2lock"))return;var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);var d=document.createElement("div");d.id="r2lock";' +
+  'var h=/home=1/.test(location.search)?"../g4-review/index.html":(/\\/cards\\//.test(location.pathname)?"../../index.html":"../index.html");' +
+  'd.innerHTML="<div class=lk>🔒</div><b>老師 還沒 開放</b><em>請 先 練習 其他 主題 喔！</em><a href=\\""+h+"\\">🏠 回 首頁</a>";document.body.appendChild(d);setInterval(function(){try{speechSynthesis.cancel()}catch(e){}var a=document.querySelectorAll(\"audio\");for(var i=0;i<a.length;i++)try{a[i].pause()}catch(e){}},400)}' +
+  'if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})()</script>';
+function fix(file, fontDir) { let s = fs.readFileSync(file, 'utf8'); s = s.replace(/<style id="r2andika">[\s\S]*?<\/style>/, '').replace(/<script id="r2hide">[\s\S]*?<\/script>/, '');
+  const t = TAG.replace(/%F%/g, fontDir) + (R2HIDE && !NOLOCK.test(path.basename(file)) ? LOCK : ''); if (!/<\/head>/i.test(s)) return 0; s = s.replace(/<\/head>/i, t + '</head>'); fs.writeFileSync(file, s); return 1; }
 function run() { let n = 0; const D = __dirname;
   fs.readdirSync(D).filter(f => /\.html$/.test(f)).forEach(f => { n += fix(path.join(D, f), '../words/fonts'); });
   const C = path.join(D, 'cards'); if (fs.existsSync(C)) fs.readdirSync(C).filter(f => /\.html$/.test(f)).forEach(f => { n += fix(path.join(C, f), '../../words/fonts'); });
   return n; }
-module.exports = run;
+module.exports = run; run.R2HIDE = R2HIDE;
 if (require.main === module) console.log('Andika：' + run() + ' 頁');
