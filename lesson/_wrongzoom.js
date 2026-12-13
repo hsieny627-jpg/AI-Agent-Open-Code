@@ -23,19 +23,26 @@ const JS = function (SEL, LIST, ALL) {
     if (/^['’]/.test(w) && p && p.querySelector('b')) w = p.querySelector('b').textContent.trim().replace(/[.,!?]+$/, '') + w; return w; };
   var zhOf = function (g) { var i = g.querySelector('i'); return i ? i.textContent.trim() : ''; };
   var load = function (cb) { if (window.__ZYALL) { cb(); return; } var s = document.createElement('script'); s.src = ALL; s.onload = cb; s.onerror = cb; document.head.appendChild(s); };
-  /* 2026-12-10 第九十八次（老師 第 1 點：為什麼 要 先 點 字、停 5 秒？太 麻煩）➜ 答錯頁 一 出現，每 個 查得到 的 英文 字 右上角 就 有 金色〔🔍〕；
+  /* 2026-12-10 第九十八次（老師 第 1 點：為什麼 要 先 點 字、停 5 秒？太 麻煩）➜ 答錯頁 一 出現（第一百一十五次 老師：〔🔍〕回來，一直 看得到），每 個 查得到 的 英文 字 右上角 就 有 金色〔🔍〕；
      點〔🔍〕＝ 馬上 打開 秒懂 頁（字 資料 在 答錯頁 出現 的 時候 就 先 在 背後 下載 好，點 了 不用 等）。點 字 本身 照舊 唸（第九十四次）。 */
-  /* 2026-12-13 第一百一十四次（老師：單字 右上角 的 小 符號 完全 不見，點 單字 ＝ 直接 進 秒懂 頁）➜ 不 再 放〔🔍〕；點 字 本身 ＝ 秒懂 頁（秒懂 頁 打開 時 自己 唸）。 */
-  var mk = function (g, w) { g.setAttribute('data-wrz', w); g.classList.add('wrzw'); };
+  var mk = function (g, w) { if (getComputedStyle(g).position === 'static') g.style.position = 'relative';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'wrz'; b.setAttribute('aria-label', '秒懂 ' + w); b.setAttribute('data-wrz', w);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>';
+    var stop = function (ev) { ev.stopPropagation(); }; b.addEventListener('pointerdown', stop); b.addEventListener('touchstart', stop, { passive: true });
+    g.appendChild(b);
+    /* 不 超出 畫面（字 在 最 上面／最 右邊 的 時候 往 裡面 推；外面 可能 有 zoom／放大 動畫 ➜ 動畫 結束 再 量）*/
+    var tx = 0, ty = 0, fit = function () { if (!b.parentNode) return;
+      for (var k = 0; k < 3; k++) { var r = b.getBoundingClientRect(); if (!r.width) break; var dx = Math.min(0, innerWidth - 4 - r.right) + Math.max(0, 4 - r.left), dy = Math.max(0, 4 - r.top) + Math.min(0, innerHeight - 4 - r.bottom);
+        if (!dx && !dy) break; var zf = b.offsetWidth ? r.width / b.offsetWidth : 1; tx += dx / (zf || 1); ty += dy / (zf || 1); b.style.translate = tx + 'px ' + ty + 'px'; } };
+    fit(); setTimeout(fit, 300); setTimeout(fit, 800); setTimeout(fit, 1600); };
   var pend = 0, scan = function () { pend = 0; var L0 = document.querySelectorAll(SEL), any = 0;
-    for (var k = 0; k < L0.length; k++) { var g = L0[k]; if (g.getAttribute('data-wrz') || !g.offsetParent) continue; var w = wordOf(g); if (!/[A-Za-z]/.test(w) || !has(w)) continue; mk(g, w); any = 1; }
+    for (var k = 0; k < L0.length; k++) { var g = L0[k]; if (g.querySelector(':scope > .wrz') || !g.offsetParent) continue; var w = wordOf(g); if (!/[A-Za-z]/.test(w) || !has(w)) continue; mk(g, w); any = 1; }
     if (any) load(function () {}); };
   var kick = function () { if (!pend) { pend = 1; setTimeout(scan, 60); } };
   if (window.MutationObserver) new MutationObserver(kick).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   setInterval(kick, 1500);
-  document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; var g = t.closest('[data-wrz]'); if (!g || t.closest('#wpop')) return;
-    e.stopImmediatePropagation(); e.stopPropagation(); e.preventDefault(); var w = g.getAttribute('data-wrz'), z = zhOf(g);
-    try { if (window.sayStop) sayStop(); } catch (er) { }
+  document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; var b = t.closest('.wrz'); if (!b) return;
+    e.stopPropagation(); e.preventDefault(); var g = b.parentNode, w = b.getAttribute('data-wrz'), z = g ? zhOf(g) : '';
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (er) { }
     load(function () { if (window.WPOP) window.WPOP(w, z, ''); }); }, true);
 };
@@ -43,7 +50,9 @@ function inject(html, outFile) {
   if (!LIST) LIST = Object.keys(words());
   if (html.indexOf('/* 🔍 lesson/_wrongzoom.js */') >= 0) return html;
   const dir = path.dirname(outFile), rel = p => path.relative(dir, p).split(path.sep).join('/');
-  const css = '<style>.wrzw{cursor:pointer}' +
+  const css = '<style>.wrz{position:absolute;z-index:8;top:0;right:0;transform:translate(40%,-45%);width:34px;height:34px;min-width:34px;padding:0;border:0;border-radius:50%;' +
+    'background:rgba(255,210,74,.92);color:#2A1D00;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3);animation:wrzIn .25s ease-out;-webkit-tap-highlight-color:transparent}' +
+    '.wrz svg{width:58%;height:58%;pointer-events:none}@keyframes wrzIn{from{transform:translate(40%,-45%) scale(.3);opacity:0}}' +
     (html.indexOf('/* 🔍 lesson/_wpop.js */') >= 0 ? '' : WP.CSS) + '</style>';
   const pop = html.indexOf('/* 🔍 lesson/_wpop.js */') >= 0 ? '' : '<script>window.WPZOOM=1;</script>' + WP.html(rel(path.join(ROOT, 'phonics', 'au')) + '/');
   const js = '<script>/* 🔍 lesson/_wrongzoom.js */(' + JS.toString() + ')(' + JSON.stringify(SEL) + ',' + JSON.stringify(LIST) + ',' + JSON.stringify(rel(path.join(__dirname, '_zyall.js'))) + ');</script>';

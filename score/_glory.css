@@ -1,3 +1,4 @@
+/* 第一百一十五次（老師：最認真 頒獎 第 2、3 名 那一幕 沒有 名字，頒獎台 才 有）➜ 名字 不 再 用「漸層 剪 成 字」（有些 瀏覽器／iPad 畫不出來），改 實心 顏色＋光暈；頒獎台 本來 就是 實心 所以 看得到 */
 /* score/_glory.css — 🏆 個人排行榜〔🏆 榮譽榜〕投影（2026-10-22 第二十一次 第 10(3) 點；畫在 #honst 裡面，程式 score/_glory_rt.js） */
 .gl{position:relative;overflow:hidden;border-radius:18px;background:#05040A;color:#fff;font-family:inherit;isolation:isolate}
 .gl .glbg,.gl .glcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -72,9 +73,9 @@
 .gl .w1 .glmd{width:clamp(150px,25vh,300px)}
 @keyframes glMd{0%{transform:scale(0) rotateY(720deg)}100%{transform:none}}
 .gl .glwk{font-size:clamp(30px,5vh,60px);font-weight:900;color:var(--gc);opacity:0;animation:glUp .6s ease-out .5s forwards}
-.gl .glwn{font-size:clamp(40px,min(11vh,8vw),140px);font-weight:900;line-height:1.1;opacity:0;animation:glName 1s cubic-bezier(.2,1.5,.4,1) .7s forwards;background:linear-gradient(180deg,#fff,var(--gc2) 45%,var(--gc));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px var(--gc))}
-.gl .w1 .glwn{font-size:clamp(46px,min(14vh,9.5vw),180px);background:linear-gradient(180deg,#FFFFFF,#FFF0A0 35%,#FFC107 70%,#B8860B);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 30px #FFD54A)}
-.gl .glwn .cid{-webkit-text-fill-color:currentColor;color:inherit}
+.gl .glwn{font-size:clamp(40px,min(11vh,8vw),140px);font-weight:900;line-height:1.1;opacity:0;animation:glName 1s cubic-bezier(.2,1.5,.4,1) .7s forwards;background:none;color:#FFF4C2;-webkit-text-fill-color:#FFF4C2;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 18px var(--gc),0 0 36px var(--gc)}
+.gl .w1 .glwn{font-size:clamp(46px,min(14vh,9.5vw),180px);background:none;color:#FFE07A;-webkit-text-fill-color:#FFE07A;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 24px #FFD54A,0 0 48px #FFB300}
+.gl .glwn .cid{-webkit-text-fill-color:currentColor}
 @keyframes glName{0%{opacity:0;transform:scale(3);letter-spacing:.6em}100%{opacity:1;transform:none;letter-spacing:normal}}
 .gl .glwv{font-size:clamp(34px,6vh,72px);font-weight:900;opacity:0;animation:glUp .6s ease-out 1.3s forwards}
 .gl .glwl{font-size:clamp(28px,4.4vh,54px);color:#FFF4C2;opacity:0;animation:glUp .6s ease-out 1.8s forwards}

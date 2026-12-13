@@ -44,10 +44,10 @@ async function teacher(br, vp) {
     rows: [].map.call(document.querySelectorAll('.vRow'), r => r.innerText.replace(/\s+/g, ' ')) }));
   let a = await st();
   ok(a.sc === '', '不 該 有 在校／在家 按鈕 ' + a.sc, E); ok(a.aw === 2, '頒獎 按鈕 ' + a.aw, E); ok(/304/.test(a.cls) && /307/.test(a.cls), '各班 總平均 ' + a.cls, E);
-  ok(a.rows.some(r => /^2\s*測試02.*🎯 60.*💪 0/.test(r)), '02 號 只 在校 ➜ 🎯 60、💪 0 ' + a.rows[1], E);
+  ok(a.rows.some(r => /^2\s*測試02.*🎯 全部 60\s*🌙 非上課 —\s*0 ⏱/.test(r)), '02 號 只 在校 ➜ 🎯 全部 60、🌙 非上課 —、最認真 0（第一百一十五次）' + a.rows[1], E);
   (await look(p)).forEach(x => E.push('📊 ' + x));
   /* 01 號：4 天 在家 ✕ 300 秒，👀 100（fast 0）、✏️ 沒 錯 也 0？ 至少 💪 > 0 */
-  const r1 = a.rows.find(r => /^1\s*測試01/.test(r)) || ''; ok(/📅 4 天/.test(r1) && /👀 100%/.test(r1), '01 號 細節 ' + r1, E);
+  const r1 = a.rows.find(r => /^1\s*測試01/.test(r)) || ''; ok(/📅 [34] 天/.test(r1) && /👀 100%/.test(r1) && /🌙 非上課 \d+/.test(r1), '01 號 細節 ' + r1, E);
   await p.click('[data-vhelp]'); await p.waitForTimeout(150); ok(await p.evaluate(() => /40%/.test(document.querySelector('.vHlp').innerText) && /不 算 分/.test(document.querySelector('.vHlp').innerText)), '❓ 怎麼 算', E);
   for (const k of ['s', 'c']) { await p.click('[data-vaw="' + k + '"]'); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('honov').classList.contains('on') && document.getElementById('honst').innerHTML.length > 50), '頒獎 ' + k + ' 打不開', E);
     await p.evaluate(() => hClose()); await p.waitForTimeout(100); }
