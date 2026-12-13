@@ -84,7 +84,9 @@ async function sdPlayD(p,root,x,th,me){
 function sdSide(x){const all=x.sides.map(s=>[s.w,s.ex[0],s.ex[1],s.ex[2]]).concat(x.pool),w=R(all),end=w[0]===1;
   const S=parse(w[1]);let pos=-1,k=0;S.forEach(Bx=>Bx.forEach(b=>b.ch.forEach(c=>{if(c.l&&c.l[0]===x.L&&(end?true:pos<0))pos=k;k++})));
   const beg=x.sides[0],ends=x.sides.slice(1);
-  B().innerHTML='<div class="gq">🎭 發亮 的 <b class="en">'+x.L+'</b> 在 <b>字首</b> 還是 <b>字尾</b>？把 它 <b>拖</b> 進 門</div><div class="sdsort"><div class="sdgate c zg" data-v="0">🟢<b>字首</b>'+zTile(beg.t,0,beg.au)+'</div><div class="sdmid"><div class="sdblk zblk"><div class="wrow">'+wordHTML(w[1],{})+'</div></div></div><div class="sdgate v zg" data-v="1">🔴<b>字尾</b>'+ends.map(s=>zTile(s.t,s.coda,s.au)).join('')+'</div></div>';
+  /* 第一百一十三次 老師 6 甲：字母 下面 不 放 注音（hideT）；兩 扇 門 放 在 單字 下面、左右 每 題 隨機（不 靠近 字首／字尾）＝ 要 真的 懂 才 拖得對 */
+  const gB='<div class="sdgate c zg" data-v="0">🟢<b>字首</b>'+zTile(beg.t,0,beg.au)+'</div>',gE='<div class="sdgate v zg" data-v="1">🔴<b>字尾</b>'+ends.map(s=>zTile(s.t,s.coda,s.au)).join('')+'</div>';
+  B().innerHTML='<div class="gq">🎭 發亮 的 <b class="en">'+x.L+'</b> 在 這個 字 裡 唸 哪 一個 聲音？把 它 <b>拖</b> 進 對 的 門</div><div class="sdsort zn"><div class="sdmid"><div class="sdblk zblk"><div class="wrow">'+wordHTML(w[1],{hideT:1})+'</div></div></div><div class="sdgts">'+(Math.random()<.5?gB+gE:gE+gB)+'</div></div>';
   B().appendChild(earBtn(w[2]));const cks=qsa(B(),'.zblk .ck');if(cks[pos])cks[pos].classList.add('zlit');
   const blk=B().querySelector('.sdblk'),gs=[...B().querySelectorAll('.sdgate')];
   const info=ok=>({spec:w[1],au:w[2],zh:'',idx:x.i,yours:ok?undefined:(end?'字首':'字尾'),tip:'<b class="en">'+w[3]+'</b> 的 <b class="en">'+x.L+'</b> 在 '+(end?'字尾 ➜ 唸 '+ends.map(s=>zZy(s.t,s.coda)).join('／'):'字首 ➜ 唸 '+zZy(beg.t,0))});

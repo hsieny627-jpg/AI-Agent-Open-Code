@@ -36,10 +36,10 @@ const VP = [[1180, 820], [820, 1180], [1920, 1080]]; let F = [], n = 0; const ck
     await p.click('.card[data-t="1"]'); await p.waitForTimeout(300); await p.click('#go'); await p.waitForTimeout(2600);
     ck(await p.isVisible('#padw canvas'), T + '四線格'); ck(!(await p.$('[data-k="bk"]')) && !(await p.$('.kb')), T + '沒有 擦掉／鍵盤');
     const bx = await p.$$eval('#padw canvas,.wbtn button,#zh', a => a.map(e => { const r = e.getBoundingClientRect(); return [r.bottom, r.right, r.height]; }));
-    ck(bx.every(x => x[0] <= h + 1 && x[1] <= w + 1), T + '格子、按鈕 不 超出 畫面 ' + JSON.stringify(bx)); const ch = await p.$eval('#padw canvas', e => e.getBoundingClientRect().height); ck(ch >= 200, T + '格子 夠 大 ' + ch);
+    ck(bx.every(x => x[0] <= h + 1 && x[1] <= w + 1), T + '格子、按鈕 不 超出 畫面 ' + JSON.stringify(bx)); const ch = await p.$eval('#padw canvas', e => [e.getBoundingClientRect().height, e.getBoundingClientRect().width]); ck(ch[0] >= 200 && ch[1] >= w * .9, T + '一條 長 的 四線格 ' + ch);
     for (let i = 0; i < 4; i++) { const q = await p.evaluate(() => { const Q = __SPL.Q(); return Q.L[Q.i]; });
       const word = (i === 3 ? 'zzz' : q.e).replace(/[^A-Za-z ]/g, ''), st = q.h ? 1 : 0;
-      for (const c of word.slice(st)) { if (c === ' ') { await p.evaluate(() => __SPL.wKey('sp')); continue; } await p.evaluate(c => { __SPL.PAD().set(HW.T[c][0].map(s => s.map(q => [q[0] + .6, q[1]]))); __SPL.wKey('nx'); }, c); }
+      await p.evaluate(w => { let x = .4, all = []; for (const c of w.replace(/ /g, '')) { const t = HW.T[c][0], xs = t.flat().map(q => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs); all = all.concat(t.map(s => s.map(q => [q[0] - x0 + x, q[1]]))); x += (x1 - x0) + .35; } __SPL.PAD().set(all); }, word.slice(st));
       await p.evaluate(() => __SPL.wKey('ok')); await p.waitForTimeout(i === 3 ? 2400 : 1000);
       const r = await p.evaluate(() => { const Q = __SPL.Q(); return Q.res[Q.res.length - 1]; }); ck(r && r[0] === (i === 3 ? 0 : 1), T + '第 ' + (i + 1) + ' 題 ' + word + ' 判 ' + JSON.stringify(r)); }
     /* 手指 真的 畫 一筆（l）：格子 收得到 */
@@ -53,7 +53,7 @@ const VP = [[1180, 820], [820, 1180], [1920, 1080]]; let F = [], n = 0; const ck
     ck(await p.isVisible('[data-k="skip"]'), T + '〔下一題〕'); ck((await p.textContent('#tm')).includes('10:') || (await p.textContent('#tm')).includes('9:'), T + '10 分鐘');
     const L = await p.evaluate(() => __SPL.Q().L.length); ck(L >= 30, T + '題目 夠 多 ' + L);
     await p.evaluate(() => __SPL.wKey('skip')); await p.waitForTimeout(2500);
-    const q = await p.evaluate(() => { const Q = __SPL.Q(); return Q.L[Q.i]; }); for (const c of q.e.replace(/[^A-Za-z]/g, '').slice(q.h ? 1 : 0)) await p.evaluate(c => { __SPL.PAD().set(HW.T[c][0]); __SPL.wKey('nx'); }, c);
+    const q = await p.evaluate(() => { const Q = __SPL.Q(); return Q.L[Q.i]; }); await p.evaluate(w => { let x = .4, all = []; for (const c of w) { const t = HW.T[c][0], xs = t.flat().map(q => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs); all = all.concat(t.map(s => s.map(q => [q[0] - x0 + x, q[1]]))); x += (x1 - x0) + .35; } __SPL.PAD().set(all); }, q.e.replace(/[^A-Za-z]/g, '').slice(q.h ? 1 : 0));
     await p.evaluate(() => __SPL.wKey('ok')); await p.waitForTimeout(1100); await p.evaluate(() => __SPL.finish('time')); await p.waitForTimeout(300);
     const s = await p.evaluate(() => __SPL.score()); ck(s.ok === 1 && s.n === 2, T + '拼對 1、寫了 2：' + JSON.stringify(s));
     ck((await p.textContent('.big')).includes('1 題'), T + '結果 寫 拼對 幾 題'); ck((await p.textContent('#lb')).includes('前 5 名'), T + '前 5 名');

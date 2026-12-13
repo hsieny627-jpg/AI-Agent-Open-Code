@@ -124,6 +124,8 @@
   function zi(base, o) { var x = {}; for (var q in BY[base]) x[q] = BY[base][q]; for (q in o) x[q] = o[q]; BY[o.k] = x; return x; }
   var ZH = [
     zi('ch', { k: 'Hch', zone: 'h', sp: ['ch', 'tch'], pair: ['c', 'h'], own: 'k', ex: ['ch.i.p', 'ch-ih-p', 'chip'], ex2: ['m.a.tch', 'cx_match', 'match'], cf: ['Hsh', 'Hth', 'Hph'], note: 'tch 的 t 不 發音（灰色），一樣 唸 ch' }),
+    /* 第一百一十三次 老師 5：ch 有時候 唸 ㄎ（Chris、Christmas、chord、choir；Merriam-Webster：這些 字 多半 從 希臘文 χ 來）*/
+    zi('k', { k: 'Hchk', zone: 'h', sp: ['ch'], pair: ['c', 'h'], own: 'k', ex: ['ch=k.r.i.s.t~|m.a=ah.s', 'w_c113_christmas', 'Christmas'], ex2: ['ch=k.or.d', 'x_chord', 'chord'], cf: ['Hsh', 'Hth', 'Hph'], note: '有時候 <b class="en">ch</b> 唸 <b>ㄎ</b>：Chris、Christmas、chord、choir（很多 是 從 希臘文 來 的 字）' }),
     zi('sh', { k: 'Hsh', zone: 'h', sp: ['sh'], pair: ['s', 'h'], own: 's', ex: ['sh.i.p', 'sh-ih-p', 'ship'], ex2: ['f.i.sh', 'f-ih-sh', 'fish'], cf: ['Hch', 'Hth', 'Hph'], note: '噓～ 安靜！嘴巴 嘟 起來' }),
     zi('f', { k: 'Hph', zone: 'h', sp: ['ph'], pair: ['p', 'h'], own: 'p', ex: ['ph.o!=oa.n.e~', 'w_phone', 'phone'], cf: ['Hch', 'Hsh', 'Hth'], note: 'ph 唸 起來 跟 f 一樣' }),
     zi('th', { k: 'Hth', zone: 'h', sp: ['th'], pair: ['t', 'h'], own: 't', ex: ['th.i.n', 'th-ih-n', 'thin'], ex2: ['b.a.th', 'b-ae-th', 'bath'], cf: ['Hch', 'Hsh', 'Hph'], note: '第 1 種 th：舌頭 輕輕 咬住，只 吹氣（喉嚨 不 震動）' }),
@@ -135,7 +137,7 @@
       pool: [[0, 'm.o.p', 'm-aa-p', 'mop'], [0, 'm.u.d', 'm-uh-d', 'mud'], [1, 'g.u.m', 'g-uh-m', 'gum'], [1, 'j.a.m', 'j-ae-m', 'jam']] }),
     zi('n', { k: 'Dn', zone: 'd', L: 'n', sides: [{ w: 0, t: 'n', au: 's_n', ex: ['n.e.t', 'n-eh-t', 'net'] }, { w: 1, t: 'n', coda: 1, au: 's_en', ex: ['t.e.n', 't-eh-n', 'ten'] }],
       pool: [[0, 'n.a.p', 'n-ae-p', 'nap'], [0, 'n.u.t', 'n-uh-t', 'nut'], [1, 'p.e.n', 'p-eh-n', 'pen'], [1, 's.u.n', 's-uh-n', 'sun'], [1, 'h.e.n', 'h-eh-n', 'hen']] }),
-    zi('r', { k: 'Dr', zone: 'd', L: 'r', sides: [{ w: 0, t: 'r', au: 's_r', ex: ['r.e.d', 'r-eh-d', 'red'] }, { w: 1, t: 'rr', coda: 1, au: 's_er', ex: ['c.ar', 'w_car', 'car'] }],
+    zi('r', { k: 'Dr', zone: 'd', L: 'r', sides: [{ w: 0, t: 'r', au: 's_r', ex: ['r.e.d', 'r-eh-d', 'red'] }, { w: 1, t: 'rr', coda: 1, au: 's_rr', ex: ['c.ar', 'w_car', 'car'] }],
       pool: [[0, 'r.a.t', 'r-ae-t', 'rat'], [0, 'r.u.n', 'r-uh-n', 'run'], [1, 'f.or.k', 'cx_fork', 'fork'], [1, 'b.ir.d', 'b-er-d', 'bird']] }),
     zi('y', { k: 'Dy', zone: 'd', L: 'y', sides: [{ w: 0, t: 'y', au: 's_y', lab: '子音：短短 滑過去', ex: ['y.e.s', 'y-eh-s', 'yes'] }, { w: 1, t: 'ee', au: 's_ee', lab: '母音：拉長', ex: ['h.a|pp.y', 'bk_happy', 'happy'] }, { w: 1, t: 'ii', au: 's_ii', lab: '母音', ex: ['m.y=ii', 'w_c112_my', 'my'] }],
       pool: [[0, 'y.e.t', 'y-eh-t', 'yet'], [1, 'b.a!=ai|b.y', 'w_baby', 'baby'], [1, 's.u|nn.y', 'cx_sunny', 'sunny'], [1, 'f.u|nn.y', 'cx_funny', 'funny']] })];

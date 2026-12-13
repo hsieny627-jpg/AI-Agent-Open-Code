@@ -39,7 +39,7 @@ const CSS = `
 body{background:radial-gradient(circle at 50% 0,#1D2A5C,#0A0F24 70%);color:#F4F7FF;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100%;-webkit-user-select:none;user-select:none}
 .en{font-family:Andika,"Noto Sans TC",sans-serif}
 button{font-family:inherit;cursor:pointer;touch-action:manipulation}
-#app{max-width:1100px;margin:0 auto;padding:10px 14px 16px}
+#app{max-width:1100px;margin:0 auto;padding:10px 14px 16px}body:has(#padw) #app{max-width:none}
 .top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .top h1{margin:0;font-size:clamp(26px,4vh,40px);color:#FFD54A}
 .tb{min-height:56px;padding:6px 18px;border-radius:16px;border:2px solid #5B6FA8;background:#18224A;color:#fff;font-size:22px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -91,7 +91,7 @@ body.live .top a.tb,body.live #scbar{display:none!important}
 .msel button small{font-size:18px;font-weight:700;color:#C9D6F5}.msel button.on{background:#7CF0A8;color:#062414;border-color:#7CF0A8}.msel button.on small{color:#0B3A22}
 .wline{min-height:clamp(84px,11vh,118px);min-width:min(92vw,640px);max-width:96vw;padding:6px 14px;border-radius:20px;background:#0B1130;border:4px solid #5B6FA8;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
 .wline canvas{height:clamp(70px,9vh,100px);background:#fff;border-radius:8px}.wline .hl{font:700 clamp(46px,7vh,76px) Andika,sans-serif;color:#FFD54A;padding:0 6px}.wline .gap{display:inline-block;width:28px}
-.wline .nowb{display:inline-block;width:clamp(40px,5vh,56px);height:clamp(70px,9vh,100px);border:3px dashed #FFD54A;border-radius:10px;animation:bl 1.4s infinite}
+.wline .nowt{font-size:clamp(22px,3vh,30px);color:#FFD54A;font-weight:900;padding:0 10px}.wline .rc{color:#fff;letter-spacing:.06em}.wline .nowb{display:inline-block;width:clamp(40px,5vh,56px);height:clamp(70px,9vh,100px);border:3px dashed #FFD54A;border-radius:10px;animation:bl 1.4s infinite}
 .wline.ok{border-color:#39D98A;background:#0E3B27}.wline.no{border-color:#FF6B6B;background:#3B0E16}
 .padw{position:relative;display:flex;justify-content:center;width:100%}.padw canvas{background:#fff;border-radius:18px;touch-action:none;box-shadow:0 0 0 4px #FFD54A}
 .padw .lnlb{position:absolute;right:16px;font-size:18px;color:#E53935;font-weight:900;background:#fff;padding:0 6px;border-radius:6px}
@@ -105,7 +105,7 @@ const JS = `
 ${require('../g3mid/_hw.js').js}
 var ITEMS=${JSON.stringify(ITEMS)},RANGES=${JSON.stringify(RANGES)},AU=${JSON.stringify(AU)};
 /* 2026-12-12 第一百一十二次：三種 答法 MODE：ty ⌨️ 打字 練習（20 題 5 分鐘）、wr ✍️ 書寫 練習（20 題 10 分鐘）、mk 🏆 書寫 模擬 比賽（10 分鐘、拼對 最多 題 的 贏、〔⏭ 下一題〕可以 跳過）；書寫 一律 不能 擦、不能 改 */
-var MODE=((/[?&]m=(ty|wr|mk)/.exec(location.search)||[])[1])||'ty',MN={ty:['⌨️ 打字 練習','20 題｜5 分鐘｜鍵盤 打'],wr:['✍️ 書寫 練習','20 題｜10 分鐘｜一格 寫 一個 字母'],mk:['🏆 書寫 模擬 比賽','10 分鐘｜拼對 最多 題 的 贏']};
+var MODE=((/[?&]m=(ty|wr|mk)/.exec(location.search)||[])[1])||'ty',MN={ty:['⌨️ 打字 練習','20 題｜5 分鐘｜鍵盤 打'],wr:['✍️ 書寫 練習','20 題｜5 分鐘｜整個 字 寫 在 長 格子'],mk:['🏆 書寫 模擬 比賽','10 分鐘｜拼對 最多 題 的 贏']};
 var NQ=20,DUR=300000,LIVE=/[?&]live=(\\d{4})/.exec(location.search),G=SCG,TN=+((/[?&]t=([1-5])/.exec(location.search)||[])[1]||0),Q=null,TM=null;
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -113,7 +113,7 @@ function nz(s){return String(s).toLowerCase().replace(/[^a-z]/g,'')}
 function gName(g){return g===3?'三年級':'四年級'}
 function tName(g,t){var r=RANGES[t-1];return gName(g)+' 拼字 比賽 P'+r[0]+'～'+r[1]}
 function setOf(g,t){return 'g'+g+'gm_'+(MODE==='wr'?'splw':MODE==='mk'?'splm':'spl')+'-'+t}
-function mset(){NQ=MODE==='mk'?60:20;DUR=MODE==='ty'?300000:600000}mset();
+function mset(){NQ=MODE==='mk'?60:20;DUR=MODE==='mk'?600000:300000}mset();
 function pool(g,t){var r=RANGES[t-1];return ITEMS.filter(function(x){return x.p>=r[0]&&x.p<=r[1]&&(g===4?x.g<=4:x.g===3)})}
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 /* 出題：第 1 次 全部 從 P5～7；第 2 次 起 12 題 從 新 的 頁、8 題 從 前面 的 頁（從 第 5 頁 開始 複習）；同 一個 英文 字 不 出 兩次 */
@@ -127,17 +127,17 @@ function lobby(){document.body.classList.remove('live');var H=hist();
   $('#app').innerHTML='<div class="top"><h1>✏️ 拼字 比賽 練習</h1><span><a class="tb" href="../'+(G===3?'g3':'g4')+'-review/index.html">🏠 回 在家 複習</a> <a class="tb" href="../index.html">🏠 總首頁</a></span></div>'+
   '<div class="gsel"><button data-g="3" class="'+(G===3?'on':'')+'">三年級</button><button data-g="4" class="'+(G===4?'on':'')+'">四年級</button></div>'+
   '<div class="msel">'+['ty','wr','mk'].map(function(m){return '<button data-mo="'+m+'" class="'+(MODE===m?'on':'')+'">'+MN[m][0]+'<small>'+MN[m][1]+'</small></button>'}).join('')+'</div>'+
-  '<div class="rule">💪 題目 以 <b>比較 難、比較 長</b> 的 字 為主｜👀 看 <b>中文</b> ➜ '+(MODE==='ty'?'⌨️ 打出':'✍️ 寫出')+' <b>英文 單字</b>（沒有 聲音）｜'+(MODE==='mk'?'⏱ <b>10 分鐘</b>，能 寫 幾 題 就 寫 幾 題（〔⏭ 下一題〕可以 跳過）':'📝 每次 <b>20 題</b>｜⏱ <b>'+(MODE==='ty'?5:10)+' 分鐘</b>')+(MODE==='ty'?'':'<br><span class="wrule">✍️ 只 寫 小寫｜寫 上去 就 <u>不能 擦、不能 改</u>（跟 比賽 一樣）</span>')+'<br>🏆 只 公布 <b>前 5 名</b>：'+(MODE==='mk'?'先 比 <b>✅ 拼對 幾 題</b>':'先 比 <b>💯 正確率</b>')+'，一樣 再 比 <b>⚡ 速度</b>｜'+(G===3?'只 考 練功集 <b>3 年級</b> 的 字':'考 練功集 <b>3 和 4 年級</b> 的 字')+'｜<span style="color:#FFD54A">A</span> 黃色 字母 ＝ 提示（一格 有 兩個 以上 的 字 才 有）</div>'+
+  '<div class="rule">👀 看 <b>中文</b> ➜ '+(MODE==='ty'?'⌨️ 打出':'✍️ 寫出')+' <b>英文 單字</b>｜'+(MODE==='mk'?'⏱ <b>10 分鐘</b>，能 寫 幾 題 就 寫 幾 題（〔⏭ 下一題〕可以 跳過）':'📝 每次 <b>20 題</b>｜⏱ <b>5 分鐘</b>')+(MODE==='ty'?'':'<br><span class="wrule">✍️ 只 寫 小寫｜寫 上去 就 <u>不能 擦、不能 改</u>（跟 比賽 一樣）</span>')+'<br>🏆 只 公布 <b>前 5 名</b>：'+(MODE==='mk'?'先 比 <b>✅ 拼對 幾 題</b>':'先 比 <b>💯 正確率</b>')+'，一樣 再 比 <b>⚡ 速度</b>｜'+(G===3?'只 考 練功集 <b>3 年級</b> 的 字':'考 練功集 <b>3 和 4 年級</b> 的 字')+'</div>'+
   '<div class="cards">'+RANGES.map(function(r,i){var h=H[setOf(G,i+1)];return '<button class="card" data-t="'+(i+1)+'"><b>📖 練功集 第 5～'+r[1]+' 頁</b><span>'+(i?'🔁 新 的 頁（第 '+(RANGES[i-1][1]+1)+'～'+r[1]+' 頁）12 題＋前面 的 頁 8 題':'第 5～7 頁 的 字')+'</span><span>字 庫 '+pool(G,i+1).length+' 個</span>'+(h?'<em>✅ 練過 '+h.n+' 次｜最好 💯 '+h.best+'%</em>':'<em style="color:#9FB4D8">還 沒 練過</em>')+'</button>'}).join('')+'</div>';
   if(typeof scBar==='function')scBar()}
-function intro(){var r=RANGES[TN-1];ov(MODE==='ty'?'⌨️':'✍️',MN[MODE][0]+'｜'+tName(G,TN),MODE==='ty'?'<p>👀 看 中文 ➜ ⌨️ 用 下面 的 鍵盤 拼出 英文（<b>沒有 聲音</b>）<br>20 題｜⏱ 5 分鐘｜💯 正確率 ➜ ⚡ 速度</p><button class="mega" id="go">▶ 開始</button>':'<p>👀 看 中文 ➜ ✍️ 在 白色 格子 <b>寫 一個 小寫 字母</b> ➜ 按〔➡ 下 一個 字母〕再 寫 下 一個<br>整個 字 寫完 ➜ 按〔✅ 寫完 了〕｜兩個 字 中間 ➜〔␣ 空格〕<br><b style="color:#FF8A8A">⚠ 寫 上去 就 不能 擦、不能 改（跟 比賽 一樣）</b><br>'+(MODE==='mk'?'⏱ 10 分鐘，拼對 最多 題 的 贏｜不會 ➜〔⏭ 下一題〕':'20 題｜⏱ 10 分鐘｜💯 正確率 ➜ ⚡ 速度')+'</p><button class="mega" id="go">▶ 開始</button>');$('#go').onclick=function(){count(start)}}
+function intro(){var r=RANGES[TN-1];ov(MODE==='ty'?'⌨️':'✍️',MN[MODE][0]+'｜'+tName(G,TN),MODE==='ty'?'<p>👀 看 中文 ➜ ⌨️ 用 下面 的 鍵盤 拼出 英文<br>20 題｜⏱ 5 分鐘｜💯 正確率 ➜ ⚡ 速度</p><button class="mega" id="go">▶ 開始</button>':'<p>👀 看 中文 ➜ ✍️ 在 下面 <b>長 長 的 四線格</b> 寫出 <b>整個 英文 單字</b>（小寫）<br>字母 和 字母 中間 留 一點 空隙 ➜ 寫完 按〔✅ 寫完 了〕<br><b style="color:#FF8A8A">⚠ 寫 上去 就 不能 擦、不能 改（跟 比賽 一樣）</b><br>'+(MODE==='mk'?'⏱ 10 分鐘，拼對 最多 題 的 贏｜不會 ➜〔⏭ 下一題〕':'20 題｜⏱ 5 分鐘｜💯 正確率 ➜ ⚡ 速度')+'</p><button class="mega" id="go">▶ 開始</button>');$('#go').onclick=function(){count(start)}}
 function ov(i,t,x){$('#ov').innerHTML='<div class="b"><div class="i">'+i+'</div><h2>'+t+'</h2>'+(x||'')+'</div>';$('#ov').classList.add('on')}
 function ovx(){$('#ov').classList.remove('on')}
 function count(cb){var n=3;(function s(){if(n<1){ovx();cb();return}ov(n===3?'3️⃣':n===2?'2️⃣':'1️⃣','準備…');n--;setTimeout(s,700)})()}
 function start(end0){Q={L:make(G,TN),i:0,res:[],t0:Date.now(),end:end0||Date.now()+DUR,typ:'',qt:Date.now(),done:0,sent:0};
   $('#app').innerHTML='<div id="qz" class="on"><div class="bar"><span>'+(LIVE?'⚡ ':'')+esc(tName(G,TN))+'</span><span class="tm" id="tm"></span></div><div class="bar"><span id="qn"></span><div class="prog"><i id="pb"></i></div><span id="okn"></span></div>'+
   '<div class="zh" id="zh"></div><div class="pg" id="pg"></div><div class="ans en" id="ans"></div><div class="hint" id="hint"></div><div class="fb" id="fb"></div><div class="kb" id="kb"></div></div><div id="res"></div>';
-  if(MODE!=='ty'){$('#ans').outerHTML='<div class="wline" id="ans"></div>';$('#kb').outerHTML='<div class="padw" id="padw"></div><div class="wbtn"><button class="nx" data-k="nx">➡ 下 一個 字母</button><button data-k="sp">␣ 空格</button><button class="go" data-k="ok">✅ 寫完 了</button>'+(MODE==='mk'?'<button class="sk" data-k="skip">⏭ 下一題</button>':'')+'</div>';PAD=new Pad($('#padw'))}
+  if(MODE!=='ty'){$('#ans').outerHTML='<div class="wline" id="ans"></div>';$('#kb').outerHTML='<div class="padw" id="padw"></div><div class="wbtn"><button class="go" data-k="ok">✅ 寫完 了</button>'+(MODE==='mk'?'<button class="sk" data-k="skip">⏭ 下一題</button>':'')+'</div>';PAD=new Pad($('#padw'))}
   else{var R=['qwertyuiop','asdfghjkl','zxcvbnm'];$('#kb').innerHTML=R.map(function(r,i){return '<div class="kr">'+(i===2?'<button class="w bk" data-k="bk">⌫ 刪除</button>':'')+r.split('').map(function(c){return '<button data-k="'+c+'">'+c+'</button>'}).join('')+(i===2?'<button class="w go" data-k="ok">✔ 送出</button>':'')+'</div>'}).join('')+'<div class="kr"><button class="w" data-k=" " style="max-width:420px">空格</button></div>'}
   clearInterval(TM);TM=setInterval(tick,250);show();pub()}
 function tick(){if(!Q||Q.done)return;var left=Math.max(0,Q.end-Date.now()),s=Math.ceil(left/1000);$('#tm').textContent='⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2);$('#tm').classList.toggle('low',s<=30);if(left<=0)finish('time')}
@@ -193,7 +193,7 @@ function scGateX(fn){if(typeof scGate==='function')scGate(function(){if(typeof S
 var PAD=null;
 function Pad(host){var self=this,cv=document.createElement('canvas'),cx=cv.getContext('2d'),u=0,W=0,Hh=0,st=[],cur=null,pid=null,dpr=Math.min(2,window.devicePixelRatio||1),lb=document.createElement('span');lb.className='lnlb';lb.textContent='紅線 ＝ 底線';host.appendChild(cv);host.appendChild(lb);
   function Y(g){return u*(g+.25)}
-  function size(){Hh=Math.max(220,Math.min(innerHeight*(innerHeight>innerWidth?.3:.36),420));u=Hh/3.5;W=Math.min(host.getBoundingClientRect().width||innerWidth,u*3.2);cv.width=W*dpr;cv.height=Hh*dpr;cv.style.width=W+'px';cv.style.height=Hh+'px';lb.style.top=(Y(2)+4)+'px';draw()}
+  function size(){/* 第一百一十三次（老師 2）：一條 最 長 的 四線格，整個 單字 寫 在 一起 */W=Math.max(300,(host.getBoundingClientRect().width||innerWidth)-4);u=Math.min(Math.min(innerHeight*(innerHeight>innerWidth?.3:.36),420)/3.5,W/12);u=Math.max(u,52);Hh=u*3.5;cv.width=W*dpr;cv.height=Hh*dpr;cv.style.width=W+'px';cv.style.height=Hh+'px';lb.style.top=(Y(2)+4)+'px';draw()}
   function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,Hh);[[0,'#9AA7B5',2,[10,8]],[1,'#9AA7B5',2,[10,8]],[2,'#E53935',5,[]],[3,'#9AA7B5',2,[10,8]]].forEach(function(l){cx.beginPath();cx.setLineDash(l[3]);cx.strokeStyle=l[1];cx.lineWidth=l[2];cx.moveTo(8,Y(l[0]));cx.lineTo(W-8,Y(l[0]));cx.stroke()});
     cx.setLineDash([]);cx.strokeStyle='#1A237E';cx.lineWidth=Math.max(9,u*.09);cx.lineCap='round';cx.lineJoin='round';st.forEach(function(s){cx.beginPath();s.forEach(function(p,i){if(i)cx.lineTo(p[0]*u,Y(p[1]));else cx.moveTo(p[0]*u,Y(p[1]))});if(s.length===1)cx.lineTo(s[0][0]*u+.1,Y(s[0][1]));cx.stroke()})}
   function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/u,(e.clientY-r.top)/u-.25]}
@@ -207,16 +207,29 @@ function thumb(sk){var hp=96,u=hp/3.5,xs=[];sk.forEach(function(s){s.forEach(fun
 function wJudge(sk,want){sk=HW.clean(sk);if(!sk.length)return '';if(!want){var r=HW.rank(sk);return r.length?r[0].ch:'?'}
   if((want==='i'||want==='j')&&!HW.idot(sk))return '?';   /* 小寫 i j 忘了 點 ＝ 不算 */
   var j=HW.judge(sk,want);if(j.ok)return want;var j2=HW.judge(sk,want,1),pt=want===want.toUpperCase()?want.toLowerCase():want.toUpperCase();if(j2.ok&&j.got!==pt)return want;return j.got||'?'}
+/* 第一百一十三次：整個 字 寫 在 一條 長 的 四線格 ➜ 電腦 照 左右 位置 把 筆畫 分成 一個 一個 字母（左右 重疊 的 筆畫 ＝ 同 一個 字母；i j 的 點 跟 最近 的 字母），
+   再 照 要 的 字母 數 試 合併（一個 字母 寫 成 兩 塊 也 能 認），每 一塊 用 g3mid/_hw.js 改 */
+function wBox(s){var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;s.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});return {x0:x0,x1:x1,w:x1-x0,h:y1-y0}}
+function wClus(sk){var S=HW.clean(sk).map(function(s){var b=wBox(s);b.s=s;return b}),dots=S.filter(function(t){return t.w<.22&&t.h<.22}),big=S.filter(function(t){return !(t.w<.22&&t.h<.22)}).sort(function(a,b){return a.x0-b.x0}),C=[];
+  big.forEach(function(t){var c=C[C.length-1];if(c){var ov=Math.min(c.x1,t.x1)-Math.max(c.x0,t.x0),mw=Math.min(t.w,c.x1-c.x0);if(ov>0&&ov>=mw*.3){c.s.push(t.s);c.x0=Math.min(c.x0,t.x0);c.x1=Math.max(c.x1,t.x1);return}}C.push({s:[t.s],x0:t.x0,x1:t.x1})});
+  dots.forEach(function(d){var cx=(d.x0+d.x1)/2,bi=-1,bd=1e9;C.forEach(function(c,i){var m=(c.x0+c.x1)/2,dd=Math.abs(m-cx);if(dd<bd){bd=dd;bi=i}});if(bi<0||bd>1.2)C.push({s:[d.s],x0:d.x0,x1:d.x1});else C[bi].s.push(d.s)});
+  return C.sort(function(a,b){return a.x0-b.x0})}
+function wSeg(sk,exp){var C=wClus(sk),m=C.length,n=exp.length,memo={};if(!m)return {txt:'',n:0};
+  function grp(i,k){var g=[];for(var t=i;t<i+k;t++)g=g.concat(C[t].s);return g}
+  function J(i,k,j){var key=i+','+k+','+j;if(!(key in memo))memo[key]=wJudge(grp(i,k),exp.charAt(j));return memo[key]}
+  if(n&&m>=n&&m<=n*4){var dp=[],bk=[];for(var i=0;i<=m;i++){dp.push([]);bk.push([]);for(var j=0;j<=n;j++)dp[i].push(-1)}dp[0][0]=0;
+    for(i=0;i<m;i++)for(j=0;j<n;j++){if(dp[i][j]<0)continue;for(var k=1;k<=4&&i+k<=m;k++){var v=dp[i][j]+(J(i,k,j)===exp.charAt(j)?1:0)-(k-1)*.01;if(v>dp[i+k][j+1]){dp[i+k][j+1]=v;bk[i+k][j+1]=k}}}
+    if(dp[m][n]>=0){var out=[],ii=m,jj=n;while(jj>0){var kk=bk[ii][jj];out.unshift(J(ii-kk,kk,jj-1));ii-=kk;jj--}return {txt:out.join(''),n:m}}}
+  return {txt:C.map(function(c,i){return wJudge(c.s,exp.charAt(i))||'?'}).join(''),n:m}}
 function wLet(){return Q.wr.filter(function(x){return x.ch!==' '}).length}
 function wExp(q){return String(q.e).replace(/[^A-Za-z]/g,'')}
 function wCommit(){var sk=PAD.strokes();if(!sk.length)return false;var q=Q.L[Q.i],e=wExp(q),want=e.charAt(wLet())||'';Q.wr.push({ch:wJudge(sk,want),sk:sk.map(function(s){return s.slice()})});PAD.clear();return true}
-function wPaint(){var b=$('#ans');b.innerHTML='';Q.wr.forEach(function(x){if(x.ch===' '){var g=document.createElement('span');g.className='gap';b.appendChild(g)}else if(x.hint){var h=document.createElement('span');h.className='hl';h.textContent=x.ch;b.appendChild(h)}else b.appendChild(thumb(x.sk))});
-  if(!Q.lock){var n=document.createElement('span');n.className='nowb';b.appendChild(n)}}
+function wPaint(){var b=$('#ans');b.innerHTML='';Q.wr.forEach(function(x){if(x.all){var t=document.createElement('span');t.className='hl rc';t.textContent=x.ch.replace(/\\?/g,'□');b.appendChild(t);return}if(x.ch===' '){var g=document.createElement('span');g.className='gap';b.appendChild(g)}else if(x.hint){var h=document.createElement('span');h.className='hl';h.textContent=x.ch;b.appendChild(h)}else b.appendChild(thumb(x.sk))});
+  if(!Q.lock){var n=document.createElement('span');n.className='nowt';n.textContent='✍️ 寫 在 下面 的 長 格子 👇';b.appendChild(n)}}
 function wText(){return Q.wr.map(function(x){return x.ch}).join('')}
-function wKey(k){var q=Q.L[Q.i];if(k==='nx'){if(wCommit())wPaint();return}
-  if(k==='sp'){wCommit();if(Q.wr.length&&Q.wr[Q.wr.length-1].ch!==' ')Q.wr.push({ch:' '});wPaint();return}
-  if(k==='skip'){wCommit();wSubmit(1);return}
-  if(k==='ok'){wCommit();if(wLet()>(q.h?1:0))wSubmit(0);return}}
+function wKey(k){var q=Q.L[Q.i];if(k==='nx'||k==='sp')return;
+  if(k==='skip'){wSubmit(1);return}
+  if(k==='ok'){var sk=PAD.strokes();if(!sk.length)return;var e=wExp(q).toLowerCase(),h=q.h?1:0,r=wSeg(sk,e.slice(h));Q.wr=(h?[{ch:e.charAt(0),hint:1}]:[]).concat([{ch:r.txt,all:1}]);wSubmit(0);return}}
 function wSubmit(skip){var q=Q.L[Q.i],t=wText().trim(),lo=function(x){return String(x).replace(/[^A-Za-z]/g,'')},ok=!skip&&q.acc.some(function(a){return lo(a)===lo(t)}),sec=Math.round((Date.now()-Q.qt)/100)/10,sp=ok?Math.max(0,Math.min(1,1-(sec-8)/40)):0;
   Q.res.push([ok?1:0,skip?-1:0,Math.min(120,sec),0,Math.round(sp*1000)/1000,Q.i]);q.you=skip?null:t;q.ok=ok;q.sec=sec;Q.lock=1;wPaint();
   $('#ans').className='wline '+(ok?'ok':'no');
