@@ -13,7 +13,7 @@ const akey = s => String(s).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().t
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ERR = [];
 /* ── 語音：網站 已經 有 的 預錄 檔（聲音 ＝ m: 男聲；找不到 男聲 ＝ 用 同 一句 女聲，跟 原本 遊戲 一樣）── */
-const ADIR = ['review2/audio', 'review2/st', 'g3l3/audio', 'g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio', 'review2/ss'];
+const ADIR = ['review2/audio', 'review2/st', 'g3l3/audio', 'g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio', 'review2/ss', 'g3l3/b1/audio', 'g3l3/b2/audio', 'g3l3/b3/audio', 'g3l3/b4/audio', 'g3l3/b5/audio', 'g3l3/b6/audio'];
 const AM = ADIR.map(d => { const f = path.join(ROOT, d, 'aud.js'); return [d, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').match(/=(\{.*\})/s)[1]) : {}]; });
 function aud(text, v, pref) { const k = akey(text), ks = v ? [v + ':' + k, k] : [k, 'm:' + k], L = pref ? AM.filter(x => x[0] === pref).concat(AM.filter(x => x[0] !== pref)) : AM;
   for (const kk of ks) for (const [d, m] of L) if (m[kk] && fs.existsSync(path.join(ROOT, d, m[kk][0]))) return ['../' + d.split(' ').join('%20') + '/' + m[kk][0], m[kk][1]];
@@ -95,6 +95,21 @@ function g3l3() { const html = fs.readFileSync(path.join(ROOT, 'g3l3', 'index.ht
     if (q.lis) { o.ls = 1; const a = aud(q.lis, q.lv || '', 'g3l3/audio'); if (a) o.au = a[0]; }
     o.f = ty; (out[ty] = out[ty] || []).push(o); }));
   return out; }
+/* ════ 1c 三年級 第三課〔基本〕6 個 主題（g3l3/b1～b6，2026-12-13 第一百一十七次）════
+ * 老師 Q3 乙：⚔️ 只 放 選擇題＋解碼 ➜ 書寫（hw）、說（spk）、拼寫（spc）、排 句子（ord）、打字（typ）的 題 換 成 同 一句 的 選擇題（題目 用 q.vask、選項 q.o）。
+ * 照 主題 裡 的 題目 順序（seq：一題 一個 題型），圖 ＝ g3l3/b/_art.json。 */
+function g3l3b(n) { const dir = 'g3l3/b' + n, html = fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8');
+  const QB = JSON.parse(html.match(/,QB=(\{.*?\}),QUOTA=/s)[1]), ART = JSON.parse(fs.readFileSync(path.join(ROOT, 'g3l3', 'b', '_art.json'), 'utf8')), all = [];
+  const svg = k => { if (!ART.SCENE[k]) ERR.push('g3l3b 沒有 圖：' + k); return '<svg class="scv" viewBox="0 0 200 130">' + ART.SCENE[k] + '</svg>'; };
+  Object.keys(QB).forEach(ty => QB[ty].forEach(q => {
+    const gl = q.ft.map(r => ({ au: aud(r.en, r.v, dir + '/audio'), t: r.t.reduce((a, t) => { if (t.p) { if (t.z) a.push([t.p, t.z, 1]); else if (a.length) a[a.length - 1][0] += t.p; } else a.push([t.e, t.z]); return a; }, []) }));
+    const pic = q.pic ? '<div class="vpic">' + svg(q.pic) + '</div>' : '', lis = q.lis || q.lisu;
+    const o = mk({ t: '<div class="vask">' + esc(q.vask || q.ask) + '</div>' + (q.psg ? '<div class="vqq" style="font-size:.8em;text-align:left">' + esc(q.psg) + '</div>' : '') + pic + (lis ? '<div class="vlsn">🔊 🔊</div>' : '') + (q.q ? '<div class="vqq">' + blank(q.q) + '</div>' : ''),
+      o: q.pics ? q.o.map(k => '<span class="vpo">' + svg(k) + '</span>') : q.o.map(esc), ot: q.pics ? q.o.map(k => ART.LABEL[k] || k) : q.o, gl, az: q.fz, ae: q.lis ? q.lis.replace(/'/g, '’') : q.fe, why: q.why, i: q.n });
+    if (q.lis) { o.ls = 1; const a = aud(q.lis, q.lv || '', dir + '/audio'); if (a) o.au = a[0]; }
+    if (q.lisu) { o.ls = 1; if (!fs.existsSync(path.join(ROOT, q.vau))) ERR.push('沒有 聲音：' + q.vau); o.au = '../' + q.vau; }
+    o.f = ty; o.n = q.n; all.push(o); }));
+  all.sort((a, b) => a.n - b.n); return { qs: all, seq: all.map(x => x.f) }; }
 /* ════ 2 三年級 期末（🌱 q7、⚔️ q8）════ */
 function g3fin() { const F = require('../g3mid/_data.js').FIN, IX = {}; F.XORDF.forEach(([id, j], i) => { IX[id + ':' + j] = i; }); const out = { q7: [], q8: [] };
   F.XF.q7.forEach((c, j) => { if (c.off) return; const L = [line(c.en, '', G3D, G3P, 'g3mid/audio', g3ov(c.en))];
@@ -423,6 +438,9 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
     T[g].push({ k: 'l3l', nm: '🎧 第三課 聽力：聽 ➜ 選 中文／選 圖（一回 10 題）', sec: SN, qs: [].concat(g33.U, g33.L, g33.B), ls: 1, max: 10 });
     T[g].push({ k: 'l3s', nm: '👀 第三課 看：主詞 國、縮寫、看 圖、看 句子、書寫', sec: SN, qs: [].concat(g33.N, g33.E, g33.P, g33.S, g33.W), seq: ['N', 'E', 'P', 'S', 'W'] });
     T[g].push({ k: 'l3d', nm: '🔓 第三課 拖曳 解碼', sec: SN, qs: g33.G, css: DGCSS, tmin: 30 }); });
+  /* 第一百一十七次：🧱 第三課〔基本〕6 個 主題（三、四年級 的 班 都 放；只 有 選擇題）*/
+  const SB = '🧱 三年級 第三課〔基本〕6 個 主題', BT = require('../g3l3/_basic.js').TH;
+  BT.forEach(([n, nm, sub]) => { const b = g3l3b(n); [3, 4].forEach(g => T[g].push({ k: 'l3b' + n, nm: n + '. ' + nm + '（' + sub + '）', sec: SB, qs: b.qs, seq: b.seq, max: 25, ls: 1 })); });
   add(3, S3, 'xl34-x25_m', '🎮 25 題 闖關（混合）', a.out.A.concat(a.out.CD, a.out.EF), a.css);
   add(3, S3, 'xl34-x25_a', '👀 看 圖 選 句子', a.out.A, a.css);
   add(3, S3, 'xl34-x25_cd', '💬 對話：B 怎麼 回答／A 問 什麼', a.out.CD, a.css);

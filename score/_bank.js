@@ -283,6 +283,8 @@ put('g3gm_l34-x25', { name: '📗 三年級 第三、四課｜25 題 闖關', qs
 put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs: require('../g4l34/_bank.json') });
 /* 2026-12-09 第九十一次：⚡ 等人 小遊戲 的 三年級 第三課 題目（三、四年級 都 玩；第幾題 ＝ g3l3/_bank.json 的 位置）*/
 ['g3', 'g4'].forEach(g => put(g + 'gm_lm-l3', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜📗 三年級 第三課', lm: 1, qs: require('../g3l3/_bank.json') }));
+/* 2026-12-13 第一百一十七次：🧱 三年級 第三課〔基本〕6 個 主題（g3l3/b1～b6；三、四年級 都 可以 做，第幾題 ＝ g3l3/bN/_bank.json 的 位置）*/
+require('../g3l3/_basic.js').TH.forEach(([n, nm]) => ['g3', 'g4'].forEach(g => put(g + 'gm_l3-b' + n, { name: (g === 'g3' ? '' : '四年級 做 ') + '🧱 三年級 第三課〔基本〕' + n + '. ' + nm, qs: require('../g3l3/b' + n + '/_bank.json').map(q => q.q ? q : Object.assign({}, q, { q: '🔊 聽 一個 聲音 ➜ 哪一個 字 的 開頭 是 這個 聲音？' })) })));
 put('g4gm_r2-x25', { name: '🐾 四年級 Review 2｜25 題 闖關（預覽）', qs: require('../review2/_bank.json') });   /* 2026-12-07 第七十九次 */
 /* 2026-12-11 第一百零五次 B：🌟 我 的 夢想 25 題 闖關（dream/、dream/g3/，lesson/ 共用 引擎；第幾題 ＝ _bank.json 的 位置）*/
 put('g4gm_dr-x25', { name: '🌟 四年級 我 的 夢想｜25 題 闖關', qs: require('../dream/_bank.json') });

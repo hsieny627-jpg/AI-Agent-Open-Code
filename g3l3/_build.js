@@ -144,3 +144,5 @@ const r = L.out({ dir: __dirname, title: '三年級 第三課 I’m tall.', css:
     trail: ['🟡', '🟢', '🩷', '✂️', '🎧', '👀', '✍️', '⭐'] },
   scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
 console.log('g3l3 ok：動畫 ' + S.length + ' 頁（學生 版 ' + STU.length + ' 頁）、題庫 ' + Object.keys(Q).map(k => k + ' ' + Q[k].length).join('、') + '、語音 ' + r.say + ' 句');
+/* 2026-12-13 第一百一十七次：〔基本〕6 個 主題（g3l3/b1～b6、入口 g3l3/b/）——題目 g3l3/_basic.js */
+require('./_basic.js')({ L, S, SEC, ART, GL, HL, STUS: { 1: [p1], 2: [p2, p3, p4, p5], 3: iEq.concat([iEqAll]), 4: iSE.slice(0, 5), 5: iSE, 6: STU } });

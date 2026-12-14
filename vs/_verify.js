@@ -197,6 +197,28 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await ctx.close(); }
 
 /* 2026-12-03 第七十次：🎧 聽力（同 一句）＋自然發音 新 考法 */
+/* 2026-12-13 第一百一十七次：🧱 第三課〔基本〕6 個 主題（l3b1～6）── 照 主題 順序、只 有 選擇題（聽力 題 兩邊 同 一題）；圖／選項 不 超出 自己 那 一半；12 題 送 成績 */
+async function l3bTest(br, vp, room, tp, vm) { const tag = vp.join('×') + ' ' + room + ' 🧱 ' + tp + ' ' + vm;
+  const ctx = await ctxOf(br, vp), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+  const A = room.slice(1) + '01', B = room.slice(1) + '02';
+  await p.addInitScript(INIT, { u: URL0, ids: [A, B], cr: { on: 1, t: 1, set: 'vs', vm, d: 600000, left: 600000, tp, qs: 15, tg: 0 }, hist: {} });
+  await p.addInitScript(() => { window.__VSLSNSLOW = 1; });
+  await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
+  await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(120); await p.click('#vok');
+  const bk = await p.evaluate(() => VS.bk().length); ok(bk === 25, tag + ' 題目 不是 25 題：' + bk);
+  for (let i = 0; i < 12; i++) { const ov = await p.evaluate(() => VS.st().over); if (ov) break;
+    await p.waitForFunction(() => { const S = VS.st(); return S.over || (S.cur && !S.cur.wait && !S.cur.rev); }, null, { timeout: 15000 }).catch(() => {});
+    const z = await p.evaluate(() => { const o = [], S = VS.st(); [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
+      document.querySelectorAll('#h' + k + ' .vb,#h' + k + ' .vq svg').forEach(b => { const r = b.getBoundingClientRect(); if (r.width && (r.left < h.left - 1 || r.right > h.right + 1 || r.bottom > h.bottom + 1)) o.push(k + ' 超出 一半：' + (b.innerText || b.tagName).slice(0, 20)); }); });
+      if (/null|undefined/.test(document.body.innerText)) o.push('畫面 有 null／undefined'); return { o, f: S.cur && S.cur.q[0] && S.cur.q[0].f }; });
+    z.o.forEach(x => ok(false, tag + ' 第 ' + (i + 1) + ' 題（' + z.f + '）' + x)); ok(1);
+    await playRound(p, [i % 3 ? 1 : 0, 1]);
+    await p.waitForFunction(() => { const S = VS.st(); return S.over || (S.cur && S.cur.rev); }, null, { timeout: 15000 }).catch(() => ok(0, tag + ' 第 ' + (i + 1) + ' 題 沒有 公布'));
+    await waitNext(p, await p.evaluate(() => VS.st().r)); }
+  await p.evaluate(() => window.xForce()); await p.waitForTimeout(200);
+  const e = await p.evaluate(() => window.__VSREC.map(x => x.set + ':' + x.n));
+  ok(e.length === 2 && e.every(x => x.indexOf('g' + room.charAt(1) + 'gm_vs-' + tp + ':') === 0 && +x.split(':')[1] >= 12), tag + ' 成績 不對 ' + e.join(' '));
+  ok(!errs.length, tag + ' 程式 錯誤 ' + errs.slice(0, 2).join('｜')); await ctx.close(); }
 async function listenTest(br, vp, room, tp, tg) { const tag = vp.join('×') + ' ' + room + ' 🎧 ' + tp + (tg ? ' 〔' + tg + ' 年級 的 題目〕' : '');
   const ctx = await ctxOf(br, vp), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   const A = room.slice(1) + '01', B = room.slice(1) + '02';
@@ -346,6 +368,7 @@ async function hwTest(br, vp, room, tp) { const tag = vp.join('×') + ' ' + room
   /* 2026-12-10 第九十九次：🧩 句子 的 秘密 ⚔️（四年級；三年級 班 用〔四年級 的 題目〕）*/
   if (!ONLY || ONLY === 'r2s') { for (const [vp, cl, vm, tp, tg] of [[[1024, 768], '0402', 'e', 'r2s'], [[768, 1024], '0402', 'c', 'r2v'], [[1920, 1080], '0402', 'e', 'r2v'], [[1024, 768], '0402', 'c', 'r2s'], [[768, 1024], '0304', 'e', 'r2s', 4], [[1920, 1080], '0304', 'c', 'r2v', 4]]) await tablet(br, vp, cl, vm, { tp, tg }); }
   if (!ONLY || ONLY === 'HW') { const VP3b = [[1024, 768], [768, 1024], [1920, 1080]]; let j = 0; for (const tp of ['hwa', 'hwf', 'hwm']) for (const vp of VP3b) await hwTest(br, vp, j++ % 2 ? '0402' : '0304', tp); }
+  if (!ONLY || ONLY === 'L3B') { const V = [[1024, 768], [768, 1024], [1920, 1080]]; for (let n = 1; n <= 6; n++) await l3bTest(br, V[(n - 1) % 3], n % 2 ? '0304' : '0402', 'l3b' + n, n % 2 ? 'e' : 'c'); }
   if (ONLY === 'HOST') for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp);
   await br.close(); srv.close();
   E.forEach(e => console.log('✗ ' + e)); console.log((E.length ? '❌' : '✅') + ' ⚔️ 左右 對戰：' + n + ' 項，' + E.length + ' 個 失敗'); process.exit(E.length ? 1 : 0); })();

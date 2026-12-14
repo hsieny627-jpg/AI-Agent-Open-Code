@@ -1,6 +1,9 @@
 # ⚡ 現場任務（live/）— 規格（接手的 Claude 先讀完再動手）
 
 
+## 2026-12-13 第一百一十七次（先讀）：⚡〔🧱 第三課〔基本〕6 個 主題〕set `l3b`（三、四年級；資料夾「第三、四課」）
+- 大螢幕 `l3bBox()`：① 主題 1～6（`cfg.pk`）② 🎤 說 ＝ 👆 選 句子（預設，`cfg.sp` a）／🎤 真的 錄音（b）③ 限時（預設 10 分鐘）。平板 ＝ `g3l3/bN/index.html?live=0班`（`_stu_rt.js`；在 別的 主題 頁 ＝ 自己 跳）。量測 `node g3l3/_verify_117.js`、`node live/_verify_73.js`。
+
 ## 2026-12-13 第一百一十六次（先讀）
 - 第一個 畫面 第 8 個 資料夾〔🌟 希望 力量〕（`_cr_host.js` FDM 'h'）：QR ＝ `hope/index.html?live=0班`＋老師 結果 `hope/teacher.html`。規格 `hope/CLAUDE.md`。量測 `live/_verify_73.js` 72。
 

@@ -26,3 +26,14 @@ fs.writeFileSync(path.join(__dirname, 'deploy.html'), require('./_deploy_page.js
 fs.writeFileSync(path.join(__dirname, 'update.html'), require('./_deploy_page.js')(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), 'update'));   /* 2026-10-09 程式更新＋貼名單 */
 module.exports = BANK;
 console.log('score ok  Code.gs、teacher/index.html、score/deploy.html、update.html（題組 ' + Object.keys(BANK).length + ' 組）');
+/* 2026-12-13 第一百一十七次：🌟 進步之星 規則 秒懂 動畫（學生、家長；在家複習 首頁、給 家長 週報 都 連 這一頁）*/
+{ const ST = require('./_star.js');
+  fs.writeFileSync(path.join(__dirname, 'star.html'), `<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🌟 進步之星 規則</title><!-- 本檔由 score/_build.js 產生，不要手改。 -->
+<style>html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 30%,#2A2160,#0B0D24);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:#FFE08A;font-size:clamp(22px,3vh,30px);font-weight:800}
+.top a{min-height:52px;display:inline-flex;align-items:center;padding:4px 18px;border-radius:16px;border:3px solid #FFE08A;color:#FFF8E1;text-decoration:none;background:#2A2150}
+${ST.CSS}</style></head><body><div class="top"><span>🌟 進步之星 怎麼 算（100% 公開）</span><a href="javascript:history.length>1?history.back():location.href='../index.html'">⬅ 回去</a></div><div id="box"></div>
+<script>${ST.JS}
+PSTAR.rules(document.getElementById('box'),{auto:9000,done:function(){if(history.length>1)history.back();else location.href='../index.html'}});</script></body></html>`); }

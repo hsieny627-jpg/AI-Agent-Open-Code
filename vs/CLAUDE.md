@@ -1,6 +1,9 @@
 # ⚔️ 左右 對戰（vs/）— 規格（接手 的 Claude 先 讀完 再 動手）
 
 
+## 2026-12-13 第一百一十七次（先讀）：🧱 三年級 第三課〔基本〕6 個 主題 `l3b1～6`（三、四年級 的 班 都 有）
+- `vs/_more.js` `g3l3b(n)` 讀 `g3l3/bN/index.html` 的 QB＋`g3l3/b/_art.json`；老師 Q3 乙：書寫／說／拼寫／排 句子／打字 的 題 ＝ 同 一句 的 選擇題（`q.vask`、`q.o`）；照 主題 順序（`seq`）、一回 25。量測 `VSONLY=L3B node vs/_verify.js`（`l3bTest`，288 項）。
+
 ## 2026-12-11 第一百零五次（第三個 對話）：🔤 自然發音 字尾 選項 不 放 b／p、d／t、g／k 雙胞胎
 `_more.js` `VTW`：聽 ➜ 選 字（l1）、字尾 字母（l3，不夠 3 個 補 m n s…，題號 不 變）、拼音 地圖 8 階段 `pickW`。量測 `node phonics/_verify_105.js`。
 

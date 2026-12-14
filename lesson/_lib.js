@@ -79,5 +79,5 @@ module.exports = function (GL, HL) {
     fs.writeFileSync(path.join(o.dir, 'index.html'), require('./_wrongzoom.js').inject(html.replace('</body></html>', () => WPH + '</body></html>'), path.join(o.dir, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
     return { say: SAY.size };
   }
-  return { row, R, say, out, SAY };
+  return { row, R, say, out, SAY, WORDS };
 };

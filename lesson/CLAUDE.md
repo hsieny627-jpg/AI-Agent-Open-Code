@@ -1,6 +1,17 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
 
+## 2026-12-13 第一百一十七次（先讀）：共用 引擎 新 題型（`_page.html`）
+| 欄位 | 做法 |
+|---|---|
+| `q.hw` | ✍️ 手指 長 四線格（照 `spell/` 的 切 字 方法 hwSeg；要 頁面 有 `window.HW`）＋〔’〕〔🧽 擦掉〕〔✔ 寫好了〕；大小寫 要 對；量測 hook `window.__HWFAKE` |
+| `q.spc` | 一格 一格 選 字母（每 格 第一個 ＝ 正確）|
+| `q.strict` | ⌨️ 打字 大寫、’、句點 都 要 對（`typStrict`）|
+| `q.psg`／`q.lisu` | 📖 短文 框／🔊 聽 一個 聲音 檔（唸 兩次 才 開始 計時）|
+| `window.SPKMODE='a'` | 🎤 題 改 選 句子（⚡ `cfg.sp`）|
+| `CFG.anyG`／`lset`／`lpk`／`top`／`trail` | 三、四年級 都 能 做（成績 前綴 照 登入）／⚡ 任務 代號／主題 號碼（老師 換 主題 ＝ 平板 跳頁）／〔🏠〕連結／闖關 路線 圖示（**一定 要 給**）|
+量測 `lesson/_verify.js` 也 會 寫 hw／spc／strict 題。
+
 ## 2026-12-13 第一百一十六次（先讀）
 - 老師：〔🔍〕放 回來 但 很 小、很 淡、不 干擾 單字 ➜ `_wpzoom.js`／`_wrongzoom.js` 看得到 的 圓 ≈ 11～15px、透明度 ≦ .2；點 的 範圍 30px 透明；`tools/swap116_zoom.js` 換 已 build 的 390 頁。量測 `_verify_97w.js` 360、`_verify_95z.js` 366。
 
