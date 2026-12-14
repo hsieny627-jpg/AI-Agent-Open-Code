@@ -22,7 +22,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     await p.click('.nmg button[data-nm="Zoe"]'); await p.waitForTimeout(700);
     ok(await p.evaluate(() => DRW.ST.nm === 'Zoe' && DRW.ST.step === 1), tag + ' 點 名字 沒有 到 ② 職業');
     ok(await over() === 0, tag + ' ② 職業 超出 畫面');
-    ok(await p.evaluate(() => document.querySelectorAll('#opt .card img').length === 20), tag + ' 職業 不是 20 張 照片');
+    ok(await p.evaluate(() => document.querySelectorAll('#opt .card img').length === 35), tag + ' 職業 不是 35 張 照片（第一百一十八次 20 ➜ 35）');
     await p.evaluate(() => Promise.all([...document.querySelectorAll('#opt img')].map(i => { i.loading = 'eager'; return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }); })));
     ok(await p.evaluate(() => [...document.querySelectorAll('#opt img')].every(i => i.naturalWidth > 100)), tag + ' 有 照片 載不到');
     const ei = await p.evaluate(() => DR.jobs.findIndex(j => j.en === 'engineer')); await p.click('#opt .card[data-j="' + ei + '"]'); await p.waitForTimeout(700);   /* engineer（an）*/

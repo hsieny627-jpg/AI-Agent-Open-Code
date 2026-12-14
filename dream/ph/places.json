@@ -110,5 +110,82 @@
   "by": "NASA",
   "lic": "公有領域（NASA）",
   "url": "https://images.nasa.gov/details/iss048e046902"
+ },
+ "office": {
+  "f": "pl_office",
+  "id": 40325299,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/40325299/"
+ },
+ "library": {
+  "f": "pl_library",
+  "id": 7244565,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/7244565/"
+ },
+ "pharmacy": {
+  "f": "pl_pharmacy",
+  "id": 14797864,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/14797864/"
+ },
+ "zoo": {
+  "f": "pl_zoo",
+  "id": 6796845,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/6796845/"
+ },
+ "salon": {
+  "f": "pl_salon",
+  "id": 7750124,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/7750124/"
+ },
+ "kinder": {
+  "f": "pl_kinder",
+  "id": 8088099,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/8088099/"
+ },
+ "city": {
+  "f": "pl_city",
+  "id": 2815184,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/2815184/"
+ },
+ "court": {
+  "f": "pl_court",
+  "id": 14766052,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/14766052/"
+ },
+ "flower": {
+  "f": "pl_flower",
+  "id": 25945747,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/25945747/"
+ },
+ "plane": {
+  "f": "pl_plane",
+  "id": 23848586,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/23848586/"
+ },
+ "farm": {
+  "f": "pl_farm",
+  "id": 4386733,
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/4386733/"
  }
 }

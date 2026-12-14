@@ -40,7 +40,7 @@ const F = []; let n = 0; const ok = (c, m) => { n++; if (!c) F.push(m); };
   /* ⑥ 老師看板 */
   const T = fs.readFileSync('score/_teacher.js', 'utf8');
   ok(!/最認真 的 (學生|班級)/.test(T.replace(/\/\*[\s\S]*?\*\//g, '')), '老師看板 還有「最認真 的」');
-  const L = T.split('\n').slice(1770, 1860).filter(l => !/^\s*(\/\*|\*)/.test(l)).join('\n');
+  const L = T.split('\n').slice(1770, 1860).filter(l => !/^\s*(\/\*|\*)/.test(l)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');   /* 第一百一十八次：行 尾 的 註解 也 不算（畫面 上 沒有 💪）*/
   ok(!/💪/.test(L), '老師看板 最認真 還有 💪');
   ok(/rows\.sort\(function\(a,b\)\{return a\.rk-b\.rk\}\);   \/\* 第一百零六次/.test(T), '頒獎 排序 沒 改');
   await b.close();

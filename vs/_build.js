@@ -155,9 +155,10 @@ body.lsn #h0{padding-right:calc(clamp(110px,15vh,150px)/2 + 14px)}body.lsn #h1{p
 #xlvT{top:auto!important;bottom:8px}
 #xlvT{pointer-events:none}#vcv{padding-bottom:78px;overflow-y:auto;justify-content:safe center}   /* 第一百零一次：開場 多 一行 🎯 ➜〔開始〕不 可以 被 底下 ⏱ 蓋住 */
 /* 這 一頁 自己 問 左邊、右邊 登入 ➜ 不 用「請問 這是您嗎？」*/#scwho,#scbar{display:none!important}`;
+const PMD = require('./_pmdemo.js');   /* 2026-12-14 第一百一十八次：5 種 玩法 秒懂 動畫 */
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>左右 對戰</title><style>${CSS}</style></head><body>
+<title>左右 對戰</title><style>${CSS}${PMD.CSS}.vpmd{margin:8px 0}.vpmd .pmd{height:clamp(130px,20vh,210px)}.vpmd .pmst span{font-size:clamp(15px,2vh,20px)}</style></head><body>
 <script>window.SCLIVE=1;</script>
 ${CL.home(0, '../', 'school')}
 <script src="../live/fb.js"></script>
@@ -165,7 +166,7 @@ ${CL.home(0, '../', 'school')}
 <div id="vsplit"><div class="vh" id="h0"></div><div class="vh" id="h1"></div></div>
 <button id="vspk" hidden aria-label="再 聽 一次">🔊<small>聽</small></button>
 <div id="vmsg" hidden></div><div id="vcv" hidden></div>
-<script>var VSBANK=${J(D.BANK)},VSAUD=${J(AUD)};
+<script>var VSBANK=${J(D.BANK)},VSAUD=${J(AUD)},VSPMD=${J(Object.fromEntries(PMD.ORD.concat(['auto']).map(k => [k, PMD.html(k)])))};
 ${fs.readFileSync(path.join(ROOT, 'live', '_db.js'), 'utf8')}
 ${fs.readFileSync(path.join(ROOT, 'live', '_xlive_rt.js'), 'utf8')}
 ${require('../score/_kw.js').JS}
@@ -175,3 +176,20 @@ VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
 fs.writeFileSync(path.join(__dirname, 'index.html'), require('../lesson/_wrongzoom.js').inject(html, path.join(__dirname, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
 console.log('vs ok：主題 三年級 ' + TLIST[3].length + ' 個、四年級 ' + TLIST[4].length + ' 個；三年級 ' + D.BANK[3].length + ' 題、四年級 ' + D.BANK[4].length + ' 題；語音 ' + Object.keys(AUD).length + ' 句；' + Math.round(html.length / 1024) + ' KB');
+/* 2026-12-14 第一百一十八次：vs/pm.html ＝ ⚔️ 5 種 玩法 秒懂 動畫（老師 大螢幕〔🎬 玩法 秒懂 動畫〕、學生 在家 也 能 看）*/
+fs.writeFileSync(path.join(__dirname, 'pm.html'), `<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⚔️ 玩法 秒懂 動畫</title><!-- 本檔由 vs/_build.js 產生，不要手改。 -->
+<style>html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 20%,#2A2160,#0B0D24);color:#FFF8E1;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:#FFE08A;font-size:clamp(22px,3vh,30px);font-weight:800}
+.top a,.tabs button,.nav button{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:4px 16px;border-radius:16px;border:3px solid #FFE08A;color:#FFF8E1;text-decoration:none;background:#2A2150;font-size:clamp(18px,2.4vh,24px);font-weight:800;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}.tabs button.on{background:#FFE08A;color:#2A2150}
+h2{text-align:center;margin:12px 0 8px;font-size:clamp(28px,4.6vh,48px)}#demo{padding:0 12px}.nav{display:flex;gap:12px;justify-content:center;margin:14px 0 20px}
+.same{text-align:center;color:#BFD0FF;font-size:clamp(16px,2.2vh,22px);margin:6px 12px}
+${PMD.CSS}</style></head><body><div class="top"><span>⚔️ 左右 對戰：玩法 秒懂 動畫</span><a href="javascript:history.length>1?history.back():location.href='../index.html'">⬅ 回去</a></div>
+<div class="tabs">${PMD.ORD.concat(['auto']).map(k => '<button data-k="' + k + '">' + PMD.NAME[k].join(' ') + '</button>').join('')}</div>
+<h2 id="t"></h2><div id="demo"></div><div class="same">每 一種 玩法：題目 一樣、計分 一樣（💯 正確率＋⚡ 答對 又 快），只 換「怎麼 作答」</div>
+<div class="nav"><button data-n="-1">◀ 上一種</button><button data-n="1">下一種 ▶</button></div>
+<script>var H=${JSON.stringify(Object.fromEntries(PMD.ORD.concat(['auto']).map(k => [k, PMD.html(k)])))},N=${JSON.stringify(PMD.NAME)},K=${JSON.stringify(PMD.ORD.concat(['auto']))},i=Math.max(0,K.indexOf(location.hash.slice(1)));
+function show(){var k=K[i];document.getElementById('t').textContent=N[k].join(' ');document.getElementById('demo').innerHTML=H[k];[].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.className=b.getAttribute('data-k')===k?'on':''})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-k],[data-n]');if(!b)return;if(b.hasAttribute('data-k'))i=K.indexOf(b.getAttribute('data-k'));else i=(i+K.length+ +b.getAttribute('data-n'))%K.length;show()});show();</script></body></html>`);

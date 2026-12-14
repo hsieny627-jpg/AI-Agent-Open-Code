@@ -314,7 +314,9 @@ var VS = (function () {
       S && S.max ? ['🔟', S.side.filter(Boolean).map(function (sd) { var n = sd.redo.length; return esc(seat(sd.id)) + '：第 <b>' + sd.rn + '</b> 次' + (sd.rn >= 2 ? (n ? ' ➜ 前 <b>' + n + '</b> 題 ＝ 上次 錯 的 類似 題' : ' ➜ 上次 全對，都 是 新 題') : ''); }).join('<br>') + '<br>這 一場 目標 <b>' + goal() + ' 題</b>'] : null,
       live() ? ['🎯', '目標 <b>' + goal() + ' 題</b>；做完 <b>不 停</b>，繼續 挑戰 到 <b>時間 到</b>（每 一題 都 算 💯 正確率）'] : null,
       ['📈', '排行榜 只 比 <b>自己</b>：跟 最近 的 自己 比，進步 最多 的 上 大螢幕']];
-    L = L.filter(Boolean); cover('<span class="vih">⚔️ 左右 對戰：' + MODE[vm] + '</span>', '<ol class="vil">' + L.map(function (x) { return '<li><i>' + x[0] + '</i><span>' + x[1] + '</span></li>'; }).join('') + '</ol>', '<button id="vok" class="vbig" disabled>✅ 我們 懂 了，開始！</button>');
+    /* 第一百一十八次：老師 選 了 玩法 ＝ 先 演 那 一種 的 秒懂 動畫（vs/_pmdemo.js） */
+    var pmk = CRP && CRP.pm || window.__VSPM || '', pmh = typeof VSPMD !== 'undefined' && VSPMD[pmk] ? '<div class="vpmd">' + VSPMD[pmk] + '</div>' : '';
+    L = L.filter(Boolean); cover('<span class="vih">⚔️ 左右 對戰：' + MODE[vm] + '</span>', pmh + '<ol class="vil">' + L.map(function (x) { return '<li><i>' + x[0] + '</i><span>' + x[1] + '</span></li>'; }).join('') + '</ol>', '<button id="vok" class="vbig" disabled>✅ 我們 懂 了，開始！</button>');
     var b = $('#vok'); setTimeout(function () { b.disabled = false; }, window.__VSFAST ? 50 : 3000);
     b.onclick = function () { if (b.disabled) return; $('#vcv').hidden = true; done(); };
   }

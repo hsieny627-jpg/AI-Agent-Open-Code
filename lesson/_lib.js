@@ -58,11 +58,13 @@ module.exports = function (GL, HL) {
       fs.writeFileSync(ap, tx.slice(0, tx.indexOf('{')) + JSON.stringify(O) + ';\n'); }
     /* 老師看板 題庫（第幾題 ＝ 下面 的 順序：題型 A、B、… 一題 一題 接 下去；以後 只 可以 接 在 後面）*/
     const FLAT = [], PICN = { B: '👦', G: '👧' };
-    Object.keys(o.qb || {}).forEach(k => o.qb[k].forEach(q => { q.n = FLAT.length;
+    /* 2026-12-14 第一百一十八次：q.late ＝ 新 加 的 題（例：夢想 新 職業）放 在 所有 舊 題 後面（舊 題號 不 變）*/
+    const QL = []; Object.keys(o.qb || {}).forEach(k => o.qb[k].forEach(q => { if (!q.late) QL.push(q); })); Object.keys(o.qb || {}).forEach(k => o.qb[k].forEach(q => { if (q.late) QL.push(q); }));
+    QL.forEach(q => { q.n = FLAT.length;
       const opt = q.o ? (q.pics ? q.o.map(x => (ART_LABEL(x) || x)) : q.o) : [q.fe, '（答錯）'];
       const qt = [q.pic ? '🖼 ' + (ART_LABEL(q.pic) || q.pic) : '', q.dlg ? q.dlg.map(d => d[0] + ': ' + d[1]).join('　') : '', q.q || '', q.lis ? '🔊 ' + q.lis : '', q.dec ? '🔓 ' + q.dec.en : '', q.ord ? '🧩 ' + q.ord.join(' ') : ''].filter(x => x).join('　') || q.rd || '';
       FLAT.push({ k: 'g', kn: o.cfg.kn || o.title, q: qt,
-        o: opt, h: q.why || '', ae: q.fe, ag: [].concat(...q.ft.map(r => r.t.filter(t => !t.p || t.z).map(t => [t.e || t.p, t.z || '']))), az: q.fz, say: q.fe }); }));
+        o: opt, h: q.why || '', ae: q.fe, ag: [].concat(...q.ft.map(r => r.t.filter(t => !t.p || t.z).map(t => [t.e || t.p, t.z || '']))), az: q.fz, say: q.fe }); });
     function ART_LABEL(x) { if (o.artLabel && o.artLabel[x]) return o.artLabel[x]; const m = /^([a-z]+)([BG])$/.exec(x); return m ? PICN[m[2]] + ' ' + m[1] : ''; }
     if (o.cfg.set) fs.writeFileSync(path.join(o.dir, '_bank.json'), JSON.stringify(FLAT));
     const tpl = fs.readFileSync(path.join(__dirname, '_page.html'), 'utf8');

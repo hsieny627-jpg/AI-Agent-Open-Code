@@ -222,7 +222,19 @@ const W = {
   hamster: { g: 'h:HH a:AE m:M s:S t:T e:AH0 r:RC', sy: 'ham·ster' }, frog: { g: 'f:F r:R o:AA g:G', sy: 'frog' }, duck: { g: 'd:D u:AH ck:K', sy: 'duck' },
   horse: { g: 'h:HH o:AO r:RC s:S e:-', sy: 'horse' }, pig: { g: 'p:P i:IH g:G', sy: 'pig' }, goat: { g: 'g:G oa:OW t:T', sy: 'goat' }, sheep: { g: 'sh:SH ee:IY p:P', sy: 'sheep' },
   cow: { g: 'c:K ow:AW', sy: 'cow' }, chicken: { g: 'ch:CH i:IH ck:K e:AH0 n:N', sy: 'chi·cken' }, monkey: { g: 'm:M o:AH n:NG k:K e:- y:IY', sy: 'mon·key' },
-  panda: { g: 'p:P a:AE n:N d:D a:AH0', sy: 'pan·da' }, lion: { g: 'l:L i:AY o:AH0 n:N', sy: 'li·on' }, tiger: { g: 't:T i:AY g:G e:AH0 r:RC', sy: 'ti·ger' }
+  panda: { g: 'p:P a:AE n:N d:D a:AH0', sy: 'pan·da' }, lion: { g: 'l:L i:AY o:AH0 n:N', sy: 'li·on' }, tiger: { g: 't:T i:AY g:G e:AH0 r:RC', sy: 'ti·ger' },
+  /* 2026-12-14 第一百一十八次 夢想 15 個 新 職業（CMU 美式 字典）*/
+  pharmacist: { g: 'ph:F a:AA r:RC m:M a:AH0 c:S i:IH s:S t:T', sy: 'phar·ma·cist' }, zookeeper: { g: 'z:Z oo:UW k:K ee:IY p:P e:AH0 r:RC', sy: 'zoo·kee·per' },
+  hairdresser: { g: 'h:HH ai:EH r:RC d:D r:R e:EH ss:S e:AH0 r:RC', sy: 'hair·dre·sser' }, kindergarten: { g: 'k:K i:IH n:N d:D e:AH0 r:RC g:G a:AA r:RC t:T e:AH0 n:N', sy: 'kin·der·gar·ten' },
+  architect: { g: 'a:AA r:RC ch:K i:AH0 t:T e:EH c:K t:T', sy: 'ar·chi·tect' }, coach: { g: 'c:K oa:OW ch:CH', sy: 'coach' }, writer: { g: 'w:- r:R i:AY t:T e:AH0 r:RC', sy: 'wri·ter' },
+  lawyer: { g: 'l:L aw:AO y:Y e:AH0 r:RC', sy: 'law·yer' }, florist: { g: 'f:F l:L o:AO r:R i:AH0 s:S t:T', sy: 'flo·rist' }, flight: { g: 'f:F l:L igh:AY t:T', sy: 'flight' },
+  attendant: { g: 'a:AH0 tt:T e:EH n:N d:D a:AH0 n:N t:T', sy: 'a·tten·dant' }, give: { g: 'g:G i:IH v:V e:-', sy: 'give' }, medicine: { g: 'm:M e:EH d:D i:AH0 c:S i:AH0 n:N e:-', sy: 'me·di·cine' },
+  feed: { g: 'f:F ee:IY d:D', sy: 'feed' }, hair: { g: 'h:HH ai:EH r:RC', sy: 'hair' }, children: { g: 'ch:CH i:IH l:L d:D r:R e:AH0 n:N', sy: 'chil·dren' }, fight: { g: 'f:F igh:AY t:T', sy: 'fight' },
+  fires: { g: 'f:F i:AY r:RC e:- s:Z', sy: 'fires' }, design: { g: 'd:D e:IH s:Z i:AY g:- n:N', sy: 'de·sign' }, houses: { g: 'h:HH ou:AW s:Z e:IH s:Z', sy: 'hou·ses' },
+  pictures: { g: 'p:P i:IH c:K t:CH u:AH0 r:RC e:- s:Z', sy: 'pic·tures' }, sell: { g: 's:S e:EH ll:L', sy: 'sell' }, grow: { g: 'g:G r:R ow:OW', sy: 'grow' },
+  vegetables: { g: 'v:V e:EH g:JH e:- t:T a:AH0 b:B l:AH0+L e:- s:Z', sy: 've·ge·ta·bles' }, office: { g: 'o:AO ff:F i:AH0 c:S e:-', sy: 'o·ffice' },
+  pharmacy: { g: 'ph:F a:AA r:RC m:M a:AH0 c:S y:IY', sy: 'phar·ma·cy' }, salon: { g: 's:S a:AH0 l:L o:AA n:N', sy: 'sa·lon' }, city: { g: 'c:S i:IH t:T y:IY', sy: 'ci·ty' },
+  courtroom: { g: 'c:K ou:AO r:RC t:T r:R oo:UW m:M', sy: 'court·room' }, flower: { g: 'f:F l:L ow:AW e:AH0 r:RC', sy: 'flow·er' }, shop: { g: 'sh:SH o:AA p:P', sy: 'shop' }
 };
 const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };
 const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'], Y: '一', V: 'v', NG: 'ㄥ', ZH: 'ʒ' };

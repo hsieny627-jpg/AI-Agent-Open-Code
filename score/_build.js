@@ -37,3 +37,15 @@ console.log('score ok  Code.gs、teacher/index.html、score/deploy.html、update
 ${ST.CSS}</style></head><body><div class="top"><span>🌟 進步之星 怎麼 算（100% 公開）</span><a href="javascript:history.length>1?history.back():location.href='../index.html'">⬅ 回去</a></div><div id="box"></div>
 <script>${ST.JS}
 PSTAR.rules(document.getElementById('box'),{auto:9000,done:function(){if(history.length>1)history.back();else location.href='../index.html'}});</script></body></html>`); }
+
+/* 2026-12-14 第一百一十八次：最認真 怎麼 算？（老師 Q-B 丙：公式 不改，做 秒懂 動畫；在家複習 首頁、給 家長、老師看板〔❓ 怎麼 算〕都 連 這一頁）*/
+{ const ST = require('./_star.js'), EF = require('./_eff.js');
+  fs.writeFileSync(path.join(__dirname, 'eff.html'), `<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>最認真 怎麼 算</title><!-- 本檔由 score/_build.js 產生，不要手改。 -->
+<style>html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 30%,#123A4A,#0A1620);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:#FFE08A;font-size:clamp(22px,3vh,30px);font-weight:800}
+.top a{min-height:52px;display:inline-flex;align-items:center;padding:4px 18px;border-radius:16px;border:3px solid #FFE08A;color:#FFF8E1;text-decoration:none;background:#173040}
+${ST.CSS}${EF.CSS}</style></head><body><div class="top"><span>${EF.MEDAL.replace(/class="heff"/,'class="heff efm"')} 最認真 怎麼 算（100% 公開）</span><a href="javascript:history.length>1?history.back():location.href='../index.html'">⬅ 回去</a></div><div id="box"></div>
+<script>${EF.JS}
+PEFF.play(document.getElementById('box'),{auto:9000,done:function(){if(history.length>1)history.back();else location.href='../index.html'}});</script></body></html>`); }
