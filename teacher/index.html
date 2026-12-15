@@ -265,6 +265,7 @@ h3{margin:18px 0 8px;font-size:clamp(22px,1.8vw,32px)}
 .hsOk{display:flex;gap:12px;flex-wrap:wrap}.hsL{display:flex;flex-direction:column;align-items:center;gap:4px}.hsL canvas,.hsShot canvas,.hsRow canvas{border-radius:10px;background:#fff}
 .cz{font-size:22px;font-weight:900;border-radius:10px;padding:2px 12px}.cz.up{background:#FFD54A;color:#2A1B00}.cz.lo{background:#7FD4FF;color:#00222B}
 .hsTip{margin-top:10px;font-size:21px;line-height:1.5;background:#1A2350;border-radius:12px;padding:8px 12px}.hsTip b{color:#FFE07A}
+.yh{margin:4px 0}.ysub{font-size:17px;color:#B8C4D6;margin:2px 0 4px}.yft{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.yft button,.ywy button{min-height:52px;font-size:20px;padding:6px 14px;border-radius:12px;border:2px solid #3A4A7A;background:#1B2550;color:#fff}.yft button.on,.ywy button.on{border-color:#FFD54A;background:#3B3410;box-shadow:0 0 0 2px #FFD54A55}.yjd{font-size:22px;margin:10px 0}.yln{font-size:20px;margin:4px 0}.ybtn{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.yok,.yno{min-height:60px;font-size:24px;font-weight:800;padding:6px 22px;border-radius:14px;border:0;color:#fff}.yok{background:#1E9E57}.yno{background:#C62828}.yfix{border-top:2px dashed #3A4A7A;margin-top:12px;padding-top:6px}.ywy{display:flex;flex-wrap:wrap;gap:8px}.ybd{display:inline-flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:12px;min-width:64px}
 .hsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.hsShot{background:#141B3D;border:3px solid #3D4A80;border-radius:14px;padding:6px;cursor:zoom-in;color:#fff}.hsShot.ok{border-color:#2EE59D}.hsShot.no{border-color:#FF6B6B}
 .hsWho{font-size:19px;font-weight:800}.hsRow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.hsWhy{font-size:17px;font-weight:800;margin-top:4px}.hsNo{width:90px;height:96px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#A9B8E8;background:#0E1430;border-radius:10px}
 #hsBig{position:fixed;inset:0;z-index:300;background:rgba(3,6,20,.92);display:flex;align-items:center;justify-content:center;padding:12px}#hsBig[hidden]{display:none}.hsBw{background:#0E1430;border:3px solid #FFE07A;border-radius:20px;padding:14px 20px;max-width:96vw;max-height:94vh;overflow:auto;position:relative}.hsBw h3{font-size:26px;margin:0 40px 8px 0}
@@ -1601,7 +1602,7 @@ em.ok{background:#0F3A20;border-color:#3BD16F;color:#C8FFD9}em.no{background:#3A
   <select id="fs" aria-label="什麼時候做的"><option value="">上課＋課後</option><option value="in">🕘 上課 時間</option><option value="out">🌙 課後 時間</option></select>
  </div>
  <div class="tiles" id="tiles"></div>
- <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
+ <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
  <div class="pane" id="pane"></div>
 </div>
 <div id="modal"><div id="mbox"></div></div>
@@ -1730,6 +1731,16 @@ var SC = (function () {
   function xOk(Q) { var k = 0; for (var i = 0; i < Q.length; i++) k += Q[i][0] ? 1 : Q[i][4]; return k; }
   /* 2026-12-15 第一百一十九次（老師 甲：大寫 開頭、句點 各 多 算 一格）：整句 題 答錯 但 有 "~c對.共" ＝ 對 幾成（I am tall. 打 i am tall ＝ 3／5 ＝ 0.6 題）*/
   function cpart(q) { var m = !q[0] && typeof q[6] === 'string' && /^~c(\d{1,2})\.(\d{1,2})$/.exec(q[6]); return m && +m[2] ? Math.min(1, +m[1] / +m[2]) : 0; }
+  /* 2026-12-15 第一百一十九次（老師 Q5 甲＋）：👩‍🏫 老師 改判 寫字 題。F ＝ [{u 編號, q 第幾題, v 1 對／0 錯, why, t}]（試算表「改判」分頁）。
+     改 那一題 的 對錯 ➜ 答對、正確率、總分 重算（跟 clean 同 一個 算法）；r.tf ＝ {第幾題: 老師 判}（老師看板、學生 看得到「老師 改判」）*/
+  function hwFix(rs, F) { if (!F || !F.length) return rs; var M = {}; F.forEach(function (f) { if (f && f.u) (M[f.u] = M[f.u] || []).push(f); });
+    rs.forEach(function (r) { var L = M[r.u]; if (!L || !r.qs || !r.qs.length || noQ(r.m)) return; var n = r.qs.length, x0 = xOk(r.qs), ch = 0;
+      L.sort(function (a, b) { return a.t - b.t; }).forEach(function (f) { var q = r.qs[+f.q]; if (!q || typeof q[7] !== 'string' || q[7].charAt(0) !== '*') return; var v = f.v ? 1 : 0;
+        if (q[0] !== v) { q[0] = v; if (!v) q[4] = 0; ch = 1; } (r.tf = r.tf || {})[+f.q] = v; });
+      if (!ch) return; var ok = 0; for (var i = 0; i < n; i++) ok += r.qs[i][0] || cpart(r.qs[i]); r.ok = ok; r.acc = Math.round(ok / n * 100);
+      if (xN(r.set)) { var den = Math.abs((r.s || 0) - x0 * 100 / n) < Math.abs((r.s || 0) - x0 * 100 / xN(r.set)) ? n : xN(r.set); r.s = Math.min(100, Math.round(xOk(r.qs) * 1000 / den) / 10); }
+      else r.s = s100(r.qs); });
+    return rs; }
   function s100(qs) {
     var n = qs.length, s = 0;
     for (var i = 0; i < n; i++) { if (qs[i][0]) s += 60 / n + 40 / n * Math.max(0, Math.min(1, +qs[i][4] || 0)); else s += 60 / n * cpart(qs[i]); }
@@ -1763,7 +1774,7 @@ var SC = (function () {
   function lim(x, a, b) { x = Math.round(+x || 0); return Math.max(a, Math.min(b, x)); }
   /* 學生端送來的一筆 ➜ 檢查＋算好欄位（不相信學生端算的分數）
      每題 ＝ [答對 1/0, 選了第幾個（0 ＝ 正解，-1 ＝ 時間到）, 用了幾秒, 秒按 1/0, 剩下秒數 ÷ 總秒數, 題庫裡第幾題] */
-  var SKRE = /^\*[A-Za-z]:[0-9A-Za-z,]{0,700}(\/[A-Za-z]:[0-9A-Za-z,]{0,700}){0,1}$/;
+  var SKRE = /^\*[A-Za-z]:[0-9A-Za-z,]{0,1400}(@[0-9A-Za-z]{0,40})?(\/[A-Za-z]:[0-9A-Za-z,]{0,1400}(@[0-9A-Za-z]{0,40})?){0,14}$/;   /* 2026-12-15 第一百一十九次：@ 後面 ＝ 每 一筆 的 時間；一條 長 四線格 的 整個 字 ＝ 一個 字母 一段（最多 15 段，同 一個 字母 可以 重複）*/
   function clean(o, now) {
     var c = checkId(o.id); if (c.err) return null;
     var set = String(o.set), sm = SETRE.exec(set); if (!sm || +sm[1] !== c.g) return null;   /* 題組的年級 ＝ 登入的年級 */
@@ -2318,7 +2329,7 @@ var SC = (function () {
     else { if (k === 'p' && st.eq.p !== id) st.pt = now || 0; st.eq[k] = id; }
     return { st: st }; }
   return { PTRE: PTRE, PTS: PTS, CLASSES: CLASSES, AFTER: AFTER, cname: cname, SEAT: SEAT, COLS: COLS, CI: CI, CAP: CAP, TOP: TOP, GMIN: GMIN, MT: MT, checkId: checkId, cat: cat, when: when, offF: offF, favg: favg, me: me, STAR: STAR, RPCHAL: RPCHAL, counts: counts, need: need, day: day, weekStart: weekStart,
-    AW: AW, care: care, CAREMAX: CAREMAX, s100: s100, xN: xN, fromRow: fromRow, toRow: toRow, clean: clean, pick: pick, students: students, rank: rank, classes: classes, clsAwards: clsAwards, secOf: secOf, questions: questions, gtop: gtop, view: view,
+    AW: AW, care: care, CAREMAX: CAREMAX, s100: s100, xN: xN, hwFix: hwFix, SKRE: SKRE, fromRow: fromRow, toRow: toRow, clean: clean, pick: pick, students: students, rank: rank, classes: classes, clsAwards: clsAwards, secOf: secOf, questions: questions, gtop: gtop, view: view,
     lkClean: lkClean, lkSet: lkSet, lkAny: lkAny, lkFor: lkFor, LKRE: LKRE, lktClean: lktClean, lktSet: lktSet, lkNow: lkNow,
     tkClean: tkClean, tkFor: tkFor, tkDone: tkDone, tkLock: tkLock, TKGRACE: TKGRACE,
     RPCW: RPCW, cwOk: cwOk, cwDays: cwDays, cwLv: cwLv, cwAmt: cwAmt, RPCQV: RPCQV, RPCQB: RPCQB, rpCwq: rpCwq, RPCH: RPCH, RPR: RPR, RPP: RPP, RPL: RPL, RPT: RPT, RPS: RPS, RPSON: RPSON, RPSP: RPSP, RPSL: RPSL, RPSLOT: RPSLOT, rpSC: rpSC, RPSET: RPSET, RPHIDE: RPHIDE, RPX: RPX, RPC: RPC, rpKind: rpKind, rpStar: rpStar, rpPrice: rpPrice, rpNeed: rpNeed, rpOk: rpOk, rpLv: rpLv,
@@ -3781,7 +3792,7 @@ function who(id){var n=nm(id);return esc(id)+(n?' '+esc(n):'')}
 function whoC(id){var n=nm(id);return cidH(id)+(n?' '+esc(n):'')}
 function load(j){DATA=j;NM={};RCLS={};(j.roster||[]).forEach(function(r){var id=r[0]+(r[1]<10?'0':'')+r[1];NM[id]=r[2];(RCLS[r[0]]=RCLS[r[0]]||[]).push(id)});
   SIZES={};var sz=j.sizes||{};Object.keys(RCLS).forEach(function(c){SIZES[c]=RCLS[c].length});Object.keys(sz).forEach(function(c){if(+sz[c]>0)SIZES[c]=+sz[c]});
-  ALL=j.rows.map(SC.fromRow).filter(function(r){return r.id&&!isNaN(r.t)});
+  ALL=SC.hwFix(j.rows.map(SC.fromRow).filter(function(r){return r.id&&!isNaN(r.t)}),j.hwfix||[]);   /* 2026-12-15：👩‍🏫 老師 改判 */
   /* 2026-12-12 第一百一十次 老師 1、2：✏️ 拼字 比賽／🎤 朗讀 比賽 練習 ＝ 暫時 不 算進 老師看板 的 分數 ➜ 拿出來 放〔🏅 比賽 練習〕獨立 專區 */
   XS=ALL.filter(function(r){return XSRE.test(r.set)});ALL=ALL.filter(function(r){return !XSRE.test(r.set)});
   clsSel();draw()}
@@ -3808,8 +3819,8 @@ function draw(){
   var red=ps.filter(function(p){return light(rowOf(p,{}))===0});$('#kbdg').hidden=!red.length;$('#kbdg').textContent=red.length;RED=red.map(function(p){return p.id}).sort();
   var h='';
   document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
-  if(TAB==='s')h=paneS();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneX();else h=paneK(ps,S);
-  $('#pane').innerHTML=h;kanGo();
+  if(TAB==='s')h=paneS();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneX();else h=paneK(ps,S);
+  $('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();
 }
 /* 2026-10-12 D6-A：只留 7 欄（其他點那個人看；Excel 照樣全部都有）。燈號：🔴 正確率不到 60 或太快亂按超過 3 成；🟡 正確率不到 80 或太快亂按超過 1 成；🟢 其他 */
 /* 老師 2026-10-15 D12 ⑥：「本班名次」改成「全年級名次」（正確率，同分比總分） */
@@ -4952,7 +4963,7 @@ function paneS(){setTimeout(function(){sRes();var i=$('#sq');if(i&&SQ.foc){i.foc
  * 3. 秒懂 圖表：這一題 全班 寫對／字形 錯／沒 碰到 線・超線／J 少 一橫／時間 到 ＋「要 改進 的 地方」4. 點 截圖 ＝ 放大＋重播 他 一筆 一筆 怎麼 寫
  * 筆畫 ＝ 成績 每 一題 的 第 8 格 "*A:…/a:…"（g3mid/_build.js skEnc；11/19 部署 以後 的 新 成績 才 有）*/
 var SKC='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',HS={k:'',i:-1,big:null};
-function skDec(e){var o={};String(e||'').slice(1).split('/').forEach(function(p){var m=/^([A-Za-z]):(.*)$/.exec(p);if(!m)return;o[m[1]]=m[2].split(',').filter(Boolean).map(function(s){var L=[];for(var i=0;i+1<s.length;i+=2)L.push([SKC.indexOf(s[i])/61*3.4,SKC.indexOf(s[i+1])/61*3.5-.25]);return L})});return o}
+function skDec(e){var o={};String(e||'').slice(1).split('/').forEach(function(p){var m=/^([A-Za-z]):(.*)$/.exec(p);if(!m)return;var pt=m[2].split('@');o[m[1]]=pt[0].split(',').filter(Boolean).map(function(s){var L=[];for(var i=0;i+1<s.length;i+=2)L.push([SKC.indexOf(s[i])/61*3.4,SKC.indexOf(s[i+1])/61*3.5-.25]);return L});if(pt[1]){var T=[];for(var k=0;k+1<pt[1].length;k+=2)T.push([SKC.indexOf(pt[1][k]),SKC.indexOf(pt[1][k+1])]);if(T.length===o[m[1]].length)o[m[1]].tm=T}(o._L=o._L||[]).push([m[1],o[m[1]]])});return o}
 function hsGrid(cx,W,u){[[0,'#9AA7B5',2,[8,6]],[1,'#9AA7B5',2,[8,6]],[2,'#E53935',4,[]],[3,'#9AA7B5',2,[8,6]]].forEach(function(l){cx.beginPath();cx.setLineDash(l[3]);cx.strokeStyle=l[1];cx.lineWidth=l[2];cx.moveTo(4,u*(l[0]+.25));cx.lineTo(W-4,u*(l[0]+.25));cx.stroke()});cx.setLineDash([])}
 /* 一個 字母 的 四線格 畫布：sk ＝ 筆畫（四線格 單位），anim ＝ 一筆 一筆 演 出來 */
 function hsCanvas(sk,hpx,col,anim,fit){var u=hpx/3.5,W=Math.round(u*(fit?2.6:3.4)),xs=[];sk.forEach(function(s){s.forEach(function(p){xs.push(p[0])})});var ox=0;if(fit&&xs.length){var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs);ox=(W-(x1-x0)*u)/2-x0*u}
@@ -4993,6 +5004,66 @@ function hsBig(j){var x=HS.L[j],b=$('#hsBig');if(!x||!b)return;var r=HSR.filter(
     (x.why!=='ok'&&HSTIP[x.why]?'<div class="hsTip">💡 '+HSTIP[x.why]+'</div>':'')+'<button class="h5b" id="hsBr">🔁 再 重播</button></div>';
   var me=[];HS.LL.forEach(function(c){var sk=x.sk&&x.sk[c];if(sk&&sk.length){var cv=hsCanvas(sk,hp,x.ok?'#1A237E':'#B71C1C',1);me.push(cv);$('#hsMe').appendChild(cv)}$('#hsRt').appendChild(hsCanvas(hsTpl(c),hp,'#0A5E2D',0))});
   $('#hsBr').onclick=function(){me.forEach(function(c){c.play()})};$('#hsBx').onclick=function(){b.hidden=true};b.scrollIntoView({behavior:'smooth',block:'start'})}
+/* ══ 2026-12-15 第一百一十九次（老師 Q4 甲、Q5 甲＋、第八節）：〔✍️ 書寫 作答 專區〕══
+ * 每 一筆 有 筆畫 的 寫字 題（題目 第 8 格 "*A:…@時間/a:…"）：真的 筆畫 一筆 一筆 畫 回 原樣、照 學生 真的 速度 重播（@ ＝ 每 一筆 前面 停 幾 個 0.1 秒、寫 了 幾 個 0.1 秒）。
+ * 量化：對錯、原因、哪 一條 線、超出 幾 格；質性：一句 話。〔👩‍🏫 老師 改判〕➜ POST {a:'hwfix'} ➜ 試算表「改判」，分數 跟著 改（SC.hwFix），學生 平板 也 看得到；
+ * 改判 紀錄 ＝ 下一個 對話 AI 先 看，找出 電腦 判錯 的 規律 再 修 g3mid/_hw.js。*/
+var YQ={f:'all',n:60,k:null},YL=[];
+var YWHY=[['形','✏️ 字形 其實 寫對'],['線','📏 頂天 立地 其實 對'],['誤','🤖 電腦 判錯（其他）'],['錯','❌ 真的 寫錯']];
+var TALL='ABCDEFGHIJKLMNOPQRSTUVWXYZbdfhklt',DESC='gjpqy';
+function yLine(c,sk){var ys=[];sk.forEach(function(s){s.forEach(function(p){ys.push(p[1])})});if(!ys.length)return{t:[],up:0,dn:0};var mn=Math.min.apply(0,ys),mx=Math.max.apply(0,ys),t=[],up=Math.max(0,-mn),dn=Math.max(0,mx-3);
+  if(up>=.1)t.push('⬆ 超出 最上面 的 線 '+(Math.round(up*10)/10)+' 格');if(dn>=.1)t.push('⬇ 超出 最下面 的 線 '+(Math.round(dn*10)/10)+' 格');
+  var top=TALL.indexOf(c)>=0?0:1;if(c==='i'||c==='j')top=1;if(mn-top>.3)t.push('🔝 頭 沒 碰到 '+(top?'第二條':'最上面 的')+' 線（差 '+(Math.round((mn-top)*10)/10)+' 格）');
+  if(DESC.indexOf(c)>=0){if(mx<2.7)t.push('🦶 腳 沒 碰到 最下面 的 線')}else if(mx<1.75)t.push('🔴 沒有 站 在 紅線 上');else if(mx>2.3&&c!=='Q')t.push('🔴 掉到 紅線 下面');
+  return{t:t,up:up,dn:dn}}
+function yItems(){var r=range(),G=SC.pick(ALL,{g:F.g,from:r.from,to:r.to,src:F.src}),L=[];if(F.cls)G=G.filter(function(x){return x.cls===F.cls});
+  G.forEach(function(x){(x.qs||[]).forEach(function(q,j){if(typeof q[7]!=='string'||q[7].charAt(0)!=='*')return;var sk=skDec(q[7]),ks=Object.keys(sk).filter(function(k){return k!=='_L'});if(!ks.length)return;
+    var why=q[0]?'ok':/^~(line|draw|jbar)$/.test(q[6])?q[6].slice(1):q[1]===-1?'to':'un',tf=x.tf&&x.tf[j]!=null;
+    L.push({r:x,j:j,q:q,sk:sk,ks:ks,E:sk._L||[],ok:q[0],why:why,tf:tf})})});
+  return L.sort(function(a,b){return b.r.t-a.r.t})}
+function yTime(t){var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function paneY(){var A=yItems(),L=A.filter(function(x){return YQ.f==='all'||(YQ.f==='no'?!x.ok:YQ.f==='tf'?x.tf:x.ok)});YL=L;
+  var N=A.length;if(!N)return '<div class="note">✍️ 這段 期間 還 沒有 寫字 題 的 筆畫（11/19 以後 部署 的 新 成績 才 有；上面 可以 換 班級、期間）。</div>';
+  var cnt={};HSR.forEach(function(r){cnt[r[0]]=0});A.forEach(function(x){cnt[x.why]=(cnt[x.why]||0)+1});
+  var ln={up:0,dn:0,top:0,red:0},LT={};A.forEach(function(x){x.E.forEach(function(E){var c=E[0],S=E[1];var y=yLine(c,S);if(y.up>=.1)ln.up++;if(y.dn>=.1)ln.dn++;y.t.forEach(function(s){if(s.indexOf('🔝')===0)ln.top++;if(s.indexOf('🔴')===0||s.indexOf('🦶')===0)ln.red++});
+    var o=LT[c]=LT[c]||{n:0,ok:0};o.n++;if(x.ok)o.ok++})});
+  var bad=Object.keys(LT).filter(function(c){return LT[c].n>=2}).sort(function(a,b){return LT[a].ok/LT[a].n-LT[b].ok/LT[b].n}).slice(0,8);
+  var nf=A.filter(function(x){return x.tf}).length,bar=function(lb,n,col,i){var w=Math.round(n/N*100);return '<div class="sOb"><b>'+lb+'</b><span class="t"><i style="width:'+w+'%;background:'+col+';animation-delay:'+(i*.12)+'s"></i></span><span>'+n+'（'+w+'%）</span></div>'};
+  return '<h2 class="yh">✍️ 書寫 作答 專區</h2><div class="note">每 一個 寫字 的 答案 都 存 了 真的 筆畫：👆 點 一張 ＝ 放大＋照 他 真的 速度 重播＋〔👩‍🏫 老師 改判〕。上面 的 年級、班級、期間 可以 換。</div>'+
+    '<div class="hsTop"><div class="hsSec"><h3 class="xh">📊 對錯 和 原因（'+N+' 個 答案）</h3><div class="hsBars">'+HSR.filter(function(r){return cnt[r[0]]||r[0]==='ok'}).map(function(r,i){return bar(r[1],cnt[r[0]],r[2],i)}).join('')+'</div>'+
+    '<div class="hsTip">👩‍🏫 老師 改判 過：<b>'+nf+'</b> 個（改判 會 拿來 改進 電腦 評分）</div></div>'+
+    '<div class="hsSec"><h3 class="xh">📏 哪 一條 線（字母 個 數）</h3><div class="hsBars">'+bar('⬆ 超出 最上面',ln.up,'#FF8A1F',0)+bar('⬇ 超出 最下面',ln.dn,'#FF8A1F',1)+bar('🔝 頭 沒 碰到 線',ln.top,'#FFB84A',2)+bar('🔴 沒 站 好／腳 沒 碰到',ln.red,'#FF6B6B',3)+'</div>'+
+    (bad.length?'<h3 class="xh">🔤 最 難 的 字母（答對率）</h3><div class="hsQ">'+bad.map(function(c){var v=Math.round(LT[c].ok/LT[c].n*100);return '<span class="'+hsCol(v)+' ybd"><b class="en">'+c+'</b><small>'+v+'%（'+LT[c].n+'）</small></span>'}).join('')+'</div>':'')+'</div></div>'+
+    '<div class="yft">'+[['all','全部 '+N],['no','❌ 電腦 判錯 的 '+A.filter(function(x){return !x.ok}).length],['ok','✅ 判對 的 '+A.filter(function(x){return x.ok}).length],['tf','👩‍🏫 改判 過 '+nf]].map(function(b){return '<button data-yf="'+b[0]+'"'+(YQ.f===b[0]?' class="on"':'')+'>'+b[1]+'</button>'}).join('')+'</div>'+
+    '<div class="hsGrid" id="yGrid"></div>'+(L.length>YQ.n?'<button class="h5b" id="ymore">⬇ 再 看 60 個（還有 '+(L.length-YQ.n)+'）</button>':'')}
+function yDraw(){var g=$('#yGrid');if(!g)return;YL.slice(0,YQ.n).forEach(function(x,i){var r=HSR.filter(function(y){return y[0]===x.why})[0]||HSR[5],d=document.createElement('button');d.className='hsShot '+(x.ok?'ok':'no');d.setAttribute('data-yi',i);
+  var b=bankOf(x.r.set);d.innerHTML='<div class="hsWho">'+cidH(x.r.id)+' '+esc(nm(x.r.id)||'')+'</div><div class="ysub">'+esc(b?String(b.name).replace(/^.*｜/,''):x.r.set)+' · 第 '+(x.j+1)+' 題 · '+yTime(x.r.t)+'</div>';
+  var row=document.createElement('div');row.className='hsRow';x.E.forEach(function(E){var c=E[0],S=E[1];row.appendChild(hsCanvas(S,96,x.ok?'#1A237E':'#B71C1C',0))});d.appendChild(row);
+  d.insertAdjacentHTML('beforeend','<div class="hsWhy" style="color:'+r[2]+'">'+(x.tf?'👩‍🏫 老師 改判：'+(x.ok?'✔ 對':'✖ 錯'):r[1])+'</div>');g.appendChild(d)})}
+/* 照 真的 速度 一筆 一筆 畫（沒有 時間 的 舊 筆畫 ＝ 一樣 的 速度）*/
+function yPlay(cv,sk,col){var u=cv.height/2/3.5,cx=cv.getContext('2d'),tm=sk.tm||[],T=0,ev=[];cx.setTransform(2,0,0,2,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);hsGrid(cx,cv.width/2,u);cx.strokeStyle=col;cx.lineWidth=Math.max(4,u*.09);cx.lineCap='round';cx.lineJoin='round';
+  sk.forEach(function(s,i){var g=tm[i]?tm[i][0]*100:350,du=tm[i]?Math.max(120,tm[i][1]*100):Math.max(200,s.length*25);T+=Math.min(g,2500);s.forEach(function(p,k){ev.push([T+du*k/Math.max(1,s.length-1),k,p,s.length])});T+=du});
+  var t0=performance.now(),e=0;cv._run=(cv._run||0)+1;var id=cv._run;(function st(){if(cv._run!==id)return;var now=performance.now()-t0;while(e<ev.length&&ev[e][0]<=now){var v=ev[e],x=v[2][0]*u,y=u*(v[2][1]+.25);if(!v[1]){cx.beginPath();cx.moveTo(x,y);if(v[3]===1){cx.lineTo(x+.5,y);cx.stroke()}}else{cx.lineTo(x,y);cx.stroke();cx.beginPath();cx.moveTo(x,y)}e++}if(e<ev.length)requestAnimationFrame(st)})();return T}
+function yOpen(i){var x=YL[i];if(!x)return;YQ.k=i;var r=HSR.filter(function(y){return y[0]===x.why})[0]||HSR[5],hp=Math.min(300,innerHeight*.36),b=bankOf(x.r.set);
+  var info=x.E.map(function(E){var c=E[0],S=E[1];var y=yLine(c,S),tm=S.tm;return '<div class="yln"><b class="en">'+c+'</b>：'+(y.t.length?y.t.join('、'):'📏 四 條 線 都 對')+(tm?'　⏱ 寫 了 '+(Math.round(tm.reduce(function(a,b){return a+b[1]},0))/10)+' 秒、'+tm.length+' 筆':'　（舊 的 筆畫 沒有 時間）')+'</div>'}).join('');
+  var h='<button class="x" id="yx">✕ 關閉</button><h2 style="margin:0 0 6px">✍️ '+cidH(x.r.id)+' '+esc(nm(x.r.id)||'')+'</h2><div class="sMh">'+esc(b?b.name:x.r.set)+' · 第 '+(x.j+1)+' 題　📤 送出 '+yTime(x.r.t)+'　💯 這一次 '+(x.r.s!=null?x.r.s:'—')+' 分（正確率 '+x.r.acc+'%）</div>'+
+    '<div class="hsCmp"><div><div class="hsLb">📸 他 寫 的（照 他 真的 速度 重播）</div><div id="yMe" class="hsRow"></div></div><div><div class="hsLb">✅ 正確 寫法</div><div id="yRt" class="hsRow"></div></div></div>'+
+    '<div class="yjd">🤖 電腦 判：<b style="color:'+r[2]+'">'+(x.tf?'（原本）':'')+r[1]+'</b>'+(x.tf?'　👩‍🏫 老師 改判：<b>'+(x.ok?'✔ 對':'✖ 錯')+'</b>':'')+'</div>'+info+
+    (x.why!=='ok'&&HSTIP[x.why]?'<div class="hsTip">💡 '+HSTIP[x.why]+'</div>':'')+
+    '<div class="ybtn"><button class="h5b" id="yRe">🔁 再 重播</button></div>'+
+    '<div class="yfix"><h3 class="xh">👩‍🏫 老師 改判（分數 跟著 改；學生、家長 看得到「老師 改判」）</h3><div class="ywy">'+YWHY.map(function(w,k){return '<button data-yw="'+k+'"'+(k===(x.ok?3:0)?' class="on"':'')+'>'+w[1]+'</button>'}).join('')+'</div>'+
+    '<div class="ybtn"><button class="yok" data-yv="1">✔ 改判 對</button><button class="yno" data-yv="0">✖ 改判 錯</button></div><div id="ymsg" class="note"></div></div>';
+  $('#mbox').innerHTML=h;$('#modal').classList.add('on');var me=[];
+  x.E.forEach(function(E){var c=E[0],S=E[1];var cv=hsCanvas(S,hp,x.ok?'#1A237E':'#B71C1C',0);me.push([cv,S]);$('#yMe').appendChild(cv);$('#yRt').appendChild(hsCanvas(hsTpl(c),hp,'#0A5E2D',0))});
+  var play=function(){var k=0;(function nx(){if(k>=me.length)return;var T=yPlay(me[k][0],me[k][1],x.ok?'#1A237E':'#B71C1C');k++;setTimeout(nx,T+300)})()};play();$('#yRe').onclick=play}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-yf]');if(t){YQ.f=t.getAttribute('data-yf');YQ.n=60;draw();return}
+  if(e.target.id==='ymore'){YQ.n+=60;draw();return}
+  t=e.target.closest&&e.target.closest('[data-yi]');if(t){yOpen(+t.getAttribute('data-yi'));return}
+  t=e.target.closest&&e.target.closest('[data-yw]');if(t){[].forEach.call(document.querySelectorAll('[data-yw]'),function(b){b.classList.toggle('on',b===t)});return}
+  t=e.target.closest&&e.target.closest('[data-yv]');if(t){var x=YL[YQ.k];if(!x)return;var w=document.querySelector('[data-yw].on'),why=w?YWHY[+w.getAttribute('data-yw')][1]:'';t.disabled=true;$('#ymsg').textContent='⏳ 存 起來 中…';
+    post({a:'hwfix',pw:PW,u:x.r.u,q:x.j,v:+t.getAttribute('data-yv'),why:why}).then(function(j){if(!j.ok){$('#ymsg').textContent='❌ 沒有 存到（'+(j.err||'')+'）';t.disabled=false;return}
+      DATA.hwfix=j.hwfix;var k=x.r.u,q=x.j;load(DATA);var n=-1;YL.forEach(function(y,i){if(y.r.u===k&&y.j===q)n=i});if(n>=0){yOpen(n);$('#ymsg').textContent='✅ 改判 好了：分數 已經 重算'}else{var mm=$('#ymsg');if(mm)mm.textContent='✅ 改判 好了：分數 已經 重算（這一題 已經 不在 現在 的 篩選 裡）';[].forEach.call(document.querySelectorAll('[data-yv]'),function(z){z.disabled=true})}},function(){$('#ymsg').textContent='📶 沒有 網路，再 按 一次';t.disabled=false});return}
+  if(e.target.id==='yx')$('#modal').classList.remove('on')});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-hsk]');if(b){HS.i=-1;hsOpen(b.getAttribute('data-hsk'));return}
   b=e.target.closest&&e.target.closest('[data-hsi]');if(b){HS.i=+b.getAttribute('data-hsi');hsOpen(HS.k);return}
   b=e.target.closest&&e.target.closest('[data-hsj]');if(b){hsBig(+b.getAttribute('data-hsj'));return}

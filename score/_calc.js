@@ -108,6 +108,16 @@ var SC = (function () {
   function xOk(Q) { var k = 0; for (var i = 0; i < Q.length; i++) k += Q[i][0] ? 1 : Q[i][4]; return k; }
   /* 2026-12-15 第一百一十九次（老師 甲：大寫 開頭、句點 各 多 算 一格）：整句 題 答錯 但 有 "~c對.共" ＝ 對 幾成（I am tall. 打 i am tall ＝ 3／5 ＝ 0.6 題）*/
   function cpart(q) { var m = !q[0] && typeof q[6] === 'string' && /^~c(\d{1,2})\.(\d{1,2})$/.exec(q[6]); return m && +m[2] ? Math.min(1, +m[1] / +m[2]) : 0; }
+  /* 2026-12-15 第一百一十九次（老師 Q5 甲＋）：👩‍🏫 老師 改判 寫字 題。F ＝ [{u 編號, q 第幾題, v 1 對／0 錯, why, t}]（試算表「改判」分頁）。
+     改 那一題 的 對錯 ➜ 答對、正確率、總分 重算（跟 clean 同 一個 算法）；r.tf ＝ {第幾題: 老師 判}（老師看板、學生 看得到「老師 改判」）*/
+  function hwFix(rs, F) { if (!F || !F.length) return rs; var M = {}; F.forEach(function (f) { if (f && f.u) (M[f.u] = M[f.u] || []).push(f); });
+    rs.forEach(function (r) { var L = M[r.u]; if (!L || !r.qs || !r.qs.length || noQ(r.m)) return; var n = r.qs.length, x0 = xOk(r.qs), ch = 0;
+      L.sort(function (a, b) { return a.t - b.t; }).forEach(function (f) { var q = r.qs[+f.q]; if (!q || typeof q[7] !== 'string' || q[7].charAt(0) !== '*') return; var v = f.v ? 1 : 0;
+        if (q[0] !== v) { q[0] = v; if (!v) q[4] = 0; ch = 1; } (r.tf = r.tf || {})[+f.q] = v; });
+      if (!ch) return; var ok = 0; for (var i = 0; i < n; i++) ok += r.qs[i][0] || cpart(r.qs[i]); r.ok = ok; r.acc = Math.round(ok / n * 100);
+      if (xN(r.set)) { var den = Math.abs((r.s || 0) - x0 * 100 / n) < Math.abs((r.s || 0) - x0 * 100 / xN(r.set)) ? n : xN(r.set); r.s = Math.min(100, Math.round(xOk(r.qs) * 1000 / den) / 10); }
+      else r.s = s100(r.qs); });
+    return rs; }
   function s100(qs) {
     var n = qs.length, s = 0;
     for (var i = 0; i < n; i++) { if (qs[i][0]) s += 60 / n + 40 / n * Math.max(0, Math.min(1, +qs[i][4] || 0)); else s += 60 / n * cpart(qs[i]); }
@@ -141,7 +151,7 @@ var SC = (function () {
   function lim(x, a, b) { x = Math.round(+x || 0); return Math.max(a, Math.min(b, x)); }
   /* 學生端送來的一筆 ➜ 檢查＋算好欄位（不相信學生端算的分數）
      每題 ＝ [答對 1/0, 選了第幾個（0 ＝ 正解，-1 ＝ 時間到）, 用了幾秒, 秒按 1/0, 剩下秒數 ÷ 總秒數, 題庫裡第幾題] */
-  var SKRE = /^\*[A-Za-z]:[0-9A-Za-z,]{0,700}(\/[A-Za-z]:[0-9A-Za-z,]{0,700}){0,1}$/;
+  var SKRE = /^\*[A-Za-z]:[0-9A-Za-z,]{0,1400}(@[0-9A-Za-z]{0,40})?(\/[A-Za-z]:[0-9A-Za-z,]{0,1400}(@[0-9A-Za-z]{0,40})?){0,14}$/;   /* 2026-12-15 第一百一十九次：@ 後面 ＝ 每 一筆 的 時間；一條 長 四線格 的 整個 字 ＝ 一個 字母 一段（最多 15 段，同 一個 字母 可以 重複）*/
   function clean(o, now) {
     var c = checkId(o.id); if (c.err) return null;
     var set = String(o.set), sm = SETRE.exec(set); if (!sm || +sm[1] !== c.g) return null;   /* 題組的年級 ＝ 登入的年級 */
@@ -696,7 +706,7 @@ var SC = (function () {
     else { if (k === 'p' && st.eq.p !== id) st.pt = now || 0; st.eq[k] = id; }
     return { st: st }; }
   return { PTRE: PTRE, PTS: PTS, CLASSES: CLASSES, AFTER: AFTER, cname: cname, SEAT: SEAT, COLS: COLS, CI: CI, CAP: CAP, TOP: TOP, GMIN: GMIN, MT: MT, checkId: checkId, cat: cat, when: when, offF: offF, favg: favg, me: me, STAR: STAR, RPCHAL: RPCHAL, counts: counts, need: need, day: day, weekStart: weekStart,
-    AW: AW, care: care, CAREMAX: CAREMAX, s100: s100, xN: xN, fromRow: fromRow, toRow: toRow, clean: clean, pick: pick, students: students, rank: rank, classes: classes, clsAwards: clsAwards, secOf: secOf, questions: questions, gtop: gtop, view: view,
+    AW: AW, care: care, CAREMAX: CAREMAX, s100: s100, xN: xN, hwFix: hwFix, SKRE: SKRE, fromRow: fromRow, toRow: toRow, clean: clean, pick: pick, students: students, rank: rank, classes: classes, clsAwards: clsAwards, secOf: secOf, questions: questions, gtop: gtop, view: view,
     lkClean: lkClean, lkSet: lkSet, lkAny: lkAny, lkFor: lkFor, LKRE: LKRE, lktClean: lktClean, lktSet: lktSet, lkNow: lkNow,
     tkClean: tkClean, tkFor: tkFor, tkDone: tkDone, tkLock: tkLock, TKGRACE: TKGRACE,
     RPCW: RPCW, cwOk: cwOk, cwDays: cwDays, cwLv: cwLv, cwAmt: cwAmt, RPCQV: RPCQV, RPCQB: RPCQB, rpCwq: rpCwq, RPCH: RPCH, RPR: RPR, RPP: RPP, RPL: RPL, RPT: RPT, RPS: RPS, RPSON: RPSON, RPSP: RPSP, RPSL: RPSL, RPSLOT: RPSLOT, rpSC: rpSC, RPSET: RPSET, RPHIDE: RPHIDE, RPX: RPX, RPC: RPC, rpKind: rpKind, rpStar: rpStar, rpPrice: rpPrice, rpNeed: rpNeed, rpOk: rpOk, rpLv: rpLv,

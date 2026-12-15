@@ -15,7 +15,7 @@
  *   LOCKS       〔🔒 開關〕（2026-10-12 D 第 7 件）：每一班鎖住的在家複習主題（JSON）。**請用老師看板改**
  *   LOCKT       〔🔒 開關〕的開放時間（2026-10-17 第八次）：每一班每一個主題 [從, 到]（JSON）。**請用老師看板改**
  */
-var SPW = '密碼', RPG = '角色', DELETED = '已刪除', SHEET = '紀錄', SIZES = '班級人數', ROSTER = '名單', TASKS = '任務', TKCOLS = ['編號', '名稱', '年級', '班級', '開始', '截止', '項目'];
+var HWF = '改判', SPW = '密碼', RPG = '角色', DELETED = '已刪除', SHEET = '紀錄', SIZES = '班級人數', ROSTER = '名單', TASKS = '任務', TKCOLS = ['編號', '名稱', '年級', '班級', '開始', '截止', '項目'];
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var a = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
@@ -28,6 +28,8 @@ function setup() {
   if (d.getLastRow() < 1) { d.appendRow(TKCOLS); d.setFrozenRows(1); }
   var e = ss.getSheetByName(RPG) || ss.insertSheet(RPG);
   if (e.getLastRow() < 1) { e.appendRow(['5碼', '狀態', '更新時間']); e.setFrozenRows(1); }
+  var hf = ss.getSheetByName(HWF) || ss.insertSheet(HWF);
+  if (hf.getLastRow() < 1) { hf.appendRow(['時間', '5碼', '題組', '編號', '第幾題', '老師判', '原因', '電腦判']); hf.setFrozenRows(1); }
   var f = ss.getSheetByName(SPW) || ss.insertSheet(SPW);
   if (f.getLastRow() < 1) { f.appendRow(['5碼', '密碼', '設定時間']); f.setFrozenRows(1); }
   var P = PropertiesService.getScriptProperties();
@@ -115,7 +117,10 @@ function rpOwn() { var s = sheet(RPG), n = s.getLastRow(), o = { 3: { o: {}, e: 
 function rpCq() { var s = sheet(RPG), n = s.getLastRow(), o = {}; if (n < 2) return o;
   s.getRange(2, 1, n - 1, 2).getValues().forEach(function (v) { var id = String(v[0]).replace(/\D/g, ''), q = {}; try { q = JSON.parse(String(v[1] || '{}')); } catch (x) { } if (+q.cq === SC.RPCQV && /^\d{5}$/.test(id)) o[id] = +q.cqt || 1; }); return o; }
 function mine(id) { return records().filter(function (r) { return r.id === id; }); }
-function records() { return rows().map(SC.fromRow).filter(function (r) { return r.id && !isNaN(r.t); }); }
+/* 2026-12-15 第一百一十九次（老師 Q5 甲＋）：👩‍🏫 老師 改判（試算表「改判」分頁；同一題 改 好幾次 ＝ 最後 一次 算） */
+function hwfix() { var s = sheet(HWF), n = s.getLastRow(), o = []; if (n < 2) return o;
+  s.getRange(2, 1, n - 1, 8).getValues().forEach(function (v) { var t = v[0] instanceof Date ? v[0].getTime() : +v[0]; if (!v[3]) return; o.push({ t: t, id: String(v[1]), set: String(v[2]), u: String(v[3]), q: +v[4], v: String(v[5]) === '1' || v[5] === true || v[5] === '✔' ? 1 : 0, why: String(v[6] || ''), c: +v[7] || 0 }); }); return o; }
+function records() { return SC.hwFix(rows().map(SC.fromRow).filter(function (r) { return r.id && !isNaN(r.t); }), hwfix()); }
 function sizes() {
   var s = sheet(SIZES), n = s.getLastRow(), o = {};
   if (n >= 2) s.getRange(2, 1, n - 1, 2).getValues().forEach(function (r) { o[String(r[0])] = +r[1] || 0; });
@@ -258,7 +263,7 @@ function doPost(e) {
         if (mineQ.some(function (x) { return x.st === 1; })) return out({ err: 'week' });
         A = A.filter(function (x) { return !(x.id === cq.id && x.t >= w0); }); A.push({ k: cq.id + nq.toString(36), id: cq.id, t: nq, zh: qq.zh, o: qq.o, st: 0 }); qsPut(A); } finally { lkQ.releaseLock(); }
       return out({ ok: true }); }
-    if (o.a === 'teacher' || o.a === 'qok' || o.a === 'void' || o.a === 'set' || o.a === 'task' || o.a === 'lock' || o.a === 'lockt' || o.a === 'delp' || o.a === 'pw' || o.a === 'rpgb' || o.a === 'rpgw' || o.a === 'boost' || o.a === 'spl' || o.a === 'spr' || o.a === 'lvpw') {
+    if (o.a === 'teacher' || o.a === 'hwfix' || o.a === 'qok' || o.a === 'void' || o.a === 'set' || o.a === 'task' || o.a === 'lock' || o.a === 'lockt' || o.a === 'delp' || o.a === 'pw' || o.a === 'rpgb' || o.a === 'rpgw' || o.a === 'boost' || o.a === 'spl' || o.a === 'spr' || o.a === 'lvpw') {
       if (!pwOk(o.pw)) return out({ err: 'pw' });
       /* 🔑 現場任務 登入 要不要 密碼（2026-11-09 第四十五次）：{cls, on} */
       if (o.a === 'lvpw') { var cv = String(o.cls || '').replace(/\D/g, '').slice(0, 3); if (cv.length !== 3) return out({ err: 'bad' }); var lkV = LockService.getScriptLock(); lkV.waitLock(20000); try { var PV = PropertiesService.getScriptProperties(), MV = {}; try { MV = JSON.parse(PV.getProperty('LVPW') || '{}'); } catch (x) { } if (o.on) MV[cv] = 1; else delete MV[cv]; PV.setProperty('LVPW', JSON.stringify(MV)); } finally { lkV.releaseLock(); } return out({ ok: true, lvpw: MV }); }
@@ -290,6 +295,13 @@ function doPost(e) {
             var n8 = SC.rpBonus(R8.st, b); rpSave(R8, c8.id, n8); nw++; }); } finally { lk8.releaseLock(); }
         return out({ ok: true, n: nw, skip: sk });
       }
+      /* 👩‍🏫 老師 改判 寫字 題：{u 編號, q 第幾題, v 1／0, why}；找到 那一筆、那一題 有 筆畫 才 收 */
+      if (o.a === 'hwfix') { var uF = String(o.u || '').slice(0, 60), qF = Math.floor(+o.q), vF = +o.v === 1 ? 1 : 0, rF = null;
+        records().forEach(function (r) { if (r.u === uF) rF = r; });
+        if (!rF || !rF.qs || !rF.qs[qF] || typeof rF.qs[qF][7] !== 'string') return out({ err: 'bad' });
+        var cF = rF.tf && rF.tf[qF] != null ? (hwfix().filter(function (f) { return f.u === uF && f.q === qF; })[0] || {}).c : rF.qs[qF][0];
+        sheet(HWF).appendRow([new Date(), rF.id, rF.set, uF, qF, vF, String(o.why || '').slice(0, 60), cF ? 1 : 0]);
+        return out({ ok: true, hwfix: hwfix() }); }
       if (o.a === 'void') {
         var s2 = sheet(SHEET), m = s2.getLastRow(), done = false;
         if (m >= 2) { var u2 = s2.getRange(2, SC.CI['編號'] + 1, m - 1, 1).getValues();
@@ -344,7 +356,7 @@ function doPost(e) {
         return out({ ok: true, locks: locks(), lockt: lockt() });
       }
       if (o.a === 'set') return out({ ok: true, boards: true });   /* 排行榜開關刪掉了（C9 第 9 題 B）；舊的老師看板按了也不會關 */
-      return out({ ok: true, now: Date.now(), cols: SC.COLS, rows: rows().map(function (r) { return r.map(function (x) { return x instanceof Date ? x.getTime() : x; }); }), sizes: sizes(), roster: roster(), boards: boardsOn(), tasks: tasks(), locks: locks(), lockt: lockt(), tiers: rpTiers(), quiz: rpQz(), rqv: SC.RPQV, eqs: rpEqs(), cwq: rpCq(), own: rpOwn(), boost: boost(), qsub: qsGet() });
+      return out({ ok: true, now: Date.now(), cols: SC.COLS, rows: rows().map(function (r) { return r.map(function (x) { return x instanceof Date ? x.getTime() : x; }); }), sizes: sizes(), roster: roster(), boards: boardsOn(), tasks: tasks(), locks: locks(), lockt: lockt(), tiers: rpTiers(), quiz: rpQz(), rqv: SC.RPQV, eqs: rpEqs(), cwq: rpCq(), own: rpOwn(), boost: boost(), qsub: qsGet(), hwfix: hwfix() });
     }
     return out({ err: 'a' });
   } catch (x) { return out({ err: 'server', msg: String(x) }); }

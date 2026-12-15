@@ -556,12 +556,14 @@ function hwSeg(sk,exp){var C=hwClus(sk),m=C.length,n=exp.length,memo={};if(!m)re
     for(i=0;i<m;i++)for(j=0;j<n;j++){if(dp[i][j]<0)continue;for(var k=1;k<=4&&i+k<=m;k++){var v=dp[i][j]+(J(i,k,j)===exp.charAt(j)?1:0)-(k-1)*.01;if(v>dp[i+k][j+1]){dp[i+k][j+1]=v;bk[i+k][j+1]=k}}}
     if(dp[m][n]>=0){var out=[],ii=m,jj=n;while(jj>0){var kk=bk[ii][jj];out.unshift(J(ii-kk,kk,jj-1));ii-=kk;jj--}return out.join('')}}
   return C.map(function(c,i){return hwJudge(c.s,exp.charAt(i))||'?'}).join('')}
+/* 2026-12-15 第一百一十九次 D：存 真的 筆畫（一個 字母 一段）➜ 老師看板〔✍️ 書寫 作答 專區〕*/
+function hwEnc7(C,want){var K='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',c=function(v){return K.charAt(Math.max(0,Math.min(61,Math.round(v))))},P=[];C.slice(0,15).forEach(function(g,i){var x0=1e9;g.s.forEach(function(s){s.forEach(function(p){x0=Math.min(x0,p[0])})});var L=String(want||'').charAt(i);if(!/^[A-Za-z]$/.test(L))L='x';var e=g.s.slice(0,8).map(function(s){var o='',st=Math.max(1,Math.ceil(s.length/60));for(var k=0;k<s.length;k+=st)o+=c((s[k][0]-x0+.3)/3.4*61)+c((s[k][1]+.25)/3.5*61);return o}).join(',');P.push(L+':'+e.slice(0,1400))});return P.length?'*'+P.join('/'):''}
 function hwUI(q){var P=hwPad($('#hwpad')),ap=$('#hwap'),want=String(q.hw).replace(/[^A-Za-z]/g,''),hasAp=/[’']/.test(q.hw);G.hwPad=P;
   ap.onclick=function(){if(G.lock)return;ap.classList.toggle('on')};$('#hwclr').onclick=function(){if(!G.lock)P.clear()};
   $('#okb').onclick=function(){if(G.lock)return;var sk=P.strokes();if(!sk.length&&window.__HWFAKE==null)return;var got=window.__HWFAKE!=null?window.__HWFAKE:hwSeg(sk,want),apOn=ap.classList.contains('on');
     /* 你 寫 的：照 正確 答案 的 樣子 把 ’ 和 空格 放 回去（電腦 認 出 的 字母 一個 一個 填）*/
     var k=0,my='';String(q.hw).split('').forEach(function(c){if(/[A-Za-z]/.test(c)){my+=(got.charAt(k)||'□').replace('?','□');k++}else if(/[’']/.test(c)){if(apOn)my+='’'}else my+=c});if(got.length>k)my+=got.slice(k).replace(/\?/g,'□');if(apOn&&!hasAp)my+='’';
-    G.my=my;answer(got===want&&apOn===hasAp?0:1)}}
+    G.my=my;try{G.sk7=sk.length?hwEnc7(hwClus(sk),want):''}catch(x){G.sk7=''}answer(got===want&&apOn===hasAp?0:1)}}
 /* 🔤 選 字母 拼字 q.spc ＝ [['t','th'],['a','u','e'],['ll','l']]（每 一格 第一個 ＝ 對 的）：一格 一格 點，前面 的 留著 */
 function spcUI(q){var S=$('#spcs'),O=$('#spco'),got=[];S.innerHTML=q.spc.map(function(){return '<b>?</b>'}).join('');
   var step=function(){var bs=S.children;[].forEach.call(bs,function(b,i){b.classList.toggle('cur',i===got.length);b.classList.toggle('f',i<got.length);b.textContent=i<got.length?got[i]:'?'});
@@ -589,7 +591,7 @@ function answer(i,bt){if(G.lock)return;G.lock=true;clearInterval(TMR);var q=G.q,
   if(right)right.classList.add('ok');if(!ok&&bt)bt.classList.add('no');
   if(ok){G.st++;var add=G.st>=3?8:4;G.sc+=add;G.ok++;$('#fire').textContent=G.st>=3?'🔥 ✖2':'';var bm=$('#boom');bm.textContent=G.st>=3?'🔥':'⭐';bm.classList.remove('go');void bm.offsetWidth;bm.classList.add('go')}
   else{G.st=0;$('#fire').textContent='';G.wrong.push(G.k)}
-  var sec=Math.round((Date.now()-(G.t1||Date.now()))/100)/10,T0=q.sec||20,cp=!ok&&i>=0&&G.cp?G.cp:null;G.cp=null;(G.rec=G.rec||[]).push([ok?1:0,ok?0:(i<0?-1:1),sec,sec<1?1:0,ok?Math.max(0,Math.round((T0-sec)/T0*1000)/1000):cp?cp.frac:0,q.n||0].concat(cp?['~c'+cp.r+'.'+cp.t]:[]));
+  var sec=Math.round((Date.now()-(G.t1||Date.now()))/100)/10,T0=q.sec||20,cp=!ok&&i>=0&&G.cp?G.cp:null;G.cp=null;(G.rec=G.rec||[]).push([ok?1:0,ok?0:(i<0?-1:1),sec,sec<1?1:0,ok?Math.max(0,Math.round((T0-sec)/T0*1000)/1000):cp?cp.frac:0,q.n||0].concat(cp?['~c'+cp.r+'.'+cp.t]:[]));if(G.sk7){var RL=G.rec[G.rec.length-1];if(RL.length===6)RL.push(0);RL.push(G.sk7)}G.sk7='';
   /* 第一百一十九次：整句 題 對 幾格 ＝ 幾成 分（I am tall. 對 3／5 格 ＝ 0.6 題）*/if(cp){G.ok+=cp.frac;G.sc+=Math.round(4*cp.frac)}
   G.res[G.k]=ok?1:0;trailDraw();lPub();var my=i<0?'（時間 到）':q.dec||q.ord||q.typ||q.hw||q.spc||(q.spk&&G.my)?(G.my||''):(q.pics?'':String(q.o[i]||''));lss(RUNK,G);
   setTimeout(function(){fbShow(ok,my)},window.__L34FAST?20:ok?500:700)}

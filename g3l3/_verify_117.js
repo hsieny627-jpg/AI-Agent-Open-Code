@@ -34,7 +34,9 @@ const VPS = [[1024, 768], [820, 1180], [1920, 1080]];
           let x = .4, all = []; for (const c of L) { const T = HW.T[c][0], xs = T.flat().map(q => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs); all = all.concat(T.map(s => s.map(q => [q[0] - x0 + x, q[1]]))); x += (x1 - x0) + .35; }
           window.__L34.g.hwPad.set(all); if (mode !== 'noap' && /[’']/.test(w)) document.querySelector('#hwap').click(); document.querySelector('#okb').click(); }, [q.hw, mode]);
         await p.waitForSelector('#fbk.on', { timeout: 5000 }).catch(() => {});
-        const cls = await p.getAttribute('#fbk', 'class'); ok(mode === 'right' ? /good/.test(cls) : /bad/.test(cls), lab + ' 判斷 錯：' + cls + '（電腦 認 成 ' + await p.evaluate(() => window.__L34.g.my || '') + '）'); }
+        const cls = await p.getAttribute('#fbk', 'class'); ok(mode === 'right' ? /good/.test(cls) : /bad/.test(cls), lab + ' 判斷 錯：' + cls + '（電腦 認 成 ' + await p.evaluate(() => window.__L34.g.my || '') + '）');
+        const sk7 = await p.evaluate(() => { const R = window.__L34.g.rec || []; const r = R[R.length - 1] || []; return typeof r[7] === 'string' ? r[7] : ''; });
+        ok(/^\*[A-Za-z]:/.test(sk7), lab + ' 筆畫 沒 存 進 成績（q[7]，lesson 只 存 座標、重播 ＝ 平均 速度）：' + sk7.slice(0, 30)); }
       ok(!p.errs.length, tag + ' 主題 ' + t + ' 程式 錯誤 ' + p.errs[0]); await p.close(); }
     /* 🎤 說：在家（有 麥克風）、⚡ a、沒 麥克風 */
     for (const md of ['home', 'a', 'nomic']) { const p = await page(vp, md === 'nomic' ? (() => { window.__L34FAST = 1; window.__SCORE_TEST_OFF = 1; window.__SPKNO = 1; }) : undefined);

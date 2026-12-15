@@ -818,7 +818,9 @@ function tick(){cancelAnimationFrame(TM.raf);var l=tLeft();$('#tmb').style.trans
 /* 筆畫 ➜ 短 字串：x（0～3.4）、y（-0.25～3.25）各 一個 字元（62 格），一 筆 最多 28 個 點，筆 和 筆 之間 ',' */
 var SKC='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 function skEnc(sk){return (sk||[]).slice(0,8).map(function(st){var n=st.length,step=Math.max(1,Math.ceil(n/28)),o='';for(var i=0;i<n;i+=step){var p=st[i];o+=SKC[Math.max(0,Math.min(61,Math.round(p[0]/3.4*61)))]+SKC[Math.max(0,Math.min(61,Math.round((p[1]+.25)/3.5*61)))]}
-  if((n-1)%step){var q=st[n-1];o+=SKC[Math.max(0,Math.min(61,Math.round(q[0]/3.4*61)))]+SKC[Math.max(0,Math.min(61,Math.round((q[1]+.25)/3.5*61)))]}return o}).join(',')}
+  if((n-1)%step){var q=st[n-1];o+=SKC[Math.max(0,Math.min(61,Math.round(q[0]/3.4*61)))]+SKC[Math.max(0,Math.min(61,Math.round((q[1]+.25)/3.5*61)))]}return o}).join(',')+skTim(sk)}
+/* 2026-12-15 第一百一十九次（老師 Q4 甲）：每 一筆 的 時間 ＝ '@'＋每 一筆 兩個 字元（這 一筆 前面 停 了 幾 個 0.1 秒、寫 了 幾 個 0.1 秒，最多 6.1 秒）➜ 老師看板 照 真的 速度 重播 */
+function skTim(sk){sk=(sk||[]).slice(0,8);if(!sk.length||!sk.every(function(s){return s.t0}))return '';var o='@',pe=sk[0].t0;sk.forEach(function(s){var g=Math.round((s.t0-pe)/100),d=Math.round(((s.t1||s.t0)-s.t0)/100);o+=SKC[Math.max(0,Math.min(61,g))]+SKC[Math.max(0,Math.min(61,d))];pe=s.t1||s.t0});return o}
 function qRec(ok,pick){if(!R||R.Q.length>R.k)return;var ms=Date.now()-(R.ts||Date.now()),o=R.q.o,ci=ok?0:pick==null?-1:1;
   if(!ok&&o&&pick!=null){try{var pj=JSON.stringify(pick);for(var i=1;i<o.length;i++)if(JSON.stringify(o[i])===pj||o[i]===pick){ci=Math.min(3,i);break}}catch(e){}}   /* 寫字題 的 pick 有 畫布（不能 轉 文字）➜ 算 1 */
   R.Q.push([ok?1:0,ci,Math.round(ms/100)/10,pick!=null&&ms<1000?1:0,ok?Math.round(tLeft()/TM.T*1000)/1000:R.x&&G.id==='dc'?Math.round((R.frac||0)*1000)/1000:0,R.x?XA().indexOf(R.q):G.B.indexOf(R.q)]);   /* 🔓 解碼 任務 答錯 ＝ 第 5 格 放 放對 幾成（伺服器 照 這個 算 分）*/
@@ -936,9 +938,9 @@ function Pad(host,opt){var self=this,u=0,W=0,Hh=0,cv=document.createElement('can
  function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/u,(e.clientY-r.top)/u-.25]}
  /* 2026-11-18 第六十次 老師 6：Apple Pencil 寫 第二次 幾乎 每 個 人 都 退步 ➜ 原因 ＝ 手掌 靠 在 螢幕 上 也 會 畫 出 線（多 一筆 ＝ 字形 錯、手掌 在 格子 下面 ＝「腳 超出 太多」）。
     防 手掌：這台 平板 用 過 筆（pointerType pen）以後，手指／手掌 的 碰 一律 不 算；同 一時間 只 收 一個 指頭（第二個 不 算）*/
- var pid=null;cv.addEventListener('pointerdown',function(e){if(opt.lock&&opt.lock())return;e.preventDefault();if(e.pointerType==='pen')window.__HWPEN=1;if(window.__HWPEN&&e.pointerType==='touch')return;if(cur&&pid!=null&&e.pointerId!==pid)return;pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];strokes.push(cur);draw()});
+ var pid=null;cv.addEventListener('pointerdown',function(e){if(opt.lock&&opt.lock())return;e.preventDefault();if(e.pointerType==='pen')window.__HWPEN=1;if(window.__HWPEN&&e.pointerType==='touch')return;if(cur&&pid!=null&&e.pointerId!==pid)return;pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];cur.t0=Date.now();strokes.push(cur);draw()});
  cv.addEventListener('pointermove',function(e){if(!cur||(pid!=null&&e.pointerId!==pid))return;e.preventDefault();var p=pt(e),l=cur[cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.015){cur.push(p);draw()}});
- function up(e){if(e&&pid!=null&&e.pointerId!==pid)return;cur=null;pid=null}cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ function up(e){if(e&&pid!=null&&e.pointerId!==pid)return;if(cur)cur.t1=Date.now();cur=null;pid=null}cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  self.clear=function(){strokes=[];draw()};self.strokes=function(){return strokes};self.size=size;self.empty=function(){return !strokes.length};
  self.img=function(){return cv.toDataURL()};setTimeout(size,0);addEventListener('resize',size)}
 /* 在四線格畫一個字母（答錯頁、魔鏡）：用辨識的同一份筆畫 */

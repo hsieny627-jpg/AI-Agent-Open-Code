@@ -2654,6 +2654,7 @@ function wSeg(sk,exp){var C=wClus(sk),m=C.length,n=exp.length,memo={};if(!m)retu
     if(dp[m][n]>=0){var out=[],ii=m,jj=n;while(jj>0){var kk=bk[ii][jj];out.unshift(J(ii-kk,kk,jj-1));ii-=kk;jj--}return {txt:out.join(''),n:m}}}
   return {txt:C.map(function(c,i){return wJudge(c.s,exp.charAt(i))||'?'}).join(''),n:m}}
 function wLet(){return Q.wr.filter(function(x){return x.ch!==' '}).length}
+function hwEnc7(C,want){var K='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',c=function(v){return K.charAt(Math.max(0,Math.min(61,Math.round(v))))},P=[];C.slice(0,15).forEach(function(g,i){var x0=1e9;g.s.forEach(function(s){s.forEach(function(p){x0=Math.min(x0,p[0])})});var L=String(want||'').charAt(i);if(!/^[A-Za-z]$/.test(L))L='x';var e=g.s.slice(0,8).map(function(s){var o='',st=Math.max(1,Math.ceil(s.length/60));for(var k=0;k<s.length;k+=st)o+=c((s[k][0]-x0+.3)/3.4*61)+c((s[k][1]+.25)/3.5*61);return o}).join(',');P.push(L+':'+e.slice(0,1400))});return P.length?'*'+P.join('/'):''}
 function wExp(q){return String(q.e).replace(/[^A-Za-z]/g,'')}
 function wCommit(){var sk=PAD.strokes();if(!sk.length)return false;var q=Q.L[Q.i],e=wExp(q),want=e.charAt(wLet())||'';Q.wr.push({ch:wJudge(sk,want),sk:sk.map(function(s){return s.slice()})});PAD.clear();return true}
 function wPaint(){var b=$('#ans');b.innerHTML='';Q.wr.forEach(function(x){if(x.all){var t=document.createElement('span');t.className='hl rc';t.textContent=x.ch.replace(/\?/g,'□');b.appendChild(t);return}if(x.ch===' '){var g=document.createElement('span');g.className='gap';b.appendChild(g)}else if(x.hint){var h=document.createElement('span');h.className='hl';h.textContent=x.ch;b.appendChild(h)}else b.appendChild(thumb(x.sk))});
@@ -2661,9 +2662,9 @@ function wPaint(){var b=$('#ans');b.innerHTML='';Q.wr.forEach(function(x){if(x.a
 function wText(){return Q.wr.map(function(x){return x.ch}).join('')}
 function wKey(k){var q=Q.L[Q.i];if(k==='nx'||k==='sp')return;
   if(k==='skip'){wSubmit(1);return}
-  if(k==='ok'){var sk=PAD.strokes();if(!sk.length)return;var e=wExp(q).toLowerCase(),h=q.h?1:0,r=wSeg(sk,e.slice(h));Q.wr=(h?[{ch:e.charAt(0),hint:1}]:[]).concat([{ch:r.txt,all:1}]);wSubmit(0);return}}
+  if(k==='ok'){var sk=PAD.strokes();if(!sk.length)return;var e=wExp(q).toLowerCase(),h=q.h?1:0,r=wSeg(sk,e.slice(h));Q.wr=(h?[{ch:e.charAt(0),hint:1}]:[]).concat([{ch:r.txt,all:1}]);try{Q.sk7=hwEnc7(wClus(sk),e.slice(h))}catch(x){Q.sk7=''}wSubmit(0);return}}
 function wSubmit(skip){var q=Q.L[Q.i],t=wText().trim(),lo=function(x){return String(x).replace(/[^A-Za-z]/g,'')},ok=!skip&&q.acc.some(function(a){return lo(a)===lo(t)}),sec=Math.round((Date.now()-Q.qt)/100)/10,sp=ok?Math.max(0,Math.min(1,1-(sec-8)/40)):0;
-  Q.res.push([ok?1:0,skip?-1:0,Math.min(120,sec),0,Math.round(sp*1000)/1000,Q.i]);q.you=skip?null:t;q.ok=ok;q.sec=sec;Q.lock=1;wPaint();
+  Q.res.push([ok?1:0,skip?-1:0,Math.min(120,sec),0,Math.round(sp*1000)/1000,Q.i].concat(Q.sk7&&!skip?[0,Q.sk7]:[]));Q.sk7='';q.you=skip?null:t;q.ok=ok;q.sec=sec;Q.lock=1;wPaint();
   $('#ans').className='wline '+(ok?'ok':'no');
   $('#fb').innerHTML=skip?'<span class="r">⏭ 跳過：</span><span class="cw en">'+esc(q.e)+'</span>':ok?'<span class="g">✔ 拼對 了！</span> <span class="en">'+esc(q.e)+'</span>':'<div class="rec">電腦 看到 你 寫：<b>'+esc(t.replace(/\?/g,'□'))+'</b></div><span class="r">✖ 正確：</span><span class="cw en">'+diff(t,q.e)+'</span>';
   pub();setTimeout(next,ok?900:2300)}
