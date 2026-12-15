@@ -110,9 +110,11 @@ var SC = (function () {
   function xN(set) { var m = /_(g3m|mt|g3f|g4f)-[xnhgf](25|50)$/.exec(String(set)); return m ? +m[2] : 0; }   /* 2026-11-26 第六十五次：＋🏁 期末 25 題 闖關（g3gm_g3f-f25、g4gm_g4f-f25）*/   /* 2026-10-30 第三十四次：h25 ＝ 🏠 25 題 闖關（回家）*/   /* 📝 25／50 題 挑戰 的 題數（2026-10-29：n25／n50 ＝ 新 25／新 50）*/
   /* 2026-10-29 第三十三次：🔓 句子 解碼 任務「一個 字 一個 字 算」：答錯 的 題目 第 5 格 ＝ 放對 幾成（其他 答錯 ＝ 0）➜ 答對 題數 ＋ 放對 幾成 */
   function xOk(Q) { var k = 0; for (var i = 0; i < Q.length; i++) k += Q[i][0] ? 1 : Q[i][4]; return k; }
+  /* 2026-12-15 第一百一十九次（老師 甲：大寫 開頭、句點 各 多 算 一格）：整句 題 答錯 但 有 "~c對.共" ＝ 對 幾成（I am tall. 打 i am tall ＝ 3／5 ＝ 0.6 題）*/
+  function cpart(q) { var m = !q[0] && typeof q[6] === 'string' && /^~c(\d{1,2})\.(\d{1,2})$/.exec(q[6]); return m && +m[2] ? Math.min(1, +m[1] / +m[2]) : 0; }
   function s100(qs) {
     var n = qs.length, s = 0;
-    for (var i = 0; i < n; i++) if (qs[i][0]) s += 60 / n + 40 / n * Math.max(0, Math.min(1, +qs[i][4] || 0));
+    for (var i = 0; i < n; i++) { if (qs[i][0]) s += 60 / n + 40 / n * Math.max(0, Math.min(1, +qs[i][4] || 0)); else s += 60 / n * cpart(qs[i]); }
     return Math.round(s * 10) / 10;
   }
   function num(x) { return x === '' || x == null || isNaN(+x) ? null : +x; }   /* 空白 ＝ 沒有（記憶配對沒有正確率） */
@@ -159,10 +161,10 @@ var SC = (function () {
       /* 📅 今日任務：每一題 從 哪一個 題組 來（第 7 格；錯題 分析、「答錯 改對」用）*/
       if (sm[2] === 'td' && typeof q[6] === 'string' && SETRE.test(q[6].replace(/^g\*/, 'g' + c.g)) && !/td_/.test(q[6])) Q[Q.length - 1].push(q[6].slice(0, 40));
       /* 2026-11-04 第四十四次 第 1-(2) 點：🔓 拖曳 題 放錯 的 是 哪幾格（第 7 格 ＝ "~1.4" 第 1、4 個 英文 字；老師看板「最多 人 放錯 的 英文 字」排行）*/
-      else if (!q[0] && typeof q[6] === 'string' && /^~(\d{1,2}(\.\d{1,2}){0,11}|line|draw|jbar)$/.test(q[6])) Q[Q.length - 1].push(q[6]);
+      else if (!q[0] && typeof q[6] === 'string' && /^~(\d{1,2}(\.\d{1,2}){0,11}|line|draw|jbar|c\d{1,2}\.\d{1,2})$/.test(q[6])) Q[Q.length - 1].push(q[6]);   /* 2026-12-15 第一百一十九次：~c3.5 ＝ 整句 題 對 3／5 格（字＋大寫 開頭＋句點）*/
       /* 2026-11-19 第六十二次 老師 6-(1)B：寫字 題 ＝ 第 8 格 存 學生 最後 送出 的 筆畫（老師看板 畫 真實 截圖）："*A:筆畫/a:筆畫"，一個 座標 一個 字元（0-9A-Za-z）；第 7 格 沒有 原因 ＝ "~w" 佔位 */
       if (typeof q[7] === 'string' && SKRE.test(q[7])) { if (Q[Q.length - 1].length === 6) Q[Q.length - 1].push('~w'); Q[Q.length - 1].push(q[7]); } }   /* 2026-11-17 第五十八次：寫字 題 答錯 的 原因 ~draw 字形 錯／~line 沒 碰到 線／~jbar J 少 一橫 */
-    var ok = 0, f = 0; for (i = 0; i < Q.length; i++) { ok += Q[i][0]; f += Q[i][3]; }
+    var ok = 0, f = 0; for (i = 0; i < Q.length; i++) { ok += Q[i][0] || cpart(Q[i]); f += Q[i][3]; }
     var t = +o.t; if (!(t > now - 30 * DAY && t < now + 5 * 6e4)) t = now;   /* 平板時間不對就用伺服器時間；沒網路補送的照當時 */
     return { t: t, id: c.id, g: c.g, cls: c.cls, seat: c.seat, set: set, name: String(o.name || '').slice(0, 60), m: m, n: Q.length, ok: ok,
       acc: noQ(m) ? null : Math.round(ok / Q.length * 100), s: noQ(m) ? null : xN(set) ? Math.min(100, Math.round(xOk(Q) * 1000 / (o.lc === 1 && !/-[hf]25$/.test(set) ? Q.length : xN(set))) / 10) : s100(Q),   /* 2026-11-01 第三十八次 第 7 點：⚡ 現場任務（lc:1）＝ 一律 正確率（答了 幾題 就 算 那幾題；提早 結束 也 公平）*/   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰 ＝ 答對 一題 4／2 分（沒 做完 的 算 0 分）*/ fix: lim(o.fix, 0, 999),

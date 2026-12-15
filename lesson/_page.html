@@ -524,7 +524,10 @@ function decUI(q){var sl=$('#slots'),el=rowEl(q.dec);sl.appendChild(el);[].forEa
    沒有 麥克風（或 不 允許）＝ 那 一題 改 成 選 一句（q.o）。 */
 function typNorm(t){return String(t||'').replace(/[’‘`]/g,"'").replace(/[.!?。]+$/,'').replace(/\s+/g,' ').trim().toLowerCase()}
 function typStrict(t){return String(t||'').replace(/[’‘`]/g,"'").replace(/\s+/g,' ').replace(/\s+([.?!,])/g,'$1').trim()}
-function typUI(q){var i=$('#typi'),ok=$('#okb'),go=function(){if(G.lock||!i.value.trim())return;G.my=i.value.trim();answer((q.strict?typStrict(i.value)===typStrict(q.typ):typNorm(i.value)===typNorm(q.typ))?0:1)};
+function typUI(q){var i=$('#typi'),ok=$('#okb'),go=function(){if(G.lock||!i.value.trim())return;G.my=i.value.trim();
+  /* 2026-12-15 第一百一十九次（老師 甲 甲 甲）：整句 題 ＝ 字＋大寫 開頭＋句點 一格 一格 算；錯 了 先 演 iPad 鍵盤 秒懂 動畫 再 進 答錯頁 */
+  if(q.strict&&typeof CAPD!=='undefined'){var g=CAPD.grade(i.value,q.typ);if(g.full){answer(0);return}G.cp=g;clearInterval(TMR);i.blur();CAPD.show(document.body,g,function(){answer(1)});return}
+  answer((q.strict?typStrict(i.value)===typStrict(q.typ):typNorm(i.value)===typNorm(q.typ))?0:1)};
   i.oninput=function(){ok.disabled=!i.value.trim()};i.onkeydown=function(e){if(e.key==='Enter')go()};ok.onclick=go;setTimeout(function(){try{i.focus()}catch(e){}},200)}
 /* 2026-12-13 第一百一十七次（老師 Q1 丙）：✍️ 手寫 q.hw ＝ 一條 長 四線格（紅線 ＝ 底線），電腦 照 左右 位置 切 成 字母，每 一個 用 g3mid/_hw.js 改（＝ spell/ 拼字 比賽 書寫 同 一套）；
    大小寫 要 對（I 一定 大寫）；’ ＝ 按〔’〕（有 ’ 的 字 要 按，沒有 的 不能 按）；可以〔🧽 擦掉〕重寫（練習 用，不是 比賽）。HW 由 頁面 自己 放（window.HW）。 */
@@ -586,7 +589,8 @@ function answer(i,bt){if(G.lock)return;G.lock=true;clearInterval(TMR);var q=G.q,
   if(right)right.classList.add('ok');if(!ok&&bt)bt.classList.add('no');
   if(ok){G.st++;var add=G.st>=3?8:4;G.sc+=add;G.ok++;$('#fire').textContent=G.st>=3?'🔥 ✖2':'';var bm=$('#boom');bm.textContent=G.st>=3?'🔥':'⭐';bm.classList.remove('go');void bm.offsetWidth;bm.classList.add('go')}
   else{G.st=0;$('#fire').textContent='';G.wrong.push(G.k)}
-  var sec=Math.round((Date.now()-(G.t1||Date.now()))/100)/10,T0=q.sec||20;(G.rec=G.rec||[]).push([ok?1:0,ok?0:(i<0?-1:1),sec,sec<1?1:0,ok?Math.max(0,Math.round((T0-sec)/T0*1000)/1000):0,q.n||0]);
+  var sec=Math.round((Date.now()-(G.t1||Date.now()))/100)/10,T0=q.sec||20,cp=!ok&&i>=0&&G.cp?G.cp:null;G.cp=null;(G.rec=G.rec||[]).push([ok?1:0,ok?0:(i<0?-1:1),sec,sec<1?1:0,ok?Math.max(0,Math.round((T0-sec)/T0*1000)/1000):cp?cp.frac:0,q.n||0].concat(cp?['~c'+cp.r+'.'+cp.t]:[]));
+  /* 第一百一十九次：整句 題 對 幾格 ＝ 幾成 分（I am tall. 對 3／5 格 ＝ 0.6 題）*/if(cp){G.ok+=cp.frac;G.sc+=Math.round(4*cp.frac)}
   G.res[G.k]=ok?1:0;trailDraw();lPub();var my=i<0?'（時間 到）':q.dec||q.ord||q.typ||q.hw||q.spc||(q.spk&&G.my)?(G.my||''):(q.pics?'':String(q.o[i]||''));lss(RUNK,G);
   setTimeout(function(){fbShow(ok,my)},window.__L34FAST?20:ok?500:700)}
 /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光；預設 唸 1 次＋〔🔁 唸 2 次〕（score/_kw.js）*/
@@ -615,7 +619,7 @@ function rec(){try{if(!CFG.set||typeof scQAdd!=='function'||typeof scLive!=='fun
   scQAdd({id:SCID,set:CFG.set,name:CFG.kn+(G.rn>1?'・🔁 第 '+G.rn+' 次 10 題':''),m:G.rec.length>10?'g':'q',qs:G.rec,raw:Math.round(G.ok/Math.max(1,G.rec.length)*100),fix:0,mp:0,mw:0,sec:Math.round((Date.now()-(G.t0||Date.now()))/1000),src:/[?&]home/.test(location.search)?'home':'school',dev:typeof SCDEV!=='undefined'?SCDEV:'',u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});if(window.__L34REC)window.__L34REC.push(CFG.set)}catch(e){}}
 function end(){hush();rec();try{localStorage.removeItem(RUNK)}catch(e){}resumeBtn();show('end');var n=G.Q.length,p=Math.round(G.ok/n*100);
   if(!G.rdone){G.rdone=1;try{RND.done(G.rt||rndT(G.live),typeof SCID!=='undefined'&&SCID?SCID:'',{s:p,ok:G.ok,n:n},G.wrong.map(function(k){return G.Q[k].slice(0,2)}))}catch(e){}}
-  [].forEach.call(document.querySelectorAll('#end .rndh'),function(e){e.remove()});if(G.rn>1)$('#res').insertAdjacentHTML('beforebegin',RND.head(G.rn,G.pv,p));$('#res').textContent='答對 '+G.ok+' ／ '+n+' 題　⭐ '+G.sc+' 分';$('#stars').textContent=p>=90?'⭐⭐⭐':p>=70?'⭐⭐':'⭐';
+  [].forEach.call(document.querySelectorAll('#end .rndh'),function(e){e.remove()});if(G.rn>1)$('#res').insertAdjacentHTML('beforebegin',RND.head(G.rn,G.pv,p));$('#res').textContent='答對 '+(Math.round(G.ok*10)/10)+' ／ '+n+' 題　⭐ '+G.sc+' 分';$('#stars').textContent=p>=90?'⭐⭐⭐':p>=70?'⭐⭐':'⭐';
   var best=lsg('l34best_'+CFG.id)||0;if(G.sc>best)lss('l34best_'+CFG.id,G.sc);
   var W=G.wrong.map(function(k){var x=G.Q[k];return QB[x[0]][x[1]]});$('#endNote').textContent=W.length?'📒 錯題 總複習：每 一題 按 🔊 聽完，才 能 再 玩 一次':'🏆 全部 答對！太 厲害 了！';
   $('#wl').innerHTML=W.map(function(q,i){return '<div data-k="'+i+'"><button>🔊</button><b>'+esc(q.fe)+'</b><i>'+esc(q.fz)+'</i></div>'}).join('');

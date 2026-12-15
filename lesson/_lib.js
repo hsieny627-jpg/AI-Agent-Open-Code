@@ -76,7 +76,7 @@ module.exports = function (GL, HL) {
     /* 2026-12-10 第一百零二次（老師：字卡 功能 ＝ 每 個 字〔🔍〕）：跟 句型卡 一樣（第九十五次 E 乙）＝ 點 字 照舊 唸，字 右上角〔🔍〕才 打開 秒懂 頁（lesson/_wpzoom.js）*/
     const WPZ = require('./_wpzoom.js')([...WORDS], path.relative(o.dir, path.join(__dirname, '..', 'phonics', 'au')).split(path.sep).join('/') + '/', { sel: '#ani #card .w[data-w]:not(.pu):not(.ct)', w: 'function(t){var k=t.getAttribute("data-k");return k==="i"?"I":(t.getAttribute("data-w")||"")}' });
     const WPH = '<script>window.ZYMAP=' + J(ZYM) + ';</script>' + WPZ.HTML;
-    const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS + '\n' + require('../score/_why3.js').js + '\n' + require('../score/_round.js').js).replace('/*__CSS__*/', () => (o.css || '') + WPZ.CSS + require('../score/_round.js').css)
+    const html = tpl.replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS + '\n' + require('../score/_why3.js').js + '\n' + require('../score/_round.js').js + '\n' + require('../score/_capdot.js').js).replace('/*__CSS__*/', () => (o.css || '') + require('../score/_capdot.js').css + WPZ.CSS + require('../score/_round.js').css)
       .replace('/*__DATA__*/', 'var NOZH=' + J(Object.keys(GL).filter(k => GL[k] === '')) + ',CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
     fs.writeFileSync(path.join(o.dir, 'index.html'), require('./_wrongzoom.js').inject(html.replace('</body></html>', () => WPH + '</body></html>'), path.join(o.dir, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
     return { say: SAY.size };
