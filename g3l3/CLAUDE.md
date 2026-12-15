@@ -3,6 +3,15 @@
 > 2026-12-07 第七十八次 建立（老師：緊急，明天 早上 上課 用）。計畫＋清單 `g4l34/2026-12-07_第七十八次_計畫.md`。
 > 共用 引擎 `lesson/`（規則 `lesson/CLAUDE.md` 全部 適用）。網址 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/g3l3/
 
+## 2026-12-15 第一百一十九次 E（先讀）：主題 5 書寫 句子（老師 Q1 丙、Q2 甲、Q3 乙）— 計畫 `vs/2026-12-14_第一百一十八次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 題目（`g3l3/_basic.js` 主題 5 最後）| F ② 4 題 ✍️ 單字（She ___ tall.／I ___ short.／They ___ strong.／______ thin.＝He’s，`q.hw`）；G ③ 3 題 聽 了 寫 整句（I am tall.／We are tall.／She’s tall.，`q.hws`）；U ④ 2 題 看 中文＋圖、不唸，寫 整句（He is strong.／It’s cute.）|
+| 一回 25 題 | `QO[5]` 配額 P3 S3 L3 K3 D2 T2 F4 G3 U2 ＝ 25；題庫 保留 全部（34 題），書寫 9 題 固定 在 最後；新 題 接 在 題庫 最後 ＝ 舊 題號 不 變 |
+| 寫 整句（`lesson/_page.html` `hwsUI`）| 一個 字 一個 小 四線格（`data-n` ＝ 字母 數 ➜ 格子 寬）；每格 下面〔’〕（不 洩漏 哪 個 字 有 ’）；〔.〕〔?〕二選一；〔🧽 擦掉〕〔✔ 寫好了〕；電腦 每格 `hwSeg` 辨認 ➜ `CAPD.grade`；寫錯 ＝ `CAPD.show(...,{hw:1})` 手寫版 秒懂 動畫（四線格 大寫 碰 最上面 的 線、句點、〔.〕亮）➜ 綠底 答錯頁；筆畫 存 q[7]（`hwEnc7`）|
+| ⚔️ | `o` 選擇題（Q3 乙），`vs/t/?_l3b5.js` 自動 多 9 題 |
+| 量測 | `node g3l3/_verify_119e.js`（303：25 題、最後 9 題、格子 數、不 超出、按鈕 ≧ 48、看不到 答案、手寫版 動畫、3 秒、綠底、~c）、`node lesson/_verify.js g3l3/b5`（594）、`g3l3/_verify_117.js`、`_verify_119.js`、`score/_test.js`、`lesson/_verify.js g3l34／g4l34／review2` 全 0 失敗 |
+
 ## 2026-12-15 第一百一十九次（先讀）：大寫 開頭、句點 多 算 兩格＋iPad 鍵盤 秒懂 動畫 — 計畫 `vs/2026-12-14_第一百一十八次_計畫.md` 第十節
 | 項目 | 做法 |
 |---|---|

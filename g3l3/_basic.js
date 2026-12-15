@@ -130,6 +130,23 @@ module.exports = function (ctx) {
   [['meTall', 'I', 'tall', ['I am tall', 'i’m tall.', 'Im tall.']], ['strongG', 'she', 'strong', ['she’s strong.', 'She’s strong', 'Shes strong.']]]
     .forEach(([p, w, a, d]) => put('T', Object.assign({ ask: '⌨️ 聽 ➜ 打 出 整句', vask: '✍️ 聽 ➜ 選 寫 對 的 句子（大寫、’、句點）', pic: p, lis: shrt(w, a), typ: shrt(w, a), strict: 1, sec: 75, o: [shrt(w, a)].concat(d) },
       fb([R(shrtR(w, a))], zz(w, a), '第一個 字母 大寫、’ 不 能 忘、最後 句點', p))));
+  /* 2026-12-15 第一百一十九次 E（計畫 vs/2026-12-14_第一百一十八次_計畫.md 第四節 Q2 甲＋丙、第六節）：✍️ 書寫 句子（看不到 答案）
+   ② F 聽 整句 ➜ 句子 空 一個 字 ➜ 寫 那 個 字（4）③ G 聽 整句 ➜ 寫 整句（3）④ U 看 中文＋圖 ➜ 寫 英文 整句、不 唸（2）；只 在 一人 作答（⚔️ 用 o 選擇題，Q3 乙）。
+   整句 ＝ q.hws：大寫 開頭、句點 各 多 算 1 格（CAPD）。一回 照 QO 抽 25 題，書寫 句子 9 題 固定 在 最後。 */
+  [['she', 'tall', 'is', ['am', 'are', 'his']], ['I', 'short', 'am', ['is', 'are', 'an']], ['they', 'strong', 'are', ['is', 'am', 'art']]]
+    .forEach(([w, a, b, d]) => put('F', Object.assign({ ask: '✍️ 聽 ➜ 寫 出 空格 的 字', vask: '🎧 聽 ➜ 選 空格 的 字', lis: full(w, a), q: full(w, a).replace(' ' + b + ' ', ' ______ '), hw: b, sec: 60, o: [b].concat(d) },
+      fb([R(fullR(w, a))], zz(w, a), cap(w) + ' ➜ ' + b, null))));
+  put('F', Object.assign({ ask: '✍️ 聽 ➜ 寫 出 空格 的 字', vask: '🎧 聽 ➜ 選 空格 的 字', lis: shrt('he', 'thin'), q: '______ thin.', hw: 'He’s', sec: 60, o: ['He’s', 'His', 'She’s', 'Hes'] },
+    fb([R(shrtR('he', 'thin'))], zz('he', 'thin'), 'He’s ＝ He is（第一個 字母 大寫、’ 不 能 忘）')));
+  [[full('I', 'tall'), fullR('I', 'tall'), zz('I', 'tall'), ['I am tall', 'I is tall.', 'I am tell.']], [full('we', 'tall'), fullR('we', 'tall'), zz('we', 'tall'), ['we are tall.', 'We are tall', 'We is tall.']],
+   [shrt('she', 'tall'), shrtR('she', 'tall'), zz('she', 'tall'), ['she’s tall.', 'She’s tall', 'Shes tall.']]]
+    .forEach(([en, r, z, d]) => put('G', Object.assign({ ask: '✍️ 聽 ➜ 寫 出 整句', vask: '🎧 聽 ➜ 選 寫 對 的 句子（大寫、句點）', lis: en, hws: en, sec: 100, o: [en].concat(d) },
+      fb([R(r)], z, '第一個 字母 大寫、字 和 字 之間 空 一格、最後 句點'))));
+  [['strongB', full('he', 'strong'), fullR('he', 'strong'), zz('he', 'strong'), ['he is strong.', 'He is strong', 'He are strong.']],
+   ['itCute', shrt('it', 'cute'), shrtR('it', 'cute'), zz('it', 'cute'), ['it’s cute.', 'Its cute.', 'It’s cute']]]
+    .forEach(([p, en, r, z, d]) => put('U', Object.assign({ ask: '✍️ 看 中文＋圖 ➜ 寫 出 英文 整句', vask: '👀 看 中文＋圖 ➜ 選 英文 句子', pic: p, q: z, hws: en, sec: 110, o: [en].concat(d) },
+      fb([R(r)], z, '第一個 字母 大寫、最後 句點', p))));
+  const QO = { 5: { P: 3, S: 3, L: 3, K: 3, D: 2, T: 2, F: 4, G: 3, U: 2 } };
   /* ═══ 主題 6 🌟 統整（第三課 9＋第四課 9＋第一冊 5＋閱讀 2）═══ */
   cur = ALL[6];
   [['she', 'strong', ['strongG', 'strongB', 'thinG', 'theyStrong']], ['they', 'short', ['theyShort', 'shortB', 'theyTall', 'shortG']], ['I', 'thin', ['meThin', 'thinG', 'meTall', 'strongB']]]
@@ -161,10 +178,11 @@ module.exports = function (ctx) {
   put('Q', Object.assign({ ask: '📖 閱讀｜讀 短文 ➜ 回答', psg: PSG, q: 'Is Mia happy?', sec: 45, o: ['Yes, she is.', 'No, she isn’t.', 'Yes, he is.', 'Yes, I am.'] }, fb([R('Yes, {she} is.')], '是的，她 是。', 'This is Mia. … She’s happy. ➜ Yes, she is.')));
   /* ── 檢查（違反 ＝ build 失敗）── */
   const err = [];
-  TH.forEach(([n]) => { const Q = ALL[n].Q, c = Object.keys(Q).reduce((a, k) => a + Q[k].length, 0); if (c !== 25) err.push('主題 ' + n + ' 不是 25 題：' + c);
+  TH.forEach(([n]) => { const Q = ALL[n].Q, c = Object.keys(Q).reduce((a, k) => a + Q[k].length, 0); const qo = QO[n], qs = qo ? Object.keys(Q).reduce((a, k) => a + (qo[k] || 0), 0) : c; if (qs !== 25) err.push('主題 ' + n + ' 一回 不是 25 題：' + qs);
+    if (qo) Object.keys(Q).forEach(k => { if (!qo[k] || qo[k] > Q[k].length) err.push('主題 ' + n + ' 題型 ' + k + ' 配額 不對'); });
     Object.keys(Q).forEach(k => Q[k].forEach(q => { q.ty = k; if (!q.o || q.o.length < 3 || q.o.length > 4) err.push(n + k + ' 選項 數：' + JSON.stringify(q.o)); if (new Set(q.o).size !== q.o.length) err.push(n + k + ' 選項 重複：' + JSON.stringify(q.o));
       if (q.pics && q.o.some(o => !SC[o])) err.push(n + k + ' 沒有 圖：' + q.o.join(',')); if (q.pic && !SC[q.pic]) err.push(n + k + ' 沒有 圖：' + q.pic);
-      if (q.hw && q.o[0] !== q.hw) err.push(n + k + ' 手寫 答案 跟 選項 不一樣：' + q.hw);
+      if (q.hws && q.o[0] !== q.hws) err.push(n + k + ' 整句 手寫 答案 跟 選項 不一樣'); if (q.hw && q.o[0] !== q.hw) err.push(n + k + ' 手寫 答案 跟 選項 不一樣：' + q.hw);
       if (q.spc && q.spc.map(c => c[0]).join('') !== q.o[0]) err.push(n + k + ' 拼字 塊 不 等於 答案：' + q.o[0]);
       if (q.typ && q.o[0] !== q.typ) err.push(n + k + ' 打字 答案 跟 選項 不一樣');
       if (q.spk && q.o[0] !== q.spk) err.push(n + k + ' 錄音 句子 跟 選項 不一樣');
@@ -179,7 +197,7 @@ module.exports = function (ctx) {
     /* 先 把 已經 做好 的 語音 檔 抄 過來（檔名 ＝ 文字 的 雜湊，一樣 的 句子 不 重做）；沒 用 到 的 audio_pack 會 刪掉 */
     SRC.forEach(s => fs.readdirSync(s).filter(f => /\.mp3$/.test(f)).forEach(f => { const t = path.join(AD2, f); if (!fs.existsSync(t)) fs.copyFileSync(path.join(s, f), t); }));
     const L = ALL[n].L; W0.forEach(w => { try { L.row(w); } catch (e) { } });
-    const Q = ALL[n].Q, QUOTA = {}; Object.keys(Q).forEach(k => { QUOTA[k] = Q[k].length; });
+    const Q = ALL[n].Q, QUOTA = {}; Object.keys(Q).forEach(k => { QUOTA[k] = QO[n] ? QO[n][k] : Q[k].length; });
     const r = L.out({ dir, title: '三年級 第三課〔基本〕' + n + ' ' + nm, css: CSS, art: SC, artLabel: LB, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'), extraSay: SAY0,
       cfg: { id: 'g3l3b' + n, set: 'g3gm_l3-b' + n, anyG: 1, lset: 'l3b', lpk: n, inOrder: 1, kn: '📗 第三課〔基本〕' + n + ' ' + nm, home: '../b/index.html', top: '../../index.html', t1: '📗 第三課〔基本〕主題 ' + n, t2: nm, t3: sub, stuMin: 2,
         gameName: '25 題：先 選擇題（聽、看 圖、中文 ↔ 英文、拼字）➜ 最後 才 寫・第 2 次 以後 10 題（錯 的 先 出 類似 題）',
