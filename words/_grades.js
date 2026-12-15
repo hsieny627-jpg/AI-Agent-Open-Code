@@ -22,7 +22,9 @@ const GRADES = [
     { ic: '⚖️', l: '比較', s: 'I am／You are', b: [{ ic: '⚖️', t: '比較', href: G3D + 'compare.html' }] },
     { ic: '🎯', l: '暖身題', b: [{ ic: '🎯', t: '暖身 24 題', href: G3D + 'warmup.html' }] },
     { ic: '🎮', l: '複習遊戲', b: [{ ic: '🎮', t: '10 種遊戲', href: G3D + 'games.html' }] },
-    { ic: '🏠', l: '三年級複習', s: '在家複習', b: [{ ic: '🏠', t: '三年級複習', href: 'g3-review/index.html' }] }
+    { ic: '🏠', l: '三年級複習', s: '在家複習', b: [{ ic: '🏠', t: '三年級複習', href: 'g3-review/index.html' },
+      /* 2026-12-15 第一百一十九次 G：三年級 也 能 練 職業 單字（成績 進 老師看板〔💼 職業 成績〕）*/
+      { ic: '💼', t: '職業單字', href: 'https://hsieny627-jpg.github.io/English-Jobs-New/index.html' }] }
   ] },
   { g: '四年級', home: 'sentences/index.html', rows: [
     { ic: '👪', l: 'Unit 1　家人', s: 'Who’s he?', b: [

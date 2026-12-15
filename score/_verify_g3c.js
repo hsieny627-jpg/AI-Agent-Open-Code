@@ -87,7 +87,7 @@ async function teacher(br, vp) {
     return { r1: rows.find(r => r[0] === '01'), r2: rows.find(r => r[0] === '02'), an: document.querySelectorAll('.xan>div').length, wq: document.querySelectorAll('.wq[data-qx]').length, h: [].map.call(document.querySelectorAll('.xh'), x => x.textContent).join('|'),
       sm: [].filter.call(document.querySelectorAll('#pane .xan *, #pane .xh, #pane .wq b'), x => x.getBoundingClientRect().width && parseFloat(getComputedStyle(x).fontSize) < 17).length, ox: document.documentElement.scrollWidth - innerWidth }; });
   if (!x3.r1 || x3.r1[2] !== '96' || !x3.r2 || x3.r2[4] !== '80' || !x3.an || x3.wq < 5 || !/學生 成績/.test(x3.h) || !/錯題 分析/.test(x3.h) || !/錯題 排行榜/.test(x3.h) || x3.sm || x3.ox > 1) e.push('〔期中 挑戰〕不對 ' + JSON.stringify(x3).slice(0, 300));
-  n++; await p.click('.wq[data-qx]'); await p.waitForTimeout(300); const md = await p.evaluate(() => ({ on: document.getElementById('modal').classList.contains('on'), o: document.querySelectorAll('#mbox .opt').length, sh: !!document.getElementById('sh') }));
+  n++; await p.click('.wq[data-qx]', { position: { x: 12, y: 12 } }); await p.waitForTimeout(300); const md = await p.evaluate(() => ({ on: document.getElementById('modal').classList.contains('on'), o: document.querySelectorAll('#mbox .opt').length, sh: !!document.getElementById('sh') }));
   if (!md.on || md.o < 2 || !md.sh) e.push('〔期中 挑戰〕錯題 詳解 打不開 ' + JSON.stringify(md));
   await p.click('#mx').catch(() => {}); await p.waitForTimeout(150);
   /* 🏠 25 題 闖關（h25）：01 號 最近 92、最高 92、做 了 2 次；有〔📱 QR〕、〔⬇ 下載 Excel〕*/
@@ -101,7 +101,7 @@ async function teacher(br, vp) {
     await p.click('[data-h5p="30401"]'); await p.waitForTimeout(400);
     const d1 = await p.evaluate(() => ({ lv: document.querySelectorAll('.h5lv>div').length, q: document.querySelectorAll('.h5q').length, no: document.querySelectorAll('.h5q.no').length, ow: document.documentElement.scrollWidth > innerWidth + 1 }));
     if (!d1.lv || d1.q !== 25 || d1.no !== 2 || d1.ow) e.push('〔🔍 看 每一題〕不對：' + JSON.stringify(d1));
-    await p.click('.h5q.no'); await p.waitForTimeout(400); if (!(await p.evaluate(() => !!document.querySelector('#modal.on')))) e.push('點 一題 沒有 詳解');
+    await p.click('.h5q.no', { position: { x: 12, y: 12 } }); await p.waitForTimeout(400); if (!(await p.evaluate(() => !!document.querySelector('#modal.on')))) e.push('點 一題 沒有 詳解');
     await p.evaluate(() => { const m = document.getElementById('modal'); const x = m && m.querySelector('#mx,.x'); if (x) x.click(); if (m) m.classList.remove('on'); }); await p.waitForTimeout(200); }
   n++; await p.evaluate(() => { window.LASTXLSX = null; }); await p.click('[data-crdl]'); await p.waitForTimeout(400); if (!(await p.evaluate(() => window.LASTXLSX && window.LASTXLSX.length > 200))) e.push('〔⬇ 下載 Excel〕沒有 下載');
   n++; if (SC.cat('g3gm_g3m-q1').k !== 'g3c' || SC.cat('g3gm_c2-q10').k !== 'g3c' || SC.cat('g4gm_mt-m1').k !== 'mt') e.push('類別 不對');
