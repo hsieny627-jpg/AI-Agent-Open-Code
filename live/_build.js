@@ -140,3 +140,5 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), require('../lesson/_wrongzo
 if (!fs.existsSync(path.join(__dirname, 'fb.js'))) fs.writeFileSync(path.join(__dirname, 'fb.js'), "/* live/fb.js — ⚡ 現場任務的 Firebase Realtime Database 網址（老師照大字版 live/setup.html 做好，把網址交給 Claude 貼在兩個引號中間）\n * 空白 ＝ 現場任務關著。這裡只放網址，沒有密碼、沒有姓名。 */\nwindow.LIVE_DB = '';\n");
 require('./_setup_page.js');
 console.log('live ok：題目 三年級 ' + QB.LIST[3].length + ' 組、四年級 ' + QB.LIST[4].length + ' 組；挑戰題 ' + CHAL[3].sp.length + '／' + CHAL[4].sp.length + ' 字；大螢幕 ' + Math.round(host.length / 1024) + ' KB、平板 ' + Math.round(stu.length / 1024) + ' KB');
+
+require('./_prog_page.js');   /* 2026-12-15 第一百一十九次：🚀 進步 之星 怎麼 算 秒懂 動畫 ➜ live/prog.html */

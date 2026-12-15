@@ -151,7 +151,7 @@ function mkQ(){var all=LV.shuf(selQs()),C=CHAL[H.qg]||{sp:[],or:[]},sp=LV.shuf(C
   return Q}
 function sent(s){return String(s.a).split('|').join(' ').replace(/ (’|')/g,'$1')+(s.p||'')}
 function mkRoom(){var m=$('#mkm');if(!H.cls){m.textContent='① 請選 哪一班';return}if(!selQs().length){m.textContent='③ 請選 題目';return}
-  H.Q=mkQ();H.n=H.Q.length;H.code=LV.room(H.cls);H.g=H.cls.charAt(0)==='3'?3:4;H.ver=Date.now();m.textContent='⏳ 建立 遊戲 中…';
+  H.Q=mkQ();H.n=H.Q.length;H.code=LV.room(H.cls);if(typeof crHFetch==='function')crHFetch(H.code);H.g=H.cls.charAt(0)==='3'?3:4;H.ver=Date.now();m.textContent='⏳ 建立 遊戲 中…';
   /* 每一班 固定 一個（0＋班級）：清掉 上一場（答案、干擾、獎勵…），**留著 p**（已經 登入 等著 的 學生） */
   H.m={v:3,g:H.qg,cls:H.cls,game:H.game,n:H.n,int:H.int,x15:H.x15,phase:'lobby',made:Date.now()};
   LDB.must('PATCH',R(),{m:H.m,v:++H.ver,a:null,rw:null,xt:null,ch:null},6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}lobby()})}
@@ -271,7 +271,7 @@ function drawLB(){var el=$('#lb');var R0=H.rk0||[],R1=rank().slice(0,10),P=lvPro
   el.innerHTML='<div class="lbt">🏆 全班 前 10 名　<small>第 '+(H.qi+1)+' ／ '+H.n+' 題 以後</small></div><div class="vsw2 lvw2"><div class="vsl">'+R1.map(function(x,i){var was=R0.indexOf(x.id),dy=(was<0?10:Math.min(10,was))-i;
     return '<div class="lbr'+(i===0?' top':'')+'" style="--dy:'+dy+'"><b class="lbn">'+(i+1)+'</b>'+heroI(x.id,'lbi')+'<span class="lbs">'+nmI(x.id)+' '+tbI(x.id)+'</span>'+(dy>0?'<i class="up">▲ '+dy+'</i>':'')+
       ((H.st[x.id]||0)>=2?'<i class="fire">🔥 連對 '+H.st[x.id]+'</i>':'')+'<em>'+(x.v||0).toLocaleString()+'</em></div>'}).join('')+'</div>'+
-    '<div class="vsr"><div class="vsh pg">🚀 進步 排行榜 <small>前 5 名・跟 最近 的 自己 比</small></div><div class="crpg">'+(P.length?P.map(function(o,i){return '<div class="vsg'+(i===0?' g1':'')+'"><span class="vsgr">'+(i+1)+'</span>'+heroI(o.id,'crhim')+'<span class="vsgn">'+nmI(o.id)+'<small>💯 '+o.a+' 分</small></span><b class="vsgp">📈 ＋'+o.p+'</b></div>'}).join('')
+    '<div class="vsr"><div class="vsh pg">🚀 進步 排行榜 <small>前 5 名・跟 最近 的 自己 比</small><a class="pgq" href="prog.html" target="_blank">❓ 怎麼 算</a></div><div class="crpg">'+(P.length?P.map(function(o,i){return '<div class="vsg'+(i===0?' g1':'')+'"><span class="vsgr">'+(i+1)+'</span>'+heroI(o.id,'crhim')+'<span class="vsgn">'+nmI(o.id)+'<small>💯 '+o.a+' 分</small></span><b class="vsgp">📈 ＋'+o.p+'</b></div>'}).join('')
       :'<div class="vsge">🌱 第 5 題 以後，以前 玩過 的 人 進步 了 就 會 出現 在 這裡</div>')+'</div></div></div>'}
 /* ⚔ 戰力階級 徽章（2026-10-20 第十五次）：學生 平板 送來 的 tr */
 function tbI(id){var p=H.P[id]||{};return p.tr&&typeof RPFX!=='undefined'?RPFX.tb(p.tr):''}
