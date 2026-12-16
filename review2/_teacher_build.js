@@ -50,7 +50,7 @@ table{border-collapse:collapse;width:100%;font-size:18px}th,td{border-bottom:1px
 </style></head><body>
 <script src="../live/fb.js"></script><script src="../score/url.js"></script>
 <script>${LDB}</script>
-<div class="top"><h1>🐾 Review 2 老師 專區</h1><span class="cls" id="cls"></span><button class="tb" id="nmb" onclick="names(1)">🔑 顯示 姓名</button><a href="result.html" target="_blank">📊 前後測＋問卷 分析</a><a href="../teacher/index.html">⬅ 老師看板</a></div>
+<div class="top"><h1>🐾 Review 2 老師 專區</h1><span class="cls" id="cls"></span><button class="tb" id="nmb" onclick="names(1)">🔑 顯示 姓名</button><a class="tb" href="qr.html" target="_blank" style="text-decoration:none">📱 QR＋複製 網址</a><a href="result.html" target="_blank">📊 前後測＋問卷 分析</a><a href="../teacher/index.html">⬅ 老師看板</a></div>
 <div class="wrap"><div class="note" id="st">📶 讀取 中…</div><div class="kp" id="kp"></div><div class="home" id="home"></div><div class="grid" id="grid"></div><div class="gal" id="gal"></div></div>
 <div class="ov" id="ov"><div class="dlg"><button class="x" onclick="closeD()">✕</button><div id="dd"></div></div></div>
 <script>var PH=${JSON.stringify(PH)},ZH=${JSON.stringify(ZH)},FXL=${JSON.stringify(FXL)},LK=${JSON.stringify(ART.LK)},CN=${JSON.stringify(ART.CN)},COL=${JSON.stringify(ART.COL)};</script>

@@ -16,6 +16,8 @@ const DATA = [
     { ic: '📘', nm: 'Review 1', it: [['💬', '句型', 'sentences/review1.html'], ['🃏', '單字', 'review1/index.html'], ['🕹️', '遊戲', 'review1/games.html'], ['🌍', '別的 國家 怎麼 說', 'sentences/world.html']] },
     /* 2026-12-13 第一百一十四次 老師（甲）：Review 2 先 隱藏 ➜ 總首頁 拿掉（第八十三次 放 的 🐾 Review 2 資料夾）。重新 開放 ＝ 把 下面 這 一行 放回來：
     { ic: '🐾', nm: 'Review 2', it: [['🐾', 'Review 2 About My Pet', 'review2/index.html']] }, */
+    /* 2026-12-16 第一百二十一次（老師：Review 2 的 一秒 QR＋一鍵 複製 放 老師 總首頁）；學生 點 進去 ＝ 沒 開放 的 班 還是 鎖著 */
+    { ic: '🐾', nm: 'Review 2', it: [['📱', '老師：QR＋一鍵 複製 網址', 'review2/qr.html'], ['🐾', 'Review 2 任務 地圖（About My Pet）', 'review2/index.html'], ['👩‍🏫', '老師 專區（🔓 開放、作品）', 'review2/teacher.html']] },
     { ic: '🏠', nm: '在家 複習', it: [['🏠', '四年級 在家 複習', 'g4-review/index.html']] }] },
   { k: 'ph', ic: '🔤', nm: '自然 發音', col: '#39D98A', fd: [
     { ic: '🔤', nm: '字母 和 聲音', it: [['🃏', 'CVC 字卡', 'phonics/index.html'], ['🔤', '44 音 字卡', 'phonics/sounds.html']] },

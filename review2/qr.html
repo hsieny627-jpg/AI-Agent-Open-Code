@@ -22,7 +22,7 @@ h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
 .wrap{padding:84px clamp(12px,3vw,40px) 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;width:min(100%,1300px)}
 .c{background:#141C3F;border:3px solid #3A4A86;border-radius:26px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.c.k1{border-color:#FFD54A}.c.k2{border-color:#2BCB6C}
+.c.k0{border-color:#FF9A3C;box-shadow:0 0 24px rgba(255,154,60,.5)}.c.k1{border-color:#FFD54A}.c.k2{border-color:#2BCB6C}
 .c h2{font-size:clamp(24px,3.3vh,32px)}
 .c .how{font-size:clamp(18px,2.4vh,23px);color:#BFD3FF;font-weight:800;text-align:center;line-height:1.4}
 .qr{width:min(100%,340px);aspect-ratio:1;background:#fff;border-radius:18px;padding:10px;cursor:zoom-in}
@@ -47,12 +47,12 @@ h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
 var PRE=localStorage.getItem('r2qrpre')!=='0';
 function abs(p){return location.href.replace(/[^/]*([?#].*)?$/,'')+p}
 function svg(u){try{var c=qrcode(0,'M');c.addData(u);c.make();return c.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){return 'QR Code 做不出來'}}
-var G=[['k1','✍️ 寫 寵物 短文','story.html','掃 ➜ 打 5 碼 ➜ 一個人／兩人 一組 寫 短文、打字、錄音、作品牆'],['k2','📝 後測＋英文 心情 問卷','test.html?f=post','寫完 短文 會 自動 帶 去；這 個 QR ＝ 沒有 寫 短文 的 人 補 做 用（約 12 分鐘）']];
-function draw(){document.getElementById('cards').innerHTML=G.map(function(g,i){var u=abs(g[2]+(i===0&&PRE?'?pre=1':''));
- return '<div class="c '+g[0]+'"><h2>'+g[1]+'</h2><div class="how">'+g[3]+'</div>'+(i===0?'<label class="sw"><input type="checkbox" id="pre" '+(PRE?'checked':'')+' onchange="PRE=this.checked;localStorage.setItem(\'r2qrpre\',PRE?\'1\':\'0\');draw()"> 🌟 第一次 進來 先 做 😊 問卷＋🎯 前測<br><small style="color:#BFD3FF">（打勾 ＝ 自動；不 打勾 ＝ 直接 寫 短文）</small></label>':'')+
+var G=[['k0','🗺 任務 地圖（學生 只 要 掃 這 一個）','index.html','掃 ➜ 打 5 碼（不用 密碼）➜ 地圖 一步 一步 帶：🎬 看懂 短文 ➜ ✍️ 寫 ➜ 🏅 背 ➜ 🎮 25 題 ➜ 😊 問卷 ➜ 🚀 第二篇'],['k1','✍️ 寫 寵物 短文','story.html','掃 ➜ 打 5 碼 ➜ 一個人／兩人 一組 寫 短文、打字、錄音、作品牆'],['k2','📝 後測＋英文 心情 問卷','test.html?f=post','寫完 短文 會 自動 帶 去；這 個 QR ＝ 沒有 寫 短文 的 人 補 做 用（約 12 分鐘）']];
+function draw(){document.getElementById('cards').innerHTML=G.map(function(g,i){var u=abs(g[2]+(i===1&&PRE?'?pre=1':''));
+ return '<div class="c '+g[0]+'"><h2>'+g[1]+'</h2><div class="how">'+g[3]+'</div>'+(i===1?'<label class="sw"><input type="checkbox" id="pre" '+(PRE?'checked':'')+' onchange="PRE=this.checked;localStorage.setItem(\'r2qrpre\',PRE?\'1\':\'0\');draw()"> 🌟 第一次 進來 先 做 😊 問卷＋🎯 前測<br><small style="color:#BFD3FF">（打勾 ＝ 自動；不 打勾 ＝ 直接 寫 短文）</small></label>':'')+
  '<div class="qr" data-i="'+i+'">'+svg(u)+'</div><div class="u">'+u+'</div><div class="b"><button data-u="'+u+'">📋 複製 網址</button><button data-i="'+i+'">🔍 放大</button><a class="go" href="'+u+'">▶ 打開</a></div></div>'}).join('')}
 draw();
 document.addEventListener('click',function(e){var b=e.target.closest('[data-u]');if(b&&b.tagName==='BUTTON'){var u=b.getAttribute('data-u'),t=b.textContent,d=function(){b.textContent='✅ 複製 好 了';setTimeout(function(){b.textContent=t},1500)};
   if(navigator.clipboard)navigator.clipboard.writeText(u).then(d,function(){prompt('複製 這 個 網址',u)});else prompt('複製 這 個 網址',u);return}
- var q=e.target.closest('[data-i]');if(q&&!q.closest('.full')){var i=+q.getAttribute('data-i'),g=G[i],u=abs(g[2]+(i===0&&PRE?'?pre=1':''));document.getElementById('ft').textContent=g[1];document.getElementById('fq').innerHTML=svg(u);document.getElementById('fu').textContent=u;document.getElementById('full').classList.add('on')}});
+ var q=e.target.closest('[data-i]');if(q&&!q.closest('.full')){var i=+q.getAttribute('data-i'),g=G[i],u=abs(g[2]+(i===1&&PRE?'?pre=1':''));document.getElementById('ft').textContent=g[1];document.getElementById('fq').innerHTML=svg(u);document.getElementById('fu').textContent=u;document.getElementById('full').classList.add('on')}});
 </script></body></html>
