@@ -56,6 +56,10 @@ function ask(){var it=IT[S.q],k=it.k;
 function fin(){var r={t:Date.now(),id:S.id,b:S.b,a:S.a};A.innerHTML='<div class="done">🎉 做完 了！謝謝 你</div><div class="sub" id="st">📮 送出 中…</div><button class="mega" id="nx">➡ 換 下一位</button>';
  $('#nx').onclick=function(){S={id:'',q:0,b:{},a:{},step:'b'};intro()};
  if(window.LDB&&LDB.on())LDB.must('PUT','rooms/9'+S.id.slice(0,3)+'/r2rt/'+S.id,r).then(function(ok){var e=$('#st');if(e)e.textContent=ok?'✅ 老師 收到 了':'📶 沒有 送到，請 告訴 老師'});else $('#st').textContent='📶 沒有 網路，請 告訴 老師'}
+/* 第一百二十一次：任務 地圖 帶 號碼 進來（?id=41012&back=1）＝ 不用 再 打 號碼；做完 記 r2rt:號碼 ➜〔🗺 回 任務 地圖〕*/
+var QID=(location.search.match(/[?&]id=(4\\d{4})/)||[])[1]||'',QBK=/[?&]back=1/.test(location.search);
+if(QID){var _idp=idp;idp=function(){S.id=QID;A.innerHTML='<div class="sub msg">⏳</div>';chk()}}
+var _fin=fin;fin=function(){var id=S.id;_fin();try{localStorage.setItem('r2rt:'+id,String(Date.now()))}catch(e){}if(QBK){var n=$('#nx');n.textContent='🗺 回 任務 地圖 ➜';n.onclick=function(){location.href='index.html'}}};
 window.__RT={IT:IT,S:S};intro();
 </script></body></html>`;
 fs.writeFileSync(path.join(D, 'retro.html'), html);

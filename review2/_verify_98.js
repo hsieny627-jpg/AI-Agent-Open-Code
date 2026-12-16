@@ -22,18 +22,16 @@ const U = 'file://' + __dirname + '/';
     ok(!x.x85, w + ' 問卷 出現 了'); ok(x.wall !== false, w + ' r2Wall 沒有 直接 到 作品牆');
     /* 沒 看完 動畫 ➜ 大 卡 */
     await p.goto(U + 'story.html'); await p.waitForTimeout(400);
-    const c = await p.evaluate(() => { localStorage.removeItem('r2ss_seen'); ST.mode = 1; ST.ids = ['40230']; pickGo(); const o = document.getElementById('r2ani98'), bt = document.getElementById('r2ani98go'); const r = bt && bt.getBoundingClientRect();
+    const c = await p.evaluate(() => { localStorage.removeItem('r2ss_seen'); localStorage.removeItem('r2how_seen'); ST.mode = 1; ST.ids = ['40230']; pickGo(); const o = document.getElementById('r2ani98'), bt = document.getElementById('r2ani98go'); const r = bt && bt.getBoundingClientRect();
       return { card: !!o, pick: !!document.querySelector('#pick.on'), h: r ? r.height : 0, out: r ? (r.bottom > innerHeight || r.right > innerWidth) : 1, tx: o ? o.innerText : '' }; });
     ok(c.card && !c.pick, w + ' 沒 看完 動畫 卻 可以 寫 ' + JSON.stringify(c));
-    ok(c.h >= 64 && !c.out && /先 看 動畫/.test(c.tx), w + ' 大 卡 按鈕 ' + JSON.stringify(c));
+    ok(c.h >= 64 && !c.out && /先 看懂 短文/.test(c.tx), w + ' 大 卡 按鈕 ' + JSON.stringify(c));
     await p.click('#r2ani98go'); await p.waitForTimeout(600);
-    ok(/secret\.html\?ani=1&back=1/.test(p.url()), w + ' 沒 去 動畫 ' + p.url());
-    const s = await p.evaluate(() => { const hh = document.getElementById('aH'); return { hide: !hh || getComputedStyle(hh).display === 'none', res: sessionStorage.getItem('r2res') }; });
-    ok(s.hide, w + ' 動畫 頁 選單 沒 藏（可以 跳過）'); ok(/40230/.test(s.res || ''), w + ' 沒 記 住 號碼 ' + s.res);
-    const s12 = await p.evaluate(() => { SSscene(11); return document.getElementById('aN').textContent; });
-    ok(/回去 寫 短文/.test(s12), w + ' 第 12 段 按鈕 ' + s12);
-    /* 看完 ➜ 回去 ➜ 選 單字 */
-    await p.evaluate(() => { const o = {}; for (let i = 1; i <= 13; i++) o['s' + i] = 1; localStorage.setItem('r2ss_seen', JSON.stringify(o)); const n = document.getElementById('aN'); n.disabled = false; n.click(); });
+    /* 第一百二十一次：寫 短文 前 的 動畫 換成 🎬 看懂 短文（how.html?back=1，約 3 分鐘）；看完 ➜ story.html?res=1 */
+    ok(/how\.html\?back=1/.test(p.url()), w + ' 沒 去 動畫 ' + p.url());
+    const s = await p.evaluate(() => ({ res: sessionStorage.getItem('r2res'), st: !!document.querySelector('#hstage .hhd') }));
+    ok(s.st, w + ' 動畫 頁 沒 畫 出來'); ok(/40230/.test(s.res || ''), w + ' 沒 記 住 號碼 ' + s.res);
+    await p.evaluate(() => { localStorage.setItem('r2how_seen', '1'); location.href = 'story.html?res=1'; });
     await p.waitForTimeout(900);
     ok(/story\.html\?res=1/.test(p.url()), w + ' 沒 回 寫 短文 ' + p.url());
     const back = await p.evaluate(() => ({ card: !!document.getElementById('r2ani98'), ids: (ST.ids || []).join() }));

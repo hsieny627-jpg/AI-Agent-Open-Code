@@ -215,13 +215,23 @@ function fxDone() { if (FXS.stop) { FXS.stop(); FXS.stop = null; } ST.fx = FXS.k
  * 看完 第 12 段 ➜〔✍️ 回去 寫 短文〕➜ story.html?res=1（r2res 記 住 一人／兩人、號碼，接著 選 單字）。 */
 function r2AniOk() { var o = {}; try { o = JSON.parse(localStorage.getItem('r2ss_seen') || '{}') || {}; } catch (e) {} for (var i = 1; i <= 12; i++) if (!o['s' + i]) return false; return true; }
 var _pickGo98 = window.pickGo;
+/* 2026-12-16 第一百二十一次（老師：🧩 12 段 太 長、學生 不 耐煩 ➜ 換成 🎬 看懂 短文 how.html 約 3 分鐘；第二次 寫 可以 選 要不要 看）
+ * 看過（r2how_seen，或 以前 看完 🧩 12 段）＝ 直接 選 單字，上面 多 一顆〔🎬 再 看 一次〕；how.html 選 的 字（r2pre，3 小時 內）先 幫 他 選好，可以 改。 */
+function r2HowOk() { try { return localStorage.getItem('r2how_seen') === '1'; } catch (e) { return false; } }
 window.pickGo = function () { var me = this, a = arguments;
-  if (!window.R2TOFF || r2AniOk() || window.__R2ANIOK) return _pickGo98.apply(me, a);
+  if (r2HowOk() || r2AniOk() || window.__R2ANIOK) {
+    try { if (!/[?&]adv=1/.test(location.search) && !window.__r2preUsed) { window.__r2preUsed = 1; var p = JSON.parse(localStorage.getItem('r2pre') || 'null');
+      if (p && p.ch && Date.now() - p.t < 108e5 && !ST.ch.pet) ['pet', 'sx', 'nm', 'pnm', 'col', 'lk', 'cn'].forEach(function (k) { if (p.ch[k]) ST.ch[k] = p.ch[k]; }); } } catch (e) {}
+    var r = _pickGo98.apply(me, a);
+    try { if (!window.__R2ANIOK && !document.getElementById('r2howagain')) { var w = document.getElementById('pwho'); if (w) { var b = document.createElement('button'); b.id = 'r2howagain'; b.textContent = '🎬 再 看 一次 怎麼 寫';
+      b.setAttribute('style', 'font:inherit;font-size:clamp(18px,2.4vh,22px);font-weight:900;min-height:52px;margin:4px 8px;padding:4px 18px;border-radius:999px;border:2px solid #B98CFF;background:#2A1F55;color:#fff;cursor:pointer');
+      b.onclick = function () { try { sessionStorage.setItem('r2res', JSON.stringify({ mode: ST.mode, ids: ST.ids })); } catch (e) {} location.href = 'how.html?back=1'; }; w.parentNode.insertBefore(b, w.nextSibling); } } } catch (e) {}
+    return r; }
   try { sessionStorage.setItem('r2res', JSON.stringify({ mode: ST.mode, ids: ST.ids })); } catch (e) {}
   if (document.getElementById('r2ani98')) return; var o = document.createElement('div'); o.id = 'r2ani98';
   o.setAttribute('style', 'position:fixed;inset:0;z-index:95;background:rgba(5,8,20,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;text-align:center;color:#fff;font-family:inherit');
-  o.innerHTML = '<div style="font-size:clamp(36px,6.4vh,60px);font-weight:900;color:#FFE38A">🎬 先 看 動畫</div>' +
-    '<div style="font-size:clamp(24px,3.6vh,34px);font-weight:900;line-height:1.6">寫 短文 以前，先 看 <b style="color:#C9A8FF">🧩 句子 的 秘密</b><br>看完 就 知道 句子 怎麼 寫 才 對</div>' +
-    '<div style="font-size:clamp(20px,2.8vh,26px);color:#BFD3FF">看完 自動 回來 寫 ✍️</div>' +
-    '<button id="r2ani98go" style="font:inherit;font-size:clamp(28px,4.2vh,38px);font-weight:900;min-height:84px;padding:10px 40px;border-radius:999px;border:0;background:linear-gradient(180deg,#B98CFF,#7B4BE0);color:#fff;box-shadow:0 0 30px rgba(185,140,255,.6)">▶ 先 看 動畫</button>';
-  document.body.appendChild(o); document.getElementById('r2ani98go').onclick = function () { location.href = 'secret.html?ani=1&back=1'; }; };
+  o.innerHTML = '<div style="font-size:clamp(36px,6.4vh,60px);font-weight:900;color:#FFE38A">🎬 先 看懂 短文</div>' +
+    '<div style="font-size:clamp(24px,3.6vh,34px);font-weight:900;line-height:1.6">6 句 話，一句 一句 教 你 <b style="color:#C9A8FF">怎麼 寫</b><br>看完 你 就 會 自己 造句</div>' +
+    '<div style="font-size:clamp(20px,2.8vh,26px);color:#BFD3FF">⏱ 約 3 分鐘｜看完 自動 回來 寫 ✍️</div>' +
+    '<button id="r2ani98go" style="font:inherit;font-size:clamp(28px,4.2vh,38px);font-weight:900;min-height:84px;padding:10px 40px;border-radius:999px;border:0;background:linear-gradient(180deg,#B98CFF,#7B4BE0);color:#fff;box-shadow:0 0 30px rgba(185,140,255,.6)">▶ 開始 看</button>';
+  document.body.appendChild(o); document.getElementById('r2ani98go').onclick = function () { location.href = 'how.html?back=1'; }; };

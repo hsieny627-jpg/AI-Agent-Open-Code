@@ -1,0 +1,109 @@
+/* review2/_map121.js — 2026-12-16 第一百二十一次：🗺 任務 地圖（R2M）。只寫 ES5。放 在 大廳 index.html、how.html、story.html。
+ * 老師：「幫助 學生 秒懂 任務 進行 的 整體 地圖：現在 要 點 什麼、現在 要 學 什麼。做完 現在 的 任務，立刻 解鎖 下一個 任務 的 按鈕。」
+ * 一步 一步：（🧪 pp 班 才 有：📝 前測）➜ ① 🎬 看懂 短文 ➜ ② ✍️ 寫 短文 ➜ ③ 🏅 背 短文 ➜ ④ 🎮 複習＋25 題 ➜ ⑤ 😊 問卷 ➜ ⑥ 🚀 進階 第二篇
+ * 「做完 了 沒」全部 從 原本 就 有 的 紀錄 算（不 另外 存 一份）：
+ *   how ＝ r2how_seen 或 已經 寫過 短文；st ＝ r2st:號碼（Firebase r2d/號碼）；rc ＝ r2rc:號碼.d1 或 按 了〔⏭ 下次 再 背〕或 沒有 麥克風；
+ *   x25 ＝ r2x:號碼（Firebase r2x）；q ＝ rt 班 r2rt:號碼（Firebase r2rt）／pp 班 r2t2:post:號碼；adv ＝ 送出 第 2 篇（r2stn:號碼 ≧ 2；Firebase r2d 有 2 筆）。
+ * ➜ 12/16 已經 寫完 短文 的 學生（410）不用 重來，地圖 直接 停 在 他 的 下一步。
+ * 老師 電腦（t25ok）／量測（__R2OPEN）＝ 全部 解鎖、大廳 原本 的 按鈕 都 留著。 */
+(function () {
+  var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  var me = function () { var id = window.SCID; if (!/^\d{5}$/.test(String(id || ''))) { try { id = JSON.parse(ls('score_id_g4') || '""'); } catch (e) { id = ls('score_id_g4') || ''; } } return /^4\d{4}$/.test(String(id || '')) ? String(id) : ''; };
+  var tch = function () { try { if (window.__R2STU) return false; return !!window.__R2OPEN || +localStorage.getItem('t25ok') > Date.now(); } catch (e) { return false; } };
+  var mic = function () { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); } catch (e) { return false; } };
+  var pp = function () { return window.R2MODE === 'pp'; };
+  var j = function (k) { try { return JSON.parse(ls(k) || '{}') || {}; } catch (e) { return {}; } };
+  function st(id) { var s = {}; if (!id) return s;
+    s.st = !!(ls('r2st:' + id) || ls('r2my:' + id));
+    s.pre = !!ls('r2t2:pre:' + id) || s.st;
+    s.how = ls('r2how_seen') === '1' || s.st;
+    s.rc = !!j('r2rc:' + id).d1 || !!ls('r2m_skip:' + id) || !mic();
+    s.x25 = !!ls('r2x:' + id);
+    s.q = !!(pp() ? ls('r2t2:post:' + id) : ls('r2rt:' + id));
+    s.adv = +(ls('r2stn:' + id) || 0) >= 2;
+    return s; }
+  function steps(id) { var L = [];
+    if (pp()) L.push({ k: 'pre', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + id });
+    L.push({ k: 'how', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
+    L.push({ k: 'st', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1' });
+    L.push({ k: 'rc', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13', skip: 1 });
+    L.push({ k: 'x25', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25' });
+    L.push(pp() ? { k: 'q', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + id }
+      : { k: 'q', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id });
+    L.push({ k: 'adv', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1' });
+    return L; }
+  function cur(L, s) { for (var i = 0; i < L.length; i++) if (!s[L[i].k]) return i; return L.length; }
+  var CSS = '#r2map{width:min(100%,1000px);margin:8px auto;padding:12px 10px 14px;border-radius:26px;background:rgba(10,16,44,.82);border:3px solid #4C5FA5;color:#fff;font-family:inherit;text-align:center}' +
+    '#r2map .mh{font-size:clamp(22px,3.2vh,30px);font-weight:900;color:#FFE38A;margin-bottom:8px}#r2map .mh small{font-size:.72em;color:#CFE0FF;font-weight:700}' +
+    '.mrow{display:flex;align-items:stretch;justify-content:center;gap:4px}' +
+    '.mst{position:relative;flex:1 1 0;min-width:0;border-radius:18px;border:3px solid #3A4780;background:#141C40;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.55}' +
+    '.mst .n{font-size:15px;font-weight:900;background:#3A4780;color:#fff;border-radius:999px;min-width:26px;line-height:26px}' +
+    '.mst .i{font-size:clamp(28px,4.4vh,42px);line-height:1.1}.mst .t{font-size:clamp(16px,2.1vh,20px);font-weight:900;line-height:1.25}' +
+    '.mst.dn{opacity:1;border-color:#2BCB6C;background:#0F3322}.mst.dn .n{background:#2BCB6C;color:#05301A}' +
+    '.mst.now{opacity:1;border-color:#FFD54A;background:#3A2E0A;animation:mnow 1.1s ease-in-out infinite alternate;cursor:pointer}.mst.now .n{background:#FFD54A;color:#3A2600}' +
+    '.mst.now:after{content:"👆";position:absolute;bottom:-30px;left:50%;margin-left:-16px;font-size:30px;animation:mhand .7s ease-in-out infinite alternate}' +
+    '.mst.open{opacity:1;cursor:pointer}.mar{align-self:center;color:#7C8CC8;font-size:20px;font-weight:900;flex:0 0 auto}' +
+    '.mgo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:38px}' +
+    '.mgo a.big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:92px;width:min(100%,720px);border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(28px,4.2vh,42px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 8px 0 #9A6B00;padding:8px 20px;animation:mnow 1.1s ease-in-out infinite alternate}' +
+    '.mgo .sb{font-size:clamp(20px,2.7vh,26px);font-weight:800;color:#CFE0FF}.mgo .sk{min-height:52px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:19px;font-weight:800;padding:4px 20px;cursor:pointer}' +
+    '.mall{font-size:clamp(26px,3.8vh,36px);font-weight:900;color:#9BF5B8}' +
+    '.mmore{min-height:56px;margin:10px auto 0;display:block;border-radius:999px;border:2px solid #8FA4D8;background:#1C2650;color:#fff;font:inherit;font-size:20px;font-weight:900;padding:4px 24px;cursor:pointer}' +
+    'body.r2fold #lobby .r2x,body.r2fold #goSS,body.r2fold #goT,body.r2fold #goS,body.r2fold #goG,body.r2fold #goR{display:none!important}' +
+    '#r2cheer{position:fixed;inset:0;z-index:96;background:rgba(5,8,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#fff;font-family:inherit}' +
+    '#r2cheer .c1{font-size:clamp(34px,6vh,58px);font-weight:900;color:#9BF5B8;animation:mpop .6s both}#r2cheer .c2{font-size:clamp(24px,3.6vh,34px);font-weight:900;color:#FFE38A}' +
+    '#r2cheer .lk{font-size:clamp(60px,12vh,110px);animation:munlock 1.4s .3s both}' +
+    '#r2adv{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;background:#3A2E0A;border:3px solid #FFD54A;color:#FFE38A;border-radius:18px;padding:8px 18px;font-size:clamp(19px,2.6vh,24px);font-weight:900;text-align:center;max-width:94vw}' +
+    '@keyframes mnow{to{box-shadow:0 0 24px rgba(255,213,74,.85);transform:scale(1.03)}}@keyframes mhand{to{transform:translateY(-8px)}}@keyframes mpop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}' +
+    '@keyframes munlock{0%{transform:scale(.4) rotate(-20deg);opacity:0}50%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:none}}' +
+    '@media (max-width:900px){.mrow{flex-wrap:wrap;row-gap:38px}.mst{flex:1 1 28%}.mar{display:none}}';
+  var cssOn = 0; function css() { if (cssOn) return; cssOn = 1; var e = document.createElement('style'); e.textContent = CSS; document.head.appendChild(e); }
+  function html(id) { var L = steps(id), s = st(id), T = tch(), c = id ? cur(L, s) : 0, h = '';
+    h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '🔑 先 登入，才 知道 你 做到 哪裡') + '</small></div><div class="mrow">';
+    for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], cls = d ? 'dn' + (T || L[i].k === 'how' || L[i].k === 'st' || L[i].k === 'x25' || L[i].k === 'rc' ? ' open' : '') : (i === c && id ? 'now' : (T ? 'open' : ''));
+      h += (i ? '<span class="mar">➜</span>' : '') + '<div class="mst ' + cls + '" data-mk="' + L[i].k + '" data-go="' + L[i].go + '"><span class="n">' + (d ? '✔' : (cls ? i + 1 : '🔒')) + '</span><span class="i">' + L[i].ic + '</span><span class="t">' + L[i].t + '</span></div>'; }
+    h += '</div><div class="mgo">';
+    if (!id) h += '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>';
+    else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
+    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
+    h += '</div>'; return h; }
+  function go(k, url) { if (k === 'x25' && /index\.html$|\/$/.test(location.pathname) && ls('r2myrev:' + me())) { var b = document.getElementById('goG'); if (b) { b.click(); return; } } location.href = url; }
+  var last = '';
+  function render() { var at = document.querySelector('#lobby .r2x'); if (!at) return; css(); var id = me(), m = document.getElementById('r2map');
+    if (!m) { m = document.createElement('div'); m.id = 'r2map'; at.parentNode.insertBefore(m, at);
+      m.addEventListener('click', function (e) { var t = e.target, sk = t.closest && t.closest('#r2msk'); if (sk) { ls('r2m_skip:' + me(), '1'); last = ''; render(); return; }
+        var b = t.closest && t.closest('#r2mgo'); if (b) { e.preventDefault(); var L = steps(me()), c = cur(L, st(me())); go(L[c].k, L[c].go); return; }
+        var s = t.closest && t.closest('.mst.now,.mst.open'); if (s) go(s.getAttribute('data-mk'), s.getAttribute('data-go')); });
+      var mb = document.createElement('button'); mb.className = 'mmore'; mb.id = 'r2more'; mb.textContent = '📦 其他 練習（字卡、作品牆、句子 的 秘密…）'; at.parentNode.insertBefore(mb, at);
+      mb.onclick = function () { var f = document.body.classList.toggle('r2fold'); mb.textContent = f ? '📦 其他 練習（字卡、作品牆、句子 的 秘密…）' : '⬆ 收起來'; }; }
+    var h = html(id); if (h !== last) { last = h; m.innerHTML = h; }
+    var T = tch(), mb2 = document.getElementById('r2more'), s = st(id);
+    if (T) { document.body.classList.remove('r2fold'); mb2.style.display = 'none'; }
+    else { mb2.style.display = s.st ? '' : 'none'; if (!render.init) { render.init = 1; document.body.classList.add('r2fold'); } if (!s.st) document.body.classList.add('r2fold'); }
+    cheer(id); }
+  /* 🎉 做完 一個 ➜ 🔓 下一個 解鎖 了（回到 大廳 那一刻 演 一次）*/
+  function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ var L = steps(id), s = st(id), c = cur(L, s), k = 'r2m_at:' + id, old = ls(k);
+    if (old === null) { ls(k, String(c)); return; } if (+old >= c) return; ls(k, String(c)); var d = L[c - 1], n = L[c];
+    var o = document.createElement('div'); o.id = 'r2cheer';
+    o.innerHTML = '<div class="c1">✅ ' + d.ic + ' ' + d.t + '　做完 了！</div><div class="lk">' + (n ? '🔓' : '🏆') + '</div>' + (n ? '<div class="c2">下一個 任務 解鎖 了：' + n.ic + ' ' + n.t + '</div><a class="big" id="r2cgo" href="' + n.go + '" style="display:flex;align-items:center;justify-content:center;min-height:88px;padding:8px 40px;border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(28px,4.2vh,40px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829)">' + n.ic + ' 現在 去 ▶</a>' : '<div class="c2">全部 任務 完成！</div>') + '<button class="sk" id="r2cno" style="min-height:56px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:20px;font-weight:800;padding:4px 22px">🗺 看 地圖</button>';
+    document.body.appendChild(o); document.getElementById('r2cno').onclick = function () { o.remove(); };
+    var g = document.getElementById('r2cgo'); if (g) g.onclick = function (e) { e.preventDefault(); o.remove(); go(n.k, n.go); }; }
+  /* 這 台 沒有 紀錄 ➜ 問 Firebase（換 平板、12/16 在 學校 做 的）*/
+  var asked = {};
+  function sync(id) { if (!id || asked[id] || !window.LIVE_DB || !window.fetch) return; asked[id] = 1; var b = window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/';
+    var q = function (p, f) { try { fetch(b + p).then(function (r) { return r.json(); }).then(f, function () { }); } catch (e) { } };
+    q('r2d/' + id + '.json?shallow=true', function (v) { if (v) { var n = Object.keys(v).length; if (!ls('r2st:' + id)) ls('r2st:' + id, '1'); if (n > +(ls('r2stn:' + id) || 0)) ls('r2stn:' + id, String(n)); } });
+    q('r2x/' + id + '.json', function (v) { if (v && !ls('r2x:' + id)) ls('r2x:' + id, String(v)); });
+    q('r2rt/' + id + '/t.json', function (v) { if (v && !ls('r2rt:' + id)) ls('r2rt:' + id, String(v)); }); }
+  window.R2M = { st: st, steps: steps, cur: cur, me: me, render: render, sync: sync, done: function () { last = ''; } };
+  function boot() { var P = location.pathname;
+    if (document.getElementById('lobby')) { render(); sync(me()); setInterval(function () { sync(me()); render(); }, 1500); }
+    if (/story\.html/.test(P)) { css();
+      /* 送出 一篇 ＝ 數 一次（第 2 篇 ＝ 🚀 進階 完成）；評分 頁 加〔🗺 回 任務 地圖〕*/
+      var s0 = window.sendAll; if (typeof s0 === 'function') window.sendAll = function () { var r = s0.apply(this, arguments);
+        try { var ids = (window.ST && ST.ids) || [me()]; ids.forEach(function (id) { if (id) ls('r2stn:' + id, String(+(ls('r2stn:' + id) || 0) + 1)); });
+          setTimeout(function () { var row = document.querySelector('#rate .row2'); if (!row || document.getElementById('r2mback')) return; var a = document.createElement('a'); a.id = 'r2mback'; a.href = 'index.html';
+            a.setAttribute('style', 'display:flex;align-items:center;justify-content:center;min-height:76px;width:min(100%,720px);margin:12px auto;border-radius:22px;text-decoration:none;font-weight:900;font-size:clamp(24px,3.4vh,32px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 6px 0 #9A6B00');
+            a.textContent = '🗺 回 任務 地圖 ➜ 🔓 下一個 任務'; row.parentNode.insertBefore(a, row.nextSibling); }, 600); } catch (e) { } return r; };
+      if (/[?&]adv=1/.test(location.search)) { var d = document.createElement('div'); d.id = 'r2adv'; d.innerHTML = '🚀 進階：換 一隻 <b style="color:#fff">新 寵物</b>＋用 2 個 <b style="color:#fff">✨ 新 字</b>'; document.body.appendChild(d); setTimeout(function () { d.style.transition = 'opacity 1s'; d.style.opacity = '.0'; setTimeout(function () { d.remove(); }, 1100); }, 9000); } } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

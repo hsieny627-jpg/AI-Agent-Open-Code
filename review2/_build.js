@@ -164,7 +164,7 @@ var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)
 h = h.replace('</body>', () => PRE84 + '<script>' + fs.readFileSync(path.join(__dirname, '_x85.js'), 'utf8') + '</script><script>/* 🧩 句子 的 秘密 第 12 個 遊戲 ＝ ?go=g 直接 開 25 題 */if(/[?&]go=g\\b/.test(location.search))setTimeout(function(){var b=document.getElementById(\'goG\');if(b)b.click()},300);</script></body>');   /* 第八十五次 */
 /* 第九十九次：25 題 的 🎤 說 ＝ 用 寫 短文 一樣 的 錄音 計分（_rec.js）*/
 /* 第一百零二次 ②：大廳 隔天 再 背 一次 提醒 */
-h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rc102.js'), 'utf8') + '</script>\n</body>');
+h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rc102.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '_map121.js'), 'utf8') + '</script>\n</body>');   /* 第一百二十一次：🗺 任務 地圖 */
 if (h.indexOf('var REC = (function') < 0) h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8') + '</script>\n</body>');
 fs.writeFileSync(ip, h);
 console.log('review2 ok：動畫 ' + S.length + ' 頁（學生 版 ' + STU.length + ' 頁）、題庫 ' + Object.keys(Q).map(k => k + ' ' + Q[k].length).join('、') + '、語音 ' + r.say + ' 句');
