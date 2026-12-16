@@ -888,6 +888,9 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 /* 2026-12-15 第一百一十九次：進步 排行榜〔❓ 怎麼 算〕➜ prog.html 秒懂 動畫 */
 .vsh .pgq{display:inline-block;margin-left:.5em;font-size:.62em;padding:.15em .6em;border-radius:12px;background:#ffd54a;color:#3a2000;text-decoration:none;font-weight:800;vertical-align:middle;min-height:40px;line-height:40px}
 
+/* 第一百二十一次：〔🔊 唸 正確 答案：開／關〕 */
+.hsay{font-size:20px;min-height:52px;border:2px solid #7CFFB2;color:#7CFFB2}.hsay.off{border-color:#ff9c9c;color:#ff9c9c;opacity:.9}.hsay0{font-size:22px;padding:10px 18px}
+
 /* ══ 🏆 頒獎 典禮（score/_awd.js）══ */
 .awd{position:relative;overflow:hidden;width:100%;height:100%;min-height:520px;perspective:1300px;font-family:inherit;color:#fff;--aw1:#FFD54A;--aw2:#fff;--awf:#FFB300}
 .awd .awbg{position:absolute;inset:0;animation:awBg 12s ease-in-out infinite alternate}@keyframes awBg{to{filter:hue-rotate(18deg) brightness(1.15)}}
@@ -1764,11 +1767,11 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
  <div class="lobl"><div class="lqrt">📱 學生 用 平板 掃 這個</div><div id="lqr" class="lqr"></div><div id="lurl" class="lurl"></div><button id="lcopy" class="ghost">📋 複製 網址</button></div>
  <div class="lobr"><div id="lgame" class="lgame"></div><div id="llog"></div>
   <div class="lcnt">👥 已經 加入 <b id="lcnt">0</b> 人<span class="note">（座號 亮 ＝ 已經 進來）</span></div><div id="lpl"></div>
-  <div class="row cen"><button id="go" class="big go">▶ 開始</button><button id="close" class="ghost">✕ 結束 這一場</button></div><div id="lmsg" class="note big2"></div></div></div></div>
+  <div class="row cen"><button id="go" class="big go">▶ 開始</button><button class="ghost hsay hsay0">🔊 唸 正確 答案：開</button><button id="close" class="ghost">✕ 結束 這一場</button></div><div id="lmsg" class="note big2"></div></div></div></div>
 <div class="scr" id="hhow" hidden><div class="in center" id="hhw"></div></div>
 <div class="scr" id="hq" hidden><div class="qwrap"><div class="qmain"><div class="qtop"><span id="qn"></span><span id="qtm" class="qtm"><span id="qring" class="ring"><b id="qt">20</b></span></span><span id="qa"></span></div>
  <div id="qq" class="qq"></div><div id="qo"></div><div id="qh" class="qh" hidden></div><div id="qs"></div></div><div class="qside" id="gv"></div></div>
- <div class="hbar"><span id="hctl2"><button id="hpz" class="ghost">⏸ 暫停</button><button id="hint" class="ghost">😆 干擾：開</button></span><button id="htut" class="ghost" hidden>🧑‍🏫 請 小老師</button><button id="hsay" class="ghost hsay">🗣 自動 唸：開</button><button id="hgo" class="big go"></button></div></div>
+ <div class="hbar"><span id="hctl2"><button id="hpz" class="ghost">⏸ 暫停</button><button id="hint" class="ghost">😆 干擾：開</button></span><button id="htut" class="ghost" hidden>🧑‍🏫 請 小老師</button><button id="hsay" class="ghost hsay">🔊 唸 正確 答案：開</button><button id="hgo" class="big go"></button></div></div>
 <div class="scr" id="hlb" hidden><div id="lb" class="lb on"></div><div class="hbar"><button id="hgo2" class="big go"></button></div></div>
 <div class="scr" id="hend" hidden><div id="cerw"><div class="cx" id="cerst"></div></div><div class="hbar"><span id="cstn" class="note"></span><span id="awb1"></span><button id="awsk" class="ghost">⏭ 直接 看 頒獎台</button><button id="awag" class="ghost">🔁 再 看 一次</button><button id="tana" class="big go">📊 全班 錯題 分析 ➜</button></div></div>
 <div class="scr" id="hana" hidden><div class="in" id="hanab"></div><div class="hbar"><span id="erw" class="note"></span><span id="gm" class="note"></span><button id="tcer" class="ghost">🏆 再看 頒獎</button><button id="close2" class="ghost">✕ 結束 這一場</button><button id="give" class="big go">🎁 發獎勵 ＋ 記 練習次數</button></div></div>
@@ -3067,10 +3070,13 @@ var CLSX=(function(){
      ➜〔🏆 看 排行榜〕➜ 前 5 名 ➜〔▶ 下一題〕… ➜〔🏆 頒獎 典禮〕（10 種 風格，沒有 聲音）➜〔📊 全班 錯題 分析〕➜〔🎁 發獎勵 ＋ 記 練習次數〕
    沒有 音樂、沒有 音效（老師 8(5)）；只有 英文 發音（〔🗣 自動 唸：開／關〕）。
    同步：live/_db.js 輪詢（大螢幕 每 寫 一次 m 就 v＋1）。答案 只放在 這一台：題目 送出去 不送 答案，公布 才 送。分數 也是 這一台 算。 */
-var H={pw:'',g:4,qg:4,cls:'',game:'classic',sets:{},n:5,int:1,ch:1,x15:0,say:1,code:'',Q:[],qi:-1,P:{},seen:{},pl:{},tot:{},okc:{},st:{},best:{},fxc:{},okq:{},gs:{},tm:null,A:{},xt:{},rw:{},done:false,log:[],prv:{},phase:'',m:{},ver:0,stops:[]};
+/* 2026-12-16 第一百二十一次（老師 3-1 乙、3-2 甲）：〔🔊 唸 正確 答案：開／關〕＝ 一個 開關 管 A 每 一題 公布＋B 結束 後 錯題 分析；預設 開；這台 電腦 記住（lv_say）；設定 最後 一步、作答 中、錯題 分析 上面 都 有 同 一顆 */
+function sayTx(){return H.say?'🔊 唸 正確 答案：開':'🔇 唸 正確 答案：關'}
+function saySync(){$$('.hsay').forEach(function(x){x.textContent=sayTx();x.classList.toggle('off',!H.say)})}
+var H={pw:'',g:4,qg:4,cls:'',game:'classic',sets:{},n:5,int:1,ch:1,x15:0,say:(function(){try{return localStorage.getItem('lv_say')==='0'?0:1}catch(e){return 1}})(),code:'',Q:[],qi:-1,P:{},seen:{},pl:{},tot:{},okc:{},st:{},best:{},fxc:{},okq:{},gs:{},tm:null,A:{},xt:{},rw:{},done:false,log:[],prv:{},phase:'',m:{},ver:0,stops:[]};
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function scr(id){if(id!=='hend'&&typeof AWD!=='undefined'){var ce=document.getElementById('cerst');if(ce&&ce._aw)AWD.stop(ce)}$$('.scr').forEach(function(x){x.hidden=x.id!==id});H.scr=id;document.body.setAttribute('data-scr',id);var t=$('#hstp');if(t)t.hidden=id==='hpw'||id==='hset'||id==='hlob';if(id==='hpw'||id==='hset')hqr(false)}
+function scr(id){try{saySync()}catch(e){}if(id!=='hend'&&typeof AWD!=='undefined'){var ce=document.getElementById('cerst');if(ce&&ce._aw)AWD.stop(ce)}$$('.scr').forEach(function(x){x.hidden=x.id!==id});H.scr=id;document.body.setAttribute('data-scr',id);var t=$('#hstp');if(t)t.hidden=id==='hpw'||id==='hset'||id==='hlob';if(id==='hpw'||id==='hset')hqr(false)}
 function post(o){var u=String(window.SCORE_URL||'').trim();if(!u)return Promise.reject(new Error('nourl'));return fetch(u,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json()})}
 function seatOf(id){return +String(id).slice(3)}
 /* 2026-11-03 第四十二次 第 4 點（老師）：排行榜、頒獎 典禮 寫 班級 號碼＋中文 全名（40203 高天宇）。名單 ＝ 伺服器 {a:'pw'} 的 roster（要 老師 密碼）；
@@ -3488,7 +3494,7 @@ document.addEventListener('click',function(e){var t=e.target,c=function(s){retur
   if((b=c('[data-say]'))){var s=H.S[+b.getAttribute('data-say')];LV.say(s.au?BASE+s.au.replace(/^\.\.\//,''):'',s.ae,1);return}
   if(c('#hpz')){H.pz=!H.pz;if(H.pz){clearTimeout(H.tm);H.left=H.dur-(Date.now()-H.t0);$('#hpz').textContent='▶ 繼續'}else{H.t0=Date.now()-(H.dur-H.left);$('#hpz').textContent='⏸ 暫停';tick()}return}
   if(c('#hint')){H.int=H.int?0:1;$('#hint').textContent=H.int?'😆 干擾：開':'✖ 干擾：關';putM({int:H.int});return}
-  if(c('#hsay')){H.say=H.say?0:1;$$('.hsay').forEach(function(x){x.textContent=H.say?'🗣 自動 唸：開':'🗣 自動 唸：關'});if(!H.say)LV.stopSay();return}
+  if(c('.hsay')){H.say=H.say?0:1;try{localStorage.setItem('lv_say',H.say?'1':'0')}catch(e){}saySync();if(!H.say)LV.stopSay();return}
   if(c('#tana')){anaShow();return}
   if(c('#tcer')){cerShow();return}
   if(c('#give')){give();return}
@@ -3591,7 +3597,7 @@ function crDraw(){var c=H.cls||'';if(CRS.cls!==c){CRS.cls=c;CRS.set=crSets()[0][
     return '<button data-crg="'+g[0]+'" class="crgb'+(on?' on':'')+'"><span class="crn">第 '+(i+1)+' 關</span><span class="cric">'+g[1]+'</span><b>'+esc(g[2])+'</b><em>'+(on?'☑':'☐')+'</em></button>'}).join('')+'</div></div>'+
   '<div class="sbox"><h2><b class="sn">3</b> 怎麼 玩</h2><div class="row"><button data-crm="self" class="crmb'+(CRS.m==='self'?' on':'')+'"><b>🙋 學生 自己 答</b><small>每個人 照 自己 的 速度 玩 老師 選 的 遊戲（一種 '+(crGr()==='4'?10:8)+' 題）</small></button>'+
     '<button data-crm="sync" class="crmb'+(CRS.m==='sync'?' on':'')+'"><b>👥 全班 同步</b><small>全班 一起 做 同一題，老師 按〔▶ 下一題〕</small></button></div></div>')+
-  '<div class="row mkrow"><button id="crstart" class="big">▶ 開始</button><button id="crback" class="ghost">⬅ 回 設定</button><span id="crmsg" class="note"></span></div>';
+  '<div class="row mkrow"><button id="crstart" class="big">▶ 開始</button><button class="ghost hsay hsay0'+(H.say?'':' off')+'">'+sayTx()+'</button><button id="crback" class="ghost">⬅ 回 設定</button><span id="crmsg" class="note"></span></div>';
   $('#hcr .in').innerHTML=h;if(CRS.vq)vsqApply();crWhoStart()}
 /* 第五十九次 老師 1-(1)：設定 畫面 就 看得到 誰 已經 登入；全班 到齊 ➜〔▶ 開始〕發光 */
 function crWhoStart(){var c=H.cls;if(!c||!LDB.on())return;if(CRS.wst)CRS.wst();clearInterval(CRS.wtm);
@@ -4001,7 +4007,7 @@ function waOpen() { if (!waCan()) return; var c = waCfg(); WA98.busy = 1; waShel
   if (typeof LDB === 'undefined' || !LDB.on()) { done({}); return; }
   LDB.get('rooms/' + H.code + '/crw').then(done, function () { done({}); }); }
 function waShell(body) { var o = document.getElementById('wa98'); if (!o) { o = document.createElement('div'); o.id = 'wa98'; document.body.appendChild(o); }
-  o.innerHTML = '<div class="wa98h"><span>🔍 錯題 分析：這 一次 全班 錯 最多 的 前 3 題</span><span class="wa98t" id="wa98t"></span><button id="wa98r" class="ghost">🔄 重新 整理</button><button id="wa98x" class="ghost">✖ 關閉</button></div><div class="wa98c" id="wa98c">' + body + '</div><div class="wa98nav" id="wa98n"></div>';
+  o.innerHTML = '<div class="wa98h"><span>🔍 錯題 分析：這 一次 全班 錯 最多 的 前 3 題</span><span class="wa98t" id="wa98t"></span><button class="ghost hsay'+(H.say?'':' off')+'">'+sayTx()+'</button><button id="wa98r" class="ghost">🔄 重新 整理</button><button id="wa98x" class="ghost">✖ 關閉</button></div><div class="wa98c" id="wa98c">' + body + '</div><div class="wa98nav" id="wa98n"></div>';
   o.classList.add('on'); }
 function waDraw(auto) { var L = WA98.L, s = L[WA98.i]; if (!s) return; var q = s.q, esc = LV.esc;
   var rk = ['🥇', '🥈', '🥉'];
@@ -4019,7 +4025,7 @@ function waDraw(auto) { var L = WA98.L, s = L[WA98.i]; if (!s) return; var q = s
     '<div class="wa98ex">' + ans + (q.h ? '<div class="wa98h2">💡 為什麼：' + esc(q.h) + '</div>' : '') + '</div></div>' +
     '';
   document.getElementById('wa98n').innerHTML = '<button class="ghost" data-wan="-1"' + (WA98.i ? '' : ' disabled') + '>◀ 上 一題</button>' + (q.au ? '<button class="big wa98s2" data-was="a">🔊 唸 正確 答案</button>' : '') + '<button class="big go" data-wan="1"' + (WA98.i < L.length - 1 ? '' : ' disabled') + '>下 一題 ▶</button>';
-  if (auto && q.au) setTimeout(function () { if (WA98.L[WA98.i] === s && document.getElementById('wa98')) LV.say(q.au, q.ae, 1); }, 900); }
+  if (auto && q.au && H.say) setTimeout(function () { if (WA98.L[WA98.i] === s && document.getElementById('wa98')) LV.say(q.au, q.ae, 1); }, 900); }
 function waClose() { var o = document.getElementById('wa98'); if (o) o.remove(); try { LV.stopSay(); } catch (e) {} }
 document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return;
   if (t.closest('[data-wa98]')) { waOpen(); return; }

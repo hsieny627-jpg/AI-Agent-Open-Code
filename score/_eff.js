@@ -1,29 +1,28 @@
-/* score/_eff.js — 💪 最認真 怎麼 算？秒懂 動畫（2026-12-14 第一百一十八次；老師 Q-B 丙：公式 不改，做 秒懂 動畫）
+/* score/_eff.js — 最認真 怎麼 算？秒懂 動畫（2026-12-16 第一百二十一次 重寫：老師 4 丙、加分 10%、至少 90% 才 加分、要 最 簡易 秒懂）
  * 公式 的 唯一 真相 ＝ score/_teacher.js effCls()：
- *   最認真 ＝ ⏱ 用心 練習 時間 40% ＋ 📅 練習 天數 20% ＋ 👀 看完 才 按 20% ＋ ✏️ 錯了 會 改 20%（只 算 非 上課 時段）
- *   用心 練習 時間 ＝ 練習 時間 ✕ 👀%；時間、天數 跟「全班 前 10%（30 人 ＝ 第 3 名）」比，到了 ＝ 100
+ *   最認真 ＝ ⏱ 練習 時間 最多 60 分 ＋ 📅 練習 天數 最多 30 分 ＋ ⭐ 好習慣 加分 最多 10 分（只 算 非 上課 時段）
+ *   時間、天數 跟「全班 前 10%（30 人 ＝ 第 3 名）」比，到了 ＝ 滿分；👀 ≧ 90% ＋5；✏️ ≧ 90% ＋5（答錯 不到 5 次 ＝ 直接 ＋5）
  *   班級 總平均 ＝ 正確率 ✕ ½ ＋ 最認真 ✕ ½；作答 次數 0%（只 列 出來 參考）
  * 改 effCls 的 時候 一定 要 一起 改 這裡 的 字，並 跑 node score/_verify_eff.js。
- * 小華 的 例子：前 10% 用心 60 分鐘、5 天；小華 練 40 分鐘 👀 90% ＝ 用心 36 分鐘 ➜ 60；4 天 ➜ 80；👀 90；✏️ 80
- *   ➜ 60✕0.4 ＋ 80✕0.2 ＋ 90✕0.2 ＋ 80✕0.2 ＝ 24＋16＋18＋16 ＝ 74；正確率 86 ➜ 總平均 43＋37 ＝ 80 */
+ * 小華 的 例子：前 10% 60 分鐘、5 天；小華 練 40 分鐘 ➜ 40÷60✕60 ＝ 40；4 天 ➜ 4÷5✕30 ＝ 24；👀 90% ＋5；✏️ 錯 5 題 改對 5 題 ＋5
+ *   ➜ 40＋24＋5＋5 ＝ 74；正確率 86 ➜ 總平均 43＋37 ＝ 80 */
 function EFFSRC() {
   var E = {};
   E.SLIDES = [
-    { ic: '{M}', t: '最認真 ＝ 看「你 怎麼 練」', s: '不是 只 看 分數；四件 事 加起來，滿分 100', an: 'pie' },
+    { ic: '{M}', t: '最認真 ＝ 三樣 加起來，滿分 100', s: '⏱ 練習 時間 60 ＋ 📅 練習 天數 30 ＋ ⭐ 好習慣 10', an: 'pie' },
     { ic: '🌙', t: '只 算 下課 以後 自己 練 的', s: '上課 時間 老師 帶著 練，大家 都 一樣，所以 不算', an: 'week' },
-    { ic: '⏱', t: '① 用心 練習 時間（40%）', s: '練習 時間 ✕ 看完 才 按 的 比例 ＝ 用心 的 時間', an: 'time' },
-    { ic: '🏁', t: '跟 全班 前 10% 比', s: '30 人 的 班 ＝ 第 3 名 的 時間 當 滿分；到了 就 100 分', an: 'top' },
-    { ic: '📅', t: '② 練習 天數（20%）', s: '一樣 跟 全班 前 10% 比：分 好幾 天 練，記得 最 久', an: 'cal' },
-    { ic: '👀', t: '③ 看完 才 按（20%）', s: '題目 看完、聽完 才 選；不到 1 秒 就 按 ＝ 太快 亂按', an: 'dots' },
-    { ic: '✏️', t: '④ 錯了 會 改（20%）', s: '答錯 的 題目，後來 改對 了 幾 題；一題 都 沒 錯 ＝ 100', an: 'fix' },
-    { ic: '🧮', t: '小華 的 例子：最認真 74 分', s: '60✕0.4 ＋ 80✕0.2 ＋ 90✕0.2 ＋ 80✕0.2 ＝ 74', an: 'sum' },
-    { ic: '📝', t: '做 很多 次 不會 多 加分', s: '亂按 很多 次 沒有 用；要 認真 看、錯了 去 改', an: 'cnt' },
+    { ic: '⏱', t: '① 練習 時間（最多 60 分）', s: '跟 全班 第 3 名 比：他 練 60 分鐘，小華 練 40 分鐘', an: 'top' },
+    { ic: '📅', t: '② 練習 天數（最多 30 分）', s: '跟 全班 第 3 名 比：他 練 5 天，小華 練 4 天', an: 'cal' },
+    { ic: '👀', t: '③ 好習慣：看完 才 按 ＋5', s: '10 題 至少 9 題 看完、聽完 才 選 ＝ ＋5；不到 ＝ ＋0', an: 'dots' },
+    { ic: '✏️', t: '④ 好習慣：錯了 會 改 ＋5', s: '答錯 的 10 題 至少 改對 9 題 ＝ ＋5；答錯 不到 5 次 ＝ 直接 ＋5', an: 'fix' },
+    { ic: '🧮', t: '小華：最認真 74 分', s: '時間 40 ＋ 天數 24 ＋ 👀 5 ＋ ✏️ 5 ＝ 74', an: 'sum' },
+    { ic: '📝', t: '做 很多 次 不會 多 加分', s: '亂按 很多 次 沒有 用；太快 亂按 的 那 一次 時間 ＝ 0', an: 'cnt' },
     { ic: '📊', t: '班級 總平均 ＝ 正確率 一半 ＋ 最認真 一半', s: '小華：正確率 86 ✕ ½ ＋ 最認真 74 ✕ ½ ＝ 80', an: 'avg' },
     { ic: '⚖️', t: '同 一把 尺、規則 公開', s: '每 一個 人 都 用 一樣 的 算法；老師、家長、學生 看 同 一頁', an: 'fin' }];
   E.CSS = '.efp{display:flex;align-items:center;justify-content:center;gap:2vw;flex-wrap:wrap;min-height:18vh;animation:stUp .5s .5s both}' +
     '.efseg{display:flex;width:min(86vw,900px);height:clamp(54px,9vh,90px);border-radius:16px;overflow:hidden;border:3px solid #FFE08A}' +
     '.efseg i{font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(18px,2.8vh,28px);color:#10172A;transform-origin:left;animation:stGrow2 .7s both}' +
-    '.efseg .s1{flex:4;background:#7FD1FF}.efseg .s2{flex:2;background:#FFE27A;animation-delay:.5s}.efseg .s3{flex:2;background:#8CEBA9;animation-delay:.9s}.efseg .s4{flex:2;background:#FFB3C7;animation-delay:1.3s}' +
+    '.efseg .s1{flex:6;background:#7FD1FF}.efseg .s2{flex:3;background:#FFE27A;animation-delay:.5s}.efseg .s3{flex:1;background:#8CEBA9;animation-delay:.9s;font-size:clamp(16px,2.2vh,22px)}' +
     '.efwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:min(90vw,860px)}.efwk div{border-radius:12px;padding:6px 2px;font-weight:800;font-size:clamp(16px,2.4vh,24px);text-align:center;color:#fff}' +
     '.efwk .d{background:#2A3550}.efwk .on{background:#22C77E;animation:stPop .5s both}.efwk .h{font-size:clamp(14px,2vh,20px);font-weight:700;color:#10172A;background:#FFE08A}' +
     '.efbig{font-size:clamp(34px,6vh,64px);font-weight:900;color:#5BE38C}.efbig s{color:#FF8A8A}.eflab{font-size:clamp(18px,2.6vh,26px);color:#DDE6EE}' +
@@ -32,16 +31,16 @@ function EFFSRC() {
     '@keyframes stGrow2{from{transform:scaleX(0)}to{transform:none}}' +
     '@media (max-width:600px){.efwk div{font-size:14px}.efsum{grid-template-columns:repeat(2,auto);font-size:18px}}';
   function an(a) {
-    if (a === 'pie') return '<div class="efp"><div class="efseg"><i class="s1">⏱ 40</i><i class="s2">📅 20</i><i class="s3">👀 20</i><i class="s4">✏️ 20</i></div></div>';
+    if (a === 'pie') return '<div class="efp"><div class="efseg"><i class="s1">⏱ 時間 60</i><i class="s2">📅 天數 30</i><i class="s3">⭐10</i></div></div>';
     if (a === 'week') return '<div class="efp"><div class="efwk">' + ['一', '二', '三', '四', '五', '六', '日'].map(function (d) { return '<div class="d">' + d + '</div>'; }).join('') +
       ['16:00 後', '16:00 後', '12:40 後', '16:00 後', '12:40 後', '整天', '整天'].map(function (t, i) { return '<div class="on" style="animation-delay:' + (0.7 + i * 0.25) + 's">' + t + '</div>'; }).join('') +
       '<div class="h" style="grid-column:1/-1">早上 8:00 以前 也 算 ✔</div></div></div>';
     if (a === 'time') return '<div class="efp"><div><div class="efbig">40 分鐘 ✕ 90% ＝ 36 分鐘</div><div class="eflab">小華：練 40 分鐘，10 題 有 9 題 看完 才 按</div></div></div>';
-    if (a === 'top') return '<div class="efp"><div class="stcol"><div class="stbar b2" style="height:16vh">60</div><div class="stlab">🏁 第 3 名</div></div><div class="stcol"><div class="stbar" style="height:9.6vh">36</div><div class="stlab">小華</div></div><div class="starr">36 ÷ 60 ＝ 60 分</div></div>';
-    if (a === 'cal') return '<div class="efp"><div class="stdays">' + '一二三四五六日'.split('').map(function (d, i) { return '<i data-on="' + (i === 0 || i === 2 || i === 3 || i === 5 ? 1 : 0) + '">' + d + '</i>'; }).join('') + '</div><div class="starr">4 ÷ 5 天 ＝ 80 分</div></div>';
-    if (a === 'dots') { var h = ''; for (var i = 0; i < 10; i++) h += '<i class="' + (i === 6 ? 'x' : '') + '" style="animation-delay:' + (0.6 + i * 0.15) + 's"></i>'; return '<div class="efp"><div class="efdots">' + h + '</div><div class="starr">9 ／ 10 ＝ 90 分</div></div>'; }
-    if (a === 'fix') return '<div class="efp"><div><div class="efbig">答錯 5 題 ➜ 改對 4 題</div><div class="starr">4 ÷ 5 ＝ 80 分</div></div></div>';
-    if (a === 'sum') return '<div class="efp"><div class="efsum"><span style="background:#7FD1FF">⏱ 24</span><span style="background:#FFE27A;animation-delay:.4s">📅 16</span><span style="background:#8CEBA9;animation-delay:.8s">👀 18</span><span style="background:#FFB3C7;animation-delay:1.2s">✏️ 16</span></div><div class="starr">＝ 74</div></div>';
+    if (a === 'top') return '<div class="efp"><div class="stcol"><div class="stbar b2" style="height:16vh">60</div><div class="stlab">🏁 第 3 名</div></div><div class="stcol"><div class="stbar" style="height:10.7vh">40</div><div class="stlab">小華</div></div><div class="starr">40 ÷ 60 ✕ 60 ＝ 40 分</div></div>';
+    if (a === 'cal') return '<div class="efp"><div class="stdays">' + '一二三四五六日'.split('').map(function (d, i) { return '<i data-on="' + (i === 0 || i === 2 || i === 3 || i === 5 ? 1 : 0) + '">' + d + '</i>'; }).join('') + '</div><div class="starr">4 ÷ 5 ✕ 30 ＝ 24 分</div></div>';
+    if (a === 'dots') { var h = ''; for (var i = 0; i < 10; i++) h += '<i class="' + (i === 6 ? 'x' : '') + '" style="animation-delay:' + (0.6 + i * 0.15) + 's"></i>'; return '<div class="efp"><div class="efdots">' + h + '</div><div class="starr">9 ／ 10 ＝ 90% ➜ ＋5</div></div>'; }
+    if (a === 'fix') return '<div class="efp"><div><div class="efbig">答錯 5 題 ➜ 改對 5 題</div><div class="starr">100% ➜ ＋5</div></div></div>';
+    if (a === 'sum') return '<div class="efp"><div class="efsum"><span style="background:#7FD1FF">⏱ 40</span><span style="background:#FFE27A;animation-delay:.4s">📅 24</span><span style="background:#8CEBA9;animation-delay:.8s">👀 ＋5</span><span style="background:#FFB3C7;animation-delay:1.2s">✏️ ＋5</span></div><div class="starr">＝ 74</div></div>';
     if (a === 'cnt') return '<div class="efp"><div class="efbig">📝 次數 ✕ 0% ＝ <s>不 加分</s></div></div>';
     if (a === 'avg') return '<div class="efp"><div class="efsum"><span style="background:#7FD1FF">🎯 86 ÷ 2 ＝ 43</span><span style="background:#FFE27A;animation-delay:.5s">{M} 74 ÷ 2 ＝ 37</span></div><div class="starr">＝ 80</div></div>';
     return '<div class="stan" style="font-size:clamp(50px,9vh,90px)">⚖️✨</div>'; }

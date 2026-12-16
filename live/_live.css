@@ -880,3 +880,6 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 
 /* 2026-12-15 第一百一十九次：進步 排行榜〔❓ 怎麼 算〕➜ prog.html 秒懂 動畫 */
 .vsh .pgq{display:inline-block;margin-left:.5em;font-size:.62em;padding:.15em .6em;border-radius:12px;background:#ffd54a;color:#3a2000;text-decoration:none;font-weight:800;vertical-align:middle;min-height:40px;line-height:40px}
+
+/* 第一百二十一次：〔🔊 唸 正確 答案：開／關〕 */
+.hsay{font-size:20px;min-height:52px;border:2px solid #7CFFB2;color:#7CFFB2}.hsay.off{border-color:#ff9c9c;color:#ff9c9c;opacity:.9}.hsay0{font-size:22px;padding:10px 18px}

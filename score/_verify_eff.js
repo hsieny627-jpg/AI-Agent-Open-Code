@@ -2,10 +2,12 @@
  * ① 例子 的 數字 跟 _teacher.js effCls 的 公式 一樣 ② 四種 螢幕 每 一頁：按鈕 ≧ 48px、標題 ≧ 26px、不 超出 左右、按鈕 在 畫面 裡、動畫 不 超出 ③ 暫停 會 停 */
 const path = require('path'), fs = require('fs'); let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('❌ ' + m); } };
 const T = fs.readFileSync(path.join(__dirname, '_teacher.js'), 'utf8');
-ok(/x\.eff=x\.nh\?r1x\(\.4\*x\.T\+\.2\*x\.D\+\.2\*x\.A\+\.2\*x\.B\)/.test(T), 'effCls 公式 還是 40/20/20/20（改了 要 一起 改 _eff.js）');
-ok(/ut:sec\*A\/100/.test(T) && /Math\.ceil\(I\.length\*\.1\)/.test(T), 'effCls 用心 時間 ＝ 時間 ✕ 👀、前 10%');
-const T1 = Math.min(100, 36 / 60 * 100), D1 = 4 / 5 * 100, eff = .4 * T1 + .2 * D1 + .2 * 90 + .2 * 80;
+ok(T.indexOf('x.eff=x.nh?r1x(.6*x.T+.3*x.D+x.ba+x.bb)') > 0, 'effCls 公式 不是 60／30／＋5／＋5（改了 要 一起 改 _eff.js）');
+ok(T.indexOf('ba:nh&&A>=90?5:0,bb:nh&&(d.W<5||B>=90)?5:0') > 0 && /Math\.ceil\(I\.length\*\.1\)/.test(T) && T.indexOf('ut:sec,') > 0, 'effCls 加分 門檻 90%、答錯 不到 5 次、前 10%、時間 不再 ✕ 👀');
+const eff = 40 / 60 * 60 + 4 / 5 * 30 + 5 + 5;
 ok(eff === 74 && .5 * 86 + .5 * eff === 80, '小華 例子 74、80：' + eff);
+const ES = fs.readFileSync(path.join(__dirname, '_eff.js'), 'utf8');
+ok(ES.indexOf('40 ＋ 天數 24 ＋ 👀 5 ＋ ✏️ 5 ＝ 74') > 0 && ES.indexOf('40%') < 0 && ES.indexOf('用心 練習 時間') < 0, '_eff.js 還 有 舊 公式 的 字');
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch();
   const N = require('./_eff.js').EFF.SLIDES.length;

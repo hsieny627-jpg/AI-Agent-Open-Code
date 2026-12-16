@@ -38,7 +38,7 @@ function waOpen() { if (!waCan()) return; var c = waCfg(); WA98.busy = 1; waShel
   if (typeof LDB === 'undefined' || !LDB.on()) { done({}); return; }
   LDB.get('rooms/' + H.code + '/crw').then(done, function () { done({}); }); }
 function waShell(body) { var o = document.getElementById('wa98'); if (!o) { o = document.createElement('div'); o.id = 'wa98'; document.body.appendChild(o); }
-  o.innerHTML = '<div class="wa98h"><span>🔍 錯題 分析：這 一次 全班 錯 最多 的 前 3 題</span><span class="wa98t" id="wa98t"></span><button id="wa98r" class="ghost">🔄 重新 整理</button><button id="wa98x" class="ghost">✖ 關閉</button></div><div class="wa98c" id="wa98c">' + body + '</div><div class="wa98nav" id="wa98n"></div>';
+  o.innerHTML = '<div class="wa98h"><span>🔍 錯題 分析：這 一次 全班 錯 最多 的 前 3 題</span><span class="wa98t" id="wa98t"></span><button class="ghost hsay'+(H.say?'':' off')+'">'+sayTx()+'</button><button id="wa98r" class="ghost">🔄 重新 整理</button><button id="wa98x" class="ghost">✖ 關閉</button></div><div class="wa98c" id="wa98c">' + body + '</div><div class="wa98nav" id="wa98n"></div>';
   o.classList.add('on'); }
 function waDraw(auto) { var L = WA98.L, s = L[WA98.i]; if (!s) return; var q = s.q, esc = LV.esc;
   var rk = ['🥇', '🥈', '🥉'];
@@ -56,7 +56,7 @@ function waDraw(auto) { var L = WA98.L, s = L[WA98.i]; if (!s) return; var q = s
     '<div class="wa98ex">' + ans + (q.h ? '<div class="wa98h2">💡 為什麼：' + esc(q.h) + '</div>' : '') + '</div></div>' +
     '';
   document.getElementById('wa98n').innerHTML = '<button class="ghost" data-wan="-1"' + (WA98.i ? '' : ' disabled') + '>◀ 上 一題</button>' + (q.au ? '<button class="big wa98s2" data-was="a">🔊 唸 正確 答案</button>' : '') + '<button class="big go" data-wan="1"' + (WA98.i < L.length - 1 ? '' : ' disabled') + '>下 一題 ▶</button>';
-  if (auto && q.au) setTimeout(function () { if (WA98.L[WA98.i] === s && document.getElementById('wa98')) LV.say(q.au, q.ae, 1); }, 900); }
+  if (auto && q.au && H.say) setTimeout(function () { if (WA98.L[WA98.i] === s && document.getElementById('wa98')) LV.say(q.au, q.ae, 1); }, 900); }
 function waClose() { var o = document.getElementById('wa98'); if (o) o.remove(); try { LV.stopSay(); } catch (e) {} }
 document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return;
   if (t.closest('[data-wa98]')) { waOpen(); return; }

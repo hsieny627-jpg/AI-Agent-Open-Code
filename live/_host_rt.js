@@ -8,10 +8,13 @@
      ➜〔🏆 看 排行榜〕➜ 前 5 名 ➜〔▶ 下一題〕… ➜〔🏆 頒獎 典禮〕（10 種 風格，沒有 聲音）➜〔📊 全班 錯題 分析〕➜〔🎁 發獎勵 ＋ 記 練習次數〕
    沒有 音樂、沒有 音效（老師 8(5)）；只有 英文 發音（〔🗣 自動 唸：開／關〕）。
    同步：live/_db.js 輪詢（大螢幕 每 寫 一次 m 就 v＋1）。答案 只放在 這一台：題目 送出去 不送 答案，公布 才 送。分數 也是 這一台 算。 */
-var H={pw:'',g:4,qg:4,cls:'',game:'classic',sets:{},n:5,int:1,ch:1,x15:0,say:1,code:'',Q:[],qi:-1,P:{},seen:{},pl:{},tot:{},okc:{},st:{},best:{},fxc:{},okq:{},gs:{},tm:null,A:{},xt:{},rw:{},done:false,log:[],prv:{},phase:'',m:{},ver:0,stops:[]};
+/* 2026-12-16 第一百二十一次（老師 3-1 乙、3-2 甲）：〔🔊 唸 正確 答案：開／關〕＝ 一個 開關 管 A 每 一題 公布＋B 結束 後 錯題 分析；預設 開；這台 電腦 記住（lv_say）；設定 最後 一步、作答 中、錯題 分析 上面 都 有 同 一顆 */
+function sayTx(){return H.say?'🔊 唸 正確 答案：開':'🔇 唸 正確 答案：關'}
+function saySync(){$$('.hsay').forEach(function(x){x.textContent=sayTx();x.classList.toggle('off',!H.say)})}
+var H={pw:'',g:4,qg:4,cls:'',game:'classic',sets:{},n:5,int:1,ch:1,x15:0,say:(function(){try{return localStorage.getItem('lv_say')==='0'?0:1}catch(e){return 1}})(),code:'',Q:[],qi:-1,P:{},seen:{},pl:{},tot:{},okc:{},st:{},best:{},fxc:{},okq:{},gs:{},tm:null,A:{},xt:{},rw:{},done:false,log:[],prv:{},phase:'',m:{},ver:0,stops:[]};
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function scr(id){if(id!=='hend'&&typeof AWD!=='undefined'){var ce=document.getElementById('cerst');if(ce&&ce._aw)AWD.stop(ce)}$$('.scr').forEach(function(x){x.hidden=x.id!==id});H.scr=id;document.body.setAttribute('data-scr',id);var t=$('#hstp');if(t)t.hidden=id==='hpw'||id==='hset'||id==='hlob';if(id==='hpw'||id==='hset')hqr(false)}
+function scr(id){try{saySync()}catch(e){}if(id!=='hend'&&typeof AWD!=='undefined'){var ce=document.getElementById('cerst');if(ce&&ce._aw)AWD.stop(ce)}$$('.scr').forEach(function(x){x.hidden=x.id!==id});H.scr=id;document.body.setAttribute('data-scr',id);var t=$('#hstp');if(t)t.hidden=id==='hpw'||id==='hset'||id==='hlob';if(id==='hpw'||id==='hset')hqr(false)}
 function post(o){var u=String(window.SCORE_URL||'').trim();if(!u)return Promise.reject(new Error('nourl'));return fetch(u,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json()})}
 function seatOf(id){return +String(id).slice(3)}
 /* 2026-11-03 第四十二次 第 4 點（老師）：排行榜、頒獎 典禮 寫 班級 號碼＋中文 全名（40203 高天宇）。名單 ＝ 伺服器 {a:'pw'} 的 roster（要 老師 密碼）；
@@ -429,7 +432,7 @@ document.addEventListener('click',function(e){var t=e.target,c=function(s){retur
   if((b=c('[data-say]'))){var s=H.S[+b.getAttribute('data-say')];LV.say(s.au?BASE+s.au.replace(/^\.\.\//,''):'',s.ae,1);return}
   if(c('#hpz')){H.pz=!H.pz;if(H.pz){clearTimeout(H.tm);H.left=H.dur-(Date.now()-H.t0);$('#hpz').textContent='▶ 繼續'}else{H.t0=Date.now()-(H.dur-H.left);$('#hpz').textContent='⏸ 暫停';tick()}return}
   if(c('#hint')){H.int=H.int?0:1;$('#hint').textContent=H.int?'😆 干擾：開':'✖ 干擾：關';putM({int:H.int});return}
-  if(c('#hsay')){H.say=H.say?0:1;$$('.hsay').forEach(function(x){x.textContent=H.say?'🗣 自動 唸：開':'🗣 自動 唸：關'});if(!H.say)LV.stopSay();return}
+  if(c('.hsay')){H.say=H.say?0:1;try{localStorage.setItem('lv_say',H.say?'1':'0')}catch(e){}saySync();if(!H.say)LV.stopSay();return}
   if(c('#tana')){anaShow();return}
   if(c('#tcer')){cerShow();return}
   if(c('#give')){give();return}
