@@ -73,7 +73,7 @@ function say(t,done){var my=++SID,m=(window.L3AUD||{})[akey(t)],fin=false,end=fu
 function hush(){SID++;try{AU.pause()}catch(e){}}
 /* 一句 ➜ 片語 塊（英文＋正下方 中文）*/
 function chunks(n,c){var j=c.j,p=c.p,co=c.c;if(n===0)return [['I’m','我 是',0],[c.nm||'＿＿','名字',1]];
-  if(n===1)return [['I','我',0],['want to be','想要 當',1],[j?j.a:'a','一位',2],[j?j.en:'＿＿',j?j.zh:'職業',3]];
+  if(n===1)return [['I','我',0],['want to be','想要 當',4],[j?j.a:'a','一位',0],[j?j.en:'＿＿',j?j.zh:'職業',1]];   /* 第一百二十一次：職業 ＝ 藍（跟 拉霸機 第 1 格、動作 同色）*/
   var r=[['I want to','我 想要',0],[j?j.do:'＿＿',j?j.actz:'做 什麼',1],[p?p[0]:'＿＿',p?p[1]:'在 哪裡',2]];if(!j||!j.nc)r.push([co?'in '+co[0]:'in ＿＿',co?'在 '+co[1].replace(/（.*）/,''):'哪 一國',3]);return r}
 function chHTML(n,c){var a=chunks(n,c);return a.map(function(x,i){return '<span class="ch k'+x[2]+'"><span class="e">'+esc(x[0])+(i===a.length-1?'.':'')+'</span><span class="zz">'+esc(x[1])+'</span></span>'}).join('')}
 function sent(n,c){return n===0?s1(c.nm):n===1?s2(c.j):s3(c.j,c.p,c.c)}
@@ -169,12 +169,21 @@ window.DRW={ST:ST,go:go,setNm:setNm,startType:startType,reveal:reveal,fxGo:fxGo,
 paint();
 `;
 const SCORE = require('../score/_client.js').home(0, '../', 'school');
-fs.writeFileSync(path.join(__dirname, 'write.html'), page('🌟 寫 我 的 夢想 短文', SCORE + WBODY, WJS));
+/* 2026-12-16 第一百二十一次（老師：要 參加 教案 比賽 ➜ 這 篇 短文 的 網址 先 隱藏）：DRHIDE ＝ 1 ➜ 學生 打開 ＝「🔒 老師 還沒 開放」；
+ * 登入 過 老師看板 的 電腦（localStorage t25ok）／量測 window.__DROPEN ＝ 打得開。重新 開放 ＝ 改 0 ➜ node dream/_build.js。大廳 的 按鈕 也 用 同 一個 判斷（dream/_build.js）。 */
+const DRHIDE = 1;
+const DRLOCK = DRHIDE ? '<script id="drhide">(function(){try{if(window.__DROPEN||+localStorage.getItem("t25ok")>Date.now())return}catch(e){}var s=document.createElement("style");s.textContent="body>*:not(#drlock){display:none!important}#drlock{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0B1026;color:#fff;font:900 clamp(30px,5vh,48px) sans-serif;text-align:center;padding:20px}#drlock a{background:#FFD24A;color:#3A2600;border-radius:20px;padding:14px 34px;text-decoration:none;font-size:clamp(24px,3.6vh,32px)}";document.documentElement.appendChild(s);document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="drlock";d.innerHTML="<div style=\\"font-size:2.4em\\">🔒</div><div>老師 還沒 開放</div><a href=\\"index.html\\">⬅ 回 大廳</a>";document.body.appendChild(d)})})();</script>' : '';
+module.exports = { DRHIDE };
+fs.writeFileSync(path.join(__dirname, 'write.html'), page('🌟 寫 我 的 夢想 短文', SCORE + WBODY, WJS).replace('</head>', () => DRLOCK + '</head>'));
 /* ══ slot.html（🎰 上課 引起 動機：轉 出 一個 夢想 ➜ 唸 句子）══ */
 const SBODY = `
 <div class="top"><a id="home" href="index.html">⬅ 回 大廳</a><h1>🎰 夢想 拉霸機</h1><span style="width:110px"></span></div>
 <section class="scr on"><div class="reels" id="reels"></div><button class="go" id="spin">🎰 Spin!</button><div id="out" style="margin-top:14px"></div></section>`;
-const SCSS = `.reels{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}.reel{width:300px;height:250px;background:#fff;color:#16224A;border-radius:24px;overflow:hidden;border:7px solid #FFD24A;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(255,210,74,.5)}
+const SCSS = `/* 2026-12-16 第一百二十一次（老師：拉霸機 的「動作、地點、國家」顏色 要 對應 句子 的 底色）：第 1 格 ＝ 藍（職業・動作）、第 2 格 ＝ 綠（地點）、第 3 格 ＝ 粉紅（國家）*/
+.reel{justify-content:flex-start!important}.reel .flg{margin-top:22px}.reel .ic{margin-top:40px}#r0{border-color:#2E7DFF;background:#DDEBFF}#r1{border-color:#2EAD63;background:#E3F8E9}#r2{border-color:#E05AA8;background:#FBE4F4}
+.reel:before{display:block;width:100%;text-align:center;font-weight:900;font-size:22px;line-height:38px;color:#fff;flex:none}#r0:before{content:"💼 職業・動作";background:#2E7DFF}#r1:before{content:"📍 地點";background:#2EAD63}#r2:before{content:"🌍 國家";background:#E05AA8}
+#out .ch.k1{background:#DDEBFF;box-shadow:inset 0 -6px 0 #2E7DFF}#out .ch.k2{background:#E3F8E9;box-shadow:inset 0 -6px 0 #2EAD63}#out .ch.k3{background:#FBE4F4;box-shadow:inset 0 -6px 0 #E05AA8}#out .ch.k0,#out .ch.k4{background:#F1F3F8}
+.reels{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}.reel{width:300px;height:290px;background:#fff;color:#16224A;border-radius:24px;overflow:hidden;border:7px solid #FFD24A;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(255,210,74,.5)}
 .reel img{width:100%;height:170px;object-fit:cover}.reel b{font:700 28px Andika,sans-serif;margin-top:4px}.reel i{font-style:normal;font-size:20px;color:#555}.reel .flg{width:150px;height:100px;border:1px solid #999}.reel .ic{font-size:80px;line-height:1}
 .reel.run{animation:rr .12s linear infinite}@keyframes rr{50%{transform:translateY(-6px)}}.reel.stop{animation:st .5s cubic-bezier(.2,1.6,.4,1)}@keyframes st{from{transform:scale(1.15)}}`;
 const SJS = COMMON + String.raw`

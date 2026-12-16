@@ -11,7 +11,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
   const b = await chromium.launch();
   for (const [W, H] of VPS) for (const G of [4, 3]) {
     const tag = W + 'x' + H + ' G' + G;
-    const p = await b.newPage({ viewport: { width: W, height: H } });
+    const p = await b.newPage({ viewport: { width: W, height: H } }); await p.addInitScript(() => { window.__DROPEN = 1; });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     const bad = []; p.on('requestfailed', r => { if (/\/ph\/|audio\//.test(r.url())) bad.push(r.url()); });
     await p.route('**/*', r => /googleapis|gstatic|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());

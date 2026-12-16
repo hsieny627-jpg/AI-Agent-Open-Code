@@ -6,7 +6,7 @@ const F = []; let n = 0; const ok = (c, m) => { n++; if (!c) F.push(m); };
 (async () => {
   const b = await chromium.launch();
   for (const [pg, W, H] of [['dream/index.html', 1180, 820], ['dream/index.html', 820, 1180], ['dream/g3/index.html', 1366, 1024]]) {
-    const p = await b.newPage({ viewport: { width: W, height: H } });
+    const p = await b.newPage({ viewport: { width: W, height: H } }); await p.addInitScript(() => { window.__DROPEN = 1; });
     await p.goto('file://' + path.resolve(pg));
     const r = await p.evaluate(() => { const S = window.L3 || window.LS || null; return null; });
     /* 直接 讀 頁面 裡 的 資料（rows ＝ 每 一頁 的 字）*/
@@ -31,7 +31,7 @@ const F = []; let n = 0; const ok = (c, m) => { n++; if (!c) F.push(m); };
   ok(au[0].t[0].kk === 'ɑ', 'astronaut KK 不是 ɑ');
   OPT.stD = false; ok(zy('stage')[1].t[0].t === 'ㄊ', '別 的 網站 st 也 被 改 了');
   /* ⑤ 照片 */
-  const p2 = await b.newPage({ viewport: { width: 1180, height: 820 } });
+  const p2 = await b.newPage({ viewport: { width: 1180, height: 820 } }); await p2.addInitScript(() => { window.__DROPEN = 1; });
   await p2.goto('file://' + path.resolve('dream/slot.html?g=4'));
   await p2.click('#spin', { force: true }); await p2.waitForTimeout(3800);
   const im = await p2.evaluate(() => { const i = document.querySelector('#r1 img'); return i ? [i.complete, i.naturalWidth] : null; });
