@@ -2124,7 +2124,9 @@ var PMC='';
 function pmText(id,p,per){var n=nm(id)||(id.slice(3)+' 號'),d=p?p.days||0:0,c=p?p.count||0:0,mi=p?Math.round((p.sec||0)/60):0,dl=p?SC.dili(p):null,acc=p&&p.acc!=null?Math.round(p.acc):null,pr;
   if(!p||(!c&&!d))return '【英語練習'+per+'】'+n+per.replace('週報','')+'還沒有在英語網站練習。請鼓勵孩子每天練 5 分鐘：打開「在家複習」➜ 選 1 個 遊戲 玩 一次 😊';
   if(dl&&dl.W&&dl.F)pr='答錯的題目會再改對（改對了 '+dl.F+' 題）';else if(d>=3)pr='練了好幾天，很有恆心';else if(acc!=null&&acc>=80)pr='答題很專心，正確率 '+acc+' 分';else pr='願意開始練習';
-  return '【英語練習'+per+'】'+n+per.replace('週報','')+'練了 '+d+' 天、做完 '+c+' 次'+(mi?'、練習 '+mi+' 分鐘':'')+(acc!=null?'，正確率 '+acc+' 分':'')+'。請您稱讚孩子：'+pr+'！每天 5 分鐘，分開好幾天練，記得最久 👍'}
+  return '【英語練習'+per+'】'+n+per.replace('週報','')+'練了 '+d+' 天、做完 '+c+' 次'+(mi?'、練習 '+mi+' 分鐘':'')+(acc!=null?'，正確率 '+acc+' 分':'')+'。'+pmTf(id)+'請您稱讚孩子：'+pr+'！每天 5 分鐘，分開好幾天練，記得最久 👍'}
+/* 2026-12-16 第一百二十次：👩‍🏫 老師 改判（寫字 題 電腦 判錯、老師 看過 改 對／錯）寫 進 家長 週報，家長 知道 分數 是 老師 看過 的 */
+function pmTf(id){var r=range(),G=SC.pick(ALL,{g:F.g,from:r.from,to:r.to}).filter(function(x){return x.id===id&&x.tf}),a=0,b=0;G.forEach(function(x){for(var k in x.tf){if(x.tf[k])a++;else b++}});if(!a&&!b)return '';return '👩‍🏫老師看過孩子手寫的字，改判 '+(a+b)+' 題'+(a?'（改成對 '+a+' 題）':'')+(b?'（改成錯 '+b+' 題）':'')+'。'}
 function paneM(psG){var C=SC.CLASSES[F.g]||[],c=PMC&&C.indexOf(PMC)>=0?PMC:(F.cls||C[0]);PMC=c;var per=F.p==='lw'?'上週週報':F.p==='w'?'本週週報':'週報',P={};psG.forEach(function(p){P[p.id]=p});
   var ids=(RCLS[c]||[]).slice();psG.forEach(function(p){if(p.cls===c&&ids.indexOf(p.id)<0)ids.push(p.id)});ids.sort();
   var h='<div class="fvhd g3h">📱 給 家長 的 週報<small>（每一個 學生 一則；按〔📋 複製〕貼到 LINE；時間 ＝ 上面 選 的）</small><div class="zrule">🌟 進步之星 規則（給 家長 看）：<a href="../score/star.html" target="_blank" style="color:#FFE08A">https://hsieny627-jpg.github.io/AI-Agent-Open-Code/score/star.html</a><br>最認真 怎麼 算（給 家長 看）：<a href="../score/eff.html" target="_blank" style="color:#FFE08A">https://hsieny627-jpg.github.io/AI-Agent-Open-Code/score/eff.html</a></div></div>'+

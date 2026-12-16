@@ -4,14 +4,14 @@
  * 只 改 這裡 的 字 和 動畫；玩法 本身 在 `_vs.js` PMS。 */
 const PMD = {
   ORD: ['dragon', 'tf', 'spot', 'train', 'balloon'],
-  NAME: { dragon: ['🐉', '魔龍 撈星'], tf: ['⚡', '閃電 真假'], spot: ['🔍', '找碴 大師'], train: ['🚂', '句子 列車'], balloon: ['🎈', '魔法 氣球'], auto: ['🔀', '每 回合 自動 換'] },
+  NAME: { dragon: ['🐾', '戰士 寵物'], tf: ['⚡', '真假 兩步'], spot: ['🔍', '找碴 掃描'], train: ['🚂', '句子 列車'], balloon: ['☄️', '流星 符文'], auto: ['🔀', '每 回合 自動 換'] },
   STEP: {
-    dragon: ['星星 帶著 答案 飄 過來', '👆 點 <b>對</b> 的 那一顆', '✔ 對 了 ＝ 星星 收進 魔龍 的 寶藏'],
-    tf: ['一次 只 出 <b>一個</b> 答案', '想一想：這 個 答案 對 嗎？', '👆 按 ⭕ 對 或 ❌ 不對'],
+    dragon: ['你 的 戰士＋寵物 上場', '👆 點 <b>對</b> 的 光球', '✔ 寵物 衝 過去 撈 回來'],
+    tf: ['一次 只 出 <b>一個</b> 答案：⭕ 對？❌ 不對？', '選 ❌ ➜ 還 要 👆 點 出 <b>錯 的 字</b>', '亂猜 沒有 用：兩步 都 對 才 算 對'],
     spot: ['句子 裡 有 <b>一個</b> 字 錯 了', '① 👆 點 錯 的 那 個 字', '② 👆 選 對 的 字 換 上去'],
     train: ['車廂 的 順序 亂 了', '👆 點 兩節 車廂 ＝ 交換', '排好 了 按〔🚂 開車〕'],
-    balloon: ['氣球 帶著 答案 往上 飄', '👆 在 飛走 以前 點 <b>對</b> 的', '✔ 對 了 ＝ 氣球 變成 煙火'],
-    auto: ['每 一回合 換 一種 玩法', '🐉 ➜ ⚡ ➜ 🔍 ➜ 🚂 ➜ 🎈 ➜ 再 從 頭', '題目、計分 都 一樣']
+    balloon: ['答案 刻 在 符文 上 劃過 星空', '👆 在 飛走 以前 點 <b>對</b> 的', '✔ 戰士 放 魔法彈 打 中'],
+    auto: ['每 一回合 換 一種 玩法', '🐾 ➜ ⚡ ➜ 🔍 ➜ 🚂 ➜ ☄️ ➜ 再 從 頭', '題目、計分 都 一樣']
   },
   CSS: '.pmd{position:relative;width:100%;max-width:760px;height:clamp(170px,30vh,300px);margin:0 auto;border-radius:20px;background:linear-gradient(#1B2550,#0E1430);border:3px solid #6A7BD6;overflow:hidden;font-family:Andika,system-ui,sans-serif}' +
     '.pmd .q{position:absolute;left:0;right:0;top:6%;text-align:center;color:#FFF8E1;font-weight:800;font-size:clamp(20px,3.4vh,32px)}' +
@@ -19,8 +19,10 @@ const PMD = {
     '.pmd .h{position:absolute;font-size:clamp(34px,6vh,56px);z-index:3;filter:drop-shadow(0 3px 4px #000)}' +
     '.pmd .ok{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(50px,9vh,90px);opacity:0;z-index:4}' +
     /* 🐉 星星 從 右 飄 到 左；第二顆（tall）被 點 */
-    '.pmd.dragon .w{top:42%;background:#FFE27A;animation:pmFly 4.5s linear infinite}.pmd.dragon .w:before{content:"⭐ "}' +
-    '.pmd.dragon .w1{animation-delay:0s}.pmd.dragon .w2{top:62%;animation:pmFly2 4.5s linear infinite}.pmd.dragon .w3{top:24%;animation-delay:-1.6s}' +
+    '.pmd.dragon{background:radial-gradient(ellipse at 50% 105%,#2E4A8F,#0D1B4A)}.pmd.dragon .w{top:26%;background:radial-gradient(ellipse at 30% 25%,#B2EBF2,#1B2F6B 75%);color:#fff;border:3px solid #80DEEA;border-radius:22px}' +
+    '.pmd.dragon .w1{left:4%}.pmd.dragon .w2{left:36%;top:46%;animation:pmGrab 4.5s infinite}.pmd.dragon .w3{right:4%}' +
+    '.pmd.dragon .pi{position:absolute;bottom:4%;width:clamp(40px,7vh,60px);height:clamp(40px,7vh,60px);object-fit:cover;border:3px solid #FFD24A;border-radius:14px}.pmd.dragon .hi{left:40%}.pmd.dragon .pe{left:52%;border-radius:50%;border-color:#fff;animation:pmDash 4.5s infinite}' +
+    '@keyframes pmGrab{0%,48%{transform:none;box-shadow:none}52%,80%{transform:scale(1.1);box-shadow:0 0 0 5px #69F0AE;background:#1B5E20}100%{transform:none}}@keyframes pmDash{0%,50%{transform:none}62%,78%{transform:translate(-20%,-170%) scale(1.2)}95%,100%{transform:none}}' +
     '.pmd.dragon .h{animation:pmTapD 4.5s infinite}.pmd.dragon .ok{animation:pmOk 4.5s infinite}' +
     '@keyframes pmFly{from{left:100%}to{left:-30%}}@keyframes pmFly2{0%{left:100%}48%{left:42%;transform:none;opacity:1}58%{left:42%;transform:scale(1.6);opacity:0}100%{left:42%;opacity:0}}' +
     '@keyframes pmTapD{0%,30%{left:80%;top:95%}46%{left:47%;top:70%}50%{left:47%;top:72%;transform:scale(.85)}60%,100%{left:47%;top:70%}}' +
@@ -28,8 +30,9 @@ const PMD = {
     /* ⚡ 一個 答案 ＋ ⭕ ❌ */
     '.pmd.tf .w{left:50%;top:36%;transform:translateX(-50%);background:#FFFFFF}.pmd.tf .b{position:absolute;top:66%;width:22%;height:24%;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,5vh,48px);font-weight:900}' +
     '.pmd.tf .yes{left:22%;background:#22C77E}.pmd.tf .no{right:22%;background:#FF6B6B}.pmd.tf .yes{animation:pmPress 4.5s infinite}' +
-    '.pmd.tf .h{animation:pmTapT 4.5s infinite}.pmd.tf .ok{animation:pmOk 4.5s infinite}' +
-    '@keyframes pmTapT{0%,25%{left:60%;top:100%}45%{left:30%;top:76%}50%{left:30%;top:78%;transform:scale(.85)}60%,100%{left:30%;top:76%}}' +
+    '.pmd.tf .h{animation:pmTapT 4.5s infinite}.pmd.tf .ok{animation:pmOk2 4.5s infinite}.pmd.tf .yes{animation:none}.pmd.tf .no{animation:pmPress2 4.5s infinite}.pmd.tf .bw{display:inline-block;border-radius:8px;padding:0 4px;animation:pmBad2 4.5s infinite}' +
+    '@keyframes pmTapT{0%,10%{left:60%;top:100%}24%{left:68%;top:76%}28%{left:68%;top:78%;transform:scale(.85)}34%{left:68%;top:76%}52%{left:50%;top:40%}56%{left:50%;top:42%;transform:scale(.85)}64%,100%{left:50%;top:40%}}' +
+    '@keyframes pmPress2{0%,26%{transform:none}29%,100%{transform:scale(.94);box-shadow:0 0 0 6px #FFE08A}}@keyframes pmBad2{0%,30%{outline:none;background:none}34%,54%{outline:2px dashed #7986CB}58%,100%{background:#E53935;color:#fff;outline:none}}' +
     '@keyframes pmPress{0%,46%{transform:none}50%{transform:scale(.9)}56%,100%{transform:scale(1.08);box-shadow:0 0 0 6px #FFE08A}}' +
     /* 🔍 She are tall. ➜ 點 are ➜ 選 is */
     '.pmd.spot .s{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(28px,5vh,48px);font-weight:900;color:#FFF8E1}' +
@@ -51,7 +54,8 @@ const PMD = {
     '@keyframes pmTapR{0%,6%{left:60%;top:100%}14%{left:20%;top:48%}18%{left:20%;top:50%;transform:scale(.85)}30%{left:73%;top:48%}34%{left:73%;top:50%;transform:scale(.85)}56%{left:52%;top:80%}60%{left:52%;top:82%;transform:scale(.85)}66%,100%{left:52%;top:80%;opacity:1}}' +
     '@keyframes pmGo{0%,62%{transform:none}95%,100%{transform:translateX(-140%)}}' +
     /* 🎈 氣球 往上 飄 */
-    '.pmd.balloon .w{bottom:-25%;animation:pmUp 4.5s linear infinite}.pmd.balloon .w:before{content:"🎈 "}.pmd.balloon .w1{left:12%;animation-delay:-1s}.pmd.balloon .w2{left:44%;animation:pmUp2 4.5s linear infinite}.pmd.balloon .w3{left:72%;animation-delay:-2.4s}' +
+    '.pmd.balloon{background:radial-gradient(ellipse at 50% 100%,#1A237E,#0A0F2C 70%)}.pmd.balloon .w{left:-40%;background:linear-gradient(90deg,rgba(124,77,255,0),#311B92 60%);color:#fff;border:3px solid #B39DDB;animation:pmRun 4.5s linear infinite}.pmd.balloon .w:after{content:" ✦";color:#E1BEE7}.pmd.balloon .w1{top:24%;animation-delay:-1s}.pmd.balloon .w2{top:44%;animation:pmRun2 4.5s linear infinite}.pmd.balloon .w3{top:64%;animation-delay:-2.4s}' +
+    '@keyframes pmRun{from{left:-40%}to{left:105%}}@keyframes pmRun2{0%{left:-40%}48%{left:38%;opacity:1;transform:none}58%{left:38%;opacity:0;transform:scale(1.6)}100%{left:38%;opacity:0}}' +
     '.pmd.balloon .h{animation:pmTapB 4.5s infinite}.pmd.balloon .ok{animation:pmOk 4.5s infinite}' +
     '@keyframes pmUp{from{bottom:-25%}to{bottom:110%}}@keyframes pmUp2{0%{bottom:-25%}48%{bottom:40%;opacity:1;transform:none}58%{bottom:40%;opacity:0;transform:scale(1.8)}100%{opacity:0}}' +
     '@keyframes pmTapB{0%,28%{left:80%;top:100%}46%{left:49%;top:50%}50%{left:49%;top:52%;transform:scale(.85)}60%,100%{left:49%;top:50%}}' +
@@ -64,12 +68,12 @@ const PMD = {
   html(pm) {
     const q = '<div class="q">她 很 高。</div>', h = '<div class="h">👆</div>', ok = '<div class="ok">✅</div>';
     let b = '';
-    if (pm === 'dragon') b = q + '<div class="w w1">small.</div><div class="w w2">She is tall.</div><div class="w w3">She are tall.</div>' + h + ok;
-    else if (pm === 'tf') b = q + '<div class="w">She is tall.</div><div class="b yes">⭕</div><div class="b no">❌</div>' + h + ok;
+    if (pm === 'dragon') b = q + '<div class="w w1">He is tall.</div><div class="w w2">She is tall.</div><div class="w w3">She are tall.</div><img class="pi hi" src="../rpg/chars/b31.jpg" alt=""><img class="pi pe" src="../rpg/pets/p07.jpg" alt="">' + h + ok;
+    else if (pm === 'tf') b = q + '<div class="w">She <span class="bw">are</span> tall.</div><div class="b yes">⭕</div><div class="b no">❌</div>' + h + ok;
     else if (pm === 'spot') b = q + '<div class="s">She <span class="bad"></span> tall.</div><div class="o o1">is</div><div class="o o2">am</div>' + h + ok;
     else if (pm === 'train') b = q + '<div class="tr"><div class="c c1"></div><div class="c c2"></div><div class="c c3"></div></div><div class="go">🚂 開車</div>' + h;
     else if (pm === 'balloon') b = q + '<div class="w w1">He is tall.</div><div class="w w2">She is tall.</div><div class="w w3">She is short.</div>' + h + ok;
-    else b = '<div class="r"><span>🐉</span><span>⚡</span><span>🔍</span><span>🚂</span><span>🎈</span></div>';
+    else b = '<div class="r"><span>🐾</span><span>⚡</span><span>🔍</span><span>🚂</span><span>☄️</span></div>';
     return '<div class="pmd ' + pm + '">' + b + '</div><div class="pmst">' + (PMD.STEP[pm] || []).map((s, i) => '<span>' + (i + 1) + ' ' + s + '</span>').join('') + '</div>';
   }
 };

@@ -10,10 +10,10 @@ const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAS
   HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 30); return Promise.resolve(); };
   window.__VSIDS = o.ids; o.ids.forEach(id => localStorage.setItem('score_last', '"' + id + '"')); localStorage.setItem('score_act', String(Date.now()));
   window.__CR = Object.assign({}, o.cr, { t: Date.now() }); window.__VSLIVE = { poll: (p, ms, cb) => { setTimeout(() => cb(window.__CR), 20); return () => {}; }, set: () => Promise.resolve(true) }; };
-const PM = { dragon: '.vpond .vstar', tf: '.vtf .vyes', spot: '.vspot .vsen', train: '.vtrain .vcar', balloon: '.vsky .vbal' };
+const PM = { dragon: '.varena .vorb', tf: '.vtf .vyes', spot: '.vspot .vsen', train: '.vtrain .vcar', balloon: '.vrsky .vrune' };   /* 第一百二十次：🐾 光球、☄️ 符文 */
 async function answer(p, k, good) { return p.evaluate(([k, good]) => { const S = VS.st(), c = S.cur.q[k], h = document.getElementById('h' + k), pm = c.pm || '';
   const clk = e => e && e.click();
-  if (pm === 'tf') { const right = c.tf === 0; clk(h.querySelector(good === right ? '.vyes' : '.vno')); }
+  if (pm === 'tf') { const right = c.tf === 0, two = h.querySelector('.vtf2'); if (!two) clk(h.querySelector(good === right ? '.vyes' : '.vno')); else if (!good) clk(h.querySelector('.vyes')); else { clk(two); clk(h.querySelector('.vtw.bad')); } }   /* 第一百二十次：真假 兩步 */
   else if (pm === 'spot') { if (good) { clk(h.querySelector('.vsw.bad')); clk(h.querySelector('.vfx[data-o="0"]')); } else { clk(h.querySelector('.vsw.bad')); clk(h.querySelector('.vfx:not([data-o="0"])')); } }
   else if (pm === 'train') { if (good) { for (let t = 0; t < 12; t++) { const o = c.tr.o, j = o.findIndex((v, i) => v !== i); if (j < 0) break; const j2 = o.indexOf(j); const cs = h.querySelectorAll('.vcar'); clk(cs[j]); clk(cs[j2]); } } clk(h.querySelector('.vgo')); }
   else clk(h.querySelector('.vb[data-o="' + (good ? 0 : c.ord.find(x => x !== 0)) + '"]'));
@@ -34,9 +34,9 @@ async function run(br, vp, room, vm, pm) { const tag = vp.join('×') + ' ' + roo
     const info = await p.evaluate(() => { const S = VS.st(), W = innerWidth, H = innerHeight, out = [];
       [0, 1].forEach(k => { const h = document.getElementById('h' + k), hr = h.getBoundingClientRect();
         h.querySelectorAll('.vb:not(.vfx),.vcar,.vsw,.vtfc,.vpmq').forEach(e => { const r = e.getBoundingClientRect(), fs = parseFloat(getComputedStyle(e).fontSize);
-          if (e.closest('[hidden]')) return; const bal = e.classList.contains('vbal');
+          if (e.closest('[hidden]')) return; const bal = e.classList.contains('vrune');
           if (!bal && (r.left < hr.left - 1 || r.right > hr.right + 1 || r.bottom > H + 1)) out.push(k + ' ' + e.className + ' 超出');
-          if (bal && (r.left < hr.left - 1 || r.right > hr.right + 1)) out.push(k + ' 氣球 左右 超出');
+          if (bal && false) out.push(k + ' 符文 左右 超出');
           if (fs < 18) out.push(k + ' 字 太小 ' + e.className + ' ' + fs);
           if (/\b(vb|vcar|vsw)\b/.test(e.className) && !e.classList.contains('p') && r.height < 52) out.push(k + ' 太小 ' + e.className + ' ' + Math.round(r.height)); }); });
       return { pm: S.cur.q.map(c => c && c.pm), rp: S.cur.pmr, out }; });

@@ -1506,7 +1506,7 @@ document.getElementById("whome").addEventListener("click",function(){location.hr
 #scbar.inl{display:inline-flex;border:2px solid #3BD16F;border-radius:999px;padding:0 3px 0 14px;font-size:clamp(22px,2.9vh,28px);vertical-align:middle;margin:0 0 0 .5em;gap:8px;letter-spacing:0}
 body.scq .url{display:none}
 /* 在家複習首頁（老師 2026-10-17 C8 另 6）：學生不知道要先登入 ➜ 大大的「兩個好習慣」：① 先〔🔑 登入〕練習才會記到老師那裡 ② 練完〔👋 登出〕保護自己和同學 */
-#scbar.hab{flex-direction:column;gap:clamp(8px,1.6vh,14px);background:radial-gradient(ellipse at 50% 0,#2A2008,#0A0A06 80%);border:3px solid #FFD54A;border-radius:22px;margin:4px 0 14px;padding:clamp(10px,2vh,18px) clamp(12px,2vw,24px)}
+#sctf{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin:8px auto;max-width:min(96vw,1100px);padding:10px 16px;border-radius:16px;background:#FFF8E1;border:3px solid #FFB300;color:#4E3B00;font-size:clamp(20px,2.6vh,26px);box-sizing:border-box}#sctf b{color:#B26A00}#sctf .tfi{background:#fff;border-radius:10px;padding:2px 10px}#sctf em{font-style:normal;font-weight:800}#sctf em.ok{color:#1F9D57}#sctf em.no{color:#C0392B}#scbar.hab{flex-direction:column;gap:clamp(8px,1.6vh,14px);background:radial-gradient(ellipse at 50% 0,#2A2008,#0A0A06 80%);border:3px solid #FFD54A;border-radius:22px;margin:4px 0 14px;padding:clamp(10px,2vh,18px) clamp(12px,2vw,24px)}
 #scbar.hab.in{background:#0D1F14;border-color:#3BD16F;flex-direction:row;padding:10px 16px}
 .hab .hh{font-size:clamp(26px,4.2vh,40px);color:#FFE07A}
 .hab .hgo{position:relative;display:inline-block;margin-right:clamp(50px,7.6vh,74px)}
@@ -3372,10 +3372,18 @@ function scBar(){var b=document.getElementById('scbar');if(!b)return;if(scLiveCt
     '<div class="hs"><div class="hst"><span class="hn">①</span><span>先 <b>🔑 登入</b> ➜ 你的 練習 和 努力 <span class="hfl"><i>📝</i><em>➜</em><i>📊</i></span> 都會 記在 老師 的 成績 裡</span></div>'+
     '<div class="hst"><span class="hn">②</span><span>練完 ➜ 一定 按 <b>👋 登出</b> ➜ <span class="hfl"><i>🛡</i></span> 保護 自己 和 同學 的 成績</span></div></div>':
     scAsked()?'<span class="hok">✅ <b>'+SCID+'</b> 已經登入：練習 都會 記下來 📊<small>練完 一定 按 👋 登出</small></span>'+scHeroA()+'<button class="scN" id="scBarOut">👋 登出</button>':
-    '<span>請問 這是您嗎？<b>'+SCID+'</b></span><button class="scY" id="scBarY">✅ 是</button><button class="scN" id="scBarOut">👋 不是，登出</button>';return}
+    '<span>請問 這是您嗎？<b>'+SCID+'</b></span><button class="scY" id="scBarY">✅ 是</button><button class="scN" id="scBarOut">👋 不是，登出</button>';scTf(b);return}
   b.innerHTML=!SCID?'<span>👤 還沒登入</span><button class="scK" id="scBarIn">🔑 登入</button>':
     scAsked()?'<span>👤 <b>'+SCID+'</b></span>'+scHeroA()+'<button class="scN" id="scBarOut">👋 登出</button>':
     '<span>請問 這是您嗎？<b>'+SCID+'</b></span><button class="scY" id="scBarY">✅ 是</button><button class="scN" id="scBarOut">👋 不是，登出</button>'}
+/* 2026-12-16 第一百二十次：👩‍🏫 老師 改判（寫字 題 電腦 判錯，老師 看過 改 對／錯）＝ 在家複習 首頁 登入 以後 橫幅 下面 一行（伺服器 {a:'me'} 的 tf；最近 14 天；伺服器 還 沒 部署 ＝ 沒有 tf ＝ 不 出現）*/
+var SCTF={id:'',L:null};
+function scTf(b){var old=document.getElementById('sctf');if(!SCID||!scAsked()){if(old)old.remove();return}
+  var show=function(){var L=SCTF.L||[],o=document.getElementById('sctf');if(!L.length){if(o)o.remove();return}if(!o){o=document.createElement('div');o.id='sctf';b.parentNode.insertBefore(o,b.nextSibling)}
+    o.innerHTML='<b>👩‍🏫 老師 改判</b><span>老師 看過 你 寫 的 字：</span>'+L.slice(0,3).map(function(x){return '<span class="tfi">'+scEsc(x[0])+' 第 '+x[1]+' 題 ➜ '+(x[2]?'<em class="ok">✔ 改成 對</em>':'<em class="no">✖ 改成 錯</em>')+'</span>'}).join('')+(L.length>3?'<span>…還有 '+(L.length-3)+' 題</span>':'')};
+  if(SCTF.id===SCID&&SCTF.L){show();return}SCTF={id:SCID,L:null};var me=SCID;
+  scFetch('a=me&id='+me).then(function(j){if(me!==SCID)return;SCTF.L=j&&j.me&&j.me.tf||[];show()},function(){})}
+function scEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* 登入以後橫幅上〔🦸 我的英雄〕（2026-10-17 第八次）；在〔🦸 我的英雄〕那一頁、總首頁（一行的小橫幅，量過放了會多出捲軸）不放 */
 function scHeroA(){var b=document.getElementById('scbar');return window.SCLIVE||scLiveCtx()||location.pathname.indexOf('/rpg/')>=0||(b&&b.classList.contains('inl'))?'':'<a class="scH" role="button" tabindex="0" data-rpg="1">'+scCovI()+'戰神之路</a>'}
 /* 連結用點的（不寫 href：在家複習 r1/ 的複製程式會把 href 換路徑） */

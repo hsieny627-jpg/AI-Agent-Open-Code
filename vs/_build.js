@@ -49,20 +49,40 @@ const CSS = `
 /* 2026-12-10 第九十九次：⚔️ 5 種 新 玩法 */
 .vh.pm .vq.pmhide{display:none}
 .vpmq{font-size:clamp(20px,3.2vh,30px);font-weight:800;color:#FFD24A;text-align:center;margin:4px 0}.vpmq small{display:block;color:#fff;font-weight:700;font-size:.85em;opacity:.9}
-.vpond,.vsky{position:relative;flex:1;min-height:clamp(240px,42vh,460px);border-radius:24px;overflow:hidden}
-.vpond{background:radial-gradient(ellipse at 50% 110%,#3B1C7A 0,#170C3E 60%,#0B0624 100%);box-shadow:inset 0 0 40px rgba(124,92,255,.5)}
-.vpond .vdrg{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:clamp(54px,9vh,90px);filter:drop-shadow(0 0 14px #FF6A3D);animation:vdrg 2.4s ease-in-out infinite;pointer-events:none}
-@keyframes vdrg{50%{transform:translateX(-50%) translateY(-8px) scale(1.06)}}
-.vb.vstar{position:absolute;width:46%;min-height:64px;padding:10px 12px;border-radius:999px;background:linear-gradient(135deg,#FFF6C8,#FFD24A);color:#1B1640;border:4px solid #FFF;box-shadow:0 0 22px rgba(255,210,74,.8);font-size:clamp(18px,2.8vh,28px);animation:vfl 3.2s ease-in-out infinite}
-.vstar.s0{left:3%;top:6%}.vstar.s1{right:3%;top:22%;animation-delay:-.8s}.vstar.s2{left:3%;top:44%;animation-delay:-1.6s}.vstar.s3{right:3%;top:58%;animation-delay:-2.4s}
-.vstar::before{content:'⭐';margin-right:6px}
-@keyframes vfl{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-8px)}50%{transform:translate(-4px,6px)}75%{transform:translate(-8px,-4px)}}
-.vsky{background:linear-gradient(#5FB4FF,#B9E3FF 70%,#E9F7FF)}
-.vb.vbal{position:absolute;bottom:-30%;width:44%;min-height:72px;padding:12px 10px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;color:#fff;border:3px solid rgba(255,255,255,.85);font-size:clamp(18px,2.7vh,27px);text-shadow:0 2px 3px rgba(0,0,0,.35);animation:vbal 7s linear infinite;animation-delay:calc(-1 * var(--d))}
-.vb.vbal::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:40px;background:rgba(0,0,0,.35)}
-.vbal.b0{left:4%;background:radial-gradient(circle at 30% 30%,#FF8FB1,#E0245E)}.vbal.b1{right:4%;background:radial-gradient(circle at 30% 30%,#9DE7FF,#1E88E5)}.vbal.b2{left:28%;background:radial-gradient(circle at 30% 30%,#B8F5A0,#2E9D3A)}.vbal.b3{right:28%;background:radial-gradient(circle at 30% 30%,#FFE08A,#E08A00)}
-@keyframes vbal{0%{bottom:-30%}100%{bottom:110%}}
-.vsky:hover .vbal,.vbal.lock,.vbal.ok,.vbal.no,.vbal.dim{animation-play-state:paused}
+.varena,.vrsky{position:relative;flex:1;min-height:clamp(250px,44vh,470px);border-radius:24px;overflow:hidden}
+.varena{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:clamp(10px,1.6vh,16px);align-content:start;padding:clamp(10px,1.6vh,16px) clamp(8px,1vw,12px) clamp(86px,13vh,120px);background:radial-gradient(ellipse at 50% 105%,#2E4A8F 0,#1B2F6B 45%,#0D1B4A 100%);box-shadow:inset 0 0 40px rgba(128,222,234,.35)}
+.vb.vorb{min-height:64px;padding:10px 12px;border-radius:24px;border:3px solid #80DEEA;background:radial-gradient(ellipse at 30% 25%,rgba(128,222,234,.55),rgba(13,27,74,.92) 70%);color:#fff;box-shadow:0 0 18px rgba(128,222,234,.45);font-size:clamp(18px,2.8vh,28px);animation:vbob 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes vbob{50%{transform:translateY(-7px)}}
+.vorb.lock,.vorb.dim,.vorb.ok,.vorb.no{animation:none}
+.vduo{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.vhero{width:clamp(60px,9vh,84px);height:clamp(60px,9vh,84px);border-radius:16px;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 18px rgba(255,210,74,.55);background:#222}
+.vpet{width:clamp(44px,6.5vh,60px);height:clamp(44px,6.5vh,60px);border-radius:50%;object-fit:cover;border:3px solid #fff;background:#222;position:relative;z-index:3;transition:transform .45s cubic-bezier(.3,1.4,.6,1)}
+.vrsky{background:radial-gradient(ellipse at 50% 100%,#1A237E 0%,#0A0F2C 70%)}
+.vrsky::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 35%,#fff,transparent),radial-gradient(1px 1px at 40% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 80%,#fff,transparent),radial-gradient(1px 1px at 25% 55%,#fff,transparent);opacity:.8}
+.vb.vrune{position:absolute;left:-75%;min-height:60px;padding:6px 16px 6px 12px;border-radius:30px;border:3px solid #B39DDB;background:linear-gradient(90deg,rgba(124,77,255,0) 0%,rgba(124,77,255,.55) 30%,#311B92 70%);color:#fff;font-size:clamp(18px,2.8vh,28px);white-space:nowrap;animation:vfly var(--t) linear infinite;animation-delay:var(--d);z-index:2}
+.vb.vrune::after{content:'✦';color:#E1BEE7;margin-left:8px;text-shadow:0 0 10px #E040FB}
+@keyframes vfly{from{left:-75%}to{left:105%}}
+.vrsky.lock .vrune,.vrune.lock,.vrune.dim,.vrune.ok,.vrune.no{animation-play-state:paused}
+.vcaster{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:clamp(58px,8.5vh,76px);height:clamp(58px,8.5vh,76px);border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 20px rgba(255,213,79,.6);pointer-events:none;z-index:1}
+.vbolt{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff,#E040FB 50%,transparent 70%);box-shadow:0 0 26px #E040FB;z-index:5;transition:left .45s ease-in,top .45s ease-in;pointer-events:none}
+.vtfc .vtw{display:inline-block;padding:0 4px;border-radius:8px}
+.vtfc.pick .vtw{cursor:pointer;outline:2px dashed #7986CB;margin:3px;min-height:52px;line-height:52px;padding:0 10px}
+.vtfc .vtw.hit{background:#E53935;color:#fff;outline:none}.vtfc .vtw.miss{background:#9E9E9E;color:#fff;outline:none}
+.vscan{position:relative;overflow:hidden}.vscan::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,rgba(128,222,234,.6),transparent);animation:vscan 2.4s linear infinite;pointer-events:none}
+@keyframes vscan{to{left:110%}}
+.vflash{animation:vflash .6s ease-out}@keyframes vflash{0%{box-shadow:0 0 0 0 #fff}40%{box-shadow:0 0 60px 26px #FFF59D}100%{box-shadow:0 0 0 0 transparent}}
+.vcar{display:inline-flex;flex-direction:column;align-items:center;justify-content:center}.vcar small{font-size:clamp(18px,2.4vh,24px);color:#7A4D00;font-weight:800;max-height:0;opacity:0;overflow:hidden;transition:opacity .2s}
+.vcars.rd .vcar.read{background:linear-gradient(#FFE082,#FFB300);transform:translateY(-8px) scale(1.06)}.vcars.rd .vcar.read small,.vcars.done .vcar small{max-height:2em;opacity:1}
+#vbeam{position:fixed;left:0;right:0;top:clamp(54px,8vh,74px);height:clamp(30px,4.4vh,42px);z-index:4;display:none;background:rgba(10,6,36,.85);border-bottom:2px solid rgba(255,255,255,.12)}
+#vbeam canvas{position:absolute;inset:0;width:100%;height:100%}#vbeam b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(16px,2.2vh,20px);text-shadow:0 0 6px #000,0 0 10px #000;white-space:nowrap;pointer-events:none}
+body.vbm.playing #vbeam{display:block}body.vbm.playing #vsplit{top:calc(clamp(54px,8vh,74px) + clamp(30px,4.4vh,42px))}
+body.vfin #vbeam{background:linear-gradient(90deg,#7A4A00,#3A2400,#7A4A00)}body.vfin #vbeam b{color:#FFE082}
+.vhfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.vult{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(30px,5.5vh,56px);font-weight:900;color:#fff;text-align:center;text-shadow:0 0 20px #FF6D00,0 0 40px #FF3D00;animation:vult 1.3s ease-out forwards;background:radial-gradient(circle,rgba(255,145,0,.5),rgba(255,61,0,.12) 55%,transparent 75%)}
+@keyframes vult{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.12);opacity:1}70%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+.vcombo{align-self:center;background:linear-gradient(90deg,#FF6D00,#FFB300);color:#1B1640;border-radius:999px;padding:2px 16px;font-size:clamp(16px,2.2vh,22px);font-weight:900}
+.vcz{display:block;font-size:.6em;opacity:.85}.vp .vst3{background:linear-gradient(90deg,#FF6D00,#FFB300)!important;color:#1B1640}
+@media (prefers-reduced-motion:reduce){.vrune,.vorb,.vscan::after{animation-duration:0s!important}}
 .vtf{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
 .vtfc{background:#fff;color:#1B1640;border-radius:22px;padding:18px;text-align:center;font-size:clamp(24px,4vh,40px);font-weight:800;box-shadow:0 0 0 5px #FFD24A,0 0 30px rgba(255,210,74,.7);animation:vzap .5s ease-out}
 @keyframes vzap{0%{transform:scale(.6);filter:brightness(3)}100%{transform:scale(1)}}
@@ -163,6 +183,7 @@ const html = `<!DOCTYPE html>
 ${CL.home(0, '../', 'school')}
 <script src="../live/fb.js"></script>
 <div id="vtop"><div class="vp" id="vp0"></div><div class="vmid"><span id="vrnd">⚔️ 左右 對戰</span><span id="vmode"></span></div><div class="vp" id="vp1"></div></div>
+<div id="vbeam"><canvas></canvas><b id="vbt">⚡ 能量 光束：答對 把 光球 推 向 對方</b></div>
 <div id="vsplit"><div class="vh" id="h0"></div><div class="vh" id="h1"></div></div>
 <button id="vspk" hidden aria-label="再 聽 一次">🔊<small>聽</small></button>
 <div id="vmsg" hidden></div><div id="vcv" hidden></div>

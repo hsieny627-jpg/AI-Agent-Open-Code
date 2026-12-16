@@ -44,12 +44,14 @@ const VP = [[1180, 820], [820, 1180], [1920, 1080]]; let F = [], n = 0; const ck
     for (let i = 0; i < 4; i++) { const q = await p.evaluate(() => { const Q = __SPL.Q(); return Q.L[Q.i]; });
       const word = (i === 3 ? 'zzz' : q.e).replace(/[^A-Za-z ]/g, ''), st = q.h ? 1 : 0;
       await p.evaluate(w => { let x = .4, all = []; for (const c of w.replace(/ /g, '')) { const t = HW.T[c][0], xs = t.flat().map(q => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs); all = all.concat(t.map(s => s.map(q => [q[0] - x0 + x, q[1]]))); x += (x1 - x0) + .35; } __SPL.PAD().set(all); }, word.slice(st));
-      await p.evaluate(() => __SPL.wKey('ok')); await p.waitForTimeout(i === 3 ? 2400 : 1000);
+      await p.evaluate(() => __SPL.wKey('ok')); if (i === 3) { await p.waitForTimeout(250); const mc = await p.$$eval('#fb .mine canvas', a => a.map(e => { const r = e.getBoundingClientRect(); return [r.right, r.height]; })); ck(mc.length === 1 && mc[0][0] <= w + 1 && mc[0][1] >= 60, T + '答錯 沒有〔✍️ 你 寫 的〕筆畫 ' + JSON.stringify(mc)); } await p.waitForTimeout(i === 3 ? 2150 : 1000);
       const r = await p.evaluate(() => { const Q = __SPL.Q(); return Q.res[Q.res.length - 1]; }); ck(r && r[0] === (i === 3 ? 0 : 1), T + '第 ' + (i + 1) + ' 題 ' + word + ' 判 ' + JSON.stringify(r)); }
     /* 手指 真的 畫 一筆（l）：格子 收得到 */
     const cb = await p.$eval('#padw canvas', e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
     await p.mouse.move(cb[0] + cb[2] * .4, cb[1] + cb[3] * .12); await p.mouse.down(); await p.mouse.move(cb[0] + cb[2] * .4, cb[1] + cb[3] * .5, { steps: 6 }); await p.mouse.move(cb[0] + cb[2] * .4, cb[1] + cb[3] * .64, { steps: 4 }); await p.mouse.up();
     ck(await p.evaluate(() => __SPL.PAD().strokes().length === 1), T + '手指 寫 一筆 收到');
+    await p.evaluate(() => __SPL.finish('time')); await p.waitForTimeout(400); /* 第一百二十次：錯題 總複習 也 看得到 自己 的 筆畫 */
+    const wm = await p.$$eval('.wc .mine canvas', a => a.map(e => e.getBoundingClientRect().right)); ck(wm.length >= 1 && wm.every(x => x <= w + 1), T + '錯題 總複習 沒有 自己 的 筆畫 ' + JSON.stringify(wm));
     await p.close(); }
   { const p = await b.newPage({ viewport: { width: 1180, height: 820 } }); const T = '🏆 模擬 比賽 ';
     await p.route('**/score/url.js', r => r.fulfill({ body: 'window.SCORE_URL="";', contentType: 'text/javascript' })); await p.route('**/live/fb.js', r => r.fulfill({ body: '', contentType: 'text/javascript' }));

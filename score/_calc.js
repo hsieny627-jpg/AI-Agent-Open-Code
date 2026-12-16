@@ -480,7 +480,10 @@ var SC = (function () {
       if (!td && r.acc != null) { var x = S[r.set] = S[r.set] || [r.t, 0, 0, 0, 0]; x[1] = Math.max(x[1], r.acc); x[3]++; x[4] = r.t; if (r.t - x[0] >= 7 * DAY && r.acc >= STAR) x[2] = 1; }
       (r.qs || []).forEach(function (q, j) { var st = (typeof q[6] === 'string' && q[6].charAt(0) !== '~' ? q[6] : '') || (td ? '' : r.set); if (!st) return; W[st + '#' + (q[5] == null ? j : q[5])] = [st, q[5] == null ? j : q[5], r.t, q[0] ? 1 : 0]; }); });
     var w = Object.keys(W).map(function (k) { return W[k]; }).filter(function (x) { return !x[3] && x[2] > now - WDAYS * DAY; }).sort(function (a, b) { return b[2] - a[2]; }).slice(0, 60).map(function (x) { return [x[0], x[1], x[2]]; });
-    return { s: S, w: w, now: now }; }
+    /* 2026-12-16 第一百二十次：👩‍🏫 老師 改判（hwFix 的 r.tf）最近 14 天 ➜ 學生 平板 看得到 [題組 名稱, 第幾題（1 起）, 1 對／0 錯, 時間] */
+    var tf = []; (rs || []).forEach(function (r) { if (!r.tf || r.x || r.t < now - 14 * DAY) return; for (var k in r.tf) tf.push([String(r.name || r.set).slice(0, 40), +k + 1, r.tf[k] ? 1 : 0, r.t]); });
+    tf.sort(function (a, b) { return b[3] - a[3]; });
+    return { s: S, w: w, now: now, tf: tf.slice(0, 10) }; }
   /* 🎁 全班獎勵（2026-10-25 第二十五次，老師：暫時規定＋「練得愈多天、拿愈多」，取代第二十二次的「全班每一個人都練 3 天 ➜ 每人 🪙200 ⭐100」）：
      每個星期一自動發「上一週」：① 基本目標 ＝ 名單上 8 成的人（無條件進位：30 人 ➜ 24 人）練 2 天以上 ➜ 自己練 2 天以上的人照天數拿 t1；
      ② 進階目標 ＝ 名單上每一位都練 3 天以上 ➜ 每一個人照天數拿 t2（比 t1 多）；完全沒練、只練 1 天的人拿不到。編號 cw|那一週星期一|班級（同一班同一週只發一次） */
