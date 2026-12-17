@@ -146,7 +146,7 @@ function spStart() { if (SP.busy) return; SP.busy = 1; SP.skip = 0; $('#sgo').di
     REC.start(function (v) { var l = document.getElementById('lvl'); if (l) l.style.width = Math.round(v * 100) + '%'; }, spStop); }); }
 function spStop() { if (SP.busy !== 1) return; SP.busy = 2; $('#sres').innerHTML = '<div class="rmsg">🤖 聽 中…</div>';
   REC.stop(function (r) { var x = ITEMS[T.ii], k = akey(x.s); refOf(k, function (R) { var Fo = []; FOIL.concat(ITEMS.filter(function (i) { return i.type === 'sp' && i !== x; }).map(function (i) { return akey(i.s); })).forEach(function (f) { if (SP.refs[f] && f !== k) Fo.push(SP.refs[f]); });
-    var s = REC.score(r, R, { text: x.s.replace(/[’]/g, "'"), foils: Fo }); SP.busy = 0; $('#sgo').disabled = false;
+    var s = REC.score(r, R, { text: x.s.replace(/[’]/g, "'"), foils: Fo, w20: 1 }); SP.busy = 0; $('#sgo').disabled = false;
     if (s.silent) { $('#sres').innerHTML = '<div class="rmsg">👂 沒有 聽到 聲音，靠近 平板 再 大聲 一點，再 錄 一次（不 算 次數）</div>'; return; }
     s.tot = Math.round(0.8 * s.pron + 0.2 * s.inton);   /* 第八十八次（老師：每 一班 重新 前後測＋前後測 也 80／20）：全網站 一把 尺 ＝ 發音 80％＋語調 20％ */
     SP.tries++; if (!SP.best || s.tot > SP.best.tot) SP.best = s;

@@ -24,7 +24,7 @@
   window.recLine = function () { var L = lines(), x = L[RC.li], w = RC.who; $('#rprog').innerHTML = recProg(); RC.heard = 0; HIDE.rev = 1;
     $('#rbox').innerHTML = '<div class="turn" id="rturn">👉 第 ' + RC.li + ' 句：輪到 ' + badge(w).replace(/<[^>]+>/g, '') + ' 錄音' + (ST.mode === 2 ? '<small>（等一下 換 ' + badge(1 - w).replace(/<[^>]+>/g, '') + ' 錄 同 一句；兩個 人 都 要 錄 6 句）</small>' : '') + '</div>' +
       '<div class="rsen">' + esc(x.en.replace(/'/g, '’')) + '</div><div class="tzh">' + esc(x.zh) + '</div>' +
-      '<div class="rsteps"><span class="rs on" id="rs1">① 🔊 先 聽</span><span class="rs" id="rs2">② 🎤 錄音</span><span class="rs" id="rs3">③ 🤖 分數</span></div>' +
+      '<div class="rsteps"><span class="rs on" id="rs1">① 🔊 先 聽</span><span class="rs" id="rsS">② 🗣 跟著 唸</span><span class="rs" id="rs2">③ 🎤 錄音</span><span class="rs" id="rs3">④ 🤖 分數</span></div>' +
       '<div class="row2"><button class="big b4" id="rlis" onclick="recListen()">🔊 先 聽 正確 發音</button><button class="big" id="rgo" disabled onclick="recStart()">🎤 開始 錄音</button></div><div class="rres" id="rres"></div>';
     setTimeout(recListen, 300); };
   /* 錄音 檔：記住 最後 一次 錄 的 聲音 */
@@ -120,7 +120,7 @@
   RULES.R.story = [
     ['⌨️', '打字 ＝ <b>🎯 正確 80%</b> ＋ <b>⚡ 速度 20%</b>', bar('a', '🎯 80%', 'b', '⚡ 20%') + '全部 打 對 才 能 下 一句'],
     ['⏱', '每 一句 <b>1 分鐘</b>', demo + '到 0 還 可以 打，但 <b>愈 久 分數 愈 低</b>'],
-    ['🎤', '錄音 ＝ <b>🗣 發音 80%</b> ＋ <b>🎵 語調 20%</b>', bar('c', '🗣 80%', 'd', '🎵 20%') + '6 句 都 要 錄'],
+    ['🎤', '錄音 ＝ <b>🗣 發音 90%</b> ＋ <b>🎵 語調 10%</b>', bar('c', '🗣 90%', 'd', '🎵 10%') + '先 聽 ➜ 跟著 唸 ➜ 才 錄；6 句 都 要 錄'],
     ['🔓', '錄音 平均 <b>80 分 以上</b> ➜ 📸 照片＋🪄 3D 特效', '<span class="r85d"><span class="r85m"><i></i><b style="left:80%"></b></span> 🔓</span>不到 80 也 可以 送出 作品'],
     ['🪄', '分數 愈 高 ➜ <b>特效 愈 炫</b>', '<span class="r85st"><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i></span>18 種、每 人 最多 5 個'],
     ['🏠', '回家 做 ➜ <b>⭐ 經驗值 🪙 金幣 ✖5</b>', '到 12/13（日）晚上 11:59']];

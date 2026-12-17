@@ -76,11 +76,19 @@ function recNo(m) { $('#rbox').innerHTML = '<div class="rmsg">🎤 ' + esc(m) + 
 function recProg() { return chipBox(RC.a, RC.li, function (n) { return !!RC.best[n]; }, function (n) { return RC.best[n] ? ' ' + RC.best[n].tot : ''; }); }
 function recLine() { var L = lines(), x = L[RC.li], w = owner(RC.a, RC.li); $('#rprog').innerHTML = recProg(); RC.heard = 0;
   $('#rbox').innerHTML = '<div class="turn" id="rturn"></div><div class="rsen">' + esc(x.en.replace(/'/g, '’')) + '</div><div class="tzh">' + esc(x.zh) + '</div>' +
-    '<div class="rsteps"><span class="rs on" id="rs1">① 🔊 先 聽</span><span class="rs" id="rs2">② 🎤 錄音</span><span class="rs" id="rs3">③ 🤖 分數</span></div>' +
+    '<div class="rsteps"><span class="rs on" id="rs1">① 🔊 先 聽</span><span class="rs" id="rsS">② 🗣 跟著 唸</span><span class="rs" id="rs2">③ 🎤 錄音</span><span class="rs" id="rs3">④ 🤖 分數</span></div>' +
     '<div class="row2"><button class="big b4" id="rlis" onclick="recListen()">🔊 先 聽 正確 發音</button><button class="big" id="rgo" disabled onclick="recStart()">🎤 開始 錄音</button></div><div class="rres" id="rres"></div>';
   $('#rlis').disabled = true; spin($('#rturn'), w, ' 錄音', function () { $('#rprog').innerHTML = recProg(); $('#rturn').innerHTML = '👉 第 ' + RC.li + ' 句：輪到 ' + badge(w).replace(/<[^>]+>/g, '') + ' 錄音' + (ST.mode === 2 ? '<small>（另一位 👂 一起 聽、幫 忙 看）</small>' : ''); $('#rlis').disabled = false; setTimeout(recListen, 300); }); }
 function sayAny(s, cb) { var k = STAUD[akey(s)]; if (k) { say(s, cb); return; } try { var u = new SpeechSynthesisUtterance(s); u.lang = 'en-US'; u.rate = 0.85; u.onend = function () { if (cb) cb(); }; speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(function () { if (cb) { var f = cb; cb = null; f(); } }, 4000); } catch (e) { if (cb) setTimeout(cb, 300); } }
-function recListen() { var b = $('#rlis'); if (!b) return; b.classList.add('pl'); sayAny(lines()[RC.li].en, function () { b.classList.remove('pl'); RC.heard = 1; var g = $('#rgo'); if (g) { g.disabled = false; g.classList.add('glow'); } $('#rs1').classList.add('ok'); $('#rs2').classList.add('on'); }); }
+/* 2026-12-17 第一百二十二次（老師 選 丙：先 跟唸 再 錄）：① 🔊 聽 ➜ ② 🗣 跟著 唸 一次（這 時候 不 錄音、不 算 分；再 播 一次 正確 發音，學生 跟著 唸，金色 進度 條 跑完）➜ ③ 🎤 才 能 錄音。
+   每 一句 只 在 第一次 聽 的 時候 演 跟唸；之後 再 按〔🔊〕＝ 只 聽。量測 不 等 ＝ window.__SHADOWFAST。 */
+function recListen() { var b = $('#rlis'); if (!b) return; b.classList.add('pl'); var li = RC.li, first = !RC.heard;
+  var open = function () { RC.heard = 1; var g = $('#rgo'); if (g) { g.disabled = false; g.classList.add('glow'); } var q = $('#rsS'); if (q) q.classList.add('ok'); var r2 = $('#rs2'); if (r2) r2.classList.add('on'); var t = document.getElementById('rshad'); if (t) t.innerHTML = '<b>👍 很 好！</b>現在 按〔🎤 開始 錄音〕'; };
+  sayAny(lines()[li].en, function () { b.classList.remove('pl'); if (RC.li !== li || !$('#rs1')) return; $('#rs1').classList.add('ok');
+    if (!first || RC.busy) { if (first) open(); return; }
+    var q = $('#rsS'); if (q) q.classList.add('on'); var k = STAUD[akey(lines()[li].en)], ms = window.__SHADOWFAST ? 0 : Math.max(2600, ((k ? k[1] : 2) * 1.25 + 0.9) * 1000);
+    var res = $('#rres'); if (res && !res.querySelector('.rcard')) res.innerHTML = '<div class="rshad" id="rshad"><b>🗣 換 你 跟著 唸 一次</b><small>（還 沒 錄音，不 算 分數）</small><span class="rshb"><i style="animation-duration:' + ms + 'ms"></i></span></div>';
+    b.disabled = true; sayAny(lines()[li].en, function () {}); setTimeout(function () { if (RC.li !== li || !$('#rlis')) return; $('#rlis').disabled = false; open(); }, ms); }); }
 function recStart() { if (RC.busy) return; RC.busy = 1; var g = $('#rgo'); g.disabled = true; $('#rres').innerHTML = '<div class="rmsg">🎤 請 對著 平板 說…（麥克風 打開 中）</div>';
   REC.open(function (e) { if (e) { RC.busy = 0; recNo('麥克風 打不開（' + (e.name || e) + '）'); return; }
     $('#rres').innerHTML = '<div class="recing"><span class="mic">🎤</span><span class="lvl"><i id="lvl"></i></span><div class="rmsg">說：' + esc(lines()[RC.li].en.replace(/'/g, '’')) + '</div><button class="big b3" onclick="recStop()">⏹ 錄好 了</button></div>';
@@ -123,8 +131,8 @@ function anaHTML(s, x, prev, b) { var it = anaItems(s), md = s.tot >= 90 ? ['�
   var up = prev != null ? (s.tot > prev ? '<div class="rup">📈 上次 最 高 ' + prev + ' ➜ 這次 ' + s.tot + '　⬆ 進步 ' + (s.tot - prev) + ' 分！🎉</div>' : '<div class="rup k">⭐ 你 的 最 高 紀錄：' + prev + ' 分　再 錄 一次 挑戰 破 紀錄！</div>') : '';
   var off = s.onTask === false ? '<div class="rtip">🤔 好像 唸 了 別 的 句子？先 按〔🔊 聽 正確 的〕，再 跟著 唸 一次！</div>' : '';
   return '<div class="rcard"><div class="rtop"><span class="md">' + md[0] + '</span><div class="rtot"><span id="rtn">0</span><small>分</small></div><span class="mdt">' + md[1] + '</span></div>' + up + off +
-    '<div class="rbar"><span>🗣 發音（80%）</span><span class="t"><i style="--w:' + s.pron + '%"></i></span><b>' + s.pron + '</b></div>' +
-    '<div class="rbar"><span>🎵 語調（20%）</span><span class="t"><i style="--w:' + s.inton + '%"></i></span><b>' + s.inton + '</b></div>' +
+    '<div class="rbar"><span>🗣 發音（90%）</span><span class="t"><i style="--w:' + s.pron + '%"></i></span><b>' + s.pron + '</b></div>' +
+    '<div class="rbar"><span>🎵 語調（10%）</span><span class="t"><i style="--w:' + s.inton + '%"></i></span><b>' + s.inton + '</b></div>' +
     '<div class="rws">' + ws + '</div><div class="rleg"><span class="wok">綠色</span> ＝ 清楚　<span class="wmiss">橘色</span> ＝ 再 清楚 一點</div>' + cvSVG(s, x) +
     '<div class="agrid">' + it.map(function (q, k) { return '<div class="ai" style="animation-delay:' + (0.3 + k * 0.25) + 's"><span class="aic">' + q.ic + '</span><span class="anm">' + q.nm + '</span>' + star(q.st) + '</div>'; }).join('') + '</div>' +
     '<div class="cmt"><b>🌟 你 很 棒 的 地方：</b><br>' + good.map(function (q) { return '✔ ' + q.good; }).join('<br>') + '</div>' +

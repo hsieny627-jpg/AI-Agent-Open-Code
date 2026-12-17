@@ -149,3 +149,6 @@ body{overflow-x:visible;background-attachment:fixed}
   .r2frow .r2fst{width:min(64vw,calc((100vh - 400px) * 16 / 10));flex:none}
   .r2frow .r2fp{grid-template-columns:repeat(2,1fr);width:min(30vw,380px);align-content:center}
 }
+
+/* 第一百二十二次 丙：🗣 跟著 唸 */
+.rshad{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(22px,3vh,30px);color:#FFE38A;font-weight:900;text-align:center}.rshad small{font-size:.72em;color:#BFD3FF;font-weight:700}.rshb{display:block;width:min(86%,520px);height:14px;border-radius:999px;background:#23305E;overflow:hidden;border:2px solid #56689E}.rshb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#FFE07A,#F5B829);transform-origin:0 50%;animation:rshb 3s linear both}@keyframes rshb{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
