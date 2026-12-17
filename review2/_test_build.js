@@ -7,7 +7,8 @@ const TD = { pre: TDm.form('pre'), post: TDm.form('post'), keep: TDm.KEEP };
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
 const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
 const SCORE = require('../score/_client.js').home(4, '../', 'school');
-const W = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
+const MAIN = require.main === module;   /* 第一百二十三次：dream/_test_build.js 也 用 這裡 的 樣板（require 進來 的 時候 不 寫 檔）*/
+const W = (f, s) => MAIN && fs.writeFileSync(path.join(__dirname, f), s);
 const BASE = `*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#0B1026}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#24305E,#0B1026 70%);color:#fff;font-family:"Andika","Noto Sans TC","PingFang TC",sans-serif;overflow-x:hidden}
@@ -269,4 +270,5 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 </script></body></html>`;
 W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_prac103.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_retro116.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_result123.js'), 'utf8')));   /* 第一百二十三次：秒懂化（分頁＋秒懂 卡）*/
 console.log('test／qr／result ok：前測 ' + TD.pre.items.length + ' 題、後測 ' + TD.post.items.length + ' 題、問卷 ' + TDm.SV.length + ' 題');
-require('./_andika.js')();
+if (MAIN) require('./_andika.js')();
+module.exports = { CSS, test, SCORE, LDB, RU, REC, TJS };
