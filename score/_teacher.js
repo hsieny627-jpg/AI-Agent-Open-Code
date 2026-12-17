@@ -38,6 +38,15 @@ module.exports = function (CALC, XL, BANK) {
 .xt th{color:#AFC0D8;font-size:18px}.xt tr.x0 td{opacity:.55}.xy{color:#7CF0A8;white-space:nowrap}.xn{color:#8C97B0;white-space:nowrap}.xbad{display:inline-block;padding:2px 10px;border-radius:10px;color:#fff}
 .xch{display:flex;gap:8px;flex-wrap:wrap}.xc{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:12px;border:2px solid;background:#121829;font-size:18px;white-space:nowrap}.xc b{padding:1px 8px;border-radius:8px;color:#fff}
 .xnote{font-size:22px;color:#FFE27A}
+.xhm{white-space:nowrap;letter-spacing:-2px;padding:1px 6px 1px 4px;border-radius:9px;background:#22305A;border:1px solid #6E8BFF}.xlast{white-space:nowrap}.xlast b{color:#FFE27A;margin-right:6px}.xc[data-xp]{cursor:pointer}.xc.cur{outline:4px solid #FFD54A;background:#2A2400}
+#xdt{position:fixed;inset:0;z-index:91;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.94)}#xdt.on{display:flex}
+.xdb{width:min(1280px,96vw);max-height:94vh;overflow:auto;background:#141A2C;border:3px solid #FFD54A;border-radius:24px;padding:20px 26px;display:flex;flex-direction:column;gap:12px;font-size:24px}
+.xdh{display:flex;justify-content:space-between;align-items:center;gap:12px}.xdh h2{font-size:38px;margin:0}.xdb h3{font-size:28px;margin:8px 0 0;color:#FFE27A}
+.xdbig{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.xdbig div{padding:10px;border-radius:16px;background:#0E1424;border:2px solid #34405E;text-align:center;font-size:21px}.xdbig b{display:block;font-size:50px;color:#fff;line-height:1.15}.xdbig small{font-size:26px;color:#AFC0D8}
+.xqs{display:flex;flex-wrap:wrap;gap:8px}.xq{position:relative;min-width:92px;padding:6px 10px 6px;border-radius:12px;display:inline-flex;flex-direction:column;align-items:center;font-size:26px;font-weight:800;border:2px solid}
+.xq i{font-style:normal;font-size:15px;color:#AFC0D8;font-weight:400}.xq small{font-size:16px;font-weight:400;color:#DDE6EE}.xq em{font-style:normal;font-size:22px;color:#fff}
+.xq.ok{background:#0F3A24;border-color:#1F9D57;color:#7CF0A8}.xq.no{background:#48161A;border-color:#E0535F;color:#FF9AA2}.xq.na{background:#252B3D;border-color:#5B6478;color:#AFC0D8}
+.xtip{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.xtip li{padding:10px 14px;border-radius:14px;background:#0E1424;border-left:8px solid #FFD54A;font-size:25px;line-height:1.5}.xtip b{color:#FFE27A}
 #xlb{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.94)}#xlb.on{display:flex}
 .xlbb{width:min(1000px,94vw);max-height:92vh;overflow:auto;padding:20px 26px;border-radius:24px;background:#141B30;border:3px solid #FFD54A}.xlbb h2{color:#FFD54A;font-size:34px;margin:0 0 6px}.xlbb p{font-size:20px;color:#C9D6F5}
 .xlbb ol{list-style:none;padding:0;margin:10px 0;font-size:26px}.xlbb li{display:flex;gap:16px;align-items:center;padding:8px 10px;border-bottom:1px solid #2C3550}.xlbb .rk{min-width:5em;color:#FFD54A;font-weight:900}.xlbb li b{padding:2px 12px;border-radius:10px;color:#fff}
@@ -2152,6 +2161,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 var QSMSG='';
 /* 2026-12-12 第一百一十次 老師 1、2：〔🏅 比賽 練習〕獨立 專區（✏️ 拼字 比賽 spl-1～5；🎤 朗讀 比賽 rdc-1～5 做好 以後 也 在 這裡）。不 算進 其他 分數。
    一眼 看 出：誰 在 🏠 回家 時段（非 上課 時間，SC.when＝out）練 了、每 一次 的 成績（🟢 ≧80 🟡 60～79 🔴 <60）；排行榜（每 人 最好 那 一次：💯 正確率 ➜ ⏱ 秒數 少）＋〔🎉 頒獎 典禮〕老師 決定 */
+var SPW=${JSON.stringify(require('../spell/_words.js').filter(w => w[3] === 3 || w[3] === 4).map(w => [w[1].split('/').map(x => x.trim()).filter(Boolean).join(' / '), w[2]]))};   /* 2026-12-17 第一百二十二次：拼字 單字 表（號碼 ＝ spell/_build.js 的 ITEMS.n）*/
 var XS=[],XSRE=/^g[34]gm_(spl|splw|splm|rdc)-/,XQ={k:'spl',t:1,g:0};
 function xCol(a){return a==null?'#5B6478':a>=80?'#1F9D57':a>=60?'#C9A100':'#C0392B'}
 function xMs(s){s=+s||0;return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
@@ -2165,16 +2175,17 @@ function paneXC(){var g=XQ.g||F.g||3,k=XQ.k,t=XQ.t,set='g'+g+'gm_'+k+'-'+t,L=XS.
   var h='<div class="xs"><div class="xrow"><b>🏅 比賽 練習（暫時 不 算進 其他 分數）</b></div>'+
   '<div class="xrow">'+[['spl','⌨️ 拼字 打字'],['splw','✍️ 拼字 書寫'],['splm','🏆 拼字 模擬 比賽'],['rdc','🎤 朗讀 比賽']].map(function(x){return '<button data-xk="'+x[0]+'" class="xb'+(k===x[0]?' on':'')+'">'+x[1]+'</button>'}).join('')+'<span class="xsp"></span>'+[3,4].map(function(x){return '<button data-xg="'+x+'" class="xb'+(g===x?' on':'')+'">'+(x===3?'三':'四')+'年級</button>'}).join('')+'</div>'+
   '<div class="xrow">'+[1,2,3,4,5].map(function(x){var n=XS.filter(function(r){return r.set==='g'+g+'gm_'+k+'-'+x}).length;return '<button data-xt="'+x+'" class="xb'+(t===x?' on':'')+'">第 '+x+' 次<small>'+(/^spl/.test(k)?'P5～'+[7,9,11,13,15][x-1]:'')+'（'+n+' 筆）</small></button>'}).join('')+'</div>'+
-  '<div class="xtiles"><div><b>'+nW+'</b>👥 有 練 的 人</div><div><b>'+nH+'</b>🏠 回家 時段 有 練 的 人</div><div><b>'+L.length+'</b>📝 練習 次數</div><div><b style="color:'+xCol(av)+'">'+(av==null?'—':av+'%')+'</b>💯 平均 正確率</div></div>'+
-  '<div class="xleg">🏠 ＝ 回家 時段（非 上課 時間）練 的　🏫 ＝ 在 學校　｜　<i style="background:#1F9D57"></i>80 以上　<i style="background:#C9A100"></i>60～79　<i style="background:#C0392B"></i>60 以下　｜　一格 ＝ 一次 練習（日期 時間、正確率、用 多久）</div>'+
+  '<div class="xtiles"><div><b>'+nW+'</b>👥 有 練 的 人</div><div><b>'+nH+'</b><span class="xhm">🌙🏠</span> 回家 有 練 的 人</div><div><b>'+L.length+'</b>📝 練習 次數</div><div><b style="color:'+xCol(av)+'">'+(av==null?'—':av+'%')+'</b>💯 平均 正確率</div></div>'+
+  '<div class="xleg"><span class="xhm">🌙🏠</span> ＝ 回家 練 的（非 上課 時間）　🏫 ＝ 在 學校　｜　👆 點 名字 ＝ 看 那 一次 的 細節＋要 加強 的 地方　｜　有 練 的 人 排 在 上面（最近 練 的 在 最 上面）<br><i style="background:#1F9D57"></i>80 以上　<i style="background:#C9A100"></i>60～79　<i style="background:#C0392B"></i>60 以下　｜　一格 ＝ 一次 練習（日期 時間、正確率、用 多久）</div>'+
   '<div class="xrow"><button data-xaw="1" class="xb gold">🏆 排行榜 前 5 名 ＋ 🎉 頒獎 典禮（'+esc(xName(k,g,t))+'）</button></div>';
   if(k==='rdc'&&!L.length)h+='<p class="xnote">🎤 朗讀 比賽 練習 網頁 還 在 做，做好 以後 成績 會 出現 在 這裡。</p>';
   CC.forEach(function(c){var ids=(RCLS[c]||[]).slice();L.forEach(function(r){if(r.cls===c&&ids.indexOf(r.id)<0)ids.push(r.id)});ids.sort();if(!ids.length)return;
     var did=ids.filter(function(id){return who[id]}).length;
-    h+='<div class="xcls"><h3><span class="cid" style="color:'+ccol(c)+'">'+esc(SC.cname(c))+'</span>　有 練 '+did+'／'+ids.length+' 人</h3><table class="xt"><tr><th>座號</th><th>姓名</th><th>🏠 回家 練</th><th>⭐ 最好</th><th>每 一次 練習（最近 的 在 左邊）</th></tr>'+
+    var lastT={};L.forEach(function(r){if(r.cls===c||String(r.id).slice(0,3)===String(c))lastT[r.id]=Math.max(lastT[r.id]||0,r.t)});ids.sort(function(a,b){return (lastT[b]||0)-(lastT[a]||0)||(a<b?-1:1)});
+    h+='<div class="xcls"><h3><span class="cid" style="color:'+ccol(c)+'">'+esc(SC.cname(c))+'</span>　有 練 '+did+'／'+ids.length+' 人</h3><div class="jtw"><table class="xt"><tr><th>座號</th><th>姓名</th><th>🕒 最近 一次</th><th><span class="xhm">🌙🏠</span> 回家 練</th><th>⭐ 最好</th><th>每 一次 練習（最近 的 在 左邊；點 一格 ＝ 細節）</th></tr>'+
     ids.map(function(id){var R=L.filter(function(r){return r.id===id}).sort(function(a,b){return b.t-a.t}),best=R.reduce(function(m,r){return m==null||r.acc>m?r.acc:m},null),hn=home[id]||0;
-      return '<tr class="'+(R.length?'':'x0')+'"><td>'+cidH(id)+'</td><td class="nm">'+esc(nm(id))+'</td><td class="xh">'+(hn?'<b class="xy">✅ '+hn+' 次</b>':'<span class="xn">⚪ 沒有</span>')+'</td><td>'+(best==null?'—':'<b class="xbad" style="background:'+xCol(best)+'">'+best+'%</b>')+'</td><td><div class="xch">'+
-      (R.length?R.map(function(r){return '<span class="xc" style="border-color:'+xCol(r.acc)+'">'+(SC.when(r)==='out'?'🏠':'🏫')+' '+day(r.t)+'<b style="background:'+xCol(r.acc)+'">'+r.acc+'%</b>⏱ '+xMs(r.sec)+'</span>'}).join(''):'<span class="xn">還 沒 練</span>')+'</div></td></tr>'}).join('')+'</table></div>'});
+      return '<tr class="'+(R.length?'':'x0')+'"><td>'+cidH(id)+'</td><td class="nm'+(R.length?' jnm" data-xp="'+id+'" data-xi="0':'')+'">'+esc(nm(id))+'</td><td class="xlast">'+(R.length?'<b>'+xDay(R[0].t)+'</b>'+(SC.when(R[0])==='out'?'<span class="xhm">🌙🏠</span>':'🏫'):'<span class="xn">還 沒 練</span>')+'</td><td class="xh">'+(hn?'<b class="xy">✅ '+hn+' 次</b>':'<span class="xn">⚪ 沒有</span>')+'</td><td>'+(best==null?'—':'<b class="xbad" style="background:'+xCol(best)+'">'+best+'%</b>')+'</td><td><div class="xch">'+
+      (R.length?R.map(function(r,i){return '<span class="xc" data-xp="'+id+'" data-xi="'+i+'" style="border-color:'+xCol(r.acc)+'">'+(SC.when(r)==='out'?'<span class="xhm">🌙🏠</span>':'🏫')+' '+day(r.t)+'<b style="background:'+xCol(r.acc)+'">'+r.acc+'%</b>⏱ '+xMs(r.sec)+'</span>'}).join(''):'<span class="xn">—</span>')+'</div></td></tr>'}).join('')+'</table></div></div>'});
   return h+'</div>'}
 /* 2026-12-15 第一百一十九次 G：〔💼 職業 成績〕English-Jobs-New 的 作答 情形（老師 加問 2）。三、四年級 都 能 練；
    紀錄 ＝ g年級gm_job-遊戲（7 種）、g年級l_job-s站（🎧 聽完 字卡）、g年級v_job（👀 看 字卡 秒數）。只 讀，不 改 任何 分數。 */
@@ -2202,6 +2213,31 @@ function paneJ(){var g=JQ.g||F.g||3,now=DATA.now,w=SC.weekStart(now),fr=JQ.p==='
   return h+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-jg],[data-jp],[data-jk],[data-jpid]');if(!b||TAB!=='j')return;if(b.hasAttribute('data-jpid')){person(b.getAttribute('data-jpid'));return}
   if(b.hasAttribute('data-jg')){JQ.g=+b.getAttribute('data-jg');JQ.k=''}else if(b.hasAttribute('data-jp'))JQ.p=b.getAttribute('data-jp');else{var v=b.getAttribute('data-jk');JQ.k=JQ.k===v?'':v}draw()});
+/* 2026-12-17 第一百二十二次 老師 第 3 點：點 名字／一格 ＝ 那 一次 的 細節＋要 加強 的 地方。
+   答錯 的 字：12/17 以後 的 紀錄 才 有（q[6] ＝ ~百位.個十位 ＝ SPW 的 號碼）；以前 的 只 知道 第 幾 題 對／錯。 */
+function xDay(t){var d=new Date(t+288e5);return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 號 '+('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)}
+function xWd(q){var m=typeof q[6]==='string'&&/^~([0-9]{1,2})[.]([0-9]{1,2})$/.exec(q[6]);return m?SPW[+m[1]*100+(+m[2])]||null:null}
+function xDet(id,ix){var g=XQ.g||F.g||3,k=XQ.k,set='g'+g+'gm_'+k+'-'+XQ.t,R=XS.filter(function(r){return r.set===set&&r.id===id}).sort(function(a,b){return b.t-a.t});if(!R.length)return;ix=Math.max(0,Math.min(R.length-1,ix||0));
+  var r=R[ix],Q=r.qs||[],spl=/^spl/.test(k),ok=Q.filter(function(q){return q[0]}).length,na=Q.filter(function(q){return !q[0]&&q[1]===-1&&!(+q[2])}).length,bad=Q.length-ok-na,
+    done=Q.filter(function(q){return +q[2]>0}),avs=done.length?Math.round(done.reduce(function(a,q){return a+(+q[2])},0)/done.length*10)/10:null;
+  var WW={},coded=0;R.forEach(function(x){(x.qs||[]).forEach(function(q){if(q[0])return;var w=xWd(q);if(!w)return;coded++;var e=WW[w[0]]=WW[w[0]]||{w:w,n:0,now:0};e.n++;if(x===r)e.now=1})});
+  var WL=Object.keys(WW).map(function(x){return WW[x]}).sort(function(a,b){return b.now-a.now||b.n-a.n}),nowW=WL.filter(function(x){return x.now});
+  var tips=[];
+  if(spl&&nowW.length)tips.push('✏️ 這 一次 拼錯 的 字 再 練：<b class="en">'+nowW.slice(0,6).map(function(x){return esc(x.w[0])}).join('、')+'</b>');
+  var rep=WL.filter(function(x){return x.n>=2});if(rep.length)tips.push('🔁 錯 過 2 次 以上 的 字（最 需要 加強）：<b class="en">'+rep.slice(0,6).map(function(x){return esc(x.w[0])+' ✕'+x.n}).join('、')+'</b>');
+  if(na>0)tips.push('⏰ 有 <b>'+na+'</b> 題 來不及 答 ➜ 練 快 一點（先 寫 會 的）');
+  if(spl&&avs!=null&&avs>12)tips.push('🐢 一題 平均 用 <b>'+avs+'</b> 秒 ➜ 熟 的 字 要 更 快');
+  if(!R.some(function(x){return SC.when(x)==='out'}))tips.push('<span class="xhm">🌙🏠</span> 還 沒有 在 家 練 過 ➜ 提醒 回家 練 一次');
+  if(R.length>=2){var o=R[R.length-1].acc,n=R[0].acc;tips.push((n>o?'📈 第 1 次 '+o+'% ➜ 最近 '+n+'%，進步 了 '+(Math.round((n-o)*10)/10)+' 分 👍':n<o?'📉 第 1 次 '+o+'% ➜ 最近 '+n+'%，退步 了，需要 關心':'➡ 第 1 次 和 最近 一次 一樣 '+n+'%'))}
+  if(!tips.length)tips.push('🌟 這 一次 沒有 需要 加強 的 地方');
+  var o=document.getElementById('xdt');if(!o){o=document.createElement('div');o.id='xdt';document.body.appendChild(o)}
+  o.innerHTML='<div class="xdb"><div class="xdh"><h2>'+whoC(id)+'</h2><button data-xdc="1" class="xb">✕ 關閉</button></div>'+
+    '<div class="xch">'+R.map(function(x,i){return '<span class="xc'+(i===ix?' cur':'')+'" data-xp="'+id+'" data-xi="'+i+'" style="border-color:'+xCol(x.acc)+'">'+(SC.when(x)==='out'?'<span class="xhm">🌙🏠</span>':'🏫')+' '+xDay(x.t)+'<b style="background:'+xCol(x.acc)+'">'+x.acc+'%</b></span>'}).join('')+'</div>'+
+    '<div class="xdbig"><div><b style="color:'+xCol(r.acc)+'">'+r.acc+'%</b>💯 正確率</div><div><b>'+ok+'<small>／'+Q.length+'</small></b>✅ 答對</div><div><b>'+xMs(r.sec)+'</b>⏱ 用 多久</div><div><b>'+(SC.when(r)==='out'?'<span class="xhm">🌙🏠</span>':'🏫')+'</b>'+(SC.when(r)==='out'?'回家 練 的':'在 學校 練 的')+'</div></div>'+
+    '<h3>📋 這 一次 每 一題（'+xDay(r.t)+'）</h3><div class="xqs">'+Q.map(function(q,i){var w=q[0]?null:xWd(q),un=!q[0]&&q[1]===-1&&!(+q[2]);return '<span class="xq '+(q[0]?'ok':un?'na':'no')+'"><i>'+(i+1)+'</i>'+(q[0]?'✔':un?'⏰':'✘')+(w?'<em class="en">'+esc(w[0])+'</em><small>'+esc(w[1])+'</small>':k==='rdc'?'<small>'+Math.round((+q[4]||0)*100)+' 分</small>':(+q[2]?'<small>'+q[2]+' 秒</small>':''))+'</span>'}).join('')+'</div>'+
+    '<div class="xleg"><span class="xq ok" style="min-width:0">✔</span> 答對　<span class="xq no" style="min-width:0">✘</span> 答錯'+(spl?'（下面 寫 的 是 正確 的 字）':'')+'　<span class="xq na" style="min-width:0">⏰</span> 來不及 答'+(spl&&bad>0&&!Q.some(function(q){return !q[0]&&xWd(q)})?'<br>ℹ 這 一次 是 12 月 17 號 以前 練 的，那 時候 還 沒 記「錯 哪 個 字」；以後 練 的 都 看 得 到。':'')+'</div>'+
+    '<h3>🎯 要 加強 的 地方</h3><ul class="xtip">'+tips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';o.classList.add('on')}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xp],[data-xdc]');if(!b)return;if(b.hasAttribute('data-xdc')){$('#xdt').classList.remove('on');return}if(TAB!=='x')return;xDet(b.getAttribute('data-xp'),+b.getAttribute('data-xi')||0)});
 function xGlory(){var g=XQ.g||F.g||3,set='g'+g+'gm_'+XQ.k+'-'+XQ.t,A=xBest(XS.filter(function(r){return r.set===set})).filter(function(x){return x.rk<=5}),T={},rows=[],cert=[],nmS=xName(XQ.k,g,XQ.t);
   if(!A.length){alert('還 沒有 成績，不能 頒獎。');return}if(HN)clearTimeout(HN.tm);
   A.forEach(function(x){var e={rk:x.rk,w:hwhoC(x.id),v:(XQ.k==='splm'?'✅ '+(+x.raw||0)+' 題':'💯 '+x.acc+'%')+'　⏱ '+xMs(x.sec)};if(x.rk<=3)(T[x.rk]=T[x.rk]||[]).push(e);else rows.push(e);cert.push({id:x.id,aw:nmS+' 第 '+x.rk+' 名',l:'正確率 '+x.acc+'%，用 '+xMs(x.sec)})});

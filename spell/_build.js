@@ -18,6 +18,7 @@ const ITEMS = W.filter(w => w[3] === 3 || w[3] === 4).map(w => {
    不 發音 的 字尾 e、字 裡 的 y、連字號／撇號 ＋1.5 個）。出題：照 d 由 難 到 易 排（加 一點 隨機），先 拿 難 的；3 個 字母 以內 的 字 字 庫 不夠 才 出。 */
 const HARD = /(bb|cc|dd|ff|gg|ll|mm|nn|pp|rr|ss|tt|zz|ph|gh|ck|wh|wr|kn|igh|tch|dge|ea|ee|oo|ou|ow|au|aw|ew|ie|ei|ai|ay|oa|er|ar|or|ur|ir|[^aeiou]e$|[a-z]y[a-z]|[-'])/g;
 const diff = e => { const w = e.toLowerCase(); return w.replace(/[^a-z]/g, '').length + (/ /.test(w) ? 3 : 0) + 1.5 * w.split(' ').reduce((n, x) => n + ((x.match(HARD) || []).length), 0); };
+ITEMS.forEach((x, i) => { x.n = i; });   /* 2026-12-17 第一百二十二次：n ＝ 字 的 號碼（老師看板 看 得 出 錯 哪 個 字；_words.js 只 能 往 後 加，不 能 插 中間）*/
 ITEMS.forEach(x => { x.d = Math.round(Math.max.apply(null, x.e.map(diff)) * 10) / 10; });
 const ALLW = [...new Set(ITEMS.flatMap(x => x.e))];
 
@@ -130,7 +131,7 @@ function tier(S,it){var n=S[nz(it.e[0])];return !n?0:n===S._n?9:Math.max(1,8-(S.
 function make(g,t){var S=seenGet(g,t),r=RANGES[t-1],prev=t>1?RANGES[t-2][1]:0,P=pool(g,t),hd=function(a){a.forEach(function(x){x.k=x.d+Math.random()*3;x.tr=tier(S,x)});return a.sort(function(a,b){return a.tr-b.tr||b.k-a.k})},nw=hd(P.filter(function(x){return x.p>prev})),old=hd(P.filter(function(x){return x.p<=prev})),
   want=MODE==='mk'?0:t>1?Math.min(12,nw.length):NQ,L=[],used={};
   function take(src,n){for(var i=0;i<src.length&&n>0;i++){var it=src[i],e=it.e[Math.floor(Math.random()*it.e.length)],k=nz(e);if(used[k])continue;used[k]=1;
-    var acc=it.h?it.e.filter(function(x){return x.charAt(0).toLowerCase()===e.charAt(0).toLowerCase()}):it.e;L.push({e:e,acc:acc,z:it.z,p:it.p,h:it.h?e.charAt(0):'',id:nz(it.e[0]),tr:it.tr});n--}}
+    var acc=it.h?it.e.filter(function(x){return x.charAt(0).toLowerCase()===e.charAt(0).toLowerCase()}):it.e;L.push({e:e,acc:acc,z:it.z,p:it.p,h:it.h?e.charAt(0):'',id:nz(it.e[0]),tr:it.tr,n:it.n});n--}}
   if(MODE==='mk'){take(hd(nw.concat(old)),NQ);return shuf(L)}take(nw.filter(function(x){return x.tr<9}),want);take(old.filter(function(x){return x.tr<9}),NQ-L.length);take(hd(nw.concat(old)),NQ-L.length);return shuf(L)}   /* 先 拿 難 的（d 大）*/
 function hist(){try{return JSON.parse(localStorage.getItem('spl_h')||'{}')}catch(e){return{}}}
 function lobby(){document.body.classList.remove('live');var H=hist();
@@ -156,8 +157,10 @@ function show(){var q=Q.L[Q.i];q.sks=null;Q.typ=q.h?q.h.toLowerCase():'';Q.wr=q.
 function paint(){if(MODE!=='ty'){wPaint();return}var q=Q.L[Q.i],t=Q.typ,h=q.h?1:0;$('#ans').innerHTML=(h?'<span class="h">'+esc(t.charAt(0))+'</span>':'')+esc(t.slice(h)).replace(/ /g,'&nbsp;')+'<span class="cur"></span>'}
 function key(k){if(!Q||Q.done||Q.lock)return;if(MODE!=='ty'){wKey(k);return}var q=Q.L[Q.i],min=q.h?1:0;if(k==='bk'){if(Q.typ.length>min)Q.typ=Q.typ.slice(0,-1)}else if(k==='ok'){if(Q.typ.length>min)submit();return}else if(Q.typ.length<28)Q.typ+=k;paint()}
 function diff(a,b){var o='',A=nz(a);for(var i=0,j=0;i<b.length;i++){var c=b.charAt(i);if(!/[a-z]/i.test(c)){o+=esc(c);continue}o+=(A.charAt(j)===c.toLowerCase()?esc(c):'<span class="d">'+esc(c)+'</span>');j++}return o}
+/* 2026-12-17 第一百二十二次：答錯 的 字 的 號碼 ＝ ~百位.個十位（伺服器 原本 就 收 這 種 格式，不用 重新 部署）➜ 老師看板〔🏅 比賽 練習〕點 名字 看 得 到 錯 哪 個 字 */
+function xcW(q){return '~'+Math.floor(q.n/100)+'.'+(q.n%100)}
 function submit(){var q=Q.L[Q.i],t=Q.typ,ok=q.acc.some(function(a){return nz(a)===nz(t)}),sec=Math.round((Date.now()-Q.qt)/100)/10,sp=ok?Math.max(0,Math.min(1,1-(sec-3)/17)):0;
-  Q.res.push([ok?1:0,0,Math.min(60,sec),0,Math.round(sp*1000)/1000,Q.i]);q.you=t;q.ok=ok;q.sec=sec;Q.lock=1;
+  Q.res.push([ok?1:0,0,Math.min(60,sec),0,Math.round(sp*1000)/1000,Q.i].concat(ok?[]:[xcW(q)]));q.you=t;q.ok=ok;q.sec=sec;Q.lock=1;
   if(ok){$('#ans').className='ans en ok';$('#fb').innerHTML='<span class="g">✔ 答對！</span> <span class="en">'+esc(q.e)+'</span>'}
   else{$('#ans').className='ans en no';$('#fb').innerHTML='<span class="r">✖ 正確：</span><span class="cw en">'+diff(t,q.e)+'</span>'}
   pub();setTimeout(next,ok?600:1800)}
@@ -253,7 +256,7 @@ function wKey(k){var q=Q.L[Q.i];if(k==='nx'||k==='sp')return;
   if(k==='skip'){wSubmit(1);return}
   if(k==='ok'){var sk=PAD.strokes();if(!sk.length)return;var e=wExp(q).toLowerCase(),h=q.h?1:0,r=wSeg(sk,e.slice(h));Q.wr=(h?[{ch:e.charAt(0),hint:1}]:[]).concat([{ch:r.txt,all:1}]);q.sks=[sk.map(function(s){return s.slice()})];try{Q.sk7=hwEnc7(wClus(sk),e.slice(h))}catch(x){Q.sk7=''}wSubmit(0);return}}
 function wSubmit(skip){var q=Q.L[Q.i],t=wText().trim(),lo=function(x){return String(x).replace(/[^A-Za-z]/g,'')},ok=!skip&&q.acc.some(function(a){return lo(a)===lo(t)}),sec=Math.round((Date.now()-Q.qt)/100)/10,sp=ok?Math.max(0,Math.min(1,1-(sec-8)/40)):0;
-  Q.res.push([ok?1:0,skip?-1:0,Math.min(120,sec),0,Math.round(sp*1000)/1000,Q.i].concat(Q.sk7&&!skip?[0,Q.sk7]:[]));Q.sk7='';q.you=skip?null:t;q.ok=ok;if(!q.sks){var L1=Q.wr.filter(function(x){return x.sk});q.sks=L1.length?L1.map(function(x){return x.sk}):null}if(skip)q.sks=null;q.sec=sec;Q.lock=1;wPaint();
+  Q.res.push([ok?1:0,skip?-1:0,Math.min(120,sec),0,Math.round(sp*1000)/1000,Q.i].concat(Q.sk7&&!skip?[ok?0:xcW(q),Q.sk7]:ok?[]:[xcW(q)]));Q.sk7='';q.you=skip?null:t;q.ok=ok;if(!q.sks){var L1=Q.wr.filter(function(x){return x.sk});q.sks=L1.length?L1.map(function(x){return x.sk}):null}if(skip)q.sks=null;q.sec=sec;Q.lock=1;wPaint();
   $('#ans').className='wline '+(ok?'ok':'no');
   $('#fb').innerHTML=skip?'<span class="r">⏭ 跳過：</span><span class="cw en">'+esc(q.e)+'</span>':ok?'<span class="g">✔ 拼對 了！</span> <span class="en">'+esc(q.e)+'</span>':'<div class="rec">電腦 看到 你 寫：<b>'+esc(t.replace(/\\?/g,'□'))+'</b></div><span class="r">✖ 正確：</span><span class="cw en">'+diff(t,q.e)+'</span>';
   if(!ok&&!skip&&q.sks){var mn=document.createElement('div');mn.className='mine';mn.innerHTML='<span>✍️ 你 寫 的</span>';q.sks.forEach(function(k){mn.appendChild(thumb(k))});$('#fb').appendChild(mn)}  /* 第一百二十次：錯題 看 自己 的 筆畫 */
