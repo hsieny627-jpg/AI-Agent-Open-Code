@@ -22,9 +22,19 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     await p.click('.nmg button[data-nm="Zoe"]'); await p.waitForTimeout(700);
     ok(await p.evaluate(() => DRW.ST.nm === 'Zoe' && DRW.ST.step === 1), tag + ' 點 名字 沒有 到 ② 職業');
     ok(await over() === 0, tag + ' ② 職業 超出 畫面');
+    await p.click('.lkall'); await p.waitForTimeout(150);
     ok(await p.evaluate(() => document.querySelectorAll('#opt .card img').length === 35), tag + ' 職業 不是 35 張 照片（第一百一十八次 20 ➜ 35）');
     await p.evaluate(() => Promise.all([...document.querySelectorAll('#opt img')].map(i => { i.loading = 'eager'; return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }); })));
     ok(await p.evaluate(() => [...document.querySelectorAll('#opt img')].every(i => i.naturalWidth > 100)), tag + ' 有 照片 載不到');
+    await p.click('#lkRe'); await p.waitForTimeout(150);
+    /* 第一百二十三次：💭 想 一想（6 張 大 卡＋都 喜歡）➜ 像 的 職業 排 最 前面、全部 35 個 都 還 在 */
+    ok(await p.evaluate(() => document.querySelectorAll('#opt .lk').length === 6 && !!document.querySelector('.lkall') && !document.querySelector('#opt .card')), tag + ' ② 以前 沒有「想 一想」');
+    ok(await p.evaluate(() => [...document.querySelectorAll('#opt .lk,#opt .lkall')].every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.height >= 60 && parseFloat(getComputedStyle(e.querySelector('b') || e).fontSize) >= 20; })), tag + ' 想 一想 的 卡 超出 畫面 或 字 太小');
+    await p.click('#opt .lk[data-lk="make"]'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => { const c = [...document.querySelectorAll('#opt .card[data-j]')], first = DR.jobs[+c[0].getAttribute('data-j')]; return c.length === DR.jobs.length && new Set(c.map(x => x.getAttribute('data-j'))).size === DR.jobs.length && first.lk.indexOf('make') >= 0 && /動手 做 東西/.test(document.querySelector('.lkh').textContent); }), tag + ' 想 一想 以後 職業 沒有 排 好 或 少 了 職業');
+    ok(await over() === 0, tag + ' 想 一想 以後 的 職業 頁 超出 畫面');
+    await p.click('#lkRe'); await p.waitForTimeout(150); ok(await p.evaluate(() => document.querySelectorAll('#opt .lk').length === 6), tag + '〔重新 想〕沒有 回到 想 一想'); await p.click('.lkall'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => document.querySelectorAll('#opt .card[data-j]').length === DR.jobs.length), tag + '「都 喜歡」沒有 列出 全部 職業');
     const ei = await p.evaluate(() => DR.jobs.findIndex(j => j.en === 'engineer')); await p.click('#opt .card[data-j="' + ei + '"]'); await p.waitForTimeout(700);   /* engineer（an）*/
     if (true) {   /* 第一百零八次：三年級 也 三句 */
       const one = await p.evaluate(() => DRW.ST.j.pl.length === 1);   /* 只有 一個 地點 ＝ 自動 選好、直接 到 ④ */
