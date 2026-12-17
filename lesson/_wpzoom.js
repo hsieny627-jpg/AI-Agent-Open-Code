@@ -26,7 +26,8 @@ module.exports = function (texts, base, o) {
     '.wpz:active svg{background:rgba(255,210,74,.6)}.wpzh{position:relative}' + (o.css || '');
   const JS = function (SEL, WF, ZF, IF, HIT) {
     window.WPZOOM = 1; var Z = window.ZYMAP || {};
-    var ok = function (w) { var p = String(w || '').replace(/’/g, "'").replace(/[.,?!]+$/g, '').split(/[\s-]+/).filter(Boolean); return p.length && p.every(function (x) { x = x.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ''); var f = function (y) { return Z[y] || Z[y.toLowerCase()]; }, m = /^(.+?)('.+)$/.exec(x); return !x || f(x) || (m && f(m[1]) && f(m[2])); }) && /[A-Za-z]/.test(w) && !/_/.test(w); };
+    var ok = function (w) { var w0 = String(w || '').replace(/’/g, "'").replace(/[.,?!]+$/g, ''); if (/^[A-Za-z][A-Za-z-]*$/.test(w0) && (Z[w0] || Z[w0.toLowerCase()])) return true;   /* 第一百二十二次：yo-yos 整個 字 查得到 ＝ 有〔🔍〕（以前 拆成 yo、yos 查不到）*/
+      var p = w0.split(/[\s-]+/).filter(Boolean); return p.length && p.every(function (x) { x = x.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ''); var f = function (y) { return Z[y] || Z[y.toLowerCase()]; }, m = /^(.+?)('.+)$/.exec(x); return !x || f(x) || (m && f(m[1]) && f(m[2])); }) && /[A-Za-z]/.test(w) && !/_/.test(w); };
     var deco = function () { [].forEach.call(document.querySelectorAll(SEL), function (t) {
       /* 2026-12-13 第一百一十五次（老師：〔🔍〕不見 很 困擾、全部 拿掉 更 苦惱）➜〔🔍〕回來 而且 一直 看得到；點 字 ＝ 照舊 唸；點〔🔍〕＝ 秒懂 頁 */
       var w = WF(t), good = ok(w), b0 = t.querySelector(':scope > .wpz');   /* 同 一個 元素 換 字（自然發音 字卡）➜ 查得到 才 顯示 */

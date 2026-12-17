@@ -7,7 +7,7 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
 (async () => {
   const b = await chromium.launch();
   for (const [W, H] of VPS) {
-    const tag = W + 'x' + H, p = await b.newPage({ viewport: { width: W, height: H } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    const tag = W + 'x' + H, p = await b.newPage({ viewport: { width: W, height: H } }); const errs = []; p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(() => { window.__R2OPEN = 1; });   /* 第一百二十二次：第一百一十四次 鎖 以後 量測 一律 開 */
     await p.route('**/*', r => /score\/url\.js|googleapis|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
     await p.goto('file://' + __dirname + '/index.html'); await p.waitForTimeout(800);
     const N = await p.evaluate(() => CARDS.length);

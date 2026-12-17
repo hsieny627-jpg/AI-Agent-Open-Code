@@ -8,13 +8,20 @@
 const PET = { cat: '🐱', dog: '🐶', fish: '🐟', turtle: '🐢', bird: '🐦', rabbit: '🐰', puppy: '🐶', kitten: '🐱', hamster: '🐹', parrot: '🦜', goldfish: '🐠', frog: '🐸',
   duck: '🦆', mouse: '🐭', lizard: '🦎', hedgehog: '🦔', pony: '🐴', snake: '🐍',
   /* 第八十六次：新 動物 10（guinea pig 天竺鼠 沒有 emoji ➜ 🐹；解鎖 以後 看 真的 照片 分得 出來）*/
-  panda: '🐼', penguin: '🐧', koala: '🐨', dolphin: '🐬', unicorn: '🦄', chick: '🐥', piglet: '🐷', lamb: '🐑', goat: '🐐', 'guinea pig': '🐹' };
+  panda: '🐼', penguin: '🐧', koala: '🐨', dolphin: '🐬', unicorn: '🦄', chick: '🐥', piglet: '🐷', lamb: '🐑', goat: '🐐', 'guinea pig': '🐹',
+  /* 第一百二十二次 ＋20 */
+  bunny: '🐰', horse: '🐎', pig: '🐖', cow: '🐄', chicken: '🐔', monkey: '🐵', tiger: '🐯', lion: '🦁', giraffe: '🦒', zebra: '🦓',
+  bear: '🐻', fox: '🦊', dragon: '🐉', dinosaur: '🦖', squirrel: '🐿️', shark: '🦈', whale: '🐳', crab: '🦀', snail: '🐌', butterfly: '🦋' };
 const LK = { fish: '🐟', balls: '⚽', apples: '🍎', bugs: '🐛', 'yo-yos': '🪀', carrots: '🥕', bones: '🦴', cookies: '🍪', bananas: '🍌', eggs: '🥚', boxes: '📦', seeds: '🌻', worms: '🪱', cheese: '🧀', milk: '🥛', grass: '🌿',
   strawberries: '🍓', music: '🎵', books: '📚', 'stuffed animals': '🧸', basketball: '🏀', soccer: '🥅', comics: '💥', TV: '📺', dogs: '🐕', cats: '🐈',
-  socks: '🧦', hugs: '🤗', toys: '🧩', flowers: '🌸', leaves: '🍃', watermelon: '🍉', corn: '🌽', shoes: '👟', baths: '🛁', peanuts: '🥜' };
+  socks: '🧦', hugs: '🤗', toys: '🧩', flowers: '🌸', leaves: '🍃', watermelon: '🍉', corn: '🌽', shoes: '👟', baths: '🛁', peanuts: '🥜',
+  oranges: '🍊', grapes: '🍇', tomatoes: '🍅', pumpkins: '🎃', nuts: '🌰', rice: '🍚', water: '💧', bread: '🍞', trees: '🌳', parks: '🏞️',
+  stars: '⭐', rain: '🌧️', snow: '❄️', walks: '🚶', naps: '😴', games: '🎮', songs: '🎶', friends: '👫', kids: '🧒', kites: '🪁' };
 const CN = { sing: '🎤', read: '📖', draw: '✏️', write: '✍️', dance: '💃', swim: '🌊', run: '💨', jump: '⤴️', fly: '☁️', climb: '🌳', hop: '🐾', dig: '🕳️', talk: '💬', roll: '🔄', 'play ball': '⚽', play: '🎈',
   'play basketball': '🏀', 'play soccer': '🥅', 'play the piano': '🎹', 'play the drums': '🥁', 'play the guitar': '🎸', 'do taekwondo': '🥋', 'speak English': '🔤',
-  'do magic tricks': '🎩', 'play tag': '👉', cook: '🍳', skate: '🛹', surf: '🏄', ski: '⛷️', spin: '🌀', wave: '👋', smile: '😊', clap: '👏', catch: '🥎', 'shake hands': '🤝', sit: '🪑' };
+  'do magic tricks': '🎩', 'play tag': '👉', cook: '🍳', skate: '🛹', surf: '🏄', ski: '⛷️', spin: '🌀', wave: '👋', smile: '😊', clap: '👏', catch: '🥎', 'shake hands': '🤝', sit: '🪑',
+  walk: '🚶', kick: '🦵', throw: '🤾', hide: '🙈', hug: '🤗', kiss: '😘', wink: '😉', bow: '🙇', paint: '🎨', count: '🔢',
+  fetch: '🎾', bark: '🔊', roar: '🦁', 'run fast': '⚡', 'jump high': '⬆️', 'ride a bike': '🚲', 'fly a kite': '🪁', 'jump rope': '🤸', 'play baseball': '⚾', 'play badminton': '🏸' };
 const COL = { red: '#E53935', blue: '#1E88E5', green: '#43A047', yellow: '#FDD835', purple: '#8E24AA', orange: '#FB8C00', pink: '#F48FB1', black: '#222', white: '#FAFAFA', brown: '#8D5524', gray: '#9E9E9E', gold: '#D4AF37', silver: '#C0C0C0' };
 const bg = (c1, c2) => `<rect x="0" y="0" width="200" height="130" rx="12" fill="${c1}"/><rect x="0" y="108" width="200" height="22" rx="0" fill="${c2}"/>`;
 const em = (e, x, y, s, cls) => `<text class="${cls || ''}" x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;

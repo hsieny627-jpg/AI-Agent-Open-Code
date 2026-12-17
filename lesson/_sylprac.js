@@ -67,7 +67,7 @@ const G = {
 /* 給 頁面 用：[字, 音節 字串（[ ] 標 母音 聲音）, 重音, ㄜ 清單, 中文, 圖示] */
 /* 雙語 注音（全站 同 一套 _zy.js；暫時 放進 W 算 完 就 拿掉 ＝ 不 算 網站 教過 的 字）*/
 const ZY = require('./_zy.js');
-const colsOf = w => { ZY.W[w] = { g: G[w], sy: w }; let c; try { c = ZY.zy(w); } finally { delete ZY.W[w]; }
+const colsOf = w => { const keep = ZY.W[w]; /* 第一百二十二次：dragon 現在 也 是 Review 2 的 字 ➜ 用完 放回 原本 的，不 刪 */ ZY.W[w] = { g: G[w], sy: w }; let c; try { c = ZY.zy(w); } finally { if (keep) ZY.W[w] = keep; else delete ZY.W[w]; }
   if (!c || c.map(x => x.l).join('') !== w) throw new Error('_sylprac 注音 對不上：' + w); return c.map(x => [x.l, x.k, x.t.map(t => [t.t, t.s || '', t.c, t.kk])]); };
 /* 母音（KK）➜ 聲音 檔（phonics/au）；③ 容易 搞混 的 選項（只 換 一個 地方：嘴巴 開合、長短）*/
 const SND = { 'æ': 's_ae', 'ɛ': 's_eh', 'ɪ': 's_ih', i: 's_ee', 'ɑ': 's_aa', 'ɔ': 's_ao', 'ʌ': 's_uh', u: 's_uu', 'ʊ': 's_oo', e: 's_ai', o: 's_oa', 'aɪ': 's_ii' };

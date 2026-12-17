@@ -28,11 +28,17 @@ var PX = [['puppy', '小狗', '🐶'], ['kitten', '小貓', '🐱'], ['hamster',
   ['duck', '鴨子', '🦆'], ['mouse', '老鼠', '🐭'], ['lizard', '蜥蜴', '🦎'], ['hedgehog', '刺蝟', '🦔'], ['pony', '小馬', '🐴'], ['snake', '蛇', '🐍'],
   /* 2026-12-08 第八十六次（老師 選 丙：夢想 寵物 5＋真的 可以 養 5）*/
   ['panda', '熊貓', '🐼'], ['penguin', '企鵝', '🐧'], ['koala', '無尾熊', '🐨'], ['dolphin', '海豚', '🐬'], ['unicorn', '獨角獸', '🦄'],
-  ['chick', '小雞', '🐥'], ['piglet', '小豬', '🐷'], ['lamb', '小羊', '🐑'], ['goat', '山羊', '🐐'], ['guinea pig', '天竺鼠', '🐹']];
+  ['chick', '小雞', '🐥'], ['piglet', '小豬', '🐷'], ['lamb', '小羊', '🐑'], ['goat', '山羊', '🐐'], ['guinea pig', '天竺鼠', '🐹'],
+  /* 2026-12-17 第一百二十二次（老師：各 加 至少 20 個）：農場 5、森林／草原 9、海邊 3、小 動物 2、夢想 1（a 開頭 的 字 不 放 ＝ 全部 用 a，不 用 an）*/
+  ['bunny', '小兔子', '🐰'], ['horse', '馬', '🐎'], ['pig', '豬', '🐖'], ['cow', '牛', '🐄'], ['chicken', '雞', '🐔'],
+  ['monkey', '猴子', '🐵'], ['tiger', '老虎', '🐯'], ['lion', '獅子', '🦁'], ['giraffe', '長頸鹿', '🦒'], ['zebra', '斑馬', '🦓'],
+  ['bear', '熊', '🐻'], ['fox', '狐狸', '🦊'], ['dragon', '龍', '🐉'], ['dinosaur', '恐龍', '🦖'], ['squirrel', '松鼠', '🐿️'],
+  ['shark', '鯊魚', '🦈'], ['whale', '鯨魚', '🐳'], ['crab', '螃蟹', '🦀'], ['snail', '蝸牛', '🐌'], ['butterfly', '蝴蝶', '🦋']];
+var MW = { goldfish: '一條 ', snake: '一條 ', dragon: '一條 ', shark: '一條 ', horse: '一匹 ', cow: '一頭 ' };   /* 量詞（其他 ＝ 一隻）*/
 var cap = function (s) { return s.replace(/(^| )([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); };   /* guinea pig ➜ Guinea Pig（題目 每 個 字 第一個 字母 大寫）*/
 SUB.pt1 = { lb: '📘 課本', la: '✨ 還有', basic: PB.map(function (p) { return [cap(p), PZ[p], PIC('pt_' + p)]; }), adv: PX.map(function (x) { return [cap(x[0]), x[1], x[2]]; }) };
 SUB.pet = { lb: '📘 課本', la: '✨ 還有', basic: PB.map(function (p) { return ['a ' + p, (p === 'fish' ? '一條 ' : '一隻 ') + PZ[p], PIC('pt_' + p)]; }),
-  adv: PX.map(function (x) { return ['a ' + x[0], (x[0] === 'goldfish' || x[0] === 'snake' ? '一條 ' : '一隻 ') + x[1], x[2]]; }) };
+  adv: PX.map(function (x) { return ['a ' + x[0], (MW[x[0]] || '一隻 ') + x[1], x[2]]; }) };
 SUB.nm4 = { basic: [['Ken', 'Ken', '👦'], ['Amy', 'Amy', '👧'], ['Leo', 'Leo', '🧒'], ['Mia', 'Mia', '👧']], adv: [] };
 SUB.pnm = { lb: '🐾 名字', la: '✨ 還有', basic: [['Lucky', 'Lucky', '🍀'], ['Coco', 'Coco', '🥥'], ['Max', 'Max', '⭐'], ['Lulu', 'Lulu', '🎀'], ['Bella', 'Bella', '🌸'], ['Mimi', 'Mimi', '💗']],
   adv: [['Bobo', 'Bobo', '🎈'], ['Kiki', 'Kiki', '🌟'], ['Momo', 'Momo', '🍑'], ['Sunny', 'Sunny', '☀️'], ['Oreo', 'Oreo', '🍪'], ['Tiger', 'Tiger', '🐯']] };
@@ -50,7 +56,12 @@ SUB.lk = { lb: '📘 課本', la: '✨ 還有',
     ['strawberries', '草莓', '🍓'], ['music', '音樂', '🎵'], ['books', '書', '📚'], ['stuffed animals', '絨毛娃娃', '🧸'], ['basketball', '籃球', '🏀'],
     ['soccer', '足球', '🥅'], ['comics', '漫畫', '💥'], ['TV', '電視', '📺'], ['dogs', '狗', '🐕'], ['cats', '貓', '🐈'],
     ['socks', '襪子', '🧦'], ['hugs', '抱抱', '🤗'], ['toys', '玩具', '🧩'], ['flowers', '花', '🌸'], ['leaves', '葉子', '🍃'],
-    ['watermelon', '西瓜', '🍉'], ['corn', '玉米', '🌽'], ['shoes', '鞋子', '👟'], ['baths', '洗澡', '🛁'], ['peanuts', '花生', '🥜']] };
+    ['watermelon', '西瓜', '🍉'], ['corn', '玉米', '🌽'], ['shoes', '鞋子', '👟'], ['baths', '洗澡', '🛁'], ['peanuts', '花生', '🥜'],
+    /* 2026-12-17 第一百二十二次 ＋20：吃 的 8（不 放 甜食；rice water bread ＝ 不 加 s）、外面 6、一起 玩 6 */
+    ['oranges', '柳丁', '🍊'], ['grapes', '葡萄', '🍇'], ['tomatoes', '番茄', '🍅'], ['pumpkins', '南瓜', '🎃'], ['nuts', '堅果', '🌰'],
+    ['rice', '飯', '🍚'], ['water', '水', '💧'], ['bread', '麵包', '🍞'], ['trees', '樹', '🌳'], ['parks', '公園', '🏞️'],
+    ['stars', '星星', '⭐'], ['rain', '雨', '🌧️'], ['snow', '雪', '❄️'], ['walks', '散步', '🚶'], ['naps', '午覺', '😴'],
+    ['games', '遊戲', '🎮'], ['songs', '歌', '🎶'], ['friends', '朋友', '👫'], ['kids', '小朋友', '🧒'], ['kites', '風箏', '🪁']] };
 SUB.cn = { lb: '📘 課本', la: '✨ 還有',
   basic: [['sing', '唱歌', '🎤'], ['read', '閱讀', '📖'], ['draw', '畫畫', '✏️'], ['write', '寫字', '✍️'], ['dance', '跳舞', '💃']],
   adv: [['swim', '游泳', '🏊'], ['run', '跑步', '🏃'], ['jump', '跳', '🦘'], ['fly', '飛', '🕊️'], ['climb', '爬', '🧗'], ['hop', '單腳 跳', '🐇'],
@@ -59,7 +70,12 @@ SUB.cn = { lb: '📘 課本', la: '✨ 還有',
     ['play basketball', '打 籃球', '🏀'], ['play soccer', '踢 足球', '🥅'], ['play the piano', '彈 鋼琴', '🎹'], ['play the drums', '打 鼓', '🥁'], ['play the guitar', '彈 吉他', '🎸'],
     ['do taekwondo', '學 跆拳道', '🥋'], ['speak English', '說 英文', '🔤'], ['do magic tricks', '變 魔術', '🎩'], ['play tag', '玩 鬼抓人', '👉'], ['cook', '做菜', '🍳'],
     ['skate', '溜滑板', '🛹'], ['surf', '衝浪', '🏄'], ['ski', '滑雪', '⛷️'], ['spin', '轉圈圈', '🌀'], ['wave', '揮手', '👋'],
-    ['smile', '微笑', '😊'], ['clap', '拍手', '👏'], ['catch', '接住', '🥎'], ['shake hands', '握手', '🤝'], ['sit', '坐下', '🪑']] };
+    ['smile', '微笑', '😊'], ['clap', '拍手', '👏'], ['catch', '接住', '🥎'], ['shake hands', '握手', '🤝'], ['sit', '坐下', '🪑'],
+    /* 2026-12-17 第一百二十二次 ＋20：動作 10、寵物 的 本領 4、片語 6（play＋球類 ＝ 玩，照 Review 1）*/
+    ['walk', '走路', '🚶'], ['kick', '踢', '🦵'], ['throw', '丟', '🤾'], ['hide', '躲起來', '🙈'], ['hug', '抱抱', '🤗'],
+    ['kiss', '親親', '😘'], ['wink', '眨眼', '😉'], ['bow', '鞠躬', '🙇'], ['paint', '畫 水彩', '🎨'], ['count', '數數', '🔢'],
+    ['fetch', '撿 回來', '🎾'], ['bark', '汪汪 叫', '🔊'], ['roar', '吼叫', '🦁'], ['run fast', '跑 很快', '⚡'], ['jump high', '跳 很高', '⬆️'],
+    ['ride a bike', '騎 腳踏車', '🚲'], ['fly a kite', '放 風箏', '🪁'], ['jump rope', '跳繩', '🤸'], ['play baseball', '打 棒球', '⚾'], ['play badminton', '打 羽球', '🏸']] };
 
 /* 片語：每 一個 字 正下方 對齊 它 自己 的 中文（引擎 GLMAP）*/
 var GL = { 'black and white': [['black', '黑'], ['and', '和'], ['white', '白的']], 'brown and white': [['brown', '咖啡色'], ['and', '和'], ['white', '白色的']],
@@ -69,7 +85,10 @@ var GL = { 'black and white': [['black', '黑'], ['and', '和'], ['white', '白�
   'stuffed animals': [['stuffed', '塞滿的'], ['animals', '動物']], 'play basketball': [['play', '玩'], ['basketball', '籃球']], 'play soccer': [['play', '玩'], ['soccer', '足球']],
   'play the piano': [['play', '彈'], ['the', ''], ['piano', '鋼琴']], 'play the drums': [['play', '打'], ['the', ''], ['drums', '鼓']], 'play the guitar': [['play', '彈'], ['the', ''], ['guitar', '吉他']],
   'do taekwondo': [['do', '學'], ['taekwondo', '跆拳道']], 'speak English': [['speak', '說'], ['English', '英文']], 'do magic tricks': [['do', '變'], ['magic', '魔術的'], ['tricks', '把戲']],
-  'play tag': [['play', '玩'], ['tag', '鬼抓人']], 'shake hands': [['shake', '握'], ['hands', '手']] };
+  'play tag': [['play', '玩'], ['tag', '鬼抓人']], 'shake hands': [['shake', '握'], ['hands', '手']],
+  /* 第一百二十二次 */
+  'run fast': [['run', '跑'], ['fast', '很快']], 'jump high': [['jump', '跳'], ['high', '很高']], 'ride a bike': [['ride', '騎'], ['a', ''], ['bike', '腳踏車']],
+  'fly a kite': [['fly', '放'], ['a', ''], ['kite', '風箏']], 'jump rope': [['jump', '跳'], ['rope', '繩']], 'play baseball': [['play', '玩'], ['baseball', '棒球']], 'play badminton': [['play', '玩'], ['badminton', '羽球']] };
 SUB.pet.basic.concat(SUB.pet.adv).forEach(function (w) { var z = w[1].split(' '); GL[w[0]] = w[0] === 'a guinea pig' ? [['a', z[0]], ['guinea', z[1]], ['pig', '']] : [['a', z[0]], [w[0].slice(2), z[1]]]; });
 
 /* ── 句型卡（一句 一張；pick:1 ＝〔🔤 選單字〕）── */

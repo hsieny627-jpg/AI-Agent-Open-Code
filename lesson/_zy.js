@@ -5,6 +5,17 @@
  * 課本 字 用 phonics/_book.js（strong thin short tall he she tired angry happy sad yes no not、房間…），其他 字 寫 在 下面 W；查不到 ＝ build 失敗 */
 const BOOK = require('../phonics/_book.js');
 const W = {
+  /* 2026-12-17 第一百二十二次 Review 2 新 單字 60 個（寵物 20、喜歡 20、會做 20）要 的 字（音素 用 程式 跟 CMU 美式 字典 一個 一個 對過）*/
+  giraffe: { g: 'g:JH i:AH0 r:R a:AE ff:F e:-', sy: 'gi·raffe' }, zebra: { g: 'z:Z e:IY b:B r:R a:AH0', sy: 'ze·bra' }, bear: { g: 'b:B ea:EH r:RC', sy: 'bear' }, dragon: { g: 'd:D r:R a:AE g:G o:AH0 n:N', sy: 'dra·gon' },
+  dinosaur: { g: 'd:D i:AY n:N o:AH0 s:S au:AO r:RC', sy: 'di·no·saur' }, squirrel: { g: 's:S q:K u:W i:ERV rr:RC e:AH0 l:L', sy: 'squirr·el' }, shark: { g: 'sh:SH a:AA r:RC k:K', sy: 'shark' }, whale: { g: 'w:W h:- a:EY l:L e:-', sy: 'whale' },
+  crab: { g: 'c:K r:R a:AE b:B', sy: 'crab' }, snail: { g: 's:S n:N ai:EY l:L', sy: 'snail' }, butterfly: { g: 'b:B u:AH tt:T e:AH0 r:RC f:F l:L y:AY', sy: 'bu·tter·fly' },
+  oranges: { g: 'o:AO r:R a:IH n:N g:JH e:IH s:Z', sy: 'o·ran·ges' }, grapes: { g: 'g:G r:R a:EY p:P e:- s:S', sy: 'grapes' }, tomatoes: { g: 't:T o:AH0 m:M a:EY t:T o:OW e:- s:Z', sy: 'to·ma·toes' },
+  pumpkins: { g: 'p:P u:AH m:M p:P k:K i:AH0 n:N s:Z', sy: 'pump·kins' }, nuts: { g: 'n:N u:AH t:T s:S', sy: 'nuts' }, rice: { g: 'r:R i:AY c:S e:-', sy: 'rice' }, water: { g: 'w:W a:AO t:T e:AH0 r:RC', sy: 'wa·ter' },
+  bread: { g: 'b:B r:R ea:EH d:D', sy: 'bread' }, kids: { g: 'k:K i:IH d:D s:Z', sy: 'kids' }, parks: { g: 'p:P a:AA r:RC k:K s:S', sy: 'parks' }, stars: { g: 's:S t:T a:AA r:RC s:Z', sy: 'stars' },
+  rain: { g: 'r:R ai:EY n:N', sy: 'rain' }, snow: { g: 's:S n:N ow:OW', sy: 'snow' }, naps: { g: 'n:N a:AE p:P s:S', sy: 'naps' }, walks: { g: 'w:W a:AO l:- k:K s:S', sy: 'walks' }, songs: { g: 's:S o:AO ng:NG s:Z', sy: 'songs' },
+  kites: { g: 'k:K i:AY t:T e:- s:S', sy: 'kites' }, trees: { g: 't:T r:R ee:IY s:Z', sy: 'trees' }, walk: { g: 'w:W a:AO l:- k:K', sy: 'walk' }, kick: { g: 'k:K i:IH ck:K', sy: 'kick' }, hide: { g: 'h:HH i:AY d:D e:-', sy: 'hide' },
+  kiss: { g: 'k:K i:IH ss:S', sy: 'kiss' }, wink: { g: 'w:W i:IH n:NG k:K', sy: 'wink' }, bow: { g: 'b:B ow:AW', sy: 'bow' }, fetch: { g: 'f:F e:EH tch:CH', sy: 'fetch' }, bark: { g: 'b:B a:AA r:RC k:K', sy: 'bark' },
+  roar: { g: 'r:R oa:AO r:RC', sy: 'roar' }, paint: { g: 'p:P ai:EY n:N t:T', sy: 'paint' }, count: { g: 'c:K ou:AW n:N t:T', sy: 'count' }, fast: { g: 'f:F a:AE s:S t:T', sy: 'fast' }, high: { g: 'h:HH igh:AY', sy: 'high' },
   /* 2026-12-11 第一百零五次 B 🌟 夢想 短文（dream/）要 的 字（音素 照 CMU 美式 字典；名字 照 常見 美式 唸法）*/
   want: { g: 'w:W a:AA n:N t:T', sy: 'want' }, /* 第一百零八次 夢想 第三句 I want to ___（CMU：T IY1 CH／S IH1 NG）*/ teach: { g: 't:T ea:IY ch:CH', sy: 'teach' }, sing: { g: 's:S i:IH ng:NG', sy: 'sing' }, be: { g: 'b:B e:IY', sy: 'be' }, esports: { g: 'e:IY s:S p:P o:AO r:RC t:T s:S', sy: 'e·sports' },
   cartoonist: { g: 'c:K a:AA r:RC t:T oo:UW n:N i:IH s:S t:T', sy: 'car·too·nist' }, astronaut: { g: 'a:AE s:S t:T r:R o:AH0 n:N a:AA u:- t:T', sy: 'as·tro·naut' } /* 第一百零六次 老師：au 的 u 灰（不 發音）、a ＝ ㄚ（美式 /ˈæstrəˌnɑt/，Merriam-Webster 也 列 -ˌnät）*/,
