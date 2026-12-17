@@ -48,7 +48,7 @@ const R = path.join(__dirname, '..');
     ok(!er.length, '老師 專區 錯誤 ' + er.join('|')); await p.close(); }
   /* result */
   for (const [w, h] of [[1180, 820], [820, 1180]]) { const p = await b.newPage({ viewport: { width: w, height: h } }); const er = []; p.on('pageerror', e => er.push(e.message));
-    await p.goto('file://' + __dirname + '/result.html'); await p.waitForTimeout(500);
+    await p.goto('file://' + __dirname + '/result.html?all=1'); await p.waitForTimeout(500);
     await p.evaluate(() => { DQ = {}; ['40209', '40218', '40203'].forEach(i => DQ[i] = { pre: { a: {} } }); paint(); });
     await p.locator('.tbw').scrollIntoViewIfNeeded();
     const t = await p.evaluate(() => { const th = document.querySelector('#tb thead').getBoundingClientRect(), r1 = document.querySelector('#tb tbody tr').getBoundingClientRect(), c = document.querySelectorAll('#tb tbody tr td'); return { gap: r1.top - th.bottom, cls: c[0].innerText, no: c[1].innerText, rh: r1.height }; });

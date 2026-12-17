@@ -267,6 +267,6 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 <script>var TD=${JSON.stringify(TD)},TSV=${JSON.stringify(TDm.SV)};</script>
 <script>@@R85@@
 </script></body></html>`;
-W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_prac103.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_retro116.js'), 'utf8')));
+W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_prac103.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_retro116.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_result123.js'), 'utf8')));   /* 第一百二十三次：秒懂化（分頁＋秒懂 卡）*/
 console.log('test／qr／result ok：前測 ' + TD.pre.items.length + ' 題、後測 ' + TD.post.items.length + ' 題、問卷 ' + TDm.SV.length + ' 題');
 require('./_andika.js')();
