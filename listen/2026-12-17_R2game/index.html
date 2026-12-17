@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>預覽｜Review 2 的 25 題：帶著 自己 的 寵物 闖關</title>
+<!-- 2026-12-17 第一百二十三次：預覽 頁（老師 說「同意」才 換 進 review2 的 25 題）。這裡 的 10 題 是 示範 題；正式 版 ＝ 原本 的 25 題，題目、計分、題數 100% 不變，只 加 遊戲 元素。量測：node listen/2026-12-17_R2game/_verify.js -->
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#070B1C}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2B2F77,#0B1026 60%,#070B1C);color:#fff;font-family:"Andika","Noto Sans TC","PingFang TC",sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.scr{display:none;min-height:100vh;padding:14px clamp(10px,2.4vw,36px) 26px;flex-direction:column;align-items:center;gap:14px}
+.scr.on{display:flex}
+h1{margin:6px 0 0;font-size:clamp(28px,4.2vh,44px);color:#FFD54A;text-align:center;line-height:1.25}
+.sub{font-size:clamp(19px,2.6vh,25px);color:#C9D6F0;text-align:center;line-height:1.45;max-width:1000px}
+.note{background:#2A1F00;border:2px solid #FFD54A;border-radius:18px;padding:10px 18px;font-size:clamp(18px,2.4vh,23px);line-height:1.5;max-width:1000px}
+.big{min-height:76px;border:0;border-radius:24px;font-size:clamp(23px,3.2vh,30px);font-weight:900;color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 8px 0 #B07A00;padding:8px 34px}
+.big:active{transform:translateY(5px);box-shadow:0 3px 0 #B07A00}
+/* 選 寵物 */
+.pets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:min(100%,1000px)}
+.pet{border:5px solid transparent;border-radius:26px;background:#fff;color:#16224A;padding:0 0 12px;overflow:hidden;text-align:center}
+.pet img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pet b{display:block;font-size:clamp(24px,3.4vh,32px);margin-top:8px}.pet i{font-style:normal;font-size:clamp(18px,2.4vh,22px);color:#445}
+.pet.on{border-color:#FFD54A;box-shadow:0 0 26px rgba(255,213,74,.7)}
+.feat{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:min(100%,1100px)}
+.feat div{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 6px;text-align:center;font-size:clamp(18px,2.3vh,21px);font-weight:800;line-height:1.35}
+.feat span{display:block;font-size:38px;line-height:1.1}
+/* 闖關 */
+#game{padding-top:8px;gap:10px}
+.hud{width:100%;max-width:1240px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.msn{font-size:clamp(19px,2.6vh,25px);font-weight:900;color:#FFE27A;white-space:nowrap}
+.pts{font-size:clamp(20px,2.8vh,27px);font-weight:900;white-space:nowrap}.pts small{color:#C9D6F0;font-weight:700}
+.map{display:flex;gap:6px;align-items:center;justify-content:center}
+.map b{flex:1 1 0;max-width:150px;min-height:44px;border-radius:14px;background:#1A2350;border:2px solid #3A4A8C;display:flex;align-items:center;justify-content:center;gap:4px;font-size:clamp(18px,2.2vh,20px);position:relative}
+.map b.now{background:#FFD54A;color:#2A1A00;border-color:#FFF2B3;transform:scale(1.06)}.map b.ok{background:#1E7A46;border-color:#7CF0A8}
+.map b u{text-decoration:none;position:absolute;right:-6px;top:-10px;font-size:20px}
+.race{width:100%;max-width:1240px;height:34px;border-radius:17px;background:#141C3F;border:2px solid #2E3B78;position:relative}
+.race i{position:absolute;top:-3px;font-style:normal;font-size:26px;transition:left .6s ease;transform:translateX(-50%)}
+.race small{position:absolute;right:10px;top:4px;font-size:18px;color:#9FB2E8}
+.arena{width:100%;max-width:1240px;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:16px;align-items:start}
+.buddy{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);border-radius:24px;padding:10px;text-align:center;position:relative}
+.frame{position:relative;border-radius:20px;overflow:visible;border:6px solid #3A4A8C;transition:border-color .4s,box-shadow .4s}
+.frame img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:13px}
+.frame.gold{border-color:#FFD54A;box-shadow:0 0 0 3px #B07A00,0 0 28px rgba(255,213,74,.65)}
+.frame.star::after{content:"";position:absolute;inset:-14px;border-radius:28px;background:conic-gradient(from 0deg,transparent,rgba(124,224,255,.55),transparent 30%,rgba(255,213,74,.55),transparent 60%);z-index:-1;animation:spin 6s linear infinite;filter:blur(6px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tagn{display:none;margin:8px auto 0;padding:4px 18px;border-radius:12px;background:linear-gradient(#F7E7B0,#CFA84A);color:#3A2600;font-size:22px;font-weight:900;width:max-content;box-shadow:inset 0 0 0 2px #8A6A1C}
+.tagn.on{display:block}
+.bname{font-size:clamp(22px,3vh,28px);font-weight:900;margin-top:6px}
+.medals{min-height:34px;font-size:26px;letter-spacing:4px}
+.en{height:22px;border-radius:11px;background:#141C3F;overflow:hidden;margin-top:6px;border:2px solid #2E3B78}
+.en i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF8A3D,#FFD54A);transition:width .4s}
+.enl{font-size:18px;color:#FFD9A0;font-weight:800;margin-top:2px}
+.say{position:absolute;left:50%;top:18px;transform:translate(-50%,0) scale(0);background:#fff;color:#16224A;border-radius:16px;padding:6px 14px;font-size:21px;font-weight:900;white-space:nowrap;transition:transform .25s;z-index:5}
+.say.on{transform:translate(-50%,0) scale(1)}
+.fly{position:fixed;font-size:54px;z-index:30;pointer-events:none;transition:all .8s cubic-bezier(.3,.7,.3,1)}
+.frame.jump img{animation:jump .5s 2}.frame.run img{animation:run .9s 1}.frame.glow{box-shadow:0 0 40px var(--gc,#fff)}
+@keyframes jump{50%{transform:translateY(-26%)}}@keyframes run{25%{transform:translateX(-12%) rotate(-4deg)}75%{transform:translateX(12%) rotate(4deg)}}
+.qbox{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:420px}
+.qh{font-size:clamp(24px,3.4vh,34px);font-weight:900;text-align:center;line-height:1.3}.qh small{display:block;font-size:.62em;color:#BFD3FF;font-weight:700}
+.crown{background:#7C4DFF;border-radius:14px;padding:2px 14px;font-size:clamp(19px,2.5vh,23px);font-weight:900;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 22px #B79CFF}}
+.sent{font-size:clamp(34px,5.4vh,56px);font-weight:900;background:#FFF8E1;color:#2A1A00;border-radius:20px;padding:6px 24px;text-align:center}
+.spk{min-height:64px;border:0;border-radius:20px;background:#2BA8E0;font-size:clamp(21px,2.9vh,27px);font-weight:900;padding:6px 24px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
+.opt{min-height:clamp(110px,17vh,170px);border:4px solid #56689E;border-radius:22px;background:#FFFDF5;color:#2A1A00;font-size:clamp(26px,4vh,40px);font-weight:900;display:flex;align-items:center;justify-content:center;padding:6px}
+.opt .em{font-size:clamp(56px,9vh,96px);line-height:1}.opt .sw{width:clamp(70px,11vh,110px);height:clamp(70px,11vh,110px);border-radius:50%;box-shadow:0 0 0 3px #888}
+.opt.ok{background:#B9F6CA;border-color:#1E9E55}.opt.no{background:#FFCDD2;border-color:#D32F2F}
+.tiles,.line{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:70px}
+.tile{min-height:64px;border:3px solid #FFD54A;border-radius:16px;background:#FFFDF5;color:#2A1A00;font-size:clamp(28px,4.2vh,42px);font-weight:900;padding:2px 18px}
+.tile.used{visibility:hidden}.line{width:100%;border-bottom:4px dashed #56689E;padding-bottom:8px}
+.fb{font-size:clamp(22px,3vh,28px);font-weight:900;text-align:center;min-height:1.4em}
+.fb.ok{color:#7CF0A8}.fb.no{color:#FFB4B4}
+.nx{min-height:64px;border:0;border-radius:20px;background:#39D98A;color:#08301A;font-size:clamp(22px,3vh,28px);font-weight:900;padding:6px 30px}
+/* 蓋板：特效、寶箱 */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(5,8,20,.93);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center}
+.ov.on{display:flex}
+#fxh{width:min(92vw,80vh,720px);aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#000}
+.ovt{font-size:clamp(28px,4.4vh,46px);font-weight:900;color:#FFD54A}
+.chest{font-size:clamp(110px,22vh,200px);line-height:1;border:0;background:none;animation:wob 1s infinite}
+@keyframes wob{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.gift{font-size:clamp(24px,3.4vh,34px);font-weight:900}
+/* 結束 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(100%,900px)}
+.nums div{background:rgba(255,255,255,.08);border-radius:22px;padding:12px 6px;text-align:center;font-size:clamp(19px,2.5vh,23px);font-weight:800}
+.nums b{display:block;font-size:clamp(46px,8vh,84px);color:#FFD54A;line-height:1.05}
+.cmp{font-size:clamp(23px,3.2vh,31px);font-weight:900;text-align:center}
+.endp{width:min(70vw,300px)}
+@media (max-width:900px){.map .mt{display:none}.arena{grid-template-columns:1fr}.buddy{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;text-align:left}.opts{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:1fr auto}.hud .map{grid-column:1/3;grid-row:2}.qbox{min-height:0}}
+</style></head><body>
+<section class="scr on" id="home">
+ <h1>🐾 預覽：帶著 自己 的 寵物 闖關</h1>
+ <div class="sub">Review 2 的 25 題 闖關 加上 新 的 遊戲 元素。<b>題目、計分、題數 100% 不變</b>；這 一頁 用 10 題 示範 題 給 老師 試玩。</div>
+ <div class="note">正式 版：陪 你 闖關 的 是 <b>你 自己 短文 裡 寫 的 那 一隻 寵物</b>（真實 照片、你 取 的 名字）。預覽 先 選 一隻 👇</div>
+ <div class="pets" id="pets"></div>
+ <div class="feat"><div><span>🎬</span>答對 ➜ 寵物 真的 做 句子 裡 的 事</div><div><span>🔥</span>連對 3 題 ➜ 3D 必殺 特效</div><div><span>👑</span>每 一關 最後 ＝ 守關 題 ✖2</div><div><span>🎁</span>一關 全對 ➜ 寶箱（相框、名牌、獎章）</div><div><span>🏁</span>跟 上一次 的 自己 賽跑</div></div>
+ <button class="big" id="go">🚀 開始 闖關</button>
+ <div class="sub" style="font-size:18px">🎤 第 2 關 正式 版 是 錄音 打 分數；預覽 用「我 唸 了」代替。答錯 頁 正式 版 ＝ 原本 的 綠底 答錯頁（不變）。照片：Pexels。</div>
+</section>
+<section class="scr" id="game">
+ <div class="hud"><div class="msn" id="msn"></div><div class="map" id="map"></div><div class="pts">⭐ <span id="pts">0</span> <small>積分</small></div></div>
+ <div class="race" id="race"><i id="rg" style="left:2%">👤</i><i id="rm" style="left:2%">🐾</i><small>👤 上一次 的 你　🐾 這一次</small></div>
+ <div class="arena">
+  <div class="buddy"><div class="say" id="sayb"></div><div class="frame" id="frame"><img id="bimg" alt=""></div>
+   <div><div class="tagn" id="tagn"></div><div class="bname" id="bname"></div><div class="medals" id="medals"></div><div class="en"><i id="en"></i></div><div class="enl" id="enl">🔥 連對 0／3</div></div></div>
+  <div class="qbox"><div id="crown"></div><div class="qh" id="qh"></div><div id="qb" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px"></div><div class="fb" id="fb"></div><button class="nx" id="nx" hidden>▶ 下 一題</button></div>
+ </div>
+</section>
+<section class="scr" id="end">
+ <h1>🎉 闖關 完成！</h1>
+ <div class="endp"><div class="frame" id="eframe"><img id="eimg" alt=""></div><div class="tagn" id="etag"></div><div class="medals" id="emed"></div></div>
+ <div class="nums"><div><b id="n1">0</b>答對（10 題）</div><div><b id="n2">0</b>最高 連對</div><div><b id="n3">0</b>⭐ 遊戲 積分</div></div>
+ <div class="cmp" id="cmp"></div>
+ <div class="note">⭐ 積分、寶箱 <b>不 算進 100 分</b>；老師看板 的 成績 還是 只 看 答對 幾 題（跟 現在 一樣）。寵物 的 相框、名牌、獎章 會 跟著 作品 上 作品牆。</div>
+ <button class="big" id="again">🔁 再 玩 一次（跟 剛剛 的 自己 比）</button>
+</section>
+<div class="ov" id="fxo"><div class="ovt" id="fxt"></div><div id="fxh"></div></div>
+<div class="ov" id="cho"><div class="ovt" id="cht"></div><button class="chest" id="chest">🎁</button><div class="gift" id="gift"></div><button class="nx" id="chn" hidden>▶ 下 一關</button></div>
+<script src="../../review2/st/aud.js"></script>
+<script src="../../review2/_fx3d.js"></script>
+<script>
+var $=function(s){return document.querySelector(s)};
+var PH='../../review2/ph/',ST_='../../review2/st/';
+var PETS=[{k:'rabbit',em:'🐰',img:'rabbit_p2.jpg',nm:'Coco',he:0,col:'brown',hex:'#8D5524',lk:'carrots',lke:'🥕',cn:'jump',cne:'⬆️',act:'jump',zh:'兔子'},
+ {k:'dog',em:'🐶',img:'dog_p2.jpg',nm:'Lucky',he:1,col:'white',hex:'#FAFAFA',lk:'bones',lke:'🦴',cn:'run',cne:'🏃',act:'run',zh:'狗'},
+ {k:'cat',em:'🐱',img:'cat_1.jpg',nm:'Mimi',he:0,col:'gray',hex:'#9E9E9E',lk:'fish',lke:'🐟',cn:'climb',cne:'🧗',act:'jump',zh:'貓'}];
+var P=PETS[0],FAST=!!window.__FAST;
+var STG=[['🎧','聽'],['🎤','說'],['👀','讀'],['✍️','寫'],['🧩','句子 結構']];
+var GIFT=[['gold','🖼 金色 相框'],['tag','🏷 寵物 名牌'],['medal','🏅 闖關 獎章'],['star','✨ 星光 光環'],['crown','👑 傳說 獎章']];
+var G={i:0,ok:0,pts:0,st:0,best:0,stOk:[0,0,0,0,0],got:[],t:[],t0:0,fxk:1,lock:0};
+var AU=new Audio();function akey(s){return String(s).replace(/[’]/g,"'").trim().toLowerCase()}
+function say(s,cb){var k=(window.STAUD||{})[akey(s)],fin=0,f=function(){if(fin)return;fin=1;clearTimeout(t);cb&&cb()},t=setTimeout(f,FAST?30:((k?k[1]:0)+1.5)*1000);if(!k||FAST){if(!k)f();return}
+ try{AU.pause();AU.src=ST_+k[0];AU.onended=f;AU.onerror=f;var p=AU.play();if(p&&p.catch)p.catch(f)}catch(e){f()}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function S(){var h=P.he?'He':'She',hs=P.he?'His':'Her';return{have:'I have a '+P.k+'.',name:hs+' name is '+P.nm+'.',col:h+'’s '+P.col+'.',like:h+' likes '+P.lk+'.',can:h+' can '+P.cn+'.',h:h,hs:hs}}
+/* 10 題 示範 題（每 關 2 題，第 2 題 ＝ 👑 守關 題）。type：pic 聽／讀 ➜ 選 圖、sayit 唸、build 排 句子、word 點 出 那 一個 字、fill 選 字 */
+function QS(){var s=S(),FOOD=[['carrots','🥕'],['bones','🦴'],['fish','🐟'],['apples','🍎']],ACT=[['jump','⬆️'],['run','🏃'],['climb','🧗'],['swim','🏊']],COL=[['white','#FAFAFA'],['brown','#8D5524'],['gray','#9E9E9E'],['yellow','#FDD835']];
+ return [
+ {s:0,type:'pic',au:s.like,re:'like',o:FOOD,a:P.lk,h:'Listen and choose.',z:'聽 ➜ 牠 喜歡 什麼？'},
+ {s:0,type:'pic',au:s.can,re:'can',o:ACT,a:P.cn,h:'Listen and choose.',z:'聽 ➜ 牠 會 做 什麼？'},
+ {s:1,type:'sayit',t:s.have,re:'have',h:'Say it.',z:'大聲 唸 出來'},
+ {s:1,type:'sayit',t:s.name,re:'name',h:'Say it.',z:'大聲 唸 出來'},
+ {s:2,type:'pic',t:s.col,re:'col',o:COL,a:P.col,sw:1,h:'Read and choose.',z:'讀 ➜ 牠 是 什麼 顏色？'},
+ {s:2,type:'pic',t:s.can,re:'can',o:ACT,a:P.cn,h:'Read and choose.',z:'讀 ➜ 牠 會 做 什麼？'},
+ {s:3,type:'build',t:s.have,re:'have',h:'Make the sentence.',z:'照 順序 點，排 出：我 有 一隻 '+P.zh+'。'},
+ {s:3,type:'build',t:s.like,re:'like',h:'Make the sentence.',z:'照 順序 點，排 出：'+(P.he?'他':'她')+' 喜歡 …。'},
+ {s:4,type:'word',t:s.like,a:'likes',re:'like',h:'Tap the action word.',z:'點 出「動作（動詞）」那 一個 字'},
+ {s:4,type:'fill',t:'___ name is '+P.nm+'.',full:s.name,o:[s.hs,s.h,P.he?'Her':'His','I'],a:s.hs,re:'name',h:'Choose the right word.',z:P.nm+' 是 '+(P.he?'男生':'女生')+'：'+(P.he?'他的':'她的')+' 名字 是 '+P.nm+'。'}];}
+var Q=[];
+function scr(id){[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});scrollTo(0,0)}
+function petsPaint(){$('#pets').innerHTML=PETS.map(function(p,i){return '<button class="pet'+(p===P?' on':'')+'" data-p="'+i+'"><img src="'+PH+p.img+'" alt=""><b>'+p.nm+'</b><i>'+p.zh+'・'+(p.he?'He':'She')+'</i></button>'}).join('');
+ [].forEach.call(document.querySelectorAll('.pet'),function(b){b.onclick=function(){P=PETS[+b.getAttribute('data-p')];petsPaint()}})}
+function start(){Q=QS();G={i:0,ok:0,pts:0,st:0,best:0,stOk:[0,0,0,0,0],got:[],t:[],t0:Date.now(),fxk:1,lock:0};$('#bimg').src=PH+P.img;$('#bname').textContent=P.em+' '+P.nm;decor($('#frame'),$('#tagn'),$('#medals'));scr('game');qGo()}
+function ghost(){try{return JSON.parse(localStorage.getItem('r2gp_last:'+P.k)||'null')}catch(e){return null}}
+function decor(fr,tg,md){fr.className='frame'+(G.got.indexOf('gold')>=0?' gold':'')+(G.got.indexOf('star')>=0?' star':'');tg.className='tagn'+(G.got.indexOf('tag')>=0?' on':'');tg.textContent=P.nm;md.textContent=(G.got.indexOf('medal')>=0?'🏅':'')+(G.got.indexOf('crown')>=0?'👑':'')}
+function hud(){var q=Q[G.i];$('#msn').textContent='第 '+(q.s+1)+' 關　'+STG[q.s][0]+' '+STG[q.s][1];$('#pts').textContent=G.pts;
+ $('#map').innerHTML=STG.map(function(s,k){return '<b class="'+(k===q.s?'now':k<q.s?'ok':'')+'">'+s[0]+'<span class="mt"> '+s[1].split(' ').pop()+'</span>'+(k<q.s&&G.stOk[k]===2?'<u>🎁</u>':'')+'</b>'}).join('');
+ $('#rm').style.left=(2+G.i/Q.length*94)+'%';var g=ghost(),el=(Date.now()-G.t0)/1000,gi=0;if(g){for(var k=0;k<g.length;k++)if(g[k]<=el)gi=k+1}else gi=Math.min(Q.length,Math.floor(el/9));$('#rg').style.left=(2+gi/Q.length*94)+'%';
+ $('#en').style.width=(G.st%3)/3*100+'%';$('#enl').textContent='🔥 連對 '+(G.st%3)+'／3'+(G.st>=3?'（已經 連對 '+G.st+' 題）':'')}
+function qGo(){var q=Q[G.i],last=G.i%2===1;G.lock=0;hud();$('#fb').textContent='';$('#fb').className='fb';$('#nx').hidden=true;
+ $('#crown').innerHTML=last?'<span class="crown">👑 守關 題：答對 ⭐ ✖2</span>':'';$('#qh').innerHTML=q.h+'<small>'+q.z+'</small>';var b=$('#qb'),h='';
+ if(q.type==='pic'){h=(q.au?'<button class="spk" id="spk">🔊 Listen again</button>':'<div class="sent">'+q.t+'</div>')+'<div class="opts">'+shuf(q.o).map(function(o){return '<button class="opt" data-a="'+o[0]+'">'+(q.sw?'<span class="sw" style="background:'+o[1]+'"></span>':'<span class="em">'+o[1]+'</span>')+'</button>'}).join('')+'</div>'}
+ else if(q.type==='sayit'){h='<div class="sent">'+q.t+'</div><button class="spk" id="spk">🔊 先 聽 一次</button><button class="nx" id="said">🎤 我 唸 了（正式 版 ＝ 錄音 打 分數）</button>'}
+ else if(q.type==='build'){var w=q.t.replace(/\.$/,'').split(' ');q.w=w;q.pk=[];h='<div class="line" id="line"></div><div class="tiles">'+shuf(w.map(function(x,i){return [x,i]})).map(function(x){return '<button class="tile" data-i="'+x[1]+'">'+x[0]+'</button>'}).join('')+'</div>'}
+ else if(q.type==='word'){h='<div class="tiles">'+q.t.replace(/\.$/,'').split(' ').map(function(x){return '<button class="tile" data-a="'+x+'">'+x+'</button>'}).join('')+'<span class="tile" style="border-color:transparent;background:none;color:#fff;padding:2px 0">.</span></div>'}
+ else{h='<div class="sent">'+q.t+'</div><div class="opts">'+shuf(q.o).map(function(o){return '<button class="opt" data-a="'+o+'">'+o+'</button>'}).join('')+'</div>'}
+ b.innerHTML=h;if($('#spk'))$('#spk').onclick=function(){say(q.au||q.t)};if(q.au)setTimeout(function(){say(q.au)},350);
+ if($('#said'))$('#said').onclick=function(){ans(true)};
+ [].forEach.call(b.querySelectorAll('.opt,.tile[data-a]'),function(e){e.onclick=function(){if(G.lock)return;var ok=e.getAttribute('data-a')===q.a;e.classList.add(ok?'ok':'no');if(!ok)[].forEach.call(b.querySelectorAll('[data-a]'),function(x){if(x.getAttribute('data-a')===q.a)x.classList.add('ok')});ans(ok)}});
+ [].forEach.call(b.querySelectorAll('.tile[data-i]'),function(e){e.onclick=function(){if(G.lock)return;var i=+e.getAttribute('data-i'),need=q.pk.length;if(q.w[i]!==q.w[need]){q.bad=1;e.style.borderColor='#D32F2F';setTimeout(function(){e.style.borderColor=''},400);return}
+   q.pk.push(i);e.classList.add('used');$('#line').innerHTML=q.pk.map(function(k){return '<span class="tile">'+q.w[k]+'</span>'}).join('')+(q.pk.length===q.w.length?'<span class="tile" style="border-color:transparent;background:none;color:#fff;padding:2px 0">.</span>':'');if(q.pk.length===q.w.length)ans(!q.bad)}})}
+function bubble(t){var s=$('#sayb');s.textContent=t;s.classList.add('on');setTimeout(function(){s.classList.remove('on')},FAST?50:1800)}
+/* 🎬 語言 就是 玩法：答對 的 句子 說 什麼，寵物 就 真的 做 什麼 */
+function react(re){var f=$('#frame'),r=f.getBoundingClientRect();
+ if(re==='like'){var e=document.createElement('div');e.className='fly';e.textContent=P.lke;e.style.left='60vw';e.style.top='70vh';document.body.appendChild(e);setTimeout(function(){e.style.left=(r.left+r.width/2-27)+'px';e.style.top=(r.top+r.height/2-27)+'px';e.style.transform='scale(.4)'},30);setTimeout(function(){e.remove()},900);bubble('😋 Yum! '+P.lk+'!')}
+ else if(re==='can'){f.classList.add(P.act);setTimeout(function(){f.classList.remove(P.act)},1100);bubble(P.cne+' I can '+P.cn+'!')}
+ else if(re==='col'){f.style.setProperty('--gc',P.hex==='#222'?'#9AA':P.hex);f.classList.add('glow');setTimeout(function(){f.classList.remove('glow')},1200);bubble('🎨 I’m '+P.col+'!')}
+ else if(re==='name'){bubble('💛 I’m '+P.nm+'!')}else bubble('❤️ I’m your '+P.k+'!')}
+function ans(ok){if(G.lock)return;G.lock=1;var q=Q[G.i],last=G.i%2===1,fb=$('#fb');G.t[G.i]=(Date.now()-G.t0)/1000;
+ if(ok){G.ok++;G.st++;G.best=Math.max(G.best,G.st);G.stOk[q.s]++;var add=100*(last?2:1);G.pts+=add;fb.className='fb ok';fb.textContent='✅ 答對！⭐ ＋'+add+(last?'（👑 ✖2）':'');react(q.re);say(q.full||q.au||q.t)}
+ else{G.st=0;fb.className='fb no';fb.textContent='💪 沒關係！正確 答案 亮 綠色（正式 版 會 進 綠底 答錯頁 教 你）';bubble('💪 再 試 一次！')}
+ hud();var nx=$('#nx');nx.hidden=false;nx.textContent=G.i===Q.length-1?'🏁 看 結果':'▶ 下 一題';
+ nx.onclick=function(){nx.hidden=true;if(ok&&G.st%3===0)fx(after);else after()}}
+function fx(cb){var o=$('#fxo'),k=G.fxk;G.fxk=(G.fxk+3)%FX3.LIST.length;G.pts+=50;$('#fxt').textContent='🔥 連對 '+G.st+' 題！'+P.nm+' 的 '+FX3.LIST[k][1]+'　⭐ ＋50';o.classList.add('on');var stop=null;try{stop=FX3.play($('#fxh'),{pet:P.em,img:PH+P.img,name:P.nm,col:P.hex,k:k,seed:G.pts})}catch(e){}
+ setTimeout(function(){if(stop)try{stop()}catch(e){}o.classList.remove('on');cb()},FAST?60:3600)}
+function after(){var q=Q[G.i],endStage=G.i%2===1;if(endStage&&G.stOk[q.s]===2)chest(q.s,nextQ);else nextQ()}
+function chest(s,cb){var o=$('#cho'),n=0,g=GIFT[s];$('#cht').textContent='🎁 第 '+(s+1)+' 關 全對！點 3 下 打開 寶箱';$('#gift').textContent='';$('#chn').hidden=true;$('#chest').textContent='🎁';o.classList.add('on');
+ $('#chest').onclick=function(){if(n>=3)return;n++;$('#chest').style.transform='scale('+(1+n*.12)+')';if(n===3){$('#chest').textContent=g[1].split(' ')[0];$('#chest').style.transform='';G.got.push(g[0]);$('#gift').textContent=P.nm+' 得到：'+g[1];decor($('#frame'),$('#tagn'),$('#medals'));var c=$('#chn');c.hidden=false;c.textContent=s===4?'🏁 看 結果':'▶ 下 一關';c.onclick=function(){o.classList.remove('on');cb()}}}}
+function nextQ(){if(G.i<Q.length-1){G.i++;qGo()}else end()}
+function end(){var prev=null;try{prev=JSON.parse(localStorage.getItem('r2gp_res:'+P.k)||'null')}catch(e){}try{localStorage.setItem('r2gp_last:'+P.k,JSON.stringify(G.t));localStorage.setItem('r2gp_res:'+P.k,JSON.stringify({ok:G.ok,pts:G.pts}))}catch(e){}
+ scr('end');$('#eimg').src=PH+P.img;decor($('#eframe'),$('#etag'),$('#emed'));$('#n1').textContent=G.ok;$('#n2').textContent=G.best;$('#n3').textContent=G.pts;
+ $('#cmp').innerHTML=prev?'上一次 答對 '+prev.ok+' 題 ➜ 這一次 <b style="color:#7CF0A8">'+G.ok+' 題</b>'+(G.ok>prev.ok?'　🚀 進步 '+(G.ok-prev.ok)+' 題！':G.ok===prev.ok?'　💪 一樣 穩！':'　🌱 下次 再 追 回來'):'🌱 這 是 第一次 的 紀錄；再 玩 一次 就 會 跟 剛剛 的 自己 賽跑'}
+petsPaint();$('#go').onclick=start;$('#again').onclick=function(){scr('home')};
+</script>
+</body></html>
