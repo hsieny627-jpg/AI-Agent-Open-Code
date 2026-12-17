@@ -23,14 +23,16 @@
     s.adv = +(ls('r2stn:' + id) || 0) >= 2;
     return s; }
   function steps(id) { var L = [];
-    if (pp()) L.push({ k: 'pre', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + id });
-    L.push({ k: 'how', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
-    L.push({ k: 'st', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1' });
-    L.push({ k: 'rc', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13', skip: 1 });
-    L.push({ k: 'x25', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25' });
-    L.push(pp() ? { k: 'q', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + id }
-      : { k: 'q', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id });
-    L.push({ k: 'adv', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1' });
+    if (pp()) L.push({ k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + id });
+    L.push({ k: 'how', w: '看懂 6 句 的 意思：名字、顏色、喜歡 的 東西、喜歡 的 活動', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
+    L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；唸 清楚', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1' });
+    L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 短文', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13', skip: 1 });
+    L.push({ k: 'x25', w: 'He／She、likes 的 s、can 後面 不 加 s', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25' });
+    /* 2026-12-18 第一百二十五次（老師：先 進階，再 後測）：開 前後測 的 班（pp）＝ 🚀 第二篇 ➜ 😊 後測＋問卷（全部 學完 才 測，後測 才 量得到 進階 的 學習）；只 做 回顧 問卷 的 班 照舊 */
+    var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + id }
+      : { k: 'q', w: '說 出 自己 真的 的 感覺', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id };
+    var A = { k: 'adv', w: '用 新 的 字，再 寫 一篇 更 棒 的', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1' };
+    if (pp()) { L.push(A); L.push(Q); } else { L.push(Q); L.push(A); }
     return L; }
   function cur(L, s) { for (var i = 0; i < L.length; i++) if (!s[L[i].k]) return i; return L.length; }
   var CSS = '#r2map{width:min(100%,1000px);margin:8px auto;padding:12px 10px 14px;border-radius:26px;background:rgba(10,16,44,.82);border:3px solid #4C5FA5;color:#fff;font-family:inherit;text-align:center}' +
@@ -48,6 +50,15 @@
     '.mgo .sb{font-size:clamp(20px,2.7vh,26px);font-weight:800;color:#CFE0FF}.mgo .sk{min-height:52px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:19px;font-weight:800;padding:4px 20px;cursor:pointer}' +
     '.mmode{display:flex;gap:12px;justify-content:center;margin:2px 0 12px;flex-wrap:wrap}.mmode button{flex:1 1 300px;max-width:470px;min-height:76px;border-radius:20px;border:3px solid #4C5FA5;background:#141C40;color:#CFE0FF;font:inherit;font-size:clamp(22px,3vh,28px);font-weight:900;padding:6px 12px;cursor:pointer;line-height:1.25}.mmode button small{display:block;font-size:.72em;font-weight:800;opacity:.9}' +
     '.mmode button.on{border-color:#FFD54A;background:#3A2E0A;color:#FFE38A;box-shadow:0 0 18px rgba(255,213,74,.6)}.mmode button.on:before{content:"✔ "}' +
+    '.mgd{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 12px}.mgd .gs{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:4px 16px;border-radius:999px;border:3px solid #3A4780;background:#141C40;color:#8FA0D0;font-size:clamp(20px,2.7vh,26px);font-weight:900}.mgd .gs b{display:inline-block;min-width:30px;line-height:30px;border-radius:50%;background:#3A4780;color:#fff;font-size:18px}' +
+    '.mgd .gs.now{border-color:#FFD54A;background:#3A2E0A;color:#FFE38A;animation:mnow 1.1s ease-in-out infinite alternate}.mgd .gs.now b{background:#FFD54A;color:#3A2600}.mgd .gs.dn{border-color:#2BCB6C;background:#0F3322;color:#9BF5B8}.mgd .gs.dn b{background:#2BCB6C;color:#05301A}.mgd .ga,.gdemo .ga{color:#7C8CC8;font-size:22px;font-weight:900}' +
+    '.mg1{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 4px}.mg1 .gq{font-size:clamp(30px,4.6vh,46px);font-weight:900;color:#FFE38A}.mg1 .gq small{display:block;font-size:.55em;color:#CFE0FF;font-weight:800}' +
+    '.gbig{position:relative;min-height:110px;width:min(100%,640px);border:0;border-radius:28px;font:inherit;font-weight:900;font-size:clamp(34px,5.2vh,52px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 9px 0 #9A6B00;cursor:pointer;animation:mnow 1.1s ease-in-out infinite alternate}.gbig .gf{position:absolute;left:-64px;top:50%;margin-top:-30px;font-size:52px;animation:gfin .7s ease-in-out infinite alternate}' +
+    '.gdemo{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vh,28px);font-weight:900;color:#CFE0FF}.gdemo span[class^=gd]{padding:4px 14px;border-radius:14px;background:#1C2650;border:2px solid #4C5FA5;animation:gdm 3.6s infinite}.gdemo .gd2{animation-delay:1.2s!important}.gdemo .gd3{animation-delay:2.4s!important}' +
+    '.mmode.big{margin:0;width:100%}.mmode.big button{min-height:clamp(170px,26vh,240px);font-size:clamp(28px,4.2vh,40px);color:#fff;border-color:#FFD54A;background:#1C2650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;animation:mnow 1.3s ease-in-out infinite alternate}.mmode.big button:nth-child(2){animation-delay:.65s}.mmode.big .gi{font-size:clamp(46px,8vh,76px);line-height:1}.mmode.big .gi i{font-style:normal;font-size:.6em;margin-left:4px}' +
+    '.mwhy{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:960px}.mwhy>div{background:#14204A;border:2px solid #4C5FA8;border-radius:16px;padding:10px 16px;font-size:22px;font-weight:800;color:#fff;line-height:1.4}.mwhy b{display:inline-block;color:#FFD24A;margin-right:10px}'+
+    '.mchip{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}.mchip span{font-size:clamp(22px,3vh,28px);font-weight:900;color:#FFE38A;padding:4px 18px;border-radius:999px;border:3px solid #FFD54A;background:#3A2E0A}.mchip button{min-height:52px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:20px;font-weight:800;padding:4px 18px;cursor:pointer}.g2n{color:#FFE38A!important;margin-bottom:8px}' +
+    '@keyframes gfin{to{transform:translateX(14px)}}@keyframes gdm{0%,30%{border-color:#FFD54A;color:#FFE38A;transform:scale(1.1)}34%,100%{border-color:#4C5FA5;color:#CFE0FF;transform:none}}' +
     '.mall{font-size:clamp(26px,3.8vh,36px);font-weight:900;color:#9BF5B8}' +
     '.mmore{min-height:56px;margin:10px auto 0;display:block;border-radius:999px;border:2px solid #8FA4D8;background:#1C2650;color:#fff;font:inherit;font-size:20px;font-weight:900;padding:4px 24px;cursor:pointer}' +
     'body.r2fold #lobby .r2x,body.r2fold #goSS,body.r2fold #goT,body.r2fold #goS,body.r2fold #goG,body.r2fold #goR{display:none!important}' +
@@ -61,23 +72,33 @@
   var cssOn = 0; function css() { if (cssOn) return; cssOn = 1; var e = document.createElement('style'); e.textContent = CSS; document.head.appendChild(e); }
   function html(id) { var L = steps(id), s = st(id), T = tch(), c = id ? cur(L, s) : 0, h = '';
     var md = mode();
-    h += '<div class="mmode" id="r2mmode"><button type="button" data-md="1" class="' + (md === 1 ? 'on' : '') + '">🙋 一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2" class="' + (md === 2 ? 'on' : '') + '">👥 兩人 一組 平板<small>兩個 人 一起 寫，各 算 各 的 分數</small></button></div>';
+    /* 2026-12-17 第一百二十四次（老師：406 學生 一直 問「現在 要 點 登入 嗎？」「現在 要 點 什麼？」「兩人 一台 的 選項 在 哪裡？」）
+     * 學生 的 大廳 ＝ 一次 只 有 一步：① 🔑 登入 ➜ ② 🙋／👥 怎麼 用 平板（沒有 預先 選好，一定 要 自己 點）➜ ③ ▶ 做 任務。上面 一條 步驟 條，現在 這 一步 發亮。
+     * 老師 電腦（tch）＝ 照舊 全部 看得到。② 選 過 ＝ sessionStorage r2mok ＝ 號碼（關掉 分頁、換 人 登入 ＝ 再 問 一次）。 */
+    if (!T) { var gs = !id ? 1 : (mok() !== id ? 2 : 3);
+      h += '<div class="mgd" id="r2gd">' + [['🔑', '登入'], ['👥', '一人 還是 兩人'], ['▶', '做 任務']].map(function (x, i) { return (i ? '<span class="ga">➜</span>' : '') + '<span class="gs' + (i + 1 === gs ? ' now' : i + 1 < gs ? ' dn' : '') + '"><b>' + (i + 1 < gs ? '✔' : i + 1) + '</b>' + x[0] + ' ' + x[1] + '</span>'; }).join('') + '</div>';
+      if (gs === 1) return h + '<div class="mg1"><div class="gq">第 1 步：先 登入</div><button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，才 會 出現 下一步。</div></div>';
+      if (gs === 2) return h + '<div class="mg1"><div class="gq">第 2 步：今天 怎麼 用 平板？<small>（聽 老師 說 的，點 一個）</small></div><div class="mmode big" id="r2mmode"><button type="button" data-md="1"><span class="gi">🙋<i>📱</i></span>一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2"><span class="gi">🙋🙋<i>📱</i></span>兩人 一台 平板<small>兩個 人 用 同 一台，一起 寫</small></button></div><div class="sb">👆 點 一個，才 會 出現 下一步。</div></div>';
+      h += '<div class="mchip" id="r2mmode"><span>' + (md === 2 ? '👥 兩人 一台 平板' : '🙋 一人 一台 平板') + '</span><button type="button" data-md="' + (md === 2 ? 1 : 2) + '">🔁 換成「' + (md === 2 ? '🙋 一人 一台' : '👥 兩人 一台') + '」</button></div>' + (md === 2 ? '<div class="sb g2n">👥 第二位 同學：到「✍️ 寫 我 的 短文」的 時候 再 登入。</div>' : ''); }
+    else h += '<div class="mmode" id="r2mmode"><button type="button" data-md="1" class="' + (md === 1 ? 'on' : '') + '">🙋 一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2" class="' + (md === 2 ? 'on' : '') + '">👥 兩人 一台 平板<small>兩個 人 一起 寫，各 算 各 的 分數</small></button></div>';
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '🔑 先 登入，才 知道 你 做到 哪裡') + '</small></div><div class="mrow">';
     for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], cls = d ? 'dn' + (T || L[i].k === 'how' || L[i].k === 'st' || L[i].k === 'x25' || L[i].k === 'rc' ? ' open' : '') : (i === c && id ? 'now' : (T ? 'open' : ''));
       h += (i ? '<span class="mar">➜</span>' : '') + '<div class="mst ' + cls + '" data-mk="' + L[i].k + '" data-go="' + L[i].go + '"><span class="n">' + (d ? '✔' : (cls ? i + 1 : '🔒')) + '</span><span class="i">' + L[i].ic + '</span><span class="t">' + L[i].t + '</span></div>'; }
     h += '</div><div class="mgo">';
     if (!id) h += '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
-    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
+    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
     h += '</div>'; return h; }
-  /* 2026-12-17 第一百二十三次（老師：復原 兩個 選項）：🙋 一人 一台／👥 兩人 一組，放 在 地圖 最 上面（沒 登入 也 看得到）。
+  /* 2026-12-17 第一百二十三次（老師：復原 兩個 選項）：🙋 一人 一台／👥 兩人 一台，放 在 地圖 最 上面（沒 登入 也 看得到）。
    * 選 的 記 在 localStorage r2mode（預設 1）；從 地圖 去 寫 短文 ＝ sessionStorage r2mgo ➜ story.html 直接 用 這個 模式 開始（不 再 問 一次）。 */
   function mode() { return ls('r2mode') === '2' ? 2 : 1; }
+  function mok(v) { try { if (v === undefined) return window.__R2MOK ? me() : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? me() : ''; } }
   function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (k === 'x25' && /index\.html$|\/$/.test(location.pathname) && ls('r2myrev:' + me())) { var b = document.getElementById('goG'); if (b) { b.click(); return; } } location.href = url; }
   var last = '';
   function render() { var at = document.querySelector('#lobby .r2x'); if (!at) return; css(); var id = me(), m = document.getElementById('r2map');
     if (!m) { m = document.createElement('div'); m.id = 'r2map'; at.parentNode.insertBefore(m, at);
-      m.addEventListener('click', function (e) { var t = e.target, mdb = t.closest && t.closest('#r2mmode button'); if (mdb) { ls('r2mode', mdb.getAttribute('data-md')); last = ''; render(); return; }
+      m.addEventListener('click', function (e) { var t = e.target, mdb = t.closest && t.closest('#r2mmode button'); if (mdb) { ls('r2mode', mdb.getAttribute('data-md')); mok(me()); last = ''; render(); return; }
+        var lg = t.closest && t.closest('#r2glog'); if (lg) { var sw = document.getElementById('scSwap'); if (sw) sw.click(); else if (typeof window.scLogin === 'function') window.scLogin(function () { last = ''; render(); }); return; }
         var sk = t.closest && t.closest('#r2msk'); if (sk) { ls('r2m_skip:' + me(), '1'); last = ''; render(); return; }
         var b = t.closest && t.closest('#r2mgo'); if (b) { e.preventDefault(); var L = steps(me()), c = cur(L, st(me())); go(L[c].k, L[c].go); return; }
         var s = t.closest && t.closest('.mst.now,.mst.open'); if (s) go(s.getAttribute('data-mk'), s.getAttribute('data-go')); });

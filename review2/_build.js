@@ -140,7 +140,7 @@ if (err.length) { console.error(err.join('\n')); process.exit(1); }
 /* 第八十六次：圖 只 放 用得到 的（新 字 加進來 以後 全部 放 會 變 4 倍 大）*/
 const USED = JSON.stringify([S, STU, Q]); const ARTU = {}; Object.keys(ART.SCENE).forEach(k => { if (USED.indexOf('"' + k + '"') >= 0) ARTU[k] = ART.SCENE[k]; });
 const r = L.out({ dir: __dirname, title: '四年級 Review 2 About My Pet', css: ART.CSS, art: ARTU, artLabel: ART.LABEL, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
-  cfg: { id: 'review2', set: 'g4gm_r2-x25', inOrder: 1, kn: '🐾 四年級 Review 2｜25 題 闖關', home: '../g4-review/index.html', t1: '🐾 四年級 Review 2', t2: 'About My Pet', t3: '介紹 我 的 寵物：名字、顏色、喜歡、會', stuMin: 3,
+  cfg: { id: 'review2', set: 'g4gm_r2-x25', inOrder: 1, kn: '🐾 四年級 Review 2｜25 題 闖關', home: '../g4-review/index.html', t1: '🐾 四年級 Review 2', t2: 'About My Pet', t3: '介紹 我 的 寵物：名字、顏色、喜歡 的 東西、喜歡 的 活動', stuMin: 3,
     gameName: '照 學習 順序 出題・每 次 都 不一樣・答錯 有 綠底 解說', note: '老師 依 課本 Review 2（第 69 頁）設計 的 練習（預覽）。右上角〔雙語注音〕〔KK〕〔IPA〕可以 切換；點 一個 英文 字 ＝ 秒懂 頁。',
     trail: ['🐶', '❤️', '💪', '👀', '👦', '✂️', '🧩', '🎧', '⭐'] },
   scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });

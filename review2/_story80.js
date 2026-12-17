@@ -1,5 +1,5 @@
 /* review2/_story80.js — 第八十次（2026-12-07，老師：明天 早上 8 點 四年級 要 用）：放進 story.html 原本 的 程式 後面（同名 函式 ＝ 換掉）。只寫 ES5。
- * ① 兩人 一組：6 句 隨機 3／3 分配 打字（標題 自動 填好）；錄音 另外 隨機 3／3。一個人：7 句 都 打、6 句 都 錄。
+ * ① 兩人 一台：6 句 隨機 3／3 分配 打字（標題 自動 填好）；錄音 另外 隨機 3／3。一個人：7 句 都 打、6 句 都 錄。
  * ② 打字 秒懂 動畫：大寫、空格、句點、撇號，〔⌨️ 大寫、句點、’ 怎麼 打？〕；分數 ＝ 正確 70%＋速度 30%（打錯 1 次 −15；每 分鐘 10 個 字母 以下 0、40 以上 滿分）。
  * ③ 錄音：先 聽 正確 發音 ➜ 錄 ➜ 發音 70%＋語調 30%（review2/_rec.js），可以 再 錄，留 最高 分。
  * ④ 成績：g4gm_r2-ty（打字）、g4gm_r2-sp（發音）每 個 人 自己 一筆；作品 g4gm_r2-st 照舊。 */
@@ -14,7 +14,7 @@ function typeGo() { ST.miss = 0; ST.mt = [0, 0, 0, 0, 0, 0, 0]; ST.t0 = Date.now
   ST.li = ST.mode === 2 ? 1 : 0; HN = {}; lineGo(); }
 function chipBox(arr, cur, done, extra) { var h = '<div class="cbox">'; for (var n = 0; n <= 6; n++) { var w = owner(arr, n), auto = ST.mode === 2 && n === 0;
     if (arr === RC.a && n === 0) continue;
-    /* 第八十次 老師：兩人 一組 不 事先 指定 ➜ 還沒 輪到 的 句子 ＝ ❓（當下 才 知道 輪到 誰）；做完 的 句子 才 顯示 是 誰 做 的 */
+    /* 第八十次 老師：兩人 一台 不 事先 指定 ➜ 還沒 輪到 的 句子 ＝ ❓（當下 才 知道 輪到 誰）；做完 的 句子 才 顯示 是 誰 做 的 */
     var hid = ST.mode === 2 && !auto && !done(n) && !(n === cur && HIDE.rev);
     h += '<span class="cc ' + (auto ? 'G' : hid ? 'Q' : w ? 'B' : 'A') + (done(n) ? ' done' : '') + (n === cur ? ' now' : '') + '"><b>' + (n === 0 ? '📌' : n) + '</b>' + (auto ? '✨' : done(n) ? (ST.mode === 2 ? (w ? '🅱' : '🅰') : '') + '✔' : hid ? (n === cur ? '🎲' : '❓') : (ST.mode === 2 ? (w ? '🅱' : '🅰') : '')) + (extra ? extra(n) : '') + '</span>'; }
   return h + '</div>' + (ST.mode === 2 ? '<div class="cleg"><span class="ab A">🅰 ' + esc(ST.ids[0]) + '</span><span class="ab B">🅱 ' + esc(ST.ids[1]) + '</span><span class="ab Q">❓ 輪到 誰？當下 才 知道</span><span class="ab G">📌 標題 ✨ 自動 填好</span></div>' : ''); }
@@ -153,11 +153,11 @@ window.sendAll = function (r) { _sendAll80(r); persPaint(); var P = persCalc();
   ST.ids.forEach(function (id, n) { if (!/^\d{5}$/.test(id)) return; var p = P[n];
     [['ty', '⌨️ Review 2 打字', p.ty], ['sp', '🎤 Review 2 發音（發音 70％＋語調 30％）', p.sp]].forEach(function (q) { if (q[2] == null) return; var ok = Math.round(q[2] / 5), qs = [];
       for (var i = 0; i < 20; i++) qs.push([i < ok ? 1 : 0, 0, 1, 0, i < ok ? 1 : 0, i]);
-      scQAdd({ id: id, set: 'g4gm_r2-' + q[0], name: q[1] + (ST.mode === 2 ? '（兩人 一組）' : ''), m: 'g', qs: qs, raw: q[2], fix: 0, mp: 0, mw: 0, sec: ST.sec || 0, src: SCSRC, dev: SCDEV, u: id + q[0] + Date.now().toString(36), t: Date.now() }); }); });
+      scQAdd({ id: id, set: 'g4gm_r2-' + q[0], name: q[1] + (ST.mode === 2 ? '（兩人 一台）' : ''), m: 'g', qs: qs, raw: q[2], fix: 0, mp: 0, mw: 0, sec: ST.sec || 0, src: SCSRC, dev: SCDEV, u: id + q[0] + Date.now().toString(36), t: Date.now() }); }); });
   if (typeof scFlush === 'function') try { scFlush(); } catch (e) {} };
 var _pickChk80 = window.pickChk;
 window.pickChk = function () { _pickChk80(); var b = $('#pgo'); if (!b.disabled) b.innerHTML = ST.mode === 2 ? '✍️ 開始 打字（6 句：每 一句 🎲 當下 才 抽 輪到 誰，兩個 人 都 要 準備 好！）' : '✍️ 開始 打字（7 句）'; };
-/* ── 第八十一次 老師 第 2 點：開始 前 先 看 規則 秒懂 動畫，按〔👌 懂了〕才 能 開始（兩人 一組 多 兩條）── */
+/* ── 第八十一次 老師 第 2 點：開始 前 先 看 規則 秒懂 動畫，按〔👌 懂了〕才 能 開始（兩人 一台 多 兩條）── */
 var _pickGoR = window.pickGo;
 window.pickGo = function () { var me = this, a = arguments; if (ST.__r) return _pickGoR.apply(me, a); ST.__r = 1; RULES.show('story', ST.mode === 2 ? 2 : 1, function () { _pickGoR.apply(me, a); }); };
 /* ── 第八十次（老師 問：第一次 進來 自動 做 前測＋問卷）：QR 網址 帶 ?pre=1 才 開（老師 在 qr.html 可以 關）──

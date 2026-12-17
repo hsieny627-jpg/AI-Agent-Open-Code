@@ -14,7 +14,7 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
   const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + path.join(__dirname, '_t', 'fake_ken.wav')] });
   for (const [W, H] of [[1180, 820], [820, 1180]]) { const tag = W + 'x' + H;
     const ctx = await ctxOf(b, W, H), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-    /* ① story.html?pre=1：沒 做過 前測 ➜ 自動 帶 去 test.html（兩人 一組 兩個 號碼 都 帶）*/
+    /* ① story.html?pre=1：沒 做過 前測 ➜ 自動 帶 去 test.html（兩人 一台 兩個 號碼 都 帶）*/
     await p.goto(U + 'story.html?pre=1'); await p.waitForTimeout(500);
     ok(/問卷/.test(await p.textContent('#home .sub')), tag + ' 首頁 沒 說 先 做 問卷');
     await p.evaluate(() => { window.SCID = '40201'; start(2); ['4', '0', '2', '1', '5'].forEach(k => kpKey(k)); kpKey('ok'); });

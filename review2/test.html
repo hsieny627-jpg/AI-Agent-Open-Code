@@ -2346,12 +2346,12 @@ var RULES = (function () {
     story: [['✍️', '每 一句 <b>全部 打 對</b>（100%）才 能 打 下 一句', '打 對、打 快 ＝ 打字 分數 高'], ['🎤', '先 聽 ➜ 再 錄；每 個 人 <b>錄音 平均 80 分 以上</b>', '不到 80 ＝ 再 錄 一次 最低 的 那 一句'],
       ['🪄', '全部 句子 打 對＋錄音 80 分 ➜ 產生 <b>3D 特效 動畫</b>', '打字＋錄音 分數 愈 高，<b>解鎖 愈 多 高階 特效</b>'], ['🎬', '每 個 人 <b>最多 5 個</b> 3D 特效 動畫', '多 練習，分數 愈 來 愈 高'],
       ['🏠', '回家 做（打字＋錄音 平均 80 以上）完成 一個 動畫 ＝ <b>⭐ 經驗值、🪙 金幣 ✖5</b>', '到 12 月 13 日（星期日）晚上 11:59']],
-    story2: [['🎲', '兩人 一組：每 一句 <b>當下 才 抽</b> 輪到 誰 打字、誰 錄音', '兩個 人 都 要 專心 準備 每 一句'], ['⚖️', '兩個 人 各 打 3 句、各 錄 3 句，<b>分數 各 算 各 的</b>', '兩個 人 錄音 平均 都 要 80 分 以上']]
+    story2: [['🎲', '兩人 一台：每 一句 <b>當下 才 抽</b> 輪到 誰 打字、誰 錄音', '兩個 人 都 要 專心 準備 每 一句'], ['⚖️', '兩個 人 各 打 3 句、各 錄 3 句，<b>分數 各 算 各 的</b>', '兩個 人 錄音 平均 都 要 80 分 以上']]
   };
   function show(kind, n, done) {
     var L = R[kind].concat(n > 1 ? R[kind + '2'] : []), ov = document.getElementById('rulesov');
     if (!ov) { ov = document.createElement('div'); ov.id = 'rulesov'; document.body.appendChild(ov); }
-    ov.innerHTML = '<div class="rlw' + (L.length > 7 ? ' many' : '') + '"><h2>📜 開始 前 先 看 規則' + (n > 1 ? '（👥 兩人 一組）' : '（🙋 一個人）') + '</h2><div class="rll">' +
+    ov.innerHTML = '<div class="rlw' + (L.length > 7 ? ' many' : '') + '"><h2>📜 開始 前 先 看 規則' + (n > 1 ? '（👥 兩人 一台）' : '（🙋 一個人）') + '</h2><div class="rll">' +
       L.map(function (r, i) { return '<div class="rli" style="animation-delay:' + (0.3 + i * 0.7) + 's"><span class="ric">' + r[0] + '</span><span class="rtx">' + r[1] + '<small>' + r[2] + '</small></span></div>'; }).join('') +
       '</div><button class="rok" id="rok" disabled>⏳ 看完 規則…</button></div>';
     ov.classList.add('on');

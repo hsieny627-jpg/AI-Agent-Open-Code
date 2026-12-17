@@ -55,7 +55,7 @@ const U = 'file://' + path.resolve(__dirname) + '/';
       ok(await p.evaluate(() => !!localStorage.getItem('r2myrev:41012')), w + ' 複習 沒 記'); await p.evaluate(() => document.querySelector('.hctl [data-h=go]').click()); await p.waitForTimeout(900);
       ok(/index\.html\?go=g/.test(p.url()), w + ' 複習 完 沒 去 25 題 ' + p.url()); ok(!er.length, w + ' JS 錯誤 ' + er[0]); await ctx.close(); }
     /* ── 🗺 任務 地圖（學生）── */
-    const stu = "window.__R2STU=1;localStorage.setItem('score_id_g4',JSON.stringify('41012'));localStorage.setItem('score_ok_g4','1');";
+    const stu = "window.__R2STU=1;window.__R2MOK=1;localStorage.setItem('score_id_g4',JSON.stringify('41012'));localStorage.setItem('score_ok_g4','1');";
     const yes = p => p.evaluate(() => { [...document.querySelectorAll('button')].forEach(b => { if (/是，繼續/.test(b.textContent)) b.click(); }); });
     const map = p => p.evaluate(() => { const m = document.getElementById('r2map'); if (!m) return null; const r = m.getBoundingClientRect(), g = document.getElementById('r2mgo'), gr = g && g.getBoundingClientRect();
       return { st: [...m.querySelectorAll('.mst')].map(x => (x.classList.contains('dn') ? 'd' : x.classList.contains('now') ? 'n' : 'l')).join(''), go: g ? g.getAttribute('href') : '', gh: gr ? gr.height : 0, gf: g ? parseFloat(getComputedStyle(g).fontSize) : 0, out: r.right > innerWidth + 1 || r.left < -1,

@@ -3,14 +3,14 @@
  *
  * 老師 第 2 點：學生 登入 ➜ 選 單字 ➜ 7 句（含 題目）每 一個 字 自己 打，100% 一樣 才 過 ➜ 生成 自己 的 寵物 圖（可以 玩：換 風格、相框、魔法、再 生 一張）
  *   ➜ 全班 作品牆（40230 號碼；❤ 給 同學）➜ 小老師 給 正向 評語＋建議＋60～100 分（改 完 再 送 ＝ 分數 跟著 變）；老師 也 可以 打 分數。
- * 老師（同一個 對話 補充）：**兩人 共用 一台 平板 的 兩人 一組 合作**；小組 作品 的 成績 ＝ 兩個 人 各自 的 成績（兩個 人 都 送 一筆）。
+ * 老師（同一個 對話 補充）：**兩人 共用 一台 平板 的 兩人 一台 合作**；小組 作品 的 成績 ＝ 兩個 人 各自 的 成績（兩個 人 都 送 一筆）。
  *
  * 誠實 說明（寫 給 老師 看 的 也 一樣）：
  *   ① 圖 ＝ 網站 自己 用 學生 選 的 字 畫（寵物、顏色、喜歡 的 東西、會 做 的 事、名字），**不是 把 資料 送給 外面 的 AI 生 圖**（學生 資料 不 外流、不 用 錢、上課 不 會 等）。
  *   ② 小老師 評分 ＝ 看得見 的 規則（打 完 7 句 ＝ 60、打錯 次數、用 ✨ 延伸 字、自己 取 的 名字…），評語 照 學生 自己 的 句子 寫；不是 外面 的 AI。
  * 隱私：作品牆 只 寫 5 碼（40230）；**姓名 只 在 老師 打 老師 密碼 以後、只 在 這 一台 電腦 的 記憶體**（跟 現場任務 一樣），不 寫進 Firebase、不 寫進 repo。
  * Firebase：rooms/9＋班級（例 9402）/r2/作品／r2h/作品/按讚 的 人（現場任務 用 0＋班級，不 會 撞到）。量測 一律 擋掉 真的 Firebase、真的 成績。
- * 成績：題組 g4gm_r2-st（遊戲 格式 m:'g'，20 格 ＝ 每 格 5 分 ➜ 正確率 ＝ 分數）；兩人 一組 ＝ 兩個 5 碼 各 送 一筆（第二個 人 自己 打 自己 的 密碼）。 */
+ * 成績：題組 g4gm_r2-st（遊戲 格式 m:'g'，20 格 ＝ 每 格 5 分 ➜ 正確率 ＝ 分數）；兩人 一台 ＝ 兩個 5 碼 各 送 一筆（第二個 人 自己 打 自己 的 密碼）。 */
 const fs = require('fs'), path = require('path');
 const ART = require('./_art.js');
 const SUB = require('./cards/_data.js').SUBR2;
@@ -176,7 +176,7 @@ function pa(p){for(var i=0;i<D.pets.length;i++)if(D.pets[i].en===p)return D.pets
 function pi(p){for(var i=0;i<D.pets.length;i++)if(D.pets[i].en===p)return D.pets[i].ic;return '🐾'}
 function wz(k,v){var L=D[k];for(var i=0;i<L.length;i++)if(L[i].en===v)return L[i].zh;return v}
 function isX(k,v){var L=k==='pet'?D.pets:D[k];for(var i=0;i<L.length;i++)if(L[i].en===v)return L[i].x;return 1}
-/* ── 開始：一個人／兩人 一組 ── */
+/* ── 開始：一個人／兩人 一台 ── */
 function start(mode){ST.mode=mode;scGate(function(){ST.ids=SCID?[SCID]:['（練習）'];if(mode===2){pairAsk()}else{pickGo()}})}
 var KP='';
 function pairAsk(){KP='';$('#kd').textContent='';$('#kmsg').textContent='👥 第二位 同學：打 自己 的 班級＋座號（5 碼）';$('#kov').classList.add('on')}
@@ -273,9 +273,9 @@ function rateGo(){var r=score(),c=ST.ch;ST.score=r.tot;$('#rsc').textContent='0'
  var sug=[];if(ST.miss>2){var mx=0,mi=0;ST.mt.forEach(function(v,i){if(v>mx){mx=v;mi=i}});sug.push('第 '+(mi+1)+' 句「'+esc(lines()[mi].en)+'」錯 最多 次 ➜ 再 寫 一次，留意 大寫、空格、句點。')}
  if(!r.x)sug.push('試試 選 ✨ 還有 的 字（例 a hamster、'+he()+' can swim），分數 會 更 高。');if(!r.own)sug.push('也 可以 幫 寵物 自己 取 一個 英文 名字。');if(!sug.length)sug.push('換 一隻 寵物 再 寫 一篇，挑戰 打字 0 錯！');
  $('#cg').innerHTML='🌟 '+good.join('<br>🌟 ');$('#cs').innerHTML='💡 '+sug.slice(0,2).join('<br>💡 ');sendAll(r)}
-/* 送 成績（兩人 一組 ＝ 兩個 人 各 一筆）＋ 作品 放上 作品牆 */
+/* 送 成績（兩人 一台 ＝ 兩個 人 各 一筆）＋ 作品 放上 作品牆 */
 function sendAll(r){var ok=Math.round(r.tot/5),qs=[];for(var i=0;i<20;i++)qs.push([i<ok?1:0,0,Math.round((ST.sec||60)/20),0,i<ok?1:0,i]);
- if(typeof scQAdd==='function'&&typeof scLive==='function'&&scLive())ST.ids.forEach(function(id,n){if(!/^\\d{5}$/.test(id))return;scQAdd({id:id,set:'g4gm_r2-st',name:'🐾 Review 2 寫 短文'+(ST.mode===2?'（兩人 一組）':''),m:'g',qs:qs,raw:r.tot,fix:0,mp:0,mw:0,sec:ST.sec||0,src:SCSRC,dev:SCDEV,u:id+Date.now().toString(36)+n,t:Date.now()})});
+ if(typeof scQAdd==='function'&&typeof scLive==='function'&&scLive())ST.ids.forEach(function(id,n){if(!/^\\d{5}$/.test(id))return;scQAdd({id:id,set:'g4gm_r2-st',name:'🐾 Review 2 寫 短文'+(ST.mode===2?'（兩人 一台）':''),m:'g',qs:qs,raw:r.tot,fix:0,mp:0,mw:0,sec:ST.sec||0,src:SCSRC,dev:SCDEV,u:id+Date.now().toString(36)+n,t:Date.now()})});
  if(typeof scFlush==='function')try{scFlush()}catch(e){}
  var me=ST.ids[0];if(!/^\\d{5}$/.test(me)||!LDB.on())return;var cls=me.slice(0,3),wid=ST.ids.slice().sort().join('_');
  LDB.must('PUT','rooms/9'+cls+'/r2/'+wid,{m:ST.ids,c:ST.ch,st:ST.style,sd:ST.seed,mg:ST.magic?1:0,fr:ST.frame,ok:ST.noimg?0:1,ai:r.tot,fx:ST.fx==null?null:ST.fx,t:Date.now()})}
@@ -317,7 +317,7 @@ const html = `<!DOCTYPE html>
 <section class="scr on" id="home">
  <h1>✍️ 寫 我 的 寵物 短文</h1><div class="sub">選 單字 ➜ 句子 自己 打 ➜ 🎤 錄音 ➜ 🪄 寵物 3D 特效 動畫 ➜ 🧠 心智圖 ➜ 🤖 小老師 評分 ➜ 🖼 全班 作品牆</div>
  <button class="big" onclick="start(1)">🙋 一個人 寫<small>用 自己 的 號碼</small></button>
- <button class="big b2" onclick="start(2)">👥 兩人 一組（共用 一台 平板）<small>電腦 隨機 分 句子：打字 3 句、錄音 3 句；作品 的 分數 ＝ 兩個 人 各自 的 成績</small></button>
+ <button class="big b2" onclick="start(2)">👥 兩人 一台 平板<small>電腦 隨機 分 句子：打字 3 句、錄音 3 句；作品 的 分數 ＝ 兩個 人 各自 的 成績</small></button>
  <button class="big b4" onclick="scr('wall')">🖼 全班 作品牆<small>看 同學 的 作品，按 ❤</small></button>
 </section>
 <section class="scr" id="pick"><h2>👆 一步 一步 選 字，短文 就 完成</h2><div class="who" id="pwho"></div><div id="picks" style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"></div>

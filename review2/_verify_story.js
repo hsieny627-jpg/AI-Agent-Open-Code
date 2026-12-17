@@ -1,5 +1,5 @@
 /* review2/_verify_story.js — ✍️ 寫 短文 頁 量測（2026-12-07 第七十九次）。只 印 失敗 項＋一行 總結。
- * 量：三種 螢幕 ✕ 一個人／兩人 一組：選 字 ➜ 7 句 打字（故意 打錯 一次）➜ 生 圖 ➜ 心智圖 ➜ 評分 60～100、沒有 超出 畫面、沒有 錯誤；
+ * 量：三種 螢幕 ✕ 一個人／兩人 一台：選 字 ➜ 7 句 打字（故意 打錯 一次）➜ 生 圖 ➜ 心智圖 ➜ 評分 60～100、沒有 超出 畫面、沒有 錯誤；
  *     作品牆（假 資料庫）：作品 畫得 出來、自己 的 ❤ 不能 按、同學 的 可以 按。
  * 🔒 絕對 不 連 真的 成績（score/url.js 擋掉）、不 連 真的 Firebase（live/fb.js 擋掉，作品牆 用 記憶體 假 資料庫）。 */
 const { chromium } = require('playwright');
@@ -17,7 +17,7 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
       LDB.must = (m, k, v) => { s(k, v); return Promise.resolve(true); }; LDB.set = (k, v) => { s(k, v); return Promise.resolve(true); }; LDB.del = k => { s(k, null); return Promise.resolve(true); };
       LDB.patch = (k, v) => { Object.keys(v).forEach(x => s(k + '/' + x, v[x])); return Promise.resolve(true); };
       LDB.poll = (k, ms, cb) => { cb(JSON.parse(JSON.stringify(g(k) || null))); const t = setInterval(() => cb(JSON.parse(JSON.stringify(g(k) || null))), 300); return () => clearInterval(t); }; });
-    await p.click(mode === 1 ? 'text=一個人 寫' : 'text=兩人 一組'); await p.waitForTimeout(300);
+    await p.click(mode === 1 ? 'text=一個人 寫' : 'text=兩人 一台'); await p.waitForTimeout(300);
     if (mode === 2) { for (const k of '40230') await p.click('#kov .kp button:has-text("' + k + '")'); await p.click('#kov .kp button:has-text("✔")'); ok(/重複|第二位/.test(await p.textContent('#kmsg')), tag + ' 第二位 打 同一個 號碼 沒有 擋');
       for (const k of ['⌫', '⌫', '1', '5']) await p.click('#kov .kp button:has-text("' + k + '")'); await p.click('#kov .kp button:has-text("✔")'); await p.waitForTimeout(300); }
     ok(await p.evaluate(() => window.SCNOPW === 1 && !document.querySelector('.scpw')), tag + ' 登入 還 要 密碼');

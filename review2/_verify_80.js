@@ -1,6 +1,6 @@
 /* review2/_verify_80.js — 第八十次 量測：node review2/_verify_80.js（只 印 失敗＋一行 總結；不 連 真的 Firebase、不 送 真的 成績）
  * 假 麥克風（Chromium --use-file-for-fake-audio-capture）：_t/fake_ken.wav ＝ 男聲「My name is Ken.」（電腦 做 的）、_t/fake_silent.wav ＝ 沒 聲音。
- * ① 兩人 一組：打字 6 句 隨機 3／3、標題 自動 填好；錄音 另外 3／3
+ * ① 兩人 一台：打字 6 句 隨機 3／3、標題 自動 填好；錄音 另外 3／3
  * ② 打字 提醒：小寫 開頭 ＝ 大寫 動畫、忘了 空格、忘了 句點、撇號；〔⌨️ 怎麼 打？〕打得開；提醒 不 超出 畫面
  * ③ 錄音：「My name is Ken.」錄 男聲 同 一句 ≧ 60 分、錄 到 別 句（I have a dog.）分數 比較 低；沒 聲音 ＝ 請 再 錄；分數 ＝ 發音 70％＋語調 30％
  * ④ 個人 成績（打字、發音）在 評分 頁；送 出 的 成績（假 伺服器）有 r2-ty、r2-sp 兩 個 人 各 一筆
