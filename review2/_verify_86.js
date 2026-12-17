@@ -13,9 +13,7 @@ const ST = aud('st'), CA = aud('cards/audio'), has = (M, t) => !!M[t] || !!M[t.t
 const PH = JSON.parse(fs.readFileSync(path.join(__dirname, 'ph', 'credits.json'), 'utf8'));
 all('pet').forEach(w => { const p = w[0].slice(2);
   ok(ART.PET[p], '沒有 寵物 圖示：' + p);
-  /* 第一百二十二次：新 的 20 種 寵物 照片 還 在 預覽（老師 同意 才 放）➜ 沒有 照片 ＝ 用 畫 的 圖，不 算 失敗 */
-  const NEW122 = all('pet').slice(28).some(x => x[0] === w[0]);
-  ok(NEW122 && !PH[p] || (PH[p] || []).length >= 1 && PH[p].every(c => fs.existsSync(path.join(__dirname, 'ph', c.f)) && c.by && c.lic && /^https:/.test(c.url)), '照片／出處 不 完整：' + p);
+  ok((PH[p] || []).length >= 1 && PH[p].every(c => fs.existsSync(path.join(__dirname, 'ph', c.f)) && c.by && c.lic && /^https:/.test(c.url)), '照片／出處 不 完整：' + p);
   ok(has(ST, 'I have a ' + p + '.'), '短文 沒有 語音：I have a ' + p + '.');
   p.split(' ').forEach(x => ok(zy(x), '沒有 注音：' + x)); });
 ['lk', 'cn'].forEach(k => all(k).forEach(w => { const e = w[0];
