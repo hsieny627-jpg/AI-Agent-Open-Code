@@ -1,6 +1,16 @@
 # dream/ — 🌟 我 的 夢想 My Dream（規格）
 
 
+## 2026-12-17 第一百二十三次（先讀）— 計畫 `../review2/2026-12-17_第一百二十三次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 前測／後測＋問卷 | `test.html`（`?f=pre|post`、`&g=3`、`&ids=`、`&back=1|2`）＝ `_test_data.js`（題目、`FORMA` 哪些 班 先 A 卷、`PTS` 配分、`SV` 問卷 12 題）＋`_test_build.js`（從 `review2/_test_build.js` 拿 樣板 和 引擎，`sub()` 一處 一處 換，換不到 ＝ build 失敗）。鑰匙 `drt／drq／drp`；成績 `g?gm_dr-pre／post`；**要 密碼 登入**；跟 寫 短文 一樣 `DRLOCK` 先 藏 |
+| 題型 | lw 聽 職業 選 照片、ls 聽 整句 選 地點 照片／國旗、rd 讀 三句 選 圖、wz 看 中文 打 整句（`wzCheck`：格數 ＝ 字數＋2，大寫 開頭、句點 各 1 格）、sp 錄音（80／20 不 加 底）|
+| 語音 | 前後測 專用 `taud/`（`DTAUD`，8 句）；**不要 放進 `audio/`**（pack 會 刪 不 在 25 題 裡 的 檔）。build 檢查：有 國家 的 整句 不可以 出現 在 25 題 和 秒懂 動畫 |
+| 💭 想 一想 | `_write_build.js` `LIKE` 6 類（每 個 職業 `lk`，沒 分類 ＝ build 失敗）：第 ② 步 先 選 最 喜歡 做 什麼 ➜ 像 的 職業 排 最 前面（全部 職業 都 還 在）、〔💭 重新 想〕`#lkRe`、〔🤔 都 喜歡〕`.lkall`；`sessionStorage dr_lk` |
+| 量測 | `node dream/_verify_test.js`（779）、`node dream/_verify.js`（264）、`_verify_106.js`（57）|
+| 還沒做 | 🗺 任務 地圖、🎬 看懂 短文、錄音、前後測 接進 動線、結果 頁、一人／兩人（等 老師 Q1）|
+
 ## 2026-12-16 第一百二十一次（先讀）
 - **寫 短文 先 藏（老師：要 參加 教案 比賽）**：`_write_build.js` `DRHIDE = 1` ➜ `write.html` 學生 ＝「🔒 老師 還沒 開放」；登入 過 老師看板 的 電腦（`t25ok`）／量測 `window.__DROPEN` 打得開；大廳〔✍️ 寫 我 的 夢想 短文〕`#goW` 只有 老師 電腦 看得到。重新 開放 ＝ 改 0 ➜ `node dream/_build.js`（`#goW` 的 `display:none` 也 拿掉）。
 - **🎰 拉霸機 顏色 對應 句子**：第 1 格 藍（💼 職業・動作）、第 2 格 綠（📍 地點）、第 3 格 粉紅（🌍 國家）；句子 的 職業／動作 ＝ k1 藍、地點 ＝ k2 綠、國家 ＝ k3 粉紅（同色 底＋底線）；`chunks()` 第 2 句 職業 從 k3 改 k1。

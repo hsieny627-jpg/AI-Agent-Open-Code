@@ -1,6 +1,15 @@
 # 🐾 四年級 Review 2「About My Pet」（review2/）— 規格（接手 的 Claude 先 讀完）
 
 
+## 2026-12-17 第一百二十三次（先讀）— 計畫＋判斷＋選擇題＋還沒做 `2026-12-17_第一百二十三次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 一人／兩人 | 大廳 任務 地圖 最上面〔🙋 一人 一台 平板〕〔👥 兩人 一組 平板〕（`_map121.js`；`localStorage r2mode`、`sessionStorage r2mgo` ➜ story.html `start(mode)`）；量測 `_verify_123.js`（90）|
+| 新 寵物 照片 | 老師 同意 ➜ `ph/` 多 72 張（48 種 都 有 照片）|
+| result.html 秒懂化 | `_result123.js`（`_test_build.js` 接 在 最後）：一個 主題 一個 分頁、大 數字＋圖示＋一句 話；量測 `_verify_123b.js`（363）；`_verify_95` 改 `?all=1` |
+| `_test_build.js` 給 夢想 共用 | `require.main === module` 才 寫 檔；`module.exports = { CSS, test, SCORE, LDB, RU, REC, TJS }`（`dream/_test_build.js` 用）。改 這 支 ＝ 兩邊 都 重 build、`_verify_88`＋`dream/_verify_test` 都 量 |
+| 25 題 帶著 寵物 闖關 | **只有 預覽 頁** `listen/2026-12-17_R2game/`（自己 的 `_verify.js` 891）；老師 說「同意」才 換 進 `lesson/`；檢驗表 在 計畫 檔 第三節 |
+
 ## 2026-12-17 第一百二十二次（先讀）— 計畫＋判斷＋還沒做 `2026-12-17_第一百二十二次_計畫.md`
 | 項目 | 做法 |
 |---|---|
