@@ -98,6 +98,7 @@ ${SCORE3}
 <script src="st/aud.js"></script><script src="ss/aud.js"></script>
 <script>${REC}</script>
 <script>window.SSD=${JSON.stringify(SSD)};</script>
+<style>${require('../score/_l3.js').css}</style><script>${require('../score/_l3.js').js}</script>
 <script>${fs.readFileSync(path.join(__dirname, '_secret.js'), 'utf8')}</script>
 <script src="../live/fb.js"></script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8')}</script>
 <script>${fs.readFileSync(path.join(__dirname, '_ss_live.js'), 'utf8')}</script>

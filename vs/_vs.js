@@ -344,7 +344,14 @@ var VS = (function () {
         '<div class="vee"><span>⚡ 正確＋速度</span><b>' + gp(sd) + '</b></div>' +
         '<div class="vee"><span>✨ 學會 了</span><b>' + sd.lr + '</b><small>錯 了 以後 換 字 再 考 答對</small></div>' +
         '<div class="vee"><span>📈 跟 最近 的 自己 比</span><b>' + (pr == null ? '—' : (pr > 0 ? '＋' : '') + pr) + '</b><small>' + (sd.b ? (sd.n < 5 ? '答 滿 5 題 才 比' : pr > 0 ? '你 比 自己 更 強 了！' : '下 一次 再 超越 自己！') : '第一次，下 一次 開始 跟 自己 比') + '</small></div>'; });
-    var o = $('#vmsg'); o.innerHTML = msg || ''; o.hidden = !msg; }
+    var o = $('#vmsg'); o.innerHTML = msg || ''; o.hidden = !msg;
+    /* 2026-12-17 第一百二十四次：⚔️ 結束 頁 ＝ 兩邊 各自 的 錯題（正確 答案）每 一題 聽 3 次（一台 平板 一個 喇叭 ➜ 先 左邊 再 右邊，一題 一題 輪流 唸；●●●）。
+       平板 上 沒有〔再 一次〕（老師 在 大螢幕 重新 開始）➜ 沒有 東西 要 鎖，只 自動 連 播＋亮燈（score/_l3.js）*/
+    if (typeof L3 !== 'undefined') { var its = [], esc3 = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }, first = null;
+      [0, 1].forEach(function (k) { var sd = S.side[k], h = $('#h' + k), seen = {}; if (!sd || !sd.W || !sd.W.length) return; var bx = document.createElement('div'); bx.className = 'vl3 keepsp'; bx.innerHTML = '<div class="vl3t">🎧 錯題：每 一題 聽 3 次</div>'; h.appendChild(bx); if (!first) first = bx;
+        sd.W.forEach(function (w) { if (seen[w.i]) return; seen[w.i] = 1; var q = BK()[w.i]; if (!q || !(q.say || q.au)) return; var r = document.createElement('div'); r.className = 'vl3r'; r.innerHTML = '<b class="en">' + esc3(q.say || '🔊') + '</b>'; bx.appendChild(r);
+          its.push({ el: r, ms: 9000, say: function (d) { say(q.say || '', [], d, q.au); } }); }); });
+      if (its.length) { var nt = document.createElement('div'); first.appendChild(nt); L3.run({ host: $('#h0').parentNode, items: its, note: nt, stop: stopSay, scroll: true, alive: function () { return !!(S && S.over); } }); } } }
 
   /* ── 登入：左 ➜ 右（自己 的 5 碼＋密碼；一樣 的 號碼 不行；要 是 這 一班）── */
   function cover(t, sub, btn) { var o = $('#vcv'); o.innerHTML = '<div class="vci">' + t + '</div>' + (sub ? '<div class="vcs">' + sub + '</div>' : '') + (btn || ''); o.hidden = false; }

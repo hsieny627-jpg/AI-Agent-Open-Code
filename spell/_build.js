@@ -189,7 +189,7 @@ function finish(why){if(Q.done)return;Q.done=1;clearInterval(TM);pub();var s=sco
   var W=Q.L.filter(function(q){return q.ok===false}),NA=MODE==='mk'?[]:Q.L.slice(Q.res.length);
   $('#qz').classList.remove('on');var r=$('#res');r.className='on';
   r.innerHTML='<div class="top"><h1>'+(why==='time'?'⏰ 時間 到！':'🎉 完成！')+'</h1></div><div class="big">'+(MODE==='mk'?'<div><b>'+s.ok+' 題</b><span>✅ 拼對（寫了 '+s.n+' 題）</span></div>':'<div><b>'+s.acc+'%</b><span>💯 正確率（答對 '+s.ok+'／'+NQ+'）</span></div>')+'<div><b>'+Math.floor(s.sec/60)+':'+('0'+s.sec%60).slice(-2)+'</b><span>⏱ 用了 多久</span></div><div><b>'+s.gp+'</b><span>⚡ 速度 積分</span></div></div>'+
-  (W.length||NA.length?'<h2 style="color:#7CF0A8;font-size:28px">📒 錯題 總複習（聽完 才 能 往下）</h2><div class="wl" id="wl">'+W.concat(NA).map(function(q,i){return '<div class="wc" data-i="'+i+'"><div><div class="z">'+esc(q.z)+'</div>'+(q.you!=null?'':'<div class="y">'+(q.ok===false?'⏭ 跳過':'⏰ 還 沒 答到')+'</div>')+'</div><button class="snd" data-w="'+esc(q.e)+'">🔊</button>'+(q.sks&&q.you!=null?'<div class="mine"><span>✍️ 你 寫 的</span></div>':'')+dgHTML(q.you,q.e)+'</div>'}).join('')+'</div>':'<p style="font-size:28px;text-align:center">🌟 全部 答對！</p>')+
+  (W.length||NA.length?'<h2 style="color:#7CF0A8;font-size:28px">📒 錯題 總複習（每 一個 字 聽 3 次 才 能 往下）</h2><div class="wl" id="wl">'+W.concat(NA).map(function(q,i){return '<div class="wc" data-i="'+i+'"><div><div class="z">'+esc(q.z)+'</div>'+(q.you!=null?'':'<div class="y">'+(q.ok===false?'⏭ 跳過':'⏰ 還 沒 答到')+'</div>')+'</div><button class="snd" data-w="'+esc(q.e)+'">🔊</button>'+(q.sks&&q.you!=null?'<div class="mine"><span>✍️ 你 寫 的</span></div>':'')+dgHTML(q.you,q.e)+'</div>'}).join('')+'</div>':'<p style="font-size:28px;text-align:center">🌟 全部 答對！</p>')+
   '<div class="lb" id="lb">'+(LIVE?'<h2>🏆 排行榜</h2><p style="font-size:24px">👀 抬頭 看 大螢幕：老師 公布 排行榜，決定 要不要 頒獎 典禮</p>':'<h2>🏆 前 5 名（'+esc(MN[MODE][0]+'｜'+tName(G,TN))+'）</h2><p style="font-size:22px">⏳ 讀取 中…</p>')+'</div>'+
   '<div class="row" id="endb">'+(LIVE?'':'<button class="mega" id="again" disabled>🔁 再 練 一次</button><button class="mega" id="back" disabled style="background:#7C9CFF">⬅ 選 別的 次</button>')+'</div>';
   var WL=W.concat(NA);[].forEach.call(document.querySelectorAll('.wc'),function(c){var q=WL[+c.dataset.i],m=c.querySelector('.mine');if(m&&q&&q.sks)q.sks.forEach(function(k){m.appendChild(thumb(k))})});
@@ -200,9 +200,11 @@ function lb(v){var b=$('#lb');if(!b)return;var t=v&&v.gtop;if(!t||!t.list||!t.li
 function playA(w,cb){var u=AU[w],done=0,fin=function(){if(!done){done=1;cb&&cb()}};if(!u){try{var su=new SpeechSynthesisUtterance(w);su.lang='en-US';su.rate=.85;su.onend=fin;su.onerror=fin;speechSynthesis.cancel();speechSynthesis.speak(su);setTimeout(fin,3000)}catch(e){fin()}return}try{var a=new Audio(u);a.onended=fin;a.onerror=fin;var p=a.play();if(p&&p.catch)p.catch(fin);setTimeout(fin,4000)}catch(e){fin()}}
 function sayZh(t,cb){var done=0,fin=function(){if(!done){done=1;cb&&cb()}};try{var u=new SpeechSynthesisUtterance(t.replace(/[（）()；／]/g,' '));u.lang='zh-TW';u.rate=.95;u.onend=fin;u.onerror=fin;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(fin,3500)}catch(e){fin()}}
 /* 📒 錯題 總複習：一張 一張 自動 唸（英文 ➜ 中文 ➜ 英文），全部 唸完 才 解鎖〔再 練〕（🔒 永久原則 9）*/
-function review(L){var i=0,cards=document.querySelectorAll('.wc');function unlock(){['#again','#back'].forEach(function(s){var b=$(s);if(b)b.disabled=false})}
-  if(!L.length){unlock();return}(function one(){if(i>=L.length){[].forEach.call(cards,function(c){c.classList.remove('now')});unlock();return}var c=cards[i],w=L[i].e;[].forEach.call(cards,function(x){x.classList.remove('now')});c.classList.add('now');c.scrollIntoView({block:'center',behavior:'smooth'});dgGo(c);
-    playA(w,function(){setTimeout(function(){sayZh(L[i].z,function(){setTimeout(function(){playA(w,function(){i++;setTimeout(one,500)})},250)})},250)})})()}
+/* 2026-12-17 第一百二十四次：每 一個 字 英文 聽 3 次（中文 1 次，接 在 第 1 次 英文 後面）＋●●● 才 解鎖（score/_l3.js）*/
+function review(L){var cards=document.querySelectorAll('.wc');function unlock(){['#again','#back'].forEach(function(s){var b=$(s);if(b)b.disabled=false})}
+  if(!L.length||typeof L3==='undefined'){unlock();return}var zd={};
+  L3.run({host:$('#wl'),items:L.map(function(q,i){var c=cards[i];return {el:c,btn:c.querySelector('.snd'),ms:12000,say:function(d){dgGo(c);if(zd[i]){playA(q.e,d);return}playA(q.e,function(){setTimeout(function(){sayZh(q.z,function(){zd[i]=1;d()})},250)})}}}),
+    lock:[$('#again')],noteBefore:$('#lb')||$('#endb'),stop:function(){try{speechSynthesis.cancel()}catch(e){}},onOpen:unlock})}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.g){G=+b.dataset.g;history.replaceState(null,'','?g='+G+'&m='+MODE);lobby();return}
   if(b.dataset.mo){MODE=b.dataset.mo;mset();history.replaceState(null,'','?g='+G+'&m='+MODE);lobby();return}
@@ -277,10 +279,11 @@ boot();
 
 const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>✏️ 拼字 比賽 練習</title><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-<style>${CSS}</style></head><body>
+<style>${CSS}${require('../score/_l3.js').css}</style></head><body>
 ${SCORE}
 <script src="../live/fb.js"></script><script>${rd('live/_db.js')}</script><script>${rd('live/_xlive_rt.js')}</script>
 <div id="app"></div><div id="ov"></div>
+<script>${require('../score/_l3.js').js}</script>
 <script>${JS}</script></body></html>`;
 fs.writeFileSync(path.join(D, 'index.html'), html);
 /* 檢查：每一次 的 字 庫 ≧ 20 個 不同 的 字 */

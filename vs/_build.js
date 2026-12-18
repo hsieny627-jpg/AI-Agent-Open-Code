@@ -169,6 +169,8 @@ body.lsn #h0{padding-right:calc(clamp(110px,15vh,150px)/2 + 14px)}body.lsn #h1{p
 .vbig:disabled{background:#4A5070;color:#A8AFCF;box-shadow:none}.vghost{min-height:60px;padding:6px 24px;border:2px solid rgba(255,255,255,.4);border-radius:20px;background:transparent;color:#fff;font-size:clamp(18px,2.4vh,24px)}
 #vmsg{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;background:rgba(0,0,0,.75);border:2px solid var(--gold);border-radius:18px;padding:8px 22px;text-align:center;font-size:clamp(18px,2.4vh,24px)}
 #vmsg[hidden]{display:none}
+${require('../score/_l3.js').css}
+.vl3{max-height:34vh;overflow:auto;background:rgba(0,0,0,.28);border-radius:16px;padding:6px 10px}.vl3t{font-size:clamp(22px,2.9vh,26px);font-weight:900;color:#FFE07A;text-align:center}.vl3r{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:4px 6px;border-radius:12px;font-size:clamp(20px,2.8vh,28px)}.vl3r b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;color:#fff}.vl3 .l3p{min-width:48px;min-height:48px;font-size:22px}.vl3 .l3n{font-size:clamp(22px,2.9vh,24px);padding:6px 8px;margin:6px auto 2px}
 @keyframes vpop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}@keyframes vin{0%{transform:translateY(18px);opacity:0}100%{transform:none;opacity:1}}
 @media (orientation:portrait){.vo{grid-template-columns:1fr}.vb{min-height:60px}.vce{font-size:clamp(44px,6vh,80px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -192,6 +194,7 @@ ${fs.readFileSync(path.join(ROOT, 'live', '_db.js'), 'utf8')}
 ${fs.readFileSync(path.join(ROOT, 'live', '_xlive_rt.js'), 'utf8')}
 ${require('../score/_kw.js').JS}
 ${require('../score/_why3.js').js}
+${require('../score/_l3.js').js}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
 VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;

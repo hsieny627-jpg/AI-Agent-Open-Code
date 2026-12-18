@@ -12,6 +12,7 @@ const U = 'file://' + __dirname + '/';
   for (const [w, h] of [[1180, 820], [820, 1180], [1920, 1080]]) {
     const p = await b.newPage({ viewport: { width: w, height: h } }); const er = []; p.on('pageerror', e => er.push(e.message + ' @' + (e.stack||'').split('\n').slice(1,3).join(' ')));
     await p.route(/script\.google\.com|firebaseio|googleapis/, r => r.abort());
+    await p.addInitScript(() => { window.__R2OPEN = 1; });   /* 第一百二十六次：Review 2 一班 一班 開（第一百一十六次）以後 沒 登入 會 蓋 鎖 ➜ 拖曳 量 不到 */
     await p.goto(U + 'secret.html'); await p.waitForTimeout(500);
     await p.evaluate(() => { document.querySelectorAll('.scov,.ov,#scov').forEach(o => o.remove()); window.SENT = []; window.scQAdd = o => SENT.push(o); window.scLive = () => true; window.scFlush = () => {}; window.SCID = '40230';
       localStorage.setItem('r2my:40230', JSON.stringify(['About My Dog', 'My name is Leo.', 'I have a dog.', 'His name is Max.', "He's brown.", 'He likes balls.', 'He can run.'])); });

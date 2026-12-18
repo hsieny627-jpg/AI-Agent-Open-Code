@@ -661,6 +661,7 @@ ${require('./_life.js').js}${require('./_life.js').data([].concat(D.XB.dc, D.XB2
 ${require('../score/_zsp.js').js}
 function ZS(s){return window.ZSP?ZSP(s):s}
 ${require('../score/_wrev.js').js}
+${require('../score/_l3.js').js}
 ${RVX.page({ gr: 'g3', set: 'g3gm_g3m-rv', name: '🏫 三年級 複習｜🎬 秒懂 動畫 突擊 測驗', R: RVR, RF: RVF, setF: 'g3gm_g3f-rv', nameF: '🏁 三年級 期末｜🎬 秒懂 動畫 突擊 測驗' })}
 var SCSVG={${SCN.KEYS.map(k => J(k) + ':' + J(SCN.svg(k))).concat(Object.keys(D.FIN.ART.SCENE).map(k => J(k) + ':' + J('<svg class="scv sc-' + k + '" viewBox="0 0 200 130" role="img" aria-label="' + k + '" xmlns="http://www.w3.org/2000/svg">' + D.FIN.ART.SCENE[k] + '</svg>'))).join(',')}};   /* 第六十五次：＋期末 的 一格 漫畫（_fin_art.js）*/
 var LW=${J(D.LW)},LWP=${J(D.LWP)},LWM='lw',LWN={lw:['✍️','字母 書寫','看 字母 ➜ 寫 它 的 大寫 或 小寫'],lwh:['✍️','字母 書寫','看 字母 ➜ 寫 它 的 大寫 或 小寫'],la:['🔤','聽 字母 寫','🔊 聽 字母 ➜ 寫 它 的 大寫 或 小寫'],lf:['🎧','聽 字首音 寫','🔊 聽 單字 ➜ 寫 第一個 字母 的 大寫 或 小寫 · 🪄 寫得 愈好 魔法 獎勵 愈 豐盛'],az:['🔠','A～Z 依序 背寫','依 順序 背 寫 26 個 字母：A a ➜ B b ➜ … ➜ Z z（一頁 一個 字母：先 大寫、再 小寫）']},LES=${J(D.LES)},DTUT=${J(D.DTUT)},DCG={id:'dc',ic:'🔓',nm:'句子 解碼 任務',how:'👇 把 中文 方塊 拖到 英文 字 的 正下方（也 可以 先 點 方塊、再 點 格子）· 放對 幾個 ＝ 拿 幾成 分數',t:45,B:[],c1:'#5A2A8C',c2:'#E0A030'};DEC.SIL=${J(D.SIL)};
@@ -730,7 +731,10 @@ function duoEnd1(){var c=DUO.cur;DUO.done[c]=1;DUO.rc=DUO.rc||[];DUO.rc[c]=rec1(
  stopSay();cancelAnimationFrame(TM.raf);var D=DUO;DUO=null;SCID=D.id[0];document.body.classList.remove('duoon');$('#game').hidden=true;$('#endv').hidden=false;
  $('#end').innerHTML='<div class="big xsc">👥 兩個人 輪流：📝 '+XNM(D.R[0].x)+'</div><div class="duoe">'+[0,1].map(function(k){var r=D.R[k],ok=r.res.filter(function(x){return x===1}).length;
    var lv=CR&&CR.cfg,P=duoPct(r);return '<div class="'+(k?'p2':'p1')+'"><b>👤 '+duoNm(D.id[k])+'</b><span class="big">'+(lv?P.p:Math.min(100,Math.round(r.score*10)/10))+' 分 ／ 100</span>'+(lv?DUOI.tallyR(D.id[k],k?'p2':'p1',r.Q,P.p):'<span>答對 '+ok+' ／ '+r.x+'</span>')+'<small>'+(D.rc[k]?'📝 記進 成績 了':'⚠️ 沒有 記 成績')+'</small></div>'}).join('')+'</div>'+
-  '<div class="dsts" id="dsts"></div><div class="btns"><button id="duore">🔁 再 挑戰 一次</button><button class="b2" id="tolob">🎮 回 大廳</button></div>';window.scrollTo(0,0);confetti();DUOI.status($('#dsts'),D.id)}
+  '<div class="dsts" id="dsts"></div><div class="btns"><button id="duore">🔁 再 挑戰 一次</button><button class="b2" id="tolob">🎮 回 大廳</button></div>';window.scrollTo(0,0);confetti();DUOI.status($('#dsts'),D.id);
+  /* 第一百二十四次：兩個 人 的 錯題 一起 聽，每 一題 3 次 才能〔🔁 再 挑戰 一次〕*/
+  var LW=[];[0,1].forEach(function(k){(D.R[k].wrong||[]).forEach(function(w){if(!w.sl||!w.sl.length)return;LW.push({html:'<span class="'+(k?'p2':'p1')+'">👤 '+duoNm(D.id[k])+'</span>　✅ <b>'+esc(w.show||'')+'</b>',ms:12000,say:function(d){sayList(w.sl,d)}})})});
+  if(LW.length){var lh=document.createElement('div');lh.className='l3box';var ds=$('#dsts');ds.parentNode.insertBefore(lh,ds);L3.run({host:lh,items:LW,lock:[$('#duore')],noteBefore:ds,stop:stopSay})}}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#duore')&&window.DUOLAST){var L=DUOLAST;SCID=L.A;duoRun(L.A,L.B,L.N)}});
 /* 開場：遊戲 圖示＋名字＋怎麼玩 ➜ 3、2、1、GO!（2026-10-25 第二十五次：比較 刺激；window.__NOGO ＝ 量測 跳過）*/
 /* 2026-10-30 第三十四次 第 6 點（老師：資料表 小幫手 一開始 獨立 頁「這一關 的 題目 是 根據 習作 21 頁 改編」＋習作 21 頁 截圖）：
@@ -909,7 +913,9 @@ function end(){if(DUO){duoEnd1();return}if(R.crs){crDone();return}if(R.x){endX()
  var rc=rec1(),fq=0;R.Q.forEach(function(x){fq+=x[3]});var rn='<div class="rcn">'+(rc?'📝 記進 成績 了（練習次數 ＋1）':fq*2>R.Q.length?'⚠️ 太快 亂按 超過 一半：這一回 不算 成績':(typeof SCID!=='undefined'&&SCID?'📶 沒有 網路：先 存 在 平板':'（沒有 登入：沒有 記 成績）'))+'</div>';
  $('#end').innerHTML=rn+'<div class="st">'+[0,1,2].map(function(k){return '<i>'+(k<st?'⭐':'☆')+'</i>'}).join('')+'</div><div class="big">答對 '+ok+' ／ '+R.qs.length+(R.lw?'　·　💯 正確率 '+Math.round(ok/R.qs.length*100)+'　·　⚡ 積分 '+R.score:'　·　'+R.score+' 分')+(nb?'　🏆 新紀錄':'')+'</div>'+(R.mg&&R.lw?mgEnd():'')+
   (R.wrong.length?'<div class="wl">'+R.wrong.map(function(w,k){return '<div>📌 '+esc(w.show)+'<button data-w="'+k+'">🔊</button></div>'}).join('')+'</div>':'<div class="big">🎉 全部答對！</div>')+
-  (G.id==='q8'?'<div class="big">'+(HP8.ko>=2?'🏆 你 擊敗了 DARK OVERLORD 和 SHADOW SCHEMER！':HP8.ko===1?'⚔ 你 打倒了 DARK OVERLORD！SHADOW SCHEMER 還剩 '+HP8.e+' 滴血，再 挑戰 一次！':'💀 DARK OVERLORD 還剩 '+HP8.e+' 滴血，再 挑戰 一次！')+'</div>':'')+'<div class="btns"><button class="b1" id="again">🔁 再玩一次</button><button class="b2" id="tolob">🎮 換一個遊戲</button></div>';window.scrollTo(0,0);if(st>=2)confetti()}
+  (G.id==='q8'?'<div class="big">'+(HP8.ko>=2?'🏆 你 擊敗了 DARK OVERLORD 和 SHADOW SCHEMER！':HP8.ko===1?'⚔ 你 打倒了 DARK OVERLORD！SHADOW SCHEMER 還剩 '+HP8.e+' 滴血，再 挑戰 一次！':'💀 DARK OVERLORD 還剩 '+HP8.e+' 滴血，再 挑戰 一次！')+'</div>':'')+'<div class="btns"><button class="b1" id="again">🔁 再玩一次</button><button class="b2" id="tolob">🎮 換一個遊戲</button></div>';window.scrollTo(0,0);if(st>=2)confetti();
+ /* 2026-12-17 第一百二十四次：錯題 每 一題 聽 3 次（自動 連 播＋●●●）才 解鎖〔🔁 再玩一次〕（score/_l3.js）*/
+ if(R.wrong.length&&typeof L3!=='undefined'){var WR=R.wrong,ws=$('#end').querySelectorAll('.wl>div');L3.run({host:$('#end .wl'),items:WR.map(function(w,k){return {el:ws[k],btn:ws[k].querySelector('[data-w]'),ms:12000,say:function(d){sayList(w.sl,d)}}}),lock:[$('#again')],noteBefore:$('#end .btns'),stop:stopSay})}}
 /* 25／50 題 結束：得分 ／ 100、每一關 答對 幾題、答錯 的 題目 */
 function endX(){coopStop();xDel(R.x);stopSay();cancelAnimationFrame(TM.raf);$('#game').hidden=true;$('#endv').hidden=false;var ok=R.res.filter(function(x){return x===1}).length,sc=Math.min(100,Math.round(R.score*10)/10),st=sc>=90?3:sc>=70?2:1;   /* 🔓 解碼 任務 放對 幾成 就 拿 幾成 ➜ 分數 ＝ R.score */
  var b=+(ls('g3m_bx'+XS()+R.x)||0),nb=!(R.rn>1)&&sc>b;if(nb)ls('g3m_bx'+XS()+R.x,sc);rndDone(sc);var rc=rec1(),fq=0;R.Q.forEach(function(x){fq+=x[3]});

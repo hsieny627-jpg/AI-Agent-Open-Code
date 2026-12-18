@@ -216,6 +216,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;padding:0;
 
 .ap{color:var(--ap);font-weight:700}
 ${MISSCSS}
+${require('../score/_l3.js').css}
 .reduce *{animation:none!important;transition:none!important}
 ${extraCss || ''}
 </style>
@@ -621,6 +622,9 @@ function missAll(title,done){
   m.addEventListener('click',function(e){
    var b=e.target.closest?e.target.closest('.say'):null;if(b){say(b.getAttribute('data-say'));return}
    if(e.target.closest&&e.target.closest('#mAllOk')){m.classList.remove('on');var f=m._done;m._done=null;if(f)f()}})}
+ /* 2026-12-17 第一百二十四次：每 一題 聽 3 次 正確 答案 才能〔再 一次〕（score/_l3.js；規格 score/CLAUDE.md）*/
+ if(MISSLOG.length&&m._l3log===MISSLOG&&!m._l3ok&&typeof L3!=='undefined'&&L3._s()){m.classList.add('on');if(done)m._done=done;return true}
+ if(typeof L3!=='undefined')L3.stop(1);
  if(!MISSLOG.length){if(done)done();return false}
  m._done=done||null;
  m.innerHTML='<div class="mbox"><h2>📌 '+(title||'答錯整理')+'</h2>'+
@@ -634,6 +638,10 @@ function missAll(title,done){
    ((x.sp!=null?x.sp:(p.en?p.ans:''))?'<button class="say" data-say="'+mEsc(x.sp!=null?x.sp:p.ans).replace(/"/g,'&quot;')+'">🔊 發音</button>':'')+'</div>'}).join('')+
   '<div class="mbtns"><button id="mAllOk">✅ 我都弄懂了</button></div></div>';
  m.scrollTop=0;m.classList.add('on');
+ if(typeof L3!=='undefined'&&m._l3ok!==MISSLOG){var LG=MISSLOG,its=[];m._l3log=LG;[].forEach.call(m.querySelectorAll('.mcard'),function(c){var b=c.querySelector('.say');if(!b)return;var t=b.getAttribute('data-say');
+   its.push({el:c,btn:b,say:function(d){say(t,null,{done:d})}})});
+  L3.run({host:m,items:its,lockSel:'#retry,#again,#tqAgain,#rvAgain,[data-sca="again"]',hold:1,tip:1,noteBefore:m.querySelector('.mbtns'),stop:sayStop,
+   reopen:function(){m.classList.add('on')},alive:function(){return MISSLOG===LG},onOpen:function(){m._l3ok=LG}})}
  return true;
 }
 /* 找類似題：同一題庫裡，英文字重疊最多、提示一樣的題目（不含自己）；回傳由像到不像排好的 */
@@ -653,4 +661,4 @@ function simRank(me,list,txt,hint){
 const MISS2 = require('./_gloss').JS() + '\n' + require('fs').readFileSync(__dirname + '/_miss_rt.js', 'utf8');
 const HOME = (href) => `<a href="${href}">🏠 首頁</a>`;
 
-module.exports = { HEAD, TTS, SFX, UTIL, HOME, RATEBAR, RATEJS, MISS: MISS + MISS2 };
+module.exports = { HEAD, TTS, SFX, UTIL, HOME, RATEBAR, RATEJS, MISS: MISS + MISS2 + '\n' + require('../score/_l3.js').js };

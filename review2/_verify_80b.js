@@ -6,7 +6,7 @@ const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.spl
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'Content-Type': /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : /\.mp3$/.test(f) ? 'audio/mpeg' : /\.wav$/.test(f) ? 'audio/wav' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 const U = 'http://localhost:8767/review2/';
-async function ctxOf(b, W, H) { const ctx = await b.newContext({ viewport: { width: W, height: H }, permissions: ['microphone'] }); await ctx.addInitScript(() => { window.__R2ANIOK = 1; });
+async function ctxOf(b, W, H) { const ctx = await b.newContext({ viewport: { width: W, height: H }, permissions: ['microphone'] }); await ctx.addInitScript(() => { window.__R2ANIOK = 1; window.__R2OPEN = 1; window.R2MODE = 'pp'; /* 第一百二十六次：這 支 量 的 是 開 前後測 的 班（一班 一班 開 以後 沒 登入 會 蓋 鎖）*/ });
   await ctx.route('**/*', r => /score\/url\.js|googleapis|firebaseio|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue()); return ctx; }
 const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorAll('.scr.on button, .scr.on .opt, .scr.on .sq, .scr.on .inp').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) bad.push(e.className || e.id); }); return bad.concat(document.documentElement.scrollWidth > innerWidth + 1 ? ['橫向 捲動'] : []); });
 (async () => {
@@ -77,9 +77,9 @@ const inScreen = p => p.evaluate(() => { const bad = []; document.querySelectorA
     await ctx.close(); }
   /* ⑦ QR 頁 */
   { const ctx = await ctxOf(b, 1180, 820), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(U + 'qr.html'); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => document.querySelectorAll('.qr svg').length === 2 && /story\.html\?pre=1/.test(document.querySelector('.u').textContent)), 'QR 沒有 2 個 或 沒有 ?pre=1');
-    await p.click('#pre'); await p.waitForTimeout(200); ok(await p.evaluate(() => !/pre=1/.test(document.querySelector('.u').textContent)), 'QR 取消 打勾 網址 沒 變');
-    await p.click('.qr[data-i="1"]'); ok(await p.evaluate(() => document.getElementById('full').classList.contains('on') && /f=post/.test(document.getElementById('fu').textContent)), 'QR 放大 不對');
+    ok(await p.evaluate(() => document.querySelectorAll('.qr svg').length === 3 && /index\.html/.test(document.querySelectorAll('.u')[0].textContent) && /story\.html\?pre=1/.test(document.querySelectorAll('.u')[1].textContent)), 'QR 沒有 3 個（第一百二十一次：第 1 張 ＝ 🗺 任務 地圖）或 沒有 ?pre=1');
+    await p.click('#pre'); await p.waitForTimeout(200); ok(await p.evaluate(() => !/pre=1/.test(document.querySelectorAll('.u')[1].textContent)), 'QR 取消 打勾 網址 沒 變');
+    await p.click('.qr[data-i="2"]'); ok(await p.evaluate(() => document.getElementById('full').classList.contains('on') && /f=post/.test(document.getElementById('fu').textContent)), 'QR 放大 不對');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'QR 頁 橫向 捲動'); ok(!errs.length, 'QR 頁 錯誤 ' + errs.join());
     await ctx.close(); }
   /* ⑧ 結果 頁（假 資料；α 跟 手算 一樣）*/

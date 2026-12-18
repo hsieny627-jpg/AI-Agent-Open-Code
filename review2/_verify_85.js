@@ -22,6 +22,7 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     const ctx = await b.newContext({ viewport: { width: W, height: H } });
     await ctx.route('**/*', r => /score\/url\.js|live\/fb\.js|googleapis|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
     await ctx.addInitScript("addEventListener('DOMContentLoaded', " + FAKE.toString() + ")");
+    await ctx.addInitScript(() => { window.__R2OPEN = 1; window.R2MODE = 'pp'; /* 第一百二十六次：一班 一班 開 以後 沒 登入 會 蓋 鎖；這 支 量 的 是 開 前後測 的 班 */ });
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     const fake = () => p.evaluate('(' + FAKE.toString() + ')()');
     /* ① Andika */
@@ -44,7 +45,7 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
         wide: [...document.querySelectorAll('.rli')].every(x => x.scrollWidth <= x.clientWidth + 2 && x.getBoundingClientRect().right <= innerWidth + 1), txt: [...document.querySelectorAll('.rli .rtx')].map(x => x.textContent).join('|') }; });
       ok(r.n === want, tag + ' 寫 短文 規則 ' + m + ' 人 條數 ' + r.n);
       ok(r.inb, tag + ' 規則 ' + m + ' 人〔懂了〕不在 畫面 裡'); ok(r.wide, tag + ' 規則 ' + m + ' 人 有 一條 超出');
-      ok(/正確 80%.*速度 20%/.test(r.txt) && /發音 80%.*語調 20%/.test(r.txt) && /1 分鐘/.test(r.txt) && /80 分 以上/.test(r.txt), tag + ' 規則 少 了 80／20、1 分鐘、80 分');
+      ok(/正確 80%.*速度 20%/.test(r.txt) && /發音 90%.*語調 10%/.test(r.txt) && /1 分鐘/.test(r.txt) && /80 分 以上/.test(r.txt), tag + ' 規則 少 了 打字 80／20、錄音 90／10（第一百二十二次）、1 分鐘、80 分');
       await p.click('#rok', { force: true }); }
     /* ⑤ 兩人 錄 6 句 */
     const st = await p.evaluate(() => { ST.mode = 2; const s = R85.steps(); return s.map(x => x.n + ':' + x.p).join(','); });
@@ -62,7 +63,7 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     /* 第八十六次：每 一種 寵物 都 有 照片 了 ➜ 拿掉 turtle 的 照片 模擬「沒有 照片」，確定 還是 用 原本 的 圖；另外 量 28 種 都 有 照片 */
     const ph = await p.evaluate(ch => { const a = artSVG(ch, { seed: 2 }), sv = D.PH.turtle; delete D.PH.turtle; const t = artSVG(Object.assign({}, ch, { pet: 'turtle' }), { seed: 2 }); D.PH.turtle = sv;
       return { a, t, miss: D.pets.filter(x => !(D.PH[x.en] || []).length).map(x => x.en), n: D.pets.length }; }, CH);
-    ok(ph.n === 28 && !ph.miss.length, tag + ' 28 種 寵物 都 有 照片（少：' + ph.miss.join(',') + '）');
+    ok(ph.n === 48 && !ph.miss.length, tag + ' 48 種（第一百二十二次 28 ➜ 48） 寵物 都 有 照片（少：' + ph.miss.join(',') + '）');
     ok(/src="ph\/dog_p?\d\.jpg"/.test(ph.a) && /class="r85cr"[^>]*href="https?:/.test(ph.a) && /CC|Public|Pexels/.test(ph.a), tag + ' 狗 照片 卡 沒有 照片 或 出處');
     ok(/<svg/.test(ph.t), tag + ' 沒有 照片 的 寵物（turtle）沒有 用 原本 的 圖');
     /* ⑧ 18 種 特效 */
@@ -115,7 +116,7 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     await p.evaluate(() => open1('40205')); await p.waitForTimeout(700);
     const M = await p.evaluate(() => { const d = document.querySelector('.modal, #dlg, [id*=dlg]') || document.body; return { t: d.textContent, img: !!d.querySelector('img[src*="ph/dog_"]'), play: d.querySelectorAll('button').length, tables: d.querySelectorAll('table').length }; });
     ok(M.img, tag + ' 老師 專區 沒有 作品 照片'); ok(M.tables >= 2, tag + ' 老師 專區 沒有 打字／錄音 表'); ok(/🌙 課後/.test(M.t), tag + ' 沒有 標 課後');
-    ok(/正確 80%＋速度 20%/.test(M.t) && /發音 80%＋語調 20%/.test(M.t), tag + ' 老師 專區 比例 不是 80／20');
+    ok(/正確 80%＋速度 20%/.test(M.t) && /發音 90%＋語調 10%/.test(M.t), tag + ' 老師 專區 比例 不是 打字 80／20、錄音 90／10');
     ok(/▶/.test(M.t), tag + ' 老師 專區 沒有 錄音 ▶'); ok(/做得 好/.test(M.t), tag + ' 老師 專區 沒有 質性 分析');
     /* ⑪ 統計 */
     await p.goto(U + 'result.html'); await p.waitForTimeout(400);

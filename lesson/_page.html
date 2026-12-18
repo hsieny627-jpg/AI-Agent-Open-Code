@@ -231,7 +231,7 @@ body.crm #again,body.crm #toLobby{display:none!important}
   <div class="lt0" style="margin-top:3vh">🎉 闖關 完成！</div><div class="stars" id="stars"></div><div class="res" id="res"></div>
   <div class="note" id="endNote"></div>
   <div class="wl" id="wl"></div>
-  <button class="big" id="again" disabled>🔒 聽完 每 一題 錯題 才 能 再 玩</button>
+  <button class="big" id="again" disabled>🔒 每 一題 聽 3 次 才 能 再 玩</button>
   <button class="big b2" id="toLobby">🏠 回 這一課 首頁</button>
 </section>
 <div class="fbk" id="fbk"><div class="fbi" id="fbi"></div></div>
@@ -645,11 +645,14 @@ function end(){hush();rec();try{localStorage.removeItem(RUNK)}catch(e){}resumeBt
   if(!G.rdone){G.rdone=1;try{RND.done(G.rt||rndT(G.live),typeof SCID!=='undefined'&&SCID?SCID:'',{s:p,ok:G.ok,n:n},G.wrong.map(function(k){return G.Q[k].slice(0,2)}))}catch(e){}}
   [].forEach.call(document.querySelectorAll('#end .rndh'),function(e){e.remove()});if(G.rn>1)$('#res').insertAdjacentHTML('beforebegin',RND.head(G.rn,G.pv,p));$('#res').textContent='答對 '+(Math.round(G.ok*10)/10)+' ／ '+n+' 題　⭐ '+G.sc+' 分';$('#stars').textContent=p>=90?'⭐⭐⭐':p>=70?'⭐⭐':'⭐';
   var best=lsg('l34best_'+CFG.id)||0;if(G.sc>best)lss('l34best_'+CFG.id,G.sc);
-  var W=G.wrong.map(function(k){var x=G.Q[k];return QB[x[0]][x[1]]});$('#endNote').textContent=W.length?'📒 錯題 總複習：每 一題 按 🔊 聽完，才 能 再 玩 一次':'🏆 全部 答對！太 厲害 了！';
+  var W=G.wrong.map(function(k){var x=G.Q[k];return QB[x[0]][x[1]]});$('#endNote').textContent=W.length?'📒 錯題 總複習：每 一題 聽 3 次（它 會 自己 唸，也 可以 按 🔊），才 能 再 玩 一次':'🏆 全部 答對！太 厲害 了！';
   $('#wl').innerHTML=W.map(function(q,i){return '<div data-k="'+i+'"><button>🔊</button><b>'+esc(q.fe)+'</b><i>'+esc(q.fz)+'</i></div>'}).join('');
-  var heard={},ag=$('#again');ag.disabled=true;ag.textContent='🔒 聽完 每 一題 錯題 才 能 再 玩';var chk=function(){if(Object.keys(heard).length>=W.length){ag.disabled=false;ag.textContent='🔁 再 玩 一次（題目 會 換）';lbEnd()}};chk();
-  [].forEach.call(document.querySelectorAll('#wl div'),function(d){d.querySelector('button').onclick=function(){var q=W[+d.getAttribute('data-k')],k=0;(function one(){if(k>=q.ft.length){heard[d.getAttribute('data-k')]=1;d.classList.add('heard');chk();return}var r=q.ft[k++];say(r.en,r.v,one)})()}})}
-$('#again').onclick=startGame;$('#toLobby').onclick=function(){hush();resumeBtn();show('lobby')};
+  /* 2026-12-17 第一百二十四次：每 一題 聽 3 次（自動 連 播＋●●●）才 解鎖〔再 玩 一次〕（score/_l3.js）*/
+  var ag=$('#again'),agT='🔁 再 玩 一次（題目 會 換）',rows=[].slice.call(document.querySelectorAll('#wl div'));ag.disabled=false;ag.textContent=agT;
+  if(!W.length){L3.stop(1);lbEnd()}
+  else{ag.textContent='🔒 每 一題 聽 3 次 才 能 再 玩';L3.run({host:$('#wl'),items:rows.map(function(d,i){return {el:d,btn:d.querySelector('button'),ms:6000+W[i].ft.length*6000,say:function(done){var q=W[i],k=0;(function one(){if(k>=q.ft.length){done();return}var r=q.ft[k++];say(r.en,r.v,one)})()}}}),
+    lock:[ag],noteBefore:ag,stop:hush,onOpen:function(){rows.forEach(function(d){d.classList.add('heard')});ag.textContent=agT;lbEnd()}})}}
+$('#again').onclick=function(){L3.stop(1);startGame()};$('#toLobby').onclick=function(){L3.stop(1);hush();resumeBtn();show('lobby')};
 /* ══ 2026-12-06 第七十三次：⚡ 現場任務〔📗 第三、四課 25 題 闖關〕（set 'l34'）══
  * 網址 ?live=0304：登入 ➜ 每 0.9 秒 看 rooms/0班/cr；老師 開 ＝ 馬上 開始 25 題（不 演 動畫、不 用 上次 的〔▶ 繼續〕）；
  * 每 答 一題 ＝ 寫 crp/5碼（大螢幕 即時 排行榜）；老師 時間 到（xForce）或 結束 ＝ 答了 幾題 就 送 幾題。測試 開關 window.__L34LIVE（不 連 真的 Firebase）*/

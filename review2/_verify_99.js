@@ -7,7 +7,7 @@ const U = 'file://' + __dirname + '/';
 (async () => {
   const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required'] });
   for (const [w, h] of [[1180, 820], [820, 1180], [1920, 1080]]) {
-    const p = await b.newPage({ viewport: { width: w, height: h } }); const er = []; p.on('pageerror', e => er.push(e.message));
+    const p = await b.newPage({ viewport: { width: w, height: h } }); const er = []; p.on('pageerror', e => er.push(e.message)); await p.addInitScript(() => { window.__R2OPEN = 1; /* 第一百二十六次 */ });
     await p.route(/script\.google\.com|firebaseio|googleapis/, r => r.abort());
     await p.goto(U + 'secret.html'); await p.waitForTimeout(500);
     await p.evaluate(() => { document.querySelectorAll('.scov,.ov,#scov').forEach(o => o.remove()); localStorage.setItem('r2ss_auto', '0'); });

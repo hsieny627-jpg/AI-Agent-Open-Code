@@ -176,6 +176,7 @@
     try { scQAdd({ id: u, set: 'g' + (window.SCG === 3 ? 3 : 4) + 'gm_r2-s' + id, name: '🧩 句子 的 秘密｜' + G.def.nm + (RC13 ? (id === '14' ? '・第 2 次（隔天）' : '・第 1 次（馬上）') : ''), m: 'g', part: G.res.length < G.qs.length ? G.qs.length : 0, qs: G.res, raw: sc, fix: 0, mp: 0, mw: 0, sec: sec, src: window.SCSRC, dev: window.SCDEV, u: u + 's' + id + Date.now().toString(36), t: Date.now() }); G.sent = 1; if (typeof scFlush === 'function') scFlush(); return true; } catch (e) { return false; } }
   window.SSforce = function () { if (!G || G.sent || G.ended) return false; clearInterval(TMR); hush(); G.done = true; $('#fb').className = ''; var n = G.res.length; G.ended = 1; if (!n) return false; sendG(Math.round(G.ok / n * 100), Math.round((Date.now() - G.t0) / 1000)); return true; };
   window.SScur = function () { return G; };
+  window.__SSG = { start: function (id) { startGame(id); }, G: function () { return G; }, end: function () { end(); } };   /* 量測 用（score/_verify_l3.js）*/
   function end() {
     G.ended = 1; if (window.SSLV) try { SSLV.end(); } catch (e) {}
     var RC13 = G.id === '13' || G.id === '14'; if (RC13) { var rc0 = rcGet(); if (!rc0.d1) rc0.d1 = today(); if (G.id === '14') rc0.d2 = today(); rcSet(rc0); }   /* 第九十九次 背誦 總驗收 */
@@ -185,10 +186,14 @@
     show('end'); var stars = sc >= 90 ? 3 : sc >= 70 ? 2 : 1;
     $('#endc').innerHTML = '<div class="rcn">' + rc + '</div><div class="stars">' + [0, 1, 2].map(function (k) { return k < stars ? '⭐' : '☆'; }).join('') + '</div>' +
       '<div class="bigs">' + G.def.ic + ' 答對 ' + G.ok + ' ／ ' + tot + '　💯 ' + sc + '</div>' + (last != null ? '<div class="cmp">上一次 ' + last + ' ➜ 這一次 ' + sc + (sc > +last ? '　🚀 進步 了！' : '') + '</div>' : '') +
-      (G.wrong.length ? '<div class="lead" style="font-size:clamp(20px,2.8vh,28px)">📒 錯 的 句子：每 一句 按 🔊 聽 一次</div><div class="wl">' + G.wrong.map(function (q, k) { return '<div><span>' + esc((q.en || enOf(q.W)).replace(/'/g, '’')) + '</span><button data-w="' + k + '">🔊</button></div>'; }).join('') + '</div>' : '<div class="lead">🎉 全部 答對！</div>') +
+      (G.wrong.length ? '<div class="lead" style="font-size:clamp(20px,2.8vh,28px)">📒 錯 的 句子：每 一句 聽 3 次</div><div class="wl">' + G.wrong.map(function (q, k) { return '<div><span>' + esc((q.en || enOf(q.W)).replace(/'/g, '’')) + '</span><button data-w="' + k + '">🔊</button></div>'; }).join('') + '</div>' : '<div class="lead">🎉 全部 答對！</div>') +
       '<div class="fbb"><button class="big2" id="again"' + (G.wrong.length ? ' disabled' : '') + '>🔁 再 玩 一次</button><button class="big2 b2" id="tohub">🧩 回 遊戲 選單</button></div>';
-    var heard = {}; $$('.wl button').forEach(function (b) { b.onclick = function () { var q = G.wrong[+b.getAttribute('data-w')]; say(q.en || enOf(q.W)); heard[b.getAttribute('data-w')] = 1; b.classList.add('hd'); if (Object.keys(heard).length >= G.wrong.length) $('#again').disabled = false; }; });
-    $('#again').onclick = function () { startGame(id); }; $('#tohub').onclick = function () { hush(); hub(); };
+    /* 2026-12-18 第一百二十六次：🎧 錯題 每 一句 聽 3 次（score/_l3.js）才 解鎖〔再 玩 一次〕；⚡ 現場任務（_ss_live.js）跑 同 一份 ＝ 自動 有。沒有 L3（舊 頁）＝ 照舊 每 句 按 一次 */
+    if (G.wrong.length && window.L3 && $('.wl')) { var wq = G.wrong.slice(), rows = $$('.wl > div');
+      L3.run({ host: $('.wl'), items: rows.map(function (d, k) { var q = wq[k]; return { el: d, btn: d.querySelector('button'), ms: 12000, say: function (done) { say(q.en || enOf(q.W), done); } }; }),
+        lock: [$('#again')], noteBefore: $('#endc .fbb'), stop: function () { hush(); }, onOpen: function () { var ag = $('#again'); if (ag) ag.disabled = false; } }); }
+    else { var heard = {}; $$('.wl button').forEach(function (b) { b.onclick = function () { var q = G.wrong[+b.getAttribute('data-w')]; say(q.en || enOf(q.W)); heard[b.getAttribute('data-w')] = 1; b.classList.add('hd'); if (Object.keys(heard).length >= G.wrong.length) $('#again').disabled = false; }; }); }
+    $('#again').onclick = function () { if (window.L3) try { L3.stop(1); } catch (e) {} startGame(id); }; $('#tohub').onclick = function () { if (window.L3) try { L3.stop(1); } catch (e) {} hush(); hub(); };
   }
   $('#gH').onclick = function () { clearInterval(TMR); hush(); if (G) G.done = true; $('#fb').className = ''; hub(); };
   /* ── 拖 拉（手指／滑鼠）：拖 到 .drop；放 到 有 字 的 格子 ＝ 兩個 交換（🔒 7）── */

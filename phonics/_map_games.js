@@ -131,12 +131,14 @@ async function end(){const g=G,N=g.N||NQ,fr=g.ok/N,rk=fr>=1?'S':fr>=.8?'A':fr>=.
   /* 2026-11-17 第五十八次 老師 (9)：黃色 S 看不懂 ➜ 改「跟 上一次 的 自己 比」＋這次 每 一題 ✅❌＋下一步（研究：跟 自己 比 的 進步 回饋 Hattie & Timperley 2007）*/
   if(typeof mPub==='function')mPub(g);const last=LS.g('last_'+g.k,null);LS.s('last_'+g.k,g.ok);
   B().innerHTML='<div class="pnl" style="padding:16px 24px;text-align:center;max-width:980px;max-height:100%;overflow:auto">'+endProg(g.ok,N,last,g.Q.map(x=>x[0]),rk)+'<div class="cap">⭐ 遊戲 積分 '+g.score+(g.score>best?'　🏆 新 紀錄！':'　（最佳 '+best+'）')+'</div>'+
-    (g.wrong.length?'<div class="cap">📒 先 聽完 每 一個 錯題 的 正確 發音</div><div id="wl">'+g.wrong.map((w,i)=>'<div class="mrow" data-wi="'+i+'"><div class="wrow mw2">'+wordHTML(info2spec(w.x||w),{dots:1})+'</div><span class="mz">'+(w.zh||'')+'</span><span class="ms">🔊</span></div>').join('')+'</div>':'')+
+    (g.wrong.length?'<div class="cap">📒 每 一個 錯題 的 正確 發音 聽 3 次</div><div id="wl">'+g.wrong.map((w,i)=>'<div class="mrow" data-wi="'+i+'"><div class="wrow mw2">'+wordHTML(info2spec(w.x||w),{dots:1})+'</div><span class="mz">'+(w.zh||'')+'</span><span class="ms">🔊</span></div>').join('')+'</div>':'')+
     (g.live&&MP?'<div id="endB"></div></div>':'<div class="ctl" id="endB" style="'+(g.wrong.length?'visibility:hidden':'')+'"><button class="btn go" id="again">🔁 再 玩</button><button class="btn" id="back">🎮 換 遊戲</button></div></div>');
   if(!(g.live&&MP)){$('#again').onclick=()=>start(g.k);$('#back').onclick=()=>gQuit()}
-  B().querySelectorAll('[data-wi]').forEach(r=>r.onclick=()=>say(g.wrong[+r.dataset.wi].au));
-  for(let i=0;i<g.wrong.length;i++){if(G!==g)return;const r=B().querySelector('[data-wi="'+i+'"]');if(r)r.style.background='rgba(255,224,122,.25)';await say(g.wrong[i].au);await wait(300);if(r){r.style.background='';r.querySelector('.ms').textContent='✔'}}
-  const e=$('#endB');if(e)e.style.visibility='visible';
+  /* 2026-12-17 第一百二十四次：每 一個 錯題 的 正確 發音 聽 3 次（自動 連 播＋●●●）才 出現〔再 玩〕（score/_l3.js）*/
+  const e=$('#endB'),rows=[...B().querySelectorAll('[data-wi]')];
+  rows.forEach((r,i)=>r.onclick=()=>{if(typeof L3!=='undefined'&&L3._s())L3.tap(i);else say(g.wrong[i].au)});
+  if(g.wrong.length&&typeof L3!=='undefined'){await new Promise(res=>{const h=L3.run({host:$('#wl'),items:rows.map((r,i)=>({el:r,btn:r.querySelector('.ms'),ms:6000,say:d=>{say(g.wrong[i].au).then(()=>setTimeout(d,150),d)}})),noteBefore:e,onOpen:()=>{rows.forEach(r=>{r.querySelector('.ms').textContent='✔'});res()}});if(!h)res()});if(G!==g)return}
+  if(e)e.style.visibility='visible';
   /* 2026-12-13 第一百一十四次 老師 6：⚡ 現場任務 ＝ 錯題 聽完 ➜ 本班 即時 排行榜＋〔🔁 再一次〕（不 出現〔再 玩〕〔換 遊戲〕）*/
   if(g.live&&MP&&e&&typeof LB!=='undefined'){const n=g.res.length;LB.show(e,{room:MP.room,t:MP.t,id:typeof SCID!=='undefined'?SCID:'',mine:typeof SCID!=='undefined'&&SCID?{id:String(SCID),n:n,ok:g.ok,s:n?Math.round(g.ok/n*1000)/10:0,gp:g.score}:null,again:()=>{mStart(g.pk||g.k)}})}}
 function endProg(ok,N,last,res,rk){const d=last==null?null:ok-last;

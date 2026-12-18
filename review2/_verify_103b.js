@@ -24,7 +24,7 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('�
     const e1 = await p.evaluate(() => ({ end: document.getElementById('end').classList.contains('on'), s: SENT.map(o => o.set + ':' + o.qs.length + ':' + (o.part || 0)), crp: __CRP['40230'], hub: getComputedStyle(document.getElementById('tohub')).display }));
     ok(e1.end && e1.s.join() === 'g4gm_r2-s4:8:0', tag + ' 玩完 一 回 成績 ' + JSON.stringify(e1.s)); ok(e1.crp.n === 8 && e1.crp.ok === 7, tag + ' 排行榜 一 回 ' + JSON.stringify(e1.crp)); ok(e1.hub === 'none', tag + ' 結束 頁〔回 選單〕沒 藏');
     /* 聽 錯 的 句子 ➜ 再 玩 一 回 ➜ 答 2 題 ➜ 時間 到 */
-    await p.evaluate(() => { document.querySelectorAll('.wl button').forEach(x => x.click()); document.getElementById('again').click(); }); await p.waitForTimeout(3000);
+    /* 第一百二十六次：每 一句 聽 3 次（score/_l3.js）才 解鎖 ➜ 量測 用 __L3FAST 快轉 */ ok(await p.evaluate(() => document.getElementById('again').disabled && document.querySelectorAll('.wl .l3d').length >= 1), tag + ' 現場任務 結束 頁〔再 玩〕沒有 鎖／沒有 3 顆 燈'); await p.evaluate(() => { window.__L3FAST = 1; }); await p.waitForFunction(() => !document.getElementById('again').disabled, null, { timeout: 30000 }).catch(() => {}); await p.evaluate(() => { document.getElementById('again').click(); }); await p.waitForTimeout(3000);
     await play(2, () => true);
     await p.evaluate(() => { __CR = Object.assign({}, __CR, { fin: 1, left: 0 }); xForce(); }); await p.waitForTimeout(300);
     const e2 = await p.evaluate(() => ({ s: SENT.map(o => o.set + ':' + o.qs.length + ':' + (o.part || 0)), m: document.getElementById('sslm').innerText, crp: __CRP['40230'] }));

@@ -54,6 +54,12 @@ async function run(br, vp, room, vm, pm) { const tag = vp.join('×') + ' ' + roo
     await p.waitForFunction(r => { const S = VS.st(); return !S || S.over || (S.r > r && S.cur && !S.cur.rev); }, r, { timeout: 30000 }).catch(() => ok(0, tag + ' 沒 下一題'));
   }
   if (pm === 'auto') ok(Object.keys(seen).length >= 3, tag + ' 自動 換 只 出現 ' + Object.keys(seen));
+  /* 2026-12-17 第一百二十四次：結束 頁 兩邊 的 錯題 每 一題 聽 3 次（●●●；平板 沒有〔再 一次〕＝ 不 鎖；score/_l3.js）*/
+  { const l3 = await p.evaluate(async () => { if (!window.xForce) return null; const S = VS.st(), nw = S ? [0, 1].map(k => (S.side[k].W || []).length) : [0, 0]; xForce(); await new Promise(r => setTimeout(r, 250));
+      const d = [].slice.call(document.querySelectorAll('.vl3 .l3d')), nt = document.querySelector('.l3n .l3t'), r0 = { nw, d: d.length, d3: d.every(x => x.children.length === 3), fs: nt ? parseFloat(getComputedStyle(nt).fontSize) : 0, lk: document.querySelectorAll('.l3lk').length, ow: document.documentElement.scrollWidth - innerWidth };
+      window.__L3FAST = 1; const s = window.L3 && L3._s(); if (s && s.it.length > 1) s.it[s.it.length - 1].btn.click(); for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 50)); if (d.every(x => x.querySelectorAll('i.on').length === 3)) break; }
+      r0.all = d.every(x => x.querySelectorAll('i.on').length === 3); return r0; });
+    if (l3 && l3.nw[0] + l3.nw[1] > 0) { ok(l3.d >= 1 && l3.d3, tag + ' 結束 頁 錯題 沒有 3 顆 燈 ' + JSON.stringify(l3)); ok(l3.fs >= 22, tag + ' 結束 頁「聽 3 次」字 太小 ' + l3.fs); ok(!l3.lk, tag + ' 結束 頁 不該 鎖 任何 按鈕'); ok(l3.ow <= 1, tag + ' 結束 頁 超出 畫面 ' + l3.ow); ok(l3.all, tag + ' 結束 頁 3 次 唸完 燈 沒有 全亮'); } }
   ok(!errs.length, tag + ' 錯誤 ' + errs.slice(0, 2).join('｜'));
   await ctx.close(); }
 (async () => { const br = await chromium.launch();

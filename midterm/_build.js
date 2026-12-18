@@ -244,6 +244,7 @@ ${require('../g3mid/_life.js').js}${require('../g3mid/_life.js').data([].concat(
 ${require('../score/_zsp.js').js}
 function ZS(s){return window.ZSP?ZSP(s):s}
 ${require('../score/_wrev.js').js}
+${require('../score/_l3.js').js}
 ${RVX.page({ gr: 'g4', set: 'g4gm_mt-rv', name: '📝 四年級 複習｜🎬 秒懂 動畫 突擊 測驗', R: RVR, RF: RVF, setF: 'g4gm_g4f-rv', nameF: '🏁 四年級 期末｜🎬 秒懂 動畫 突擊 測驗' })}
 ${NGX.JS}
 var NGM=${J(D.NGAME.map(g => ({ id: g.id, ic: g.ic, nm: g.nm, how: NGX.HOW[g.id], t: NGX.T[g.id], sec: 'b' })))},XB2=${J(D.XB2)},XGI2={},XBK='A';${J(D.XORD2)}.forEach(function(x,k){XGI2[x[0]+':'+x[1]]=k});
@@ -334,7 +335,10 @@ function duoEnd1(){var c=DUO.cur;DUO.done[c]=1;DUO.rc[c]=rec1();var o=1-c;if(!DU
   $('#app').innerHTML='<div class="end"><div class="big xsc">👥 兩個人 輪流：📝 '+XNM(D.R[0].x)+'</div><div class="duoe">'+[0,1].map(function(k){var r=D.R[k],ok=0;r.Q.forEach(function(x){ok+=x[0]});
     var lv=CR&&CR.cfg,P=duoPct(r),P2=duoPct(D.R[1-k]),sc=lv?P.p:Math.min(100,Math.round(r.sc*10)/10),w=lv?P.p>P2.p:r.sc>D.R[1-k].sc;return '<div class="'+(k?'p2':'p1')+(w?' win':'')+'">'+(w?'<span class="cr">🏆</span>':'')+'<b>👤 '+duoNm(D.id[k])+'</b><span class="big">'+sc+' 分 ／ 100</span>'+
       (lv?DUOI.tallyR(D.id[k],k?'p2':'p1',r.Q,P.p):'<span>答對 '+ok+' ／ '+r.x+'</span>')+'<small>'+(D.rc[k]?'📝 記進 成績 了':'⚠️ 沒有 記 成績')+'</small></div>'}).join('')+'</div>'+
-    '<div class="dsts" id="dsts"></div><div class="nav"><button id="duore">🔁 再 挑戰 一次</button><button data-x="hub">🎮 回 大廳</button></div></div>';window.scrollTo(0,0);DUOI.status($('#dsts'),D.id)}
+    '<div class="dsts" id="dsts"></div><div class="nav"><button id="duore">🔁 再 挑戰 一次</button><button data-x="hub">🎮 回 大廳</button></div></div>';window.scrollTo(0,0);DUOI.status($('#dsts'),D.id);
+  /* 第一百二十四次：兩個 人 的 錯題 一起 聽，每 一題 3 次 才能〔🔁 再 挑戰 一次〕*/
+  var LW=[];[0,1].forEach(function(k){var r=D.R[k];r.Q.forEach(function(x,j){if(x[0]||!r.gs||!r.gs[j])return;var q=r.gs[j].B[r.idx[j]];if(!q||!(q.fs||q.fe))return;LW.push({html:'<span class="'+(k?'p2':'p1')+'">👤 '+duoNm(D.id[k])+'</span>　✅ <b>'+esc(q.fe||'')+'</b>',ms:12000,say:function(d){sayList(q.fs&&q.fs.length?q.fs:[['',q.fe]],d)}})})});
+  if(LW.length){var lh=document.createElement('div');lh.className='l3box';$('#app .end').insertBefore(lh,$('#dsts'));L3.run({host:lh,items:LW,lock:[$('#duore')],noteBefore:$('#app .end .nav'),stop:stopSay})}}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#duore')&&window.DUOLAST){var L=DUOLAST;SCID=L.A;duoRun(L.A,L.B,L.N)}});
 function hub(){if(CR&&CR.cfg&&CR.cfg.m==='sync')return;decClose();coopStop();if(R&&!R.crs&&!R.x&&!R.sent&&R.Q&&R.Q.length>=6)rec1();else if(R&&!R.crs&&!R.sent)recPart();clr();stopSay();R=null;window.scrollTo(0,0);var GM=CR&&CR.cfg?GMA.filter(function(g){return (CR.cfg.gs||[]).indexOf(g.id)>=0}):LOB;
   var h='<div class="top"><h1>'+(CR&&CR.cfg?crName():'📝 四年級 複習')+'</h1><span class="sub">'+GM.length+' 種 遊戲'+(CR?'':'：聽力、閱讀、寫寫看')+'</span><a class="home" href="../index.html">🏠 總首頁</a></div>';
@@ -543,7 +547,9 @@ function fin(){if(DUO){duoEnd1();return}if(R.crs){crDone();return}if(R.x){finX()
     '<div class="note">⭐ '+R.sc.toLocaleString()+' 分　'+(rec?'📝 記進 成績 了（練習次數 ＋1）':fast*2>n?'⚠️ 太快 亂按 超過 一半：這一回 不算 成績':(typeof SCID!=='undefined'&&SCID?'📶 沒有 網路：先 存 在 平板':'（沒有 登入：沒有 記 成績）'))+'</div>';
   if(R.W.length)h+='<div class="wl"><div class="note">📌 答錯 的 題目（按〔🔊〕聽）</div>'+R.W.map(function(k){var q=g.B[k];return '<div class="w">'+(q.ae?'<button data-say="'+esc(q.ae)+'">🔊</button>':'')+esc(q.q)+'<br>✅ <b>'+esc(q.oz?q.oz[0]:q.o[0])+'</b>　'+esc(q.z||'')+'</div>'}).join('')+'</div>';
   h+='<div class="nav"><button class="go" data-x="again">🔁 再 玩 一次</button><button data-x="hub">🎮 換 一個 遊戲</button></div>'+(typeof scByeHTML==='function'&&typeof SCID!=='undefined'&&SCID?scByeHTML():'')+'</div>';
-  $('#app').innerHTML=h;window.scrollTo(0,0)}
+  $('#app').innerHTML=h;window.scrollTo(0,0);
+  /* 2026-12-17 第一百二十四次：錯題 每 一題 聽 3 次 才能〔🔁 再 玩 一次〕（score/_l3.js）*/
+  if(R.W.length){var ws=$('#app').querySelectorAll('.wl .w'),G0=g;L3.run({host:$('#app .wl'),items:R.W.map(function(k,i){var q=G0.B[k];return {el:ws[i],btn:ws[i].querySelector('[data-say]'),ms:12000,say:function(d){sayList(q.fs&&q.fs.length?q.fs:[['',q.ae||q.fe]],d)}}}),lock:[$('#app [data-x="again"]')],noteBefore:$('#app .end .nav'),stop:stopSay})}}
 /* 25／50 題 結束：得分 ／ 100、每一關 答對 幾題、答錯 的 題目 */
 function finX(){xDel(R.x);var GM=LOB,n=R.Q.length,ok=0,fast=0;R.Q.forEach(function(x){ok+=x[0];fast+=x[3]});var sc=Math.min(100,Math.round(R.sc*10)/10),st=sc>=90?3:sc>=70?2:1,rec=n>=6&&fast*2<=n&&rec1();   /* 🔓 解碼 任務 放對 幾成 拿 幾成 ➜ 分數 ＝ R.sc */
   try{if(!(R.rn>1)&&sc>best('x'+XS()+R.x))localStorage.setItem('mt_best_x'+XS()+R.x,sc)}catch(e){}rndDone(sc);

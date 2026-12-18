@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..'); const FXL = sc => [0, 80, 81, 82, 83, 8
 const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split('?')[0]), f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'Content-Type': /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : /\.mp3$/.test(f) ? 'audio/mpeg' : /\.wav$/.test(f) ? 'audio/wav' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
-async function page(b, W, H) { const ctx = await b.newContext({ viewport: { width: W, height: H }, permissions: ['microphone'] }); await ctx.addInitScript(() => { window.__R2ANIOK = 1; }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+async function page(b, W, H) { const ctx = await b.newContext({ viewport: { width: W, height: H }, permissions: ['microphone'] }); await ctx.addInitScript(() => { window.__R2ANIOK = 1; window.__R2OPEN = 1; /* 第一百二十六次：一班 一班 開 以後 沒 登入 會 蓋 鎖 */ }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.route('**/*', r => /score\/url\.js|googleapis|firebaseio|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
   await p.goto('http://localhost:8766/review2/story.html'); await p.waitForTimeout(600); return { p, errs, ctx }; }
 (async () => {
@@ -64,7 +64,7 @@ async function page(b, W, H) { const ctx = await b.newContext({ viewport: { widt
     const s1 = await p.evaluate(() => RC.best[1]);
     console.log('（' + tag + ' 錄音 同 一句 ' + (s1 && s1.tot) + '）');
     ok(s1 && s1.tot >= 60, tag + ' 同 一句 分數 太 低 ' + JSON.stringify(s1 && { tot: s1.tot, p: s1.pron, i: s1.inton, m: s1.m }));
-    ok(s1 && s1.tot === Math.round(0.8 * s1.pron + 0.2 * s1.inton), tag + ' 總分 不是 80％＋20％');
+    ok(s1 && s1.tot === Math.round(0.9 * s1.pron + 0.1 * s1.inton) && s1.inton >= 60, tag + ' 總分 不是 90％＋10％（第一百二十二次：語調 10％、最低 60）');
     const an = await p.evaluate(() => ({ cv: !!document.querySelector('.rcard svg.cv .cvs'), it: document.querySelectorAll('.rcard .agrid .ai').length, good: /你 很 棒/.test(document.querySelector('.rcard').innerText), hot: !!document.querySelector('.tool.hot') }));
     ok(an.cv && an.it === 5 && an.good && an.hot, tag + ' 發音 分析 不 完整 ' + JSON.stringify(an));
     if (process.env.SHOT) { await p.waitForTimeout(2500); await p.screenshot({ path: process.env.SHOT + '/r80_' + tag + '.png', fullPage: true }); }
