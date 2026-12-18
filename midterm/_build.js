@@ -705,7 +705,11 @@ html = require('../lesson/_wrongzoom.js').inject(html, path.join(__dirname, 'ind
 fs.writeFileSync(path.join(__dirname, 'index.html'), html);
 /* 2026-10-30 第三十四次 第 1～4 點：🏠 四年級 25 題 闖關 的 專屬 網址（同一個 網頁，多 一個 HOME25）*/
 { /* 2026-11-01 第三十八次 ①：home.html ＝ 學生（11/5 00:00 下架）、t25.html ＝ 老師 專用（score/_c25.js）*/
-  const C25 = require('../score/_c25.js'), i = html.lastIndexOf('<script>'), h25 = gate => (html.slice(0, i) + '<script>window.HOME25=1</script>' + html.slice(i)).replace('<title>四年級 複習</title>', '<title>四年級 25 題 闖關</title>').replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + gate);
+  /* 2026-12-18 第一百二十七次：旗子（HOME25／FIN25）一定 要 放 在「主 程式」前面。以前 用「最後 一個 <script>」，後來 主 程式 後面 多 了 〔🔍〕的 程式（_wrongzoom.inject）
+     ➜ 旗子 跑 到 主 程式 後面 ＝ fin.html／tfin.html／t25.html 打開 只 是 一般 大廳、沒有 25 題 闖關（g3mid/_verify_83.js 等 #hmgo 逾時 的 真正 原因）*/
+  const MAINK = html.indexOf('hub();crInit();'), i = html.lastIndexOf('<script>', MAINK);
+  if (MAINK < 0 || i < 0 || html.indexOf('if(window.FIN25)') < i || html.indexOf('if(window.HOME25)') < i) { console.error('✗ 找不到 主 程式 的 位置：HOME25／FIN25 旗子 放不進去'); process.exit(1); }
+  const C25 = require('../score/_c25.js'), h25 = gate => (html.slice(0, i) + '<script>window.HOME25=1</script>' + html.slice(i)).replace('<title>四年級 複習</title>', '<title>四年級 25 題 闖關</title>').replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + gate);
   fs.writeFileSync(path.join(__dirname, 'home.html'), C25.closed() ? C25.closedPage(4) : h25(C25.gateHome(4)));
   /* 2026-11-26 第六十五次：🏁 四年級 期末 25 題 闖關（fin.html；截止 日期 score/_cfin.js）*/
   const CF = require('../score/_cfin.js'), finT = gate => (html.slice(0, i) + '<script>window.FIN25=1</script>' + html.slice(i)).replace('<title>四年級 複習</title>', '<title>四年級 期末 25 題 闖關</title>').replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + gate);

@@ -195,7 +195,7 @@ Object.keys(D.PHOTO).forEach(k => { n++; if (!fs.existsSync(path.join(__dirname,
         if (dp.p1 !== 1000 || dp.p6 !== 100 || dp.p3x !== 2000) E.push(tag + ' 解碼 積分 算法 不對：' + JSON.stringify(dp).slice(0, 120)); }
       /* 2026-10-31 第三十七次 第 10 點：📒 錯題 總複習 */
       { n += 3; const w0 = await p.evaluate(() => { const C = [...document.querySelectorAll('.wrc')], b = [...document.querySelectorAll('.wrlk button')], fz = x => x ? parseFloat(getComputedStyle(x).fontSize) : 0;
-          return { c: C.length, dis: b.length >= 2 && b.every(x => x.disabled), en: fz(document.querySelector('.wrc .gw b')), zi: fz(document.querySelector('.wrc .gw i')), zh: fz(document.querySelector('.wrc .wrz')), zt: (document.querySelector('.wrc .wrz') || {}).textContent || '', ow: document.documentElement.scrollWidth > innerWidth + 1 }; });
+          return { c: C.length, dis: b.length >= 2 && b.every(x => x.disabled), en: fz(document.querySelector('.wrc .gw b')), zi: fz(document.querySelector('.wrc .gw i')), zh: fz(document.querySelector('.wrc .wrzh')), zt: (document.querySelector('.wrc .wrzh') || {}).textContent || '', ow: document.documentElement.scrollWidth > innerWidth + 1 }; });
         if (w0.c !== 1 || !w0.dis || w0.ow) E.push(tag + ' ' + N + ' 題：錯題 總複習 不對：' + JSON.stringify(w0));
         if (w0.en < 30 || w0.zi < 20 || w0.zh < 26 || !/[\u4e00-\u9fff]/.test(w0.zt)) E.push(tag + ' ' + N + ' 題：錯題 總複習 字 不夠 大／沒有 整句 中文：' + JSON.stringify(w0));
         await p.waitForFunction(() => [...document.querySelectorAll('.wrlk button')].every(x => !x.disabled), null, { timeout: 40000 }).catch(() => E.push(tag + ' ' + N + ' 題：唸完 了 按鈕 還是 鎖著'));

@@ -1,5 +1,9 @@
 # 成績紀錄（score/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-18 第一百二十七次：錯題總複習的整句中文被擠成一個字一行 ➜ 修好
+- 原因：`_wrev.js` 的整句中文叫 `.wrz`，跟答錯頁〔🔍〕按鈕（`lesson/_wrongzoom.js` 的 `.wrz`：寬 30px、貼右上角）撞名。現在整句中文叫 **`.wrzh`**（`g3mid/`、`midterm/` 重 build；兩支量測只跟著改名）。**以後新的 class 名字先 grep 全站有沒有人用過。**
+
+
 ## 2026-12-18 第一百二十六次：🎧 錯題聽 3 次 **上線了**
 分支 `claude/laughing-einstein-icj3ks` 最上面那一筆（各引擎接 `_l3.js`）搬進 main；`review2/_secret.js` 重新接（`review2/CLAUDE.md` 最上面）。`_calc.js`、`_server.js` 沒改 ＝ **不用重新部署**。
 量測 0 失敗：`score/_verify_l3.js` 全部引擎；spell 291、words_102 703、lesson g3l34 807／g4l34 765／g3l3 1011、lesson_89b 105、_103 34、_120 42、dream 264、phonics 227／_89 951／_91 42／_92 517／_62 189／_114 36／_115 6／_64 388、vs_99 2718／_120 54／_pm 28、review2_103b 41／_103 36／_104 8、g3mid_duo 18、g3mid_89 90、sentences 1147、G3 980、sentences_review 328＋756、review1 games 670＋504、fun 80。
