@@ -44,7 +44,7 @@ async function tablet(br, vp, room, vm, opt) { opt = opt || {}; const tag = vp.j
   /* 開場 說明 */
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {});
   const it = await p.evaluate(() => { const o = document.getElementById('vcv'); return { t: o.innerText, n: o.querySelectorAll('.vil li').length, b: o.querySelector('#vok') ? o.querySelector('#vok').getBoundingClientRect().height : 0 }; });
-  ok(it.n === 6 && /一題 .*秒/.test(it.t) && !/戊|丙|乙|防抄/.test(it.t) && /左右 對戰/.test(it.t) && it.b >= 56, tag + ' 開場 說明 不對 ' + JSON.stringify(it).slice(0, 160));
+  ok(it.n >= 6 && it.n <= 8 /* 第一百二十九次：6 行＋現場任務「🎯 目標」（第一百零一次）＋第 2 次「🔟」（第九十二次）*/ && /一題 .*秒/.test(it.t) && !/戊|丙|乙|防抄/.test(it.t) && /左右 對戰/.test(it.t) && it.b >= 56, tag + ' 開場 說明 不對 n=' + it.n + ' b=' + it.b + ' ' + JSON.stringify(it.t).slice(-260));
   ok(vm === 'e' ? /題目 不一樣/.test(it.t) : /🔒/.test(it.t), tag + ' 開場 沒有 說 這個 模式');
   if (opt.tp) { const tk = await p.evaluate(() => VS.topic()); ok(tk === opt.tp, tag + ' 主題 沒有 載入 ' + tk); }
   await p.waitForTimeout(120); await p.click('#vok');
@@ -205,7 +205,7 @@ async function l3bTest(br, vp, room, tp, vm) { const tag = vp.join('×') + ' ' +
   await p.addInitScript(() => { window.__VSLSNSLOW = 1; });
   await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(120); await p.click('#vok');
-  const bk = await p.evaluate(() => VS.bk().length); ok(bk === 25, tag + ' 題目 不是 25 題：' + bk);
+  const bk = await p.evaluate(() => VS.bk().length); ok(bk === (tp === 'l3b5' ? 34 : 25) /* 第一百二十九次：主題 5 第一百一十九次 多 9 題 書寫 句子（⚔️ 用 選擇題）＝ 34 */, tag + ' 題目 數 不對：' + bk);
   for (let i = 0; i < 12; i++) { const ov = await p.evaluate(() => VS.st().over); if (ov) break;
     await p.waitForFunction(() => { const S = VS.st(); return S.over || (S.cur && !S.cur.wait && !S.cur.rev); }, null, { timeout: 15000 }).catch(() => {});
     const z = await p.evaluate(() => { const o = [], S = VS.st(); [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
