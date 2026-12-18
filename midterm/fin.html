@@ -4767,7 +4767,7 @@ function finX(){xDel(R.x);var GM=LOB,n=R.Q.length,ok=0,fast=0;R.Q.forEach(functi
   var g0=R.g,W=[];R.Q.forEach(function(x,k){if(x[0])return;var g=R.gs[k],q=g.B[R.idx[k]];R.g=g;var ex=exHTML(q);
     W.push({head:'❌ 第 '+(k+1)+' 題｜'+g.ic+' '+esc(g.nm),
       body:(g.id==='m8'?'<div class="ca">📝 題目</div>'+glossQ(m8Q(q)):q.q&&g.id!=='dc'?'<div class="ca">📝 題目：'+esc(q.q)+'</div>':'')+(ex?'<div class="ex">'+ex+'</div>':'')+'<div class="ca">✅ 正確答案</div>'+gloss(q.fe,q.gx,g.id==='m1'||g.id==='m2')+(q.tip?'<div class="tip">💡 '+esc(q.tip)+'</div>':''),
-      zh:q.fz,post:g.id==='m7'||g.id==='n5'?function(c){var gb=c.querySelector('.gls b');if(gb)gb.innerHTML=lcW(q.spell,q.lc)}:null,en:function(d){sayList(q.fs,d)}})});R.g=g0;
+      zh:q.fz||q.z||'',post:g.id==='m7'||g.id==='n5'?function(c){var gb=c.querySelector('.gls b');if(gb)gb.innerHTML=lcW(q.spell,q.lc)}:null,en:function(d){sayList(q.fs,d)}})});R.g=g0;
   if(!W.length)h+='<div class="big">🎉 全部答對！</div>';
   h+='<div id="wrvh"></div></div>';$('#app').innerHTML=h;window.scrollTo(0,0);
   WREV.run($('#wrvh'),W,'<div class="nav"><button class="go" data-xn="'+R.x+'" data-bk="'+(R.bk||'A')+'" disabled>🔁 再 挑戰 一次</button><button data-x="hub" disabled>🎮 回 大廳</button></div>'+(typeof scByeHTML==='function'&&typeof SCID!=='undefined'&&SCID?scByeHTML():''))}
