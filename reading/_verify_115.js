@@ -1,5 +1,5 @@
 /* reading/_verify_115.js — 第一百一十五次 第 8 點：教師 版 index.html（注音 切換＋每 個 字〔🔍〕）vs 學生 版 s.html（都 沒有，只 留〔中文〕）。三年級／四年級 ✕ 3 種 螢幕，只 印 失敗。 */
-const { chromium } = require('playwright'), path = require('path');
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), path = require('path');
 (async () => { const b = await chromium.launch(), F = []; let n = 0; const ok = (c, m) => { n++; if (!c) F.push(m); };
   for (const vp of [[1024, 768], [820, 1180], [1920, 1080]]) for (const g of [3, 4]) for (const f of ['index.html', 's.html']) {
     const T = vp.join('x') + ' ' + g + '年級 ' + f + '：', p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }), er = []; p.on('pageerror', e => er.push(e.message));

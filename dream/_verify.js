@@ -11,7 +11,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
   const b = await chromium.launch();
   for (const [W, H] of VPS) for (const G of [4, 3]) {
     const tag = W + 'x' + H + ' G' + G;
-    const p = await b.newPage({ viewport: { width: W, height: H } }); await p.addInitScript(() => { window.__DROPEN = 1; });
+    const p = await b.newPage({ viewport: { width: W, height: H } }); await p.addInitScript(() => { window.__DROPEN = 1; window.__DRSKIPREC = 1; /* 第一百二十四次：這 支 不 量 🎤 錄音（_verify_124.js 量）*/ });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     const bad = []; p.on('requestfailed', r => { if (/\/ph\/|audio\//.test(r.url())) bad.push(r.url()); });
     await p.route('**/*', r => /googleapis|gstatic|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
@@ -76,7 +76,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     const fx = await p.evaluate(() => ({ cv: !!document.querySelector('#fxh canvas'), on: document.querySelectorAll('#fxl button:not([disabled])').length, sc: DRW.ST.score }));
     ok(fx.cv, tag + ' 沒有 3D 特效');
     ok(fx.on >= 1 && fx.sc >= 0 && fx.sc <= 100, tag + ' 特效 解鎖／分數 不 對 ' + JSON.stringify(fx));
-    const fov = await p.evaluate(() => [...document.querySelectorAll('#fxl button,#sbar button')].filter(e => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 || r.bottom > innerHeight + 1; }).length);
+    const fov = await p.evaluate(() => [...document.querySelectorAll('#fxl button,#sbar button')].filter(e => { const r = e.getBoundingClientRect(); /* 第一百二十四次：特效 那 一排 改成 一排 可以 左右 滑（不 蓋住 照片）➜ 只 量 上下；下面 的 大 按鈕 照舊 量 四邊 */ return (!e.closest('#fxl') && r.right > innerWidth + 1) || r.bottom > innerHeight + 1 || r.left < -1 && !e.closest('#fxl'); }).length);
     ok(fov === 0, tag + ' 特效 按鈕 超出');
     ok(!errs.length, tag + ' JS 錯誤：' + errs.slice(0, 2).join(' | '));
     ok(!bad.length, tag + ' 檔案 載不到：' + bad.slice(0, 2).join(' | '));

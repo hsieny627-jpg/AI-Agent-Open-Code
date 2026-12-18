@@ -9,7 +9,7 @@ const U = 'http://localhost:8791/dream/', TD = require('./_test_data.js');
 (async () => {
   const T = fs.readFileSync(path.join(__dirname, 'test.html'), 'utf8');
   ok(/0\.8 \* s\.pron \+ 0\.2 \* s\.inton/.test(T), '錄音 不是 80／20'); ok(!/Math\.max\(60/.test(T.slice(T.indexOf('function spStop'), T.indexOf('function spNext'))), '錄音 有 加 底');
-  ok(!/r2t2|r2q2|r2p2|g4gm_r2-/.test(T), '還 在 用 Review 2 的 鑰匙'); ok(/id="drhide"/.test(T), '沒有 上鎖（夢想 先 藏）');
+  ok(!/r2t2|r2q2|r2p2|g4gm_r2-/.test(T), '還 在 用 Review 2 的 鑰匙'); ok(/id="drgate"/.test(T), '沒有 上鎖（夢想 先 藏；第一百二十四次 ＝ 一班 一班 開）');
   ['A', 'B'].forEach(f => { const P = { A: 0, B: 0, C: 0, D: 0 }; TD[f].items.forEach(x => P[x.p] += x.pts); ok(P.A === 25 && P.B === 25 && P.C === 25 && P.D === 25, f + ' 卷 四 部分 不是 各 25'); });
   ok(TD.SV.slice(0, 6).every((x, i) => x.t === require('../review2/_test_data.js').SV.filter(y => !y.off && !y.po)[i].t), '問卷 第 1～6 題 跟 Review 2 不 一樣');
   await new Promise(r => srv.listen(8791, r));
@@ -17,7 +17,10 @@ const U = 'http://localhost:8791/dream/', TD = require('./_test_data.js');
   /* 上鎖 */
   { const ctx = await b.newContext({ viewport: { width: 1180, height: 820 } }); await ctx.route('**/*', r => /firebase|googleapis|script\.google|score\/url\.js/.test(r.request().url()) ? r.abort() : r.continue());
     const p = await ctx.newPage(); await p.goto(U + 'test.html?f=pre'); await p.waitForTimeout(500);
-    ok(await p.evaluate(() => !!document.getElementById('drlock') && /還沒 開放/.test(document.body.innerText)), '學生 打開 沒有 看到「老師 還沒 開放」'); await ctx.close(); }
+    ok(await p.evaluate(() => !!document.getElementById('drlock') && /請 先 登入/.test(document.body.innerText)), '沒 登入 的 學生 沒有 看到「請 先 登入」');
+    /* 第一百二十四次：登入 了、這 一班 沒 開 ＝「老師 還沒 開放」*/
+    const p2 = await ctx.newPage(); await p2.addInitScript(() => { window.__DRID = '40201'; window.__DRCONF = {}; }); await p2.goto(U + 'test.html?f=pre'); await p2.waitForTimeout(500);
+    ok(await p2.evaluate(() => !!document.getElementById('drlock') && /還沒 開放/.test(document.body.innerText)), '學生 打開 沒有 看到「老師 還沒 開放」'); await ctx.close(); }
   for (const [W, H] of [[1180, 820], [820, 1180], [1920, 1080]]) for (const [id, f, fk] of [['40212', 'pre', 'A'], ['40605', 'pre', 'B'], ['40212', 'post', 'B'], ['30407', 'pre', 'A']]) { const tag = W + 'x' + H + ' ' + id + ' ' + f;
     const ctx = await b.newContext({ viewport: { width: W, height: H } }); await ctx.route('**/*', r => /firebase|googleapis|script\.google|score\/url\.js/.test(r.request().url()) ? r.abort() : r.continue());
     await ctx.addInitScript(() => { window.__DROPEN = 1; });

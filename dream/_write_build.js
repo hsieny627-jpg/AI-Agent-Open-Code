@@ -6,6 +6,7 @@ const fs = require('fs'), path = require('path');
 const D = require('./_dream.js'), FL = require('../lesson/_flags.js');
 const J = x => JSON.stringify(x);
 const FX3 = fs.readFileSync(path.join(__dirname, '..', 'review2', '_fx3d.js'), 'utf8');
+const REC = fs.readFileSync(path.join(__dirname, '..', 'review2', '_rec.js'), 'utf8'), LDBJS = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8'), GATE = require('./_gate.js');
 /* 第一百二十三次「💭 想 一想」（老師 同意 的 設計稿）：選 職業 以前 先 想「我 最 喜歡 做 什麼」➜ 把 像 的 職業 排 在 最 前面（全部 職業 都 還 在，不 替 學生 選）。每 個 職業 至少 一類（少 ＝ build 失敗）*/
 const LIKE = [['help', '🤝', '幫助 別人', 'doctor,nurse,vet,police officer,firefighter,pharmacist,lawyer,teacher,kindergarten teacher,flight attendant,coach'],
   ['make', '🛠', '動手 做 東西', 'baker,cook,engineer,programmer,game designer,architect,scientist,florist,hairdresser,farmer'],
@@ -21,8 +22,8 @@ const CSS = `
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{background:radial-gradient(circle at 50% 0,#24305E,#0B1026 70%);color:#fff;font:24px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-user-select:none;user-select:none}
 .en{font-family:Andika,"Andika New Basic","Comic Sans MS",sans-serif}
 button{font:inherit;cursor:pointer;border:0;border-radius:18px;touch-action:manipulation}
-.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(0,0,0,.35);position:sticky;top:0;z-index:5}
-.top a,.top button{background:#FFD24A;color:#3A2600;font-weight:900;padding:8px 18px;border-radius:16px;text-decoration:none;font-size:22px}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0B1024;position:sticky;top:0;z-index:5}
+.top a,.top button{background:#FFD24A;color:#3A2600;font-weight:900;padding:8px 18px;border-radius:16px;text-decoration:none;font-size:22px;min-height:64px;display:inline-flex;align-items:center}
 .top h1{flex:1;margin:0;font-size:30px;color:#FFE27A;text-align:center}
 .scr{display:none;padding:14px 18px 40px;max-width:1280px;margin:0 auto}.scr.on{display:block}
 .steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px}.steps b{background:#2A3A6E;color:#B8C6F0;border-radius:30px;padding:6px 16px;font-size:20px}.steps b.on{background:#FFD24A;color:#3A2600}.steps b.ok{background:#39D98A;color:#08301A}
@@ -30,21 +31,21 @@ button{font:inherit;cursor:pointer;border:0;border-radius:18px;touch-action:mani
 .my{background:#16224A;border:3px solid #FFD24A;border-radius:22px;padding:12px 14px}.my h2{margin:0 0 8px;font-size:26px;color:#FFE27A}
 .my .ln{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-radius:14px;margin:4px 0;background:#0F1838;cursor:pointer}.my .ln.cur{outline:4px solid #FFD24A}
 .my .ln .no{flex:none;width:44px;height:44px;border-radius:50%;background:#2A3A6E;display:flex;align-items:center;justify-content:center;font-weight:900}
-.my .ln .s{font-size:26px;font-weight:700}.my .ln .z{font-size:19px;color:#C9D6F0}.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid #FFD24A;color:#FFD24A}
+.my .ln .s{font-size:26px;font-weight:700}.my .ln .z{font-size:20px;color:#C9D6F0}.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid #FFD24A;color:#FFD24A}
 .ask{font-size:30px;font-weight:900;color:#FFE27A;margin:4px 0 10px}.ask small{display:block;font-size:20px;color:#C9D6F0;font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .lkg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lk{min-height:150px;border:5px solid transparent;border-radius:24px;background:#fff;color:#16224A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}
 .lk span{font-size:64px;line-height:1}.lk b{font-size:24px;font-weight:900;line-height:1.25;word-break:keep-all}.lk:active{border-color:#FFD54A;transform:scale(.97)}
 .lkall{display:block;margin:16px auto 0;min-height:64px;padding:8px 26px;border-radius:20px;border:3px solid #8FA4D8;background:#1C2650;color:#fff;font-size:22px;font-weight:900}
 .lkh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:24px;font-weight:900;color:#16224A;background:#FFE27A;border-radius:16px;padding:8px 16px;margin:6px 0 10px}
-.lkh.lk2{background:rgba(255,255,255,.14);color:#fff;margin-top:18px}.lkh button{min-height:52px;padding:4px 16px;border-radius:14px;border:0;background:#16224A;color:#fff;font-size:20px;font-weight:900}
+.lkh.lk2{background:rgba(255,255,255,.14);color:#fff;margin-top:18px}.lkh button{min-height:64px;padding:4px 16px;border-radius:14px;border:0;background:#16224A;color:#fff;font-size:20px;font-weight:900}
 @media (max-width:700px){.lkg{grid-template-columns:repeat(2,1fr)}}
 .card{background:#fff;color:#16224A;border-radius:20px;padding:0 0 10px;text-align:center;border:5px solid transparent;overflow:hidden;min-height:64px;position:relative}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.card b{display:block;font-size:24px;margin-top:6px}.card i{display:block;font-style:normal;font-size:19px;color:#555}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.card b{display:block;font-size:24px;margin-top:6px}.card i{display:block;font-style:normal;font-size:20px;color:#555}
 .card.on{border-color:#FFD24A;box-shadow:0 0 0 4px #FF9800,0 0 24px #FFD24A}.card .flg{width:120px;height:80px;margin:14px auto 0;display:block;border:1px solid #999}
 .card .ic{font-size:54px;line-height:1;margin-top:12px;display:block}
 .nm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.nm input{font:700 34px Andika,sans-serif;padding:8px 14px;border-radius:16px;border:5px solid #FFD24A;width:300px;max-width:100%}
-.nmg{display:flex;flex-wrap:wrap;gap:10px}.nmg button{background:#fff;color:#16224A;font:700 26px Andika,sans-serif;padding:8px 18px;min-height:56px}.nmg button.on{background:#FFD24A}
+.nmg{display:flex;flex-wrap:wrap;gap:10px}.nmg button{background:#fff;color:#16224A;font:700 26px Andika,sans-serif;padding:8px 18px;min-height:64px}.nmg button.on{background:#FFD24A}
 .nmh{font-size:21px;color:#9FB4C8;margin:12px 0 6px}
 .nav{display:flex;gap:12px;justify-content:space-between;margin-top:16px}.nav button{background:#2E7DFF;color:#fff;font-weight:900;padding:12px 26px;min-height:64px}.nav button:disabled{opacity:.35}
 .go{display:block;margin:18px auto 0;background:linear-gradient(#FFE27A,#FFB300);color:#3A2600;font-size:32px;font-weight:900;padding:16px 40px;min-height:76px;animation:pul 1.4s ease-in-out infinite}@keyframes pul{50%{transform:scale(1.05)}}
@@ -52,7 +53,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:18px;touch-action:mani
 .ch{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:12px}.ch .e{font:700 40px/1.2 Andika,sans-serif}.ch .zz{font-size:20px;color:#555}
 .ch.k0{background:#FFF3C4}.ch.k1{background:#DDEBFF}.ch.k2{background:#E3F8E9}.ch.k3{background:#FBE4F4}.ch.k4{background:#EDE4FF}.ch.sp{animation:spk .8s ease}@keyframes spk{40%{transform:scale(1.12)}}
 .typ{width:100%;font:700 40px Andika,sans-serif;padding:12px 16px;border-radius:18px;border:6px solid #2E7DFF;outline:none}.typ.bad{border-color:#FF5252;animation:sh .3s}.typ.ok{border-color:#39D98A}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.hint{min-height:44px;font-size:24px;color:#FFE27A;margin-top:8px}.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tbar button{background:#2A3A6E;color:#fff;padding:8px 16px;min-height:56px}
+.hint{min-height:44px;font-size:24px;color:#FFE27A;margin-top:8px}.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tbar button{background:#2A3A6E;color:#fff;padding:8px 16px;min-height:64px}
 .prog{display:flex;gap:6px;margin:8px 0}.prog i{flex:1;height:12px;border-radius:6px;background:#2A3A6E}.prog i.ok{background:#39D98A}.prog i.on{background:#FFD24A}
 #show{position:fixed;inset:0;z-index:20;background:#000;display:none;overflow:hidden}#show.on{display:block}
 .kb{position:absolute;inset:-6%;background-size:cover;background-position:center;animation:kb 14s ease-in-out forwards;filter:saturate(1.15) contrast(1.05)}@keyframes kb{from{transform:scale(1.0) translate(0,0)}to{transform:scale(1.18) translate(-3%,-2%)}}
@@ -64,12 +65,25 @@ button{font:inherit;cursor:pointer;border:0;border-radius:18px;touch-action:mani
 .lines{position:absolute;left:3%;right:3%;bottom:16%;display:flex;flex-direction:column;gap:10px;align-items:center}
 .lines .tgt{background:rgba(255,255,255,.93);opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(.2,1.3,.4,1);margin:0}.lines .tgt.in{opacity:1;transform:none;box-shadow:0 0 30px rgba(255,210,74,.8)}
 .lines .ch .e{font-size:38px}
-.sbar{position:absolute;left:0;right:0;bottom:2%;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;z-index:3}.sbar button{background:#FFD24A;color:#3A2600;font-weight:900;padding:10px 22px;min-height:60px}
+.sbar{position:absolute;left:0;right:0;bottom:2%;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;z-index:3}.sbar button{background:#2A3A6E;color:#fff;font-weight:900;padding:10px 22px;min-height:64px}.sbar button.pri{background:linear-gradient(#FFE27A,#FFB300);color:#3A2600;font-size:28px;min-height:76px;padding:10px 30px;box-shadow:0 6px 0 #9A6B00;animation:pul 1.4s ease-in-out infinite}
 .spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#FFE27A;box-shadow:0 0 12px #FFD24A;animation:sp 2.4s linear infinite}@keyframes sp{from{transform:translateY(0);opacity:1}to{transform:translateY(-60vh);opacity:0}}
-#fxw{position:absolute;inset:0;display:none}#fxw.on{display:block}#fxh{position:absolute;inset:0 0 120px 0}.r2f3c{display:block}
-.fxl{position:absolute;left:0;right:0;bottom:84px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px}.fxl button{background:#2A3A6E;color:#fff;padding:6px 12px;font-size:19px;min-height:50px}.fxl button.on{background:#FFD24A;color:#3A2600}.fxl button:disabled{opacity:.35}
-.cr{position:absolute;left:8px;bottom:6px;font-size:13px;color:#ccc;z-index:4}.cr a{color:#ccc}
-.res{font-size:26px;text-align:center;color:#FFE27A;margin:8px 0}
+#fxw{position:absolute;inset:0;display:none}#fxw.on{display:block}#fxh{position:absolute;inset:0 0 250px 0}.r2f3c{display:block}
+.fxl{position:absolute;left:0;right:0;bottom:170px;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:0 10px 6px;-webkit-overflow-scrolling:touch}.fxl button{flex:none;background:#2A3A6E;color:#fff;padding:6px 14px;font-size:20px;min-height:64px;white-space:nowrap}.fxl button.on{background:#FFD24A;color:#3A2600}.fxl button:disabled{opacity:.35}
+.cr{position:absolute;left:8px;top:6px;font-size:13px;color:#ccc;z-index:4}.cr a{color:#ccc}
+.res{font-size:22px;text-align:center;color:#FFE27A;margin:0;flex:1 1 100%}
+/* 2026-12-17 第一百二十四次：🎯 重點／➡ 下一步、今天 怎麼 用 平板、🎤 錄音、🏅 背、👥 換 人 */
+.why{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 14px 0;max-width:1280px;margin:0 auto}.why>div{background:#14204A;border:2px solid #4C5FA8;border-radius:16px;padding:6px 14px;font-size:21px;font-weight:800;line-height:1.4}.why b{color:#FFD24A;margin-right:8px}
+#scbar .scH{display:none!important}.mdc{font-size:20px;font-weight:900;color:#FFE38A;border:3px solid #FFD54A;background:#3A2E0A;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.cen{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:10px}.cen .q1{font-size:clamp(30px,4.6vh,46px);font-weight:900;color:#FFE38A;line-height:1.3}.cen .q2{font-size:clamp(21px,3vh,28px);color:#CFE0FF;font-weight:800;line-height:1.5}
+.bigb{position:relative;min-height:100px;width:min(100%,680px);border-radius:28px;font-weight:900;font-size:clamp(28px,4.4vh,44px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 9px 0 #9A6B00;padding:10px 24px;animation:pul 1.4s ease-in-out infinite}.bigb:disabled{animation:none;opacity:.6;box-shadow:none}
+.bigb .hf{position:absolute;left:-62px;top:50%;margin-top:-30px;font-size:50px;animation:hfin .7s ease-in-out infinite alternate}@keyframes hfin{to{transform:translateX(14px)}}@media(max-width:860px){.bigb .hf{left:6px;top:-44px;margin:0}}
+.secb{min-height:64px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font-size:21px;font-weight:800;padding:6px 24px}
+.rsteps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.rsteps span{background:#2A3A6E;color:#B8C6F0;border-radius:30px;padding:6px 16px;font-size:21px;font-weight:800}.rsteps span.on{background:#FFD24A;color:#3A2600}.rsteps span.ok{background:#39D98A;color:#08301A}
+.ch.hi{outline:5px solid #FF9800;transform:scale(1.08);transition:transform .15s}.lvl{width:min(100%,520px);height:22px;border-radius:11px;background:#2A3A6E;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:#39D98A;transition:width .08s}
+.rsc{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}.rsc .tot{font-size:clamp(54px,9vh,88px);font-weight:900;color:#9BF5B8;line-height:1}.rsc .pt{background:#14204A;border:2px solid #4C5FA8;border-radius:16px;padding:6px 16px;font-size:22px;font-weight:800}
+.rp{display:flex;gap:8px;justify-content:center}.rp i{font-style:normal;min-width:64px;text-align:center;border-radius:14px;background:#2A3A6E;padding:6px 10px;font-size:22px;font-weight:900}.rp i.ok{background:#39D98A;color:#08301A}.rp i.on{background:#FFD24A;color:#3A2600}
+.rcph{width:min(70vw,420px);aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:5px solid #FFD54A}.rcz{font-size:clamp(26px,4vh,38px);font-weight:900;background:#FFF8E1;color:#2A1A00;border-radius:20px;padding:8px 20px}.rce{font:700 clamp(28px,4.4vh,42px) Andika,sans-serif;color:#fff;min-height:1.4em}
+.advb{background:#3A2E0A;border:3px solid #FFD54A;color:#FFE38A;border-radius:18px;padding:8px 18px;font-size:22px;font-weight:900;text-align:center;margin:0 auto 10px;max-width:900px}.card.used{opacity:.45}.card.used:after{content:"✔ 寫過 了";position:absolute;left:0;right:0;top:36%;background:rgba(0,0,0,.7);color:#fff;font-size:22px;font-weight:900;padding:6px}
 `;
 function page(title, body, js, extra) {
   return '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>' + title + '</title>' +
@@ -96,8 +110,10 @@ function zh(n,c){return n===0?'我 是 '+c.nm+'。':n===1?z2(c.j):z3(c.j,c.p,c.c
 `;
 /* ══ write.html ══ */
 const WBODY = `
-<div class="top"><a id="home" href="index.html">⬅ 回 大廳</a><h1>🌟 我 的 夢想 My Dream</h1><span style="width:110px"></span></div>
-<section class="scr on" id="pick"><div class="steps" id="steps"></div><div class="lay"><div class="my" id="my"></div><div id="opt"></div></div></section>
+<div class="top"><a id="home" href="index.html">⬅ 回 大廳</a><h1>🌟 我 的 夢想 My Dream</h1><span class="mdc" id="mdc"></span></div>
+<div class="why" id="why"></div>
+<section class="scr" id="first"></section><section class="scr" id="hand"></section><section class="scr" id="rec"></section><section class="scr" id="rcs"></section>
+<section class="scr on" id="pick"><div id="advb"></div><div class="steps" id="steps"></div><div class="lay"><div class="my" id="my"></div><div id="opt"></div></div></section>
 <section class="scr" id="type"><div class="ask" id="tAsk"></div><div class="prog" id="tProg"></div><div class="tgt" id="tTgt"></div>
  <input class="typ en" id="tIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="👆 在 這裡 打 英文">
  <div class="hint" id="tHint"></div><div class="tbar"><button id="tSay">🔊 聽 這一句</button><button id="tBack">⬅ 回去 改 字</button><button id="tKey">⌨️ ’ 和 . 怎麼 打？</button></div></section>
@@ -124,7 +140,7 @@ function allDone(){return stepsOf().every(function(s,i){return done(i)})}
 function go(s){ST.step=Math.max(0,Math.min(stepsOf().length-1,s));paint()}
 function nextOpen(){var a=stepsOf();for(var i=0;i<a.length;i++)if(!done(i)){go(i);return}paint()}
 function paint(){paintSteps();paintMy();var s=ST.step,h='';
-  if(s===0){h='<div class="ask">① 你 的 英文 名字<small>✏️ 有 英文 名字 ➜ 自己 打；💡 還 沒有 ➜ 點 一個</small></div><div class="nm"><input class="en" id="nmIn" maxlength="12" placeholder="例：Amy" value="'+esc(ST.nm)+'" autocomplete="off" autocorrect="off" spellcheck="false"><button id="nmOk" style="background:#39D98A;color:#08301A;font-weight:900;padding:10px 22px;min-height:60px">✔ 好了</button></div>'+
+  if(s===0){h='<div class="ask">① 你 的 英文 名字<small>✏️ 有 英文 名字 ➜ 自己 打；💡 還 沒有 ➜ 點 一個</small></div><div class="nm"><input class="en" id="nmIn" maxlength="12" placeholder="例：Amy" value="'+esc(ST.nm)+'" autocomplete="off" autocorrect="off" spellcheck="false"><button id="nmOk" style="background:#39D98A;color:#08301A;font-weight:900;padding:10px 22px;min-height:64px">✔ 好了</button></div>'+
     '<div class="nmh">👦 男生</div><div class="nmg">'+DR.NB.map(function(n){return '<button class="'+(ST.nm===n?'on':'')+'" data-nm="'+n+'">'+n+'</button>'}).join('')+'</div><div class="nmh">👧 女生</div><div class="nmg">'+DR.NG.map(function(n){return '<button class="'+(ST.nm===n?'on':'')+'" data-nm="'+n+'">'+n+'</button>'}).join('')+'</div>'}
   else if(s===1&&ST.lk==null&&!ST.j){h='<div class="ask">💭 想 一想：你 最 喜歡 做 什麼？<small>👆 點 一個 ➜ 跟 它 最 像 的 職業 會 排 在 最 前面（全部 職業 都 還 在）</small></div><div class="lkg">'+DRLIKE.map(function(l){return '<button class="lk" data-lk="'+l[0]+'"><span>'+l[1]+'</span><b>我 喜歡 '+l[2]+'</b></button>'}).join('')+'</div><button class="lkall" data-lk="">🤔 都 喜歡 ➜ 直接 看 全部 職業</button>'}
   else if(s===1){var jc=function(j){var i=DR.jobs.indexOf(j);return '<button class="card'+(ST.j===j?' on':'')+'" data-j="'+i+'"><img src="ph/'+j.ph[0]+'_w.jpg" alt="" loading="lazy"><b class="en">'+esc(j.en)+'</b><i>'+esc(j.zf)+'</i></button>'},L=null;DRLIKE.forEach(function(l){if(l[0]===ST.lk)L=l});
@@ -186,15 +202,16 @@ function fxPlay(k){if(FXS)FXS();[].forEach.call(document.querySelectorAll('#fxl 
   var j=ST.j;FXS=FX3.play($('#fxh'),{pet:j.ic,img:'ph/'+j.ph[SEED%j.ph.length]+'_s.jpg',name:ST.nm,k:k,seed:SEED+k})}
 function stopShow(){hush();if(FXS){FXS();FXS=null}$('#show').classList.remove('on')}
 window.DRW={ST:ST,go:go,setNm:setNm,startType:startType,reveal:reveal,fxGo:fxGo,scoreOf:scoreOf};
-paint();
-`;
+` + '\n' + REC + '\n' + fs.readFileSync(path.join(__dirname, '_write124.js'), 'utf8');
 const SCORE = require('../score/_client.js').home(0, '../', 'school');
 /* 2026-12-16 第一百二十一次（老師：要 參加 教案 比賽 ➜ 這 篇 短文 的 網址 先 隱藏）：DRHIDE ＝ 1 ➜ 學生 打開 ＝「🔒 老師 還沒 開放」；
  * 登入 過 老師看板 的 電腦（localStorage t25ok）／量測 window.__DROPEN ＝ 打得開。重新 開放 ＝ 改 0 ➜ node dream/_build.js。大廳 的 按鈕 也 用 同 一個 判斷（dream/_build.js）。 */
 const DRHIDE = 1;
-const DRLOCK = DRHIDE ? '<script id="drhide">(function(){try{if(window.__DROPEN||+localStorage.getItem("t25ok")>Date.now())return}catch(e){}var s=document.createElement("style");s.textContent="body>*:not(#drlock){display:none!important}#drlock{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0B1026;color:#fff;font:900 clamp(30px,5vh,48px) sans-serif;text-align:center;padding:20px}#drlock a{background:#FFD24A;color:#3A2600;border-radius:20px;padding:14px 34px;text-decoration:none;font-size:clamp(24px,3.6vh,32px)}";document.documentElement.appendChild(s);document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="drlock";d.innerHTML="<div style=\\"font-size:2.4em\\">🔒</div><div>老師 還沒 開放</div><a href=\\"index.html\\">⬅ 回 大廳</a>";document.body.appendChild(d)})})();</script>' : '';
-module.exports = { DRHIDE };
-fs.writeFileSync(path.join(__dirname, 'write.html'), page('🌟 寫 我 的 夢想 短文', SCORE + WBODY, WJS).replace('</head>', () => DRLOCK + '</head>'));
+/* 2026-12-17 第一百二十四次：繼續 藏，改 成 **一班 一班 開**（dream/_gate.js：老師 專區 dream/teacher.html 設定，Firebase rooms/9000/dropen）。DRHIDE 改 0 ＝ 全部 學生 都 打得開（不 建議）。*/
+const DRLOCK = GATE.tag(DRHIDE);
+const HEADX = '<script>window.SCNOPW=1</script><script src="../live/fb.js"></script><script>' + LDBJS + '</script>' + DRLOCK;
+module.exports = { DRHIDE, DRLOCK, HEADX, page, CSS, COMMON, DATA, SCORE, REC, LDBJS };
+fs.writeFileSync(path.join(__dirname, 'write.html'), page('🌟 寫 我 的 夢想 短文', SCORE + WBODY, WJS).replace('</head>', () => HEADX + '</head>'));
 /* ══ slot.html（🎰 上課 引起 動機：轉 出 一個 夢想 ➜ 唸 句子）══ */
 const SBODY = `
 <div class="top"><a id="home" href="index.html">⬅ 回 大廳</a><h1>🎰 夢想 拉霸機</h1><span style="width:110px"></span></div>

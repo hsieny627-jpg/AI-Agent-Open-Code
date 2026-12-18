@@ -1,0 +1,128 @@
+/* reading/_app.css — 朗讀 比賽 練功 秘笈 的 樣式（_build.js 讀 進去）。上半 ＝ 原本（自由 練習）；下半 ＝ 2026-12-17 第一百二十四次 引導式 練功 路線 */
+*{box-sizing:border-box}html,body{margin:0}body{background:radial-gradient(circle at 50% 0,#2A1D5C,#0B0A24 70%);color:#F6F4FF;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-user-select:none;user-select:none}
+.en{font-family:Andika,"Noto Sans TC",sans-serif}button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+#app{max-width:1280px;margin:0 auto;padding:8px 14px 30px}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.top h1{margin:0;font-size:clamp(26px,4vh,40px);color:#FFD54A}
+.tb{min-height:56px;padding:6px 18px;border-radius:16px;border:2px solid #6B5FA8;background:#221A4A;color:#fff;font-size:22px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.gsel,.tabs{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.gsel button,.tabs button{flex:1;min-width:200px;min-height:66px;font-size:25px;font-weight:900;border-radius:18px;border:3px solid #5D4E95;background:#18123C;color:#fff}
+.gsel button.on{background:#FFD54A;color:#241A00;border-color:#FFD54A}.tabs button.on{background:#7CF0A8;color:#062414;border-color:#7CF0A8}
+.ttl{text-align:center;margin:6px 0}.ttl b{display:block;font:700 clamp(34px,5vh,54px) Andika,sans-serif;color:#fff}.ttl span{font-size:24px;color:#C9C2F0}
+/* 秘笈 */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.tip{border-radius:22px;padding:16px 18px;background:#1A1545;border:3px solid #4B3F8E;display:flex;flex-direction:column;gap:8px}
+.tip h3{margin:0;font-size:28px;color:#FFE27A}.tip p{margin:0;font-size:22px;line-height:1.55}.tip .ex{font-size:30px;background:#0E0B2A;border-radius:14px;padding:8px 12px;line-height:1.5}
+.tip .ex b{color:#FF8A65}.tip .ex i{font-style:normal;color:#7CF0A8}.tip button{align-self:flex-start;min-height:56px;padding:4px 18px;border-radius:14px;border:2px solid #7CF0A8;background:#13532F;color:#fff;font-size:22px;font-weight:800}
+.lound{display:inline-block;animation:ld 2.4s infinite}@keyframes ld{0%{transform:scale(.7);opacity:.6}70%{transform:scale(1.35);opacity:1}100%{transform:scale(.7);opacity:.6}}
+.pz{display:inline-block;color:#FFD54A;font-weight:900;padding:0 .18em}.pz.l{color:#FF6B6B}
+.dn{color:#7CC6FF;font-weight:900}
+.src{margin-top:16px;font-size:18px;color:#B8B0E0;line-height:1.6}.src a{color:#9FD0FF}
+/* 句子 */
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.ctl button{min-height:60px;padding:4px 18px;border-radius:16px;border:2px solid #6B5FA8;background:#221A4A;color:#fff;font-size:22px;font-weight:800}.ctl button.on{background:#FFD54A;color:#241A00;border-color:#FFD54A}
+.prog{font-size:22px;color:#7CF0A8;font-weight:900}
+.sl{display:flex;flex-direction:column;gap:12px}
+.sc{border-radius:20px;padding:12px 14px;background:#16113A;border:3px solid #3D3378;display:grid;grid-template-columns:52px 1fr auto;gap:6px 12px;align-items:center}
+.sc.now{border-color:#FFD54A;box-shadow:0 0 0 4px rgba(255,213,74,.35)}.sc .no{font-size:24px;font-weight:900;color:#B8B0E0;text-align:center}.sc .no em{display:block;font-style:normal;font-size:34px}
+.sc .e{font-size:clamp(28px,3.4vh,40px);line-height:1.5}.e .w{border-radius:8px;padding:0 2px;transition:all .15s}.e .w.st{color:#FF8A65;font-weight:700}.e .w.hi{background:#FFD54A;color:#241A00}.e .w.weak{text-decoration:underline wavy #FF5252 3px}
+.sc .z{grid-column:2/3;font-size:22px;color:#C9C2F0}.sc .tp{grid-column:2/3;font-size:21px;color:#FFE9A8}.sc .tp:before{content:'💡 '}
+.sc .bt{grid-row:1/4;grid-column:3;display:flex;flex-direction:column;gap:8px}.sc .bt button{min-width:76px;min-height:60px;border-radius:16px;border:2px solid #7C6CC8;background:#271F58;color:#fff;font-size:26px}
+.sc .bt .rc{background:#7A1F2E;border-color:#FF8A8A}.sc .sb{grid-column:2/3;font-size:22px;font-weight:900}
+.noz .z{display:none}
+/* 第一百一十三次 老師 4：右上角 切換（上：中文；下：無 雙語注音 KK IPA，預設 無）*/
+#rsw{display:flex;align-items:stretch;gap:4px;background:rgba(11,10,36,.92);padding:4px;border-radius:16px;border:2px solid #6B5FA8;margin-left:auto}
+#rsw button{min-height:56px;padding:2px 12px;border-radius:12px;border:2px solid #6B5FA8;background:#221A4A;color:#fff;font-size:22px;font-weight:800;white-space:nowrap}#rsw button.on{background:#FFD54A;color:#241A00;border-color:#FFD54A}
+#rsw .r2{display:flex;gap:4px}
+.e .wl{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:.3em;row-gap:.2em}.e .w{display:inline-flex;flex-direction:column;align-items:center}
+.wzz,.wg{display:none}.wzz{white-space:nowrap}.wg{font:700 .5em/1.2 "Noto Sans TC",sans-serif;color:#A8F0C8;margin-top:.1em}.w.hi .wg{color:#241A00}
+body.wzh .e .wg{display:block}body.mdzh .e .wt,body.mdkk .e .wt,body.mdip .e .wt{display:none}body.mdzh .e .wzz,body.mdkk .e .wzz,body.mdip .e .wzz{display:inline-flex}
+.pn{align-self:flex-start}.zq{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top}.zq>b{font-weight:inherit;white-space:nowrap;padding:0 .02em}
+.zq.v>b{color:#FF7A7A}.zq.nm>b{color:#C00000;background:#FFD400;border-radius:.12em}.zq.x>b{color:#8C92A3}.zq.dg>b{color:#7FE3FF}.zq.apo>b{color:#FF4D4D}.w.hi .zq>b{color:#241A00}
+.zqz{display:flex;gap:.12em;font-size:.52em;margin-top:.12em;min-height:1.4em;align-items:center;line-height:1}
+.zqt{display:inline-flex;align-items:center;justify-content:center;position:relative;min-width:1.3em;height:1.4em;padding:0 .14em;border-radius:.3em;font:900 1em/1 "Noto Sans TC",sans-serif;color:#fff}
+.zqt.c{background:#4A7FB0}.zqt.v{background:#B8504A}.zqt.la{font-family:Andika,sans-serif}.zqt sup{position:absolute;top:.08em;right:.1em;font-size:.56em}.zqt:has(sup){padding-right:.62em;min-width:1.9em}.zqt.st{flex-direction:column;line-height:.86}.zqt.st span{font-size:.66em}
+.zqt i{font-style:normal}.zqt .k,.zqt .p{display:none}body.mdkk .zqt .z,body.mdip .zqt .z{display:none}body.mdkk .zqt .k,body.mdip .zqt .p{display:inline}body.mdkk .zqt.st,body.mdip .zqt.st{flex-direction:row}
+.sc .bt .sp{font-size:18px;font-weight:900}.sc .bt button.on{background:#FFD54A;color:#241A00}.notip .tp{display:none}
+.bd{display:inline-block;padding:2px 12px;border-radius:12px;color:#fff;margin-right:6px}
+/* 錄音 視窗 */
+#ov{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(8,6,28,.95);padding:16px}#ov.on{display:flex}
+#ov .b{max-width:980px;width:100%;text-align:center;font-size:clamp(22px,3vh,30px);line-height:1.5}
+#ov .bg{font-size:clamp(70px,12vh,120px)}#ov h2{margin:6px 0;color:#FFD54A;font-size:clamp(30px,4.6vh,48px)}#ov .e{font-size:clamp(30px,4.4vh,48px);margin:10px 0}
+#ov .e .w.weak{color:#FF6B6B;text-decoration:underline wavy #FF5252 3px}.lv{height:22px;border-radius:12px;background:#2A2260;overflow:hidden;margin:10px auto;max-width:600px}.lv i{display:block;height:100%;width:0;background:linear-gradient(90deg,#39D98A,#FFD54A,#FF6B6B)}
+.three{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}.three div{min-width:170px;padding:10px;border-radius:18px;background:#1C1650;border:3px solid #4B3F8E}.three b{display:block;font-size:48px;color:#FFD54A}.three span{font-size:20px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}.mega{min-height:70px;padding:6px 26px;border-radius:20px;border:0;background:#FFD54A;color:#241A00;font-size:26px;font-weight:900}.mega.g{background:#7CF0A8}.mega.p{background:#B39DFF}
+/* ── 2026-12-17 第一百二十四次：引導式（永遠 只有 一顆 最 大 的 按鈕）── */
+#hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;max-width:1280px;margin:0 auto;padding:8px 14px 0;flex-wrap:wrap}
+#gtop{display:flex;gap:8px;flex-wrap:wrap}#gtop .tb{font-size:22px;padding:4px 14px}
+#ov .e .wl,.gd .e .wl{justify-content:center}
+.mega{position:relative;overflow:hidden;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.gd{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,16px);text-align:center}
+.gd h1{margin:0;font-size:clamp(28px,4.4vh,44px);color:#FFD54A}.gd h2{margin:0;font-size:clamp(28px,4vh,42px);color:#FFD54A}
+.gd p{margin:0;font-size:clamp(22px,2.8vh,28px);line-height:1.5}.gd .row{margin:4px 0}
+.gd .bg{font-size:clamp(64px,10vh,110px);line-height:1.1}
+.gd.mid{min-height:70vh;justify-content:center}
+.gd .ttl{margin:0}.gd .ttl b{font-size:clamp(30px,4.6vh,50px)}
+.rh{font-size:clamp(26px,3.4vh,34px);font-weight:900;color:#fff}
+.stgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;width:100%}
+.sg{border-radius:20px;padding:10px 8px;background:#16113A;border:3px solid #3D3378;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:128px}
+.sg b{font-size:30px;color:#B8B0E0;line-height:1.1}.sg .nm{font-weight:800;font-size:24px}.sg small{font-size:22px;color:#C9C2F0}.sg em{font-style:normal;font-weight:900;font-size:22px}
+.sg.done{border-color:#2E9E62;background:#0F2A1E;cursor:pointer}.sg.done em{color:#7CF0A8}
+.sg.now{border-color:#FFD54A;box-shadow:0 0 0 4px rgba(255,213,74,.35);background:#2A2260}.sg.now em{color:#FFD54A}.sg.now b{color:#FFD54A}
+.sg.lock{opacity:.55}
+.mega.go{min-height:84px;font-size:clamp(30px,4.4vh,42px);padding:8px 44px;animation:gop 1.8s ease-in-out infinite}
+@keyframes gop{0%,100%{box-shadow:0 0 0 0 rgba(255,213,74,.65)}50%{box-shadow:0 0 0 16px rgba(255,213,74,0)}}
+.gd .how{color:#C9C2F0}.gd .nt{color:#FFB4A8}
+.stp{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;min-height:60px}
+.sp{padding:6px 14px;border-radius:999px;border:2px solid #4B3F8E;background:#18123C;color:#9A92C8;font-size:22px;font-weight:800;transition:all .25s;white-space:nowrap}
+.sp.ok{color:#7CF0A8;border-color:#2E9E62}
+.sp.on{background:#FFD54A;color:#241A00;border-color:#FFD54A;font-size:28px;padding:8px 20px;box-shadow:0 0 18px rgba(255,213,74,.7)}
+.stp .ar{font-style:normal;color:#6B5FA8;font-size:22px}
+.stp.big .sp{font-size:26px;padding:10px 18px}.stp.big .sp.on{font-size:34px}
+.lh{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:24px;font-weight:800;color:#C9C2F0;gap:10px}.lh b{color:#fff;font-size:30px}
+.lh .tb.on{background:#FFD54A;color:#241A00;border-color:#FFD54A}
+.dots{display:inline-flex;gap:5px;margin-left:10px;vertical-align:middle}.dots i{width:14px;height:14px;border-radius:50%;background:#3D3378}.dots i.ok{background:#39D98A}.dots i.on{background:#FFD54A;box-shadow:0 0 8px #FFD54A}
+.card{width:100%;border-radius:24px;padding:clamp(10px,2vh,24px) clamp(12px,2vw,28px);background:#16113A;border:3px solid #3D3378;display:flex;flex-direction:column;gap:8px;align-items:center}
+.card .emo{font-size:clamp(38px,6vh,64px);line-height:1}
+.gd .e{font-size:clamp(30px,4.6vh,52px);line-height:1.5}.gd .e .w{cursor:pointer}
+.gd .e .w.weak{color:#FF6B6B}
+.lz{font-size:clamp(22px,2.8vh,30px);color:#C9C2F0}.lt{font-size:clamp(22px,2.6vh,26px);color:#FFE9A8}
+.act{width:100%;min-height:clamp(170px,26vh,260px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.big{font-size:clamp(34px,5.4vh,56px);font-weight:900;color:#fff}.big small{display:block;font-size:24px;color:#C9C2F0;font-weight:700}
+.big.ear span{display:inline-block;animation:ld 1.6s infinite}
+.cd{font-size:clamp(80px,13vh,140px);font-weight:900;color:#FFD54A;line-height:1;animation:cdp .6s ease-out}@keyframes cdp{0%{transform:scale(1.7);opacity:.2}100%{transform:scale(1);opacity:1}}
+.gd .lv{width:100%}
+.gd .sm2{gap:10px}.gd .sm2 .tb{font-size:22px}
+.scr{display:flex;align-items:center;gap:22px;justify-content:center;flex-wrap:wrap}
+.sbig{font-size:clamp(72px,11vh,120px);font-weight:900;line-height:1}.sbig small{font-size:24px;color:#C9C2F0;margin-left:6px;font-weight:700}
+.s2{display:flex;gap:12px;justify-content:center;font-size:24px;flex-wrap:wrap}.s2 span{padding:4px 16px;border-radius:14px;background:#1C1650;border:2px solid #4B3F8E}.s2 b{color:#FFD54A;font-size:30px}
+.fb{font-size:clamp(22px,2.8vh,28px)}.fb .fa i{display:inline-block;font-style:normal;color:#7CC6FF;font-weight:900;font-size:1.3em;animation:fall 1.2s infinite}.fb .fa.up i{animation-name:rise}
+.fb .wv{color:#FF6B6B;font-weight:900}.fb .pzz{display:inline-block;color:#FFD54A;font-weight:900;animation:pzp 1s ease-in-out infinite}
+@keyframes fall{0%{transform:translate(-8px,-10px);opacity:.3}100%{transform:translate(8px,10px);opacity:1}}@keyframes rise{0%{transform:translate(-8px,10px);opacity:.3}100%{transform:translate(8px,-10px);opacity:1}}
+.mega .cdb{position:absolute;left:0;bottom:0;height:9px;width:100%;background:#0E6B3A;transform-origin:left;animation:cdb linear forwards}@keyframes cdb{to{transform:scaleX(0)}}
+body.pzd .cdb{animation-play-state:paused}
+.pgb{height:16px;border-radius:10px;background:#2A2260;overflow:hidden;width:min(600px,90%)}.pgb i{display:block;height:100%;background:#7CF0A8;transform-origin:left;transform:scaleX(0);animation:pgb linear forwards}@keyframes pgb{to{transform:scaleX(1)}}body.pzd .pgb i{animation-play-state:paused}
+.sq{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.sqi{min-width:84px;padding:6px 8px;border-radius:16px;color:#fff;display:flex;flex-direction:column;align-items:center}.sqi i{font-style:normal;font-size:22px;opacity:.9}.sqi b{font-size:34px;line-height:1.1}
+.cmp{display:flex;gap:18px;align-items:center;justify-content:center}.cmp div{min-width:170px;padding:10px 16px;border-radius:20px;background:#1C1650;border:3px solid #4B3F8E}.cmp small{display:block;font-size:22px;color:#C9C2F0}.cmp b{font-size:clamp(56px,9vh,96px);line-height:1.05}.cmp .nw{border-color:#FFD54A}.cmp .ar{font-style:normal;font-size:48px;color:#FFD54A;animation:arx 1s ease-in-out infinite}@keyframes arx{50%{transform:translateX(10px)}}
+/* 一招 的 秒懂 動畫 */
+.tno{font-size:clamp(30px,4.6vh,46px);font-weight:900;color:#FFD54A}.td{max-width:1000px}
+.dnx{display:none}.gd .dnx{display:inline-block;color:#7CC6FF;font-weight:900}
+.dm-pause .pz{font-size:1.5em;animation:pzp 1s ease-in-out infinite}@keyframes pzp{50%{transform:scale(1.45);color:#fff}}
+.dm-stress .w{opacity:.6}.dm-stress .w.st{opacity:1;animation:stpp 1.1s ease-in-out infinite}@keyframes stpp{50%{transform:scale(1.28)}}
+.dm-fall .dnx{font-size:1.5em;animation:fall 1.2s infinite}
+.dm-quote .w.q{background:#4B2E83;border-radius:10px}.dm-quote .w{opacity:.6}.dm-quote .w.q{opacity:1}
+.dm-tail .tl{color:#FFD54A;font-size:1.35em;display:inline-block;font-weight:700;animation:pzp 1s infinite}
+.pick .mega{flex-direction:column;min-height:120px;min-width:300px;font-size:34px}.pick .mega small{font-size:24px;font-weight:700}
+/* ④ 分數：句子 上色（綠 接近 標準／黃 還 可以／紅 波浪 要 再 練）＋分析 卡；📒 我 的 紀錄 */
+.gd .e .w.lvg .wt{border-bottom:5px solid #39D98A}.gd .e .w.lvy .wt{border-bottom:5px solid #FFD54A}
+.lsn.s4 .emo,.lsn.s4 .lz,.lsn.s4 .lt{display:none}.lsn.s4 .card{padding-top:8px;padding-bottom:8px}.lsn.s4 .e{font-size:clamp(28px,4vh,44px)}
+.lsn .act .row{align-items:center}
+/* ④ 分數：分析 卡 比較 高 ➜ 下面 那 一排 按鈕 黏 在 畫面 最 下面（最 大 的 按鈕 永遠 看得到）*/
+.stgs.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* 路線 頁：關卡 多（四年級 7 關）橫 的 iPad 會 排 兩 排 ➜〔▶ 開始〕黏 在 畫面 最 下面，永遠 看得到 */
+.rt>.row{position:sticky;bottom:0;z-index:6;margin:0;padding:8px 0 10px;width:100%;background:linear-gradient(rgba(14,11,42,0),#0E0B2A 30%)}
+.lsn.s4 .lh{display:none}.lsn.s4 #act .rdk{gap:6px;padding:8px 12px}.lsn.s4 #act .rdk-tot b{font-size:64px}
+.lsn.s4 #act>.row:last-child{position:sticky;bottom:0;z-index:6;margin:0;padding:8px 0 10px;width:100%;background:linear-gradient(rgba(14,11,42,0),#0E0B2A 30%)}
+.logv{align-items:stretch}.lgl{display:flex;flex-direction:column;gap:8px;width:100%}
+.lgr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;align-items:center;text-align:left;padding:8px 12px;border-radius:16px;background:#16113A;border:2px solid #3D3378}.lgr.no{opacity:.6}
+.lgno{font-size:28px;color:#B8B0E0;text-align:center;grid-row:1/3}.lge{font-size:26px;line-height:1.35}.lgc{display:flex;gap:8px;flex-wrap:wrap}
+.lgb{min-height:56px;padding:2px 6px 2px 12px;border-radius:14px;border:3px solid;background:#0E0B2A;color:#fff;font-size:22px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.lgb b{padding:2px 10px;border-radius:10px;font-size:26px}
+.lg0{font-size:22px;color:#9A92C8}
+#ov{overflow:auto;align-items:flex-start}#ov .b{margin:auto}

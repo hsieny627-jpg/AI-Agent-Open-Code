@@ -50,7 +50,8 @@ function cssFrom(src, pre) {
 }
 const js = `
 var WREV=(function(){var S={my:0,it:[],k:-1,heard:[],ed:[],zd:[],cur:-1,host:null};
- function fast(){return !!window.__WRVFAST}
+ function fast(){return !!(window.__WRVFAST||window.__L3FAST)}
+ function dots(k){var c=card(k);if(!c)return;var d=c.querySelectorAll('.l3d i'),n=Math.min(3,S.ed[k]||0);for(var i=0;i<d.length;i++)d[i].className=i<n?'on':'';var D=c.querySelector('.l3d');if(D)D.className='l3d'+(n>=3?' ok':'')}
  function zh(t,cb){var done=false,f=function(){if(done)return;done=true;cb()};t=String(t||'').replace(/^整句：/,'').replace(/[\\s　]+/g,'');
    var est=fast()?200:Math.max(2200,600+t.length*330);setTimeout(f,est+(fast()?0:2500));
    if(fast()||!window.speechSynthesis||!window.SpeechSynthesisUtterance){setTimeout(f,fast()?200:est);return}
@@ -58,7 +59,7 @@ var WREV=(function(){var S={my:0,it:[],k:-1,heard:[],ed:[],zd:[],cur:-1,host:nul
      u.lang='zh-TW';if(v)u.voice=v;u.rate=.9;u.onend=f;u.onerror=f;speechSynthesis.speak(u)}catch(e){setTimeout(f,est)}}
  function card(k){return S.host.querySelector('.wrc[data-k="'+k+'"]')}
  function bar(){var n=S.heard.filter(Boolean).length,N=S.it.length,L=S.host.querySelector('.wrlk');if(!L)return;var bi=L.querySelector('.wrbar i');if(bi)bi.style.width=(N?n/N*100:100)+'%';
-   var open=n>=N;L.classList.toggle('open',open);L.querySelector('.wrm').textContent=!N?'🎉 全部 答對！':open?'✅ 全部 聽完 了！可以 按 下面 的 按鈕':'🔒 不用 按，它 會 自己 一張 一張 唸；每 一張 英文＋中文 都 唸完 ＝ ✔（'+n+' ／ '+N+'）';
+   var open=n>=N;L.setAttribute('data-left',N-n);L.classList.toggle('open',open);L.querySelector('.wrm').textContent=!N?'🎉 全部 答對！':open?'✅ 全部 聽完 了！可以 按 下面 的 按鈕':'🎧 每 一題 聽 3 次 ➜ 才能 再 一次（還 剩 '+(N-n)+' 題）';
    [].forEach.call(L.querySelectorAll('button'),function(b){b.disabled=!open});nx(open)}
  /* 2026-11-17 第五十八次 第 11 點（老師：學生 做完 不 知道 現在 要 做 什麼）：最 上面 一條 秒懂 步驟（現在 這 一步 金色 會 動＋👈；做完 ＝ 綠色 ✔）*/
  function nx(open){var X=S.host&&S.host.querySelector('.wrnx');if(!X)return;var a=X.querySelectorAll('.ns');if(!a.length)return;a[0].className='ns '+(open?'ok':'now');a[0].querySelector('b').textContent=open?'✔':'1';
@@ -67,19 +68,24 @@ var WREV=(function(){var S={my:0,it:[],k:-1,heard:[],ed:[],zd:[],cur:-1,host:nul
    try{c.scrollIntoView({behavior:fast()?'auto':'smooth',block:'center'})}catch(e){}
    var p=c.querySelector('.wrp'),b=c.querySelector('.wrb'),z=c.querySelector('.wrz');p.classList.add('spk');b.classList.add('spk');
    /* 2026-11-04 第四十四次 第 2-(2) 點（iPad 唸到 一半 卡住）：英文 也 有 保險 計時（20 秒 沒 唸完 ＝ 接 下去）*/
-   var en=function(d){var ok=0,g=function(){if(ok)return;ok=1;clearTimeout(w);d()},w=setTimeout(function(){if(my===S.my){try{if(typeof stopSay==='function')stopSay()}catch(e){}g()}},fast()?1500:20000);if(fast()){setTimeout(g,200);return}try{it.en(g)}catch(e){setTimeout(g,800)}};
+   var en=function(d){var ok=0,g=function(){if(ok)return;ok=1;clearTimeout(w);d()},w=setTimeout(function(){if(my===S.my){try{if(typeof stopSay==='function')stopSay()}catch(e){}g()}},fast()?1500:20000);if(fast()){setTimeout(g,window.__L3FAST?50:200);return}try{it.en(g)}catch(e){setTimeout(g,800)}};
    /* 2026-11-17 第五十八次 第 11 點（400 班：「我 已經 按 喇叭 聽完 全部 錯題，為什麼 還 不能 解鎖？」）：以前 按 下一張 的 🔊 ＝ 打斷 上一張 ➜ 上一張 唸到 一半 不算。
       現在 英文、中文 分開 記：唸完 英文 就 記 英文（被 打斷 也 留著），下次 只 要 補 中文；正在 唸 的 那一張 再 按 ＝ 不 重來 */
-   S.cur=k;var zz=function(){z.classList.add('spk');setTimeout(function(){if(my!==S.my)return;zh(it.zh,function(){if(my!==S.my)return;S.zd[k]=1;z.classList.remove('spk');p.classList.remove('spk');c.classList.remove('on');c.classList.add('done');S.heard[k]=1;S.cur=-1;bar();setTimeout(cb,fast()?50:600)})},fast()?50:350)};
-   if(S.ed[k]){b.classList.remove('spk');zz();return}
-   en(function(){if(my!==S.my)return;S.ed[k]=1;b.classList.remove('spk');zz()})}
+   /* 2026-12-17 第一百二十四次：英文 完整 唸 3 次（第 1 次 後面 接 中文 1 次）才 ✔；每 唸完 一次 亮 一顆 燈；被 打斷 的 那 一次 不算，已經 亮 的 燈 留著 */
+   S.cur=k;var fin=function(){p.classList.remove('spk');b.classList.remove('spk');z.classList.remove('spk');c.classList.remove('on');c.classList.add('done');S.heard[k]=1;S.cur=-1;bar();setTimeout(cb,fast()?30:600)};
+   var step=function(){if(my!==S.my)return;var e=S.ed[k]||0;
+     if(e>=1&&!S.zd[k]){b.classList.remove('spk');z.classList.add('spk');setTimeout(function(){if(my!==S.my)return;zh(it.zh,function(){if(my!==S.my)return;S.zd[k]=1;z.classList.remove('spk');step()})},fast()?20:350);return}
+     if(e>=3){fin();return}
+     b.classList.add('spk');setTimeout(function(){if(my!==S.my)return;en(function(){if(my!==S.my)return;S.ed[k]=(S.ed[k]||0)+1;dots(k);bar();step()})},e?(fast()?10:500):0)};
+   if(S.heard[k]){b.classList.add('spk');en(function(){if(my!==S.my)return;fin()});return}
+   step()}
  function auto(k,my){if(my!==S.my)return;var N=S.it.length,j=-1;for(var i=0;i<N;i++){var x=(k+i)%N;if(!S.heard[x]){j=x;break}}if(j<0)return;play(j,my,function(){auto(j+1,my)})}
  function stopAll(){S.my++;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(typeof stopSay==='function')stopSay()}catch(e){}
    if(S.host)[].forEach.call(S.host.querySelectorAll('.spk'),function(x){x.classList.remove('spk')})}
  function run(host,items,btns){stopAll();S.host=host;S.it=items||[];S.heard=S.it.map(function(){return 0});S.ed=[];S.zd=[];S.cur=-1;var N=S.it.length;
-   var h=N?'<div class="wrv"><div class="wrt">📒 錯題 總複習：這一次 答錯 的 '+N+' 題</div><div class="wrs">👂 聽 英文 ➜ 聽 中文 ➜ 看 圖 ➜ 記住 它！（每一題 都 可以 按〔🔊〕再 聽）</div>'+
-     S.it.map(function(it,k){return '<div class="wrc" data-k="'+k+'"><div class="wrh"><span>'+it.head+'</span><span class="wrok">✔ 聽完</span><button class="wrp" data-wrp="'+k+'" aria-label="再聽">🔊</button></div><div class="wrb">'+it.body+'</div><div class="wrz keepsp">'+esc0((window.ZSP?ZSP:String)(String(it.zh||'').replace(/^整句：/,'')))+'</div></div>'}).join('')+'</div>':'';
-   var lv=window.WRNX==='live',st=[[N?'👂 聽 錯題（它 會 自己 唸，<u>不用 按</u>）':'🎉 全部 答對，不用 聽 錯題'],lv?['👀 抬頭 看 大螢幕，等 老師 說 下一步']:['🔁 再 挑戰 一次，或 🎮 回 大廳']];
+   var h=N?'<div class="wrv"><div class="wrt">📒 錯題 總複習：這一次 答錯 的 '+N+' 題</div><div class="wrs">👂 聽 英文 ➜ 聽 中文 ➜ 看 圖 ➜ 記住 它！（每 一題 英文 聽 3 次；也 可以 自己 按〔🔊〕）</div>'+
+     S.it.map(function(it,k){return '<div class="wrc" data-k="'+k+'"><div class="wrh"><span>'+it.head+'</span><span class="wrok">✔ 聽完</span><span class="l3d" aria-label="聽 3 次"><i></i><i></i><i></i></span><button class="wrp" data-wrp="'+k+'" aria-label="再聽">🔊</button></div><div class="wrb">'+it.body+'</div><div class="wrz keepsp">'+esc0((window.ZSP?ZSP:String)(String(it.zh||'').replace(/^整句：/,'')))+'</div></div>'}).join('')+'</div>':'';
+   var lv=window.WRNX==='live',st=[[N?'👂 聽 錯題：每 一題 3 次（它 會 自己 唸，<u>不用 按</u>）':'🎉 全部 答對，不用 聽 錯題'],lv?['👀 抬頭 看 大螢幕，等 老師 說 下一步']:['🔁 再 挑戰 一次，或 🎮 回 大廳']];
    var gd='<div class="wrnx"><div class="nt">✅ 做完 了！現在 照 這 '+st.length+' 步 做：</div>'+st.map(function(x,i){return '<div class="ns"><b>'+(i+1)+'</b><span>'+x[0]+'</span><span class="fg">👈</span></div>'}).join('')+'</div>';
    var gx=document.createElement('div');gx.innerHTML=gd;host.insertBefore(gx.firstChild,host.firstChild);var box=document.createElement('div');box.innerHTML=h+'<div class="wrlk"><div class="wrm"></div>'+(N?'<div class="wrbar"><i></i></div>':'')+btns+'</div>';host.appendChild(box);
    /* 卡片 裡 原本 答錯頁 的 id（#gls、#ltr…）會 重複 ➜ 先 只 留 這一張 的，畫完（post）就 拿掉 */
@@ -88,6 +94,7 @@ var WREV=(function(){var S={my:0,it:[],k:-1,heard:[],ed:[],zd:[],cur:-1,host:nul
  function esc0(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wrp]');if(!b||!S.host)return;var k=+b.getAttribute('data-wrp');if(k===S.cur)return;stopAll();var my=S.my;
    play(k,my,function(){auto(k+1,my)})});
+ document.addEventListener('visibilitychange',function(){if(!S.host||!S.it.length||!document.body.contains(S.host))return;if(document.hidden){stopAll();S.cur=-1}else if(S.heard.filter(Boolean).length<S.it.length){var my=S.my;setTimeout(function(){auto(0,my)},300)}});
  return {run:run,stop:stopAll,_s:S}})();
 `;
-module.exports = { css, js, cssFrom };
+module.exports = { css: css + require('./_l3.js').css, js, cssFrom };

@@ -1,6 +1,6 @@
 /* reading/_verify_116.js — 第一百一十六次：朗讀 教師 版〔🔍〕很 小 很 淡（看得到 的 圓 ≦ 16px、底 透明度 ≦ .2）＋點〔🔍〕秒懂 頁 真的 唸 單字
  * （每 一個 字 都 點：有 錄音 ＝ 播 au/w/字.mp3、沒有 ＝ 瀏覽器 美式 語音 en-US）。三年級／四年級 ✕ 3 種 螢幕，只 印 失敗。 */
-const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), path = require('path'), fs = require('fs');
 (async () => { const b = await chromium.launch(), F = []; let n = 0; const ok = (c, m) => { n++; if (!c) F.push(m); };
   for (const vp of [[1024, 768], [820, 1180], [1920, 1080]]) for (const g of [3, 4]) {
     const T = vp.join('x') + ' ' + g + '年級：', p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }), er = []; p.on('pageerror', e => er.push(e.message));

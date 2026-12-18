@@ -136,8 +136,14 @@ function build(g) {
     '<script>try{if(window.__DROPEN||+localStorage.getItem("t25ok")>Date.now())document.getElementById("goW").style.display=""}catch(e){}</script>';
   if (h.indexOf('<button class="big b4" id="goR" hidden></button>') < 0) throw new Error('大廳 版面 改了');
   h = h.replace('<button class="big b4" id="goR" hidden></button>', BT + '<button class="big b4" id="goR" hidden></button>');
+  /* 2026-12-17 第一百二十四次：🗺 任務 地圖（_map124.js）＋一班 一班 開 的 鎖（_gate.js，大廳 不 鎖，只 提供 DRG）；登入 不用 密碼（SCNOPW，跟 Review 2 一樣）*/
+  if (h.indexOf('</body>') < 0 || h.indexOf('</head>') < 0) throw new Error('大廳 版面 改了');
+  h = h.replace('</head>', () => '<script>window.SCNOPW=1</script>' + (/live\/fb\.js/.test(h) ? '' : '<script src="' + pre + '../live/fb.js"></script>') + require('./_gate.js').tag(0) + '</head>');
+  h = h.replace('</body>', () => '<script>window.DRMAP=' + J({ PRE: pre, G: g }) + ';\n' + fs.readFileSync(path.join(__dirname, '_map124.js'), 'utf8') + '</script></body>');
   fs.writeFileSync(ip, h);
   console.log('dream g' + g + ' ok：動畫 ' + S.length + ' 頁（學生 ' + STU.length + '）、題庫 ' + Object.keys(Q).map(k => k + Q[k].length).join(' ') + '、語音 ' + r.say);
 }
 build(4); build(3);
 require('./_write_build.js');
+require('./_how_build.js');
+require('./_teacher_build.js');

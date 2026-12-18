@@ -1,5 +1,40 @@
 # 成績紀錄（score/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-17 第一百二十四次：🎧 錯題聽 3 次才能再一次（`_l3.js`）
+
+老師：「所有學習遊戲（包括現場任務）每一回作答結束之後，錯題分析頁面：每一題至少聆聽 3 次正確答案的英語標準發音，用心聆聽完成，才能解鎖〔再一次〕的按鈕。」
+範圍 ＝ **一回做完以後的錯題整理頁**（不是每一題的綠底答錯頁）。`_calc.js`、`_server.js` 沒改 ＝ **不用重新部署**。
+
+**共用引擎 `score/_l3.js`**（`require` 得到 `.js`、`.css` 兩個字串；網頁裡 ＝ `L3`）：
+`L3.run({host, items:[{el｜html, say(done), ms, btn}], lock:[按鈕], lockSel, hold, tip, reopen, noteBefore, stop, onOpen})`、`L3.stop(silent)`、`L3.tap(k)`、`L3._s()`（量測用）。
+- 自動一題一題播：每題正確答案的英文**從頭唸到尾 3 次**（中間停 0.5 秒），每題 3 顆燈 `.l3d`（唸完一次亮一顆）；學生按那一題的〔🔊〕也算（唸到尾才算）。
+- 全部 3 顆燈 ➜ 解鎖（按鈕拿掉 `disabled`／`.l3lk`）。沒有答錯 ＝ 不鎖。鎖住時按鈕旁邊大字 `.l3n`（≧ 22px）「🎧 每 一題 聽 3 次 ➜ 才能 再 一次（還 剩 N 題）」＋進度條。
+- 不會卡死：每一次唸都有保險計時（`ms`）；網頁切到背景 ＝ 暫停。量測旗標 `window.__L3FAST`（每一次 ≈ 0.05 秒、不真的唸）。
+- 用每一個引擎**自己的**唸法（預錄美式語音檔）；`_l3.js` 自己不唸。
+
+| 引擎（改哪裡） | 接在哪一頁 | 鎖哪些按鈕 | 沒鎖的 |
+|---|---|---|---|
+| `score/_wrev.js`（📒 錯題 總複習：三、四年級 25／50 題、25 題 闖關、期末）| 每一張錯題卡：英文 3 次（中文只在第 1 次英文後唸 1 次）＋3 顆燈 | 原本就鎖的那幾顆（聽完才解鎖）| — |
+| `g3mid/_build.js` | 一般遊戲 `end()`；兩人一台結束頁（兩個人的錯題）| `#again`；兩人 `#duore` | `#tolob` 回大廳 |
+| `midterm/_build.js` | 一般遊戲 `fin()`；兩人一台結束頁 | `[data-x="again"]`；`#duore` | 回大廳 |
+| `sentences/_shared.js` `missAll()`（教學網站 遊戲／暖身題／📝 複習題 5 題／Review 1 頁〔📝 複習〕、G3、g34、review1 遊戲 22、在家複習）| 答錯整理 | `#retry,#again,#tqAgain,#rvAgain,[data-sca="again"]`（後來才畫出來的也鎖；按了 ＝ 提示＋回去聽）| 〔✅ 我都弄懂了〕`#mAllOk`、下一個分頁、回大廳 |
+| `lesson/_page.html`＋`_lib.js`（g3l34、g4l34、g3l3＋b1～b6、g4l3、review2、dream 的 25 題／10 題）| `end()` 錯題清單 | `#again` | 回大廳 |
+| `words/_qz.js`（單字卡〔📝 隨堂 練習〕）| 完成頁（有答錯）這個字 3 次 | `#wqA` | `#wqX` 回到字卡 |
+| `phonics/_games.js`（🎮 遊戲場、🏁 CVC 25、A～Z 聲音…）| 📒 錯題 再 聽 | 整排 `#endRow`（再玩、換遊戲：第四十九次起本來就一起藏）| — |
+| `phonics/_map_games.js`（🗺️ 拼音 地圖、44 音、階段 試煉、25 題）| 錯題清單 | `#endB`（再一次、回去：原本就一起藏）| — |
+| `spell/_build.js` | `review()` 錯題 總複習 | `#again`（`#back` 照原本）| — |
+| `review2/_secret.js`（🧩 句子 的 秘密 11 遊戲；現場任務 `_ss_live.js` 同一份）| 結束頁 `.wl` | `#again` | `#tohub` |
+| `fun/_build.js`（🏰 守城、🎣 釣魚；現在下架中）| `finish()` 新增錯題清單 | `#again` | 回首頁 |
+| `vs/_vs.js`（⚔️ 左右 對戰）| 結束頁：左右兩邊各自的錯題，一題 3 次＋燈 | **不鎖**（平板沒有〔再一次〕，下一場是老師大螢幕開的）| — |
+| ⚡ 現場任務 | 平板跑的就是上面各引擎的頁（`?live=`）➜ 自動有；`live/_lb.js` `LB.auto` 等〔再一次〕解鎖才出現 ＝ **本班即時排行榜在聽完 3 次以後才出來** | 同各引擎 | — |
+
+**不適用（沒有接）**：`hope/` 問卷、🃏 記憶配對（沒有答錯的句子）、短文／作品（review2 story、dream write）、`review2/_test.js` 前後測、`dream/test.html`、`words/_build_quiz.js` 暖身猜猜看（不記成績的單字頁）、🔠 A～Z 依序 背寫（沒有〔再一次〕）、map2／map3「你來拼」（沒有一回結束頁）、🏆 經典搶答平板（`live/_stu_rt.js`：老師控制、沒有〔再一次〕）、`reading/`。
+**沒接、等老師決定**：⚡ 等人小遊戲 `live/_mini.js`（9 秒自動下一回、平板不出聲的規則、沒有句子語音）。
+
+**量測**：`NODE_PATH=/opt/node22/lib/node_modules node score/_verify_l3.js`（案例表 `score/_verify_l3_cases.js`；1180×820、820×1180；有答錯：3 顆燈、鎖住、提示 ≧ 22px 不超出、手動 🔊 算、`__L3FAST` 自動解鎖；沒答錯：不鎖；擋掉全部網路；一次跑完要 5 分鐘以上 ➜ 可以 `ONLY=lesson,phonics` 分批）。⚔️ 在 `vs/_verify_99.js`。
+量測用的掛鉤：`__SSG`（review2/_secret.js）、`__L34`、`__phC`、`__phStg`、`__SPL`。案例 `ow0` ＝ `midterm/fin.html` 用假題目時 `.wrc` 寬 1233px，改以前（HEAD）就這樣。
+⚠ **build**：`sentences/_build.js`、`G3 - L1 + L2/_build.js`、`score/_build.js` 會重做 `teacher/index.html`、`Code.gs`——這次只跑各自的 `_build_cards／_quiz／_games／_review`。單字卡隨堂練習 ＝ `node "G3 - L1 + L2/_build_words.js"`。
+
 
 ## 2026-12-17 第一百二十二次：〔🏅 比賽 練習〕秒懂化
 

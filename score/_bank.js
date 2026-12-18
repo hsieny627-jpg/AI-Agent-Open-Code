@@ -136,6 +136,9 @@ Object.keys(SITES).forEach(dir => {
 if (fs.existsSync(path.join(__dirname, '..', 'fun', '_pool.json'))) { const FP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fun', '_pool.json'), 'utf8'));
   [3, 4].forEach(g => [['fun-castle', '🏰 守城 大作戰（在家）'], ['fun-fish', '🎣 英文 釣魚 大賽（在家）']].forEach(x => put('g' + g + 'gm_' + x[0], { name: x[1], qs: (FP[g] || []).map(q => ({ k: 'g', kn: '🎮 遊戲', q: txt(q.q), o: q.o.map(y => txt(String(y))), h: '', ae: q.ae || '', ag: q.ag || [], az: q.az || '', au: q.au || '' })) }))); }
 /* 💼 職業單字（English-Jobs-New，2026-10-09 E 使用者第 4 點）：三、四年級共用 ➜ g*gm_job-遊戲；題庫由 score/_jobs_bank.js 從那一頁讀出來 */
+/* 2026-12-17 第一百二十四次：職業單字網站 新 的 ⚡ 圖鑑 挑戰（quiz.html，g*gm_job-qz1～5）＋🌟 代表 人物 閱讀 測驗（heroes.html，g*gm_job-h-人物）。
+ * 來源 ＝ English-Jobs-New/evidence/quiz_bank.json、heroes_bank.json ➜ 抄 成 score/_jobs_bank2.json（那邊 改 題目 ＝ 重抄 一次）*/
+if (fs.existsSync(path.join(__dirname, '_jobs_bank2.json'))) { const J2 = JSON.parse(fs.readFileSync(path.join(__dirname, '_jobs_bank2.json'), 'utf8')); Object.keys(J2).forEach(k => put(k, { name: J2[k].name, qs: J2[k].qs })); }
 if (fs.existsSync(path.join(__dirname, '_jobs_bank.json'))) {
   const JB = JSON.parse(fs.readFileSync(path.join(__dirname, '_jobs_bank.json'), 'utf8'));
   Object.keys(JB).forEach(id => put('g*gm_job-' + id, { name: '💼 職業單字｜' + JB[id].name, qs: JB[id].qs }));

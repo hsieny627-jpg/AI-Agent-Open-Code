@@ -10,7 +10,8 @@ JOB = {'programmer': [12899156, 4974912], 'game designer': [3862372, 340152], 'p
        'hairdresser': [7755222, 3356170], 'kindergarten teacher': [8422205, 8364069], 'firefighter': [2030190, 3013676], 'architect': [17077378, 9618455],
        'coach': [6767216, 6767248], 'writer': [3278767, 6653908], 'lawyer': [34817105, 34078755], 'photographer': [18325094, 18605576],
        'florist': [5413724, 3933005], 'flight attendant': [20060357], 'farmer': [4975359, 4975386]}
-PL = {'office': 40325299, 'library': 7244565, 'pharmacy': 14797864, 'zoo': 6796845, 'salon': 7750124, 'kinder': 8088099, 'city': 2815184,
+PL = {'office': 1170412,   # 2026-12-17 第一百二十四次 老師：辦公室 照片 不 滿意 ➜ 換（原本 40325299）
+       'library': 7244565, 'pharmacy': 14797864, 'zoo': 6796845, 'salon': 7750124, 'kinder': 8088099, 'city': 2815184,
       'court': 14766052, 'flower': 25945747, 'plane': 23848586, 'farm': 4386733}
 def get(n): return Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request('https://images.pexels.com/photos/%d/pexels-photo-%d.jpeg?auto=compress&w=1600' % (n, n), headers={'User-Agent': 'curl/8.5.0'}), timeout=60).read())).convert('RGB')
 def crop(im, W, H):

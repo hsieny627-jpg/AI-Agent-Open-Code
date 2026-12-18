@@ -71,12 +71,12 @@ const CSS = R.CSS + `
 .ssay{font-size:clamp(30px,5.2vh,52px)!important;text-align:center;line-height:1.25}
 .story{font-size:clamp(24px,3.4vh,34px)}
 `;
-const LOCK = (/<script id="drhide">[\s\S]*?<\/script>/.exec(fs.readFileSync(path.join(__dirname, 'write.html'), 'utf8')) || [''])[0];   /* 夢想 先 藏（教案 比賽）：跟 write.html 同 一把 鎖 */
+const LOCK = require('./_write_build.js').DRLOCK;   /* 第一百二十四次：跟 write.html 同 一把 鎖（一班 一班 開，_gate.js）*/ if (!LOCK) die('沒有 鎖');   /* 夢想 先 藏（教案 比賽）：跟 write.html 同 一把 鎖 */
 const SCORE = require('../score/_client.js').home(0, '../', 'school');
 let H = R.test;
 const hsub = (a, b) => { if (H.indexOf(a) < 0) die('樣板 找不到：' + a.slice(0, 70)); H = H.split(a).join(typeof b === 'function' ? b() : b); };
 hsub('<style>${CSS}</style>'.replace('${CSS}', R.CSS), () => '<style>' + CSS + '</style><style>@font-face{font-family:Andika;src:url(../words/fonts/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}</style>' + LOCK);
-hsub('<script>window.SCNOPW=1</script>' + R.SCORE, () => SCORE);
+hsub('<script>window.SCNOPW=1</script>' + R.SCORE, () => '<script>window.SCNOPW=1</script>' + SCORE);   /* 第一百二十四次（老師）：夢想 全部 不用 密碼 */
 H = H.replace(/<script>\/\* review2\/_fastin\.js[\s\S]*?<\/script>\n/, ''); if (H.indexOf('_fastin') >= 0) die('fastin 沒 拿掉');
 hsub('<script src="st/aud.js"></script>', '<script src="audio/aud.js"></script><script src="taud/aud.js"></script>');
 hsub('<title>四年級 Review 2｜前測／後測＋英文 心情 問卷</title>', '<title>🌟 我 的 夢想｜前測／後測＋英文 心情 問卷</title>');
