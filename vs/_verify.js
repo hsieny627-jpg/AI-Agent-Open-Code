@@ -351,6 +351,9 @@ async function hwTest(br, vp, room, tp) { const tag = vp.join('×') + ' ' + room
   /* 2026-12-18：VSPROG=1 ＝ 每 一段 量 完 在 stderr 印「第 幾 段、花 幾 秒」（整支 要 跑 很久，用 這個 看 是 哪 一段 慢；不 影響 量測 結果）*/
   if (process.env.VSPROG) { const T0 = Date.now(); let k = 0; const wrap = (nm, f) => async (...a) => { const t = Date.now(); try { return await f(...a); } finally { console.error('[' + (++k) + '] ' + nm + ' ' + a.slice(1).map(x => JSON.stringify(x)).join(' ') + '：' + Math.round((Date.now() - t) / 1000) + ' 秒（累計 ' + Math.round((Date.now() - T0) / 1000) + ' 秒、' + n + ' 項、' + E.length + ' 失敗）'); } };
     tablet = wrap('tablet', tablet); loginTest = wrap('loginTest', loginTest); host = wrap('host', host); l3bTest = wrap('l3bTest', l3bTest); listenTest = wrap('listenTest', listenTest); dragTest = wrap('dragTest', dragTest); hwTest = wrap('hwTest', hwTest); }
+  /* 第一百二十八次：VSPART=0/4 ＝ 整支 約 100 段 分 成 4 份、只 跑 第 0 份（0～3 各 跑 一次 ＝ 全部 量 過；一份 一份 跑 才 不會 超過 時間 上限）。每 一段 都 是 自己 開 新 的 分頁，互相 不 影響 */
+  if (process.env.VSPART) { const [pk, pn] = process.env.VSPART.split('/').map(Number); let pi = 0; const part = f => async (...a) => (pi++ % pn === pk ? f(...a) : undefined);
+    tablet = part(tablet); loginTest = part(loginTest); host = part(host); l3bTest = part(l3bTest); listenTest = part(listenTest); dragTest = part(dragTest); hwTest = part(hwTest); }
   const ONLY = process.env.VSONLY;   /* VSONLY=phaz ＝ 只 量 字母 的 聲音 主題 */
   if (!ONLY) {
   for (const vp of [[1024, 768], [768, 1024], [1920, 1080]]) for (const vm of ['e', 'c']) await tablet(br, vp, vp[0] === 768 && vm !== 'e' ? '0402' : '0304', vm);

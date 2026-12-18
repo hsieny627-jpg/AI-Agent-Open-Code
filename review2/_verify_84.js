@@ -20,6 +20,7 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     const ctx = await b.newContext({ viewport: { width: W, height: H } });
     await ctx.route('**/*', r => /score\/url\.js|live\/fb\.js|googleapis|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
     await ctx.addInitScript("addEventListener('DOMContentLoaded', " + FAKE.toString() + ")");
+    await ctx.addInitScript(() => { window.__R2OPEN = 1; window.R2MODE = 'pp'; window.__R2ANIOK = 1; window.__R2MOK = 1; });   /* 第一百二十八次：這 支 量 的 是「開 前後測 的 班」（第一百一十六次 一班 一班 開 以後，沒 設 ＝ 前測 整個 關掉 ➜ #r2pre84 不 出現 ➜ 當掉）*/
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     const fake = () => p.evaluate('(' + FAKE.toString() + ')()');
     const toEnd = async () => { for (let k = 0; k < 40; k++) { if (await p.evaluate(() => !!document.querySelector('#done.on'))) return; const x = await p.evaluate(() => ITEMS[T.ii]);
