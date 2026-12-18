@@ -101,6 +101,9 @@ const prog = m => { if (process.env.LOG) require('fs').appendFileSync(process.en
     const nw = await p.evaluate(() => document.querySelectorAll('#wl div').length); ok(nw === 7, tag + ' 錯題 數 應該 7：' + nw);
     ok(await p.isDisabled('#again'), tag + ' 錯題 還 沒 聽 就 能 再 玩');
     for (let k = 0; k < nw; k++) { await p.evaluate(k => document.querySelector('#wl div[data-k="' + k + '"] button').click(), k); await p.waitForTimeout(300); }
+    /* 2026-12-17 第一百二十四次：每 一題 要 聽 3 次（●●●，score/_l3.js）才 解鎖 ➜ 量測 用 __L3FAST 快轉 */
+    ok(await p.evaluate(() => { const d = document.querySelectorAll('#end .l3d'); return d.length >= 7 && [].every.call(d, x => x.children.length === 3); }), tag + ' 錯題 每 一題 沒有 3 顆 燈');
+    await p.evaluate(() => { window.__L3FAST = 1; }); await p.waitForFunction(() => !document.querySelector('#again').disabled && document.querySelectorAll('#end .l3d i:not(.on)').length === 0, null, { timeout: 60000 }).catch(() => {});
     ok(!(await p.isDisabled('#again')), tag + ' 錯題 都 聽完 還是 不能 再 玩');
     errs.forEach(e => ok(0, tag + ' 程式 錯誤：' + e));
     await p.close();

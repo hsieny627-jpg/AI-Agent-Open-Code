@@ -43,7 +43,11 @@ const JS = function (LIST, ME) {
     var close = function () { box.remove(); };
     (function one() {
       if (k >= 2) { box.innerHTML = '<div class="qc"><h2>📝 隨堂練習 完成！</h2><div class="qa">' + (right === 2 ? '🌟 全部 答對！' : '答對 ' + right + ' ／ 2 題') + '</div><div class="qn"><button id="wqA">🔁 再 練 一次</button><button id="wqX">✖ 回到 字卡</button></div></div>';
-        box.querySelector('#wqA').onclick = function () { k = 0; right = 0; one(); }; box.querySelector('#wqX').onclick = close; return; }
+        box.querySelector('#wqA').onclick = function () { if (typeof L3 !== 'undefined') L3.stop(1); k = 0; right = 0; one(); }; box.querySelector('#wqX').onclick = function () { if (typeof L3 !== 'undefined') L3.stop(); close(); };
+        /* 2026-12-17 第一百二十四次：有 答錯 ＝ 這 個 字 聽 3 次 才能〔🔁 再 練 一次〕（score/_l3.js）*/
+        if (right < 2 && typeof L3 !== 'undefined') { var lh = document.createElement('div'); lh.className = 'l3box'; var qn2 = box.querySelector('.qn'); qn2.parentNode.insertBefore(lh, qn2);
+          L3.run({ host: lh, items: [{ html: '✅ <b style="font-family:Andika,inherit">' + esc(W.f) + '</b> ＝ ' + esc(W.zh), ms: 8000, say: function (d) { sayMe(); try { whenDone(d); } catch (e) {} } }], lock: [box.querySelector('#wqA')], noteBefore: qn2, stop: function () { try { s3++; speechSynthesis.cancel(); } catch (e) {} } }); }
+        return; }
       var zh = k === 0, ds = near(), o = shuf([W].concat(ds)), a = o.indexOf(W), tries = 0, first = true;
       box.innerHTML = '<div class="qc"><button class="qxx" id="wqXX" aria-label="離開">✖</button><h2>📝 隨堂練習 ' + (k + 1) + ' ／ 2</h2>' +
         (zh ? '<div class="qa">🔊 聽 一聽：<button class="qsp" id="wqS" type="button">🔊</button> 是 什麼 意思？</div>' : '<div class="qa">👆 點 出「<b>' + esc(W.zh) + '</b>」的 英文</div>') +
@@ -57,4 +61,5 @@ const JS = function (LIST, ME) {
         tries++; first = false; if (tries >= 2) { box.querySelectorAll('.qo button')[a].classList.add('ok'); msg('💡 答案：' + W.f + ' ＝ ' + W.zh + '，跟著 唸 一次', 'no'); qn.hidden = false; sayMe(); } else msg('❌ 再 想 一次', 'no'); }; });
     })(); });
 };
-module.exports = { CSS, html: (list, me) => '<script>/* 📝 words/_qz.js */(' + JS.toString() + ')(' + JSON.stringify(list) + ',' + JSON.stringify(me) + ');</script>' };
+const L3 = require('../score/_l3.js');
+module.exports = { CSS: CSS + L3.css, html: (list, me) => '<script>' + L3.js + '</script><script>/* 📝 words/_qz.js */(' + JS.toString() + ')(' + JSON.stringify(list) + ',' + JSON.stringify(me) + ');</script>' };

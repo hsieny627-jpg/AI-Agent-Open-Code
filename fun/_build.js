@@ -113,12 +113,16 @@ function showFix(q,done){tPause();var o=$('#fb');o.innerHTML='<div class="fbb"><
   var go=function(){var b=$('#fbn');if(!b)return;b.hidden=false;b.onclick=function(){o.classList.remove('on');tGo();done()}};play(q.au,function(){setTimeout(go,300)});if(!q.au)setTimeout(go,1200)}
 function finish(){if(!R||R.over)return;R.over=1;tPause();GM.stop&&GM.stop();rec();var s=GM.sum();
   $('#play').hidden=true;$('#endv').hidden=false;$('#end').innerHTML='<div class="big" style="font-size:90px">'+s.ic+'</div><h2>'+s.t+'</h2><div class="st">✅ 答對 '+R.ok+' 題 ／ '+R.n+' 題　⭐ '+R.sc+' 分</div>'+(s.h||'')+
-   '<div class="row"><button class="go" id="again">🔁 再玩 一次</button><a class="hb" href="index.html">🏠 回首頁</a></div>'}
+   '<div id="l3w" class="l3box"></div><div class="row"><button class="go" id="again">🔁 再玩 一次</button><a class="hb" href="index.html">🏠 回首頁</a></div>';
+  /* 2026-12-17 第一百二十四次：錯題 每 一題 聽 3 次 才 能 再 玩（score/_l3.js）*/
+  try{var sn={},it=[];R.Q.forEach(function(x){if(x[0]||sn[x[5]])return;sn[x[5]]=1;var q=POOL[x[5]];if(!q||!q.au)return;var en=q.ag&&q.ag.length?q.ag.map(function(g){return g[0]}).join(' ').replace(/ ([.,?!])/g,'$1'):'';
+    it.push({html:'<b>✅ '+(en?esc(en):ic(q.o[0]))+'</b>'+(q.az?'<i> '+esc(q.az)+'</i>':''),ms:12000,say:function(d){play(q.au,d)}})});
+   if(it.length&&typeof L3!=='undefined')L3.run({host:$('#l3w'),items:it,lock:[$('#again')],noteBefore:$('#end .row'),stop:function(){try{if(AU)AU.pause()}catch(e){}}})}catch(e){}}
 /* 成績（跟 其他 遊戲 一樣 送 佇列；太快 亂按 超過 一半 不送）*/
 function rec(){try{if(!R||R.sent||!R.Q.length||typeof scLive!=='function'||!scLive())return;var f=0;R.Q.forEach(function(x){f+=x[3]});if(f*2>R.Q.length)return;R.sent=1;
   var QQ=scGet('q')||[];QQ.push({id:SCID,set:'g'+GR+'gm_'+SET,name:NAME,m:'g',qs:R.Q,raw:R.sc,fix:0,mp:0,mw:0,sec:Math.round((Date.now()-R.t0)/1000),src:'home',dev:SCDEV,u:SCID+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});scPut('q',QQ.slice(-200));scFlush()}catch(e){}}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#op button');if(b){ans(+b.dataset.i);return}
-  if(e.target.closest&&e.target.closest('#go,#again'))start();if(e.target.closest&&e.target.closest('#hr'))play(R&&R.q&&R.q.al);if(e.target.closest&&e.target.closest('#quit')){finish()}});
+  if(e.target.closest&&e.target.closest('#go,#again')){if(typeof L3!=='undefined')L3.stop(1);start()}if(e.target.closest&&e.target.closest('#hr'))play(R&&R.q&&R.q.al);if(e.target.closest&&e.target.closest('#quit')){finish()}});
 window.addEventListener('pagehide',function(){if(R&&!R.over)rec()});
 `;
 /* 🏰 守城：怪物 一波 一波（史萊姆 ➜ 哥布林 ➜ 魔王）走向 城堡；答對 ＝ 大砲 打；連對 3 題 ＝ 砲台（每 6 秒 自己 打）；答錯 ＝ 怪物 衝 一步；碰到 城牆 ＝ 少 一顆 ❤ */
@@ -174,7 +178,7 @@ var GM=(function(){var S,FS={n:['🐟','🐠','🐡','🦐','🦀'],r:['🦑','�
   return {init:init,good:good,bad:bad,sum:sum,tick:null,stop:function(){}}})();
 `;
 function page(g, key) { const G = GAME[key];
-  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${G.nm}</title><style>${CSS}body{background:${G.bg}}</style></head><body>
+  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${G.nm}</title><style>${require('../score/_l3.js').css}${CSS}body{background:${G.bg}}</style></head><body>
 <script>window.SCLKPAGE=${J(G.set)};</script>
 ${CL.home(g, '../', 'home')}
 <div class="scr" id="intro"><div class="top"><h1>${G.ic} ${G.nm}</h1><span class="sp"></span><a class="hb" href="index.html">🏠 回首頁</a></div>
@@ -183,6 +187,7 @@ ${CL.home(g, '../', 'home')}
  <div class="field" id="field"></div>
  <div class="qp"><div class="qt" id="qt"></div><button class="hear" id="hr" hidden>🔊 Listen again</button><div class="op" id="op"></div></div></div>
 <div class="scr" id="endv" hidden><div class="end" id="end"></div></div><div class="fb" id="fb"></div>
+<script>${require('../score/_l3.js').js}</script>
 <script>var GR=${g},SET=${J(G.set)},NAME=${J(G.ic + ' ' + G.nm + '（在家）')},POOL=${J(POOL[g])},ICON=${J(ICON)};
 ${RT}
 ${key === 'castle' ? CASTLE : FISH}

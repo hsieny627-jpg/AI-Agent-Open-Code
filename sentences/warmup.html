@@ -186,6 +186,26 @@ button{font-family:inherit;color:inherit;background:none;border:0;padding:0;
 .mvar{font-size:clamp(15px,2.4vh,22px);color:var(--acc);letter-spacing:.06em}
 .mbtns button{background:#0F3323;border-color:var(--ok)}
 
+
+.l3r{display:flex;align-items:center;gap:12px;margin:8px auto;padding:10px 14px;border-radius:18px;background:#14204A;border:3px solid #34407E;color:#fff;font-size:clamp(22px,3vh,30px);font-weight:700;text-align:left;max-width:min(900px,96vw);box-sizing:border-box}
+.l3r>.l3h{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.l3on{outline:4px solid #FFD54A;outline-offset:2px}
+.l3d{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 10px;border-radius:99px;background:#14204A;border:2px solid #5B6BB5;vertical-align:middle;margin:0 6px}
+.l3d i{display:block;width:16px;height:16px;border-radius:50%;background:#2A3566;border:2px solid #8E9AD6;box-sizing:border-box;transition:background .25s,box-shadow .25s}
+.l3d i.on{background:#3BD16F;border-color:#BFF5D2;box-shadow:0 0 8px rgba(59,209,111,.9)}
+.l3d.ok{border-color:#3BD16F}
+.l3p{flex:none;min-width:56px;min-height:56px;border-radius:50%;border:3px solid #7FD4FF;background:#0E2238;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0;vertical-align:middle}
+.l3p.spk{background:#7FD4FF}
+.l3n{margin:12px auto 8px;padding:10px 16px;border-radius:18px;background:#14204A;border:3px solid #FFD54A;color:#FFE07A;font-size:clamp(22px,3vh,30px);font-weight:800;line-height:1.35;text-align:center;max-width:min(900px,94vw);box-sizing:border-box}
+.l3n .l3b{height:14px;border-radius:99px;background:#2A3566;overflow:hidden;margin:8px auto 2px;max-width:600px}
+.l3n .l3b i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3BD16F,#7BF0A8);transition:width .4s}
+.l3n.open{border-color:#3BD16F;color:#9FF5C0}
+.l3tip{cursor:pointer;margin:10px auto}
+.l3tip .l3go{font-size:.8em;color:#fff;font-weight:700;margin-top:2px}
+.l3box{width:100%;margin:8px auto}
+.l3lk,.l3lk[disabled]{opacity:.38!important;filter:grayscale(1);cursor:not-allowed!important;pointer-events:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.l3d i,.l3n .l3b i{transition:none}}
+
 .reduce *{animation:none!important;transition:none!important}
 
 #stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
@@ -709,6 +729,9 @@ function missAll(title,done){
   m.addEventListener('click',function(e){
    var b=e.target.closest?e.target.closest('.say'):null;if(b){say(b.getAttribute('data-say'));return}
    if(e.target.closest&&e.target.closest('#mAllOk')){m.classList.remove('on');var f=m._done;m._done=null;if(f)f()}})}
+ /* 2026-12-17 第一百二十四次：每 一題 聽 3 次 正確 答案 才能〔再 一次〕（score/_l3.js；規格 score/CLAUDE.md）*/
+ if(MISSLOG.length&&m._l3log===MISSLOG&&!m._l3ok&&typeof L3!=='undefined'&&L3._s()){m.classList.add('on');if(done)m._done=done;return true}
+ if(typeof L3!=='undefined')L3.stop(1);
  if(!MISSLOG.length){if(done)done();return false}
  m._done=done||null;
  m.innerHTML='<div class="mbox"><h2>📌 '+(title||'答錯整理')+'</h2>'+
@@ -722,6 +745,10 @@ function missAll(title,done){
    ((x.sp!=null?x.sp:(p.en?p.ans:''))?'<button class="say" data-say="'+mEsc(x.sp!=null?x.sp:p.ans).replace(/"/g,'&quot;')+'">🔊 發音</button>':'')+'</div>'}).join('')+
   '<div class="mbtns"><button id="mAllOk">✅ 我都弄懂了</button></div></div>';
  m.scrollTop=0;m.classList.add('on');
+ if(typeof L3!=='undefined'&&m._l3ok!==MISSLOG){var LG=MISSLOG,its=[];m._l3log=LG;[].forEach.call(m.querySelectorAll('.mcard'),function(c){var b=c.querySelector('.say');if(!b)return;var t=b.getAttribute('data-say');
+   its.push({el:c,btn:b,say:function(d){say(t,null,{done:d})}})});
+  L3.run({host:m,items:its,lockSel:'#retry,#again,#tqAgain,#rvAgain,[data-sca="again"]',hold:1,tip:1,noteBefore:m.querySelector('.mbtns'),stop:sayStop,
+   reopen:function(){m.classList.add('on')},alive:function(){return MISSLOG===LG},onOpen:function(){m._l3ok=LG}})}
  return true;
 }
 /* 找類似題：同一題庫裡，英文字重疊最多、提示一樣的題目（不含自己）；回傳由像到不像排好的 */
@@ -887,6 +914,58 @@ function lookShow(en,cb){
   clearInterval(lookT);lookT=null;m.classList.remove('on');sayStop();if(cb)cb()},1000);
 }
 function lookHide(){if(lookT){clearInterval(lookT);lookT=null}var m=document.getElementById('look');if(m)m.classList.remove('on')}
+
+
+var L3=(function(){var S=null,T=0,WD=0,NEED=3,GUARD=0;
+ function fast(){return !!window.__L3FAST}
+ function vis(el){try{return !!(el&&document.body.contains(el)&&el.getClientRects().length)}catch(e){return true}}
+ function inDoc(el){try{return !!(el&&document.body.contains(el))}catch(e){return true}}
+ function msg(L){return L?'🎧 每 一題 聽 3 次 ➜ 才能 再 一次（還 剩 '+L+' 題）':'✅ 每 一題 都 聽 3 次 了！可以 再 一次'}
+ function lock1(b){if(!b||b.classList.contains('l3lk'))return;if(!b.disabled){b.setAttribute('data-l3d','1');b.disabled=true}b.classList.add('l3lk');S.lock.push(b);
+   if(S.o.tip&&b.parentNode&&b.parentNode.parentNode){var p=b.parentNode,t=p.previousElementSibling;if(!(t&&t.classList&&t.classList.contains('l3tip'))){t=document.createElement('div');t.className='l3n l3tip keepsp';t.innerHTML='<div class="l3t"></div>'+(S.o.reopen?'<div class="l3go">👆 點 這裡 ➜ 回去 聽</div>':'');
+       t.addEventListener('click',function(){if(S&&S.o.reopen)try{S.o.reopen()}catch(e){}});p.parentNode.insertBefore(t,p);S.tips.push(t);paint()}}}
+ function unlockAll(){if(!S)return;for(var i=0;i<S.lock.length;i++){var b=S.lock[i];if(b.getAttribute('data-l3d')){b.removeAttribute('data-l3d');b.disabled=false}b.classList.remove('l3lk')}S.lock=[];
+   for(i=0;i<S.tips.length;i++)if(S.tips[i].parentNode)S.tips[i].parentNode.removeChild(S.tips[i]);S.tips=[]}
+ function scan(){if(!S||S.open||!S.o.lockSel)return;var L=document.querySelectorAll(S.o.lockSel);for(var i=0;i<L.length;i++)lock1(L[i])}
+ function left(){var n=0;for(var i=0;i<S.it.length;i++)if(S.it[i].n<NEED)n++;return n}
+ function paint(){if(!S)return;var N=S.it.length,tot=0,i,j;for(i=0;i<N;i++){var it=S.it[i],d=it.dots.children;tot+=Math.min(NEED,it.n);for(j=0;j<d.length;j++)d[j].className=j<it.n?'on':'';
+     it.dots.className='l3d'+(it.n>=NEED?' ok':'');it.dots.setAttribute('aria-label','聽 了 '+Math.min(NEED,it.n)+'／'+NEED+' 次')}
+   var L=left(),tx=S.note.querySelector('.l3t'),bi=S.note.querySelector('.l3b i');if(bi)bi.style.width=(N?tot/(N*NEED)*100:100)+'%';
+   S.note.classList.toggle('open',!L);S.note.setAttribute('data-left',L);if(tx)tx.textContent=msg(L);
+   for(i=0;i<S.tips.length;i++){tx=S.tips[i].querySelector('.l3t');if(tx)tx.textContent=msg(L)}}
+ function open(){if(!S||S.open)return;S.open=true;paint();unlockAll();var f=S.o.onOpen;if(f)try{f()}catch(e){}}
+ function mark(k,on){for(var i=0;i<S.it.length;i++){var x=S.it[i];if(x.row)x.row.classList.toggle('l3on',on&&i===k);if(x.btn)x.btn.classList.toggle('spk',on&&i===k)}}
+ function gone(){if(!S)return true;var o=S.o;if(o.alive){var a=true;try{a=o.alive()}catch(e){}if(!a)return true}
+   if(o.hold)return !inDoc(S.host);return !vis(S.host)}
+ function one(k,my,cb){var it=S.it[k],ok=0,t0=Date.now(),w;S.cur=k;mark(k,true);
+   if(!fast()&&it.row&&S.auto)try{it.row.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+   var fin=function(){if(ok)return;ok=1;clearTimeout(w);if(my!==T||!S)return;if(gone()){stop(1);return}setTimeout(function(){if(my!==T||!S)return;it.n++;mark(k,false);S.cur=-1;paint();cb()},Math.max(0,(fast()?0:400)-(Date.now()-t0)))};
+   w=setTimeout(fin,fast()?50:(it.ms||9000));if(fast())return;
+   try{it.say(fin)}catch(e){clearTimeout(w);w=setTimeout(fin,1500)}}
+ function auto(k,my){if(!S||my!==T)return;if(gone()){stop(1);return}if(!vis(S.host)){S.hid=1;T++;return}var N=S.it.length,j=-1;for(var i=0;i<N;i++){var x=(k+i)%N;if(S.it[x].n<NEED){j=x;break}}if(j<0){open();return}
+   one(j,my,function(){if(left()===0){open();return}setTimeout(function(){auto(j,my)},fast()?10:500)})}
+ function halt(q){T++;if(S){mark(-1,false);S.cur=-1;var f=S.o.stop;if(f&&!q)try{f()}catch(e){}}}
+ function tap(k){if(!S||k===S.cur)return;halt();var my=T,it=S.it[k];
+   if(it.n>=NEED){one(k,my,function(){it.n=NEED;paint();if(!S.open)auto(k+1,my)});return}auto(k,my)}
+ function stop(q){if(!S)return;halt(q);unlockAll();clearInterval(WD);S=null}
+ function guard(e){if(!S||S.open||!S.o.lockSel)return;var t=e.target,b=t&&t.closest?t.closest(S.o.lockSel):null;if(b){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();lock1(b)}}
+ function run(o){stop(1);o=o||{};var src=o.items||[];if(!src.length||!o.host)return null;T++;var my=T;
+   S={o:o,it:[],lock:[],tips:[],cur:-1,open:false,host:o.host,auto:o.scroll!==false};
+   src.forEach(function(s,k){var row=s.el||null,h;if(!row){row=document.createElement('div');row.className='l3r keepsp';h=document.createElement('div');h.className='l3h';h.innerHTML=s.html||'';row.appendChild(h);o.host.appendChild(row)}
+     var d=document.createElement('span');d.className='l3d';d.innerHTML='<i></i><i></i><i></i>';var b=s.btn||null;
+     if(!b){b=document.createElement('button');b.type='button';b.className='l3p';b.textContent='🔊';b.setAttribute('aria-label','再 聽 一次')}
+     var at=s.at||row;if(s.btn&&s.btn.parentNode&&!s.at)s.btn.parentNode.insertBefore(d,s.btn.nextSibling);else at.appendChild(d);if(!s.btn)at.appendChild(b);
+     b.addEventListener('click',function(e){if(!S||S.o!==o)return;e.preventDefault();e.stopPropagation();tap(k)},true);
+     S.it.push({say:s.say,ms:s.ms,n:0,row:row,dots:d,btn:b})});
+   var nt=o.note;if(!nt){nt=document.createElement('div');if(o.noteBefore&&o.noteBefore.parentNode)o.noteBefore.parentNode.insertBefore(nt,o.noteBefore);else o.host.appendChild(nt)}
+   nt.classList.add('l3n');nt.classList.add('keepsp');nt.innerHTML='<div class="l3t"></div><div class="l3b"><i></i></div>';S.note=nt;
+   (o.lock||[]).forEach(function(b){lock1(b)});scan();paint();
+   if(!GUARD){GUARD=1;document.addEventListener('click',guard,true)}
+   WD=setInterval(function(){if(!S||S.o!==o){return}if(gone()){stop(1);return}scan();
+     var h=document.hidden||!vis(o.host);if(h){if(!S.hid){S.hid=1;halt(!document.hidden)}}else if(S.hid){S.hid=0;if(!S.open)auto(0,T)}},200);
+   setTimeout(function(){if(S&&S.o===o&&my===T&&!document.hidden)auto(0,my)},fast()?30:(o.delay==null?900:o.delay));
+   return {left:left}}
+ return {run:run,stop:stop,tap:tap,_s:function(){return S}}})();
 
 
 var QS=[{"t":"see-zh","q":"「他是一位醫生。」英文怎麼說？","say":"","why":"職業前面<b>一定要有 a</b>。少了 a 就不是完整的句子。","x2":false,"o":["Is he a doctor?","He a doctor.","He's a doctor.","He's doctor."],"a":2},{"t":"think","q":"\"Who’s she?\" 的回答，第一個字要用哪一個？","say":"","why":"問 <b>she</b> 就答 <b>She</b>。Her 不能放句子開頭當主詞。","x2":false,"o":["His","He","Her","She"],"a":3},{"t":"see-en","q":"\"Who's she?\" 的中文意思是？","say":"","why":"英文 Who 在前面，翻成中文要搬到<b>最後面</b>：<b>她是誰？</b>","x2":false,"o":["她是我的。","她是誰？","誰是她？","她好嗎？"],"a":1},{"t":"see-zh","q":"「她 是 一位 護理師。」英文怎麼說？","say":"","why":"<b>She</b> 放最前面、<b>is</b> 跟在後面，句尾是 <b>句點</b>。","x2":true,"o":["Her is a nurse.","Is she a nurse.","She is a nurse.","She a nurse is."],"a":2},{"t":"hear-zh","q":"聽一聽，這句話的中文意思是？","say":"Is she a teacher?","why":"第一個字聽到 <b>Is</b> 就是<b>在問問題</b>，中文要加「<b>嗎</b>」。","x2":false,"o":["他是老師嗎？","她是老師。","她不是老師。","她是老師嗎？"],"a":3},{"t":"see-zh","q":"「他 是 你的 叔叔 嗎？」英文怎麼說？","say":"","why":"<b>Is</b> 放最前面，your uncle 跟在 he 後面，句尾是 <b>?</b>。","x2":false,"o":["He is your uncle?","Is he your uncle?","Is your uncle he?","Is he uncle your?"],"a":1},{"t":"think","q":"下面哪一個字是用來問「人」的？","say":"","why":"<b>Who 問人</b>、What 問東西、How 問好不好、Where 問地方。看到 Who，答案一定是一個人。","x2":false,"o":["Where","Who","What","How"],"a":1},{"t":"see-en","q":"\"He's my father.\" 的中文意思是？","say":"","why":"<b>He ＝ 他</b>、<b>’s ＝ is ＝ 是</b>、<b>my ＝ 我的</b>。一個字一個字對下來就不會錯。","x2":false,"o":["他是我的媽媽。","他是我的爸爸。","他有一個爸爸。","她是我的爸爸。"],"a":1},{"t":"hear-zh","q":"聽一聽，這句話的中文意思是？","say":"She's my mother.","why":"開頭聽到 <b>She</b> 就是「她」，最後聽到 <b>mother</b> 就是「媽媽」。","x2":false,"o":["她是我的姊姊。","他是我的媽媽。","她是我的媽媽。","她是我的奶奶。"],"a":2},{"t":"hear-en","q":"聽一聽，你聽到的是哪一句？","say":"Is he a farmer?","why":"在問問題的句子，第一個字是 <b>Is</b>；在說一件事的句子，第一個字是 <b>He</b>。<b>聽第一個字就分得出來</b>。","x2":false,"o":["He is a farmer.","Is he a farmer?","He is a father.","Is she a farmer?"],"a":1},{"t":"see-zh","q":"「她是我的奶奶。」英文怎麼說？","say":"","why":"奶奶是女生 → 用 <b>She</b>；<b>grandmother</b> 才是奶奶，grandfather 是爺爺。","x2":false,"o":["She's my grandmother.","She's my mother.","She's my grandfather.","He's my grandmother."],"a":0},{"t":"hear-en","q":"聽一聽，你聽到的是哪一句？","say":"He's my brother.","why":"開頭是 <b>He</b>，最後是 <b>brother</b>（哥哥、弟弟都是這個字）。","x2":false,"o":["He's my father.","He's my brother.","She's my brother.","He's my grandfather."],"a":1},{"t":"think","q":"\"Is he a teacher?\" 要回答「是的」，哪一句才對？","say":"","why":"句子<b>結尾的 is 不可以縮寫</b>。Yes, he’s. 是錯的，一定要說 <b>Yes, he is.</b>","x2":true,"o":["Yes, she is.","Yes, he's.","Yes, he is.","Yes, he isn't."],"a":2},{"t":"think","q":"下面哪一句是完全正確的？","say":"","why":"<b>He’s ＝ He is</b>；<b>His</b> 是「他的」，不能當「他是」。兩個唸起來很像，寫出來差很多。","x2":true,"o":["He my dad.","He's my dad?","He's my dad.","His my dad."],"a":2},{"t":"hear-en","q":"聽一聽，你聽到的是哪一句？","say":"Who's he?","why":"聽最後一個字：<b>he</b>（他）還是 <b>she</b>（她）。she 前面多一個「ㄕ」的氣音。","x2":false,"o":["Who's she?","Whose he?","He's here.","Who's he?"],"a":3},{"t":"think","q":"\"He is a student.\" 改成問句，要怎麼寫？","say":"","why":"把 <b>he</b> 和 <b>is</b> <b>換位置</b>，句號換問號。後面 a student 完全不動。","x2":true,"o":["Does he a student?","Is he a student?","He is a student?","Is a student he?"],"a":1},{"t":"see-en","q":"\"She's my aunt.\" 的 aunt 是誰？","say":"","why":"英文的 <b>aunt</b> 一個字，管中文的<b>阿姨、姑姑、舅媽</b>好幾個稱呼。","x2":false,"o":["表姊","姪女","阿姨（姑姑、舅媽也是）","叔叔"],"a":2},{"t":"see-zh","q":"「他是誰？」英文怎麼說？","say":"","why":"中文的「<b>誰</b>」在最後一個字，英文的 <b>Who</b> 要放<b>第一個</b>。順序剛好相反。","x2":true,"o":["Who he is?","He's who?","What's he?","Who's he?"],"a":3},{"t":"see-en","q":"\"grandfather\" 是誰？","say":"","why":"grand（大）＋ father（爸爸）＝ <b>爸爸的爸爸</b>。英文<b>一個字管中文兩個稱呼</b>：爺爺和外公都叫 grandfather。","x2":false,"o":["爸爸","爺爺（外公也是）","叔叔","奶奶"],"a":1},{"t":"think","q":"\"Who’s he?\" 的回答，第一個字要用哪一個？","say":"","why":"問句最後問 <b>he</b>，答句第一個字就用 <b>He</b>：He’s my father.","x2":false,"o":["He","His","Him","She"],"a":0},{"t":"think","q":"\"Is she a doctor?\" 要回答「不是」，哪一句才對？","say":"","why":"問 <b>she</b> 就答 <b>she</b>；「不是」用 <b>isn’t</b>（＝ is not）。","x2":false,"o":["No, she not.","No, he isn't.","No, she is.","No, she isn't."],"a":3},{"t":"think","q":"Who’s 是哪兩個字合起來的？","say":"","why":"<b>Who’s ＝ Who is</b>。紅色那一撇 ’ 就是把 <b>i</b> 藏起來的地方。","x2":true,"o":["Whose","Who are","Who is","Who was"],"a":2}], SHAPE=['▲','◆','●','■'];

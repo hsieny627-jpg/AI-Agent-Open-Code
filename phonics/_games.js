@@ -181,16 +181,18 @@ function end(g){document.body.classList.remove('fever');const N=nq(g),fr=g.ok/N,
    '<div class="sc">✅ '+g.ok+' ／ '+N+'　⭐ 遊戲 積分 <b>'+g.score+'</b></div>'+(nb?'<div class="nb">🏆 新 紀錄！</div>':'<div class="nb" style="color:#C9D4FF">最佳 紀錄 ⭐ '+best+'</div>')+
    '<div class="enext">'+(g.ok===N?'💯 全部 答對：你 已經 學會 了！':'💪 下一步：聽 錯 的 字 ➜ 再 玩 一次，挑戰 '+N+' ／ '+N)+'</div>'+
    (W.length?'<h2>📒 錯題 再 聽 一次</h2><div class="rv">'+W.map(w=>'<div class="r" data-rv="'+w+'">'+(parts(w)?wordHTML(w)+allTiles(w):'<span class="wd" style="font-size:40px">'+w+'</span>')+'<span class="zh">'+(REAL[w]?REAL[w].em+' '+REAL[w].zh:BKW[w]?ICON(BKW[w].ic)+' '+BKW[w].zh:'🔮 魔法 咒語')+'</span><button data-rw="'+w+'">🔊</button></div>').join('')+'</div>':'<h2>💯 全部 答對！太 厲害 了！</h2>')+
-   (W.length?'<div class="lk" id="lk">🔒 先 聽完 每 一個 錯題 的 正確 發音</div>':'')+
+   (W.length?'<div class="lk" id="lk">🎧 每 一題 聽 3 次 ➜ 才能 再 一次</div>':'')+
    (g.live&&CRP?'<div id="endRow"'+(W.length?' hidden':'')+'></div></div>':'<div class="row" id="endRow"'+(W.length?' hidden':'')+'><button class="big" data-go="'+g.k+'">🔁 再 玩 一次</button><button class="big cy" id="back">🎮 換 遊戲</button></div></div>');
   /* 第四十九次 老師：遊戲 結束 一定 要 聽 過 一次 剛才 答錯 的 字 的 正確 發音 ➜ 每 一個 都 唸 完（✔）才 出現〔再 玩〕〔換 遊戲〕*/
   const heard=new Set(),unlock=()=>{if(heard.size>=W.length){const r=s.querySelector('#endRow'),l=s.querySelector('#lk');if(r)r.hidden=false;if(l)l.remove();
     /* 2026-12-13 第一百一十四次 老師 6：⚡ 現場任務 ＝ 錯題 聽完 ➜ 本班 即時 排行榜＋〔🔁 再一次〕（不 出現〔再 玩 一次〕〔換 遊戲〕）*/
     if(r&&g.live&&CRP&&typeof LB!=='undefined'&&!r.querySelector('.lbw')){const n=g.res.length;LB.show(r,{room:CRP.room,t:CRP.t,id:typeof SCID!=='undefined'?SCID:'',mine:typeof SCID!=='undefined'&&SCID?{id:String(SCID),n:n,ok:g.ok,s:n?Math.round(g.ok/n*1000)/10:0,gp:g.score}:null,again:()=>{const o=g;start(o.k,{gr:o.gr,g:{live:1,onQ:o.onQ,onEnd:o.onEnd}});const go=$('#go');if(go)go.click()}})}}};
-  const hear=async w=>{const r=s.querySelector('[data-rv="'+w+'"]');if(r)r.classList.add('on');await say(auOf(w));if(r){r.classList.remove('on');r.classList.add('heard')}heard.add(w);unlock()};
-  if(!W.length)unlock();
-  s.onclick=e=>{const rw=e.target.closest('[data-rw]');if(rw)hear(rw.dataset.rw);if(e.target.closest('#back')||e.target.closest('#back2'))lobby()};if(st>=2)conf(60);
-  (async()=>{for(const w of W){if(!alive(g))return;await hear(w);await wait(500)}})()}
+  /* 2026-12-17 第一百二十四次：每 一個 錯題 聽 3 次（自動 連 播＋●●●）才 出現〔再 玩〕〔換 遊戲〕（score/_l3.js）*/
+  const hear=async w=>{const r=s.querySelector('[data-rv="'+w+'"]');if(r)r.classList.add('on');await say(auOf(w));if(r)r.classList.remove('on')};
+  s.onclick=e=>{const rw=e.target.closest('[data-rw]');if(rw)hear(rw.dataset.rw);if(e.target.closest('#back')||e.target.closest('#back2')){if(typeof L3!=='undefined')L3.stop(1);lobby()}};if(st>=2)conf(60);
+  if(!W.length||typeof L3==='undefined'){W.forEach(w=>heard.add(w));unlock()}
+  else L3.run({host:s.querySelector('.rv'),items:W.map(w=>{const r=s.querySelector('[data-rv="'+w+'"]');return {el:r,btn:r.querySelector('[data-rw]'),ms:6000,say:d=>{hear(w).then(()=>setTimeout(d,150),d)}}}),note:s.querySelector('#lk'),
+    onOpen:()=>{W.forEach(w=>{heard.add(w);const r=s.querySelector('[data-rv="'+w+'"]');if(r)r.classList.add('heard')});unlock()}})}
 const auOf=w=>BKW[w]?'bk_'+w.replace(/ /g,'_'):codeOf(w);
 /* 成績（老師看板）：g年級gm_ph-遊戲；一題 [答對, 0 對／1 錯／-1 時間到, 秒, 1 秒 內, 剩下 比例, 第幾題]；「題目」格式 ＝ 做完 5 題 就 算 練習 次數 */
 function rec(g){try{if(typeof scLive!=='function'||!scLive()||!g.Q.length||g.sent)return;g.sent=1;const fast=g.Q.reduce((t,x)=>t+x[3],0);
