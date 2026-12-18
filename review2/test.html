@@ -103,8 +103,10 @@ textarea{width:min(100%,860px);min-height:140px;font-size:clamp(22px,3vh,28px);b
     var h = /home=1/.test(location.search) || !cls ? (/\/cards\//.test(location.pathname) ? '../../g4-review/index.html' : '../g4-review/index.html') : (/\/cards\//.test(location.pathname) ? '../../index.html' : '../index.html');
     d.innerHTML = cls ? '<div class=lk>🔒</div><b>老師 還沒 開放</b><em>請 先 練習 其他 主題 喔！</em><a href="' + h + '">🏠 回 首頁</a>' : '<div class=lk>🔑</div><b>請 先 登入</b><em>到〔在家 複習〕按〔🔑 先 登入〕，再 回來</em><a href="' + h + '">🔑 去 登入</a>';
     document.body.appendChild(d); setInterval(function () { try { speechSynthesis.cancel(); } catch (e) {} var a = document.querySelectorAll('audio'); for (var i = 0; i < a.length; i++) try { a[i].pause(); } catch (e) {} }, 400); }
-  if (!m) { if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); }
-  if (DB && cls && window.fetch) fetch(DB + '/rooms/9000/r2open.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { v = v || {}; try { localStorage.setItem('r2open', JSON.stringify(v)); } catch (e) {} if ((v[cls] || '') !== m) location.reload(); }, function () {});
+  /* 2026-12-18 第一百二十六次（老師：學生 打開 大廳 網址 找不到 大廳）：還 沒 登入 ＝ 大廳 照樣 打開（大廳 自己 有〔🔑 登入〕大 按鈕），不再 叫 學生 去 在家複習 登入 */
+  var lobby = /\/review2\/(index\.html)?$/.test(location.pathname);
+  if (!m && !(lobby && !cls)) { if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); }
+  if (DB && window.fetch) fetch(DB + '/rooms/9000/r2open.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { v = v || {}; try { localStorage.setItem('r2open', JSON.stringify(v)); } catch (e) {} if (cls && (v[cls] || '') !== m) location.reload(); }, function () {});
 })("https://english-live-4b775-default-rtdb.asia-southeast1.firebasedatabase.app");</script></head><body>
 <script>window.SCNOPW=1</script><div id="scbar" hidden></div>
 <script src="../score/url.js"></script>

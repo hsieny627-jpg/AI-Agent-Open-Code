@@ -11,8 +11,12 @@ const { chromium } = require('playwright'); const path = require('path');
     let c = await b.newContext({ viewport: { width: vp[0], height: vp[1] } }), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); await p.route(/^https?:/, r => r.abort());
     await p.addInitScript(() => { window.__R2OPEN = 1; window.__R2STU = 1; window.__R2ANIOK = 1; });
     await p.goto(U); await p.waitForTimeout(1800); let s = await snap(p);
-    ok(s.gd.join(',') === 'now,,', tag + '① 步驟 條 第 1 步 亮 ' + s.gd); ok(s.log && s.log[4] >= 100 && s.log[5] >= 30, tag + '① 大 登入 按鈕 ' + JSON.stringify(s.log)); ok(!s.big.length && !s.chip && !s.go && !s.row, tag + '① 只有 登入，沒有 其他 選項');
-    ok(s.log && s.log[0] >= 0 && s.log[2] <= s.iw + 1 && s.log[3] <= s.ih, tag + '① 按鈕 第一個 畫面 看得到'); ok(!s.small.length, tag + '① 字 ≧ 18 ' + s.small);
+    /* 第一百二十六次：① 一人／兩人（沒 登入 也 先 看到）➜ ② 地圖＋🔑 登入 ➜ ③ 做 任務 */
+    ok(s.gd.join(',') === 'now,,', tag + '① 步驟 條 第 1 步 亮 ' + s.gd); ok(s.big.length === 2 && !s.log && !s.go && !s.row, tag + '① 一 進來 只有 兩張 大卡');
+    s.big.forEach((q, i) => { ok(q.r[0] >= 0 && q.r[2] <= s.iw + 1 && q.r[3] <= s.ih && q.r[4] >= 150 && q.r[5] >= 26, tag + '① 大卡 ' + i + ' ' + JSON.stringify(q.r)); }); ok(!s.small.length, tag + '① 字 ≧ 18 ' + s.small);
+    await p.click('#r2mmode button[data-md="1"]', { force: true }); await p.waitForTimeout(400); s = await snap(p);
+    ok(s.gd.join(',') === 'dn,now,', tag + '② 步驟 條 ' + s.gd); ok(s.row && /一人 一台/.test(s.chip), tag + '② 點 了 ＝ 任務 地圖 出現'); ok(s.log && s.log[4] >= 100 && s.log[5] >= 30, tag + '② 大 登入 按鈕 ' + JSON.stringify(s.log));
+    ok(s.log && s.log[0] >= 0 && s.log[2] <= s.iw + 1 && s.log[3] <= s.ih + (vp[1] < 900 ? 140 : 0), tag + '② 登入 按鈕 位置 ' + JSON.stringify(s.log)); ok(!s.small.length, tag + '② 字 ≧ 18 ' + s.small);
     await p.click('#r2glog', { force: true }); await p.waitForTimeout(500);
     ok(await p.evaluate(() => { const w = document.getElementById('scov'); return !!w && getComputedStyle(w).display !== 'none' && /班級/.test(w.innerText); }), tag + '① 點 大 按鈕 ＝ 打開 登入 視窗');
     ok(!errs.length, tag + '① JS 錯 ' + errs.join('|')); await c.close();
@@ -20,7 +24,7 @@ const { chromium } = require('playwright'); const path = require('path');
     c = await b.newContext({ viewport: { width: vp[0], height: vp[1] } }); p = await c.newPage(); const e2 = []; p.on('pageerror', e => e2.push(e.message)); await p.route(/^https?:/, r => r.abort());
     await p.addInitScript(() => { window.__R2OPEN = 1; window.__R2STU = 1; window.__R2ANIOK = 1; try { localStorage.setItem('score_id_g4', '"40212"'); localStorage.setItem('r2how_seen', '1'); } catch (e) { } });
     await p.goto(U); await p.waitForTimeout(1800); await yes(p); s = await snap(p);
-    ok(s.gd.join(',') === 'dn,now,', tag + '② 步驟 條 ' + s.gd); ok(s.big.length === 2 && !s.big[0].on && !s.big[1].on, tag + '② 兩張 大卡、沒有 預先 選好'); ok(!s.go && !s.row && !s.log, tag + '② 還 沒有 任務 按鈕');
+    ok(s.gd.join(',') === 'now,,', tag + '② 步驟 條 ' + s.gd); ok(s.big.length === 2 && !s.big[0].on && !s.big[1].on, tag + '② 兩張 大卡、沒有 預先 選好'); ok(!s.go && !s.row && !s.log, tag + '② 還 沒有 任務 按鈕');
     if (s.big.length === 2) { ok(/一人 一台 平板/.test(s.big[0].t) && /兩人 一台 平板/.test(s.big[1].t), tag + '② 文字'); s.big.forEach((q, i) => { ok(q.r[0] >= 0 && q.r[2] <= s.iw + 1 && q.r[3] <= s.ih && q.r[4] >= 150 && q.r[5] >= 26, tag + '② 大卡 ' + i + ' ' + JSON.stringify(q.r)); }); }
     ok(!s.small.length, tag + '② 字 ≧ 18 ' + s.small);
     await p.click('#r2mmode button[data-md="2"]', { force: true }); await p.waitForTimeout(400); s = await snap(p);
@@ -34,7 +38,7 @@ const { chromium } = require('playwright'); const path = require('path');
     ok(st.u === 'story.html' && st.mode === 2 && /第二位 同學/.test(st.txt), tag + '去 寫 短文 ＝ 兩人 模式、問 第二位（' + st.u + ' ' + st.mode + '）');
     await p.goto(U); await p.waitForTimeout(1600); await yes(p); await p.click('.mchip button', { force: true }); await p.waitForTimeout(300); s = await snap(p);
     ok(/一人 一台/.test(s.chip) && await p.evaluate(() => localStorage.getItem('r2mode') === '1'), tag + '〔🔁 換成〕＝ 一人');
-    await p.evaluate(() => sessionStorage.clear()); await p.reload(); await p.waitForTimeout(1600); await yes(p); s = await snap(p); ok(s.gd.join(',') === 'dn,now,' && s.big.length === 2, tag + '新 的 一次（關 分頁 再 開）＝ 再 問 一次');
+    await p.evaluate(() => sessionStorage.clear()); await p.reload(); await p.waitForTimeout(1600); await yes(p); s = await snap(p); ok(s.gd.join(',') === 'now,,' && s.big.length === 2, tag + '新 的 一次（關 分頁 再 開）＝ 再 問 一次');
     ok(!e2.length, tag + '②③ JS 錯 ' + e2.join('|')); await c.close();
     /* 老師 電腦 ＝ 照舊 */
     c = await b.newContext({ viewport: { width: vp[0], height: vp[1] } }); p = await c.newPage(); await p.route(/^https?:/, r => r.abort()); await p.addInitScript(() => { window.__R2OPEN = 1; });

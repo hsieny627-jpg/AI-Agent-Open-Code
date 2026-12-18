@@ -75,29 +75,29 @@
     /* 2026-12-17 第一百二十四次（老師：406 學生 一直 問「現在 要 點 登入 嗎？」「現在 要 點 什麼？」「兩人 一台 的 選項 在 哪裡？」）
      * 學生 的 大廳 ＝ 一次 只 有 一步：① 🔑 登入 ➜ ② 🙋／👥 怎麼 用 平板（沒有 預先 選好，一定 要 自己 點）➜ ③ ▶ 做 任務。上面 一條 步驟 條，現在 這 一步 發亮。
      * 老師 電腦（tch）＝ 照舊 全部 看得到。② 選 過 ＝ sessionStorage r2mok ＝ 號碼（關掉 分頁、換 人 登入 ＝ 再 問 一次）。 */
-    if (!T) { var gs = !id ? 1 : (mok() !== id ? 2 : 3);
-      h += '<div class="mgd" id="r2gd">' + [['🔑', '登入'], ['👥', '一人 還是 兩人'], ['▶', '做 任務']].map(function (x, i) { return (i ? '<span class="ga">➜</span>' : '') + '<span class="gs' + (i + 1 === gs ? ' now' : i + 1 < gs ? ' dn' : '') + '"><b>' + (i + 1 < gs ? '✔' : i + 1) + '</b>' + x[0] + ' ' + x[1] + '</span>'; }).join('') + '</div>';
-      if (gs === 1) return h + '<div class="mg1"><div class="gq">第 1 步：先 登入</div><button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，才 會 出現 下一步。</div></div>';
-      if (gs === 2) return h + '<div class="mg1"><div class="gq">第 2 步：今天 怎麼 用 平板？<small>（聽 老師 說 的，點 一個）</small></div><div class="mmode big" id="r2mmode"><button type="button" data-md="1"><span class="gi">🙋<i>📱</i></span>一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2"><span class="gi">🙋🙋<i>📱</i></span>兩人 一台 平板<small>兩個 人 用 同 一台，一起 寫</small></button></div><div class="sb">👆 點 一個，才 會 出現 下一步。</div></div>';
-      h += '<div class="mchip" id="r2mmode"><span>' + (md === 2 ? '👥 兩人 一台 平板' : '🙋 一人 一台 平板') + '</span><button type="button" data-md="' + (md === 2 ? 1 : 2) + '">🔁 換成「' + (md === 2 ? '🙋 一人 一台' : '👥 兩人 一台') + '」</button></div>' + (md === 2 ? '<div class="sb g2n">👥 第二位 同學：到「✍️ 寫 我 的 短文」的 時候 再 登入。</div>' : ''); }
+    /* 2026-12-18 第一百二十六次（老師：學生 一 進來 先 一眼 看到「一人 一台／兩人 一台」，點 了 直接 出現 任務 地圖＋第一個 步驟）：① 👥 一人 還是 兩人 ➜ ② 🔑 登入（地圖 已經 看得到）➜ ③ ▶ 做 任務 */
+    if (!T) { var gs = !mok() ? 1 : (!id ? 2 : 3);
+      h += '<div class="mgd" id="r2gd">' + [['👥', '一人 還是 兩人'], ['🔑', '登入'], ['▶', '做 任務']].map(function (x, i) { return (i ? '<span class="ga">➜</span>' : '') + '<span class="gs' + (i + 1 === gs ? ' now' : i + 1 < gs ? ' dn' : '') + '"><b>' + (i + 1 < gs ? '✔' : i + 1) + '</b>' + x[0] + ' ' + x[1] + '</span>'; }).join('') + '</div>';
+      if (gs === 1) return h + '<div class="mg1"><div class="gq">今天 怎麼 用 平板？<small>（聽 老師 說 的，點 一個）</small></div><div class="mmode big" id="r2mmode"><button type="button" data-md="1"><span class="gi">🙋<i>📱</i></span>一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2"><span class="gi">🙋🙋<i>📱</i></span>兩人 一台 平板<small>兩個 人 用 同 一台，一起 寫</small></button></div><div class="sb">👆 點 一個，就 會 出現 任務 地圖。</div></div>';
+      h += '<div class="mchip" id="r2mmode"><span>' + (md === 2 ? '👥 兩人 一台 平板' : '🙋 一人 一台 平板') + '</span><button type="button" data-md="' + (md === 2 ? 1 : 2) + '">🔁 換成「' + (md === 2 ? '🙋 一人 一台' : '👥 兩人 一台') + '」</button></div>' + (md === 2 && id ? '<div class="sb g2n">👥 第二位 同學：到「✍️ 寫 我 的 短文」的 時候 再 登入。</div>' : ''); }
     else h += '<div class="mmode" id="r2mmode"><button type="button" data-md="1" class="' + (md === 1 ? 'on' : '') + '">🙋 一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2" class="' + (md === 2 ? 'on' : '') + '">👥 兩人 一台 平板<small>兩個 人 一起 寫，各 算 各 的 分數</small></button></div>';
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '🔑 先 登入，才 知道 你 做到 哪裡') + '</small></div><div class="mrow">';
     for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], cls = d ? 'dn' + (T || L[i].k === 'how' || L[i].k === 'st' || L[i].k === 'x25' || L[i].k === 'rc' ? ' open' : '') : (i === c && id ? 'now' : (T ? 'open' : ''));
       h += (i ? '<span class="mar">➜</span>' : '') + '<div class="mst ' + cls + '" data-mk="' + L[i].k + '" data-go="' + L[i].go + '"><span class="n">' + (d ? '✔' : (cls ? i + 1 : '🔒')) + '</span><span class="i">' + L[i].ic + '</span><span class="t">' + L[i].t + '</span></div>'; }
     h += '</div><div class="mgo">';
-    if (!id) h += '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>';
+    if (!id) h += T ? '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>' : '<button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 第一步：按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，馬上 出現 你 的 第一個 任務。</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
     else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
     h += '</div>'; return h; }
   /* 2026-12-17 第一百二十三次（老師：復原 兩個 選項）：🙋 一人 一台／👥 兩人 一台，放 在 地圖 最 上面（沒 登入 也 看得到）。
    * 選 的 記 在 localStorage r2mode（預設 1）；從 地圖 去 寫 短文 ＝ sessionStorage r2mgo ➜ story.html 直接 用 這個 模式 開始（不 再 問 一次）。 */
   function mode() { return ls('r2mode') === '2' ? 2 : 1; }
-  function mok(v) { try { if (v === undefined) return window.__R2MOK ? me() : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? me() : ''; } }
+  function mok(v) { try { if (v === undefined) return window.__R2MOK ? '1' : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? '1' : ''; } }
   function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (k === 'x25' && /index\.html$|\/$/.test(location.pathname) && ls('r2myrev:' + me())) { var b = document.getElementById('goG'); if (b) { b.click(); return; } } location.href = url; }
   var last = '';
   function render() { var at = document.querySelector('#lobby .r2x'); if (!at) return; css(); var id = me(), m = document.getElementById('r2map');
     if (!m) { m = document.createElement('div'); m.id = 'r2map'; at.parentNode.insertBefore(m, at);
-      m.addEventListener('click', function (e) { var t = e.target, mdb = t.closest && t.closest('#r2mmode button'); if (mdb) { ls('r2mode', mdb.getAttribute('data-md')); mok(me()); last = ''; render(); return; }
+      m.addEventListener('click', function (e) { var t = e.target, mdb = t.closest && t.closest('#r2mmode button'); if (mdb) { ls('r2mode', mdb.getAttribute('data-md')); mok('1'); last = ''; render(); return; }
         var lg = t.closest && t.closest('#r2glog'); if (lg) { var sw = document.getElementById('scSwap'); if (sw) sw.click(); else if (typeof window.scLogin === 'function') window.scLogin(function () { last = ''; render(); }); return; }
         var sk = t.closest && t.closest('#r2msk'); if (sk) { ls('r2m_skip:' + me(), '1'); last = ''; render(); return; }
         var b = t.closest && t.closest('#r2mgo'); if (b) { e.preventDefault(); var L = steps(me()), c = cur(L, st(me())); go(L[c].k, L[c].go); return; }
@@ -125,7 +125,7 @@
     q('r2rt/' + id + '/t.json', function (v) { if (v && !ls('r2rt:' + id)) ls('r2rt:' + id, String(v)); }); }
   window.R2M = { st: st, steps: steps, cur: cur, me: me, render: render, sync: sync, done: function () { last = ''; } };
   function boot() { var P = location.pathname;
-    if (document.getElementById('lobby')) { render(); sync(me()); setInterval(function () { sync(me()); render(); }, 1500); }
+    if (document.getElementById('lobby')) { var id0 = me(); render(); sync(me()); setInterval(function () { /* 在 大廳 才 登入（或 換 人）＝ 重新 整理 一次：照 新 號碼 的 班級 看 老師 開放 了 沒 */ if (me() !== id0 && !window.__R2OPEN) { var ov = document.getElementById('scov'); if (!ov || getComputedStyle(ov).display === 'none') { id0 = me(); location.reload(); return; } } sync(me()); render(); }, 1500); }
     if (/story\.html/.test(P)) { css();
       /* 大廳 已經 選 了 一人／兩人 ➜ 直接 開始（?res=1 ＝ 從 動畫 回來，自己 會 接；直接 開 story.html ＝ 照舊 看到 兩顆 按鈕）*/
       try { var mg = sessionStorage.getItem('r2mgo'); sessionStorage.removeItem('r2mgo');

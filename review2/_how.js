@@ -87,18 +87,20 @@
       (H.seen && !MY ? '<button class="hskip" data-h="skip">⏭ 我 看過 了，直接 去 寫</button>' : '') + ctl(1, '▶ 開始');
     H.done[0] = 1; }
   function fin(st) { var c = H.ch, rows = [[['About', '關於', ''], ['My', '我的', 'si'], [cap(c.pet), find('pet', c.pet)[1], 'slot']]].concat(SC.map(function (s) { return s.tok(c); })), zz = ['關於 我的 ' + find('pet', c.pet)[1]].concat(SC.map(function (s) { return s.z(c); }));
-    st.innerHTML = bar() + '<div class="hhd"><span class="hic">📝</span><b>' + (MY ? '這 是 我 的 短文' : '這 就是 你 的 短文！') + '</b></div>' +
-      '<div class="hall">' + rows.map(function (r, i) { return '<div class="hl1" data-li="' + i + '">' + rowHTML(r, { sm: 1, nodot: !i }) + '<div class="hz2">' + esc(zz[i]) + '</div></div>'; }).join('') + '</div>' +
+    st.innerHTML = bar() + '<div class="hhd"><span class="hic">📝</span><b>' + (MY ? '這 是 我 的 短文' : '這 就是 你 的 短文！') + '</b></div>' + (MY ? '' : '<button data-h="go" id="hwrite" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:20;width:min(92%,720px);min-height:88px;border:0;border-radius:26px;font:inherit;font-weight:900;font-size:clamp(30px,4.6vh,44px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 8px 0 #9A6B00;cursor:pointer">✍️ 寫 我 的 短文 ▶</button>') +
+      '<div class="hall"' + (MY ? '' : ' style="padding-bottom:120px"') + '>' + rows.map(function (r, i) { return '<div class="hl1" data-li="' + i + '">' + rowHTML(r, { sm: 1, nodot: !i }) + '<div class="hz2">' + esc(zz[i]) + '</div></div>'; }).join('') + '</div>' +
       '<div class="htip">💡 題目 每 個 字 的 第一個 字母 都 <b>大寫</b>：<b class="cap">A</b>bout <b class="cap">M</b>y <b class="cap">' + esc(cap(c.pet).charAt(0)) + '</b>' + esc(cap(c.pet).slice(1)) + '</div>' +
-      '<div class="hend"><button class="hsm" data-h="all">🔊 全部 唸 一次</button></div>' + ctl(1, MY ? (TO25 ? '🎮 開始 25 題 ▶' : '✔ 複習 完 了') : '✍️ 換 我 打 ▶');
+      '<div class="hend">' + '<button class="hsm" data-h="all">🔊 全部 唸 一次</button></div>' + ctl(1, MY ? (TO25 ? '🎮 開始 25 題 ▶' : '✔ 複習 完 了') : '✍️ 寫 我 的 短文 ▶');
     var nx = $('.hctl .nx'); if (nx) nx.setAttribute('data-h', 'go');   /* 最 重要 的 按鈕 放 在 下面 固定 那 一排（不用 捲 就 看得到）*/
     if (!MY) { ls('r2how_seen', '1'); ls('r2pre', JSON.stringify({ ch: c, t: Date.now() })); H.seen = true; if (window.R2M) R2M.done('how'); }
     else { var id = me(); if (id) ls('r2myrev:' + id, String(Date.now())); if (window.R2M) R2M.done('rev'); }
     later(function () { readAll(0); }, 700); }
-  function readAll(i) { var L = document.querySelectorAll('.hl1'); if (i >= L.length) return; var e = L[i]; [].forEach.call(L, function (x) { x.classList.remove('cur'); }); e.classList.add('cur');
+  function readAll(i) { var L = document.querySelectorAll('.hl1'); if (i >= L.length) return; var e = L[i]; e.style.scrollMarginBottom = '220px'; [].forEach.call(L, function (x) { x.classList.remove('cur'); }); e.classList.add('cur');
     try { e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {}
     var text = i === 0 ? title() : sen(SC[i - 1]); say(text, [].slice.call(e.querySelectorAll('.hw')), function () { e.classList.remove('cur'); later(function () { readAll(i + 1); }, 250); }); }
-  function go() { stop(); if (MY) { location.href = TO25 ? 'index.html?go=g' : 'index.html'; return; } location.href = BACK ? 'story.html?res=1' : 'story.html?from=how'; }
+  function go() { stop(); if (MY) { location.href = TO25 ? 'index.html?go=g' : 'index.html'; return; } /* 2026-12-18 第一百二十六次（老師：學生 看完 動畫 沒辦法 寫）：以前 回到 寫 短文 的 封面，又 問 一次 一人／兩人 ➜ 現在 帶著 大廳 選 的 一人／兩人，直接 進 選 單字 */
+    if (!BACK) { try { sessionStorage.setItem('r2mgo', ls('r2mode') === '2' ? '2' : '1'); } catch (e) { } }
+    location.href = BACK ? 'story.html?res=1' : 'story.html?from=how'; }
   document.addEventListener('click', function (e) { var t = e.target, b = t.closest && t.closest('[data-h]');
     if (b && !b.disabled) { var k = b.getAttribute('data-h');
       if (k === 'p') { H.i = Math.max(0, H.i - 1); H.pause = 0; draw(); } else if (k === 'n') { H.i = Math.min(SC.length + 1, H.i + 1); H.pause = 0; draw(); }
