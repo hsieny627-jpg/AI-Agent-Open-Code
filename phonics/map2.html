@@ -3869,6 +3869,9 @@ function pk2Cell(u,c){return '<span class="pk2c '+c+'"><b class="en">'+u.l+'</b>
 function pk2HTML(d){const L=a=>a.map(u=>u.l).join(' '),T=a=>a.map(pk2Tx).join(' ');
   const why=d.sd&&!d.y.length?'這 題 的 聲音 是 '+T(d.o)+' ＝ '+L(d.o)+' ✔':d.y.length&&d.o.length?'你 的 '+L(d.y)+' ＝ '+T(d.y)+' ✖ ➜ 這 題 要 '+L(d.o)+' ＝ '+T(d.o)+' ✔':d.o.length?'少 了 '+L(d.o)+' ＝ '+T(d.o)+' 這個 聲音':'多 了 '+L(d.y)+' ＝ '+T(d.y)+'，這 題 沒有 這個 聲音';
   return '<div class="pk2" id="pk2"><div class="pk2h">🔍 關鍵 在 這裡</div><div class="pk2r">'+d.y.map(u=>pk2Cell(u,'no')).join('')+(d.y.length&&d.o.length?'<span class="pk2a">➜</span>':'')+d.o.map(u=>pk2Cell(u,'ok')).join('')+'</div><div class="pk2y">'+why+'</div></div>'}
+/* 2026-12-18 第一百二十八次：關鍵 剛好 是 短 o（aa）↔ 短 u（uh）＝ o 🆚 u 嘴巴 比 一比（共用 _mouth_ou.js；拼音 地圖 遊戲、44 音、字母 的 聲音 都 走 mouShow）*/
+function pk2Mou(d){try{if(!window.MOU||!d||d.y.length!==1||d.o.length!==1||d.y[0].cd||d.o[0].cd)return null;return MOU.is(d.y[0].t,d.o[0].t)?{y:d.y[0].t==='aa'?'o':'u',o:d.o[0].t==='aa'?'o':'u'}:null}catch(e){return null}}
+function mouShow(you,ans,intro){return MOU.show({say:say,has:c=>AV.has(c),wait:wait,tile:{o:tileHTML('aa'),u:tileHTML('uh')},you:you,ans:ans,intro:intro})}
 /* 正確 的 聲音 唸 三次（老師 1 甲：正確 發音 唸 三次）；唸 的 時候 金黃 那 格 跳 一下 */
 async function pk2Say(d,f,first,dead){if(!d.o.length)return;const cs=[...f.querySelectorAll('.pk2c.ok')];for(let r=0;r<2;r++){for(let k=0;k<d.o.length;k++){if(dead&&dead())return;const u=d.o[k],c=cs[k];if(c){c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}await say(auOf(u.t,u.cd))}if(r===0&&first)first();await wait(380)}}   /* 2026-12-09 第九十一次 老師 3 乙：唸 兩次；第 1 次 唸完 就 出現〔⏭ 我 懂了〕*/
 (function(){const st=document.createElement('style');st.textContent='.pk2{margin:2px auto 0;max-width:96%;border-radius:18px;background:rgba(10,40,24,.55);border:3px solid #FFD400;padding:4px 14px 6px;animation:pk2in .35s ease-out both}'+
@@ -3881,7 +3884,7 @@ async function pk2Say(d,f,first,dead){if(!d.o.length)return;const cs=[...f.query
 function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;f.dataset.au=info.au||'';
   f.innerHTML='<h2>'+(info.yours==null?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+(info.yours!=null?'<div class="yo">你 選 的：<s class="en">'+info.yours+'</s></div>':'')+'<div class="tip">✅ 正確：</div>'+wordBoxHTML(info.x||info)+
     '<div class="sum">'+patTxt(info2spec(info.x||info))+'：<b>'+countOf(info2spec(info.x||info)).n+' 個 聲音</b></div>'+(info.tip?'<div class="tip">💡 '+info.tip+'</div>':'')+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';phMark(f.querySelector('.yo s'),[...f.querySelectorAll('.wrow .L')]);
-  const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);{const d=pk2Key(info);if(d&&f.contains(go)){const e=document.createElement('div');e.innerHTML=pk2HTML(d);f.insertBefore(e.firstChild,go);if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');let sk=false;await pk2Say(d,f,()=>{go.disabled=false;go.textContent='⏭ 我 懂了';go.onclick=()=>{sk=true;f.hidden=true;res()}},()=>sk);if(sk)return   /* 第九十次：現場任務 也 唸出來；第九十一次：唸 兩次＋〔⏭ 我 懂了〕*/}}go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}
+  const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);{const d=pk2Key(info);if(d&&f.contains(go)){const e=document.createElement('div');e.innerHTML=pk2HTML(d);f.insertBefore(e.firstChild,go);if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');let sk=false,r1=false;const mo=pk2Mou(d);await pk2Say(d,f,()=>{r1=true;go.disabled=false;go.textContent='⏭ 我 懂了';go.onclick=()=>{sk=true;f.hidden=true;res()}},()=>sk||(mo&&r1));if(sk)return;if(mo&&!(window.__PHFAST&&!window.__PHFB)){await mouShow(mo.y,mo.o);if(sk)return;f.hidden=true;res();return}   /* 第一百二十八次：短 o／短 u 搞混 ➜ 第 2 次 換成 o 🆚 u 嘴巴 比 一比（_mouth_ou.js）*/   /* 第九十次：現場任務 也 唸出來；第九十一次：唸 兩次＋〔⏭ 我 懂了〕*/}}go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}
 /* ── 開始／下一題／結束 ── */
 /* 第六十二次：30 秒 複習 ＝ 拼音 地圖 那 一段 動畫，或 44 音 字卡 主題 的 複習（GREV 的 第一 格 ＝ 'sndN'）*/
 function revPlay(k){const g=GREV[k][0];if(/^sndS\d+$/.test(g))return sndReview(g.slice(3),$('#grevS'));if(/^snd\d+$/.test(g))return sndReview(+g.slice(3),$('#grevS'));return scPlay(SC.findIndex(x=>x.k===g),'step',$('#grevS'))}
@@ -3894,7 +3897,7 @@ function start(k,opt){opt=opt||{};if(typeof SCON!=='undefined'&&SCON&&!SCID&&typ
   /* 第六十一次 老師 2-(3)：字 太 多 ➜ 只 留 目標＋一句 玩法；玩 過 一次 以後 複習 動畫 不 自動 演（學生 自己 選 要不要 看）*/const rv=$('#grevB');if(rv)rv.onclick=()=>{rv.hidden=true;$('#grevW').hidden=false;const one=ONE;ONE=1;revPlay(k).then(()=>{ONE=one})};
   if(GREV[k]&&!window.__PHFAST&&!LS.g('pl_'+k,0)){const one=ONE;ONE=1;revPlay(k).then(()=>{ONE=one;const b=$('#gGo');if(b)b.textContent='▶ 開始！'});const b=$('#gGo');if(b)b.textContent='我 會 了 ▶ 開始'}
   $('#gGo').onclick=async()=>{TOK++;LS.s('pl_'+k,1);for(const n of ['3','2','1','GO!']){B().innerHTML='<div class="big3">'+n+'</div>';await wait(window.__PHFAST?5:650)}next()};if(window.__PHAUTO)$('#gGo').click()}
-function next(){const me=G;G.cur=GM[G.seq?G.seq[G.q]:G.k];gHud();if(G.seq&&(G.q===0||G.seq[G.q]!==G.seq[G.q-1])&&!window.__PHFAST){const b=H('div','ban',G.cur.ic+' '+G.cur.nm+'<br><span style="font-size:.7em">🎯 '+G.cur.goal+'</span>');document.body.appendChild(b);setTimeout(()=>{b.remove();if(G===me)G.cur.q()},1300)}else G.cur.q()}
+function next(){if(!G)return;   /* 第一百二十九次：3 2 1 倒數 的 時候 按 ✕ 離開 ＝ G 沒 了，不要 當掉 */const me=G;G.cur=GM[G.seq?G.seq[G.q]:G.k];gHud();if(G.seq&&(G.q===0||G.seq[G.q]!==G.seq[G.q-1])&&!window.__PHFAST){const b=H('div','ban',G.cur.ic+' '+G.cur.nm+'<br><span style="font-size:.7em">🎯 '+G.cur.goal+'</span>');document.body.appendChild(b);setTimeout(()=>{b.remove();if(G===me)G.cur.q()},1300)}else G.cur.q()}
 function q25Seq(){const last=LS.g('q25last','');let pick;for(let t=0;t<30;t++){pick=SH(GK).slice(0,5);if(pick.slice().sort().join()!==last)break}LS.s('q25last',pick.slice().sort().join());return [].concat(...pick.map(g=>[g,g,g,g,g]))}
 function gQuit(){if(G&&G.t)G.t.stop();G=null;TOK++;$('#game').hidden=true;$('#fb').hidden=true}
 $('#gx').onclick=()=>{if(G&&G.Q.length&&!G.sent)rec(G);gQuit()};
@@ -4868,6 +4871,14 @@ async function azReview(gi,t,root){const me=++TOK,L=azGr(gi).L.map(c=>ABC.BY[c])
   for(const x of L){if(me!==TOK)return;const w=x.w[0];R0.innerHTML=azFace(x,'b','big')+(t!=='p'&&w?'<span class="azrw">'+w[4]+' '+azWordHTML({w:w[0]})+'</span>':'');cap.innerHTML='🔊 <b class="en">'+azUp(x.L)+'</b> ＝ <b>'+azZy(x)+'</b>'+(t!=='p'&&w?'　例：<b class="en">'+w[0]+'</b>':'');
     R0.firstChild.classList.add('say');await say(x.au);R0.firstChild.classList.remove('say');if(t!=='p'&&w){await wait(250);if(me!==TOK)return;const e=R0.querySelector('.azw');if(e)e.classList.add('say');await say(w[2]);if(e)e.classList.remove('say')}if(me!==TOK)return;await wait(per)}
   cap.innerHTML='✔ 複習 完 了！按〔▶ 開始〕'}
+/* 2026-12-18 第一百二十八次：🔵 進階 才 會 o／u 一起 出現（基礎 azOpts 不 放 容易 搞混 的）➜ 進階、選 了 另 一個 ＝ 第 2 次 換成 o 🆚 u 嘴巴 比 一比（_mouth_ou.js，mouShow 在 _map_games.js）*/
+function azMou(info){return !!(window.MOU&&G&&G.azS&&G.azS.l==='a'&&info.t!=='s'&&info.yl&&MOU.is(info.L,info.yl))}
+function azMouGr(z){const L=azGr(z.gr).L;return L.indexOf('o')>=0&&L.indexOf('u')>=0}
+/* 第一次 玩 進階、這 一組 有 o 和 u：按〔▶ 開始〕先 演 一次（之後 不 自動 演；開場 頁 一顆〔o 🆚 u 比 一比〕可以 再 看）。⚡ 現場任務／等人 小遊戲 不 自動 演（不 拖慢 節奏）*/
+const start0az=start;
+start=function(k,opt){start0az(k,opt);try{const m=/^az(\w\d)([ba])$/.exec(k),z=m&&AZG.find(q=>q.id===m[1]),go=$('#gGo');if(!window.MOU||!z||m[2]!=='a'||!azMouGr(z)||!go||!G||G.k!==k||$('#mouAgain'))return;
+  const b=document.createElement('button');b.className='mou-again';b.id='mouAgain';b.innerHTML='<b>o</b> 🆚 <b>u</b> 比 一比';b.onclick=()=>{TOK++;mouShow(null,null,1)};   /* TOK++ ＝ 開場 的 30 秒 複習 先 停（不 可以 兩個 聲音 一起 播）*/go.parentNode.insertBefore(b,go);MOU.css();
+  const h=go.onclick;go.onclick=async ev=>{if(!MOU.seen()&&!(G&&G.live)&&!window.SCLIVE&&!window.__PHFAST&&!window.__PHAUTO){TOK++;await mouShow(null,null,1)}h.call(go,ev)}}catch(e){}};
 /* ── 答對／答錯 頁（綠底 答錯頁＋② 🔍 關鍵 在 這裡＋正確 聲音 唸 兩次）── */
 const okPage0=okPage,noPage0=noPage;
 /* 第九十三次 老師 4：答對頁／錯題頁 點 單字 ＝ 唸 正確 的 發音；點 字母 ＝ 唸 那 個 字母 的 聲音 */
@@ -4890,7 +4901,7 @@ noPage=function(info){if(!info.az)return noPage0(info);return new Promise(async 
   if(window.__PHFAST&&!window.__PHFB){f.hidden=true;res();return}
   if(info.t==='s'){for(let r=0;r<2&&!sk;r++){await azSayPair(f,info.p,r,()=>sk);if(r===0&&!sk)first();await wait(380)}}
   else{const x=ABC.BY[info.L],cs=[...f.querySelectorAll('.pk2c.ok')],big=f.querySelector('.azbig .azf');if(info.t==='i'){const e=f.querySelector('.azbig .azw');if(e)e.classList.add('say');await say(info.au);if(e)e.classList.remove('say');await wait(250)}
-    for(let r=0;r<2&&!sk;r++){cs.forEach(c=>{c.classList.remove('on');void c.offsetWidth;c.classList.add('on')});if(big)big.classList.add('say');await say(x.au);if(big)big.classList.remove('say');if(r===0&&!sk)first();await wait(420)}}   /* 第九十一次：正確 聲音 唸 兩次＋第 1 次 唸完〔⏭ 我 懂了〕*/
+    for(let r=0;r<2&&!sk;r++){cs.forEach(c=>{c.classList.remove('on');void c.offsetWidth;c.classList.add('on')});if(big)big.classList.add('say');await say(x.au);if(big)big.classList.remove('say');if(r===0&&!sk)first();await wait(420);if(r===0&&!sk&&azMou(info)){await mouShow(info.yl,info.L);if(sk)return;f.hidden=true;res();return}}}   /* 第九十一次：正確 聲音 唸 兩次＋第 1 次 唸完〔⏭ 我 懂了〕*/
   if(sk)return;go.disabled=false;go.textContent='▶ 繼續';go.onclick=()=>{f.hidden=true;res()}})};
 function azCell(x,c){return '<span class="pk2c '+c+'" data-az="'+x.L+'"><b class="en">'+azUp(x.L)+'</b><i>'+azTile(x)+'</i></span>'}
 /* 44 音 練習 路線 最 上面：🔤 字母 的 聲音（先 學 這個）*/
@@ -4900,7 +4911,7 @@ scRoute=function(){scRoute0();const h=$('#scRoute');if(!h)return;const g=h.query
     AZG.filter(z=>z.gr===gi).map(z=>{const s=AZI[z.g];return '<div class="azrc"><div class="azrt">'+s[0]+' '+s[1]+'<small>'+AZT[z.t]+'</small></div><div class="scrb">'+['b','a'].map(l=>{const k=azK(z,l),dn=LS.g('pl_'+k,0);return '<button class="btn'+(l==='b'?' go':' gold')+(dn?' dn':'')+'" data-azg="'+k+'">'+SCL[l]+(dn?' ✔':'')+'</button>'}).join('')+'</div></div>'}).join('')+'</div></div>').join('')+'</div>';
   h.insertBefore(d,g)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-azg]');if(b)start(b.dataset.azg)});
-window.PHAZ={ABC,AZG,AZI,start:k=>start(k),G:()=>G,azOpts,azClash,azCf,azPair,azGr};
+window.PHAZ={ABC,AZG,AZI,start:k=>start(k),G:()=>G,azOpts,azClash,azCf,azPair,azGr,mou:(y,o,i)=>mouShow(y,o,i),noPage:i=>noPage(i),pk2Mou};   /* mou、noPage、pk2Mou ＝ 給 量測（_verify_128.js）*/
 (function(){const st=document.createElement('style');st.textContent=
 '.azf{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border-radius:16px;border:4px solid #3C78FF;padding:4px 12px 6px;min-width:2.6em;box-shadow:0 6px 0 rgba(0,0,0,.25);color:#1A1A1A}.azf.v{border-color:#FF4D4D}'+
 '.azf .azL{font-size:clamp(34px,4.6vw,54px);font-family:Andika,"Andika New Basic",sans-serif;line-height:1}.azf.c .azL{color:#1E4FD8}.azf.v .azL{color:#E0283C}.azf.a .azL{font-size:clamp(40px,5.4vw,64px)}'+
@@ -5016,6 +5027,75 @@ function m3How(){capAni(M3K==='spell'?{cap:'🧱 聲音 積木：聽到 一個 �
   if(M2||M3)document.body.insertBefore(nv,document.body.firstChild);else{const sm=$('#s_map');nv.id='mnav';nv.hidden=TAB!=='map';sm.parentNode.insertBefore(nv,sm)}}
 if(M3){document.body.classList.add('m3');$('#m3').hidden=false;qsa(document,'main>.scr').forEach(e=>e.hidden=true);if($('#tabs'))$('#tabs').style.display='none';m3New();if(!LS.g('m3intro',0)&&!FAST){LS.s('m3intro',1);m3How()}}
 window.PHM={pracPool,m3Opts,STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start,QW,GM,q25Seq,MAPC};
+})();
+
+/* phonics/_mouth_ou.js — 2026-12-18 第一百二十八次：o 🆚 u「嘴巴 比 一比」（共用 小 模組：map／map2／map3／sounds／sounds2＋games.html）
+ * 老師（第一百二十四次 第三節 甲＋乙）：學生 分不清 短 o（hot）和 短 u（hut）➜ 🔵 進階版 o／u 一起 出現、答錯 的 時候 演 一次。
+ * ⚠ 老師 第七十七／七十八次：嘴型「句子」全部 刪、以後 不要 再 寫（「嘴巴 微開，嘴角 往 兩邊」這 種 字）➜ 這裡 **只 有 圖 和 動畫，沒有 任何 嘴型 句子**：
+ *    兩張 自己 畫 的 臉（SVG）：o ＝ 下巴 掉 最 低、嘴巴 開 最 大；u ＝ 下巴 只 掉 一點、嘴巴 小小 開。旁邊 一條 ↕ 尺 ＝ 開 多 大（看 就 懂）。
+ *    事實：短 o ＝ 美式 /ɑ/（開口 最 大 的 後 母音）、短 u ＝ /ʌ/（開口 中等、放鬆 的 中央 母音）——IPA 母音 圖 的 位置（low back／open-mid central）。
+ * 每 張 臉 正下方：字母＋雙語 注音 方塊（主程式 給，跟著 右上角〔雙語注音／KK／IPA〕）＋2 個 例字（第 1 排 hot／hut ＝ 真的 只 差 一個 母音；第 2 排 box／bus）。
+ * 流程：o ➜ u ➜ o ➜ u（各 2 次，唸 到 誰 誰 的 嘴巴 就 張開）約 5 秒；一 開始 就 有〔⏭ 我 懂了〕；唸完 ＝〔▶ 繼續〕。點 臉 ＝ 聽 那 個 聲音、點 例字 ＝ 聽 那 個 字。
+ * 用法：MOU.is(a,b)（'o'／'u'／'aa'／'uh'）；await MOU.show({say, has, tile:{o:html,u:html}, you:'o'|'u'|null, ans:'o'|'u'|null, intro:0|1})；MOU.seen()／MOU.mark()。
+ * 量測：phonics/_verify_128.js。class／id 一律 mou 開頭（全站 沒有 人 用 過）。*/
+(function(){
+  var KEY='ph_mou128_seen',N={o:'o',u:'u',aa:'o',uh:'u'};
+  var W={o:[['hot','🔥','熱的',['az_hot','h-aa-t']],['box','📦','盒子',['az_box','b-aa-ks']]],u:[['hut','🛖','小屋',['h-uh-t']],['bus','🚌','公車',['b-uh-s']]]};
+  var SND={o:'s_aa',u:'s_uh'},OPEN={o:1,u:.36};   /* 嘴巴 開 多 大（o ＝ 1；u ＝ 大約 三分之一）*/
+  function css(){if(document.getElementById('mouCss'))return;var st=document.createElement('style');st.id='mouCss';st.textContent=
+    '#mou128{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;padding:1.4vh 12px;box-sizing:border-box;text-align:center;background:linear-gradient(180deg,#0E5E3A,#063A23);color:#fff;font-family:inherit;animation:mouIn .3s ease-out both}'+
+    '#mou128 .mou-h{font-size:clamp(26px,4.2vh,44px);font-weight:900;color:#FFE680;line-height:1.1;display:flex;align-items:center;gap:.5em}#mou128 .mou-h b{font-family:var(--an,var(--andika,Andika,sans-serif));font-size:1.35em;color:#fff}#mou128 .mou-h i{font-style:normal;font-size:.8em;color:#9FF0C8}'+
+    '#mou128 .mou-row{display:flex;align-items:stretch;justify-content:center;gap:clamp(10px,3vw,40px);width:100%;max-width:1100px}'+
+    '#mou128 .mou-c{position:relative;flex:1 1 0;max-width:500px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.6vh;padding:1vh 8px 1.2vh;border-radius:26px;background:rgba(255,255,255,.07);border:4px solid rgba(255,255,255,.22);transition:transform .25s,box-shadow .25s,border-color .25s}'+
+    '#mou128 .mou-c.say{border-color:#FFD400;box-shadow:0 0 0 4px rgba(255,212,0,.35),0 0 38px rgba(255,212,0,.55);transform:scale(1.03)}'+
+    '#mou128 .mou-face{width:min(34vw,34vh,300px);height:auto;cursor:pointer;display:block}'+
+    '#mou128 .mou-l{display:flex;align-items:center;justify-content:center;gap:.4em;line-height:1}#mou128 .mou-l>b{font-family:var(--an,var(--andika,Andika,sans-serif));font-size:clamp(54px,9vh,96px);color:#FF6B6B;text-shadow:0 2px 0 rgba(0,0,0,.35)}#mou128 .mou-l>span{font-size:clamp(26px,4vh,40px)}'+
+    '#mou128 .mou-ws{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}'+
+    '#mou128 .mou-w{min-height:60px;padding:4px 14px;border-radius:16px;border:3px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;font:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer}'+
+    '#mou128 .mou-w .mou-ic{font-size:clamp(26px,4vh,38px)}#mou128 .mou-w .mou-en{font-family:var(--an,var(--andika,Andika,sans-serif));font-size:clamp(28px,4.4vh,44px);font-weight:700}#mou128 .mou-w .mou-en u{text-decoration:none;color:#FF6B6B}#mou128 .mou-w small{font-size:20px;color:#CFEFDD}'+
+    '#mou128 .mou-w.say{border-color:#FFD400;background:rgba(255,212,0,.25)}'+
+    '#mou128 .mou-tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(20px,2.8vh,26px);font-weight:900;padding:2px 14px;border-radius:99px}#mou128 .mou-tag.no{background:#E53935;color:#fff}#mou128 .mou-tag.ok{background:#FFD400;color:#2A1A00}'+
+    '#mou128 .mou-vs{align-self:center;font-size:clamp(30px,5vh,52px);flex:0 0 auto}'+
+    '#mou128 .mou-go{min-height:64px;min-width:240px;padding:8px 34px;border-radius:20px;border:0;font:inherit;font-size:clamp(24px,3.4vh,32px);font-weight:900;background:#FFD400;color:#2A1A00;cursor:pointer;box-shadow:0 5px 0 #B38F00}'+
+    '.mou-again{min-height:56px;padding:6px 20px;border-radius:16px;border:3px solid #FFD400;background:rgba(255,212,0,.12);color:#FFE680;font:inherit;font-size:22px;font-weight:800;cursor:pointer;margin:6px 10px}.mou-again b{font-family:var(--an,var(--andika,Andika,sans-serif));font-size:1.2em;color:#fff}'+
+    '@keyframes mouIn{from{opacity:0}to{opacity:1}}'+
+    '@media (orientation:portrait){#mou128 .mou-face{width:min(40vw,26vh,300px)}}';document.head.appendChild(st)}
+  /* 一張 臉（下半 臉）：h ＝ 0～1 嘴巴 開 多 大。下巴 跟著 往下 掉、右邊 ↕ 尺 跟著 變 長。*/
+  function face(k){var s='<svg class="mou-face" data-mou="'+k+'" viewBox="0 0 240 230" role="img" aria-label="'+k+'">'+
+    '<path class="mou-jaw" fill="#FFD9B3" stroke="#D9A066" stroke-width="3"/>'+
+    '<path d="M108 52 q12 12 24 0" fill="none" stroke="#D9A066" stroke-width="4" stroke-linecap="round"/>'+   /* 鼻子 */
+    '<ellipse class="mou-lip" cx="120" cy="100" rx="52" fill="#E2574C"/><ellipse class="mou-in" cx="120" cy="100" rx="40" fill="#5A1220"/>'+
+    '<path class="mou-teeth" fill="#fff"/><ellipse class="mou-tng" cx="120" rx="26" fill="#F08A8A"/>'+
+    '<g class="mou-rul"><line x1="214" x2="214" stroke="#FFD400" stroke-width="6" stroke-linecap="round"/><path class="mou-a1" fill="#FFD400"/><path class="mou-a2" fill="#FFD400"/></g></svg>';return s}
+  function draw(svg,h){var q=function(c){return svg.querySelector(c)},o=6+h*46,cy=96+o*.55,ch=150+h*52;   /* o ＝ 嘴巴 裡面 的 半高；ch ＝ 下巴 的 位置 */
+    q('.mou-jaw').setAttribute('d','M30 0 L30 '+(ch-58)+' Q34 '+(ch+26)+' 120 '+(ch+30)+' Q206 '+(ch+26)+' 210 '+(ch-58)+' L210 0 Z');
+    var lip=q('.mou-lip'),inn=q('.mou-in');lip.setAttribute('cy',cy);lip.setAttribute('ry',o+12);lip.setAttribute('rx',54-h*6);inn.setAttribute('cy',cy);inn.setAttribute('ry',o);inn.setAttribute('rx',42-h*6);
+    var rx=42-h*6,top=cy-o;q('.mou-teeth').setAttribute('d',h>.12?'M'+(120-rx*.72)+' '+(top+o*.28)+' Q120 '+(top-2)+' '+(120+rx*.72)+' '+(top+o*.28)+' Q120 '+(top+o*.5+4)+' '+(120-rx*.72)+' '+(top+o*.28)+' Z':'');
+    var t=q('.mou-tng');t.setAttribute('cy',cy+o*.62);t.setAttribute('ry',Math.max(0,o*.3));t.setAttribute('rx',Math.max(0,rx*.62));
+    var y1=cy-o,y2=cy+o,l=q('.mou-rul line');l.setAttribute('y1',y1+6);l.setAttribute('y2',y2-6);q('.mou-a1').setAttribute('d','M204 '+(y1+8)+' L214 '+(y1-6)+' L224 '+(y1+8)+' Z');q('.mou-a2').setAttribute('d','M204 '+(y2-8)+' L214 '+(y2+6)+' L224 '+(y2-8)+' Z');
+    svg.dataset.h=h.toFixed(2)}
+  function tween(svg,to,ms){return new Promise(function(res){var from=+svg.dataset.h||0,t0=performance.now();if(ms<=30){draw(svg,to);res();return}
+    (function st(){var p=Math.min(1,(performance.now()-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(svg,from+(to-from)*e);if(p<1&&svg.isConnected)requestAnimationFrame(st);else res()})()})}
+  function is(a,b){a=N[a];b=N[b];return !!a&&!!b&&a!==b}
+  function seen(){try{return !!localStorage.getItem(KEY)}catch(e){return true}}
+  function mark(){try{localStorage.setItem(KEY,'1')}catch(e){}}
+  function wordHTML(k,w){var i=w[0].indexOf(k);return '<button class="mou-w" data-mw="'+w[0]+'"><span class="mou-ic">'+w[1]+'</span><span class="mou-en">'+w[0].slice(0,i)+'<u>'+k+'</u>'+w[0].slice(i+1)+'</span><small>'+w[2]+'</small></button>'}
+  /* opt：say(code) ➜ Promise、has(code)、tile{o,u}、you、ans、intro、wait(ms)（主程式 的 wait：量測 快轉 用）*/
+  function show(opt){css();mark();opt=opt||{};var say=opt.say||function(){return Promise.resolve()},has=opt.has||function(){return true},fast=!!window.__PHFAST,
+      wait=opt.wait||function(ms){return new Promise(function(r){setTimeout(r,fast?10:ms)})};
+    return new Promise(function(res){var old=document.getElementById('mou128');if(old)old.remove();var f=document.createElement('div');f.id='mou128';var dead=false;
+      var au=function(w){for(var i=0;i<w[3].length;i++)if(has(w[3][i]))return w[3][i];return null};
+      var card=function(k){var ws=W[k].filter(function(w){return au(w)});return '<div class="mou-c" data-mc="'+k+'">'+(opt.you===k?'<span class="mou-tag no">✖ 你 選 的</span>':opt.ans===k?'<span class="mou-tag ok">✔ 這 題</span>':'')+face(k)+
+        '<div class="mou-l"><b>'+k+'</b><span>'+((opt.tile&&opt.tile[k])||'')+'</span></div><div class="mou-ws">'+ws.map(function(w){return wordHTML(k,w)}).join('')+'</div></div>'};
+      f.innerHTML='<div class="mou-h">'+(opt.intro?'<i>🔵 進階</i>':'🔍')+'<span><b>o</b> 🆚 <b>u</b></span><i>比 一比</i></div><div class="mou-row">'+card('o')+'<span class="mou-vs">🆚</span>'+card('u')+'</div><button class="mou-go" id="mouGo">⏭ 我 懂了</button>';
+      document.body.appendChild(f);var S={o:f.querySelector('[data-mou="o"]'),u:f.querySelector('[data-mou="u"]')},C={o:f.querySelector('[data-mc="o"]'),u:f.querySelector('[data-mc="u"]')};draw(S.o,OPEN.o);draw(S.u,OPEN.u);
+      var close=function(r){if(dead)return;dead=true;f.remove();res(r)};f.querySelector('#mouGo').onclick=function(){close('next')};
+      /* 唸 一次：嘴巴 從 閉著 張 到 它 的 大小，唸完 留 在 張開 的 樣子（兩張 一直 看得出 誰 大 誰 小）*/
+      var one=async function(k){C[k].classList.add('say');draw(S[k],0);var p=tween(S[k],OPEN[k],fast?0:260);await say(SND[k]);await p;C[k].classList.remove('say')},busy=false;
+      ['o','u'].forEach(function(k){S[k].onclick=async function(){if(busy)return;busy=true;await one(k);busy=false}});
+      f.querySelectorAll('.mou-w').forEach(function(b){b.onclick=async function(){var k=b.closest('.mou-c').dataset.mc,w=W[k].find(function(x){return x[0]===b.dataset.mw});if(busy)return;busy=true;b.classList.add('say');await say(au(w));b.classList.remove('say');busy=false}});
+      (async function(){busy=true;await wait(450);for(var r=0;r<2&&!dead;r++){for(var i=0;i<2&&!dead;i++){await one(i?'u':'o');await wait(330)}}busy=false;if(dead)return;var g=f.querySelector('#mouGo');g.textContent=opt.intro?'▶ 開始！':'▶ 繼續';g.dataset.done='1'})()})}
+  window.MOU={is:is,show:show,css:css,seen:seen,mark:mark,W:W,SND:SND,OPEN:OPEN,KEY:KEY};
 })();
 </script>
 <script>(function(){function mv(){var m=document.querySelector("main");if(!m)return;var s=document.getElementById("scbar"),v=document.querySelector(".vnav");if(s&&s.parentNode!==m)m.insertBefore(s,m.firstChild);if(v&&v.parentNode!==m)m.insertBefore(v,m.firstChild)}mv();document.addEventListener("DOMContentLoaded",mv)})()</script></body></html>

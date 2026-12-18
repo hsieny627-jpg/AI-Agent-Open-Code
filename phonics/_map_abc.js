@@ -193,6 +193,14 @@ async function azReview(gi,t,root){const me=++TOK,L=azGr(gi).L.map(c=>ABC.BY[c])
   for(const x of L){if(me!==TOK)return;const w=x.w[0];R0.innerHTML=azFace(x,'b','big')+(t!=='p'&&w?'<span class="azrw">'+w[4]+' '+azWordHTML({w:w[0]})+'</span>':'');cap.innerHTML='🔊 <b class="en">'+azUp(x.L)+'</b> ＝ <b>'+azZy(x)+'</b>'+(t!=='p'&&w?'　例：<b class="en">'+w[0]+'</b>':'');
     R0.firstChild.classList.add('say');await say(x.au);R0.firstChild.classList.remove('say');if(t!=='p'&&w){await wait(250);if(me!==TOK)return;const e=R0.querySelector('.azw');if(e)e.classList.add('say');await say(w[2]);if(e)e.classList.remove('say')}if(me!==TOK)return;await wait(per)}
   cap.innerHTML='✔ 複習 完 了！按〔▶ 開始〕'}
+/* 2026-12-18 第一百二十八次：🔵 進階 才 會 o／u 一起 出現（基礎 azOpts 不 放 容易 搞混 的）➜ 進階、選 了 另 一個 ＝ 第 2 次 換成 o 🆚 u 嘴巴 比 一比（_mouth_ou.js，mouShow 在 _map_games.js）*/
+function azMou(info){return !!(window.MOU&&G&&G.azS&&G.azS.l==='a'&&info.t!=='s'&&info.yl&&MOU.is(info.L,info.yl))}
+function azMouGr(z){const L=azGr(z.gr).L;return L.indexOf('o')>=0&&L.indexOf('u')>=0}
+/* 第一次 玩 進階、這 一組 有 o 和 u：按〔▶ 開始〕先 演 一次（之後 不 自動 演；開場 頁 一顆〔o 🆚 u 比 一比〕可以 再 看）。⚡ 現場任務／等人 小遊戲 不 自動 演（不 拖慢 節奏）*/
+const start0az=start;
+start=function(k,opt){start0az(k,opt);try{const m=/^az(\w\d)([ba])$/.exec(k),z=m&&AZG.find(q=>q.id===m[1]),go=$('#gGo');if(!window.MOU||!z||m[2]!=='a'||!azMouGr(z)||!go||!G||G.k!==k||$('#mouAgain'))return;
+  const b=document.createElement('button');b.className='mou-again';b.id='mouAgain';b.innerHTML='<b>o</b> 🆚 <b>u</b> 比 一比';b.onclick=()=>{TOK++;mouShow(null,null,1)};   /* TOK++ ＝ 開場 的 30 秒 複習 先 停（不 可以 兩個 聲音 一起 播）*/go.parentNode.insertBefore(b,go);MOU.css();
+  const h=go.onclick;go.onclick=async ev=>{if(!MOU.seen()&&!(G&&G.live)&&!window.SCLIVE&&!window.__PHFAST&&!window.__PHAUTO){TOK++;await mouShow(null,null,1)}h.call(go,ev)}}catch(e){}};
 /* ── 答對／答錯 頁（綠底 答錯頁＋② 🔍 關鍵 在 這裡＋正確 聲音 唸 兩次）── */
 const okPage0=okPage,noPage0=noPage;
 /* 第九十三次 老師 4：答對頁／錯題頁 點 單字 ＝ 唸 正確 的 發音；點 字母 ＝ 唸 那 個 字母 的 聲音 */
@@ -215,7 +223,7 @@ noPage=function(info){if(!info.az)return noPage0(info);return new Promise(async 
   if(window.__PHFAST&&!window.__PHFB){f.hidden=true;res();return}
   if(info.t==='s'){for(let r=0;r<2&&!sk;r++){await azSayPair(f,info.p,r,()=>sk);if(r===0&&!sk)first();await wait(380)}}
   else{const x=ABC.BY[info.L],cs=[...f.querySelectorAll('.pk2c.ok')],big=f.querySelector('.azbig .azf');if(info.t==='i'){const e=f.querySelector('.azbig .azw');if(e)e.classList.add('say');await say(info.au);if(e)e.classList.remove('say');await wait(250)}
-    for(let r=0;r<2&&!sk;r++){cs.forEach(c=>{c.classList.remove('on');void c.offsetWidth;c.classList.add('on')});if(big)big.classList.add('say');await say(x.au);if(big)big.classList.remove('say');if(r===0&&!sk)first();await wait(420)}}   /* 第九十一次：正確 聲音 唸 兩次＋第 1 次 唸完〔⏭ 我 懂了〕*/
+    for(let r=0;r<2&&!sk;r++){cs.forEach(c=>{c.classList.remove('on');void c.offsetWidth;c.classList.add('on')});if(big)big.classList.add('say');await say(x.au);if(big)big.classList.remove('say');if(r===0&&!sk)first();await wait(420);if(r===0&&!sk&&azMou(info)){await mouShow(info.yl,info.L);if(sk)return;f.hidden=true;res();return}}}   /* 第九十一次：正確 聲音 唸 兩次＋第 1 次 唸完〔⏭ 我 懂了〕*/
   if(sk)return;go.disabled=false;go.textContent='▶ 繼續';go.onclick=()=>{f.hidden=true;res()}})};
 function azCell(x,c){return '<span class="pk2c '+c+'" data-az="'+x.L+'"><b class="en">'+azUp(x.L)+'</b><i>'+azTile(x)+'</i></span>'}
 /* 44 音 練習 路線 最 上面：🔤 字母 的 聲音（先 學 這個）*/
@@ -225,7 +233,7 @@ scRoute=function(){scRoute0();const h=$('#scRoute');if(!h)return;const g=h.query
     AZG.filter(z=>z.gr===gi).map(z=>{const s=AZI[z.g];return '<div class="azrc"><div class="azrt">'+s[0]+' '+s[1]+'<small>'+AZT[z.t]+'</small></div><div class="scrb">'+['b','a'].map(l=>{const k=azK(z,l),dn=LS.g('pl_'+k,0);return '<button class="btn'+(l==='b'?' go':' gold')+(dn?' dn':'')+'" data-azg="'+k+'">'+SCL[l]+(dn?' ✔':'')+'</button>'}).join('')+'</div></div>'}).join('')+'</div></div>').join('')+'</div>';
   h.insertBefore(d,g)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-azg]');if(b)start(b.dataset.azg)});
-window.PHAZ={ABC,AZG,AZI,start:k=>start(k),G:()=>G,azOpts,azClash,azCf,azPair,azGr};
+window.PHAZ={ABC,AZG,AZI,start:k=>start(k),G:()=>G,azOpts,azClash,azCf,azPair,azGr,mou:(y,o,i)=>mouShow(y,o,i),noPage:i=>noPage(i),pk2Mou};   /* mou、noPage、pk2Mou ＝ 給 量測（_verify_128.js）*/
 (function(){const st=document.createElement('style');st.textContent=
 '.azf{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border-radius:16px;border:4px solid #3C78FF;padding:4px 12px 6px;min-width:2.6em;box-shadow:0 6px 0 rgba(0,0,0,.25);color:#1A1A1A}.azf.v{border-color:#FF4D4D}'+
 '.azf .azL{font-size:clamp(34px,4.6vw,54px);font-family:Andika,"Andika New Basic",sans-serif;line-height:1}.azf.c .azL{color:#1E4FD8}.azf.v .azL{color:#E0283C}.azf.a .azL{font-size:clamp(40px,5.4vw,64px)}'+
