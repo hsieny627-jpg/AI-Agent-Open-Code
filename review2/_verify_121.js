@@ -66,17 +66,18 @@ const U = 'file://' + path.resolve(__dirname) + '/';
       ok(m.st === 'dnllll' && /story\.html\?pre=1/.test(m.go) && m.cheer, w + ' 看完 動畫 ➜ 解鎖 寫 短文＋🔓 ' + JSON.stringify(m));
       const ch = await p.evaluate(() => { const o = document.getElementById('r2cheer'), t = o.innerText; document.getElementById('r2cno').click(); return t; }); ok(/做完 了/.test(ch) && /解鎖/.test(ch) && /寫 我 的 短文/.test(ch), w + ' 🔓 的 字 ' + ch);
       await p.evaluate(() => localStorage.setItem('r2st:41012', '1')); await p.waitForTimeout(1800); m = await map(p);
-      ok(/^dd/.test(m.st) && m.more, w + ' 寫完 ➜ 下一步＋其他 練習 ' + JSON.stringify(m)); await p.evaluate(() => { const c = document.getElementById('r2cno'); if (c) c.click(); });
+      ok(/^dd/.test(m.st) && !m.more && m.fold, w + ' 寫完 ➜ 下一步（第一百二十七次：其他 按鈕 一律 藏）' + JSON.stringify(m)); await p.evaluate(() => { const c = document.getElementById('r2cno'); if (c) c.click(); });
       if (m.sk) { await p.click('#r2msk', { force: true }); await p.waitForTimeout(400); m = await map(p); }
       ok(m.st === 'dddnll' && /how\.html\?my=1&to=25/.test(m.go), w + ' 第 4 步 ＝ 複習＋25 題 ' + JSON.stringify(m));
       await p.evaluate(() => localStorage.setItem('r2x:41012', '1')); await p.waitForTimeout(1800); await p.evaluate(() => { const c = document.getElementById('r2cno'); if (c) c.click(); }); m = await map(p);
-      ok(m.st === 'ddddnl' && /retro\.html\?back=1&id=41012/.test(m.go), w + ' 第 5 步 ＝ 問卷 帶 號碼 ' + JSON.stringify(m));
-      await p.evaluate(() => localStorage.setItem('r2rt:41012', '1')); await p.waitForTimeout(1800); await p.evaluate(() => { const c = document.getElementById('r2cno'); if (c) c.click(); }); m = await map(p);
-      ok(m.st === 'dddddn' && /adv=1/.test(m.go), w + ' 第 6 步 ＝ 進階 ' + JSON.stringify(m));
-      await p.evaluate(() => localStorage.setItem('r2stn:41012', '2')); await p.waitForTimeout(1800); await p.evaluate(() => { const c = document.getElementById('r2cno'); if (c) c.click(); });
+      ok(m.st === 'ddddnl' && /adv=1/.test(m.go), w + ' 第 5 步 ＝ 進階（第一百二十七次 對調）' + JSON.stringify(m));
+      await p.evaluate(() => localStorage.setItem('r2stn:41012', '2')); await p.waitForTimeout(1800); await p.evaluate(() => { const c = document.getElementById('r2cno'); if (c) c.click(); }); m = await map(p);
+      ok(m.st === 'dddddn' && /retro\.html\?back=1&id=41012/.test(m.go), w + ' 第 6 步 ＝ 問卷 帶 號碼 ' + JSON.stringify(m));
+      await p.evaluate(() => localStorage.setItem('r2rt:41012', '1')); await p.waitForTimeout(1800); await p.evaluate(() => { const c = document.getElementById('r2cno'); if (c) c.click(); });
       ok(await p.evaluate(() => /全部 完成/.test(document.getElementById('r2map').innerText)), w + ' 全部 完成'); ok(!er.length, w + ' JS 錯誤 ' + er[0]); await ctx.close(); }
-    /* 老師 電腦 ＝ 全部 解鎖、原本 按鈕 都 在 */
+    /* 老師 電腦 ＝ 全部 解鎖；其他 按鈕 先 收起來，按〔⚙ 老師 專用〕才 出現（第一百二十七次）*/
     { const { ctx, p, er } = await mk(''); await p.goto(U + 'index.html'); await p.waitForTimeout(1200);
+      const f0 = await p.evaluate(() => { const g = getComputedStyle(document.getElementById('goG')).display === 'none' && getComputedStyle(document.getElementById('goT')).display === 'none' && getComputedStyle(document.querySelector('#lobby .r2x')).display === 'none'; const m = document.getElementById('r2more'); const v = !!m.offsetParent; m.click(); return g && v; }); ok(f0, w + ' 老師 電腦 一 進來 也 只有 地圖＋〔⚙ 老師 專用〕'); await p.waitForTimeout(200);
       const t = await p.evaluate(() => ({ lk: document.querySelectorAll('#r2map .mst:not(.open):not(.now):not(.dn)').length, x: getComputedStyle(document.querySelector('#lobby .r2x')).display !== 'none', g: getComputedStyle(document.getElementById('goG')).display !== 'none' }));
       ok(!t.lk && t.x && t.g, w + ' 老師 電腦 ' + JSON.stringify(t)); ok(!er.length, w + ' JS 錯誤 ' + er[0]); await ctx.close(); }
     /* ── 問卷：帶 號碼 進來 不用 打；做完 記＋回 地圖 ── */

@@ -35,6 +35,13 @@ button{font-family:inherit;cursor:pointer}
 .hw.vb b{background:#E5484D;color:#fff;border-radius:12px;padding:0 10px}.hw.vb.gl b{padding:0 8px 0 4px}
 .hw.slot{border:3px dashed #FFD54A;background:rgba(255,213,74,.12)}.hw.slot b{color:#FFE38A}
 .hw.slot.fly{animation:hfly .55s both}
+/* 2026-12-18 第一百二十七次（老師：can 不是 動詞，read 才 是）：can ＝ 🤝 幫手（紫）、後面 的 動作 ＝ 動詞（紅 底，虛線 框 ＝ 可以 換）*/
+.hw.hp b{background:#6D4BD8;color:#fff;border-radius:12px;padding:0 10px}.hw.slot.vbs b{background:#E5484D;color:#fff;border-radius:12px;padding:0 10px}
+.hpx{background:#6D4BD8;color:#fff;border-radius:10px;padding:0 8px}.vbt{background:#E5484D;color:#fff;border-radius:10px;padding:0 8px}
+/* 上面 那 排 的 登入 列：一行、不 蓋 住 下面（老師 截圖：直放 iPad 折 成 兩行 蓋住〔寫 我 的 短文〕）*/
+.top .tb{white-space:nowrap;flex:0 0 auto}.top #scbarW{flex:0 1 auto;min-width:0;display:flex;justify-content:center}
+.top #scbar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap;margin:0!important;padding:2px 10px!important;border-width:2px!important;border-radius:16px!important;font-size:20px!important;max-height:56px;background:#0D1F14}
+.top #scbar[hidden]{display:none!important}.top #scbar a.scH{display:none!important}.top #scbar button{min-height:44px!important;padding:2px 14px!important;font-size:20px!important}
 .hw.on{transform:scale(1.14);box-shadow:0 0 0 4px #FFD54A,0 0 26px rgba(255,213,74,.8);background:rgba(255,213,74,.18)}.hw.on i{color:#fff;font-size:clamp(25px,3.7vh,36px)}
 .hw.ok{box-shadow:0 0 0 5px #3DDC84;background:rgba(61,220,132,.22)}.hw.no{animation:hshake .5s}
 .pick .hw{border-color:rgba(255,255,255,.35)}

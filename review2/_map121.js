@@ -24,7 +24,7 @@
     return s; }
   function steps(id) { var L = [];
     if (pp()) L.push({ k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + id });
-    L.push({ k: 'how', w: '看懂 6 句 的 意思：名字、顏色、喜歡 的 東西、喜歡 的 活動', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
+    L.push({ k: 'how', w: '看懂 6 句 的 意思：名字、顏色、喜歡 的 東西、會 做 的 事', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
     L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；唸 清楚', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1' });
     L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 短文', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13', skip: 1 });
     L.push({ k: 'x25', w: 'He／She、likes 的 s、can 後面 不 加 s', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25' });
@@ -32,7 +32,7 @@
     var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + id }
       : { k: 'q', w: '說 出 自己 真的 的 感覺', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id };
     var A = { k: 'adv', w: '用 新 的 字，再 寫 一篇 更 棒 的', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1' };
-    if (pp()) { L.push(A); L.push(Q); } else { L.push(Q); L.push(A); }
+    /* 2026-12-18 第一百二十七次（老師：第 5 步 ＝ 進階：第二篇、第 6 步 才 是 問卷；每 一班 都 一樣）*/ L.push(A); L.push(Q);
     return L; }
   function cur(L, s) { for (var i = 0; i < L.length; i++) if (!s[L[i].k]) return i; return L.length; }
   var CSS = '#r2map{width:min(100%,1000px);margin:8px auto;padding:12px 10px 14px;border-radius:26px;background:rgba(10,16,44,.82);border:3px solid #4C5FA5;color:#fff;font-family:inherit;text-align:center}' +
@@ -61,7 +61,7 @@
     '@keyframes gfin{to{transform:translateX(14px)}}@keyframes gdm{0%,30%{border-color:#FFD54A;color:#FFE38A;transform:scale(1.1)}34%,100%{border-color:#4C5FA5;color:#CFE0FF;transform:none}}' +
     '.mall{font-size:clamp(26px,3.8vh,36px);font-weight:900;color:#9BF5B8}' +
     '.mmore{min-height:56px;margin:10px auto 0;display:block;border-radius:999px;border:2px solid #8FA4D8;background:#1C2650;color:#fff;font:inherit;font-size:20px;font-weight:900;padding:4px 24px;cursor:pointer}' +
-    'body.r2fold #lobby .r2x,body.r2fold #goSS,body.r2fold #goT,body.r2fold #goS,body.r2fold #goG,body.r2fold #goR{display:none!important}' +
+    'body.r2fold #lobby .r2x,body.r2fold #goSS,body.r2fold #goT,body.r2fold #goS,body.r2fold #goG,body.r2fold #goR,body.r2fold #lnote{display:none!important}.mmore{opacity:.75;font-size:18px!important;min-height:48px!important}' +
     '#r2cheer{position:fixed;inset:0;z-index:96;background:rgba(5,8,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#fff;font-family:inherit}' +
     '#r2cheer .c1{font-size:clamp(34px,6vh,58px);font-weight:900;color:#9BF5B8;animation:mpop .6s both}#r2cheer .c2{font-size:clamp(24px,3.6vh,34px);font-weight:900;color:#FFE38A}' +
     '#r2cheer .lk{font-size:clamp(60px,12vh,110px);animation:munlock 1.4s .3s both}' +
@@ -76,11 +76,10 @@
      * 學生 的 大廳 ＝ 一次 只 有 一步：① 🔑 登入 ➜ ② 🙋／👥 怎麼 用 平板（沒有 預先 選好，一定 要 自己 點）➜ ③ ▶ 做 任務。上面 一條 步驟 條，現在 這 一步 發亮。
      * 老師 電腦（tch）＝ 照舊 全部 看得到。② 選 過 ＝ sessionStorage r2mok ＝ 號碼（關掉 分頁、換 人 登入 ＝ 再 問 一次）。 */
     /* 2026-12-18 第一百二十六次（老師：學生 一 進來 先 一眼 看到「一人 一台／兩人 一台」，點 了 直接 出現 任務 地圖＋第一個 步驟）：① 👥 一人 還是 兩人 ➜ ② 🔑 登入（地圖 已經 看得到）➜ ③ ▶ 做 任務 */
-    if (!T) { var gs = !mok() ? 1 : (!id ? 2 : 3);
-      h += '<div class="mgd" id="r2gd">' + [['👥', '一人 還是 兩人'], ['🔑', '登入'], ['▶', '做 任務']].map(function (x, i) { return (i ? '<span class="ga">➜</span>' : '') + '<span class="gs' + (i + 1 === gs ? ' now' : i + 1 < gs ? ' dn' : '') + '"><b>' + (i + 1 < gs ? '✔' : i + 1) + '</b>' + x[0] + ' ' + x[1] + '</span>'; }).join('') + '</div>';
-      if (gs === 1) return h + '<div class="mg1"><div class="gq">今天 怎麼 用 平板？<small>（聽 老師 說 的，點 一個）</small></div><div class="mmode big" id="r2mmode"><button type="button" data-md="1"><span class="gi">🙋<i>📱</i></span>一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2"><span class="gi">🙋🙋<i>📱</i></span>兩人 一台 平板<small>兩個 人 用 同 一台，一起 寫</small></button></div><div class="sb">👆 點 一個，就 會 出現 任務 地圖。</div></div>';
-      h += '<div class="mchip" id="r2mmode"><span>' + (md === 2 ? '👥 兩人 一台 平板' : '🙋 一人 一台 平板') + '</span><button type="button" data-md="' + (md === 2 ? 1 : 2) + '">🔁 換成「' + (md === 2 ? '🙋 一人 一台' : '👥 兩人 一台') + '」</button></div>' + (md === 2 && id ? '<div class="sb g2n">👥 第二位 同學：到「✍️ 寫 我 的 短文」的 時候 再 登入。</div>' : ''); }
-    else h += '<div class="mmode" id="r2mmode"><button type="button" data-md="1" class="' + (md === 1 ? 'on' : '') + '">🙋 一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2" class="' + (md === 2 ? 'on' : '') + '">👥 兩人 一台 平板<small>兩個 人 一起 寫，各 算 各 的 分數</small></button></div>';
+    /* 2026-12-18 第一百二十七次（老師：學生 登入 以後 沒有 出現 截圖 的 畫面；一次 只 一個 主題 畫面）：
+     * 還 沒 選 ＝ 只有 兩張 大卡；選 了 ＝ 跟 老師 截圖 一模一樣：上面 兩顆（選 的 那 顆 ✔ 發亮）＋ 🗺 地圖 ＋〔現在 做〕。步驟 條、〔🔁 換成〕拿掉（點 另 一顆 ＝ 換）。 */
+    if (!T && !mok()) return '<div class="mg1"><div class="gq">今天 怎麼 用 平板？<small>（聽 老師 說 的，點 一個）</small></div><div class="mmode big" id="r2mmode"><button type="button" data-md="1"><span class="gi">🙋<i>📱</i></span>一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2"><span class="gi">🙋🙋<i>📱</i></span>兩人 一台 平板<small>兩個 人 用 同 一台，一起 寫</small></button></div><div class="sb">👆 點 一個，就 會 出現 任務 地圖。</div></div>';
+    h += '<div class="mmode" id="r2mmode"><button type="button" data-md="1" class="' + (md === 1 ? 'on' : '') + '">🙋 一人 一台 平板<small>自己 寫 自己 的 短文</small></button><button type="button" data-md="2" class="' + (md === 2 ? 'on' : '') + '">👥 兩人 一台 平板<small>兩個 人 一起 寫，各 算 各 的 分數</small></button></div>' + (!T && md === 2 && id ? '<div class="sb g2n">👥 第二位 同學：到「✍️ 寫 我 的 短文」的 時候 再 登入。</div>' : '');
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '🔑 先 登入，才 知道 你 做到 哪裡') + '</small></div><div class="mrow">';
     for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], cls = d ? 'dn' + (T || L[i].k === 'how' || L[i].k === 'st' || L[i].k === 'x25' || L[i].k === 'rc' ? ' open' : '') : (i === c && id ? 'now' : (T ? 'open' : ''));
       h += (i ? '<span class="mar">➜</span>' : '') + '<div class="mst ' + cls + '" data-mk="' + L[i].k + '" data-go="' + L[i].go + '"><span class="n">' + (d ? '✔' : (cls ? i + 1 : '🔒')) + '</span><span class="i">' + L[i].ic + '</span><span class="t">' + L[i].t + '</span></div>'; }
@@ -102,12 +101,15 @@
         var sk = t.closest && t.closest('#r2msk'); if (sk) { ls('r2m_skip:' + me(), '1'); last = ''; render(); return; }
         var b = t.closest && t.closest('#r2mgo'); if (b) { e.preventDefault(); var L = steps(me()), c = cur(L, st(me())); go(L[c].k, L[c].go); return; }
         var s = t.closest && t.closest('.mst.now,.mst.open'); if (s) go(s.getAttribute('data-mk'), s.getAttribute('data-go')); });
-      var mb = document.createElement('button'); mb.className = 'mmore'; mb.id = 'r2more'; mb.textContent = '📦 其他 練習（字卡、作品牆、句子 的 秘密…）'; at.parentNode.insertBefore(mb, at);
-      mb.onclick = function () { var f = document.body.classList.toggle('r2fold'); mb.textContent = f ? '📦 其他 練習（字卡、作品牆、句子 的 秘密…）' : '⬆ 收起來'; }; }
+      /* 2026-12-18 第一百二十七次（老師：老師 上課 版、學生 自學 精簡 版、25 題 闖關 等 按鈕 一律 暫時 先 隱藏，只 留 任務 地圖）：
+       * 學生 ＝ 永遠 只有 地圖（沒有〔📦 其他 練習〕）；老師 電腦 ＝ 也 先 收起來，地圖 下面 一顆 小 的〔⚙ 老師 專用〕才 打開。 */
+      var mb = document.createElement('button'); mb.className = 'mmore'; mb.id = 'r2more'; mb.textContent = '⚙ 老師 專用：顯示 其他 按鈕'; at.parentNode.insertBefore(mb, at);
+      mb.onclick = function () { var f = document.body.classList.toggle('r2fold'); mb.textContent = f ? '⚙ 老師 專用：顯示 其他 按鈕' : '⬆ 收起來'; };
+      /* 地圖 搬到 標題 正下方（上面 不 夾 別 的 按鈕）*/ var g0 = document.getElementById('goT'); if (g0 && g0.parentNode === m.parentNode) m.parentNode.insertBefore(m, g0); }
     var h = html(id); if (h !== last) { last = h; m.innerHTML = h; }
-    var T = tch(), mb2 = document.getElementById('r2more'), s = st(id);
-    if (T) { document.body.classList.remove('r2fold'); mb2.style.display = 'none'; }
-    else { mb2.style.display = s.st ? '' : 'none'; if (!render.init) { render.init = 1; document.body.classList.add('r2fold'); } if (!s.st) document.body.classList.add('r2fold'); }
+    var T = tch(), mb2 = document.getElementById('r2more');
+    if (!render.init) { render.init = 1; document.body.classList.add('r2fold'); }
+    if (T) mb2.style.display = ''; else { mb2.style.display = 'none'; document.body.classList.add('r2fold'); }
     cheer(id); }
   /* 🎉 做完 一個 ➜ 🔓 下一個 解鎖 了（回到 大廳 那一刻 演 一次）*/
   function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ var L = steps(id), s = st(id), c = cur(L, s), k = 'r2m_at:' + id, old = ls(k);

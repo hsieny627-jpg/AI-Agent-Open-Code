@@ -10,7 +10,7 @@ const PHC = fs.existsSync(path.join(__dirname, 'ph', 'credits.json')) ? JSON.par
 const PH = {}; Object.keys(PHC).forEach(k => { PH[k] = PHC[k].map(c => [c.f, c.by, c.lic, c.url]); });
 const ZH = {}; ['pet', 'col', 'lk', 'cn'].forEach(k => SUB[k].basic.concat(SUB[k].adv).forEach(w => { ZH[w[0].replace(/^a /, '')] = w[1].replace(/^一[隻條] /, ''); }));
 const FXL = (() => { const s = fs.readFileSync(path.join(__dirname, '_fx3d.js'), 'utf8'); return eval('(' + /var LIST = (\[[\s\S]*?\]\]);/.exec(s)[1] + ')'); })();
-const JS = fs.readFileSync(path.join(__dirname, '_teacher85.js'), 'utf8');
+const JS = fs.readFileSync(path.join(__dirname, '_teacher85.js'), 'utf8') + '\n/* 2026-12-18 第一百二十七次：秒懂化（分頁、🎬 怎麼 算、📋 秒懂 成績卡）*/\n' + fs.readFileSync(path.join(__dirname, '_teacher127.js'), 'utf8');
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🐾 Review 2 老師 專區</title>

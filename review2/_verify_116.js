@@ -47,7 +47,7 @@ const file = f => 'file://' + path.join(__dirname, f.split('?')[0]) + (f.include
       ck(/老師 還沒 開放 402/.test(await p.evaluate(() => document.body.innerText)), tag0 + ' 402 沒 開 卻 能 做'); await p.close(); }
     /* ⑤ 老師 專區 開放 面板 */
     { const p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }); const saved = []; await fb(p, saved);
-      await p.addInitScript(() => localStorage.setItem('t25ok', String(Date.now() + 864e5))); await p.goto(file('teacher.html')); await p.waitForTimeout(700);
+      await p.addInitScript(() => localStorage.setItem('t25ok', String(Date.now() + 864e5))); await p.goto(file('teacher.html') + '?all=1'); await p.waitForTimeout(700);
       const o = await p.evaluate(() => { const d = document.getElementById('r2op'); return d ? { rows: d.querySelectorAll('.rw').length, on: [].map.call(d.querySelectorAll('button.on'), x => x.dataset.c + x.dataset.m).join(','), over: [].some.call(d.querySelectorAll('button'), x => x.getBoundingClientRect().right > innerWidth + 1) } : null; });
       ck(o && o.rows === 5 && /406pp/.test(o.on) && /410rt/.test(o.on) && /402,|402$/.test(o.on.replace(/402(?=,|$)/, '402')), tag0 + ' 老師 面板 ' + JSON.stringify(o)); ck(o && !o.over, tag0 + ' 老師 面板 超出');
       await p.click('#r2op button[data-c="409"][data-m="rt"]'); await p.waitForTimeout(400);

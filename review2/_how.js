@@ -38,8 +38,8 @@
       tok: function (c) { return [[he(), '牠', sc()], ['likes', '喜歡', 'vb'], [c.lk, zh('lk', c.lk), 'slot']]; }, z: function (c) { return '牠 喜歡 ' + zh('lk', c.lk) + '。'; },
       tip: function () { return '<b class="' + sc() + '">' + he() + '</b> ＋ like<b class="red pulse">s</b>（要 加 <b class="red">s</b>）　東西 很多 個 也 加 s：ball<b class="red">s</b>　<small>fish、milk 不 加</small>'; }, find: ['喜歡', 1] },
     { k: 'cn', n: 6, ic: '💪', t: '牠 會 做 什麼？', ask: '👆 選 牠 會 做 的 事',
-      tok: function (c) { return [[he(), '牠', sc()], ['can', '會', 'vb'], [c.cn, zh('cn', c.cn), 'slot']]; }, z: function (c) { return '牠 會 ' + zh('cn', c.cn) + '。'; },
-      tip: '<b class="hl">can</b> ＋ 動作 ＝ 會…　動作 <b>不 加 s</b>：can run ✔　<s>can runs</s> ✖', find: ['會', 1] }
+      tok: function (c) { return [[he(), '牠', sc()], ['can', '會', 'hp'], [c.cn, zh('cn', c.cn), 'slot vbs']]; }, z: function (c) { return '牠 會 ' + zh('cn', c.cn) + '。'; },
+      tip: '<b class="hpx">can</b>（🤝 幫手）＋ <b class="vbt">動作</b>（動詞）＝ 會…　動作 <b>不 加 s</b>：can run ✔　<s>can runs</s> ✖', find: ['會', 1] }
   ];
   function sen(s) { return s.tok(H.ch).map(function (t, i) { return (i && !/gl/.test(t[2]) ? ' ' : '') + t[0]; }).join('') + '.'; }
   function title() { return 'About My ' + cap(H.ch.pet); }

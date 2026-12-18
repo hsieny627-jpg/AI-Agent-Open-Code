@@ -1,0 +1,72 @@
+/* review2/_stu127.js — 2026-12-18 第一百二十七次：result.html〔👤 每一位〕點 一列 ＝ 📋 這 一位 的 秒懂 報告（老師：每 一位 學生 各 方面 的 表現
+ * 用 秒懂 動畫＋圖示＋圖表 說明，讓 學生 和 家長 心服口服）。只寫 ES5。接 在 _result123.js 後面（同 一個 <script>）。
+ * **計算 一個 字 都 沒 改**：只 讀 window.__R.C（core() 的 結果）、DQ、mot()、svv()、CORE。只有 班級＋號碼，沒有 姓名。
+ * 5 幕 自己 演：① 總分 前測 ➜ 後測 ② 聽 讀 打 說 四 項 ③ 😊 動機 6 題 ④ 👍 做得 好／🎯 下次 更 好 ⑤ 這 個 分數 公平 嗎；〔🔁 再 播〕〔⚡ 全部 出來〕〔🖨 列印 給 家長〕 */
+(function () {
+  var FAST = !!window.__FAST123, E = function (q) { return document.getElementById(q); };
+  var CSS = '#u127{position:fixed;inset:0;z-index:90;background:rgba(3,5,14,.95);display:none;overflow:auto;padding:14px}#u127.on{display:block}' +
+    '#u127 .dg{max-width:1100px;margin:0 auto;background:#0E1533;border:3px solid #FFD54A;border-radius:24px;padding:14px 18px;position:relative}' +
+    '#u127 .x{position:sticky;top:0;float:right;min-height:60px;min-width:60px;font-size:28px;border:0;border-radius:16px;background:#FF6B6B;color:#fff;z-index:3;cursor:pointer}' +
+    '#u127 h2{margin:4px 0 6px;font-size:clamp(26px,3.6vh,34px);color:#FFD54A}#u127 h2 small{font-size:.62em;color:#FFB4B4}' +
+    '.us{opacity:0;transform:translateY(24px);transition:all .6s;border-top:2px dashed #2A3466;margin-top:14px;padding-top:12px;text-align:left}.us.go{opacity:1;transform:none}' +
+    '.us h4{margin:0 0 10px;font-size:clamp(22px,3vh,27px);color:#9BF5B8}.us h4 small{font-size:.8em;color:#CFE0FF;font-weight:700}' +
+    '.ub2{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,4vw,48px);min-height:250px}.ub2 .cl{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:22px;font-weight:900;color:#CFE0FF}' +
+    '.ub2 .nm{font-size:clamp(38px,5.4vh,56px);font-weight:900;color:#fff;line-height:1}.ub2 .br{width:clamp(86px,12vw,140px);height:0;border-radius:16px 16px 0 0;background:#8FA4D8;transition:height 1.3s cubic-bezier(.2,.8,.2,1)}.ub2 .br.b{background:linear-gradient(#FFE07A,#F5B829)}' +
+    '.ub2 .up{align-self:center;text-align:center;font-weight:900;opacity:0;transform:scale(.5);transition:all .6s}.ub2 .up.go{opacity:1;transform:none}.ub2 .up .a{font-size:56px;line-height:1}.ub2 .up .d{font-size:clamp(38px,5.4vh,56px);color:#7CFFB2;line-height:1.1}.ub2 .up.dn .d{color:#FFB4B4}.ub2 .up small{font-size:20px;color:#CFE0FF;display:block}' +
+    '.usay{font-size:clamp(21px,2.8vh,25px);font-weight:800;color:#fff;text-align:center;line-height:1.6;margin-top:10px}.usay b{color:#FFD54A}' +
+    '.up4{display:grid;grid-template-columns:150px 1fr 170px;gap:8px 12px;align-items:center;font-size:22px;font-weight:900}.up4 .k{color:#fff}.up4 .k small{display:block;font-size:17px;color:#BFD3FF}' +
+    '.up4 .t{position:relative;height:46px}.up4 .t i{position:absolute;left:0;height:20px;border-radius:10px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}.up4 .t i.a{top:2px;background:#8FA4D8}.up4 .t i.b{top:24px;background:#F5B829}.up4 .t:before{content:"";position:absolute;inset:2px 0;border-radius:10px;background:#18224A}' +
+    '.up4 .d{text-align:right;color:#7CFFB2}.up4 .d.dn{color:#FFB4B4}.up4 .d.z{color:#BFD3FF}.ulg{font-size:19px;color:#CFE0FF;font-weight:800;margin-bottom:8px}.ulg i{display:inline-block;width:18px;height:14px;border-radius:5px;margin:0 4px 0 12px;vertical-align:-1px}' +
+    '.uq{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,36%) 90px;gap:8px 12px;align-items:center;font-size:21px;font-weight:800;margin-top:8px}.uq .tx small{display:block;font-size:17px;color:#BFD3FF}' +
+    '.uq .tr{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#FF8A8A,#FFD54A,#7CFFB2)}.uq .tr u{position:absolute;top:-8px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:3px solid #fff;left:0;transition:left 1.2s}.uq .tr u.a{background:#8FA4D8}.uq .tr u.b{background:#FFD54A;z-index:1}' +
+    '.uq .d{text-align:right;color:#7CFFB2}.uq .d.dn{color:#FFB4B4}.uq .d.z{color:#BFD3FF}' +
+    '.ug2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (max-width:700px){.ug2{grid-template-columns:1fr}.up4{grid-template-columns:96px 1fr 132px}}' +
+    '.ug2>div{border-radius:18px;padding:12px 14px;font-size:22px;font-weight:800;line-height:1.6;background:#12301F;border:3px solid #2BCB6C;color:#fff}.ug2>div.n{background:#33260A;border-color:#F5B829}.ug2>div>b:first-child{display:block;font-size:25px}.ug2 b{color:#FFE38A}' +
+    '.uf3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.uf3 div{background:#18224A;border:3px solid #33407A;border-radius:18px;padding:12px;font-size:21px;font-weight:800;line-height:1.5;color:#fff;text-align:center}.uf3 div i{display:block;font-style:normal;font-size:46px;line-height:1.2}.uf3 b{color:#FFD54A}' +
+    '.uctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.uctl button{min-height:60px;border-radius:18px;border:3px solid #8FA4D8;background:#1C2650;color:#fff;font:inherit;font-size:22px;font-weight:900;padding:4px 22px;cursor:pointer}' +
+    '#tb tbody tr{cursor:pointer}#tb tbody tr:hover td{background:#2A3A72!important}.tip127{font-size:22px;font-weight:900;color:#FFE38A;margin:8px 0}' +
+    '@media print{body>*:not(#u127){display:none!important}#u127{position:static!important;display:block!important;background:#fff!important;padding:0}#u127 .dg{border:0!important;background:#fff!important}#u127 *{color:#000!important}#u127 .x,.uctl{display:none!important}.us{opacity:1!important;transform:none!important}.ug2>div,.uf3 div{background:#fff!important;border-color:#999!important}.up4 .t:before{background:#eee}}';
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+  var ov = document.createElement('div'); ov.id = 'u127'; document.body.appendChild(ov); var tm = [], CURID = '';
+  var PN = [['A', '🎧', '聽', '多 聽 幾 次 句子 的 語音（字卡、短文 的〔🔊〕），先 聽懂 再 選'], ['B', '📖', '讀', '用〔🎬 看懂 短文〕再 看 一次 每 個 字 下面 的 中文'], ['C', '⌨️', '打', '寫 短文 的 時候 注意：大寫 開頭、字 和 字 空 一格、句點'], ['D', '🎤', '說', '先 聽 ➜ 跟著 唸 ➜ 再 錄音；一句 可以 多 錄 幾 次']];
+  var r1 = function (x) { return Math.round(x * 10) / 10; }, sg = function (d) { return (d > 0 ? '+' : '') + r1(d); }, dc = function (d) { return d > 0 ? '' : d < 0 ? ' dn' : ' z'; };
+  function card(id) { var R = window.__R || { C: {} }, c = R.C[id] || {}, a = c.pre, b = c.post, q = DQ[id] || {}, qa = q.pre && q.pre.a, qb = q.post && q.post.a, ma = qa ? mot(qa) : null, mb = qb ? mot(qb) : null;
+    var h = '<div class="dg"><button class="x" data-a="x">✕</button><h2>📋 ' + esc(id.slice(0, 3)) + ' 班 ' + esc(id.slice(3)) + ' 號 的 秒懂 報告' + (isA(id) ? '<small>　⚠ 這 一班 上過 課 才 做 前測（進步 會 比較 小）</small>' : '') + '</h2>';
+    if (!a && !b && ma == null && mb == null) return h + '<div class="usay">這 一位 還 沒有 前測、後測、問卷 的 資料。</div></div>';
+    /* ① 總分 */
+    if (a || b) { var d = a && b ? b.tot - a.tot : null, T = R.T || {};
+      h += '<div class="us"><h4>① 🎯 英文 成績 <small>（滿分 100：聽 25＋讀 25＋打 25＋說 25）</small></h4><div class="ub2">' + (a ? '<div class="cl"><span class="nm">' + r1(a.tot) + '</span><span class="br" data-h="' + (a.tot * 1.9) + '"></span>前測</div>' : '') + (d != null ? '<div class="up' + (d < 0 ? ' dn' : '') + '"><div class="a">' + (d > 0 ? '⬆' : d < 0 ? '⬇' : '➡') + '</div><div class="d">' + sg(d) + ' 分</div><small>' + (a.tot ? '（' + sg(d / a.tot * 100) + '%）' : '') + '</small></div>' : '') + (b ? '<div class="cl"><span class="nm">' + r1(b.tot) + '</span><span class="br b" data-h="' + (b.tot * 1.9) + '"></span>後測</div>' : '') + '</div>' +
+        '<div class="usay">' + (d == null ? (a ? '只 做 了 <b>前測</b>，做完 後測 才 看得到 進步。' : '只 做 了 <b>後測</b>，沒有 前測 可以 比。') : d > 0 ? '比 自己 的 前測 <b>進步 ' + r1(d) + ' 分</b>。' : d < 0 ? '這 一次 比 前測 少 ' + r1(-d) + ' 分；看 下面 是 哪 一項，下次 補 回來。' : '跟 前測 一樣。') + (T.n >= 2 && T.pre != null ? '　全班 平均：' + r1(T.pre) + ' ➜ ' + r1(T.post) + '（' + sg(T.md) + '）' : '') + '</div></div>';
+      /* ② 四 項 */
+      var P = PN.map(function (p) { var x = a ? a[p[0]] : null, y = b ? b[p[0]] : null; return { p: p, x: x, y: y, d: x != null && y != null ? y - x : null }; }), ref = P.filter(function (o) { return (b ? o.y : o.x) != null; });
+      var best = ref.slice().sort(function (m, n) { return (b ? n.y - m.y : n.x - m.x); })[0], low = ref.slice().sort(function (m, n) { return (b ? m.y - n.y : m.x - n.x); })[0], grow = P.filter(function (o) { return o.d != null && o.d > 0; }).sort(function (m, n) { return n.d - m.d; })[0];
+      h += '<div class="us"><h4>② 四 種 能力 <small>（每 一項 滿分 25）</small></h4><div class="ulg"><i style="background:#8FA4D8"></i>前測<i style="background:#F5B829"></i>後測</div><div class="up4">' + P.map(function (o) { var tag = (best && o === best && best !== low ? ' 👑' : '') + (grow && o === grow ? ' 🚀' : '') + (low && o === low && best !== low ? ' 🎯' : '');
+        return '<div class="k">' + o.p[1] + ' ' + o.p[2] + tag + '</div><div class="t"><i class="a" data-w="' + ((o.x || 0) * 4) + '"></i><i class="b" data-w="' + ((o.y || 0) * 4) + '"></i></div><div class="d' + (o.d == null ? ' z' : dc(o.d)) + '">' + (o.x == null ? '—' : r1(o.x)) + ' ➜ ' + (o.y == null ? '—' : r1(o.y)) + '</div>'; }).join('') + '</div><div class="usay" style="font-size:20px">👑 ＝ 最 強 的 一項　🚀 ＝ 進步 最多 的 一項　🎯 ＝ 最 需要 再 練 的 一項' + (b && b.D == null || a && a.D == null ? '<br>🎤「說」沒有 錄到 音 ＝ 不 算 進去（總分 照 其他 三項 換算）' : '') + '</div></div>'; }
+    /* ③ 動機 */
+    if (qa || qb) { h += '<div class="us"><h4>③ 😊 對 英文 的 感覺 <small>（問卷 6 題：1 ＝ 非常 不 同意 … 4 ＝ 非常 同意）</small></h4><div class="ulg"><i style="background:#8FA4D8;border-radius:50%"></i>以前<i style="background:#FFD54A;border-radius:50%"></i>現在</div>' +
+        CORE.map(function (x) { var u = qa ? svv(x, qa) : null, v = qb ? svv(x, qb) : null, d2 = u != null && v != null ? v - u : null; return '<div class="uq"><div class="tx">' + esc(x.d) + (x.rev ? '（題目 是 反 的，已經 轉 過來：愈 高 愈 好）' : '') + '<small>' + esc(x.t) + '</small></div><div class="tr">' + (u != null ? '<u class="a" data-l="' + ((u - 1) / 3 * 100) + '"></u>' : '') + (v != null ? '<u class="b" data-l="' + ((v - 1) / 3 * 100) + '"></u>' : '') + '</div><div class="d' + (d2 == null ? ' z' : dc(d2)) + '">' + (u == null ? '—' : u) + ' ➜ ' + (v == null ? '—' : v) + '</div></div>'; }).join('') +
+        '<div class="usay">6 題 平均：<b>' + (ma == null ? '—' : ma.toFixed(2)) + '</b> ➜ <b>' + (mb == null ? '—' : mb.toFixed(2)) + '</b>' + (ma != null && mb != null ? (mb > ma ? '　😊 比 以前 更 喜歡、更 有 信心' : mb < ma ? '　可以 找 時間 聊聊：哪 一部分 覺得 難？' : '　跟 以前 一樣') : '') + '</div></div>'; }
+    /* ④ 👍 🎯 */
+    if (a || b) { var g = [], nx = [];
+      if (grow) g.push(grow.p[1] + ' <b>' + grow.p[2] + '</b> 進步 最多（' + sg(grow.d) + ' 分）'); if (best) g.push(best.p[1] + ' <b>' + best.p[2] + '</b> 最 強（' + r1(b ? best.y : best.x) + '／25）');
+      if (a && b && b.tot > a.tot) g.push('總分 比 自己 的 前測 高 ' + r1(b.tot - a.tot) + ' 分'); if (ma != null && mb != null && mb > ma) g.push('對 英文 的 感覺 變 好 了');
+      if (low && (b ? low.y : low.x) < 25) nx.push(low.p[1] + ' <b>' + low.p[2] + '</b>（' + r1(b ? low.y : low.x) + '／25）➜ ' + low.p[3]); else nx.push('四 項 都 滿分！可以 挑戰〔🚀 進階：第二篇〕');
+      P.forEach(function (o) { if (o.d != null && o.d < 0 && o !== low) nx.push(o.p[1] + ' <b>' + o.p[2] + '</b> 比 前測 少 ' + r1(-o.d) + ' 分 ➜ ' + o.p[3]); });
+      h += '<div class="us"><h4>④ 一眼 看懂</h4><div class="ug2"><div><b>👍 做得 好</b>' + (g.length ? g.join('<br>') : '完成 了 測驗，願意 試 就 很 棒') + '</div><div class="n"><b>🎯 下次 可以 更 好</b>' + nx.join('<br>') + '</div></div></div>'; }
+    /* ⑤ 公平 */
+    h += '<div class="us"><h4>⑤ 這 個 分數 公平 嗎？</h4><div class="uf3"><div><i>📝</i>前測、後測 是 <b>同 一種 題目</b>，只 換 單字（難度 一樣）</div><div><i>🤖</i>電腦 用 <b>同 一個 規則</b> 改 每 一個 人（聽、讀、打 ＝ 對 或 錯；說 ＝ 發音 80%＋語調 20%）</div><div><i>🙋</i>進步 ＝ <b>跟 自己 的 前測 比</b>，不是 跟 同學 比</div></div></div>';
+    return h + '<div class="uctl"><button data-a="re">🔁 再 播 一次</button><button data-a="all">⚡ 全部 出來</button><button data-a="pr">🖨 列印 給 家長</button><button data-a="x">✔ 關閉</button></div></div>'; }
+  function play(all) { tm.forEach(clearTimeout); tm = []; var sc = [].slice.call(ov.querySelectorAll('.us')), z = all || FAST;
+    sc.forEach(function (x) { x.classList.remove('go'); }); [].forEach.call(ov.querySelectorAll('.br'), function (e) { e.style.height = '0'; }); [].forEach.call(ov.querySelectorAll('.up4 .t i'), function (e) { e.style.width = '0'; }); [].forEach.call(ov.querySelectorAll('.uq u'), function (e) { e.style.left = '0'; }); [].forEach.call(ov.querySelectorAll('.ub2 .up'), function (e) { e.classList.remove('go'); });
+    sc.forEach(function (x, i) { tm.push(setTimeout(function () { x.classList.add('go'); if (!z && i) try { x.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+      [].forEach.call(x.querySelectorAll('.br'), function (e, n) { tm.push(setTimeout(function () { e.style.height = e.getAttribute('data-h') + 'px'; }, z ? 0 : 200 + n * 900)); });
+      [].forEach.call(x.querySelectorAll('.ub2 .up'), function (e) { tm.push(setTimeout(function () { e.classList.add('go'); }, z ? 0 : 2200)); });
+      [].forEach.call(x.querySelectorAll('.up4 .t i'), function (e, n) { tm.push(setTimeout(function () { e.style.width = Math.min(100, +e.getAttribute('data-w')) + '%'; }, z ? 0 : 200 + n * 220)); });
+      [].forEach.call(x.querySelectorAll('.uq u'), function (e, n) { tm.push(setTimeout(function () { e.style.left = e.getAttribute('data-l') + '%'; }, z ? 0 : 200 + n * 150)); }); }, 150 + i * (z ? 0 : 3600))); }); }
+  function open(id) { CURID = id; ov.innerHTML = card(id); ov.classList.add('on'); ov.scrollTop = 0; play(0); }
+  ov.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-a]'); if (!b) { if (e.target === ov) ov.classList.remove('on'); return; } var a = b.getAttribute('data-a');
+    if (a === 'x') { tm.forEach(clearTimeout); ov.classList.remove('on'); } else if (a === 're') play(0); else if (a === 'all') play(1); else { play(1); setTimeout(function () { window.print(); }, 300); } });
+  var tb = E('tb'); if (tb) { tb.addEventListener('click', function (e) { var tr = e.target.closest && e.target.closest('tbody tr'); if (!tr || !tr.cells || tr.cells.length < 2) return; var id = tr.cells[0].textContent.trim() + (/\d+/.exec(tr.cells[1].textContent) || [''])[0]; if (/^\d{5}$/.test(id)) open(id); });
+    var tip = document.createElement('div'); tip.className = 'tip127'; tip.textContent = '👆 點 表格 的 任何 一列 ＝ 那 一位 學生 的「📋 秒懂 報告」（動畫＋圖表，可以 列印 給 家長）'; var w = tb.closest('.tbw') || tb; w.parentNode.insertBefore(tip, w); }
+  window.U127 = { open: open, play: play, id: function () { return CURID; } };
+})();
