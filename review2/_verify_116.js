@@ -20,7 +20,7 @@ const file = f => 'file://' + path.join(__dirname, f.split('?')[0]) + (f.include
       await p.goto(file(f)); await p.waitForTimeout(800);
       const r = await p.evaluate(() => { const d = document.getElementById('r2lock'); return { lk: d ? d.innerText : '', mode: window.R2MODE || '', toff: window.R2TOFF }; });
       const tag = tag0 + ' ' + f + ' ' + (id || '沒登入');
-      if (want === 'login') ck(/請 先 登入/.test(r.lk), tag + ' 沒有「請 先 登入」');
+      if (want === 'login') ck(f === 'index.html' ? !r.lk : /請 先 登入/.test(r.lk), tag + (f === 'index.html' ? ' 大廳 沒 登入 要 打得開（第一百二十六次）' : ' 沒有「請 先 登入」'));
       else if (want === 'closed') ck(/老師 還沒 開放/.test(r.lk), tag + ' 沒 開 的 班 沒有 鎖');
       else { ck(!r.lk, tag + ' 開了 還是 鎖'); ck(r.mode === want, tag + ' R2MODE ' + r.mode); if (f !== 'cards/index.html') ck(r.toff === (want === 'pp' ? 0 : 1), tag + ' R2TOFF ' + r.toff); }
       ck(!er.length, tag + ' 錯誤 ' + er.join('|').slice(0, 200)); await p.close(); }
