@@ -21,7 +21,7 @@ let n = 0, fails = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log
       const click = z => p.evaluate(z => { const b = [...document.querySelectorAll('#pool button:not(.used)')].find(x => x.getAttribute('data-p') === z); if (b) b.click(); }, z);
       if (q.dec) { for (const z of q.ans.slice().reverse()) await click(z); await p.evaluate(() => document.querySelector('#okb').click()); }
       else if (q.ord) { for (const z of q.ord.slice().reverse()) await click(z); await p.evaluate(() => document.querySelector('#okb').click()); }
-      else await p.evaluate(() => document.querySelector('.opts button[data-i="1"]').click());
+      else await p.evaluate(() => { const o = document.querySelector('.opts button[data-i="1"]'); if (o) o.click(); else window.__L34.answer(1); });   /* 第一百二十九次：Review 2 的 ✍️ 打字（W）、🎤 錄音（S）沒有 選項 按鈕（第九十九次 新 題型）➜ 直接 當 答錯；以前 這裡 當掉 */
       try { await p.waitForSelector('#fbk.on.bad', { timeout: 5000 }); } catch (e) { continue; }
       /* 按〔⏭ 我 懂了〕量 一次 */
       if (!skipDone) { try { await p.waitForSelector('#w3w .w3nx', { timeout: 8000 });

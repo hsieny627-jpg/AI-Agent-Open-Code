@@ -1,0 +1,161 @@
+/* review2/_petrun.css — 2026-12-18 第一百二十八次：25 題「帶著 寵物 闖關」外殼（疊 在 lesson 引擎 上面；全部 名字 開頭 pr28）*/
+body.pr28on #game .trail{display:none}
+body.pr28on #game .qbox{margin-top:2px}
+body.pr28on #game .gtop .sc::before{content:"⭐ ";font-size:.72em}
+body.pr28on #end #stars,body.pr28on #end #res{display:none}
+/* ── 寵物 卡（相框、光環、背景、名牌、獎章、腳印、頂飾、玩具 都 畫 在 這裡；大小 跟 --s）── */
+.pr28c{--s:120px;position:relative;width:var(--s);height:var(--s);font-size:calc(var(--s)/10);flex:0 0 auto;border-radius:1.6em;display:block}
+.pr28c .pr28bg{position:absolute;inset:-.9em;border-radius:2.2em;z-index:0;background:rgba(255,255,255,.06)}
+.pr28c .pr28au{position:absolute;inset:-.35em;border-radius:1.9em;z-index:1;pointer-events:none}
+.pr28c .pr28fr{position:absolute;inset:0;border-radius:1.6em;padding:.55em;background:linear-gradient(135deg,#4A5AA0,#2B376F);z-index:2;box-shadow:0 .3em .8em rgba(0,0,0,.45)}
+.pr28c .pr28fr img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1.15em;background:#223}
+.pr28c .pr28tp,.pr28c .pr28pw,.pr28c .pr28md,.pr28c .pr28ty{position:absolute;z-index:4;pointer-events:none;line-height:0}
+.pr28c .pr28tp{left:50%;top:-1.9em;width:5.4em;transform:translateX(-50%)}
+.pr28c .pr28pw{left:-.9em;top:-.7em;width:3em;transform:rotate(-18deg)}
+.pr28c .pr28md{right:-1em;bottom:-.9em;width:3.2em}
+.pr28c .pr28ty{left:-1em;bottom:-.7em;width:3em}
+.pr28c svg{width:100%;height:auto;display:block;filter:drop-shadow(0 .15em .25em rgba(0,0,0,.5))}
+.pr28c .pr28tg{position:absolute;left:50%;bottom:-1.15em;transform:translateX(-50%);z-index:5;white-space:nowrap;font:900 1.5em/1.5 Andika,"Noto Sans TC",sans-serif;padding:0 .8em;border-radius:.6em;background:#1A2350;color:#fff;border:.12em solid #56689E;max-width:calc(var(--s)*1.5);overflow:hidden;text-overflow:ellipsis}
+.pr28c.pr28mini .pr28tg,.pr28c.pr28mini .pr28bg{display:none}
+/* 相框 6 種 */
+.pr28fr.fr1{background:repeating-linear-gradient(100deg,#8A5A2B 0 .5em,#A06A35 .5em 1em,#7A4E24 1em 1.4em)}
+.pr28fr.fr2{background:linear-gradient(135deg,#7FD6FF,#2B8FD6 55%,#BFEFFF)}
+.pr28fr.fr3{background:linear-gradient(135deg,#F4F7FA,#9AA7B5 40%,#E8EEF3 60%,#7E8B99)}
+.pr28fr.fr4{background:linear-gradient(135deg,#FFF2B3,#E0A81C 40%,#FFE27A 62%,#B07A00);box-shadow:0 0 0 .14em #8A5E00,0 .3em 1em rgba(255,213,74,.55)}
+.pr28fr.fr5{background:conic-gradient(from var(--pr28a,0deg),#7CE0FF,#B79CFF,#FF9AD5,#7CF0A8,#7CE0FF);animation:pr28spin 5s linear infinite;box-shadow:0 0 1.2em rgba(183,156,255,.7)}
+.pr28fr.fr6{background:conic-gradient(from var(--pr28a,0deg),#FFD54A,#FF7A1A,#FFF2B3,#FF3D3D,#FFD54A);animation:pr28spin 3.2s linear infinite;box-shadow:0 0 0 .16em #7A3B00,0 0 1.6em rgba(255,140,40,.9)}
+@property --pr28a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes pr28spin{to{--pr28a:360deg}}
+/* 光環 6 種 */
+.pr28au.au1{box-shadow:0 0 1.6em .5em rgba(255,214,140,.75)}
+.pr28au.au2{box-shadow:0 0 1.6em .5em rgba(124,240,168,.75)}
+.pr28au.au3{box-shadow:0 0 1.8em .6em rgba(90,150,255,.85),0 0 .5em .15em #fff}
+.pr28au.au4{box-shadow:0 0 1.8em .6em rgba(255,150,170,.85),0 0 .5em .15em #FFE2C2}
+.pr28au.au5{inset:-1em;background:conic-gradient(from var(--pr28a,0deg),transparent,rgba(124,224,255,.8),transparent 28%,rgba(255,154,213,.8),transparent 58%,rgba(124,240,168,.8),transparent 86%);filter:blur(.55em);animation:pr28spin 6s linear infinite}
+.pr28au.au6{inset:-1.25em;background:conic-gradient(from var(--pr28a,0deg),rgba(255,213,74,.95),rgba(255,120,30,.2) 12%,rgba(255,240,170,.95) 25%,rgba(255,120,30,.2) 37%,rgba(255,213,74,.95) 50%,rgba(255,120,30,.2) 62%,rgba(255,240,170,.95) 75%,rgba(255,120,30,.2) 87%,rgba(255,213,74,.95));filter:blur(.5em);animation:pr28spin 4s linear infinite}
+/* 背景 6 種 */
+.pr28bg.bg1{background:linear-gradient(#9BE0FF 0 52%,#8BD46A 52% 100%)}
+.pr28bg.bg2{background:linear-gradient(#7FD0FF 0 45%,#2E9BD6 45% 68%,#F3DFA2 68% 100%)}
+.pr28bg.bg3{background:linear-gradient(#3B2A7A,#E0527A 55%,#FFB45A 80%,#FFE27A)}
+.pr28bg.bg4{background:radial-gradient(circle at 22% 24%,#fff 0 .12em,transparent .14em),radial-gradient(circle at 70% 16%,#fff 0 .1em,transparent .12em),radial-gradient(circle at 84% 58%,#FFE27A 0 .12em,transparent .14em),radial-gradient(circle at 12% 74%,#fff 0 .09em,transparent .11em),radial-gradient(circle at 50% 88%,#BFD3FF 0 .1em,transparent .12em),linear-gradient(#0B1026,#26307A)}
+.pr28bg.bg5{background:linear-gradient(170deg,#061A2E,#0E4D5E 35%,#35D6A0 52%,#7C6CFF 68%,#0B1026)}
+.pr28bg.bg6{background:radial-gradient(ellipse at 30% 30%,rgba(255,154,213,.85),transparent 45%),radial-gradient(ellipse at 72% 68%,rgba(124,224,255,.85),transparent 48%),radial-gradient(circle at 50% 50%,#fff 0 .1em,transparent .14em),linear-gradient(135deg,#12063A,#3A0E6E 50%,#061A4A)}
+/* 名牌 6 種 */
+.pr28tg.tg1{background:linear-gradient(#B98450,#8A5A2B);color:#FFF6E0;border-color:#5E3B18}
+.pr28tg.tg2{background:linear-gradient(#7A3B2A,#4E2318);color:#FFE2B8;border-color:#C79A5A;border-style:dashed}
+.pr28tg.tg3{background:linear-gradient(#F4F7FA,#A9B6C4);color:#1E2A3A;border-color:#6E7B8A}
+.pr28tg.tg4{background:linear-gradient(#FFF2B3,#E0A81C);color:#3A2600;border-color:#8A5E00}
+.pr28tg.tg5{background:#0B1026;color:#7CF0FF;border-color:#7CF0FF;box-shadow:0 0 .6em #7CF0FF,inset 0 0 .4em rgba(124,240,255,.5);text-shadow:0 0 .3em #7CF0FF}
+.pr28tg.tg6{background:linear-gradient(#8E24AA,#5B1380);color:#FFE27A;border-color:#FFD54A;box-shadow:0 0 .7em rgba(255,213,74,.7)}
+/* 寵物 做 動作（照片 動）*/
+.pr28c.a-jump .pr28fr{animation:pr28jump .5s ease 2}.pr28c.a-run .pr28fr{animation:pr28run .9s ease 1}.pr28c.a-swim .pr28fr{animation:pr28swim 1.1s ease 1}
+.pr28c.a-fly .pr28fr{animation:pr28fly 1.1s ease 1}.pr28c.a-dance .pr28fr{animation:pr28dance .55s ease 2}.pr28c.a-roll .pr28fr{animation:pr28roll .9s ease 1}
+.pr28c.a-dig .pr28fr{animation:pr28dig .3s ease 4}.pr28c.a-talk .pr28fr{animation:pr28talk .3s ease 4}.pr28c.a-nod .pr28fr{animation:pr28nod .5s ease 2}
+.pr28c.a-glow .pr28fr{animation:pr28glow 1.2s ease 1}.pr28c.a-oops .pr28fr{animation:pr28oops .4s ease 1}
+@keyframes pr28jump{50%{transform:translateY(-22%)}}@keyframes pr28run{25%{transform:translateX(-14%) rotate(-5deg)}75%{transform:translateX(14%) rotate(5deg)}}
+@keyframes pr28swim{25%{transform:translate(-8%,6%) rotate(-6deg)}50%{transform:translate(0,-6%)}75%{transform:translate(8%,6%) rotate(6deg)}}
+@keyframes pr28fly{50%{transform:translateY(-30%) scale(1.06)}}@keyframes pr28dance{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes pr28roll{to{transform:rotate(360deg)}}@keyframes pr28dig{50%{transform:translateY(8%) rotate(-3deg)}}@keyframes pr28talk{50%{transform:scale(1.07)}}
+@keyframes pr28nod{50%{transform:rotate(7deg) scale(1.04)}}@keyframes pr28glow{50%{box-shadow:0 0 2.4em .8em var(--pr28gc,#fff)}}@keyframes pr28oops{30%{transform:translateX(-5%)}70%{transform:translateX(5%)}}
+.pr28bb{position:absolute;left:50%;top:-.4em;transform:translate(-50%,-100%) scale(0);transform-origin:50% 100%;background:#fff;color:#16224A;border-radius:14px;padding:4px 14px;font:900 clamp(20px,2.6vh,24px)/1.35 Andika,"Noto Sans TC",sans-serif;white-space:nowrap;transition:transform .22s;z-index:8;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.pr28bb.on{transform:translate(-50%,-100%) scale(1)}
+.pr28fly{position:fixed;font-size:54px;z-index:70;pointer-events:none;transition:all .75s cubic-bezier(.3,.7,.3,1);line-height:1}
+/* ── 闖關 畫面 上面 那 一條 ── */
+#pr28hud{width:100%;max-width:1100px;display:none;flex-direction:column;gap:5px;margin:4px 0 2px}
+body.pr28on #pr28hud{display:flex}
+.pr28h1{display:flex;align-items:center;gap:12px}
+.pr28me{display:flex;align-items:center;gap:12px;flex:0 0 auto;position:relative}
+.pr28me .pr28c{--s:66px}
+.pr28nm{display:flex;flex-direction:column;gap:3px;min-width:132px}
+.pr28nm b{font:900 22px/1.15 Andika,"Noto Sans TC",sans-serif;color:#fff;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.pr28en{height:16px;border-radius:8px;background:#141C3F;border:2px solid #2E3B78;overflow:hidden}.pr28en i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF8A3D,#FFD54A);transition:width .35s}
+.pr28enl{font:800 18px/1.1 "Noto Sans TC",sans-serif;color:#FFD9A0;white-space:nowrap}
+.pr28map{flex:1 1 0;display:flex;gap:5px;align-items:stretch;min-width:0}
+.pr28map b{flex:1 1 0;min-width:0;min-height:46px;border-radius:13px;background:#1A2350;border:2px solid #3A4A8C;display:flex;align-items:center;justify-content:center;gap:4px;font:900 20px/1.1 "Noto Sans TC",sans-serif;color:#C9D6F0;position:relative;white-space:nowrap;padding:0 2px}
+.pr28map b small{font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.pr28map b.now{background:#FFD54A;color:#2A1A00;border-color:#FFF2B3;box-shadow:0 0 14px rgba(255,213,74,.6)}
+.pr28map b.ok{background:#1E7A46;border-color:#7CF0A8;color:#fff}.pr28map b.dn{background:#2A3466;border-color:#56689E;color:#fff}
+.pr28map b u{text-decoration:none;position:absolute;right:-3px;top:-11px;width:24px;height:22px}
+.pr28map b.gd.now{background:#7C4DFF;color:#fff;border-color:#D9CCFF;animation:pr28pulse 1.5s infinite}
+@keyframes pr28pulse{50%{box-shadow:0 0 20px #B79CFF}}
+.pr28h2{display:flex;align-items:center;gap:10px}
+.pr28gd{flex:0 0 auto;background:#7C4DFF;color:#fff;border-radius:12px;padding:2px 12px;font:900 20px/1.4 "Noto Sans TC",sans-serif;white-space:nowrap;animation:pr28pulse 1.5s infinite}
+.pr28gd[hidden]{display:none}
+.pr28race{flex:1 1 0;height:26px;border-radius:13px;background:#141C3F;border:2px solid #2E3B78;position:relative;min-width:0}
+.pr28race i{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;transition:left .6s ease;font-style:normal}
+.pr28race i svg{width:100%;height:100%;display:block}
+.pr28race small{position:absolute;right:20px;top:50%;transform:translateY(-50%);font:800 18px/1 "Noto Sans TC",sans-serif;color:#9FB2E8;white-space:nowrap}
+.pr28race .fin{position:absolute;right:2px;top:2px;bottom:2px;width:8px;border-radius:4px;background:repeating-linear-gradient(#fff 0 4px,#111 4px 8px)}
+@media (max-width:900px){.pr28map b small{display:none}.pr28nm{min-width:108px}.pr28nm b{max-width:120px}.pr28race small{font-size:18px}}
+@media (max-height:800px) and (orientation:landscape){.pr28me .pr28c{--s:50px}.pr28map b{min-height:40px}}
+/* ── 答對 頁：寵物 做 句子 裡 的 事 ── */
+.pr28top{display:flex;align-items:center;justify-content:center;gap:26px;width:100%;padding-top:34px}
+.pr28top .pr28c{--s:clamp(84px,12.5vh,124px);margin:0 10px 12px}
+.pr28top .pr28tx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.pr28add{font:900 clamp(22px,3vh,28px)/1.3 "Noto Sans TC",sans-serif;color:#FFD54A;white-space:nowrap}.pr28add em{font-style:normal;background:#7C4DFF;color:#fff;border-radius:10px;padding:0 10px;margin-left:6px}
+.pr28rxw{position:relative;flex:0 0 auto}
+/* ── 蓋板：選 寵物、開場、大招、寶箱、收集冊 ── */
+.pr28ov{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% -10%,#2B2F77,#0B1026 60%,#070B1C);display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px clamp(10px,2.4vw,30px) 18px;text-align:center;color:#fff;font-family:"Noto Sans TC","PingFang TC",sans-serif;overflow:auto;-webkit-overflow-scrolling:touch}
+.pr28ov.mid{justify-content:center}
+.pr28ov h2{margin:4px 0 0;font-size:clamp(28px,4.2vh,42px);color:#FFD54A;line-height:1.25;font-weight:900}
+.pr28ov .sub{font-size:clamp(20px,2.7vh,25px);color:#C9D6F0;line-height:1.45;max-width:1000px;font-weight:700}
+.pr28big{min-height:72px;border:0;border-radius:22px;font:900 clamp(23px,3.2vh,30px)/1.2 "Noto Sans TC",sans-serif;color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 7px 0 #B07A00;padding:8px 34px;cursor:pointer}
+.pr28big:active{transform:translateY(4px);box-shadow:0 3px 0 #B07A00}.pr28big:disabled{filter:grayscale(1);opacity:.5}
+.pr28big.b2{background:linear-gradient(#DDE6FF,#9FB2E8);box-shadow:0 7px 0 #56689E;color:#16224A}
+.pr28pets{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:min(100%,1120px)}
+.pr28pets button{border:4px solid transparent;border-radius:20px;background:#fff;color:#16224A;padding:0 0 6px;overflow:hidden;cursor:pointer;min-width:0}
+.pr28pets img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#DDE6FF}
+.pr28pets b{display:block;font:900 clamp(20px,2.6vh,24px)/1.2 Andika,sans-serif;margin-top:4px}.pr28pets i{font-style:normal;font-size:18px;color:#445;font-weight:700}
+.pr28pets button.on{border-color:#FFD54A;box-shadow:0 0 22px rgba(255,213,74,.8)}
+.pr28chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:1000px}
+.pr28chips button{min-height:60px;min-width:110px;border-radius:18px;border:3px solid #56689E;background:#FFFDF5;color:#2A1A00;font:900 clamp(22px,3vh,28px)/1.2 Andika,"Noto Sans TC",sans-serif;padding:4px 18px;cursor:pointer}
+.pr28chips button.on{background:#FFD54A;border-color:#B07A00;box-shadow:0 0 16px rgba(255,213,74,.7)}
+.pr28feat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(100%,1040px)}
+.pr28feat div{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:10px 8px;font-size:clamp(19px,2.4vh,22px);font-weight:800;line-height:1.4}
+.pr28feat div b{display:block;font-size:clamp(22px,3vh,27px);color:#FFE27A}
+.pr28ov .pr28c.hero{--s:clamp(140px,24vh,220px);margin:26px 0 30px}
+#pr28fxh{width:min(88vw,62vh,640px);aspect-ratio:1/1;border-radius:26px;overflow:hidden;background:#000;flex:0 0 auto}
+.pr28skip{font-size:19px;color:#9FB2E8;font-weight:700}
+.pr28chest{width:clamp(150px,26vh,230px);border:0;background:none;padding:0;cursor:pointer;animation:pr28wob 1s infinite;flex:0 0 auto}
+.pr28chest svg{width:100%;height:auto;display:block}
+.pr28chest.t1{animation-duration:.8s}.pr28chest.t2{animation-duration:.6s}.pr28chest.open{animation:pr28pop .5s ease 1}
+@keyframes pr28wob{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}@keyframes pr28pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pr28taps{display:flex;gap:10px}.pr28taps i{width:22px;height:22px;border-radius:50%;background:#2E3B78;border:2px solid #56689E}.pr28taps i.on{background:#FFD54A;border-color:#FFF2B3;box-shadow:0 0 10px #FFD54A}
+.pr28gift{display:flex;align-items:center;gap:22px;justify-content:center;flex-wrap:wrap}
+.pr28gift .pr28c{--s:clamp(120px,20vh,180px);margin:30px 24px 28px}
+.pr28gift .inf{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+.pr28gift .inf b{font-size:clamp(26px,3.8vh,36px);font-weight:900}
+.pr28rar{display:inline-block;border-radius:12px;padding:2px 14px;font-size:clamp(20px,2.6vh,24px);font-weight:900;color:#fff}
+.pr28rar.r1{background:#5E6C84}.pr28rar.r2{background:#1E88E5}.pr28rar.r3{background:#8E24AA}.pr28rar.r4{background:linear-gradient(90deg,#E0A81C,#FF7A1A);color:#2A1300}
+.pr28new{font-size:clamp(21px,2.8vh,26px);font-weight:900;color:#7CF0A8}
+/* 收集冊 */
+.pr28alb{display:grid;grid-template-columns:auto 1fr;gap:18px;width:min(100%,1160px);align-items:start;text-align:left}
+.pr28alb .lft{display:flex;flex-direction:column;align-items:center;gap:8px;position:sticky;top:0}
+.pr28alb .lft .pr28c{--s:clamp(130px,20vh,190px);margin:28px 22px 30px}
+.pr28cnt{font-size:22px;font-weight:900;color:#FFE27A}
+.pr28cat{margin-bottom:8px}.pr28cat h3{margin:0 0 4px;font-size:22px;font-weight:900;color:#BFD3FF}
+.pr28its{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pr28it{position:relative;min-height:96px;border-radius:16px;border:3px solid #33458A;background:#141C3A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;cursor:pointer;font:800 18px/1.15 "Noto Sans TC",sans-serif;min-width:0}
+.pr28it .th{width:54px;height:54px;position:relative;display:flex;align-items:center;justify-content:center}
+.pr28it .th svg{width:100%;height:100%}
+.pr28it .th .sq{width:50px;height:50px;border-radius:11px;padding:7px;box-sizing:border-box;display:block}.pr28it .th .sq::after{content:"";display:block;width:100%;height:100%;border-radius:5px;background:#223}
+.pr28it .th .cir{width:26px;height:26px;border-radius:50%;position:static;display:block}.pr28it .th .cir.au1,.pr28it .th .cir.au2,.pr28it .th .cir.au3,.pr28it .th .cir.au4{background:#2B376F}.pr28it .th .cir.au5,.pr28it .th .cir.au6{width:40px;height:40px;filter:blur(2px)}
+.pr28it .th .bgs{display:block;width:50px;height:50px;border-radius:10px;position:static;inset:auto;font-size:9px}
+.pr28it .th .tgs{position:static;transform:none;font-size:18px;line-height:1.5;padding:0 6px;border-radius:6px;border-width:2px;border-style:solid}
+.pr28it.r2{border-color:#1E88E5}.pr28it.r3{border-color:#B25CD6}.pr28it.r4{border-color:#FFD54A;box-shadow:0 0 12px rgba(255,213,74,.45)}
+.pr28it.no{opacity:.42;cursor:default}.pr28it.no .th{filter:grayscale(1) brightness(.55)}
+.pr28it.on{background:#24407A;box-shadow:0 0 0 3px #7CF0A8}
+.pr28it .lv{font-size:18px;color:#FFD54A;font-weight:900;letter-spacing:-1px}.pr28it .wr{position:absolute;right:4px;top:2px;font-size:18px;color:#7CF0A8;font-weight:900}
+.pr28cred{font-size:18px;color:#8FA0D0}
+/* 結束 頁 */
+#pr28end{width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0}
+.pr28er{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}
+.pr28er .pr28c{--s:clamp(110px,17vh,160px);margin:26px 20px 28px}
+.pr28nums{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr));gap:12px}
+.pr28nums div{background:rgba(255,255,255,.08);border-radius:20px;padding:10px 8px;text-align:center;font-size:clamp(19px,2.4vh,22px);font-weight:800;color:#fff}
+.pr28nums b{display:block;font:900 clamp(40px,6.4vh,64px)/1.05 Andika,sans-serif;color:#FFD54A}
+.pr28cmp{font-size:clamp(22px,3vh,28px);font-weight:900;text-align:center;color:#fff;line-height:1.4}.pr28cmp b{color:#7CF0A8}
+.pr28loot{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:21px;font-weight:800;color:#C9D6F0}
+.pr28loot .pr28it{min-height:84px;width:104px;cursor:default}
+.pr28nt{background:#2A1F00;border:2px solid #FFD54A;border-radius:16px;padding:8px 16px;font-size:clamp(19px,2.4vh,22px);line-height:1.45;color:#fff;font-weight:700;max-width:900px;text-align:center}
+@media (max-width:900px){.pr28pets{grid-template-columns:repeat(4,1fr)}.pr28feat{grid-template-columns:repeat(2,1fr)}.pr28alb{grid-template-columns:1fr}.pr28alb .lft{position:static}.pr28its{grid-template-columns:repeat(3,1fr)}.pr28top{gap:14px}}

@@ -166,6 +166,19 @@ h = h.replace('</body>', () => PRE84 + '<script>' + fs.readFileSync(path.join(__
 /* 第一百零二次 ②：大廳 隔天 再 背 一次 提醒 */
 h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rc102.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '_map121.js'), 'utf8') + '</script>\n</body>');   /* 第一百二十一次：🗺 任務 地圖 */
 if (h.indexOf('var REC = (function') < 0) h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8') + '</script>\n</body>');
+/* ════ 2026-12-18 第一百二十八次：25 題「帶著 寵物 闖關」外殼（_petrun.js＋_petrun.css，疊 在 lesson 引擎 上面）。PETRUN 改 0 重 build ＝ 整個 退回 舊版 ════ */
+const PETRUN = 1;
+if (PETRUN) {
+  const PHC = JSON.parse(fs.readFileSync(path.join(__dirname, 'ph', 'credits.json'), 'utf8')), PRD = { P: {}, NM: NMS, LK: {}, CN: {}, COL: ART.COL, SK: SKILL, SN: {} };
+  DATA.pet.basic.concat(DATA.pet.adv).forEach(w => { const k = w[0].replace(/^an? /, ''); if (PHC[k] && PHC[k].length) PRD.P[k] = [w[1].replace(/^一[隻條匹頭] /, ''), ART.PET[k] || '🐾', PHC[k].map(c => [c.f, c.by, c.lic])]; });
+  DATA.lk.basic.concat(DATA.lk.adv).forEach(w => { PRD.LK[w[0]] = w[2]; }); DATA.cn.basic.concat(DATA.cn.adv).forEach(w => { PRD.CN[w[0]] = w[2]; });
+  Object.values(SKILL).forEach(s => { const m = s.split(' '); PRD.SN[s] = [m[0], m[m.length - 1].replace('分類', '名詞')]; });
+  if (Object.keys(PRD.P).length < 40) throw new Error('帶著 寵物 闖關：有 照片 的 寵物 太 少 ' + Object.keys(PRD.P).length);
+  Object.keys(PRD.P).forEach(k => PRD.P[k][2].forEach(c => { if (!fs.existsSync(path.join(__dirname, 'ph', c[0]))) throw new Error('沒有 照片 檔 ' + c[0]); }));
+  if (h.indexOf('var FX3 = (function') < 0) h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_fx3d.js'), 'utf8') + '</script>\n</body>');
+  h = h.replace('</style>', () => fs.readFileSync(path.join(__dirname, '_petrun.css'), 'utf8') + '</style>');
+  h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_petrun.js'), 'utf8').replace('/*__PRD__*/null', () => JSON.stringify(PRD)) + '</script>\n</body>');
+}
 fs.writeFileSync(ip, h);
 console.log('review2 ok：動畫 ' + S.length + ' 頁（學生 版 ' + STU.length + ' 頁）、題庫 ' + Object.keys(Q).map(k => k + ' ' + Q[k].length).join('、') + '、語音 ' + r.say + ' 句');
 require('./_andika.js')();
