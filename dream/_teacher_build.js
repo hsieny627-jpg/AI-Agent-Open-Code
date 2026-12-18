@@ -85,7 +85,7 @@ table{border-collapse:collapse;width:100%;font-size:21px}th,td{border-bottom:1px
 .lockp{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;font-size:34px;padding:20px}.lockp a{background:#FFD54A;color:#2A1D00;border-radius:20px;padding:14px 34px;text-decoration:none;font-weight:900}
 </style></head><body>
 <script src="../live/fb.js"></script><script>${W.LDBJS}</script><script src="../score/qr.js"></script>
-<div class="top"><h1>🌟 我 的 夢想 老師 專區</h1><a href="index.html">🗺 四年級 大廳</a><a href="g3/index.html">🗺 三年級 大廳</a><a href="../teacher/index.html">⬅ 老師看板</a></div>
+<div class="top"><h1>🌟 我 的 夢想 老師 專區</h1><a href="result.html" id="goRes">📊 結果 頁（統計）</a><a href="index.html">🗺 四年級 大廳</a><a href="g3/index.html">🗺 三年級 大廳</a><a href="../teacher/index.html">⬅ 老師看板</a></div>
 <div class="box" id="op"></div><div class="box" id="qr"></div>
 <div class="box"><h2>📊 作品 和 成績 <small>（先 點 一班）</small></h2><div id="cls"></div><div class="note" id="wst">👆 點 一班</div><div class="kp" id="kp"></div><div class="grid" id="grid"></div></div>
 <div class="ov" id="ov"><div class="dlg"><button class="x" onclick="document.getElementById('ov').classList.remove('on')">✕</button><div id="dd"></div></div></div>

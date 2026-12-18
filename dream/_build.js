@@ -147,3 +147,4 @@ build(4); build(3);
 require('./_write_build.js');
 require('./_how_build.js');
 require('./_teacher_build.js');
+require('./_result_build.js');   /* 2026-12-18 第一百二十八次：📊 結果 頁 */

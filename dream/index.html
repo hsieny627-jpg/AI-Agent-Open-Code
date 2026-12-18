@@ -3555,7 +3555,7 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
       t.addEventListener('click', function () { [].forEach.call(document.querySelectorAll('.wpz.on'), function (x) { if (x !== b) x.classList.remove('on'); }); b.classList.add('on'); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('on'); }, 4000); });
       t.classList.add('wpzh'); t.appendChild(b); }); };
     /* 卡片 被 引擎 縮小（transform）時〔🔍〕也 跟著 變小 ➜ 反過來 放大，畫面 上 永遠 一樣 大（32px） */
-    var keep = function () { [].forEach.call(document.querySelectorAll('.wpz'), function (b) { var p = b.parentNode; if (!p || !p.offsetWidth) return; var r = p.getBoundingClientRect().width / p.offsetWidth; if (!r || !isFinite(r)) return;
+    var keep = function () { [].forEach.call(document.querySelectorAll('.wpz'), function (b) { var p = b.parentNode; if (!p || !p.offsetWidth) return; var r = p.getBoundingClientRect().width / p.offsetWidth; if (!r || !isFinite(r)) return; /* 2026-12-18：字 正在 演「從 很 小 飛 進來」的 動畫 時 r 會 接近 0 ➜ 🔍 被 放大 到 一千多 px 超出 畫面；小 於 0.3 ＝ 動畫 中，先 不 量 */ if (r < 0.3) return;
       var base = parseFloat(b.getAttribute('data-px') || (b.setAttribute('data-px', b.offsetWidth || 32), b.offsetWidth || 32)), px = Math.max(base, Math.ceil(base / Math.min(1, r)));
       if (b.style.width !== px + 'px') { b.style.width = b.style.height = b.style.minWidth = b.style.minHeight = px + 'px'; } }); };
     var d0 = deco; deco = function () { d0(); keep(); }; addEventListener('resize', function () { setTimeout(keep, 60); }); setInterval(keep, 700);
