@@ -278,7 +278,7 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
   }
   /* ── G 換 平板：這 台 沒有 紀錄 ➜ 問 老師 的 資料庫（真的 走 fetch，不 用 __DRCONF）── */
   { const db = { rooms: { 9000: { dropen: { 410: '2' } }, 9410: { drd: { 41012: { a1: { t: 1 }, a2: { t: 2 } } }, drx: { 41012: 5 } } } };
-    const ctx = await ctxOf(1180, 820, { id: '41012', db }), tag = 'G 換平板', p = await pageOf(ctx, tag); await p.goto(U + 'index.html?m=1');
+    const ctx = await ctxOf(1180, 820, { id: '41012', db }), tag = 'G 換平板', p = await pageOf(ctx, tag); await p.addInitScript(() => { window.__DRNOW = Date.UTC(2026, 11, 16, 2, 0); });   /* 第一百三十一次：固定 成 上課 時間（星期三 10:00），不然 週末 跑 量測 會 變 一人 一台 */ await p.goto(U + 'index.html?m=1');
     await p.waitForFunction(() => document.querySelector('#drchip') && localStorage.getItem('drx:41012') && document.querySelector('.mst[data-mk="x25"].dn'), null, { timeout: 9000 }).catch(() => {});
     ok(await T(p, () => /兩人 一台 平板/.test((document.querySelector('#drmmode button.on') || {}).textContent || '')), tag + ' 沒有 從 資料庫 讀到 這 一班 開 了（兩人 一台）');
     ok(await T(p, () => localStorage.getItem('drstn:41012') === '2' && !!localStorage.getItem('drx:41012') && !!document.querySelector('.mst[data-mk="st"].dn') && !!document.querySelector('.mst[data-mk="x25"].dn') && /背/.test(document.querySelector('#drgo').textContent)), tag + ' 換 平板 沒有 從 資料庫 知道 已經 寫 了 兩篇＋25 題');

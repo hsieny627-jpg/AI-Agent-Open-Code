@@ -80,7 +80,7 @@
      * 還 沒 選 ＝ 只有 兩張 大卡；選 了 ＝ 跟 老師 截圖 一模一樣：上面 兩顆（選 的 那 顆 ✔ 發亮）＋ 🗺 地圖 ＋〔現在 做〕。步驟 條、〔🔁 換成〕拿掉（點 另 一顆 ＝ 換）。 */
     /* 2026-12-19 第一百三十次（老師：一人／兩人 ＝ 老師 事先 決定，學生 不能 選；沒 設定 的 班 ＝ 先 鎖住）：
      * 學生：上面 兩顆 只 亮 老師 決定 的 那 一顆（✔），另 一顆 變暗 🔒、點 了 沒 反應；還 沒 登入 ＝ 兩顆 都 暗；登入 了 但 老師 還沒 設 ＝「⏳ 請 等 老師 設定」，沒有 地圖。老師 電腦 ＝ 照舊 兩顆 都 能 點（自己 試）。 */
-    var tmv = T ? md : tmode(id), bt = function (k, t1, t2) { return '<button type="button" data-md="' + k + '" class="' + (T ? (md === k ? 'on' : '') : (tmv === k ? 'on' : 'off')) + '"' + (T ? '' : ' aria-disabled="true"') + '>' + t1 + '<small>' + (!T && tmv === k ? '老師 決定 的' : t2) + '</small></button>'; };
+    var tmv = T ? md : tmode(id), bt = function (k, t1, t2) { return '<button type="button" data-md="' + k + '" class="' + (T ? (md === k ? 'on' : '') : (tmv === k ? 'on' : 'off')) + '"' + (T ? '' : ' aria-disabled="true"') + '>' + t1 + '<small>' + (!T && tmv === k ? (tmHome(id) ? '🏠 在家 ＝ 一人 一台' : '老師 決定 的') : t2) + '</small></button>'; };
     h += (T ? '' : '<div class="mtk">👩‍🏫 一人 或 兩人：老師 決定' + (id ? '' : '（登入 以後 會 亮）') + '</div>') + '<div class="mmode' + (T ? '' : ' tk') + '" id="r2mmode">' + bt(1, '🙋 一人 一台 平板', '自己 寫 自己 的 短文') + bt(2, '👥 兩人 一台 平板', '兩個 人 一起 寫，各 算 各 的 分數') + '</div>' + (!T && tmv === 2 && id ? '<div class="sb g2n">👥 第二位 同學：到「✍️ 寫 我 的 短文」的 時候 再 登入。</div>' : '');
     if (!T && id && !tmv) return h + '<div class="mwait" id="r2wait"><div class="hg">⏳</div><b>請 等 老師 設定</b><em>' + id.slice(0, 3) + ' 班：老師 還沒 決定「一人 一台」還是「兩人 一台」</em><em>老師 設定 好，這 一頁 會 自己 變。</em></div>';
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '🔑 先 登入，才 知道 你 做到 哪裡') + '</small></div><div class="mrow">';
@@ -94,7 +94,11 @@
   /* 2026-12-17 第一百二十三次（老師：復原 兩個 選項）：🙋 一人 一台／👥 兩人 一台，放 在 地圖 最 上面（沒 登入 也 看得到）。
    * 選 的 記 在 localStorage r2mode（預設 1）；從 地圖 去 寫 短文 ＝ sessionStorage r2mgo ➜ story.html 直接 用 這個 模式 開始（不 再 問 一次）。 */
   function tmConf() { if (window.__R2TM) return window.__R2TM; try { return JSON.parse(ls('r2tm') || '{}') || {}; } catch (e) { return {}; } }
-  function tmode(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; return v === '2' ? 2 : v === '1' ? 1 : 0; }
+  /* 2026-12-19 第一百三十一次（老師 選 甲）：老師 設「兩人 一台 平板」的 班，🏠 回家 時間 自動 變 一人 一台（學生 在家 一個 人 就 能 做完）。
+   * 回家 時間 ＝ 週一、二、四 16:00 以後；週三、五 12:40 以後；早上 8:00 以前；週六、日 整天；課後班 400 星期二 到 17:30 才 算 回家。量測：window.__R2NOW ＝ 假 的 現在（毫秒）；只 給 __R2TM 沒 給 __R2NOW ＝ 當 上課 時間 */
+  var atHome = function (id, K) { var t = window[K]; if (t == null) { if (window.__R2TM || window.__DRCONF) return false; t = Date.now(); } var d = new Date(+t + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; if (wd === 2 && String(id).slice(0, 3) === '400') return m >= 1050; return m >= (wd === 3 || wd === 5 ? 760 : 960); };
+  function tmode(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; if (v === '2' && atHome(id, '__R2NOW')) return 1; return v === '2' ? 2 : v === '1' ? 1 : 0; }
+  function tmHome(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; return v === '2' && atHome(id, '__R2NOW'); }
   function tmRefresh(cb) { if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
   function mode() { if (!tch()) return tmode(me()) || 1; return ls('r2mode') === '2' ? 2 : 1; }
   function mok(v) { try { if (v === undefined) return window.__R2MOK ? '1' : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? '1' : ''; } }

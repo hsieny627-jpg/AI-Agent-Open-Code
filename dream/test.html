@@ -108,6 +108,8 @@ textarea{width:min(100%,860px);min-height:140px;font-size:clamp(22px,3vh,28px);b
   function val(v) { v = String(v || ''); var m = v.charAt(0) === '2' ? 2 : v.charAt(0) === '1' ? 1 : 0; return m ? { m: m, pp: /p/.test(v) } : null; }
   /* 現在 的 狀態：t ＝ 老師、id、cls、op ＝ {m:1|2, pp} 或 null（沒 開）*/
   function state() { var T = tch(), id = me(), cls = id ? id.slice(0, 3) : '', op = T ? { m: ls('drtmode') === '2' ? 2 : 1, pp: ls('drtpp') === '1' } : (cls ? val(conf()[cls]) : null);
+    /* 第一百三十一次（老師 選 甲）：兩人 一台 的 班，🏠 回家 時間 自動 變 一人 一台（跟 review2/_map121.js 同 一個 規則；量測 window.__DRNOW）*/
+    if (!T && op && op.m === 2 && (function (id, K) { var t = window[K]; if (t == null) { if (window.__R2TM || window.__DRCONF) return false; t = Date.now(); } var d = new Date(+t + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; if (wd === 2 && String(id).slice(0, 3) === '400') return m >= 1050; return m >= (wd === 3 || wd === 5 ? 760 : 960); })(id, '__DRNOW')) { op.m = 1; op.home = 1; }
     window.DRMODE = op ? op.m : 0; window.DRPP = op && op.pp ? 1 : 0; return { t: T, id: id, cls: cls, op: op }; }
   /* 問 Firebase：有 變 ＝ cb(true) */
   function refresh(cb) { if (window.__DRCONF || !DB || !window.fetch) { if (cb) cb(false); return; }
