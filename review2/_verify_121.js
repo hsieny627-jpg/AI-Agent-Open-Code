@@ -25,10 +25,10 @@ const U = 'file://' + path.resolve(__dirname) + '/';
         await p.evaluate(() => { const c = [...document.querySelectorAll('.hc:not(.sx)')]; c[c.length > 1 ? 1 : 0].click(); }); await p.waitForTimeout(350); await p.evaluate(() => { const a = document.querySelector('[data-h=all]'); if (a) a.click(); }); await p.waitForTimeout(200);
         ok(await p.evaluate(() => !document.querySelector('[data-h=n]').disabled), w + ' 第 ' + i + ' 句 選 了 還 鎖著'); }
       await p.evaluate(() => document.querySelector('[data-h=n]').click()); await p.waitForTimeout(500); await p.evaluate(() => { const a = document.querySelector('[data-h=all]'); if (a) a.click(); }); await p.waitForTimeout(400);
-      const e = await p.evaluate(fit0 => { const f = eval('(' + fit0 + ')'); return { l: document.querySelectorAll('.hl1').length, big: !!document.querySelector('.hctl [data-h=go]'), seen: localStorage.getItem('r2how_seen'), pre: JSON.parse(localStorage.getItem('r2pre') || '{}').ch || {}, tx: [...document.querySelectorAll('.hl1')].map(x => [...x.querySelectorAll('.hw b')].map(b => b.textContent).join(' ')).join('|'), out: f() }; }, fit.toString());
+      const e = await p.evaluate(fit0 => { const f = eval('(' + fit0 + ')'); return { l: document.querySelectorAll('.hl1').length, big: /寫字 3 個 規則/.test(document.querySelector('.hctl .nx').textContent), seen: localStorage.getItem('r2how_seen'), pre: JSON.parse(localStorage.getItem('r2pre') || '{}').ch || {}, tx: [...document.querySelectorAll('.hl1')].map(x => [...x.querySelectorAll('.hw b')].map(b => b.textContent).join(' ')).join('|'), out: f() }; }, fit.toString());
       ok(e.l === 7 && e.big, w + ' 整篇 7 行 ' + JSON.stringify(e)); ok(e.seen === '1' && e.pre.sx === 'g' && e.pre.pet, w + ' 沒 記 看過／選 的 字 ' + JSON.stringify(e.pre));
       ok(/About My/.test(e.tx) && /Her name is/.test(e.tx) && /She ’s|She’s/.test(e.tx) && /She likes/.test(e.tx) && /She can/.test(e.tx), w + ' 女生 的 句子 ' + e.tx); ok(!e.out.length, w + ' 整篇 超出 ' + e.out);
-      await p.evaluate(() => document.querySelector('.hctl [data-h=go]').click()); await p.waitForTimeout(700); ok(/story\.html\?from=how/.test(p.url()), w + ' 看完 沒 去 寫 短文 ' + p.url());
+      await p.evaluate(() => (HOW.i = HOW.SC.length + 4, HOW.done[HOW.i] = 1, HOW.draw(), document.querySelector('.hctl [data-h=go]').click())); await p.waitForTimeout(700); ok(/story\.html\?from=how/.test(p.url()), w + ' 看完 沒 去 寫 短文 ' + p.url());
       /* 選 的 字 帶 進 選 單字 頁 */
       const pk = await p.evaluate(() => { ST.mode = 1; ST.ids = ['41012']; pickGo(); return { gate: !!document.getElementById('r2ani98'), pet: ST.ch.pet, sx: ST.ch.sx, again: !!document.getElementById('r2howagain') }; });
       ok(!pk.gate && pk.pet === e.pre.pet && pk.sx === 'g', w + ' 選 的 字 沒 帶 過去 ' + JSON.stringify(pk)); ok(pk.again, w + ' 沒有〔🎬 再 看 一次〕');
@@ -37,7 +37,7 @@ const U = 'file://' + path.resolve(__dirname) + '/';
     { const { ctx, p, er } = await mk(''); await p.goto(U + 'story.html'); await p.waitForTimeout(500);
       const g = await p.evaluate(() => { ST.mode = 1; ST.ids = ['41012']; pickGo(); return !!document.getElementById('r2ani98'); }); ok(g, w + ' 沒 看過 動畫 卻 可以 寫');
       await p.goto(U + 'how.html?back=1'); await p.waitForTimeout(500); await p.evaluate(() => { HOW.i = 6; HOW.picked = { nm: 1, pet: 1, sx: 1, pnm: 1, col: 1, lk: 1, cn: 1 }; }); await p.evaluate(() => document.querySelector('[data-h=n]').click()); await p.waitForTimeout(600);
-      await p.evaluate(() => { const a = document.querySelector('[data-h=all]'); if (a) a.click(); }); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('.hctl [data-h=go]').click()); await p.waitForTimeout(600);
+      await p.evaluate(() => { const a = document.querySelector('[data-h=all]'); if (a) a.click(); }); await p.waitForTimeout(300); await p.evaluate(() => (HOW.i = HOW.SC.length + 4, HOW.done[HOW.i] = 1, HOW.draw(), document.querySelector('.hctl [data-h=go]').click())); await p.waitForTimeout(600);
       ok(/story\.html\?res=1/.test(p.url()), w + ' back=1 沒 回 story.html?res=1 ' + p.url()); ok(!er.length, w + ' JS 錯誤 ' + er[0]); await ctx.close(); }
     /* ── 📒 複習 版（自己 的 短文）➜ 25 題 ── */
     { const { ctx, p, er } = await mk("localStorage.setItem('score_id_g4',JSON.stringify('41012'));localStorage.setItem('r2my:41012',JSON.stringify(['About My Cat','My name is Amy.','I have a cat.','Her name is Coco.',\"She's white.\",'She likes fish.','She can jump.']));");
@@ -52,7 +52,7 @@ const U = 'file://' + path.resolve(__dirname) + '/';
         await p.evaluate(z => { const ws = [...document.querySelectorAll('#hstage .hbox .hw')]; ws.find(x => x.querySelector('i').textContent.trim() === z).click(); }, zh); await p.waitForTimeout(300); await p.evaluate(() => { const a = document.querySelector('[data-h=all]'); if (a) a.click(); }); await p.waitForTimeout(200);
         ok(await p.evaluate(() => !document.querySelector('[data-h=n]').disabled), w + ' 複習 第 ' + i + ' 句 點 對 還 鎖著（' + zh + '）'); }
       await p.evaluate(() => document.querySelector('[data-h=n]').click()); await p.waitForTimeout(500); await p.evaluate(() => { const a = document.querySelector('[data-h=all]'); if (a) a.click(); }); await p.waitForTimeout(300);
-      ok(await p.evaluate(() => !!localStorage.getItem('r2myrev:41012')), w + ' 複習 沒 記'); await p.evaluate(() => document.querySelector('.hctl [data-h=go]').click()); await p.waitForTimeout(900);
+      ok(await p.evaluate(() => !!localStorage.getItem('r2myrev:41012')), w + ' 複習 沒 記'); await p.evaluate(() => (HOW.i = HOW.SC.length + 4, HOW.done[HOW.i] = 1, HOW.draw(), document.querySelector('.hctl [data-h=go]').click())); await p.waitForTimeout(900);
       ok(/index\.html\?go=g/.test(p.url()), w + ' 複習 完 沒 去 25 題 ' + p.url()); ok(!er.length, w + ' JS 錯誤 ' + er[0]); await ctx.close(); }
     /* ── 🗺 任務 地圖（學生）── */
     const stu = "window.__R2STU=1;window.__R2MOK=1;localStorage.setItem('score_id_g4',JSON.stringify('41012'));localStorage.setItem('score_ok_g4','1');";

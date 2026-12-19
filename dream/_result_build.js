@@ -31,7 +31,7 @@ const CSS = `
 .vd{margin:10px 0;padding:10px 14px;border-radius:14px;font-size:23px;font-weight:800;border:3px solid}.vd.ok{background:#0F3A26;border-color:#39D98A;color:#C9FFE0}.vd.dn{background:#3A1512;border-color:#FF8A7A}.vd.gy{background:#1B2340;border-color:#5C6DA8;color:#DCE6FF;font-weight:700}
 .cnt{font-size:23px;margin:6px 0}.cnt b{font-size:30px}.mini{font-size:20px;color:#CFE0FF;margin:-4px 0 8px 12px}.nt{font-size:20px;color:#CFE0FF;margin:10px 0 0}
 .tw{overflow-x:auto}table.tb{border-collapse:collapse;width:100%;font-size:21px;margin:8px 0}.tb th,.tb td{border-bottom:1px solid #2A3466;padding:8px 6px;text-align:center}.tb th{color:#FFD54A;font-size:20px;white-space:nowrap}.tb td.l{text-align:left}.tb td small{display:block;font-size:18px}
-#t3 tr[data-stu]{cursor:pointer}#t3 tr[data-stu]:hover{background:#1C2A5C}.cid{color:#FFD54A}.bd2{display:inline-block;min-width:64px;padding:2px 10px;border-radius:10px;color:#fff}
+#t3 tr[data-stu]{cursor:pointer}#t3 tr[data-stu]:hover{background:#1C2A5C}.cid{color:#FFD54A}.nm130{color:#9BF5B8;font-weight:900;margin-left:8px}.nmb130{min-height:60px;border-radius:14px;border:2px solid #8FA4D8;background:#1C2650;color:#fff;font:inherit;font-size:20px;font-weight:900;padding:4px 16px;margin-left:12px;cursor:pointer}.nmb130.hot{background:#12381F;border-color:#3DDC84;color:#9BF5B8}.bd2{display:inline-block;min-width:64px;padding:2px 10px;border-radius:10px;color:#fff}
 .tg{display:inline-block;font-size:18px;padding:0 8px;border-radius:8px;background:#5A3A00;color:#FFE1A0;font-weight:700}.tg.b{background:#17406B;color:#CFEAFF}
 .how div{margin:8px 0;padding:10px 14px;border-radius:14px;background:#0E1533;font-size:21px}.how b{display:block;color:#FFD54A;font-size:23px}.how .warn{border:3px solid #FF8A7A;background:#2A1414}
 button.big{min-height:68px;padding:8px 26px;border-radius:16px;border:0;background:#FFD54A;color:#2A1A00;font-size:24px;font-weight:900}button.big.g{background:#3D4C85;color:#fff}
@@ -45,9 +45,9 @@ button.big{min-height:68px;padding:8px 26px;border-radius:16px;border:0;backgrou
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>📊 我 的 夢想 結果 頁（老師）</title><style>${CSS}</style></head><body>
-<script src="../live/fb.js"></script><script>${rd('../live/_db.js')}</script>
+<script src="../score/url.js"></script><script src="../live/fb.js"></script><script>${rd('../live/_db.js')}</script>
 <div class="top"><h1>📊 我 的 夢想 結果 頁</h1><a href="teacher.html">👩‍🏫 夢想 老師 專區</a><a href="../teacher/index.html">⬅ 老師看板</a></div>
-<div class="box"><h2>① 先 選 班 <small>（可以 點 好幾 班，合 起來 算；只有 班級＋號碼，沒有 姓名）</small></h2><div id="cls"></div><div id="st"></div></div>
+<div class="box"><h2>① 先 選 班 <small>（可以 點 好幾 班，合 起來 算）</small> <button id="nmb" class="nmb130" onclick="names(1)">👩‍🏫 顯示 姓名</button></h2><div id="cls"></div><div id="st"></div></div>
 <div class="box"><div id="tabs"></div></div>
 <div class="box" id="pane"></div><div id="u128"></div>
 <script>${DATA}

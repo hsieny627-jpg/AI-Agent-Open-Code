@@ -45,11 +45,20 @@ function p2() { var h = '<h2>② 聽 讀 打 說 <small>（每 一部分 25 分�
     h += bar2(PN[k][0] + ' ' + PN[k][1] + '（' + o.n + ' 位）', o.pre, o.post, 25, '') + (o.test ? '<div class="mini">' + (o.t == null ? '' : 't(' + o.df + ') = ' + f2(o.t) + '，' + pv(o.p) + '，dz = ' + (isFinite(o.dz) ? f2(o.dz) : '—') + '（' + sizeTxt(o.dz) + '）') + '</div>' : ''); });
   if (!any) return h + '<div class="vd gy">還 沒有 人 兩次 都 做。</div>';
   var n = drPair(ROWS, 'tot').n; return h + (n < DRMIN ? few(n) : '') + '<p class="nt">🎤 說 ＝ 電腦 評分（發音 80％＋語調 20％）。平板 不能 錄音 的 人 沒有「說」的 分數，他 的 總分 用 聽＋讀＋打 換算。四 個 部分 各 做 一次 檢定 ＝ 4 次，其中 有 一個 剛好 顯著 的 機會 比較 大，請 以 ① 的 總分 為主。</p>'; }
-function p3() { var h = '<h2>③ 👤 每 一位 <small>（只有 班級＋號碼，沒有 姓名；👆 點 一列 ＝ 這 一位 的 秒懂 報告）</small></h2>';
+/* 2026-12-19 第一百三十次（老師：只有 班級＋座號，為何 沒有 姓名？）：跟 Review 2 老師 專區 同 一個 做法 ➜ 這 台 電腦 登入 過 老師看板 ＝ 自動 有 姓名；
+ * 沒有 ＝ 按〔👩‍🏫 顯示 姓名〕打 老師 密碼。姓名 只 在 這 台 電腦 的 記憶體，不 存、不 送 到 別 的 地方。量測：window.__DRNM = {40601:'王小明'} */
+var NM = window.__DRNM || {};
+function nmOf(id) { return NM[id] ? ' <span class="nm130">' + esc(NM[id]) + '</span>' : ''; }
+function savedPw() { try { var p = sessionStorage.getItem('tpw'); if (p) return p; var o = JSON.parse(localStorage.getItem('tpw7') || 'null'); if (o && o.p && o.x > Date.now()) return o.p; } catch (e) {} return ''; }
+function nmBtn() { var b = $('nmb'); if (!b) return; var on = Object.keys(NM).length > 0; b.classList.toggle('hot', on); b.textContent = on ? '✅ 姓名 已經 顯示' : '👩‍🏫 顯示 姓名'; }
+function names(ask) { var p = savedPw(); if (!p && ask) p = prompt('👩‍🏫 老師 密碼（顯示 姓名 用；只 在 這 台 電腦）'); if (!p) return; var u = String(window.SCORE_URL || '').trim(); if (!u || !window.fetch) { if (ask) alert('成績 系統 沒有 設定'); return; }
+  fetch(u, { method: 'POST', body: JSON.stringify({ a: 'pw', pw: p }) }).then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) { if (ask) alert('❌ 密碼 不對'); return; }
+    NM = {}; (j.roster || []).forEach(function (x) { if (x && x[2]) NM[String(x[0]) + (x[1] < 10 ? '0' : '') + x[1]] = String(x[2]); }); nmBtn(); paint(); }, function () { if (ask) alert('📶 連不到 成績 系統'); }); }
+function p3() { var h = '<h2>③ 👤 每 一位 <small>（班級＋號碼' + (Object.keys(NM).length ? '＋姓名' : '；要 看 姓名 ＝ 按 最上面〔👩‍🏫 顯示 姓名〕') + '；👆 點 一列 ＝ 這 一位 的 秒懂 報告）</small></h2>';
   if (!ROWS.length) return h + '<div class="vd gy">這 幾 班 還 沒有 資料。</div>';
   h += '<div class="tw"><table class="tb" id="t3"><tr><th>號碼</th><th>前測<br>卷</th><th>前測</th><th>後測</th><th>進步</th><th>👂 聽</th><th>📖 讀</th><th>⌨️ 打</th><th>🎤 說</th><th>😊 動機<br>（1～4）</th></tr>';
   ROWS.forEach(function (r) { var a = r.pre, b = r.post, d = r.both ? b.tot - a.tot : null, pt = function (k) { return (a && a[k] != null ? f1(a[k]) : '—') + ' ➜ ' + (b && b[k] != null ? f1(b[k]) : '—'); };
-    h += '<tr data-stu="' + r.id + '"><td><b class="cid">' + r.cls + '</b>' + r.id.slice(3) + '</td><td>' + (a || b ? r.fa : '—') + '</td><td>' + (a ? '<b class="bd2" style="background:' + col(a.tot, 100) + '">' + f1(a.tot) + '</b>' : '<span class="gyt">沒 做</span>') + '</td><td>' + (b ? '<b class="bd2" style="background:' + col(b.tot, 100) + '">' + f1(b.tot) + '</b>' : '<span class="gyt">沒 做</span>') + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : sg(d)) + '</td><td>' + pt('A') + '</td><td>' + pt('B') + '</td><td>' + pt('C') + '</td><td>' + pt('D') + '</td><td>' + (r.ma == null ? '—' : f2(r.ma)) + ' ➜ ' + (r.mb == null ? '—' : f2(r.mb)) + '</td></tr>'; });
+    h += '<tr data-stu="' + r.id + '"><td><b class="cid">' + r.cls + '</b>' + r.id.slice(3) + nmOf(r.id) + '</td><td>' + (a || b ? r.fa : '—') + '</td><td>' + (a ? '<b class="bd2" style="background:' + col(a.tot, 100) + '">' + f1(a.tot) + '</b>' : '<span class="gyt">沒 做</span>') + '</td><td>' + (b ? '<b class="bd2" style="background:' + col(b.tot, 100) + '">' + f1(b.tot) + '</b>' : '<span class="gyt">沒 做</span>') + '</td><td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '—' : sg(d)) + '</td><td>' + pt('A') + '</td><td>' + pt('B') + '</td><td>' + pt('C') + '</td><td>' + pt('D') + '</td><td>' + (r.ma == null ? '—' : f2(r.ma)) + ' ➜ ' + (r.mb == null ? '—' : f2(r.mb)) + '</td></tr>'; });
   return h + '</table></div>'; }
 function qLab(x) { return x.type === 'lw' ? '🎧 聽 職業 ➜ 選 照片：<span class="en">' + esc(x.au) + '</span>' : x.type === 'ls' ? '🎧 聽 整句 ➜ 選 圖：<span class="en">' + esc(x.au) + '</span>' : x.type === 'rd' ? '📖 讀 短文：<span class="en">' + esc(x.q) + '</span>' : x.type === 'wz' ? '⌨️ 看 中文 打 整句：<span class="en">' + esc(x.ans) + '</span>' : '🎤 錄音：<span class="en">' + esc(x.s) + '</span>'; }
 function p4() { var S = drItems(DT), h = '<h2>④ 📝 每 一題 <small>（A 卷、B 卷 分開；選擇題 ＝ 答對 的 人 ％，打字、錄音 ＝ 平均 得分 ％）</small></h2>';
@@ -78,12 +87,12 @@ function p6() { return '<h2>⑥ ❓ 怎麼 算 的＋誠實 說明</h2><div clas
   '<div><b>人數 門檻</b>兩次 都 做 的 人 不到 ' + DRMIN + ' 位 ＝ 不 算 任何 檢定、不 算 α，只 列 平均。</div>' +
   '<div><b>問卷</b>四點 量表（1～4）；反向 題 先 轉（5 − 分）；動機 平均 ＝ 核心 題 的 平均（至少 答 一半 才 算）。Cronbach α ＝ 這 幾 題 是 不 是 量 同 一件 事。</div>' +
   '<div class="warn"><b>⚠ 這 個 結果 不能 證明 什麼</b>① 沒有 對照 班，所以 不能 說 進步「都 是」這 個 單元 造成 的（第二次 考 比較 熟、同 時間 上 的 其他 課 也 會 讓 分數 變 高）。② 人數 少 的 時候，結果 換 一班 可能 不 一樣。③ 🎤 說 的 分數 是 電腦 評 的，跟 老師 耳朵 聽 的 不 一定 一樣。④ 這裡 的 數字 只 能 說「這 幾 班 這 一次」的 情形。</div></div>'; }
-function p7() { return '<h2>⑦ ⬇ 下載 CSV</h2><p class="nt">一位 一列（班級＋號碼，沒有 姓名）：前後測 總分、聽 讀 打 說、問卷 每 一題 原始 分數（反向 題 沒 轉）。Excel 可以 直接 打開。</p><button id="dl" class="big">⬇ 下載 CSV（' + ROWS.length + ' 位）</button>'; }
+function p7() { return '<h2>⑦ ⬇ 下載 CSV</h2><p class="nt">一位 一列（班級＋號碼；下載 的 檔 不 放 姓名）：前後測 總分、聽 讀 打 說、問卷 每 一題 原始 分數（反向 題 沒 轉）。Excel 可以 直接 打開。</p><button id="dl" class="big">⬇ 下載 CSV（' + ROWS.length + ' 位）</button>'; }
 function csvText() { return drCsv(ROWS).map(function (r) { return r.map(function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n'); }
 function paint() { ROWS = drRows(DT, DQ); tabUI(); $('pane').innerHTML = !SEL.length ? '<div class="vd gy">👆 先 在 上面 點 一班。</div>' : [p1, p2, p3, p4, p5, p6, p7][TABN - 1](); }
 /* ③ 點 一列 ＝ 📋 這 一位 的 秒懂 報告（5 段 一段 一段 出來）*/
 function stu(id) { var r = ROWS.filter(function (x) { return x.id === id; })[0]; if (!r) return; var a = r.pre, b = r.post, FAST = !!window.__FAST128, P = ['A', 'B', 'C', 'D'];
-  var h = '<button class="x" id="ux">✕</button><h2>📋 ' + r.cls + ' 班 ' + r.id.slice(3) + ' 號 <small>（沒有 姓名）</small></h2>';
+  var h = '<button class="x" id="ux">✕</button><h2>📋 ' + r.cls + ' 班 ' + r.id.slice(3) + ' 號' + nmOf(r.id) + '</h2>';
   h += '<div class="us"><h4>① 總分：前測 ➜ 後測</h4>' + (a || b ? bar2('100 分', a ? a.tot : null, b ? b.tot : null, 100, ' 分') : '') + '<div class="say">' + (r.both ? (b.tot > a.tot ? '📈 進步 了 <b class="up">' + f1(b.tot - a.tot) + '</b> 分' : b.tot < a.tot ? '後測 比 前測 少 ' + f1(a.tot - b.tot) + ' 分（兩 份 卷 不同，差 幾 分 是 正常 的）' : '前後 一樣 分') : a ? '只 做 了 前測，還 沒 做 後測' : b ? '只 做 了 後測，沒有 前測 可以 比' : '前測、後測 都 還 沒 做') + '</div></div>';
   h += '<div class="us"><h4>② 👂 聽　📖 讀　⌨️ 打　🎤 說 <small>（每 一項 25 分）</small></h4>' + (a || b ? P.map(function (k) { return bar2(PN[k][0] + ' ' + PN[k][1], a ? a[k] : null, b ? b[k] : null, 25, ''); }).join('') : '<div class="say">還 沒有 分數</div>') + '</div>';
   h += '<div class="us"><h4>③ 😊 問卷 <small>（1～4，愈 高 愈 正向）</small></h4>' + (r.qa || r.qb ? '<table class="tb"><tr><th>題目</th><th>前測</th><th>後測</th></tr>' + TSV.map(function (x) { var va = r.qa ? drSv(x, r.qa) : null, vb = r.qb ? drSv(x, r.qb) : null; if (va == null && vb == null) return ''; return '<tr><td class="l">' + esc(x.t) + (x.rev ? ' <span class="tg">反向 題（已 轉）</span>' : '') + '</td><td>' + (va == null ? '—' : va) + '</td><td>' + (vb == null ? '—' : vb) + '</td></tr>'; }).join('') + '</table>' : '<div class="say">還 沒 填 問卷</div>') + '</div>';
@@ -105,3 +114,4 @@ function init() { if (!ok()) { document.body.innerHTML = '<div class="lockp"><di
     if ((b = c('tr[data-stu]'))) stu(b.getAttribute('data-stu')); }); }
 window.DRR = { rows: function () { return ROWS; }, csv: csvText, tab: function (n) { TABN = n; paint(); }, stu: stu };
 init();
+nmBtn(); if (!window.__DRNM) names(0);   /* 這 台 登入 過 老師看板 ＝ 自動 顯示 姓名 */

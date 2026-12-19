@@ -62,13 +62,15 @@
       var en = w === '’s' ? '<u class="ap">’</u>s' : esc(w);
       return '<span class="hw ' + cls + '" data-w="' + esc(w) + '" data-i="' + i + '" style="animation-delay:' + (o.pop ? i * 0.22 : 0) + 's"><b>' + en + '</b><i>' + esc(t[1]) + '</i></span>'; }).join('') + '<span class="hdot">' + (o.nodot ? '' : '.') + '</span></div>'; }
   function chips(k, cur) { return '<div class="hchips">' + (D[k] || []).filter(function (o) { return !o[4]; }).map(function (o) { return '<button class="hc' + (o[0] === cur ? ' on' : '') + '" data-ck="' + k + '" data-cv="' + esc(o[0]) + '"><span>' + (o[2] || '') + '</span><b>' + esc(o[0]) + '</b>' + (o[1] === o[0] ? '' : '<i>' + esc(o[1]) + '</i>') + '</button>'; }).join('') + '</div>'; }
-  function bar() { var n = SC.length + 2; return '<div class="hbar2">' + Array.apply(null, Array(n)).map(function (_, j) { return '<i class="' + (j < H.i ? 'd' : j === H.i ? 'n' : '') + '"></i>'; }).join('') + '</div>'; }
+  function XN() { return window.HOWX ? window.HOWX.n : 0; }
+  function bar() { var n = SC.length + 2 + XN(); return '<div class="hbar2">' + Array.apply(null, Array(n)).map(function (_, j) { return '<i class="' + (j < H.i ? 'd' : j === H.i ? 'n' : '') + '"></i>'; }).join('') + '</div>'; }
   function ctl(okNext, last) { return '<div class="hctl"><button data-h="p"' + (H.i ? '' : ' disabled') + '>◀ 上 一句</button><button data-h="z">' + (H.pause ? '▶ 繼續' : '⏸ 暫停') + '</button><button data-h="r">🔁 再 播 一次</button><button data-h="s" class="' + (H.slow ? 'on' : '') + '">🐢 慢速</button>' +
       '<button data-h="n" class="nx' + (okNext ? ' go' : '') + '"' + (okNext ? '' : ' disabled') + '>' + (last || '下 一句 ▶') + '</button></div>'; }
   function setNext(ok) { var b = $('.hctl .nx'); if (b) { b.disabled = !ok; b.classList.toggle('go', !!ok); } if (ok) H.done[H.i] = 1; }
   function draw() { stop(); var st = $('#hstage'); window.scrollTo(0, 0);
     if (H.i === 0) return intro(st);
     if (H.i === SC.length + 1) return fin(st);
+    if (H.i > SC.length + 1) return window.HOWX.draw(st, H.i - SC.length - 2);   /* 第一百三十次：✏️ 寫字 3 個 規則（_how130.js）*/
     var s = SC[H.i - 1], c = H.ch, tip = typeof s.tip === 'function' ? s.tip() : s.tip;
     st.innerHTML = bar() + '<div class="hhd"><span class="hn">第 ' + s.n + ' 句</span><span class="hic">' + s.ic + '</span><b>' + s.t + '</b></div>' +
       '<div class="hbox" id="hbox">' + rowHTML(s.tok(c), { pop: 1 }) + '<div class="hz" id="hz">＝ ' + esc(s.z(c)) + '</div></div>' +
@@ -87,11 +89,11 @@
       (H.seen && !MY ? '<button class="hskip" data-h="skip">⏭ 我 看過 了，直接 去 寫</button>' : '') + ctl(1, '▶ 開始');
     H.done[0] = 1; }
   function fin(st) { var c = H.ch, rows = [[['About', '關於', ''], ['My', '我的', 'si'], [cap(c.pet), find('pet', c.pet)[1], 'slot']]].concat(SC.map(function (s) { return s.tok(c); })), zz = ['關於 我的 ' + find('pet', c.pet)[1]].concat(SC.map(function (s) { return s.z(c); }));
-    st.innerHTML = bar() + '<div class="hhd"><span class="hic">📝</span><b>' + (MY ? '這 是 我 的 短文' : '這 就是 你 的 短文！') + '</b></div>' + (MY ? '' : '<button data-h="go" id="hwrite" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:20;width:min(92%,720px);min-height:88px;border:0;border-radius:26px;font:inherit;font-weight:900;font-size:clamp(30px,4.6vh,44px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 8px 0 #9A6B00;cursor:pointer">✍️ 寫 我 的 短文 ▶</button>') +
+    st.innerHTML = bar() + '<div class="hhd"><span class="hic">📝</span><b>' + (MY ? '這 是 我 的 短文' : '這 就是 你 的 短文！') + '</b></div>' + (MY || XN() ? '' : '<button data-h="go" id="hwrite" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:20;width:min(92%,720px);min-height:88px;border:0;border-radius:26px;font:inherit;font-weight:900;font-size:clamp(30px,4.6vh,44px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 8px 0 #9A6B00;cursor:pointer">✍️ 寫 我 的 短文 ▶</button>') +
       '<div class="hall"' + (MY ? '' : ' style="padding-bottom:120px"') + '>' + rows.map(function (r, i) { return '<div class="hl1" data-li="' + i + '">' + rowHTML(r, { sm: 1, nodot: !i }) + '<div class="hz2">' + esc(zz[i]) + '</div></div>'; }).join('') + '</div>' +
       '<div class="htip">💡 題目 每 個 字 的 第一個 字母 都 <b>大寫</b>：<b class="cap">A</b>bout <b class="cap">M</b>y <b class="cap">' + esc(cap(c.pet).charAt(0)) + '</b>' + esc(cap(c.pet).slice(1)) + '</div>' +
-      '<div class="hend">' + '<button class="hsm" data-h="all">🔊 全部 唸 一次</button></div>' + ctl(1, MY ? (TO25 ? '🎮 開始 25 題 ▶' : '✔ 複習 完 了') : '✍️ 寫 我 的 短文 ▶');
-    var nx = $('.hctl .nx'); if (nx) nx.setAttribute('data-h', 'go');   /* 最 重要 的 按鈕 放 在 下面 固定 那 一排（不用 捲 就 看得到）*/
+      '<div class="hend">' + '<button class="hsm" data-h="all">🔊 全部 唸 一次</button></div>' + ctl(1, XN() ? '✏️ 寫字 3 個 規則 ▶' : MY ? (TO25 ? '🎮 開始 25 題 ▶' : '✔ 複習 完 了') : '✍️ 寫 我 的 短文 ▶');
+    var nx = $('.hctl .nx'); if (nx && !XN()) nx.setAttribute('data-h', 'go');   /* 最 重要 的 按鈕 放 在 下面 固定 那 一排（不用 捲 就 看得到）*/
     if (!MY) { ls('r2how_seen', '1'); ls('r2pre', JSON.stringify({ ch: c, t: Date.now() })); H.seen = true; if (window.R2M) R2M.done('how'); }
     else { var id = me(); if (id) ls('r2myrev:' + id, String(Date.now())); if (window.R2M) R2M.done('rev'); }
     later(function () { readAll(0); }, 700); }
@@ -103,7 +105,7 @@
     location.href = BACK ? 'story.html?res=1' : 'story.html?from=how'; }
   document.addEventListener('click', function (e) { var t = e.target, b = t.closest && t.closest('[data-h]');
     if (b && !b.disabled) { var k = b.getAttribute('data-h');
-      if (k === 'p') { H.i = Math.max(0, H.i - 1); H.pause = 0; draw(); } else if (k === 'n') { H.i = Math.min(SC.length + 1, H.i + 1); H.pause = 0; draw(); }
+      if (k === 'p') { H.i = Math.max(0, H.i - 1); H.pause = 0; draw(); } else if (k === 'n') { H.i = Math.min(SC.length + 1 + XN(), H.i + 1); H.pause = 0; draw(); }
       else if (k === 'r') { H.pause = 0; draw(); } else if (k === 's') { H.slow = H.slow ? 0 : 1; b.classList.toggle('on', !!H.slow); }
       else if (k === 'z') { H.pause = H.pause ? 0 : 1; b.textContent = H.pause ? '▶ 繼續' : '⏸ 暫停'; if (H.pause) { try { AU.pause(); } catch (er) {} } else { try { if (AU.src && !AU.ended && AU.currentTime > 0) AU.play(); } catch (er) {} if (H.wait) { var f = H.wait; H.wait = null; f(); } } }
       else if (k === 'skip' || k === 'go') go(); else if (k === 'all') readAll(0);
@@ -123,6 +125,7 @@
     if (c) { H.ch = c; draw(); return; }
     var fb = window.LIVE_DB; if (!fb || !id || !window.fetch) { draw(); return; } var fin2 = false, t = setTimeout(function () { if (!fin2) { fin2 = true; draw(); } }, 2500);
     fetch(fb + '/rooms/9' + id.slice(0, 3) + '/r2d/' + id + '.json?orderBy=%22$key%22&limitToLast=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { if (fin2) return; fin2 = true; clearTimeout(t); try { var k = Object.keys(v || {})[0]; if (k && v[k].ch && v[k].ch.pet) H.ch = v[k].ch; } catch (e) {} draw(); }, function () { if (!fin2) { fin2 = true; clearTimeout(t); draw(); } }); }
-  H.SC = SC; H.sen = sen; H.draw = draw; H.MY = MY;
+  H.SC = SC; H.sen = sen; H.draw = draw; H.MY = MY; H.bar = bar; H.ctl = ctl; H.setNext = setNext; H.later = later; H.say = say; H.title = title;
+  if (/[?&]rule=1/.test(QS) && XN()) H.i = SC.length + 2;   /* how.html?rule=1 ＝ 只 看 ✏️ 寫字 3 個 規則 */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
