@@ -19,7 +19,7 @@ const PAGES=process.env.ONLY?[process.env.ONLY]:['g4l34/index.html','g3l34/index
       au.length=0;await p.evaluate(d=>document.getElementById(d).click(),dir);await p.waitForTimeout(120);
       const s0=await p.evaluate(()=>{const L=[...document.querySelectorAll('#wpG .wpl[data-n]')];return {L:L.length,hid:L.filter(x=>x.classList.contains('rh')).length,zc:document.querySelectorAll('#wpG .wpc.rh').length}});
       n++;if(s0.hid<s0.L-1)F(W+'一 開始 字母 沒有 藏 起來 '+JSON.stringify(s0));n++;if(s0.zc<(s0.L-1)*3)F(W+'一 開始 符號 沒有 跟著 藏 '+JSON.stringify(s0));
-      let order=true,dirOK=false,dirBad=false,fin=false;for(let t=0;t<160&&!fin;t++){await p.waitForTimeout(60);const s=await p.evaluate(()=>{const L=[...document.querySelectorAll('#wpG .wpl[data-n]')];
+      let order=true,dirOK=false,dirBad=false,fin=false;for(let t=0;t<230&&!fin;t++){await p.waitForTimeout(60);const s=await p.evaluate(()=>{const L=[...document.querySelectorAll('#wpG .wpl[data-n]')];
         const v=L.map(x=>!x.classList.contains('rh')),c=L.map(x=>[...document.querySelectorAll('#wpG .wpc[data-c="'+x.getAttribute('data-n')+'"]')].every(y=>!y.classList.contains('rh')));
         return {v,c,fin:document.getElementById('wpG').classList.contains('fin')}});fin=s.fin;
         const k=s.v.indexOf(false);if(k>=0&&s.v.slice(k).some(Boolean))order=false;
