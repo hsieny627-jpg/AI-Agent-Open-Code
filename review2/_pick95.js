@@ -11,14 +11,18 @@
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function row(i) {
     var c = ST.ch, b = sx(), H = b ? 'He' : 'She', bl = function (v) { return v ? '<b class="p9v">' + esc(v) + '</b>' : '<b class="p9b">＿＿＿</b>'; };
+    /* 2026-12-19 第一百三十一次（老師 永久 規則：每 一句 英文 單字 正下方，對齊 呈現 該 英文 單字 的 中文）：一個 字 一欄；中文 照 🎬 看懂 短文（_how.js）：have ＝ 養、a ＝ 一隻／一條、His／Her ＝ 牠的、He／She ＝ 牠 */
+    var zhOf = function (k, v) { var L = (k === 'pet' ? D.pets : D[k]) || []; for (var q = 0; q < L.length; q++) if (L[q].en === v) return L[q]; return { zh: v || '' }; };
+    var G = function (T) { return '<span class="p9gz">' + T.map(function (t, n) { return '<span class="p9gw"><span>' + (t[2] ? t[0] : esc(t[0])) + (n === T.length - 1 ? '.' : '') + '</span><i>' + esc(t[1] || '') + '</i></span>'; }).join('') + '</span>'; };
+    var V = function (k) { return [bl(c[k]), c[k] ? zhOf(k, c[k]).zh : '', 1]; };
     return [
-      ['🐾', '寵物', 'I have a ' + bl(c.pet) + '.'],
+      ['🐾', '寵物', G([['I', '我'], ['have', '養'], ['a', c.pet ? (zhOf('pet', c.pet).a || '一隻') : '一隻'], V('pet')])],
       ['👦👧', '男生／女生', c.sx ? (b ? '<b class="p9v">👦 男生</b> ➜ His・He' : '<b class="p9v">👧 女生</b> ➜ Her・She') : '<b class="p9b">＿＿＿</b>'],
-      ['🙋', '你 的 英文 名字', 'My name is ' + bl(c.nm) + '.'],
-      ['🏷', '寵物 的 名字', (c.sx ? (b ? 'His' : 'Her') : 'His／Her') + ' name is ' + bl(c.pnm) + '.'],
-      ['🎨', '顏色', (c.sx ? H + '’s ' : 'He’s／She’s ') + bl(c.col) + '.'],
-      ['❤️', '喜歡 什麼', (c.sx ? H : 'He／She') + ' likes ' + bl(c.lk) + '.'],
-      ['💪', '會 做 什麼', (c.sx ? H : 'He／She') + ' can ' + bl(c.cn) + '.']][i];
+      ['🙋', '你 的 英文 名字', G([['My', '我的'], ['name', '名字'], ['is', '是'], V('nm')])],
+      ['🏷', '寵物 的 名字', G([[c.sx ? (b ? 'His' : 'Her') : 'His／Her', '牠的'], ['name', '名字'], ['is', '是'], V('pnm')])],
+      ['🎨', '顏色', G([[c.sx ? H + '’s' : 'He’s／She’s', '牠是'], V('col')])],
+      ['❤️', '喜歡 什麼', G([[c.sx ? H : 'He／She', '牠'], ['likes', '喜歡'], V('lk')])],
+      ['💪', '會 做 什麼', G([[c.sx ? H : 'He／She', '牠'], ['can', '會'], V('cn')])]][i];
   }
   function done(i) { return !!ST.ch[K[i]]; }
   function deco() {

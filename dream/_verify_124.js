@@ -39,7 +39,7 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
   async function lay(p, tag, sel) {
     const r = await p.evaluate(sel => { const root = document.querySelector(sel) || document.body, vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && !!e.offsetParent; };
       const out = { small: [], low: [], over: [], bad: /兩人 ?一組|兩個人 ?一組|二人 ?一組/.test(root.innerText || '') };
-      root.querySelectorAll('*').forEach(e => { if (!vis(e) || e.closest('svg,#scbar,#sclogin,.flg,[data-nolay]')) return;
+      root.querySelectorAll('*').forEach(e => { if (!vis(e) || e.closest('svg,#scbar,#sclogin,.flg,[data-nolay],.wpz')) return;
         const own = [].some.call(e.childNodes, c => c.nodeType === 3 && c.textContent.trim().length > 0); const r = e.getBoundingClientRect();
         if (own && parseFloat(getComputedStyle(e).fontSize) < 19.5) out.small.push((e.id || e.className || e.tagName) + '「' + e.textContent.trim().slice(0, 12) + '」' + parseFloat(getComputedStyle(e).fontSize));
         if (/^(BUTTON)$/.test(e.tagName) || (e.tagName === 'A' && /bigb|gbig|big2/.test(e.className))) { if (r.height < 63.5) out.low.push((e.id || e.className || '') + '「' + e.textContent.trim().slice(0, 10) + '」' + Math.round(r.height));
@@ -58,8 +58,8 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
     await p.waitForTimeout(250);
     if (!(await T(p, () => DRW.ST.nm))) { await p.click('.nmg button[data-nm="' + nm + '"]'); await p.waitForTimeout(600); }
     if (!(await T(p, () => !!DRW.ST.j))) { if (await T(p, () => DRW.ST.step !== 1)) await T(p, () => { DRW.ST.step = 1; paint(); }); if (await has(p, '.lkall')) { await p.click('.lkall'); await p.waitForTimeout(150); }
-      const ji = await T(p, j => DR.jobs.findIndex(x => x.en === j), job); if (ji < 0) console.log('DBG', tag, job, await T(p, () => location.href + ' ' + DR.jobs.length + ' ' + DRW.ST.step)); await p.click('#opt .card[data-j="' + ji + '"]'); await p.waitForTimeout(600); }
-    for (let k = 0; k < 4 && !(await has(p, '#goType')); k++) { if (await has(p, '#opt .card[data-p]')) await p.click('#opt .card[data-p="0"]'); else if (await has(p, '#opt .card[data-c]')) await p.click('#opt .card[data-c="1"]'); await p.waitForTimeout(600); }
+      const ji = await T(p, j => DR.jobs.findIndex(x => x.en === j), job); if (ji < 0) console.log('DBG', tag, job, await T(p, () => location.href + ' ' + DR.jobs.length + ' ' + DRW.ST.step)); await p.click('#opt .card[data-j="' + ji + '"]', { position: { x: 14, y: 14 } }); await p.waitForTimeout(600); }
+    for (let k = 0; k < 4 && !(await has(p, '#goType')); k++) { if (await has(p, '#opt .card[data-p]')) await p.click('#opt .card[data-p="0"]', { position: { x: 14, y: 14 } });   /* 第一百三十一次：卡片 正中央 可能 剛好 是〔🔍〕➜ 點 左上角 */ else if (await has(p, '#opt .card[data-c]')) await p.click('#opt .card[data-c="1"]', { position: { x: 14, y: 14 } }); await p.waitForTimeout(600); }
     ok(await has(p, '#goType'), tag + ' 全部 選好 沒有〔開始 打字〕'); }
   async function typeAll(p, tag, lines) {
     for (let k = 0; k < 3; k++) { if (lines && k >= lines) return;

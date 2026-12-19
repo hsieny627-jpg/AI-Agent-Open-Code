@@ -32,7 +32,7 @@ const R = path.join(__dirname, '..');
       ok(bx.ov === 0 && bx.minH >= 64 && bx.out === 0, w + ' ' + k + ' 選項 擠／重疊／超出 ' + JSON.stringify(bx));
       await p.click(`.pkrow.p9on .chip[data-v="${v}"]`); await p.waitForTimeout(600);
     }
-    const fin = await p.evaluate(() => ({ t: document.querySelector('#picks .p9tab').innerText, go: getComputedStyle(document.getElementById('pgo')).display, dis: document.getElementById('pgo').disabled }));
+    const fin = await p.evaluate(() => ({ t: [].map.call(document.querySelectorAll('#picks .p9tab td.p9e'), function (td) { return [].map.call(td.querySelectorAll('.p9gw > span'), function (e) { return e.textContent; }).join(' '); }).join('\n') /* 第一百三十一次：每 個 字 正下方 多 了 中文＋〔🔍〕➜ 只 比 英文 那 一行 */, go: getComputedStyle(document.getElementById('pgo')).display, dis: document.getElementById('pgo').disabled }));
     ok(/I have a cat\./.test(fin.t) && /My name is Amy\./.test(fin.t) && /He can sing\./.test(fin.t), w + ' 表格 沒有 填 進 字');
     ok(fin.go !== 'none' && !fin.dis, w + ' 全部 選完 沒有 出現〔開始 打字〕');
     ok(!er.length, w + ' 錯誤 ' + er.join('|')); await p.close();

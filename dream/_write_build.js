@@ -16,7 +16,7 @@ const LIKE = [['help', '🤝', '幫助 別人', 'doctor,nurse,vet,police officer
   ['sky', '🚀', '探險 和 飛行', 'astronaut,pilot,flight attendant,scientist']];
 const LKOF = en => { const a = LIKE.filter(l => l[3].split(',').indexOf(en) >= 0).map(l => l[0]); if (!a.length) throw new Error('想 一想：' + en + ' 沒有 分類'); return a; };
 LIKE.forEach(l => l[3].split(',').forEach(en => { if (!D.JOBS.some(j => j.en === en)) throw new Error('想 一想：沒有 這 個 職業 ' + en); }));
-const DATA = 'var DRLIKE=' + JSON.stringify(LIKE.map(l => l.slice(0, 3))) + ';var DR=' + J({ jobs: D.JOBS.map(j => ({ lk: LKOF(j.en), en: j.en, zh: j.zh.replace(/（.*）/, ''), zf: j.zh, ic: j.ic, act: j.act, do: j.do, actz: j.actz, pl: j.pl, nc: j.nc ? 1 : 0, a: j.a, ph: j.ph, cr: j.cr.map(c => c.url) })),
+const DATA = 'var DRLIKE=' + JSON.stringify(LIKE.map(l => l.slice(0, 3))) + ';var DR=' + J({ jobs: D.JOBS.map(j => ({ lk: LKOF(j.en), en: j.en, zh: j.zh.replace(/（.*）/, ''), zf: j.zh, ic: j.ic, act: j.act, do: j.do, actz: j.actz, aw: j.aw, pl: j.pl, nc: j.nc ? 1 : 0, a: j.a, ph: j.ph, cr: j.cr.map(c => c.url) })),
   C: D.C.map(c => [c[0], c[1], FL.flag(c[0])]), NB: D.NB, NG: D.NG }) + ';\nvar s1=' + D.s1 + ',s2=' + D.s2 + ',s3=' + D.s3 + ',z2=' + D.z2 + ',z3=' + D.z3 + ';';
 const CSS = `
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{background:radial-gradient(circle at 50% 0,#24305E,#0B1026 70%);color:#fff;font:24px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-user-select:none;user-select:none}
@@ -41,7 +41,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:18px;touch-action:mani
 .lkh.lk2{background:rgba(255,255,255,.14);color:#fff;margin-top:18px}.lkh button{min-height:64px;padding:4px 16px;border-radius:14px;border:0;background:#16224A;color:#fff;font-size:20px;font-weight:900}
 @media (max-width:700px){.lkg{grid-template-columns:repeat(2,1fr)}}
 .card{background:#fff;color:#16224A;border-radius:20px;padding:0 0 10px;text-align:center;border:5px solid transparent;overflow:hidden;min-height:64px;position:relative}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.card b{display:block;font-size:24px;margin-top:6px}.card i{display:block;font-style:normal;font-size:20px;color:#555}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.card b{display:block;font-size:24px;margin-top:6px}.card i{display:block;font-style:normal;font-size:20px;color:#555}.gzr{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:2px .5em;margin-top:6px;padding:0 6px}.gzc{display:flex;flex-direction:column;align-items:center}.card .gzc b{margin-top:0}.gzr.gzl{justify-content:flex-start;margin-top:0;padding:0;gap:4px .42em}.my .gzc{align-items:flex-start}.my .gzc i{font-style:normal;font-weight:400;font-size:20px;color:#9FE8C0;min-height:1.25em;line-height:1.25;white-space:nowrap}
 .card.on{border-color:#FFD24A;box-shadow:0 0 0 4px #FF9800,0 0 24px #FFD24A}.card .flg{width:120px;height:80px;margin:14px auto 0;display:block;border:1px solid #999}
 .card .ic{font-size:54px;line-height:1;margin-top:12px;display:block}
 .nm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.nm input{font:700 34px Andika,sans-serif;padding:8px 14px;border-radius:16px;border:5px solid #FFD24A;width:300px;max-width:100%}
@@ -128,7 +128,7 @@ var NL=3;
 if(/[?&]home/.test(location.search))$('#home').href='index.html?home=1';if(G===3)$('#home').href='g3/index.html'+(/[?&]home/.test(location.search)?'?home=1':'');
 function stepsOf(){var a=STEPS.slice();if(ST.j&&ST.j.nc)a=a.slice(0,3);return a}
 function done(i){return i===0?!!ST.nm:i===1?!!ST.j:i===2?!!ST.p:!!ST.c}
-function paintMy(){var h='<h2>📝 我 的 短文</h2>';for(var n=0;n<NL;n++){h+='<div class="ln'+(lineOfStep(ST.step)===n?' cur':'')+'" data-n="'+n+'"><span class="no">'+(lineDone(n)?'✅':n+1)+'</span><div><div class="s en">'+lineTxt(n)+'</div><div class="z">'+(lineDone(n)?esc(zh(n,ST)):'')+'</div></div></div>'}
+function paintMy(){var h='<h2>📝 我 的 短文</h2>';for(var n=0;n<NL;n++){h+='<div class="ln'+(lineOfStep(ST.step)===n?' cur':'')+'" data-n="'+n+'"><span class="no">'+(lineDone(n)?'✅':n+1)+'</span><div><div class="s en">'+lineG131(n)+'</div><div class="z">'+(lineDone(n)?esc(zh(n,ST)):'')+'</div></div></div>'}
   $('#my').innerHTML=h;[].forEach.call(document.querySelectorAll('#my .ln'),function(e){e.onclick=function(){var n=+e.getAttribute('data-n');go(n===0?0:n===1?1:2)}})}
 function lineOfStep(s){return s===0?0:s===1?1:2}
 function lineDone(n){return n===0?!!ST.nm:n===1?!!ST.j:!!(ST.j&&ST.p&&(ST.j.nc||ST.c))}
@@ -139,15 +139,24 @@ function paintSteps(){var a=stepsOf();$('#steps').innerHTML=a.map(function(s,i){
 function allDone(){return stepsOf().every(function(s,i){return done(i)})}
 function go(s){ST.step=Math.max(0,Math.min(stepsOf().length-1,s));paint()}
 function nextOpen(){var a=stepsOf();for(var i=0;i<a.length;i++)if(!done(i)){go(i);return}paint()}
+/* 2026-12-19 第一百三十一次（老師：每 一個 選項 英文 單字 的 正下方 對齊 該 字 的 中文；in ＝ 在、America ＝ 美國）：一個 字 一欄；字數 和 中文 詞數 對不上（police officer ＝ 警察）＝ 整個 片語 一欄 */
+/* 「📝 我 的 短文」每 一句：每 個 英文 字 正下方 ＝ 那 個 字 的 中文（老師 2026-12-19；中文 照 dream/_build.js 的 GL：want ＝ 想、to 下方 不放、be ＝ 當、a ＝ 一位）；整句 中文 照舊 在 下面 */
+function lineG131(n){var T=[],B=['',''],ph=function(en,za){var w=en.split(' ');za=za||[];if(za.length!==w.length)return [[en,za.join(' ')]];return w.map(function(x,i){return [x,za[i]]})};
+  if(n===0)T=[['I’m','我是'],ST.nm?[ST.nm,ST.nm]:B];
+  else if(n===1){T=[['I','我'],['want','想'],['to',''],['be','當']];if(ST.j)T=T.concat([[ST.j.a,'一位']],ph(ST.j.en,ST.j.zf.replace(/（.*）/,'').split(' ')));else T.push(B)}
+  else{T=[['I','我'],['want','想'],['to','']];if(ST.j)ST.j.do.replace('take care of','take_care_of').split(' ').forEach(function(w,k){T.push([w.replace(/_/g,' '),w==='take_care_of'?'照顧':(ST.j.aw||[])[k]||''])});else T.push(B);
+    if(ST.p)T=T.concat(ph(ST.p[0],ST.p[2]));else T.push(B);if(!(ST.j&&ST.j.nc)){T.push(['in','在']);T.push(ST.c?[ST.c[0],ST.c[1].replace(/（.*）/,'')]:B)}}
+  return '<span class="gzr gzl">'+T.map(function(t,i){return '<span class="gzc">'+(t[0]?'<span>'+esc(t[0])+(i===T.length-1?'.':'')+'</span>':bl()+(i===T.length-1?'.':''))+'<i>'+esc(t[1]||'')+'</i></span>'}).join('')+'</span>'}
+function gz131(en,za){var w=en.split(' ');za=za||[];if(za.length!==w.length){w=[en];za=[za.join(' ')]}return '<span class="gzr">'+w.map(function(x,i){return '<span class="gzc"><b class="en">'+esc(x)+'</b><i>'+esc(za[i])+'</i></span>'}).join('')+'</span>'}
 function paint(){paintSteps();paintMy();var s=ST.step,h='';
   if(s===0){h='<div class="ask">① 你 的 英文 名字<small>✏️ 有 英文 名字 ➜ 自己 打；💡 還 沒有 ➜ 點 一個</small></div><div class="nm"><input class="en" id="nmIn" maxlength="12" placeholder="例：Amy" value="'+esc(ST.nm)+'" autocomplete="off" autocorrect="off" spellcheck="false"><button id="nmOk" style="background:#39D98A;color:#08301A;font-weight:900;padding:10px 22px;min-height:64px">✔ 好了</button></div>'+
     '<div class="nmh">👦 男生</div><div class="nmg">'+DR.NB.map(function(n){return '<button class="'+(ST.nm===n?'on':'')+'" data-nm="'+n+'">'+n+'</button>'}).join('')+'</div><div class="nmh">👧 女生</div><div class="nmg">'+DR.NG.map(function(n){return '<button class="'+(ST.nm===n?'on':'')+'" data-nm="'+n+'">'+n+'</button>'}).join('')+'</div>'}
   else if(s===1&&ST.lk==null&&!ST.j){h='<div class="ask">💭 想 一想：你 最 喜歡 做 什麼？<small>👆 點 一個 ➜ 跟 它 最 像 的 職業 會 排 在 最 前面（全部 職業 都 還 在）</small></div><div class="lkg">'+DRLIKE.map(function(l){return '<button class="lk" data-lk="'+l[0]+'"><span>'+l[1]+'</span><b>我 喜歡 '+l[2]+'</b></button>'}).join('')+'</div><button class="lkall" data-lk="">🤔 都 喜歡 ➜ 直接 看 全部 職業</button>'}
-  else if(s===1){var jc=function(j){var i=DR.jobs.indexOf(j);return '<button class="card'+(ST.j===j?' on':'')+'" data-j="'+i+'"><img src="ph/'+j.ph[0]+'_w.jpg" alt="" loading="lazy"><b class="en">'+esc(j.en)+'</b><i>'+esc(j.zf)+'</i></button>'},L=null;DRLIKE.forEach(function(l){if(l[0]===ST.lk)L=l});
+  else if(s===1){var jc=function(j){var i=DR.jobs.indexOf(j);return '<button class="card'+(ST.j===j?' on':'')+'" data-j="'+i+'"><img src="ph/'+j.ph[0]+'_w.jpg" alt="" loading="lazy">'+gz131(j.en,j.zf.split(' '))+'</button>'},L=null;DRLIKE.forEach(function(l){if(l[0]===ST.lk)L=l});
     var a1=L?DR.jobs.filter(function(j){return j.lk.indexOf(ST.lk)>=0}):[],a2=DR.jobs.filter(function(j){return a1.indexOf(j)<0});
     h='<div class="ask">② 你 的 夢想 職業 是 什麼？<small>👆 點 一張（🔊 會 唸）</small></div>'+(L?'<div class="lkh">'+L[1]+' 你 喜歡 '+L[2]+' ➜ 先 看 這 幾 個<button id="lkRe">💭 重新 想</button></div><div class="grid">'+a1.map(jc).join('')+'</div><div class="lkh lk2">✨ 其他 職業 也 可以 選</div>':'<div class="lkh lk2">全部 職業<button id="lkRe">💭 想 一想</button></div>')+'<div class="grid">'+a2.map(jc).join('')+'</div>'}
-  else if(s===2){h='<div class="ask">③ 💭 想 一想：你 最 想 在 哪裡 '+esc(ST.j.actz)+'？<small>只 放 跟 '+esc(ST.j.zh)+' 合 的 地方</small></div><div class="grid">'+ST.j.pl.map(function(p,i){return '<button class="card'+(ST.p===p?' on':'')+'" data-p="'+i+'">'+(p[3]?'<img src="ph/'+p[3]+'_w.jpg" alt="" loading="lazy">':'<span class="ic">📍</span>')+'<b class="en">'+esc(p[0])+'</b><i>'+esc(p[1])+'</i></button>'}).join('')+'</div>'}
-  else {h='<div class="ask">④ 在 哪 一國？</div><div class="grid">'+DR.C.map(function(c,i){return '<button class="card'+(ST.c===c?' on':'')+'" data-c="'+i+'">'+c[2]+'<b class="en">in '+esc(c[0])+'</b><i>在 '+esc(c[1])+'</i></button>'}).join('')+'</div>'}
+  else if(s===2){h='<div class="ask">③ 💭 想 一想：你 最 想 在 哪裡 '+esc(ST.j.actz)+'？<small>只 放 跟 '+esc(ST.j.zh)+' 合 的 地方</small></div><div class="grid">'+ST.j.pl.map(function(p,i){return '<button class="card'+(ST.p===p?' on':'')+'" data-p="'+i+'">'+(p[3]?'<img src="ph/'+p[3]+'_w.jpg" alt="" loading="lazy">':'<span class="ic">📍</span>')+gz131(p[0],p[2]||p[1].split(' '))+'</button>'}).join('')+'</div>'}
+  else {h='<div class="ask">④ 在 哪 一國？</div><div class="grid">'+DR.C.map(function(c,i){return '<button class="card'+(ST.c===c?' on':'')+'" data-c="'+i+'">'+c[2]+gz131('in '+c[0],['在',c[1]])+'</button>'}).join('')+'</div>'}
   h+='<div class="nav"><button id="nPrev"'+(s?'':' disabled')+'>⬅ 上 一步</button><button id="nNext"'+(s<stepsOf().length-1&&done(s)?'':' disabled')+'>下 一步 ➜</button></div>';
   if(allDone())h+='<button class="go" id="goType">⌨️ 開始 打字！</button>';
   $('#opt').innerHTML=h;
@@ -211,7 +220,12 @@ const DRHIDE = 1;
 const DRLOCK = GATE.tag(DRHIDE);
 const HEADX = '<script>window.SCNOPW=1</script><script src="../live/fb.js"></script><script>' + LDBJS + '</script>' + DRLOCK;
 module.exports = { DRHIDE, DRLOCK, HEADX, page, CSS, COMMON, DATA, SCORE, REC, LDBJS };
-fs.writeFileSync(path.join(__dirname, 'write.html'), page('🌟 寫 我 的 夢想 短文', SCORE + WBODY, WJS).replace('</head>', () => HEADX + '</head>'));
+/* 2026-12-19 第一百三十一次（老師 選 甲）：選 職業、地點、國家 的 每 個 英文 字＋「📝 我 的 短文」的 每 個 英文 字 都 有〔🔍〕＝ 現在 的 秒懂 頁；點 卡片 照舊 ＝ 選 */
+const WPW131 = require('../lesson/_wpwords.js');
+const WZ131 = require('../lesson/_wpzoom.js')([].concat(D.JOBS.map(j => j.en + ' ' + j.do), [].concat(...D.JOBS.map(j => j.pl.map(p => p[0]))), D.C.map(c => c[0]), ['I’m I want to be a an in']), '../phonics/au/',
+  { sel: '#my .s.en .wpwd, #opt .card b.en .wpwd', w: 'function(t){return t.getAttribute("data-w")||""}', css: WPW131.CSS + '#opt .card b.en .wpz,#my .s.en .wpz{transform:translate(55%,-50%)}#opt .card b.en .wpz{width:24px;height:24px;min-width:24px;min-height:24px}' });
+if (WZ131.miss.length) console.log('🔍 查不到：' + [...new Set(WZ131.miss)].join(' '));
+fs.writeFileSync(path.join(__dirname, 'write.html'), page('🌟 寫 我 的 夢想 短文', SCORE + WBODY, WJS).replace('</head>', () => HEADX + '</head>').replace('</style>', () => WZ131.CSS + '</style>').replace(/<\/body>\s*<\/html>\s*$/, () => '<script>' + WPW131('#my .s.en .gzc > span, #opt .card b.en') + '</script>' + WZ131.HTML + '</body></html>'));
 /* ══ slot.html（🎰 上課 引起 動機：轉 出 一個 夢想 ➜ 唸 句子）══ */
 const SBODY = `
 <div class="top"><a id="home" href="index.html">⬅ 回 大廳</a><h1>🎰 夢想 拉霸機</h1><span style="width:110px"></span></div>

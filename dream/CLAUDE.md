@@ -1,6 +1,16 @@
 # dream/ — 🌟 我 的 夢想 My Dream（規格）
 
 
+## 2026-12-19 第一百三十一次（先讀）— 計畫 `review2/2026-12-19_第一百三十一次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 🏠 回家自動變一人一台 | `_gate.js` `state()`：`op.m===2` 且回家時間 ➜ `op.m=1; op.home=1`（量測 `window.__DRNOW`；有 `__DRCONF` 沒給 NOW ＝ 上課時間）|
+| 選項英文字正下方中文（老師永久規則）| `_write_build.js` `gz131(en, 中文陣列)`：職業（`zf` 用空格切）、地點（`p[2]`）、國家（in ＝ 在）；字數對不上 ＝ 整個片語一欄。class `gzr`／`gzc` |
+| 「📝 我的短文」逐字中文 | `lineG131(n)`（want ＝ 想、to 不放、be ＝ 當、a ＝ 一位；動作用 `j.aw`，所以 DATA 多了 `aw`）；中文 20px |
+| 〔🔍〕| `lesson/_wpwords.js`＋`_wpzoom.js`：`#my .s.en .gzc > span`、`#opt .card b.en` |
+| 量測 | `lesson/_verify_131w.js`；`_verify_124.js`「G 換平板」固定成上課時間、`lay()` 不量 `.wpz` |
+
+
 ## 2026-12-19 第一百三十次（先讀）— 📊 結果頁加姓名（老師：只有班級＋座號，為何沒有姓名？）
 | 項目 | 做法 |
 |---|---|

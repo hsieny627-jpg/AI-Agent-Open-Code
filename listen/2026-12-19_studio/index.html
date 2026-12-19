@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>預覽：我的創作工作室（合照＋分身＋打卡＋配樂＋我的相簿）</title>
+<!-- 2026-12-19 第一百三十一次 預覽 頁（老師 說「同意」才 放進 Review 2／我 的 夢想）。
+     照片 只 留 在 這 台 平板（不 上傳、不 送 任何 伺服器）；相簿 ＝ 這 台 平板 的 localStorage。class 一律 sx 開頭（跟 其他 網站 不 撞名）。 -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#2B2F77,#0B1024 60%);color:#fff;font-size:20px;overflow-x:hidden}
+.en{font-family:Andika,"Comic Sans MS","Trebuchet MS",sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:56px;padding:8px 18px;font-weight:900;color:#0B1024;background:#FFD24A}
+button.sx2{background:#243066;color:#fff;border:2px solid #5C6BD0}button.on{background:#39D98A;color:#06301A;border-color:#39D98A}
+.sxtop{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap;justify-content:center}
+.sxtop h1{font-size:26px;margin:0 8px;color:#FFE38A}.sxtag{font-size:20px;background:#7A1F3D;border-radius:999px;padding:4px 14px}
+.sxsteps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:4px 10px}.sxsteps button{min-height:56px;background:#1B2552;color:#C9D6F0;border:2px solid #3B4A8C}.sxsteps button.on{background:#FFD24A;color:#0B1024;border-color:#FFD24A}
+.sxlay{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;padding:10px 14px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){.sxlay{grid-template-columns:1fr}}
+.sxstage{position:relative;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#111 center/cover;touch-action:none;box-shadow:0 10px 40px #0008;max-height:74vh;margin:0 auto;width:100%;max-width:74vh}
+.sxstage .sxbg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sxmv{position:absolute;left:50%;top:50%;transform-origin:center;touch-action:none;user-select:none;cursor:grab}
+.sxmv.sel{outline:4px dashed #FFD24A;outline-offset:6px}
+.sxme img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sxme.circle{border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 6px 20px #0009}
+.sxme.card{border-radius:18px;overflow:hidden;border:8px solid #fff;box-shadow:0 6px 20px #0009}
+.sxstk{font-size:64px;line-height:1}
+.sxfr{position:absolute;inset:0;pointer-events:none}
+.sxfr.f1{border:18px solid #fff;border-bottom-width:70px}.sxfr.f2{border:14px solid #FFD24A;box-shadow:inset 0 0 0 6px #fff}.sxfr.f3{box-shadow:inset 0 0 120px 30px #000b}
+.sxpin{position:absolute;left:14px;top:14px;background:#000a;border-radius:999px;padding:6px 16px;font-weight:900;font-size:22px;pointer-events:none}
+.sxpan{background:#141C44;border:2px solid #34408A;border-radius:22px;padding:14px;min-height:300px}
+.sxpan h2{margin:0 0 8px;font-size:26px;color:#FFE38A}.sxpan p{margin:6px 0;color:#C9D6F0}
+.sxrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.sxbig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sxbig button{min-height:120px;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#243066;color:#fff;border:3px solid #5C6BD0}
+.sxbig button.on{border-color:#FFD24A;background:#3A2F00}.sxbig button span{font-size:44px}
+.sxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.sxgrid button{padding:0;overflow:hidden;min-height:96px;background:#0B1024;border:4px solid transparent;color:#fff;position:relative}.sxgrid button.on{border-color:#FFD24A}
+.sxgrid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.sxgrid small{display:block;font-size:20px;padding:2px 0 4px}
+.sxsw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.sxsw b{min-width:4.2em;font-size:20px;color:#9FE8C0}
+.sxsw button{min-height:56px;min-width:56px;padding:4px 12px;background:#243066;color:#fff;border:3px solid #44519A}.sxsw button.on{border-color:#FFD24A;background:#3A2F00}
+.sxdot{display:inline-block;width:34px;height:34px;border-radius:50%;border:2px solid #fff;vertical-align:middle}
+input[type=range]{width:min(360px,60vw);height:44px;accent-color:#FFD24A}
+/* 每 個 英文 字 正下方 ＝ 中文（老師 永久 規則）*/
+.sxg{display:flex;flex-wrap:wrap;gap:4px .5em;align-items:flex-start;margin:4px 0}.sxg>span{display:flex;flex-direction:column;align-items:flex-start}
+.sxg b{font-size:26px;font-weight:800;font-family:Andika,"Comic Sans MS","Trebuchet MS",sans-serif}.sxg i{font-style:normal;font-size:20px;color:#9FE8C0;min-height:1.2em}
+.sxline{border-radius:14px;padding:6px 10px;margin:6px 0;background:#0F1838;border:3px solid transparent}.sxline.now{border-color:#FFD24A;background:#3A2F00}
+.sxseq{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:8px 0;touch-action:manipulation}
+.sxseq button{min-height:44px;min-width:0;padding:0;border-radius:8px;background:#1B2552;border:2px solid #303D7C}.sxseq button.on{background:#FFD24A;border-color:#fff}.sxseq button.bar{background:#243066}.sxseq button.on.bar{background:#FFD24A}.sxseq button.play{box-shadow:0 0 0 3px #39D98A}
+.sxpost{background:#fff;color:#111;border-radius:22px;overflow:hidden;max-width:520px;margin:10px auto;box-shadow:0 10px 40px #0008}
+.sxpost .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:900;font-size:22px}.sxpost .hd i{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FFD24A,#FF5E8A);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px}
+.sxpost .hd small{display:block;font-weight:500;color:#666;font-size:20px}.sxpost img.ph{width:100%;display:block}
+.sxpost .ft{padding:8px 14px 14px}.sxpost .ft .sxg i{color:#0A7A45}.sxpost .tags{color:#1557C0;font-weight:800;font-size:20px}
+.sxpost .act{display:flex;gap:8px;align-items:center;padding:6px 10px}.sxpost .act button{background:#F1F3F8;color:#111;min-width:64px}
+.sxheart{transition:transform .2s}.sxheart.pop{transform:scale(1.5)}
+.sxlock{background:#0E3B2A;border:2px solid #39D98A;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:20px}
+.sxnote{background:#3A2F00;border:2px solid #FFD24A;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:20px}
+.sxnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+video.sxcam{width:100%;border-radius:16px;background:#000;transform:scaleX(-1)}
+</style></head><body>
+<div class="sxtop"><span class="sxtag">👀 預覽頁（還沒放進網站）</span><h1>🎨 我的創作工作室</h1>
+<button class="sx2" id="mR">🐾 Review 2（我的寵物）</button><button class="sx2" id="mD">🌟 我的夢想</button><button class="sx2" id="mA">📔 我的相簿</button></div>
+<div class="sxsteps" id="steps"></div>
+<div class="sxlay" id="lay"><div><div class="sxstage" id="stage"><div class="sxbg" id="bg"></div><div class="sxpin" id="pin"></div><div class="sxfr" id="fr"></div></div>
+<div class="sxrow" id="ctl" style="justify-content:center"></div></div><div class="sxpan" id="pan"></div></div>
+<div id="album" style="display:none;padding:10px 14px"></div>
+<script>
+'use strict';
+var $=function(q){return document.querySelector(q)},esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+var R='../../';
+/* ── 資料（預覽 用 的 例子；正式 版 ＝ 學生 自己 的 短文）── */
+var PETS=[['cat','貓','cat_1'],['dog','狗','dog_p1'],['rabbit','兔子','rabbit_p1'],['panda','貓熊','panda_p1']];
+var LAND=[['America','美國','Statue of Liberty','自由女神','america','🗽'],['Japan','日本','Mount Fuji','富士山','japan','🗻'],['France','法國','Eiffel Tower','巴黎鐵塔','france','🗼'],['England','英國','Big Ben','大笨鐘','england','🕰'],['Canada','加拿大','Niagara Falls','尼加拉瀑布','canada','🍁'],['Taiwan','台灣','Taipei 101','台北 101','taiwan','🏙']];
+var WAR=['b31','b32','b33','b34','b35','b36','g57','g58','g59','g60','g61','g62'];
+var STK=['✨','❤️','🌟','🎉','👍','🎵','😎','🌈','🔥','💯'];
+var S={mode:'D',step:0,bg:1,me:{kind:'av'},x:0,y:12,s:1,r:0,flip:0,stk:[],fr:0,sel:'me',
+ av:{skin:1,hair:1,hc:0,eye:0,gl:0,top:0,tc:0,acc:0,prop:1},song:{st:0,grid:null,lines:[0,1],on:0}};
+var SKIN=['#FFE0C2','#F6C9A0','#E3A877','#B97A4E','#8A5632'],HC=['#1F1B24','#5A3A22','#A8651E','#E9C46A','#C0392B','#7B5CFF','#FF7AB6','#2EC4B6'],TC=['#FF5E5E','#FFB52E','#39D98A','#3E8BFF','#B06CFF','#FFFFFF','#1B1B2F'];
+var ACC=['無','🧢 帽子','🎧 耳機','🎀 蝴蝶結','👑 皇冠','⭐ 星星'],PROP=['無','🎤','⚽','📖','🎸','📷','🎨','🩺'],EYE=['開心','大眼','帥氣','眨眼'],HAIR=['短髮','刺蝟頭','長髮','雙馬尾','丸子頭','瀏海'],GL=['無','圓框','方框','墨鏡'],TOP=['T 恤','帽 T','制服','洋裝'];
+/* ── 分身（程式 畫 的 SVG；不是 真的 3D）── */
+function avatar(a){var sk=SKIN[a.skin],hc=HC[a.hc],tc=TC[a.tc],h='';
+ var hairB={0:'',1:'',2:'<path d="M52 92 Q40 180 62 214 L138 214 Q160 180 148 92Z" fill="'+hc+'"/>',3:'<ellipse cx="38" cy="120" rx="16" ry="38" fill="'+hc+'"/><ellipse cx="162" cy="120" rx="16" ry="38" fill="'+hc+'"/>',4:'<circle cx="100" cy="24" r="20" fill="'+hc+'"/>',5:''}[a.hair];
+ var hairF=['<path d="M50 92 Q52 38 100 36 Q148 38 150 92 Q130 62 100 64 Q70 62 50 92Z" fill="'+hc+'"/>',
+  '<path d="M48 94 L54 44 L70 62 L78 30 L94 56 L106 26 L118 56 L132 32 L134 62 L150 46 L152 94 Q128 66 100 68 Q72 66 48 94Z" fill="'+hc+'"/>',
+  '<path d="M48 100 Q46 36 100 34 Q154 36 152 100 Q140 60 100 60 Q60 60 48 100Z" fill="'+hc+'"/>',
+  '<path d="M50 94 Q50 38 100 36 Q150 38 150 94 Q132 60 100 62 Q68 60 50 94Z" fill="'+hc+'"/>',
+  '<path d="M50 94 Q50 40 100 38 Q150 40 150 94 Q132 64 100 66 Q68 64 50 94Z" fill="'+hc+'"/>',
+  '<path d="M48 96 Q48 36 100 34 Q152 36 152 96 L140 84 Q120 96 100 78 Q84 96 60 84Z" fill="'+hc+'"/>'][a.hair];
+ var eyes=['<path d="M72 104 q8 -10 16 0M112 104 q8 -10 16 0" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"/>',
+  '<circle cx="80" cy="102" r="9" fill="#222"/><circle cx="120" cy="102" r="9" fill="#222"/><circle cx="83" cy="99" r="3.2" fill="#fff"/><circle cx="123" cy="99" r="3.2" fill="#fff"/>',
+  '<path d="M70 96 l20 5M130 96 l-20 5" stroke="#222" stroke-width="5" stroke-linecap="round"/><circle cx="81" cy="106" r="6" fill="#222"/><circle cx="119" cy="106" r="6" fill="#222"/>',
+  '<circle cx="80" cy="102" r="8" fill="#222"/><circle cx="83" cy="99" r="3" fill="#fff"/><path d="M112 104 q8 -10 16 0" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"/>'][a.eye];
+ var gl=['','<g fill="none" stroke="#222" stroke-width="4"><circle cx="80" cy="102" r="15"/><circle cx="120" cy="102" r="15"/><path d="M95 102h10"/></g>','<g fill="none" stroke="#222" stroke-width="4"><rect x="64" y="90" width="32" height="24" rx="5"/><rect x="104" y="90" width="32" height="24" rx="5"/><path d="M96 102h8"/></g>','<g fill="#111"><rect x="62" y="90" width="34" height="22" rx="9"/><rect x="104" y="90" width="34" height="22" rx="9"/><rect x="94" y="96" width="12" height="5"/></g>'][a.gl];
+ var top=['<path d="M56 250 L56 178 Q56 156 80 152 L120 152 Q144 156 144 178 L144 250Z" fill="'+tc+'"/><path d="M56 176 L34 206 L48 218 L62 198ZM144 176 L166 206 L152 218 L138 198Z" fill="'+tc+'"/>',
+  '<path d="M52 250 L52 176 Q54 152 82 150 L118 150 Q146 152 148 176 L148 250Z" fill="'+tc+'"/><path d="M78 150 Q100 176 122 150" fill="none" stroke="#0003" stroke-width="6"/><rect x="80" y="204" width="40" height="22" rx="8" fill="#0002"/><path d="M52 178 L32 214 L48 222 L60 204ZM148 178 L168 214 L152 222 L140 204Z" fill="'+tc+'"/>',
+  '<path d="M56 250 L56 178 Q56 156 80 152 L120 152 Q144 156 144 178 L144 250Z" fill="#fff"/><path d="M84 152 L100 176 L116 152" fill="none" stroke="'+tc+'" stroke-width="7"/><path d="M96 172 h8 l4 44 l-8 10 l-8 -10z" fill="'+tc+'"/><path d="M56 176 L34 206 L48 218 L62 198ZM144 176 L166 206 L152 218 L138 198Z" fill="#fff"/>',
+  '<path d="M66 152 L134 152 L158 250 L42 250Z" fill="'+tc+'"/><path d="M66 156 L44 196 L56 204 L72 180ZM134 156 L156 196 L144 204 L128 180Z" fill="'+tc+'"/>'][a.top];
+ var acc=['','<path d="M48 70 Q52 30 100 30 Q148 30 152 70Z" fill="#E63946"/><path d="M120 66 h54 q4 8 -6 10 h-52z" fill="#B5202C"/>','<path d="M44 104 Q44 28 100 28 Q156 28 156 104" fill="none" stroke="#333" stroke-width="9"/><rect x="34" y="92" width="20" height="34" rx="9" fill="#FFD24A"/><rect x="146" y="92" width="20" height="34" rx="9" fill="#FFD24A"/>','<path d="M100 40 L72 22 L72 58Z M100 40 L128 22 L128 58Z" fill="#FF5E8A"/><circle cx="100" cy="40" r="8" fill="#FF2E6A"/>','<path d="M66 44 L74 12 L90 34 L100 8 L110 34 L126 12 L134 44Z" fill="#FFD24A" stroke="#C99700" stroke-width="3"/>','<path d="M146 34 l6 14 15 1 -12 10 4 15 -13 -8 -13 8 4 -15 -12 -10 15 -1z" fill="#FFD24A"/>'][a.acc];
+ var prop=a.prop?'<text x="170" y="214" font-size="46" text-anchor="middle">'+PROP[a.prop]+'</text>':'';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" width="100%" height="100%">'+hairB+top+'<rect x="88" y="136" width="24" height="22" rx="8" fill="'+sk+'"/><ellipse cx="100" cy="98" rx="50" ry="52" fill="'+sk+'"/><ellipse cx="50" cy="104" rx="8" ry="11" fill="'+sk+'"/><ellipse cx="150" cy="104" rx="8" ry="11" fill="'+sk+'"/>'+
+  '<ellipse cx="72" cy="120" rx="9" ry="5" fill="#FF8FA3" opacity=".55"/><ellipse cx="128" cy="120" rx="9" ry="5" fill="#FF8FA3" opacity=".55"/>'+eyes+'<path d="M86 124 Q100 138 114 124" stroke="#B5202C" stroke-width="4.5" fill="none" stroke-linecap="round"/>'+hairF+gl+acc+prop+'</svg>';}
+/* ── 短文（例子）＋ 每 個 字 的 中文 ── */
+function essay(){if(S.mode==='R'){var p=PETS[S.bg]||PETS[0];return [[['I','我'],['have','養'],['a','一隻'],[p[0]+'.',p[1]]],[['His','牠的'],['name','名字'],['is','是'],['Max.','Max']],[['He','牠'],['can','會'],['jump.','跳']]];}
+ var c=LAND[S.bg]||LAND[0];return [[['I’m','我是'],['Amy.','Amy']],[['I','我'],['want','想'],['to',''],['be','當'],['a','一位'],['singer.','歌手']],[['I','我'],['want','想'],['to',''],['sing','唱歌'],['in','在'],[c[0]+'.',c[1]]]];}
+var LYR=[[['I','我'],['can','可以'],['do it!','做到']],[['Dream','夢想'],['big!','大大的']],[['Never','絕不'],['give up!','放棄']],[['Let’s go!','出發吧']],[['I','我'],['love','愛'],['my','我的'],['dream!','夢想']],[['I','我'],['love','愛'],['my','我的'],['pet!','寵物']],[['We','我們'],['are','是'],['best','最好的'],['friends!','朋友']]];
+function G(T){return '<div class="sxg">'+T.map(function(t){return '<span><b>'+esc(t[0])+'</b><i>'+esc(t[1])+'</i></span>'}).join('')+'</div>'}
+function txt(T){return T.map(function(t){return t[0]}).join(' ')}
+/* ── 舞台 ── */
+function bgUrl(){return S.mode==='R'?R+'review2/ph/'+PETS[S.bg][2]+'.jpg':'ph/'+LAND[S.bg][4]+'.jpg'}
+function paintStage(){var st=$('#stage');$('#bg').style.backgroundImage='url("'+bgUrl()+'")';
+ $('#pin').textContent=S.mode==='D'?'📍 '+LAND[S.bg][3]+'・'+LAND[S.bg][1]:'🐾 我 和 我的 '+PETS[S.bg][1];
+ $('#fr').className='sxfr f'+S.fr;[].slice.call(st.querySelectorAll('.sxmv')).forEach(function(e){e.remove()});
+ var W=st.clientWidth,me=document.createElement('div');me.className='sxmv sxme'+(S.me.kind==='av'?'':' '+(S.me.kind==='ph'?'circle':'card'))+(S.sel==='me'?' sel':'');me.dataset.k='me';
+ var bw=S.me.kind==='av'?W*.42:S.me.kind==='ph'?W*.36:W*.3,bh=S.me.kind==='av'?bw*1.3:S.me.kind==='ph'?bw:bw*1.4;me.style.width=bw+'px';me.style.height=bh+'px';
+ me.innerHTML=S.me.kind==='av'?avatar(S.av):'<img src="'+(S.me.kind==='ph'?S.me.data:R+'rpg/chars/'+S.me.w+'.jpg')+'" alt="">';
+ me.style.transform='translate(-50%,-50%) translate('+S.x/100*W+'px,'+S.y/100*W+'px) rotate('+S.r+'deg) scale('+(S.flip?-S.s:S.s)+','+S.s+')';st.appendChild(me);
+ S.stk.forEach(function(k,i){var e=document.createElement('div');e.className='sxmv sxstk'+(S.sel===i?' sel':'');e.dataset.k=i;e.textContent=k.c;e.style.fontSize=W*.11+'px';e.style.transform='translate(-50%,-50%) translate('+k.x/100*W+'px,'+k.y/100*W+'px) scale('+k.s+')';st.appendChild(e)});
+ paintCtl();}
+function cur(){return S.sel==='me'?S:S.stk[S.sel]}
+function paintCtl(){var c=cur(),h='';if(S.step!==2){$('#ctl').innerHTML='';return}
+ if(!c){$('#ctl').innerHTML='<span>👆 點 一下 你 或 貼紙，就 可以 調 大小</span>';return}
+ h='<span>🔍 大小</span><input type="range" id="cS" min="40" max="220" value="'+Math.round(c.s*100)+'">';
+ if(S.sel==='me')h+='<span>🔄 轉</span><input type="range" id="cR" min="-40" max="40" value="'+S.r+'"><button class="sx2" id="cF">↔ 左右 翻</button>';else h+='<button class="sx2" id="cD">🗑 拿掉 貼紙</button>';
+ $('#ctl').innerHTML=h;$('#cS').oninput=function(){c.s=this.value/100;paintStageSoft()};if($('#cR'))$('#cR').oninput=function(){S.r=+this.value;paintStageSoft()};if($('#cF'))$('#cF').onclick=function(){S.flip=!S.flip;paintStage()};if($('#cD'))$('#cD').onclick=function(){S.stk.splice(S.sel,1);S.sel='me';paintStage()};}
+function paintStageSoft(){var W=$('#stage').clientWidth;[].forEach.call(document.querySelectorAll('#stage .sxmv'),function(e){var k=e.dataset.k;if(k==='me')e.style.transform='translate(-50%,-50%) translate('+S.x/100*W+'px,'+S.y/100*W+'px) rotate('+S.r+'deg) scale('+(S.flip?-S.s:S.s)+','+S.s+')';else{var t=S.stk[k];e.style.transform='translate(-50%,-50%) translate('+t.x/100*W+'px,'+t.y/100*W+'px) scale('+t.s+')'}})}
+(function(){var st=$('#stage'),d=null;st.addEventListener('pointerdown',function(e){var m=e.target.closest('.sxmv');if(!m){return}var k=m.dataset.k==='me'?'me':+m.dataset.k;if(S.sel!==k){S.sel=k;paintStage()}var c=cur();d={x:e.clientX,y:e.clientY,ox:c.x,oy:c.y};try{st.setPointerCapture(e.pointerId)}catch(er){}e.preventDefault()});
+ st.addEventListener('pointermove',function(e){if(!d)return;var W=st.clientWidth,c=cur();if(!c)return;c.x=Math.max(-48,Math.min(48,d.ox+(e.clientX-d.x)/W*100));c.y=Math.max(-48,Math.min(48,d.oy+(e.clientY-d.y)/W*100));paintStageSoft()});
+ ['pointerup','pointercancel'].forEach(function(n){st.addEventListener(n,function(){d=null})});addEventListener('resize',paintStage);})();
+/* ── 步驟 ── */
+var STEPS=['① 我','② 場景','③ 排版','④ 配樂＋歌詞','⑤ 發佈'];
+function paintSteps(){$('#steps').innerHTML=STEPS.map(function(s,i){return '<button class="'+(i===S.step?'on':'')+'" data-s="'+i+'">'+s+'</button>'}).join('');[].forEach.call(document.querySelectorAll('#steps button'),function(b){b.onclick=function(){go(+b.dataset.s)}});$('#mR').classList.toggle('on',S.mode==='R'&&!AL);$('#mD').classList.toggle('on',S.mode==='D'&&!AL);$('#mA').classList.toggle('on',!!AL)}
+function nav(){return '<div class="sxnav"><button class="sx2" id="nP"'+(S.step?'':' style="visibility:hidden"')+'>⬅ 上一步</button>'+(S.step<4?'<button id="nN">下一步 ➜</button>':'')+'</div>'}
+function go(s){S.step=s;stopSong();paint()}
+function sw(lb,key,arr,col){return '<div class="sxsw"><b>'+lb+'</b>'+arr.map(function(v,i){return '<button data-a="'+key+'" data-v="'+i+'" class="'+(S.av[key]===i?'on':'')+'">'+(col?'<span class="sxdot" style="background:'+v+'"></span>':v)+'</button>'}).join('')+'</div>'}
+function paint(){paintSteps();paintStage();var h='',s=S.step;
+ if(s===0){h='<h2>① 作品 裡 的「我」要 用 哪 一種？</h2><div class="sxbig"><button data-me="ph" class="'+(S.me.kind==='ph'?'on':'')+'"><span>📷</span>自拍／選 照片</button><button data-me="av" class="'+(S.me.kind==='av'?'on':'')+'"><span>🎨</span>設計 我的 分身</button><button data-me="wr" class="'+(S.me.kind==='wr'?'on':'')+'"><span>⚔</span>選 戰士</button></div>';
+  if(S.me.kind==='ph')h+='<div class="sxlock">🔒 照片 只 留 在 這台 平板，不會 上傳，別人 看不到。</div><div class="sxrow"><button id="phCam">📷 現在 拍</button><button class="sx2" id="phPick">🖼 從 相簿 選</button><input type="file" id="phIn" accept="image/*" hidden></div><div id="camBox"></div>'+(S.me.data?'<p>✅ 照片 放 好了！左邊 可以 看到。</p>':'<p>👆 先 拍 一張，或 選 一張。</p>');
+  if(S.me.kind==='av')h+=sw('膚色','skin',SKIN,1)+sw('髮型','hair',HAIR)+sw('髮色','hc',HC,1)+sw('眼睛','eye',EYE)+sw('眼鏡','gl',GL)+sw('衣服','top',TOP)+sw('衣服 顏色','tc',TC,1)+sw('配件','acc',ACC)+sw('手上 拿','prop',PROP)+'<div class="sxrow"><button class="sx2" id="avRnd">🎲 隨機 一個</button></div>';
+  if(S.me.kind==='wr')h+='<p>⚔ 戰神之路 的 基本 戰士</p><div class="sxgrid">'+WAR.map(function(w){return '<button data-w="'+w+'" class="'+(S.me.w===w?'on':'')+'"><img src="'+R+'rpg/chars/'+w+'.jpg" alt="" loading="lazy"></button>'}).join('')+'</div>';}
+ else if(s===1){h=S.mode==='R'?'<h2>② 你 的 寵物 照片</h2><div class="sxgrid">'+PETS.map(function(p,i){return '<button data-bg="'+i+'" class="'+(S.bg===i?'on':'')+'"><img src="'+R+'review2/ph/'+p[2]+'.jpg" alt=""><small>'+p[1]+'</small></button>'}).join('')+'</div>':
+  '<h2>② 你 的 夢想 在 哪 一國？去 打卡！</h2><div class="sxgrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">'+LAND.map(function(c,i){return '<button data-bg="'+i+'" class="'+(S.bg===i?'on':'')+'"><img src="ph/'+c[4]+'.jpg" alt="" onerror="this.outerHTML=\'<div style=&quot;font-size:70px;padding:16px 0&quot;>'+c[5]+'</div>\'"><small>'+c[3]+'<br>'+c[1]+'</small></button>'}).join('')+'</div>';}
+ else if(s===2){h='<h2>③ 自己 排版</h2><p>👆 用 手指 <b>拖</b> 你 自己 和 貼紙；點 一下 ➜ 下面 調 大小、轉、翻。</p><div class="sxsw"><b>貼紙</b>'+STK.map(function(k){return '<button data-stk="'+k+'" style="font-size:30px">'+k+'</button>'}).join('')+'</div><div class="sxsw"><b>相框</b>'+['無','拍立得','金框','電影感'].map(function(k,i){return '<button data-fr="'+i+'" class="'+(S.fr===i?'on':'')+'">'+k+'</button>'}).join('')+'</div>';}
+ else if(s===3){h=songPanel();}
+ else {h='<h2>⑤ 發佈 到「📔 我的相簿」</h2><div class="sxlock">🔒 只 存 在 這台 平板。不 對外 公開，別人 看不到。</div>'+essay().map(G).join('')+'<div class="sxrow"><button id="post">🚀 發佈！</button><button class="sx2" id="save">💾 存 到 平板 相簿</button></div><div id="postMsg"></div>';}
+ $('#pan').innerHTML=h+nav();bind();}
+function bind(){var P=$('#pan');if($('#nP'))$('#nP').onclick=function(){go(S.step-1)};if($('#nN'))$('#nN').onclick=function(){go(S.step+1)};
+ [].forEach.call(P.querySelectorAll('[data-me]'),function(b){b.onclick=function(){var k=b.dataset.me;S.me.kind=k;if(k==='wr'&&!S.me.w)S.me.w=WAR[0];if(k==='ph'&&!S.me.data){S.me.kind='ph'}paint()}});
+ [].forEach.call(P.querySelectorAll('[data-a]'),function(b){b.onclick=function(){S.av[b.dataset.a]=+b.dataset.v;paint()}});
+ [].forEach.call(P.querySelectorAll('[data-w]'),function(b){b.onclick=function(){S.me.w=b.dataset.w;paint()}});
+ [].forEach.call(P.querySelectorAll('[data-bg]'),function(b){b.onclick=function(){S.bg=+b.dataset.bg;paint()}});
+ [].forEach.call(P.querySelectorAll('[data-stk]'),function(b){b.onclick=function(){if(S.stk.length>=8)return;S.stk.push({c:b.dataset.stk,x:-30+Math.random()*60,y:-36+Math.random()*30,s:1});S.sel=S.stk.length-1;paintStage()}});
+ [].forEach.call(P.querySelectorAll('[data-fr]'),function(b){b.onclick=function(){S.fr=+b.dataset.fr;paint()}});
+ if($('#avRnd'))$('#avRnd').onclick=function(){var r=function(n){return Math.floor(Math.random()*n)};S.av={skin:r(5),hair:r(6),hc:r(8),eye:r(4),gl:r(4),top:r(4),tc:r(7),acc:r(6),prop:r(8)};paint()};
+ if($('#phPick'))$('#phPick').onclick=function(){$('#phIn').click()};if($('#phIn'))$('#phIn').onchange=function(){var f=this.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){shrink(fr.result)};fr.readAsDataURL(f)};
+ if($('#phCam'))$('#phCam').onclick=cam;if($('#post'))$('#post').onclick=post;if($('#save'))$('#save').onclick=function(){render(function(cv){dl(cv)})};songBind();}
+function shrink(src){var im=new Image();im.onload=function(){var n=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=480;c.getContext('2d').drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,480,480);S.me={kind:'ph',data:c.toDataURL('image/jpeg',.82)};paint()};im.src=src}
+function cam(){var box=$('#camBox');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('#phIn').setAttribute('capture','user');$('#phIn').click();return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(ms){box.innerHTML='<video class="sxcam" autoplay playsinline muted></video><div class="sxrow"><button id="shot">📸 拍！</button></div>';var v=box.querySelector('video');v.srcObject=ms;
+  $('#shot').onclick=function(){var n=Math.min(v.videoWidth,v.videoHeight),c=document.createElement('canvas');c.width=c.height=480;var x=c.getContext('2d');x.translate(480,0);x.scale(-1,1);x.drawImage(v,(v.videoWidth-n)/2,(v.videoHeight-n)/2,n,n,0,0,480,480);ms.getTracks().forEach(function(t){t.stop()});S.me={kind:'ph',data:c.toDataURL('image/jpeg',.82)};paint()}}).catch(function(){$('#phIn').setAttribute('capture','user');$('#phIn').click()})}
+/* ── ④ 配樂（平板 自己 合成 的 聲音，不 用 任何 別人 的 音樂）＋ 歌詞 ── */
+var STY=[['☀ 陽光 流行',112,[0,4,5,3],'triangle'],['🌙 溫柔 抒情',84,[0,5,3,4],'sine'],['⚡ 帥氣 搖滾',132,[5,3,0,4],'sawtooth'],['🏆 震撼 史詩',96,[5,5,3,4],'square']];
+var PENTA=[523.25,587.33,659.25,783.99,880],ROOT=[130.81,146.83,164.81,174.61,196,220];
+function rndGrid(){var g=[],n=2;for(var i=0;i<16;i++){if(i%2===0||Math.random()<.35){n=Math.max(0,Math.min(4,n+[-1,0,1,1,-1,2,-2][Math.floor(Math.random()*7)]));g.push(n)}else g.push(-1)}g[0]=2;g[15]=-1;g[14]=0;return g}
+if(!S.song.grid)S.song.grid=rndGrid();
+function lyr(){var e=essay();return [e[0],e[e.length-1],LYR[S.song.lines[0]],LYR[S.song.lines[1]]]}
+function songPanel(){var g=S.song.grid,h='<h2>④ 我的 專屬 配樂 ＋ 歌詞</h2><div class="sxsw"><b>風格</b>'+STY.map(function(s,i){return '<button data-sty="'+i+'" class="'+(S.song.st===i?'on':'')+'">'+s[0]+'</button>'}).join('')+'</div>';
+ h+='<p>🎹 點 格子 ＝ 自己 寫 旋律（上面 ＝ 高音）。不會 寫？按〔🎲〕。</p><div class="sxseq" id="seq">';for(var r=4;r>=0;r--)for(var c=0;c<16;c++)h+='<button data-c="'+c+'" data-r="'+r+'" class="'+(g[c]===r?'on':'')+(Math.floor(c/4)%2?' bar':'')+'"></button>';
+ h+='</div><div class="sxrow"><button id="sPlay">▶ 聽 我的 歌</button><button class="sx2" id="sRnd">🎲 幫 我 寫 一段</button><button class="sx2" id="sClr">🧽 清空</button></div>';
+ h+='<p>🎤 歌詞：前 兩 句 ＝ 你 的 短文；後 兩 句 ＝ 選 你 喜歡 的 加油 句。</p>';var L=lyr();L.forEach(function(T,i){h+='<div class="sxline" data-ln="'+i+'">'+G(T)+'</div>'});
+ [0,1].forEach(function(k){h+='<div class="sxsw"><b>第 '+(k+3)+' 句</b>'+LYR.map(function(T,i){return '<button class="en '+(S.song.lines[k]===i?'on':'')+'" data-ly="'+k+'" data-v="'+i+'">'+esc(txt(T))+'</button>'}).join('')+'</div>'});return h}
+var AC=null,TM=null,POS=0,NEXT=0;
+function tone(f,t,d,type,v){var o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function drum(t,kick){var o=AC.createOscillator(),g=AC.createGain();if(kick){o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.5,t)}else{o.type='square';o.frequency.value=1800+Math.random()*900;g.gain.setValueAtTime(.05,t)}g.gain.exponentialRampToValueAtTime(.001,t+(kick?.16:.04));o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.2)}
+function stopSong(){if(TM){clearInterval(TM);TM=null}S.song.on=0;[].forEach.call(document.querySelectorAll('.sxline.now,.sxseq .play'),function(e){e.classList.remove('now','play')});var b=$('#sPlay')||$('#aPlay');if(b)b.textContent='▶ 聽 我的 歌'}
+function playSong(song,mark){if(S.song.on){stopSong();return}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){return}var st=STY[song.st],sp=60/st[1]/2;POS=0;NEXT=AC.currentTime+.08;S.song.on=1;
+ TM=setInterval(function(){while(NEXT<AC.currentTime+.15){var bar=Math.floor(POS/8)%4,c=POS%16,i8=POS%8,root=ROOT[st[2][bar]];
+   if(i8%2===0)tone(root,NEXT,sp*1.8,'triangle',.16);if(i8===0||i8===4)tone(root*2,NEXT,sp*3.6,'sine',.06),tone(root*3,NEXT,sp*3.6,'sine',.04);
+   if(i8===0||i8===4||(song.st>=2&&i8===6))drum(NEXT,1);if(i8%2===1||song.st===2)drum(NEXT,0);
+   if(song.grid[c]>=0)tone(PENTA[song.grid[c]],NEXT,sp*1.6,st[3],song.st===2?.07:.12);
+   (function(p,when){setTimeout(function(){if(!S.song.on)return;if(mark)mark(Math.floor(p/8)%4,p%16)},Math.max(0,(when-AC.currentTime)*1000))})(POS,NEXT);POS++;NEXT+=sp}},40);}
+function songBind(){if(!$('#seq'))return;[].forEach.call(document.querySelectorAll('#seq button'),function(b){b.onclick=function(){var c=+b.dataset.c,r=+b.dataset.r;S.song.grid[c]=S.song.grid[c]===r?-1:r;[].forEach.call(document.querySelectorAll('#seq button[data-c="'+c+'"]'),function(x){x.classList.toggle('on',+x.dataset.r===S.song.grid[c])});try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();if(S.song.grid[c]>=0)tone(PENTA[r],AC.currentTime,.3,STY[S.song.st][3],.12)}catch(e){}}});
+ [].forEach.call(document.querySelectorAll('[data-sty]'),function(b){b.onclick=function(){stopSong();S.song.st=+b.dataset.sty;paint()}});[].forEach.call(document.querySelectorAll('[data-ly]'),function(b){b.onclick=function(){stopSong();S.song.lines[+b.dataset.ly]=+b.dataset.v;paint()}});
+ $('#sRnd').onclick=function(){stopSong();S.song.grid=rndGrid();paint()};$('#sClr').onclick=function(){stopSong();S.song.grid=S.song.grid.map(function(){return -1});paint()};
+ $('#sPlay').onclick=function(){playSong(S.song,function(bar,c){[].forEach.call(document.querySelectorAll('.sxline'),function(e,i){e.classList.toggle('now',i===bar)});[].forEach.call(document.querySelectorAll('#seq button'),function(x){x.classList.toggle('play',+x.dataset.c===c)})});this.textContent=S.song.on?'⏸ 停':'▶ 聽 我的 歌'};}
+/* ── 畫 成 一張 圖（存 到 平板 相簿／發佈）── */
+function load(src){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=src})}
+function render(cb){var N=1080,cv=document.createElement('canvas');cv.width=cv.height=N;var x=cv.getContext('2d');
+ var meSrc=S.me.kind==='av'?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(avatar(S.av)):S.me.kind==='ph'?S.me.data:R+'rpg/chars/'+S.me.w+'.jpg';
+ Promise.all([load(bgUrl()),load(meSrc)]).then(function(a){var bg=a[0],me=a[1];
+  if(bg){var r=Math.max(N/bg.width,N/bg.height);x.drawImage(bg,(N-bg.width*r)/2,(N-bg.height*r)/2,bg.width*r,bg.height*r)}else{var gr=x.createLinearGradient(0,0,N,N);gr.addColorStop(0,'#3E8BFF');gr.addColorStop(1,'#B06CFF');x.fillStyle=gr;x.fillRect(0,0,N,N)}
+  if(me){var bw=S.me.kind==='av'?N*.42:S.me.kind==='ph'?N*.36:N*.3,bh=S.me.kind==='av'?bw*1.3:S.me.kind==='ph'?bw:bw*1.4;x.save();x.translate(N/2+S.x/100*N,N/2+S.y/100*N);x.rotate(S.r*Math.PI/180);x.scale(S.flip?-S.s:S.s,S.s);
+   if(S.me.kind==='ph'){x.beginPath();x.arc(0,0,bw/2+10,0,7);x.fillStyle='#fff';x.fill();x.save();x.beginPath();x.arc(0,0,bw/2,0,7);x.clip();x.drawImage(me,-bw/2,-bh/2,bw,bh);x.restore()}
+   else if(S.me.kind==='wr'){x.fillStyle='#fff';x.fillRect(-bw/2-10,-bh/2-10,bw+20,bh+20);var rr=Math.max(bw/me.width,bh/me.height);x.save();x.beginPath();x.rect(-bw/2,-bh/2,bw,bh);x.clip();x.drawImage(me,-me.width*rr/2,-me.height*rr/2,me.width*rr,me.height*rr);x.restore()}
+   else x.drawImage(me,-bw/2,-bh/2,bw,bh);x.restore()}
+  x.textAlign='center';x.textBaseline='middle';S.stk.forEach(function(k){x.save();x.translate(N/2+k.x/100*N,N/2+k.y/100*N);x.scale(k.s,k.s);x.font=N*.11+'px serif';x.fillText(k.c,0,0);x.restore()});
+  if(S.fr===1){x.fillStyle='#fff';x.fillRect(0,0,N,30);x.fillRect(0,0,30,N);x.fillRect(N-30,0,30,N);x.fillRect(0,N-120,N,120)}if(S.fr===2){x.lineWidth=28;x.strokeStyle='#FFD24A';x.strokeRect(14,14,N-28,N-28)}if(S.fr===3){var v=x.createRadialGradient(N/2,N/2,N*.3,N/2,N/2,N*.75);v.addColorStop(0,'#0000');v.addColorStop(1,'#000c');x.fillStyle=v;x.fillRect(0,0,N,N)}
+  x.textAlign='left';x.font='900 40px sans-serif';var t=$('#pin').textContent,w=x.measureText(t).width;x.fillStyle='#000a';x.beginPath();x.roundRect?x.roundRect(24,24,w+48,68,34):x.rect(24,24,w+48,68);x.fill();x.fillStyle='#fff';x.fillText(t,48,60);cb(cv)})}
+function dl(cv){try{cv.toBlob(function(b){var f=new File([b],'my-work.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-work.png';a.click()})}catch(e){}}
+/* ── 📔 我的相簿（只 在 這台 平板）── */
+var AL=0;function posts(){try{return JSON.parse(localStorage.getItem('sx131')||'[]')}catch(e){return []}}
+function post(){render(function(cv){var c2=document.createElement('canvas');c2.width=c2.height=720;c2.getContext('2d').drawImage(cv,0,0,720,720);var P=posts();P.unshift({t:Date.now(),img:c2.toDataURL('image/jpeg',.8),mode:S.mode,pin:$('#pin').textContent,es:essay(),ly:lyr(),song:{st:S.song.st,grid:S.song.grid.slice()},like:0,tag:S.mode==='D'?['#MyDream','#'+LAND[S.bg][0],'#'+LAND[S.bg][2].replace(/ /g,'')]:['#MyPet','#'+PETS[S.bg][0],'#BestFriends']});
+ try{localStorage.setItem('sx131',JSON.stringify(P.slice(0,12)))}catch(e){$('#postMsg').innerHTML='<div class="sxnote">平板 空間 不夠，請 先 刪 舊 的 作品。</div>';return}album()})}
+function album(){AL=1;stopSong();paintSteps();$('#lay').style.display='none';$('#steps').style.display='none';var A=$('#album');A.style.display='';var P=posts();
+ A.innerHTML='<div class="sxlock" style="max-width:520px;margin:0 auto">📔 我的相簿　🔒 只 有 這台 平板 看得到（不 對外 公開）</div>'+(P.length?'':'<p style="text-align:center">還 沒有 作品。按 上面〔🐾 Review 2〕或〔🌟 我的夢想〕做 第一個！</p>')+P.map(function(p,i){var d=new Date(p.t);
+  return '<div class="sxpost"><div class="hd"><i>🙂</i><div>My English Story<small>'+esc(p.pin)+'・'+(d.getMonth()+1)+' 月 '+d.getDate()+' 日</small></div></div><img class="ph" src="'+p.img+'" alt=""><div class="act"><button data-like="'+i+'"><span class="sxheart">'+(p.like?'❤️':'🤍')+'</span> '+(p.like||'')+'</button><button data-song="'+i+'">🎵 聽 我的 歌</button><button data-del="'+i+'" style="margin-left:auto">🗑</button></div><div class="ft">'+p.es.map(G).join('')+'<div class="tags en">'+p.tag.map(esc).join(' ')+'</div><div data-lyr="'+i+'"></div></div></div>'}).join('');
+ [].forEach.call(A.querySelectorAll('[data-like]'),function(b){b.onclick=function(){var P=posts(),i=+b.dataset.like;P[i].like=(P[i].like||0)+1;localStorage.setItem('sx131',JSON.stringify(P));b.innerHTML='<span class="sxheart pop">❤️</span> '+P[i].like;setTimeout(function(){var h=b.querySelector('.sxheart');if(h)h.classList.remove('pop')},220)}});
+ [].forEach.call(A.querySelectorAll('[data-del]'),function(b){b.onclick=function(){if(!confirm('要 刪掉 這個 作品 嗎？'))return;var P=posts();P.splice(+b.dataset.del,1);localStorage.setItem('sx131',JSON.stringify(P));album()}});
+ [].forEach.call(A.querySelectorAll('[data-song]'),function(b){b.onclick=function(){var p=posts()[+b.dataset.song],box=A.querySelector('[data-lyr="'+b.dataset.song+'"]');if(S.song.on){stopSong();return}box.innerHTML=p.ly.map(function(T){return '<div class="sxline" style="background:#F1F3F8">'+G(T)+'</div>'}).join('');playSong(p.song,function(bar){[].forEach.call(box.querySelectorAll('.sxline'),function(e,k){e.classList.toggle('now',k===bar);e.style.background=k===bar?'#FFF1B8':'#F1F3F8'})})}});}
+function mode(m){AL=0;S.mode=m;S.bg=m==='R'?0:1;S.step=0;$('#lay').style.display='';$('#steps').style.display='';$('#album').style.display='none';paint()}
+$('#mR').onclick=function(){mode('R')};$('#mD').onclick=function(){mode('D')};$('#mA').onclick=album;
+window.SX={S:S,paint:paint,go:go,post:post,album:album,render:render,mode:mode,posts:posts};
+if(/[?&]m=R/.test(location.search))S.mode='R',S.bg=0;paint();
+</script></body></html>
