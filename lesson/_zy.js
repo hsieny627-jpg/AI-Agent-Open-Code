@@ -277,7 +277,9 @@ function groups(word) {
       if (p === 'RC' || p === 'ER0') return { t: 'ㄦ', c: 'c' };
       if (BKV[b]) return { t: BKV[b][0], s: BKV[b][1] || '', c: 'v' };
       const z = BKC[b]; if (!z) throw new Error('沒有 注音：' + word + ' ' + b);
-      const cd = coda || (j > 0 && v) || (j > 0 && o.P.slice(0, j).some(isV));
+      let cd = coda || (j > 0 && v) || (j > 0 && o.P.slice(0, j).some(isV));
+      /* 2026-12-19 第一百三十一次 老師 選 甲：n 後面 沒有 母音 聲音 ＝ ㄋ~（pen、panda、corn）；後面 接 母音 ＝ ㄋ（banana）——不管 音節 怎麼 切 */
+      if (b === 'N') { let nx = o.P[j + 1]; for (let q = k + 1; !nx && q < G.length; q++) nx = G[q].P[0]; cd = !(nx && (isV(nx) || nx === 'ER0')); }
       if (cd) { if (b === 'L') return { t: 'ㄛ', c: 'c' }; if (b === 'R') return { t: 'ㄦ', c: 'c' };
         return { t: Array.isArray(z) ? z[0] : z, s: { B: '〃', P: '〃', D: '〃', T: '〃', G: '〃', K: '〃', M: '~', N: '~' }[b] || '', c: 'c' }; }
       return Array.isArray(z) ? { t: z[0], s: z[1], c: 'c', st: 1 } : { t: z, c: 'c' }; }
