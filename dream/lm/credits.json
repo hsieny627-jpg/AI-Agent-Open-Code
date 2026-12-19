@@ -1,0 +1,210 @@
+{
+ "america": {
+  "country": "America",
+  "landmark_en": "Statue of Liberty",
+  "landmark_zh": "自由女神像",
+  "by": "Jakub Hałun",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty%2C_New_York_City%2C_20231001_1037_0857.jpg"
+ },
+ "japan": {
+  "country": "Japan",
+  "landmark_en": "Mount Fuji",
+  "landmark_zh": "富士山",
+  "by": "Midori",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG"
+ },
+ "england": {
+  "country": "England",
+  "landmark_en": "Big Ben",
+  "landmark_zh": "大笨鐘",
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/20112276/"
+ },
+ "france": {
+  "country": "France",
+  "landmark_en": "Eiffel Tower",
+  "landmark_zh": "艾菲爾鐵塔",
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/532826/"
+ },
+ "canada": {
+  "country": "Canada",
+  "landmark_en": "Niagara Falls",
+  "landmark_zh": "尼加拉瀑布",
+  "by": "Maksimsokolov",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Horseshoe_Falls_%28Niagara_Falls%29.jpg"
+ },
+ "taiwan": {
+  "country": "Taiwan",
+  "landmark_en": "Taipei 101",
+  "landmark_zh": "台北 101",
+  "by": "Another Believer",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Taipei%2C_November_25%2C_2024_-_007.jpg"
+ },
+ "korea": {
+  "country": "Korea",
+  "landmark_en": "Gyeongbokgung",
+  "landmark_zh": "景福宮",
+  "by": "Basile Morin",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Eastern_side_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_in_Seoul.jpg"
+ },
+ "thailand": {
+  "country": "Thailand",
+  "landmark_en": "Wat Arun",
+  "landmark_zh": "鄭王廟",
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/7060071/"
+ },
+ "singapore": {
+  "country": "Singapore",
+  "landmark_en": "Merlion",
+  "landmark_zh": "魚尾獅",
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/1561863/"
+ },
+ "vietnam": {
+  "country": "Vietnam",
+  "landmark_en": "Ha Long Bay",
+  "landmark_zh": "下龍灣",
+  "by": "Thomas Hirsch / Ravn",
+  "lic": "CC BY-SA 1.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg"
+ },
+ "malaysia": {
+  "country": "Malaysia",
+  "landmark_en": "Petronas Towers",
+  "landmark_zh": "雙子星塔",
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/433942/"
+ },
+ "australia": {
+  "country": "Australia",
+  "landmark_en": "Sydney Opera House",
+  "landmark_zh": "雪梨歌劇院",
+  "by": "Mfield, Matthew Field, http://www.photography.mattfield.com",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg"
+ },
+ "italy": {
+  "country": "Italy",
+  "landmark_en": "Colosseum",
+  "landmark_zh": "羅馬競技場",
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/27575551/"
+ },
+ "germany": {
+  "country": "Germany",
+  "landmark_en": "Neuschwanstein Castle",
+  "landmark_zh": "新天鵝堡",
+  "by": "Ximonic, Simo Räsänen (post-processing) & Tauno Räsänen (photograph)",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_from_Marienbr%C3%BCcke%2C_2011_May.jpg"
+ },
+ "spain": {
+  "country": "Spain",
+  "landmark_en": "Sagrada Família",
+  "landmark_zh": "聖家堂",
+  "by": "kallerna",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_Barcelona_2.jpg"
+ },
+ "switzerland": {
+  "country": "Switzerland",
+  "landmark_en": "Matterhorn",
+  "landmark_zh": "馬特洪峰",
+  "by": "Pavel Špindler",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Riffelsee_a_Matterhorn_-_panoramio.jpg"
+ },
+ "china": {
+  "country": "China",
+  "landmark_en": "Great Wall",
+  "landmark_zh": "萬里長城",
+  "by": "Jakub Hałun",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20090529_Great_Wall_8216.jpg"
+ },
+ "philippines": {
+  "country": "the Philippines",
+  "landmark_en": "Chocolate Hills",
+  "landmark_zh": "巧克力山",
+  "by": "Pexels",
+  "lic": "Pexels License（免費 使用）",
+  "url": "https://www.pexels.com/photo/32171654/"
+ },
+ "indonesia": {
+  "country": "Indonesia",
+  "landmark_en": "Borobudur",
+  "landmark_zh": "婆羅浮屠",
+  "by": "Jakub Hałun",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Borobudur%2C_Java%2C_Indonesia%2C_20220817_1013_8739.jpg"
+ },
+ "newzealand": {
+  "country": "New Zealand",
+  "landmark_en": "Milford Sound",
+  "landmark_zh": "米佛峽灣",
+  "by": "Krzysztof Golik",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_04.jpg"
+ },
+ "egypt": {
+  "country": "Egypt",
+  "landmark_en": "Pyramids of Giza",
+  "landmark_zh": "吉薩金字塔",
+  "by": "Diego Delso",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gran_Esfinge_de_Giza%2C_Giza%2C_Egipto%2C_2011-09-25%2C_DD_01.JPG"
+ },
+ "india": {
+  "country": "India",
+  "landmark_en": "Taj Mahal",
+  "landmark_zh": "泰姬瑪哈陵",
+  "by": "Yann; edited by Jim Carter",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_%28Edited%29.jpeg"
+ },
+ "brazil": {
+  "country": "Brazil",
+  "landmark_en": "Christ the Redeemer",
+  "landmark_zh": "救世基督像",
+  "by": "Arturdiasr",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_-_Cristo_Redentor_01.jpg"
+ },
+ "greece": {
+  "country": "Greece",
+  "landmark_en": "Parthenon",
+  "landmark_zh": "帕德嫩神廟",
+  "by": "Skander zarrad",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Le_Parth%C3%A9non_-_vue_de_face_2.jpg"
+ },
+ "netherlands": {
+  "country": "the Netherlands",
+  "landmark_en": "Kinderdijk windmills",
+  "landmark_zh": "小孩堤防風車",
+  "by": "Tarod",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG"
+ },
+ "turkey": {
+  "country": "Turkey",
+  "landmark_en": "Cappadocia hot air balloons",
+  "landmark_zh": "卡帕多奇亞熱氣球",
+  "by": "Bernard Gagnon",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hot_air_balloon_in_Cappadocia_02.jpg"
+ }
+}
