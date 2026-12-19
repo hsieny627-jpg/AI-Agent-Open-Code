@@ -63,7 +63,7 @@
     var top = '<div id="drchip"><div class="mtk">👩‍🏫 一人 或 兩人：老師 決定' + (id ? '' : '（登入 以後 會 亮）') + '</div><div class="mmode" id="drmmode">' + bt(1, '🙋 一人 一台 平板', '自己 寫 自己 的 短文') + bt(2, '👥 兩人 一台 平板', '兩個 人 輪流，各 寫 各 的 短文') + '</div>' + (mv === 2 ? '<div class="sb g2n">👥 一位 寫完，換 另 一位。<button type="button" class="sk" id="drswap">🔁 換 另 一位 同學 登入</button></div>' : '') + '</div>';
     if (!T && !id) { var L0 = steps('00000', false), r0 = ''; for (var i0 = 0; i0 < L0.length; i0++) r0 += (i0 ? '<span class="mar">➜</span>' : '') + '<div class="mst"><span class="n">🔒</span><span class="i">' + L0[i0].ic + '</span><span class="t">' + L0[i0].t + '</span></div>';
       return top + '<div class="mh">🗺 我 的 任務 地圖　<small>🔑 先 登入，才 知道 你 做到 哪裡</small></div><div class="mrow">' + r0 + '</div><div class="mgo"><button type="button" class="gbig" id="drlog"><span class="gf">👉</span>🔑 第一步：按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，馬上 出現 你 的 第一個 任務。</div></div>'; }
-    if (!T && !op) return '<div class="mlk">🔒 ✍️ 寫 我 的 夢想 短文：老師 還沒 開放（' + id.slice(0, 3) + ' 班）<br>👇 可以 先 做 下面 的 練習</div>';
+    if (!T && !op) return '<div class="mlk">🔒 ✍️ 寫 我 的 夢想 短文：老師 還沒 開放（' + id.slice(0, 3) + ' 班）<br>請 等 老師 開放 喔！</div>';   /* 第一百三十二次（老師：沒 開放 的 班，全部 按鈕 都 藏起來）*/
     var L = steps(id || '00000', op.pp), s = st(id), c = id ? cur(L, s) : 0, two = op.m === 2;
     if (!T) h += top;
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '（老師 預覽）') + '</small></div><div class="mrow">';
@@ -91,9 +91,9 @@
       mb.onclick = function () { var f = document.body.classList.toggle('drfold'); mb.textContent = f ? '📦 其他 練習（動畫、拉霸機…）' : '⬆ 收起來'; mb.setAttribute('data-u', f ? '' : '1'); }; }
     var h = html(S); if (h !== last) { last = h; m.innerHTML = h; }
     /* 一次 只 有 一件 事：開 了 的 班（或 掃 QR ?m=1 還沒 登入）＝ 其他 按鈕 先 收起來；寫完 短文 才 有〔📦 其他 練習〕*/
-    var mb2 = document.getElementById('drmore'), foc = !S.t && ((!S.id && QM) || (S.id && S.op)), s = st(S.id);
+    var mb2 = document.getElementById('drmore'), foc = !S.t, s = st(S.id), shut = !S.t && !(S.id && S.op);   /* 第一百三十二次：沒 登入／沒 開放 的 班 ＝ 其他 按鈕 全部 藏（連〔📦 其他 練習〕也 沒有）*/
     if (!foc) { document.body.classList.remove('drfold'); mb2.style.display = 'none'; mb2.removeAttribute('data-u'); }
-    else { if (!mb2.getAttribute('data-u')) document.body.classList.add('drfold'); mb2.style.display = s.st ? '' : 'none'; if (!s.st) { document.body.classList.add('drfold'); mb2.removeAttribute('data-u'); } }
+    else { if (!mb2.getAttribute('data-u')) document.body.classList.add('drfold'); mb2.style.display = s.st && !shut ? '' : 'none'; if (!s.st || shut) { document.body.classList.add('drfold'); mb2.removeAttribute('data-u'); } }
     if (S.cls !== lastCls) { lastCls = S.cls; if (S.cls) DRG.refresh(function () { last = ''; render(); }); }
     cheer(S); sync(S.id); }
   /* 🎉 做完 一個 ➜ 🔓 下一個 解鎖 了（回到 大廳 那一刻 演 一次）*/

@@ -105,12 +105,12 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       for (const pg of ['write.html?g=4', 'how.html?g=4', 'write.html?g=3&rc=1', 'test.html?f=pre']) { const p = await pageOf(ctx, tag); await p.goto(U + pg); await p.waitForTimeout(350);
         ok(await T(p, () => !!document.getElementById('drlock') && /請 先 登入/.test(document.getElementById('drlock').innerText) && /\?m=1/.test(document.querySelector('#drlock a').getAttribute('href'))), tag + ' ' + pg + ' 沒有「🔑 請 先 登入」'); await lay(p, tag + ' ' + pg + ' 鎖', '#drlock'); await p.close(); }
       /* 沒有 ?m=1 的 訪客 ＝ 大廳 原本 的 按鈕 照舊 */
-      { const p = await pageOf(ctx, tag); await p.goto(U + 'index.html'); await p.waitForTimeout(400); ok(await has(p, '#goT') && await has(p, '#goG'), tag + ' 沒有 ?m=1 的 大廳 原本 的 按鈕 不見 了'); await p.close(); }
+      { const p = await pageOf(ctx, tag); await p.goto(U + 'index.html'); await p.waitForTimeout(400); /* 第一百三十二次：沒 登入 ＝ 其他 按鈕 也 全部 藏 */ ok(!(await has(p, '#goT')) && !(await has(p, '#goG')) && await has(p, '#drlog'), tag + ' 沒 登入（沒有 ?m=1）的 大廳 還 看得到 其他 按鈕'); await p.close(); }
       await ctx.close(); }
     /* ── B 班級 沒 開 ── */
     { const ctx = await ctxOf(W, H, { conf: { 406: '1' }, id: '40201' }), tag = sz + ' B 沒開';
       const p = await pageOf(ctx, tag); await p.goto(U + 'index.html?m=1'); await p.waitForTimeout(500);
-      ok(await T(p, () => /老師 還沒 開放/.test(document.querySelector('#drmap').textContent) && !document.querySelector('#drgo')), tag + ' 大廳 沒有「老師 還沒 開放」'); ok(await has(p, '#goT') && await has(p, '#goG'), tag + ' 沒 開 的 班 看不到 原本 的 練習（動畫、25 題）');
+      ok(await T(p, () => /老師 還沒 開放/.test(document.querySelector('#drmap').textContent) && !document.querySelector('#drgo')), tag + ' 大廳 沒有「老師 還沒 開放」'); /* 第一百三十二次（老師：沒 開放 的 班，全部 按鈕 都 藏起來）*/ ok(!(await has(p, '#goT')) && !(await has(p, '#goG')) && !(await has(p, '#drmore')) && await T(p, () => [].filter.call(document.querySelectorAll('#lobby button,#lobby a'), e => e.offsetParent && !e.closest('#scbar') && !e.classList.contains('home')).length === 0), tag + ' 沒 開 的 班 還 看得到 按鈕');
       await lay(p, tag + ' 大廳', '#drmap'); if (s1shot) await shot(p, 'B_lobby_closed_' + sz); await p.close();
       for (const pg of ['write.html?g=4', 'how.html?g=4', 'write.html?g=4&adv=1']) { const q = await pageOf(ctx, tag); await q.goto(U + pg); await q.waitForTimeout(350); ok(await T(q, () => !!document.getElementById('drlock') && /老師 還沒 開放/.test(document.getElementById('drlock').innerText)), tag + ' ' + pg + ' 沒有「🔒 老師 還沒 開放」'); await lay(q, tag + ' ' + pg + ' 鎖', '#drlock'); await q.close(); }
       await ctx.close(); }

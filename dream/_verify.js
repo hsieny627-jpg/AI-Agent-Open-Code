@@ -44,7 +44,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
       ok(await p.evaluate(() => document.querySelectorAll('#opt .card .flg').length === 6), tag + ' 國旗 不是 6 個');
       await p.click('#opt .card[data-c="1"]'); await p.waitForTimeout(700);
     }
-    const my = await p.evaluate(() => [...document.querySelectorAll('#my .ln .s')].map(e => e.textContent));
+    /* 第一百三十二次：第一百三十一次 起 每 個 字 正下方 有 中文 ➜ 只 讀 英文 那 一排（一個 字 一欄）*/ const my = await p.evaluate(() => [...document.querySelectorAll('#my .ln .s')].map(e => [...e.querySelectorAll('.gzc > span')].map(x => x.textContent).join(' ').replace(/ \.$/, '.')));
     ok(my.length === 3 && !my.join('').includes('　'), tag + ' 短文 表格 不 完整：' + my.join(' | '));
     ok(my[1] === 'I want to be an engineer.', tag + ' a／an 錯：' + my[1]);
     ok(await p.evaluate(() => !!document.querySelector('#goType')), tag + ' 全部 選好 沒有〔開始 打字〕');

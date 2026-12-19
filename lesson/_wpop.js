@@ -99,7 +99,14 @@ const CSS =
 '#wpop .wpq .qo button.ok{background:#1E7B45;transition:none;border:5px solid #7CF0A8;box-shadow:0 0 0 3px rgba(124,240,168,.45)}#wpop .wpq .qo button.ng{background:#7A2330;transition:none;border:5px solid #FF6B6B;box-shadow:0 0 0 3px rgba(255,107,107,.45);animation:wpNg .4s}' +
   '@keyframes wpNg{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}' +
   '#wpop .wpq .qr{font-size:clamp(22px,3.2vh,32px);min-height:1.2em}' +
-  '#wpop .wpbt .c{background:#2B3858;color:#FFE27A;border:3px solid #FFD24A}#wpop .wpbt .c.on{background:#FFD24A;color:#2A1D00}';
+  /* 2026-12-19 第一百三十二次 老師：〔👂 聽音 拼字〕① 只 聽：一個 聲音 一條 底線 ② 再 唸 一次：聲音 ➜ 字母 出現 在 底線 上 */
+  '#wpop .wphc{display:flex;align-items:center;justify-content:center;gap:.5em;flex-wrap:wrap;min-height:1.5em;font:900 clamp(24px,3.8vh,40px)/1.25 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:#9FD8FF;text-align:center}#wpop .wphc:empty{display:none}#wpop .wphc b{color:#FFE27A}' +
+  '#wpop .wphc .hn{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;padding:0 .3em;border-radius:999px;background:#FFD24A;color:#2A1D00}' +
+  '#wpop .wpg .wpl.hu{color:transparent!important;background:none!important;text-shadow:none!important;box-shadow:none!important;transform:none;min-width:.5em}' +
+  '#wpop .wpg .wpl.hu::before{content:"";position:absolute;left:.03em;right:.03em;bottom:-.02em;height:.075em;border-radius:.04em;background:#9FB2D3}' +
+  '#wpop .wpg .wpl.hu.hup::before{background:#FFD24A;height:.1em;box-shadow:0 0 .22em rgba(255,210,74,.95);animation:wpHup .5s ease-in-out infinite alternate}@keyframes wpHup{to{transform:scaleY(1.5)}}' +
+  '#wpop.mhe1 .wph,#wpop.mhe1 .wpc,#wpop.mhe1 .wpt{visibility:hidden}' +
+  /* ⚠ 這 一行 一定 要 在 最後（lesson/_wpop_swap.js 用 它 找 CSS 的 結尾）*/ '#wpop .wpbt .c{background:#2B3858;color:#FFE27A;border:3px solid #FFD24A}#wpop .wpbt .c.on{background:#FFD24A;color:#2A1D00}';
 
 const JS = function () {
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
@@ -107,12 +114,12 @@ const JS = function () {
   var box = document.createElement('div'); box.id = 'wpop';
   box.innerHTML = '<div class="wpb" role="dialog" aria-label="單字"><button type="button" class="wpx" aria-label="關閉">✖</button>' +
     '<div class="wptop"><button type="button" class="wpsp" id="wpSP">✏️ 拼字</button><div class="wpsw" id="wpSW"><button type="button" data-wm="0">無</button><button type="button" data-wm="zh">雙語注音</button><button type="button" data-wm="kk">KK</button><button type="button" data-wm="ip">IPA</button><button type="button" data-wm="all">全部符號</button></div></div>' +
-    '<div class="wpg" id="wpG"></div><div class="wpt" id="wpT"><span class="wpi" id="wpI"></span><span id="wpZ"></span></div><div class="wpyp" id="wpYP"></div>' +
-    '<div class="wpbt"><button type="button" class="c" id="wpY">🎵 音節＋重音</button><button type="button" class="a" id="wpB">🔤 拼讀</button><button type="button" class="a" id="wpS">🔊 再 聽 一次</button><button type="button" class="b" id="wpC">✖ 關閉</button></div></div>';
+    '<div class="wphc" id="wpHC"></div><div class="wpg" id="wpG"></div><div class="wpt" id="wpT"><span class="wpi" id="wpI"></span><span id="wpZ"></span></div><div class="wpyp" id="wpYP"></div>' +
+    '<div class="wpbt"><button type="button" class="c" id="wpY">🎵 音節＋重音</button><button type="button" class="a" id="wpB">🔤 拼讀</button><button type="button" class="a" id="wpH">👂 聽音 拼字</button><button type="button" class="b" id="wpH2"></button><button type="button" class="a" id="wpS">🔊 再 聽 一次</button><button type="button" class="b" id="wpC">✖ 關閉</button></div></div>';
   document.body.appendChild(box);
   var W0 = '', SK = '';
   var GEN = 0, AU = window.WPAU || '../../phonics/au/', A1 = null, TW = { is: 1, am: 1, are: 1 };   /* 第七十九次：am、are 也 是 老師 錄音｜老師 錄 的 單字（phonics/au/tw_*.mp3）*/
-  var stopA = function () { GEN++; try { if (A1) A1.pause(); } catch (e) {} A1 = null; [].forEach.call(box.querySelectorAll('.ckgo'), function (x) { x.classList.remove('ckgo'); }); var g = document.getElementById('wpG'); if (g) g.classList.remove('whole'); [].forEach.call(box.querySelectorAll('.wpl.hd'), function (x) { x.classList.remove('hd'); }); var sp = document.getElementById('wpSP'); if (sp) sp.classList.remove('on'); var bb = document.getElementById('wpB'); if (bb) bb.classList.remove('on'); [].forEach.call(box.querySelectorAll('.rh,.rs'), function (x) { x.classList.remove('rh', 'rs'); }); if (g) g.classList.remove('fin'); };
+  var stopA = function () { GEN++; try { if (A1) A1.pause(); } catch (e) {} A1 = null; [].forEach.call(box.querySelectorAll('.ckgo'), function (x) { x.classList.remove('ckgo'); }); var g = document.getElementById('wpG'); if (g) g.classList.remove('whole'); [].forEach.call(box.querySelectorAll('.wpl.hd'), function (x) { x.classList.remove('hd'); }); var sp = document.getElementById('wpSP'); if (sp) sp.classList.remove('on'); var bb = document.getElementById('wpB'); if (bb) bb.classList.remove('on'); [].forEach.call(box.querySelectorAll('.rh,.rs'), function (x) { x.classList.remove('rh', 'rs'); }); if (g) g.classList.remove('fin'); box.classList.remove('mhe1'); [].forEach.call(box.querySelectorAll('.hu,.hup'), function (x) { x.classList.remove('hu', 'hup'); }); var hb = document.getElementById('wpH'); if (hb) hb.classList.remove('on'); var hc = document.getElementById('wpHC'); if (hc && hc.innerHTML) { hc.innerHTML = ''; } };
   var close = function () { clr(); stopA(); try { sylOff(); } catch (e) {} box.classList.remove('on'); try { sayStop(); } catch (e) {} };
   var speak = function (done) { if (!W0) { done && done(); return; } try { sayStop(); } catch (e) {} var f = false, fin = function () { if (f) return; f = true; done && done(); };
     /* 2026-12-07 第七十八次 老師：is 字卡 ＝ 老師 的 錄音（phonics/au/tw_is.mp3，tools/teacher_word78.py）*/
@@ -131,7 +138,9 @@ const JS = function () {
     A.forEach(function (a, i) { if (a && a.length) last = i; });
     A.forEach(function (a, i) { if (!a || !a.length) return; var nx = A.slice(i + 1).filter(function (x) { return x && x.length; })[0];
       /* 2026-12-07 第七十八次 老師：your、short 拼讀 時 R 沒有 聲音 ➜ 母音 不再 跟 r 合成 一個 聲音（以前 o＋r ＝ s_or、r 不唸），r 自己 唸 s_r */
-      if (i === last && a.length && CODA[a[a.length - 1]]) a[a.length - 1] = CODA[a[a.length - 1]]; });
+      if (i === last && a.length && CODA[a[a.length - 1]]) a[a.length - 1] = CODA[a[a.length - 1]];
+      /* 2026-12-19 第一百三十二次 老師：英文 單字 最後 一個 字母 是 r ➜ 注音 ㄦ、聲音 也 是 ㄦ（s_rr ＝ 老師 第一百一十三次 錄 的 字尾 r；以前 播 s_r ＝ ㄖㄨ）*/
+      if (i === last && a.length && a[a.length - 1] === 's_r') a[a.length - 1] = 's_rr'; });
     for (var i = 1; i < A.length; i++) { if (A[i] && A[i][0] === 's_r') { var j = i - 1; while (j >= 0 && (!A[j] || !A[j].length)) j--; if (j >= 0 && A[j].r) A[i].skip = 1; } }
     return A; };
   var AC = [];
@@ -140,7 +149,7 @@ const JS = function () {
     [].forEach.call(box.querySelectorAll('#wpSW button'), function (b) { b.classList.toggle('on', b.getAttribute('data-wm') === m); }); fit(); };
   var fit = function () { var G = document.getElementById('wpG'); if (!G || !box.classList.contains('on')) return; var f = Math.min(170, Math.round(innerHeight * .17)); G.style.setProperty('--wf', f + 'px');
     var bw = box.querySelector('.wpb').clientWidth - 40, bh = innerHeight * .94;
-    while (f > 40 && (G.scrollWidth > bw || box.querySelector('.wpb').scrollHeight > bh)) { f -= 4; G.style.setProperty('--wf', f + 'px'); } };
+    while (f > 40 && (G.scrollWidth > bw || box.querySelector('.wpb').scrollHeight > bh || box.querySelector('.wpb').scrollWidth > box.querySelector('.wpb').clientWidth + 1))   /* 第一百三十二次：長 的 字（badminton）整個 框 左右 多 出 7px ➜ 也 要 縮 */ { f -= 4; G.style.setProperty('--wf', f + 'px'); } };
   box.querySelector('#wpSW').addEventListener('click', function (e) { var b = e.target.closest('[data-wm]'); if (b) setMode(b.getAttribute('data-wm')); });
   /* 點 一個 字母 ＝ 那 個 字母 的 聲音（金框、放大、發光）*/
   box.addEventListener('click', function (e) { var L = e.target.closest && e.target.closest('#wpG .wpl[data-n]'); if (!L) return; stopA(); try { sayStop(); } catch (er) {} var n = +L.getAttribute('data-n'), a = AC[n]; if (!a || !a.length) return;
@@ -161,6 +170,37 @@ const JS = function () {
       if (dir === 'spell') { pop(CS(L)); L.classList.add('ckgo'); playL(a, g, function () { pop([L]); setTimeout(function () { L.classList.remove('ckgo'); setTimeout(nx, 300); }, 260); }); }
       else { pop([L]); setTimeout(function () { if (g !== GEN) return; pop(CS(L)); L.classList.add('ckgo'); playL(a, g, function () { L.classList.remove('ckgo'); setTimeout(nx, 380); }); }, 380); }
     })(); };
+
+  /* ===== 2026-12-19 第一百三十二次 老師（🔒 永久，lesson/CLAUDE.md 第 23 條）：〔👂 聽音 拼字〕=====
+     第一回：先 唸 整個 字 ➜ 從 第一個 聲音 開始，一個 一個 唸 音素；唸 到 哪 一個，那 一個 聲音 的 底線 同時 出現（沒有 字母、沒有 符號）➜「＝ N 個 聲音」
+     第二回：先 唸 整個 字 ➜ 再 從 第一個 聲音 唸 一次；唸 到 哪 一個，字母 同時 出現 在 那 條 底線 上（符號 照 右上角 的 開關）➜ 金框＋整個 字 的 美式 發音
+     不 發音 的 字母（灰）：第一步 沒有 底線；第二步 跟著 前面 的 字母 一起 出來，不 唸 */
+  /* 老師 同 一天 再 指定：每 一回 最 開始 先 唸 一次「整個 字」，再 從 第一個 聲音 開始；旁邊 一顆 切換：〔① ➜ ② 兩回 都 演〕（預設）／〔直接 從 第二回〕（記 在 這 台）*/
+  var HR = (function () { try { return localStorage.getItem('wphr') === '2' ? 2 : 1; } catch (e) { return 1; } })();
+  var h2Txt = function () { var b = document.getElementById('wpH2'); if (b) b.textContent = HR === 2 ? '現在：直接 第二回 🔁' : '現在：① ➜ ② 兩回 🔁'; };
+  var hear = function () { sylOff(); stopA(); try { sayStop(); } catch (e) {} clr(); var g = GEN, G = document.getElementById('wpG'), btn = document.getElementById('wpH'), cap = document.getElementById('wpHC'), k = 0, cnt = 0;
+    [].forEach.call(G.querySelectorAll('.wpl,.wpc,.wph'), function (x) { x.classList.add('go'); }); document.getElementById('wpT').classList.add('go');
+    var LS = [].slice.call(G.querySelectorAll('.wpl[data-n]')), CS = function (L) { return [].slice.call(G.querySelectorAll('.wpc[data-c="' + L.getAttribute('data-n') + '"]')); };
+    var snd = function (L) { var a = AC[+L.getAttribute('data-n')]; return a && a.length && !a.skip ? a : null; }, N = LS.filter(snd).length;
+    LS.forEach(function (L) { [L].concat(CS(L)).forEach(function (x) { x.classList.add('rh'); }); }); box.classList.add('mhe1'); if (btn) btn.classList.add('on');
+    var say1 = function (t) { cap.innerHTML = t; fit(); };
+    var pop = function (xs) { xs.forEach(function (x) { x.classList.remove('rh'); void x.offsetWidth; x.classList.add('rs'); }); };
+    var wait = function (fn, ms) { T.push(setTimeout(function () { if (g === GEN) fn(); }, ms)); };
+    var whole = function (fn) { speak(function () { wait(fn, 450); }); };   /* 先 唸 整個 字 */
+    var r2 = function () { k = 0; cnt = 0; say1('<span>第二回 🔊 先 聽 整個 字 ➜ 👂 每 一個 聲音 ＝ 哪 個 字母？</span>'); fit(); whole(function () { box.classList.remove('mhe1'); s2(); }); };
+    if (HR === 2) { LS.forEach(function (L) { if (snd(L)) { L.classList.remove('rh'); L.classList.add('hu'); } }); r2(); return; }
+    say1('<span>第一回 🔊 先 聽 整個 字 ➜ 👂 有 幾 個 聲音？</span>'); fit(); whole(s1);
+    function s1() { if (g !== GEN) return;
+      if (k >= LS.length) { say1('<span>👂 一共</span><b class="hn">' + N + '</b><span>個 聲音</span>'); wait(r2, 1500); return; }
+      var L = LS[k++], a = snd(L); if (!a) { s1(); return; }
+      cnt++; L.classList.remove('rh'); L.classList.add('hu', 'hup'); say1('<span>第一回 👂 只 用 耳朵 聽</span><b class="hn">' + cnt + '</b>');
+      playL(a, g, function () { L.classList.remove('hup'); wait(s1, 420); }); }
+    function s2() { if (g !== GEN) return;
+      if (k >= LS.length) { wait(function () { G.classList.add('fin'); say1('<b class="hn">' + N + '</b><span>個 聲音 ➜ 拼 出 這 個 字</span>'); speak(function () { if (btn) btn.classList.remove('on'); }); }, 250); return; }
+      var L = LS[k++], a = snd(L);
+      if (!a) { pop([L].concat(CS(L))); wait(s2, 420); return; }
+      L.classList.remove('hu', 'hup', 'rh'); void L.offsetWidth; L.classList.add('rs', 'ckgo'); pop(CS(L));
+      playL(a, g, function () { L.classList.remove('ckgo'); wait(s2, 420); }); } };
 
   /* ===== 2026-12-12 第一百零八次 老師：〔🎵 音節＋重音〕（資料 window.SYLMAP ＝ lesson/_syl.js：每 欄「音節 號碼＋角色」）=====
      ① 母音 聲音 一個 一個 點 亮（白 點＋唸 那 個 母音）➜「● ● ● ＝ 3 個 音節」② 音節 之間 拉開 ③ 重音 母音 變 高 變 大＋唸 整個 字（高 大 長）
@@ -281,7 +321,7 @@ const JS = function () {
   var blend = function () { seq('blend'); }, spell = function () { seq('spell'); }, reveal = blend;
   window.WPREVEAL = reveal;
   box.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === box) close(); });
-  box.querySelector('.wpx').onclick = close; document.getElementById('wpC').onclick = close; document.getElementById('wpS').onclick = function () { stopA(); speak(); }; document.getElementById('wpB').onclick = blend; document.getElementById('wpSP').onclick = spell;
+  box.querySelector('.wpx').onclick = close; document.getElementById('wpC').onclick = close; document.getElementById('wpS').onclick = function () { stopA(); speak(); }; document.getElementById('wpB').onclick = blend; document.getElementById('wpSP').onclick = spell; document.getElementById('wpH').onclick = hear; document.getElementById('wpH2').onclick = function () { HR = HR === 2 ? 1 : 2; try { localStorage.setItem('wphr', String(HR)); } catch (e) {} h2Txt(); hear(); };
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
   /* 一個 字（或 片語）➜ 欄：[{l 字母, k 顏色, t:[{z html, k, p}]}]；片語 中間 空 一欄 */
   var cols = function (w) { var Z = window.ZYMAP || {}, out = [];
@@ -298,7 +338,7 @@ const JS = function () {
     return out; };
   window.WPOP = function (w, zh, ic, sk) {
     clr(); stopA(); W0 = String(w || '').trim(); SK = sk || ''; if (!W0) return;
-    sylOff(); var C = cols(W0); AC = auCols(C); SY = sylOf(C); document.getElementById('wpY').style.display = SY ? '' : 'none'; var G = document.getElementById('wpG'), h = '';
+    sylOff(); var C = cols(W0); AC = auCols(C); SY = sylOf(C); document.getElementById('wpY').style.display = SY ? '' : 'none'; document.getElementById('wpH2').style.display = document.getElementById('wpH').style.display = AC.some(function (a) { return a && a.length && !a.skip; }) ? '' : 'none'; h2Txt();   /* 這 一頁 的 字典 查不到 這 個 字 的 聲音 ＝ 不 放〔👂 聽音 拼字〕*/ var G = document.getElementById('wpG'), h = '';
     /* 第 1 欄 ＝ 標題（英文 ／ 雙語 注音 ／ KK ／ IPA）*/
     h += '<span class="wph" style="grid-row:1"></span><span class="wph zh" style="grid-row:2">雙語 注音</span><span class="wph kk" style="grid-row:3">KK</span><span class="wph ip" style="grid-row:4">IPA</span>';
     C.forEach(function (c, n) {

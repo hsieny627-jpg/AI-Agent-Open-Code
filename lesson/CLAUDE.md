@@ -1,5 +1,16 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
+## 2026-12-19 第一百三十二次（先讀）— 計畫 `review2/2026-12-19_第一百三十二次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 🔒 第 23 條：秒懂頁〔👂 聽音拼字〕（老師永久規則，`AGENTS.md` 第四節）| `_wpop.js` `hear()`：按鈕 `#wpH`、切換鈕 `#wpH2`（`localStorage wphr`：1 ＝ 兩回都演〔預設〕、2 ＝ 直接第二回）、上面一行說明 `#wpHC`（class `wphc`）。**第一回**：`speak()` 先唸整個字 ➜ 一個聲音一條底線（字母 class `hu`，現在這個 `hup`；`#wpop.mhe1` ＝ 符號、中文藏起來）➜「一共 N 個聲音」。**第二回**：先唸整個字 ➜ 聲音＋字母一起出現（符號照右上角開關）➜ 金框 `fin`＋整個字。不發音的字母第一回沒有底線。這一頁字典查不到聲音的字 ＝ 兩顆都不放 |
+| 字尾 r 的聲音 | `auCols`：最後一個有聲音的字母是 r ➜ `s_rr`（老師第一百一十三次錄的字尾 r；以前 `s_r` ＝ ㄖㄨ）。注音本來就是 ㄦ。**park、short 這種不在最後的 r 沒改**（老師只說最後一個字母）|
+| 長的字多出 7px | `fit()` 多看整個框的左右（badminton）|
+| ⚠ 樣式撞名 | 秒懂頁的元素用了很普通的 class（`go`、`nm`、`zh`、`kk`、`v`、`x`、`a`、`b`…）。那一頁自己如果有 `.go{…}` 這種沒有限定範圍的樣式 ＝ 套到秒懂頁。這次修：`dream/_write_build.js`（`.go` ➜ `button.go`、`.nm` ➜ `div.nm`）、`lesson/_page.html`（`.zh` ➜ `.zh:where(:not(.wph,.wpc))`）、`review2/_story80.css`（`.kk` 同樣寫法）。**量測 `node lesson/_verify_wpclash.js`**（67 種網頁跟乾淨標準頁比 15 種樣式，約 1 分鐘）|
+| CSS 順序 | `#wpop .wpbt .c…on{}` 那一行**一定在 CSS 最後**（`_wpop_swap.js` 用它找結尾）；新樣式加在它前面 |
+| 換進全站 | `node lesson/_wpop_swap.js`（399 頁）＋ g3l34、g3l34/teach、g4l34、g4l34/teach 各自 `_build.js` |
+| 量測 | `node lesson/_verify_132.js`（7 種網頁 ✕ 三種螢幕：第一回看不到字母和符號、底線條數 ＝ 聲音數、兩回聲音一樣、字尾 r ＝ `s_rr`、切換鈕）、`node lesson/_verify_wpclash.js` |
+
 ## 2026-12-19 第一百三十一次
 - `_zy.js` `tile()`：**n 後面沒有母音聲音 ＝ ㄋ~**（老師 甲；跨字塊也看下一個音）。760 個字只多 3 個（one、convenience、different），已用新舊字串換進 5 個檔。
 - 新 **`_wpwords.js`**：把指定元素裡每個英文字包成 `<span class="wpwd" data-w>`，再給 `_wpzoom.js` 用 `.wpwd` 加〔🔍〕（夢想寫短文頁、Review 2 我的短文）。量測 `node lesson/_verify_131w.js`（87）。
@@ -287,6 +298,7 @@
 | 20 | **句點、問號 緊靠 最後 一個 字母**（全站）| 同上 |
 | 21 | I’m 的 中文「是」**對準 ’m**（往 右 一點點）| `.tk.ctr .zh`、lesson `_lib.js` |
 | 22 | 🔒（2026-12-03 第七十次）**每 一頁 秒懂 動畫＋字卡 右上角 都 有〔無〕〔雙語注音〕〔KK〕〔IPA〕**（按鈕 名字 老師 選 乙：保持「雙語注音」），預設「無」 | lesson 引擎 `.mdsw`；字卡 引擎（`sentences/_build_cards.js`）＝ **`lesson/_cardzy.js`**：`const CZ = require('../../lesson/_cardzy.js')(全部 字)`、`CSS += CZ.CSS`、`</body>` 前 塞 `CZ.HTML`；按鈕 放 在 字卡 右上角 裡面、字卡 上面 自動 留 按鈕 的 高度（字 不 會 被 蓋）；開 了 圖示 收起來、字 拉開；查不到 的 字 ＝ build 失敗（加 進 `_zy.js` 的 `W`）；量測 `node lesson/_verify_cardzy.js <資料夾>` |
+| 23 | 🔒（2026-12-19 第一百三十二次）**每一個英文單字都連到發音秒懂頁；秒懂頁一定有〔👂 聽音拼字〕**：第一回 ＝ 先唸整個字 ➜ 一個聲音一條底線；第二回 ＝ 先唸整個字 ➜ 聲音＋字母；切換鈕（兩回都演／直接第二回）。字尾 r ＝ ㄦ（注音和聲音）|
 
 ## 二、怎麼 做 一課（新 的 一課 照 這個）
 1. 新 資料夾 `xxx/_build.js`：`GL`（逐字 中文）、`HL`（主詞 顏色）、`const L = require('../lesson/_lib.js')(GL, HL)`、場景 `S`（`kind`：`pron` 主詞 表、`eq` 縮寫 等式、`rows` 句子／問答（`link`、`eqs`）、`magic` 問句 魔法、`trap` 陷阱）、學生 版 `STU`、題庫 `Q`＋`QUOTA`（25 題）、`L.out({...})`。

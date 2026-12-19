@@ -52,4 +52,4 @@
 }
 
 /* 第一百三十一次：每 個 英文 字 正下方 ＝ 中文 */
-.p9gz{display:inline-flex;flex-wrap:wrap;align-items:flex-start;gap:2px .42em;vertical-align:middle}.p9gw{display:inline-flex;flex-direction:column;align-items:flex-start}.p9gw>i{font-style:normal;font-weight:500;font-size:.82em;line-height:1.2;min-height:1.2em;color:#9FE8C0;white-space:nowrap;font-family:inherit}
+.p9gz{display:inline-flex;flex-wrap:wrap;align-items:flex-start;gap:2px .42em;vertical-align:middle}.p9gw{display:inline-flex;flex-direction:column;align-items:center}.p9gw>i{font-style:normal;font-weight:500;font-size:.82em;line-height:1.2;min-height:1.2em;color:#9FE8C0;white-space:nowrap;font-family:inherit}

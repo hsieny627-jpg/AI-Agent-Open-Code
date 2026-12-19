@@ -20,7 +20,7 @@
 .thint .hk{min-height:48px;border:0;border-radius:14px;background:#2BA8E0;color:#fff;font-size:clamp(17px,2.2vh,21px);font-weight:900;padding:2px 12px}
 .thint .ha{display:flex;align-items:center;gap:12px;font-size:clamp(36px,5.6vh,58px);font-weight:900;min-height:72px}
 .thint .hs{font-size:clamp(18px,2.4vh,23px);font-weight:800;color:#6A4A00}
-.kk{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:58px;padding:0 10px;border-radius:12px;background:#fff;color:#1C2650;border:3px solid #8FA4D8;box-shadow:0 5px 0 #8FA4D8;font-size:clamp(22px,3vh,30px);font-weight:900;animation:kpress 1.4s infinite}
+.kk:where(:not(.wph,.wpc)){display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:58px;padding:0 10px;border-radius:12px;background:#fff;color:#1C2650;border:3px solid #8FA4D8;box-shadow:0 5px 0 #8FA4D8;font-size:clamp(22px,3vh,30px);font-weight:900;animation:kpress 1.4s infinite}
 .kk.sp{min-width:200px}
 @keyframes kpress{0%,60%,100%{transform:translateY(0);box-shadow:0 5px 0 #8FA4D8}70%,85%{transform:translateY(5px);box-shadow:0 0 0 #8FA4D8;background:#FFE07A}}
 .ar{color:#C2185B}
