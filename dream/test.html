@@ -126,7 +126,7 @@ textarea{width:min(100%,860px);min-height:140px;font-size:clamp(22px,3vh,28px);b
     document.body.appendChild(d); setInterval(function () { var a = document.querySelectorAll('audio'); for (var i = 0; i < a.length; i++) try { a[i].pause(); } catch (e) {} }, 400); }
   if (!s0.op) { if (document.body) lock(); else document.addEventListener('DOMContentLoaded', lock); }
   /* 第一百三十三次：開 了 前後測 的 班、這 台 還 沒 做 前測 ➜ 直接 打開 寫 短文／看懂 短文 ＝ 回 任務 地圖（地圖 會 帶 去 前測；換 平板 地圖 會 問 Firebase）*/
-  else if (s0.op.pp && s0.id && !/test\.html/.test(location.pathname) && !ls('drt:pre:' + s0.id) && !window.__DRNOPRE) { location.replace(lob); return; }
+  else if (s0.op.pp && s0.id && !/(test|wall)\.html/.test(location.pathname) && !ls('drt:pre:' + s0.id) && !window.__DRNOPRE) { location.replace(lob); return; }
   if (s0.cls) refresh(function (ch) { if (!ch) return; var n = val(conf()[s0.cls]); if (JSON.stringify(n) !== JSON.stringify(s0.op)) location.reload(); });
 })("https://english-live-4b775-default-rtdb.asia-southeast1.firebasedatabase.app",1);</script></head><body>
 <script>window.SCNOPW=1</script><div id="scbar" hidden></div>

@@ -1,5 +1,15 @@
 # 🐾 四年級 Review 2「About My Pet」（review2/）— 規格（接手 的 Claude 先 讀完）
 
+## 2026-12-19 第一百三十三次（先讀）— 計畫 `review2/2026-12-19_第一百三十三次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 打完一句立刻錄一句（老師）| `_il133.js`（`_story_build.js` 的 `@@IL133@@`，接在 `_resume.js` 後面）：覆寫 `typeGo／lineNext／recNext／recShow／recNo／onType`。📌 標題不錄；一人 ＝ 打第 n 句 ➜ 錄第 n 句；兩人一台 ＝ 一人打（當下抽）➜ 兩人都錄第 n 句（奇數句 🅰 先、偶數句 🅱 先）。不能錄音 ➜〔先跳過錄音〕後面只打字。舊流程留著：`window.__R2OLDFLOW`（`_verify_story.js`、`_verify_84.js`、`_verify_80.js` 用）|
+| 沒有「戰神之路」入口（老師）| `_andika.js` 的 TAG 加 `[data-rpg],.scH,.shgo{display:none!important}`（每一個 review2 頁）|
+| 量測 | `node review2/_verify_133.js`（258）|
+| 還沒做 | 🏅 背「先聽 2 次才能錄」只做在夢想（等老師回答 Review 2 要不要）；規則裡「回家做 ✖5 到 12/13」已過期 |
+
+
+
 ## 2026-12-19 第一百三十一次（先讀）— 計畫 `2026-12-19_第一百三十一次_計畫.md`
 | 項目 | 做法 |
 |---|---|

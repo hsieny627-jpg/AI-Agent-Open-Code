@@ -15,7 +15,7 @@ const ok = (c, m) => { n++; if (!c) fails.push(m); };
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     const bad = []; p.on('requestfailed', r => { if (/\/ph\/|audio\//.test(r.url())) bad.push(r.url()); });
     await p.route('**/*', r => /googleapis|gstatic|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
-    await p.addInitScript(() => { window.__SCORE_TEST_OFF = 1; window.__REC = []; });
+    await p.addInitScript(() => { window.__SCORE_TEST_OFF = 1; window.__DRNOWARM = 1; window.__REC = []; });
     await p.goto('file://' + dir + '/write.html?g=' + G); await p.waitForTimeout(300);
     const over = () => p.evaluate(() => [...document.querySelectorAll('#pick .card,#pick button,#pick .ln')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).length);
     ok(await over() === 0, tag + ' ① 名字 超出 畫面');

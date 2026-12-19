@@ -270,7 +270,7 @@ body.crm #again,body.crm #toLobby{display:none!important}
     document.body.appendChild(d); setInterval(function () { var a = document.querySelectorAll('audio'); for (var i = 0; i < a.length; i++) try { a[i].pause(); } catch (e) {} }, 400); }
   if (!s0.op) { if (document.body) lock(); else document.addEventListener('DOMContentLoaded', lock); }
   /* 第一百三十三次：開 了 前後測 的 班、這 台 還 沒 做 前測 ➜ 直接 打開 寫 短文／看懂 短文 ＝ 回 任務 地圖（地圖 會 帶 去 前測；換 平板 地圖 會 問 Firebase）*/
-  else if (s0.op.pp && s0.id && !/test\.html/.test(location.pathname) && !ls('drt:pre:' + s0.id) && !window.__DRNOPRE) { location.replace(lob); return; }
+  else if (s0.op.pp && s0.id && !/(test|wall)\.html/.test(location.pathname) && !ls('drt:pre:' + s0.id) && !window.__DRNOPRE) { location.replace(lob); return; }
   if (s0.cls) refresh(function (ch) { if (!ch) return; var n = val(conf()[s0.cls]); if (JSON.stringify(n) !== JSON.stringify(s0.op)) location.reload(); });
 })("https://english-live-4b775-default-rtdb.asia-southeast1.firebasedatabase.app",0);</script></head><body>
 <div id="scbar" hidden></div>
@@ -3338,13 +3338,17 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   var RV = { 's_aa': 's_ar', 's_ao': 's_or', 's_er': 's_er', 's_ih': 's_ear', 's_ee': 's_ear', 's_eh': 's_air' };
   var auOfIp = function (ip) { if (!ip) return []; if (IP[ip]) return [IP[ip]]; var o = [], i = 0, ks = Object.keys(IP).sort(function (a, b) { return b.length - a.length; });
     while (i < ip.length) { var hit = ks.filter(function (k) { return ip.substr(i, k.length) === k; })[0]; if (!hit) { i++; continue; } o.push(IP[hit]); i += hit.length; } return o; };
+  var VWL = /^s_(ii|uu|ih|ee|eh|ae|oa|aa|ao|er|ou|oo|uh|ai|oi|ar|or|ear|air)$/;
   var auCols = function (C) { var A = C.map(function (c) { return c.sp ? null : auOfIp(c.ip); }), last = -1;
     A.forEach(function (a, i) { if (a && a.length) last = i; });
     A.forEach(function (a, i) { if (!a || !a.length) return; var nx = A.slice(i + 1).filter(function (x) { return x && x.length; })[0];
       /* 2026-12-07 第七十八次 老師：your、short 拼讀 時 R 沒有 聲音 ➜ 母音 不再 跟 r 合成 一個 聲音（以前 o＋r ＝ s_or、r 不唸），r 自己 唸 s_r */
       if (i === last && a.length && CODA[a[a.length - 1]]) a[a.length - 1] = CODA[a[a.length - 1]];
       /* 2026-12-19 第一百三十二次 老師：英文 單字 最後 一個 字母 是 r ➜ 注音 ㄦ、聲音 也 是 ㄦ（s_rr ＝ 老師 第一百一十三次 錄 的 字尾 r；以前 播 s_r ＝ ㄖㄨ）*/
-      if (i === last && a.length && a[a.length - 1] === 's_r') a[a.length - 1] = 's_rr'; });
+      if (i === last && a.length && a[a.length - 1] === 's_r') a[a.length - 1] = 's_rr';
+      /* 2026-12-19 第一百三十三次（老師 Q7 乙：park、short 這種 r 在 中間 的 字，r 的 聲音 也 改成 ㄦ）：r 的 前面 是 母音、後面 不是 母音（p·ar·k、sh·or·t）＝ ㄦ（s_rr）；
+       * r 後面 接 母音（very、orange）、r 前面 是 子音（dream、three）＝ 照舊 ㄖㄨ（s_r）*/
+      else if (a.length === 1 && a[0] === 's_r') { var pv = null, j = i - 1; while (j >= 0 && (!A[j] || !A[j].length)) j--; if (j >= 0) pv = A[j][A[j].length - 1]; if (pv && VWL.test(pv) && !(nx && VWL.test(nx[0]))) a[0] = 's_rr'; } });
     for (var i = 1; i < A.length; i++) { if (A[i] && A[i][0] === 's_r') { var j = i - 1; while (j >= 0 && (!A[j] || !A[j].length)) j--; if (j >= 0 && A[j].r) A[i].skip = 1; } }
     return A; };
   var AC = [];
@@ -3646,11 +3650,12 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   var mic = function () { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); } catch (e) { return false; } };
   function st(id) { var s = {}; if (!id) return s;
     s.st = !!ls('drst:' + id); s.pre = !!ls('drt:pre:' + id); s.how = ls('drhow_seen') === '1' || s.st;
-    s.rc = !!j('drrc:' + id).d1 || !!ls('drm_skip:' + id) || !mic(); s.x25 = !!ls('drx:' + id); s.post = !!ls('drt:post:' + id); s.adv = +(ls('drstn:' + id) || 0) >= 2; return s; }
+    s.rc = !!j('drrc:' + id).d1 || !!ls('drm_skip:' + id) || !mic(); s.wl = !!ls('drwl:' + id); s.x25 = !!ls('drx:' + id); s.post = !!ls('drt:post:' + id); s.adv = +(ls('drstn:' + id) || 0) >= 2; return s; }
   function steps(id, pp) { var L = [], g = '?g=' + G;
     if (pp) L.push({ k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測＋問卷', s: '先 看看 我 會 多少（約 6 分鐘）', go: PRE + 'test.html?f=pre&g=' + G + '&back=2&ids=' + id });
     L.push({ k: 'how', w: '看懂 三句 的 意思：我 是 誰、想 當 什麼、想 在 哪裡 做 什麼', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 三句', go: PRE + 'how.html' + g });
     L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；錄音 唸 清楚', ic: '✍️', t: '寫 我 的 夢想 短文', s: '打字＋🎤 錄音 ➜ 🎬 夢想 電影', go: PRE + 'write.html' + g });
+    L.push({ k: 'wl', w: '看 同學 想 當 什麼；喜歡 就 給 ❤（至少 3 位）', ic: '🖼', t: '作品牆：給 ❤', s: '你 的 夢想 卡 留 在 這裡；看 同學 的、給 3 個 ❤', go: PRE + 'wall.html' + g });
     L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 三句', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: PRE + 'write.html' + g + '&rc=1', skip: 1 });
     L.push({ k: 'x25', w: 'a 還是 an、want to be、在 哪裡、在 哪 一國', ic: '🎮', t: '複習＋25 題', s: '25 題 闖關', go: '#g' });
     if (pp) L.push({ k: 'post', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: PRE + 'test.html?f=post&g=' + G + '&back=2&ids=' + id });
@@ -3700,7 +3705,7 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
     var L = steps(id || '00000', op.pp), s = st(id), c = id ? cur(L, s) : 0, two = op.m === 2;
     if (!T) h += top;
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '（老師 預覽）') + '</small></div><div class="mrow">';
-    for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], re = /^(how|st|rc|x25)$/.test(L[i].k), cls = d ? 'dn' + (T || re ? ' open' : '') : (i === c && id && !T ? 'now' : (T ? 'open' : ''));
+    for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], re = /^(how|st|wl|rc|x25)$/.test(L[i].k), cls = d ? 'dn' + (T || re ? ' open' : '') : (i === c && id && !T ? 'now' : (T ? 'open' : ''));
       h += (i ? '<span class="mar">➜</span>' : '') + '<div class="mst ' + cls + '" data-mk="' + L[i].k + '"><span class="n">' + (d ? '✔' : (cls ? i + 1 : '🔒')) + '</span><span class="i">' + L[i].ic + '</span><span class="t">' + L[i].t + '</span></div>'; }
     h += '</div><div class="mgo">';
     if (T) h += '<div class="sb">👩‍🏫 老師 預覽：點 任何 一格 都 打得開（學生 要 照 順序）。</div>';
@@ -3749,5 +3754,92 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   window.DRM = { st: st, steps: steps, cur: cur, render: render, reset: function () { last = ''; } };
   function boot() { if (!document.getElementById('lobby')) return; hookEnd(); render(); setInterval(render, 1500); setInterval(function () { var S = DRG.state(); if (S.cls && !S.t) DRG.refresh(function (ch) { if (ch) { last = ''; render(); } }); }, 15000); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script><style id="dw133css">#dw133{position:fixed;inset:0;z-index:250;background:linear-gradient(160deg,#0B1437,#1B2A6B 60%,#3A1D6E);color:#fff;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) clamp(12px,2.4vw,32px) 14px;overflow-y:auto;font-family:inherit}
+body.dwon{overflow:hidden}
+#dw133 .dwtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#dw133 .dwtt{font-size:clamp(22px,2.8vw,34px);font-weight:800;color:#FFE07A}
+#dw133 .dwpg{font-size:clamp(24px,3vw,38px);font-weight:900;background:#FFD54A;color:#1B2A6B;border-radius:16px;padding:4px 18px;white-space:nowrap}
+#dw133 .dwdots{display:flex;gap:6px;margin:10px 0 12px}
+#dw133 .dwdots i{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.2)}
+#dw133 .dwdots i.dn{background:#5BE49B}
+#dw133 .dwdots i.now{background:#FFD54A}
+#dw133 .dwmain{flex:1;display:flex;gap:clamp(14px,2.4vw,36px);align-items:center;justify-content:center;min-height:0}
+#dw133 .dwL{position:relative;flex:0 0 auto}
+#dw133 .dwph{display:block;width:min(38vw,46vh,520px);aspect-ratio:4/3;object-fit:cover;border-radius:26px;border:6px solid #FFD54A;background:#223}
+#dw133 .dwme{position:absolute;left:50%;top:-18px;transform:translateX(-50%);background:#FF5C8A;color:#fff;font-size:24px;font-weight:800;border-radius:999px;padding:4px 18px;white-space:nowrap}
+#dw133 .dwR{display:flex;flex-direction:column;gap:12px;min-width:0;flex:0 1 auto}
+#dw133 .dwword{align-self:flex-start;display:flex;align-items:baseline;gap:16px;background:rgba(255,255,255,.1);border:4px solid transparent;border-radius:22px;padding:8px 22px;color:#fff;cursor:pointer;font-family:inherit}
+#dw133 .dwword b{font-family:Andika,inherit;font-size:clamp(40px,5.4vw,68px);line-height:1.15}
+#dw133 .dwword i{font-style:normal;font-size:clamp(26px,3.2vw,40px);color:#FFE07A;font-weight:700}
+#dw133 .dwword em{font-style:normal;font-size:22px;opacity:.6}
+#dw133 .dwcard{background:rgba(255,255,255,.08);border:4px solid transparent;border-radius:22px;padding:8px 18px 10px;opacity:.28;transition:opacity .4s}
+#dw133 .dwcard.in{opacity:1}
+#dw133 .dwword.cur,#dw133 .dwcard.cur{border-color:#FFD54A;box-shadow:0 0 22px rgba(255,213,74,.55)}
+#dw133 .dwlab{font-size:22px;color:#9FD8FF;font-weight:700}
+#dw133 .dwsen{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
+#dw133 .dwc{display:inline-flex;flex-direction:column;align-items:center;border-radius:12px;padding:0 4px;transition:transform .15s,background .15s}
+#dw133 .dwc b{font-family:Andika,inherit;font-size:clamp(28px,3.4vw,44px);line-height:1.25;font-weight:700}
+#dw133 .dwc i{font-style:normal;font-size:clamp(20px,2.2vw,26px);color:#FFE07A;line-height:1.3}
+#dw133 .dwc.on{background:#FFD54A;transform:scale(1.12)}
+#dw133 .dwc.on b,#dw133 .dwc.on i{color:#1B2A6B}
+#dw133 .dwzh{font-size:clamp(20px,2.2vw,26px);color:#D6E4FF;margin-top:4px}
+#dw133 .dwbar{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+#dw133 .dwb2{min-height:64px;font-size:24px;font-weight:700;border-radius:18px;border:0;padding:0 22px;background:rgba(255,255,255,.16);color:#fff;font-family:inherit;cursor:pointer}
+#dw133 .dwgo{min-height:76px;font-size:clamp(24px,3vw,32px);font-weight:900;border-radius:22px;border:0;padding:0 34px;background:#5A6385;color:#C9D0E8;font-family:inherit}
+#dw133 .dwgo.rdy{background:linear-gradient(180deg,#FFE07A,#FFB300);color:#3A2500;cursor:pointer;box-shadow:0 0 26px rgba(255,200,40,.7)}
+@media (orientation:portrait){#dw133 .dwmain{flex-direction:column;justify-content:flex-start}#dw133 .dwph{width:min(70vw,34vh,520px)}#dw133 .dwR{align-items:center}#dw133 .dwword{align-self:center}#dw133 .dwsen{justify-content:center}}
+@media (prefers-reduced-motion:reduce){#dw133 .dwc,#dw133 .dwcard{transition:none}}
+</style><script>window.DW133={"PRE":"","J":[{"en":"baseball player","zh":"棒球 選手","ic":"⚾","a":"a","ph":"baseball_player_1","do":"play baseball","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["baseball","棒球"],["player.","選手"]],"w3":[["I","我"],["want","想"],["to",""],["play","打"],["baseball.","棒球"]],"z2":"我 想要 當 一位 棒球 選手。","z3":"我 想要 打 棒球。"},{"en":"soccer player","zh":"足球 選手","ic":"⚽","a":"a","ph":"soccer_player_1","do":"play soccer","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["soccer","足球"],["player.","選手"]],"w3":[["I","我"],["want","想"],["to",""],["play","踢"],["soccer.","足球"]],"z2":"我 想要 當 一位 足球 選手。","z3":"我 想要 踢 足球。"},{"en":"basketball player","zh":"籃球 選手","ic":"🏀","a":"a","ph":"basketball_player_1","do":"play basketball","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["basketball","籃球"],["player.","選手"]],"w3":[["I","我"],["want","想"],["to",""],["play","打"],["basketball.","籃球"]],"z2":"我 想要 當 一位 籃球 選手。","z3":"我 想要 打 籃球。"},{"en":"doctor","zh":"醫生","ic":"🩺","a":"a","ph":"doctor_1","do":"help sick people","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["doctor.","醫生"]],"w3":[["I","我"],["want","想"],["to",""],["help","幫助"],["sick","生病的"],["people.","人"]],"z2":"我 想要 當 一位 醫生。","z3":"我 想要 幫助 生病 的 人。"},{"en":"teacher","zh":"老師","ic":"🧑‍🏫","a":"a","ph":"teacher_1","do":"teach English","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["teacher.","老師"]],"w3":[["I","我"],["want","想"],["to",""],["teach","教"],["English.","英文"]],"z2":"我 想要 當 一位 老師。","z3":"我 想要 教 英文。"},{"en":"YouTuber","zh":"YouTuber（影片 創作者）","ic":"📹","a":"a","ph":"youtuber_1","do":"make a video","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["YouTuber.","YouTuber"]],"w3":[["I","我"],["want","想"],["to",""],["make","做"],["a","一部"],["video.","影片"]],"z2":"我 想要 當 一位 YouTuber。","z3":"我 想要 做 一部 影片。"},{"en":"esports player","zh":"電競 選手","ic":"🎮","a":"an","ph":"esports_player_1","do":"play video games","w2":[["I","我"],["want","想"],["to",""],["be","當"],["an","一位"],["esports","電競"],["player.","選手"]],"w3":[["I","我"],["want","想"],["to",""],["play","玩"],["video","電動"],["games.","遊戲"]],"z2":"我 想要 當 一位 電競 選手。","z3":"我 想要 玩 電玩。"},{"en":"baker","zh":"麵包 糕點 師","ic":"🧁","a":"a","ph":"baker_1","do":"bake a cake","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["baker.","麵包 糕點 師"]],"w3":[["I","我"],["want","想"],["to",""],["bake","烤"],["a","一個"],["cake.","蛋糕"]],"z2":"我 想要 當 一位 麵包 糕點 師。","z3":"我 想要 烤 一個 蛋糕。"},{"en":"cook","zh":"廚師","ic":"🍳","a":"a","ph":"cook_1","do":"cook noodles","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["cook.","廚師"]],"w3":[["I","我"],["want","想"],["to",""],["cook","煮"],["noodles.","麵"]],"z2":"我 想要 當 一位 廚師。","z3":"我 想要 煮 麵。"},{"en":"artist","zh":"畫家","ic":"🎨","a":"an","ph":"artist_1","do":"draw a picture","w2":[["I","我"],["want","想"],["to",""],["be","當"],["an","一位"],["artist.","畫家"]],"w3":[["I","我"],["want","想"],["to",""],["draw","畫"],["a","一幅"],["picture.","圖"]],"z2":"我 想要 當 一位 畫家。","z3":"我 想要 畫 一幅 圖。"},{"en":"cartoonist","zh":"漫畫家","ic":"✏️","a":"a","ph":"cartoonist_1","do":"draw comics","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["cartoonist.","漫畫家"]],"w3":[["I","我"],["want","想"],["to",""],["draw","畫"],["comics.","漫畫"]],"z2":"我 想要 當 一位 漫畫家。","z3":"我 想要 畫 漫畫。"},{"en":"singer","zh":"歌手","ic":"🎤","a":"a","ph":"singer_1","do":"sing","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["singer.","歌手"]],"w3":[["I","我"],["want","想"],["to",""],["sing.","唱歌"]],"z2":"我 想要 當 一位 歌手。","z3":"我 想要 唱歌。"},{"en":"dancer","zh":"舞者","ic":"💃","a":"a","ph":"dancer_1","do":"dance","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["dancer.","舞者"]],"w3":[["I","我"],["want","想"],["to",""],["dance.","跳舞"]],"z2":"我 想要 當 一位 舞者。","z3":"我 想要 跳舞。"},{"en":"vet","zh":"獸醫","ic":"🐶","a":"a","ph":"vet_1","do":"help a sick dog","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["vet.","獸醫"]],"w3":[["I","我"],["want","想"],["to",""],["help","幫助"],["a","一隻"],["sick","生病的"],["dog.","狗"]],"z2":"我 想要 當 一位 獸醫。","z3":"我 想要 幫助 一隻 生病 的 狗。"},{"en":"scientist","zh":"科學家","ic":"🔬","a":"a","ph":"scientist_1","do":"do an experiment","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["scientist.","科學家"]],"w3":[["I","我"],["want","想"],["to",""],["do","做"],["an","一個"],["experiment.","實驗"]],"z2":"我 想要 當 一位 科學家。","z3":"我 想要 做 一個 實驗。"},{"en":"astronaut","zh":"太空人","ic":"🚀","a":"an","ph":"astronaut_1","do":"fly a spaceship","w2":[["I","我"],["want","想"],["to",""],["be","當"],["an","一位"],["astronaut.","太空人"]],"w3":[["I","我"],["want","想"],["to",""],["fly","開"],["a","一艘"],["spaceship.","太空船"]],"z2":"我 想要 當 一位 太空人。","z3":"我 想要 開 太空船。"},{"en":"police officer","zh":"警察","ic":"👮","a":"a","ph":"police_officer_1","do":"help people","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["police","警察"],["officer.","人員"]],"w3":[["I","我"],["want","想"],["to",""],["help","幫助"],["people.","別人"]],"z2":"我 想要 當 一位 警察。","z3":"我 想要 幫助 別人。"},{"en":"nurse","zh":"護理師","ic":"🏥","a":"a","ph":"nurse_1","do":"take care of a sick girl","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["nurse.","護理師"]],"w3":[["I","我"],["want","想"],["to",""],["take care of","照顧"],["a","一個"],["sick","生病的"],["girl.","女孩"]],"z2":"我 想要 當 一位 護理師。","z3":"我 想要 照顧 一個 生病 的 女孩。"},{"en":"engineer","zh":"工程師","ic":"🛠️","a":"an","ph":"engineer_1","do":"build a robot","w2":[["I","我"],["want","想"],["to",""],["be","當"],["an","一位"],["engineer.","工程師"]],"w3":[["I","我"],["want","想"],["to",""],["build","做"],["a","一個"],["robot.","機器人"]],"z2":"我 想要 當 一位 工程師。","z3":"我 想要 做 一個 機器人。"},{"en":"pilot","zh":"飛行員","ic":"✈️","a":"a","ph":"pilot_1","do":"fly a plane","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["pilot.","飛行員"]],"w3":[["I","我"],["want","想"],["to",""],["fly","開"],["a","一架"],["plane.","飛機"]],"z2":"我 想要 當 一位 飛行員。","z3":"我 想要 開 飛機。"},{"en":"programmer","zh":"程式 設計師","ic":"💻","a":"a","ph":"programmer_1","do":"write code","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["programmer.","程式 設計師"]],"w3":[["I","我"],["want","想"],["to",""],["write","寫"],["code.","程式"]],"z2":"我 想要 當 一位 程式 設計師。","z3":"我 想要 寫 程式。"},{"en":"game designer","zh":"遊戲 設計師","ic":"🕹️","a":"a","ph":"game_designer_1","do":"make video games","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["game","遊戲"],["designer.","設計師"]],"w3":[["I","我"],["want","想"],["to",""],["make","做"],["video","電動"],["games.","遊戲"]],"z2":"我 想要 當 一位 遊戲 設計師。","z3":"我 想要 做 電動 遊戲。"},{"en":"pharmacist","zh":"藥師","ic":"💊","a":"a","ph":"pharmacist_1","do":"give people medicine","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["pharmacist.","藥師"]],"w3":[["I","我"],["want","想"],["to",""],["give","給"],["people","別人"],["medicine.","藥"]],"z2":"我 想要 當 一位 藥師。","z3":"我 想要 給 別人 藥。"},{"en":"zookeeper","zh":"動物園 保育員","ic":"🦒","a":"a","ph":"zookeeper_1","do":"feed animals","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["zookeeper.","動物園 保育員"]],"w3":[["I","我"],["want","想"],["to",""],["feed","餵"],["animals.","動物"]],"z2":"我 想要 當 一位 動物園 保育員。","z3":"我 想要 餵 動物。"},{"en":"hairdresser","zh":"美髮師","ic":"✂️","a":"a","ph":"hairdresser_1","do":"cut hair","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["hairdresser.","美髮師"]],"w3":[["I","我"],["want","想"],["to",""],["cut","剪"],["hair.","頭髮"]],"z2":"我 想要 當 一位 美髮師。","z3":"我 想要 剪 頭髮。"},{"en":"kindergarten teacher","zh":"幼教 老師","ic":"🧸","a":"a","ph":"kindergarten_teacher_1","do":"play with children","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["kindergarten","幼教"],["teacher.","老師"]],"w3":[["I","我"],["want","想"],["to",""],["play","玩"],["with","和"],["children.","小孩"]],"z2":"我 想要 當 一位 幼教 老師。","z3":"我 想要 和 小孩 玩。"},{"en":"firefighter","zh":"消防員","ic":"🚒","a":"a","ph":"firefighter_1","do":"fight fires","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["firefighter.","消防員"]],"w3":[["I","我"],["want","想"],["to",""],["fight","撲滅"],["fires.","火災"]],"z2":"我 想要 當 一位 消防員。","z3":"我 想要 撲滅 火災。"},{"en":"architect","zh":"建築師","ic":"📐","a":"an","ph":"architect_1","do":"design houses","w2":[["I","我"],["want","想"],["to",""],["be","當"],["an","一位"],["architect.","建築師"]],"w3":[["I","我"],["want","想"],["to",""],["design","設計"],["houses.","房子"]],"z2":"我 想要 當 一位 建築師。","z3":"我 想要 設計 房子。"},{"en":"coach","zh":"教練","ic":"📣","a":"a","ph":"coach_1","do":"teach basketball","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["coach.","教練"]],"w3":[["I","我"],["want","想"],["to",""],["teach","教"],["basketball.","籃球"]],"z2":"我 想要 當 一位 教練。","z3":"我 想要 教 籃球。"},{"en":"writer","zh":"作家","ic":"📖","a":"a","ph":"writer_1","do":"write stories","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["writer.","作家"]],"w3":[["I","我"],["want","想"],["to",""],["write","寫"],["stories.","故事"]],"z2":"我 想要 當 一位 作家。","z3":"我 想要 寫 故事。"},{"en":"lawyer","zh":"律師","ic":"⚖️","a":"a","ph":"lawyer_1","do":"help people","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["lawyer.","律師"]],"w3":[["I","我"],["want","想"],["to",""],["help","幫助"],["people.","別人"]],"z2":"我 想要 當 一位 律師。","z3":"我 想要 幫助 別人。"},{"en":"photographer","zh":"攝影師","ic":"📷","a":"a","ph":"photographer_1","do":"take pictures","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["photographer.","攝影師"]],"w3":[["I","我"],["want","想"],["to",""],["take","拍"],["pictures.","照片"]],"z2":"我 想要 當 一位 攝影師。","z3":"我 想要 拍 照片。"},{"en":"florist","zh":"花店 店員","ic":"💐","a":"a","ph":"florist_1","do":"sell flowers","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["florist.","花店 店員"]],"w3":[["I","我"],["want","想"],["to",""],["sell","賣"],["flowers.","花"]],"z2":"我 想要 當 一位 花店 店員。","z3":"我 想要 賣 花。"},{"en":"flight attendant","zh":"空服員","ic":"🛫","a":"a","ph":"flight_attendant_1","do":"help people","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["flight","空服"],["attendant.","員"]],"w3":[["I","我"],["want","想"],["to",""],["help","幫助"],["people.","別人"]],"z2":"我 想要 當 一位 空服員。","z3":"我 想要 幫助 別人。"},{"en":"farmer","zh":"農夫","ic":"🚜","a":"a","ph":"farmer_1","do":"grow vegetables","w2":[["I","我"],["want","想"],["to",""],["be","當"],["a","一位"],["farmer.","農夫"]],"w3":[["I","我"],["want","想"],["to",""],["grow","種"],["vegetables.","蔬菜"]],"z2":"我 想要 當 一位 農夫。","z3":"我 想要 種 蔬菜。"}]};
+/* 🌟 我 的 夢想：25 題 闖關 前 的「📖 職業 單字 秒懂 動畫」（2026-12-19 第一百三十三次）
+   老師 原話：「學生背完短文，立刻進行 25 題闖關，學生很多單字都不會。請以秒懂動畫幫助學生學會這和自己短文與25 題闖關相關的職業單字、職業句子，再做 25 題闖關動畫。」
+   做法：包住 lesson 引擎 的 goG()。第 1 次（G.rn ≦ 1）、不是 ⚡ 現場任務（網址 沒有 live=）才 演。
+   只 教「這 一回 25 題 真的 會 考到 的 職業」＋自己 短文 的 職業（排 第一個 ⭐）。一個 職業 一頁：
+   照片 ➜ 單字（唸）➜ I want to be a／an X.（唸，唸到 哪 亮到 哪）➜ I want to ＋動作.（唸）➜ 唸完 才 解鎖〔▶ 下一個〕。
+   每 個 英文 字 正下方 ＝ 中文（🔒 第四節）；點 單字 ＝ 秒懂 頁（WPOP）。不 記 成績、不 送 任何 伺服器。
+   資料：window.DW133 ＝ { PRE, J:[{en,zh,ic,ph,do,w2:[[e,z]…],w3:[[e,z]…],z2,z3}] }（dream/_build.js 放）。量測 旗標：__DRNOWARM ＝ 不 演。 */
+(function () {
+  var W = window.DW133; if (!W || typeof window.goG !== 'function') return;
+  var orig = window.goG, box = null, L = [], k = 0, paused = false, run = 0, MAX = 14;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function myJob() { try { var id = (typeof SCID !== 'undefined' && SCID) || ''; if (!id) return ''; var m = JSON.parse(localStorage.getItem('drmy:' + id) || 'null'); return m && m.j ? m.j : ''; } catch (e) { return ''; } }
+  /* 這 一回 會 考到 哪 幾 個 職業（照 出題 順序）*/
+  function pick() { var seen = {}, out = [], mine = myJob(), i, n;
+    function add(n, me) { if (n < 0 || seen[n]) return; seen[n] = 1; out.push({ j: W.J[n], me: me }); }
+    if (mine) for (n = 0; n < W.J.length; n++) if (W.J[n].en === mine) add(n, 1);
+    try { for (i = 0; i < G.Q.length; i++) { var x = G.Q[i], q = QB[x[0]][x[1]], fe = (q && (q.fe || (q.dec && q.dec.en))) || ''; fe = String(fe).replace(/[’]/g, "'");
+      for (n = 0; n < W.J.length; n++) { var j = W.J[n]; if (fe === 'I want to be ' + j.a + ' ' + j.en + '.' || fe.indexOf('I want to ' + j.do + '.') === 0 || fe.indexOf('I want to ' + j.do + ' ') === 0) { add(n, 0); break; } } } } catch (e) {}
+    return out.slice(0, MAX); }
+  function cols(ws, id) { var h = '<div class="dwsen" id="' + id + '">'; for (var i = 0; i < ws.length; i++) h += '<span class="dwc"><b>' + esc(ws[i][0]) + '</b><i>' + (ws[i][1] ? esc(ws[i][1]) : '&nbsp;') + '</i></span>'; return h + '</div>'; }
+  function lit(id, f) { var c = box.querySelectorAll('#' + id + ' .dwc'), n = Math.min(c.length - 1, Math.floor(f * c.length)); for (var i = 0; i < c.length; i++) c[i].classList.toggle('on', i === n && f < .999); }
+  function draw() { var o = L[k], j = o.j, dots = '';
+    for (var i = 0; i < L.length; i++) dots += '<i class="' + (i < k ? 'dn' : i === k ? 'now' : '') + '"></i>';
+    box.innerHTML = '<div class="dwtop"><span class="dwtt">📖 闖關 前，先 學會 這 ' + L.length + ' 個 職業</span><span class="dwpg" id="dwpg">' + (k + 1) + '／' + L.length + '</span></div><div class="dwdots">' + dots + '</div>' +
+      '<div class="dwmain"><div class="dwL"><img class="dwph" src="' + W.PRE + 'ph/' + j.ph + '_w.jpg" alt="">' + (o.me ? '<div class="dwme">⭐ 你 的 夢想</div>' : '') + '</div>' +
+      '<div class="dwR"><button type="button" class="dwword" id="dwword"><b>' + esc(j.en) + '</b><i>' + esc(j.zh) + '</i><em>🔍</em></button>' +
+      '<div class="dwcard" id="dwc2"><div class="dwlab">① 我 想 當…</div>' + cols(j.w2, 'dws2') + '<div class="dwzh">' + esc(j.z2) + '</div></div>' +
+      '<div class="dwcard" id="dwc3"><div class="dwlab">② 我 想 做…</div>' + cols(j.w3, 'dws3') + '<div class="dwzh">' + esc(j.z3) + '</div></div></div></div>' +
+      '<div class="dwbar"><button type="button" class="dwb2" id="dwpause">⏸ 暫停</button><button type="button" class="dwb2" id="dwagain">🔊 再 聽 一次</button><button type="button" class="dwgo" id="dwnext" disabled>🔒 聽完 才 能 按</button></div>';
+    box.querySelector('#dwword').onclick = function () { stop(); if (typeof window.WPOP === 'function') window.WPOP(j.en, j.zh, j.ic); else say1(j.en); };
+    box.querySelector('#dwpause').onclick = function () { paused = !paused; this.textContent = paused ? '▶ 繼續' : '⏸ 暫停'; if (paused) stop(); else play(); };
+    box.querySelector('#dwagain').onclick = function () { paused = false; box.querySelector('#dwpause').textContent = '⏸ 暫停'; play(); };
+    box.querySelector('#dwnext').onclick = function () { if (this.disabled) return; stop(); if (k + 1 < L.length) { k++; draw(); play(); } else fin(); };
+    box.scrollTop = 0; }
+  function stop() { run++; try { hush(); } catch (e) {} }
+  function say1(t, done, onT) { try { say(t, '', done, onT); } catch (e) { if (done) setTimeout(done, 300); } }
+  function step(id) { var a = ['dwword', 'dwc2', 'dwc3']; for (var i = 0; i < a.length; i++) { var e = box.querySelector('#' + a[i]); if (e) { e.classList.toggle('cur', a[i] === id); if (a[i] === id) e.classList.add('in'); } } }
+  function play() { var my = ++run, j = L[k].j, gap = window.__L34FAST ? 10 : 500; try { hush(); } catch (e) {}
+    function ok() { return my === run && !paused && box; }
+    step('dwword');
+    say1(j.en, function () { if (!ok()) return; setTimeout(function () { if (!ok()) return; step('dwc2');
+      say1('I want to be ' + j.a + ' ' + j.en + '.', function () { if (!ok()) return; lit('dws2', 1); setTimeout(function () { if (!ok()) return; step('dwc3');
+        say1('I want to ' + j.do + '.', function () { if (!ok()) return; lit('dws3', 1); step(''); unlock(); }, function (f) { if (ok()) lit('dws3', f); }); }, gap); }, function (f) { if (ok()) lit('dws2', f); }); }, gap); }); }
+  function unlock() { var b = box && box.querySelector('#dwnext'); if (!b) return; L[k].ok = 1; b.disabled = false; b.classList.add('rdy'); b.textContent = k + 1 < L.length ? '▶ 下一個 職業' : '🎮 開始 25 題 闖關 ▶'; }
+  function fin() { stop(); if (box && box.parentNode) box.parentNode.removeChild(box); box = null; document.body.classList.remove('dwon'); orig(); }
+  function start() { L = pick(); if (!L.length) { orig(); return; }
+    k = 0; paused = false; box = document.createElement('div'); box.id = 'dw133'; document.body.appendChild(box); document.body.classList.add('dwon'); draw(); play(); }
+  window.goG = function () { var live = /[?&]live=/.test(location.search), rn = (typeof G !== 'undefined' && G && G.rn) || 1;
+    if (window.__DRNOWARM || live || rn > 1) { orig(); return; } start(); };
+  window.DW133API = { list: function () { return L.map(function (o) { return o.j.en; }); } };
 })();
 </script></body></html>

@@ -35,7 +35,7 @@ function gateFn(DB, LOCK) {
     document.body.appendChild(d); setInterval(function () { var a = document.querySelectorAll('audio'); for (var i = 0; i < a.length; i++) try { a[i].pause(); } catch (e) {} }, 400); }
   if (!s0.op) { if (document.body) lock(); else document.addEventListener('DOMContentLoaded', lock); }
   /* 第一百三十三次：開 了 前後測 的 班、這 台 還 沒 做 前測 ➜ 直接 打開 寫 短文／看懂 短文 ＝ 回 任務 地圖（地圖 會 帶 去 前測；換 平板 地圖 會 問 Firebase）*/
-  else if (s0.op.pp && s0.id && !/test\.html/.test(location.pathname) && !ls('drt:pre:' + s0.id) && !window.__DRNOPRE) { location.replace(lob); return; }
+  else if (s0.op.pp && s0.id && !/(test|wall)\.html/.test(location.pathname) && !ls('drt:pre:' + s0.id) && !window.__DRNOPRE) { location.replace(lob); return; }
   if (s0.cls) refresh(function (ch) { if (!ch) return; var n = val(conf()[s0.cls]); if (JSON.stringify(n) !== JSON.stringify(s0.op)) location.reload(); });
 }
 /* 第一百三十三次（老師：嚴禁 出現「戰神之路」的 入口）：夢想 每 一頁 都 藏（登入 列、做完 一次 的 最後 一幕）*/

@@ -103,7 +103,7 @@ function sendSet(key, label, sc, sec) { try { if (typeof scQAdd === 'function' &
   for (var i = 0; i < 20; i++) qs.push([i < ok ? 1 : 0, 0, Math.round(sec / 20), 0, i < ok ? 1 : 0, i]); scQAdd({ id: SCID, set: 'g' + g + 'gm_dr-' + key, name: '🌟 ' + (g === 4 ? '四' : '三') + '年級 我 的 夢想｜' + label, m: 'g', qs: qs, raw: sc, fix: 0, mp: 0, mw: 0, sec: Math.round(sec), src: SCSRC, dev: SCDEV, u: SCID + key + Date.now().toString(36), t: Date.now() }); if (typeof scFlush === 'function') scFlush(); } } catch (e) {} }
 function sendScore(sc) { if (ST.sent) return; ST.sent = 1; var sec = 0; for (var n = 0; n < NL; n++) sec += Math.max(0, (ST.t1[n] || 0) - (ST.t0[n] || 0)) / 1000; sendSet('st', '寫 短文', sc, sec); if (ST.sp != null) sendSet('sp', '🎤 錄音', ST.sp, 60); }
 function saveMy() { var id = myId(), now = Date.now(); if (!id) return; var n = +(lsG('drstn:' + id) || 0) + 1;
-  var my = { t: now, g: G, nm: ST.nm, j: ST.j.en, p: ST.j.pl.indexOf(ST.p), c: ST.c ? ST.c[0] : '', ty: ST.ty, sp: ST.sp, n: n, md: MD };
+  var my = { t: now, g: G, nm: ST.nm, j: ST.j.en, p: ST.j.pl.indexOf(ST.p), c: ST.c ? ST.c[0] : '', ty: ST.ty, sp: ST.sp, n: n, md: MD, sd: SEED };
   lsS('drst:' + id, String(now)); lsS('drstn:' + id, String(n)); lsS('drmy:' + id, JSON.stringify(my)); var a = done2(); if (a.indexOf(id) < 0) { a.push(id); ssS('dr2', JSON.stringify(a)); }
   if ((TCH || TRIAL) && !window.__DRSAVE) return;   /* 老師 自己 試 ＝ 不 寫進 Firebase */
   try { if (window.LDB && LDB.on()) { var d = JSON.parse(JSON.stringify(my)); d.s = [0, 1, 2].map(function (k) { return sent(k, ST); }); d.sps = RC.best.map(function (b) { return b ? [b.tot, b.pron, b.inton] : null; }); d.miss = ST.miss;
@@ -114,9 +114,12 @@ function fxGo() { hush(); $('#lines').innerHTML = ''; $('#fxw').classList.add('o
   [].forEach.call(document.querySelectorAll('#fxl button'), function (b) { b.onclick = function () { fxPlay(+b.getAttribute('data-k')); }; });
   var two = MD === 2 && done2().length < 2;
   $('#sbar').innerHTML = '<span class="res" style="background:rgba(0,0,0,.6);border-radius:16px;padding:6px 14px">🪄 ⌨️ 打字 ' + (ST.ty == null ? sc : ST.ty) + ' 分' + (ST.sp != null ? '＋🎤 錄音 ' + ST.sp + ' 分' : '') + ' ➜ 解鎖 ' + un + ' 種 特效（分數 愈 高 愈 多）</span>' +
-    (two ? '<button class="pri" id="bTwo">👥 換 第二位 同學 ▶</button>' : '<button class="pri" id="bOut">🗺 回 任務 地圖 ➜ 🔓 下一個 任務</button>') + '<button id="bAgain">🎬 再 看 一次</button>';
-  $('#bAgain').onclick = reveal; if ($('#bOut')) $('#bOut').onclick = function () { location.href = lobby(); }; if ($('#bTwo')) $('#bTwo').onclick = handoff;
+    (two ? '<button class="pri" id="bTwo">👥 換 第二位 同學 ▶</button>' : '<button class="pri" id="bOut">🖼 把 特效 留 在 作品牆 ➜ 看 同學 的 夢想、給 ❤</button>') + '<button id="bAgain">🎬 再 看 一次</button>';
+  $('#bAgain').onclick = reveal; if ($('#bOut')) $('#bOut').onclick = function () { location.href = 'wall.html?g=' + G; }; if ($('#bTwo')) $('#bTwo').onclick = handoff;
   fxPlay(Math.max(0, un - 1)); }
+/* 第一百三十三次：學生 最後 選 的 特效 記 下來（🖼 作品牆 重播 同 一個）*/
+var fxPlay0 = fxPlay; fxPlay = function (k) { fxPlay0(k); try { var id = myId(), m = JSON.parse(lsG('drmy:' + id) || 'null'); if (id && m && m.fx !== k) { m.fx = k; lsS('drmy:' + id, JSON.stringify(m));
+  if (!((TCH || TRIAL) && !window.__DRSAVE) && window.LDB && LDB.on() && m.t) LDB.patch('rooms/9' + id.slice(0, 3) + '/drd/' + id + '/' + m.t.toString(36), { fx: k }); } } catch (e) {} };
 /* ── 👥 換 第二位 ── */
 function handoff() { stopShow(); var first = myId(); ST.nm = ''; ST.j = null; ST.p = null; ST.c = null; ST.lk = null; ST.sent = 0; ST.sp = null; ST.ty = null; ST.step = 0; RC.best = [null, null, null]; RC.aud = [null, null, null]; lsS('drrun', null); lsS('drpre', null);
   try { if (typeof scOut === 'function') scOut(); if (typeof scBar === 'function') scBar(); } catch (e) {}

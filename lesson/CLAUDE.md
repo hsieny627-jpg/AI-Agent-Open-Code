@@ -1,5 +1,10 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
+## 2026-12-19 第一百三十三次（老師 Q7 乙：park、short 中間的 r 也唸 ㄦ）
+- `_wpop.js` `auCols`：一欄只有 r（`s_r`）、前一個聲音是母音、後一個聲音不是母音 ➜ 換成老師錄的 `s_rr`（ㄦ）。very、dream、three（r 後面是母音）照舊 ㄖㄨ。字尾 r 照第一百三十二次。
+- 改完 `node lesson/_wpop_swap.js`＋重 build g3l34、g3l34/teach、g4l34、g4l34/teach。量測 `node lesson/_verify_132.js`（993，多 park、short、very、dream、three）、`_verify_wpclash.js`、`_verify_109.js`。
+- `lesson/_verify.js` 多 `window.__DRNOWARM = 1`（夢想 25 題前的職業動畫，量測不演）。
+
 ## 2026-12-19 第一百三十二次（先讀）— 計畫 `review2/2026-12-19_第一百三十二次_計畫.md`
 | 項目 | 做法 |
 |---|---|

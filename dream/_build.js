@@ -139,7 +139,9 @@ function build(g) {
   /* 2026-12-17 第一百二十四次：🗺 任務 地圖（_map124.js）＋一班 一班 開 的 鎖（_gate.js，大廳 不 鎖，只 提供 DRG）；登入 不用 密碼（SCNOPW，跟 Review 2 一樣）*/
   if (h.indexOf('</body>') < 0 || h.indexOf('</head>') < 0) throw new Error('大廳 版面 改了');
   h = h.replace('</head>', () => '<script>window.SCNOPW=1</script>' + (/live\/fb\.js/.test(h) ? '' : '<script src="' + pre + '../live/fb.js"></script>') + require('./_gate.js').tag(0) + '</head>');
-  h = h.replace('</body>', () => '<script>window.DRMAP=' + J({ PRE: pre, G: g }) + ';\n' + fs.readFileSync(path.join(__dirname, '_map124.js'), 'utf8') + '</script></body>');
+  h = h.replace('</body>', () => '<script>window.DRMAP=' + J({ PRE: pre, G: g }) + ';\n' + fs.readFileSync(path.join(__dirname, '_map124.js'), 'utf8') + '</script>' +
+    /* 2026-12-19 第一百三十三次：25 題 闖關 前 的 📖 職業 單字 秒懂 動畫（_warm133.js）*/
+    '<style id="dw133css">' + fs.readFileSync(path.join(__dirname, '_warm133.css'), 'utf8') + '</style><script>window.DW133=' + J({ PRE: pre, J: D.JOBS.map(j => { const w = r => { const a = r.t.filter(x => x.e).map(x => [x.e, x.z || '']); a[a.length - 1][0] += '.'; return a; }; return { en: j.en, zh: j.zh, ic: j.ic, a: j.a, ph: j.ph[0], do: j.do, w2: w(r2(j)), w3: w(r3(j)), z2: D.z2(j), z3: z3s(j) }; }) }) + ';\n' + fs.readFileSync(path.join(__dirname, '_warm133.js'), 'utf8') + '</script></body>');
   fs.writeFileSync(ip, h);
   console.log('dream g' + g + ' ok：動畫 ' + S.length + ' 頁（學生 ' + STU.length + '）、題庫 ' + Object.keys(Q).map(k => k + Q[k].length).join(' ') + '、語音 ' + r.say);
 }
@@ -147,4 +149,5 @@ build(4); build(3);
 require('./_write_build.js');
 require('./_how_build.js');
 require('./_teacher_build.js');
+require('./_wall_build.js');
 require('./_result_build.js');   /* 2026-12-18 第一百二十八次：📊 結果 頁 */

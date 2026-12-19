@@ -16,7 +16,7 @@ const prog = m => { if (process.env.LOG) require('fs').appendFileSync(process.en
     const p = await b.newPage({ viewport: { width: W, height: H } });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.route('**/*', r => /googleapis|gstatic|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
-    await p.addInitScript(() => { window.__L34FAST = 1; window.__SCORE_TEST_OFF = 1; window.__L34REC = []; });   /* 量測 絕對 不 送 真的 成績 */
+    await p.addInitScript(() => { window.__L34FAST = 1; window.__DRNOWARM = 1; window.__SCORE_TEST_OFF = 1; window.__L34REC = []; });   /* 量測 絕對 不 送 真的 成績 */
     await p.goto('file://' + dir + '/index.html'); await p.waitForTimeout(300);
     const info = await p.evaluate(() => ({ sc: SC.length, stu: STU.length, qb: Object.keys(QB).map(k => [k, QB[k].length]) }));
     /* 量 一頁 動畫 */

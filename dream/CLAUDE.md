@@ -1,6 +1,20 @@
 # dream/ — 🌟 我 的 夢想 My Dream（規格）
 
 
+## 2026-12-19 第一百三十三次（先讀）— 計畫 `review2/2026-12-19_第一百三十三次_計畫.md`
+| 項目 | 做法 |
+|---|---|
+| 打完一句立刻錄一句（老師）| `_write_build.js` 打對 ➜ `afterLine(n)`；`_write124.js` `recOne(n)`（錄第 n 句）➜ `recNext(n)`（打下一句／`recEnd()`）。做一半存 `drrun`（rec 階段 ＝ 接著錄 `RC.i`）|
+| 🏅 背：先聽 2 次才能錄（老師）| `recUI` 的 `o.hide`：`p0()`〔🔊 聽第 N 次〕`#rhear`＋`#rhc` 兩格 ✔＋鎖住的 `#rb.rlock` ➜ 聽滿 2 次才 `p3()`。英文照舊藏著（AI 的判斷）|
+| 沒有「戰神之路」入口（老師）| `_gate.js` `tag()` 每一頁放 `<style id="drnorpg">[data-rpg],.scH,.shgo{display:none!important}` |
+| 老師電腦登入學生號碼 ＝ 學生樣子 | `_gate.js`：`tpc()` ＝ 這台登入過老師看板；`tch()` ＝ `tpc()` 而且沒有登入學生號碼。那一班沒開 ➜ 用「試」的設定（`op.trial=1`，不寫 Firebase；前後測預設關）|
+| 沒做前測直接開寫短文／看懂短文 ＝ 回任務地圖 | `_gate.js` 鎖頁最後一段（`drt:pre:號碼`；test.html、wall.html 不擋；量測 `__DRNOPRE`）|
+| 📖 25 題前的職業秒懂動畫（老師第 4 點）| `_warm133.js`＋`_warm133.css`（`_build.js` 放進兩個大廳，資料 `window.DW133`）：包住 `goG()`；`G.rn>1`、網址有 `live=`、`__DRNOWARM` ＝ 不演。只教這一回 `G.Q` 會考的職業（比對 `fe`）＋自己短文的職業（`drmy:號碼`）排第一，最多 14 個。聲音用 25 題原本的語音（單字、`I want to be …`、`I want to ＋do.`），沒有新語音 |
+| 🖼 夢想作品牆 `wall.html?g=4｜3`（老師第 6 點＋Q4 甲 至少 3 個 ❤）| `_wall_build.js`：讀 `rooms/9班/drd`（每人最新一篇）、愛心 `rooms/9班/drh/作者/給的人`；⭐ 我的夢想卡（`drmy` 多存 `sd` 照片種子、`fx` 最後選的特效；`_write124.js` 包住 `fxPlay`）；給滿 `min(3, 同學作品數)` ➜ `drwl:號碼` ➜〔回任務地圖〕。不寫班級、號碼。老師預覽 `?cls=402`。量測資料 `window.__DRWALL` |
+| 任務地圖 | `_map124.js` `steps()` 多 `wl`（寫 ➜ **作品牆** ➜ 背 ➜ 25 題）；寫完最後一顆按鈕 `#bOut` ➜ `wall.html` |
+| 量測 | `node dream/_verify_124.js`、`_verify_133.js`、`_verify_warm133.js`、`_verify_wall133.js`；舊量測加 `__DRNOWARM`（`dream/_verify.js`、`lesson/_verify.js`）|
+| ⚠ 前後測頁 | 改了 `_gate.js` 要另外跑 `node dream/_test_build.js`（`_build.js` 不會重建 test.html）|
+
 ## 2026-12-19 第一百三十一次（先讀）— 計畫 `review2/2026-12-19_第一百三十一次_計畫.md`
 | 項目 | 做法 |
 |---|---|

@@ -13,11 +13,12 @@
   var mic = function () { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); } catch (e) { return false; } };
   function st(id) { var s = {}; if (!id) return s;
     s.st = !!ls('drst:' + id); s.pre = !!ls('drt:pre:' + id); s.how = ls('drhow_seen') === '1' || s.st;
-    s.rc = !!j('drrc:' + id).d1 || !!ls('drm_skip:' + id) || !mic(); s.x25 = !!ls('drx:' + id); s.post = !!ls('drt:post:' + id); s.adv = +(ls('drstn:' + id) || 0) >= 2; return s; }
+    s.rc = !!j('drrc:' + id).d1 || !!ls('drm_skip:' + id) || !mic(); s.wl = !!ls('drwl:' + id); s.x25 = !!ls('drx:' + id); s.post = !!ls('drt:post:' + id); s.adv = +(ls('drstn:' + id) || 0) >= 2; return s; }
   function steps(id, pp) { var L = [], g = '?g=' + G;
     if (pp) L.push({ k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測＋問卷', s: '先 看看 我 會 多少（約 6 分鐘）', go: PRE + 'test.html?f=pre&g=' + G + '&back=2&ids=' + id });
     L.push({ k: 'how', w: '看懂 三句 的 意思：我 是 誰、想 當 什麼、想 在 哪裡 做 什麼', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 三句', go: PRE + 'how.html' + g });
     L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；錄音 唸 清楚', ic: '✍️', t: '寫 我 的 夢想 短文', s: '打字＋🎤 錄音 ➜ 🎬 夢想 電影', go: PRE + 'write.html' + g });
+    L.push({ k: 'wl', w: '看 同學 想 當 什麼；喜歡 就 給 ❤（至少 3 位）', ic: '🖼', t: '作品牆：給 ❤', s: '你 的 夢想 卡 留 在 這裡；看 同學 的、給 3 個 ❤', go: PRE + 'wall.html' + g });
     L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 三句', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: PRE + 'write.html' + g + '&rc=1', skip: 1 });
     L.push({ k: 'x25', w: 'a 還是 an、want to be、在 哪裡、在 哪 一國', ic: '🎮', t: '複習＋25 題', s: '25 題 闖關', go: '#g' });
     if (pp) L.push({ k: 'post', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: PRE + 'test.html?f=post&g=' + G + '&back=2&ids=' + id });
@@ -67,7 +68,7 @@
     var L = steps(id || '00000', op.pp), s = st(id), c = id ? cur(L, s) : 0, two = op.m === 2;
     if (!T) h += top;
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '（老師 預覽）') + '</small></div><div class="mrow">';
-    for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], re = /^(how|st|rc|x25)$/.test(L[i].k), cls = d ? 'dn' + (T || re ? ' open' : '') : (i === c && id && !T ? 'now' : (T ? 'open' : ''));
+    for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], re = /^(how|st|wl|rc|x25)$/.test(L[i].k), cls = d ? 'dn' + (T || re ? ' open' : '') : (i === c && id && !T ? 'now' : (T ? 'open' : ''));
       h += (i ? '<span class="mar">➜</span>' : '') + '<div class="mst ' + cls + '" data-mk="' + L[i].k + '"><span class="n">' + (d ? '✔' : (cls ? i + 1 : '🔒')) + '</span><span class="i">' + L[i].ic + '</span><span class="t">' + L[i].t + '</span></div>'; }
     h += '</div><div class="mgo">';
     if (T) h += '<div class="sb">👩‍🏫 老師 預覽：點 任何 一格 都 打得開（學生 要 照 順序）。</div>';
