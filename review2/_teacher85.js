@@ -8,7 +8,7 @@ function lines(c) { var b = c.sx === 'b'; return ['About My ' + cap(c.pet), 'My 
 function clsUI() { $('cls').innerHTML = CL.map(function (c) { return '<button class="' + (c === CLS ? 'on' : '') + '" onclick="pick(\'' + c + '\')">' + c + '</button>'; }).join(''); }
 function pick(c) { CLS = c; localStorage.setItem('r2tcls', c); clsUI(); load(); }
 /* 2026-12-10 第九十五次 老師（永久）：🌙 課後 時間 ＝ 週一、二、四 16:00～隔天 08:00；週三 12:40～隔天 08:00；週五 12:40～下週一 08:00（每 一班 一樣）。照 完成 的 時間 重新 算（舊 紀錄 也 一樣）*/
-function r2Home(t) { var d = new Date((+t || 0) + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; return m >= (wd === 3 || wd === 5 ? 760 : 960); }
+function r2Home(t, id) { var d = new Date((+t || 0) + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; if (wd === 2 && String(id).slice(0, 3) === '400') return m >= 1050;   /* 第一百三十一次：課後班 400 星期二 16:10～17:30 ＝ 在 學校 */ return m >= (wd === 3 || wd === 5 ? 760 : 960); }
 function nm(id) { return NM[id] ? ' ' + esc(NM[id]) : ''; }
 /* 姓名：老師看板 在 這 台 電腦 登入 過 ＝ 自動（sessionStorage tpw／localStorage tpw7）*/
 function savedPw() { try { var p = sessionStorage.getItem('tpw'); if (p) return p; var o = JSON.parse(localStorage.getItem('tpw7') || 'null'); if (o && o.p && o.x > Date.now()) return o.p; } catch (e) {} return ''; }
@@ -20,7 +20,7 @@ function load() { if (STOP) STOP.forEach(function (f) { f(); }); W = {}; DD = {}
   STOP = [LDB.poll('rooms/9' + CLS + '/r2', 20000, function (v) { W = v || {}; g1 = 1; if (g2) paint(); }), LDB.poll('rooms/9' + CLS + '/r2d', 20000, function (v) { DD = v || {}; g2 = 1; if (g1) paint(); })]; }
 /* 每 個 人：全部 作品、全部 細節（照 時間）*/
 function person(id) { var ws = Object.keys(W).filter(function (k) { return (W[k].m || []).indexOf(id) >= 0; }).map(function (k) { return W[k]; }).sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
-  var ds = Object.keys(DD[id] || {}).map(function (k) { return DD[id][k]; }).sort(function (a, b) { return (b.t || 0) - (a.t || 0); }); return { ws: ws, ds: ds, d: ds[0] || null, home: ds.filter(function (d) { return r2Home(d.t); }) }; }
+  var ds = Object.keys(DD[id] || {}).map(function (k) { return DD[id][k]; }).sort(function (a, b) { return (b.t || 0) - (a.t || 0); }); return { ws: ws, ds: ds, d: ds[0] || null, home: ds.filter(function (d) { d._h = r2Home(d.t, id); return d._h; }) }; }
 function cls(v) { return v == null ? '' : v >= 85 ? 'g' : v >= 70 ? 'y' : 'rd'; }
 function paint() { var ids = {}, i; for (i = 1; i <= 30; i++) ids[CLS + (i < 10 ? '0' : '') + i] = 1; Object.keys(DD).forEach(function (id) { ids[id] = 1; }); Object.keys(W).forEach(function (k) { (W[k].m || []).forEach(function (id) { ids[id] = 1; }); });
   var L = Object.keys(ids).filter(function (id) { return id.slice(0, 3) === CLS; }).sort(), P = {}, done = 0, homeL = [], ty = [], sp = [], ok = 0;
@@ -62,7 +62,7 @@ function open1(id) { var p = person(id), d = p.d, w = p.ws[0], h = '<h2>' + esc(
   if (!w && !d) { h += '<div class="q">還 沒有 完成 Review 2 作品。</div>'; $('dd').innerHTML = h; $('ov').classList.add('on'); return; }
   h += '<div class="two"><div>' + photo(w) + '</div><div><div class="sent">' + (w ? lines(w.c).map(function (s, i) { return i ? esc(s) : '<b>' + esc(s) + '</b>'; }).join('<br>') : '') + '</div>' +
     '<div class="q">🤖 小老師 ' + (w && w.ai != null ? w.ai : '—') + ' 分　🪄 特效：' + fxName(w && w.fx) + '　⏱ ' + (d ? Math.round((d.sec || 0) / 60) + ' 分鐘' : '—') + '<br>' +
-    p.ds.map(function (x) { return '<span class="tag ' + (r2Home(x.t) ? 'h' : 'c') + '">' + (r2Home(x.t) ? '🌙 課後' : '🏫 上課') + ' ' + new Date(x.t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + '</span>'; }).join('') + '</div></div></div>';
+    p.ds.map(function (x) { return '<span class="tag ' + (x._h ? 'h' : 'c') + '">' + (x._h ? '🌙 課後' : '🏫 上課') + ' ' + new Date(x.t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + '</span>'; }).join('') + '</div></div></div>';
   if (d) { h += '<h3>⌨️ 打字 ' + (d.ty.tot == null ? '—' : d.ty.tot) + ' 分（正確 80%＋速度 20%）</h3><div class="q">' + tyQual(d.ty) + '</div><table><tr><th>句</th><th class="l">句子</th><th>分數</th><th>🎯 正確</th><th>⚡ 速度</th><th>秒</th><th>打錯</th><th>提醒</th></tr>' +
       (d.ty.ln || []).map(function (l) { return '<tr><td>' + l.n + '</td><td class="l">' + esc(l.en) + '</td><td class="' + cls(l.tot) + '">' + l.tot + '</td><td>' + l.acc + '</td><td>' + l.spd + '</td><td>' + (l.sec == null ? '—' : l.sec) + '</td><td>' + (l.miss || 0) + '</td><td class="l">' + Object.keys(l.h || {}).map(function (k) { return HN[k].split('（')[0] + '✕' + l.h[k]; }).join('、') + '</td></tr>'; }).join('') + '</table>';
     h += '<h3>🎤 發音＋語調 ' + (d.sp.tot == null ? '—' : d.sp.tot) + ' 分（12/17 起：發音 90%＋語調 10%；以前 80%＋20%）</h3><div class="q">' + spQual(d.sp) + '</div><table><tr><th>句</th><th class="l">句子</th><th>▶ 聽</th><th>總分</th><th>發音</th><th>語調</th><th class="l">不 清楚 的 字</th></tr>' +

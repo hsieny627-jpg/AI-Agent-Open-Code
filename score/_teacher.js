@@ -1843,7 +1843,7 @@ function paneH(){var g=HQ.g||F.g||3;HQ.g=g;var CC=SC.CLASSES[g]||[];if(CC.indexO
 /* 第一百零六次 老師 6：最認真 的 圖示 不再 用 💪 ➜ 自己 畫 的 金 獎牌＋星星（HON.EFF，老師 第 33 點 同意 的 努力獎）*/
 var EFI='<span class="effi">'+(window.HON?HON.EFF:'')+'</span>';
 var SCN={all:'🏫＋🏠 合計',inn:'🏫 在校',home:'🏠 在家'};
-function scRs(rs,sc){return sc==='all'?rs:rs.filter(function(r){var o=SC.offF(r.t);return sc==='home'?o:!o})}
+function scRs(rs,sc){return sc==='all'?rs:rs.filter(function(r){var o=SC.offF(r.t,r.cls);return sc==='home'?o:!o})}
 function r1x(v){return Math.round(v*10)/10}
 /* ══ 2026-12-16 第一百二十一次（老師：4 丙、加分 10%、「至少 90% 做到 才 加分」、要 最 簡易 秒懂）══
  * 最認真（0～100，只 算 非 上課 時段）＝ ⏱ 練習 時間 最多 60 分 ＋ 📅 練習 天數 最多 30 分 ＋ ⭐ 好習慣 加分 最多 10 分

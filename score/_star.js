@@ -23,7 +23,7 @@ function STARSRC() {
   S.stat = function (SC, rs) { var q = 0, ok = 0, n = 0, D = {};
     rs.forEach(function (r) {
       if (isQ(r)) { q += Math.max(0, r.n - (+r.fast || 0)); if (!((+r.fast || 0) * 2 > r.n)) { ok += r.ok; n += r.n; } }
-      if (SC.offF(r.t)) { var d = SC.day(r.t), x = D[d] || (D[d] = { q: 0, c: 0, s: 0 }); if (isQ(r)) x.q += Math.max(0, r.n - (+r.fast || 0)); if (r.m === 'l') x.c += +r.raw || 0; x.s += SC.secOf(r); } });
+      if (SC.offF(r.t, r.cls)) { var d = SC.day(r.t), x = D[d] || (D[d] = { q: 0, c: 0, s: 0 }); if (isQ(r)) x.q += Math.max(0, r.n - (+r.fast || 0)); if (r.m === 'l') x.c += +r.raw || 0; x.s += SC.secOf(r); } });
     var nd = Object.keys(D).filter(function (d) { var x = D[d]; return (x.q >= 10 || x.c >= 10) && x.s >= 300; }).length;
     return { q: q, acc: n ? Math.round(ok / n * 1000) / 10 : null, nd: nd }; };
   /* 一個 年級：每 一班 前 5 名＋班級 分數 */

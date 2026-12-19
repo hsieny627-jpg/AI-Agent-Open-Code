@@ -257,10 +257,11 @@ var SC = (function () {
      而且 A 👀 看完 才 按、B ✏️ 錯了 會 改 都 ≧ 90%（dili，開學 到 現在 全部 合起來）才 算；沒 做到 ＝ 時間 分數 0。
      全班 前 10% ＝ 全班 人數（名單＋有 成績 的 人）✕ 10% 無條件 進位 那 一名 的 時間（30 人 ＝ 第 3 名）。正確率 ＝ 每 一組 最近 一次 的 平均（跟 個人 頁 一樣）。
      只 有 老師看板 用（伺服器 沒用到 ➜ 不用 重新 部署）*/
-  function offF(t) { var d = new Date((+t || 0) + TZ), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes();
-    if (wd === 0 || wd === 6) return true; return m < 480 || m >= (wd === 3 || wd === 5 ? 760 : 960); }
+  /* 2026-12-19 第一百三十一次（老師 更正，從 以前 到 以後 都 一樣）：課後班 400 ＝ 每週二 16:10～17:30 在 學校 上課 ➜ 400 班 星期二 到 17:30 才 算 非 上課 時間 */
+  function offF(t, cls) { var d = new Date((+t || 0) + TZ), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+    if (wd === 0 || wd === 6) return true; if (wd === 2 && String(cls) === '400') return m < 480 || m >= 1050; return m < 480 || m >= (wd === 3 || wd === 5 ? 760 : 960); }
   function favg(rs, ids) { var by = {}; ids.forEach(function (id) { by[id] = { sec: 0, rs: [] }; });
-    rs.forEach(function (r) { var p = by[r.id]; if (!p) return; p.rs.push(r); if (offF(r.t)) p.sec += secOf(r); });
+    rs.forEach(function (r) { var p = by[r.id]; if (!p) return; p.rs.push(r); if (offF(r.t, r.cls)) p.sec += secOf(r); });
     var L = ids.map(function (id) { var p = by[id], st = students(p.rs)[0] || {}, d = dili(st);
       return { id: id, acc: st.acc == null ? null : st.acc, sec: Math.round(p.sec), ok: d.ok, a: d.a, b: d.b, q: d.q, n: p.rs.length }; });
     var T = L.filter(function (x) { return x.ok && x.sec > 0; }).map(function (x) { return x.sec; }).sort(function (a, b) { return b - a; });
