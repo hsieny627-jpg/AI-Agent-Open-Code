@@ -42,7 +42,7 @@
     if (!REC.supported()) { recNo('這 台 平板 不能 錄音'); return; } recLine(); }
   function where(o) { var n = function (x) { return '第 ' + x + ' 句'; };
     if (o.stg === 'type') return '⌨️ 打字 打到 <b>' + n((+o.li || 0) + 1) + '</b>';
-    if (o.stg === 'rec') return '⌨️ 7 句 都 打好 了 ✅<br>🎤 錄音 錄到 <b>' + n(+o.rl || 1) + '</b>' + (+o.mode === 2 ? '（兩個 人 都 要 錄 6 句）' : '');
+    if (o.stg === 'rec') return window.IL133 ? '⌨️ 打到 <b>' + n(+o.li || 1) + '</b> ✅<br>🎤 接著 錄 <b>' + n(+o.li || 1) + '</b>' : '⌨️ 7 句 都 打好 了 ✅<br>🎤 錄音 錄到 <b>' + n(+o.rl || 1) + '</b>' + (+o.mode === 2 ? '（兩個 人 都 要 錄 6 句）' : '');
     return '⌨️ 打字 ✅　🎤 錄音 ✅<br>🎨 只 差 畫 寵物 圖！'; }
   function ask(o, go, fresh) { var d = document.createElement('div'); d.id = 'r2res';
     d.setAttribute('style', 'position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center');

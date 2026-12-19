@@ -3,7 +3,8 @@
  * 每 個 build 最後 都 會 呼叫（require），也 可以 單獨 跑：node review2/_andika.js */
 const fs = require('fs'), path = require('path');
 const TAG = '<style id="r2andika">@font-face{font-family:Andika;src:url(%F%/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(%F%/andika-700.woff2) format("woff2");font-weight:700 900}' +
-  'html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}</style>';
+  'html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}' +
+  /* 2026-12-19 第一百三十三次（老師：Review 2 嚴禁 出現「戰神之路」的 入口）*/ '[data-rpg],.scH,.shgo{display:none!important}</style>';
 /* 2026-12-13 第一百一十四次 老師（甲）：Review 2 先 隱藏，學生 全部 看不到。
  * R2HIDE = 1 ＝ 學生 打開 任何 Review 2 頁 只 看到「🔒 老師 還沒 開放」；
  * 老師 專用（teacher.html、result.html、qr.html）不 鎖；在 這台 電腦 登入 過 老師看板（localStorage t25ok，30 天）也 打得開。

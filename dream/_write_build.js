@@ -81,8 +81,10 @@ button.go{display:block;margin:18px auto 0;background:linear-gradient(#FFE27A,#F
 .rsteps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.rsteps span{background:#2A3A6E;color:#B8C6F0;border-radius:30px;padding:6px 16px;font-size:21px;font-weight:800}.rsteps span.on{background:#FFD24A;color:#3A2600}.rsteps span.ok{background:#39D98A;color:#08301A}
 .ch.hi{outline:5px solid #FF9800;transform:scale(1.08);transition:transform .15s}.lvl{width:min(100%,520px);height:22px;border-radius:11px;background:#2A3A6E;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:#39D98A;transition:width .08s}
 .rsc{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}.rsc .tot{font-size:clamp(54px,9vh,88px);font-weight:900;color:#9BF5B8;line-height:1}.rsc .pt{background:#14204A;border:2px solid #4C5FA8;border-radius:16px;padding:6px 16px;font-size:22px;font-weight:800}
+.rhc{display:flex;gap:14px;justify-content:center}.rhc i{font-style:normal;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:#2A3A6E;border:3px solid #4C5FA5}.rhc i.ok{background:#39D98A;border-color:#39D98A;color:#08301A;font-weight:900}.bigb.rlock,.bigb.rlock:disabled{min-height:72px;font-size:clamp(22px,3vh,28px);background:#2A3A6E;color:#B8C6F0;opacity:1}
 .rp{display:flex;gap:8px;justify-content:center}.rp i{font-style:normal;min-width:64px;text-align:center;border-radius:14px;background:#2A3A6E;padding:6px 10px;font-size:22px;font-weight:900}.rp i.ok{background:#39D98A;color:#08301A}.rp i.on{background:#FFD24A;color:#3A2600}
-.rcph{width:min(70vw,420px);aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:5px solid #FFD54A}.rcz{font-size:clamp(26px,4vh,38px);font-weight:900;background:#FFF8E1;color:#2A1A00;border-radius:20px;padding:8px 20px}.rce{font:700 clamp(28px,4.4vh,42px) Andika,sans-serif;color:#fff;min-height:1.4em}
+.rrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.cen.rcc{gap:10px;padding-top:2px}.rcrow{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%}.rccol{display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}.rcph.sm{width:min(36vw,170px)}@media(max-height:900px) and (orientation:landscape){.cen.rcc .rp{display:none}.cen.rcc .bigb{min-height:84px}}
+.rcph{width:min(40vw,260px);aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:5px solid #FFD54A}.rcz{font-size:clamp(26px,4vh,38px);font-weight:900;background:#FFF8E1;color:#2A1A00;border-radius:20px;padding:8px 20px}.rce{font:700 clamp(28px,4.4vh,42px) Andika,sans-serif;color:#fff;min-height:1.4em}
 .advb{background:#3A2E0A;border:3px solid #FFD54A;color:#FFE38A;border-radius:18px;padding:8px 18px;font-size:22px;font-weight:900;text-align:center;margin:0 auto 10px;max-width:900px}.card.used{opacity:.45}.card.used:after{content:"✔ 寫過 了";position:absolute;left:0;right:0;top:36%;background:rgba(0,0,0,.7);color:#fff;font-size:22px;font-weight:900;padding:6px}
 `;
 function page(title, body, js, extra) {
@@ -178,11 +180,12 @@ function show(id){['pick','type'].forEach(function(x){$('#'+x).classList.toggle(
 function lineGo(){var n=ST.line,t=sent(n,ST);$('#tAsk').innerHTML='⌨️ 第 '+(n+1)+' 句：照著 打 一模一樣 的 英文<small style="display:block;font-size:20px;color:#C9D6F0;font-weight:400">大寫、空格、’、句點 都 要 一樣</small>';
   $('#tProg').innerHTML=Array.apply(null,Array(NL)).map(function(x,i){return '<i class="'+(i<n?'ok':i===n?'on':'')+'"></i>'}).join('');
   $('#tTgt').innerHTML=chHTML(n,ST);var I=$('#tIn');I.value='';I.className='typ en';I.disabled=false;$('#tHint').textContent='';ST.t0[n]=0;setTimeout(function(){I.focus()},60);say(t)}
+var afterLine=function(n){if(n+1<NL){ST.line++;lineGo()}else finish()};
 function hintOf(want,got){if(want===' ')return '👉 這裡 要 空 一格（按 空白鍵）';if(want==='.')return '👉 句子 最後 要 句點 .';if(want==="'")return '👉 這裡 是 撇號 ’（iPad：按 .?123 再 按 \'）';
   if(/[A-Z]/.test(want)&&got&&got.toLowerCase()===want.toLowerCase())return '👉 這個 字母 要 大寫 '+want+'（按 ⇧ 再 按 字母）';if(/[a-z]/.test(want)&&got&&got.toUpperCase()===got&&got.toLowerCase()===want)return '👉 這個 字母 要 小寫 '+want;return '👉 下 一個 要 打 「'+want+'」'}
 $('#tIn').oninput=function(){var n=ST.line,t=norm(sent(n,ST)),v=norm(this.value),I=this;if(!ST.t0[n])ST.t0[n]=Date.now();
   if(v===t){I.className='typ en ok';I.disabled=true;ST.t1[n]=Date.now();$('#tHint').textContent='✅ 完全 正確！';var cs=document.querySelectorAll('#tTgt .ch');[].forEach.call(cs,function(c){c.classList.add('sp')});
-    say(sent(n,ST),function(){setTimeout(function(){if(n+1<NL){ST.line++;lineGo()}else finish()},300)});return}
+    say(sent(n,ST),function(){setTimeout(function(){afterLine(n)},300)});return}
   if(t.indexOf(v)===0){I.className='typ en';$('#tHint').textContent='';return}
   var k=0;while(k<v.length&&v[k]===t[k])k++;if(!I.classList.contains('bad'))ST.miss[n]++;I.className='typ en bad';$('#tHint').textContent=hintOf(t[k],v[k])};
 $('#tSay').onclick=function(){say(sent(ST.line,ST))};$('#tBack').onclick=function(){hush();show('pick');paint()};

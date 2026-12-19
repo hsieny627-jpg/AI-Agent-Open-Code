@@ -61,16 +61,21 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       const ji = await T(p, j => DR.jobs.findIndex(x => x.en === j), job); if (ji < 0) console.log('DBG', tag, job, await T(p, () => location.href + ' ' + DR.jobs.length + ' ' + DRW.ST.step)); await p.click('#opt .card[data-j="' + ji + '"]', { position: { x: 14, y: 14 } }); await p.waitForTimeout(600); }
     for (let k = 0; k < 4 && !(await has(p, '#goType')); k++) { if (await has(p, '#opt .card[data-p]')) await p.click('#opt .card[data-p="0"]', { position: { x: 14, y: 14 } });   /* 第一百三十一次：卡片 正中央 可能 剛好 是〔🔍〕➜ 點 左上角 */ else if (await has(p, '#opt .card[data-c]')) await p.click('#opt .card[data-c="1"]', { position: { x: 14, y: 14 } }); await p.waitForTimeout(600); }
     ok(await has(p, '#goType'), tag + ' 全部 選好 沒有〔開始 打字〕'); }
-  async function typeAll(p, tag, lines) {
-    for (let k = 0; k < 3; k++) { if (lines && k >= lines) return;
+  /* 第一百三十三次：打完 一句 ➜ 立刻 錄 這 一句。typeK ＝ 打 第 k 句；recK ＝ 錄 第 k 句；typeRec ＝ 從 第 from 句 一路 做完 */
+  async function typeK(p, tag, k) { {
+      await p.waitForFunction(k => document.querySelector('#type').classList.contains('on') && DRW.ST.line === k, k, { timeout: 12000 }).catch(() => {});
+      ok(await T(p, k => document.querySelector('#type').classList.contains('on') && DRW.ST.line === k, k), tag + ' 沒有 到 ⌨️ 打 第 ' + (k + 1) + ' 句');
       const t = await T(p, k => k === 0 ? s1(DRW.ST.nm) : k === 1 ? s2(DRW.ST.j) : s3(DRW.ST.j, DRW.ST.p, DRW.ST.c), k);
       await p.fill('#tIn', t.replace(/’/g, "'")); await p.dispatchEvent('#tIn', 'input');
       ok(await T(p, () => document.querySelector('#tIn').classList.contains('ok')), tag + ' 打對 沒有 綠框：' + t);
       await p.waitForFunction(k => DRW.ST.line > k || !document.querySelector('#type').classList.contains('on'), k, { timeout: 12000 }).catch(() => {}); } }
-  async function recAll(p, tag, shotName) {
+  async function typeRec(p, tag, from, shotName, norec) { for (let k = from || 0; k < 3; k++) { await typeK(p, tag, k); if (!norec) await recK(p, tag, k, shotName); }
+    await p.waitForFunction(() => document.querySelector('#show').classList.contains('on'), null, { timeout: 15000 }).catch(() => {});
+    ok(await T(p, () => document.querySelector('#show').classList.contains('on')), tag + ' 三句 都 打完 錄完 沒有 🎬 夢想 電影'); }
+  async function recK(p, tag, k, shotName) {
     await p.waitForFunction(() => document.querySelector('#rec').classList.contains('on'), null, { timeout: 12000 }).catch(() => {});
-    ok(await T(p, () => document.querySelector('#rec').classList.contains('on')), tag + ' 打字 以後 沒有 到 🎤 錄音');
-    for (let k = 0; k < 3; k++) {
+    ok(await T(p, k => document.querySelector('#rec').classList.contains('on') && DRW.rec.i === k && new RegExp('第 ' + (k + 1) + ' 句').test(document.querySelector('#rec .q1').textContent), k), tag + ' 打完 第 ' + (k + 1) + ' 句 沒有 立刻 錄 這 一句');
+    {
       await p.waitForFunction(() => { const b = document.querySelector('#rec #rb'); return b && !b.disabled && /跟著 唸/.test(b.textContent); }, null, { timeout: 9000 }).catch(() => {});
       ok(await T(p, () => /跟著 唸/.test((document.querySelector('#rec #rb') || {}).textContent || '') && /先 聽/.test(document.querySelector('#rec .rsteps').textContent)), tag + ' 第 ' + (k + 1) + ' 句：聽完 沒有 到「② 跟著 唸」');
       if (k === 0) { ok(await one(p, '#rec .bigb') === 1, tag + ' 錄音 頁 的 大 按鈕 不是 一顆'); await lay(p, tag + ' 🎤 ② 跟著 唸', '#rec'); if (shotName) await shot(p, shotName + '_2follow'); }
@@ -80,9 +85,9 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       await p.click('#rec #rb'); await p.waitForTimeout(150);
       ok(await T(p, () => !!document.querySelector('#rec .rsc .tot') && /發音/.test(document.querySelector('#rec .rsc').textContent) && /語調/.test(document.querySelector('#rec .rsc').textContent)), tag + ' 第 ' + (k + 1) + ' 句：沒有 分數（發音＋語調）');
       if (k === 0) { await lay(p, tag + ' 🎤 ④ 分數', '#rec'); if (shotName) await shot(p, shotName + '_4score'); ok(await has(p, '#rre'), tag + ' 沒有〔🔁 再 錄 一次〕'); }
+      ok(await T(p, k => new RegExp(k < 2 ? '打 第 ' + (k + 2) + ' 句' : '夢想 電影').test(document.querySelector('#rec #rb').textContent), k), tag + ' 第 ' + (k + 1) + ' 句 錄完 的 按鈕 不對');
       await p.click('#rec #rb'); await p.waitForTimeout(150); }
-    await p.waitForFunction(() => document.querySelector('#show').classList.contains('on'), null, { timeout: 15000 }).catch(() => {});
-    ok(await T(p, () => document.querySelector('#show').classList.contains('on')), tag + ' 錄完 沒有 🎬 夢想 電影'); }
+  }
 
   /* 沒有 被 改 壞 的 靜態 檢查 */
   const HT = {}; ['index.html', 'g3/index.html', 'write.html', 'how.html', 'teacher.html', 'test.html'].forEach(f => { HT[f] = fs.readFileSync(path.join(dir, f), 'utf8'); });
@@ -156,11 +161,11 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       await p.click('#goType', { force: true }); await p.waitForTimeout(300); ok(await T(p, () => document.querySelector('#type').classList.contains('on')), tag + ' 沒有 到 打字（不用 密碼 就 要 能 打）');
       await lay(p, tag + ' ⌨️ 打字', 'body'); if (s1shot) await shot(p, 'C_write_type_' + sz);
       /* 做 一半 自動 存：打完 第 1 句 ➜ 重新 整理 ➜ 接著 第 2 句 */
-      await typeAll(p, tag, 1); await p.waitForTimeout(200); await p.reload(); await p.waitForTimeout(600);
-      ok(await T(p, () => document.querySelector('#type').classList.contains('on') && DRW.ST.line === 1), tag + ' 做 一半 重新 整理 沒有 接著 打 第 2 句');
-      for (let k = 1; k < 3; k++) { const t = await T(p, k => k === 1 ? s2(DRW.ST.j) : s3(DRW.ST.j, DRW.ST.p, DRW.ST.c), k); await p.fill('#tIn', t.replace(/’/g, "'")); await p.dispatchEvent('#tIn', 'input');
-        await p.waitForFunction(k => DRW.ST.line > k || !document.querySelector('#type').classList.contains('on'), k, { timeout: 12000 }).catch(() => {}); }
-      await recAll(p, tag, 'C_rec_' + sz);
+      await typeK(p, tag, 0); await p.waitForFunction(() => document.querySelector('#rec').classList.contains('on'), null, { timeout: 12000 }).catch(() => {}); await p.waitForTimeout(200); await p.reload(); await p.waitForTimeout(600);
+      ok(await T(p, () => document.querySelector('#rec').classList.contains('on') && DRW.rec.i === 0), tag + ' 做 一半（打完 第 1 句）重新 整理 沒有 接著 錄 第 1 句');
+      await recK(p, tag, 0, 'C_rec_' + sz); await typeK(p, tag, 1); await p.waitForTimeout(200); await p.reload(); await p.waitForTimeout(600);
+      ok(await T(p, () => document.querySelector('#rec').classList.contains('on') && DRW.rec.i === 1 && DRW.rec.best[0] && DRW.rec.best[0].tot === 88), tag + ' 做 一半（打完 第 2 句）重新 整理 沒有 接著 錄 第 2 句／第 1 句 的 分數 不見');
+      await recK(p, tag, 1); await typeRec(p, tag, 2);
       const sc = await T(p, () => ({ ty: DRW.ST.ty, sp: DRW.ST.sp, sc: DRW.ST.score }));
       ok(sc.sp === 88 && sc.sc === Math.round((sc.ty + 88) / 2), tag + ' 分數 不是 打字＋錄音 平均：' + JSON.stringify(sc));
       await T(p, () => DRW.fxGo()); await p.waitForTimeout(900);
@@ -180,7 +185,14 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       ok(await has(p, '#rcSt'), tag + ' 🏅 背 沒有〔開始 背〕'); await lay(p, tag + ' 🏅 背 開始', '#rcs'); await p.click('#rcSt'); await p.waitForTimeout(150);
       ok(await T(p, () => /❓/.test(document.querySelector('#rce').textContent) && !!document.querySelector('#rcs .rcph') && !!document.querySelector('#rcs .rcz').textContent.trim()), tag + ' 🏅 背：英文 沒有 藏起來／沒有 照片＋中文');
       await lay(p, tag + ' 🏅 背 錄', '#rcs'); if (s1shot) await shot(p, 'C_recite_' + sz);
-      for (let k = 0; k < 3; k++) { await p.click('#rcs #rb'); await p.waitForTimeout(120); ok(await T(p, () => !!document.querySelector('#rcs .rsc .tot') && !/❓/.test(document.querySelector('#rce').textContent)), tag + ' 🏅 背 第 ' + (k + 1) + ' 句 沒有 分數／沒有 公布 英文'); await p.click('#rcs #rb'); await p.waitForTimeout(120); }
+      for (let k = 0; k < 3; k++) {
+        ok(await T(p, () => { const b = document.querySelector('#rcs #rb'); return b.disabled && /先 聽 2 次/.test(b.textContent) && !!document.querySelector('#rhear') && /第 1 次/.test(document.querySelector('#rhear').textContent); }), tag + ' 🏅 背 第 ' + (k + 1) + ' 句：還 沒 聽 2 次 就 能 錄音');
+        if (k === 0) { await lay(p, tag + ' 🏅 背 先聽', '#rcs'); if (s1shot) await shot(p, 'C_recite_hear_' + sz); }
+        await p.click('#rhear'); await p.waitForFunction(() => { const h = document.querySelector('#rhear'); return h && !h.disabled && /第 2 次/.test(h.textContent); }, null, { timeout: 9000 }).catch(() => {});
+        ok(await T(p, () => document.querySelector('#rcs #rb').disabled && document.querySelectorAll('#rhc i.ok').length === 1), tag + ' 🏅 背 第 ' + (k + 1) + ' 句：只 聽 1 次 就 能 錄音');
+        await p.click('#rhear'); await p.waitForFunction(() => { const b = document.querySelector('#rcs #rb'); return b && !b.disabled && /開始 錄音/.test(b.textContent); }, null, { timeout: 9000 }).catch(() => {});
+        ok(await T(p, () => /開始 錄音/.test(document.querySelector('#rcs #rb').textContent) && /❓/.test(document.querySelector('#rce').textContent) && !!document.querySelector('#rlis')), tag + ' 🏅 背 第 ' + (k + 1) + ' 句：聽 2 次 以後 沒有〔🎤 開始 錄音〕');
+        await p.click('#rcs #rb'); await p.waitForTimeout(120); ok(await T(p, () => !!document.querySelector('#rcs .rsc .tot') && !/❓/.test(document.querySelector('#rce').textContent)), tag + ' 🏅 背 第 ' + (k + 1) + ' 句 沒有 分數／沒有 公布 英文'); await p.click('#rcs #rb'); await p.waitForTimeout(120); }
       ok(await has(p, '#rcOut') && await T(p, () => !!JSON.parse(localStorage.getItem('drrc:40201')).d1), tag + ' 🏅 背 完 沒有 記／沒有〔回 任務 地圖〕'); await lay(p, tag + ' 🏅 背 完', '#rcs');
       await p.click('#rcOut'); await p.waitForURL(/index\.html\?m=1/, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700); if (await has(p, '#drcno')) await p.click('#drcno');
       ok(await T(p, () => /25 題/.test(document.querySelector('#drgo').textContent)), tag + ' 背 完 下一個 不是 🎮 25 題');
@@ -214,7 +226,7 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       ok(await T(p, () => /寫 我 的 夢想 短文/.test(document.querySelector('#drgo').textContent) && /第一位 寫完 ➜ 換 第二位/.test(document.querySelector('.mgo').textContent)), tag + ' 寫 短文 那 一步 沒有 寫「第一位 寫完 ➜ 換 第二位」');
       await p.click('#drgo'); await p.waitForURL(/write\.html/, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(500);
       ok(await T(p, () => /👥 兩人 一台 平板・第 1 位 40203/.test(document.querySelector('#mdc').textContent)), tag + ' 上面 沒有「👥 兩人 一台 平板・第 1 位 40203」');
-      await pickAll(p, tag, 'Ken', 'doctor'); await p.click('#goType', { force: true }); await p.waitForTimeout(300); await typeAll(p, tag); await recAll(p, tag);
+      await pickAll(p, tag, 'Ken', 'doctor'); await p.click('#goType', { force: true }); await p.waitForTimeout(300); await typeRec(p, tag, 0);
       await T(p, () => DRW.fxGo()); await p.waitForTimeout(700);
       ok(await T(p, () => !!document.querySelector('#bTwo') && !document.querySelector('#bOut') && /換 第二位 同學/.test(document.querySelector('#bTwo').textContent)), tag + ' 第一位 寫完 沒有〔👥 換 第二位 同學〕');
       await lay(p, tag + ' 🪄 第一位 完', '#sbar'); await shot(p, 'D_first_done_' + sz);
@@ -224,7 +236,7 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       ok(await one(p, '#hand .bigb') === 1, tag + ' 換 人 頁 的 大 按鈕 不是 一顆'); await lay(p, tag + ' 👥 換 人', '#hand'); await shot(p, 'D_handoff_' + sz);
       await p.click('#hLog'); await p.waitForTimeout(400);
       ok(await T(p, () => document.querySelector('#pick').classList.contains('on') && /第 2 位 40204/.test(document.querySelector('#mdc').textContent) && !DRW.ST.nm && !DRW.ST.j), tag + ' 第二位 登入 以後 不是 空白 的 新 短文（第 2 位 40204）');
-      await pickAll(p, tag, 'Amy', 'cook'); await p.click('#goType', { force: true }); await p.waitForTimeout(300); await typeAll(p, tag); await recAll(p, tag);
+      await pickAll(p, tag, 'Amy', 'cook'); await p.click('#goType', { force: true }); await p.waitForTimeout(300); await typeRec(p, tag, 0);
       await T(p, () => DRW.fxGo()); await p.waitForTimeout(700);
       ok(await T(p, () => !!document.querySelector('#bOut') && !document.querySelector('#bTwo')), tag + ' 第二位 寫完 還 叫 人 換 第三位');
       await p.waitForTimeout(300); const D = ((db.rooms || {})['9402'] || {}).drd || {}, a = D['40203'] && D['40203'][Object.keys(D['40203'])[0]], c = D['40204'] && D['40204'][Object.keys(D['40204'])[0]];
@@ -241,10 +253,10 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       const p = await pageOf(ctx, tag); await p.goto(U + 'g3/index.html?m=1'); await p.waitForTimeout(600);
       ok(await T(p, () => /看懂 短文/.test(document.querySelector('#drgo').textContent)), tag + ' 三年級 大廳 沒有 任務 地圖'); await lay(p, tag + ' 大廳', '#lobby');
       await T(p, () => localStorage.setItem('drhow_seen', '1')); await p.goto(U + 'write.html?g=3'); await p.waitForTimeout(500);
-      await pickAll(p, tag, 'Leo', 'pilot'); await p.click('#goType', { force: true }); await p.waitForTimeout(300); await typeAll(p, tag);
+      await pickAll(p, tag, 'Leo', 'pilot'); await p.click('#goType', { force: true }); await p.waitForTimeout(300); await typeK(p, tag, 0);
       await p.waitForFunction(() => document.querySelector('#rec').classList.contains('on'), null, { timeout: 12000 }).catch(() => {});
       ok(await T(p, () => /不能 錄音/.test(document.querySelector('#rec').textContent) && !!document.querySelector('#rec #rb')), tag + ' 不能 錄音 的 平板 沒有 說明＋〔繼續〕'); await lay(p, tag + ' 🎤 不能 錄', '#rec');
-      await p.click('#rec #rb'); await p.waitForFunction(() => document.querySelector('#show').classList.contains('on'), null, { timeout: 12000 }).catch(() => {});
+      await p.click('#rec #rb'); await typeRec(p, tag, 1, '', 1);
       ok(await T(p, () => document.querySelector('#show').classList.contains('on') && DRW.ST.sp == null && DRW.ST.score === DRW.ST.ty && !!localStorage.getItem('drst:30405')), tag + ' 不能 錄音 ＝ 應該 只 算 打字、照樣 送出');
       await p.goto(U + 'g3/index.html?m=1'); await p.waitForTimeout(700); if (await has(p, '#drcno')) await p.click('#drcno');
       ok(await T(p, () => /背/.test(document.querySelector('#drgo').textContent) || /25 題/.test(document.querySelector('#drgo').textContent)), tag + ' 三年級 回 地圖 沒有 下一個 任務');
