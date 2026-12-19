@@ -15,7 +15,7 @@ let F = [], n = 0; const ck = (ok, m) => { n++; if (!ok) F.push(m); };
           return { t: d.innerText, h: a.getAttribute('href'), ah: q.height, in: q.bottom <= innerHeight && q.right <= innerWidth, cov: s.width >= innerWidth - 1 && s.height >= innerHeight - 1, top: document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('#r2lock') !== null }; });
         const tag = vp.join('x') + ' ' + f + (tch ? ' 老師' : ' 學生');
         if (tch) ck(r === null, tag + ' 老師 電腦 也 被 鎖');
-        else if (/^index\.html/.test(f)) ck(r === null && await p.evaluate(() => !!document.querySelector('#r2map .mmode.big')), tag + ' 大廳 沒 登入 要 打得開（第一百二十六次）');
+        else if (/^index\.html/.test(f)) ck(r === null && await p.evaluate(() => !!document.querySelector('#r2map #r2glog') && document.querySelectorAll('#r2mmode button.off').length === 2), tag + ' 大廳 沒 登入 要 打得開（第一百二十六次）');
         else { ck(!!r, tag + ' 沒有 鎖');
           if (r) { ck(/請 先 登入/.test(r.t), tag + ' 字'); ck(r.cov && r.top, tag + ' 沒有 蓋滿'); ck(r.ah >= 48 && r.in, tag + ' 回 首頁 按鈕');
             const want = f.startsWith('cards/') ? '../../g4-review/index.html' : '../g4-review/index.html';

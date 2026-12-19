@@ -97,7 +97,7 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
     { const ctx = await ctxOf(W, H, { conf: { 402: '1' } }), tag = sz + ' A 沒登入';
       for (const pg of ['index.html?m=1', 'g3/index.html?m=1']) { const p = await pageOf(ctx, tag); await p.goto(U + pg); await p.waitForTimeout(500);
         ok(await has(p, '#drlog'), tag + ' ' + pg + ' 沒有〔🔑 按 這裡 登入〕'); ok(await one(p, '#lobby .gbig,#lobby .big2,#lobby>.big') === 1, tag + ' ' + pg + ' 大廳 不是 只 有 一顆 大 按鈕');
-        ok(await T(p, () => /第 1 步/.test(document.querySelector('#drmap').textContent) && /不用 密碼/.test(document.querySelector('#drmap').textContent)), tag + ' ' + pg + ' 沒有 寫「第 1 步：先 登入／不用 密碼」');
+        ok(await T(p, () => /第一步：按 這裡 登入/.test(document.querySelector('#drmap').textContent) && /老師 決定（登入 以後 會 亮）/.test(document.querySelector('#drmap').textContent) && document.querySelectorAll('#drmmode button.off').length === 2 && !document.querySelector('#drmmode button.on') && document.querySelectorAll('#drmap .mst').length === 5 && !document.querySelector('#drmap .mst.now')), tag + ' ' + pg + ' 第一百三十次：沒 登入 ＝ 兩顆 都 暗＋地圖 全 鎖＋〔🔑 第一步：按 這裡 登入〕');
         await lay(p, tag + ' ' + pg, '#lobby'); if (s1shot || W === 820) await shot(p, 'A_lobby_login_' + sz + (pg[0] === 'g' ? '_g3' : ''));
         if (pg[0] === 'i') { await p.click('#drlog'); await p.waitForTimeout(500); ok(await T(p, () => { const e = document.querySelector('#sclogin,.sclog,#scl,[id^=scl]'); return !!e || /班級/.test(document.body.innerText); }), tag + ' 按 登入 沒有 跳出 登入 畫面');
           ok(await T(p, () => !/密碼/.test([].map.call(document.querySelectorAll('[id^=sc]'), e => e.offsetParent ? e.innerText : '').join(''))), tag + ' 登入 畫面 出現「密碼」'); if (s1shot) await shot(p, 'A_login_open_' + sz); }
@@ -117,7 +117,8 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
     /* ── C 🙋 一人 一台 平板：整條 動線 ── */
     { const ctx = await ctxOf(W, H, { conf: { 402: '1' }, id: '40201', fake: 88 }), tag = sz + ' C 一人', db = ctx._db;
       const p = await pageOf(ctx, tag); await p.goto(U + 'index.html?m=1'); await p.waitForTimeout(600);
-      ok(await T(p, () => /今天：🙋 一人 一台 平板/.test(document.querySelector('#drchip').textContent) && !document.querySelector('#drswap')), tag + ' 沒有「今天：🙋 一人 一台 平板」');
+      ok(await T(p, () => { const on = document.querySelectorAll('#drmmode button.on'), off = document.querySelectorAll('#drmmode button.off'); return on.length === 1 && off.length === 1 && on[0].getAttribute('data-md') === '1' && /老師 決定 的/.test(on[0].textContent) && +getComputedStyle(off[0]).opacity < .5 && !document.querySelector('#drswap') && !document.querySelector('#drgd'); }), tag + ' 第一百三十次：只 亮〔🙋 一人 一台 平板〕');
+      await p.evaluate(() => document.querySelector('#drmmode button.off').click()); ok(await T(p, () => document.querySelector('#drmmode button.on').getAttribute('data-md') === '1'), tag + ' 學生 點 另 一顆 不 可以 有 反應');
       ok(await T(p, () => [...document.querySelectorAll('#drmap .mst')].map(e => e.getAttribute('data-mk')).join() === 'how,st,rc,x25,adv'), tag + ' 任務 地圖 不是 看懂 ➜ 寫 ➜ 背 ➜ 25 題 ➜ 第二篇（沒 開 前後測）');
       ok(await T(p, () => /看懂 短文/.test(document.querySelector('#drgo').textContent) && /重點/.test(document.querySelector('.mwhy').textContent) && /下一步/.test(document.querySelector('.mwhy').textContent)), tag + ' 大 按鈕 不是「現在 做：看懂 短文」或 沒有 🎯 重點／➡ 下一步');
       ok(await one(p, '#lobby .gbig,#lobby .big2,#lobby>.big') === 1, tag + ' 大廳 不是 只 有 一顆 大 按鈕'); ok(!(await has(p, '#goT')), tag + ' 其他 按鈕 沒有 收起來');
@@ -200,8 +201,8 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
     /* ── D 👥 兩人 一台 平板（＋前後測）── */
     { const ctx = await ctxOf(W, H, { conf: { 402: '2p' }, id: '40203', id2: '40204', fake: 76 }), tag = sz + ' D 兩人', db = ctx._db;
       const p = await pageOf(ctx, tag); await p.goto(U + 'index.html?m=1'); await p.waitForTimeout(600);
-      ok(await T(p, () => /今天：👥 兩人 一台 平板/.test(document.querySelector('#drchip').textContent) && !!document.querySelector('#drswap')), tag + ' 沒有「今天：👥 兩人 一台 平板」＋〔🔁 換 另 一位 同學 登入〕');
-      ok(await T(p, () => !document.querySelector('#drmap [data-tm]') && !/一人 一台/.test(document.querySelector('#drmap').textContent)), tag + ' 學生 看得到 一人／兩人 的 選項（老師 決定，學生 不能 選）');
+      ok(await T(p, () => { const on = document.querySelectorAll('#drmmode button.on'); return on.length === 1 && on[0].getAttribute('data-md') === '2' && document.querySelectorAll('#drmmode button.off').length === 1 && !!document.querySelector('#drswap'); }), tag + ' 第一百三十次：只 亮〔👥 兩人 一台 平板〕＋〔🔁 換 另 一位 同學 登入〕');
+      ok(await T(p, () => !document.querySelector('#drmap [data-tm]') && document.querySelector('#drmmode button[data-md="1"]').classList.contains('off') && document.querySelector('#drmmode button[data-md="1"]').getAttribute('aria-disabled') === 'true'), tag + ' 學生 看得到 一人／兩人 的 選項（老師 決定，學生 不能 選）');
       ok(await T(p, () => [...document.querySelectorAll('#drmap .mst')].map(e => e.getAttribute('data-mk')).join() === 'pre,how,st,rc,x25,post,adv'), tag + ' 開 了 前後測 的 班，地圖 沒有 前測／後測');
       ok(await T(p, () => /前測/.test(document.querySelector('#drgo').textContent)), tag + ' 第一個 任務 不是 📝 前測＋問卷');
       await lay(p, tag + ' 大廳 地圖', '#lobby'); await shot(p, 'D_lobby_map_' + sz);
@@ -232,7 +233,7 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
       ok(q.indexOf('g4gm_dr-st|40203') >= 0 && q.indexOf('g4gm_dr-st|40204') >= 0 && q.indexOf('g4gm_dr-sp|40204') >= 0, tag + ' 成績 沒有 各 算 各 的：' + q.join(' '));
       /* 回 地圖（第二位 登入 中）：第二位 的 進度；〔換 另 一位〕*/
       await p.click('#bOut'); await p.waitForURL(/index\.html\?m=1/, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700); if (await has(p, '#drcno')) await p.click('#drcno');
-      ok(await T(p, () => /40204/.test(document.querySelector('#drmap .mh').textContent) && document.querySelector('.mst[data-mk="st"]').classList.contains('dn')), tag + ' 回 地圖 不是 第二位（40204）的 進度');
+      ok(await T(p, () => DRG.state().id === '40204' && document.querySelector('.mst[data-mk="st"]').classList.contains('dn')), tag + ' 回 地圖 不是 第二位（40204）的 進度');
       await p.click('#drswap'); await p.waitForTimeout(400); ok(await T(p, () => { try { return !JSON.parse(localStorage.getItem('score_id_g4') || 'null'); } catch (e) { return true; } }), tag + '〔🔁 換 另 一位 同學 登入〕沒有 登出');
       await p.close(); await ctx.close(); }
     /* ── E 不能 錄音 的 平板 ── */
@@ -279,7 +280,7 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [19
   { const db = { rooms: { 9000: { dropen: { 410: '2' } }, 9410: { drd: { 41012: { a1: { t: 1 }, a2: { t: 2 } } }, drx: { 41012: 5 } } } };
     const ctx = await ctxOf(1180, 820, { id: '41012', db }), tag = 'G 換平板', p = await pageOf(ctx, tag); await p.goto(U + 'index.html?m=1');
     await p.waitForFunction(() => document.querySelector('#drchip') && localStorage.getItem('drx:41012') && document.querySelector('.mst[data-mk="x25"].dn'), null, { timeout: 9000 }).catch(() => {});
-    ok(await T(p, () => /兩人 一台 平板/.test((document.querySelector('#drchip') || {}).textContent || '')), tag + ' 沒有 從 資料庫 讀到 這 一班 開 了（兩人 一台）');
+    ok(await T(p, () => /兩人 一台 平板/.test((document.querySelector('#drmmode button.on') || {}).textContent || '')), tag + ' 沒有 從 資料庫 讀到 這 一班 開 了（兩人 一台）');
     ok(await T(p, () => localStorage.getItem('drstn:41012') === '2' && !!localStorage.getItem('drx:41012') && !!document.querySelector('.mst[data-mk="st"].dn') && !!document.querySelector('.mst[data-mk="x25"].dn') && /背/.test(document.querySelector('#drgo').textContent)), tag + ' 換 平板 沒有 從 資料庫 知道 已經 寫 了 兩篇＋25 題');
     await ctx.close(); }
   /* ── H ⚡ 現場任務 大螢幕 的〔🌟 我 的 夢想〕資料夾（live/_cr_host.js）：這 一班 開／關＋一人 一台／兩人 一台＋QR ── */

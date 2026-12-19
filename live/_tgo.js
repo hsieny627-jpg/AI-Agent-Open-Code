@@ -9,4 +9,6 @@
     if(sc!==pc){pc=sc;if(sc==='end'&&cls)last={cls:cls,t0:+H.start||0};else if(sc==='run')last=null}
     if(sr!==pr){pr=sr;if(/^end/.test(sr)&&cls)last={cls:cls,t0:+cfg.t||0};else if(/^run/.test(sr))last=null}
     var show=!!last&&scr!=='hpw';if(b.hidden===show)b.hidden=!show;
+    /* 2026-12-19 第一百三十次：蓋到 大 按鈕（例：下 一場 的〔▶ 開始〕）＝ 先 讓開（看不到、點 得 穿過去）；不 蓋 了 自己 回來 */
+    if(show){var tr=b.getBoundingClientRect(),hit=false,bs=document.querySelectorAll('button.big,#crstart');for(var i=0;i<bs.length;i++){if(!bs[i].offsetParent)continue;var r=bs[i].getBoundingClientRect();if(r.left<tr.right&&r.right>tr.left&&r.top<tr.bottom&&r.bottom>tr.top){hit=true;break}}b.style.visibility=hit?'hidden':''}
     if(show){var u='../teacher/index.html?go=last&cls='+last.cls+(last.t0?'&t0='+last.t0:'');if(b.getAttribute('href')!==u)b.setAttribute('href',u)}}catch(e){}},700)})();

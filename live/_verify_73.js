@@ -46,6 +46,14 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
       for (const k of Object.keys(want)) { await h.click('[data-fdo="' + k + '"]'); await h.waitForTimeout(120);
         n++; const got = await h.evaluate(() => [].map.call(document.querySelectorAll('#fdpan [data-crt]'), b => b.getAttribute('data-crt')));
         if (got.slice().sort().join() !== want[k].slice().sort().join()) E.push(tag + ' ' + cls + ' 資料夾 ' + k + ' ' + got.join()); }
+      /* 2026-12-19 第一百三十次：四年級 的 班〔🐾 四年級 Review 2〕資料夾 最 上面 ＝〔🙋 一人〕〔👥 兩人〕，存 rooms/9000/r2mode/班（三年級 的 班 沒有 這 個 資料夾）*/
+      if (g === '4') { await h.click('[data-fdo="r"]'); await h.waitForTimeout(500);
+        n++; const r0 = await h.evaluate(() => ({ t: (document.querySelector('#r2mst') || {}).textContent || '', b: [].map.call(document.querySelectorAll('[data-r2m]'), x => { const r = x.getBoundingClientRect(); return [x.getAttribute('data-r2m'), x.classList.contains('on'), r.height, r.right <= innerWidth + 1, parseFloat(getComputedStyle(x.querySelector('b')).fontSize)]; }) }));
+        if (r0.b.length !== 2 || r0.b.some(x => x[1] || x[2] < 56 || !x[3] || x[4] < 20) || !/還沒 設定/.test(r0.t) || r0.t.indexOf(cls) < 0) E.push(tag + ' ' + cls + ' Review 2 一人／兩人 按鈕 ' + JSON.stringify(r0));
+        await h.click('[data-r2m="2"]'); await h.waitForTimeout(500);
+        n++; const r1 = await h.evaluate(() => ({ t: document.querySelector('#r2mst').textContent, on: [].map.call(document.querySelectorAll('[data-r2m].on'), x => x.getAttribute('data-r2m')).join() }));
+        if (dget('rooms/9000/r2mode/' + cls) !== '2' || r1.on !== '2' || !/兩人 一台 平板/.test(r1.t)) E.push(tag + ' ' + cls + ' 按〔兩人〕沒有 存 ' + JSON.stringify([dget('rooms/9000/r2mode/' + cls), r1]));
+      } else { n++; if (await h.evaluate(() => !!document.querySelector('[data-fdo="r"]'))) E.push(tag + ' ' + cls + ' 三年級 不 應該 有 Review 2 資料夾'); }
       await h.click('[data-fdo="c"]'); await h.waitForTimeout(120);
       n++; const c = await h.evaluate(() => ({ sk: document.querySelectorAll('#fdpan [data-sk]').length, s3: /3 題目/.test(document.querySelector('#hset').textContent), mk: !!document.querySelector('#mk') }));
       if (c.sk !== 11 || !c.s3 || !c.mk) E.push(tag + ' 全班 搶答 資料夾 ' + JSON.stringify(c));

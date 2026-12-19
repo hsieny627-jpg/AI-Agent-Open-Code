@@ -122,7 +122,7 @@ function build(g) {
   const r = Lb.out({ dir, title: (g === 4 ? '四' : '三') + '年級 🌟 我 的 夢想 My Dream', css: CSS, art: ART.A, artLabel: ART.L, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
     extraSay: D.allSay().concat(D.JOBS.map(j => j.en), D.JOBS.map(j => j.do), ['want to be'], Object.values(D.P).map(p => p[0]), D.C.map(c => 'in ' + c[0])),
     cfg: { id: 'dream' + g, set: 'g' + g + 'gm_dr-x25', inOrder: 1, kn: '🌟 ' + (g === 4 ? '四' : '三') + '年級 我 的 夢想｜25 題 闖關', home: '../' + (g === 4 ? 'g4' : 'g3') + '-review/index.html',
-      t1: '🌟 我 的 夢想 My Dream', t2: 'I want to be a ___.　I want to ___ ___.', t3: D.JOBS.length + ' 個 夢想 職業＋想要 做 什麼＋在 哪裡＋在 哪 一國',
+      t1: '🌟 我 的 夢想 My Dream', t2: 'I want to be a ___.　I want to ___ ___.', t3: '介紹 我 的 夢想：我 是 誰、想 當 什麼、想 在 哪裡 做 什麼',
       stuMin: 4, gameName: '照 學習 順序 出題・每 次 都 不一樣', note: '老師 設計 的 夢想 練習。照片 來自 Pexels（免費 授權）。右上角〔雙語注音〕〔KK〕〔IPA〕可以 切換。',
       trail: g === 4 ? ['📸', '🔤', '🎧', '👀', '📷', '🏃', '📍', '🌍', '✍️', '🔓', '⭐'] : ['📸', '🔤', '🎧', '👀', '📷', '🏃', '📍', '🌍', '🔓', '⭐'] },
     scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
