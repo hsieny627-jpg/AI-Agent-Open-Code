@@ -16,6 +16,9 @@
 | 換進全站 | `node lesson/_wpop_swap.js`（399 頁）＋ g3l34、g3l34/teach、g4l34、g4l34/teach 各自 `_build.js` |
 | 量測 | `node lesson/_verify_132.js`（7 種網頁 ✕ 三種螢幕：第一回看不到字母和符號、底線條數 ＝ 聲音數、兩回聲音一樣、字尾 r ＝ `s_rr`、切換鈕）、`node lesson/_verify_wpclash.js` |
 
+## 2026-12-20 第一百四十次
+- `_wpop.js` `auCols()`：**n 的前面是母音聲音、後面不是母音聲音（注音 ㄋ~：ten、in、panda、want、badminton 的兩個 n）＝ `s_nv`**（老師的錄音「n 在母音正後方 letter sound 2」，只剪前後空白＋調音量；`phonics/au/s_nv.mp3`）。n 後面接母音（banana、dining）＝ 照舊 `s_n`；n 前面是子音（isn’t）＝ 照舊 `s_en`。點字母、〔🔤 拼讀〕〔✏️ 拼字〕〔👂 聽音拼字〕都走這一個函式。全站 `node lesson/_wpop_swap.js`（399 頁）＋ g3l34、g4l34 四頁自己 build。量測 `node lesson/_verify_140.js`（200 項）。❓ banana 這種 n 要不要也用錄音，等老師。
+
 ## 2026-12-19 第一百三十一次
 - `_zy.js` `tile()`：**n 後面沒有母音聲音 ＝ ㄋ~**（老師 甲；跨字塊也看下一個音）。760 個字只多 3 個（one、convenience、different），已用新舊字串換進 5 個檔。
 - 新 **`_wpwords.js`**：把指定元素裡每個英文字包成 `<span class="wpwd" data-w>`，再給 `_wpzoom.js` 用 `.wpwd` 加〔🔍〕（夢想寫短文頁、Review 2 我的短文）。量測 `node lesson/_verify_131w.js`（87）。
