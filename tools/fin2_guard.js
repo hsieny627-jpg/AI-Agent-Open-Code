@@ -1,0 +1,18 @@
+/* tools/fin2_guard.js — 2026-12-21 第一百四十一次：推 之前 檢查（計畫 第八節「不可以 做 的 事」）。
+ *   FIN2P=通關密語 node tools/fin2_guard.js
+ * 用 通關密語 解開 加密 題庫，看 git 準備 要 提交 的 內容（git diff --cached）有沒有：
+ *   ① 題庫 裡 4 個 字 以上 的 句子（舊 的 公開 題庫 本來 就 有 的 不算）② 通關密語 ③ 鑰匙 ④ 沒 加密 的 題庫 檔。只印 結果。 */
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execSync } = require('child_process');
+const ROOT = path.join(__dirname, '..'), P = process.env.FIN2P || ''; if (!P) { console.log('❌ 要 給 FIN2P'); process.exit(1); }
+const E = [], diff = execSync('git diff --cached -U0', { cwd: ROOT, maxBuffer: 1 << 28 }).toString('utf8').split('\n').filter(l => /^\+/.test(l) && !/^\+\+\+/.test(l)).join('\n').replace(/’/g, "'");
+const files = execSync('git diff --cached --name-only', { cwd: ROOT }).toString().split('\n');
+const old = ['g3mid/_fin_data.js', 'g3mid/_data.js', 'g3mid/_class_data.js', 'g3mid/_exam_data.js', 'g3mid/_pool.js', 'midterm/_fin_data.js', 'midterm/_data.js'].map(f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } }).join('\n').replace(/’/g, "'");
+for (const g of ['g3mid', 'midterm']) { const f = path.join(ROOT, g, '_fin2.enc.js'); if (!fs.existsSync(f)) continue; global.window = {}; eval(fs.readFileSync(f, 'utf8')); const FE = window.FIN2E;
+  const KEY = crypto.pbkdf2Sync(P.trim(), Buffer.from(FE.s, 'base64'), FE.n, 32, 'sha256');
+  const d = Buffer.from(FE.d, 'base64'), dc = crypto.createDecipheriv('aes-256-gcm', KEY, Buffer.from(FE.iv, 'base64')); dc.setAuthTag(d.slice(-16)); const B = JSON.parse(Buffer.concat([dc.update(d.slice(0, -16)), dc.final()]));
+  const S = new Set(); B.Q.forEach(q => { [q.en].concat((q.say || []).map(s => s[1])).forEach(t => { if (t && t.split(/\s+/).length >= 4) S.add(t.replace(/’/g, "'")); }); });
+  S.forEach(t => { if (diff.indexOf(t) >= 0 && old.indexOf(t) < 0) E.push(g + ' 題庫 句子 出現 在 要 提交 的 內容：' + t.slice(0, 12) + '…'); });
+  if (diff.indexOf(KEY.toString('base64')) >= 0) E.push(g + ' 鑰匙 出現 在 要 提交 的 內容'); }
+if (diff.indexOf(P.trim()) >= 0) E.push('通關密語 出現 在 要 提交 的 內容');
+files.forEach(f => { if (/_fin2_data|_plain\.json|考點筆記|比對報告/.test(f)) E.push('不可以 提交 的 檔案：' + f); });
+E.forEach(e => console.log('❌ ' + e)); console.log((E.length ? '❌ ' : '✅ ') + 'fin2_guard：' + E.length + ' 個 問題'); process.exit(E.length ? 1 : 0);

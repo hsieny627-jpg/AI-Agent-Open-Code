@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>三年級 期末〔新版〕老師 專用</title>
+<!-- 2026-12-21 第一百四十一次：老師 專用（計畫 第十三節）。題目 加密，打 通關密語 才 看得到；學生 沒有 連結。 -->
+<style>
+body{margin:0;background:#0F1530;color:#fff;font-family:"Andika","Noto Sans TC","PingFang TC",sans-serif;font-size:22px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+h1{font-size:clamp(28px,4vw,40px);margin:8px 0 14px}
+.card{background:#1B2350;border-radius:18px;padding:18px 20px;margin:14px 0}
+input{font-size:26px;padding:10px 14px;border-radius:12px;border:3px solid #FFD54A;width:260px}
+button,a.b{font-size:24px;font-weight:700;padding:12px 22px;border-radius:14px;border:0;background:#FFD54A;color:#3A2600;cursor:pointer;text-decoration:none;display:inline-block;min-height:52px;margin:4px}
+a.b.g{background:#2BD46A;color:#03270F}
+.msg{font-size:24px;margin-top:10px;color:#FFB4B4}
+.sec{font-size:30px;font-weight:800;margin:26px 0 8px;color:#FFD54A}
+.q{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;background:#232C63;border-radius:14px;padding:10px 14px;margin:8px 0}
+.q .n{font-size:20px;color:#AFC0FF}
+.q .ok{color:#7CF29C;font-weight:800}.q .no{color:#FF9A9A}
+.q .zh{font-size:19px;color:#D7DEFF}.q .er{font-size:18px;color:#FFE08A}
+.q button{font-size:22px;padding:8px 14px;min-height:48px}
+</style></head><body><div class="wrap">
+<h1>🏁 三年級 期末〔新版〕主題 ①：老師 專用</h1>
+<div class="card" id="lk">
+ <div>🔑 請 輸入 通關密語（這台 電腦 只 要 輸入 一次）</div>
+ <div style="margin-top:10px"><input id="pw" type="password" autocomplete="off"> <button id="go">✅ 打開</button></div>
+ <div class="msg" id="msg"></div>
+</div>
+<div id="main" style="display:none">
+ <div class="card">
+  <div>① 先 自己 玩 一次（跟 學生 一樣，不 記 成績）</div>
+  <a class="b g" href="index.html?f2t=a">🎮 老師 試玩 主題 ①</a>
+  <div style="margin-top:10px">② 上課：〔⚡ 現場任務〕大螢幕 ➜ 三年級 的 班 ➜〔🏁 期末〔新版〕主題 ①〕➜〔▶ 開始〕</div>
+ </div>
+ <div id="list"></div>
+</div>
+</div>
+<script src="_fin2.enc.js"></script><script src="_fin2rt.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},A=new Audio(),B;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ak(s){return String(s).replace(/[’]/g,"'").replace(/\s+/g,' ').trim().toLowerCase()}
+function au(t,v){var M=B.AU||{},k=ak(t),c=M[(v==='m'?'m:':'')+k]||M['m:'+k]||M[k];return c?'audio/f2/'+c[0]:''}
+function play(list){var i=0;function nx(){if(i>=list.length)return;var u=list[i++];if(!u){nx();return}A.src=u;A.onended=function(){setTimeout(nx,300)};A.play().catch(nx)}nx()}
+var SN={A:'A 聽 單字，選 開頭 的 字母',B:'B 聽 兩個 字，開頭 的 聲音 一樣 嗎？',C:'C 聽 對話，選 圖'};
+function show(b){B=b;$('#lk').style.display='none';$('#main').style.display='';var h='',last='';
+ B.Q.forEach(function(q,i){if(q.sec!==last){last=q.sec;h+='<div class="sec">'+SN[q.sec]+'</div>'}
+  var W=B.W||{},ok,no,zh='',src=[];
+  if(q.sec==='A'){ok=q.o[0];no=q.o.slice(1).join('、');zh=q.w+' ＝ '+((W[q.w]||[''])[0]);src=[au(q.w,'m')]}
+  else if(q.sec==='B'){ok=q.same?'一樣':'不一樣';no=q.same?'不一樣':'一樣';zh=q.a+' ／ '+q.b;src=[au(q.a,'m'),au(q.b,'m')]}
+  else{var pk=function(x){return String(x).replace(/G$/,'（女生 圖）').replace(/B$/,'（男生 圖）')};ok=pk(q.o[0]);no=q.o.slice(1).map(pk).join('、');zh=(q.en||'')+'<br>'+(q.zh||'');src=(q.say||[]).map(function(s){return au(s[1],s[0])})}
+  var er=(q.e||[]).map(function(e){return (B.ERR||{})[e]||''}).join('；');
+  h+='<div class="q"><div class="n">第 '+(i+1)+' 題<br>'+esc(q.fam||'')+'</div><div><div class="zh">'+zh+'</div><div>✅ <span class="ok">'+esc(ok)+'</span>　✖ <span class="no">'+esc(no)+'</span></div><div class="er">💡 '+esc(er)+'</div></div><button data-p="'+i+'">🔊</button></div>';
+  q._s=src});
+ $('#list').innerHTML=h;
+ $('#list').onclick=function(e){var b=e.target.closest('[data-p]');if(b)play(B.Q[+b.dataset.p]._s)}}
+function open(p){$('#msg').textContent='⏳ 解開 中…（約 1 秒）';F2.pass(p).then(function(r){show(r.B)},function(){$('#msg').textContent='❌ 通關密語 不對，請 再 試 一次'})}
+if(!F2.ok()){$('#msg').textContent='這台 電腦 的 瀏覽器 不能 解開（請 用 https 網址 打開）';return}
+var k=F2.saved();if(k)F2.dec(k).then(show,function(){});
+$('#go').onclick=function(){open($('#pw').value)};$('#pw').onkeydown=function(e){if(e.key==='Enter')open(this.value)};
+})();
+</script></body></html>

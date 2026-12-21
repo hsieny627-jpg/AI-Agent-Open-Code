@@ -6,3 +6,9 @@ __pycache__/
 *.lnk
 .DS_Store
 Thumbs.db
+
+# 2026-12-21 第一百四十一次：期末〔新版〕沒 加密 的 題庫、考卷 比對 報告 絕對 不 進 repo
+_fin2_data*
+*考點筆記*
+*比對報告*
+*_plain.json
