@@ -293,8 +293,14 @@ function RVASRC() {
   function isRed(card, c) { if (!c.en2 || !/’s|'s/.test(c.en2) || !/\bis\b/.test(c.en)) return; [].forEach.call(card.querySelectorAll('.rvrow:not(.r2) .rvk'), function (k) { if (k.getAttribute('data-w') === 'is') { var b = k.querySelector('b'); b.innerHTML = '<span class="rvri">i</span>s'; } }); }
   /* 第三十八次 第 11-(10)-3 點：📋 資料表 的 關鍵字 框 起來，不同 重點 不同 顏色（c.kw ＝ {字: 1 名字 藍、2 年齡 橘、3 also 綠}）*/
   function kwMark(card, c) { if (!c.kw) return; [].forEach.call(card.querySelectorAll('.rvk'), function (k) { var n = c.kw[k.getAttribute('data-w')]; if (n) k.classList.add('rvkw', 'kw' + n); }); }
-  function flMark(card, c) { isRed(card, c); kwMark(card, c); var S = RVA.S; if (!S || !((c.big && /^[a-z]$/i.test(c.big)) || S.spec.id === 'm2')) return;
-    [].forEach.call(card.querySelectorAll('.rvk b'), function (b) { b.innerHTML = b.innerHTML.replace(/^([A-Za-z])/, '<span class="rvfl">$1</span>'); }); }
+  /* 第一百四十三次（老師：Pizza Panda 同樣 的 字首 用 同樣 的 底色 框；不同 字首 聲音 用 明顯 不同 的 底色）：
+     👂 開頭 的 音（gs）、聲音 雙胞胎（m2）＝ 每 一個 字 的 第一個 字母 上 底色 框，同 一個 開頭 聲音 ＝ 同 一個 顏色 */
+  var FLC = ['#FFC928', '#29B6F6', '#FF5C9A', '#7CE36A'];
+  function flKey(w) { w = String(w || '').toLowerCase().replace(/[^a-z]/g, ''); if (/^(ph)/.test(w)) return 'f'; if (/^wh/.test(w)) return 'w'; if (/^c[eiy]/.test(w)) return 's'; if (/^[ckq]/.test(w)) return 'k'; return w.charAt(0); }
+  function flMark(card, c) { isRed(card, c); kwMark(card, c); var S = RVA.S; if (!S || !((c.big && /^[a-z]$/i.test(c.big)) || S.spec.id === 'm2' || S.spec.id === 'gs')) return;
+    var keys = [], col = S.spec.id === 'gs' || S.spec.id === 'm2';
+    [].forEach.call(card.querySelectorAll('.rvk b'), function (b) { var k = flKey(b.textContent), i = keys.indexOf(k); if (i < 0) { keys.push(k); i = keys.length - 1; }
+      b.innerHTML = b.innerHTML.replace(/^([A-Za-z])/, '<span class="rvfl' + (col ? ' rvflc' : '') + '"' + (col ? ' style="--fc:' + FLC[i % FLC.length] + '"' : '') + '>$1</span>'); }); }
 
   /* 答錯頁（照 正式 題目 的 答錯頁：綠底、你 的 答案、正確 答案 逐字 中文、整句、💡、唸 3 次 唸到 哪 亮到 哪、〔🔊 再聽一次〕）*/
   function fb(q, ci, pick) { var S = RVA.S, o = h('div', 'rvfb', ''), you = pick == null ? '' : Array.isArray(pick) ? pick.join('　') : String(pick);
@@ -375,6 +381,7 @@ body.rvpz .rvcard *{animation-play-state:paused!important}
 .rvk.in{opacity:1;transform:none}
 .rvk b{font-family:Andika,sans-serif;font-size:calc(var(--rz) * clamp(40px,7.4vh,78px));font-weight:700;line-height:1.15;white-space:nowrap;transition:transform .15s,color .15s,text-shadow .15s}
 .rvk i{font-style:normal;font-size:calc(var(--rz) * clamp(22px,3.5vh,36px));color:#FFE9A8;font-weight:700;white-space:nowrap;min-height:1.2em}
+.rvfl.rvflc{border-color:var(--fc);color:#fff;background:var(--fc);background:color-mix(in srgb,var(--fc) 62%,transparent);text-shadow:0 1px 3px rgba(0,0,0,.6);box-shadow:0 0 .35em var(--fc);animation:rvflp 1.5s ease-in-out infinite}@keyframes rvflp{50%{box-shadow:0 0 .8em var(--fc);transform:scale(1.08)}}
 .rvfl{display:inline-block;padding:0 .06em;margin-right:.03em;border:.07em solid #FFD54A;border-radius:.16em;color:#FFE07A;font-size:1.16em;line-height:1;text-shadow:0 0 .25em rgba(255,214,90,.8);background:rgba(255,213,74,.12)}
 .rvk.ct{margin-left:calc(var(--rz) * -1 * clamp(8px,1.4vw,20px))}
 .rvk.spk b{transform:scale(1.14);color:#FFF6C8;text-shadow:0 0 18px rgba(255,236,150,.9)}.rvk.spk i{color:#fff}

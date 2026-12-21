@@ -886,3 +886,32 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 
 /* 2026-12-17 第一百二十四次 老師 4：大螢幕 左下角〔📊 這 個 遊戲 的 成績 ➜ 老師看板〕*/
 #tgo{position:fixed;left:12px;bottom:12px;z-index:9000;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:64px;padding:8px 22px;border-radius:18px;font-size:26px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(#7C5CFF,#4A2BB0);box-shadow:0 5px 0 #2A1470,0 0 0 3px rgba(255,255,255,.25)}#tgo[hidden]{display:none}#tgo small{font-size:17px;font-weight:500;color:#E4DCFF}
+/* ══ 2026-12-21 第一百四十三次：結束 ➜ ① 班級 平均 ➜ ② 錯題 分析 ➜ ③ 頒獎（_wa98.js waGate）══ */
+.wagst{font-size:clamp(20px,2.6vh,28px);font-weight:900;color:#FFE38A}
+.wagav{display:flex;gap:4vw;align-items:center;justify-content:center;height:100%;padding:2vh 2vw}
+.wagring{position:relative;width:min(34vw,46vh);flex:none}.wagring svg{width:100%;display:block;transform:rotate(-90deg)}
+.wgbg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:12}.wgfg{fill:none;stroke:#FFD400;stroke-width:12;stroke-linecap:round}
+.wagnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wagnum b{font-size:clamp(56px,11vh,120px);font-weight:900;color:#FFE38A;line-height:1}.wagnum small{font-size:clamp(20px,2.6vh,28px);color:#cfd6ff}
+.wagside{flex:1;max-width:60vw;display:flex;flex-direction:column;gap:1.4vh}
+.wagone{font-size:clamp(28px,4.4vh,48px);font-weight:900;color:#9BF0B8}.wagsub{font-size:clamp(18px,2.2vh,24px);color:#aab3e0}
+.wagbars{display:flex;flex-direction:column;gap:1.2vh}
+.wagr{display:grid;grid-template-columns:7em 1fr 6.5em;gap:12px;align-items:center;font-size:clamp(22px,3vh,32px)}
+.wagr b{color:var(--cc)}.wagr strong{text-align:right}
+.wagbt{height:clamp(24px,3.4vh,40px);background:rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+.wagbt i{display:block;height:100%;width:0;background:var(--cc);border-radius:12px;transition:width 1s ease-out;opacity:.75}
+.wagr.me .wagbt i{background:linear-gradient(90deg,#FFB800,#FFE38A);opacity:1;box-shadow:0 0 18px rgba(255,212,0,.6)}
+.wagr.me{font-weight:900}.wagr.me b,.wagr.me strong{color:#FFE38A}.wagr.no{opacity:.5}
+.wagov{display:flex;flex-direction:column;gap:1.6vh;padding:1vh 1vw;overflow:auto}
+.wago{display:grid;grid-template-columns:2.2em minmax(0,1.3fr) minmax(0,1fr) 7.5em;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.06);border:3px solid rgba(255,255,255,.12);border-radius:18px;padding:1.2vh 1.2vw;color:#fff;font:inherit;font-size:clamp(20px,2.7vh,30px);cursor:pointer;min-height:64px}
+.wago.must{border-color:rgba(255,138,138,.6)}.wago.seen{border-color:#3DDC84}
+.wagoi{font-size:1.4em}.wagot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.wagob{position:relative;height:clamp(30px,4vh,44px);background:rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+.wagob i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#FF6B6B,#E0405A);border-radius:12px;transition:width 1s ease-out}
+.wagob b{position:relative;display:block;padding:0 12px;line-height:clamp(30px,4vh,44px);font-size:clamp(18px,2.3vh,26px);white-space:nowrap}
+.wagok{font-size:clamp(18px,2.2vh,24px);color:#FFE38A;text-align:center}.wago.seen .wagok{color:#9BF0B8}
+.wagct{font-size:clamp(20px,2.6vh,28px);color:#aab3e0;margin-right:auto}
+.wagaw{background:linear-gradient(180deg,#FFE38A,#FFB800)!important;color:#3A2600!important;font-weight:900;box-shadow:0 0 26px rgba(255,200,0,.6)}
+.wagaw.off,.wagaw:disabled{background:#4a4f6a!important;color:#cfd3e6!important;box-shadow:none;cursor:not-allowed}
+.hskw.off{opacity:.75}
+@media (orientation:portrait){.wagav{flex-direction:column}.wagside{max-width:none;width:100%}.wago{grid-template-columns:2em minmax(0,1fr);}.wagob,.wagok{grid-column:2}}

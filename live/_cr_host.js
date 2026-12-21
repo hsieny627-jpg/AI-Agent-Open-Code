@@ -49,7 +49,7 @@ function crDraw(){var c=H.cls||'';if(CRS.cls!==c){CRS.cls=c;CRS.set=crSets()[0][
     return '<button data-crg="'+g[0]+'" class="crgb'+(on?' on':'')+'"><span class="crn">第 '+(i+1)+' 關</span><span class="cric">'+g[1]+'</span><b>'+esc(g[2])+'</b><em>'+(on?'☑':'☐')+'</em></button>'}).join('')+'</div></div>'+
   '<div class="sbox"><h2><b class="sn">3</b> 怎麼 玩</h2><div class="row"><button data-crm="self" class="crmb'+(CRS.m==='self'?' on':'')+'"><b>🙋 學生 自己 答</b><small>每個人 照 自己 的 速度 玩 老師 選 的 遊戲（一種 '+(crGr()==='4'?10:8)+' 題）</small></button>'+
     '<button data-crm="sync" class="crmb'+(CRS.m==='sync'?' on':'')+'"><b>👥 全班 同步</b><small>全班 一起 做 同一題，老師 按〔▶ 下一題〕</small></button></div></div>')+
-  '<div class="row mkrow"><button id="crstart" class="big">▶ 開始</button><button class="ghost hsay hsay0'+(H.say?'':' off')+'">'+sayTx()+'</button><button id="crback" class="ghost">⬅ 回 設定</button><span id="crmsg" class="note"></span></div>';
+  '<div class="row mkrow"><button id="crstart" class="big">▶ 開始</button><button class="ghost hsay hsay0'+(H.say?'':' off')+'">'+sayTx()+'</button><button class="ghost hskw'+(typeof waSkip==='function'&&waSkip()?' off':'')+'">'+(typeof waSkipTx==='function'?waSkipTx():'')+'</button><button id="crback" class="ghost">⬅ 回 設定</button><span id="crmsg" class="note"></span></div>';
   $('#hcr .in').innerHTML=h;if(CRS.vq)vsqApply();crWhoStart()}
 /* 第五十九次 老師 1-(1)：設定 畫面 就 看得到 誰 已經 登入；全班 到齊 ➜〔▶ 開始〕發光 */
 function crWhoStart(){var c=H.cls;if(!c||!LDB.on())return;if(CRS.wst)CRS.wst();clearInterval(CRS.wtm);
@@ -96,8 +96,8 @@ function crEnd(){var cfg=CRS.cfg;if(!cfg)return;CRS.ended=1;if(/^f2/.test(cfg.se
   if(cfg.m==='sync'){var per={};cfg.deck.forEach(function(d,i){var A=CRS.ans[cfg.t+'_'+i]||{},k=Object.keys(A),p=per[d[0]]=per[d[0]]||[0,0];p[1]+=k.length;p[0]+=k.filter(function(x){return A[x]===1}).length});
     h+='<div class="crres">'+Object.keys(per).map(function(id){var g=crG(id),r=crPct(per[id][0],per[id][1]);return '<div class="crr '+(per[id][1]?(r>=81?'p2':r>=60?'p1':'p0'):'')+'"><span>'+g[1]+'</span><b>'+esc(g[2])+'</b><em>'+(per[id][1]?r+' 分':'—')+'</em></div>'}).join('')+'</div>'}
   else h+='<div class="note big2">每一個 人 的 成績 已經 送到 老師看板〔🏫 課堂複習〕大表。</div>';
-  h+='<div class="note">成績 在 老師看板〔🏫 課堂複習〕（只 算 已經 作答 的 題目；時間 到 沒有 選 ＝ 答錯）</div><div class="hbar"><button id="crhome" class="big go">⬅ 回 設定</button></div>';
-  $('#hcrr .in').innerHTML=h;CRS.cfg=null}
+  h+='<div class="crlk crlkb"></div><div class="note">成績 在 老師看板〔🏫 課堂複習〕（只 算 已經 作答 的 題目；時間 到 沒有 選 ＝ 答錯）</div><div class="hbar"><button id="crhome" class="big go">⬅ 回 設定</button></div>';
+  $('#hcrr .in').innerHTML=h;crLk(cfg.t);CRS.cfg=null}
 document.addEventListener('click',function(e){var t=e.target,c=function(s){return t.closest?t.closest(s):null},b;
   if((b=c('[data-crt]'))){if(!crGr()){fdMsg('① 請 先 選 班（上面 的 班級 號碼）');return}var k=b.getAttribute('data-crt');CRS.cls=H.cls||'';CRS.only=null;CRS.set=k;CRS.gs=null;CRS.fd=crFdOf(k);CRS.q='';CRS.fdT=fdTitle(CRS.fd);crDraw();scr('hcr');return}
   if((b=c('[data-fdo]'))){var o=b.getAttribute('data-fdo');FDS.o=FDS.o===o?'':o;FDS.q='';try{localStorage.setItem('lv_fd',FDS.o)}catch(e){}setDraw();return}
@@ -180,11 +180,11 @@ function crCls(L){var e=$('#crcls'),c=CRS.cfg;if(!e||!c)return;L=L||crRows();var
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#crsimp')){CRS.simp=!CRS.simp;try{localStorage.setItem('cr_simp',CRS.simp?'1':'0')}catch(x){}var h=$('#hcrr');if(h)h.classList.toggle('simp',CRS.simp);t.closest('#crsimp').textContent=CRS.simp?'🎨 完整版':'🧹 簡潔版'}
   if(t.closest('#vsca')){var c=CRS.cfg||CRS.lastX;caCer(c?c.set:'',crName(),function(){var g=$('#vsgrow');if(g){try{GROW.stop(g)}catch(x){}g.remove()}crEnd()})}});
 try{CRS.simp=localStorage.getItem('cr_simp')==='1'}catch(e){}
-function crUp(){var c=CRS.cfg;if(!c||c.fin)return;c.fin=1;clearInterval(CRS.tk);LDB.must('PATCH','rooms/'+H.code+'/cr',{fin:1,left:0},6);
+function crUp(){var c=CRS.cfg;if(!c||c.fin)return;c.fin=1;clearInterval(CRS.tk);crLk(c.t);if(/^f2/.test(c.set||''))LDB.del('rooms/'+H.code+'/k2');/* 第一百四十三次：時間 到 ＝ 平板 都 鎖 了，期末〔新版〕鑰匙 也 收回 */LDB.must('PATCH','rooms/'+H.code+'/cr',{fin:1,left:0},6);
   var o=$('#hcrr .in'),n=6;o.innerHTML='<div class="crup0"><div class="cru1">⏰</div><div class="cru2">時間 到！</div><div class="cru3">📝 收 成績 中… <b id="crun">'+n+'</b></div></div>';
-  var tm=setInterval(function(){n--;var e=$('#crun');if(e)e.textContent=n;if(n<=0){clearInterval(tm);crShowX()}},1000)}
+  var tm=setInterval(function(){n--;var e=$('#crun');if(e)e.textContent=n;if(n<=0){clearInterval(tm);if(typeof waGate==='function')waGate(crShowX);else crShowX()}},1000)}
 function crShowX(){var c=CRS.cfg||CRS.lastX;if(!c)return;CRS.lastX=c;crHSave(c);if(CRS.casv!==c.t){CRS.casv=c.t;var A=crRows().filter(function(x){return x.n>0&&!x.few}).map(function(x){return x.s});if(A.length)caSave(c.set,A.reduce(function(x,y){return x+y},0)/A.length,A.length,c.t)}if(CRS.stop){CRS.stop();CRS.stop=null}var L=crRows().filter(function(x){return x.n>0&&!x.few}),st=$('#crgl');
-  if(!st){st=document.createElement('div');st.id='crgl';st.innerHTML='<div id="crgls"></div><div class="crglb"><span id="awb2"></span><button id="crxs" class="ghost">⏭ 直接 看 頒獎台</button><button id="crxa" class="ghost">🔁 再 看 一次</button><button id="crxe" class="big go">⏹ 結束（學生 回 現場任務）</button></div>';document.body.appendChild(st)}
+  if(!st){st=document.createElement('div');st.id='crgl';st.innerHTML='<div id="crgls"></div><div class="crglb"><span class="crlk"></span><span id="awb2"></span><button id="crxs" class="ghost">⏭ 直接 看 頒獎台</button><button id="crxa" class="ghost">🔁 再 看 一次</button><button id="crxe" class="big go">⏹ 結束（學生 回 現場任務）</button></div>';document.body.appendChild(st)}
   st.classList.add('on');var S=$('#crgls');$('#awb2').innerHTML=AWD.bar();
   if(!L.length){AWD.stop(S);S.className='';S.innerHTML='<div class="crnone">這一場 還沒有 人 答題</div>';return}
   /* 2026-11-03 第四十二次 第 4 點（老師）：新 頒獎 典禮 AWD：開場 ➜ 第 10～6 名 ➜ 第 5、4 名 ➜ 第 3、2 名 升 上 頒獎台 ➜ 心跳 懸疑 3 2 1 ➜ 第 1 名 ➜ 全部 站 上 頒獎台；
@@ -446,3 +446,17 @@ crHSave=function(c){if(!c||!c.t||CRS.hsv===c.t)return;CRS.hsv=c.t;crRows(1).forE
   h.push({t:c.t,s:x.s,g:crGP(c.set)?x.gp:null});h=h.slice(-10);try{localStorage.setItem(k,JSON.stringify(h))}catch(e){}crHPut(H.code,k,h)})};
 if(typeof lvHL==='function'){lvHL=function(id){return crHMerge('crh_lv_'+id)};
   var lvSave0=lvSave;lvSave=function(){var sv=H.lvSv;lvSave0();if(sv===H.start||H.lvSv!==H.start)return;try{ids().forEach(function(id){var k='crh_lv_'+id;crHPut(H.code,k,crHMerge(k))})}catch(e){}}}
+
+/* 2026-12-21 第一百四十三次 結束鎖 ⑥：平板 鎖 好 了 會 寫 rooms/0班/lk/5碼 ＝ 那一場 的 t ➜ 大螢幕「🔒 N 台 鎖好 了／還 沒 回應：07、19」（看 90 秒）。
+   要 看 的 人 ＝ 這一場 有 作答 進度（crp）的 座號；兩人 一台 的 第 2 個 人（別人 的 p）不 算 一台。 */
+function crLk(t){if(!t||!H.code)return;clearInterval(CRS.lkT);var end=Date.now()+90000,room=H.code,P=JSON.parse(JSON.stringify(CRS.crp||{}));
+  function draw(v){var lk=v||{},want=Object.keys(P).filter(function(id){return P[id]&&P[id].t===t}),pt={};want.forEach(function(id){if(P[id].p)pt[P[id].p]=1});
+    want=want.filter(function(id){return !pt[id]||lk[id]===t});var done=want.filter(function(id){return lk[id]===t}),no=want.filter(function(id){return lk[id]!==t});
+    var txt=!want.length?'':'🔒 <b>'+done.length+'</b> 台 鎖好 了'+(no.length?'｜⏳ 還 沒 回應：'+no.sort().map(function(id){return ('0'+(+id.slice(3))).slice(-2)}).join('、'):'｜✅ 全部 鎖好 了');
+    [].forEach.call(document.querySelectorAll('.crlk'),function(e){e.innerHTML=txt;e.classList.toggle('ok',!!want.length&&!no.length)})}
+  function go(){LDB.get('rooms/'+room+'/lk').then(draw,function(){});if(Date.now()>end)clearInterval(CRS.lkT)}
+  draw({});go();CRS.lkT=setInterval(go,1500)}
+(function(){var s=document.createElement('style');s.textContent='.crlk{font-size:clamp(20px,2.6vh,28px);font-weight:800;color:#FFE38A;padding:4px 12px;border-radius:14px;background:rgba(0,0,0,.35)}.crlk:empty{display:none}.crlk.ok{color:#9BF0B8}.crlkb{display:block;margin:10px auto;text-align:center}';document.head.appendChild(s)})();
+
+/* 2026-12-21 第一百四十三次：設定 頁〔🔍 結束 先 看 錯題 分析／⏭ 跳過 錯題 分析：開〕（預設 先 看）*/
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hskw');if(!b)return;try{localStorage.setItem('cr_skipwa',waSkip()?'0':'1')}catch(x){}b.textContent=waSkipTx();b.classList.toggle('off',waSkip())});

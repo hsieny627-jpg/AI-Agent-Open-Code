@@ -6,13 +6,13 @@
 function OKVSRC() {
   var O = {}, tk = 0;
   function words(t) { return (String(t).replace(/’/g, "'").match(/[A-Za-z0-9]+|'[A-Za-z]+/g) || []).length; }
-  function clear(box) { clearInterval(tk); if (box) [].forEach.call(box.querySelectorAll('.gw.hl'), function (c) { c.classList.remove('hl'); }); }
+  function clear(box) { clearInterval(tk); if (box) [].forEach.call(box.querySelectorAll('.gw.hl,.gsf.hl,#ltr.hl,.hlw.hl'), function (c) { c.classList.remove('hl'); }); }
   function run(cells, text) { clearInterval(tk); if (!cells.length) return; var w = cells.map(function (c) { return Math.max(1, (c.textContent || '').replace(/[^A-Za-z0-9']/g, '').length + 1); }),
       tot = w.reduce(function (a, b) { return a + b; }, 0), t0 = Date.now(), est = Math.max(.7, words(text) * .45) * 1000, last = -1;
     tk = setInterval(function () { var a = window.AU, f; if (a && a.duration && isFinite(a.duration) && !a.paused) f = a.currentTime / a.duration; else f = (Date.now() - t0) / est;
       f = Math.max(0, Math.min(.999, f)); var acc = 0, k = 0; for (; k < w.length; k++) { acc += w[k]; if (acc / tot > f) break; }
       if (k !== last) { if (last >= 0 && cells[last]) cells[last].classList.remove('hl'); if (cells[k]) cells[k].classList.add('hl'); last = k; } }, 70); }
-  O.say = function (box, L, done, gap, sel) { var cells = box ? [].slice.call(box.querySelectorAll(sel || '.gls .gw')) : [], i = 0, at = 0; var pv = window.PD || null; stopSay(); var cb = pv || done ? function () { if (pv) pv(); if (done) done(); } : null; try { PD = cb; } catch (x) { } var my = SID;   /* 跟 sayList 一樣：被 別的 聲音 打斷 也 一定 接 下去（PD）*/
+  O.say = function (box, L, done, gap, sel) { var cells = box ? [].slice.call(box.querySelectorAll(sel || '.gls .gw')) : [], i = 0, at = 0; var pv = window.PD || null; stopSay(); var cb = pv || done ? function () { if (pv) pv(); if (done) done(); } : null; try { PD = cb; } catch (x) { } var my = SID; if (box && !cells.length && !sel) cells = [].slice.call(box.querySelectorAll('.gsf,#ltr,.hlw'));   /* 第一百四十三次：單字（開頭 的 音 兩個 字）、字母 四線格 也 亮 */    /* 跟 sayList 一樣：被 別的 聲音 打斷 也 一定 接 下去（PD）*/
     (function nx() { if (my !== SID) { clear(box); return; } if (i >= L.length) { clear(box); try { PD = null; } catch (x) { } if (cb) cb(); return; } var x = L[i++], n = words(x[1]);
       var part = cells.length ? (L.length === 1 ? cells : cells.slice(at, at + n)) : []; at += n; if (!part.length && cells.length) part = cells;
       run(part, x[1]); say1(x[1], x[0], function () { clear(box); ST = setTimeout(nx, x[2] || gap || 450); }); })(); };
@@ -35,7 +35,7 @@ function OKVSRC() {
   O.hide = function () { var o = document.getElementById('okv'); if (o) { o.classList.remove('on'); o.innerHTML = ''; } clear(); };
   return O;
 }
-const CSS = '.w9{display:inline-block;transition:transform .15s,color .15s,text-shadow .15s}.w9.hl{transform:scale(1.15);color:#B45309;text-shadow:0 0 10px rgba(255,200,90,.9)}.gw{transition:transform .18s,filter .18s}.gw.hl b{display:inline-block;transform:scale(1.16);color:#FFF6C8;text-shadow:0 0 14px rgba(255,236,150,.9)}.gw.hl i{color:#fff}' +
+const CSS = '.w9{display:inline-block;transition:transform .15s,color .15s,text-shadow .15s}.w9.hl{transform:scale(1.15);color:#B45309;text-shadow:0 0 10px rgba(255,200,90,.9)}.gw{transition:transform .18s,filter .18s}.gw.hl b{display:inline-block;transform:scale(1.16);color:#FFF6C8;text-shadow:0 0 14px rgba(255,236,150,.9)}.gw.hl i{color:#fff}.gsf,#ltr,.hlw{transition:transform .18s,filter .18s,box-shadow .18s}.gsf.hl,#ltr.hl,.hlw.hl{transform:scale(1.08);filter:brightness(1.18);box-shadow:0 0 18px rgba(255,230,140,.85);border-radius:14px}' +
   '#okv{position:fixed;inset:0;z-index:9400;display:none;align-items:center;justify-content:center;background:rgba(0,20,8,.72);padding:12px}#okv.on{display:flex}' +
   '#okv .okb{--okz:1;width:min(100%,1180px);max-height:100%;overflow:auto;background:#0B3D1E;border:5px solid #5BE38A;border-radius:28px;padding:clamp(12px,2vh,24px) clamp(14px,2.4vw,30px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px);text-align:center;animation:okIn .35s ease}' +
   '@keyframes okIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}' +

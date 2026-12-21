@@ -68,3 +68,64 @@ document.addEventListener('click', function (e) { var t = e.target; if (!t.close
 /* 按鈕：頒獎 典禮 看完 的 三個 地方 都 加（現場任務 的 課堂 任務；經典 搶答 本來 就 有〔📊 全班 錯題 分析〕）*/
 setInterval(function () { if (!waCan()) return;
   [['#awb2', 'afterbegin'], ['#vsgx', 'afterbegin'], ['#cacer .cabar', 'afterbegin']].forEach(function (p) { var e = document.querySelector(p[0]); if (e && !e.querySelector('[data-wa98]') && e.offsetParent !== null) e.insertAdjacentHTML(p[1], waBtn()); }); }, 700);
+/* ══ 2026-12-21 第一百四十三次（優化 計畫 第三節 (2)(3)(5)）：限時 任務 結束 的 順序 ══
+ *   ⏹ 結束／⏰ 時間 到 ➜ ① 🏫 本班 總平均 🆚 別班（同 一個 任務；只 寫 班級、不 寫 名次；10 秒 自己 往下）
+ *   ➜ ② 📊 全班 錯 最多 前 5 題 長條 ➜ 前 3 題 一題 一頁（正確 答案 唸完 才 亮〔▶ 下一題〕）
+ *   ➜ ③ 三題 都 看完 才 亮 金色〔🏆 下一步：頒獎 典禮〕＝ 老師 按 了 才 頒獎。
+ *   設定 頁〔⏭ 這一場 跳過 錯題 分析〕（預設 關，記 在 這台 電腦 cr_skipwa）。平板 一直 是 結束鎖（_xlive_rt.js XEND）。 */
+var WAG = { on: 0 };
+function waSkip() { try { return localStorage.getItem('cr_skipwa') === '1'; } catch (e) { return false; } }
+function waSkipTx() { return waSkip() ? '⏭ 跳過 錯題 分析：開' : '🔍 結束 先 看 錯題 分析'; }
+function waGate(done) { var c = waCfg(); if (!c || waSkip() || !waCan()) { done(); return; }
+  WAG = { on: 1, seen: {}, done: done, L: [], T: 0 }; waAvgPage(); }
+function waGateEnd() { var d = WAG.done; clearTimeout(WAG.T); WAG = { on: 0 }; waClose(); if (d) d(); }
+/* ① 本班 總平均 🆚 別班 */
+function waAvgPage() { var c = waCfg(), g = String(H.cls).charAt(0), A = (typeof crRows === 'function' ? crRows() : []).filter(function (x) { return x.n > 0 && !x.few; }).map(function (x) { return x.s; });
+  var me = A.length ? Math.round(A.reduce(function (x, y) { return x + y; }, 0) / A.length * 10) / 10 : null;
+  waShell('<div class="wa98m">⏳ 讀取 各 班 的 平均…</div>'); document.getElementById('wa98t').innerHTML = '<span class="wagst">① 🏫 班級 平均 ➜ ② 🔍 錯題 分析 ➜ ③ 🏆 頒獎 典禮</span><span class="crlk"></span>';
+  var draw = function (M) { if (!WAG.on) return; var prev = M[H.cls] ? +M[H.cls].a : null, L = (CLS[g] || []).slice(); if (L.indexOf(String(H.cls)) < 0) L.push(String(H.cls));
+    var rows = L.map(function (k) { var v = String(k) === String(H.cls) ? me : (M[k] ? +M[k].a : null);
+      return '<div class="wagr' + (String(k) === String(H.cls) ? ' me' : '') + (v == null ? ' no' : '') + '" style="--cc:' + clsCol(k) + '"><b>' + LV.esc(k) + ' 班</b><span class="wagbt"><i data-w="' + (v == null ? 0 : Math.max(2, Math.min(100, v))) + '"></i></span><strong>' + (v == null ? '還沒 做' : v + ' 分') + '</strong></div>'; }).join('');
+    var one = me == null ? '這 一場 還 沒有 人 答 滿 5 題' : prev != null && me > prev ? '🚀 ' + LV.esc(H.cls) + ' 班 比 上一次 進步 ' + Math.round((me - prev) * 10) / 10 + ' 分！' : '🏁 ' + LV.esc(H.cls) + ' 班 加油，下一次 再 往上！';
+    document.getElementById('wa98c').innerHTML = '<div class="wagav"><div class="wagring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="wgbg"/><circle cx="60" cy="60" r="52" class="wgfg" id="wagfg" pathLength="100" stroke-dasharray="0 100"/></svg><div class="wagnum"><small>本班 這一次</small><b id="wagn">0</b><small>分</small></div></div>' +
+      '<div class="wagside"><div class="wagone">' + one + '</div><div class="wagsub">同 一個 任務 · 各 班 最近 一次 的 平均（全部 答 滿 5 題 的 人）</div><div class="wagbars">' + rows + '</div></div></div>';
+    document.getElementById('wa98n').innerHTML = '<span class="wagct" id="wagct"></span><button class="big go" id="wagnx">▶ 下一步：🔍 錯題 分析</button>';
+    var t0 = Date.now(), D = 1400, tgt = me || 0; (function tick() { if (!WAG.on || !document.getElementById('wagn')) return; var p = Math.min(1, (Date.now() - t0) / D), v = Math.round(tgt * p * (2 - p) * 10) / 10;
+      document.getElementById('wagn').textContent = v; document.getElementById('wagfg').setAttribute('stroke-dasharray', (tgt * p * (2 - p)) + ' 100'); if (p < 1) requestAnimationFrame(tick); })();
+    setTimeout(function () { [].forEach.call(document.querySelectorAll('.wagbt i'), function (e, i) { setTimeout(function () { e.style.width = e.getAttribute('data-w') + '%'; }, i * 220); }); }, 300);
+    var n = window.__WAGFAST ? 3 : 10; (function cd() { var e = document.getElementById('wagct'); if (!WAG.on || !e) return; if (n <= 0) { waGate2(); return; } e.textContent = n + ' 秒 後 自己 往下'; n--; WAG.T = setTimeout(cd, 1000); })(); };
+  if (typeof caLoad === 'function') caLoad(c.set, draw); else draw({}); }
+/* ② 前 5 題 長條 總覽 */
+function waGate2() { if (!WAG.on) return; clearTimeout(WAG.T); var c = waCfg(); waShell('<div class="wa98m">⏳ 讀取 全班 的 作答…</div>');
+  var done = function (v) { if (!WAG.on) return; var L = waAgg(v, +c.t).slice(0, 5), k = 0; WAG.L = [];
+    if (!L.length) { waGateDone('🎉 這一次 全班 沒有 答錯 的 題目'); return; }
+    L.forEach(function (s) { waBank(s.k, function (b) { s.q = b && b.qs && b.qs[s.qi]; s.bn = b && b.name; if (++k < L.length) return;
+      WAG.L = L.filter(function (x) { return x.q; }); WA98.L = WAG.L.slice(0, 3); WA98.i = 0; if (!WAG.L.length) { waGateDone('找不到 題目（題庫 還 沒 更新）'); return; } waOver(); }); }); };
+  if (typeof LDB === 'undefined' || !LDB.on()) { done({}); return; }
+  LDB.get('rooms/' + H.code + '/crw').then(done, function () { done({}); }); }
+function waIco(q) { return waLsn(q) ? '👂' : q.pic || /r_/.test(String((q.o || [])[0])) ? '🖼' : q.dc || q.t ? '🧩' : '📝'; }
+function waOver() { var L = WAG.L, mx = Math.max.apply(null, L.map(function (s) { return s.w; }));
+  document.getElementById('wa98t').innerHTML = '<span class="wagst">② 📊 全班 最 需要 加強 的 ' + L.length + ' 題（點 一條 ＝ 看 那 一題）</span>';
+  document.getElementById('wa98c').innerHTML = '<div class="wagov">' + L.map(function (s, i) { return '<button class="wago' + (i < 3 ? ' must' : '') + (WAG.seen[i] ? ' seen' : '') + '" data-wagi="' + i + '"><span class="wagoi">' + waIco(s.q) + '</span><span class="wagot">' + LV.esc(waO(s.q.q)).slice(0, 60) + '</span>' +
+    '<span class="wagob"><i data-w="' + Math.max(4, s.w / mx * 100) + '"></i><b>' + s.w + ' 人 錯 ／ ' + s.n + ' 人 答</b></span><span class="wagok">' + (WAG.seen[i] ? '✔ 看過' : i < 3 ? '👀 一定 要 看' : '想 看 再 點') + '</span></button>'; }).join('') + '</div>';
+  setTimeout(function () { [].forEach.call(document.querySelectorAll('.wagob i'), function (e, i) { setTimeout(function () { e.style.width = e.getAttribute('data-w') + '%'; }, i * 250); }); }, 200);
+  waNav(); }
+function waNeed() { var n = Math.min(3, WAG.L.length), k = 0; for (var i = 0; i < n; i++) if (WAG.seen[i]) k++; return n - k; }
+function waNav(cur) { var need = waNeed(), nx = cur == null ? 0 : cur + 1, h = '';
+  if (cur != null) h += '<button class="ghost" id="wagov">📊 回 總覽</button>' + (WAG.L[cur].q.au ? '<button class="big wa98s2" data-was="a">🔊 唸 正確 答案</button>' : '');
+  if (nx < Math.min(3, WAG.L.length)) h += '<button class="big go" id="wagq" data-wagi="' + nx + '"' + (cur != null && !WAG.seen[cur] ? ' disabled' : '') + '>' + (cur == null ? '▶ 開始 看 第 1 題' : '▶ 下一題（第 ' + (nx + 1) + ' 題）') + '</button>';
+  h += '<button class="big wagaw' + (need ? ' off' : '') + '" id="wagaw"' + (need ? ' disabled' : '') + '>' + (need ? '🔒 先 看完 ' + need + ' 題 才 頒獎' : '🏆 下一步：頒獎 典禮') + '</button>';
+  document.getElementById('wa98n').innerHTML = h; }
+function waGateDone(msg) { document.getElementById('wa98c').innerHTML = '<div class="wa98m">' + msg + '</div>'; document.getElementById('wa98n').innerHTML = '<button class="big wagaw" id="wagaw">🏆 下一步：頒獎 典禮</button>'; }
+function waShowQ(i) { WA98.L = WAG.L; WA98.i = i; waDraw(0); document.getElementById('wa98t').innerHTML = '<span class="wagst">② 🔍 第 ' + (i + 1) + ' 題 ／ ' + Math.min(3, WAG.L.length) + '</span>'; waNav(i);
+  var s = WAG.L[i], q = s.q, ok = function () { if (!WAG.on || WA98.i !== i) return; WAG.seen[i] = 1; waNav(i); };
+  if (q.au && H.say) setTimeout(function () { if (WAG.on && WA98.i === i) LV.say(q.au, q.ae, 1, ok); }, 700); else setTimeout(ok, window.__WAGFAST ? 300 : 6000);
+  setTimeout(ok, window.__WAGFAST ? 400 : 15000); }
+document.addEventListener('click', function (e) { var t = e.target; if (!t.closest || !WAG.on) return;
+  var w = t.closest('[data-wai]'); if (w) { e.stopPropagation(); waShowQ(+w.getAttribute('data-wai')); return; }
+  if (t.closest('[data-wan]')) { e.stopPropagation(); return; }
+  if (t.closest('#wagnx')) { waGate2(); return; }
+  var b = t.closest('[data-wagi]'); if (b && !b.disabled) { waShowQ(+b.getAttribute('data-wagi')); return; }
+  if (t.closest('#wagov')) { try { LV.stopSay(); } catch (x) {} waOver(); return; }
+  b = t.closest('#wagaw'); if (b && !b.disabled) { waGateEnd(); return; }
+  if (t.closest('#wa98x')) { waGateEnd(); return; } }, true);
