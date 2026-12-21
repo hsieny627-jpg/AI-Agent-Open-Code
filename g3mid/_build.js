@@ -1226,7 +1226,7 @@ REN.gc=function(q,st){var opts=shuf(q.o.slice()),w=H('div','gcw'),my=QID;st.appe
   setTimeout(function(){if(R.q!==q||my!==QID)return;tPause();sayList([['',q.say],['',q.say]],function(){if(R.q===q&&!BUSY)tGo()})},400)};
 FB.gc=function(q,p){return {you:p&&p!==q.k?'<span class="gcy">'+gcPic(p)+'</span>':'',body:'<div class="gcfb">'+gcPic(q.k)+'</div>'+gloss(q.en),say:q.say,show:q.en}};
 /* ══ 2026-12-20 第一百四十一次：🏁 期末 25 題〔新版〕（計畫 g3mid/2026-12-20_第一百三十四次_期末25題新版_製作計畫.md；規格 g3mid/CLAUDE.md 最上面「第一百四十一次」）══
-   題庫 加密（_fin2.enc.js），只有 老師 在 ⚡ 現場任務 開（set f2a～f2e）、大螢幕 把 鑰匙 寫到 rooms/0班/k2 的 時候 平板 才 解得開；在家、公開 網址 一題 都 拿不到。
+   題庫 加密（fin2enc.js），只有 老師 在 ⚡ 現場任務 開（set f2a～f2e）、大螢幕 把 鑰匙 寫到 rooms/0班/k2 的 時候 平板 才 解得開；在家、公開 網址 一題 都 拿不到。
    XBK 'N'：主題 NTH（a ＝ 考卷 A～C）；一題 ＝ {id, sec, fam, …, e:[錯誤 類型]}；題號 ＝ id（XA() ＝ NB.Q）。
    第 1 次 25 題（A 8、B 8、C 9；同 一大題 先 抽 這位 學生 練 最少 次 的 家族、先 出 沒 做過 的）；第 2 次 以後 10 題（先 出 上次 錯 的 原題 ➜ 同 家族 類似題 ➜ 補）。
    素面版：作答 核心 ＝ 現成 的（👂 開頭 的 音 REN.gs）＋ 兩個 新 的（na 聽 字 選 第一個 字母、nc 聽 句子 兩張 圖 選 一張）；遊戲 外殼 等 老師 說「同意」再 加。 */
@@ -1837,7 +1837,7 @@ ${D.FIN.ART.CSS}
 <body>
 ${CL.home(3, '../', 'school')}
 ${BODY}
-<script src="_fin2.enc.js"></script><script src="_fin2rt.js"></script><script src="../live/fb.js"></script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_lb.js'), 'utf8')}</script><script>/* 第一百一十五次：⚡ 現場任務 結束 ＝ 本班 即時 排行榜＋〔🔁 再一次〕*/LB.auto(function(){if(typeof CR==='undefined'||!CR||!CR.cfg||!CR.room)return null;var id=typeof SCID!=='undefined'?String(SCID||''):'',c=(CR.pn||{})[id];return {room:CR.room,t:CR.t,id:id,mine:id&&c?{id:id,n:c.n,ok:c.ok,s:c.n?Math.round(c.ok/c.n*1000)/10:0,gp:0}:null}});</script>
+<script src="fin2enc.js"></script><script src="fin2rt.js"></script><script src="../live/fb.js"></script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_xlive_rt.js'), 'utf8')}</script><script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_lb.js'), 'utf8')}</script><script>/* 第一百一十五次：⚡ 現場任務 結束 ＝ 本班 即時 排行榜＋〔🔁 再一次〕*/LB.auto(function(){if(typeof CR==='undefined'||!CR||!CR.cfg||!CR.room)return null;var id=typeof SCID!=='undefined'?String(SCID||''):'',c=(CR.pn||{})[id];return {room:CR.room,t:CR.t,id:id,mine:id&&c?{id:id,n:c.n,ok:c.ok,s:c.n?Math.round(c.ok/c.n*1000)/10:0,gp:0}:null}});</script>
 ${AUD ? '<script src="audio/aud.js"></script><script src="audio/w/aud.js"></script>' : ''}${['rv', 'rvw'].filter(d => fs.existsSync(path.join(__dirname, 'audio', d, 'aud.js'))).map(d => '<script src="audio/' + d + '/aud.js"></script>').join('')}${['m1', 'm2'].filter(d => fs.existsSync(path.join(__dirname, 'audio', d, 'aud.js'))).map(d => '<script src="audio/' + d + '/aud.js"></script>').join('')}
 <script>${BORROWJS}</script>
 <script>${JS}</script>

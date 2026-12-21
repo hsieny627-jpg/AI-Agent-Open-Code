@@ -3310,7 +3310,7 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
 <div id="gain"></div>
 <div id="fb"><div class="box" id="fbx"></div></div>
 <div id="go"></div><div id="bossfx"></div><div id="coop"></div><div id="wb9"></div><div id="duob"></div><div id="dcl"></div><div id="wp"></div><div id="cfz"></div><div id="crw"></div><div id="xq"><div class="xqb"><div class="xqi">🛑</div><div class="xqh">真的 要 離開 嗎？</div><div class="xqt" id="xqt"></div><div class="xqbtn"><button id="xstay">▶ 繼續 作答</button><button id="xleave">🚪 先 離開</button></div></div></div>
-<script src="_fin2.enc.js"></script><script src="_fin2rt.js"></script><script src="../live/fb.js"></script><script>/* live/_db.js — ⚡ 現場任務的「即時資料庫」：Firebase Realtime Database（老師 C8 第 16 題：Firebase）。只寫 ES5（iPad iOS 14）。
+<script src="fin2enc.js"></script><script src="fin2rt.js"></script><script src="../live/fb.js"></script><script>/* live/_db.js — ⚡ 現場任務的「即時資料庫」：Firebase Realtime Database（老師 C8 第 16 題：Firebase）。只寫 ES5（iPad iOS 14）。
    網址在 live/fb.js 的 window.LIVE_DB（空白 ＝ 現場任務關著）。量測（live/_verify.js）：LIVE_DB 指到量測自己開的假伺服器，**絕對不連真的 Firebase**。
    資料只有：班級的遊戲（0＋班級）、5 碼、答了第幾個、分數、英雄圖的代號。**沒有姓名**。
 
@@ -5456,7 +5456,7 @@ REN.gc=function(q,st){var opts=shuf(q.o.slice()),w=H('div','gcw'),my=QID;st.appe
   setTimeout(function(){if(R.q!==q||my!==QID)return;tPause();sayList([['',q.say],['',q.say]],function(){if(R.q===q&&!BUSY)tGo()})},400)};
 FB.gc=function(q,p){return {you:p&&p!==q.k?'<span class="gcy">'+gcPic(p)+'</span>':'',body:'<div class="gcfb">'+gcPic(q.k)+'</div>'+gloss(q.en),say:q.say,show:q.en}};
 /* ══ 2026-12-20 第一百四十一次：🏁 期末 25 題〔新版〕（計畫 g3mid/2026-12-20_第一百三十四次_期末25題新版_製作計畫.md；規格 g3mid/CLAUDE.md 最上面「第一百四十一次」）══
-   題庫 加密（_fin2.enc.js），只有 老師 在 ⚡ 現場任務 開（set f2a～f2e）、大螢幕 把 鑰匙 寫到 rooms/0班/k2 的 時候 平板 才 解得開；在家、公開 網址 一題 都 拿不到。
+   題庫 加密（fin2enc.js），只有 老師 在 ⚡ 現場任務 開（set f2a～f2e）、大螢幕 把 鑰匙 寫到 rooms/0班/k2 的 時候 平板 才 解得開；在家、公開 網址 一題 都 拿不到。
    XBK 'N'：主題 NTH（a ＝ 考卷 A～C）；一題 ＝ {id, sec, fam, …, e:[錯誤 類型]}；題號 ＝ id（XA() ＝ NB.Q）。
    第 1 次 25 題（A 8、B 8、C 9；同 一大題 先 抽 這位 學生 練 最少 次 的 家族、先 出 沒 做過 的）；第 2 次 以後 10 題（先 出 上次 錯 的 原題 ➜ 同 家族 類似題 ➜ 補）。
    素面版：作答 核心 ＝ 現成 的（👂 開頭 的 音 REN.gs）＋ 兩個 新 的（na 聽 字 選 第一個 字母、nc 聽 句子 兩張 圖 選 一張）；遊戲 外殼 等 老師 說「同意」再 加。 */

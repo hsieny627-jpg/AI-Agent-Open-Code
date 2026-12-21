@@ -1,4 +1,4 @@
-/* g3mid/_fin2rt.js — 期末 25 題〔新版〕題庫 解密（三、四年級、現場任務 大螢幕、老師 專用 頁 共用；計畫 第十三節）。只寫 ES5（iPad iOS 14）。
+/* g3mid/fin2rt.js — 期末 25 題〔新版〕題庫 解密（三、四年級、現場任務 大螢幕、老師 專用 頁 共用；計畫 第十三節）。只寫 ES5（iPad iOS 14）。
    F2.dec(鑰匙, 加密檔) ➜ Promise(題庫)；F2.pass(通關密語, 加密檔) ➜ 算出 鑰匙（PBKDF2 60 萬 次，約 1 秒）＋ 解開 驗證 ＋ 存在 這台 電腦（存 鑰匙，不 存 密語）；F2.saved() ＝ 這台 電腦 存 的 鑰匙 */
 var F2=(function(){
   function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}

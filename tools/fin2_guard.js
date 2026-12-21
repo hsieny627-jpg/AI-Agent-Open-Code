@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..'), P = process.env.FIN2P || ''; if (!P) { 
 const E = [], diff = execSync('git diff --cached -U0', { cwd: ROOT, maxBuffer: 1 << 28 }).toString('utf8').split('\n').filter(l => /^\+/.test(l) && !/^\+\+\+/.test(l)).join('\n').replace(/’/g, "'");
 const files = execSync('git diff --cached --name-only', { cwd: ROOT }).toString().split('\n');
 const old = ['g3mid/_fin_data.js', 'g3mid/_data.js', 'g3mid/_class_data.js', 'g3mid/_exam_data.js', 'g3mid/_pool.js', 'midterm/_fin_data.js', 'midterm/_data.js'].map(f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } }).join('\n').replace(/’/g, "'");
-for (const g of ['g3mid', 'midterm']) { const f = path.join(ROOT, g, '_fin2.enc.js'); if (!fs.existsSync(f)) continue; global.window = {}; eval(fs.readFileSync(f, 'utf8')); const FE = window.FIN2E;
+for (const g of ['g3mid', 'midterm']) { const f = path.join(ROOT, g, 'fin2enc.js'); if (!fs.existsSync(f)) continue; global.window = {}; eval(fs.readFileSync(f, 'utf8')); const FE = window.FIN2E;
   const KEY = crypto.pbkdf2Sync(P.trim(), Buffer.from(FE.s, 'base64'), FE.n, 32, 'sha256');
   const d = Buffer.from(FE.d, 'base64'), dc = crypto.createDecipheriv('aes-256-gcm', KEY, Buffer.from(FE.iv, 'base64')); dc.setAuthTag(d.slice(-16)); const B = JSON.parse(Buffer.concat([dc.update(d.slice(0, -16)), dc.final()]));
   const S = new Set(); B.Q.forEach(q => { [q.en].concat((q.say || []).map(s => s[1])).forEach(t => { if (t && t.split(/\s+/).length >= 4) S.add(t.replace(/’/g, "'")); }); });

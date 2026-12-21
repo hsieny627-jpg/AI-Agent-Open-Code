@@ -1,5 +1,5 @@
 /* tools/fin2_crypt.js — 期末 25 題〔新版〕題庫 加密（計畫 g3mid/2026-12-20_第一百三十四次_期末25題新版_製作計畫.md 第十三節，老師 Q1 選 甲）
- *   FIN2KEY=通關密語 node tools/fin2_crypt.js enc 3 <暫存區 原始 題庫.json> [<語音 對照.json>]   ➜ g3mid/_fin2.enc.js（4 ＝ midterm/）
+ *   FIN2KEY=通關密語 node tools/fin2_crypt.js enc 3 <暫存區 原始 題庫.json> [<語音 對照.json>]   ➜ g3mid/fin2enc.js（4 ＝ midterm/）
  *   FIN2KEY=通關密語 node tools/fin2_crypt.js dec 3 <輸出.json>                                 ➜ 解開（新 對話 接手 用；輸出 一定 放 暫存區）
  * 通關密語 只 從 環境 變數 讀，不 印、不 寫 檔。原始 題庫 不 進 repo（.gitignore 也 擋 _fin2_data*）。
  * 加密：PBKDF2-SHA256 60 萬 次（密語＋公開 的 SALT）➜ 256 位元 鑰匙 ➜ AES-GCM。兩個 年級 同 一把 鑰匙（老師 輸入 一次）。
@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path'), C = require('crypto'), cp = re
 const SALT = 'EClRS4lR06jm3HB4XIToXA==', ITER = 600000;
 const pass = process.env.FIN2KEY; if (!pass) { console.error('要 設 FIN2KEY（通關密語）'); process.exit(1); }
 const key = C.pbkdf2Sync(pass, Buffer.from(SALT, 'base64'), ITER, 32, 'sha256');
-const [, , cmd, g, a1, a2] = process.argv, DIR = path.join(__dirname, '..', g === '4' ? 'midterm' : 'g3mid'), OUT = path.join(DIR, '_fin2.enc.js');
+const [, , cmd, g, a1, a2] = process.argv, DIR = path.join(__dirname, '..', g === '4' ? 'midterm' : 'g3mid'), OUT = path.join(DIR, 'fin2enc.js');
 if (cmd === 'enc') {
   const B = JSON.parse(fs.readFileSync(a1, 'utf8'));
   if (a2) {

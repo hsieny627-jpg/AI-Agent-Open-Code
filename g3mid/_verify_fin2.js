@@ -6,11 +6,11 @@ const path = require('path'), fs = require('fs'), http = require('http'), crypto
 const ROOT = path.join(__dirname, '..'), E = []; let n = 0, HTTP = '';
 const { make } = require('../score/_gas_stub.js'), PW = 'pw-verify', URL0 = 'https://script.test/exec';
 const P = process.env.FIN2P || '';
-global.window = {}; eval(fs.readFileSync(path.join(__dirname, '_fin2.enc.js'), 'utf8')); const FE = window.FIN2E;
+global.window = {}; eval(fs.readFileSync(path.join(__dirname, 'fin2enc.js'), 'utf8')); const FE = window.FIN2E;
 const KEY = P ? crypto.pbkdf2Sync(P.trim(), Buffer.from(FE.s, 'base64'), FE.n, 32, 'sha256').toString('base64') : '';
 let BANK = null; if (KEY) { const d = Buffer.from(FE.d, 'base64'), dc = crypto.createDecipheriv('aes-256-gcm', Buffer.from(KEY, 'base64'), Buffer.from(FE.iv, 'base64')); dc.setAuthTag(d.slice(-16)); BANK = JSON.parse(Buffer.concat([dc.update(d.slice(0, -16)), dc.final()]).toString('utf8')); }
 function serve() { return new Promise(ok => { const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
-  const s = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (er, b) => { if (er) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); });
+  const s = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); /* 第一百四十二次：跟 GitHub Pages 一樣，底線 開頭 的 檔 不 送 */ if (/\/_[^/]*$/.test(decodeURIComponent(q.url.split('?')[0]))) { r.writeHead(404); r.end(); return; } fs.readFile(f, (er, b) => { if (er) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); });
   s.listen(0, '127.0.0.1', () => { HTTP = 'http://127.0.0.1:' + s.address().port; ok(s); }); }); }
 const DB = {}; const seg = p => p.replace(/^\/+|\.json$/g, '').split('/').filter(Boolean);
 function dget(p) { let o = DB; for (const k of seg(p)) { if (o == null || typeof o !== 'object') return null; o = o[k]; } return o === undefined ? null : o; }
@@ -42,7 +42,7 @@ async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#
 (async () => { const srv = await serve(), br = await chromium.launch();
   /* ① 公開 的 檔案 抓不到 題目 句子（有 鑰匙 才 比對）*/
   if (BANK) { const old = ['g3mid/_fin_data.js', 'g3mid/_data.js', 'g3mid/_class_data.js', 'g3mid/_exam_data.js', 'g3mid/_pool.js'].map(f => fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), 'utf8') : '').join('\n').replace(/’/g, "'");
-    const pub = ['g3mid/index.html', 'g3mid/tfin2.html', 'live/host.html', 'g3mid/_fin2.enc.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+    const pub = ['g3mid/index.html', 'g3mid/tfin2.html', 'live/host.html', 'g3mid/fin2enc.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
     BANK.Q.filter(q => q.en).forEach(q => { n++; if (pub.indexOf(q.en) >= 0 && old.indexOf(q.en) < 0) E.push('公開 檔案 裡 看得到 題目 句子 第 ' + q.id + ' 題'); });
     n++; if (BANK.Q.length !== 48) E.push('題庫 不是 48 題：' + BANK.Q.length);
     n++; const sc = {}; BANK.Q.forEach(q => sc[q.sec] = (sc[q.sec] || 0) + 1); if (sc.A !== 15 || sc.B !== 15 || sc.C !== 18) E.push('A／B／C 題數 不對 ' + JSON.stringify(sc));

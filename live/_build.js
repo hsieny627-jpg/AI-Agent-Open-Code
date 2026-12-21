@@ -81,7 +81,7 @@ const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir
   fs.readdirSync(dir).forEach(x => { if (!used.has(x.replace(/\.json$/, ''))) fs.unlinkSync(path.join(dir, x)); }); }
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
 const host = head('現場任務 大螢幕', CER) + `<body class="host">
-<script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/_fin2.enc.js"></script><script src="../g3mid/_fin2rt.js"></script>
+<script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2rt.js"></script>
 <div id="net" class="net" hidden>📶 網路 不穩：重新 連線 中…（不用 按 任何 東西）</div>
 <div id="hnav" class="hnav"><a href="../index.html">🏠 總首頁</a><a class="t" href="../teacher/index.html">老師看板</a></div>
 <div id="hstp" class="hstp" hidden></div><div id="hqrc" class="sqrc hq2" hidden><div class="qrb"></div><span>📱 掃 我 登入</span></div>
@@ -143,3 +143,5 @@ require('./_setup_page.js');
 console.log('live ok：題目 三年級 ' + QB.LIST[3].length + ' 組、四年級 ' + QB.LIST[4].length + ' 組；挑戰題 ' + CHAL[3].sp.length + '／' + CHAL[4].sp.length + ' 字；大螢幕 ' + Math.round(host.length / 1024) + ' KB、平板 ' + Math.round(stu.length / 1024) + ' KB');
 
 require('./_prog_page.js');   /* 2026-12-15 第一百一十九次：🚀 進步 之星 怎麼 算 秒懂 動畫 ➜ live/prog.html */
+/* 第一百四十二次：GitHub Pages 不 送 底線 開頭 的 檔 ➜ 外連 用 的 那 一份 叫 db.js（hope/、review2/retro.html 用）*/
+fs.writeFileSync(path.join(__dirname, 'db.js'), fs.readFileSync(path.join(__dirname, '_db.js'), 'utf8'));
