@@ -123,6 +123,7 @@ var LV={
   AE:null,
   stopSay:function(){try{if(LV.AE){LV.AE.pause();LV.AE.onended=null}speechSynthesis&&speechSynthesis.cancel()}catch(e){}clearTimeout(LV.ST)},
   say:function(src,text,n,done){LV.stopSay();n=n||1;var k=0;
+    if(/\|/.test(src||'')){var L=String(src).split('|');for(var r=n;r>1;r--)L=L.concat(String(src).split('|'));(function go(i){if(i>=L.length){if(done)done();return}LV.say(L[i],text,1,function(){go(i+1)})})(0);return}   /* 第一百四十五次：好幾 句（對話、排 順序）＝ 用 | 隔開，一句 一句 唸 */
     function one(){if(k>=n){if(done)done();return}k++;
       var next=function(){LV.ST=setTimeout(one,800)};
       if(src){try{LV.AE=LV.AE||new Audio();LV.AE.src=src;LV.AE.onended=next;var pr=LV.AE.play();if(pr&&pr.catch)pr.catch(function(){tts(next)});return}catch(e){}}

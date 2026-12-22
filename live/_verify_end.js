@@ -50,7 +50,7 @@ const look = p => p.evaluate(() => { const L = document.getElementById('xendL'),
 async function tryClick(p) { const vp = p.viewportSize(); const c0 = await p.evaluate(() => window.__CLK || 0); await p.mouse.click(vp.width / 2, vp.height / 2).catch(() => {}); await p.touchscreen.tap(vp.width * .3, vp.height * .6).catch(() => {}); return (await p.evaluate(() => window.__CLK || 0)) - c0; }
 function cr(t, o, extra) { return Object.assign({ on: 1, t, d: 10 * 60000, left: 10 * 60000, fin: 0 }, o, extra || {}); }
 (async () => { const srv = await serve(), br = await chromium.launch();
-  for (const vp of OLD ? [[1024, 768]] : [[1024, 768], [820, 1180], [1920, 1080]]) { const tag = vp.join('×');
+  for (const vp of OLD ? [[1024, 768]] : [[1024, 768], [820, 1180], [1920, 1080]].filter((v, i) => process.env.VPI == null || +process.env.VPI === i)) { const tag = vp.join('×');
     for (const [nm, pg, room, o] of PAGES) { if (process.env.PG && !process.env.PG.split(',').some(x => pg.indexOf(x) === 0)) continue; if (vp[0] !== 1024 && pg !== 'g3mid/index.html') continue;   /* 另外 兩種 螢幕 只 量 一頁（鎖 的 畫面 一樣）*/
       const az = o.set === 'az', id = (room.slice(1) + '01');
       for (const sc of ['結束', '時間 到', '斷線 中 時間 到', '重新 整理', '離開 再 進來']) { if (az && sc !== '結束' && sc !== '時間 到') continue;

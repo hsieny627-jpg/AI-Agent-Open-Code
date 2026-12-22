@@ -1034,7 +1034,9 @@ function hPrint(){var d=new Date(DATA.now+288e5),dt0=d.getUTCFullYear()+' 年 '+
       '<div class="ca">'+esc(c.aw)+'</div><div class="cl">'+esc(c.l)+'</div><div class="cd">'+dt0+'</div></div>'}).join('');
   window.print()}
 /* 題庫：三、四年級共用的（Review 1 遊戲）存成 g*r1_… */
-function bankOf(set){var mo=/^g([34])gm_vs-o(.+)$/.exec(set);if(mo)return bankOf('g'+(mo[1]==='3'?4:3)+'gm_vs-'+mo[2]);   /* 第九十三次 H：別的 年級 的 題目 ＝ 換回 那 一個 年級 的 題庫 */
+var F2BX=null,F2ST=0;   /* 2026-12-22 第一百四十五次：🏁 期末〔新版〕題庫 加密 ➜ 這台 電腦 有 鑰匙（老師 專用 頁 打過 通關密語）才 解開 */
+function f2Ld(){if(F2ST)return;F2ST=1;try{if(!localStorage.getItem('f2key'))return}catch(e){return}var L=['fin2enc.js','fin2rt.js','f2bank.js'],i=0;(function nx(){if(i>=L.length){F2.dec(F2.saved()).then(function(B){F2BX=F2BK(B,'../g3mid/');F2ST=2;if(DATA)draw()},function(){});return}var s=document.createElement('script');s.src='../g3mid/'+L[i++];s.onload=nx;document.head.appendChild(s)})()}
+function bankOf(set){if(/_g3f-([xng](25|50)|x00)$/.test(set)){if(F2BX)return {name:F2BX.name+(/x00$/.test(set)?'':'｜'+F2NM[F2SET(set)]),qs:F2BX.qs};f2Ld();return null}var mo=/^g([34])gm_vs-o(.+)$/.exec(set);if(mo)return bankOf('g'+(mo[1]==='3'?4:3)+'gm_vs-'+mo[2]);   /* 第九十三次 H：別的 年級 的 題目 ＝ 換回 那 一個 年級 的 題庫 */
   var mx=/^g(\\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set);if(mx)return BANK['g'+mx[1]+'gm_'+mx[2]]||null;var m=/^g(\\d)gm_vs-([sr])(.+)$/.exec(set);if(m)return BANK['g'+m[1]+'gm_'+m[3]]||BANK['g*r1_'+m[3]]||null;   /* 第五十五次 第 7 點：⚔️ 左右 對戰 用 某個 主題 ＝ 原本 那個 遊戲 的 題庫 */
   return BANK[set]||BANK[String(set).replace(/^g\\d/,'g*')]||null}
 function qOf(k){var a=k.split('#'),b=bankOf(a[0]);return b&&b.qs[+a[1]]?{set:b,q:b.qs[+a[1]]}:null}
@@ -1047,7 +1049,7 @@ function rdQ(q){var w=/\s/.test(q.show)?'「'+q.show+'」':q.show;return '👀 '
 function qText(q){return q.k==='read'?rdQ(q):isLsn(q)?'🔊（聽力題）'+(q.k==='listen'?q.q:''):q.q}
 /* 放聲音：預先錄好的語音檔（q.au／q.al／q.ao，score/_build.js 算好的）；沒有 ＝ 瀏覽器的英文語音。cb ＝ 唸完 */
 var AEL=null;
-function play(url,text,cb){var done=false,fin=function(){if(!done){done=true;if(cb)cb()}};try{speechSynthesis.cancel()}catch(e){}
+function play(url,text,cb){if(/\\|/.test(url||'')){var pL=String(url).split('|');(function go(i){if(i>=pL.length){if(cb)cb();return}play(pL[i],text,function(){go(i+1)})})(0);return}var done=false,fin=function(){if(!done){done=true;if(cb)cb()}};try{speechSynthesis.cancel()}catch(e){}
   if(AEL){try{AEL.pause()}catch(e){}AEL=null}
   var tts=function(){try{var u=new SpeechSynthesisUtterance(String(text||'').replace(/[’]/g,"'"));u.lang='en-US';u.rate=.85;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,6000)}catch(e){fin()}};
   if(!url){tts();return}
@@ -1632,30 +1634,30 @@ function g3Col(v){return v<=59?'p0':v<=80?'p1':'p2'}
    ② 錯題 分析：每一關（遊戲）全班 的 正確率 長條（最 難 的 排 前面）
    ③ 錯題 排行榜：答錯率 最高 的 15 題 ➜ 點 一題 ＝ 詳解（每個 選項 幾 %、最多人 選 的 錯 答案、💡 為什麼、📺 全班 訂正：逐字 中文、整句 中文、唸 3 次 美式 發音）*/
 var QDR=null,QDS=false;
-function paneX(g,hm){var CC=SC.CLASSES[g]||[],c=G3C&&CC.indexOf(G3C)>=0?G3C:(F.g===g&&F.cls?F.cls:CC[0]);G3C=c;var FN=hm==='f',HK=FN?'f25':'h25',r=range(),re=FN?(g===3?/^g3gm_g3f-(f)(25)$/:/^g4gm_g4f-(f)(25)$/):hm?(g===3?/^g3gm_g3m-(h)(25)$/:/^g4gm_mt-(h)(25)$/):g===3?/^g3gm_g3m-([xng])(25|50)$/:/^g4gm_(?:mt|g3m)-([xng])(25|50)$/;   /* 第四十六次：四年級 的 班（400 課後班）也 有 成長測驗 g4gm_g3m-g25 */
-  var RS=ALL.filter(function(x){return re.test(x.set)&&!x.x&&x.cls===c&&(r.from==null||x.t>=r.from)&&(r.to==null||x.t<r.to)});QDR=RS;
-  var COLS=hm?[[HK,FN?'🏁 最近 一次':'🏠 最近 一次'],['hb','🏆 最高'],['hd','📅 最近 哪一天']]:[['x25','📝 25 題'],['x50','📝 50 題'],['n25','📝 新 25 題'],['n50','📝 新 50 題']].concat([['g25','📝 成長測驗']]),P={};
+function paneX(g,hm,nw){if(nw)f2Ld();var CC=SC.CLASSES[g]||[],c=G3C&&CC.indexOf(G3C)>=0?G3C:(F.g===g&&F.cls?F.cls:CC[0]);G3C=c;var FN=hm==='f',HK=FN?'f25':'h25',r=range(),re=FN?(g===3?/^g3gm_g3f-(f)(25)$/:/^g4gm_g4f-(f)(25)$/):hm?(g===3?/^g3gm_g3m-(h)(25)$/:/^g4gm_mt-(h)(25)$/):nw?(g===3?/^g3gm_g3f-([xng])(25|50)$/:/^g4gm_g4f-([xng])(25|50)$/):g===3?/^g3gm_g3m-([xng])(25|50)$/:/^g4gm_(?:mt|g3m)-([xng])(25|50)$/;   /* 第四十六次：四年級 的 班（400 課後班）也 有 成長測驗 g4gm_g3m-g25 */
+  var RS=ALL.filter(function(x){return re.test(x.set)&&!x.x&&x.cls===c&&(r.from==null||x.t>=r.from)&&(r.to==null||x.t<r.to)});QDR=nw?RS.map(function(x){return Object.assign({},x,{set:'g'+g+'gm_g'+g+'f-x00'})}):RS;   /* 期末〔新版〕：5 個 主題 共用 同 一個 題庫 ➜ 同 一題 合 起來 算（不 重複 列 5 次）*/
+  var COLS=hm?[[HK,FN?'🏁 最近 一次':'🏠 最近 一次'],['hb','🏆 最高'],['hd','📅 最近 哪一天']]:nw?(g===3?[['x25','① A～C 大題'],['n25','② A～D 大題'],['g25','③ A～F 大題'],['x50','④ 整張 A～H'],['n50','⑤ 閱讀 E～H']]:[['x25','主題 ①'],['n25','主題 ②'],['g25','主題 ③'],['x50','主題 ④'],['n50','主題 ⑤']]):[['x25','📝 25 題'],['x50','📝 50 題'],['n25','📝 新 25 題'],['n50','📝 新 50 題']].concat(nw?[]:[['g25','📝 成長測驗']]),P={};
   RS.slice().sort(function(a,b){return a.t-b.t}).forEach(function(x){var m=re.exec(x.set),k=m[1]+m[2],p=P[x.id]=P[x.id]||{};p[k]=p[k]||{n:0};p[k].n++;p[k].s=x.s;p[k].q=(x.qs||[]).length;p[k].pt=x.pt;p[k].pto=x.ptot;if(hm){p.hb=p.hb||{n:0,s:-1};p.hb.n++;if(x.s>p.hb.s)p.hb.s=x.s;p.hd={n:0,d:dt(x.t).split(' ')[0]}}});XROWS={g:g,hm:hm,c:c,cols:COLS,ids:null,P:P};
   var ids=(RCLS[c]||[]).slice();Object.keys(P).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});ids.sort();
-  XROWS.ids=ids;var h='<div class="fvhd g3h">'+(FN?'🏁 '+(g===3?'三':'四')+'年級 期末 25 題 闖關（上課＋回家）：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的）</small>':hm?'🏠 '+(g===3?'三':'四')+'年級 25 題 闖關（回家）：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的）</small>':'📝 '+(g===3?'三':'四')+'年級 期中 挑戰：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的；分數 ＝ 最近 一次）</small>')+'</div>'+
+  XROWS.ids=ids;var h='<div class="fvhd g3h">'+(FN?'🏁 '+(g===3?'三':'四')+'年級 期末 25 題 闖關（上課＋回家）：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的）</small>':hm?'🏠 '+(g===3?'三':'四')+'年級 25 題 闖關（回家）：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的）</small>':(nw?'🏁 '+(g===3?'三':'四')+'年級 期末〔新版〕5 個 主題（上課）':'📝 '+(g===3?'三':'四')+'年級 期中 挑戰')+'：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的；分數 ＝ 最近 一次）</small>')+'</div>'+
     (FN?'<div class="g3sw"><a class="crqr" href="../review/fin.html" target="_blank">🔍 審查 動畫＋題目＋答案</a><a class="crqr" href="../go25/fin.html?g='+g+'" target="_blank">📱 '+(g===3?'三':'四')+'年級 期末 25 題 闖關 QR／網址</a><button data-crdl="1">⬇ 下載 Excel（這一班）</button></div>':hm?'<div class="g3sw"><a class="crqr" href="../go25/index.html?g='+g+'" target="_blank">📱 '+(g===3?'三':'四')+'年級 25 題 闖關 QR／網址</a><a class="crqr t25" href="../'+(g===3?'g3mid':'midterm')+'/t25.html" target="_blank">🏠 '+(g===3?'三':'四')+'年級 25 題 闖關（老師 專用）</a><button data-crdl="1">⬇ 下載 Excel（這一班）</button></div>':'')+
     '<div class="g3sw">'+CC.map(function(x){return '<button data-g3c="'+x+'" class="'+(x===c?'on':'')+'" style="border-color:'+ccol(x)+'">'+esc(SC.cname(x))+'</button>'}).join('')+'</div>';
   if(hm)h+=h25Done(g,re);
-  if(!RS.length)return h+'<div class="note">'+(FN?'這個 時間、這一班 還沒有 人 做 期末 25 題 闖關（學生 回家 掃 QR，或 英文課 在〔⚡ 現場任務〕開）。':hm?'這個 時間、這一班 還沒有 人 做 25 題 闖關（學生 回家 掃 QR）。':'這個 時間、這一班 還沒有 人 做 期中 挑戰（英文課 在〔⚡ 現場任務〕開）。')+'</div>';
+  if(!RS.length)return h+'<div class="note">'+(FN?'這個 時間、這一班 還沒有 人 做 期末 25 題 闖關（學生 回家 掃 QR，或 英文課 在〔⚡ 現場任務〕開）。':hm?'這個 時間、這一班 還沒有 人 做 25 題 闖關（學生 回家 掃 QR）。':'這個 時間、這一班 還沒有 人 做 '+(nw?'期末〔新版〕':'期中 挑戰')+'（英文課 在〔⚡ 現場任務〕開）。')+'</div>';
   /* ① 學生 成績 */
   /* 2026-11-01 第三十九次（老師 C45 ③ 甲）：分數 旁邊 寫「答 N 題」；答不到 5 題 ＝ ⚠（大螢幕 不上 前 10 名，分數 照樣 記）*/
   h+='<h3 class="xh">① 👤 學生 成績'+(hm?'：👆 點〔🔍 看 每一題〕＝ 這個 學生 最近 一次 每一關、每一題 的 作答':'')+'</h3><div class="note">分數 ＝ 正確率；旁邊 寫 最近 一次「答 幾 題」。⚠ ＝ 答不到 5 題（⚡ 現場任務 大螢幕 不上 前 10 名，分數 照樣 記）</div><div class="g3w"><table class="g3t"><tr><th>號碼</th><th>姓名</th>'+COLS.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+(hm?'<th>🔍</th>':'')+'</tr>'+
     ids.map(function(id){var p=P[id]||{};return '<tr'+(hm&&H25P===id?' class="h5on"':'')+'><td>'+id.slice(3)+'</td><td class="nm">'+esc(nm(id)||'')+'</td>'+COLS.map(function(x){var v=p[x[0]];return !v?'<td>—</td>':v.d?'<td>'+v.d+'</td>':'<td class="'+g3Col(v.s)+'">'+v.s+'<small>答 '+v.q+' 題'+(v.q<5?' ⚠':'')+' · '+v.n+' 次</small>'+(v.pt?ptTag(v.pt,v.pto):'')+'</td>'}).join('')+(hm?'<td>'+(p[HK]?'<button class="h5b" data-h5p="'+id+'">🔍 看 每一題</button>':'—')+'</td>':'')+'</tr>'+(hm&&H25P===id&&p[HK]?'<tr class="h5det"><td colspan="'+(COLS.length+3)+'">'+h25Per(id,RS)+'</td></tr>':'')}).join('')+'</table></div>';
   /* ② 錯題 分析：每一關 的 正確率（照 題目 前面 的 遊戲 圖示 分）*/
   /* 2026-11-04 第四十四次 第 1-(1) 點（老師：看不懂 🔓🫧… 這些 圖示 是 哪些 題目）：每一關 ＝ 圖示＋名字（🔓 句子 解碼 任務、🫧 拼字 泡泡龍…，score/_bank.js 的 gn）*/
-  var Q=SC.questions(RS),A={};Q.forEach(function(x){var o=qOf(x.k);if(!o)return;var ic=o.q.gn||String(o.q.q||'').split(' ')[0]||'?',a=A[ic]=A[ic]||{n:0,bad:0};a.n+=x.n;a.bad+=x.bad});
+  var Q=SC.questions(QDR),A={};Q.forEach(function(x){var o=qOf(x.k);if(!o)return;var ic=o.q.gn||String(o.q.q||'').split(' ')[0]||'?',a=A[ic]=A[ic]||{n:0,bad:0};a.n+=x.n;a.bad+=x.bad});
   var L=Object.keys(A).map(function(k){var a=A[k];return [k,Math.round((a.n-a.bad)/a.n*100),a.n]}).sort(function(a,b){return a[1]-b[1]});
   h+='<h3 class="xh">② 📊 錯題 分析：哪一關 最 難？（全班 正確率，低 的 在 前面）</h3><div class="xan xgn">'+L.map(function(x){return '<div><b>'+esc(x[0])+'</b><span class="t"><i class="'+g3Col(x[1])+'" style="width:'+x[1]+'%"></i></span><span>'+x[1]+' 分<small>（'+x[2]+' 題次）</small></span></div>'}).join('')+'</div>';
-  h+=dwrHTML(Q);if(!hm)h+=hwHTML(RS);
+  if(nw&&!F2BX)return h+'<div class="note">🔑 錯題 ＝ 題目 有 加密：這台 電腦 先 打開 <a href="../g3mid/tfin2.html" target="_blank" style="color:#7FD4FF">期末〔新版〕老師 專用 頁</a> 輸入 一次 通關密語，再 回來 重新 整理，就 看得到 錯題 分析。</div>';if(!nw)h+=dwrHTML(Q);if(!hm&&!nw)h+=hwHTML(RS);
   /* ③ 錯題 排行榜 ＋ 詳解 */
   var W=Q.filter(function(x){return x.bad>0&&qOf(x.k)}).slice(0,15);
   h+='<h3 class="xh">③ ❌ 錯題 排行榜（答錯率 最高 的 15 題）：點 一題 ＝ 詳解＋📺 全班 訂正（逐字 中文、唸 3 次 美式 發音）</h3>'+(W.length?W.map(function(x,n){var o=qOf(x.k);
-    return '<div class="wq" data-q="'+x.k+'" data-qx="1"><span class="n">'+(n+1)+'</span><span class="q"><b>'+sbQ(o.q,x.k)+' '+esc(qText(o.q))+'</b><em>'+esc(o.set.name)+'・✅ '+sbO(o.q,x.k,0)+esc(String(o.q.o[0]))+'</em></span><span class="r"><span>答錯 '+x.rate+'%（'+x.bad+'／'+x.n+'）</span><span class="t"><i style="width:'+x.rate+'%"></i></span></span></div>'}).join(''):'<div class="note">沒有 答錯 的 題目 🎉</div>');
+    return '<div class="wq" data-q="'+x.k+'" data-qx="1"><span class="n">'+(n+1)+'</span><span class="q"><b>'+sbQ(o.q,x.k)+' '+esc(qText(o.q))+'</b><em>'+esc(nw&&o.q.sec?o.q.sec+' 大題':o.set.name)+'・✅ '+sbO(o.q,x.k,0)+esc(String(o.q.o[0]))+'</em></span><span class="r"><span>答錯 '+x.rate+'%（'+x.bad+'／'+x.n+'）</span><span class="t"><i style="width:'+x.rate+'%"></i></span></span></div>'}).join(''):'<div class="note">沒有 答錯 的 題目 🎉</div>');
   return h}
 /* ══ 2026-11-17 第五十八次 第 11 點（老師：400 班 成長測驗 字母 書寫 是「完全 寫錯／時間 到 不會 寫」還是「只 是 沒 碰到 線」？第二次 用 Apple Pencil 提高 多少？）══
    ✍️ 字母 書寫 分析：成長測驗 第 1～26 題（聽寫 字母）每 一位 學生 照 時間 排：第 1 次、第 2 次 的 正確率＋進步；錯 的 原因 ＝ 每一題 第 7 格（11/17 晚上 以後 的 新 版 才 有）：
@@ -1782,6 +1784,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    點 一張 ＝ 下面 出現 那一張 的 表。**有 新 成績 的 那一張 亮起來**（金色 光＋「🆕 有 新 成績」）＝ 這一張 最近 一筆 成績 比 老師 上一次 打開 這一張 還 新（記 在 這台 電腦 tcr_seen_年級_卡）*/
 var CRG=0,CRK='';
 var CRC=[['x','⚡','期中 挑戰','上課',function(g){return g===3?/^g3gm_g3m-[xng](25|50)$/:/^g4gm_mt-[xn](25|50)$/}],['h','🏠','25 題 闖關','回家',function(g){return g===3?/^g3gm_g3m-h25$/:/^g4gm_mt-h25$/}],['f','🏁','期末 25 題 闖關','上課＋回家',function(g){return g===3?/^g3gm_g3f-f25$/:/^g4gm_g4f-f25$/}],   /* 2026-11-26 第六十五次 */
+  ['n','🏁','期末〔新版〕5 個 主題','上課・現場任務',function(g){return g===3?/^g3gm_g3f-[xng](25|50)$/:/^g4gm_g4f-[xng](25|50)$/}],   /* 2026-12-22 第一百四十五次 */
   ['g','🎮','期中複習 遊戲','上課／自己 玩',function(g){return g===3?/^g3gm_(g3m|c[123]|lw|lwh|la|lf|az)-q\\d+$/:/^g4gm_(mt-m\\d+|az-q5)$/}],
   ['v','⚔️','左右 對戰','上課・兩人 一台',function(g){return new RegExp('^g'+g+'gm_vs-')}]];   /* 2026-11-14 第五十四次 */   /* 2026-11-02 第四十次 第 5 點：✍️ 字母 書寫（g3gm_lw-q5）*/
 function crLast(g,k){var re=CRC.filter(function(c){return c[0]===k})[0][4](g),t=0;ALL.forEach(function(x){if(!x.x&&x.t>t&&re.test(x.set))t=x.t});return t}
@@ -2130,7 +2133,7 @@ function paneG(){var g=CRG||(F.g===4?4:3);CRG=g;
       return '<button data-crk="'+c[0]+'" class="crc'+(CRK===c[0]?' on':'')+(nw&&CRK!==c[0]?' new':'')+'"><b class="ic">'+c[1]+'</b><b>'+c[2]+'</b><small>（'+c[3]+'）</small>'+(nw&&CRK!==c[0]?'<em>🆕 有 新 成績</em>':t?'<i>最近 '+dt(t).split(' ')[0]+'</i>':'<i>還 沒有 成績</i>')+'</button>'}).join('')+'</div>';
   if(!CRK)return h+'<div class="note crhint">👆 點 一張 大卡，下面 就 出現 那一張 的 成績 表。</div>';
   crSeen(g,CRK,crLast(g,CRK)||Date.now());
-  if(CRK==='x')return h+paneX(g);if(CRK==='h')return h+paneX(g,1);if(CRK==='f')return h+paneX(g,'f');if(CRK==='v')return h+paneVS(g);
+  if(CRK==='x')return h+paneX(g);if(CRK==='n')return h+paneX(g,0,1);if(CRK==='h')return h+paneX(g,1);if(CRK==='f')return h+paneX(g,'f');if(CRK==='v')return h+paneVS(g);
   if(g===4)G3S='mt';else if(!/^(g3m|c[123]|lw|lwh|la|lf|all)$/.test(G3S))G3S='all';return h+paneGT()}
 var XROWS=null;
 /* ══ 2026-10-31 第三十七次 第 11 點：🏠 25 題 闖關 ＝ ⓪ 加倍 時段 誰 完成 了（這個 年級 每一班）＋ 每一個 學生 每一關、每一題 的 作答（秒懂 長條 動畫）══

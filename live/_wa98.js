@@ -14,14 +14,17 @@ function waKey(set) {
   var mo = /^g([34])gm_vs-o(.+)$/.exec(set); if (mo) return waKey('g' + (mo[1] === '3' ? 4 : 3) + 'gm_vs-' + mo[2]);
   var c = [], mx = /^g(\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set), m = /^g(\d)gm_vs-([sr])(.+)$/.exec(set);
   if (mx) c.push('g' + mx[1] + 'gm_' + mx[2]); else if (m) c.push('g' + m[1] + 'gm_' + m[3], 'g*r1_' + m[3]); else c.push(set, String(set).replace(/^g\d/, 'g*'));
+  if (F2SET(set)) return set;   /* 期末〔新版〕：題庫 加密，大螢幕 自己 解開（waF2）*/
   for (var i = 0; i < c.length; i++) if (QBF[c[i]]) return c[i]; return ''; }
-function waBank(k, cb) { if (WA98.B[k]) { cb(WA98.B[k]); return; } var f = QBF[k]; if (!f) { cb(null); return; }
+/* 期末〔新版〕題庫 ＝ 這台 電腦 存 的 鑰匙 解開 g3mid/fin2enc.js ➜ g3mid/f2bank.js 換 成 一樣 的 格式 */
+function waF2(k, cb) { var K = typeof F2 !== 'undefined' && F2.ok() && F2.saved(); if (!K) { cb(null); return; } F2.dec(K).then(function (B) { var b = F2BK(B, '../g3mid/'); b.name += '｜' + (F2NM[F2SET(k)] || ''); WA98.B[k] = b; cb(b); }, function () { cb(null); }); }
+function waBank(k, cb) { if (WA98.B[k]) { cb(WA98.B[k]); return; } if (F2SET(k)) { waF2(k, cb); return; } var f = QBF[k]; if (!f) { cb(null); return; }
   fetch(BASE + 'live/qb/' + f + '.json').then(function (r) { return r.json(); }).then(function (j) { WA98.B[k] = j; cb(j); }, function () { cb(null); }); }
 /* 全班 這 一場 的 作答 ➜ 每 一題：幾 人 答、幾 人 錯、每 個 選項 幾 人 */
 function waAgg(v, t0) { var S = {}, ids = Object.keys(v || {});
-  ids.forEach(function (id) { var R = v[id] || {}, recs = Object.keys(R).map(function (u) { return R[u]; }).filter(function (r) { return r && r.k && r.q && +r.at >= t0 - 60000; })
+  ids.forEach(function (id) { var pk = '', R = v[id] || {}, recs = Object.keys(R).map(function (u) { return R[u]; }).filter(function (r) { return r && r.k && r.q && +r.at >= t0 - 60000; })
       .sort(function (a, b) { return a.at - b.at; }), seen = {};
-    recs.forEach(function (r) { var key = waKey(r.k); if (!key) return; (r.q || []).forEach(function (x) { if (!x || x.length < 3) return; var k = key + '#' + x[0]; if (seen[k]) return; seen[k] = 1;
+    recs.forEach(function (r) { var key = waKey(r.k); if (!key) return; (r.q || []).forEach(function (x) { if (!x || x.length < 3) return; var k = key + '#' + x[0], two = pk === k; pk = two ? '' : k; if (seen[k]) { if (two && seen[k] === 2 && !x[2]) { seen[k] = 1; S[k].w++; S[k].p[x[1]] = (S[k].p[x[1]] || 0) + 1; } return; } seen[k] = x[2] ? 2 : 1;   /* 🔢 排 順序 一組 ＝ 連著 兩筆：後 半 錯 ＝ 這 一題 錯 */
       var s = S[k] = S[k] || { k: key, qi: +x[0], n: 0, w: 0, p: {}, nm: r.k }; s.n++; if (!x[2]) { s.w++; s.p[x[1]] = (s.p[x[1]] || 0) + 1; } }); }); });
   return Object.keys(S).map(function (k) { return S[k]; }).filter(function (s) { return s.w > 0; })
     .sort(function (a, b) { return b.w - a.w || b.w / b.n - a.w / a.n || (a.k < b.k ? -1 : 1) || a.qi - b.qi; }); }
@@ -147,14 +150,14 @@ function wr3Zh2(w) { var z = wr3Zh(w), m; if (!z && (m = /^([A-Za-z]+)[’'](s|m
 /* 老師 2026-12-23：嚴禁 wrong input ➜ ✖ 那 一邊 只 放「真的 有 這個 字」的（有 中文 的 字、自然發音 的 字、字母）；錯 的 英文（don’t can、My’m、拼錯 的 字）一律 不 放，只 放 正確 答案 */
 function wr3Pair(s) { var q = s.q, ph = /_(ph|vs-ph|vs-hw|la|lw|lf|az)|[-_](az|hw)/.test(s.k || ''), cln = function (t) { t = waO(t); return /^(❌|✖|（?(答錯|拼錯|放錯|沒 ?答對))/.test(t) && !/一樣|Same|Different|True|False/.test(t) ? '' : String(t).replace(/（[^（）]*(答錯|拼錯|沒 ?對|錯 ?了)[^（）]*）/g, '').trim(); };
   var ws = Object.keys(s.p).filter(function (p) { return +p > 0; }).sort(function (a, b) { return s.p[b] - s.p[a]; }), r = cln((q.o || [])[0]), w = ws.length ? cln(q.o[ws[0]]) : '', en = /^[A-Za-z0-9’' .,?!]+$/, o = { q: waO(q.q), ae: q.ae || '', au: q.au || '', al: q.al || '', say: q.say || '', n: s.w, gz: '', bz: '' }, m;
-  if (/^\s*📋/.test(o.q) || !r) return null; if ((m = /改成\s*([A-Za-z’']+)\s*$/.exec(r))) { r = m[1]; w = (/錯在\s*([A-Za-z’']+)/.exec((q.o || [])[0]) || [])[1] || ''; }
+  if ((/^\s*📋/.test(o.q) && !q.sec) || q.sec === 'D' || !r) return null;   /* 期末〔新版〕：看 表格 可以 比；🔢 排 順序 沒有 一對 */ if ((m = /改成\s*([A-Za-z’']+)\s*$/.exec(r))) { r = m[1]; w = (/錯在\s*([A-Za-z’']+)/.exec((q.o || [])[0]) || [])[1] || ''; }
   if (en.test(r) && (!w || en.test(w))) { var R = wr3W(r), W = wr3W(w), a = 0, z = 0, one = R.length < 2 && W.length < 2;
     if (!one && w) { while (a < R.length && a < W.length && R[a].toLowerCase() === W[a].toLowerCase()) a++; while (z < R.length - a && z < W.length - a && R[R.length - 1 - z].toLowerCase() === W[W.length - 1 - z].toLowerCase()) z++;
       R = R.slice(a, R.length - z); W = W.slice(a, W.length - z); if (R.length !== 1 || W.length !== 1) { R = [r]; W = []; } }   /* 只 差 一個 字 才 比 那 一個 字；差 很多 ＝ 放 整句 正確 的 */
     else if (!one) R = [r]; else { R = [r]; W = w ? [w] : []; }
     o.g = R.join(' '); var z1 = R.map(wr3Zh2), z2 = W.map(wr3Zh2); o.gz = o.g !== r || R.length === 1 ? (z1.every(Boolean) ? z1.join('') : '') : '';
     if (W.length === R.length && W.length && W.length < 3 && (z2.every(Boolean) || (one && (ph || W[0].length < 3)))) { o.b = W.join(' '); o.bz = z2.every(Boolean) ? z2.join('') : ''; } else o.b = '';
-    if (!o.gz && q.az && one && wr3W(q.ae).length === 1 && String(q.az).length <= 9 && !/[＝：:]/.test(q.az)) o.gz = String(q.az); }
+    if (!o.gz && q.az && one && wr3W(q.ae).length === 1 && wr3W(q.ae)[0].toLowerCase() === o.g.toLowerCase() && String(q.az).length <= 9 && !/[＝：:]/.test(q.az)) o.gz = String(q.az); }
   else { /* 中文 選項 ➜ 也 只 留 不 一樣 的 那 一個 詞，再 換 回 英文（她 很 強壯。／他 很 強壯。 ➜ She ＝ 她、He ＝ 他）*/
     var cw = function (t) { return String(t).replace(/（[^）]*）/g, '').split(/\s+/).map(wr3Z).filter(Boolean); }, Rz = cw(r), Wz = cw(w), i0 = 0, j0 = 0; while (i0 < Rz.length && i0 < Wz.length && Rz[i0] === Wz[i0]) i0++; while (j0 < Rz.length - i0 && j0 < Wz.length - i0 && Rz[Rz.length - 1 - j0] === Wz[Wz.length - 1 - j0]) j0++;
     Rz = Rz.slice(i0, Rz.length - j0); Wz = Wz.slice(i0, Wz.length - j0); var rz = Rz.join(''), wz = Wz.join(''), ge = '', be = wz ? wr3En(wz) : '', eq = wr3W(q.q);

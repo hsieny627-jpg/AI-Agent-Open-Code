@@ -11,8 +11,8 @@ function serve() { return new Promise(r => { const T = { '.html': 'text/html', '
   s.listen(0, '127.0.0.1', () => { HTTP = 'http://127.0.0.1:' + s.address().port; r(s); }); }); }
 (async () => {
   const srv = await serve(), br = await chromium.launch();
-  for (const vp of [[1024, 768], [820, 1180], [1920, 1080]]) { const tag = vp.join('×');
-    for (const site of ['g3mid', 'midterm']) { const id = site === 'g3mid' ? '30401' : '41001';
+  for (const vp of [[1024, 768], [820, 1180], [1920, 1080]].filter((v, i) => process.env.VPI == null || +process.env.VPI === i)) { const tag = vp.join('×');
+    for (const site of ['g3mid', 'midterm'].filter(s => !process.env.SITE || process.env.SITE === s)) { const id = site === 'g3mid' ? '30401' : '41001';
       for (const skip of [0, 1]) {
         const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] } });
         await ctx.route(/firebasedatabase\.app|firebaseio\.com|script\.google\.com/, r => r.abort());

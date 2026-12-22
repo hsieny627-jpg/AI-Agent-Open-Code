@@ -1,4 +1,5 @@
 /* g3mid/_verify_fin2.js — 2026-12-21 第一百四十一次：🏁 三年級 期末〔新版〕主題 ①（素面版）。只印失敗項和一行總結。
+ *   ⚠ 分開 平行 跑（一個 約 1 分鐘）：VPI=0、1、2（三種 螢幕，主題 ①）；TH=b、c、d、e VPI=1（主題 ②～⑤：大螢幕 開 ➜ 平板 ➜ 結束 ➜ 錯題 分析）
  *   FIN2P=通關密語 node g3mid/_verify_fin2.js      （通關密語 只 從 環境 變數 拿，不 寫 進 repo；沒給 ＝ 只 量 不用 鑰匙 的 部分）
  * 假 Firebase（https://fake.test）、假 成績系統（script.test）；絕對 不 連 真的。用 http://127.0.0.1（WebCrypto 在 file:// 不能 用）。 */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
@@ -16,10 +17,10 @@ const DB = {}; const seg = p => p.replace(/^\/+|\.json$/g, '').split('/').filter
 function dget(p) { let o = DB; for (const k of seg(p)) { if (o == null || typeof o !== 'object') return null; o = o[k]; } return o === undefined ? null : o; }
 function dset(p, v, patch) { const S = seg(p); let o = DB; for (let i = 0; i < S.length - 1; i++) { if (typeof o[S[i]] !== 'object' || o[S[i]] === null) o[S[i]] = {}; o = o[S[i]]; } const k = S[S.length - 1];
   if (patch && typeof o[k] === 'object' && o[k]) Object.assign(o[k], v); else if (v === null) delete o[k]; else o[k] = v; }
-const POSTS = [];
+const POSTS = [], TH = process.env.TH || 'a', SET = 'f2' + TH, MIXS = { a: 'A8B8C9', b: 'A4B4C5D12', c: 'A2B2C3D6E6F6', d: 'A2B2C3D6E3F3G3H3', e: 'E7F6G6H6' }[TH];
 async function ctxOf(br, vp, G) { const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] } });
   await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { E.push('想 連 真的：' + r.request().url().slice(0, 50)); r.abort(); });
-  await ctx.addInitScript(u => { window.__SCNOJIT = 1; window.__NOTUT = 1; window.__NOUNLOCK = 1; window.__NODFXI = 1; window.__NOSNH = 1; window.__NOWB = 1; window.__NOGO = 1; window.__NORVA = 1; window.__NOLIFE = 1; window.__WRVFAST = 1;
+  await ctx.addInitScript(u => { window.__SCNOJIT = 1; window.__NOTUT = 1; window.__NOUNLOCK = 1; window.__NODFXI = 1; window.__NOSNH = 1; window.__NOWB = 1; window.__NOGO = 1; window.__NORVA = 1; window.__NOLIFE = 1; window.__WRVFAST = 1; window.__WAGFAST = 1;
     Object.defineProperty(window, 'SCORE_URL', { get: () => u, set: () => {}, configurable: true }); Object.defineProperty(window, 'LIVE_DB', { get: () => 'https://fake.test', set: () => {}, configurable: true });
     HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 30); return Promise.resolve(); }; }, URL0);
   await ctx.route(/fake\.test/, async r => { const u = new URL(r.request().url()), m = r.request().method(); let b = null;
@@ -36,19 +37,22 @@ const answer = (p, ok) => p.evaluate(ok => { const q = R.q, id = G.id; let b;
   if (id === 'na') b = [...document.querySelectorAll('.nab')].find(x => (x.dataset.c === q.o[0]) === ok);
   else if (id === 'nc') b = [...document.querySelectorAll('.ncw .gcp')].find(x => (x.dataset.k === q.k) === ok);
   else if (id === 'gs') { const want = q.same ? 'same' : 'diff'; b = [...document.querySelectorAll('#stage button')].find(x => /Same|一樣/.test(x.textContent) && !/Different|不一樣/.test(x.textContent) ? (want === 'same') === ok : /Different|不一樣/.test(x.textContent) ? (want === 'diff') === ok : false); }
+  if (id === 'nd') { const w = ok ? [0, 1, 2, 3] : [1, 0, 2, 3]; w.forEach(x => document.querySelector('.n2d .gcp[data-nx="' + x + '"]').click()); b = document.querySelector('.n2ok'); }
+  if (id === 'nf') { q.m.split('').forEach((c, i) => { if (c !== '_') return; const L = [...document.querySelectorAll('.n2tk:not([disabled])')]; (ok ? L.find(x => x.textContent === q.w[i]) : L.find(x => x.textContent !== q.w[i])).click(); }); b = document.querySelector('.n2ok'); }
+  if (id === 'ne' || id === 'ng' || id === 'nh') { const nz = t => String(t).replace(/’/g, "'").replace(/\s+/g, ''), L = [...document.querySelectorAll('.n2k')]; b = L.find(x => (nz([...x.querySelectorAll('.n2w b,b.n2x')].map(e => e.textContent).join('')) === nz(q.o[0])) === ok); }
   if (!b) return 'no ' + id; b.click(); return id; }, ok);
 async function waitQ(p, i, ms) { const t = Date.now() + (ms || 30000); while (Date.now() < t) { const s = await p.evaluate(() => R && R.k >= 0 && R.q && !BUSY && document.querySelector('#stage button') ? R.k : -1).catch(() => -1); if (s === i) return true; await p.waitForTimeout(150); } return false; }
 async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#fb:not([hidden]) .fbnx:not([disabled]), #fb .nx:not([disabled]), #okv button:not([disabled])'); if (b) { await b.click().catch(() => {}); return; } await p.waitForTimeout(200); } }
 (async () => { const srv = await serve(), br = await chromium.launch();
   /* ① 公開 的 檔案 抓不到 題目 句子（有 鑰匙 才 比對）*/
-  if (BANK) { const old = ['g3mid/_fin_data.js', 'g3mid/_data.js', 'g3mid/_class_data.js', 'g3mid/_exam_data.js', 'g3mid/_pool.js'].map(f => fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), 'utf8') : '').join('\n').replace(/’/g, "'");
+  if (BANK) { const old = fs.readdirSync(path.join(ROOT, 'g3mid')).filter(f => /^_.*\.js$/.test(f) && !/fin2/.test(f)).map(f => 'g3mid/' + f).concat(['live/qb/g3gm_g3f-f25.json', 'live/qb/g3gm_vs-lis.json']).map(f => fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), 'utf8') : '').join('\n').replace(/’/g, "'");
     const pub = ['g3mid/index.html', 'g3mid/tfin2.html', 'live/host.html', 'g3mid/fin2enc.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
     BANK.Q.filter(q => q.en).forEach(q => { n++; if (pub.indexOf(q.en) >= 0 && old.indexOf(q.en) < 0) E.push('公開 檔案 裡 看得到 題目 句子 第 ' + q.id + ' 題'); });
-    n++; if (BANK.Q.length !== 48) E.push('題庫 不是 48 題：' + BANK.Q.length);
-    n++; const sc = {}; BANK.Q.forEach(q => sc[q.sec] = (sc[q.sec] || 0) + 1); if (sc.A !== 15 || sc.B !== 15 || sc.C !== 18) E.push('A／B／C 題數 不對 ' + JSON.stringify(sc));
+    n++; if (BANK.Q.length !== 142) E.push('題庫 不是 142 題：' + BANK.Q.length);
+    n++; const sc = {}; BANK.Q.forEach(q => sc[q.sec] = (sc[q.sec] || 0) + 1); if (sc.A !== 15 || sc.B !== 15 || sc.C !== 18 || sc.D !== 12 || sc.E !== 18 || sc.F !== 24 || sc.G !== 20 || sc.H !== 20) E.push('各 大題 題數 不對 ' + JSON.stringify(sc));
     n++; const miss = Object.values(BANK.AU || {}).filter(a => !fs.existsSync(path.join(ROOT, 'g3mid/audio/f2', a[0]))); if (miss.length) E.push('語音檔 不見 ' + miss.length); }
   else console.log('（沒有 給 FIN2P：只 量 沒有 鑰匙 的 部分）');
-  for (const vp of [[1920, 1080], [1024, 768], [820, 1180]]) { const tag = vp.join('×'); for (const k in DB) delete DB[k];
+  for (const vp of [[1920, 1080], [1024, 768], [820, 1180]].filter((v, i) => process.env.VPI == null || +process.env.VPI === i)) { const tag = vp.join('×'); for (const k in DB) delete DB[k];
     const G = make({ TEACHER_PW: PW }), ctx = await ctxOf(br, vp, G);
     /* ② 沒有 鑰匙：平板 只 看到「等 老師」，沒有 題目 */
     dset('rooms/0304/cr', { on: 1, set: 'f2a', m: 'self', t: Date.now(), d: 1080000, gs: [] });
@@ -63,10 +67,10 @@ async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#
     h.on('dialog', d => d.type() === 'prompt' ? d.accept(P) : d.accept());
     await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); await h.fill('#pw', PW); await h.click('#pwgo'); await h.waitForTimeout(500);
     await h.click('[data-sc="304"]'); await h.waitForTimeout(200); await h.click('[data-crgo]'); await h.waitForTimeout(200);
-    n++; const fd = await h.$('[data-crs="f2a"]'); if (!fd) { E.push(tag + ' 大螢幕 沒有〔🏁 期末〔新版〕主題 ①〕'); await ctx.close(); continue; }
-    await h.evaluate(() => { const b = document.querySelector('[data-crs="f2a"]'); b.click(); }); await h.waitForTimeout(200);
+    n++; const fd = await h.$('[data-crs="' + SET + '"]'); if (!fd) { E.push(tag + ' 大螢幕 沒有〔🏁 期末〔新版〕主題 ①〕'); await ctx.close(); continue; }
+    await h.evaluate(S => { const b = document.querySelector('[data-crs="' + S + '"]'); b.click(); }, SET); await h.waitForTimeout(200);
     await h.click('#crstart'); await h.waitForTimeout(tag === '1024×768' ? 3500 : 1200);
-    n++; const k2 = dget('rooms/0304/k2'), cr = dget('rooms/0304/cr'); if (!k2 || k2.k !== KEY || !cr || cr.set !== 'f2a' || cr.on !== 1) E.push(tag + ' 按〔▶ 開始〕沒有 寫 鑰匙／cr ' + JSON.stringify({ k2: !!k2, cr: cr && cr.set }));
+    n++; const k2 = dget('rooms/0304/k2'), cr = dget('rooms/0304/cr'); if (!k2 || k2.k !== KEY || !cr || cr.set !== SET || cr.on !== 1) E.push(tag + ' 按〔▶ 開始〕沒有 寫 鑰匙／cr ' + JSON.stringify({ k2: !!k2, cr: cr && cr.set }));
     n++; if (cr && cr.qk) E.push(tag + ' 期末 新版 不可以 是 快速 模式');
     /* ④ 平板：自己 跳 過來 ➜ 一顆 大 按鈕 ➜ 25 題（A 8、B 8、C 9）*/
     const s = await stuPage(ctx, HTTP + '/live/index.html', '30401'); await s.waitForURL(/g3mid\/index\.html\?live=0304/, { timeout: 12000 }).catch(() => {});
@@ -77,10 +81,10 @@ async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#
     await s.click('#xrow [data-n2]').catch(() => {}); await s.waitForTimeout(800);
     if (!(await s.evaluate(() => !!(R&&R.qs)))) { console.log(E, await s.evaluate(() => [document.getElementById('xrow').textContent, typeof SCID!=='undefined'&&SCID, document.body.className, (document.querySelector('.sch')||{}).textContent])); }
     n++; const st = await s.evaluate(() => ({ n: R.qs.length, sec: R.qs.reduce((a, q) => (a[q.sec] = (a[q.sec] || 0) + 1, a), {}), bk: R.bk, x: R.x }));
-    if (st.n !== 25 || st.sec.A !== 8 || st.sec.B !== 8 || st.sec.C !== 9 || st.bk !== 'N') E.push(tag + ' 第 1 次 不是 25 題（8／8／9）' + JSON.stringify(st));
+    if (st.n !== 25 || Object.keys(st.sec).map(k => k + st.sec[k]).join('') !== MIXS || st.bk !== 'N') E.push(tag + ' 主題 ' + TH + ' 第 1 次 不是 25 題（' + MIXS + '）' + JSON.stringify(st));
     /* ⑤ 答題：第 1、2 題 錯（A），其他 對；量 畫面 */
     let wrongIds = [];
-    const FULL = tag === '1024×768', LIM = FULL ? st.n : 4;
+    const FULL = tag === '1024×768' && TH === 'a', LIM = FULL ? st.n : 4;
     for (let i = 0; i < LIM; i++) { if (!(await waitQ(s, i))) { E.push(tag + ' 第 ' + (i + 1) + ' 題 沒有 出來'); break; }
       const info = await s.evaluate(() => { const q = R.q, id = G.id, bad = [];
         const pic = document.querySelector('#stage img, #stage svg.wpic, #stage .pic'); if ((id === 'na' || id === 'gs') && document.querySelector('#stage .gcp')) bad.push('A／B 題 有 圖');
@@ -94,7 +98,15 @@ async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#
       if (!ok) { await s.waitForTimeout(500); n++; const fb = await s.evaluate(() => { const f = document.getElementById('fb'); return { on: f && !f.hidden, t: f ? f.textContent : '', zh: document.querySelectorAll('#fb .gw i, #fb .gls i').length }; });
         if (!fb.on || !/💡/.test(fb.t)) E.push(tag + ' 答錯頁 沒有 出來 或 沒有 💡 ' + JSON.stringify(fb).slice(0, 120)); }
       }
-    if (!FULL) { await h.click('#crend').catch(() => {}); await h.waitForTimeout(600); await h.click('#crxe').catch(() => {}); await h.waitForTimeout(600); await ctx.close(); continue; }
+    if (!FULL) { /* 平板 每 5 題 送 一次 ➜ 直接 送 現在 的 */ await s.evaluate(() => recPart()); await s.waitForTimeout(1200); const crw = dget('rooms/0304/crw') || {}; n++; if (!Object.keys(crw).length) E.push(tag + ' 平板 的 作答 沒有 到 大螢幕（crw）');
+      await h.click('#crend').catch(() => {}); await h.waitForSelector('#wagnx', { timeout: 12000 }).catch(() => {}); await h.evaluate(() => { const b = document.getElementById('wagnx'); if (b) b.click(); }); await h.waitForTimeout(2500);
+      n++; const wa = await h.evaluate(() => ({ t: (document.getElementById('wa98c') || {}).textContent || '', n: document.querySelectorAll('.wago').length, bad: /undefined|null|找不到/.test((document.getElementById('wa98c') || {}).textContent || '') })); if (!wa.n || wa.bad) E.push(tag + ' 主題 ' + TH + ' 錯題 分析 沒有 題目 ' + JSON.stringify(wa).slice(0, 200));
+      await h.evaluate(() => { const b = document.getElementById('wagq'); if (b) b.click(); }); await h.waitForTimeout(500); n++; const w2 = await h.evaluate(() => { const c = document.querySelector('.wa98card'); if (!c) return 'no'; const o = document.querySelectorAll('.wa98o').length, z = document.querySelectorAll('.wa98ag i').length; return o >= 2 && z >= 1 && c.getBoundingClientRect().right <= innerWidth + 1 && !/undefined|null/.test(c.textContent) ? '' : c.textContent.slice(0, 200) + ' 選項 ' + o + ' 中文 ' + z; }); if (w2) E.push(tag + ' 主題 ' + TH + ' 錯題 頁：' + w2);
+      /* 每 一大題 各 一題：大螢幕 錯題 頁 放得下、有 中文、有 語音 */
+      n++; const w3 = await h.evaluate(async () => { const out = []; const b = await new Promise(o => waBank('g3gm_g3f-x50', o)); if (!b) return ['沒有 題庫']; for (const s of 'ABCDEFGH') { const i = b.qs.findIndex(q => q.sec === s), q = b.qs[i]; WAG.L = [{ k: 'g3gm_g3f-x50', qi: i, n: 10, w: 6, p: { 1: 6 }, q, bn: b.name }]; waShowQ(0); await new Promise(o => setTimeout(o, 60));
+        const c = document.getElementById('wa98c'), t = c.textContent; if (/undefined|null/.test(t) || !q.au) out.push(s + ' 內容／語音'); [...c.querySelectorAll('.wa98ag span,.wa98o,.wa98q')].forEach(e => { const r = e.getBoundingClientRect(); if (r.right > innerWidth + 1) out.push(s + ' 超出 右邊'); }); if (innerWidth > 1500 && c.scrollHeight > c.clientHeight + 2) out.push(s + ' 大螢幕 要 捲 ' + (c.scrollHeight - c.clientHeight)); const o = wr3Pair(WAG.L[0]); if (!o) { if (s !== 'D') out.push(s + ' 3 件 事 沒有'); } else out.push('~' + s + ' ' + [o.b, o.bz, o.g, o.gz].join('|')); } return out; });
+      if (w3.some(x => x[0] !== '~')) E.push(tag + ' 錯題 頁 各 大題：' + w3.filter(x => x[0] !== '~').join('、')); if (process.env.SHOT) console.log(w3.join('　'));
+      if (process.env.SHOT) await h.screenshot({ path: process.env.SHOT + '/wa_' + TH + '.png' }); n++; if (dget('rooms/0304/k2')) E.push(tag + ' 結束 以後 鑰匙 還在'); await h.waitForTimeout(100); await h.click('#crxe').catch(() => {}); await h.waitForTimeout(600); await ctx.close(); continue; }
     await s.waitForTimeout(2500);
     /* ⑥ 成績：g3gm_g3f-x25、m:'g'、lc:1、25 題、23 對 */
     n++; const recs = POSTS.map(x => { try { return JSON.parse(x); } catch (e) { return {}; } }).flatMap(x => x.recs || (x.r ? [x.r] : [])).concat(await s.evaluate(() => JSON.parse(localStorage.getItem('score_q') || '[]')))
@@ -110,7 +122,7 @@ async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#
     n++; if (dget('rooms/0304/k2')) E.push(tag + '〔⏹ 結束〕以後 鑰匙 還在 Firebase');
     /* ⑨ 老師 專用 頁 */
     if (FULL) { const t = await ctx.newPage(); t.on('pageerror', e => E.push('tfin2 JS：' + e.message)); await t.goto(HTTP + '/g3mid/tfin2.html'); await t.waitForTimeout(1500);
-      n++; const tv = await t.evaluate(() => ({ q: document.querySelectorAll('.q').length, play: document.querySelectorAll('.q [data-p]').length, sec: document.querySelectorAll('.sec').length })); if (tv.q !== 48 || tv.play !== 48 || tv.sec !== 3) E.push('老師 專用 頁 不是 48 題 ' + JSON.stringify(tv));
+      n++; const tv = await t.evaluate(() => ({ q: document.querySelectorAll('.q').length, play: document.querySelectorAll('.q [data-p]').length, ths: document.querySelectorAll('.th').length, tabs: document.querySelectorAll('#tabs button').length, all: [...document.querySelectorAll('#tabs button')].map(b => { b.click(); return document.querySelectorAll('.q').length === [15, 15, 18, 12, 18, 24, 20, 20]['ABCDEFGH'.indexOf(b.dataset.s)] && !/undefined|null/.test(document.getElementById('list').textContent); }) })); if (tv.q !== 15 || tv.play !== 15 || tv.ths !== 5 || tv.tabs !== 8 || tv.all.some(x => !x)) E.push('老師 專用 頁 題目 不對 ' + JSON.stringify(tv));
       const t2 = await (await br.newContext()).newPage(); await t2.goto(HTTP + '/g3mid/tfin2.html'); await t2.waitForTimeout(600); n++; if (await t2.$('.q')) E.push('沒有 通關密語 也 看得到 題目');
       await t2.fill('#pw', 'wrong-pass'); await t2.click('#go'); await t2.waitForTimeout(2500); n++; if (!/不對/.test(await t2.textContent('#msg')) || await t2.$('.q')) E.push('打錯 通關密語 沒有 說「不對」');
       const c3 = await br.newContext(); await c3.addInitScript(k => { localStorage.setItem('f2key', k); window.__NOGO = 1; window.__NORVA = 1; }, KEY); const t3 = await c3.newPage(); await t3.goto(HTTP + '/g3mid/index.html?f2t=a'); await t3.waitForSelector('#f2go', { timeout: 8000 }).catch(() => E.push('老師 試玩 沒有 按鈕'));

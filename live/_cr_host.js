@@ -11,12 +11,12 @@ function CD(){return CRDS[crGr()||'3']}
 function crLW(t){t=t||CRS.set;return t==='lw'||t==='la'||t==='lf'||t==='az'}function crX(){return /^[xngf]\d+$/.test(CRS.set)||/^f2[a-e]$/.test(CRS.set)||CRS.set==='c25'||CRS.set==='l34'||CRS.set==='l3b'||CRS.set==='pm'||CRS.set==='r2s'||CRS.set==='spl'||CRS.set==='vs'||crLW()}   /* 2026-11-02 第四十次 第 5 點：✍️ 字母 書寫 也 是 限時、即時 排行榜 */   /* 2026-10-29：n25／n50 ＝ 新 25／新 50 */   /* 2026-10-27 第三十二次 3-(3)：📝 25／50 題 挑戰 ＝ 只 能 學生 自己 答、全部 關卡 連著 玩（不用 選 遊戲）*/
 /* 2026-10-31 第三十六次 第 1-(5) 點：每 一關 前面 多 了 🎬 秒懂 複習 動畫（一部 約 1 分 10 秒，含 3 題 突擊 測驗）➜ 預設 限時 加上 動畫 的 時間：
    三年級 11 關 ≈ 13 分鐘 動畫 ➜ 25 題 20 分鐘、50 題 25 分鐘；四年級 13 關 ≈ 16 分鐘 ➜ 25 題 25 分鐘、50 題 30 分鐘（老師 可以 換）*/
-function crMin(){var n=+(/\d+/.exec(CRS.set)||[25])[0],g4=String((typeof H!=='undefined'&&H&&H.cls)||'').charAt(0)==='4',k=CRS.set+'|'+g4;if(!CRS.min||CRS.minSet!==k){CRS.minSet=k;CRS.min=CRS.set==='spl'?(CRS.spm==='mk'?10:5):CRS.set==='vs'?10:CRS.set==='az'?11:crLW()?5:/^f2/.test(CRS.set)?18:CRS.set==='g25'?12:CRS.set==='c25'?15:CRS.set==='l34'?12:CRS.set==='l3b'?10:CRS.set==='pm'||CRS.set==='r2s'?8:g4?(n>=50?20:15):(n>=50?15:10)}return CRS.min}   /* 2026-11-02 第四十次 第 4-(5) 點：現場任務 不 演 秒懂 動畫 了 ➜ 預設 時間 變 短（三年級 25 題 10、50 題 15；四年級 15、20；✍️ 字母 書寫 5 分鐘）*/   /* 第三十四次 第 12-(4) 點：25 題 5 分鐘、50 題 10 分鐘（老師 可以 換）*/
+function crMin(){var n=+(/\d+/.exec(CRS.set)||[25])[0],g4=String((typeof H!=='undefined'&&H&&H.cls)||'').charAt(0)==='4',k=CRS.set+'|'+g4;if(!CRS.min||CRS.minSet!==k){CRS.minSet=k;CRS.min=CRS.set==='spl'?(CRS.spm==='mk'?10:5):CRS.set==='vs'?10:CRS.set==='az'?11:crLW()?5:/^f2/.test(CRS.set)?(/[ab]$/.test(CRS.set)?18:20):CRS.set==='g25'?12:CRS.set==='c25'?15:CRS.set==='l34'?12:CRS.set==='l3b'?10:CRS.set==='pm'||CRS.set==='r2s'?8:g4?(n>=50?20:15):(n>=50?15:10)}return CRS.min}   /* 2026-11-02 第四十次 第 4-(5) 點：現場任務 不 演 秒懂 動畫 了 ➜ 預設 時間 變 短（三年級 25 題 10、50 題 15；四年級 15、20；✍️ 字母 書寫 5 分鐘）*/   /* 第三十四次 第 12-(4) 點：25 題 5 分鐘、50 題 10 分鐘（老師 可以 換）*/
 function crGs(){var d=CD();if(crX())return [];return d.gs.filter(function(g){return !d.only||(d.only[CRS.set]||[]).indexOf(g[0])>=0})}
 function crTitle(){var g=crGr()==='4'?'四':'三';if(CRS.fdT&&!CRS.only)return CRS.fdT;return CRS.only==='fin'?'🏁 '+g+'年級 期末複習':CRS.only==='mid25'?'📝 '+g+'年級 期中 25 題':'📝 '+g+'年級 期中複習'}
 /* 2026-11-30 第六十六次（老師 1-(1)(2)）：〔哪一種 遊戲〕多 兩張 大卡：🏁 X年級 期末複習（期末 題庫）、📝 X年級 期中 25 題（11/5 下架 的 那一套 期中 題庫 25 題，老師 選 甲）
    CRS.only ＝ 'fin'｜'mid25'｜null（null ＝ 原本 的 期中複習 全部 套）*/
-var CRONLY={fin:['f25','f2a'],mid25:['x25']};
+var CRONLY={fin:['f2a','f2b','f2c','f2d','f2e','f25'],mid25:['x25']};
 function crSets(){var L=CD().sets;if(CRS.only&&CRONLY[CRS.only])return L.filter(function(x){return CRONLY[CRS.only].indexOf(x[0])>=0}).map(function(x){return [x[0],CRS.only==='mid25'&&x[0]==='x25'?'📝 期中 25 題':x[1]]});return L}   /* 2026-10-30 第三十四次 第 1-(1)、2-(1) 點：主題 改名（成績 的 名字 不變）*/
 function crBox(){var g=crGr();if(g==='4')return '<div class="sgrp crg"><div class="sgh"><span class="sgi">📝</span><b>四年級 期中複習</b><small>12 種 遊戲（字首音 氣球、短文 偵探、陷阱 偵測器…）；學生 自己 答 或 全班 同步</small></div>'+
   '<div class="ggrid"><button data-crgo="1" class="gcd crgo"><span class="crgi">📝</span><span class="gtx"><b>📝 四年級 期中複習</b><small>12 種 遊戲＋25／50 題 挑戰</small></span></button>'+crMore('四',true)+'</div></div>';
@@ -27,7 +27,7 @@ function crMore(g,ok){return '<button data-crgo="fin" class="gcd crgo'+(ok?'':' 
 /* 2026-12-05 第七十二次 D（老師）：現場任務 主題 太多 ➜ 🔎 搜尋＋📁 資料夾 分類
    資料夾：① 第一、二課＋期中 ② 第三、四課＋期末 ③ 🔤 字母 ④ 🗺️ 拼音 地圖 ⑤ ⚔️ 左右 對戰（獨立）；搜尋 ＝ 名字 有 這 幾 個 字（空白 不算），在 全部 資料夾 裡 找 */
 var CRFD=[['all','📁 全部'],['m','📘 第一、二課＋期中'],['f','📗 第三、四課＋期末'],['l','🔤 字母'],['p','🗺️ 拼音 地圖'],['v','⚔️ 左右 對戰']];
-var CRFDM={g3m:'m',mt:'m',c1:'m',c2:'m',c3:'m',x25:'m',x50:'m',n25:'m',n50:'m',f25:'f',f2a:'f',l34:'f',l3b:'f',g25:'l',lw:'l',la:'l',lf:'l',az:'l',pm:'p',c25:'p',vs:'v'};
+var CRFDM={g3m:'m',mt:'m',c1:'m',c2:'m',c3:'m',x25:'m',x50:'m',n25:'m',n50:'m',f25:'f',f2a:'f',f2b:'f',f2c:'f',f2d:'f',f2e:'f',l34:'f',l3b:'f',g25:'l',lw:'l',la:'l',lf:'l',az:'l',pm:'p',c25:'p',vs:'v'};
 function crFdOf(k){return CRFDM[k]||'o'}
 function crFdShow(x){var q=String(CRS.q||'').replace(/\s+/g,'').toLowerCase();if(q)return String(x[1]).replace(/\s+/g,'').toLowerCase().indexOf(q)>=0;return !CRS.fd||CRS.fd==='all'||crFdOf(x[0])===CRS.fd}
 function crFdBar(){if(crSets().length<6)return '';var has={};crSets().forEach(function(x){has[crFdOf(x[0])]=1});
@@ -375,9 +375,9 @@ function r2mLoad(){var c=H.cls;if(!c||!$('#r2mst'))return;if(R2MO.c!==c){R2MO.c=
 function r2mSet(m){var c=H.cls;if(!c||!LDB.on())return;r2mDraw('⏳ 存 中…');
   LDB.must('PUT','rooms/9000/r2mode/'+c,String(m)).then(function(ok){if(ok)R2MO.v=String(m);r2mDraw(ok?'（存 好 了，學生 的 平板 幾 秒 內 自己 變）':'📶 沒有 存到，請 再 按 一次')})}
 var FDSUB={m:[['🎮 期中 複習 遊戲（打地鼠、夾娃娃…）',['g3m','mt','c1','c2','c3']],['📝 期中 挑戰（學生 自己 答、限時）',['x25','x50','n25','n50']]],
-  f:[['📗 第三、四課',['l34','l3b']],['🏁 期末',['f25']],['🏁 期末〔新版〕（只 在 現場任務；考卷 範圍）',['f2a']]]/* 2026-12-13 第一百一十四次 老師（甲）：Review 2 先 隱藏 ➜ 拿掉〔🧩 句子 的 秘密〕（重新 開放 ＝ 放回 ,['🧩 句子 的 秘密（三、四年級）',['r2s']]）*/,l:[['📝 成長 測驗',['g25']],['✍️ 寫 字母',['lw','la','lf','az']]],p:[['🗺️ 拼音 地圖',['pm']],['🏁 CVC 單字',['c25']]],v:[['⚔️ 左右 對戰',['vs']]],k:[['✏️ 拼字 比賽（看 中文 拼 英文）',['spl']]]};
+  f:[['📗 第三、四課',['l34','l3b']],['🏁 期末',['f25']],['🏁 期末〔新版〕（只 在 現場任務；考卷 範圍）',['f2a','f2b','f2c','f2d','f2e']]]/* 2026-12-13 第一百一十四次 老師（甲）：Review 2 先 隱藏 ➜ 拿掉〔🧩 句子 的 秘密〕（重新 開放 ＝ 放回 ,['🧩 句子 的 秘密（三、四年級）',['r2s']]）*/,l:[['📝 成長 測驗',['g25']],['✍️ 寫 字母',['lw','la','lf','az']]],p:[['🗺️ 拼音 地圖',['pm']],['🏁 CVC 單字',['c25']]],v:[['⚔️ 左右 對戰',['vs']]],k:[['✏️ 拼字 比賽（看 中文 拼 英文）',['spl']]]};
 var FDDS={g3m:'10 種 遊戲；學生 自己 答 或 全班 同步',mt:'12 種 遊戲；學生 自己 答 或 全班 同步',c1:'課堂 複習 1（10 種 遊戲）',c2:'課堂 複習 2',c3:'課堂 複習 3',
-  x25:'期中 題庫 25 題',x50:'期中 題庫 50 題',n25:'期中 新 題庫 25 題',n50:'期中 新 題庫 50 題',l34:'第三、四課 句型＋單字 25 題',l3b:'三年級 第三課 一個 主題 25 題（主詞 ➜ be ➜ 縮寫 ➜ 形容詞 ➜ 句型 ➜ 統整）',f25:'期末 題庫 25 題',f2a:'考卷 A～C：聽 字母、聽 開頭 的 音、聽 句子 選 圖（25 題；第 2 次 起 10 題 先 練 錯 的）',
+  x25:'期中 題庫 25 題',x50:'期中 題庫 50 題',n25:'期中 新 題庫 25 題',n50:'期中 新 題庫 50 題',l34:'第三、四課 句型＋單字 25 題',l3b:'三年級 第三課 一個 主題 25 題（主詞 ➜ be ➜ 縮寫 ➜ 形容詞 ➜ 句型 ➜ 統整）',f25:'期末 題庫 25 題',f2a:'聽力：選 字母、開頭 的 音、聽 句子 選 圖',f2b:'全部 聽力：加 🔢 聽 4 句 排 順序',f2c:'聽力＋💬 對話 填空＋✏️ 看 圖 拼字',f2d:'整張 考卷 8 大題 都 有（考 前 最後 一次）',f2e:'不用 聽：💬 對話、✏️ 拼字、📖 短文、📋 表格',
   g25:'聽寫 字母、開頭 的 音、聽 一句 選 圖',lw:'看 字母 寫 大寫／小寫',la:'聽 字母 寫',lf:'聽 單字 寫 第一個 字母',az:'A a ➜ Z z 依 順序 背 寫',
   pm:'拼音 地圖 的 遊戲、階段 試煉、25 題',c25:'CVC 15 題＋課本 單字 10 題',vs:'兩 人 一台，左邊 vs 右邊',spl:'看 中文 拼 英文 20 題、5 分鐘（練功集 P5～15 分 5 次）',r2s:'句子 的 秘密 11 個 遊戲＋🏁 25 題 闖關（老師 選 一個）'};
 function fdTitle(k){var M=fdM();for(var i=0;i<M.length;i++)if(M[i][0]===k)return M[i][1]+' '+M[i][2];return ''}
