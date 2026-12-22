@@ -184,7 +184,7 @@ function wr3Draw() { document.getElementById('wa98t').innerHTML = ''; waTtl(WR3.
   document.getElementById('wa98n').innerHTML = WR3.rv ? '<button class="big go" id="wr3cl">✔ 複習 好 了</button>' : '<button class="ghost" id="wagov">📊 回 總覽</button><button class="big wagaw" id="wagaw">🏆 下一步：頒獎 典禮</button>'; }
 /* 存 起來（一班 一份，只 留 最近 一次）*/
 function wr3Save() { var c = waCfg(), d = { t: Date.now(), nm: String(typeof crName === 'function' && CRS.cfg ? crName() : '').slice(0, 40), L: WR3.L }; if (!WR3.L.length || !H.cls) return; WR3.M[H.cls] = d; try { localStorage.setItem('cr_rm3_' + H.cls, JSON.stringify(d)); } catch (e) {}
-  if (!/^f2[a-e]/.test((c && c.set) || '') && typeof LDB !== 'undefined' && LDB.on()) LDB.must('PUT', 'rooms/' + H.code + '/rm3', d, 3); }
+  if (!/^f2[a-er]/.test((c && c.set) || '') && typeof LDB !== 'undefined' && LDB.on()) LDB.must('PUT', 'rooms/' + H.code + '/rm3', d, 3); }
 /* 設定 頁：選 了 班 ➜ 有 上一次 的 才 出現；今天 剛 做 的（3 小時 內）不 出現 */
 function wr3Box() { var k = H.cls; if (!k) return ''; if (!(k in WR3.M)) { var d = null; try { d = JSON.parse(localStorage.getItem('cr_rm3_' + k) || 'null'); } catch (e) {} WR3.M[k] = d; if (typeof LDB !== 'undefined' && LDB.on()) LDB.get('rooms/0' + k + '/rm3').then(function (v) { if (v && v.L && v.L.length && (!WR3.M[k] || v.t > WR3.M[k].t)) { WR3.M[k] = v; if (H.cls === k) wr3Put(); } }, function () {}); }
   var m = WR3.M[k]; if (!m || !m.L || !m.L.length || (Date.now() - m.t < 3 * 36e5 && !window.__WR3NOW)) return ''; var t = new Date(m.t + 288e5);

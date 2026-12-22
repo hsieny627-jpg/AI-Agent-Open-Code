@@ -32,9 +32,9 @@ const JS = function () {
       /* 縮寫 拆 成 兩格（Who＋’s，.ct）＝ 合 起來 比 */
       R.forEach(function (e, k) { if (k && e.classList.contains('ct')) { var j = k - 1; while (j > 0 && R[j].classList.contains('ct')) j--; rw[j] = rw[j] + rw[k]; for (var m = j + 1; m <= k; m++) rw[m] = rw[j]; } });
       if (!yw.length) return;
-      var rs = {}, ys = {}; rw.forEach(function (w) { if (w) rs[w] = 1; }); yw.forEach(function (w) { ys[w] = 1; });
+      var rs = {}, ys = {}; rw.forEach(function (w) { if (w) { rs[w] = 1; w.split(/\s+/).forEach(function (x) { rs[x] = 1; }); } });   /* 片語 一格（the living room）＝ 裡面 每 個 字 都 算（第一百四十五次）*/ yw.forEach(function (w) { ys[w] = 1; });
       /* 正確 答案 的 關鍵字 */
-      R.forEach(function (e, k) { if (rw[k] && !ys[rw[k]]) { if (tg) { var z = tg(e); if (z) z.classList.add('kwok', 'kwself'); return; } var t = e.querySelector('b'); if (t) t.classList.add('kwok'); else e.classList.add('kwok', 'kwself'); } });
+      R.forEach(function (e, k) { if (rw[k] && !ys[rw[k]] && !rw[k].split(/\s+/).every(function (x) { return ys[x]; })) { if (tg) { var z = tg(e); if (z) z.classList.add('kwok', 'kwself'); return; } var t = e.querySelector('b'); if (t) t.classList.add('kwok'); else e.classList.add('kwok', 'kwself'); } });
       /* 你 的 答案 的 關鍵字（文字 一個 字 一個 字 包 起來）*/
       var walk = function (n) { [].slice.call(n.childNodes).forEach(function (c) {
         if (c.nodeType === 1) { if (String(c.nodeName).toLowerCase() !== 'svg') walk(c); return; } if (c.nodeType !== 3) return;

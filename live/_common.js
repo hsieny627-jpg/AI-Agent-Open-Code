@@ -107,7 +107,7 @@ var LV={
   /* 正確答案：每一個 英文 字 正下方 ＝ 它的 中文（ag）、整句 翻譯（az）。
      2026-10-19 第十三次 3(6)：最後 一行「💡 為什麼」刪掉（老師：看起來 像 廢話）；改成 動畫：字 一個一個 跳出來、中文 跟著 亮 */
   glHTML:function(r,big){var ag=r.ag||[],h='';
-    if(ag.length)h='<div class="gls ani'+(big?' big':'')+'">'+ag.map(function(x,i){var p=/^[?.!,]$/.test(x[0]);return '<span class="gw'+(p?' gp':'')+'" data-gi="'+i+'" style="--i:'+i+'"><b>'+LV.esc(x[0])+'</b><i>'+LV.esc(x[1]||'')+'</i></span>'}).join('')+'</div>';
+    if(ag.length)h='<div class="gls ani'+(big?' big':'')+'">'+ag.map(function(x,i){var p=/^[?.!,]$/.test(x[0]);return '<span class="gw'+(p?' gp':'')+(i&&/^[’'][a-z]/.test(x[0])?' ct':'')+'" data-gi="'+i+'" style="--i:'+i+'"><b>'+LV.esc(x[0])+'</b><i>'+LV.esc(x[1]||'')+'</i></span>'}).join('')+'</div>';
     else h='<div class="gls'+(big?' big':'')+'"><span class="gw"><b>'+LV.esc(r.ans||'')+'</b></span></div>';
     var z=r.az&&LV.norm(r.az)!==LV.norm(r.ae)&&!(ag.length===1&&ag[0][1]===r.az)?'<div class="glz">📖 整句：'+LV.esc(r.az)+'</div>':'';
     /* 2026-10-20 第十四次 老師：💡 加回來，但 要 秒懂、精簡 ➜ 只留 第一句（最多 26 個字），燈泡 亮 一下 才 出現 */

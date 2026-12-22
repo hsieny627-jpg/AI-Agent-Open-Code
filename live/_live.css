@@ -931,3 +931,9 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 @media (max-width:1000px){.wr3{grid-template-columns:1fr}.wr3r{flex-direction:row;justify-content:center;flex-wrap:wrap}.wr3a{transform:none}}
 @media (max-width:1400px){.crendp{padding-left:150px}}
 .wr3x.xl b,.wr3g.xl b{font-size:clamp(24px,2.2vw,42px)}
+
+/* 第一百四十五次 第 5 步：等人 小遊戲 的 🏁 期末 句子／對話 題 */
+.mq .vask{font-size:clamp(20px,2.8vh,28px);color:#4B3AA8;font-weight:800}.mq .vqq{font-weight:800}.mq .vbl{display:inline-block;min-width:2.6em;border-bottom:5px solid #7C5CFF;text-decoration:none}
+.mq .vdl{display:inline-flex;flex-direction:column;gap:8px;text-align:left}.mq .vdl>div{display:flex;gap:12px;align-items:center}.mq .vdl b{flex:none;width:1.5em;height:1.5em;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2F6BFF;color:#fff;font-size:.8em}.mq .vdl .B b{background:#E0559A}
+.mq .vem{font-size:clamp(50px,9vh,90px);line-height:1.1}
+@media (orientation:portrait){.mos.n3{grid-template-columns:1fr}.mos.n3 .mo{min-height:clamp(70px,8vh,100px)}.mgh{flex-wrap:wrap}.mgh small{flex-basis:100%}}
