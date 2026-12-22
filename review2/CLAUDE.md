@@ -1,5 +1,9 @@
 # 🐾 四年級 Review 2「About My Pet」（review2/）— 規格（接手 的 Claude 先 讀完）
 
+## 2026-12-23 第一百四十五次（先讀）：📱 作品＋班級動態牆 ＝ **預覽頁，還沒放進網站**
+https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-23_WALL/ （`listen/2026-12-23_WALL/`：`wall.js` 24 種版面、`wall.css`、`app.js` 3D 作品導演／給回饋／收回饋＋成長卡／老師專區；`data.js` ＝ AI 編的 12 篇示範；`fx.js` ＝ `_fx3d.js` 的複製）。量測 `node listen/2026-12-23_WALL/_verify.js`（229 項）。
+🔒 上牆只放分身（戰士圖）＋暱稱，沒有真的臉、姓名、班級；沒有別家的名字和標誌；同學回饋只能選句子（⭐⭐＋🌱）＋一項一顆 ❤；「作品分析」不寫 AI。老師選了版面才接 Firebase。
+
 ## 2026-12-19 第一百三十三次（先讀）— 計畫 `review2/2026-12-19_第一百三十三次_計畫.md`
 | 項目 | 做法 |
 |---|---|
