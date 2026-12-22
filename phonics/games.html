@@ -3163,7 +3163,8 @@ var XLV=(function(){
   return {cfg:cfg,intro:intro,prog:prog,on:function(){return !!dl&&!fin}};
 })();
 /* ── 2026-12-21 第一百四十三次：🔒 結束鎖（XEND；優化計畫 live/2026-12-21_第一百四十二次_優化計畫.md 第三節 (4)）──
- * 只有 網址 有 ?live=0班 才 開。自己 每 1.2 秒 問 rooms/0班/cr（shallow），不 靠 網頁 自己 的 輪詢。
+ * 只有 網址 有 ?live=0班 才 開。自己 每 1.2 秒 問 rooms/0班/cr，不 靠 網頁 自己 的 輪詢。
+ *   ⚠️ 2026-12-23 第一百四十五次：**不可以 加 ?shallow=true**——真的 Firebase 會 把 每 一格 都 回答 true（fin:true ＝「時間 到」）➜ 12/22 四年 10 班 全班 一 進去 就 被 鎖。資料 不是 數字 的 on／t ＝ 一律 不 理。
  * ① 老師 按〔⏹ 結束〕（on ＝ 0）或 時間 到（fin ＝ 1）➜ 先 叫 xForce()（已經 答 的 送 出 去）➜ 0.6 秒 內：全部 聲音 停（語音、音效、錄音）、整個 畫面 蓋 上 深色 鎖，不能 關、不能 點 後面。
  * ② 平板 自己 的 時鐘：老師 開始 時 給 的「還剩 多久」＝ 平板 自己 算 結束 時間；斷線 也 會 準時 鎖（多 等 2 秒 給 大螢幕 先 說）。
  * ③ 重新 整理、螢幕 關掉 再 開 ＝ 第一件 事 先 問「結束 了 嗎」，結束 了 直接 是 鎖 的 畫面（3 小時 內 的 那一場）。
@@ -3178,7 +3179,7 @@ var XEND=(function(){
   var URL0=function(){return String(window.LIVE_DB||'').replace(/\/+$/,'')};
   var K='xend_'+room,LOCK=0,PAUSE=0,T=null,SET='',DL=0,ok0=0,okT=0,why='',ACs=[],STR=[],MED=[],did=0;
   function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
-  try{var o=JSON.parse(ss(K)||'null');if(o&&o.t){T=o.t;DL=+o.d||0;SET=o.s||''}}catch(e){}
+  try{var o=JSON.parse(ss(K)||'null');if(o&&num(o.t)){T=o.t;DL=+o.d||0;SET=o.s||''}}catch(e){}
   function save(){ss(K,JSON.stringify({t:T,d:DL,s:SET}))}
   /* 聲音：記住 每一個 播放器、AudioContext、麥克風；鎖 住 ＝ 全部 停、不能 再 播 */
   try{var HP=HTMLMediaElement.prototype,P0=HP.play;HP.play=function(){if(LOCK||PAUSE){try{this.pause()}catch(e){}return Promise.resolve()}if(MED.indexOf(this)<0){MED.push(this);if(MED.length>80)MED.shift()}return P0.apply(this,arguments)}}catch(e){}
@@ -3217,15 +3218,17 @@ var XEND=(function(){
     if(!n){n=document.createElement('div');n.id='xendN';n.textContent='📶 連不到 老師…';document.body.appendChild(n)}
     if(!p){p=document.createElement('div');p.id='xendP';p.innerHTML='<div>📶 連不到 老師</div><div style="font-size:.7em">⏸ 先 暫停 作答，連上 了 就 繼續</div>';document.body.appendChild(p)}
     n.classList.toggle('on',s>=1&&!LOCK);p.classList.toggle('on',s>=2&&!LOCK);var was=PAUSE;PAUSE=s>=2&&!LOCK?1:0;if(PAUSE&&!was)hush();if(!PAUSE&&was)wake()}
-  function seen(v){ok0=1;okT=Date.now();setNet(0);wrapLDB();
+  function num(x){return typeof x==='number'&&isFinite(x)}
+  function seen(v){if(v&&typeof v==='object'&&!num(v.t)&&(v.on===true||v.t===true))return;ok0=1;okT=Date.now();setNet(0);wrapLDB();
     if(v&&v.on){if(LOCK&&v.t&&v.t!==T)unlock();
       if(v.t&&v.t!==T){T=v.t;DL=0;did=0;SET=v.set||''}
-      if(v.d){var l=v.left!=null?+v.left:(+v.t+ +v.d)-Date.now();if(v.left!=null){if(Math.abs((Date.now()+l)-DL)>3000||!DL)DL=Date.now()+l}else if(!DL)DL=Date.now()+l}
-      save();if(v.fin&&SET!=='az')end('time');return}
+      if(v.d){var l=num(v.left)?v.left:+v.d;   /* 沒有 left ＝ 從 現在 起 算 一整場（平板 的 時鐘 不準 也 不會 提早 鎖）*/
+        if(num(v.left)){if(Math.abs((Date.now()+l)-DL)>3000||!DL)DL=Date.now()+l}else if(!DL)DL=Date.now()+l}
+      save();if(v.fin===1&&SET!=='az')end('time');return}
     /* on ＝ 0 或 沒有：這一台 看過 這一場（或 3 小時 內 的 一場）＝ 鎖 */
     if(LOCK){if(why!=='end'){why='end';draw()}return}
     var t=v&&v.t;if(t&&(t===T||Date.now()-(+t)<3*36e5)){T=t;save();end('end')}}
-  function ask(){var u=URL0();if(!u)return;fetch(u+'/rooms/'+room+'/cr.json?shallow=true',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(seen,function(){})}
+  function ask(){var u=URL0();if(!u)return;fetch(u+'/rooms/'+room+'/cr.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(seen,function(){})}
   setInterval(function(){ask();
     if(LOCK)draw();
     if(!LOCK&&DL&&SET!=='az'&&Date.now()>DL+2000)end('time');

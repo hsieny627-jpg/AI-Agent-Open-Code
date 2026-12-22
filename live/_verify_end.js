@@ -2,6 +2,7 @@
  *   node live/_verify_end.js            ＝ 新 的（每一頁 ✕ 5 種 情況 都 要 鎖、沒 聲音、點 不 到 後面）
  *   OLD=1 node live/_verify_end.js      ＝ 舊 的 樣子（關掉 結束鎖）：只 印「哪一頁 哪一種 情況 還 能 點 到 題目」給 老師 看
  * 假 Firebase（https://fake.test）、假 成績 伺服器（script.test）；小 伺服器 跟 GitHub Pages 一樣 不 送 底線 開頭 的 檔；絕對 不 連 真的。 */
+/* 只 量 幾頁（可以 同時 開 幾個 一起 量）：PG=vs,spell */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const path = require('path'), fs = require('fs'), http = require('http');
 const ROOT = path.join(__dirname, '..'), E = [], OLDL = []; let n = 0, HTTP = ''; const OLD = !!process.env.OLD;
@@ -33,7 +34,7 @@ async function ctxOf(br, vp) { const ctx = await br.newContext({ viewport: { wid
     window.__PLAYING = 0; const P0 = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.pause = function () { this.__on = 0; }; HTMLMediaElement.prototype.play = function () { const a = this; a.__on = 1; window.__LASTA = a; setTimeout(() => { if (a.__on) { a.__on = 0; a.onended && a.onended(); } }, 4000); return Promise.resolve(); };
     window.__R2OPEN = 1; document.addEventListener('click', e => { const L = document.getElementById('xendL'); if (L && L.contains(e.target)) return; window.__CLK = (window.__CLK || 0) + 1; }); }, OLD);
   await ctx.route(/fake\.test/, async r => { if (OFFLINE) { r.abort(); return; } const u = new URL(r.request().url()), m = r.request().method(); let b = null;
-    if (m === 'GET') b = dget(u.pathname); else { const v = m === 'DELETE' ? null : JSON.parse(r.request().postData() || 'null'); dset(u.pathname, v, m === 'PATCH'); b = v; }
+    if (m === 'GET') { b = dget(u.pathname); /* 2026-12-23 第一百四十五次：跟 真的 Firebase 一樣，shallow=true ＝ 每 一格 只 回 true（以前 假 伺服器 沒 模仿 ➜ 410 班 全班 一 進去 就 被 鎖 沒 抓到）*/ if (/shallow=true/.test(u.search) && b && typeof b === 'object') b = Object.fromEntries(Object.keys(b).map(k => [k, true])); } else { const v = m === 'DELETE' ? null : JSON.parse(r.request().postData() || 'null'); dset(u.pathname, v, m === 'PATCH'); b = v; }
     await r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(b) }); });
   await ctx.route(/script\.test/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":1}' }));
   return ctx; }
@@ -50,7 +51,7 @@ async function tryClick(p) { const vp = p.viewportSize(); const c0 = await p.eva
 function cr(t, o, extra) { return Object.assign({ on: 1, t, d: 10 * 60000, left: 10 * 60000, fin: 0 }, o, extra || {}); }
 (async () => { const srv = await serve(), br = await chromium.launch();
   for (const vp of OLD ? [[1024, 768]] : [[1024, 768], [820, 1180], [1920, 1080]]) { const tag = vp.join('×');
-    for (const [nm, pg, room, o] of PAGES) { if (vp[0] !== 1024 && pg !== 'g3mid/index.html') continue;   /* 另外 兩種 螢幕 只 量 一頁（鎖 的 畫面 一樣）*/
+    for (const [nm, pg, room, o] of PAGES) { if (process.env.PG && !process.env.PG.split(',').some(x => pg.indexOf(x) === 0)) continue; if (vp[0] !== 1024 && pg !== 'g3mid/index.html') continue;   /* 另外 兩種 螢幕 只 量 一頁（鎖 的 畫面 一樣）*/
       const az = o.set === 'az', id = (room.slice(1) + '01');
       for (const sc of ['結束', '時間 到', '斷線 中 時間 到', '重新 整理', '離開 再 進來']) { if (az && sc !== '結束' && sc !== '時間 到') continue;
         for (const k in DB) delete DB[k]; OFFLINE = false; const ctx = await ctxOf(br, vp), t = Date.now() - 5000, W = tag + '｜' + nm + '｜' + sc;
