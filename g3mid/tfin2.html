@@ -24,6 +24,7 @@ a.b.g{background:#2BD46A;color:#03270F}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{background:#2C3672;color:#fff;border:3px solid #4C5AA8;font-size:22px;margin:0}.tabs button.on{background:#FFD54A;color:#3A2600;border-color:#FFD54A}.tabs small{display:block;font-size:18px;font-weight:400}
 .rb{display:flex;flex-wrap:wrap;gap:2px 12px;margin:6px 0}.rb span{text-align:center}.rb .ct{margin-left:-12px}.rb b{display:block;font-size:26px;line-height:1.25}.rb i{font-style:normal;font-size:19px;color:#FFE08A}
 .grs{display:flex;gap:12px;margin:0 0 16px}.grs a{font-size:28px;font-weight:800;padding:10px 30px;border-radius:16px;background:#2C3672;color:#fff;border:3px solid #4C5AA8;text-decoration:none}.grs a.on{background:#FFD54A;color:#3A2600;border-color:#FFD54A}.pcs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.pcs span{position:relative;width:170px;background:#fff;border-radius:12px;padding:4px;border:5px solid #C9D2F0}.pcs span.y{border-color:#22C55E}.pcs b{position:absolute;left:4px;top:0;color:#1B2A6B;font-size:26px}.pcs svg{width:100%;height:auto;display:block}.pg{background:#fff;color:#1B2A6B;border-radius:16px;padding:12px 18px;margin:12px 0;font-size:24px;line-height:1.5}.pg .zh{color:#5B6478}.pt{font-size:27px;color:#B45309}
+.shs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:10px 0 6px}.shs button{font:inherit;text-align:left;color:#fff;background:#1C2456;border:5px solid #4C5AA8;border-radius:20px;padding:0;overflow:hidden;cursor:pointer}.shs button.on{border-color:#FFD54A;box-shadow:0 0 0 4px rgba(255,213,74,.35)}.shs img,.shs .no{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#070B24}.shs .no{display:flex;align-items:center;justify-content:center;font-size:34px;color:#9FB0EE}.shs b{display:block;font-size:26px;padding:8px 14px 0}.shs small{display:block;font-size:20px;line-height:1.4;padding:2px 14px 12px;color:#C9D4FF}.shs button.on b:after{content:' ✔';color:#FFD54A}
 </style></head><body><div class="wrap">
 <h1>🏁 <span id="gt">三年級</span> 期末〔新版〕：老師 專用</h1>
 <div class="grs"><a href="tfin2.html?g=3" data-g="3">三年級</a><a href="tfin2.html?g=4" data-g="4">四年級</a></div>
@@ -34,12 +35,15 @@ a.b.g{background:#2BD46A;color:#03270F}
 </div>
 <div id="main" style="display:none">
  <div class="card">
-  <div class="st">① 先 自己 玩 一次（跟 學生 一樣，不 記 成績）</div>
+  <div class="st">① 先 選 一種 戰鬥外殼（題目、分數 都 一樣，只 有 戰鬥 畫面 不同）</div>
+  <div class="shs" id="shs"></div>
+  <div class="hw">🔒 老師 說「同意」以前，學生 玩到 的 都 是「素面版」。</div>
+  <div class="st" style="margin-top:18px">② 點 一個 主題，自己 玩 一次（不 記 成績）</div>
   <div class="ths" id="ths"></div>
-  <div class="st">② 上課 開 給 全班</div>
+  <div class="st">③ 上課 開 給 全班</div>
   <div class="hw"><a class="b" href="../live/host.html">⚡ 開 現場任務 大螢幕</a> ➜ 選 <span id="gt2">三年級</span> 的 班 ➜ 🏁 期末 ➜ 選 一個 主題 ➜〔▶ 開始〕</div>
  </div>
- <div class="card"><div class="st">③ 看 全部 題目 和 答案（點 一個 大題）</div><div class="tabs" id="tabs"></div><div id="psg"></div></div>
+ <div class="card"><div class="st">④ 看 全部 題目 和 答案（點 一個 大題）</div><div class="tabs" id="tabs"></div><div id="psg"></div></div>
  <div id="list"></div>
 </div>
 </div>
@@ -51,7 +55,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function play(list){var i=0;function nx(){if(i>=list.length)return;var u=list[i++];if(!u){nx();return}A.src=u;A.onended=function(){setTimeout(nx,300)};A.play().catch(nx)}nx()}
 var TH=[['a','主題 ①','考卷 A～C 大題','選 字母、開頭 的 音、聽 句子 選 圖'],['b','主題 ②','考卷 A～D 大題','全部 聽力，加 🔢 聽 4 句 排 順序'],['c','主題 ③','考卷 A～F 大題','聽力＋對話 填空＋看 圖 拼字'],['d','主題 ④','整張 考卷 A～H','8 大題 都 有'],['e','主題 ⑤','閱讀 考卷 E～H','不用 聽：對話、拼字、短文、表格']];
 if(G4)TH=[['a','主題 ①','考卷 A～C 大題','聽 字 排 順序、看 字＋聽 字、聽 句子 選 圖'],['b','主題 ②','考卷 A～E 大題','全部 聽力，加 🔢 聽 4 個 詞、✍️ 寫 第一個 字母'],['c','主題 ③','考卷 A～F 大題','聽力＋✏️ 看 圖 拼 兩個 字'],['d','主題 ④','整張 考卷 A～H','8 大題 都 有'],['e','主題 ⑤','閱讀 考卷 F～H','不用 聽：拼字、對話、短文']];
-$('#ths').innerHTML=TH.map(function(t){return '<a class="th" href="index.html?f2t='+t[0]+(G4?'&g=4':'')+'"><b>🎮 '+t[1]+'</b><span>'+t[2]+'</span><small>'+t[3]+'</small></a>'}).join('');
+var SH=1;try{var s0=localStorage.getItem('f2shp');if(s0!==null)SH=+s0||0}catch(e){}
+var SHL=[[1,'甲　魔法對決','自己的戰士 ⚔ 反派：極光砲、雷電、流星雨、劍陣、神獸'],[2,'乙　射靶','魔法光砲打靶子、飛碟：連對變三連發、飛彈齊發'],[3,'丙　PS5 槍戰風格','第一人稱光束槍，打的是機器人'],[0,'素面版','現在學生玩的樣子，沒有戰鬥畫面']];
+function shs(){$('#shs').innerHTML=SHL.map(function(x){return '<button data-sh="'+x[0]+'"'+(x[0]===SH?' class="on"':'')+'>'+(x[0]?'<img src="img/f2sh'+x[0]+'.jpg" alt="">':'<span class="no">📝</span>')+'<b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('');
+$('#ths').innerHTML=TH.map(function(t){return '<a class="th" href="index.html?f2t='+t[0]+(G4?'&g=4':'')+(SH?'&sh='+SH:'')+'"><b>🎮 '+t[1]+'</b><span>'+t[2]+'</span><small>'+t[3]+'</small></a>'}).join('')}
+shs();document.addEventListener('click',function(e){var b=e.target.closest('[data-sh]');if(!b)return;SH=+b.dataset.sh;try{localStorage.setItem('f2shp',SH)}catch(x){}shs()});
 var BQ=[],CUR='A';
 function url(u){return String(u||'').split('|').filter(Boolean)}
 function ruby(L){return '<span class="rb">'+L.map(function(x){return '<span'+(/^[’']/.test(x[0])?' class="ct"':'')+'><b>'+esc(x[0])+'</b><i>'+esc(x[1]||'　')+'</i></span>'}).join('')+'</span>'}

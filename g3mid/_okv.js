@@ -19,7 +19,7 @@ function OKVSRC() {
   O.ok = function (html, L, done, after) { var o = document.getElementById('okv'); if (!o) { o = document.createElement('div'); o.id = 'okv'; document.body.appendChild(o); }
     o.innerHTML = '<div class="okb"><div class="okh">✅ 答對了！</div><div class="okc">🔊 再 聽 一次：正確 答案</div><div class="okw" id="okw">' + html + '</div></div>';
     o.classList.add('on'); if (after) try { after(); } catch (e) { }
-    var b = o.querySelector('.okb'); for (var z = 1, k = 0; k < 10 && b.scrollHeight > b.clientHeight + 2; k++) { z *= .9; b.style.setProperty('--okz', z.toFixed(3)); }
+    var b = o.querySelector('.okb'); var kw = document.getElementById('okw'); for (var z = 1, k = 0; k < 9 && (b.scrollHeight > b.clientHeight + 2 || b.scrollWidth > b.clientWidth + 2); k++) { z *= .92; b.style.setProperty('--okz', z.toFixed(3)); kw.style.zoom = z.toFixed(3); }   /* 第一百四十五次：逐字 中文 跟 答錯頁 一樣 大（以前 沒 套到 樣式）➜ 放不下 整塊 縮小 */
     var fin = false, end = function () { if (fin) return; fin = true; clearTimeout(sg); setTimeout(function () { o.classList.remove('on'); o.innerHTML = ''; if (done) done(); }, window.__NOGO ? 30 : 700); };
     /* 第四十四次 第 2-(2) 點：保險 ＝ 唸 太 久（平板 擋 聲音、被 打斷）也 一定 會 下一題 */
     var sg = setTimeout(function () { if (!fin) { try { stopSay(); } catch (e) { } end(); } }, window.__NOGO ? 8000 : 9000 + L.length * 7000);

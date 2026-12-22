@@ -41,12 +41,12 @@ const css = `
 @media (prefers-reduced-motion:reduce){.wrc,.wrc .wrp.spk{animation:none;transition:none}}
 `;
 /* 網站 原本 答錯頁（#fb、#wf）的 字、圖 樣式 ➜ 也 套到 總複習 的 卡片 上（build 的 時候 抄 一份，選擇器 換成 .wrc） */
-function cssFrom(src, pre) {
+function cssFrom(src, pre, to) {   /* to ＝ '#okv'：✅ 答對頁 也 套 同一份 樣式（第一百四十五次）*/
   const out = [], re = /([^{}]+)\{([^{}]*)\}/g; let m;
   while ((m = re.exec(src))) {
     const sel = m[1].trim().split(',').map(x => x.trim());
     if (!sel.every(x => x.indexOf(pre + ' ') === 0) || sel.some(x => /\.box|\.ft|\.n3|\.nx|\.hd|\.say/.test(x))) continue;
-    out.push(sel.map(x => '.wrc ' + x.slice(pre.length + 1)).join(',') + '{' + m[2] + '}');
+    out.push(sel.map(x => (to || '.wrc') + ' ' + x.slice(pre.length + 1)).join(',') + '{' + m[2] + '}');
   }
   return out.join('\n');
 }

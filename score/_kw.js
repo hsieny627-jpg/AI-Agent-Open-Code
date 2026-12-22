@@ -14,6 +14,7 @@ const JS = function () {
   var st = document.createElement('style');
   st.textContent = '.kwx{background:#E53935!important;color:#fff!important;border-radius:.22em;padding:0 .14em;box-shadow:0 0 0 .06em #fff}' +
     'b.kwok,.kwok.kwself{background:#FFD400!important;color:#2A1A00!important;border-radius:.22em;padding:0 .12em;box-shadow:0 0 0 .07em #fff,0 0 .45em .1em rgba(255,212,0,.9);animation:kwP 5s ease-in-out infinite}' +
+    'b.kwok u,.kwok.kwself u{color:#C4161C!important}' +   /* 第一百四十五次：金底 上 的 金字（第一個 字母）看不見 ➜ 紅字 */
     '@keyframes kwP{0%,100%{box-shadow:0 0 0 .07em #fff,0 0 .4em .08em rgba(255,212,0,.75)}50%{box-shadow:0 0 0 .07em #fff,0 0 .7em .2em rgba(255,212,0,.95)}}' +
     '.rp2{min-height:48px;padding:4px 16px;border-radius:14px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-weight:900;font-size:clamp(18px,2.6vh,24px);font-family:inherit;cursor:pointer}' +
     '.rp2.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}';
@@ -26,7 +27,8 @@ const JS = function () {
     try {
       if (!you || !rights || !rights.length) return;
       get = get || function (e) { var b = e.querySelector('b'); return (b || e).textContent; };
-      var R = [].slice.call(rights), rw = R.map(function (e) { return nz(get(e)); }), yw = wd(you.textContent);
+      var R = [].slice.call(rights), rw = R.map(function (e) { return nz(get(e)); }), yt = you.cloneNode(true); [].forEach.call(yt.querySelectorAll('svg'), function (v) { v.parentNode.removeChild(v); });   /* 選 圖 的 題：圖 裡 的 zzz 不是 學生 的 答案 ➜ 不 標（不然 整句 都 變 金底）*/
+      var yw = wd(yt.textContent);
       /* 縮寫 拆 成 兩格（Who＋’s，.ct）＝ 合 起來 比 */
       R.forEach(function (e, k) { if (k && e.classList.contains('ct')) { var j = k - 1; while (j > 0 && R[j].classList.contains('ct')) j--; rw[j] = rw[j] + rw[k]; for (var m = j + 1; m <= k; m++) rw[m] = rw[j]; } });
       if (!yw.length) return;
@@ -35,7 +37,7 @@ const JS = function () {
       R.forEach(function (e, k) { if (rw[k] && !ys[rw[k]]) { if (tg) { var z = tg(e); if (z) z.classList.add('kwok', 'kwself'); return; } var t = e.querySelector('b'); if (t) t.classList.add('kwok'); else e.classList.add('kwok', 'kwself'); } });
       /* 你 的 答案 的 關鍵字（文字 一個 字 一個 字 包 起來）*/
       var walk = function (n) { [].slice.call(n.childNodes).forEach(function (c) {
-        if (c.nodeType === 1) { walk(c); return; } if (c.nodeType !== 3) return;
+        if (c.nodeType === 1) { if (String(c.nodeName).toLowerCase() !== 'svg') walk(c); return; } if (c.nodeType !== 3) return;
         var t = c.nodeValue; if (!/[A-Za-z0-9]/.test(t)) return;
         var f = document.createDocumentFragment(), hit = 0;
         t.split(/(\s+)/).forEach(function (p) { var w = nz(p.replace(/[,.?!]+$/, ''));
