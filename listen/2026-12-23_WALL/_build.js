@@ -1,0 +1,16 @@
+/* node listen/2026-12-23_WALL/_build.js [r2d.json] — 把 Review 2 的 3D 特效（_fx3d.js，底線開頭的檔線上拿不到）和示範資料寫成 fx.js、data.js。
+ * 示範的 12 篇作品是 AI 編的，不是真的學生。 */
+const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..'), d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+fs.writeFileSync(path.join(__dirname, 'fx.js'), '/* 從 review2/_fx3d.js 複製（_build.js） */\n' + fs.readFileSync(path.join(R, 'review2/_fx3d.js'), 'utf8'));
+const P = [['Ken', 'b', 'b31', 'dog', 'Lucky', 'brown', 'balls', 'run', 91, 10], ['Amy', 'g', 'g57', 'cat', 'Coco', 'white', 'fish', 'jump', 88, 4], ['Leo', 'b', 'b34', 'rabbit', 'Max', 'gray', 'carrots', 'hop', 95, 17], ['Mia', 'g', 'g58', 'panda', 'Lulu', 'black and white', 'apples', 'climb', 84, 6],
+  ['Nick', 'b', 'b32', 'penguin', 'Bobo', 'black and white', 'fish', 'swim', 90, 12], ['Ivy', 'g', 'g60', 'unicorn', 'Bella', 'white', 'stars', 'fly', 97, 13], ['Owen', 'b', 'b33', 'turtle', 'Momo', 'green', 'leaves', 'swim', 82, 14], ['Zoe', 'g', 'g37', 'parrot', 'Kiki', 'green', 'songs', 'sing', 93, 1],
+  ['Eric', 'b', 'b36', 'horse', 'Tiger', 'brown', 'grass', 'run fast', 89, 8], ['Lisa', 'g', 'g44', 'hamster', 'Oreo', 'brown and white', 'seeds', 'climb', 86, 9], ['Dan', 'b', 'b38', 'dolphin', 'Sunny', 'gray', 'games', 'jump high', 94, 3], ['Ruby', 'g', 'g47', 'koala', 'Mimi', 'gray', 'naps', 'hug', 85, 16]];
+const zh = (l, v) => (d[l].find(x => x[0] === v) || (() => { throw new Error('沒有中文 ' + v); })())[1], ph = {}; d.ph.forEach(x => ph[x[0]] = x[1]);
+const used = {}, A = {}, au = t => { const k = t.replace(/’/g, "'").toLowerCase(), v = d.au[k]; return v ? [v[0], v[1]] : null; };
+const out = P.map((p, i) => { const [nm, sx, hero, pet, pn, col, lk, cn, sc, fx] = p, pt = d.pets.find(x => x[0] === pet), he = sx === 'b' ? 'He' : 'She', his = sx === 'b' ? 'His' : 'Her'; used[pet] = (used[pet] || 0); const f = ph[pet][used[pet] % ph[pet].length];
+  const L = [{ t: [['My', '我的'], ['name', '名字'], ['is', '是'], [nm + '.', '']], zh: '我的名字是 ' + nm + '。', a: au('My name is ' + nm + '.') || au('My name is') }, { t: [['I', '我'], ['have', '養'], ['a', pt[2]], [pet + '.', pt[1].replace(/^一\S /, '')]], zh: '我養' + pt[2] + pt[1].replace(/^一\S /, '') + '。', a: au('I have a ' + pet + '.') },
+    { t: [[his, '牠的'], ['name', '名字'], ['is', '是'], [pn + '.', '']], zh: '牠的名字是 ' + pn + '。', a: au(his + ' name is ' + pn + '.') }, { t: [[he, '牠'], ['’s', '是'], [col + '.', zh('col', col).replace(/ /g, '')]], zh: '牠是' + zh('col', col).replace(/ /g, '') + '。', a: au(he + "'s " + col + '.') },
+    { t: [[he, '牠'], ['likes', '喜歡'], [lk + '.', zh('lk', lk)]], zh: '牠喜歡' + zh('lk', lk) + '。', a: au(he + ' likes ' + lk + '.') }, { t: [[he, '牠'], ['can', '會'], [cn + '.', zh('cn', cn).replace(/ /g, '')]], zh: '牠會' + zh('cn', cn).replace(/ /g, '') + '。', a: au(he + ' can ' + cn + '.') }];
+  L.forEach(l => { if (!l.a) console.log('沒有語音', i, l.t.map(x => x[0]).join(' ')); l.en = l.t.map(x => x[0]).join(' ').replace(' ’', '’'); });
+  return { i, nm, pet, pz: pt[1].replace(/^一\S /, ''), ic: pt[3], pn, hero: '../../rpg/chars/' + hero + '.jpg', ph: '../../review2/ph/' + f, L, sc, fx, lv: 3 + (i * 7) % 11, seed: 11 + i * 37 }; });
+fs.writeFileSync(path.join(__dirname, 'data.js'), '/* _build.js 產生：12 篇示範作品（AI 編的） */ var POSTS = ' + JSON.stringify(out) + ';\n'); console.log('作品', out.length);
