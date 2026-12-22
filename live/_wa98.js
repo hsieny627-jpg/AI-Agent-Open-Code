@@ -17,7 +17,7 @@ function waKey(set) {
   if (F2SET(set)) return set;   /* 期末〔新版〕：題庫 加密，大螢幕 自己 解開（waF2）*/
   for (var i = 0; i < c.length; i++) if (QBF[c[i]]) return c[i]; return ''; }
 /* 期末〔新版〕題庫 ＝ 這台 電腦 存 的 鑰匙 解開 g3mid/fin2enc.js ➜ g3mid/f2bank.js 換 成 一樣 的 格式 */
-function waF2(k, cb) { var K = typeof F2 !== 'undefined' && F2.ok() && F2.saved(); if (!K) { cb(null); return; } F2.dec(K).then(function (B) { var b = F2BK(B, '../g3mid/'); b.name += '｜' + (F2NM[F2SET(k)] || ''); WA98.B[k] = b; cb(b); }, function () { cb(null); }); }
+function waF2(k, cb) { var K = typeof F2 !== 'undefined' && F2.ok() && F2.saved(); if (!K) { cb(null); return; } F2.dec(K, /^g4/.test(k) ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2BK(B, '../g3mid/'); b.name += '｜' + f2nm(k); WA98.B[k] = b; cb(b); }, function () { cb(null); }); }
 function waBank(k, cb) { if (WA98.B[k]) { cb(WA98.B[k]); return; } if (F2SET(k)) { waF2(k, cb); return; } var f = QBF[k]; if (!f) { cb(null); return; }
   fetch(BASE + 'live/qb/' + f + '.json').then(function (r) { return r.json(); }).then(function (j) { WA98.B[k] = j; cb(j); }, function () { cb(null); }); }
 /* 全班 這 一場 的 作答 ➜ 每 一題：幾 人 答、幾 人 錯、每 個 選項 幾 人 */
@@ -150,7 +150,7 @@ function wr3Zh2(w) { var z = wr3Zh(w), m; if (!z && (m = /^([A-Za-z]+)[’'](s|m
 /* 老師 2026-12-23：嚴禁 wrong input ➜ ✖ 那 一邊 只 放「真的 有 這個 字」的（有 中文 的 字、自然發音 的 字、字母）；錯 的 英文（don’t can、My’m、拼錯 的 字）一律 不 放，只 放 正確 答案 */
 function wr3Pair(s) { var q = s.q, ph = /_(ph|vs-ph|vs-hw|la|lw|lf|az)|[-_](az|hw)/.test(s.k || ''), cln = function (t) { t = waO(t); return /^(❌|✖|（?(答錯|拼錯|放錯|沒 ?答對))/.test(t) && !/一樣|Same|Different|True|False/.test(t) ? '' : String(t).replace(/（[^（）]*(答錯|拼錯|沒 ?對|錯 ?了)[^（）]*）/g, '').trim(); };
   var ws = Object.keys(s.p).filter(function (p) { return +p > 0; }).sort(function (a, b) { return s.p[b] - s.p[a]; }), r = cln((q.o || [])[0]), w = ws.length ? cln(q.o[ws[0]]) : '', en = /^[A-Za-z0-9’' .,?!]+$/, o = { q: waO(q.q), ae: q.ae || '', au: q.au || '', al: q.al || '', say: q.say || '', n: s.w, gz: '', bz: '' }, m;
-  if ((/^\s*📋/.test(o.q) && !q.sec) || q.sec === 'D' || !r) return null;   /* 期末〔新版〕：看 表格 可以 比；🔢 排 順序 沒有 一對 */ if ((m = /改成\s*([A-Za-z’']+)\s*$/.exec(r))) { r = m[1]; w = (/錯在\s*([A-Za-z’']+)/.exec((q.o || [])[0]) || [])[1] || ''; }
+  if ((/^\s*📋/.test(o.q) && !q.sec) || q.sec === 'D' || q.nc || !r) return null;   /* 期末〔新版〕：看 表格 可以 比；🔢 排 順序 沒有 一對 */ if ((m = /改成\s*([A-Za-z’']+)\s*$/.exec(r))) { r = m[1]; w = (/錯在\s*([A-Za-z’']+)/.exec((q.o || [])[0]) || [])[1] || ''; }
   if (en.test(r) && (!w || en.test(w))) { var R = wr3W(r), W = wr3W(w), a = 0, z = 0, one = R.length < 2 && W.length < 2;
     if (!one && w) { while (a < R.length && a < W.length && R[a].toLowerCase() === W[a].toLowerCase()) a++; while (z < R.length - a && z < W.length - a && R[R.length - 1 - z].toLowerCase() === W[W.length - 1 - z].toLowerCase()) z++;
       R = R.slice(a, R.length - z); W = W.slice(a, W.length - z); if (R.length !== 1 || W.length !== 1) { R = [r]; W = []; } }   /* 只 差 一個 字 才 比 那 一個 字；差 很多 ＝ 放 整句 正確 的 */
@@ -184,7 +184,7 @@ function wr3Draw() { document.getElementById('wa98t').innerHTML = ''; waTtl(WR3.
   document.getElementById('wa98n').innerHTML = WR3.rv ? '<button class="big go" id="wr3cl">✔ 複習 好 了</button>' : '<button class="ghost" id="wagov">📊 回 總覽</button><button class="big wagaw" id="wagaw">🏆 下一步：頒獎 典禮</button>'; }
 /* 存 起來（一班 一份，只 留 最近 一次）*/
 function wr3Save() { var c = waCfg(), d = { t: Date.now(), nm: String(typeof crName === 'function' && CRS.cfg ? crName() : '').slice(0, 40), L: WR3.L }; if (!WR3.L.length || !H.cls) return; WR3.M[H.cls] = d; try { localStorage.setItem('cr_rm3_' + H.cls, JSON.stringify(d)); } catch (e) {}
-  if (!/^f2/.test((c && c.set) || '') && typeof LDB !== 'undefined' && LDB.on()) LDB.must('PUT', 'rooms/' + H.code + '/rm3', d, 3); }
+  if (!/^f2[a-e]/.test((c && c.set) || '') && typeof LDB !== 'undefined' && LDB.on()) LDB.must('PUT', 'rooms/' + H.code + '/rm3', d, 3); }
 /* 設定 頁：選 了 班 ➜ 有 上一次 的 才 出現；今天 剛 做 的（3 小時 內）不 出現 */
 function wr3Box() { var k = H.cls; if (!k) return ''; if (!(k in WR3.M)) { var d = null; try { d = JSON.parse(localStorage.getItem('cr_rm3_' + k) || 'null'); } catch (e) {} WR3.M[k] = d; if (typeof LDB !== 'undefined' && LDB.on()) LDB.get('rooms/0' + k + '/rm3').then(function (v) { if (v && v.L && v.L.length && (!WR3.M[k] || v.t > WR3.M[k].t)) { WR3.M[k] = v; if (H.cls === k) wr3Put(); } }, function () {}); }
   var m = WR3.M[k]; if (!m || !m.L || !m.L.length || (Date.now() - m.t < 3 * 36e5 && !window.__WR3NOW)) return ''; var t = new Date(m.t + 288e5);

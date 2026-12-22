@@ -24,7 +24,7 @@ function RVASRC() {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   /* 選項 前面 的 圖（emoji）放大 一倍（第三十八次 第 11-(3) 點：👴 太 小 看不清楚）*/
   function opi(t) { var m = /^((?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF])(?:\uFE0F|\u200D(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF])|[\uD83C][\uDFFB-\uDFFF])*)\s*/.exec(String(t)); return m ? '<span class="rvoi">' + m[1] + '</span>' + ap(String(t).slice(m[0].length)) : ap(t); }
-  function ZS(s) { return window.ZSP ? ZSP(s) : s; }   /* 2026-11-01 第三十八次 第 11-(6) 點：整句 中文 詞 和 詞 空 一格（score/_zsp.js；keepsp ＝ _dsp.js 不 拿掉）*/
+  function ZS(s) { return window.ZSP && !window.__ZNO ? ZSP(s) : s; }   /* __ZNO ＝ 四年級 期末〔新版〕題庫 自己 已經 空好 格 */   /* 2026-11-01 第三十八次 第 11-(6) 點：整句 中文 詞 和 詞 空 一格（score/_zsp.js；keepsp ＝ _dsp.js 不 拿掉）*/
   function ap(s) { return esc(String(s).replace(/'/g, '’')).replace(/’/g, '<span class="rvap">’</span>'); }
   function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }

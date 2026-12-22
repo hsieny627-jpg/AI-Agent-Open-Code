@@ -23,9 +23,10 @@ a.b.g{background:#2BD46A;color:#03270F}
 .ths{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}.th{display:flex;flex-direction:column;gap:4px;background:linear-gradient(160deg,#0E8A5F,#0B5C7A);color:#fff;text-decoration:none;border-radius:18px;padding:14px 16px;border:3px solid #7BE0A8}.th b{font-size:28px}.th span{font-size:23px;font-weight:700;color:#FFE79A}.th small{font-size:19px;line-height:1.4}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{background:#2C3672;color:#fff;border:3px solid #4C5AA8;font-size:22px;margin:0}.tabs button.on{background:#FFD54A;color:#3A2600;border-color:#FFD54A}.tabs small{display:block;font-size:18px;font-weight:400}
 .rb{display:flex;flex-wrap:wrap;gap:2px 12px;margin:6px 0}.rb span{text-align:center}.rb .ct{margin-left:-12px}.rb b{display:block;font-size:26px;line-height:1.25}.rb i{font-style:normal;font-size:19px;color:#FFE08A}
-.pg{background:#fff;color:#1B2A6B;border-radius:16px;padding:12px 18px;margin:12px 0;font-size:24px;line-height:1.5}.pg .zh{color:#5B6478}.pt{font-size:27px;color:#B45309}
+.grs{display:flex;gap:12px;margin:0 0 16px}.grs a{font-size:28px;font-weight:800;padding:10px 30px;border-radius:16px;background:#2C3672;color:#fff;border:3px solid #4C5AA8;text-decoration:none}.grs a.on{background:#FFD54A;color:#3A2600;border-color:#FFD54A}.pcs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.pcs span{position:relative;width:170px;background:#fff;border-radius:12px;padding:4px;border:5px solid #C9D2F0}.pcs span.y{border-color:#22C55E}.pcs b{position:absolute;left:4px;top:0;color:#1B2A6B;font-size:26px}.pcs svg{width:100%;height:auto;display:block}.pg{background:#fff;color:#1B2A6B;border-radius:16px;padding:12px 18px;margin:12px 0;font-size:24px;line-height:1.5}.pg .zh{color:#5B6478}.pt{font-size:27px;color:#B45309}
 </style></head><body><div class="wrap">
-<h1>🏁 三年級 期末〔新版〕：老師 專用</h1>
+<h1>🏁 <span id="gt">三年級</span> 期末〔新版〕：老師 專用</h1>
+<div class="grs"><a href="tfin2.html?g=3" data-g="3">三年級</a><a href="tfin2.html?g=4" data-g="4">四年級</a></div>
 <div class="card" id="lk">
  <div>🔑 請 輸入 通關密語（這台 電腦 只 要 輸入 一次）</div>
  <div style="margin-top:10px"><input id="pw" type="password" autocomplete="off"> <button id="go">✅ 打開</button></div>
@@ -36,33 +37,35 @@ a.b.g{background:#2BD46A;color:#03270F}
   <div class="st">① 先 自己 玩 一次（跟 學生 一樣，不 記 成績）</div>
   <div class="ths" id="ths"></div>
   <div class="st">② 上課 開 給 全班</div>
-  <div class="hw"><a class="b" href="../live/host.html">⚡ 開 現場任務 大螢幕</a> ➜ 選 三年級 的 班 ➜ 🏁 期末 ➜ 選 一個 主題 ➜〔▶ 開始〕</div>
+  <div class="hw"><a class="b" href="../live/host.html">⚡ 開 現場任務 大螢幕</a> ➜ 選 <span id="gt2">三年級</span> 的 班 ➜ 🏁 期末 ➜ 選 一個 主題 ➜〔▶ 開始〕</div>
  </div>
  <div class="card"><div class="st">③ 看 全部 題目 和 答案（點 一個 大題）</div><div class="tabs" id="tabs"></div><div id="psg"></div></div>
  <div id="list"></div>
 </div>
 </div>
-<script src="fin2enc.js"></script><script src="fin2rt.js"></script><script src="f2bank.js"></script>
+<script src="fin2enc.js"></script><script src="fin2enc4.js"></script><script src="fin2rt.js"></script><script src="f2bank.js"></script>
 <script>
 (function(){
-var $=function(s){return document.querySelector(s)},A=new Audio(),B;
+var $=function(s){return document.querySelector(s)},A=new Audio(),B,G4=/[?&]g=4/.test(location.search),ENC=G4?window.FIN2E4:window.FIN2E,SN=G4?F2SN4:F2SN;$('#gt').textContent=$('#gt2').textContent=G4?'四年級':'三年級';document.title=(G4?'四':'三')+'年級 期末〔新版〕老師 專用';[].forEach.call(document.querySelectorAll('.grs a'),function(a){a.classList.toggle('on',a.dataset.g===(G4?'4':'3'))});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function play(list){var i=0;function nx(){if(i>=list.length)return;var u=list[i++];if(!u){nx();return}A.src=u;A.onended=function(){setTimeout(nx,300)};A.play().catch(nx)}nx()}
 var TH=[['a','主題 ①','考卷 A～C 大題','選 字母、開頭 的 音、聽 句子 選 圖'],['b','主題 ②','考卷 A～D 大題','全部 聽力，加 🔢 聽 4 句 排 順序'],['c','主題 ③','考卷 A～F 大題','聽力＋對話 填空＋看 圖 拼字'],['d','主題 ④','整張 考卷 A～H','8 大題 都 有'],['e','主題 ⑤','閱讀 考卷 E～H','不用 聽：對話、拼字、短文、表格']];
-$('#ths').innerHTML=TH.map(function(t){return '<a class="th" href="index.html?f2t='+t[0]+'"><b>🎮 '+t[1]+'</b><span>'+t[2]+'</span><small>'+t[3]+'</small></a>'}).join('');
+if(G4)TH=[['a','主題 ①','考卷 A～C 大題','聽 字 排 順序、看 字＋聽 字、聽 句子 選 圖'],['b','主題 ②','考卷 A～E 大題','全部 聽力，加 🔢 聽 4 個 詞、✍️ 寫 第一個 字母'],['c','主題 ③','考卷 A～F 大題','聽力＋✏️ 看 圖 拼 兩個 字'],['d','主題 ④','整張 考卷 A～H','8 大題 都 有'],['e','主題 ⑤','閱讀 考卷 F～H','不用 聽：拼字、對話、短文']];
+$('#ths').innerHTML=TH.map(function(t){return '<a class="th" href="index.html?f2t='+t[0]+(G4?'&g=4':'')+'"><b>🎮 '+t[1]+'</b><span>'+t[2]+'</span><small>'+t[3]+'</small></a>'}).join('');
 var BQ=[],CUR='A';
 function url(u){return String(u||'').split('|').filter(Boolean)}
 function ruby(L){return '<span class="rb">'+L.map(function(x){return '<span'+(/^[’']/.test(x[0])?' class="ct"':'')+'><b>'+esc(x[0])+'</b><i>'+esc(x[1]||'　')+'</i></span>'}).join('')+'</span>'}
 function show(b){B=b;BQ=F2BK(b,'').qs;$('#lk').style.display='none';$('#main').style.display='';
- $('#tabs').innerHTML=Object.keys(F2SN).map(function(s){var n=BQ.filter(function(q){return q.sec===s}).length;return '<button data-s="'+s+'">'+s+' '+esc(F2SN[s][1])+'<small>'+n+' 題</small></button>'}).join('');list(CUR)}
+ $('#tabs').innerHTML=Object.keys(SN).map(function(s){var n=BQ.filter(function(q){return q.sec===s}).length;return '<button data-s="'+s+'">'+s+' '+esc(SN[s][1])+'<small>'+n+' 題</small></button>'}).join('');list(CUR)}
+function pics(r,q){if(!G4||!B.ART)return '';var L=r.sec==='D'?r.ln.map(function(l){return l.k}):r.sec==='C'||r.sec==='H'?r.o:r.k?[r.k]:[];if(!L.length)return '';return '<div class="pcs">'+L.map(function(k,i){var s=B.ART[k];return s?'<span class="'+(r.sec!=='D'&&r.sec!=='F'&&r.sec!=='G'&&k===(r.k||r.o[0])?'y':'')+'">'+(r.sec==='D'?'<b>'+'①②③④'[i]+'</b>':'')+s+'</span>':''}).join('')+'</div>'}
 function list(sec){CUR=sec;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x.dataset.s===sec)});
- $('#psg').innerHTML=sec==='G'?B.P.map(function(p){return '<div class="pg"><b class="pt">'+p.ic+' '+esc(p.t)+'　<small>'+esc(p.tz)+'</small></b>'+p.ln.map(function(l){return '<div><b>'+esc(l[0]==='Santa'?'Santa Claus':l[0])+':</b> '+esc(l[1].replace(/'/g,'’'))+'<br><span class="zh">'+esc(l[2])+'</span></div>'}).join('')+'</div>'}).join(''):'';
- var n=0;$('#list').innerHTML='<div class="sec">'+sec+' '+esc(F2SN[sec][1])+'</div>'+BQ.map(function(q,i){if(q.sec!==sec)return '';n++;
-  return '<div class="q"><div class="n">第 '+n+' 題</div><div><div class="qq">'+esc(q.q)+'</div><div>✅ <span class="ok">'+esc(q.o[0])+'</span>　✖ <span class="no">'+esc(q.o.slice(1).join('、'))+'</span></div>'+ruby(q.ag)+'<div class="zh">整句：'+esc(q.az)+'</div><div class="er">💡 '+esc(q.h)+'</div></div><button data-p="'+i+'">🔊</button></div>'}).join('')}
+ $('#psg').innerHTML=sec==='G'&&B.P?B.P.map(function(p){return '<div class="pg"><b class="pt">'+p.ic+' '+esc(p.t)+'　<small>'+esc(p.tz)+'</small></b>'+p.ln.map(function(l){return '<div><b>'+esc(l[0]==='Santa'?'Santa Claus':l[0])+':</b> '+esc(l[1].replace(/'/g,'’'))+'<br><span class="zh">'+esc(l[2])+'</span></div>'}).join('')+'</div>'}).join(''):'';
+ var n=0;$('#list').innerHTML='<div class="sec">'+sec+' '+esc(SN[sec][1])+'</div>'+BQ.map(function(q,i){if(q.sec!==sec)return '';n++;
+  return '<div class="q"><div class="n">第 '+n+' 題</div><div><div class="qq">'+esc(q.q)+'</div>'+pics(B.Q[i],q)+'<div>✅ <span class="ok">'+esc(q.o[0].replace(/^[✅❌] /,''))+'</span>　✖ <span class="no">'+esc(q.o.slice(1).join('、').replace(/[✅❌] /g,''))+'</span></div>'+ruby(q.ag)+'<div class="zh">整句：'+esc(q.az)+'</div><div class="er">💡 '+esc(q.h)+'</div></div><button data-p="'+i+'">🔊</button></div>'}).join('')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){play(url(BQ[+b.dataset.p].au));return}b=e.target.closest('[data-s]');if(b)list(b.dataset.s)});
-function open(p){$('#msg').textContent='⏳ 解開 中…（約 1 秒）';F2.pass(p).then(function(r){show(r.B)},function(){$('#msg').textContent='❌ 通關密語 不對，請 再 試 一次'})}
+function open(p){$('#msg').textContent='⏳ 解開 中…（約 1 秒）';F2.pass(p,ENC).then(function(r){show(r.B)},function(){$('#msg').textContent='❌ 通關密語 不對，請 再 試 一次'})}
 if(!F2.ok()){$('#msg').textContent='這台 電腦 的 瀏覽器 不能 解開（請 用 https 網址 打開）';return}
-var k=F2.saved();if(k)F2.dec(k).then(show,function(){});
+var k=F2.saved();if(k)F2.dec(k,ENC).then(show,function(){});
 $('#go').onclick=function(){open($('#pw').value)};$('#pw').onkeydown=function(e){if(e.key==='Enter')open(this.value)};
 })();
 </script></body></html>

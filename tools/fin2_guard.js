@@ -7,12 +7,12 @@ const ROOT = path.join(__dirname, '..'), P = process.env.FIN2P || ''; if (!P) { 
 const E = [], diff = execSync('git diff --cached -U0', { cwd: ROOT, maxBuffer: 1 << 28 }).toString('utf8').split('\n').filter(l => /^\+/.test(l) && !/^\+\+\+/.test(l)).join('\n').replace(/’/g, "'");
 const files = execSync('git diff --cached --name-only', { cwd: ROOT }).toString().split('\n');
 const old = ['g3mid/_fin_data.js', 'g3mid/_data.js', 'g3mid/_class_data.js', 'g3mid/_exam_data.js', 'g3mid/_pool.js', 'midterm/_fin_data.js', 'midterm/_data.js'].map(f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } }).join('\n').replace(/’/g, "'");
-for (const g of ['g3mid', 'midterm']) { const f = path.join(ROOT, g, 'fin2enc.js'); if (!fs.existsSync(f)) continue; global.window = {}; eval(fs.readFileSync(f, 'utf8')); const FE = window.FIN2E;
+for (const g of ['fin2enc.js', 'fin2enc4.js']) { const f = path.join(ROOT, 'g3mid', g); if (!fs.existsSync(f)) { E.push('找不到 ' + g); continue; } global.window = {}; eval(fs.readFileSync(f, 'utf8')); const FE = window.FIN2E || window.FIN2E4;
   const KEY = crypto.pbkdf2Sync(P.trim(), Buffer.from(FE.s, 'base64'), FE.n, 32, 'sha256');
   const d = Buffer.from(FE.d, 'base64'), dc = crypto.createDecipheriv('aes-256-gcm', KEY, Buffer.from(FE.iv, 'base64')); dc.setAuthTag(d.slice(-16)); const B = JSON.parse(Buffer.concat([dc.update(d.slice(0, -16)), dc.final()]));
   const S = new Set(); B.Q.forEach(q => { [q.en].concat((q.say || []).map(s => s[1])).forEach(t => { if (t && t.split(/\s+/).length >= 4) S.add(t.replace(/’/g, "'")); }); });
   S.forEach(t => { if (diff.indexOf(t) >= 0 && old.indexOf(t) < 0) E.push(g + ' 題庫 句子 出現 在 要 提交 的 內容：' + t.slice(0, 12) + '…'); });
   if (diff.indexOf(KEY.toString('base64')) >= 0) E.push(g + ' 鑰匙 出現 在 要 提交 的 內容'); }
 if (diff.indexOf(P.trim()) >= 0) E.push('通關密語 出現 在 要 提交 的 內容');
-files.forEach(f => { if (/_fin2_data|_plain\.json|考點筆記|比對報告/.test(f)) E.push('不可以 提交 的 檔案：' + f); });
+files.forEach(f => { if (/_fin2_data|bank4|art4|_plain\.json|考點筆記|比對報告/.test(f)) E.push('不可以 提交 的 檔案：' + f); });
 E.forEach(e => console.log('❌ ' + e)); console.log((E.length ? '❌ ' : '✅ ') + 'fin2_guard：' + E.length + ' 個 問題'); process.exit(E.length ? 1 : 0);
