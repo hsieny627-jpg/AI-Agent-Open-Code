@@ -355,13 +355,15 @@ var VS = (function () {
 
   /* ── 登入：左 ➜ 右（自己 的 5 碼＋密碼；一樣 的 號碼 不行；要 是 這 一班）── */
   function cover(t, sub, btn) { var o = $('#vcv'); o.innerHTML = '<div class="vci">' + t + '</div>' + (sub ? '<div class="vcs">' + sub + '</div>' : '') + (btn || ''); o.hidden = false; }
+  var LH = null;   /* 2026-12-23 第一百四十五次：老師 重新 開始／改 設定 ＝ 登入 畫面 重 來，舊 的 按鈕 監聽 一定 先 拿掉（以前 會 疊 兩 個 ➜ 按 一次 登入 跳 兩 次）*/
   function login(after) {
+    if (LH) { document.removeEventListener('click', LH); LH = null; }
     var room = CRP.room, cls = String(room).slice(1);
     var need = function (cb) { if (typeof SCON === 'undefined' || !SCON || typeof scLogin !== 'function') { cb(window.__VSID || null); return; } scLogin(function () { if (SCH && SCH.close) SCH.close(); cb(SCID); }); };
     var A = null;
     var stepA = function () { cover('👈 坐 <b>左邊</b> 的 人 先 登入', '打 自己 的 班級號碼', '<button id="vgoA" class="vbig">🔑 左邊 登入</button>'); };
     var stepB = function () { cover('👉 換 坐 <b>右邊</b> 的 人 登入', '左邊：' + esc(seat(A)) + ' ✅', '<button id="vgoB" class="vbig">🔑 右邊 登入</button><button id="vsolo" class="vghost">🙋 今天 只有 我 一個 人</button>'); };
-    document.addEventListener('click', function h(e) { var t = e.target.closest && e.target.closest('#vgoA,#vgoB,#vsolo'); if (!t) return;
+    document.addEventListener('click', LH = function h(e) { var t = e.target.closest && e.target.closest('#vgoA,#vgoB,#vsolo'); if (!t) return;
       if (t.id === 'vgoA') { need(function (id) { if (!id) { stepA(); return; } if (String(id).slice(0, 3) !== cls) { cover('⚠️ 這 是 ' + esc(cls) + ' 班 的 對戰', '請 打 自己 的 號碼（' + esc(seat(id)) + ' 不是 這 一班）', '<button id="vgoA" class="vbig">🔑 再 登入 一次</button>'); return; } A = id; stepB(); }); }
       else if (t.id === 'vgoB') { need(function (id) { if (typeof SCID !== 'undefined') SCID = A; if (!id || id === A) { cover('⚠️ 兩個 人 要 不一樣', '右邊 的 人 請 打 <b>自己</b> 的 號碼', '<button id="vgoB" class="vbig">🔑 右邊 登入</button><button id="vsolo" class="vghost">🙋 今天 只有 我 一個 人</button>'); return; }
         if (String(id).slice(0, 3) !== cls) { cover('⚠️ 這 是 ' + esc(cls) + ' 班 的 對戰', esc(seat(id)) + ' 不是 這 一班', '<button id="vgoB" class="vbig">🔑 右邊 登入</button>'); return; }

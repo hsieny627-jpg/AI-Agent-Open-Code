@@ -12,7 +12,7 @@ const ok = (c, m) => { n++; if (!c) E.push(m); };
 function serve() { return new Promise(r => { const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
   const s = http.createServer((q, w) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (er, b) => { if (er) { w.writeHead(404); w.end(); return; } w.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); w.end(b); }); });
   s.listen(0, '127.0.0.1', () => { HTTP = 'http://127.0.0.1:' + s.address().port; r(s); }); }); }
-const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAST = 1; window.__GROWFAST = 1; window.__VSREC = [];
+const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAST = 1; window.__GROWFAST = 1; window.__WAGFAST = 1; window.__VSREC = []; if (!o.db) window.__NOENDLOCK = 1;   /* 第一百四十五次：沒有 假 資料庫 的 量測 ＝ 關掉 結束鎖（不 去 問 真的 Firebase；結束鎖 另外 在 live/_verify_end.js 量）*/
   Object.defineProperty(window, 'SCORE_URL', { get: () => o.u, set: () => {}, configurable: true });
   if (o.db) Object.defineProperty(window, 'LIVE_DB', { get: () => 'https://fake.test', set: () => {}, configurable: true });
   HTMLMediaElement.prototype.play = function () { const a = this; window.__PLAYS = (window.__PLAYS || 0) + 1; setTimeout(() => a.onended && a.onended(), 30); return Promise.resolve(); };
@@ -107,7 +107,9 @@ async function loginTest(br) { const tag = '登入'; const ctx = await ctxOf(br,
   const cv = () => p.evaluate(() => document.getElementById('vcv').hidden ? '' : document.getElementById('vcv').innerText);
   await p.waitForSelector('#vgoA', { timeout: 5000 }).catch(() => E.push(tag + ' 沒有〔🔑 左邊 登入〕'));
   ok(/左邊/.test(await cv()), tag + ' 第一步 不是 左邊 先 登入');
-  await p.click('#vgoA'); await key('30401');
+  /* 第一百四十五次：老師 在 學生 登入 的 時候 重新 開始 ➜ 按 一次 登入 只 可以 跳 一次 */
+  await p.evaluate(() => { window.__LG = 0; const o = window.scLogin; window.scLogin = function () { window.__LG++; return o.apply(this, arguments); }; window.__CR = Object.assign({}, window.__CR, { t: window.__CR.t + 5000 }); window.__crcb(window.__CR); }); await p.waitForTimeout(700);
+  await p.click('#vgoA'); await p.waitForTimeout(200); ok(await p.evaluate(() => window.__LG) === 1, tag + ' 老師 重新 開始 以後 按 一次 登入 跳 了 ' + await p.evaluate(() => window.__LG) + ' 次'); await key('30401');
   let t = await cv(); ok(/右邊/.test(t) && /304 班 1 號/.test(t) && /只有 我 一個 人/.test(t), tag + ' 左邊 登入 以後 不是 叫 右邊 ' + t.slice(0, 80));
   await p.click('#vgoB'); await key('30401'); ok(/要 不一樣/.test(await cv()), tag + ' 一樣 的 號碼 沒有 擋');
   await p.click('#vgoB'); await key('30701'); ok(/不是 這 一班/.test(await cv()), tag + ' 別班 沒有 擋');
@@ -183,6 +185,11 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await h.evaluate(() => crUp()); await t.waitForTimeout(2500);
   const rec = await t.evaluate(() => window.__VSREC.map(x => x.id + '|' + x.set + '|' + x.n));
   ok(rec.join() === '30401|g3gm_vs-q1|6,30402|g3gm_vs-q1|6', tag + ' 時間 到 送 成績 不對 ' + rec.join());
+  /* 第一百四十三次：時間 到 ➜ ① 班級 平均 ➜ ② 全班 錯題 分析（看完 才 解鎖）➜ ③ 老師 按〔🏆 下一步：頒獎 典禮〕才 頒獎 */
+  await h.waitForSelector('#wagnx', { timeout: 15000 }).catch(() => E.push(tag + ' 時間 到 沒有 班級 平均')); ok(!(await h.$('#crgl.on .awd')), tag + ' 老師 還沒 按 就 頒獎 了');
+  await h.click('#wagnx', { timeout: 3000 }).catch(() => {}); await h.waitForSelector('#wagaw', { timeout: 15000 }).catch(() => E.push(tag + ' 沒有 錯題 分析'));
+  for (let i = 0; i < 3; i++) { if (!(await h.evaluate(() => { const a = document.getElementById('wagaw'); return a && a.disabled; }))) break; await h.evaluate(i => { const e = document.querySelector('#wagq') || document.querySelector('[data-wagi="' + i + '"]'); if (e) e.click(); }, i); await h.waitForTimeout(900); }
+  ok(await h.evaluate(() => { const a = document.getElementById('wagaw'); return !!a && !a.disabled; }), tag + ' 錯題 看完 還 不能 按 頒獎'); await h.evaluate(() => { const a = document.getElementById('wagaw'); if (a) a.click(); });
   await h.waitForSelector('#crgl.on .awd', { timeout: 15000 }).catch(() => E.push(tag + ' 沒有 全班 頒獎 典禮'));
   await h.waitForSelector('#vsgo', { timeout: 30000 }).catch(() => E.push(tag + ' 全班 頒獎 以後 沒有〔🌟 下一個：進步 之星〕'));
   await h.click('#vsgo').catch(() => {}); await h.waitForSelector('#vsgrow.fin', { timeout: 20000 }).catch(() => E.push(tag + ' 進步 之星 沒有 演完'));
@@ -373,6 +380,7 @@ async function hwTest(br, vp, room, tp) { const tag = vp.join('×') + ' ' + room
   for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp); }
   /* 2026-12-10 第九十九次：🧩 句子 的 秘密 ⚔️（四年級；三年級 班 用〔四年級 的 題目〕）*/
   if (!ONLY || ONLY === 'r2s') { for (const [vp, cl, vm, tp, tg] of [[[1024, 768], '0402', 'e', 'r2s'], [[768, 1024], '0402', 'c', 'r2v'], [[1920, 1080], '0402', 'e', 'r2v'], [[1024, 768], '0402', 'c', 'r2s'], [[768, 1024], '0304', 'e', 'r2s', 4], [[1920, 1080], '0304', 'c', 'r2v', 4]]) await tablet(br, vp, cl, vm, { tp, tg }); }
+  if (ONLY === 'LOGIN') await loginTest(br);
   if (!ONLY || ONLY === 'HW') { const VP3b = [[1024, 768], [768, 1024], [1920, 1080]]; let j = 0; for (const tp of ['hwa', 'hwf', 'hwm']) for (const vp of VP3b) await hwTest(br, vp, j++ % 2 ? '0402' : '0304', tp); }
   if (!ONLY || ONLY === 'L3B') { const V = [[1024, 768], [768, 1024], [1920, 1080]]; for (let n = 1; n <= 6; n++) await l3bTest(br, V[(n - 1) % 3], n % 2 ? '0304' : '0402', 'l3b' + n, n % 2 ? 'e' : 'c'); }
   if (ONLY === 'HOST') for (const vp of [[1920, 1080], [1024, 768]]) await host(br, vp);
