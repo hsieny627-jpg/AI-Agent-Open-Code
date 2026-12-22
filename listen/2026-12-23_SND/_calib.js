@@ -1,0 +1,26 @@
+/* node listen/2026-12-23_SND/_calib.js — 用網站已經有的老師錄音做「唸對」和「唸錯」兩種假的錄音，量電腦判得準不準。⚠ 不是真的學生。 */
+const { execFileSync } = require('child_process'), S = require('./snd.js'), path = require('path'), AU = path.join(__dirname, '../../phonics/au/');
+const rd = (f, af) => { const b = execFileSync('ffmpeg', ['-v', 'error', '-i', /\//.test(f) ? path.join(__dirname, '..', f + '.mp3') : AU + f + '.mp3', ...(af ? ['-af', af] : []), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], { maxBuffer: 1e8 }); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
+let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, gau = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.2832 * rnd());
+const trim = x => { let a = 0, b = x.length - 1, m = 0; x.forEach(v => m = Math.max(m, Math.abs(v))); while (a < b && Math.abs(x[a]) < m * .03) a++; while (b > a && Math.abs(x[b]) < m * .03) b--; return x.slice(a, b + 1); };
+const cat = (a, b, xf = 160) => { const o = new Float32Array(a.length + b.length - xf); o.set(a); for (let i = 0; i < xf; i++) o[a.length - xf + i] = a[a.length - xf + i] * (1 - i / xf) + b[i] * i / xf; o.set(b.slice(xf), a.length); return o; };
+/* 平板錄音的樣子：前後 0.4 秒安靜＋教室噪音（低頻多）＋音量 */
+const room = (x, snr, vol = 1) => { const p = 6400, o = new Float32Array(x.length + 2 * p); let m = 0; x.forEach(v => m = Math.max(m, Math.abs(v))); const rms = m * .3, na = rms / Math.pow(10, snr / 20); let l = 0; for (let i = 0; i < o.length; i++) { l = l * .92 + gau() * .39 * .6; o[i] = (l + gau() * .5) * na * .8; } for (let i = 0; i < x.length; i++) o[p + i] += x[i]; return o.map(v => v * vol * .2 / m); };
+const PITCH = [1, 1.12, 1.26, .85], SNR = [30, 20, 14, 8], ps = p => p === 1 ? '' : `asetrate=${Math.round(24000 * p)},aresample=24000,atempo=${(1 / p).toFixed(3)}`;
+const SRC = { b: ['s_b'], p: ['s_p'], s: ['s_s'], m: ['s_m', 's_em'] }, R = {};
+const run = (tag, L, mk, want) => { SNR.forEach(q => { const k = tag + '｜' + (q >= 14 ? '安靜～普通教室' : '很吵'); R[k] = R[k] || [0, 0, {}]; for (let t = 0; t < 3; t++) { const x = room(mk(), q, .4 + rnd()), nf = undefined, a = S.ana(x, 16000, nf), j = S.judge(L, a); R[k][1]++; if (want(j)) R[k][0]++; else { const w = L + ':' + j.lv + ':' + j.why + (process.env.V ? ' ' + j.K : ''); R[k][2][w] = (R[k][2][w] || 0) + 1; } } }); };
+PITCH.forEach(p => { const g = f => trim(rd(f, ps(p))), ax = g('s_ax');
+  Object.keys(SRC).forEach(L => SRC[L].forEach(f => { const x = g(f);
+    run('唸對 ' + L, L, () => x, j => j.lv === 3);
+    run('多一個 ㄜ ' + L, L, () => cat(x, ax.slice(0, Math.round(16000 * (.14 + rnd() * .15)))), j => j.lv < 3 && j.why === 'x' || j.extra); }));
+  [['b', 's_p'], ['p', 's_b'], ['s', 's_z'], ['s', 's_m'], ['m', 's_s'], ['m', 's_f'], ['s', 's_t'], ['p', 's_m'], ['b', 's_s'], ['p', 's_s'], ['b', 's_m']].forEach(([L, f]) => { const x = g(f); run('要 ' + L + ' 唸成 ' + f.slice(2), L, () => x, j => j.lv < 3); }); });
+let bad = 0; Object.keys(R).forEach(k => { const r = R[k]; console.log((100 * r[0] / r[1]).toFixed(0).padStart(4) + '%', (r[0] + '/' + r[1]).padStart(8), k, Object.entries(r[2]).slice(0, 4).map(e => e.join('×')).join(' ')); });
+/* 沒看過的錄音（調門檻的時候沒有用過）：以前做的別的版本 b p s m，和老師別天錄的 m；加一樣的變化 */
+const H = { b: ['2026-11-12_P48/old/s_b', '2026-11-13_P49/v48/s_b', '2026-11-14_P50/s_b_A', '2026-11-14_P50/s_b_B', '2026-11-14_P52/s_b_A', '2026-11-14_P52/s_b_B', '2026-11-19_P62/v61/s_b'], p: ['2026-11-12_P48/old/s_p', '2026-11-13_P49/v48/s_p', '2026-11-14_P50/v49/s_p', '2026-11-14_P51/v50/s_p', '2026-11-14_P52/v51/s_p'], s: ['2026-11-12_P48/old/s_s', '2026-11-13_P49/v48/s_s', '2026-11-14_P50/v49/s_s'], m: ['2026-11-12_P48/old/s_m', '2026-11-13_P49/v48/s_m', '2026-11-14_P50/v49/s_m', '2026-12-13_P113/s_m', '2026-11-15_P55/v53/s_m', '../ref/audio/teacher_20261213/m'] };
+const HR = {}; Object.keys(H).forEach(L => H[L].forEach(f => { const o = [0, 0, 0, 0, '']; PITCH.forEach(p => { const x = trim(rd(f, ps(p))); [30, 20, 14].forEach(q => { const a = S.ana(room(x, q, .7), 16000); Object.keys(H).forEach(M => { const j = S.judge(M, a); if (M === L) { o[1]++; if (j.lv === 3) o[0]++; else if (j.lv === 2) o[2]++; if (j.lv < 3) o[4] = j.why + ' ' + j.K; } }); }); }); HR[f] = o; console.log('沒看過', L, f, '很標準', o[0] + '/' + o[1], '很接近', o[2], o[4].slice(0, 70)); }));
+/* 寫給預覽頁：合在一起的百分比 */
+const G = [['唸對了，電腦說「很標準」', /^唸對/], ['後面多一個ㄜ，電腦聽得出來', /^多一個/], ['b 唸成 p、p 唸成 b，電腦聽得出來', /^要 [bp] 唸成 [bp]｜/], ['s 唸成 z，電腦聽得出來', /^要 s 唸成 z/], ['唸成別的字母，電腦聽得出來', /^要 (?![bp] 唸成 [bp]｜)(?!s 唸成 z)/]].map(([n, re]) => { const f = t => { let a = 0, b = 0; Object.keys(R).forEach(k => { if (re.test(k) && k.endsWith(t)) { a += R[k][0]; b += R[k][1]; } }); return Math.floor(100 * a / b); }; return [n, f('普通教室'), f('很吵')]; });
+/* 老師退回的舊版本（P48、P49 的 p s：第五十次老師說 f s h 不可以震動、p t 不可以帶ㄜ）＝ 電腦應該說「不是很標準」；其他 ＝ 應該說「很標準」 */
+const RJ = /P4[89].*s_[ps]$/, ks = Object.keys(HR), pc = (l, i) => { let a = 0, b = 0; l.forEach(k => { a += HR[k][i]; b += HR[k][1]; }); return [a, b, Math.floor(100 * a / b)]; }, gd = pc(ks.filter(k => !RJ.test(k)), 0), rj = pc(ks.filter(k => RJ.test(k)), 0);
+G.push(['沒看過的錄音，唸對了 ➜ 電腦說「很標準」', gd[2], null], ['沒看過的錄音，老師以前退回的 p、s ➜ 電腦也說「不標準」', 100 - rj[2], null]); console.log(gd, rj);
+require('fs').writeFileSync(path.join(__dirname, 'calib.js'), '/* node _calib.js 產生 */ window.CALIB = ' + JSON.stringify(G) + ';\n'); console.log(G);

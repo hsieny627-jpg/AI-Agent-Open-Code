@@ -8,11 +8,13 @@ const ROOT = path.join(__dirname, '..'), P = process.env.FIN2P || ''; if (!P) { 
 const E = [], diff = execSync((process.env.BASE ? 'git diff ' + process.env.BASE + ' HEAD' : 'git diff --cached') + ' -U0', { cwd: ROOT, maxBuffer: 1 << 28 }).toString('utf8').split('\n').filter(l => /^\+/.test(l) && !/^\+\+\+/.test(l)).join('\n').replace(/’/g, "'");
 const files = execSync((process.env.BASE ? 'git diff ' + process.env.BASE + ' HEAD' : 'git diff --cached') + ' --name-only', { cwd: ROOT }).toString().split('\n');
 const old = ['g3mid/_fin_data.js', 'g3mid/_data.js', 'g3mid/_class_data.js', 'g3mid/_exam_data.js', 'g3mid/_pool.js', 'midterm/_fin_data.js', 'midterm/_data.js', 'vs/t/3_xg3f-f25_m.js', 'vs/t/4_xg4f-f25_m.js', 'live/qb/g3gm_g3f-f25.json', 'live/qb/g4gm_g4f-f25.json'].map(f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/’/g, "'"); } catch (e) { return ''; } }).join('\n').replace(/’/g, "'");
+/* 網頁 檔 一行 很 長：改 一個 字 ＝ 整行 都 算「新增」➜ 上一版 同 一個 檔 裡 本來 就 看得到 的 句子 不算 新 洩出 去（第一百四十五次）*/
+const was = files.filter(f => /\.(html|js|json|css)$/.test(f)).map(f => { try { return execSync('git show "' + (process.env.BASE || 'HEAD') + ':' + f + '" 2>/dev/null', { cwd: ROOT, maxBuffer: 1 << 28 }).toString('utf8').replace(/’/g, "'"); } catch (e) { return ''; } }).join('\n');
 for (const g of ['fin2enc.js', 'fin2enc4.js']) { const f = path.join(ROOT, 'g3mid', g); if (!fs.existsSync(f)) { E.push('找不到 ' + g); continue; } global.window = {}; eval(fs.readFileSync(f, 'utf8')); const FE = window.FIN2E || window.FIN2E4;
   const KEY = crypto.pbkdf2Sync(P.trim(), Buffer.from(FE.s, 'base64'), FE.n, 32, 'sha256');
   const d = Buffer.from(FE.d, 'base64'), dc = crypto.createDecipheriv('aes-256-gcm', KEY, Buffer.from(FE.iv, 'base64')); dc.setAuthTag(d.slice(-16)); const B = JSON.parse(Buffer.concat([dc.update(d.slice(0, -16)), dc.final()]));
   const S = new Set(); B.Q.forEach(q => { [q.en].concat((q.say || []).map(s => s[1])).forEach(t => { if (t && t.split(/\s+/).length >= 4) S.add(t.replace(/’/g, "'")); }); });
-  S.forEach(t => { if (diff.indexOf(t) >= 0 && old.indexOf(t) < 0) E.push(g + ' 題庫 句子 出現 在 要 提交 的 內容：' + t.slice(0, 12) + '…'); });
+  S.forEach(t => { if (diff.indexOf(t) >= 0 && old.indexOf(t) < 0 && was.indexOf(t) < 0) E.push(g + ' 題庫 句子 出現 在 要 提交 的 內容：' + t.slice(0, 12) + '…'); });
   if (diff.indexOf(KEY.toString('base64')) >= 0) E.push(g + ' 鑰匙 出現 在 要 提交 的 內容'); }
 if (diff.indexOf(P.trim()) >= 0) E.push('通關密語 出現 在 要 提交 的 內容');
 files.forEach(f => { if (/_fin2_data|bank4|art4|_plain\.json|考點筆記|比對報告/.test(f)) E.push('不可以 提交 的 檔案：' + f); });

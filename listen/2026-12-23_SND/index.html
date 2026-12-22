@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>🎤 字母的聲音：錄音任務（預覽）</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
+:root{--bg:#070b1c;--pn:#121a38;--ln:#2b3a74;--gold:#ffcf3f;--ok:#2fe08a;--no:#ff5a6e;--me:#35c8ff;--te:#b58bff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:radial-gradient(70% 50% at 50% 0,#1b2c6c 0,transparent 70%),var(--bg);color:#fff;font-family:Andika,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.en{font-family:Andika,sans-serif}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px}
+.tab{min-height:60px;padding:0 22px;border-radius:14px;background:#1a2450;border:3px solid #34458c;font-size:24px}.tab.on{background:var(--gold);color:#1c1400;border-color:#fff}
+.pg{display:none;max-width:1240px;margin:0 auto;padding:4px 16px 40px}.pg.on{display:block}
+.card{background:var(--pn);border:2px solid var(--ln);border-radius:22px;padding:16px;margin:0 0 14px}
+h2{font-size:30px;margin:0 0 8px}p,li{font-size:23px;line-height:1.55}
+.big{min-height:64px;padding:0 28px;border-radius:16px;background:#2747d8;font-size:26px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.28)}.big.g{background:#12a45e}.big.y{background:var(--gold);color:#231800}.big.d{background:#25305e}.big:disabled{opacity:.4}
+/* 選字母 */
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pk{border-radius:24px;padding:18px 8px;background:linear-gradient(160deg,var(--a),var(--b));font-size:clamp(60px,11vw,120px);line-height:1.1;box-shadow:inset 0 -8px 0 rgba(0,0,0,.25);position:relative}
+.pk small{display:block;font-size:22px;opacity:.95}
+/* 一題 */
+.q{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:16px;align-items:center}
+.lt{font-size:clamp(110px,18vw,190px);line-height:1;text-align:center;text-shadow:0 0 34px rgba(90,170,255,.8)}
+.dots{display:flex;gap:10px;justify-content:center;margin-bottom:8px}.dots i{width:30px;height:30px;border-radius:50%;background:#26315f;border:3px solid #4a5ba5}.dots i.now{border-color:var(--gold);box-shadow:0 0 14px var(--gold)}.dots i.l3{background:var(--ok)}.dots i.l2{background:#ffcf3f}.dots i.l1{background:#7f8bb8}
+.step{display:flex;gap:10px;align-items:center;justify-content:center;font-size:24px;flex-wrap:wrap;margin:0 0 12px}.step b{padding:8px 16px;border-radius:12px;background:#1a2450;opacity:.55}.step b.on{background:var(--gold);color:#231800;opacity:1}.step b.dn{opacity:1;background:#12633f}
+.micw{display:flex;flex-direction:column;align-items:center;gap:10px}
+.mic{width:clamp(170px,24vw,230px);height:clamp(170px,24vw,230px);border-radius:50%;font-size:76px;background:radial-gradient(circle at 35% 28%,#ff8fa0,#e0213f 60%,#8c0a22);box-shadow:0 0 0 10px rgba(255,90,110,.25),0 14px 34px rgba(0,0,0,.5);position:relative}
+.mic:disabled{filter:grayscale(1);opacity:.45}.mic.ns{background:radial-gradient(circle at 35% 28%,#9db0ff,#3b4bc0 60%,#1c2468)}.mic.go{background:radial-gradient(circle at 35% 28%,#a5ffd0,#10b765 60%,#05603a);animation:gp .9s ease-in-out infinite}
+.mic::after{content:"";position:absolute;inset:calc(-14px - var(--v,0)*46px);border-radius:50%;border:6px solid var(--ok);opacity:var(--o,0);transition:inset .06s linear}
+@keyframes gp{50%{transform:scale(1.05)}}
+.say{font-size:34px;min-height:48px;text-align:center}
+/* 結果 */
+.lv{font-size:clamp(38px,5vw,58px);text-align:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(.3);opacity:0}}
+.lv.l3{color:#8dffc4;text-shadow:0 0 26px #12d67c}.lv.l2{color:#ffe07a;text-shadow:0 0 22px #d69d12}.lv.l1{color:#bcd0ff}
+.wv{position:relative;margin:8px 0}.wv canvas{width:100%;height:clamp(150px,25vh,300px);display:block;border-radius:14px;background:#0a1026}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:20px;justify-content:center}.leg i{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-3px;margin-right:6px}
+.it{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}.it div{border-radius:14px;padding:8px 6px;text-align:center;font-size:21px;background:#0d3d28;border:3px solid var(--ok)}.it div.x{background:#40301a;border-color:#ffb43f}.it u{text-decoration:none;font-size:26px;margin-right:6px}
+.tip{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tip>div{border-radius:16px;padding:6px 14px;font-size:24px;display:flex;gap:12px;align-items:center}.tip .a{background:#0e4a30}.tip .b{background:#4a3410}.tip svg{flex:0 0 90px;width:90px;height:80px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.vib{animation:vb .14s linear infinite}@keyframes vb{50%{transform:translateX(3px)}}.rip{animation:rp 1s ease-out infinite;transform-origin:center;transform-box:fill-box}@keyframes rp{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(1.35)}}
+.cut{animation:ct 1.6s ease-in-out infinite}@keyframes ct{0%,45%{opacity:1}60%,100%{opacity:0;transform:translateY(24px)}}.puf{animation:pf 1.3s ease-out infinite}@keyframes pf{0%{transform:translateX(-14px);opacity:0}30%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+/* 老師 */
+.gridw{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:14px}.gt{border-collapse:separate;border-spacing:3px;font-size:20px}.gt th{padding:4px 3px;font-size:22px}.gt td{width:35px;min-width:35px;height:38px;border-radius:8px;text-align:center;cursor:pointer;color:#06210f}.gt td.l3{background:#2fe08a}.gt td.l2{background:#ffcf3f}.gt td.l1{background:#ff6b7d;color:#fff}.gt td.l0{background:#2a3563;color:#aeb9e6}.gt td.uq{box-shadow:inset 0 0 0 4px #fff}.gt th.s{position:sticky;left:0;background:var(--pn);text-align:left;white-space:nowrap;z-index:1}.gt td.h{background:none;color:#fff;font-size:19px;cursor:default}
+.ov{position:fixed;inset:0;background:rgba(3,6,20,.82);display:none;align-items:center;justify-content:center;padding:14px;z-index:9;overflow:auto}.ov.on{display:flex}.ov .card{width:min(920px,100%);max-height:96vh;overflow:auto;margin:0}
+.lst{display:grid;gap:10px}.lst div{display:flex;align-items:center;gap:14px;background:#1a2450;border-radius:14px;padding:10px 14px;font-size:24px;flex-wrap:wrap}.lst b.en{font-size:40px;min-width:46px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ab>div{border-radius:18px;padding:14px;text-align:center;font-size:24px;border:4px solid transparent}.ab .p{background:#5b1430}.ab .r{background:#123a66}.ab .sw{border-color:var(--gold)}.pads{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.pads span{width:76px;height:58px;border-radius:12px;background:#fff;color:#141b3c;display:flex;align-items:center;justify-content:center;font-size:30px}
+table.t{width:100%;border-collapse:collapse;font-size:22px}table.t td,table.t th{border:2px solid var(--ln);padding:10px;text-align:left}table.t th{background:#1d2a5e}
+.no2{color:#ffc2ca}
+@media (max-width:900px){.q{grid-template-columns:1fr}.lt{font-size:120px}.pick{grid-template-columns:1fr 1fr}.it{grid-template-columns:1fr 1fr}.tip{grid-template-columns:1fr}.ab{grid-template-columns:1fr}}
+#rs{padding:8px 14px 12px}#rs .btns{margin-top:10px}#rs .wv{margin:4px 0}
+@media (min-width:901px) and (max-height:900px){.tabs{padding:6px}.tab{min-height:56px;font-size:22px}.lv{font-size:40px;line-height:1.2}}
+</style></head><body>
+<div class="tabs" id="tabs"><button class="tab on" data-t="s">🎤 學生的平板</button><button class="tab" data-t="t">👩‍🏫 老師看板</button><button class="tab" data-t="c">👥 全班怎麼進行</button><button class="tab" data-t="a">📏 電腦準不準</button></div>
+<div class="pg on" id="p-s"><div id="st"></div></div>
+<div class="pg" id="p-t"></div><div class="pg" id="p-c"></div><div class="pg" id="p-a"></div>
+<div class="ov" id="ov"></div>
+<script src="snd.js"></script><script src="calib.js"></script><script src="app.js"></script></body></html>
