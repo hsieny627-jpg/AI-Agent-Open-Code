@@ -12,7 +12,9 @@ let n = 0; const F = []; const ok = (c, m) => { n++; if (!c) F.push(m); };
   const D = { '30401': { a: rec('g3gm_vs-l3m', [[49, 1, 0], [2, 3, 0], [7, 1, 0], [9, 2, 0], [11, 1, 0]], now - 60000) },
     '30402': { a: rec('g3gm_vs-l3m', [[49, 1, 0], [2, 0, 1], [7, 2, 0], [9, 1, 0]], now - 60000) }, '30403': { a: rec('g3gm_vs-l3m', [[49, 3, 0], [2, 3, 0], [7, 0, 1]], now - 60000) } };
   const CA = { '0307': { a: 71.5, n: 22, t: now - 864e5 }, '0304': { a: 60, n: 20, t: now - 864e5 * 2 } };
-  for (const vp of [[1920, 1080], [1024, 768], [820, 1180]]) for (const skip of [0, 1]) { if (skip && vp[0] !== 1920) continue; const T = vp.join('x') + (skip ? '（跳過）' : '') + '：';
+  const VPX = [[1920, 1080], [1024, 768], [820, 1180]];
+  /* 三種 螢幕 同時 量（各 開 自己 的 分頁，互相 不 影響）*/
+  await Promise.all(VPX.map(async vp => { for (const skip of [0, 1]) { if (skip && vp[0] !== 1920) continue; const T = vp.join('x') + (skip ? '（跳過）' : '') + '：';
     const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] } }); await ctx.route(/script\.google\.com|firebase|gstatic|fake/, r => r.abort());
     await ctx.addInitScript(s => { window.__SAY = []; window.__AWDFAST = 1; window.__WAGFAST = 1; if (s) localStorage.setItem('cr_skipwa', '1'); }, skip);
     const pg = await ctx.newPage(), er = []; pg.on('pageerror', e => er.push(e.message));
@@ -42,9 +44,21 @@ let n = 0; const F = []; const ok = (c, m) => { n++; if (!c) F.push(m); };
       ok(s.i === i && s.card && !/undefined|NaN/.test(s.tx), T + '第 ' + (i + 1) + ' 題 畫面 不對');
       ok(i < 2 ? s.aw : !s.aw, T + '看 第 ' + (i + 1) + ' 題 以後〔🏆〕' + (i < 2 ? '不 該 亮' : '該 亮')); }
     ok(await pg.evaluate(() => __SAY.length >= 3), T + '錯題 沒有 唸 正確 答案');
+    /* 第一百四十五次：📌 今天 全班 要 記住 的 3 件 事 */
+    ok(await pg.evaluate(() => !!document.getElementById('wr3o')), T + '沒有〔📌 3 件 事〕按鈕'); await pg.evaluate(() => document.getElementById('wr3o').click()); await pg.waitForTimeout(3200); if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT + '/g3_' + vp.join('x') + '.png' });
+    const c3 = await pg.evaluate(() => { const o = document.getElementById('wa98c').getBoundingClientRect(), C = [...document.querySelectorAll('.wr3c')]; return { n: C.length, in: C.every(c => c.classList.contains('in')), tx: C.map(c => c.innerText.replace(/\s+/g, ' ')), g: C.map(c => (c.querySelector('.wr3g b') || {}).textContent), b: C.map(c => (c.querySelector('.wr3x b') || {}).textContent), out: C.filter(c => { const r = c.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }).length, ov: C.filter(c => c.scrollWidth > c.clientWidth + 2 || c.scrollHeight > c.clientHeight + 2).length, fs: Math.min(...[...document.querySelectorAll('.wr3c b,.wr3c em,.wr3q,.wr3s')].filter(e => e.offsetWidth).map(e => parseFloat(getComputedStyle(e).fontSize))), aw: !!document.getElementById('wagaw'), sv: JSON.parse(localStorage.getItem('cr_rm3_304') || 'null') }; });
+    ok(c3.n >= 1 && c3.n <= 3 && c3.in && !/undefined|NaN|null/.test(c3.tx.join()), T + '3 件 事 內容 不對 ' + JSON.stringify(c3.tx)); ok(c3.g.every((x, i) => x && x !== c3.b[i]), T + '3 件 事 對／錯 一樣 ' + JSON.stringify([c3.g, c3.b])); ok(!c3.out && !c3.ov && c3.fs >= 22, T + '3 件 事 超出／字 太 小 ' + JSON.stringify({ o: c3.out, v: c3.ov, f: c3.fs })); ok(c3.aw && c3.sv && c3.sv.L.length === c3.n && !/\d{5}/.test(JSON.stringify(c3.sv.L)), T + '3 件 事 沒有 存／沒有 頒獎 按鈕');
     await pg.evaluate(() => document.getElementById('wagaw').click()); await pg.waitForTimeout(800);
     ok(await pg.evaluate(() => !document.getElementById('wa98') && document.getElementById('crgl').classList.contains('on')), T + '按〔🏆〕沒有 開始 頒獎');
-    ok(!er.length, T + 'JS 錯誤 ' + (er[0] || '')); await ctx.close(); }
+    /* 結束 ➜ 📋 全班 成績表（預設 收 起來）＋排序 */
+    await pg.evaluate(() => { const g = document.getElementById('crgl'); if (g) g.classList.remove('on'); crEnd(); }); await pg.waitForTimeout(200);
+    const seats = () => pg.evaluate(() => [...document.querySelectorAll('.crtt td:first-child')].map(x => +x.textContent)); ok(await pg.evaluate(() => { const t = document.getElementById('crtt'); return !!t && t.hidden; }), T + '全班 成績表 沒有／沒有 收起來'); await pg.evaluate(() => document.getElementById('crtb').click()); await pg.waitForTimeout(150);
+    const s0 = await seats(); await pg.click('[data-sbm="hi"]'); await pg.waitForTimeout(600); const s1 = await seats(); if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT + '/g4_' + vp.join('x') + '.png' }); await pg.click('[data-sbm="lo"]'); await pg.waitForTimeout(600); const s2 = await seats(); ok(s0.join() === '1,2,3' && s1.join() === '2,1,3' && s2.join() === '3,1,2', T + '成績表 排序 不對 ' + [s0, s1, s2].join('｜'));
+    /* 下一節課：選 這 一班 ➜〔📌 上課 先 複習 1 分鐘〕：先 想、點 了 才 公布 */
+    await pg.evaluate(() => { window.__WR3NOW = 1; H.cls = '304'; setDraw(); scr('hset'); }); await pg.waitForTimeout(200); ok(await pg.evaluate(() => !!document.querySelector('.wr3go')), T + '設定 頁 沒有〔📌 上課 先 複習〕'); await pg.click('.wr3go'); await pg.waitForTimeout(200); if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT + '/g5_' + vp.join('x') + '.png' });
+    { const Lq = await pg.evaluate(() => [...document.querySelectorAll('.wr3c')].map(c => [c.querySelector('.wr3q').textContent, (c.querySelector('.wr3g b') || {}).textContent])); ok(Lq.every(x => !/先 想 一想：是 ＝/.test(x[0]) && x[0].indexOf(' ' + x[1] + ' ') < 0), T + '複習 的 問題 看 不懂／洩 答案 ' + JSON.stringify(Lq)); if (vp[0] === 1920) console.log('  3 件 事：' + JSON.stringify(Lq)); }
+    ok(await pg.evaluate(() => [...document.querySelectorAll('.wr3c')].every(c => c.classList.contains('hid') && !c.querySelector('.wr3r').offsetWidth)), T + '複習：還 沒 點 就 看到 答案'); await pg.click('.wr3c'); ok(await pg.evaluate(() => !!document.querySelector('.wr3c .wr3r').offsetWidth), T + '複習：點 了 沒有 公布'); await pg.click('#wr3cl'); ok(await pg.evaluate(() => !document.getElementById('wa98')), T + '複習：關 不掉');
+    ok(!er.length, T + 'JS 錯誤 ' + (er[0] || '')); await ctx.close(); } }));
   /* 設定 頁 的 開關 */
   { const ctx = await br.newContext({ viewport: { width: 1920, height: 1080 } }); const pg = await ctx.newPage(); await pg.goto(B + 'live/host.html'); await pg.waitForTimeout(500);
     const r = await pg.evaluate(() => { document.body.insertAdjacentHTML('beforeend', '<button class="ghost hskw">' + waSkipTx() + '</button>'); const b = document.querySelector('.hskw'); const t0 = b.textContent; b.click(); const t1 = b.textContent; b.click(); return [t0, t1, localStorage.getItem('cr_skipwa')]; });

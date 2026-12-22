@@ -42,7 +42,7 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
     for (const cls of ['304', '402']) { const g = cls.charAt(0);
       await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200);
       /* 每 一個 資料夾 打開 ＝ 對 的 任務 */
-      /* 第一百一十七次：第三、四課 資料夾 多〔🧱 第三課 基本〕*/ const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: ['l34', 'l3b', 'f25'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az'] : ['g25', 'az'], p: ['pm', 'c25'], v: ['vs'] };
+      /* 第一百一十七次：第三、四課 資料夾 多〔🧱 第三課 基本〕*/ const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: g === '3' ? ['l34', 'l3b', 'f25', 'f2a'] : ['l34', 'l3b', 'f25'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az'] : ['g25', 'az'], p: ['pm', 'c25'], v: ['vs'] };
       for (const k of Object.keys(want)) { await h.click('[data-fdo="' + k + '"]'); await h.waitForTimeout(120);
         n++; const got = await h.evaluate(() => [].map.call(document.querySelectorAll('#fdpan [data-crt]'), b => b.getAttribute('data-crt')));
         if (got.slice().sort().join() !== want[k].slice().sort().join()) E.push(tag + ' ' + cls + ' 資料夾 ' + k + ' ' + got.join()); }

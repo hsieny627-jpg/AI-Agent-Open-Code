@@ -104,7 +104,7 @@ function waGate2() { if (!WAG.on) return; clearTimeout(WAG.T); var c = waCfg(); 
   if (typeof LDB === 'undefined' || !LDB.on()) { done({}); return; }
   LDB.get('rooms/' + H.code + '/crw').then(done, function () { done({}); }); }
 function waIco(q) { return waLsn(q) ? '👂' : q.pic || /r_/.test(String((q.o || [])[0])) ? '🖼' : q.dc || q.t ? '🧩' : '📝'; }
-function waOver() { var L = WAG.L, mx = Math.max.apply(null, L.map(function (s) { return s.w; }));
+function waOver() { waTtl('🔍 錯題 分析：這 一次 全班 錯 最多 的 前 3 題'); var rr = document.getElementById('wa98r'); if (rr) rr.style.display = ''; var L = WAG.L, mx = Math.max.apply(null, L.map(function (s) { return s.w; }));
   document.getElementById('wa98t').innerHTML = '<span class="wagst">② 📊 全班 最 需要 加強 的 ' + L.length + ' 題（點 一條 ＝ 看 那 一題）</span>';
   document.getElementById('wa98c').innerHTML = '<div class="wagov">' + L.map(function (s, i) { return '<button class="wago' + (i < 3 ? ' must' : '') + (WAG.seen[i] ? ' seen' : '') + '" data-wagi="' + i + '"><span class="wagoi">' + waIco(s.q) + '</span><span class="wagot">' + LV.esc(waO(s.q.q)).slice(0, 60) + '</span>' +
     '<span class="wagob"><i data-w="' + Math.max(4, s.w / mx * 100) + '"></i><b>' + s.w + ' 人 錯 ／ ' + s.n + ' 人 答</b></span><span class="wagok">' + (WAG.seen[i] ? '✔ 看過' : i < 3 ? '👀 一定 要 看' : '想 看 再 點') + '</span></button>'; }).join('') + '</div>';
@@ -114,6 +114,7 @@ function waNeed() { var n = Math.min(3, WAG.L.length), k = 0; for (var i = 0; i 
 function waNav(cur) { var need = waNeed(), nx = cur == null ? 0 : cur + 1, h = '';
   if (cur != null) h += '<button class="ghost" id="wagov">📊 回 總覽</button>' + (WAG.L[cur].q.au ? '<button class="big wa98s2" data-was="a">🔊 唸 正確 答案</button>' : '');
   if (nx < Math.min(3, WAG.L.length)) h += '<button class="big go" id="wagq" data-wagi="' + nx + '"' + (cur != null && !WAG.seen[cur] ? ' disabled' : '') + '>' + (cur == null ? '▶ 開始 看 第 1 題' : '▶ 下一題（第 ' + (nx + 1) + ' 題）') + '</button>';
+  if (!need && wr3(WAG.L).length) h += '<button class="big go wr3b" id="wr3o">📌 今天 全班 要 記住 的 ' + wr3(WAG.L).length + ' 件 事 ➜</button>';
   h += '<button class="big wagaw' + (need ? ' off' : '') + '" id="wagaw"' + (need ? ' disabled' : '') + '>' + (need ? '🔒 先 看完 ' + need + ' 題 才 頒獎' : '🏆 下一步：頒獎 典禮') + '</button>';
   document.getElementById('wa98n').innerHTML = h; }
 function waGateDone(msg) { document.getElementById('wa98c').innerHTML = '<div class="wa98m">' + msg + '</div>'; document.getElementById('wa98n').innerHTML = '<button class="big wagaw" id="wagaw">🏆 下一步：頒獎 典禮</button>'; }
@@ -125,7 +126,68 @@ document.addEventListener('click', function (e) { var t = e.target; if (!t.close
   var w = t.closest('[data-wai]'); if (w) { e.stopPropagation(); waShowQ(+w.getAttribute('data-wai')); return; }
   if (t.closest('[data-wan]')) { e.stopPropagation(); return; }
   if (t.closest('#wagnx')) { waGate2(); return; }
+  if (t.closest('#wr3o')) { try { LV.stopSay(); } catch (x) {} wr3Page(); return; }
   var b = t.closest('[data-wagi]'); if (b && !b.disabled) { waShowQ(+b.getAttribute('data-wagi')); return; }
   if (t.closest('#wagov')) { try { LV.stopSay(); } catch (x) {} waOver(); return; }
   b = t.closest('#wagaw'); if (b && !b.disabled) { waGateEnd(); return; }
   if (t.closest('#wa98x')) { waGateEnd(); return; } }, true);
+/* ══ 2026-12-22 第一百四十五次（優化 計畫 第三節 (2) 最後 1 頁）：📌 今天 全班 要 記住 的 3 件 事 ══
+ *   前 5 題 ➜ 每 一題「最多 人 選 的 錯 答案」跟「正確 答案」只 差 哪 一個 字 ➜「✖ She ＝ 她 ➜ ✔ He ＝ 他」；一樣 的 一對 合 成 一張，最多 3 張。
+ *   一張 一張 出來、唸 正確 的 句子（🔊 開 的 時候）。存 起來 ➜ 下一節 課 選 這 一班，設定 頁 出現〔📌 上一次 要 記住 的 3 件 事〕：先 想 ➜ 點 一下 才 公布（自己 想 出來 比 再 看 一次 記得 久）。
+ *   期末〔新版〕（f2…）的 題目 不 可以 上 雲端 ➜ 只 記 在 這台 電腦。沒有 學生 資料。 */
+var WR3 = { L: [], T: 0, M: {}, i: -1, rv: 0 };
+function wr3Z(t) { return String(t || '').replace(/[\s。？！，,.?!]/g, ''); }
+function wr3Zh(w) { var k = String(w).replace(/’/g, "'").toLowerCase(), C = {}, r = ''; for (var b in WA98.B) ((WA98.B[b] || {}).qs || []).forEach(function (q) { (q.ag || []).forEach(function (x) { if (String(x[0]).replace(/[.,?!]/g, '').replace(/’/g, "'").toLowerCase() === k) { var z = wr3Z(x[1]); if (z && !/^（/.test(z)) C[z] = (C[z] || 0) + 1; } }); });
+  for (var z in C) if (!r || C[z] > C[r]) r = z; return r; }   /* 最 多 題 用 的 那 一個 中文 */
+/* 中文 詞 ➜ 英文（從 同 一份 題庫 的 逐字 中文 倒 過來 查；縮寫 尾巴 ’s 不 算）*/
+function wr3En(z) { for (var b in WA98.B) { var Q = (WA98.B[b] || {}).qs || []; for (var i = 0; i < Q.length; i++) { var A = Q[i].ag || []; for (var j = 0; j < A.length; j++) if (wr3Z(String(A[j][1]).replace(/（[^）]*）/g, '')) === z && /^[A-Za-z]+[.,?!]?$/.test(A[j][0])) return String(A[j][0]).replace(/[.,?!]/g, ''); } } return ''; }
+function wr3W(t) { return String(t || '').match(/[A-Za-z0-9]+(?:[’'][A-Za-z]+)?/g) || []; }
+/* 英文 字 ➜ 中文：先 查 字表；縮寫 查 不到 ＝ 前面 的 字＋是（She’s ＝ 她是）*/
+function wr3Zh2(w) { var z = wr3Zh(w), m; if (!z && (m = /^([A-Za-z]+)[’'](s|m|re)$/.exec(w))) { z = wr3Zh(m[1]); if (z && { m: /^i$/i, s: /^(he|she|it|who|what|that|this|how)$/i, re: /^(you|we|they)$/i }[m[2]].test(m[1])) z += '是'; else z = ''; } return /[＝：:]/.test(z) || z.length > 9 ? '' : z; }
+/* 老師 2026-12-23：嚴禁 wrong input ➜ ✖ 那 一邊 只 放「真的 有 這個 字」的（有 中文 的 字、自然發音 的 字、字母）；錯 的 英文（don’t can、My’m、拼錯 的 字）一律 不 放，只 放 正確 答案 */
+function wr3Pair(s) { var q = s.q, ph = /_(ph|vs-ph|vs-hw|la|lw|lf|az)|[-_](az|hw)/.test(s.k || ''), cln = function (t) { t = waO(t); return /^(❌|✖|（?(答錯|拼錯|放錯|沒 ?答對))/.test(t) && !/一樣|Same|Different|True|False/.test(t) ? '' : String(t).replace(/（[^（）]*(答錯|拼錯|沒 ?對|錯 ?了)[^（）]*）/g, '').trim(); };
+  var ws = Object.keys(s.p).filter(function (p) { return +p > 0; }).sort(function (a, b) { return s.p[b] - s.p[a]; }), r = cln((q.o || [])[0]), w = ws.length ? cln(q.o[ws[0]]) : '', en = /^[A-Za-z0-9’' .,?!]+$/, o = { q: waO(q.q), ae: q.ae || '', au: q.au || '', al: q.al || '', say: q.say || '', n: s.w, gz: '', bz: '' }, m;
+  if (/^\s*📋/.test(o.q) || !r) return null; if ((m = /改成\s*([A-Za-z’']+)\s*$/.exec(r))) { r = m[1]; w = (/錯在\s*([A-Za-z’']+)/.exec((q.o || [])[0]) || [])[1] || ''; }
+  if (en.test(r) && (!w || en.test(w))) { var R = wr3W(r), W = wr3W(w), a = 0, z = 0, one = R.length < 2 && W.length < 2;
+    if (!one && w) { while (a < R.length && a < W.length && R[a].toLowerCase() === W[a].toLowerCase()) a++; while (z < R.length - a && z < W.length - a && R[R.length - 1 - z].toLowerCase() === W[W.length - 1 - z].toLowerCase()) z++;
+      R = R.slice(a, R.length - z); W = W.slice(a, W.length - z); if (R.length !== 1 || W.length !== 1) { R = [r]; W = []; } }   /* 只 差 一個 字 才 比 那 一個 字；差 很多 ＝ 放 整句 正確 的 */
+    else if (!one) R = [r]; else { R = [r]; W = w ? [w] : []; }
+    o.g = R.join(' '); var z1 = R.map(wr3Zh2), z2 = W.map(wr3Zh2); o.gz = o.g !== r || R.length === 1 ? (z1.every(Boolean) ? z1.join('') : '') : '';
+    if (W.length === R.length && W.length && W.length < 3 && (z2.every(Boolean) || (one && (ph || W[0].length < 3)))) { o.b = W.join(' '); o.bz = z2.every(Boolean) ? z2.join('') : ''; } else o.b = '';
+    if (!o.gz && q.az && one && wr3W(q.ae).length === 1 && String(q.az).length <= 9 && !/[＝：:]/.test(q.az)) o.gz = String(q.az); }
+  else { /* 中文 選項 ➜ 也 只 留 不 一樣 的 那 一個 詞，再 換 回 英文（她 很 強壯。／他 很 強壯。 ➜ She ＝ 她、He ＝ 他）*/
+    var cw = function (t) { return String(t).replace(/（[^）]*）/g, '').split(/\s+/).map(wr3Z).filter(Boolean); }, Rz = cw(r), Wz = cw(w), i0 = 0, j0 = 0; while (i0 < Rz.length && i0 < Wz.length && Rz[i0] === Wz[i0]) i0++; while (j0 < Rz.length - i0 && j0 < Wz.length - i0 && Rz[Rz.length - 1 - j0] === Wz[Wz.length - 1 - j0]) j0++;
+    Rz = Rz.slice(i0, Rz.length - j0); Wz = Wz.slice(i0, Wz.length - j0); var rz = Rz.join(''), wz = Wz.join(''), ge = '', be = wz ? wr3En(wz) : '', eq = wr3W(q.q);
+    (q.ag || []).forEach(function (x) { if (!ge && rz && wr3Z(x[1]) === rz) ge = String(x[0]).replace(/[.,?!]/g, ''); }); if (!ge && eq.length === 1 && String(q.q).length < 24) ge = eq[0];
+    if (rz && ge && !/^[’']/.test(ge)) { o.g = ge; o.gz = rz; o.b = be; o.bz = be ? wz : ''; } else { o.g = r; o.b = String(w).length > 26 ? '' : w; } }
+  if (!o.g || o.g.length > 48) return null;
+  /* 問 的 那 一句：不 可以 先 看到 答案；聽力 ＝ 👂 */
+  var has = function (t) { return new RegExp('(^|[^A-Za-z’])' + o.g.replace(/[^A-Za-z0-9 ]/g, '.') + '(?![A-Za-z’])', 'i').test(t); }, kq = String(o.q).split(/　|🧩|🔓/).map(function (x) { return x.trim(); }).filter(function (x) { return x && !has(x); });
+  if (!o.gz) { o.q = /一樣|Same|Different/.test(o.g) ? String(o.q).replace(/[🔊👯🎧]/gu, '').trim() : /聽|🎧|🔊|👂/.test(o.q) && (o.al || o.au) ? '👂 聽 一聽 ＝ ？' : kq[0] || (q.az && !has(q.az) ? q.az : '正確 的 是 哪 一個？'); o.q = String(o.q).slice(0, 60); } else o.q = '';
+  return o; }
+function wr3Card(o, i) { var e = LV.esc, ab = function (x) { return '<b>' + e(x) + '</b>'; }, big = function (x) { return String(x).length > 24 ? ' xl' : String(x).length > 9 ? ' lg' : ''; };
+  var bl = o.ae && wr3W(o.ae).length > 1 && o.gz && o.gz === o.bz ? String(o.ae).replace(new RegExp('(^|[^A-Za-z])' + o.g.replace(/[^A-Za-z0-9 ]/g, '.') + '(?![A-Za-z])'), '$1＿＿＿') : '';   /* am／is／are 中文 都 是「是」➜ 問 句子 裡 要 填 哪 一個 */
+  var ask = bl && bl !== o.ae ? e(bl) : o.gz ? '<b class="zh">' + e(o.gz) + '</b> ＝ ？' : e(o.q);
+  return '<button class="wr3c' + (WR3.rv ? ' hid' : '') + '" data-wr3="' + i + '"><span class="wr3n">' + (i + 1) + '</span><span class="wr3q">' + (WR3.rv ? '先 想 一想：' : '') + ask + '</span><span class="wr3r">' +
+    (o.b ? '<span class="wr3x' + big(o.b) + '"><i>✖</i>' + ab(o.b) + (o.bz ? '<em>' + e(o.bz) + '</em>' : '') + '</span><span class="wr3a">➜</span>' : '') + '<span class="wr3g' + big(o.g) + '"><i>✔</i>' + ab(o.g) + (o.gz ? '<em>' + e(o.gz) + '</em>' : '') + '</span></span>' +
+    (o.ae && wr3W(o.ae).length > 1 && wr3W(o.ae).join() !== wr3W(o.g).join() ? '<span class="wr3s">' + (o.au ? '🔊 ' : '') + e(o.ae) + '</span>' : o.au ? '<span class="wr3s">🔊 再 聽 一次</span>' : '') + '<span class="wr3h">👆 想 好 了 ➜ 點 一下</span></button>'; }
+function wr3(L) { var K = {}, out = []; (L || []).forEach(function (s) { var o = s.q ? wr3Pair(s) : null; if (!o) return; var k = o.g.toLowerCase(), k2 = (o.b || '').toLowerCase(); if (!K[k] && K[k2] && K[k2].b.toLowerCase() === k) k = k2;   /* 同 一個 答案、同 一對 ＝ 只 出 一張 */ if (K[k]) { K[k].n += o.n; return; } K[k] = o; out.push(o); }); return out.slice(0, 3); }
+function wr3Say(o, cb) { if (H.say && (o.au || o.al)) LV.say(o.au || o.al, o.ae || o.say || '', 1, cb); else if (cb) setTimeout(cb, 900); }
+function wr3Page() { WR3.L = wr3(WAG.L); WR3.rv = 0; wr3Draw(); wr3Save();
+  var i = 0, go = function () { var c = document.querySelectorAll('.wr3c'); if (!WAG.on || !c.length || i >= c.length) { [].forEach.call(c, function (x) { x.classList.remove('sp'); }); return; } [].forEach.call(c, function (x, j) { x.classList.toggle('sp', j === i); }); c[i].classList.add('in'); var o = WR3.L[i++]; var d = 0, nx = function () { if (d) return; d = 1; clearTimeout(WR3.T); setTimeout(go, 350); }; WR3.T = setTimeout(nx, window.__WAGFAST ? 300 : 7000); setTimeout(function () { wr3Say(o, nx); }, 450); }; go(); }
+function waTtl(t) { var e = document.querySelector('.wa98h>span'); if (e) e.textContent = t; }
+function wr3Draw() { document.getElementById('wa98t').innerHTML = ''; waTtl(WR3.rv ? '📌 上一次 全班 要 記住 的 ' + WR3.L.length + ' 件 事：先 想，再 點 一下' : '📌 今天 全班 要 記住 的 ' + WR3.L.length + ' 件 事'); [].forEach.call(document.querySelectorAll('#wa98r'), function (x) { x.style.display = 'none'; });
+  document.getElementById('wa98c').innerHTML = '<div class="wr3">' + WR3.L.map(wr3Card).join('') + '</div>';
+  document.getElementById('wa98n').innerHTML = WR3.rv ? '<button class="big go" id="wr3cl">✔ 複習 好 了</button>' : '<button class="ghost" id="wagov">📊 回 總覽</button><button class="big wagaw" id="wagaw">🏆 下一步：頒獎 典禮</button>'; }
+/* 存 起來（一班 一份，只 留 最近 一次）*/
+function wr3Save() { var c = waCfg(), d = { t: Date.now(), nm: String(typeof crName === 'function' && CRS.cfg ? crName() : '').slice(0, 40), L: WR3.L }; if (!WR3.L.length || !H.cls) return; WR3.M[H.cls] = d; try { localStorage.setItem('cr_rm3_' + H.cls, JSON.stringify(d)); } catch (e) {}
+  if (!/^f2/.test((c && c.set) || '') && typeof LDB !== 'undefined' && LDB.on()) LDB.must('PUT', 'rooms/' + H.code + '/rm3', d, 3); }
+/* 設定 頁：選 了 班 ➜ 有 上一次 的 才 出現；今天 剛 做 的（3 小時 內）不 出現 */
+function wr3Box() { var k = H.cls; if (!k) return ''; if (!(k in WR3.M)) { var d = null; try { d = JSON.parse(localStorage.getItem('cr_rm3_' + k) || 'null'); } catch (e) {} WR3.M[k] = d; if (typeof LDB !== 'undefined' && LDB.on()) LDB.get('rooms/0' + k + '/rm3').then(function (v) { if (v && v.L && v.L.length && (!WR3.M[k] || v.t > WR3.M[k].t)) { WR3.M[k] = v; if (H.cls === k) wr3Put(); } }, function () {}); }
+  var m = WR3.M[k]; if (!m || !m.L || !m.L.length || (Date.now() - m.t < 3 * 36e5 && !window.__WR3NOW)) return ''; var t = new Date(m.t + 288e5);
+  return '<button class="wr3go" data-wr3go="1"><b>📌 上課 先 複習 1 分鐘</b><span>' + LV.esc(k) + ' 班 上一次（' + (t.getUTCMonth() + 1) + ' 月 ' + t.getUTCDate() + ' 日' + (m.nm ? '，' + LV.esc(m.nm) : '') + '）全班 最多 人 錯 的 ' + m.L.length + ' 件 事 ➜</span></button>'; }
+function wr3Put() { var o = document.getElementById('wr3box'); if (o) o.innerHTML = wr3Box(); }
+document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return;
+  if (t.closest('[data-wr3go]')) { var m = WR3.M[H.cls]; if (!m) return; waShell(''); WR3.L = m.L; WR3.rv = 1; wr3Draw(); return; }
+  if (t.closest('#wr3cl')) { waClose(); return; }
+  var b = t.closest('[data-wr3]'); if (b) { b.classList.remove('hid'); b.classList.add('in'); try { LV.stopSay(); } catch (x) {} wr3Say(WR3.L[+b.getAttribute('data-wr3')]); } });

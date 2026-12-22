@@ -90,12 +90,21 @@ function crRun(){var cfg=CRS.cfg;if(!cfg)return;crPrevB();var o=$('#hcrr .in'),h
       '<div class="hbar">'+(CRS.rv?'':'<button id="crrv" class="ghost">👀 公布 答案</button>')+'<button id="crend" class="ghost">⏹ 結束</button><button id="crnx" class="big go">'+(q+1<cfg.deck.length?'▶ 下一題':'🏁 結束，看 結果')+'</button></div>'}
   o.innerHTML=h}
 function crNext(){var cfg=CRS.cfg;if(!cfg)return;if(cfg.q+1>=cfg.deck.length){crEnd();return}cfg.q++;CRS.rv=false;LDB.must('PATCH','rooms/'+H.code+'/cr',{q:cfg.q},6);crRun()}
+/* 2026-12-22 第一百四十五次（老師 第 3-(1) 點）：這 一場 的 全班 成績表＋〔照 座號〕〔高 ➜ 低〕〔低 ➜ 高〕（score/_sortbar.js）。
+   大螢幕 全班 都 看得到 ➜ 預設 收起來，老師 按〔📋 看 全班 成績表〕才 打開 */
+function crTbl(cfg){var R=[];
+  if(cfg.m==='sync'){var A={};cfg.deck.forEach(function(d,i){var a=CRS.ans[cfg.t+'_'+i]||{};Object.keys(a).forEach(function(id){var p=A[id]=A[id]||[0,0];p[1]++;if(a[id]===1)p[0]++})});R=Object.keys(A).map(function(id){return {id:id,ok:A[id][0],n:A[id][1],s:crPct(A[id][0],A[id][1])}})}
+  else R=crRows().filter(function(x){return x.n>0}).map(function(x){return {id:x.id,ok:x.ok,n:x.n,s:Math.round(x.s)}});
+  if(R.length<3)return '';R.sort(function(a,b){return a.id<b.id?-1:1});
+  return '<div class="crtw crendp"><button id="crtb" class="ghost">📋 看 全班 成績表（老師 看）</button><div id="crtt" hidden><table class="crtt"><tr><th>號碼</th><th>姓名</th><th>正確率</th><th>答對／題數</th></tr>'+R.map(function(x){return '<tr><td>'+(+x.id.slice(3))+'</td><td>'+esc(nmOf(x.id)||'')+'</td><td class="'+(x.s>=81?'p2':x.s>=60?'p1':'p0')+'">'+x.s+'%</td><td>'+x.ok+'／'+x.n+'</td></tr>'}).join('')+'</table></div></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#crtb');if(!b)return;var t=$('#crtt');t.hidden=!t.hidden;b.textContent=t.hidden?'📋 看 全班 成績表（老師 看）':'📋 收起來'});
 function crEnd(){var cfg=CRS.cfg;if(!cfg)return;CRS.ended=1;if(/^f2/.test(cfg.set||''))LDB.del('rooms/'+H.code+'/k2');LDB.must('PATCH','rooms/'+H.code+'/cr',{on:0},6);if(CRS.stop)CRS.stop();CRS.stop=null;
   /* 結果：同步 ＝ 每一種 遊戲 的 正確率；自己 答 ＝ 每一個 座號 */
-  var h='<div class="sett"><h1>🏁 '+esc(crName())+' 結束 了</h1></div>';
+  var h='<div class="sett crendp"><h1>🏁 '+esc(crName())+' 結束 了</h1></div>';
   if(cfg.m==='sync'){var per={};cfg.deck.forEach(function(d,i){var A=CRS.ans[cfg.t+'_'+i]||{},k=Object.keys(A),p=per[d[0]]=per[d[0]]||[0,0];p[1]+=k.length;p[0]+=k.filter(function(x){return A[x]===1}).length});
     h+='<div class="crres">'+Object.keys(per).map(function(id){var g=crG(id),r=crPct(per[id][0],per[id][1]);return '<div class="crr '+(per[id][1]?(r>=81?'p2':r>=60?'p1':'p0'):'')+'"><span>'+g[1]+'</span><b>'+esc(g[2])+'</b><em>'+(per[id][1]?r+' 分':'—')+'</em></div>'}).join('')+'</div>'}
-  else h+='<div class="note big2">每一個 人 的 成績 已經 送到 老師看板〔🏫 課堂複習〕大表。</div>';
+  else h+='<div class="note big2 crendp">每一個 人 的 成績 已經 送到 老師看板〔🏫 課堂複習〕大表。</div>';
+  h+=crTbl(cfg);
   h+='<div class="crlk crlkb"></div><div class="note">成績 在 老師看板〔🏫 課堂複習〕（只 算 已經 作答 的 題目；時間 到 沒有 選 ＝ 答錯）</div><div class="hbar"><button id="crhome" class="big go">⬅ 回 設定</button></div>';
   $('#hcrr .in').innerHTML=h;crLk(cfg.t);CRS.cfg=null}
 document.addEventListener('click',function(e){var t=e.target,c=function(s){return t.closest?t.closest(s):null},b;

@@ -49,7 +49,7 @@ async function teacher(br, vp) {
   (await look(p)).forEach(x => E.push('📊 ' + x));
   /* 01 號：4 天 在家 ✕ 300 秒，👀 100（fast 0）、✏️ 沒 錯 也 0？ 至少 💪 > 0 */
   const r1 = a.rows.find(r => /^1\s*測試01/.test(r)) || ''; ok(/📅 [34] 天/.test(r1) && /👀 100%/.test(r1) && /🌙 非上課 \d+/.test(r1), '01 號 細節 ' + r1, E);
-  await p.click('[data-vhelp]'); await p.waitForTimeout(150); ok(await p.evaluate(() => /40%/.test(document.querySelector('.vHlp').innerText) && /不 算 分/.test(document.querySelector('.vHlp').innerText)), '❓ 怎麼 算', E);
+  await p.click('[data-vhelp]'); await p.waitForTimeout(150); ok(await p.evaluate(() => /最多 60 分/.test(document.querySelector('.vHlp').innerText) && /不 算 分/.test(document.querySelector('.vHlp').innerText)), '❓ 怎麼 算', E);
   for (const k of ['s', 'c']) { await p.click('[data-vaw="' + k + '"]'); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('honov').classList.contains('on') && document.getElementById('honst').innerHTML.length > 50), '頒獎 ' + k + ' 打不開', E);
     await p.evaluate(() => hClose()); await p.waitForTimeout(100); }
   /* 📈 歷程 */

@@ -20,7 +20,7 @@ fs.writeFileSync(path.join(__dirname, 'Code.gs'),
 
 const BANK = require('./_bank.js');
 fs.mkdirSync(path.join(ROOT, 'teacher'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'teacher', 'index.html'), require('./_teacher.js')(CALC, XL, BANK));
+fs.writeFileSync(path.join(ROOT, 'teacher', 'index.html'), require('./_teacher.js')(CALC, XL, BANK).replace(/<\/body>\s*<\/html>\s*$/, () => '<script>/* 第一百四十五次：全班 成績表 的 排序 按鈕 */' + require('./_sortbar.js').js + '</scr' + 'ipt></body></html>'));
 /* 部署步驟的大字秒懂網頁（使用者 2026-10-07：說明看不懂、視力不佳） */
 fs.writeFileSync(path.join(__dirname, 'deploy.html'), require('./_deploy_page.js')(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8')));
 fs.writeFileSync(path.join(__dirname, 'update.html'), require('./_deploy_page.js')(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), 'update'));   /* 2026-10-09 程式更新＋貼名單 */

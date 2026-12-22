@@ -915,3 +915,19 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 .wagaw.off,.wagaw:disabled{background:#4a4f6a!important;color:#cfd3e6!important;box-shadow:none;cursor:not-allowed}
 .hskw.off{opacity:.75}
 @media (orientation:portrait){.wagav{flex-direction:column}.wagside{max-width:none;width:100%}.wago{grid-template-columns:2em minmax(0,1fr);}.wagob,.wagok{grid-column:2}}
+/* 2026-12-22 第一百四十五次：📌 今天 全班 要 記住 的 3 件 事（_wa98.js wr3）＋全班 成績表（_cr_host.js crTbl）*/
+.wr3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2vw;height:100%;align-items:stretch;padding:2vh 1vw}
+.wr3c{font:inherit;color:#1B1440;background:#fff;border:6px solid #FFD23F;border-radius:28px;padding:2vh 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.4vh;position:relative;opacity:0;transform:translateY(30px);transition:opacity .4s,transform .4s,box-shadow .3s;cursor:pointer;min-width:0}
+.wr3c.in,.wr3c.hid{opacity:1;transform:none}.wr3c.sp{box-shadow:0 0 0 8px rgba(255,210,63,.55),0 0 50px rgba(255,210,63,.8)}
+.wr3n{position:absolute;left:-6px;top:-6px;width:64px;height:64px;border-radius:26px 0 26px 0;background:#FFD23F;color:#3A2600;font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.wr3q{font-size:clamp(24px,2.6vw,52px);font-weight:900;padding:0 10px 0 60px;line-height:1.3;font-family:Andika,inherit}.wr3q .zh{font-size:1.5em}
+.wr3r{display:flex;flex-direction:column;align-items:center;gap:1vh;width:100%}
+.wr3x,.wr3g{display:flex;align-items:center;gap:12px;border-radius:18px;padding:6px 18px;font-weight:900;max-width:100%}.wr3x{background:#FFE1E5;color:#A30F26}.wr3g{background:#0C8F4C;color:#fff}
+.wr3x b,.wr3g b{font-family:Andika,inherit;font-size:clamp(38px,5.4vw,110px);line-height:1.15;overflow-wrap:anywhere}.wr3x.lg b,.wr3g.lg b{font-size:clamp(26px,2.9vw,56px)}.wr3x i,.wr3g i{font-style:normal;font-size:clamp(28px,2.6vw,42px)}.wr3x em,.wr3g em{font-style:normal;font-size:clamp(26px,3vw,60px);white-space:nowrap}
+.wr3a{font-size:clamp(28px,3vw,44px);font-weight:900;transform:rotate(90deg);line-height:1;color:#7A5BFF}.wr3s{font-family:Andika,inherit;font-size:clamp(24px,2.6vw,52px);font-weight:900;color:#1B1440}
+.wr3h{display:none;font-size:clamp(22px,2vw,30px);font-weight:900;background:#FFD23F;border-radius:16px;padding:6px 18px}.wr3c.hid .wr3h{display:block}.wr3c.hid .wr3r,.wr3c.hid .wr3s{display:none}
+.wr3go{font:inherit;width:100%;min-height:72px;margin-top:12px;border-radius:18px;border:4px solid #FFD23F;background:#3A2F78;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:center;padding:8px 16px;cursor:pointer}.wr3go b{font-size:28px;color:#FFE38A}.wr3go span{font-size:22px;font-weight:800}
+.crtw{margin:12px 0}.crtt{border-collapse:collapse;width:100%;font-size:clamp(22px,2vw,30px);font-weight:800}.crtt th,.crtt td{padding:8px 14px;border-bottom:2px solid rgba(255,255,255,.2);text-align:center}.crtt td.p2{color:#7BF0A8}.crtt td.p1{color:#FFE07A}.crtt td.p0{color:#FF9CAA}.crtw .sbr span{color:#fff}
+@media (max-width:1000px){.wr3{grid-template-columns:1fr}.wr3r{flex-direction:row;justify-content:center;flex-wrap:wrap}.wr3a{transform:none}}
+@media (max-width:1400px){.crendp{padding-left:150px}}
+.wr3x.xl b,.wr3g.xl b{font-size:clamp(24px,2.2vw,42px)}
