@@ -1,0 +1,108 @@
+/* xmas/work.js — 用心完成的作品（老師 2026-12-24）：
+ *   每人最多 3 張；6 個 ✔ 都有才算完成（門檻在 data.js 的 XD.WK、XD.CK）；第一次做卡片以前先看規則動畫；
+ *   🤖 AI 聽發音（rec.js ＝ Review 2 同一套：發音 90%＋語調 10%，在平板上算）；非上課時間完成 ＝ ⭐✖5 🪙✖5（到 12/31 23:59，要在「在家複習」登入過）；
+ *   新卡片寄到 ＝ 馬上跳出來；📊 我的成績（畫面在 rep.js，老師看板用同一份）。
+ * 存：rooms/9班/xmw/號/卡片id（成績）、xmwt/號/卡片id（小圖）。沒有姓名。 */
+(function (root) {
+  var X = root.XD, V = root.XV, K = X.WK, A = null, W = {}, poll = null, last = Date.now(), MB = null, URLS = {};
+  function $(s, e) { return (e || document).querySelector(s); } function $$(s, e) { return [].slice.call((e || document).querySelectorAll(s)); }
+  function me() { var m = A && A.me(); return m && m.c !== '000' ? m : null; } function kk() { var m = me(); return m ? m.c + m.n : 'x'; }
+
+  /* ── 什麼時候算「非上課時間」：跟成績系統 offF 一樣（週一二四 08:00～16:00、週三五 08:00～12:40 是上課；400 課後班 週二到 17:30），再加放假日 ── */
+  function out(t, c) { var d = new Date(t + 288e5), w = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (K.HOL.indexOf(d.toISOString().slice(0, 10)) >= 0 || w === 0 || w === 6 || m < 480) return true; return m >= (w === 2 && String(c) === '400' ? 1050 : w === 3 || w === 5 ? 760 : 960); }
+  function gift() { return Date.now() <= K.END; }
+
+  /* ── 6 個 ✔ ── */
+  function ck(D, a) { return !D ? [0, 0, 0, 0, 0, 0] : [(D.ty || []).length ? 1 : 0, (D.d || []).length >= K.DEC ? 1 : 0, root.XO.inkN(D.dr || []) >= K.INK ? 1 : 0, D.cp ? 1 : 0, a && (a.m || a.sc >= K.REC || (a.sc != null && (D.tr || 0) >= K.TRY)) ? 1 : 0, (D.sec || 0) >= K.SEC ? 1 : 0]; }
+  function sum(L) { return L.reduce(function (p, q) { return p + q; }, 0); }
+  function ok(D, a) { return !me() || sum(ck(D, a)) === 6; }
+  function badge(D, a) { var b = $('.hrt'); if (!b) return; b.hidden = !me(); var n = sum(ck(D, a)); b.innerHTML = n === 6 ? '✅ 用心 6／6' : '💛 用心 ' + n + '／6'; b.classList.toggle('on', n === 6); }
+  function rows(D, a, all) { var L = ck(D, a); return '<div class="cks">' + X.CK.map(function (c, i) { return L[i] ? all ? '<div class="ckr ok"><span>' + c[1] + '</span><b>' + c[2] + '</b><em>✔</em></div>' : '' : '<button class="ckr" data-go="' + c[4] + '" data-t="' + ({ d: 'd', dr: 'pen', cp: 'cp', sec: 'h' }[c[0]] || '') + '"><span>' + c[1] + '</span><b>' + c[2] + '<small>' + (c[0] === 'sec' ? '再做 ' + left(D) : c[3]) + '</small></b><em>去做 ➡</em></button>'; }).join('') + '</div>'; }
+  function left(D) { var s = Math.max(0, K.SEC - (D.sec || 0)); return s >= 60 ? Math.floor(s / 60) + ' 分 ' + s % 60 + ' 秒' : s + ' 秒'; }
+  function modal(h, cls) { var m = document.createElement('div'); m.className = 'ov ' + (cls || ''); m.innerHTML = '<div class="box"><button class="x" aria-label="關閉">✕</button>' + h + '</div>'; document.body.appendChild(m); m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.x')) m.remove(); }); return m; }
+  function list(D, a, go) { var n = sum(ck(D, a)), m = modal('<h2>💛 用心 ' + n + '／6</h2><p class="hint">6 個都有 ✔，就是一張完成的作品！</p>' + rows(D, a, 1) + '<button class="btn lite rlb">📜 看規則動畫</button>'); $$('[data-go]', m).forEach(function (b) { b.onclick = function () { m.remove(); go(+b.dataset.go, b.dataset.t); }; }); $('.rlb', m).onclick = function () { m.remove(); rule(null); }; }
+  /* 用心的時間：有在動手（40 秒內碰過平板，或正在錄音、聽聲音）才算 */
+  ['pointerdown', 'pointermove', 'keydown'].forEach(function (e) { document.addEventListener(e, function () { last = Date.now(); }, { passive: true, capture: true }); });
+  setInterval(function () { if (!A || document.hidden || !me()) return; var i = A.at(), D = A.draft(); if (!D || i < 0 || i > 5 || Date.now() - last > 4e4) return; D.sec = (D.sec || 0) + 1; if (D.sec % 5 === 0 || D.sec === K.SEC) { A.save(); badge(D, A.au()); } }, 1000);
+
+  /* ── 已經做過哪幾張 ── */
+  function good() { return Object.keys(W).filter(function (i) { return W[i] && W[i].ok; }); }
+  function full() { return !!me() && good().length >= K.MAX; }
+  function used(s, id) { return good().some(function (i) { return i !== id && +W[i].s === +s; }); }
+  function free(s) { if (!used(s)) return s; for (var i = 0; i < X.S.length; i++) if (!used(X.S[i].id)) return X.S[i].id; return s; }
+  /* 從「在家複習」進來：回去的按鈕；還沒登入 ＝ 先提醒（登入過才有 ✖5）*/
+  var HM = (/[?&]home=([34])/.exec(location.search) || [])[1] || '';
+  function homeBar() { if (!HM) return ''; var u = '../g' + HM + '-review/index.html', m = me(); return (gift() ? m && pass(kk()) ? '<p class="gf hb1">🏠 用心完成 1 張：⭐ ✖5　🪙 ✖5！</p>' : '<p class="gf hb1">🔑 先登入，再做卡片，才有 ⭐ ✖5　🪙 ✖5！<a class="btn go" href="' + u + '#xmlogin">去登入</a></p>' : '') + '<a class="btn hb0" href="' + u + '">🏠 回在家複習</a>'; }
+  function user() {
+    if (poll) { poll(); poll = null; } W = {}; MB = null; var m = me(); if (!m) return; W = A.get('w_' + kk()) || {}; Object.keys(W).forEach(function (i) { if (W[i].rq && pass(kk())) reward(i, W[i], m); }); if (!root.LDB || !LDB.on()) return; var k0 = kk();
+    LDB.get(A.rm() + '/xmw/' + m.n).then(function (v) { if (kk() !== k0) return; if (v) { Object.keys(v).forEach(function (i) { var q = W[i] && W[i].rq; W[i] = v[i]; if (q) W[i].rq = 1; }); A.put('w_' + k0, W); } }, function () {});
+    var seen0 = A.get('mb_' + k0) || {}; poll = LDB.poll(A.rm() + '/xmb/' + m.n, 6000, function (v) { MB = v || {}; var N = Object.keys(MB).filter(function (i) { return !seen0[i]; }); inb(); if (!N.length) return; N.forEach(function (i) { seen0[i] = 1; }); A.put('mb_' + k0, seen0); mail(N, MB, k0); });
+  }
+  function inb() { var b = $('.h4 [data-g=inbox]'), s = A.get('seen') || {}, n = MB ? Object.keys(MB).filter(function (i) { return !s[i]; }).length : 0; if (!b) return; var e = $('.nb', b); if (!e && n) { e = document.createElement('em'); e.className = 'nb'; b.appendChild(e); } if (e) { e.textContent = n; e.hidden = !n; } }
+  /* 💌 新卡片：馬上跳出來（正在錄音、看卡片、看規則的時候先等一下）*/
+  function mail(N, B, k0) { if (kk() !== k0) return; if (A.at() === 5 || A.at() === 6 || A.cur() === 'card' || $('.ov') || $('.rul')) { setTimeout(function () { mail(N, B, k0); }, 3000); return; } if (A.cur() === 'inbox') { A.show('inbox'); return; } var o = $('.newm'); if (o) o.remove(); var e = document.createElement('div'); e.className = 'newm'; e.innerHTML = '<span>💌</span><div><b>你收到 ' + N.length + ' 張新卡片！</b><small>From ' + V.esc(B[N[N.length - 1]].f || '') + '</small></div><button class="btn go">打開看</button><button class="btn lite">等一下</button>'; document.body.appendChild(e); XS.ting(3); e.onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; e.remove(); if (b.classList.contains('go')) A.show('inbox'); }; }
+
+  /* ── 📜 規則動畫（第一次做卡片以前一定要看完；之後按〔📜〕可以再看）── */
+  var RU = [
+    ['🎁 每個人最多做 3 張', '<div class="r-g"><i>🎁<b>1</b></i><i>🎁<b>2</b></i><i>🎁<b>3</b></i></div>', '每一張，都用不同的祝福句，送給不同的人。'],
+    ['💛 用心做，才算完成', '<div class="r-c">' + X.CK.map(function (c) { return '<i><span>' + c[1] + '</span>' + c[2] + '<em>✔</em></i>'; }).join('') + '</div>', '6 個 ✔ 都有，就是一張完成的作品！'],
+    ['🤔 還差一點，怎麼辦？', '<div class="r-v"><div class="a"><span>💌</span><b>💛 4／6</b><small>還不算完成</small></div><u>➜</u><div class="b"><span>🎄💌✨</span><b>✅ 6／6</b><small>完成 1 張！</small></div></div>', '再加一點用心，隨時可以補，不會扣分。'],
+    ['🎤 AI 會聽你的發音', '<div class="r-m"><span>🎤</span><div class="bars">' + Array(13).join('<i></i>') + '</div><div class="rg">' + ring(88) + '</div></div>', '先聽、再唸。不滿意，可以一直重錄！'],
+    ['🏠 回家做，獎勵 ✖5', '<div class="r-x"><div><span>🏫</span>上課時間<b>✖1</b></div><div class="on"><span>🏠🌙</span>放學、假日<b>⭐ ✖5　🪙 ✖5</b></div></div><p class="r-d">📅 到 12 月 31 日晚上 11:59</p>', '在家要先在「在家複習」登入，獎勵才會給你。'],
+    ['⚖️ 大家的規則都一樣', '<div class="r-f"><i>👧</i><i>👦</i><i>👧</i><b>⚖️</b><i>👦</i><i>👧</i><i>👦</i></div>', '老師看得到每一個人的用心。加油！']
+  ];
+  function ring(v, c) { var L = 251.3; return '<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11"/><circle class="rv" cx="50" cy="50" r="40" fill="none" stroke="' + (c || col(v)) + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + L + '" stroke-dashoffset="' + (L * (1 - v / 100)).toFixed(1) + '" transform="rotate(-90 50 50)" style="--L:' + L + '"/><text x="50" y="60" text-anchor="middle" font-size="29" font-weight="800" fill="currentColor">' + v + '</text></svg>'; }
+  function col(v) { return v >= 80 ? '#5fe08f' : v >= 60 ? '#ffd24a' : '#ff9a6b'; }
+  function seenRule() { return !me() || !!A.get('rule_' + kk()); }
+  function rule(cb) {
+    var first = !seenRule(), i = 0, on = true, sp = 1, tm = 0, mx = 0, e = document.createElement('div'); e.className = 'rul'; e.innerHTML = '<div class="rbx"><div class="rtp"><b>📜 怎樣才算完成的作品？</b>' + (first ? '' : '<button class="btn x0">✕ 關閉</button>') + '</div><div class="rsc"></div><div class="rdt">' + RU.map(function () { return '<i></i>'; }).join('') + '</div><div class="rct"><button class="btn p">⬅</button><button class="btn z">⏸ 暫停</button><button class="btn r">🔁 再播一次</button><button class="btn s">🐢 慢一點</button><button class="btn n">➡</button><button class="btn go g">👍 我知道了，開始做！</button></div></div>'; document.body.appendChild(e); XS.music(null);
+    function draw() { clearTimeout(tm); mx = Math.max(mx, i); var q = RU[i]; $('.rsc', e).innerHTML = '<div class="rs1" style="--sp:' + sp + '"><h2>' + q[0] + '</h2>' + q[1] + '<p class="rp">' + q[2] + '</p></div>'; $$('.rdt i', e).forEach(function (d, k) { d.className = k === i ? 'on' : k <= mx ? 'ok' : ''; }); $('.p', e).disabled = i === 0; $('.n', e).disabled = i === RU.length - 1; $('.g', e).hidden = mx < RU.length - 1; $('.g', e).textContent = cb ? '👍 我知道了，開始做！' : '👍 我知道了'; XS.ting(); if (on) next(); }
+    function next() { clearTimeout(tm); if (i < RU.length - 1) tm = setTimeout(function () { i++; draw(); }, 5600 * sp); }
+    e.onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; var c = b.classList; if (c.contains('p') && i) { i--; draw(); } else if (c.contains('n') && i < RU.length - 1) { i++; draw(); } else if (c.contains('z')) { on = !on; b.textContent = on ? '⏸ 暫停' : '▶ 繼續'; e.classList.toggle('ps', !on); if (on) next(); else clearTimeout(tm); } else if (c.contains('r')) { draw(); } else if (c.contains('s')) { sp = sp === 1 ? 1.7 : 1; b.classList.toggle('on', sp !== 1); draw(); } else if (c.contains('g') || c.contains('x0')) { clearTimeout(tm); e.remove(); if (c.contains('g') && me()) A.put('rule_' + kk(), 1); if (cb) cb(); } };
+    draw();
+  }
+
+  /* ── 🤖 AI 聽發音 ── */
+  function au(t) { var a = XS.has(t); return a ? 'au/' + a[0] : null; }
+  function foils(s) { var n = s.w.length; return X.S.filter(function (q) { return q.id !== s.id && !/merry christmas/i.test(X.en(q)) === !/merry christmas/i.test(X.en(s)); }).sort(function (a, b) { return Math.abs(a.w.length - n) - Math.abs(b.w.length - n) || a.id - b.id; }).slice(0, 3); }
+  function ready(s) { if (!root.REC) return; [s].concat(foils(s)).forEach(function (q) { var u = au(X.en(q)); if (u) REC.ref(u, function (f) { URLS[u] = f; }); }); }
+  function hear() { try { REC.srGo(); } catch (e) {} }
+  function listen(s, cb) {
+    var R = root.XR.last, fin = false; function done(x) { if (fin) return; fin = true; cb(x); } if (!root.REC || !R) { done({ tot: 70, pron: 70, inton: 70 }); return; }
+    setTimeout(function () { done({ tot: 70, pron: 70, inton: 70, na: 1 }); }, 9000);
+    REC.srEnd(function (t) { var u = au(X.en(s)), go = function (f) { var x; try { x = REC.score({ pcm: R.pcm, sr: R.sr, txt: t, srOk: t.length > 0 }, f, { text: X.en(s), foils: foils(s).map(function (q) { return URLS[au(X.en(q))]; }) }); } catch (e) { x = null; } done(x && !x.silent ? x : { tot: 55, pron: 55, inton: 60 }); }; if (URLS[u]) go(URLS[u]); else REC.ref(u, go); });
+  }
+  function say(v, D) { return v >= 90 ? '🌟 太棒了！你的發音非常清楚！' : v >= 80 ? '👏 很棒！對方一聽就懂！' : v >= K.REC ? '👍 唸對了！想更好，可以再錄一次。' : (D.tr || 0) >= K.TRY ? '💛 你認真錄了 ' + D.tr + ' 次，過關！' : '👂 再聽一次示範，慢慢唸，再錄一次！'; }
+  function score(r, D) { if (!r) return ''; if (r.m) return '<p class="gd">✅ 準備好了！按「下一步」。</p>'; if (r.sc == null) return '<p class="gd">🤖 AI 正在聽你的發音……</p>'; return '<div class="aisc">' + ring(r.sc) + '<div><b>🤖 AI 聽你的發音</b><p>' + say(r.sc, D) + '</p></div></div>'; }
+
+  /* ── 存成績、送獎勵 ── */
+  function thumb(S) { var t = document.createElement('canvas'); t.width = 400; t.height = 300; t.getContext('2d').drawImage(S.shot(800, 600), 0, 0, 400, 300); return t.toDataURL('image/jpeg', .66); }
+  function save(id, D, a, S) {
+    var m = me(); if (!m) return; var L = ck(D, a), now = Date.now(), was = W[id] || {}, g = sum(L) === 6, w = { t: was.ok ? was.t : now, u: now, ok: g ? 1 : 0, sc: a && a.sc != null && !a.m ? a.sc : null, pr: a && a.pr != null ? a.pr : null, it: a && a.it != null ? a.it : null, tr: D.tr || 0, ck: L.join(''), sec: D.sec || 0, s: D.s, tl: D.tl || 0, to: D.toc ? '' : D.to, cp: D.cp || '', nd: D.d.length, out: was.ok ? was.out : out(now, m.c) ? 1 : 0, wl: was.wl || 0, sn: was.sn || null };
+    if (a && a.m) w.mic = 1; if (g && !was.ok && good().filter(function (i) { return i !== id; }).length >= K.MAX) { w.ok = 0; w.over = 1; } var nw = w.ok && !was.ok; W[id] = w; A.put('w_' + kk(), W); var p = A.rm() + '/xmw/' + m.n + '/' + id; LDB.must('PUT', p, w, 6); try { LDB.must('PUT', A.rm() + '/xmwt/' + m.n + '/' + id, thumb(S), 4); } catch (e) {} if (nw) reward(id, w, m);
+  }
+  function sent(id, n) { var m = me(), w = W[id]; if (!m || !w) return; if (n === 'w') w.wl = 1; else { w.sn = w.sn || {}; w.sn[n] = 1; } A.put('w_' + kk(), W); LDB.must('PATCH', A.rm() + '/xmw/' + m.n + '/' + id, { wl: w.wl || 0, sn: w.sn || null }, 4); }
+  function jg(k) { try { return JSON.parse(localStorage.getItem('score_' + k)); } catch (e) { return null; } } function jp(k, v) { try { localStorage.setItem('score_' + k, JSON.stringify(v)); } catch (e) {} }
+  function pass(id) { var v = ''; try { v = sessionStorage.getItem('score_pks_' + id) || ''; } catch (e) {} return v || jg('pk_' + id) || ''; }
+  /* 成績系統（跟其他遊戲同一條路）：20 格 ＝ AI 分數；有在家複習密碼的 ＝ xm-card（✖5 只看這一種），沒有密碼的（教室掃 QR）＝ xm-live */
+  function reward(id, w, m) { if (!root.SCORE_URL) return; var u = m.c + m.n, k = pass(u); if (!k && w.out) { w.rq = 1; A.put('w_' + kk(), W); return; } if (w.rq) { delete w.rq; A.put('w_' + kk(), W); } var v = w.sc == null ? 80 : w.sc, n = Math.round(v / 5), qs = [], i; for (i = 0; i < 20; i++) qs.push([i < n ? 1 : 0, i < n ? 0 : 1, 3, 0, i < n ? 1 : 0, i]); var r = { id: u, set: 'g' + m.c.charAt(0) + 'gm_xm-' + (k ? 'card' : 'live'), name: '🎄 聖誕卡片（用心完成）', m: 'g', qs: qs, raw: v, fix: 0, mp: 0, mw: 0, sec: Math.min(3600, w.sec || 0), src: w.out ? 'home' : 'school', dev: jg('dev') || '', u: 'xm' + id, t: w.t }; if (k) r.k = k; else r.lv = 1; var Q = (jg('q') || []).filter(function (x) { return x.u !== r.u; }); Q.push(r); jp('q', Q.slice(-200)); flush(); }
+  var busy = false; function flush() { if (busy || !root.SCORE_URL) return; var Q = jg('q') || [], r = Q[0]; if (!r) return; busy = true; var t = setTimeout(function () { busy = false; }, 26000); function end(drop) { clearTimeout(t); busy = false; if (drop) { jp('q', (jg('q') || []).filter(function (x) { return x.u !== r.u; })); flush(); } else { clearTimeout(flush.t); flush.t = setTimeout(flush, 20000); } }
+    fetch(root.SCORE_URL, { method: 'POST', body: JSON.stringify({ a: 'rec', r: r, k: r.k || undefined }) }).then(function (z) { return z.json(); }).then(function (j) { if (j && j.err === 'spk') { var H = jg('qk') || []; H.push(r); jp('qk', H.slice(-200)); } end(j && (j.saved || j.err === 'bad' || j.err === 'spk')); }, function () { end(false); }); }
+  setTimeout(flush, 4000);
+
+  /* ── 送出那一頁最上面 ── */
+  function done(D, a, m) {
+    if (!me()) return ''; if (!ok(D, a)) return '<div class="wk no"><b>💛 用心 ' + sum(ck(D, a)) + '／6　還差這幾個：</b>' + rows(D, a, 0) + '<p class="hint">做好 ✔，就能算完成、寄給同學、放上作品牆。</p></div>';
+    var L = good(), n = L.indexOf(D.id) >= 0 ? L.length : L.length, w = W[D.id] || {}, k = pass(kk()), h = '<div class="wk ok"><div class="g3x">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'on' : '') + '">🎁</i>'; }).join('') + '</div><b>🏆 用心完成！第 ' + Math.max(1, n) + ' 張</b>' + (a && a.sc != null && !a.m ? '<div class="aisc sm">' + ring(a.sc) + '<div><b>🤖 AI 發音分數</b><p>' + say(a.sc, D) + '</p></div></div>' : '');
+    if (gift()) h += '<p class="gf">' + (w.out ? k ? '🏠 非上課時間完成：⭐ ✖5　🪙 ✖5！' : '🏠 先在「在家複習」登入，再回來這裡，就會收到 ⭐ ✖5　🪙 ✖5！</p><p><a class="btn go" href="../g' + me().c.charAt(0) + '-review/index.html#xmlogin">🔑 去登入</a>' : '🏠 回家再做一張，獎勵 ⭐ ✖5　🪙 ✖5！') + '</p>'; return h + '</div>';
+  }
+  function fullPage(v) { v.innerHTML = '<div class="pg fpg"><p class="big">🏆</p><h2>太棒了！你已經完成 3 張用心的卡片！</h2><p class="hint">每個人最多 3 張。去看看大家的作品，送出愛心吧！</p><div class="sd"><button class="btn go big" data-s="wall">🖼 作品牆</button><button class="btn big" data-s="inbox">📬 我的信箱</button><button class="btn big" data-s="rep">📊 我的成績</button></div></div>'; $$('[data-s]', v).forEach(function (b) { b.onclick = function () { A.show(b.dataset.s); }; }); }
+  function choose(v, edit, fresh) { var n = K.MAX - good().length; v.innerHTML = '<div class="pg fpg"><h2>🎁 你想做哪一個？</h2><div class="sd"><button class="btn big fed">✏️ 改剛剛那一張</button>' + (n > 0 ? '<button class="btn go big fnw">🎁 做新的一張（還可以做 ' + n + ' 張）</button>' : '') + '</div></div>'; $('.fed', v).onclick = edit; if ($('.fnw', v)) $('.fnw', v).onclick = fresh; }
+
+  /* ── 📊 我的成績 ── */
+  function page(v) {
+    var m = me(); if (!m) { v.innerHTML = '<div class="pg fpg"><p class="emp">🔑 登入以後，才看得到你的成績。</p></div>'; return; } v.innerHTML = '<div class="pg"><p class="emp">⏳ 打開你的成績……</p></div>'; XS.music(null); var R = A.rm();
+    Promise.all([LDB.get(R + '/xmw/' + m.n), LDB.get(R + '/xmwt/' + m.n), LDB.get(R + '/xmh'), LDB.get(R + '/xmq/' + m.n)].map(function (p) { return p.catch(function () { return null; }); })).then(function (r) { if (A.cur() !== 'rep') return; v.innerHTML = '<div class="pg rp0"></div>'; XREP.view($('.rp0', v), { n: m.n, c: m.c, w: r[0] || W, th: r[1] || {}, h: r[2] || {}, q: r[3] || {} }, { play: function (i) { A.load(m.c, i).then(function (o) { o.bar = '<button class="btn go bk">📊 回我的成績</button>'; A.full(o, function () { A.show('rep'); }); }, function () { A.toast('📶 卡片拿不到，再按一次'); }); }, sound: function (i, b) { A.load(m.c, i).then(function (o) { if (o.audio) { b.classList.add('on'); XS.play(o.audio, { end: function () { b.classList.remove('on'); } }); } }, function () { A.toast('📶 聲音拿不到，再按一次'); }); } }); });
+  }
+  root.XW = { homeBar: homeBar, init: function (a) { A = a; A.au = A.au || function () { return root.XAPP ? root.XAPP.AU : null; }; var g = HM, id = g && jg('id_g' + g); if (id && /^[34]\d{4}$/.test(id)) A.set({ c: id.slice(0, 3), n: id.slice(3) }); setTimeout(user, 0); }, user: user, out: out, ck: ck, ok: ok, badge: badge, list: list, full: full, used: used, free: free, seenRule: seenRule, rule: rule, ready: ready, hear: hear, listen: listen, score: score, save: save, sent: sent, done: done, fullPage: fullPage, choose: choose, page: page, inb: inb, ring: ring, col: col, pass: pass, get W() { return W; } };
+})(window);

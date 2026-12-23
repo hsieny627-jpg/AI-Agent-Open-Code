@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>🎄 聖誕卡片：老師專區</title>
+<link rel="stylesheet" href="style.css?v=V">
+<style>
+/* 老師專區（teach.js）：大字、每一格一件事 */
+.tpg{max-width:none;text-align:left}.xq-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}.xq-cl{display:flex;flex-wrap:wrap}.xq-cl .btn{margin:.2rem .25rem .2rem 0;min-width:4.2rem}
+.xq-bs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem;margin:.6rem 0}.xq-b{background:rgba(255,255,255,.09);border:2px solid var(--ln);border-radius:1.2rem;text-align:center;padding:.6rem .3rem;animation:rsh0 .6s both}.xq-b>span{font-size:2.2rem;line-height:1.25;display:block}.xq-b b{font-size:2.9rem;line-height:1.1;color:var(--gold)}.xq-b u{text-decoration:none}.xq-b b small{font-size:1.25rem;color:#fff}.xq-b p{font-size:1.2rem;font-weight:800;margin:.1rem 0 0}.xq-b.p{background:linear-gradient(140deg,#5a35c8,#8a3fc0);border-color:#d3b8ff}.xq-b.p b{color:#fff}.xq-b.g{border-color:var(--gold)}.xq-b.r b{color:#ff9db0}
+.xq-c,.xq-k{background:rgba(255,255,255,.06);border-radius:1.2rem;padding:.3rem 1rem .7rem;margin:.6rem 0}.tpg h3{font-size:1.3rem;margin:.5rem 0}.xq-i{display:inline-block;width:1.5rem;height:1.5rem;border-radius:.4rem;vertical-align:-.3rem;margin-right:.35rem;font-style:normal;text-align:center;line-height:1.45rem;font-size:1.05rem}.xq-i.p,.xq-s .p,.tpg em.p{background:#8d5bf0}.xq-i.b,.xq-s .b,.tpg em.b{background:#3a9ad0}.xq-i.no,.xq-s .no{background:rgba(255,255,255,.14);outline:2px dashed #9fb0d8;outline-offset:-2px}
+.xq-ds{display:flex;align-items:flex-end}.xq-ds>div{flex:1;text-align:center}.xq-ds b{font-size:1.25rem;color:var(--gold);display:block;min-height:1.8rem}.xq-d1{height:6rem;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:3px solid rgba(255,255,255,.35);padding:0 18%}.xq-d1 em{display:block;animation:tbg .9s both cubic-bezier(.2,1.2,.4,1);transform-origin:bottom}.xq-d1 em:first-child{border-radius:.4rem .4rem 0 0}@keyframes tbg{from{transform:scaleY(0)}}.xq-ds span{font-size:1.1rem;font-weight:700}.xq-ds i{font-style:normal}.xq-ds small{font-size:.95rem;font-weight:400}
+.xq-o{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}.xq-o .btn{margin:.15rem .1rem}.xq-g{font-size:1.1rem;font-weight:700}
+.trw{display:grid;grid-template-columns:minmax(9rem,1.5fr) 10.6rem 6rem 6.4rem 6.6rem 7.4rem minmax(9rem,1.2fr) 1.6rem;align-items:center;width:100%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:1.1rem;color:var(--ink);font:700 1.1rem/1.3 Andika,var(--zh);padding:.35rem .8rem;margin:.4rem 0;min-height:76px;cursor:pointer;text-align:center;animation:rsh0 .5s both}.trw:active{background:rgba(255,217,122,.2)}.trw small{display:block;font-size:1rem;font-weight:400;color:#dbe6ff}.trw b{font-size:1.4rem}.xq-n{text-align:left;display:flex;align-items:center}.xq-n b{background:var(--gold);color:#3a2408;border-radius:.7rem;padding:.1rem .5rem;margin-right:.6rem}.xq-n em{font-style:normal;font-size:1.45rem}.xq-s{display:flex;justify-content:center}.xq-s i{width:2.9rem;height:2.9rem;border-radius:.8rem;border:2px solid rgba(255,255,255,.25);margin:0 .15rem;font-style:normal;font-size:1.6rem;line-height:2.75rem;animation:g3p .6s both}.xq-h b{font-size:2rem;color:#cdb2ff}.trw .ring{width:3.7rem;height:3.7rem;margin:0}.xq-r{display:flex;flex-direction:column;align-items:center}.xq-l b{color:#ff9db0}.xq-0{color:#8fa0c8!important}.trw u{text-decoration:none;color:var(--gold)}
+.xq-x{background:rgba(255,255,255,.05);border-radius:1.1rem;padding:.2rem 1rem .7rem;margin-top:.8rem}.xq-x span{display:inline-block;background:rgba(255,255,255,.1);border-radius:.8rem;padding:.25rem .8rem;margin:.2rem;font-size:1.2rem}.xq-x b{color:var(--gold)}
+.xq-k button{display:grid;grid-template-columns:4.4rem 1fr 11rem;align-items:center;width:100%;background:none;border:0;color:var(--ink);font:800 1.25rem Andika,var(--zh);padding:.3rem 0;min-height:52px;cursor:pointer;text-align:left}.xq-k button i{display:flex;height:2rem;border-radius:.6rem;overflow:hidden;background:rgba(255,255,255,.1)}.xq-k button em{display:block;animation:gw 1.1s both}.xq-k button span{padding-left:.8rem}
+.tfr{z-index:90}.tfr iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}.tfr .x1{position:absolute;right:.8rem;top:.8rem}
+@media (max-width:1000px){.xq-bs{grid-template-columns:repeat(3,minmax(0,1fr))}.trw{grid-template-columns:1.4fr 1fr .8fr .8fr;gap:.4rem}.trw u{display:none}.trw .xq-t{grid-column:3/5}}
+@media (max-width:560px){.xq-bs{grid-template-columns:1fr 1fr}.trw{grid-template-columns:1fr 1fr}.trw .xq-t{grid-column:auto}.xq-k button{grid-template-columns:3.6rem 1fr 8.4rem;font-size:1.05rem}.xq-ds small{display:block;margin:0 -.4rem}.xq-ds i{display:none}.xq-ds span{font-size:.95rem}.xq-b b{font-size:2.2rem}}
+.btn.lite.on{background:linear-gradient(180deg,#ffe9a8,#e2a83a)}
+</style>
+<style>/*WPCSS*/</style>
+</head>
+<body>
+<div id="app"><main id="v"></main></div>
+<div id="toast"></div>
+<!--WP-->
+<script src="../live/fb.js"></script>
+<script src="../live/db.js"></script>
+<script src="data.js?v=V"></script><script src="flags.js?v=V"></script><script src="au/aud.js?v=V"></script>
+<script src="snd.js?v=V"></script><script src="view.js?v=V"></script><script src="rep.js?v=V"></script><script src="work.js?v=V"></script><script src="teach.js?v=V"></script>
+</body>
+</html>

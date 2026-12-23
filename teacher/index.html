@@ -1649,7 +1649,7 @@ em.ok{background:#0F3A20;border-color:#3BD16F;color:#C8FFD9}em.no{background:#3A
   <select id="fs" aria-label="什麼時候做的"><option value="">上課＋課後</option><option value="in">🕘 上課 時間</option><option value="out">🌙 課後 時間</option></select>
  </div>
  <div class="tiles" id="tiles"></div>
- <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="j">💼 職業 成績</button><button data-t="d">🌟 我 的 夢想</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
+ <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="n">🎄 聖誕卡片</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="j">💼 職業 成績</button><button data-t="d">🌟 我 的 夢想</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
  <div class="pane" id="pane"></div>
 </div>
 <div id="modal"><div id="mbox"></div></div>
@@ -2140,6 +2140,11 @@ var SC = (function () {
              每週保底寶箱：那一週練了 3 天以上 ＋60（跟成績好不好無關）
      等級 Lv ＝ ⌊√(經驗值 ÷ 16)⌋ ＋ 1（Lv 5 ＝ 256、Lv 10 ＝ 1296、Lv 20 ＝ 5776 經驗值；一週練 4 天約 200 經驗值） */
   var R2XEND = Date.UTC(2026, 11, 13, 15, 59, 59);   /* 台灣 2026-12-13 23:59:59 */
+  /* 2026-12-24 第一百四十六次 老師：🎄 聖誕卡片 非上課 時段 完成 一份 用心 的 作品 ＝ 經驗值、金幣 ✖5（到 2026-12-31 23:59 台灣；每人 最多 3 張）。
+     只看 g年級gm_xm-card（在家複習 登入過、有 通行證；用心 6 個 ✔ 都有 才 會 送）；教室 掃 QR 沒有 密碼 的 是 xm-live ＝ ✖1。
+     非上課 ＝ offF（老師 的 放學 時間）＋平日 放假 的 日子（12/25 行憲紀念日、1/1；AI 的 判斷，只 用 在 聖誕卡片）*/
+  var XMEND = Date.UTC(2026, 11, 31, 15, 59, 59), XMHOL = ['2026-12-25', '2027-01-01'], XMMAX = 3;
+  function xmOut(t, cls) { return XMHOL.indexOf(new Date((+t || 0) + TZ).toISOString().slice(0, 10)) >= 0 || offF(t, cls); }
   var RPX = { rec: 10, day: 20 }, RPC = { fix: 3, prog: 10, cap: 100, chest: 60, chestDays: 3 }, RPCHAL = 1.5;
   /* 📅 今日任務、📈 我的 進步（2026-10-26 第二十七次 第 2 點，老師 選 C30 第 2 題「1、2、3」）：只 給 自己 的（沒有 姓名）
      s ＝ { 題組: [第一次 做, 最好 正確率, 一週 以後 還 ≧ 80, 做了 幾次, 最後 一次] } ➜ ⭐ 做過、⭐⭐ 會了（≧ 80）、⭐⭐⭐ 一週 以後 還 會（第一次 做 7 天 以後 又 ≧ 80）
@@ -2272,12 +2277,13 @@ var SC = (function () {
     var trt = (st && st.trt) || [];   /* 那一筆的時候是第幾階（升階以後才多，老師 2026-10-21） */
     var tierAt = function (t) { var k = 0; while (k < trt.length && trt[k] <= t) k++; return k; };
     var L = (rs || []).filter(function (r) { return !r.x && r.m !== 'v'; }).sort(function (a, b) { return a.t - b.t; });
-    var xp = 0, days = {}, dayCoin = {}, cnt = {}, prev = {}, wk = {}, coin = 0, wkq = {};
+    var xp = 0, days = {}, dayCoin = {}, cnt = {}, prev = {}, wk = {}, coin = 0, wkq = {}, xmn = 0;
     L.forEach(function (r) {
       var d = day(r.t), ck = d + '|' + r.set, fast = (+r.fast || 0) * 2 > r.n;
       var bo = bstAt(r.cls || String(r.id || '').slice(0, 3), r.t, r.set);   /* 🎉 加倍 時段 */
       /* 2026-12-08 第八十一次 老師 第 5 點：🐾 Review 2 回家 時間 完成 一個 🪄 3D 特效 動畫（打字＋錄音 平均 ≧ 80）＝ 經驗值、金幣 ✖5（到 2026-12-13 星期日 23:59 台灣）*/
       var r2x = r.set === 'g4gm_r2-fx' && when(r) === 'out' && r.t <= R2XEND && (+r.raw || 0) >= 80 ? 5 : 1;
+      var xmc = false; if (/^g[34]gm_xm-card$/.test(r.set) && xmn < XMMAX && r.t <= XMEND && xmOut(r.t, r.cls || String(r.id || '').slice(0, 3))) { xmn++; r2x = 5; xmc = true; }   /* 🎄 聖誕卡片 ✖5 */
       if (r.m !== 'lv' && counts(r.ok, r.n, r.m, r.fast, r.pt)) { cnt[ck] = (cnt[ck] || 0) + 1; if (cnt[ck] <= CAP) xp += Math.round(RPX.rec * bo[1] * r2x); }
       if (!days[d]) { days[d] = 1; xp += RPX.day; var w0 = weekStart(r.t); wk[w0] = (wk[w0] || 0) + 1; }
       if (r.m === 'l' || r.m === 'lv' || r.m === 'mem' || fast) return;
@@ -2289,7 +2295,7 @@ var SC = (function () {
       if (tk) c = Math.round(c * (100 + RPTB[tk][0]) / 100);
       var room = RPTB[tk][1] - (dayCoin[d] || 0), g = Math.max(0, Math.min(room, c)); dayCoin[d] = (dayCoin[d] || 0) + g; coin += g;
       if (bo[0] > 1) coin += Math.round(g * (bo[0] - 1));   /* 🎉 加倍 多出來 的 不算 進 一天 最多 */
-      if (r2x > 1) coin += g * (r2x - 1);   /* 🪄 Review 2 ✖5：多出來 的 不算 進 一天 最多 */
+      if (r2x > 1) coin += xmc ? c * r2x - g : g * (r2x - 1);   /* 🎄 聖誕卡片：今天 金幣 已經 賺滿 也 照樣 給 5 倍（大家 規則 一樣）*/   /* 🪄 Review 2 ✖5：多出來 的 不算 進 一天 最多 */
     });
     var chests = 0; for (var w in wk) if (wk[w] >= RPC.chestDays) chests++;
     return { xp: xp, coin: coin + chests * RPC.chest, chests: chests, days: Object.keys(days).length, dd: days };
@@ -2379,7 +2385,7 @@ var SC = (function () {
     else if (k === 't') { var i = st.eq.t.indexOf(id); if (i >= 0) st.eq.t.splice(i, 1); else { st.eq.t.push(id); rpWear(st, id); } }
     else { if (k === 'p' && st.eq.p !== id) st.pt = now || 0; st.eq[k] = id; }
     return { st: st }; }
-  return { PTRE: PTRE, PTS: PTS, CLASSES: CLASSES, AFTER: AFTER, cname: cname, SEAT: SEAT, COLS: COLS, CI: CI, CAP: CAP, TOP: TOP, GMIN: GMIN, MT: MT, checkId: checkId, cat: cat, when: when, offF: offF, favg: favg, me: me, STAR: STAR, RPCHAL: RPCHAL, counts: counts, need: need, day: day, weekStart: weekStart,
+  return { PTRE: PTRE, PTS: PTS, CLASSES: CLASSES, AFTER: AFTER, cname: cname, SEAT: SEAT, COLS: COLS, CI: CI, CAP: CAP, TOP: TOP, GMIN: GMIN, MT: MT, checkId: checkId, cat: cat, when: when, offF: offF, xmOut: xmOut, favg: favg, me: me, STAR: STAR, RPCHAL: RPCHAL, counts: counts, need: need, day: day, weekStart: weekStart,
     AW: AW, care: care, CAREMAX: CAREMAX, s100: s100, xN: xN, hwFix: hwFix, SKRE: SKRE, fromRow: fromRow, toRow: toRow, clean: clean, pick: pick, students: students, rank: rank, classes: classes, clsAwards: clsAwards, secOf: secOf, questions: questions, gtop: gtop, view: view,
     lkClean: lkClean, lkSet: lkSet, lkAny: lkAny, lkFor: lkFor, LKRE: LKRE, lktClean: lktClean, lktSet: lktSet, lkNow: lkNow,
     tkClean: tkClean, tkFor: tkFor, tkDone: tkDone, tkLock: tkLock, TKGRACE: TKGRACE,
@@ -3879,10 +3885,12 @@ function draw(){
   /* 分頁上面的紅色數字：🔔 要關心 ＝ 🔴 幾個人（9 甲） */
   var red=ps.filter(function(p){return light(rowOf(p,{}))===0});$('#kbdg').hidden=!red.length;$('#kbdg').textContent=red.length;RED=red.map(function(p){return p.id}).sort();
   var h='';
-  document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z'||TAB==='j'||TAB==='d');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
-  if(TAB==='s')h=paneS();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneXC();else if(TAB==='j')h=paneJ();else if(TAB==='d')h=paneDR();else h=paneK(ps,S);
+  document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z'||TAB==='j'||TAB==='d'||TAB==='n');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
+  if(TAB==='s')h=paneS();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneXC();else if(TAB==='j')h=paneJ();else if(TAB==='d')h=paneDR();else if(TAB==='n')h=paneXM();else h=paneK(ps,S);
   $('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();
 }
+/* 2026-12-24 第一百四十六次（老師：老師看板 創建「聖誕卡片」專區）：畫面 ＝ xmas/teacher.html（同一個網站；姓名只從這一頁的 nm() 拿，不外傳）*/
+function paneXM(){return '<iframe id="xmfr" title="聖誕卡片專區" allow="autoplay" src="../xmas/teacher.html?c='+(F.cls||SC.CLASSES[F.g][0])+'" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:18px;background:#0b1534"></iframe>'}
 /* 2026-10-12 D6-A：只留 7 欄（其他點那個人看；Excel 照樣全部都有）。燈號：🔴 正確率不到 60 或太快亂按超過 3 成；🟡 正確率不到 80 或太快亂按超過 1 成；🟢 其他 */
 /* 老師 2026-10-15 D12 ⑥：「本班名次」改成「全年級名次」（正確率，同分比總分） */
 /* 老師 2026-10-17 C8 另 2(1)：〔姓名〕自己一欄，標題正下方就是姓名（靠左對齊）；(2) 班級數字每一班一個顏色（cidH） */

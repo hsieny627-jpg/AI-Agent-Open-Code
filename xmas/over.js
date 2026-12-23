@@ -91,6 +91,5 @@
   function inkN(st) { return (st || []).reduce(function (a, s) { return a + s[2].length / 2; }, 0); }
   function inkHead(L, st, u) { var k = 0; for (var i = 0; i < (st || []).length; i++) { var n = st[i][2].length / 2; if (k + n > u) return pt(L, st[i][2], Math.max(0, Math.floor(u - k)) * 2); k += n; } return null; }
   function fonts(cb) { var d = document.fonts, L = Object.keys(FF).map(function (k) { return FF[k][2] + ' 40px "' + FF[k][0] + '"'; }).concat(['700 20px Andika']); if (!d || !d.load) { setTimeout(cb, 300); return; } var done = 0; function f() { if (!done) { done = 1; cb(); } } Promise.all(L.map(function (q) { return d.load(q, 'Merry!').catch(function () {}); })).then(f, f); setTimeout(f, 4000); }
-  X.by2 = function (id) { for (var i = 0; i < X.S.length; i++) if (X.S[i].id === +id) return X.S[i]; return X.S[0]; };
   root.XO = { layout: layout, draw: draw, ink: ink, seg: seg, inkN: inkN, inkHead: inkHead, toB: toB, frB: frB, deco: deco, stamp: stamp, fonts: fonts, PEN: PEN, FF: FF, rr: rr, onimg: function (f) { ONIMG = f; }, img: img };
 })(window);

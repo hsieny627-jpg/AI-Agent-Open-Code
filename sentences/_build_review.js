@@ -70,6 +70,9 @@ h2 span{display:inline-flex;align-items:center;justify-content:center;width:1.5e
 #gospl{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#3A1E00;background:linear-gradient(135deg,#FFF1C4,#FFC94A 55%,#FF9E2C);border:4px solid #FFF8E6;box-shadow:0 10px 28px #0009}#gospl .g5i{font-size:clamp(40px,6vh,56px)}#gospl .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#gospl b{font-size:clamp(28px,4.2vh,40px)}#gospl em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#6A3B00}#gospl .g5go{margin-left:auto;font-size:36px}
 #gol34{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#06301B;background:linear-gradient(135deg,#C8FFD9,#5BE38C 55%,#22C77E);border:4px solid #EFFFF4;box-shadow:0 10px 28px #0009}
 #gol34 .g5i{font-size:clamp(40px,6vh,56px)}#gol34 .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#gol34 b{font-size:clamp(28px,4.2vh,40px)}#gol34 em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#0E5A33}#gol34 .g5go{margin-left:auto;font-size:clamp(34px,5vh,48px)}
+/* 🎄 2026-12-24 第一百四十六次：聖誕卡片（12/31 23:59 以後自己收起來）*/
+#goxm{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:104px;border-radius:24px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#D7263D,#8E1330 55%,#0F6B3F);border:4px solid #FFD97A;box-shadow:0 10px 28px #0009;overflow:hidden}
+#goxm[hidden]{display:none}#goxm .g5i{font-size:clamp(42px,6.4vh,60px)}#goxm .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#goxm b{font-size:clamp(28px,4.2vh,40px)}#goxm em{font-style:normal;font-weight:800;font-size:clamp(20px,2.8vh,26px);color:#FFE9A8}#goxm .g5go{margin-left:auto;font-size:clamp(34px,5vh,48px)}
 #gol3b{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:1000px;margin:6px 0 10px;padding:14px 20px;min-height:96px;border-radius:24px;text-decoration:none;color:#06301B;background:linear-gradient(135deg,#C8FFD9,#5BE38C 55%,#22C77E);border:4px solid #EFFFF4;box-shadow:0 10px 28px #0009}
 #gostar,#goeff{display:inline-flex;align-items:center;gap:10px;min-height:60px;margin:0 0 10px;padding:6px 22px;border-radius:20px;text-decoration:none;font-weight:800;font-size:clamp(22px,3vh,28px);color:#FFF8E1;background:linear-gradient(135deg,#3A2A8C,#6A4BD6);border:3px solid #FFE08A}
 #gol3b .g5i{font-size:clamp(40px,6vh,56px)}#gol3b .g5x{display:flex;flex-direction:column;gap:4px;min-width:0}#gol3b b{font-size:clamp(28px,4.2vh,40px)}#gol3b em{font-style:normal;font-weight:700;font-size:clamp(20px,2.8vh,26px);color:#0E5A33}#gol3b .g5go{margin-left:auto;font-size:clamp(34px,5vh,48px)}
@@ -98,6 +101,11 @@ h2 span{display:inline-flex;align-items:center;justify-content:center;width:1.5e
 </style></head><body>
 ${require('../score/_client.js').home(S.out === 'g3-review' ? 3 : 4, '../', 'home', true)}
 <h1>🏠 ${S.g}</h1>
+<!-- 2026-12-24 第一百四十六次（老師：回家可以做聖誕卡片給家人；12/31 23:59 以前、非上課時間完成一份用心的作品 ＝ ⭐✖5 🪙✖5）：xmas/ -->
+<a id="goxm" href="../xmas/index.html?home=${S.out === 'g3-review' ? 3 : 4}"><span class="g5i">🎄</span><span class="g5x"><b>聖誕卡片　送給家人</b><em>⭐ ✖5　🪙 ✖5｜到 12月31日 晚上11:59</em></span><span class="g5go">▶</span></a>
+<script>if(Date.now()>Date.UTC(2026,11,31,15,59,59))document.getElementById('goxm').hidden=true;
+/* 從聖誕卡片按〔去登入〕過來 ＝ 直接打開登入，登入好了自己回去做卡片 */
+if(location.hash==='#xmlogin')window.addEventListener('load',function(){setTimeout(function(){if(typeof scLogin==='function'&&typeof SCON!=='undefined'&&SCON)scLogin(function(){location.href=document.getElementById('goxm').getAttribute('href')})},300)})</script>
 <!-- 2026-10-31 第三十五次 第 9 點：最上面 一顆 大按鈕〔🏠 25題闖關〕＋請優先完成＋11/1 23:59 以前 加倍（過了 自己 收起來，按鈕 留著）-->
 <!-- 2026-11-01 第三十八次 ①：大按鈕＋「請優先完成這一個任務！」留著，加 大字 期限；11/5（四）00:00 起 按鈕、期限 都 收起來（class c25，score/_c25.js 用 網頁 伺服器 時間）-->
 ${require('../score/_c25.js').hideLinks()}

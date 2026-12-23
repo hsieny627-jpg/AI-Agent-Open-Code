@@ -3,7 +3,7 @@
 (function (root) {
   var X = root.XD, O = root.XO, NS = root.XS; function $(s, e) { return (e || document).querySelector(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function tk(w, c) { return '<span class="tks ' + (c || '') + '">' + w.map(function (q) { var d = q[0].replace(/[.,!?]+$/, ''), nm = q[2]; return '<span class="tk"' + (nm ? '' : ' data-w="' + esc(d) + '" data-zh="' + esc(q[1]) + '"') + '><b>' + esc(q[0]) + '</b><i>' + (esc(q[1]) || '&nbsp;') + '</i></span>'; }).join(' ') + '</span>'; }
+  function tk(w, c) { return '<span class="tks ' + (c || '') + '">' + w.map(function (q) { var d = q[0].replace(/[.,!?]+$/, ''), nm = q[2]; return '<span class="tk' + (d.length > 10 && d.indexOf(' ') < 0 ? ' tlw' : '') + '"' + (nm ? '' : ' data-w="' + esc(d) + '" data-zh="' + esc(q[1]) + '"') + '><b>' + esc(q[0]) + '</b><i>' + (esc(q[1]) || '&nbsp;') + '</i></span>'; }).join(' ') + '</span>'; }
   function en(w) { return w.map(function (q) { return q[0]; }).join(' '); }
   /* 唸一句，唸到哪一個字，那個字就亮 */
   function say(host, w, end, rate) { var t = host && host.querySelectorAll('.tk'); return NS.say(en(w), { rate: rate, words: w.map(function (q) { return q[0]; }), on: function (i) { if (t) for (var k = 0; k < t.length; k++) t[k].classList.toggle('on', k === i); }, end: function (e) { if (t) for (var k = 0; k < t.length; k++) t[k].classList.remove('on'); if (end) end(e); } }); }

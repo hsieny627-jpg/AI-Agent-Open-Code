@@ -294,6 +294,13 @@ Object.keys(BANK).forEach(k => { const b = BANK[k]; if (!b.mem && !b.nq) ok(b.qs
   eq([xs.acc, xs.s, xs.prog, xs.sec], [null, null, null, 0], '只聽字卡：沒有正確率、總分、進步，也不加練習時間');
   ok(SC.toRow(R2[0])[SC.CI['題數']] === '' && SC.toRow(R2[0])[SC.CI['玩法']] === '聽完字卡' && SC.fromRow(SC.toRow(R2[0])).m === 'l', '試算表：玩法「聽完字卡」、題數空白、讀回來還是 l');
 }
+/* 🎄 聖誕卡片（2026-12-24 第一百四十六次）：非上課、12/31 23:59 以前、每人前 3 張 ＝ ✖5；教室（xm-live）、上課時間、過期 ＝ ✖1；今天金幣賺滿也照給 */
+{ const TP = (m, d, h, i) => Date.UTC(m === 1 ? 2027 : 2026, m - 1, d, h - 8, i || 0), xm = (k, t, u) => SC.clean({ id: '30412', set: 'g3gm_xm-' + k, m: 'g', qs: Array.from({ length: 20 }, (_, i) => [i < 18 ? 1 : 0, i < 18 ? 0 : 1, 5, 0, .5, i]), t, u, lv: k === 'live' ? 1 : 0 }, t + 6e4), E = L => { const e = SC.rpEarn(L); return [e.xp, e.coin]; };
+  const one = E([xm('card', TP(12, 24, 9, 30), 'a')]), out = E([xm('card', TP(12, 24, 20), 'a')]);
+  eq(one, E([xm('live', TP(12, 24, 9, 30), 'a')]), '聖誕卡片：上課時間做 ＝ 跟教室現場一樣 ✖1'); eq(out[0] > one[0] && out[1] === one[1] * 5, true, '聖誕卡片：放學做 ＝ 金幣 ✖5 ' + one + ' ➜ ' + out);
+  eq(E([xm('card', TP(12, 25, 9, 30), 'a')]), out, '聖誕卡片：12/25 放假早上 ＝ ✖5'); eq(E([xm('card', TP(12, 31, 23, 59), 'a')]), out, '聖誕卡片：12/31 23:59 ＝ ✖5'); eq(E([xm('card', TP(1, 1, 0, 1), 'a')]), one, '聖誕卡片：1/1 00:01 ＝ 沒有 ✖5');
+  const L4 = [1, 2, 3, 4].map(k => xm('card', TP(12, 24, 17 + k), 'k' + k)), L3 = L4.slice(0, 3); eq(E(L4)[1] - E(L3)[1] <= one[1] && E(L3)[1] === out[1] * 3, true, '聖誕卡片：只有前 3 張 ✖5 ' + E(L3) + ' ' + E(L4));
+  eq([SC.xmOut(TP(12, 29, 16, 30), '400'), SC.xmOut(TP(12, 29, 16, 30), '304')], [false, true], '課後班 400 星期二 16:30 ＝ 在學校'); }
 /* 🦸 角色（2026-10-17 第八次）：經驗值、金幣從紀錄算；免費第一個 ★1；金幣不夠、等級不夠買不到；換裝；伺服器 */
 { const D = 864e5, T0 = Date.parse('2026-10-19T02:00:00Z');   /* 星期一 10:00 台灣 */
   const q = (set, t, u, oks, fast) => SC.clean({ id: '30412', set, m: 'q', qs: [0, 1, 2, 3, 4].map(i => [i < oks ? 1 : 0, i < oks ? 0 : 1, 5, fast ? 1 : 0, .5, i]), t, u }, t + 6e4);

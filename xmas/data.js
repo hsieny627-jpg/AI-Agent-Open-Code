@@ -168,5 +168,11 @@
   X.CLS = { 3: ['304', '307', '311'], 4: ['402', '406', '409', '410', '400'] };
   X.en = function (s) { return s.w.map(function (p) { return p[0]; }).join(' '); };
   X.by = function (L, k) { for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i]; return null; };
+  X.by2 = function (id) { for (var i = 0; i < X.S.length; i++) if (X.S[i].id === +id) return X.S[i]; return X.S[0]; };
+  /* ── 用心完成的作品（老師 2026-12-24：每人最多 3 張、隨便做的不算、事先講清楚）──
+   * 6 個 ✔ 都有 ＝ 1 張完成的作品。門檻改這裡：REC 錄音 AI 分數、TRY 認真錄幾次也算、SEC 用心做幾秒、MAX 最多幾張、DEC 裝飾幾個、INK 光之筆幾個點
+   * END ＝ 非上課時間 ✖5 到什麼時候（台灣 2026-12-31 23:59）；HOL ＝ 平日放假的日子（整天都算非上課）*/
+  X.WK = { MAX: 3, REC: 70, TRY: 3, SEC: 180, DEC: 3, INK: 20, END: Date.UTC(2026, 11, 31, 15, 59, 59), X: 5, HOL: ['2026-12-25', '2027-01-01'] };
+  X.CK = [['ty', '❤', '心裡的話', '選 1 句「他為你做過什麼」', 1], ['d', '🎀', '3 個裝飾', '放 3 個以上的裝飾', 3], ['dr', '✍️', '光之筆', '自己畫一畫，或寫一個字', 4], ['cp', '🎟', '承諾券', '選一張「我可以為你做的事」', 4], ['rec', '🎤', '錄音', '唸對祝福句（可以一直重錄）', 5], ['sec', '⏱', '用心 3 分鐘', '慢慢做，做滿 3 分鐘', 3]];
   if (typeof module !== 'undefined' && module.exports) module.exports = X; else root.XD = X;
 })(this);
