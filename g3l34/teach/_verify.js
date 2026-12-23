@@ -168,7 +168,7 @@ const measure = () => {
       await p.evaluate(d => setDeck(d[0], d[1]), d); await p.waitForTimeout(100);
       const N = await p.evaluate(() => CARDS.length);
       for (let k = 0; k < N; k++) {
-        await p.evaluate(k => { stopPlay(); sayStop(); i = k; draw(0); allNow(); }, k); await p.waitForTimeout(180);
+        await p.evaluate(k => { stopPlay(); sayStop(); i = k; draw(0); allNow(); if (window.B146) B146.clr(1); }, k); await p.waitForTimeout(180);
         await p.evaluate(() => { [].forEach.call(document.querySelectorAll('#cardIn .spk,#cardIn .lit'), x => x.classList.remove('spk', 'lit')); });
         await p.waitForTimeout(60);
         const o = await p.evaluate(measure); acts += 12;

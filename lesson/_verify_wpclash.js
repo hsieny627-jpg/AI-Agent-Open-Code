@@ -7,7 +7,7 @@ const REF = path.join(__dirname, '_wpclash_ref.html');
 fs.writeFileSync(REF, '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#0B1020}' + WP.CSS + '</style></head><body>' + WP.html('../phonics/au/') + '</body></html>');
 const list = cp.execSync("grep -rl --include=*.html '#wpop' . ", { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(f => f && !/_wpclash_ref|^\.\/listen\//.test(f)).sort();
 const by = {}; list.forEach(f => { const d = path.dirname(f); (by[d] = by[d] || []).push(f); });
-let pages = []; Object.keys(by).forEach(d => { pages = pages.concat(process.env.ALL || by[d].length <= 8 ? by[d] : by[d].slice(0, 2)); });
+let pages = process.argv.slice(2).map(f => './' + f); if (!pages.length) Object.keys(by).forEach(d => { pages = pages.concat(process.env.ALL || by[d].length <= 8 ? by[d] : by[d].slice(0, 2)); });
 /* 只 比「不會 繼承」而且 跟 字 的 大小 無關 的 樣式（繼承 來 的 字 顏色、置中、em 換算 的 px 每 個 網站 本來 就 不同，不是 撞名）*/
 const PROPS = ['backgroundImage', 'backgroundColor', 'display', 'flexDirection', 'flexWrap', 'position', 'borderTopStyle', 'animationName', 'float', 'textDecorationLine', 'gridAutoFlow', 'alignItems', 'justifyContent', 'boxShadowOn', 'overflowX'];
 const snap = PR => { const o = document.getElementById('wpop'), out = {}; if (!o) return null;

@@ -1,0 +1,2 @@
+/* 由 tools/audio_pack.js 產生，不要手改。鑰匙 ➜ [檔名, 秒數] */
+window.BEA={"emma is happy.":["02563b2b3a8e.mp3",0.998],"he is happy.":["01c8784e3aa3.mp3",0.859],"i am happy.":["023206abd425.mp3",0.768],"it is happy.":["3d0e15f0d670.mp3",0.869],"ken and emma are happy.":["729771f8fc19.mp3",1.347],"ken is happy.":["f85b0af77f2e.mp3",0.938],"she is happy.":["24c181eaf5a5.mp3",0.935],"they are happy.":["ddfec88b823c.mp3",0.924],"we are happy.":["040af1a48f10.mp3",0.871],"you are happy.":["71a0da3b8dc7.mp3",0.859]};

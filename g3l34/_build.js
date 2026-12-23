@@ -133,4 +133,6 @@ const r = L.out({ dir: __dirname, title: '三年級 第三、四課 We Can Help'
     note: '老師 依 課本、上課 PPT 設計 的 練習。每 個 英文 字 下面：雙語 注音（子音 藍、母音 紅、不 發音 灰、唸 字母 名字 黃底）＋中文；點 一個 字 ＝ 再 聽 一次。',
     trail: ['💪', '📏', '😊', '😢', '😠', '😴', '🙋', '⭐'] },
   scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
+/* 2026-12-24 第一百四十六次 老師第 7 點：學生大廳多一顆〔🏰 三國的秘密〕（be.html）*/
+{ const fs = require('fs'), f = require('path').join(__dirname, 'index.html'), h = fs.readFileSync(f, 'utf8'), k = '<button class="big b4" id="goR" hidden></button>'; if (h.indexOf(k) < 0) throw new Error('大廳找不到放按鈕的地方'); fs.writeFileSync(f, h.replace(k, '<button class="big b2" id="goBE" onclick="location.href=\'be.html\'">🏰 三國的秘密：am・is・are<small>自己發現秘密・秒懂表格・圖表</small></button>\n  ' + k)); }
 console.log('g3l34 ok：動畫 ' + S.length + ' 頁（學生 版 ' + STU.length + ' 頁）、題庫 ' + Object.keys(Q).map(k => k + ' ' + Q[k].length).join('、') + '、語音 ' + r.say + ' 句');

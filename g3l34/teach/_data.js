@@ -52,9 +52,12 @@ var S = function (k, en, o) { return t(en || k, (o && o.zh) || SZ1[k], SIC[k], O
 var IS = function (o) { return t('is', '是', ICON.is, o); };
 var AM = function (o) { return t('am', '是', ICON.is, o); };
 var ARE = function (o) { return t('are', '是', ICON.is, o); };
-var S_ = function () { return t("'s", '是', ICON.is, { tight: 1 }); };
-var M_ = function () { return t("'m", '是', ICON.is, { tight: 1 }); };
-var RE_ = function () { return t("'re", '是', ICON.is, { tight: 1 }); };
+var S_ = function (o) { return t("'s", '是', ICON.is, Object.assign({ tight: 1 }, o || {})); };
+var M_ = function (o) { return t("'m", '是', ICON.is, Object.assign({ tight: 1 }, o || {})); };
+var RE_ = function (o) { return t("'re", '是', ICON.is, Object.assign({ tight: 1 }, o || {})); };
+/* 第一百四十六次 第 6 點：#t2 縮寫 的「是」三種 底色（’m 黃、’s 綠、’re 紅；class 在 _be146.js）*/
+var M3 = function () { return M_({ hl: 'b1' }); }, S3 = function () { return S_({ hl: 'b2' }); }, RE3 = function () { return RE_({ hl: 'b3' }); };
+var CAP = function (k) { return k.charAt(0).toUpperCase() + k.slice(1); };
 var ONE = function (tk, kind) { return { type: 'sent', one: 1, tk: tk, kind: kind }; };
 
 /* ── 形容詞（課本 Lesson 3／4 Words；中文 照 課本）＋ 這一句 用 的 圖 ── */
@@ -72,23 +75,27 @@ var SLOW = function (a, b, use) { return sc({ at: '⚡ 說快一點', bg: '💨'
 
 /* ════════ 分頁 1 主詞（老師 Word 主詞 表）════════ */
 var ORD = ['I', 'he', 'she', 'it', 'you', 'we', 'they'];
-var T_SUBJ = { type: 'focus', eqRow: 1, left: 1, kind: '主詞 表', title: '誰？（主詞）', note: '🟡 am 國：I　　🟢 is 國：he she it　　🩷 are 國：you we they',
-  rows: ORD.map(function (k) { return [k, SZ[k], SIC[k], undefined, HL[k]]; }) };
-var TAB1 = ORD.map(function (k) { return ONE([t(k, SZ[k], SIC[k], { hl: HL[k] })], '主詞'); }).concat([T_SUBJ]);
+var T_SUBJ = { type: 'focus', eqRow: 1, left: 1, kind: '主詞 表', title: '誰？（主詞）', note: '🟡 am 國：I　　🟢 is 國：He She It　　🩷 are 國：You We They',
+  rows: ORD.map(function (k) { return [CAP(k), SZ[k], SIC[k], undefined, HL[k]]; }) };
+var TAB1 = ORD.map(function (k) { return ONE([t(CAP(k), SZ[k], SIC[k], { hl: HL[k] })], '主詞'); }).concat([T_SUBJ]);
 
 /* ════════ 分頁 2 主詞＋是（am／is／are）════════ */
 var BE = { I: 'am', he: 'is', she: 'is', it: 'is', you: 'are', we: 'are', they: 'are' };
 var BZ = { I: '我 是', he: '他 是', she: '她 是', it: '它 是', you: '你 是；你們 是', we: '我們 是', they: '他們 是' };
-var T_BE = { type: 'focus', eqRow: 1, left: 1, kind: '主詞＋是 表', title: '誰 配 哪 一個「是」？（同 顏色 ＝ 一起 用）',
-  rows: ORD.map(function (k) { return [k + ' ' + BE[k], BZ[k], SIC[k], undefined, HL[BE[k]]]; }) };
 /* 比較 卡（compare.html 的 樣子）：同 一個「是」的 放 一起；主詞 和 是 都 上 Word 的 顏色 */
 var SB = function (k) { var en = k === 'I' ? 'I' : k.charAt(0).toUpperCase() + k.slice(1); return kw(S(k, en)); };
 var BEv = function (k) { return t(BE[k], '是', ICON.is, { hl: HL[BE[k]], kw: 1 }); };
+/* 第一百四十六次 第 5 點：每 一個 英文 字 正下方 ＝ 它 的 中文；三欄 ＝ 三國；〔🎨 三國底色〕按 下去 才 有 顏色（_be146.js）*/
+var B3 = { am: 'b1', is: 'b2', are: 'b3' };
+var T_BE = { type: 'cmp', be3: 1, kind: '主詞＋是 表', title: '誰 配 哪 一個「是」？',
+  rows: ORD.map(function (k) { return [kw(S(k, CAP(k), { zh: SZ[k] })), t(BE[k], '是', ICON.is, { hl: B3[BE[k]], kw: 1 })]; }) };
+/* 第 7 點：🏰 三國的秘密（基礎 ＝ am／is／are；進階 ＝ ’m／’s／’re）➜ ../be.html */
+var B7 = function (adv) { return { type: 'show', fn: 'be7', adv: adv, kind: adv ? '🏰 三國的秘密（進階）' : '🏰 三國的秘密（基礎）', lines: [] }; };
 var CMPBE = [['I'], ['he', 'she', 'it'], ['you', 'we', 'they']].map(function (g) {
   return { type: 'cmp', title: g.join(' ／ ') + ' ➜ ' + BE[g[0]], rows: g.map(function (k) { return [SB(k), BEv(k), BL(), DOT()]; }) };
 });
 var TAB2 = [ONE([t('am', '是', ICON.is, { hl: HL.am })], 'be 動詞（是）'), ONE([t('is', '是', ICON.is, { hl: HL.is })], 'be 動詞（是）'),
-  ONE([t('are', '是', ICON.is, { hl: HL.are })], 'be 動詞（是）'), T_BE].concat(CMPBE);
+  ONE([t('are', '是', ICON.is, { hl: HL.are })], 'be 動詞（是）'), B7(0), T_BE].concat(CMPBE);
 
 /* ════════ 分頁 3 縮寫 等式（compare.html／contract.html 的 縮寫 變身：I am ______. ➜ I’m ______.，兩行、＝ 在 下一行 左邊）════════ */
 var mor = function (S0, be, ri, tail, end, use) {
@@ -96,22 +103,25 @@ var mor = function (S0, be, ri, tail, end, use) {
   return { type: 'morph', rows: 1, a: a, b: b, scene: SLOW(a[0].en + ' ' + a[1].en, a[0].en + '’' + tail().en.slice(1), use) };
 };
 var CON = [
-  mor(function () { return S('I'); }, AM, 'a', M_, DOT, 'am 的 a 不見了 ➜ 換成 ’'),
-  mor(function () { return S('you', 'You'); }, ARE, 'a', RE_, DOT, 'are 的 a 不見了 ➜ 換成 ’'),
-  mor(function () { return S('he', 'He'); }, IS, 'i', S_, DOT, 'is 的 i 不見了 ➜ 換成 ’'),
-  mor(function () { return S('she', 'She'); }, IS, 'i', S_, DOT, 'is 的 i 不見了 ➜ 換成 ’'),
-  mor(function () { return S('it', 'It'); }, IS, 'i', S_, DOT, 'is 的 i 不見了 ➜ 換成 ’'),
-  mor(function () { return S('we', 'We'); }, ARE, 'a', RE_, DOT, 'are 的 a 不見了 ➜ 換成 ’'),
-  mor(function () { return S('they', 'They'); }, ARE, 'a', RE_, DOT, 'are 的 a 不見了 ➜ 換成 ’'),
-  mor(function () { return t('What', '什麼', ICON.what); }, IS, 'i', S_, Q, 'is 的 i 不見了 ➜ 換成 ’（第一課 What’s your name?）')
+  mor(function () { return S('I'); }, AM, 'a', M3, DOT, 'am 的 a 不見了 ➜ 換成 ’'),
+  mor(function () { return S('you', 'You'); }, ARE, 'a', RE3, DOT, 'are 的 a 不見了 ➜ 換成 ’'),
+  mor(function () { return S('he', 'He'); }, IS, 'i', S3, DOT, 'is 的 i 不見了 ➜ 換成 ’'),
+  mor(function () { return S('she', 'She'); }, IS, 'i', S3, DOT, 'is 的 i 不見了 ➜ 換成 ’'),
+  mor(function () { return S('it', 'It'); }, IS, 'i', S3, DOT, 'is 的 i 不見了 ➜ 換成 ’'),
+  mor(function () { return S('we', 'We'); }, ARE, 'a', RE3, DOT, 'are 的 a 不見了 ➜ 換成 ’'),
+  mor(function () { return S('they', 'They'); }, ARE, 'a', RE3, DOT, 'are 的 a 不見了 ➜ 換成 ’'),
+  mor(function () { return t('What', '什麼', ICON.what); }, IS, 'i', S3, Q, 'is 的 i 不見了 ➜ 換成 ’（第一課 What’s your name?）')
 ];
 var CMPC = [
   { type: 'cmp', title: 'I’m ／ You’re ／ He’s ／ She’s',
-    rows: [[kw(S('I')), kw(M_()), BL(), DOT()], [kw(S('you', 'You')), kw(RE_()), BL(), DOT()], [kw(S('he', 'He')), kw(S_()), BL(), DOT()], [kw(S('she', 'She')), kw(S_()), BL(), DOT()]] },
+    rows: [[kw(S('I')), kw(M3()), BL(), DOT()], [kw(S('you', 'You')), kw(RE3()), BL(), DOT()], [kw(S('he', 'He')), kw(S3()), BL(), DOT()], [kw(S('she', 'She')), kw(S3()), BL(), DOT()]] },
   { type: 'cmp', title: 'It’s ／ We’re ／ They’re',
-    rows: [[kw(S('it', 'It')), kw(S_()), BL(), DOT()], [kw(S('we', 'We')), kw(RE_()), BL(), DOT()], [kw(S('they', 'They')), kw(RE_()), BL(), DOT()]] }
+    rows: [[kw(S('it', 'It')), kw(S3()), BL(), DOT()], [kw(S('we', 'We')), kw(RE3()), BL(), DOT()], [kw(S('they', 'They')), kw(RE3()), BL(), DOT()]] }
 ];
-var TAB3 = CON.concat(CMPC);
+/* 三國的縮寫 表（跟 第 5 點 同 一種 版面）*/
+var T_BE3 = { type: 'cmp', be3: 1, tw: 1, kind: '三國的縮寫 表', title: '三國的縮寫',
+  rows: ORD.map(function (k) { return [kw(S(k, CAP(k))), kw({ I: M3, he: S3, she: S3, it: S3 }[k] ? { I: M3, he: S3, she: S3, it: S3 }[k]() : RE3())]; }) };
+var TAB3 = CON.concat([B7(1), T_BE3], CMPC);
 
 /* ════════ 分頁 4 第三課 直述句（I’m short.／You’re tall.／He’s strong.／She’s thin.）════════
    每 一句：整句（I am short.）➜ 縮寫 變身 獨立 一頁（I am short. ➜ I’m short.，兩行、＝ 在 下一行 左邊、a／i 和 ’ 紅色）➜ 縮寫 句（I’m short.）*/
@@ -284,7 +294,8 @@ var GX = require('../../lesson/_gx.js');
 /* 第七十六次（老師 回答 第七十五次 第 2 題 A）：〔⬅ 回到 上一頁〕＝ 回到 上一張 字卡（跟 左邊 ◀ 一樣，可以 跨 分頁）；放 在〔⬅ 第三、四課 大廳〕左邊。只 三年級 這一頁 */
 var BACKJS = '<script>(function(){var b=document.getElementById("pgBack"),p=document.getElementById("prev");if(!b||!p)return;b.onclick=function(){if(!p.disabled)p.click()};function s(){b.disabled=p.disabled}s();if(window.MutationObserver)new MutationObserver(s).observe(p,{attributes:true})})()</script>';
 var WP = require('../../lesson/_wpop.js');   /* 第七十七次 老師：秒懂 頁 也 放 三年級 老師 版 */
-var FIX3 = mkFix(CZ.HTML + H2JS + H3JS + GX.html({}) + BACKJS + WP.html('../../phonics/au/'));
+var B146 = require('./_be146.js');   /* 第一百四十六次 第 4～7 點 */
+var FIX3 = mkFix(CZ.HTML + H2JS + H3JS + GX.html({}) + B146.HTML + BACKJS + WP.html('../../phonics/au/'));
 var FIX = function (h) { h = FIX3(h); var a = '<a href="../index.html">⬅ 第三、四課 大廳</a>'; if (h.split(a).length !== 2) throw new Error('老師 上課 版：找不到 大廳 按鈕'); return h.replace(a, '<button id="pgBack">⬅ 回到 上一頁</button>\n ' + a); };
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '三年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
 
@@ -331,7 +342,7 @@ var CSS = G3.CSS + ART.CSS +
   /* 1(5)：一個 字 一張 的 單字 卡，注音 方塊 不 用 那麼 大 */
   '#card.one .zqz{font-size:.3em}';
 CSS += T75.CSS + '#card.no-en .tk.tight .zh{width:auto!important;display:block!important}';
-var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS + GX.CSS + '#pgBack:disabled{opacity:.35}' + WP.CSS;
+var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS + GX.CSS + '#pgBack:disabled{opacity:.35}' + WP.CSS + B146.CSS;
 
 /* 量測、語音 收集 用：全部 的 卡 */
 var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7);
