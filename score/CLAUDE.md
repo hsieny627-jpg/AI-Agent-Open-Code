@@ -1,5 +1,10 @@
 # 成績紀錄（score/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-24 第一百四十六次：🎄 聖誕卡片（**要重新部署一次** https://hsieny627-jpg.github.io/AI-Agent-Open-Code/score/update.html ）
+- `_calc.js`：`XMEND`（台灣 12/31 23:59:59）、`XMHOL`（12/25、1/1，AI 的判斷）、`XMMAX` 3、`xmOut(t,班)`；`rpEarn`：`g年級gm_xm-card` 非上課、每人前 3 張 ＝ 經驗值、金幣 ✖5（今天金幣賺滿也照給）；`xm-live`（教室沒密碼）＝ ✖1。固定檢查在 `_test.js`「🎄 聖誕卡片」。
+- `_teacher.js`：分頁〔🎄 聖誕卡片〕（`TAB==='n'` ➜ `paneXM()` ＝ iframe `../xmas/teacher.html?c=班`）。量測 `node xmas/_verify_e.js a`。規格 `xmas/CLAUDE.md`。
+- ⚠ 改之前就失敗的舊檢查（不是這次造成）：`_verify_login.js` 21 項（〔先 登入〕太下面）、`_verify_g3c.js` 6 項、`_verify_128d.js` 3 項（按鈕 54px）、`ONLY=teacher _verify.js` 卡在〔❓〕（預設分頁換成「找 成績」以後大數字收起來了）。
+
 ## 2026-12-23 第一百四十五次：錯題標記小修（不用重新部署）
 - `_kw.js`：片語一格（the living room）裡每一個字都算，不會誤標；`_why3.js`：兩個金色字中間留空，不疊在一起；`_wrev.js` `cssFrom` 第 3 個參數 ＝ 換前面的選擇器。
 - `_bank.js` 多 `g3gm_lm-f`、`g4gm_lm-f`（等人小遊戲的期末題）。`_calc.js`、`_server.js` 沒有改。
