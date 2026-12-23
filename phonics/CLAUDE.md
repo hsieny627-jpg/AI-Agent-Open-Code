@@ -3,6 +3,26 @@
 > **2026-12-17 第一百二十四次：🎧 一回 做完 的 錯題：每 一題 正確 答案 聽 3 次（●●●）才 解鎖〔再 一次〕**——`_games.js`、`_map_games.js` 結束頁 錯題（原本 聽 1 次 ➜ 3 次）。共用 `score/_l3.js`，規格＋量測 ＝ `score/CLAUDE.md` 最上面「第一百二十四次」。
 
 
+## 2026-12-24 第一百四十六次（先讀）：🤖 從 CVC 到課本單字（go.html）＋🚀 一條路（map.html#ani）
+老師原文 `vs/2026-12-24_第一百四十六次_老師原文和清單.md` 第 1、2、3 點。https://hsieny627-jpg.github.io/AI-Agent-Open-Code/phonics/go.html （`#secret` 拼音的秘密、`#s5` 直接到第 5 步、`#lab` 結構基礎、`#lab2` 結構進階、`#g3` `#g4` 25 題）
+| 項目 | 做法 |
+|---|---|
+| 檔案 | `_go_build.js`（資料：字、中文、聲音、聽音選項 AIM、加哪一塊 GROW、切在哪裡 CUT）＋`go.src.html`（版面）＋`go.js`（全部邏輯）＋`go3d.js`（3D 機甲，three.js ＝ `../xmas/lib/three.min.js`）➜ `node phonics/_go_build.js` ➜ `go.html`＋`_go_ord.json`（第幾題的順序，**只可以接在後面**） |
+| 比喻（跟 🙂❤🦶 一樣） | 頭 ＝ 開頭子音（藍）、心 ＝ 母音（紅）、腳 ＝ 結尾子音（綠）；沒有心 ＝ 機甲不會動；長的字 ＝ 兩台合體（bed＋room） |
+| 🎬 拼音的秘密 11 頁 | ㄇㄧ ➜ me（聲音一樣，只是換符號）、只換頭 he she we be、頭心腳、26 個字母 5 個母音、沒有母音唸得出來嗎（自己猜）、加一隻腳、換零件、跟我有什麼關係（bus hot map bug）、長的字切兩台、小測驗、記住這一張；⏸ 🔁 🐢 上一步都有 |
+| 8 種玩法 | heart 找心、kind 哪一種機甲、zy 注音換英文（拖）、build 聽音拖字母（可互相交換 ＝ 🔒 7）、slash 手指一劃切兩台、grow 加一塊進化、aim 聽音打中、two 兩台合體；⏱ 限時、🔥 3 連 ✖1.5、👾 魔王 ✖2；答錯 ＝ 綠底「關鍵在這裡」＋每個音唸；結束錯題聽 3 次 |
+| 切音節 | 老師的切法 ha·ppy；字典切法（hap·py、kitch·en、din·ing、liv·ing、rab·bit）也算對（`CUT2`） |
+| 第 2 次以後 | 10 題，先出上次錯的 5 題（`score/_round.js`） |
+| 鎧甲 | 累積答對 0／15／40／80／130／200 題換外觀（只存這台平板） |
+| 成績 | `g年級gm_ph-gl1 gl2 gw3 gw4`；老師看板題庫 `score/_bank.js`。不用重新部署 |
+| ⚡ 現場任務 | set `go`，`cfg.pk` ＝ l1 l2 g3 g4（`live/_cr_host.js` `goBox`） |
+| ⚔️ 左右對戰 | `phgob phgoa phgo3 phgo4`（`vs/_more.js` `goTopics`） |
+| 新聲音 | `au/go_sunset catfish bathtub laptop backpack cobweb`（電腦聽寫對才用） |
+| 🚀 一條路 | `_map_road.js`（接進 `_map.js` 最後的 `/*__ROAD__*/`）：map.html#ani 一打開 ＝ 7 站 56 部動畫（31 段＋課本字 25 個），點一下馬上播、▶ 連播、下一個；〔📑 全部 35 段〕＝ 原本的目次。課本字動畫網址 `#chain=字` 照舊。舊量測開 `__PHFAST` ＝ 直接看原本 35 段；`__ROAD=1` ＝ 量一條路 |
+| 修好的舊錯 | 第 6 段「子音和母音是什麼」平常看永遠不會出現最後的重點和〔隨堂測驗〕（測試開關把它蓋住了，`cvPlay`） |
+⚠ `node phonics/_verify_57.js`（舊量測）在第一百四十六次**之前**就有 442 個失敗（1024×768；大多是「sd、sc 按鈕字太小」和舊的分數格式），這次改完 440 個、種類一樣 ＝ 不是新壞的，還沒更新那支量測。
+量測：`node phonics/_verify_go.js [ipadL ipadP phone tv] [live] [3d]`、`node phonics/_verify_road.js`、`VSONLY=phgo node vs/_verify.js`、`node live/_verify_73.js`（整條流程）、`PG=phonics/go node live/_verify_end.js`（結束鎖）。
+
 ## 2026-12-23 第一百四十五次（先讀）：🎤 字母的聲音 錄音任務（b p s m）＝ **預覽頁，還沒放進網站**
 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-23_SND/ （`snd.js` 分析：`SND.ana`、`SND.judge` ＝ 是這個聲音／喉嚨震動／後面沒有ㄜ／長短；`_calib.js` 量準不準 ➜ `calib.js`；`app.js` 學生、老師看板、全班進行、準不準四頁）。量測 `node listen/2026-12-23_SND/_verify.js`（144 項）。
 - 錄音一定關掉降噪和自動音量（不然 s、p 會被平板當雜音刪掉）。聲音只在平板上算，預覽頁不存、不送。

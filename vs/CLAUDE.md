@@ -2,6 +2,9 @@
 
 # ⚔️ 左右 對戰（vs/）— 規格（接手 的 Claude 先 讀完 再 動手）
 
+## 2026-12-24 第一百四十六次：⚔️ 多一區「🤖 從 CVC 到課本單字（頭 心 腳）」（三、四年級都有）
+`_more.js` `goTopics()`：`phgob` 結構基礎（找心、哪一種結構、注音換英文）、`phgoa` 結構進階（切成兩台、幾顆心、聽長的字）、`phgo3`／`phgo4` 課本單字。兩邊聽同一個字。切音節的錯選項只放「有一台沒有心」的切法（字典 hap·py 跟老師 ha·ppy 不同，不可以當錯的）。量測 `VSONLY=phgo node vs/_verify.js`。資料 ＝ `phonics/go.html`，先 `node phonics/_go_build.js` 再 `node vs/_build.js`。
+
 ## 2026-12-23 第一百四十五次（先讀）：10 種玩法全部重做成「即時對戰」＝ **預覽頁，還沒換進 `_vs.js`**
 計畫＋檢驗表＋怎麼換進正式版 ＝ `vs/2026-12-23_第一百四十五次_計畫.md`。預覽頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-23_VS10/ （量測 `node listen/2026-12-23_VS10/_verify.js`）。第一百四十四次那 10 種老師說「無聊、幼稚」，不用了。
 | 項目 | 做法 |

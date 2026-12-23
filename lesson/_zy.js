@@ -5,6 +5,8 @@
  * 課本 字 用 phonics/_book.js（strong thin short tall he she tired angry happy sad yes no not、房間…），其他 字 寫 在 下面 W；查不到 ＝ build 失敗 */
 const BOOK = require('../phonics/_book.js');
 const W = {
+  /* 2026-12-24 第一百四十六次 phonics/go.html「兩台機甲」：CVC＋CVC 的長字（跟 CMU 美式字典比過；bathtub 的 u 照 Merriam-Webster ʌ）*/
+  sunset: { g: 's:S u:AH1 n:N s:S e:EH t:T', sy: 'sun·set' }, catfish: { g: 'c:K a:AE t:T f:F i:IH sh:SH', sy: 'cat·fish' }, bathtub: { g: 'b:B a:AE th:TH t:T u:AH1 b:B', sy: 'bath·tub' }, laptop: { g: 'l:L a:AE p:P t:T o:AA p:P', sy: 'lap·top' }, backpack: { g: 'b:B a:AE ck:K p:P a:AE ck:K', sy: 'back·pack' }, cobweb: { g: 'c:K o:AA b:B w:W e:EH b:B', sy: 'cob·web' },
   /* 2026-12-17 第一百二十二次 Review 2 新 單字 60 個（寵物 20、喜歡 20、會做 20）要 的 字（音素 用 程式 跟 CMU 美式 字典 一個 一個 對過）*/
   giraffe: { g: 'g:JH i:AH0 r:R a:AE ff:F e:-', sy: 'gi·raffe' }, zebra: { g: 'z:Z e:IY b:B r:R a:AH0', sy: 'ze·bra' }, bear: { g: 'b:B ea:EH r:RC', sy: 'bear' }, dragon: { g: 'd:D r:R a:AE g:G o:AH0 n:N', sy: 'dra·gon' },
   dinosaur: { g: 'd:D i:AY n:N o:AH0 s:S au:AO r:RC', sy: 'di·no·saur' }, squirrel: { g: 's:S q:K u:W i:ERV rr:RC e:AH0 l:L', sy: 'squirr·el' }, shark: { g: 'sh:SH a:AA r:RC k:K', sy: 'shark' }, whale: { g: 'w:W h:- a:EY l:L e:-', sy: 'whale' },

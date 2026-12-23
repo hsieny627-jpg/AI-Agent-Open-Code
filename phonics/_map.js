@@ -223,8 +223,8 @@ async function cvPlay(i,mode,root,me,inGame){const S=SC[i],ALL=mode==='all';cons
   let e=show(0);if(THINK&&!await think(root,'🤔 唸 ㄚ 的 時候，嘴巴 是 開 的 還是 關 的？',me))return;await sayW('zy_a',me);qs(e,'#cvl1').classList.add('go');await sayW('s_ae',me);await wait(700);
   e=show(1);if(THINK&&!await think(root,'🤔 唸 b 的 時候，什麼 先 擋住？',me))return;for(const x of qsa(e,'.cvx')){if(me!==TOK)return;x.classList.add('on');await sayW(x.dataset.cva,me);x.classList.remove('on')}
   e=show(2);if(THINK&&!await think(root,'🤔 26 個 字母 裡，哪 5 個 是 母音？',me))return;for(const c of 'aeiou'){if(me!==TOK)return;const b=qs(e,'[data-cl="'+c+'"]');b.classList.add('on');await sayW('s_'+{a:'ae',e:'eh',i:'ih',o:'aa',u:'uh'}[c],me);b.classList.remove('on');b.classList.add('lit')}
-  e=show(3);const row=qs(e,'#cvcat');if(THINK&&!await think(root,S.ask,me))return;qsa(row,'.bx.v').forEach(x=>x.classList.add('vpulse'));await wait(1200);await blendRow(row,'c.a.t','k-ae-t');
-  if(me!==TOK&&!FAST)return;capShow(cap,S);scDone(i,root,inGame)}
+  e=show(3);const row=qs(e,'#cvcat');if(THINK&&!await think(root,S.ask,me))return;qsa(row,'.bx.v').forEach(x=>x.classList.add('vpulse'));await wait(1200);if(me!==TOK)return;await blendRow(row,'c.a.t','k-ae-t');
+  if(TOK!==me+1)return;/* blendRow 自己 會 TOK+1；以前 寫 me!==TOK ＝ 平常 看 永遠 不會 出現 最後 的 重點 和〔隨堂 測驗〕（第一百四十六次 抓到）*/capShow(cap,S);scDone(i,root,inGame)}
 function scDone(i,root,inGame){if(inGame)return;const sn=LS.g('scs3',[]);if(sn.indexOf(i)<0){sn.push(i);LS.s('scs3',sn)}scList();const q=qs(root,'.qzrow');if(q)q.hidden=false}
 /* 🤔 引導 思考：問題 出來 ➜ 停 住 ➜ 老師／學生 點〔👉 公布 答案〕才 往 下 */
 function think(root,q,me){return new Promise(res=>{if(FAST&&!window.__PHTHINK){res(me===TOK);return}const t=qs(root,'.think');t.hidden=false;t.innerHTML='<div class="tq">'+q+'</div><button class="btn gold" id="thGo">👉 公布 答案</button>';
@@ -530,5 +530,6 @@ function m3How(){capAni(M3K==='spell'?{cap:'🧱 聲音 積木：聽到 一個 �
 {const cur=M3?3:M2?2:1,nv=H('div','vnav','<a class="vbtn'+(cur===1?' cur':'')+'" href="map.html#map">🗺️ 拼音 地圖</a><a class="vbtn'+(cur===2?' cur':'')+'" href="map2.html#map">🆕 新版（▲▼ 直接 換）</a><a class="vbtn'+(cur===3?' cur':'')+'" href="map3.html">🧱 聲音 積木 拼字台</a><a class="vbtn hm" href="index.html">🔤 自然發音 首頁</a><a class="vbtn hm" href="../index.html">🏠 總首頁</a>');
   if(M2||M3)document.body.insertBefore(nv,document.body.firstChild);else{const sm=$('#s_map');nv.id='mnav';nv.hidden=TAB!=='map';sm.parentNode.insertBefore(nv,sm)}}
 if(M3){document.body.classList.add('m3');$('#m3').hidden=false;qsa(document,'main>.scr').forEach(e=>e.hidden=true);if($('#tabs'))$('#tabs').style.display='none';m3New();if(!LS.g('m3intro',0)&&!FAST){LS.s('m3intro',1);m3How()}}
-window.PHM={pracPool,m3Opts,STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start,QW,GM,q25Seq,MAPC};
+window.PHM={RDL:()=>RDL,pracPool,m3Opts,STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start,QW,GM,q25Seq,MAPC};
+/*__ROAD__*/
 })();

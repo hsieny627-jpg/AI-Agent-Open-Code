@@ -42,7 +42,7 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
     for (const cls of ['304', '402']) { const g = cls.charAt(0);
       await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200);
       /* 每 一個 資料夾 打開 ＝ 對 的 任務 */
-      /* 第一百一十七次：第三、四課 資料夾 多〔🧱 第三課 基本〕*/ const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: g === '3' ? ['l34', 'l3b', 'f25', 'f2a', 'f2b', 'f2c', 'f2d', 'f2e', 'f2r'] : ['l34', 'l3b', 'f25', 'f2a', 'f2b', 'f2c', 'f2d', 'f2e', 'f2r'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az'] : ['g25', 'az'], p: ['pm', 'c25'], v: ['vs'] };
+      /* 第一百一十七次：第三、四課 資料夾 多〔🧱 第三課 基本〕*/ const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: g === '3' ? ['l34', 'l3b', 'f25', 'f2a', 'f2b', 'f2c', 'f2d', 'f2e', 'f2r'] : ['l34', 'l3b', 'f25', 'f2a', 'f2b', 'f2c', 'f2d', 'f2e', 'f2r'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az'] : ['g25', 'az'], p: ['go', 'pm', 'c25'], v: ['vs'] };
       for (const k of Object.keys(want)) { await h.click('[data-fdo="' + k + '"]'); await h.waitForTimeout(120);
         n++; const got = await h.evaluate(() => [].map.call(document.querySelectorAll('#fdpan [data-crt]'), b => b.getAttribute('data-crt')));
         if (got.slice().sort().join() !== want[k].slice().sort().join()) E.push(tag + ' ' + cls + ' 資料夾 ' + k + ' ' + got.join()); }
@@ -90,6 +90,21 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
         await s.waitForTimeout(3500);
         n++; const sent = POSTS.slice(before).join('|'); if (!new RegExp('g' + g + 'gm_l34-x25').test(sent)) E.push(tag + ' ' + cls + ' 結束 沒有 送 成績 ' + sent.slice(0, 160));
         n++; const t = await s.evaluate(() => document.querySelector('#lmsg').textContent); if (!/結束|時間 到/.test(t)) E.push(tag + ' ' + cls + ' 平板 結束 沒有 說 ' + t.slice(0, 60));
+        await s.close(); await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); if (await h.$('#pw')) { await h.fill('#pw', PW).catch(() => {}); await h.click('#pwgo').catch(() => {}); await h.waitForTimeout(400); }
+      } else { await h.click('#crback'); await h.waitForTimeout(150); }
+      /* 2026-12-24 第一百四十六次：🤖 從 CVC 到 課本單字（set go）：選 一個 ➜ 開始 ➜ 平板 跳到 phonics/go.html ➜ 答 3 題 ➜ 排行榜 ➜ 結束 ➜ 送 成績 */
+      if (vp[0] === 1920) { await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200); } await h.evaluate(() => { const b = document.querySelector('[data-crt="go"]'); if (!b || !b.getBoundingClientRect().height) document.querySelector('[data-fdo="p"]').click(); }); await h.waitForTimeout(150); await h.click('[data-crt="go"]', { timeout: 5000 }); await h.waitForTimeout(300);
+      n++; const gd = await h.evaluate(() => { const L = document.querySelectorAll('[data-gok]'), on = (document.querySelector('[data-gok].on') || {}).textContent, m = (document.querySelector('[data-crmin].on') || {}).textContent, sm = [].filter.call(L, b => { const r = b.getBoundingClientRect(); return r.height < 56 || r.right > innerWidth + 1; }).length; return { n: L.length, on, m, sm }; });
+      if (gd.n !== 4 || gd.on.indexOf(g === '4' ? '四年級' : '三年級') < 0 || !/12 分鐘/.test(gd.m) || gd.sm) E.push(tag + ' ' + cls + ' 🤖 設定 ' + JSON.stringify(gd));
+      if (process.env.SHOT) await h.screenshot({ path: process.env.SHOT + '/hostgo_' + vp[0] + '_' + cls + '.jpg', type: 'jpeg', quality: 75 });
+      if (vp[0] === 1920) { await h.click('[data-gok="l1"]'); await h.waitForTimeout(150); n++; if (!/5 分鐘/.test(await h.textContent('[data-crmin].on'))) E.push(tag + ' ' + cls + ' 🤖 結構 基礎 預設 5 分鐘'); await h.click('#crstart'); await h.waitForTimeout(600);
+        const room = '0' + cls, cr = dget('rooms/' + room + '/cr'); n++; if (!cr || cr.on !== 1 || cr.set !== 'go' || cr.pk !== 'l1' || cr.d !== 300000) E.push(tag + ' ' + cls + ' 🤖 開始 ' + JSON.stringify(cr).slice(0, 140));
+        const sid = cls + '02', s = await stuPage(ctx, HTTP + '/none.txt', sid); await s.addInitScript(() => { window.__PHFAST = 1; window.__NO3D = 1; }); await s.goto(HTTP + '/live/index.html');
+        await s.waitForURL(new RegExp('phonics/go\\.html\\?live=' + room), { timeout: 12000 }).catch(() => {}); n++; if (!/phonics\/go\.html/.test(s.url())) E.push(tag + ' ' + cls + ' 🤖 平板 沒有 跳 過去 ' + s.url());
+        await s.waitForSelector('#gg', { timeout: 12000 }).catch(() => {}); await s.click('#gg', { force: true }).catch(() => {}); for (let k = 0; k < 3; k++) { await s.waitForFunction(k => window.GO && GO.G && GO.G.i === k && !GO.G.lock && GO.G.cur && GO.G.cur.hk, k, { timeout: 12000 }).catch(() => {}); await s.evaluate(() => GO.G.cur.hk.ok()); await s.waitForTimeout(150); }
+        await s.waitForTimeout(700); n++; const p = dget('rooms/' + room + '/crp/' + sid); if (!p || p.n !== 3 || p.ok !== 3 || p.g !== 'go' || p.t !== cr.t) E.push(tag + ' ' + cls + ' 🤖 crp ' + JSON.stringify(p));
+        const before = POSTS.length; await h.click('#crend'); await h.waitForTimeout(400); if (await h.$('#crend')) { await h.click('#crend').catch(() => {}); } await s.waitForTimeout(3500);
+        n++; const sent = POSTS.slice(before).join('|'); if (!new RegExp('g' + g + 'gm_ph-gl1').test(sent)) E.push(tag + ' ' + cls + ' 🤖 結束 沒有 送 成績 ' + sent.slice(0, 160));
         await s.close(); await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); if (await h.$('#pw')) { await h.fill('#pw', PW).catch(() => {}); await h.click('#pwgo').catch(() => {}); await h.waitForTimeout(400); }
       } else { await h.click('#crback'); await h.waitForTimeout(150); }
     }
