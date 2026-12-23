@@ -14,7 +14,7 @@ for w,x in W.items():
         else: out.append(q)
     out=['ER' if q=='ERV' else q for q in out]
     L=[[norm(p) for p in v] for v in D.get(w,[])]
-    f=lambda a:[{'IH':'AH'}.get(p,p) for p in a]
+    f=lambda a:[{'IH':'AH','AO':'AA'}.get(p,p) for p in a]   # falling：CMU 只列 AA，美式 字典 是 ɔ（跟 ball、all 一樣）
     if not L: print('CMU 沒有',w,out); continue
     if out not in L: 
         ok=f(out) in [f(v) for v in L]; print('≈' if ok else '❌',w,out,L); bad+=0 if ok else 1

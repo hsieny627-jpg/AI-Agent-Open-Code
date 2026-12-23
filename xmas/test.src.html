@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>🎄 聖誕小任務：前測、後測</title>
+<link rel="stylesheet" href="style.css?v=V">
+<style>
+body{background:radial-gradient(120% 90% at 50% 0,#1d3a78,#0b1534 55%,#060b1e)}
+#v{overflow:auto;-webkit-overflow-scrolling:touch}
+.pgt{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem 1rem 1.2rem;max-width:62rem;margin:0 auto;text-align:center}
+.pgt.q{justify-content:flex-start}
+.bar{height:.7rem;border-radius:1rem;background:rgba(255,255,255,.14);width:100%;overflow:hidden;margin:.1rem 0 .7rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7ee0a8,#ffd97a);transition:width .3s}
+.sec0{font-size:1.1rem;color:#cfdcf8;font-weight:700}.sec0 b{color:var(--gold)}
+.ask{font-size:1.65rem;line-height:1.45;font-weight:800;margin:.3rem 0 .7rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.op{background:rgba(255,255,255,.1);border:3px solid rgba(180,205,255,.35);border-radius:1.1rem;color:var(--ink);font:700 1.5rem/1.35 Andika,var(--zh);padding:.7rem .8rem;min-height:4.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.op img{display:block;width:auto;max-width:100%;height:min(9rem,16vh);border-radius:.7rem}.op.on{background:linear-gradient(180deg,#ffe9a8,#e2a83a);color:#3a2408;border-color:#fff3c8;box-shadow:0 0 0 .25rem rgba(255,217,122,.35)}
+.op.fg{flex-direction:column}.op.fg svg{width:6.4rem;height:4.2rem;border-radius:.3rem;margin-bottom:.35rem;box-shadow:0 2px 8px rgba(0,0,0,.4)}.op.fg small{font-size:1.1rem;font-weight:700}
+.ftb{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:.9rem}.ftb .btn{min-width:8.4rem}
+.au0{font-size:1.5rem;min-height:4.6rem;padding:.6rem 2rem;margin-bottom:.8rem}
+.lt{background:#fffaf0;color:#2b2320;border-radius:1.1rem;padding:1rem 1.4rem;text-align:left;font:400 1.55rem/1.75 Andika;margin:0 auto .8rem;box-shadow:0 8px 26px rgba(0,0,0,.45);width:100%;max-width:36rem;border:.35rem solid #d9a441}.lt p{margin:0;line-height:1.75}.lt .e{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%;align-items:start}
+.wz{font-size:2.2rem;font-weight:800;color:var(--gold);margin:.2rem 0 .7rem}.wi{width:100%;max-width:36rem;font:400 2rem/1.4 Andika;padding:.6rem .9rem;border-radius:1rem;border:3px solid #ffd97a;background:#fffdf6;color:#1c1c28;text-align:center;-webkit-user-select:text;user-select:text}
+.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;width:100%}.fc .op{flex-direction:column;font-size:1.25rem;font-family:var(--zh)}.fc span{font-size:3.6rem;line-height:1.25}
+.pt{list-style:none;padding:0;margin:.4rem 0 1rem;font-size:1.4rem;line-height:1.5;text-align:left}.pt li{display:flex;align-items:center;margin:.5rem 0}.pt span{font-size:2.3rem;width:3.6rem;flex:none;text-align:center}
+.sc2{display:flex;align-items:center;justify-content:center;margin:.3rem 0 .6rem}.sc2 div{min-width:8rem}.sc2 b{display:block;font-size:3.6rem;line-height:1.1;color:var(--gold)}.sc2 em{font-style:normal;font-size:2.6rem;margin:0 .6rem;color:#7ee0a8}.up{font-size:1.6rem;font-weight:800;color:#9bf0c0}
+.sk{width:100%;max-width:44rem;margin:.4rem auto}.sk>div{display:grid;grid-template-columns:5.6rem 1fr 6.4rem;align-items:center;margin:.35rem 0;font-size:1.2rem;font-weight:700;text-align:left}.sk .t{height:1.9rem;background:rgba(255,255,255,.1);border-radius:.6rem;position:relative;overflow:hidden}.sk .t i{position:absolute;left:0;height:50%;border-radius:0 .4rem .4rem 0}.sk .a{top:0;background:#8fa3cf}.sk .b{top:50%;background:#ffd97a}.sk span:last-child{text-align:right}
+.wr{background:rgba(20,120,70,.32);border:2px solid #6fd39b;border-radius:1.1rem;padding:.7rem 1rem;margin:.5rem 0;width:100%;text-align:center}.wr .q0{font-size:1.2rem;font-weight:700}.wr .y{color:#ffc0b0;font-size:1.15rem;font-weight:700}.wr .tk b{font-size:1.9rem}.wr .tk i{font-size:1.2rem}.wr .z{font-size:1.25rem;font-weight:700;margin-top:.2rem}
+.lk{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;width:100%}.lk .op{font-size:1.15rem;font-family:var(--zh);min-height:4rem}.ta{width:100%;max-width:44rem;font:400 1.3rem/1.5 var(--zh);padding:.6rem .9rem;border-radius:1rem;border:2px solid #ffd97a;background:#fffdf6;color:#1c1c28;min-height:5.4rem;-webkit-user-select:text;user-select:text}
+.zhb{min-height:48px;padding:.2rem .8rem;margin-left:.5rem}
+@media (max-aspect-ratio:21/20){.two{grid-template-columns:1fr}.op img{height:min(9rem,15vh)}}
+@media (max-width:560px){.opts{gap:.5rem}.op{font-size:1.2rem;padding:.5rem}.fc{grid-template-columns:1fr 1fr}.fc .op{font-size:1.1rem;min-height:5rem}.fc span{font-size:2.6rem}.lk{grid-template-columns:1fr 1fr}.ask{font-size:1.35rem}.lt{font-size:1.25rem;padding:.7rem 1rem}.pt{font-size:1.2rem}.wi{font-size:1.6rem}.wz{font-size:1.7rem}.sc2 b{font-size:2.6rem}.sc2 div{min-width:6rem}.sk>div{grid-template-columns:4.4rem 1fr 5.6rem;font-size:1.05rem}.wr .tk b{font-size:1.45rem}.ftb .btn{min-width:0;padding:.5rem .7rem;font-size:1rem}}
+</style>
+<style>/*WPCSS*/</style>
+</head>
+<body>
+<div id="app"><header id="top"><span id="ttl" style="font-weight:800;font-size:1.25rem;color:var(--gold)"></span><span class="sp"></span><span id="net" hidden>📶 重新連線中…</span><button class="btn" id="who"></button></header><main id="v"></main></div>
+<div id="toast"></div>
+<!--WP-->
+<script src="../live/fb.js"></script>
+<script src="../live/db.js"></script>
+<script src="data.js?v=V"></script><script src="tdata.js?v=V"></script><script src="flags.js?v=V"></script><script src="au/aud.js?v=V"></script>
+<script src="snd.js?v=V"></script><script src="view.js?v=V"></script><script src="test.js?v=V"></script>
+</body>
+</html>
