@@ -1,0 +1,14 @@
+/* xmas/_build.js — node xmas/_build.js：① flags.js（10 國國旗）② index.html／card.html 裡的單字秒懂頁資料（lesson/_wpzoom.js）、版本號 */
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), D = f => path.join(__dirname, f), F = require('../lesson/_flags.js').F, X = require('./data.js');
+const UK = '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L15 10M30 20L15 10" stroke="#C8102E" stroke-width="1.35" transform="translate(-.35 .95)"/><path d="M30 0L15 10M0 20L15 10" stroke="#C8102E" stroke-width="1.35" transform="translate(-.35 -.95)"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6.6"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="4"/>';
+const FL = { tw: F.Taiwan, us: F.America, gb: UK, de: F.Germany, jp: F.Japan, au: F.Australia, ph: F['the Philippines'], se: F.Sweden, mx: F.Mexico, fi: '<rect width="30" height="20" fill="#fff"/><rect x="8.2" width="5" height="20" fill="#003580"/><rect y="7.5" width="30" height="5" fill="#003580"/>' };
+Object.keys(FL).forEach(k => { if (!FL[k]) throw new Error('沒有國旗 ' + k); });
+fs.writeFileSync(D('flags.js'), '/* 由 xmas/_build.js 產生（lesson/_flags.js 的國旗＋英國、芬蘭）*/\nwindow.XFL=' + JSON.stringify(FL) + ';\nXD.WD.forEach(function(w){w.fl=XFL[w[0]]});\n');
+if (!fs.existsSync(D('index.src.html'))) { console.log('flags ok（還沒有 index.src.html）'); process.exit(0); }
+/* 單字秒懂頁：這個網頁會出現的每一個英文字 */
+const strip = s => s.replace(/[.,!?]+$/g, ''), T = []; const col = L => L.forEach(p => T.push(strip(p[0]))); X.S.forEach(s => col(s.w)); X.TY.forEach(t => col(t[1])); Object.keys(X.TY2).forEach(k => col(X.TY2[k][0])); X.CP.forEach(c => col(c[1])); X.PH.forEach(col); X.TO.forEach(t => T.push(t[0])); X.WD.forEach(w => T.push(w.en)); T.push('Dear', 'Love', 'From', 'Good for');
+const Z = require('../lesson/_wpzoom.js')([...new Set(T)], '../phonics/au/', { sel: '#lw .tk[data-w],.xw[data-w],.gls .tk[data-w]', w: 'function(t){return t.getAttribute("data-w")||""}', zh: 'function(t){return t.getAttribute("data-zh")||""}', ic: 'function(t){return t.getAttribute("data-ic")||""}' });
+if (Z.miss.length) { console.log('❌ lesson/_zy.js 沒有這些字：' + Z.miss.join(' ')); process.exitCode = 1; }
+const ver = crypto.createHash('sha1'); ['data.js', 'flags.js', 'shapes.js', 'x3d.js', 'over.js', 'snd.js', 'stage.js', 'view.js', 'app.js', 'style.css', 'au/aud.js'].forEach(f => ver.update(fs.readFileSync(D(f)))); const v = ver.digest('hex').slice(0, 8);
+['index', 'card'].forEach(n => { let s = fs.readFileSync(D(n + '.src.html'), 'utf8'); s = s.replace('/*WPCSS*/', () => Z.CSS).replace('<!--WP-->', () => Z.HTML).replace(/\?v=V/g, '?v=' + v); fs.writeFileSync(D(n + '.html'), '<!-- 由 xmas/_build.js 產生：改 ' + n + '.src.html -->\n' + s); });
+console.log('✅ xmas build', v, '字', new Set(T).size);

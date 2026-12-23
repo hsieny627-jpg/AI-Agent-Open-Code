@@ -42,11 +42,16 @@ const CSS = `
 @keyframes hfIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .hf-fd .its a{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 16px;border-radius:16px;background:#1E2752;color:#fff;text-decoration:none;font-size:clamp(20px,2vw,26px);font-weight:700}
 .hf-fd .its a:hover,.hf-fd .its a:focus{background:#2C3870}
+.hf-xm{display:flex;margin:0 6px 12px}.hf-xm a{display:flex;align-items:center;justify-content:center;min-height:72px;border-radius:22px;text-decoration:none;color:#fff;border:3px solid #FFE3A0;background:linear-gradient(110deg,#0E6A44,#C21D33 55%,#8D1FB0);padding:6px 18px;box-shadow:0 0 22px rgba(255,200,110,.45)}.hf-xm .x1{flex:1;margin-right:12px}.hf-xm span{font-size:clamp(30px,3.2vw,44px);margin-right:10px}.hf-xm b{font-size:clamp(23px,2.5vw,34px)}.hf-xm small{font-size:clamp(16px,1.6vw,22px);margin-left:14px;color:#FFF2CE}
+@media (max-width:640px){.hf-xm small{display:none}.hf-xm .x2 b{font-size:20px}}
 .hf-hint{text-align:center;color:#C8D3F5;font-size:clamp(18px,1.8vw,24px);margin:18px}
 @media (max-width:800px){.hf-gr{grid-template-columns:1fr}.hf-gb{min-height:100px;flex-direction:row;gap:16px}}
 `;
 const D = DATA.map(g => ({ k: g.k, nm: g.nm, col: g.col, fd: g.fd.map(f => ({ ic: f.ic, nm: f.nm, it: f.it.map(x => [x[0], x[1], x[2], x[3] || '']) })) }));
-const HTML = '<div class="hf-sub">① 點 年級 ➜ ② 點 資料夾 ➜ ③ 點 要 上 的 內容</div><div class="hf-gr">' + DATA.map(g => '<button class="hf-gb" data-g="' + g.k + '" style="--c:' + g.col + '">' + (g.ic ? '<span class="i">' + g.ic + '</span>' : '') + '<b>' + esc(g.nm) + '</b><small>' + g.fd.map(f => esc(f.nm)).join('・') + '</small></button>').join('') +
+/* 2026-12-23 第一百四十六次（老師 第 11 點）：🎄 聖誕卡片工坊（12/24 上課用）；聖誕節過後要收起來 ＝ XMAS 改 false */
+const XMAS = true;
+const XM = XMAS ? '<div class="hf-xm"><a class="x1" href="xmas/index.html"><span>🎄</span><b>聖誕卡片工坊</b><small>做一張會說話的 3D 聖誕卡片</small></a><a class="x2" href="xmas/index.html?v=qr"><span>📱</span><b>QR</b></a></div>' : '';
+const HTML = XM + '<div class="hf-sub">① 點 年級 ➜ ② 點 資料夾 ➜ ③ 點 要 上 的 內容</div><div class="hf-gr">' + DATA.map(g => '<button class="hf-gb" data-g="' + g.k + '" style="--c:' + g.col + '">' + (g.ic ? '<span class="i">' + g.ic + '</span>' : '') + '<b>' + esc(g.nm) + '</b><small>' + g.fd.map(f => esc(f.nm)).join('・') + '</small></button>').join('') +
   '</div><div class="hf-w" id="hfw"><div class="hf-hint">👆 先 點 上面 的 年級</div></div>';
 const JS = `<script>(function(){var D=${JSON.stringify(D)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
