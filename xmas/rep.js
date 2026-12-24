@@ -15,7 +15,7 @@
   function view(host, d, o) {
     var s = sum(d); o = o || {};
     function draw() {
-      host.innerHTML = '<div class="rpt"><div class="rph"><h2>' + (o.who ? '📊 ' + esc(d.c + ' 班 ' + d.n + ' 號　' + (o.who(d.n) || '')) : '📊 我的聖誕卡片成績') + '</h2><button class="btn ply">🔁 再演一次</button></div><div class="rtl">' +
+      host.innerHTML = '<div class="rpt"><div class="rph"><h2>' + (o.who ? '📊 ' + esc(d.c + ' 班 ' + d.n + ' 號　' + (o.who(d.n) || '')) : '📊 我的聖誕創意卡成績') + '</h2><button class="btn ply">🔁 再演一次</button></div><div class="rtl">' +
         '<div class="rt a1"><div class="g3x">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= s.good.length ? 'on' : '') + '" style="animation-delay:' + i * .35 + 's">🎁</i>'; }).join('') + '</div><b><u data-n="' + s.good.length + '">0</u>／3 張</b><small>用心完成的卡片</small></div>' +
         '<div class="rt a2"><span>🏠🌙</span><b><u data-n="' + s.home.length + '">0</u> 張</b><small>非上課時間完成</small></div>' +
         '<div class="rt a3">' + (s.sc == null ? '<span>🎤</span><b>—</b>' : XWR(s.sc)) + '<small>🤖 AI 發音平均</small></div>' +

@@ -732,7 +732,7 @@ ${require('./_tdream.js').CSS}
   <select id="fs" aria-label="什麼時候做的"><option value="">上課＋課後</option><option value="in">🕘 上課 時間</option><option value="out">🌙 課後 時間</option></select>
  </div>
  <div class="tiles" id="tiles"></div>
- <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="n">🎄 聖誕卡片</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="j">💼 職業 成績</button><button data-t="d">🌟 我 的 夢想</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
+ <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="n">🎄 聖誕創意卡</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="j">💼 職業 成績</button><button data-t="d">🌟 我 的 夢想</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
  <div class="pane" id="pane"></div>
 </div>
 <div id="modal"><div id="mbox"></div></div>
@@ -842,7 +842,7 @@ function draw(){
   $('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();
 }
 /* 2026-12-24 第一百四十六次（老師：老師看板 創建「聖誕卡片」專區）：畫面 ＝ xmas/teacher.html（同一個網站；姓名只從這一頁的 nm() 拿，不外傳）*/
-function paneXM(){return '<iframe id="xmfr" title="聖誕卡片專區" allow="autoplay" src="../xmas/teacher.html?c='+(F.cls||SC.CLASSES[F.g][0])+'" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:18px;background:#0b1534"></iframe>'}
+function paneXM(){return '<iframe id="xmfr" title="聖誕創意卡專區" allow="autoplay" src="../xmas/teacher.html?c='+(F.cls||SC.CLASSES[F.g][0])+'" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:18px;background:#0b1534"></iframe>'}
 /* 2026-10-12 D6-A：只留 7 欄（其他點那個人看；Excel 照樣全部都有）。燈號：🔴 正確率不到 60 或太快亂按超過 3 成；🟡 正確率不到 80 或太快亂按超過 1 成；🟢 其他 */
 /* 老師 2026-10-15 D12 ⑥：「本班名次」改成「全年級名次」（正確率，同分比總分） */
 /* 老師 2026-10-17 C8 另 2(1)：〔姓名〕自己一欄，標題正下方就是姓名（靠左對齊）；(2) 班級數字每一班一個顏色（cidH） */

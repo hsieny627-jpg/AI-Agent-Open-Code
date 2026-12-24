@@ -50,9 +50,9 @@ const CSS = `
 @media (max-width:800px){.hf-gr{grid-template-columns:1fr}.hf-gb{min-height:100px;flex-direction:row;gap:16px}}
 `;
 const D = DATA.map(g => ({ k: g.k, nm: g.nm, col: g.col, fd: g.fd.map(f => ({ ic: f.ic, nm: f.nm, it: f.it.map(x => [x[0], x[1], x[2], x[3] || '']) })) }));
-/* 2026-12-23 第一百四十六次（老師 第 11 點）：🎄 聖誕卡片工坊（12/24 上課用）；聖誕節過後要收起來 ＝ XMAS 改 false */
+/* 2026-12-23 第一百四十六次（老師 第 11 點）：🎄 聖誕創意卡（12/24 上課用）；聖誕節過後要收起來 ＝ XMAS 改 false */
 const XMAS = true;
-const XM = XMAS ? '<div class="hf-xm"><a class="x1" href="xmas/index.html"><span>🎄</span><b>聖誕卡片工坊</b><small>做一張會說話的 3D 聖誕卡片</small></a><a class="x2" href="xmas/index.html?v=qr"><span>📱</span><b>QR</b></a></div>' : '';
+const XM = XMAS ? '<div class="hf-xm"><a class="x1" href="xmas/index.html"><span>🎄</span><b>聖誕創意卡</b><small>做一張會說話的 3D 聖誕卡片</small></a><a class="x2" href="xmas/index.html?v=qr"><span>📱</span><b>QR</b></a></div>' : '';
 const HTML = XM + '<div class="hf-sub">① 點 年級 ➜ ② 點 資料夾 ➜ ③ 點 要 上 的 內容</div><div class="hf-gr">' + DATA.map(g => '<button class="hf-gb" data-g="' + g.k + '" style="--c:' + g.col + '">' + (g.ic ? '<span class="i">' + g.ic + '</span>' : '') + '<b>' + esc(g.nm) + '</b><small>' + g.fd.map(f => esc(f.nm)).join('・') + '</small></button>').join('') +
   '</div><div class="hf-w" id="hfw"><div class="hf-hint">👆 先 點 上面 的 年級</div></div>';
 const JS = `<script>(function(){var D=${JSON.stringify(D)};

@@ -1,4 +1,4 @@
-/* xmas/app.js — 🎄 聖誕卡片工坊：首頁、學祝福、世界聖誕護照、做卡片 7 步、信箱、作品牆。內容都在 data.js。
+/* xmas/app.js — 🎄 聖誕創意卡：首頁、學祝福、世界聖誕護照、做卡片 7 步、信箱、作品牆。內容都在 data.js。
  * 學生自己打的名字只留在這台平板和卡片連結 # 後面，不上傳；作品牆不顯示班級、號碼、姓名。 */
 (function () {
   var X = XD, V = XV, O = XO, S = null, view = null, cur = '', ME = get('me') || null, D = null, CV = null, $ = V.$, esc = V.esc, tk = V.tk, AU = null;
@@ -27,7 +27,7 @@
   /* ── 首頁 ── */
   VW.home = function () {
     var d = new Date(), k = (d.getMonth() + 1) * 100 + d.getDate(), cd = k === 1224 ? '🌟 今晚是平安夜！' : k === 1225 ? '🎄 今天是聖誕節！' : k < 1225 && k > 1100 ? '⏰ 再 ' + Math.ceil((new Date(d.getFullYear(), 11, 25) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5) + ' 天就是聖誕節' : '❄️ 心裡有愛，每天都是聖誕節';
-    view.innerHTML = '<div class="hm"><div class="hs"></div><div class="ht"><h1>Merry Christmas!</h1><p class="sub">' + cd + '</p><p class="lead">把愛，做成一張會說話的 3D 卡片</p></div><div class="hb"><button class="btn big mk" data-g="make"><span>🎁</span><b>做我的卡片</b><small>送給你最想謝謝的人</small></button><div class="h4"><button class="btn" data-g="learn"><span>🎬</span><b>學祝福</b><small>36 句，看動畫就懂</small></button><button class="btn" data-g="world"><span>🌍</span><b>世界聖誕護照</b><small>10 個國家怎麼過節</small></button><button class="btn" data-g="inbox"><span>📬</span><b>我的信箱</b><small>同學寄給你的卡片</small></button><button class="btn" data-g="wall"><span>🖼</span><b>作品牆</b><small>送同學愛心和好話</small></button></div><div class="h2b"><button class="btn rlb">📜 怎樣才算完成？</button><button class="btn rpb">📊 我的成績</button></div>' + XW.homeBar() + '</div></div>'; $('.rlb', view).onclick = function () { XW.rule(null); }; $('.rpb', view).onclick = function () { need(function () { show('rep'); }); };
+    view.innerHTML = '<div class="hm"><div class="hs"></div><div class="ht"><h1>Merry Christmas!</h1><p class="nmx">🎄 聖誕創意卡</p><p class="sub">' + cd + '</p><p class="lead">把愛，做成一張會說話的 3D 卡片</p></div><div class="hb"><button class="btn big mk" data-g="make"><span>🎁</span><b>做我的卡片</b><small>送給你最想謝謝的人</small></button><div class="h4"><button class="btn" data-g="learn"><span>🎬</span><b>學祝福</b><small>36 句，看動畫就懂</small></button><button class="btn" data-g="world"><span>🌍</span><b>世界聖誕護照</b><small>10 個國家怎麼過節</small></button><button class="btn" data-g="inbox"><span>📬</span><b>我的信箱</b><small>同學寄給你的卡片</small></button><button class="btn" data-g="wall"><span>🖼</span><b>作品牆</b><small>送同學愛心和好話</small></button></div><div class="h2b"><button class="btn rlb">📜 怎樣才算完成？</button><button class="btn rpb">📊 我的成績</button></div>' + XW.homeBar() + '</div></div>'; $('.rlb', view).onclick = function () { XW.rule(null); }; $('.rpb', view).onclick = function () { need(function () { show('rep'); }); };
     S.mount($('.hs', view)); var W = innerWidth, land = innerWidth > innerHeight * 1.05; S.scene({ bg: 'btree', h: 'tree', fx: ['snow', 'gold'], box: land ? [.27, .54, .5, .84] : [.5, .44, .8, .42] }); $$('[data-g]', view).forEach(function (b) { b.onclick = function () { var g = b.dataset.g; if (g === 'learn' || g === 'world') show(g); else need(function () { show(g); }); }; }); XS.music('wewish'); XW.inb();
   };
 
@@ -172,7 +172,7 @@
   /* ── 📱 全班掃 QR（老師投影）── */
   /* 老師投影：① 前測 ② 做卡片 ③ 後測，三個 QR；按一下放大 */
   VW.qr = function (big) {
-    var u = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''), L = [['① 前測', '做卡片以前（約 6 分鐘）', u + 'test.html?t=pre'], ['② 做我的聖誕卡片', '做一張會說話的 3D 卡片', u], ['③ 後測', '做完卡片以後（約 7 分鐘）', u + 'test.html?t=post']];
+    var u = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''), L = [['① 前測', '做卡片以前（約 6 分鐘）', u + 'test.html?t=pre'], ['② 做我的聖誕創意卡', '做一張會說話的 3D 卡片', u], ['③ 後測', '做完卡片以後（約 7 分鐘）', u + 'test.html?t=post']];
     function q(t) { try { var c = qrcode(0, 'M'); c.addData(t); c.make(); return c.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); } catch (e) { return ''; } }
     XS.music(null); var B = big ? L[big - 1] : null;
     view.innerHTML = B ? '<div class="pg qrp"><h2>' + B[0] + '　<small>' + B[1] + '</small></h2><div class="qc">' + q(B[2]) + '</div><b>' + B[2] + '</b><p><button class="btn bk">⬅ 三個 QR</button> <button class="btn go cpy" data-u="' + B[2] + '">📋 複製網址</button></p></div>' : '<div class="pg qrp"><h2>📱 用平板掃一掃（按 QR 可以放大）</h2><div class="q3">' + L.map(function (x, i) { return '<div class="qb"><h3>' + x[0] + '</h3><p>' + x[1] + '</p><div class="qc" data-b="' + (i + 1) + '" role="button" tabindex="0">' + q(x[2]) + '</div><button class="btn cpy" data-u="' + x[2] + '">📋 複製網址</button></div>'; }).join('') + '</div></div>';

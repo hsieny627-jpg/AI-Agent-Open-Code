@@ -28,7 +28,7 @@
     page('<p class="ask">⏳ 準備中……</p>'); var ok = false, go = function (v) { if (ok) return; ok = true; if (v && v.tot != null) { put(key(), { sent: 1 }); did(); } else intro(); }; LDB.get(rm() + '/xmq/' + ME.n + '/' + PH).then(go, function () { go(null); }); setTimeout(function () { go(null); }, 3000);
   }
   function did() { var p = page('<p class="ask">✅ ' + ME.c + ' 班 ' + ME.n + ' 號，你已經做過' + (PH === 'pre' ? '前測' : '後測') + '了！</p>' + ends(), ''); wire(p); }
-  function ends() { return (PH === 'pre' ? '<button class="btn go big mk">🎁 開始做我的卡片</button>' : '<button class="btn go big mk">🎄 回聖誕卡片工坊</button>') + '<p><button class="btn ot">👥 換下一位同學</button></p>'; }
+  function ends() { return (PH === 'pre' ? '<button class="btn go big mk">🎁 開始做我的卡片</button>' : '<button class="btn go big mk">🎄 回聖誕創意卡</button>') + '<p><button class="btn ot">👥 換下一位同學</button></p>'; }
   function wire(p) { $('.mk', p).onclick = function () { location.href = 'index.html'; }; $('.ot', p).onclick = function () { login(begin); }; }
   function intro(back) {
     var p = page('<h2 style="font-size:2rem">' + (PH === 'pre' ? '🎄 做卡片以前，先看看你會多少！' : '🌟 做完卡片了，看看你學會多少！') + '</h2><ul class="pt"><li><span>😊</span>先選 9 個心情，再做 13 題，最後說一句英文</li><li><span>🤔</span>不會的題目，按「我不知道」，沒有關係</li><li><span>💛</span>這不是考試，不算你的成績。自己做，不看別人的</li></ul><button class="btn go big st">' + (back ? '▶ 接著做' : '▶ 開始') + '</button><p style="margin-top:1rem"><button class="btn lite ot">我不是 ' + (guest() ? '老師' : ME.c + ' 班 ' + ME.n + ' 號') + '</button></p>');
