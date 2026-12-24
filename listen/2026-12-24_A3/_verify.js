@@ -36,7 +36,8 @@ const GES = {
   blade: (q, d) => [[q.x - q.w * .62, q.y + 10], [q.x, q.y], [q.x + q.w * .62, q.y - 10]],
   siege: (q, d, hw, H) => [[q.x, q.y], [q.x - d * hw * .06, q.y + 14], [q.x - d * hw * .2, Math.min(H - 5, q.y + hw * .1)]],
   gun: (q, d, hw) => [[q.x - 40, q.y + 90], [q.x - 10, q.y + 30], [q.x, q.y + 6], [q.x, q.y + 6], [q.x, q.y + 6]],
-  cannon: q => [[q.x, q.y], [q.x, q.y], [q.x + 1, q.y], [q.x, q.y], [q.x, q.y], [q.x, q.y]]
+  cannon: q => [[q.x, q.y], [q.x, q.y], [q.x + 1, q.y], [q.x, q.y], [q.x, q.y], [q.x, q.y]],
+  race: q => [[q.x, q.y], [q.x, q.y]]
 };
 /* 像學生一樣用兩根手指同時玩：全部經過真的觸控事件 */
 async function play(br, vp, m) { const tag = vp.join('×') + ' ' + m, E = [], X = [], p = await page(br, vp, E, X), cdp = await p.context().newCDPSession(p); p.on('console', c => { if (/error|warn/i.test(c.type()) && !/GPU stall|swiftshader|Automatic fallback/i.test(c.text())) E.push(c.text().slice(0, 160)); }); await p.goto(url('?fast=1')); await p.evaluate(() => { localStorage.a3q = 1; }); await p.click('[data-b="0"]'); await p.click('.gm[data-m="' + m + '"]', { force: true }); await p.evaluate(() => { VS10.S.sec = 11; }); await p.click('#g2'); await p.waitForFunction(() => window.G && G.phase === 'play', null, { timeout: 25000 });
