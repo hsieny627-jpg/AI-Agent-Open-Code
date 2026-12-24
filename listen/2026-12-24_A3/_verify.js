@@ -37,7 +37,7 @@ const GES = {
   siege: (q, d, hw, H) => [[q.x, q.y], [q.x - d * hw * .06, q.y + 14], [q.x - d * hw * .2, Math.min(H - 5, q.y + hw * .1)]],
   gun: (q, d, hw) => [[q.x - 40, q.y + 90], [q.x - 10, q.y + 30], [q.x, q.y + 6], [q.x, q.y + 6], [q.x, q.y + 6]],
   cannon: q => [[q.x, q.y], [q.x, q.y], [q.x + 1, q.y], [q.x, q.y], [q.x, q.y], [q.x, q.y]],
-  race: q => [[q.x, q.y], [q.x, q.y]], dragon: q => [[q.x, q.y + 130], [q.x, q.y + 70], [q.x, q.y + 20], [q.x, q.y], [q.x, q.y], [q.x, q.y], [q.x, q.y]],
+  race: q => [[q.x, q.y], [q.x, q.y]], dragon: q => [[q.x, q.y + 130], [q.x, q.y + 70], [q.x, q.y + 20], [q.x, q.y], [q.x, q.y], [q.x, q.y], [q.x, q.y]], snake: q => [[q.x, q.y + 130], [q.x, q.y + 70], [q.x, q.y + 20], [q.x, q.y], [q.x, q.y], [q.x, q.y], [q.x, q.y]],
   /* 陀螺：從 陀螺 往 字 的 方向 一彈（手指 沒有 碰到 字，走 六成 就 放開）*/
   storm: q => [[q.x, q.y], [q.x, q.y]],
   top: q => [0, .2, .4, .6].map(z => [q.cx + (q.x - q.cx) * z, q.cy + (q.y - q.cy) * z])
