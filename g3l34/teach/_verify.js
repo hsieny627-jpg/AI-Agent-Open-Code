@@ -1,6 +1,7 @@
 /* g3l34/teach/_verify.js — 三年級 第三、四課「📑 老師 上課 版」量測（2026-12-03 第六十九次）
  *   node g3l34/teach/_verify.js            全部（① ＋ ②）
  *   SKIP_SHARED=1 node g3l34/teach/_verify.js   只 量 ②（改 這一頁 自己 的 東西 時 用，省 5 分鐘）
+ *   拆開 平行 跑：SHARED_ONLY=1 …（只 量 ①）＋ SKIP_SHARED=1 VP=1024x768／820x1180／1920x1080 …（② 一種 螢幕）
  * 只 印 失敗 項 ＋ 一行 總結；不 連 網路（offline）、不 送 成績。
  *
  * ① 跟 G3 Unit 1 同 一支 sentences/_verify.js（1024×768、820×1180）。下面 ALLOW 是「那 一項 不 適用 這一頁」的 理由，
@@ -142,7 +143,7 @@ const measure = () => {
 };
 
 (async () => {
-  const allowed = process.env.SKIP_SHARED ? 0 : shared();
+  const allowed = process.env.SKIP_SHARED ? 0 : shared(); if (process.env.SHARED_ONLY) VPS.length = 0;
   /* 語音 檔 都 在；老師 錄音 20 個 */
   const at = fs.readFileSync(path.join(DIR, 'audio', 'aud.js'), 'utf8'), AUD = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(at)[1]);
   Object.keys(AUD).forEach(k => { acts++; if (!fs.existsSync(path.join(DIR, 'audio', AUD[k][0]))) F('語音', '檔案 不見了：' + k + ' ➜ ' + AUD[k][0]); });
@@ -152,7 +153,7 @@ const measure = () => {
   (html.match(/(?:href|src)="[^"#:]+"/g) || []).forEach(s => { const u = decodeURI(/"([^"]+)"/.exec(s)[1].split('?')[0]); if (/'\s*\+|\+\s*'/.test(u)) return; acts++;   /* 程式 組 出來 的 網址（成績 系統 的 圖）不 是 真的 連結 */ if (!fs.existsSync(path.join(DIR, u))) F('連結', '找不到 ' + u); });
 
   const br = await chromium.launch();
-  for (const vp of VPS) {
+  for (const vp of VPS) { if (process.env.VP && process.env.VP !== vp.n) continue;
     const ctx = await br.newContext({ viewport: { width: vp.w, height: vp.h }, offline: true });
     await ctx.addInitScript(() => { window.__SCORE_TEST_OFF = 1; });
     const p = await ctx.newPage(), errs = [];

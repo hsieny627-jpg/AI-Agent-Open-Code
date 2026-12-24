@@ -13,7 +13,7 @@ const { akey } = require('../../tools/audio_pack');
   for (const vp of [{ width: 1024, height: 768 }, { width: 820, height: 1180 }, { width: 1920, height: 1080 }]) {
     const p = await br.newPage({ viewport: vp }), W = vp.width, errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto('file://' + path.join(__dirname, 'index.html') + '#t6'); await p.waitForTimeout(1300);
-    ok(await p.evaluate(() => typeof TABM !== 'undefined' && TABM.length === 6 && !TABM.some(t => /陷阱|找碴/.test(t.n || '')) && !(CARDS || []).some(c => c.rounds)), W + '：小心 陷阱／找碴 還在');
+    ok(await p.evaluate(() => typeof TABM !== 'undefined' && TABM.length === 7 && !TABM.some(t => /陷阱|找碴/.test(t.n || '')) && !(CARDS || []).some(c => c.rounds)), W + '：小心 陷阱／找碴 還在');
     /* 目次 不 蓋 分頁 */
     const ov = await p.evaluate(() => { const t = document.getElementById('tocBtn').getBoundingClientRect(); return [].some.call(document.querySelectorAll('#tabs button'), b => { const r = b.getBoundingClientRect(); return r.left < t.right - 1 && r.right > t.left && r.top < t.bottom && r.bottom > t.top; }); });
     ok(!ov, W + '：〔📑 目次〕蓋住 分頁 按鈕');

@@ -33,7 +33,8 @@ const TA = JSON.parse(fs.readFileSync(TF, 'utf8'));
 const mine = t => !!TA[akey(String(t).replace(/^m:/, ''))];
 /* 第七十六次（明顯 錯誤）：am、is、are 播 老師 的 錄音（t2，下面）➜ 不 做 電腦 語音（以前 每 build 一次 就 重做 3 個 用不到 的 檔）*/
 const T2W = new Set(['am', 'is', 'are']);
-const texts = T.filter(t => !/__/.test(String(t)) && !focusJoin.has(akey(String(t).replace(/^m:/, ''))) && !mine(t) && !T2W.has(akey(String(t))));
+const XM = require('./_xm148.js');   /* 第一百四十八次：聖誕節 的 語音 用 聖誕創意卡 已經 有 的（xmas/au/），不 重做 */
+const texts = T.filter(t => !XM.AUD[akey(String(t).replace(/^m:/, ''))]).filter(t => !/__/.test(String(t)) && !focusJoin.has(akey(String(t).replace(/^m:/, ''))) && !mine(t) && !T2W.has(akey(String(t))));
 
 const AUD = path.join(__dirname, 'audio');
 const r = pack({ texts, dir: AUD, lang: 'en', varName: 'AUD' });
@@ -44,6 +45,7 @@ Object.keys(TA).forEach(k => {
 });
 /* 2026-12-06 第七十三次（老師 上傳 am、is、are 錄音）：只 放 這 一頁（老師 上課 版；分頁 2「主詞＋是」的 單字 卡），g3l34/audio/t2/（頭尾 靜音 切掉）*/
 [['am', 0.912], ['is', 0.912], ['are', 0.888]].forEach(x => { if (!fs.existsSync(path.join(__dirname, '..', 'audio', 't2', x[0] + '.mp3'))) throw new Error('老師 錄音 不見了：' + x[0]); M[x[0]] = ['../../audio/t2/' + x[0] + '.mp3', x[1]]; });
+Object.keys(XM.AUD).forEach(k => { if (!M[k]) M[k] = XM.AUD[k]; });
 const O = {}; Object.keys(M).sort().forEach(k => { O[k] = M[k]; });
 fs.writeFileSync(ap, tx.slice(0, tx.indexOf('{')) + JSON.stringify(O) + ';\n');
 console.log('老師 上課 版 語音：電腦 ' + r.total + ' 句（這次 新做 ' + r.made + '）＋ 老師 錄音 ' + Object.keys(TA).length + ' 個');

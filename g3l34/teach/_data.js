@@ -23,7 +23,8 @@ var SIL = Object.assign({}, G3.SIL, {
   fine: [3],      /* fin(e) */
   tired: [3],     /* tir(e)d */
   again: [3],     /* aga(i)n */
-  owen: [1]       /* O(w)en */
+  owen: [1],      /* O(w)en */
+  christmas: [5]  /* Chris(t)mas */
 });
 var CONTR = ['s', 'm', 're'];
 
@@ -230,7 +231,8 @@ var TABS1 = [
   { n: '3', lb: '縮寫等式', cards: TAB3 },
   { n: '4', lb: '第三課', sub: [{ lb: '基礎', cards: TAB4B }, { lb: '進階', cards: TAB4A }] },
   { n: '5', lb: '第四課', sub: [{ lb: '基礎', cards: TAB5B }, { lb: '進階', cards: TAB5A }] },
-  { n: '6', lb: 'Daily Talk', cards: TAB6.concat([TAB7[1]]) }   /* 2026-12-07 第七十七次 老師 甲：「小心 陷阱」分頁（找碴 大師）刪除；「寫完 檢查」搬 到 這 一個 分頁 最後面 */
+  { n: '6', lb: 'Daily Talk', cards: TAB6.concat([TAB7[1]]) }   /* 2026-12-07 第七十七次 老師 甲：「小心 陷阱」分頁（找碴 大師）刪除；「寫完 檢查」搬 到 這 一個 分頁 最後面 */,
+  { n: '7', lb: '🎄 聖誕節', cards: require('./_xm148.js').TAB }   /* 2026-12-24 第一百四十八次 老師 第 12 點：第四課 之後 加 Merry Christmas */
 ];
 
 /* 頁面 放 在 g3l34/teach/：字型、頭像、首頁 的 路徑 換 一下；引擎 的 兩個 小 地方（只 這一頁）：
@@ -255,7 +257,7 @@ var ALLW = [];
   if (typeof o.en === 'string' && !o.blank) ALLW.push(o.en);
   /* 第七十二次 C1：主詞 表（focus）每 一行 的 英文 字 也 要 有 雙語 注音／KK／IPA */
   if (o.type === 'focus' && o.rows) o.rows.forEach(function (r) { String(r[0]).split(/\s+/).forEach(function (w) { w = w.replace(/[.,?!]/g, '').replace(/’/g, "'"); if (/^[A-Za-z']+$/.test(w)) w.split(/(?=')/).forEach(function (x) { ALLW.push(x); }); }); });
-  for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7));
+  for (var k in o) if (k !== 'scene') walk(o[k]); })([].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7, require('./_xm148.js').TAB, require('./_xm148.js').W.map(function (w) { return w[1]; }), require('./_xm148.js').SC.map(function (x) { return x.tk; })));
 var CZ = require('../../lesson/_cardzy.js')(ALLW);
 /* 第七十一次：四年級 g4l34/teach 也 用 同 一份（mkFix）➜ REP 先 不 放 </body>，各 頁 自己 放 自己 的〔無〕〔雙語注音〕… */
 /* 替換字：整句 中文 是「我 很 矮。」（不是「矮的」）➜ 換 不到 就 換「矮」➜「高」（把 字尾 的「的」拿掉 再 換）*/
@@ -294,9 +296,10 @@ var GX = require('../../lesson/_gx.js');
 /* 第七十六次（老師 回答 第七十五次 第 2 題 A）：〔⬅ 回到 上一頁〕＝ 回到 上一張 字卡（跟 左邊 ◀ 一樣，可以 跨 分頁）；放 在〔⬅ 第三、四課 大廳〕左邊。只 三年級 這一頁 */
 var BACKJS = '<script>(function(){var b=document.getElementById("pgBack"),p=document.getElementById("prev");if(!b||!p)return;b.onclick=function(){if(!p.disabled)p.click()};function s(){b.disabled=p.disabled}s();if(window.MutationObserver)new MutationObserver(s).observe(p,{attributes:true})})()</script>';
 var WP = require('../../lesson/_wpop.js');   /* 第七十七次 老師：秒懂 頁 也 放 三年級 老師 版 */
+var XM = require('./_xm148.js');   /* 第一百四十八次 老師 第 12 點：🎄 Merry Christmas（第四課 之後、最後 一個 分頁）*/
 var B146 = require('./_be146.js');   /* 第一百四十六次 第 4～7 點 */
-var FIX3 = mkFix(CZ.HTML + H2JS + H3JS + GX.html({}) + B146.HTML + BACKJS + WP.html('../../phonics/au/'));
-var FIX = function (h) { h = FIX3(h); var a = '<a href="../index.html">⬅ 第三、四課 大廳</a>'; if (h.split(a).length !== 2) throw new Error('老師 上課 版：找不到 大廳 按鈕'); return h.replace(a, '<button id="pgBack">⬅ 回到 上一頁</button>\n ' + a); };
+var FIX3 = mkFix(CZ.HTML + H2JS + H3JS + GX.html({}) + B146.HTML + BACKJS + WP.html('../../phonics/au/') + XM.HTML);
+var FIX = function (h) { XM.REP.forEach(function (q) { if (h.split(q[0]).length - 1 !== q[2]) throw new Error('老師 上課 版：聖誕 圖 接 不 上'); h = h.split(q[0]).join(q[1]); }); h = FIX3(h); var a = '<a href="../index.html">⬅ 第三、四課 大廳</a>'; if (h.split(a).length !== 2) throw new Error('老師 上課 版：找不到 大廳 按鈕'); return h.replace(a, '<button id="pgBack">⬅ 回到 上一頁</button>\n ' + a); };
 var PAGES = [{ file: 'index.html', unit: '第三、四課', tqUnit: 34, title: '三年級 第三、四課｜老師 上課 版', other: '../index.html', otherName: '⬅ 第三、四課 大廳', tabs: TABS1, noRv: 1, fix: FIX }];
 
 /* 這一頁 自己 的 版面：Word 主詞 顏色、第三、四課 的 圖、陷阱 卡 劃掉 的 錯 句 */
@@ -342,9 +345,9 @@ var CSS = G3.CSS + ART.CSS +
   /* 1(5)：一個 字 一張 的 單字 卡，注音 方塊 不 用 那麼 大 */
   '#card.one .zqz{font-size:.3em}';
 CSS += T75.CSS + '#card.no-en .tk.tight .zh{width:auto!important;display:block!important}';
-var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS + GX.CSS + '#pgBack:disabled{opacity:.35}' + WP.CSS + B146.CSS;
+var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS + GX.CSS + '#pgBack:disabled{opacity:.35}' + WP.CSS + B146.CSS + XM.CSS;
 
 /* 量測、語音 收集 用：全部 的 卡 */
-var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7);
+var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7, XM.TAB);
 
 module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX, GLX: { we: '我們', they: '他們', good: '好的', job: '工作', try: '試', again: '再一次' }, ALL: ALL, SAY3: SAY3, mkFix: mkFix, baseCSS: baseCSS };
