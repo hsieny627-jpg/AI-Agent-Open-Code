@@ -53,7 +53,8 @@ global.SECRET = async (br, H, ok) => { for (const vp of [[1180, 820], [820, 1180
   const W = { sec1: ['cv'], sec2: ['cv', 'cv', 'cv'], sec3: ['cvc', 'cvc', 'cvc', 'cvc', 'cvc'] };
   for (const k of Object.keys(W)) { const r = await p.evaluate(async k => { const i = PHM.SC.findIndex(x => x.k === k), cv = PHM.SC.findIndex(x => x.k === 'cv0'), cvc = PHM.SC.findIndex(x => x.k === 'cvc'); await PHM.scPlay(i, 'all'); const st = document.getElementById('stage'), R = st.getBoundingClientRect();
       return { i, cv, cvc, rows: [...st.querySelectorAll('.wrow')].map(w => [...w.querySelectorAll('.bx')].map(b => b.classList.contains('c') ? 'c' : 'v').join('')), over: [...st.querySelectorAll('.bx,.st,.cap')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.right > R.right + 2 || q.left < R.left - 2); }).length, cap: st.querySelector('.cap').textContent, nul: /null|undefined/.test(st.textContent) }; }, k);
-    ok(r.i > r.cv && r.i < r.cvc, tag + ' ' + k + ' 位置 ' + r.i); ok(r.rows.join() === W[k].join(), tag + ' ' + k + ' 子母 框 ' + r.rows.join()); ok(!r.over && !r.nul && /子/.test(r.cap), tag + ' ' + k + ' 超出／null／說明 ' + JSON.stringify(r)); }
+    ok(/^sec[12]$/.test(k) ? r.i < r.cv : r.i > r.cv && r.i < r.cvc, tag + ' ' + k + ' 位置 ' + r.i);   /* 第一百一十三次（老師 Q7）：子＋母（sec1、sec2）搬到最前面 */
+    ok(r.rows.join() === W[k].join(), tag + ' ' + k + ' 子母 框 ' + r.rows.join()); ok(!r.over && !r.nul && /子/.test(r.cap), tag + ' ' + k + ' 超出／null／說明 ' + JSON.stringify(r)); }
   const g = await p.evaluate(() => PHM.STGM() && PHM.STGM()[1].map(j => PHM.SC[j] && PHM.SC[j].k).join()); ok(g === 'cvc,seg,chg,sh2', tag + ' 試煉 第 2 關 段落 ' + g);
   ok(!errs.length, tag + ' 秘密 錯誤 ' + errs.join('|')); await ctx.close(); } };
 (async () => { const s = await serve(), br = await chromium.launch();
