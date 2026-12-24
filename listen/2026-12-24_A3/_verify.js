@@ -40,6 +40,7 @@ const GES = {
   race: q => [[q.x, q.y], [q.x, q.y]], dragon: q => [[q.x, q.y + 130], [q.x, q.y + 70], [q.x, q.y + 20], [q.x, q.y], [q.x, q.y], [q.x, q.y], [q.x, q.y]], snake: q => [[q.x, q.y + 130], [q.x, q.y + 70], [q.x, q.y + 20], [q.x, q.y], [q.x, q.y], [q.x, q.y], [q.x, q.y]],
   /* 陀螺：從 陀螺 往 字 的 方向 一彈（手指 沒有 碰到 字，走 六成 就 放開）*/
   storm: q => [[q.x, q.y], [q.x, q.y]],
+  tower: q => [[q.x, q.y], [q.x, q.y - 60], [q.x, q.y - 150], [q.x, q.y - 260]],
   top: q => [0, .2, .4, .6].map(z => [q.cx + (q.x - q.cx) * z, q.cy + (q.y - q.cy) * z])
 };
 /* 像學生一樣用兩根手指同時玩：全部經過真的觸控事件 */
