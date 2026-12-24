@@ -53,12 +53,20 @@ def run(n):
     if n[0]=='p' and os.path.exists(old):                       # 寵物 16～30：外框壓在翅膀上 ➜ 用以前去好背的圖當範圍，外面先塗白
         o=np.array(Image.open(old).convert('RGBA')); q=o[...,:3].copy(); q[o[...,3]<128]=255; best=max(((lambda r:(cv2.minMaxLoc(r)[1],cv2.minMaxLoc(r)[3],sc))(cv2.matchTemplate(im,cv2.resize(q,None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA),cv2.TM_CCOEFF_NORMED)) for sc in (.9,.95,1.0) if int(q.shape[0]*sc)<=h and int(q.shape[1]*sc)<=w),key=lambda t:t[0]); (ox,oy),sc=best[1],best[2]
         ma=cv2.resize(o[...,3],None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA); full=np.zeros((h,w),np.uint8); full[oy:oy+ma.shape[0],ox:ox+ma.shape[1]]=ma; full=ndi.binary_dilation(full>40,iterations=2); im=im.copy(); im[~full]=255; L=T=R=B=0
+    if n in WIPE:                                                 # 卡片上的號碼、英文字先塗白，去背以後再把連到外面的白色拿掉
+        im=im.copy()
+        for l,t,r,b in WIPE[n]: im[int(h*t):int(h*b),int(w*l):int(w*r)]=255
     bad=np.ones((h,w),np.float32)
     if n in BADGE or (n[0]=='b' and 31<=int(n[1:])<=44) or (n[0]=='g' and 37<=int(n[1:])<=66):    # 角落的號碼圓牌：柔柔淡掉
         yy,xx=np.mgrid[0:h,0:w]
         for cx,cy,r in ((.085*w,.085*w,.135*w),(w-.085*w,.085*w,.12*w)): bad*=np.clip((np.hypot(xx-cx,yy-cy)-r)/(.07*w),0,1)
+    if n in WIPE:                                                 # 塗白的那一塊旁邊柔柔淡掉，翅膀不會像被刀切一樣平
+        yy,xx=np.mgrid[0:h,0:w]; l,t,r,b=WIPE[n][0]; dx=np.maximum(np.maximum(l*w-xx,xx-r*w),0); dy=np.maximum(np.maximum(t*h-yy,yy-b*h),0); bad*=np.clip(np.hypot(dx,dy)/(.075*w),0,1)
+    if n in RING: yy,xx=np.mgrid[0:h,0:w]; cx,cy,r=RING[n]; bad*=np.clip((np.hypot(xx-cx*w,yy-cy*w)-r*w)/(.018*w),0,1)
     sl=(slice(int(h*T),h-int(h*B)),slice(int(w*L),w-int(w*R))); im=im[sl]; bad=bad[sl]; a=up4(im); m=cut(a); d=depth(a); H,W=m.shape
     m=np.clip((m-.12)/.72,0,1)*cv2.resize(bad,(W,H),interpolation=cv2.INTER_LINEAR); lab,k=ndi.label(m>.3)          # 只留人（最大塊）和夠大的碎片（火焰、能量）
+    if n in WIPE:
+        A=a.astype(int); wh=(A.min(2)>222)&(A.max(2)-A.min(2)<26); lb,_=ndi.label(wh); sd=np.zeros_like(wh); sd[0]=1; sd[:int(H*.72),0]=1; sd[:int(H*.72),-1]=1; ids=np.unique(lb[sd&wh]); hole=np.isin(lb,ids[ids>0]); hole=cv2.GaussianBlur(ndi.binary_dilation(hole,iterations=2).astype(np.float32),(0,0),1.6); m=m*np.clip(1-hole*1.15,0,1); lab,k=ndi.label(m>.3)
     if k>1:
         sz=ndi.sum(np.ones_like(lab),lab,range(1,k+1)); big=int(np.argmax(sz))+1; near=ndi.binary_dilation(cv2.resize((lab==big).astype(np.uint8),(W//8,H//8))>0,iterations=9); near=cv2.resize(near.astype(np.uint8),(W,H),interpolation=cv2.INTER_NEAREST)>0
         ok=np.zeros(k+1,bool); ok[big]=1; mx=ndi.maximum(near,lab,range(1,k+1))
@@ -82,7 +90,7 @@ def run(n):
     # 代表色（最亮最鮮豔的）給特效用
     hs=cv2.cvtColor(np.clip(col,0,255).astype(np.uint8),cv2.COLOR_RGB2HSV).astype(np.float32); wt=(hs[...,1]/255)**2*(hs[...,2]/255)**2*(al>.6); q=np.bincount((hs[...,0].astype(int)%180//6).ravel(),wt.ravel(),30); top=int(np.argmax(q+np.roll(q,1)*.5+np.roll(q,-1)*.5)); c=cv2.cvtColor(np.uint8([[[top*6+3,205,255]]]),cv2.COLOR_HSV2RGB)[0,0]
     return dict(w=ww,h=hh,half=half,c='#%02x%02x%02x'%tuple(int(v) for v in c))
-OV={}; BADGE={'g17','g25','g29','g31'}
+OV={}; BADGE={'g17','g25','g29','g31'}; WIPE={'b16':[(0,0,.29,.185),(.955,0,1,1),(0,0,.045,.2)],'g20':[(.03,0,.27,.2),(.4,0,1,.06),(.94,.93,1,1)]}; RING={'p03':(.095,.098,.105),'p11':(.095,.098,.105),'p13':(.095,.098,.105)}
 if os.path.exists(os.path.join(HERE,'hero_ov.json')): OV={k:tuple(v) for k,v in json.load(open(os.path.join(HERE,'hero_ov.json'))).items()}
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True); mf=os.path.join(HERE,'hero.json'); L=sys.argv[1:] or sorted(f[:-4] for d in ('chars','pets') for f in os.listdir(os.path.join(ROOT,'rpg',d)) if f.endswith('.jpg'))
