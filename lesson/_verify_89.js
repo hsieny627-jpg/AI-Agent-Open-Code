@@ -5,6 +5,7 @@
 const { chromium } = require('playwright'), path = require('path');
 const SITES = process.argv.slice(2).length ? process.argv.slice(2) : ['g3l34', 'g4l34', 'g3l3', 'g4l3', 'review2'];
 const VPS = (process.env.VP || '1024x768,820x1180,1920x1080').split(',').map(s => s.split('x').map(Number));
+/* 第一百五十次：PART=1/4 ＝ 1024x768 的「每一題」分成 4 份同時跑（Review 2 題目多，一次跑要 7 分鐘以上）*/ const PT = (process.env.PART || '1/1').split('/').map(Number); let qn = 0;
 let n = 0, fails = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log('✗ ' + m); } }, ST = {};
 (async () => { const b = await chromium.launch();
   for (const site of SITES) for (const [W, H] of VPS) { const tag = site + ' ' + W + 'x' + H;
@@ -14,7 +15,7 @@ let n = 0, fails = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log
     await p.goto('file://' + path.resolve(__dirname, '..', site, 'index.html')); await p.waitForTimeout(300);
     const qb = await p.evaluate(() => Object.keys(QB).map(k => [k, QB[k].length]));
     let w2 = 0, w3 = 0, tot = 0, skipDone = 0;
-    for (const [k, len] of qb) for (let i = 0; i < len; i++) { if (W !== 1024 && i > 1) break;
+    for (const [k, len] of qb) for (let i = 0; i < len; i++) { if (W !== 1024 && i > 1) break; if (W === 1024 && qn++ % PT[1] !== PT[0] - 1) continue;
       const lab = tag + ' ' + k + ' 第 ' + (i + 1) + ' 題';
       await p.evaluate(([k, i]) => { document.querySelector('#fbk').className = 'fbk'; window.__L34.startWith([[k, i]]); }, [k, i]); await p.waitForTimeout(40);
       const q = await p.evaluate(() => ({ dec: window.__L34.g.q.dec, ans: window.__L34.g.q.ans, ord: window.__L34.g.q.ord }));

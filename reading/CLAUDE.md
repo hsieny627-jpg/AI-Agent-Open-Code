@@ -2,6 +2,7 @@
 
 ## 2026-12-24 第一百五十次
 - 🎤 第一次按錄音先演「iPad 會跳出視窗，請務必點同意（允許）」動畫（共用 `review2/_rec.js` `REC.gate`，規格 `review2/CLAUDE.md` 最上面）。量測 `ONLY=朗讀 node review2/_verify_150.js micpage`。
+- 整支 `_verify_124.js` 要 8 分鐘以上 ➜ `PART=1/6 node reading/_verify_124.js`（1～6 分開同時跑）。
 
 ## 2026-12-18 第一百二十九次（先讀）— 整篇 分數 兩個 數字（老師 Q4 甲＋乙）
 - 學生 的〔📒 我 的 紀錄〕和 錄音 分頁 上面：「⭐ 整篇 N 分（沒 錄 的 算 0 分）｜錄 過 的 平均 M 分」兩個 都 寫（`_app.js` `logView`／`sents`）。老師 要 用 哪 一個 排名 ＝ 老師看板〔🏅 比賽 練習〕切換（`../score/CLAUDE.md` 第一百二十九次）。成績 送出 的 內容 沒 變。

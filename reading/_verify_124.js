@@ -145,6 +145,9 @@ async function login(br, f, g) { for (const q of ['', '&live=1']) { const T = f 
   let df = ''; try { df = cp.execSync('git status --short _data.js', { cwd: D }).toString().trim(); } catch (e) {} ok(!df, '_data.js 一個 字 都 不 能 改：' + df);
   for (const f of ['index.html', 's.html']) { const h = fs.readFileSync(path.join(D, f), 'utf8'); ok(/live=/.test(h) && /SCNOPW=1/.test(h) && h.indexOf('SCNOPW') < h.indexOf('SCSRC0'), f + '：?live= 才 SCNOPW，而且 在 成績 引擎 前面'); ok(!/兩人 ?一組 ?平板/.test(h), f + '：不 寫「兩人 一組 平板」'); }
   const ONE = process.argv[3];   /* node reading/_verify_124.js '' one ＝ 只 量 一 種（改 程式 時 用）*/
-  for (const f of ONE ? ['index.html'] : ['index.html', 's.html']) for (const g of ONE ? [3] : [3, 4]) for (const vp of ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [1920, 1080]]) { await flow(br, vp, f, g); if (vp[0] === 1180 || f === 's.html') await extra(br, vp, f, g); }
-  for (const f of ['index.html', 's.html']) for (const g of ONE ? [3] : [3, 4]) await login(br, f, g);
+  /* 第一百五十次：PART=1/4 ＝ 12 種分成 4 份同時跑（整支一次跑要 8 分鐘以上）*/
+  const PT = (process.env.PART || '1/1').split('/').map(Number), LS = [];
+  for (const f of ONE ? ['index.html'] : ['index.html', 's.html']) for (const g of ONE ? [3] : [3, 4]) for (const vp of ONE ? [[1180, 820]] : [[1180, 820], [820, 1180], [1920, 1080]]) LS.push([vp, f, g]);
+  for (const [vp, f, g] of LS.filter((x, i) => i % PT[1] === PT[0] - 1)) { await flow(br, vp, f, g); if (vp[0] === 1180 || f === 's.html') await extra(br, vp, f, g); }
+  if (PT[0] === 1) for (const f of ['index.html', 's.html']) for (const g of ONE ? [3] : [3, 4]) await login(br, f, g);
   await br.close(); F.forEach(x => console.log('✘ ' + x)); console.log('reading/_verify_124.js：' + n + ' 項，' + F.length + ' 失敗'); process.exit(F.length ? 1 : 0); })();
