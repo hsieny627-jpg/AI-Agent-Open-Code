@@ -1,14 +1,11 @@
-/* phonics/heart/scene.js — 「找到心，就會拼」的 3D 世界（用 vs/a3/ 的 3D 引擎）
- * 一個字 ＝ 一位（或好幾位）橫著飛的戰士：頭在左（前面的子音）、心在中間（母音）、腳在右（後面的子音），跟英文字從左到右一樣。
- * 還沒裝上的地方 ＝ 暗藍色的影子；裝上字母 ＝ 那個地方亮起來。亂字風暴 ＝ 一大團亂飛的字母，答對一題小一點，全部答完天空放晴。
- * HS.init(host,{hero})、HS.rect(x,y,w,h) 戰士飛在畫面的哪一塊、HS.word([{h,c,f,on}…])、HS.on(i,k,v)、HS.pop(i,k)、HS.at(i,k) 螢幕位置、HS.storm(v)、HS.strike(k)、HS.win() */
+/* phonics/heart/scene.js — 拉霸機第 4 版的 3D 世界（用 vs/a3/ 的 3D 引擎＋mech.js 的機械戰神）
+ * 一個音節 ＝ 一台機械戰神，三個分開的零件由左到右：頭（前面的子音）、心（母音）、腳（後面的子音），每個零件站在自己那一格字母的正上方。
+ * 還沒裝上 ＝ 透明的外框；裝上字母 ＝ 零件飛過來裝好、發亮。亂字風暴 ＝ 一大團亂飛的字母，答對一題小一點，全部答完天空放晴。
+ * HS.init(host)、HS.rect(x,y,w,h) 沒有機器的時候飛在哪一塊、HS.seg([{h:[左,右],c:…,f:…}…],y0,y1) 對著哪幾格、HS.word([{h,c,f,on}…])、HS.on(i,k,v)、HS.pop(i,k)、HS.at(i,k)、HS.bot(i,k) 螢幕位置、HS.storm(v)、HS.strike(k)、HS.win() */
 (function () {
   'use strict';
-  var U = E3.U, T = window.THREE, V = U.V, lin = U.lin, rnd = U.rnd, clamp = U.clamp, lerp = U.lerp, eo = U.eo, HS = window.HS = { ok: 0 }, e = null, M = [], NM = 'b18', R = null, SV = 0, ST = 0, TK = [], GO = 1;
-  var COL = { h: '#4aa3ff', c: '#ff3b5c', f: '#4aa3ff' };
-  /* 每一位戰士：頭、心、腳在圖上的位置（左 0～右 1，下 0～上 1）；z ＝ 脖子、腰的高度 */
-  var AN = { b18: { h: [.49, .87], c: [.49, .655], f: [.6, .1], z: [.765, .47] }, b12: { h: [.52, .85], c: [.52, .64], f: [.47, .09], z: [.755, .46] }, b20: { h: [.46, .83], c: [.49, .64], f: [.5, .1], z: [.755, .47] }, b14: { h: [.42, .82], c: [.5, .62], f: [.72, .12], z: [.735, .45] }, g24: { h: [.48, .8], c: [.5, .585], f: [.6, .12], z: [.665, .43] }, g28: { h: [.5, .76], c: [.5, .57], f: [.57, .12], z: [.65, .42] } };
-  HS.HEROES = Object.keys(AN);
+  var U = E3.U, T = window.THREE, V = U.V, lin = U.lin, rnd = U.rnd, clamp = U.clamp, lerp = U.lerp, eo = U.eo, HS = window.HS = { ok: 0 }, e = null, M = [], R = null, SV = 0, ST = 0, TK = [], GO = 1;
+  var COL = { h: '#4aa3ff', c: '#ff3b5c', f: '#4aa3ff' }, ORD = ['h', 'c', 'f'], HM = window.HM;
   /* ── 天空、雲海 ── */
   var A0 = { a: '#071f6b', b: '#1c5fc4', c: '#ffb98a', sc: '#ffe6bc', cc: '#c9dcff', fog: '#5a86c9' }, A1 = { a: '#05081c', b: '#101a44', c: '#4a2c6e', sc: '#7d5bd6', cc: '#2b3568', fog: '#131a3c' }, SK = null, CM = null, C0 = {}, C1 = {};
   function stage() {
@@ -37,49 +34,54 @@
       if (HS.busy && Math.random() < dt * .5) { u.uF.value = .7; } });
   }
 
-  /* ── 戰士 ── */
-  var ZF = 'uniform vec3 uZ,uZa;uniform vec2 uZe;', ZM = 'float zh=smoothstep(uZe.x-.025,uZe.x+.025,vUv.y),zf=1.-smoothstep(uZe.y-.03,uZe.y+.03,vUv.y),zc=1.-zh-zf;float zl=zh*uZ.x+zc*uZ.y+zf*uZ.z;float zn=texture2D(uN,vUv*vec2(1.7,1.1)).r-.5,ye=vUv.y+zn*.24;float fa=1.-smoothstep(uZe.y-.13,uZe.y+.1,ye),ha=smoothstep(uZe.x-.06,uZe.x+.05,vUv.y+zn*.08);float za=mix(1.,uZa.z,fa)*mix(1.,uZa.x,ha)*mix(1.,uZa.y,zc*step(uZa.y,.99));float zlu=dot(t.rgb,vec3(.3,.6,.1));vec3 zg=mix(vec3(.018,.045,.16),vec3(.13,.32,.85),zlu*.8+rm*.9);r=mix(zg,r,clamp(zl,0.,1.));r+=uRc*max(0.,zl-1.)*(.25+lu)*1.2;al*=za;';
-  function zone(H, an) { var z = { value: V(1, 1, 1) }, za = { value: V(1, 1, 1) }, ze = { value: new T.Vector2(an.z[0], an.z[1]) }; [H.f, H.b].forEach(function (o) { var m = o.material; m.uniforms.uZ = z; m.uniforms.uZa = za; m.uniforms.uZe = ze; m.fragmentShader = m.fragmentShader.replace('varying vec2 vUv;', ZF + 'varying vec2 vUv;').replace('gl_FragColor=vec4(r,al*uA);', ZM + 'gl_FragColor=vec4(r,al*uA);'); }); H.zo = z.value; H.za = za.value; }
-  var HF = 'vec2 q=(vUv-.5)*2.6;q.y-=.12;float x=abs(q.x),y=q.y-sqrt(x)*.52;float d=sqrt(x*x+y*y);float b=smoothstep(.82,.70,d);float g=exp(-pow(max(0.,d-.6)*2.6,2.));float n=texture2D(uN,q*.22+vec2(0.,-uT*.12)).g;vec3 c=mix(uC,vec3(1.,.82,.86),smoothstep(.55,.0,length(q-vec2(-.26,.34)))*.8);gl_FragColor=vec4(c*(b*(.75+.5*n)+g*.42*uK)*uA,b*.9*uA);',
-    DF = 'vec2 q=(vUv-.5)*2.;float r=length(q);float g=smoothstep(.1,.0,abs(r-.7))*.9+smoothstep(.3,.18,r)+exp(-r*r*5.)*.35*uK;gl_FragColor=vec4(uC*g*uA,0.);',
-    JF = 'float x=1.-vUv.x,y=(vUv.y-.5)*2.;float n=texture2D(uN,vec2(vUv.x*.55-uT*1.5,vUv.y*.5+uK)).b*.6+texture2D(uN,vec2(vUv.x*1.3-uT*2.6,vUv.y*.9)).g*.4;float w=.16+.55*x*(1.-.3*vUv.x);float a=smoothstep(w,0.,abs(y)+(n-.5)*.5*vUv.x)*pow(1.-vUv.x,1.2)*smoothstep(0.,.05,vUv.x);vec3 c=mix(uC,vec3(1.),smoothstep(.55,1.,a*n*2.));gl_FragColor=vec4(c*a*(.5+n)*uA*1.7,0.);';
-  function spr(f, c, o) { var m = E3.fxm(f, { c: c, nb: o && o.nb }), q = new T.Mesh(E3.planeV(), m); m.depthTest = false; q.renderOrder = (o && o.ro) || 40; e.S.add(q); return { o: q, u: m.uniforms, k: 0, to: 0, pp: 0 }; }
-  function man(i) { var an = AN[NM] || AN.b18, H = e.hero(NM, 6.4, { rim: '#bfe0ff', col: '#ffffff', dp: .2, gl: 1.7 }); zone(H, an); H.u.uSw.value = 2.4; H.u.uBr.value = 1.1; return { H: H, an: an, x: 0, y: 0, k: 1, i: i, ph: i * .9, st: 1, lie: 1, kx: 0, ky: 0, yy: 0, r: 0, fl: 0, vis: 0, al: 0, has: { h: 1, c: 1, f: 1 }, on: { h: 0, c: 0, f: 0 }, o: { h: spr(DF, COL.h), c: spr(HF, COL.c, { nb: 1, ro: 42 }), f: spr(DF, COL.f) }, j: spr(JF, '#7fd0ff', { ro: 19 }) }; }
-  function pt(m, k) { var a = m.an[k], h = m.H.h * m.k, x = (a[0] - .5) * m.H.asp * h, y = (a[1] - .5) * h, c = Math.cos(m.r), s = Math.sin(m.r); return V(m.x + m.kx + x * c - y * s, m.yy + x * s + y * c, .5); }
+  /* ── 機械戰神 ── */
+  var JF = 'float x=1.-vUv.x,y=(vUv.y-.5)*2.;float n=texture2D(uN,vec2(vUv.x*.55-uT*1.5,vUv.y*.5+uK)).b*.6+texture2D(uN,vec2(vUv.x*1.3-uT*2.6,vUv.y*.9)).g*.4;float w=.16+.55*x*(1.-.3*vUv.x);float a=smoothstep(w,0.,abs(y)+(n-.5)*.5*vUv.x)*pow(1.-vUv.x,1.2)*smoothstep(0.,.05,vUv.x);vec3 c=mix(uC,vec3(1.),smoothstep(.55,1.,a*n*2.));gl_FragColor=vec4(c*a*(.5+n)*uA*1.7,0.);',
+    LF = 'float y=(vUv.y-.5)*2.,e=smoothstep(0.,.08,vUv.x)*smoothstep(1.,.92,vUv.x);float n=texture2D(uN,vec2(vUv.x*.6-uT*1.7,vUv.y*.3+uK)).r;float a=exp(-y*y*26.)*1.3+exp(-y*y*5.)*.4*(.5+n);vec3 c=mix(uC,uD,vUv.x);gl_FragColor=vec4(mix(c,vec3(1.),exp(-y*y*60.)*.75)*a*e*uA,0.);';
+  function spr(f, c, d, ro) { var m = E3.fxm(f, { c: c, d: d || c }), q = new T.Mesh(E3.planeV(), m); q.renderOrder = ro || 40; q.frustumCulled = false; q.visible = false; e.S.add(q); return { o: q, u: m.uniforms, k: 0 }; }
+  function man(i) { var K = HM.make(e), m = { K: K, i: i, ph: i * .9, vis: 0, al: 0, has: { h: 1, c: 1, f: 1 }, on: { h: 0, c: 0, f: 0 }, p: {}, k: 1, kx: 0, ss: 0, sg: 0, bo: 0, j: [spr(JF, '#7fd0ff', 0, 19), spr(JF, '#7fd0ff', 0, 19)], ln: [spr(LF, '#5fb4ff', '#ff5c78', 11), spr(LF, '#ff5c78', '#5fb4ff', 11)] }; ORD.forEach(function (k, z) { m.p[k] = { x: (z - 1) * 2.4, y: 0, s: 1, X: (z - 1) * 2.4, Y: 0, S: 1 }; }); return m; }
+  function pt(m, k) { var q = m.p[k]; return V(q.x + m.kx, q.yy === undefined ? q.y : q.yy, .5); }
   function up(dt) {
     M.forEach(function (m) {
-      m.al += ((m.vis ? 1 : 0) - m.al) * Math.min(1, dt * 7); var sh = m.al > .02; m.H.g.visible = sh; ['h', 'c', 'f'].forEach(function (k) { m.o[k].o.visible = sh; }); m.j.o.visible = sh; if (!sh) return;
-      m.st += (m.lie - m.st) * Math.min(1, dt * 3.4); m.kx *= Math.exp(-dt * 4); m.ky *= Math.exp(-dt * 4); m.r = m.st * Math.PI / 2 + Math.sin(e.t * 1.1 + m.ph) * .03 * m.st; m.ss = (m.ss || 0) + ((m.sg || 0) - (m.ss || 0)) * Math.min(1, dt * 2.2); m.r += m.ss * .22; m.yy = m.y + m.ky + Math.sin(e.t * 1.5 + m.ph) * .08 - m.ss * .75; var h = m.H.h * m.k * .5, H = m.H, z = { h: 'x', c: 'y', f: 'z' };
-      H.g.scale.setScalar(m.k); H.g.position.set(m.x + m.kx + Math.sin(m.r) * h, m.yy - Math.cos(m.r) * h, 0); H.g.rotation.set(0, 0, m.r); H.u.uA.value = m.al; H.u.uSw.value = 1.6 + m.st * 2.2; m.fl = Math.max(0, m.fl - dt * 2.6); H.u.uFl.value = m.fl * .55;
-      var bt = Math.pow(Math.max(0, Math.sin(e.t * 4.4 + m.ph)), 6) * .12;
-      ['h', 'c', 'f'].forEach(function (k) { var o = m.o[k], on = m.on[k]; o.k += (on - o.k) * Math.min(1, dt * 6); o.pp = Math.max(0, o.pp - dt * 1.9); H.zo[z[k]] = o.k * (1 + o.pp * .9); H.za[z[k]] += ((m.has[k] ? 1 : 0) - H.za[z[k]]) * Math.min(1, dt * 6); o.o.position.copy(pt(m, k)); var s = k === 'c' ? .62 * m.k * (1 + (o.k > .5 ? bt : 0) + o.pp * .55) : .26 * m.k * (1 + o.pp * 1.2); o.o.scale.set(s, s, 1); o.o.quaternion.copy(e.cam[0].quaternion); o.u.uT.value = e.t; o.u.uK.value = .5 + o.k * .5 + o.pp; o.u.uA.value = m.al * (m.has[k] ? (k === 'c' ? .28 + .72 * o.k : .3 + .7 * o.k) : 0); });
-      var f = pt(m, 'f'), nf = !m.has.f, jw = (nf ? 3.6 : 2.6) * m.k, jh = (nf ? 1.5 : .9) * m.k, j = m.j; j.k += (((m.has.f ? m.on.f : m.on.c) ? 1 : .25) - j.k) * Math.min(1, dt * 4); var bx = nf ? pt(m, 'c').x + 1.1 * m.k : f.x + .1; j.o.position.set(bx + jw * .98 * Math.sin(m.r), (nf ? pt(m, 'c').y : f.y), -.3); j.o.scale.set(jw, jh, 1); j.u.uT.value = e.t; j.u.uK.value = m.ph; j.u.uA.value = m.al * m.st * j.k * .9 * (1 + (m.bo || 0)); m.bo = Math.max(0, (m.bo || 0) - dt * 1.4);
+      m.al += ((m.vis ? 1 : 0) - m.al) * Math.min(1, dt * 7); var sh = m.al > .02, P = m.K.P; m.K.g.visible = sh; if (!sh) { m.j.concat(m.ln).forEach(function (q) { q.o.visible = false; }); return; }
+      m.kx *= Math.exp(-dt * 4); m.ss += (m.sg - m.ss) * Math.min(1, dt * 2.2); m.bo = Math.max(0, m.bo - dt * 1.4);
+      ORD.forEach(function (k, z) {
+        var q = m.p[k], a = Math.min(1, dt * 9), p = P[k], w = m.ss * (k === 'c' ? 0 : 1); q.x += (q.X - q.x) * a; q.y += (q.Y - q.y) * a; q.s += (q.S - q.s) * a; q.yy = q.y + (Math.sin(e.t * 1.5 + m.ph + z * .35) * .055 - w * (.34 + .06 * Math.sin(e.t * 9 + z))) * q.s; p.has = m.has[k]; p.sc = q.s;
+        p.g.position.set(q.x + m.kx, q.yy, 0); p.g.rotation.set(.12 + Math.sin(e.t * .9 + m.ph) * .03, (k === 'c' ? .14 : k === 'f' ? -.32 : 0) + Math.sin(e.t * .7 + m.ph) * .05, (k === 'h' ? .28 : k === 'f' ? -.24 : 0) * w); p.dim = m.ss; p.step(dt, m.al, e.t);
+      });
+      /* 零件和零件中間的能量線：兩邊都裝好才有 */
+      [['h', 'c'], ['c', 'f']].forEach(function (w, i) { var a = m.p[w[0]], b = m.p[w[1]], q = m.ln[i], on = m.al * P[w[0]].k * P[w[1]].k * P[w[0]].ha * P[w[1]].ha * (1 - m.ss), x0 = a.x + .92 * a.s, x1 = b.x - .92 * b.s; q.o.visible = on > .03 && x1 - x0 > .02; if (!q.o.visible) return; q.o.position.set((x0 + x1) / 2 + m.kx, (a.yy + b.yy) / 2 - .02 * a.s, .05); q.o.scale.set(x1 - x0 + .24 * a.s, .62 * a.s, 1); q.u.uT.value = e.t; q.u.uK.value = m.ph + i; q.u.uA.value = on * (.95 + (P[w[0]].pp + P[w[1]].pp) * .6); });
+      /* 靴子噴火 */
+      var f = m.p.f, fk = m.al * P.f.k * P.f.ha * (1 - m.ss); m.j.forEach(function (j, i) { var y = i ? -.5 : .5, jw = (1.25 + m.bo * .8) * f.s, jh = .62 * f.s; j.o.visible = fk > .03; if (!j.o.visible) return; j.o.position.set(f.x + m.kx + 1.02 * f.s + jw * .5, f.yy + y * f.s * .98, .1); j.o.scale.set(jw, jh, 1); j.u.uT.value = e.t; j.u.uK.value = m.ph + i * .37; j.u.uA.value = fk * (.85 + m.bo * .8); });
     });
   }
   /* ── 給外面用 ── */
-  HS.init = function (host, o) { o = o || {}; try { e = HS.e = new E3.Eng(host, { q: o.q, dpr: o.dpr }); } catch (x) { HS.bad = String(x); return 0; } if (AN[o.hero]) NM = o.hero; stage(); cam(1); for (var i = 0; i < 4; i++) M.push(man(i)); e.ups.push(up); HS.M = M; HS.ok = 1; return 1; };
+  HS.init = function (host, o) { o = o || {}; try { e = HS.e = new E3.Eng(host, { q: o.q, dpr: o.dpr }); } catch (x) { HS.bad = String(x); return 0; } stage(); cam(1); for (var i = 0; i < 4; i++) M.push(man(i)); e.ups.push(up); HS.M = M; HS.ok = 1; return 1; };
   function cam(q) { var as = e.W / e.H, z = Math.max(16, 9.6 / (.6115 * as)); e.look([0, .9, z], [0, .5, 0], 34, q ? 1 : .1); e.C.init = 0; e.camUp(0, 0); HS.VP = V(as < 1 ? -3.4 : -6.4, as < 1 ? 2.2 : 1.1, as < 1 ? -9 : -7); HS.VZ = as < 1 ? .85 : 1; HS.rs = 1; }
-  HS.resize = function () { if (!e) return; e.size(); cam(1); lay(); };
-  HS.rect = function (x, y, w, h, up) { R = [x, y, w, h, up]; SG = null; lay(); };
+  HS.resize = function () { if (!e) return; e.size(); cam(1); lay(1); };
+  HS.rect = function (x, y, w, h) { R = [x, y, w, h]; SG = null; lay(); };
   HS.sag = function (v) { M.forEach(function (m) { m.sg = v; }); };
-  var CUR = [], SG = null;
-  function laySeg() { var L = SG[0], y0 = SG[1], y1 = SG[2], k = 1.35, th = 6.4 * (M[0] ? M[0].H.asp : .7) * .9, P = L.map(function (q) { var a = e.wld(q[0], y0, 0, 0), b = e.wld(q[1], y1, 0, 0); k = Math.min(k, (a.y - b.y) / th, (b.x - a.x) / (6.4 * .9)); return [(a.x + b.x) / 2, (a.y + b.y) / 2]; }); M.forEach(function (m, i) { if (!P[i]) return; m.k = k; m.x = P[i][0]; m.y = P[i][1]; }); }
-  function lay() { if (e && SG && M[0]) return laySeg(); if (!e || !R) return; var n = Math.max(1, CUR.length), a = e.wld(R[0], R[1], 0, 0), b = e.wld(R[0] + R[2], R[1] + R[3], 0, 0), W = b.x - a.x, H = a.y - b.y, cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, L = 6.4, th = L * (M[0] ? M[0].H.asp : .7) * .9, k = R[4] ? Math.min(H / (L * 1.06), 1.5) : Math.min(H / th, W / (n * L * 1.02), 1.35); M.forEach(function (m, i) { if (i >= n) return; m.k = k; m.x = cx + (i - (n - 1) / 2) * Math.min(W / n, L * k * 1.12); m.y = cy; }); }
-  /* 每一位戰士自己的一段：L ＝ [[左 px, 右 px], …]（對著機器上那幾個轉輪），y0～y1 ＝ 飛的高度範圍 */
+  var CUR = [], SG = null, HT = 2.62, WD = 2.1;   /* 一台的高（肩膀到肩膀）、一個零件的寬 */
+  function pose(m, k, x, y, s, q) { var a = m.p[k]; a.X = x; a.Y = y; a.S = s; if (q || m.al < .1) { a.x = x; a.y = y; a.s = s; } }
+  function lay(q) { if (!e) return; if (SG) { var L = SG[0], P = [], s = 9, ya = e.wld(e.W / 2, SG[1], 0, 0).y, yb = e.wld(e.W / 2, SG[2], 0, 0).y, C = []; L.forEach(function (w, i) { ORD.forEach(function (k) { if (w && w[k]) { var a = e.wld((w[k][0] + w[k][1]) / 2, SG[2], 0, 0).x; C.push(a); P.push([i, k, a]); } }); }); C.sort(function (a, b) { return a - b; }); s = Math.min((ya - yb) / HT, 1.9); for (var i = 1; i < C.length; i++) s = Math.min(s, (C[i] - C[i - 1]) / WD); var yc = Math.min((ya + yb) / 2, yb + (HT / 2 + .06) * s);   /* 貼近機器 */ P.forEach(function (p) { if (M[p[0]]) pose(M[p[0]], p[1], p[2], yc, s, q); });
+      /* 這個字沒有的零件（關卡中間三個零件一起出來）：放在旁邊，不會停在上一個字的位置 */
+      CUR.forEach(function (w, i) { var m = M[i], h = ORD.filter(function (k) { return L[i] && L[i][k]; })[0]; if (!m) return; ORD.forEach(function (k) { if (w[k] && !(L[i] && L[i][k])) pose(m, k, (h ? m.p[h].X + (ORD.indexOf(k) - ORD.indexOf(h)) * WD * 1.06 * s : 0), yc, s, q); }); }); return; }
+    if (!R) return; var n = Math.max(1, CUR.length), a = e.wld(R[0], R[1], 0, 0), b = e.wld(R[0] + R[2], R[1] + R[3], 0, 0), W = b.x - a.x, H = a.y - b.y, g = 2.22, z = Math.min(H / HT, W / (n * g * 3.3), 2.6); M.forEach(function (m, i) { if (i >= n) return; ORD.forEach(function (k, j) { pose(m, k, (a.x + b.x) / 2 + (i - (n - 1) / 2) * W / n + (j - 1) * g * z, (a.y + b.y) / 2, z, q); }); }); }
   HS.seg = function (L, y0, y1) { SG = [L, y0, y1]; R = null; lay(); };
-  HS.word = function (L) { CUR = L; M.forEach(function (m, i) { var q = L[i]; m.vis = !!q; if (!q) return; m.has = { h: !!q.h, c: !!q.c, f: !!q.f }; m.on = { h: q.on && q.on.h ? 1 : 0, c: q.on && q.on.c ? 1 : 0, f: q.on && q.on.f ? 1 : 0 }; if (q.lie !== undefined) m.lie = q.lie; else m.lie = 1; }); lay(); };
-  HS.on = function (i, k, v) { var m = M[i]; if (!m) return; v = v === undefined ? 1 : v; if (v && !m.on[k]) HS.pop(i, k); m.on[k] = v; };
-  HS.pop = function (i, k) { var m = M[i]; if (!m || !m.vis) return; m.o[k].pp = 1; if (k === 'f') m.bo = 1.2; if (e.q > 1) e.glows(pt(m, k), 5, 1.4, lin(COL[k]).multiplyScalar(1.6), .2, .5, .4); };
-  /* 換一位戰士 */
-  HS.who = function (n) { if (!e || !AN[n] || n === NM) return; NM = n; M.forEach(function (m) { ['h', 'c', 'f'].forEach(function (k) { e.S.remove(m.o[k].o); }); e.S.remove(m.j.o); m.H.kill(); }); M.length = 0; for (var i = 0; i < 4; i++) M.push(man(i)); lay(); };
-  HS.lie = function (v) { M.forEach(function (m) { m.lie = v; }); };
-  HS.at = function (i, k) { var m = M[i]; if (!m) return null; return e.scr(pt(m, k), 0); };
+  HS.word = function (L) { CUR = L; M.forEach(function (m, i) { var q = L[i]; m.vis = !!q; if (!q) return; m.sg = 0; ORD.forEach(function (k) { m.has[k] = q[k] ? 1 : 0; m.on[k] = q.on && q.on[k] ? 1 : 0; var p = m.K.P[k]; if (p.to !== m.on[k]) { p.to = m.on[k]; if (m.on[k] && m.has[k]) p.pp = Math.max(p.pp, .6); } }); }); lay(); };
+  HS.on = function (i, k, v) { var m = M[i]; if (!m) return; v = v === undefined ? 1 : v; m.on[k] = v ? 1 : 0; m.K.P[k].on(v); if (v && m.vis) setTimeout(function () { if (m.vis && m.on[k]) dock(m, k); }, 330); };
+  /* 裝好的那一下：火花＋光圈 */
+  function dock(m, k) { var p = pt(m, k), c = lin(COL[k]), s = m.p[k].s; p.z = .9 * s; e.ring(p, 1.9 * s, { c: k === 'c' ? '#ff8a9c' : '#a9dcff', m: .42 }); if (e.q > 1) { e.sparks(p, 12, 4.2 * s, lin('#ffe6a8').multiplyScalar(2), .09 * s); e.glows(p, 4, 1.2 * s, c.multiplyScalar(1.4), .24 * s, .45, .3); } if (k === 'f') m.bo = 1.4; }
+  HS.pop = function (i, k) { var m = M[i]; if (!m || !m.vis) return; m.K.P[k].pop(); if (k === 'f') m.bo = 1.2; if (e.q > 1 && m.on[k]) { var p = pt(m, k); p.z = .9 * m.p[k].s; e.glows(p, 5, 1.4 * m.p[k].s, lin(COL[k]).multiplyScalar(1.6), .2 * m.p[k].s, .5, .4); } };
+  HS.at = function (i, k) { var m = M[i]; if (!m || !m.vis) return null; return e.scr(pt(m, k), 0); };
+  /* 零件最下面、最上面在螢幕上的高度 */
+  HS.bot = function (i, k, t) { var m = M[i]; if (!m || !m.vis) return null; var p = pt(m, k), h = { h: [.98, 1.1], c: [1.28, 1.28], f: [1.12, 1.12] }[k]; p.y += (t ? h[1] : -h[0]) * m.p[k].s; return e.scr(p, 0); };
   HS.storm = function (v, now) { SV = v; if (now) { ST = v; mix(0); } };
   HS.lv = function () { return SV; };
+  HS.last = function () { return { w: CUR, s: SG, r: R, v: SV }; };   /* 改用圖的時候，接著現在這個字 */
   /* 答對：全部的戰士發出一道光，打中風暴 */
-  HS.strike = function (big) { var c = HS.VP.clone(); c.y += .6; M.forEach(function (m, i) { if (!m.vis) return; m.fl = 1; m.bo = 2; m.kx = .5; var a = pt(m, 'h'); a.x -= .3; setTimeout(function () { if (!m.vis) return; m.kx = -1.1; if (ST > .03) e.beam(a, c, { r: big ? .5 : .3, c: '#ffd76a', d: '#ff9a2a', m: .5 }); }, 120 + i * 90); }); setTimeout(function () { if (ST < .03) return; var u = VX.material.uniforms; u.uF.value = big ? 2 : 1.2; CM.uniforms.uF.value = .6; e.ring(c, big ? 6 : 3.6, { c: '#ffe08a', m: .6 }); e.sparks(c, big ? 40 : 20, 9, lin('#ffd98a').multiplyScalar(2.4), .16); if (big) { e.pp.fl = Math.max(e.pp.fl, .35); e.glows(c, 26, 6, lin('#ffdf9a').multiplyScalar(1.6), .5, 1.1, 0); } }, 330); };
+  HS.strike = function (big) { var c = HS.VP.clone(); c.y += .6; M.forEach(function (m, i) { if (!m.vis) return; ORD.forEach(function (k) { m.K.P[k].pop(); }); m.bo = 2; m.kx = .5; setTimeout(function () { if (!m.vis) return; m.kx = -1.1; var a = pt(m, m.has.h ? 'h' : 'c'); a.x -= .7 * m.p.c.s; a.z = .6; if (ST > .03) e.beam(a, c, { r: big ? .5 : .3, c: '#ffd76a', d: '#ff9a2a', m: .5 }); }, 120 + i * 90); }); setTimeout(function () { if (ST < .03) return; var u = VX.material.uniforms; u.uF.value = big ? 2 : 1.2; CM.uniforms.uF.value = .6; e.ring(c, big ? 6 : 3.6, { c: '#ffe08a', m: .6 }); e.sparks(c, big ? 40 : 20, 9, lin('#ffd98a').multiplyScalar(2.4), .16); if (big) { e.pp.fl = Math.max(e.pp.fl, .35); e.glows(c, 26, 6, lin('#ffdf9a').multiplyScalar(1.6), .5, 1.1, 0); } }, 330); };
   HS.miss = function () { VX.material.uniforms.uF.value = .8; };
-  HS.win = function () { SV = 0; M.forEach(function (m, i) { if (!m.vis) return; m.fl = 1; m.bo = 3; setTimeout(function () { var a = pt(m, 'c'); e.ring(a, 5, { c: '#ffe08a', m: .9 }); e.glows(a, 30, 5, lin('#ffe2a0').multiplyScalar(1.6), .4, 1.6, 1); }, 200 * i); }); };
+  HS.win = function () { SV = 0; M.forEach(function (m, i) { if (!m.vis) return; ORD.forEach(function (k) { m.K.P[k].pop(); }); m.bo = 3; setTimeout(function () { var a = pt(m, 'c'); e.ring(a, 5, { c: '#ffe08a', m: .9 }); e.glows(a, 30, 5, lin('#ffe2a0').multiplyScalar(1.6), .4, 1.6, 1); }, 200 * i); }); };
   HS.busy = 0; HS.go = function (v) { GO = v; };
   HS.step = function (dt) { if (!e || e.lost) return; if (e.W && HS.host && 0) HS.resize(); e.step(dt); e.render(); };
 })();

@@ -1,4 +1,4 @@
-/* node phonics/heart/_build.js — ❤ 找到心，就會拼：把 _data.js 變成網頁讀的 data.js＋phonics/map4.html（拉霸機第 4 版），並檢查規則（有錯就停，不寫檔）
+/* node phonics/heart/_build.js — 🎰 拼音拉霸機：把 _data.js 變成網頁讀的 data.js＋phonics/map4.html（拉霸機第 4 版），並檢查規則（有錯就停，不寫檔）
  * 每一個字 ➜ 一格一格的字母：[字母, 哪一塊（h 頭 c 心 f 腳 x 睡著）, 聲音檔們, 注音, KK, IPA, 第幾位戰士] */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), R = path.join(__dirname, '..', '..'), AU = path.join(R, 'phonics/au'), Z = require('../../lesson/_zy.js'), D = require('./_data.js'), L3 = require('../../score/_l3.js');
@@ -6,6 +6,8 @@ const ERR = [], err = s => ERR.push(s), has = f => fs.existsSync(path.join(AU, f
 /* 還沒進 _zy.js 的短母音字：三個字母、一個字母一個聲音，照規則 */
 const VP = { a: 'AE', e: 'EH', i: 'IH', o: 'AA', u: 'AH' }, CP = { b: 'B', c: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', k: 'K', l: 'L', m: 'M', n: 'N', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', x: 'K+S', y: 'Y', z: 'Z' };
 for (const v in D.CVC) for (const w in D.CVC[v]) { const g = `${w[0]}:${CP[w[0]]} ${w[1]}:${VP[w[1]]} ${w[2]}:${CP[w[2]]}`; if (w.length !== 3 || w[1] !== v) err('不是這顆心的字 ' + w); if (!Z.zy(w)) Z.W[w] = { g, sy: w }; }
+/* four 跟 your 一起教（同一塊 our）：o 唸、u 不發音，兩個字顏色一樣（全站字典 four 的 ou 是一塊，只有這一頁改）*/
+Z.W.four = Object.assign({}, Z.W.four, { g: 'f:F o:AO u:- r:RC' });
 /* ── 字母 ➜ 聲音檔（跟單字秒懂頁 lesson/_wpop.js 的 auCols 同一套規則）── */
 const IP = { 'aɪ': 's_ii', j: 's_y', 'uː': 's_uu', 'ɪ': 's_ih', t: 's_t', w: 's_w', 'iː': 's_ee', i: 's_ee', 'ð': 's_dh', 'ɛ': 's_eh', 'æ': 's_ae', h: 's_h', 'oʊ': 's_oa', m: 's_m', z: 's_z', 'ɑː': 's_aa', 'ɹ': 's_r', 'ɔː': 's_ao', 'ɜ': 's_er', 'aʊ': 's_ou', f: 's_f', n: 's_n', 'ɡ': 's_g', g: 's_g', 'ʊ': 's_oo', d: 's_d', 'dʒ': 's_j', b: 's_b', 'ə': 's_uh', 'ʌ': 's_uh', 'eɪ': 's_ai', l: 's_l', k: 's_k', p: 's_p', s: 's_s', 'ŋ': 's_ng', v: 's_v', ks: 's_x', 'tʃ': 's_ch', 'θ': 's_th', 'ʃ': 's_sh', 'ɚ': 's_rr' };
 const CODA = { s_b: 's_eb', s_d: 's_ed', s_g: 's_eg', s_k: 's_ek', s_p: 's_ep', s_t: 's_et', s_m: 's_em', s_n: 's_en', s_l: 's_el', s_ch: 's_ech' }, isV = t => /^(aɪ|uː|ɪ|iː|i|ɛ|æ|oʊ|ɑː|ɔː|ɜ|aʊ|ʊ|ə|ʌ|eɪ)$/.test(t);
@@ -33,6 +35,19 @@ function syl(w) { const x = WD[w], out = []; for (let s = 0; s < x.n; s++) { con
 const LES = D.LES.map(L => { const W = Object.keys(L.w).map(w => { const x = L.w[w]; word(w, x[0], x[1]); if (!WD[w]) return null; const e = S.W[w] || S.W[w[0].toUpperCase() + w.slice(1)]; if (!WD[w].a) { if (e) WD[w].f = S.D[e[0]] + e[1] + '.mp3'; else if (has('w_c58_' + w)) WD[w].f = 'phonics/au/w_c58_' + w + '.mp3'; else if (has('sy_' + w)) WD[w].f = 'phonics/au/sy_' + w + '.mp3'; else err('缺整個字的錄音 ' + w); if (WD[w].f && !fs.existsSync(path.join(R, WD[w].f))) err('錄音檔不在 ' + WD[w].f); }
     if (WD[w].n > 1) WD[w].y = syl(w); const G = WD[w].g; x[2].forEach(s => { if (!D.RULE[s[2]]) err('沒有這條規則 ' + s[2]); if (s[1] >= G.length) err('超出格數 ' + w); }); const cut = []; G.forEach(g => { cut[g[6]] = (cut[g[6]] || '') + g[0]; }); if ((x[3] || w) !== cut.join('·')) err(`音節切法不一樣 ${w}：資料 ${x[3] || w}｜注音 ${cut.join('·')}`); return [w, x[2]]; }).filter(Boolean);
   const ok = W.map(x => x[1].length); for (let i = 1; i < ok.length; i++) if (Math.min(ok[i], 2) < Math.min(ok[i - 1], 2)) err(`${L.id} 沒有照「從最好拼到最難」排：${W[i][0]}`); return { id: L.id, g: L.g, l: L.l, t: L.t, w: W }; });
+/* 動畫用的別的字（有美式錄音才可以放）*/
+for (const w in D.EX) { if (WD[w]) continue; word(w, D.EX[w][0], D.EX[w][1]); if (!WD[w]) continue; const e = S.W[w]; if (!e) { err('別的字沒有錄音 ' + w); continue; } WD[w].f = S.D[e[0]] + e[1] + '.mp3'; if (!fs.existsSync(path.join(R, WD[w].f))) err('錄音檔不在 ' + WD[w].f); }
+/* ── 課本單字的動畫步驟：找出每個字的那一塊是第幾格，檢查聲音真的一樣 ── */
+const cellsOf = (w, p, c) => { if (c && c[w]) return c[w]; const G = WD[w].g; let a, b, ends = 0; if (/^[a-z]_[a-z]$/.test(p)) { const m = new RegExp(p[0] + '([^aeiou]{1,2})' + p[2]).exec(w); if (!m) return null; a = m.index; b = a + m[0].length; ends = 1; } else { const m = new RegExp(p).exec(w); if (!m) return null; a = m.index; b = a + m[0].length; } let z = 0; const L = []; let okA = 0, okB = 0; G.forEach((g, i) => { const s = z, e = z + g[0].length; z = e; if (s === a) okA = 1; if (e === b) okB = 1; if (s >= a && e <= b) L.push(i); }); if (!okA || !okB) return null; return ends ? [L[0], L[L.length - 1]] : L; };
+const sndOf = (w, c) => c.map(i => WD[w].g[i]).filter(g => g[1] !== 'x').map(g => g[5].replace(/^i$/, 'iː').replace(/ʌ/, 'ə')).join(' ');
+/* 同一塊在每個字裡，哪個字母是母音、子音、不發音要一樣（頭和腳都算子音）*/
+const colOf = (w, c) => c.map(i => WD[w].g[i]).map(g => g[0] + ':' + (g[1] === 'h' || g[1] === 'f' ? 'k' : g[1])).join(' ');
+LES.forEach(L => { const ST = D.ST[L.id] || []; if (!ST.length) err(L.id + ' 沒有動畫步驟'); const used = {}; L.st = ST.map((t, k) => { const no = m => err(`${L.id} 第 ${k + 1} 步：${m}`); if (t.ez) { t.ez.forEach(w => { used[w] = 1; if (!L.w.some(x => x[0] === w)) no('不是這一課的字 ' + w); if (WD[w].g.some(g => g[1] === 'x' || g[7]) || WD[w].n > 1) no('不是「一個字母一個聲音」的字 ' + w); }); return { ez: t.ez }; }
+    if (t.join) { t.join.forEach(j => { used[j[2]] = 1; if (j[0] + j[1] !== j[2]) no('合不起來 ' + j); if (!WD[j[2]] || !WD[j[1]]) no('沒有這個字 ' + j); const cut = WD[j[2]].g.filter(g => g[6] === 0).map(g => g[0]).join(''); if (cut !== j[0]) no(`前面那一塊是 ${cut}，不是 ${j[0]}`); }); return { join: t.join }; }
+    const get = w => { if (!WD[w]) { no('沒有這個字 ' + w); return null; } const c = cellsOf(w, t.p, t.c); if (!c) { no(`${w} 裡面沒有這一塊 ${t.p || ''}`); return null; } return [w, c]; }; t.w.forEach(w => { used[w] = 1; if (!L.w.some(x => x[0] === w)) no('不是這一課的字 ' + w); }); const A = t.w.concat(t.x || []).map(get).filter(Boolean); if (!t.dbl) A.forEach(x => { if (sndOf(x[0], x[1]) !== sndOf(A[0][0], A[0][1])) no(`${x[0]} 的那一塊聲音不一樣：${sndOf(x[0], x[1])} ／ ${sndOf(A[0][0], A[0][1])}`); if (colOf(x[0], x[1]) !== colOf(A[0][0], A[0][1])) no(`${x[0]} 的那一塊顏色不一樣：${colOf(x[0], x[1])} ／ ${colOf(A[0][0], A[0][1])}`); });
+    const Tt = t.t.map(get).filter(Boolean), o = t.o.map(b => { const q = D.BLK[b]; if (!q) { no('沒有這一塊 ' + b); return null; } if (!WD[q[0]]) { no('沒有這個字 ' + q[0]); return null; } const c = cellsOf(q[0], q[1]); if (!c) { no('範例字裡沒有 ' + b); return null; } Tt.forEach(x => { if (sndOf(q[0], c) === sndOf(x[0], x[1])) no(`錯的那一塊 ${b} 聲音跟對的一樣`); }); return [q[0], c]; }).filter(Boolean); if (o.length !== 2) no('錯的要兩塊'); if (!t.w.length || !t.t.length) no('沒有字');
+    return { at: t.at || '', d: t.dbl ? 1 : 0, nw: t.w.length, w: A, t: Tt, o }; });
+  L.w.forEach(x => { if (!used[x[0]]) err(`${L.id} 動畫沒有教到 ${x[0]}`); }); });
 /* ── 題庫：每個主題 5 關 ✕ 12 題以上；第幾題 ＝ 順序（以後只可以接在後面）── */
 const Q = require('./_quiz.js')(D, WD, LES, err);
 /* 題號＋老師看板的題目：_bank.json ＝ {站: [題目…]}，第幾題 ＝ 位置。上線以後只可以接在後面：舊的題目拿掉了也留著，錯題才對得到 */
@@ -41,7 +56,7 @@ const Q = require('./_quiz.js')(D, WD, LES, err);
   Object.keys(Q).forEach(id => { const L = (old[id] || []).slice(), ix = {}; L.forEach((x, i) => { ix[x.key] = i; }); Q[id].forEach((r, ri) => r.forEach(q => { const w = q.w, key = [ri, q.t, w, q.lv || '', q.gi === undefined ? '' : q.gi].join('|'), a = q.t === 'heart' ? w[1] : q.t === 'head' ? w[0] : q.t === 'feet' ? w[2] : q.a || w, n = { heart: 1, head: 0, feet: 2, bkh: q.gi }[q.t];
       const T = { tap: '👀 ' + w + ' 的心（母音）是哪一個字母？', taph: '👀 ' + w + ' 的心（母音）在哪裡？', ear: '🔊 聽 ' + q.v + ' 的聲音 ➜ 哪一個字有這顆心？', heart: '🔊 ' + cell(w, 1, '？') + '：心是誰？', head: '🔊 ' + cell(w, 0, '？') + '：頭是誰？', feet: '🔊 ' + cell(w, 2, '？') + '：腳是誰？', bkh: '🔊 課本的字 ' + cell(w, n, '？') + '：心是誰？', read: '👀 ' + w + ' ➜ 選出對的聲音', spell: '🔊 聽 ' + w + ' ➜ 拼出來', build: '🔊 聽 ' + w + ' ➜ 把字母放回去', pick: '🔊 聽 ' + w + ' ➜ 是哪一個字？', bk: '👀 ' + w + '：哪一個字母唸這個聲音？', snd: '👀 ' + w + ' 的 ' + (q.gi === undefined ? '' : WD[w].g[q.gi][0]) + ' 唸哪一個聲音？', sleep: '👀 ' + w + '：哪一個字母沒有聲音？' }[q.t]; if (!T) return err('老師看板沒有這種題目的說明 ' + q.t);
       const nm = c => q.t === 'snd' ? c.split(',').map(z => SO[z] || z).join('') : c, one1 = q.t === 'bk' ? WD[w].g[q.gi][0] : q.t === 'sleep' ? WD[w].g.filter(g => g[1] === 'x').map(g => g[0]).join('、') : q.t === 'tap' || q.t === 'taph' ? WD[w].g.filter(g => g[1] === 'c').map(g => g[0]).join('、') : w;
-      const it = { key, k: 'g', kn: '❤ 找到心，就會拼', q: T, o: Array.isArray(q.o) ? [a].concat(q.o.filter(x => x !== a)).map(nm) : [one1, '（答錯）'], h: w + '（' + WD[w].z + '）', ae: w, ag: [[w, WD[w].z]], az: WD[w].z, au: aud(w), al: aud(w), say: w };
+      const it = { key, k: 'g', kn: '🎰 拼音拉霸機', q: T, o: Array.isArray(q.o) ? [a].concat(q.o.filter(x => x !== a)).map(nm) : [one1, '（答錯）'], h: w + '（' + WD[w].z + '）', ae: w, ag: [[w, WD[w].z]], az: WD[w].z, au: aud(w), al: aud(w), say: w };
       if (ix[key] === undefined) { ix[key] = L.length; L.push(it); } else L[ix[key]] = it; q.n = ix[key]; })); out[id] = L; });
   if (!ERR.length) fs.writeFileSync(BF, JSON.stringify(out)); }
 /* 動畫用到的字一定要有；「只換一個地方」一定真的只差那一個地方 */

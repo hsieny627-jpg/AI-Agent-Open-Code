@@ -1,4 +1,4 @@
-/* phonics/heart/_data.js — ❤ 找到心，就會拼（資料；改內容只改這一個檔，再跑 node phonics/heart/_build.js）
+/* phonics/heart/_data.js — 🎰 拼音拉霸機（第 4 版）的資料；改內容只改這一個檔，再跑 node phonics/heart/_build.js
  * 規格 ＝ phonics/2026-12-24_第一百五十次_學習次第_計畫.md 最上面「〇、第 2 版」。
  * 注音／KK／IPA 全部從 lesson/_zy.js 來（老師審過的雙語注音），這裡不自己寫。只放真的英文字。 */
 'use strict';
@@ -20,19 +20,19 @@ const TH = [
   { id: 'u', base: 'sun', hd: ['bug', 'hug', 'mug', 'rug'], ft: ['cup', 'cut'], ft2: ['bug', 'bus'], cmp: [['not', 'nut'], ['hot', 'hut']], rd: ['run', 'bus'], sp: ['cup', 'nut'], bk: ['one', 'mother', 'brother', 'what'], alt: 1 },
   { id: 'all', sets: [['hat', 'hit', 'hot', 'hut'], ['bag', 'beg', 'big', 'bug'], ['pat', 'pet', 'pit', 'pot']], more: [['cat', 'cot', 'cut'], ['fan', 'fin', 'fun'], ['tap', 'tip', 'top'], ['net', 'not', 'nut'], ['bad', 'bed', 'bud'], ['ham', 'him', 'hum'], ['cap', 'cup'], ['map', 'mop'], ['ran', 'run'], ['lap', 'lip'], ['sat', 'set', 'sit'], ['pan', 'pen', 'pin'], ['dog', 'dig', 'dug'], ['hop', 'hip'], ['jog', 'jug'], ['ten', 'tan', 'tin']], rd: ['bus', 'fox'], sp: ['big', 'hug'] }
 ];
-/* ── 📘 課本單字：你已經會的（綠）＋只要記這裡（金）──
- * 規則：代號 ➜ [短標籤, 一句話, 哪一站（4 牽手 6 變身 7 睡著／特別 8 長的字）]；@ ＝ 那一格的字母 */
+/* ── 📘 課本單字 ──
+ * 規則：代號 ➜ [短標籤, 答錯的時候說的一句話]；@ ＝ 那一格的字母。🔒 每一句都講看得到、聽得到的，不寫比喻（老師 12/25：看不懂） */
 const RULE = {
-  a_e: ['a＿e', 'e 睡著了，a 唸自己的名字', 6], i_e: ['i＿e', 'e 睡著了，i 唸自己的名字', 6], oe: ['e 在最後', 'e 在最後面，唸自己的名字', 6], oo_: ['o 在最後', 'o 在最後面，唸自己的名字', 6], ii: ['i 唸名字', 'i 在這裡唸自己的名字', 6], ld: ['o 唸名字', 'o 遇到 ld，唸自己的名字', 6],
-  y1: ['y 當心', 'y 在最後面，變成心', 6], y2: ['y 當心', 'y 在最後面，變成心', 6], ow: ['ow', 'ow 牽手，一個聲音', 6], ar: ['ar', 'a 後面有 r，a 唸 ㄚ', 6], or: ['or', 'o 後面有 r，o 唸 ㄛ', 6], our: ['our', 'o 後面有 r，中間的 u 睡著了', 6], er: ['er', 'er 在最後面，輕輕唸', 6], or8: ['or', 'or 在最後面，輕輕唸', 6], ir: ['ir', 'ir 跟 er 聲音一樣', 6], ur: ['ur', 'ur 跟 er 聲音一樣', 6],
-  ee: ['ee', 'ee 牽手，唸長長的 一', 6], ea: ['ea', 'ea 牽手，唸長長的 一', 6], ear: ['ear', 'ea 後面有 r，ea 唸短一點', 6], ere: ['ere', 'e 後面有 r；最後的 e 睡著了', 6], oo: ['oo', 'oo 牽手，唸長長的 ㄨ', 6], o2: ['oo', 'oo 牽手，這裡唸短短的', 6], eigh: ['eigh', '四個字母，只有一個聲音', 6], ou: ['ou', 'o 睡著了，u 唸長長的 ㄨ', 6], all: ['all', 'a 遇到 ll，唸 ㄛ', 6],
-  ng: ['ng', 'ng 牽手，一個聲音', 4], ing: ['ing', 'ing 是一家人，常常在最後面', 4], ong: ['ong', 'o 唸 ㄛ；ng 牽手，一個聲音', 4], sh: ['sh', 'sh 牽手，一個聲音', 4], th: ['th', 'th 牽手，一個聲音', 4], ch: ['ch', 'ch 牽手，一個聲音', 4], tch: ['tch', 't 睡著了，ch 牽手', 4], dbl: ['@', '兩個一樣的字母，只唸一次', 4],
-  sz: ['s ＝ z', 's 在這裡唸 z', 7], ve: ['ve', 'v 後面站著一個睡著的 e', 7], e0: ['e 睡著', '最後面的 e 睡著了', 7], wh: ['wh', 'h 睡著了', 7], w0: ['w 睡著', 'w 睡著了', 7], ouu: ['o ＝ ㄨ', 'o 在這裡唸 ㄨ', 7], ouh: ['o ＝ ㄜ', 'o 在這裡唸 ㄜ', 7], auh: ['a ＝ ㄜ', 'a 在這裡唸 ㄜ', 7], aaa: ['a ＝ ㄚ', 'a 在這裡唸 ㄚ', 7], uuu: ['u ＝ ㄨ', 'u 在這裡唸長長的 ㄨ', 7], one: ['o ＝ ㄨㄜ', 'o 在這裡唸兩個聲音', 7], nng: ['n ＝ ㄥ', 'n 後面有 @，唸 ㄥ', 7],
-  sw: ['輕輕唸', '不是重音，輕輕唸 ㄜ', 8], sw1: ['輕輕唸', '不是重音，e 輕輕唸', 8], le: ['le', 'le 在最後面，e 睡著了', 8]
+  a_e: ['a＿e', '最後的 e 不發音，a 唸它的名字'], i_e: ['i＿e', '最後的 e 不發音，i 唸它的名字'], oe: ['e', 'e 在最後面，唸它的名字'], oo_: ['o', 'o 在最後面，唸它的名字'], ii: ['i', '這個 i 唸它的名字'], ld: ['o', 'o 後面有 ld，唸它的名字'],
+  y1: ['y', 'y 在最後面，唸 ㄞ'], y2: ['y', 'y 在最後面，唸 一'], ow: ['ow', 'o、w 兩個字母，合起來唸一個聲音'], ar: ['ar', 'a 後面有 r，a 唸 ㄚ'], or: ['or', 'o 後面有 r，o 唸 ㄛ'], our: ['our', 'o 唸 ㄛ，u 不發音'], er: ['er', 'er 在最後面，e 唸 ㄜ'], or8: ['or', 'or 在最後面，o 唸 ㄜ，跟 er 一樣'], ir: ['ir', 'i 後面有 r，i 唸 ㄜ'], ur: ['ur', 'u 後面有 r，u 唸 ㄜ'],
+  ee: ['ee', 'e、e 兩個字母，合起來唸一個聲音'], ea: ['ea', 'e、a 兩個字母，合起來唸一個聲音'], ear: ['ear', 'ea 後面有 r，兩個字母唸一個聲音'], ere: ['ere', 'e 後面有 r，唸 ㄝ；最後的 e 不發音'], oo: ['oo', 'o、o 兩個字母，合起來唸 ㄨ'], o2: ['oo', 'o、o 兩個字母，這裡唸短短的'], eigh: ['eigh', '四個字母，合起來唸一個聲音'], ou: ['ou', 'o 不發音，u 唸 ㄨ'], all: ['all', 'a 後面有 ll，a 唸 ㄛ'],
+  ng: ['ng', 'n、g 兩個字母，合起來唸一個聲音'], ing: ['ing', 'n、g 兩個字母，合起來唸一個聲音'], ong: ['ong', 'o 唸 ㄛ；n、g 合起來唸一個聲音'], sh: ['sh', 's、h 兩個字母，合起來唸一個聲音'], th: ['th', 't、h 兩個字母，合起來唸一個聲音'], ch: ['ch', 'c、h 兩個字母，合起來唸一個聲音'], tch: ['tch', 't 不發音，ch 合起來唸一個聲音'], dbl: ['@', '兩個一樣的字母，只唸一次'],
+  sz: ['s', 's 在這裡唸 z'], ve: ['ve', 'v 唸聲音，後面的 e 不發音'], e0: ['e', '最後面的 e 不發音'], wh: ['wh', 'w 唸聲音，h 不發音'], w0: ['w', 'w 不發音'], ouu: ['o', 'o 在這裡唸 ㄨ'], ouh: ['o', 'o 在這裡唸 ㄜ'], auh: ['a', 'a 在這裡唸 ㄜ'], aaa: ['a', 'a 在這裡唸 ㄚ'], uuu: ['u', 'u 在這裡唸 ㄨ'], one: ['o', 'o 在這裡唸兩個聲音：ㄨㄜ'], nng: ['n', 'n 後面有 @，唸 ㄥ'],
+  sw: ['e', '這個 e 唸輕輕的 ㄜ'], sw1: ['e', '這個 e 唸輕輕的'], le: ['le', 'l 唸聲音，最後的 e 不發音']
 };
 /* 每一課：字: [中文, 圖, 要記的地方 [[從第幾格, 到第幾格, 規則]…], 音節（· 分開；一個音節不寫）] */
 const LES = [
-  { id: 'g31', g: 3, l: 1, t: 'What’s your name?', w: { is: ['是', '', [[1, 1, 'sz']]], my: ['我的', '🙋', [[1, 1, 'y1']]], name: ['名字', '📛', [[1, 3, 'a_e']]], you: ['你', '🫵', [[1, 2, 'ou']]], your: ['你的', '', [[1, 3, 'our']]], what: ['什麼', '❓', [[1, 1, 'wh'], [2, 2, 'auh']]] } },
+  { id: 'g31', g: 3, l: 1, t: 'What’s your name?', w: { is: ['是', '', [[1, 1, 'sz']]], my: ['我的', '🙋', [[1, 1, 'y1']]], name: ['名字', '📛', [[1, 3, 'a_e']]], you: ['你', '👉', [[1, 2, 'ou']]], your: ['你的', '', [[1, 3, 'our']]], what: ['什麼', '❓', [[1, 1, 'wh'], [2, 2, 'auh']]] } },
   { id: 'g32', g: 3, l: 2, t: 'How old are you?', w: { ten: ['十', '🔟', []], six: ['六', '6️⃣', []], seven: ['七', '7️⃣', [[3, 3, 'sw']], 'se·ven'], twelve: ['十二', '🕛', [[5, 5, 've']]], five: ['五', '5️⃣', [[1, 3, 'i_e']]], nine: ['九', '9️⃣', [[1, 3, 'i_e']]], eight: ['八', '8️⃣', [[0, 0, 'eigh']]], four: ['四', '4️⃣', [[1, 2, 'or']]], how: ['多麼', '', [[1, 1, 'ow']]], old: ['老的；…歲', '👴', [[0, 0, 'ld']]], three: ['三', '3️⃣', [[0, 0, 'th'], [2, 2, 'ee']]], eleven: ['十一', '🕚', [[0, 0, 'sw1'], [4, 4, 'sw']], 'e·le·ven'], are: ['是', '', [[0, 1, 'ar'], [2, 2, 'e0']]], years: ['年；歲', '🎂', [[1, 2, 'ear'], [3, 3, 'sz']]], two: ['二', '2️⃣', [[1, 1, 'w0'], [2, 2, 'ouu']]], one: ['一', '1️⃣', [[0, 0, 'one'], [2, 2, 'e0']]] } },
   { id: 'g33', g: 3, l: 3, t: 'I’m tall.', w: { am: ['是', '', []], thin: ['瘦的', '', [[0, 0, 'th']]], he: ['他', '👦', [[1, 1, 'oe']]], tall: ['高的', '🦒', [[1, 2, 'all']]], strong: ['強壯的', '💪', [[3, 4, 'ong']]], she: ['她', '👧', [[0, 0, 'sh'], [1, 1, 'oe']]], short: ['矮的', '', [[0, 0, 'sh'], [1, 2, 'or']]] } },
   { id: 'g34', g: 3, l: 4, t: 'Are you happy?', w: { sad: ['難過的', '😢', []], yes: ['是的', '✅', []], not: ['不', '🚫', []], no: ['不', '❌', [[1, 1, 'oo_']]], tired: ['累的', '😫', [[1, 3, 'i_e']]], happy: ['快樂的', '😀', [[2, 2, 'dbl'], [3, 3, 'y2']], 'ha·ppy'], angry: ['生氣的', '😡', [[1, 1, 'nng'], [4, 4, 'y2']], 'an·gry'] } },
@@ -41,4 +41,89 @@ const LES = [
   { id: 'g43', g: 4, l: 3, t: 'Where are you?', w: { in: ['在…裡面', '📥', []], room: ['房間', '🚪', [[1, 1, 'oo']]], bedroom: ['臥室', '🛏️', [[4, 4, 'oo']], 'bed·room'], living: ['生活的', '🛋️', [[3, 4, 'ing']], 'li·ving'], bathroom: ['浴室', '🛁', [[2, 2, 'th'], [4, 4, 'oo']], 'bath·room'], dining: ['吃飯的', '🍽️', [[1, 1, 'ii'], [3, 4, 'ing']], 'di·ning'], the: ['這個', '', [[0, 0, 'th'], [1, 1, 'sw']]], where: ['哪裡', '🔍', [[1, 1, 'wh'], [2, 4, 'ere']]], kitchen: ['廚房', '🍳', [[2, 3, 'tch'], [4, 4, 'sw']], 'ki·tchen'] } },
   { id: 'g44', g: 4, l: 4, t: 'Do you have a pet?', w: { cat: ['貓', '🐱', []], dog: ['狗', '🐕', []], have: ['有', '', [[3, 3, 've']]], fish: ['魚', '🐟', [[2, 2, 'sh']]], rabbit: ['兔子', '🐰', [[2, 2, 'dbl']], 'ra·bbit'], bird: ['鳥', '🐦', [[1, 2, 'ir']]], do: ['做', '', [[1, 1, 'ouu']]], turtle: ['烏龜', '🐢', [[1, 2, 'ur'], [4, 5, 'le']], 'tur·tle'] } }
 ];
-module.exports = { CVC, TH, RULE, LES };
+/* ── 課本單字的動畫：一次只教一塊，每一塊三步（老師 12/25）：① 教那一塊 ➜ ② 找一樣的字 ➜ ③ 換學生拼 ──
+ * ez ＝ 前面學過母音就會拼的字；join ＝ 兩個字合成一個長的字；其他 ＝ 一塊：
+ *   p 哪幾個字母（＿ ＝ 中間隔一個子音；c ＝ 直接指定第幾格）、at 補一句位置、w 這一課的字、x 別的、也有錄音的字、t 換學生拼的字、o 另外兩塊（錯的）
+ * build 會檢查：每個字真的有那一塊、而且那一塊的聲音全部一樣（所以「都唸 ＿」一定是真的）。 */
+const ST = {
+  g31: [
+    { p: 'y$', at: '在最後面', w: ['my'], x: ['fly', 'cry', 'why'], t: ['my'], o: ['i', 'e'] },
+    { p: 'a_e', w: ['name'], x: ['game', 'cake', 'make'], t: ['name'], o: ['i_e', 'o_e'] },
+    { p: 'ou', w: ['you'], t: ['you'], o: ['ee', 'ow'] },
+    { p: 'our$', w: ['your'], x: ['four'], t: ['your'], o: ['ar', 'ir'] },
+    { p: 's$', w: ['is'], x: ['his', 'dogs'], t: ['is'], o: ['t', 'n'] },
+    { p: 'wh', w: ['what'], x: ['when', 'where', 'why'], t: ['what'], o: ['th', 'sh'] },
+    { p: 'a', w: ['what'], x: ['was'], t: ['what'], o: ['o', 'i'] }],
+  g32: [
+    { ez: ['ten', 'six'] },
+    { p: 'i_e', w: ['five', 'nine'], x: ['like', 'bike'], t: ['nine', 'five'], o: ['a_e', 'o_e'] },
+    { p: 'ee', w: ['three'], x: ['tree', 'green', 'sleep'], t: ['three'], o: ['oo', 'ow'] },
+    { p: 'th', w: ['three'], x: ['thin', 'thank'], t: ['three'], o: ['t', 'f'] },
+    { p: 'ow', w: ['how'], x: ['now', 'cow', 'brown'], t: ['how'], o: ['oo', 'ee'] },
+    { p: 'old', w: ['old'], x: ['cold', 'gold'], t: ['old', 'cold'], o: ['all', 'ing'] },
+    { p: 'our$', w: ['four'], x: ['your'], t: ['four'], o: ['ar', 'ir'] },
+    { p: 'ar', w: ['are'], x: ['star', 'park', 'art'], t: ['are'], o: ['or', 'ir'] },
+    { p: 'ear', w: ['years'], x: ['dear'], t: ['years'], o: ['ar', 'or'] },
+    { p: 'en$', at: '在最後面，輕輕唸', w: ['seven', 'eleven'], x: ['chicken'], t: ['seven', 'eleven'], o: ['ing', 'er'] },
+    { p: 've$', at: '在最後面', w: ['twelve', 'five'], x: ['give', 'love'], t: ['twelve'], o: ['le', 'ng'] },
+    { p: 'eigh', w: ['eight'], t: ['eight'], o: ['igh', 'ee'] },
+    { p: 'wo', w: ['two'], t: ['two'], o: ['ow', 'ee'] },
+    { p: '^o', w: ['one'], t: ['one'], o: ['a', 'i'] }],
+  g33: [
+    { ez: ['am'] },
+    { p: 'th', w: ['thin'], x: ['three', 'thank', 'think'], t: ['thin'], o: ['sh', 't'] },
+    { p: 'sh', w: ['she', 'short'], x: ['fish', 'ship', 'shop'], t: ['she', 'short'], o: ['ch', 't'] },
+    { p: 'e$', at: '在最後面', w: ['he', 'she'], x: ['me', 'we'], t: ['he', 'she'], o: ['a', 'o'] },
+    { p: 'all', w: ['tall'], x: ['ball', 'small', 'fall'], t: ['tall'], o: ['old', 'ing'] },
+    { p: 'ong', w: ['strong'], x: ['long', 'song'], t: ['strong'], o: ['ing', 'or'] },
+    { p: 'or', w: ['short'], x: ['fork', 'corn', 'horse'], t: ['short'], o: ['ar', 'ir'] }],
+  g34: [
+    { ez: ['sad', 'yes', 'not'] },
+    { p: 'o$', at: '在最後面', w: ['no'], x: ['go', 'so'], t: ['no'], o: ['e', 'i'] },
+    { p: 'y$', at: '在最後面', w: ['happy', 'angry'], x: ['funny', 'sunny', 'candy'], t: ['happy', 'angry'], o: ['o', 'a'] },
+    { dbl: 1, p: '(.)\\1', w: ['happy'], x: ['funny', 'rabbit', 'puppy'], t: ['happy'], o: ['sh', 'l'] },
+    { p: 'n(?=g)', at: '後面有 g', w: ['angry'], x: ['hungry'], t: ['angry'], o: ['m', 'l'] },
+    { p: 'i_e', w: ['tired'], x: ['nine', 'five'], t: ['tired'], o: ['a_e', 'o_e'] }],
+  g41: [
+    { ez: ['dad', 'mom'] },
+    { p: 'er$', at: '在最後面', w: ['sister', 'father', 'mother', 'brother', 'grandfather', 'grandmother'], t: ['sister', 'mother'], o: ['ar', 'ee'] },
+    { p: 'th', w: ['father', 'mother', 'brother'], t: ['father', 'brother'], o: ['sh', 'ch'] },
+    { c: { mother: [1], brother: [2], love: [1], son: [1] }, w: ['mother', 'brother'], x: ['love', 'son'], t: ['mother', 'brother'], o: ['a', 'ee'] },
+    { p: 'a(?=th)', w: ['father'], t: ['father'], o: ['i', 'ee'] },
+    { join: [['grand', 'father', 'grandfather'], ['grand', 'mother', 'grandmother']] },
+    { p: 'o$', at: '在最後面', w: ['who'], x: ['two', 'do'], t: ['who'], o: ['e', 'a'] }],
+  g42: [
+    { p: 'er$', at: '在最後面', w: ['teacher', 'farmer'], x: ['sister', 'father'], t: ['teacher', 'farmer'], o: ['ar', 'ee'] },
+    { p: 'ar', w: ['farmer'], x: ['star', 'park', 'art'], t: ['farmer'], o: ['or', 'ir'] },
+    { p: 'ea', w: ['teacher'], x: ['eat', 'tea', 'read'], t: ['teacher'], o: ['oo', 'ow'] },
+    { p: 'ch', w: ['teacher'], x: ['beach', 'much', 'chicken'], t: ['teacher'], o: ['sh', 'th'] },
+    { p: 'or$', at: '在最後面', w: ['doctor'], t: ['doctor'], o: ['ar', 'ee'] },
+    { p: 'ur', w: ['nurse'], x: ['purple', 'turtle'], t: ['nurse'], o: ['ar', 'or'] },
+    { p: 'oo', w: ['cook'], x: ['book', 'look', 'good'], t: ['cook'], o: ['ee', 'ow'] },
+    { p: 'u', w: ['student'], x: ['blue'], t: ['student'], o: ['o', 'a'] }],
+  g43: [
+    { ez: ['in'] },
+    { p: 'oo', w: ['room'], x: ['food', 'moon', 'zoo'], t: ['room'], o: ['ee', 'ow'] },
+    { join: [['bed', 'room', 'bedroom'], ['bath', 'room', 'bathroom']] },
+    { p: 'th', w: ['bathroom'], x: ['math', 'three'], t: ['bathroom'], o: ['sh', 'ch'] },
+    { p: 'ing$', at: '在最後面', w: ['living', 'dining'], x: ['sing', 'king'], t: ['living', 'dining'], o: ['ong', 'er'] },
+    { c: { dining: [1], tiger: [1], lion: [1] }, w: ['dining'], x: ['tiger', 'lion'], t: ['dining'], o: ['a', 'e'] },
+    { p: 'wh', w: ['where'], x: ['what', 'when'], t: ['where'], o: ['th', 'sh'] },
+    { p: 'ere$', at: '在最後面', w: ['where'], x: ['there'], t: ['where'], o: ['ar', 'or'] },
+    { p: 'tch', w: ['kitchen'], x: ['catch', 'match'], t: ['kitchen'], o: ['sh', 'th'] },
+    { p: 'th', w: ['the'], x: ['this', 'that'], t: ['the'], o: ['sh', 'ch'] }],
+  g44: [
+    { ez: ['cat', 'dog'] },
+    { p: 'sh', w: ['fish'], x: ['she', 'ship', 'shop'], t: ['fish'], o: ['ch', 'ng'] },
+    { p: 've$', at: '在最後面', w: ['have'], x: ['give', 'love', 'five'], t: ['have'], o: ['le', 'ng'] },
+    { dbl: 1, p: '(.)\\1', w: ['rabbit'], x: ['happy', 'funny'], t: ['rabbit'], o: ['sh', 'l'] },
+    { p: 'ir', w: ['bird'], x: ['girl', 'shirt'], t: ['bird'], o: ['ar', 'or'] },
+    { p: 'ur', w: ['turtle'], x: ['nurse', 'purple'], t: ['turtle'], o: ['ar', 'or'] },
+    { p: 'le$', at: '在最後面', w: ['turtle'], x: ['purple', 'little'], t: ['turtle'], o: ['er', 'ing'] },
+    { p: 'o$', at: '在最後面', w: ['do'], x: ['to', 'who'], t: ['do'], o: ['e', 'a'] }]
+};
+/* 別的、也有錄音的字（只在動畫「② 找一樣的字」出現，不考） */
+const EX = { fly: ['飛', '🦅'], cry: ['哭', '😭'], why: ['為什麼', '❓'], game: ['遊戲', '🎮'], cake: ['蛋糕', '🎂'], make: ['做', ''], his: ['他的', '👦'], dogs: ['好幾隻狗', '🐕'], when: ['什麼時候', '📅'], was: ['是（以前）', ''], like: ['喜歡', '❤️'], bike: ['腳踏車', '🚲'], tree: ['樹', '🌳'], green: ['綠色', '🟢'], sleep: ['睡覺', '😴'], thank: ['謝謝', '🙏'], now: ['現在', '⏰'], cow: ['母牛', '🐄'], brown: ['咖啡色', '🟤'], cold: ['冷的', '🥶'], gold: ['黃金', '🏅'], star: ['星星', '⭐'], park: ['公園', '🏞️'], art: ['美術', '🎨'], dear: ['親愛的', '💌'], chicken: ['雞', '🐔'], give: ['給', '🎁'], love: ['愛', '❤️'], think: ['想', '🤔'], ship: ['大船', '🚢'], shop: ['商店', '🏪'], me: ['我', '🙋'], we: ['我們', '👫'], ball: ['球', '⚽'], small: ['小的', '🐭'], fall: ['秋天；掉下來', '🍂'], long: ['長的', '📏'], song: ['歌', '🎵'], fork: ['叉子', '🍴'], corn: ['玉米', '🌽'], horse: ['馬', '🐴'], go: ['去', '🏃'], so: ['所以', ''], funny: ['好笑的', '🤣'], sunny: ['晴天的', '☀️'], candy: ['糖果', '🍬'], puppy: ['小狗', '🐶'], hungry: ['肚子餓的', '🍽️'], son: ['兒子', '👦'], eat: ['吃', '🍴'], tea: ['茶', '🍵'], read: ['閱讀', '📖'], beach: ['海邊', '🏖️'], much: ['很多', ''], purple: ['紫色', '🟣'], book: ['書', '📕'], look: ['看', '👀'], good: ['好的', '👍'], blue: ['藍色', '🔵'], food: ['食物', '🍱'], moon: ['月亮', '🌙'], zoo: ['動物園', '🦁'], math: ['數學', '➕'], sing: ['唱歌', '🎤'], king: ['國王', '👑'], tiger: ['老虎', '🐯'], lion: ['獅子', '🦁'], there: ['那裡', '👉'], catch: ['接住', ''], match: ['配對', ''], this: ['這個', ''], that: ['那個', ''], girl: ['女孩', '👧'], shirt: ['襯衫', '👔'], little: ['小小的', '🐜'], to: ['到', ''], home: ['家', '🏠'], ring: ['戒指', '💍'], light: ['燈', '💡'] };
+/* 錯的那兩塊從哪個字拿聲音和注音：[字, 哪幾個字母] */
+const BLK = { i: ['pig', 'i'], e: ['bed', 'e'], a: ['cat', 'a'], o: ['hot', 'o'], a_e: ['name', 'a_e'], i_e: ['nine', 'i_e'], o_e: ['home', 'o_e'], ee: ['tree', 'ee'], ow: ['how', 'ow'], ar: ['star', 'ar'], or: ['short', 'or'], ir: ['bird', 'ir'], oo: ['room', 'oo'], igh: ['light', 'igh'], er: ['sister', 'er$'], ing: ['sing', 'ing'], ong: ['long', 'ong'], all: ['ball', 'all'], old: ['old', 'old'], le: ['turtle', 'le$'], ng: ['sing', 'ng'], th: ['thin', 'th'], sh: ['she', 'sh'], ch: ['beach', 'ch'], t: ['ten', 't'], n: ['net', 'n'], f: ['five', 'f'], m: ['me', 'm'], l: ['leg', 'l'] };
+module.exports = { CVC, TH, RULE, LES, ST, EX, BLK };
