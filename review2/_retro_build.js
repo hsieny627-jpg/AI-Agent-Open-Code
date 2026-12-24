@@ -6,6 +6,7 @@
  * node review2/_retro_build.js ➜ review2/retro.html；量測 node review2/_verify_116.js */
 const fs = require('fs'), path = require('path'), D = __dirname;
 const { SV } = require('./_test_data.js');
+const ACTL = require('../score/_actl.js'), FAIR = fs.readFileSync(path.join(D, '_fair.js'), 'utf8');
 const ITEMS = SV.filter(x => !x.off && !x.po).map(x => ({ k: x.k, d: x.d, t: x.t, rev: x.rev ? 1 : 0 }));
 if (ITEMS.length !== 6) throw new Error('回溯 問卷 應該 6 題：' + ITEMS.length);
 const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -32,8 +33,9 @@ h1{margin:0;font-size:clamp(30px,4.4vh,44px);color:#FFE27A}
 .op{min-height:96px;border-radius:18px;border:3px solid #3B4A8A;background:#1A2350;color:#fff;font-size:clamp(19px,2.5vh,24px);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .op span{font-size:40px;line-height:1}.op.on{background:#FFD54A;color:#2A1D00;border-color:#FFD54A}
 .done{font-size:clamp(28px,4vh,40px);font-weight:900;color:#7CF0A8}
-</style></head><body><div id="app"></div>
-<script src="../live/fb.js"></script><script src="../live/_db.js"></script>
+${ACTL.css}</style></head><body><div id="app"></div>
+<script>${ACTL.js}</script><script>${FAIR}</script>
+<script src="../live/fb.js"></script><script src="../live/db.js"></script>
 <script>
 var IT=${JSON.stringify(ITEMS)},FACE=[['😟','非常 不 同意'],['😐','不 同意'],['🙂','同意'],['😄','非常 同意']];
 var S={id:'',q:0,b:{},a:{},step:'b'};
@@ -44,8 +46,11 @@ function intro(){A.innerHTML='<h1>🔁 Review 2 回顧 問卷</h1><div class="tl
 function idp(){A.innerHTML='<h1>🔢 打 你 的 號碼</h1><div class="sub">班級＋座號（例 41012）</div><div class="idv">'+(S.id||'&nbsp;')+'</div><div class="kp">'+[1,2,3,4,5,6,7,8,9].map(function(x){return '<button data-k="'+x+'">'+x+'</button>'}).join('')+'<button data-k="b">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">✅</button></div><div class="msg"></div>';
  [].forEach.call(document.querySelectorAll('.kp button'),function(b){b.onclick=function(){var k=b.getAttribute('data-k');if(k==='b')S.id=S.id.slice(0,-1);else if(k==='ok'){if(!/^4\\d{2}(0[1-9]|[12]\\d|30)$/.test(S.id)){$('.msg').textContent='請 打 5 個 數字（例 41012）';return}chk();return}else if(S.id.length<5)S.id+=k;$('.idv').innerHTML=S.id||'&nbsp;'}})}
 /* 這 一班 老師 開放 了 嗎（teacher.html 的 設定）*/
-function chk(){if(window.__RTOPEN||!(window.LDB&&LDB.on())){S.q=0;ask();return}$('.msg').textContent='⏳ 檢查 中…';
- LDB.get('rooms/9000/r2open').then(function(v){if(v&&v[S.id.slice(0,3)]){S.q=0;ask()}else $('.msg').textContent='🔒 老師 還沒 開放 '+S.id.slice(0,3)+' 班'},function(){S.q=0;ask()})}
+function chk(){if(window.__RTOPEN||!(window.LDB&&LDB.on())){S.q=0;fair();return}$('.msg').textContent='⏳ 檢查 中…';
+ LDB.get('rooms/9000/r2open').then(function(v){if(v&&v[S.id.slice(0,3)]){S.q=0;fair()}else $('.msg').textContent='🔒 老師 還沒 開放 '+S.id.slice(0,3)+' 班'},function(){S.q=0;fair()})}
+/* 第一百五十次（老師）：問卷以前先演「自己一個人作答」公平秒懂動畫（review2/_fair.js）；兩人一台的班 ＝ 寫出另一位的號碼 */
+function fair(){if(typeof FAIR==='undefined'){ask();return}var o=null,b='';try{o=JSON.parse(localStorage.getItem('r2pair')||'null')}catch(e){}if(o&&o.b){if(o.a===S.id)b='🅱 '+o.b;else if(o.b===S.id)b='🅰 '+o.a}
+ FAIR.show({k:'rt',a:(b?(b.indexOf('🅱')===0?'🅰 ':'🅱 '):'🙋 ')+S.id,b:b,go:ask})}
 function ops(w,v){return '<div class="ops">'+FACE.map(function(f,i){return '<button class="op'+(v===i+1?' on':'')+'" data-w="'+w+'" data-v="'+(i+1)+'"><span>'+f[0]+'</span>'+f[1]+'</button>'}).join('')+'</div>'}
 function ask(){var it=IT[S.q],k=it.k;
  A.innerHTML='<div class="pg">'+S.id+'｜第 '+(S.q+1)+'／6 題</div><div class="q"><b>'+it.t+'</b></div>'+

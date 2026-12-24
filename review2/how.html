@@ -2336,7 +2336,7 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
     L.push({ k: 'how', w: '看懂 6 句 的 意思：名字、顏色、喜歡 的 東西、會 做 的 事', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
     L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；唸 清楚', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1' });
     L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 短文', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13' + (P2 ? '&as=' + rw : ''), skip: 1, wt: P2 ? (rw === Q2[1] ? '🅱 ' : '🅰 ') + rw : '' });
-    L.push({ k: 'x25', w: 'He／She、likes 的 s、can 後面 不 加 s', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25' });
+    L.push({ k: 'x25', w: 'He／She、likes 的 s、can 後面 不 加 s', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25', wt: window.L34RUN && L34RUN() ? '從 第 ' + L34RUN() + ' 題 繼續' : '' });
     /* 2026-12-18 第一百二十五次（老師：先 進階，再 後測）：開 前後測 的 班（pp）＝ 🚀 第二篇 ➜ 😊 後測＋問卷（全部 學完 才 測，後測 才 量得到 進階 的 學習）；只 做 回顧 問卷 的 班 照舊 */
     var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + ID2 }
       : { k: 'q', w: '說 出 自己 真的 的 感覺', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id };
@@ -2408,7 +2408,7 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
     h += '</div><div class="mgo">';
     if (!id) h += T ? '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>' : '<button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 第一步：按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，馬上 出現 你 的 第一個 任務。</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
-    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? '（' + n.wt + '）' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
+    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? ' <span style="display:inline-block;white-space:nowrap;font-size:.8em">（' + n.wt + '）</span>' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
     h += '</div>'; return h; }
   /* 2026-12-17 第一百二十三次（老師：復原 兩個 選項）：🙋 一人 一台／👥 兩人 一台，放 在 地圖 最 上面（沒 登入 也 看得到）。
    * 選 的 記 在 localStorage r2mode（預設 1）；從 地圖 去 寫 短文 ＝ sessionStorage r2mgo ➜ story.html 直接 用 這個 模式 開始（不 再 問 一次）。 */
@@ -2422,7 +2422,8 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
   function tmRefresh(cb) { if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
   function mode() { if (!tch()) return tmode(me()) || 1; return ls('r2mode') === '2' ? 2 : 1; }
   function mok(v) { try { if (v === undefined) return window.__R2MOK ? '1' : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? '1' : ''; } }
-  function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (k === 'x25' && /index\.html$|\/$/.test(location.pathname) && ls('r2myrev:' + me())) { var b = document.getElementById('goG'); if (b) { b.click(); return; } } location.href = url; }
+  function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (k === 'x25' && window.L34RUN && L34RUN()) { var gr = document.getElementById('goR'); if (gr) { gr.click(); return; } }   /* 第一百五十次：25 題做到一半離開 ➜ 地圖的〔現在做〕接著做（以前一律從第 1 題重來）*/
+    if (k === 'x25' && /index\.html$|\/$/.test(location.pathname) && ls('r2myrev:' + me())) { var b = document.getElementById('goG'); if (b) { b.click(); return; } } location.href = url; }
   var last = '';
   function render() { var at = document.querySelector('#lobby .r2x'); if (!at) return; css(); var id = me(), m = document.getElementById('r2map');
     if (!m) { m = document.createElement('div'); m.id = 'r2map'; at.parentNode.insertBefore(m, at);

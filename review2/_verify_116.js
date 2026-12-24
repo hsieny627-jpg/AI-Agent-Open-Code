@@ -31,7 +31,7 @@ const file = f => 'file://' + path.join(__dirname, f.split('?')[0]) + (f.include
       const v = await p.evaluate(() => { const a = document.getElementById('gor2'); if (!a) return -1; const r = a.getBoundingClientRect(); return r.height > 40 && getComputedStyle(a).display !== 'none' ? 1 : 0; });
       ck(v === show, tag0 + ' 在家複習 Review 2 按鈕 ' + (id || '沒登入') + ' 要 ' + show + ' 是 ' + v); await p.close(); }
     /* ③ 回顧 問卷 */
-    { const p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }); const er = []; p.on('pageerror', e => er.push(e.message)); const saved = []; await fb(p, saved);
+    { const p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }); const er = []; p.on('pageerror', e => er.push(e.message)); const saved = []; await fb(p, saved); await p.addInitScript(() => { window.__NOFAIR = 1; });   /* ⚖️ 公平動畫另外量：_verify_150.js fairpage */
       await p.goto(file('retro.html')); await p.waitForTimeout(300);
       await p.click('#go'); for (const k of '41007') await p.click('.kp button[data-k="' + k + '"]'); await p.click('.kp button[data-k="ok"]'); await p.waitForTimeout(400);
       for (let q = 0; q < 6; q++) { await p.click('.row.cur .op[data-v="2"]'); await p.waitForTimeout(80); await p.click('.row.cur .op[data-v="4"]'); await p.waitForTimeout(550); }
@@ -42,11 +42,11 @@ const file = f => 'file://' + path.join(__dirname, f.split('?')[0]) + (f.include
       ck(s && Object.keys(j.b || {}).length === 6 && Object.values(j.a).every(v => v === 4) && Object.values(j.b).every(v => v === 2) && !j.name, tag0 + ' 送出 資料 不對 ' + (s ? s[1] : '沒有'));
       ck(big >= 48, tag0 + ' 按鈕 太 小 ' + big); ck(!er.length, tag0 + ' retro 錯誤 ' + er.join('|')); await p.close(); }
     /* ④ 沒 開 的 班 不能 做 回顧 問卷 */
-    { const p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }); await fb(p); await p.goto(file('retro.html')); await p.click('#go');
+    { const p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }); await fb(p); await p.addInitScript(() => { window.__NOFAIR = 1; }); await p.goto(file('retro.html')); await p.click('#go');
       for (const k of '40207') await p.click('.kp button[data-k="' + k + '"]'); await p.click('.kp button[data-k="ok"]'); await p.waitForTimeout(500);
       ck(/老師 還沒 開放 402/.test(await p.evaluate(() => document.body.innerText)), tag0 + ' 402 沒 開 卻 能 做'); await p.close(); }
     /* ⑤ 老師 專區 開放 面板 */
-    { const p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }); const saved = []; await fb(p, saved);
+    { const p = await b.newPage({ viewport: { width: vp[0], height: vp[1] } }); const saved = []; await fb(p, saved); await p.addInitScript(() => { window.__NOFAIR = 1; });   /* ⚖️ 公平動畫另外量：_verify_150.js fairpage */
       await p.addInitScript(() => localStorage.setItem('t25ok', String(Date.now() + 864e5))); await p.goto(file('teacher.html') + '?all=1'); await p.waitForTimeout(700);
       const o = await p.evaluate(() => { const d = document.getElementById('r2op'); return d ? { rows: d.querySelectorAll('.rw').length, on: [].map.call(d.querySelectorAll('button.on'), x => x.dataset.c + x.dataset.m).join(','), over: [].some.call(d.querySelectorAll('button'), x => x.getBoundingClientRect().right > innerWidth + 1) } : null; });
       ck(o && o.rows === 5 && /406pp/.test(o.on) && /410rt/.test(o.on) && /402,|402$/.test(o.on.replace(/402(?=,|$)/, '402')), tag0 + ' 老師 面板 ' + JSON.stringify(o)); ck(o && !o.over, tag0 + ' 老師 面板 超出');

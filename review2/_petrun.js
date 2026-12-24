@@ -78,8 +78,12 @@
     else { var per = n <= 12 ? 2 : Math.ceil(n / 7); for (i = 0; i < n; i += per) sg.push([i, Math.min(n - 1, i + per - 1), '', '第 ' + (sg.length + 1) + ' 關']); if (sg.length > 1 && sg[sg.length - 1][0] === sg[sg.length - 1][1] && n > 1) { sg.pop(); sg[sg.length - 1][1] = n - 1; } }
     G.pr = { n: n, sg: sg, tm: [], el: 0, best: 0, fx: 0, ch: {}, got: [], pq: [], q0: 0 }; return G.pr; }
   function stg(k) { var P = ens(), S = P.sg; for (var i = 0; i < S.length; i++) if (k >= S[i][0] && k <= S[i][1]) return i; return S.length - 1; }
-  function guard(k) { var P = ens(), s = P.sg[stg(k)]; return !!s && k === s[1] && s[1] > s[0]; }
-  function ghost() { var g = ls('pr28gh:' + (sid() || '_') + ':' + (G.Q ? G.Q.length : 0)); return g && g.tm && g.tm.length ? g : null; }
+  /* 第一百五十次：兩人輪流 ＝ 沒有守關 ✖2（每一關最後一題常常落在同一個人）；〔上一次的自己〕＝ 這兩個人一起的紀錄；寶箱的收集品兩個人的收集冊都有 */
+  function two() { return !!(G && G.two && G.two.length === 2); }
+  function gid() { return two() ? G.two.join('+') : (sid() || '_'); }
+  function giveMate(p, id) { if (!two()) return; var k = 'pr28bk:' + G.two[1] + ':' + p.k, b = ls(k); if (!b || !b.it) b = { it: {}, w: {}, ph: 0, n: 0 }; b.w = b.w || {}; var o = ITM[id], lv = b.it[id] || 0; b.it[id] = Math.min(5, lv + 1); if (!lv || !b.w[o.c] || ITM[b.w[o.c]].r <= o.r) b.w[o.c] = id; lw(k, b); }
+  function guard(k) { if (two()) return false; var P = ens(), s = P.sg[stg(k)]; return !!s && k === s[1] && s[1] > s[0]; }
+  function ghost() { var g = ls('pr28gh:' + gid() + ':' + (G.Q ? G.Q.length : 0)); return g && g.tm && g.tm.length ? g : null; }
   function elapsed() { var P = G.pr; if (!P) return 0; var live = P.q0 && !G.lock && Q$('#game.on') && !document.querySelector('.pr28ov') ? (Date.now() - P.q0) / 1000 : 0; return P.el + Math.min(live, 120); }
 
   /* ════ 上面 那 一條：寵物＋🔥 連對＋關卡 地圖＋🏁 賽跑 ════ */
@@ -131,7 +135,7 @@
       Q$('#pr28bk1').onclick = p1; Q$('#pr28ok').onclick = function () { lw('pr28pet:' + (sid() || '_'), { k: sel, nm: nm, he: h }); lw('pr28how', 1); o.remove(); AVK = ''; cb(); }; }
     p1(); }
   function intro(cb) { LOG.push('intro'); var p = pet(), o = ov('mid'), g = GEN, fin = function () { if (!o.parentNode) return; lw('pr28how', 1); o.remove(); if (g === GEN) cb(); };
-    o.innerHTML = '<h2>🐾 ' + he(p.nm) + ' 陪 你 闖關！</h2>' + card(p, null, { cls: 'hero' }) + '<div class="pr28feat"><div><b>🎬 答對</b>' + he(p.nm) + ' 做 句子 裡 的 事</div><div><b>🔥 連對 3 題</b>' + he(p.nm) + ' 放 大招</div><div><b>👑 守關 題</b>每 一關 最後 一題 ⭐ ✖2</div><div><b>🎁 一關 全對</b>開 寶箱 拿 收集品</div></div><button class="pr28big" id="pr28go">🚀 開始 闖關</button>';
+    o.innerHTML = '<h2>🐾 ' + he(p.nm) + ' 陪 你 闖關！</h2>' + card(p, null, { cls: 'hero' }) + '<div class="pr28feat"><div><b>🎬 答對</b>' + he(p.nm) + ' 做 句子 裡 的 事</div><div><b>🔥 連對 3 題</b>' + he(p.nm) + ' 放 大招</div>' + (two() ? '<div><b>👥 一人 一題</b>各算 各的 分數</div>' : '<div><b>👑 守關 題</b>每 一關 最後 一題 ⭐ ✖2</div>') + '<div><b>🎁 一關 全對</b>開 寶箱 拿 收集品' + (two() ? '（兩個 人 都 有）' : '') + '</div></div><button class="pr28big" id="pr28go">🚀 開始 闖關</button>';
     Q$('#pr28go').onclick = fin; if (FAST()) setTimeout(fin, 30); }
   function gate(cb) { var p = pet(); if (!p) { if (FAST() && !window.__PR28PICK) { var k0 = D.P.dog ? 'dog' : Object.keys(D.P)[0]; TMPPET = { k: k0, nm: 'Lucky', he: 1 }; cb(); return; } pickPet(cb); return; }
     if (!ls('pr28how') && G.k === -1 && !(FAST() && !window.__PR28PICK)) { intro(cb); return; } cb(); }
@@ -147,7 +151,7 @@
   function chestShow(d, cb) { var p = pet(); LOG.push('ch' + d[1]); if (!p) { cb(); return; } var tier = d[1], o = ov('mid'), g = GEN, n = 0, opened = false, done = false, at = 0;
     o.innerHTML = '<h2>' + he(d[2]) + '</h2><div class="sub">' + CHC[tier][3] + '：點 3 下 打開</div><button class="pr28chest t0" id="pr28ch">' + chestSvg(tier, 0) + '</button><div class="pr28taps"><i></i><i></i><i></i></div>';
     var fin = function () { if (done) return; done = true; clearTimeout(at); o.remove(); AVK = ''; if (g === GEN) cb(); };
-    var open = function () { if (opened) return; opened = true; clearTimeout(at); var r = give(p, tier), P = ens(); P.got.push(r.o.id); try { lss(RUNK, G); } catch (e) {} var w = {}; w[r.o.c] = r.o.id;
+    var open = function () { if (opened) return; opened = true; clearTimeout(at); var r = give(p, tier), P = ens(); giveMate(p, r.o.id); P.got.push(r.o.id); try { lss(RUNK, G); } catch (e) {} var w = {}; w[r.o.c] = r.o.id;
       o.innerHTML = '<h2>🎉 ' + he(p.nm) + ' 得到 了！</h2><div class="pr28gift">' + card(p, null, { w: w }) + '<div class="inf"><span class="pr28rar r' + r.o.r + '">' + RN[r.o.r] + '</span><b>' + r.o.nm + '</b><span class="pr28new">' + (r.nw ? '🆕 新 的 收集品！' : r.max ? '⭐ 已經 滿 5 星！' : '⬆ 重複 ➜ 升到 ' + '★★★★★'.slice(0, r.lv)) + '</span></div></div><button class="pr28big" id="pr28chn">▶ 繼續</button>';
       Q$('#pr28chn').onclick = fin; at = setTimeout(fin, FAST() ? 40 : 6000); };
     Q$('#pr28ch').onclick = function () { if (opened) return; n++; var b = Q$('#pr28ch'), ts = o.querySelectorAll('.pr28taps i'); if (ts[n - 1]) ts[n - 1].classList.add('on'); b.className = 'pr28chest t' + Math.min(2, n); b.style.transform = 'scale(' + (1 + n * .1) + ')'; if (n >= 3) open(); };
@@ -165,7 +169,7 @@
   var _next = next, _answer = answer, _fb = fbShow, _end = end, _trail = trailDraw, _lmsg = typeof lMsg === 'function' ? lMsg : null, BUSY = false;
   function runQ(L, cb) { var g = GEN; (function one() { if (g !== GEN) return; if (!L.length) { cb(); return; } var d = L.shift(); if (d[0] === 'fx') fxShow(one); else chestShow(d, one); })(); }
   next = function () { if (!G || !G.Q) return _next(); if (BUSY) return; var P = ens(), L = (P.pq || []).slice(); P.pq = []; BUSY = true; var g = GEN;
-    var go = function () { if (g !== GEN) return; BUSY = false; _next(); if (G.k < G.Q.length) { G.pr.q0 = Date.now(); hud(); } };
+    var go = function () { var run = function () { if (g !== GEN) return; BUSY = false; _next(); if (G.k < G.Q.length) { G.pr.q0 = Date.now(); hud(); } }; if (g !== GEN) return; if (window.PAIR150) PAIR150.flash(run); else run(); };
     runQ(L, function () { if (g !== GEN) return; if (!pet() || (G.k === -1 && !ls('pr28how'))) gate(go); else go(); }); };
   answer = function (i, bt) { if (!G || !G.Q || G.lock || !G.q) return _answer(i, bt); var P = ens(), k = G.k, ok = i === 0, sc0 = G.sc, gd = guard(k); _answer(i, bt);
     if (P.q0) P.el += Math.min(180, (Date.now() - P.q0) / 1000); P.q0 = 0; P.tm[k] = Math.round(P.el * 10) / 10; P.add = G.sc - sc0; P.gd = 0;
@@ -184,12 +188,12 @@
   /* ════ 結束 頁：三 個 大 數字＋跟 上一次 的 自己 比＋這一次 拿到 的＋收集冊 ════ */
   function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒'; }
   function endSave(had) { if (!G || !G.Q) return; var P = ens(); if (P.done || !had) return; P.done = 1; var n = G.Q.length, full = P.tm.filter(function (x) { return x != null; }).length === n; P.pv = ghost();
-    if (full) lw('pr28gh:' + (sid() || '_') + ':' + n, { tm: P.tm, ok: G.ok, sc: G.sc, d: Date.now() }); var p = pet(); if (p) { var b = book(p); b.n = (b.n || 0) + 1; lw(bkKey(p), b); } }
-  function endDraw() { var e = Q$('#end'), r = Q$('#res'), p = pet(); if (!e || !r || !p || !G || !G.pr || !e.classList.contains('on')) return; var P = G.pr, n = G.Q.length, x = Q$('#pr28end'); if (!x) { x = document.createElement('div'); x.id = 'pr28end'; r.parentNode.insertBefore(x, r.nextSibling); }
+    if (full) lw('pr28gh:' + gid() + ':' + n, { tm: P.tm, ok: G.ok, sc: G.sc, d: Date.now() }); var p = pet(); if (p) { var b = book(p); b.n = (b.n || 0) + 1; lw(bkKey(p), b); } }
+  function endDraw() { var e = Q$('#end'), r = Q$('#res'), p = pet(); if (!e || !r || !p || !G || !G.pr || !e.classList.contains('on')) return; var P = G.pr, n = G.Q.length, x = Q$('#pr28end'); if (!x) { x = document.createElement('div'); x.id = 'pr28end'; var af = Q$('#two150') || r; af.parentNode.insertBefore(x, af.nextSibling); }
     var b = book(p), own = IT.filter(function (o) { return b.it[o.id]; }).length, me = P.tm.length ? P.tm[P.tm.length - 1] : 0, g = P.pv, cmp;
     if (g && me) { var gt = g.tm[g.tm.length - 1], d = Math.round(gt - me); cmp = '🏁 上一次 ' + mmss(gt) + ' ➜ 這一次 <b>' + mmss(me) + '</b>' + (d > 2 ? '　🚀 快 了 ' + d + ' 秒！' : d >= -2 ? '　🛡 一樣 穩！' : '　🌱 慢慢 做、答對 最 重要'); }
     else cmp = '🌱 這 是 第一次 的 紀錄；下一次 跟 今天 的 自己 賽跑';
-    x.innerHTML = '<div class="pr28er">' + card(p, b) + '<div class="pr28nums"><div><b id="pr28n1">' + (Math.round(G.ok * 10) / 10) + '</b>答對（' + n + ' 題）</div><div><b id="pr28n2">' + (P.best || 0) + '</b>🔥 最高 連對</div><div><b id="pr28n3">' + G.sc + '</b>⭐ 積分</div></div></div><div class="pr28cmp" id="pr28cmp">' + cmp + '</div>' +
+    x.innerHTML = '<div class="pr28er">' + card(p, b) + (two() ? '' : '<div class="pr28nums"><div><b id="pr28n1">' + (Math.round(G.ok * 10) / 10) + '</b>答對（' + n + ' 題）</div><div><b id="pr28n2">' + (P.best || 0) + '</b>🔥 最高 連對</div><div><b id="pr28n3">' + G.sc + '</b>⭐ 積分</div></div>') + '</div><div class="pr28cmp" id="pr28cmp">' + cmp + '</div>' +
       (P.got.length ? '<div class="pr28loot">🎁 這一次 拿到：' + P.got.map(function (id) { return itCard(ITM[id], b, 'span'); }).join('') + '</div>' : '') + '<button class="pr28big b2" id="pr28alb">📖 ' + he(p.nm) + ' 的 收集冊（' + own + '／' + IT.length + '）</button><div class="pr28nt">⭐ 積分、寶箱、收集品 <b>不 算進 100 分</b>：老師 看 的 成績 只 看 答對 幾 題。</div>';
     Q$('#pr28alb').onclick = album; }
 

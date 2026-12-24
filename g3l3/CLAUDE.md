@@ -3,6 +3,9 @@
 > 2026-12-07 第七十八次 建立（老師：緊急，明天 早上 上課 用）。計畫＋清單 `g4l34/2026-12-07_第七十八次_計畫.md`。
 > 共用 引擎 `lesson/`（規則 `lesson/CLAUDE.md` 全部 適用）。網址 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/g3l3/
 
+## 2026-12-24 第一百五十次
+- 🎤 主題 6（`b6`）第一次按錄音先演「點允許」動畫，看動畫的時候不倒數；〔▶ 繼續上次〕分人存。規格 `review2/CLAUDE.md`、`lesson/CLAUDE.md` 最上面。量測 `ONLY=三年級第三課 node review2/_verify_150.js micpage`、`node review2/_verify_150x.js resume`。
+
 ## 2026-12-15 第一百一十九次 E（先讀）：主題 5 書寫 句子（老師 Q1 丙、Q2 甲、Q3 乙）— 計畫 `vs/2026-12-14_第一百一十八次_計畫.md`
 | 項目 | 做法 |
 |---|---|

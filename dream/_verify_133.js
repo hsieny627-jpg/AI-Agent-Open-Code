@@ -12,7 +12,7 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('â
   await new Promise(r => srv.listen(PORT, r)); const b = await chromium.launch();
   async function ctxOf(W, H, o) { const ctx = await b.newContext({ viewport: { width: W, height: H } });
     await ctx.route('**/*', r => { const u = r.request().url(); if (/firebasedatabase\.app/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', body: 'null' }); return /googleapis|gstatic|script\.google|googleusercontent/.test(u) ? r.abort() : r.continue(); });
-    await ctx.addInitScript(o => { window.__DRFAST = 1; window.__DRFAKEREC = 88; if (o.conf) window.__DRCONF = o.conf; if (o.stu) window.__DRSTU = 1;
+    await ctx.addInitScript(o => { window.__DRFAST = 1; window.__NOFAIR = 1; window.__DRFAKEREC = 88; if (o.conf) window.__DRCONF = o.conf; if (o.stu) window.__DRSTU = 1;
       try { if (!localStorage.getItem('v133')) { localStorage.setItem('v133', '1'); if (o.tpc) localStorage.setItem('t25ok', String(Date.now() + 864e5)); if (o.id) ['score_last', 'score_id_g3', 'score_id_g4'].forEach(k => localStorage.setItem(k, JSON.stringify(o.id))); (o.ls || []).forEach(x => localStorage.setItem(x[0], x[1])); }
         var cur = JSON.parse(localStorage.getItem('score_last') || 'null'); if (cur) sessionStorage.setItem('sc_ok', String(cur)); } catch (e) {} }, o);
     return ctx; }

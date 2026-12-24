@@ -243,7 +243,7 @@ body.crm #again,body.crm #toLobby{display:none!important}
 .fmcar i{position:absolute;left:-.32em;top:50%;width:.32em;height:.12em;background:#555}.fmcar.end{background:linear-gradient(#FF8A80,#E53935);border-color:#B71C1C;padding:.2em .45em .25em;min-width:1.3em;text-align:center}
 .fmpuf{position:absolute;left:.5em;top:-.6em;font-size:.6em;animation:fmPf 1.4s ease-out infinite;opacity:0}.fmpuf.b{animation-delay:.7s}@keyframes fmPf{0%{opacity:.9;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translate(-.8em,-1.4em) scale(1.6)}}
 .fmbd{position:absolute;transform:translate(-50%,-105%);font-style:normal;font-size:.5em;line-height:1;animation:fmpop .5s cubic-bezier(.2,.8,.3,1.5) both}.fmbd.num{font:900 .34em/1 Arial,sans-serif;color:#12213A;background:#7CE0FF;border-radius:50%;width:1.4em;height:1.4em;display:flex;align-items:center;justify-content:center}@keyframes fmpop{from{transform:translate(-50%,-60%) scale(.2);opacity:0}}
-.r2x{display:flex;gap:10px;width:min(100%,900px);justify-content:center;flex-wrap:wrap;margin:4px auto}.r2x a{flex:1 1 200px;min-height:70px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-weight:900;font-size:clamp(20px,2.8vh,26px);color:#2A1300;padding:6px 10px}.r2x a small{font-size:.6em;font-weight:700;opacity:.85}.r2b1{background:linear-gradient(#FFD1E8,#FF8DC0);box-shadow:0 6px 0 #B24C7E}.r2b2{background:linear-gradient(#C8F7C5,#5BD86A);box-shadow:0 6px 0 #2E8B3A}.r2b3{background:linear-gradient(#D6E4FF,#7FA6FF);box-shadow:0 6px 0 #3B5FB5}.r2ss{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,900px);min-height:70px;margin:6px auto;border-radius:20px;text-decoration:none;font-weight:900;font-size:clamp(20px,2.8vh,26px);color:#fff;background:linear-gradient(135deg,#3A2A8F,#6A3FD0);box-shadow:0 6px 0 #241A5C;padding:6px 10px}.r2ss small{font-size:.58em;font-weight:700;opacity:.9}/* review2/_petrun.css — 2026-12-18 第一百二十八次：25 題「帶著 寵物 闖關」外殼（疊 在 lesson 引擎 上面；全部 名字 開頭 pr28）*/
+.r2x{display:flex;gap:10px;width:min(100%,900px);justify-content:center;flex-wrap:wrap;margin:4px auto}.r2x a{flex:1 1 200px;min-height:70px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-weight:900;font-size:clamp(20px,2.8vh,26px);color:#2A1300;padding:6px 10px}.r2x a small{font-size:.6em;font-weight:700;opacity:.85}.r2b1{background:linear-gradient(#FFD1E8,#FF8DC0);box-shadow:0 6px 0 #B24C7E}.r2b2{background:linear-gradient(#C8F7C5,#5BD86A);box-shadow:0 6px 0 #2E8B3A}.r2b3{background:linear-gradient(#D6E4FF,#7FA6FF);box-shadow:0 6px 0 #3B5FB5}.r2ss{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,900px);min-height:70px;margin:6px auto;border-radius:20px;text-decoration:none;font-weight:900;font-size:clamp(20px,2.8vh,26px);color:#fff;background:linear-gradient(135deg,#3A2A8F,#6A3FD0);box-shadow:0 6px 0 #241A5C;padding:6px 10px}.r2ss small{font-size:.58em;font-weight:700;opacity:.9}.actl{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(8px,1.6vw,18px);margin-top:clamp(8px,1.4vh,14px)}.actl button{min-height:56px;min-width:140px;font:inherit;font-size:clamp(19px,2.5vh,24px);font-weight:700;border-radius:16px;border:3px solid #5E7FA8;background:#14263F;color:#fff;cursor:pointer;padding:0 14px}.actl button.on{background:#FFB300;color:#2A1A00;border-color:#FFE07A}/* review2/_petrun.css — 2026-12-18 第一百二十八次：25 題「帶著 寵物 闖關」外殼（疊 在 lesson 引擎 上面；全部 名字 開頭 pr28）*/
 body.pr28on #game .trail{display:none}
 body.pr28on #game .qbox{margin-top:2px}
 body.pr28on #game .gtop .sc::before{content:"⭐ ";font-size:.72em}
@@ -3328,22 +3328,30 @@ $('#cQz').onclick=function(){if(CFG.set&&typeof SCON!=='undefined'&&SCON&&(typeo
 $('#cSlow').onclick=function(){RATE=RATE<1?1:.75;this.classList.toggle('on',RATE<1);this.textContent=RATE<1?'🐢 慢速：開':'🐢 慢速'};
 
 /* ══ 25 題 闖關 ══ */
-var G={},TMR=null,SEENK='l34q_'+CFG.id,RUNK='l34run_'+CFG.id;
+/* 2026-12-24 第一百五十次（老師 第 4 點：自己回答哪些題目，只算那些題目的分數）：做到一半的那一場「分人存」（RUN0:號碼；兩人一台 ＝ 兩個號碼，window.RUNWHO）。
+ * 以前整台平板只有一份 ➜ 下一位學生按〔▶ 繼續 上次〕會接著別人的題目做，成績記在下一位身上。接著做的時間也只算真的在做的（ta），離開的時間不算。 */
+var G={},TMR=null,SEENK='l34q_'+CFG.id,RUN0='l34run_'+CFG.id,RWHO=null;
+function whoK(){return window.RUNWHO?String(RUNWHO()||''):typeof SCID!=='undefined'&&SCID?String(SCID):''}
+function runK(){var w=whoK();return RUN0+(w?':'+w:'')}
+var RUNK=runK();
+function runGet(){var w=whoK(),r;if(typeof SCON!=='undefined'&&SCON&&!w)return null;r=lsg(runK());return r&&r.Q&&r.k>=0&&r.k<r.Q.length-1&&(r.who||'')===w?r:null}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(){var seen=lsg(SEENK)||{},Q=[];Object.keys(QUOTA).forEach(function(k){var L=QB[k].map(function(q,i){return [k,i]}),un=shuf(L.filter(function(x){return !seen[x.join(':')]}));
   if(un.length<QUOTA[k]){L.forEach(function(x){delete seen[x.join(':')]});var rest=shuf(L.filter(function(x){return un.indexOf(x)<0}));un=un.concat(rest)}un.slice(0,QUOTA[k]).forEach(function(x){Q.push(x);seen[x.join(':')]=1})});
   lss(SEENK,seen);var o=shuf(Q);if(CFG.inOrder)return Q;/* 2026-12-07 第七十八次：g3l3 照 學習 順序 出題（同 一 型 裡 隨機）*//* 同一型 不 連 三題 */for(var t=0;t<30;t++){var bad=false;for(var i=2;i<o.length;i++)if(o[i][0]===o[i-1][0]&&o[i][0]===o[i-2][0]){var j=Math.floor(Math.random()*o.length),x=o[i];o[i]=o[j];o[j]=x;bad=true}if(!bad)break}return o}
-function resumeBtn(){var r=lsg(RUNK),b=$('#goR');if(r&&r.Q&&r.k>=0&&r.k<r.Q.length-1){b.hidden=false;b.innerHTML='▶ 繼續 上次 的 闖關<small>從 第 '+(r.k+2)+' 題 開始（已經 答對 '+r.ok+' 題）</small>'}else b.hidden=true}
+function resumeBtn(){RWHO=whoK();var r=runGet(),b=$('#goR');if(r){b.hidden=false;b.innerHTML='▶ 繼續 上次 的 闖關<small>從 第 '+(r.k+2)+' 題 開始（已經 答對 '+r.ok+' 題）</small>'}else b.hidden=true}
 resumeBtn();
-$('#goR').onclick=function(){var r=lsg(RUNK);if(!r)return;G=r;show('game');trailDraw();next()};
+$('#goR').onclick=function(){var r=runGet();if(!r){resumeBtn();return}G=r;RUNK=runK();if(r.ta!=null)r.t0=Date.now()-r.ta;r.tq0=0;show('game');trailDraw();next()};
+window.L34RUN=function(){var r=runGet();return r?r.k+2:0};/* 接著從第幾題（0 ＝ 沒有做到一半的）*/
+setInterval(function(){var l=$('#lobby');if(whoK()!==RWHO&&l&&l.classList.contains('on'))resumeBtn()},700);/* 登入、換人 ＝ 重看一次是不是他的 */
 function trailDraw(){$('#trail').innerHTML=G.Q.map(function(_,i){return '<i class="'+(G.res&&G.res[i]===1?'got':G.res&&G.res[i]===0?'bad':'')+'">'+CFG.trail[i%CFG.trail.length]+'</i>'}).join('');$('#gsc').textContent=G.sc}
 /* 2026-12-09 第八十九次（第二個 對話）：🔁 第 2 次 以後 ＝ 10 題（老師 永久：第二次 以後 的 任何 學習 遊戲（包含 25 題 闖關）一次 10 題；score/_round.js，照 g3mid 第八十三次）
  * 第 N 次 ＝ 在家 同一天／⚡ 同一場；前面 最多 5 題 ＝ 上次 錯 的 那 一型 換 一題；不 演 動畫（這裡 本來 就 沒有）；結束 頁 跟 自己 上一次 比 */
 function rndT(lv){return CFG.set+(lv&&LP&&LP.t?'_L'+LP.room+'_'+LP.t:'')}
-function newG(lv){var t=rndT(lv),id=typeof SCID!=='undefined'&&SCID?SCID:'',R=RND.get(t,id),rn=R.n+1,Q;
+function newG(lv){RUNK=runK();var t=rndT(lv),id=typeof SCID!=='undefined'&&SCID?SCID:'',R=RND.get(t,id),rn=R.n+1,Q;
   if(rn>1){var TY=Object.keys(QUOTA),seen=lsg(SEENK)||{},P=TY.map(function(k){return QB[k].map(function(_,i){return i})}),W=(R.w||[]).map(function(w){return [TY.indexOf(w[0]),w[1]]}).filter(function(w){return w[0]>=0}),cap=TY.map(function(k){return QUOTA[k]});
     Q=RND.pick(P,W,function(l,k){return seen[TY[l]+':'+k]},cap).map(function(x){seen[TY[x[0]]+':'+x[1]]=1;return [TY[x[0]],x[1],x[2]]});lss(SEENK,seen)}else Q=pick();
-  return {Q:Q,k:-1,sc:0,st:0,wrong:[],ok:0,res:[],rec:[],t0:Date.now(),live:lv?1:0,rn:rn,rt:t,rh:R.h||[],pv:R.h&&R.h.length?R.h[R.h.length-1].s:null}}
+  return {who:whoK(),Q:Q,k:-1,sc:0,st:0,wrong:[],ok:0,res:[],rec:[],t0:Date.now(),live:lv?1:0,rn:rn,rt:t,rh:R.h||[],pv:R.h&&R.h.length?R.h[R.h.length-1].s:null}}
 function goG(){show('game');trailDraw();if(G.rn>1){var nr=G.Q.filter(function(x){return x[2]}).length;var me=G;RND.ban(G.rn,nr,function(){if(G===me)next()})}else next()}
 function startGame(){hush();if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();startGame()});return}G=newG(!!(LP&&LP.t));goG()}
 $('#goG').onclick=startGame;
@@ -3455,7 +3463,7 @@ function spkOK(){return !window.__SPKNO&&!!(window.REC&&REC.supported()||window.
 function spkUI(q){var R=null,m=(window.L3AUD||{})[akey(q.spk)],b=$('#spkR'),M=$('#spkM'),best=-1;if(m&&window.REC)REC.ref('audio/'+m[0],function(x){R=x});
   $('#spkL').onclick=function(){say(q.spk,'')};
   var fin=function(sc){if(G.lock)return;G.my='🎤 '+sc+' 分';answer(sc>=70?0:1)};
-  b.onclick=function(){if(G.lock||b.disabled)return;if(window.__SPKFAKE){fin(window.__SPKFAKE);return}b.disabled=true;M.textContent='⏳ 打開 麥克風…';
+  b.onclick=function(){if(G.lock||b.disabled)return;if(window.__SPKFAKE){fin(window.__SPKFAKE);return}b.disabled=true;clearInterval(TMR);/* 第一百五十次：看「點允許」動畫、點視窗、錄音的時候不倒數 */M.textContent='⏳ 打開 麥克風…';
     REC.open(function(e){if(e){window.__SPKNO=1;M.textContent='🙉 麥克風 打不開 ➜ 改 成 選 一句';G.lock=false;setTimeout(function(){G.k--;next()},900);return}
       M.textContent='🔴 說 吧！說 完 會 自己 停';b.textContent='⏹ 說 完 了';b.disabled=false;
       var stop=function(){b.disabled=true;M.textContent='⏳ 聽聽 看…';REC.stop(function(rec){var s=REC.score(rec,R,{text:q.spk.replace(/[’]/g,"'")});
@@ -3474,7 +3482,7 @@ function answer(i,bt){if(G.lock)return;G.lock=true;clearInterval(TMR);var q=G.q,
   else{G.st=0;$('#fire').textContent='';G.wrong.push(G.k)}
   var sec=Math.round((Date.now()-(G.t1||Date.now()))/100)/10,T0=q.sec||20,cp=!ok&&i>=0&&G.cp?G.cp:null;G.cp=null;(G.rec=G.rec||[]).push([ok?1:0,ok?0:(i<0?-1:1),sec,sec<1?1:0,ok?Math.max(0,Math.round((T0-sec)/T0*1000)/1000):cp?cp.frac:0,q.n||0].concat(cp?['~c'+cp.r+'.'+cp.t]:[]));if(G.sk7){var RL=G.rec[G.rec.length-1];if(RL.length===6)RL.push(0);RL.push(G.sk7)}G.sk7='';
   /* 第一百一十九次：整句 題 對 幾格 ＝ 幾成 分（I am tall. 對 3／5 格 ＝ 0.6 題）*/if(cp){G.ok+=cp.frac;G.sc+=Math.round(4*cp.frac)}
-  G.res[G.k]=ok?1:0;trailDraw();lPub();var my=i<0?'（時間 到）':q.dec||q.ord||q.typ||q.hw||q.hws||q.spc||(q.spk&&G.my)?(G.my||''):(q.pics?'':String(q.o[i]||''));lss(RUNK,G);
+  G.res[G.k]=ok?1:0;trailDraw();lPub();var my=i<0?'（時間 到）':q.dec||q.ord||q.typ||q.hw||q.hws||q.spc||(q.spk&&G.my)?(G.my||''):(q.pics?'':String(q.o[i]||''));G.ta=Date.now()-(G.t0||Date.now());lss(RUNK,G);
   setTimeout(function(){fbShow(ok,my)},window.__L34FAST?20:ok?500:700)}
 /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光；預設 唸 1 次＋〔🔁 唸 2 次〕（score/_kw.js）*/
 function fbShow(ok,my){var q=G.q,o=$('#fbk'),b=$('#fbi');o.className='fbk on '+(ok?'good':'bad');
@@ -3892,6 +3900,7 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; var b = t.closest('.wrz'); if (!b) return;
     e.stopPropagation(); e.preventDefault(); var g = b.parentNode, w = b.getAttribute('data-wrz'), z = g ? zhOf(g) : '';
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (er) { }
+    try { if (window.WPUNLOCK) WPUNLOCK(); } catch (er) { }   /* 第一百五十次：iPad 只有手指點的那一刻可以解鎖聲音，字典下載完就來不及了 */
     load(function () { if (window.WPOP) window.WPOP(w, z, ''); }); }, true);
 })("#miss .gls .gw,#fb .gls .gw,#fbx .gls .gw,#wf .gls .gw,#end .gls .gw,.w3 .w3c,.vgl .w,.miss .gls .gw,#wrv .gls .gw,.wrv .gls .gw",["sunset","catfish","bathtub","laptop","backpack","cobweb","giraffe","zebra","bear","dragon","dinosaur","squirrel","shark","whale","crab","snail","butterfly","oranges","grapes","tomatoes","pumpkins","nuts","rice","water","bread","kids","parks","stars","rain","snow","naps","walks","songs","kites","trees","walk","kick","hide","kiss","wink","bow","fetch","bark","roar","paint","count","fast","high","want","teach","sing","be","esports","cartoonist","astronaut","engineer","sick","people","teaching","making","baking","cake","doing","experiment","flying","spaceship","plane","building","robot","taking","care","of","on","field","classroom","stage","lab","space","sky","ryan","alex","zoe","kate","ivy","ella","nina","alan","animal","beyblade","beyblades","crossing","french","hi","kart","lego","minecraft","pocket","roblox","splatoon","switch","why","youtube","youtuber","amusement","art","aunt","badminton","bag","bake","baker","baseball","bat","bed","best","bike","bin","book","box","bubble","bug","build","but","cakes","camping","candy","cap","cards","chat","chef","chips","chocolate","class","classmate","code","cola","collect","cousin","crafts","cream","cup","curry","cut","dancer","daughter","designer","detective","dodgeball","dolls","donuts","dot","fin","fix","fox","fried","friend","friends","fries","fun","game","games","grandfather","grandmother","grandparents","gummies","ham","hamburgers","hat","hen","hug","husband","hut","ice","instant","jet","juice","kid","kite","leg","lip","listen","log","mad","magician","make","map","men","mix","mobile","mother","movie","mug","nap","nephew","net","niece","noodles","nut","often","outside","painter","pan","parent","pen","pet","photographer","photos","picture","pilot","pin","pizza","player","pot","potato","programmer","ramen","rat","recess","ride","rope","science","scientist","skateboard","smartphones","snacks","son","spaghetti","star","stay","stickers","stories","sun","sushi","tablets","take","tea","these","time","to","top","uncle","vet","video","videos","visit","watch","weather","web","wet","wife","win","with","year","zip","about","like","likes","and","red","blue","yellow","purple","orange","pink","black","brown","gray","gold","silver","balls","apples","yo-yos","carrots","bones","cookies","bananas","eggs","boxes","seeds","worms","cheese","milk","grass","read","draw","write","dance","swim","run","jump","fly","climb","hop","dig","talk","eat","eats","sleep","study","years","old","roll","play","puppy","kitten","parrot","goldfish","lizard","hedgehog","pony","snake","lucky","coco","max","lulu","bella","mimi","bobo","kiki","momo","sunny","oreo","tiger","penguin","koala","dolphin","unicorn","chick","piglet","lamb","guinea","strawberries","music","books","stuffed","animals","basketball","soccer","comics","tv","dogs","cats","socks","hugs","toys","flowers","leaves","watermelon","shoes","baths","peanuts","piano","drums","guitar","taekwondo","speak","english","magic","tricks","tag","skate","surf","ski","spin","wave","smile","clap","shake","hands","sit","i","you","it","we","they","at","home","am","is","are","my","your","his","her","'m","'re","'s","how","fine","ok","good","job","try","again","what","who","name","look","can","help","me","mike","owen","ken","amy","where","in","the","dad","mom","brother","sister","grandpa","grandma","wendy","emma","teddy","now","dining","do","don't","have","a","welcome","father","six","ten","student","singing","doctor","aren't","isn't","big","does","doesn't","reading","taiwan","this","pikachu","come","mickey","mouse","winnie","pooh","anpanman","barbie","harry","potter","hello","kitty","batman","spider","man","optimus","prime","talking","thinking","working","waiting","running","playing","sitting","walking","eating","garden","hallway","basement","yard","garage","school","hospital","airport","hotel","station","beach","store","restaurant","park","america","china","england","france","india","germany","japan","mexico","canada","italy","please","thank","living","room","know","ben","tom","sam","leo","lily","mia","anna","jack","lucy","emily","eric","grace","kevin","judy","peter","sally","seven","eight","nine","zero","one","two","three","four","five","eleven","twelve","cute","small","young","hungry","thirsty","sleepy","scared","excited","hot","cold","teacher","cook","farmer","singer","firefighter","police","officer","an","artist","dancing","drawing","cooking","swimming","sleeping","jumping","writing","drinking","laughing","helping","shopping","painting","cleaning","learning","studying","smiling","backyard","closet","attic","cellar","nursery","den","pantry","family","guest","laundry","playroom","library","market","farm","gym","mall","museum","pool","theater","zoo","bus","stop","supermarket","movies","bakery","stadium","bookstore","playground","dentist","convenience","night","egypt","israel","russia","vietnam","australia","spain","brazil","ireland","turkey","korea","philippines","greece","argentina","sweden","indonesia","thailand","singapore","new","zealand","naruto","lightning","mcqueen","bugs","bunny","spongebob","woody","simba","dora","pac","snoopy","elsa","mario","stitch","hamster","frog","duck","horse","pig","goat","sheep","cow","chicken","monkey","panda","lion","pharmacist","zookeeper","hairdresser","kindergarten","architect","coach","writer","lawyer","florist","flight","attendant","give","medicine","feed","hair","children","fight","fires","design","houses","pictures","sell","grow","vegetables","office","pharmacy","salon","city","courtroom","flower","shop","day","monster","came","our","didn't","any","rules","had","show","him","carpet","use","quiet","voice","supplies","went","tried","showed","throw","lunchroom","sat","table","used","loud","can't","too","was","confused","poor","wrote","for","different","places","tricky","keeps","us","safe","said","there","some","jar","boy","loved","very","much","ran","put","hand","into","grabbed","handful","just","then","realized","something","wrong","cannot","get","out","shouted","neck","little","great","fan","what's","asked","looked","took","wand","waved","around","began","quietly","becoming","louder","pull","still","stuck","oh","moaned","older","it's","easy","need","harder","pulled","as","hard","could","that","hurts","started","cry","would","walked","full","drop","dropped","next","won't","greedy","pe","handicus","outicus","shazam","merry","christmas","holidays","everyone","ho","love","peace","earth","joy","world","from","share","sharing","kind","wishing","may","all","wishes","true","warm","always","being","special","wonderful","sending","lots","better","kindness","gift","bright","laugh","work","listening","loving","caring","nice","clean","story","beautiful","cool","creative","card","colors","well","done","keep","up","makes","classmates","dear","finland","usa","uk","stocking","santa","claus","globe","golden","bell","bells","sleigh","snowman","gingerbread","house","candles","wreath","ornament","ornaments","glowing","planet","white","dove","drone","light","lights","hologram","giant","crystal","cane","snowflake","snowflakes","green","holly","ribbon","ribbons","pine","tree","heart","hearts","lantern","lanterns","cone","falling","sparkles","floating","fireworks","shooting","northern","swirl","rings","fireflies","speed","confetti","cat","dog","sad","not","yes","fish","thin","he","she","no","bedroom","bathroom","rabbit","kitchen","bird","turtle","strong","short","tall","tired","angry","happy","thick","think","thing","ball","fall","hall","ship","fork","corn","string","street","song","long","king","dish","wish","go","so","moon","food","math","path","catch","match","ring","when","girl","shirt","nurse","hurt","funny"],"../lesson/zyall.js");</script><script>/* review2/_fastin.js — 2026-12-08 第八十二次（緊急）：Review 2 登入 按 ✅ 以後「完全 沒 反應」。
  * 原因：共用 成績 引擎 按 ✅ 以後 先 等 成績 伺服器 回答「老師 的 任務」（最多 7 秒）才 往下 走；前測 網址（?pre=1）再 等 Firebase 查 做過 前測 沒有（最多 2.5 秒）。
@@ -3945,23 +3954,201 @@ var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)
         has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { /* 第一百四十九次：任務 地圖 的 順序 ＝ 先 🚀 第二篇、再 後測 ➜ 還 沒 寫 第二篇 ＝ 不 跳 後測，請 他 回 地圖 */ if (st && +(ls('r2stn:' + id) || 0) >= 2) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
     return x; };
 })();
-</script><script>/* review2/_pair149.js — 2026-12-24 第一百四十九次（兩人 一台 平板）：大廳 的 🎮 25 題 闖關。
- * 兩個 人 一題 一題 輪流 答（上面 一條「👉 輪到 🅰 40205」），同 一個 分數 兩個 人 各 記 一筆（跟 聖誕 創意卡 一樣：兩個 人 分數 一樣）。
- * ⚡ 現場任務（?live=）、在家（自動 變 一人 一台）、沒有 第二位 ＝ 完全 照舊。一定 放 在 _x85.js 後面（兩筆 都 要 記 r2x）。 */
+</script><script>var ACTL=(function ACTLSRC() {
+  var A = { host: null, pz: false, slow: false, tm: [], rf: null, iv: 0 };
+  function anims() { var h = A.host; if (!h) return []; try { return h.getAnimations ? h.getAnimations({ subtree: true }) : []; } catch (e) { return []; } }
+  function apply() { anims().forEach(function (a) { try { a.playbackRate = A.slow ? .6 : 1; if (A.pz && a.playState === 'running') a.pause(); if (!A.pz && a.playState === 'paused') a.play(); } catch (e) { } }); }
+  A.T = function (fn, ms) { var it = { fn: fn, ms: ms * (A.slow ? 1.6 : 1) }; it.run = function () { var k = A.tm.indexOf(it); if (k >= 0) A.tm.splice(k, 1); fn(); };
+    A.tm.push(it); if (!A.pz) { it.t0 = Date.now(); it.id = setTimeout(it.run, it.ms); } return it; };
+  function stopT() { A.tm.forEach(function (it) { clearTimeout(it.id); it.ms = Math.max(0, it.ms - (Date.now() - (it.t0 || Date.now()))); }); }
+  function goT() { A.tm.forEach(function (it) { it.t0 = Date.now(); it.id = setTimeout(it.run, it.ms); }); }
+  function lab() { var b = A.bar; if (!b) return; var p = b.querySelector('[data-ac="p"]'), s = b.querySelector('[data-ac="s"]'); p.textContent = A.pz ? '▶ 繼續' : '⏸️ 暫停'; p.classList.toggle('on', A.pz); s.textContent = A.slow ? '🐇 正常' : '🐢 慢速'; s.classList.toggle('on', A.slow); }
+  A.on = function (host, replay) { A.off(); A.host = host; A.rf = replay; var b = document.createElement('div'); b.className = 'actl';
+    b.innerHTML = '<button data-ac="p">⏸️ 暫停</button><button data-ac="r">🔁 再播一次</button><button data-ac="s">🐢 慢速</button>';
+    b.onclick = function (e) { var t = e.target.closest ? e.target.closest('[data-ac]') : null; if (!t) return; var k = t.getAttribute('data-ac');
+      if (k === 'p') { A.pz = !A.pz; if (A.pz) stopT(); else goT(); apply(); try { speechSynthesis[A.pz ? 'pause' : 'resume'](); } catch (x) { } }
+      if (k === 's') { A.slow = !A.slow; A.tm.forEach(function (it) { it.ms = it.ms * (A.slow ? 1.6 : 1 / 1.6); if (!A.pz) { clearTimeout(it.id); it.t0 = Date.now(); it.id = setTimeout(it.run, it.ms); } }); apply(); }
+      if (k === 'r') { var f = A.rf, sl = A.slow; A.pz = false; stopT(); A.tm = []; if (f) f(); A.slow = sl; apply(); }
+      lab(); };
+    host.appendChild(b); A.bar = b; A.iv = setInterval(apply, 250); lab(); return A; };
+  A.off = function () { A.tm.forEach(function (it) { clearTimeout(it.id); }); A.tm = []; A.pz = false; clearInterval(A.iv); if (A.bar && A.bar.parentNode) A.bar.parentNode.removeChild(A.bar); A.bar = null; A.host = null; };
+  return A;
+})();
+/* review2/_fair.js — ⚖️ 公平秒懂動畫（2026-12-24 第一百五十次）
+ * 老師：「在前測、後測、動機問卷之前，請以秒懂動畫告訴學生：為求成績公平，請務必由作答學生自己一個人作答，另外一位同學嚴禁提示任何答案，以示公平。」
+ * FAIR.show({k:'sv'｜'pre'｜'post'｜'rt'｜'x25'（25 題兩人輪流）, a:'🅰 40205'（作答的人）, b:'🅱 40206'（另一位；一個人一台 ＝ 空的）, go: 好了 })
+ *   幕 1 ✖ 另一位說答案、用手指 ＝ 不公平 ➜ 幕 2 ✔ 另一位轉過去、自己作答 ＝ 公平 ➜ 兩張大卡，兩個人各按一下（答應）➜ 開始。
+ *   同一台平板第二次以後（換問卷 ➜ 測驗、換人）＝ 只演幕 2（約 2 秒）。〔⏸️ 暫停〕〔🔁 再播一次〕〔🐢 慢速〕＝ score/_actl.js。
+ * 量測：window.__NOFAIR ＝ 不演；window.__FAIRFAST ＝ 演很快。只寫 ES5。 */
+var FAIR = (function () {
+  var OV = null, SEEN = 0;
+  var WHY = { sv: '問卷沒有對錯，答案只有你自己知道。', rt: '問卷沒有對錯，答案只有你自己知道。', pre: '前測分數低沒關係！自己做的分數，才看得到你進步多少。', post: '自己做的分數，才是你真正的進步！', x25: '一人一題輪流。自己答的題，才算自己的分數。' };
+  var NM = { sv: '😊 心情問卷', rt: '🔁 回顧問卷', pre: '📝 前測', post: '📝 後測', x25: '🎮 25 題闖關' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* 學生：臉（正面）／後腦勺（轉過去）兩種，用 class 切換 */
+  function kid(x, y, shirt, dark, hair, L, long) {
+    var top = long ? 'M-66 34C-76 -60 -34 -82 0 -82S76 -60 66 34C58 40 48 38 46 28C52 -8 44 -26 22 -34C-6 -20 -34 -24 -46 -14C-50 4 -46 18 -46 28C-48 38 -58 40 -66 34Z' : 'M-60 2C-68 -58 -32 -80 2 -80S70 -58 60 2C54 -20 44 -34 26 -38C0 -26 -30 -30 -44 -26C-52 -18 -56 -8 -60 2Z';
+    var bk = long ? 'M-66 44C-78 -60 -34 -82 0 -82S78 -60 66 44C44 58 -44 58 -66 44Z' : 'M-60 18C-70 -58 -32 -80 0 -80S70 -58 60 18C48 50 -48 50 -60 18Z';
+    return '<g transform="translate(' + x + ' ' + y + ')"><g class="fr-k fr-k' + L + '"><path d="M-84 178C-84 104 -50 74 0 74S84 104 84 178Z" fill="' + shirt + '"/><rect x="-15" y="46" width="30" height="36" rx="12" fill="#F2BE94"/>' +
+      '<g class="fr-f"><path d="M-26 78Q0 100 26 78" fill="none" stroke="' + dark + '" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="134" r="27" fill="#fff"/><text x="0" y="147" text-anchor="middle" font-size="38" font-weight="900" fill="' + dark + '">' + L + '</text>' +
+      '<circle cx="-57" cy="8" r="11" fill="#F2BE94"/><circle cx="57" cy="8" r="11" fill="#F2BE94"/><ellipse cx="0" cy="0" rx="57" ry="58" fill="#FFD9B8"/><path d="' + top + '" fill="' + hair + '"/>' +
+      '<g class="fr-e"><ellipse cx="-20" cy="6" rx="7" ry="9" fill="#2B2140"/><ellipse cx="20" cy="6" rx="7" ry="9" fill="#2B2140"/><circle cx="-17.500" cy="2.500" r="2.600" fill="#fff"/><circle cx="22.500" cy="2.500" r="2.600" fill="#fff"/></g><circle cx="-36" cy="26" r="9" fill="#FF9E8E" opacity=".55"/><circle cx="36" cy="26" r="9" fill="#FF9E8E" opacity=".55"/>' +
+      '<path class="fr-sm" d="M-14 30Q0 43 14 30" fill="none" stroke="#A5482E" stroke-width="5" stroke-linecap="round"/><ellipse class="fr-tk" cx="0" cy="34" rx="13" ry="11" fill="#8E2F25"/></g>' +
+      '<g class="fr-b"><path d="' + bk + '" fill="' + hair + '"/></g></g></g>'; }
+  var ART = '<svg class="fr-svg" viewBox="0 0 960 420" aria-hidden="true"><defs><linearGradient id="frD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D79A5B"/><stop offset="1" stop-color="#9C6330"/></linearGradient></defs>' +
+    /* 🅰 藍、🅱 粉紅：跟大廳、25 題輪流的顏色一樣 */ kid(300, 156, '#42A5F5', '#0B3C6B', '#3A2618', 'A', 0) + kid(690, 156, '#F06292', '#880E4F', '#22253A', 'B', 1) +
+    '<rect x="90" y="334" width="780" height="34" rx="12" fill="url(#frD)"/><rect x="130" y="368" width="30" height="46" fill="#7C4C22"/><rect x="800" y="368" width="30" height="46" fill="#7C4C22"/>' +
+    '<g transform="translate(486 268)"><path d="M-40 66L40 66L26 40L-26 40Z" fill="#4A5570"/><rect x="-104" y="-70" width="208" height="128" rx="16" fill="#10131C"/><rect x="-92" y="-59" width="184" height="106" rx="8" fill="#EAF2FF"/>' +
+    '<text x="0" y="-28" text-anchor="middle" font-size="30" font-weight="900" fill="#2B3A67">？</text><g fill="#BFD0F5"><rect x="-78" y="-16" width="72" height="24" rx="7"/><rect x="6" y="-16" width="72" height="24" rx="7"/><rect x="-78" y="14" width="72" height="24" rx="7"/><rect class="fr-op" x="6" y="14" width="72" height="24" rx="7"/></g></g>' +
+    '<g class="fr-aa"><path d="M352 262C392 300 432 306 470 292" fill="none" stroke="#42A5F5" stroke-width="30" stroke-linecap="round"/><circle cx="478" cy="288" r="18" fill="#FFD9B8"/></g>' +
+    '<g class="fr-ba"><path d="M604 270C576 288 562 288 548 290" fill="none" stroke="#F06292" stroke-width="28" stroke-linecap="round"/><circle cx="546" cy="290" r="17" fill="#FFD9B8"/><path d="M544 290L518 294" stroke="#FFD9B8" stroke-width="12" stroke-linecap="round"/></g>' +
+    '<g class="fr-sp"><path d="M500 18h206a22 22 0 0 1 22 22v44a22 22 0 0 1-22 22h-52l-14 26l-22-26h-118a22 22 0 0 1-22-22V40a22 22 0 0 1 22-22Z" transform="translate(-62 -8)" fill="#fff" stroke="#E53935" stroke-width="6"/><text x="541" y="67" text-anchor="middle" font-size="36" font-weight="900" fill="#C62828">選這個！</text></g>' +
+    '<g class="fr-no"><circle cx="150" cy="100" r="74" fill="#E53935" stroke="#fff" stroke-width="9"/><path d="M118 68L182 132M182 68L118 132" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g>' +
+    '<g class="fr-ye"><circle cx="150" cy="100" r="74" fill="#1DB954" stroke="#fff" stroke-width="9"/><path d="M112 102L140 130L190 74" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+    '<g class="fr-qt"><path d="M812 60h70a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18h-52l-22 20l4-20a18 18 0 0 1-18-18V78a18 18 0 0 1 18-18Z" fill="#fff" stroke="#1DB954" stroke-width="6"/><text x="847" y="114" text-anchor="middle" font-size="44">🤫</text></g></svg>';
+  /* 一個詞不拆成兩行（在標點後面才換行）*/
+  function nb(t) { return t.replace(/[^，、。！？]+[，、。！？]*/g, '<span class="fr-n">$&</span>'); }
+  function T(f, ms) { if (window.__FAIRFAST) { setTimeout(f, 20); return; } if (typeof ACTL !== 'undefined') ACTL.T(f, ms); else setTimeout(f, ms); }
+  function show(o) {
+    if (window.__NOFAIR) { o.go(); return; }
+    if (!OV) { OV = document.createElement('div'); OV.id = 'fairov'; document.body.appendChild(OV); }
+    var two = !!o.b, short = SEEN > 0, my = {}; OV.__k = my; SEEN++;
+    var card = function (id, c, who, t) { return '<button class="fr-c ' + c + '" id="' + id + '" disabled><b>' + esc(who) + '</b><span>' + nb(t) + '</span><i>👆 按一下</i></button>'; };
+    OV.innerHTML = '<div class="fr-w"><div class="fr-h"><small>' + NM[o.k] + '開始以前</small>⚖️ 為求成績公平</div><div class="fr-t"><span>作答的人<em>自己一個人作答</em>，</span><span>' + (two ? '另外一位' : '旁邊的') + '同學<em class="r">嚴禁提示任何答案</em></span></div>' +
+      '<div class="fr-s" id="frS">' + ART + '<div class="fr-cap" id="frC"></div></div><div class="fr-why">' + nb(WHY[o.k]) + '</div><div class="fr-cs">' +
+      (two ? card('frB', 'b', o.b, o.k === 'x25' ? '輪到我才答，不提示' : '我不看、不說、不提示') : '') + card('frA', 'a', o.a, o.k === 'x25' ? '輪到我才答，不提示' : '我自己一個人作答') + '</div><div class="fr-ac" id="frAc"></div></div>';
+    OV.className = 'on'; OV.scrollTop = 0; var S = document.getElementById('frS'), C = document.getElementById('frC'), B = document.getElementById('frB'), A = document.getElementById('frA');
+    function st(n) { if (OV.__k !== my) return; S.className = 'fr-s p' + n; C.innerHTML = '<span>' + (n === 1 ? nb('✖ ' + (two ? '另一位' : '同學') + '說答案、用手指 ＝ 不公平') : n === 2 ? '✔ 自己一個人作答 ＝ 公平' : '') + '</span>'; C.className = 'fr-cap' + (n === 1 ? ' r' : n === 2 ? ' g' : ''); }
+    function open() { if (OV.__k !== my) return; [A, B].forEach(function (b) { if (b && !b.classList.contains('ok')) { b.disabled = false; b.classList.add('go'); } }); }
+    function play(full) { st(0); if (full) { T(function () { st(1); }, 350); T(function () { st(2); }, 3400); T(open, 5300); } else { T(function () { st(2); }, 300); T(open, 1700); } }
+    function hit(b) { b.onclick = function () { if (b.disabled || b.classList.contains('ok')) return; b.classList.add('ok'); b.classList.remove('go'); b.querySelector('i').textContent = '✔ 我答應'; if (two && !(A.classList.contains('ok') && B.classList.contains('ok'))) return;
+      setTimeout(function () { if (OV.__k !== my) return; if (typeof ACTL !== 'undefined') ACTL.off(); OV.__k = null; OV.className = ''; OV.innerHTML = ''; o.go(); }, window.__FAIRFAST ? 20 : 550); }; }
+    hit(A); if (B) hit(B); if (typeof ACTL !== 'undefined' && !window.__FAIRFAST) ACTL.on(document.getElementById('frAc'), function () { play(true); }); if (typeof ACTL !== 'undefined' && ACTL.host) ACTL.host = OV; play(!short);
+  }
+  var CSS = '#fairov{position:fixed;inset:0;z-index:66;display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:clamp(6px,1.4vh,16px) 14px;background:radial-gradient(ellipse at 50% 0,#26326E,#070B1E 75%);color:#fff;text-align:center;font-weight:900}#fairov.on{display:flex}' +
+    '#fairov .fr-w{width:min(100%,1080px);margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.3vh,14px)}#fairov .fr-h{color:#FFE27A;font-size:clamp(30px,5vh,52px);line-height:1.2}#fairov .fr-h small{display:block;font-size:.5em;color:#BFD3FF}' +
+    '#fairov .fr-t{font-size:clamp(23px,3.4vh,36px);line-height:1.4}#fairov .fr-t>span,#fairov .fr-n{display:inline-block}#fairov .fr-c .fr-n{font-size:inherit}#fairov em{font-style:normal;color:#7DF0A8;display:inline-block}#fairov em.r{color:#FF8A8A}' +
+    '#fairov .fr-s{position:relative;width:min(100%,82vh,900px);background:linear-gradient(#DCEBFF,#F6FAFF);border-radius:26px;overflow:hidden;border:4px solid #6F86C9;transition:border-color .3s}#fairov .fr-s.p1{border-color:#E53935}#fairov .fr-s.p2{border-color:#1DB954}#fairov .fr-svg{display:block;width:100%;height:auto}' +
+    '#fairov .fr-svg text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}#fairov .fr-svg g{transition:opacity .3s,transform .5s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box}#fairov .fr-b,#fairov .fr-tk,#fairov .fr-sp,#fairov .fr-ba,#fairov .fr-no,#fairov .fr-ye,#fairov .fr-qt{opacity:0}' +
+    '#fairov .fr-no,#fairov .fr-ye,#fairov .fr-sp,#fairov .fr-qt{transform:scale(.3);transform-origin:50% 50%}' +
+    '#fairov .p1 .fr-kB{transform:translateX(-26px) rotate(-7deg);transform-origin:50% 100%}#fairov .p1 .fr-sp,#fairov .p1 .fr-no,#fairov .p1 .fr-ba{opacity:1;transform:none}#fairov .p1 .fr-kB .fr-tk{opacity:1}#fairov .p1 .fr-kB .fr-sm{opacity:0}#fairov .p1 .fr-no{transition-delay:.9s}#fairov .p1 .fr-kA .fr-e{transform:translateX(8px)}#fairov .p1 .fr-op{fill:#FF8A8A}' +
+    '#fairov .p2 .fr-kB{transform:translateX(44px)}#fairov .p2 .fr-kB .fr-f{opacity:0}#fairov .p2 .fr-kB .fr-b,#fairov .p2 .fr-ye,#fairov .p2 .fr-qt{opacity:1;transform:none}#fairov .p2 .fr-ye{transition-delay:.7s}#fairov .p2 .fr-op{fill:#7DE3A5}' +
+    '#fairov .fr-cap{min-height:1.7em;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,3.9vh,42px);padding:2px 10px;background:#3A4676;color:#fff;transition:background .3s}#fairov .fr-cap.r{background:#C62828}#fairov .fr-cap.g{background:#138A40}' +
+    '#fairov .fr-why{font-size:clamp(21px,2.8vh,29px);color:#FFE9A8}#fairov .fr-cs{display:flex;gap:14px;width:100%;justify-content:center;flex-wrap:wrap}' +
+    '#fairov .fr-c{flex:1 1 320px;max-width:530px;min-height:clamp(104px,15vh,150px);border-radius:24px;border:4px solid #56689E;background:#1B2550;color:#fff;font:inherit;padding:8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}#fairov .fr-c b{font-size:clamp(23px,3.1vh,32px);color:#BFD3FF}#fairov .fr-c span{font-size:clamp(25px,3.6vh,38px);line-height:1.25}#fairov .fr-c i{font-style:normal;font-size:clamp(20px,2.5vh,26px);color:#FFE27A}' +
+    '#fairov .fr-c:disabled{opacity:.6}#fairov .fr-c.a{border-color:#42A5F5}#fairov .fr-c.b{border-color:#EC407A}#fairov .fr-c.go{box-shadow:0 0 0 5px rgba(255,226,122,.55),0 0 30px rgba(255,226,122,.5)}#fairov .fr-c.ok{background:#138A40;border-color:#7DF0A8;opacity:1}#fairov .fr-c.ok i{color:#fff}' +
+    '#fairov .fr-ac .actl{margin-top:0}@media (max-height:700px){#fairov .fr-s{width:min(100%,64vh)}}@media (orientation:portrait){#fairov .fr-s{width:min(100%,900px)}}';
+  return { show: show, CSS: CSS, reset: function () { SEEN = 0; } };
+})();
+(function () { var s = document.createElement('style'); s.textContent = FAIR.CSS; document.head.appendChild(s); })();
+</script><script>/* review2/_pair149.js — 👥 兩人一台平板：大廳的 🎮 25 題闖關「一人一題輪流，各算各的分數」
+ * 2026-12-24 第一百四十九次建立（那時兩個人記同一個分數）➜ 2026-12-24 第一百五十次整個重寫。
+ * 老師：「25 題闖關兩人輪流，嚴禁：兩個人都記同一個分數：自己回答哪些題目，只算那些題目的分數，以示公平。」
+ *   一題一題輪流：第 1、3、5…題 ＝ 🅰、第 2、4、6…題 ＝ 🅱（25 題 ＝ 🅰 13 題、🅱 12 題；題目照「聽 讀 動詞 名詞 結構 寫 說」排 ➜ 兩個人每一種都考得到）。
+ *   成績：兩個人各送一筆，只放自己答的題（題數、答對、正確率、秒數、錯題都是自己的）。
+ *   🔥 連對、⭐ 也各算各的（換人 ＝ 換成那個人的）。
+ *   第 2 次以後（兩個人今天都做過）＝ 10 題，一人 5 題，先出自己上次錯的；有一個人是第一次 ＝ 照舊 25 題。
+ *   結束頁：兩張成績卡（自己答幾題、對幾題、幾分、上一次 ➜ 這一次）；錯題寫 🅰／🅱。
+ *   開始以前先演 ⚖️ 公平動畫（同一對今天只演一次）；輪到誰 ＝ 換人畫面＋整個畫面的框（🅰 藍、🅱 粉紅）＋下面一條。
+ * ⚡ 現場任務（?live=）、在家（自動變一人一台）、沒有第二位 ＝ 完全照舊。一定放在 _x85.js 後面（兩筆都要記 r2x）、_petrun.js 前面。只寫 ES5。 */
 (function () {
   if (/[?&]live=/.test(location.search)) return;
   var P = function () { try { var I = window.R2M && R2M.ids ? R2M.ids() : []; return I.length > 1 ? I : null; } catch (e) { return null; } };
+  var FAST = function () { return !!window.__L34FAST; }, $$ = function (s) { return document.querySelector(s); };
   /* 25 題 結束 頁：大 金色〔🗺 回 任務 地圖〕（一人、兩人 都 有；重新 打開 大廳 ➜ 地圖 馬上 是 最新 的 進度）*/
   var tl = document.getElementById('toLobby'); if (tl) { tl.textContent = '🗺 回 任務 地圖 ➜ 🔓 下一個 任務'; tl.className = 'big'; tl.style.cssText = 'background:linear-gradient(#FFE07A,#F5B829);color:#3A2600;box-shadow:0 6px 0 #9A6B00'; tl.onclick = function () { location.href = 'index.html'; };
     var ed = document.getElementById('endNote'); if (ed && ed.parentNode === tl.parentNode) ed.parentNode.insertBefore(tl, ed); }
-  if (typeof window.scQAdd === 'function') { var q0 = window.scQAdd;
-    window.scQAdd = function (r) { var x = q0.apply(this, arguments), I = P();
-      if (r && I && String(r.id) === I[0] && /^g4gm_r2-x25/.test(String(r.set || ''))) { try { var c = JSON.parse(JSON.stringify(r)); c.id = I[1]; c.u = String(r.u || Date.now().toString(36)) + 'b'; q0.call(this, c); } catch (e) {} }
-      return x; }; }
-  var css = document.createElement('style'); css.textContent = '#turn149{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:40;display:none;padding:6px 26px;border-radius:999px;font-weight:900;font-size:clamp(22px,3.2vh,30px);color:#fff;background:#1E88E5;box-shadow:0 6px 18px rgba(0,0,0,.5);border:3px solid #fff;white-space:nowrap;pointer-events:none}#turn149.B{background:#D81B60}#turn149.on{display:block}'; document.head.appendChild(css);
-  var el = document.createElement('div'); el.id = 'turn149'; document.body.appendChild(el);
-  setInterval(function () { var I = P(), g = document.getElementById('game'), on = I && typeof G !== 'undefined' && G && G.Q && !G.live && G.k < G.Q.length && g && getComputedStyle(g).display !== 'none' && !document.querySelector('.fb.on,#fb.on');
-    el.className = on ? 'on' + (G.k % 2 ? ' B' : '') : ''; if (on) el.textContent = '👉 輪到 ' + (G.k % 2 ? '🅱 ' + I[1] : '🅰 ' + I[0]); }, 200);
+  if (typeof newG !== 'function' || typeof next !== 'function' || typeof rec !== 'function' || typeof end !== 'function') return;
+
+  var LT = ['🅰', '🅱'], CL = ['a', 'b'];
+  function on2() { return typeof G !== 'undefined' && G && G.two && G.two.length === 2 && !G.live; }
+  /* 做到一半的那一場是誰的（lesson/_page.html 的〔▶ 繼續上次〕只給同一組）*/
+  window.RUNWHO = function () { var I = P(); return I ? I.slice().sort().join('+') : /* 不管誰先登入，都是同一組 */ (typeof SCID !== 'undefined' && SCID ? String(SCID) : ''); };
+
+  /* ── 出題 ── */
+  var newG0 = newG;
+  newG = function (lv) {
+    var I = lv ? null : P(); if (!I) return newG0(lv);
+    var t = rndT(lv), R = I.map(function (x) { return RND.get(t, x); }), g;
+    if (R[0].n && R[1].n) {   /* 兩個人今天都做過：10 題，一人 5 題，先出自己上次錯的 */
+      var TY = Object.keys(QUOTA), seen = lsg(SEENK) || {}, used = {}, N0 = RND.N, W0 = RND.WMAX, L = [];
+      RND.N = 5; RND.WMAX = 3;
+      try { R.forEach(function (r) {
+        var PP = TY.map(function (k) { return QB[k].map(function (_, i) { return i; }).filter(function (i) { return !used[k + ':' + i]; }); }),
+          W = (r.w || []).map(function (w) { return [TY.indexOf(w[0]), w[1]]; }).filter(function (w) { return w[0] >= 0 && !used[w[0] + ':' + w[1]]; });
+        L.push(RND.pick(PP, W, function (l, k) { return seen[TY[l] + ':' + k]; }, TY.map(function (k) { return Math.max(1, Math.ceil(QUOTA[k] / 2)); })).map(function (x) { used[TY[x[0]] + ':' + x[1]] = 1; seen[TY[x[0]] + ':' + x[1]] = 1; return [TY[x[0]], x[1], x[2]]; }));
+      }); } finally { RND.N = N0; RND.WMAX = W0; }
+      lss(SEENK, seen); var Q = []; for (var i = 0; i < 5; i++) for (var w = 0; w < 2; w++) if (L[w][i]) Q.push(L[w][i]);
+      g = { Q: Q, k: -1, sc: 0, st: 0, wrong: [], ok: 0, res: [], rec: [], t0: Date.now(), live: 0, rn: Math.min(R[0].n, R[1].n) + 1, rt: t, rh: [], pv: null, who: window.RUNWHO() };
+    } else { g = newG0(lv); if (g.rn > 1) { g.Q = pick(); g.rn = 1; } g.pv = null; g.who = window.RUNWHO(); }
+    g.two = I.slice(); g.P2 = [0, 1].map(function (w) { var h = R[w].h || []; return { st: 0, sc: 0, sec: 0, rn: R[w].n + 1, pv: h.length ? h[h.length - 1].s : null }; });
+    return g;
+  };
+
+  /* ── 一個人自己的：答了哪幾題、對幾題、幾分、最高連對、幾秒 ── */
+  function part(r) { return r[0] ? 1 : (typeof r[6] === 'string' && /^~c/.test(r[6]) ? r[4] || 0 : 0); }
+  function sum(w) { var q = [], ok = 0, run = 0, best = 0, bad = [];
+    (G.rec || []).forEach(function (r, i) { if (i % 2 !== w) return; q.push(r); ok += part(r); if (r[0]) { run++; best = Math.max(best, run); } else { run = 0; bad.push(i); } });
+    return { q: q, n: q.length, ok: Math.round(ok * 10) / 10, s: q.length ? Math.round(ok / q.length * 100) : 0, best: best, bad: bad, sec: G.P2[w].sec, sc: G.P2[w].sc, rn: G.P2[w].rn, pv: G.P2[w].pv }; }
+  function keep() { if (!on2() || G.k < 0 || G.k >= G.Q.length) return; var o = G.P2[G.k % 2]; o.st = G.st; o.sc = G.sc; if (G.tq0) o.sec += Math.min(180, (Date.now() - G.tq0) / 1000); G.tq0 = 0; }
+
+  var next0 = next;
+  next = function () {
+    if (!on2()) return next0();
+    keep(); var j = G.k + 1; if (j < G.Q.length) { var m = G.P2[j % 2]; G.st = m.st; G.sc = m.sc; var f = $$('#fire'); if (f) f.textContent = G.st >= 3 ? '🔥 ✖2' : ''; trailDraw(); }
+    next0(); if (G.k < G.Q.length) { G.tq0 = Date.now(); mark(); }
+  };
+  /* ── 成績：各送一筆，只放自己答的題 ── */
+  var rec0 = rec;
+  rec = function () {
+    if (!on2()) return rec0();
+    try { if (!CFG.set || typeof scQAdd !== 'function' || typeof scLive !== 'function' || !scLive() || !G.rec || !G.rec.length || G.sent) return; G.sent = 1; keep();
+      G.two.forEach(function (id, w) { var s = sum(w); if (!s.n) return;
+        scQAdd({ id: id, set: CFG.set, name: CFG.kn + (s.rn > 1 ? '・🔁 第 ' + s.rn + ' 次' : '') + '・👥 輪流，自己答 ' + s.n + ' 題', m: s.n > 10 ? 'g' : 'q', qs: s.q, raw: s.s, fix: 0, mp: 0, mw: 0, sec: Math.round(s.sec),
+          src: /[?&]home/.test(location.search) ? 'home' : 'school', dev: typeof SCDEV !== 'undefined' ? SCDEV : '', u: id + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() }); });
+      if (window.__L34REC) window.__L34REC.push(CFG.set); } catch (e) { }
+  };
+  /* ── 結束頁：兩張成績卡 ── */
+  var end0 = end;
+  end = function () {
+    if (!on2()) { var o0 = $$('#two150'); if (o0) o0.parentNode.removeChild(o0); return end0(); }
+    keep(); var S = [sum(0), sum(1)];
+    if (!G.rdone) { G.rdone = 1; G.two.forEach(function (id, w) { try { RND.done(G.rt, id, { s: S[w].s, ok: S[w].ok, n: S[w].n }, S[w].bad.map(function (k) { return G.Q[k].slice(0, 2); })); } catch (e) { } }); }
+    end0(); mark();
+    [].forEach.call(document.querySelectorAll('#end .rndh,#two150'), function (e) { e.remove(); });
+    var r = $$('#res'), st = $$('#stars'); if (!r) return; if (st) st.textContent = ''; r.textContent = '';
+    var o = document.createElement('div'); o.id = 'two150'; o.innerHTML = '<p>👥 各算各的分數：自己答的題，才算自己的</p>' + G.two.map(function (id, w) { var s = S[w], d = s.pv == null ? null : Math.round(s.s - s.pv);
+      return '<div class="tw ' + CL[w] + '"><b>' + LT[w] + ' ' + id + '</b><div class="sc"><u>' + s.s + '</u> 分</div><div class="tt">' + (s.s >= 90 ? '⭐⭐⭐' : s.s >= 70 ? '⭐⭐' : '⭐') + '</div><i>自己答 <em>' + s.n + '</em> 題，答對 <em>' + s.ok + '</em> 題</i><i>🔥 最高連對 <em>' + s.best + '</em> 題</i>' +
+        (d == null ? '' : '<i><span>上一次 ' + s.pv + ' 分</span> <span>➜ 這一次 <em>' + s.s + '</em> 分</span>' + (d > 0 ? ' <span>📈 ＋' + d + '</span>' : d === 0 ? ' <span>🛡 保持住了</span>' : '') + '</i>') + '</div>'; }).join('');
+    r.parentNode.insertBefore(o, r.nextSibling);
+    [].forEach.call(document.querySelectorAll('#wl>div[data-k]'), function (d, i) { var k = G.wrong[i]; if (k == null || d.querySelector('.wo')) return; var e = document.createElement('span'); e.className = 'wo ' + CL[k % 2]; e.textContent = LT[k % 2]; d.insertBefore(e, d.firstChild); });
+  };
+  /* ── 開始以前：⚖️ 公平動畫（同一對今天只演一次）── */
+  var goG0 = goG, day = function () { var d = new Date(Date.now() + 8 * 36e5); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); };
+  goG = function () {
+    if (!on2() || G.k !== -1) return goG0();
+    var me = G, k = 'fair25:' + G.two.slice().sort().join('+'), ok = false; try { ok = localStorage.getItem(k) === day(); } catch (e) { }
+    if (ok || typeof FAIR === 'undefined' || (FAST() && !window.__FAIR25)) return goG0();
+    FAIR.show({ k: 'x25', a: LT[0] + ' ' + G.two[0], b: LT[1] + ' ' + G.two[1], go: function () { try { localStorage.setItem(k, day()); } catch (e) { } if (G === me) goG0(); } });
+  };
+  /* ── 輪到誰：換人畫面（0.9 秒，也擋住連點）＋整個畫面的框＋下面一條 ── */
+  var css = document.createElement('style'); css.textContent =
+    '#frm150{position:fixed;inset:0;z-index:39;border:9px solid #1E88E5;pointer-events:none;display:none}#frm150.on{display:block}#frm150.B{border-color:#EC407A}' +
+    '#turn149{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:16px;padding:6px 22px;border-radius:999px;font-weight:900;font-size:clamp(22px,3vh,29px);color:#fff;background:#1565C0;box-shadow:0 6px 18px rgba(0,0,0,.5);border:3px solid #fff;white-space:nowrap;pointer-events:none}#turn149.B{background:#C2185B}#turn149.on{display:flex}#turn149 i{font-style:normal;font-size:.86em;opacity:.95;padding-left:16px;border-left:3px solid rgba(255,255,255,.6)}' +
+    '#fl150{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:900;text-align:center;background:#1565C0}#fl150.on{display:flex}#fl150.B{background:#C2185B}#fl150 b{font-size:clamp(46px,9vh,92px);animation:fl150 .35s cubic-bezier(.3,1.6,.5,1) both}#fl150 span{font-size:clamp(26px,4.4vh,44px)}@keyframes fl150{from{transform:scale(.5)}to{transform:none}}' +
+    '#two150{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;width:min(100%,980px);margin:10px auto}#two150 .tw{flex:1 1 300px;max-width:470px;border-radius:26px;border:6px solid #1E88E5;background:#0E2A4A;color:#fff;padding:12px 12px 14px;text-align:center;font-weight:900}#two150 .tw.b{border-color:#EC407A;background:#451029}' +
+    '#two150 p{flex:1 1 100%;margin:0;text-align:center;color:#FFE27A;font-weight:900;font-size:clamp(23px,3vh,30px)}#two150 .tw>b{display:block;font-size:clamp(28px,4vh,40px)}#two150 .sc{font-size:clamp(26px,3.6vh,34px);line-height:1.1}#two150 .sc u{text-decoration:none;font-size:clamp(70px,12vh,120px);color:#FFE27A;line-height:1}#two150 .tt{font-size:clamp(28px,4vh,38px);line-height:1.2}#two150 i{display:block;font-style:normal;font-size:clamp(23px,3vh,29px);line-height:1.45}#two150 i span{display:inline-block;white-space:nowrap}#two150 em{font-style:normal;color:#FFE27A;font-size:1.2em}' +
+    /* 下面那一條不可以壓到選項：下面多留一條的高度；四張圖的題目，矮的螢幕圖小一點，四張一次看得到 */'body.tw150 #game{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}body.tw150 #game .opts button.pic svg{height:min(169px,max(96px,calc((100vh - 444px)/2)));width:auto;max-width:100%}' +
+    '#wl .wo{flex:0 0 auto;font-size:30px;line-height:1.2;margin-right:8px}'; document.head.appendChild(css);
+  var el = document.createElement('div'); el.id = 'turn149'; document.body.appendChild(el); var fr = document.createElement('div'); fr.id = 'frm150'; document.body.appendChild(fr); var fl = document.createElement('div'); fl.id = 'fl150'; document.body.appendChild(fl);
+  function shown(e) { return !!e && getComputedStyle(e).display !== 'none'; }
+  function mark() { var g = document.getElementById('game'), k = on2() ? G.k : -1, act = on2() && k >= 0 && k < G.Q.length && shown(g), w = k % 2, fb = !!$$('.fbk.on,.fb.on,#fb.on');
+    fr.className = act ? 'on' + (w ? ' B' : '') : ''; if (document.body.classList.contains('tw150') !== act) document.body.classList.toggle('tw150', act); el.className = act && !fb ? 'on' + (w ? ' B' : '') : '';
+    if (act) { var h = '<b>👉 輪到 ' + LT[w] + ' ' + G.two[w] + '</b><i>🤫 ' + LT[1 - w] + ' 不提示</i>'; if (el.__h !== h) { el.__h = h; el.innerHTML = h; } } }
+  setInterval(mark, 200);
+  window.PAIR150 = { on: on2, sum: sum, mark: mark,
+    /* 下一題以前：換人（_petrun.js 的 next 會叫；不是兩人、沒有下一題 ＝ 馬上好）*/
+    flash: function (cb) { if (!on2() || G.k + 1 >= G.Q.length || FAST()) { cb(); return; } var w = (G.k + 1) % 2, me = G; fl.innerHTML = '<b>👉 輪到 ' + LT[w] + '</b><span>' + G.two[w] + '</span>'; fl.className = 'on' + (w ? ' B' : ''); setTimeout(function () { fl.className = ''; if (G === me) cb(); }, 900); } };
 })();
 </script><script>/* 🧩 句子 的 秘密 第 12 個 遊戲 ＝ ?go=g 直接 開 25 題 */if(/[?&]go=g\b/.test(location.search))setTimeout(function(){var b=document.getElementById('goG');if(b)b.click()},300);</script><script>/* review2/_rc102.js — 2026-12-10 第一百零二次 ②：🏅 背誦 總驗收 丙（老師：寫完 短文 送出 時 也 提醒 一次；隔天 再 一次）
  * 2026-12-10 第一百零三次（老師：禮貌、正向、友善、精簡 的 提醒「請 背 短文」）：卡 上 只有 一句 話＋一句 小字＋一顆〔🏅 請背 短文〕（第一百零四次 老師 改字）。
@@ -4036,7 +4223,7 @@ var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)
     L.push({ k: 'how', w: '看懂 6 句 的 意思：名字、顏色、喜歡 的 東西、會 做 的 事', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
     L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；唸 清楚', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1' });
     L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 短文', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13' + (P2 ? '&as=' + rw : ''), skip: 1, wt: P2 ? (rw === Q2[1] ? '🅱 ' : '🅰 ') + rw : '' });
-    L.push({ k: 'x25', w: 'He／She、likes 的 s、can 後面 不 加 s', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25' });
+    L.push({ k: 'x25', w: 'He／She、likes 的 s、can 後面 不 加 s', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25', wt: window.L34RUN && L34RUN() ? '從 第 ' + L34RUN() + ' 題 繼續' : '' });
     /* 2026-12-18 第一百二十五次（老師：先 進階，再 後測）：開 前後測 的 班（pp）＝ 🚀 第二篇 ➜ 😊 後測＋問卷（全部 學完 才 測，後測 才 量得到 進階 的 學習）；只 做 回顧 問卷 的 班 照舊 */
     var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + ID2 }
       : { k: 'q', w: '說 出 自己 真的 的 感覺', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id };
@@ -4108,7 +4295,7 @@ var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)
     h += '</div><div class="mgo">';
     if (!id) h += T ? '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>' : '<button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 第一步：按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，馬上 出現 你 的 第一個 任務。</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
-    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? '（' + n.wt + '）' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
+    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? ' <span style="display:inline-block;white-space:nowrap;font-size:.8em">（' + n.wt + '）</span>' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
     h += '</div>'; return h; }
   /* 2026-12-17 第一百二十三次（老師：復原 兩個 選項）：🙋 一人 一台／👥 兩人 一台，放 在 地圖 最 上面（沒 登入 也 看得到）。
    * 選 的 記 在 localStorage r2mode（預設 1）；從 地圖 去 寫 短文 ＝ sessionStorage r2mgo ➜ story.html 直接 用 這個 模式 開始（不 再 問 一次）。 */
@@ -4122,7 +4309,8 @@ var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)
   function tmRefresh(cb) { if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
   function mode() { if (!tch()) return tmode(me()) || 1; return ls('r2mode') === '2' ? 2 : 1; }
   function mok(v) { try { if (v === undefined) return window.__R2MOK ? '1' : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? '1' : ''; } }
-  function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (k === 'x25' && /index\.html$|\/$/.test(location.pathname) && ls('r2myrev:' + me())) { var b = document.getElementById('goG'); if (b) { b.click(); return; } } location.href = url; }
+  function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (k === 'x25' && window.L34RUN && L34RUN()) { var gr = document.getElementById('goR'); if (gr) { gr.click(); return; } }   /* 第一百五十次：25 題做到一半離開 ➜ 地圖的〔現在做〕接著做（以前一律從第 1 題重來）*/
+    if (k === 'x25' && /index\.html$|\/$/.test(location.pathname) && ls('r2myrev:' + me())) { var b = document.getElementById('goG'); if (b) { b.click(); return; } } location.href = url; }
   var last = '';
   function render() { var at = document.querySelector('#lobby .r2x'); if (!at) return; css(); var id = me(), m = document.getElementById('r2map');
     if (!m) { m = document.createElement('div'); m.id = 'r2map'; at.parentNode.insertBefore(m, at);
@@ -4198,8 +4386,80 @@ var REC = (function () {
   function supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)); }
   function open(cb) {
     ctx(); if (ST) { cb(null); return; }
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) { ST = s; cb(null); }, function (e) { cb(e || 'no'); });
+    gate(function () { return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }, function (e, s) { if (e) { cb(e); return; } ST = s; cb(null); });
   }
+  /* 🎤 2026-12-24 第一百五十次（老師：「學生在錄音之前，請用秒懂動畫事先提醒學生：iPad 點選錄音之前，會跳出視窗，請務必點選：『同意』。」）
+     這一頁第一次打開麥克風以前：畫一台 iPad ➜ 跳出小視窗 ➜ 手指點〔允許〕➜ 又跳一次、再點一次 ➜ 麥克風亮起來 ➜〔👌 我知道了〕➜ 才真的打開。
+     ・iPad 真的會問兩次：麥克風、語音辨識（WebKit 原始碼 Source/WebCore/en.lproj/Localizable.strings），按鈕都是「允許／不允許」。
+       兩個都在這裡先問完（warm），錄到一半才不會又被視窗打斷。
+     ・已經允許過（permissions ＝ granted）＝ 不演；真的視窗跳出來的時候，後面一直有大字「點〔允許〕」。
+     ・點到〔不允許〕➜〔🔄 再試一次〕（手指點的那一下，iPad 會再問一次）➜ 還是不行 ➜〔🔄 重新打開這一頁〕；真的不能錄 ＝〔先跳過〕（各頁原本的做法）。
+     ・沒有麥克風、別的錯誤 ＝ 不攔，照各頁原本的做法。
+     gate(打開麥克風的函式, function (錯誤, 聲音))：聖誕創意卡 XR.open 也用這一個。量測：window.__MICOK ＝ 不演；window.__MICFAST ＝ 演很快。 */
+  var PM = '', PASS = 0, MQ = null, MQT = [], MQN = 0;
+  try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'microphone' }).then(function (p) { PM = p.state; p.onchange = function () { PM = p.state; }; }, function () {}); } catch (e) {}
+  function gate(get, cb) {
+    var skip = !!(window.__MICOK || PM === 'granted'), tries = 0, tok = 0;
+    function out(e) { tok++; mq(''); cb(e); }
+    function run() {
+      var my = ++tok, t0 = Date.now(), hint = setTimeout(function () { if (my === tok) mq('wait', { none: function () { tok++; mq('no2', { skip: function () { out('no'); } }); } }); }, skip || PASS ? 600 : 0);
+      tries++;
+      get().then(function (s) { clearTimeout(hint); if (my !== tok) { try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
+        if (skip || PASS) { PASS = 1; mq(''); cb(null, s); return; }
+        PASS = 1; warm(function () { mq('ok'); mqLater(900, function () { mq(''); cb(null, s); }); }); },
+        function (e) { clearTimeout(hint); if (my !== tok) return; var n = e && e.name || ''; if (n !== 'NotAllowedError' && n !== 'PermissionDeniedError') { mq(''); cb(e || 'no'); return; }
+          mq(tries > 1 || (Date.now() - t0 < 250 && PM === 'denied') ? 'no2' : 'no', { again: run, skip: function () { out(e); } }); });
+    }
+    if (skip || PASS || PM === 'denied') run(); else mq('show', { go: run });
+  }
+  /* iPad 的第二個視窗（語音辨識）也先問完；沒有這個功能、不給用 ＝ 直接往下（分數只用聲音比對，跟以前一樣）*/
+  function warm(next) {
+    var C = window.SpeechRecognition || window.webkitSpeechRecognition, r, d = false, w = 0, z = 0; if (!C || NOSR) { next(); return; }
+    function fin() { if (d) return; d = true; clearTimeout(w); clearTimeout(z); next(); }
+    try { r = new C(); r.lang = 'en-US'; r.interimResults = false; r.continuous = false;
+      r.onstart = function () { clearTimeout(z); z = setTimeout(fin, 1500); setTimeout(function () { try { r.stop(); } catch (e) { fin(); } }, 150); };
+      r.onerror = function (e) { var k = e && e.error; if (k === 'not-allowed' || k === 'service-not-allowed' || k === 'network') NOSR = true; fin(); };
+      r.onend = fin; r.start(); w = setTimeout(function () { if (!d) mq('wait2'); }, 700); z = setTimeout(fin, 20000);
+    } catch (e) { fin(); }
+  }
+  function mqLater(ms, f) { MQT.push(setTimeout(f, window.__MICFAST ? 30 : ms)); }
+  function mq(st, o) {
+    o = o || {}; MQT.forEach(clearTimeout); MQT = []; MQN++; if (!st) { if (MQ) { MQ.parentNode && MQ.parentNode.removeChild(MQ); MQ = null; } return; }
+    if (!document.getElementById('mcqcss')) { var c = document.createElement('style'); c.id = 'mcqcss'; c.textContent = MQCSS; document.head.appendChild(c); }
+    if (!MQ) { MQ = document.createElement('div'); MQ.id = 'mcq'; document.body.appendChild(MQ); }
+    MQ.setAttribute('data-st', st); MQ.scrollTop = 0;
+    var H = MQ, N = function (t) { return '<span class="mcq-n">' + t + '</span>'; }, B = function (id, cls, t) { return '<button id="' + id + '" class="mcq-b ' + cls + '">' + t + '</button>'; }, on = function (id, f) { var b = document.getElementById(id); if (b) b.onclick = f; };
+    if (st === 'show') { var seen = 0; try { seen = +localStorage.getItem('micseen') || 0; } catch (e) {}
+      H.innerHTML = '<div class="mcq-t">🎤 ' + N('錄音以前，') + N('先看這裡') + '</div><div class="mcq-s">' + N('iPad 會跳出小視窗，') + N('務必點<em>「同意」</em>') + '</div>' +
+        '<div class="mcq-p" id="mcqP"><div class="mcq-m">🎤</div><div class="mcq-ok">可以錄音了！</div>' +
+        '<div class="mcq-w"><div class="mcq-q" id="mcqQ"></div><div class="mcq-r"><span class="n">不允許</span><span class="y">允許</span></div></div><div class="mcq-f">👆</div></div>' +
+        '<div class="mcq-l">' + N('<b class="y">〔允許〕</b>就是同意') + N('・跳出 2 次，') + N('就點 2 次') + '</div>' + B('mcqGo', 'go', seen ? '👌 我知道了，打開麥克風' : '👀 先看一次……');
+      var P = document.getElementById('mcqP'), g = document.getElementById('mcqGo'); if (!seen) g.disabled = true;
+      g.onclick = function () { if (g.disabled) return; try { localStorage.setItem('micseen', '1'); } catch (e) {} o.go(); };
+      var Q = ['允許這個網站使用您的<br>麥克風？', '允許這個網站使用<br>語音辨識？'], step = function (c) { P.className = 'mcq-p ' + c; };
+      (function loop() { var t = 0, at = function (d, f) { t += d; mqLater(t, f); }; step('');
+        [0, 1].forEach(function (k) { at(k ? 250 : 350, function () { document.getElementById('mcqQ').innerHTML = Q[k]; step('w'); }); at(650, function () { step('w f'); }); at(620, function () { step('w f tap'); }); at(480, function () { step('f'); }); });
+        at(250, function () { step('done'); if (g.disabled) { g.disabled = false; g.textContent = '👌 我知道了，打開麥克風'; } }); at(2200, loop); })(); return; }
+    if (st === 'wait' || st === 'wait2') { H.innerHTML = '<div class="mcq-t big">' + (st === 'wait2' ? '又跳出來了，再點一次' : '現在點') + '<em>〔允許〕</em></div><div class="mcq-a">👇</div><div class="mcq-gap"></div><div class="mcq-a">👆</div><div class="mcq-t big">〔允許〕就是同意</div>'; if (o.none) mqLater(9000, function () { var d = document.createElement('button'); d.className = 'mcq-b sm'; d.id = 'mcqNo'; d.textContent = '沒有跳出視窗？按這裡'; H.appendChild(d); d.onclick = o.none; }); return; }
+    if (st === 'ok') { H.innerHTML = '<div class="mcq-big">✅</div><div class="mcq-t big">麥克風打開了！</div><div class="mcq-s">準備開始說……</div>'; return; }
+    if (st === 'no') { H.innerHTML = '<div class="mcq-big">😮</div><div class="mcq-t">剛剛點到〔不允許〕了</div><div class="mcq-s">' + N('沒關係！') + N('再按一次，') + N('這次點<em>〔允許〕</em>') + '</div>' + B('mcqRe', 'go', '🔄 再試一次') + B('mcqSk', 'sm', '這台不能錄音，先跳過'); }
+    else { H.innerHTML = '<div class="mcq-big">🎤</div><div class="mcq-t">麥克風還是關著</div><div class="mcq-s">' + N('① 按〔重新打開這一頁〕　') + N('② 跳出視窗，') + N('點<em>〔允許〕</em>') + '</div>' + B('mcqRl', 'go', '🔄 重新打開這一頁') + B('mcqSk', 'sm', '這台不能錄音，先跳過') +
+      '<div class="mcq-l">還是不行，請舉手找老師。<br>老師：按網址列左邊的圖示 ➜ 網站設定 ➜ 麥克風 ➜ 允許</div>'; }
+    on('mcqRe', o.again); on('mcqSk', o.skip); on('mcqRl', function () { location.reload(); });
+  }
+  var MQCSS = '#mcq{all:initial;position:fixed;inset:0;z-index:2147480000;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(8px,1.8vh,22px);padding:14px;box-sizing:border-box;background:rgba(5,9,26,.97);color:#fff;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;font-size:20px;line-height:1.35;text-align:center;overflow:auto}' +
+    '#mcq div,#mcq b,#mcq em,#mcq span,#mcq button{all:unset;box-sizing:border-box}#mcq div{display:block}#mcq .mcq-n{display:inline-block}' +
+    '#mcq .mcq-t{color:#FFE27A;font-size:clamp(32px,5.6vh,58px)}#mcq .mcq-t.big{font-size:clamp(34px,min(7.4vh,9vw),84px)}#mcq .mcq-s{font-size:clamp(26px,4.2vh,44px)}#mcq .mcq-l{font-size:clamp(22px,3vh,32px);color:#C9D6F5;max-width:980px}' +
+    '#mcq em{color:#5DF29A;margin:0 .1em}#mcq b.y{color:#5DF29A}#mcq .mcq-big{font-size:clamp(80px,17vh,170px);line-height:1.1}' +
+    '#mcq .mcq-p{position:relative;width:min(90vw,66vh,760px);aspect-ratio:1.5;border:clamp(9px,1.6vh,16px) solid #0B0E18;outline:3px solid #55627F;border-radius:clamp(22px,4vh,40px);background:linear-gradient(160deg,#EAF2FF,#C3D8FF);overflow:hidden;font-size:clamp(17px,min(3.6vw,3vh),32px)}' +
+    '#mcq .mcq-m{position:absolute;left:0;right:0;top:20%;font-size:5.4em;line-height:1;filter:grayscale(1);opacity:.32;transition:all .45s cubic-bezier(.3,1.7,.5,1)}#mcq .mcq-ok{position:absolute;left:0;right:0;bottom:11%;font-size:1.7em;color:#0B7A3B;opacity:0;transition:opacity .3s}' +
+    '#mcq .done .mcq-m{filter:drop-shadow(0 0 .22em #17C964);opacity:1;transform:scale(1.18)}#mcq .done .mcq-ok{opacity:1}' +
+    '#mcq .mcq-w{position:absolute;left:50%;top:50%;width:80%;transform:translate(-50%,-50%) scale(.55);opacity:0;background:#FCFCFF;color:#10131C;border-radius:1em;box-shadow:0 .5em 1.8em rgba(8,16,50,.45);transition:transform .32s cubic-bezier(.3,1.6,.5,1),opacity .2s;overflow:hidden}#mcq .w .mcq-w{transform:translate(-50%,-50%) scale(1);opacity:1}' +
+    '#mcq .mcq-q{padding:.8em .6em;font-size:1.12em;line-height:1.35}#mcq .mcq-r{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #C9CEDB}#mcq .mcq-r span{padding:.6em 0;font-size:1.36em;color:#0A6CFF;transition:background .15s,color .15s}#mcq .mcq-r .n{border-right:2px solid #C9CEDB;color:#8A93A6}#mcq .mcq-r .y{background:#DDF8E7;color:#0B7A3B}#mcq .tap .mcq-r .y{background:#17C964;color:#fff}' +
+    '#mcq .mcq-f{position:absolute;left:86%;top:98%;font-size:3.4em;line-height:1;transform:translate(-50%,0);opacity:0;transition:left .5s ease-out,top .5s ease-out,transform .14s,opacity .2s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}#mcq .f .mcq-f{left:80%;top:68%;opacity:1}#mcq .tap .mcq-f{transform:translate(-50%,-.12em) scale(.82)}' +
+    '#mcq .mcq-b{cursor:pointer;min-height:clamp(66px,10vh,100px);padding:0 1.2em;border-radius:26px;font-size:clamp(26px,4.2vh,42px);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}#mcq .mcq-b.go{width:min(92vw,760px);color:#05301A;background:linear-gradient(#9BF5B8,#2BCB6C);box-shadow:0 8px 0 #12783C}#mcq .mcq-b.go:disabled{background:#46527A;color:#D5DEF7;box-shadow:none}#mcq .mcq-b.sm{min-height:62px;font-size:clamp(22px,3vh,28px);color:#DCE6FF;border:3px solid #6F7FB0}' +
+    '#mcq .mcq-gap{height:min(36vh,360px);flex:none}#mcq .mcq-a{font-size:clamp(44px,8vh,84px);line-height:1;animation:mcqa .7s ease-in-out infinite alternate}@keyframes mcqa{to{transform:translateY(12px)}}' +
+    '@media (max-height:520px){#mcq .mcq-p{width:min(70vw,56vh)}}';
   function close() { try { if (ST) ST.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} ST = null; }
   function start(onLevel, onAuto) {
     var a = ctx(); BUF = []; ON = true; LV = onLevel; AUTO = onAuto; T0 = Date.now(); VO = 0; SIL = 0; SRTXT = []; SRDONE = null;
@@ -4354,7 +4614,7 @@ var REC = (function () {
   function wav(rec) { var x = rec.pcm, sr = rec.sr, n = x.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), i, w = function (o, s) { for (var k = 0; k < s.length; k++) v.setUint8(o + k, s.charCodeAt(k)); };
     w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
     for (i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); }
-  return { supported: supported, open: open, close: close, start: start, stop: stop, ref: ref, score: score, feat: feat, dtw: dtw, CFG: CFG, CAL: CAL, clear: function () { REF = {}; }, wordMatch: wordMatch, wav: wav, CAL: CAL, srOn: function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !NOSR; } };
+  return { supported: supported, gate: gate, open: open, close: close, start: start, stop: stop, ref: ref, score: score, feat: feat, dtw: dtw, CFG: CFG, CAL: CAL, clear: function () { REF = {}; }, wordMatch: wordMatch, wav: wav, CAL: CAL, srOn: function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !NOSR; } };
 })();
 </script>
 <script>/* review2/_fx3d.js — 🪄 寵物 3D 特效 動畫（第八十五次 重做：老師「太 幼稚、千篇一律、都 是 轉圈圈」➜ 最 帥、最 酷、最 震撼；18 種，每 一種 動法 都 不 一樣）
@@ -4646,8 +4906,12 @@ var FX3 = (function () {
     else { var per = n <= 12 ? 2 : Math.ceil(n / 7); for (i = 0; i < n; i += per) sg.push([i, Math.min(n - 1, i + per - 1), '', '第 ' + (sg.length + 1) + ' 關']); if (sg.length > 1 && sg[sg.length - 1][0] === sg[sg.length - 1][1] && n > 1) { sg.pop(); sg[sg.length - 1][1] = n - 1; } }
     G.pr = { n: n, sg: sg, tm: [], el: 0, best: 0, fx: 0, ch: {}, got: [], pq: [], q0: 0 }; return G.pr; }
   function stg(k) { var P = ens(), S = P.sg; for (var i = 0; i < S.length; i++) if (k >= S[i][0] && k <= S[i][1]) return i; return S.length - 1; }
-  function guard(k) { var P = ens(), s = P.sg[stg(k)]; return !!s && k === s[1] && s[1] > s[0]; }
-  function ghost() { var g = ls('pr28gh:' + (sid() || '_') + ':' + (G.Q ? G.Q.length : 0)); return g && g.tm && g.tm.length ? g : null; }
+  /* 第一百五十次：兩人輪流 ＝ 沒有守關 ✖2（每一關最後一題常常落在同一個人）；〔上一次的自己〕＝ 這兩個人一起的紀錄；寶箱的收集品兩個人的收集冊都有 */
+  function two() { return !!(G && G.two && G.two.length === 2); }
+  function gid() { return two() ? G.two.join('+') : (sid() || '_'); }
+  function giveMate(p, id) { if (!two()) return; var k = 'pr28bk:' + G.two[1] + ':' + p.k, b = ls(k); if (!b || !b.it) b = { it: {}, w: {}, ph: 0, n: 0 }; b.w = b.w || {}; var o = ITM[id], lv = b.it[id] || 0; b.it[id] = Math.min(5, lv + 1); if (!lv || !b.w[o.c] || ITM[b.w[o.c]].r <= o.r) b.w[o.c] = id; lw(k, b); }
+  function guard(k) { if (two()) return false; var P = ens(), s = P.sg[stg(k)]; return !!s && k === s[1] && s[1] > s[0]; }
+  function ghost() { var g = ls('pr28gh:' + gid() + ':' + (G.Q ? G.Q.length : 0)); return g && g.tm && g.tm.length ? g : null; }
   function elapsed() { var P = G.pr; if (!P) return 0; var live = P.q0 && !G.lock && Q$('#game.on') && !document.querySelector('.pr28ov') ? (Date.now() - P.q0) / 1000 : 0; return P.el + Math.min(live, 120); }
 
   /* ════ 上面 那 一條：寵物＋🔥 連對＋關卡 地圖＋🏁 賽跑 ════ */
@@ -4699,7 +4963,7 @@ var FX3 = (function () {
       Q$('#pr28bk1').onclick = p1; Q$('#pr28ok').onclick = function () { lw('pr28pet:' + (sid() || '_'), { k: sel, nm: nm, he: h }); lw('pr28how', 1); o.remove(); AVK = ''; cb(); }; }
     p1(); }
   function intro(cb) { LOG.push('intro'); var p = pet(), o = ov('mid'), g = GEN, fin = function () { if (!o.parentNode) return; lw('pr28how', 1); o.remove(); if (g === GEN) cb(); };
-    o.innerHTML = '<h2>🐾 ' + he(p.nm) + ' 陪 你 闖關！</h2>' + card(p, null, { cls: 'hero' }) + '<div class="pr28feat"><div><b>🎬 答對</b>' + he(p.nm) + ' 做 句子 裡 的 事</div><div><b>🔥 連對 3 題</b>' + he(p.nm) + ' 放 大招</div><div><b>👑 守關 題</b>每 一關 最後 一題 ⭐ ✖2</div><div><b>🎁 一關 全對</b>開 寶箱 拿 收集品</div></div><button class="pr28big" id="pr28go">🚀 開始 闖關</button>';
+    o.innerHTML = '<h2>🐾 ' + he(p.nm) + ' 陪 你 闖關！</h2>' + card(p, null, { cls: 'hero' }) + '<div class="pr28feat"><div><b>🎬 答對</b>' + he(p.nm) + ' 做 句子 裡 的 事</div><div><b>🔥 連對 3 題</b>' + he(p.nm) + ' 放 大招</div>' + (two() ? '<div><b>👥 一人 一題</b>各算 各的 分數</div>' : '<div><b>👑 守關 題</b>每 一關 最後 一題 ⭐ ✖2</div>') + '<div><b>🎁 一關 全對</b>開 寶箱 拿 收集品' + (two() ? '（兩個 人 都 有）' : '') + '</div></div><button class="pr28big" id="pr28go">🚀 開始 闖關</button>';
     Q$('#pr28go').onclick = fin; if (FAST()) setTimeout(fin, 30); }
   function gate(cb) { var p = pet(); if (!p) { if (FAST() && !window.__PR28PICK) { var k0 = D.P.dog ? 'dog' : Object.keys(D.P)[0]; TMPPET = { k: k0, nm: 'Lucky', he: 1 }; cb(); return; } pickPet(cb); return; }
     if (!ls('pr28how') && G.k === -1 && !(FAST() && !window.__PR28PICK)) { intro(cb); return; } cb(); }
@@ -4715,7 +4979,7 @@ var FX3 = (function () {
   function chestShow(d, cb) { var p = pet(); LOG.push('ch' + d[1]); if (!p) { cb(); return; } var tier = d[1], o = ov('mid'), g = GEN, n = 0, opened = false, done = false, at = 0;
     o.innerHTML = '<h2>' + he(d[2]) + '</h2><div class="sub">' + CHC[tier][3] + '：點 3 下 打開</div><button class="pr28chest t0" id="pr28ch">' + chestSvg(tier, 0) + '</button><div class="pr28taps"><i></i><i></i><i></i></div>';
     var fin = function () { if (done) return; done = true; clearTimeout(at); o.remove(); AVK = ''; if (g === GEN) cb(); };
-    var open = function () { if (opened) return; opened = true; clearTimeout(at); var r = give(p, tier), P = ens(); P.got.push(r.o.id); try { lss(RUNK, G); } catch (e) {} var w = {}; w[r.o.c] = r.o.id;
+    var open = function () { if (opened) return; opened = true; clearTimeout(at); var r = give(p, tier), P = ens(); giveMate(p, r.o.id); P.got.push(r.o.id); try { lss(RUNK, G); } catch (e) {} var w = {}; w[r.o.c] = r.o.id;
       o.innerHTML = '<h2>🎉 ' + he(p.nm) + ' 得到 了！</h2><div class="pr28gift">' + card(p, null, { w: w }) + '<div class="inf"><span class="pr28rar r' + r.o.r + '">' + RN[r.o.r] + '</span><b>' + r.o.nm + '</b><span class="pr28new">' + (r.nw ? '🆕 新 的 收集品！' : r.max ? '⭐ 已經 滿 5 星！' : '⬆ 重複 ➜ 升到 ' + '★★★★★'.slice(0, r.lv)) + '</span></div></div><button class="pr28big" id="pr28chn">▶ 繼續</button>';
       Q$('#pr28chn').onclick = fin; at = setTimeout(fin, FAST() ? 40 : 6000); };
     Q$('#pr28ch').onclick = function () { if (opened) return; n++; var b = Q$('#pr28ch'), ts = o.querySelectorAll('.pr28taps i'); if (ts[n - 1]) ts[n - 1].classList.add('on'); b.className = 'pr28chest t' + Math.min(2, n); b.style.transform = 'scale(' + (1 + n * .1) + ')'; if (n >= 3) open(); };
@@ -4733,7 +4997,7 @@ var FX3 = (function () {
   var _next = next, _answer = answer, _fb = fbShow, _end = end, _trail = trailDraw, _lmsg = typeof lMsg === 'function' ? lMsg : null, BUSY = false;
   function runQ(L, cb) { var g = GEN; (function one() { if (g !== GEN) return; if (!L.length) { cb(); return; } var d = L.shift(); if (d[0] === 'fx') fxShow(one); else chestShow(d, one); })(); }
   next = function () { if (!G || !G.Q) return _next(); if (BUSY) return; var P = ens(), L = (P.pq || []).slice(); P.pq = []; BUSY = true; var g = GEN;
-    var go = function () { if (g !== GEN) return; BUSY = false; _next(); if (G.k < G.Q.length) { G.pr.q0 = Date.now(); hud(); } };
+    var go = function () { var run = function () { if (g !== GEN) return; BUSY = false; _next(); if (G.k < G.Q.length) { G.pr.q0 = Date.now(); hud(); } }; if (g !== GEN) return; if (window.PAIR150) PAIR150.flash(run); else run(); };
     runQ(L, function () { if (g !== GEN) return; if (!pet() || (G.k === -1 && !ls('pr28how'))) gate(go); else go(); }); };
   answer = function (i, bt) { if (!G || !G.Q || G.lock || !G.q) return _answer(i, bt); var P = ens(), k = G.k, ok = i === 0, sc0 = G.sc, gd = guard(k); _answer(i, bt);
     if (P.q0) P.el += Math.min(180, (Date.now() - P.q0) / 1000); P.q0 = 0; P.tm[k] = Math.round(P.el * 10) / 10; P.add = G.sc - sc0; P.gd = 0;
@@ -4752,12 +5016,12 @@ var FX3 = (function () {
   /* ════ 結束 頁：三 個 大 數字＋跟 上一次 的 自己 比＋這一次 拿到 的＋收集冊 ════ */
   function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒'; }
   function endSave(had) { if (!G || !G.Q) return; var P = ens(); if (P.done || !had) return; P.done = 1; var n = G.Q.length, full = P.tm.filter(function (x) { return x != null; }).length === n; P.pv = ghost();
-    if (full) lw('pr28gh:' + (sid() || '_') + ':' + n, { tm: P.tm, ok: G.ok, sc: G.sc, d: Date.now() }); var p = pet(); if (p) { var b = book(p); b.n = (b.n || 0) + 1; lw(bkKey(p), b); } }
-  function endDraw() { var e = Q$('#end'), r = Q$('#res'), p = pet(); if (!e || !r || !p || !G || !G.pr || !e.classList.contains('on')) return; var P = G.pr, n = G.Q.length, x = Q$('#pr28end'); if (!x) { x = document.createElement('div'); x.id = 'pr28end'; r.parentNode.insertBefore(x, r.nextSibling); }
+    if (full) lw('pr28gh:' + gid() + ':' + n, { tm: P.tm, ok: G.ok, sc: G.sc, d: Date.now() }); var p = pet(); if (p) { var b = book(p); b.n = (b.n || 0) + 1; lw(bkKey(p), b); } }
+  function endDraw() { var e = Q$('#end'), r = Q$('#res'), p = pet(); if (!e || !r || !p || !G || !G.pr || !e.classList.contains('on')) return; var P = G.pr, n = G.Q.length, x = Q$('#pr28end'); if (!x) { x = document.createElement('div'); x.id = 'pr28end'; var af = Q$('#two150') || r; af.parentNode.insertBefore(x, af.nextSibling); }
     var b = book(p), own = IT.filter(function (o) { return b.it[o.id]; }).length, me = P.tm.length ? P.tm[P.tm.length - 1] : 0, g = P.pv, cmp;
     if (g && me) { var gt = g.tm[g.tm.length - 1], d = Math.round(gt - me); cmp = '🏁 上一次 ' + mmss(gt) + ' ➜ 這一次 <b>' + mmss(me) + '</b>' + (d > 2 ? '　🚀 快 了 ' + d + ' 秒！' : d >= -2 ? '　🛡 一樣 穩！' : '　🌱 慢慢 做、答對 最 重要'); }
     else cmp = '🌱 這 是 第一次 的 紀錄；下一次 跟 今天 的 自己 賽跑';
-    x.innerHTML = '<div class="pr28er">' + card(p, b) + '<div class="pr28nums"><div><b id="pr28n1">' + (Math.round(G.ok * 10) / 10) + '</b>答對（' + n + ' 題）</div><div><b id="pr28n2">' + (P.best || 0) + '</b>🔥 最高 連對</div><div><b id="pr28n3">' + G.sc + '</b>⭐ 積分</div></div></div><div class="pr28cmp" id="pr28cmp">' + cmp + '</div>' +
+    x.innerHTML = '<div class="pr28er">' + card(p, b) + (two() ? '' : '<div class="pr28nums"><div><b id="pr28n1">' + (Math.round(G.ok * 10) / 10) + '</b>答對（' + n + ' 題）</div><div><b id="pr28n2">' + (P.best || 0) + '</b>🔥 最高 連對</div><div><b id="pr28n3">' + G.sc + '</b>⭐ 積分</div></div>') + '</div><div class="pr28cmp" id="pr28cmp">' + cmp + '</div>' +
       (P.got.length ? '<div class="pr28loot">🎁 這一次 拿到：' + P.got.map(function (id) { return itCard(ITM[id], b, 'span'); }).join('') + '</div>' : '') + '<button class="pr28big b2" id="pr28alb">📖 ' + he(p.nm) + ' 的 收集冊（' + own + '／' + IT.length + '）</button><div class="pr28nt">⭐ 積分、寶箱、收集品 <b>不 算進 100 分</b>：老師 看 的 成績 只 看 答對 幾 題。</div>';
     Q$('#pr28alb').onclick = album; }
 

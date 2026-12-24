@@ -18,7 +18,7 @@ function DB(init) { let T = init || {}; const log = []; const seg = p => p.split
 async function browser(wav) { return chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'].concat(wav ? ['--use-file-for-fake-audio-capture=' + wav] : []) }); }
 async function context(b, W, H, db, sc, opt) { const ctx = await b.newContext(Object.assign({ viewport: { width: W, height: H }, hasTouch: true, permissions: ['microphone', 'camera'] }, opt || {}));
   await ctx.route(u => /firebasedatabase|firebaseio/.test(u.href), r => db.handle(r));
-  await ctx.route(u => /script\.google|googleusercontent/.test(u.href), r => { const q = r.request(); let d = null; try { d = JSON.parse(q.postData() || 'null'); } catch (e) {} sc.push(d || q.url()); r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ ok: 1, ret: 1 }) }); });
+  await ctx.route(u => /script\.google|googleusercontent/.test(u.href), r => { const q = r.request(); let d = null; try { d = JSON.parse(q.postData() || 'null'); } catch (e) {} sc.push(d || q.url()); r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(Object.assign({ ok: 1, ret: 1 }, d && d.a === 'rec' ? { saved: true } : {})) }); });   /* 第一百五十次：真的伺服器會回 saved ➜ 平板才會送下一筆（以前沒回 ＝ 只收得到第一筆）*/
   await ctx.route(u => !/localhost|firebase|script\.google|googleusercontent/.test(u.host) && !/^(data|blob):/.test(u.href), r => r.abort());
   return ctx; }
 /* 像 手指 一樣 按：看得到、沒 被 別的 東西 蓋住 才 算 按到（按鈕 一直 在 放大 縮小，不 等 它 停）*/

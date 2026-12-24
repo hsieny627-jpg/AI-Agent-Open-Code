@@ -3171,22 +3171,30 @@ $('#cQz').onclick=function(){if(CFG.set&&typeof SCON!=='undefined'&&SCON&&(typeo
 $('#cSlow').onclick=function(){RATE=RATE<1?1:.75;this.classList.toggle('on',RATE<1);this.textContent=RATE<1?'🐢 慢速：開':'🐢 慢速'};
 
 /* ══ 25 題 闖關 ══ */
-var G={},TMR=null,SEENK='l34q_'+CFG.id,RUNK='l34run_'+CFG.id;
+/* 2026-12-24 第一百五十次（老師 第 4 點：自己回答哪些題目，只算那些題目的分數）：做到一半的那一場「分人存」（RUN0:號碼；兩人一台 ＝ 兩個號碼，window.RUNWHO）。
+ * 以前整台平板只有一份 ➜ 下一位學生按〔▶ 繼續 上次〕會接著別人的題目做，成績記在下一位身上。接著做的時間也只算真的在做的（ta），離開的時間不算。 */
+var G={},TMR=null,SEENK='l34q_'+CFG.id,RUN0='l34run_'+CFG.id,RWHO=null;
+function whoK(){return window.RUNWHO?String(RUNWHO()||''):typeof SCID!=='undefined'&&SCID?String(SCID):''}
+function runK(){var w=whoK();return RUN0+(w?':'+w:'')}
+var RUNK=runK();
+function runGet(){var w=whoK(),r;if(typeof SCON!=='undefined'&&SCON&&!w)return null;r=lsg(runK());return r&&r.Q&&r.k>=0&&r.k<r.Q.length-1&&(r.who||'')===w?r:null}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(){var seen=lsg(SEENK)||{},Q=[];Object.keys(QUOTA).forEach(function(k){var L=QB[k].map(function(q,i){return [k,i]}),un=shuf(L.filter(function(x){return !seen[x.join(':')]}));
   if(un.length<QUOTA[k]){L.forEach(function(x){delete seen[x.join(':')]});var rest=shuf(L.filter(function(x){return un.indexOf(x)<0}));un=un.concat(rest)}un.slice(0,QUOTA[k]).forEach(function(x){Q.push(x);seen[x.join(':')]=1})});
   lss(SEENK,seen);var o=shuf(Q);if(CFG.inOrder)return Q;/* 2026-12-07 第七十八次：g3l3 照 學習 順序 出題（同 一 型 裡 隨機）*//* 同一型 不 連 三題 */for(var t=0;t<30;t++){var bad=false;for(var i=2;i<o.length;i++)if(o[i][0]===o[i-1][0]&&o[i][0]===o[i-2][0]){var j=Math.floor(Math.random()*o.length),x=o[i];o[i]=o[j];o[j]=x;bad=true}if(!bad)break}return o}
-function resumeBtn(){var r=lsg(RUNK),b=$('#goR');if(r&&r.Q&&r.k>=0&&r.k<r.Q.length-1){b.hidden=false;b.innerHTML='▶ 繼續 上次 的 闖關<small>從 第 '+(r.k+2)+' 題 開始（已經 答對 '+r.ok+' 題）</small>'}else b.hidden=true}
+function resumeBtn(){RWHO=whoK();var r=runGet(),b=$('#goR');if(r){b.hidden=false;b.innerHTML='▶ 繼續 上次 的 闖關<small>從 第 '+(r.k+2)+' 題 開始（已經 答對 '+r.ok+' 題）</small>'}else b.hidden=true}
 resumeBtn();
-$('#goR').onclick=function(){var r=lsg(RUNK);if(!r)return;G=r;show('game');trailDraw();next()};
+$('#goR').onclick=function(){var r=runGet();if(!r){resumeBtn();return}G=r;RUNK=runK();if(r.ta!=null)r.t0=Date.now()-r.ta;r.tq0=0;show('game');trailDraw();next()};
+window.L34RUN=function(){var r=runGet();return r?r.k+2:0};/* 接著從第幾題（0 ＝ 沒有做到一半的）*/
+setInterval(function(){var l=$('#lobby');if(whoK()!==RWHO&&l&&l.classList.contains('on'))resumeBtn()},700);/* 登入、換人 ＝ 重看一次是不是他的 */
 function trailDraw(){$('#trail').innerHTML=G.Q.map(function(_,i){return '<i class="'+(G.res&&G.res[i]===1?'got':G.res&&G.res[i]===0?'bad':'')+'">'+CFG.trail[i%CFG.trail.length]+'</i>'}).join('');$('#gsc').textContent=G.sc}
 /* 2026-12-09 第八十九次（第二個 對話）：🔁 第 2 次 以後 ＝ 10 題（老師 永久：第二次 以後 的 任何 學習 遊戲（包含 25 題 闖關）一次 10 題；score/_round.js，照 g3mid 第八十三次）
  * 第 N 次 ＝ 在家 同一天／⚡ 同一場；前面 最多 5 題 ＝ 上次 錯 的 那 一型 換 一題；不 演 動畫（這裡 本來 就 沒有）；結束 頁 跟 自己 上一次 比 */
 function rndT(lv){return CFG.set+(lv&&LP&&LP.t?'_L'+LP.room+'_'+LP.t:'')}
-function newG(lv){var t=rndT(lv),id=typeof SCID!=='undefined'&&SCID?SCID:'',R=RND.get(t,id),rn=R.n+1,Q;
+function newG(lv){RUNK=runK();var t=rndT(lv),id=typeof SCID!=='undefined'&&SCID?SCID:'',R=RND.get(t,id),rn=R.n+1,Q;
   if(rn>1){var TY=Object.keys(QUOTA),seen=lsg(SEENK)||{},P=TY.map(function(k){return QB[k].map(function(_,i){return i})}),W=(R.w||[]).map(function(w){return [TY.indexOf(w[0]),w[1]]}).filter(function(w){return w[0]>=0}),cap=TY.map(function(k){return QUOTA[k]});
     Q=RND.pick(P,W,function(l,k){return seen[TY[l]+':'+k]},cap).map(function(x){seen[TY[x[0]]+':'+x[1]]=1;return [TY[x[0]],x[1],x[2]]});lss(SEENK,seen)}else Q=pick();
-  return {Q:Q,k:-1,sc:0,st:0,wrong:[],ok:0,res:[],rec:[],t0:Date.now(),live:lv?1:0,rn:rn,rt:t,rh:R.h||[],pv:R.h&&R.h.length?R.h[R.h.length-1].s:null}}
+  return {who:whoK(),Q:Q,k:-1,sc:0,st:0,wrong:[],ok:0,res:[],rec:[],t0:Date.now(),live:lv?1:0,rn:rn,rt:t,rh:R.h||[],pv:R.h&&R.h.length?R.h[R.h.length-1].s:null}}
 function goG(){show('game');trailDraw();if(G.rn>1){var nr=G.Q.filter(function(x){return x[2]}).length;var me=G;RND.ban(G.rn,nr,function(){if(G===me)next()})}else next()}
 function startGame(){hush();if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();startGame()});return}G=newG(!!(LP&&LP.t));goG()}
 $('#goG').onclick=startGame;
@@ -3298,7 +3306,7 @@ function spkOK(){return !window.__SPKNO&&!!(window.REC&&REC.supported()||window.
 function spkUI(q){var R=null,m=(window.L3AUD||{})[akey(q.spk)],b=$('#spkR'),M=$('#spkM'),best=-1;if(m&&window.REC)REC.ref('audio/'+m[0],function(x){R=x});
   $('#spkL').onclick=function(){say(q.spk,'')};
   var fin=function(sc){if(G.lock)return;G.my='🎤 '+sc+' 分';answer(sc>=70?0:1)};
-  b.onclick=function(){if(G.lock||b.disabled)return;if(window.__SPKFAKE){fin(window.__SPKFAKE);return}b.disabled=true;M.textContent='⏳ 打開 麥克風…';
+  b.onclick=function(){if(G.lock||b.disabled)return;if(window.__SPKFAKE){fin(window.__SPKFAKE);return}b.disabled=true;clearInterval(TMR);/* 第一百五十次：看「點允許」動畫、點視窗、錄音的時候不倒數 */M.textContent='⏳ 打開 麥克風…';
     REC.open(function(e){if(e){window.__SPKNO=1;M.textContent='🙉 麥克風 打不開 ➜ 改 成 選 一句';G.lock=false;setTimeout(function(){G.k--;next()},900);return}
       M.textContent='🔴 說 吧！說 完 會 自己 停';b.textContent='⏹ 說 完 了';b.disabled=false;
       var stop=function(){b.disabled=true;M.textContent='⏳ 聽聽 看…';REC.stop(function(rec){var s=REC.score(rec,R,{text:q.spk.replace(/[’]/g,"'")});
@@ -3317,7 +3325,7 @@ function answer(i,bt){if(G.lock)return;G.lock=true;clearInterval(TMR);var q=G.q,
   else{G.st=0;$('#fire').textContent='';G.wrong.push(G.k)}
   var sec=Math.round((Date.now()-(G.t1||Date.now()))/100)/10,T0=q.sec||20,cp=!ok&&i>=0&&G.cp?G.cp:null;G.cp=null;(G.rec=G.rec||[]).push([ok?1:0,ok?0:(i<0?-1:1),sec,sec<1?1:0,ok?Math.max(0,Math.round((T0-sec)/T0*1000)/1000):cp?cp.frac:0,q.n||0].concat(cp?['~c'+cp.r+'.'+cp.t]:[]));if(G.sk7){var RL=G.rec[G.rec.length-1];if(RL.length===6)RL.push(0);RL.push(G.sk7)}G.sk7='';
   /* 第一百一十九次：整句 題 對 幾格 ＝ 幾成 分（I am tall. 對 3／5 格 ＝ 0.6 題）*/if(cp){G.ok+=cp.frac;G.sc+=Math.round(4*cp.frac)}
-  G.res[G.k]=ok?1:0;trailDraw();lPub();var my=i<0?'（時間 到）':q.dec||q.ord||q.typ||q.hw||q.hws||q.spc||(q.spk&&G.my)?(G.my||''):(q.pics?'':String(q.o[i]||''));lss(RUNK,G);
+  G.res[G.k]=ok?1:0;trailDraw();lPub();var my=i<0?'（時間 到）':q.dec||q.ord||q.typ||q.hw||q.hws||q.spc||(q.spk&&G.my)?(G.my||''):(q.pics?'':String(q.o[i]||''));G.ta=Date.now()-(G.t0||Date.now());lss(RUNK,G);
   setTimeout(function(){fbShow(ok,my)},window.__L34FAST?20:ok?500:700)}
 /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光；預設 唸 1 次＋〔🔁 唸 2 次〕（score/_kw.js）*/
 function fbShow(ok,my){var q=G.q,o=$('#fbk'),b=$('#fbi');o.className='fbk on '+(ok?'good':'bad');

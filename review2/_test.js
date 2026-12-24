@@ -64,10 +64,14 @@ function personGo() { T.sv = {}; T.si = 0; T.ii = 0; T.ans = []; T.pts = []; T.r
   pLoad(function (o, qd) {
     if (qd || (o && o.svd)) { T.svd = 1;   /* 😊 問卷 做過 了 ＝ 不 再 問 */
       if (o && (+o.ii > 0 || o.st === 't')) { T.ii = Math.min(+o.ii || 0, ITEMS.length - 1); T.ans = pArr(o.ans, T.ii); T.pts = pArr(o.pts, T.ii); T.wr = pArr(o.wr, T.ii); T.t0 = Date.now() - (+o.el || 0);
-        pToast('💾 接著 上次：🎯 挑戰 第 ' + (T.ii + 1) + ' 題'); itGo(); return; }
+        fair(F, function () { pToast('💾 接著 上次：🎯 挑戰 第 ' + (T.ii + 1) + ' 題'); itGo(); }); return; }
       pToast('✅ 😊 問卷 已經 做過 了 ➜ 直接 🎯 挑戰'); tIntro(); return; }
-    if (o && +o.si > 0) { T.sv = o.sv || {}; T.si = Math.min(+o.si, SVL.length - 1); pToast('💾 接著 上次：😊 問卷 第 ' + (T.si + 1) + ' 題'); }
-    svGo(); }); }
+    if (o && +o.si > 0) { T.sv = o.sv || {}; T.si = Math.min(+o.si, SVL.length - 1); }
+    fair('sv', function () { if (T.si > 0) pToast('💾 接著 上次：😊 問卷 第 ' + (T.si + 1) + ' 題'); svGo(); }); }); }
+/* ── 第一百五十次（老師：「在前測、後測、動機問卷之前，請以秒懂動畫告訴學生：為求成績公平，請務必由作答學生自己一個人作答，另外一位同學嚴禁提示任何答案」）── review2/_fair.js；動畫的時間不算作答時間 */
+function fair(k, go) { if (typeof FAIR === 'undefined') { go(); return; } var s = Date.now(), n = T.who ? 0 : 1;
+  FAIR.show({ k: k, a: tag(), b: T.ids.length > 1 ? (n ? '🅱 ' : '🅰 ') + T.ids[n] : '', go: function () { T.t0 += Date.now() - s; go(); } }); }
+function tGo() { fair(F, itGo); }
 /* ── 第八十四次：做 一半 自動 存（每 選 一題 就 存；這 台 平板＋Firebase rooms/9班級/r2p2/號碼/pre｜post）──*/
 function pArr(x, n) { var a = []; for (var i = 0; i < n; i++) a[i] = x && x[i] != null ? x[i] : null; return a; }
 function pPath() { var id = me(); return /^\d{5}$/.test(id) && window.LDB && LDB.on() ? 'rooms/9' + id.slice(0, 3) + '/r2p2/' + id + '/' + F : ''; }
@@ -141,7 +145,8 @@ function spGo() { var x = ITEMS[T.ii]; SP.tries = 0; SP.best = null; SP.busy = 0
   if (!REC.supported()) spNo('這 台 平板 不能 錄音'); else { refOf(akey(x.s), function () {}); FOIL.concat(ITEMS.filter(function (i) { return i.type === 'sp'; }).map(function (i) { return akey(i.s); })).forEach(function (k) { refOf(k, function () {}); }); } }
 function spNo(why) { $('#sres').innerHTML = '<div class="rmsg">😶 ' + esc(why) + '<br><small>請 舉手 告訴 老師；可以 先 跳過，這 一題 不 算 分</small></div>'; $('#sgo').hidden = true; var n = $('#snext'); n.hidden = false; n.textContent = '⏭ 跳過 這 一題'; SP.skip = 1; }
 function spStart() { if (SP.busy) return; SP.busy = 1; SP.skip = 0; $('#sgo').disabled = true; $('#sres').innerHTML = '<div class="rmsg">🎤 麥克風 打開 中…</div>';
-  REC.open(function (e) { if (e) { SP.busy = 0; spNo('麥克風 打不開'); return; }
+  var m0 = Date.now();   /* 第一百五十次：看「點允許」動畫、點視窗的時間不算作答時間 */
+  REC.open(function (e) { T.t0 += Date.now() - m0; if (e) { SP.busy = 0; spNo('麥克風 打不開'); return; }
     $('#sres').innerHTML = '<div class="recing"><span class="mic">🎤</span><span class="lvl"><i id="lvl"></i></span><button class="big b3" onclick="spStop()">⏹ 唸 好 了</button></div>';
     REC.start(function (v) { var l = document.getElementById('lvl'); if (l) l.style.width = Math.round(v * 100) + '%'; }, spStop); }); }
 function spStop() { if (SP.busy !== 1) return; SP.busy = 2; $('#sres').innerHTML = '<div class="rmsg">🤖 聽 中…</div>';

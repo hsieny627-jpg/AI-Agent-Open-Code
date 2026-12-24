@@ -14,8 +14,80 @@ var REC = (function () {
   function supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)); }
   function open(cb) {
     ctx(); if (ST) { cb(null); return; }
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) { ST = s; cb(null); }, function (e) { cb(e || 'no'); });
+    gate(function () { return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }, function (e, s) { if (e) { cb(e); return; } ST = s; cb(null); });
   }
+  /* 🎤 2026-12-24 第一百五十次（老師：「學生在錄音之前，請用秒懂動畫事先提醒學生：iPad 點選錄音之前，會跳出視窗，請務必點選：『同意』。」）
+     這一頁第一次打開麥克風以前：畫一台 iPad ➜ 跳出小視窗 ➜ 手指點〔允許〕➜ 又跳一次、再點一次 ➜ 麥克風亮起來 ➜〔👌 我知道了〕➜ 才真的打開。
+     ・iPad 真的會問兩次：麥克風、語音辨識（WebKit 原始碼 Source/WebCore/en.lproj/Localizable.strings），按鈕都是「允許／不允許」。
+       兩個都在這裡先問完（warm），錄到一半才不會又被視窗打斷。
+     ・已經允許過（permissions ＝ granted）＝ 不演；真的視窗跳出來的時候，後面一直有大字「點〔允許〕」。
+     ・點到〔不允許〕➜〔🔄 再試一次〕（手指點的那一下，iPad 會再問一次）➜ 還是不行 ➜〔🔄 重新打開這一頁〕；真的不能錄 ＝〔先跳過〕（各頁原本的做法）。
+     ・沒有麥克風、別的錯誤 ＝ 不攔，照各頁原本的做法。
+     gate(打開麥克風的函式, function (錯誤, 聲音))：聖誕創意卡 XR.open 也用這一個。量測：window.__MICOK ＝ 不演；window.__MICFAST ＝ 演很快。 */
+  var PM = '', PASS = 0, MQ = null, MQT = [], MQN = 0;
+  try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'microphone' }).then(function (p) { PM = p.state; p.onchange = function () { PM = p.state; }; }, function () {}); } catch (e) {}
+  function gate(get, cb) {
+    var skip = !!(window.__MICOK || PM === 'granted'), tries = 0, tok = 0;
+    function out(e) { tok++; mq(''); cb(e); }
+    function run() {
+      var my = ++tok, t0 = Date.now(), hint = setTimeout(function () { if (my === tok) mq('wait', { none: function () { tok++; mq('no2', { skip: function () { out('no'); } }); } }); }, skip || PASS ? 600 : 0);
+      tries++;
+      get().then(function (s) { clearTimeout(hint); if (my !== tok) { try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
+        if (skip || PASS) { PASS = 1; mq(''); cb(null, s); return; }
+        PASS = 1; warm(function () { mq('ok'); mqLater(900, function () { mq(''); cb(null, s); }); }); },
+        function (e) { clearTimeout(hint); if (my !== tok) return; var n = e && e.name || ''; if (n !== 'NotAllowedError' && n !== 'PermissionDeniedError') { mq(''); cb(e || 'no'); return; }
+          mq(tries > 1 || (Date.now() - t0 < 250 && PM === 'denied') ? 'no2' : 'no', { again: run, skip: function () { out(e); } }); });
+    }
+    if (skip || PASS || PM === 'denied') run(); else mq('show', { go: run });
+  }
+  /* iPad 的第二個視窗（語音辨識）也先問完；沒有這個功能、不給用 ＝ 直接往下（分數只用聲音比對，跟以前一樣）*/
+  function warm(next) {
+    var C = window.SpeechRecognition || window.webkitSpeechRecognition, r, d = false, w = 0, z = 0; if (!C || NOSR) { next(); return; }
+    function fin() { if (d) return; d = true; clearTimeout(w); clearTimeout(z); next(); }
+    try { r = new C(); r.lang = 'en-US'; r.interimResults = false; r.continuous = false;
+      r.onstart = function () { clearTimeout(z); z = setTimeout(fin, 1500); setTimeout(function () { try { r.stop(); } catch (e) { fin(); } }, 150); };
+      r.onerror = function (e) { var k = e && e.error; if (k === 'not-allowed' || k === 'service-not-allowed' || k === 'network') NOSR = true; fin(); };
+      r.onend = fin; r.start(); w = setTimeout(function () { if (!d) mq('wait2'); }, 700); z = setTimeout(fin, 20000);
+    } catch (e) { fin(); }
+  }
+  function mqLater(ms, f) { MQT.push(setTimeout(f, window.__MICFAST ? 30 : ms)); }
+  function mq(st, o) {
+    o = o || {}; MQT.forEach(clearTimeout); MQT = []; MQN++; if (!st) { if (MQ) { MQ.parentNode && MQ.parentNode.removeChild(MQ); MQ = null; } return; }
+    if (!document.getElementById('mcqcss')) { var c = document.createElement('style'); c.id = 'mcqcss'; c.textContent = MQCSS; document.head.appendChild(c); }
+    if (!MQ) { MQ = document.createElement('div'); MQ.id = 'mcq'; document.body.appendChild(MQ); }
+    MQ.setAttribute('data-st', st); MQ.scrollTop = 0;
+    var H = MQ, N = function (t) { return '<span class="mcq-n">' + t + '</span>'; }, B = function (id, cls, t) { return '<button id="' + id + '" class="mcq-b ' + cls + '">' + t + '</button>'; }, on = function (id, f) { var b = document.getElementById(id); if (b) b.onclick = f; };
+    if (st === 'show') { var seen = 0; try { seen = +localStorage.getItem('micseen') || 0; } catch (e) {}
+      H.innerHTML = '<div class="mcq-t">🎤 ' + N('錄音以前，') + N('先看這裡') + '</div><div class="mcq-s">' + N('iPad 會跳出小視窗，') + N('務必點<em>「同意」</em>') + '</div>' +
+        '<div class="mcq-p" id="mcqP"><div class="mcq-m">🎤</div><div class="mcq-ok">可以錄音了！</div>' +
+        '<div class="mcq-w"><div class="mcq-q" id="mcqQ"></div><div class="mcq-r"><span class="n">不允許</span><span class="y">允許</span></div></div><div class="mcq-f">👆</div></div>' +
+        '<div class="mcq-l">' + N('<b class="y">〔允許〕</b>就是同意') + N('・跳出 2 次，') + N('就點 2 次') + '</div>' + B('mcqGo', 'go', seen ? '👌 我知道了，打開麥克風' : '👀 先看一次……');
+      var P = document.getElementById('mcqP'), g = document.getElementById('mcqGo'); if (!seen) g.disabled = true;
+      g.onclick = function () { if (g.disabled) return; try { localStorage.setItem('micseen', '1'); } catch (e) {} o.go(); };
+      var Q = ['允許這個網站使用您的<br>麥克風？', '允許這個網站使用<br>語音辨識？'], step = function (c) { P.className = 'mcq-p ' + c; };
+      (function loop() { var t = 0, at = function (d, f) { t += d; mqLater(t, f); }; step('');
+        [0, 1].forEach(function (k) { at(k ? 250 : 350, function () { document.getElementById('mcqQ').innerHTML = Q[k]; step('w'); }); at(650, function () { step('w f'); }); at(620, function () { step('w f tap'); }); at(480, function () { step('f'); }); });
+        at(250, function () { step('done'); if (g.disabled) { g.disabled = false; g.textContent = '👌 我知道了，打開麥克風'; } }); at(2200, loop); })(); return; }
+    if (st === 'wait' || st === 'wait2') { H.innerHTML = '<div class="mcq-t big">' + (st === 'wait2' ? '又跳出來了，再點一次' : '現在點') + '<em>〔允許〕</em></div><div class="mcq-a">👇</div><div class="mcq-gap"></div><div class="mcq-a">👆</div><div class="mcq-t big">〔允許〕就是同意</div>'; if (o.none) mqLater(9000, function () { var d = document.createElement('button'); d.className = 'mcq-b sm'; d.id = 'mcqNo'; d.textContent = '沒有跳出視窗？按這裡'; H.appendChild(d); d.onclick = o.none; }); return; }
+    if (st === 'ok') { H.innerHTML = '<div class="mcq-big">✅</div><div class="mcq-t big">麥克風打開了！</div><div class="mcq-s">準備開始說……</div>'; return; }
+    if (st === 'no') { H.innerHTML = '<div class="mcq-big">😮</div><div class="mcq-t">剛剛點到〔不允許〕了</div><div class="mcq-s">' + N('沒關係！') + N('再按一次，') + N('這次點<em>〔允許〕</em>') + '</div>' + B('mcqRe', 'go', '🔄 再試一次') + B('mcqSk', 'sm', '這台不能錄音，先跳過'); }
+    else { H.innerHTML = '<div class="mcq-big">🎤</div><div class="mcq-t">麥克風還是關著</div><div class="mcq-s">' + N('① 按〔重新打開這一頁〕　') + N('② 跳出視窗，') + N('點<em>〔允許〕</em>') + '</div>' + B('mcqRl', 'go', '🔄 重新打開這一頁') + B('mcqSk', 'sm', '這台不能錄音，先跳過') +
+      '<div class="mcq-l">還是不行，請舉手找老師。<br>老師：按網址列左邊的圖示 ➜ 網站設定 ➜ 麥克風 ➜ 允許</div>'; }
+    on('mcqRe', o.again); on('mcqSk', o.skip); on('mcqRl', function () { location.reload(); });
+  }
+  var MQCSS = '#mcq{all:initial;position:fixed;inset:0;z-index:2147480000;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(8px,1.8vh,22px);padding:14px;box-sizing:border-box;background:rgba(5,9,26,.97);color:#fff;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;font-size:20px;line-height:1.35;text-align:center;overflow:auto}' +
+    '#mcq div,#mcq b,#mcq em,#mcq span,#mcq button{all:unset;box-sizing:border-box}#mcq div{display:block}#mcq .mcq-n{display:inline-block}' +
+    '#mcq .mcq-t{color:#FFE27A;font-size:clamp(32px,5.6vh,58px)}#mcq .mcq-t.big{font-size:clamp(34px,min(7.4vh,9vw),84px)}#mcq .mcq-s{font-size:clamp(26px,4.2vh,44px)}#mcq .mcq-l{font-size:clamp(22px,3vh,32px);color:#C9D6F5;max-width:980px}' +
+    '#mcq em{color:#5DF29A;margin:0 .1em}#mcq b.y{color:#5DF29A}#mcq .mcq-big{font-size:clamp(80px,17vh,170px);line-height:1.1}' +
+    '#mcq .mcq-p{position:relative;width:min(90vw,66vh,760px);aspect-ratio:1.5;border:clamp(9px,1.6vh,16px) solid #0B0E18;outline:3px solid #55627F;border-radius:clamp(22px,4vh,40px);background:linear-gradient(160deg,#EAF2FF,#C3D8FF);overflow:hidden;font-size:clamp(17px,min(3.6vw,3vh),32px)}' +
+    '#mcq .mcq-m{position:absolute;left:0;right:0;top:20%;font-size:5.4em;line-height:1;filter:grayscale(1);opacity:.32;transition:all .45s cubic-bezier(.3,1.7,.5,1)}#mcq .mcq-ok{position:absolute;left:0;right:0;bottom:11%;font-size:1.7em;color:#0B7A3B;opacity:0;transition:opacity .3s}' +
+    '#mcq .done .mcq-m{filter:drop-shadow(0 0 .22em #17C964);opacity:1;transform:scale(1.18)}#mcq .done .mcq-ok{opacity:1}' +
+    '#mcq .mcq-w{position:absolute;left:50%;top:50%;width:80%;transform:translate(-50%,-50%) scale(.55);opacity:0;background:#FCFCFF;color:#10131C;border-radius:1em;box-shadow:0 .5em 1.8em rgba(8,16,50,.45);transition:transform .32s cubic-bezier(.3,1.6,.5,1),opacity .2s;overflow:hidden}#mcq .w .mcq-w{transform:translate(-50%,-50%) scale(1);opacity:1}' +
+    '#mcq .mcq-q{padding:.8em .6em;font-size:1.12em;line-height:1.35}#mcq .mcq-r{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #C9CEDB}#mcq .mcq-r span{padding:.6em 0;font-size:1.36em;color:#0A6CFF;transition:background .15s,color .15s}#mcq .mcq-r .n{border-right:2px solid #C9CEDB;color:#8A93A6}#mcq .mcq-r .y{background:#DDF8E7;color:#0B7A3B}#mcq .tap .mcq-r .y{background:#17C964;color:#fff}' +
+    '#mcq .mcq-f{position:absolute;left:86%;top:98%;font-size:3.4em;line-height:1;transform:translate(-50%,0);opacity:0;transition:left .5s ease-out,top .5s ease-out,transform .14s,opacity .2s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}#mcq .f .mcq-f{left:80%;top:68%;opacity:1}#mcq .tap .mcq-f{transform:translate(-50%,-.12em) scale(.82)}' +
+    '#mcq .mcq-b{cursor:pointer;min-height:clamp(66px,10vh,100px);padding:0 1.2em;border-radius:26px;font-size:clamp(26px,4.2vh,42px);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}#mcq .mcq-b.go{width:min(92vw,760px);color:#05301A;background:linear-gradient(#9BF5B8,#2BCB6C);box-shadow:0 8px 0 #12783C}#mcq .mcq-b.go:disabled{background:#46527A;color:#D5DEF7;box-shadow:none}#mcq .mcq-b.sm{min-height:62px;font-size:clamp(22px,3vh,28px);color:#DCE6FF;border:3px solid #6F7FB0}' +
+    '#mcq .mcq-gap{height:min(36vh,360px);flex:none}#mcq .mcq-a{font-size:clamp(44px,8vh,84px);line-height:1;animation:mcqa .7s ease-in-out infinite alternate}@keyframes mcqa{to{transform:translateY(12px)}}' +
+    '@media (max-height:520px){#mcq .mcq-p{width:min(70vw,56vh)}}';
   function close() { try { if (ST) ST.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} ST = null; }
   function start(onLevel, onAuto) {
     var a = ctx(); BUF = []; ON = true; LV = onLevel; AUTO = onAuto; T0 = Date.now(); VO = 0; SIL = 0; SRTXT = []; SRDONE = null;
@@ -170,5 +242,5 @@ var REC = (function () {
   function wav(rec) { var x = rec.pcm, sr = rec.sr, n = x.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), i, w = function (o, s) { for (var k = 0; k < s.length; k++) v.setUint8(o + k, s.charCodeAt(k)); };
     w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
     for (i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); }
-  return { supported: supported, open: open, close: close, start: start, stop: stop, ref: ref, score: score, feat: feat, dtw: dtw, CFG: CFG, CAL: CAL, clear: function () { REF = {}; }, wordMatch: wordMatch, wav: wav, CAL: CAL, srOn: function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !NOSR; } };
+  return { supported: supported, gate: gate, open: open, close: close, start: start, stop: stop, ref: ref, score: score, feat: feat, dtw: dtw, CFG: CFG, CAL: CAL, clear: function () { REF = {}; }, wordMatch: wordMatch, wav: wav, CAL: CAL, srOn: function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !NOSR; } };
 })();

@@ -6,6 +6,7 @@ const TDm = require('./_test_data.js');
 const TD = { pre: TDm.form('pre'), post: TDm.form('post'), keep: TDm.KEEP };
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
 const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
+const ACTL = require('../score/_actl.js'), FAIR = fs.readFileSync(path.join(__dirname, '_fair.js'), 'utf8');   /* 第一百五十次：⚖️ 公平秒懂動畫（前測、後測、問卷以前）*/
 const SCORE = require('../score/_client.js').home(4, '../', 'school');
 const MAIN = require.main === module;   /* 第一百二十三次：dream/_test_build.js 也 用 這裡 的 樣板（require 進來 的 時候 不 寫 檔）*/
 const W = (f, s) => MAIN && fs.writeFileSync(path.join(__dirname, f), s);
@@ -126,12 +127,14 @@ const test = `<!DOCTYPE html>
 <section class="scr" id="tin"><h1>🎯 挑戰 開始！</h1><div class="who" id="tiwho"></div>
  <div class="ist"><span class="n">🎧</span> A 聽 ➜ 選 圖（7 題）</div><div class="ist"><span class="n">📖</span> B 讀 短文 ➜ 回答（5 題）</div><div class="ist"><span class="n">⌨️</span> C 照 規則 打 句子（5 題）</div><div class="ist"><span class="n">🎤</span> D 大聲 唸 句子（2 題）</div>
  <div class="cmt">每 一題 選 了 就 下 一題，<b>不 會 告訴 你 對 錯</b>（做完 才 看 分數）。不會 的 猜 一個 就好 😊</div>
- <button class="big b3" onclick="itGo()">🚀 開始</button></section>
+ <button class="big b3" onclick="tGo()">🚀 開始</button></section>
 <section class="scr" id="tst"><div class="who" id="twho"></div><div class="tprog" id="tprog"></div><div class="thead" id="thead"></div><div class="tbody" id="tbody"></div></section>
 <section class="scr" id="done"><h1>🎉 完成！</h1><div class="who" id="dwho"></div><div class="dsc" id="dsc">0</div><div class="bars" id="dbars"></div><div class="cmt" id="dmsg"></div>
  <button class="big b3" id="dnext" onclick="dNext()"></button></section>
 <div class="ov" id="kov"><div class="who" id="kmsg"></div><div class="kd" id="kd"></div><div class="kp">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="kpKey('${n}')">${n}</button>`).join('')}<button onclick="kpKey('del')">⌫</button><button onclick="kpKey('0')">0</button><button onclick="kpKey('ok')" style="background:#2BCB6C">✔</button></div><button class="tool" onclick="$('#kov').classList.remove('on')">✖ 取消</button></div>
 <script>var TD=${JSON.stringify(TD)},TSV=${JSON.stringify(TDm.SV)},TPIC=${JSON.stringify(TDm.PIC)},TCOL=${JSON.stringify(TDm.COL)};</script>
+<style>${ACTL.css}</style><script>${ACTL.js}</script>
+<script>${FAIR}</script>
 <script>@@RU@@</script>
 <script>@@REC@@</script>
 <script>@@TJS@@</script>

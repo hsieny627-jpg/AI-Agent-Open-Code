@@ -5,7 +5,7 @@ const U = 'file://' + path.resolve(__dirname) + '/';
   const b = await chromium.launch(); let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('❌ ' + m); } };
   for (const [W, H] of [[1180, 820], [820, 1180], [1920, 1080]]) { const w = W + '';
     const mk = async (init) => { const ctx = await b.newContext({ viewport: { width: W, height: H } }); await ctx.route(/script\.google\.com|firebase|gstatic|googleapis/, r => r.abort());
-      await ctx.addInitScript('window.__R2OPEN=1;window.__HOWFAST=1;' + (init || '')); const p = await ctx.newPage(); const er = []; p.on('pageerror', e => er.push(e.message)); return { ctx, p, er }; };
+      await ctx.addInitScript('window.__R2OPEN=1;window.__HOWFAST=1;window.__NOFAIR=1;' + (init || '')); const p = await ctx.newPage(); const er = []; p.on('pageerror', e => er.push(e.message)); return { ctx, p, er }; };
     const fit = () => { const o = []; document.querySelectorAll('#hstage *').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.right > innerWidth + 1 || r.left < -1)) o.push(e.className || e.tagName); }); return o.slice(0, 3); };
     /* ── 🎬 造句 版：7 幕 ── */
     { const { ctx, p, er } = await mk(''); await p.goto(U + 'how.html'); await p.waitForTimeout(900);

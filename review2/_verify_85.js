@@ -22,7 +22,7 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     const ctx = await b.newContext({ viewport: { width: W, height: H } });
     await ctx.route('**/*', r => /score\/url\.js|live\/fb\.js|googleapis|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
     await ctx.addInitScript("addEventListener('DOMContentLoaded', " + FAKE.toString() + ")");
-    await ctx.addInitScript(() => { window.__R2OPEN = 1; window.R2MODE = 'pp'; /* 第一百二十六次：一班 一班 開 以後 沒 登入 會 蓋 鎖；這 支 量 的 是 開 前後測 的 班 */ });
+    await ctx.addInitScript(() => { window.__R2OPEN = 1; window.__NOFAIR = 1; window.R2MODE = 'pp'; /* 第一百二十六次：一班 一班 開 以後 沒 登入 會 蓋 鎖；這 支 量 的 是 開 前後測 的 班 */ });
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     const fake = () => p.evaluate('(' + FAKE.toString() + ')()');
     /* ① Andika */

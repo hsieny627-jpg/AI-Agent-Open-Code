@@ -73,10 +73,10 @@
     h += '</div><div class="mgo">';
     if (T) h += '<div class="sb">👩‍🏫 老師 預覽：點 任何 一格 都 打得開（學生 要 照 順序）。</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 做 一次？點 上面 打 ✔ 的 格子。</div>';
-    else { var n = L[c]; h += '<button type="button" class="big2" id="drgo"><span class="gf">👉</span><span>' + n.ic + '</span><span>現在 做：' + n.t + ' ▶</span></button><div class="sb">' + n.s + (two && n.k === 'st' ? '（第一位 寫完 ➜ 換 第二位）' : '') + '</div><div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div><div><b>➡ 下一步</b>' + (L[c + 1] ? L[c + 1].ic + ' ' + L[c + 1].t : '🏆 全部 完成') + '</div></div>' + (n.skip ? '<button class="sk" id="drsk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
+    else { var n = L[c]; h += '<button type="button" class="big2" id="drgo"><span class="gf">👉</span><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.k === 'x25' && window.L34RUN && L34RUN() ? ' <span style="display:inline-block;white-space:nowrap;font-size:.8em">（從 第 ' + L34RUN() + ' 題 繼續）</span>' : '') + ' ▶</span></button><div class="sb">' + n.s + (two && n.k === 'st' ? '（第一位 寫完 ➜ 換 第二位）' : '') + '</div><div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div><div><b>➡ 下一步</b>' + (L[c + 1] ? L[c + 1].ic + ' ' + L[c + 1].t : '🏆 全部 完成') + '</div></div>' + (n.skip ? '<button class="sk" id="drsk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
     return h + '</div>'; }
   function goK(k, S) { var L = steps(S.id || '00000', S.op && S.op.pp), n = null; L.forEach(function (x) { if (x.k === k) n = x; }); if (!n) return;
-    if (k === 'x25') { var b = document.getElementById('goG'); if (b) b.click(); return; } location.href = n.go; }
+    if (k === 'x25') { /* 第一百五十次：25 題做到一半離開 ➜ 接著做（只有自己的那一場）*/ var b = document.getElementById(window.L34RUN && L34RUN() ? 'goR' : 'goG'); if (b) b.click(); return; } location.href = n.go; }
   function login(cb) { if (typeof window.scLogin === 'function') window.scLogin(function () { try { if (window.SCH && SCH.close) SCH.close(); if (typeof scBar === 'function') scBar(); } catch (e) {} if (cb) cb(); }); }
   var last = '', lastCls = '';
   function render() { var L = document.getElementById('lobby'), at = document.getElementById('goT'); if (!L || !at || !window.DRG) return; css(); var m = document.getElementById('drmap'), S = DRG.state();

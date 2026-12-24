@@ -19,11 +19,11 @@ const U = 'http://localhost:8791/dream/', TD = require('./_test_data.js');
     const p = await ctx.newPage(); await p.goto(U + 'test.html?f=pre'); await p.waitForTimeout(500);
     ok(await p.evaluate(() => !!document.getElementById('drlock') && /請 先 登入/.test(document.body.innerText)), '沒 登入 的 學生 沒有 看到「請 先 登入」');
     /* 第一百二十四次：登入 了、這 一班 沒 開 ＝「老師 還沒 開放」*/
-    const p2 = await ctx.newPage(); await p2.addInitScript(() => { window.__DRID = '40201'; window.__DRCONF = {}; }); await p2.goto(U + 'test.html?f=pre'); await p2.waitForTimeout(500);
+    const p2 = await ctx.newPage(); await p2.addInitScript(() => { window.__NOFAIR = 1; window.__DRID = '40201'; window.__DRCONF = {}; }); await p2.goto(U + 'test.html?f=pre'); await p2.waitForTimeout(500);
     ok(await p2.evaluate(() => !!document.getElementById('drlock') && /還沒 開放/.test(document.body.innerText)), '學生 打開 沒有 看到「老師 還沒 開放」'); await ctx.close(); }
   for (const [W, H] of [[1180, 820], [820, 1180], [1920, 1080]]) for (const [id, f, fk] of [['40212', 'pre', 'A'], ['40605', 'pre', 'B'], ['40212', 'post', 'B'], ['30407', 'pre', 'A']]) { const tag = W + 'x' + H + ' ' + id + ' ' + f;
     const ctx = await b.newContext({ viewport: { width: W, height: H } }); await ctx.route('**/*', r => /firebase|googleapis|script\.google|score\/url\.js/.test(r.request().url()) ? r.abort() : r.continue());
-    await ctx.addInitScript(() => { window.__DROPEN = 1; });
+    await ctx.addInitScript(() => { window.__DROPEN = 1; window.__NOFAIR = 1; });
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(U + 'test.html?f=' + f + '&ids=' + id + (id[0] === '3' ? '&g=3' : '')); await p.waitForTimeout(500);
     const fit = async (what) => { const r = await p.evaluate(() => { const s = document.querySelector('.scr.on'); const bad = [];
@@ -63,7 +63,7 @@ const U = 'http://localhost:8791/dream/', TD = require('./_test_data.js');
     await p.goto(U + 'test.html?f=' + f + '&ids=' + id); await p.waitForTimeout(500); ok(await p.evaluate(() => /已經 做過/.test(document.querySelector('.scr.on').textContent)), tag + ' 做過 還 可以 再 做');
     await ctx.close(); }
   /* 大寫、句點 各 多 算 1 格（永久 規則）＋錄音 有 參考 音檔 */
-  { const ctx = await b.newContext({ viewport: { width: 1180, height: 820 } }); await ctx.addInitScript(() => { window.__DROPEN = 1; }); await ctx.route('**/*', r => /firebase|googleapis|script\.google|score\/url\.js/.test(r.request().url()) ? r.abort() : r.continue());
+  { const ctx = await b.newContext({ viewport: { width: 1180, height: 820 } }); await ctx.addInitScript(() => { window.__DROPEN = 1; window.__NOFAIR = 1; }); await ctx.route('**/*', r => /firebase|googleapis|script\.google|score\/url\.js/.test(r.request().url()) ? r.abort() : r.continue());
     const p = await ctx.newPage(); await p.goto(U + 'test.html?f=pre&ids=40212'); await p.waitForTimeout(300);
     const r = await p.evaluate(() => [wzCheck('I am tall.', 'I am tall.'), wzCheck('i am tall', 'I am tall.'), wzCheck('I’m Max.', "I'm Max."), wzCheck('I want be a baker.', 'I want to be a baker.'), wzCheck('', 'I am tall.')].map(x => x.pts + '/' + x.max));
     ok(r.join() === '5/5,3/5,4/4,4/8,0/5', '大寫、句點 算法 不對 ' + r.join());

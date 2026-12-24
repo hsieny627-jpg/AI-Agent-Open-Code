@@ -47,7 +47,9 @@
   /* ── 錄音：存成 16 kHz WAV（每一種手機、平板都播得出來），最長 8 秒，去掉前後沒聲音的地方、音量調到一樣大 ── */
   var ST = null, PR = null, SN = null, B = [], ON = false, T0 = 0, LV = null, AU = null, MAX = 8000, pk = 0, vo = 0, si = 0;
   function sup() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (root.AudioContext || root.webkitAudioContext)); }
-  function open(cb) { if (!sup()) { cb('no'); return; } ctx(); if (ST && ST.getAudioTracks().some(function (t) { return t.readyState === 'live'; })) { cb(null); return; } navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) { ST = s; cb(null); }, function (e) { cb((e && e.name) || 'err'); }); }
+  function open(cb) { if (!sup()) { cb('no'); return; } ctx(); if (ST && ST.getAudioTracks().some(function (t) { return t.readyState === 'live'; })) { cb(null); return; } var get = function () { return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }, end = function (e, s) { if (e) { cb(e.name || 'err'); return; } ST = s; cb(null); };
+    /* 第一百五十次：第一次錄音以前先演「iPad 跳出視窗，務必點同意（允許）」（review2/_rec.js REC.gate，rec.js 裡有）*/
+    if (root.REC && root.REC.gate) root.REC.gate(get, end); else get().then(function (s) { end(null, s); }, function (e) { end(e || { name: 'err' }); }); }
   /* 錄音用一個新的 AudioContext（iPad 打開麥克風後取樣率會變），錄完就關掉麥克風，不然 iPad 播放會變小聲 */
   var RC = null, SR = 44100;
   function start(lv, auto) { var C = root.AudioContext || root.webkitAudioContext, a; try { if (AC && AC.state === 'running') AC.suspend(); } catch (e) {} try { RC = new C(); if (RC.state !== 'running') RC.resume(); } catch (e) { RC = null; } a = RC || ctx(); wire(a, lv, auto); setTimeout(function () { if (ON && !B.length && RC) { try { SN.disconnect(); PR.disconnect(); RC.close(); } catch (e) {} RC = null; wire(ctx(), LV, AU); } }, 1200); }

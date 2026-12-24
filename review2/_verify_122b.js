@@ -5,7 +5,7 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('�
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   for (const [w, h] of [[1180, 820], [820, 1180], [1920, 1080]]) {
     const p = await b.newPage({ viewport: { width: w, height: h } }); const er = []; p.on('pageerror', e => er.push(e.message));
-    await p.addInitScript(() => { window.__R2OPEN = 1; window.__R2ANIOK = 1; });
+    await p.addInitScript(() => { window.__R2OPEN = 1; window.__R2ANIOK = 1; window.__NOFAIR = 1; });
     await p.route('**/*', r => /score\/url\.js|live\/fb\.js|googleapis|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
     await p.goto('file://' + __dirname + '/story.html'); await p.waitForTimeout(500);
     /* 計分 */

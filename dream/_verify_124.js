@@ -30,7 +30,7 @@ const SCREENS = process.env.ONE ? [[1180, 820]] : process.env.SCR ? [process.env
         if (md === 'DELETE') delete cur[ks[ks.length - 1]]; else { let v = null; try { v = JSON.parse(r.request().postData() || 'null'); } catch (e) {} if (md === 'PATCH' && cur[ks[ks.length - 1]] && typeof v === 'object') Object.assign(cur[ks[ks.length - 1]], v); else cur[ks[ks.length - 1]] = v; }
         return r.fulfill({ status: 200, contentType: 'application/json', body: 'null' }); }
       return /googleapis|gstatic|script\.google|googleusercontent/.test(u) ? r.abort() : r.continue(); });
-    await ctx.addInitScript(o => { window.__DRFAST = 1; if (o.tch) window.__DROPEN = 1; else window.__DRSTU = 1; if (o.conf) window.__DRCONF = o.conf; if (o.fake) window.__DRFAKEREC = o.fake; if (o.norec) window.__DRNOREC = 1; if (o.id2) window.__DRID2 = o.id2; if (o.save) window.__DRSAVE = 1;
+    await ctx.addInitScript(o => { window.__DRFAST = 1; window.__NOFAIR = 1; if (o.tch) window.__DROPEN = 1; else window.__DRSTU = 1; if (o.conf) window.__DRCONF = o.conf; if (o.fake) window.__DRFAKEREC = o.fake; if (o.norec) window.__DRNOREC = 1; if (o.id2) window.__DRID2 = o.id2; if (o.save) window.__DRSAVE = 1;
       try { var cur = localStorage.getItem('v124') ? JSON.parse(localStorage.getItem('score_last') || 'null') : o.id; if (cur) sessionStorage.setItem('sc_ok', String(cur)); } catch (e) {}
       try { if (o.id && !localStorage.getItem('v124')) { localStorage.setItem('v124', '1'); ['score_last', 'score_id_g3', 'score_id_g4'].forEach(k => localStorage.setItem(k, JSON.stringify(o.id))); } } catch (e) {} }, { tch: o.tch, conf: o.conf, fake: o.fake, norec: o.norec, id: o.id, id2: o.id2, save: o.save });
     ctx._db = db; return ctx; }
