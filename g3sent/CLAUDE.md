@@ -34,4 +34,4 @@
 2. 入口、⚡ 現場任務、⚔️ 左右對戰、老師看板題庫（要接的地方列在計畫檔）
 
 ## 量測
-`node lesson/_verify.js g3sent`、`node lesson/_verify.js g4sent`（`VP=1024x768｜820x1180｜1920x1080`）、`node lesson/_verify_wpclash.js`。
+`node lesson/_verify_sent.js g3sent`、`node lesson/_verify_sent.js g4sent`（每一題的題目頁、答錯頁、答對頁 ✕ 三種螢幕 ✕〔無〕〔雙語注音〕；`VP= MD= ONLY=A,J SHOT=資料夾` ＝ 只量一部分、失敗的拍下來）、`node lesson/_verify.js g3sent`、`node lesson/_verify.js g4sent`（`VP=1024x768｜820x1180｜1920x1080`）、`node lesson/_verify_wpclash.js`。

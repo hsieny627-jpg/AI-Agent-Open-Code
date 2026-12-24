@@ -14,11 +14,13 @@ function waKey(set) {
   var mo = /^g([34])gm_vs-o(.+)$/.exec(set); if (mo) return waKey('g' + (mo[1] === '3' ? 4 : 3) + 'gm_vs-' + mo[2]);
   var c = [], mx = /^g(\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set), m = /^g(\d)gm_vs-([sr])(.+)$/.exec(set);
   if (mx) c.push('g' + mx[1] + 'gm_' + mx[2]); else if (m) c.push(set, 'g' + m[1] + 'gm_' + m[3], 'g*r1_' + m[3]); else c.push(set, String(set).replace(/^g\d/, 'g*'));
+  if (/^g[34]gm_vs-f2[a-e]$/.test(set)) return set;   /* 2026-12-25 第一百五十次：⚔️ 左右對戰的期末主題 ＝ 也是加密的，用 vs/f2vs.js 換成題目 */
   if (F2SET(set)) return set;   /* 期末〔新版〕：題庫 加密，大螢幕 自己 解開（waF2）*/
   for (var i = 0; i < c.length; i++) if (QBF[c[i]]) return c[i]; return ''; }
 /* 期末〔新版〕題庫 ＝ 這台 電腦 存 的 鑰匙 解開 g3mid/fin2enc.js ➜ g3mid/f2bank.js 換 成 一樣 的 格式 */
-function waF2(k, cb) { var K = typeof F2 !== 'undefined' && F2.ok() && F2.saved(); if (!K) { cb(null); return; } F2.dec(K, /^g4/.test(k) ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2BK(B, '../g3mid/'); b.name += '｜' + f2nm(k); WA98.B[k] = b; cb(b); }, function () { cb(null); }); }
-function waBank(k, cb) { if (WA98.B[k]) { cb(WA98.B[k]); return; } if (F2SET(k)) { waF2(k, cb); return; } var f = QBF[k]; if (!f) { cb(null); return; }
+function waF2(k, cb) { var K = typeof F2 !== 'undefined' && F2.ok() && F2.saved(), mv = /^g([34])gm_vs-f2([a-e])$/.exec(k); if (!K) { cb(null); return; }
+  if (mv) { F2.dec(K, mv[1] === '4' ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2VS.bank(B, '../g3mid/'); b.name = '⚔️ 左右對戰｜' + F2VS.nm(+mv[1], mv[2]); WA98.B[k] = b; cb(b); }, function () { cb(null); }); return; } F2.dec(K, /^g4/.test(k) ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2BK(B, '../g3mid/'); b.name += '｜' + f2nm(k); WA98.B[k] = b; cb(b); }, function () { cb(null); }); }
+function waBank(k, cb) { if (WA98.B[k]) { cb(WA98.B[k]); return; } if (F2SET(k) || /^g[34]gm_vs-f2[a-e]$/.test(k)) { waF2(k, cb); return; } var f = QBF[k]; if (!f) { cb(null); return; }
   fetch(BASE + 'live/qb/' + f + '.json').then(function (r) { return r.json(); }).then(function (j) { WA98.B[k] = j; cb(j); }, function () { cb(null); }); }
 /* 全班 這 一場 的 作答 ➜ 每 一題：幾 人 答、幾 人 錯、每 個 選項 幾 人 */
 function waAgg(v, t0) { var S = {}, ids = Object.keys(v || {});

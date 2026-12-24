@@ -253,7 +253,8 @@ ok(nG >= 5 && nT >= 8 && nR >= 2, '找得到全部的遊戲頁（' + nG + '）�
 { const VT = require('path').join(__dirname, '..', 'vs', 't'), LS = JSON.parse(require('fs').readFileSync(VT + '/list.json', 'utf8')), N = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^a-z㐀-鿿ㄅ-ㄩ0-9]/g, '');
   const TEA = require('fs').readFileSync(require('path').join(__dirname, '..', 'teacher', 'index.html'), 'utf8'), i0 = TEA.indexOf('function bankOf(set){'), i1 = TEA.indexOf('function qOf(k){'), i2 = TEA.indexOf('\n', i1);
   ok(i0 > 0 && i1 > i0, '老師看板：找不到 bankOf／qOf'); const qOf = new Function('BANK', 'F2B4', 'F2BX', 'f2Ld', TEA.slice(i0, i1) + TEA.slice(i1, i2) + '\nreturn qOf;')(BANK, null, null, () => {});
-  [3, 4].forEach(g => LS[g].forEach(tp => { const src = require('fs').readFileSync(VT + '/' + g + '_' + tp.k + '.js', 'utf8'), D = eval('(' + src.slice(src.indexOf('VST(') + 4, src.lastIndexOf(')')) + ')'); let bad = 0, ex = '';
+  [3, 4].forEach(g => LS[g].forEach(tp => { if (tp.enc) return;   /* 期末〔新版〕＝ 加密，題目對照由 vs/_verify_f2.js 量 */
+    const src = require('fs').readFileSync(VT + '/' + g + '_' + tp.k + '.js', 'utf8'), D = eval('(' + src.slice(src.indexOf('VST(') + 4, src.lastIndexOf(')')) + ')'); let bad = 0, ex = '';
     D.qs.forEach((q, j) => { const r = qOf('g' + g + 'gm_vs-' + tp.k + '#' + (q.i != null ? q.i : j)), x = r && r.q, A = [q.ot ? q.ot[0] : '', q.o[0], q.ae].map(N).filter(Boolean), B = x ? [x.o && x.o[0], x.ae, x.q].map(N).filter(Boolean) : [];
       if (!x || !A.some(a => B.some(z => z === a || (a.length > 2 && z.indexOf(a) >= 0) || (z.length > 2 && a.indexOf(z) >= 0)))) { bad++; if (!ex) ex = '第 ' + q.i + ' 題 ' + (q.ae || '') + ' ➜ ' + (x ? x.ae : '沒有題目'); } });
     ok(!bad, '⚔️ ' + g + ' 年級 ' + tp.k + '：老師看板題目對不上 ' + bad + ' 題（' + ex + '）'); })); }

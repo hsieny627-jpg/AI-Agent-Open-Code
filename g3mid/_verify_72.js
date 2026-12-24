@@ -35,7 +35,7 @@ function serve() { return new Promise(r => { const T = { '.html': 'text/html', '
             const x = document.querySelector(box); if (!x || !x.classList.contains('on') || x.querySelector('.ef')) { continue; }
             out.game = k; out.n3 = document.querySelectorAll('#n3 span').length;
             out.kwx = document.querySelectorAll(box + ' .kwx').length; out.kwok = document.querySelectorAll(box + ' .kwok').length;
-            out.you = (document.querySelector(box + ' .ypv') || {}).textContent;
+            out.you = (document.querySelector(box + ' .ypv') || {}).textContent; if (site !== 'g3mid' && !/[A-Za-z]{2}/.test(out.you || '')) { delete out.game; continue; }   /* 選項是圖、不是英文字的遊戲（m3）沒有關鍵字可以標 ➜ 換下一個 */
             const b = document.querySelector(box + ' .rp2'); out.btn = !!b; out.btnOn = b && b.classList.contains('on');
             if (b) { const r2 = b.getBoundingClientRect(); out.bh = r2.height; out.inView = r2.bottom <= innerHeight && r2.right <= innerWidth; }
             /* 等 唸完 出〔▶ 下一題〕 */

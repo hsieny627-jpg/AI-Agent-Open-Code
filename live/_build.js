@@ -93,7 +93,7 @@ const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir
   fs.readdirSync(dir).forEach(x => { if (!used.has(x.replace(/\.json$/, ''))) fs.unlinkSync(path.join(dir, x)); }); }
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
 const host = head('現場任務 大螢幕', CER) + `<body class="host">
-<script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script>
+<script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
 <div id="net" class="net" hidden>📶 網路 不穩：重新 連線 中…（不用 按 任何 東西）</div>
 <div id="hnav" class="hnav"><a href="../index.html">🏠 總首頁</a><a class="t" href="../teacher/index.html">老師看板</a></div>
 <div id="hstp" class="hstp" hidden></div><div id="hqrc" class="sqrc hq2" hidden><div class="qrb"></div><span>📱 掃 我 登入</span></div>

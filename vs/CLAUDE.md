@@ -9,7 +9,8 @@
 | 🔁 類似題 | 中文一直都在、〔中文〕按鈕刪掉（`zhUI(k,q,c)`，`_zh150.js` 重寫：片語表、’m ’s ’re ＝ 是、那一題自己的中文優先）。選項下面不放中文。自然發音主題只考聲音 ＝ 不放中文 |
 | **老師看板題號（舊錯，修好）** | 成績記的「第幾題」＝ `q.i`，但 `vs/_lbank.json` 以前照清單順序放 ➜ **72 個主題的錯題分析寫成別的題目、13 個主題沒有題目**（老師看板、現場任務「全班錯最多」都一樣）。現在 LB 多一欄 `ix`（每一題的 `q.i`），`score/_teacher.js` `qOf`、`live/_wa98.js`、`live/_build.js` 都用它；記憶配對變成的題目 ＝ `_build.js` `MEMLB`。**量測在 `node score/_test.js`（每一題都對一次，8,375 題）**。以前的成績不用改，看板打開就是對的 |
 | 停用 won | 我們的錄音唸錯（正確跟 one 一樣）。`phonics/_qwords.json` 那一筆加 `"off":1`，題號不動；`_more.js` 出題時拿掉（`offq` 留在題庫，舊成績看得到題目）|
-| 量測 | `node vs/_verify_150.js`（2,105）、`VSPART=0～7/8 node vs/_verify.js`、`_verify_99.js`、`_verify_120.js`、`node score/_test.js` |
+| 放不下的時候先縮哪裡 | `fb()` 最後 `t0 ➜ t1 ➜ t2 ➜ t3`：**先縮「關鍵在這裡」那一塊（t0）**，黃色的正確答案最後才縮（老師：正確答案要最明顯）|
+| 量測 | **`node vs/_verify_fit.js`（每一個主題每一題的答錯頁、答對頁 ✕ 三種螢幕，49,752 張，約 2 分鐘；用「連對＋搶先＋學會了」最滿的樣子量；`G=4 VP=768x1024 ONLY=lis VM=c SHOT=資料夾` ＝ 只量一部分）**、`node vs/_verify_150.js`（2,105）、`VSPART=0～7/8 node vs/_verify.js`、`_verify_99.js`、`_verify_120.js`、`node score/_test.js` |
 
 ## 2026-12-25 第一百五十次（先讀）：① 類似題〔中文〕按鈕 ② 12 種 3D 玩法＝試玩頁（還沒換進 `_vs.js`）
 | 項目 | 做法 |
@@ -19,7 +20,7 @@
 | 兩個預覽頁也有 | `listen/2026-12-24_A3/`、`listen/2026-12-23_VS10/` 的答錯頁最下面 |
 | 順便修好 | 主題名字太長會蓋到分數 ➜ 省略號（`.vmid`）|
 | 量測 | `node vs/_verify_150.js`（1,146 項）、兩個預覽頁 `PART=q node listen/…/_verify.js` |
-| ② 12 種 3D 玩法 | 引擎 `vs/a3/`（`eng.js`、`game.js`、`m_*.js`）；試玩頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-24_A3/ ；設計表 `vs/2026-12-24_第一百五十次_50種3D遊戲_設計表.md`、檢驗表＋老師原文 `vs/2026-12-24_第一百五十次_3D對戰_計畫.md`。量測 `PART=q｜g｜t VP=0～2 node listen/2026-12-24_A3/_verify.js`。**老師說「同意」才換進正式的左右對戰** |
+| ② 3D 玩法：左右對戰 12 種＋**一人一台平板 4 種**（城堡闖關 raid、太空站槍戰 fps、屋頂跑酷 run、噴射戰機 jet；`A3.def` 寫 `solo:1`） | 引擎 `vs/a3/`（`eng.js`、`game.js`、`m_*.js`）；試玩頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-24_A3/ ；設計表 `vs/2026-12-24_第一百五十次_50種3D遊戲_設計表.md`、檢驗表＋老師原文 `vs/2026-12-24_第一百五十次_3D對戰_計畫.md`。量測 `PART=q｜g｜t VP=0～2 node listen/2026-12-24_A3/_verify.js`。**老師說「同意」才換進正式的左右對戰** |
 
 ## 2026-12-24 第一百四十六次：⚔️ 多一區「🤖 從 CVC 到課本單字（頭 心 腳）」（三、四年級都有）
 `_more.js` `goTopics()`：`phgob` 結構基礎（找心、哪一種結構、注音換英文）、`phgoa` 結構進階（切成兩台、幾顆心、聽長的字）、`phgo3`／`phgo4` 課本單字。兩邊聽同一個字。切音節的錯選項只放「有一台沒有心」的切法（字典 hap·py 跟老師 ha·ppy 不同，不可以當錯的）。量測 `VSONLY=phgo node vs/_verify.js`。資料 ＝ `phonics/go.html`，先 `node phonics/_go_build.js` 再 `node vs/_build.js`。

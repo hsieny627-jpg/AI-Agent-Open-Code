@@ -9,7 +9,7 @@ var VSZH = (function () {
   /* 兩個字以上、合起來才是一個意思 */
   var P = { "don't be": '別', 'how old': '幾歲', 'years old': '歲', 'year old': '歲', 'living room': '客廳', 'dining room': '飯廳', 'good morning': '早安', 'good afternoon': '午安', 'thank you': '謝謝', 'help yourself': '自便', 'come in': '進來', 'trick or treat': '不給糖就搗蛋', 'magic tricks': '魔術', 'trick or treating': '要糖果', 'potato chips': '洋芋片', 'instant noodles': '泡麵', 'ice cream': '冰淇淋', 'video games': '電動', 'mobile games': '手遊', 'mario kart': '瑪利歐賽車', 'pokémon cards': '寶可夢卡', 'pokemon cards': '寶可夢卡', 'yo yo': '溜溜球', 'amusement park': '遊樂園' };
   var W = {}, add = function (t) { t.split('|').forEach(function (x) { var i = x.indexOf('='); W[x.slice(0, i)] = x.slice(i + 1); }); };
-  add('i=我|you=你|he=他|she=她|it=它|we=我們|they=他們|my=我的|your=你的|his=他的|her=她的|am=是|is=是|are=是|what=什麼|who=誰|where=哪裡|name=名字|in=在|not=不是|yes=是的|no=不|have=有|like=喜歡|likes=喜歡|can=會|please=請|hi=嗨|hello=哈囉|to=|which=哪一個|question=問題|tea=茶|time=時間');
+  add('oh=噢|i=我|you=你|he=他|she=她|it=它|we=我們|they=他們|my=我的|your=你的|his=他的|her=她的|am=是|is=是|are=是|what=什麼|who=誰|where=哪裡|name=名字|in=在|not=不是|yes=是的|no=不|have=有|like=喜歡|likes=喜歡|can=會|please=請|hi=嗨|hello=哈囉|to=|which=哪一個|question=問題|tea=茶|time=時間');
   add("don't=沒有|isn't=不是|aren't=不是|can't=不會|doesn't=沒有|let's=讓我們|how=如何|old=老的|years=年|year=年|this=這|him=他|go=去|play=玩|stay=待在|home=家|chat=聊天|ok=好|welcome=歡迎|help=幫忙|good=好|come=來|does=");
   add('bake=烤|collect=收集|listen=聽|whose=誰的|visit=去看|read=閱讀|ride=騎|speak=說|eat=吃|be=是|youtube=YouTube|switch=Switch|games=遊戲');
   add('kitchen=廚房|bathroom=浴室|bedroom=臥室|cat=貓|dog=狗|bird=鳥|fish=魚|rabbit=兔子|turtle=烏龜|pet=寵物|hamster=倉鼠');
@@ -33,12 +33,13 @@ var VSZH = (function () {
     if (k === 'the') return ROOM.test(n) ? '這間' : z !== undefined ? z : /^(piano|drums|guitar|park)$/.test(n) ? '' : '這';
     if (k === 'a' || k === 'an') return z || (n === 'fish' ? '一條' : ANI.test(n) ? '一隻' : MAN.test(n) ? '一位' : '一個');
     if (z !== undefined) return z.replace(/[。？！，]/g, '');
+    if (api.X && Object.prototype.hasOwnProperty.call(api.X, k)) return api.X[k];   /* 期末主題：題庫自己的逐字中文（加密，平板上才有）*/
     if (Object.prototype.hasOwnProperty.call(W, k)) return W[k];
     if (/s$/.test(k) && Object.prototype.hasOwnProperty.call(W, k.slice(0, -1))) return W[k.slice(0, -1)];   /* doctors ＝ doctor */
     var m = /^([a-z]+)'(m|s|re)$/.exec(k); if (m) { if (M[m[1]]) return M[m[1]] + BE[m[2]]; if (W[m[1]]) return W[m[1]] + BE[m[2]]; if (/^[A-Z]/.test(w)) return String(w).split(/['’]/)[0] + ' 是'; }
     return undefined; }
   var NAME = /^(Ken|Alan|Wendy|Mike|Emma|Amy|Leo|Mia|Max|Coco|Nina|Rosa|Olivia|Vivian|Brian|Simon|Tina|Ben|Lily|Ricky|Anna|Tom|Kate|Eric|Cindy|Jason|Peter|Helen|David|Jenny|Sam|Lucy|Andy|Judy|Kevin|Nick|Zoe|Ella|Jack|Ruby|Oscar|Ivy|Iris|Owen|Hana|Luke|Lisa)$/;
-  var SKIP = ['vask', 'vpic', 'vlsn', 'qic', 'vem'], hasC = function (e, L) { return e.classList && L.some(function (c) { return e.classList.contains(c); }); };
+  var SKIP = ['vask', 'vpic', 'vlsn', 'qic', 'vem', 'f2nm', 'f2pt', 'f2z', 'f2w'], hasC = function (e, L) { return e.classList && L.some(function (c) { return e.classList.contains(c); }); };
   var own_ = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
   /* 片語（collect Pokémon cards ＝ 收集 寶可夢卡）拆成一個字一個字；段數對不上 ＝ 不拆 */
   function split(G, z) { var R = [], Z = String(z).replace(/[。？！，]/g, '').split(/\s+/), i = 0; while (i < G.length) { var ph = i + 1 < G.length && nrm(G[i].w) + ' ' + nrm(G[i + 1].w), k = ph && own_(P, ph) ? 2 : 1; R.push([k, /^(to|the)$/.test(nrm(G[i].w)) ? '' : null]); i += k; }
@@ -61,7 +62,7 @@ var VSZH = (function () {
         for (var pass = 0; pass < 2 && !hit; pass++) { var z1 = undefined;
           if (pass) { if (T[i].bl) break; z1 = zhOf(T[i].w, T[i + 1] && !T[i + 1].bl && T[i + 1].w, M, !i || /[.?!]/.test(gap(T[i - 1], T[i]))); if (z1 !== undefined) break; }   /* 先查固定片語 ➜ 一個字一個字 ➜ 這一題自己的片語 */
           for (var len = 4; len > 1 && !hit; len--) { if (i + len > T.length) continue; var G = T.slice(i, i + len); if (G.every(function (x) { return x.bl; })) continue; var bad = false; for (var k = 1; k < len; k++) if (/[.?!,\u4e00-\u9fff]/.test(gap(G[k - 1], G[k]))) bad = true; if (bad) continue;
-            var ph = G.map(function (x) { return nrm(x.w); }).join(' '), mix = G.some(function (x) { return x.bl; }), z = own_(P, ph) ? (own_(M, ph) && M[ph] || P[ph]) : (pass || mix) && own_(M, ph) && M[ph] ? M[ph] : undefined; if (z !== undefined) { hit = [len, z]; var U = split(G, z); if (pass && !mix && U) hit = [len, z, U]; } } }
+            var ph = G.map(function (x) { return nrm(x.w); }).join(' '), mix = G.some(function (x) { return x.bl; }), z = own_(P, ph) ? (own_(M, ph) && M[ph] || P[ph]) : (pass || mix) && own_(M, ph) && M[ph] ? M[ph] : !mix && api.X && own_(api.X, ph) ? api.X[ph] : undefined; if (z !== undefined) { hit = [len, z]; var U = split(G, z); if (pass && !mix && U) hit = [len, z, U]; } } }
         if (!hit) { if (T[i].bl) { i++; continue; } var w = T[i].w, z2 = zhOf(w, T[i + 1] && !T[i + 1].bl && T[i + 1].w, M, !i || /[.?!]/.test(gap(T[i - 1], T[i])));
           if (z2 === undefined && (NAME.test(w) || (/^[A-Z][a-z]+$/.test(w) && i > 0 && !/[.?!]\s*$/.test(gap(T[i - 1], T[i]))))) z2 = w;   /* 句子中間大寫開頭、字典裡沒有的字 ＝ 人名 */
           if (z2 === undefined) { api.miss = w; return false; } hit = [1, z2]; }
