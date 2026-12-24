@@ -5,7 +5,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const path = require('path'); const ROOT = path.join(__dirname, '..'), E = []; let n = 0;
 const ok = (c, m) => { n++; if (!c) E.push(m); };
 const ONLY = process.env.PMONLY || '';
-const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAST = 1; window.__GROWFAST = 1; window.__VSREC = [];
+const INIT = (o) => { window.__NOENDLOCK = 1; /* 2026-12-25：結束鎖會讀一次 cr.json（只讀），跟 vs/_verify.js 一樣關掉 */ window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAST = 1; window.__GROWFAST = 1; window.__VSREC = [];
   Object.defineProperty(window, 'SCORE_URL', { get: () => 'https://script.test/exec', set: () => {}, configurable: true });
   HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 30); return Promise.resolve(); };
   window.__VSIDS = o.ids; o.ids.forEach(id => localStorage.setItem('score_last', '"' + id + '"')); localStorage.setItem('score_act', String(Date.now()));

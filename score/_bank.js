@@ -272,6 +272,9 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
   /* 2026-12-24 第一百四十六次：🤖 從 CVC 到 課本單字（phonics/go.html，代號 gl1 gl2 gw3 gw4）：第幾題 ＝ phonics/_go_ord.json 的 位置（只 可以 接 在 後面）*/
   const GOQ = require('../phonics/_go_ord.json').map(x => { const au = '../phonics/au/' + x[2] + '.mp3'; return { k: 'g', kn: '🤖 從 CVC 到 課本單字', q: '🔊 ' + x[0], o: [x[0], '（答錯）'], h: x[0] + '（' + x[1] + '）', ae: x[0], ag: [[x[0], x[1]]], az: x[1], au, al: au, say: x[0] }; });
   [3, 4].forEach(g => [['gl1', '結構 基礎（子＋母、子＋母＋子）'], ['gl2', '結構 進階（兩台 合體）'], ['gw3', '三年級 25 題 闖關'], ['gw4', '四年級 25 題 闖關']].forEach(k => put('g' + g + 'gm_ph-' + k[0], { name: '🔤 自然發音｜🤖 從 CVC 到 課本單字：' + k[1], qs: GOQ })));
+  /* 2026-12-25 第一百五十次：🎰 拼音拉霸機（phonics/map4.html，代號 h4e h4o h4a h4i h4u h4x h431…h444）：第幾題 ＝ phonics/heart/_bank.json 的位置（只可以接在後面）*/
+  { const H4 = require('../phonics/heart/_bank.json'), VN = { e: '第 1 個母音 e', o: '第 2 個母音 o', a: '第 3 個母音 a', i: '第 4 個母音 i', u: '第 5 個母音 u', all: '五個母音一起', v1: '拉霸機 1 換一個字母', v2: '拉霸機 2 看字會唸', v3: '拉霸機 3 聽音會拼' };
+    [3, 4].forEach(g => Object.keys(H4).forEach(id => put('g' + g + 'gm_ph-h4' + (id === 'all' ? 'x' : id.replace(/^g/, '')), { name: '🔤 自然發音｜🎰 拼音拉霸機：' + (VN[id] || (id[1] === '3' ? '三' : '四') + '年級第 ' + id[2] + ' 課'), qs: H4[id].map(q => { const o = Object.assign({}, q); delete o.key; return o; }) }))); }
   /* 2026-11-13 第四十九次：🧩 音標 密碼 拼字（bksp）、🏁 CVC 單字 25 題 闖關（c25：第幾題 ＝ ITEMS，課本 字 ＝ ITEMS 長度 ＋ 課本 順序）*/
 })();
 /* ⚔️ 左右 對戰（2026-11-14 第五十四次；⚡ 現場任務 set vs，平板 vs/index.html）：g年級gm_vs-q1；第幾題 ＝ vs/_data.js 的 BANK[年級]（只 可以 接 在 後面 加）

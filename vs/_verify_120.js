@@ -46,8 +46,8 @@ const next = async p => { const r = await p.evaluate(() => VS.st().r); await p.w
     /* ⚡ 真假 兩步 */
     ({ p, ctx } = await open(br, vp, 'tf')); let two = 0;
     for (let i = 0; i < 8 && two < 2; i++) { await ready(p); const has = await p.evaluate(() => !!document.querySelector('#h0 .vtf2'));
-      if (has) { two++; const g = two === 1; await p.evaluate(g => { const h = document.getElementById('h0'); h.querySelector('.vtf2').click();
-          const w = [...h.querySelectorAll('.vtw')]; (g ? w.find(x => x.classList.contains('bad')) : w.find(x => !x.classList.contains('bad'))).click(); }, g);
+      if (has) { two++; const g = await p.evaluate(g => { const h = document.getElementById('h0'); h.querySelector('.vtf2').click();   /* 只有一個字的句子（eleven）＝ 沒有別的字可以點 ➜ 一定點對 */
+          const w = [...h.querySelectorAll('.vtw')], nb = w.find(x => !x.classList.contains('bad')); if (!nb) g = true; (g ? w.find(x => x.classList.contains('bad')) : nb).click(); return g; }, two === 1);
         await ans(p, 1, true); await p.waitForFunction(() => VS.st().cur.rev && document.querySelector('#h0.fb'), null, { timeout: 10000 });
         ok(await p.evaluate(() => document.getElementById('h0').classList.contains('good')) === g, tag + ' 真假 兩步 對錯 不對 ' + g); }
       else { await ans(p, 0, true); await ans(p, 1, true); await p.waitForFunction(() => VS.st().cur.rev, null, { timeout: 10000 }); }

@@ -23,6 +23,7 @@ const PAGES = [
   ['第三課〔基本〕主題 1', 'g3l3/b1/index.html', '0304', { set: 'l3b', pk: '1', sp: 'a' }],
   ['🏁 CVC 25 題', 'phonics/games.html', '0304', { set: 'c25' }],
   ['🗺️ 拼音 地圖 遊戲', 'phonics/map.html', '0304', { set: 'pm', pk: 'srA' }],
+  ['🎰 拼音拉霸機', 'phonics/map4.html', '0304', { set: 'h4', pk: 'e' }],
   ['🤖 從 CVC 到 課本單字', 'phonics/go.html', '0304', { set: 'go', pk: 'g3' }],
   ['🧩 句子 的 秘密', 'review2/secret.html', '0402', { set: 'r2s', pk: '1' }],
   ['🏅 拼字 比賽 練習', 'spell/index.html', '0304', { set: 'spl', pk: '1', sm: 'ty' }],
@@ -62,7 +63,7 @@ function cr(t, o, extra) { return Object.assign({ on: 1, t, d: 10 * 60000, left:
         await p.evaluate(() => { const a = new Audio(); a.play(); });
         if (sc === '結束' || sc === '重新 整理' || sc === '離開 再 進來') dset('rooms/' + room + '/cr/on', 0);
         else if (sc === '時間 到') { dset('rooms/' + room + '/cr/fin', 1); dset('rooms/' + room + '/cr/left', 0); }
-        else { OFFLINE = true; }
+        else { /* 平板 先 讀到 這一場 才 斷線（電腦 很 忙 的 時候 網頁 打開 比較 慢）*/ await p.waitForFunction(() => window.XEND && XEND.st() && XEND.st().t, null, { timeout: 15000, polling: 100 }).catch(() => {}); OFFLINE = true; }
         await p.waitForTimeout(sc === '斷線 中 時間 到' ? 9500 : 3200);
         if (sc === '重新 整理') { await p.reload(); await p.waitForTimeout(2600); }
         if (sc === '離開 再 進來') { await p.goto(HTTP + '/live/index.html').catch(() => {}); await p.waitForTimeout(600); await p.goto(url); await p.waitForTimeout(2600); }

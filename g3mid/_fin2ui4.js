@@ -8,7 +8,8 @@
  * 四年級 的 班 用 同 一頁（g3mid/index.html?live=04班）；題目、圖、字典、每 大題 幾 題 全部 在 加密 題庫 fin2enc4.js，這 個 檔 沒有 題目。素面版：遊戲 外殼 等 老師 選。 */
 const JS = function () {
   /* 🔤 聽 3 個 字：跟 🔢 排 順序 同 一套（字卡 取代 圖）*/
-  REN.n3 = REN.nd; FB.n3 = FB.nd;
+  REN.n3 = REN.nd; FB.n3 = function (q, p) { var o = FB.nd(q, p), g = p || null;
+    o.efb = function () { return EFB.row({ L: q.ln.map(function (l, i) { var w = l.say.map(function (s) { return s[1]; }).join(' '), A = NW[l.t] || NW[w] || ['', ''], y = null; if (g) q.ln.forEach(function (z, j) { if (g[j] === i + 1) y = z; }); return { w: w, zh: A[0], ic: A[1], ok: !!g && g[i] === i + 1, you: y ? (y.t || y.say.map(function (s) { return s[1]; }).join(' ')) : '' }; }), sl: q.ln.map(function (l) { return l.say[0]; }) }); }; return o; };
 
   /* 👀 看 字＋聽 字（唸 2 次；題目 畫面 沒有 單字 圖）*/
   REN.nw = function (q, st) { $('#how').textContent = ''; var my = QID, w = H('div', 'n4w'), sp;
@@ -19,7 +20,8 @@ const JS = function () {
     [['same', '⭕', 'Same'], ['diff', '❌', 'Different']].forEach(function (x) { var b = H('button', 'gsk ' + x[0], '<b>' + x[1] + '</b><span>' + x[2] + '</span>'); b.onclick = function () { if (BUSY) return; if (x[0] === q.o[0]) { b.classList.add('ok'); good(b); } else { b.classList.add('no'); R.pick = x[0]; miss(x[0]); } }; O.appendChild(b); }); st.appendChild(O);
     setTimeout(function () { if (R.q !== q || my !== QID) return; tPause(); say(function () { setTimeout(function () { if (my === QID) say(function () { if (R.q === q && !BUSY) tGo(); }); }, 700); }); }, 400); };
   FB.nw = function (q, p) { var f = function (l, x, y) { return '<div class="n4f"><span class="n4l">' + l + '</span><span class="n4e">' + (NW[x] || ['', ''])[1] + '</span><b>' + x.split('').map(function (c, i) { return y && y[i] !== c ? '<u class="n2yy">' + c + '</u>' : c; }).join('') + '</b><i>' + esc((NW[x] || [''])[0]) + '</i></div>'; };
-    return { you: p ? (p === 'same' ? '⭕ Same' : '❌ Different') : '', body: '<div class="gsfb">' + f('👀 看到', q.w, q.same ? '' : q.a) + '<span class="gsx ' + (q.same ? 'y' : 'n') + '">' + (q.same ? '⭕ 一樣' : '❌ 不一樣') + '</span>' + f('🔊 聽到', q.a, q.same ? '' : q.w) + '</div>' + nErr(q),
+    return { efb: function () { var A = NW[q.w] || ['', ''], B = NW[q.a] || ['', '']; return EFB.two({ whole: 1, you: p, same: q.same, a: { w: q.w, zh: A[0], ic: A[1], tag: '👀 看到的字' }, b: { w: q.a, zh: B[0], ic: B[1], tag: '🔊 聽到的字' }, sl: [['', q.w], ['', q.a]], late: p == null }); },
+      you: p ? (p === 'same' ? '⭕ Same' : '❌ Different') : '', body: '<div class="gsfb">' + f('👀 看到', q.w, q.same ? '' : q.a) + '<span class="gsx ' + (q.same ? 'y' : 'n') + '">' + (q.same ? '⭕ 一樣' : '❌ 不一樣') + '</span>' + f('🔊 聽到', q.a, q.same ? '' : q.w) + '</div>' + (p == null ? '' : nErr(q)),
       say: q.a, sl: q.same ? [['', q.w]] : [['', q.w], ['', q.a]], show: q.same ? q.w : q.w + ' ／ ' + q.a, nokw: 1, no3: 1 }; };
 
   /* ✍️ 聽 字 ➜ 寫 第一個 字母（小寫）；上面 的 提示 字母 ＝ 題庫 NL.E.hl */
@@ -30,8 +32,8 @@ const JS = function () {
       setTimeout(function () { if (R.q !== q || my !== QID) return; tPause(); sayList(SL, function () { if (R.q === q && !BUSY) tGo(); }); }, 350); });
     WOK = function (q2, L) { good(L); }; };
   FB.nx = function (q, p) { var o = fbWrite(q), A = NW[q.w] || ['', ''];
-    o.body = '<div class="n4x"><div class="ltr" id="ltr"></div><div class="n4f"><span class="n4e">' + A[1] + '</span><b><u class="n2yy">' + esc(q.w[0]) + '</u>' + esc(q.w.slice(1)) + '</b><i>' + esc(A[0]) + '</i></div></div>' + nErr(q);
-    o.after = function () { var l = $('#ltr'); if (!l) return; var big = Math.round(Math.min(innerHeight * .2, 200)), f = H('div', 'ltf', '<span>✅ 小寫 <b>' + esc(q.want) + '</b></span>'); f.appendChild(letterCanvas(q.want, big, '#0A5E2D', 1)); l.appendChild(f);
+    o.body = '<div class="n4x"><div class="ltr" id="ltr"></div><div class="n4f"><span class="n4e">' + A[1] + '</span><b><u class="n2yy">' + esc(q.w[0]) + '</u>' + esc(q.w.slice(1)) + '</b><i>' + esc(A[0]) + '</i></div></div>' + (p == null ? '' : nErr(q)); o.efb = function () { return efHand(q, p, q.w, A[0], A[1], ['', q.w]); };
+    o.after = function (rt) { var l = (rt || document).querySelector('#ltr'); if (!l) return; var big = Math.round(Math.min(innerHeight * .2, 200)), f = H('div', 'ltf', '<span>✅ 小寫 <b>' + esc(q.want) + '</b></span>'); f.appendChild(letterCanvas(q.want, big, '#0A5E2D', 1)); l.appendChild(f);
       var ln = R.lastLn && !R.lastLn.ok ? R.lastLn : null, m = $('#mysk'); if (m && ln && R.lastSk) m.appendChild(skCanvas(R.lastSk, Math.round(Math.min(innerHeight * .13, 130)), ln)); };
     o.say = q.w; o.sl = [['', q.w]]; o.show = q.w; o.nokw = 1; o.no3 = 1; return o; };
 

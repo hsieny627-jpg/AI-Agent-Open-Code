@@ -14,7 +14,8 @@ function saySync(){$$('.hsay').forEach(function(x){x.textContent=sayTx();x.class
 var H={pw:'',g:4,qg:4,cls:'',game:'classic',sets:{},n:5,int:1,ch:1,x15:0,say:(function(){try{return localStorage.getItem('lv_say')==='0'?0:1}catch(e){return 1}})(),code:'',Q:[],qi:-1,P:{},seen:{},pl:{},tot:{},okc:{},st:{},best:{},fxc:{},okq:{},gs:{},tm:null,A:{},xt:{},rw:{},done:false,log:[],prv:{},phase:'',m:{},ver:0,stops:[]};
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function scr(id){try{saySync()}catch(e){}if(id!=='hend'&&typeof AWD!=='undefined'){var ce=document.getElementById('cerst');if(ce&&ce._aw)AWD.stop(ce)}$$('.scr').forEach(function(x){x.hidden=x.id!==id});H.scr=id;document.body.setAttribute('data-scr',id);var t=$('#hstp');if(t)t.hidden=id==='hpw'||id==='hset'||id==='hlob';if(id==='hpw'||id==='hset')hqr(false)}
+function scr(id){try{saySync()}catch(e){}if(id!=='hend'&&typeof AWD!=='undefined'){var ce=document.getElementById('cerst');if(ce&&ce._aw)AWD.stop(ce)}$$('.scr').forEach(function(x){x.hidden=x.id!==id});if(id==='hcrr'&&H.scr!==id)try{window.scrollTo(0,0)}catch(e){}   /* 開始任務 ＝ 從最上面看（時間、排行榜），不用自己往上捲 */
+  H.scr=id;document.body.setAttribute('data-scr',id);var t=$('#hstp');if(t)t.hidden=id==='hpw'||id==='hset'||id==='hlob';if(id==='hpw'||id==='hset')hqr(false)}
 function post(o){var u=String(window.SCORE_URL||'').trim();if(!u)return Promise.reject(new Error('nourl'));return fetch(u,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json()})}
 function seatOf(id){return +String(id).slice(3)}
 /* 2026-11-03 第四十二次 第 4 點（老師）：排行榜、頒獎 典禮 寫 班級 號碼＋中文 全名（40203 高天宇）。名單 ＝ 伺服器 {a:'pw'} 的 roster（要 老師 密碼）；
@@ -396,7 +397,7 @@ function give(){var b=$('#give'),m=$('#gm');if(H.done){m.textContent='✅ 已經
 /* 結束 這一場：清掉 遊戲（留著 p：學生 還 登入 著，下一場 直接 進來）*/
 function closeGame(){LV.stopSay();stopAll();if(H.code)LDB.must('PATCH',R(),{m:null,v:Date.now(),a:null,rw:null,xt:null,ch:null},6).then(function(){location.reload()});else location.reload()}
 /* 2026-11-01 第三十八次 第 9 點：老師 一鍵 複製 學生 作答 任務 的 網址（期中複習 進行 中 ＝ 直接 到 那個 任務：g3mid／midterm ?live=0班；其他 ＝ 現場任務 頁）*/
-function taskURL(){try{if(typeof CRS!=='undefined'&&CRS.cfg&&H.code){if(CRS.cfg.set==='vs')return new URL('../vs/index.html?live='+H.code,location.href).href;return new URL('../'+(String(H.cls).charAt(0)==='4'&&CRS.cfg.set!=='g25'&&CRS.cfg.set!=='az'?'midterm':'g3mid')+'/index.html?live='+H.code,location.href).href}}catch(e){}return stuURL()}
+function taskURL(){try{if(typeof CRS!=='undefined'&&CRS.cfg&&H.code)return new URL('../'+LVPAGE(CRS.cfg.set,H.code,CRS.cfg.pk)+'?live='+H.code,location.href).href}catch(e){}return stuURL()}
 function copyURL(b){var u=taskURL(),t0=b.textContent,ok=function(){b.textContent='✅ 複製 好了';setTimeout(function(){b.textContent=t0},2000)};
   try{navigator.clipboard.writeText(u).then(ok,function(){fb()})}catch(e){fb()}
   function fb(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}}

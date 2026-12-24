@@ -65,7 +65,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vp{display:flex;align-items:center;gap:10px;font-size:clamp(15px,2.1vw,22px);min-width:0}.vp b{white-space:nowrap}.vp span{background:rgba(0,0,0,.35);border-radius:999px;padding:2px 10px;white-space:nowrap}
 #vp1{justify-content:flex-end}
 .vgoal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff;border:4px solid #ffd54f;border-radius:24px;padding:22px 34px;text-align:center;box-shadow:0 0 40px rgba(255,213,79,.7);animation:vgoal .45s ease-out;pointer-events:none}.vgoal b{display:block;font-size:clamp(28px,5vw,52px);color:#ffd54f}.vgoal span{display:block;font-size:clamp(18px,2.8vw,28px);margin-top:8px;line-height:1.4}@keyframes vgoal{from{transform:translate(-50%,-50%) scale(.4);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
-.vmid{display:flex;flex-direction:column;align-items:center;line-height:1.1}.vmid #vrnd{font-size:clamp(16px,2.2vw,24px);color:var(--gold)}.vmid #vmode{font-size:clamp(11px,1.3vw,14px);opacity:.8}
+.vmid{display:flex;flex-direction:column;align-items:center;line-height:1.1}.vmid #vrnd{font-size:clamp(16px,2.2vw,24px);color:var(--gold)}.vmid{min-width:0;flex:0 1 auto;max-width:44vw}.vmid #vmode{font-size:clamp(11px,1.3vw,14px);opacity:.8;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vtop .vp{flex:0 0 auto}
 #vsplit{position:fixed;left:0;right:0;bottom:0;top:clamp(54px,8vh,74px);display:grid;grid-template-columns:1fr 1fr}
 #vsplit:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:linear-gradient(var(--l),var(--gold),var(--r));box-shadow:0 0 18px rgba(255,210,74,.6)}
 .vh{position:relative;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);padding:clamp(10px,1.6vh,18px) clamp(10px,1.8vw,22px) clamp(12px,2vh,22px);overflow:hidden}
@@ -76,6 +76,8 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vcue{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:22px;padding:clamp(6px,1vh,12px)}
 .vce{font-size:clamp(52px,9vh,96px);line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}.vct{font-size:clamp(30px,5.4vh,60px);color:var(--gold);background:rgba(0,0,0,.35);border-radius:16px;padding:0 16px}
 .vq{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(8px,1.4vh,14px) 14px;text-align:center;font-size:clamp(26px,4.6vh,46px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.vrcr{align-self:center;display:flex;align-items:center;gap:12px}.vzh{min-width:84px;min-height:52px;border-radius:14px;border:3px solid #fff;background:#4A42A0;color:#fff;font-size:clamp(20px,2.6vh,28px);font-weight:900;white-space:nowrap}.vzh.on{background:#FFD24A;color:#1B1036}
+.vzw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top}.vzw b{font-weight:inherit}.vzw small{display:none;font-family:system-ui,"PingFang TC",sans-serif;font-size:max(20px,.52em);line-height:1.25;font-weight:800;color:#5B4BB7;white-space:nowrap}.vct .vzw small{color:#FFE9A8}.zhon .vzw{margin:0 .1em}.zhon .vzw small{display:block}
 .vq u{text-decoration:none;border-bottom:4px solid #7C5CFF;display:inline-block;min-width:3em}
 .vo{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.3vh,14px);min-height:0}
 .vb{position:relative;min-height:72px;border:0;border-radius:18px;color:#fff;font-size:clamp(20px,3.4vh,36px);padding:8px 10px 8px 44px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer;touch-action:manipulation;transition:transform .08s,opacity .2s}
@@ -2358,6 +2360,13 @@ var LDB=(function(){
  * ① XLV.intro(done)：第一次 進來 先 看 一頁 秒懂 步驟 動畫（一個人／兩個人 怎麼 做），看完〔✅ 我 懂了〕才 能 按
  * ② XLV.cfg(v)：每一次 讀到 rooms/0班/cr 就 呼叫：v.left ＝ 老師 大螢幕 算 的 還剩 幾毫秒 ➜ 平板 上面 大大 的 ⏱ 倒數；v.fin ＝ 時間 到 ➜ xForce()＋「⏰ 時間 到」
  * ③ XLV.prog(room, t, id, o)：crp/5碼 ＝ {n 答了 幾題, ok 對 幾題, s 分數, p 兩人 一台 的 另一個 人, g 現在 哪一關, t}（大螢幕 即時 排行榜 用） */
+/*WHERE*/
+/* 2026-12-25 第一百五十次（老師：一秒順利開啟任務）：哪一個任務（cr.set）在哪一個網頁 ＝ 只有這裡寫一次。
+   大螢幕〔複製網址〕（live/_host_rt.js taskURL）、學生等待頁自己跳（live/_stu_rt.js）、作答頁換任務（下面 XEND 的 jump）都用這一個；以後加新任務只要加一行。
+   以前的錯：平板停在一個任務的網頁，老師接著開另一種任務 ➜ 一直停在「等老師開始」；〔複製網址〕給的是三年級／四年級複習頁。 */
+function LVPAGE(set,room,pk){var g4=String(room||'').charAt(1)==='4',m={vs:'vs/index.html',c25:'phonics/games.html',go:'phonics/go.html',pm:'phonics/map.html',h4:'phonics/map4.html',l34:(g4?'g4l34':'g3l34')+'/index.html',l3b:'g3l3/b'+(+pk||1)+'/index.html',r2s:'review2/secret.html',spl:'spell/index.html'};
+  if(Object.prototype.hasOwnProperty.call(m,set))return m[set];if(set==='g25'||set==='az'||/^f2[a-er]$/.test(set||''))return 'g3mid/index.html';return (g4?'midterm':'g3mid')+'/index.html'}
+/*WHERE_END*/
 var XLV=(function(){
   var css='#xlvT{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:95;display:none;align-items:center;gap:10px;padding:6px 24px;border-radius:999px;background:#151B3A;border:3px solid #7C5CFF;color:#fff;font:700 clamp(28px,4.4vh,44px)/1.2 system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.45)}'+
     '#xlvT.on{display:flex}#xlvT.lo{border-color:#FF5A5A;background:#3A1010;animation:xlvP 1s infinite}#xlvT small{font-size:.55em;color:#C9CFFF}'+
@@ -2441,6 +2450,10 @@ var XEND=(function(){
   function addCss(){if(document.getElementById('xendS'))return;var s=document.createElement('style');s.id='xendS';s.textContent=css;(document.head||document.documentElement).appendChild(s)}
   function root(){var p=location.pathname,i=p.search(/\/(g3mid|midterm|vs|g3l34|g4l34|g3l3|g4l3|phonics|review2|spell|lesson|dream|live)\//);return i<0?'../':p.slice(0,i+1)}
   function home(){location.href=root()+'live/index.html'}
+  /* 老師開了別的任務，這一頁不是那個任務的網頁 ＝ 已經答的先送出，自己跳過去（量測 live/_verify_jump.js）*/
+  var JP=0;function here(){var r=root(),p=location.pathname;if(r==='../')return '';p=p.slice(r.length);return /\.html$/.test(p)?p:p.replace(/\/?$/,'/')+'index.html'}
+  function jump(v){var h=here(),to;if(JP)return 1;if(!v.set||typeof LVPAGE!=='function'||Date.now()-(+v.t||0)>4*36e5||!/^(g3mid|midterm|vs|spell|g3l34|g4l34)\/index\.html$|^g3l3\/b\d\/index\.html$|^phonics\/(games|go|map|map4)\.html$|^review2\/secret\.html$/.test(h))return 0;to=LVPAGE(v.set,room,v.pk);if(to===h)return 0;
+    JP=1;var f=0;try{f=!LOCK&&window.xForce?window.xForce():0}catch(e){}setTimeout(function(){location.replace(root()+to+'?live='+room)},f?900:60);return 1}
   function draw(){if(!LOCK||!document.body)return;addCss();var o=document.getElementById('xendL');
     var h='<div class="x1">'+(why==='time'?'⏰':'⏹')+'</div><div class="x2">'+(why==='time'?'時間 到！':'老師 結束 了')+'</div><div class="x3"><b>👀</b> 請 看 大螢幕</div><div class="x4">📝 你 已經 答 的 題目 都 送 出 去 了</div>'+(why==='end'?'<button type="button" id="xendH">⬅ 回 現場任務</button>':'');
     if(!o){o=document.createElement('div');o.id='xendL';o.setAttribute('role','alertdialog')}
@@ -2460,7 +2473,7 @@ var XEND=(function(){
     n.classList.toggle('on',s>=1&&!LOCK);p.classList.toggle('on',s>=2&&!LOCK);var was=PAUSE;PAUSE=s>=2&&!LOCK?1:0;if(PAUSE&&!was)hush();if(!PAUSE&&was)wake()}
   function num(x){return typeof x==='number'&&isFinite(x)}
   function seen(v){if(v&&typeof v==='object'&&!num(v.t)&&(v.on===true||v.t===true))return;ok0=1;okT=Date.now();setNet(0);wrapLDB();
-    if(v&&v.on){if(LOCK&&v.t&&v.t!==T)unlock();
+    if(v&&v.on){if(jump(v))return;if(LOCK&&v.t&&v.t!==T)unlock();
       if(v.t&&v.t!==T){T=v.t;DL=0;did=0;SET=v.set||''}
       if(v.d){var l=num(v.left)?v.left:+v.d;   /* 沒有 left ＝ 從 現在 起 算 一整場（平板 的 時鐘 不準 也 不會 提早 鎖）*/
         if(num(v.left)){if(Math.abs((Date.now()+l)-DL)>3000||!DL)DL=Date.now()+l}else if(!DL)DL=Date.now()+l}
@@ -2668,6 +2681,58 @@ var L3=(function(){var S=null,T=0,WD=0,NEED=3,GUARD=0;
    return {left:left}}
  return {run:run,stop:stop,tap:tap,_s:function(){return S}}})();
 
+/* vs/_zh150.js — 2026-12-25 第一百五十次 第 10 點（老師 2026-12-24）：
+ * 「左右對戰：最下方，類似題再次作答。請您增加切換按鈕，按下去之後，題目的每一個英文單字正下方呈現中文意思。目的是幫助低成就學生、沒有把握的學生…」
+ * ➜ 🔁 再挑戰（剛剛錯的句型）、🔁 上次錯的類似題 ＝ 多一顆〔中文〕：按了，題目裡每一個英文字的正下方出現中文；再按一次收起來；按過就記得（同一個學生、同一場）。
+ * 中文先用這一題自己的逐字中文（ag／gl，老師審過的），題目裡多出來的字才查下面兩張表（只放意思固定的字）。
+ * 🔒 有一個字查不到 ➜ 不放按鈕（不可以有的字有中文、有的字沒有）；選項本來就是中文的題目也不放（按了 ＝ 直接看到答案）；短文太長（超過 14 個字）不放。
+ * 只用 iOS 14 看得懂的寫法。 */
+var VSZH = (function () {
+  /* 兩個字以上、合起來才是一個意思 */
+  var P = { 'how old': '幾歲', 'years old': '歲', 'year old': '歲', 'living room': '客廳', 'dining room': '飯廳', 'good morning': '早安', 'good afternoon': '午安', 'thank you': '謝謝', 'help yourself': '自便', 'come in': '進來', 'trick or treat': '不給糖就搗蛋', 'magic tricks': '魔術', 'video games': '電動', 'mobile games': '手遊', 'mario kart': '瑪利歐賽車', 'pokémon cards': '寶可夢卡', 'amusement park': '遊樂園' };
+  var W = {}, add = function (t) { t.split('|').forEach(function (x) { var i = x.indexOf('='); W[x.slice(0, i)] = x.slice(i + 1); }); };
+  add('i=我|you=你|he=他|she=她|it=它|we=我們|they=他們|my=我的|your=你的|his=他的|her=她的|am=是|is=是|are=是|what=什麼|who=誰|where=哪裡|name=名字|in=在|not=不是|yes=是的|no=不|have=有|like=喜歡|likes=喜歡|can=會|please=請|hi=嗨|hello=哈囉|to=|which=哪一個|question=問題|tea=茶|time=時間');
+  add("don't=沒有|isn't=不是|aren't=不是|can't=不會");
+  add('kitchen=廚房|bathroom=浴室|bedroom=臥室|cat=貓|dog=狗|bird=鳥|fish=魚|rabbit=兔子|turtle=烏龜|pet=寵物|hamster=倉鼠');
+  add('mom=媽媽|mother=媽媽|dad=爸爸|father=爸爸|brother=哥哥|sister=姊姊|grandma=奶奶|grandmother=奶奶|grandpa=爺爺|grandfather=爺爺|uncle=叔叔|aunt=阿姨|nephew=姪子|niece=姪女');
+  add('doctor=醫生|nurse=護理師|teacher=老師|cook=廚師|farmer=農夫|student=學生|tall=高的|short=矮的|strong=強壯的|thin=瘦的|tired=疲累的|angry=生氣的|happy=快樂的|sad=難過的');
+  /* Review 1（喜歡做的事）*/
+  add('basketball=籃球|badminton=羽毛球|soccer=足球|baseball=棒球|dodgeball=躲避球|bike=腳踏車|camping=露營|piano=鋼琴|drums=鼓|guitar=吉他|taekwondo=跆拳道|english=英文|crafts=手工藝|outside=外面|tag=鬼抓人|videos=影片|tv=電視|minecraft=當個創世神|roblox=機器磚塊|beyblade=戰鬥陀螺|music=音樂|comics=漫畫|snacks=點心|toys=玩具|shopping=買東西|cakes=蛋糕|stickers=貼紙|code=程式|lego=樂高|grandparents=爺爺奶奶|friends=朋友|park=公園|with=和');
+  add('one=一|two=二|three=三|four=四|five=五|six=六|seven=七|eight=八|nine=九|ten=十|eleven=十一|twelve=十二');
+  var BE = { m: '是', s: '是', re: '是' }, ANI = /^(cat|dog|bird|rabbit|turtle|pet|hamster)$/, MAN = /^(doctor|nurse|teacher|cook|farmer|student)$/, ROOM = /^(kitchen|bathroom|bedroom|living|dining)$/;
+  var nrm = function (t) { return String(t).replace(/’/g, "'").toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9'é]+$/g, ''); };
+  /* 這一題自己的逐字中文：單字、片語、縮寫合起來（He ＋ ’s ＝ He’s 他是）*/
+  function own(q) { var M = {}, L = q.gl ? [].concat.apply([], q.gl.map(function (l) { return l.t; })) : q.ag || [];
+    for (var i = 0; i < L.length; i++) { var a = L[i]; if (!a || !a[0] || !/[A-Za-z]/.test(a[0])) continue; var w = String(a[0]), z = String(a[1] || ''); M[nrm(w)] = z;
+      for (var j = i + 1; j < L.length && L[j] && /^['’]/.test(String(L[j][0] || '')); j++) { w += L[j][0]; z += L[j][1] || ''; M[nrm(w)] = z; } }
+    return M; }
+  /* 一個字的中文；undefined ＝ 查不到 */
+  function zhOf(w, nx, M) { var k = nrm(w), n = nrm(nx || ''), z = Object.prototype.hasOwnProperty.call(M, k) && (M[k] || k === 'to' || k === 'the' || k === 'with') ? M[k] : undefined;
+    if (k === 'do' && /^(you|they|we)$/.test(n)) return '嗎';   /* 問句開頭的 Do（Yes, I do. 的 do ＝ 有）*/
+    if (k === 'the') return ROOM.test(n) ? '這間' : z !== undefined ? z : /^(piano|drums|guitar|park)$/.test(n) ? '' : '這';
+    if (k === 'a' || k === 'an') return z || (n === 'fish' ? '一條' : ANI.test(n) ? '一隻' : MAN.test(n) ? '一位' : '一個');
+    if (z !== undefined) return z.replace(/[。？！，]/g, '');
+    if (Object.prototype.hasOwnProperty.call(W, k)) return W[k];
+    var m = /^([a-z]+)'(m|s|re)$/.exec(k); if (m) { if (M[m[1]]) return M[m[1]] + BE[m[2]]; if (W[m[1]]) return W[m[1]] + BE[m[2]]; if (/^[A-Z]/.test(w)) return String(w).split(/['’]/)[0] + ' 是'; }
+    return undefined; }
+  var NAME = /^(Ken|Alan|Wendy|Mike|Emma|Amy|Leo|Mia|Max|Coco|Nina|Rosa|Olivia|Vivian|Brian|Simon|Tina|Ben|Lily|Ricky|Anna|Tom|Kate|Eric|Cindy|Jason|Peter|Helen|David|Jenny|Sam|Lucy|Andy|Judy|Kevin|Nick|Zoe|Ella|Jack|Ruby|Oscar|Ivy|Iris|Owen|Hana|Luke|Lisa)$/;
+  /* 把 hs（一個或好幾個元素：上面的提示句、題目）裡的英文字包成〔字／中文〕兩層（中文先藏著）；回傳 false ＝ 有字查不到，什麼都不改 */
+  function mark(hs, q) { hs = [].concat(hs).filter(Boolean); if (hs.some(function (h) { return /哪一個 字 錯/.test(h.textContent); })) return false;   /* 找錯字的題目：句子本來就有錯的英文，不放 */
+    var M = own(q), T = [], n = 0, bad = false;
+    var walk = function (e) { for (var c = e.firstChild; c; c = c.nextSibling) { if (c.nodeType === 3) T.push(c); else if (c.nodeType === 1 && !/^(svg|small|button)$/i.test(c.tagName) && !(c.classList && (c.classList.contains('vask') || c.classList.contains('vpic') || c.classList.contains('vlsn') || c.classList.contains('qic') || c.classList.contains('vem')))) walk(c); } }; hs.forEach(walk);
+    var out = []; T.forEach(function (t) { var s = t.nodeValue; if (!/[A-Za-z]/.test(s) || /^\s*[AB]\s*$/.test(s)) return;
+      var tk = [], re = /[A-Za-z][A-Za-zé’']*/g, m; while ((m = re.exec(s))) tk.push([m[0], m.index, m.index + m[0].length]);
+      var cs = [], i = 0; while (i < tk.length) { var hit = null; for (var len = 4; len > 1 && !hit; len--) { if (i + len > tk.length) continue; var g = tk.slice(i, i + len), ph = g.map(function (x) { return nrm(x[0]); }).join(' '), gap = s.slice(g[0][1], g[len - 1][2]); if (/[.?!,]/.test(gap)) continue; var z = Object.prototype.hasOwnProperty.call(M, ph) && M[ph] ? M[ph] : P[ph]; if (z !== undefined) hit = [len, z.replace(/[。？！，]/g, '')]; }
+        if (!hit) { var zz = zhOf(tk[i][0], tk[i + 1] && tk[i + 1][0], M); if (zz === undefined && (NAME.test(tk[i][0]) || (/^[A-Z][a-z]+$/.test(tk[i][0]) && i > 0 && !/[.?!]\s*$/.test(s.slice(0, tk[i][1]))))) zz = tk[i][0];   /* 句子中間大寫開頭、字典裡沒有的字 ＝ 人名 */ if (zz === undefined) { bad = true; return; } hit = [1, zz]; }
+        var a = tk[i][1], b = tk[i + hit[0] - 1][2], pu = /^[.,?!]+/.exec(s.slice(b)); if (pu) b += pu[0].length; cs.push([a, b, hit[1]]); n += hit[0]; i += hit[0]; }
+      out.push([t, s, cs]); });
+    if (bad || n < 2 || n > 14) return false;
+    out.forEach(function (o) { var f = document.createDocumentFragment(), p = 0; o[2].forEach(function (c) { if (c[0] > p) f.appendChild(document.createTextNode(o[1].slice(p, c[0]))); var w = document.createElement('span'), b = document.createElement('b'), z = document.createElement('small'); w.className = 'vzw'; b.textContent = o[1].slice(c[0], c[1]); z.textContent = c[2] || '\u00a0'; z.className = 'keepsp'; w.appendChild(b); w.appendChild(z); f.appendChild(w); p = c[1]; });
+      if (p < o[1].length) f.appendChild(document.createTextNode(o[1].slice(p))); o[0].parentNode.replaceChild(f, o[0]); });
+    return true; }
+  return { mark: mark, own: own, zh: zhOf };
+})();
+
 /* vs/_vs.js — ⚔️ 左右 對戰 平板（2026-11-14 第五十四次；規格 vs/CLAUDE.md）
  * 兩人 一台 iPad：左半 ＝ 坐 左邊 的 人、右半 ＝ 坐 右邊 的 人。一回合 兩邊 同時 出 題，兩個 人 都 答完（或 15 秒 到）才 一起 公布。
  * 模式（老師 大螢幕 選，rooms/0班/cr 的 vm）：e 戊 各自 闖關 PK（同 句型、只 換 一個 字、正確 答案 不一樣）／b 乙 同 一題 選項 位置 不同／c 丙 乙＋防抄（按了 只 顯示 🔒）。
@@ -2779,8 +2844,14 @@ var VS = (function () {
       (q.dg ? dgHTML(k, q) : c.pm ? pmHTML(k, q, c) : '<div class="vo' + (q.pk ? ' ' + q.pk : '') + '">' + c.ord.map(function (oi, j) { return '<button class="vb en" data-s="' + k + '" data-o="' + oi + '"><em>' + 'ABCD'.charAt(j) + '</em>' + (q.html ? q.o[oi] : esc(q.o[oi])) + '<i class="vlk">🔒</i></button>'; }).join('') + '</div>') +
       '<div class="vst" id="vst' + k + '">' + (q.dg ? '👆 拖 中文 方塊 到 英文 字 下面（放錯 了 可以 再 拖、可以 互相 交換）' : c.pm ? PMS[c.pm][2] : '👆 選 一個 答案') + '</div>';
     if (c.pm) h.classList.add('pm', 'pm-' + c.pm);
+    zhUI(k, q, c);
     if (q.dg) dgUI(k, q, c); else if (c.pm) pmUI(k, q, c);
   }
+  /* 2026-12-25 第一百五十次 第 10 點（老師）：🔁 類似題〔中文〕按鈕 ➜ 題目每一個英文字正下方出現中文（vs/_zh150.js；選項不放）*/
+  function zhUI(k, q, c) { if (!(c.rc || c.rd) || c.pm === 'train' || q.dg || q.hw || !window.VSZH) return; var h = $('#h' + k), v = h.querySelector('.vq'), r = h.querySelector('.vrc'), sd = S.side[k];
+    if (!v || !r || /[\u4e00-\u9fff]/.test(oText(q, 0)) || !VSZH.mark([h.querySelector('.vcue .vct'), v], q)) return;
+    var row = document.createElement('div'), b = document.createElement('button'); row.className = 'vrcr'; r.parentNode.insertBefore(row, r); row.appendChild(r); b.type = 'button'; b.className = 'vzh'; b.textContent = '中文'; row.appendChild(b);
+    var set = function () { h.classList.toggle('zhon', !!sd.zh); b.classList.toggle('on', !!sd.zh); }; set(); b.onclick = function (e) { e.stopPropagation(); sd.zh = !sd.zh; set(); }; }
   /* 2026-12-11 第一百零五次 D：✍️ 寫字 題（聽完 才 可以 寫；超出 格子 第一次 ＝ 再 寫 一次、不 算 錯）*/
   function hwUI(k, q, c) { var h = $('#h' + k), host = h.querySelector('.vhwh'), er = h.querySelector('.er'), go = h.querySelector('.go');
     var lock = function () { return !S || !S.cur || S.cur.wait || S.cur.rev || c.pick != null; };
@@ -3439,5 +3510,6 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; var b = t.closest('.wrz'); if (!b) return;
     e.stopPropagation(); e.preventDefault(); var g = b.parentNode, w = b.getAttribute('data-wrz'), z = g ? zhOf(g) : '';
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (er) { }
+    try { if (window.WPUNLOCK) WPUNLOCK(); } catch (er) { }   /* 第一百五十次：iPad 只有手指點的那一刻可以解鎖聲音，字典下載完就來不及了 */
     load(function () { if (window.WPOP) window.WPOP(w, z, ''); }); }, true);
 })("#miss .gls .gw,#fb .gls .gw,#fbx .gls .gw,#wf .gls .gw,#end .gls .gw,.w3 .w3c,.vgl .w,.miss .gls .gw,#wrv .gls .gw,.wrv .gls .gw",["sunset","catfish","bathtub","laptop","backpack","cobweb","giraffe","zebra","bear","dragon","dinosaur","squirrel","shark","whale","crab","snail","butterfly","oranges","grapes","tomatoes","pumpkins","nuts","rice","water","bread","kids","parks","stars","rain","snow","naps","walks","songs","kites","trees","walk","kick","hide","kiss","wink","bow","fetch","bark","roar","paint","count","fast","high","want","teach","sing","be","esports","cartoonist","astronaut","engineer","sick","people","teaching","making","baking","cake","doing","experiment","flying","spaceship","plane","building","robot","taking","care","of","on","field","classroom","stage","lab","space","sky","ryan","alex","zoe","kate","ivy","ella","nina","alan","animal","beyblade","beyblades","crossing","french","hi","kart","lego","minecraft","pocket","roblox","splatoon","switch","why","youtube","youtuber","amusement","art","aunt","badminton","bag","bake","baker","baseball","bat","bed","best","bike","bin","book","box","bubble","bug","build","but","cakes","camping","candy","cap","cards","chat","chef","chips","chocolate","class","classmate","code","cola","collect","cousin","crafts","cream","cup","curry","cut","dancer","daughter","designer","detective","dodgeball","dolls","donuts","dot","fin","fix","fox","fried","friend","friends","fries","fun","game","games","grandfather","grandmother","grandparents","gummies","ham","hamburgers","hat","hen","hug","husband","hut","ice","instant","jet","juice","kid","kite","leg","lip","listen","log","mad","magician","make","map","men","mix","mobile","mother","movie","mug","nap","nephew","net","niece","noodles","nut","often","outside","painter","pan","parent","pen","pet","photographer","photos","picture","pilot","pin","pizza","player","pot","potato","programmer","ramen","rat","recess","ride","rope","science","scientist","skateboard","smartphones","snacks","son","spaghetti","star","stay","stickers","stories","sun","sushi","tablets","take","tea","these","time","to","top","uncle","vet","video","videos","visit","watch","weather","web","wet","wife","win","with","year","zip","about","like","likes","and","red","blue","yellow","purple","orange","pink","black","brown","gray","gold","silver","balls","apples","yo-yos","carrots","bones","cookies","bananas","eggs","boxes","seeds","worms","cheese","milk","grass","read","draw","write","dance","swim","run","jump","fly","climb","hop","dig","talk","eat","eats","sleep","study","years","old","roll","play","puppy","kitten","parrot","goldfish","lizard","hedgehog","pony","snake","lucky","coco","max","lulu","bella","mimi","bobo","kiki","momo","sunny","oreo","tiger","penguin","koala","dolphin","unicorn","chick","piglet","lamb","guinea","strawberries","music","books","stuffed","animals","basketball","soccer","comics","tv","dogs","cats","socks","hugs","toys","flowers","leaves","watermelon","shoes","baths","peanuts","piano","drums","guitar","taekwondo","speak","english","magic","tricks","tag","skate","surf","ski","spin","wave","smile","clap","shake","hands","sit","i","you","it","we","they","at","home","am","is","are","my","your","his","her","'m","'re","'s","how","fine","ok","good","job","try","again","what","who","name","look","can","help","me","mike","owen","ken","amy","where","in","the","dad","mom","brother","sister","grandpa","grandma","wendy","emma","teddy","now","dining","do","don't","have","a","welcome","father","six","ten","student","singing","doctor","aren't","isn't","big","does","doesn't","reading","taiwan","this","pikachu","come","mickey","mouse","winnie","pooh","anpanman","barbie","harry","potter","hello","kitty","batman","spider","man","optimus","prime","talking","thinking","working","waiting","running","playing","sitting","walking","eating","garden","hallway","basement","yard","garage","school","hospital","airport","hotel","station","beach","store","restaurant","park","america","china","england","france","india","germany","japan","mexico","canada","italy","please","thank","living","room","know","ben","tom","sam","leo","lily","mia","anna","jack","lucy","emily","eric","grace","kevin","judy","peter","sally","seven","eight","nine","zero","one","two","three","four","five","eleven","twelve","cute","small","young","hungry","thirsty","sleepy","scared","excited","hot","cold","teacher","cook","farmer","singer","firefighter","police","officer","an","artist","dancing","drawing","cooking","swimming","sleeping","jumping","writing","drinking","laughing","helping","shopping","painting","cleaning","learning","studying","smiling","backyard","closet","attic","cellar","nursery","den","pantry","family","guest","laundry","playroom","library","market","farm","gym","mall","museum","pool","theater","zoo","bus","stop","supermarket","movies","bakery","stadium","bookstore","playground","dentist","convenience","night","egypt","israel","russia","vietnam","australia","spain","brazil","ireland","turkey","korea","philippines","greece","argentina","sweden","indonesia","thailand","singapore","new","zealand","naruto","lightning","mcqueen","bugs","bunny","spongebob","woody","simba","dora","pac","snoopy","elsa","mario","stitch","hamster","frog","duck","horse","pig","goat","sheep","cow","chicken","monkey","panda","lion","pharmacist","zookeeper","hairdresser","kindergarten","architect","coach","writer","lawyer","florist","flight","attendant","give","medicine","feed","hair","children","fight","fires","design","houses","pictures","sell","grow","vegetables","office","pharmacy","salon","city","courtroom","flower","shop","day","monster","came","our","didn't","any","rules","had","show","him","carpet","use","quiet","voice","supplies","went","tried","showed","throw","lunchroom","sat","table","used","loud","can't","too","was","confused","poor","wrote","for","different","places","tricky","keeps","us","safe","said","there","some","jar","boy","loved","very","much","ran","put","hand","into","grabbed","handful","just","then","realized","something","wrong","cannot","get","out","shouted","neck","little","great","fan","what's","asked","looked","took","wand","waved","around","began","quietly","becoming","louder","pull","still","stuck","oh","moaned","older","it's","easy","need","harder","pulled","as","hard","could","that","hurts","started","cry","would","walked","full","drop","dropped","next","won't","greedy","pe","handicus","outicus","shazam","merry","christmas","holidays","everyone","ho","love","peace","earth","joy","world","from","share","sharing","kind","wishing","may","all","wishes","true","warm","always","being","special","wonderful","sending","lots","better","kindness","gift","bright","laugh","work","listening","loving","caring","nice","clean","story","beautiful","cool","creative","card","colors","well","done","keep","up","makes","classmates","dear","finland","usa","uk","stocking","santa","claus","globe","golden","bell","bells","sleigh","snowman","gingerbread","house","candles","wreath","ornament","ornaments","glowing","planet","white","dove","drone","light","lights","hologram","giant","crystal","cane","snowflake","snowflakes","green","holly","ribbon","ribbons","pine","tree","heart","hearts","lantern","lanterns","cone","falling","sparkles","floating","fireworks","shooting","northern","swirl","rings","fireflies","speed","confetti","cat","dog","sad","not","yes","fish","thin","he","she","no","bedroom","bathroom","rabbit","kitchen","bird","turtle","strong","short","tall","tired","angry","happy","thick","think","thing","ball","fall","hall","ship","fork","corn","string","street","song","long","king","dish","wish","go","so","moon","food","math","path","catch","match","ring","when","girl","shirt","nurse","hurt","funny"],"../lesson/zyall.js");</script></body></html>

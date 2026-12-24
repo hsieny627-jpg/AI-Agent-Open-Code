@@ -1,5 +1,8 @@
 # 📝 四年級 期中複習（midterm/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-25 第一百五十次 第 9 點（先讀）：聽力〔字首音〕答錯頁簡化
+字首音氣球 `m1`、聲音雙胞胎 `m2`、單字神射手 `m5`（數字題不改）的答錯頁 ＝ 只剩「✖ 你選的、✔ 正確、那個字」。共用 `g3mid/_earfb.js`（`EFB`），這裡接在 `_build.js` 的 `efOf()`、`miss()`、`finX()`。規格和量測 `node g3mid/_verify_150e.js` 看 `g3mid/CLAUDE.md` 最上面。
+
 ## 2026-12-18 第一百二十七次：四年級 fin.html／tfin.html／t25.html 打開不是 25 題闖關 ➜ 修好
 - 原因：`_build.js` 把旗子（`HOME25`／`FIN25`）塞在「最後一個 `<script>`」前面；後來主程式後面多了〔🔍〕的程式（`_wrongzoom.inject`）➜ 旗子跑到主程式後面 ＝ 沒作用。⚡ 現場任務（`index.html?live=`）沒壞。從哪一次開始壞沒有確認。
 - 現在：旗子放在主程式（`hub();crInit();` 那一段）前面；找不到位置 ＝ build 失敗。量測 `node g3mid/_verify_83.js` 65 項 0 失敗、`G=zz node midterm/_verify.js` 2150 項 0 失敗。

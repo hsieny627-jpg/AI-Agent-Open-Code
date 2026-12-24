@@ -109,8 +109,14 @@ var VS = (function () {
       (q.dg ? dgHTML(k, q) : c.pm ? pmHTML(k, q, c) : '<div class="vo' + (q.pk ? ' ' + q.pk : '') + '">' + c.ord.map(function (oi, j) { return '<button class="vb en" data-s="' + k + '" data-o="' + oi + '"><em>' + 'ABCD'.charAt(j) + '</em>' + (q.html ? q.o[oi] : esc(q.o[oi])) + '<i class="vlk">🔒</i></button>'; }).join('') + '</div>') +
       '<div class="vst" id="vst' + k + '">' + (q.dg ? '👆 拖 中文 方塊 到 英文 字 下面（放錯 了 可以 再 拖、可以 互相 交換）' : c.pm ? PMS[c.pm][2] : '👆 選 一個 答案') + '</div>';
     if (c.pm) h.classList.add('pm', 'pm-' + c.pm);
+    zhUI(k, q, c);
     if (q.dg) dgUI(k, q, c); else if (c.pm) pmUI(k, q, c);
   }
+  /* 2026-12-25 第一百五十次 第 10 點（老師）：🔁 類似題〔中文〕按鈕 ➜ 題目每一個英文字正下方出現中文（vs/_zh150.js；選項不放）*/
+  function zhUI(k, q, c) { if (!(c.rc || c.rd) || c.pm === 'train' || q.dg || q.hw || !window.VSZH) return; var h = $('#h' + k), v = h.querySelector('.vq'), r = h.querySelector('.vrc'), sd = S.side[k];
+    if (!v || !r || /[\u4e00-\u9fff]/.test(oText(q, 0)) || !VSZH.mark([h.querySelector('.vcue .vct'), v], q)) return;
+    var row = document.createElement('div'), b = document.createElement('button'); row.className = 'vrcr'; r.parentNode.insertBefore(row, r); row.appendChild(r); b.type = 'button'; b.className = 'vzh'; b.textContent = '中文'; row.appendChild(b);
+    var set = function () { h.classList.toggle('zhon', !!sd.zh); b.classList.toggle('on', !!sd.zh); }; set(); b.onclick = function (e) { e.stopPropagation(); sd.zh = !sd.zh; set(); }; }
   /* 2026-12-11 第一百零五次 D：✍️ 寫字 題（聽完 才 可以 寫；超出 格子 第一次 ＝ 再 寫 一次、不 算 錯）*/
   function hwUI(k, q, c) { var h = $('#h' + k), host = h.querySelector('.vhwh'), er = h.querySelector('.er'), go = h.querySelector('.go');
     var lock = function () { return !S || !S.cur || S.cur.wait || S.cur.rev || c.pick != null; };

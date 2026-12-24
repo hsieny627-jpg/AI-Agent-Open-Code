@@ -937,3 +937,27 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 .mq .vdl{display:inline-flex;flex-direction:column;gap:8px;text-align:left}.mq .vdl>div{display:flex;gap:12px;align-items:center}.mq .vdl b{flex:none;width:1.5em;height:1.5em;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2F6BFF;color:#fff;font-size:.8em}.mq .vdl .B b{background:#E0559A}
 .mq .vem{font-size:clamp(50px,9vh,90px);line-height:1.1}
 @media (orientation:portrait){.mos.n3{grid-template-columns:1fr}.mos.n3 .mo{min-height:clamp(70px,8vh,100px)}.mgh{flex-wrap:wrap}.mgh small{flex-basis:100%}}
+
+/* ══ 2026-12-25 第一百五十次：🎰 拼音拉霸機 ＝ 最上面一張金色大卡＋一整排照順序的大按鈕 ══ */
+.h4w{border-radius:28px;background:linear-gradient(170deg,#4A3A08,#241B05);border:5px solid #FFD54A;box-shadow:0 0 34px rgba(255,213,74,.32);overflow:hidden}.h4w.off{opacity:.55;box-shadow:none}
+.h4c{display:flex;align-items:center;gap:22px;width:100%;padding:16px 26px;background:none;border:0;color:#fff;text-align:left;min-height:112px}
+.h4c .h4i{flex:none;font-size:clamp(58px,8vh,84px);line-height:1}.h4c .h4x{display:flex;flex-direction:column;gap:4px;min-width:0}.h4c b{font-size:clamp(34px,4.8vh,52px);color:#FFE38A;line-height:1.2}.h4c small{font-size:clamp(24px,3vh,32px);color:#FFF4CF;font-weight:700;line-height:1.35}
+#h4rows,#h4box{padding:0 22px 18px;display:flex;flex-direction:column;gap:16px}#h4box{padding:12px 0}
+.h4t{font-size:clamp(28px,3.6vh,38px);font-weight:900;color:#fff;margin-bottom:8px}.h4t small{font-size:clamp(22px,2.6vh,28px);color:#FFE9A8;margin-left:8px}
+.h4g{display:grid;gap:14px}.h4g.v{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr)}.h4g.l{grid-template-columns:repeat(4,minmax(0,1fr))}
+.h4b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:clamp(150px,19vh,210px);padding:8px 8px 10px;border-radius:24px;background:linear-gradient(#FFFDF4,#F3E8C9);border:5px solid #C9A53A;color:#1B2A6B}
+.h4b:active{transform:scale(.96)}.h4b .h4n{align-self:flex-start;font-style:normal;font-weight:900;font-size:clamp(20px,2.4vh,26px);line-height:1.3;background:#22305A;color:#fff;border-radius:999px;min-width:1.7em;padding:1px 11px;text-align:center}
+.h4b b{font-family:Andika,Arial,sans-serif;line-height:1.1}.h4b.v b{font-size:clamp(68px,10vh,110px);color:#E0142F}.h4b.al b{font-size:clamp(34px,4.6vh,50px)}.h4b.l b{font-size:clamp(25px,3.2vh,36px);text-align:center}
+.h4b small{font-size:clamp(21px,2.5vh,27px);font-weight:900;color:#4A4A5E}
+.h4b.did{background:linear-gradient(#EAF7EE,#CFEBD8);border-color:#2BB673}.h4b.did small{color:#0E6B37}.h4b.nx{border-color:#FF5A2A;animation:h4p 1.6s infinite}.h4b.nx small{color:#C2330B}.h4b.on{border-color:#FF5A2A;box-shadow:0 0 0 6px rgba(255,120,60,.45)}.h4b.ing{background:#FFE38A}.h4b:disabled:not(.ing){opacity:.45}
+@keyframes h4p{0%,100%{box-shadow:0 0 0 5px rgba(255,120,60,.35),0 0 16px rgba(255,150,60,.5)}50%{box-shadow:0 0 0 10px rgba(255,120,60,.5),0 0 44px rgba(255,170,60,1)}}.h4w.op .h4c{min-height:0;padding:12px 22px 8px}.h4w.op .h4c .h4i{font-size:clamp(46px,6vh,64px)}.h4w.op .h4c b{font-size:clamp(30px,4vh,44px)}.h4m{padding:0 22px 16px;font-size:clamp(26px,3.2vh,34px);font-weight:900;color:#FFB4A0}.h4m:empty{display:none}
+@media(max-width:900px){.h4g.v{grid-template-columns:repeat(3,minmax(0,1fr))}.h4g.l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 2026-12-25 第一百五十次：任務進行中的大螢幕 ＝ 按鈕不可以互相蓋住（以前〔⬅ 回 上一頁〕蓋在〔⏹ 提早 結束〕上面、小螢幕的分鐘按鈕折成兩三行）、排行榜的字不可以跑出那一行 */
+#hcrr .hbar{flex-wrap:wrap;gap:8px 10px;padding-right:calc(clamp(180px,26vh,300px) + clamp(20px,2.6vh,28px)*5.5 + 100px)}
+#hcrr .hbar button{margin:0;white-space:nowrap;flex:none}#hcrr .hbar .ghost{padding:6px 12px}#hcrr .hbar .big{padding:8px 22px}#hcrr .hbar .crlf{white-space:nowrap}
+.vsw2 .crlr{font-size:clamp(20px,min(2.8vh,1.28vw),26px);gap:10px;padding:0 14px}.vsw2 .crnm{width:8.2em}.vsw2 .crok{width:9.4em!important}
+@media (min-width:1641px){#hcrr .in{max-width:none;margin:0 calc(clamp(180px,26vh,300px) + 36px) 0 172px}}
+@media (max-width:1640px){#lvnav.fx{flex-direction:row}#hcrr .in{padding-top:44px}}
+#hcrr .crxs{font-size:clamp(20px,2.3vh,25px)}
+@media (max-width:1100px){body[data-scr=hcrr] .sqrc.hq2 .qrb{width:128px;height:128px}#hcrr .hbar{padding-right:calc(128px + clamp(20px,2.6vh,28px)*5.5 + 110px)}.crbr{right:184px}#hcrr .vsw2{padding-right:176px}}

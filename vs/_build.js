@@ -109,7 +109,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vp{display:flex;align-items:center;gap:10px;font-size:clamp(15px,2.1vw,22px);min-width:0}.vp b{white-space:nowrap}.vp span{background:rgba(0,0,0,.35);border-radius:999px;padding:2px 10px;white-space:nowrap}
 #vp1{justify-content:flex-end}
 .vgoal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff;border:4px solid #ffd54f;border-radius:24px;padding:22px 34px;text-align:center;box-shadow:0 0 40px rgba(255,213,79,.7);animation:vgoal .45s ease-out;pointer-events:none}.vgoal b{display:block;font-size:clamp(28px,5vw,52px);color:#ffd54f}.vgoal span{display:block;font-size:clamp(18px,2.8vw,28px);margin-top:8px;line-height:1.4}@keyframes vgoal{from{transform:translate(-50%,-50%) scale(.4);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
-.vmid{display:flex;flex-direction:column;align-items:center;line-height:1.1}.vmid #vrnd{font-size:clamp(16px,2.2vw,24px);color:var(--gold)}.vmid #vmode{font-size:clamp(11px,1.3vw,14px);opacity:.8}
+.vmid{display:flex;flex-direction:column;align-items:center;line-height:1.1}.vmid #vrnd{font-size:clamp(16px,2.2vw,24px);color:var(--gold)}.vmid{min-width:0;flex:0 1 auto;max-width:44vw}.vmid #vmode{font-size:clamp(11px,1.3vw,14px);opacity:.8;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vtop .vp{flex:0 0 auto}
 #vsplit{position:fixed;left:0;right:0;bottom:0;top:clamp(54px,8vh,74px);display:grid;grid-template-columns:1fr 1fr}
 #vsplit:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:linear-gradient(var(--l),var(--gold),var(--r));box-shadow:0 0 18px rgba(255,210,74,.6)}
 .vh{position:relative;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);padding:clamp(10px,1.6vh,18px) clamp(10px,1.8vw,22px) clamp(12px,2vh,22px);overflow:hidden}
@@ -120,6 +120,8 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vcue{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:22px;padding:clamp(6px,1vh,12px)}
 .vce{font-size:clamp(52px,9vh,96px);line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}.vct{font-size:clamp(30px,5.4vh,60px);color:var(--gold);background:rgba(0,0,0,.35);border-radius:16px;padding:0 16px}
 .vq{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(8px,1.4vh,14px) 14px;text-align:center;font-size:clamp(26px,4.6vh,46px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.vrcr{align-self:center;display:flex;align-items:center;gap:12px}.vzh{min-width:84px;min-height:52px;border-radius:14px;border:3px solid #fff;background:#4A42A0;color:#fff;font-size:clamp(20px,2.6vh,28px);font-weight:900;white-space:nowrap}.vzh.on{background:#FFD24A;color:#1B1036}
+.vzw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top}.vzw b{font-weight:inherit}.vzw small{display:none;font-family:system-ui,"PingFang TC",sans-serif;font-size:max(20px,.52em);line-height:1.25;font-weight:800;color:#5B4BB7;white-space:nowrap}.vct .vzw small{color:#FFE9A8}.zhon .vzw{margin:0 .1em}.zhon .vzw small{display:block}
 .vq u{text-decoration:none;border-bottom:4px solid #7C5CFF;display:inline-block;min-width:3em}
 .vo{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.3vh,14px);min-height:0}
 .vb{position:relative;min-height:72px;border:0;border-radius:18px;color:#fff;font-size:clamp(20px,3.4vh,36px);padding:8px 10px 8px 44px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer;touch-action:manipulation;transition:transform .08s,opacity .2s}
@@ -195,6 +197,7 @@ ${fs.readFileSync(path.join(ROOT, 'live', '_xlive_rt.js'), 'utf8')}
 ${require('../score/_kw.js').JS}
 ${require('../score/_why3.js').js}
 ${require('../score/_l3.js').js}
+${fs.readFileSync(path.join(__dirname, '_zh150.js'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
 VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
