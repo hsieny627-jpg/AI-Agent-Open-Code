@@ -4,7 +4,7 @@
   var U = E3.U, C = A.C, V = U.V, rnd = U.rnd, eo = U.eo, clamp = U.clamp, lerp = U.lerp, GR = -17, UL = ['meteor', 'sword', 'storm'];
   function foe(s, g) { return g.s[1 - s.k]; }
   function hurt(g, s, p, r, dm, k, big) { var O = foe(s, g), n = O.ft.hit(p, r, 7 + k * 3); if (O.koT > 0) return; O.M.hurt(k * .5); if (n > 0) g.e.rocks(p, 6 + n, 5, .1); g.hit(O, dm, V(p.x, p.y + 1.1, p.z + .6)); }
-  A.def('siege', { name: '彈射 攻城', how: '按住 字，往後 拉，放開 ➜ 轟垮 對手 的 城堡', gap: 1.7, cy: .44,
+  A.def('siege', { name: '彈射 攻城', how: '按住 字，往後 拉，放開 ➜ 轟垮 對手 的 城堡', gap: 1.7, cy: .44, ci: .87,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '按住 那個 字，<u>往後 拉</u>，放開！', '湊完 一句 ➜ <u>大招</u>！'],
     stage: function (g, e) { E3.STG.cliffs(e); g.SH = C.shots(g); g.s.forEach(function (s) { s.ft = C.fort(g, s, { x: -s.d * 6.1, y: 0, z: -.5, s: .92 }); s.M = C.fighter(g, s, { x: -s.d * 4.75, y: 0, z: 1.15, h: 2.45, ph: 1.2, px: -1.5, py: 2.6, turn: .3 }); s.B = C.bow(g, s, .95); s.D = C.dots(g, 15, s.col2); s.an = .7; s.pl = 0; }); this.size(g); },
     size: function (g) { var por = g.por; C.cam(g, { hw: por ? 7.3 : 8.6, hm: 4, y: 2.3, gy: 0, foot: por ? .70 : .715, fov: 36 }); g.y0 = g.H * (por ? .745 : .755); g.y1 = g.H - 10; },
