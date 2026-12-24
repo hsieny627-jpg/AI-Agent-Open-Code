@@ -1,5 +1,18 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
+## 2026-12-24 第一百五十次（先讀）：單字秒懂頁「整個字一定有聲音」＋字母不再縮小
+老師原話（附截圖 you、are）：「單字秒懂頁：[1] 單字完全沒有發音，點選[再聽一次]也沒有單字的發音。[2] You 的 o 縮得很小，are 的 e 縮得很小」。
+| 查到的原因 | 現在的做法 |
+|---|---|
+| 沒有自己的 `say()` 的網頁（聖誕創意卡、看懂短文 `how.html`、句子的秘密、自然發音字卡、從 CVC 到課本單字、三國頁）＝ 整個字完全沒聲音 | `_wpop.js` `speak()` 的順序：老師錄音 `TW` ➜ 那一頁自己有錄音（`own()` 看 `TN` 裡的語音表）➜ **全站共用的美式錄音表 `lesson/wsnd.js`（`window.WPSND`，`node lesson/_wsnd_build.js` 做）** ➜ 片語一個字一個字接著唸 ➜ 最後才用電腦語音。自己有錄音但表是藏起來的網頁（朗讀秘笈）➜ 要給 `window.XAUD[字]=[1]`，秒懂頁才認得 |
+| iPad：每個聲音新開一個播放器會被擋 | 整個秒懂頁只用一個播放器 `PL`；手指打開秒懂頁那一刻 `WPUNLOCK()` 先解鎖 |
+| o、e 縮小（截圖那一頁是**聖誕創意卡**，不是 Review 2）：`xmas/style.css` 的 `.x{寬高 52px}`（關閉鈕）套到「不發音字母」`.wpl.x` | xmas 改成 `.box>.x`；`_wpop.js` 最前面 `#wpop .wpl,…{all:unset}` 先清掉那一頁的樣式；動畫 class `rs／rh` ➜ `wprs／wprh`（345 頁有 `.rs{…!important}`）|
+| `lesson/_zyall.js` 線上 404（GitHub Pages 不送底線開頭的檔）➜ 全站答錯頁〔🔍〕打開沒有注音、音標 | 改名 **`lesson/zyall.js`** |
+| `_wpop_swap.js` 每跑一次多一份重設樣式 | 換的時候把舊的一起拿掉；連跑兩次結果一樣（換了 0 頁）|
+
+- **同一個字有很多個錄音，選哪一個**：`tools/wsnd_pick.py` 讓電腦聽寫，第一個聽對的（記在 `lesson/_wsnd_pick.json`）；開頭聲音太輕的字用 `tools/wsnd_fix.py` 重做（`lesson/wax/字.mp3`；不可以放 `lesson/wau/`，那裡沒登記的檔會被自動刪掉）。加了新字（`_zy.js`）➜ 重跑 `TTS_MODELS=… node lesson/_wsnd_build.js`，全站都沒有錄音的字會自己做新的。
+- 量測 `node lesson/_verify_150.js`（74 種網頁，每一種點一個字：有聲音、〔再聽一次〕也有、每一個字母的寬高跟標準頁一樣、檔案真的存在；`PART=1/3`…可以分開同時跑）、`_verify_wpclash.js`；`_verify_107、108、109、109b、132、140` 都加了 `PART=1/6` 分開跑。
+
 ## 2026-12-19 第一百三十三次（老師 Q7 乙：park、short 中間的 r 也唸 ㄦ）
 - `_wpop.js` `auCols`：一欄只有 r（`s_r`）、前一個聲音是母音、後一個聲音不是母音 ➜ 換成老師錄的 `s_rr`（ㄦ）。very、dream、three（r 後面是母音）照舊 ㄖㄨ。字尾 r 照第一百三十二次。
 - 改完 `node lesson/_wpop_swap.js`＋重 build g3l34、g3l34/teach、g4l34、g4l34/teach。量測 `node lesson/_verify_132.js`（993，多 park、short、very、dream、three）、`_verify_wpclash.js`、`_verify_109.js`。
@@ -154,13 +167,13 @@
 - 量測 `lesson/_verify.js`：typ ＝ 打 大寫＋句點（要 判 對）、打 錯 字；spk ＝ `window.__SPKFAKE` 假 分數（不 開 麥克風）。
 
 ## 2026-12-10 第九十八次：答錯頁〔🔍〕一直 看得到、點 了 馬上 開（老師 第 1 點）
-第九十七次「先 點 字 才 出現、停 5 秒」老師 覺得 麻煩 ➜ `lesson/_wrongzoom.js` `scan()` 每 1.5 秒＋畫面 變動：每 個 查得到 的 字 右上角 34px〔🔍〕（`.wrz`，`fit()` 不 超出 畫面），點 ＝ 馬上 WPOP 秒懂 頁（背景 先 載 `_zyall.js`）。量測 `node lesson/_verify_97w.js`（324 項）。
+第九十七次「先 點 字 才 出現、停 5 秒」老師 覺得 麻煩 ➜ `lesson/_wrongzoom.js` `scan()` 每 1.5 秒＋畫面 變動：每 個 查得到 的 字 右上角 34px〔🔍〕（`.wrz`，`fit()` 不 超出 畫面），點 ＝ 馬上 WPOP 秒懂 頁（背景 先 載 `zyall.js`（第一百五十次改名，以前 `_zyall.js` 線上 404））。量測 `node lesson/_verify_97w.js`（324 項）。
 
 ## 2026-12-10 第九十七次：〔🔍〕不 干擾＋答錯頁 點 字（老師 甲）
 | 項目 | 做法 |
 |---|---|
 | 〔🔍〕縮小 變淡 | `_wpzoom.js`：32px 細線 放大鏡、透明度 0.38、沒有 框、在 字 的 右上角 外面；**點 了 那 個 字 才 亮 4 秒**（`.wpz.on`）；自然發音 字卡 40px |
-| 答錯頁 點 字 | 新 **`_wrongzoom.js`** `inject(html, 檔案)`：平常 看不到 〔🔍〕；點 答錯頁 的 字（唸）以後 旁邊 出現 金色〔🔍〕5 秒 ➜ 秒懂 頁（點 字母 ＝ 那 個 聲音）。字 ＝ `_zy.js`＋`phonics/_book.js`（`node lesson/_wrongzoom.js` 產生 `_zyall.js`）。接 在：sentences 遊戲、review1 遊戲、g3mid、midterm、vs、live 平板、`_lib.js`（g3l34／g4l34／g3l3／g4l3／review2）、review2/secret.html |
+| 答錯頁 點 字 | 新 **`_wrongzoom.js`** `inject(html, 檔案)`：平常 看不到 〔🔍〕；點 答錯頁 的 字（唸）以後 旁邊 出現 金色〔🔍〕5 秒 ➜ 秒懂 頁（點 字母 ＝ 那 個 聲音）。字 ＝ `_zy.js`＋`phonics/_book.js`（`node lesson/_wrongzoom.js` 產生 `zyall.js`（第一百五十次改名，以前 `_zyall.js` 線上 404））。接 在：sentences 遊戲、review1 遊戲、g3mid、midterm、vs、live 平板、`_lib.js`（g3l34／g4l34／g3l3／g4l3／review2）、review2/secret.html |
 | hat | `phonics/au/az_hat.mp3` ＝ 老師 錄音 |
 量測 `node lesson/_verify_95z.js`（366）、`node lesson/_verify_97w.js`（360）、`node score/_verify_94t.js`（39）。
 

@@ -1,5 +1,6 @@
 /* 2026-12-12 第一百零八次：單字 秒懂 頁〔🎵 音節＋重音〕量測　node lesson/_verify_108.js　只 印 失敗
    每 一頁 ✕ 3 螢幕 ✕ 6 個 字：按鈕、白 點 數 ＝ 音節 數、切開、重音 字母 變 高 變 大、ㄜ 黃色（跟 紅色 不同）、黃底 拿掉、不 超出 畫面、練一練 3 題 */
+/* 第一百五十次：PART=1/6 … 6/6 ＝ 分 6 份同時跑（一份約 1 分鐘）*/const PT=(process.env.PART||'1/1').split('/').map(Number);let CB=0;
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright');const R=path.join(__dirname,'..');
 const PAGES=(process.argv[2]?process.argv.slice(2):['g4l34/teach/index.html','g3l34/teach/index.html','g4l34/index.html','g3l34/index.html']);
 const SL=require('./_syl.js');
@@ -7,8 +8,8 @@ const WS=[['basketball','籃球'],['teacher','老師'],['banana',''],['engineer'
 (async()=>{const sv=http.createServer((q,w)=>{const u=q.url.split('?')[0];fs.readFile(path.join(R,decodeURIComponent(u)),(e,d)=>{if(e){w.writeHead(404);w.end();return}w.writeHead(200,{'content-type':/\.html$/.test(u)?'text/html':/\.js$/.test(u)?'text/javascript':/\.mp3$/.test(u)?'audio/mpeg':'application/octet-stream'});w.end(d)})}).listen(0);
   const b=await chromium.launch();let n=0;const f=[],F=m=>f.push(m);
   for(const vp of [{width:1180,height:820},{width:820,height:1180},{width:1920,height:1080}]){const ctx=await b.newContext({viewport:vp});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
-   for(const pg of PAGES){const p=await ctx.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
-    await p.goto('http://127.0.0.1:'+sv.address().port+'/'+pg);await p.waitForTimeout(500);await p.addScriptTag({url:'http://127.0.0.1:'+sv.address().port+'/lesson/_zyall.js'});const T=pg+' '+vp.width+'：';
+   for(const pg of PAGES){if(CB++%PT[1]!==PT[0]-1)continue;const p=await ctx.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
+    await p.goto('http://127.0.0.1:'+sv.address().port+'/'+pg);await p.waitForTimeout(500);await p.addScriptTag({url:'http://127.0.0.1:'+sv.address().port+'/lesson/zyall.js'});const T=pg+' '+vp.width+'：';
     n++;if(!(await p.evaluate(()=>typeof window.WPOP==='function'&&!!window.SYLMAP))){F(T+'沒有 秒懂 頁／SYLMAP');await p.close();continue}
     for(const [w,z] of WS){const code=SL.syl(w).split(' '),cnt=code.filter(c=>/^\d[SyvnN]$/.test(c)).length,ny=code.filter(c=>/^\d[yv]\+?$/.test(c)).length;
       await p.evaluate(([w,z])=>{window.ZYMAP=window.ZYMAP||{};window.WPOP(w,z,'')},[w,z]);await p.waitForTimeout(300);const W=T+w+'：';
@@ -46,7 +47,7 @@ const WS=[['basketball','籃球'],['teacher','老師'],['banana',''],['engineer'
 
 
 
-      if(vp.width!==1920&&pg===PAGES[0]&&['basketball','hamburgers'].includes(w))await p.screenshot({path:'/tmp/claude-0/s/362732598394/scratchpad/s108_'+w+vp.width+'.png'});
+      if(vp.width!==1920&&pg===PAGES[0]&&['basketball','hamburgers'].includes(w))process.env.SHOT&&await p.screenshot({path:process.env.SHOT+'/s108_'+w+vp.width+'.png'});
       await p.evaluate(()=>document.getElementById('wpC').click());await p.waitForTimeout(100)}
     n++;if(er.length)F(T+'錯誤 '+er[0]);await p.close()}
    await ctx.close()}

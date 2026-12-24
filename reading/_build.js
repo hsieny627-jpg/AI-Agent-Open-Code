@@ -51,6 +51,7 @@ const ZW = require('../lesson/_wpzoom.js')([3, 4].map(g => S[g].segs.map(x => St
  * 教師 版 加 一個 只 唸 單字 的 say：reading/au/w/<字>.mp3（node reading/_words_audio.js 做 的、Whisper 聽寫 核對）；沒有 檔 的 ＝ 瀏覽器 美式 語音。 */
 const WLIST = fs.readdirSync(path.join(D, 'au', 'w')).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4));
 const SAYW = `<script>/* 🔊 reading 單字 say */(function(){if(window.say)return;var HAS=${JSON.stringify(WLIST)},A=null,T=0;
+/* 第一百五十次：告訴秒懂頁「這些字我自己有錄音」（lesson/_wpop.js own()）*/window.XAUD=window.XAUD||{};HAS.forEach(function(k){window.XAUD[k.replace(/_/g,"'")]=[k]});
 window.sayStop=function(){try{if(A)A.pause()}catch(e){}A=null;try{speechSynthesis.cancel()}catch(e){}};
 window.say=function(w,x,o){var done=(o&&o.done)||(typeof x==='function'?x:null),f=0,fin=function(){if(f)return;f=1;clearTimeout(T);done&&done()};sayStop();
  var k=String(w||'').toLowerCase().replace(/[’']/g,'_').replace(/[^a-z_.]/g,'').replace(/[.]$/,'');

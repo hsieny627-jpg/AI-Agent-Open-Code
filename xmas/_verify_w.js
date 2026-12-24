@@ -40,7 +40,7 @@ async function work(b, v) {
   await p.evaluate(() => { Object.assign(XAPP.D, { d: [['ballr', .2, .2, 1], ['star', .5, .2, 1], ['cane', .8, .2, 1]], cp: 'help' }); XAPP.show('make', 6); }); await p.waitForSelector('.wk.ok', { timeout: 15000 }); await layout(p, '完成'); await T(p, 600);
   ok(db.xmw['12'][d].ok === 1 && db.xmw['12'][d].out === 1, v + ' 補好 ＝ 完成、非上課時間'); ok(/✖5/.test(await p.evaluate(() => document.querySelector('.gf').textContent)), v + ' 告訴學生 ✖5');
   const r = p.REC[0] && p.REC[0].r; ok(p.REC.length === 1 && r.set === 'g3gm_xm-card' && r.k === tk && r.id === '30412' && r.qs.length === 20 && r.raw === 88 && r.src === 'home' && !r.lv, v + ' 成績送出 ' + JSON.stringify(r || {}).slice(0, 200));
-  if (r) { const C = require('../score/_calc.js'), q = C.clean(JSON.parse(JSON.stringify(r)), now + 1000); ok(q && q.acc === 90, v + ' 成績系統收得下 ' + JSON.stringify(q || null).slice(0, 120)); const E = q && C.rpEarn([q]); ok(E && E.xp === 70 && E.coin >= 90, v + ' ✖5 ' + JSON.stringify(E)); }
+  if (r) { const C = require('../score/_calc.js'), q = C.clean(JSON.parse(JSON.stringify(r)), now + 1000); ok(q && q.acc === 88 && q.s === 88, v + ' 成績系統收得下（第一百四十九次：精準到 1 分）' + JSON.stringify(q || null).slice(0, 120)); const E = q && C.rpEarn([q]); ok(E && E.xp === 70 && E.coin >= 90, v + ' ✖5 ' + JSON.stringify(E)); }
   ok(!/Amy|Grandma奶奶/.test(JSON.stringify(s.DB)), v + ' 名字沒有上傳');
   /* 再打開：先問改剛剛那一張，還是做新的 */
   await p.evaluate(() => XAPP.show('make', 0)); await T(p, 300); await layout(p, '選哪一個'); ok(await p.evaluate(() => /還可以做 2 張/.test(document.querySelector('.fnw').textContent)), v + ' 還可以做 2 張'); await p.click('.fnw', { force: true }); await T(p, 400);

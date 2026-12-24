@@ -2,14 +2,15 @@
    每 頁 ✕ 3 螢幕：① teacher／banana 演完 ➜ ㄜ 字母 正下方 注音／KK／IPA 方塊 黃底（#FFD43B）深色 字、其他 母音 方塊 不 黃
    ② 練一練：原本 的 字 收起來、先 不 看 字（只 播 新 字 sy_ 語音，字 是 網站 沒 教過 的 SYPRAC）➜ ① 幾 個 音節 ② 重音 第 幾 節（選項 數 ＝ 音節 數）③ 重音節 母音 雙語 注音（4 個 不 重複）
       第 1 個 字 全部 點 對 ＝ 綠框；第 2 個 字 全部 點 錯 ＝ 紅框＋綠框 標 正確＋「正確 答案」；第 3 個 字 點 對；答完 才 公布 字＋統整（點 數、切開、重音 變高、重音 母音 正下方 注音、中文）；結束「答對 6／9」；按鈕 ≧ 56px、不 超出 畫面 */
+/* 第一百五十次：PART=1/6 … 6/6 ＝ 分 6 份同時跑（一份約 1 分鐘）*/const PT=(process.env.PART||'1/1').split('/').map(Number);let CB=0;
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright');const R=path.join(__dirname,'..');
 const PAGES=(process.argv[2]?process.argv.slice(2):['g4l34/teach/index.html','g3l34/index.html','G3 - L1 + L2/unit1.html','dream/index.html']);
 const PR=require('./_sylprac.js').LIST,PM={};PR.forEach(p=>PM[p[0]]=p);
 (async()=>{const sv=http.createServer((q,w)=>{const u=q.url.split('?')[0];fs.readFile(path.join(R,decodeURIComponent(u)),(e,d)=>{if(e){w.writeHead(404);w.end();return}w.writeHead(200,{'content-type':/\.html$/.test(u)?'text/html':/\.js$/.test(u)?'text/javascript':/\.mp3$/.test(u)?'audio/mpeg':'application/octet-stream'});w.end(d)})}).listen(0);
   const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let n=0;const f=[],F=m=>f.push(m);const port=sv.address().port;
   for(const vp of [{width:1180,height:820},{width:820,height:1180},{width:1920,height:1080}]){const ctx=await b.newContext({viewport:vp});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
-   for(const pg of PAGES){const p=await ctx.newPage(),er=[],au=[];p.on('pageerror',e=>er.push(e.message));p.on('request',r=>{const m=/\/(sy_[a-z]+)\.mp3/.exec(r.url());if(m)au.push(m[1])});
-    await p.goto('http://127.0.0.1:'+port+'/'+encodeURI(pg));await p.waitForTimeout(600);await p.addScriptTag({url:'http://127.0.0.1:'+port+'/lesson/_zyall.js'});const T=pg+' '+vp.width+'：';
+   for(const pg of PAGES){if(CB++%PT[1]!==PT[0]-1)continue;const p=await ctx.newPage(),er=[],au=[];p.on('pageerror',e=>er.push(e.message));p.on('request',r=>{const m=/\/(sy_[a-z]+)\.mp3/.exec(r.url());if(m)au.push(m[1])});
+    await p.goto('http://127.0.0.1:'+port+'/'+encodeURI(pg));await p.waitForTimeout(600);await p.addScriptTag({url:'http://127.0.0.1:'+port+'/lesson/zyall.js'});const T=pg+' '+vp.width+'：';
     n++;if(!(await p.evaluate(()=>typeof window.WPOP==='function'&&!!window.SYLMAP&&(window.SYPRAC||[]).length>=30))){F(T+'沒有 秒懂 頁／SYPRAC');await p.close();continue}
     /* ① ㄜ 黃底 */
     const w0=await p.evaluate(()=>['teacher','basketball','hamburgers'].filter(w=>window.SYLMAP[w]&&/y/.test(window.SYLMAP[w]))[0]);

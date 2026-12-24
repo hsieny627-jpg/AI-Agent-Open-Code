@@ -3,7 +3,7 @@
  *   ＋老師 同 一次：〔🔍〕不可以 干擾 學生 專心 ➜ 答錯頁 平常 **一個〔🔍〕都 沒有**；
  *   學生 點 一個 英文 字（照舊 唸，第九十四次）以後，那 個 字 右上角 才 出現 小〔🔍〕5 秒 ＝ 點 它 打開 秒懂 頁
  *   （lesson/_wpop.js：大 字母、點 字母 ＝ 唸 那 個 聲音、雙語 注音／KK／IPA、🔤 拼讀）。
- *   字 的 資料 ＝ lesson/_zyall.js（第一次 點〔🔍〕才 下載，不 拖慢 遊戲）。
+ *   字 的 資料 ＝ lesson/zyall.js（第一次 點〔🔍〕才 下載，不 拖慢 遊戲）。
  * 用法（各 網站 build 最後）：html = require('…/lesson/_wrongzoom.js').inject(html, 輸出 檔案 的 完整 路徑)
  *   重新 產生 字 資料：node lesson/_wrongzoom.js
  */
@@ -14,7 +14,7 @@ const WP = require('./_wpop.js');
 const SEL = '#miss .gls .gw,#fb .gls .gw,#fbx .gls .gw,#wf .gls .gw,#end .gls .gw,.w3 .w3c,.vgl .w,.miss .gls .gw,#wrv .gls .gw,.wrv .gls .gw';
 function words() { const Z = require('./_zy.js'), CZ = require('./_cardzy.js'), BK = require('../phonics/_book.js'), M = {};
   [...new Set(Object.keys(Z.W || {}).concat(Object.keys(BK.W || {}), Object.keys(BK.WX || {})))].forEach(k => { let h = null; try { h = CZ.word(k); } catch (e) { } if (h) M[k] = h; }); return M; }
-function writeAll() { const M = words(); fs.writeFileSync(path.join(__dirname, '_zyall.js'), '/* 自動 產生：node lesson/_wrongzoom.js（lesson/_zy.js 的 全部 字）*/window.ZYMAP=Object.assign(window.ZYMAP||{},' + JSON.stringify(M) + ');window.__ZYALL=1;'); return M; }
+function writeAll() { const M = words(); fs.writeFileSync(path.join(__dirname, 'zyall.js'), '/* 自動 產生：node lesson/_wrongzoom.js（lesson/_zy.js 的 全部 字）*/window.ZYMAP=Object.assign(window.ZYMAP||{},' + JSON.stringify(M) + ');window.__ZYALL=1;'); return M; }
 let LIST = null;
 const JS = function (SEL, LIST, ALL) {
   var L = {}; LIST.forEach(function (w) { L[w] = 1; });
@@ -44,6 +44,7 @@ const JS = function (SEL, LIST, ALL) {
   document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; var b = t.closest('.wrz'); if (!b) return;
     e.stopPropagation(); e.preventDefault(); var g = b.parentNode, w = b.getAttribute('data-wrz'), z = g ? zhOf(g) : '';
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (er) { }
+    try { if (window.WPUNLOCK) WPUNLOCK(); } catch (er) { }   /* 第一百五十次：iPad 只有手指點的那一刻可以解鎖聲音，字典下載完就來不及了 */
     load(function () { if (window.WPOP) window.WPOP(w, z, ''); }); }, true);
 };
 function inject(html, outFile) {
@@ -56,9 +57,9 @@ function inject(html, outFile) {
     '.wrz svg{width:11px;height:11px;padding:2px;box-sizing:content-box;border-radius:50%;background:rgba(255,210,74,.16);pointer-events:none}.wrz:active svg{background:rgba(255,210,74,.6)}@keyframes wrzIn{from{opacity:0}}' +
     (html.indexOf('/* 🔍 lesson/_wpop.js */') >= 0 ? '' : WP.CSS) + '</style>';
   const pop = html.indexOf('/* 🔍 lesson/_wpop.js */') >= 0 ? '' : '<script>window.WPZOOM=1;</script>' + WP.html(rel(path.join(ROOT, 'phonics', 'au')) + '/');
-  const js = '<script>/* 🔍 lesson/_wrongzoom.js */(' + JS.toString() + ')(' + JSON.stringify(SEL) + ',' + JSON.stringify(LIST) + ',' + JSON.stringify(rel(path.join(__dirname, '_zyall.js'))) + ');</script>';
+  const js = '<script>/* 🔍 lesson/_wrongzoom.js */(' + JS.toString() + ')(' + JSON.stringify(SEL) + ',' + JSON.stringify(LIST) + ',' + JSON.stringify(rel(path.join(__dirname, 'zyall.js'))) + ');</script>';
   const k = html.lastIndexOf('</body>'); if (k < 0) throw new Error('🔍 答錯頁：找不到 </body>：' + outFile);
   return html.slice(0, k) + css + pop + js + html.slice(k);
 }
-module.exports = { inject, writeAll, SEL };
-if (require.main === module) { const M = writeAll(); console.log('lesson/_zyall.js：' + Object.keys(M).length + ' 個 字'); }
+module.exports = { inject, writeAll, words, SEL };
+if (require.main === module) { const M = writeAll(); console.log('lesson/zyall.js：' + Object.keys(M).length + ' 個 字'); }
