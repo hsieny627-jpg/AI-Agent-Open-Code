@@ -131,7 +131,7 @@ var A3 = (function () {
 
   /* ===== 時間 ===== */
   /* 動畫：w=1 用真的時間、不然跟 3D 世界（會變慢）；同名字的會取代 */
-  G.anim = function (key, dur, fn, done, w) { var g = this; if (key) g.AN = g.AN.filter(function (a) { return a.key !== key; }); var a = { key: key, d: dur, f: fn, e: done, t: 0, w: w }; g.AN.push(a); fn(0); return a; };
+  G.anim = function (key, dur, fn, done, w) { var g = this; if (key) g.AN = g.AN.filter(function (a) { return a.key !== key; }); var a = { key: key, d: dur, f: fn, e: done, t: 0, w: w }; g.AN.push(a); fn(0, 0); return a; };
   G.stopA = function (key) { this.AN = this.AN.filter(function (a) { return a.key !== key; }); };
   G.after = function (t, fn, w) { this.TM.push({ t: t, f: fn, w: w }); };
   G.sim = function (dt) { var g = this, w = dt, i; if (g.wst > 0) { g.wst -= dt; w = dt * g.ws; } g.pt += dt; g.t += dt; g.wt = (g.wt || 0) + w; for (i = 0; i < g.TM.length; i++) { var m = g.TM[i]; m.t -= m.w ? dt : w; if (m.t <= 0) { g.TM.splice(i, 1); i--; m.f(); } } var L = g.AN.slice(); for (i = 0; i < L.length; i++) { var a = L[i]; if (g.AN.indexOf(a) < 0) continue; a.t += a.w ? dt : w; var q = Math.min(1, a.t / a.d); a.f(q, a.t); if (q >= 1) { g.AN = g.AN.filter(function (z) { return z !== a; }); if (a.e) a.e(); } }
