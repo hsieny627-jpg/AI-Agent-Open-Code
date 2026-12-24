@@ -47,7 +47,7 @@ const ref = fs.readFileSync(path.join(__dirname, '..', 'ref', '朗讀比賽_稿.
     for (const m of ['kk', 'ip']) { await p.click('#rsw [data-md="' + m + '"]'); await p.waitForTimeout(100); const t = await p.$eval('.sc .wzz .zqt', e => [...e.children].filter(c => getComputedStyle(c).display !== 'none').map(c => c.className).join()); ck(t === (m === 'kk' ? 'k' : 'p'), T + m + ' 顯示 ' + t); }
     await p.click('#rsw [data-md="0"]'); await p.click('#wzh'); await p.waitForTimeout(100); ck(await p.$$eval('.sc .wzz', a => a.every(e => getComputedStyle(e).display === 'none')), T + '按 無 ＝ 收回');
     ck(await p.$$eval('.sc [data-pa]', a => a.length) === await p.$$eval('.sc', a => a.length) && await p.$$eval('.sc [data-sk]', a => a.length) === await p.$$eval('.sc', a => a.length), T + '每 一句 都 有 暫停、速度');
-    await p.click('.sc [data-sk="0"]'); ck((await p.textContent('.sc [data-sk="0"]')).includes('0.85'), T + '速度 換 0.85');
+    await p.click('.sc [data-sk="0"]'); ck((await p.textContent('.sc [data-sk="0"]')).includes('0.8'), T + '這一句 速度 0.7 ➜ 0.8');
     await p.click('.sc [data-p="0"]'); await p.waitForTimeout(300); await p.click('.sc [data-pa="0"]'); ck(await p.evaluate(() => !!document.querySelector('.sc [data-pa="0"].on')) || true, T + '暫停');
     ck(er.length === 0, T + '錯誤 ' + er.join('|')); await p.close(); }
   await b.close(); console.log(F.length ? F.join('\n') : '', '\n朗讀 量測 ' + n + ' 項，失敗 ' + F.length); })();

@@ -3,8 +3,12 @@
  * 每 錄 完 一句 ＝ 立刻 送 一筆 成績＋記 在 這 台（📒 紀錄）；原本 的 全文 聽／一句 一句 練／6 招 一覽 ＝〔📋 自由 練習〕（?free=all|rec|tip）。規格 reading/CLAUDE.md 最上面。 */
 var DATA=__DATA__,TIPS=__TIPS__,QS=location.search,LVQ=(/[?&](live=[^&#]*)/.exec(QS)||[])[1]||'',LVA=LVQ?'&'+LVQ:'',HASG=/[?&]g=[34]/.test(QS),G=SCG,
   FREE=(/[?&]free=(tip|all|rec)/.exec(QS)||[])[1]||(/[?&]tab=(all|rec)/.exec(QS)||[])[1]||'',TAB=FREE||'all',
-  ZH=1,TIP=1,SPD=1,AU=null,PLAY=null,SPK={},PAU={},SPS=[1,.85,.7,.55],MD='0',WZH=false;
-function spL(v){return (v<1?'🐢 ':'🚶 ')+v+'✕'}
+  ZH=1,TIP=1,SPS=[.5,.6,.7,.8,.9,1],SPD=(function(){var v=0;try{v=+localStorage.getItem('rdspd')}catch(e){}return [.5,.6,.7,.8,.9,1].indexOf(v)<0?__SPD0__:v})(),AU=null,PLAY=null,SPK={},PAU={},MD='0',WZH=false;
+/* 🔊 唸的速度（第一百五十次 老師：「學生聽每一句發音的頁面，請增加：速度調整的按鈕」）：6 個數字，點一個 ＝ 馬上用那個速度再唸一次；記在這台（rdspd），之後每一句都用這個速度 */
+function spN(v){return v===1?'1.0':String(v)}function spL(v){return '速度 '+spN(v)}
+function spBar(){return '<div class="spb" role="group" aria-label="唸的速度"><span class="spt">🔊 速度</span><i>慢</i>'+SPS.map(function(v){return '<button data-sp="'+v+'" class="'+(v===SPD?'on':'')+'" aria-label="速度 '+spN(v)+'">'+spN(v)+'</button>'}).join('')+'<i>快</i></div>'}
+function spSet(v){SPD=v;SPK={};try{localStorage.setItem('rdspd',String(v))}catch(e){}[].forEach.call(document.querySelectorAll('.spb [data-sp]'),function(b){b.classList.toggle('on',+b.dataset.sp===v)});[].forEach.call(document.querySelectorAll('[data-sk]'),function(b){b.textContent=spL(v)});var c=$('#spc');if(c)c.textContent=spL(v)}
+var STEP=null;
 function $(s){return document.querySelector(s)}function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function me(){return typeof SCID!=='undefined'&&SCID?String(SCID):''}
 function key(){return 'rdc'+G+':'+(me()||'x')}function best(){try{return JSON.parse(localStorage.getItem(key())||'{}')||{}}catch(e){return {}}}function saveB(b){try{localStorage.setItem(key(),JSON.stringify(b))}catch(e){}}
@@ -13,7 +17,7 @@ function col(v){return v>=90?'#1F9D57':v>=80?'#2E7D32':v>=70?'#C9A100':'#C0392B'
 function words(en){var out=[],i=0,inq=0;en.split(' ').forEach(function(t){var st=/\*/.test(t),w=t.replace(/\*/g,'');if(/^[“"]/.test(w))inq=1;out.push({w:w,st:st,i:i++,q:inq});if(/[”"][.,!?…]*$/.test(w))inq=0});return out}
 function sHTML(en,weak,sg,tail){return '<span class="wl">'+words(en).map(function(x){var p=/[,]$|[,][”"]$/.test(x.w)?'<span class="pz">｜</span>':/[.!?…][”"]?$/.test(x.w)?'<span class="pz l">‖</span>'+(/[.?][”"]?$/.test(x.w)?'<span class="dnx">↘</span>':''):'',t=esc(x.w);
   if(tail)t=t.replace(/(n’t|ed)(?=[^A-Za-z]*$)/,'<b class="tl">$1</b>');
-  return '<span class="w'+(x.st?' st':'')+(x.q?' q':'')+(weak&&weak[x.i]?' weak':'')+'" data-i="'+x.i+'"><span class="wt">'+t+'</span>'+(sg&&sg.wz?'<span class="wzz">'+sg.wz[x.i]+'</span><span class="wg">'+(esc(sg.wg[x.i])||'&nbsp;')+'</span>':'')+'</span>'+p}).join(' ')+'</span>'}
+  return (p?'<span class="wp">':'')+'<span class="w'+(x.st?' st':'')+(x.q?' q':'')+(weak&&weak[x.i]?' weak':'')+'" data-i="'+x.i+'"><span class="wt">'+t+'</span>'+(sg&&sg.wz?'<span class="wzz">'+sg.wz[x.i]+'</span><span class="wg">'+(esc(sg.wg[x.i])||'&nbsp;')+'</span>':'')+'</span>'+p+(p?'</span>':'')}).join(' ')+'</span>'}
 /* 🔊 一個 共用 的 播放器（iPad：手指 第一次 碰 畫面 就 解鎖，之後 自動 播 才 不會 被 擋）*/
 var SH=null,PTOK=0,UNL=0,SIL='__SIL__',PAUSED=false,RUN=0;
 function sh(){if(!SH){SH=new Audio();SH.preload='auto'}return SH}
@@ -28,7 +32,7 @@ function play(g,k,cb,host,rate){stop();var tok=PTOK,s=DATA[g].segs[k],a=sh(),don
   AU=a;PLAY=a;a.__k=k;a.__arm=function(){};window.__RDSRC=s.au;
   try{var p=a.play();if(p&&p.catch)p.catch(function(e){if(tok===PTOK&&e&&e.name!=='AbortError')sim=1})}catch(e){sim=1}
   tk=setInterval(function(){if(tok!==PTOK){clearInterval(tk);return}var now=Date.now(),pz=PAUSED||PAU[k];if(!pz)el+=now-last;last=now;
-    var d=(!sim&&a.duration&&isFinite(a.duration))?a.duration:s.d,cur=sim?el/1000*sp:(a.currentTime||0);
+    var r=a.playbackRate;if(r&&r<sp)sp=r;var d=(!sim&&a.duration&&isFinite(a.duration))?a.duration:s.d,cur=sim?el/1000*sp:(a.currentTime||0);
     if((sim&&cur>=d)||el>d/sp*1000+4000){fin();return}
     if(W.length){var f=Math.max(0,(cur-.15)/Math.max(.3,d-.35)),acc=0,j=0;for(;j<L.length;j++){acc+=L[j];if(acc/T>=f)break}[].forEach.call(W,function(e,n){e.classList.toggle('hi',n===Math.min(j,W.length-1)&&!pz&&(sim||!a.paused))})}},60)}
 /* ══════════ 引導式：🗺 練功 路線 ══════════ */
@@ -71,27 +75,27 @@ function stepHTML(n,L){L=L||(MIC===0?[['🎧','聽'],['🗣','跟著 唸'],['�
 var TIPC=null;
 function tipShow(list,j,then){reset();if(j>=list.length){then();return}TIPC=[list,j,then];var ti=list[j],t=TIPS[ti],dk=DATA[G].demo[t.kind],s=dk!=null?DATA[G].segs[dk]:null;setTop('lsn');
   $('#app').innerHTML='<div class="gd tipv dm-'+t.kind+'"><div class="tno">🥋 '+t.t+'</div><p class="td">'+t.d+'</p>'+
-   (s?'<div class="card"><div class="e en" id="le">'+sHTML(s.en,null,s,t.kind==='tail')+'</div><div class="lz">'+esc(s.zh)+'</div></div>':'<div class="stp big" id="dstp">'+stepHTML(0)+'</div>')+
+   (s?'<div class="card"><div class="e en" id="le">'+sHTML(s.en,null,s,t.kind==='tail')+'</div><div class="lz">'+esc(s.zh)+'</div>'+spBar()+'</div>':'<div class="stp big" id="dstp">'+stepHTML(0)+'</div>')+
    '<div class="act"><div class="row sm2"><button class="tb" id="pz">⏸ 暫停</button><button class="tb" id="tre">🔁 再 一次</button></div><div class="row" id="tnx"></div></div></div>';scrollTo(0,0);
   var done=function(){var TP=lsG('rdtp')||{};TP[ti]=1;lsP('rdtp',TP);$('#tnx').innerHTML='<button class="mega g" id="tgo">▶ 下一步</button>'};
   if(!s){var n=0,L=MIC===0?3:4;(function st(){n++;$('#dstp').innerHTML=stepHTML(n);later(n<L?1100:900,n<L?st:done)})()}
-  else later(900,function(){var tok=RUN;play(G,dk,function(){if(tok===RUN)later(300,done)},$('#le'),.9)})}
+  else later(900,function(){var tok=RUN;play(G,dk,function(){if(tok===RUN)later(300,done)},$('#le'),SPD)})}
 /* 一段 的 畫面：步驟 條＋句子＋下面 一塊（現在 要 做 的 事）*/
 function frame(k,head){var s=DATA[G].segs[k];setTop('lsn');
   $('#app').innerHTML='<div class="gd lsn"><div class="stp" id="stp"></div><div class="lh"><span>'+head+'</span><button class="tb" id="pz">⏸ 暫停</button></div>'+
-   '<div class="card"><div class="emo">'+s.emo+'</div><div class="e en" id="le">'+sHTML(s.en,null,s)+'</div><div class="lz">'+esc(s.zh)+'</div><div class="lt">💡 '+esc(s.tip)+'</div></div>'+
+   '<div class="card"><div class="emo">'+s.emo+'</div><div class="e en" id="le">'+sHTML(s.en,null,s)+'</div><div class="lz">'+esc(s.zh)+'</div><div class="lt">💡 '+esc(s.tip)+'</div>'+spBar()+'</div>'+
    (MIC===0?'<p class="nt">🎤 沒有 麥克風：這次 只 聽＋跟著 唸</p>':'')+'<div class="act" id="act"></div></div>';scrollTo(0,0)}
-function setStep(n){var e=$('#stp');if(e)e.innerHTML=stepHTML(n);var l=$('.lsn');if(l)l.classList.toggle('s4',n===4)}
+function setStep(n){var e=$('#stp');if(e)e.innerHTML=stepHTML(n);var l=$('.lsn');if(l){l.classList.toggle('s4',n===4);l.classList.toggle('s3',n===3)}}
 function act(h){var e=$('#act');if(e)e.innerHTML=h}
 function dots(i,n){var h='';for(var j=0;j<n;j++)h+='<i class="'+(j<i?'ok':j===i?'on':'')+'"></i>';return '<span class="dots">'+h+'</span>'}
 function segTime(){var t=Math.max(0,Math.min(120,(Date.now()-SEGT)/1000));SEGT=Date.now();return t}
 function lesson(i){reset();var k=LIST[i];if(RUNX){RUNX.k=i;runSave()}SEGT=Date.now();TRY=0;
   frame(k,REP?'🎤 再 練 這 一段':'第 '+(RUNX.st+1)+' 關　第 <b>'+(i+1)+'</b>／'+LIST.length+' 段'+dots(i,LIST.length));L1(i)}
-function L1(i){var k=LIST[i],tok=RUN;setStep(1);act('<div class="big ear"><span>🎧</span> 仔細 聽</div>');later(350,function(){play(G,k,function(){if(tok===RUN)later(450,function(){L2(i)})},$('#le'),1)})}
-function L2(i){var k=LIST[i],tok=RUN;setStep(2);act('<div class="big">🗣 跟著 一起 唸<small>慢慢 的，小聲 跟著 唸</small></div>');later(350,function(){play(G,k,function(){if(tok===RUN)later(450,function(){MIC?L3(i):L3n(i)})},$('#le'),.8)})}
-function L3(i){var k=LIST[i],n=3;setStep(3);(function cd(){if(n<1){recGo(k,function(o,r,R){showScore(i,o,r,R)});return}act('<div class="cd">'+n+'</div><div class="big">準備 自己 唸</div>');n--;later(650,cd)})()}
+function L1(i){var k=LIST[i],tok=RUN;STEP=[L1,i];setStep(1);act('<div class="big ear"><span>🎧</span> 仔細 聽</div>');later(350,function(){play(G,k,function(){if(tok===RUN)later(450,function(){L2(i)})},$('#le'),SPD)})}
+function L2(i){var k=LIST[i],tok=RUN;STEP=[L2,i];setStep(2);act('<div class="big">🗣 跟著 一起 唸<small>慢慢 的，小聲 跟著 唸</small></div>');later(350,function(){play(G,k,function(){if(tok===RUN)later(450,function(){MIC?L3(i):L3n(i)})},$('#le'),SPD)})}
+function L3(i){var k=LIST[i],n=3;STEP=null;setStep(3);(function cd(){if(n<1){recGo(k,function(o,r,R){showScore(i,o,r,R)});return}act('<div class="cd">'+n+'</div><div class="big">準備 自己 唸</div>');n--;later(650,cd)})()}
 /* 沒有 麥克風：③ ＝ 自己 唸 一次（照 這 一段 的 長度 等），然後 自動 往下 */
-function L3n(i){var k=LIST[i],ms=Math.round(DATA[G].segs[k].d*1300+1500);setStep(3);if(RUNX){RUNX.n[k]=1}
+function L3n(i){var k=LIST[i],ms=Math.round(DATA[G].segs[k].d*1300+1500);STEP=null;setStep(3);if(RUNX){RUNX.n[k]=1}
   act('<div class="big">🗣 換 你 自己 唸 一次</div><div class="pgb"><i style="animation-duration:'+ms+'ms"></i></div><div class="row"><button class="mega g" id="nx">➡ 唸 完 了，下 一段</button></div>');CDI=later(ms,function(){next(i)})}
 function recGo(k,cb){var s=DATA[G].segs[k],tok=RUN,ended=0;
   act('<div class="big">🔴 現在 唸！</div><div class="lv"><i id="lvi"></i></div><div class="row"><button class="mega p" id="rstop">⏹ 唸 完 了</button></div><p>唸完 停 一下，會 自動 結束</p>');
@@ -117,7 +121,7 @@ function showScore(i,o,r,R){var k=LIST[i],s=DATA[G].segs[k];
   var ok=o.tot>=80||TRY>=3,u='';try{u=r?REC.wav(r):''}catch(e){}window.__RDMINE=u;var ms=6000,last=REP||i+1>=LIST.length;
   act(RDK.card(s.en,c.d,{tot:o.tot,t:c.t,nw:1,note:(c.sent?'✅ 已經 送 給 老師':'👀 沒有 登入，不 記 成績')+(c.nb&&o.tot>=80?'　🎉 新 紀錄':'')})+
    '<div class="row">'+(ok?'<button class="mega g" id="nx">'+(REP?'✔ 好 了':last?'✔ 這 一關 完成':'➡ 下 一段')+'<i class="cdb" style="animation-duration:'+ms+'ms"></i></button>':'<button class="mega" id="again">🎤 再 錄 一次</button>')+
-   (u?'<button class="tb" id="mine">▶ 聽 自己</button>':'')+'<button class="tb" id="std">🔊 聽 標準</button>'+(ok?'<button class="tb" id="again">🎤 再 錄</button>':'<button class="tb" id="nx">➡ 先 往下</button>')+'</div>');
+   (u?'<button class="tb" id="mine">▶ 聽 自己</button>':'')+'<button class="tb" id="std">🔊 聽 標準</button><button class="tb" id="spc" aria-label="換 速度 再 聽">'+spL(SPD)+'</button>'+(ok?'<button class="tb" id="again">🎤 再 錄</button>':'<button class="tb" id="nx">➡ 先 往下</button>')+'</div>');
   if(ok){var tok=RUN;CDI=later(ms,function(){if(tok===RUN)next(i)})}}
 function hold(){clearInterval(CDI);var c=$('.cdb');if(c)c.remove()}
 function next(i){if(REP){REP=0;endView();return}if(RUNX&&RUNX.q[LIST[i]]==null)RUNX.sec+=segTime();if(i+1<LIST.length)lesson(i+1);else stageEnd()}
@@ -135,12 +139,12 @@ function endView(){reset();setTop('lsn');var E=ENDV;if(E.st==='f'){finView();ret
 /* 🏁 總驗收：整篇 一段 接 一段，不 先 聽，直接 錄（沒有 麥克風 ＝ 整篇 聽＋跟著 唸）*/
 function startFinal(){micOpen(function(){LIST=segsOf('f');REP=0;SIL3=0;if(!MIC){RUNX=null;flisten(0);return}var r=lsG('rdrun');if(r&&r.st==='f'&&r.day===today()&&r.k>0&&r.k<LIST.length)RUNX=r;else runNew('f');fseg(RUNX.k||0)})}
 function fhead(i){return '🏁 整篇 連著 唸　第 <b>'+(i+1)+'</b>／'+LIST.length+' 段'}
-function fseg(i){reset();if(i>=LIST.length){finalEnd();return}var k=LIST[i];RUNX.k=i;runSave();SEGT=Date.now();frame(k,fhead(i));$('#stp').innerHTML='<span class="sp on">🏁 總驗收：不 先 聽，直接 唸</span>';
+function fseg(i){reset();STEP=null;if(i>=LIST.length){finalEnd();return}var k=LIST[i];RUNX.k=i;runSave();SEGT=Date.now();frame(k,fhead(i));$('#stp').innerHTML='<span class="sp on">🏁 總驗收：不 先 聽，直接 唸</span>';$('.lsn').classList.add('s3');
   act('<div class="big">預備…</div>');later(800,function(){recGo(k,function(o,r,R){var okv=o&&!o.silent;tally(k,o,r,R);SIL3=okv?0:SIL3+1;
     if(SIL3>=3){SIL3=0;act('<div class="big">🤫 沒有 聽到 聲音</div><p>還 在 嗎？準備 好 了 再 按。</p><div class="row"><button class="mega" data-fs="'+i+'">▶ 繼續 唸</button></div>');return}
     act(okv?'<div class="sbig" style="color:'+(o.tot>=80?'#7CF0A8':o.tot>=70?'#FFD54A':'#FF8A8A')+'">'+o.tot+'<small>分</small></div>':'<div class="big">🤫 沒有 聽到，先 往下</div>');later(okv?1100:900,function(){fseg(i+1)})})})}
-function flisten(i){reset();if(i>=LIST.length){finalEnd();return}var k=LIST[i],tok=RUN;frame(k,fhead(i));$('#stp').innerHTML='<span class="sp on">🏁 整篇 聽＋跟著 唸</span>';act('<div class="big">🗣 跟著 一起 唸</div>');
-  later(350,function(){play(G,k,function(){if(tok===RUN)later(500,function(){flisten(i+1)})},$('#le'),1)})}
+function flisten(i){reset();STEP=[flisten,i];if(i>=LIST.length){finalEnd();return}var k=LIST[i],tok=RUN;frame(k,fhead(i));$('#stp').innerHTML='<span class="sp on">🏁 整篇 聽＋跟著 唸</span>';act('<div class="big">🗣 跟著 一起 唸</div>');
+  later(350,function(){play(G,k,function(){if(tok===RUN)later(500,function(){flisten(i+1)})},$('#le'),SPD)})}
 function finalEnd(){reset();var q=RUNX?RUNX.q:{},L=LIST,av=avOf(L,q),FIN=lsG('rdfin')||[],prev=null,ST=stDone(),pa=[],x;for(x=FIN.length-1;x>=0&&prev==null;x--)prev=FIN[x].a;for(x in ST)if(ST[x]&&ST[x].a!=null)pa.push(ST[x].a);
   var base=prev!=null?prev:pa.length?Math.round(pa.reduce(function(a,b){return a+b},0)/pa.length):null;FIN.push({a:av,t:Date.now()});lsP('rdfin',FIN.slice(-10));
   ENDV={st:'f',L:L,q:q,base:base,bl:prev!=null?'上 一次':'練習 的 時候'};RUNX=null;lsP('rdrun',null);finView()}
@@ -170,7 +174,7 @@ function tips(){var T=[
   $('#pane').innerHTML='<div class="tips">'+T.map(function(t){return '<div class="tip"><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="ex en">'+t[2]+'</div></div>'}).join('')+'</div>'}
 function sents(){var B=best(),N=DATA[G].segs.length,n=Object.keys(B).length,sm=Object.keys(B).reduce(function(a,k){return a+B[k]},0),av=n?Math.round(sm/n):0;
   $('#pane').innerHTML='<div class="ctl">'+(TAB==='all'?'<button id="pall" class="on">▶ 從 頭 唸 全文</button><button id="pstop">⏸ 停</button>':'<span class="prog">🎤 錄 過 '+n+'／'+N+' 段'+(n?'｜⭐ 整篇 '+Math.round(sm/N)+' 分｜錄 過 的 平均 '+av+' 分':'')+'</span>')+
-  '<button id="spd">'+(SPD<1?'🐢 慢速（0.75）':'🚶 正常 速度')+'</button><button id="zh" class="'+(ZH?'on':'')+'">整句 中文 '+(ZH?'開':'關')+'</button><button id="tp" class="'+(TIP?'on':'')+'">💡 提示 '+(TIP?'開':'關')+'</button></div>'+
+  '<button id="zh" class="'+(ZH?'on':'')+'">整句 中文 '+(ZH?'開':'關')+'</button><button id="tp" class="'+(TIP?'on':'')+'">💡 提示 '+(TIP?'開':'關')+'</button>'+spBar()+'</div>'+
   '<div class="sl'+(ZH?'':' noz')+(TIP?'':' notip')+'">'+DATA[G].segs.map(function(s,k){var b=B[k];return '<div class="sc" data-k="'+k+'"><div class="no">'+(k+1)+'<em>'+s.emo+'</em></div><div class="e en">'+sHTML(s.en,null,s)+'</div><div class="bt"><button data-p="'+k+'" aria-label="聽">🔊</button><button data-pa="'+k+'" aria-label="暫停">⏸</button><button class="sp" data-sk="'+k+'" aria-label="速度">'+spL(SPK[k]||SPD)+'</button>'+(TAB==='rec'?'<button class="rc" data-r="'+k+'" aria-label="錄音">🎤</button>':'')+'</div><div class="z">'+esc(s.zh)+'</div><div class="tp">'+esc(s.tip)+'</div>'+(TAB==='rec'?'<div class="sb">'+(b!=null?'<span class="bd" style="background:'+col(b)+'">⭐ 最好 '+b+' 分</span>':'<span style="color:#9A92C8">還 沒 錄</span>')+'</div>':'')+'</div>'}).join('')+'</div>'}
 function playAll(k){if(k>=DATA[G].segs.length){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.classList.remove('now')});return}var c=document.querySelector('.sc[data-k="'+k+'"]');[].forEach.call(document.querySelectorAll('.sc'),function(x){x.classList.toggle('now',x===c)});c.scrollIntoView({block:'center',behavior:'smooth'});
   var tok=window.__RDTOK=(window.__RDTOK||0)+1;play(G,k,function(){if(window.__RDTOK!==tok)return;setTimeout(function(){if(window.__RDTOK===tok)playAll(k+1)},/[,]\*?$/.test(DATA[G].segs[k].en)?250:700)},c)}
@@ -201,10 +205,12 @@ document.addEventListener('click',function(e){var w=e.target.closest&&e.target.c
   if(b.id==='lg'){logView();return}if(b.dataset.lg){var lx=b.dataset.lg.split('.');logCard(+lx[0],+lx[1]);return}
   if(b.id==='rt'||b.id==='rt2'){if(RUNX&&!REP){RUNX.sec+=segTime();runSave()}FREE='';ovx();history.replaceState(null,'','?g='+G+LVA);route();return}
   if(b.id==='pz'){gpause(!PAUSED);if(PAUSED)hold();return}
+  if(b.dataset.sp!=null){spSet(+b.dataset.sp);if(MODE==='free'){if(AU&&PLAY){AU.defaultPlaybackRate=SPD;AU.playbackRate=SPD}return}var st2=STEP;if($('.tipv')){if(TIPC)tipShow(TIPC[0],TIPC[1],TIPC[2]);return}if(st2){reset();var pb=$('#pz');if(pb){pb.textContent='⏸ 暫停';pb.classList.remove('on')}st2[0](st2[1])}return}
+  if(b.id==='spc'){hold();spSet(SPS[(SPS.indexOf(SPD)+1)%SPS.length]);play(G,LIST[RUNX&&!REP?RUNX.k:0],null,$('#le'),SPD);return}
   if(b.id==='tre'){if(TIPC)tipShow(TIPC[0],TIPC[1],TIPC[2]);return}if(b.id==='tgo'){if(TIPC)tipShow(TIPC[0],TIPC[1]+1,TIPC[2]);return}
   if(b.id==='nx'){next(RUNX&&!REP?RUNX.k:0);return}
   if(b.id==='again'){hold();var ii=RUNX&&!REP?RUNX.k:0,tr=TRY;reset();TRY=tr;SEGT=Date.now();$('#le').innerHTML=sHTML(DATA[G].segs[LIST[ii]].en,null,DATA[G].segs[LIST[ii]]);L2(ii);return}
-  if(b.id==='std'){hold();play(G,LIST[RUNX&&!REP?RUNX.k:0],null,$('#le'),1);return}
+  if(b.id==='std'){hold();play(G,LIST[RUNX&&!REP?RUNX.k:0],null,$('#le'),SPD);return}
   if(b.id==='mine'){hold();stop();if(window.__RDMINE){var m=new Audio(window.__RDMINE);var pp=m.play();if(pp&&pp.catch)pp.catch(function(){})}return}
   if(b.dataset.re!=null){var kk=+b.dataset.re;micOpen(function(){if(!MIC){endView();return}REP=1;LIST=[kk];lesson(0)});return}
   if(b.id==='nxs'){var E=ENDV;if(E.st+1<STG().length)startStage(E.st+1);else startFinal();return}
@@ -219,9 +225,9 @@ document.addEventListener('click',function(e){var w=e.target.closest&&e.target.c
   if(b.dataset.r){var r=+b.dataset.r;if(typeof scGate==='function'&&!me())scGate(function(){if(typeof SCH!=='undefined'&&SCH.close)SCH.close();if(typeof scBar==='function')scBar();recOne(r)});else recOne(r);return}
   if(b.id==='rstop'){window.__RDEND&&window.__RDEND();return}if(b.id==='ox'){ovx();if(FREE&&TAB==='rec')sents();return}
   if(b.id==='pall'){window.__RDTOK=(window.__RDTOK||0)+1;playAll(0);return}if(b.id==='pstop'){window.__RDTOK=(window.__RDTOK||0)+1;stop();return}
-  if(b.id==='spd'){SPD=SPD<1?1:.75;sents();return}if(b.id==='zh'){ZH=!ZH;sents();return}if(b.id==='tp'){TIP=!TIP;sents();return}});
+  if(b.id==='zh'){ZH=!ZH;sents();return}if(b.id==='tp'){TIP=!TIP;sents();return}});
 function mdA(){var B=document.body;B.className=B.className.replace(/\bmd(0|zh|kk|ip)\b|\bwzh\b/g,'').trim()+' md'+MD+(WZH?' wzh':'');[].forEach.call(document.querySelectorAll('#rsw [data-md]'),function(x){x.classList.toggle('on',x.dataset.md===MD)});var z=document.getElementById('wzh');if(z)z.classList.toggle('on',WZH)}
 (function(){var d=document.createElement('div');d.id='rsw';d.innerHTML='<button id="wzh">中文</button><div class="r2"><button data-md="0">無</button><button data-md="zh">雙語注音</button><button data-md="kk">KK</button><button data-md="ip">IPA</button></div>';document.getElementById('hd').appendChild(d);mdA()})();
-window.__RD={DATA:DATA,mdA:mdA,words:words,sHTML:sHTML,best:best,route:route,commit:commit,src:function(){return window.__RDSRC},st:function(){return {MIC:MIC,RUNX:RUNX,LIST:LIST,MODE:MODE,PAUSED:PAUSED,REP:REP}}};
+window.__RD={DATA:DATA,mdA:mdA,words:words,sHTML:sHTML,best:best,route:route,commit:commit,src:function(){return window.__RDSRC},st:function(){return {SPD:SPD,MIC:MIC,RUNX:RUNX,LIST:LIST,MODE:MODE,PAUSED:PAUSED,REP:REP}}};
 /* 開始：沒有 ?g= ➜ 先 選 年級；有 ➜ 🗺 練功 路線，而且 一 進來 就 先 登入（一次），之後 不 再 打斷 */
 if(!HASG)pickG();else if(FREE)lobby();else{route();if(typeof scGate==='function'&&!me())try{scGate(function(){try{if(typeof SCH!=='undefined'&&SCH&&SCH.close)SCH.close()}catch(e){}if(typeof scBar==='function')scBar();if(MODE==='route')route()})}catch(e){}}

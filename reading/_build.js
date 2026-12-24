@@ -41,7 +41,9 @@ const TIPS = [
 const CARD = require('./_card.js');
 const SIL = 'data:audio/wav;base64,' + (() => { const n = 800, b = Buffer.alloc(44 + n); b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24); b.writeUInt32LE(8000, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(n, 40); b.fill(128, 44); return b.toString('base64'); })();
 const CSS = fs.readFileSync(path.join(D, '_app.css'), 'utf8') + CARD.CSS;
-const JS = CARD.JS + '\n' + fs.readFileSync(path.join(D, '_app.js'), 'utf8').replace('__DATA__', () => JSON.stringify(S)).replace('__TIPS__', () => JSON.stringify(TIPS)).replace('__SIL__', () => SIL);
+/* 第一次打開的速度：現在的示範 1 分鐘約 210 個字（老師：語速稍快）➜ 預設 0.7 ＝ 約 150 個字；換了新的慢速示範以後改回 1 */
+const SPD0 = '.7';
+const JS = CARD.JS + '\n' + fs.readFileSync(path.join(D, '_app.js'), 'utf8').replace('__DATA__', () => JSON.stringify(S)).replace('__TIPS__', () => JSON.stringify(TIPS)).replace('__SIL__', () => SIL).replace('__SPD0__', () => SPD0);
 /* 2026-12-13 第一百一十五次（老師 第 8 點）：兩個 網址
  *   教師 版 index.html ＝〔中文〕〔無〕〔雙語注音〕〔KK〕〔IPA〕＋每 個 字 右上角〔🔍〕（點〔🔍〕＝ 單字 發音 秒懂 頁；點 字 照舊）
  *   學生 版 s.html   ＝ 暫時 拿掉 注音 切換（只 留〔中文〕）和〔🔍〕 */
