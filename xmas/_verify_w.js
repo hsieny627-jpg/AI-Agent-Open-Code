@@ -75,5 +75,5 @@ async function teach(b, v) {
 (async () => {
   const t0 = Date.now(), vs = (process.argv[2] || 'ipadL').split(','), only = process.argv[3] || '', b = await chromium.launch({ args: SRV.ARGS }), J = []; const add = (k, f) => { if (!only || only.split(',').indexOf(k) >= 0) J.push(f); };
   add('times', () => times(b)); add('send', () => send(b)); vs.forEach(v => { add('work', () => work(b, v)); add('mail', () => mail(b, v)); add('teach', () => teach(b, v)); });
-  await Promise.all(J.map(j => j().catch(e => { F++; if (global.LP) console.log('錯誤', LP.E.slice(0, 3)); console.log('❌ 停住：' + String(e.stack || e).slice(0, 600)); }))); await b.close(); console.log((F ? '❌ ' : '✅ ') + 'xmas 用心作品 ' + vs + ' ' + only + ' ' + N + ' 項，失敗 ' + F + '（' + Math.round((Date.now() - t0) / 1000) + ' 秒）'); process.exit(F ? 1 : 0);
+  /* 一次最多 3 個畫面（2026-12-24：5 個一起跑，電腦太忙，老師看卡片那一段等不到，網頁其實是好的）*/ const run = async () => { let j; while ((j = J.shift())) await one(j); }, one = j => (j().catch(e => { F++; if (global.LP) console.log('錯誤', LP.E.slice(0, 3)); console.log('❌ 停住：' + String(e.stack || e).slice(0, 600)); })); await Promise.all([run(), run(), run()]); await b.close(); console.log((F ? '❌ ' : '✅ ') + 'xmas 用心作品 ' + vs + ' ' + only + ' ' + N + ' 項，失敗 ' + F + '（' + Math.round((Date.now() - t0) / 1000) + ' 秒）'); process.exit(F ? 1 : 0);
 })();
