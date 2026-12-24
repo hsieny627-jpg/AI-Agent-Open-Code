@@ -42,6 +42,8 @@ const GES = {
   storm: q => [[q.x, q.y], [q.x, q.y]],
   /* 水晶：手指 從 下面 滑 上來 經過 那個 字 */
   gem: q => [[q.x, q.y + 60], [q.x, q.y + 24], [q.x, q.y], [q.x, q.y]],
+  /* 冰球：手指 在 字 的 下面，往上 推（戰士 在 手指 上面 一點）*/
+  hockey: q => [[q.x, q.y + 74], [q.x, q.y + 56], [q.x, q.y + 38], [q.x, q.y + 20]],
   tower: q => [[q.x, q.y], [q.x, q.y - 60], [q.x, q.y - 150], [q.x, q.y - 260]],
   top: q => [0, .2, .4, .6].map(z => [q.cx + (q.x - q.cx) * z, q.cy + (q.y - q.cy) * z])
 };
