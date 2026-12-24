@@ -30,7 +30,7 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', 
         /* 答錯頁：每 一個 錯 選項 都 有 💡 */
         const F = [], picks = q.sec === 'D' ? [null] : q.sec === 'F' ? [q.w.slice(0, -1) + 'x'] : q.o.slice(1);
         for (const k of picks) { BUSY = false; R.Q.length = R.k; if (q.sec === 'D') { n2Fin(q, { 0: 2, 1: 1, 2: 3, 3: 4 }, null); R.k--; R.Q.length = R.k; } else { R.pick = k; miss(k); } await wait(30);
-          const b = document.querySelector('#fbx'), t = b.textContent, w = b.getBoundingClientRect(); if (!/💡/.test(t)) F.push('沒有 💡'); if (b.scrollHeight > b.clientHeight + 2) F.push('答錯頁 放不下 ' + (b.scrollHeight - b.clientHeight)); if (/null|undefined/.test(t)) F.push('答錯頁 null');
+          const b = document.querySelector('#fbx'), t = b.textContent, w = b.getBoundingClientRect(); if (!/💡/.test(t) && !b.querySelector('.ef')) F.push('沒有 💡（字首音題 ＝ 沒有新的簡單版面）'); if (b.scrollHeight > b.clientHeight + 2) F.push('答錯頁 放不下 ' + (b.scrollHeight - b.clientHeight)); if (/null|undefined/.test(t)) F.push('答錯頁 null');
           b.querySelectorAll('.gw').forEach(g => { const r = g.getBoundingClientRect(); if (r.right > w.right + 1 || r.left < w.left - 1) F.push('字 超出 答錯頁 ' + g.textContent); if (/^[A-Za-z]/.test(g.textContent) && !g.querySelector('i').textContent && !/^be/i.test(g.textContent)) F.push('答錯頁 沒有 中文 ' + g.textContent); });
           if (q.sec !== 'D' && q.sec !== 'F') { const kw = b.querySelectorAll('.gls .kwok').length, x = b.querySelectorAll('.ypv .kwx').length; if (!kw || !x) F.push('沒有 標 重點（金 ' + kw + '、紅 ' + x + '）' + k); if (kw === b.querySelectorAll('.gls .gw').length && kw > 2) F.push('整句 都 金黃'); }
           FBN++; stopSay(); document.querySelector('#fb').classList.remove('on'); }

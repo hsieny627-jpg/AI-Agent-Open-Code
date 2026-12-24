@@ -103,13 +103,14 @@ D.CE.forEach(c => { n++; if (!fs.existsSync(path.join(__dirname, 'img', c.k + '.
           const f = await p.evaluate(() => { const gw = [].slice.call(document.querySelectorAll('#fb .gw'));
             return { on: document.querySelector('#fb').classList.contains('on'), bg: getComputedStyle(document.querySelector('#fb .box')).backgroundImage,
               gw: gw.length, emp: gw.filter(x => !x.querySelector('i').textContent.trim() && !/^(to|a\.?|[A-Za-z]\.?)$/i.test(x.querySelector('b').textContent.replace(/[.,?!]/g, ''))).map(x => x.querySelector('b').textContent),
-              tr: (document.querySelector('#fb .tr') || {}).textContent || '', zh: R.q.zh, nx: !!document.querySelector('#fbn'), t: tLeft(),
+              tr: (document.querySelector('#fb .tr') || {}).textContent || '', ef: (function(){var e=document.querySelector('#fb .ef');if(!e)return null;var g=[].slice.call(e.querySelectorAll('.gls .gw i'));return {ok:!!e.querySelector('.efc.ok,.efr .efz'),zh:!!g.length&&g.every(function(x){return x.textContent.trim()})}})(), zh: R.q.zh, nx: !!document.querySelector('#fbn'), t: tLeft(),
               big: gw.length ? parseFloat(getComputedStyle(gw[0].querySelector('b')).fontSize) : 99, ltr: !!document.querySelector('#fb .ltr canvas'),
               ov: document.querySelector('#fb .box').scrollHeight - document.querySelector('#fb .box').clientHeight }; });
           n++; if (!f.on || !/gradient/.test(f.bg)) E.push(tag + ' ' + g.id + '：答錯沒有綠底解說');
           n++; if (!f.gw && !f.ltr) E.push(tag + ' ' + g.id + '：解說沒有逐字中文');
           n++; if (f.emp.length) E.push(tag + ' ' + g.id + '：這些字下面沒有中文 ' + f.emp.join(' '));
-          n++; if ([f.tr.replace(/\s/g, ''), f.tr.replace(/\s/g, '').replace('你的名字是什麼？（', '').replace('）', '')].every(t => t.indexOf(String(f.zh).replace(/\s/g, '')) < 0))   /* 2026-11-04：「2 ＝ two（二）。」本身 有 括號，不可以 先 拿掉 ） 再 比 */   /* 第三十八次：整句 中文 詞 和 詞 空 一格 */ E.push(tag + ' ' + g.id + '：沒有整句翻譯 ' + JSON.stringify([f.zh, f.tr]));
+          n++; if (f.ef) { if (!f.ef.ok || !f.ef.zh) E.push(tag + ' ' + g.id + '：字首音答錯頁（第一百五十次新版面）沒有正確答案，或那個字下面沒有中文 ' + JSON.stringify(f.ef)); }   /* 2026-12-25 第一百五十次 第 9 點：新版面拿掉整句，只留那個字＋中文 */
+          else if ([f.tr.replace(/\s/g, ''), f.tr.replace(/\s/g, '').replace('你的名字是什麼？（', '').replace('）', '')].every(t => t.indexOf(String(f.zh).replace(/\s/g, '')) < 0))   /* 2026-11-04：「2 ＝ two（二）。」本身 有 括號，不可以 先 拿掉 ） 再 比 */   /* 第三十八次：整句 中文 詞 和 詞 空 一格 */ E.push(tag + ' ' + g.id + '：沒有整句翻譯 ' + JSON.stringify([f.zh, f.tr]));
           n++; if (f.nx && g.id !== 'q9') E.push(tag + ' ' + g.id + '：還沒唸完 3 次就有〔▶ 下一題〕');
           n++; if (Math.abs(f.t - t1) > .05) E.push(tag + ' ' + g.id + '：解說的時候倒數還在走');
           n++; if (f.big < 30) E.push(tag + ' ' + g.id + '：解說英文太小 ' + f.big);
@@ -122,9 +123,9 @@ D.CE.forEach(c => { n++; if (!fs.existsSync(path.join(__dirname, 'img', c.k + '.
           n++; if (!s1.nx) E.push(tag + ' ' + g.id + '：唸完 3 次還是沒有〔▶ 下一題〕');
           if (g.id === 'q9') { n++; const r9 = await p.evaluate(() => ({ n3: document.querySelectorAll('#n3 span').length, say: window.__say.length }));
             if (r9.n3 !== 1 || r9.say - s0 > 6) E.push(tag + ' q9：答錯頁 要 只唸 1 次（3 句）：' + JSON.stringify(r9) + ' 從 ' + s0); }
-          if (g.id === 'q4' || g.id === 'q5') { n++; const lw = await p.evaluate(() => ({ dot: !!document.querySelector('#fb .lnh'), y: (document.querySelector('#fb .yp') || {}).textContent || '' }));
+          if (g.id === 'q4' || g.id === 'q5') { n++; const lw = await p.evaluate(() => ({ dot: !!document.querySelector('#fb .lnh') || document.querySelectorAll('#fb .ef .efcv canvas').length === 2, y: (document.querySelector('#fb .yp') || document.querySelector('#fb .efy') || {}).textContent || '' }));
             if (!lw.dot && !(g.id === 'q4' && vp[0] === 820)) E.push(tag + ' ' + g.id + '：答錯頁 沒有「頂天立地 ● 要 碰到 線」');
-            n++; const nc = await p.evaluate(() => document.querySelectorAll('#fb .ltr canvas').length); if (nc < 2 && !(g.id === 'q4' && vp[0] === 820)) E.push(tag + ' ' + g.id + '：答錯頁 要 有 兩個 字母 都 畫 在 格線 上（題目／比一比 ＋ 正確答案）：' + nc); if (vp[0] === 1920 && !/^[cosvwxz]$/i.test(await p.evaluate(() => R.q.want || ''))   /* 大小寫 形狀 一樣 的 字 浮 起來 ＝ 會 被 看成 另一個 大小寫（不是 頂天立地 的 錯）*/ && !/沒有 碰到/.test(lw.y)) E.push(tag + ' ' + g.id + '：寫 浮 起來 的 字 沒有 說「沒有 碰到 …線」：' + lw.y.slice(0, 40)); }
+            n++; const nc = await p.evaluate(() => document.querySelectorAll('#fb .ltr canvas,#fb .ef .efcv canvas').length); if (nc < 2 && !(g.id === 'q4' && vp[0] === 820)) E.push(tag + ' ' + g.id + '：答錯頁 要 有 兩個 字母 都 畫 在 格線 上（題目／比一比 ＋ 正確答案）：' + nc); if (vp[0] === 1920 && !/^[cosvwxz]$/i.test(await p.evaluate(() => R.q.want || ''))   /* 大小寫 形狀 一樣 的 字 浮 起來 ＝ 會 被 看成 另一個 大小寫（不是 頂天立地 的 錯）*/ && !/沒有 碰到|沒碰到/.test(lw.y)) E.push(tag + ' ' + g.id + '：寫 浮 起來 的 字 沒有 說「沒有 碰到 …線」：' + lw.y.slice(0, 40)); }
           n++; if (s1.tts.length) E.push(tag + ' ' + g.id + '：沒有語音檔，用了瀏覽器語音 ' + s1.tts.slice(0, 2).join('、'));
           if (SHOT && vp[0] !== 1920) await p.screenshot({ path: path.join(SHOT, 'g3m_' + g.id + '_fb_' + vp[0] + '.png') });
           await p.click('#fbn'); await p.waitForTimeout(500);

@@ -100,8 +100,8 @@ async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#
       n++; if (info.bad.length) E.push(tag + ' 第 ' + (i + 1) + ' 題（' + info.id + '）' + info.bad.join('、'));
       const ok = i >= 2; if (!ok) wrongIds.push(info.qid);
       const r = await s.evaluate(() => 0); await answer(s, ok).then(x => { if (/^no/.test(x)) E.push(tag + ' 找不到 答案 按鈕 ' + x); });
-      if (!ok) { await s.waitForTimeout(500); n++; const fb = await s.evaluate(() => { const f = document.getElementById('fb'); return { on: f && !f.hidden, t: f ? f.textContent : '', zh: document.querySelectorAll('#fb .gw i, #fb .gls i').length }; });
-        if (!fb.on || !/💡/.test(fb.t)) E.push(tag + ' 答錯頁 沒有 出來 或 沒有 💡 ' + JSON.stringify(fb).slice(0, 120)); }
+      if (!ok) { await s.waitForTimeout(500); n++; const fb = await s.evaluate(() => { const f = document.getElementById('fb'); return { on: f && !f.hidden, ef: !!(f && f.querySelector('.ef')), t: f ? f.textContent : '', zh: document.querySelectorAll('#fb .gw i, #fb .gls i').length }; });
+        if (!fb.on || !(fb.ef || /💡/.test(fb.t))) E.push(tag + ' 答錯頁沒有出來（要有 💡，字首音題要有「✔ 正確」）' + JSON.stringify(fb).slice(0, 120)); }
       }
     if (!FULL) { /* 平板 每 5 題 送 一次 ➜ 直接 送 現在 的 */ await s.evaluate(() => recPart()); await s.waitForTimeout(1200); const crw = dget('rooms/' + RM + '/crw') || {}; n++; if (!Object.keys(crw).length) E.push(tag + ' 平板 的 作答 沒有 到 大螢幕（crw）');
       await h.click('#crend').catch(() => {}); await h.waitForSelector('#wagnx', { timeout: 12000 }).catch(() => {}); await h.evaluate(() => { const b = document.getElementById('wagnx'); if (b) b.click(); }); await h.waitForTimeout(2500);

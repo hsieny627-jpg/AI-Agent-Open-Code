@@ -812,7 +812,7 @@ function load(){if(!SCON){hide('rpin');hide('rpwait');show('rpout');return}
 function msg(t,x){var m=document.getElementById('rpm');m.className='on';document.getElementById('rpmb').innerHTML='<div>'+t+'</div><div class="bt"><button class="no" data-m="x">👌 知道了</button></div>'}
 function ask(id){var k=kOf(id),fr=freeOk(id),pr=fr?0:price(id),t=k==='t'?tre(id)[1]:'';
   if(CAT.LIM[id]&&STOCK[id]===0){msg('🏷 已經 換完 了<br><span class="note">全部 學生 一共 只有 5 個</span>');return}
-  if(CAT.END[id]&&nowS()>=CAT.END[id]){msg('⏳ 已經 下架 了（10 月 31 號）');return}
+  if(CAT.END[id]&&nowS()>=CAT.END[id]){msg('⏳ 已經 下架 了（'+endTxt(CAT.END[id])+'）');return}
   if(CAT.TX[id]&&tierMax()<CAT.TX[id]){var tq=CAT.TX[id];msg('🔒 這是 <b>'+(typeof RPFX!=='undefined'?RPFX.tb(tq,1):'')+'</b> 專屬 寶物<br><span class="note">⚔ 戰力 到 '+nf(CAT.TIER[tq-1][0])+' 就 升到 這一階（現在 '+nf(RV.power)+'）</span>');return}
   if(RV.lv<need(id)){msg('🔒 要 <b>Lv '+need(id)+'</b> 才 換得到<br><span class="note">現在 Lv '+RV.lv+'：多 練習 就會 升級 ⭐</span>');return}
   if(!fr&&RV.coins<pr){msg('🪙 還差 <b>'+(pr-RV.coins)+'</b> 金幣<br><span class="note">答對、改對、進步 都會 拿到 金幣</span>');return}

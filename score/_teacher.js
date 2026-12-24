@@ -1039,9 +1039,9 @@ function hPrint(){var d=new Date(DATA.now+288e5),dt0=d.getUTCFullYear()+' 年 '+
 var F2BX=null,F2B4=null,F2ST=0;   /* 2026-12-22 第一百四十五次：🏁 期末〔新版〕題庫 加密 ➜ 這台 電腦 有 鑰匙（老師 專用 頁 打過 通關密語）才 解開 */
 function f2Ld(){if(F2ST)return;F2ST=1;try{if(!localStorage.getItem('f2key'))return}catch(e){return}var L=['fin2enc.js','fin2enc4.js','fin2rt.js','f2bank.js'],i=0;(function nx(){if(i>=L.length){F2.dec(F2.saved()).then(function(B){F2BX=F2BK(B,'../g3mid/');F2ST=2;if(DATA)draw()},function(){});F2.dec(F2.saved(),window.FIN2E4).then(function(B){F2B4=F2BK(B,'../g3mid/');if(DATA)draw()},function(){});return}var s=document.createElement('script');s.src='../g3mid/'+L[i++];s.onload=nx;document.head.appendChild(s)})()}
 function bankOf(set){if(/^g(3gm_g3|4gm_g4)f-([xng](25|50)|x00)$/.test(set)){var FB=/^g4/.test(set)?F2B4:F2BX;if(FB)return {name:FB.name+(/x00$/.test(set)?'':'｜'+f2nm(set)),qs:FB.qs};f2Ld();return null}var mo=/^g([34])gm_vs-o(.+)$/.exec(set);if(mo)return bankOf('g'+(mo[1]==='3'?4:3)+'gm_vs-'+mo[2]);   /* 第九十三次 H：別的 年級 的 題目 ＝ 換回 那 一個 年級 的 題庫 */
-  var mx=/^g(\\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set);if(mx)return BANK['g'+mx[1]+'gm_'+mx[2]]||null;var m=/^g(\\d)gm_vs-([sr])(.+)$/.exec(set);if(m)return BANK['g'+m[1]+'gm_'+m[3]]||BANK['g*r1_'+m[3]]||null;   /* 第五十五次 第 7 點：⚔️ 左右 對戰 用 某個 主題 ＝ 原本 那個 遊戲 的 題庫 */
+  var mx=/^g(\\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set);if(mx)return BANK['g'+mx[1]+'gm_'+mx[2]]||null;if(BANK[set])return BANK[set];var m=/^g(\\d)gm_vs-([sr])(.+)$/.exec(set);if(m)return BANK['g'+m[1]+'gm_'+m[3]]||BANK['g*r1_'+m[3]]||null;   /* 第五十五次 第 7 點：⚔️ 左右 對戰 用 某個 主題 ＝ 原本 那個 遊戲 的 題庫 */
   return BANK[set]||BANK[String(set).replace(/^g\\d/,'g*')]||null}
-function qOf(k){var a=k.split('#'),b=bankOf(a[0]);return b&&b.qs[+a[1]]?{set:b,q:b.qs[+a[1]]}:null}
+function qOf(k){var a=k.split('#'),b=bankOf(a[0]),j=b&&b.ix?b.ix.indexOf(+a[1]):+a[1];return b&&b.qs[j]?{set:b,q:b.qs[j]}:null}   /* 2026-12-25 第一百五十次：ix ＝ 題號對照（vs/_more.js LB）*/
 function kn(q){return q.kn||KN[q.k]||''}
 var KN={read:'👀 認讀',listen:'🎧 聽力',zh2en:'看中文選英文',en2zh:'看英文選中文',trap:'⚠️ 易錯'};
 /* D18 A（老師 2026-10-12）：「「she」哪一個唸的是它？」➜「👀 she　🔊 聽 1～4：哪一個是 she？」（句子加「」）；老師 2026-10-16 ➜「哪一個號碼 唸的是 she？」

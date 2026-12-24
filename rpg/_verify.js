@@ -200,9 +200,9 @@ function serve() { return new Promise(ok => { const T = { '.html': 'text/html', 
     G.post({ a: 'rpgb', pw: 'pw-verify', room: '7777', t0: Date.now(), list: [{ id: '40205', c: 600, x: 0, tre: ['t01'] }] });
     for (const r of ['7778', '7779']) G.post({ a: 'rpgb', pw: 'pw-verify', room: r, t0: Date.now(), list: [{ id: '40205', c: 500, x: 0 }] });   /* 一次最多 500：再發兩次，才買得起背景、名字框 */
     await p.reload(); await p.waitForTimeout(1800); await p.click('#tabs [data-t="m"]'); await p.waitForTimeout(200);
-    const m0 = await p.evaluate(() => ({ cat: document.querySelectorAll('.scat button').length, soon: document.querySelectorAll('.scat button.soon').length, it: document.querySelectorAll('#shop > .sgrid .it').length,
+    const m0 = await p.evaluate(() => ({ cat: document.querySelectorAll('.scat button').length, soon: document.querySelectorAll('.scat button.soon').length, it: document.querySelectorAll('#shop > .sgrid .it').length, gone: Object.keys(CAT.END).filter(id => id.slice(0, 3) === 's01' && Date.now() >= CAT.END[id]).length,   /* 限時寶物過期就從商城消失（日期到了是正常的）*/
       rows: [].map.call(document.querySelectorAll('.srow'), x => x.textContent), halo: !!document.querySelector('#stage .halo') }));
-    if (m0.cat !== 10 || m0.soon !== 0 || m0.it !== 20 || m0.rows.length !== 4 || !/500/.test(m0.rows[0]) || !/1,200.*Lv 5/.test(m0.rows[1]) || !/2,500.*Lv 10/.test(m0.rows[2]) || !/5,000.*Lv 20.*學霸/.test(m0.rows[3]))
+    if (m0.cat !== 10 || m0.soon !== 0 || m0.it !== 20 - m0.gone || m0.rows.length !== 4 || !/500/.test(m0.rows[0]) || !/1,200.*Lv 5/.test(m0.rows[1]) || !/2,500.*Lv 10/.test(m0.rows[2]) || !/5,000.*Lv 20.*學霸/.test(m0.rows[3]))
       E.push(tag + '：商城不對（類 ' + m0.cat + '、🔜 ' + m0.soon + '、' + m0.it + ' 種、排：' + m0.rows.join('｜') + '）');
     if (m0.halo) E.push(tag + '：發獎勵 送了 下架 的 舊 ✨ 光環（第二十二次：要 換成 🪙 40）');
     await p.click('#shop [data-id="s0116"]'); await p.waitForTimeout(150);

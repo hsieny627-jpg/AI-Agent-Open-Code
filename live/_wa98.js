@@ -13,7 +13,7 @@ function waBtn() { return '<button class="big go wa98b" data-wa98="1">🔍 錯�
 function waKey(set) {
   var mo = /^g([34])gm_vs-o(.+)$/.exec(set); if (mo) return waKey('g' + (mo[1] === '3' ? 4 : 3) + 'gm_vs-' + mo[2]);
   var c = [], mx = /^g(\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set), m = /^g(\d)gm_vs-([sr])(.+)$/.exec(set);
-  if (mx) c.push('g' + mx[1] + 'gm_' + mx[2]); else if (m) c.push('g' + m[1] + 'gm_' + m[3], 'g*r1_' + m[3]); else c.push(set, String(set).replace(/^g\d/, 'g*'));
+  if (mx) c.push('g' + mx[1] + 'gm_' + mx[2]); else if (m) c.push(set, 'g' + m[1] + 'gm_' + m[3], 'g*r1_' + m[3]); else c.push(set, String(set).replace(/^g\d/, 'g*'));
   if (F2SET(set)) return set;   /* 期末〔新版〕：題庫 加密，大螢幕 自己 解開（waF2）*/
   for (var i = 0; i < c.length; i++) if (QBF[c[i]]) return c[i]; return ''; }
 /* 期末〔新版〕題庫 ＝ 這台 電腦 存 的 鑰匙 解開 g3mid/fin2enc.js ➜ g3mid/f2bank.js 換 成 一樣 的 格式 */
@@ -36,7 +36,7 @@ function waLsn(q) { return !!(q.al || (q.au && /🎧|聽/.test(String(q.q || '')
 function waOpen() { if (!waCan()) return; var c = waCfg(); WA98.busy = 1; waShell('<div class="wa98m">⏳ 讀取 全班 的 作答…</div>');
   var done = function (v) { WA98.busy = 0; var L = waAgg(v, +c.t).slice(0, 3); WA98.i = 0; WA98.L = [];
     if (!L.length) { waShell('<div class="wa98m">🎉 這一次 全班 沒有 答錯 的 題目<br><small>（或是 平板 還 在 送：等 5 秒 再 按 一次〔🔄 重新 整理〕）</small></div>'); return; }
-    var k = 0; L.forEach(function (s) { waBank(s.k, function (b) { s.q = b && b.qs && b.qs[s.qi]; s.bn = b && b.name; if (++k < L.length) return;
+    var k = 0; L.forEach(function (s) { waBank(s.k, function (b) { s.q = b && b.qs && b.qs[b.ix ? b.ix.indexOf(s.qi) : s.qi]; s.bn = b && b.name; if (++k < L.length) return;
       WA98.L = L.filter(function (x) { return x.q; }); if (!WA98.L.length) { waShell('<div class="wa98m">找不到 題目（題庫 還 沒 更新）</div>'); return; } waDraw(1); }); }); };
   if (typeof LDB === 'undefined' || !LDB.on()) { done({}); return; }
   LDB.get('rooms/' + H.code + '/crw').then(done, function () { done({}); }); }
@@ -102,7 +102,7 @@ function waAvgPage() { var c = waCfg(), g = String(H.cls).charAt(0), A = (typeof
 function waGate2() { if (!WAG.on) return; clearTimeout(WAG.T); var c = waCfg(); waShell('<div class="wa98m">⏳ 讀取 全班 的 作答…</div>');
   var done = function (v) { if (!WAG.on) return; var L = waAgg(v, +c.t).slice(0, 5), k = 0; WAG.L = [];
     if (!L.length) { waGateDone('🎉 這一次 全班 沒有 答錯 的 題目'); return; }
-    L.forEach(function (s) { waBank(s.k, function (b) { s.q = b && b.qs && b.qs[s.qi]; s.bn = b && b.name; if (++k < L.length) return;
+    L.forEach(function (s) { waBank(s.k, function (b) { s.q = b && b.qs && b.qs[b.ix ? b.ix.indexOf(s.qi) : s.qi]; s.bn = b && b.name; if (++k < L.length) return;
       WAG.L = L.filter(function (x) { return x.q; }); WA98.L = WAG.L.slice(0, 3); WA98.i = 0; if (!WAG.L.length) { waGateDone('找不到 題目（題庫 還 沒 更新）'); return; } waOver(); }); }); };
   if (typeof LDB === 'undefined' || !LDB.on()) { done({}); return; }
   LDB.get('rooms/' + H.code + '/crw').then(done, function () { done({}); }); }

@@ -99,10 +99,10 @@ Object.keys(D.PHOTO).forEach(k => { n++; if (!fs.existsSync(path.join(__dirname,
           if (g.id === 'm8') { n++; const e8 = await p.evaluate(() => ({ g: !!document.querySelector('#pas span.evg'), wf: document.getElementById('wf').classList.contains('on') }));
             if (!e8.g || e8.wf) E.push(tag + ' m8 答錯：原文 那一句 沒有 綠底（或 還沒 唸 就 跳 頁）' + JSON.stringify(e8)); await p.waitForFunction(() => document.getElementById('wf').classList.contains('on'), null, { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(150); }   /* 第二十九次：證據 一句一句 唸 ➜ 等 唸完 才 跳 */
           n++; const f = await p.evaluate(() => { const w = document.getElementById('wf'), gw = [].map.call(w.querySelectorAll('.gw'), x => [x.querySelector('b').textContent, x.querySelector('i').textContent]);
-            return { on: w.classList.contains('on'), bg: getComputedStyle(w.querySelector('.box')).backgroundImage, gw, tr: (w.querySelector('.tr') || {}).textContent || '', n3: w.querySelectorAll('#n3 span').length, nx: !!document.getElementById('wfn'), run: TM.run,
+            return { on: w.classList.contains('on'), bg: getComputedStyle(w.querySelector('.box')).backgroundImage, gw, tr: (w.querySelector('.tr') || {}).textContent || '', ef: (function(){var e=document.querySelector('#wf .ef');if(!e)return null;var g=[].slice.call(e.querySelectorAll('.gls .gw i'));return {ok:!!e.querySelector('.efc.ok,.efr .efz'),zh:!!g.length&&g.every(function(x){return x.textContent.trim()})}})(), n3: w.querySelectorAll('#n3 span').length, nx: !!document.getElementById('wfn'), run: TM.run,
               big: parseFloat(getComputedStyle(w.querySelector('.gw b') || w).fontSize), out: w.querySelector('.box').scrollHeight > w.querySelector('.box').clientHeight + 2 }; });
           const zhN = f.gw.filter(x => x[1]).length;
-          if (!f.on || !/14, 122, 58|0E7A3A/i.test(f.bg) || !f.gw.length || zhN < Math.min(1, f.gw.length) || !/^整句：\S/.test(f.tr) || f.n3 !== 1 /* 2026-12-05 第七十二次：答錯頁 預設 唸 1 次（〔🔁 唸 2 次〕才 2 次）*/ || f.nx || f.run || f.big < 28 || f.out)
+          if (!f.on || !/14, 122, 58|0E7A3A/i.test(f.bg) || !f.gw.length || zhN < Math.min(1, f.gw.length) || !(f.ef ? f.ef.ok && f.ef.zh : /^整句：\S/.test(f.tr)) /* 第一百五十次 第 9 點：字首音新版面沒有整句 */ || f.n3 !== 1 /* 2026-12-05 第七十二次：答錯頁 預設 唸 1 次（〔🔁 唸 2 次〕才 2 次）*/ || f.nx || f.run || f.big < 28 || f.out)
             E.push(tag + ' ' + g.id + '：答錯頁 不對 ' + JSON.stringify(f).slice(0, 220));
           if (SHOT && vp[0] === 820) await p.screenshot({ path: path.join(SHOT, 'mt_' + g.id + '_no.png') });
           /* 唸 的 時候 點〔🔊 再聽〕不會 卡住 */

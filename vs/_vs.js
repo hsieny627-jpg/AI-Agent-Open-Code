@@ -112,11 +112,8 @@ var VS = (function () {
     zhUI(k, q, c);
     if (q.dg) dgUI(k, q, c); else if (c.pm) pmUI(k, q, c);
   }
-  /* 2026-12-25 第一百五十次 第 10 點（老師）：🔁 類似題〔中文〕按鈕 ➜ 題目每一個英文字正下方出現中文（vs/_zh150.js；選項不放）*/
-  function zhUI(k, q, c) { if (!(c.rc || c.rd) || c.pm === 'train' || q.dg || q.hw || !window.VSZH) return; var h = $('#h' + k), v = h.querySelector('.vq'), r = h.querySelector('.vrc'), sd = S.side[k];
-    if (!v || !r || /[\u4e00-\u9fff]/.test(oText(q, 0)) || !VSZH.mark([h.querySelector('.vcue .vct'), v], q)) return;
-    var row = document.createElement('div'), b = document.createElement('button'); row.className = 'vrcr'; r.parentNode.insertBefore(row, r); row.appendChild(r); b.type = 'button'; b.className = 'vzh'; b.textContent = '中文'; row.appendChild(b);
-    var set = function () { h.classList.toggle('zhon', !!sd.zh); b.classList.toggle('on', !!sd.zh); }; set(); b.onclick = function (e) { e.stopPropagation(); sd.zh = !sd.zh; set(); }; }
+  /* 2026-12-25 第一百五十次（老師）：🔁 類似題 ➜ 題目每一個英文字正下方一定有中文，沒有按鈕（vs/_zh150.js；選項不放）*/
+  function zhUI(k, q, c) { if (!(c.rc || c.rd) || c.pm === 'train' || q.dg || q.hw || !window.VSZH || (TOPIC && /^ph/.test(TOPIC.k || ''))) return;   /* 自然發音只考聲音 ＝ 不放中文 */ var h = $('#h' + k), v = h.querySelector('.vq'); if (v && VSZH.mark([h.querySelector('.vcue .vct'), v], q)) { h.classList.add('zhon'); if (VSZH.n > 14) h.classList.add('zhlong'); } }
   /* 2026-12-11 第一百零五次 D：✍️ 寫字 題（聽完 才 可以 寫；超出 格子 第一次 ＝ 再 寫 一次、不 算 錯）*/
   function hwUI(k, q, c) { var h = $('#h' + k), host = h.querySelector('.vhwh'), er = h.querySelector('.er'), go = h.querySelector('.go');
     var lock = function () { return !S || !S.cur || S.cur.wait || S.cur.rev || c.pick != null; };
@@ -293,22 +290,42 @@ var VS = (function () {
   /* 答對頁／答錯頁（🔒 永久 原則 10：逐字 中文、整句 中文 詞 空 一格、唸到 哪 亮到 哪；答錯 預設 唸 一次（〔🔁 唸 2 次〕可以 開）、答對 唸 一次）*/
   function fb(k, q, c, ok, p, em) {
     var gl = q.gl ? glHTML(q) : '<div class="vgl en">' + q.ag.map(function (x) { return '<span class="w"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') + '</div><div class="vaz keepsp">' + esc(q.az) + '</div>';
-    var h = $('#h' + k);
+    var h = $('#h' + k), RT = rightOf(q);
     h.className = 'vh fb ' + (ok ? 'good' : 'bad');
-    h.innerHTML = ok ? '<div class="vfh">✅ 答對 了！<b>＋' + p + '</b>' + (S.cur.first === k + 1 && S.side[1 - k] ? '<i>⚡ 搶先！</i>' : '') + (c.rc ? '<i>✨ 學會 了！</i>' : '') + '</div>' + (S.side[1 - k] && em > 1 ? '<div class="vcombo">' + (S.side[k].st >= 3 ? '🔥 ' + S.side[k].st + ' 連對' : '👑 決勝') + '・能量 ✖' + em + '</div>' : '') + gl
+    h.innerHTML = ok ? '<div class="vfh">✅ 答對 了！<b>＋' + p + '</b>' + (S.cur.first === k + 1 && S.side[1 - k] ? '<i>⚡ 搶先！</i>' : '') + (c.rc ? '<i>✨ 學會 了！</i>' : '') + '</div>' + (S.side[1 - k] && em > 1 ? '<div class="vcombo">' + (S.side[k].st >= 3 ? '🔥 ' + S.side[k].st + ' 連對' : '👑 決勝') + '・能量 ✖' + em + '</div>' : '') + '<div class="vrgt">' + (RT[1] ? '<div class="vok">' + RT[0] + '</div>' + RT[1] : '') + gl + '</div>'
       : '<div class="vfh">' + (c.pick == null ? '⏰ 時間 到' : '❌ 再 想 一下') + (em <= -3 ? '<small class="vcz">🔥 連對 歸零（不 扣 分）</small>' : '') + '</div>' +
-        (c.pick != null ? '<div class="vme en"><span>你 選 的</span><s>' + (c.my != null ? esc(c.my) : q.dg ? '' : q.html ? q.o[c.pick] : esc(q.o[c.pick])) + '</s></div>' + (q.h[c.pick] && !c.noh ? '<div class="vwhy">💡 ' + esc(q.h[c.pick]) + '</div>' : '') : '') +
-        '<div class="vok">✅ 正確 答案</div>' + gl + '<div class="vnext">🔁 等一下 會 換 一個 字 再 考 一次 ' + RP2BTN() + '</div>';
+        (c.pick != null ? '<div class="vme vwrg en"><span>✖ 你 選 的</span><s>' + (c.my != null ? esc(c.my) : q.dg ? '' : q.html ? q.o[c.pick] : esc(q.o[c.pick])) + '</s></div>' : '') +
+        '<div class="vrgt"><div class="vok">' + RT[0] + '</div>' + RT[1] + gl + '</div>' + (c.pick != null && q.h[c.pick] && !c.noh ? '<div class="vwhy">💡 ' + esc(q.h[c.pick]) + '</div>' : '') + '<div class="vnext">🔁 等一下 會 換 一個 字 再 考 一次 ' + RP2BTN() + '</div>';
     /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光；預設 唸 1 次＋〔🔁 唸 2 次〕（score/_kw.js）*/
     if (q.hw && window.VSHW) { var bx = document.createElement('div'); bx.className = 'vhwok'; bx.appendChild(VSHW.letter(q.hw, Math.min(130, Math.max(80, innerHeight * .12)))); var at = h.querySelector('.vgls,.vgl'); if (at) at.parentNode.insertBefore(bx, at); }
-    if (!ok && q.hw) { var me = h.querySelector('.vme'); if (me) { me.classList.remove('en'); me.innerHTML = '<span>你 寫 的</span><b class="vhwme">' + esc(c.my || '') + '</b>'; } var rb0 = h.querySelector('.rp2'); if (rb0) rb0.onclick = function () { var on = !RP2(); RP2(on); document.querySelectorAll('.rp2').forEach(function (x) { x.classList.toggle('on', on); }); }; }
-    else if (!ok) { KWM(h.querySelector('.vme s'), h.querySelectorAll('.vgl .w'));
+    if (!ok && q.hw) { var me = h.querySelector('.vme'); if (me) { me.classList.remove('en'); me.innerHTML = '<span>✖ 你 寫 的</span><b class="vhwme">' + esc(c.my || '') + '</b>'; } var rb0 = h.querySelector('.rp2'); if (rb0) rb0.onclick = function () { var on = !RP2(); RP2(on); document.querySelectorAll('.rp2').forEach(function (x) { x.classList.toggle('on', on); }); }; }
+    else if (!ok) { var VA = h.querySelector('.vans'), WR = /哪一個\s*字\s*錯/.test(plain(q.q)); var PV = TOPIC && /^ph/.test(TOPIC.k || '') && (VA || RT[2]); if (WR) fixAns(h, q); else if (PV) tileDiff(h); else if (VA) KWM(h.querySelector('.vme s'), VA.querySelectorAll('.w')); else { KWM(h.querySelector('.vme s'), h.querySelectorAll('.vgl .w')); onlyAns(h, q); }
       /* 2026-12-09 第八十九次 C 第二部分：② 🔍 關鍵 在 這裡（⚔️ 本來 就 會「換 一個 字 再 考 一次」＝ ③，所以 只 放 ②）*/
-      if (window.W3) { var ZG = {}; (q.gl ? [].concat.apply([], q.gl.map(function (l) { return l.t; })) : q.ag || []).forEach(function (x) { if (x && x[0]) ZG[String(x[0]).toLowerCase().replace(/’/g, "'")] = x[1]; });
-        var w3 = W3.make(h, { tap: tapSay, cell: '.w', okSel: '.vgl .kwok', zh: function (w) { return ZG[String(w).toLowerCase().replace(/’/g, "'")] || ''; }, swap: false }); if (w3) w3.show(h.querySelector('.vaz')); } var rb = h.querySelector('.rp2'); if (rb) rb.onclick = function () { var on = !RP2(); RP2(on); document.querySelectorAll('.rp2').forEach(function (x) { x.classList.toggle('on', on); }); }; }
+      if (window.W3 && !PV) { var ZG = {}; (q.gl ? [].concat.apply([], q.gl.map(function (l) { return l.t; })) : q.ag || []).forEach(function (x) { if (x && x[0]) ZG[String(x[0]).toLowerCase().replace(/’/g, "'")] = x[1]; });
+        var w3 = W3.make(h, { tap: tapSay, cell: '.w', okSel: VA ? '.vans .kwok' : '.vgl .kwok', zh: function (w) { return ZG[String(w).toLowerCase().replace(/’/g, "'")] || ''; }, swap: false }); if (w3) w3.show(h.querySelector('.vwhy') || h.querySelector('.vrgt')); } var rb = h.querySelector('.rp2'); if (rb) rb.onclick = function () { var on = !RP2(); RP2(on); document.querySelectorAll('.rp2').forEach(function (x) { x.classList.toggle('on', on); }); }; }
     /* 2026-12-03 第七十一次：直立 iPad 半邊 放不下（對話 兩 行＋你 選 的＋💡）➜ 只有 放不下 時 才 縮小 一階、兩階 */
     ['t1', 't2'].forEach(function (t) { if (h.scrollHeight > h.clientHeight + 2) h.classList.add(t); });
   }
+  /* 2026-12-25 第一百五十次：黃色那一塊一定看得到「正確的選項」：選項不在那一句裡（短文題、「這一句在回答哪一題」、字母題、圖片題）➜ 正確的選項放在最上面；找錯字的題 ➜ 標題寫「正確的句子」。回傳 [標題, 正確選項的 HTML] */
+  function rightOf(q) { var K0 = '✔ 正確 答案', raw = q.html ? String(q.o[0]) : esc(q.o[0]), t = plain(raw), N = function (x) { return String(x || '').replace(/[’‘]/g, "'").toLowerCase().replace(/[^a-z0-9\u3105-\u312f\u4e00-\u9fff]/g, ''); };
+    if (q.dg || q.hw) return [K0, '']; if (/哪一個\s*字\s*錯/.test(plain(q.q))) return [/沒錯/.test(t) ? '✔ 這一句 沒錯' : '✔ 正確 的 句子', ''];
+    if (/<(svg|img)/.test(raw)) return [K0, '<div class="vans vanp">' + raw + '</div>'];
+    var L = N((q.gl ? [].concat.apply([], q.gl.map(function (l) { return l.t; })) : q.ag || []).map(function (x) { return x[0]; }).join('')), me = N(t), ph = TOPIC && /^ph/.test(TOPIC.k || '');
+    if (q.gl && q.gl.some(function (l) { return N(l.t.map(function (x) { return x[0]; }).join('')) === me; }) && L !== me) return [K0, '', 1];   /* 字母聲音題：第一行就是正確的字母 ➜ 不用再寫一次 */
+    if (!me || L === me || (!ph && (L + '|' + N(q.ae) + '|' + N(q.az)).indexOf(me) >= 0)) return [K0, ''];
+    var el = document.createElement('div'), C = null; el.innerHTML = raw; if (!ph && /[A-Za-z]/.test(t) && window.VSZH && VSZH.mark([el], { o: q.o, ot: q.ot })) C = [].map.call(el.querySelectorAll('.vzw'), function (z) { return [z.querySelector('b').textContent, z.querySelector('small').textContent]; });
+    return [K0, '<div class="vans en">' + (C ? C.map(function (x) { return '<span class="w"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') : '<span class="w"><b>' + raw + '</b></span>') + '</div>']; }
+  /* 自然發音：音標一格一格比，不一樣的那一格 ＝ 你選的紅框、正確的綠框 */
+  function tileDiff(h) { var A = h.querySelectorAll('.vme s .zc,.vme s .zv'), B = h.querySelectorAll('.vans .zc,.vans .zv'); if (!A.length || A.length !== B.length) return; [].forEach.call(A, function (a, i) { if (a.textContent !== B[i].textContent) { a.classList.add('vdn'); B[i].classList.add('vdy'); } }); }
+  /* 找錯字的題：只框「改好的那個字」（題目那一句沒有的字）*/
+  function fixAns(h, q) { var nz = function (x) { return String(x || '').replace(/[’‘]/g, "'").toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, ''); }, T = plain(q.q).replace(/([.?!])/g, '$1 ').split(/\s+/).map(nz).filter(Boolean), O = T.join(' ').replace(/ '/g, "'").split(' ');
+    var C = [].slice.call(h.querySelectorAll('.vgl .w b')), W = C.map(function (b) { return nz(b.textContent); }); C.forEach(function (b, i) { var w = W[i], j = i; if (!w) return; while (/^'/.test(W[j]) && j) { j--; w = W[j] + w; } if (/^'/.test(W[i + 1] || '')) w = w + W[i + 1]; if (w.split(' ').some(function (x) { return O.indexOf(x) < 0; })) b.classList.add('kwok'); }); var s = h.querySelector('.vme s'); if (s) s.innerHTML = '<span class="kwx">' + s.innerHTML + '</span>'; }
+  /* 2026-12-25 第一百五十次：選項只是一個字（或一句話裡的一小段）➜ 只框正確選項的那幾個字，不要整句都框（一眼看出差在哪裡）*/
+  function onlyAns(h, q) { var nz = function (x) { return String(x || '').replace(/[’‘]/g, "'").toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, ''); }, wd = function (x) { return String(x || '').split(/[\s,.?!]+/).map(nz).filter(Boolean); };
+    var C = [].slice.call(h.querySelectorAll('.vgl .w')), R0 = wd(oText(q, 0)), A = C.map(function (e) { return wd((e.querySelector('b') || e).textContent); }), n = 0; A.forEach(function (a) { n += a.length; }); if (!R0.length || R0.length >= n) return;
+    var J = A.map(function (a) { return a.join(' '); }); for (var i = 0; i < J.length; i++) if (/^'/.test(J[i]) && i) { var j = i - 1; while (j > 0 && /^'/.test(A[j].join(' '))) j--; var w = J[j] + J[i]; for (var m = j; m <= i; m++) J[m] = w; }
+    var hit = C.map(function (e, i) { return A[i].some(function (w) { return R0.indexOf(w) >= 0; }) || R0.indexOf(J[i]) >= 0; }), K = C.map(function (e) { return e.querySelector('b.kwok'); });
+    if (!K.some(function (b, i) { return b && hit[i]; })) return; K.forEach(function (b, i) { if (b && !hit[i]) b.classList.remove('kwok'); }); }
   /* 2026-12-03 第六十九次：一行 一句（對話 兩 行）；每 一個 英文 字 正下方 中文；? 下面「嗎」緊靠 前 一個 字；一行 一行 唸，唸到 哪 亮到 哪 */
   function glHTML(q) { var n = 0; q.gl.forEach(function (l) { n += l.t.length; });
     return '<div class="vgls' + (n > 9 ? ' long' : '') + '">' + q.gl.map(function (l) { return '<div class="vgl en">' + l.t.map(function (x) { return '<span class="w' + (x[2] ? ' pu' : '') + '"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') + '</div>'; }).join('') + '</div><div class="vaz keepsp">' + esc(q.az) + '</div>'; }
@@ -431,5 +448,5 @@ var VS = (function () {
     CRP = { room: m[1], t: 0 }; var D = DB(); if (!D) { cover('📶 現場任務 還沒 開'); return; }
     cover('⏳ 等 老師 開始 ⚔️ 左右 對戰…'); D.poll('rooms/' + CRP.room + '/cr', 900, crOn); }
   window.xForce = function () { if (!S || S.over) return false; var did = send(); endView('⏰ 時間 到！成績 送 給 老師 了。<br>👀 請 看 大螢幕：排行榜 和 頒獎 典禮'); return did; };
-  return { init: init, tap: tap, st: function () { return S; }, bk: function () { return BK(); }, T: function () { return T; }, topic: function () { return TOPIC && TOPIC.k; }, _round: round, _reveal: reveal, _bm: function () { return BM.v; }, _fin: function () { return isFin(); }, _fit: function (pm) { var B = BK(), n = 0; for (var i = 0; i < B.length; i++) if (!B[i].dg && fitPM(pm, B[i]) === pm) n++; return [n, B.length]; } };
+  return { init: init, tap: tap, st: function () { return S; }, bk: function () { return BK(); }, T: function () { return T; }, topic: function () { return TOPIC && TOPIC.k; }, _round: round, _show: function (k, i, m) { var q = BK()[i], o = q.o.map(function (x, j) { return j; }); S.cur.rev = 0; S.cur.q[k] = { i: i, f: q.f, ord: shuf(o), pick: null, ms: null, rd: 1, pm: m && !q.dg && !q.hw ? fitPM(m, q) : '' }; draw(k); return $('#h' + k); }, _load: function (tp, cb) { loadTopic(tp, cb); }, _reveal: reveal, _bm: function () { return BM.v; }, _fin: function () { return isFin(); }, _fit: function (pm) { var B = BK(), n = 0; for (var i = 0; i < B.length; i++) if (!B[i].dg && fitPM(pm, B[i]) === pm) n++; return [n, B.length]; } };
 })();

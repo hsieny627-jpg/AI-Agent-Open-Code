@@ -26,13 +26,13 @@ function serve() { return new Promise(r => { const T = { '.html': 'text/html', '
         /* 找 一個 四選一（文字 選項）的 遊戲，選 一個 錯 的 */
         const r = await p.evaluate(async site => { const out = { tried: 0 };
           const box = site === 'g3mid' ? '#fb' : '#wf';
-          const list = site === 'g3mid' ? GM.map((g, i) => i).filter(i => /^q(7|8)$/.test(GM[i].id)) : GM.filter(g => g.id === 'm4' || g.id === 'm1').map(g => g.id);
+          const list = site === 'g3mid' ? GM.map((g, i) => i).filter(i => /^q(7|8)$/.test(GM[i].id)) : GM.filter(g => !/^m(1|2|5|7|8)$/.test(g.id)).map(g => g.id);   /* 2026-12-25 第一百五十次 第 9 點：m1 m2 m5 換成字首音新版面（沒有〔🔁 唸 2 次〕），改量別的遊戲 */
           for (const k of list) { out.tried++;
             try { start(k); } catch (e) { out.e = String(e); continue; } await new Promise(s => setTimeout(s, 900));
             const q = R.q; if (!q || !q.o) { out.noq = 1; continue; }
             if (site === 'g3mid') miss(q.o.filter(o => o !== q.o[0] && o !== q.a)[0] || q.o[1]); else pick(1);
             await new Promise(s => setTimeout(s, 400));
-            const x = document.querySelector(box); if (!x || !x.classList.contains('on')) { continue; }
+            const x = document.querySelector(box); if (!x || !x.classList.contains('on') || x.querySelector('.ef')) { continue; }
             out.game = k; out.n3 = document.querySelectorAll('#n3 span').length;
             out.kwx = document.querySelectorAll(box + ' .kwx').length; out.kwok = document.querySelectorAll(box + ' .kwok').length;
             out.you = (document.querySelector(box + ' .ypv') || {}).textContent;

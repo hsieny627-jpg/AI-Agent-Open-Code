@@ -62,9 +62,9 @@ const GRS = process.env.GR ? [+process.env.GR] : [3, 4], VPS = [[1024, 768], [82
           await p.evaluate(() => { try { if (typeof miss === 'function' && !R.gs) miss(null); else if (typeof tOut === 'function') tOut(); else if (typeof pick === 'function') pick(-1); } catch (e) { window.__ERR = e.message; } });
           await p.waitForTimeout(gid === 'm8' ? 3600 : 700);   /* 短文 偵探 答錯 ＝ 先 原文 那一句 綠底 唸 一次 才 換 答錯頁 */
           n++; const f = await p.evaluate(() => { const x = document.getElementById('fbx') || document.getElementById('wbox'), on = x && (x.closest('.on') || (x.offsetParent !== null)), g = x && x.querySelector('#gls, .gls, .gl'), tr = x && x.querySelector('.tr, .wz, .fz');
-            const r = x && x.getBoundingClientRect(), b = g && g.querySelector('b'); return { on: !!on, gl: g ? [...g.querySelectorAll('i')].filter(i => i.textContent.trim()).length : -1, tr: tr ? tr.textContent : '', fs: b ? parseFloat(getComputedStyle(b).fontSize) : 0, fit: r ? r.bottom <= innerHeight + 2 : false, err: window.__ERR || '' }; });
+            const r = x && x.getBoundingClientRect(), b = g && g.querySelector('b'); return { on: !!on, gl: g ? [...g.querySelectorAll('i')].filter(i => i.textContent.trim()).length : -1, tr: tr ? tr.textContent : '', ef: x ? !!x.querySelector('.ef .efc.ok,.ef .efr') : false, fs: b ? parseFloat(getComputedStyle(b).fontSize) : 0, fit: r ? r.bottom <= innerHeight + 2 : false, err: window.__ERR || '' }; });
           if (!f.on || f.err) E.push(tag + ' 第 ' + (lv + 1) + ' 關 ' + gid + ' 時間 到 沒有 答錯頁 ' + JSON.stringify(f));
-          else { if (!/[一-鿿]/.test(f.tr)) E.push(tag + ' 第 ' + (lv + 1) + ' 關 ' + gid + ' 答錯頁 沒有 整句 中文 ' + JSON.stringify(f));
+          else { if (!f.ef && !/[一-鿿]/.test(f.tr))   /* 第一百五十次 第 9 點：字首音新版面沒有整句，那個字下面有中文（下面一行會量）*/ E.push(tag + ' 第 ' + (lv + 1) + ' 關 ' + gid + ' 答錯頁 沒有 整句 中文 ' + JSON.stringify(f));
             if (gid !== 'q10' && gid !== 'q5' && gid !== 'q4' && f.gl === 0) E.push(tag + ' 第 ' + (lv + 1) + ' 關 ' + gid + ' 答錯頁 英文 字 下面 沒有 中文');
             if (f.fs && f.fs < 24) E.push(tag + ' 第 ' + (lv + 1) + ' 關 ' + gid + ' 答錯頁 英文 字 太 小 ' + f.fs); }
           await p.evaluate(() => { try { stopSay && stopSay(); } catch (e) {} });

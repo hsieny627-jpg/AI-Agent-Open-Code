@@ -25,7 +25,7 @@ const GREV={mvow:['cvc','聽到 字 就 知道 中間 是 哪 一個 母音 ＝ 
   mpat:['seg','知道 字 是 幾 個 方框、幾 個 聲音 ＝ 看到 新 字 知道 怎麼 拆'],mcnt:['seg','數 得 出 聲音 ＝ 聽音 拼字 的 第一步'],mspl:['seg','聽 一個 字 寫 得 出來 ＝ 聽寫、作文 都 用 得 到'],
   mcoin:['chg','只 差 一個 字母 也 分 得 出來 ＝ 不 會 看錯 字'],mking:['cvc','看 到 字 自己 唸 得 出來 ＝ 自己 讀 課本、讀 故事'],mbub:['d_sh','sh ch th 不 拆 開 ＝ ship、chin、thin 唸 得 對'],msyl:['syl','長 的 字 一塊 一塊 唸 ＝ 課本 的 長 單字 不 怕']};
 let G=null;
-function QI(x){return QW.indexOf(x)}
+function QI(x){return QW0.indexOf(x)}
 /* 第五十六次（老師 的 簡報「適應性 難度」：答錯 的 字 會 變成 下一波 的 題目 ＝ 間隔 重複）：答錯 的 字 隔 1 題 以上 再 出 一次（同 一種 遊戲 用 得 到 才 出），上面 寫「🔁 剛才 錯 的 字 再 挑戰」*/
 function pickW(f){G.re=0;if(G.rq&&G.rq.length){const k=G.rq.findIndex(r=>r.at<=G.q&&f(r.x));if(k>=0){const r=G.rq.splice(k,1)[0];G.re=1;return r.x}}return R(QW.filter(f))}
 function reTag(){return G.re?'<div class="mtag w" style="margin-bottom:6px">🔁 剛才 錯 的 字 再 挑戰！</div>':''}
@@ -299,7 +299,7 @@ function qBub(){const x=pickW(y=>y.on.concat(y.co).some(c=>DIG.indexOf(c)>=0)),U
   G.hk={ok:()=>{const used=[];U.forEach(u=>{const b=[].find.call(B().querySelectorAll('.bub'),e=>e.textContent===u&&used.indexOf(e)<0);used.push(b);b.click()})},no:()=>{const b=[].find.call(B().querySelectorAll('.bub'),e=>e.textContent!==U[0]);b.click()}};begin(GM.mbub.T,()=>info);play1(x.c)}
 /* ══ 10 🏭 音節 工廠（Factory）══ */
 function qSyl(){G.re=0;const s=R(SYLW),ex=SH([].concat(...SYLW.filter(y=>y!==s).map(y=>y[1]))).filter(y=>s[1].indexOf(y)<0).slice(0,3),cards=SH(s[1].concat(ex));let got=[];G.mach=G.mach||0;
-  const info={w:s[0],au:AV.has('bk_'+s[0])?'bk_'+s[0]:'w_c55_baby',zh:s[3],idx:QW.length+SYLW.indexOf(s),spec:SPECS[s[0]],tip:s[0]+' ＝ '+s[1].join(' ＋ ')+'（2 個 紅框 ＝ 2 個 音節）'};
+  const info={w:s[0],au:AV.has('bk_'+s[0])?'bk_'+s[0]:'w_c55_baby',zh:s[3],idx:QW0.length+SYLW.indexOf(s),spec:SPECS[s[0]],tip:s[0]+' ＝ '+s[1].join(' ＋ ')+'（2 個 紅框 ＝ 2 個 音節）'};
   B().innerHTML=reTag()+'<div class="gq">🔊 聽 ➜ 照 順序 選 兩 個 音節 卡 送進 機器</div><div style="font-size:60px">🏭'+'⚙️'.repeat(Math.min(6,G.mach))+'</div><div class="slots"><div class="slot" id="s0"></div><div class="plus">＋</div><div class="slot" id="s1"></div></div><div class="mach">'+cards.map((c,k)=>'<button class="sc" data-k="'+k+'">'+c+'</button>').join('')+'</div>';B().appendChild(earBtn(info.au));
   B().querySelectorAll('.sc').forEach(b=>b.onclick=()=>{if(b.classList.contains('used'))return;const c=cards[+b.dataset.k];b.classList.add('used');$('#s'+got.length).textContent=c;$('#s'+got.length).classList.add('f');const si=s[1].indexOf(c);if(si>=0)say(s[2][si]);got.push(c);
     if(got.length===2){const ok=got.join('|')===s[1].join('|');if(ok){G.mach++;const k=ctr(b);sparks(k[0],k[1],20,'#FFD54A')}answer(ok,Object.assign(info,{yours:ok?undefined:got.join('')}))}});

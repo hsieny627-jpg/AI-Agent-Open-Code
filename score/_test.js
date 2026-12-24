@@ -248,6 +248,15 @@ pages.forEach(f => {
   (h.match(/<script>[\s\S]*?<\/script>/g) || []).forEach((x, i) => { try { new (require('vm').Script)(x.slice(8, -9)); } catch (er) { ok(false, f + '：第 ' + (i + 1) + ' 段程式有語法錯誤：' + er.message); } });
 });
 ok(nG >= 5 && nT >= 8 && nR >= 2, '找得到全部的遊戲頁（' + nG + '）、複習題頁（' + nT + '）、Review 1 複習頁（' + nR + '）');
+/* 2026-12-25 第一百五十次：⚔️ 左右對戰每一個主題的每一題 ➜ 成績記的「第幾題」（q.i）在老師看板題庫要對到同一題。
+   以前 72 個主題對到別的題目、13 個主題沒有題目（老師看板錯題分析、現場任務「全班錯最多」都寫錯）➜ vs/_more.js 的 ix、vs/_build.js 的 MEMLB */
+{ const VT = require('path').join(__dirname, '..', 'vs', 't'), LS = JSON.parse(require('fs').readFileSync(VT + '/list.json', 'utf8')), N = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[^a-z㐀-鿿ㄅ-ㄩ0-9]/g, '');
+  const TEA = require('fs').readFileSync(require('path').join(__dirname, '..', 'teacher', 'index.html'), 'utf8'), i0 = TEA.indexOf('function bankOf(set){'), i1 = TEA.indexOf('function qOf(k){'), i2 = TEA.indexOf('\n', i1);
+  ok(i0 > 0 && i1 > i0, '老師看板：找不到 bankOf／qOf'); const qOf = new Function('BANK', 'F2B4', 'F2BX', 'f2Ld', TEA.slice(i0, i1) + TEA.slice(i1, i2) + '\nreturn qOf;')(BANK, null, null, () => {});
+  [3, 4].forEach(g => LS[g].forEach(tp => { const src = require('fs').readFileSync(VT + '/' + g + '_' + tp.k + '.js', 'utf8'), D = eval('(' + src.slice(src.indexOf('VST(') + 4, src.lastIndexOf(')')) + ')'); let bad = 0, ex = '';
+    D.qs.forEach((q, j) => { const r = qOf('g' + g + 'gm_vs-' + tp.k + '#' + (q.i != null ? q.i : j)), x = r && r.q, A = [q.ot ? q.ot[0] : '', q.o[0], q.ae].map(N).filter(Boolean), B = x ? [x.o && x.o[0], x.ae, x.q].map(N).filter(Boolean) : [];
+      if (!x || !A.some(a => B.some(z => z === a || (a.length > 2 && z.indexOf(a) >= 0) || (z.length > 2 && a.indexOf(z) >= 0)))) { bad++; if (!ex) ex = '第 ' + q.i + ' 題 ' + (q.ae || '') + ' ➜ ' + (x ? x.ae : '沒有題目'); } });
+    ok(!bad, '⚔️ ' + g + ' 年級 ' + tp.k + '：老師看板題目對不上 ' + bad + ' 題（' + ex + '）'); })); }
 Object.keys(BANK).forEach(k => { const b = BANK[k]; if (!b.mem && !b.nq) ok(b.qs.length && b.qs.every(q => q.q && q.o && q.o.length >= 2 && q.o.length <= 4 && q.o.every(x => x)), '題庫 ' + k + '：每一題都要有題目和 2～4 個選項'); });
 
 /* 2026-10-15 D 第 8 件：❤ 用心程度（D12 ① 小華 87 分）、👀 看字卡（D12 ②） */

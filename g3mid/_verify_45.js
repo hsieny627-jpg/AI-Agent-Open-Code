@@ -79,13 +79,13 @@ const ok = (c, m) => { n++; if (!c) E.push(m); };
         ok(s2.want === s2.q && /② 小寫/.test(s2.on), tag + ' 🔤 寫 大寫 對 了 沒有 換 小寫 ' + JSON.stringify(s2));
         /* 寫錯 ＝ 答錯頁 */
         const f = await p.evaluate(async () => { R.lastImg = null; miss('draw'); await new Promise(s => setTimeout(s, 700)); const x = $('#fbx'); return { on: $('#fb').classList.contains('on'), cv: x.querySelectorAll('#ltr canvas').length, n3: x.querySelectorAll('#n3 span').length, tr: (x.querySelector('.tr') || {}).textContent || '' }; });
-        ok(f.on && f.cv === 2 && f.n3 === 2 && /大寫/.test(f.tr), tag + ' 🔤 答錯頁 不對（要 大寫＋小寫 兩個 四線格、唸 2 次、整句）' + JSON.stringify(f));
+        ok(f.on && f.cv === 2 && f.n3 === 1 && /大寫/.test(f.tr), tag + ' 🔤 答錯頁 不對（要 大寫＋小寫 兩個 四線格、預設唸 1 次（第七十二次）、整句）' + JSON.stringify(f));
         await p.waitForTimeout(4500);
         ok(await p.evaluate(() => !!$('#fbn') || !$('#fb').classList.contains('on')), tag + ' 🔤 答錯頁 唸完 沒有 ▶ 下一題');
       }
       if (gid === 'gs') {
-        const f = await p.evaluate(async () => { BUSY = false; const q = R.q, b = [].filter.call(document.querySelectorAll('.gsk'), x => !x.classList.contains(q.o[0]))[0]; b.click(); await new Promise(s => setTimeout(s, 700)); const x = $('#fbx'); return { on: $('#fb').classList.contains('on'), f: x.querySelectorAll('.gsf').length, yp: (x.querySelector('.yp') || {}).textContent || '', em: [].map.call(x.querySelectorAll('.gsf em'), e => e.textContent).join() }; });
-        ok(f.on && f.f === 2 && /Same|Different/.test(f.yp) && /\/[^/]+\/,\/[^/]+\//.test(f.em), tag + ' 👂 答錯頁 不對 ' + JSON.stringify(f));
+        const f = await p.evaluate(async () => { BUSY = false; const q = R.q, b = [].filter.call(document.querySelectorAll('.gsk'), x => !x.classList.contains(q.o[0]))[0]; b.click(); await new Promise(s => setTimeout(s, 700)); const x = $('#fbx'); return { on: $('#fb').classList.contains('on'), f: x.querySelectorAll('.gsf').length, yp: (x.querySelector('.yp') || {}).textContent || '', em: [].map.call(x.querySelectorAll('.gsf em'), e => e.textContent).join(), ef: x.querySelectorAll('.ef .efp .efq').length, ok: ((x.querySelector('.ef .efc.ok') || {}).textContent || ''), zh: [].every.call(x.querySelectorAll('.ef .efq .gw i'), i => i.textContent.trim()) }; });
+        ok(f.on && (f.ef ? f.ef === 2 && /Same|Different/.test(f.ok) && f.zh : f.f === 2 && /Same|Different/.test(f.yp) && /\/[^/]+\/,\/[^/]+\//.test(f.em)), tag + ' 👂 答錯頁 不對 ' + JSON.stringify(f));
       }
       if (gid === 'gc') {
         const f = await p.evaluate(async () => { BUSY = false; const q = R.q, b = [].filter.call(document.querySelectorAll('.gcp'), x => x.dataset.k !== q.k)[0]; b.click(); await new Promise(s => setTimeout(s, 700)); const x = $('#fbx'); return { on: $('#fb').classList.contains('on'), pic: x.querySelectorAll('.gcfb svg,.gcfb img').length, gw: x.querySelectorAll('.gls .gw').length, zh: [].every.call(x.querySelectorAll('.gls .gw i'), i => i.textContent.trim()), yp: x.querySelectorAll('.yp svg,.yp img').length }; });

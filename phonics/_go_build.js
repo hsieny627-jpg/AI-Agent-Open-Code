@@ -6,7 +6,7 @@ const AU = new Set(fs.readdirSync(D('au')).map(f => f.replace(/\.mp3$/, ''))), e
 const SH_ = { h: { b: 's_b', c: 's_k', d: 's_d', f: 's_f', g: 's_g', h: 's_h', j: 's_j', k: 's_k', l: 's_l', m: 's_m', n: 's_n', p: 's_p', r: 's_r', s: 's_s', t: 's_t', v: 's_v', w: 's_w', y: 's_y', z: 's_z', sh: 's_sh', ch: 's_ch', tch: 's_ch', th: 's_th', str: 'cl_strong_0_3', gr: 'cl_angry_1_2', pp: 's_p', bb: 's_b' },
   f: { b: 's_eb', d: 's_ed', g: 's_eg', k: 's_ek', ck: 's_ek', m: 's_em', n: 's_nv', p: 's_ep', t: 's_et', s: 's_s', ll: 's_el', sh: 's_sh', th: 's_th', ng: 's_ng', rd: 's_ed', rt: 's_rr,s_et' } };
 const VS = { 'æ': 's_ae', 'ɛ': 's_eh', 'ɪ': 's_ih', 'ɑ': 's_aa', 'ɑː': 's_aa', 'ʌ': 's_uh', 'i': 's_ee', 'iː': 's_ee', 'oʊ': 's_oa', 'uː': 's_uu', 'ɔː': 's_ao', 'ɔ': 's_ao', 'aɪ': 's_ii', 'ə': 's_ax', 'eɪ': 's_ai', 'ɜ': 's_er', 'ɜː': 's_er', 'ɝ': 's_er' };
-const tiles = g => { const o = { z: [], k: [], i: [] }; g.forEach(x => x.t.forEach(t => { o.z.push([t.t, t.s || '', t.c === 'v' ? 1 : 0]); o.k.push(t.kk || ''); o.i.push(t.ipa || ''); })); return { z: o.z, k: o.k.join(''), i: o.i.join('') }; };
+const tiles = g => { const o = { z: [], k: [], i: [] }; g.forEach(x => x.t.forEach(t => { o.z.push(t.st /* r ＝ ㄖㄨ，兩個一樣大（老師 2026-12-25）*/ ? [t.t + t.s, '', 0] : [t.t, t.s || '', t.c === 'v' ? 1 : 0]); o.k.push(t.kk || ''); o.i.push(t.ipa || ''); })); return { z: o.z, k: o.k.join(''), i: o.i.join('') }; };
 /* 一個字 ➜ 幾台機甲（音節），每台 頭／心／腳 */
 function word(w, au, zh, ic, o) {
   o = o || {}; const g = Z.zy(w); if (!g) { err.push('lesson/_zy.js 沒有這個字：' + w); return null; } const S = [];

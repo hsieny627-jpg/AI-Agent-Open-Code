@@ -250,7 +250,7 @@ const W = {
   courtroom: { g: 'c:K ou:AO r:RC t:T r:R oo:UW m:M', sy: 'court·room' }, flower: { g: 'f:F l:L ow:AW e:AH0 r:RC', sy: 'flow·er' }, shop: { g: 'sh:SH o:AA p:P', sy: 'shop' }
 };
 const VL = 'aeiouy', NAMEV = { a: 'EY', e: 'IY', i: 'AY', o: 'OW', u: 'UW' };
-const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'], Y: '一', V: 'v', NG: 'ㄥ', ZH: 'ʒ' };
+const BKC = { B: 'ㄅ', P: 'ㄆ', M: 'ㄇ', F: 'ㄈ', D: 'ㄉ', T: 'ㄊ', N: 'ㄋ', L: 'ㄌ', K: 'ㄎ', G: 'ㄍ', HH: 'ㄏ', S: 'ㄙ', Z: 'z', JH: 'ㄓ', CH: 'ㄔ', SH: 'ㄕ', TH: 'θ', DH: 'ð', W: 'ㄨ', R: ['ㄖ', 'ㄨ'] /* st:1 ＝ 上下疊、兩個一樣大（老師 Phonics Master 的寫法）；🔒 老師 2026-12-25：不可以把 ㄨ 畫成右上角小字 */, Y: '一', V: 'v', NG: 'ㄥ', ZH: 'ʒ' };
 /* 母音：[大, 右上 小（先 唸）]（第六十六次 66 注音積木）*/
 const BKV = { OY: ['一', 'ㄛ'] /* 第八十六次 toys：ㄛ一（44 音 字卡；小 的 ㄛ 先 唸）*/, AE: ['ㄚ', 'ㄝ'], EH: ['ㄝ'], IH: ['ㄜ', '一'], AA: ['ㄚ'], AO: ['ㄛ'], AH: ['ㄜ'], IY: ['一'], UW: ['ㄨ'], AY: ['ㄞ'], OW: ['ㄨ', 'ㄜ'], EY: ['一', 'ㄝ'], AW: ['ㄠ', 'ㄝ'], UH: ['ㄜ', 'ㄨ'], ERV: ['ㄜ'], ER: ['ㄜ'] };
 /* KK、IPA：[KK, IPA]（phonics/_games.js 的 BKC／BKV；輕 的 母音 AH0 ＝ ə、IY0 ＝ ɪ／i）*/

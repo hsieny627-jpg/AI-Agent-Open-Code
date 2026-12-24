@@ -1,3 +1,4 @@
+/* ⛔ 2026-12-25 沒有使用：老師說機械戰神「很突兀、很奇怪、很醜陋、很難看」➜ 換成每一格正上方的小圓燈（lamp.js）。檔案留著，網頁不載入。 */
 /* phonics/heart/flat.js — 平板不能用 3D、或電腦太慢的時候：機械戰神改用圖（img/m_頭心腳.webp 裝好的、img/n_頭心腳.webp 還沒裝上的外框）
  * 位置、用法跟 scene.js 一模一樣（HS.rect seg word on pop at bot sag storm strike miss win resize step），app.js 不用知道現在是 3D 還是圖。
  * HS.flat(放在哪一塊的前面) ＝ 改用圖 */

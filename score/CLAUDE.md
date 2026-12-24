@@ -1,5 +1,10 @@
 # 成績紀錄（score/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-25 第一百五十次：⚔️ 左右對戰的錯題分析以前寫成別的題目 ➜ 修好（**不用重新部署**）
+- 原因：成績裡記的「第幾題」是題目自己的號碼（`q.i`），老師看板的題庫 `vs/_lbank.json` 卻照清單的位置排 ➜ 72 個主題對不上；第三課基本 l3b1～6、短文沒有題庫；記憶配對變成的題目題庫是空的。
+- 現在：`vs/_more.js` 的 `LB[主題]` 多 `ix`（每一格是第幾題）；`vs/_build.js` `MEMLB`（記憶配對的題）；`score/_teacher.js` `bankOf`／`qOf`、`live/_wa98.js`、`live/_build.js`（`live/qb/*.json`）都照 `ix` 找。8,375 題全部對上。**以前的成績也會顯示正確的題目。**
+- `node score/_test.js` 固定檢查：每一個主題都有題庫、號碼對得上、一題最多 4 個選項。
+
 ## 2026-12-24 第一百四十九次（**要重新部署一次** https://hsieny627-jpg.github.io/AI-Agent-Open-Code/score/update.html ，跟聖誕 ✖5 一起）
 - `_calc.js` `clean()`：`g年級gm_xm-card`／`xm-live` 的正確率、總分 ＝ 真的分數 `raw`（83 分 ＝ 83%，以前 85%）；金幣照舊看 20 格，不會有小數。`xmas/work.js`：20 格的秒數 ＝ 真的用心時間 ÷ 20（一張最多算 20 分鐘；以前固定 1 分鐘），這一項不用部署。
 - `_server.js`：🔒 Review 2 自拍合照的鑰匙 `PHOTOK` ＝ {pub, prv, on}。`GET a=phk` 只給公開鑰匙；`POST a:'phk'`（老師密碼）給打開的鑰匙、第一次存、開／關。已經有鑰匙 ＝ 不會被換掉。

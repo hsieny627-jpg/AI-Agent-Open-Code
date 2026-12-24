@@ -10,6 +10,8 @@ const tok = c => { const o = []; let s = c === '0' ? '' : c; while (s) { const t
 /* 字母 塊：一個 聲音 一塊（th sh ch ph ng ck tch qu x ＝ 一塊）*/
 const CH = ['tch', 'sch', 'ch', 'sh', 'th', 'ph', 'wh', 'ng', 'ck', 'qu', 'ss', 'll', 'ff', 'zz'];
 const chunks = s => { const o = []; while (s) { const c = CH.find(x => s.startsWith(x)) || s[0]; o.push(c); s = s.slice(c.length); } return o; };
+/* 2026-12-25 第一百五十次：won 平常唸 /wʌn/（跟 one 一樣），不照規則 ➜ 停用（off ＝ 不出題；位置留著，第幾題的號碼才不會變）*/
+const OFF = new Set(['won']);
 const out = [];
 R.forEach(([code, w, z]) => {
   if (z < 3.8 || !have.has(code) || BAD.has(code) || NO.has(w)) return;
@@ -23,7 +25,7 @@ R.forEach(([code, w, z]) => {
   const nIn = c => c === 'qu' || c === 'x' ? 2 : 1;
   if (oC.reduce((a, c) => a + nIn(c), 0) !== ot.length || cC.reduce((a, c) => a + nIn(c), 0) !== ct.length) return;
   out.push({ w, c: code, z: Math.round(z * 10) / 10, on: oC, ot, v: m[2], vc, co: cC, ct, mg: m[4] ? 1 : 0,
-    pat: 'C'.repeat(ot.length) + 'V' + 'C'.repeat(ct.length), n: ot.length + 1 + ct.length, long: long ? 1 : 0 });
+    pat: 'C'.repeat(ot.length) + 'V' + 'C'.repeat(ct.length), n: ot.length + 1 + ct.length, long: long ? 1 : 0, ...(OFF.has(w) ? { off: 1 } : {}) });
 });
 fs.writeFileSync(path.join(D, '_qwords.json'), JSON.stringify(out));
 const by = k => { const o = {}; out.forEach(x => o[x[k]] = (o[x[k]] || 0) + 1); return o; };

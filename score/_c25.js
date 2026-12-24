@@ -24,7 +24,7 @@ function hideLinks() {
 }
 /* 下架 頁（build 時 已經 過了 截止 ＝ home.html 就是 這一頁）*/
 function closedPage(g) {
-  return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英語複習任務 已經 結束</title>
-<script>location.replace('../go25/closed.html?g=${g}')</script></head><body style="background:#070A16;color:#fff;font:700 28px sans-serif;text-align:center;padding:40px">🔒 英語複習任務 已經 結束</body></html>`;
+  return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英語複習任務已經結束</title>
+<script>location.replace('../go25/closed.html?g=${g}')</script></head><body style="background:#070A16;color:#fff;font:700 28px sans-serif;text-align:center;padding:40px">🔒 英語複習任務已經結束</body></html>`;
 }
 module.exports = { END, DUE, core, gateHome, gateTeacher, hideLinks, closedPage, closed: () => Date.now() >= END };

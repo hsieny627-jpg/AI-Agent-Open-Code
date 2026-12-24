@@ -61,7 +61,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
       const win = await p.evaluate(async () => { const q = R.q, sc0 = R.score; R.lastLn = { ok: true, dmx: .05, miss: [], over: [] }; WOK(q, document.querySelector('.wleft')); await new Promise(s => setTimeout(s, 120));
         const o = document.getElementById('mgo'), t = o ? o.textContent : ''; await new Promise(s => setTimeout(s, 900)); return { t: t.slice(0, 120), tier: R.mg[0], sc: R.score - sc0, k: R.k }; });
       ok(/魔法/.test(win.t) && (win.tier === 3 || win.tier === 4) && win.sc >= 300, tag + ' 🎧 寫對 又 整齊 ＝ 💎／🌈 魔法＋積分 ' + JSON.stringify(win));
-      const lose = await p.evaluate(async () => { await new Promise(s => setTimeout(s, 1500)); if (R.k < 1) return { k: R.k }; miss('draw'); await new Promise(s => setTimeout(s, 300)); const t = document.getElementById('fbx').textContent; return { k: R.k, mg: R.mg[R.k], no: /沒有 魔法 獎勵/.test(t), n3: document.querySelectorAll('#n3 span').length, pic: /🐷|🐶|🐟/.test(t) }; });
+      const lose = await p.evaluate(async () => { await new Promise(s => setTimeout(s, 1500)); if (R.k < 1) return { k: R.k }; miss('draw'); await new Promise(s => setTimeout(s, 300)); const t = document.getElementById('fbx').textContent; return { k: R.k, mg: R.mg[R.k], no: /沒有 魔法 獎勵/.test(t) || !!document.querySelector('#fbx .ef .efc.ok') /* 第一百五十次 第 9 點：新版面只留你寫的／正確答案，💨 在下一題上面那一排看得到 */, n3: document.querySelectorAll('#n3 span').length, pic: /🐷|🐶|🐟/.test(t) }; });
       ok(lose.mg === 0 && lose.no && lose.n3 === 1, tag + ' 🎧 寫錯 ＝ 💨 沒有 獎勵＋答錯頁 預設 只 唸 1 次（第七十二次 C2） ' + JSON.stringify(lose));
       ok(!errs.length, tag + ' 字母 書寫 JS 例外 ' + errs.slice(0, 2).join(' | '));
       await ctx.close(); }

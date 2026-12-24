@@ -1,38 +1,42 @@
 /* phonics/heart/_quiz.js — 每一個主題的題庫（5 關，一場 25 題 ＝ 每一關 5 題）＋出題規則檢查
  * ① 五顆心：❤ 找心 ➜ 🙂 換頭 ➜ 🦶 換腳 ➜ 👀 看字會唸 ➜ ✏️ 聽音拼字（一關只多一件新的事）
  * ③ 課本單字：👂 聽字選字 ➜ ❤ 點出心 ➜ ✨ 只要記這裡 ➜ 👀 看字會唸 ➜ ✏️ 拼起來
+ * 🔒 聽的題目（ear heart head feet spell sw wh ch）和看字選聲音（read）一律用 NEWW 的字 ＝ 學生沒學過的真英文字；畫面不放圖、不放中文（老師 2026-12-25）。
+ * 課本單字題（build、bkh）＝ 看圖和中文拼出來，不唸，不算聽力題。
  * 規則：錯的選項盡量也拼得出真的字；字尾雙胞胎（b/p、d/t、g/k）、m/n、v/w、c/k 不一起當選項；th 不跟 s、z 一起；不雅的組合永遠不出現 */
 'use strict';
 const PH = require('../_ph.js'), PH2 = require('../_ph2.js');
 const V1 = { a: 'ae', e: 'eh', i: 'ih', o: 'aa', u: 'uh' }, C1 = { c: 'k', x: 'ks' }, code = w => `${C1[w[0]] || w[0]}-${V1[w[1]]}-${C1[w[2]] || w[2]}`;
 const BAD = new Set([].concat(PH.BAD || [], PH2.BAD2 || [], ['s-eh-ks', 'g-aa-d', 'd-ae-m', 'd-ih-l', 'p-uh-s', 'h-uh-n', 'b-uh-t', 'b-uh-m', 'g-uh-n', 'f-ae-t', 'n-ih-p', 'r-ih-p', 's-uh-k', 'k-ih-l', 'h-ae-g', 'f-ih-g', 'd-uh-m']));
-const TW = [['b', 'p'], ['d', 't'], ['g', 'k'], ['m', 'n'], ['x', 's']], HW = [['c', 'k'], ['v', 'w'], ['m', 'n'], ['c', 'q']];
+/* 不可以一起當選項的（聽起來太像，會有爭議）：TW ＝ 最後的字母（bdg 互相、ptk 互相、m/n、x/s、b/p d/t g/k），HW ＝ 第 1 個字母 */
+const TW = ['bd', 'bg', 'dg', 'pt', 'pk', 'tk', 'bp', 'dt', 'gk', 'mn', 'xs'], HW = ['ck', 'cq', 'mn', 'vw', 'vf', 'vb', 'sz', 'zj', 'rw', 'ln'];
 const clash = (L, P) => P.some(p => L.includes(p[0]) && L.includes(p[1]));
 /* 只當「錯的選項」和「你拼成的字」用：真的英文字，但不拿來考 */
 const EXTRA = { led: 1, wed: 1, bet: 1, yet: 1, gem: 1, hem: 1, lot: 1, rot: 1, cod: 1, nod: 1, pod: 1, bog: 1, cog: 1, cab: 1, lab: 1, tab: 1, rag: 1, gap: 1, zap: 1, ram: 1, wax: 1, tax: 1, lad: 1, had: 1, pad: 1, rib: 1, bib: 1, dip: 1, rid: 1, did: 1, bit: 1, fit: 1, dim: 1, jig: 1, tug: 1, gum: 1, rub: 1, rut: 1, but: 1, yum: 1, hub: 1 };
 let S0 = 7; const rnd = () => (S0 = (S0 * 16807) % 2147483647) / 2147483647, sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 module.exports = (D, WD, LES, err) => {
-  const Q = {}, W = v => Object.keys(D.CVC[v]), real = w => !!(WD[w] && WD[w].v) || !!EXTRA[w], fs = require('fs'), path = require('path'), au = w => fs.existsSync(path.join(__dirname, '../au', code(w) + '.mp3')), okw = w => au(w) && !BAD.has(code(w));
+  const Q = {}, W = v => Object.keys(D.CVC[v]), N_ = v => Object.keys(D.NEWW[v]), real = w => !!(WD[w] && WD[w].v) || !!EXTRA[w], fs = require('fs'), path = require('path'), au = w => fs.existsSync(path.join(__dirname, '../au', code(w) + '.mp3')), okw = w => au(w) && !BAD.has(code(w));
   const CH = 'b c d f g h j k l m n p r s t v w y z'.split(' '), CF = 'b d g m n p t x s'.split(' ');
   const spellable = w => !((w[0] === 'c' && 'ei'.includes(w[1])) || (w[0] === 'k' && 'aou'.includes(w[1])) || (w[0] === 'g' && w[1] === 'i'));   /* 英文不這樣拼的不放 */
   /* 換頭：同一個「心＋腳」；換腳：同一個「頭＋心」。先挑真的字，不夠再挑唸得出來的 */
-  const heads = (w, n, st) => { const L = sh(CH).filter(c => c !== w[0]).map(c => c + w.slice(1)).filter(x => okw(x) && spellable(x)); L.sort((a, b) => real(b) - real(a)); const o = [w]; for (const x of L) { if (o.length > n) break; if (st && !real(x)) continue; if (!clash(o.concat(x).map(y => y[0]), HW)) o.push(x); } return o.length > n ? o.map(x => x[0]) : null; };
-  const feet = (w, n, st) => { const L = sh(CF).filter(c => c !== w[2]).map(c => w.slice(0, 2) + c).filter(x => okw(x) && (!/[xs]$/.test(x) || real(x))); L.sort((a, b) => real(b) - real(a)); const o = [w]; for (const x of L) { if (o.length > n) break; if (st && !real(x)) continue; if (!clash(o.concat(x).map(y => y[2]), TW)) o.push(x); } return o.length > n ? o.map(x => x[2]) : null; };
+  const many = f => (...a) => { for (let i = 0; i < 40; i++) { const r = f(...a); if (r) return r; } return null; };   /* 順序不一樣，挑得到的也不一樣：多試幾次 */
+  const heads = many((w, n, st) => { const L = sh(CH).filter(c => c !== w[0]).map(c => c + w.slice(1)).filter(x => okw(x) && spellable(x)); L.sort((a, b) => real(b) - real(a)); const o = [w]; for (const x of L) { if (o.length > n) break; if (st && !real(x)) continue; if (!clash(o.concat(x).map(y => y[0]), HW)) o.push(x); } return o.length > n ? o.map(x => x[0]) : null; });
+  const feet = many((w, n, st) => { const L = sh(CF).filter(c => c !== w[2]).map(c => w.slice(0, 2) + c).filter(x => okw(x) && (!/[xs]$/.test(x) || real(x))); L.sort((a, b) => real(b) - real(a)); const o = [w]; for (const x of L) { if (o.length > n) break; if (st && !real(x)) continue; if (!clash(o.concat(x).map(y => y[2]), TW)) o.push(x); } return o.length > n ? o.map(x => x[2]) : null; });
   /* 五個母音一起：4 個選項 ＝ 正確的＋最容易搞混的 3 個（老師看板的伺服器只記得第 1～4 個選項，選第 5 個會記錯）*/
   const V4 = { e: ['i', 'a', 'u'], o: ['a', 'u', 'e'], a: ['e', 'o', 'u'], i: ['e', 'a', 'u'], u: ['o', 'a', 'e'] }, v4 = v => [v].concat(V4[v]).sort();
   const learned = [];
-  D.TH.forEach(t => { const id = t.id, all = id === 'all'; if (!all) learned.push(id); const L = learned.slice(), old = L.filter(v => v !== id), now = all ? [].concat(...L.map(v => W(v))) : W(id), R = [[], [], [], [], []];
-    const pic = now.filter(w => WD[w].i);
+  D.TH.forEach(t => { const id = t.id, all = id === 'all'; if (!all) learned.push(id); const L = learned.slice(), old = L.filter(v => v !== id), now = all ? [].concat(...L.map(v => N_(v))) : N_(id), R = [[], [], [], [], []];
+    const pic = now;
     /* ❤ 第 1 關：心是誰？ */
-    if (id === 'e' || id === 'o') { const far = id === 'e' ? ['o', 'u'] : ['e', 'i']; sh(pic).slice(0, 14).forEach((w, k) => { const o = [w, sh(W(far[0]).filter(x => WD[x].i && x[0] !== w[0]))[0], sh(W(far[1]).filter(x => WD[x].i && x[0] !== w[0]))[0]]; R[0].push({ t: 'ear', v: id, w, o }); }); }
+    if (id === 'e' || id === 'o') { const far = id === 'e' ? ['o', 'u'] : ['e', 'i']; sh(pic).slice(0, 14).forEach((w, k) => { const o = [w, sh(N_(far[0]).filter(x => x[0] !== w[0]))[0], sh(N_(far[1]).filter(x => x[0] !== w[0]))[0]]; R[0].push({ t: 'ear', v: id, w, o }); }); }
     if (id === 'e') sh(pic).slice(0, 10).forEach(w => R[0].unshift({ t: 'tap', w }));
     if (id !== 'e') { const near = { o: ['e'], a: ['e', 'o'], i: ['e', 'a'], u: ['o', 'a'] }; const mk = (w, o) => R[0].push({ t: 'heart', w, o: o.sort() });
-      const T = []; (all ? L : [id].concat(old)).forEach(v => W(v).forEach(w => { const o = all ? v4(v) : [...new Set([v, id].concat(near[id].filter(x => x !== v)))].slice(0, 3); const q = o.map(x => w[0] + x + w[2]); if (q.some(x => x !== w && !okw(x))) return; const n = q.filter(x => x !== w && real(x)).length; T.push({ w, o, n, mine: v === id }); }));
-      T.sort((a, b) => b.n - a.n || (WD[b.w].i ? 1 : 0) - (WD[a.w].i ? 1 : 0)); if (all) L.forEach(v => T.filter(x => x.w[1] === v).slice(0, 4).forEach(x => mk(x.w, x.o))); else { T.filter(x => x.mine).slice(0, 12).forEach(x => mk(x.w, x.o)); T.filter(x => !x.mine).slice(0, 8).forEach(x => mk(x.w, x.o)); } }
+      const T = []; (all ? L : [id].concat(old)).forEach(v => N_(v).forEach(w => { const o = all ? v4(v) : [...new Set([v, id].concat(near[id].filter(x => x !== v)))].slice(0, 3); const q = o.map(x => w[0] + x + w[2]); if (q.some(x => x !== w && !okw(x))) return; const n = q.filter(x => x !== w && real(x)).length; T.push({ w, o, n, mine: v === id }); }));
+      T.sort((a, b) => b.n - a.n); if (all) L.forEach(v => T.filter(x => x.w[1] === v).slice(0, 4).forEach(x => mk(x.w, x.o))); else { T.filter(x => x.mine).slice(0, 12).forEach(x => mk(x.w, x.o)); T.filter(x => !x.mine).slice(0, 8).forEach(x => mk(x.w, x.o)); } }
     /* 🙂 第 2 關、🦶 第 3 關 */
     sh(now).forEach(w => { const o = heads(w, 2, 1); if (o) R[1].push({ t: 'head', w, o: sh(o) }); }); sh(now).forEach(w => { const o = feet(w, 2) || null; if (o) { const n = o.filter(c => real(w.slice(0, 2) + c)).length; R[2].push({ t: 'feet', w, o: sh(o), n }); } }); R[2].sort((a, b) => b.n - a.n); R[2] = R[2].slice(0, all ? 24 : 16); R[2].forEach(q => delete q.n); R[1] = R[1].slice(0, all ? 24 : 16);
     /* 👀 第 4 關：看字，選對的聲音（一個換頭、一個換腳或換心）*/
-    const pool = all ? now : now.concat(...old.map(v => W(v))); sh(now).forEach(w => { const d = (a, b) => [0, 1, 2].filter(i => a[i] !== b[i]), S = sh(pool).filter(x => x !== w && d(x, w).length === 1 && !clash([x[0], w[0]], HW) && !clash([x[2], w[2]], TW)); const a = S.find(x => d(x, w)[0] === 0), b = S.find(x => d(x, w)[0] !== 0 && x !== a) || S.find(x => x !== a); if (a && b && a !== b) R[3].push({ t: 'read', w, o: sh([w, a, b]) }); }); R[3] = R[3].slice(0, all ? 24 : 16);
+    const pool = now.concat(...L.map(v => W(v)), ...(all ? [] : old.map(v => N_(v)))); sh(now).forEach(w => { const d = (a, b) => [0, 1, 2].filter(i => a[i] !== b[i]), S = sh(pool).filter(x => x !== w && d(x, w).length === 1 && !clash([x[0], w[0]], HW) && !clash([x[2], w[2]], TW)); const a = S.find(x => d(x, w)[0] === 0), b = S.find(x => d(x, w)[0] !== 0 && x !== a) || S.find(x => x !== a); if (a && b && a !== b) R[3].push({ t: 'read', w, o: sh([w, a, b]) }); }); R[3] = R[3].slice(0, all ? 24 : 16);
     /* ✏️ 第 5 關：先給心（兩格），再三格都自己來，最後一題是課本的字 */
     const hc = w => (id === 'e' ? ['e', 'o'] : all ? sh(L.filter(v => v !== w[1])).slice(0, 2).concat(w[1]) : [...new Set([w[1], id].concat(sh(old)))].slice(0, 3)).sort();
     const S5 = sh(pic).filter(w => heads(w, 2) && feet(w, 2)); S5.slice(0, 20).forEach((w, k) => { let o; for (let z = 0; z < 60; z++) { const h = heads(w, 2), f = feet(w, 2), c = hc(w); let bad = 0; h.forEach(a => c.forEach(b => f.forEach(e => { if (BAD.has(code(a + b + e))) bad = 1; }))); if (!bad) { o = { h: sh(h), c, f: sh(f) }; break; } } if (o) R[4].push({ t: 'spell', w, lv: k % 2 ? 2 : 1, o }); });
@@ -49,12 +53,12 @@ module.exports = (D, WD, LES, err) => {
     R.forEach((r, i) => { if (r.length < 5) err(`${L.id} 第 ${i + 1} 關只有 ${r.length} 題`); }); Q[L.id] = R; });
   /* ── 第 1、2、3 版：五個短母音混在一起；一關只多一件新的事 ──
    * v1 換第 1 個 ➜ 換最後 ➜ 換中間 ➜ 聽出哪一個換了 ➜ 自己換　v2 前面兩個 ➜ 後面兩個 ➜ 整個字 ➜ 只有母音不一樣 ➜ 字只出現 3 秒　v3 開頭 ➜ 最後 ➜ 中間 ➜ 拼頭和腳 ➜ 整個字 */
-  { const AV = ['e', 'o', 'a', 'i', 'u'], P = [].concat(...AV.map(v => W(v))).filter(w => WD[w].i), df = (a, b) => [0, 1, 2].filter(i => a[i] !== b[i]), N = 20, put = (w, i, c) => w.slice(0, i) + c + w.slice(i + 1), TWV = [HW, [], TW];
+  { const AV = ['e', 'o', 'a', 'i', 'u'], P = [].concat(...AV.map(v => N_(v))), PF = P.concat(...AV.map(v => W(v).filter(w => WD[w].i))), df = (a, b) => [0, 1, 2].filter(i => a[i] !== b[i]), N = 20, put = (w, i, c) => w.slice(0, i) + c + w.slice(i + 1), TWV = [HW, [], TW];
     const has = f => fs.existsSync(path.join(__dirname, '../au', f + '.mp3')), BAD2 = new Set(['f-uh', 'sh-ih', '0-ae-s', 'p-ih-s']);
     /* 每個母音輪流出，不會都是同一個 */
     const bal = (L, n) => { const G = AV.map(v => sh(L.filter(q => q.w[1] === v))), o = []; for (let k = 0; o.length < n && G.some(g => g.length); k++) if (G[k % 5].length) o.push(G[k % 5].pop()); return o; };
     /* 原來的字：跟新的字只差第 i 個字母，而且那兩個字母聽得出來不一樣 */
-    const from = (w, i) => sh(P).filter(f => { const d = df(f, w); return d.length === 1 && d[0] === i && !clash([f[i], w[i]], TWV[i]); })[0];
+    const from = (w, i) => sh(PF).filter(f => { const d = df(f, w); return d.length === 1 && d[0] === i && !clash([f[i], w[i]], TWV[i]); })[0];
     const opt = (w, i, no) => { for (let z = 0; z < 40; z++) { let o; if (i === 0) o = heads(w, 2, 1); else if (i === 2) o = feet(w, 2); else o = sh(AV).filter(v => v !== w[1] && v !== no && okw(put(w, 1, v))).sort((a, b) => real(put(w, 1, b)) - real(put(w, 1, a))).slice(0, 2).concat(w[1]); if (o && o.length === 3 && !o.includes(no) && o.every(c => okw(put(w, i, c)))) return i === 1 ? o.sort() : sh(o); } return null; };
     const sw = i => bal(sh(P).map(w => { const f = from(w, i), o = f && opt(w, i, f[i]); return o ? { t: 'sw', i, f, w, a: w[i], o } : null; }).filter(Boolean), N);
     /* 聽出哪一個換了：三個位置輪流 */
@@ -64,8 +68,8 @@ module.exports = (D, WD, LES, err) => {
     Q.v1 = [sw(0), sw(2), sw(1), wh, ch];
     /* 兩個字母 */
     const cv = w => (C1[w[0]] || w[0]) + '-' + V1[w[1]], vc = w => '0-' + V1[w[1]] + '-' + (C1[w[2]] || w[2]);
-    const two = (k, fn) => { const seen = {}, L = []; sh(P).forEach(w => { const a = fn(w), l = k ? w.slice(1) : w.slice(0, 2); if (seen[a] || !has(a) || BAD2.has(a) || (k && /[xs]$/.test(w))) return; const all = sh([].concat(...AV.map(v => W(v)))).filter(x => { const c = fn(x); return c !== a && has(c) && !BAD2.has(c) && !(k && /[xs]$/.test(x)); }), v2 = all.find(x => x[k ? 2 : 0] === w[k ? 2 : 0]), c2 = all.find(x => x[1] === w[1] && !clash([x[k ? 2 : 0], w[k ? 2 : 0]], k ? TW : HW)); if (!v2 || !c2) return; seen[a] = 1; const O = sh([w, v2, c2]); L.push({ t: k ? 'vc' : 'cv', w, a, o: O.map(fn), ol: O.map(x => (k ? x.slice(1) : x.slice(0, 2))) }); }); return bal(L, N); };
-    const rd = (ok, fl) => bal(sh(P).map(w => { const S = sh(P).filter(x => { const d = df(x, w); return d.length === 1 && ok(d[0]) && !clash([x[d[0]], w[d[0]]], TWV[d[0]]); }), a = S[0], b = S.find(x => x !== a && !clash([x[0], a[0]], HW) && !(df(x, a).length === 1 && clash([x[2], a[2]], TW)) && (ok(1) && !ok(0) ? 1 : df(x, w)[0] !== df(a, w)[0])) || S.find(x => x !== a && !clash([x[0], a[0]], HW) && !clash([x[2], a[2]], TW)); return a && b ? Object.assign({ t: 'read', w, o: sh([w, a, b]) }, fl ? { fl: 1 } : {}) : null; }).filter(Boolean), N);
+    const two = (k, fn) => { const seen = {}, L = []; sh(PF).forEach(w => { const a = fn(w), l = k ? w.slice(1) : w.slice(0, 2); if (seen[a] || !has(a) || BAD2.has(a) || (k && /[xs]$/.test(w))) return; const all = sh([].concat(...AV.map(v => W(v)))).filter(x => { const c = fn(x); return c !== a && has(c) && !BAD2.has(c) && !(k && /[xs]$/.test(x)); }), v2 = all.find(x => x[k ? 2 : 0] === w[k ? 2 : 0]), c2 = all.find(x => x[1] === w[1] && !clash([x[k ? 2 : 0], w[k ? 2 : 0]], k ? TW : HW)); if (!v2 || !c2) return; seen[a] = 1; const O = sh([w, v2, c2]); L.push({ t: k ? 'vc' : 'cv', w, a, o: O.map(fn), ol: O.map(x => (k ? x.slice(1) : x.slice(0, 2))) }); }); return bal(L, N); };
+    const rd = (ok, fl) => bal(sh(P).map(w => { const S = sh(PF).filter(x => { const d = df(x, w); return d.length === 1 && ok(d[0]) && !clash([x[d[0]], w[d[0]]], TWV[d[0]]); }), a = S[0], b = S.find(x => x !== a && !clash([x[0], a[0]], HW) && !(df(x, a).length === 1 && clash([x[2], a[2]], TW)) && (ok(1) && !ok(0) ? 1 : df(x, w)[0] !== df(a, w)[0])) || S.find(x => x !== a && !clash([x[0], a[0]], HW) && !clash([x[2], a[2]], TW)); return a && b ? Object.assign({ t: 'read', w, o: sh([w, a, b]) }, fl ? { fl: 1 } : {}) : null; }).filter(Boolean), N);
     Q.v2 = [two(0, cv), two(1, vc), rd(i => i !== 1), rd(i => i === 1), rd(() => true, 1)];
     /* 聽音會拼 */
     const hd = bal(sh(P).map(w => { const o = heads(w, 2, 1); return o ? { t: 'head', w, o: sh(o) } : null; }).filter(Boolean), N), ft = bal(sh(P).map(w => { const o = feet(w, 2); return o ? { t: 'feet', w, o: sh(o) } : null; }).filter(Boolean), N), hr = bal(sh(P).map(w => { const o = opt(w, 1, ''); return o ? { t: 'heart', w, o } : null; }).filter(Boolean), N);

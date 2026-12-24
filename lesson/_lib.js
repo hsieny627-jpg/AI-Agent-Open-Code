@@ -62,7 +62,7 @@ module.exports = function (GL, HL) {
     const QL = []; Object.keys(o.qb || {}).forEach(k => o.qb[k].forEach(q => { if (!q.late) QL.push(q); })); Object.keys(o.qb || {}).forEach(k => o.qb[k].forEach(q => { if (q.late) QL.push(q); }));
     QL.forEach(q => { q.n = FLAT.length;
       const opt = q.o ? (q.pics ? q.o.map(x => (ART_LABEL(x) || x)) : q.o) : [q.fe, '（答錯）'];
-      const qt = [q.pic ? '🖼 ' + (ART_LABEL(q.pic) || q.pic) : '', q.dlg ? q.dlg.map(d => d[0] + ': ' + d[1]).join('　') : '', q.q || '', q.lis ? '🔊 ' + q.lis : '', q.dec ? '🔓 ' + q.dec.en : '', q.ord ? '🧩 ' + q.ord.join(' ') : ''].filter(x => x).join('　') || q.rd || '';
+      const qt = [q.zq || ''/* 中文題目（第 8 點）*/, q.pic ? '🖼 ' + (ART_LABEL(q.pic) || q.pic) : '', q.dlg ? q.dlg.map(d => d[0] + ': ' + d[1]).join('　') : '', q.q || '', q.lis ? '🔊 ' + q.lis : '', q.dec ? '🔓 ' + q.dec.en : '', q.ord ? '🧩 ' + q.ord.join(' ') : ''].filter(x => x).join('　') || q.rd || '';
       FLAT.push({ k: 'g', kn: o.cfg.kn || o.title, q: qt,
         o: opt, h: q.why || '', ae: q.fe, ag: [].concat(...q.ft.map(r => r.t.filter(t => !t.p || t.z).map(t => [t.e || t.p, t.z || '']))), az: q.fz, say: q.fe }); });
     function ART_LABEL(x) { if (o.artLabel && o.artLabel[x]) return o.artLabel[x]; const m = /^([a-z]+)([BG])$/.exec(x); return m ? PICN[m[2]] + ' ' + m[1] : ''; }
@@ -81,7 +81,7 @@ module.exports = function (GL, HL) {
     const WPH = '<script>window.ZYMAP=' + J(ZYM) + ';</script>' + WPZ.HTML;
     const html = tpl.replace('href="../live/index.html"', () => 'href="' + UP + 'live/index.html"').replace('<a class="home" href="../index.html">', () => '<a class="home" href="' + UP + 'index.html">').replace(/__TITLE__/g, o.title).replace('<!--__SCORE__-->', () => SCORE).replace('/*__KW__*/', () => require('../score/_kw.js').JS + '\n' + require('../score/_why3.js').js + '\n' + require('../score/_round.js').js + '\n' + require('../score/_capdot.js').js + '\n' + require('../score/_l3.js').js).replace('/*__CSS__*/', () => (o.css || '') + require('../score/_capdot.js').css + require('../score/_l3.js').css + WPZ.CSS + require('../score/_round.js').css)
       .replace('/*__DATA__*/', 'var NOZH=' + J(Object.keys(GL).filter(k => GL[k] === '')) + ',CFG=' + J(o.cfg) + ',SC=' + J(o.scenes) + ',STU=' + J(o.stu) + ',SEC=' + J(o.secs) + ',QB=' + J(o.qb || {}) + ',QUOTA=' + J(o.quota || {}) + ',ART=' + J(o.art || {}) + ';');
-    fs.writeFileSync(path.join(o.dir, 'index.html'), require('./_wrongzoom.js').inject(html.replace('</body></html>', () => WPH + '</body></html>'), path.join(o.dir, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
+    fs.writeFileSync(path.join(o.dir, 'index.html'), require('./_wrongzoom.js').inject(html.replace('</body></html>', () => WPH + (o.js ? '<script>' + o.js + '</script>\n' : '') + '</body></html>') /* o.js ＝ 這一課自己的頁型（2026-12-25 第一百五十次 第 8 點：lesson/_sent.js；沒給 ＝ 跟以前一樣）*/, path.join(o.dir, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
     return { say: SAY.size };
   }
   return { row, R, say, out, SAY, WORDS };

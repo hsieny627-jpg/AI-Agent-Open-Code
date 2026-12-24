@@ -28,6 +28,7 @@ const QB = require('../live/_qbank.js')(), TDIR = path.join(__dirname, 't'), TLI
 if (!fs.existsSync(TDIR)) fs.mkdirSync(TDIR);
 const unI = h => String(h == null ? '' : h).replace(/§i:([^§]+)§/g, (m, k) => QB.ICON[k] || '');
 const stripT = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const MEMLB = {};
 [3, 4].forEach(g => QB.LIST[g].forEach(k => { const G = QB.GR[k];
   const qs = G.qs.filter(q => q.ty === 'mc' && !q.ls && !q.al && q.o && q.o.length >= 2 && q.o.length <= 4).map(q => ({
     t: unI(q.t), o: q.o.map(unI), ot: q.ot, h: q.o.map((x, j) => j ? (q.h || '') : ''), ag: (q.ag || []).reduce((o, w) => { if (/^[.?!,]+$/.test(w[0]) && o.length) o[o.length - 1] = [o[o.length - 1][0] + w[0], o[o.length - 1][1]]; else o.push(w); return o; }, []),   /* 句點、問號 接 在 前一個 字 */ az: q.az || (q.ag || []).map(w => w[1]).filter(Boolean).join(' ') || stripT((/<small>([\s\S]*?)<\/small>/.exec(q.t) || ['', ''])[1]),   /* 沒有 整句 翻譯 ＝ 用 逐字 中文 接 起來 */ au: q.au || '', ae: q.ae || q.ot[0], i: q.i }));
@@ -36,11 +37,13 @@ const stripT = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]
   if (qs.length < 4 || new Set(qs.map(q => q.ot[0])).size < 2) return;
   const tk = k.replace(/^[34]/, ''), file = g + '_' + tk + '.js';
   fs.writeFileSync(path.join(TDIR, file), 'VST(' + J({ k: tk, g, nm: G.nm, sec: G.sec, qs }) + ');');
+  /* 2026-12-25 第一百五十次：記憶配對變成的題目（原本的遊戲沒有題庫）➜ 老師看板的題目從這裡來 */
+  if (/_6$|^sg6$/.test(tk)) MEMLB['g' + g + 'gm_vs-' + tk] = { name: '⚔️ 左右 對戰｜' + G.nm, qs: qs.map((q, j) => require('./_more.js').bankQ(Object.assign({}, q, { h: [].concat(q.h || []) }), '⚔️ 左右 對戰｜' + G.nm)) };
   TLIST[g].push({ k: tk, nm: G.nm, sec: G.sec, n: qs.length }); }));
 /* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
 { const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), (tp.pre || '') + 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0, tmin: tp.tmin || 0, seq: tp.seq || 0 }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
   /* 第七十次：新 主題（🎧 聽力、🔤 自然發音 新 考法）的 老師看板 題庫 ＝ score/_bank.js 讀 */
-  fs.writeFileSync(path.join(__dirname, '_lbank.json'), JSON.stringify(MM.LB)); }
+  fs.writeFileSync(path.join(__dirname, '_lbank.json'), JSON.stringify(Object.assign(MM.LB, MEMLB))); }
 /* 第九十三次 H：別的 年級 的 題目 成績 ＝ g?gm_vs-o主題（伺服器 底線 後面 最多 16 個 字）➜ 主題 名字 不 可以 o 開頭、vs-o主題 ≦ 16 */
 Object.keys(TLIST).forEach(g => TLIST[g].forEach(x => { if (/^o/.test(x.k)) throw new Error('⚔️ 主題 不 可以 o 開頭：' + x.k); if (('vs-o' + x.k).length > 16) throw new Error('⚔️ 主題 名字 太 長（vs-o' + x.k + ' > 16）'); }));
 fs.writeFileSync(path.join(TDIR, 'list.json'), JSON.stringify(TLIST));
@@ -120,8 +123,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vcue{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:22px;padding:clamp(6px,1vh,12px)}
 .vce{font-size:clamp(52px,9vh,96px);line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}.vct{font-size:clamp(30px,5.4vh,60px);color:var(--gold);background:rgba(0,0,0,.35);border-radius:16px;padding:0 16px}
 .vq{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(8px,1.4vh,14px) 14px;text-align:center;font-size:clamp(26px,4.6vh,46px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
-.vrcr{align-self:center;display:flex;align-items:center;gap:12px}.vzh{min-width:84px;min-height:52px;border-radius:14px;border:3px solid #fff;background:#4A42A0;color:#fff;font-size:clamp(20px,2.6vh,28px);font-weight:900;white-space:nowrap}.vzh.on{background:#FFD24A;color:#1B1036}
-.vzw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top}.vzw b{font-weight:inherit}.vzw small{display:none;font-family:system-ui,"PingFang TC",sans-serif;font-size:max(20px,.52em);line-height:1.25;font-weight:800;color:#5B4BB7;white-space:nowrap}.vct .vzw small{color:#FFE9A8}.zhon .vzw{margin:0 .1em}.zhon .vzw small{display:block}
+.vzw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top}.vzw b{font-weight:inherit}.vzw small{display:block;font-family:system-ui,"PingFang TC",sans-serif;font-size:max(20px,.52em);line-height:1.25;font-weight:800;color:#5B4BB7;white-space:nowrap}.vct .vzw small{color:#FFE9A8}.zhon .vzw{margin:0 .1em}.zhlong .vq.rich,.zhlong .vq{font-size:clamp(18px,2.7vh,28px);line-height:1.15;padding:6px 8px}.zhlong .vzw small{font-size:max(18px,.72em);line-height:1.15}.zhlong .vq .vask{font-size:18px;margin:0}
 .vq u{text-decoration:none;border-bottom:4px solid #7C5CFF;display:inline-block;min-width:3em}
 .vo{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.3vh,14px);min-height:0}
 .vb{position:relative;min-height:72px;border:0;border-radius:18px;color:#fff;font-size:clamp(20px,3.4vh,36px);padding:8px 10px 8px 44px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer;touch-action:manipulation;transition:transform .08s,opacity .2s}
@@ -134,7 +136,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vst{text-align:center;font-size:clamp(16px,2.2vh,22px);opacity:.9}
 .vh.fb{justify-content:center;align-items:center;text-align:center;animation:vpop .35s}#h0.good,#h1.good{background:linear-gradient(180deg,#0E5A3A,#0B3A2A)}#h0.bad,#h1.bad{background:linear-gradient(180deg,#14805A,#0E5C40)}
 .vh.talk{box-shadow:inset 0 0 0 5px var(--gold)}
-.vfh{font-size:clamp(26px,4.2vh,44px)}.vfh b{color:var(--gold);margin-left:10px}.vfh i{display:inline-block;font-style:normal;margin-left:10px;background:#7C5CFF;border-radius:999px;padding:0 12px;font-size:.7em}
+.vfh{font-size:clamp(26px,4.2vh,44px)}.vfh b{color:var(--gold);margin-left:10px;white-space:nowrap}.vfh i{display:inline-block;font-style:normal;margin-left:10px;background:#7C5CFF;border-radius:999px;padding:0 12px;font-size:.7em}
 .vme{display:flex;align-items:center;gap:10px;justify-content:center;font-size:clamp(20px,3vh,30px)}.vme span{font-family:system-ui,sans-serif;font-size:.7em;opacity:.85}.vme s{color:#FFB3B3;text-decoration-color:var(--no);text-decoration-thickness:3px}
 .vwhy{background:rgba(0,0,0,.28);border-radius:14px;padding:6px 14px;font-size:clamp(17px,2.4vh,24px);color:#FFF3B0}
 .vok{font-size:clamp(17px,2.3vh,22px);color:#B8FFD8}
@@ -145,7 +147,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 /* 2026-12-03 第六十九次：課本、期末、自然發音 主題 */
 .vq.rich{font-size:clamp(20px,3.4vh,34px);line-height:1.25}.vask{font-family:system-ui,"PingFang TC",sans-serif;font-size:.62em;color:#5B4BB7;font-weight:800;margin-bottom:4px}
 .vb .vpo svg.scv{height:clamp(70px,13vh,150px);width:auto;border-radius:10px}/* 第七十八次：圖 選項 */.vq .vpic{display:flex;justify-content:center}.vq .vpic svg.scv{height:clamp(84px,17vh,180px);width:auto}.vq .vem{font-size:clamp(44px,8vh,84px);line-height:1.1}
-.vdl{display:flex;flex-direction:column;gap:2px;text-align:left;display:inline-flex}.vbl{display:inline-block;min-width:3em;border-bottom:4px solid #7C5CFF}.vqq{font-weight:800}
+.vdl{display:flex;flex-direction:column;gap:2px;text-align:left;display:inline-flex}.vdl>div>b{margin-right:.42em}.vbl{display:inline-block;min-width:3em;border-bottom:4px solid #7C5CFF}.vqq{font-weight:800}
 .vword{font-size:1.5em;letter-spacing:.04em}.vword i{font-style:normal;color:#E0245E}.vo.emo .vb{font-size:clamp(38px,7vh,64px)}
 .vgls{display:flex;flex-direction:column;gap:6px}.vgls.long .vgl .w b{font-size:clamp(22px,3.8vh,40px)}.vgls.long .vgl{gap:4px 8px}
 .vgl .w.pu{margin-left:-12px;padding-left:0;padding-right:2px}
@@ -157,7 +159,15 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vb.wait{opacity:.45;pointer-events:none}
 body.lsn #h0{padding-right:calc(clamp(110px,15vh,150px)/2 + 14px)}body.lsn #h1{padding-left:calc(clamp(110px,15vh,150px)/2 + 14px)}
 .vaz{font-size:clamp(18px,2.7vh,28px)}.vnext{font-size:clamp(15px,2vh,19px);opacity:.85}
-/* 第七十一次：公布 頁 放不下 才 縮 */.vh.fb.t1 .vgl .w b{font-size:clamp(20px,3.2vh,34px)}.vh.fb.t1 .vfh{font-size:clamp(22px,3.4vh,36px)}.vh.fb.t1 .vgl{gap:2px 6px}.vh.fb.t1 .vgl .w{padding:2px 5px}.vh.fb.t1 .vgls{gap:2px}
+/* 2026-12-25 第一百五十次（老師：「你選的」和「正確答案」一秒分得出來；正確答案用最明顯的底色）*/
+.vh.fb .vwrg{background:rgba(24,18,60,.78);border-radius:14px;padding:4px 14px 4px 6px;gap:12px;font-size:clamp(19px,2.7vh,28px);max-width:100%}.vh.fb .vwrg>span{background:#E5213F;color:#fff;opacity:1;border-radius:10px;padding:2px 12px;font-size:clamp(17px,2.2vh,22px);font-weight:900;white-space:nowrap}.vh.fb .vwrg s{color:#C3BCE2;text-decoration:none}
+.vh.fb .vrgt{background:#FFE13A;color:#1B1036;border-radius:22px;padding:clamp(6px,1.3vh,14px) clamp(8px,1.4vw,20px);box-shadow:0 0 0 5px #fff,0 0 26px 6px rgba(255,214,40,.65);max-width:calc(100% - 12px);min-width:62%}
+.vh.fb .vrgt .vok{display:inline-block;background:#0C8A40;color:#fff;border-radius:12px;padding:2px 16px;margin-bottom:4px;font-size:clamp(19px,2.6vh,27px);font-weight:900}
+.vh.fb .vrgt .vgl .w small{color:#4A3300;font-weight:800;margin-top:5px}.vh.fb .vrgt .vgl .w.rd,.vh.fb .vrgt .vgl .w.tap{background:rgba(255,255,255,.85)}.vh.fb .vrgt .vaz{font-weight:900}
+.vans{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-bottom:6px;padding-bottom:6px;border-bottom:3px dashed rgba(12,138,64,.45)}.vans .w{display:flex;flex-direction:column;align-items:center}.vans .w b{font-size:clamp(30px,5.4vh,56px);line-height:1.1}.vans .w small{font-family:system-ui,"PingFang TC",sans-serif;font-size:clamp(15px,2.2vh,22px);color:#4A3300;font-weight:800}.vans~.vgls .vgl .w b,.vans~.vgl .w b{font-size:clamp(22px,3.4vh,36px)}.vanp svg,.vanp img{height:clamp(70px,14vh,150px)!important;width:auto;border-radius:12px}.vh.fb.t1 .vans .w b{font-size:clamp(22px,3.4vh,36px)}.vh.fb.t1 .vanp svg{height:clamp(54px,9vh,90px)!important}
+.vh.fb .vwrg s .vzy,.vh.fb .vwrg s .vazz,.vh.fb .vwrg s .gok{font-size:clamp(24px,3.4vh,36px);opacity:.82}.vh.fb .vwrg s .vazL{font-size:clamp(28px,4vh,42px);color:#D8D2F2}.vdn{outline:4px solid #E5213F;outline-offset:1px;border-radius:10px}.vdy{outline:5px solid #0C8A40;outline-offset:2px;border-radius:10px}
+.vh.fb .vrgt b.kwok{background:#fff!important;color:#1B1036!important;box-shadow:0 0 0 4px #0C8A40!important;animation:none}.vh.fb .w3{border-color:rgba(255,255,255,.55)}
+/* 第七十一次：公布 頁 放不下 才 縮 */.vh.fb.t1 .vgl .w b{font-size:clamp(20px,3.2vh,34px)}.vh.fb.t1 .vfh{font-size:clamp(22px,3.4vh,36px)}.vh.fb.t1 .vgl{gap:2px 6px}.vh.fb.t1 .vgl .w{padding:2px 5px}.vh.fb.t1 .vgls{gap:2px}.vh.fb.t1 .vrgt{padding:4px 8px}.vh.fb.t1 .vwrg{padding:2px 10px 2px 4px}
 .vh.fb.t2 .vgl .w b{font-size:clamp(18px,2.6vh,28px)}.vh.fb.t2 .vgl .w small{font-size:clamp(13px,1.8vh,18px)}.vh.fb.t2 .vme,.vh.fb.t2 .vaz{font-size:clamp(16px,2.2vh,22px)}.vh.fb.t2 .vwhy{font-size:clamp(14px,2vh,19px);padding:3px 10px}
 .vh.endh{justify-content:center;gap:clamp(8px,1.4vh,14px)}.vrn{text-align:center;font-size:clamp(20px,3vh,30px);font-weight:900;color:#fff;background:#6B3FD8;border-radius:14px;padding:4px 12px}.vet{text-align:center;font-size:clamp(24px,3.8vh,40px);color:var(--gold)}
 .vee{display:grid;grid-template-columns:1fr auto;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 14px}.vee span{font-size:clamp(16px,2.2vh,22px)}.vee b{font-size:clamp(28px,4.6vh,46px);color:#fff}.vee small{grid-column:1/3;font-size:clamp(13px,1.7vh,16px);opacity:.8}

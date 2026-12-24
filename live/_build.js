@@ -88,7 +88,7 @@ const J = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir)) fs.mkdirSync(dir); const used = new Set();
   Object.keys(BK).forEach(k => { const f = k.replace(/\*/g, 'A').replace(/[^A-Za-z0-9_-]/g, '_'); if (used.has(f)) throw new Error('qb 檔名 重複 ' + f); used.add(f); QBF[k] = f;
     const pick = q => { const o = {}; ['k', 'q', 'o', 'h', 'ae', 'ag', 'az', 'au', 'al', 'say', 'show'].forEach(x => { if (q[x] != null && q[x] !== '') o[x] = q[x]; }); return o; };
-    const body = JSON.stringify({ name: BK[k].name, qs: (BK[k].qs || []).map(pick) }), fp = path.join(dir, f + '.json');
+    const body = JSON.stringify(Object.assign({ name: BK[k].name, qs: (BK[k].qs || []).map(pick) }, BK[k].ix ? { ix: BK[k].ix } : {})), fp = path.join(dir, f + '.json');
     if (!fs.existsSync(fp) || fs.readFileSync(fp, 'utf8') !== body) fs.writeFileSync(fp, body); });
   fs.readdirSync(dir).forEach(x => { if (!used.has(x.replace(/\.json$/, ''))) fs.unlinkSync(path.join(dir, x)); }); }
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
