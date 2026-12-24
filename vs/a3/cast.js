@@ -3,6 +3,9 @@
   'use strict';
   var U = E3.U, T = window.THREE, V = U.V, lin = U.lin, rnd = U.rnd, eo = U.eo, clamp = U.clamp, lerp = U.lerp, TAU = U.TAU, C = A.C = {};
 
+  /* 每一隻寵物：原圖面向（f：-1 ＝ 面向左邊，要翻面才會看著對手）、嘴巴的位置（mx ＝ 離中間幾分之幾，my ＝ 從下面數幾分之幾）*/
+  C.PM = { p01: [.37, .5], p02: [-.11, .4], p03: [-.27, .43], p04: [-.4, .44], p05: [-.31, .48], p06: [.2, .46], p07: [-.08, .49], p08: [-.15, .51], p09: [-.1, .59], p10: [-.11, .33], p11: [.2, .5], p12: [.21, .55], p13: [-.28, .44], p14: [-.17, .54], p15: [-.26, .42], p16: [.42, .58], p17: [.39, .38], p18: [.37, .72], p19: [.4, .48], p20: [.35, .53], p21: [.25, .64], p22: [.39, .37], p23: [.42, .32], p24: [.15, .67], p25: [-.17, .63], p26: [.22, .57], p27: [.35, .5], p28: [.4, .56], p29: [.33, .46], p30: [.33, .4] };
+  C.pf = function (n) { var m = C.PM[n] || [.2, .5]; return { f: m[0] < 0 ? -1 : 1, mx: Math.abs(m[0]), my: m[1] }; };
   /* 鏡頭：左右 ±hw 公尺看得到、腳在畫面 foot 的高度 */
   C.cam = function (g, o) { var e = g.e, fv = o.fov || 40, k = Math.tan(fv * Math.PI / 360), a = g.W / (g.mode.views || 1) / g.H, D = Math.max(o.hw / (k * a), (o.hm || 3.1) / k), y = o.y === undefined ? 1.9 : o.y, z = o.z || 0, f = Math.atan((y - (o.gy || 0)) / D), p = Math.atan(((o.foot || .9) - .5) * 2 * k) - f; g.cm = { D: D, y: y, z: z, ly: y + D * Math.tan(p), fov: fv, vw: D * k * a, x: o.x || 0 }; e.C.init = 0; C.home(g, 1); return g.cm; };
   C.home = function (g, sp) { var m = g.cm; g.e.look([m.x, m.y, m.z + m.D], [m.x, m.ly, m.z], m.fov, sp || .1); g.e.C.ro = 0; };
@@ -18,7 +21,7 @@
   C.fighter = function (g, s, o) {
     var e = g.e, I = E3.info()[s.hero] || {}, h = (o.h || 2.75) * (I.half ? .86 : 1), lift = I.half ? h * .30 : 0, H = e.hero(s.hero, h, { rim: o.rim || s.col2, face: s.k ? -1 : 1, col: s.col }), F = { H: H, s: s, d: s.d, h: h, lift: lift, hx: o.x, hy: o.y || 0, hz: o.z || 0, x: o.x, y: 0, z: 0, ln: 0, tw: 0, sq: 0, be: 0, ry: 0, turn: o.turn === undefined ? .34 : o.turn, r0: o.r0 || 0, zs: o.zs || 1, busy: 0, q: [], fl: 0, kx: 0, kv: 0, on: 1, al: 1 };
     H.zs = F.zs; F.y = F.hy; F.z = F.hz; if (I.half) { F.tail = tail(e, s.col, h * .2); e.S.add(F.tail); }
-    if (o.pet !== 0) { F.P = e.hero(s.pet, o.ph || 1.25, { rim: s.col2, face: s.k ? -1 : 1, col: s.col, dp: .2 }); F.P.zs = F.zs; F.px = o.px === undefined ? -1.25 : o.px; F.py = o.py === undefined ? 1.75 : o.py; F.pz = o.pz === undefined ? -.55 : o.pz; F.pox = 0; F.poy = 0; }
+    if (o.pet !== 0) { F.P = e.hero(s.pet, o.ph || 1.25, { rim: s.col2, face: (s.k ? -1 : 1) * C.pf(s.pet).f, col: s.col, dp: .2 }); F.P.zs = F.zs; F.px = o.px === undefined ? -1.25 : o.px; F.py = o.py === undefined ? 1.75 : o.py; F.pz = o.pz === undefined ? -.55 : o.pz; F.pox = 0; F.poy = 0; }
     F.mid = function (k) { return V(F.x + F.kx, F.y + lift + h * (k === undefined ? .5 : k), F.z); };
     F.petP = function () { return V(F.x + F.px * s.d + F.pox, F.y + F.py + F.poy + .5, F.z + F.pz); };
     F.up = function (dt) { var u = H.u, t = e.t; F.kv += (-F.kx * 90 - F.kv * 13) * dt; F.kx += F.kv * dt; F.fl = Math.max(0, F.fl - dt * 6); var hov = lift ? Math.sin(t * 1.9 + s.k) * .05 : 0; H.g.position.set(F.x + F.kx, F.y + lift + hov, F.z); H.g.rotation.y = F.r0 + s.d * F.turn + F.ry; H.g.rotation.z = -F.kx * .16; u.uLn.value = F.ln - F.kx * s.d * -.12; u.uTw.value = F.tw; u.uSq.value = F.sq; u.uBe.value = F.be; u.uFl.value = Math.min(.85, F.fl); H.g.visible = F.on > 0; if (F.tail) { F.tail.position.set(F.x + F.kx, F.y, F.z); F.tail.visible = F.on > 0 && u.uDi.value < .3; } if (F.P) { var p = F.P.g; p.position.set(F.x * .6 + F.hx * .4 + F.px * s.d + F.pox, F.hy + F.py + F.poy + Math.sin(t * 2.3 + s.k * 2) * .1, F.hz + F.pz); p.rotation.y = F.r0 + s.d * .4; F.P.u.uFl.value = Math.max(0, F.P.u.uFl.value - dt * 3); } };
