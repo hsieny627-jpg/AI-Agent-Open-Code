@@ -4,7 +4,7 @@
    🔒 震動、慢動作只在：大招打中（湊完一句）、魔王倒下、勝利。 */
 (function (A) {
   'use strict';
-  var U = E3.U, T = window.THREE, V = U.V, lin = U.lin, rnd = U.rnd, clamp = U.clamp, lerp = U.lerp, eo = U.eo, ei = U.ei, ss = U.ss, back = U.back, TAU = U.TAU, C = A.C, MC = '#3dffc0', RED = '#ff4a2c', ZF = -20, YB = -1.45, FULL = 4.0, REL = 2.95;
+  var U = E3.U, T = window.THREE, V = U.V, lin = U.lin, rnd = U.rnd, clamp = U.clamp, lerp = U.lerp, eo = U.eo, ei = U.ei, ss = U.ss, back = U.back, TAU = U.TAU, C = A.C, MC = '#3dffc0', RED = '#ff4a2c', ZF = -20, YB = -1.45, FULL = 4.0, REL = 3.3; /* REL：放開手指時最少要繞多少（3.3 ＝ 比半圈多一點，直直滑過去最多只有半圈，所以不會算）*/
 
   /* ===== 鏡頭：跟在自己的戰機後面 ===== */
   function cam(g, sp) { var P = g.por, c = g.cx; sp = sp === undefined ? .14 : sp; if (P) g.e.look([c * .4, 2.35, 10.6], [c * .4, 2.0, 0], 58, sp); else g.e.look([c * .35, 1.35, 8.6], [c * .35, .78, 0], 50, sp); }
@@ -74,7 +74,7 @@
   /* ===== 爆炸（煙會往後飄，像從旁邊飛過去）===== */
   function boom(g, p, k, d) { var e = g.e, B = g.BM, i, a, q; B.add(p.x, p.y, p.z, 1.75 * k, 1.05, 0, 0, .3, 0); for (i = 0; i < 4; i++) { a = i / 4 * TAU + rnd(-.5, .5); q = rnd(.55, .95) * k; B.add(p.x + Math.cos(a) * q, p.y + Math.sin(a) * q * .8, p.z + rnd(-.5, .6), rnd(.85, 1.25) * k, rnd(.85, 1.25), .02 + i * .035, Math.cos(a) * 1.6 * k, Math.sin(a) * 1.4 * k + .5, 0); } C.burst(g, p, 2.0 * k, { c: '#fff4d8', d: d || '#ff7a1a', m: .13 }); e.sparks(p, Math.round(18 * k), 11 * k, '#ffc46a', .34 * k); e.light(V(p.x, p.y, p.z + 2.5), '#ffb060', 10 * k, 14 * k, .3); for (i = 0; i < 5; i++) e.p(p.x, p.y, p.z, rnd(-7, 7) * k, rnd(-4, 7) * k, rnd(4, 14), rnd(.6, 1.1), rnd(.16, .34) * k, lin('#1c1c22'), 5, 9, .3); }
   /* 超大爆炸：一圈一圈往外長的火球＋一圈衝擊波 */
-  function mega(g, p, R, T0) { var e = g.e, B = g.BM, i, a, q; B.add(p.x, p.y, p.z, R, T0, 0, 0, .4, 0); for (i = 0; i < 13; i++) { a = i * 2.4; q = R * .34 * Math.sqrt(i / 2 + .5); B.add(p.x + Math.cos(a) * q * 1.25, p.y + Math.sin(a) * q * .8, p.z + rnd(-1, 1.5), R * rnd(.34, .52), T0 * rnd(.8, 1.1), .02 + i * .022, Math.cos(a) * R * .5, Math.sin(a) * R * .4, 0); } C.burst(g, p, R * 1.5, { c: '#fff4d8', d: '#ff7a1a', m: .15 }); e.ring(p, R * 2.3, { c: '#ffe6b8', m: .55, a: .8 }); e.sparks(p, 60, R * 3.4, '#ffc46a', .16 * R); e.light(V(p.x, p.y, p.z + 4), '#ffb060', Math.min(30, 5 * R), 3.6 * R, .5); }
+  function mega(g, p, R, T0, nr) { var e = g.e, B = g.BM, i, a, q; B.add(p.x, p.y, p.z, R, T0, 0, 0, .4, 0); for (i = 0; i < 13; i++) { a = i * 2.4; q = R * .34 * Math.sqrt(i / 2 + .5); B.add(p.x + Math.cos(a) * q * 1.25, p.y + Math.sin(a) * q * .8, p.z + rnd(-1, 1.5), R * rnd(.34, .52), T0 * rnd(.8, 1.1), .02 + i * .022, Math.cos(a) * R * .5, Math.sin(a) * R * .4, 0); } C.burst(g, p, R * 1.5, { c: '#fff4d8', d: '#ff7a1a', m: .15 }); if (!nr) e.ring(p, R * 2.3, { c: '#ffe6b8', m: .55, a: .8 }); e.sparks(p, 60, R * 3.4, '#ffc46a', .16 * R); e.light(V(p.x, p.y, p.z + 4), '#ffb060', Math.min(30, 5 * R), 3.6 * R, .5); }
   function flash(g, k, c) { g.e.pp.fl = Math.max(g.e.pp.fl, k); g.e.pp.flc.set(c || '#fff2d8'); }
   function shake(g, k) { if (g.phase !== 'tut') g.e.shake(k); }
   /* 換地方的那一瞬間：上一個地方的特效全部收掉 */
@@ -165,7 +165,7 @@
     g.anim('dy', 2.5, function (a) { var k = ss(.36, 1, a); Z.x = (P ? 0 : 4.2) + Math.sin(e.t * 30) * .06 * (1 - k); Z.y = (P ? 4.5 : 3.0) - 17 * k * k; Z.z = (P ? -31 : -29) + 3 * k; Z.rz = .10 * k; Z.rx = .06 + .16 * k; Z.sp = 1.15 * ss(.36, .95, a); Z.hot = .3 * (1 - k); });
     g.after(.92, function () { var c = Z.mid(); for (i = 0; i < 9; i++) { var a = i / 9 * TAU + rnd(-.2, .2), d = V(Math.cos(a), Math.sin(a), rnd(-.1, .5)).normalize(); e.beam(c, V(c.x + d.x * 40, c.y + d.y * 40, c.z + d.z * 40), { c: '#ffd9a0', w: .9, m: .5 }); } e.light(V(c.x, c.y, c.z + 8), '#ffd090', 34, 50, .6); });
     g.after(1.22, function () { var p = Z.mid(); mega(g, V(p.x, p.y, p.z + 4), 13, 2.0); boom(g, V(p.x - 6, p.y + 1, p.z + 6), 3.4); boom(g, V(p.x + 6.4, p.y - .6, p.z + 6), 3.2); flash(g, .4); shake(g, .65); C.kills(g, 1); });
-    g.after(2.05, function () { if (g.phase === 'end') return; flash(g, .5, '#ffe0b0'); wipe(g); g.stopA('dy'); Z.show(0); front(g); g.ul = 1; g.B.z = -26; g.BL = 1; mega(g, V(0, 1.4, -30), 13, 2.4); mega(g, V(-8, 0, -34), 9, 2.2); mega(g, V(8.6, .4, -34), 9, 2.3); g.anim('fo', .95, function (a) { g.B.z = lerp(-26, .4, eo(a)); g.B.y = lerp(1.2, 0, eo(a)); g.rl = -TAU * ss(0, .75, a); g.B.hot = 1.5; heroOn(g); }, function () { g.rl = 0; }); });
+    g.after(2.05, function () { if (g.phase === 'end') return; flash(g, .5, '#ffe0b0'); wipe(g); g.stopA('dy'); Z.show(0); front(g); g.ul = 1; g.B.z = -26; g.BL = 1; mega(g, V(0, 1.4, -30), 13, 2.4, 1); mega(g, V(-8, 0, -34), 9, 2.2, 1); mega(g, V(8.6, .4, -34), 9, 2.3, 1); g.anim('fo', .95, function (a) { g.B.z = lerp(-26, .4, eo(a)); g.B.y = lerp(1.2, 0, eo(a)); g.rl = -TAU * ss(0, .75, a); g.B.hot = 1.5; heroOn(g); }, function () { g.rl = 0; }); });
     g.after(3.15, function () { if (g.phase === 'play') g.finish(); }); }
 
   /* ===== 寵物：每隔幾秒自己飛出去打小飛機 ===== */
