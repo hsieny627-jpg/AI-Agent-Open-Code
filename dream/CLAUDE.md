@@ -4,6 +4,7 @@
 ## 2026-12-24 第一百五十次（先讀；規格 `review2/CLAUDE.md` 最上面）
 - 🎤 錄短文、背短文：第一次按錄音先演「點允許」動畫（共用 `review2/_rec.js` `REC.gate`）。⚖️ 前後測、問卷以前先演公平動畫（共用 `review2/_fair.js`，`_test_build.js` 放進來）。
 - 25 題做到一半離開 ➜ 地圖的〔現在做〕寫「從第 N 題繼續」、接著做；分人存（別人登入接不到）。夢想的 25 題本來就是一個人一個人做（成績記在登入的那一位），沒有兩個人同分的問題。
+- 三年級夢想 `dream/g3/`（多一層資料夾）找不到成績和現場任務的檔 ➜ 已修，規格和量測 `g3l3/CLAUDE.md` 最上面。
 - 量測 `node dream/_verify_test.js`、`ONE=1 node dream/_verify_124.js`、`node dream/_verify_133.js`、`node review2/_verify_150.js`、`node review2/_verify_150x.js resume`。
 
 ## 2026-12-19 第一百三十三次（先讀）— 計畫 `review2/2026-12-19_第一百三十三次_計畫.md`

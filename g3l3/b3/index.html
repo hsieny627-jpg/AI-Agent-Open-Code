@@ -265,7 +265,7 @@ body.crm #again,body.crm #toLobby{display:none!important}
 .fmbd{position:absolute;transform:translate(-50%,-105%);font-style:normal;font-size:.5em;line-height:1;animation:fmpop .5s cubic-bezier(.2,.8,.3,1.5) both}.fmbd.num{font:900 .34em/1 Arial,sans-serif;color:#12213A;background:#7CE0FF;border-radius:50%;width:1.4em;height:1.4em;display:flex;align-items:center;justify-content:center}@keyframes fmpop{from{transform:translate(-50%,-60%) scale(.2);opacity:0}}
 </style></head><body>
 <div id="scbar" hidden></div>
-<script src="../score/url.js"></script>
+<script src="../../score/url.js"></script>
 <style>
 #scov{--btn:#1E1E1E;--line:#4A4A4A;--ok:#39D98A;--gold:#FFD24A;--acc:#9FB4C8}
 
@@ -1733,7 +1733,7 @@ var RPT=(function(){
    SCH ＝ 這一頁怎麼畫（下面那一段由 _tq.js／遊戲引擎／Review 1 複習各自給）：
      on() 畫面開著嗎、open() 打開、box() 畫在哪、back 回去的按鈕、key() 題組代號、name() 題組名稱、
      reopen() 換人以後回哪裡、rk() 作答中名次、btns(E) 最後一幕的按鈕、miss() 答錯整理的標題、act(a) data-sca 按鈕 */
-var SCG=3,SCSRC="school";
+var SCG=0,SCSRC="school";
 var SCURL=String(window.SCORE_URL||'').replace(/^\s+|\s+$/g,''),SCON=!!SCURL&&!window.__SCORE_TEST_OFF;
 var SCCLS={3:['304','307','311'],4:['402','406','409','410','400']},SCSEAT=30,SCAFTER={'400':'課後班'};   /* 400 ＝ 四年級課後班（2026-10-09 E9～E11）；跟 _calc.js 的 CLASSES／AFTER 一樣 */
 function scCn(c){return SCAFTER[c]?c+' '+SCAFTER[c]:c+' 班'}
@@ -2428,7 +2428,7 @@ function one(n){var v=n.nodeValue;if(!v||v.indexOf(' ')<0&&v.indexOf('\u00a0')<0
 function walk(r){if(!r)return;if(r.nodeType===3){one(r);return}if(r.nodeType!==1)return;var w=document.createTreeWalker(r,4),n;while((n=w.nextNode()))one(n)}
 function go(){walk(document.body);try{new MutationObserver(function(L){L.forEach(function(m){if(m.type==='characterData')one(m.target);else [].forEach.call(m.addedNodes,walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
-})();</script><script src="../live/fb.js"></script><script>/* live/_db.js — ⚡ 現場任務的「即時資料庫」：Firebase Realtime Database（老師 C8 第 16 題：Firebase）。只寫 ES5（iPad iOS 14）。
+})();</script><script src="../../live/fb.js"></script><script>/* live/_db.js — ⚡ 現場任務的「即時資料庫」：Firebase Realtime Database（老師 C8 第 16 題：Firebase）。只寫 ES5（iPad iOS 14）。
    網址在 live/fb.js 的 window.LIVE_DB（空白 ＝ 現場任務關著）。量測（live/_verify.js）：LIVE_DB 指到量測自己開的假伺服器，**絕對不連真的 Firebase**。
    資料只有：班級的遊戲（0＋班級）、5 碼、答了第幾個、分數、英雄圖的代號。**沒有姓名**。
 
@@ -2902,7 +2902,7 @@ var L3=(function(){var S=null,T=0,WD=0,NEED=3,GUARD=0;
 </script>
 <!-- 大廳 -->
 <section class="scr on" id="lobby">
-  <a class="home" href="../index.html">🏠 總首頁</a>
+  <a class="home" href="../../index.html">🏠 總首頁</a>
   <div class="lt0" id="lt0"></div><div class="ls0" id="ls0"></div><div class="ls1" id="ls1"></div>
   <button class="big" id="goT">📑 老師 上課 版<small>目次：一秒 點 到 要 加強 的 重點</small></button>
   <button class="big b2" id="goS">🎬 學生 自學 精簡 版<small id="stuN"></small></button>
@@ -3376,7 +3376,7 @@ function lOn(v){if(!LP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e
   /* 第一百一十七次：CFG.lset ＝ 這 一頁 的 任務 代號（預設 l34）；CFG.lpk ＝ 第幾 個 主題（cfg.pk 要 一樣）；cfg.sp ＝ 🎤 a 選 句子／b 錄音 */
   if(v&&v.on&&CFG.lset&&v.set===CFG.lset)window.SPKMODE=v.sp==='b'?'':'a';
   if(v&&v.on&&CFG.lset&&v.set===CFG.lset&&CFG.lpk&&v.pk&&+v.pk!==+CFG.lpk&&Date.now()-(+v.t||0)<4*36e5&&!window.__L34LIVE){location.href='../b'+(+v.pk)+'/index.html?live='+LP.room;return}
-  if(!v||!v.on||v.set!==(CFG.lset||'l34')||(CFG.lpk&&+v.pk!==+CFG.lpk)||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.rec&&G.rec.length){rec();lPub();G.live=0;lMsg('✅ 老師 結束 了，謝謝！','<a class="lmgo" href="../live/index.html">⬅ 回 現場任務</a>')}
+  if(!v||!v.on||v.set!==(CFG.lset||'l34')||(CFG.lpk&&+v.pk!==+CFG.lpk)||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.rec&&G.rec.length){rec();lPub();G.live=0;lMsg('✅ 老師 結束 了，謝謝！','<a class="lmgo" href="../../live/index.html">⬅ 回 現場任務</a>')}
     else if(!G||!G.live)lMsg('⏳ 等 老師 開始 25 題 闖關…');return}
   if(v.t!==LP.t){LP.t=v.t;try{localStorage.removeItem(RUNK)}catch(e){}G=newG(1);goG()}}
 function lInit(){var m=/[?&]live=(\d{4})/.exec(location.search);if(!m)return;LP={room:m[1],t:0};document.body.classList.add('crm');

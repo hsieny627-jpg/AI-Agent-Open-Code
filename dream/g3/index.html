@@ -274,7 +274,7 @@ body.crm #again,body.crm #toLobby{display:none!important}
   if (s0.cls) refresh(function (ch) { if (!ch) return; var n = val(conf()[s0.cls]); if (JSON.stringify(n) !== JSON.stringify(s0.op)) location.reload(); });
 })("https://english-live-4b775-default-rtdb.asia-southeast1.firebasedatabase.app",0);</script></head><body>
 <div id="scbar" hidden></div>
-<script src="../score/url.js"></script>
+<script src="../../score/url.js"></script>
 <style>
 #scov{--btn:#1E1E1E;--line:#4A4A4A;--ok:#39D98A;--gold:#FFD24A;--acc:#9FB4C8}
 
@@ -2437,7 +2437,7 @@ function one(n){var v=n.nodeValue;if(!v||v.indexOf(' ')<0&&v.indexOf('\u00a0')<0
 function walk(r){if(!r)return;if(r.nodeType===3){one(r);return}if(r.nodeType!==1)return;var w=document.createTreeWalker(r,4),n;while((n=w.nextNode()))one(n)}
 function go(){walk(document.body);try{new MutationObserver(function(L){L.forEach(function(m){if(m.type==='characterData')one(m.target);else [].forEach.call(m.addedNodes,walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
-})();</script><script src="../live/fb.js"></script><script>/* live/_db.js — ⚡ 現場任務的「即時資料庫」：Firebase Realtime Database（老師 C8 第 16 題：Firebase）。只寫 ES5（iPad iOS 14）。
+})();</script><script src="../../live/fb.js"></script><script>/* live/_db.js — ⚡ 現場任務的「即時資料庫」：Firebase Realtime Database（老師 C8 第 16 題：Firebase）。只寫 ES5（iPad iOS 14）。
    網址在 live/fb.js 的 window.LIVE_DB（空白 ＝ 現場任務關著）。量測（live/_verify.js）：LIVE_DB 指到量測自己開的假伺服器，**絕對不連真的 Firebase**。
    資料只有：班級的遊戲（0＋班級）、5 碼、答了第幾個、分數、英雄圖的代號。**沒有姓名**。
 
@@ -2911,7 +2911,7 @@ var L3=(function(){var S=null,T=0,WD=0,NEED=3,GUARD=0;
 </script>
 <!-- 大廳 -->
 <section class="scr on" id="lobby">
-  <a class="home" href="../index.html">🏠 總首頁</a>
+  <a class="home" href="../../index.html">🏠 總首頁</a>
   <div class="lt0" id="lt0"></div><div class="ls0" id="ls0"></div><div class="ls1" id="ls1"></div>
   <button class="big" id="goT">📑 老師 上課 版<small>目次：一秒 點 到 要 加強 的 重點</small></button>
   <button class="big b2" id="goS">🎬 學生 自學 精簡 版<small id="stuN"></small></button>
@@ -3385,7 +3385,7 @@ function lOn(v){if(!LP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e
   /* 第一百一十七次：CFG.lset ＝ 這 一頁 的 任務 代號（預設 l34）；CFG.lpk ＝ 第幾 個 主題（cfg.pk 要 一樣）；cfg.sp ＝ 🎤 a 選 句子／b 錄音 */
   if(v&&v.on&&CFG.lset&&v.set===CFG.lset)window.SPKMODE=v.sp==='b'?'':'a';
   if(v&&v.on&&CFG.lset&&v.set===CFG.lset&&CFG.lpk&&v.pk&&+v.pk!==+CFG.lpk&&Date.now()-(+v.t||0)<4*36e5&&!window.__L34LIVE){location.href='../b'+(+v.pk)+'/index.html?live='+LP.room;return}
-  if(!v||!v.on||v.set!==(CFG.lset||'l34')||(CFG.lpk&&+v.pk!==+CFG.lpk)||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.rec&&G.rec.length){rec();lPub();G.live=0;lMsg('✅ 老師 結束 了，謝謝！','<a class="lmgo" href="../live/index.html">⬅ 回 現場任務</a>')}
+  if(!v||!v.on||v.set!==(CFG.lset||'l34')||(CFG.lpk&&+v.pk!==+CFG.lpk)||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.rec&&G.rec.length){rec();lPub();G.live=0;lMsg('✅ 老師 結束 了，謝謝！','<a class="lmgo" href="../../live/index.html">⬅ 回 現場任務</a>')}
     else if(!G||!G.live)lMsg('⏳ 等 老師 開始 25 題 闖關…');return}
   if(v.t!==LP.t){LP.t=v.t;try{localStorage.removeItem(RUNK)}catch(e){}G=newG(1);goG()}}
 function lInit(){var m=/[?&]live=(\d{4})/.exec(location.search);if(!m)return;LP={room:m[1],t:0};document.body.classList.add('crm');
