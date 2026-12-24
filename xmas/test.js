@@ -1,14 +1,15 @@
 /* xmas/test.js — 前測／後測／學習動機問卷（test.html?t=pre 或 ?t=post）。題目在 tdata.js。
  * 順序：登入 ➜ 說明 ➜ 😊 問卷 ➜ 13 題 ➜ 🎤 說 ➜ 送出。後測最後：前 ➜ 後、錯題。做到一半離開，下次接著做。
+ * 👥 兩人一台平板：前測、後測每個人自己做，先問「現在是誰做？」，做完換另一位（不會改掉做卡片那一頁的兩人登入）。
  * 存：rooms/9班/xmq/號/pre|post（分數、作答、問卷）、xmqa/號/pre|post（錄音）。沒有姓名。訪客（000）不存。沒有網路 ➜ 留在這台，之後自動補送。 */
 (function () {
-  var V = XV, T = XT, X = XD, $ = V.$, esc = V.esc, tk = V.tk, view, PH = /[?&]t=post/.test(location.search) ? 'post' : 'pre', ME = get('me'), R = null, DONE = false;
+  var V = XV, T = XT, X = XD, $ = V.$, esc = V.esc, tk = V.tk, view, PH = /[?&]t=post/.test(location.search) ? 'post' : 'pre', ME = get('me'), R = null, DONE = false, PR = null; if (ME && ME.n2) { PR = ME; ME = null; }
   function get(k) { try { return JSON.parse(localStorage.getItem('xm_' + k)); } catch (e) { return null; } } function put(k, v) { try { if (v == null) localStorage.removeItem('xm_' + k); else localStorage.setItem('xm_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function $$(s, e) { return [].slice.call((e || document).querySelectorAll(s)); }
   function toast(t, ms) { var e = $('#toast'); e.textContent = t; e.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.className = ''; }, ms || 2600); }
   function id() { return ME.c + '-' + ME.n; } function key() { return 'q_' + id() + '-' + PH; } function rm() { return 'rooms/9' + ME.c; } function guest() { return ME.c === '000'; }
   function save() { put(key(), R); }
-  function hd() { $('#ttl').textContent = PH === 'pre' ? '📝 前測' : '📝 後測'; $('#who').innerHTML = ME ? (guest() ? '👀 試做' : '👤 ' + ME.c + ' 班 ' + ME.n + ' 號') : '🔑 登入'; }
+  function hd() { $('#ttl').textContent = PH === 'pre' ? '📝 前測' : '📝 後測'; $('#who').innerHTML = ME ? (guest() ? '👀 試做' : '👤 ' + ME.c + ' 班 ' + ME.n + ' 號') : PR ? '👥 ' + PR.c + ' 班 ' + PR.n + '、' + PR.n2 + ' 號' : '🔑 登入'; }
   function page(h, c) { XS.stop(); if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} view.innerHTML = '<div class="pgt ' + (c || '') + '">' + h + '</div>'; view.scrollTop = 0; view.onclick = null; return view.firstChild; }
   /* 中文唸出來（這台有中文語音才有按鈕）*/
   var ZV = null; function zv() { try { var L = speechSynthesis.getVoices(); ZV = L.filter(function (v) { return /zh.TW/i.test(v.lang); })[0] || null; } catch (e) {} } if (window.speechSynthesis) { zv(); try { speechSynthesis.onvoiceschanged = zv; } catch (e) {} }
@@ -19,8 +20,14 @@
     var c = ME && !guest() ? ME.c : null, m = document.createElement('div'); m.className = 'ov'; m.innerHTML = '<div class="box"><h2>🔑 你是哪一班、幾號？</h2><div class="cls">' + ['3', '4'].map(function (g) { return '<div><b>' + (g === '3' ? '三' : '四') + '年級</b>' + X.CLS[g].map(function (k) { return '<button class="btn c" data-c="' + k + '">' + (k === '400' ? '400 課後班' : k) + '</button>'; }).join('') + '</div>'; }).join('') + '</div><div class="nos"></div><button class="btn lite gst">👀 老師試做（不會存）</button></div>'; document.body.appendChild(m);
     function nos() { $$('.c', m).forEach(function (b) { b.classList.toggle('on', b.dataset.c === c); }); $('.nos', m).innerHTML = c ? Array.apply(0, Array(30)).map(function (_, i) { var n = ('0' + (i + 1)).slice(-2); return '<button class="btn n" data-n="' + n + '">' + n + '</button>'; }).join('') : '<p class="hint">👆 先選班級</p>'; }
     nos(); m.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { c = b.dataset.c; nos(); } else if (b.dataset.n) done({ c: c, n: b.dataset.n }); else done({ c: '000', n: '00' }); };
-    function done(v) { ME = v; put('me', v); m.remove(); hd(); cb(); }
+    function done(v) { PR = null; ME = v; put('me', v); m.remove(); hd(); cb(); }
   }
+  /* 👥 兩人一台平板：現在輪到誰做 */
+  function pick2() {
+    ME = null; hd(); var nm = PH === 'pre' ? '前測' : '後測', p = page('<h2 style="font-size:2rem">👥 現在是誰做' + nm + '？</h2><p class="hint">一個人做完，再換另一位。每個人都自己做。</p><div class="w2">' + [PR.n, PR.n2].map(function (n) { var q = get('q_' + PR.c + '-' + n + '-' + PH), d = q && q.sent; return '<button class="btn big' + (d ? '' : ' go') + '" data-n="' + n + '"><span>' + (d ? '✅' : '👤') + '</span><b>' + +n + ' 號</b><small>' + (d ? '做完了' : '我來做') + '</small></button>'; }).join('') + '</div><p style="margin-top:1rem"><button class="btn lite mk2b">' + (PH === 'pre' ? '🎁 去做卡片' : '🎄 回聖誕創意卡') + '</button> <button class="btn lite ot">🔑 我們不是這兩號</button></p>');
+    p.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.n) { ME = { c: PR.c, n: b.dataset.n }; hd(); begin(); } else if (b.classList.contains('mk2b')) location.href = 'index.html'; else login(begin); };
+  }
+  function other() { if (PR) pick2(); else login(begin); }
   function begin() {
     DONE = false; R = get(key()); if (guest()) R = null; if (R && R.sent) { did(); return; }
     var back = R && R.i > 0; R = R || { f: T.form(ME.n, PH), i: 0, a: [], q: {}, sec: 0, sd: Math.floor(Math.random() * 9e4) + 1 };
@@ -28,11 +35,11 @@
     page('<p class="ask">⏳ 準備中……</p>'); var ok = false, go = function (v) { if (ok) return; ok = true; if (v && v.tot != null) { put(key(), { sent: 1 }); did(); } else intro(); }; LDB.get(rm() + '/xmq/' + ME.n + '/' + PH).then(go, function () { go(null); }); setTimeout(function () { go(null); }, 3000);
   }
   function did() { var p = page('<p class="ask">✅ ' + ME.c + ' 班 ' + ME.n + ' 號，你已經做過' + (PH === 'pre' ? '前測' : '後測') + '了！</p>' + ends(), ''); wire(p); }
-  function ends() { return (PH === 'pre' ? '<button class="btn go big mk">🎁 開始做我的卡片</button>' : '<button class="btn go big mk">🎄 回聖誕創意卡</button>') + '<p><button class="btn ot">👥 換下一位同學</button></p>'; }
-  function wire(p) { $('.mk', p).onclick = function () { location.href = 'index.html'; }; $('.ot', p).onclick = function () { login(begin); }; }
+  function ends() { return (PH === 'pre' ? '<button class="btn go big mk">🎁 開始做我的卡片</button>' : '<button class="btn go big mk">🎄 回聖誕創意卡</button>') + '<p><button class="btn ot">' + (PR ? '👥 換 ' + +(PR.n === ME.n ? PR.n2 : PR.n) + ' 號做' : '👥 換下一位同學') + '</button></p>'; }
+  function wire(p) { $('.mk', p).onclick = function () { location.href = 'index.html'; }; $('.ot', p).onclick = other; }
   function intro(back) {
     var p = page('<h2 style="font-size:2rem">' + (PH === 'pre' ? '🎄 做卡片以前，先看看你會多少！' : '🌟 做完卡片了，看看你學會多少！') + '</h2><ul class="pt"><li><span>😊</span>先選 9 個心情，再做 13 題，最後說一句英文</li><li><span>🤔</span>不會的題目，按「我不知道」，沒有關係</li><li><span>💛</span>這不是考試，不算你的成績。自己做，不看別人的</li></ul><button class="btn go big st">' + (back ? '▶ 接著做' : '▶ 開始') + '</button><p style="margin-top:1rem"><button class="btn lite ot">我不是 ' + (guest() ? '老師' : ME.c + ' 班 ' + ME.n + ' 號') + '</button></p>');
-    $('.st', p).onclick = function () { XS.unlock(); next(); }; $('.ot', p).onclick = function () { login(begin); };
+    $('.st', p).onclick = function () { XS.unlock(); next(); }; $('.ot', p).onclick = other;
   }
   function qs() { return T.Q.filter(function (x) { return PH === 'post' || !x.po; }); }
   function all() { return qs().length + (PH === 'post' ? 1 : 0) + 14; }
@@ -95,5 +102,5 @@
 
   window.XTEST = { r: function () { return R; }, me: function () { return ME; }, next: next, begin: begin, flush: flush };
   document.addEventListener('DOMContentLoaded', init); if (document.readyState !== 'loading') init();
-  function init() { if (view) return; view = $('#v'); hd(); $('#who').onclick = function () { login(begin); }; LDB.onBad(function (b) { $('#net').hidden = !b; }); addEventListener('online', flush); flush(); if (ME && !guest()) begin(); else login(begin); }
+  function init() { if (view) return; view = $('#v'); hd(); $('#who').onclick = other; LDB.onBad(function (b) { $('#net').hidden = !b; }); addEventListener('online', flush); flush(); if (PR) pick2(); else if (ME && !guest()) begin(); else login(begin); }
 })();

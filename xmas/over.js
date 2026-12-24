@@ -56,7 +56,8 @@
 
   /* ── 文字 ── */
   var LFM = {};
-  function rows(c) { var s = X.by2(c.s), o = []; if (c.to) o.push({ k: 'to', sc: .44, w: [['Dear', '親愛的'], [c.to + ',', c.toz || '']], y: 1 }); o.push({ k: 'm', sc: 1, w: s.w }); o.push({ k: 'z', sc: .4, zh: s.zh }); (c.ty || []).forEach(function (t) { var a = c.tl ? X.TY2[t] : null, b = X.by(X.TY, t); if (b) o.push({ k: 't' + t, sc: .43, w: a ? a[0] : b[1], y: 1 }); }); if (c.fr) o.push({ k: 'fr', sc: .4, w: [c.lv ? ['Love,', '愛你的'] : ['From', '來自'], [c.fr, '']], y: 1, r: 1 }); return o; }
+  function rows(c) { var s = X.by2(c.s), o = []; if (c.to) o.push({ k: 'to', sc: .44, w: [['Dear', '親愛的'], [c.to + ',', c.toz || '']], y: 1 }); o.push({ k: 'm', sc: 1, w: s.w }); o.push({ k: 'z', sc: .4, zh: s.zh }); (c.ty || []).forEach(function (t) { var a = c.tl ? X.TY2[t] : null, b = X.by(X.TY, t); if (b) o.push({ k: 't' + t, sc: .43, w: a ? a[0] : b[1], y: 1 }); }); if (c.fr) o.push({ k: 'fr', sc: .4, w: [c.lv ? ['Love,', '愛你的'] : ['From', '來自']].concat(frs(c.fr)), y: 1, r: 1 }); return o; }
+  function frs(f) { var L = String(f).split(' & '), o = []; L.forEach(function (n, i) { if (i) o.push(['&', '和']); o.push([n, '']); }); return o; }   /* 👥 兩人一組：Snow Star & Kind Fox */
   function plan(g, c, bx, zhOn) {
     var R0 = rows(c), F = FF[c.ft] || FF.andika, hi = Math.min(bx[3] * .42, bx[2] * .3), lo = 8, best = null, it;
     function tryS(S) { var y = 0, out = [], ok = true; for (var i = 0; i < R0.length; i++) { var r = R0[i], sm = r.sc < .9, z = Math.max(S * r.sc, 1), fs, zs, ln = [], x = 0, cur = [];

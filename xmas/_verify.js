@@ -36,7 +36,7 @@ function data() {
 
 async function page(b, s, v, me, o) {
   o = o || {}; const c = await b.newContext(Object.assign({ viewport: { width: VP[v][0], height: VP[v][1] }, hasTouch: v !== 'tv', permissions: ['microphone'] }, o));
-  await c.route('**/*', r => { const u = r.request().url(); if (u.startsWith('http://localhost') || /^(data|blob):/.test(u)) return r.continue(); ok(false, '連到外面 ' + u); return r.abort(); });
+  await c.route('**/*', r => { const u = r.request().url(); if (/script\.google/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"saved":true}' }); if (u.startsWith('http://localhost') || /^(data|blob):/.test(u)) return r.continue(); ok(false, '連到外面 ' + u); return r.abort(); });
   await c.addInitScript(m => { try { if (m && !localStorage.getItem('xm_me')) localStorage.setItem('xm_me', JSON.stringify(m)); } catch (e) {} }, me || null);
   /* 量測時畫面每秒只畫 8 次（雲端沒有顯示卡，3D 用 CPU 算）；動作的時間不變 */
   await c.addInitScript(() => { window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 125); window.cancelAnimationFrame = i => clearTimeout(i); });
