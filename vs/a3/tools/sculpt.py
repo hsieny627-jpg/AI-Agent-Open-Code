@@ -527,4 +527,157 @@ def board(h):
     add('滑板 刀翼', [(lambda p: mn(p.cone((.10, .03, 1.00), (.30, .30, .34), .075, .005, ((1, .4, 0), 3.4))[0], p.cone((0, .06, 1.12), (0, .34, .66), .070, .005, ((1, 0, 0), 3.2))[0], p.cone((.02, .02, 1.14), (.02, .10, 1.62), .075, .005, ((0, 1, 0), 2.4))[0], wing(p, (.30, -.02, .42), (1.02, .14, -.34), .120, 6), wing(p, (.30, -.02, -.10), (.92, .10, -.80), .110, 6)), G0, 720), (lambda p: mn(wing(p, (.40, .0, .38), (1.04, .15, -.40), .026, 1.1), wing(p, (.40, .0, -.14), (.94, .11, -.86), .024, 1.1)), EY, 180)], (-1.10, -.20, -.95), (1.10, .42, 1.70), h * .9)
     write('board', L)
 
-{'loong': loong, 'orca': orca, 'raid': raid, 'bots': bots, 'rex': rex, 'board': board}[sys.argv[1]](float(sys.argv[2]) if len(sys.argv) > 2 else .016)
+# ===== 戰機、敵機、飛彈（王牌飛行員）：機頭朝 +z；part 0 戰機、1 座艙罩、2 升級一（前翼＋飛彈莢）、3 升級二（刀翼＋腹鰭）、4 升級三（金色王翼）、5 飛彈、6 敵機、7 敵機的紅色眼睛和引擎 =====
+# 薄的翅膀不用 marching cubes（邊會毛毛的），直接做「有斜邊的板子」：最外面一圈是刀口，裡面兩面是平的
+def inset(L, d):
+    n = len(L); A = sum(L[i][0] * L[(i + 1) % n][1] - L[(i + 1) % n][0] * L[i][1] for i in range(n)); s = 1 if A > 0 else -1; o = []; D = d if hasattr(d, '__len__') else [d] * n
+    ln2 = []
+    for i in range(n): a, b = np.array(L[i], float), np.array(L[(i + 1) % n], float); e = b - a; e /= np.hypot(*e); m = np.array([-e[1], e[0]]) * s; ln2.append((a + m * D[i], e))
+    for i in range(n): (p, e), (q, f) = ln2[i - 1], ln2[i]; k = e[0] * f[1] - e[1] * f[0]; t = ((q[0] - p[0]) * f[1] - (q[1] - p[1]) * f[0]) / k if abs(k) > 1e-6 else 0; o.append(tuple(p + e * t))
+    return o
+def slab(L, t, bev, M, col, sym=True, ao=(1, 1), lift=0):               # L 凸多邊形 (u,v)；t 厚度（數字或 u 的函式）；M(u,v,w) ➜ (x,y,z)；ao ＝ 根部、尖端的暗角
+    T0 = t if callable(t) else (lambda u: t); K = inset(L, bev); n = len(L); us = [a[0] for a in L]; u0, u1 = min(us), max(us); V, N, U, I = [], [], [], []
+    def face(P, up):
+        P = [np.array(q, float) for q in P]; c = np.cross(P[1] - P[0], P[2] - P[0]); c /= np.linalg.norm(c) + 1e-12; b = len(V)
+        for q, w in zip(P, up): V.append(q); N.append(c); U.append((col, ao[0] + (ao[1] - ao[0]) * (w - u0) / (u1 - u0 + 1e-9)))
+        for i in range(1, len(P) - 1): I.append((b, b + i, b + i + 1))
+    for s in (1, -1):
+        top = [M(a, b, s * T0(a) + lift) for a, b in K]; ed = [M(a, b, lift) for a, b in L]; ku = [a for a, _ in K]; lu = [a for a, _ in L]
+        cen = np.array(M(np.mean(ku), np.mean([b for _, b in K]), 0.)); nr = np.array(M(np.mean(ku), np.mean([b for _, b in K]), s * 1.)) - cen
+        q = [np.array(x, float) for x in top]; c = np.cross(q[1] - q[0], q[2] - q[0]); fl = c @ nr < 0
+        face(top[::-1] if fl else top, ku[::-1] if fl else ku)
+        for i in range(n): j = (i + 1) % n; Q = [ed[i], ed[j], top[j], top[i]]; w = [lu[i], lu[j], ku[j], ku[i]]; face(Q[::-1] if fl else Q, w[::-1] if fl else w)
+    V, N, U, I = np.array(V, F), np.array(N, F), np.array(U, F), np.array(I, np.int64)
+    if sym: k = len(V); V = np.concatenate([V, V * np.array([-1, 1, 1], F)]); N = np.concatenate([N, N * np.array([-1, 1, 1], F)]); U = np.concatenate([U, U]); I = np.concatenate([I, I[:, ::-1] + k])
+    return V.astype(F), N.astype(F), U.astype(F), I
+def strip(a, b, w): d = np.array(b, float) - np.array(a, float); d /= np.hypot(*d); m = np.array([-d[1], d[0]]) * w; a, b = np.array(a, float), np.array(b, float); return [tuple(a - m), tuple(b - m), tuple(b + m), tuple(a + m)]
+def bxm(c, h, col, ao=1):                                                  # 一個小方塊（窗戶、機房）
+    V, N, U, I = [], [], [], []; c, h = np.array(c, float), np.array(h, float)
+    for a in range(3):
+        for s in (-1, 1):
+            n = np.zeros(3); n[a] = s; i, j = (a + 1) % 3, (a + 2) % 3; b = len(V)
+            for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1)): v = np.zeros(3); v[a] = s; v[i] = p * s; v[j] = q; V.append(c + v * h); N.append(n); U.append((col, ao))
+            I += [(b, b + 1, b + 2), (b, b + 2, b + 3)]
+    return np.array(V, F), np.array(N, F), np.array(U, F), np.array(I, np.int64)
+def mirr(m): V, N, U, I = m; k = len(V); f = np.array([-1, 1, 1], F); return np.concatenate([V, V * f]), np.concatenate([N, N * f]), np.concatenate([U, U]), np.concatenate([I, I[:, ::-1] + k])
+def cat(L):
+    V, N, U, I, b = [], [], [], [], 0
+    for v, n, u, i in L: V.append(v); N.append(n); U.append(u); I.append(i + b); b += len(v)
+    return np.concatenate(V), np.concatenate(N), np.concatenate(U), np.concatenate(I)
+def loft(p, Z, W, U, D, Y, n=2.4):                                       # 一節一節的機身（寬、上高、下高、中心高）
+    I = lambda q: np.interp(p.z, Z, q).astype(F); w, y = I(W), p.y - I(Y); h = np.where(y > 0, I(U), I(D)); k = ((np.abs(p.x) / w) ** n + (np.abs(y) / h) ** n) ** (1 / n); return smax((k - 1) * np.minimum(w, h), np.maximum(p.z - Z[-1], Z[0] - p.z), .01)
+AC = lambda t: float(.77 + .10 * min(1, max(0, t))); G1 = .65; E1 = .945; KD = lambda t: float(.02 + .40 * min(1, max(0, t)))
+def jet(h):
+    EY = lambda p, v: E1 + 0 * p.x; BR = lambda p, v: BO(.45 + 0 * p.x); C1 = lambda c: (lambda p, v: c + 0 * p.x); L = []
+    add = lambda n, M: (print(n, len(M[3]), '面'), L.append(M))
+    Z = [-2.02, -1.70, -1.0, -.2, .5, 1.1, 1.7, 2.2, 2.62]; W = [.33, .37, .41, .41, .34, .25, .175, .095, .010]; HU = [.10, .14, .19, .205, .195, .165, .125, .070, .008]; HD = [.12, .16, .19, .19, .165, .125, .095, .055, .008]; YC = [.02, .01, 0, 0, 0, 0, -.015, -.03, -.045]
+    def fus(p):
+        d = loft(p, Z, W, HU, HD, YC); d = smin(d, bx(p, (.40, -.075, -.30), (.150, .125, .86), .02, .06), .03); d = smax(d, -bx(p, (.405, -.080, .60), (.112, .090, .30), .01, .035), .006)            # 進氣道
+        d = smin(d, bx(p, (0, .200, -.55), (.085, .055, .95), .02, .05), .05); return smax(d, -cy(p, (.205, .015, -1.95), (.205, .015, -2.4), .135, .01), .01)
+    def noz(p): r = ln(p.x - .205, p.y - .015, 0 * p.x); return smax(smax(r - (.172 - .10 * np.clip(-(p.z + 2.02) / .34, 0, 1) ** 2 * .6), -(r - .120), .008), np.abs(p.z + 2.10) - .20, .01)
+    def petal(p): a = np.arctan2(p.y - .015, p.x - .205); r = ln(p.x - .205, p.y - .015, 0 * p.x); return smax(smax(np.abs(r - .155) - .016, np.abs(((a / (np.pi / 6)) % 1) - .5) * r * .52 - .034, .004), np.abs(p.z + 2.14) - .16, .008)
+    def core(p): return p.ell((.205, .015, -1.99), (.118, .118, .035))
+    body = bake([(fus, lambda p, v: SK(.10 + .22 * ss(-.05, .20, p.y)), 3400), (noz, BR, 620), (petal, C1(KD(.35)), 640), (core, EY, 130)], (-.75, -.40, -2.45), (.75, .42, 2.70), h)
+    wy = lambda u: -.010 + .020 * (u - .3); wm = lambda u, v, w: (u, wy(u) + w, v); wt = lambda u: .052 - .026 * min(1, max(0, (u - .3) / 1.6)); K0 = lambda f, k=.004: (lambda u: f(u) + k)
+    lx = [(.16, 1.72), (.47, .70), (.62, .12), (.62, -.30), (.16, -.30)]; WG = [(.36, .60), (1.90, -.96), (1.90, -1.20), (1.56, -1.32), (.36, -1.28)]
+    wing = [slab(lx, .050, .07, wm, AC(.35), ao=(.6, 1)), slab(WG, wt, .10, wm, AC(.80), ao=(.62, 1))]
+    wing += [slab([(1.60, -.655), (1.90, -.96), (1.90, -1.20), (1.60, -1.305)], K0(wt), .09, wm, KD(.16))]                                                             # 翼尖深色
+    wing += [slab(strip((.52, .28), (.86, -1.22), .050), K0(wt), .012, wm, G1), slab(strip((.70, .10), (1.02, -1.24), .020), K0(wt), .008, wm, G1)]                   # 兩條色帶
+    wing += [slab(strip((.42, .485), (1.88, -.985), .013), K0(wt, .006), .005, wm, E1), slab([(.52, -1.02), (1.50, -1.07), (1.50, -1.085), (.52, -1.04)], K0(wt, .002), .003, wm, .03)]      # 前緣光條、襟翼的縫
+    TL = [(.42, -1.20), (1.18, -1.92), (1.18, -2.12), (.86, -2.24), (.42, -2.04)]; tm = lambda u, v, w: (u, -.045 + w, v)
+    wing += [slab(TL, .030, .07, tm, AC(.55), ao=(.6, 1)), slab([(.98, -1.735), (1.18, -1.92), (1.18, -2.12), (.98, -2.195)], .033, .05, tm, KD(.16))]
+    fm = lambda x0, y0, a: (lambda u, v, w: (x0 + u * np.sin(a) + w * np.cos(a), y0 + u * np.cos(a) - w * np.sin(a), v)); f1 = fm(.40, .10, .46); FN = [(-.06, -.72), (.82, -1.60), (.82, -1.92), (.62, -1.98), (-.06, -1.86)]
+    wing += [slab(FN, .030, .075, f1, AC(.70), ao=(.6, 1)), slab([(.60, -1.38), (.82, -1.60), (.82, -1.92), (.62, -1.98), (.60, -1.975)], .033, .045, f1, KD(.16)), slab(strip((.555, -1.36), (.575, -1.94), .022), .034, .008, f1, G1), slab(strip((.0, -.80), (.79, -1.59), .012), .035, .004, f1, E1)]
+    ns = lambda s: (lambda u, v, w: (s * (.19 + w) if 0 else u, .0 + w, v))
+    add('戰機 機身', cat([body] + wing + [slab(strip((.10, 1.98), (.30, 1.02), .012), .185, .004, lambda u, v, w: (u, -.02 + w * .42, v), E1)]))
+    add('戰機 座艙罩', bake([(lambda p: smax(p.ell((0, .125, 1.02), (.135, .175, .52), .04), -(p.y - .10), .004), C1(.905), 760), (lambda p: smax(smax(p.ell((0, .125, 1.02), (.142, .182, .527), .04), -(p.y - .10), .004), mn(np.abs(p.z - .92), np.abs(p.z - .56), np.abs(p.z - 1.48)) - .014, .004), C1(KD(.2)), 420)], (-.2, .05, .4), (.2, .36, 1.62), h * .7))
+    cm = lambda u, v, w: (u, .035 + .10 * (u - .2) + w, v); cn = [(.20, 1.18), (.88, .66), (.88, .54), (.70, .46), (.20, .62)]
+    pod = bake([(lambda p: mn(cy(p, (1.02, -.115, .26), (1.02, -.115, -.94), .082, .02), bx(p, (1.02, -.052, -.36), (.022, .060, .34), .008, .02)), C1(KD(.62)), 420), (lambda p: mn(*[p.ell((1.02 + .042 * a, -.115 + .042 * b, .27), (.026, .026, .055)) for a in (-1, 1) for b in (-1, 1)]), C1(G1), 260), (lambda p: smax(np.abs(ln(p.x - 1.02, p.y + .115, 0 * p.x) - .083) - .006, np.abs(p.z - .12) - .03, .003), EY, 160)], (-1.16, -.24, -1.0), (1.16, .02, .40), h * .8)
+    add('戰機 升級一', cat([pod, slab(cn, .026, .055, cm, AC(.9), ao=(.6, 1)), slab([(.68, .813), (.88, .66), (.88, .54), (.70, .46), (.68, .467)], .029, .035, cm, G1), slab(strip((.28, 1.105), (.85, .675), .011), .031, .004, cm, E1)]))
+    b1 = lambda u, v, w: (u - .34 * w, .012 + .36 * (u - 1.7) + w, v); b2 = lambda u, v, w: (u - .34 * w, .165 + .34 * (u - .42) + w, v); v1 = lambda u, v, w: (.38 + u * np.sin(.62) + w * np.cos(.62), -(.10 + u * np.cos(.62) - w * np.sin(.62)), v)
+    add('戰機 升級二', cat([slab([(1.66, -.55), (2.66, -1.62), (2.66, -1.76), (1.80, -1.36)], .022, .055, b1, AC(1)), slab([(2.34, -1.277), (2.66, -1.62), (2.66, -1.76), (2.34, -1.612)], .025, .04, b1, G1), slab(strip((1.74, -.665), (2.63, -1.625), .012), .028, .004, b1, E1),
+        slab([(.42, .30), (1.14, -.30), (1.14, -.42), (.42, -.48)], .022, .055, b2, AC(.85), ao=(.6, 1)), slab(strip((.48, .235), (1.11, -.29), .011), .027, .004, b2, E1), slab([(-.04, -.98), (.48, -1.54), (.48, -1.74), (-.04, -1.74)], .024, .05, v1, AC(.55), ao=(.6, 1)), slab(strip((.02, -1.07), (.46, -1.545), .010), .029, .004, v1, E1)]))
+    fe = []
+    for i in range(4): q = lambda u, v, w, i=i: (u - (.10 + .16 * i) * w, .055 + .060 * i + (.10 + .15 * i) * (u - .5) + w, v); r0, tp, z0 = .10 - .40 * i, 2.26 - .34 * i, -1.62 - .20 * i; fe += [slab([(.44, r0), (tp, z0), (tp - .10, z0 - .16), (.44, r0 - .34)], .018, .045, q, G1, ao=(.6, 1)), slab(strip((.52, r0 - .09), (tp - .05, z0 - .06), .010), .023, .003, q, E1)]
+    cr = lambda x0, a: (lambda u, v, w: (x0 + u * np.sin(a) + w * np.cos(a), .24 + u * np.cos(a) - w * np.sin(a), v))
+    add('戰機 升級三', cat(fe + [slab([(-.02, .52), (.34, -.34), (.30, -.36), (-.02, -.02)], .022, .04, cr(0, 0), G1, sym=False), slab([(-.02, .36), (.27, -.42), (.23, -.44), (-.02, -.10)], .018, .035, cr(.075, .42), G1), slab([(-.02, .16), (.20, -.50), (.16, -.52), (-.02, -.22)], .015, .03, cr(.125, .80), G1), bake([(lambda p: p.cone((.0, -.02, 2.34), (.0, -.05, 3.05), .050, .006)[0], C1(G1), 160)], (-.1, -.12, 2.2), (.1, .06, 3.1), h * .8)]))
+    def mis(p): return mn(cy(p, (0, 0, -.46), (0, 0, .30), .048, .01), p.cone((0, 0, .28), (0, 0, .50), .048, .006)[0])
+    mf = lambda s, y: (lambda u, v, w: (w, s * u, v) if y else (u, w, v))
+    add('飛彈', cat([bake([(mis, C1(AC(1)), 150)], (-.08, -.08, -.48), (.08, .08, .52), h * .6), slab([(.03, -.18), (.150, -.38), (.150, -.46), (.03, -.46)], .007, .02, mf(1, 0), KD(.35)), slab([(.03, -.18), (.150, -.38), (.150, -.46), (.03, -.46)], .007, .02, mf(1, 1), KD(.35), sym=False), slab([(.03, -.18), (.150, -.38), (.150, -.46), (.03, -.46)], .007, .02, mf(-1, 1), KD(.35), sym=False)]))
+    ZF = [-1.42, -1.1, -.4, .3, .9, 1.35, 1.72]
+    def fb(p):
+        d = loft(p, ZF, [.20, .245, .28, .26, .18, .095, .012], [.12, .165, .20, .185, .125, .055, .008], [.12, .15, .16, .15, .10, .05, .008], [.02, .01, 0, 0, -.01, -.04, -.08], 2.0)
+        d = smin(d, bx(p, (0, .17, -.45), (.06, .06, .70), .02, .05), .04); d = smax(d, bx(p, (0, 0, 0), (.27, .4, 3), .01, .0) , .02); return smax(d, -cy(p, (0, .015, -1.34), (0, .015, -1.6), .140, .01), .01)
+    def fcl(p): return mn(p.cone((.13, -.08, 1.10), (.34, -.16, 1.92), .050, .006, ((0, 1, 0), 1.6))[0], p.cone((.10, .07, .95), (.20, .16, 1.52), .040, .005)[0])                                                         # 前面兩根鉤爪
+    def frg(p): r = ln(p.x, p.y - .015, 0 * p.x); return smax(smax(r - .185, -(r - .145), .008), np.abs(p.z + 1.46) - .12, .01)
+    fw = lambda u, v, w: (u, -.02 - .05 * (u - .2) + w, v); ft = lambda u: .044 - .022 * min(1, max(0, (u - .2) / 1.4)); FW = [(.18, .04), (1.60, 1.00), (1.66, .80), (1.48, .56), (.18, -1.00)]; t1 = fm(.20, .08, .72); FT = [(-.05, -.42), (.74, -1.30), (.74, -1.48), (-.05, -1.30)]; lxf = [(.10, 1.45), (.17, 1.10), (.42, .18), (.46, -.70), (.10, -.90)]
+    add('敵機', cat([bake([(fb, lambda p, v: SK(.05 + .22 * ss(.0, .22, p.y)), 1700), (fcl, C1(AC(.8)), 420), (frg, BR, 360)], (-.5, -.30, -1.66), (.5, .42, 2.0), h), slab(lxf, .036, .06, lambda u, v, w: (u, w, v), KD(.22), ao=(.6, 1)), slab(FW, ft, .085, fw, KD(.30), ao=(.6, 1)), slab([(1.24, .756), (1.60, 1.00), (1.66, .80), (1.48, .56), (1.24, .273)], K0(ft), .06, fw, AC(.95)), slab(strip((.62, .22), (.92, -.12), .030), K0(ft), .010, fw, AC(.95)), slab(FT, .026, .06, t1, KD(.26), ao=(.6, 1)), slab([(.50, -1.035), (.74, -1.30), (.74, -1.48), (.50, -1.425)], .029, .04, t1, AC(.95))]))
+    add('敵機 紅光', cat([bake([(lambda p: mn(p.cone((.045, .075, 1.20), (.125, .110, .86), .020, .024)[0], p.cone((.11, .19, .35), (.10, .205, -.95), .012, .012)[0]), EY, 260), (lambda p: p.ell((0, .015, -1.43), (.142, .142, .035)), EY, 150)], (-.3, -.20, -1.5), (.3, .3, 1.3), h), slab(strip((.26, .075), (1.58, .965), .012), K0(ft, .006), .004, fw, E1), slab(strip((.02, -.52), (.71, -1.29), .010), .031, .003, t1, E1)]))
+    write('jet', L)
+
+# ===== 天空要塞（王牌飛行員的魔王）：船頭朝 +z；part 0 前半、1 後半（爆炸的時候從中間裂開）、2 紅光（前）、3 紅光（後）、4 砲塔（轉軸 ＝ 原點，砲管朝 +z）、5 主砲的核心、6 引擎的火口、7 裂開才看得到的火 =====
+def fort(h):
+    EY = lambda p, v: E1 + 0 * p.x; BR = lambda p, v: BO(.45 + 0 * p.x); C1 = lambda c: (lambda p, v: c + 0 * p.x); L = []
+    add = lambda n, M: (print(n, len(M[3]), '面'), L.append(M))
+    Z = [-3.10, -2.7, -1.8, -.6, .8, 2.0, 2.9, 3.5]; W = [1.10, 1.34, 1.58, 1.64, 1.45, 1.08, .74, .50]; HU = [.42, .56, .68, .72, .62, .46, .34, .22]; HD = [.40, .52, .64, .68, .60, .48, .36, .24]; YC = [.04, .02, 0, 0, 0, -.04, -.08, -.10]
+    EN = [(.60, .00, .46), (1.74, -.06, .38), (2.76, -.10, .29)]; wl = [(.9, 2.35), (2.3, 1.05), (4.25, -.95), (4.35, -1.55), (3.45, -1.95), (2.5, -2.62), (.9, -2.75)]; dy = lambda x: -.04 - .055 * np.clip(x - 1, 0, 9) ** 1.35
+    cut = lambda p: p.z - .15 - .42 * np.sin(p.x * 2.1 + .6) - .22 * np.sign(np.sin(p.x * 7.3)) * np.clip(np.abs(np.sin(p.x * 7.3)) * 2, 0, 1)
+    def hull(p):
+        d = loft(p, Z, W, HU, HD, YC, 2.9); d = smax(d, -bx(p, (0, -.10, 3.45), (.36, .20, .70), .03, .08), .02); return smax(d, -mn(*[cy(p, (x, y, -2.55), (x, y, -3.9), r, .02) for x, y, r in EN]), .02)
+    def wed(p):                                                                                  # 機翼：一層一層的厚裝甲
+        w = p.y - dy(p.x); e = None; n = len(wl)
+        for i in range(n): a, b = wl[i], wl[(i + 1) % n]; ex, ey = b[0] - a[0], b[1] - a[1]; q = -((p.x - a[0]) * ey - (p.z - a[1]) * ex) / float(np.hypot(ex, ey)); e = q if e is None else np.maximum(e, q)
+        t = .30 - .062 * np.clip(p.x - .9, 0, 4); d = smax(e, np.abs(w) - t * np.clip(-e / .50, .16, 1), .01); return smax(d, -mn(*[cy(p, (x, y, -2.45), (x, y, -3.9), r, .02) for x, y, r in EN]), .02)
+    def ribs(p): return mn(*[smax(smax(loft(p, Z, [w + .07 for w in W], [q + .07 for q in HU], [q + .07 for q in HD], YC, 2.9), np.abs(p.z - z) - .085, .02), -(p.y + .9), .01) for z in (-2.45, -1.55, 1.35, 2.25)])
+    def prow(p): return mn(p.chain([(1.18, -.06, 1.9), (1.36, -.16, 2.9), (1.16, -.24, 3.9), (.92, -.27, 4.35)], [.34, .30, .20, .15], 5, ((0, 1, 0), .8))[0], p.chain([(.62, .30, 2.2), (.60, .42, 3.0), (.36, .40, 3.85)], [.18, .14, .010], 4)[0])
+    def claw(p): return p.chain([(.99, -.26, 4.22), (.82, -.285, 4.55), (.58, -.31, 4.90)], [.185, .13, .010], 4, ((0, 1, 0), .8))[0]
+    def gun(p): r = ln(p.x, p.y + .10, 0 * p.x); return mn(smax(smax(r - .36, -(r - .25), .01), np.abs(p.z - 3.20) - .42, .02), smax(smax(r - .44, -(r - .27), .01), np.abs(p.z - 3.55) - .06, .01), smax(smax(r - .42, -(r - .27), .01), np.abs(p.z - 3.18) - .05, .01))
+    def tower(p): d = mn(bx(p, (0, .80, -1.05), (.62, .16, .95), .02, .08), bx(p, (0, 1.05, -1.15), (.42, .17, .62), .02, .07), bx(p, (0, 1.32, -1.05), (.30, .14, .30), .02, .06), bx(p, (0, 1.40, -.95), (.52, .045, .13), .01, .02), bx(p, (.30, 1.02, -1.86), (.06, .30, .14), .01, .03), bx(p, (0, .98, -1.98), (.20, .20, .10), .01, .03)); return mn(d, p.cone((.0, 1.44, -1.2), (.0, 2.25, -1.45), .045, .008)[0], p.cone((.24, 1.20, -1.5), (.34, 1.75, -1.95), .034, .007)[0], bx(p, (0, 1.78, -1.31), (.26, .012, .03), .004), bx(p, (0, 1.98, -1.37), (.16, .010, .026), .004))
+    R = np.random.RandomState(5); BX = []
+    for _ in range(64):                                                                          # 甲板上一塊一塊的機房
+        x = R.uniform(1.15, 3.9); z = R.uniform(-2.35, 1.6); a, b, c = R.uniform(.05, .19), R.uniform(.025, .085), R.uniform(.05, .22); ok = all(x + a < 4.1 for _ in [0]) and (x - .9) / 3.5 + abs(z + .55) / 2.4 < 1.0
+        if ok: BX.append((x, float(dy(x)) + .30 - .062 * (x - .9) + .01, z, a, b, c))
+    BX = BX[:34]
+    cz = lambda x: .15 + .42 * np.sin(x * 2.1 + .6); BOX = lambda s: [mirr(bxm((x, y, z), (a, b, c), KD(.50 + .3 * (i % 3) / 2) if i % 4 else AC(.6), .85)) for i, (x, y, z, a, b, c) in enumerate(BX) if (z > cz(x)) == (s > 0) and abs(z - cz(x)) > .3]
+    def eng(p): return mn(*[smax(smax(ln(p.x - x, p.y - y, 0 * p.x) - (r + .10 - .05 * np.clip((-3.0 - p.z) / .5, 0, 1)), -(ln(p.x - x, p.y - y, 0 * p.x) - (r - .02)), .012), np.abs(p.z + 3.02) - .46, .02) for x, y, r in EN] + [smax(np.abs(ln(p.x - x, p.y - y, 0 * p.x) - (r + .10)) - .035, np.abs(p.z + z) - .045, .008) for x, y, r in EN for z in (2.72, 3.0)])
+    def fins(p):
+        d = None
+        for x, y, r in EN:                                                                       # 噴嘴一片一片
+            a = np.arctan2(p.y - y, p.x - x); q = ln(p.x - x, p.y - y, 0 * p.x); e = smax(smax(np.abs(q - (r + .012)) - .028, np.abs(((a / (np.pi / 9)) % 1) - .5) * q * .349 - r * .105, .004), np.abs(p.z + 3.46) - .16, .01); d = e if d is None else np.minimum(d, e)
+        return d
+    def rear(p): return mn(*([bx(p, (0, y, -3.10), (1.06 - .1 * abs(y), .020, .06), .006) for y in (-.30, -.20, .20, .30)] + [bx(p, (x, y, -2.86), (.05, .16, .22), .01, .03) for x, y in ((1.20, .22), (1.20, -.26), (2.26, .10), (2.26, -.22), (3.18, -.02))] + [cy(p, (x, y, -2.3), (x, y, -3.02), .035, .006) for x, y in ((1.12, .02), (1.28, .02), (2.20, -.06), (2.33, -.06), (3.12, -.16), (3.24, -.17))]))
+    def keel(p): return mn(bx(p, (0, -.86, -.6), (.10, .26, 1.5), .02, .06), bx(p, (0, -1.10, -.2), (.05, .10, .9), .01, .03), *[cy(p, (.34, -.62, z), (.34, -.80, z), .13, .01) for z in (-1.9, -.7, .5)])
+    def horn(p): return mn(p.cone((3.95, -.18, -.75), (4.55, -.05, .75), .11, .010, ((0, 1, 0), 1.5))[0], p.cone((3.2, -.10, .05), (3.45, .02, 1.05), .09, .010, ((0, 1, 0), 1.5))[0])
+    LT = []                                                                                      # 一排一排的小窗戶（看得出來有多大）
+    sx = lambda z, y: float(np.interp(z, Z, W) * max(0, 1 - ((y - np.interp(z, Z, YC)) / np.interp(z, Z, HU)) ** 2.9) ** (1 / 2.9))
+    for y in (.31, .39, .47):
+        for z in np.arange(-2.3, 1.7, .115):
+            if R.uniform() < .72 and np.interp(z, Z, HU) > y + .08: LT.append((sx(z, y) + .004, y, z, .012, .014, .032))
+    for y, w, d, zc in ((.74, .62, .95, -1.05), (.82, .62, .95, -1.05), (.90, .62, .95, -1.05), (1.00, .42, .62, -1.15), (1.09, .42, .62, -1.15), (1.18, .42, .62, -1.15), (1.28, .30, .30, -1.05), (1.36, .30, .30, -1.05)):
+        for t in np.arange(-.9, .95, .13):
+            if R.uniform() < .8: LT.append((w + .003, y, zc + t * d, .010, .013, .030))
+            if R.uniform() < .8 and t * w > .02: LT += [(t * w, y, zc - d - .003, .026, .013, .010), (t * w, y, zc + d + .003, .026, .013, .010)]
+    for i in range(22):                                                                          # 機翼前緣、後緣
+        x = 1.05 + .14 * i
+        if R.uniform() < .85 and x < 4.1: LT.append((x, float(dy(x)) + .02, float(np.interp(x, [.9, 2.3, 4.25], [2.35, 1.05, -.95])) + .012, .036, .012, .012)); LT.append((x, float(dy(x)) + .02, float(np.interp(x, [.9, 2.5, 3.45, 4.35], [-2.75, -2.62, -1.95, -1.55])) - .012, .036, .012, .012))
+    for y in (-.16, -.06, .04, .14):                                                             # 船尾
+        for x in np.arange(1.12, 1.28, .07): LT.append((x, y, -2.79, .018, .014, .012))
+    LIT = lambda s: cat([mirr(bxm((x, y, z), (a, b, c), E1)) for x, y, z, a, b, c in LT if (z > cz(x)) == (s > 0)])
+    C0 = lambda p, v: SK(.12 + .20 * ss(-.1, .7, p.y))
+    M0 = [(hull, C0, 2200), (wed, lambda p, v: SK(.30 + .10 * ss(.9, 3, p.x)), 900), (ribs, C1(KD(.55)), 700), (keel, C1(KD(.26)), 420)]
+    FR = [(prow, C1(KD(.40)), 720), (claw, C1(G1), 420), (gun, BR, 720), (horn, C1(G1), 300)]; BK = [(tower, lambda p, v: SK(.44 + 0 * p.x), 1500), (eng, BR, 1500), (fins, C1(KD(.30)), 1500), (rear, C1(KD(.60)), 1100)]
+    lo, hi = (-4.6, -1.3, -3.2), (4.6, .85, 3.9); sd = lambda f, s: (lambda p: smax(f(p), -s * cut(p), .002)); CB = lambda s, X, l2, h2, k: cat([bake([(sd(f, s), c, t) for f, c, t in M0], lo, hi, h), bake([(f, c, t) for f, c, t in X], l2, h2, h * k)] + BOX(s))
+    pm = lambda i: (lambda u, v, w: (u - .10 * w, float(dy(u)) + .295 - .062 * (u - .9) + .055 * i + w, v)); PF, PB = [], []
+    def dk(i, L0, c, g, B): B.append(slab(L0, .040, .05, pm(i), c, ao=(.75, 1))); [B.append(slab(q, .046, .010, pm(i), k)) for q, k in g]
+    dk(0, [(1.30, 1.55), (2.20, .92), (2.95, .15), (2.60, .30), (1.30, .80)], AC(.75), [(strip((1.38, 1.42), (2.18, .86), .020), G1)], PF); dk(1, [(1.45, .68), (2.40, .34), (3.10, -.05), (2.9, .04), (1.45, .36)], KD(.62), [], PF)
+    dk(0, [(1.30, -.60), (2.05, -.60), (2.05, -2.30), (1.30, -2.45)], KD(.62), [(strip((1.45, -.70), (1.45, -2.30), .018), G1)], PB); dk(0, [(2.20, -.50), (3.25, -.62), (3.05, -1.90), (2.20, -2.20)], AC(.55), [(strip((2.32, -.60), (3.12, -.70), .018), G1)], PB); dk(1, [(2.40, -.85), (2.95, -.92), (2.85, -1.55), (2.40, -1.70)], KD(.70), [], PB); dk(0, [(3.38, -.66), (4.10, -.98), (4.10, -1.45), (3.24, -1.78)], AC(.75), [], PB)
+    tf = lambda x0, a: (lambda u, v, w: (x0 + u * np.sin(a) + w * np.cos(a), .18 + u * np.cos(a) - w * np.sin(a), v)); T1 = [(-.05, -1.05), (1.45, -2.55), (1.55, -3.30), (1.15, -3.12), (-.05, -2.55)]                                                       # 兩片大尾翼
+    PB += [slab(T1, .055, .13, tf(1.95, .34), KD(.44), ao=(.6, 1)), slab([(1.02, -2.12), (1.45, -2.55), (1.55, -3.30), (1.15, -3.12), (1.02, -3.055)], .060, .08, tf(1.95, .34), AC(.8)), slab(strip((.92, -2.08), (.92, -2.98), .030), .062, .010, tf(1.95, .34), G1), slab(strip((.12, -1.20), (1.42, -2.50), .020), .064, .006, tf(1.95, .34), E1)]
+    T2 = [(-.05, -1.45), (.72, -2.35), (.78, -2.95), (-.05, -2.40)]; PB += [slab(T2, .040, .09, tf(3.25, .62), KD(.40), ao=(.6, 1)), slab(strip((.05, -1.60), (.70, -2.35), .016), .046, .005, tf(3.25, .62), E1)]
+    add('要塞 前半', cat([CB(1, FR, (-4.8, -.7, -.9), (4.8, .8, 5.0), 1)] + PF)); add('要塞 後半', cat([CB(-1, BK, (-3.4, -.7, -3.75), (3.4, 2.35, .1), .9)] + PB)); add('要塞 紅光（前）', LIT(1)); add('要塞 紅光（後）', LIT(-1))
+    add('要塞 砲塔', bake([(lambda p: mn(smax(p.ell((0, .02, 0), (.15, .11, .17)), -(p.y + .02), .01), cy(p, (0, -.03, 0), (0, .02, 0), .17, .01)), C1(KD(.55)), 260), (lambda p: mn(cy(p, (.050, .065, .08), (.050, .105, .50), .020, .005), cy(p, (.050, .102, .45), (.050, .108, .53), .029, .005)), BR, 220), (lambda p: p.ell((0, .110, .09), (.040, .020, .05)), EY, 60)], (-.24, -.08, -.24), (.24, .20, .60), h * .35))
+    add('要塞 主砲核心', bake([(lambda p: p.ell((0, -.10, 3.10), (.235, .235, .10)), EY, 260)], (-.3, -.4, 2.9), (.3, .2, 3.3), h * .6)); add('要塞 引擎火口', bake([(lambda p: mn(*[p.ell((x, y, -2.95), (r * .96, r * .96, .10)) for x, y, r in EN]), EY, 520)], (-3.2, -.6, -3.1), (3.2, .6, -2.8), h * .8))
+    add('要塞 裡面的火', bake([(lambda p: smax(mn(hull(p) + .06, wed(p) + .05), np.abs(cut(p)) - .05, .004), lambda p, v: .90 + .09 * np.clip(.5 + .5 * np.sin(p.x * 7 + p.y * 11), 0, 1), 900)], (-4.2, -.8, -.8), (4.2, .8, 1.2), h * .8))
+    write('fort', L)
+
+{'loong': loong, 'orca': orca, 'raid': raid, 'bots': bots, 'rex': rex, 'board': board, 'jet': jet, 'fort': fort}[sys.argv[1]](float(sys.argv[2]) if len(sys.argv) > 2 else .016)
