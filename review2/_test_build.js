@@ -15,6 +15,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#243
 button{font-family:inherit;cursor:pointer}
 h1{margin:0;font-size:clamp(28px,4.4vh,46px);color:#FFD54A;text-align:center}
 h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
+/* 第一百四十九次：登入 那 一條 跟 標題 疊 在 一起 ➜ 測驗 中 不 放（誰 在 做 ＝ 畫面 上 🅰🅱）*/#scbar{display:none!important}
 .top{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:rgba(0,0,0,.35);z-index:20;gap:8px}
 .tb{min-height:52px;border:2px solid #8FA4D8;border-radius:16px;background:#1C2650;color:#fff;font-size:clamp(17px,2.2vh,21px);font-weight:900;padding:4px 14px;text-decoration:none;display:inline-flex;align-items:center}
 .big{min-height:80px;width:min(100%,640px);border:0;border-radius:24px;font-size:clamp(23px,3.3vh,31px);font-weight:900;color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 8px 0 #B07A00;padding:8px 16px}

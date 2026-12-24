@@ -171,9 +171,11 @@ var SC = (function () {
       /* 2026-11-19 第六十二次 老師 6-(1)B：寫字 題 ＝ 第 8 格 存 學生 最後 送出 的 筆畫（老師看板 畫 真實 截圖）："*A:筆畫/a:筆畫"，一個 座標 一個 字元（0-9A-Za-z）；第 7 格 沒有 原因 ＝ "~w" 佔位 */
       if (typeof q[7] === 'string' && SKRE.test(q[7])) { if (Q[Q.length - 1].length === 6) Q[Q.length - 1].push('~w'); Q[Q.length - 1].push(q[7]); } }   /* 2026-11-17 第五十八次：寫字 題 答錯 的 原因 ~draw 字形 錯／~line 沒 碰到 線／~jbar J 少 一橫 */
     var ok = 0, f = 0; for (i = 0; i < Q.length; i++) { ok += Q[i][0] || cpart(Q[i]); f += Q[i][3]; }
+    /* 2026-12-24 第一百四十九次（老師：成績 精準 到 1 分）：🎄 聖誕創意卡 ＝ 20 格 只 能 是 5 的 倍數（83 分 ➜ 85%）➜ 正確率、總分 直接 用 真的 分數；金幣 還是 看 20 格（不會 有 小數）*/
+    var XM = /^g[34]gm_xm-(card|live)$/.test(set) && o.raw != null && !isNaN(+o.raw) ? Math.round(lim(o.raw, 0, 100)) : null;
     var t = +o.t; if (!(t > now - 30 * DAY && t < now + 5 * 6e4)) t = now;   /* 平板時間不對就用伺服器時間；沒網路補送的照當時 */
     return { t: t, id: c.id, g: c.g, cls: c.cls, seat: c.seat, set: set, name: String(o.name || '').slice(0, 60), m: m, n: Q.length, ok: ok,
-      acc: noQ(m) ? null : Math.round(ok / Q.length * 100), s: noQ(m) ? null : xN(set) ? Math.min(100, Math.round(xOk(Q) * 1000 / (o.lc === 1 && !/-[hf]25$/.test(set) ? Q.length : xN(set))) / 10) : s100(Q),   /* 2026-11-01 第三十八次 第 7 點：⚡ 現場任務（lc:1）＝ 一律 正確率（答了 幾題 就 算 那幾題；提早 結束 也 公平）*/   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰 ＝ 答對 一題 4／2 分（沒 做完 的 算 0 分）*/ fix: lim(o.fix, 0, 999),
+      acc: noQ(m) ? null : XM != null ? XM : Math.round(ok / Q.length * 100), s: noQ(m) ? null : XM != null ? XM : xN(set) ? Math.min(100, Math.round(xOk(Q) * 1000 / (o.lc === 1 && !/-[hf]25$/.test(set) ? Q.length : xN(set))) / 10) : s100(Q),   /* 2026-11-01 第三十八次 第 7 點：⚡ 現場任務（lc:1）＝ 一律 正確率（答了 幾題 就 算 那幾題；提早 結束 也 公平）*/   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰 ＝ 答對 一題 4／2 分（沒 做完 的 算 0 分）*/ fix: lim(o.fix, 0, 999),
       mp: m === 'mem' ? lim(o.mp, 0, 999) : 0, mw: m === 'mem' ? lim(o.mw, 0, 9999) : 0, sec: m === 'l' ? 0 : lim(o.sec, 0, 3600),
       raw: lim(o.raw, 0, 1e8), fast: f,
       src: o.src === 'home' ? 'home' : 'school', dev: String(o.dev || '').replace(/[^\w]/g, '').slice(0, 12), u: String(o.u || '').replace(/[^\w]/g, '').slice(0, 24), qs: Q, x: false,

@@ -124,6 +124,7 @@
     ['🔓', '錄音 平均 <b>80 分 以上</b> ➜ 📸 照片＋🪄 3D 特效', '<span class="r85d"><span class="r85m"><i></i><b style="left:80%"></b></span> 🔓</span>不到 80 也 可以 送出 作品'],
     ['🪄', '分數 愈 高 ➜ <b>特效 愈 炫</b>', '<span class="r85st"><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i></span>18 種、每 人 最多 5 個'],
     ['🏠', '回家 做 ➜ <b>⭐ 經驗值 🪙 金幣 ✖5</b>', '到 12/13（日）晚上 11:59']];
+  if (Date.now() > Date.UTC(2026, 11, 13, 15, 59, 59)) RULES.R.story.pop();   /* 第一百四十九次：✖5 到 12/13 已經 結束 ➜ 不 再 寫 */
   RULES.R.story2 = [['👥', '打字：<b>🎲 當下 才 抽</b>，各 打 3 句｜錄音：<b>兩 人 都 錄 6 句、都 要 80</b>', '<span class="r85pp"><i>🅰</i><i>🅱</i></span>兩個 人 都 要 專心']];
   var st = document.createElement('style'); st.textContent =
     '.r85t{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;font-size:24px;font-weight:900;color:#9BF5B8;margin:4px 0}.r85t small{display:block;width:100%;text-align:center;font-size:18px;color:#FFE38A}' +

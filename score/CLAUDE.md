@@ -1,5 +1,9 @@
 # 成績紀錄（score/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-24 第一百四十九次（**要重新部署一次** https://hsieny627-jpg.github.io/AI-Agent-Open-Code/score/update.html ，跟聖誕 ✖5 一起）
+- `_calc.js` `clean()`：`g年級gm_xm-card`／`xm-live` 的正確率、總分 ＝ 真的分數 `raw`（83 分 ＝ 83%，以前 85%）；金幣照舊看 20 格，不會有小數。`xmas/work.js`：20 格的秒數 ＝ 真的用心時間 ÷ 20（一張最多算 20 分鐘；以前固定 1 分鐘），這一項不用部署。
+- `_server.js`：🔒 Review 2 自拍合照的鑰匙 `PHOTOK` ＝ {pub, prv, on}。`GET a=phk` 只給公開鑰匙；`POST a:'phk'`（老師密碼）給打開的鑰匙、第一次存、開／關。已經有鑰匙 ＝ 不會被換掉。
+
 ## 2026-12-24 第一百四十六次：🎄 聖誕卡片（**要重新部署一次** https://hsieny627-jpg.github.io/AI-Agent-Open-Code/score/update.html ）
 - `_calc.js`：`XMEND`（台灣 12/31 23:59:59）、`XMHOL`（12/25、1/1，AI 的判斷）、`XMMAX` 3、`xmOut(t,班)`；`rpEarn`：`g年級gm_xm-card` 非上課、每人前 3 張 ＝ 經驗值、金幣 ✖5（今天金幣賺滿也照給）；`xm-live`（教室沒密碼）＝ ✖1。固定檢查在 `_test.js`「🎄 聖誕卡片」。
 - `_teacher.js`：分頁〔🎄 聖誕卡片〕（`TAB==='n'` ➜ `paneXM()` ＝ iframe `../xmas/teacher.html?c=班`）。量測 `node xmas/_verify_e.js a`。規格 `xmas/CLAUDE.md`。

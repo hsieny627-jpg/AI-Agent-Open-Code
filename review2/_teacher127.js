@@ -54,9 +54,9 @@
   var p0 = window.paint; window.paint = paint = function () { p0.apply(this, arguments); chart(); mark(); };
 
   /* ── ① 分頁 ── */
-  var TABS = [['cl', '📊 全班'], ['st', '🪑 每一位'], ['hm', '🌙 課後'], ['gl', '🖼 作品'], ['op', '🔓 開放'], ['all', '📜 全部']], CUR = /[?&]all=1/.test(location.search) ? 'all' : 'cl';
+  var TABS = [['cl', '📊 全班'], ['st', '🪑 每一位'], ['hm', '🌙 課後'], ['gl', '🖼 作品'], ['op', '🔓 開放'], ['ph', '📷 自拍 照'], ['all', '📜 全部']], CUR = /[?&]all=1/.test(location.search) ? 'all' : 'cl';
   var nav = document.createElement('div'); nav.id = 't127'; nav.innerHTML = TABS.map(function (t) { return '<button type="button" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join(''); wrap.parentNode.insertBefore(nav, wrap);
-  function mark() { var all = CUR === 'all', M = { kp: 'cl', cc127: 'cl', grid: 'st', home: 'hm', gal: 'gl', r2op: 'op' }; document.body.classList.toggle('t127', !all);
+  function mark() { var all = CUR === 'all', M = { kp: 'cl', cc127: 'cl', grid: 'st', home: 'hm', gal: 'gl', r2op: 'op', r2ps: 'ph' }; document.body.classList.toggle('t127', !all);
     for (var k in M) { var e = E(k); if (e) e.classList.toggle('h127', !all && M[k] !== CUR); }
     [].forEach.call(nav.children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') === CUR); }); }
   function tab(k) { CUR = k; mark(); if (k === 'cl' || k === 'all') { cc.__h = ''; chart(); } try { scrollTo(0, 0); } catch (e) { } }

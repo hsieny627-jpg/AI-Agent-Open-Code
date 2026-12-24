@@ -124,6 +124,11 @@
   $('#goAni').onclick = function () { show('ani'); scene(0); };
   /* ══ 🎮 遊戲 共用 ══ */
   var G = null;
+  /* 2026-12-24 第一百四十九次（兩人 一台）：🏅 背 我 的 短文 一個 一個 來。?as=號碼 ＝ 這 一次 算 誰 的（只 在 這 一頁，不 改 登入 的 人）；兩個 人 ＝ 大廳 記 的 r2pair（今天）*/
+  var PAIR = (function () { try { var o = JSON.parse(localStorage.getItem('r2pair') || 'null'), d = new Date(Date.now() + 8 * 36e5); return o && o.b && o.d === d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate() ? [o.a, o.b] : null; } catch (e) { return null; } })();
+  var AS = (/[?&]as=(4\d{4})/.exec(location.search) || [])[1]; if (AS && PAIR && PAIR.indexOf(AS) >= 0) { window.SCID = AS; window.scAskWho = function () {};   /* 不 問「請問 這是您嗎」*/ try { sessionStorage.setItem('sc_ok', AS); setTimeout(function () { var w = document.getElementById('scwho'); if (w) w.classList.remove('on'); }, 60); addEventListener('pagehide', function () { try { sessionStorage.setItem('sc_ok', PAIR[0]); } catch (e) {} }); } catch (e) {} if (typeof scBar === 'function') try { scBar(); } catch (e) {} } else AS = '';
+  function mate() { var u = me(); return AS && PAIR ? (PAIR[0] === u ? PAIR[1] : PAIR[0]) : ''; }
+  function rcOk(id) { try { return !!JSON.parse(localStorage.getItem('r2rc:' + id) || '{}').d1; } catch (e) { return false; } }
   function me() { return window.SCID && /^\d{5}$/.test(String(SCID)) ? String(SCID) : ''; }
   /* 第九十九次：背誦 總驗收 用 */
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -193,6 +198,9 @@
       L3.run({ host: $('.wl'), items: rows.map(function (d, k) { var q = wq[k]; return { el: d, btn: d.querySelector('button'), ms: 12000, say: function (done) { say(q.en || enOf(q.W), done); } }; }),
         lock: [$('#again')], noteBefore: $('#endc .fbb'), stop: function () { hush(); }, onOpen: function () { var ag = $('#again'); if (ag) ag.disabled = false; } }); }
     else { var heard = {}; $$('.wl button').forEach(function (b) { b.onclick = function () { var q = G.wrong[+b.getAttribute('data-w')]; say(q.en || enOf(q.W)); heard[b.getAttribute('data-w')] = 1; b.classList.add('hd'); if (Object.keys(heard).length >= G.wrong.length) $('#again').disabled = false; }; }); }
+    /* 第一百四十九次：🏅 背 完 ➜ 大大 的 下一步（兩人 一台：先 換 另 一位；都 背 完 ➜ 🗺 回 任務 地圖）*/
+    if (RC13 && !(window.SSLV && window.SSLV.on)) { var mt = mate(), nxB = mt && !rcOk(mt), a9 = document.createElement('a'); a9.className = 'rcnx'; a9.id = 'rcnx'; a9.href = nxB ? 'secret.html?g=13&as=' + mt : 'index.html';
+      a9.innerHTML = nxB ? (PAIR[1] === mt ? '🅱 ' : '🅰 ') + '換 ' + mt + ' 背 ▶' : '🗺 回 任務 地圖 ➜ 🔓 下一個 任務'; $('#endc').insertBefore(a9, $('#endc .fbb')); }
     $('#again').onclick = function () { if (window.L3) try { L3.stop(1); } catch (e) {} startGame(id); }; $('#tohub').onclick = function () { if (window.L3) try { L3.stop(1); } catch (e) {} hush(); hub(); };
   }
   $('#gH').onclick = function () { clearInterval(TMR); hush(); if (G) G.done = true; $('#fb').className = ''; hub(); };
@@ -398,6 +406,8 @@
   $$('.gc[data-g]').forEach(function (c) { c.onclick = function () { startGame(c.getAttribute('data-g')); }; });
   /* 第 12 個 從 大廳 來：?g=數字 直接 開 那 個 遊戲（⚡ 現場任務 用）*/
   var mg = /[?&]g=(\d+)/.exec(location.search), ma = /[?&]ani=1/.test(location.search);
-  if (mg && GAMES[mg[1]]) setTimeout(function () { startGame(mg[1]); }, 300); else if (ma) { show('ani'); scene(0); } else hub();
+  if (mg && mg[1] === '13' && AS && PAIR) { hub(); var tn9 = document.createElement('div'); tn9.id = 'rcturn'; tn9.innerHTML = '<div class="t1">👉 輪到 ' + (PAIR[1] === AS ? '🅱 ' : '🅰 ') + AS + ' 背 短文</div><div class="t2">' + (PAIR[1] === AS ? '🅰 ' : '🅱 ') + mate() + '：請 安靜 聽，等 一下 換 你 😊</div><button class="rcnx" id="rctgo">🏅 開始 背 ▶</button>'; document.body.appendChild(tn9);
+    document.getElementById('rctgo').onclick = function () { tn9.remove(); startGame('13'); }; }
+  else if (mg && GAMES[mg[1]]) setTimeout(function () { startGame(mg[1]); }, 300); else if (ma) { show('ani'); scene(0); } else hub();
   window.SSG = GAMES; window.SSscene = scene; window.SSA = A;
 })();

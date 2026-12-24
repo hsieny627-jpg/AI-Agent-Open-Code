@@ -44,7 +44,7 @@
 @media (max-width:700px){.p9hint{grid-template-columns:1fr}.p9or{justify-self:center}.p9tab .p9z{display:none}#picks .pkrow .chips{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 /* 橫放 iPad／大 螢幕：左 ＝ 我的短文 表格（跟著 畫面 走）、右 ＝ 這 一步 */
 @media (min-width:1000px){
- #picks{display:grid!important;grid-template-columns:minmax(330px,38%) 1fr;column-gap:16px;row-gap:12px;align-items:start;max-width:1400px}
+ #picks{display:grid!important;grid-template-columns:minmax(330px,38%) 1fr;column-gap:16px;row-gap:12px;align-items:start!important;/* 第一百四十九次：#picks 自己 的 style 有 align-items:center ➜ 左邊「我 的 短文」掉 到 畫面 下面 看不到 */max-width:1400px}
  #picks .p9tab{grid-column:1;grid-row:1/span 2;position:sticky;top:76px}
  #picks>.pkrow.p9on{grid-column:2;grid-row:1}#picks .p9nav{grid-column:2;grid-row:2}
  #picks .p9tab .p9z{display:none}

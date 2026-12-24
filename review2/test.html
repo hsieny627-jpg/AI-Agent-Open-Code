@@ -7,6 +7,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#243
 button{font-family:inherit;cursor:pointer}
 h1{margin:0;font-size:clamp(28px,4.4vh,46px);color:#FFD54A;text-align:center}
 h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
+/* 第一百四十九次：登入 那 一條 跟 標題 疊 在 一起 ➜ 測驗 中 不 放（誰 在 做 ＝ 畫面 上 🅰🅱）*/#scbar{display:none!important}
 .top{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:rgba(0,0,0,.35);z-index:20;gap:8px}
 .tb{min-height:52px;border:2px solid #8FA4D8;border-radius:16px;background:#1C2650;color:#fff;font-size:clamp(17px,2.2vh,21px);font-weight:900;padding:4px 14px;text-decoration:none;display:inline-flex;align-items:center}
 .big{min-height:80px;width:min(100%,640px);border:0;border-radius:24px;font-size:clamp(23px,3.3vh,31px);font-weight:900;color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 8px 0 #B07A00;padding:8px 16px}
@@ -2345,7 +2346,7 @@ var RULES = (function () {
     test: [['😊', '先 答 <b>心情 問卷</b>', '沒有 對 錯，照 真心 選'], ['🎯', '再 做 <b>挑戰 12 題</b>：🎧 ➜ 📖 ➜ ⌨️ ➜ 🎤', '約 5 分鐘・不 告訴 對 錯，不會 就 猜 一個'],
       ['⌨️', '打字：<b>大寫</b> 開頭、字 和 字 <b>空 一格</b>、最後 <b>句點</b>', 'My name is Amy.'], ['🧑', '<b>自己 做</b>：不 問、不 看 別人', '🎤 錄音 最多 2 次，算 好 的 那 一次']],
     test2: [['👥', '🅰 做完 ➜ 平板 給 🅱；等 的 人 <b>不 看、不 說</b>', '兩個 人 分數 分開 算']],
-    story: [['✍️', '每 一句 <b>全部 打 對</b>（100%）才 能 打 下 一句', '打 對、打 快 ＝ 打字 分數 高'], ['🎤', '先 聽 ➜ 再 錄；每 個 人 <b>錄音 平均 80 分 以上</b>', '不到 80 ＝ 再 錄 一次 最低 的 那 一句'],
+    story: [['✍️', '每 一句 <b>全部 打 對</b>（100%）才 能 打 下 一句', '打 對、打 快 ＝ 打字 分數 高'], ['🎤', '<b>打完 一句，馬上 錄 這 一句</b>（先 聽 ➜ 再 錄）；每 個 人 <b>錄音 平均 80 分 以上</b>', '不到 80 ＝ 再 錄 一次 最低 的 那 一句'],
       ['🪄', '全部 句子 打 對＋錄音 80 分 ➜ 產生 <b>3D 特效 動畫</b>', '打字＋錄音 分數 愈 高，<b>解鎖 愈 多 高階 特效</b>'], ['🎬', '每 個 人 <b>最多 5 個</b> 3D 特效 動畫', '多 練習，分數 愈 來 愈 高'],
       ['🏠', '回家 做（打字＋錄音 平均 80 以上）完成 一個 動畫 ＝ <b>⭐ 經驗值、🪙 金幣 ✖5</b>', '到 12 月 13 日（星期日）晚上 11:59']],
     story2: [['🎲', '兩人 一台：每 一句 <b>當下 才 抽</b> 輪到 誰 打字、誰 錄音', '兩個 人 都 要 專心 準備 每 一句'], ['⚖️', '兩個 人 各 打 3 句、各 錄 3 句，<b>分數 各 算 各 的</b>', '兩個 人 錄音 平均 都 要 80 分 以上']]

@@ -102,7 +102,7 @@
 .aic{font-size:clamp(30px,4.4vh,42px)}
 .anm{font-size:clamp(16px,2.1vh,20px);font-weight:900;text-align:center}
 .stars{font-size:clamp(22px,3vh,30px);color:#FFD54A;letter-spacing:2px}.stars i{font-style:normal;color:#3A4675}
-.rcard .cmt{width:100%;font-size:clamp(20px,2.6vh,25px);font-weight:800;line-height:1.5;border-radius:16px;padding:8px 14px;background:rgba(43,203,108,.16);border:2px solid #2BCB6C}
+.rcard .cmt{width:100%;font-size:clamp(20px,2.6vh,25px);font-weight:800;line-height:1.5;border-radius:16px;padding:8px 14px;background:rgba(43,203,108,.16);border:2px solid #2BCB6C;color:#fff}/* 第一百四十九次：深色 底 配 深色 字 看不到 */.rcard .cmt b{color:#FFE38A}
 .rcard .cmt.sug{background:rgba(255,213,74,.14);border-color:#FFD54A}
 .tool.hot{background:#F5B829;color:#3A2600;border-color:#FFE07A;animation:pul 1.4s infinite}
 html{background:#0B1026;overflow-x:hidden}

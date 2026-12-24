@@ -37,7 +37,7 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     ok(ls[0].acc === 85 && ls[0].spd === 100 && ls[0].tot === 88, tag + ' 打字 80／20 算錯：' + JSON.stringify(ls[0]));
     ok(ls[1].spd === 0 && ls[1].tot === 68, tag + ' 花 很 久 速度 分數 沒有 變 低：' + JSON.stringify(ls[1]));
     ok(await p.evaluate(() => /0\.8 \* out\.pron \+ 0\.2 \* out\.inton/.test(document.documentElement.innerHTML)), tag + ' 錄音 不是 80／20');
-    for (const [m, want] of [[1, 6], [2, 7]]) {
+    for (const [m, want] of (Date.now() > Date.UTC(2026, 11, 13, 15, 59, 59) ? [[1, 5], [2, 6]] : [[1, 6], [2, 7]]))   /* 第一百四十九次：✖5 到 12/13 結束，那 一條 拿掉 */  {
       await p.evaluate(m => RULES.show('story', m, () => { window.__rok = 1; }), m);
       await p.waitForFunction(() => !document.getElementById('rok').disabled, null, { timeout: 9000 }).catch(() => ok(0, tag + ' 規則 9 秒 內 沒 演完'));
       await p.waitForTimeout(700);
@@ -87,7 +87,7 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
     await p.waitForURL(/test\.html\?f=post&back=3&ids=40201/, { timeout: 5000 }).catch(() => ok(0, tag + ' 玩過 闖關 沒有 去 後測：' + p.url()));
     /* ⑨ 大廳：25 題 做完 */
     await p.goto(U + 'index.html'); await p.waitForTimeout(500); await fake();
-    await p.evaluate(() => { localStorage.clear(); localStorage.setItem('r2t2:pre:40202', '1'); localStorage.setItem('r2t2:pre:40203', '1'); localStorage.setItem('r2st:40202', '1');
+    await p.evaluate(() => { localStorage.clear(); localStorage.setItem('r2t2:pre:40202', '1'); localStorage.setItem('r2t2:pre:40203', '1'); localStorage.setItem('r2st:40202', '1'); localStorage.setItem('r2stn:40202', '2');   /* 第一百四十九次：第二篇 也 寫 了 才 問 後測（照 任務 地圖 的 順序）*/
       scQAdd({ id: '40203', set: 'g4gm_r2-x25', m: 'g', qs: [[1]], raw: 90, u: 'u1', t: Date.now(), part: 9 }); scQAdd({ id: '40202', set: 'g4gm_r2-x25', m: 'g', qs: [[1]], raw: 90, u: 'u2', t: Date.now() }); });
     await p.waitForTimeout(3200);
     ok(await p.evaluate(() => !!localStorage.getItem('r2x:40202') && !localStorage.getItem('r2x:40203') && !!(__MEM.rooms && __MEM.rooms['9402'].r2x && __MEM.rooms['9402'].r2x['40202'])), tag + ' 25 題 做完 沒有 記 下來（或 做 一半 也 記）');

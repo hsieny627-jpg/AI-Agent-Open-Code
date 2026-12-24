@@ -12,7 +12,7 @@
     o.innerHTML = '<div style="font-size:clamp(34px,6vh,56px);font-weight:900;color:#FFE38A">🎉 ' + id + ' 太 棒 了！</div><div style="font-size:clamp(22px,3.4vh,32px);font-weight:900;line-height:1.6">✅ ✍️ 短文 寫完 了<br>✅ 🎮 25 題 闖關 玩過 了<br>➜ 現在 做 <b style="color:#7CE0FF">🏁 後測＋😊 問卷</b>（約 6 分鐘）</div>' +
       '<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button id="r2x85go" style="font:inherit;font-size:clamp(24px,3.6vh,32px);font-weight:900;min-height:72px;padding:8px 30px;border-radius:999px;border:0;background:linear-gradient(#FFE38A,#F5A623);color:#3A2000">🏁 開始 後測 ➜</button><button id="r2x85no" style="font:inherit;font-size:22px;min-height:60px;padding:6px 22px;border-radius:999px;border:2px solid #9FB3E0;background:transparent;color:#fff">⏰ 等 一下 再 做</button></div>';
     document.body.appendChild(o);
-    document.getElementById('r2x85go').onclick = function () { location.href = 'test.html?f=post&back=2&ids=' + id; };
+    document.getElementById('r2x85go').onclick = function () { location.href = 'test.html?f=post&back=2&ids=' + (window.R2M && R2M.ids && R2M.ids().indexOf(id) >= 0 ? R2M.ids().join(',') : id); };
     document.getElementById('r2x85no').onclick = function () { o.remove(); }; }
   window.R2X = { has: function (id, cb) { has('r2x:' + id, 'rooms/9' + id.slice(0, 3) + '/r2x/' + id, cb); } };
   if (typeof window.scQAdd !== 'function') return;
@@ -22,6 +22,6 @@
       try { localStorage.setItem('r2x:' + id, String(Date.now())); } catch (e) {}
       if (fb()) LDB.set('rooms/9' + id.slice(0, 3) + '/r2x/' + id, Date.now());
       has('r2t2:post:' + id, 'rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/post', function (post) { if (post) return;
-        has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { if (st) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
+        has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { /* 第一百四十九次：任務 地圖 的 順序 ＝ 先 🚀 第二篇、再 後測 ➜ 還 沒 寫 第二篇 ＝ 不 跳 後測，請 他 回 地圖 */ if (st && +(ls('r2stn:' + id) || 0) >= 2) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
     return x; };
 })();

@@ -22,18 +22,35 @@
     s.q = !!(pp() ? ls('r2t2:post:' + id) : ls('r2rt:' + id));
     s.adv = +(ls('r2stn:' + id) || 0) >= 2;
     return s; }
-  function steps(id) { var L = [];
-    if (pp()) L.push({ k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + id });
+  /* ══ 2026-12-24 第一百四十九次（老師：四年二班 主要 兩人 一台、少數 一人 一台；全部 自動 引導）══
+   * 👥 老師 設「兩人 一台」的 班：登入 以後 馬上 問「第二位 同學 是 幾號？」（以前 到 寫 短文 才 問 ➜ 第二位 看完 教學 動畫 才 做 前測，前測 就 不準 了）。
+   *   沒有 第二位 ＝〔🙋 我 自己 一台 平板〕。記 在 這 台 今天（localStorage r2pair ＝ {a,b,d}；b ＝ '' ＝ 自己 一台）。
+   *   兩個 人 都 要 做完 才 算 做完 一格：前測／後測 ids=a,b 輪流；短文 不 再 問 第二位；🏅 背 一個 一個 來（secret.html&as=號碼）；25 題 兩個 人 輪流 答、各 記 一筆。 */
+  var day = function () { var d = new Date(Date.now() + 8 * 36e5); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); };
+  function pairGet(id) { id = id || me(); var o = null; try { o = JSON.parse(ls('r2pair') || 'null'); } catch (e) { } return o && o.a === id && o.d === day() ? o : null; }
+  function pairSet(id, b) { ls('r2pair', JSON.stringify({ a: id, b: b || '', d: day() })); }
+  function pairClr() { try { localStorage.removeItem('r2pair'); } catch (e) { } }
+  function ids(id) { id = id || me(); if (!id) return []; var o = !tch() && tmode0(id) === 2 ? pairGet(id) : null; return o && o.b ? [id, o.b] : [id]; }
+  function needPair(id) { return !tch() && !!id && tmode0(id) === 2 && !pairGet(id); }
+  function st2(id) { var I = ids(id), s = st(I[0]); if (I.length < 2) return s; var t = st(I[1]); ['st', 'pre', 'rc', 'x25', 'q', 'adv'].forEach(function (k) { s[k] = s[k] && t[k]; }); s.how = s.how || t.how; return s; }
+  function rcWho(id) { var I = ids(id); for (var i = 0; i < I.length; i++) if (!st(I[i]).rc) return I[i]; return I[0]; }
+  function steps(id) { var L = [], Q2 = ids(id), ID2 = Q2.join(','), P2 = Q2.length > 1, rw = P2 ? rcWho(id) : '';
+    if (pp()) L.push({ k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + ID2 });
     L.push({ k: 'how', w: '看懂 6 句 的 意思：名字、顏色、喜歡 的 東西、會 做 的 事', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
     L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；唸 清楚', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1' });
-    L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 短文', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13', skip: 1 });
+    L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 短文', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13' + (P2 ? '&as=' + rw : ''), skip: 1, wt: P2 ? (rw === Q2[1] ? '🅱 ' : '🅰 ') + rw : '' });
     L.push({ k: 'x25', w: 'He／She、likes 的 s、can 後面 不 加 s', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25' });
     /* 2026-12-18 第一百二十五次（老師：先 進階，再 後測）：開 前後測 的 班（pp）＝ 🚀 第二篇 ➜ 😊 後測＋問卷（全部 學完 才 測，後測 才 量得到 進階 的 學習）；只 做 回顧 問卷 的 班 照舊 */
-    var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + id }
+    var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + ID2 }
       : { k: 'q', w: '說 出 自己 真的 的 感覺', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id };
     var A = { k: 'adv', w: '用 新 的 字，再 寫 一篇 更 棒 的', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1' };
     /* 2026-12-18 第一百二十七次（老師：第 5 步 ＝ 進階：第二篇、第 6 步 才 是 問卷；每 一班 都 一樣）*/ L.push(A); L.push(Q);
     return L; }
+  var PSEL = '';
+  function pairHTML(id) { var c = id.slice(0, 3), me0 = id.slice(3), g = '', i;
+    if (PSEL) return '<div class="mpr" id="r2pr"><div class="pq">👥 兩個 人 對 嗎？</div><div class="pw"><span class="pa">🅰 ' + id + '</span><b>＋</b><span class="pb">🅱 ' + c + PSEL + '</span></div><button type="button" class="gbig" id="r2prok">✅ 對，開始！</button><button type="button" class="sk" id="r2prno">🔄 不對，重 選</button></div>';
+    for (i = 1; i <= 30; i++) { var n = (i < 10 ? '0' : '') + i; g += '<button type="button" data-seat="' + n + '"' + (n === me0 ? ' disabled' : '') + '>' + (n === me0 ? '🅰' : i) + '</button>'; }
+    return '<div class="mpr" id="r2pr"><div class="pq">👥 第二位 同學 是 幾號？<small>🅰 ' + id + ' 已經 登入 ✔　➜　🅱 請 第二位 同學 點 自己 的 座號</small></div><div class="pgd">' + g + '</div><button type="button" class="solo" id="r2solo">🙋 沒有 第二位：我 自己 一台 平板</button></div>'; }
   function cur(L, s) { for (var i = 0; i < L.length; i++) if (!s[L[i].k]) return i; return L.length; }
   var CSS = '#r2map{width:min(100%,1000px);margin:8px auto;padding:12px 10px 14px;border-radius:26px;background:rgba(10,16,44,.82);border:3px solid #4C5FA5;color:#fff;font-family:inherit;text-align:center}' +
     '#r2map .mh{font-size:clamp(22px,3.2vh,30px);font-weight:900;color:#FFE38A;margin-bottom:8px}#r2map .mh small{font-size:.72em;color:#CFE0FF;font-weight:700}' +
@@ -69,8 +86,12 @@
     '@keyframes mnow{to{box-shadow:0 0 24px rgba(255,213,74,.85);transform:scale(1.03)}}@keyframes mhand{to{transform:translateY(-8px)}}@keyframes mpop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}' +
     '@keyframes munlock{0%{transform:scale(.4) rotate(-20deg);opacity:0}50%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:none}}' +
     '@media (max-width:900px){.mrow{flex-wrap:wrap;row-gap:38px}.mst{flex:1 1 28%}.mar{display:none}}';
+  CSS += '.mpr{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 4px}.mpr .pq{font-size:clamp(30px,4.6vh,46px);font-weight:900;color:#FFE38A}.mpr .pq small{display:block;font-size:.52em;color:#CFE0FF;font-weight:800;margin-top:4px}' +
+    '.pgd{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;width:min(100%,900px)}@media (max-width:900px){.pgd{grid-template-columns:repeat(6,1fr)}}.pgd button{min-height:64px;border-radius:16px;border:3px solid #4C5FA5;background:#1C2650;color:#fff;font:inherit;font-size:clamp(24px,3.4vh,32px);font-weight:900;cursor:pointer}.pgd button:disabled{opacity:.45;border-color:#2BCB6C}' +
+    '.mpr .solo{min-height:64px;border-radius:999px;border:3px solid #8FA4D8;background:#141C40;color:#fff;font:inherit;font-size:clamp(22px,2.9vh,28px);font-weight:900;padding:6px 28px;cursor:pointer}.mpr .pw{display:flex;align-items:center;gap:14px;font-size:clamp(34px,5.4vh,54px);font-weight:900}.mpr .pw span{padding:8px 24px;border-radius:20px}.mpr .pa{background:#1E88E5;color:#fff}.mpr .pb{background:#D81B60;color:#fff}.g2n .sk{min-height:46px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:19px;font-weight:800;padding:2px 16px;cursor:pointer}.mpr .sk{min-height:56px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:21px;font-weight:800;padding:4px 24px;cursor:pointer}.mpr .gbig{margin-top:6px}';
+  CSS += 'body.r2pq #lobby .ls0,body.r2pq #lobby .ls1,body.r2pq #r2map .mmode,body.r2pq #r2map .mtk{display:none!important}body.r2pq #lobby .lt0{margin:0;font-size:30px}';
   var cssOn = 0; function css() { if (cssOn) return; cssOn = 1; var e = document.createElement('style'); e.textContent = CSS; document.head.appendChild(e); }
-  function html(id) { var L = steps(id), s = st(id), T = tch(), c = id ? cur(L, s) : 0, h = '';
+  function html(id) { var L = steps(id), s = st2(id), T = tch(), c = id ? cur(L, s) : 0, h = '', PR = ids(id);
     var md = mode();
     /* 2026-12-17 第一百二十四次（老師：406 學生 一直 問「現在 要 點 登入 嗎？」「現在 要 點 什麼？」「兩人 一台 的 選項 在 哪裡？」）
      * 學生 的 大廳 ＝ 一次 只 有 一步：① 🔑 登入 ➜ ② 🙋／👥 怎麼 用 平板（沒有 預先 選好，一定 要 自己 點）➜ ③ ▶ 做 任務。上面 一條 步驟 條，現在 這 一步 發亮。
@@ -80,16 +101,17 @@
      * 還 沒 選 ＝ 只有 兩張 大卡；選 了 ＝ 跟 老師 截圖 一模一樣：上面 兩顆（選 的 那 顆 ✔ 發亮）＋ 🗺 地圖 ＋〔現在 做〕。步驟 條、〔🔁 換成〕拿掉（點 另 一顆 ＝ 換）。 */
     /* 2026-12-19 第一百三十次（老師：一人／兩人 ＝ 老師 事先 決定，學生 不能 選；沒 設定 的 班 ＝ 先 鎖住）：
      * 學生：上面 兩顆 只 亮 老師 決定 的 那 一顆（✔），另 一顆 變暗 🔒、點 了 沒 反應；還 沒 登入 ＝ 兩顆 都 暗；登入 了 但 老師 還沒 設 ＝「⏳ 請 等 老師 設定」，沒有 地圖。老師 電腦 ＝ 照舊 兩顆 都 能 點（自己 試）。 */
-    var tmv = T ? md : tmode(id), bt = function (k, t1, t2) { return '<button type="button" data-md="' + k + '" class="' + (T ? (md === k ? 'on' : '') : (tmv === k ? 'on' : 'off')) + '"' + (T ? '' : ' aria-disabled="true"') + '>' + t1 + '<small>' + (!T && tmv === k ? (tmHome(id) ? '🏠 在家 ＝ 一人 一台' : '老師 決定 的') : t2) + '</small></button>'; };
-    h += (T ? '' : '<div class="mtk">👩‍🏫 一人 或 兩人：老師 決定' + (id ? '' : '（登入 以後 會 亮）') + '</div>') + '<div class="mmode' + (T ? '' : ' tk') + '" id="r2mmode">' + bt(1, '🙋 一人 一台 平板', '自己 寫 自己 的 短文') + bt(2, '👥 兩人 一台 平板', '兩個 人 一起 寫，各 算 各 的 分數') + '</div>' + (!T && tmv === 2 && id ? '<div class="sb g2n">👥 第二位 同學：到「✍️ 寫 我 的 短文」的 時候 再 登入。</div>' : '');
+    var tmv = T ? md : tmode(id), bt = function (k, t1, t2) { return '<button type="button" data-md="' + k + '" class="' + (T ? (md === k ? 'on' : '') : (tmv === k ? 'on' : 'off')) + '"' + (T ? '' : ' aria-disabled="true"') + '>' + t1 + '<small>' + (!T && tmv === k ? (tmHome(id) ? '🏠 在家 ＝ 一人 一台' : k === 1 && tmode0(id) === 2 ? '今天 沒有 第二位' : PR.length > 1 ? '🅰 ' + PR[0] + '　🅱 ' + PR[1] : '老師 決定 的') : t2) + '</small></button>'; };
+    h += (T ? '' : '<div class="mtk">👩‍🏫 一人 或 兩人：老師 決定' + (id ? '' : '（登入 以後 會 亮）') + '</div>') + '<div class="mmode' + (T ? '' : ' tk') + '" id="r2mmode">' + bt(1, '🙋 一人 一台 平板', '自己 寫 自己 的 短文') + bt(2, '👥 兩人 一台 平板', '兩個 人 一起 寫，各 算 各 的 分數') + '</div>' + (!T && id && tmode0(id) === 2 && pairGet(id) ? '<div class="sb g2n">' + (PR.length > 1 ? '👥 兩個 人 都 做完，才 解鎖 下一個。' : '🙋 今天 自己 一台 平板') + '　<button type="button" class="sk" id="r2prx">🔄 ' + (PR.length > 1 ? '換 第二位 同學' : '第二位 同學 來 了') + '</button></div>' : '');
     if (!T && id && !tmv) return h + '<div class="mwait" id="r2wait"><div class="hg">⏳</div><b>請 等 老師 設定</b><em>' + id.slice(0, 3) + ' 班：老師 還沒 決定「一人 一台」還是「兩人 一台」</em><em>老師 設定 好，這 一頁 會 自己 變。</em></div>';
+    if (needPair(id)) return h + pairHTML(id);
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '🔑 先 登入，才 知道 你 做到 哪裡') + '</small></div><div class="mrow">';
     for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], cls = d ? 'dn' + (T || L[i].k === 'how' || L[i].k === 'st' || L[i].k === 'x25' || L[i].k === 'rc' ? ' open' : '') : (i === c && id ? 'now' : (T ? 'open' : ''));
       h += (i ? '<span class="mar">➜</span>' : '') + '<div class="mst ' + cls + '" data-mk="' + L[i].k + '" data-go="' + L[i].go + '"><span class="n">' + (d ? '✔' : (cls ? i + 1 : '🔒')) + '</span><span class="i">' + L[i].ic + '</span><span class="t">' + L[i].t + '</span></div>'; }
     h += '</div><div class="mgo">';
     if (!id) h += T ? '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>' : '<button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 第一步：按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，馬上 出現 你 的 第一個 任務。</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
-    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
+    else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? '（' + n.wt + '）' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
     h += '</div>'; return h; }
   /* 2026-12-17 第一百二十三次（老師：復原 兩個 選項）：🙋 一人 一台／👥 兩人 一台，放 在 地圖 最 上面（沒 登入 也 看得到）。
    * 選 的 記 在 localStorage r2mode（預設 1）；從 地圖 去 寫 短文 ＝ sessionStorage r2mgo ➜ story.html 直接 用 這個 模式 開始（不 再 問 一次）。 */
@@ -97,7 +119,8 @@
   /* 2026-12-19 第一百三十一次（老師 選 甲）：老師 設「兩人 一台 平板」的 班，🏠 回家 時間 自動 變 一人 一台（學生 在家 一個 人 就 能 做完）。
    * 回家 時間 ＝ 週一、二、四 16:00 以後；週三、五 12:40 以後；早上 8:00 以前；週六、日 整天；課後班 400 星期二 到 17:30 才 算 回家。量測：window.__R2NOW ＝ 假 的 現在（毫秒）；只 給 __R2TM 沒 給 __R2NOW ＝ 當 上課 時間 */
   var atHome = function (id, K) { var t = window[K]; if (t == null) { if (window.__R2TM || window.__DRCONF) return false; t = Date.now(); } var d = new Date(+t + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; if (wd === 2 && String(id).slice(0, 3) === '400') return m >= 1050; return m >= (wd === 3 || wd === 5 ? 760 : 960); };
-  function tmode(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; if (v === '2' && atHome(id, '__R2NOW')) return 1; return v === '2' ? 2 : v === '1' ? 1 : 0; }
+  function tmode(id) { var m = tmode0(id); if (m === 2 && !tch()) { var o = pairGet(id); if (o && !o.b) return 1; } return m; }
+  function tmode0(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; if (v === '2' && atHome(id, '__R2NOW')) return 1; return v === '2' ? 2 : v === '1' ? 1 : 0; }
   function tmHome(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; return v === '2' && atHome(id, '__R2NOW'); }
   function tmRefresh(cb) { if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
   function mode() { if (!tch()) return tmode(me()) || 1; return ls('r2mode') === '2' ? 2 : 1; }
@@ -107,22 +130,27 @@
   function render() { var at = document.querySelector('#lobby .r2x'); if (!at) return; css(); var id = me(), m = document.getElementById('r2map');
     if (!m) { m = document.createElement('div'); m.id = 'r2map'; at.parentNode.insertBefore(m, at);
       m.addEventListener('click', function (e) { var t = e.target, mdb = t.closest && t.closest('#r2mmode button'); if (mdb) { if (!tch()) return; ls('r2mode', mdb.getAttribute('data-md')); last = ''; render(); return; }
-        var lg = t.closest && t.closest('#r2glog'); if (lg) { var sw = document.getElementById('scSwap'); if (sw) sw.click(); else if (typeof window.scLogin === 'function') window.scLogin(function () { last = ''; render(); }); return; }
-        var sk = t.closest && t.closest('#r2msk'); if (sk) { ls('r2m_skip:' + me(), '1'); last = ''; render(); return; }
-        var b = t.closest && t.closest('#r2mgo'); if (b) { e.preventDefault(); var L = steps(me()), c = cur(L, st(me())); go(L[c].k, L[c].go); return; }
+        var lg = t.closest && t.closest('#r2glog'); if (lg) { var sw = document.getElementById('scSwap'); if (sw) sw.click(); else if (typeof window.scLogin === 'function') window.scLogin(function () { /* 第一百四十九次：以前 沒有 關 登入 視窗 ➜ 按 ✅ 以後 一直 停 在「✅ 402 班 5 號」 */ try { SCH.close(); if (typeof scBar === 'function') scBar(); } catch (e) { } last = ''; render(); }); return; }
+        var sb = t.closest && t.closest('.pgd button[data-seat]'); if (sb && !sb.disabled) { PSEL = sb.getAttribute('data-seat'); last = ''; render(); return; }
+        if (t.closest && t.closest('#r2prno')) { PSEL = ''; last = ''; render(); return; }
+        if (t.closest && t.closest('#r2prok')) { pairSet(me(), me().slice(0, 3) + PSEL); PSEL = ''; last = ''; sync(ids()[1]); render(); return; }
+        if (t.closest && t.closest('#r2solo')) { pairSet(me(), ''); PSEL = ''; last = ''; render(); return; }
+        if (t.closest && t.closest('#r2prx')) { pairClr(); PSEL = ''; last = ''; render(); return; }
+        var sk = t.closest && t.closest('#r2msk'); if (sk) { ids().forEach(function (x) { ls('r2m_skip:' + x, '1'); }); last = ''; render(); return; }
+        var b = t.closest && t.closest('#r2mgo'); if (b) { e.preventDefault(); var L = steps(me()), c = cur(L, st2(me())); go(L[c].k, L[c].go); return; }
         var s = t.closest && t.closest('.mst.now,.mst.open'); if (s) go(s.getAttribute('data-mk'), s.getAttribute('data-go')); });
       /* 2026-12-18 第一百二十七次（老師：老師 上課 版、學生 自學 精簡 版、25 題 闖關 等 按鈕 一律 暫時 先 隱藏，只 留 任務 地圖）：
        * 學生 ＝ 永遠 只有 地圖（沒有〔📦 其他 練習〕）；老師 電腦 ＝ 也 先 收起來，地圖 下面 一顆 小 的〔⚙ 老師 專用〕才 打開。 */
       var mb = document.createElement('button'); mb.className = 'mmore'; mb.id = 'r2more'; mb.textContent = '⚙ 老師 專用：顯示 其他 按鈕'; at.parentNode.insertBefore(mb, at);
       mb.onclick = function () { var f = document.body.classList.toggle('r2fold'); mb.textContent = f ? '⚙ 老師 專用：顯示 其他 按鈕' : '⬆ 收起來'; };
       /* 地圖 搬到 標題 正下方（上面 不 夾 別 的 按鈕）*/ var g0 = document.getElementById('goT'); if (g0 && g0.parentNode === m.parentNode) m.parentNode.insertBefore(m, g0); }
-    var h = html(id); if (h !== last) { last = h; m.innerHTML = h; }
+    var h = html(id); if (h !== last) { last = h; m.innerHTML = h; } document.body.classList.toggle('r2pq', !!id && needPair(id));
     var T = tch(), mb2 = document.getElementById('r2more');
     if (!render.init) { render.init = 1; document.body.classList.add('r2fold'); }
     if (T) mb2.style.display = ''; else { mb2.style.display = 'none'; document.body.classList.add('r2fold'); }
     cheer(id); }
   /* 🎉 做完 一個 ➜ 🔓 下一個 解鎖 了（回到 大廳 那一刻 演 一次）*/
-  function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ var L = steps(id), s = st(id), c = cur(L, s), k = 'r2m_at:' + id, old = ls(k);
+  function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ if (needPair(id) || !tmode0(id)) return; var L = steps(id), s = st2(id), c = cur(L, s), k = 'r2m_at:' + ids(id).join('+'), old = ls(k);
     if (old === null) { ls(k, String(c)); return; } if (+old >= c) return; ls(k, String(c)); var d = L[c - 1], n = L[c];
     var o = document.createElement('div'); o.id = 'r2cheer';
     o.innerHTML = '<div class="c1">✅ ' + d.ic + ' ' + d.t + '　做完 了！</div><div class="lk">' + (n ? '🔓' : '🏆') + '</div>' + (n ? '<div class="c2">下一個 任務 解鎖 了：' + n.ic + ' ' + n.t + '</div><a class="big" id="r2cgo" href="' + n.go + '" style="display:flex;align-items:center;justify-content:center;min-height:88px;padding:8px 40px;border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(28px,4.2vh,40px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829)">' + n.ic + ' 現在 去 ▶</a>' : '<div class="c2">全部 任務 完成！</div>') + '<button class="sk" id="r2cno" style="min-height:56px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:20px;font-weight:800;padding:4px 22px">🗺 看 地圖</button>';
@@ -135,14 +163,16 @@
     q('r2d/' + id + '.json?shallow=true', function (v) { if (v) { var n = Object.keys(v).length; if (!ls('r2st:' + id)) ls('r2st:' + id, '1'); if (n > +(ls('r2stn:' + id) || 0)) ls('r2stn:' + id, String(n)); } });
     q('r2x/' + id + '.json', function (v) { if (v && !ls('r2x:' + id)) ls('r2x:' + id, String(v)); });
     q('r2rt/' + id + '/t.json', function (v) { if (v && !ls('r2rt:' + id)) ls('r2rt:' + id, String(v)); }); }
-  window.R2M = { st: st, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
+  window.R2M = { st: st, st2: st2, ids: ids, needPair: needPair, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
   function boot() { var P = location.pathname;
-    if (document.getElementById('lobby')) { var id0 = me(), tk = 0; render(); sync(me()); tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); setInterval(function () { if (++tk % 4 === 0 && !tch()) tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); /* 在 大廳 才 登入（或 換 人）＝ 重新 整理 一次：照 新 號碼 的 班級 看 老師 開放 了 沒 */ if (me() !== id0 && !window.__R2OPEN) { var ov = document.getElementById('scov'); if (!ov || getComputedStyle(ov).display === 'none') { id0 = me(); location.reload(); return; } } sync(me()); render(); }, 1500); }
+    if (document.getElementById('lobby')) { var id0 = me(), tk = 0; render(); sync(me()); tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); setInterval(function () { if (++tk % 4 === 0 && !tch()) tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); /* 在 大廳 才 登入（或 換 人）＝ 重新 整理 一次：照 新 號碼 的 班級 看 老師 開放 了 沒 */ if (me() !== id0 && !window.__R2OPEN) { var ov = document.getElementById('scov'); if (!ov || getComputedStyle(ov).display === 'none') { id0 = me(); location.reload(); return; } } sync(me()); if (ids()[1]) sync(ids()[1]); render(); }, 1500); }
     if (/story\.html/.test(P)) { css();
+      /* 第一百四十九次：大廳 已經 知道 第二位 ➜ 不 再 問 一次 */
+      var pa0 = window.pairAsk; if (typeof pa0 === 'function') window.pairAsk = function () { var I = ids(); if (I.length > 1 && window.ST && ST.ids && ST.ids[0] === I[0]) { ST.ids = I.slice(); pickGo(); return; } return pa0.apply(this, arguments); };
       /* 大廳 已經 選 了 一人／兩人 ➜ 直接 開始（?res=1 ＝ 從 動畫 回來，自己 會 接；直接 開 story.html ＝ 照舊 看到 兩顆 按鈕）*/
       /* 第一百三十次：學生 直接 打開 story.html（沒有 經過 大廳）＝ 也 照 老師 決定 的；老師 還沒 設 ＝ 回 大廳 等 */
       try { var mg = sessionStorage.getItem('r2mgo'); sessionStorage.removeItem('r2mgo');
-        if (!tch() && me()) { if (tmode(me())) mg = mg || String(tmode(me())); var mg0 = mg; tmRefresh(function () { if (/[?&]res=1/.test(location.search)) return; var t = tmode(me()), hm = document.getElementById('home'); if (!t) location.replace('index.html'); else if (!mg0 && typeof window.start === 'function' && hm && /\bon\b/.test(hm.className) && !(window.ST && ST.__g)) window.start(t); }); }
+        if (!tch() && me()) { /* 第一百四十九次：一律 照 老師 決定＋這 台 今天 的 一對（以前 看完 🎬 動畫 帶 來 的 是「1」➜ 兩人 一台 的 班 變成 一個人 寫）*/ if (tmode(me())) mg = String(tmode(me())); var mg0 = mg; tmRefresh(function () { if (/[?&]res=1/.test(location.search)) return; var t = tmode(me()), hm = document.getElementById('home'); if (!t) location.replace('index.html'); else if (!mg0 && typeof window.start === 'function' && hm && /\bon\b/.test(hm.className) && !(window.ST && ST.__g)) window.start(t); }); }
         if (mg && !/[?&]res=1/.test(location.search)) { var tries = 0, tm = setInterval(function () { var hm = document.getElementById('home'); if (++tries > 40) return clearInterval(tm);
           if (typeof window.start !== 'function' || !hm || !/\bon\b/.test(hm.className)) return; if (window.ST && ST.__g) return clearInterval(tm); clearInterval(tm); window.start(mg === '2' ? 2 : 1); }, 250); } } catch (e) { }
       /* 送出 一篇 ＝ 數 一次（第 2 篇 ＝ 🚀 進階 完成）；評分 頁 加〔🗺 回 任務 地圖〕*/

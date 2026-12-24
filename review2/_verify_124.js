@@ -31,15 +31,15 @@ const { chromium } = require('playwright'); const path = require('path');
     await p.evaluate(() => { window.__R2TM['409'] = '1'; }); await p.waitForTimeout(2200); s = await snap(p);
     ok(!s.wait && s.row && s.go && s.bs[0].on && s.bs[1].off, tag + '② 老師 設 了 一人 ＝ 這 一頁 自己 變'); ok(!er.length, tag + '② JS 錯 ' + er.join('|')); await c.close();
     /* ③ 老師 設 兩人 */
-    ({ c, p, er } = await mk(vp, "window.__R2TM={'402':'2'};try{localStorage.setItem('score_id_g4','\"40212\"');localStorage.setItem('r2how_seen','1');localStorage.setItem('r2mode','1')}catch(e){}")); await p.goto(U); await p.waitForTimeout(1800); await yes(p); s = await snap(p);
+    ({ c, p, er } = await mk(vp, "window.__R2TM={'402':'2'};try{localStorage.setItem('score_id_g4','\"40212\"');localStorage.setItem('r2how_seen','1');localStorage.setItem('r2mode','1');var d9=new Date(Date.now()+288e5);localStorage.setItem('r2pair',JSON.stringify({a:'40212',b:'40213',d:d9.getUTCFullYear()+'-'+(d9.getUTCMonth()+1)+'-'+d9.getUTCDate()}))}catch(e){}")); /* 第一百四十九次：第二位 是 幾號 ＝ 大廳 先 問 過 了 */ await p.goto(U); await p.waitForTimeout(1800); await yes(p); s = await snap(p);
     ok(s.bs.length === 2 && s.bs[1].on && !s.bs[1].off && s.bs[0].off && !s.bs[0].on && s.bs[0].op < .5 && s.bs[1].op > .9, tag + '③ 只 亮 兩人 ' + JSON.stringify(s.bs.map(x => [x.on, x.off, x.op])));
-    ok(/老師 決定 的/.test(s.bs[1].t) && /兩人 一台 平板/.test(s.bs[1].t) && /一人 一台 平板/.test(s.bs[0].t), tag + '③ 文字'); ok(s.go && s.row && !s.wait, tag + '③ 地圖＋任務 按鈕'); ok(/第二位 同學/.test(s.txt), tag + '③ 第二位 同學 的 說明');
+    ok(/40212[\s\S]*40213/.test(s.bs[1].t) && /兩人 一台 平板/.test(s.bs[1].t) && /一人 一台 平板/.test(s.bs[0].t), tag + '③ 文字 ' + s.bs.map(x => x.t).join('｜')); ok(s.go && s.row && !s.wait, tag + '③ 地圖＋任務 按鈕'); ok(/第二位 同學/.test(s.txt), tag + '③ 第二位 同學 的 說明');
     ok(s.fold && !s.more, tag + '③ 其他 按鈕 全部 藏'); ok(s.bs.every(x => x.r[4] >= 52 && x.r[5] >= 20), tag + '③ 兩顆 大小 ' + JSON.stringify(s.bs.map(x => x.r.slice(4)))); ok(s.map[2] <= s.iw + 1 && s.map[0] >= 0, tag + '③ 不 超出'); ok(!s.small.length, tag + '③ 字 太 小 ' + s.small);
     const gb = await p.evaluate(() => document.getElementById('r2mgo').getBoundingClientRect().bottom); ok(gb <= vp[1] + ex, tag + '③〔現在 做〕按鈕 位置 ' + Math.round(gb));
     await p.evaluate(() => document.querySelector('#r2mmode button[data-md="1"]').click()); await p.waitForTimeout(300); s = await snap(p); ok(s.bs[1].on && !s.bs[0].on, tag + '③ 學生 點 另 一顆 ＝ 沒 反應');
     await p.evaluate(() => document.getElementById('r2mgo').click()); await p.waitForTimeout(3500); await yes(p); await p.waitForTimeout(1500);
-    let st = await p.evaluate(() => ({ u: location.pathname.split('/').pop(), mode: window.ST && ST.mode, txt: document.body.innerText.slice(0, 4000) }));
-    ok(st.u === 'story.html' && st.mode === 2 && /第二位 同學/.test(st.txt), tag + '③ 去 寫 短文 ＝ 兩人 模式（' + st.u + ' ' + st.mode + '）'); ok(!er.length, tag + '③ JS 錯 ' + er.join('|')); await c.close();
+    let st = await p.evaluate(() => ({ u: location.pathname.split('/').pop(), mode: window.ST && ST.mode, ids: window.ST && (ST.ids || []).join(), txt: document.body.innerText.slice(0, 4000) }));
+    ok(st.u === 'story.html' && st.mode === 2 && st.ids === '40212,40213', tag + '③ 去 寫 短文 ＝ 兩人 模式（' + st.u + ' ' + st.mode + ' ' + (st.txt.match(/.{0,12}40212.{0,20}/)||[''])[0] + '）'); ok(!er.length, tag + '③ JS 錯 ' + er.join('|')); await c.close();
     /* ④ 老師 設 一人；學生 直接 打開 story.html（沒 經過 大廳）也 照 老師 的 */
     ({ c, p, er } = await mk(vp, "window.__R2TM={'410':'1'};try{localStorage.setItem('score_id_g4','\"41012\"');localStorage.setItem('r2how_seen','1');localStorage.setItem('r2mode','2')}catch(e){}")); await p.goto(U); await p.waitForTimeout(1800); await yes(p); s = await snap(p);
     ok(s.bs[0].on && s.bs[1].off && s.go && !/第二位 同學/.test(s.txt), tag + '④ 只 亮 一人');

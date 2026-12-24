@@ -13,7 +13,9 @@
     '.rcrem a{display:flex;align-items:center;justify-content:center;min-height:68px;padding:6px 28px;border-radius:18px;background:linear-gradient(#FFE07A,#F5B829);color:#3A2600;font-size:clamp(24px,3.2vh,34px);font-weight:800;text-decoration:none;animation:rcp 1.2s ease-in-out infinite alternate}' +
     '@keyframes rcp{to{transform:scale(1.05);box-shadow:0 0 22px rgba(255,213,74,.75)}}';
   document.head.appendChild(css);
-  var card = function (t, s, go) { var d = document.createElement('div'); d.className = 'rcrem'; d.id = 'rcRem'; d.innerHTML = '<b>' + t + '</b><span>' + s + '</span><a href="secret.html?g=13">' + go + '</a>'; return d; };
+  /* 第一百四十九次：兩人 一台 ＝ 一個 一個 背（先 還 沒 背 的 那 一位）*/
+  var rcUrl = function () { var I = window.ST && ST.ids && ST.ids.length > 1 ? ST.ids : window.R2M && R2M.ids ? R2M.ids() : []; if (I.length < 2) return 'secret.html?g=13'; var w = I[0]; try { if (JSON.parse(localStorage.getItem('r2rc:' + I[0]) || '{}').d1 && !JSON.parse(localStorage.getItem('r2rc:' + I[1]) || '{}').d1) w = I[1]; } catch (e) {} return 'secret.html?g=13&as=' + w; };
+  var card = function (t, s, go) { var d = document.createElement('div'); d.className = 'rcrem'; d.id = 'rcRem'; d.innerHTML = '<b>' + t + '</b><span>' + s + '</span><a href="' + rcUrl() + '">' + go + '</a>'; return d; };
   if (/story\.html/.test(location.pathname) || document.getElementById('rate')) {
     var s0 = window.sendAll; if (typeof s0 !== 'function') return;
     window.sendAll = function () { var r, self = this, args = arguments; try { r = s0.apply(self, args); } finally { show(); } return r; };

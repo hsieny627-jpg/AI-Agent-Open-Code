@@ -175,9 +175,11 @@ var SC = (function () {
       /* 2026-11-19 第六十二次 老師 6-(1)B：寫字 題 ＝ 第 8 格 存 學生 最後 送出 的 筆畫（老師看板 畫 真實 截圖）："*A:筆畫/a:筆畫"，一個 座標 一個 字元（0-9A-Za-z）；第 7 格 沒有 原因 ＝ "~w" 佔位 */
       if (typeof q[7] === 'string' && SKRE.test(q[7])) { if (Q[Q.length - 1].length === 6) Q[Q.length - 1].push('~w'); Q[Q.length - 1].push(q[7]); } }   /* 2026-11-17 第五十八次：寫字 題 答錯 的 原因 ~draw 字形 錯／~line 沒 碰到 線／~jbar J 少 一橫 */
     var ok = 0, f = 0; for (i = 0; i < Q.length; i++) { ok += Q[i][0] || cpart(Q[i]); f += Q[i][3]; }
+    /* 2026-12-24 第一百四十九次（老師：成績 精準 到 1 分）：🎄 聖誕創意卡 ＝ 20 格 只 能 是 5 的 倍數（83 分 ➜ 85%）➜ 正確率、總分 直接 用 真的 分數；金幣 還是 看 20 格（不會 有 小數）*/
+    var XM = /^g[34]gm_xm-(card|live)$/.test(set) && o.raw != null && !isNaN(+o.raw) ? Math.round(lim(o.raw, 0, 100)) : null;
     var t = +o.t; if (!(t > now - 30 * DAY && t < now + 5 * 6e4)) t = now;   /* 平板時間不對就用伺服器時間；沒網路補送的照當時 */
     return { t: t, id: c.id, g: c.g, cls: c.cls, seat: c.seat, set: set, name: String(o.name || '').slice(0, 60), m: m, n: Q.length, ok: ok,
-      acc: noQ(m) ? null : Math.round(ok / Q.length * 100), s: noQ(m) ? null : xN(set) ? Math.min(100, Math.round(xOk(Q) * 1000 / (o.lc === 1 && !/-[hf]25$/.test(set) ? Q.length : xN(set))) / 10) : s100(Q),   /* 2026-11-01 第三十八次 第 7 點：⚡ 現場任務（lc:1）＝ 一律 正確率（答了 幾題 就 算 那幾題；提早 結束 也 公平）*/   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰 ＝ 答對 一題 4／2 分（沒 做完 的 算 0 分）*/ fix: lim(o.fix, 0, 999),
+      acc: noQ(m) ? null : XM != null ? XM : Math.round(ok / Q.length * 100), s: noQ(m) ? null : XM != null ? XM : xN(set) ? Math.min(100, Math.round(xOk(Q) * 1000 / (o.lc === 1 && !/-[hf]25$/.test(set) ? Q.length : xN(set))) / 10) : s100(Q),   /* 2026-11-01 第三十八次 第 7 點：⚡ 現場任務（lc:1）＝ 一律 正確率（答了 幾題 就 算 那幾題；提早 結束 也 公平）*/   /* 2026-10-26 第二十八次：📝 25／50 題 挑戰 ＝ 答對 一題 4／2 分（沒 做完 的 算 0 分）*/ fix: lim(o.fix, 0, 999),
       mp: m === 'mem' ? lim(o.mp, 0, 999) : 0, mw: m === 'mem' ? lim(o.mw, 0, 9999) : 0, sec: m === 'l' ? 0 : lim(o.sec, 0, 3600),
       raw: lim(o.raw, 0, 1e8), fast: f,
       src: o.src === 'home' ? 'home' : 'school', dev: String(o.dev || '').replace(/[^\w]/g, '').slice(0, 12), u: String(o.u || '').replace(/[^\w]/g, '').slice(0, 24), qs: Q, x: false,
@@ -903,6 +905,9 @@ function progPut(R, prog) { if (!R || !R.u) return; var p = progSheet(), r = pro
   if (!R.pt && r > 0 && String(p.getRange(r, 3).getValue()) === R.u) p.deleteRow(r); }
 /* 學生：GET ?a=view&id=30509&set=g3u1_1-1b（遊戲加 &gt=1 ＝ 要這個遊戲本班前 10 名）／ ?a=who&id=30509 */
 /* 🎉 加倍 時段（2026-10-26 第二十六次 第 2-4 點）：老師 看板 存 在 指令碼屬性 BOOST；每一次 收到 要求 先 交給 _calc.js（金幣、經驗值 照 這個 算） */
+/* 🔒 Review 2 自拍 合照 的 一對 鑰匙（指令碼 屬性 PHOTOK ＝ {pub, prv, on, t}）：老師 專區 第一次 打開 時 在 老師 電腦 上 做 好，只 存 這裡；**一旦 有 了 就 不 會 被 換掉**（換掉 ＝ 以前 的 照片 永遠 打 不開）*/
+function phk() { try { return JSON.parse(prop('PHOTOK') || '{}') || {}; } catch (x) { return {}; } }
+function phkB(s) { return typeof s === 'string' && s.length > 100 && s.length < 4000 && /^[A-Za-z0-9+\/=]+$/.test(s); }
 function boost() { try { return SC.bstClean(JSON.parse(prop('BOOST') || '{}')); } catch (x) { return SC.bstClean({}); } }
 function doGet(e) {
   var q = (e && e.parameter) || {};
@@ -922,6 +927,8 @@ function doGet(e) {
     /* 📅 今日任務、📈 我的 進步（2026-10-26 第二十七次）：只 有 自己 的（沒有 姓名）*/
     if (q.a === 'me') { var c9 = SC.checkId(q.id); if (c9.err) return out({ err: c9.err }); var st9 = {}; try { st9 = rpRow(c9.id).st || {}; } catch (x) { } return out({ ok: true, me: SC.me(mine(c9.id), Date.now()), tr: +st9.tr || 0 }); }
     if (q.a === 'locks') return out({ ok: true, any: SC.lkAny(locks(), +q.g === 4 ? 4 : 3, lockt(), Date.now()) });
+    /* 🔒 Review 2 自拍 合照（2026-12-24 第一百四十九次）：學生 只 拿得到「上鎖 用」的 公開 鑰匙；打開 的 鑰匙 要 老師 密碼（POST a:'phk'）*/
+    if (q.a === 'phk') { var kp = phk(); return out({ ok: true, pub: kp.pub || '', on: kp.pub && kp.on ? 1 : 0 }); }
     if (q.a === 'view') return out(tierOf(SC.view(records(), { id: q.id, set: q.set, gt: q.gt === '1' }, Date.now(), boardsOn(), clsSizes())));
     /* 學生端不給姓名（使用者 2026-10-09 Q4：不用密碼就查得到姓名太危險）；舊的平板還會問，一律回「沒有名單」 */
     if (q.a === 'who') { var c = SC.checkId(q.id); return out(c.err ? { err: c.err } : { roster: false, name: null }); }
@@ -993,8 +1000,13 @@ function doPost(e) {
         if (mineQ.some(function (x) { return x.st === 1; })) return out({ err: 'week' });
         A = A.filter(function (x) { return !(x.id === cq.id && x.t >= w0); }); A.push({ k: cq.id + nq.toString(36), id: cq.id, t: nq, zh: qq.zh, o: qq.o, st: 0 }); qsPut(A); } finally { lkQ.releaseLock(); }
       return out({ ok: true }); }
-    if (o.a === 'teacher' || o.a === 'hwfix' || o.a === 'qok' || o.a === 'void' || o.a === 'set' || o.a === 'task' || o.a === 'lock' || o.a === 'lockt' || o.a === 'delp' || o.a === 'pw' || o.a === 'rpgb' || o.a === 'rpgw' || o.a === 'boost' || o.a === 'spl' || o.a === 'spr' || o.a === 'lvpw') {
+    if (o.a === 'teacher' || o.a === 'hwfix' || o.a === 'qok' || o.a === 'void' || o.a === 'set' || o.a === 'task' || o.a === 'lock' || o.a === 'lockt' || o.a === 'delp' || o.a === 'pw' || o.a === 'rpgb' || o.a === 'rpgw' || o.a === 'boost' || o.a === 'spl' || o.a === 'spr' || o.a === 'lvpw' || o.a === 'phk') {
       if (!pwOk(o.pw)) return out({ err: 'pw' });
+      if (o.a === 'phk') { var lkP = LockService.getScriptLock(); lkP.waitLock(20000); var KP; try { KP = phk(); var chP = 0;
+          if (!KP.prv && phkB(o.pub) && phkB(o.prv)) { KP = { pub: o.pub, prv: o.prv, on: 1, t: Date.now() }; chP = 1; }
+          if (KP.prv && (o.on === 0 || o.on === 1)) { KP.on = o.on; chP = 1; }
+          if (chP) PropertiesService.getScriptProperties().setProperty('PHOTOK', JSON.stringify(KP)); } finally { lkP.releaseLock(); }
+        return out({ ok: true, pub: KP.pub || '', prv: KP.prv || '', on: KP.on ? 1 : 0, phk: 1 }); }
       /* 🔑 現場任務 登入 要不要 密碼（2026-11-09 第四十五次）：{cls, on} */
       if (o.a === 'lvpw') { var cv = String(o.cls || '').replace(/\D/g, '').slice(0, 3); if (cv.length !== 3) return out({ err: 'bad' }); var lkV = LockService.getScriptLock(); lkV.waitLock(20000); try { var PV = PropertiesService.getScriptProperties(), MV = {}; try { MV = JSON.parse(PV.getProperty('LVPW') || '{}'); } catch (x) { } if (o.on) MV[cv] = 1; else delete MV[cv]; PV.setProperty('LVPW', JSON.stringify(MV)); } finally { lkV.releaseLock(); } return out({ ok: true, lvpw: MV }); }
       /* 🎉 加倍 時段：{m: off／all／set, k, x, from, to, cls, cats}（2026-10-26） */
