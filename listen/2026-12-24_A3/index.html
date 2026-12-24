@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>⚔️ 左右 對戰：3D 新 玩法（試玩）</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>⚔️ 3D 新玩法（試玩）</title>
 <style>
 @font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
 :root{--bg:#0a0826;--card:#fff;--ink:#17103c;--c1:#1fd2ff;--c2:#ff7a1a;--gold:#ffd23c;--ok:#0c8f4c;--no:#d8213c}
@@ -6,10 +6,16 @@
 html,body{height:100%;background:var(--bg);color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 .en{font-family:Andika,"Noto Sans TC",sans-serif;font-weight:700}
-.scr{position:fixed;inset:0;display:none}.scr.on{display:flex}
+.scr{position:fixed;left:0;top:0;right:0;bottom:0;display:none}.scr.on{display:flex}
 /* 選玩法 */
 #home{flex-direction:column;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(80% 60% at 0 0,#123a78 0,transparent 60%),radial-gradient(80% 60% at 100% 0,#6a2410 0,transparent 60%),var(--bg);padding:16px 18px 24px}
 #home h1{font-size:34px;font-weight:900;text-align:center;letter-spacing:1px}
+/* 兩個分頁：左右對戰／一人一台平板 */
+.tabs{display:flex;gap:12px;justify-content:center;margin:12px 0 2px}
+.tab{min-height:78px;padding:0 28px;border-radius:20px;background:#1b1650;border:4px solid #4a42a0;color:#cfc9ff;font-size:28px;font-weight:900;white-space:nowrap}.tab.on{background:linear-gradient(#ffe88a,#ffb52a);color:#1b1036;border-color:#fff;box-shadow:0 0 28px rgba(255,190,60,.55)}
+.grid.one{grid-template-columns:1fr!important;max-width:min(1100px,118vh)}
+/* 一個人：整個畫面都是他的 */
+#quiz.solo .half.r{display:none}#quiz.solo .half.l{width:100%;flex:1 1 100%;align-items:center}#quiz.solo .half.l>*{width:100%;max-width:980px}#quiz.solo .qz{font-size:min(8.4vh,84px,8.6vw)}#quiz.solo .op button{font-size:min(6vh,62px,7vw);padding:0 26px;gap:22px}#quiz.solo .op .lt{width:64px;height:64px;font-size:34px}#quiz.solo .ak{font-size:32px}#quiz.solo .op{padding-bottom:8px}#quiz.solo .fb .win img{max-height:none}
 .modes{display:flex;gap:12px;justify-content:center;margin:12px 0 14px;flex-wrap:wrap}
 .pill{min-height:60px;padding:0 24px;border-radius:14px;background:#221c58;font-size:24px;font-weight:800;border:3px solid #4a42a0}.pill.on{background:var(--gold);color:#1b1036;border-color:#fff}.pill.rst{background:none;border-style:dashed}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:1700px;margin:0 auto;width:100%}
@@ -39,7 +45,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .op button{flex:1 1 0;min-height:64px;background:#fff;color:var(--ink);border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:min(4.7vh,46px,4.4vw);text-align:left;box-shadow:0 6px 0 #8c86c9}
 .op button:active{transform:translateY(4px);box-shadow:0 2px 0 #8c86c9}
 .op .lt{width:52px;height:52px;border-radius:12px;background:#2a2368;color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
-.lk{position:absolute;inset:0;background:rgba(10,8,38,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:30px;font-weight:900;z-index:3}.lk svg{width:120px;height:120px}
+.lk{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(10,8,38,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:30px;font-weight:900;z-index:3}.lk svg{width:120px;height:120px}
 /* 錯題分析 */
 .fb{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
 .rs{font-size:34px;font-weight:900;text-align:center;border-radius:14px;padding:6px;flex:none}.rs.ok{background:var(--ok)}.rs.no{background:#3a3270}
@@ -59,23 +65,25 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .rd div{display:flex;gap:12px;justify-content:center}.rd button{flex:1;max-width:260px;min-height:70px;background:#fff;color:var(--ink);border-radius:14px;font-size:36px;box-shadow:0 5px 0 #8c86c9}
 .rd button.bad{opacity:.35;pointer-events:none}
 #nx{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;min-height:70px;padding:0 34px;border-radius:18px;background:#ff2d55;font-size:28px;font-weight:900;border:4px solid #fff;display:none;white-space:nowrap}
-#war{background:#000}#ho{position:absolute;inset:0}
+#war{background:#000}#ho{position:absolute;left:0;top:0;right:0;bottom:0}
 #ex{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9;display:none;gap:12px}#ex button{min-height:64px;padding:0 24px;border-radius:16px;font-size:24px;font-weight:900;white-space:nowrap;border:3px solid #fff}
 #bk{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:9}
 @media (orientation:portrait){.grid{grid-template-columns:repeat(2,1fr)}.qz{font-size:min(6.4vw,58px)}.op{max-height:900px;padding-bottom:10px}.op button{font-size:min(4.3vw,46px)}.gl{--ef:30px;--zf:22px;gap:3px}.big .gl{--ef:34px;--zf:24px}.gl span{padding:3px 4px 5px}.zz{font-size:27px}.why{font-size:27px}.rd button{font-size:31px}.half{padding:10px 10px 14px}.fb{gap:26px}.bx .lab{padding:3px 12px;font-size:24px;left:8px}.fb .win img{max-height:480px}}
-@media (min-width:1500px){.gl{--ef:52px;--zf:34px}.big .gl{--ef:72px;--zf:44px}.big .zz{font-size:56px}.zz,.why{font-size:42px}.rd button{font-size:46px;min-height:92px}.rs{font-size:44px}.hd{height:76px}.nm{font-size:32px}.lab,.ak{font-size:32px}.rd p{font-size:34px}#home h1{font-size:46px}.gm b{font-size:34px}.gm span{font-size:25px}.fb{gap:20px}.op{gap:18px}}
+@media (min-width:1500px){.tab{font-size:38px;min-height:96px}#quiz.solo .half.l>*{max-width:1300px}.gl{--ef:52px;--zf:34px}.big .gl{--ef:72px;--zf:44px}.big .zz{font-size:56px}.zz,.why{font-size:42px}.rd button{font-size:46px;min-height:92px}.rs{font-size:44px}.hd{height:76px}.nm{font-size:32px}.lab,.ak{font-size:32px}.rd p{font-size:34px}#home h1{font-size:46px}.gm b{font-size:34px}.gm span{font-size:25px}.fb{gap:20px}.op{gap:18px}}
 @media (max-height:800px) and (orientation:landscape){.gl{--ef:32px;--zf:22px}.big .gl{--ef:42px;--zf:27px}.big .zz{font-size:34px}.bx{padding:26px 8px 8px;margin-top:14px}.zz{font-size:25px;margin-top:2px}.why{font-size:26px;padding:6px 8px}.fb{gap:9px}.rs{font-size:28px;padding:3px}.rd{padding:8px}.rd p{font-size:24px;margin-bottom:5px}.rd button{min-height:62px;font-size:32px}.ar{height:22px}.lab{font-size:23px}}
+#quiz.solo .gl{--ef:min(5.8vh,72px,7vw);--zf:min(3.5vh,42px,4.4vw);gap:min(1.6vw,18px)}#quiz.solo .big .gl{--ef:min(8.4vh,96px,8.6vw);--zf:min(4.9vh,56px,5.2vw)}#quiz.solo .zz{font-size:min(4vh,46px,5vw)}#quiz.solo .big .zz{font-size:min(5.8vh,64px,6.4vw);margin-top:10px}#quiz.solo .why{font-size:min(4.4vh,52px,5.6vw);gap:min(2.4vw,26px)}#quiz.solo .rd p{font-size:min(4.6vh,54px,6vw)}#quiz.solo .rd button{font-size:min(5.6vh,62px,7vw);min-height:min(10vh,112px);max-width:min(40vw,380px)}#quiz.solo .rs{font-size:min(4.4vh,48px,5.4vw)}#quiz.solo .nm{font-size:30px}#quiz.solo .pw i{width:44px;height:44px}#quiz.solo #nx{left:auto;right:max(18px,calc(50% - 634px));transform:none;font-size:32px}
 </style></head><body>
-<div id="home" class="scr on"><h1>左右 對戰：3D 新 玩法</h1>
-<div class="modes"><button class="pill on" data-b="1">右邊 ＝ 電腦</button><button class="pill" data-b="0">兩個人 一起 玩</button><button class="pill rst" id="rs">重新 選 戰士</button></div>
-<div id="go"><button class="b1" id="g1">▶ 完整 玩（題目 ➜ 對戰）</button><button class="b2" id="g2">直接 看 對戰</button><button class="b3" id="g3">看 電腦 示範</button></div>
+<div id="home" class="scr on"><h1>3D 新玩法（試玩）</h1>
+<div class="tabs"><button class="tab on" data-t="0">⚔️ 左右對戰 <span id="n0"></span> 種</button><button class="tab" data-t="1">🙋 一人一台平板 <span id="n1"></span> 種</button></div>
+<div class="modes"><button class="pill on" data-b="1">右邊＝電腦</button><button class="pill" data-b="0">兩個人一起玩</button><button class="pill rst" id="rs">重新選戰士</button></div>
+<div id="go"><button class="b1" id="g1">▶ 完整玩（題目➜對戰）</button><button class="b2" id="g2">直接看對戰</button><button class="b3" id="g3">看電腦示範</button></div>
 <div class="grid" id="grid"></div>
 </div>
 <div id="quiz" class="scr"><div class="half l" id="h0"></div><div class="half r" id="h1"></div><button id="nx"></button></div>
 <div id="war" class="scr"><div id="ho"></div></div>
-<div id="ex"><button class="b1" id="e1">▶ 再 一場</button><button class="b3" id="e2">換 玩法</button></div>
-<script src="../../vs/a3/three.min.js"></script><script src="../../vs/a3/eng.js"></script><script src="../../vs/a3/h/list.js"></script><script src="../../vs/a3/stages.js"></script><script src="../../vs/a3/game.js"></script><script src="../../vs/a3/cast.js"></script><script src="../../vs/a3/kit.js"></script><script src="../../vs/a3/pick.js"></script><script src="../../vs/a3/m_blade.js"></script><script src="../../vs/a3/m_siege.js"></script><script src="../../vs/a3/m_gun.js"></script><script src="../../vs/a3/m_cannon.js"></script><script src="../../vs/a3/m_race.js"></script><script src="../../vs/a3/m_dragon.js"></script><script src="../../vs/a3/m_top.js"></script><script src="../../vs/a3/m_storm.js"></script><script src="../../vs/a3/m_snake.js"></script><script src="../../vs/a3/m_gem.js"></script>
-<script src="../../vs/a3/m_hockey.js"></script><script src="../../vs/a3/m_tower.js"></script>
+<div id="ex"><button class="b1" id="e1">▶ 再一場</button><button class="b3" id="e2">換玩法</button></div>
+<script src="../../vs/a3/three.min.js"></script><script src="../../vs/a3/eng.js"></script><script src="../../vs/a3/h/list.js"></script><script src="../../vs/a3/stages.js"></script><script src="../../vs/a3/game.js"></script><script src="../../vs/a3/cast.js"></script><script src="../../vs/a3/kit.js"></script><script src="../../vs/a3/horde.js"></script><script src="../../vs/a3/pick.js"></script><script src="../../vs/a3/m_blade.js"></script><script src="../../vs/a3/m_siege.js"></script><script src="../../vs/a3/m_gun.js"></script><script src="../../vs/a3/m_cannon.js"></script><script src="../../vs/a3/m_race.js"></script><script src="../../vs/a3/m_dragon.js"></script><script src="../../vs/a3/m_top.js"></script><script src="../../vs/a3/m_storm.js"></script><script src="../../vs/a3/m_snake.js"></script><script src="../../vs/a3/m_gem.js"></script>
+<script src="../../vs/a3/m_hockey.js"></script><script src="../../vs/a3/m_tower.js"></script><script src="../../vs/a3/m_raid.js"></script>
 <script>
 (function(){'use strict';
 function $(i){return document.getElementById(i)}
@@ -94,46 +102,52 @@ var Q=[
  [E('You have a cat.','你|有|一隻|貓。','你 有 一隻 貓。'),E('I have a cat.','我|有|一隻|貓。','我 有 一隻 貓。'),E('You have a dog.','你|有|一隻|狗。','你 有 一隻 狗。'),E('We have a cat.','我們|有|一隻|貓。','我們 有 一隻 貓。')]],
 [[E('She is a nurse.','她|是|一位|護理師。','她 是 一位 護理師。'),E('He is a nurse.','他|是|一位|護理師。','他 是 一位 護理師。'),E('She is a teacher.','她|是|一位|老師。','她 是 一位 老師。'),E('She is a cook.','她|是|一位|廚師。','她 是 一位 廚師。')],
  [E('He is a cook.','他|是|一位|廚師。','他 是 一位 廚師。'),E('She is a cook.','她|是|一位|廚師。','她 是 一位 廚師。'),E('He is a doctor.','他|是|一位|醫生。','他 是 一位 醫生。'),E('He is a teacher.','他|是|一位|老師。','他 是 一位 老師。')]]];
-var ORD=['snake','gem','hockey','tower','gun','storm','dragon','top','cannon','race','siege','blade'],HE=['b11','b20'],PE=['p18','p21'],NM=['左邊','右邊'],
+var ORD=['snake','gem','hockey','tower','gun','storm','dragon','top','cannon','race','siege','blade'],ORD1=['raid'],HE=['b11','b20'],PE=['p18','p21'],NM=['左邊','右邊'],
  S={m:'gun',pk:0,bot:1,qi:0,r:0,side:null,auto:0,T:15,G:null},F=location.search,FAST=/fast=1/.test(F);
-window.VS10={S:S,Q:Q,ORD:ORD};
+window.VS10={S:S,Q:Q,ORD:ORD,ORD1:ORD1};
+function solo(){return !!A3.MODES[S.m].solo}
+function zh(t){return t.replace(/([^\x00-\x7f]) +(?=[^\x00-\x7f])/g,'$1')}
 E3.base('../../vs/a3/');
-$('grid').innerHTML=ORD.map(function(m){var o=A3.MODES[m];return '<button class="gm'+(m===S.m?' on':'')+'" data-m="'+m+'"><img src="th/'+m+'.jpg" alt=""><b>'+o.name+'</b><span>'+o.how+'</span></button>'}).join('');
-$('grid').onclick=function(e){var b=e.target.closest?e.target.closest('.gm'):null;if(!b)return;S.m=b.getAttribute('data-m');[].forEach.call(document.querySelectorAll('.gm'),function(x){x.classList.toggle('on',x===b)})};
-[].forEach.call(document.querySelectorAll('.pill'),function(b){b.onclick=function(){if(S.bot!==+b.getAttribute('data-b'))S.pk=0;S.bot=+b.getAttribute('data-b');[].forEach.call(document.querySelectorAll('.pill'),function(x){x.classList.toggle('on',x===b)})}});
+/* 分頁：一人一台的玩法不用選「右邊是誰」 */
+$('n0').textContent=ORD.length;$('n1').textContent=ORD1.length;
+function tab(t){S.tab=t;var L=t?ORD1:ORD;S.last_m=S.last_m||[ORD[0],ORD1[0]];if(L.indexOf(S.m)<0)S.m=S.last_m[t];[].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',+x.getAttribute('data-t')===t)});[].forEach.call(document.querySelectorAll('.pill[data-b]'),function(x){x.style.display=t?'none':''});$('grid').className='grid'+(L.length<2?' one':'');$('grid').innerHTML=L.map(function(m){var o=A3.MODES[m];return '<button class="gm'+(m===S.m?' on':'')+'" data-m="'+m+'"><img src="th/'+m+'.jpg" alt=""><b>'+zh(o.name)+'</b><span>'+zh(o.how)+'</span></button>'}).join('')}
+[].forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){tab(+b.getAttribute('data-t'))}});tab(0);
+$('grid').onclick=function(e){var b=e.target.closest?e.target.closest('.gm'):null;if(!b)return;S.m=b.getAttribute('data-m');S.last_m[S.tab]=S.m;[].forEach.call(document.querySelectorAll('.gm'),function(x){x.classList.toggle('on',x===b)})};
+[].forEach.call(document.querySelectorAll('.pill[data-b]'),function(b){b.onclick=function(){if(S.bot!==+b.getAttribute('data-b'))S.pk=0;S.bot=+b.getAttribute('data-b');[].forEach.call(document.querySelectorAll('.pill[data-b]'),function(x){x.classList.toggle('on',x===b)})}});
 function scr(i){['home','quiz','war'].forEach(function(x){$(x).classList.toggle('on',x===i)});$('ex').style.display='none'}
 function home(){if(S.P){S.P.stop();S.P=null}if(S.G){S.G.stop();S.G=null}clearInterval(S.tm);scr('home')}
 function esc(t){return t.replace(/</g,'&lt;')}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 /* ===== 題目 ===== */
-function start(){S.auto=0;S.r=0;S.side=[0,1].map(function(k){return{k:k,pow:0,say:[]}});scr('quiz');round()}
+function start(){S.auto=0;S.r=0;S.side=(solo()?[0]:[0,1]).map(function(k){return{k:k,pow:0,say:[]}});$('quiz').classList.toggle('solo',solo());scr('quiz');round()}
+function all(f){return S.side.every(f)}
 function pows(k){var p=S.side[k].pow,h='';for(var i=0;i<3;i++)h+='<i class="'+(p>=i+1?'f':p>=i+.5?'h':'')+'"></i>';return h}
-function head(k){return '<div class="hd"><div class="av"><img src="../../vs/a3/h/'+HE[k]+'.webp" alt=""></div><div class="nm">'+NM[k]+(k&&S.bot?'（電腦）':'')+'</div><div class="pw">'+pows(k)+'</div></div>'}
+function head(k){return '<div class="hd"><div class="av"><img src="../../vs/a3/h/'+HE[k]+'.webp" alt=""></div><div class="nm">'+(solo()?'你':NM[k])+(k&&S.bot?'（電腦）':'')+'</div><div class="pw">'+pows(k)+'</div></div>'}
 function round(){var it=Q[S.qi%Q.length];S.qi++;$('nx').style.display='none';S.t0=Date.now();
- S.side.forEach(function(s){var q=it[s.k];s.q=q;s.ans=null;s.fixed=0;s.o=shuf([0,1,2,3]);$('h'+s.k).innerHTML=head(s.k)+'<div class="tb"><i></i></div><div class="qc"><div class="lab">題目</div><div class="qz">'+q[0].z+'</div></div><div class="ak">選 對 的 英文</div><div class="op">'+s.o.map(function(o,i){return '<button class="en" data-o="'+o+'"><span class="lt">'+'ABCD'[i]+'</span>'+esc(q[o].w.join(' '))+'</button>'}).join('')+'</div>';
+ S.side.forEach(function(s){var q=it[s.k];s.q=q;s.ans=null;s.fixed=0;s.o=shuf([0,1,2,3]);$('h'+s.k).innerHTML=head(s.k)+'<div class="tb"><i></i></div><div class="qc"><div class="lab">題目</div><div class="qz">'+q[0].z+'</div></div><div class="ak">選對的英文</div><div class="op">'+s.o.map(function(o,i){return '<button class="en" data-o="'+o+'"><span class="lt">'+'ABCD'[i]+'</span>'+esc(q[o].w.join(' '))+'</button>'}).join('')+'</div>';
   [].forEach.call($('h'+s.k).querySelectorAll('.op button'),function(b){b.onpointerdown=function(e){e.preventDefault();if(!(s.k&&S.bot))tap(s,+b.getAttribute('data-o'))}});});
- clearInterval(S.tm);var bt=FAST?300:2600+Math.random()*2400,bo=Math.random()<.7?0:1+Math.floor(Math.random()*3);S.tm=setInterval(function(){var t=(Date.now()-S.t0)/1000,q=Math.max(0,1-t/S.T);[].forEach.call(document.querySelectorAll('.tb i'),function(x){x.style.transform='scaleX('+q+')';if(q<.33)x.style.background='#ff3b4e'});if(S.bot&&t*1000>bt&&S.side[1].ans===null)tap(S.side[1],bo);if(q<=0)S.side.forEach(function(s){if(s.ans===null)tap(s,-1)})},60)}
-function tap(s,o){if(s.ans!==null)return;s.ans=o;var d=document.createElement('div');d.className='lk';d.innerHTML='<svg viewBox="0 0 100 100"><path d="M28 46V32a22 22 0 0144 0v14" fill="none" stroke="#ffd23c" stroke-width="10"/><rect x="16" y="44" width="68" height="48" rx="10" fill="#ffd23c"/><circle cx="50" cy="64" r="8" fill="#17103c"/><rect x="46" y="66" width="8" height="15" fill="#17103c"/></svg>已經 作答，等 對手…';$('h'+s.k).appendChild(d);if(S.side[0].ans!==null&&S.side[1].ans!==null){clearInterval(S.tm);setTimeout(show,FAST?50:450)}}
+ clearInterval(S.tm);var bt=FAST?300:2600+Math.random()*2400,bo=Math.random()<.7?0:1+Math.floor(Math.random()*3);S.tm=setInterval(function(){var t=(Date.now()-S.t0)/1000,q=Math.max(0,1-t/S.T);[].forEach.call(document.querySelectorAll('.tb i'),function(x){x.style.transform='scaleX('+q+')';if(q<.33)x.style.background='#ff3b4e'});if(S.bot&&S.side[1]&&t*1000>bt&&S.side[1].ans===null)tap(S.side[1],bo);if(q<=0)S.side.forEach(function(s){if(s.ans===null)tap(s,-1)})},60)}
+function tap(s,o){if(s.ans!==null)return;s.ans=o;if(solo()){clearInterval(S.tm);var bb=$('h0').querySelector('.op button[data-o="'+o+'"]');if(bb)bb.style.background='#ffe88a';setTimeout(show,FAST?50:380);return}var d=document.createElement('div');d.className='lk';d.innerHTML='<svg viewBox="0 0 100 100"><path d="M28 46V32a22 22 0 0144 0v14" fill="none" stroke="#ffd23c" stroke-width="10"/><rect x="16" y="44" width="68" height="48" rx="10" fill="#ffd23c"/><circle cx="50" cy="64" r="8" fill="#17103c"/><rect x="46" y="66" width="8" height="15" fill="#17103c"/></svg>已經作答，等對手…';$('h'+s.k).appendChild(d);if(all(function(x){return x.ans!==null})){clearInterval(S.tm);setTimeout(show,FAST?50:450)}}
 /* ===== 錯題分析：上下對齊，不一樣的字 紅 ➜ 金 ➜ 自己再選一次 ===== */
 function gl(e,cmp,c){return '<div class="gl">'+e.w.map(function(w,i){return '<span class="'+(cmp&&cmp.w[i]!==w?c:'')+'"><b class="en">'+esc(w)+'</b><em>'+e.g[i]+'</em></span>'}).join('')+'</div>'}
 function show(){S.side.forEach(function(s){var q=s.q,a=q[0],m=s.ans>0?q[s.ans]:null,h=$('h'+s.k),ok=s.ans===0;s.say.push(ok?{e:a,b:0}:{e:a,b:1});if(ok){s.pow+=1;s.fixed=1}
-  if(ok){h.innerHTML=head(s.k)+'<div class="fb"><div class="rs ok">✔ 答對！能量 ＋1</div><div class="bx"><div class="lab g">正確 答案</div><div class="big">'+gl(a)+'<div class="zz">'+a.z+'</div></div></div><div class="win"><img src="../../vs/a3/h/'+HE[s.k]+'.webp" alt=""></div></div>';return}
+  if(ok){h.innerHTML=head(s.k)+'<div class="fb"><div class="rs ok">✔ 答對！能量 ＋1</div><div class="bx"><div class="lab g">正確答案</div><div class="big">'+gl(a)+'<div class="zz">'+a.z+'</div></div></div><div class="win"><img src="../../vs/a3/h/'+HE[s.k]+'.webp" alt=""></div></div>';return}
   var cmp=m||q[1],di=0;while(di<a.w.length&&(a.w[di]===cmp.w[di]||a.g[di]===cmp.g[di]))di++;var bw=cmp.w[di],gw=a.w[di],zs=function(x){return x.replace(/[。？]/g,'')},es=function(x){return x.replace(/[.?]/g,'')};s.gw=gw;
-  h.innerHTML=head(s.k)+'<div class="fb"><div class="rs no">'+(m?'看 哪裡 不一樣':'時間 到！看 正確 答案')+'</div>'+(m?'<div class="bx st"><div class="lab r">✖ 你 選 的</div>'+gl(m,a,'x')+'</div><div class="ar st"><svg viewBox="0 0 60 60"><path d="M22 2h16v28h14L30 58 8 30h14z" fill="#ffd23c" stroke="#17103c" stroke-width="3"/></svg></div>':'')+'<div class="bx st"><div class="lab g">✔ 正確 答案</div>'+gl(a,m||null,'f')+'<div class="zz">題目：'+a.z.split(' ').map(function(t){var x=zs(t),y=zs(a.g[di]).replace(/的$/,'');return x===y||x===zs(a.g[di])?'<u>'+x+'</u>'+t.slice(x.length):t}).join(' ')+'</div></div>'+(m?'<div class="why st"><span class="o">'+zs(cmp.g[di])+' ＝ <span class="en">'+esc(es(bw))+'</span></span><span class="n">'+zs(a.g[di])+' ＝ <span class="en">'+esc(es(gw))+'</span> ✔</span></div>':'')+'<div class="rd st"><p class="en">'+a.w.map(function(w,i){return i===di?'<span class="bl">&nbsp;</span>':esc(w)}).join(' ')+'</p><div>'+shuf([bw,gw]).map(function(w){return '<button class="en" data-w="'+esc(w)+'">'+esc(w)+'</button>'}).join('')+'</div></div></div>';
+  h.innerHTML=head(s.k)+'<div class="fb"><div class="rs no">'+(m?'看哪裡不一樣':'時間到！看正確答案')+'</div>'+(m?'<div class="bx st"><div class="lab r">✖ 你選的</div>'+gl(m,a,'x')+'</div><div class="ar st"><svg viewBox="0 0 60 60"><path d="M22 2h16v28h14L30 58 8 30h14z" fill="#ffd23c" stroke="#17103c" stroke-width="3"/></svg></div>':'')+'<div class="bx st"><div class="lab g">✔ 正確答案</div>'+gl(a,m||null,'f')+'<div class="zz">題目：'+a.z.split(' ').map(function(t){var x=zs(t),y=zs(a.g[di]).replace(/的$/,'');return x===y||x===zs(a.g[di])?'<u>'+x+'</u>'+t.slice(x.length):t}).join(' ')+'</div></div>'+(m?'<div class="why st"><span class="o">'+zs(cmp.g[di])+' ＝ <span class="en">'+esc(es(bw))+'</span></span><span class="n">'+zs(a.g[di])+' ＝ <span class="en">'+esc(es(gw))+'</span> ✔</span></div>':'')+'<div class="rd st"><p class="en">'+a.w.map(function(w,i){return i===di?'<span class="bl">&nbsp;</span>':esc(w)}).join(' ')+'</p><div>'+shuf([bw,gw]).map(function(w){return '<button class="en" data-w="'+esc(w)+'">'+esc(w)+'</button>'}).join('')+'</div></div></div>';
   var ff=h.querySelector('.gl .f'),av=h.querySelector('.ar svg');if(ff&&av){var r1=ff.getBoundingClientRect(),r2=av.parentNode.getBoundingClientRect();var ax=r1.left+r1.width/2-r2.left;av.style.left=ax+'px';if(ax<r2.width*.52){var lb=h.querySelector('.lab.g');lb.style.left='auto';lb.style.right='8px'}}var st=h.querySelectorAll('.st');[].forEach.call(st,function(x,i){setTimeout(function(){x.classList.add('on')},FAST?10*i:250+i*650)});
   [].forEach.call(h.querySelectorAll('.rd button'),function(b){b.onpointerdown=function(e){e.preventDefault();redo(s,b)}});
   if(s.k&&S.bot)setTimeout(function(){[].forEach.call(h.querySelectorAll('.rd button'),function(b){if(b.getAttribute('data-w')===gw)redo(s,b)})},FAST?200:4600)});next()}
 function redo(s,b){if(s.fixed)return;if(b.getAttribute('data-w')!==s.gw){b.classList.add('bad');return}s.fixed=1;s.pow+=.5;var h=$('h'+s.k);h.querySelector('.pw').innerHTML=pows(s.k);h.querySelector('.rd .bl').textContent=s.gw;h.querySelector('.rd div').innerHTML='<b style="font-size:32px;color:#7dffb0">✨ 學會了！能量 ＋半格</b>';next()}
-function next(){if(!(S.side[0].fixed&&S.side[1].fixed))return;var last=S.r>=2;setTimeout(function(){var n=$('nx');n.textContent=last?'開戰！':'下一題 ▶';n.style.display='block';n.onclick=function(){n.style.display='none';if(last)war();else{S.r++;round()}}},FAST?50:700)}
+function next(){if(!all(function(x){return x.fixed}))return;var last=S.r>=2;setTimeout(function(){var n=$('nx');n.textContent=last?'開戰！':'下一題 ▶';n.style.display='block';n.onclick=function(){n.style.display='none';if(last)war();else{S.r++;round()}}},FAST?50:700)}
 /* ===== 對戰 ===== */
 function war(demo){scr('war');if(S.G)S.G.stop();var pr=function(s){return s.say.slice().sort(function(a,b){return b.b-a.b}).map(function(x){return x.e})};
- var sd=S.side||[0,1].map(function(k){return{k:k,pow:2,say:[0,1,2].map(function(i){return{e:Q[i][k][0],b:0}})}});
- S.G=A3.play({host:$('ho'),mode:S.m,sec:S.sec||22,intro:FAST?0:1.9,tut:FAST?0:demo?0:undefined,skip:0,hand:demo?1:0,sides:sd.map(function(s,k){return{name:NM[k]+((k&&S.bot)||demo?'（電腦）':''),hero:HE[k],pet:PE[k],pow:s.pow,say:pr(s),bot:demo?1:k&&S.bot?.62:0}}),onEnd:function(r){window.RES=r;$('ex').style.display='flex'}});S.last=demo;window.G=S.G}
-/* 還沒有戰士 ➜ 先選一個（選過就記得；〔重新 選 戰士〕清掉）*/
-function pick(go,demo){if(S.pk||FAST||demo){go();return}scr('war');S.P=A3.pick({host:$('ho'),base:'../../vs/a3/',sides:[0,1].map(function(k){return{name:NM[k],bot:k&&S.bot}}),done:function(s){S.P=null;S.pk=1;s.forEach(function(x,k){HE[k]=x.hero;PE[k]=x.pet});go()}})}
+ var one=solo(),sd=S.side||(one?[0]:[0,1]).map(function(k){return{k:k,pow:2,say:(one?[0,1,2,3,4,5]:[0,1,2]).map(function(i){return{e:Q[i][one?i%2:k][0],b:0}})}});
+ S.G=A3.play({host:$('ho'),mode:S.m,sec:S.sec||(one?undefined:22),intro:FAST?0:1.9,tut:FAST?0:demo?0:undefined,skip:0,hand:demo?1:0,sides:sd.map(function(s,k){return{name:one?(demo?'電腦示範':'你'):NM[k]+((k&&S.bot)||demo?'（電腦）':''),hero:HE[k],pet:PE[k],pow:s.pow,say:pr(s),bot:demo?1:k&&S.bot?.62:0}}),onEnd:function(r){window.RES=r;$('ex').style.display='flex'}});S.last=demo;window.G=S.G}
+/* 還沒有戰士 ➜ 先選一個（選過就記得；〔重新選戰士〕清掉）*/
+function pick(go,demo){if(S.pk||FAST||demo){go();return}scr('war');S.P=A3.pick({host:$('ho'),base:'../../vs/a3/',sides:(solo()?[0]:[0,1]).map(function(k){return{name:solo()?'你':NM[k],bot:k&&S.bot}}),done:function(s){S.P=null;S.pk=1;s.forEach(function(x,k){HE[k]=x.hero;PE[k]=x.pet});go()}})}
 $('rs').onclick=function(){S.pk=0;pick(function(){scr('home')})};
 $('g1').onclick=function(){pick(start)};$('g2').onclick=function(){pick(function(){S.side=null;S.auto=1;war()})};$('g3').onclick=function(){S.side=null;S.auto=1;war(1)};
 $('e1').onclick=function(){$('ex').style.display='none';if(S.auto)war(S.last);else start()};$('e2').onclick=home;
-var mm=/m=(\w+)/.exec(F);if(mm&&A3.MODES[mm[1]]){S.m=mm[1];if(/demo=1/.test(F))$('g3').onclick()}
+var mm=/m=(\w+)/.exec(F);if(mm&&A3.MODES[mm[1]]){S.m=mm[1];tab(solo()?1:0);if(/demo=1/.test(F))$('g3').onclick()}
 })();
 </script></body></html>
