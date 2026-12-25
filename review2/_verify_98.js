@@ -18,7 +18,7 @@ const U = 'file://' + __dirname + '/';
     }
     /* story：問卷 x85 不 出現、r2Wall 直接 作品牆 */
     await p.goto(U + 'story.html'); await p.waitForTimeout(400);
-    const x = await p.evaluate(() => { try { localStorage.removeItem('r2ss_seen'); } catch (e) {} let wall = null; if (typeof r2Wall === 'function') { r2Wall(); wall = !!document.querySelector('#wall.on'); } return { x85: !!document.getElementById('r2x85'), wall }; });
+    const x = await p.evaluate(() => { try { localStorage.removeItem('r2ss_seen'); } catch (e) {} let wall = null; if (typeof r2Wall === 'function') { const s0 = window.scr; window.scr = id => { wall = id === 'wall'; }; r2Wall(); window.scr = s0; } return { x85: !!document.getElementById('r2x85'), wall }; });
     ok(!x.x85, w + ' 問卷 出現 了'); ok(x.wall !== false, w + ' r2Wall 沒有 直接 到 作品牆');
     /* 沒 看完 動畫 ➜ 大 卡 */
     await p.goto(U + 'story.html'); await p.waitForTimeout(400);

@@ -73,12 +73,8 @@
     if (!ids.length) { scr('wall'); return; } if (typeof r2Wait === 'function') r2Wait(1);
     var wait = [];   /* 第八十五次（老師）：還 要 25 題 闖關 至少 玩 一次 才 做 後測 */
     ids.forEach(function (id) { postDone(id, function (d) { var fin = function () { if (++k < ids.length) return; if (typeof r2Wait === 'function') r2Wait(0);
-      if (!need.length) { scr('wall'); if (wait.length) x85tip(wait); return; }
+      if (!need.length) { scr('wall'); return; }   /* 第一百五十次：動態牆是另一頁（wall.html），左上角寫著〔🗺 下一個任務〕➜ 不再另外跳提示 */
       need.sort(function (x, y) { return ids.indexOf(x) - ids.indexOf(y); }); location.href = 'test.html?f=post&back=3&ids=' + need.join(','); };
       if (d) return fin(); if (!window.R2X) { need.push(id); return fin(); }
       R2X.has(id, function (x) { if (x) need.push(id); else wait.push(id); fin(); }); }); }); };
-  function x85tip(w) { var o = document.createElement('div'); o.id = 'r2x85tip';
-    o.setAttribute('style', 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:80;background:linear-gradient(#2B3A7A,#1A2350);color:#fff;border:3px solid #FFE38A;border-radius:22px;padding:12px 22px;font-size:clamp(20px,3vh,28px);font-weight:900;text-align:center;max-width:94vw;box-shadow:0 8px 30px #000a');
-    o.innerHTML = '🎮 ' + w.join('、') + '：先 玩 一次 <b style="color:#FFE38A">25 題 闖關</b> ➜ 就 可以 做 🏁 後測＋😊 問卷 <button style="font:inherit;font-size:.8em;margin-left:10px;border-radius:999px;border:0;padding:4px 14px" onclick="this.parentNode.remove()">✕</button>';
-    document.body.appendChild(o); setTimeout(function () { if (o.parentNode) o.remove(); }, 12000); }
 })();

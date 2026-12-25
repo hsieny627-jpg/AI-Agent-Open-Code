@@ -80,10 +80,10 @@ const CH = { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black and white',
       ok(new Set(fx.map(o => o.n)).size === 18, tag + ' 特效 名字 有 重複');
     }
     /* ⑨ 後測 條件（寫 短文 頁）*/
-    await p.evaluate(() => { localStorage.clear(); ST.ids = ['40201']; ST.mode = 1; r2Wall(); }); await p.waitForTimeout(900);
-    ok(await p.isVisible('#wall') && await p.isVisible('#r2x85tip'), tag + ' 沒 玩 25 題 闖關 沒有 提示（或 跑去 後測）：' + p.url());
-    ok(await p.evaluate(() => (r => r.right <= innerWidth + 1 && r.left >= -1)(document.getElementById('r2x85tip').getBoundingClientRect())), tag + ' 闖關 提示 超出 畫面');
-    await p.evaluate(() => { localStorage.setItem('r2x:40201', '1'); r2Wall(); });
+    const u85 = p.url(); await p.evaluate(() => { localStorage.clear(); ST.ids = ['40201']; ST.mode = 1; r2Wall(); }); await p.waitForTimeout(1200);
+    ok(/wall\.html/.test(p.url()), tag + ' 沒 玩 25 題 闖關 應該 直接 到 動態牆：' + p.url());   /* 第一百五十次：動態牆 ＝ wall.html */
+    await p.goto(u85); await p.waitForTimeout(700); if (typeof fake === 'function') await fake();
+    await p.evaluate(() => { localStorage.setItem('r2x:40201', '1'); ST.ids = ['40201']; ST.mode = 1; r2Wall(); });
     await p.waitForURL(/test\.html\?f=post&back=3&ids=40201/, { timeout: 5000 }).catch(() => ok(0, tag + ' 玩過 闖關 沒有 去 後測：' + p.url()));
     /* ⑨ 大廳：25 題 做完 */
     await p.goto(U + 'index.html'); await p.waitForTimeout(500); await fake();

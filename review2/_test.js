@@ -45,11 +45,11 @@ function tDone(id, cb) { try { if (localStorage.getItem('r2t2:' + F + ':' + id))
   if (!(/^\d{5}$/.test(id) && window.LDB && LDB.on())) { cb(0); return; } var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; cb(0); } }, 2500);
   LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/' + F).then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
     if (v) try { localStorage.setItem('r2t2:' + F + ':' + id, JSON.stringify(v)); } catch (e) {} cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
-function backGo() { if (BK === '1') location.replace('story.html?pre=1&res=1'); else if (BK === '2') location.replace('index.html'); else if (BK === '3') location.replace('story.html#wall'); else location.href = F === 'post' ? 'story.html#wall' : 'story.html'; }
+function backGo() { if (BK === '1') location.replace('story.html?pre=1&res=1'); else if (BK === '2') location.replace('index.html'); else if (BK === '3') location.replace('wall.html?my=1'); else location.href = F === 'post' ? 'wall.html?my=1' : 'story.html'; }
 function introGo() { if (T.__ck) return introGo0(); var ids = T.ids, left = [], k = 0;
   ids.forEach(function (id) { tDone(id, function (d) { if (!d) left.push(id); if (++k < ids.length) return; T.__ck = 1;
     if (!left.length) { scr('done'); $('#dwho').textContent = ids.join(' ＋ '); $('#dsc').textContent = '✅'; $('#dbars').innerHTML = '';
-      $('#dmsg').innerHTML = '✅ 已經 做過 ' + (F === 'pre' ? '前測' : '後測') + '＋問卷 了，不用 再 做！'; $('#dnext').innerHTML = BK === '1' ? '✍️ 開始 寫 寵物 短文 ➜' : BK === '3' ? '🖼 看 全班 作品牆 ➜' : '🏠 回 Review 2'; T.who = 9; return; }
+      $('#dmsg').innerHTML = '✅ 已經 做過 ' + (F === 'pre' ? '前測' : '後測') + '＋問卷 了，不用 再 做！'; $('#dnext').innerHTML = BK === '1' ? '✍️ 開始 寫 寵物 短文 ➜' : BK === '3' ? '📱 看 班級 動態牆 ➜' : '🏠 回 Review 2'; T.who = 9; return; }
     left.sort(function (x, y) { return ids.indexOf(x) - ids.indexOf(y); }); T.ids = left; T.mode = left.length; introGo0(); }); }); }
 function introGo0() {
   var two = T.ids.length > 1;
@@ -188,7 +188,7 @@ function doneShow(r) { scr('done'); $('#dwho').textContent = tag(); var pre = nu
     : pre ? (r.tot > pre.tot ? '🎉 比 前測 <b>進步 ' + (r.tot - pre.tot) + ' 分</b>！你 的 努力 看得見！' : r.tot === pre.tot ? '💪 跟 前測 一樣 穩！再 多 練 打字、錄音，下次 更 高。' : '🌱 這次 比 前測 少 一點 點 沒 關係，看看 哪 一 部分 可以 再 練。') : '🎉 完成 後測！老師 會 看 你 跟 前測 比 進步 多少。';
   if (r.dSkip >= 2) msg += '<br><small>（這 台 平板 不能 錄音：🎤 不 算，總分 用 聽、讀、打 換算）</small>';
   $('#dmsg').innerHTML = msg;
-  var last = T.who >= T.ids.length - 1; $('#dnext').innerHTML = last ? (BACK ? '✍️ 開始 寫 寵物 短文 ➜' : BK === '3' ? '🖼 看 全班 作品牆 ➜' : BK === '2' ? '🏠 回 Review 2 大廳' : '🎉 完成！回 Review 2') : '👉 換 🅱 ' + T.ids[1] + ' 做';
+  var last = T.who >= T.ids.length - 1; $('#dnext').innerHTML = last ? (BACK ? '✍️ 開始 寫 寵物 短文 ➜' : BK === '3' ? '📱 看 班級 動態牆 ➜' : BK === '2' ? '🏠 回 Review 2 大廳' : '🎉 完成！回 Review 2') : '👉 換 🅱 ' + T.ids[1] + ' 做';
 }
 function dNext() { if (T.who < T.ids.length - 1) { T.who++; $('#hwho').textContent = '🅱 ' + me(); scr('hand'); return; }
   backGo(); }

@@ -41,10 +41,8 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
     if (mode === 2) ok(await p.evaluate(() => { const k = Object.keys(__MEM.rooms['9402'].r2)[0]; return __MEM.rooms['9402'].r2[k].m.length === 2; }), tag + ' 兩人 作品 沒有 記 兩個 號碼');
     await p.evaluate(() => { __MEM.rooms['9402'].r2['40211'] = { m: ['40211'], c: { pet: 'cat', sx: 'g', nm: 'Amy', pnm: 'Coco', col: 'white', lk: 'fish', cn: 'sing' }, st: 1, sd: 5, mg: 1, ai: 85, t: 1 }; });
     await p.evaluate(() => ST.ids.forEach(id => localStorage.setItem('r2t2:post:' + id, '{"tot":80}')));   /* 第八十四次：做過 後測 ＝ 直接 到 作品牆（沒 做過 ＝ 先 去 後測，_verify_84.js 量）*/
-    await p.click('text=放上 作品牆'); await p.waitForTimeout(900);
-    const hs = await p.$$eval('.heart', x => x.map(h => h.disabled)); ok(hs.length === 2 && hs.filter(x => x).length === 1, tag + ' 作品牆 ❤ 不對：' + JSON.stringify(hs));
-    await p.click('.heart:not([disabled])'); await p.waitForTimeout(700); ok(await p.evaluate(() => !!(__MEM.rooms['9402'].r2h && __MEM.rooms['9402'].r2h['40211'] && __MEM.rooms['9402'].r2h['40211']['40230'])), tag + ' ❤ 沒有 存');
-    for (const id of ['home', 'pick', 'type', 'art', 'mind', 'rate', 'wall']) { await p.evaluate(id => { [].forEach.call(document.querySelectorAll('.scr'), s => s.classList.toggle('on', s.id === id)); }, id);
+    const su = p.url(); await p.click('text=放上 動態牆'); await p.waitForURL(/wall\.html\?my=1/, { timeout: 5000 }).catch(() => ok(0, tag + ' 沒有 到 動態牆 ' + p.url())); await p.waitForTimeout(300); ok(await p.isVisible('#feed'), tag + ' 動態牆 沒有 打開'); await p.goto(su); await p.waitForTimeout(600);
+    for (const id of ['home', 'pick', 'type', 'art', 'mind', 'rate']) { await p.evaluate(id => { [].forEach.call(document.querySelectorAll('.scr'), s => s.classList.toggle('on', s.id === id)); }, id);
       const o = await p.evaluate(() => [...document.querySelectorAll('.scr.on *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).map(e => e.className || e.tagName).slice(0, 3));
       ok(!o.length, tag + ' ' + id + ' 超出 左右：' + o.join(',')); }
     ok(!errs.length, tag + ' 錯誤：' + errs.join(' | '));

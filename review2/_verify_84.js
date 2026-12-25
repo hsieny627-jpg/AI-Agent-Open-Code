@@ -88,10 +88,10 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     await p.evaluate(() => RULES.show = (k, n, f) => f()); await p.click('#igo'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => SVL.length === 9), tag + ' 後測 問卷 不是 9 題');
     for (let i = 0; i < 9; i++) { await p.click('.face[data-v="4"]'); await p.waitForTimeout(430); } await p.click('#svo .big'); await p.waitForTimeout(200); await p.click('#tin .big'); await p.waitForTimeout(300);
-    await toEnd(); ok(/作品牆/.test(await p.textContent('#dnext')), tag + ' 後測 做完 按鈕 不是 回 作品牆');
-    await p.click('#dnext'); await p.waitForURL(/story\.html#wall/, { timeout: 4000 }).catch(() => ok(0, tag + ' 後測 做完 沒有 回 作品牆'));
-    await p.waitForTimeout(500); ok(await p.isVisible('#wall'), tag + ' 沒有 打開 作品牆');
-    await p.evaluate(() => { ST.ids = ['40205']; r2Wall(); }); await p.waitForTimeout(600); ok(/story\.html/.test(p.url()) && await p.isVisible('#wall'), tag + ' 做過 後測 還 跳');
+    await toEnd(); ok(/動態牆/.test(await p.textContent('#dnext')), tag + ' 後測 做完 按鈕 不是 回 作品牆');
+    await p.click('#dnext'); await p.waitForURL(/wall\.html\?my=1/, { timeout: 4000 }).catch(() => ok(0, tag + ' 後測 做完 沒有 回 動態牆'));
+    await p.waitForTimeout(500); ok(await p.isVisible('#feed'), tag + ' 沒有 打開 動態牆');
+    await p.goBack().catch(() => {}); await p.goto(p.url().replace(/[^/]*$/, 'story.html')); await p.waitForTimeout(500); await p.evaluate(() => { ST.ids = ['40205']; r2Wall(); }); await p.waitForTimeout(900); ok(/wall\.html/.test(p.url()), tag + ' 做過 後測 還 跳 ' + p.url());
     ok(errs.length === 0, tag + ' 錯誤：' + errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   await b.close();

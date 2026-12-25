@@ -12,13 +12,8 @@ const R = path.join(__dirname, '..');
   for (const [w, h] of [[1180, 820], [820, 1180], [1920, 1080]]) {
     const p = await b.newPage({ viewport: { width: w, height: h } }); const er = []; p.on('pageerror', e => er.push(e.message));
     await p.goto('file://' + __dirname + '/story.html'); await p.waitForTimeout(500);
-    await p.evaluate(W => { window.SCID = '40230'; LDB.on = () => true; LDB.poll = (k, ms, cb) => { cb(/r2h$/.test(k) ? {} : /r2$/.test(k) ? JSON.parse(JSON.stringify(W)) : null); return () => {}; }; document.querySelectorAll('.ov').forEach(o => o.classList.remove('on')); scr('wall'); }, W);
-    await p.waitForTimeout(300);
-    const wt = await p.evaluate(() => document.getElementById('wall').innerText);
-    ok(!/40[0-9]{3}|\d{3} ?班/.test(wt), w + ' 作品牆 出現 班級／號碼：' + wt.slice(0, 80)); ok(!/我 也 要 寫|老師（名字/.test(wt), w + ' 作品牆 還有 看不懂 的 兩個 按鈕');
-    ok(/⭐ 我 的 作品/.test(wt), w + ' 自己 的 作品 沒有 ⭐'); ok(await p.evaluate(() => document.querySelectorAll('#wall .card').length) === 3, w + ' 作品 數 不對');
-    const ord = await p.evaluate(() => { var a = []; for (var i = 0; i < 40; i++) { WSEED = Math.floor(Math.random() * 1e9); a.push(['a1', 'a2', 'a3'].sort(function (x, y) { return wHash(x) - wHash(y); }).join()); } return new Set(a).size; });
-    ok(ord >= 3, w + ' 作品 順序 沒有 隨機（' + ord + ' 種）');
+    /* 第一百五十次：作品牆 ➜ 📱 班級動態牆（wall.html；沒有班級號碼、隨機排、❤ 在 _verify_wall.js 量） */
+    ok(!await p.$('#wall'), w + ' 舊 的 作品牆 還 在'); ok(/wall\.html\?my=1/.test(await p.evaluate(() => String(scr))), w + ' 沒有 接 到 動態牆');
     /* 選 單字 */
     await p.evaluate(() => { window.__R2ANIOK = 1; /* 第九十八次：假設 看完 動畫 */ ST.ids = ['40230']; ST.mode = 1; ST.__r = 1; ST.__g = 1; ST.ch = { sx: 'b' }; ST.pk = null; pickGo(); var o = document.getElementById('rulesov'); if (o) o.remove(); });
     await p.waitForTimeout(400);

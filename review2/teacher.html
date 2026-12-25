@@ -210,9 +210,9 @@ clsUI(); load(); names(0);
   var p0 = window.paint; window.paint = paint = function () { p0.apply(this, arguments); chart(); mark(); };
 
   /* ── ① 分頁 ── */
-  var TABS = [['cl', '📊 全班'], ['st', '🪑 每一位'], ['hm', '🌙 課後'], ['gl', '🖼 作品'], ['op', '🔓 開放'], ['ph', '📷 自拍 照'], ['all', '📜 全部']], CUR = /[?&]all=1/.test(location.search) ? 'all' : 'cl';
+  var TABS = [['cl', '📊 全班'], ['st', '🪑 每一位'], ['hm', '🌙 課後'], ['gl', '🖼 作品'], ['wf', '📱 動態牆'], ['op', '🔓 開放'], ['ph', '📷 自拍 照'], ['all', '📜 全部']], CUR = /[?&]all=1/.test(location.search) ? 'all' : /[?&]wall=1/.test(location.search) ? 'wf' : 'cl';   /* ?wall=1 ＝ 直接到〔📱 動態牆〕 */
   var nav = document.createElement('div'); nav.id = 't127'; nav.innerHTML = TABS.map(function (t) { return '<button type="button" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join(''); wrap.parentNode.insertBefore(nav, wrap);
-  function mark() { var all = CUR === 'all', M = { kp: 'cl', cc127: 'cl', grid: 'st', home: 'hm', gal: 'gl', r2op: 'op', r2ps: 'ph' }; document.body.classList.toggle('t127', !all);
+  function mark() { var all = CUR === 'all', M = { kp: 'cl', cc127: 'cl', grid: 'st', home: 'hm', gal: 'gl', r2op: 'op', r2ps: 'ph', r2wf: 'wf' }; document.body.classList.toggle('t127', !all);
     for (var k in M) { var e = E(k); if (e) e.classList.toggle('h127', !all && M[k] !== CUR); }
     [].forEach.call(nav.children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') === CUR); }); }
   function tab(k) { CUR = k; mark(); if (k === 'cl' || k === 'all') { cc.__h = ''; chart(); } try { scrollTo(0, 0); } catch (e) { } }
@@ -337,6 +337,89 @@ clsUI(); load(); names(0);
     ['click', 'keydown', 'scroll'].forEach(function (n) { document.addEventListener(n, idle, true); }); setInterval(function () { if (KEY && CLS !== CLS9 && !LOADING) load(); }, 700); addEventListener('pagehide', function () { KEY = null; PW = ''; IMG = {}; }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.R2PS = { mk: mk, locked: function () { return !KEY; }, n: function () { return Object.keys(IMG).length; } };
+})();
+</script>
+<script>/* review2/_wallsay.js — 📱 班級動態牆：同學回饋的句子（學生只能選，不能自己打字）。wall.html 和 teacher.html 共用這一份。
+ * 老師 2026-12-23：「至少 選2句 優點」優點句子至少 10 句；「選1句，鼓勵同學 : 下次可以更好」至少 10 句。
+ * 🔒 只可以接在後面：同學給過的回饋存的是「第幾句」（rooms/9班/r2f/作品/5碼 ＝ {h, s:[第幾句], w:第幾句}）。
+ * 寫法 [整句中文（詞和詞中間空一格）, '英文|中文 英文|中文 …']：一個英文字一欄，中文在正下方；底線 ＝ 空格；沒有中文 ＝ 不寫 | 後面。
+ * 建議句只放學生真的做得到的（作品的字一定打對才能送出 ➜ 不放「檢查句點」「檢查大寫」這種不會發生的建議）。 */
+var STAR = [
+  ['我 喜歡 你的 寵物。', 'I|我 like|喜歡 your|你的 pet.|寵物'],
+  ['你的 寵物 好 可愛！', 'Your|你的 pet|寵物 is|是 so|好 cute!|可愛'],
+  ['你的 照片 很 漂亮。', 'Your|你的 photo|照片 is|是 beautiful.|漂亮的'],
+  ['你的 聲音 很 清楚。', 'Your|你的 voice|聲音 is|是 clear.|清楚的'],
+  ['每 一個 字 我 都 聽得見。', 'I|我 can|能 hear|聽見 every|每一個 word.|字'],
+  ['你 英文 說得 很好。', 'You|你 speak|說 English|英文 well.|很好'],
+  ['你的 短文 很 有趣。', 'Your|你的 story|短文 is|是 fun.|有趣的'],
+  ['你的 短文 很 好讀。', 'Your|你的 story|短文 is|是 easy|容易 to read.|讀的'],
+  ['我 喜歡 你 用的 新 字。', 'I|我 like|喜歡 your|你的 new|新的 words.|字'],
+  ['我 喜歡 你 寵物 的 名字。', 'I|我 like|喜歡 your|你的 pet’s|寵物的 name.|名字'],
+  ['你的 影片 好 酷！', 'Your|你的 movie|影片 is|是 so|好 cool!|酷'],
+  ['顏色 很 漂亮。', 'The|這些 colors|顏色 are|是 pretty.|漂亮的'],
+  ['我 也 想要 一隻 這樣的 寵物！', 'I|我 want|想要 a|一隻 pet|寵物 like|像 yours!|你的'],
+  ['你 做得 真 棒！', 'You|你 did|做了 a|一份 great|很棒的 job!|工作']
+];
+var WISH = [
+  ['下次 說 大聲 一點。', 'Next|下 time,|次 speak|說 louder.|大聲一點'],
+  ['下次 慢慢 說。', 'Next|下 time,|次 speak|說 slowly.|慢慢地'],
+  ['下次 每 一個 字 都 說 清楚。', 'Next|下 time,|次 say|說 every|每一個 word|字 clearly.|清楚地'],
+  ['下次 說得 更 有 感情。', 'Next|下 time,|次 speak|說 with|帶著 more|更多 feeling.|感情'],
+  ['下次 說話 的 時候，笑 一笑。', 'Next|下 time,|次 smile|微笑 when|當 you|你 speak.|說話'],
+  ['下次 不 看 字，試試看。', 'Next|下 time,|次 try|試試 it|它 without|不 looking.|看'],
+  ['下次 用 一個 新的 字。', 'Next|下 time,|次 use|用 a|一個 new|新的 word.|字'],
+  ['下次 寫 一隻 新的 寵物。', 'Next|下 time,|次 write|寫 about|關於 a|一隻 new|新的 pet.|寵物'],
+  ['下次 試試 新的 顏色。', 'Next|下 time,|次 try|試試 a|一個 new|新的 color.|顏色'],
+  ['下次 試試 新的 特效。', 'Next|下 time,|次 try|試試 a|一個 new|新的 effect.|特效'],
+  ['下次 多 說 一點 你的 寵物。', 'Next|下 time,|次 tell|告訴 us|我們 more|更多 about|關於 your|你的 pet.|寵物'],
+  ['再 聽 一次，再 試 一次。', 'Listen|聽 one|一 more|再 time,|次 and|然後 try|試 again.|再一次'],
+  ['繼續 加油！你 做得到！', 'Keep|繼續 going!|前進 You|你 can|能 do|做到 it!|它']
+];
+/* 收到回饋以後，回一句 */
+var REPLY = [['謝謝 你！', 'Thank|謝謝 you!|你', '🙏'], ['我 會 試試看！', 'I’ll|我會 try!|試試', '💪']];
+/* 一項一顆 ❤（做到了就點亮；不是打總分 ➜ 不會變成比人氣） */
+var HEART = [['🐾', '寵物介紹清楚'], ['✍️', '句子正確'], ['🎤', '聲音清楚'], ['🎨', '作品好看'], ['💖', '我喜歡']];
+function wsW(s) { return s.split(' ').map(function (x) { var a = x.split('|'); return [a[0].replace(/_/g, ' '), (a[1] || '').replace(/_/g, ' ')]; }); }
+function wsEn(s) { return wsW(s).map(function (w) { return w[0]; }).join(' '); }
+</script>
+<script>/* review2/_wallt150.js — 2026-12-25 第一百五十次：老師專區〔📱 動態牆〕分頁。只寫 ES5。接在 _teacher127.js 後面；句子用 _wallsay.js 同一份。
+ * ① 一顆大開關：同學互相給回饋（存 rooms/9000/r2fb/班 ＝ 1；開了 ➜ 學生的任務地圖才出現〔📱 班級動態牆〕）② 🎬 大螢幕影展 ③ 誰還沒給滿 3 份
+ * ④ 每一則回饋是誰寫的（學生自己看不到名字）、〔🗑 收回〕（x:1 ＝ 作者和全班都看不到了，還可以〔↩ 放回去〕）。 */
+(function () {
+  var F = {}, C = '', ON = null, STOPS = [], MSG = '', OPENK = '';
+  var CSS = '#r2wf{display:flex;flex-direction:column;gap:14px}#r2wf .w1{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}@media (max-width:900px){#r2wf .w1{grid-template-columns:1fr}}' +
+    '#r2wf .sw{min-height:112px;border-radius:24px;border:4px solid #56689E;background:#1C2650;color:#fff;font-size:clamp(26px,3.6vh,36px);font-weight:900;padding:10px 20px;line-height:1.3}#r2wf .sw small{display:block;font-size:.72em;font-weight:800;opacity:.95}#r2wf .sw.on{background:#17A65A;border-color:#8CFFC0;box-shadow:0 0 26px rgba(60,240,150,.5)}' +
+    '#r2wf .cin{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;border-radius:24px;border:4px solid #FF9EC0;background:linear-gradient(135deg,#FF2D78,#FF8A3C);color:#fff;font-size:clamp(26px,3.6vh,34px);font-weight:900;text-decoration:none;text-align:center;line-height:1.3}#r2wf .cin small{display:block;font-size:.72em}' +
+    '#r2wf .how{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:22px;font-weight:900;color:#CFE0FF}#r2wf .how span{background:#141C3F;border:2px solid #3A4A86;border-radius:16px;padding:6px 14px}#r2wf .how u{text-decoration:none;color:#8FA4D8}' +
+    '#r2wf .nb{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media (max-width:820px){#r2wf .nb{grid-template-columns:repeat(2,1fr)}}#r2wf .nb div{background:#141C3F;border:2px solid #3A4A86;border-radius:18px;padding:10px;text-align:center;font-size:22px;font-weight:900;color:#BFD3FF}#r2wf .nb b{display:block;font-size:clamp(42px,6vh,58px);line-height:1.1;color:#FFD54A}' +
+    '#r2wf .who{background:#0E1533;border-radius:20px;padding:12px 16px;font-size:24px;font-weight:900}#r2wf .who h3{margin:0 0 8px;font-size:26px;color:#FFE38A}#r2wf .cp{display:inline-block;border-radius:12px;padding:4px 12px;margin:3px 4px;font-size:22px;font-weight:900;background:#3A2030;color:#FFB9CF;border:2px solid #FF7DA8}#r2wf .cp.a{background:#3A2E0A;color:#FFE38A;border-color:#F5B829}#r2wf .cp.b{background:#0F3322;color:#9BF5B8;border-color:#2BCB6C}' +
+    '#r2wf .fk{background:#0E1533;border:2px solid #33407A;border-radius:20px;padding:12px 16px;display:grid;grid-template-columns:110px 1fr;gap:4px 16px;align-items:start}#r2wf .fk .im{width:110px;height:110px;border-radius:16px;object-fit:cover;background:#1B2550;display:flex;align-items:center;justify-content:center;font-size:60px}#r2wf .fk h3{margin:0 0 6px;font-size:26px;color:#fff}#r2wf .fk h3 em{font-style:normal;color:#FFD54A}' +
+    '#r2wf .fb1{background:#141C3F;border-radius:16px;padding:8px 14px;margin:0 0 8px;font-size:22px;font-weight:700;line-height:1.55;display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center}#r2wf .fb1 .fr{color:#7FDBFF;font-weight:900}#r2wf .fb1 i{font-style:normal;color:#BFD3FF;font-size:.86em}#r2wf .fb1 .w{color:#9BF5B8}#r2wf .fb1 button{min-height:54px;border-radius:14px;border:2px solid #FF8A8A;background:#3A1420;color:#FFC4C4;font-size:20px;font-weight:900;padding:4px 14px}#r2wf .fb1.x{opacity:.6;text-decoration:line-through}#r2wf .fb1.x button{border-color:#8FA4D8;background:#1C2650;color:#fff;text-decoration:none}';
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+  var box = document.createElement('div'); box.id = 'r2wf'; box.className = 'h127'; var wr = document.querySelector('.wrap'); wr.appendChild(box);
+  function has(f) { return f && f.s; }
+  function who(id) { return '<span class="fr">' + esc(id) + nm(id) + '</span>'; }
+  function en(o) { return esc(wsEn(o[1])) + ' <i>' + esc(o[0].replace(/ /g, '')) + '</i>'; }
+  function draw() { if (!box || C !== CLS) return; var ks = Object.keys(W).filter(function (k) { return W[k] && W[k].c; }), all = [], cnt = {}, ids = {}, seen = 0, full = 0;
+    ks.forEach(function (k) { (W[k].m || []).forEach(function (m) { ids[m] = 1; }); var o = F[k] || {}; Object.keys(o).forEach(function (x) { if (!has(o[x])) return; all.push([k, x, o[x]]); if (o[x].r != null) seen++; (o[x].m || [x]).forEach(function (m) { cnt[m] = (cnt[m] || 0) + 1; ids[m] = 1; }); }); });
+    var L = Object.keys(ids).sort(), chip = function (c, f) { var A = L.filter(f); return A.length ? A.map(function (id) { return '<span class="cp ' + c + '">' + esc(id.slice(3)) + ' 號' + nm(id) + (c === 'a' ? '　' + cnt[id] + '／3' : '') + '</span>'; }).join('') : '沒有'; };
+    full = L.filter(function (id) { return cnt[id] >= 3; }).length;
+    var h = '<div class="w1"><button type="button" class="sw' + (ON ? ' on' : '') + '" id="wfsw">' + (ON ? '✅ 同學互相給回饋：開著' : '🔒 同學互相給回饋：關著') + '<small>' + (ON ? '學生的任務地圖有〔📱 班級動態牆〕。按一下 ＝ 關掉' : '按一下 ＝ 打開（' + esc(CLS) + ' 班）') + '</small></button><a class="cin" href="wall.html?show=' + esc(CLS) + '" target="_blank">🎬 大螢幕：全班影展<small>一部一部自動播，不寫班級和號碼</small></a></div>' +
+      (MSG ? '<div class="note" style="font-size:22px!important;color:#9BF5B8">' + MSG + '</div>' : '') +
+      '<div class="how"><span>🎬 看完同學的影片</span><u>➜</u><span>❤ 點亮愛心</span><u>➜</u><span>⭐ 至少選 2 句優點</span><u>➜</u><span>🌱 選 1 句鼓勵</span><u>➜</u><span>💌 同學收到信，回一句</span></div>' +
+      '<div class="nb"><div>🎬 作品<b>' + ks.length + '</b></div><div>💌 給滿 3 份<b>' + full + '</b>位</div><div>💬 回饋一共<b>' + all.length + '</b></div><div>🙏 作者看過、回了<b>' + seen + '</b></div></div>' +
+      '<div class="who"><h3>誰給回饋了？</h3><div>還沒開始：' + chip('', function (id) { return !cnt[id]; }) + '</div><div>還差一點：' + chip('a', function (id) { return cnt[id] > 0 && cnt[id] < 3; }) + '</div><div>給滿 3 份：' + chip('b', function (id) { return cnt[id] >= 3; }) + '</div></div>';
+    h += ks.filter(function (k) { return all.some(function (a) { return a[0] === k; }); }).map(function (k) { var w = W[k], c = w.c, P = PH[c.pet] || [], p = w.ok !== 0 && P.length ? P[(w.sd || 1) % P.length] : null;
+      return '<div class="fk">' + (p ? '<img class="im" src="ph/' + p[0] + '" alt="">' : '<div class="im">🐾</div>') + '<div><h3>寫給 ' + (w.m || []).map(function (m) { return '<em>' + esc(m) + nm(m) + '</em>'; }).join('、') + '（' + esc(c.pnm) + '）</h3>' + all.filter(function (a) { return a[0] === k; }).map(function (a) { var v = a[2];
+        return '<div class="fb1' + (v.x ? ' x' : '') + '"><div>' + (v.m || [a[1]]).map(who).join('、') + '　❤ ' + HEART.map(function (x, i) { return String(v.h).charAt(i) === '1' ? x[1] : ''; }).filter(Boolean).join('、') + '<br>' + (v.s || []).map(function (i) { return STAR[i] ? '⭐ ' + en(STAR[i]) : ''; }).join('<br>') + (WISH[v.w] ? '<br><span class="w">🌱 ' + en(WISH[v.w]) + '</span>' : '') + (v.r != null && REPLY[v.r] ? '<br>↩ 作者回：' + en(REPLY[v.r]) : '') + '</div><button type="button" data-wx="' + esc(k + '|' + a[1]) + '">' + (v.x ? '↩ 放回去' : '🗑 收回') + '</button></div>'; }).join('') + '</div></div>'; }).join('');
+    if (!all.length) h += '<div class="q" style="font-size:22px!important">還沒有回饋。打開上面的開關，學生的平板就會出現〔📱 班級動態牆〕。</div>';
+    if (box.__h !== h) { box.__h = h; box.innerHTML = h; } }
+  box.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.cin')) { try { localStorage.setItem('r2show', String(Date.now() + 432e5)); } catch (x) { } return; } var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    if (b.id === 'wfsw') { var on = ON ? 0 : 1, c = CLS; MSG = '⏳ 存檔中…'; draw(); (on ? LDB.must('PUT', 'rooms/9000/r2fb/' + c, 1) : LDB.must('DELETE', 'rooms/9000/r2fb/' + c)).then(function (ok) { if (c !== CLS) return; if (ok) ON = on; MSG = ok ? (on ? '✅ ' + c + ' 班打開了：學生的平板幾秒內就會看到' : '🔒 ' + c + ' 班關掉了') : '📶 沒有存到，請再按一次'; draw(); setTimeout(function () { MSG = ''; draw(); }, 6000); }); return; }
+    var x = b.getAttribute('data-wx'); if (x) { var p = x.split('|'), v = (F[p[0]] || {})[p[1]]; if (!v) return; var nx = v.x ? null : 1; if (nx) v.x = 1; else delete v.x; LDB.patch('rooms/9' + CLS + '/r2f/' + p[0] + '/' + p[1], { x: nx }); draw(); } });
+  function start() { C = CLS; F = {}; ON = null; MSG = ''; box.__h = ''; STOPS.forEach(function (f) { try { f(); } catch (e) { } }); STOPS = [LDB.poll('rooms/9' + C + '/r2f', 12000, function (v) { F = v || {}; draw(); }), LDB.poll('rooms/9000/r2fb/' + C, 15000, function (v) { ON = v ? 1 : 0; draw(); })]; draw(); }
+  if (LDB.on()) { start(); setInterval(function () { if (C !== CLS) start(); else draw(); }, 2500); } else box.innerHTML = '<div class="q">📶 雲端資料庫沒有設定</div>';
+  window.__R2WF = { F: function () { return F; }, on: function () { return ON; }, draw: draw };
 })();
 </script>
 </body></html>

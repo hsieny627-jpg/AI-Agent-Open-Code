@@ -125,24 +125,6 @@ h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
 .cmt{width:min(100%,900px);background:#FFF8E1;color:#2A1A00;border-radius:22px;padding:14px 20px;font-size:clamp(20px,2.7vh,27px);font-weight:800;line-height:1.5}
 .cmt b{color:#C2185B}
 .sug{background:#E3F2FD}
-/* 作品牆 */
-.wrule{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:900px;margin:0 auto 16px}.wrule>div{display:flex;align-items:center;gap:10px;justify-content:center;background:#1B2A44;border:3px solid #3D5A86;border-radius:18px;padding:10px 12px;font-size:clamp(18px,2.4vw,24px)}.wrule .wi{font-size:clamp(28px,3.6vw,40px)}
-.mine{font-weight:900;color:#3A2600;background:#FFD54A;border-radius:12px;padding:4px 12px;font-size:20px}
-@media (max-width:640px){.wrule{grid-template-columns:1fr}}
-.wall{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:#141C3F;border:2px solid #3A4A86;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.card .im{aspect-ratio:4/3}
-.card .im svg{width:100%;height:100%;display:block}
-.card .tx{padding:8px 12px;font-size:clamp(16px,2.1vh,20px);font-weight:800;line-height:1.45}
-.card .tx .t1{color:#FFD54A;font-size:1.15em}
-.card .ft{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 10px;gap:8px;flex-wrap:wrap}
-.card .id{font-size:clamp(17px,2.3vh,22px);font-weight:900;color:#BFD3FF}
-.heart{min-height:52px;min-width:86px;border:0;border-radius:16px;background:#2A1A3A;color:#FF6B9A;font-size:24px;font-weight:900}
-.heart.on{background:#FF4D79;color:#fff}
-.heart:disabled{opacity:.45}
-.tsc{display:flex;gap:4px}
-.tsc button{min-height:44px;min-width:44px;border:2px solid #8FA4D8;border-radius:12px;background:#1C2650;color:#fff;font-weight:900;font-size:17px}
-.tsc button.on{background:#FFD54A;color:#2A1A00}
 .empty{font-size:24px;color:#BFD3FF;margin-top:30px}
 .ov{position:fixed;inset:0;background:rgba(5,8,20,.88);z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px}
 .ov.on{display:flex}
@@ -155,7 +137,8 @@ const JS = `
 var D=${JSON.stringify(D)},SC=${JSON.stringify(ART.SCENE)};
 var $=function(s){return document.querySelector(s)};
 var ST={mode:1,ids:[],own:0,ch:{pet:null,sx:'b',nm:null,pnm:null,col:null,lk:null,cn:null},li:0,miss:0,mt:[],t0:0,style:0,frame:'gold',magic:1,seed:1,sent:0};
-function scr(id){[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});window.scrollTo(0,0);if(id==='wall')wallGo();else wallStop()}
+/* 2026-12-25 第一百五十次：全班作品牆 ➜ 📱 班級動態牆（wall.html，老師選「4 滑滑影音」）；?my=1 ＝ 自己的作品先出現 */
+function scr(id){if(id==='wall'){if(location.hash==='#wall')location.replace('wall.html?my=1');else location.href='wall.html?my=1';return}[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});window.scrollTo(0,0)}
 function cap(s){return s.replace(/(^| )([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* 聲音 */
@@ -279,29 +262,7 @@ function sendAll(r){var ok=Math.round(r.tot/5),qs=[];for(var i=0;i<20;i++)qs.pus
  if(typeof scQAdd==='function'&&typeof scLive==='function'&&scLive())ST.ids.forEach(function(id,n){if(!/^\\d{5}$/.test(id))return;scQAdd({id:id,set:'g4gm_r2-st',name:'🐾 Review 2 寫 短文'+(ST.mode===2?'（兩人 一台）':''),m:'g',qs:qs,raw:r.tot,fix:0,mp:0,mw:0,sec:ST.sec||0,src:SCSRC,dev:SCDEV,u:id+Date.now().toString(36)+n,t:Date.now()})});
  if(typeof scFlush==='function')try{scFlush()}catch(e){}
  var me=ST.ids[0];if(!/^\\d{5}$/.test(me)||!LDB.on())return;var cls=me.slice(0,3),wid=ST.ids.slice().sort().join('_');
- LDB.must('PUT','rooms/9'+cls+'/r2/'+wid,{m:ST.ids,c:ST.ch,st:ST.style,sd:ST.seed,mg:ST.magic?1:0,fr:ST.frame,ok:ST.noimg?0:1,ai:r.tot,fx:ST.fx==null?null:ST.fx,t:Date.now()})}
-/* ── 🖼 全班 作品牆 ── */
-var WS=null,WCLS='',TNM=null,TPW='';
-function wallGo(){var me=SCID&&/^\\d{5}$/.test(SCID)?SCID:'';WCLS=WCLS||(me?me.slice(0,3):'');if(!WCLS){$('#wall').querySelector('.wl').innerHTML='<div class="empty">👆 先 登入，就 看得到 全班 的 作品</div>';return}
- $('#wcls').textContent='🖼 全班 作品牆';if(!LDB.on()){$('#wall').querySelector('.wl').innerHTML='<div class="empty">📶 作品牆 還沒 開（現場任務 的 資料庫 沒有 設定）</div>';return}
- wallStop();var A=null,H=null,dr=function(){if(A!==null&&H!==null)wallPaint(A||{},H||{})};
- var s1=LDB.poll('rooms/9'+WCLS+'/r2',4000,function(v){A=v||{};dr()}),s2=LDB.poll('rooms/9'+WCLS+'/r2h',3000,function(v){H=v||{};dr()});WS=function(){s1();s2()}}
-function wallStop(){if(WS){WS();WS=null}}
-function nm(id){return TNM&&TNM[id]?' '+esc(TNM[id]):''}
-/* 2026-12-10 第九十五次 老師：作品牆 嚴禁 班級、號碼；作品 隨機 排（每 個 人 打開 的 順序 不 一樣，4 秒 更新 不 會 跳）*/
-var WSEED=Math.floor(Math.random()*1e9);function wHash(k){var h=WSEED|0;for(var i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),2654435761);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return h>>>0}
-function wallPaint(A,H){var me=SCID||'',ks=Object.keys(A).sort(function(a,b){return wHash(a)-wHash(b)});
- if(!ks.length){$('#wall').querySelector('.wl').innerHTML='<div class="empty">還 沒有 作品，第一個 寫完 的 就 出現 在 這裡！</div>';return}
- $('#wall').querySelector('.wl').innerHTML='<div class="wall">'+ks.map(function(k){var w=A[k],h=H[k]||{},n=Object.keys(h).length,mine=(w.m||[]).indexOf(me)>=0,L=lines(w.c),FXL=FX3.LIST;
-  return '<div class="card"><div class="im">'+(w.ok===0?R85.locked:artSVG(w.c,{style:w.st,seed:w.sd,magic:w.mg}))+(w.ok!==0&&w.fx!=null&&FXL[w.fx]?'<span class="r2ft">'+FXL[w.fx].slice(0,2).join(' ')+'</span>':'')+'</div><div class="tx"><div class="t1">'+esc(L[0].en)+'</div>'+L.slice(1).map(function(x){return esc(x.en)}).join('<br>')+'</div>'+
-  '<div class="ft">'+(mine?'<span class="mine">⭐ 我 的 作品</span>':'<span></span>')+'<button class="heart'+(h[me]?' on':'')+'" data-w="'+k+'"'+(mine||!/^\\d{5}$/.test(me)?' disabled':'')+'>❤ '+n+'</button>'+
-  '</div></div>'}).join('')+'</div>'}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.heart');if(b&&!b.disabled){var k=b.getAttribute('data-w'),on=b.classList.toggle('on'),me=SCID;b.textContent='❤ '+(parseInt(b.textContent.replace(/\\D/g,''),10)+(on?1:-1));
-  if(on)LDB.set('rooms/9'+WCLS+'/r2h/'+k+'/'+me,1);else LDB.del('rooms/9'+WCLS+'/r2h/'+k+'/'+me);return}
- var t=e.target.closest&&e.target.closest('[data-ts]');if(t){LDB.patch('rooms/9'+WCLS+'/r2/'+t.getAttribute('data-ts'),{ts:+t.getAttribute('data-v')});[].forEach.call(document.querySelectorAll('[data-ts="'+t.getAttribute('data-ts')+'"]'),function(x){x.classList.toggle('on',x===t)})}});
-/* 老師：打 老師 密碼 ➜ 姓名（只 在 這台 電腦 的 記憶體）＋ 老師 打 分數＋選 班級 */
-function tAsk(){var p=prompt('👩‍🏫 老師 密碼');if(!p)return;var u=String(window.SCORE_URL||'').trim();var cls=prompt('看 哪 一班？（例 402）',WCLS||'');if(cls&&/^4\\d\\d$/.test(cls))WCLS=cls;
- if(!u){TPW=p;wallGo();return}fetch(u,{method:'POST',body:JSON.stringify({a:'pw',pw:p})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok){alert('❌ 密碼 不對');return}TPW=p;TNM={};(j.roster||[]).forEach(function(x){if(x&&x[2])TNM[String(x[0])+(x[1]<10?'0':'')+x[1]]=String(x[2])});wallGo()},function(){alert('📶 連不到 成績系統')})}
+ /* PATCH：寫第二篇的時候，留著學生選的分身（av）和影片聲音（vo）；老師給舊作品的分數（ts）清掉 */LDB.must('PATCH','rooms/9'+cls+'/r2/'+wid,{m:ST.ids,c:ST.ch,st:ST.style,sd:ST.seed,mg:ST.magic?1:0,fr:ST.frame,ok:ST.noimg?0:1,ai:r.tot,fx:ST.fx==null?null:ST.fx,ts:null,t:Date.now()})}
 addEventListener('load',function(){if(location.hash==='#wall')scr('wall')});
 `;
 
@@ -314,12 +275,12 @@ const html = `<!DOCTYPE html>
 <script src="../live/fb.js"></script>
 <script>${LDB}</script>
 <script src="st/aud.js"></script>
-<div class="top"><a class="tb" href="index.html">⬅ Review 2 大廳</a><span class="who" id="topw"></span><a class="tb" href="#" onclick="scr('wall');return false">🖼 作品牆</a></div>
+<div class="top"><a class="tb" href="index.html">⬅ Review 2 大廳</a><span class="who" id="topw"></span><a class="tb" href="#" onclick="scr('wall');return false">📱 動態牆</a></div>
 <section class="scr on" id="home">
- <h1>✍️ 寫 我 的 寵物 短文</h1><div class="sub">選 單字 ➜ 句子 自己 打 ➜ 🎤 錄音 ➜ 🪄 寵物 3D 特效 動畫 ➜ 🧠 心智圖 ➜ 🤖 小老師 評分 ➜ 🖼 全班 作品牆</div>
+ <h1>✍️ 寫 我 的 寵物 短文</h1><div class="sub">選 單字 ➜ 句子 自己 打 ➜ 🎤 錄音 ➜ 🪄 寵物 3D 特效 動畫 ➜ 🧠 心智圖 ➜ 🤖 小老師 評分 ➜ 📱 班級 動態牆</div>
  <button class="big" onclick="start(1)">🙋 一個人 寫<small>用 自己 的 號碼</small></button>
  <button class="big b2" onclick="start(2)">👥 兩人 一台 平板<small>電腦 隨機 分 句子：打字 3 句、錄音 3 句；作品 的 分數 ＝ 兩個 人 各自 的 成績</small></button>
- <button class="big b4" onclick="scr('wall')">🖼 全班 作品牆<small>看 同學 的 作品，按 ❤</small></button>
+ <button class="big b4" onclick="scr('wall')">📱 班級 動態牆<small>看 同學 的 影片，按 ❤</small></button>
 </section>
 <section class="scr" id="pick"><h2>👆 一步 一步 選 字，短文 就 完成</h2><div class="who" id="pwho"></div><div id="picks" style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%"></div>
  <button class="big b3" id="pgo" disabled onclick="typeGo();scr('type')"></button></section>
@@ -338,10 +299,7 @@ const html = `<!DOCTYPE html>
 <section class="scr" id="mind"><h2>🧠 我 的 心智圖</h2><div class="mm" id="mm"></div><button class="big b3" id="mmgo" disabled onclick="rateGo()">🤖 小老師 評分 ➜</button></section>
 <section class="scr" id="rate"><h2>🤖 小老師 給 你 的 分數</h2><div class="sc" id="rsc">0</div><div class="bars" id="bars"></div>
  <div class="pers" id="pers"></div><div class="cmt" id="cg"></div><div class="cmt sug" id="cs"></div>
- <div class="row2"><button class="big b2" onclick="pickGo()">✏️ 改 一改 再 送（分數 會 更新）</button><button class="big b4" onclick="r2Wall()">🖼 放上 作品牆 ➜ 看 全班</button></div></section>
-<section class="scr" id="wall"><h2 id="wcls">🖼 全班 作品牆</h2>
- <div class="wrule"><div><span class="wi">👀</span><b>看 同學 的 作品</b></div><div><span class="wi">❤</span><b>喜歡 ➜ 按 一次</b></div><div><span class="wi">⭐</span><b>自己 的 不能 按</b></div></div>
- <div class="wl" style="width:100%"></div></section>
+ <div class="row2"><button class="big b2" onclick="pickGo()">✏️ 改 一改 再 送（分數 會 更新）</button><button class="big b4" onclick="r2Wall()">📱 放上 動態牆 ➜ 看 全班</button></div></section>
 <div class="ov" id="kov"><div class="who" id="kmsg"></div><div class="kd" id="kd"></div><div class="kp">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="kpKey('${n}')">${n}</button>`).join('')}<button onclick="kpKey('del')">⌫</button><button onclick="kpKey('0')">0</button><button onclick="kpKey('ok')" style="background:#2BCB6C">✔</button></div><button class="tool" onclick="$('#kov').classList.remove('on')">✖ 取消</button></div>
 <div class="ov kbov" id="kbov" onclick="if(event.target===this)this.classList.remove('on')"><div class="kbw"><h2>⌨️ iPad 鍵盤 怎麼 打？</h2><div id="kbs"></div><button class="big b3" onclick="$('#kbov').classList.remove('on');$('#inp').focus()">👌 知道 了</button></div></div>
 <script>${JS}</script>
@@ -363,4 +321,5 @@ let html122 = html;
   html122 = html122.replace('</style>', () => WZ.CSS + '</style>').replace('</body></html>', () => '<script>' + require('../lesson/_wpwords.js')('#picks .p9tab td.p9e') + '</script>' + WZ.HTML + '</body></html>').replace('</style>', () => require('../lesson/_wpwords.js').CSS + '#picks .p9tab td.p9e .wpz{transform:translate(55%,-50%)}</style>'); if (WZ.miss.length) console.log('🔍 查不到：' + WZ.miss.join(' ')); }
 fs.writeFileSync(path.join(__dirname, 'story.html'), html122.replace('</body></html>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rc102.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '_map121.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '_sel149.js'), 'utf8') + '</script></body></html>').replace('@@REC80@@', () => REC80).replace('@@S80@@', () => S80).replace('@@P95@@', () => fs.readFileSync(path.join(__dirname, '_pick95.js'), 'utf8')).replace('@@S85@@', () => fs.readFileSync(path.join(__dirname, '_story85.js'), 'utf8')).replace('@@CP95@@', () => fs.readFileSync(path.join(__dirname, '_pick95.css'), 'utf8')).replace('@@C85@@', () => fs.readFileSync(path.join(__dirname, '_story85.css'), 'utf8')).replace('@@X85@@', () => fs.readFileSync(path.join(__dirname, '_x85.js'), 'utf8')).replace('@@RES84@@', () => fs.readFileSync(path.join(__dirname, '_resume.js'), 'utf8')).replace('@@IL133@@', () => fs.readFileSync(path.join(__dirname, '_il133.js'), 'utf8')).replace('@@C80@@', () => C80).replace('@@RU81@@', () => RU81).replace('@@FX81@@', () => FX81));   /* 第八十次：不 經過 樣板 字串（\\d 才 不會 被 吃掉）*/
 console.log('story ok：寵物 ' + PETS.length + '、語音 ' + r.total + ' 句（新做 ' + r.made + '）');
+require('./_wall_build.js')({ D: D, JS: JS, ACSS: ART.CSS });   /* 📱 班級動態牆 */
 require('./_andika.js')();

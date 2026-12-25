@@ -17,6 +17,7 @@ const R2HIDE = 1, NOLOCK = /^(teacher|result|qr|retro)\.html$/;
 const DB = String((/LIVE_DB\s*=\s*'([^']*)'/.exec(fs.readFileSync(path.join(__dirname, '..', 'live', 'fb.js'), 'utf8')) || [])[1] || '');
 function lockFn(DB) {
   try { if (window.__R2OPEN || +localStorage.getItem('t25ok') > Date.now()) return; } catch (e) {}
+  /* 第一百五十次：老師專區按〔🎬 大螢幕：全班影展〕➜ wall.html?show=班（12 小時內，只有按過那顆按鈕的電腦） */ try { if (/[?&]show=4\d\d/.test(location.search) && +localStorage.getItem('r2show') > Date.now()) return; } catch (e) {}
   var id = '', C = {}; try { id = String(JSON.parse(localStorage.getItem('score_id_g4') || '""') || ''); } catch (e) {} try { C = JSON.parse(localStorage.getItem('r2open') || '{}') || {}; } catch (e) {}
   if (window.__R2CLS) id = window.__R2CLS;
   var cls = /^4\d{4}$/.test(id) ? id.slice(0, 3) : '', m = cls && C[cls] || '';

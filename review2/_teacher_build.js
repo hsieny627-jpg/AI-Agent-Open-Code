@@ -57,6 +57,8 @@ table{border-collapse:collapse;width:100%;font-size:18px}th,td{border-bottom:1px
 <script>${JS}</script>
 <script>${fs.readFileSync(path.join(__dirname, '_open116.js'), 'utf8')}</script>
 <script>${fs.readFileSync(path.join(__dirname, '_sel149t.js'), 'utf8')}</script>
+<script>${fs.readFileSync(path.join(__dirname, '_wallsay.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n?/, '\n')}</script>
+<script>${fs.readFileSync(path.join(__dirname, '_wallt150.js'), 'utf8')}</script>
 </body></html>`;
 fs.writeFileSync(path.join(__dirname, 'teacher.html'), html);
 console.log('teacher.html ok');
