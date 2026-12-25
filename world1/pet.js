@@ -100,14 +100,14 @@
   var EN0 = P.enter; P.enter = function (z) { var g = this, r = EN0.call(g, z), q = g.pet; if (q) { q.at = null; q.x = g.p.x - q.K.gap; q.y = g.p.y + (q.K.up || 0); q.vx = 0; } return r; };
   /* 主角打倒一隻 ➜ 旁邊還有 ➜ 夥伴接著打（夥伴打倒的不會再接下去）*/
   var FD0 = W.Foe.prototype.die; W.Foe.prototype.die = function (b) {
-    var f = this, g = f.g, q = g.pet, was = f.on; FD0.call(f, b); if (!was || !q || q.kl || f.gold || !q.on) return;
+    var f = this, g = f.g, q = g.pet, was = f.on; FD0.call(f, b); if (!was || !q || q.kl || f.gold || !q.on) return; if (q.mt) { q.strike(f.x, f.y + (f.k === 'bug' ? .55 : 0), .9); return; }
     var n = null, m = 7.5; g.foes.forEach(function (o) { var d = Math.abs(o.x - f.x); if (o.on && !o.gold && d < m && Math.abs(o.y - f.y) < 4) { m = d; n = o; } }); if (!n) return;
     g.after(.16, function () { if (!n.on) return; q.atk(n.x, n.y + (n.k === 'bug' ? .55 : 0), function () { if (!n.on) return; q.kl = 1; try { n.die(0); } finally { q.kl = 0; } }); });
   };
   /* 排好一句（打石巨神的時候不搶主角的大招）*/
-  var FU0 = P.full; P.full = function (s) { var g = this, r = FU0.call(g, s), q = g.pet; if (q && !(s && s.bs) && !g.sky && !g.vk) g.after(.55, function () { if (g.p.st === 'play' && !g.trp && !g.sky) q.cast(); }); return r; };
+  var FU0 = P.full; P.full = function (s) { var g = this, r = FU0.call(g, s), q = g.pet; if (q && !q.mt && !(s && s.bs) && !g.sky && !g.vk) g.after(.55, function () { if (g.p.st === 'play' && !g.trp && !g.sky) q.cast(); }); return r; };
   /* 打石巨神：每點對一個字，夥伴也一起出手 */
-  var WV0 = P.wave; P.wave = function (x, y, b, f) { var g = this, q = g.pet, r = WV0.apply(g, arguments); if (q && q.on && b && b.core) g.after(.12, function () { var c = b.core(); q.rl = 1; if (q.k === 'gdr') { q.atk(c.x, c.y, NO); return; } g.after(.10, function () { q.strike(c.x + rnd(-.7, .7), c.y + rnd(-.5, .7), 1.1); }); }); return r; };
+  var WV0 = P.wave; P.wave = function (x, y, b, f) { var g = this, q = g.pet, r = WV0.apply(g, arguments); if (q && q.on && !q.mt && b && b.core) g.after(.12, function () { var c = b.core(); q.rl = 1; if (q.k === 'gdr') { q.atk(c.x, c.y, NO); return; } g.after(.10, function () { q.strike(c.x + rnd(-.7, .7), c.y + rnd(-.5, .7), 1.1); }); }); return r; };
 
   /* ===== 天上騎著飛 ===== */
   RD.pet = {

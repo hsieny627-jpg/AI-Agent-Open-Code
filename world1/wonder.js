@@ -94,7 +94,7 @@
   };
   var PAY0 = P.pay; P.pay = function (n) { return PAY0.call(this, n * (this.el ? 2 : 1)); };
   /* 左邊：現在有哪些能力、還剩多久 */
-  P.pwUI = function () { var g = this, d = g.H.pw, L = [], k; if (g.el) L.push([W.WP[g.el.k].n + ' ✕2', 1]); if (g.wgk) L.push([W.FW[g.wgk].n, 1]); if (g.shd) L.push(['時光護盾', 1]); if (g.gi > 0) L.push([g.mcn ? '英雄機甲' : '巨人', g.gi / g.gin]); k = L.map(function (q) { return q[0]; }).join('|'); if (!d) d = g.H.pw = el(g.ui, 'pw', ''); if (d.k !== k) { d.k = k; d.innerHTML = L.map(function (q) { return '<div>' + q[0] + '<u></u></div>'; }).join(''); } L.forEach(function (q, i) { d.children[i].lastChild.style.width = (q[1] * 100).toFixed(1) + '%'; }); };
+  P.pwUI = function () { var g = this, d = g.H.pw, L = [], k; if (g.el) L.push([W.WP[g.el.k].n + ' ✕2', 1]); if (g.wgk) L.push([W.FW[g.wgk].n, 1]); if (g.shd) L.push(['時光護盾', 1]); if (g.gi > 0) L.push([g.mnt ? W.PETS[g.petk].n : g.mcn ? '英雄機甲' : '巨人', g.gi / g.gin]); k = L.map(function (q) { return q[0]; }).join('|'); if (!d) d = g.H.pw = el(g.ui, 'pw', ''); if (d.k !== k) { d.k = k; d.innerHTML = L.map(function (q) { return '<div>' + q[0] + '<u></u></div>'; }).join(''); } L.forEach(function (q, i) { d.children[i].lastChild.style.width = (q[1] * 100).toFixed(1) + '%'; }); };
 
   /* ===== 小怪：3 秒內連續打倒 ➜ 連擊；第 3 隻 ＝ 大招（畫面上全部打倒）===== */
   var FD0 = W.Foe.prototype.die; W.Foe.prototype.die = function (b) {
@@ -135,7 +135,7 @@
   P.supEnd = function () { var g = this, s = g.sp; if (!s) return; g.sp = null; if (s.q[4]) s.q[4](g, s); };
   P.supUp = function (dt) {
     var g = this, p = g.p, s = g.sp, i; if (s) { s.t += dt; if (s.q[3]) s.q[3](g, s, dt); if (g.sp && (s.t > s.q[1] || p.x > s.seg.b || (g.cur && !g.cur.done) || g.over)) g.supEnd(); }
-    else if (g.run && !g.over && !g.vk && p.st === 'play' && p.on && !(g.cur && !g.cur.done) && g.segs) g.segs.forEach(function (q) { if (q.on || g.sp || p.x < q.a || p.x > q.b - 6) return; q.on = 1; g.supGo(g.o.sup || W.bag('sup', Object.keys(SUP)), q); });
+    else if (g.run && !g.over && !g.vk && p.st === 'play' && p.on && !(g.cur && !g.cur.done) && g.segs) g.segs.forEach(function (q) { if (q.on || g.sp || p.x < q.a || p.x > q.b - 6) return; q.on = 1; g.supGo(g.o.sup || W.bag('sup', Object.keys(SUP), function (k) { return k !== 'pet' || !!(g.pet && g.pet.m && g.pet.h); }), q); });
     /* 流星：拖著光尾巴掉下來，落地變成星輪 */
     if (g.mt && g.mt.length) g.mt = g.mt.filter(function (m) { var x0 = m.x, y0 = m.y, j; m.x -= m.v * .72 * dt; m.y -= m.v * .70 * dt; for (j = 0; j < 5; j++) g.e.p(lerp(x0, m.x, j / 5), lerp(y0, m.y, j / 5), m.z, m.v * .10, m.v * .10, 0, rnd(.4, .95), rnd(.18, .52) * m.k, lin(j % 2 ? '#bfe6ff' : '#fff2cf').multiplyScalar(1.5), 0, 0, .4); g.e.p(m.x, m.y, m.z, 0, 0, 0, .10, 1.5 * m.k, lin('#ffffff'), 3, 0, 0); var y = g.O.top(m.x); if (m.y < y + .3 || m.y < -8) { if (y > -900) { g.e.sparks({ x: m.x, y: y + .3, z: m.z }, 16, 6, '#bfe6ff', .26); g.e.ring({ x: m.x, y: y + .3, z: 0 }, 1.4, { c: '#bfe6ff', m: .3 }); g.xcoin(m.x, y + .8, 1); } return false; } return true; });
   };
@@ -143,8 +143,8 @@
   /* ===== 每一格 ===== */
   var ST0 = P.station; P.station = function (s) { var g = this, d = g._ww; if (d && d.parentNode) d.parentNode.removeChild(d); if (g.sp) g.supEnd(); if (g.gi > 0) g.small(); if (s.last && g.lap === undefined) s.last = 0; ST0.call(g, s); if (!s.dun && s.ck === undefined) s.ck = -2; };
   var SP0 = P.step; P.step = function (dt) {
-    var g = this, p = g.p, v = g.H.co.style.display !== 'none' && !g._how, now = Date.now(), re = g.last && g._nw ? Math.min(1, (now - g._nw) / 1000) : dt; g._nw = now;
-    if (v !== g.hv) { g.hv = v; ['hp', 'tm', 'pw'].forEach(function (k) { if (g.H[k]) g.H[k].style.display = v ? '' : 'none'; }); } if (v && g.H.tm && g.cur && !g.cur.done && g.hudW !== g.e.W + '|' + g.e.H) { g.hudW = g.e.W + '|' + g.e.H; g.hudR = g.H.hp.offsetLeft + g.H.hp.offsetWidth + 6; g.hudB = g.H.tm.offsetTop + g.H.tm.offsetHeight; }
+    var g = this, p = g.p, k, v = g.H.co.style.display !== 'none' && !g._how, now = Date.now(), re = g.last && g._nw ? Math.min(1, (now - g._nw) / 1000) : dt; g._nw = now;
+    if (v !== g.hv) { g.hv = v; ['hp', 'tm', 'pw'].forEach(function (k) { if (g.H[k]) g.H[k].style.display = v ? '' : 'none'; }); } if (v && g.H.tm && g.cur && !g.cur.done && g.hudW !== (k = g.e.W + '|' + g.e.H + '|' + (g.H.pw ? g.H.pw.k : ''))) { g.hudW = k; g.hudR = g.H.hp.offsetLeft + g.H.hp.offsetWidth + 6; g.hudB = g.H.tm.offsetTop + g.H.tm.offsetHeight; k = g.H.pw; if (k && k.children.length) { g.hudR = Math.max(g.hudR, k.offsetLeft + k.offsetWidth + 6); g.hudB = Math.max(g.hudB, k.offsetTop + k.offsetHeight + 4); } }   /* 左邊的標籤（夥伴、武器）也不可以被英文字蓋住 */
     if (v && g.run && !g.over) { g.left -= re; g.clockUI(); if (g.left <= 0) g.timeUp(); if (g.gi > 0) { g.gi -= dt; if (g.gi <= 0) g.small(); else g.foes.forEach(function (f) { if (f.on && !f.gold && Math.abs(f.x - p.x) < 1.7 && f.y - p.y < 4) f.die(0); }); } g.pwUI(); }
     SP0.call(g, dt); dt = g.dt; if (g.shd && g.shM) { g.shM.position.set(p.x, p.y + 1.02, p.z || 0); g.shM.scale.setScalar(1.28 * (g.hero.big || 1)); } g.supUp(dt); g.xcUp(dt); g.chUp(dt);
     /* 寶箱藏在哪個字裡：整句排好的那一刻才決定 */
