@@ -6,9 +6,9 @@
 const path = require('path');
 const ART = require('../g4l34/_art.js'), SENT = require('../lesson/_sent.js');
 const GL = { where: '在哪裡', who: '誰', am: '是', is: '是', are: '是', "'m": '是', "'re": '是', "'s": '是', in: '在', the: '這間', i: '我', you: '你', he: '他', she: '她', it: '它（牠）', we: '我們', they: '他們',
-  your: '你的', mom: '媽媽', dad: '爸爸', grandpa: '爺爺', grandma: '奶奶', bathroom: '浴室', bedroom: '臥室', kitchen: '廚房', 'dining room': '飯廳', 'living room': '客廳', do: '有', "don't": '沒有', have: '養', a: '一隻', not: '不', yes: '是的', no: '不',
+  your: '你的', mom: '媽媽', dad: '爸爸', grandpa: '爺爺', grandma: '奶奶', father: '爸爸', mother: '媽媽', brother: '哥哥', sister: '姊姊', bathroom: '浴室', bedroom: '臥室', kitchen: '廚房', 'dining room': '飯廳', 'living room': '客廳', do: '有', "don't": '沒有', have: '養', a: '一隻', not: '不', yes: '是的', no: '不',
   bird: '鳥', rabbit: '兔子', turtle: '烏龜', cat: '貓', dog: '狗', fish: '魚' };
-const HL = { i: 'gold', you: 'pink', he: 'blue', she: 'mag', it: 'green', we: 'pink', they: 'pink', dad: 'blue', mom: 'mag', grandpa: 'blue', grandma: 'mag' };
+const HL = { i: 'gold', you: 'pink', he: 'blue', she: 'mag', it: 'green', we: 'pink', they: 'pink', dad: 'blue', mom: 'mag', grandpa: 'blue', grandma: 'mag', father: 'blue', mother: 'mag', brother: 'blue', sister: 'mag' };
 const L = require('../lesson/_lib.js')(GL, HL), T1 = w => L.row(w)[0];
 /* a fish ＝ 一條；問句最前面的 Do ＝ 嗎（照四年級第三、四課的網頁）*/
 const R = (en, o) => { o = Object.assign({}, o || {}); const z = {}; if (/\ba fish\b/.test(en)) z.a = '一條'; if (/^Do /.test(en)) z.do = '嗎'; o.z = Object.assign(z, o.z || {}); return L.R(en, o); };
@@ -32,36 +32,45 @@ const RD = (p, o) => R(`Do {you} have a ${p}?`, o), RH = (w, p, o) => R(`{${w}} 
 const zqd = p => '你養' + PZ[p] + '嗎？', SQD = p => '你 養 ' + PZ[p] + ' 嗎？', CL = p => (p === 'fish' ? '一條' : '一隻');
 const zsh = (w, p) => WHO[w][1] + '養' + PZ[p] + '。', SPH = (w, p) => WHO[w][1] + ' 養 ' + PZ[p] + '。';
 const nP = (p, k) => PK[(PK.indexOf(p) + k) % 6], nR = (r, k) => RK[(RK.indexOf(r) + k) % 5];
-const SEC = ['👑 誰配哪一個「是」', '✍️ 誰在哪裡', '✂️ 縮寫', '❓ 問「在哪裡」', '🐶 你養…嗎？', '💬 問和答', '✅ 標點和檢查'];
+/* 順序 ＝ 老師 2026-12-26 訊息 51 指定 */
+const SEC = ['👑 我、你、他、她配哪一個「是」', '🏠 5 個房間', '✍️ 誰在哪裡', '❓ 問「在哪裡」', '🐶 你養…嗎？', '💬 問和答', '✅ 標點和檢查'];
 const S = [], sc = o => { S.push(o); return S.length - 1; };
 const C = (k, t) => '<span class="c-' + k + '">' + t + '</span>';
-/* ── 👑 誰配哪一個「是」── */
+/* ── 👑 我、你、他、她 ➜ 誰配哪一個「是」➜ 四個縮寫 ── */
+const eqO = (a, b, d, p) => ({ a: R(a), b: R(b), drop: d || [1, 0], pop: p || [1, 0] });
+const iHs = sc({ id: 'hs', sec: 0, kind: 'cards', cols: 4, it: [['我', '#FFD84D', 'I'], ['你', '#C3A0FF', 'you'], ['他', '#7FC8FF', 'he'], ['她', '#FF9A9A', 'she']].map((x, k) => ({ ch: k < 2 ? [x[0]] : [x[0], x[1]], r: R('{' + x[2] + '}'), tag: ['永遠大寫', '', '男生', '女生'][k] })),
+  toc: '我、你、他、她', tocE: 'I　you　he　she', h: '先看中文：我、你、他、她', z: '「他」是男生 ➜ he；「她」是女生 ➜ she' });
+
 const iBe = sc({ id: 'be', sec: 0, kind: 'pron', be: 1, grp: [{ c: 'gold', w: [T1('I')], be: T1('am'), say: ['I am'] }, { c: 'green', w: [T1('he'), T1('she'), T1('it')], be: T1('is'), say: ['He is', 'She is', 'It is'] },
   { c: 'pink', w: [T1('you'), T1('we'), T1('they')], be: T1('are'), say: ['You are', 'We are', 'They are'] }], toc: '我是、他是、你是', tocE: 'I am／he is／you are', h: '誰配哪一個「是」？', z: 'am、is、are 都是「是」', n: 'I 配 am；he、she、it 配 is；you、we、they 配 are' });
 ['I am', 'He is', 'She is', 'It is', 'You are', 'We are', 'They are', 'I', 'he', 'she', 'it', 'you', 'we', 'they'].forEach(t => L.say(t));
-const iHs = sc({ id: 'hs', sec: 0, kind: 'cards', cols: 4, it: [['我', '#FFD84D', 'I'], ['你', '#FF9EDB', 'you'], ['他', '#7FC8FF', 'he'], ['她', '#E79BFF', 'she']].map((x, k) => ({ ch: k < 2 ? [x[0]] : [x[0], x[1]], r: R('{' + x[2] + '}'), tag: ['永遠大寫', '', '男生', '女生'][k] })),
-  toc: '我、你、他、她', tocE: 'I　you　he　she', h: '先看中文：我、你、他、她', z: '「他」是男生 ➜ he；「她」是女生 ➜ she' });
+const iEq = sc({ id: 'eq', sec: 0, kind: 'eq', be: 1, eqs: W4.map(w => eqO(`${w} ${WHO[w][2]}`, WHO[w][3])), toc: '縮寫：我是、你是、他是、她是', tocE: 'I’m You’re He’s She’s', h: '縮寫：紅色的字母不見了 ➜ 換成 ’', z: '我是、你是、他是、她是', n: 'a 或 i 不見了，那裡放一個 ’' });
+/* ── 🏠 5 個房間：一間一頁、真的照片（老師：圖案不夠清楚、5 個擠在同一頁、看不到中間空一格）── 照片出處 g4sent/ph/credits.json */
+[['bed', 3, '[bed]（床）＋[room]（房間）➜ 1 個字，連在一起寫'], ['bath', 4, '[bath]（洗澡）＋[room]（房間）➜ 1 個字，連在一起寫'], ['kit', 0, '1 個字，連在一起寫'], ['din', 6, '2 個字 ➜ 中間[空一格]', 1], ['liv', 6, '2 個字 ➜ 中間[空一格]', 1]]
+  .forEach(([k, cut, t, two]) => sc({ id: 'rm_' + k, sec: 1, kind: 'room', p: 'ph/' + k + '.jpg', zh: RM[k][1], r: R(RM[k][0]), cut, two: two || 0, t, pt: 1, toc: RM[k][1], tocE: RM[k][0], h: '房間：' + RM[k][1] }));
 /* ── ✍️ 誰在哪裡 ── */
-const iRm = sc({ id: 'rm', sec: 1, kind: 'cards', cols: 3, it: [['bed', 1], ['bath', 1], ['kit', 1], ['din', 2], ['liv', 2]].map(x => ({ p: 'r_' + x[0], r: R(RM[x[0]][0]), tag: x[1] === 1 ? '1 個字' : '2 個字' })), sm: 1, toc: '5 個房間', tocE: 'bedroom　living room…', h: '5 個房間：1 個字，還是 2 個字？', z: '臥室、浴室、廚房、飯廳、客廳', n: '2 個字 ➜ 中間空一格' });
 /* 中文塊：[字, 顏色]；在、養 ＝ 薄荷綠（v）*/
 const ZTF = (w, r) => [[WHO[w][1], WHO[w][4]], ['在', 'v'], [RM[r][1], 'a'], ['。', 'p']], ZTH = (w, p) => [[WHO[w][1], WHO[w][4]], ['養', 'v'], [PZ[p], 'a'], ['。', 'p']], ZTD = p => [['你', 's2'], ['養', 'v'], [PZ[p], 'a'], ['嗎', 'q'], ['？', 'p']];
-const bst = (w, r, o) => { const x = WHO[w], two = / /.test(RM[r][0]); return Object.assign({ sec: 1, kind: 'build', zt: ZTF(w, r), r: RF(w, r), sh: RC(w, r),
+const bst = (w, r, o) => { const x = WHO[w], two = / /.test(RM[r][0]); return Object.assign({ sec: 2, kind: 'build', zt: ZTF(w, r), r: RF(w, r), sh: RC(w, r),
   st: [{ z: 0, e: 0, t: x[1] + ' ➜ [' + w + ']　' + (w === 'I' ? 'I 永遠大寫' : '第一個字母大寫') }, { e: 1, gap: 1, t: '中文沒有寫「是」，英文一定要寫：[' + w + '] 配 [' + x[2] + ']', w: 2100 }, { z: 1, e: 2, t: '在 ➜ [in]' },
     { e: 3, gap: 1, t: '房間前面一定要寫 [the]（這間）', w: 2000 }, { z: 2, e: 4, t: RM[r][1] + ' ➜ [' + RM[r][0] + ']　' + (two ? '2 個字，中間空一格' : '1 個字，連在一起寫') }, { z: 3, e: 5, t: '說完了 ➜ 最後寫句點' }],
   toc: zst(w, r), tocE: FL(w, r), h: '看中文，寫英文' }, o || {}); };
-const iB1 = sc(bst('He', 'bed', { id: 'b1' })), iB2 = sc(bst('I', 'liv', { id: 'b2' })), iB3 = sc(bst('She', 'bath', { id: 'b3' })), iB4 = sc(bst('You', 'kit', { id: 'b4' }));
-const eqO = (a, b, d, p) => ({ a: R(a), b: R(b), drop: d || [1, 0], pop: p || [1, 0] });
-const iEq = sc({ id: 'eq', sec: 2, kind: 'eq', be: 1, eqs: W4.map(w => eqO(`${w} ${WHO[w][2]}`, WHO[w][3])), toc: '4 個縮寫：我是、你是…', tocE: 'I’m You’re He’s She’s', h: '縮寫：紅色的字母不見了 ➜ 換成 ’', z: '我是、你是、他是、她是', n: 'a 或 i 不見了，那裡放一個 ’' });
-const iEq2 = sc({ id: 'eq2', sec: 2, kind: 'eq', be: 1, eqs: [eqO('Where is', 'Where’s'), eqO('do not', 'don’t', [1, 1], [0, 3])], toc: '2 個縮寫：在哪裡是、沒有', tocE: 'Where’s　don’t', h: '縮寫：紅色的字母不見了 ➜ 換成 ’', z: '在哪裡是、沒有', n: 'i 或 o 不見了，那裡放一個 ’' });
+/* 老師 2026-12-26 訊息 51 指定的四頁和順序：我在浴室 ➜ 你在客廳 ➜ 他在臥室 ➜ 她在廚房 */
+sc(bst('I', 'bath', { id: 'b5' })); sc(bst('You', 'liv', { id: 'b6' })); sc(bst('He', 'bed', { id: 'b1' })); sc(bst('She', 'kit', { id: 'b7' }));
 /* ── ❓ 問「在哪裡」── */
 const bqw = (k, o) => { const x = ASK[k], fam = k === 'mom' || k === 'dad', be = k === 'you' ? 'are' : 'is';
   return Object.assign({ sec: 3, kind: 'build', zt: (fam ? [['你的', 's2'], [x[2].slice(2), x[3]]] : [[x[2], x[3]]]).concat([['在哪裡', 'q'], ['？', 'p']]), r: RA(k), sh: x[1] ? RAC(k) : null,
     st: [{ fl: [[fam ? 2 : 1, 0], [fam ? 3 : 2, fam ? 4 : 3, 1]], t: '問「在哪裡」➜ 最前面 [Where]，最後面 [?]' }, { e: 1, gap: 1, t: '中文沒有寫「是」，英文一定要寫：[' + (fam ? k : k) + '] 配 [' + be + ']', w: 2100 }].concat(fam ? [{ z: 0, e: 2, t: '你的 ➜ [your]' }, { z: 1, e: 3, t: x[2].slice(2) + ' ➜ [' + k + ']' }] : [{ z: 0, e: 2, t: x[2] + ' ➜ [' + k + ']　不是第一個字，小寫' }])
       .concat([{ z: fam ? 3 : 2, e: fam ? 4 : 3, t: '在問人 ➜ 最後寫問號 [?]' }]), toc: zqa(k), tocE: pl(x[0]), h: '看中文，寫英文' }, o || {}); };
-const iQ1 = sc(bqw('he', { id: 'q1' })), iQ2 = sc(bqw('you', { id: 'q2' })), iQ3 = sc(bqw('mom', { id: 'q3' }));
 const iW3 = sc({ id: 'w3', sec: 3, kind: 'rows', rows: [RA('you'), RA('he'), RA('she')], toc: '你、他、她在哪裡？', tocE: 'Where are you?／Where is he?', h: '3 句一起看：Where 的後面是哪一個「是」？', z: '你 在 哪裡？ 他 在 哪裡？ 她 在 哪裡？', n: 'you 配 are；he、she 配 is' });
-const iFw = sc({ id: 'fw', sec: 3, kind: 'flip', a: RF('He', 'bed'), b: RA('he'), mv: [2, 1, 0, 5], hot: 0, za: ZTF('He', 'bed'), zb: [['他', 's3'], ['在哪裡', 'q'], ['？', 'p']], toc: '他在臥室。⇄ 他在哪裡？', tocE: 'He is … ⇄ Where is he?', h: '變成問句，再變回來', z: '他 在 臥室。⇄ 他 在 哪裡？',
-  ta: '不知道哪一間 ➜ [Where] 在最前面，最後是問號 [?]', tb: '知道了 ➜ [He] 在最前面，後面寫 [in the bedroom]', n: '問句最後是問號，回答最後是句點' });
+/* 老師 2026-12-26 訊息 51 重點 6：Where is he? ➜ Where’s he?。真的常不常用（電影對話 617 部：Where is he? 102 次、Where’s he? 1 次；Where’s＋人名 307 次、Where is＋人名 50 次）➜ g3sent/2026-12-26_訊息51_查證.md */
+sc({ id: 'ws', sec: 3, kind: 'cut', it: [[RA('he'), RAC('he')], [RA('she'), RAC('she')]], toc: '縮寫：他在哪裡？她在哪裡？', tocE: 'Where is he? ＝ Where’s he?', h: '縮寫：Where is ＝ Where’s', z: '' });
+sc(bqw('he', { id: 'q1' })); sc(bqw('you', { id: 'q2' })); sc(bqw('mom', { id: 'q3' }));
+const iEq2 = sc({ id: 'eq2', sec: 3, kind: 'eq', be: 1, eqs: [eqO('Where is', 'Where’s'), eqO('do not', 'don’t', [1, 1], [0, 3])], toc: '縮寫：在哪裡是、沒有', tocE: 'Where’s　don’t', h: '縮寫：紅色的字母不見了 ➜ 換成 ’', z: '在哪裡是、沒有', n: 'i 或 o 不見了，那裡放一個 ’' });
+/* 老師 2026-12-26 訊息 51 重點 9：「為何上面是直述句、下面是問句？」➜ 改成跟真的對話一樣：上面問、下面答，一條一條線連下來 */
+sc({ id: 'fw', sec: 3, kind: 'ask', rows: [R(ASK.he[0], { sp: 'A' }), R(`{He} is in the ${RM.bed[0]}.`, { sp: 'B', v: 'm' })],
+  lk: [[2, [0], '回答的時候 [he] 跑到最前面，變大寫 [He]', '#7FC8FF'], [1, [1], '[is] 跟在後面', '#FFFFFF'], [0, [2, 3, 4], '問 [Where]（在哪裡）➜ 回答地方：[in the bedroom]', '#FF9F2E'], [3, [5], '問號 ➜ 變成句點', '#FFE38A']],
+  toc: '他在哪裡？➜ 他在臥室。', tocE: 'Where is he? ➜ He is …', h: '先問，再回答', z: '他 在 哪裡？ 他 在 臥室。', n: '問 Where ➜ 回答地方；問句寫問號，回答寫句點' });
 /* ── 🐶 你養…嗎？── */
 const iPt = sc({ id: 'pt', sec: 4, kind: 'cards', cols: 3, colp: 2, it: PK.map(p => ({ p: 'pt_' + p, r: R('a ' + p) })), sm: 1, toc: '6 種寵物', tocE: 'a cat　a dog　a bird…', h: '6 種寵物：前面都有 a', z: '一隻 貓、一隻 狗、一隻 鳥、一條 魚、一隻 兔子、一隻 烏龜' });
 const bqd = (p, o) => Object.assign({ sec: 4, kind: 'build', zt: ZTD(p), r: RD(p),
@@ -74,12 +83,19 @@ const iFd = sc({ id: 'fd', sec: 4, kind: 'ma', toc: '「嗎」的魔法', tocE: 
 /* ── 💬 問和答 ── */
 const LK = '問 ' + C('pink', 'you（你）') + ' ➜ 答 ' + C('gold', 'I（我）');
 const iYn = sc({ id: 'yn', sec: 5, kind: 'rows', rows: [RD('dog', { sp: 'A' }), R('Yes, {I} do.', { sp: 'B', v: 'm' }), R('No, {I} don’t.', { sp: 'B', v: 'm' })], link: [[0, 1], [1, 2], LK], toc: '是的，我有。／不，我沒有。', tocE: 'Yes, I do.／No, I don’t.', h: '用 Do 問 ➜ 用 do 回答', z: '你 養 狗 嗎？ 是的，我 有。／不，我 沒有。', n: 'Yes、No 後面有逗號；don’t ＝ do not' });
+/* 老師 2026-12-26 訊息 51：重點 13 的前一頁。同一頁先看回答說問句，再反過來 */
+sc({ id: 'qa0', sec: 5, kind: 'qa', blank: 0, zq: '你在哪裡？', rows: [RA('you', { sp: 'A' }), RC('I', 'din', { sp: 'B', v: 'm' })],
+  cl: [{ g: [2, 3, 4], f: [0], t: '回答的是「哪一間」➜ 問 [Where]' }, { g: [0, 1], f: [1, 2], t: '回答 [I’m]（我是）➜ 問 [are you]' }, { g: [], f: [3], t: '在問人 ➜ 最後寫問號 [?]' }],
+  rev: { zq: '我在飯廳。', cl: [{ g: [2], f: [0, 1], t: '問 [you]（你）➜ 回答 [I’m]（我是）' }, { g: [0], f: [2, 3, 4, 5], t: '問 [Where]（在哪裡）➜ 回答 [in the dining room]，最後是句點' }] },
+  toc: '看回答說問句 ⇄ 看問句說答句', tocE: 'Where are you? ⇄ I’m in …', h: '看回答，說問句 ➜ 再反過來', z: '你 在 哪裡？ 我 在 飯廳。' });
 const iQa1 = sc({ id: 'qa1', sec: 5, kind: 'qa', blank: 0, zq: '他在哪裡？', rows: [RA('he', { sp: 'A' }), RC('He', 'kit', { sp: 'B', v: 'm' })],
   cl: [{ g: [2, 3, 4], f: [0], t: '回答的是「哪一間」➜ 問 [Where]' }, { g: [0, 1], f: [1, 2], t: '回答 [He’s]（他是）➜ 問 [is he]' }, { g: [], f: [3], t: '在問人 ➜ 最後寫問號 [?]' }],
-  toc: '問的句子少一句', tocE: 'A: ________', h: '少一句問句：看回答，補回來', z: '他 在 哪裡？ 他 在 廚房。' });
+  toc: '看回答，說問句', tocE: 'A: ________', h: '看回答，說問句', z: '他 在 哪裡？ 他 在 廚房。' });
 const iQa2 = sc({ id: 'qa2', sec: 5, kind: 'qa', blank: 1, zq: '她在廚房。', rows: [RAC('mom', { sp: 'A' }), RC('She', 'kit', { sp: 'B', v: 'm' })],
-  cl: [{ g: [2, 3], f: [0], t: '問的是媽媽（女生）➜ 回答 [She]（她）' }, { g: [1], f: [1], t: 'She 配 is ➜ 縮寫 [She’s]' }, { g: [0], f: [2, 3, 4, 5], t: '問「在哪裡」➜ 回答 [in the kitchen]，最後是句點' }],
-  toc: '回答的句子少一句', tocE: 'B: ________', h: '少一句回答：看問句，補回來', z: '你的 媽媽 在 哪裡？ 她 在 廚房。' });
+  cl: [{ g: [2, 3], f: [0], t: '[mom]（媽媽）是女生 ➜ 回答 [She]（她）' }, { g: [1], f: [1], t: 'She 配 is ➜ 縮寫 [She’s]' }, { g: [0], f: [2, 3, 4, 5], t: '問「在哪裡」➜ 回答 [in the kitchen]，最後是句點' }],
+  ans: { He: RC('He', 'kit', { sp: 'B', v: 'm' }), She: RC('She', 'kit', { sp: 'B', v: 'm' }) },
+  fam: [['dad', '爸爸', 'He'], ['father', '爸爸', 'He'], ['brother', '哥哥', 'He'], ['grandpa', '爺爺', 'He'], ['mom', '媽媽', 'She'], ['mother', '媽媽', 'She'], ['sister', '姊姊', 'She'], ['grandma', '奶奶', 'She']].map(([e, z, g]) => ({ e, z, g, r: R(`Where’s {your ${e}}?`, { sp: 'A' }) })),
+  toc: '看問句，說答句（換家人練習）', tocE: 'B: He’s … ／ She’s …', h: '看問句，說答句', z: '' });
 const iQa3 = sc({ id: 'qa3', sec: 5, kind: 'qa', blank: 1, zq: '不，我沒有。我養魚。', rows: [RD('cat', { sp: 'A' }), R('No, {I} don’t. {I} have a fish.', { sp: 'B', v: 'm' })],
   cl: [{ g: [0], f: [0, 1], t: '「不」➜ 先寫 [No]，再寫逗號' }, { g: [0, 1], f: [2, 3, 4], t: '用 [Do] 問 ➜ 回答 [I don’t]（我沒有）' }, { g: [2, 3], f: [5, 6, 7, 8, 9], t: '再說真的養什麼：[I have a fish]' }],
   toc: '不，我沒有。我養魚。', tocE: 'No, I don’t. I have …', h: '少一句回答：看問句，補回來', z: '你 養 貓 嗎？ 不，我 沒有。我 養 魚。' });
@@ -87,7 +103,8 @@ const iQa3 = sc({ id: 'qa3', sec: 5, kind: 'qa', blank: 1, zq: '不，我沒有�
 const iPu = sc({ id: 'pu', sec: 6, kind: 'pun', it: [{ m: '.', n: '句點', r: RH('I', 'dog'), t: '說完了', at: [4] }, { m: '?', n: '問號', r: RA('you'), t: '在問人', at: [3] }, { m: ',', n: '逗號', r: R('Yes, {I} do.', { v: 'm' }), t: 'Yes、No 後面，停一下', at: [1] }, { m: '’', n: '撇號', r: RAC('he'), t: '字母不見了，放在那裡', ap: 1 }],
   toc: '4 個標點', tocE: '.　?　,　’', h: '4 個標點：什麼時候寫？' });
 const iCk = sc({ id: 'ck', sec: 6, kind: 'chk', rows: [RF('She', 'bath'), RA('he'), RD('bird')], toc: '寫完檢查 5 件事', tocE: '✔✔✔✔✔', h: '寫完，自己檢查 5 件事', z: '她 在 浴室。他 在 哪裡？你 養 鳥 嗎？' });
-const STU = [iBe, iHs, iRm, iB1, iQ1, iW3, iEq, iEq2, iFw, iD1, iFd, iYn, iQa1, iQa2, iCk];
+/* 學生自學版 ＝ 全部的頁（老師 2026-12-26：目次少了號碼 ➜ 兩個版本一樣多、號碼一樣）；要快 ➜〔⏩ 快速複習〕*/
+const STU = S.map((_, i) => i);
 /* ════ 25 題闖關：愈後面，自己寫愈多 ════ */
 const Q = { A: [], B: [], C: [], D: [], E: [], F: [], G: [], H: [], I: [], J: [], K: [], L: [], M: [], N: [], O: [], P: [] };
 const fb = (rows, z, why, fp) => ({ ft: rows, fe: rows.map(r => r.en).join(' '), fz: z, why, fp: fp || '' });
@@ -169,6 +186,9 @@ SENT.foils(Q); Q.N.concat(Q.O).forEach(q => [q.spk].concat(q.foil).forEach(t => 
 const QUOTA = { F: 2, L: 2, M: 2, G: 2, N: 2, O: 1, A: 1, B: 1, C: 1, P: 1, I: 2, D: 1, E: 1, H: 2, J: 2, K: 2 };
 SENT.check(Q, QUOTA, { zh: ['zq'] });
 const art = {}; Object.keys(ART.SCENE).forEach(k => { art[k] = ART.SCENE[k]; });
+/* 25 題的圖：真的房間照片，人放大、後面一塊白色的圓（老師 2026-12-26 訊息 51：房間的圖案不夠清楚）*/
+RK.forEach(r => { const im = `<image href="ph/${r}.jpg" xlink:href="ph/${r}.jpg" x="0" y="-1.7" width="200" height="133.4" preserveAspectRatio="xMidYMid slice"/>`; art['r_' + r] = im;
+  Object.keys(ART.WHO).forEach(w => { art['r_' + r + '_' + w] = im + `<circle cx="160" cy="90" r="36" fill="#fff" fill-opacity=".9" stroke="#1C2A5C" stroke-width="2.4"/><text x="160" y="91" font-size="52" text-anchor="middle" dominant-baseline="central">${ART.WHO[w]}</text>`; }); });
 /* 老師看板的圖：寫「👦 bathroom」「🐱 cat」，不寫圖的代號（2026-12-25）*/
 const LAB = {}; Object.keys(art).forEach(k => { const m = /^r_(\w+?)_(\w+)$/.exec(k), p = /^p[tq]_(\w+)$/.exec(k); LAB[k] = m && ART.ROOM[m[1]] && ART.WHO[m[2]] ? ART.WHO[m[2]] + ' ' + ART.ROOM[m[1]][0] : p ? ART.PET[p[1]] + ' ' + p[1] : k; });
 SENT.borrow(__dirname, ['g4l34', 'g4l3', 'g3sent', 'g3l34', 'g3l3', 'g3l3/b1', 'g3l3/b2', 'g3l3/b3']);
