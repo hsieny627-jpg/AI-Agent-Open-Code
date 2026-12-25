@@ -106,9 +106,15 @@ def solid(q):
     al = q[..., 3]; op = al > 200; top = np.where(op.any(0), op.argmax(0), 0); yy = np.arange(q.shape[0])[:, None]; m = (yy < np.minimum(top, 240) + 3); w = (1 - al / 255) * m; q[..., :3] = q[..., :3] * (1 - w[..., None]) + np.array([46, 38, 34], np.float32) * w[..., None]; q[..., 3] = np.maximum(al, m * 255.); return q
 def put(k, v): np.savez_compressed(OUT + '/cl_%s.npz' % k, v.clip(0, 255).astype(np.uint8)); sheet([(k, v[:, :2048]), (k + '2', v[:, 2048:])], OUT + '/cl_%s.jpg' % k, W=2048)
 def cliff(k):
-    """一步一步做（每一步 1 分鐘左右）：a、b ＝ 兩條岩石；f ＝ 崖邊一整排葉子；v ＝ 垂下來的花藤放大；l ＝ 合起來"""
+    """一步一步做（每一步 1 分鐘左右）：a、b ＝ 兩條岩石；p ＝ 補 b 的一個洞；f ＝ 崖邊一整排葉子；v ＝ 垂下來的花藤放大；l ＝ 合起來"""
     if k == 'a': A = np.zeros((400, CW, 4), np.float32); a = rock('long', 1.92); over(A, a, 0, 4); b = rock('short', 1.62); over(A, b, int(a.shape[1] / 2 + CW / 2 - b.shape[1] / 2 + 10), 0); put('a', solid(unp(A)))
     if k == 'b': B = np.zeros((430, CW, 4), np.float32); over(B, rock('round', 2.15, tint=(.97, .98, 1.02)), 3440, 0); over(B, rock('short', 2.0, True, (.98, .98, 1.0)), 2470, 0); over(B, rock('mid', 2.1), -60, 0); put('b', solid(unp(B)))
+    if k == 'p':                                                                                          # b 那一條：圓平台的岩石上緣是弧形，上面空一塊 ➜ 後面墊一塊 a 的大石頭
+        B = np.load(OUT + '/cl_b.npz')['arr_0'].astype(np.float32); A = np.load(OUT + '/cl_a.npz')['arr_0'].astype(np.float32); dk = (np.abs(B[..., :3] - (46, 38, 34)).max(2) < 5) & (np.arange(430)[:, None] < 152); dk[:, :3960] = 0; dk[:, 4052:] = 0; B[..., 3][dk] = 0; I = np.zeros_like(B); q = A[:300, np.arange(-34, 456) % CW].copy(); xx = np.arange(490); q[..., 3] *= np.clip(np.minimum(xx, 489 - xx) / 5, 0, 1); q[..., :3] *= .92; over(I, q, 3772, 0); over(I, B, 0, 0); B = unp(I)
+        def back(t, o, sh):
+            """石頭中間、齒輪中間看得到天空的小洞 ➜ 後面墊暗暗的石頭（只墊在石頭的輪廓裡面，樹根、藤旁邊不墊）"""
+            h = t.shape[0]; op = cv2.morphologyEx((np.hstack([t[..., 3]] * 3) > 128).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (67, 67)))[:, CW:2 * CW]; bt = h - 1 - op[::-1].argmax(0); bt = np.minimum.reduce([np.roll(bt, i) for i in range(-24, 25, 4)]); m = ((np.arange(h)[:, None] < bt - 5) & op.any(0)).astype(np.uint8); m = cv2.morphologyEx(np.hstack([m] * 3), cv2.MORPH_OPEN, np.ones((3, 25), np.uint8))[:, CW:2 * CW].astype(np.float32); m = cv2.GaussianBlur(m, (0, 0), .8); q = np.zeros((h, CW, 4), np.float32); k = min(h, o.shape[0]); z = np.roll(o, sh, 1)[:k]; q[..., :3] = (44, 38, 38); a = z[..., 3:] / 255; q[:k, :, :3] = z[..., :3] * a * .56 + q[:k, :, :3] * (1 - a); q[..., 3] = m * 255; J = np.zeros((h, CW, 4), np.float32); over(J, q, 0, 0); over(J, t, 0, 0); return unp(J)
+        B2 = back(B, A, 700); A2 = back(A, B, 1500); put('b', B2); put('a', A2)
     if k == 'f': F = fringe(330, LY0, np.random.RandomState(12)); f = big(cv2.resize(unp(F), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), 2.); put('f', f)
     if k == 'v': cs = np.load(OUT + '/cards.npz'); np.savez_compressed(OUT + '/vbig.npz', **{n: big(hang(cs[n], n), 1.42).clip(0, 255).astype(np.uint8) for n in cs if n[0] == 'v'})
     if k == 'l':
