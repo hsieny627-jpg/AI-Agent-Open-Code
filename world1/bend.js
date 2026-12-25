@@ -7,23 +7,23 @@
   var T = THREE, W = window.W1 = window.W1 || {};
   /* 遊戲只改 W.B，每一格呼叫 W.bendUp() */
   var B = W.B = { px: 0, py: 0, ring: 0, zc: 0, tw: 0, side: 0, drop: 0, wa: 0, wk: .16, wp: 0 };
-  var S = W.sh = { uW: { value: new T.Vector4() }, uX: { value: new T.Vector4() }, uV: { value: new T.Vector4() }, uTm: { value: 0 }, uHr: { value: new T.Vector4(0, -99, 0, 0) }, uFg: { value: new T.Vector4(.6, .7, .8, .01) }, uSn: { value: new T.Vector3(.4, .7, .5) }, uSc: { value: new T.Vector3(1, 1, 1) }, uAm: { value: new T.Vector3(.4, .5, .6) } };
-  W.bendUp = function () { S.uW.value.set(B.px, B.py, B.ring, B.zc); S.uX.value.set(B.tw, B.side, B.drop, 0); S.uV.value.set(B.wa, B.wk, B.wp, 0); };
+  var S = W.sh = { w1W: { value: new T.Vector4() }, w1X: { value: new T.Vector4() }, w1V: { value: new T.Vector4() }, uTm: { value: 0 }, uHr: { value: new T.Vector4(0, -99, 0, 0) }, uFg: { value: new T.Vector4(.6, .7, .8, .01) }, uSn: { value: new T.Vector3(.4, .7, .5) }, uSc: { value: new T.Vector3(1, 1, 1) }, uAm: { value: new T.Vector3(.4, .5, .6) } };
+  W.bendUp = function () { S.w1W.value.set(B.px, B.py, B.ring, B.zc); S.w1X.value.set(B.tw, B.side, B.drop, 0); S.w1V.value.set(B.wa, B.wk, B.wp, 0); };
 
-  var HD = 'uniform vec4 uW,uX,uV;\n' +
-    'vec3 w1P(vec3 p){float d=p.x-uW.x;vec3 q=vec3(d,p.y-uW.y,p.z);q.y+=uV.x*sin(p.x*uV.y-uV.z)*smoothstep(1.,14.,abs(d));' +
-    'if(uX.x!=0.){float a=uX.x*d,c=cos(a),s=sin(a);q.yz=vec2(c*q.y-s*q.z,s*q.y+c*q.z);}' +
-    'if(abs(uW.w)>.0001){float t=q.z*uW.w,r=1./uW.w+q.y;q.z=sin(t)*r;q.y=cos(t)*r-1./uW.w;}' +
-    'if(abs(uW.z)>.0001){float t=d*uW.z,r=1./uW.z+q.y;q.x=sin(t)*r;q.y=cos(t)*r-1./uW.z;}' +
-    'q.y-=uX.z*d*d;q.z+=uX.y*d*d;return q+vec3(uW.x,uW.y,0.);}\n' +
-    'vec3 w1N(vec3 p,vec3 n){float d=p.x-uW.x,a=uX.x*d,c=cos(a),s=sin(a);n.yz=vec2(c*n.y-s*n.z,s*n.y+c*n.z);a=p.z*uW.w;c=cos(a);s=sin(a);n.zy=vec2(n.z*c+n.y*s,-n.z*s+n.y*c);a=d*uW.z;c=cos(a);s=sin(a);n.xy=vec2(n.x*c+n.y*s,-n.x*s+n.y*c);return n;}\n';
+  var HD = 'uniform vec4 w1W,w1X,w1V;\n' +
+    'vec3 w1P(vec3 p){float d=p.x-w1W.x;vec3 q=vec3(d,p.y-w1W.y,p.z);q.y+=w1V.x*sin(p.x*w1V.y-w1V.z)*smoothstep(1.,14.,abs(d));' +
+    'if(w1X.x!=0.){float a=w1X.x*d,c=cos(a),s=sin(a);q.yz=vec2(c*q.y-s*q.z,s*q.y+c*q.z);}' +
+    'if(abs(w1W.w)>.0001){float t=q.z*w1W.w,r=1./w1W.w+q.y;q.z=sin(t)*r;q.y=cos(t)*r-1./w1W.w;}' +
+    'if(abs(w1W.z)>.0001){float t=d*w1W.z,r=1./w1W.z+q.y;q.x=sin(t)*r;q.y=cos(t)*r-1./w1W.z;}' +
+    'q.y-=w1X.z*d*d;q.z+=w1X.y*d*d;return q+vec3(w1W.x,w1W.y,0.);}\n' +
+    'vec3 w1N(vec3 p,vec3 n){float d=p.x-w1W.x,a=w1X.x*d,c=cos(a),s=sin(a);n.yz=vec2(c*n.y-s*n.z,s*n.y+c*n.z);a=p.z*w1W.w;c=cos(a);s=sin(a);n.zy=vec2(n.z*c+n.y*s,-n.z*s+n.y*c);a=d*w1W.z;c=cos(a);s=sin(a);n.xy=vec2(n.x*c+n.y*s,-n.x*s+n.y*c);return n;}\n';
   var PV = 'vec4 mvPosition=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\nmvPosition=instanceMatrix*mvPosition;\n#endif\nmvPosition=viewMatrix*vec4(w1P((modelMatrix*mvPosition).xyz),1.);\ngl_Position=projectionMatrix*mvPosition;\n';
   var WV = '#include <worldpos_vertex>\n#if defined(USE_ENVMAP)||defined(DISTANCE)||defined(USE_SHADOWMAP)||defined(USE_TRANSMISSION)||NUM_SPOT_LIGHT_COORDS>0\nworldPosition.xyz=w1P(worldPosition.xyz);\n#endif\n';
   var NV = '#include <defaultnormal_vertex>\n{vec4 w0=vec4(position,1.);\n#ifdef USE_INSTANCING\nw0=instanceMatrix*w0;\n#endif\nw0=modelMatrix*w0;mat3 vR=mat3(viewMatrix);transformedNormal=vR*w1N(w0.xyz,transformedNormal*vR);}\n';
   W.HD = HD;
   function patch(h) {
     var v = h.vertexShader; if (v.indexOf('#include <project_vertex>') < 0 && !/modelViewMatrix\s*\*\s*(instanceMatrix\s*\*\s*)?vec4\(/.test(v) && v.indexOf('w1P(') < 0) return; /* 後製、反光用的小程式不要動 */
-    h.uniforms.uW = S.uW; h.uniforms.uX = S.uX; h.uniforms.uV = S.uV;
+    h.uniforms.w1W = S.w1W; h.uniforms.w1X = S.w1X; h.uniforms.w1V = S.w1V;
     if (v.indexOf('#include <project_vertex>') >= 0) v = v.replace('#include <project_vertex>', PV).replace('#include <worldpos_vertex>', WV).replace('#include <defaultnormal_vertex>', NV);
     else v = v.replace(/modelViewMatrix\s*\*\s*(instanceMatrix\s*\*\s*)?vec4\(\s*([\w.]+)\s*,\s*1\.0?\s*\)/g, function (_, i, p) { return 'viewMatrix*vec4(w1P((modelMatrix*' + (i || '') + 'vec4(' + p + ',1.)).xyz),1.)'; });
     h.vertexShader = HD + v;

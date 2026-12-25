@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>WORLD ONE（試玩）</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0a1a4a;overflow:hidden;overscroll-behavior:none}
+#w{position:fixed;left:0;top:0;right:0;bottom:0}
+#ld{position:fixed;left:0;top:0;right:0;bottom:0;background:radial-gradient(90% 90% at 50% 30%,#2a66d8,#0a1a4a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;z-index:50;transition:opacity .6s}
+#ld b{font-family:Andika,sans-serif;font-size:min(11vw,96px);letter-spacing:.06em}#ld i{display:block;width:min(70vw,520px);height:20px;border-radius:10px;background:rgba(255,255,255,.2);overflow:hidden}#ld i u{display:block;height:100%;width:6%;background:#ffd23c;transition:width .25s}#ld span{font-size:26px}
+</style></head><body><div id="w"></div><div id="ld"><b>WORLD ONE</b><i><u></u></i><span>正在打開世界…</span></div>
+<script src="../../vs/a3/three.min.js"></script><script src="../../world1/bend.js"></script><script src="../../vs/a3/eng.js"></script>
+<script src="../../world1/bank.js"></script><script src="../../world1/terr.js"></script><script src="../../world1/zones.js"></script><script src="../../world1/hero.js"></script><script src="../../world1/play.js"></script><script src="../../world1/actors.js"></script><script src="../../world1/ui.js"></script><script src="../../world1/flow.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),W=W1,b=document.querySelector('#ld u'),ld=document.getElementById('ld'),g;
+  E3.base('../../vs/a3/');
+  function go(){
+    g=window.G=new W.Game(document.getElementById('w'),{g:q.get('g')||'3',q:+q.get('q')||0,dpr:+q.get('dpr')||0,bot:+q.get('bot')||0});
+    if(q.get('z'))W.ORDER=W.ORDER.slice(W.ORDER.indexOf(+q.get('z')));
+    g.enter(W.ORDER[0]);b.style.width='55%';
+    var n=0,t=setInterval(function(){n++;var p=E3.pend();b.style.width=Math.min(96,55+n*4)+'%';if((p===0&&n>2)||n>120){clearInterval(t);b.style.width='100%';setTimeout(function(){W.menu(g);if(q.get('auto')){g._menu.parentNode.removeChild(g._menu);g.begin();}window.ready=1;if(!q.get('man'))g.start();ld.style.opacity=0;setTimeout(function(){ld.style.display='none'},650);},120);}},120);
+  }
+  var f=document.fonts&&document.fonts.load?document.fonts.load('700 40px Andika','Aa'):Promise.resolve();var k=0,once=function(){if(k)return;k=1;setTimeout(go,30)};f.then(once,once);setTimeout(once,2500);
+})();
+</script></body></html>
