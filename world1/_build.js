@@ -34,4 +34,11 @@ function one(s) {
 const OUT = {}; for (const g in P) { OUT[g] = {}; for (const k in P[g]) OUT[g][k] = P[g][k].map(x => Array.isArray(x) ? x.map(one) : one(x)); }
 if (process.argv[2] === 'miss') { console.log(JSON.stringify([...new Set(bad)])); process.exit(); }
 if (bad.length) { console.log('❌ 沒有錄音：', [...new Set(bad)].join('｜')); process.exit(1); }
-fs.writeFileSync(path.join(__dirname, 'bank.js'), '/* 自動產生：node world1/_build.js（不要手改）*/\nwindow.W1BANK=' + JSON.stringify(OUT) + ';\nwindow.W1WA=' + JSON.stringify(WA) + ';\nwindow.W1PIV=' + fs.readFileSync(path.join(RT, 'vs/a3/o/w1_piv.json'), 'utf8').trim() + ';\n'); console.log('✅ bank.js', Object.keys(WA).length, '個字');
+/* 不發音的字母 ＝ 灰色（老師 2026-12-26 訊息 67；規則在 _gy.js）：句子的字、錯的選項、夥伴說的話、大招的名字、畫面上的大字 */
+const GM = require('./_gy.js'), GY = {}, ALL = new Set('FIGHT! ROUND K.O. POWER UP! REWIND! HITS HIT MONSTER BATTLE SUPER! NICE! GOOD!'.split(' '));
+const addT = q => { q.t.forEach(w => ALL.add(w[0])); q.d.forEach(w => ALL.add(w)); }; for (const g in OUT) for (const k in OUT[g]) OUT[g][k].forEach(x => (Array.isArray(x) ? x : [x]).forEach(addT));
+{ const src = fs.readFileSync(path.join(__dirname, 'ui.js'), 'utf8'), m = /W\.LN = (\{[\s\S]*?\n?\});/.exec(src); if (!m) throw new Error('找不到夥伴說的話 W.LN'); const LN = new Function('return ' + m[1])(); for (const k in LN) LN[k][1].forEach(w => ALL.add(w[0])); }
+{ const src = fs.readFileSync(path.join(__dirname, 'nm.js'), 'utf8'), m = /W\.NM = (\{[\s\S]*?\n  \});/.exec(src); if (!m) throw new Error('找不到大招的名字 W.NM'); const NM = new Function('return ' + m[1])(); for (const k in NM) { NM[k].t.forEach(w => ALL.add(w[0])); if (NM[k].j) ALL.add(NM[k].t.map(w => w[0]).join('')); } }
+ALL.forEach(w => { if (/^[.?!]$|^K\.O\.$/.test(w)) return; const m = GM.mask(w); if (/x/.test(m)) GY[w.replace(/[.,?!]/g, '').toLowerCase()] = m.slice(0, w.replace(/[.,?!]/g, '').length); });
+if (GM.miss.size) { console.log('❌ 沒有發音資料（寫進 _gy.js 的 GX）：', [...GM.miss].join('｜')); process.exit(1); }
+fs.writeFileSync(path.join(__dirname, 'bank.js'), '/* 自動產生：node world1/_build.js（不要手改）*/\nwindow.W1BANK=' + JSON.stringify(OUT) + ';\nwindow.W1WA=' + JSON.stringify(WA) + ';\nwindow.W1GY=' + JSON.stringify(GY) + ';\nwindow.W1PIV=' + fs.readFileSync(path.join(RT, 'vs/a3/o/w1_piv.json'), 'utf8').trim() + ';\n'); console.log('✅ bank.js', Object.keys(WA).length, '個字');

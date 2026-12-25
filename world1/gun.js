@@ -37,7 +37,7 @@
   };
   /* 槍口在世界的哪裡 */
   MP.muz = function (o) { var me = this; o = o || V(); me.gg.updateWorldMatrix(true, false); return o.set(me.gh ? me.gh.mz[0] : 1.04, .172, 0).applyMatrix4(me.gg.matrixWorld); };
-  function gunOn(g) { var m = g.hero.mc; return (g.mcn || (g.rd && g.rd.k === 'mech')) && m && m.on && m.hv === 0 && m.wpn === 'gun' && m.gg && m.gm ? m : null; }
+  W.gunOn = gunOn; function gunOn(g) { var m = g.hero.mc; return (g.mcn || (g.rd && g.rd.k === 'mech')) && m && m.on && m.hv === 0 && m.wpn === 'gun' && m.gg && m.gm ? m : null; }
 
   /* 點字、點小怪 ＝ 舉槍 ➜ 一道光打過去 */
   var DS0 = P.dash; P.dash = function (tx, ty, f) {
