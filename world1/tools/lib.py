@@ -4,7 +4,7 @@ import bpy, math, os, sys, random, time, logging
 logging.disable(logging.INFO)
 import numpy as np
 from mathutils import Vector, Matrix, Euler
-ENV = os.environ.get('W1ENV', '/tmp/claude-0/s/371507992290/scratchpad/env')   # 下載的素材、暫存的圖都放這裡
+ENV = os.environ.get('W1ENV', '/tmp/w1env')   # 下載的素材、暫存的圖都放這裡
 PH = ENV + '/ph/'
 SUN = Vector((-.60, -.46, .66)).normalized()      # 指向太陽（跟遊戲的主光一樣）
 

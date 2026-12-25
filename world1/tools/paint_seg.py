@@ -1,9 +1,9 @@
 # world1/tools/paint_seg.py — 把一張「畫」切開的小工具：圈東西（SAM2）、柔邊（ViTMatte）、補背後（LaMa）。座標一律用「原圖的像素」（1x）；圖用放大 4 倍的那一張
 # 模型（只是工具，不放進網站）：onnx-community/sam2.1-hiera-base-plus-ONNX、Xenova/vitmatte-small-composition-1k、Carve/LaMa-ONNX（都是 Apache-2.0）➜ $W1ENV/m/
 import os, numpy as np, cv2, onnxruntime as ort
-ENV = os.environ.get('W1ENV', '/tmp/claude-0/s/371507992290/scratchpad/env'); TH = int(os.environ.get('TH', '2'))
+ENV = os.environ.get('W1ENV', '/tmp/w1env'); TH = int(os.environ.get('TH', '2'))
 def sess(f):
-    o = ort.SessionOptions(); o.intra_op_num_threads = TH; o.inter_op_num_threads = 1; o.log_severity_level = 3; return ort.InferenceSession(ENV + '/m/' + f, o, providers=['CPUExecutionProvider'])
+    o = ort.SessionOptions(); o.intra_op_num_threads = TH; o.inter_op_num_threads = 1; o.log_severity_level = 3; o.enable_cpu_mem_arena = f[:3] == 'vit'; return ort.InferenceSession(ENV + '/m/' + f, o, providers=['CPUExecutionProvider'])
 S = {}
 def M(k):
     if k not in S: S[k] = sess({'enc': 'sam/enc.onnx', 'dec': 'sam/dec.onnx', 'vit': 'vit/model.onnx', 'lama': 'lama/lama_fp32.onnx'}[k])

@@ -1,7 +1,7 @@
 # world1/tools/paint_style.py — 把東西「重畫」成老師那張畫的樣子（同一個畫家的感覺）
 #   kuwa 大筆觸（邊邊清楚、裡面變成一塊一塊的色塊）、tone 顏色換成畫裡的顏色、ink 深色細描線、up 放大 4 倍（Real-ESRGAN anime，跟老師的畫用同一個；BSD-3，只是工具）
 import os, sys, numpy as np, cv2
-ENV = os.environ.get('W1ENV', '/tmp/claude-0/s/371507992290/scratchpad/env'); UPM = os.environ.get('W1UP', '/tmp/claude-0/s/371507992290/scratchpad/ml/up.onnx'); _S = {}
+ENV = os.environ.get('W1ENV', '/tmp/w1env'); UPM = os.environ.get('W1UP', ENV + '/m/up.onnx'); _S = {}
 def up(im, T=192, P=12):
     """RGB 0～1 ➜ 4 倍大"""
     import onnxruntime as ort
