@@ -116,7 +116,7 @@
     me.kill = function () { h.e.S.remove(g); me.gs.forEach(function (o) { h.e.S.remove(o); }); };
   };
   /* ===== 主角 ===== st：idle run jump spin fall glide dash slash land ride win hurt；ph 跑步的一圈、sk 揮劍揮到哪裡 0～1、cn 第幾招 */
-  var BL = { idle: 0, run: 0, jump: 0, spin: 0, fall: 0, glide: 0, dash: 1, slash: 1, shoot: 1, land: 0, ride: 0, bike: 0, drive: 0, surf: 0, hang: 0, swim: 0, win: 1, hurt: 0, ft: 0 }, NG = { ride: 1, bike: 1, drive: 1, surf: 1, hang: 1, swim: 1 }, SPD = { dash: 30, slash: 34, shoot: 40, land: 24, spin: 22, hurt: 26, ft: 60 };
+  var BL = { idle: 0, run: 0, jump: 0, spin: 0, fall: 0, glide: 0, dash: 1, slash: 1, shoot: 1, land: 0, ride: 0, bike: 0, drive: 0, surf: 0, hang: 0, swim: 0, win: 1, hurt: 0, ft: 0 }, NG = { ride: 1, bike: 1, drive: 1, surf: 1, hang: 1, swim: 1, ft: 1 }, SPD = { dash: 30, slash: 34, shoot: 40, land: 24, spin: 22, hurt: 26, ft: 60 };
   W.Hero = function (e, o) {
     o = o || {}; var h = this; h.e = e; h.root = new T.Group(); e.S.add(h.root); h.x = h.y = h.z = 0; h.yaw = 1.25; h.ph = 0; h.rk = 1; h.sk = 1; h.cn = 0; h.t = 0; h.ts = 0; h.st = 'idle'; h.w = { idle: 1 }; h.tw = {}; h.sq = 0; h.roll = 0; h.pit = 0; h.look = 0; h.fl = 0; h.gr = 0; h.J = {}; h.fx = {}; h.bl = 0;
     h.who = W.WHO[o.who] ? o.who : 'b24'; h.K = W.WHO[h.who]; h.root.visible = false; h.tr = new Trail(e, h.K.fx, '#ffffff', 18); h.wear(h.who);
