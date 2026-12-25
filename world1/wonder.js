@@ -94,7 +94,7 @@
   };
   var PAY0 = P.pay; P.pay = function (n) { return PAY0.call(this, n * (this.el ? 2 : 1)); };
   /* 左邊：現在有哪些能力、還剩多久 */
-  P.pwUI = function () { var g = this, d = g.H.pw, L = [], k; if (g.el) L.push([W.WP[g.el.k].n + ' ✕2', 1]); if (g.wgk) L.push([W.FW[g.wgk].n, 1]); if (g.shd) L.push(['時光護盾', 1]); if (g.gi > 0) L.push(['巨人', g.gi / g.gin]); k = L.map(function (q) { return q[0]; }).join('|'); if (!d) d = g.H.pw = el(g.ui, 'pw', ''); if (d.k !== k) { d.k = k; d.innerHTML = L.map(function (q) { return '<div>' + q[0] + '<u></u></div>'; }).join(''); } L.forEach(function (q, i) { d.children[i].lastChild.style.width = (q[1] * 100).toFixed(1) + '%'; }); };
+  P.pwUI = function () { var g = this, d = g.H.pw, L = [], k; if (g.el) L.push([W.WP[g.el.k].n + ' ✕2', 1]); if (g.wgk) L.push([W.FW[g.wgk].n, 1]); if (g.shd) L.push(['時光護盾', 1]); if (g.gi > 0) L.push([g.mcn ? '英雄機甲' : '巨人', g.gi / g.gin]); k = L.map(function (q) { return q[0]; }).join('|'); if (!d) d = g.H.pw = el(g.ui, 'pw', ''); if (d.k !== k) { d.k = k; d.innerHTML = L.map(function (q) { return '<div>' + q[0] + '<u></u></div>'; }).join(''); } L.forEach(function (q, i) { d.children[i].lastChild.style.width = (q[1] * 100).toFixed(1) + '%'; }); };
 
   /* ===== 小怪：3 秒內連續打倒 ➜ 連擊；第 3 隻 ＝ 大招（畫面上全部打倒）===== */
   var FD0 = W.Foe.prototype.die; W.Foe.prototype.die = function (b) {

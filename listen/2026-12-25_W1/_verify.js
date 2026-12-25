@@ -1,10 +1,11 @@
-/* node listen/2026-12-25_W1/_verify.js [VP=0～3] [ONLY=touch,sky,how,up,end,gen,bot] [G=3 或 4] [BOT=3,4] [SHOW=1] — 《World One》試玩頁量測（2026-12-26 照新玩法重寫）
+/* node listen/2026-12-25_W1/_verify.js [VP=0～3] [ONLY=touch,sky,ride,life,mech,how,up,end,gen,bot] [G=3 或 4] [BOT=3,4] [SHOW=1] — 《World One》試玩頁量測（2026-12-26 照新玩法重寫）
    touch ① 四種螢幕都打得開、沒有錯誤 ② 真的用手指按：跑、跳、滑翔、暫停 ③ 點錯字 ➜ 掉進神祕地宮、少 1 格血 ➜ 排對 ➜ 坐交通工具 ➜ 飛 ➜ 降落在新的路上 ④ 每一題的字不會跑出畫面、不疊、夠大、不蓋到句子
    sky   四種飛法 ✕ 每一種交通工具：手指拖到哪裡就飛到哪裡、題目的字都在畫面裡、點對了會降落
    how   操作的秒懂動畫：第一次不能跳過、手指真的點在按鈕和對的字上、暫停／慢速／再播一次、看完才開始；第二次可以跳過
    up    空翻翻到一半時間到、按從頭開始 ➜ 主角都要站好（老師 2026-12-25：回到首頁頭下腳上）
    end   結束頁：第一次沒排對的句子全部列出來、每一句聽兩次才解鎖、下一局先出這幾句
    gen   排 400 段路：島不疊、空隙跳得過、橋對得起來；21 個地方的圖和設定都在；抽籤一輪以內不會重複
+   life  突然出現的生物：鯨魚、魟魚、錦鯉、水母會出來、看題目以前會走、不會留在畫面裡；踩水母會彈高
    bot   電腦自己玩一整局 5 分鐘（三、四年級，兩成點錯）：不卡住、沒有錯誤、每一次的路和地方都不同 */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright'), fs = require('fs'), path = require('path');
 const VPS = [[1024, 768], [820, 1180], [1180, 820], [1920, 1080]]; let ok = 0, bad = []; const GR = i => +process.env.G || (i % 2 ? 4 : 3), ON = k => !process.env.ONLY || process.env.ONLY.split(',').indexOf(k) >= 0, VL = process.env.VP === undefined ? [0, 1, 2, 3] : process.env.VP.split(',').map(Number);
@@ -29,8 +30,8 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
       W.L.forEach(q => { T(q.r[0] >= 0 && q.r[2] <= w && q.r[1] >= (W.sq ? W.sq[3] : 0) - 2 && q.r[3] <= h, N + '字超出畫面或蓋到句子：' + q.w + ' ' + q.r.map(Math.round)); T(q.fs >= 36 && q.r[3] - q.r[1] >= 56, N + '字太小 ' + q.w); }); const ov = W.L.filter((a, x) => W.L.some((c, y) => x < y && a.r[0] < c.r[2] - 6 && c.r[0] < a.r[2] - 6 && a.r[1] < c.r[3] - 6 && c.r[1] < a.r[3] - 6)); T(!ov.length, N + '字疊在一起 ' + ov.map(q => q.w)); return W; };
     /* 用手指照順序點完這一題 */
     o.solve = async N => { const n0 = (await o.st()).ok; for (let k = 0; k < 40; k++) { const W = await o.words(); if ((await o.st()).ok > n0) break; const q = W.s && W.L.filter(q => q.good && q.on === 1)[0]; if (!q) { await o.run(12); continue; } await o.tap((q.r[0] + q.r[2]) / 2, (q.r[1] + q.r[3]) / 2); await o.run(22); } T((await o.st()).ok === n0 + 1, N + '照順序點完 ➜ 句子完成'); };
-    o.end = async N => { T(!er.length, N + '網頁有錯：' + er.slice(0, 3).join('｜')); await cx.close(); };
-    await p.addInitScript(() => { try { localStorage.w1_seen = '1'; } catch (e) { } }); await p.goto(base + '?man=1&dpr=.5&q=1&how=0&g=' + GR(i) + (q || '')); await p.waitForFunction('window.ready', null, { timeout: 120000 }); await p.waitForTimeout(900); await p.evaluate(slow => { W1.mute = 1; /* 量測跑得比真的時間快 ➜ 唸句子的時間也縮短（結束頁除外）*/ if (!slow) W1.say = (a, cb) => { if (cb) setTimeout(cb, 60); }; }, noerr === 'say'); return o;
+    o.end = async N => { const ov = await p.evaluate(() => !window.__fn || !window.G ? [] : __fn.filter(q => typeof (q[0] ? G : G.e)[q[1]] !== 'function').map(q => q[1])).catch(() => []); T(!ov.length, N + '遊戲的功能被蓋掉了：' + ov); /* 2026-12-26 機甲把 g.e.shake 蓋成數字 ➜ 後面排好一句就當掉 */ T(!er.length, N + '網頁有錯：' + er.slice(0, 3).join('｜')); await cx.close(); };
+    await p.addInitScript(() => { try { localStorage.w1_seen = '1'; } catch (e) { } }); await p.goto(base + '?man=1&dpr=.5&q=1&how=0&g=' + GR(i) + (q || '')); await p.waitForFunction('window.ready', null, { timeout: 120000 }); await p.waitForTimeout(900); await p.evaluate(slow => { window.__fn = []; [G.e, G].forEach((o, i) => { for (const k in o) if (typeof o[k] === 'function' && k !== 'onTick') __fn.push([i, k]); }); W1.mute = 1; /* 量測跑得比真的時間快 ➜ 唸句子的時間也縮短（結束頁除外）*/ if (!slow) W1.say = (a, cb) => { if (cb) setTimeout(cb, 60); }; }, noerr === 'say'); return o;
   };
   const Q0 = 'G.cur&&!G.cur.done&&G.H.sq&&G.words.length&&G.p.st==="play"&&G.words.every(function(q){return G.t>q.t0+.6})';
   const WR = async (o, N) => { const W = await o.words(), q = W.L.filter(q => !q.good)[0], hp = (await o.st()).hp; if (!q) return T(0, N + '沒有錯的字可以點'); await o.tap((q.r[0] + q.r[2]) / 2, (q.r[1] + q.r[3]) / 2); T(!(await o.ev(() => document.querySelectorAll('.sl.ok').length)), N + '點錯，格子裡沒有字'); const t = await o.until('G.vk', 4); T(t >= 0, N + '點錯 ➜ 掉進神祕地宮'); T((await o.st()).hp === hp - 1, N + '點錯少 1 格血 ' + hp + '➜' + (await o.st()).hp); };
@@ -40,7 +41,7 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
     T(await o.ev(() => String(G.o.g)) === String(GR(i)), N + '年級不對'); T(!(await o.ev(() => (E3.fail || []).length)), N + '有模型或圖沒讀到');
     /* 封面 */
     const btn = await o.ev(() => [].map.call(document.querySelectorAll('.w1m button'), x => { const r = x.getBoundingClientRect(); return [x.textContent, r.left, r.top, r.right, r.bottom]; })), nh = await o.ev(() => W1.HEROES.length);
-    T(btn.length === 4 + (nh > 1 ? nh : 0), N + '封面按鈕 ＝ ' + btn.length); btn.forEach(r => T(r[1] >= 0 && r[2] >= 0 && r[3] <= w + 1 && r[4] <= h + 1 && r[3] - r[1] >= 56 && r[4] - r[2] >= 56, N + '封面按鈕超出或太小 ' + r)); T(btn.every((a, x) => btn.every((c, y) => x >= y || a[3] <= c[1] + 1 || c[3] <= a[1] + 1 || a[4] <= c[2] + 1 || c[4] <= a[2] + 1)), N + '封面按鈕疊在一起');
+    T(btn.length === 4 + (nh > 1 ? nh : 0), N + '封面按鈕 ＝ ' + btn.length); btn.forEach(r => T(r[1] >= 0 && r[2] >= 0 && r[3] <= w + 1 && r[4] <= h + 1 && r[3] - r[1] >= 56 && r[4] - r[2] >= 56, N + '封面按鈕超出或太小 ' + r)); T(btn.every((a, x) => btn.every((c, y) => x >= y || a[3] <= c[1] + 1 || c[3] <= a[1] + 1 || a[4] <= c[2] + 1 || c[4] <= a[2] + 1)), N + '封面按鈕疊在一起'); await o.run(30); T(await o.ev(() => [G.H.pad, G.H.j, G.H.pz, G.H.co].every(q => getComputedStyle(q).display === 'none')), N + '封面後面露出方向鍵或跳的按鈕');
     const go = btn.filter(q => /開始/.test(q[0]))[0]; await o.tap((go[1] + go[3]) / 2, (go[2] + go[4]) / 2); await p.waitForTimeout(150); const t0 = await o.until('G.p.st==="play"&&G.p.on&&G.H.pz.style.display!=="none"', 8); let s = await o.st(), s2; T(t0 >= 0 && t0 < 6, N + '按開始 6 秒以內可以玩 ' + t0 + ' ' + s.st); await o.run(20);
     const kb = await o.ev(() => [G.H.l, G.H.r, G.H.j].map(x => { const r = x.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.right, r.bottom, r.left]; })); kb.forEach((r, k) => T(r[2] >= 84 && r[3] <= w && r[4] <= h && r[5] >= 0, N + '控制按鈕 ' + k + ' ' + r)); T(kb[1][3] < kb[2][5], N + '控制按鈕疊在一起');
     /* 暫停 ➜ 繼續玩 */
@@ -59,14 +60,59 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
 
   /* 四種飛法 ✕ 交通工具；一個螢幕量四種飛法，交通工具輪流 */
   if (ON('sky')) for (const i of VL) {
-    const RD = ['carpet', 'glide', 'board', 'bike', 'whale', 'lift', 'coin', 'bub', 'drag', 'wing', 'tower', 'mirror', 'door']; let k = 0;
+    const RS = process.env.RDS, RD = RS ? RS.split(',') : ['carpet', 'glide', 'board', 'bike', 'whale', 'lift', 'coin', 'bub', 'drag', 'wing', 'tower', 'mirror', 'door', 'car', 'jet', 'train', 'peg', 'swh', 'man', 'mech']; let k = 0;   /* RDS=car,jet ＝ 只量這幾種交通工具 */
     for (const M of ['fly', 'dive', 'star', 'eat']) {
-      const rd = RD[(i * 4 + k++) % RD.length], o = await open(i, '&auto=1&bot=0&fix=sm:' + M + ',ride:' + rd + ',vb:' + (k % 2 ? 'ice' : 'plain')), N = o.w + '×' + o.h + ' ' + M + '（' + rd + '）：'; await o.run(200);
+      const rd = RD[(i * (RS ? 1 : 4) + k++) % RD.length], o = await open(i, '&auto=1&bot=0&fix=sm:' + M + ',ride:' + rd + ',vb:' + (k % 2 ? 'ice' : 'plain')), N = o.w + '×' + o.h + ' ' + M + '（' + rd + '）：'; await o.run(200);
       await o.ev(() => { G.wrong ? G.wrong(.05) : 0; }); T(await o.until('G.vk&&' + Q0, 16) >= 0, N + '掉進地宮、題目出來 ' + JSON.stringify(await o.st())); await o.chk(N + '地宮：'); await o.ev(() => { const g = G; g.cur.i = g.cur.q.t.length - 1; }); await o.solve(N + '地宮：');
       T(await o.until('G.rd||G.trp||G.sky', 10) >= 0, N + '會離開地宮'); T(await o.until('G.sky', 30) >= 0, N + '會到奇幻的地方 ' + JSON.stringify(await o.st())); T((await o.st()).sky.split(' ')[1] === M, N + '飛法不對 ' + (await o.st()).sky); const wk = ['bow', 'ham', 'sun', 'ice', 'scy', 'spr'][(i * 4 + k + (M === 'fly' ? i ? 1 : -1 : 0)) % 6]; await o.p.evaluate(k => { G.arm(k); }, wk);
       /* 手指按在上面 ➜ 往上飛；按在下面 ➜ 往下飛 */
       if (M !== 'eat') { await o.run(40); await o.tch('touchStart', [[o.w * .62, o.h * .30]]); await o.run(50); const y1 = await o.ev(() => G.e.scr(new THREE.Vector3(G.p.x, G.p.y + .8, G.p.z || 0), 0).y); await o.tch('touchMove', [[o.w * .62, o.h * .74]]); await o.run(50); const y2 = await o.ev(() => G.e.scr(new THREE.Vector3(G.p.x, G.p.y + .8, G.p.z || 0), 0).y); await o.tch('touchEnd', []); T(y2 > y1 + o.h * .12, N + '手指往下拖，主角跟著往下飛 ' + Math.round(y1) + '➜' + Math.round(y2)); }
       T(await o.until('G.sky&&' + Q0, 24) >= 0, N + '題目會出來 ' + JSON.stringify(await o.st())); await o.chk(N); await o.solve(N); const n = (await o.st()).sky.split(' ')[0]; T(await o.until('!G.sky&&!G.trp&&G.p.st==="play"&&G.p.on', 40) >= 0, N + '降落 ' + JSON.stringify(await o.st())); T(await o.p.evaluate(n => G.O.z.pic === n, n), N + '落地的背景不對'); await o.end(N);
+    }
+  }
+
+  /* 每一種交通工具連續出現三次：第二、三次檔案已經下載好，程式走的順序不一樣（2026-12-26 超跑第二次出現當掉，就是這裡沒量到）*/
+  if (ON('ride')) for (const i of VL.slice(0, 1)) {
+    const o = await open(i, '&auto=1&bot=0&gen=0'), N = '交通工具 '; await o.run(60); const ks = await o.ev(() => Object.keys(W1.RD)); T(ks.length >= 17, N + '只有 ' + ks.length + ' 種');
+    for (const k of ks) for (const n of [1, 2, 3]) {
+      const e = await o.p.evaluate(async ([k, n]) => { const g = G, er = []; g.stop = 1; try { const c0 = g.e.S.children.length, r = g.ride(k); for (let i = 0; i < 40; i++) { g.rideUp(1 / 60, g.p.x, g.p.y + 2, 0, 0); if (i === 20) g.rideView(1); if (i % 10 === 0) await new Promise(q => setTimeout(q, n === 1 ? 60 : 0)); } let m = 0; r.G.traverse(q => { if (q.isMesh || q.isSkinnedMesh) m++; }); if (!m && ['door', 'drag', 'wing', 'mech'].indexOf(k) < 0) er.push('看不到東西'); /* 這四種不是另外做一台：門、光龍、翅膀、機甲 */ g.draw(.016); g.rideOff(); if (n === 3 && g.e.S.children.length > c0) er.push('收不乾淨 ' + c0 + '➜' + g.e.S.children.length); } catch (e) { er.push(e.message); } g.stop = 0; return er.join('｜'); }, [k, n]);
+      T(!e, N + k + ' 第 ' + n + ' 次：' + e);
+    }
+    await o.end(N);
+  }
+
+  /* 突然出現的生物：天上四種（鯨魚、魟魚、錦鯉、水母）、地上三種新驚奇 */
+  if (ON('life')) for (const i of VL) {
+    const MS = ['fly', 'dive', 'star', 'eat'], KS = ['whale', 'manta', 'koi', 'jelly']; let k = 0;
+    for (const K of KS) {
+      const M = MS[(i + k++) % 4], sp = ['sea', 'gala', 'cloud', 'moon', 'gard', 'auro'][(i + k) % 6], o = await open(i, '&auto=1&bot=0&fix=sm:' + M + ',sp:' + sp + ',vis:' + K + ',vis2:' + (K === 'koi' ? 'jelly%231' : 'koi%230')), N = o.w + '×' + o.h + ' 天上 ' + K + '（' + M + '）：'; await o.run(200);
+      T(await o.until('G.skp&&G.skp.ok', 20) >= 0, N + '畫沒有下載'); await o.ev(() => { G.segs = []; G.foes = []; G.ride('carpet'); G.skyIn('carpet', { n: 1 }); }); T(await o.until('G.sky&&G.sky.lf&&G.sky.lf.length', 5) >= 0, N + '沒有出來');
+      let mx = 0, bad = ''; for (let q = 0; q < 6; q++) { await o.run(30); const r = await o.ev(() => { G.e.R.info.autoReset = false; G.e.R.info.reset(); G.draw(.016); const c = G.e.R.info.render.calls; G.e.R.info.autoReset = true; return [c, W1.LIFE.n, !!(G.cur && !G.cur.done)]; }); mx = Math.max(mx, r[0]); } T(mx <= 150, N + '畫 ' + mx + ' 次');
+      T(await o.until('G.sky&&' + Q0, 24) >= 0, N + '題目沒有出來 ' + JSON.stringify(await o.st())); await o.run(150); T(await o.ev(() => !G.sky.lf || !G.sky.lf.length), N + '看題目的時候牠們應該走了'); await o.chk(N); await o.solve(N); T(await o.until('!G.sky&&!G.trp&&G.p.st==="play"&&G.p.on', 40) >= 0, N + '降落 ' + JSON.stringify(await o.st())); T(await o.ev(() => W1.LIFE.n === 0 || !!G.sp), N + '離開以後還留在畫面裡 ' + await o.ev(() => W1.LIFE.n)); await o.end(N);
+    }
+    for (const K of ['whale', 'koi', 'jelly']) {
+      const o = await open(i, '&auto=1&bot=0&sup=' + K), N = o.w + '×' + o.h + ' 地上 ' + K + '：'; await o.run(200); const c0 = await o.p.evaluate(K => { const s = G.segs[0]; G.foes = []; G.p.x = s.a + 1; G.p.y = G.O.top(G.p.x); G.p.on = 1; G.p.vx = 0; G.p.vy = 0; G.cam.x = G.p.x; G.cam.y = G.p.y; s.on = 1; G.supGo(K, s); return G.coin; }, K);
+      await o.run(75); T(await o.p.evaluate(K => !!G.sp && G.sp.k === K && W1.LIFE.n > 0, K), N + '沒有出來 ' + JSON.stringify(await o.st()));
+      if (K === 'koi') { await o.run(200); T(await o.ev(() => G.coin) > c0, N + '碰到錦鯉沒有加星幣'); }
+      if (K === 'jelly') { const y = await o.ev(() => { const f = G.sp.S.L.filter(f => !f.off)[0]; if (!f) return 'x'; const t = f.y + f.s * .62; G.p.x = f.x; G.p.y = t + 1; G.p.vy = -2; G.p.on = 0; G.p.st = 'play'; G.cam.x = f.x; window.my = -99; const s0 = G.step; G.step = function (d) { s0.call(G, d); window.my = Math.max(window.my, G.p.y); }; return t; }); await o.run(60); const m = await o.ev(() => window.my); T(y !== 'x' && m > y + 2.6, N + '踩水母沒有彈起來 ' + y + '➜' + m); }
+      T(await o.until('!G.sp||G.sp.k!=="' + K + '"', 14) >= 0, N + '沒有結束'); T(await o.ev(() => !G.sp ? W1.LIFE.n === 0 : true), N + '結束以後還留在畫面裡'); await o.end(N);
+    }
+  }
+
+  /* 英雄機甲（光槍、劍）、星砲：地上變身；打石巨神三種打法；點錯一樣掉進地宮、扣一格血 */
+  if (ON('mech')) for (const i of VL) {
+    const pre = async o => { await o.ev(() => { ['mecha', 'rifle', 'cannon', 'titan'].forEach(n => W1.prop(n, () => { window['m_' + n] = 1; })); }); await o.p.waitForFunction('window.m_mecha&&window.m_rifle&&window.m_cannon&&window.m_titan', null, { timeout: 60000 }); }, calls = o => o.ev(() => { G.e.R.info.autoReset = false; G.e.R.info.reset(); G.draw(.016); const c = [G.e.R.info.render.calls, G.e.R.info.render.triangles]; G.e.R.info.autoReset = true; return c; });
+    const me = o => o.ev(() => { const h = G.hero, m = h.mc, c = o => { while (o) { if (!o.visible) return 0; o = o.parent; } return 1; }, up = (o, r) => { while (o) { if (o === r) return 1; o = o.parent; } return 0; }; return { hv: m ? m.hv : 1, see: m && m.G ? c(m.G) && m.G.visible : 0, body: h.rig.O.every(o => o.visible), hide: h.rig.O.every(o => !o.visible), sw: up(h.J.sw, h.rig.r || h.root) && !up(h.J.sw, m && m.G), gun: m && m.gg ? c(m.gg) : 0, big: h.big || 1, fly: h.mfly || 0, mcn: !!G.mcn, can: G.cnn ? G.cnn.G.visible : false, on: G.cnn ? G.cnn.on : 0, beam: ['gbm', 'cbm'].some(k => G[k] && G[k].o.visible), z: G.p.z || 0 }; });
+    { const o = await open(i, '&auto=1&bot=0'), N = o.w + '×' + o.h + ' 地上變身機甲'; await o.run(200); await pre(o); let a, b;
+      for (const wp of ['gun', 'sword']) { const M = N + '（' + wp + '）：'; await o.p.evaluate(wp => { const s = G.segs[0]; G.forceM = wp; G.foes = []; G.p.x = s.a + 1; G.p.y = G.O.top(G.p.x); G.p.on = 1; G.p.st = 'play'; G.p.vx = G.p.vy = 0; G.p.safe = [G.p.x, G.p.y]; G.cam.x = G.p.x; G.cam.y = G.p.y; s.on = 1; G.supGo('mech', s); }, wp);
+        await o.run(110); a = await me(o); T(a.hv === 0 && a.see && a.hide, M + '沒有變成機甲 ' + JSON.stringify(a)); b = await calls(o); T(b[0] <= 150 && b[1] < 480000, M + '畫太多 ' + b); await o.ev(() => { G.in.r = 1; }); await o.run(40); a = await me(o); T(!!a.gun === (wp === 'gun'), M + '手上的武器不對 ' + JSON.stringify(a)); await o.ev(() => { G.in.jb = .2; G.in.j = 1; }); await o.run(20); await o.ev(() => { G.in.j = 0; G.in.r = 0; }); await o.run(50);
+        const n = await o.ev(() => { window.dn = 0; G.p.st = 'play'; return G.dash(G.p.x + 4, G.p.y + 3.4, () => { window.dn = 1; }); }); await o.run(40); T(n && await o.ev(() => window.dn === 1 && G.p.st === 'play'), M + '出招沒有打到 ' + n); T(await o.until('!G.sp', 16) >= 0, M + '沒有結束'); await o.run(60); a = await me(o); T(a.hv === 1 && !a.see && a.body && a.sw && a.big <= 1.01 && !a.beam && !a.mcn, M + '沒有變回主角 ' + JSON.stringify(a)); await o.ev(() => { G.segs[0].on = 0; }); }
+      await o.end(N); }
+    for (const B of ['mech', 'cannon', 'solo']) {
+      const o = await open(i, '&auto=1&bot=0'), wp = B === 'mech' && i % 2 ? 'sword' : 'gun', N = o.w + '×' + o.h + ' 石巨神（' + B + (B === 'mech' ? '、' + wp : '') + '）：'; await o.run(200); await pre(o); const go = () => o.p.evaluate(([B, wp]) => { G.forceB = B; G.forceM = wp; const s = G.st.filter(s => s.bk && !s.done && !s.on)[0]; if (!s) return 0; G.segs = []; G.foes.forEach(f => { f.on = 0; f.G.visible = false; }); G.p.x = s.x - 1; G.p.y = G.O.top(s.x - 1); G.p.on = 1; G.p.st = 'play'; G.p.vx = G.p.vy = 0; G.p.safe = [G.p.x, G.p.y]; G.cam.x = G.p.x; G.cam.y = G.p.y; return 1; }, [B, wp]);
+      T(await go(), N + '找不到石巨神'); T(await o.until(Q0, 12) >= 0, N + '題目沒有出來'); await o.run(70); let a = await me(o), b = await calls(o); T(b[0] <= 150 && b[1] < 480000, N + '畫太多 ' + b); T(B === 'mech' ? a.hv === 0 && a.see : a.hv === 1 && a.body, N + '主角的樣子不對 ' + JSON.stringify(a)); T(a.can === (B === 'cannon'), N + '星砲 ' + JSON.stringify(a)); await o.chk(N); await o.solve(N);
+      T(await o.until('G.cur===null||G.cur.done', 6) >= 0 && await o.until('G.p.st==="play"&&G.p.on', 10) >= 0, N + '打完以後不能走 ' + JSON.stringify(await o.st())); await o.run(60 * 9); a = await me(o); T(a.hv === 1 && !a.see && a.body && a.sw && !a.can && !a.beam && a.z === 0, N + '打完以後沒有收乾淨 ' + JSON.stringify(a)); await o.end(N);
+      if (B !== 'solo') { const o = await open(i, '&auto=1&bot=0'), M = N + '點錯：'; await o.run(200); await pre(o); await o.p.evaluate(([B, wp]) => { G.forceB = B; G.forceM = wp; const s = G.st.filter(s => s.bk && !s.done && !s.on)[0]; G.segs = []; G.foes.forEach(f => { f.on = 0; f.G.visible = false; }); G.p.x = s.x - 1; G.p.y = G.O.top(s.x - 1); G.p.on = 1; G.p.st = 'play'; G.p.safe = [G.p.x, G.p.y]; G.cam.x = G.p.x; G.cam.y = G.p.y; }, [B, wp]); T(await o.until(Q0, 12) >= 0, M + '題目沒有出來'); await o.run(70); await WR(o, M); T(await o.until('G.vk&&' + Q0, 16) >= 0, M + '地宮沒有題目'); a = await me(o); T(a.hv === 1 && !a.see && a.body && !a.can && !a.beam, M + '地宮裡主角的樣子不對 ' + JSON.stringify(a)); await o.chk(M + '地宮：'); await o.end(M); }
     }
   }
 

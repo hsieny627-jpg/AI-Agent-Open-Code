@@ -12,7 +12,7 @@
   var PR = {}; W.prop = function (n, cb) {
     var c = PR[n]; if (c) { if (c.ok) cb(c); else c.w.push(cb); return; } c = PR[n] = { w: [cb], t: {} }; var k = 3, H = W.HDIR, fin = function () { if (--k) return; c.ok = 1; c.w.forEach(function (f) { f(c); }); c.w = []; };
     ['c', 'm'].forEach(function (q) { pic(H + n + q + '.webp', function (t) { t.flipY = false; c.t[q] = t; fin(); }); });
-    getb(H + n + '.bin', function (b) { var q = head(b), h = q.h, a = q.o, m = h.n, g = new T.BufferGeometry(), u = new Uint16Array(b.slice(a, a + m * 6)), P = new Float32Array(m * 3), i; for (i = 0; i < m * 3; i++) P[i] = h.lo[i % 3] + u[i] / 65535 * h.sz[i % 3]; a += m * 6; g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(b.slice(a, a + m * 4)), 2, true)); a += m * 4; g.setAttribute('normal', new T.BufferAttribute(new Int8Array(b.slice(a, a + m * 4)), 4, true)); a += m * 4; g.setIndex(new T.BufferAttribute(new Uint16Array(b.slice(a, a + h.t * 6)), 1)); g.setAttribute('aX', new T.BufferAttribute(new Uint8Array(m * 2), 2, true)); c.g = g; c.h = h; fin(); });
+    getb(H + n + '.bin', function (b) { var q = head(b), h = q.h, a = q.o, m = h.n, g = new T.BufferGeometry(), u = new Uint16Array(b.slice(a, a + m * 6)), P = new Float32Array(m * 3), i; for (i = 0; i < m * 3; i++) P[i] = h.lo[i % 3] + u[i] / 65535 * h.sz[i % 3]; a += m * 6; g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(b.slice(a, a + m * 4)), 2, true)); a += m * 4; g.setAttribute('normal', new T.BufferAttribute(new Int8Array(b.slice(a, a + m * 4)), 4, true)); a += m * 4; g.setIndex(new T.BufferAttribute(new Uint16Array(b.slice(a, a + h.t * 6)), 1)); g.setAttribute('aX', new T.BufferAttribute(new Uint8Array(m * 2), 2, true)); if (h.bones) { a += h.t * 6; g.setAttribute('skinIndex', new T.BufferAttribute(new Uint8Array(b.slice(a, a + m * 4)), 4)); a += m * 4; g.setAttribute('skinWeight', new T.BufferAttribute(new Uint8Array(b.slice(a, a + m * 4)), 4, true)); } c.g = g; c.h = h; fin(); });
   };
   /* 立體的東西放進場景：一塊一塊（會動的）各自一組；回傳 Group，.pt ＝ {名字: Group}，.em ＝ 發光強度，.ht ＝ 打到變亮 */
   W.PK = { gold: { rim: '#ffe2b0' }, dark: { rim: '#c9a0ff' }, blue: { rim: '#9fe6ff' } };
@@ -33,6 +33,12 @@
     }
     L.forEach(function (z) { var b = new T.Bone(), c = z[1].p; b.position.set(c[0], c[1], c[2]); G.add(b); B.push(b); G.pt[z[0]] = b; }); G.bn = B.slice(); while (B.length % 4) { var d = new T.Bone(); G.add(d); B.push(d); } G.updateMatrixWorld(true); var sk = new T.Skeleton(B);
     [W.propMat(p, K, { em: G.em, ht: G.ht, hc: o.hc, ec: o.ec, side: T.FrontSide, br: o.br || '1.62' }), e.q > 1 ? W.propMat(p, K, { ol: 1 }) : null].forEach(function (x, n) { if (!x) return; var m = new T.SkinnedMesh(s, x); m.frustumCulled = false; m.castShadow = !n; G.add(m); m.bind(sk, new T.Matrix4()); }); return G;
+  };
+  /* 會彎的動物（world1/_cre.py：飛馬…）：真的骨頭，關節的皮會跟著彎。.bn ＝ {名字: 骨頭}，.b0 ＝ 每一根原來的位置 */
+  W.creMesh = function (e, p, K, o) {
+    o = o || {}; var G = new T.Group(), B = [], H = p.h.bones; G.em = { value: o.em === undefined ? 1.6 : o.em }; G.ht = { value: 0 }; G.bn = {}; G.h = p.h; H.forEach(function (z) { var b = new T.Bone(), a = z[1] < 0 ? [0, 0, 0, 0, 0] : H[z[1]]; b.position.set(z[2] - a[2], z[3] - a[3], z[4] - a[4]); (z[1] < 0 ? G : B[z[1]]).add(b); B.push(b); G.bn[z[0]] = b; });
+    while (B.length % 4) { var d = new T.Bone(); G.add(d); B.push(d); } G.updateMatrixWorld(true); var sk = new T.Skeleton(B);
+    [W.propMat(p, K, { em: G.em, ht: G.ht, hc: o.hc, ec: o.ec, side: T.FrontSide, br: o.br || '1.62' }), e.q > 1 && !o.nol ? W.propMat(p, K, { ol: 1 }) : null].forEach(function (x, n) { if (!x) return; var m = new T.SkinnedMesh(p.g, x); m.frustumCulled = false; m.castShadow = !n; G.add(m); m.bind(sk, new T.Matrix4()); }); return G;
   };
   W.flatN = function () { if (W._fn) return W._fn; var t = W._fn = new T.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); t.needsUpdate = true; return t; };
   /* 讀檔（同一個人只讀一次）*/
