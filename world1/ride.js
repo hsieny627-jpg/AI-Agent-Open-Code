@@ -30,7 +30,7 @@
   };
   /* ===== 機械鯨魚：尾巴上下擺、鰭划水、齒輪轉、圓頂發光 ===== */
   RD.whale = {
-    n: '機械鯨魚', lv: .66, sy: 0, ps: 'ride', vw: 'back', lk: 1.32, big: 1, mk: function (g) {
+    n: '機械鯨魚', hx: .6, lv: .66, sy: 0, ps: 'ride', vw: 'back', lk: 1.32, big: 1, mk: function (g) {
       var G = new T.Group(), D, A = load(g, 'whale', 'blue', 1.7, function (m, h) { [1, -1].forEach(function (k) { disc(m, '#48dcff', 0, .34, h.eye[0], h.eye[1], h.eye[2] * k + .06 * k); }); D = disc(m, '#ffd79a', 0, .95, h.dome[0], h.dome[1] + .12, .1); }), b = 0; G.add(A);
       return { G: G, view: function (v) { b = v; if (D) D.rotation.y = v ? -PI / 2 : 0; }, up: function (dt, t, p) {
         var m = A.m, q = Math.sin(t * 4.2), k = G.scale.x; if (!m) return; m.pt.tail.rotation.z = .10 + q * .30; m.pt.fl.rotation.x = .10 + Math.sin(t * 2.6) * .22; m.pt.fr.rotation.x = -.10 - Math.sin(t * 2.6) * .22; m.pt.fl.rotation.z = m.pt.fr.rotation.z = Math.sin(t * 2.6 + 1.2) * .16; m.pt.g1.rotation.z -= dt * 2.6; m.pt.g2.rotation.z += dt * 1.7; G.rotation.z = Math.cos(t * 4.2) * .022;

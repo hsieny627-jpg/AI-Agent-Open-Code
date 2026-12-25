@@ -86,7 +86,7 @@ def piece(a, m, box, rot=0, flip=0, er=5):  # box ＝ x, y, 寬, 高（那張圖
     if flip: a, m = a[:, ::-1].copy(), m[:, ::-1].copy()
     ys, xs = np.flatnonzero(m.any(1)), np.flatnonzero(m.any(0)); return a[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
 def jet():  # 星空戰機：座艙打開，主角坐在裡面；機翼尖端、引擎會發光
-    a, m = flood('n37.jpg'); s = piece(a, m, (98, 326, 1206, 393), 0, 1); f = piece(a, m, (1434, 278, 1163, 428)); b = piece(a, m, (96, 1199, 1171, 427)); t = piece(a, m, (1530, 882, 971, 1027), 1); L = 5.2; k = L / s[1].shape[1]; H = s[1].shape[0] * k; W_ = L * .905; w = start(1024, 1024); ox = 2.9; mw, mh = s[1].shape[1], s[1].shape[0]; print('  高', round(H, 2), '寬', round(W_, 2))
+    a, m = flood('n37.jpg'); s = piece(a, m, (98, 326, 1206, 393), 0, 1); f = piece(a, m, (1434, 278, 1163, 428)); b = piece(a, m, (96, 1199, 1171, 427)); t = piece(a, m, (1530, 882, 971, 1027), 1); L = 4.7; k = L / s[1].shape[1]; H = s[1].shape[0] * k; W_ = L * .905; w = start(1024, 1024); ox = 2.62; mw, mh = s[1].shape[1], s[1].shape[0]; print('  高', round(H, 2), '寬', round(W_, 2))
     # 座艙（旁邊那一張的座標 ＝ 1344 寬，左右翻以後）
     sx = lambda x: (mw - (x * 2 - 98)) * k; sy = lambda y: H - (y * 2 - 326) * k; X1, X0 = sx(150), sx(332); q = lambda P: np.array([[(mw - (x * 2 - 98)), y * 2 - 326] for x, y in P])
     can = inpoly(q([(147, 259), (150, 200), (335, 200), (336, 224), (322, 228), (250, 243), (185, 259)]), s[1].shape); tub = inpoly(q([(178, 262), (205, 205), (318, 205), (318, 262), (300, 282), (190, 282)]), s[1].shape); nx, ny, nz = [int(np.ceil(v / .022)) for v in (L, H, W_)]; S = lambda m_: sdf(m_, nx, ny, L / nx, H / ny)[::-1].T[:, :, None]; sc, st = S(can), S(tub)
@@ -97,5 +97,23 @@ def jet():  # 星空戰機：座艙打開，主角坐在裡面；機翼尖端、
     pipe([(b1 + .05, yb - .02, -.20), (b1 + .60, (ya + yb) / 2 + .06, -.265), (a1 - .10, ya + .03, -.20)], .016, au, 6, 14); pipe([(b1 + .05, yb - .02, .20), (b1 + .60, (ya + yb) / 2 + .06, .265), (a1 - .10, ya + .03, .20)], .016, au, 6, 14)
     for y, x, r in ((yb - .22, b1 + .24, .10), (yb - .04, b1 + .15, .10), (yb + .14, b1 + .10, .085)): pipe([(x, y, -.15), (x - .02, y, 0), (x, y, .15)], r, (48, 54, 78), 8, 6)
     w.fin('jet', lambda h, s_, v: cyan(h, s_, v) * sm(.24, .40, s_), 1.4, .12, (0, 0), (0, 0), 30, seat=[round(b1 + .52, 3), round(yb - .52, 3), 0], ex=[round(-ox + .10, 3), round(.342 * H, 3), round(.1 * W_, 3)], wt=[round(-ox + L * .19, 3), round(H * .345, 3), round(W_ * .49, 3)], nose=[round(L - ox, 3), round(H * .37, 3), 0])
+def boxv(f, b, flip=0, poly=None, er=0):  # 剪一塊（硬切）：其他連在一起的不要
+    a = ldr(f)[int(b[2] * K):int(b[3] * K), int(b[0] * K):int(b[1] * K)]; a = (a[:, ::-1] if flip else a).copy(); m = cut(a, 14); c, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m = cv2.drawContours(np.zeros_like(m), c, -1, 1, -1); m = m if not er else cv2.erode(m, ell(er)); ys, xs = np.flatnonzero(m.any(1)), np.flatnonzero(m.any(0)); return a[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
+def train():  # 星空列車：火車頭＋車廂（車廂一直重複）；下面是漂浮的光環
+    f = 'n14.jpg'; S_ = .0061; q = 2688 / 1900 / K; fx = lambda x: x * q; fy = lambda y: (y * 2688 / 1900 + 100) / K
+    # 火車頭
+    w = start(1024, 1024); b = (fx(70), fx(642), fy(140), fy(352)); s = boxv(f, b, 1); fr = boxv(f, (567, 976, 736, 1325)); L = s[1].shape[1] / K * S_; H = s[1].shape[0] / K * S_; W_ = 1.20; mw = s[1].shape[1] / K; X = lambda x: (mw - (fx(x) - b[0])) * S_; Y = lambda y: H - (fy(y) - b[2]) * S_; y_t = fy(148) - b[2]; ox = L * .42; print('  火車頭', round(L, 2), round(H, 2))
+    H0 = H; Y = lambda y: H0 - (y - 147) * q * S_ ; yc, R = Y(224), (Y(180) - Y(224)); Xc = X(499); yb = Y(262)
+    def cutf(A, B, C):
+        box = np.minimum(A - Xc - .02, B - yb); d = np.minimum(np.hypot((B - yc) * 1., C) - R * 1.06, np.maximum(np.abs(C) - .17, yc - B)); dn = np.maximum(np.minimum(A - X(200), 1), -1); return np.minimum(box, d)
+    hull(w, L, H, W_, s, fr, None, None, (-ox, 0, 0), .020, .05, 6500, cutf, (.80, 1, .42, 1), (1, 0, .95, .8), 8)
+    # 兩片翅膀（側面那一張的翅膀，往外伸）
+    wb = (fx(400), fx(572), fy(236), fy(300)); im = ldr(f)[int(wb[2] * K):int(wb[3] * K), int(wb[0] * K):int(wb[1] * K)][:, ::-1].copy(); P = lambda *z: np.array([[(fx(572) - fx(x)) * K, (fy(y) - wb[2]) * K] for x, y in z]); wm = inpoly(P((403, 262), (440, 238), (505, 238), (505, 262), (568, 288), (560, 295), (497, 295)), im.shape[:2]); i0 = len(w.M.T); cx = (fx(572) - fx(480)); cy = fy(252) - wb[2]
+    def fz(G): G = G.copy(); u = np.clip(G[..., 2] - .50, 0, None); G[..., 2] = .50 + u * 3.6; G[..., 1] += u * .55; G[..., 0] -= u * .9; return G
+    sub(w, None, (X(480) - ox, Y(262), .50), im, wm, cx, cy, S_, lambda o: o.put(o.rnd(o.m, 7 * K, 41, 2.2), o.m), 'y', .8, 16, 1.5, fx=lambda G: fz(np.stack([G[..., 0], G[..., 1], .50 + (.50 - G[..., 2]) * -1], -1)), rv=0); mir(w, i0)
+    w.S = 1; w.cx = w.gy = 0; w.fin('loco', lambda h, s_, v: np.maximum(cyan(h, s_, v), win(h, 2.7, 3.4, .2) * sm(.18, .34, s_) * sm(170, 225, v)), 1.35, .25, (0, 0), (0, 0), 32, L=round(L, 3), H=round(H, 3), x0=round(-ox, 3), x1=round(L - ox, 3), chim=[round(X(230) - ox, 3), round(H, 3), 0], hov=[round(X(497) - ox, 3), .04, 0], eye=[round(X(128) - ox, 3), round(Y(226), 3), 0])
+    # 車廂
+    w = start(1024, 512); b = (fx(646), fx(1019), fy(158), fy(348)); s = boxv(f, b, 1); bk = boxv(f, (1600, 2006, 736, 1325)); L = s[1].shape[1] / K * S_; H = s[1].shape[0] / K * S_; print('  車廂', round(L, 2), round(H, 2)); hull(w, L, H, 1.14, s, bk, None, bk, (-L / 2, 0, 0), .018, .05, 2600, None, (.95, 1, .5, .5), (1, 0, .9, .9), 6)
+    w.S = 1; w.cx = w.gy = 0; w.fin('wagon', lambda h, s_, v: np.maximum(cyan(h, s_, v), np.maximum(win(h, 2.7, 3.4, .2) * sm(.18, .34, s_) * sm(170, 225, v), win(h, .3, .85, .15) * sm(.28, .42, s_) * (1 - sm(.62, .74, s_)) * sm(190, 232, v))), 1.2, .25, (0, 0), (0, 0), 32, L=round(L, 3), H=round(H, 3), hov=[round(L * .27, 3), .03, 0])
 if __name__ == '__main__':
     for n in sys.argv[3:]: globals()[n]()

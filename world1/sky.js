@@ -141,6 +141,7 @@
   /* 主角跟著手指（或回到左邊）；交通工具在腳下 */
   function steer(g, z, dt, hx, hy, sp) {
     var p = g.p, h = g.hero, f = 1 - Math.exp(-dt * (sp || 5)), x0 = p.x, y0 = p.y, r = g.rd; if (p.st === 'dash') { p.look = undefined; g.dashUp(dt); if (r) g.rideUp(dt, p.x, p.y - r.q.sy, 0, 0); return; }
+    if (r && r.q.hx && !(z.fid !== undefined && z.dr) && !z.lv) hx += r.q.hx * (z.ph === 'f' ? 1 : .7);   /* 長的車子：主角往右一點，車尾才看得到 */
     p.x += (hx - p.x) * f; p.y += (hy - p.y) * f; var vy = (p.y - y0) / Math.max(dt, .001), vx = (p.x - x0) / Math.max(dt, .001); z.ti = (z.ti || 0) + (clamp(vy * 3.2, -24, 24) - (z.ti || 0)) * Math.min(1, dt * 8); h.pit = -z.ti * (r ? .55 : 1); h.fl *= Math.pow(.001, dt); p.vx = z.v + vx; p.vy = vy; p.dir = 1;
     p.sl = (p.sl || 0) - dt; if (p.sl > 0) p.look = undefined; if (r) { r.G.rotation.order = 'ZYX'; r.G.rotation.set(0, r.q.sd || 0, 0); g.rideUp(dt, p.x - (p.sl <= 0 && r.q.sx || 0), p.y - r.q.sy, 0, p.sl <= 0); r.G.rotation.y = r.q.sd || 0; r.G.rotation.z += z.ti * .8 * PI / 180 + (z.rl || 0); } if (p.sl > 0) { h.sk = 1 - p.sl / p.slm; h.set(h.wk === 'bow' ? 'shoot' : 'slash'); } else if (!r) h.set('glide'); h.air = 1;
   }
