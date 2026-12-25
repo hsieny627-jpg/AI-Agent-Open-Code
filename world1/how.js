@@ -34,6 +34,7 @@
     }
   };
 
+  W.Hand = Hand; W.howCss = css;
   /* o.skip ＝ 1：看過了，可以跳過 */
   W.how = function (g, o) {
     o = o || {}; css(); var H = g.H, p = g.p, I = g.in, R, cp, L, r, S, si, t, bk = {}, zi = W.ORDER[0], fin = 0, skip = o.skip || LS('how') === '1', M = function (k) { return '<i class="m' + (k === 'up' ? ' o' : '') + '">' + SV[k] + '</i>'; };
