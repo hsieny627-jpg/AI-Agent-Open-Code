@@ -9,7 +9,7 @@ from scipy import ndimage as nd
 from paint_gear import regear, hub_of, samp, D2
 ALL = ['bg', 'mask', 'sky', 'fill', 'gear', 'pack']; ZN = sys.argv[1] if len(sys.argv) > 1 else 'z1'; CF = importlib.import_module('paint_' + ZN); STEP = sys.argv[2:] or ALL
 # 設定檔一定要有 SRC SKY CANVAS HZ LAYERS，其他沒寫 ＝ 沒有那個東西（沒有雲海、沒有齒輪、沒有時鐘…）
-for k, v in dict(UP=4, CLOUD=[], FRONT=[], ANCHOR=[], STAMP=[], FEATHER=14, SPR={}, GEARS=[], HUB=None, ER={}, CLK=None, SEG=None, FLOW={}, SWAY={}, SIZE={}, Q=(90, 92), ATLAS=(4096, 2048), PROPS={}).items():
+for k, v in dict(UP=4, CLOUD=[], FRONT=[], ANCHOR=[], STAMP=[], FEATHER=14, SPR={}, GEARS=[], HUB=None, ER={}, CLK=None, SEG=None, BACK=None, FLOW={}, SWAY={}, SIZE={}, Q=(90, 92), ATLAS=(4096, 2048), PROPS={}).items():
     if not hasattr(CF, k): setattr(CF, k, v)
 DUG = [n for n in CF.LAYERS if n in CF.ER or (CF.CLK and CF.CLK['layer'] == n)]                  # 齒輪、指針要挖掉的那幾層
 ONLY = [s for s in STEP if s in CF.LAYERS]; TODO = [s for s in STEP if s in ALL]
@@ -83,14 +83,24 @@ def step_sky():
     u = dil(al > .02, 6)
     for p in CF.FRONT: u |= poly(p)
     a1 = cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA); kn = ~(cv2.resize(u.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA) > 0)
+    if CF.BACK is not None:                                                       # 地平線下面不是雲海（峽谷、草原、山…）➜ 近的層後面用畫自己的筆觸補滿；下面的曲面只給天空用
+        from paint_patch import patchfill
+        o = CF.BACK; u = cv2.dilate((~kn).astype(np.uint8), disk(o.get('grow', 12))) > 0; ok = ~u
+        for p in o.get('skip', []): ok &= ~poly(p, 1, (H, W))
+        # 大概的顏色 ＝ 附近、差不多高度看得到的地方的平均 ➜ 遠近、霧的濃淡才會對（這麼大的洞叫 LaMa 猜會變黑）
+        w = ok.astype(np.float32); g = 0; gw = 1e-9
+        for sx, sy, f in ((60, 12, 1.), (300, 46, .02), (900, 60, .0006)): z = lambda q: cv2.GaussianBlur(q, (0, 0), sigmaX=sx, sigmaY=sy, borderType=cv2.BORDER_CONSTANT) * f; g = g + z(a1 * w[..., None]); gw = gw + z(w)
+        g = np.where(u[..., None], g / gw[..., None], a1)
+        a1 = patchfill(a1, u, ok, g); kn = np.ones_like(kn); show('back', a1, .6)
+    low = H if CF.BACK is None else CF.HZ
     # 平滑的底：一小格一小格取樣 ➜ 曲面
     b = 14; P = []; V = []
-    for y in range(0, H - b, b):
+    for y in range(0, low - b, b):
         for x in range(0, W - b, b):
             q = kn[y:y + b, x:x + b]
             if q.mean() > .8: P.append((x + b / 2, y + b / 2)); V.append(a1[y:y + b, x:x + b][q].mean(0))
     for (x, y, c) in CF.ANCHOR: P.append((x, y)); V.append(np.array(c, np.float32) / 255)
-    P = np.array(P, np.float32); V = np.array(V, np.float32); g = 12; gx = np.arange(X0, X1 + g, g); gy = np.arange(Y0, Y1 + g, g); GX, GY = np.meshgrid(np.clip(gx, 4, W - 4), np.clip(gy, 4, 1500)); f = RBFInterpolator(P * [1, 1.6], V, neighbors=90, smoothing=60, kernel='thin_plate_spline'); G = f(np.stack([GX.ravel(), GY.ravel() * 1.6], 1)).reshape(GX.shape + (3,)).astype(np.float32); G = np.clip(cv2.GaussianBlur(G, (0, 0), 1.6), 0, 1)
+    P = np.array(P, np.float32); V = np.array(V, np.float32); g = 12; gx = np.arange(X0, X1 + g, g); gy = np.arange(Y0, Y1 + g, g); GX, GY = np.meshgrid(np.clip(gx, 4, W - 4), np.clip(gy, 4, 1500 if CF.BACK is None else low - b)); f = RBFInterpolator(P * [1, 1.6], V, neighbors=90, smoothing=60, kernel='thin_plate_spline'); G = f(np.stack([GX.ravel(), GY.ravel() * 1.6], 1)).reshape(GX.shape + (3,)).astype(np.float32); G = np.clip(cv2.GaussianBlur(G, (0, 0), 1.6), 0, 1)
     yy, xx = np.mgrid[0:ch, 0:cw].astype(np.float32); B = cv2.remap(G, xx / g, yy / g, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     show('sky_b', B, .4)
     # 雲的章：畫裡沒有東西擋住的雲（減掉自己的平均 ＝ 只留雲的明暗）
@@ -107,6 +117,9 @@ def step_sky():
             x += w_ * (.42 + .2 * R.rand())
         y += 22 * sc * 1.25
     tp = np.clip((yy + Y0 - CF.HZ - 4) / 26, 0, 1)[..., None]; F = B + D * tp
+    if CF.BACK is not None:                                                       # 左右照鏡子接下去，畫的下面慢慢變成霧
+        R = np.random.RandomState(5); z = sum((cv2.resize(R.rand(3 * 2 ** i, 4 * 2 ** i).astype(np.float32), (cw, ch), interpolation=cv2.INTER_CUBIC) - .5) * .5 ** i for i in range(4)); q = cv2.copyMakeBorder(a1, 0, 0, -X0, X1 - W, cv2.BORDER_REFLECT_101); ms = np.array(o['mist'], np.float32) / 255 if o.get('mist') else cv2.GaussianBlur(q[H - 90:].mean(0)[None], (0, 0), 120)[0]
+        F = np.where((yy + Y0 >= 0)[..., None], cv2.copyMakeBorder(q, -Y0, Y1 - H, 0, 0, cv2.BORDER_REFLECT_101), F); t = np.clip((yy + Y0 - H + 30) / 170, 0, 1)[..., None]; t = t * t * (3 - 2 * t); F = F * (1 - t) + np.clip(ms * (1 + z[..., None] * .16), 0, 1) * t; a1 = F[-Y0:-Y0 + H, -X0:-X0 + W].copy()
     # 原本就看得到的地方 ➜ 用原圖（邊邊慢慢接）
     k2 = np.zeros((ch, cw), bool); k2[-Y0:-Y0 + H, -X0:-X0 + W] = kn; C = np.zeros((ch, cw, 3), np.float32); C[-Y0:-Y0 + H, -X0:-X0 + W] = a1; dt = cv2.distanceTransform(k2.astype(np.uint8), cv2.DIST_L2, 5); w = np.clip((dt - 1) / CF.FEATHER, 0, 1); w = w * w * (3 - 2 * w)
     # 接的地方顏色也要對：已知的「原圖 − 補的」往外擴散、慢慢變 0
