@@ -106,12 +106,12 @@
   var stage = null;
   function Stage(g) { var q = this; q.G = new T.Group(); q.ups = []; q.cull = []; q.isles = []; q.z = { dust: '#ffffff', low: -9999, x0: -9999, x1: 9999, len: 9999 }; q.top = function () { return -1e9; }; g.e.S.add(q.G); }
   P.skyIn = function (k, o) {
-    var g = this, p = g.p, c = g.cam, q = g.skp, n = W.bag('sp', LIST), L, z, M, r; if (q.n !== n) n = q.n; L = PL[n]; o = o || {}; M = W.bag('sm', Object.keys(W.SKYM), function (m) { return !(k === 'drag' && (m === 'dive' || m === 'eat')); }); g.H.zn.classList.remove('on');
+    var g = this, p = g.p, c = g.cam, q = g.skp, n = W.bag('sp', LIST), L, z, M, r, lf = k === 'lift' && g.rd; if (lf) { g.rd = null; k = 'tower'; } if (q.n !== n) n = q.n; L = PL[n]; o = o || {}; M = W.bag('sm', Object.keys(W.SKYM), function (m) { return !(k === 'drag' && (m === 'dive' || m === 'eat')); }); g.H.zn.classList.remove('on');
     g.stow(); g.look1({}); g.dkO = g.O; g.O = g.skS = g.skS || new Stage(g); g.O.G.visible = true; g.dyn = new T.Group(); g.O.G.add(g.dyn); q.G.visible = true; q.u.uZ.value.w = o.fl !== undefined ? o.fl : +W.bag('sf', ['1', '-1']); r = TONE[W.bag('st', Object.keys(TONE))]; q.u.uTi.value.set(r[0], r[1], r[2], r[3]); q.u.uA.value = 1; q.u.uE.value = L.ef || 0; r = L.li; g.stageLit({ k: r[0], ki: r[1], h: r[2], g: r[3], hi: r[4], r: r[5] });
     z = g.sky = { n: n, L: L, M: M, m: W.SKYM[M], t: 0, bx: X1, v: 0, vt: 9, tx: -2.8, ty: 0, bo: 0, q: o.n || 1, pan: 0, pt: 0, cz: 0, cx: 0, cy: 0, kf: 0, fx: q.u.uZ.value.w > 0 ? L.fo[0] : 1 - L.fo[0], fy: L.fo[1], rings: [], am: 0, k: k };
     g.trp = 0; p.st = 'play'; p.on = 0; p.vx = p.vy = 0; p.dir = 1; p.z = 0; p.sl = p.ju = 0; p.look = undefined; B.px = X1; B.py = Y1; g.hero.pit = g.hero.roll = 0; g.hero.big = 0; g.hero.yaw = .86; g.hero.air = 1; g.hero.jumpTo(); g.foes = []; g.coins = { up: NO }; g.H.pad.style.display = g.H.j.style.display = 'none';
     if (!g.rd && M !== 'eat' && (k === 'tower' || k === 'mirror' || k === 'door' || !k)) { /* 沒有交通工具 ➜ 長出翅膀 */ var w = W.bag('fw', Object.keys(W.FW), function (x) { return x !== g.wgk; }); g.hero.fly(w); g.wgk = w; }
-    if (g.rideView) g.rideView(z.m.back); z.m.go(g, z); g.title('奇幻聖地', L.n); g.e.C.init = 0; c.fn(0);
+    if (g.rideView) g.rideView(z.m.back); z.m.go(g, z); g.title('奇幻聖地', L.n); g.e.C.init = 0; c.fn(0); if (lf) g.liftOut(lf);
   };
   P.skyOff = function () { var g = this, z = g.sky; if (!z) return; g.sky = null; if (z.m.end) z.m.end(g, z); if (g.skp) g.skp.G.visible = false; if (g.skS) { g.skS.G.visible = false; if (z.dy || g.dyn) { var d = g.dyn; if (d && d.parent === g.skS.G) { g.skS.G.remove(d); g.dyn = null; } } } g.cam.fn = null; g.hero.air = 0; g.hero.roll = 0; g.hero.big = 0; g.p.look = undefined; if (g.rd) { g.rd.G.rotation.order = 'XYZ'; } g.H.pad.style.display = g.H.j.style.display = ''; if (g._fh) { g._fh.parentNode && g._fh.parentNode.removeChild(g._fh); g._fh = null; } g.skpN = 1; };
 
