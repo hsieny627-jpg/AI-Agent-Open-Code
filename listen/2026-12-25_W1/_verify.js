@@ -1,4 +1,4 @@
-/* node listen/2026-12-25_W1/_verify.js [Z=1] [VP=0～3] — 《World One》試玩頁量測
+/* node listen/2026-12-25_W1/_verify.js [Z=1] [VP=0～3] [NOBOT=1 只量觸控] [BOT=3 或 4 只量自動玩到通關] — 《World One》試玩頁量測
    ① 三種平板＋教室螢幕都打得開、沒有錯誤、模型和圖都讀到 ② 真的用手指按：往前跑、跳、按住滑翔、點英文字 ➜ 排好 ➜ 橋長出來
    ③ 點錯字：句子不會出現錯的字 ④ 字不會跑出畫面、按鈕夠大、字夠大 ⑤ 自動玩可以從頭玩到通關 */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
@@ -7,7 +7,7 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
 (async () => {
   const sv = await require('../../tools/serve.js').serve(), base = sv.url.replace(/\/$/, '') + '/listen/2026-12-25_W1/index.html';
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  for (const i of (process.env.VP === undefined ? [0, 1, 2, 3] : process.env.VP.split(',').map(Number))) {
+  for (const i of (process.env.BOT ? [] : process.env.VP === undefined ? [0, 1, 2, 3] : process.env.VP.split(',').map(Number))) {
     const [w, h] = VPS[i], N = w + '×' + h + ' ', cx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await cx.newPage(), er = [];
     p.on('pageerror', e => er.push(e.message)); p.on('response', r => { if (r.status() >= 400) er.push('讀不到 ' + r.url().split('/').slice(-3).join('/')); }); p.on('console', m => { if (m.type() === 'error') er.push(m.text().slice(0, 200)); });
     const cdp = await cx.newCDPSession(p), tch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map((q, k) => ({ x: q[0], y: q[1], id: k + 1 })) });
@@ -42,6 +42,6 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
     T(!er.length, N + '網頁有錯：' + er.slice(0, 3).join('｜')); await cx.close();
   }
   /* 自動玩到通關（每個年級一次）*/
-  if (!process.env.NOBOT) for (const g of [3, 4]) { const p = await b.newPage({ viewport: { width: 1024, height: 768 } }), er = []; p.on('pageerror', e => er.push(e.message)); p.on('response', r => { if (r.status() >= 400) er.push('讀不到 ' + r.url().split('/').slice(-3).join('/')); }); await p.goto(base + '?man=1&dpr=.3&q=1&auto=1&bot=1&g=' + g + (process.env.Z ? '&z=' + process.env.Z : '')); await p.waitForFunction('window.ready', null, { timeout: 120000 }); const r = await p.evaluate(async () => { const G = window.G; let n = 0; while (n < 60 * 700 && !document.querySelector('.w1c')) { G.step(1 / 60); n++; if (n % 120 === 0) { G.draw(.016); await new Promise(r => setTimeout(r, 0)); } } return { sec: Math.round(n / 60), zone: G.zone, x: G.p.x, ok: G.stat.ok, sen: G.stat.sen.length, end: !!document.querySelector('.w1c') }; }); console.log('自動玩', g, JSON.stringify(r)); T(r.end, '自動玩沒有通關 ' + JSON.stringify(r)); T(!er.length, '自動玩有錯 ' + er.slice(0, 2)); await p.close(); }
+  if (!process.env.NOBOT) for (const g of (process.env.BOT ? process.env.BOT.split(',').map(Number) : [3, 4])) { const p = await b.newPage({ viewport: { width: 1024, height: 768 } }), er = []; p.on('pageerror', e => er.push(e.message)); p.on('response', r => { if (r.status() >= 400) er.push('讀不到 ' + r.url().split('/').slice(-3).join('/')); }); await p.goto(base + '?man=1&dpr=.3&q=1&auto=1&bot=1&g=' + g + (process.env.Z ? '&z=' + process.env.Z : '')); await p.waitForFunction('window.ready', null, { timeout: 120000 }); const r = await p.evaluate(async () => { const G = window.G; let n = 0; while (n < 60 * 700 && !document.querySelector('.w1c')) { G.step(1 / 60); n++; if (n % 120 === 0) { G.draw(.016); await new Promise(r => setTimeout(r, 0)); } } return { sec: Math.round(n / 60), zone: G.zone, x: G.p.x, ok: G.stat.ok, sen: G.stat.sen.length, end: !!document.querySelector('.w1c') }; }); console.log('自動玩', g, JSON.stringify(r)); T(r.end, '自動玩沒有通關 ' + JSON.stringify(r)); T(!er.length, '自動玩有錯 ' + er.slice(0, 2)); await p.close(); }
   await b.close(); sv.close(); console.log((bad.length ? '❌' : '✅') + ' World One：' + (ok + bad.length) + ' 項，' + bad.length + ' 個失敗'); process.exit(bad.length ? 1 : 0);
 })();
