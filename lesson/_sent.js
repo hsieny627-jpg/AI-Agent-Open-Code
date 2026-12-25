@@ -57,7 +57,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .row .w .glw,.szt .glw{animation:glw 2.3s ease-in-out both}@keyframes glw{0%,100%{transform:none;filter:none}16%,80%{transform:scale(1.17);filter:drop-shadow(0 0 .06em #FFF6B8) drop-shadow(0 0 .2em #FFC400)}}
 .row .w .glc,.szt .glc{animation:glc 2.3s ease-in-out both;transform-origin:50% 80%;border-radius:.12em}@keyframes glc{0%,100%{transform:none;background:rgba(255,240,77,0);box-shadow:none}16%,80%{transform:scale(1.36);background:#FFF04D;box-shadow:0 0 0 .05em #fff,0 0 .34em .08em #FFC400}}
 .w .c1.glc{z-index:3;color:#14181F!important}
-.row .w .glp,.szt .glp{animation:glp 1.5s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 78%;position:relative;z-index:4}@keyframes glp{0%,100%{transform:none;filter:none}26%,72%{transform:scale(1.75);filter:drop-shadow(0 0 .08em #FFF6B8) drop-shadow(0 0 .26em #FFC400)}}
+.row .w .glp,.szt .glp{animation:glp 1.5s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 78%;position:relative;z-index:4}@keyframes glp{0%,100%{transform:none;filter:none}26%,72%{transform:scale(var(--gpk,1.75));filter:drop-shadow(0 0 .08em #FFF6B8) drop-shadow(0 0 .26em #FFC400)}}
 .row .w .glq,.szt .glq{animation:glq 1.2s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 60%;position:relative;z-index:4}@keyframes glq{0%,100%{transform:none;filter:none}28%,72%{transform:scale(1.5);filter:drop-shadow(0 0 .08em #FFF6B8) drop-shadow(0 0 .26em #FFC400)}}
 /* 標點緊貼著最後一個字母 ➜ 只往右邊放大，才不會蓋住前面的字母、前面的中文 */
 .row .w.pu .glp,.szt .glp{transform-origin:0 78%}.row .w.pu .glq,.szt .glq{transform-origin:0 60%}

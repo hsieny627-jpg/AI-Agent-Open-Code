@@ -65,7 +65,7 @@ function burst(e){if(quick()||!e)return;var r=QR(e),x=r.left+r.width/2,y=r.top+r
 /* ══ 中文塊 ══ x ＝ [中文, 顏色, 不用寫的說明]；最後的 ？ ＝ 橘色，跟「嗎」和英文的 ? 同一個顏色 */
 function zts(zt){var b=el('div','sz');zt.forEach(function(x){var pu=/^[。？！]$/.test(x[0]),c=x[0]==='？'?'q':x[1],s=el('span','szt'+(c?' c-'+c:'')+(pu?' pp':''));s.innerHTML='<b>'+esc(x[0])+'</b><i>'+esc(x[2]||'不用寫')+'</i>';b.appendChild(s)});requestAnimationFrame(function(){szFit(b)});return b}
 /* 很長的一句（直的平板）：最後的問號放大的時候不可以跑出畫面 ➜ 整行縮小一點點 */
-function szFit(b){var z=b.lastElementChild;if(!z||!b.offsetWidth)return;var a=QR(b.firstElementChild),r=QR(z),W=r.right-a.left,k=(innerWidth-5-(a.left+r.right)/2)/(W/2+.56*r.width);if(k<1)b.style.setProperty('--szk',Math.max(.7,k).toFixed(3))}
+function szFit(b){var z=b.lastElementChild;if(!z||!b.offsetWidth)return;var a=QR(b.firstElementChild),r=QR(z),W=r.right-a.left,k=(innerWidth-5-(a.left+r.right)/2)/(W/2+.56*r.width);k=Math.max(.7,Math.min(1,k));if(k<1)b.style.setProperty('--szk',k.toFixed(3));var c=(a.left+r.right)/2+(W/2-r.width/2)*k;b.style.setProperty('--gpk',Math.max(1.2,Math.min(1.75,(innerWidth-6-(c-r.width*k/2))/(r.width*k))).toFixed(3))}
 function zlast(Z){var c=Z.lastChild;return c?c.querySelector('b'):null}
 /* 中文換一句（多了「嗎」、少了「嗎」）：一樣的塊滑過去，新的塊從 from 飛進來 */
 function zTo(Z,zt,from,done){var old={},nz=zts(zt);arr(Z.children).forEach(function(s){old[s.firstChild.textContent]=QR(s.firstChild)});Z.innerHTML='';while(nz.firstChild)Z.appendChild(nz.firstChild);
