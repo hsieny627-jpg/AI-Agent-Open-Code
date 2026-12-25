@@ -59,9 +59,9 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
 
   /* 四種飛法 ✕ 交通工具；一個螢幕量四種飛法，交通工具輪流 */
   if (ON('sky')) for (const i of VL) {
-    const RD = ['carpet', 'glide', 'board', 'bike', 'whale', 'lift', 'coin', 'bub', 'drag', 'wing', 'tower', 'mirror', 'door']; let k = 0;
+    const RS = process.env.RDS, RD = RS ? RS.split(',') : ['carpet', 'glide', 'board', 'bike', 'whale', 'lift', 'coin', 'bub', 'drag', 'wing', 'tower', 'mirror', 'door', 'car', 'jet', 'train', 'peg']; let k = 0;   /* RDS=car,jet ＝ 只量這幾種交通工具 */
     for (const M of ['fly', 'dive', 'star', 'eat']) {
-      const rd = RD[(i * 4 + k++) % RD.length], o = await open(i, '&auto=1&bot=0&fix=sm:' + M + ',ride:' + rd + ',vb:' + (k % 2 ? 'ice' : 'plain')), N = o.w + '×' + o.h + ' ' + M + '（' + rd + '）：'; await o.run(200);
+      const rd = RD[(i * (RS ? 1 : 4) + k++) % RD.length], o = await open(i, '&auto=1&bot=0&fix=sm:' + M + ',ride:' + rd + ',vb:' + (k % 2 ? 'ice' : 'plain')), N = o.w + '×' + o.h + ' ' + M + '（' + rd + '）：'; await o.run(200);
       await o.ev(() => { G.wrong ? G.wrong(.05) : 0; }); T(await o.until('G.vk&&' + Q0, 16) >= 0, N + '掉進地宮、題目出來 ' + JSON.stringify(await o.st())); await o.chk(N + '地宮：'); await o.ev(() => { const g = G; g.cur.i = g.cur.q.t.length - 1; }); await o.solve(N + '地宮：');
       T(await o.until('G.rd||G.trp||G.sky', 10) >= 0, N + '會離開地宮'); T(await o.until('G.sky', 30) >= 0, N + '會到奇幻的地方 ' + JSON.stringify(await o.st())); T((await o.st()).sky.split(' ')[1] === M, N + '飛法不對 ' + (await o.st()).sky); const wk = ['bow', 'ham', 'sun', 'ice', 'scy', 'spr'][(i * 4 + k + (M === 'fly' ? i ? 1 : -1 : 0)) % 6]; await o.p.evaluate(k => { G.arm(k); }, wk);
       /* 手指按在上面 ➜ 往上飛；按在下面 ➜ 往下飛 */

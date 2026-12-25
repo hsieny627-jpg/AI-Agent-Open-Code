@@ -25,11 +25,11 @@
   /* ===== 敞篷超跑：主角坐在裡面開；前面一直長出光的跑道 ===== */
   RD.car = {
     n: '星光超跑', lv: .46, sy: -HIP, ps: 'drive', vw: 'back', lk: PI / 2 - .30, sd: -.30, hx: 1.15, mk: function (g) {
-      var G = new T.Group(), A, b = 0, rr, fl = [], wh = [], sp = 0; A = load(g, 'car', 'blue', 1.8, function (m, h) {
+      var G = new T.Group(), A, rr, fl = [], wh = [], sp = 0; RD.car.sy = -HIP; A = load(g, 'car', 'blue', 1.8, function (m, h) {
         A.position.set(-h.seat[0], -h.seat[1], 0); h.wl.forEach(function (x) { [1, -1].forEach(function (s) { wh.push(glow(m, '#48dcff', h.R * 1.22, x, h.R, s * 1.0, 1)); }); }); [-.34, .34].forEach(function (z) { fl.push(flame(m, h.ex[0], h.ex[1] - .10, z, 1.25, .11)); glow(m, '#7fe8ff', .22, h.ex[0] - .04, h.ex[1] - .10, z).rotation.y = PI / 2; });
         rr = road(m, -.02, 3.0); rr.position.x = -h.seat[0] * 0 + .4; var u = glow(m, '#38c8ff', 1.5, 0, .06, 0); u.rotation.x = -PI / 2; u.scale.set(2.5, 1.35, 1);
       }); G.add(A);
-      return { G: G, view: function (v) { b = v; }, up: function (dt, t, p) { var m = A.m, h = A.h, i; if (!m) return; sp += dt; ['w0l', 'w0r', 'w1l', 'w1r'].forEach(function (k) { m.pt[k].rotation.z -= dt * 24; }); fl.forEach(function (o, i) { o.scale.x = 1.15 + .35 * Math.sin(t * 31 + i * 2) + (g.sky && g.sky.bo ? g.sky.bo * 1.6 : 0); }); if (rr) rr.visible = !g.vk && !(g.trp && !g.tn0 && r0(g)); for (i = -1; i < 2; i += 2) smoke(g, A, h.ex[0] - .5, h.ex[1] - .1, i * .34, 1, '#48dcff', 9, .8); } };
+      return { G: G, view: function (v) { RD.car.sy = -HIP + (v ? .36 : 0); /* 從背後看：坐高一點，才看得到主角 */ }, up: function (dt, t, p) { var m = A.m, h = A.h, i; if (!m) return; sp += dt; ['w0l', 'w0r', 'w1l', 'w1r'].forEach(function (k) { m.pt[k].rotation.z -= dt * 24; }); fl.forEach(function (o, i) { o.scale.x = 1.15 + .35 * Math.sin(t * 31 + i * 2) + (g.sky && g.sky.bo ? g.sky.bo * 1.6 : 0); }); if (rr) rr.visible = !g.vk && !(g.trp && !g.tn0 && r0(g)); for (i = -1; i < 2; i += 2) smoke(g, A, h.ex[0] - .5, h.ex[1] - .1, i * .34, 1, '#48dcff', 9, .8); } };
     }
   };
   function r0(g) { return g.O === g.vt; }   /* 還在地宮裡：車子停在地板上，不用跑道 */
@@ -72,5 +72,32 @@
     }, back: function (r, ro) { r.ro += (ro - r.ro) * .08; }
   };
   var RU2 = P.rideUp; P.rideUp = function (dt, x, y, z, on) { RU2.call(this, dt, x, y, z, on); var g = this, r = g.rd; if (on && r && r.k === 'train' && r.run) { g.hero.set('run'); g.p.look = PI / 2 - .35; } };
-  W.RIDES.push('car', 'jet', 'train');
+  /* ===== 四隻腳的動物怎麼動（飛馬…；骨頭名字看 world1/_cre.py）：a ＝ 跑的節拍、f ＝ 拍翅膀的節拍、k ＝ 0 站著…1 飛奔 ===== */
+  W.gallop = function (b, a, f, k, t, lo) {   /* lo ＝ 1：翅膀拍小一點、低一點（看題目的時候不擋主角）*/
+    var s = Math.sin, c = Math.cos, m = function (x, y) { return lerp(x, y, k); }, i, l0 = lerp(.34, .02, lo || 0), l1 = lerp(.52, .34, lo || 0), l2 = lerp(1, .7, lo || 0);
+    [['L', 0, 2.6], ['R', -.7, 2.0]].forEach(function (z) {
+      var q = z[0], p = a + z[1], u = Math.max(0, c(p)); b['fa' + q].rotation.z = m(0, .35 + .62 * s(p)); b['fb' + q].rotation.z = m(0, -.25 - 1.25 * u); b['fc' + q].rotation.z = m(0, -.2 - .7 * u);
+      p = a + z[2]; u = Math.max(0, c(p)); b['ha' + q].rotation.z = m(0, -.12 + .50 * s(p)); b['hb' + q].rotation.z = m(0, -.20 - .55 * u); b['hc' + q].rotation.z = m(0, .10 + .75 * u); b['hd' + q].rotation.z = m(0, -.25 - .6 * u);
+      if (b['w1' + q]) { var g = q === 'L' ? -1 : 1; b['w1' + q].rotation.set(g * m(.92 + .05 * s(t * 1.6), l0 + l1 * s(f)), -g * m(.42, .36 + .36 * s(f)), 0); b['w2' + q].rotation.x = g * m(.22 + .04 * s(t * 1.6 - .6), .10 + .34 * l2 * s(f - .8)); b['w3' + q].rotation.x = g * m(.12, .06 + .30 * l2 * s(f - 1.5)); b['w4' + q].rotation.x = g * m(.06, .04 + .24 * l2 * s(f - 2.1)); }
+    });
+    b.t1.rotation.z = m(.05, -.25 + .10 * s(a)); b.t2.rotation.z = m(.03 * s(t * 1.3), -.30 + .12 * s(a - .8)); b.t3.rotation.z = m(.05 * s(t * 1.3 - .7), -.42 + .16 * s(a - 1.5)); b.t4.rotation.z = m(.07 * s(t * 1.3 - 1.4), -.20 + .20 * s(a - 2.2)); b.t5.rotation.z = m(.09 * s(t * 1.3 - 2.1), .10 + .26 * s(a - 2.9)); for (i = 1; i < 5; i++) b['t' + i].rotation.y = .10 * s(t * 1.9 - i * .8);
+    b.root.rotation.z = m(0, .05 * s(a + .6)); b.neck1.rotation.z = m(.03 * s(t * 1.1), -.10 - .06 * s(a + .9)); b.neck2.rotation.z = m(.04 * s(t * 1.1 - .5), -.06 * s(a + .6)); b.head.rotation.z = m(.05 * s(t * 1.1 - 1), .08 * s(a + .3));
+  };
+  function cre(g, name, em, cb) { var G = new T.Group(); G.name = name; W.prop(name, function (p) { var m = W.creMesh(g.e, p, W.PK.blue, { em: em || 1.8 }); G.add(m); G.m = m; G.h = p.h; if (cb) cb(m, p.h); }); return G; }
+  R2.cre = cre;
+
+  /* ===== 星光飛馬 ===== */
+  RD.peg = {
+    n: '星光飛馬', lv: 1.56, sy: -HIP + .06, ps: 'ride', vw: 'back', lk: PI / 2 - .30, sd: -.16, hx: .5, mk: function (g) {
+      var G = new T.Group(), A, a = 0, f = 0, k = 0, lo = 0, hoof = [], st = 0; A = cre(g, 'peg', 1.9, function (m, h) { ['fcL', 'fcR', 'hdL', 'hdR'].forEach(function (q) { hoof.push(m.bn[q]); }); }); G.add(A);
+      return { G: G, view: NO, up: function (dt, t, p) {
+        var m = A.m, z = g.sky, w = g.O === g.vt && p[1] < W.VAT.y + 2.1 ? 0 : 1, sp = z && z.ph === 'q' ? .72 : 1 + (z && z.bo ? z.bo * .5 : 0), i, q; if (!m) return; k += clamp(w - k, -dt * 2.4, dt * 2.4); a += dt * 9.6 * sp; f += dt * 6.0 * sp; lo += ((z && z.ph === 'q' ? 1 : 0) - lo) * Math.min(1, dt * 3); W.gallop(m.bn, a, f, k * k * (3 - 2 * k), t, lo);
+        st += dt * (g.e.q > 1 ? 46 : 22) * k; while (st > 1) { st -= 1; i = Math.floor(Math.random() * 4); q = hoof[i].getWorldPosition(a0); g.e.p(q.x, q.y - .1, q.z, rnd(-3, -.6) * Math.cos(G.rotation.y), rnd(-.9, .2), rnd(-.3, .3) + 3 * Math.sin(G.rotation.y), rnd(.5, 1.1), rnd(.10, .30), lin(pick(['#8fe9ff', '#ffffff', '#b8a8ff'])).multiplyScalar(1.4), pick([0, 3, 3]), 0, .6); }
+        if (k > .6 && Math.random() < dt * 30) { q = m.bn.t5.getWorldPosition(a0); g.e.p(q.x, q.y, q.z, rnd(-4, -1) * Math.cos(G.rotation.y), rnd(-.4, .4), 3 * Math.sin(G.rotation.y), rnd(.6, 1.2), rnd(.14, .34), lin(pick(['#9fe8ff', '#ffffff'])).multiplyScalar(1.3), 3, 0, .5); }
+      } };
+    }
+  };
+  function pick(L) { return L[Math.floor(Math.random() * L.length)]; }
+  function NO() {}
+  W.RIDES.push('car', 'jet', 'train', 'peg');
 })();
