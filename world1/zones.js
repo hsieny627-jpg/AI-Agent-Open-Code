@@ -1,7 +1,7 @@
 /* world1/zones.js — 《World One》五個地方：光線、顏色、地形、擺設 */
 (function () {
   'use strict';
-  var T = THREE, W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, lerp = U.lerp, ss = W.ss, S = W.sh;
+  var T = THREE, W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, S = W.sh;
   /* 換光線：P ＝ 調色盤 */
   W.env = function (e, P) {
     e.fog(P.fog, P.fd); var f = lin(P.fog); S.uFg.value.set(f.r, f.g, f.b, P.fd); e.sky(P.sky);
