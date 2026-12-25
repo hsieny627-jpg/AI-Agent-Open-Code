@@ -28,6 +28,13 @@ class Cre:
             return o
         return f
     def part(s, wf): s.M.part('p%d' % len(s.F)); s.F.append(wf)
+    def loft(s, P, wf, pick, uvs):  # 一圈一圈疊起來的身體（P ＝ [圈][點][xyz]）；顏色看面朝哪裡：pick(法線) ➜ 第幾張圖，uvs[第幾張](x, y, z) ➜ 貼圖座標
+        r, c = P.shape[:2]; i = np.arange(r * c).reshape(r, c); a, b, d, e = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, :-1].ravel(), i[1:, 1:].ravel(); F = np.concatenate([np.stack([a, d, b], 1), np.stack([b, d, e], 1)]); Q = P.reshape(-1, 3); N = np.cross(Q[F[:, 1]] - Q[F[:, 0]], Q[F[:, 2]] - Q[F[:, 0]]); ct = P.mean(1)[:, None].repeat(c, 1).reshape(-1, 3)
+        if ((Q[F].mean(1) - ct[F].mean(1)) * N).sum() < 0: F, N = F[:, ::-1], -N
+        l = np.linalg.norm(N, axis=1); k = l > 1e-12; F, N = F[k], N[k] / l[k][:, None]; v = pick(N); s.part(wf)
+        for j, u in enumerate(uvs):
+            f = F[v == j]
+            if len(f): q, ix = np.unique(f, return_inverse=True); W = Q[q]; s.M.tri(W, u(W[:, 0], W[:, 1], W[:, 2]), ix.reshape(-1, 3))
     def puff(s, m, zs=1., z0=0., wf=None, d=13, grid=24, lv=(.05, .18, .42, .74), eps=1.1, X=None, cap=1e9, mz=.6, two=None):
         """m ＝ 剪下來的一塊；zs ＝ 厚度是寬度的幾倍（數字，或 [(x, y, 倍)…] 慢慢變）；z0 ＝ 往旁邊移多少；two ＝ 另一邊的骨頭（左右一樣的腳、翅膀）"""
         m = m.astype(np.uint8); R = thick(m); D = cv2.distanceTransform(m, cv2.DIST_L2, 5); t = np.clip(D / R, 0, 1); yy, xx = np.mgrid[0:m.shape[0], 0:m.shape[1]]
@@ -89,6 +96,49 @@ def peg():  # 星光飛馬（n20.jpg 上面那一排：側面、正面）
         for i, s_ in enumerate((0, 150, 285, 395)): p = WX(x_ + s_, y_ + (0, -30, 0, 10)[i], 0); w.bone('w%d%s' % (i + 1, q), 'w%d%s' % (i, q) if i else 'chest', 0, 0, at=p * [1, 1, sg])
     ww = lambda q, sg: w.chain(['w1' + q, ('w2' + q, (0, 0, sg), .16), ('w3' + q, (0, 0, sg), .16), ('w4' + q, (0, 0, sg), .16)]); w.puff(wm, .15, 0, ww('L', 1), 17, 32, X=WX, cap=8, two=ww('R', -1))
     w.save('peg', lambda h, s, v: np.maximum(win(h, 3.05, 3.75, .15) * sm(.16, .34, s) * sm(205, 242, v), sm(238, 252, v) * win(h, 2.8, 4., .3) * sm(.03, .10, s)), 1.3, brow=[round(float(t), 3) for t in X(84, 262)], hoof=[round(float(t), 3) for t in X(215, 735, 36)], L=round(665 * S, 2))
+def star(c=0): return lambda h, s, v: np.maximum(sm(212, 246, v) * (1 - sm(.55, .8, s)), np.maximum(win(h, 3.0, 3.75, .2) * sm(.30, .5, s) * sm(150, 215, v), win(h, .45, 1.05, .2) * sm(.2, .4, s) * sm(170, 225, v) * .8))   # 星星、藍色星雲、金色花紋 ＝ 會發光
+def cols(m, xs):  # 每一直行：最上面、最下面
+    a, b = [], []
+    for x in xs: q = np.flatnonzero(m[:, int(np.clip(x, 0, m.shape[1] - 1))]); a.append(q[0] if len(q) else np.nan); b.append(q[-1] + 1 if len(q) else np.nan)
+    a, b = np.array(a, float), np.array(b, float); k = ~np.isnan(a); i = np.arange(len(a)); return np.interp(i, i[k], a[k]), np.interp(i, i[k], b[k])
+def swh():  # 星空鯨魚（n13.jpg 上面那一排：側面、上面）：身體 ＝ 側面的高、上面的寬；前面的鰭、尾巴 ＝ 上面那一張
+    a = rd('n13.jpg'); S = .0075; C = lambda x0, x1, y0, y1: a[y0:y1, x0:x1][:, ::-1].copy(); si = C(80, 1330, 200, 680); tp = C(1366, 2616, 60, 730); sx, sy = lambda x: 1330 - x, lambda y: y - 200; tx, ty = lambda x: 2616 - x, lambda y: y - 60   # 兩張圖轉向右；上面那一張的 x ＝ 側面的 x ＋ 1286
+    ms, mt = outer(si), outer(tp); OX, OY, CY = sx(560), sy(284), 397 - 60; w = Cre(1024, 512, S, (OX, OY)); B = lambda k, p, x, y, z=0.: w.bone(k, p, sx(x), sy(y), z); R = lambda L, m: inpoly([(sx(x), sy(y)) for x, y in L], m.shape[:2]) * m; Q = lambda L, m: inpoly([(tx(x), ty(y)) for x, y in L], m.shape[:2]) * m
+    B('root', None, 560, 400); B('head', 'root', 400, 400); [B('s%d' % (i + 1), 's%d' % i if i else 'root', x, y) for i, (x, y) in enumerate(((700, 395), (830, 385), (945, 375), (1050, 380)))]; B('fl', 's4', 1136, 402)
+    for q, g in (('L', 1), ('R', -1)): B('fa' + q, 'root', 490, 442, 112 * g); B('fb' + q, 'fa' + q, 545, 442, 205 * g); B('ta' + q, 'fl', 1160, 402, 60 * g)
+    body = R([(95, 420), (95, 360), (150, 320), (280, 290), (420, 280), (560, 264), (690, 268), (700, 274), (760, 281), (850, 291), (900, 292), (960, 300), (1030, 316), (1090, 340), (1140, 372), (1150, 400), (1130, 424), (1060, 432), (960, 440), (860, 470), (760, 505), (640, 520), (420, 520), (300, 500), (200, 460)], ms); top = Q([(1380, 397), (1400, 340), (1500, 300), (1640, 276), (1720, 274), (1815, 262), (1900, 264), (2000, 270), (2200, 320), (2380, 366), (2420, 380), (2420, 415), (2380, 428), (2200, 474), (2000, 524), (1900, 530), (1815, 530), (1720, 520), (1640, 520), (1500, 492), (1400, 456)], mt)
+    # 貼圖：側面（鰭那一塊用旁邊的顏色補）、上面
+    fz = R([(436, 402), (540, 402), (560, 440), (640, 470), (700, 640), (600, 640), (480, 540), (430, 470)], np.ones_like(ms)); bk = np.zeros_like(ms); ok = inner(body, si, 7) * (1 - cv2.dilate(fz, ell(9))); y0, y1 = sy(255), sy(530); T1 = w.A.add(cv2.resize(fillup(si, ok)[y0:y1], None, fx=.80, fy=.80, interpolation=cv2.INTER_AREA)); H1, W1 = si.shape[:2]
+    u0, u1 = ty(258), ty(536); T2 = w.A.add(cv2.resize(fillup(tp, inner(top, tp, 7))[u0:u1], None, fx=.60, fy=.60, interpolation=cv2.INTER_AREA)); W2 = tp.shape[1]; oxt = tx(560 + 1286)
+    xs = np.r_[sx(104) - np.array([0, 5, 14, 28]), np.linspace(sx(104) - 50, sx(1142), 40)]; a0, a1 = cols(body, xs); t0, t1 = cols(top, xs - OX + oxt); sg = lambda v, k: cv2.GaussianBlur(v.astype(np.float32)[None], (0, 0), k)[0]; hh, yc, hw = sg((a1 - a0) / 2, 1.), sg((a1 + a0) / 2, 1.), sg((t1 - t0) / 2, 1.); hh[0] = hw[0] = 3; hh[-1] *= .8; th = np.arange(29) / 28 * 2 * np.pi; sq = lambda v, p: np.sign(v) * np.abs(v) ** p
+    P = np.stack([np.stack([np.full(29, (x - OX) * S), (OY - (y - np.cos(th) * h)) * S, sq(np.sin(th), .92) * b * S], -1) for x, y, h, b in zip(xs, yc, hh, hw)]); P = np.concatenate([P[:1].mean(1, keepdims=True).repeat(29, 1), P, P[-1:].mean(1, keepdims=True).repeat(29, 1)])
+    uS = lambda x, y, z: w.A.uv(T1, (x / S + OX) / W1, (OY - y / S - y0) / (y1 - y0)); uT = lambda x, y, z: w.A.uv(T2, (x / S + oxt) / W2, (z / S + CY - u0) / (u1 - u0)); f = (-1, 0, 0)
+    cb = w.chain(['root', ('s1', f, .45), ('s2', f, .42), ('s3', f, .40), ('s4', f, .34), ('fl', f, .22)]); hd = lambda p: sm(-.5, .5, p[:, 0] - w.J('head')[0])
+    def bw(p): h = hd(p); o = {k: v * (1 - h) for k, v in cb(p).items()}; o['head'] = h; return o
+    w.loft(P, bw, lambda N: np.where(N[:, 1] > .74, 1, 0), [uS, uT])
+    # 背上的小鰭
+    df = R([(688, 282), (700, 271), (760, 256), (800, 241), (846, 236), (850, 250), (836, 262), (836, 278), (856, 292), (850, 302), (700, 292)], ms); w.T = (T1, W1, y1 - y0); u_ = w.uv; w.uv = lambda x, y: w.A.uv(T1, np.asarray(x, float) / W1, (np.asarray(y, float) - y0) / (y1 - y0)); w.A.c[T1[1]:T1[1] + 40, T1[0]:T1[0] + T1[2]] = cv2.resize(fillup(si, inner(np.maximum(body, df), si, 5))[y0:y1], None, fx=.80, fy=.80, interpolation=cv2.INTER_AREA)[:40]; w.puff(df, .34, 0, bw, 14, 24)
+    # 前面兩片鰭、尾巴兩片（躺平）
+    fl = Q([(1722, 300), (1735, 270), (1760, 236), (1776, 186), (1820, 134), (1880, 100), (1930, 84), (1962, 96), (1950, 122), (1920, 160), (1890, 216), (1864, 246), (1820, 262), (1812, 300)], mt); tl = Q([(2376, 396), (2376, 368), (2410, 366), (2436, 346), (2480, 280), (2530, 236), (2580, 214), (2590, 232), (2566, 262), (2556, 300), (2546, 350), (2520, 384), (2500, 400), (2500, 396)], mt); x0, x1, v0, v1 = tx(1966), tx(1718), ty(82), ty(304); X2, X3 = tx(2596), tx(2370)
+    for m, (x0, x1, v0, v1), z, hb, wf in ((fl, (tx(1966), tx(1718), ty(82), ty(304)), .49, 442, lambda q, g: w.chain(['fa' + q, ('fb' + q, (0, 0, g), .22)])), (tl, (tx(2596), tx(2370), ty(212), ty(402)), .49, 402, lambda q, g: w.chain(['fl', ('ta' + q, (0, 0, g), .22)]))):
+        c = lambda i: i[v0:v1, x0:x1]; k = w.A.add(cv2.resize(fillup(c(tp), inner(c(m), c(tp), 6)), None, fx=z, fy=z, interpolation=cv2.INTER_AREA)); w.uv = lambda x, y, k=k, a_=x1 - x0, b_=v1 - v0: w.A.uv(k, np.asarray(x, float) / a_, np.asarray(y, float) / b_)
+        # 上面那一張：上半邊 ＝ z 負的那一邊 ➜ 先做那一邊，再照鏡子
+        XX = lambda x, y, z_, x0=x0, v0=v0, hb=hb: np.stack(np.broadcast_arrays((np.asarray(x, float) + x0 - oxt) * S, (OY - sy(hb)) * S + np.asarray(z_, float) * S, (np.asarray(y, float) + v0 - CY) * S), -1); w.puff(c(m), .30, 0, wf('R', -1), 15, 26, X=XX, two=wf('L', 1))
+    w.save('swh', star(), 1.2, L=round(1200 * S, 2), tail=[round((sx(1290) - OX) * S, 2), round((OY - sy(402)) * S, 2), 0])
+def man():  # 星空魟魚（n13.jpg 下面那一排：上面）
+    a = rd('n13.jpg'); S = .0046; im = a[740:1470, 1500:2520][:, ::-1].copy(); m = outer(im); f = lambda x, y: (2520 - x, y - 740); OX, OY = f(1800, 1103); w = Cre(1024, 512, S, (OX, OY)); X = lambda x, y, z: np.stack(np.broadcast_arrays((np.asarray(x, float) - OX) * S, np.asarray(z, float) * S, (np.asarray(y, float) - OY) * S), -1)
+    J = lambda k, p, x, y: w.bone(k, p, 0, 0, at=X(*f(x, y), 0)); J('root', None, 1800, 1103); [J('t%d' % (i + 1), 't%d' % i if i else 'root', x, 1103) for i, x in enumerate((2010, 2140, 2270, 2390))]
+    for q, g in (('L', 1), ('R', -1)): [J('w%d%s' % (i + 1, q), 'w%d%s' % (i, q) if i else 'root', x, 1103 + g * d) for i, (x, d) in enumerate(((1800, 78), (1845, 160), (1890, 240)))]
+    w.tex(im, inner(m, im, 6), .69); h = (1, 0, 0); ct = w.chain(['root', ('t1', (-1, 0, 0), .22), ('t2', (-1, 0, 0), .24), ('t3', (-1, 0, 0), .24), ('t4', (-1, 0, 0), .24)]); cl, cr = w.chain(['root', ('w1L', (0, 0, 1), .20), ('w2L', (0, 0, 1), .20), ('w3L', (0, 0, 1), .20)]), w.chain(['root', ('w1R', (0, 0, -1), .20), ('w2R', (0, 0, -1), .20), ('w3R', (0, 0, -1), .20)])
+    def wf(P):
+        o = {}; k = P[:, 2] > 0
+        for c, g in ((cl, k), (cr, ~k)):
+            for n, v in c(P).items(): o[n] = o.get(n, 0) + v * g
+        r = o.pop('root')
+        for n, v in ct(P).items(): o[n] = o.get(n, 0) + v * r
+        return o
+    yy, xx = np.mgrid[0:m.shape[0], 0:m.shape[1]]; w.puff(m, [(OX, OY, .36), (f(1650, 1103)[0], OY, .42), (f(1900, 850)[0], 110, .10), (f(1900, 1350)[0], 610, .10), (f(1850, 960)[0], 220, .20), (f(1850, 1240)[0], 500, .20), (f(2300, 1103)[0], OY, 1.)], 0, wf, 20, 34, X=X, cap=40)
+    w.save('man', star(), 1.2, L=round(950 * S, 2))
 def win(h, a, b, e): return sm(a - e, a + e, h) * (1 - sm(b - e, b + e, h))
 if __name__ == '__main__':
     for n in sys.argv[3:]: globals()[n]()

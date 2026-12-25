@@ -1,10 +1,11 @@
-/* node listen/2026-12-25_W1/_verify.js [VP=0～3] [ONLY=touch,sky,how,up,end,gen,bot] [G=3 或 4] [BOT=3,4] [SHOW=1] — 《World One》試玩頁量測（2026-12-26 照新玩法重寫）
+/* node listen/2026-12-25_W1/_verify.js [VP=0～3] [ONLY=touch,sky,life,how,up,end,gen,bot] [G=3 或 4] [BOT=3,4] [SHOW=1] — 《World One》試玩頁量測（2026-12-26 照新玩法重寫）
    touch ① 四種螢幕都打得開、沒有錯誤 ② 真的用手指按：跑、跳、滑翔、暫停 ③ 點錯字 ➜ 掉進神祕地宮、少 1 格血 ➜ 排對 ➜ 坐交通工具 ➜ 飛 ➜ 降落在新的路上 ④ 每一題的字不會跑出畫面、不疊、夠大、不蓋到句子
    sky   四種飛法 ✕ 每一種交通工具：手指拖到哪裡就飛到哪裡、題目的字都在畫面裡、點對了會降落
    how   操作的秒懂動畫：第一次不能跳過、手指真的點在按鈕和對的字上、暫停／慢速／再播一次、看完才開始；第二次可以跳過
    up    空翻翻到一半時間到、按從頭開始 ➜ 主角都要站好（老師 2026-12-25：回到首頁頭下腳上）
    end   結束頁：第一次沒排對的句子全部列出來、每一句聽兩次才解鎖、下一局先出這幾句
    gen   排 400 段路：島不疊、空隙跳得過、橋對得起來；21 個地方的圖和設定都在；抽籤一輪以內不會重複
+   life  突然出現的生物：鯨魚、魟魚、錦鯉、水母會出來、看題目以前會走、不會留在畫面裡；踩水母會彈高
    bot   電腦自己玩一整局 5 分鐘（三、四年級，兩成點錯）：不卡住、沒有錯誤、每一次的路和地方都不同 */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright'), fs = require('fs'), path = require('path');
 const VPS = [[1024, 768], [820, 1180], [1180, 820], [1920, 1080]]; let ok = 0, bad = []; const GR = i => +process.env.G || (i % 2 ? 4 : 3), ON = k => !process.env.ONLY || process.env.ONLY.split(',').indexOf(k) >= 0, VL = process.env.VP === undefined ? [0, 1, 2, 3] : process.env.VP.split(',').map(Number);
@@ -59,7 +60,7 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
 
   /* 四種飛法 ✕ 交通工具；一個螢幕量四種飛法，交通工具輪流 */
   if (ON('sky')) for (const i of VL) {
-    const RS = process.env.RDS, RD = RS ? RS.split(',') : ['carpet', 'glide', 'board', 'bike', 'whale', 'lift', 'coin', 'bub', 'drag', 'wing', 'tower', 'mirror', 'door', 'car', 'jet', 'train', 'peg']; let k = 0;   /* RDS=car,jet ＝ 只量這幾種交通工具 */
+    const RS = process.env.RDS, RD = RS ? RS.split(',') : ['carpet', 'glide', 'board', 'bike', 'whale', 'lift', 'coin', 'bub', 'drag', 'wing', 'tower', 'mirror', 'door', 'car', 'jet', 'train', 'peg', 'swh', 'man']; let k = 0;   /* RDS=car,jet ＝ 只量這幾種交通工具 */
     for (const M of ['fly', 'dive', 'star', 'eat']) {
       const rd = RD[(i * (RS ? 1 : 4) + k++) % RD.length], o = await open(i, '&auto=1&bot=0&fix=sm:' + M + ',ride:' + rd + ',vb:' + (k % 2 ? 'ice' : 'plain')), N = o.w + '×' + o.h + ' ' + M + '（' + rd + '）：'; await o.run(200);
       await o.ev(() => { G.wrong ? G.wrong(.05) : 0; }); T(await o.until('G.vk&&' + Q0, 16) >= 0, N + '掉進地宮、題目出來 ' + JSON.stringify(await o.st())); await o.chk(N + '地宮：'); await o.ev(() => { const g = G; g.cur.i = g.cur.q.t.length - 1; }); await o.solve(N + '地宮：');
@@ -67,6 +68,24 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
       /* 手指按在上面 ➜ 往上飛；按在下面 ➜ 往下飛 */
       if (M !== 'eat') { await o.run(40); await o.tch('touchStart', [[o.w * .62, o.h * .30]]); await o.run(50); const y1 = await o.ev(() => G.e.scr(new THREE.Vector3(G.p.x, G.p.y + .8, G.p.z || 0), 0).y); await o.tch('touchMove', [[o.w * .62, o.h * .74]]); await o.run(50); const y2 = await o.ev(() => G.e.scr(new THREE.Vector3(G.p.x, G.p.y + .8, G.p.z || 0), 0).y); await o.tch('touchEnd', []); T(y2 > y1 + o.h * .12, N + '手指往下拖，主角跟著往下飛 ' + Math.round(y1) + '➜' + Math.round(y2)); }
       T(await o.until('G.sky&&' + Q0, 24) >= 0, N + '題目會出來 ' + JSON.stringify(await o.st())); await o.chk(N); await o.solve(N); const n = (await o.st()).sky.split(' ')[0]; T(await o.until('!G.sky&&!G.trp&&G.p.st==="play"&&G.p.on', 40) >= 0, N + '降落 ' + JSON.stringify(await o.st())); T(await o.p.evaluate(n => G.O.z.pic === n, n), N + '落地的背景不對'); await o.end(N);
+    }
+  }
+
+  /* 突然出現的生物：天上四種（鯨魚、魟魚、錦鯉、水母）、地上三種新驚奇 */
+  if (ON('life')) for (const i of VL) {
+    const MS = ['fly', 'dive', 'star', 'eat'], KS = ['whale', 'manta', 'koi', 'jelly']; let k = 0;
+    for (const K of KS) {
+      const M = MS[(i + k++) % 4], sp = ['sea', 'gala', 'cloud', 'moon', 'gard', 'auro'][(i + k) % 6], o = await open(i, '&auto=1&bot=0&fix=sm:' + M + ',sp:' + sp + ',vis:' + K + ',vis2:' + (K === 'koi' ? 'jelly%231' : 'koi%230')), N = o.w + '×' + o.h + ' 天上 ' + K + '（' + M + '）：'; await o.run(200);
+      T(await o.until('G.skp&&G.skp.ok', 20) >= 0, N + '畫沒有下載'); await o.ev(() => { G.segs = []; G.foes = []; G.ride('carpet'); G.skyIn('carpet', { n: 1 }); }); T(await o.until('G.sky&&G.sky.lf&&G.sky.lf.length', 5) >= 0, N + '沒有出來');
+      let mx = 0, bad = ''; for (let q = 0; q < 6; q++) { await o.run(30); const r = await o.ev(() => { G.e.R.info.autoReset = false; G.e.R.info.reset(); G.draw(.016); const c = G.e.R.info.render.calls; G.e.R.info.autoReset = true; return [c, W1.LIFE.n, !!(G.cur && !G.cur.done)]; }); mx = Math.max(mx, r[0]); } T(mx <= 150, N + '畫 ' + mx + ' 次');
+      T(await o.until('G.sky&&' + Q0, 24) >= 0, N + '題目沒有出來 ' + JSON.stringify(await o.st())); await o.run(150); T(await o.ev(() => !G.sky.lf || !G.sky.lf.length), N + '看題目的時候牠們應該走了'); await o.chk(N); await o.solve(N); T(await o.until('!G.sky&&!G.trp&&G.p.st==="play"&&G.p.on', 40) >= 0, N + '降落 ' + JSON.stringify(await o.st())); T(await o.ev(() => W1.LIFE.n === 0 || !!G.sp), N + '離開以後還留在畫面裡 ' + await o.ev(() => W1.LIFE.n)); await o.end(N);
+    }
+    for (const K of ['whale', 'koi', 'jelly']) {
+      const o = await open(i, '&auto=1&bot=0&sup=' + K), N = o.w + '×' + o.h + ' 地上 ' + K + '：'; await o.run(200); const c0 = await o.p.evaluate(K => { const s = G.segs[0]; G.foes = []; G.p.x = s.a + 1; G.p.y = G.O.top(G.p.x); G.p.on = 1; G.p.vx = 0; G.p.vy = 0; G.cam.x = G.p.x; G.cam.y = G.p.y; s.on = 1; G.supGo(K, s); return G.coin; }, K);
+      await o.run(75); T(await o.p.evaluate(K => !!G.sp && G.sp.k === K && W1.LIFE.n > 0, K), N + '沒有出來 ' + JSON.stringify(await o.st()));
+      if (K === 'koi') { await o.run(200); T(await o.ev(() => G.coin) > c0, N + '碰到錦鯉沒有加星幣'); }
+      if (K === 'jelly') { const y = await o.ev(() => { const f = G.sp.S.L.filter(f => !f.off)[0]; if (!f) return 'x'; const t = f.y + f.s * .62; G.p.x = f.x; G.p.y = t + 1; G.p.vy = -2; G.p.on = 0; G.p.st = 'play'; G.cam.x = f.x; window.my = -99; const s0 = G.step; G.step = function (d) { s0.call(G, d); window.my = Math.max(window.my, G.p.y); }; return t; }); await o.run(60); const m = await o.ev(() => window.my); T(y !== 'x' && m > y + 2.6, N + '踩水母沒有彈起來 ' + y + '➜' + m); }
+      T(await o.until('!G.sp||G.sp.k!=="' + K + '"', 14) >= 0, N + '沒有結束'); T(await o.ev(() => !G.sp ? W1.LIFE.n === 0 : true), N + '結束以後還留在畫面裡'); await o.end(N);
     }
   }
 
