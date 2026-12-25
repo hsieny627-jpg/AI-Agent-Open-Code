@@ -43,7 +43,7 @@
     me.mo = { value: 0 }; me.ms = { value: 0 };
     me.mC = mk('cloth', 0, tx, {}).material; mk('skin', 1, tf, {}); mk('hair', 2, tf, {}); mk('face', 3, tf, {}); mk('faceA', 3, tf, { at: '.02', tr: 1, mo: me.mo, ms: me.ms }, 3); if (h.e.q > 1 || h.ol) { mk('cloth', 0, tx, { ol: 1 }); mk('skin', 1, tf, { ol: 1 }); mk('hair', 2, tf, { ol: 1 }); mk('face', 3, tf, { ol: 1 }); }
     me.mw = {}; me.bt = 2; me.bk = 0; me.vx = V(); me.hp = V(); me.hv = V(); me.t = 0; me.q = MO.h.bones.map(function () { return Q(); }); me.T = V(); me.tl = new W.Tails(me, hd.tail, tx, op, K);
-    var J = h.J = {}; Object.keys(AL).forEach(function (k) { J[k] = B[AL[k]]; }); var grp = function (p, x, y, z) { var o = new T.Group(); o.position.set(x, y, z); p.add(o); return o; }; J.sw = grp(B.haR, -.082, -.030, .012); J.sw.rotation.set(90 * D, 0, 0); J.tip = grp(J.sw, 0, 1.30, 0); J.bs = grp(J.sw, 0, .22, 0); J.bk = grp(B.uchest, 0, .02, -.11);
+    var J = h.J = {}; Object.keys(AL).forEach(function (k) { J[k] = B[AL[k]]; }); var grp = function (p, x, y, z) { var o = new T.Group(); o.position.set(x, y, z); p.add(o); return o; }; J.sw = grp(B.haR, -.082, -.030, .012); J.sw.rotation.set(90 * D, 0, 0); J.tip = grp(J.sw, 0, 1.84, 0); J.bs = grp(J.sw, 0, .30, 0); J.bk = grp(B.uchest, 0, .02, -.11);
   };
   var R = W.Rig.prototype;
   R.kill = function () { this.h.root.remove(this.r); this.tl.kill(); };

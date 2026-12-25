@@ -100,18 +100,27 @@ def put(name, qt, lp=0, fps=30): OUTC[name] = dict(Q=qt[0], T=qt[1], lp=lp, fps=
 # ── 手擺的姿勢（滑翔、衝刺、縮成一團、被撞、騎乘）：說出每一節手腳往哪裡 ──
 def eul(x, y, z):  # Y·X·Z（度）
     x, y, z = np.radians([x, y, z]) / 2; qx = np.array([np.sin(x), 0, 0, np.cos(x)]); qy = np.array([0, np.sin(y), 0, np.cos(y)]); qz = np.array([0, 0, np.sin(z), np.cos(z)]); return qmulA(qmulA(qy[None], qx[None]), qz[None])[0]
-def pose(T=(0, 0, 0), hips=(0, 0, 0), spine=(0, 0, 0), chest=(0, 0, 0), uchest=(0, 0, 0), neck=(0, 0, 0), head=(0, 0, 0), aL=None, aR=None, lL=None, lR=None, fL=(0, 0, 0), fR=(0, 0, 0), hL=(0, 0), hR=(0, 0), sL=(0, 0, 0), sR=(0, 0, 0)):
+def pose(T=(0, 0, 0), hips=(0, 0, 0), spine=(0, 0, 0), chest=(0, 0, 0), uchest=(0, 0, 0), neck=(0, 0, 0), head=(0, 0, 0), aL=None, aR=None, lL=None, lR=None, fL=(0, 0, 0), fR=(0, 0, 0), hL=(0, 0), hR=(0, 0), sL=(0, 0, 0), sR=(0, 0, 0), bR=None):
     """aL ＝ (上手臂往哪裡, 前手臂往哪裡)；lL ＝ (大腿, 小腿)；方向都是「身體站直的時候」：x 左、y 上、z 前（胸、骨盆的座標）；hL ＝ 手掌（往外翻幾度、往手背彎幾度）；sL ＝ 肩膀"""
     Q = {k: np.array([0, 0, 0, 1.]) for k in KEY}; n1 = lambda v: np.array(v, float) / np.linalg.norm(v)
     for k, v in dict(hips=hips, spine=spine, chest=chest, uchest=uchest, neck=neck, head=head).items(): Q[k] = eul(*v)
     for s, sg, A, L, f in (('L', 1, aL, lL, fL), ('R', -1, aR, lR, fR)):
         u, v = map(n1, A); nn = np.cross(u, v); hy = -n1(nn) * sg if np.linalg.norm(nn) > .06 else np.array([0, 1., 0]); fr = lambda x: (lambda Y: np.stack([x * sg, Y, np.cross(x * sg, Y)], -1))(n1(hy - x * (hy @ x))); W1, W2 = fr(u), fr(v); Q['ua' + s] = m2q(W1[None])[0]; Q['la' + s] = m2q((W1.T @ W2)[None])[0]; hh = hL if sg > 0 else hR; Q['ha' + s] = qmulA(eul(-hh[0], 0, 0)[None], eul(0, 0, hh[1] * sg)[None])[0]; Q['sh' + s] = eul(*(sL if sg > 0 else sR))
         u, v = map(n1, L); nn = np.cross(u, v); X = n1(nn) if np.linalg.norm(nn) > .06 and nn[0] > 0 else np.array([1., 0, 0]); fl = lambda y: (lambda q: np.stack([q, -y, np.cross(q, -y)], -1))(n1(X - y * (X @ y))); W1, W2 = fl(u), fl(v); Q['ul' + s] = m2q(W1[None])[0]; Q['ll' + s] = m2q((W1.T @ W2)[None])[0]; Q['ft' + s] = eul(*f)
+    if bR is not None:  # 右手的劍要指哪裡（胸的座標）
+        b = n1(bR); v = n1(aR[1]); u = n1(aR[0]); nn = np.cross(u, v); hy = n1(nn) if np.linalg.norm(nn) > .06 else np.array([0, 1., 0]); Y = n1(hy - v * (hy @ v)); W2 = np.stack([-v, Y, np.cross(-v, Y)], -1); h = v - b * (v @ b); h = n1(h) if np.linalg.norm(h) > .05 else n1(np.cross(b, Y)); X = -h; Q['haR'] = m2q((W2.T @ np.stack([X, np.cross(b, X), b], -1))[None])[0]
     return Q, np.array(T, float)
 def poses(L, n, lp):  # 幾個姿勢平均排開
     m = len(L); Q = {k: [] for k in KEY}; T = []
     for i in range(n):
         u = i / n * m if lp else i / max(n - 1, 1) * (m - 1); a = int(u); t = u - a; t = t * t * (3 - 2 * t); A, B = L[a % m], L[(a + 1) % m]
+        for k in KEY: Q[k].append(slq(A[0][k][None], B[0][k][None], np.array([[t]]))[0])
+        T.append(A[1] * (1 - t) + B[1] * t)
+    return {k: cont(np.array(v)) for k, v in Q.items()}, np.array(T)
+def keys(L, n):  # [(時間 0～1, 姿勢, 進到這一格的快慢), …]：in ＝ 愈來愈快（揮出去）、out ＝ 愈來愈慢（收）、io ＝ 兩頭慢
+    Q = {k: [] for k in KEY}; T = []; E = dict(io=lambda t: t * t * (3 - 2 * t), out=lambda t: 1 - (1 - t) ** 2.4, lin=lambda t: t); E['in'] = lambda t: t ** 1.7
+    for i in range(n):
+        u = i / (n - 1); a = max(j for j in range(len(L) - 1) if u >= L[j][0] - 1e-9); t = E[L[a + 1][2]](min(1, (u - L[a][0]) / (L[a + 1][0] - L[a][0]))); A, B = L[a][1], L[a + 1][1]
         for k in KEY: Q[k].append(slq(A[0][k][None], B[0][k][None], np.array([[t]]))[0])
         T.append(A[1] * (1 - t) + B[1] * t)
     return {k: cont(np.array(v)) for k, v in Q.items()}, np.array(T)
@@ -132,7 +141,27 @@ def build():
     put('sprint', loop('m1', M1 + 'Male1_C03_Run.bvh', 2, 44, (15, 22), yaw='move'), 1); OUTC['sprint'].update(zip('QT', roll0((OUTC['sprint']['Q'], OUTC['sprint']['T']))))
     put('stop', clip('m2', M2 + 'Male2_C2_RunToStand.bvh', 0, 60, yaw='move'))
     put('jump', clip('m2', M2 + 'Male2_C19_RunToJumpToWalk.bvh', 9, 46, yaw='move'))
-    put('s1', yaw0(clip('m2', X3, 304, 340, sway='all'), 18)); put('s2', yaw0(clip('m2', X3, 1146, 1182, sway='all'), 20)); put('s3', clip('m2', X3, 1066, 1132, sway='all'))
+    put('s2', yaw0(clip('m2', X3, 1146, 1182, sway='all'), 20))
+    # ── 自己設計的三招（x 左、y 上、z 前；劍 ＝ bR）──
+    fw = (20, 0, 0)  # 腳尖
+    # 天頂劈：跳起來、劍高高舉過頭 ➜ 整個人往前壓，一路劈到底
+    A0 = pose(T=(0, .02, -.05), hips=(-12, -16, 0), spine=(-6, -4, 0), chest=(-8, -8, 0), uchest=(-8, -12, 0), neck=(10, 16, 0), head=(12, 20, 0), aL=((.50, .25, .83), (.18, .30, .93)), aR=((-.55, .80, -.12), (-.12, .92, -.36)), bR=(-.05, .30, -.95), lL=((.14, -.22, .96), (.05, -.97, -.10)), lR=((-.14, -.93, -.34), (-.06, -.66, -.75)), fL=(28, 0, 0), fR=(38, 0, 0))
+    A1 = pose(T=(0, .06, 0), hips=(-6, -4, 0), spine=(-6, 0, 0), chest=(-8, 0, 0), uchest=(-8, 0, 0), neck=(12, 4, 0), head=(14, 4, 0), aL=((.72, .05, .55), (.55, -.10, .80)), aR=((-.32, .94, .18), (-.05, .98, .20)), bR=(0, .70, -.72), lL=((.14, -.42, .90), (.05, -.98, -.10)), lR=((-.14, -.90, -.40), (-.06, -.72, -.68)), fL=(20, 0, 0), fR=(38, 0, 0))
+    A2 = pose(T=(0, -.17, .12), hips=(20, 10, 0), spine=(8, 6, 0), chest=(8, 8, 0), uchest=(6, 12, 0), neck=(-14, -14, 0), head=(-20, -18, 0), aL=((.80, -.30, -.52), (.70, -.10, -.70)), aR=((-.18, .05, .98), (.02, -.30, .95)), bR=(.02, .30, .95), lL=((.14, -.52, .84), (.04, -1, -.10)), lR=((-.14, -.90, -.40), (-.08, -.76, -.64)), fL=(-8, 0, 0), fR=(34, 0, 0))
+    A3 = pose(T=(0, -.27, .16), hips=(26, 18, 0), spine=(8, 8, 0), chest=(8, 10, 0), uchest=(8, 14, 0), neck=(-24, -22, 0), head=(-34, -30, 0), aL=((.82, .05, -.56), (.72, .30, -.62)), aR=((-.16, -.46, .87), (.02, -.58, .81)), bR=(.04, .60, .80), lL=((.16, -.40, .90), (.04, -1, -.18)), lR=((-.14, -.88, -.44), (-.08, -.72, -.68)), fL=(-14, 0, 0), fR=(36, 0, 0))
+    put('s1', keys([(0, A0, 'io'), (.16, A1, 'out'), (.36, A2, 'in'), (.55, A3, 'out'), (1, A3, 'io')], 26))
+    # 一閃：劍收在左腰、壓低 ➜ 一刀橫掃到右後方，定住
+    B0 = pose(T=(0, -.22, -.04), hips=(20, 34, 0), spine=(6, 10, 0), chest=(6, 12, 0), uchest=(6, 16, 0), neck=(-12, -30, 0), head=(-16, -34, 0), aL=((.62, -.76, -.10), (.18, -.52, .83)), aR=((.30, -.42, .86), (.92, -.30, .24)), bR=(.52, -.18, -.83), lL=((.22, -.62, .75), (.06, -1, -.12)), lR=((-.26, -.82, -.50), (-.10, -.76, -.64)), fL=(-4, 0, 0), fR=(30, 0, 0))
+    B1 = pose(T=(0, -.24, .06), hips=(22, 8, 0), spine=(6, 2, 0), chest=(6, 0, 0), uchest=(6, -2, 0), neck=(-14, -4, 0), head=(-18, -4, 0), aL=((.80, -.50, .20), (.70, -.40, .55)), aR=((-.18, -.06, .98), (.10, .00, .99)), bR=(.72, .05, .69), lL=((.18, -.50, .84), (.05, -1, -.14)), lR=((-.22, -.80, -.56), (-.10, -.66, -.74)), fL=(-8, 0, 0), fR=(34, 0, 0))
+    B2 = pose(T=(0, -.26, .14), hips=(22, -14, 0), spine=(5, -6, 0), chest=(5, -10, 0), uchest=(4, -14, 0), neck=(-14, 18, 0), head=(-18, 24, 0), aL=((.88, -.20, -.40), (.82, .05, -.56)), aR=((-.95, .06, .28), (-.99, .10, -.02)), bR=(-.70, .10, -.70), lL=((.16, -.42, .89), (.04, -1, -.18)), lR=((-.22, -.84, -.48), (-.10, -.74, -.66)), fL=(-12, 0, 0), fR=(36, 0, 0))
+    B3 = pose(T=(0, -.28, .16), hips=(22, -20, 0), spine=(5, -8, 0), chest=(5, -12, 0), uchest=(4, -16, 0), neck=(-14, 24, 0), head=(-18, 30, 0), aL=((.86, -.10, -.50), (.78, .18, -.60)), aR=((-.88, .20, -.10), (-.84, .30, -.42)), bR=(-.38, .42, -.82), lL=((.16, -.38, .91), (.04, -1, -.20)), lR=((-.22, -.82, -.52), (-.10, -.70, -.70)), fL=(-14, 0, 0), fR=(36, 0, 0))
+    put('s3', keys([(0, B0, 'io'), (.18, B1, 'in'), (.34, B2, 'lin'), (.60, B3, 'out'), (1, B3, 'io')], 26))
+    # 昇龍斬：蹲低、劍拖在後面 ➜ 一路往上挑，整個人飛起來
+    C0 = pose(T=(0, -.30, -.04), hips=(26, -26, 0), spine=(8, -8, 0), chest=(8, -10, 0), uchest=(6, -14, 0), neck=(-16, 24, 0), head=(-20, 28, 0), aL=((.42, -.30, .86), (-.30, -.10, .95)), aR=((-.62, -.60, -.50), (-.45, -.72, -.52)), bR=(-.10, -.52, -.85), lL=((.18, -.34, .92), (.05, -.98, -.22)), lR=((-.20, -.66, -.72), (-.08, -.70, -.70)), fL=(-16, 0, 0), fR=(38, 0, 0))
+    C1 = pose(T=(0, -.16, .04), hips=(14, -6, 0), spine=(4, -2, 0), chest=(2, -2, 0), uchest=(0, -2, 0), neck=(-10, 6, 0), head=(-12, 6, 0), aL=((.66, -.60, .45), (.60, -.60, .52)), aR=((-.22, -.52, .82), (-.04, -.20, .98)), bR=(0, -.66, .75), lL=((.16, -.40, .90), (.05, -1, -.10)), lR=((-.14, -.90, -.40), (-.06, -.90, -.42)), fL=(-6, 0, 0), fR=(38, 0, 0))
+    C2 = pose(T=(0, .06, .02), hips=(-8, -4, 0), spine=(-5, -2, 0), chest=(-7, -2, 0), uchest=(-7, 0, 0), neck=(4, 2, 0), head=(2, 0, 0), aL=((.80, -.50, -.30), (.66, -.48, -.56)), aR=((-.50, .74, .44), (-.26, .92, .30)), bR=(-.10, .55, .83), lL=((.12, -.16, .98), (.04, -.98, -.20)), lR=((-.08, -1, -.10), (-.05, -.97, -.24)), fL=(34, 0, 0), fR=(44, 0, 0))
+    C3 = pose(T=(0, .08, 0), hips=(-12, -10, 0), spine=(-5, -4, 0), chest=(-8, -5, 0), uchest=(-8, -4, 0), neck=(6, 6, 0), head=(5, 6, 0), aL=((.86, -.34, -.38), (.76, -.26, -.60)), aR=((-.56, .82, .06), (-.30, .94, -.14)), bR=(-.25, .62, -.74), lL=((.12, -.10, .99), (.04, -.95, -.32)), lR=((-.08, -1, -.14), (-.05, -.93, -.36)), fL=(36, 0, 0), fR=(46, 0, 0))
+    put('s4', keys([(0, C0, 'io'), (.16, C1, 'in'), (.34, C2, 'lin'), (.60, C3, 'out'), (1, C3, 'io')], 26))
     G = lambda a, b, c: pose(hips=(60 + a, 0, 0), spine=(-3, 0, 0), chest=(-5, 0, 0), uchest=(-8, 0, 0), neck=(-18, 0, 0), head=(-26, 0, 0), aL=((.93, .08 + b, -.34), (.88, -.06 + b, -.44)), aR=((-.93, .08 + b, -.34), (-.88, -.06 + b, -.44)), lL=((.10, -1, .04 + c), (.05, -1, -.30 + c)), lR=((-.09, -1, .16 - c), (-.05, -.86, -.52 - c)), fL=(34, 0, 0), fR=(38, 0, 0))
     put('glide', poses([G(0, 0, 0), G(3, .07, .05), G(1, .02, .02), G(-2, -.05, -.04)], 48, 1), 1)
     put('dash', poses([pose(hips=(66, 14, 0), spine=(-2, 6, 0), chest=(-4, 10, 0), uchest=(-4, 12, 0), neck=(-20, -18, 0), head=(-26, -16, 0), aL=((.55, .72, .42), (.18, .95, .25)), aR=((-.82, -.45, -.36), (-.72, -.55, -.42)), lL=((.10, -1, .22), (.04, -.8, -.6)), lR=((-.10, -1, -.12), (-.04, -1, -.22)), fL=(36, 0, 0), fR=(40, 0, 0))] * 2, 2, 0))

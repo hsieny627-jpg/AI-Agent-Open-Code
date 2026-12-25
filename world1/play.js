@@ -16,7 +16,7 @@
   /* ===== 遊戲 ===== */
   W.Game = function (host, o) {
     var g = this; o = o || {}; g.o = o; g.host = host; W.style(); g.gl = el(host, 'w1gl'); g.ui = el(host, 'w1ui'); g.e = new E3.Eng(g.gl, { q: o.q, dpr: o.dpr, fd: .008, fog: '#a9cdf0' }); g.t = 0; g.ts = 1; g.tws = []; g.zone = 0; g.words = []; g.plates = []; g.coin = 0; g.got = []; g.in = { l: 0, r: 0, j: 0, jb: 0 }; g.cam = { D: 9.6, h: 1.75, yaw: .16, lx: 2.5, ly: 1.62, fov: 46, x: 0, y: 0, vx: 0, k: 1, sp: 1 }; g.dead = 0; g.bot = o.bot || 0; g.stat = { ok: 0, miss: 0, first: 0, sen: [] };
-    g.e.shadow(17, 0, 0, 1024); g.hero = new W.Hero(g.e, { who: o.who }); g.nova = new W.Nova(g.e); g.p = { x: 0, y: 0, vx: 0, vy: 0, dir: 1, on: 0, coy: 0, aj: 0, gl: 0, st: 'play', inv: 0, safe: [0, 0], lt: 0, idle: 0 };
+    g.e.shadow(17, 0, 0, 1024); g.hero = new W.Hero(g.e, { who: o.who }); g.hero.onSword = function (a, b) { g.e.glows(a, 12, 3.4, g.hero.K.fx, .20, .40); g.e.ring(a, .85, { c: g.hero.K.fx, m: .24 }); g.e.light({ x: a.x, y: a.y, z: 1.4 }, g.hero.K.fx, 14, 8, .3); }; g.nova = new W.Nova(g.e); g.p = { x: 0, y: 0, vx: 0, vy: 0, dir: 1, on: 0, coy: 0, aj: 0, gl: 0, st: 'play', inv: 0, safe: [0, 0], lt: 0, idle: 0 };
     W.hud(g); g.coinM = null; g.last = 0;
     g._raf = function (t) { if (g.dead) return; requestAnimationFrame(g._raf); if (g.hold) return; var ms = g.last ? t - g.last : 16; g.last = t; g.e.tune(ms); var dt = Math.min(.05, ms / 1000); g.step(dt); g.draw(dt); };
   };
