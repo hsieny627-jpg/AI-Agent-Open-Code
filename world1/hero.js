@@ -35,12 +35,14 @@
     this.jump = function (dx, dy) { for (var i = 0; i < n; i++) { P[i].x += dx; P[i].y += dy; Q[i].x += dx; Q[i].y += dy; } };
   }
   W.Scarf = Scarf;
-  /* 刀光：刀尖、刀根每一格留下來的帶子 */
+  /* 刀光：刀尖、刀根每一格留下來的帶子；兩格中間再補 7 段圓滑的彎（出招很快也沒有折角）*/
   function Trail(e, c1, c2, n) {
-    var g = new T.BufferGeometry(), ar = new T.BufferAttribute(new Float32Array(n * 6), 3).setUsage(T.DynamicDrawUsage), uv = [], I = [], i, H = [], m = W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { c1: lin(c1), c2: lin(c2), uA: 0 }, v: 'wp=vec4(p,1.);', fd: 'uniform vec3 c1,c2;uniform float uA;', f: 'float y=vUv.y,x=vUv.x;float n=texture2D(uN,vec2(x*.7,y*1.3-uTm*2.)).b;float a=pow(1.-y,1.5)*smoothstep(0.,.35,x)*(.35+n*1.2);vec3 c=mix(c1,c2,smoothstep(.55,1.,x));c=mix(c,vec3(1.),smoothstep(.86,1.,x)*(1.-y));gl_FragColor=vec4(c*a*uA*2.2,0.);' });
-    for (i = 0; i < n; i++) { uv.push(0, i / (n - 1), 1, i / (n - 1)); if (i < n - 1) I.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } g.setAttribute('position', ar); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(I);
+    var SB = 7, N = (n - 1) * SB + 1, g = new T.BufferGeometry(), ar = new T.BufferAttribute(new Float32Array(N * 6), 3).setUsage(T.DynamicDrawUsage), uv = [], I = [], i, H = [], m = W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { c1: lin(c1), c2: lin(c2), uA: 0 }, v: 'wp=vec4(p,1.);', fd: 'uniform vec3 c1,c2;uniform float uA;', f: 'float y=vUv.y,x=vUv.x;float n=texture2D(uN,vec2(x*2.6,y*.35-uTm*.8)).b,n2=texture2D(uN,vec2(x*7.,y*.5-uTm*1.3)).g;float ed=smoothstep(.80,.985,x);float a=pow(1.-y,1.35)*(pow(x,2.2)*(.22+.95*n*n2*1.6)+ed*1.25);a*=smoothstep(0.,.12,1.-y-(1.-n)*.45*y);vec3 c=mix(c1,c2,smoothstep(.45,1.,x));c=mix(c,vec3(1.),ed*(1.-y)*.9);gl_FragColor=vec4(c*a*uA*1.7,0.);' });
+    for (i = 0; i < N; i++) { uv.push(0, i / (N - 1), 1, i / (N - 1)); if (i < N - 1) I.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } g.setAttribute('position', ar); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(I);
     var o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 36; e.S.add(o); this.m = m; this.o = o;
-    this.up = function (a, b, on, dt) { var u = m.uniforms.uA; u.value += ((on ? 1 : 0) - u.value) * Math.min(1, dt * (on ? 30 : 7)); o.visible = u.value > .02; H.unshift([a.x, a.y, a.z, b.x, b.y, b.z]); if (H.length > n) H.length = n; if (!on && u.value < .02) H.length = 1; for (i = 0; i < n; i++) ar.array.set(H[Math.min(i, H.length - 1)], i * 6); ar.needsUpdate = true; };
+    this.up = function (a, b, on, dt) {
+      var u = m.uniforms.uA, A = ar.array, L, k, q, t, c; u.value += ((on ? 1 : 0) - u.value) * Math.min(1, dt * (on ? 30 : 7)); o.visible = u.value > .02; H.unshift([a.x, a.y, a.z, b.x, b.y, b.z]); if (H.length > n) H.length = n; if (!on && u.value < .02) H.length = 1; if (!o.visible) return; L = H.length - 1;
+      for (i = 0; i < N; i++) { k = Math.min(L, Math.floor(i / SB)); t = k >= L ? 0 : i / SB - k; var p0 = H[Math.max(0, k - 1)], p1 = H[k], p2 = H[Math.min(L, k + 1)], p3 = H[Math.min(L, k + 2)], t2 = t * t, t3 = t2 * t; for (c = 0; c < 6; c++) { q = .5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t3); A[i * 6 + c] = q; } } ar.needsUpdate = true; };
   }
   W.Trail = Trail;
   /* 噴射火焰（往 -y 噴）*/
@@ -92,6 +94,17 @@
     me.up = function (dt, on) { me.t += dt; var b = h.big || 1, s = Math.sin(h.yaw), c = Math.cos(h.yaw), q = V(h.x - s * .46 * b + c * .40 * b, h.y + (1.40 + .05 * Math.sin(me.t * 2.1)) * b, h.z - c * .46 * b - s * .40 * b + .10), hm = h.st === 'idle' && h.ts > .15 && (h.w.idle || 0) > .55; me.hd = (me.hd || 0) + ((hm ? 1 : 0) - (me.hd || 0)) * Math.min(1, dt * 5); if (me.hd > .02) { var hp = h.at('hR').lerp(V().setFromMatrixPosition(rig.B.mi1R.matrixWorld), .8); hp.y += (.255 + .012 * Math.sin(me.t * 2.1)) * b; q.lerp(hp, me.hd); } if (!me.i || me.p.distanceTo(q) > 3) { me.i = 1; me.p.copy(q); } me.p.lerp(q, 1 - Math.exp(-dt * (7 + 12 * me.hd))); me.k += ((on ? 1 : 0) - me.k) * Math.min(1, dt * (on ? 6 : 26)); g.visible = me.k > .03; g.position.copy(me.p); g.scale.setScalar(Math.max(.001, me.k) * b * 1.15 * (1 - .12 * me.hd)); g.rotation.set(.12 * Math.sin(me.t * 1.3), me.t * .9, .16 + .10 * Math.sin(me.t * 1.7)); me.G[0].rotation.z += dt * 1.6; me.G[1].rotation.z -= dt * 1.6; };
     me.kill = function () { h.e.S.remove(g); };
   };
+  /* 殘影：衝過去的時候，後面留下 4 個發光的影子（同一個身體、凍住的骨頭）*/
+  W.Ghost = function (h, K) {
+    var me = this, c = h.rig.c, sk0 = h.rig.sk, NG = 4, i = 0, t0 = 0, L = []; me.L = L;
+    for (var k = 0; k < NG; k++) (function () {
+      var sk = new T.Skeleton(sk0.bones, sk0.boneInverses), m = W.shm({ add: 1, tr: 1, side: T.FrontSide, u: { c1: lin(K.fx), c2: lin(K.glow[1]), uA: 0 }, vd: 'varying vec3 vN;\n#include <common>\n#include <skinning_pars_vertex>\n', v: '\n#include <skinbase_vertex>\nvec3 objectNormal=normal;\n#include <skinnormal_vertex>\nvec3 transformed=p;\n#include <skinning_vertex>\nwp=modelMatrix*vec4(transformed,1.);vN=normalize(mat3(modelMatrix)*objectNormal);', fd: 'uniform vec3 c1,c2;uniform float uA;varying vec3 vN;', f: 'vec3 E=normalize(cameraPosition-vWp);float f=pow(1.-abs(dot(normalize(vN),E)),1.4);gl_FragColor=vec4((c1*(.16+f*.9)+c2*f*f*.7)*uA,0.);' }), M = [], a = { a: 0, sk: sk, m: m };
+      sk.update = function () { }; ['cloth', 'skin', 'hair', 'face'].forEach(function (n) { var s = new T.SkinnedMesh(c.G[n], m); s.frustumCulled = false; s.visible = false; s.renderOrder = 11; h.e.S.add(s); s.bind(sk, new T.Matrix4()); M.push(s); }); a.M = M; L.push(a);
+    })();
+    me.snap = function (v) { var a = L[i = (i + 1) % NG]; a.sk.boneMatrices.set(sk0.boneMatrices); if (a.sk.boneTexture) a.sk.boneTexture.needsUpdate = true; a.a = v || 1; };
+    me.up = function (dt, on) { t0 -= dt; if (on && t0 <= 0 && h.e.q > 1) { t0 = .042; me.snap(1); } L.forEach(function (a) { a.a = Math.max(0, a.a - dt * 3.4); var v = a.a > .02; a.m.uniforms.uA.value = a.a * a.a * .85; a.M.forEach(function (s) { s.visible = v; }); }); };
+    me.kill = function () { L.forEach(function (a) { a.M.forEach(function (s) { h.e.S.remove(s); }); a.sk.dispose(); a.m.dispose(); }); };
+  };
   /* 時鐘法陣：出招的時候，時鐘的刻度和齒輪繞著身體轉 */
   function clockTex(K) { var c = U.mk(512, 512), x = c.getContext('2d'), i, a, RN = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']; x.translate(256, 256); x.strokeStyle = x.fillStyle = '#fff'; var ring = function (r, w) { x.lineWidth = w; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.stroke(); }; ring(248, 5); ring(236, 2); ring(178, 3); ring(170, 7); for (i = 0; i < 60; i++) { a = i / 60 * TAU; x.save(); x.rotate(a); x.fillRect(-1.5 - (i % 5 ? 0 : 1.5), -234, i % 5 ? 3 : 6, i % 5 ? 9 : 17); x.restore(); } x.font = '700 40px Georgia,serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (i = 0; i < 12; i++) { x.save(); x.rotate(i / 12 * TAU); x.fillText(RN[i], 0, -197); x.restore(); } for (i = 0; i < 24; i++) { x.save(); x.rotate(i / 24 * TAU); x.fillRect(-8, -168, 16, 14); x.restore(); } var t = new T.CanvasTexture(c); t.generateMipmaps = true; return t; }
   W.Clock = function (h, K) {
@@ -108,8 +121,8 @@
   var HP = W.Hero.prototype;
   HP.wear = function (who) {
     var h = this, K = W.WHO[who]; h.who = who; h.K = K; W.rigLoad(K.f || who, function (c) {
-      if (h.who !== who) return; if (h.rig) { h.rig.kill(); h.ck.kill(); h.gls.kill(); }
-      h.rig = new W.Rig(h, c, K); h.wings = new W.Wings(h, { tex: c.t.w, info: { wing: c.hd.wing } }, K); h.ck = new W.Clock(h, K); h.swd = W.Sword(h.rig); h.gls = new W.Glass(h); h.swOn = -1; h.tr.m.uniforms.c1.value.copy(lin(K.fx)); h.root.visible = true; h.real = 1; if (h.onReal) h.onReal();
+      if (h.who !== who) return; if (h.rig) { h.rig.kill(); h.ck.kill(); h.gls.kill(); h.gho.kill(); }
+      h.rig = new W.Rig(h, c, K); h.wings = new W.Wings(h, { tex: c.t.w, info: { wing: c.hd.wing } }, K); h.ck = new W.Clock(h, K); h.swd = W.Sword(h.rig); h.gls = new W.Glass(h); h.gho = new W.Ghost(h, K); h.swOn = -1; h.tr.m.uniforms.c1.value.copy(lin(K.fx)); h.root.visible = true; h.real = 1; if (h.onReal) h.onReal();
     });
   };
   HP.set = function (s, imm) { if (s !== this.st || imm) this.ts = 0; this.st = s; if (imm) { this.w = {}; this.w[s] = 1; } };
@@ -133,9 +146,9 @@
   HP.up = function (dt, vx, vy) {
     var h = this, r = h.rig, w = h.w, s = 0, k, sp = SPD[h.st] || 13; vx = vx || 0; vy = vy || 0; h.t += dt; h.ts += dt; if (!(h.st in w)) w[h.st] = 0; for (k in w) { w[k] += ((k === h.st ? 1 : 0) - w[k]) * (1 - Math.exp(-dt * sp)); if (w[k] < .01 && k !== h.st) delete w[k]; else s += w[k]; }
     h.root.position.set(h.x, h.y, h.z); h.root.rotation.set(0, h.yaw, 0); var sq = h.sq; h.root.scale.set(1 + sq * .45, 1 - sq, 1 + sq * .45); if (h.big) h.root.scale.multiplyScalar(h.big); if (!r) { h.root.updateMatrixWorld(true); return; }
-    r.zero(); var bl = 0, gl = 0, up = 0, id = 0, dy = h.yaw - (h.yo === undefined ? h.yaw : h.yo); h.yo = h.yaw; for (k in w) { var a = w[k] / s; ST[k](h, r, a); bl += BL[k] * a; if (k === 'glide') gl += a; if (k === 'jump' || k === 'fall' || k === 'spin') up += a; if (k === 'idle') id = a; }
+    r.zero(); var bl = 0, gl = 0, up = 0, id = 0, rn = 0, dy = h.yaw - (h.yo === undefined ? h.yaw : h.yo); h.yo = h.yaw; for (k in w) { var a = w[k] / s; ST[k](h, r, a); bl += BL[k] * a; if (k === 'glide') gl += a; if (k === 'jump' || k === 'fall' || k === 'spin') up += a; if (k === 'idle') id = a; if (k === 'run') rn = a * clamp(h.rk, 0, 1); }
     h.ln = (h.ln || 0) + (clamp(dy / Math.max(dt, .004), -9, 9) * -1.6 - (h.ln || 0)) * Math.min(1, dt * 9); var br = Math.sin(h.t * 2.0), lk = h.look || 0;
-    r.apply({ hips: [h.pit + (h.lx || 0), 0, h.roll + h.ln], chest: [br * .8, 0, 0], uchest: [br * 1.0, lk * .25, 0], neck: [-br * .6, lk * .35, 0], head: [-br * .6 + (h.nod || 0), lk * .5, 0], uaL: [0, 0, 0], uaR: [0, 0, 0] });
+    r.apply({ hips: [h.pit + (h.lx || 0) + rn * 9, 0, h.roll + h.ln], chest: [br * .8 + rn * 3, 0, 0], uchest: [br * 1.0 + rn * 4, lk * .25, 0], neck: [-br * .6 - rn * 6, lk * .35, 0], head: [-br * .6 + (h.nod || 0) - rn * 8, lk * .5, 0], uaL: [0, 0, 0], uaR: [0, 0, 0] });
     /* 手：拿劍 ＝ 握緊；平常 ＝ 自然微彎，跑步 ＝ 半握 */
     var hold = bl > .3 ? 1 : 0; h.gp = (h.gp === undefined ? .4 : h.gp) + ((hold ? 1 : gl > .5 ? .16 : id > .5 ? .03 : .52) - (h.gp === undefined ? .4 : h.gp)) * Math.min(1, dt * 16); r.fingers('R', h.gp, 1); r.fingers('L', lerp(gl > .5 ? .12 : .50 - .16 * id + .02 * br, .62, bl), 1);
     /* 腳不要陷進地裡 */
@@ -143,8 +156,8 @@
     h.bl = bl; h.tr.up(h.at('bs'), h.at('tip'), bl > .5 && (h.st === 'slash' || h.st === 'dash'), dt);
     r.mouth(h.mt !== undefined ? h.mt : h.st === 'slash' && h.sk > .62 ? 3 : MT[h.st] || 0, h.e.cam && h.e.cam[0] && h.e.cam[0].position); r.ht.value = h.fl || 0; r.hair(dt, 0, 0); r.tl.up(dt, h.t, -vx, -vy);
     var on = bl > .3 ? 1 : 0, J = h.J; if (on !== h.swOn) { h.swOn = on; if (on) { J.sw.add(h.swd); h.sg = 0; if (h.onSword) h.onSword(h.gls.p, h.at('tip')); } } h.sg = clamp((h.sg || 0) + dt * (on ? 7.5 : -7), 0, 1); var sg = h.sg; h.swd.visible = sg > .02; h.swd.scale.set(sg, sg * (1 + .25 * Math.sin(sg * Math.PI)), sg); h.swd.g1.rotation.z += dt * (on ? 9 : 1.2); h.swd.bm.uniforms.uP.value = 1 + (1 - sg) * 2.5; h.gls.up(dt, !on && h.st !== 'ride');
-    var wg = clamp(gl + up * .45 + bl * .35 + .06, 0, 1); h.wo = (h.wo || 0) + (wg - (h.wo || 0)) * Math.min(1, dt * 11); h.wings.up(dt, h.wo, Math.sin(h.t * (gl > .4 ? 3.1 : 2.3)) * (gl > .4 ? .16 : .05) - up * .12, .75 + h.wo * .8 + (h.fl || 0) * .5);
-    h.ck.up(dt, h.st === 'slash' || h.st === 'dash' || h.st === 'win' || h.ckOn, h.x, h.y + 1.05 * (h.big || 1), h.z, h.big || 1);
+    var wg = clamp(gl + up * .45 + bl * .35 + .06, 0, 1); h.wo = (h.wo || 0) + (wg - (h.wo || 0)) * Math.min(1, dt * 11); h.wings.up(dt, h.wo, Math.sin(h.t * (gl > .4 ? 3.1 : 2.3)) * (gl > .4 ? .16 : .05) - up * .12, .75 + h.wo * .8 + gl * .5);
+    h.gho.up(dt, h.st === 'dash' || (h.st === 'slash' && h.sk < .45)); h.ck.up(dt, h.st === 'slash' || h.st === 'dash' || h.st === 'win' || h.ckOn, h.x, h.y + 1.05 * (h.big || 1), h.z, h.big || 1);
   };
   HP.jumpTo = function () { if (this.rig) { this.rig.tl.jump(); this.rig.hs = null; } };
   HP.skin = function (who) { if (W.WHO[who] && who !== this.who) this.wear(who); };
