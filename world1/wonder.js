@@ -145,7 +145,7 @@
   var SP0 = P.step; P.step = function (dt) {
     var g = this, p = g.p, k, v = g.H.co.style.display !== 'none' && !g._how, now = Date.now(), re = g.last && g._nw ? Math.min(1, (now - g._nw) / 1000) : dt; g._nw = now;
     if (v !== g.hv) { g.hv = v; ['hp', 'tm', 'pw'].forEach(function (k) { if (g.H[k]) g.H[k].style.display = v ? '' : 'none'; }); } if (v && g.H.tm && g.cur && !g.cur.done && g.hudW !== (k = g.e.W + '|' + g.e.H + '|' + (g.H.pw ? g.H.pw.k : ''))) { g.hudW = k; g.hudR = g.H.hp.offsetLeft + g.H.hp.offsetWidth + 6; g.hudB = g.H.tm.offsetTop + g.H.tm.offsetHeight; k = g.H.pw; if (k && k.children.length) { g.hudR = Math.max(g.hudR, k.offsetLeft + k.offsetWidth + 6); g.hudB = Math.max(g.hudB, k.offsetTop + k.offsetHeight + 4); } }   /* 左邊的標籤（夥伴、武器）也不可以被英文字蓋住 */
-    if (v && g.run && !g.over) { g.left -= re; g.clockUI(); if (g.left <= 0) g.timeUp(); if (g.gi > 0) { g.gi -= dt; if (g.gi <= 0) g.small(); else g.foes.forEach(function (f) { if (f.on && !f.gold && Math.abs(f.x - p.x) < 1.7 && f.y - p.y < 4) f.die(0); }); } g.pwUI(); }
+    if (v && g.run && !g.over) { if (!g.nmA) g.left -= re; /* 出大招的名字題：時間停住 */ g.clockUI(); if (g.left <= 0) g.timeUp(); if (g.gi > 0) { g.gi -= dt; if (g.gi <= 0) g.small(); else g.foes.forEach(function (f) { if (f.on && !f.gold && Math.abs(f.x - p.x) < 1.7 && f.y - p.y < 4) f.die(0); }); } g.pwUI(); }
     SP0.call(g, dt); dt = g.dt; if (g.shd && g.shM) { g.shM.position.set(p.x, p.y + 1.02, p.z || 0); g.shM.scale.setScalar(1.28 * (g.hero.big || 1)); } g.supUp(dt); g.xcUp(dt); g.chUp(dt);
     /* 寶箱藏在哪個字裡：整句排好的那一刻才決定 */
     g.plates.forEach(function (q) { var s = q.s; if (s && s.ck === -2 && s.done) { var n = s.q.t.length - 1; s.ck = Math.floor(Math.random() * n); } });

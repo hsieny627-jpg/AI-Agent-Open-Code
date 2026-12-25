@@ -94,15 +94,15 @@
     me.up = function (dt, on) { me.t += dt; var b = h.big || 1, s = Math.sin(h.yaw), c = Math.cos(h.yaw), q = V(h.x - s * .46 * b + c * .40 * b, h.y + (1.40 + .05 * Math.sin(me.t * 2.1)) * b, h.z - c * .46 * b - s * .40 * b + .10), hm = h.st === 'idle' && h.ts > .15 && (h.w.idle || 0) > .55; me.hd = (me.hd || 0) + ((hm ? 1 : 0) - (me.hd || 0)) * Math.min(1, dt * 5); if (me.hd > .02) { var hp = h.at('hR').lerp(V().setFromMatrixPosition(rig.B.mi1R.matrixWorld), .8); hp.y += (.255 + .012 * Math.sin(me.t * 2.1)) * b; q.lerp(hp, me.hd); } if (!me.i || me.p.distanceTo(q) > 3) { me.i = 1; me.p.copy(q); } me.p.lerp(q, 1 - Math.exp(-dt * (7 + 12 * me.hd))); var ox = me.p.x - h.x, fy = me.p.y - h.y; if (me.hd < .5 && Math.abs(ox) < .44 * b && fy > 1.02 * b && fy < 2.2 * b) me.p.z = Math.min(me.p.z, h.z - .40 * b); if (h.petOn && me.hd < .5) on = 0;   /* 夥伴跟在後面的時候，沙漏先收起來，不要擋住夥伴；站著不動 ➜ 拿在手上 */ me.k += ((on ? 1 : 0) - me.k) * Math.min(1, dt * (on ? 6 : 26)); g.visible = me.k > .03; g.position.copy(me.p); g.scale.setScalar(Math.max(.001, me.k) * b * (1.02 - .14 * me.hd)); g.rotation.set(.10 * Math.sin(me.t * 1.3), Math.sin(me.t * .8) * .55 + .1, .12 + .10 * Math.sin(me.t * 1.7)); if (me.m) { me.m.em.value = 1.05 + .3 * Math.sin(me.t * 2.6); if (me.m.pt.a) { me.m.pt.a.rotation.z = me.t * .9; me.m.pt.b.rotation.z = -me.t * .35; } } };
     me.kill = function () { h.e.S.remove(g); };
   };
-  /* 殘影：衝過去的時候，後面留下 4 個發光的影子（同一個身體、凍住的骨頭）*/
+  /* 殘影：衝過去的時候，後面留下 2 個發光的影子（同一個身體、凍住的骨頭）；4 個會多 11 萬個三角形，慢的平板會卡 */
   W.Ghost = function (h, K) {
-    var me = this, c = h.rig.c, sk0 = h.rig.sk, NG = 4, i = 0, t0 = 0, L = []; me.L = L;
+    var me = this, c = h.rig.c, sk0 = h.rig.sk, NG = 2, i = 0, t0 = 0, L = []; me.L = L;
     for (var k = 0; k < NG; k++) (function () {
       var sk = new T.Skeleton(sk0.bones, sk0.boneInverses), m = W.shm({ add: 1, tr: 1, side: T.FrontSide, u: { c1: lin(K.fx), c2: lin(K.glow[1]), uA: 0 }, vd: 'varying vec3 vN;\n#include <common>\n#include <skinning_pars_vertex>\n', v: '\n#include <skinbase_vertex>\nvec3 objectNormal=normal;\n#include <skinnormal_vertex>\nvec3 transformed=p;\n#include <skinning_vertex>\nwp=modelMatrix*vec4(transformed,1.);vN=normalize(mat3(modelMatrix)*objectNormal);', fd: 'uniform vec3 c1,c2;uniform float uA;varying vec3 vN;', f: 'vec3 E=normalize(cameraPosition-vWp);float f=pow(1.-abs(dot(normalize(vN),E)),1.4);gl_FragColor=vec4((c1*(.16+f*.9)+c2*f*f*.7)*uA,0.);' }), M = [], a = { a: 0, sk: sk, m: m };
       sk.update = function () { }; ['cloth', 'skin', 'hair', 'face'].forEach(function (n) { var s = new T.SkinnedMesh(c.G[n], m); s.frustumCulled = false; s.visible = false; s.renderOrder = 11; h.e.S.add(s); s.bind(sk, new T.Matrix4()); M.push(s); }); a.M = M; L.push(a);
     })();
     me.snap = function (v) { var a = L[i = (i + 1) % (h.gN || NG)]; a.sk.boneMatrices.set(sk0.boneMatrices.subarray(0, Math.min(sk0.boneMatrices.length, a.sk.boneMatrices.length))); if (a.sk.boneTexture) a.sk.boneTexture.needsUpdate = true; a.a = v || 1; };
-    me.up = function (dt, on) { t0 -= dt; if (on && t0 <= 0 && h.e.q > 1) { t0 = h.gN ? .065 : .042; me.snap(1); } L.forEach(function (a) { a.a = Math.max(0, a.a - dt * 3.4); var v = a.a > .02; a.m.uniforms.uA.value = a.a * a.a * .85; a.M.forEach(function (s) { s.visible = v; }); }); };
+    me.up = function (dt, on) { t0 -= dt; if (on && t0 <= 0 && h.e.q > 1) { t0 = .065; me.snap(1); } L.forEach(function (a) { a.a = Math.max(0, a.a - dt * 3.4); var v = a.a > .02; a.m.uniforms.uA.value = a.a * a.a * .85; a.M.forEach(function (s) { s.visible = v; }); }); };
     me.kill = function () { L.forEach(function (a) { a.M.forEach(function (s) { h.e.S.remove(s); }); a.sk.dispose(); a.m.dispose(); }); };
   };
   /* 時鐘法陣：出招的時候，時鐘的刻度和齒輪繞著身體轉 */
