@@ -11,10 +11,13 @@ module.exports = function (o) {
   const cut = (a, b) => { const i = o.JS.indexOf(a), j = o.JS.indexOf(b, i); if (i < 0 || j < 0) throw new Error('抄不到：' + a); return o.JS.slice(i, j); };
   const SH = cut('function cap(s)', '/* 聲音 */') + cut('function pz(p)', '/* ── 開始') + cut('var STY=', 'function artGo()');
   const SCORE = require('../score/_client.js').home(4, '../', 'school');
+  /* 🔍 全文、信、作品分析：每個英文字都連到秒懂頁（老師 2026-12-19 的永久規則）；點一行 ＝ 唸那一行 */
+  const WZ = require('../lesson/_wpzoom.js')([].concat(o.ZT, T), '../phonics/au/', { sel: '.ltr .gw, .gd .gw', w: 'function(t){var b=t.querySelector("b");return b?b.textContent.replace(/[.,!?]/g,""):""}', zh: 'function(t){var z=t.querySelector("i");return z?z.textContent.trim():""}', ic: 'function(t){return ""}' });
+  if (WZ.miss.length) console.log('🔍 動態牆查不到：' + WZ.miss.join(' '));
   const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>📱 班級動態牆｜四年級 Review 2</title>
-<style>${o.ACSS}${rd('_wall150.css')}</style></head><body>
+<style>${o.ACSS}${WZ.CSS}${rd('_wall150.css')}</style></head><body>
 <script>window.SCNOPW=1</script>${SCORE}
 <script src="../live/fb.js"></script>
 <script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8')}</script>
@@ -25,7 +28,7 @@ module.exports = function (o) {
 <script>${rd('_wallsay.js').replace(/\nif \(typeof module[^\n]*\n?/, '\n')}</script>
 <script>${rd('_map121.js')}</script>
 <script>${rd('_wall150.js')}</script>
-</body></html>`;
+${WZ.HTML}</body></html>`;
   fs.writeFileSync(path.join(__dirname, 'wall.html'), html);
   console.log('wall ok：優點 ' + S.STAR.length + ' 句、鼓勵 ' + S.WISH.length + ' 句、語音 ' + r.total + '（新做 ' + r.made + '）');
 };

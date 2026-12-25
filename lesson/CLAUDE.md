@@ -30,6 +30,7 @@
 | `_wpop_swap.js` 每跑一次多一份重設樣式 | 換的時候把舊的一起拿掉；連跑兩次結果一樣（換了 0 頁）|
 
 - **同一個字有很多個錄音，選哪一個**：`tools/wsnd_pick.py` 讓電腦聽寫，第一個聽對的（記在 `lesson/_wsnd_pick.json`）；開頭聲音太輕的字用 `tools/wsnd_fix.py` 重做（`lesson/wax/字.mp3`；不可以放 `lesson/wau/`，那裡沒登記的檔會被自動刪掉）。加了新字（`_zy.js`）➜ 重跑 `TTS_MODELS=… node lesson/_wsnd_build.js`，全站都沒有錄音的字會自己做新的。
+- 2026-12-25 加了 125 個字（動態牆的回饋句子 21 個 `lesson/_zy_wall.js`＋拉霸機的 CVC 字），`wsnd.js` 現在 1,494 個字。電腦聽寫 8 次都聽不對、只好留第一次的：vex（拉霸機那一頁用自己的錄音，不受影響）。
 - 量測 `node lesson/_verify_150.js`（74 種網頁，每一種點一個字：有聲音、〔再聽一次〕也有、每一個字母的寬高跟標準頁一樣、檔案真的存在；`PART=1/3`…可以分開同時跑）、`_verify_wpclash.js`；`_verify_107、108、109、109b、132、140` 都加了 `PART=1/6` 分開跑。
 
 ## 2026-12-19 第一百三十三次（老師 Q7 乙：park、short 中間的 r 也唸 ㄦ）
