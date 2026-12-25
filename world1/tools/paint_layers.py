@@ -5,6 +5,7 @@ import sys, os, json, time, importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paint_seg import *
 from scipy import ndimage as nd
+from paint_gear import regear, hub_of, samp, D2
 ZN = sys.argv[1] if len(sys.argv) > 1 else 'z1'; CF = importlib.import_module('paint_' + ZN); STEP = sys.argv[2:] or ['bg', 'mask', 'sky', 'fill', 'gear', 'pack']
 OUT = ENV + '/pl/' + ZN; os.makedirs(OUT, exist_ok=True); HERE = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(HERE, '..', 'env')
 K = 2; PIC = Pic(CF.SRC, CF.UP); W, H = PIC.w, PIC.h; A = cv2.resize(PIC.a, (W * K, H * K), interpolation=cv2.INTER_AREA).astype(np.float32) / 255   # 2x、RGB 0～1
@@ -154,8 +155,25 @@ def puff(w, h, seed, f=(3, 6, 12, 24)):
     for q in f: z += (cv2.resize(R.rand(max(3, q * h // w + 2), q + 2).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) - .5) * am; am *= .56
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); e = np.hypot((xx + .5) / w * 2 - 1, (yy + .5) / h * 2 - 1); a = np.clip((1 - e) * 1.55 + z * .85 - .18, 0, 1); a = a * a * (3 - 2 * a) * np.clip((1 - e) * 4, 0, 1); g = cv2.GaussianBlur(a, (0, 0), h * .05); gy = np.roll(g, h // 14, 0) - g; c = .93 + np.clip(gy * 1.2, -.12, .07); return np.dstack([np.repeat(c[..., None], 3, 2), a])
 def step_gear():
-    G = {n: sprite(d) for n, d in CF.SPR.items()}
-    for n, g in G.items(): sv('g_' + n, g)
+    I4 = PIC.a.astype(np.float32) / 255; hb = hub_of(I4, *CF.HUB); G = {}; AL = {}
+    def a4(d):
+        k = (d['ly'], d.get('al'))
+        if k in AL: return AL[k]
+        if k[1] == 'lum': o = np.clip((cv2.GaussianBlur(cv2.cvtColor(I4, cv2.COLOR_RGB2LAB)[..., 0], (0, 0), .7) - 46) / 14, 0, 1)                                  # 亮的 ＝ 齒輪、暗的 ＝ 後面的機器
+        elif k[1] == 'sky': b = cv2.GaussianBlur(I4, (0, 0), .6); o = np.clip((b[..., 0] - b[..., 2]) * 255 / 24 + .9, 0, 1); o = np.maximum(o, np.clip((.44 - b.mean(2)) * 9, 0, 1))      # 藍的 ＝ 天空；暗的 ＝ 描線
+        else: a = ld(k[0] + '_a'); o = np.zeros(I4.shape[:2], np.float32); x0, y0 = [v * 4 for v in CF.LAYERS[k[0]]['box'][:2]]; q = np.clip(cv2.resize(a, (a.shape[1] * 4 // K, a.shape[0] * 4 // K), interpolation=cv2.INTER_CUBIC), 0, 1); h, w = min(q.shape[0], o.shape[0] - y0), min(q.shape[1], o.shape[1] - x0); o[y0:y0 + h, x0:x0 + w] = q[:h, :w]
+        AL[k] = o; return o
+    erm = {}
+    for n in CF.LAYERS: erm[n] = np.zeros((H, W), np.uint8); [cv2.fillPoly(erm[n], [np.round(np.array(p, np.float64) * 16).astype(np.int32)], 1, cv2.LINE_8, 4) for p in CF.ER.get(n, [])]
+    for n, d in CF.SPR.items():       # 顏色 ＝ 畫裡看得到的整段環的平均（不是只有抄的那一小段，那裡可能剛好反光）
+        t = np.arange(0, 360, 2.); z = np.linspace(d['rin'] + .04, d['root'] - .02, 7); X = d['c'][0] + d['r'][0] * z[:, None] * np.cos(t * D2); Y = d['c'][1] + d['r'][1] * z[:, None] * np.sin(t * D2); q = np.median(samp(I4, X * 4 - .5, Y * 4 - .5), 0); ok = erm[d['ly']][np.clip(Y.mean(0).astype(int), 0, H - 1), np.clip(X.mean(0).astype(int), 0, W - 1)] > 0; ok = ok if ok.sum() > 8 else np.ones(len(t), bool); d = dict(d, tone=list(np.median(q[ok], 0) * 255 * d.get('tk', 1))); G[n] = regear(I4, a4(d), d, d['px'], hb); sv('g_' + n, G[n])
+    # 每一個齒輪四個角的明暗：畫裡看得到的那一段（環上）÷ 齒輪圖的平均 ➜ 四個角（最小平方，看不到的角 ＝ 平均）
+    LT = []; Lu = lambda c: c @ np.array([.3, .59, .11], np.float32)
+    for g in CF.GEARS:
+        d = CF.SPR[g[4]]; er = erm[g[0]]; s = G[g[4]]; Rn = d['px']; t = np.arange(0, 360, 2.); z = np.linspace(d['rin'] + .03, d['root'] - .02, 9); q = samp(s[..., :3], Rn + 4 + Rn * z[:, None] * np.cos(t * D2), Rn + 4 + Rn * z[:, None] * np.sin(t * D2)); ls = np.median(Lu(q)); X = g[1][0] + g[2] * z[:, None] * np.cos(t * D2); Y = g[1][1] + g[3] * z[:, None] * np.sin(t * D2); lp = np.median(Lu(samp(I4, X * 4 - .5, Y * 4 - .5)), 0); m = np.clip(Y.mean(0).astype(int), 0, H - 1), np.clip(X.mean(0).astype(int), 0, W - 1); ok = er[m] > 0 if len(g) < 10 or not g[9] else np.ones(len(t), bool)
+        if ok.sum() < 8: ok[:] = True
+        y = (lp / ls)[ok]; u, v = np.cos(t[ok] * D2) * .82 * .5 + .5, np.sin(t[ok] * D2) * .82 * .5 + .5; M = np.stack([(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v], 1); mu = np.median(y); k = .8; S = np.linalg.solve(M.T @ M + k * np.eye(4), M.T @ (y - mu)) + mu; LT.append([round(float(np.clip(v, .55, 1.5)), 2) for v in S]); print(g[4], 'light', LT[-1], 'tone', (np.median(q.reshape(-1, 3), 0) * 255).round())
+    json.dump(LT, open(OUT + '/light.json', 'w'))
     sv('g_hand', hands()); sv('g_mist', puff(512, 200, 5)); sv('g_mist2', puff(384, 160, 11))
     w = sum(g.shape[1] for g in G.values()); o = np.ones((max(g.shape[0] for g in G.values()), w, 3), np.float32) * .6; x = 0
     for g in G.values(): h, q = g.shape[:2]; o[:h, x:x + q] = g[..., :3] * g[..., 3:] + o[:h, x:x + q] * (1 - g[..., 3:]); x += q
@@ -213,7 +231,7 @@ def step_pack():
             for (p, dx, dy, b) in CF.FLOW.get(n, []): m = np.zeros(FL.shape[:2], np.uint8); cv2.fillPoly(m, [np.round((np.array(p) * k + [ox, oy]) * 16).astype(np.int32)], 1, cv2.LINE_8, 4); m = cv2.GaussianBlur(ero(m > 0, max(1, int(b * k * .8))).astype(np.float32), (0, 0), max(.8, b * k * .6)); FL[r + (0,)] += (m * dx / 127.5)[r]; FL[r + (1,)] += (m * dy / 127.5)[r]
             for (p, s, b) in CF.SWAY.get(n, []): m = np.zeros(FL.shape[:2], np.uint8); cv2.fillPoly(m, [np.round((np.array(p) * k + [ox, oy]) * 16).astype(np.int32)], 1, cv2.LINE_8, 4); FL[r + (2,)] = np.maximum(FL[r + (2,)], (cv2.GaussianBlur(m.astype(np.float32), (0, 0), max(.8, b * k)) * s)[r])
         else: T['s'][n[2:]] = [round(v, 5) for v in uv]
-    T['g'] = [[g[0], round(g[1][0], 2), round(g[1][1], 2), g[2], g[3], g[4], g[5], list(g[6]), list(g[7]) if isinstance(g[7], tuple) else g[7], list(g[8]), g[9] if len(g) > 9 else 0] for g in CF.GEARS]; T['c'] = [CF.CLK['layer'], CF.CLK['c'][0], CF.CLK['c'][1]] if CF.CLK else 0
+    LT = json.load(open(OUT + '/light.json')); cl = lambda c: [round(v / 255, 3) for v in c] if c else 0; T['g'] = [[g[0], round(g[1][0], 2), round(g[1][1], 2), g[2], g[3], g[4], g[5], list(g[6]), cl(g[7]), LT[i], g[9] if len(g) > 9 else 0, cl(g[8])] for i, g in enumerate(CF.GEARS)]; T['c'] = [CF.CLK['layer'], CF.CLK['c'][0], CF.CLK['c'][1]] if CF.CLK else 0
     q8 = lambda a: (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8); os.makedirs(SITE, exist_ok=True)
     Image.fromarray(q8(O), 'RGBA').save(SITE + '/%sa.webp' % ZN, quality=CF.Q[0], method=6, exact=True, alpha_quality=95); Image.fromarray(q8(ld('sky'))).save(SITE + '/%ss.webp' % ZN, quality=CF.Q[1], method=6); Image.fromarray(q8(FL)).save(SITE + '/%sm.webp' % ZN, lossless=True, method=6); show('atlas', O[..., :3] * O[..., 3:] + (1 - O[..., 3:]) * .4, .35); show('flow', FL)
     f = os.path.join(HERE, '..', 'terr.js'); t = open(f, encoding='utf8').read(); mk = '/*PT:%s*/' % ZN; j = json.dumps(T, separators=(',', ':'), ensure_ascii=False)
