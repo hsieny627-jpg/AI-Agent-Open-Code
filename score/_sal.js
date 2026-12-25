@@ -23,6 +23,9 @@ module.exports = function (BANK) {
   AB.A.forEach(x => { PH[x.L] = '../phonics/au/' + x.au + '.mp3'; });
   AB.W.forEach(w => { PW[w.w.toLowerCase()] = '../phonics/au/' + w.au + '.mp3'; });
   SN.ALL.forEach(x => x.sp.forEach(s => { if (!PS[s]) PS[s] = '../phonics/au/' + x.au + '.mp3'; }));
+  /* 2026-12-25 第一百五十次：注音的選項（「is 的 s 唸哪一個聲音？」）也有 🔊。小的注音先唸，寫在前面（ㄝ一）；注音一樣的（y 和 ee 都是一）用母音那一個 */
+  const ZS = { 'ㄨㄜ': '../phonics/au/w-uh.mp3' }, TT = JSON.parse(fs.readFileSync(path.join(ROOT, 'phonics', 'map.html'), 'utf8').match(/,TT=(\{.*?\}),REALC=/)[1]);
+  ['ee', 'uu', 'uh', 'rr'].concat(Object.keys(TT)).forEach(k => { const t = TT[k], z = (t.sup || '') + t.zh, f = '../phonics/au/s_' + k + '.mp3'; if (/[\u3105-\u312f]/.test(z) && !ZS[z] && fs.existsSync(path.join(ROOT, f.slice(3)))) ZS[z] = f; });
   const M = {}, add = t => { const e = enOf(t); if (!e) return; const k = ak(e); if (k in M) return; const f = find(e); if (f) M[k] = f; };
   /* 秒懂 複習 動畫 的 圖（🤫 ＝ Be quiet, please.、💡 ＝ Turn on the light.）：g3mid／midterm 的 _rva_data.js 裡 有 圖＋英文 的 那一頁 */
   ['g3mid', 'midterm'].forEach(d => { const G = d === 'g3mid' ? 'g3:' : 'g4:', walk = x => { if (Array.isArray(x)) return x.forEach(walk); if (!x || typeof x !== 'object') return;
@@ -44,7 +47,7 @@ module.exports = function (BANK) {
   const nz = t => String(t || '').replace(/[\s　]+/g, ''), need = new Set(), ZE = {};
   Object.keys(BANK).forEach(s => BANK[s].qs.forEach(q => { if (q.au && !q.al && /🎧|聽/.test(String(q.q || '')) && !enOf(q.q)) (q.o || []).forEach(o => { if (/[㐀-鿿]/.test(o) && !/[A-Za-z]/.test(o)) need.add(nz(o)); }); }));
   Object.keys(BANK).forEach(s => BANK[s].qs.forEach(q => { const k = nz(q.az); if (k && need.has(k) && q.ae && q.au && !ZE[k]) ZE[k] = [q.ae, q.au]; }));
-  return { PRE: PRE.map(d => '../' + d + '/'), M, LN, PH, PS, PW, EM, R2, ZE };
+  return { PRE: PRE.map(d => '../' + d + '/'), M, LN, PH, PS, PW, EM, R2, ZE, ZS };
 };
 module.exports.enOf = enOf;
 /* Review 2 的 圖 選項（🐱❤🐛 ＝ 牠 喜歡 蟲、🐟 🎤 ＝ 牠 會 唱歌）➜ 換掉 正確 句子 的 東西／動作（老師看板 _teacher.js r2En 同 一個 規則）*/

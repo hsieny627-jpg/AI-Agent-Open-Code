@@ -1075,6 +1075,7 @@ function sOf(q,t,i,g){t=String(t==null?'':t);if(!t)return null;
   var lt=/^\\s*([A-Za-z])(?:\\s*([A-Za-z]))?\\s*$/.exec(t);
   if(lt&&(!lt[2]||lt[1].toLowerCase()===lt[2].toLowerCase())){var l=lt[1].toLowerCase();if(fs&&SAL.PH[l])return {u:SAL.PH[l],t:l};if(!fs&&SAL.LN[l]&&(lt[2]||/^[A-Z]$/.test(lt[1])||!/[A-Za-z]{2}/.test(String(q.ae||''))))return {u:SAL.LN[l],t:l}}
   if(ph&&i>=0&&SAL.PS[t.trim()]&&!/^[A-Za-z]{3,}$/.test(t.trim()))return {u:(i===0&&q.au)?q.au:SAL.PS[t.trim()],t:t};
+  if(i>=0&&SAL.ZS&&SAL.ZS[t.replace(/\\s+/g,'')])return {u:SAL.ZS[t.replace(/\\s+/g,'')],t:''};   /* 選項是注音 ➜ 唸那個聲音 */
   if(!/[A-Za-z\\u3400-\\u9fff]/.test(t)){var tt=t.trim(),pz={'?':'問號','.':'句點',',':'逗號','!':'驚嘆號','’':'縮寫 符號',"'":'縮寫 符號'};if(pz[tt])return {z:pz[tt]};if((i<=0)&&q.ae&&tt)return {u:q.au||'',t:q.ae};var em=SAL.EM[tt]||SAL.EM['g'+g+':'+tt];if(em)return {u:em[1],t:em[0]};var r2=r2En(tt,q.ae,SAL.R2);if(r2){var f2=SAL.M[sAk(r2)];return {u:f2?sUrl(f2):'',t:r2}}}
   if(i>=0&&sLz(q)&&/[㐀-鿿]/.test(t)&&!/[A-Za-z]/.test(t)){if(i===0)return {u:q.au,t:q.ae};var ze=SAL.ZE&&SAL.ZE[t.replace(/[\\s　]+/g,'')];if(ze)return {u:ze[1],t:ze[0]}}
   var e=sEn(t);

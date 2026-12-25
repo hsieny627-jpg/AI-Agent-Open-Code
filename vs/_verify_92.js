@@ -12,7 +12,7 @@ const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__VSREC 
   window.__VSLIVE = { poll: (p, ms, cb) => { setTimeout(() => cb(window.__CR), 20); return () => {}; }, set: () => Promise.resolve(true) };
   localStorage.setItem('score_act', String(Date.now())); };
 async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(INIT, o); await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + o.room);
+  await p.addInitScript(INIT, o); await p.goto(SV.url + '/vs/index.html' + '?live=' + o.room);
   await p.waitForSelector('#vok', { timeout: 8000 }); const intro = await p.evaluate(() => document.getElementById('vcv').innerText); if (process.env.DBG) console.log(tag, await p.evaluate(() => JSON.stringify({ S: VS.st() && VS.st().side.map(x => x && [x.id, x.rn]), ls: Object.keys(localStorage) }))); await p.waitForTimeout(100); await p.click('#vok');
   const R = [];
   for (let i = 0; i < 40; i++) {
@@ -28,7 +28,8 @@ async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = [
   await p.waitForTimeout(300);
   const end = await p.evaluate(() => ({ over: VS.st().over, rec: window.__VSREC, max: VS.st().max, gd: VS.st().gd, r: VS.st().r, txt: document.body.innerText, mem: Object.keys(localStorage).filter(k => /^vsr_/.test(k)).map(k => [k, JSON.parse(localStorage.getItem(k))]) }));
   errs.forEach(e => E.push(tag + ' 錯誤 ' + e)); await p.close(); return { R, end, intro }; }
-(async () => { const br = await chromium.launch();
+let SV = null;   /* 2026-12-25：用網址打開（file:// 重新整理會忘記東西 ＝ 以前「每次結果不一樣」的原因；tools/serve.js）*/
+(async () => { SV = await require('../tools/serve.js').serve(); const br = await chromium.launch();
   try { for (const [vm, tp, room] of [['e', '', '0304'], ['c', '', '0402'], ['c', 'l3l', '0304']]) {
       const tag = '模式 ' + vm + (tp ? ' 聽力 ' + tp : ''), ctx = await br.newContext({ viewport: [1180, 820] && { width: 1180, height: 820 }, hasTouch: true });
       await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = r.request().url(); if (!/\/crw\//.test(decodeURIComponent(u))) E.push('想 連 真的：' + u.slice(0, 140)); r.abort(); });
@@ -41,7 +42,7 @@ async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = [
       const wA = g1.R.map((r, i) => (P1[i] || [1, 1])[0] ? null : r.q[0]).filter(Boolean), wB = g1.R.map((r, i) => (P1[i] || [1, 1])[1] ? null : r.q[1]).filter(Boolean);
       const mA = g1.end.mem.find(m => m[0].endsWith('_' + A)), mB = g1.end.mem.find(m => m[0].endsWith('_' + B));
       ok(mA && mA[1].n === 1 && mA[1].w.length === wA.length && mB && mB[1].w.length === wB.length, tag + ' 第 1 次 錯題 沒有 記 ' + JSON.stringify(g1.end.mem).slice(0, 200) + ' 要 ' + wA.length + '／' + wB.length);
-      { const pq = await ctx.newPage(); await pq.goto('file://' + path.join(ROOT, 'vs', 'index.html')); if (process.env.DBG) console.log(await pq.evaluate(() => JSON.stringify(Object.keys(localStorage).filter(k => /vsr/.test(k)).map(k => k + '=' + localStorage.getItem(k))))); await pq.close(); }
+      { const pq = await ctx.newPage(); await pq.goto(SV.url + '/vs/index.html'); if (process.env.DBG) console.log(await pq.evaluate(() => JSON.stringify(Object.keys(localStorage).filter(k => /vsr/.test(k)).map(k => k + '=' + localStorage.getItem(k))))); await pq.close(); }
       /* 第 2 次：全部 答對 */
       const g2 = await game(ctx, { room, vm, tp, t: 1002, ids: [A, B], stopAt: 12 }, null, tag + ' 第 2 次');
       ok(g2.end.max === 10 && g2.R.length === 12 && g2.end.gd && g2.end.over, tag + ' 第 2 次 目標 10 題 做完 沒有 繼續 到 時間 到 ' + g2.R.length + ' max ' + g2.end.max);
@@ -56,12 +57,12 @@ async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = [
         ok(rd.every(c => c.tag), tag + ' ' + nm + ' 類似 題 沒有 寫〔🔁 上次 錯 的 類似 題〕'); }
       /* 錯 12 題 ➜ 第 3 次 10 題 全部 類似 題（左）*/
       const f0 = g1.R[0].q[0].f;
-      const pg = await ctx.newPage(); await pg.goto('file://' + path.join(ROOT, 'vs', 'index.html'));
+      const pg = await ctx.newPage(); await pg.goto(SV.url + '/vs/index.html');
       await pg.evaluate(([A, B, f, items]) => { const ks = Object.keys(localStorage).filter(k => /^vsr_/.test(k)); ks.forEach(k => { const v = JSON.parse(localStorage.getItem(k)); if (k.endsWith('_' + A)) v.w = items; else v.w = []; localStorage.setItem(k, JSON.stringify(v)); }); },
         [A, B, f0, Array.from({ length: 12 }, (_, i) => g1.R[i % g1.R.length].q[0]).map(c => ({ f: c.f, i: c.i }))]); await pg.close();
       const g3 = await game(ctx, { room, vm, tp, t: 1003, ids: [A, B], stopAt: 12 }, null, tag + ' 第 3 次');
       ok(g3.R.length === 12 && g3.R.slice(0, 10).every(r => r.q[0].rd), tag + ' 錯 12 題 ➜ 10 題 沒有 全部 類似 題 ' + g3.R.map(r => r.q[0].rd ? 1 : 0).join(''));
       ok(/第 3 次/.test(g3.intro), tag + ' 第 3 次 開場 沒有 寫 第 3 次');
       await ctx.close(); } }
-  finally { await br.close(); }
+  finally { await br.close(); SV.close(); }
   E.slice(0, 40).forEach(e => console.log('✗ ' + e)); console.log((E.length ? '❌ ' : '✅ ') + '⚔️ 第 2 次 10 題 量測 ' + n + ' 項，失敗 ' + E.length); process.exit(E.length ? 1 : 0); })();
