@@ -62,7 +62,7 @@ module.exports = function (GL, HL) {
     const QL = []; Object.keys(o.qb || {}).forEach(k => o.qb[k].forEach(q => { if (!q.late) QL.push(q); })); Object.keys(o.qb || {}).forEach(k => o.qb[k].forEach(q => { if (q.late) QL.push(q); }));
     QL.forEach(q => { q.n = FLAT.length;
       const opt = q.o ? (q.pics ? q.o.map(x => (ART_LABEL(x) || x)) : q.o) : [q.fe, '（答錯）'];
-      const qt = [q.zq || ''/* 中文題目（第 8 點）*/, q.pic ? '🖼 ' + (ART_LABEL(q.pic) || q.pic) : '', q.dlg ? q.dlg.map(d => d[0] + ': ' + d[1]).join('　') : '', q.q || '', q.lis ? '🔊 ' + q.lis : '', q.dec ? '🔓 ' + q.dec.en : '', q.ord ? '🧩 ' + q.ord.join(' ') : ''].filter(x => x).join('　') || q.rd || '';
+      const qt = [q.zq || ''/* 中文題目（第 8 點）*/, q.pic ? '🖼 ' + (ART_LABEL(q.pic) || q.pic) : '', q.dlg ? q.dlg.map(d => d[0] + ': ' + d[1]).join('　') : '', q.q || '', q.lis ? '🔊 ' + q.lis : '', q.dec ? '🔓 ' + q.dec.en : '', q.ord ? '🧩 ' + q.ord.join(' ') : '', q.spk ? '🎤 ' + q.spk : ''/* 2026-12-25：說的題，老師看板也看得到要說哪一句 */].filter(x => x).join('　') || q.rd || '';
       FLAT.push({ k: 'g', kn: o.cfg.kn || o.title, q: qt,
         o: opt, h: q.why || '', ae: q.fe, ag: [].concat(...q.ft.map(r => r.t.filter(t => !t.p || t.z).map(t => [t.e || t.p, t.z || '']))), az: q.fz, say: q.fe }); });
     function ART_LABEL(x) { if (o.artLabel && o.artLabel[x]) return o.artLabel[x]; const m = /^([a-z]+)([BG])$/.exec(x); return m ? PICN[m[2]] + ' ' + m[1] : ''; }

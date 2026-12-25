@@ -1,57 +1,99 @@
-/* lesson/_sent.js — 「看中文，寫英文句子」的頁型（2026-12-25 第一百五十次 第 8 點；g3sent、g4sent 用）
+/* lesson/_sent.js — 「看中文，寫英文句子」的頁型（2026-12-25 第一百五十次 第 8 點；g3sent、g4sent 用）；網頁上跑的程式 ＝ lesson/_sent_rt.js
  * 用法：一課的 _build.js 呼叫 L.out({ …, css: 圖的CSS + SENT.css, js: SENT.js })，場景的 kind 就可以寫：
  *   build  中文 ➜ 英文，一次寫一個字：{zt:[[中文塊, 顏色],…], r:列, st:[步驟,…], sh:縮寫那一列, ck:[檢查,…]}
  *          步驟：{z:第幾塊, e:第幾個英文字, t:'提示'}＝那一塊飛下去變英文；{z, no:1}＝這一塊不用寫；{e, gap:1}＝中文沒有寫、英文一定要寫（虛線空格）
- *   pair   兩句並排：{l:{zt, r}, r2:{zt, r}, mk:[…]}；cards 單字圖卡：{it:[{p 圖, r 列, tag, ch:[字, 顏色]}], cols}
+ *          {fl:[[第幾塊, 第幾個英文字, 1＝先淡淡的],…], t} ＝ 問句先寫頭和尾：一個「嗎」變兩個（最前面的 Are／Do、最後面的 ?），中間先畫底線
+ *          每寫一個新的字以前，先出現「空一格」（淡藍斜線的格子，自己有一秒鐘），再變成小小淡淡的記號
+ *   ma     「嗎」的魔法：{a:直述句, b:問句, za, zb:中文塊, mv, hot, t1～t4:提示}；下面有〔🪄 加上「嗎」〕⇄〔🪄 拿掉「嗎」〕可以一直按
+ *   cards 單字圖卡：{it:[{p 圖, r 列, tag, ch:[字, 顏色]}], cols}
  *   qa     問答少一句，看線索補回來：{rows:[列,列], blank:0/1, cl:[{g:[第幾個字], f:[空的那一句的第幾個字], t:'提示'}]}
- *   flip   直述句 ⇄ 問句（變過去、再變回來）：{a, b, mv, hot, za, zb, ta, tb}（mv[i] ＝ 問句第 i 個字是直述句的第幾個字，-1 ＝ 新的字）
+ *   flip   直述句 ⇄ 問句（變過去、再變回來）：{a, b, mv, hot, za, zb:中文塊, ta, tb}（mv[i] ＝ 問句第 i 個字是直述句的第幾個字，-1 ＝ 新的字）
  *   pun    4 個標點：{it:[{m 標點, n 名字, r 例句, t 什麼時候, at:[第幾個字]／ap:1 撇號}]}
  *   chk    交卷前檢查：{rows, ck}
  * 🔒 畫面上只有正確的英文；「漏掉」一律用虛線空格表示（老師第七十七次：不要看錯句）。
- * 「是」的底色 ＝ 老師第一百四十六次第 5、6 點：am ’m 黃、is ’s 綠、are ’re 紅。底色 ＝「中文沒有寫，英文一定要寫」。 */
+ * 🔒 顏色（老師 2026-12-25 訊息 41：「中文的你是紅色，英文的你卻不是，反而 Are 是紅色」）：同一個意思 ＝ 同一個底色（paint）
+ *    我 I 金、你 you（we they）粉紅、他 he 藍、她 she 紫、它 it 綠；橘色 ＝ 在問人（嗎、哪裡、？、Are／Do／Where、?）；在 in、養 have 薄荷綠；其他的字白色；「很」灰色 ＝ 不用寫
+ *    中文沒有寫、英文一定要寫的字（am is are、the、a）＝ 只有虛線框、沒有底色。三國的顏色（am 黃、is 綠、are 紅）只有「誰配哪一個是」和「縮寫」兩種頁還用。
+ * 🔒 每一頁英文句子下面都有按鈕（bar）：第一個字母大寫、am・is・are、（the・a）、空一格、標點 ➜ 按了那個地方稍微放大發光；〔標點提示〕開關：預設關、換頁就關，開了 ➜ 唸完句點／問號放大發光，唸到逗號和 ’ 也是。 */
 const css = `
 .sz{display:flex;justify-content:center;gap:clamp(8px,1.4vw,18px);flex-wrap:nowrap;align-items:flex-start;padding-bottom:1.1em;font-size:clamp(22px,3vh,30px)}
 .szt{position:relative;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(-16px);transition:opacity .35s,transform .35s,filter .35s}
 .szt.in{opacity:1;transform:none}
-.szt>b{display:block;white-space:nowrap;font:900 clamp(44px,min(9.4vh,9.4vw),104px)/1.16 var(--zh);color:#14213F;background:#fff;border-radius:.2em;padding:.04em .22em;box-shadow:0 .08em 0 #9DB0D4;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
-.szt.c-s1>b{background:#FFE08A}.szt.c-s2>b{background:#FFC4EE}.szt.c-s3>b{background:#BFE1FF}.szt.c-s4>b{background:#FFC0F2}.szt.c-q>b{background:#FFB45C}.szt.c-p>b{padding:.04em .12em;min-width:.7em;text-align:center}
+.szt>b{display:block;white-space:nowrap;font:900 calc(var(--szk,1)*clamp(44px,min(9.4vh,9.4vw),104px))/1.16 var(--zh);color:#14181F;background:#fff;border-radius:.2em;padding:.04em .22em;box-shadow:0 .08em 0 rgba(4,8,30,.55);transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.szt.c-s1>b{background:#FFD84D}.szt.c-s2>b{background:#FF9EDB}.szt.c-s3>b{background:#7FC8FF}.szt.c-s4>b{background:#E79BFF}.szt.c-q>b{background:#FF9F2E}.szt.c-v>b{background:#8FE9D6}.szt.c-n>b{background:#5B6788;color:#DCE4F6;box-shadow:none}.szt.pp>b{padding:.04em .1em;min-width:.66em;text-align:center}
 .szt.now>b{transform:scale(1.12);box-shadow:0 0 0 .07em #FFD54A,0 0 .5em rgba(255,213,74,.85)}
 .szt.used{opacity:.42}.szt.no{opacity:.3}
-.szt>i{position:absolute;top:100%;margin-top:4px;font:900 clamp(20px,2.6vh,28px)/1.2 var(--zh);color:#FFE38A;white-space:nowrap;opacity:0;transition:opacity .3s}.szt.no{opacity:.5}.szt.no>i{opacity:1}.szt.no>b{background:#5B6788;color:#D5DDF0;box-shadow:none}
+.szt>i{position:absolute;top:100%;margin-top:4px;font:900 clamp(20px,2.6vh,28px)/1.2 var(--zh);color:#FFE38A;white-space:nowrap;opacity:0;transition:opacity .3s}.szt.no{opacity:.5}.szt.no>i{opacity:1}
 .shl{min-height:1.5em;font:900 clamp(26px,4vh,42px)/1.35 var(--zh);color:#FFE9A8;text-align:center;opacity:0;transition:opacity .25s}.shl.on{opacity:1}
-.shl u,.prt u{text-decoration:none;font-family:var(--en);background:#fff;color:#14213F;border-radius:.2em;padding:0 .22em;margin:0 .1em}.shl u.b0,.prt u.b0{background:#FFC000;color:#1F1400}.shl u.b1,.prt u.b1{background:#92D050;color:#14260A}.shl u.b2,.prt u.b2{background:#FF9FA8;color:#3A0A10}
+.shl u{text-decoration:none;font-family:var(--en);background:#fff;color:#14181F;border-radius:.2em;padding:0 .22em;margin:0 .1em}.shl u.u1{background:#FFD84D}.shl u.u2{background:#FF9EDB}.shl u.u3{background:#7FC8FF}.shl u.u4{background:#E79BFF}.shl u.u5{background:#A9E37F}.shl u.uq{background:#FF9F2E}.shl u.uv{background:#8FE9D6}.shl u.uf{background:none;color:#fff;border:.07em dashed #fff}
+.shl u.us{font-family:var(--zh);color:#04384A;background:#9BEBFF;background:repeating-linear-gradient(45deg,#8FE6FF 0,#8FE6FF 7px,#CFF6FF 7px,#CFF6FF 14px)}
 .ser{display:flex;flex-direction:column;align-items:flex-start;align-self:center;gap:1.6vh}
 .ser .serow{display:flex;align-items:flex-start;gap:clamp(6px,1vw,14px);font-size:clamp(50px,11vh,132px)}.ser .serow .row{--fs:1em}
 .ser .seq{flex:none;width:1.05em;text-align:center;font:900 .6em/1.867 var(--zh);margin-top:.067em;color:var(--gold);opacity:0;transition:opacity .3s}.ser .seq.in{opacity:1}
-.se .w,.ser .w,.qar .w,.prp .w,.ckr .w{position:relative}
+.se .w,.ser .w,.qar .w,.ckr .w{position:relative}
 .w.gap{opacity:1!important;transform:none!important}.w.gap .lt{visibility:hidden}.w.gap .zh{visibility:hidden}
 .w.gap::after{content:"?";position:absolute;left:0;right:0;top:.06em;height:1.06em;border:.05em dashed #FFD54A;border-radius:.18em;background:rgba(255,213,74,.12);color:#FFD54A;font:700 .86em/1.06em var(--en);text-align:center;animation:sgp .9s ease-in-out infinite alternate}@keyframes sgp{to{background:rgba(255,213,74,.34)}}
-.w.gap.pu::after{left:-.1em;right:-.1em}
+.w.gap.pu::after{left:-.1em;right:-.1em}.kk .w.gap::after{top:.04em;height:1.24em;line-height:1.36em}
 .w.be0 .lt,.w.be1 .lt,.w.be2 .lt,.w.add .lt{border-radius:.16em;padding:0 .1em}
 .w.be0 .lt{background:#FFC000}.w.be1 .lt{background:#92D050}.w.be2 .lt{background:#FF9FA8}.w.add .lt{background:#DDF3FF}
 body .w.be0 .gp>b,body .w.be1 .gp>b,body .w.be2 .gp>b,body .w.add .gp>b{color:#14181F!important}
 body .w.be0 .gp.x>b,body .w.be1 .gp.x>b,body .w.be2 .gp.x>b,body .w.add .gp.x>b{color:rgba(20,24,31,.5)!important}
 body .w.be0 .gp.apo>b,body .w.be1 .gp.apo>b,body .w.be2 .gp.apo>b,body .w.be0 .gp.dk>b,body .w.be1 .gp.dk>b,body .w.be2 .gp.dk>b{color:#C00000!important}
+/* 同一個意思 ＝ 同一個底色（老師訊息 41）：中文塊什麼顏色，英文字就什麼顏色；虛線框 ＝ 中文沒有寫 */
+body.md0 .row.kk{--gp:.32em}.kk .w{position:relative}.kk .w.spk>.lt{filter:drop-shadow(0 0 .07em #fff) drop-shadow(0 0 .22em rgba(255,255,255,.85))}.kk .w[class*=" h-"],.kk .w[class*=" k-"]{background:none;box-shadow:none}
+.kk .w>.lt{border:.045em solid transparent;border-radius:.16em;padding:0 .09em .11em}.kk .w.ct>.lt{padding-left:0}.kk .w.pu>.lt{padding:0 .06em .11em 0;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}.kk .w.pu.k-q>.lt{padding-left:.03em}
+/* 標點緊緊靠著最後一個字母（老師的永久規則）：bp ＝ 後面就是標點的字 */
+.kk .w.bp{padding-right:0}.kk .w.bp>.lt{padding-right:.02em;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}.kk .w.k-f.bp>.lt{padding-right:.05em;border-right:.045em dashed #fff;border-radius:.16em}.kk .w.pu{padding-left:0;padding-right:0}.kk .w.pu.wait .zh{visibility:hidden}
+.kk .w.k-gold>.lt,.kk .w.k-pink>.lt,.kk .w.k-blue>.lt,.kk .w.k-mag>.lt,.kk .w.k-green>.lt,.kk .w.k-q>.lt,.kk .w.k-v>.lt,.kk .w.k-c>.lt{box-shadow:0 .055em 0 rgba(4,8,30,.55)}
+.kk .w.k-gold>.lt{background:#FFD84D}.kk .w.k-pink>.lt{background:#FF9EDB}.kk .w.k-blue>.lt{background:#7FC8FF}.kk .w.k-mag>.lt{background:#E79BFF}.kk .w.k-green>.lt{background:#A9E37F}.kk .w.k-q>.lt{background:#FF9F2E}.kk .w.k-v>.lt{background:#8FE9D6}.kk .w.k-c>.lt{background:#fff}
+.kk .w.k-f>.lt{border:.045em dashed #fff}
+body .kk .w.k-gold .gp>b,body .kk .w.k-pink .gp>b,body .kk .w.k-blue .gp>b,body .kk .w.k-mag .gp>b,body .kk .w.k-green .gp>b,body .kk .w.k-q .gp>b,body .kk .w.k-v .gp>b,body .kk .w.k-c .gp>b{color:#14181F}
+body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b,body .kk .w.k-mag .gp.x>b,body .kk .w.k-green .gp.x>b,body .kk .w.k-q .gp.x>b,body .kk .w.k-v .gp.x>b,body .kk .w.k-c .gp.x>b{color:rgba(20,24,31,.5)}
+.kk .w.k-gold .zh{color:#FFE28A}.kk .w.k-pink .zh{color:#FFBDE7}.kk .w.k-blue .zh{color:#A9DBFF}.kk .w.k-mag .zh{color:#F0C0FF}.kk .w.k-green .zh{color:#C6F0A6}.kk .w.k-q .zh{color:#FFB761}.kk .w.k-v .zh{color:#A8F2E2}
+/* 問句先看到頭和尾：中間的字先畫底線、最後的 ? 先淡淡的 */
+.w.slot{opacity:1!important;transform:none!important}.w.slot .lt,.w.slot .zh{visibility:hidden}.w.slot::before{content:"";position:absolute;left:.12em;right:.12em;top:1.04em;height:.07em;border-radius:.04em;background:rgba(255,255,255,.6)}
+.kk .w.ghost>.lt{background:rgba(255,159,46,.12)!important;border:.045em dashed #FF9F2E;box-shadow:none!important}body .kk .w.ghost .gp>b{color:#FFB761!important}.w.ghost .zh{opacity:.6}
+/* 按了按鈕、唸到標點：稍微放大、稍微發光，再變回來 */
+.row .w .glw,.szt .glw{animation:glw 2.3s ease-in-out both}@keyframes glw{0%,100%{transform:none;filter:none}16%,80%{transform:scale(1.17);filter:drop-shadow(0 0 .06em #FFF6B8) drop-shadow(0 0 .2em #FFC400)}}
+.row .w .glc,.szt .glc{animation:glc 2.3s ease-in-out both;transform-origin:50% 80%;border-radius:.12em}@keyframes glc{0%,100%{transform:none;background:rgba(255,240,77,0);box-shadow:none}16%,80%{transform:scale(1.36);background:#FFF04D;box-shadow:0 0 0 .05em #fff,0 0 .34em .08em #FFC400}}
+.w .c1.glc{z-index:3;color:#14181F!important}
+.row .w .glp,.szt .glp{animation:glp 1.5s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 78%;position:relative;z-index:4}@keyframes glp{0%,100%{transform:none;filter:none}26%,72%{transform:scale(1.75);filter:drop-shadow(0 0 .08em #FFF6B8) drop-shadow(0 0 .26em #FFC400)}}
+.row .w .glq,.szt .glq{animation:glq 1.2s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 60%;position:relative;z-index:4}@keyframes glq{0%,100%{transform:none;filter:none}28%,72%{transform:scale(1.5);filter:drop-shadow(0 0 .08em #FFF6B8) drop-shadow(0 0 .26em #FFC400)}}
+/* 標點緊貼著最後一個字母 ➜ 只往右邊放大，才不會蓋住前面的字母、前面的中文 */
+.row .w.pu .glp,.szt .glp{transform-origin:0 78%}.row .w.pu .glq,.szt .glq{transform-origin:0 60%}
 .w.pop1 .lt{animation:spp .6s cubic-bezier(.2,.8,.3,1.5)}@keyframes spp{0%{transform:scale(.3)}60%{transform:scale(1.28)}100%{transform:none}}
 .w.hit .lt{animation:sht .8s ease-in-out 2}@keyframes sht{50%{transform:scale(1.1);filter:drop-shadow(0 0 .16em #FFE27A)}}
-.w .c1{position:relative;display:inline-block}.w .c1.on{outline:.06em solid #FFD84A;outline-offset:.03em;border-radius:.1em;box-shadow:0 0 .3em #FFD84A}
-.sgb{position:absolute;bottom:.06em;height:.13em;width:.36em;margin-left:-.18em;border-radius:.1em;background:#7CE0FF;box-shadow:0 0 .2em #7CE0FF;animation:sgp2 1s ease-in-out infinite alternate}@keyframes sgp2{to{opacity:.5}}
-.skc{display:flex;gap:clamp(8px,1.2vw,16px);flex-wrap:wrap;justify-content:center;font:900 clamp(22px,3vh,32px)/1.3 var(--zh)}
-.skc span{display:inline-flex;align-items:center;gap:.35em;padding:.18em .7em;border-radius:999px;background:#1B2550;border:3px solid #4C5FA8;color:#9FB0DA;transition:.3s;white-space:nowrap}
-.skc span::before{content:"";width:.86em;height:.86em;border-radius:.2em;border:3px solid currentColor;flex:none}
-.skc span.on{background:#0E4A31;border-color:#2EE59D;color:#fff}.skc span.on::before{content:"✔";border:0;color:#2EE59D;width:auto;height:auto;font-size:1.05em}
-.skc span b{font-family:var(--en);font-weight:700}
+.w .c1{position:relative;display:inline-block}
+/* 空一格：先大大的（淡藍斜線 ＝ 空的），再變成小小淡淡的記號 */
+.sgb{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;border:.035em solid rgba(143,230,255,.72);border-top:0;border-radius:0 0 .05em .05em;transition:top .35s,height .35s,opacity .35s}
+.sgb.big{border:0;border-radius:.09em;background:#9BEBFF;background:repeating-linear-gradient(45deg,#8FE6FF 0,#8FE6FF 7px,#CFF6FF 7px,#CFF6FF 14px);box-shadow:0 0 0 .03em #fff,0 0 .3em rgba(143,230,255,.95);animation:sgi .42s cubic-bezier(.2,.8,.3,1.5)}@keyframes sgi{0%{transform:scale(.1,.5);opacity:0}100%{transform:none;opacity:1}}
+.sgb.off{opacity:0}
+.sgf{position:absolute;z-index:5;pointer-events:none;font-size:.62em;line-height:1;filter:drop-shadow(0 .05em .08em rgba(0,0,0,.6))}
+/* 每一頁英文句子下面的按鈕：在控制按鈕的最上面一排，每一頁位置一樣、大小一樣（不跟著卡片縮小） */
+.ctl .skc{flex:1 0 100%;display:flex;gap:clamp(8px,1.2vw,16px);flex-wrap:wrap;justify-content:center;font:900 clamp(22px,3vh,32px)/1.3 var(--zh);margin-bottom:4px}
+.ctl .skc button{display:inline-flex;align-items:center;gap:.35em;min-height:46px;padding:.14em .7em .2em;border-radius:999px;background:#25326B;border:3px solid #6C80CF;color:#E6ECFF;font:inherit;white-space:nowrap;cursor:pointer;box-shadow:0 5px 0 #121A3F;transition:background .2s,border-color .2s,color .2s}
+.ctl .skc button:active{transform:translateY(4px);box-shadow:0 1px 0 #121A3F}
+.ctl .skc button::before{content:"";width:.8em;height:.8em;border-radius:.2em;border:3px solid currentColor;flex:none;box-sizing:border-box}
+.ctl .skc button.on{background:#0E4A31;border-color:#2EE59D;color:#fff;box-shadow:0 5px 0 #062A1A}.ctl .skc button.on::before{content:"✔";border:0;color:#2EE59D;width:auto;height:auto;font-size:1.05em}
+.ctl .skc button.hot{background:#FFE13A;border-color:#fff;color:#14181F;box-shadow:0 5px 0 #B98A00,0 0 22px rgba(255,225,58,.8)}.ctl .skc button.hot::before{color:#14181F}
+.ctl .skc button:disabled{opacity:.34;cursor:default;box-shadow:none}
+.ctl .skc button b{font-family:var(--en);font-weight:700}
+/*〔標點提示〕開關 */
+.ctl .skc button.pts{background:#1A2140;border-color:#59648C;color:#C9D3F0;border-radius:16px}.ctl .skc button.pts::before{content:"";width:1.7em;height:.94em;border-radius:999px;border:0;background:#59648C radial-gradient(circle at .47em 50%,#fff 0,#fff .34em,transparent .37em)}
+.ctl .skc button.pts.on{background:#5A3300;border-color:#FF9F2E;color:#fff;box-shadow:0 5px 0 #2E1900,0 0 18px rgba(255,159,46,.6)}.ctl .skc button.pts.on::before{content:"";width:1.7em;height:.94em;font-size:1em;background:#FF9F2E radial-gradient(circle at 1.23em 50%,#fff 0,#fff .34em,transparent .37em)}
 .sfly{position:fixed;z-index:70;pointer-events:none;font-family:var(--zh);font-weight:900;color:#14213F;background:#FFE08A;border-radius:.2em;padding:.04em .22em;line-height:1.16;white-space:nowrap;box-shadow:0 0 24px rgba(255,213,74,.9)}
-/* 兩句並排 */
-.prs{display:flex;gap:clamp(12px,2vw,28px);width:100%;justify-content:center;align-items:stretch}
-.prp{flex:1 1 0;min-width:0;background:linear-gradient(#1B2550,#121A3A);border:4px solid #4C5FA8;border-radius:26px;padding:1.6vh 10px;display:flex;flex-direction:column;align-items:center;gap:1.6vh;opacity:.25;transition:opacity .4s,border-color .4s}
-.prp.in{opacity:1}.prp.q.in{border-color:#FFB45C}.prp .row{--fs:clamp(44px,9vh,110px)}
-.prz{display:flex;gap:.12em;font:900 clamp(38px,6.6vh,70px)/1.25 var(--zh);color:#fff;white-space:nowrap}.prz span{display:inline-block;padding:0 .08em;border-radius:.16em;transition:.35s}
-.prz .ma{background:#FFB45C;color:#3A1E00;opacity:0;transform:translateY(-1.2em) scale(1.5)}.prz .ma.in{opacity:1;transform:none}.prz .pd{color:#FFE38A}
-.prt{font:900 clamp(22px,3vh,32px)/1.3 var(--zh);color:#FFE38A;opacity:0;transition:opacity .35s;text-align:center}.prt.on{opacity:1}
+/* 「嗎」的魔法 */
+.mas{height:clamp(46px,8.4vh,96px);flex:none}.mab{align-self:center}.mab .row{--fs:clamp(52px,11.4vh,138px)}
+.malk{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;transition:opacity .35s}.malk.off{opacity:0}.malk path{fill:none;stroke:#FF9F2E;stroke-width:7;stroke-linecap:round}.malk .ah2{fill:#FF9F2E;stroke:none}
+.mabt{font:900 clamp(28px,4.2vh,44px)/1.3 var(--zh);color:#2A1500;background:linear-gradient(#FFC46B,#FF9F2E);border:4px solid #fff;border-radius:22px;padding:.16em 1em .22em;box-shadow:0 7px 0 #8A4B00,0 0 26px rgba(255,159,46,.65);cursor:pointer;transition:opacity .3s,filter .3s}
+.mabt:active{transform:translateY(5px);box-shadow:0 2px 0 #8A4B00}.mabt:disabled{opacity:.4;filter:grayscale(.5);box-shadow:0 7px 0 #4A3A20;cursor:default}
+.mabt.rdy{animation:mabt 1.1s ease-in-out infinite alternate}@keyframes mabt{to{box-shadow:0 7px 0 #8A4B00,0 0 44px 8px rgba(255,178,74,.95)}}
+.fxd{position:fixed;z-index:72;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFE0A8 34%,rgba(255,159,46,.85) 58%,rgba(255,159,46,0) 72%)}
+.fxr{position:fixed;z-index:71;pointer-events:none;border-radius:50%;border:6px solid #FFC46B;box-shadow:0 0 18px #FF9F2E}
+.c1[data-o]{-webkit-text-fill-color:transparent}.c1[data-o]::after{content:attr(data-o);position:absolute;left:0;top:0;-webkit-text-fill-color:currentColor}
+.c1.chg{animation:chg .7s cubic-bezier(.2,.8,.3,1.4)}@keyframes chg{0%{transform:scale(.6)}45%{transform:scale(1.7)}100%{transform:none}}
 /* 教室大螢幕：版面用寬一點 */
 @media(min-width:1500px){#ani .card{max-width:1560px}}
-@media(orientation:portrait){.prs{flex-direction:column;align-items:center}.prp{width:100%;max-width:760px;flex:none}}
 /* 單字圖卡 */
 .cds{display:grid;gap:clamp(10px,1.4vw,18px);justify-content:center;width:100%;max-width:1150px}
 .cdc{position:relative;background:linear-gradient(#1B2550,#121A3A);border:4px solid #4C5FA8;border-radius:24px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transform:scale(.8);transition:.35s}
@@ -63,20 +105,20 @@ body .w.be0 .gp.apo>b,body .w.be1 .gp.apo>b,body .w.be2 .gp.apo>b,body .w.be0 .g
 /* 問答少一句 */
 .qar{display:flex;flex-direction:column;gap:2.2vh;align-items:flex-start;align-self:center}.qar .rw{align-items:flex-start}.qar .sp{margin-top:.1em}
 .qarw .row{--fs:clamp(44px,9.4vh,112px)}
-.w.lit .lt{filter:drop-shadow(0 0 .14em #FFE27A) brightness(1.25)}.w.lit{background:rgba(255,226,122,.2)}
+.kk .w.lit{background:rgba(255,226,122,.3);border-radius:.2em}.w.lit .lt{filter:drop-shadow(0 0 .14em #FFE27A)}
 .qazq{font:900 clamp(30px,4.8vh,52px)/1.3 var(--zh);color:#14213F;background:#FFE08A;border-radius:18px;padding:.04em .6em;opacity:0;transform:scale(.8);transition:.35s}.qazq.in{opacity:1;transform:none}
 /* 直述句 ⇄ 問句 */
-.flz{font:900 clamp(38px,6.6vh,70px)/1.3 var(--zh);color:#fff;min-height:1.3em;white-space:nowrap}.flz .ma{display:inline-block;background:#FFB45C;color:#3A1E00;border-radius:.16em;padding:0 .08em;margin:0 .06em;animation:spp .6s cubic-bezier(.2,.8,.3,1.5)}.flz .pd{color:#FFE38A}
+.flz .szt>b{font-size:calc(var(--szk,1)*clamp(40px,min(7.6vh,8vw),84px))}.sz.flz{padding-bottom:.2em}
 .flb{display:flex;flex-direction:column;align-items:flex-start;gap:1.6vh;align-self:center}.flb .row{--fs:clamp(48px,10.6vh,130px)}.flb .sm{opacity:0;transition:opacity .4s}.flb .sm.in{opacity:1}
 /* 4 個標點 */
 .pus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);width:100%;max-width:1500px}
 .puc{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);background:linear-gradient(#1B2550,#121A3A);border:4px solid #4C5FA8;border-radius:24px;padding:12px;min-width:0;opacity:0;transform:scale(.85);transition:.35s}
 .puc.in{opacity:1;transform:none}.puc.now{border-color:var(--gold);box-shadow:0 0 26px rgba(255,213,74,.55)}
 .pum{flex:none;width:clamp(92px,13vh,136px);text-align:center}.pum b{display:flex;align-items:center;justify-content:center;width:clamp(76px,11vh,116px);height:clamp(76px,11vh,116px);margin:0 auto;border-radius:22px;background:#fff;color:#C62828;font:700 clamp(84px,13vh,140px)/1 var(--en)}
-.pum b.qm{font-size:clamp(58px,8.6vh,94px)}.pum b i{font-style:normal;display:block}.pum b.lo i{transform:translateY(-.2em)}.pum b.hi i{transform:translateY(.24em)}
+.pum b.qm{font-size:clamp(58px,8.6vh,94px);background:#FF9F2E;color:#14181F}.pum b i{font-style:normal;display:block}.pum b.lo i{transform:translateY(-.2em)}.pum b.hi i{transform:translateY(.24em)}
 .pum span{display:block;font:900 clamp(24px,3.2vh,34px)/1.3 var(--zh);color:#FFE38A;margin-top:4px}
 .put{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}.put .row{--fs:clamp(40px,8.4vh,96px)}.put em{font:900 clamp(20px,2.7vh,28px)/1.3 var(--zh);color:#CFE3FF;font-style:normal;text-align:center;opacity:0;transition:opacity .3s}.put em.on{opacity:1}
-.w .pmk{color:#FF8A80!important;text-shadow:0 0 .2em rgba(255,120,110,.9);display:inline-block;animation:spp .7s cubic-bezier(.2,.8,.3,1.5)}.w .pmh{visibility:hidden}
+.w .pmk{animation:spp .7s cubic-bezier(.2,.8,.3,1.5)}.w .pmk b{color:#FF8A80!important;text-shadow:0 0 .2em rgba(255,120,110,.9)}.kk .w.k-q .pmk b{color:#14181F!important;text-shadow:none}.w .pmh{visibility:hidden}
 @media(orientation:portrait){.pus{grid-template-columns:1fr;max-width:760px}}
 /* 檢查 */
 .ckr{display:flex;flex-direction:column;gap:1.4vh;align-items:flex-start;align-self:center}.ckr .row{--fs:clamp(44px,9vh,110px)}
@@ -110,141 +152,22 @@ body .w.be0 .gp.apo>b,body .w.be1 .gp.apo>b,body .w.be2 .gp.apo>b,body .w.be0 .g
 .ryb .w.spk .lt{filter:none}.ryb .w.spk{background:#fff;box-shadow:inset 0 0 0 4px #FF7A00}
 .ryb .kwok.kwself{background:#0C8A40!important;color:#fff!important;box-shadow:0 0 0 .07em #fff,0 0 .5em rgba(12,138,64,.95)!important}.ryb .kwok .gp>b,body.md0 .ryb .kwok .gp>b{color:#fff!important}.ryb .kwok .gp.x>b,body.md0 .ryb .kwok .gp.x>b{color:rgba(255,255,255,.62)!important}.ryb .lt.ordk{outline-color:#0C8A40;box-shadow:0 0 0 .05em #fff}
 .qtag{font:900 clamp(20px,2.6vh,28px)/1.3 var(--zh);color:#14213F;background:#FFE08A;border-radius:999px;padding:.08em .9em}
+/* 聽、說、讀、寫（老師 2026-12-25 訊息 15：25 題 [聽 說 讀 寫]）：每一站開頭大字、上面一直看得到現在是哪一站、最後四個成績 */
+.sk4{position:fixed;left:0;top:0;right:0;bottom:0;z-index:64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;background:radial-gradient(90% 90% at 50% 40%,#24509F,#0A1236)}
+.sk4 .skb{display:flex;align-items:center;gap:.24em;font:900 clamp(130px,min(30vh,30vw),300px)/1.1 var(--zh);color:#fff;animation:sk4p .5s cubic-bezier(.2,.8,.3,1.35)}.sk4 .skb i{font-style:normal;font-size:.72em}
+@keyframes sk4p{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.sk4 .stp{display:flex;align-items:center;gap:clamp(8px,1.6vw,22px)}.sk4 .stp span{display:flex;align-items:center;gap:.3em;font:900 clamp(28px,min(5vh,4.6vw),54px)/1.3 var(--zh);color:#9FB0DA;border:4px solid #4C5FA8;border-radius:999px;padding:.12em .7em;white-space:nowrap}
+.sk4 .stp span.on{color:#14213F;background:#FFE13A;border-color:#fff}.sk4 .stp span.ok{color:#fff;border-color:#2EE59D;background:#0E4A31}
+#gno .skt{display:inline-block;font:900 clamp(22px,3vh,30px)/1.4 var(--zh);color:#14213F;background:#FFE13A;border-radius:999px;padding:0 .6em;margin-right:.4em}
+.r4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);width:min(100%,1100px);margin:1.4vh auto}
+.r4 div{display:flex;flex-direction:column;align-items:center;gap:.5vh;background:linear-gradient(#1B2550,#121A3A);border:4px solid #4C5FA8;border-radius:24px;padding:1.2vh 8px 1.4vh}
+.r4 b{font:900 clamp(30px,min(5.2vh,5vw),54px)/1.3 var(--zh);color:#fff;white-space:nowrap}.r4 u{text-decoration:none;font:900 clamp(28px,min(4.8vh,4.6vw),50px)/1.2 var(--en);color:#FFE13A;white-space:nowrap}
+.r4 s{display:block;width:86%;height:18px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden;text-decoration:none}.r4 s i{display:block;height:100%;border-radius:9px;width:0;transition:width 1s .3s;background:#FFB45C}.r4 .hi{border-color:#2EE59D}.r4 .hi s i{background:#2EE59D}.r4 .mid{border-color:#FFD54A}.r4 .mid s i{background:#FFD54A}
+.r4 em{font:900 clamp(20px,min(2.8vh,2.8vw),28px)/1.3 var(--zh);font-style:normal;color:#CFE3FF;white-space:nowrap}
+.qbox .spks.hn{letter-spacing:.06em;color:#FFE38A;margin-bottom:1.6vh;font-size:clamp(36px,min(7vh,6.6vw),78px);line-height:1.4}.spks.e0{display:none}.spkw .hnb{font-size:clamp(28px,3.8vh,40px)}
 `;
-const js = `
-(function(){
-var S=window.SENT={};
-function el(t,c,h){var d=document.createElement(t);if(c)d.className=c;if(h!=null)d.innerHTML=h;return d}
-function nogap(s){return String(s).replace(/([\\u3400-\\u9fff\\u3001-\\u303f\\uff01-\\uff20])\\s+(?=[\\u3400-\\u9fff\\u3001-\\u303f\\uff01-\\uff20])/g,'$1')}
-/* 提示裡的〔am〕＝ 英文小方塊（am is are 用三國的顏色）*/
-function tip(t){return esc(nogap(t)).replace(/\\[([^\\]]+)\\]/g,function(m,w){var k=w.toLowerCase().replace(/[’']/g,'');var c=k==='am'||k==='m'?' class="b0"':k==='is'||k==='s'?' class="b1"':k==='are'||k==='re'?' class="b2"':'';return '<u'+c+'>'+w+'</u>'})}
-function beC(w){var k=String(w.getAttribute('data-w')||'').toLowerCase().replace(/[’']/g,'');return k==='am'||k==='m'?'be0':k==='is'||k==='s'?'be1':k==='are'||k==='re'?'be2':''}
-function beAll(row){[].forEach.call(row.children,function(w){var c=beC(w);if(c)w.classList.add(c)})}
-S.beAll=beAll;
-function first(row){/* 第一個字的第一個字母包起來（檢查大寫用）*/var b=row.querySelector('.w:not(.pu) .gp b');if(!b)return null;var x=b.querySelector('.c1');if(x)return x;var t=b.textContent;b.innerHTML='<span class="c1">'+esc(t.charAt(0))+'</span>'+esc(t.slice(1));return b.querySelector('.c1')}
-function gaps(row){row.style.position='relative';var ws=[].slice.call(row.children),out=[];ws.forEach(function(w,i){if(!i||w.classList.contains('pu')||w.classList.contains('ct'))return;var p=ws[i-1],g=el('i','sgb');g.style.left=((p.offsetLeft+p.offsetWidth+w.offsetLeft)/2)+'px';g.style.bottom='auto';var l=w.querySelector('.lt');g.style.top=(w.offsetTop+l.offsetTop+l.offsetHeight*.86)+'px';row.appendChild(g);out.push(g)});return out}
-function hit(w){if(!w)return;w.classList.remove('hit');void w.offsetWidth;w.classList.add('hit')}
-/* 一塊中文飛到英文的位置 */
-function fly(from,to,done){[].forEach.call(document.querySelectorAll('.sfly'),function(x){if(x._d)x.remove()});if(A.fast||window.__L34FAST||!from||!to){T(done,60);return}
-  var a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),f=el('div','sfly',from.innerHTML);f._d=0;var fs=a.height/1.24;f.style.fontSize=fs+'px';f.style.left=a.left+'px';f.style.top=a.top+'px';f.style.background=getComputedStyle(from).backgroundColor;$('#ani').appendChild(f);
-  var dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height*.3)-(a.top+a.height/2),ms=720/(RATE<1?.75:1);
-  if(f.animate)f.animate([{transform:'none'},{transform:'translate('+dx*.5+'px,'+(dy*.5-40)+'px) scale(1.15)',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale(.8)',opacity:.9}],{duration:ms,easing:'ease-in-out',fill:'forwards'});
-  setTimeout(function(){f._d=1;f.remove()},ms+20);T(done,700)}
-function zts(zt){var b=el('div','sz');zt.forEach(function(x){var s=el('span','szt'+(x[1]?' c-'+x[1]:''));s.innerHTML='<b>'+esc(x[0])+'</b><i>'+esc(x[2]||'不用寫')+'</i>';b.appendChild(s)});return b}
-function popAll(els,ms,n){var k=0;(function one(){if(k>=els.length){T(n,250);return}els[k++].classList.add('in');T(one,ms)})()}
-function say1(w,n){/* 一個字落下來 ＝ 唸那個字 */var k=w.getAttribute('data-k');w.classList.add('in');w.classList.add('pop1');if(!k){T(n,350);return}var sp=k==='i'?'I':k;if(/^[’']/.test(w.getAttribute('data-w')||'')){T(n,350);return}readRow(sp,'',[w],function(){T(n,120)})}
-/* 交卷前檢查：大寫、是、the／a、空一格、標點 */
-var CKT={cap:'第一個字母大寫',be:'<b>am・is・are</b>',the:'<b>the・a</b>',sp:'空一格',end:'標點'};
-function chips(ck){var d=el('div','skc');ck.forEach(function(k){var t=typeof k==='string'?CKT[k]:k[1];d.appendChild(el('span','',t))});return d}
-function runCk(ck,box,rows,steps,ms){ck.forEach(function(k0,i){var k=typeof k0==='string'?k0:k0[0];steps.push(function(n){box.children[i].classList.add('on');rows.forEach(function(r){var W=[].slice.call(r.children).filter(function(x){return x.classList.contains('w')});
-  if(k==='cap'){var f=first(r);if(f)f.classList.add('on')}
-  if(k==='be')W.forEach(function(w){if(beC(w)){w.classList.add(beC(w));hit(w)}});
-  if(k==='the')W.forEach(function(w){if(/^(the|a)$/i.test(w.getAttribute('data-w')||'')){w.classList.add('add');hit(w)}});
-  if(k==='sp')gaps(r);
-  if(k==='end')W.forEach(function(w){if(w.classList.contains('pu'))hit(w)})});T(n,ms||900)})})}
-/* ── 中文 ➜ 英文，一次寫一個字 ── */
-KIND.build=function(c,cd,steps,twice){var Z=zts(c.zt),H=el('div','shl'),box=el('div','ser'),R1=el('div','serow'),R2=null;cd.appendChild(Z);cd.appendChild(H);
-  var row=rowEl(c.r);if(c.sh)R1.appendChild(el('span','seq',''));R1.appendChild(row);box.appendChild(R1);var row2=null;
-  if(c.sh){R2=el('div','serow');R2.appendChild(el('span','seq','＝'));row2=rowEl(c.sh);R2.appendChild(row2);box.appendChild(R2)}cd.appendChild(box);
-  var ck=c.ck||['cap','be','sp','end'],CB=chips(ck);cd.appendChild(CB);
-  var mx=innerWidth-(c.sh?170:60);fitRow(row,mx);if(row2)fitRow(row2,mx);
-  if(row2){/* 兩句第一個字母上下對齊、一樣大 */var z0=Math.min(parseFloat(row.style.zoom)||1,parseFloat(row2.style.zoom)||1);row.style.zoom=row2.style.zoom=z0<1?z0.toFixed(3):''}
-  var zs=[].slice.call(Z.children),ws=[].slice.call(row.children);
-  steps.push(function(n){popAll(zs,140,n)});
-  c.st.forEach(function(s){steps.push(function(n){zs.forEach(function(x){x.classList.remove('now')});H.innerHTML=tip(s.t||'');H.classList.add('on');
-    var zE=s.z!=null?zs[s.z]:null,wE=s.e!=null?ws[s.e]:null;if(zE)zE.classList.add('now');
-    if(s.no){T(function(){zE.classList.remove('now');zE.classList.add('no');T(n,700)},700);return}
-    if(s.gap){wE.classList.add('gap');T(function(){wE.classList.remove('gap');var b=beC(wE);wE.classList.add(b||'add');say1(wE,function(){T(n,350)})},s.w||1500);return}
-    T(function(){if(!wE){T(n,500);return}fly(zE?zE.querySelector('b'):null,wE,function(){if(zE){zE.classList.remove('now');zE.classList.add('used')}var b=beC(wE);if(b)wE.classList.add(b);say1(wE,function(){T(n,250)})})},s.w||650)})});
-  steps.push(function(n){H.classList.remove('on');zs.forEach(function(x){x.classList.remove('now');x.classList.remove('used')});/* 寫完：中文亮回來，上下對著看 */readRow(c.r.en,c.r.v,wordsOf(row),function(){T(n,350)})});
-  runCk(ck,CB,[row],steps,850);
-  if(row2)steps.push(function(n){R2.querySelector('.seq').classList.add('in');beAll(row2);var W=[].slice.call(row2.children);popAll(W,150,function(){readRow(c.sh.en,c.sh.v,wordsOf(row2),function(){H.innerHTML=tip(c.t2||'兩句都對：完整的句子 ＝ 縮寫的句子');H.classList.add('on');T(n,500)})})});
-  c.again=function(n){readRow(c.r.en,c.r.v,wordsOf(row),function(){if(!row2){T(n,300);return}T(function(){readRow(c.sh.en,c.sh.v,wordsOf(row2),function(){T(n,300)})},300)})}};
-/* ── 兩句並排：沒有「嗎」／有「嗎」 ── */
-KIND.pair=function(c,cd,steps,twice){var P=el('div','prs');cd.appendChild(P);
-  var X=[c.l,c.r2].map(function(s,i){var p=el('div','prp'+(i?' q':'')),z=el('div','prz');z.innerHTML=s.zt.map(function(t){return '<span class="'+(t[1]||'')+'">'+esc(t[0])+'</span>'}).join('');var r=rowEl(s.r),t=el('div','prt',tip(s.t));p.appendChild(z);p.appendChild(r);p.appendChild(t);P.appendChild(p);return {p:p,z:z,r:r,t:t,s:s}});
-  X.forEach(function(x){beAll(x.r);fitRow(x.r,x.p.clientWidth-44)});
-  X.forEach(function(x,i){steps.push(function(n){x.p.classList.add('in');T(n,700)});
-    if(i)steps.push(function(n){var m=x.z.querySelector('.ma');if(m)m.classList.add('in');T(n,1100)});
-    steps.push(function(n){popAll([].slice.call(x.r.children),220,n)});
-    steps.push(function(n){readRow(x.s.r.en,x.s.r.v,wordsOf(x.r),function(){T(n,300)})});
-    steps.push(function(n){x.t.classList.add('on');(x.s.hl||[]).forEach(function(k){hit(x.r.children[k])});T(n,1700)})});
-  c.again=function(n){readRow(X[0].s.r.en,X[0].s.r.v,wordsOf(X[0].r),function(){T(function(){readRow(X[1].s.r.en,X[1].s.r.v,wordsOf(X[1].r),function(){T(n,300)})},400)})}};
-/* ── 單字圖卡 ── */
-KIND.cards=function(c,cd,steps,twice){var G=el('div','cds'+(c.sm?' sm':'')),pt=innerHeight>innerWidth,cols=pt?(c.colp||2):(c.cols||4);G.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';G.style.setProperty('--n',cols);cd.appendChild(G);
-  var X=c.it.map(function(it){var d=el('div','cdc');if(it.p&&ART[it.p])d.insertAdjacentHTML('beforeend','<svg class="scv" viewBox="0 0 200 130">'+ART[it.p]+'</svg>');
-    if(it.ch){var h=el('div','cch',esc(it.ch[0]));if(it.ch[1])h.insertAdjacentHTML('beforeend','<i style="color:'+it.ch[1]+'">'+esc(it.ch[0])+'</i>');d.appendChild(h)}
-    var r=rowEl(it.r);d.appendChild(r);if(it.tag)d.appendChild(el('div','cdt',esc(nogap(it.tag))));G.appendChild(d);return {d:d,r:r,it:it}});
-  X.forEach(function(x){fitRow(x.r,x.d.clientWidth-14)});
-  X.forEach(function(x){steps.push(function(n){x.d.classList.add('in');x.d.classList.add('now');[].forEach.call(x.r.children,function(w){w.classList.add('in')});readRow(x.it.r.en,x.it.r.v,wordsOf(x.r),function(){x.d.classList.remove('now');T(n,220)})})});
-  c.again=function(n){var k=0;(function nx(){if(k>=X.length){T(n,300);return}var x=X[k++];x.d.classList.add('now');readRow(x.it.r.en,x.it.r.v,wordsOf(x.r),function(){x.d.classList.remove('now');T(nx,180)})})()}};
-/* ── 問答少一句：看線索補回來 ── */
-KIND.qa=function(c,cd,steps,twice){var H=el('div','shl'),box=el('div','qar qarw');cd.appendChild(box);cd.appendChild(H);
-  var X=c.rows.map(function(r){var rw=el('div','rw'),r0=rowEl(r);rw.innerHTML='<span class="sp '+r.sp+'">'+r.sp+'</span>';rw.appendChild(r0);box.appendChild(rw);return {rw:rw,r:r0,d:r}});
-  X.forEach(function(x){fitRow(x.r,innerWidth-150)});lftFit(box);var B=X[c.blank],O=X[1-c.blank],bw=[].slice.call(B.r.children),ow=[].slice.call(O.r.children);
-  var ZQ=null;if(c.zq){ZQ=el('div','qazq',esc(nogap(c.zq)));cd.insertBefore(ZQ,box)}
-  steps.push(function(n){if(ZQ)ZQ.classList.add('in');T(n,ZQ?900:0)});
-  steps.push(function(n){X.forEach(function(x){x.rw.querySelector('.sp').classList.add('in')});bw.forEach(function(w){w.classList.add('gap')});popAll(ow,200,n)});
-  steps.push(function(n){beAll(O.r);readRow(O.d.en,O.d.v,wordsOf(O.r),function(){T(n,350)})});
-  c.cl.forEach(function(k){steps.push(function(n){ow.forEach(function(w){w.classList.remove('lit')});(k.g||[]).forEach(function(i){ow[i].classList.add('lit');hit(ow[i])});H.innerHTML=tip(k.t);H.classList.add('on');
-    T(function(){var i=0;(function one(){if(i>=k.f.length){T(n,350);return}var w=bw[k.f[i++]];w.classList.remove('gap');var b=beC(w);if(b)w.classList.add(b);say1(w,one)})()},k.w||1700)})});
-  steps.push(function(n){ow.forEach(function(w){w.classList.remove('lit')});H.classList.remove('on');bw.forEach(function(w){w.classList.add('in')});T(n,200)});
-  X.forEach(function(x){steps.push(function(n){readRow(x.d.en,x.d.v,wordsOf(x.r),function(){T(n,350)})})});
-  c.again=function(n){readRow(X[0].d.en,X[0].d.v,wordsOf(X[0].r),function(){T(function(){readRow(X[1].d.en,X[1].d.v,wordsOf(X[1].r),function(){T(n,300)})},300)})}};
-/* ── 直述句 ⇄ 問句：變過去、唸，再變回來、唸 ── */
-function flTo(box,old,r,map,hot,done){var R0=[].slice.call(old.children).map(function(w){return w.getBoundingClientRect()}),nb=rowEl(r);box.replaceChild(nb,old);fitRow(nb,innerWidth-60);beAll(nb);
-  [].forEach.call(nb.children,function(w,i){w.classList.add('in');var o=R0[map[i]],q=w.getBoundingClientRect();if(!w.animate||A.fast||window.__L34FAST)return;
-    if(!o){w.animate([{transform:'translateY(-1.6em) scale(1.8)',opacity:0},{transform:'none',opacity:1}],{duration:1100,easing:'cubic-bezier(.5,1.4,.5,1)'});return}
-    var dx=o.left-q.left,dy=o.top-q.top;if(Math.abs(dx)<4&&Math.abs(dy)<4)return;var h=i===hot,up=h?-1.3:.9;w.classList.add(h?'swpA':'swpB');
-    w.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate('+dx*.5+'px,'+dy*.5+'px) translateY('+up+'em) scale('+(h?1.25:1.1)+')',offset:.5},{transform:'none'}],{duration:2000,easing:'ease-in-out'})});
-  var h=nb.children[hot];if(h)h.classList.add('hpulse');T(function(){done(nb)},2300)}
-KIND.flip=function(c,cd,steps,twice){var Z=el('div','flz'),H=el('div','shl'),box=el('div','flb'),top=el('div'),R=rowEl(c.a),sm=rowEl(c.b),inv=c.a.t.map(function(_,j){return c.mv.indexOf(j)});
-  cd.appendChild(Z);top.appendChild(R);box.appendChild(top);var S2=el('div','sm');S2.appendChild(sm);box.appendChild(S2);cd.appendChild(box);cd.appendChild(H);
-  fitRow(R,innerWidth-60);fitRow(sm,innerWidth-60);beAll(R);beAll(sm);[].forEach.call(sm.children,function(w){w.classList.add('in')});
-  function zz(q){Z.innerHTML=esc(nogap(q?c.zb.replace(/嗎$/,''):c.za))+(q?(/嗎$/.test(c.zb)?'<span class="ma">嗎</span>':'')+'<span class="pd">？</span>':'<span class="pd">。</span>')}
-  zz(0);var hotB=c.hot==null?0:c.hot,hotA=Math.max(0,c.mv[hotB]);
-  steps.push(function(n){popAll([].slice.call(R.children),220,n)});
-  steps.push(function(n){readRow(c.a.en,c.a.v,wordsOf(R),function(){T(n,500)})});
-  steps.push(function(n){H.innerHTML=tip(c.ta);H.classList.add('on');T(n,1500)});
-  steps.push(function(n){zz(1);flTo(top,R,c.b,c.mv,hotB,function(x){R=x;n()})});
-  steps.push(function(n){readRow(c.b.en,c.b.v,wordsOf(R),function(){T(n,700)})});
-  steps.push(function(n){H.innerHTML=tip(c.tb);T(n,1500)});
-  steps.push(function(n){zz(0);flTo(top,R,c.a,inv,hotA,function(x){R=x;n()})});
-  steps.push(function(n){readRow(c.a.en,c.a.v,wordsOf(R),function(){T(n,400)})});
-  steps.push(function(n){H.classList.remove('on');S2.classList.add('in');T(n,900)});
-  c.again=function(n){readRow(c.a.en,c.a.v,wordsOf(R),function(){T(function(){readRow(c.b.en,c.b.v,wordsOf(sm),function(){T(n,300)})},400)})}};
-/* ── 4 個標點：大大的標點 ➜ 飛進句子裡自己的位置 ➜ 唸 ── */
-KIND.pun=function(c,cd,steps,twice){var G=el('div','pus');cd.appendChild(G);
-  var X=c.it.map(function(it){var d=el('div','puc'),m=el('div','pum','<b class="'+(it.m==='.'||it.m===','?'lo':it.ap?'hi':'qm')+'"><i>'+esc(it.m)+'</i></b><span>'+esc(it.n)+'</span>'),t=el('div','put'),r=rowEl(it.r),e=el('em','',esc(nogap(it.t)));t.appendChild(r);t.appendChild(e);d.appendChild(m);d.appendChild(t);G.appendChild(d);
-    var mk=it.ap?[].slice.call(r.querySelectorAll('.gp.apo b')):(it.at||[]).map(function(i){return r.children[i].querySelector('.gp b')});return {d:d,m:m,r:r,e:e,it:it,mk:mk}});
-  X.forEach(function(x){fitRow(x.r,x.d.querySelector('.put').clientWidth-6)});
-  X.forEach(function(x){steps.push(function(n){x.d.classList.add('in');x.d.classList.add('now');x.mk.forEach(function(b){b.classList.add('pmh')});popAll([].slice.call(x.r.children),120,n)});
-    steps.push(function(n){T(function(){fly(x.m.querySelector('b'),x.mk[0],function(){x.mk.forEach(function(b){b.classList.remove('pmh');b.classList.add('pmk')});T(n,300)})},500)});
-    steps.push(function(n){x.e.classList.add('on');readRow(x.it.r.en,x.it.r.v,wordsOf(x.r),function(){x.d.classList.remove('now');T(n,500)})})});
-  c.again=function(n){var k=0;(function nx(){if(k>=X.length){T(n,300);return}var x=X[k++];x.d.classList.add('now');readRow(x.it.r.en,x.it.r.v,wordsOf(x.r),function(){x.d.classList.remove('now');T(nx,200)})})()}};
-/* ── 交卷前檢查 ── */
-KIND.chk=function(c,cd,steps,twice){var CB=chips(c.ck),box=el('div','ckr');cd.appendChild(CB);cd.appendChild(box);
-  var X=c.rows.map(function(r){var e=rowEl(r);box.appendChild(e);return {r:e,d:r}});X.forEach(function(x){fitRow(x.r,innerWidth-60)});lft2(box);
-  X.forEach(function(x){steps.push(function(n){popAll([].slice.call(x.r.children),110,n)})});
-  runCk(c.ck,CB,X.map(function(x){return x.r}),steps,2100);
-  X.forEach(function(x){steps.push(function(n){readRow(x.d.en,x.d.v,wordsOf(x.r),function(){T(n,250)})})});
-  c.again=function(n){var k=0;(function nx(){if(k>=X.length){T(n,300);return}var x=X[k++];readRow(x.d.en,x.d.v,wordsOf(x.r),function(){T(nx,250)})})()}};
-function lft2(box){var rs=[].slice.call(box.children),z=1;rs.forEach(function(r){z=Math.min(z,parseFloat(r.style.zoom)||1)});rs.forEach(function(r){r.style.zoom=z<1?z.toFixed(3):''})}
-/* 答錯頁、題目：放不下就整塊縮小（手寫題 ＝ 只縮四線格：整塊縮小，筆畫的位置會跑掉）。題目一畫出來就先量一次，不可以先超出再縮小 */
-function fitSc(){try{var f=$('#fbk'),b=$('#fbi');if(f&&f.classList.contains('on')&&b){var z=parseFloat(b.style.zoom)||1,h=b.scrollHeight*z,av=innerHeight-26;if(h>av&&z>.62)b.style.zoom=Math.max(.62,z*av/h).toFixed(3)}
-  var g=$('#game'),x=$('#qbox');if(g&&g.classList.contains('on')&&x&&G&&G.q&&!G.q.hws&&!G.q.hw){var zq=parseFloat(x.style.zoom)||1,r=x.getBoundingClientRect();if(r.bottom>innerHeight-6&&zq>.62)x.style.zoom=Math.max(.62,zq*(innerHeight-8-r.top)/r.height).toFixed(3)}}catch(e){}}
-setInterval(fitSc,160);
-function fitHw(){try{var x=$('#qbox'),P=G.hwPads;for(var k=0;k<6&&P;k++){var ov=x.getBoundingClientRect().bottom-(innerHeight-8);if(ov<=0)break;var T={},n=0;[].forEach.call(document.querySelectorAll('#hwsr .hwpad'),function(e){var t=Math.round(e.getBoundingClientRect().top/20);if(!T[t]){T[t]=1;n++}});var h=P[0].u()*3.5;G.hwz=(G.hwz||1)*Math.max(.7,(h-ov/Math.max(1,n)-1)/h);P.forEach(function(p){p.size()})}}catch(e){}}
-var NXSC=next;next=function(){G.hwz=1;G.hwPads=null;$('#qbox').style.zoom='';NXSC();fitSc();if(G.q&&G.q.hws)setTimeout(fitHw,0)};
-var FS0=fbShow;fbShow=function(ok,my){$('#fbi').style.zoom='';FS0(ok,my);try{var R=$('#fbrows'),y=el('div','ryb'),pc=$('#fbi .qpic'),m=$('#fbi .fbmy');R.parentNode.insertBefore(y,R);if(!ok)y.appendChild(el('div','ryl','<i>✔</i>正確答案'));if(pc)y.appendChild(pc);y.appendChild(R);
-  if(m){var sx=m.querySelector('s'),lt=/時間/.test(m.textContent)&&!/[A-Za-z]/.test(m.textContent);m.textContent='';m.appendChild(el('span','myl',lt?'⏰ 時間到':'✖ 你的答案'));if(sx&&!lt)m.appendChild(sx)}
-  /* 黃底有左右留白 ➜ 句子再量一次寬度 */[].forEach.call(R.querySelectorAll('.row'),function(r){fitRow(r,Math.min(innerWidth-(R.querySelector('.sp')?190:130),1080))});if(R.children.length>1)lftFit(R);ryFit(y,R)}catch(e){}};/* 句子一定在黃色那一塊裡面：量真的位置，超出就一起縮小一點（最多 24 次） */function ryFit(y,R){var rs=[].slice.call(R.querySelectorAll('.row')),pad=Math.min(26,innerWidth*.02);for(var k=0;k<24;k++){var b=y.getBoundingClientRect(),z=parseFloat(getComputedStyle($('#fbi')).zoom)||1,ov=0;[].forEach.call(R.querySelectorAll('.w,.eqg,.sp'),function(w){var q=w.getBoundingClientRect();ov=Math.max(ov,q.right-(b.right-pad*z),(b.left+pad*z)-q.left)});if(ov<=1)return;rs.forEach(function(r){r.style.zoom=((parseFloat(r.style.zoom)||1)*.965).toFixed(3)})}}window.RYFIT=ryFit;var NX0=next;next=function(){var x=$('#qbox');if(x)x.style.zoom='';NX0()};
-/* 直述句 ⇄ 問句（magic）的「是」也上三國的顏色 */
-var MG=KIND.magic;KIND.magic=function(c,cd,steps,twice){MG(c,cd,steps,twice);if(!c.be)return;var f=function(){[].forEach.call(cd.querySelectorAll('.rows .row'),beAll)};f();var old=steps.slice();steps.length=0;old.forEach(function(s){steps.push(function(n){f();s(function(){f();n()});f()})})};
-/* 句子／問答頁（rows）、縮寫頁（eq）：c.be ＝ 1 ➜ 上三國的顏色 */
-['rows','eq','pron'].forEach(function(k){var F=KIND[k];KIND[k]=function(c,cd,steps,twice){F(c,cd,steps,twice);if(k==='pron'&&c.be){var pb=cd.querySelector('.pron');pb.classList.add('k3');[].forEach.call(pb.querySelectorAll('.pg'),function(d){d.style.zoom='';if(d.scrollWidth>pb.clientWidth+1)d.style.zoom=(pb.clientWidth/d.scrollWidth).toFixed(3)})}if(k==='rows'&&c.rows.length===3&&c.link&&!c.eqs){var bx=cd.querySelector('.rows');bx.classList.add('r3k');[].forEach.call(bx.querySelectorAll('.row'),function(r){fitRow(r)});lftFit(bx)}if(c.be)[].forEach.call(cd.querySelectorAll('.row'),beAll)}});
-})();
-`;
+/* 網頁上跑的程式 ＝ lesson/_sent_rt.js */
+const js = require('fs').readFileSync(require('path').join(__dirname, '_sent_rt.js'), 'utf8');
 /* 題庫檢查：題數夠兩回、選項不重複、選項和對話沒有中文、整句題一定有標點 */
 function check(Q, QUOTA) {
   const err = [], ZH = /[\u4e00-\u9fff]/;
@@ -254,8 +177,18 @@ function check(Q, QUOTA) {
     if (q.o && !q.pics && q.o.some(o => ZH.test(o))) err.push(w + '選項有中文：' + JSON.stringify(q.o));
     if ([q.q, ...(q.dlg || []).map(d => d[1])].some(x => x && ZH.test(x))) err.push(w + '英文題目裡有中文');
     [q.typ, q.hws, q.spk, q.lis, q.ord && q.ord.join(' ').replace(/ ([.?!,])/g, '$1')].forEach(s => { if (s && !/[.?!]$/.test(s)) err.push(w + '句子沒有標點：' + s); if (s && !/^[A-Z]/.test(s)) err.push(w + '句子第一個字母沒有大寫：' + s); });
+    if (q.spz && (!q.o || q.o[0] !== q.spk || !q.foil || q.foil.length < 2 || q.foil.indexOf(q.spk) >= 0)) err.push(w + '自己說的題：第一個選項要是答案，還要兩句對照');
     if (q.ord && q.extra && q.extra.some(x => q.ord.indexOf(x) >= 0)) err.push(w + '多的字卡跟答案一樣：' + q.extra.join(' ')); if (!q.fz || !q.ft) err.push(w + '沒有答錯頁'); }));
   if (err.length) { console.error(err.join('\n')); process.exit(1); }
+}
+/* 自己說的題（N、O）：對照句 ＝ 這一課別的句子，挑 8 句「長度差不多、用的字不一樣」的 ➜ 亂說、說成別句就過不了；只差一個字的不當對照（電腦分不出來，不可以冤枉學生）
+ * q.foil 先寫的一定放（例：問 Are you …? 的另一種回答）。2026-12-25 用假學生聲音量過，數字寫在 g3sent/CLAUDE.md */
+function foils(Q) {
+  const W = t => t.toLowerCase().replace(/’/g, "'").replace(/[^a-z' ]/g, '').split(' ').map(w => w.replace(/^i'm$/, 'i')), LT = /^(is|am|are|in|the|a|do|have|you|i|he|she|he's|she's)$/, all = [];
+  Object.keys(Q).forEach(k => Q[k].forEach(q => q.ft.forEach(r => { if (!all.some(x => x === r.en) && !r.v) all.push(r.en); })));
+  ['N', 'O'].forEach(k => (Q[k] || []).forEach((q, qi) => { const A = W(q.spk), ov = t => W(t).filter(w => A.indexOf(w) >= 0).length / Math.max(W(t).length, A.length), key = t => W(t).filter(w => !LT.test(w)).join(' ');
+    const L = all.filter(t => t !== q.spk && q.foil.indexOf(t) < 0 && ov(t) <= .4).map((t, i) => [Math.abs(W(t).length - A.length) + ((i * 7 + qi * 3) % 11) / 12, t]).sort((a, b) => a[0] - b[0]); const seen = q.foil.map(key);
+    L.forEach(([, t]) => { if (q.foil.length < 8 && seen.indexOf(key(t)) < 0) { q.foil.push(t); seen.push(key(t)); } }); L.forEach(([, t]) => { if (q.foil.length < 8 && q.foil.indexOf(t) < 0) q.foil.push(t); }); }));
 }
 /* 網站已經做好的語音檔先抄過來（檔名 ＝ 文字的雜湊，一樣的句子不重做；沒用到的 audio_pack 會自己拿掉）*/
 function borrow(dir, from) {
@@ -267,4 +200,4 @@ function finish(dir) {
   const fs = require('fs'), path = require('path'), f = path.join(dir, 'index.html'), HW = require('../g3mid/_hw.js').js, REC = fs.readFileSync(path.join(__dirname, '..', 'review2', '_rec.js'), 'utf8');
   let h = fs.readFileSync(f, 'utf8'); h = h.replace('</body></html>', () => '<script>' + HW + '\nwindow.HW=HW;</script>\n<script>' + REC + '</script>\n</body></html>'); fs.writeFileSync(f, h);
 }
-module.exports = { css, js, check, borrow, finish };
+module.exports = { css, js, check, borrow, finish, foils };
