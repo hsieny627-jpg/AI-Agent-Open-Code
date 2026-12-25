@@ -77,7 +77,7 @@
   P.mech = function (sec, o) {
     var g = this, h = g.hero, p = g.p; o = o || {}; g.gi = g.gin = sec; g.mcb = o.boss ? 1 : 0; if (g.mcn) return; g.mcn = 1; if (!h.mc) h.mc = new W.Mecha(h); h.mc.wpn = g.forceM || W.bag('mcw', ['gun', 'sword', 'gun']); h.big = h.big || 1; g.after(.35, function () { if (g.mcn) g.tw(h, 'big', BIG, .95, U.back); }); if (!g.cur || g.cur.done) g.tw(g.cam, 'D', 13, 1); if (!o.boss) g.tw(g.cam, 'ly', 2.6, 1); g.kick = Math.max(g.kick || 0, .5);
     W.fx(g.e, 'clock', { x: p.x, y: p.y + 1.6, z: -1.9, s: 9, d: 1.6, a: .55, rv: 2.2, ro: 8 }); g.e.ring({ x: p.x, y: p.y + .1, z: 0 }, 4, { c: '#9fe6ff', m: .8 });
-    h.mecha(1, function () { if (!g.mcn) return; W.fx(g.e, 'star', { x: g.p.x, y: g.p.y + 2, z: 1, s: 13, d: .55, a: 1, rv: 1.4 }); g.e.ring({ x: g.p.x, y: g.p.y + .1, z: 0 }, 9, { c: '#bfeaff', m: .6 }); g.e.glows({ x: g.p.x, y: g.p.y + 1.8, z: .3 }, 40, 11, '#7fdcff', .4, 1); if (!g.cur || g.cur.done) g.e.shake = Math.max(g.e.shake || 0, .16); });
+    h.mecha(1, function () { if (!g.mcn) return; W.fx(g.e, 'star', { x: g.p.x, y: g.p.y + 2, z: 1, s: 13, d: .55, a: 1, rv: 1.4 }); g.e.ring({ x: g.p.x, y: g.p.y + .1, z: 0 }, 9, { c: '#bfeaff', m: .6 }); g.e.glows({ x: g.p.x, y: g.p.y + 1.8, z: .3 }, 40, 11, '#7fdcff', .4, 1); if (!g.cur || g.cur.done) g.e.shake(.16); });
   };
   var SM0 = P.small; P.small = function () { var g = this; if (g.mcn) { g.mcn = 0; g.hero.mecha(0); g.e.glows({ x: g.p.x, y: g.p.y + 1.4, z: .2 }, 26, 7, '#9fe6ff', .3, .8); } SM0.call(g); };
   var ST0 = P.step; P.step = function (dt) { ST0.call(this, dt); var g = this; if (g.mcn && !(g.gi > 0) && !g.mcK) { g.mcn = 0; g.hero.mecha(0); } };
