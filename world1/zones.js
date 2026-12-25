@@ -34,7 +34,7 @@
     falls: { main: [[-3.6, .4, 1.5, 23], [7.2, .3, 1.1, 21], [15.2, .1, .9, 17]], ring: [[3.4, .4, 1.3, 18]], small: [[.6, .3, .9, 12]] },
     sea: [[-205, -2.2, 250, 0, .72, .5], [-140, -4.4, 180, 1, .50, .45], [-92, -6.0, 128, 0, .32, .4], [-58, -7.2, 90, 1, .18, .34], [-34, -8.6, 64, 0, .06, .28]],
     /* 背景的畫：從 xa 走到 xb；tw ＝ 主角建築那一層 [名字, 中心, 最高點]；go ＝ 走一公尺往左幾個像素（負 ＝ 從右邊來）；up ＝ 鏡頭高一公尺往下幾個像素 */
-    paint: { id: 'z1', xa: 3.5, xb: 199, tw: ['tw', 1208, 56], go: { ml: 1.8, nl: 13, nr: -13 }, up: { li: 1, ri: 1, tw: 3, ml: 5, nl: 12, nr: 12 },
+    paint: { id: 'z1', xa: 3.5, xb: 199, tw: ['tw', 1208, 56], go: { ml: 1.8, nl: 13, nr: -13 }, up: { li: 1, ri: 1, tw: 3, ml: 5, nl: 12, nr: 12 }, low: [[57, 71, 84, 98]],
       add: [{ at: 'tw', s: 'mist', x: 1045, y: 800, w: 330, h: 110, c: '#efe9e0', a: .85, dx: 16, ds: .11 }, { at: 'tw', s: 'mist2', x: 1250, y: 748, w: 210, h: 80, c: '#e6e6e8', a: .7, dx: 12, ds: .13, ph: 2 }] },
     start: [1, 0], x1: 203, dust: '#e6d6b8',
     plats: [[36.9, 1.5, 3.2], [41.2, 2.3, 3.2, [0, .55, 4, 0]], [62, 5.2, 3], [66.5, 7.0, 3, [1.2, 0, 5, 0]], [118.5, 3.8, 3.2], [123.5, 5.4, 3, [0, .7, 4.4, 0]]],
@@ -43,8 +43,8 @@
     foes: [['bug', 56, 51, 60, 0, 1.3], ['bug', 113, 107, 117, 0, 1.6], ['fly', 128, 124, 134, 5.4, 1.4], ['bug', 180, 175, 187, 0, 1.8]],
     gate: 197,
     sta: [
-      { x: 76.5, c: 77.5, gap: [82.6, 100.4, 1.75, 1.75], y: 2.35, D: 12.6, r: 3, first: 1, after: function (g) { g.tell('go'); g.tw(W.B, 'ring', -.030, 4.5); } },
-      { x: 140, c: 141, gap: [146.6, 165.4, 2.55, 2.55], y: 2.35, D: 12.6, r: 3, onStart: function (g) { g.tw(W.B, 'ring', 0, 2.5); }, after: function (g) { g.tell('wow'); g.tw(W.B, 'tw', .034, 4); } }
+      { x: 76.5, c: 77.5, gap: [82.6, 100.4, 1.75, 1.75], y: 2.35, D: 11.2, r: 3, first: 1, after: function (g) { g.tell('go'); g.tw(W.B, 'ring', -.030, 4.5); } },
+      { x: 140, c: 141, gap: [146.6, 165.4, 2.55, 2.55], y: 2.35, D: 11.2, r: 3, onStart: function (g) { g.tw(W.B, 'ring', 0, 2.5); }, after: function (g) { g.tell('wow'); g.tw(W.B, 'tw', .034, 4); } }
     ],
     trig: [[46, function (g) { g.tell('follow'); }], [105, function (g) { g.tell('watch'); }], [178, function (g) { g.tw(W.B, 'tw', 0, 3); }]]
   };
@@ -76,7 +76,7 @@
       z.isles.forEach(function (o, k) { X(W.cliff(o, K, r)); ((z.dec && z.dec[k]) || []).forEach(function (q) { var g = K[q[0]]; if (!g) return; var B = new W.GB(), y = o.at(q[1], q[2]); B.add(g, q[1], y - .25, q[2], q[3], null, function (px, py) { var s = ss(-.1, 1.6, py); return [.72 + .28 * s, .76 + .24 * s, .86 + .14 * s, 0]; }); var m = B.mesh(M, band(q[2]), q[0]); X(m); }); });
     });
     /* 背景 ＝ 老師的畫（切成前後層）；沒有畫的地方 ＝ 用電腦畫的天空、雲海、遠方的島 */
-    if (z.paint) { G.add(O.sky = W.paint(z.paint.id, z.paint)); e.skyM.visible = false; } else { G.add(O.sky = W.pano(P)); G.add(O.sea = W.sea(z.sea, P.hz)); G.add(O.far = W.far(z.far, P.hz, z.falls)); G.add(W.birds(9, P.hz)); }
+    if (z.paint) { G.add(O.sky = W.paint(z.paint.id, z.paint)); O.chime = O.sky.userData.chime; e.skyM.visible = false; } else { G.add(O.sky = W.pano(P)); G.add(O.sea = W.sea(z.sea, P.hz)); G.add(O.far = W.far(z.far, P.hz, z.falls)); G.add(W.birds(9, P.hz)); }
     G.add(O.rays = W.shaft([[-9, 13, -3.4, 2.6, 17, .62, .9], [-4.5, 13.5, -4.8, 3.6, 18, .62, 1], [1.5, 13, -2.6, 2.0, 17, .62, .7], [7, 14, -5.4, 4.2, 19, .62, .8]], '#ffdf9c', .10)); O.ups.push(function (dt, g) { O.rays.position.x = g.p.x - 1; O.rays.position.y = g.O.top(g.p.x) > -1e8 ? g.O.top(g.p.x) : O.rays.position.y; });
     G.add(W.drift('pet', 70, { w: 26, y0: -3, y1: 8, z0: -7, z1: 3.4, s: .10, vx: 1.15, vy: .42, c1: '#f7a6c4', c2: '#ffe3ea' })); G.add(W.drift('dot', 60, { w: 24, y0: -1, y1: 6.5, z0: -6, z1: 3, s: .085, vx: .35, vy: .10, c1: '#ffd98a', c2: '#fff3cf' }));
   }
