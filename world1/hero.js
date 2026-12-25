@@ -36,8 +36,10 @@
   }
   W.Scarf = Scarf;
   /* 刀光：刀尖、刀根每一格留下來的帶子；兩格中間再補 7 段圓滑的彎（出招很快也沒有折角）*/
+  /* 光的混色：先把後面的畫面壓暗、再加上光的顏色 ➜ 天空很亮的時候，藍光還是藍的（不會變成一片白）*/
+  W.pm = function (m) { m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; return m; };
   function Trail(e, c1, c2, n) {
-    var SB = 7, N = (n - 1) * SB + 1, g = new T.BufferGeometry(), ar = new T.BufferAttribute(new Float32Array(N * 6), 3).setUsage(T.DynamicDrawUsage), uv = [], I = [], i, H = [], m = W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { c1: lin(c1), c2: lin(c2), uA: 0 }, v: 'wp=vec4(p,1.);', fd: 'uniform vec3 c1,c2;uniform float uA;', f: 'float y=vUv.y,x=vUv.x;float n=texture2D(uN,vec2(x*2.6,y*.35-uTm*.8)).b,n2=texture2D(uN,vec2(x*7.,y*.5-uTm*1.3)).g;float ed=smoothstep(.80,.985,x);float a=pow(1.-y,1.35)*(pow(x,2.2)*(.22+.95*n*n2*1.6)+ed*1.25);a*=smoothstep(0.,.12,1.-y-(1.-n)*.45*y);vec3 c=mix(c1,c2,smoothstep(.45,1.,x));c=mix(c,vec3(1.),ed*(1.-y)*.9);gl_FragColor=vec4(c*a*uA*1.7,0.);' });
+    var SB = 7, N = (n - 1) * SB + 1, g = new T.BufferGeometry(), ar = new T.BufferAttribute(new Float32Array(N * 6), 3).setUsage(T.DynamicDrawUsage), uv = [], I = [], i, H = [], m = W.pm(W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { c1: lin(c1), c2: lin(c2), uA: 0 }, v: 'wp=vec4(p,1.);', fd: 'uniform vec3 c1,c2;uniform float uA;', f: 'float y=vUv.y,x=vUv.x;float n=texture2D(uN,vec2(x*2.6,y*.35-uTm*.8)).b,n2=texture2D(uN,vec2(x*7.,y*.5-uTm*1.3)).g;float ed=smoothstep(.80,.985,x);float a=pow(1.-y,1.35)*(pow(x,2.2)*(.22+.95*n*n2*1.6)+ed*1.25);a*=smoothstep(0.,.12,1.-y-(1.-n)*.45*y);vec3 c=mix(c1,c2,smoothstep(.45,1.,x));c=mix(c,vec3(1.),ed*(1.-y)*.9);float al=clamp(a*1.25,0.,1.)*uA;gl_FragColor=vec4(mix(c1*c1,c,smoothstep(.0,.75,a))*al*1.45,al*.88);' }));
     for (i = 0; i < N; i++) { uv.push(0, i / (N - 1), 1, i / (N - 1)); if (i < N - 1) I.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } g.setAttribute('position', ar); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(I);
     var o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 36; e.S.add(o); this.m = m; this.o = o;
     this.up = function (a, b, on, dt) {
