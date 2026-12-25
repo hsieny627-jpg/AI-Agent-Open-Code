@@ -39,7 +39,7 @@ static inline float tx(const float *t, float x, float y, float z) {        /* �
   float p = Q(a, b, c) * (1 - u) + Q(a1, b, c) * u, q = Q(a, b1, c) * (1 - u) + Q(a1, b1, c) * u, r = Q(a, b, c1) * (1 - u) + Q(a1, b, c1) * u, s = Q(a, b1, c1) * (1 - u) + Q(a1, b1, c1) * u; p = p * (1 - v) + q * v; r = r * (1 - v) + s * v; return p * (1 - w) + r * w;
 }
 /* 設定 */
-static int W = 512, H = 512, NS = 0, OCT = 4; static float cw = 100, chh = 100, pit = 0, yaw = 0, ext = .6f, per = 0, sA = 10, amp = .5f, soft = 1, fy0 = -1e9, fy1 = -1e9, smk = 3, warp = 0, gain = 2.35f, stepk = 1, wisp = 0, fadeT = 0, hz0 = 1e9, hz1 = 1e9; static v3 cc, sd, sc, at, ab, hzc; static int SPP = 1; static float *S; static float persp = 0;
+static int W = 512, H = 512, NS = 0, OCT = 4; static float cw = 100, chh = 100, pit = 0, yaw = 0, ext = .6f, per = 0, sA = 10, amp = .5f, soft = 1, fy0 = -1e9, fy1 = -1e9, smk = 3, warp = 0, gain = 2.35f, stepk = 1, wisp = 0, fadeT = 0, hz0 = 1e9, hz1 = 1e9; static v3 cc, sd, sc, at, ab, hzc; static int SPP = 1; static float *S; static float persp = 0; static float cyl = 0, az0, az1, el0, el1;
 /* 大形狀：一堆球的平滑聯集，先算成格子 */
 static float *GR; static int gx, gy, gz; static v3 g0; static float gs;
 static float base(v3 p) { float e = 0; for (int i = 0; i < NS; i++) { float *q = S + i * 5; float dx = p.x - q[0], dy = (p.y - q[1]) / q[4], dz = p.z - q[2]; if (per > 0) dx -= per * roundf(dx / per); float d = sqrtf(dx * dx + dy * dy + dz * dz) - q[3]; if (d < 6 * smk) e += expf(-d / smk); } return e > 1e-9f ? -smk * logf(e) : 6 * smk; }
@@ -52,19 +52,19 @@ static inline float sdf(v3 p) {
 static float MD;
 static inline float dens(v3 p, int oc) {
   float d = sdf(p); if (d > MD) return 0; float s = sA, a = amp * sA, n = 0;
-  if (warp > 0) { float k = 1 / (sA * 1.7f); float q = tx(PN, p.x * k, p.y * k, p.z * k), r = tx(PN, p.x * k + 3.3f, p.y * k + 1.7f, p.z * k + 5.1f), t = tx(PN, p.x * k + 6.1f, p.y * k + 4.7f, p.z * k + 2.3f); p.x += q * warp * sA; p.y += r * warp * sA; p.z += t * warp * sA; }
+  if (warp > 0) { float k = 1 / (sA * (per > 0 ? 1.f : 1.7f)); float q = tx(PN, p.x * k, p.y * k, p.z * k), r = tx(PN, p.x * k + 3.3f, p.y * k + 1.7f, p.z * k + 5.1f), t = tx(PN, p.x * k + 6.1f, p.y * k + 4.7f, p.z * k + 2.3f); p.x += q * warp * sA; p.y += r * warp * sA; p.z += t * warp * sA; }
   for (int i = 0; i < oc; i++) { float k = 1 / s; n += a * (tx(WN, p.x * k + i * 1.37f, p.y * k + i * 2.11f, p.z * k + i * .73f) - .42f); s /= gain; a /= gain; if (n * 1.f + a * 1.2f < d - 0 && i < oc - 1) { if (d - n > a * 1.6f) return 0; } }
   float e = n - d; float sf = soft; if (fy1 > -1e8) { float q = 1 - ss(fy0, fy1, p.y); sf *= 1 + 7 * q; e -= q * wisp * sA; } if (e <= 0) return 0; e = e / sf; e = e > 1 ? 1 : e; e = e * e * (3 - 2 * e); if (fy1 > -1e8 && fadeT > 0) e *= ss(fy0 - fadeT, fy1, p.y); return e;
 }
 static inline float hg(float c, float g) { float d = 1 + g * g - 2 * g * c; return (1 - g * g) / (d * sqrtf(d)); }
 int main(int n, char **v) {
-  FILE *f = fopen(v[1], "r"); char k[64]; S = malloc(4000 * 5 * 4); sd = V(-.6, .6, .5); sc = V(3, 2.8, 2.4); at = V(.3, .4, .7); ab = V(.4, .35, .45); int th = 3;
+  FILE *f = fopen(v[1], "r"); char k[64]; S = malloc(20000 * 5 * 4); sd = V(-.6, .6, .5); sc = V(3, 2.8, 2.4); at = V(.3, .4, .7); ab = V(.4, .35, .45); int th = 3;
   while (fscanf(f, "%63s", k) == 1) {
 #define R1(nm, a) if (!strcmp(k, nm)) { if (fscanf(f, "%f", &a) != 1) return 2; } else
 #define R2(nm, a, b) if (!strcmp(k, nm)) { if (fscanf(f, "%f %f", &a, &b) != 2) return 2; } else
 #define R3(nm, a) if (!strcmp(k, nm)) { if (fscanf(f, "%f %f %f", &a.x, &a.y, &a.z) != 3) return 2; } else
     if (!strcmp(k, "size")) { if (fscanf(f, "%d %d", &W, &H) != 2) return 2; } else if (!strcmp(k, "oct")) { if (fscanf(f, "%d", &OCT) != 1) return 2; } else if (!strcmp(k, "threads")) { if (fscanf(f, "%d", &th) != 1) return 2; } else if (!strcmp(k, "spp")) { if (fscanf(f, "%d", &SPP) != 1) return 2; } else if (!strcmp(k, "seed")) { if (fscanf(f, "%u", &rs) != 1) return 2; } else if (!strcmp(k, "s")) { float *q = S + NS * 5; if (fscanf(f, "%f %f %f %f %f", q, q + 1, q + 2, q + 3, q + 4) != 5) return 2; NS++; } else
-    R3("cam", cc) R2("view", cw, chh) R2("rot", pit, yaw) R1("persp", persp) R3("sun", sd) R3("sunc", sc) R3("top", at) R3("bot", ab) R1("ext", ext) R1("per", per) R1("scale", sA) R1("amp", amp) R1("gain", gain) R1("soft", soft) R2("fade", fy0, fy1) R1("wisp", wisp) R1("fadet", fadeT) R1("smk", smk) R1("warp", warp) R1("step", stepk) R2("haze", hz0, hz1) R3("hazec", hzc) { fprintf(stderr, "? %s\n", k); return 3; }
+    R3("cam", cc) R2("view", cw, chh) R2("rot", pit, yaw) R1("persp", persp) R1("cyl", cyl) R2("az", az0, az1) R2("el", el0, el1) R3("sun", sd) R3("sunc", sc) R3("top", at) R3("bot", ab) R1("ext", ext) R1("per", per) R1("scale", sA) R1("amp", amp) R1("gain", gain) R1("soft", soft) R2("fade", fy0, fy1) R1("wisp", wisp) R1("fadet", fadeT) R1("smk", smk) R1("warp", warp) R1("step", stepk) R2("haze", hz0, hz1) R3("hazec", hzc) { fprintf(stderr, "? %s\n", k); return 3; }
   }
   fclose(f); omp_set_num_threads(th); noise(); sd = norm(sd); MD = amp * sA * 1.3f; { float a = amp * sA, m = 0; for (int i = 0; i < OCT; i++) { m += a * .58f; a /= gain; } MD = m; }
   v3 lo = V(1e9, 1e9, 1e9), hi = V(-1e9, -1e9, -1e9); for (int i = 0; i < NS; i++) { float *q = S + i * 5, m = q[3] + MD + smk * 2; lo.x = fminf(lo.x, q[0] - m); hi.x = fmaxf(hi.x, q[0] + m); lo.y = fminf(lo.y, q[1] - m * fmaxf(1, q[4])); hi.y = fmaxf(hi.y, q[1] + m * fmaxf(1, q[4])); lo.z = fminf(lo.z, q[2] - m); hi.z = fmaxf(hi.z, q[2] + m); }
@@ -76,7 +76,7 @@ int main(int n, char **v) {
 #pragma omp parallel for schedule(dynamic, 2)
   for (int j = 0; j < H; j++) { unsigned r = j * 7919u + 17; for (int i = 0; i < W; i++) { float C[4] = {0, 0, 0, 0}; for (int q = 0; q < SPP; q++) {
     r = r * 1664525u + 1013904223u; float jx = (r >> 8) / 16777216.f; r = r * 1664525u + 1013904223u; float jy = (r >> 8) / 16777216.f; r = r * 1664525u + 1013904223u; float jt = (r >> 8) / 16777216.f; if (SPP == 1) jx = jy = .5f;
-    float u = ((i + jx) / W - .5f) * cw, w = (.5f - (j + jy) / H) * chh; v3 o, d; if (persp > 0) { o = cc; d = norm(add(mul(fw, persp), add(mul(rt, u), mul(up, w)))); } else { d = fw; o = add(cc, add(mul(rt, u), mul(up, w))); }
+    float u = ((i + jx) / W - .5f) * cw, w = (.5f - (j + jy) / H) * chh; v3 o, d; if (cyl > 0) { float a = (az0 + (az1 - az0) * (i + jx) / W) * .01745329f, e = (el1 - (el1 - el0) * (j + jy) / H) * .01745329f; o = cc; d = V(sinf(a) * cosf(e), sinf(e), -cosf(a) * cosf(e)); } else if (persp > 0) { o = cc; d = norm(add(mul(fw, persp), add(mul(rt, u), mul(up, w)))); } else { d = fw; o = add(cc, add(mul(rt, u), mul(up, w))); }
     /* 跟盒子相交 */
     float t0 = 0, t1 = 1e9; { float a, b; v3 L = lo, Hh = hi; if (per > 0) { L.x = -1e9; Hh.x = 1e9; }
 #define AX(m) if (fabsf(d.m) > 1e-6f) { a = (L.m - o.m) / d.m; b = (Hh.m - o.m) / d.m; if (a > b) { float x = a; a = b; b = x; } if (a > t0) t0 = a; if (b < t1) t1 = b; } else if (o.m < L.m || o.m > Hh.m) t1 = -1;
