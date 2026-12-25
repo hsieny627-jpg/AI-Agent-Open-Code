@@ -66,7 +66,7 @@
 
   /* ===== 打石巨神：每一次不一樣 ===== */
   var ST0 = P.station; P.station = function (s) {
-    var g = this, k; if (!s.bk || g.demoQ) return ST0.call(g, s); k = g.forceB || W.bag('bw', ['mech', 'cannon', 'solo', 'mech']); s.bw = k; ST0.call(g, s); if (!g.hero.rig) return;
+    var g = this, k; if (!s.bk || g.demoQ) return ST0.call(g, s); k = g.forceB || W.bag('bw', ['mech', 'pet', 'cannon', 'solo']); s.bw = k; ST0.call(g, s); if (!g.hero.rig) return;
     if (k === 'mech') g.after(1.05, function () { if (g.cur === s && !s.done && !g.vk && g.hp > 0) { g.mech(200, { boss: 1 }); g.wow('變身！英雄機甲！'); } });
     if (k === 'cannon') g.after(.95, function () { if (g.cur !== s || s.done || g.vk) return; var c = g.cnn = g.cnn || new W.Cannon(g), tall = g.e.W / g.e.H < 1, x = s.gap[0] - (tall ? 2.5 : 3.1), b = s.bs; s.cn = c; c.show(x, g.O.top(x), -1.75, tall ? .84 : 1); if (b) { var q = b.core(); c.T.set(q.x, q.y, q.z); } g.wow('星砲 出動！'); });
   };

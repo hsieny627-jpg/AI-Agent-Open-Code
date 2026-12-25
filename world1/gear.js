@@ -34,6 +34,7 @@
 
   /* ===== 弓：弦會拉開、箭是光做的 ===== */
   function arrowM(c) { return W.pm(W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { c1: lin(c || '#ffe08a'), c2: lin('#ffffff'), uA: 1 }, v: 'wp=modelMatrix*vec4(p,1.);', fd: 'uniform vec3 c1,c2;uniform float uA;', f: 'float y=abs(vUv.y-.5)*2.,x=vUv.x;float w=x>.86?(1.-x)/.14*.95:.14+.10*smoothstep(.0,.86,x);float k=pow(max(0.,1.-y/max(w,.02)),1.2)*smoothstep(0.,.35,x),h=pow(max(0.,1.-y),3.)*.5*smoothstep(0.,.6,x)*smoothstep(1.,.86,x);gl_FragColor=vec4((mix(c1,c2,k)*k*1.5+c1*h)*uA,clamp(k,0.,1.)*uA*.8);' })); }
+  W.arrowM = arrowM;
   function string(m, st) {
     var sx = st[0], sy = st[1], mt = W.pm(W.shm({ add: 1, tr: 1, u: { c: lin('#fff0c0') }, v: 'wp=modelMatrix*vec4(p,1.);', fd: 'uniform vec3 c;', f: 'gl_FragColor=vec4(c*1.3,.9);' })), G = new T.PlaneGeometry(.014, 1), a = new T.Mesh(G, mt), b = new T.Mesh(G, mt), w = new T.Mesh(new T.PlaneGeometry(1.15, .20), arrowM()), w2 = new T.Mesh(w.geometry, w.material); mt.side = T.DoubleSide; if (m.pt.str) m.pt.str.visible = false; [a, b, w, w2].forEach(function (o) { o.frustumCulled = false; o.renderOrder = 37; m.add(o); }); w2.rotation.x = Math.PI / 2;
     m.st = function (pull, ar) { var nx = sx - pull * .52; [[a, sy], [b, -sy]].forEach(function (z) { var o = z[0], y = z[1], dx = nx - sx, L = Math.sqrt(dx * dx + y * y); o.position.set((sx + nx) / 2, y / 2, 0); o.scale.y = L; o.rotation.z = Math.atan2(dx, y) * (y > 0 ? 1 : 1); }); w.visible = w2.visible = !!ar; w.position.set(nx + .56, 0, 0); w2.position.copy(w.position); };
