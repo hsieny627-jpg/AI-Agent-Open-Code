@@ -99,7 +99,7 @@
     g.after(t + (g.bo ? .55 : .02), function () { if (g.phase === 'end') return; g.RF.set(g.lv); if (g.bo && !g.dying) back0(g); wv(g); }); }
 
   /* ===== 機甲王 ===== 兩邊後面的橘光勾出輪廓（跟頭像同一種打光）*/
-  function kingLit(g) { var L = g.e.key, p = g.e.pl[1], B = g.KG; L.color.set('#ff9a5a'); L.intensity = 3.4; L.position.set(-5, 9, -7); p.t0 = g.e.t; p.m = 1; p.L = 70; p.distance = 15; p.color.set('#ff4a18'); p.position.set(B.x + 4.6, 7.4, B.z - 2.2); }
+  function kingLit(g) { var L = g.e.key, p = g.e.pl[1], B = g.KG; L.color.set('#e8eefc'); L.intensity = 4.4; L.position.set(-6, 9, 5); p.t0 = g.e.t; p.m = 1; p.L = 34; p.distance = 13; p.color.set('#ff4a18'); p.position.set(B.x + 4.6, 7.4, B.z - 2.6); }
   function hurtK(g, k) { var B = g.KG; if (g.dying) return; B.fl = Math.max(B.fl, .5 * Math.min(1, k)); if (k < .5) return; g.anim('kh', .44, function (a) { var z = Math.sin(Math.min(1, a * 1.2) * Math.PI) * (1 - a * .4) * k; B.lean = -.20 * z; B.sy = .22 * z; B.hd = -.22 * z; }, function () { B.lean = B.sy = B.hd = 0; }); }
   function thud(g, p, k) { var e = g.e; e.shock(p, 6 * k, { c: '#ffb070', m: .55, a: .8 }); e.smoke(p, Math.round(10 * k), 4 * k, '#6a6470', 1.9 * k, 1.1); e.sparks(V(p.x, .2, p.z), 24, 9, '#ffc46a', .34, { x: 0, y: .7 }); }
   function enter(g, s) { var e = g.e, B = g.KG, D = g.DK, P = g.por; D.show(3); g.SQ.clear(); g.SQ.max = 0; g.SQ.O.w = 7.5; g.SQ.O.zd = -20; g.TC.clear(); g.ul = 1; g.RF.show(0); g.LK.o.visible = false; g.PG.stop(); g.cz = g.tz = P ? 5.2 : 3.4; g.vz = 0; g.F.P.g.visible = false; B.sc = 2.5; B.x = 0; B.z = -12; B.y = 17; B.ry = 0; B.cr = 0; B.ra = B.la = B.lean = B.hd = B.sy = B.lz = 0; B.eye = .15; B.spin = 0; B.show(1);
