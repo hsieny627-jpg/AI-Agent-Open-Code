@@ -26,11 +26,11 @@
 
   /* ===== 夥伴 ===== */
   W.Pet = function (g, k) {
-    var q = this, K = PT[k]; q.g = g; q.k = k; q.K = K; q.G = new T.Group(); q.I = new T.Group(); q.G.add(q.I); q.A = R2.cre(g, k, K.em, function (m, h) { q.m = m; q.h = h; m.children.forEach(function (o) { o.castShadow = false; }); });   /* 跟著跑的夥伴：影子用一塊軟軟的圓影（少 1 萬 1 千～1 萬 5 千個三角形）*/ q.bl = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-PI / 2), W.shm({ tr: 1, fd: 'uniform float uA;', u: { uA: .5 }, f: 'float r=length(vUv-.5)*2.;gl_FragColor=vec4(vec3(.02,.03,.08),smoothstep(1.,.12,r)*uA);' })); q.bl.renderOrder = 2; q.bl.frustumCulled = false; q.bl.visible = false; g.e.S.add(q.bl); q.I.add(q.A); q.A.scale.setScalar(K.s); q.G.visible = false; g.e.S.add(q.G);
+    var q = this, K = PT[k]; q.g = g; q.k = k; q.K = K; q.G = new T.Group(); q.I = new T.Group(); q.G.add(q.I); q.A = R2.cre(g, k, K.em, function (m, h) { q.m = m; q.h = h; m.children.forEach(function (o) { o.castShadow = false; }); });   /* 跟著跑的夥伴：影子用一塊軟軟的圓影（少 1 萬 1 千～1 萬 5 千個三角形）*/ q.bl = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-PI / 2), W.shm({ tr: 1, v: 'wp=modelMatrix*vec4(p,1.);', fd: 'uniform float uA;', u: { uA: .5 }, f: 'float r=length(vUv-.5)*2.;gl_FragColor=vec4(vec3(.02,.03,.08),smoothstep(1.,.12,r)*uA);' })); q.bl.material.polygonOffset = true; q.bl.material.polygonOffsetFactor = -3; q.bl.material.polygonOffsetUnits = -30; q.bl.renderOrder = 2; q.bl.frustumCulled = false; q.bl.visible = false; g.e.S.add(q.bl); q.I.add(q.A); q.A.scale.setScalar(K.s); q.G.visible = false; g.e.S.add(q.G);
     q.x = g.p.x - K.gap; q.y = g.p.y; q.z = K.z; q.vx = 0; q.yw = -.3; q.a = q.f = q.t = 0; q.kr = 0; q.gr = 1; q.ap = 0; q.on = 0; q.rl = 0; q.pt = 0; q.at = null;
   };
   var PP = W.Pet.prototype;
-  PP.kill = function () { var q = this; q.g.e.S.remove(q.G); q.g.e.S.remove(q.bl); q.dead = 1; };
+  PP.kill = function () { var q = this; q.g.e.S.remove(q.G); q.g.e.S.remove(q.bl); q.g.hero.petOn = 0; q.dead = 1; };
   /* 嘴巴、胸口在哪裡（大招從這裡出去）*/
   PP.mouth = function (v) { var q = this, b = q.m && q.m.bn.head; if (!b) return v.set(q.x, q.y + 1, q.z); b.getWorldPosition(v); v.x += (Math.cos(q.yw) >= 0 ? 1 : -1) * .3 * q.K.s; return v; };
   /* 出現：腳下一圈魔法陣，從光裡面跳出來 */
@@ -45,7 +45,7 @@
   PP.up = function (dt) {
     var q = this, g = q.g, p = g.p, K = q.K, m = q.m, b, want, tx, ty, gd, fly, sp, i, w; if (!m || q.dead) return; q.t += dt; b = m.bn; want = q.want();
     if (want !== !!q.on) { if (!want) q.hide(); else if (p.on || g._menu) q.show(q.t > 2 && !g._menu ? 0 : 1); }
-    q.ap += ((q.on ? 1 : 0) - q.ap) * Math.min(1, dt * (q.on ? 9 : 16)); if (g.sky || g.trp || g._how) q.ap = 0; q.G.visible = q.ap > .03; q.bl.visible = false; if (!q.G.visible) return;
+    q.ap += ((q.on ? 1 : 0) - q.ap) * Math.min(1, dt * (q.on ? 9 : 16)); if (g.sky || g.trp || g._how) q.ap = 0; q.G.visible = q.ap > .03; q.bl.visible = false; g.hero.petOn = q.ap > .3; if (!q.G.visible) return;
     var d = p.dir || 1, quiz = g.cur && !g.cur.done && !g.sky, still = Math.abs(p.vx || 0) < .6 && p.on; q.rl = Math.max(0, q.rl - dt);
     if (q.at) q.atUp(dt);
     else {
