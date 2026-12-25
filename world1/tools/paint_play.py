@@ -162,6 +162,24 @@ def relief(a, n=50, m=6):
         y = int(round(j / (m - 1) * (h - 1))); t = j / (m - 1)
         for i in range(n): o.append(int(round(26 * b[y, int((i + .0) * w / n) % w] + 10 * np.sin(np.pi * min(1, t * 1.6)) - 46 * t ** 2)))
     return o
+# 草地上的小花：花頭從老師的畫切下來（bushr、bushl 那兩叢），縮小，站在細細的莖上。以前畫在地上，從旁邊看會變成一條一條斜斜的線
+HEAD = {'w': [('bushr', 355, 290, 60), ('bushr', 265, 392, 50), ('bushr', 490, 382, 64)], 'b': [('bushl', 258, 470, 54), ('bushl', 300, 548, 40), ('bushl', 138, 437, 38)], 'o': [('bushl', 430, 428, 54), ('bushl', 432, 568, 52), ('bushl', 605, 548, 56), ('bushl', 718, 480, 50)]}
+FL = {'f1': ('wwwwwww', 150, 1), 'f2': ('oowow', 128, 2), 'f3': ('bbbwb', 122, 3), 'f4': ('wwobww', 168, 4), 'f5': ('ooo', 92, 5), 'f6': ('wwww', 104, 6)}
+def head(kd, i):
+    k, x, y, r = HEAD[kd][i % len(HEAD[kd])]; a = cv2.cvtColor(cv2.imread(ENV + '/pl/z1/pr_%s.png' % k, -1), cv2.COLOR_BGRA2RGBA).astype(np.float32)[y - r - 6:y + r + 6, x - r - 6:x + r + 6]; c = a[..., :3]; yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]] - (r + 6); yc = (c[..., 0] - c[..., 2] > 45) & (c[..., 0] > 105)
+    m = {'w': (c.min(2) > 104) | (yc & (np.hypot(xx, yy) < r * .42)), 'b': (c[..., 2] > 92) & (c[..., 2] - c[..., 0] > 22) | (np.hypot(xx, yy) < r * .25), 'o': yc}[kd] & (np.hypot(xx, yy) < r + 2); m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, E(3)); n, lb, st, _ = cv2.connectedComponentsWithStats(m); m = (lb == 1 + st[1:, 4].argmax()).astype(np.uint8); cn, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m = cv2.drawContours(np.zeros_like(m), cn, -1, 1, -1); al = np.clip(cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.3) * 2.2 - .75, 0, 1)
+    g = {'w': (1.34, 1.27, 1.16), 'b': (1.42, 1.44, 1.34), 'o': (1.30, 1.30, 1.12)}[kd]; return np.dstack([(c * np.array(g, np.float32)).clip(0, 252), al * 255]).astype(np.float32)
+def lawnfl(k):
+    kinds, w, sd = FL[k]; R = np.random.RandomState(sd * 7); Q = 3; H = 56; W2 = w * Q; I = np.zeros((H * Q, W2, 4), np.float32); n = len(kinds)
+    def put(m, x, y, c, a=1.): h, w_ = m.shape; x0, y0 = int(x - w_ // 2), int(y - h // 2); x0 = min(max(0, x0), W2 - w_ - 1); over(I, np.dstack([np.broadcast_to(np.array(c, np.float32), (h, w_, 3)), m[..., None] * 255]).astype(np.float32), x0, y0, a)
+    env = lambda x: np.sqrt(max(0, 1 - (2 * x / W2 - 1) ** 2)); by = (H - 5) * Q
+    for i in range(int(w * .55)): x = R.uniform(.03, .97) * W2; e = env(x); l = R.uniform(.25, 1.) * 21 * Q * e + 5 * Q; put(leaf(l, R.uniform(2.2, 3.8) * Q, -90 + R.uniform(-38, 38)), x, by + 1 * Q, gpal(np.clip(.26 + .40 * R.rand(), 0, 1)), R.uniform(.8, 1))
+    P = [((i + .5 + R.uniform(-.26, .26)) / n * W2 * .86 + W2 * .07, kinds[i]) for i in range(n)]; P = [(x, by - (9 + 25 * env(x) * R.uniform(.55, 1.)) * Q, kd, R.uniform(19, 25.5) * (1.06 if kd == 'o' else 1) * Q) for x, kd in P]; P.sort(key=lambda q: q[1])
+    for x, y, kd, d in P:
+        bx = x + R.uniform(-5, 5) * Q; t = np.linspace(0, 1, 14); xs = bx + (x - bx) * t ** 1.6; ys = by + (y - by) * t; m = np.zeros(I.shape[:2], np.uint8); cv2.polylines(m, [np.round(np.stack([xs, ys], 1) * 16).astype(np.int32)], False, 255, int(1.5 * Q), cv2.LINE_AA, 4); over(I, np.dstack([np.broadcast_to(np.array([72, 96, 42], np.float32), m.shape + (3,)), m]).astype(np.float32), 0, 0)
+        a = head(kd, R.randint(9)); a = a[:, ::-1] if R.rand() < .5 else a; f = d / a.shape[1]; hh = max(3, int(a.shape[0] * f * R.uniform(.62, .86))); ww = max(3, int(a.shape[1] * f)); q = np.dstack([a[..., :3] * a[..., 3:] / 255, a[..., 3]]); q = cv2.resize(q, (ww, hh), interpolation=cv2.INTER_AREA); x0 = min(max(1, int(x - ww / 2)), W2 - ww - 2); over(I, unp(q), x0, max(1, int(y - hh / 2)))
+    for i in range(int(w * .30)): x = R.uniform(.04, .96) * W2; e = env(x); put(leaf(R.uniform(.35, 1.) * 13 * Q * e + 4 * Q, R.uniform(2.2, 3.6) * Q, -90 + R.uniform(-44, 44)), x, by + 1 * Q, gpal(np.clip(.46 + .36 * R.rand(), 0, 1)), R.uniform(.8, 1))
+    q = cv2.resize(I, (w, H), interpolation=cv2.INTER_AREA); J = np.zeros((H + 24, w + 24, 4), np.float32); J[12:-12, 12:-12] = q; q = big(cv2.resize(unp(J), None, fx=.75, fy=.75, interpolation=cv2.INTER_AREA), 4 / 3.)[12:12 + H, 12:12 + w]; q[..., 3] *= np.clip((H - 1 - np.arange(H)) / 5., 0, 1)[:, None]; return q
 def save():
     T = {k: np.load(OUT + '/cl_%s.npz' % k)['arr_0'] for k in 'abl'}; A = np.zeros((CH, CW, 4), np.float32); y = 6; J = {'w': CW, 'ppm': PM, 'c': {}, 'p': {}}
     for k in 'abl':
@@ -181,6 +199,7 @@ def save():
         elif k in ('clump', 'delp'): a = lift(a, .7)
         if sc < 1: q = np.dstack([a[..., :3] * a[..., 3:] / 255, a[..., 3]]); a = unp(cv2.resize(q, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA))
         L.append((k, a)); J['p'][k] = [round(pm * sc, 1), round(ft * sc, 1), sw]
+    for k in FL: a = lawnfl(k); r = np.nonzero((a[..., 3] > 10).any(1))[0]; b = a.shape[0] - 1 - r[-1]; L.append((k, crop(a))); J['p'][k] = [253, 4 - b, 1]
     yy, xx = np.mgrid[0:40, 0:112].astype(np.float32); e = np.clip(1 - np.hypot((xx - 55.5) / 54, (yy - 19.5) / 18.5), 0, 1); sh = np.dstack([np.broadcast_to(np.array([34, 44, 44], np.float32), (40, 112, 3)), 150 * (e * e * (3 - 2 * e))]).astype(np.float32); L.append(('sh', sh)); J['p']['sh'] = [100, 0, 0]
     g = blades(66); gy = H - 66 - 4; pos, yb = shelf(L, W, gy - 4); print('卡片用到第', yb, '列（最多', gy, '）'); assert yb <= gy; A = np.zeros((H, W, 4), np.float32)
     for k, a in L: x, y = pos[k]; h, w = a.shape[:2]; A[y:y + h, x:x + w] = a; J['p'][k] = [x, y, w, h] + J['p'][k]
@@ -191,3 +210,4 @@ if __name__ == '__main__':
     if what == 'cards': cards()
     if what == 'cliff': [cliff(k) for k in sys.argv[2:] or 'abfvl']
     if what == 'save': save()
+    if what == 'fl': sheet([(k, lawnfl(k)) for k in FL], OUT + '/fl.jpg', bg=(122, 134, 66))

@@ -68,15 +68,7 @@ def main():
     small = [clump(R.uniform(14, 40), R.uniform(9, 24), R.randint(3, 6), R.uniform(-.3, .8), .4) for _ in range(60)]
     for y, x in pts: m = small[R.randint(60)]; d = R.normal(.02, .06); c2 += 1; stamp(I, m, x - m.shape[1] // 2, y - m.shape[0] + R.randint(3, 9), lawncol(x, y, d - .10), lawncol(x, y, d + .06), R.uniform(.7, 1.))
     print('邊邊的草', c2)
-    # ---- 小花（一點一點，一群一群）
-    fc = [((248, 246, 234), (206, 200, 182)), ((250, 222, 120), (222, 164, 62)), ((176, 204, 240), (120, 158, 214)), ((240, 170, 80), (206, 120, 44))]; F2 = np.random.RandomState(29); n = 0
-    for k in range(26):
-        cx = (k + F2.uniform(.1, .9)) * W / 26; back = F2.rand() < .62; cy = F2.uniform(zy(-3.6), zy(-1.75)) if back else F2.uniform(zy(1.42), zy(1.80)); kd = [0, 1, 0, 2, 0, 1, 3][F2.randint(7)]; rx, ry = F2.uniform(30, 90), F2.uniform(9, 20)
-        for _ in range(int(F2.uniform(14, 40))):
-            x, y = cx + F2.normal(0, rx * .5), cy + F2.normal(0, ry * .5); q2 = kd if F2.rand() < .85 else 0; r = F2.uniform(2.0, 4.0); n += 1
-            if 0 < y < H and S[int(max(0, y - 6)):int(y + 8), int(x) % W]. any(): continue
-            for t in range(F2.randint(2, 5)): cv2.ellipse(I, (int((x % W + F2.uniform(-r, r)) * 16), int((y + F2.uniform(-r, r) * .7) * 16)), (int(r * 16), int(r * .72 * 16)), F2.uniform(0, 180), 0, 360, fc[q2][0] if t else fc[q2][1], -1, cv2.LINE_AA, 4)
-    print('花', n)
+    # 小花不畫在地上（從旁邊看會變成一條一條斜斜的線）➜ 改成站著的卡片：paint_play.py 的 f1～f6
     I = np.clip(I, 0, 255); cv2.imwrite(ENV + '/pp/g0.png', I[..., ::-1].astype(np.uint8))
     # ---- 跟老師的畫用同一個放大法（一半 ➜ 4 倍 ➜ 一半），筆觸、線條就會像同一張畫
     P = 64; a = np.hstack([I[:, -P:], I, I[:, :P]]) / 255; a = cv2.resize(a, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); u = up(a); u = cv2.resize(u, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)[:, P:-P]; u = np.clip(u * 255, 0, 255).astype(np.uint8); cv2.imwrite(ENV + '/pp/g1.png', u[..., ::-1]); cv2.imwrite(ROOT + '/env/z1g.webp', u[..., ::-1], [cv2.IMWRITE_WEBP_QUALITY, 90]); print(u.shape, os.path.getsize(ROOT + '/env/z1g.webp') // 1024, 'KB')
