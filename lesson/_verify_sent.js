@@ -7,7 +7,7 @@ const VPS = process.env.VP ? [process.env.VP] : ['1024x768', '820x1180', '1920x1
   const bad = (k, i) => { (E[k] = E[k] || []).push(i); };
   for (const vp of VPS) for (const md of MDS) { const [W, H] = vp.split('x').map(Number), p = await br.newPage({ viewport: { width: W, height: H } });
     p.on('pageerror', e => bad(vp + ' ' + md + ' JS ' + e.message.slice(0, 120), 0)); await p.route('**/*', r => /firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
-    await p.addInitScript(() => { window.__SCORE_TEST_OFF = 1; window.__DRNOWARM = 1; window.__L34NOLOGIN = 1; window.__SPKFAKE = 1; window.__W3FAST = 1; HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 30); return Promise.resolve(); }; });
+    await p.addInitScript(() => { window.__SCORE_TEST_OFF = 1; window.__DRNOWARM = 1; window.__L34NOLOGIN = 1; window.__SK4OFF = 1; window.__SPKFAKE = 1; window.__W3FAST = 1; HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.onended && a.onended(), 30); return Promise.resolve(); }; });
     await p.goto('file://' + path.join(R, DIR, 'index.html')); await p.waitForTimeout(300);
     const qb = await p.evaluate(() => Object.keys(QB).map(k => [k, QB[k].length]));
     for (const [k, len] of qb) { if (ONLY.length && ONLY.indexOf(k) < 0) continue;

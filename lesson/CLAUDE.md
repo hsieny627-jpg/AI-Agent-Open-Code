@@ -1,7 +1,7 @@
 # 🎬 句型 秒懂 動畫＋25 題 闖關 共用 引擎（lesson/）— 🔒 永久 製作 規則（接手 的 Claude 先 讀完）
 
 ## 2026-12-25 第一百五十次 第 8 點：期末句型（`g3sent/`、`g4sent/`）用到的新東西
-規格 `g3sent/CLAUDE.md`。頁型和答錯頁的樣子都在 **`lesson/_sent.js`**（`L.out({ css: 圖的CSS + SENT.css, js: SENT.js, … })`；最上面的註解寫每一種 `kind` 的欄位：build pair cards qa flip pun chk）。引擎多的欄位（沒有用到的課不受影響）：
+規格 `g3sent/CLAUDE.md`。頁型和答錯頁的樣子都在 **`lesson/_sent.js`**（`L.out({ css: 圖的CSS + SENT.css, js: SENT.js, … })`；最上面的註解寫每一種 `kind` 的欄位：build pair cards qa flip pun chk **ma**〔「嗎」的魔法〕）；網頁上跑的程式在 **`lesson/_sent_rt.js`**（build 的時候放進網頁）。顏色、按鈕、〔標點提示〕的永久規則 ＝ `g3sent/CLAUDE.md`「老師 19:35 看完以後改的」。引擎多的欄位（沒有用到的課不受影響）：
 | 欄位 | 做什麼 |
 |---|---|
 | `q.zq` | 題目是中文句子（大字）；老師看板的題目文字也會寫 |
@@ -13,7 +13,7 @@
 ⚠ 改了 `_page.html`、`_lib.js` 以後，其他課（g3l34、g4l34、g3l3、g4l3、review2、dream…）**還沒重 build ＝ 線上不受影響**；以後重 build 哪一課，就要跑 `node lesson/_verify.js 那一課`。
 
 **2026-12-25 修好一個舊錯（12/9 第八十九次起）：答錯頁「🔁 換 一個 字 再 看 一次」的句子一直看不到**（`.w` 預設是透明的，`w3Make` 的 `gloss()` 忘了加 `in` ➜ 只有唸、方框是空的）。同時：關鍵字加黃框以後句子變寬，`_why3.js` 再縮一次（`fit3`）。這一項是直接改已經 build 好的 13 個網頁（g3l3 7 個、g4l3、g4l34、g3l34、review2、dream 2 個）＋樣板，**沒有重 build**。
-量測：`_verify.js` 的答案頁多檢查「每一個字都看得到」；**`node lesson/_verify_sent.js g3sent`／`g4sent`**（期末句型每一題 ✕ 三種螢幕 ✕〔無〕〔雙語注音〕：題目頁、答錯頁、「關鍵在這裡」「換一個字」都出來以後、答對頁）。
+量測：`_verify.js` 的答案頁多檢查「每一個字都看得到」；**`node lesson/_verify_sent.js g3sent`／`g4sent`**（期末句型每一題 ✕ 三種螢幕 ✕〔無〕〔雙語注音〕：題目頁、答錯頁、「關鍵在這裡」「換一個字」都出來以後、答對頁）；**`node lesson/_verify_sent_ani.js g3sent`／`g4sent`**（動畫每一頁）；**`node lesson/_verify_sent4.js`**（聽說讀寫 25 題真的做完）。
 
 ## 2026-12-24 第一百五十次（先讀）：單字秒懂頁「整個字一定有聲音」＋字母不再縮小
 **25 題〔▶ 繼續上次〕分人存（A4，全部共用引擎的網站）**：`_page.html` `runK()` ＝ `l34run_課:5 碼`（兩人一台 ＝ `:A+B`，`window.RUNWHO`）；要記成績但還沒登入、或是別人的 ＝ 看不到〔繼續〕；換人登入 0.7 秒內自己變；`window.L34RUN()` ＝ 從第幾題（0 ＝ 沒有）；離開的時間不算練習時間（`G.ta`）；🎤 題按〔🎤〕以後停止倒數（在看「點允許」動畫）。量測 `node review2/_verify_150x.js resume`。
