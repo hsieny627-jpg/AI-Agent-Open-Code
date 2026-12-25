@@ -242,7 +242,7 @@
     var tc = o.tw, dc = 1231 / ((o.sea0 || 650) - hz), sky = new T.Mesh(g, mk({ tA: { value: ts }, uRg: { value: new T.Vector2((tc[1] - 1000) / 1231 * dc, dc) } }, 'void main(){vUv=uv;vP=position.xy;float r=smoothstep(' + (hz + 10).toFixed(1) + ',' + (hz + 260).toFixed(1) + ',position.y);vec2 q=vec2(position.x*uK.w+mix(uK.x,uK.y,r),(position.y-' + hz.toFixed(1) + ')*uK.w+uK.z);gl_Position=vec4(q.x*uV.x,-q.y*uV.y+uV.z,.99999,1.);}', 'uniform vec2 uRg;float mir(float x){return 1.-abs(1.-abs(x));}',
       'float d=vP.y-' + hz.toFixed(1) + ';float sp=mix(1.1,3.4,smoothstep(0.,160.,d))/' + (c[2] - c[0]).toFixed(1) + '*14.;float h=fract(uTm/14.),k=fract(h+.5);vec3 a=texture2D(tA,vec2(mir(vUv.x+(h-.5)*sp),vUv.y)).rgb,b=texture2D(tA,vec2(mir(vUv.x+(k-.5)*sp),vUv.y)).rgb;vec3 c=w1I(mix(a,b,abs(1.-2.*h)));'
       /* O.chime：雲海上一圈一圈往外的光（照透視算 ＝ 躺在雲上的圓）、塔頂往上的光柱 */
-      + 'if(uCh.w>0.&&d>6.){float D=1231./d;vec2 q=vec2((vP.x-1000.)/1231.*D-uRg.x,D-uRg.y);float r=length(q),k=0.;for(int i=0;i<3;i++){float t=uCh.w-float(i)*.55,R=t*3.1,w=.16+.07*r,e=(r-R)/w;k+=step(0.,t)*exp(-e*e)*max(0.,1.-R/7.6);}k*=smoothstep(6.,60.,d);k=min(k,1.)*.85;c=mix(c,c*vec3(1.22,.98,.50)+vec3(.16,.09,.0),k);}'
+      + 'if(uCh.w>0.&&d>4.){float r=length(vec2(vP.x-uRg.x,(d-uRg.y)*3.4))*.001,k=0.;for(int i=0;i<3;i++){float t=uCh.w-float(i)*.5,R=t*.72,e=(r-R)/(.030+.045*r);k+=step(0.,t)*exp(-e*e)*(1.-smoothstep(1.0,1.9,R));}k*=smoothstep(4.,30.,d);k=min(k,1.);float l=dot(c,vec3(.3,.59,.11));c=mix(c,mix(c,vec3(1.30,.86,.36)*(.48+.75*l),.74),k);}'
       + 'if(uCh.z>0.){float x=(vP.x-uBm.x)/uBm.z,y=(uBm.y-vP.y)/uBm.w,n=texture2D(uN,vec2(vP.x*.013,vP.y*.0022+uTm*.10)).r;float k=uCh.z*smoothstep(-.05,.04,y)*(1.-smoothstep(.10,1.,y))*(.72+.56*n);x*=1.-.18*y;float g=exp(-x*x*3.0),w=exp(-x*x*20.);c=mix(c,vec3(1.18,.80,.30),clamp(k*g*.80,0.,1.))+k*w*vec3(.36,.32,.22);}gl_FragColor=vec4(c,1.);'));
     sky.renderOrder = -99; sky.frustumCulled = false; sky.name = 'psky';
     /* 圖層＋齒輪＋指針＋霧、光柱：一個網格，一次畫完（遠 ➜ 近）*/
@@ -273,7 +273,7 @@
       uL.value[11].set(fx0, oy, kf, 0); st.t = t;
       /* O.chime(sec)：排好一整句英文 ➜ 指針快轉（先快後慢，剛好轉整圈 ＝ 停在正常的時間）、鐘面發金光、塔頂的光柱、雲海一圈一圈的光。平常 0，不多畫一次 */
       var ch = st.ch, u = uCh.value; if (!ch) return; var tt = S.uTm.value - ch[0], sec = ch[1], x = clamp(tt / sec, 0, 1), k = 1 - ss(sec, sec + 1.3, tt), T0 = uL.value[N[tw[0]]]; if (tt < 0 || tt > sec + 2.2) { st.ch = null; u.set(0, 0, 0, 0); return; }
-      u.set(Math.PI * 2 * (1 - Math.pow(1 - x, 2.4)), ss(0, .25, tt) * k, ss(0, .45, tt) * k, tt); uBm.value.set(((P.c ? P.c[1] : tw[1]) * T0.z + T0.x - uK.value.x) / kf, ((tw[2] + 34 - hz) * T0.z + T0.y - oy) / kf + hz, 62 * T0.z / kf, 520 * ss(0, .6, tt) + 30); };
+      u.set(Math.PI * 2 * (1 - Math.pow(1 - x, 2.4)), ss(0, .25, tt) * k, ss(0, .45, tt) * k, tt); sky.material.uniforms.uRg.value.set(((P.c ? P.c[1] : tw[1]) * T0.z + T0.x - uK.value.y) / kf, ((640 - hz) * T0.z + T0.y - oy) / kf); uBm.value.set(((P.c ? P.c[1] : tw[1]) * T0.z + T0.x - uK.value.x) / kf, ((tw[2] + 34 - hz) * T0.z + T0.y - oy) / kf + hz, 62 * T0.z / kf, 520 * ss(0, .6, tt) + 30); };
     sky.onBeforeRender = function (r, sn, cam) { at(cam); }; G.add(sky, L); G.userData = { st: st, L: L, sky: sky, chime: function (sec) { st.ch = [S.uTm.value, sec || 1.8]; } }; return G;
   };
 
