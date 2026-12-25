@@ -71,7 +71,7 @@ def main():
     # ---- 小花（一點一點，一群一群）
     fc = [((248, 246, 234), (206, 200, 182)), ((250, 222, 120), (222, 164, 62)), ((176, 204, 240), (120, 158, 214)), ((240, 170, 80), (206, 120, 44))]; F2 = np.random.RandomState(29); n = 0
     for k in range(26):
-        cx = (k + F2.uniform(.1, .9)) * W / 26; back = F2.rand() < .62; cy = F2.uniform(zy(-3.6), zy(-1.75)) if back else F2.uniform(zy(1.75), zy(2.6)); kd = [0, 1, 0, 2, 0, 1, 3][F2.randint(7)]; rx, ry = F2.uniform(30, 90), F2.uniform(9, 20)
+        cx = (k + F2.uniform(.1, .9)) * W / 26; back = F2.rand() < .62; cy = F2.uniform(zy(-3.6), zy(-1.75)) if back else F2.uniform(zy(1.42), zy(1.80)); kd = [0, 1, 0, 2, 0, 1, 3][F2.randint(7)]; rx, ry = F2.uniform(30, 90), F2.uniform(9, 20)
         for _ in range(int(F2.uniform(14, 40))):
             x, y = cx + F2.normal(0, rx * .5), cy + F2.normal(0, ry * .5); q2 = kd if F2.rand() < .85 else 0; r = F2.uniform(2.0, 4.0); n += 1
             if 0 < y < H and S[int(max(0, y - 6)):int(y + 8), int(x) % W]. any(): continue
