@@ -13,7 +13,7 @@ const akey = s => String(s).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().t
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ERR = [];
 /* ── 語音：網站 已經 有 的 預錄 檔（聲音 ＝ m: 男聲；找不到 男聲 ＝ 用 同 一句 女聲，跟 原本 遊戲 一樣）── */
-const ADIR = ['review2/audio', 'review2/st', 'g3l3/audio', 'g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio', 'review2/ss', 'g3l3/b1/audio', 'g3l3/b2/audio', 'g3l3/b3/audio', 'g3l3/b4/audio', 'g3l3/b5/audio', 'g3l3/b6/audio'];
+const ADIR = ['review2/audio', 'review2/st', 'g3l3/audio', 'g3l34/audio', 'g3mid/audio', 'midterm/audio', 'midterm/audio/s', 'sentences/audio', 'G3 - L1 + L2/audio', 'g4l34/audio', 'review2/ss', 'g3l3/b1/audio', 'g3l3/b2/audio', 'g3l3/b3/audio', 'g3l3/b4/audio', 'g3l3/b5/audio', 'g3l3/b6/audio', 'g3sent/audio', 'g4sent/audio'];
 const AM = ADIR.map(d => { const f = path.join(ROOT, d, 'aud.js'); return [d, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').match(/=(\{.*\})/s)[1]) : {}]; });
 function aud(text, v, pref) { const k = akey(text), ks = v ? [v + ':' + k, k] : [k, 'm:' + k], L = pref ? AM.filter(x => x[0] === pref).concat(AM.filter(x => x[0] !== pref)) : AM;
   for (const kk of ks) for (const [d, m] of L) if (m[kk] && fs.existsSync(path.join(ROOT, d, m[kk][0]))) return ['../' + d.split(' ').join('%20') + '/' + m[kk][0], m[kk][1]];
@@ -255,7 +255,7 @@ const DGCSS = '.vdg{display:flex;flex-direction:column;align-items:center;gap:cl
   '.vdp{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.2vh,14px)}.vdc{min-width:2.4em;min-height:56px;padding:4px 16px;border:3px solid #6F86A6;border-radius:14px;background:#22324A;color:#fff;font:700 clamp(24px,3.6vh,36px) "Noto Sans TC",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}' +
   '.vdc.used{visibility:hidden}.vdok{min-height:60px;padding:4px 30px;border:0;border-radius:16px;background:#FFD24A;color:#3A2600;font:800 clamp(24px,3.4vh,34px) "Noto Sans TC",sans-serif}.vdok:disabled{opacity:.35}' +
   '.vdgh{position:fixed;z-index:99;transform:translate(-50%,-60%);pointer-events:none;padding:6px 16px;border:3px solid #FFD24A;border-radius:14px;background:#2E4366;color:#fff;font:800 clamp(26px,4vh,40px) "Noto Sans TC",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}';
-const PSCSS = '.vps{max-width:94%;margin:0 auto clamp(8px,1.4vh,16px);padding:.5em .8em;border-radius:14px;background:#FFF8E1;color:#2B1D00;font-family:Andika,sans-serif;font-size:clamp(22px,3.4vh,34px);line-height:1.45;text-align:left}';
+const PSCSS = '.vps{max-width:94%;margin:0 auto clamp(8px,1.4vh,16px);padding:.5em .8em;border-radius:14px;background:#FFF8E1;color:#2B1D00;font-family:Andika,sans-serif;font-size:clamp(22px,3.4vh,34px);line-height:1.45;text-align:left}.vh.q2 .vps{font-size:clamp(21px,2.7vh,31px);line-height:1.3;padding:.35em .6em;margin-bottom:6px}.vh.q3 .vps{font-size:clamp(20px,2.3vh,27px);line-height:1.2;max-width:100%}.vh.q4 .vps{padding:.2em .5em;margin-bottom:2px}';
 const bankQ = (q, nm) => ({ k: 'g', kn: nm, q: q.qt || String(q.t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), o: q.ot.slice(), h: q.hb || q.h.filter(Boolean)[0] || '', ae: q.ae, ag: q.agb || q.ag, az: q.az, au: q.au });
 
 
@@ -270,7 +270,7 @@ function abcTopics() { const ABC = require('../phonics/_abc.js'), H = fs.readFil
   const au = f => { if (!fs.existsSync(path.join(ROOT, 'phonics', 'au', f + '.mp3'))) ERR.push('沒有 字母 聲音：' + f); return ['../phonics/au/' + f + '.mp3', 1]; };
   const zo = L => { const x = ABC.BY[L], ks = x.k === 'kw' ? ['k', 'w'] : x.k === 'ks' ? ['k', 's'] : [x.k]; return ks.map(k => TT[k]).map(o => ({ zh: o.zh, sup: o.sup || '', kk: o.kk })); };
   const zt = L => zo(L).map(o => (o.sup || '') + o.zh).join(''), Up = L => L.toUpperCase() + L;
-  const face = (L, lv) => '<span class="vaz">' + (lv === 'b' ? '<span class="vazz">' + zo(L).map(o => '<span><b>' + o.zh + (o.sup ? '<sup>' + o.sup + '</sup>' : '') + '</b><small>/' + o.kk + '/</small></span>').join('') + '</span>' : '') + '<b class="vazL">' + Up(L) + '</b></span>';
+  const face = (L, lv) => '<span class="vaz">' + (lv === 'b' ? '<span class="vazz">' + zo(L).map(o => '<span><b' + (o.sup ? ' class="hs"' : '') + '>' + o.zh + (o.sup ? '<sup>' + o.sup + '</sup>' : '') + '</b><small>/' + o.kk + '/</small></span>').join('') + '</span>' : '') + '<b class="vazL">' + Up(L) + '</b></span>';
   /* 選項：正確 的＋3 個（彼此 也 不 撞 c／k／q／x）；進階 第一個 一定 是 容易 搞混 的（這 一組 沒有 ＝ 從 26 個 找）*/
   const opts = (L, gl, lv) => { const P = gl.split('').filter(c => c !== L), out = [L], ok = c => out.every(y => !clash(c, y));
     if (lv === 'a') { let c = SH(P.filter(c => cf(c, L) && ok(c))); if (!c.length) c = SH('abcdefghijklmnopqrstuvwxyz'.split('').filter(c => c !== L && cf(c, L) && ok(c))); if (c.length) out.push(c[0]); else ERR.push('進階 沒有 容易 搞混 的：' + L); }
@@ -297,8 +297,10 @@ function abcTopics() { const ABC = require('../phonics/_abc.js'), H = fs.readFil
     T['phaz' + id + lv] = { nm: (lv === 'b' ? '🟢 基礎' : '🔵 進階') + '｜' + g + '：' + rng + ' ' + { p: '聽 聲音 ➜ 選 字母', i: '聽 字 ➜ 選 開頭 字母', s: '開頭 的 聲音 一樣 嗎？' }[t], qs }; }));
   return T; }
 const AZCSS = '.vo.az .vb{padding-left:40px}.vaz{display:inline-flex;align-items:center;gap:.35em}.vazz{display:inline-flex;gap:.1em}.vazz>span{display:inline-flex;flex-direction:column;align-items:center;line-height:1}' +
-  '.vazz b{position:relative;font-family:"Noto Sans TC",sans-serif;font-weight:900;border-radius:.25em;padding:.06em .2em;background:#90C2E7;color:#12213A;font-size:.9em}.vazz sup{position:absolute;top:-.35em;right:-.45em;font-size:.5em}' +
-  '.vazz small{font-family:"Noto Sans",sans-serif;font-size:max(13px,.38em);opacity:.8;margin-top:.12em}.vazL{font-family:Andika,sans-serif;font-weight:700;font-size:max(26px,1.1em)}';
+  '.vazz b{position:relative;font-family:"Noto Sans TC",sans-serif;font-weight:900;border-radius:.25em;padding:.06em .2em;background:#90C2E7;color:#12213A;font-size:.9em}.vazz sup{position:absolute;top:-.35em;right:-.45em;font-size:.5em}.vazz b.hs{padding-right:.72em}.vazz b.hs sup{top:.1em;right:.16em;font-size:max(15px,.56em);line-height:1}' +
+  '.vazz small{font-family:"Noto Sans",sans-serif;font-size:max(17px,.5em);opacity:.95;margin-top:.16em}.vazL{font-family:Andika,sans-serif;font-weight:700;font-size:max(26px,1.1em)}' +
+  /* 2026-12-25 第一百五十次：選項的注音、音標放大（以前 1024×768 音標只有 9 px）；橫的螢幕注音在上、字母在下 */
+  '.vb .vaz{font-size:clamp(24px,4vh,42px)}@media (orientation:landscape){.vb .vaz{flex-direction:column;gap:.3em;font-size:clamp(28px,5vh,52px)}.vo.az .vb{text-align:center}}.vh.q1 .vb .vaz{font-size:clamp(22px,3.3vh,34px)}.vh.q3 .vb .vaz{font-size:clamp(20px,2.7vh,28px)}';
 /* ════ 第九十三次 A（老師 1 丙）：🗺️ 拼音 地圖 8 階段＋🔤 44 音 10 關 也 進 ⚔️ ════
  * 只 考 聲音（嚴禁 考 意思、嚴禁 單字 圖）：兩邊 聽 同 一題（ls）➜ 選 拼法／選 字／數 音節。
  * 🔒 th／s／z 只 差 這 一個 聲音 的 不 一起 當 選項（TWC）；拼法 一樣 的 兩個 音（oo、ow、th）不 一起 出；聲音 碼 一樣（同音字）不 一起 出；每 一題 一定 有 音檔。 */
@@ -318,7 +320,7 @@ function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 
   /* ── 🔤 44 音 10 關（phonics/_snd.js GS）✕ 🟢 基礎（注音＋小 KK＋拼法）／🔵 進階（只有 拼法）── */
   const TSZ = ['th', 's', 'z'], conf = (a, b) => a === b || (TSZ.indexOf(a.k) >= 0 && TSZ.indexOf(b.k) >= 0) || a.sp.some(s => b.sp.indexOf(s) >= 0) || zt(a.t) === zt(b.t);
   const spl = x => x.sp.join('／');
-  const face = (x, lv) => '<span class="vaz">' + (lv === 'b' ? '<span class="vazz"><span><b>' + (TT[x.t] || { zh: x.t }).zh + ((TT[x.t] || {}).sup ? '<sup>' + TT[x.t].sup + '</sup>' : '') + '</b><small>/' + ((TT[x.t] || {}).kk || x.t) + '/</small></span></span>' : '') + '<b class="vazL">' + esc(spl(x)) + '</b></span>';
+  const face = (x, lv) => '<span class="vaz">' + (lv === 'b' ? '<span class="vazz"><span><b' + ((TT[x.t] || {}).sup ? ' class="hs"' : '') + '>' + (TT[x.t] || { zh: x.t }).zh + ((TT[x.t] || {}).sup ? '<sup>' + TT[x.t].sup + '</sup>' : '') + '</b><small>/' + ((TT[x.t] || {}).kk || x.t) + '/</small></span></span>' : '') + '<b class="vazL">' + esc(spl(x)) + '</b></span>';
   const G44 = {};
   S.GS.forEach((g, gi) => ['b', 'a'].forEach(lv => { const L = g.items.map(k => S.BY[k]), qs = [], rounds = Math.ceil(10 / L.length);
     for (let r = 0; r < rounds; r++) L.forEach(x => { const P = L.filter(y => !conf(x, y)), out = [x], ok = y => out.every(z => !conf(y, z));
@@ -502,12 +504,14 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   { const Q = goTopics(), SG = '🤖 從 CVC 到 課本單字（頭 心 腳）'; [3, 4].forEach(g => { add(g, SG, 'phgob', '🤖 結構 基礎：找 心、哪一種 結構、注音 換 英文', Q.b, GOCSS); add(g, SG, 'phgoa', '🤖🤖 結構 進階：切成 兩台、幾顆 心、聽 長 的 字', Q.a, GOCSS); add(g, SG, 'phgo' + g, '🏁 從 CVC 到 ' + (g === 3 ? '三' : '四') + '年級 課本單字', Q[g], GOCSS); }); }
   /* 2026-12-25 第一百五十次：🎰 拼音拉霸機 17 站（老師 (10)A：25 題闖關要能套用在左右對戰）*/
   { const S4H = '🎰 拼音拉霸機（照順序：e ➜ o ➜ a ➜ i ➜ u ➜ 課本單字）'; require('./_h4.js')({ mk, esc, ERR, ROOT }).forEach(t => [3, 4].forEach(g => { if (t.g && t.g !== g) return; T[g].push({ k: t.k, nm: t.nm, sec: S4H, qs: t.qs, css: t.css, seq: t.seq, sq5: 1, max: 25, ls: 1 }); })); }
+  /* 2026-12-25 第一百五十次：✍️ 期末句型（看中文 ➜ 英文句子）*/
+  { const Q = require('./_sen.js')({ mk, esc, aud, ERR, ROOT, blank, BL, dlgHTML }); [3, 4].forEach(g => T[g].push(Object.assign({ sec: '✍️ 期末句型（看中文 ➜ 英文句子，由易到難）' }, Q[g]))); }
   { const H = hwTopics(), SW = '✍️ 字母 書寫（聽 ➜ 寫，比 誰 寫對＋快）'; /* 字尾 hwe：老師 問「字尾 音 不容易 聽辨」➜ 先 不 上架，等 老師 回答（review2/2026-12-11_第一百零五次_計畫.md）*/ const HWE_ON = 0;
     [3, 4].forEach(g => Object.keys(H.T).forEach(k => { if (k === 'hwe' && !HWE_ON) return; add(g, SW, k, H.T[k].nm, H.T[k].qs, H.CSS); const tp = T[g][T[g].length - 1]; if (tp.k === k) { tp.pre = H.JS; tp.tmin = 20; } })); }
   [3, 4].forEach(g => { add(g, SP, 'phl1', '🎧 聽 ➜ 選 對 的 字（CVC）', pl.l1); add(g, SP, 'phl3', '🎧 聽 ➜ 選 字首／字中／字尾 字母', pl.l3); add(g, SP, 'phbk', '🎧 聽 ➜ 選 課本 單字', pl.bk); add(g, SP, 'phzy', '👀 看 字 ➜ 選 音標', pl.zp, ZYCSS); });
-  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2|ph|hw)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
+  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2|ph|hw|se$)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
   /* 新 主題：老師看板 題庫（只 可以 接 在 後面：題目 順序 ＝ 資料 順序）*/
-  [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd|l3[a-z]\d?|r2[a-z]|hw[a-z])$/.test(tp.k)) return; if (!/^(l3|phh4)/.test(tp.k)) { tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; } { const QA = tp.qs.concat(tp.qs.offq || []); LB['g' + g + 'gm_vs-' + tp.k] = Object.assign({ name: '⚔️ 左右 對戰｜' + tp.nm, qs: QA.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }, QA.some((q, j) => q.i !== j) ? { ix: QA.map(q => q.i) } : {}); } }));   /* 2026-12-25 第一百五十次：ix ＝ 這一題的「第幾題」（成績記的是 q.i，不是清單位置）。以前沒有 ix ➜ 72 個主題在老師看板、全班錯題分析寫成別的題目 */
+  [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd|l3[a-z]\d?|r2[a-z]|hw[a-z]|se)$/.test(tp.k)) return; if (!/^(l3|phh4|se$)/.test(tp.k)) { tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; } { const QA = tp.qs.concat(tp.qs.offq || []); LB['g' + g + 'gm_vs-' + tp.k] = Object.assign({ name: '⚔️ 左右 對戰｜' + tp.nm, qs: QA.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }, QA.some((q, j) => q.i !== j) ? { ix: QA.map(q => q.i) } : {}); } }));   /* 2026-12-25 第一百五十次：ix ＝ 這一題的「第幾題」（成績記的是 q.i，不是清單位置）。以前沒有 ix ➜ 72 個主題在老師看板、全班錯題分析寫成別的題目 */
   /* 聽力 主題 放 最 前面 */
   [3, 4].forEach(g => { const L = T[g].filter(tp => tp.k === 'lis'); T[g] = L.concat(T[g].filter(tp => tp.k !== 'lis')); });
   /* 檢查：選項 2～4 個 不一樣、每 一行 都 有 語音、每 一個 字 都 有 中文 */

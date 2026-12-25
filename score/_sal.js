@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const PRE = ['sentences/audio', 'G3 - L1 + L2/audio', 'g3mid/audio', 'midterm/audio/s', 'midterm/audio', 'g3l34/audio', 'g3l34/teach/audio', 'g4l34/audio', 'g4l34/teach/audio',
-  'g3l3/audio', 'g4l3/audio', 'review1/audio', 'review2/audio', 'review2/cards/audio', 'g34/audio', 'words/audio/en', 'g3mid/audio/w', 'g3mid/audio/rv', 'midterm/audio/rv', 'review2/st'];
+  'g3l3/audio', 'g4l3/audio', 'review1/audio', 'review2/audio', 'review2/cards/audio', 'g34/audio', 'words/audio/en', 'g3mid/audio/w', 'g3mid/audio/rv', 'midterm/audio/rv', 'review2/st', 'g3sent/audio', 'g4sent/audio'];
 const ak = t => String(t).replace(/[’‘]/g, "'").replace(/[=＝≠➜→⇒…＿_　]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const rd = f => JSON.parse(fs.readFileSync(f, 'utf8').match(/=(\{.*\})/s)[1]);
 /* 題目／選項 ➜ 要 唸 的 英文（老師看板 的 _teacher.js enOf 是 同 一個 規則） */

@@ -121,7 +121,11 @@ var VS = (function () {
     if (c.pm) h.classList.add('pm', 'pm-' + c.pm);
     zhUI(k, q, c);
     if (q.dg) dgUI(k, q, c); else if (c.pm) pmUI(k, q, c);
+    qfit(k);
   }
+  /* 2026-12-25 第一百五十次：題目頁放不下（直的平板、長句子、短文）＝ 一階一階縮小：q1 選項 ➜ q2 題目 ➜ q3、q4 再小一點。以前選項第三行被下一格蓋住、短文的第 4 個選項看不到。量測 vs/_verify_q.js */
+  function qfit(k) { var h = $('#h' + k); if (!h || !S || !S.side[k]) return; var over = function () { return h.scrollHeight > h.clientHeight + 1 || h.scrollWidth > h.clientWidth + 1 || [].some.call(h.querySelectorAll('.vo .vb'), function (b) { return b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1; }); };
+    ['q1', 'q2', 'q3', 'q4'].forEach(function (t) { h.classList.remove(t); }); ['q1', 'q2', 'q3', 'q4'].forEach(function (t) { if (over()) h.classList.add(t); }); }
   /* 2026-12-25 第一百五十次（老師）：🔁 類似題 ➜ 題目每一個英文字正下方一定有中文，沒有按鈕（vs/_zh150.js；選項不放）*/
   function zhUI(k, q, c) { if (!(c.rc || c.rd) || c.pm === 'train' || q.dg || q.hw || !window.VSZH || (TOPIC && /^ph/.test(TOPIC.k || ''))) return;   /* 自然發音只考聲音 ＝ 不放中文 */ var h = $('#h' + k), v = h.querySelector('.vq'); if (VSZH) VSZH.X = TOPIC && TOPIC.zx || null; if (v && VSZH.mark([h.querySelector('.vcue .vct'), v], q)) { h.classList.add('zhon'); if (VSZH.n > 14) h.classList.add('zhlong'); } }
   /* 2026-12-11 第一百零五次 D：✍️ 寫字 題（聽完 才 可以 寫；超出 格子 第一次 ＝ 再 寫 一次、不 算 錯）*/

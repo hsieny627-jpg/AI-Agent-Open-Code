@@ -343,9 +343,9 @@ body.crm #again,body.crm #toLobby{display:none!important}
         if (!box || window.__NOW3) return null; if (o.tap) TAPF = o.tap;
         var you = [].slice.call(box.querySelectorAll(o.youSel || '.ypv .kwx,.myou .kwx,.vme .kwx')).map(function (e) { return e.textContent.replace(/[,.?!]+$/, '').trim(); }).filter(Boolean),
           CEL = o.cell || '.gw', WOF = o.word || function (g) { var b = g.querySelector('b'); return (b || g).textContent; },
-          ok = [].slice.call(box.querySelectorAll(o.okSel || '.gls .kwok')).map(function (e) { var g = e.closest(CEL) || e; return WOF(g).replace(/[,.?!]+$/, '').trim(); }).filter(Boolean);
+          okp = [], ok = [].slice.call(box.querySelectorAll(o.okSel || '.gls .kwok')).map(function (e) { var g = e.closest(CEL) || e, w = WOF(g).replace(/[,.?!]+$/, '').trim(), pg = g.previousElementSibling; if (w) okp.push(pg && pg.matches && pg.matches(CEL) ? WOF(pg).replace(/[,.?!]+$/, '').trim() : ''); return w; }).filter(Boolean);   /* 2026-12-25：’m 前面的字沒有標到（Yes, I am. ➜ No, I’m not.）＝ 連前面的 I 一起寫，以前會寫成 No’m */
         /* 縮寫 拆 兩格（Who＋’s）＝ 合 成 一個 */
-        var ok2 = []; ok.forEach(function (w) { if (/^[’']/.test(w) && ok2.length) ok2[ok2.length - 1] += w; else if (ok2.indexOf(w) < 0) ok2.push(w); }); ok = ok2.slice(0, 2); you = you.slice(0, 2);
+        var ok2 = []; ok.forEach(function (w, i) { var p = okp[i]; if (/^[’']/.test(w)) { if (ok2.length && (!p || ok2[ok2.length - 1] === p)) { p = p || ok2[ok2.length - 1]; ok2.pop(); } w = (p || '') + w; } if (ok2.indexOf(w) < 0) ok2.push(w); }); ok = ok2.slice(0, 2); you = you.slice(0, 2);
         if (!ok.length) return null;
         var zh = function (w) { var z = o.zh(w.replace(/’/g, "'")) || o.zh(w) || '', m = !z && /^(.+?)['’]([a-z]+)$/i.exec(w); if (m) { var za = o.zh(m[1]) || '', zb = o.zh("'" + m[2]) || o.zh('’' + m[2]) || ''; if (za && zb) z = za + zb; } return /名字/.test(z) ? '' : z; },   /* 第九十一次：縮寫 查不到 ＝ 拆 兩半（Who’s ＝ 誰＋是）*/
           cell = function (w, c) { var z = zh(w); return '<span class="w3c ' + c + '"><b>' + esc(w.replace(/'/g, '’')) + '</b><i>' + esc(z || '　') + '</i></span>'; };
