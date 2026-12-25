@@ -1,7 +1,7 @@
 # world1/tools/sky.py 名字 [幾分之一大] [執行緒]：用 cloud.c 算天空的雲（一般的 python＋numpy）
 #   pano ＝ 一整圈的雲（方位 -65～+50 度、仰角 -6～+22.75 度）；sea0～sea2 ＝ 左右接得起來的雲海
 import sys, os, math, random, subprocess, numpy as np
-ENV = os.environ.get('W1ENV', '/tmp/claude-0/s/371507992290/scratchpad/env'); SUN = (-.60, .66, .46)
+ENV = os.environ.get('W1ENV', '/tmp/w1env'); SUN = (-.60, .66, .46)
 name = sys.argv[1]; K = int(sys.argv[2]) if len(sys.argv) > 2 else 4; TH = int(sys.argv[3]) if len(sys.argv) > 3 else 2
 def puff(R, L, x, y, z, r, lev, q=.52, n=9, up=.25, ys=1.0):
     """一團 ➜ 表面再長小團（花椰菜的樣子）"""

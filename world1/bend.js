@@ -7,7 +7,7 @@
   var T = THREE, W = window.W1 = window.W1 || {};
   /* 遊戲只改 W.B，每一格呼叫 W.bendUp() */
   var B = W.B = { px: 0, py: 0, ring: 0, zc: 0, tw: 0, side: 0, drop: 0, wa: 0, wk: .16, wp: 0 };
-  var S = W.sh = { w1W: { value: new T.Vector4() }, w1X: { value: new T.Vector4() }, w1V: { value: new T.Vector4() }, uTm: { value: 0 }, uHr: { value: new T.Vector4(0, -99, 0, 0) }, uFg: { value: new T.Vector4(.6, .7, .8, .01) }, uSn: { value: new T.Vector3(.4, .7, .5) }, uSc: { value: new T.Vector3(1, 1, 1) }, uAm: { value: new T.Vector3(.4, .5, .6) } };
+  var S = W.sh = { w1W: { value: new T.Vector4() }, w1X: { value: new T.Vector4() }, w1V: { value: new T.Vector4() }, uTm: { value: 0 }, uGy: { value: 0 }, uHr: { value: new T.Vector4(0, -99, 0, 0) }, uFg: { value: new T.Vector4(.6, .7, .8, .01) }, uSn: { value: new T.Vector3(.4, .7, .5) }, uSc: { value: new T.Vector3(1, 1, 1) }, uAm: { value: new T.Vector3(.4, .5, .6) } };
   W.bendUp = function () { S.w1W.value.set(B.px, B.py, B.ring, B.zc); S.w1X.value.set(B.tw, B.side, B.drop, 0); S.w1V.value.set(B.wa, B.wk, B.wp, 0); };
 
   var HD = 'uniform vec4 w1W,w1X,w1V;\n' +

@@ -4,7 +4,7 @@
 #   python paint_plat.py gear          ➜ 完整的齒輪（畫裡只看得到一半，用輻條的對稱拼回來）
 #   python paint_plat.py save          ➜ 短、圓 ＝ env/plat.webp（第 1 關用的）；中、長 ＝ env/plat2.webp（平台寬 4.2 公尺以上才會下載）；位置表寫進 terr.js 的 /*PLT*/…/*PLT*/
 import os, sys, json, numpy as np, cv2
-SRC = '/tmp/claude-0/s/371507992290/scratchpad/w1src/platforms.png'; OUT = '/tmp/claude-0/s/371507992290/scratchpad/env/plt'
+ENV = os.environ.get('W1ENV', '/tmp/w1env'); SRC = ENV + '/src/platforms.png'; OUT = ENV + '/plt'
 E = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
 # 每一座：box ＝ 在圖裡的哪一塊
 BOX = {'long': (120, 60, 2620, 450), 'mid': (620, 420, 2110, 800), 'short': (930, 795, 1790, 1150), 'round': (1100, 1185, 1620, 1500)}

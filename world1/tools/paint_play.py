@@ -1,6 +1,7 @@
 # world1/tools/paint_play.py — 主角腳邊的東西：花草、石頭、斷掉的石柱（卡片）＋懸崖的岩石、崖邊垂下來的草和藤
 #   全部從老師的圖切出來（platforms.png 的花草和岩石；第 1 關那張畫的石柱、欄杆、花叢），只有崖邊的草是用同一種筆觸補畫的
-#   python paint_play.py cards ➜ 切花草；cliff [a b p f v l] ➜ 懸崖兩條岩石 a、b ➜ p 把岩石中間的黑洞補起來 ➜ 崖邊的草 f、藤 v、垂下來的草 l（一步 1 分鐘左右）；save ➜ env/z1p.webp（卡片）、env/z1c.webp（懸崖）＋ terr.js 的位置表 /*PLY*/…/*PLY*/
+#   python paint_play.py cards ➜ 切花草；cliff [a b p f v1…v8 l] ➜ 懸崖兩條岩石 a、b ➜ p 把岩石中間的黑洞補起來 ➜ 崖邊的草 f、花藤 v1～v8（一叢 25 秒）、合起來 l；save ➜ env/z1p.webp（卡片）、env/z1c.webp（懸崖）＋ terr.js 的位置表 /*PLY*/…/*PLY*/
+#   bush ➜ 花叢修形狀（26 秒、1.1 GB；一定要在 save 之前跑一次，不然花叢是切壞的樣子）
 #   先跑 paint_plat.py key（去背）、paint_props.py z1 cut（從畫裡切石柱…）。記憶體 < 1.5 GB
 #   草地上站著的小花 f1～f6 ＝ 畫裡花叢的花頭縮小（save 的時候做；先看樣子 ＝ fl）
 import os, sys, json, numpy as np, cv2
@@ -107,7 +108,7 @@ def solid(q):
     al = q[..., 3]; op = al > 200; top = np.where(op.any(0), op.argmax(0), 0); yy = np.arange(q.shape[0])[:, None]; m = (yy < np.minimum(top, 240) + 3); w = (1 - al / 255) * m; q[..., :3] = q[..., :3] * (1 - w[..., None]) + np.array([46, 38, 34], np.float32) * w[..., None]; q[..., 3] = np.maximum(al, m * 255.); return q
 def put(k, v): np.savez_compressed(OUT + '/cl_%s.npz' % k, v.clip(0, 255).astype(np.uint8)); sheet([(k, v[:, :2048]), (k + '2', v[:, 2048:])], OUT + '/cl_%s.jpg' % k, W=2048)
 def cliff(k):
-    """一步一步做（每一步 1 分鐘左右）：a、b ＝ 兩條岩石；p ＝ 補 b 的一個洞；f ＝ 崖邊一整排葉子；v ＝ 垂下來的花藤放大；l ＝ 合起來"""
+    """一步一步做（每一步 1 分鐘左右）：a、b ＝ 兩條岩石；p ＝ 補 b 的一個洞；f ＝ 崖邊一整排葉子；v1～v8 ＝ 垂下來的花藤（一叢 25 秒）；l ＝ 合起來"""
     if k == 'a': A = np.zeros((400, CW, 4), np.float32); a = rock('long', 1.92); over(A, a, 0, 4); b = rock('short', 1.62); over(A, b, int(a.shape[1] / 2 + CW / 2 - b.shape[1] / 2 + 10), 0); put('a', solid(unp(A)))
     if k == 'b': B = np.zeros((430, CW, 4), np.float32); over(B, rock('round', 2.15, tint=(.97, .98, 1.02)), 3440, 0); over(B, rock('short', 2.0, True, (.98, .98, 1.0)), 2470, 0); over(B, rock('mid', 2.1), -60, 0); put('b', solid(unp(B)))
     if k == 'p':                                                                                          # b 那一條：圓平台的岩石上緣是弧形，上面空一塊 ➜ 後面墊一塊 a 的大石頭
@@ -117,42 +118,96 @@ def cliff(k):
             h = t.shape[0]; op = cv2.morphologyEx((np.hstack([t[..., 3]] * 3) > 128).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (67, 67)))[:, CW:2 * CW]; bt = h - 1 - op[::-1].argmax(0); bt = np.minimum.reduce([np.roll(bt, i) for i in range(-24, 25, 4)]); m = ((np.arange(h)[:, None] < bt - 5) & op.any(0)).astype(np.uint8); m = cv2.morphologyEx(np.hstack([m] * 3), cv2.MORPH_OPEN, np.ones((3, 25), np.uint8))[:, CW:2 * CW].astype(np.float32); m = cv2.GaussianBlur(m, (0, 0), .8); q = np.zeros((h, CW, 4), np.float32); k = min(h, o.shape[0]); z = np.roll(o, sh, 1)[:k]; q[..., :3] = (44, 38, 38); a = z[..., 3:] / 255; q[:k, :, :3] = z[..., :3] * a * .56 + q[:k, :, :3] * (1 - a); q[..., 3] = m * 255; J = np.zeros((h, CW, 4), np.float32); over(J, q, 0, 0); over(J, t, 0, 0); return unp(J)
         B2 = back(B, A, 700); A2 = back(A, B, 1500); put('b', B2); put('a', A2)
     if k == 'f': F = fringe(330, LY0, np.random.RandomState(12)); f = big(cv2.resize(unp(F), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), 2.); put('f', f)
-    if k == 'v': cs = np.load(OUT + '/cards.npz'); np.savez_compressed(OUT + '/vbig.npz', **{n: big(hang(cs[n], n), 1.42).clip(0, 255).astype(np.uint8) for n in cs if n[0] == 'v'})
+    if k in WF: a, q = hang(np.load(OUT + '/cards.npz')[k].astype(np.float32), k); np.savez_compressed(OUT + '/vine_%s.npz' % k, a=a.clip(0, 255).astype(np.uint8), x=q)
     if k == 'l':
-        f = np.load(OUT + '/cl_f.npz')['arr_0'].astype(np.float32); L = np.dstack([f[..., :3] * f[..., 3:] / 255, f[..., 3]]); vb = np.load(OUT + '/vbig.npz'); x = 90; seq = ['v2', 'v6', 'v1', 'v8', 'v5', 'v3', 'v4', 'v7', 'v6', 'v2', 'v3']; rs = np.random.RandomState(4)
+        f = np.load(OUT + '/cl_f.npz')['arr_0'].astype(np.float32); L = np.dstack([f[..., :3] * f[..., 3:] / 255, f[..., 3]]); vb = {n: np.load(OUT + '/vine_%s.npz' % n) for n in WF}; x = 90; seq = ['v2', 'v6', 'v1', 'v8', 'v5', 'v3', 'v4', 'v7', 'v6', 'v2', 'v3']; rs = np.random.RandomState(4)
         for i, n in enumerate(seq):
-            d = C[n][1]; g = rs.uniform(1.05, 1.42); a = vb[n].astype(np.float32); q = np.dstack([a[..., :3] * a[..., 3:] / 255, a[..., 3]]); a = unp(cv2.resize(q, None, fx=g / 1.42, fy=g / 1.42, interpolation=cv2.INTER_AREA)); a = a[:, ::-1] if i % 3 == 1 else a; over(L, a, int(x), int(LY0 + 2 - (d['e'] - d['b'][1]) * g)); x += CW / len(seq) * rs.uniform(.80, 1.2)
-        put('l', unp(L))
-def hang(a, n):
-    """花藤左右兩頭慢慢不見（中間那一段 u）"""
-    d = C[n][1]; b = d['b']; xx = np.arange(a.shape[1]) + b[0]; u0, u1 = d.get('u', (b[0], b[2])); yy = np.arange(a.shape[0]) + b[1]; dy = np.clip((d['e'] + 6 - yy) / (d['e'] + 6 - b[1]), 0, 1); hw = (u1 - u0) / 2 * np.where(yy < d['e'] + 6, np.sqrt(1 - .82 * dy ** 2), 1.)[:, None]
-    q = hw - np.abs(xx - (u0 + u1) / 2)[None] + 7 * np.sin(xx * .9 + np.cos(yy * .7)[:, None] * 2); a = a.copy(); a[..., 3] *= np.clip(q / 12, 0, 1); return a[:, max(0, u0 - b[0]):u1 - b[0]]
+            d = C[n][1]; g = rs.uniform(1.02, 1.32); a = vb[n]['a'].astype(np.float32); w0 = (d.get('u', (d['b'][0], d['b'][2]))[1] - d.get('u', (d['b'][0], d['b'][2]))[0]) * g; q0 = float(vb[n]['x']) * g; q0 = a.shape[1] * g / 1.42 - q0 - w0 if i % 3 == 1 else q0; q = np.dstack([a[..., :3] * a[..., 3:] / 255, a[..., 3]]); a = unp(cv2.resize(q, None, fx=g / 1.42, fy=g / 1.42, interpolation=cv2.INTER_AREA)); a = a[:, ::-1] if i % 3 == 1 else a; over(L, a, int(x - q0), int(LY0 + 5 - (d['e'] - d['b'][1]) * g - HQ * g / 1.42)); x += CW / len(seq) * rs.uniform(.80, 1.2)
+        L *= np.clip((np.arange(L.shape[0]) - ROW['l'][0]) / 7., 0, 1)[:, None, None]; put('l', unp(L))                 # 圖的最上面慢慢不見，不會切平
+# 花藤：白色小花在哪裡（切下來那一張的 x、y、半徑）；橘色、藍色的花用顏色找
+WF = {'v1': [], 'v2': [(174, 31, 7)], 'v3': [(97, 20, 8), (110, 23, 8), (132, 17, 10), (149, 24, 7), (130, 37, 11), (195, 31, 10)], 'v4': [(158, 18, 10), (180, 30, 10), (153, 38, 12)], 'v5': [(53, 33, 10), (87, 27, 11), (75, 42, 9)], 'v6': [(118, 19, 10), (165, 19, 13), (196, 24, 9), (141, 35, 11)], 'v7': [(147, 21, 10), (202, 17, 11), (224, 27, 11), (197, 43, 11)], 'v8': [(25, 28, 10), (74, 31, 9)]}
+HQ = 40                                                                                                # 花藤四周多留幾格（畫葉子用）
+def hang(a, n, f=1.42):
+    """花藤（放大 f 倍）：石板的淺色邊、上面的灰霧拿掉，左右兩頭收起來；邊邊重新畫一圈葉子和草（顏色跟旁邊的草一樣，都在花的後面）"""
+    d = C[n][1]; b = d['b']; h, w = a.shape[:2]; c = a[..., :3]; R = np.random.RandomState(ord(n[1])); r_, g_, b_ = c[..., 0], c[..., 1], c[..., 2]; mn = c.min(2); al = a[..., 3] / 255; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); e = d['e'] - b[1]; u0, u1 = [v - b[0] for v in d.get('u', (b[0], b[2]))]
+    fl = ((((r_ - b_ > 85) & (r_ > 180) & (r_ > g_ + 28)) | ((b_ - r_ > 12) & (b_ > 105) & (b_ > g_ + 6))) & (al > .5)).astype(np.uint8); fl = cv2.morphologyEx(fl, cv2.MORPH_OPEN, E(2))
+    for x, y, q in WF[n]: fl |= cv2.morphologyEx(((np.hypot(xx - x, yy - y) < q) & ((mn > 138) | ((r_ > 180) & (r_ - b_ > 50)))).astype(np.uint8), cv2.MORPH_CLOSE, E(2))
+    fl = cv2.morphologyEx(fl, cv2.MORPH_CLOSE, E(2)); k, lb, st, _ = cv2.connectedComponentsWithStats(fl); fl[np.isin(lb, [i for i in range(1, k) if st[i, 4] < 26])] = 0; fl[yy > e + 18] = 0
+    # 上面那一塊草：只留綠色的（淺色的石頭邊、灰灰的不要），再收 1 格；下面的藤：綠色的葉子＋深色的描線
+    sat = c.max(2) - mn; green = ((g_ > r_ - 3) & (g_ - b_ > 20)) | ((sat > 84) & (r_ < g_ + 24)); up_ = yy < e + 9; gr = (green & (al > .5) & up_).astype(np.uint8); gr = cv2.morphologyEx(cv2.morphologyEx(gr, cv2.MORPH_CLOSE, E(3)), cv2.MORPH_OPEN, E(3)); wob = cv2.GaussianBlur(R.rand(h, 2).astype(np.float32), (1, 0), 0, sigmaY=3.); wob = (wob - .5) * 60; dy = np.clip((e + 6 - yy) / (e + 6), 0, 1); hw = (u1 - u0) / 2 * np.sqrt(np.clip(1 - .72 * dy ** 2, 0, 1)); mid = (u0 + u1) / 2
+    gr[(xx < mid - hw + wob[:, :1]) | (xx > mid + hw + wob[:, 1:])] = 0; gr = cv2.erode(gr, E(1)); vine = ((al > .6) & (yy > e - 6) & (((g_ > r_ - 1) & (g_ - b_ > 10)) | ((c.max(2) < 82) & (g_ - b_ > 7))) & (xx > u0 - 4) & (xx < u1 + 4)).astype(np.uint8); vine = cv2.morphologyEx(cv2.morphologyEx(vine, cv2.MORPH_CLOSE, E(1)), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); m = cv2.morphologyEx(gr | fl, cv2.MORPH_CLOSE, E(3)); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); cv2.drawContours(m, cs, -1, 1, -1); m = np.maximum(m, vine); k, lb, st, _ = cv2.connectedComponentsWithStats(m); m[np.isin(lb, [i for i in range(1, k) if st[i, 4] < 48])] = 0
+    # 裡面淺色的點 ➜ 旁邊草的顏色
+    fd = cv2.dilate(fl, E(1)) > 0; ok = ((green & ~fd & (m > 0)) | (fl > 0) | ((yy > e + 9) & (m > 0))); _, lb = cv2.distanceTransformWithLabels((~ok).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); idx = np.zeros(lb.max() + 1, np.int64); idx[lb[ok]] = np.flatnonzero(ok); q = cv2.GaussianBlur((~ok).astype(np.float32), (0, 0), .6)[..., None]; c = c * (1 - q) + c.reshape(-1, 3)[idx[lb]] * q
+    t = np.pad(np.dstack([c, cv2.GaussianBlur(m.astype(np.float32), (0, 0), .55) * 255]), ((8, 8), (8, 8), (0, 0))); t = big(t, f); H, W = t.shape[:2]; Q = HQ - int(round(8 * f)); I = np.zeros((H + 2 * Q, W + 2 * Q, 4), np.float32); over(I, t, Q, Q)
+    F = cv2.resize(np.pad(fl, 8).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC); F = np.pad(np.clip(cv2.GaussianBlur(F, (0, 0), .8) * 1.5 - .2, 0, 1), Q); M = I[..., 3] / 255; G_ = cv2.resize(np.pad((green & ~(cv2.dilate(fl, E(3)) > 0) & (m > 0)).astype(np.float32), 8), (W, H), interpolation=cv2.INTER_AREA); G_ = np.pad(G_, Q) * M; B = cv2.GaussianBlur(I[..., :3] * G_[..., None], (0, 0), 9) / np.maximum(cv2.GaussianBlur(G_ * np.maximum(M, .01), (0, 0), 9), .004)[..., None]; B = B.clip(0, 255); ey = HQ + e * f
+    N = np.zeros_like(I); cs, _ = cv2.findContours((M > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); S = []
+    for P in cs:
+        P = P[:, 0].astype(np.float32)
+        if len(P) < 60: continue
+        T = np.roll(P, -4, 0) - np.roll(P, 4, 0); T /= np.hypot(*T.T)[:, None] + 1e-3; nx, ny = T[:, 1], -T[:, 0]; ins = M[np.clip((P[:, 1] + ny * 4).astype(int), 0, M.shape[0] - 1), np.clip((P[:, 0] + nx * 4).astype(int), 0, M.shape[1] - 1)] > .5; nx, ny = np.where(ins, -nx, nx), np.where(ins, -ny, ny); S.append(np.stack([P[:, 0], P[:, 1], nx, ny], 1)[P[:, 1] < ey + 12])
+    S = np.concatenate(S)
+    def put(x, y, an, l, wd, g):
+        m_ = leaf(l, wd, an); hh, ww = m_.shape; col = B[int(np.clip(y, 0, B.shape[0] - 1)), int(np.clip(x, 0, B.shape[1] - 1))]; col = np.array([max(col[0], 60), max(col[1], 74), max(col[2], 34)]) * .75 + gpal(.6) * .25; over(N, np.dstack([np.broadcast_to((col * g).clip(0, 255), (hh, ww, 3)), m_[..., None] * 255]).astype(np.float32), int(x - ww / 2), int(y - hh / 2))
+    for k, (dn, g0) in enumerate([(.34, .72), (.36, .90), (.32, 1.06), (.12, 1.20)]):                   # 先畫暗的、再畫亮的；上面 ＝ 往上長的草，下面 ＝ 往下垂的葉子，兩頭兩種都有
+        for i in R.permutation(len(S))[:int(len(S) * dn)]:
+            x, y, nx, ny = S[i]; g = g0 * R.uniform(.92, 1.08); hi = ny < -.5 or (ny < .45 and R.rand() < .5)
+            if hi: e_ = R.uniform(1, 10); put(x - nx * e_ + R.uniform(-3, 3), y - ny * e_ + (2 if ny > -.5 else 0), -90 + nx * 22 + R.uniform(-28, 30), R.uniform(10, 21) * (1 if ny < -.5 else .86), R.uniform(2.8, 4.6), g * (1.06 if k > 1 else 1))
+            else: e_ = R.uniform(0, 8); put(x - nx * e_, y - ny * e_, 90 - nx * 30 + R.uniform(-48, 48), R.uniform(9, 17), R.uniform(4.4, 7.4), g * .90)
+    N = big(cv2.resize(unp(N), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), 2.); N = np.pad(N, ((0, max(0, I.shape[0] - N.shape[0])), (0, max(0, I.shape[1] - N.shape[1])), (0, 0)))[:I.shape[0], :I.shape[1]]; N[..., 3] *= 1 - F; over(I, N, 0, 0); return unp(I), HQ / f + u0
 LY0 = 88                                                                                               # 崖邊那一條：第 88 列 ＝ 草地的高度
 # ---------- 存成遊戲用的圖 ----------
 CH = 1024; ROW = {'a': (0, 310), 'b': (0, 376), 'l': (28, 330)}                                          # 每一條留下哪幾列
 # 從老師的畫切下來的東西：[圖裡放大幾倍, 幾像素 ＝ 一公尺（原圖）, 踩在地上的那一列（從下面數、原圖像素）, 搖多少]
-PR = {'col': (.9, 282, 26, 0), 'col2': (.9, 293, 16, 0), 'bal': (.9, 297, 20, 0), 'arch': (.95, 170, 14, 0), 'arr': (1, 158, 12, 0), 'rockp': (.9, 284, 22, 0), 'rockq': (.88, 300, 14, 0), 'clump': (.74, 345, 26, .5), 'bushl': (.64, 390, 40, .55), 'bushr': (.64, 394, 36, .55), 'delp': (.72, 350, 14, .9)}
-def leafy(a, sides='lr', seed=3, bow=84):
-    """左右切得直直的 ➜ 中間鼓、上下往裡收，邊邊是一片一片葉子"""
-    R = np.random.RandomState(seed); h, w = a.shape[:2]; m = np.zeros((h + 160, w + 160), np.float32); e = lambda y: 36 + bow * abs(y / h - .52) ** 2.2 / .52 ** 2.2
-    for y in range(h): m[80 + y, 80 + int(e(y) if 'l' in sides else 0):80 + w - int(e(y) if 'r' in sides else 0)] = 1
-    for sd in sides:
-        for _ in range(h // 4): f = leaf(R.uniform(26, 52), R.uniform(12, 22), (180 if sd == 'l' else 0) + R.uniform(-60, 60)); q = f.shape[0]; y = R.rand() * h; x = 80 + (e(y) + R.uniform(-6, 14) if sd == 'l' else w - e(y) + R.uniform(-14, 6)); y += 80; x, y = int(x - q // 2), int(y - q // 2); x, y = max(0, x), max(0, y); t = m[y:y + q, x:x + q]; t[:] = np.maximum(t, f[:t.shape[0], :t.shape[1]])
-    a = a.copy(); a[..., 3] *= m[80:80 + h, 80:80 + w]; return a
+PR = {'col': (.9, 282, 26, 0), 'col2': (.9, 293, 30, 0), 'bal': (.9, 297, 20, 0), 'arch': (.95, 170, 14, 0), 'arr': (1, 158, 12, 0), 'rockp': (.9, 284, 22, 0), 'rockq': (.88, 300, 14, 0), 'clump': (.74, 345, 26, .5), 'bushl': (.64, 390, 40, .55), 'bushr': (.64, 394, 36, .55), 'delp': (.72, 350, 14, .9)}
+# 兩叢花：本來被畫的邊邊切成方方的一塊 ➜ 照 cut 留下來（中間高、兩邊往下斜），新的邊（lf）和暗暗平平的地方畫上一片一片葉子（都在花的後面）；gy ＝ 花中間的灰石頭拿掉
+MD = {'bushl': dict(cut=[(4, 600), (12, 524), (34, 446), (66, 380), (106, 326), (165, 292), (235, 272), (305, 256), (375, 246), (430, 238), (462, 212), (452, 40), (960, 40), (960, 600)], lf=[[(4, 600), (12, 524), (34, 446), (66, 380), (106, 326), (165, 292), (235, 272), (305, 256), (375, 246), (430, 240), (476, 252), (520, 282), (575, 290), (650, 286), (704, 296)], [(800, 330), (850, 320), (905, 360), (922, 430), (944, 500), (956, 600)]], gy=[(462, 40, 720, 300)]),
+      'bushr': dict(cut=[(-6, 440), (2, 366), (26, 322), (78, 300), (122, 284), (134, 236), (104, 186), (84, 150), (84, 0), (610, 0), (640, 26), (698, 78), (736, 152), (752, 240), (770, 340), (800, 440)], lf=[[(-6, 440), (2, 366), (26, 322), (78, 300), (122, 284), (134, 236), (112, 190)], [(560, 40), (600, 34), (640, 44), (698, 88), (736, 152), (752, 240), (770, 340), (800, 440)]], gy=[(170, 40, 262, 130), (40, 180, 170, 312)], fi=[(16, 440), (18, 372), (40, 338), (86, 314), (134, 298), (148, 240), (124, 196), (210, 196), (210, 440)])}
+def mound(a, k):
+    d = MD[k]; h, w = a.shape[:2]; R = np.random.RandomState(9); a = a.copy(); c = a[..., :3]; g = ((c.max(2) - c.min(2) < 26) & (c.mean(2) < 120)).astype(np.uint8); z = np.zeros((h, w), np.uint8)
+    for x0, y0, x1, y1 in d['gy']: z[y0:y1, x0:x1] = g[y0:y1, x0:x1]
+    z = cv2.morphologyEx(cv2.morphologyEx(z, cv2.MORPH_OPEN, E(2)), cv2.MORPH_CLOSE, E(5)); a[..., 3] *= 1 - np.clip(cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.6) * 1.6, 0, 1); keep = (a[..., 3] > 60).astype(np.uint8); n, lb, st, _ = cv2.connectedComponentsWithStats(keep); keep[np.isin(lb, [i for i in range(1, n) if st[i, 4] < 700])] = 0; a[..., 3] *= cv2.dilate(keep, E(2))
+    m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.array(d['cut'], np.int32)], 1); a[..., 3] *= cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2); Q = 60; I = np.zeros((h + Q, w + 2 * Q, 4), np.float32)
+    fl = ((c[..., 0] > c[..., 1] + 14) | (c[..., 2] > c[..., 1] + 10) | (c.min(2) > 105)).astype(np.uint8) & (a[..., 3] > 60); fl = cv2.dilate(cv2.morphologyEx(fl, cv2.MORPH_OPEN, E(2)), E(3)); F = np.zeros((h + Q, w + 2 * Q), np.float32); F[Q:, Q:-Q] = cv2.GaussianBlur(fl.astype(np.float32), (0, 0), 1.5); F = 1 - np.clip(F * 1.4, 0, 1)
+    G = np.array([(30, 46, 32), (46, 66, 38), (70, 90, 46), (100, 116, 58), (134, 142, 76)], np.float32); no = cv2.GaussianBlur(R.rand(h // 22 + 3, w // 22 + 3).astype(np.float32), (0, 0), .8); no = cv2.resize((no - no.min()) / (no.max() - no.min()), (w, h), interpolation=cv2.INTER_CUBIC)
+    S = []
+    for P0 in d['lf']:
+        P1 = np.array(P0, np.float32); q = np.r_[0, np.cumsum(np.hypot(*np.diff(P1, axis=0).T))]; t = np.arange(0, q[-1], 3.); X = np.stack([np.interp(t, q, P1[:, 0]), np.interp(t, q, P1[:, 1])], 1); T = np.gradient(X, axis=0); T /= np.hypot(*T.T)[:, None] + 1e-3; S.append(np.hstack([X, np.stack([T[:, 1], -T[:, 0]], 1)]))
+    S = np.concatenate(S)
+    def put(x, y, nx, ny, L, tone, cover):
+        an = np.degrees(np.arctan2(ny, nx)) + R.normal(0, 34); l = R.uniform(*L); f = leaf(l, l * R.uniform(.34, .50), an); hh, ww = f.shape; cc = np.array([np.interp(np.clip(tone, 0, 1) * 4, range(5), G[:, i]) for i in range(3)]) * np.array([R.uniform(.94, 1.10), 1, R.uniform(.92, 1.08)]); yy, xx = np.mgrid[0:hh, 0:ww]; r = np.radians(an); u = ((xx - ww / 2) * np.cos(r) + (yy - hh / 2) * np.sin(r)) / l; v = ((yy - hh / 2) * np.cos(r) - (xx - ww / 2) * np.sin(r)) / l
+        col = cc[None, None] * (.80 + .30 * np.clip(u, 0, 1) + .10 * (v < 0))[..., None]; x0, y0 = int(x + Q - ww / 2), int(y + Q - hh / 2)
+        if cover:
+            Y, X_ = np.clip(np.arange(y0, y0 + hh), 0, F.shape[0] - 1), np.clip(np.arange(x0, x0 + ww), 0, F.shape[1] - 1); f = f * F[Y][:, X_]
+        over(I, np.dstack([col.clip(0, 255), f * 255]).astype(np.float32), x0, y0)
+    for i in R.permutation(len(S))[:len(S) // 3]: x, y, nx, ny = S[i]; e = R.uniform(-2, 14); put(x - nx * e, y - ny * e, nx, ny, (22, 46), .16 + .30 * max(0, -.5 * nx - .8 * ny) + R.normal(0, .07), 0)
+    if 'fi' in d: f = np.zeros((h, w), np.uint8); cv2.fillPoly(f, [np.array(d['fi'], np.int32)], 1); over(I, np.dstack([np.broadcast_to(G[1] * .92, (h, w, 3)), cv2.GaussianBlur(f.astype(np.float32), (0, 0), 3) * 255]).astype(np.float32), Q, Q)
+    over(I, a, Q, Q); C_ = []
+    while len(C_) < 620:
+        x, y = R.rand() * w, R.rand() * h
+        if not m[int(y), int(x)] or fl[int(y), int(x)] or a[int(y), int(x), 3] < 90: continue
+        dd = np.hypot(S[:, 0] - x, S[:, 1] - y); i = dd.argmin()
+        if R.rand() > np.exp(-dd[i] / 95.) + .05: continue
+        C_.append((y + R.uniform(-60, 60) - dd[i] * -.4, x, y, S[i, 2], S[i, 3], dd[i]))
+    for _, x, y, nx, ny, e in sorted(C_, reverse=True): put(x, y, nx * .7, ny * .7 - .3, (18, 42), .10 + .52 * no[int(y), int(x)] ** 1.3 + .26 * max(0, -.5 * nx - .8 * ny) * np.exp(-e / 50) - .10 * (y / h) + R.normal(0, .06), 1)
+    q = crop(unp(I)[:h + Q]); return big(cv2.resize(np.pad(q, ((8, 0), (8, 8), (0, 0))), None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA), 1 / .6)
 def lift(a, k):
     """太暗的地方提亮一點（帶一點綠），不會變成一團黑"""
     c = a[..., :3]; l = c.max(2, keepdims=True) / 255; a = a.copy(); a[..., :3] = (255 * (c / 255) ** (1 - .22 * k) + (1 - np.clip(l * 1.6, 0, 1)) ** 2 * np.array([26, 40, 16]) * k).clip(0, 255); return a
 def crop(a, t=10): r = np.nonzero((a[..., 3] > t).any(1))[0]; c = np.nonzero((a[..., 3] > t).any(0))[0]; return a[r[0]:r[-1] + 1, c[0]:c[-1] + 1]
 def shelf(L, W, H, pad=4):
-    """高的先放，一排一排排進去"""
-    x = y = pad; rh = 0; pos = {}
-    for k, a in sorted(L, key=lambda q: -q[1].shape[0]):
-        h, w = a.shape[:2]
-        for row in pos.get('_r', []):
-            if row[2] >= h and row[1] + w + pad <= W: pos[k] = (row[1], row[0]); row[1] += w + pad; break
-        else:
-            pos.setdefault('_r', []).append([y, pad + w + pad, h]); pos[k] = (pad, y); y += h + pad
-    pos.pop('_r', None); return pos, y
+    """一張一張排進空的地方（大的先放，放最剛好的那一格）；試幾種順序，用最矮的"""
+    def go(key):
+        F = [(0, 0, W - pad, 4096)]; pos = {}; top = 0
+        for k, a in sorted(L, key=key):
+            h, w = a.shape[0] + pad, a.shape[1] + pad; q = [(y + h, min(w_ - w, h_ - h), x, y) for x, y, w_, h_ in F if w_ >= w and h_ >= h]
+            if not q: return None, 1 << 20
+            _, _, X, Y = min(q); pos[k] = (X + pad, Y + pad); top = max(top, Y + h + pad); N = []
+            for x, y, w_, h_ in F:
+                if X >= x + w_ or X + w <= x or Y >= y + h_ or Y + h <= y: N.append((x, y, w_, h_)); continue
+                N += [t for t in ((x, y, X - x, h_), (X + w, y, x + w_ - X - w, h_), (x, y, w_, Y - y), (x, Y + h, w_, y + h_ - Y - h)) if t[2] > 12 and t[3] > 12]
+            F = [a for i, a in enumerate(N) if not any(i != j and b[0] <= a[0] and b[1] <= a[1] and b[0] + b[2] >= a[0] + a[2] and b[1] + b[3] >= a[1] + a[3] and (a != b or j < i) for j, b in enumerate(N))]
+        return pos, top
+    return min((go(f) for f in (lambda q: -q[1].shape[0], lambda q: -q[1].shape[0] * q[1].shape[1], lambda q: -max(q[1].shape[:2]), lambda q: -q[1].shape[1])), key=lambda t: t[1])
 def webp(A, f, q=88): from PIL import Image; Image.fromarray(A.clip(0, 255).astype(np.uint8), 'RGBA').save(f, quality=q, method=6, alpha_quality=92, exact=True); print(os.path.basename(f), A.shape, os.path.getsize(f) // 1024, 'KB')
 def bleed(a):
     """透明的地方填最近的顏色（縮小、壓縮的時候邊邊才不會變灰）"""
@@ -197,7 +252,7 @@ def save():
         d = C[k][1]; a = cs[k]; r = np.nonzero((a[..., 3] > 10).any(1))[0]; b = a.shape[0] - 1 - r[-1]; L.append((k, crop(a))); J['p'][k] = [253, d['b'][3] - d['g'] - b, .55 if 'solid' in d else 1]
     for k, (sc, pm, ft, sw) in PR.items():
         a = cv2.cvtColor(cv2.imread(ENV + '/pl/z1/pr_%s.png' % k, -1), cv2.COLOR_BGRA2RGBA).astype(np.float32); a = crop(a)
-        if k[:4] == 'bush': a = lift(leafy(a, 'lr'), 1.)
+        if k in MD: a = np.load(OUT + '/bush_%s.npz' % k)['arr_0'].astype(np.float32)
         elif k in ('clump', 'delp'): a = lift(a, .7)
         if sc < 1: q = np.dstack([a[..., :3] * a[..., 3:] / 255, a[..., 3]]); a = unp(cv2.resize(q, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA))
         L.append((k, a)); J['p'][k] = [round(pm * sc, 1), round(ft * sc, 1), sw]
@@ -210,6 +265,8 @@ def save():
 if __name__ == '__main__':
     what = sys.argv[1]
     if what == 'cards': cards()
-    if what == 'cliff': [cliff(k) for k in sys.argv[2:] or 'abpfvl']
+    if what == 'cliff': [cliff(k) for k in sys.argv[2:] or ['a', 'b', 'p', 'f'] + list(WF) + ['l']]
+    if what == 'bush':
+        for k in MD: a = cv2.cvtColor(cv2.imread(ENV + '/pl/z1/pr_%s.png' % k, -1), cv2.COLOR_BGRA2RGBA).astype(np.float32); a = lift(mound(crop(a), k), 1.); np.savez_compressed(OUT + '/bush_%s.npz' % k, a.clip(0, 255).astype(np.uint8)); print(k, a.shape)
     if what == 'save': save()
     if what == 'fl': sheet([(k, lawnfl(k)) for k in FL], OUT + '/fl.jpg', bg=(122, 134, 66))
