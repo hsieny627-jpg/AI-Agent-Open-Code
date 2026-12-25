@@ -53,13 +53,13 @@ var AN = (function () {
   /* 判斷：先把分數換成「25 個聲音各佔幾成」（每個字母的偏移用小朋友的真錄音校正，見 snd/CLAUDE.md），題目那一個佔幾成 ＝ R.p
      R.lv 3 像｜2 沒把握｜1 可能說錯；R.w 'name' 說成字母的名字、'other' 很有把握是別的聲音（R.g）；R.extra 多出來的 ㄜ 從幾秒到幾秒。每個字母自己的門檻（cal.lo hi nm fa xs xd）＝ 老師和網站的標準聲音一定不會被說錯 */
   A.judge = function (H, L, R, off) { var C = A.CFG, cal = net().cal || { T: 1, b: {} }, my = function (k, f) { var v = (cal[k] || {})[L]; return v === undefined ? C[f] : v; }, l = L === 'k' ? 'c' : L, U = {}, mx = -1e9, s = 0, gp = 0, g = '', h = H[l]; LET.forEach(function (q) { U[q] = cal.T * Math.max(H[q].s, H[q].x) + (cal.b[q] || 0); if (U[q] > mx) mx = U[q]; }); LET.forEach(function (q) { s += Math.exp(U[q] - mx); }); LET.forEach(function (q) { U[q] = Math.exp(U[q] - mx) / s; if (q !== l && U[q] > gp) { gp = U[q]; g = q; } });
-    R.p = U[l]; R.gp = gp; R.r = R.p / my('lo', 'lo'); R.lv = R.p > my('hi', 'hi') ? 3 : R.p > my('lo', 'lo') ? 2 : 1; if (H[L].n - Math.max(h.s, h.x) > my('nm', 'nm')) { R.lv = 1; R.w = 'name'; return R; } if (R.lv === 1) { R.g = g; if (R.p < my('fa', 'far') && gp > C.gp) R.w = 'other'; }
+    R.p = U[l]; R.gp = gp; R.g0 = g; R.r = R.p / my('lo', 'lo'); R.lv = R.p > my('hi', 'hi') ? 3 : R.p > my('lo', 'lo') ? 2 : 1; if (H[L].n - Math.max(h.s, h.x) > my('nm', 'nm')) { R.lv = 1; R.w = 'name'; return R; } if (R.lv === 1) { R.g = g; if (R.p < my('fa', 'far') && gp > C.gp) R.w = 'other'; }
     if (h.X && !R.w) { var q = h.X[h.X.length - 1], d = (q[1] - q[0] + 1) * HOP / SR; if (h.x - h.s > my('xs', 'ex') && d >= my('xd', 'exd')) { R.extra = [Math.max(0, (q[0] + (off || 0)) * HOP / SR), Math.min(R.dur, Math.max(0, (q[1] + 1 + (off || 0)) * HOP / SR))]; if (R.lv === 3) R.lv = 2; } } return R; };
-  A.CFG = { hi: .45, lo: .05, far: .02, gp: .7, nm: .5, ex: .4, exd: .1 };
+  A.CFG = { hi: .45, lo: .05, far: .02, gp: .7, nm: .5, ex: .4, exd: .1, star: .45 };
 
   /* 給學生的一句話：有把握才說。[顏色, 內容] */
   function big(l) { return '<span class="en">' + l.toUpperCase() + l + '</span>'; }
-  A.tip = function (L, R) { if (R.w === 'name') return ['w', '<i>這是字母的名字，</i><i>再聽一次老師的聲音</i>']; if (R.extra) return ['w', '<i>後面多了「ㄜ」，</i><i>說短一點</i>']; if (R.w === 'other' && R.g) return ['w', '<i>聽起來像 ' + big(R.g) + '，</i><i>這一題要 ' + big(L) + '</i>']; if (R.lv === 3) return ['g', '<i>🌟 很像老師！</i>']; return null; };
+  A.tip = function (L, R) { if (R.w === 'name') return ['w', '<i>這是字母的名字，</i><i>再聽一次老師的聲音</i>']; if (R.extra) return ['w', '<i>後面多了「ㄜ」，</i><i>說短一點</i>']; if (R.w === 'other' && R.g) return ['w', '<i>聽起來像 ' + big(R.g) + '，</i><i>這一題要 ' + big(L) + '</i>']; if (R.lv === 3 && R.p > A.CFG.star) return ['g', '<i>🌟 很像老師！</i>']; return null; };   /* 🌟 要很有把握才給（給錯比沒給更糟）*/
   return A;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = AN;

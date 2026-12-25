@@ -64,7 +64,7 @@ const VPS = [[1024, 768], [820, 1180], [1920, 1080]];
     const r = await p.evaluate(() => { H.cls = '303'; CRS.cls = '303'; CRS.set = 'l3b'; CRS.min = 0; crDraw(); const k = document.querySelectorAll('[data-l3k]').length, s = document.querySelectorAll('[data-l3s]').length;
       document.querySelector('[data-l3k="5"]').click(); document.querySelector('[data-l3s="b"]').click(); return { k, s, min: crMin(), on5: document.querySelector('[data-l3k="5"]').classList.contains('on'), onb: document.querySelector('[data-l3s="b"]').classList.contains('on'), l3k: CRS.l3k, l3s: CRS.l3s }; });
     ok(r.k === 6 && r.s === 2 && r.min === 10 && r.on5 && r.onb && r.l3k === '5' && r.l3s === 'b', '大螢幕 〔🧱 基本〕方框 不對 ' + JSON.stringify(r));
-    const st = fs.readFileSync(path.join(ROOT, 'live', 'index.html'), 'utf8'); ok(/v\.set==='l3b'\?'\.\.\/g3l3\/b'/.test(st), '平板 沒有 跳 到 g3l3/bN');
+    const st = fs.readFileSync(path.join(ROOT, 'live', 'index.html'), 'utf8'); const lv = /function LVPAGE\([\s\S]*?\n\s*if\([\s\S]*?\n/.exec(st);   /* 2026-12-25：哪一個任務在哪一頁 ＝ LVPAGE（live/_xlive_rt.js）*/ ok(lv && new Function(lv[0] + ';return LVPAGE')()('l3b', '0304', '2') === 'g3l3/b2/index.html', '平板 沒有 跳 到 g3l3/bN');
     ok(!p.errs.length, '大螢幕 程式 錯誤 ' + p.errs[0]); await p.close(); }
   await b.close();
   E.slice(0, 60).forEach(e => console.log('❌ ' + e)); console.log('g3l3 基本 6 主題（第一百一十七次）量測 ' + n + ' 項，' + E.length + ' 個 失敗'); process.exit(E.length ? 1 : 0);
