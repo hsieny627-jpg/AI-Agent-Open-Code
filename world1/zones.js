@@ -72,11 +72,13 @@
     return A;
   }
   function kit(e, O, r) {
-    var z = O.z, G = O.G, t = z.tex || [z.paint.id + 'g', z.paint.id + 'c', z.paint.id + 'p'], X = function (m) { G.add(m); O.cull.push(m); return m; };
+    var z = O.z, G = O.G, t = z.tex || [z.paint.id + 'g', z.paint.id + 'c', z.paint.id + 'p'], near = [], nf = 0, X = function (m) { G.add(m); near.push(m); return m; };
     z.isles.forEach(function (o, k) {
       W.form(o); var L = plants(o, r, (z.dec && z.dec[k]) || []), sh = L.filter(function (q) { return !/^[gh]/.test(q[0]); }).map(function (q) { return [q[1] + .3, q[2] + .1, 1.1 * (q[3] || 1), .22]; });
       O.isles.push(X(W.lawn(o, t[0], sh))); X(W.crag(o, t[1])); X(W.dress(o, t[2], L.filter(function (q) { return q[2] < 0; }), tufts(o, r, 1), -30, 'back')); X(W.dress(o, t[2], L.filter(function (q) { return q[2] >= 0; }), tufts(o, r, 0), 20, 'front'));
     });
+    /* 畫面外的島、小怪、星門先不畫（鏡頭最遠看到 19 公尺，世界彎起來也一樣）；一開始的 3 格全部畫一次，走過去才不會頓一下。所以這裡不用 O.cull（play.js 留 46 公尺，太遠） */
+    O.ups.push(function (dt, g) { var x = g.p.x; if (++nf < 4) return; near.forEach(function (m) { var q = m.userData.x; m.visible = q[1] > x - 30 && q[0] < x + 30; }); g.foes.forEach(function (f) { if (f.on) f.G.visible = Math.abs(f.x - x) < 26; }); if (g.gate) g.gate.G.visible = Math.abs(g.gate.x - x) < 32; });
     G.add(O.sky = W.paint(z.paint.id, z.paint)); O.chime = O.sky.userData.chime; e.skyM.visible = false;
     G.add(W.drift('pet', 70, { w: 26, y0: -3, y1: 8, z0: -7, z1: 3.4, s: .10, vx: 1.15, vy: .42, c1: '#f7a6c4', c2: '#ffe3ea' })); G.add(W.drift('dot', 60, { w: 24, y0: -1, y1: 6.5, z0: -6, z1: 3, s: .085, vx: .35, vy: .10, c1: '#ffd98a', c2: '#fff3cf' }));
   }
