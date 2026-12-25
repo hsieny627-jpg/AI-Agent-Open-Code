@@ -23,12 +23,17 @@
     grs: { b1: '#2c7a45', b2: '#6fb04a', b3: '#b9c866' }, tree: { l1: '#8a3f80', l2: '#e77ea6', l3: '#ffd0c4' }, tree2: { l1: '#1f5f5c', l2: '#439a68', l3: '#a8cf72' }, crys: ['#0a6fd8', '#6ff0ff'],
     isles: [
       { x0: -26, x1: 33, y: [[-26, 2.2], [-12, .8], [0, 0], [12, .1], [20, 1.0], [27, 1.1], [33, .7]], F: 2.6, B: 3.6, D: 7, hill: .35, sd: 3 },
-      { x0: 45, x1: 82, y: [[45, .9], [52, 1.2], [58, 2.4], [70, 2.5], [76, 1.9], [82, 1.8]], F: 2.4, B: 3.4, D: 7.5, hill: .35, sd: 11 },
-      { x0: 101, x1: 146, y: [[101, 1.8], [108, 1.4], [115, .6], [124, .8], [131, 2.6], [139, 2.9], [146, 2.6]], F: 2.5, B: 3.5, D: 8, hill: .4, sd: 23 },
-      { x0: 166, x1: 206, y: [[166, 2.6], [174, 2.8], [182, 3.4], [206, 3.4]], F: 3.0, B: 3.8, D: 8.5, hill: .35, sd: 31 }
+      { x0: 45, x1: 82, y: [[45, .9], [52, 1.2], [58, 2.4], [70, 2.5], [76, 1.9], [82, 1.8]], F: 2.4, B: 3.4, D: 7.5, hill: .35, sd: 11, calm: [[69, 84]] },
+      { x0: 101, x1: 146, y: [[101, 1.8], [108, 1.4], [115, .6], [124, .8], [131, 2.6], [139, 2.9], [146, 2.6]], F: 2.5, B: 3.5, D: 8, hill: .4, sd: 23, calm: [[133, 147]] },
+      { x0: 166, x1: 206, y: [[166, 2.6], [174, 2.8], [182, 3.4], [206, 3.4]], F: 3.0, B: 3.8, D: 8.5, hill: .35, sd: 31, calm: [[190.5, 206]], bare: [[194.4, 202.6, -3.9, -.1]] }
     ],
     /* 擺設：[哪一種, x, z, 大小]；t* ＝ 樹、其他 ＝ 遺跡（浮雕）*/
-    dec: [[], [], [], []],
+    dec: [
+      [['bushl', -9.6, -2.9, 1.15], ['arch', -7.2, -3.2, 1], ['col', -3.7, -2.75, .9], ['clump', 6.4, -2.9, .95], ['bal', 9.6, -2.8, .95, 1], ['rockp', 14.6, -2.9, .9], ['col2', 19.2, -2.7, .95], ['bushr', 24.6, -2.95, 1], ['arr', 27.6, -3.0, 1], ['rockq', 31.2, -2.4, .9]],
+      [['rockp', 47.4, -2.6, .85, 1], ['bal', 51.6, -2.75, .95], ['clump', 55.8, -2.8, .95, 1], ['col', 60.2, -2.7, .9], ['bushr', 64.6, -2.85, .9, 1], ['rockq', 68.2, -2.6, .9]],
+      [['col2', 103.4, -2.7, .95, 1], ['bushl', 107.6, -2.9, .95], ['rockp', 112.4, -2.8, .9], ['bal', 117, -2.75, .95, 1], ['clump', 121.6, -2.85, 1], ['col', 126, -2.75, .9], ['bushr', 130.4, -2.9, .9]],
+      [['bushl', 168.8, -2.9, 1, 1], ['rockq', 172.6, -2.6, .95], ['col', 176.4, -2.8, .95, 1], ['clump', 181, -3.0, 1], ['bal', 185.4, -2.9, 1], ['delp', 188.6, -2.6, 1]]
+    ],
     /* 遠方的島：[哪一座, x, y, z, 大小, 霧, 亮度]；雲海：[z, 高, 一段多寬, 哪一張, 霧, 快慢] */
     far: [['ring', -62, 8, -96, 1.2, .36], ['small', -36, 2, -60, 1, .16], ['ring', -15, 9, -108, 1.25, .40], ['small', 10, 13, -138, 1.3, .54], ['main', 27, 3.5, -64, 1, .15], ['small', 49, -3, -48, .85, .09], ['ring', 82, 7, -88, 1.2, .32], ['small', 97, 3, -62, 1, .16], ['main', 122, 7, -116, 1.25, .44], ['small', 133, -2, -54, .9, .12], ['main', 158, 3, -72, 1, .18], ['small', 182, 13, -126, 1.3, .48], ['ring', 203, 6, -80, 1.15, .26], ['main', 244, 7, -112, 1.2, .42]],
     falls: { main: [[-3.6, .4, 1.5, 23], [7.2, .3, 1.1, 21], [15.2, .1, .9, 17]], ring: [[3.4, .4, 1.3, 18]], small: [[.6, .3, .9, 12]] },
@@ -57,38 +62,30 @@
     if (z.deco) z.deco(e, O, r); else deco1(e, O, r);
     return O;
   };
-  /* ===== 用烤好光的素材做一個地方 ===== */
-  var BD = [[-9, -5.0, -50], [-5.0, -3.4, -40], [-3.4, -2.1, -30], [-2.1, -.8, -20], [.8, 9, 20]];   /* 前後分五層：[z 從, 到, 畫的順序] */
-  var RW = [[-6.4, ['tall', 'meadow', 'tall'], 1.1], [-5.85, ['tall', 'flowb', 'meadow'], 1.05], [-5.3, ['meadow', 'tall', 'flowa'], 1.0], [-4.85, ['tall', 'meadow', 'flowb'], .95], [-4.4, ['meadow', 'flowa', 'tall'], .92], [-4.0, ['tall', 'meadow', 'flowb'], .85], [-3.6, ['flowb', 'meadow', 'meadow'], .9], [-3.22, ['meadow', 'flowa', 'tall'], .82], [-2.9, ['flowa', 'meadow', 'flowb'], .84], [-2.6, ['meadow', 'flowb', 'meadow'], .78], [-2.32, ['flowb', 'meadow', 'flowa'], .72], [-2.06, ['meadow', 'flowa', 'meadow'], .68], [-1.82, ['meadow', 'meadow', 'flowb'], .60], [-1.58, ['short', 'meadow', 'meadow'], .55], [-1.34, ['short', 'meadow', 'short'], .5], [-1.12, ['short'], .75], [.98, ['short'], .7], [1.2, ['short', 'meadow', 'short'], .5], [1.45, ['meadow', 'short', 'meadow'], .5], [1.72, ['meadow', 'flowa', 'meadow'], .56], [1.98, ['flowa', 'meadow', 'flowb'], .62], [2.24, ['meadow', 'flowb', 'meadow'], .70], [2.5, ['meadow', 'tall', 'flowa'], .74], [2.74, ['tall', 'meadow', 'meadow'], .70]];
+  /* ===== 老師的畫當背景的地方：背景（圖層）＋主角腳邊（草地、懸崖、花草石柱，同一種筆觸）===== */
+  /* 一叢一叢的草：最後面的邊邊一整排（遮住地面的邊），其他的隨便撒；小路上不長 */
+  function tufts(o, r, back) {
+    var A = [], L = o.xb - o.xa, x, l, n, i, z, bare = function (xa, xb, z) { return (o.bare || []).some(function (b) { return xb > b[0] && xa < b[1] && z > b[2] && z < b[3]; }); }, add = function (z, xa, xb, h, c) { xa = Math.max(xa, o.xa + .12); xb = Math.min(xb, o.xb - .12); if (xb - xa > .5 && !bare(xa, xb, z)) A.push([z, xa, xb, h, c, r()]); };
+    if (back) for (n = 0; n < 2; n++) for (x = o.xa - r(); x < o.xb;) { l = 3.5 + r() * 4; add(-3.55 + n * .22, x, x + l, 1.25 + r() * .6, .92); x += l * .8; }
+    for (i = Math.round(L * (back ? 1.15 : .75)); i > 0; i--) { l = 1.1 + r() * r() * 3.2; x = o.xa + r() * L; z = back ? -1.42 - r() * 1.75 : 1.28 + r() * (o.F - 1.75) * 2.6 / o.F; add(z, x, x + l, back ? .60 + (-z - 1.4) * .28 + r() * .3 : .55 + (z - 1.2) * .22 + r() * .2, .98 + r() * .12); }
+    for (x = o.xa + r() * 2; x < o.xb; x += l + .6 + r() * 2.6) { l = .7 + r() * 1.5; add(back ? -1.16 : 1.06, x, x + l, .38 + r() * .2, 1.06); }
+    return A;
+  }
   function kit(e, O, r) {
-    var z = O.z, G = O.G, P = z.env, C = O.cull, X = function (m) { G.add(m); if (m.userData.x) C.push(m); return m; };
+    var z = O.z, G = O.G, t = z.tex || [z.paint.id + 'g', z.paint.id + 'c', z.paint.id + 'p'], X = function (m) { G.add(m); O.cull.push(m); return m; };
     z.isles.forEach(function (o, k) {
-      W.form(o); var sh = [], L = (z.dec && z.dec[k]) || [], b, B; L.forEach(function (q) { sh.push([q[1] + .5, q[2] + .1, q[0].charAt(0) === 't' ? 1.7 * q[3] : 2.2 * q[3], q[0].charAt(0) === 't' ? .42 : .34]); });
-      var pl = plants(o, r, L, sh), m = W.gnd(o, sh); X(m); O.isles.push(m); X(W.lip(o, sh, r));
-      BD.forEach(function (bd) {
-        B = new W.GB(); RW.forEach(function (w) { if (w[0] < bd[0] || w[0] >= bd[1]) return; var x = o.xa + .1, l, kd, i = Math.floor(r() * 3), F = w[0] > 0 ? o.F / 2.6 : o.B / 6.5; for (var go = 1; go;) { l = 5 + r() * 8; if (x + l > o.xb - 3) { l = o.xb - .1 - x; go = 0; } kd = w[1][(i++) % w[1].length]; W.row(B, o, sh, kd, w[0] * (w[0] > 0 ? F : (w[0] < -2.2 ? F : 1)), x, x + l, w[2] * (.9 + r() * .25), r, w[0] > 0 && w[0] < 1.5 ? .05 : .12); x += l - 1.1; } }); X(B.mesh(W.grMat(), bd[2], 'grass'));
-        B = new W.GB(); pl.filter(function (q) { return q[2] >= bd[0] && q[2] < bd[1]; }).sort(function (a, c) { return a[2] - c[2]; }).forEach(function (q) { W.card(B, o, sh, q[0], q[1], q[2], q[3], q[4]); }); if (B.n) X(B.mesh(W.plMat(), bd[2] + 1, 'plants'));
-      });
-      L.forEach(function (q) { if (q[0].charAt(0) !== 't') return; b = band(q[2]); var y = o.at(q[1], q[2]), t = W.tree(q[0].slice(1), q[1], y - .12, q[2], q[3]); t.renderOrder = b; X(t); });
+      W.form(o); var L = plants(o, r, (z.dec && z.dec[k]) || []), sh = L.filter(function (q) { return !/^[gh]/.test(q[0]); }).map(function (q) { return [q[1] + .3, q[2] + .1, 1.1 * (q[3] || 1), .22]; });
+      O.isles.push(X(W.lawn(o, t[0], sh))); X(W.crag(o, t[1])); X(W.dress(o, t[2], L.filter(function (q) { return q[2] < 0; }), tufts(o, r, 1), -30, 'back')); X(W.dress(o, t[2], L.filter(function (q) { return q[2] >= 0; }), tufts(o, r, 0), 20, 'front'));
     });
-    E3.obj('../../../world1/env/kit', function (L) {
-      var K = {}, M = W.bk({ n: 'ruins', dw: 1, f: 'float dp=texture2D(uN,vWp.xy*.10+vec2(uTm*.010,0.)).r;c*=mix(vec3(.80,.84,.95),vec3(1.10,1.07,1.),smoothstep(.28,.62,dp));' }); W.KIT.kit.forEach(function (n, i) { K[n] = L[i]; }); O.K = K;
-      z.isles.forEach(function (o, k) { X(W.cliff(o, K, r)); ((z.dec && z.dec[k]) || []).forEach(function (q) { var g = K[q[0]]; if (!g) return; var B = new W.GB(), y = o.at(q[1], q[2]); B.add(g, q[1], y - .25, q[2], q[3], null, function (px, py) { var s = ss(-.1, 1.6, py); return [.72 + .28 * s, .76 + .24 * s, .86 + .14 * s, 0]; }); var m = B.mesh(M, band(q[2]), q[0]); X(m); }); });
-    });
-    /* 背景 ＝ 老師的畫（切成前後層）；沒有畫的地方 ＝ 用電腦畫的天空、雲海、遠方的島 */
-    if (z.paint) { G.add(O.sky = W.paint(z.paint.id, z.paint)); O.chime = O.sky.userData.chime; e.skyM.visible = false; } else { G.add(O.sky = W.pano(P)); G.add(O.sea = W.sea(z.sea, P.hz)); G.add(O.far = W.far(z.far, P.hz, z.falls)); G.add(W.birds(9, P.hz)); }
-    G.add(O.rays = W.shaft([[-9, 13, -3.4, 2.6, 17, .62, .9], [-4.5, 13.5, -4.8, 3.6, 18, .62, 1], [1.5, 13, -2.6, 2.0, 17, .62, .7], [7, 14, -5.4, 4.2, 19, .62, .8]], '#ffdf9c', .10)); O.ups.push(function (dt, g) { O.rays.position.x = g.p.x - 1; O.rays.position.y = g.O.top(g.p.x) > -1e8 ? g.O.top(g.p.x) : O.rays.position.y; });
+    G.add(O.sky = W.paint(z.paint.id, z.paint)); O.chime = O.sky.userData.chime; e.skyM.visible = false;
     G.add(W.drift('pet', 70, { w: 26, y0: -3, y1: 8, z0: -7, z1: 3.4, s: .10, vx: 1.15, vy: .42, c1: '#f7a6c4', c2: '#ffe3ea' })); G.add(W.drift('dot', 60, { w: 24, y0: -1, y1: 6.5, z0: -6, z1: 3, s: .085, vx: .35, vy: .10, c1: '#ffd98a', c2: '#fff3cf' }));
   }
-  function band(zz) { for (var i = 0; i < BD.length; i++) if (zz >= BD[i][0] && zz < BD[i][1]) return BD[i][2] + 2 + (zz - BD[i][0]) / (BD[i][1] - BD[i][0]); return -20; }
-  /* 花草、石頭撒在哪裡（避開樹、遺跡；小路上不放）*/
-  function plants(o, r, L, sh) {
-    var A = [], x, zz, k, i, far = function (x, zz, d) { return L.every(function (q) { return Math.abs(q[1] - x) > d || Math.abs(q[2] - zz) > 1.2; }); }, pick = function (a) { return a[Math.floor(r() * a.length)]; }, add = function (kd, x, zz, s, c) { if (x < o.x0 + .6 || x > o.x1 - .6) return; A.push([kd, x, zz, s, c]); if (/rock|blk|drum|cog/.test(kd)) sh.push([x + .2, zz - .1, .9 * s, .4]); };
-    for (x = o.x0 + 1; x < o.x1 - 1; x += 2.1 + r() * 2.2) { zz = -2.3 - r() * (o.B - 3.2); add(pick(['bushg', 'bushp', 'bushy', 'fern', 'bushp', 'heli']), x, zz, .75 + r() * .45); }
-    for (x = o.x0 + 1.5; x < o.x1 - 1; x += 3.4 + r() * 4.2) { zz = -1.75 - r() * 1.3; add(pick(['rock1', 'rock2', 'blk', 'drum', 'cog', 'rock2']), x, zz, .55 + r() * .4); add(pick(['fern', 'cala', 'heli', 'leip']), x + .7 + r() * .5, zz + .25, .7 + r() * .3); }
-    for (x = o.x0 + .8; x < o.x1 - .8; x += 1.3 + r() * 1.9) add(pick(['leip', 'heli', 'fern', 'anth', 'cala', 'leip', 'heli']), x, -1.45 - r() * 1.1, .55 + r() * .3);
-    for (x = o.x0 + 1; x < o.x1 - 1; x += 1.8 + r() * 2.6) add(pick(['leip', 'heli', 'fern', 'leip', 'cala', 'rock2']), x, 1.75 + r() * (o.F - 1.9), .42 + r() * .2);
-    L.forEach(function (q) { var n = q[0].charAt(0) === 't' ? 1.1 : 3 * q[3]; for (i = -1; i <= 1; i += 2) { add(pick(['fern', 'bushy', 'anth', 'fern']), q[1] + i * n * (.8 + r() * .3), q[2] + .35, .7 + r() * .4); add(pick(['fern', 'leip', 'rock2', 'heli']), q[1] + i * n * (.45 + r() * .3), q[2] + .6, .5 + r() * .4); } });
+  /* 小花叢自己撒（避開已經放好的大東西）；o.calm ＝ [從, 到]：排句子、星門的地方只放很矮的草 */
+  function plants(o, r, D) {
+    var A = D.slice(), x, zz, big = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'], sm = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h1', 'h3'], i = Math.floor(r() * 6), n = Math.floor(r() * 8), calm = function (x) { return (o.calm || []).some(function (c) { return x > c[0] && x < c[1]; }); }, ok = function (x, zz, d) { return !(o.bare || []).some(function (b) { return x > b[0] - .8 && x < b[1] + .8 && zz > b[2] && zz < b[3]; }) && x > o.x0 + .5 && x < o.x1 - .5 && D.every(function (q) { return Math.abs(q[1] - x) > d || Math.abs(q[2] - zz) > .9; }); };
+    for (x = o.x0 + 1.2; x < o.x1 - 1; x += 2.5 + r() * 2.0) { zz = -1.75 - r() * 1.5; if (ok(x, zz, 1.5) && !calm(x)) A.push([big[i++ % 6], x, zz, 1.05 + r() * .45, r() < .5 ? 1 : 0, 1]); }
+    for (x = o.x0 + .8; x < o.x1 - .8; x += 1.7 + r() * 2.2) { zz = -1.4 - r() * 1.9; if (ok(x, zz, .9)) A.push([sm[n++ % 8], x, zz, .95 + r() * .4, r() < .5 ? 1 : 0, 1]); }
+    for (x = o.x0 + 1; x < o.x1 - 1; x += 2.2 + r() * 2.8) { zz = 1.5 + r() * (o.F - 1.9); if (ok(x, zz, .9)) A.push([sm[n++ % 8], x, zz, .8 + r() * .3, r() < .5 ? 1 : 0, 1]); }
     return A;
   }
   function deco1(e, O, r) {
