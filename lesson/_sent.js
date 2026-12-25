@@ -139,7 +139,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .hsb button:active{transform:translateY(5px)}.hsb button.no{animation:hno .45s;opacity:.55}@keyframes hno{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}.hsb button.ok{border-color:#2EE59D;box-shadow:0 0 0 5px #2EE59D,0 0 30px #2EE59D}
 @media(orientation:portrait){.fam{grid-template-columns:repeat(2,auto)}}
 /* 橫的平板比較矮，整頁會縮小 ➜ 家人按鈕、He／She 先做高一點，縮小以後手指還是好按 */
-@media(orientation:landscape) and (max-height:830px){.fmb{min-height:82px}.hsb button{min-height:106px}}
+@media(orientation:landscape) and (max-height:830px){.shl{font-size:35px}.shl.rmh{font-size:30px}.fmb{min-height:82px}.hsb button{min-height:106px}}
 /* 教室大螢幕：版面用寬一點 */
 @media(min-width:1500px){#ani .card{max-width:1560px}#ani .atop{max-width:1560px}#lobby .big{width:min(92%,980px);max-width:none;font-size:44px;padding:12px 20px 16px}#lobby .big small{font-size:27px}}
 #lobby .big small{font-size:clamp(19px,2.5vh,27px)}

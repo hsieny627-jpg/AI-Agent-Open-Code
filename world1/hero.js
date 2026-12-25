@@ -116,7 +116,7 @@
     me.kill = function () { h.e.S.remove(g); me.gs.forEach(function (o) { h.e.S.remove(o); }); };
   };
   /* ===== 主角 ===== st：idle run jump spin fall glide dash slash land ride win hurt；ph 跑步的一圈、sk 揮劍揮到哪裡 0～1、cn 第幾招 */
-  var BL = { idle: 0, run: 0, jump: 0, spin: 0, fall: 0, glide: 0, dash: 1, slash: 1, shoot: 1, land: 0, ride: 0, bike: 0, drive: 0, surf: 0, hang: 0, swim: 0, win: 1, hurt: 0 }, NG = { ride: 1, bike: 1, drive: 1, surf: 1, hang: 1, swim: 1 }, SPD = { dash: 30, slash: 34, shoot: 40, land: 24, spin: 22, hurt: 26 };
+  var BL = { idle: 0, run: 0, jump: 0, spin: 0, fall: 0, glide: 0, dash: 1, slash: 1, shoot: 1, land: 0, ride: 0, bike: 0, drive: 0, surf: 0, hang: 0, swim: 0, win: 1, hurt: 0, ft: 0 }, NG = { ride: 1, bike: 1, drive: 1, surf: 1, hang: 1, swim: 1 }, SPD = { dash: 30, slash: 34, shoot: 40, land: 24, spin: 22, hurt: 26, ft: 60 };
   W.Hero = function (e, o) {
     o = o || {}; var h = this; h.e = e; h.root = new T.Group(); e.S.add(h.root); h.x = h.y = h.z = 0; h.yaw = 1.25; h.ph = 0; h.rk = 1; h.sk = 1; h.cn = 0; h.t = 0; h.ts = 0; h.st = 'idle'; h.w = { idle: 1 }; h.tw = {}; h.sq = 0; h.roll = 0; h.pit = 0; h.look = 0; h.fl = 0; h.gr = 0; h.J = {}; h.fx = {}; h.bl = 0;
     h.who = W.WHO[o.who] ? o.who : 'b24'; h.K = W.WHO[h.who]; h.root.visible = false; h.tr = new Trail(e, h.K.fx, '#ffffff', 18); h.wear(h.who);
@@ -149,7 +149,9 @@
     hang: function (h, r, w) { r.clip('hang', h.t * 24, w); },
     swim: function (h, r, w) { r.clip('swim', h.t * 40, w); },
     win: function (h, r, w) { var f = h.ts * 30; r.clip('win', f < 78 ? f : 78 + 14 * (.5 - .5 * Math.cos((f - 78) * .05)), w); },
-    hurt: function (h, r, w) { r.clip('hurt', 0, w); }
+    hurt: function (h, r, w) { r.clip('hurt', 0, w); },
+    /* 擂台（arena.js）：每一格的動作由 h.fi 決定 */
+    ft: function (h, r, w) { if (h.fi) h.fi.pose(r, w); else r.clip('hero', h.t * 30, w); }
   };
   var AX = { idle: { aL: 9, eL: 16 }, glide: {} }, MT = { glide: 1, ride: 1, bike: 1, drive: 1, surf: 1, hang: 1, swim: 0, win: 1, slash: 2, dash: 2, hurt: 3, spin: 3 };
   HP.up = function (dt, vx, vy) {
@@ -159,12 +161,12 @@
     h.ln = (h.ln || 0) + (clamp(dy / Math.max(dt, .004), -9, 9) * -1.6 - (h.ln || 0)) * Math.min(1, dt * 9); var br = Math.sin(h.t * 2.0), lk = h.look || 0;
     r.apply({ hips: [h.pit + (h.lx || 0) + rn * 9, 0, h.roll + h.ln], chest: [br * .8 + rn * 3, 0, 0], uchest: [br * 1.0 + rn * 4, lk * .25, 0], neck: [-br * .6 - rn * 6, lk * .35, 0], head: [-br * .6 + (h.nod || 0) - rn * 8, lk * .5, 0], uaL: [0, 0, 0], uaR: [0, 0, 0] });
     /* 手：拿劍 ＝ 握緊；平常 ＝ 自然微彎，跑步 ＝ 半握 */
-    var hold = bl > .3 ? 1 : 0; h.gp = (h.gp === undefined ? .4 : h.gp) + ((hold ? 1 : gl > .5 ? .16 : id > .5 ? .03 : .52) - (h.gp === undefined ? .4 : h.gp)) * Math.min(1, dt * 16); r.fingers('R', h.gp, 1); r.fingers('L', lerp(gl > .5 ? .12 : .50 - .16 * id + .02 * br, h.wk === 'bow' ? 1 : .62, bl), 1);
+    var hold = bl > .3 || h.fist ? 1 : 0; h.gp = (h.gp === undefined ? .4 : h.gp) + ((hold ? 1 : gl > .5 ? .16 : id > .5 ? .03 : .52) - (h.gp === undefined ? .4 : h.gp)) * Math.min(1, dt * 16); r.fingers('R', h.gp, 1); r.fingers('L', lerp(gl > .5 ? .12 : .50 - .16 * id + .02 * br, h.wk === 'bow' ? 1 : .62, bl), 1);
     /* 腳不要陷進地裡 */
     var B = r.B, gd = !(up > .4 || gl > .4 || h.st === 'dash' || h.st === 'hurt' || h.st === 'ride' || h.air); h.root.updateMatrixWorld(true); var lo = 9; ['L', 'R'].forEach(function (q) { lo = Math.min(lo, v0.setFromMatrixPosition(B['ft' + q].matrixWorld).y - h.y - .122, v0.setFromMatrixPosition(B['to' + q].matrixWorld).y - h.y - .034); }); lo /= h.root.scale.y; var gt = gd ? (lo < 0 || id > .6 || h.st === 'land' ? -lo : 0) : 0; h.gr += (clamp(gt, -.12, .16) - h.gr) * Math.min(1, dt * 22); r.r.position.y = h.gr; h.root.updateMatrixWorld(true);
-    h.bl = bl; if (h.st !== h.trS) { h.trS = h.st; h.tr.cut(); } h.tr.up(h.at('bs'), h.at('tip'), bl > .5 && (h.st === 'slash' || h.st === 'dash'), dt);
+    h.bl = bl; if (h.st !== h.trS) { h.trS = h.st; h.tr.cut(); } h.tr.up(h.at('bs'), h.at('tip'), bl > .5 && (h.st === 'slash' || h.st === 'dash') || h.swF > 1, dt);
     r.mouth(h.mt !== undefined ? h.mt : h.st === 'slash' && h.sk > .62 ? 3 : MT[h.st] || 0, h.e.cam && h.e.cam[0] && h.e.cam[0].position); r.ht.value = (h.fl || 0) * (h.st === 'dash' ? .62 : 1); r.hc.value.lerp(h.st === 'dash' ? h.cB : h.cW, Math.min(1, dt * 30)); r.hair(dt, 0, 0); r.tl.up(dt, h.t, -vx, -vy); if (r.pt) r.pt.up(dt, h.t, h.wx || 0, h.wy || 0);
-    var on = bl > .3 ? 1 : 0, J = h.J; if (h.armUp && h.armUp(dt, on)) h.gls.up(dt, !on && !NG[h.st]); else { if (on !== h.swOn) { h.swOn = on; if (on) { J.sw.add(h.swd); h.sg = 0; if (h.onSword) h.onSword(h.gls.p, h.at('tip')); } } h.sg = clamp((h.sg || 0) + dt * (on ? 7.5 : -7), 0, 1); var sg = h.sg; h.swd.visible = sg > .02; h.swd.scale.set(sg, sg * (1 + .25 * Math.sin(sg * Math.PI)), sg); h.swd.g1.rotation.z += dt * (on ? 9 : 1.2); if (h.swd.pt.r2) { var ga = h.swd.g1.rotation.z * .55; h.swd.pt.r2.rotation.set(0, ga, 0); h.swd.pt.r3.rotation.set(ga * 1.4 + .6, 0, .5); } h.swd.bm.uniforms.uP.value = 1 + (1 - sg) * 2.5; h.gls.up(dt, !on && !NG[h.st]); }
+    var on = bl > .3 || h.swF ? 1 : 0, J = h.J; if (h.armUp && h.armUp(dt, on)) h.gls.up(dt, !on && !NG[h.st]); else { if (on !== h.swOn) { h.swOn = on; if (on) { J.sw.add(h.swd); h.sg = 0; if (h.onSword) h.onSword(h.gls.p, h.at('tip')); } } h.sg = clamp((h.sg || 0) + dt * (on ? 7.5 : -7), 0, 1); var sg = h.sg; h.swd.visible = sg > .02; h.swd.scale.set(sg, sg * (1 + .25 * Math.sin(sg * Math.PI)), sg); h.swd.g1.rotation.z += dt * (on ? 9 : 1.2); if (h.swd.pt.r2) { var ga = h.swd.g1.rotation.z * .55; h.swd.pt.r2.rotation.set(0, ga, 0); h.swd.pt.r3.rotation.set(ga * 1.4 + .6, 0, .5); } h.swd.bm.uniforms.uP.value = 1 + (1 - sg) * 2.5; h.gls.up(dt, !on && !NG[h.st]); }
     var wg = clamp(gl + (h.w.win || 0) / s * .9, 0, 1); h.wo = (h.wo || 0) + (wg - (h.wo || 0)) * Math.min(1, dt * (wg > (h.wo || 0) ? 13 : 9)); h.wings.up(dt, h.wo, Math.sin(h.t * (gl > .4 ? 3.1 : 2.3)) * (gl > .4 ? .16 : .05) - up * .12, .75 + h.wo * .8 + gl * .5);
     h.gho.up(dt, h.gOn || h.st === 'dash' || (h.st === 'slash' && h.sk < .45)); h.ck.up(dt, h.st === 'slash' || h.st === 'dash' || h.st === 'win' || h.ckOn, h.x, h.y + 1.05 * (h.big || 1), h.z, h.big || 1);
   };

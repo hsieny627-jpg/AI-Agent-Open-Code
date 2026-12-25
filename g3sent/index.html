@@ -310,7 +310,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .hsb button:active{transform:translateY(5px)}.hsb button.no{animation:hno .45s;opacity:.55}@keyframes hno{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}.hsb button.ok{border-color:#2EE59D;box-shadow:0 0 0 5px #2EE59D,0 0 30px #2EE59D}
 @media(orientation:portrait){.fam{grid-template-columns:repeat(2,auto)}}
 /* 橫的平板比較矮，整頁會縮小 ➜ 家人按鈕、He／She 先做高一點，縮小以後手指還是好按 */
-@media(orientation:landscape) and (max-height:830px){.fmb{min-height:82px}.hsb button{min-height:106px}}
+@media(orientation:landscape) and (max-height:830px){.shl{font-size:35px}.shl.rmh{font-size:30px}.fmb{min-height:82px}.hsb button{min-height:106px}}
 /* 教室大螢幕：版面用寬一點 */
 @media(min-width:1500px){#ani .card{max-width:1560px}#ani .atop{max-width:1560px}#lobby .big{width:min(92%,980px);max-width:none;font-size:44px;padding:12px 20px 16px}#lobby .big small{font-size:27px}}
 #lobby .big small{font-size:clamp(19px,2.5vh,27px)}
@@ -4177,7 +4177,7 @@ KIND.room=function(c,cd,steps,twice){var B=el('div','rmb'),P=el('div','rmp rmL')
   cd.querySelector('.ah').style.display='none';/* 照片上已經有大大的中文 */P.onclick=function(){if(!A.busy)P.classList.toggle('rmL')};/* 點照片 ＝ 再看大一點 */im.alt=c.zh;im.src=c.p;im.draggable=false;P.appendChild(im);P.appendChild(el('b','rmz',esc(c.zh)));B.appendChild(P);W.appendChild(r);B.appendChild(W);cd.appendChild(B);cd.appendChild(H);
   var gs=arr(w.querySelectorAll('.gp')),k=0,A1=[],A2=[],gp=null;gs.forEach(function(g){if(g.classList.contains('gsp')){gp=g;k=99;return}var L=(g.querySelector('b')||g).textContent.length;(k<c.cut?A1:A2).push(g);k+=L});
   function lay(){cd.style.zoom='';var top=$('#ani .atop').getBoundingClientRect().bottom,ctl=$('#ani .ctl').getBoundingClientRect().height,h=Math.max(240,innerHeight-top-ctl-H.offsetHeight-50);B.style.height=h+'px';r.style.setProperty('--fs',Math.max(56,Math.min(230,h*(h<560?.212:.262)))+'px');fitRow(r,innerWidth-(c.two?90:60));
-    /* 英文先量好多高，剩下的地方全部給照片（照片 3：2，左右不超出） */var wh=Math.ceil(QR(r).height)+(c.two?h<560?14:54:4),mx=B.clientWidth/1.5,p1=Math.min(h-wh-8,mx),p2=Math.min(h,mx);W.style.height=wh+'px';P.style.setProperty('--p1',p1+'px');P.style.setProperty('--p2',p2+'px');P.style.setProperty('--t1',Math.max(0,(h-wh-8-p1)/2)+'px');P.style.setProperty('--t2',Math.max(0,(h-p2)/2)+'px');regap()}
+    /* 英文先量好多高，剩下的地方全部給照片（照片 3：2，左右不超出） */var wh,p1,mx=B.clientWidth/1.5,p2=Math.min(h,mx),i;for(i=0;i<9;i++){wh=Math.ceil(QR(r).height)+(c.two?h<560?14:54:4);p1=Math.min(h-wh-8,mx);/* 照片一定要看得清楚：開了注音，字縮小一點，不可以把照片擠小 */var f=parseFloat(r.style.getPropertyValue('--fs'));if(p1>=Math.min(mx,Math.max(198,h*.42))||f<=58)break;r.style.setProperty('--fs',Math.max(58,f*.94)+'px');fitRow(r,innerWidth-(c.two?90:60))}W.style.height=wh+'px';P.style.setProperty('--p1',p1+'px');P.style.setProperty('--p2',p2+'px');P.style.setProperty('--t1',Math.max(0,(h-wh-8-p1)/2)+'px');P.style.setProperty('--t2',Math.max(0,(h-p2)/2)+'px');regap()}
   S.lay=lay;lay();
   function tell(t){H.innerHTML=tip(t);H.classList.add('on')}
   function mv(L,dx,ms,ez){L.forEach(function(g){if(g.animate&&!quick())g.animate([{transform:'translateX('+dx+'px)',opacity:0},{transform:'translateX('+dx*.9+'px)',opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:ms/spd(),easing:ez||'cubic-bezier(.5,0,.75,.4)'})})}
