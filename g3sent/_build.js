@@ -20,28 +20,30 @@ const zst = (w, a) => WHO[w][1] + '很' + ZA[a] + '。', zqs = a => '你很' + Z
 const FL = (w, a) => `${w} ${WHO[w][2]} ${a}.`, CT = (w, a) => `${WHO[w][3]} ${a}.`;
 const RF = (w, a, o) => R(`{${w}} ${WHO[w][2]} ${a}.`, o), RC = (w, a, o) => R(`{${w}}${WHO[w][3].slice(w.length)} ${a}.`, o);
 const RQ = (a, o) => R(`Are {you} ${a}?`, Object.assign({ q: '嗎' }, o || {}));
-const SEC = ['👑 誰配哪一個「是」', '🔤 單字', '✍️ 看中文，寫英文', '✂️ 縮寫', '❓ 有「嗎」＝在問人', '💬 問和答', '✅ 標點和檢查'];
+/* 順序 ＝ 老師 2026-12-26 訊息 51 指定：單字 ➜ 誰配哪一個「是」➜ 縮寫 ➜ 看中文，寫英文 ➜ … */
+const SEC = ['🔤 單字', '👑 誰配哪一個「是」', '✂️ 縮寫', '✍️ 看中文，寫英文', '❓ 有「嗎」＝在問人', '💬 問和答', '✅ 標點和檢查'];
 const S = [], sc = o => { S.push(o); return S.length - 1; };
 const C = (k, t) => '<span class="c-' + k + '">' + t + '</span>';
-/* ── 👑 誰配哪一個「是」── */
-const iBe = sc({ id: 'be', sec: 0, kind: 'pron', be: 1, grp: [{ c: 'gold', w: [T1('I')], be: T1('am'), say: ['I am'] }, { c: 'green', w: [T1('he'), T1('she'), T1('it')], be: T1('is'), say: ['He is', 'She is', 'It is'] },
-  { c: 'pink', w: [T1('you'), T1('we'), T1('they')], be: T1('are'), say: ['You are', 'We are', 'They are'] }], toc: '我是、他是、你是', tocE: 'I am／he is／you are', h: '誰配哪一個「是」？', z: 'am、is、are 都是「是」', n: 'I 配 am；he、she、it 配 is；you、we、they 配 are' });
-['I am', 'He is', 'She is', 'It is', 'You are', 'We are', 'They are', 'I', 'he', 'she', 'it', 'you', 'we', 'they'].forEach(t => L.say(t));
 /* ── 🔤 單字：長得怎麼樣／心情怎麼樣 ── */
 const cardOf = a => ({ p: a + 'B', r: R(a) });
-const iW1 = sc({ id: 'w1', sec: 1, kind: 'cards', cols: 4, it: ['tall', 'short', 'thin', 'strong'].map(cardOf), toc: '高、矮、瘦、強壯', tocE: 'tall short thin strong', h: '單字：長得怎麼樣？', z: '高的 ⇄ 矮的、瘦的 ⇄ 強壯的' });
-const iW2 = sc({ id: 'w2', sec: 1, kind: 'cards', cols: 4, it: ['happy', 'sad', 'tired', 'angry'].map(cardOf), toc: '開心、難過、疲累、生氣', tocE: 'happy sad tired angry', h: '單字：心情怎麼樣？', z: '開心的、難過的、疲累的、生氣的' });
+const iW1 = sc({ id: 'w1', sec: 0, kind: 'cards', cols: 4, it: ['tall', 'short', 'thin', 'strong'].map(cardOf), toc: '高、矮、瘦、強壯', tocE: 'tall short thin strong', h: '單字：長得怎麼樣？', z: '高的 ⇄ 矮的、瘦的 ⇄ 強壯的' });
+const iW2 = sc({ id: 'w2', sec: 0, kind: 'cards', cols: 4, it: ['happy', 'sad', 'tired', 'angry'].map(cardOf), toc: '開心、難過、疲累、生氣', tocE: 'happy sad tired angry', h: '單字：心情怎麼樣？', z: '開心的、難過的、疲累的、生氣的' });
+/* ── 👑 誰配哪一個「是」── */
+const iBe = sc({ id: 'be', sec: 1, kind: 'pron', be: 1, grp: [{ c: 'gold', w: [T1('I')], be: T1('am'), say: ['I am'] }, { c: 'green', w: [T1('he'), T1('she'), T1('it')], be: T1('is'), say: ['He is', 'She is', 'It is'] },
+  { c: 'pink', w: [T1('you'), T1('we'), T1('they')], be: T1('are'), say: ['You are', 'We are', 'They are'] }], toc: '我是、他是、你是', tocE: 'I am／he is／you are', h: '誰配哪一個「是」？', z: 'am、is、are 都是「是」', n: 'I 配 am；he、she、it 配 is；you、we、they 配 are' });
+['I am', 'He is', 'She is', 'It is', 'You are', 'We are', 'They are', 'I', 'he', 'she', 'it', 'you', 'we', 'they'].forEach(t => L.say(t));
+/* ── ✂️ 縮寫 ── */
+const eqO = w => ({ a: R(`${w} ${WHO[w][2]}`), b: R(WHO[w][3]), drop: [1, 0], pop: [1, 0] });
+const iEq = sc({ id: 'eq', sec: 2, kind: 'eq', be: 1, eqs: ['I', 'You', 'He', 'She'].map(eqO), toc: '縮寫：我是、你是、他是、她是', tocE: 'I’m You’re He’s She’s', h: '縮寫：紅色的字母不見了 ➜ 換成 ’', z: '我是、你是、他是、她是', n: 'a 或 i 不見了，那裡放一個 ’' });
 /* ── ✍️ 中文 ➜ 英文，一次寫一個字 ── */
 /* 中文塊：[字, 顏色]；很 ＝ 灰色（n，不用寫）*/
 const ZTS = (w, a) => [[WHO[w][1], WHO[w][4]], ['很', 'n'], [ZA[a], 'a'], ['。', 'p']], ZTQ = a => [['你', 's2'], ['很', 'n'], [ZA[a], 'a'], ['嗎', 'q'], ['？', 'p']];
-const bst = (w, a, o) => { const x = WHO[w], i = w === 'I'; return Object.assign({ sec: 2, kind: 'build', zt: ZTS(w, a), r: RF(w, a), sh: RC(w, a),
+const bst = (w, a, o) => { const x = WHO[w], i = w === 'I'; return Object.assign({ sec: 3, kind: 'build', zt: ZTS(w, a), r: RF(w, a), sh: RC(w, a),
   st: [{ z: 0, e: 0, t: x[1] + ' ➜ [' + w + ']　' + (i ? 'I 永遠大寫' : '第一個字母大寫') }, { z: 1, no: 1, t: '「很」不用寫' }, { e: 1, gap: 1, t: '中文沒有寫「是」，英文一定要寫：[' + w + '] 配 [' + x[2] + ']', w: 2100 },
     { z: 2, e: 2, t: ZA[a] + ' ➜ [' + a + ']' }, { z: 3, e: 3, t: '說完了 ➜ 最後寫句點' }],
   toc: zst(w, a), tocE: FL(w, a), h: '看中文，寫英文' }, o || {}); };
-const iB1 = sc(bst('I', 'tall', { id: 'b1' })), iB2 = sc(bst('You', 'happy', { id: 'b2' })), iB3 = sc(bst('He', 'strong', { id: 'b3' })), iB4 = sc(bst('She', 'thin', { id: 'b4' }));
-/* ── ✂️ 縮寫 ── */
-const eqO = w => ({ a: R(`${w} ${WHO[w][2]}`), b: R(WHO[w][3]), drop: [1, 0], pop: [1, 0] });
-const iEq = sc({ id: 'eq', sec: 3, kind: 'eq', be: 1, eqs: ['I', 'You', 'He', 'She'].map(eqO), toc: '4 個縮寫', tocE: 'I’m You’re He’s She’s', h: '縮寫：紅色的字母不見了 ➜ 換成 ’', z: '我是、你是、他是、她是', n: 'a 或 i 不見了，那裡放一個 ’' });
+/* 老師 2026-12-26 訊息 51：「我很高」的下一頁加「你 很 壯」。四個人各一句 */
+sc(bst('I', 'tall', { id: 'b1' })); { const x = bst('You', 'strong', { id: 'b5', zt: [['你', 's2'], ['很', 'n'], ['壯', 'a'], ['。', 'p']], toc: '你很壯。' }); x.st[3].t = '壯 ➜ [strong]'; sc(x); } sc(bst('He', 'tired', { id: 'b3' })); sc(bst('She', 'thin', { id: 'b4' }));
 /* ── ❓ 有「嗎」── */
 /* 重點 7（老師訊息 41）：「嗎」的魔法 ── 加上「嗎」➜ are 變橘色、跳到最前面、變大寫，句點變問號；拿掉「嗎」➜ 跳回去。下面的按鈕可以一直按 */
 const iPr = sc({ id: 'pr', sec: 4, kind: 'ma', toc: '「嗎」的魔法', tocE: 'You are … ⇄ Are you …?', h: '「嗎」的魔法：加上去，再拿掉', a: RF('You', 'happy'), b: RQ('happy'), mv: [1, 0, 2, 3], hot: 0, za: ZTS('You', 'happy'), zb: ZTQ('happy'),
@@ -65,7 +67,8 @@ const iQa2 = sc({ id: 'qa2', sec: 5, kind: 'qa', blank: 0, zq: '你很生氣嗎�
 const iPu = sc({ id: 'pu', sec: 6, kind: 'pun', it: [{ m: '.', n: '句點', r: RF('He', 'tall'), t: '說完了', at: [3] }, { m: '?', n: '問號', r: RQ('sad'), t: '中文有「嗎」，在問人', at: [3] }, { m: ',', n: '逗號', r: R('Yes, {I} am.', { v: 'm' }), t: 'Yes、No 後面，停一下', at: [1] }, { m: '’', n: '撇號', r: RC('I', 'happy'), t: 'a 或 i 不見了，放在那裡', ap: 1 }],
   toc: '4 個標點', tocE: '.　?　,　’', h: '4 個標點：什麼時候寫？' });
 const iCk = sc({ id: 'ck', sec: 6, kind: 'chk', rows: [RF('She', 'short'), RQ('angry'), RC('I', 'sad')], toc: '寫完檢查 4 件事', tocE: '✔✔✔✔', h: '寫完，自己檢查 4 件事', z: '她 很 矮。你 很 生氣 嗎？我 很 難過。' });
-const STU = [iBe, iW1, iW2, iB1, iB4, iEq, iPr, iQ1, iFl, iYn, iQa1, iPu, iCk];
+/* 學生自學版 ＝ 全部的頁（老師 2026-12-26：目次少了號碼 ➜ 兩個版本一樣多、號碼一樣）；要快 ➜〔⏩ 快速複習〕*/
+const STU = S.map((_, i) => i);
 /* ════ 25 題闖關：愈後面，自己寫愈多 ════ */
 const Q = { A: [], B: [], C: [], D: [], E: [], F: [], G: [], H: [], I: [], J: [], K: [], L: [], M: [], N: [], O: [], P: [] };
 const fb = (rows, z, why, fp) => ({ ft: rows, fe: rows.map(r => r.en).join(' '), fz: z, why, fp: fp || '' });
@@ -123,7 +126,7 @@ const SAY0 = []; S.forEach(c => (c.it || []).forEach(x => x.r && SAY0.push(x.r.e
 const art = {}; Object.keys(ART.SCENE).forEach(k => { art[k] = ART.SCENE[k]; });
 SENT.borrow(__dirname, ['g3l34', 'g3l3', 'g3l3/b1', 'g3l3/b2', 'g3l3/b3', 'g3l3/b4', 'g3l3/b5', 'g3l3/b6']);
 const r = L.out({ dir: __dirname, title: '三年級 期末句型：看中文，寫英文', css: ART.CSS + SENT.css, js: SENT.js, art, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
-  cfg: { id: 'g3sent', set: 'g3gm_se-x25', lset: 'se', inOrder: 1, kn: '✍️ 三年級 期末句型｜25 題闖關', home: '../g3-review/index.html', t1: '✍️ 三年級 期末句型', t2: '看中文，寫英文句子', t3: '我很高。➜ I am tall.', stuMin: 7,
+  cfg: { id: 'g3sent', set: 'g3gm_se-x25', lset: 'se', inOrder: 1, kn: '✍️ 三年級 期末句型｜25 題闖關', home: '../g3-review/index.html', t1: '✍️ 三年級 期末句型', t2: '看中文，寫英文句子', t3: '我很高。➜ I am tall.', stuMin: 6, qkMin: 3,
     gameName: '🎧 聽 ➜ 🎤 說 ➜ 📖 讀 ➜ ✍️ 寫，最後看四個成績・第 2 次以後 10 題（錯的先出類似題）', note: '老師依課本第三、四課設計的練習。完整的句子和縮寫的句子都算對。', trail: ['✏️', '🧩', '🎧', '🪄', '✍️', '⭐'] },
   scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
 SENT.finish(__dirname);
