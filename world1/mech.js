@@ -37,7 +37,7 @@
   };
   /* 主角本人看得到嗎（變身以後藏起來，武器換到機甲手上）*/
   MP.hero = function (v) {
-    var me = this, h = me.h, r = h.rig, J = h.J; if (!r || me.hv === v && me.hr === r) return; me.hv = v; me.hr = r; r.O.forEach(function (o) { o.visible = !!v; }); r.tl.vis(!!v);
+    var me = this, h = me.h, r = h.rig, J = h.J; if (!r || me.hv === v && me.hr === r) return; me.hv = v; me.hr = r; if (v) { me.gw = me.aw = 0; if (me.gg) me.gg.visible = false; } r.O.forEach(function (o) { o.visible = !!v; }); r.tl.vis(!!v);
     if (v) { r.B.haR.add(J.sw); J.sw.position.set(-.082, -.030, .012); J.sw.rotation.set(90 * D, 0, 0); if (J.swL) { r.B.haL.add(J.swL); J.swL.position.set(.082, -.030, .012); J.swL.rotation.set(90 * D, 0, 0); } r.B.uchest.add(J.bk); J.bk.position.set(0, .02, -.11); J.bk.quaternion.identity(); }
     else { me.hd.R.add(J.sw); J.sw.position.set(0, 0, 0); J.sw.rotation.set(0, 0, 0); if (J.swL) { me.hd.L.add(J.swL); J.swL.position.set(0, 0, 0); J.swL.rotation.set(0, 0, 0); } me.pt.torso.add(J.bk); J.bk.position.set(0, .10, -.24); }
     h.swOn = -1; if (h.tr) h.tr.cut();
@@ -49,15 +49,16 @@
     /* 肩甲跟著手臂轉一半；裙甲：腿往前踢，前面那一片跟著掀起來；翅膀：飛的時候張開 */
     R.core.copy(R.torso); var w = h.w, s = 0, k, air = 0, fly = 0, run = 0, atk = 0; for (k in w) s += w[k]; for (k in w) { var a = w[k] / s; if (k === 'jump' || k === 'fall' || k === 'spin') air += a; if (k === 'glide' || k === 'hang' || k === 'swim') fly += a; if (k === 'run') run += a; if (k === 'dash' || k === 'slash') atk += a; } if (h.mfly) fly = 1;
     me.wo += (clamp(.12 + fly * .88 + air * .55 + atk * .7 + run * .12, 0, 1) - me.wo) * Math.min(1, dt * 7);
+    var pos = function () { X.hips.copy(L[0].position).sub(me.x0).multiplyScalar(me.ky).add(p0.hips); me.L.forEach(function (k) { var j = JN[k][0]; if (j) X[k].subVectors(p0[k], p0[j]).applyQuaternion(R[j]).add(X[j]); }); }; if (me.arms && me.wpn) { pos(); me.arms(dt, R, X, pos); }
     ['L', 'R'].forEach(function (s) {
       var g = s === 'L' ? 1 : -1, f; R['pd' + s].copy(R.torso).slerp(R['ua' + s], .46); q1.copy(R.hips).invert().multiply(R['ul' + s]); f = ss(-.10, .16, -2 * q1.x * (q1.w < 0 ? -1 : 1)); R['fs' + s].copy(R.hips).slerp(R['ul' + s], lerp(.08, .92, f)); R['bs' + s].copy(R.hips).slerp(R['ul' + s], lerp(.90, .10, f)); R['ss' + s].copy(R.hips).slerp(R['ul' + s], .38);
       var fp = Math.sin(h.t * (fly > .4 ? 4.2 : 2.2)) * (fly > .4 ? .10 : .03); e1.set(lerp(0, -.10, me.wo) + fp, -g * lerp(.42, 1.36, me.wo), g * lerp(0, -.10, me.wo), 'YXZ'); R['wu' + s].copy(R.torso).multiply(q2.setFromEuler(e1)); e1.set(lerp(0, .12, me.wo) - fp, -g * lerp(.30, .95, me.wo), 0, 'YXZ'); R['wd' + s].copy(R.torso).multiply(q2.setFromEuler(e1));
     });
-    X.hips.copy(L[0].position).sub(me.x0).multiplyScalar(me.ky).add(p0.hips); me.L.forEach(function (k) { var j = JN[k][0]; if (j) X[k].subVectors(p0[k], p0[j]).applyQuaternion(R[j]).add(X[j]); });
+    pos();
     /* 腳底貼地 */
     var lo = 9, gd = !(air > .4 || fly > .3 || h.st === 'dash' || h.st === 'hurt' || h.air || h.mfly); ['L', 'R'].forEach(function (s) { [[0, .20], [0, -.12]].forEach(function (z) { v1.set(z[0], -p0['ft' + s].y, z[1]).applyQuaternion(R['ft' + s]).add(X['ft' + s]); lo = Math.min(lo, v1.y); }); }); me.gr = (me.gr || 0) + ((gd ? clamp(-lo, -.20, .24) : 0) - (me.gr || 0)) * Math.min(1, dt * 22);
     /* 組合 ➜ 一片一片飛過來；變回來 ➜ 飛散 */
-    if (me.on) { me.a = Math.min(1.35, me.a + dt / 1.05); if (me.a >= .92 && me.hv !== 0) me.hero(0); if (me.a >= 1.2 && !me.done) { me.done = 1; if (me.cb) me.cb(); } } else { me.out = Math.max(0, me.out - dt); if (!me.out) { G.visible = false; return; } }
+    if (me.on) { me.a = Math.min(1.35, me.a + dt / 1.05); if (me.a >= .92 && me.hv !== 0) { me.hero(0); if (me.wpn === 'gun' && me.gun) me.gun(); } if (me.a >= 1.2 && !me.done) { me.done = 1; if (me.cb) me.cb(); } } else { me.out = Math.max(0, me.out - dt); if (!me.out) { G.visible = false; return; } }
     var b = h.root.scale.y || 1; me.L.forEach(function (k) {
       var o = me.pt[k], f = me.F[k], u = me.on ? clamp((me.a - f.t) / .46, 0, 1) : Math.pow(me.out / .55, 1.4), e = me.on ? 1 - Math.pow(1 - u, 2.6) : u; o.quaternion.copy(R[k]); o.position.copy(X[k]); o.position.y += me.gr; if (u >= 1) { if (!f.in && me.on) { f.in = 1; G.ht.value = Math.max(G.ht.value, .55); v1.copy(o.position).applyMatrix4(h.root.matrixWorld); h.e.sparks(v1, 7, 5, '#9fe6ff', .14 * b); } o.scale.setScalar(1); return; } f.in = 0;
       o.position.addScaledVector(f.d, f.s * (1 - e)); o.quaternion.slerp(f.r, 1 - e); o.scale.setScalar(me.on ? ss(0, .25, u) : .2 + .8 * u); if (me.on && u > .02 && Math.random() < dt * 40) { v1.copy(o.position).applyMatrix4(h.root.matrixWorld); h.e.p(v1.x, v1.y, v1.z, 0, 0, 0, .34, rnd(.12, .30) * b, lin('#7fdcff').multiplyScalar(1.4), 0, 0, 0); }
@@ -74,7 +75,7 @@
 
   /* ===== 遊戲裡：變身幾秒（跟「變巨人」一樣撞到小怪就打飛、不會受傷）===== */
   P.mech = function (sec, o) {
-    var g = this, h = g.hero, p = g.p; o = o || {}; g.gi = g.gin = sec; if (g.mcn) return; g.mcn = 1; h.big = h.big || 1; g.after(.35, function () { if (g.mcn) g.tw(h, 'big', BIG, .95, U.back); }); if (!g.cur || g.cur.done) g.tw(g.cam, 'D', 13, 1); g.tw(g.cam, 'ly', 2.6, 1); g.kick = Math.max(g.kick || 0, .5);
+    var g = this, h = g.hero, p = g.p; o = o || {}; g.gi = g.gin = sec; g.mcb = o.boss ? 1 : 0; if (g.mcn) return; g.mcn = 1; if (!h.mc) h.mc = new W.Mecha(h); h.mc.wpn = g.forceM || W.bag('mcw', ['gun', 'sword', 'gun']); h.big = h.big || 1; g.after(.35, function () { if (g.mcn) g.tw(h, 'big', BIG, .95, U.back); }); if (!g.cur || g.cur.done) g.tw(g.cam, 'D', 13, 1); if (!o.boss) g.tw(g.cam, 'ly', 2.6, 1); g.kick = Math.max(g.kick || 0, .5);
     W.fx(g.e, 'clock', { x: p.x, y: p.y + 1.6, z: -1.9, s: 9, d: 1.6, a: .55, rv: 2.2, ro: 8 }); g.e.ring({ x: p.x, y: p.y + .1, z: 0 }, 4, { c: '#9fe6ff', m: .8 });
     h.mecha(1, function () { if (!g.mcn) return; W.fx(g.e, 'star', { x: g.p.x, y: g.p.y + 2, z: 1, s: 13, d: .55, a: 1, rv: 1.4 }); g.e.ring({ x: g.p.x, y: g.p.y + .1, z: 0 }, 9, { c: '#bfeaff', m: .6 }); g.e.glows({ x: g.p.x, y: g.p.y + 1.8, z: .3 }, 40, 11, '#7fdcff', .4, 1); if (!g.cur || g.cur.done) g.e.shake = Math.max(g.e.shake || 0, .16); });
   };
