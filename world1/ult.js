@@ -26,7 +26,7 @@
     up: function (s, t, a) {
       var q = this, i, j, k, h = q.D / 3.78 / 2, A = V(), B = V(), C = V(), D = V(), N0 = V(), Y = V(0, 1, 0), p = q.pos, x; q.m.uniforms.uA.value = a; q.hd = q.pt(s, V());
       for (i = 0; i <= N; i++) {
-        x = s - (1 - i / N) * q.D; q.pt(x, A); q.pt(x + .18, B); q.pt(x - .18, C); B.sub(C).normalize(); D.copy(Y).addScaledVector(B, -Y.dot(B)); if (i === 0) N0.copy(D).normalize(); else { N0.addScaledVector(B, -N0.dot(B)).normalize(); if (D.lengthSq() > .02) N0.lerp(D.normalize(), .10).normalize(); }
+        x = s - (1 - i / N) * q.D; q.pt(x, A); q.pt(x + .18, B); q.pt(x - .18, C); B.sub(C).normalize(); D.copy(Y).addScaledVector(B, -Y.dot(B)); /* pl ＝ 在同一個平面上繞圈（變身成龍的時候），身體不會扭成一條帶子 */ if (q.pl) N0.set(-B.y, B.x, 0).normalize(); else if (i === 0) N0.copy(D).normalize(); else { N0.addScaledVector(B, -N0.dot(B)).normalize(); if (D.lengthSq() > .02) N0.lerp(D.normalize(), .10).normalize(); }
         A.addScaledVector(N0, Math.sin(x * .85 - t * 9) * .26 * (1 - i / N * .75)); for (j = 0; j <= M; j++) { k = i * (M + 1) + j; p[k * 3] = A.x + N0.x * h * (j / M * 2 - 1); p[k * 3 + 1] = A.y + N0.y * h * (j / M * 2 - 1); p[k * 3 + 2] = A.z + N0.z * h * (j / M * 2 - 1); q.len[k] = x; }
       }
       q.g.attributes.position.needsUpdate = q.g.attributes.aL.needsUpdate = true;
