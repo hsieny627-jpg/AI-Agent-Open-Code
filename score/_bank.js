@@ -277,6 +277,10 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
     [3, 4].forEach(g => Object.keys(H4).forEach(id => put('g' + g + 'gm_ph-h4' + (id === 'all' ? 'x' : id.replace(/^g/, '')), { name: '🔤 自然發音｜🎰 拼音拉霸機：' + (VN[id] || (id[1] === '3' ? '三' : '四') + '年級第 ' + id[2] + ' 課'), qs: H4[id].map(q => { const o = Object.assign({}, q); delete o.key; return o; }) }))); }
   /* 2026-11-13 第四十九次：🧩 音標 密碼 拼字（bksp）、🏁 CVC 單字 25 題 闖關（c25：第幾題 ＝ ITEMS，課本 字 ＝ ITEMS 長度 ＋ 課本 順序）*/
 })();
+/* 2026-12-25 第一百五十次：🎤 字母的聲音 錄音任務裡安靜聽的「👂 聽聲音選字母」（snd/，代號 snd-a ＝ Aa～Nn、snd-o ＝ Oo～Zz）：第幾題 ＝ snd/_data.js 的 Q（只可以接在後面）；錄音不算在成績裡 */
+(() => { const SD = require('../snd/_data.js'), B = l => l.toUpperCase() + l;
+  ['a', 'o'].forEach(k => [3, 4].forEach(g => put('g' + g + 'gm_snd-' + k, { name: '🎤 字母的聲音｜👂 聽聲音選字母 ' + SD.SETS[k].n, qs: SD.Q.map(q => { const au = '../phonics/au/' + SD.ABC.BY[q.L].au + '.mp3'; return { k: 'g', kn: '👂 聽聲音選字母', q: '🔊 聽聲音 ➜ 是哪一個字母？', o: q.o.map(B), h: '', ae: B(q.L), ag: [[B(q.L), '']], az: '', au, al: au, say: B(q.L) }; }) })));
+})();
 /* ⚔️ 左右 對戰（2026-11-14 第五十四次；⚡ 現場任務 set vs，平板 vs/index.html）：g年級gm_vs-q1；第幾題 ＝ vs/_data.js 的 BANK[年級]（只 可以 接 在 後面 加）
  *   每一題 的 選項 第 0 個 ＝ 正解（平板 記 的「選了 第幾個」＝ 這個 順序，畫面 上 的 位置 每次 洗牌 不影響）；語音 ＝ vs/_build.js 同 一份 查表 */
 (() => { const VD = require('../vs/_data.js'), fs2 = require('fs'), MAPS = ['midterm/audio/s', 'g3mid/audio', 'midterm/audio', 'sentences/audio', 'G3 - L1 + L2/audio'], AL = {};
