@@ -1,0 +1,4 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), fs = require('fs');
+(async () => { const b = await chromium.launch(), p = await b.newPage(); const f = fs.readFileSync('/home/user/AI-Agent-Open-Code/words/fonts/andika-700.woff2').toString('base64');
+  const r = await p.evaluate(async f => { const F = new FontFace('AK', 'url(data:font/woff2;base64,' + f + ')'); await F.load(); document.fonts.add(F); const o = {}; for (const c of 'WRLDNE') { const k = document.createElement('canvas'); k.width = 2600; k.height = 1900; const x = k.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 2600, 1900); x.fillStyle = '#fff'; x.font = '1600px AK'; x.textBaseline = 'alphabetic'; x.fillText(c, 300, 1500); o[c] = k.toDataURL('image/png'); } return o; }, f);
+  for (const c in r) fs.writeFileSync('g_' + c + '.png', Buffer.from(r[c].split(',')[1], 'base64')); await b.close(); })();
