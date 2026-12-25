@@ -1,7 +1,8 @@
 # world1/tools/paint_play.py — 主角腳邊的東西：花草、石頭、斷掉的石柱（卡片）＋懸崖的岩石、崖邊垂下來的草和藤
 #   全部從老師的圖切出來（platforms.png 的花草和岩石；第 1 關那張畫的石柱、欄杆、花叢），只有崖邊的草是用同一種筆觸補畫的
-#   python paint_play.py cards ➜ 切花草；cliff [a b f v l] ➜ 懸崖兩條岩石＋崖邊（一步 1 分鐘左右）；save ➜ env/z1p.webp（卡片）、env/z1c.webp（懸崖）＋ terr.js 的位置表 /*PLY*/…/*PLY*/
+#   python paint_play.py cards ➜ 切花草；cliff [a b p f v l] ➜ 懸崖兩條岩石 a、b ➜ p 把岩石中間的黑洞補起來 ➜ 崖邊的草 f、藤 v、垂下來的草 l（一步 1 分鐘左右）；save ➜ env/z1p.webp（卡片）、env/z1c.webp（懸崖）＋ terr.js 的位置表 /*PLY*/…/*PLY*/
 #   先跑 paint_plat.py key（去背）、paint_props.py z1 cut（從畫裡切石柱…）。記憶體 < 1.5 GB
+#   草地上站著的小花 f1～f6 ＝ 畫裡花叢的花頭縮小（save 的時候做；先看樣子 ＝ fl）
 import os, sys, json, numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from paint_plat import OUT as PL, BOX, E, pg, plant; from paint_style import up, ENV
 OUT = ENV + '/ply'; os.makedirs(OUT, exist_ok=True); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -131,11 +132,12 @@ LY0 = 88                                                                        
 CH = 1024; ROW = {'a': (0, 310), 'b': (0, 376), 'l': (28, 330)}                                          # 每一條留下哪幾列
 # 從老師的畫切下來的東西：[圖裡放大幾倍, 幾像素 ＝ 一公尺（原圖）, 踩在地上的那一列（從下面數、原圖像素）, 搖多少]
 PR = {'col': (.9, 282, 26, 0), 'col2': (.9, 293, 16, 0), 'bal': (.9, 297, 20, 0), 'arch': (.95, 170, 14, 0), 'arr': (1, 158, 12, 0), 'rockp': (.9, 284, 22, 0), 'rockq': (.88, 300, 14, 0), 'clump': (.74, 345, 26, .5), 'bushl': (.64, 390, 40, .55), 'bushr': (.64, 394, 36, .55), 'delp': (.72, 350, 14, .9)}
-def leafy(a, sides='lr', seed=3):
-    """左右切得直直的 ➜ 變成一片一片葉子的邊"""
-    R = np.random.RandomState(seed); h, w = a.shape[:2]; m = np.zeros((h + 160, w + 160), np.float32); m[80:80 + h, 80 + (36 if 'l' in sides else 0):80 + w - (36 if 'r' in sides else 0)] = 1
+def leafy(a, sides='lr', seed=3, bow=84):
+    """左右切得直直的 ➜ 中間鼓、上下往裡收，邊邊是一片一片葉子"""
+    R = np.random.RandomState(seed); h, w = a.shape[:2]; m = np.zeros((h + 160, w + 160), np.float32); e = lambda y: 36 + bow * abs(y / h - .52) ** 2.2 / .52 ** 2.2
+    for y in range(h): m[80 + y, 80 + int(e(y) if 'l' in sides else 0):80 + w - int(e(y) if 'r' in sides else 0)] = 1
     for sd in sides:
-        for _ in range(h // 4): f = leaf(R.uniform(26, 52), R.uniform(12, 22), (180 if sd == 'l' else 0) + R.uniform(-60, 60)); q = f.shape[0]; x = 80 + (36 + R.uniform(-6, 14) if sd == 'l' else w - 36 + R.uniform(-14, 6)); y = 80 + R.rand() * h; x, y = int(x - q // 2), int(y - q // 2); x, y = max(0, x), max(0, y); t = m[y:y + q, x:x + q]; t[:] = np.maximum(t, f[:t.shape[0], :t.shape[1]])
+        for _ in range(h // 4): f = leaf(R.uniform(26, 52), R.uniform(12, 22), (180 if sd == 'l' else 0) + R.uniform(-60, 60)); q = f.shape[0]; y = R.rand() * h; x = 80 + (e(y) + R.uniform(-6, 14) if sd == 'l' else w - e(y) + R.uniform(-14, 6)); y += 80; x, y = int(x - q // 2), int(y - q // 2); x, y = max(0, x), max(0, y); t = m[y:y + q, x:x + q]; t[:] = np.maximum(t, f[:t.shape[0], :t.shape[1]])
     a = a.copy(); a[..., 3] *= m[80:80 + h, 80:80 + w]; return a
 def lift(a, k):
     """太暗的地方提亮一點（帶一點綠），不會變成一團黑"""
@@ -208,6 +210,6 @@ def save():
 if __name__ == '__main__':
     what = sys.argv[1]
     if what == 'cards': cards()
-    if what == 'cliff': [cliff(k) for k in sys.argv[2:] or 'abfvl']
+    if what == 'cliff': [cliff(k) for k in sys.argv[2:] or 'abpfvl']
     if what == 'save': save()
     if what == 'fl': sheet([(k, lawnfl(k)) for k in FL], OUT + '/fl.jpg', bg=(122, 134, 66))
