@@ -262,19 +262,23 @@ KIND.room=function(c,cd,steps,twice){var B=el('div','rmb'),P=el('div','rmp rmL')
   c.again=function(n){readRow(c.r.en,c.r.v,[w],function(){T(n,300)})}};
 /* ── 整句縮寫：Where is he? ➜ Where’s he?（紅色的 i 飛走 ➜ 紅色的 ’ 掉下來 ➜ s 靠過去）── c.it ＝ [[完整的列, 縮寫的列],…] */
 KIND.cut=function(c,cd,steps,twice){var H=el('div','shl'),box=el('div','ser cutb');cd.appendChild(H);cd.appendChild(box);
-  var X=c.it.map(function(p){var a=paint(rowEl(p[0]),1),b=paint(rowEl(p[1]),1),r1=el('div','serow'),r2=el('div','serow'),q=el('span','seq','＝');r1.appendChild(el('span','seq',''));r1.appendChild(a);r2.appendChild(q);r2.appendChild(b);box.appendChild(r1);box.appendChild(r2);return {a:a,b:b,q:q,p:p}});
-  var mx=innerWidth-150,z0=1;X.forEach(function(x){[x.a,x.b].forEach(function(r){fitRow(r,mx);z0=Math.min(z0,parseFloat(r.style.zoom)||1)})});X.forEach(function(x){[x.a,x.b].forEach(function(r){r.style.zoom=z0<1?z0.toFixed(3):''})});
+  var X=c.it.map(function(p){var a=paint(rowEl(p[0]),1),b=paint(rowEl(p[1]),1),g=el('div','cutg'),r1=el('div','serow'),r2=el('div','serow'),q=el('span','seq','＝');r1.appendChild(el('span','seq',''));r1.appendChild(a);r2.appendChild(q);r2.appendChild(b);g.appendChild(r1);g.appendChild(r2);box.appendChild(g);return {a:a,b:b,q:q,p:p,g:g,k:1}});
+  /* 橫的螢幕：兩組左右並排，字大一點；直的：上下 */var mx=innerWidth>innerHeight&&X.length>1?Math.min(innerWidth,1560)/X.length-120:innerWidth-150,z0=1;X.forEach(function(x){[x.a,x.b].forEach(function(r){fitRow(r,mx);z0=Math.min(z0,parseFloat(r.style.zoom)||1)})});X.forEach(function(x){[x.a,x.b].forEach(function(r){r.style.zoom=z0<1?z0.toFixed(3):''})});
   function tell(t){H.innerHTML=tip(t);H.classList.add('on')}
-  X.forEach(function(x,k){var aw=wds(x.a),bw=wds(x.b),is=aw[1],ct=bw[1],iv=is.querySelector('.rv');
-    steps.push(function(n){H.classList.remove('on');popAll(aw,170,function(){readRow(x.p[0].en,x.p[0].v,wordsOf(x.a),function(){T(n,350)})})});
+  /* 正在演的那一組先放大到整個畫面（老師、教室後面都看得到），演完再縮回自己的位置，兩組一起看 */
+  function big(x){var g=x.g;g.style.transition='none';g.style.transform='';x.k=1;if(quick())return;var r=QR(g),z=zmOf(g),t0=QR(H).bottom+8,t1=$('#ani .ctl').getBoundingClientRect().top-12,k=Math.min((innerWidth-36)/r.width,(t1-t0)/r.height,2.4);if(k<1.12)return;
+    x.k=k;X.forEach(function(y){y.g.classList.toggle('dm',y!==x)});g.style.zIndex=3;g.style.transform='translate('+(innerWidth/2-r.left-r.width/2)/z+'px,'+((t0+t1)/2-r.top-r.height/2)/z+'px) scale('+k.toFixed(3)+')'}
+  function small(x,n){if(x.k===1){n();return}x.g.style.transition='transform .6s cubic-bezier(.4,0,.2,1)';x.g.style.transform='';x.k=1;T(function(){X.forEach(function(y){y.g.classList.remove('dm');y.g.style.zIndex=''});n()},650)}
+  X.forEach(function(x,k){var aw=wds(x.a),bw=wds(x.b),is=aw[1],ct=bw[1],iv=is.querySelector('.rv');if(!A.fast)x.g.classList.add('wt');
+    steps.push(function(n){H.classList.remove('on');big(x);x.g.classList.remove('wt');popAll(aw,170,function(){readRow(x.p[0].en,x.p[0].v,wordsOf(x.a),function(){T(n,350)})})});
     steps.push(function(n){tell('紅色的 [i] 不見了');if(!A.fast)glow(is.querySelector('.c1')||is,'glp',1200);T(function(){flyOff(iv);T(n,520)},1000)});
     steps.push(function(n){tell('放一個紅色的 [’]，後面的字母靠過去');bw.forEach(function(w){w.classList.add('in');w.style.transition='none'});
-      if(!quick()&&bw[0].animate){var o={duration:950/spd(),easing:'cubic-bezier(.3,.7,.3,1)'},fr=function(e,f,zz){var p=QR(f),q=QR(e);return 'translate('+(p.left-q.left)/zz+'px,'+(p.top-q.top)/zz+'px)'};
+      if(!quick()&&bw[0].animate){var o={duration:950/spd(),easing:'cubic-bezier(.3,.7,.3,1)'},fr=function(e,f,zz){var p=QR(f),q=QR(e);zz*=x.k;return 'translate('+(p.left-q.left)/zz+'px,'+(p.top-q.top)/zz+'px)'};
         [[bw[0],aw[0]],[bw[2],aw[2]],[bw[3],aw[3]]].forEach(function(m){if(m[0]&&m[1])m[0].animate([{transform:fr(m[0],m[1],zmOf(m[0])),opacity:.3},{transform:'none',opacity:1}],o)});
         var gs=ct.querySelectorAll('.gp'),ap=ct.querySelector('.gp.apo'),sg=gs[gs.length-1],as=is.querySelector('.gp:last-child');if(sg&&as)sg.animate([{transform:fr(sg,as,zmOf(sg)),opacity:.3},{transform:'none',opacity:1}],o);
         if(ap)ap.animate([{transform:'translateY(-2.2em) scale(3)',opacity:0},{transform:'translateY(-2.2em) scale(3)',opacity:0,offset:.42},{transform:'none',opacity:1}],{duration:1500/spd(),easing:'cubic-bezier(.5,0,.6,1)'});T(function(){burst(ap)},1450)}
       T(n,1900)});
-    steps.push(function(n){x.q.classList.add('in');readRow(x.p[1].en,x.p[1].v,wordsOf(x.b),function(){T(n,500)})})});
+    steps.push(function(n){x.q.classList.add('in');readRow(x.p[1].en,x.p[1].v,wordsOf(x.b),function(){T(function(){H.classList.remove('on');small(x,n)},500)})})});
   steps.push(function(n){H.classList.remove('on');T(n,100)});
   c.again=function(n){var L=[];X.forEach(function(x){L.push([x.p[0],x.a],[x.p[1],x.b])});var k=0;(function nx(){if(k>=L.length){T(n,300);return}var q=L[k++];readRow(q[0].en,q[0].v,wordsOf(q[1]),function(){T(nx,250)})})()}};
 /* 紅色的字母飛走（原來的位置留著，完整的句子還看得到）*/

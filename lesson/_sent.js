@@ -125,7 +125,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .rmw .rgl{position:absolute;transform:translate(-50%,-112%);font:900 clamp(24px,3.8vh,40px)/1.2 var(--zh);color:#04384A;background:#9BEBFF;border-radius:12px;padding:0 .5em .06em;white-space:nowrap}
 .rmh{margin-top:4px}
 /* 整句縮寫 */
-.cutb .serow{font-size:clamp(42px,8vh,100px)}.cutb .serow:nth-child(3){margin-top:1.4vh}.cutb{gap:.7vh}
+.ser.cutb{gap:clamp(12px,1.6vw,28px);align-items:stretch;margin:auto 0}.cutg{display:flex;flex-direction:column;align-items:flex-start;gap:2vh;background:#141E4A;border:3px solid #33458A;border-radius:26px;position:relative;padding:1.4vh clamp(12px,1.6vw,30px) 1.6vh clamp(4px,.6vw,12px)}.cutb .serow{font-size:clamp(42px,8vh,100px)}.cutg.wt,.cutg.dm{opacity:0}.cutg{transition:opacity .3s}@media(orientation:landscape){.ser.cutb{flex-direction:row}.cutb .serow{font-size:clamp(48px,min(11.5vh,6.2vw),128px)}}
 .cutf{position:fixed;z-index:73;pointer-events:none;font-family:var(--en);font-weight:700;line-height:1.12;color:#FF3B3B;text-shadow:0 0 .12em #fff,0 0 .4em #FF5C5C}
 /* 先問、再回答 */
 .qar.askb{gap:clamp(84px,15vh,180px)}.qar.askb .row{--fs:clamp(46px,9.4vh,118px)}.asklk .ln{stroke-width:7;fill:none;stroke-linecap:round}.asklk .ah2{stroke:none}
@@ -165,7 +165,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .pum b.qm{font-size:clamp(58px,8.6vh,94px);background:#FF9F2E;color:#14181F}.pum b i{font-style:normal;display:block}.pum b.lo i{transform:translateY(-.2em)}.pum b.hi i{transform:translateY(.24em)}
 .pum span{display:block;font:900 clamp(24px,3.2vh,34px)/1.3 var(--zh);color:#FFE38A;margin-top:4px}
 .put{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}.put .row{--fs:clamp(40px,8.4vh,96px)}.put em{font:900 clamp(20px,2.7vh,28px)/1.3 var(--zh);color:#CFE3FF;font-style:normal;text-align:center;opacity:0;transition:opacity .3s}.put em.on{opacity:1}
-.w .pmk{animation:spp .7s cubic-bezier(.2,.8,.3,1.5)}.w .pmk b{color:#FF8A80!important;text-shadow:0 0 .2em rgba(255,120,110,.9)}.kk .w.k-q .pmk b{color:#14181F!important;text-shadow:none}.w .pmh{visibility:hidden}
+.w .pmk{animation:spp .7s cubic-bezier(.2,.8,.3,1.5)}.w .gp.apo.pmk b{color:#FF4D4D!important}.w .pmk b{color:#FF8A80!important;text-shadow:0 0 .2em rgba(255,120,110,.9)}.kk .w.k-q .pmk b{color:#14181F!important;text-shadow:none}.w .pmh{visibility:hidden}
 @media(orientation:portrait){.pus{grid-template-columns:1fr;max-width:760px}}
 /* 檢查 */
 .ckr{display:flex;flex-direction:column;gap:1.4vh;align-items:flex-start;align-self:center}.ckr .row{--fs:clamp(44px,9vh,110px)}
