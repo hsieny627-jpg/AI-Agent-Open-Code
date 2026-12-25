@@ -11,6 +11,8 @@
   var A = null, AT = 0, AN = 0; W.root = '../../';
   W.unlock = function () { if (A) return; A = new Audio(); A.preload = 'auto'; A.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA='; var p = A.play(); if (p && p.catch) p.catch(function () { }); };
   W.say = function (u, cb, sec) { var id = ++AN, done = function () { if (id !== AN) return; AN++; clearTimeout(AT); if (cb) cb(); }; clearTimeout(AT); if (!u || !A || W.mute) { AT = setTimeout(done, W.mute || !A ? Math.min(900, (sec || 1) * 1000) : 50); return; } try { A.onended = done; A.onerror = done; A.src = W.root + u; var p = A.play(); if (p && p.catch) p.catch(function () { }); } catch (e) { } AT = setTimeout(done, ((sec || 2) + 1.6) * 1000); };
+  /* 暫停／繼續：聲音也停住 */
+  W.pause = function (v) { if (!A) return; try { if (v) { W.pzd = !A.paused && !A.ended; if (W.pzd) A.pause(); clearTimeout(AT); } else if (W.pzd) { W.pzd = 0; var p = A.play(); if (p && p.catch) p.catch(function () { }); } } catch (e) { } };
   W.hush = function () { AN++; clearTimeout(AT); if (A) try { A.pause(); } catch (e) { } };
 
   /* ===== 遊戲 ===== */
@@ -18,7 +20,7 @@
     var g = this; o = o || {}; g.o = o; g.host = host; W.style(); g.gl = el(host, 'w1gl'); g.ui = el(host, 'w1ui'); g.e = new E3.Eng(g.gl, { q: o.q, dpr: o.dpr, fd: .008, fog: '#a9cdf0' }); g.t = 0; g.ts = 1; g.tws = []; g.zone = 0; g.words = []; g.plates = []; g.coin = 0; g.got = []; g.in = { l: 0, r: 0, j: 0, jb: 0 }; g.D0 = 7.9; g.cam = { D: 7.9, h: 1.62, yaw: .16, lx: 2.3, ly: 1.52, fov: 46, x: 0, y: 0, vx: 0, k: 1, sp: 1 }; g.dead = 0; g.bot = o.bot || 0; g.stat = { ok: 0, miss: 0, first: 0, sen: [] };
     g.e.shadow(17, 0, 0, 1024); g.hero = new W.Hero(g.e, { who: o.who }); g.hero.onSword = function (a, b) { g.e.glows(a, 12, 3.4, g.hero.K.fx, .20, .40); g.e.ring(a, .85, { c: g.hero.K.fx, m: .24 }); g.e.light({ x: a.x, y: a.y, z: 1.4 }, g.hero.K.fx, 14, 8, .3); W.fx(g.e, 'star', { x: a.x, y: a.y, z: .2, s: 1.5, d: .30, rv: 2, a: .8 }); }; g.nova = new W.Nova(g.e); g.p = { x: 0, y: 0, vx: 0, vy: 0, dir: 1, on: 0, coy: 0, aj: 0, gl: 0, st: 'play', inv: 0, safe: [0, 0], lt: 0, idle: 0 };
     W.hud(g); g.coinM = null; g.last = 0;
-    g._raf = function (t) { if (g.dead) return; requestAnimationFrame(g._raf); if (g.hold) return; var ms = g.last ? t - g.last : 16; g.last = t; g.e.tune(ms); var dt = Math.min(.05, ms / 1000); g.step(dt); g.draw(dt); };
+    g._raf = function (t) { if (g.dead) return; requestAnimationFrame(g._raf); if (g.hold) return; var ms = g.last ? t - g.last : 16; g.last = t; g.e.tune(ms); var dt = Math.min(.05, ms / 1000) * (g.rate || 1); g.step(dt); g.draw(dt); };
   };
   var P = W.Game.prototype;
   P.start = function () { this.last = 0; requestAnimationFrame(this._raf); };
@@ -106,13 +108,13 @@
     var g = this; s.done = 1; g.words.slice().forEach(function (q) { g.e.glows({ x: q.x, y: q.y, z: 0 }, 5, 1.6, '#8fdcff', .25, .5); g.dropW(q); }); g.words = []; g.stat.ok++; if (!s.miss) g.stat.first++; g.stat.sen.push({ en: s.q.en, z: s.q.z, miss: s.miss, t: s.q.t }); g.nova.face('happy'); g.lit(s.q); g.after(.34, function () { W.say(s.q.a, function () { g.after(.5, function () { g.slotsOff(s); if (s.after) s.after(g, s); }); }, s.q.s); }); if (s.D) g.after(1.5, function () { g.tw(g.cam, 'D', g.D0, 1.3); }); if (s.onFull) s.onFull(g, s); g.e.pp.fl = Math.max(g.e.pp.fl, .22); g.ts = .28; g.tw(g, 'ts', 1, .24); g.e.shake(.16); W.fx(g.e, 'pillar', { x: g.p.x, y: g.p.y + 2.75, z: -.55, s: 6.4, d: 1.5, a: .95, g0: .9, g1: 1.02, hold: 1, ro: 9, dt: 1 }); g.hero.ckOn = 1; g.after(1.5, function () { g.hero.ckOn = 0; }); (g.dial = g.dial || new W.Dial(g)).go(g.p.x, g.p.y + 1.15, g.plates.filter(function (q) { return q.s === s; })); if (g.O.chime) g.O.chime(1.8);
   };
   /* 這一區的句子：從題庫拿，不重複 */
-  P.pick = function () { var g = this, b = W1BANK[g.o.g || 3][g.zone], u = g.used = g.used || {}, L; if (g.zone === 5) { g.b5 = g.b5 || b[Math.floor(Math.random() * b.length)]; g.i5 = g.i5 || 0; return g.b5[g.i5++ % g.b5.length]; } L = b.filter(function (q) { return !u[q.en]; }); if (!L.length) L = b; var q = L[Math.floor(Math.random() * L.length)]; u[q.en] = 1; return q; };
+  P.pick = function () { if (this.demoQ) return this.demoQ; var g = this, b = W1BANK[g.o.g || 3][g.zone], u = g.used = g.used || {}, L; if (g.zone === 5) { g.b5 = g.b5 || b[Math.floor(Math.random() * b.length)]; g.i5 = g.i5 || 0; return g.b5[g.i5++ % g.b5.length]; } L = b.filter(function (q) { return !u[q.en]; }); if (!L.length) L = b; var q = L[Math.floor(Math.random() * L.length)]; u[q.en] = 1; return q; };
 
   /* ===== 每一格 ===== */
   P.step = function (dt0) {
     var g = this, p = g.p, e = g.e, h = g.hero, dt = dt0; if (g.stop > 0) { g.stop -= dt0; dt = dt0 * .06; } dt *= g.ts; g.dt = dt; g.t += dt; if (g.lockT > 0) g.lockT -= dt; if (g.bot) W.bot(g, dt); g.tween(dt); g.plats.forEach(function (q) { q.up(dt); }); g.plates.forEach(function (q) { q.up(dt); }); if (g.dial) g.dial.up(dt); if (g.arcs) g.arcs.up(dt); if (g.mode) g.mode(dt); else g.move(dt);
-    /* 撞到字（跑過去、跳上去也算）*/
-    if (p.st === 'play' && g.cur) g.words.forEach(function (q) { if (q.on !== 1 || g.t < q.t0 + .5) return; var dx = q.x - p.x, dy = q.y - p.y - .95; if (dx * dx + dy * dy < 1.15) { if (g.good(q)) { q.on = 2; g.stop = .05; p.sl = p.slm = .36; g.hero.cn++; g.arc(q.x - p.dir * .7, q.y); if (!p.on) { p.vy = 7; p.aj = 1; } g.take(q); } else if (!(q.bt > g.t)) { q.bt = g.t + 1.2; g.bad(q); } } });
+    /* 撞到字（跑過去、跳上去也算；操作示範的時候只能用手指點）*/
+    if (p.st === 'play' && g.cur && !g.demoQ) g.words.forEach(function (q) { if (q.on !== 1 || g.t < q.t0 + .5) return; var dx = q.x - p.x, dy = q.y - p.y - .95; if (dx * dx + dy * dy < 1.15) { if (g.good(q)) { q.on = 2; g.stop = .05; p.sl = p.slm = .36; g.hero.cn++; g.arc(q.x - p.dir * .7, q.y); if (!p.on) { p.vy = 7; p.aj = 1; } g.take(q); } else if (!(q.bt > g.t)) { q.bt = g.t + 1.2; g.bad(q); } } });
     g.st.forEach(function (s) { if (!s.on && !s.done && p.x > s.x - (s.r || 5) && p.st === 'play') g.station(s); }); g.trig.forEach(function (q) { if (!q.on && p.x > q.x) { q.on = 1; q.f(g); } });
     var s = g.cur; if (s && !s.done && g.t - s.t0 > 9) s.hint = 1;
     g.coins.up(dt); g.foes.forEach(function (f) { f.up(dt); }); g.O.ups.forEach(function (f) { f(dt, g); }); if (g.gate) g.gate.up(dt); if (g.onTick) g.onTick(dt);
