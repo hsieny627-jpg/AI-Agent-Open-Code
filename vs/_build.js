@@ -41,7 +41,7 @@ const MEMLB = {};
   if (/_6$|^sg6$/.test(tk)) MEMLB['g' + g + 'gm_vs-' + tk] = { name: '⚔️ 左右 對戰｜' + G.nm, qs: qs.map((q, j) => require('./_more.js').bankQ(Object.assign({}, q, { h: [].concat(q.h || []) }), '⚔️ 左右 對戰｜' + G.nm)) };
   TLIST[g].push({ k: tk, nm: G.nm, sec: G.sec, n: qs.length }); }));
 /* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
-{ const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), (tp.pre || '') + 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0, tmin: tp.tmin || 0, seq: tp.seq || 0 }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
+{ const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), (tp.pre || '') + 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0, tmin: tp.tmin || 0, seq: tp.seq || 0, sq5: tp.sq5 || undefined }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
   /* 第七十次：新 主題（🎧 聽力、🔤 自然發音 新 考法）的 老師看板 題庫 ＝ score/_bank.js 讀 */
   fs.writeFileSync(path.join(__dirname, '_lbank.json'), JSON.stringify(Object.assign(MM.LB, MEMLB))); }
 /* 2026-12-25 第一百五十次：🏁 期末〔新版〕三、四年級各 5 個主題（f2a～f2e）。題庫加密，所以 vs/t/ 裡沒有檔（enc:1）；平板拿到鑰匙才解開 ➜ vs/f2vs.js 換成題目。題數 ＝ 量測 vs/_verify_f2.js 會核對 */
