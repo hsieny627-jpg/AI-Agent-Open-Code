@@ -169,7 +169,7 @@
   P.tun = function (k) {
     var g = this, p = g.p, c = g.cam, O = g.tn = g.tn || new Tun(g), s = W.bag('tn', TS), C = TC[s], t = 0, u = O.m.uniforms, side = RD[k] && RD[k].vw === 'side', r = g.rd, SEC = 1.75, fin = 0; if (g.O !== O) g.O.G.visible = false; g.O = O; O.G.visible = true; g.stageLit({ r: C[2] }); u.uQ.value.set(g.e.W / g.e.H, TS.indexOf(s), side ? .90 : .5, side ? .56 : .55); u.c1.value.copy(hx(C[0])); u.c2.value.copy(hx(C[1])); u.c3.value.copy(hx(C[2])); u.c4.value.copy(hx(C[3])); u.uF.value = 0;
     if (!r && k !== 'wing') { /* 沒有交通工具 ➜ 自己飛 */ } p.x = TX; p.y = TY; p.z = 0; p.vx = side ? 6 : 0; p.vy = side ? 0 : -4; p.dir = 1; p.look = side ? undefined : PI; g.hero.yaw = side ? .86 : PI; B.px = TX; B.py = TY; g.hero.jumpTo(); g.nova.x = TX - 1.4; g.nova.y = TY + 2.4; p.st = 'mode'; p.on = 0;
-    if (r) { r.G.rotation.set(0, side ? 0 : PI / 2, 0); r.G.scale.setScalar(1); }
+    if (r) { r.G.rotation.set(0, side ? 0 : PI / 2, 0); r.G.scale.setScalar(1); if (g.rideView) g.rideView(!side); }
     var cm = function () { var e = g.e, por = e.W / e.H < 1, D = (por ? 9.0 : 7.0) - (r ? 0 : 1.7), a = Math.sin(t * 1.6) * .10; if (side) e.look([TX + .4 + a, TY + 1.5, D + 1.4], [TX + .4, TY + 1.15, 0], 48, 1); else e.look([TX + a * 4, TY + (r ? 2.9 : 1.9) + Math.sin(t * 2.3) * .15, D], [TX + a, TY + 1.15, -5], 54, 1); g.e.pp.rad = Math.max(g.e.pp.rad, .02); }; c.fn = cm; g.e.C.init = 0; cm();
     g.mode = function (dt) {
       t += dt; u.uTm.value += dt * (1 + t * .9); u.uQ.value.x = g.e.W / g.e.H; u.uF.value = ss(SEC - .35, SEC + .35, t) * .9; var bx = TX + Math.sin(t * 2.2) * .5 + (side ? -1.2 : 0), by = TY + Math.sin(t * 3.1) * .22, i, a, q, col;

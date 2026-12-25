@@ -1,0 +1,83 @@
+# world1/_ride.py — 老師的交通工具（2026-12-25 訊息 49 新圖 09～14：魔毯、滑翔翼、飛板、重機、鯨魚、電梯）➜ 立體
+#   python world1/_ride.py 圖的資料夾（v_bike2.jpg v_board.jpg …）輸出資料夾 bike bikeb board boardb whale glide glideb lift rug
+#   單位 ＝ 公尺；車頭朝 +x（名字後面有 b ＝ 從背後看的那一個，背面朝鏡頭）；原點 ＝ 主角腳踩（坐、抓）的地方；座標 ＝ 圖縮成 2576 寬量的
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _weap as Q
+from _weap import *
+K = Q.K = 2688 / 2576
+def crp(f, x0, x1, y0, y1, flip=0): a = rd(f)[int(y0 * K):int(y1 * K), int(x0 * K):int(x1 * K)]; return (a[:, ::-1] if flip else a).copy()
+def cyan(h, s, v): return win(h, 2.70, 3.30, .22) * sm(.22, .42, s) * sm(150, 215, v)
+class Ride(Weap):
+    """a ＝ 圖；ox、oy ＝ 原點在圖的哪裡；S ＝ 一個座標單位幾公尺；z ＝ 貼圖縮放"""
+    def __init__(w, a, ox, oy, S, z, W=1024, H=1024, tol=16, m=None):
+        w.a = a; w.m = cut(a, tol) if m is None else m; w.S = S / K; w.cx, w.gy = ox * K, oy * K; w.z = z; w.M = Mesh(); w.M.part('body'); w.A = Atl(W, H); w.W, w.H = W, H; w.Z = np.zeros(w.m.shape, np.float32); w.sh = np.zeros(w.m.shape[0], np.float32); w.pts = []
+    def tex(w, m=None): w.f = fillup(w.a, cv2.erode(w.m if m is None else m, ell(5))); w.R = w.A.add(cv2.resize(w.f, None, fx=w.z, fy=w.z, interpolation=cv2.INTER_AREA))
+    def rel(w, m, grid=30, wall=2., mz=None, eps=1.6, d=30, two=1):  # 一塊有厚度的；mz ＝ 整塊往前（往 +z）移多少；two ＝ 前後都有
+        z0 = 0 if mz is None else mz * K; X0 = w.X; w.X = lambda x, y, z: X0(x, y, np.asarray(z) + z0)
+        try: return w.relief(m, grid, wall, d=d, eps=eps)
+        finally: w.X = X0
+    def polar(w, cx, cy, R, a0, per, sz):  # 圓的東西被擋住一部分：看得到的那一段轉一圈補滿
+        t = (np.arange(sz) + .5) / sz * 2 - 1; u, v = np.meshgrid(t, t); r = np.hypot(u, v) * R * 1.03; th = np.degrees(np.arctan2(v, u)); th = a0 + (th - a0) % per; return cv2.remap(cv2.GaussianBlur(w.a, (0, 0), .8), ((cx + r * np.cos(np.radians(th))) * K).astype(np.float32), ((cy + r * np.sin(np.radians(th))) * K).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    def wheel(w, name, cx, cy, R, L, T, n=44, hub=0):  # 會轉的輪子；L ＝ [(半徑, 厚的一半)…] 由裡到外
+        o = np.array([(cx * K - w.cx) * w.S, (w.gy - cy * K) * w.S, 0.]); w.M.part(name, tuple(o)); th = np.arange(n + 1) / n * 2 * np.pi; c, s = np.cos(th), np.sin(th); P = lambda r, z: np.stack([o[0] + c * r * K * w.S, o[1] - s * r * K * w.S, np.full(n + 1, z * K * w.S)], -1); U = lambda r: w.A.uv(T, .5 + c * r / R / 1.03 * .5, .5 + s * r / R / 1.03 * .5)
+        for sg in (1, -1): G = np.stack([P(r, z * sg) for r, z in L]); q = np.stack([U(r) for r, z in L]); w.M.grid(G, q[..., 0], q[..., 1], flip=sg > 0)
+        for (r, z), fl in ((L[0], True), (L[-1], False)): G = np.stack([P(r, z), P(r, -z)]); q = np.stack([U(r), U(r)]); w.M.grid(G, q[..., 0], q[..., 1], flip=fl)
+    def fin(w, name, glow=cyan, kb=1., steel=.25, tip=(0, 0), bs=(0, 0), crease=34, **hd): w.out(name, glow, kb, steel, tip, bs, crease, **hd)
+def el(cx, cy, rx, ry=None, n=36): t = np.arange(n) / n * 2 * np.pi; return [(cx + np.cos(q) * rx, cy + np.sin(q) * (ry or rx)) for q in t]
+def bike():
+    w = Ride(crp('v_bike2.jpg', 95, 1295, 385, 1115, 1), 455, 540, .00214, .62); m, a = w.m, w.a; h, s, v = hue(a); H_, W_ = m.shape; YY, XX = np.mgrid[0:H_, 0:W_]; XX, YY = XX / K, YY / K
+    # 輪子：圓圈裡面不是車身的地方拿掉
+    arm = w.reg([(172, 505), (205, 485), (300, 432), (345, 398), (420, 396), (470, 440), (470, 505), (400, 506), (250, 532), (180, 548), (165, 545)]); arm = np.maximum(arm, w.reg(el(192, 516, 60, 62))); chain = w.reg([(200, 572), (250, 574), (330, 556), (430, 524), (430, 512), (330, 544), (250, 560)]); rf = w.reg([(246, 312), (300, 332), (384, 386), (345, 402), (308, 424), (314, 382), (290, 350)])
+    ff = w.reg([(826, 462), (838, 425), (870, 385), (930, 344), (1000, 321), (1062, 330), (1104, 349), (1052, 362), (1016, 382), (1020, 440), (1031, 455), (1027, 498), (1015, 480), (1003, 455), (985, 420), (945, 356), (880, 400)]); fk = w.reg([(888, 316), (932, 322), (1036, 536), (1006, 552), (986, 552), (965, 470), (930, 400)]); bk = w.reg([(900, 455), (985, 462), (992, 552), (900, 552)]); hs = w.reg([(872, 340), (886, 340), (900, 400), (925, 455), (912, 460), (888, 410)])
+    rw, fw = np.hypot(XX - 189, YY - 516.5), np.hypot(XX - 1012, YY - 518); keep = np.maximum.reduce([arm, chain, rf, ff, fk, bk, hs]); hot = (cv2.GaussianBlur(cyan(h, s, v).astype(np.float32), (0, 0), 1.5) > .35)
+    body = m * (((rw > 192) & (fw > 190)) | (keep > 0)); body = body * (1 - (hot & ((rw < 192) | (fw < 192)) & (keep > 0) & (rf + ff < 1))); body = body * (1 - ((XX < 150) & (YY < 232) & (YY > 165) & hot)); body = cv2.morphologyEx(body.astype(np.uint8), cv2.MORPH_OPEN, ell(5)); n, lb, st, _ = cv2.connectedComponentsWithStats(body); body = np.isin(lb, [i for i in range(1, n) if st[i, 4] > 1200]).astype(np.uint8); w.m = body; w.tex(); R = lambda *P: w.reg(list(P))
+    # 厚度（照正面、背面兩張圖量的）
+    w.put(w.rnd(body, 74 * K, 91, 2.4), body); fair = R((640, 262), (740, 225), (830, 196), (905, 172), (900, 110), (880, 80), (800, 48), (838, 8), (965, 118), (1005, 172), (1034, 232), (1044, 278), (985, 282), (925, 312), (880, 362), (815, 420), (790, 520), (815, 616), (735, 616), (600, 590), (560, 560), (690, 490), (760, 440), (770, 340)); d = cv2.distanceTransform(fair, cv2.DIST_L2, 5); w.put(np.where(fair, (52 + 52 * np.clip(d / 60, 0, 1) ** .55 - 34 * np.clip((XX - 900) / 145, 0, 1)) * K, 0), fair)
+    tank = R((484, 206), (500, 170), (545, 128), (600, 110), (668, 112), (730, 128), (774, 152), (770, 204), (690, 236), (520, 250)); w.put(w.rnd(tank, 80 * K, 101, 2.2), tank); seat = R((98, 126), (180, 120), (268, 122), (304, 128), (312, 180), (380, 208), (480, 208), (514, 246), (500, 274), (340, 274), (300, 250), (228, 215), (165, 185), (125, 150)); w.put(w.rnd(seat, 58 * K, 71, 2.6), seat)
+    bl = R((346, 398), (480, 346), (690, 252), (796, 292), (660, 322), (432, 400)); w.put(np.maximum(w.Z, w.bev(bl, 96 * K, 10 * K)), bl); w.put(np.maximum(w.bev(arm * body, 68 * K, 9 * K), 52 * K * arm), arm * body); w.put(w.bev(chain * body, 74 * K, 5 * K), chain * body * (1 - arm)); w.disc(192, 516, 60, [(0, 82), (.30, 82), (.34, 74), (.90, 74), (1., 66)])
+    w.put(w.rnd(rf * body, 50 * K, 41), rf * body); w.put(w.rnd(ff * body, 56 * K, 41, 2.6), ff * body); w.put(w.rnd(fk * body, 72 * K, 31), fk * body); w.up(w.bev(bk * body, 62 * K, 8 * K), bk * body); ex = R((143, 192), (278, 238), (334, 284), (332, 314), (268, 300), (150, 262)); w.put(w.rnd(ex * body, 34 * K, 61) + 74 * K * (ex * body), ex * body)
+    cn = R((574, 344), (694, 350), (764, 370), (858, 374), (858, 400), (832, 418), (715, 418), (690, 402), (598, 396)); w.put(w.rnd(cn, 32 * K, 61) + 104 * K * cn, cn); gr = R((716, 162), (790, 108), (846, 122), (820, 160), (736, 182)); w.put(w.rnd(gr, 16 * K, 31) + 86 * K * gr, gr); w.disc(642, 480, 46, [(0, 96), (.35, 96), (.4, 90), (.95, 90), (1.05, 78)]); w.disc(866, 290, 28, [(0, 108), (1, 104)])
+    w.rel(body, 30, 3.)
+    # 兩邊的翅膀刀（往外往下斜）
+    e = w.M; q = lambda x, y, z: [(x * K - w.cx) * w.S, (w.gy - y * K) * w.S, z * K * w.S]
+    for sg in (1, -1):
+        for oy, fl in ((0, sg > 0), (5, sg < 0)): G = np.array([[q(690, 262 + oy, sg * 92), q(392, 382 + oy, sg * 84)], [q(610, 316 + oy, sg * 200), q(392, 398 + oy, sg * 190)], [q(470, 372 + oy, sg * 306), q(400, 400 + oy, sg * 302)]]); U = np.array([[w.uv(690 * K, 268 * K), w.uv(400 * K, 388 * K)], [w.uv(660 * K, 306 * K), w.uv(400 * K, 392 * K)], [w.uv(560 * K, 344 * K), w.uv(400 * K, 394 * K)]]); e.grid(G, U[..., 0], U[..., 1], flip=fl)
+    T = w.A.add(w.polar(189, 516.5, 189, 60, 180, 250)); L = [(106, 22), (112, 30), (120, 32), (136, 32), (141, 24), (146, 37), (158, 45), (174, 42), (184, 28), (188.5, 10)]
+    w.wheel('wr', 189, 516.5, 189, L, T); w.wheel('wf', 1012, 518, 189, L, T); w.fin('bike', cyan, 1.25, .5, (0, 0), (0, 0), 34, ex=[round(float(t), 3) for t in q(150, 226, 92)], cn=[round(float(t), 3) for t in q(858, 386, 118)])
+def bikeb():  # 從背後看的重機：一層一層，遠近照側面那一張量的（主角的腳 ＝ 0，車尾朝鏡頭）
+    w = Ride(crp('v_bike2.jpg', 1935, 2505, 385, 1115), 285, 540, .00214, .80); m, a = w.m, w.a; h, s, v = hue(a); H_, W_ = m.shape; YY, XX = np.mgrid[0:H_, 0:W_]; XX, YY = XX / K, YY / K; R = lambda *P: w.reg(list(P)); mir = lambda P: [(570 - x, y) for x, y in P]; two = lambda *P: np.maximum(w.reg(list(P)), w.reg(mir(P))); hot = cv2.GaussianBlur(cyan(h, s, v).astype(np.float32), (0, 0), 1.5) > .3
+    # 噴出來的火、輪子外面的光暈不要
+    fl = (((XX < 150) | (XX > 420)) & (YY > 384)) | ((np.abs(XX - 285) < 62) & (YY > 330) & (np.abs(XX - 286) > 47.5) & (YY > 636)); w.m = m = (m * (1 - fl)).astype(np.uint8); ty = R((239, 380), (242, 350), (262, 330), (310, 330), (330, 350), (333, 380), (333, 668), (318, 700), (300, 709), (272, 709), (254, 700), (239, 668)); w.tex(np.maximum(m, ty))
+    ex = two((172, 236), (180, 214), (205, 209), (228, 216), (235, 240), (234, 300), (226, 330), (190, 326), (176, 300)); fd = R((229, 345), (240, 322), (262, 312), (310, 312), (332, 322), (342, 345), (345, 420), (333, 420), (333, 380), (330, 350), (310, 330), (262, 330), (242, 350), (239, 380), (239, 420), (227, 420)); arm = two((180, 380), (212, 372), (232, 392), (237, 660), (230, 660), (176, 556), (186, 470)) * (1 - ty)
+    top = np.maximum(R((165, 40), (215, 0), (355, 0), (405, 40), (392, 100), (345, 118), (225, 118), (178, 100)), two((28, 134), (110, 96), (160, 98), (214, 90), (222, 128), (170, 158), (60, 186), (40, 180))); wing = two((0, 384), (0, 360), (166, 262), (170, 330), (150, 392), (90, 392), (92, 352)); seat = R((222, 142), (285, 132), (348, 142), (352, 200), (336, 212), (234, 212), (218, 200)); rest = m * (1 - np.maximum.reduce([ty, ex, fd, arm, top, wing, seat])); pg = rest * ((XX < 172) | (XX > 398)) * (YY > 490); rest = rest * (1 - pg)
+    def lay(q, z, mz, g=26, wall=3.): q = cv2.morphologyEx(q.astype(np.uint8), cv2.MORPH_OPEN, ell(3)); w.Z[:] = 0; w.put(z, q); w.pts = []; w.rel(q, g, wall, mz=mz)
+    lay(top, w.rnd(top, 26 * K, 41), -300); lay(wing, w.rnd(wing, 24 * K, 41), -40); lay(rest, w.rnd(rest, 70 * K, 121, 2.2), -60); lay(np.maximum(pg, cv2.dilate(pg, ell(5)) * m), w.rnd(m, 8 * K, 31), 0, 22); lay(seat, w.rnd(seat, 40 * K, 81), 60); lay(arm, w.rnd(arm, 20 * K, 41), 130); lay(ex, w.rnd(ex, 34 * K, 61), 190); lay(fd, w.rnd(fd, 14 * K, 21), 190)
+    u = np.clip(np.abs(XX - 286) / 47, 0, 1); lay(ty, np.where(ty > 0, (12 + 42 * np.sqrt(1 - u ** 2)) * K, 0).astype(np.float32), 250, 22); q = lambda x, y, z: [round(float((x * K - w.cx) * w.S), 3), round(float((w.gy - y * K) * w.S), 3), round(float(z * K * w.S), 3)]
+    w.fin('bikeb', cyan, 1.25, .5, ex=[q(205, 240, 226), q(365, 240, 226)], pod=[q(110, 366, 0), q(460, 366, 0)])
+def sub(w, name, piv, im, m, ox, oy, S, Zf, ax='z', z=.5, grid=24, wall=2.5, at=None, d=26, eps=1.5):  # 另外一張小圖做成一塊有厚度的零件；piv ＝ 圓心（公尺）；ax ＝ 它的軸往哪裡
+    w.M.part(name, piv) if name else None; R = w.A.add(cv2.resize(fillup(im, cv2.erode(m, ell(5))), None, fx=z, fy=z, interpolation=cv2.INTER_AREA), at=at); q = Ride.__new__(Ride); q.m, q.Z, q.pts, q.M, q.A, q.R = m, np.zeros(m.shape, np.float32), [], w.M, w.A, R; q.sh = np.zeros(m.shape[0], np.float32); q.S = S / K; q.cx, q.gy = ox * K, oy * K; o = np.asarray(piv, float)
+    def X(x, y, zz): u, v, t = (np.asarray(x) - q.cx) * q.S, (q.gy - np.asarray(y)) * q.S, np.asarray(zz) * q.S; return np.stack(np.broadcast_arrays(*{'z': (o[0] + u, o[1] + v, o[2] + t), 'x': (o[0] + t, o[1] + v, o[2] - u), 'y': (o[0] + u, o[1] + t, o[2] - v)}[ax]), -1)
+    q.X = X; q.reg = lambda *P: np.maximum.reduce([inpoly(np.asarray(p, float) * K, m.shape) for p in P]) * m; Zf(q); q.rel(m, grid, wall, d=d, eps=eps); return R
+def lathe_x(w, xs, rs, cy, cz, R, uvf, S, x0, n=20):  # 躺著的圓筒（軸 ＝ x）；uvf(x, k) ＝ 圖上哪裡（k ＝ -1～1）
+    th = np.arange(n + 1) / n * 2 * np.pi; G = np.stack([np.stack([np.full(n + 1, (x - x0) * S), cy + np.cos(th) * r_ * S, cz + np.sin(th) * r_ * S], -1) for x, r_ in zip(xs, rs)]); U = np.stack([uvf(x, np.cos(th) * .96) for x in xs]); w.M.grid(G, U[..., 0], U[..., 1], flip=False); return G
+def board():  # 星星飛板：板子照上面那一張、彎度照旁邊那一張，三個方向的齒輪環，兩個噴射引擎
+    S = .0031; a = crp('v_board.jpg', 85, 980, 500, 950, 1); w = Ride(a, 430, 227, S, .62, 1024, 1024); m0 = w.m; h_ = lambda x: np.interp(x, [0, 60, 130, 350, 560, 650, 760, 830, 880], [30, 13, 0, -4, -4, 0, 12, 28, 46]); dk = w.reg([(8, 162), (26, 135), (110, 115), (255, 99), (312, 112), (450, 115), (560, 110), (600, 95), (700, 97), (782, 122), (842, 172), (884, 227), (842, 283), (782, 333), (700, 358), (600, 358), (560, 345), (450, 339), (312, 343), (255, 355), (110, 339), (26, 321), (8, 296), (22, 270), (22, 186)])
+    w.m = dk; w.tex(dk); go = cv2.GaussianBlur(gold(w.f), (0, 0), 1.4); d = cv2.distanceTransform(dk, cv2.DIST_L2, 5); w.put((7 + 3.2 * go * np.clip(d / 6, 0, 1)) * K, dk); w.disc(655, 227, 60, [(0, 17), (.22, 16), (.28, 9), (.55, 9), (.6, 13), (.92, 13), (1.02, 10)]); X0 = w.X; w.X = lambda x, y, z: np.stack(np.broadcast_arrays((np.asarray(x) - w.cx) * w.S, np.asarray(z) * w.S + h_(np.asarray(x) / K) * S, (np.asarray(y) - w.gy) * w.S), -1); w.relief(dk, 34, 6.5 * K, d=32, eps=1.6)
+    # 板子下面的船身
+    b = crp('v_board.jpg', 1045, 1935, 620, 940, 1); bm = cut(b); hs = b[int(118 * K):int(178 * K), int(20 * K):int(850 * K)]; hm = bm[int(118 * K):int(178 * K), int(20 * K):int(850 * K)] * (hue(hs)[1] > .30); hm[:, :int(228 * K)] = 0; Rh = w.A.add(cv2.resize(fillup(hs, cv2.erode(hm.astype(np.uint8), ell(3))), (420, 40), interpolation=cv2.INTER_AREA)); xs = np.linspace(52, 800, 22); wd = np.interp(xs, [52, 110, 255, 310, 560, 600, 700, 780, 800], [92, 105, 118, 106, 104, 122, 122, 92, 80]); dp = np.interp(xs, [52, 140, 220, 640, 720, 800], [8, 40, 58, 58, 44, 10]); hh = h_(xs)
+    ring = np.array([(-1, 0), (-.94, -.42), (-.62, -1), (0, -1.08), (.62, -1), (.94, -.42), (1, 0)]); G = np.stack([np.stack([np.full(7, (x - 430) * S), (y - 6 + ring[:, 1] * q) * S, ring[:, 0] * z * S], -1) for x, y, z, q in zip(xs, hh, wd, dp)]); U = np.stack([w.A.uv(Rh, np.full(7, (x - 20) / 830), np.array([.05, .4, .85, .95, .85, .4, .05])) for x in xs]); w.M.grid(G, U[..., 0], U[..., 1], flip=False)
+    # 噴射引擎
+    e = a[int(14 * K):int(108 * K), int(50 * K):int(240 * K)]; em = m0[int(14 * K):int(108 * K), int(50 * K):int(240 * K)]; Re = w.A.add(cv2.resize(fillup(e, cv2.erode(em, ell(5))), (190, 94), interpolation=cv2.INTER_AREA)); X_ = np.array([57, 60, 68, 72, 94, 97, 101, 104, 122, 126, 160, 184, 188, 206, 226, 232]); r_ = np.array([18, 21, 22, 29, 31, 34, 34, 40, 41, 36, 36, 38, 42, 42, 38, 34.])
+    for sg in (1, -1):
+        cz, cy = sg * 167 * S, -62 * S; G = lathe_x(w, X_, r_, cy, cz, Re, lambda x, k: w.A.uv(Re, np.full(np.shape(k), (x - 50) / 190), (61 - 14 - k * 41) / 94), S, 430)
+        for i, (ux, uy), fl in ((0, (.055, .5), False), (-1, (.93, .5), True)): c = G[i].mean(0); n = G.shape[1]; w.M.tri(np.concatenate([G[i], c[None]]), np.repeat(w.A.uv(Re, [ux], [uy]), n + 1, 0), [[j, n, j + 1] if fl else [j, j + 1, n] for j in range(n - 1)])
+        P = lambda x, y, z: [(x - 430) * S, y * S, z * S * sg]; st = np.array([[P(138, -18, 98), P(176, -18, 98)], [P(138, -34, 98), P(176, -34, 98)], [P(144, -66, 142), P(170, -66, 142)], [P(144, -46, 142), P(170, -46, 142)], [P(138, -18, 98), P(176, -18, 98)]]); U = np.array([[w.A.uv(Re, .55, .3), w.A.uv(Re, .72, .3)]] * 5); w.M.grid(st, U[..., 0], U[..., 1], flip=sg > 0)
+    # 齒輪環（老師的三張圖三個方向都有）
+    bw = Ride(b, 442, 168, S, .5); g = np.clip(bw.polar(442, 168, 142, 30, 120, 300), 0, 255); k = 300 / (2 * 142 * 1.03); gm = cut(g); YY, XX = np.mgrid[0:300, 0:300]; rr = np.hypot(XX - 149.5, YY - 149.5) / k; gm = (gm * ((rr > 74) & (rr < 146))).astype(np.uint8); g2 = cv2.resize(g, None, fx=K / k, fy=K / k, interpolation=cv2.INTER_CUBIC); m2 = (cv2.resize(gm.astype(np.float32), None, fx=K / k, fy=K / k) > .5).astype(np.uint8); n2 = m2.shape[0] / K / 2; piv = (12 * S, -58 * S, 0.)
+    Zf = lambda q: q.put(q.rnd(q.m, 9 * K, 25, 2.4), q.m); R1 = sub(w, 'gz', piv, g2, m2, n2, n2, S * .98, Zf, 'z', .5, 30, 2.5); y_, h1 = w.A.y, w.A.h
+    for nm, ax, k_ in (('gx', 'x', .88), ('gy', 'y', .93)): q0 = w.A.add; w.A.add = lambda *a_, **kw: R1; sub(w, nm, piv, g2, m2, n2, n2, S * k_, Zf, ax, .5, 30, 2.5); w.A.add = q0
+    c = b[int(108 * K):int(228 * K), int(382 * K):int(502 * K)]; cm = inpoly(np.array(el(60, 60, 56)) * K, c.shape[:2]); sub(w, 'hub', piv, c, cm, 60, 60, S * .9, lambda q: (q.put(q.bev(q.m, 20 * K, 8 * K), q.m), q.disc(60, 60, 52, [(0, 30), (.22, 29), (.3, 20), (1, 20)])), 'z', .5, 30, 3)
+    w.fin('board', lambda h, s, v: win(h, 2.70, 3.30, .22) * sm(.25, .45, s) * sm(165, 225, v), 1.25, .3, ex=[round((57 - 430) * S, 3), round(-62 * S, 3), round(167 * S, 3)])
+if __name__ == '__main__':
+    for n in sys.argv[3:]: globals()[n]()

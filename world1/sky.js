@@ -111,7 +111,7 @@
     z = g.sky = { n: n, L: L, M: M, m: W.SKYM[M], t: 0, bx: X1, v: 0, vt: 9, tx: -2.8, ty: 0, bo: 0, q: o.n || 1, pan: 0, pt: 0, cz: 0, cx: 0, cy: 0, kf: 0, fx: q.u.uZ.value.w > 0 ? L.fo[0] : 1 - L.fo[0], fy: L.fo[1], rings: [], am: 0, k: k };
     g.trp = 0; p.st = 'play'; p.on = 0; p.vx = p.vy = 0; p.dir = 1; p.z = 0; p.sl = p.ju = 0; p.look = undefined; B.px = X1; B.py = Y1; g.hero.pit = g.hero.roll = 0; g.hero.big = 0; g.hero.yaw = .86; g.hero.air = 1; g.hero.jumpTo(); g.foes = []; g.coins = { up: NO }; g.H.pad.style.display = g.H.j.style.display = 'none';
     if (!g.rd && M !== 'eat' && (k === 'tower' || k === 'mirror' || k === 'door' || !k)) { /* 沒有交通工具 ➜ 長出翅膀 */ var w = W.bag('fw', Object.keys(W.FW), function (x) { return x !== g.wgk; }); g.hero.fly(w); g.wgk = w; }
-    z.m.go(g, z); g.title('奇幻聖地', L.n); g.e.C.init = 0; c.fn(0);
+    if (g.rideView) g.rideView(z.m.back); z.m.go(g, z); g.title('奇幻聖地', L.n); g.e.C.init = 0; c.fn(0);
   };
   P.skyOff = function () { var g = this, z = g.sky; if (!z) return; g.sky = null; if (z.m.end) z.m.end(g, z); if (g.skp) g.skp.G.visible = false; if (g.skS) { g.skS.G.visible = false; if (z.dy || g.dyn) { var d = g.dyn; if (d && d.parent === g.skS.G) { g.skS.G.remove(d); g.dyn = null; } } } g.cam.fn = null; g.hero.air = 0; g.hero.roll = 0; g.hero.big = 0; g.p.look = undefined; if (g.rd) { g.rd.G.rotation.order = 'XYZ'; } g.H.pad.style.display = g.H.j.style.display = ''; if (g._fh) { g._fh.parentNode && g._fh.parentNode.removeChild(g._fh); g._fh = null; } g.skpN = 1; };
 
@@ -128,9 +128,9 @@
   function pic(g, z, dt) { var q = g.skp, a = g.e.W / g.e.H, hv = .84, X = Math.max(.12, 2.3328 - hv * a) * .86, x = z.ctr ? z.ctr[0] : lerp(-X, X, z.pan), sx = clamp((g.p.x - z.bx) * .012, -.08, .08), sy = clamp((g.p.y - Y1) * .016, -.07, .09); z.sx = (z.sx || 0) + (sx - (z.sx || 0)) * Math.min(1, dt * 2); z.sy = (z.sy || 0) + (sy - (z.sy || 0)) * Math.min(1, dt * 2); q.view(x + z.sx, (z.ctr ? z.ctr[1] : 0) + z.sy, x * .72 + z.sx * 1.4, z.sy * .9, z.cz, hv); return x; }
   /* 主角跟著手指（或回到左邊）；交通工具在腳下 */
   function steer(g, z, dt, hx, hy, sp) {
-    var p = g.p, h = g.hero, f = 1 - Math.exp(-dt * (sp || 5)), x0 = p.x, y0 = p.y, r = g.rd; if (p.st === 'dash') { g.dashUp(dt); if (r) g.rideUp(dt, p.x, p.y - r.q.sy, 0, 0); return; }
+    var p = g.p, h = g.hero, f = 1 - Math.exp(-dt * (sp || 5)), x0 = p.x, y0 = p.y, r = g.rd; if (p.st === 'dash') { p.look = undefined; g.dashUp(dt); if (r) g.rideUp(dt, p.x, p.y - r.q.sy, 0, 0); return; }
     p.x += (hx - p.x) * f; p.y += (hy - p.y) * f; var vy = (p.y - y0) / Math.max(dt, .001), vx = (p.x - x0) / Math.max(dt, .001); z.ti = (z.ti || 0) + (clamp(vy * 3.2, -24, 24) - (z.ti || 0)) * Math.min(1, dt * 8); h.pit = -z.ti * (r ? .55 : 1); h.fl *= Math.pow(.001, dt); p.vx = z.v + vx; p.vy = vy; p.dir = 1;
-    p.sl = (p.sl || 0) - dt; if (r) { r.G.rotation.order = 'ZYX'; r.G.rotation.set(0, r.q.sd || 0, 0); g.rideUp(dt, p.x, p.y - r.q.sy, 0, p.sl <= 0); r.G.rotation.y = r.q.sd || 0; r.G.rotation.z += z.ti * .8 * PI / 180 + (z.rl || 0); } if (p.sl > 0) { h.sk = 1 - p.sl / p.slm; h.set(h.wk === 'bow' ? 'shoot' : 'slash'); } else if (!r) h.set('glide'); h.air = 1;
+    p.sl = (p.sl || 0) - dt; if (p.sl > 0) p.look = undefined; if (r) { r.G.rotation.order = 'ZYX'; r.G.rotation.set(0, r.q.sd || 0, 0); g.rideUp(dt, p.x - (p.sl <= 0 && r.q.sx || 0), p.y - r.q.sy, 0, p.sl <= 0); r.G.rotation.y = r.q.sd || 0; r.G.rotation.z += z.ti * .8 * PI / 180 + (z.rl || 0); } if (p.sl > 0) { h.sk = 1 - p.sl / p.slm; h.set(h.wk === 'bow' ? 'shoot' : 'slash'); } else if (!r) h.set('glide'); h.air = 1;
   }
   function amb(g, z, dt) { z.am -= dt * (z.L.am === 'cloud' ? 5 : 15) * (g.e.q > 1 ? 1 : .5); while (z.am < 0) { z.am += 1; AM[z.L.am || 'star'](g, z.bx, Y1, z.v); } }
   /* 出一題；字在主角右邊 */

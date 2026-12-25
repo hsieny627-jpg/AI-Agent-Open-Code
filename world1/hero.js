@@ -116,7 +116,7 @@
     me.kill = function () { h.e.S.remove(g); me.gs.forEach(function (o) { h.e.S.remove(o); }); };
   };
   /* ===== 主角 ===== st：idle run jump spin fall glide dash slash land ride win hurt；ph 跑步的一圈、sk 揮劍揮到哪裡 0～1、cn 第幾招 */
-  var BL = { idle: 0, run: 0, jump: 0, spin: 0, fall: 0, glide: 0, dash: 1, slash: 1, shoot: 1, land: 0, ride: 0, win: 1, hurt: 0 }, SPD = { dash: 30, slash: 34, shoot: 40, land: 24, spin: 22, hurt: 26 };
+  var BL = { idle: 0, run: 0, jump: 0, spin: 0, fall: 0, glide: 0, dash: 1, slash: 1, shoot: 1, land: 0, ride: 0, bike: 0, surf: 0, hang: 0, swim: 0, win: 1, hurt: 0 }, NG = { ride: 1, bike: 1, surf: 1, hang: 1, swim: 1 }, SPD = { dash: 30, slash: 34, shoot: 40, land: 24, spin: 22, hurt: 26 };
   W.Hero = function (e, o) {
     o = o || {}; var h = this; h.e = e; h.root = new T.Group(); e.S.add(h.root); h.x = h.y = h.z = 0; h.yaw = 1.25; h.ph = 0; h.rk = 1; h.sk = 1; h.cn = 0; h.t = 0; h.ts = 0; h.st = 'idle'; h.w = { idle: 1 }; h.tw = {}; h.sq = 0; h.roll = 0; h.pit = 0; h.look = 0; h.fl = 0; h.gr = 0; h.J = {}; h.fx = {}; h.bl = 0;
     h.who = W.WHO[o.who] ? o.who : 'b24'; h.K = W.WHO[h.who]; h.root.visible = false; h.tr = new Trail(e, h.K.fx, '#ffffff', 18); h.wear(h.who);
@@ -143,10 +143,14 @@
     slash: function (h, r, w) { var k = h.sk, n = h.mvN ? h.mvN() : h.cn % 4; if (n !== 1) return r.clip(n === 0 ? 's1' : n === 2 ? 's3' : 's4', k * 25, w); r.clip('s2', k < .16 ? lerp(5, 12, k / .16) : k < .5 ? lerp(12, 22, ss(.16, .5, k)) : lerp(22, 31, (k - .5) / .5), w); },
     land: function (h, r, w) { r.clip('jump', lerp(26.5, 34, clamp(h.ts / .32, 0, 1)), w); },
     ride: function (h, r, w) { r.clip('ride', 0, w); },
+    bike: function (h, r, w) { r.clip('bike', h.t * 24, w); },
+    surf: function (h, r, w) { r.clip('surf', h.t * 26, w); },
+    hang: function (h, r, w) { r.clip('hang', h.t * 24, w); },
+    swim: function (h, r, w) { r.clip('swim', h.t * 40, w); },
     win: function (h, r, w) { var f = h.ts * 30; r.clip('win', f < 78 ? f : 78 + 14 * (.5 - .5 * Math.cos((f - 78) * .05)), w); },
     hurt: function (h, r, w) { r.clip('hurt', 0, w); }
   };
-  var AX = { idle: { aL: 9, eL: 16 }, glide: {} }, MT = { glide: 1, ride: 1, win: 1, slash: 2, dash: 2, hurt: 3, spin: 3 };
+  var AX = { idle: { aL: 9, eL: 16 }, glide: {} }, MT = { glide: 1, ride: 1, bike: 1, surf: 1, hang: 1, swim: 0, win: 1, slash: 2, dash: 2, hurt: 3, spin: 3 };
   HP.up = function (dt, vx, vy) {
     var h = this, r = h.rig, w = h.w, s = 0, k, sp = SPD[h.st] || 13; vx = vx || 0; vy = vy || 0; h.t += dt; h.ts += dt; if (!(h.st in w)) w[h.st] = 0; for (k in w) { w[k] += ((k === h.st ? 1 : 0) - w[k]) * (1 - Math.exp(-dt * sp)); if (w[k] < .01 && k !== h.st) delete w[k]; else s += w[k]; }
     h.root.position.set(h.x, h.y, h.z); h.root.rotation.set(0, h.yaw, 0); var sq = h.sq; h.root.scale.set(1 + sq * .45, 1 - sq, 1 + sq * .45); if (h.big) h.root.scale.multiplyScalar(h.big); if (!r) { h.root.updateMatrixWorld(true); return; }
@@ -159,7 +163,7 @@
     var B = r.B, gd = !(up > .4 || gl > .4 || h.st === 'dash' || h.st === 'hurt' || h.st === 'ride' || h.air); h.root.updateMatrixWorld(true); var lo = 9; ['L', 'R'].forEach(function (q) { lo = Math.min(lo, v0.setFromMatrixPosition(B['ft' + q].matrixWorld).y - h.y - .122, v0.setFromMatrixPosition(B['to' + q].matrixWorld).y - h.y - .034); }); lo /= h.root.scale.y; var gt = gd ? (lo < 0 || id > .6 || h.st === 'land' ? -lo : 0) : 0; h.gr += (clamp(gt, -.12, .16) - h.gr) * Math.min(1, dt * 22); r.r.position.y = h.gr; h.root.updateMatrixWorld(true);
     h.bl = bl; if (h.st !== h.trS) { h.trS = h.st; h.tr.cut(); } h.tr.up(h.at('bs'), h.at('tip'), bl > .5 && (h.st === 'slash' || h.st === 'dash'), dt);
     r.mouth(h.mt !== undefined ? h.mt : h.st === 'slash' && h.sk > .62 ? 3 : MT[h.st] || 0, h.e.cam && h.e.cam[0] && h.e.cam[0].position); r.ht.value = (h.fl || 0) * (h.st === 'dash' ? .62 : 1); r.hc.value.lerp(h.st === 'dash' ? h.cB : h.cW, Math.min(1, dt * 30)); r.hair(dt, 0, 0); r.tl.up(dt, h.t, -vx, -vy); if (r.pt) r.pt.up(dt, h.t, h.wx || 0, h.wy || 0);
-    var on = bl > .3 ? 1 : 0, J = h.J; if (h.armUp && h.armUp(dt, on)) h.gls.up(dt, !on && h.st !== 'ride'); else { if (on !== h.swOn) { h.swOn = on; if (on) { J.sw.add(h.swd); h.sg = 0; if (h.onSword) h.onSword(h.gls.p, h.at('tip')); } } h.sg = clamp((h.sg || 0) + dt * (on ? 7.5 : -7), 0, 1); var sg = h.sg; h.swd.visible = sg > .02; h.swd.scale.set(sg, sg * (1 + .25 * Math.sin(sg * Math.PI)), sg); h.swd.g1.rotation.z += dt * (on ? 9 : 1.2); if (h.swd.pt.r2) { var ga = h.swd.g1.rotation.z * .55; h.swd.pt.r2.rotation.set(0, ga, 0); h.swd.pt.r3.rotation.set(ga * 1.4 + .6, 0, .5); } h.swd.bm.uniforms.uP.value = 1 + (1 - sg) * 2.5; h.gls.up(dt, !on && h.st !== 'ride'); }
+    var on = bl > .3 ? 1 : 0, J = h.J; if (h.armUp && h.armUp(dt, on)) h.gls.up(dt, !on && !NG[h.st]); else { if (on !== h.swOn) { h.swOn = on; if (on) { J.sw.add(h.swd); h.sg = 0; if (h.onSword) h.onSword(h.gls.p, h.at('tip')); } } h.sg = clamp((h.sg || 0) + dt * (on ? 7.5 : -7), 0, 1); var sg = h.sg; h.swd.visible = sg > .02; h.swd.scale.set(sg, sg * (1 + .25 * Math.sin(sg * Math.PI)), sg); h.swd.g1.rotation.z += dt * (on ? 9 : 1.2); if (h.swd.pt.r2) { var ga = h.swd.g1.rotation.z * .55; h.swd.pt.r2.rotation.set(0, ga, 0); h.swd.pt.r3.rotation.set(ga * 1.4 + .6, 0, .5); } h.swd.bm.uniforms.uP.value = 1 + (1 - sg) * 2.5; h.gls.up(dt, !on && !NG[h.st]); }
     var wg = clamp(gl + (h.w.win || 0) / s * .9, 0, 1); h.wo = (h.wo || 0) + (wg - (h.wo || 0)) * Math.min(1, dt * (wg > (h.wo || 0) ? 13 : 9)); h.wings.up(dt, h.wo, Math.sin(h.t * (gl > .4 ? 3.1 : 2.3)) * (gl > .4 ? .16 : .05) - up * .12, .75 + h.wo * .8 + gl * .5);
     h.gho.up(dt, h.gOn || h.st === 'dash' || (h.st === 'slash' && h.sk < .45)); h.ck.up(dt, h.st === 'slash' || h.st === 'dash' || h.st === 'win' || h.ckOn, h.x, h.y + 1.05 * (h.big || 1), h.z, h.big || 1);
   };
