@@ -33,8 +33,8 @@
     foes: [['bug', 56, 51, 60, 0, 1.3], ['bug', 113, 107, 117, 0, 1.6], ['fly', 128, 124, 134, 5.4, 1.4], ['bug', 180, 175, 187, 0, 1.8]],
     gate: 197,
     sta: [
-      { x: 76.5, c: 77.5, gap: [82.6, 100.4, 1.75, 1.75], y: 2.35, D: 12.6, r: 3, first: 1, after: function (g) { g.tell('go'); g.tw(W.B, 'ring', -.030, 4.5); } },
-      { x: 140, c: 141, gap: [146.6, 165.4, 2.55, 2.55], y: 2.35, D: 12.6, r: 3, onStart: function (g) { g.tw(W.B, 'ring', 0, 2.5); }, after: function (g) { g.tell('wow'); g.tw(W.B, 'tw', .034, 4); } }
+      { x: 76.5, c: 77.5, gap: [82.6, 100.4, 1.75, 1.75], y: 2.35, D: 11.2, r: 3, first: 1, after: function (g) { g.tell('go'); g.tw(W.B, 'ring', -.030, 4.5); } },
+      { x: 140, c: 141, gap: [146.6, 165.4, 2.55, 2.55], y: 2.35, D: 11.2, r: 3, onStart: function (g) { g.tw(W.B, 'ring', 0, 2.5); }, after: function (g) { g.tell('wow'); g.tw(W.B, 'tw', .034, 4); } }
     ],
     trig: [[46, function (g) { g.tell('follow'); }], [105, function (g) { g.tell('watch'); }], [178, function (g) { g.tw(W.B, 'tw', 0, 3); }]]
   };

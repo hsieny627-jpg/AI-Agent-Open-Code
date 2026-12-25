@@ -88,7 +88,7 @@
     if (s.D) g.tw(g.cam, 'D', s.D, .9); if (s.onStart) s.onStart(g, s);
   };
   /* 字排在站的四周：兩排或三排，不會疊在一起 */
-  P.spread = function (s, L) { var c = s.c, W0 = s.w || 12.6, rows = L.length > 6 ? 3 : 2, R = [], i, y0 = s.y || 2.6, out = [], per = Math.ceil(L.length / rows); for (i = 0; i < L.length; i++) { var r = Math.floor(i / per), k = i % per, m = Math.min(per, L.length - r * per); out.push([c - W0 / 2 + W0 * (k + .5 + (r % 2 ? .22 : -.08)) / m + rnd(-.25, .25), (s.by === undefined ? this.O.top(s.x) : s.by) + y0 + r * 1.95 + rnd(-.2, .2)]); } return out; };
+  P.spread = function (s, L) { var c = s.c, W0 = s.w || 11.4, rows = L.length > 6 ? 3 : 2, R = [], i, y0 = s.y || 2.6, out = [], per = Math.ceil(L.length / rows); for (i = 0; i < L.length; i++) { var r = Math.floor(i / per), k = i % per, m = Math.min(per, L.length - r * per); out.push([c - W0 / 2 + W0 * (k + .5 + (r % 2 ? .22 : -.08)) / m + rnd(-.25, .25), (s.by === undefined ? this.O.top(s.x) : s.by) + y0 + r * 1.95 + rnd(-.2, .2)]); } return out; };
   P.addW = function (w, i, x, y, dl) { var g = this, d = el(g.ui, 'wd en' + (/^[.?]$/.test(w) ? ' pn' : ''), '<b>' + esc(w) + '</b>'), q = { w: w, i: i, hx: x, hy: y, x: x, y: y, el: d, t0: g.t + (dl || 0), ph: rnd(0, 6), on: 1, sh: 0 }; q.m = new W.Orb(g, q); d.addEventListener('pointerdown', function (ev) { ev.preventDefault(); ev.stopPropagation(); W.unlock(); g.tap(q); }); g.words.push(q); return q; };
   P.dropW = function (q) { q.on = 0; if (q.el.parentNode) q.el.parentNode.removeChild(q.el); q.m.kill(); };
   P.need = function () { var s = this.cur; return s && s.q ? s.i : -1; };
