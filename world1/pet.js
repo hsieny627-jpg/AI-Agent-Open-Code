@@ -53,7 +53,7 @@
       if (Math.abs(tx - q.x) > 15 || Math.abs(p.y - q.y) > 16) { q.x = tx; q.y = p.y + (K.up || 0); q.vx = 0; g.e.glows({ x: q.x, y: q.y + .7, z: q.z + .3 }, 12, 3.5, K.c[0], .28, .6); }
       q.vx += ((tx - q.x) * 34 - (q.vx - (still || g._menu ? 0 : p.vx || 0)) * 10.5) * dt; q.vx = clamp(q.vx, -28, 28); q.x += q.vx * dt;
       gd = g._menu ? { y: p.y } : g.ground(q.x, Math.max(q.y, p.y) + .4, .5); fly = !!K.up || !gd || gd.y < p.y - 1.5 || (!p.on && p.y > gd.y + 1.1); q.fl = fly;
-      ty = K.up ? p.y + (g._menu ? .60 : K.up) + .16 * sin(q.t * 2.1) : fly ? p.y + .12 + .12 * sin(q.t * 2.4) : gd.y; q.y += (ty - q.y) * Math.min(1, dt * (gd && q.y < gd.y && p.y > gd.y - .3 ? 26 : fly ? 6.5 : 15)); q.gr += ((fly ? 0 : 1) - q.gr) * Math.min(1, dt * 7);
+      ty = K.up ? p.y + (g._menu ? .60 : K.up) + .16 * sin(q.t * 2.1) : fly ? p.y + .12 + .12 * sin(q.t * 2.4) : gd.y; if (fly && !p.on && !g._menu) q.y += clamp(p.vy || 0, -14, 22) * .86 * dt; q.y += (ty - q.y) * Math.min(1, dt * (gd && q.y < gd.y && p.y > gd.y - .3 ? 26 : fly ? 6.5 : 15)); q.gr += ((fly ? 0 : 1) - q.gr) * Math.min(1, dt * 7);
       q.z += ((g._menu ? (g.e.W / g.e.H < 1.1 ? -1.15 : -.35) : K.z - (quiz ? .25 : 0)) - q.z) * Math.min(1, dt * 4); w = Math.abs(q.vx) > 1.6 ? (q.vx > 0 ? 1 : -1) : d; w = w > 0 ? -.30 : -(PI - .30); if (g._menu) w = K.up ? -.50 : -.60; q.yw += (w - q.yw) * Math.min(1, dt * 8);
     }
     /* 身體怎麼動 */
