@@ -8,12 +8,13 @@
 </style></head><body><div id="w"></div><div id="ld"><span>擂台準備中…</span><i><u></u></i></div>
 <script src="../../vs/a3/three.min.js"></script><script src="../../world1/bend.js"></script><script src="../../vs/a3/eng.js"></script>
 <script src="../../world1/deck.js"></script><script src="../../world1/bank.js"></script><script src="../../world1/terr.js"></script><script src="../../world1/zones.js"></script><script src="../../world1/rig.js"></script><script src="../../world1/fx.js"></script><script src="../../world1/hero.js"></script><script src="../../world1/play.js"></script><script src="../../world1/actors.js"></script><script src="../../world1/ui.js"></script><script src="../../world1/flow.js"></script><script src="../../world1/how.js"></script><script src="../../world1/quest.js"></script><script src="../../world1/end.js"></script><script src="../../world1/wonder.js"></script><script src="../../world1/ult.js"></script><script src="../../world1/ult2.js"></script><script src="../../world1/gear.js"></script><script src="../../world1/vault.js"></script><script src="../../world1/trip.js"></script><script src="../../world1/ride.js"></script><script src="../../world1/ride2.js"></script><script src="../../world1/mech.js"></script><script src="../../world1/gun.js"></script>
-<script src="../../world1/stage.js"></script><script src="../../world1/duel.js"></script><script src="../../world1/foes.js"></script><script src="../../world1/super.js"></script>
+<script src="../../world1/pet.js"></script>
+<script src="../../world1/stage.js"></script><script src="../../world1/duel.js"></script><script src="../../world1/foes.js"></script><script src="../../world1/super.js"></script><script src="../../world1/moves.js"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search),W=W1,b=document.querySelector('#ld u'),ld=document.getElementById('ld'),D,k=0;E3.base('../../vs/a3/');
   function go(){
-    D=window.D=new W.Duel(document.getElementById('w'),{g:+q.get('g')||3,who:q.get('who')||'b24',q:+q.get('q')||0,dpr:+q.get('dpr')||0,stage:+q.get('st')||0,foe:q.get('foe')||'',ult:q.get('ult')||'',q0:q.get('q0')||'',mv:q.get('mv')||''});D.bot=+q.get('bot')||0;b.style.width='40%';
+    D=window.D=new W.Duel(document.getElementById('w'),{g:+q.get('g')||3,who:q.get('who')||'b24',q:+q.get('q')||0,dpr:+q.get('dpr')||0,stage:+q.get('st')||0,foe:q.get('foe')||'',ult:q.get('ult')||'',q0:q.get('q0')||'',mv:q.get('mv')||'',wp:q.get('wp')||'',pet:q.get('pet')||''});D.bot=+q.get('bot')||0;b.style.width='40%';
     var n=0,t=setInterval(function(){n++;var p=E3.pend();b.style.width=Math.min(96,40+n*3)+'%';if(D.moOK&&D.A.b.ready()&&p===0&&n>2){clearInterval(t);b.style.width='100%';D.A.idle(0);D.A.up(.001);D.next();var w=setInterval(function(){if(!D.B||D.mode==='load')return;clearInterval(w);window.ready=1;if(!q.get('man'))D.start();ld.style.opacity=0;setTimeout(function(){ld.style.display='none'},520);},40);}},100);
   }
   var f=document.fonts&&document.fonts.load?document.fonts.load('700 40px Andika','Aa'):Promise.resolve(),once=function(){if(k)return;k=1;setTimeout(go,30)};f.then(once,once);setTimeout(once,2500);
