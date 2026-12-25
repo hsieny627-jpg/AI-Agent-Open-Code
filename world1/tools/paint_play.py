@@ -1,6 +1,7 @@
 # world1/tools/paint_play.py — 主角腳邊的東西：花草、石頭、斷掉的石柱（卡片）＋懸崖的岩石、崖邊垂下來的草和藤
 #   全部從老師的圖切出來（platforms.png 的花草和岩石；第 1 關那張畫的石柱、欄杆、花叢），只有崖邊的草是用同一種筆觸補畫的
 #   python paint_play.py cards ➜ 切花草；cliff [a b p f v l] ➜ 懸崖兩條岩石 a、b ➜ p 把岩石中間的黑洞補起來 ➜ 崖邊的草 f、藤 v、垂下來的草 l（一步 1 分鐘左右）；save ➜ env/z1p.webp（卡片）、env/z1c.webp（懸崖）＋ terr.js 的位置表 /*PLY*/…/*PLY*/
+#   bush ➜ 花叢修形狀（26 秒、1.1 GB；一定要在 save 之前跑一次，不然花叢是切壞的樣子）
 #   先跑 paint_plat.py key（去背）、paint_props.py z1 cut（從畫裡切石柱…）。記憶體 < 1.5 GB
 #   草地上站著的小花 f1～f6 ＝ 畫裡花叢的花頭縮小（save 的時候做；先看樣子 ＝ fl）
 import os, sys, json, numpy as np, cv2
