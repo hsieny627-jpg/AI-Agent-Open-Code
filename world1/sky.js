@@ -26,9 +26,18 @@
     stage2: { n: '雷光峽谷', fo: [.62, .55], li: ['#ffe8d0', 2.7, '#e0a890', '#6a2c1c', 1.05, '#8fd4ff'], ef: 0, am: 'ember', ir: 'gold' },
     stage3: { n: '黃金草原', fo: [.60, .55], li: ['#fff2cc', 2.9, '#ffe2a0', '#7c6420', 1.10, '#fff0b0'], ef: 0, am: 'poll', ir: 'gold' },
     stage4: { n: '星空水晶島', fo: [.60, .58], li: ['#e6ecff', 2.5, '#8c9cf0', '#1c2060', 1.05, '#8fe8ff'], ef: 3, am: 'star', ir: 'violet' },
-    stage5: { n: '風暴鐘城', fo: [.60, .58], li: ['#e8f0ff', 2.5, '#90a4c8', '#24304c', 1.0, '#9fd8ff'], ef: 0, am: 'cloud', ir: 'blue' }
+    stage5: { n: '風暴鐘城', fo: [.60, .58], li: ['#e8f0ff', 2.5, '#90a4c8', '#24304c', 1.0, '#9fd8ff'], ef: 0, am: 'cloud', ir: 'blue' },
+    /* 老師 2026-12-26 訊息 50 的新圖（15～20）*/
+    cast: { n: '夕陽城堡', fo: [.36, .66], li: ['#ffdcae', 2.8, '#c9a08c', '#3c2a24', 1.05, '#ffb45a'], ef: 0, am: 'poll', ir: 'gold' },
+    stad: { n: '天空體育場', fo: [.50, .38], li: ['#e6f0ff', 2.6, '#7fa4f0', '#18245c', 1.05, '#7ff0ff'], ef: 4, am: 'lane', ir: 'blue' },
+    moon: { n: '月光神殿', fo: [.65, .72], li: ['#dfe8ff', 2.5, '#7c92cc', '#1a2140', 1.05, '#ffb46a'], ef: 0, am: 'leaf', ir: 'blue' },
+    moon2: { n: '楓月山城', fo: [.64, .62], li: ['#dfe8ff', 2.5, '#7c92cc', '#1a2140', 1.05, '#ffb46a'], ef: 0, am: 'leaf', ir: 'rose' },
+    colo: { n: '太空競技場', fo: [.50, .48], li: ['#fff6e6', 2.9, '#9fb4f0', '#3c3a5c', 1.10, '#ffd97a'], ef: 0, am: 'star', ir: 'white' },
+    base: { n: '機甲基地', fo: [.50, .58], li: ['#ffe8c8', 2.6, '#7890a8', '#2a2420', 1.0, '#ffd08a'], ef: 0, am: 'spark', ir: 'gold' },
+    sanc: { n: '光之聖殿', fo: [.565, .45], li: ['#fff2cc', 2.8, '#cfd8b0', '#4c5c3c', 1.08, '#fff0b0'], ef: 7, am: 'poll', ir: 'gold' },
+    ice: { n: '寒冰地宮', fo: [.60, .55], li: ['#dff2ff', 2.4, '#7fb4dc', '#12304c', 1.0, '#8fe8ff'], ef: 0, am: 'snow', ir: 'ice' }
   };
-  var LIST = W.SKYL = ['sea', 'neon', 'crys', 'cloud', 'gala', 'volc', 'gard', 'auro', 'crys3', 'volc2', 'stage2', 'stage3', 'stage4', 'stage5'];
+  var LIST = W.SKYL = ['sea', 'neon', 'crys', 'cloud', 'gala', 'volc', 'gard', 'auro', 'crys3', 'volc2', 'stage2', 'stage3', 'stage4', 'stage5', 'cast', 'stad', 'moon', 'moon2', 'colo', 'base', 'sanc'];   /* ice ＝ 地宮用 */
   /* 天色：[紅, 綠, 藍, 多濃]；同一張畫每一次看起來不一樣 */
   var TONE = { a: [1, 1, 1, 0], gold: [1.16, 1.02, .78, .75], night: [.62, .72, 1.12, .70], rose: [1.12, .88, 1.06, .75], jade: [.82, 1.08, 1.0, .75] };
 
@@ -84,6 +93,8 @@
     star: function (g, x, y, v) { g.e.p(x + 11, y + rnd(-4, 5.4), rnd(-9, 0), -rnd(5, 15) - v, 0, 0, 1.6, rnd(.08, .30), lin(pick(['#bfeaff', '#ffffff', '#ffd97a', '#c9a0ff'])).multiplyScalar(1.5), pick([0, 3, 3]), 0, 0); },
     ember: function (g, x, y, v) { g.e.p(x + rnd(-6, 9), y - 4.4, rnd(-5, 1.6), rnd(-1.4, .4) - v * .15, rnd(1.6, 4.2), 0, rnd(1.4, 2.4), rnd(.08, .24), lin(pick(['#ff8a2a', '#ffc24a', '#ff5a2a'])).multiplyScalar(1.8), 4, -.2, .2); },
     poll: function (g, x, y, v) { g.e.p(x + rnd(-6, 9), y + rnd(-4, 4), rnd(-4, 1.6), rnd(-.8, .2) - v * .2, rnd(-.1, .7), 0, rnd(1.8, 3), rnd(.10, .30), lin(pick(['#fff3b0', '#ffe27a', '#d8ffb0'])).multiplyScalar(1.1), pick([0, 0, 3]), 0, .1); },
+    leaf: function (g, x, y, v) { g.e.p(x + rnd(-5, 11), y + 5.4, rnd(-5, 2), -rnd(.8, 2.6) - v * .25, -rnd(.8, 1.9), 0, 3.8, rnd(.12, .30), lin(pick(['#e23a22', '#ff7a2e', '#c4261c'])).multiplyScalar(1.15), 5, 0, 0); if (Math.random() < .25) g.e.p(x + rnd(-6, 9), y + rnd(-4, 3), rnd(-4, 1), -.4 - v * .2, rnd(.1, .5), 0, 2.4, rnd(.12, .26), lin('#ffc06a').multiplyScalar(1.2), 0, 0, 0); },
+    spark: function (g, x, y, v) { g.e.p(x + rnd(-6, 10), y + rnd(1, 5.4), rnd(-6, 0), rnd(-1.6, .6) - v * .2, -rnd(.6, 2.4), 0, rnd(.8, 1.5), rnd(.06, .16), lin(pick(['#ffd08a', '#fff3cc', '#7fe8ff'])).multiplyScalar(1.7), 1, 3, .3); },
     snow: function (g, x, y, v) { g.e.p(x + rnd(-5, 11), y + 5.6, rnd(-5, 2), -rnd(.6, 2) - v * .2, -rnd(1, 2.4), 0, 3.6, rnd(.08, .24), lin('#eafcff').multiplyScalar(.95), 7, 0, 0); }
   };
 
@@ -93,12 +104,13 @@
     star: function (u) { var a = u * TAU, k = Math.floor(u * 10), f = u * 10 - k, r0 = k % 2 ? 1.15 : 2.6, r1 = k % 2 ? 2.6 : 1.15, a0 = k / 10 * TAU + PI / 2, a1 = (k + 1) / 10 * TAU + PI / 2; return [7 + lerp(Math.cos(a0) * r0, Math.cos(a1) * r1, f), .8 + lerp(Math.sin(a0) * r0, Math.sin(a1) * r1, f)]; },
     heart: function (u) { var a = u * TAU; return [7 + 2.4 * Math.pow(Math.sin(a), 3), 1.0 + (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * .155]; }, loop: function (u) { var a = u * TAU - PI / 2; return [7 + Math.cos(a) * 2.5, .9 + Math.sin(a) * 2.5]; }, zig: function (u) { var k = u * 4, f = Math.abs((k % 2) - 1); return [u * 17, f * 3.6 - 1.0]; }, bolt: function (u) { return [u * 15 + (u > .5 ? -2 : 0), 3.2 - u * 5 + (u > .5 ? 1.6 : 0)]; }
   };
-  function coins(x, y, n) { var f = W.bag('fm', Object.keys(FM)), L = [], i, q; for (i = 0; i < n; i++) { q = FM[f](i / n, i); L.push([x + q[0], y + q[1]]); } return L; }
+  var FN = { wave: 16, arc: 14, helix: 20, star: 20, heart: 18, loop: 14, zig: 17, bolt: 14 };   /* 一個形狀幾個星輪：看得出形狀、不會疊在一起 */
+  function coins(x, y) { var f = W.bag('fm', Object.keys(FM)), L = [], i, q, n = FN[f]; for (i = 0; i < n; i++) { q = FM[f](i / n, i); L.push([x + q[0], y + q[1]]); } return L; }
 
   /* ===== 加速光圈：飛過去 ➜ 衝一下 ===== */
   function Ring(g, x, y, par) {
     var q = this; q.x = x; q.y = y; q.on = 1; q.t = 0; q.G = new T.Group(); q.G.position.set(x, y, 0); var m = q.m = W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { c1: lin('#ffb52e'), c2: lin('#fff6cf'), uA: 1 }, vd: 'varying vec3 vN;', v: 'wp=modelMatrix*vec4(p,1.);vN=normalize(mat3(modelMatrix)*normal);', fd: 'uniform vec3 c1,c2;uniform float uA;varying vec3 vN;', f: 'vec3 E=normalize(cameraPosition-vWp);float f=1.-abs(dot(normalize(vN),E));float s=pow(.5+.5*sin(vUv.x*6.2832*8.-uTm*9.),4.);vec3 c=mix(c1,c2,f*.6+s*.5)*(.75+.9*s);gl_FragColor=vec4(c*uA,.6*uA);' });
-    [[1.5, .085], [1.22, .035]].forEach(function (r, i) { var o = new T.Mesh(new T.TorusGeometry(r[0], r[1], 8, 56), m); o.frustumCulled = false; o.renderOrder = 11; q.G.add(o); }); q.G.rotation.y = PI / 2 - .55; par.add(q.G);
+    [[1.5, .085], [1.22, .035]].forEach(function (r, i) { var o = new T.Mesh(new T.TorusGeometry(r[0], r[1], 8, 56), m); o.frustumCulled = false; o.renderOrder = 11; q.G.add(o); }); q.G.rotation.y = -(PI / 2 - .55);   /* 轉向鏡頭：從右邊飛過來的時候看得到中間的洞 */ par.add(q.G);
   }
   Ring.prototype.up = function (dt, g) { var q = this, p = g.p, d; q.t += dt; q.G.children[1].rotation.z -= dt * 2; if (q.on === 1 && Math.abs(p.x - q.x) < .6 && Math.abs(p.y + .9 - q.y) < 1.6) { q.on = 2; q.t = 0; g.sky.bo = 1; g.gain(3, q); W.fx(g.e, 'star', { x: q.x, y: q.y, z: .2, s: 5, d: .45, rv: 1.2, a: 1.1 }); g.e.ring({ x: q.x, y: q.y, z: 0 }, 3, { c: '#ffe27a', m: .4 }); } if (q.on === 2) { d = 1 + q.t * 3; q.G.scale.setScalar(d); q.m.uniforms.uA.value = Math.max(0, 1 - q.t * 2.6); if (q.t > .4) { q.on = 0; q.G.visible = false; } } };
 
@@ -135,7 +147,7 @@
   function amb(g, z, dt) { z.am -= dt * (z.L.am === 'cloud' ? 5 : 15) * (g.e.q > 1 ? 1 : .5); while (z.am < 0) { z.am += 1; AM[z.L.am || 'star'](g, z.bx, Y1, z.v); } }
   /* 出一題；字在主角右邊 */
   function ask(g, z, o) { var por = g.e.W < g.e.H, s = { x: z.bx, r: 99, c: z.bx + (por ? .1 : 1.7), w: por ? 7.6 : 9.4, by: Y1, y: por ? 1.6 : .55, rs: 1.95, up: .9, dun: 1, done: 0, keep: g.skK && g.skK.q, pm: g.skK && g.skK.pm, pw: g.skK && g.skK.pw, D: 0 }, k; g.skK = null; for (k in o) s[k] = o[k]; z.s = s; g.H.zn.classList.remove('on'); if (g._fh) { g._fh.classList.add('off'); } g.station(s); return s; }
-  W.SKYH = { dist: dist, sideCam: sideCam, pic: pic, steer: steer, amb: amb, ask: ask, X1: X1, Y1: Y1, coins: coins, Ring: Ring };
+  W.SKYH = { AM: AM, dist: dist, sideCam: sideCam, pic: pic, steer: steer, amb: amb, ask: ask, X1: X1, Y1: Y1, coins: coins, Ring: Ring };
 
   /* ===== 離開：飛進畫裡最重要的地方 ➜ 下一段路 ===== */
   P.skyOut = function () {
@@ -152,10 +164,10 @@
     /* ① 手指帶著飛：接星輪、穿光圈 ➜ 停下來排一句話 ➜ 再飛 */
     fly: {
       n: '自由飛翔', go: function (g, z) {
-        var free = function (sec) { var L, i, n = 26; z.ph = 'f'; z.ft = 0; z.fs = sec; z.vt = 10; L = coins(z.bx + 9, Y1 + .4, n).concat(coins(z.bx + 28, Y1 + .4, n)); g.coins = new W.Coins(g, L); z.rings.push(new Ring(g, z.bx + 25.5, Y1 + rnd(0, 2.4), g.dyn)); if (sec > 5) z.rings.push(new Ring(g, z.bx + 47, Y1 + rnd(0, 2.4), g.dyn)); g.flyHint(); }, home = function () { z.tx = g.e.W < g.e.H ? -2.2 : z.ph === 'f' ? -2.3 : -3.5; z.ty = .1; };
+        var free = function (sec) { var L, i, n = 26; z.ph = 'f'; z.ft = 0; z.fs = sec; z.vt = 10; L = coins(z.bx + 9, Y1 + .4, n).concat(coins(z.bx + 28, Y1 + .4, n)); g.coins = new W.Coins(g, L, .84); z.rings.push(new Ring(g, z.bx + 25.5, Y1 + rnd(0, 2.4), g.dyn)); if (sec > 5) z.rings.push(new Ring(g, z.bx + 47, Y1 + rnd(0, 2.4), g.dyn)); g.flyHint(); }, home = function () { z.tx = g.e.W < g.e.H ? -2.2 : z.ph === 'f' ? -2.3 : -3.5; z.ty = .1; };
         z.ph = 'f'; home(); g.p.x = z.bx - 8; g.p.y = Y1 + 2.2; z.D = 8.7; sideCam(g, z); free(5.4); z.pan = .10;
         g.mode = function (dt) {
-          z.t += dt; z.ft += dt; z.bo = Math.max(0, z.bo - dt * .8); z.v += (z.vt * (1 + z.bo * .9) - z.v) * Math.min(1, dt * 2.2); z.bx += z.v * dt; g.p.x += z.v * dt; if (g.p.d) { g.p.d.a[0] += z.v * dt; g.p.d.b[0] += z.v * dt; } z.D += ((z.ph === 'f' ? 8.7 : 10.6) - z.D) * Math.min(1, dt * 2.2); if (z.bo > .6) z.kf = Math.max(z.kf, z.bo * .8);
+          z.t += dt; z.ft += dt; z.bo = Math.max(0, z.bo - dt * .8); z.v += (z.vt * (1 + z.bo * .9) - z.v) * Math.min(1, dt * 2.2); z.bx += z.v * dt; g.p.x += z.v * dt; if (g.p.d) { var pd = g.p.d; if (pd.a) { pd.a[0] += z.v * dt; pd.b[0] += z.v * dt; } if (pd.c) pd.c[0] += z.v * dt; } z.D += ((z.ph === 'f' ? 8.7 : 10.6) - z.D) * Math.min(1, dt * 2.2); if (z.bo > .6) z.kf = Math.max(z.kf, z.bo * .8);
           z.pan = Math.min(.96, z.pan + dt * (.004 + z.v * .0062)); pic(g, z, dt); amb(g, z, dt); z.rings.forEach(function (r) { r.up(dt, g); }); B.px = z.bx;
           var hx, hy, q; if (z.ph === 'f' && z.fid !== undefined && z.dr) { hx = clamp(z.fx1, -4.4, 4.2); hy = clamp(z.fy1, -2.0, 3.3); } else { hx = z.tx; hy = z.ty + Math.sin(z.t * 1.6) * .16; } if (z.ph === 'f' && g.in) { if (g.in.l || g.in.r || g.in.j) { z.kx = clamp((z.kx || hx) + ((g.in.r ? 1 : 0) - (g.in.l ? 1 : 0)) * 8 * dt, -5, 4.6); hx = z.kx; if (g.in.j) hy = 3.2; } } steer(g, z, dt, z.bx + hx, Y1 + hy, z.ph === 'f' ? 6.5 : 4);
           /* 飛過去碰到對的字也算 */
@@ -173,7 +185,7 @@
   var ST0 = P.stow; P.stow = function () { var g = this; g.skyOff(); ST0.call(g); };
   var HM0 = P.home; P.home = function () { var g = this; g.skyOff(); g.skpN = 0; g.skK = null; HM0.call(g); };
   var DV0 = P.dive; P.dive = function (why) { var g = this, z = g.sky, r = g.rd; if (z) { g.fid = undefined; if (r) { var s = 0, x = r.x, y = r.y; g.rd = null; (g.fly1 = g.fly1 || []).push(function (dt) { s += dt; r.t += dt; r.G.position.set(x + 4 * s, y + 10 * s * s, -4 * s); r.up(dt, r.t, [x + 4 * s, y + 10 * s * s, -4 * s]); if (r.k === 'drag') r.fd = Math.max(0, 1 - s * 1.6); if (s > .9) { g.e.S.remove(r.G); if (r.kill) r.kill(); return false; } return true; }); } } DV0.call(g, why); };
-  var NG0 = P.nextG; P.nextG = function (k) { var g = this; g.skpN = 0; NG0.call(g, k); g.skyPre(); };
+  var NG0 = P.nextG; P.nextG = function (k, o) { var g = this; g.skpN = 0; NG0.call(g, k, o); g.skyPre(); };
   var EN0 = P.enter; P.enter = function (z) { EN0.call(this, z); if (!this._menu) this.skyPre(); };
   if (W.fixed && W.fixed.sky) W.SKYNOW = 1;
 })();

@@ -60,7 +60,7 @@
   M.star = {
     n: '星座', go: function (g, z) {
       var p = g.p, por = g.e.W < g.e.H, u = g.skp.u.uTi.value, free, N = [], K = []; u.set(.50, .60, 1.05, .82); z.sk = []; for (var i = 0; i < 26; i++) z.sk.push([rnd(-9, 10), rnd(-1, 6), rnd(.10, .30), rnd(0, 6)]); z.pan = .16; z.ph = 'f'; z.D = 8.7; p.x = X1 - 8; p.y = Y1 + 2.4; H.sideCam(g, z);
-      free = function (sec) { z.ph = 'f'; z.ft = 0; z.fs = sec; z.vt = 9; g.coins = new W.Coins(g, H.coins(z.bx + 9, Y1 + .4, 26)); g.flyHint(); }; free(3.2);
+      free = function (sec) { z.ph = 'f'; z.ft = 0; z.fs = sec; z.vt = 9; g.coins = new W.Coins(g, H.coins(z.bx + 9, Y1 + .4), .84); g.flyHint(); }; free(3.2);
       g.mode = function (dt) {
         z.t += dt; z.ft += dt; z.v += (z.vt - z.v) * Math.min(1, dt * 2.2); z.bx += z.v * dt; p.x += z.v * dt; z.D += ((z.ph === 'f' ? 8.7 : 10.6) - z.D) * Math.min(1, dt * 2.2); z.pan = Math.min(.95, z.pan + dt * (.004 + z.v * .0075)); H.pic(g, z, dt); H.amb(g, z, dt * .5); B.px = z.bx;
         z.sk.forEach(function (s) { if (Math.random() < dt * 1.4) g.e.p(z.bx + s[0], Y1 + s[1], -3, -z.v * .3, 0, 0, 1.0, s[2] * 1.6, lin('#dff2ff'), 3, 0, 0); });
@@ -94,7 +94,7 @@
       q.pt = function (s, v) { var n = tr.length, k = (s - S0) / ST, j = Math.floor(k), a, b, f, Z = -(len() - s) * .11; if (n < 2) return v.set(hd.x, hd.y, 0); if (k <= 0) return v.set(tr[0][0] + (tr[1][0] - tr[0][0]) * k, tr[0][1] + (tr[1][1] - tr[0][1]) * k, Z); if (j >= n - 1) { a = tr[n - 2]; b = tr[n - 1]; f = k - (n - 1); return v.set(b[0] + (b[0] - a[0]) * f, b[1] + (b[1] - a[1]) * f, Z); } a = tr[j]; b = tr[j + 1]; f = k - j; return v.set(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Z); }; q.D = DL; q.L = 999; q.pl = 1;
       /* 往一個地方飛：轉彎有限度，才會像真的龍 */
       var go = function (dt, tx, ty, v, w) { var da = Math.atan2(ty - hd.y, tx - hd.x) - hd.a; da -= TAU * Math.round(da / TAU); hd.a += clamp(da, -w * dt, w * dt); hd.v += (v - hd.v) * Math.min(1, dt * 7); hd.x += Math.cos(hd.a) * hd.v * dt; hd.y += Math.sin(hd.a) * hd.v * dt; };
-      free = function (sec) { z.ph = 'f'; z.ft = 0; z.fs = sec; z.vt = 10; g.coins = new W.Coins(g, H.coins(z.bx + 9, Y1 + .6, 26).concat(sec > 4 ? H.coins(z.bx + 28, Y1 + .6, 26) : [])); g.flyHint(); };
+      free = function (sec) { z.ph = 'f'; z.ft = 0; z.fs = sec; z.vt = 10; g.coins = new W.Coins(g, H.coins(z.bx + 9, Y1 + .6).concat(sec > 4 ? H.coins(z.bx + 28, Y1 + .6) : []), .84); g.flyHint(); };
       z.vt = 7; if (g.rd) { var r0 = g.rd, s0 = 0; g.rd = null; (g.fly1 = g.fly1 || []).push(function (dt) { s0 += dt; r0.t += dt; var P3 = [X1 - 3 + 8 * s0 + 14 * s0 * s0, Y1 - .2 + 8 * s0 * s0, -4 * s0]; r0.G.position.set(P3[0], P3[1], P3[2]); r0.up(dt, r0.t, P3); if (s0 > 1.3) { g.e.S.remove(r0.G); if (r0.kill) r0.kill(); return false; } return true; }); }
       z.dash = function (x, y, f) { z.eq = { x: x, y: y, f: f, t: 0 }; p.st = 'dash'; return true; }; z.chg = 0;
       g.mode = function (dt) {
