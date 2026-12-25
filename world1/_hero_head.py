@@ -80,7 +80,7 @@ def face_tex(P, z):
     lay = lambda im, col, al: im * (1 - al[..., None]) + im * np.array(col, np.float32) * al[..., None]
     for sg in (1, -1): im = lay(im, (1., .86, .84), .55 * np.exp(-((X - sg * 23) / 8.) ** 2 - ((Y - 203) / 5.) ** 2))
     im = lay(im, (.93, .80, .78), sm(.80, 1.02, np.abs(X) / np.maximum(FW(Y), 1)) * .55 * sm(150, 185, Y)); im = lay(im, (.95, .84, .82), .5 * np.exp(-((X) / 7.) ** 2 - ((Y - 229) / 2.2) ** 2))
-    fy = np.arange(FY0, FY1, .5); sl = np.abs(np.gradient(FW(fy), fy)); dj = (FW(Y) - np.abs(X)) / np.sqrt(1 + np.interp(Y, fy, cv2.GaussianBlur(sl.reshape(1, -1).astype(np.float32), (0, 0), 3).ravel()) ** 2); dj = np.minimum(dj, (243.1 - Y) * .9); jl = sm(1.15, .55, dj) * sm(203, 212, Y); im = im * (1 - jl[..., None] * .8) + np.array([112, 58, 58], np.float32) * jl[..., None] * .8
+    fy = np.arange(FY0, FY1, .5); sl = np.abs(np.gradient(FW(fy), fy)); dj = (FW(Y) - np.abs(X)) / np.sqrt(1 + np.interp(Y, fy, cv2.GaussianBlur(sl.reshape(1, -1).astype(np.float32), (0, 0), 3).ravel()) ** 2); dj = np.minimum(dj, (243.1 - Y) * .9); jl = sm(1.15, .55, dj) * sm(228, 235, Y); im = im * (1 - jl[..., None] * .8) + np.array([112, 58, 58], np.float32) * jl[..., None] * .8
     # 瀏海的影子（照圖：頭髮旁邊一圈淡淡的粉紅）
     hm = crop(P.hair['F'], o, CF + FX0, FY0, CF + FX1, FY1, z); shd = np.roll(np.roll(hm, int(4.4 * z), 0), int(1.6 * z), 1); shd = np.maximum(shd, hm) * (Y < 197); shd = cv2.GaussianBlur(shd.astype(np.float32), (0, 0), .55 * z); im = lay(im, (.935, .82, .835), shd * .8)
     # 鼻子：直接用老師圖裡的（嘴巴另外做，可以換）

@@ -17,6 +17,7 @@ def bgmask(a):
 MK = {k: bgmask(IM[k]) for k in 'FSB'}
 def pm(k, P, bl=0): ox, oy = OR[k]; return poly([((x - ox) * 2, (y - oy) * 2) for x, y in P], IM[k].shape, bl)
 def look(k, img, x, y, inter=cv2.INTER_CUBIC): ox, oy = OR[k]; return cv2.remap(img, ((x - ox) * 2).astype(np.float32), ((y - oy) * 2).astype(np.float32), inter, borderMode=cv2.BORDER_REPLICATE)
+_m = pm('F', [(411, 239), (448, 239), (445, 250), (438, 262), (421, 262), (414, 250)], 2)[..., None]; IM['F'] = IM['F'] * (1 - _m) + np.array([233, 231, 238], np.float32) * _m  # 領口的缺口（皮膚色）補成白布
 def tab(*L): a = np.array(L, float); return lambda t: np.interp(t, a[:, 0], a[:, 1])
 sm = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 sp = lambda v, e: np.sign(v) * np.abs(v) ** e
