@@ -34,7 +34,7 @@
   P.enter = function (zi) {
     var g = this, e = g.e, z = W.Z[zi], O; if (g.O) g.O.G.visible = false; g.zone = zi; g.words.forEach(function (w) { g.dropW(w); }); g.words = []; g.plates.forEach(function (q) { e.S.remove(q.G); }); g.plates = []; g.tws = []; B.ring = B.zc = B.tw = B.side = B.drop = B.wa = 0; g.foes = []; g.cur = null; g.ts = 1; g.dq = []; g.mode = null; if (g.dyn) { g.dyn.parent.remove(g.dyn); g.dyn = null; } if (g.zend) { g.zend(); g.zend = null; }
     O = g.zs && g.zs[zi]; if (!O) { O = W.build(e, zi); (g.zs = g.zs || {})[zi] = O; } else { O.G.visible = true; W.env(e, z.env); } g.O = O; e.shadow(17, 0, 0, 1024);
-    g.dyn = new T.Group(); O.G.add(g.dyn); var p = g.p, s = z.start || [0, 0]; p.x = s[0]; p.y = (O.top = topOf(O))(s[0]) + (s[1] || 0); p.vx = p.vy = 0; p.st = 'play'; p.on = 1; p.dir = 1; p.safe = [p.x, p.y]; B.px = p.x; B.py = p.y; g.cam.x = p.x; g.cam.y = p.y; g.cam.D = g.D0; g.cam.ly = 1.52; if (g.dial) g.dial.t = 9; g.e.C.init = 0; g.nova.x = p.x - 2; g.nova.y = p.y + 2.4;
+    g.dyn = new T.Group(); O.G.add(g.dyn); var p = g.p, s = z.start || [0, 0]; p.x = s[0]; p.y = (O.top = topOf(O))(s[0]) + (s[1] || 0); p.vx = p.vy = 0; p.st = 'play'; p.on = 1; p.dir = 1; p.ju = p.sl = p.lt = p.gl = p.z = 0; p.d = null; g.hero.pit = g.hero.fl = g.hero.roll = 0; p.safe = [p.x, p.y]; B.px = p.x; B.py = p.y; g.cam.x = p.x; g.cam.y = p.y; g.cam.D = g.D0; g.cam.ly = 1.52; if (g.dial) g.dial.t = 9; g.e.C.init = 0; g.nova.x = p.x - 2; g.nova.y = p.y + 2.4;
     g.plats = (z.plats || []).map(function (q) { return new W.Plat(g, q); }); g.coins = new W.Coins(g, z.coins || []); g.st = (z.sta || []).map(function (q) { return Object.assign({ done: 0 }, q); }); (z.foes || []).forEach(function (q) { g.foes.push(new W.Foe(g, q)); }); g.trig = (z.trig || []).map(function (q) { return { x: q[0], f: q[1], on: 0 }; }); g.gate = z.gate ? new W.Gate(g, z.gate) : null; if (z.init) z.init(g); g.hudZone();
   };
   function e0(g) { return g.e; }
@@ -43,10 +43,18 @@
   P.ground = function (x, y, mx) { var g = this, b = -1e9, w = null, i, q, h; for (i = 0; i < g.O.isles.length; i++) { q = g.O.isles[i].userData.o; if (x >= q.x0 - .35 && x <= q.x1 + .35) { h = q.h(clamp(x, q.x0, q.x1)); if (h <= y + mx && h > b) { b = h; w = q; } } } for (i = 0; i < g.plats.length; i++) { q = g.plats[i]; if (q.on && Math.abs(x - q.x) <= q.w / 2 + .25 && q.y <= y + mx && q.y > b) { b = q.y; w = q; } } for (i = 0; i < g.plates.length; i++) { q = g.plates[i]; if (q.on && x >= q.x0 - .1 && x <= q.x1 + .1) { h = q.at(x); if (h <= y + mx && h > b) { b = h; w = q; } } } return b > -1e8 ? { y: b, w: w } : null; };
 
   /* ===== 主角的動作 ===== */
+  /* 站好（過關、封面、示範結束）：空翻翻到一半就把它翻完、慢慢落地。以前停在一半 ➜ 回到首頁頭下腳上（老師 2026-12-25 截圖）*/
+  P.calm = function (dt) {
+    var g = this, p = g.p, h = g.hero, q; p.vx = 0; p.gl = 0; p.sl = 0; h.fl *= Math.pow(.001, dt); h.set(p.pose || 'win');
+    if (p.ju > 0) { p.ju -= dt; h.pit = p.ju > 0 ? (1 - p.ju / .42) * 360 : 0; } else h.pit *= Math.pow(.0001, dt);
+    if (p.on) { p.vy = 0; return; }
+    p.vy = Math.max((p.vy || 0) - 26 * dt, -5.5); q = g.ground(p.x, p.y, .12); if (!q) { p.vy = 0; return; }
+    if (p.vy <= 0 && p.y + p.vy * dt <= q.y) { p.y = q.y; p.on = 1; p.vy = 0; h.sq = .14; g.puff(p.x, p.y, 8); } else p.y += p.vy * dt;
+  };
   P.move = function (dt) {
     var g = this, p = g.p, I = g.in, h = g.hero, z = g.O.z, gk = z.grav || 1, d = (I.r ? 1 : 0) - (I.l ? 1 : 0), gr, py = p.y, tv;
     if (I.jb > 0) I.jb -= dt; if (p.inv > 0) p.inv -= dt; if (p.lk > 0) { p.lk -= dt; d = 0; }
-    if (p.st === 'dash') return g.dashUp(dt); if (p.st === 'resc') return g.rescUp(dt); if (p.st === 'show') { p.vx = 0; h.set(p.pose || 'win'); return; }
+    if (p.st === 'dash') return g.dashUp(dt); if (p.st === 'resc') return g.rescUp(dt); if (p.st === 'show') { g.calm(dt); return; }
     if (d) p.dir = d; p.gl = 0;
     if (I.j && !p.on && p.vy < 1.5 && p.jh > .16) p.gl = 1; if (I.j) p.jh = (p.jh || 0) + dt; else p.jh = 0;
     tv = d * RUN * (p.gl ? 1.16 : 1) * (z.run || 1); var ac = d ? (p.on ? 52 : 34) : (p.on ? 60 : 12); p.vx += clamp(tv - p.vx, -ac * dt, ac * dt);
