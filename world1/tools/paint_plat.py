@@ -2,7 +2,7 @@
 #   python paint_plat.py key [名字…]   ➜ 去背（淺灰底、深色描邊：照顏色算透明度，不用任何模型，記憶體約 200 MB）
 #   python paint_plat.py cut [名字…]   ➜ 切開：石板（花草拿掉、補好）、下面的岩石（藤、齒輪拿掉）、花草卡片、每一塊石頭前後的深度
 #   python paint_plat.py gear          ➜ 完整的齒輪（畫裡只看得到一半，用輻條的對稱拼回來）
-#   python paint_plat.py save [名字…]  ➜ 排成 env/plat.webp、把位置表寫進 terr.js 的 /*PLT*/…/*PLT*/
+#   python paint_plat.py save          ➜ 短、圓 ＝ env/plat.webp（第 1 關用的）；中、長 ＝ env/plat2.webp（平台寬 4.2 公尺以上才會下載）；位置表寫進 terr.js 的 /*PLT*/…/*PLT*/
 import os, sys, json, numpy as np, cv2
 SRC = '/tmp/claude-0/s/371507992290/scratchpad/w1src/platforms.png'; OUT = '/tmp/claude-0/s/371507992290/scratchpad/env/plt'
 E = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
@@ -60,6 +60,31 @@ P['round'] = dict(round=1, S=253, cx=1360, cy=1271.5, a=237.5, b=71.5, rim=31, s
    under_none=[[(1100, 1395), (1205, 1392), (1229, 1409), (1232, 1500), (1100, 1500)], [(1212, 1404), (1229, 1409), (1246, 1428), (1262, 1436), (1282, 1444), (1296, 1446), (1296, 1470), (1200, 1470)], [(1452, 1441), (1494, 1405), (1512, 1406), (1521, 1402), (1552, 1374), (1620, 1360), (1620, 1500), (1446, 1500)],
      [(1222, 1396), (1246, 1403), (1262, 1401), (1272, 1400), (1288, 1384), (1302, 1420), (1311, 1448), (1300, 1470), (1215, 1470)], [(1440, 1441), (1452, 1430), (1466, 1412), (1478, 1403), (1492, 1399), (1500, 1404), (1500, 1470), (1430, 1470), (1436, 1444)]],
    rocks=[], pocket=.3, gears=[(1267, 1410, 41, .34, 9, 0), (1452, 1408, 44, .30, -8, 0)])
+# 很寬的平台（中 5.6 公尺、長 9.6 公尺）：石頭的前後 ＝ 自動算（auto），只有蓋住齒輪的石頭自己寫；站在後面的花草 ＝ 跟 paint_play.py 切的是同一批
+P['mid'] = dict(auto=1, back=('g5', 'g6'), yb=497, ye=592, yf=624, S=253, sd=1160, lx=(728, 647), rx=(1990, 2074), slab=(640, 490, 2082, 630), under=(672, 620, 2050, 790), rk=(680, 2042), n=(65, 9), tip=.62, zt=.80, hw=2.72, pocket=.16, clone=[((1556, 1683), (937, 1073)), ((1556, 1683), (1773, 1894))],
+   cards={'fl': dict(b=(904, 550, 1204, 750), poly=[(908, 584), (920, 578), (952, 574), (960, 566), (976, 564), (996, 566), (1000, 556), (1030, 554), (1054, 558), (1076, 566), (1110, 570), (1200, 568), (1198, 577), (1160, 582), (1130, 587), (1100, 593), (1076, 600), (1060, 608), (1046, 608), (1038, 616), (1030, 624), (1026, 636), (1022, 644), (1019, 652), (1021, 666), (1014, 676), (1015, 692), (1014, 728), (1019, 744), (1011, 746), (1005, 722), (1005, 700), (995, 688), (993, 676), (998, 662), (993, 654), (995, 640), (988, 634), (978, 632), (972, 622), (966, 612), (964, 600), (944, 603), (938, 598), (916, 591)], g=None, sw=.5),
+     'fr': dict(b=(1660, 548, 1964, 716), poly=[(1664, 574), (1690, 569), (1720, 563), (1760, 561), (1790, 565), (1812, 557), (1830, 551), (1850, 555), (1870, 557), (1890, 565), (1920, 569), (1950, 571), (1960, 578), (1930, 585), (1900, 589), (1890, 599), (1870, 602), (1860, 608), (1852, 620), (1857, 640), (1850, 647), (1839, 642), (1834, 656), (1841, 664), (1840, 677), (1834, 683), (1836, 695), (1828, 698), (1827, 710), (1817, 713), (1812, 700), (1818, 692), (1812, 682), (1814, 672), (1820, 664), (1810, 652), (1808, 641), (1799, 641), (1790, 634), (1798, 622), (1794, 611), (1779, 607), (1773, 599), (1757, 599), (1755, 621), (1747, 619), (1743, 597), (1720, 591), (1690, 589), (1666, 583)], g=None, sw=.6)},
+   dots=[(1013, 568, 12), (1029, 584, 10), (1074, 570, 9), (953, 586, 10), (984, 577, 9), (974, 593, 8), (1775, 571, 10), (1822, 571, 11.5), (1798, 587, 10), (1851, 575, 7.5)],
+   under_cut=[[(966, 612), (1032, 612), (1028, 650), (1024, 672), (1018, 700), (1014, 730), (1004, 730), (998, 702), (988, 688), (990, 640)], [(1786, 612), (1862, 612), (1860, 648), (1844, 654), (1846, 682), (1838, 702), (1826, 718), (1810, 714), (1808, 660), (1794, 644)]], under_none=[[(1000, 729), (1024, 727), (1026, 754), (1000, 754)]],
+   rocks=[([(1130, 623), (1232, 623), (1228, 650), (1212, 668), (1190, 680), (1166, 680)], .62, .12), ([(1240, 628), (1360, 628), (1356, 690), (1330, 708), (1300, 706), (1272, 690), (1250, 666), (1244, 652)], .74, .18), ([(1432, 623), (1518, 623), (1516, 648), (1500, 674), (1480, 696), (1460, 700), (1438, 688)], .64, .14)],
+   gears=[(1240, 678, 42, .24, -11, 1), (1509, 674, 54, .24, 9, 1), (1572, 637, 37, .30, -13, 1)])
+P['long'] = dict(auto=1, back=('g1', 'g2', 'g3', 'g4'), sm=(705, 2020, 'fd', 2146), yb=129, ye=226, yf=257, S=253, sd=1193, lx=(268, 145), rx=(2440, 2577), slab=(138, 122, 2584, 263), under=(180, 254, 2548, 438), rk=(188, 2540), n=(111, 9), tip=.62, zt=.80, hw=4.70, pocket=.16, clone=[((1161, 1359), (471, 650)), ((1263, 1461), (979, 1161)), ((1161, 1359), (1555, 1717)), ((1263, 1461), (2080, 2257))],
+   cards={'fa': dict(b=(476, 182, 704, 376), poly=[(478, 206), (500, 196), (520, 196), (530, 185), (556, 185), (575, 191), (604, 197), (640, 197), (662, 191), (690, 199), (702, 212), (690, 221), (650, 223), (625, 226), (612, 234), (611, 255), (590, 252), (579, 261), (583, 280), (571, 293), (562, 309), (557, 321), (559, 337), (555, 373), (545, 373), (538, 352), (532, 330), (528, 306), (533, 291), (526, 281), (510, 300), (494, 286), (494, 264), (498, 241), (483, 241), (481, 222)], g=None, sw=.6),
+     'fb': dict(b=(884, 184, 1204, 326), poly=[(886, 208), (900, 203), (940, 209), (1000, 199), (1016, 185), (1046, 184), (1060, 189), (1080, 191), (1096, 197), (1110, 203), (1130, 195), (1150, 207), (1190, 205), (1201, 214), (1160, 219), (1140, 223), (1120, 226), (1104, 240), (1082, 264), (1066, 270), (1069, 290), (1071, 306), (1062, 322), (1036, 320), (1034, 300), (1044, 292), (1027, 283), (1038, 262), (1021, 257), (1012, 241), (1008, 235), (970, 231), (950, 227), (944, 220), (900, 217)], g=None, sw=.5),
+     'fc': dict(b=(1518, 184, 1822, 332), poly=[(1520, 206), (1560, 203), (1600, 197), (1612, 189), (1630, 193), (1650, 195), (1670, 187), (1690, 199), (1720, 193), (1760, 203), (1800, 195), (1820, 206), (1810, 215), (1760, 221), (1736, 227), (1724, 237), (1700, 239), (1691, 257), (1690, 277), (1683, 289), (1677, 312), (1671, 329), (1663, 323), (1658, 306), (1654, 290), (1650, 274), (1646, 256), (1638, 245), (1623, 239), (1599, 233), (1597, 222), (1560, 221), (1524, 214)], g=None, sw=.5),
+     'fd': dict(b=(2018, 190, 2240, 368), poly=[(2020, 212), (2040, 203), (2060, 199), (2080, 205), (2098, 193), (2116, 193), (2124, 201), (2136, 195), (2150, 201), (2160, 197), (2176, 203), (2200, 199), (2220, 207), (2237, 212), (2237, 221), (2200, 233), (2197, 251), (2182, 257), (2172, 263), (2178, 276), (2172, 290), (2178, 306), (2165, 313), (2159, 326), (2163, 337), (2153, 343), (2153, 361), (2145, 363), (2140, 336), (2134, 322), (2130, 306), (2126, 292), (2136, 280), (2128, 266), (2116, 262), (2114, 249), (2126, 244), (2100, 239), (2080, 233), (2040, 221)], g=None, sw=.6)},
+   dots=[(509, 206, 11), (544, 194, 12), (536, 209, 9), (566, 214, 12), (576, 200, 8), (592, 215, 11), (1030, 193, 9), (1005, 207, 8), (1043, 204, 10), (1065, 215, 11), (1086, 200, 8), (1111, 212, 7), (1633, 201, 9), (1644, 205, 7), (1666, 197, 9), (1684, 205, 7), (1664, 217, 11), (1728, 213, 9), (2107, 199, 8), (2128, 210, 11), (2163, 206, 9), (2159, 226, 11), (2187, 218, 10)],
+   under_cut=[[(494, 246), (586, 246), (586, 284), (574, 298), (564, 312), (563, 340), (558, 376), (541, 376), (532, 350), (528, 310), (510, 303), (493, 290)], [(1022, 246), (1092, 246), (1080, 270), (1072, 290), (1073, 322), (1056, 324), (1034, 322), (1032, 300), (1042, 292), (1026, 282)], [(1640, 246), (1694, 246), (1692, 280), (1684, 292), (1678, 316), (1669, 334), (1656, 320), (1650, 290), (1648, 272)], [(2112, 246), (2184, 246), (2180, 290), (2180, 314), (2164, 332), (2160, 346), (2152, 368), (2138, 364), (2134, 326), (2126, 300), (2126, 268)]],
+   rocks=[([(850, 258), (930, 258), (1024, 258), (1012, 320), (985, 315), (960, 307), (944, 298), (930, 285), (914, 283), (886, 294), (870, 300), (850, 300)], .62, .12), ([(1140, 258), (1236, 258), (1236, 300), (1212, 312), (1196, 318), (1160, 316)], .62, .12), ([(1244, 262), (1360, 262), (1356, 330), (1320, 348), (1290, 340), (1262, 322), (1250, 306)], .74, .18), ([(1436, 258), (1518, 258), (1516, 284), (1500, 312), (1480, 334), (1462, 338), (1440, 322)], .64, .14)],
+   gears=[(918, 291, 31, .28, 14, 1), (975, 313, 30, .22, -14, 1), (1240, 314, 43, .24, -11, 1), (1509, 314, 55, .24, 9, 1), (1572, 274, 37, .30, -13, 1)])
+SET = {'plat': (('short', 'round'), 1024, 1024, 1.), 'plat2': (('mid', 'long'), 2048, 512, .67)}          # 圖集：哪幾座、寬、高、縮小幾倍
+def full(n):
+    """加上後面的花草（paint_play.py 的 C）"""
+    q = P[n]
+    if 'back' in q:
+        from paint_play import C
+        for k in q.pop('back'): d = C[k][1]; q['cards'][k] = dict(b=d['b'], poly=d['poly'], g=d['g'] + 1, sw=.55, **({'solid': d['solid']} if 'solid' in d else {}))
+    return q
 def pg(shape, L, o, ss=4):
     m = np.zeros((shape[0] * ss, shape[1] * ss), np.uint8)
     for q in L: cv2.fillPoly(m, [np.round((np.array(q, np.float64) - o) * ss).astype(np.int32)], 255)
@@ -71,20 +96,20 @@ def rd(n): x0, y0, _, _ = BOX[n]; a = cv2.cvtColor(cv2.imread(OUT + '/%s.png' % 
 def tel(I, m, r=4): return cv2.inpaint(I.clip(0, 255).astype(np.uint8), (m > .15).astype(np.uint8), r, cv2.INPAINT_TELEA).astype(np.float32)
 def crop(a, o, b): return a[b[1] - o[1]:b[3] - o[1], b[0] - o[0]:b[2] - o[0]].copy()
 def cut(n):
-    q = P[n]; A, o = rd(n); S = q['S']; H, W = A.shape[:2]; R = {}; C, al = A[..., :3].copy(), A[..., 3] / 255; pl = cv2.GaussianBlur(plant(C), (0, 0), .7) * (al > .05)
+    q = full(n); A, o = rd(n); S = q['S']; H, W = A.shape[:2]; R = {}; C, al = A[..., :3].copy(), A[..., 3] / 255; pl = cv2.GaussianBlur(plant(C), (0, 0), .7) * (al > .05)
     dots = np.zeros((H, W), np.float32); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); yy += o[1]; xx += o[0]
     for x_, y_, r_ in q.get('dots', []): dots = np.maximum(dots, np.clip(r_ - np.hypot(xx - x_, yy - y_), 0, 1))
     # 花草卡片
     clean = C.copy(); rm = np.zeros((H, W), np.float32)
     for k, d in q['cards'].items():
         m = cv2.GaussianBlur(pg((H, W), [d['poly']], o), (0, 0), 1.2) * np.clip(pl * 1.5, 0, 1)
-        if 'solid' in d: m = np.maximum(m, pg((H, W), [d['solid']], o))
+        if 'solid' in d: m = np.maximum(m, pg((H, W), d['solid'] if len(np.shape(d['solid'][0])) > 1 else [d['solid']], o))
         m = np.maximum(m, dots * pg((H, W), [[(d['b'][0], d['b'][1]), (d['b'][2], d['b'][1]), (d['b'][2], d['b'][3]), (d['b'][0], d['b'][3])]], o) * np.clip((C[..., 0] - C[..., 2] - 80) / 20 + (C.min(2) > 160) * 1., 0, 1))
         m = np.minimum(m, al); g = d['g']; b = d['b']
         if g: yy = np.arange(H)[:, None] + o[1]; m = m * np.clip((g + 2 - yy) / 7, 0, 1)
         t = np.dstack([C, m * 255]); R[k] = crop(t, o, b)
         if g: rm = np.maximum(rm, cv2.dilate(m, E(2)))
-    rm = np.maximum(rm, cv2.dilate(dots, E(2))); inn = cv2.erode((al > .9).astype(np.uint8), E(3)) > 0; sl = pg((H, W), [SLAB[n]], o); clean = tel(clean, np.maximum(rm, ((~inn) & (cv2.dilate(rm, E(6)) > .1)) * 1.), 3); sa = np.where(cv2.dilate(rm, E(4)) > .1, np.minimum(1, sl), al)
+    rm = np.maximum(rm, cv2.dilate(dots, E(2))); inn = cv2.erode((al > .9).astype(np.uint8), E(3)) > 0; sl = pg((H, W), [SLAB[n]], o); far = ((sl < .5) & (cv2.dilate(rm, E(40)) > .1)) * 1. if q.get('auto') else 0; clean = tel(clean, np.maximum(rm, np.maximum(((~inn) & (cv2.dilate(rm, E(6)) > .1)) * 1., far)), 3); sa = np.where(cv2.dilate(rm, E(4)) > .1, np.minimum(1, sl), al)
     for (a0, a1), (b0, b1) in q.get('clone', []):                                                    # 正面被藤蓋住的石塊 ➜ 用旁邊完整的一塊
         y0, y1 = q['ye'] - 17 - o[1], q['yf'] + 6 - o[1]; s_ = clean[y0:y1, a0 - o[0]:a1 - o[0]]; w = b1 - b0; t = cv2.resize(s_, (w, y1 - y0), interpolation=cv2.INTER_CUBIC); m = np.clip(np.minimum(np.arange(w), w - 1 - np.arange(w)) / 3., 0, 1)[None, :] * np.clip(np.arange(y1 - y0) / 3., 0, 1)[:, None]; d = clean[y0:y1, b0 - o[0]:b1 - o[0]]; d[:] = d * (1 - m[..., None]) + t * m[..., None]
     if q.get('round'):
@@ -108,7 +133,7 @@ def cut(n):
     # 前後：每一塊石頭鼓出來多少（公尺）
     if q.get('round'):                                                                                 # 圓的：像一個往下收的圓錐，亮的石頭往前鼓
         xn = np.clip((xx - q['cx']) / S / q['hw'], -1, 1); er = q['cy'] + q['b'] * np.sqrt(np.clip(1 - ((xx - q['cx']) / q['a']) ** 2, 0, 1)) + q['rim']; h = np.clip((yy - er) / (1479 - er).clip(8), 0, 1.1); lum = cv2.GaussianBlur(U.mean(2), (0, 0), 3); Z = q['zt'] * np.sqrt(1 - xn ** 2) * (1 - .82 * h ** 1.35) + np.clip((lum - 85) / 90, -.5, .7) * .09; R['z'] = cv2.GaussianBlur(Z.astype(np.float32), (0, 0), 3); R['rock'] = rock.astype(np.float32); np.savez_compressed(OUT + '/cut_%s.npz' % n, **R); dbg(n, R, q, o); return R
-    xc = (q['lx'][1] + q['rx'][1]) / 2; xn = np.abs((xx - xc) / S) / q['hw']; e = np.sqrt(np.clip(1 - xn ** 5, 0, 1)); h = np.clip((yy - q['yf']) / S / q['tip'], 0, 1.3); base = q['zt'] * .62 * (1 - .7 * h ** 1.5); Z = np.maximum(base * .55, q['pocket'] * 1.); Z = np.where(ring > .4, q['pocket'], Z)
+    xc = (q['lx'][1] + q['rx'][1]) / 2; xn = np.abs((xx - xc) / S) / q['hw']; e = np.sqrt(np.clip(1 - xn ** 5, 0, 1)); h = np.clip((yy - q['yf']) / S / q['tip'], 0, 1.3); base = q['zt'] * .62 * (1 - .7 * h ** 1.5); Z = np.maximum(base * (.92 if q.get('auto') else .55), q['pocket'] * 1.); Z = Z + (np.clip((cv2.GaussianBlur(U.mean(2), (0, 0), 7) - 78) / 60, -.8, 1) * .16 * (1 - .5 * h) if q.get('auto') else 0); Z = np.where(ring > .4, q['pocket'], Z)
     for L, z0, b in q['rocks']:
         m = (pg((H, W), [L], o) > .5).astype(np.uint8); d = cv2.distanceTransform(m, cv2.DIST_L2, 5); dm = max(d.max(), 1); Z = np.where(m > 0, z0 - b * .6 + b * np.sqrt(np.clip(1 - (1 - d / dm) ** 2, 0, 1)) - .10 * h, Z)
     lum = cv2.GaussianBlur(U.mean(2), (0, 0), 3); Z += np.clip((lum - 90) / 90, -.4, .6) * .07; Z = cv2.GaussianBlur(Z.astype(np.float32), (0, 0), 3.5) * e
@@ -138,22 +163,34 @@ def gear(N=124):
     C = cv2.resize(C * a[..., None], (N, N), interpolation=cv2.INTER_AREA); a = cv2.resize(a, (N, N), interpolation=cv2.INTER_AREA); C = C / np.maximum(a, .02)[..., None]; g = np.dstack([C.clip(0, 255), a * 255]); np.save(OUT + '/gear.npy', g.astype(np.float32)); b = np.zeros((N, N, 3), np.float32); b[:] = (205, 150, 235); v = np.hstack([g[..., :3] * g[..., 3:] / 255 + z * (1 - g[..., 3:] / 255) for z in (b, b * 0 + 40)]); cv2.imwrite(OUT + '/gear.jpg', cv2.resize(v, None, fx=5, fy=5, interpolation=cv2.INTER_CUBIC).clip(0, 255).astype(np.uint8)[..., ::-1], [1, 92]); return g
 
 # ---------- 排成一張圖集＋位置表（寫進 terr.js 的 /*PLT*/…/*PLT*/）----------
-def pack(names, AW=1024, AH=1024):
+def pack(names, AW=1024, AH=1024, k=1.):
     R = []; T = {}
     for n in names:
-        z = np.load(OUT + '/cut_%s.npz' % n); q = P[n]; R += [(n, 'slab', z['slab'], q['slab']), (n, 'under', z['under'], q['under'])] + [(n, k, z[k], d['b']) for k, d in q['cards'].items()]
-    R.append(('', 'gear', np.load(OUT + '/gear.npy'), (0, 0, 124, 124))); R.sort(key=lambda r: -r[2].shape[0]); A = np.zeros((AH, AW, 4), np.float32); pad = 5; sh = []; pos = {}
-    for n, k, a, b in R:                                                                                   # 一層一層排
-        h, w = a.shape[0] + pad * 2, a.shape[1] + pad * 2; ok = False
-        for s_ in sh:
-            if s_[1] >= h and s_[2] + w <= AW: x, y = s_[2], s_[0]; s_[2] += w; ok = True; break
-        if not ok:
-            y = sum(s_[1] for s_ in sh); x = 0; assert y + h <= AH, ('放不下', n, k, y, h); sh.append([y, h, w])
-        e = cv2.copyMakeBorder(a, pad, pad, pad, pad, cv2.BORDER_REPLICATE) if k == 'slab' else cv2.copyMakeBorder(a, pad, pad, pad, pad, cv2.BORDER_CONSTANT); A[y:y + h, x:x + w] = e; pos[n, k] = (x + pad - b[0], y + pad - b[1])   # 圖裡的座標 ＋ 這個 ＝ 圖集裡的座標
-    print('用到', sum(s_[1] for s_ in sh), '/', AH, [tuple(s_) for s_ in sh]); o = A.clip(0, 255).round().astype(np.uint8); return o, pos
+        z = np.load(OUT + '/cut_%s.npz' % n); q = full(n); R += [(n, 'slab', z['slab'], q['slab']), (n, 'under', z['under'], q['under'])] + [(n, c, z[c], d['b']) for c, d in q['cards'].items()]
+    R.append(('', 'gear', np.load(OUT + '/gear.npy'), (0, 0, 124, 124))); A = np.zeros((AH, AW, 4), np.float32); pad = 5; pos = {}
+    def small(a):
+        if k == 1: return a
+        q = a.copy(); q[..., :3] *= q[..., 3:] / 255; q = cv2.resize(q, (max(1, round(a.shape[1] * k)), max(1, round(a.shape[0] * k))), interpolation=cv2.INTER_AREA); q[..., :3] /= np.maximum(q[..., 3:] / 255, 1e-3); return q
+    if k == 1:
+        R.sort(key=lambda r: -r[2].shape[0]); sh = []
+        def put(w, h):
+            for s_ in sh:
+                if s_[1] >= h and s_[2] + w <= AW: s_[2] += w; return s_[2] - w, s_[0]
+            y = sum(s_[1] for s_ in sh); assert y + h <= AH, '放不下'; sh.append([y, h, w]); return 0, y
+    else:
+        R.sort(key=lambda r: -max(r[2].shape[0] * 3, r[2].shape[1])); F = [(0, 0, AW, AH)]
+        def put(w, h):
+            q = [(min(W - w, H - h), H - h, x, y) for x, y, W, H in F if W >= w and H >= h]; assert q, ('放不下', w, h); _, _, X, Y = min(q); L = []
+            for x, y, W, H in F:
+                if X >= x + W or X + w <= x or Y >= y + H or Y + h <= y: L.append((x, y, W, H)); continue
+                L += [t for t in ((x, y, X - x, H), (X + w, y, x + W - X - w, H), (x, y, W, Y - y), (x, Y + h, W, y + H - Y - h)) if t[2] > 8 and t[3] > 8]
+            F[:] = [a for i, a in enumerate(L) if not any(i != j and b[0] <= a[0] and b[1] <= a[1] and b[0] + b[2] >= a[0] + a[2] and b[1] + b[3] >= a[1] + a[3] and (a != b or j < i) for j, b in enumerate(L))]; return X, Y
+    for n, c, a, b in R:
+        a = small(a); h, w = a.shape[0] + pad * 2, a.shape[1] + pad * 2; x, y = put(w, h); e = cv2.copyMakeBorder(a, pad, pad, pad, pad, cv2.BORDER_REPLICATE if c == 'slab' else cv2.BORDER_CONSTANT); A[y:y + h, x:x + w] = e; pos[n, c] = (round(x + pad - b[0] * k, 2), round(y + pad - b[1] * k, 2)) if k != 1 else (x + pad - b[0], y + pad - b[1])   # 圖裡的座標 ✕ k ＋ 這個 ＝ 圖集裡的座標
+    return A.clip(0, 255).round().astype(np.uint8), pos
 def grid(n, z, nx, ny):
     """石頭那一層的網格：一欄一欄（x 像素、最低到哪一列）＋前後（公分）"""
-    q = P[n]; o = np.array(BOX[n][:2]); U = z['under']; ub = q['under']; Z, rock = z['z'], z['rock'] > .5; X = np.linspace(q['rk'][0], q['rk'][1], nx); H = Z.shape[0]; out = []; al = U[..., 3] > 20
+    q = P[n]; o = np.array(BOX[n][:2]); U = z['under']; ub = q['under']; Z, rock = z['z'], z['rock'] > .5; X = np.linspace(q['rk'][0], q['rk'][1], nx); H = Z.shape[0]; [X.__setitem__(np.argmin(np.abs(X - v)), v) for v in q.get('sm', ())[:2]]; out = []; al = U[..., 3] > 20
     for i, x in enumerate(X):
         a, b = (X[max(0, i - 1)] + x) / 2 if i else x, (X[min(nx - 1, i + 1)] + x) / 2; c = al[:, max(0, int(X[max(0, i - 1)]) - ub[0]):int(X[min(nx - 1, i + 1)]) - ub[0] + 2]; ys = np.nonzero(c.any(1))[0]; bot = (ys.max() + 2 if len(ys) else 4) + ub[1]; k = rock[:, max(0, int(x) - o[0] - 2):int(x) - o[0] + 3]; yr = np.nonzero(k.any(1))[0]; rb = (yr.max() + o[1]) if len(yr) else q['yf'] + 2; out.append((x, bot, rb))
     zz = []; top = [q['yf'] - 2 if not q.get('round') else q['cy'] + q['b'] * (max(0, 1 - ((x - q['cx']) / q['a']) ** 2)) ** .5 + q['rim'] - 5 for x in X]
@@ -162,14 +199,16 @@ def grid(n, z, nx, ny):
         for (x, bot, rb), t in zip(out, top):
             y = t + (bot - t) * j / (ny - 1); yy = min(y, max(rb - 3, t + 2)); zz.append(int(round(100 * Z[int(np.clip(yy - o[1], 0, H - 1)), int(np.clip(x - o[0], 0, Z.shape[1] - 1))])))
     return out, zz
-def table(names, pos, AW, AH):
-    T = {'w': AW, 'h': AH, 'g': [pos['', 'gear'][0], pos['', 'gear'][1], 124]}
+def table(names, pos, AW, AH, sc=1.):
+    T = {'w': AW, 'h': AH, 'g': [pos['', 'gear'][0], pos['', 'gear'][1], round(124 * sc, 1)]}
     for n in names:
-        q = P[n]; z = np.load(OUT + '/cut_%s.npz' % n); nx, ny = q.get('n', (33, 9)); C, zz = grid(n, z, nx, ny); T[n] = dict(**{k: q[k] for k in ('S', 'yb', 'ye', 'yf', 'lx', 'rx', 'sd', 'round', 'cx', 'cy', 'a', 'b', 'rim') if k in q}, s=pos[n, 'slab'], u=pos[n, 'under'], nx=nx, ny=ny, X=[int(round(c[0])) for c in C], cb=[int(c[1]) for c in C], cr=[int(c[2]) for c in C], z=zz, c=[[*d['b'], *pos[n, k], d['g'] or 0, d['sw']] for k, d in q['cards'].items()], gr=[list(g) for g in q['gears']])
+        q = full(n); z = np.load(OUT + '/cut_%s.npz' % n); nx, ny = q.get('n', (33, 9)); C, zz = grid(n, z, nx, ny); T[n] = dict(**{k: q[k] for k in ('S', 'yb', 'ye', 'yf', 'lx', 'rx', 'sd', 'round', 'cx', 'cy', 'a', 'b', 'rim') if k in q}, **({'k': sc} if sc != 1 else {}), **({'sm': [q['sm'][0], q['sm'][1], list(q['cards']).index(q['sm'][2]), q['sm'][3]]} if 'sm' in q else {}), s=pos[n, 'slab'], u=pos[n, 'under'], nx=nx, ny=ny, X=[int(round(c[0])) for c in C], cb=[int(c[1]) for c in C], cr=[int(c[2]) for c in C], z=zz, c=[[*d['b'], *pos[n, k], d['g'] or 0, d['sw']] for k, d in q['cards'].items()], gr=[list(g) for g in q['gears']])
     return T
-def save(names, AW=1024, AH=1024):
-    A, pos = pack(names, AW, AH); T = table(names, pos, AW, AH); root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); f = root + '/env/plat.webp'; cv2.imwrite(OUT + '/atlas.png', cv2.cvtColor(A, cv2.COLOR_RGBA2BGRA)); from PIL import Image; Image.fromarray(A, 'RGBA').save(f, quality=90, method=6, alpha_quality=95); print('plat.webp', os.path.getsize(f) // 1024, 'KB')
-    p = root + '/terr.js'; s = open(p, encoding='utf8').read(); k = '/*PLT*/'; j = json.dumps(T, separators=(',', ':'), default=int); assert s.count(k) == 2, '先在 terr.js 放好 /*PLT*/…/*PLT*/'; a = s.index(k) + len(k); b = s.index(k, a); open(p, 'w', encoding='utf8').write(s[:a] + j + s[b:]); print('位置表', len(j), '字')
+def save():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = {}
+    for f, (names, AW, AH, sc) in SET.items():
+        A, pos = pack(names, AW, AH, sc); J[f] = table(names, pos, AW, AH, sc); g = root + '/env/%s.webp' % f; cv2.imwrite(OUT + '/%s.png' % f, cv2.cvtColor(A, cv2.COLOR_RGBA2BGRA)); from PIL import Image; Image.fromarray(A, 'RGBA').save(g, quality=90, method=6, alpha_quality=95); print(f, A.shape, os.path.getsize(g) // 1024, 'KB')
+    p = root + '/terr.js'; s = open(p, encoding='utf8').read(); k = '/*PLT*/'; j = json.dumps(J, separators=(',', ':'), default=float); assert s.count(k) == 2, '先在 terr.js 放好 /*PLT*/…/*PLT*/'; a = s.index(k) + len(k); b = s.index(k, a); open(p, 'w', encoding='utf8').write(s[:a] + j + s[b:]); print('位置表', len(j), '字')
 if __name__ == '__main__':
     what = sys.argv[1]
     if what == 'key':
@@ -177,4 +216,4 @@ if __name__ == '__main__':
     if what == 'cut':
         for n in sys.argv[2:] or list(P): cut(n)
     if what == 'gear': gear()
-    if what == 'save': save(sys.argv[2:] or list(P))
+    if what == 'save': save()
