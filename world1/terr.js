@@ -157,7 +157,7 @@
     return 'vec3 w1I(vec3 d){vec3 y=pow(d,vec3(2.2));y=(y-.5)*' + f(1 / (p.con || 1)) + '+.5;float q=dot(y,vec3(.3,.59,.11));y=max(q+(y-q)*' + f(1 / (p.sat || 1)) + ',0.);float m=max(y.r,max(y.g,y.b));if(m>.62){float s=m/(.62-.38*log(max(.05,1.-(m-.62)/.38)));vec3 c=2.*y/(1.+s),k=step(.62,c),e;for(int i=0;i<3;i++){e=exp((.62-c)/.38);c-=k*(.5*s*c+.5-.19*e-y)/(.5*s+.5*e);}y=c;}return max((y-vec3(' + f(l.r) + ',' + f(l.g) + ',' + f(l.b) + '))*vec3(' + f(1 / (ex * t.r)) + ',' + f(1 / (ex * t.g)) + ',' + f(1 / (ex * t.b)) + '),0.);}';
   };
   var sft = function (v, m) { return m * Math.tanh(v / m); };
-  /* o ＝ {xa, xb 從哪裡走到哪裡, tw 主角建築的那一層 [名字, 中心 x, 最高的地方 y], go {層: 走一公尺往左多少像素（負 ＝ 從右邊過來）}, up {層: 鏡頭高一公尺往下多少}, add [飄的霧、光柱…], flow 0 ＝ 地平線下面不是雲海，不要飄} */
+  /* o ＝ {xa, xb 從哪裡走到哪裡, tw 主角建築的那一層 [名字, 中心 x, 最高的地方 y（在地平線下面也可以）], go {層: 走一公尺往左多少像素（負 ＝ 從右邊過來）}, up {層: 鏡頭高一公尺往下多少}, add [飄的霧、光柱…], flow 0 ＝ 地平線下面不是雲海，不要飄} */
   W.paint = function (id, o) {
     var P = PT[id], G = new T.Group(), N = {}, hz = P.hz, uL = { value: [] }, uV = { value: new T.Vector3(1 / 696, 1 / 522, .22) }, uK = { value: new T.Vector4(0, 0, 0, 0) }, uCh = { value: new T.Vector4(0, 0, 0, 0) }, uBm = { value: new T.Vector4(0, 0, 60, 480) }, i, st = { t: 0 };
     P.l.forEach(function (l, n) { N[l[0]] = n; }); for (i = 0; i < 12; i++) uL.value.push(new T.Vector4(0, 0, 1, 0));
@@ -192,7 +192,7 @@
       var ys = -sft((yaw - .178) * 1231, 150), hy = .22 + sft(-pit / tn - .22, .25), Ca = W2 + (por > .5 ? 14 : 44), Cb = P.w - W2 - 16, f = 1 - Math.pow(1 - t, lerp(2, 1.35, por)), C = lerp(Ca, Math.max(Ca, Cb), f), oy = lerp(18 + 16 * ss(1.34, 1.78, asp), 30, por) * tn / .42447;
       uV.value.set(1 / W2, 1 / H2, hy);
       /* 塔慢慢變大；天空、遠方的島跟著塔一起放大（比較慢），一開始整個畫面的比例跟原圖一模一樣 */
-      var tw = o.tw, q = tw[1] - C, qa = lerp(.72, .40, por) * W2, qb = lerp(.6, .36, por) * W2; q = q > 0 ? Math.min(q, qa) : Math.max(q, -qb); var sm = Math.min(1.05, ((1 - .231) * H2 + oy - 12) / (hz - tw[2])), sc = sm * (.91 + .09 * ss(0, .62, t) - .05 * ss(.7, 1, t)), kf = sm * .91 + (sc - sm * .91) * .45, fx0 = tw[1] * (1 - kf) - C + ys, bw = 0;
+      var tw = o.tw, q = tw[1] - C, qa = lerp(.72, .40, por) * W2, qb = lerp(.6, .36, por) * W2; q = q > 0 ? Math.min(q, qa) : Math.max(q, -qb); var sm = Math.min(1.05, ((1 - .231) * H2 + oy - 12) / Math.max(1, hz - tw[2])), sc = sm * (.91 + .09 * ss(0, .62, t) - .05 * ss(.7, 1, t)), kf = sm * .91 + (sc - sm * .91) * .45, fx0 = tw[1] * (1 - kf) - C + ys, bw = 0;
       /* 排句子的地方（o.low ＝ [從哪裡開始移, 移好, 開始移回來, 移完]）：上面有句子的格子 ➜ 塔移到右邊 1／3、鐘面在畫面高度 36% 以下；遠的東西只移一點點 ＝ 像真的走上小山 */
       (o.low || []).forEach(function (l) { bw += ss(l[0], l[1], fx) * (1 - ss(l[2], l[3], fx)); }); var ty = 0; if (bw > 0) { ty = Math.max(0, (hy - .265) * H2 - ((P.c ? P.c[2] : tw[2] + 110) - hz) * sc - oy) * bw; q = lerp(q, Math.max(q, lerp(.58, .50, por) * W2), bw); oy = Math.min(oy + ty * .30, Math.max(oy, (hz - c[1]) * kf - (1 - hy) * H2 - 4)); }
       uK.value.set(fx0 + (C - Ca) * .3, fx0, oy, kf);
