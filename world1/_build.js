@@ -6,7 +6,7 @@ const SRC = [['g3sent/audio/', ld('g3sent/audio/aud.js', 'L3AUD')], ['g4sent/aud
 const nk = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
 const IDX = {}; SRC.forEach(([d, A]) => Object.keys(A || {}).forEach(k => { const q = A[k], f = Array.isArray(q) ? q[0] : q; const n = nk(k); if (!IDX[n] && typeof f === 'string' && fs.existsSync(path.join(RT, d, f))) IDX[n] = [d + f, Array.isArray(q) ? q[1] : 1.2]; }));
 const WS = ld('lesson/wsnd.js', 'WPSND');
-const word = w => { const k = w.toLowerCase().replace(/’/g, "'").replace(/[.,?!]/g, ''), q = WS.W[k] || WS.W[k.replace(/'/g, '’')]; return q ? WS.D[q[0]] + q[1] : (IDX[nk(k)] || [null])[0]; };
+const word = w => { const k = w.toLowerCase().replace(/’/g, "'").replace(/[.,?!]/g, ''), q = WS.W[k] || WS.W[k.replace(/'/g, '’')]; const f = q ? WS.D[q[0]] + q[1] + '.mp3' : (IDX[nk(k)] || [null])[0]; if (f && !fs.existsSync(path.join(RT, f))) throw new Error('沒有這個聲音檔：' + w + ' ➜ ' + f); return f; };
 /* 句子：'字/中文 字/中文 .' | 整句中文 | 錯的選項 */
 const P = {
   3: {

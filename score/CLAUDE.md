@@ -1,5 +1,8 @@
 # 成績紀錄（score/）— 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-25 第一百五十次：期末句型進左右對戰、「關鍵在這裡」不再出現 No’m（**不用重新部署**）
+`score/_sal.js` `PRE` 最後面加 `g3sent/audio`、`g4sent/audio`（老師看板 `g3gm_vs-se`／`g4gm_vs-se` 每一題有 🔊）；`score/_why3.js` `okp`：前一個字是 I、you、he、she、it、we、they、What、Who、Where、How 才跟後面的 ’m ’re ’s 合成一格。
+
 ## 2026-12-25 第一百五十次：選項是注音的題也有 🔊、「換一個字再看一次」修好（**不用重新部署**）
 - 選項是注音（「is 的 s 唸哪一個聲音？」➜ z／ㄕ／ㄙ）以前沒有 🔊 ➜ `score/_sal.js` 多一張表 `ZS`（注音 ➜ 那個聲音的檔，資料 ＝ `phonics/map.html` 的 `TT`；小的注音先唸、寫在前面：ㄝ一、ㄨㄜ），`score/_teacher.js` `sOf()` 先查它。量測 `node score/_verify_94.js`（27,190 題，0 失敗）。
 - `score/_why3.js`：關鍵字的黃框標上去以後，那一塊會變高 ➜ 呼叫 `o.fit3(slot)` 重新算一次放不放得下（`lesson/_page.html` 的 `gloss` 也要帶 `in`）。12/9 起 13 個網頁的答錯頁第 ③ 步看不到句子，就是少了這兩個地方。
