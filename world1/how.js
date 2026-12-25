@@ -54,11 +54,11 @@
       [function () { cap(1, '<b>按住</b>' + M('r') + '往前跑'); L.go(fr, .6); ctr(L, 'r', fr); }, function () { if (t > .72 && !I.r) { L.dn(1); key('r', 1); say('n03'); } return p.x > 11.4; }],
       [function () { cap(2, '<b>按一下</b>' + M('up') + '跳起來'); r.go(fj, .36); ctr(r, 'j', fj); k0 = 0; }, function () { if (!k0 && p.x > 14.5) { k0 = 1; r.tap(); key('j', 1); say('n04'); wt = t; } if (k0 === 1 && t > wt + .2) { k0 = 2; key('j', 0); } return k0 === 2 && p.on && t > wt + .5; }],
       [function () { cap(2, '<b>按住</b>' + M('up') + '飛過去'); k0 = 0; }, function () { if (!k0 && p.x > 32.1) { k0 = 1; r.dn(1); key('j', 1); say('n05'); } if (k0 === 1 && p.x > 44.6 && p.on) { k0 = 2; r.off(); key('j', 0); wt = t; } return k0 === 2 && t > wt + .45; }],
-      [function () { g.white(.2, function () { g.plats = []; put(70.6); g.cam.vx = 1; }); }, function () { if (g.cur && I.r && p.x > 74.3) { L.off(); key('r', 0); } return g.cur && !I.r && t > .9; }],
+      [function () { g.white(.2, function () { g.plats = []; put(70.6); g.cam.vx = 1; }); }, function () { if (g.cur && !g._how.b) { g._how.b = 1; L.off(); key('r', 0); cap(3, '<b>石巨神</b>擋住了橋！'); } return H.sq && !I.r && t > .9 && g.words.every(function (q) { return g.t > q.t0 + .4; }); }],
       [function () { cap(3, '先看<b>上面的中文</b>'); var d = H.sq.L[0].lastChild, q = null; r.sz = .42; r.go(function () { return q || (q = mid(d, .5, 1.12)); }, .5); r.pt = 0; }, function () { if (t > .55 && !r.pt) { r.pt = 1; r.tap(); g.blink(); } if (t > 1.05 && r.pt === 1) { r.pt = 2; r.tap(); } return t > 1.5; }],
-      [function () { cap(3, '<b>照順序</b>點英文字'); wd = null; }, function () {
+      [function () { cap(3, '<b>照順序</b>點英文字，打倒牠'); wd = null; }, function () {
         var s = g.cur; if (!s || s.done) return !g._how.w || t > g._how.w; if (!wd && p.st === 'play') { wd = g.words.filter(function (q) { return q.on === 1 && g.good(q); })[0]; if (!wd) return 0; var w = wd, y = g.e.H; r.sz = .55; r.go(function () { return [w.sx, w.sy + Math.min(16, y * .02)]; }, .5); wt = t; }
-        if (wd && t > wt + .62) { r.tap(); g.tap(wd); wd = null; wt = t; if (s.i >= s.q.t.length - 1) g._how.w = t + 1.35; } return 0;
+        if (wd && t > wt + .62) { r.tap(); g.tap(wd); wd = null; wt = t; if (s.i >= s.q.t.length - 1) g._how.w = t + 2.5; } return 0;
       }],
       [function () { r.off(); cap(4, '橋長好了，<b>跑過去！</b>'); L.go(fr, .45); ctr(L, 'r', fr); g._how.w = 0; }, function () { if (t > .55 && !I.r) { L.dn(1); key('r', 1); say('n03'); } if (H.sq && t > 1.2) g.slotsOff(); return p.x > 101.6; }],
       [function () { L.off(); key('r', 0); p.vx = 0; p.st = 'show'; p.pose = 'win'; p.look = .4; say('n12'); wt = 0; }, function () { if (t > .9 && !fin) { fin = 1; end(); } return 0; }]
@@ -66,7 +66,7 @@
     function next() { si++; t = 0; if (ST[si]) ST[si][0](); }
     function clean() { W.hush(); ['l', 'r', 'j'].forEach(function (k) { key(k, 0); }); I.jb = 0; if (H.sq) { H.sq.parentNode.removeChild(H.sq); H.sq = null; g.topY = 0; } H.nv.classList.remove('on'); p.look = undefined; }
     function start() {
-      fin = 0; R.classList.remove('nd'); if (S) { S.parentNode.removeChild(S); S = null; } clean(); g.demoQ = Q; g.enter(zi); g.H.wh.style.opacity = 0; H.pad.style.display = H.j.style.display = ''; H.pz.style.display = H.co.style.display = 'none'; g.cam.fn = null; g.nova.go = null; g._how.w = 0;
+      fin = 0; R.classList.remove('nd'); if (S) { S.parentNode.removeChild(S); S = null; } clean(); g.demoQ = Q; g.enter(zi); g.H.wh.style.opacity = 0; H.pad.style.display = H.j.style.display = ''; H.pz.style.display = H.co.style.display = 'none'; g.cam.fn = null; g.nova.go = null; g._how.w = g._how.b = 0;
       g.plats.forEach(function (q) { q.on = 0; g.dyn.remove(q.G); }); g.plats = []; g.foes.forEach(function (f) { f.G.visible = false; }); g.foes = []; g.trig = []; g.st = g.st.slice(0, 1); g.st[0].after = function () { g.tw(W.B, 'ring', -.030, 4.5); };
       L.a = r.a = 0; L.f = r.f = null; L.hold = r.hold = 0; L.d.style.opacity = r.d.style.opacity = L.r.style.opacity = r.r.style.opacity = 0; put(1); si = -1; next();
       g.onTick = function (dt) { t += dt; L.up(dt); r.up(dt); if (ST[si] && ST[si][1]()) next(); };
