@@ -55,7 +55,8 @@
   /* 封面可以選的主角：[代號, 名字]（只有一位的時候不出現選單）*/
   W.HEROES = [['b24', '藍光巨劍']];
   W.WHO = {
-    b24: { n: '時光鍊金術士', main: ['#14284f', '#3f6fd6'], sec: ['#0b0e1c', '#2a3350'], gold: '#ffcf73', lite: ['#c9d8f0', '#ffffff'], acc: ['#2a6bff', '#8fd8ff'], glow: ['#1fb4ff', '#d8fbff'], fx: '#46d2ff', f2: '#ffd27a', rim: '#8fd8ff' }
+    b24: { n: '時光鍊金術士', main: ['#14284f', '#3f6fd6'], sec: ['#0b0e1c', '#2a3350'], gold: '#ffcf73', lite: ['#c9d8f0', '#ffffff'], acc: ['#2a6bff', '#8fd8ff'], glow: ['#1fb4ff', '#d8fbff'], fx: '#46d2ff', f2: '#ffd27a', rim: '#8fd8ff' },
+    b25: { n: '時光鍊金術士', sw: 'sw24', main: ['#f4ead2', '#5f8fc4'], sec: ['#1c2740', '#3a4a6c'], gold: '#ffcf73', lite: ['#fff6e2', '#ffffff'], acc: ['#ffb43a', '#ffe9a6'], glow: ['#ffb52e', '#fff3c4'], fx: '#ffc64a', f2: '#8fe0ff', rim: '#ffe3a8' }
   };
   W.HDIR = '../../world1/h/';
   /* 光羽毛翅膀的材質：金色骨架照原圖，羽毛會發光、光會流動；sw ＝ 1 ➜ 藍光換成金光（棕髮主角） */
@@ -156,11 +157,11 @@
     /* 腳不要陷進地裡 */
     var B = r.B, gd = !(up > .4 || gl > .4 || h.st === 'dash' || h.st === 'hurt' || h.st === 'ride' || h.air); h.root.updateMatrixWorld(true); var lo = 9; ['L', 'R'].forEach(function (q) { lo = Math.min(lo, v0.setFromMatrixPosition(B['ft' + q].matrixWorld).y - h.y - .122, v0.setFromMatrixPosition(B['to' + q].matrixWorld).y - h.y - .034); }); lo /= h.root.scale.y; var gt = gd ? (lo < 0 || id > .6 || h.st === 'land' ? -lo : 0) : 0; h.gr += (clamp(gt, -.12, .16) - h.gr) * Math.min(1, dt * 22); r.r.position.y = h.gr; h.root.updateMatrixWorld(true);
     h.bl = bl; if (h.st !== h.trS) { h.trS = h.st; h.tr.cut(); } h.tr.up(h.at('bs'), h.at('tip'), bl > .5 && (h.st === 'slash' || h.st === 'dash'), dt);
-    r.mouth(h.mt !== undefined ? h.mt : h.st === 'slash' && h.sk > .62 ? 3 : MT[h.st] || 0, h.e.cam && h.e.cam[0] && h.e.cam[0].position); r.ht.value = (h.fl || 0) * (h.st === 'dash' ? .62 : 1); r.hc.value.lerp(h.st === 'dash' ? h.cB : h.cW, Math.min(1, dt * 30)); r.hair(dt, 0, 0); r.tl.up(dt, h.t, -vx, -vy);
+    r.mouth(h.mt !== undefined ? h.mt : h.st === 'slash' && h.sk > .62 ? 3 : MT[h.st] || 0, h.e.cam && h.e.cam[0] && h.e.cam[0].position); r.ht.value = (h.fl || 0) * (h.st === 'dash' ? .62 : 1); r.hc.value.lerp(h.st === 'dash' ? h.cB : h.cW, Math.min(1, dt * 30)); r.hair(dt, 0, 0); r.tl.up(dt, h.t, -vx, -vy); if (r.pt) r.pt.up(dt, h.t, h.wx || 0, h.wy || 0);
     var on = bl > .3 ? 1 : 0, J = h.J; if (on !== h.swOn) { h.swOn = on; if (on) { J.sw.add(h.swd); h.sg = 0; if (h.onSword) h.onSword(h.gls.p, h.at('tip')); } } h.sg = clamp((h.sg || 0) + dt * (on ? 7.5 : -7), 0, 1); var sg = h.sg; h.swd.visible = sg > .02; h.swd.scale.set(sg, sg * (1 + .25 * Math.sin(sg * Math.PI)), sg); h.swd.g1.rotation.z += dt * (on ? 9 : 1.2); h.swd.bm.uniforms.uP.value = 1 + (1 - sg) * 2.5; h.gls.up(dt, !on && h.st !== 'ride');
     var wg = clamp(gl + (h.w.win || 0) / s * .9, 0, 1); h.wo = (h.wo || 0) + (wg - (h.wo || 0)) * Math.min(1, dt * (wg > (h.wo || 0) ? 13 : 9)); h.wings.up(dt, h.wo, Math.sin(h.t * (gl > .4 ? 3.1 : 2.3)) * (gl > .4 ? .16 : .05) - up * .12, .75 + h.wo * .8 + gl * .5);
     h.gho.up(dt, h.st === 'dash' || (h.st === 'slash' && h.sk < .45)); h.ck.up(dt, h.st === 'slash' || h.st === 'dash' || h.st === 'win' || h.ckOn, h.x, h.y + 1.05 * (h.big || 1), h.z, h.big || 1);
   };
-  HP.jumpTo = function () { if (this.rig) { this.rig.tl.jump(); this.rig.hs = null; } };
+  HP.jumpTo = function () { if (this.rig) { this.rig.tl.jump(); if (this.rig.pt) this.rig.pt.jump(); this.rig.hs = null; } };
   HP.skin = function (who) { if (W.WHO[who] && who !== this.who) this.wear(who); };
 })();

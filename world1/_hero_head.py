@@ -146,15 +146,15 @@ def build(P, af_add, uv, z=dict(F=6., S=6., face=7., ear=8.), Wd=1600):
     """P ＝ Pic；af_add(顏色, 透明) ➜ 放進貼圖；uv(塊, u, v)。回傳 {face, hair}（單位 ＝ 原圖的像素）"""
     out = {}
     # 貼圖先全部放好（大的先放）
-    y0, y1 = 91.6, 222.; bk = Baker(P); c, al = bk.ring(Wd, y0, y1, 5.6); rr = af_add(c, al); hh, ww = al.shape; di = cv2.dilate(al, np.ones((7, 7), np.uint8))
-    bx0, bx1, by0, by1 = 403., 455., 134., 200.; c, alb = P.tex('F', bx0, by0, bx1, by1, z['F']); alb = alb * crop(poly([(400, 120), (460, 120), (451.6, 144.6)] + BANG[2:], ORG['F'], P.im['F'].shape[:2]), ORG['F'], bx0, by0, bx1, by1, z['F']); rb = af_add(c, alb); rs = af_add(strand(), None)
+    y0, y1 = 91.6, 222.; bk = Baker(P); c, al = bk.ring(Wd, y0, y1, 5.6); rr = af_add(c, al, 2); hh, ww = al.shape; di = cv2.dilate(al, np.ones((7, 7), np.uint8))
+    bx0, bx1, by0, by1 = 403., 455., 134., 200.; c, alb = P.tex('F', bx0, by0, bx1, by1, z['F']); alb = alb * crop(poly([(400, 120), (460, 120), (451.6, 144.6)] + BANG[2:], ORG['F'], P.im['F'].shape[:2]), ORG['F'], bx0, by0, bx1, by1, z['F']); rb = af_add(c, alb, 2); rs = af_add(strand(), None, 2)
     ft = face_tex(P, z['face']); rf = af_add(ft, None)
     eF = lambda X, Y: np.abs(X - CF) - W_(Y); eS = lambda X, Y: B_(Y) - (CX['S'] - X); FA = {}
     def reg(k, x0, y0, x1, y1, ext, rows, z_=6.):  # rows ＝ 哪幾段有翹出來
-        c, al = P.tex(k, x0, y0, x1, y1, z_); XX, YY = np.meshgrid(x0 + (np.arange(al.shape[1]) + .5) / z_, y0 + (np.arange(al.shape[0]) + .5) / z_); e = ext(XX, YY); g = sum(sm(a_, a_ + 6, YY) * (1 - sm(b_ - 5, b_, YY)) for a_, b_ in rows); al = al * np.clip((-1.2 + 34 * g ** 1.3 - e) * 2 + .5, 0, 1) * (e > -8); r = (k, af_add(c, al), (x0, y0, x1, y1)); FA[r[1]] = (al, z_); return r
+        c, al = P.tex(k, x0, y0, x1, y1, z_); XX, YY = np.meshgrid(x0 + (np.arange(al.shape[1]) + .5) / z_, y0 + (np.arange(al.shape[0]) + .5) / z_); e = ext(XX, YY); g = sum(sm(a_, a_ + 6, YY) * (1 - sm(b_ - 5, b_, YY)) for a_, b_ in rows); al = al * np.clip((-1.2 + 34 * g ** 1.3 - e) * 2 + .5, 0, 1) * (e > -8); r = (k, af_add(c, al, 2), (x0, y0, x1, y1)); FA[r[1]] = (al, z_); return r
     tone = np.median(ft[int((230 - FY0) * z['face']):int((235 - FY0) * z['face']), ft.shape[1] // 2 - 20:ft.shape[1] // 2 + 20].reshape(-1, 3), 0); out['tone'] = tone; rsw = af_add(np.zeros((24, 24, 3), np.float32) + (tone * np.array([.86, .69, .67])).astype(np.float32), None)
     rL = reg('F', 353., 90., 402., 192., eF, ((89, 107), (121, 140), (160, 184))); rR = reg('F', 466., 130., 507., 194., eF, ((136, 152), (171, 189))); rk = reg('S', 1030., 116., 1065., 204., eS, ((122, 140), (158, 176), (184, 200)))
-    ra = (404., 76., 459., 114.); c, ala = crop(P.im['ah'], ORG['F'], *ra, 7.), crop(P.ah, ORG['F'], *ra, 7.); rah = af_add(c, ala)
+    ra = (404., 76., 459., 114.); c, ala = crop(P.im['ah'], ORG['F'], *ra, 7.), crop(P.ah, ORG['F'], *ra, 7.); rah = af_add(c, ala, 2)
     mc = [mouth(P, i) for i in range(4)]; rm = af_add(np.concatenate([q[0] for q in mc], 1), np.concatenate([q[1] for q in mc], 1))
     u, v = np.meshgrid(np.linspace(0, 1, 15), np.linspace(0, 1, 9)); X = MX0 + (MX1 - MX0) * u; Yg = MY0 + (MY1 - MY0) * v; X = np.clip(X, -.97 * FW(Yg), .97 * FW(Yg)); U, V = uv(rm, (X - MX0) / (MX1 - MX0) / 4, v); O = Out(); O.grid(np.stack([X, Yg, faceZ(X, Yg) + .45], -1), np.stack([U, V], -1)); out['mouth'] = O.get(); out['mo'] = rm[2] / 4.
     # 臉
