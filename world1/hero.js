@@ -56,7 +56,7 @@
   W.HEROES = [['b24', '藍光巨劍'], ['b25', '金色星盤光劍']];
   W.WHO = {
     b24: { n: '時光鍊金術士', main: ['#14284f', '#3f6fd6'], sec: ['#0b0e1c', '#2a3350'], gold: '#ffcf73', lite: ['#c9d8f0', '#ffffff'], acc: ['#2a6bff', '#8fd8ff'], glow: ['#1fb4ff', '#d8fbff'], fx: '#46d2ff', f2: '#ffd27a', rim: '#8fd8ff' },
-    b25: { n: '時光鍊金術士', sw: 'sw25', gl: 'astro', main: ['#f4ead2', '#5f8fc4'], sec: ['#1c2740', '#3a4a6c'], gold: '#ffcf73', lite: ['#fff6e2', '#ffffff'], acc: ['#ffb43a', '#ffe9a6'], glow: ['#ffb52e', '#fff3c4'], fx: '#ffc64a', f2: '#8fe0ff', rim: '#ffe3a8' }
+    b25: { n: '時光鍊金術士', sw: 'sw25', gl: 'astro', gfx: 1, main: ['#f4ead2', '#5f8fc4'], sec: ['#1c2740', '#3a4a6c'], gold: '#ffcf73', lite: ['#fff6e2', '#ffffff'], acc: ['#ffb43a', '#ffe9a6'], glow: ['#ffb52e', '#fff3c4'], fx: '#ffc64a', f2: '#8fe0ff', rim: '#ffe3a8' }
   };
   W.HDIR = '../../world1/h/';
   /* 光羽毛翅膀的材質：金色骨架照原圖，羽毛會發光、光會流動；sw ＝ 1 ➜ 藍光換成金光（棕髮主角） */
@@ -101,7 +101,7 @@
       var sk = new T.Skeleton(sk0.bones, sk0.boneInverses), m = W.shm({ add: 1, tr: 1, side: T.FrontSide, u: { c1: lin(K.fx), c2: lin(K.glow[1]), uA: 0 }, vd: 'varying vec3 vN;\n#include <common>\n#include <skinning_pars_vertex>\n', v: '\n#include <skinbase_vertex>\nvec3 objectNormal=normal;\n#include <skinnormal_vertex>\nvec3 transformed=p;\n#include <skinning_vertex>\nwp=modelMatrix*vec4(transformed,1.);vN=normalize(mat3(modelMatrix)*objectNormal);', fd: 'uniform vec3 c1,c2;uniform float uA;varying vec3 vN;', f: 'vec3 E=normalize(cameraPosition-vWp);float f=pow(1.-abs(dot(normalize(vN),E)),1.4);gl_FragColor=vec4((c1*(.16+f*.9)+c2*f*f*.7)*uA,0.);' }), M = [], a = { a: 0, sk: sk, m: m };
       sk.update = function () { }; ['cloth', 'skin', 'hair', 'face'].forEach(function (n) { var s = new T.SkinnedMesh(c.G[n], m); s.frustumCulled = false; s.visible = false; s.renderOrder = 11; h.e.S.add(s); s.bind(sk, new T.Matrix4()); M.push(s); }); a.M = M; L.push(a);
     })();
-    me.snap = function (v) { var a = L[i = (i + 1) % NG]; a.sk.boneMatrices.set(sk0.boneMatrices); if (a.sk.boneTexture) a.sk.boneTexture.needsUpdate = true; a.a = v || 1; };
+    me.snap = function (v) { var a = L[i = (i + 1) % NG]; a.sk.boneMatrices.set(sk0.boneMatrices.subarray(0, Math.min(sk0.boneMatrices.length, a.sk.boneMatrices.length))); if (a.sk.boneTexture) a.sk.boneTexture.needsUpdate = true; a.a = v || 1; };
     me.up = function (dt, on) { t0 -= dt; if (on && t0 <= 0 && h.e.q > 1) { t0 = .042; me.snap(1); } L.forEach(function (a) { a.a = Math.max(0, a.a - dt * 3.4); var v = a.a > .02; a.m.uniforms.uA.value = a.a * a.a * .85; a.M.forEach(function (s) { s.visible = v; }); }); };
     me.kill = function () { L.forEach(function (a) { a.M.forEach(function (s) { h.e.S.remove(s); }); a.sk.dispose(); a.m.dispose(); }); };
   };
@@ -123,7 +123,7 @@
   };
   var HP = W.Hero.prototype;
   HP.wear = function (who) {
-    var h = this, K = W.WHO[who]; h.who = who; h.K = K; W.rigLoad(K.f || who, function (c) {
+    var h = this, K = W.WHO[who]; h.who = who; h.K = K; h.e.gfx = K.gfx || 0; W.rigLoad(K.f || who, function (c) {
       if (h.who !== who) return; if (h.rig) { h.rig.kill(); h.ck.kill(); h.gls.kill(); h.gho.kill(); }
       h.rig = new W.Rig(h, c, K); h.wings = new W.Wings(h, { tex: c.t.w, info: { wing: c.hd.wing } }, K); h.ck = new W.Clock(h, K); h.swd = W.Sword(h.rig); h.gls = new W.Glass(h); h.gho = new W.Ghost(h, K); h.swOn = -1; h.cW = lin('#ffffff'); h.cB = lin(K.glow[0]).multiplyScalar(1.5); h.tr.m.uniforms.c1.value.copy(lin(K.fx)); h.root.visible = true; h.real = 1; if (h.onReal) h.onReal();
     });
