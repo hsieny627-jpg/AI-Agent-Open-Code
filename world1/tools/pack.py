@@ -3,7 +3,7 @@
 import sys, os, json, struct, re, numpy as np, cv2
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'env'); TERR = os.path.join(HERE, '..', 'terr.js')
-ENV = os.environ.get('W1ENV', '/tmp/claude-0/s/371507992290/scratchpad/env'); os.makedirs(OUT, exist_ok=True)
+ENV = os.environ.get('W1ENV', '/tmp/w1env'); os.makedirs(OUT, exist_ok=True)
 META = os.path.join(HERE, 'kit.json'); K = json.load(open(META)) if os.path.exists(META) else {}
 def load(n): return np.nan_to_num(np.load('%s/r/%s.npy' % (ENV, n)).astype(np.float32), nan=0, posinf=20, neginf=0)
 def fit(a, w, h, wrap=False):
