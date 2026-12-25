@@ -5,7 +5,10 @@
   var RUN = 7.8, G1 = 34, JV = 13.4;
   function el(p, c, h) { var d = document.createElement('div'); d.className = c; if (h !== undefined) d.innerHTML = h; p.appendChild(d); return d; }
   function esc(s) { return String(s).replace(/’/g, '<i class="ap">’</i>'); }
-  W.el = el; W.esc = esc;
+  /* 一個英文字 ➜ 每一個字母的顏色：不發音 ＝ 灰（class gy），’ ＝ 紅（class ap）。位置表 W1GY 是 _build.js 照全站的發音資料做的 */
+  W.gyM = function (w) { var k = String(w).replace(/[.,?!]/g, '').toLowerCase(); return (window.W1GY || {})[k] || ''; };
+  function wd(w) { w = String(w); if (w.indexOf(' ') > 0) return w.split(' ').map(wd).join(' '); var m = W.gyM(w), h = '', i, c; if (!m) return esc(w); for (i = 0; i < w.length; i++) { c = esc(w.charAt(i)); h += m.charAt(i) === 'x' ? '<i class="gy">' + c + '</i>' : c; } return h.replace(/<\/i><i class="gy">/g, ''); }
+  W.el = el; W.esc = esc; W.wd = wd;
 
   /* ===== 聲音：一個播放器；第一次手指碰到就解鎖；每次播放都有安全計時 ===== */
   var A = null, AT = 0, AN = 0; W.root = '../../';
@@ -101,7 +104,7 @@
   };
   /* 字排在站的四周：兩排或三排，不會疊在一起 */
   P.spread = function (s, L) { var c = s.c, W0 = s.w || 11.4, rows = L.length > (s.bk ? 8 : 6) ? 3 : 2, rs = s.rs && rows > 2 ? s.rs : 1.95, R = [], i, y0 = s.y || 2.6, out = [], per = Math.ceil(L.length / rows); for (i = 0; i < L.length; i++) { var r = Math.floor(i / per), k = i % per, m = Math.min(per, L.length - r * per); out.push([c - W0 / 2 + W0 * (k + .5 + (r % 2 ? .22 : -.08)) / m + rnd(-.25, .25), (s.by === undefined ? this.O.top(s.x) : s.by) + y0 + r * rs + rnd(-.2, .2)]); } return out; };
-  P.addW = function (w, i, x, y, dl) { var g = this, d = el(g.ui, 'wd en' + (/^[.?]$/.test(w) ? ' pn' : ''), '<b>' + esc(w) + '</b>'), q = { w: w, i: i, hx: x, hy: y, x: x, y: y, el: d, t0: g.t + (dl || 0), ph: rnd(0, 6), on: 1, sh: 0 }; q.m = new W.Orb(g, q); d.addEventListener('pointerdown', function (ev) { ev.preventDefault(); ev.stopPropagation(); W.unlock(); g.tap(q); }); g.words.push(q); return q; };
+  P.addW = function (w, i, x, y, dl) { var g = this, d = el(g.ui, 'wd en' + (/^[.?]$/.test(w) ? ' pn' : ''), '<b>' + wd(w) + '</b>'), q = { w: w, i: i, hx: x, hy: y, x: x, y: y, el: d, t0: g.t + (dl || 0), ph: rnd(0, 6), on: 1, sh: 0 }; q.m = new W.Orb(g, q); d.addEventListener('pointerdown', function (ev) { ev.preventDefault(); ev.stopPropagation(); W.unlock(); g.tap(q); }); g.words.push(q); return q; };
   P.dropW = function (q) { q.on = 0; if (q.el.parentNode) q.el.parentNode.removeChild(q.el); q.m.kill(); };
   P.need = function () { var s = this.cur; return s && s.q ? s.i : -1; };
   P.tap = function (q) { var g = this; if (!q.on || !g.cur || g.p.st === 'resc' || g.p.st === 'show') return; if (g.lockT > 0) return; if (!g.good(q)) return g.bad(q); if (g.p.st === 'dash') { g.cur.pend = (g.cur.pend || 0) + 1; q.on = 2; (g.dq = g.dq || []).push(q); return; } if (g.dash(q.x, q.y, function () { g.take(q); g.nextQ(); })) q.on = 2; };

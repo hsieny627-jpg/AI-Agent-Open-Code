@@ -55,7 +55,7 @@
   /* 封面可以選的主角：[代號, 名字]（只有一位的時候不出現選單）*/
   W.HEROES = [['b24', '藍光巨劍'], ['b25', '金色光劍']];
   W.WHO = {
-    b24: { n: '時光鍊金術士', main: ['#14284f', '#3f6fd6'], sec: ['#0b0e1c', '#2a3350'], gold: '#ffcf73', lite: ['#c9d8f0', '#ffffff'], acc: ['#2a6bff', '#8fd8ff'], glow: ['#1fb4ff', '#d8fbff'], fx: '#46d2ff', f2: '#ffd27a', rim: '#8fd8ff' },
+    b24: { n: '時光鍊金術士', male: 1, main: ['#14284f', '#3f6fd6'], sec: ['#0b0e1c', '#2a3350'], gold: '#ffcf73', lite: ['#c9d8f0', '#ffffff'], acc: ['#2a6bff', '#8fd8ff'], glow: ['#1fb4ff', '#d8fbff'], fx: '#46d2ff', f2: '#ffd27a', rim: '#8fd8ff' },
     b25: { n: '時光鍊金術士', sw: 'sw25', gl: 'astro', gfx: 1, main: ['#f4ead2', '#5f8fc4'], sec: ['#1c2740', '#3a4a6c'], gold: '#ffcf73', lite: ['#fff6e2', '#ffffff'], acc: ['#ffb43a', '#ffe9a6'], glow: ['#ffb52e', '#fff3c4'], fx: '#ffc64a', f2: '#8fe0ff', rim: '#ffe3a8' }
   };
   W.HDIR = '../../world1/h/';
