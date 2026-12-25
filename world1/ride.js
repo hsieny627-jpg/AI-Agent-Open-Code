@@ -13,7 +13,7 @@
 
   /* ===== 天空重機 ===== */
   RD.bike = {
-    n: '天空重機', sy: 0, ps: 'bike', vw: 'back', lk: 1.30, mk: function (g) {
+    n: '天空重機', lv: .54, sy: 0, ps: 'bike', vw: 'back', lk: 1.30, mk: function (g) {
       var G = new T.Group(), A, B, b = 0; A = load(g, 'bike', 'blue', 1.7, function (m, h) { h.parts.forEach(function (q) { if (q.k === 'wr' || q.k === 'wf') { disc(m, '#48dcff', 1, .56, q.p[0], q.p[1], .02); } }); }); B = load(g, 'bikeb', 'blue', 1.7, function (m, h) { h.ex.concat(h.pod).forEach(function (q, i) { disc(m, '#48dcff', 0, i < 2 ? .22 : .17, q[0], q[1], q[2] + .1); }); }); G.add(A, B); B.visible = false; B.rotation.y = -PI / 2;
       return { G: G, view: function (v) { b = v; A.visible = !v; B.visible = !!v; }, up: function (dt, t, p) {
         var m = A.m, h; if (!b && m) { m.pt.wr.rotation.z -= dt * 21; m.pt.wf.rotation.z -= dt * 21; h = A.h; var c = Math.cos(G.rotation.z), s = Math.sin(G.rotation.z), k = G.scale.x; [[h.ex, 2], [[h.ex[0], h.ex[1], -h.ex[2]], 1]].forEach(function (q) { jet(g, p[0] + (q[0][0] * c - q[0][1] * s) * k, p[1] + (q[0][0] * s + q[0][1] * c) * k, p[2] + q[0][2] * k, -9, 0, q[1], '#48dcff'); }); }
@@ -30,7 +30,7 @@
   };
   /* ===== 機械鯨魚：尾巴上下擺、鰭划水、齒輪轉、圓頂發光 ===== */
   RD.whale = {
-    n: '機械鯨魚', sy: 0, ps: 'ride', vw: 'back', lk: 1.32, big: 1, mk: function (g) {
+    n: '機械鯨魚', lv: .66, sy: 0, ps: 'ride', vw: 'back', lk: 1.32, big: 1, mk: function (g) {
       var G = new T.Group(), D, A = load(g, 'whale', 'blue', 1.7, function (m, h) { [1, -1].forEach(function (k) { disc(m, '#48dcff', 0, .34, h.eye[0], h.eye[1], h.eye[2] * k + .06 * k); }); D = disc(m, '#ffd79a', 0, .95, h.dome[0], h.dome[1] + .12, .1); }), b = 0; G.add(A);
       return { G: G, view: function (v) { b = v; if (D) D.rotation.y = v ? -PI / 2 : 0; }, up: function (dt, t, p) {
         var m = A.m, q = Math.sin(t * 4.2), k = G.scale.x; if (!m) return; m.pt.tail.rotation.z = .10 + q * .30; m.pt.fl.rotation.x = .10 + Math.sin(t * 2.6) * .22; m.pt.fr.rotation.x = -.10 - Math.sin(t * 2.6) * .22; m.pt.fl.rotation.z = m.pt.fr.rotation.z = Math.sin(t * 2.6 + 1.2) * .16; m.pt.g1.rotation.z -= dt * 2.6; m.pt.g2.rotation.z += dt * 1.7; G.rotation.z = Math.cos(t * 4.2) * .022;
@@ -81,10 +81,10 @@
   /* 坐電梯離開：從上面降下來 ➜ 門打開 ➜ 主角跑進去 ➜ 門關起來 ➜ 往上衝 */
   var TR0 = P.trip; P.trip = function () {
     var g = this, p = g.p, O = g.vt, c = g.cam; if (W.peek('ride', W.RIDES) !== 'lift' || !O) return TR0.call(g); W.bag('ride', W.RIDES);
-    var t = 0, ph = 0, Y = p.y, x0 = p.x, x1 = x0 + 2.7, r, h = 0, v = 0; g.trp = 1; g.vk = null; p.st = 'mode'; p.vx = p.vy = 0; p.on = 0; p.dir = 1; p.sl = p.ju = 0; g.hero.pit = 0; g.relax(); g.hero.sw = 0; g.nova.face('happy'); g.wow('星星電梯！'); r = g.ride('lift');
+    var t = 0, ph = 0, Y0 = p.y, Y = Y0 + .80, x0 = p.x, x1 = x0 + 2.7, r, h = 0, v = 0;   /* 電梯的底座比地板低 .86 公尺 ➜ 停高一點，主角跳進去 */ g.trp = 1; g.vk = null; p.st = 'mode'; p.vx = p.vy = 0; p.on = 0; p.dir = 1; p.sl = p.ju = 0; g.hero.pit = 0; g.relax(); g.hero.sw = 0; g.nova.face('happy'); g.wow('星星電梯！'); r = g.ride('lift');
     g.mode = function (dt) {
-      t += dt; if (ph === 0) { var u = clamp(t / .62, 0, 1); g.rideUp(dt, x1, Y + 13 * Math.pow(1 - u, 2.2), -.2, 0); g.hero.set('win'); if (u >= 1) { ph = 1; t = 0; O.drip(x1, 0, 1.6); O.wave(x1, Y + 1, 1.4); g.puff(x1, Y, 16); W.fx(g.e, 'star', { x: x1, y: Y + 1.6, z: 1.4, s: 5.4, d: .5, a: 1.1 }); r.door(1); } }
-      else if (ph === 1) { g.rideUp(dt, x1, Y + Math.exp(-t * 9) * Math.sin(t * 34) * .10, -.2, 0); var w = clamp((t - .16) / .46, 0, 1); p.x = lerp(x0, x1, w); p.z = lerp(0, -.1, w); p.y = Y; if (w > 0 && w < 1) { g.hero.set('run'); g.hero.rk = 1.1; g.hero.ph = (g.hero.ph + dt * 2.6) % 1; } else { g.hero.set(w >= 1 ? 'win' : 'idle'); if (w >= 1) p.look = .30; } if (t > .74) r.door(0); if (t > 1.10) { ph = 2; t = 0; r.go = 1; O.wave(x1, Y + 1.4, 1.5); O.drip(x1, 0, 1.8); W.fx(g.e, 'pillar', { x: x1, y: Y + 3, z: -.6, s: 9, d: .9, a: 1, hold: 1, ro: 9 }); } }
+      t += dt; if (ph === 0) { var u = clamp(t / .62, 0, 1); g.rideUp(dt, x1, Y + 13 * Math.pow(1 - u, 2.2), -.2, 0); g.hero.set('win'); if (u >= 1) { ph = 1; t = 0; O.drip(x1, 0, 1.6); O.wave(x1, Y + 1, 1.4); g.puff(x1, Y0, 16); W.fx(g.e, 'star', { x: x1, y: Y + 1.6, z: 1.4, s: 5.4, d: .5, a: 1.1 }); r.door(1); } }
+      else if (ph === 1) { g.rideUp(dt, x1, Y + Math.exp(-t * 9) * Math.sin(t * 34) * .10, -.2, 0); var w = clamp((t - .16) / .46, 0, 1); p.x = lerp(x0, x1, w); p.z = lerp(0, -.1, w); p.y = lerp(Y0, Y, w) + Math.sin(w * PI) * .55; if (w > 0 && w < 1) g.hero.set(w < .62 ? 'jump' : 'fall'); else { g.hero.set(w >= 1 ? 'win' : 'idle'); if (w >= 1) { p.y = Y; p.look = .30; } } if (t > .74) r.door(0); if (t > 1.10) { ph = 2; t = 0; r.go = 1; O.wave(x1, Y + 1.4, 1.5); O.drip(x1, 0, 1.8); W.fx(g.e, 'pillar', { x: x1, y: Y + 3, z: -.6, s: 9, d: .9, a: 1, hold: 1, ro: 9 }); } }
       else { v += dt * 26; h += v * dt; g.rideUp(dt, x1, Y + h, -.2, 0); p.x = x1; p.y = Y + h; p.look = .30; g.hero.set('win'); if (ph === 2 && h > 3.4) { ph = 3; g.iris({ a: .46, x: .5, y: .92 }, function () { O.G.visible = false; O.light(0); c.fn = null; g.hero.big = 0; p.z = 0; g.hero.roll = g.hero.pit = 0; g.tun('lift'); }); } }
     };
     c.fn = function () { var e = g.e, a = e.W / e.H, D = 11.2 * (a < 1.25 ? Math.min(1.75, 1.25 / a) : 1), q = U.ss ? 0 : 0, k = clamp(ph === 0 ? t / .6 : 1, 0, 1), x = lerp(x0 + .6, x0 + 1.7, k * k * (3 - 2 * k)), y = h * .80; e.look([x - .12 * D, Y + 1.9 + D * .06 + y, D * .987], [x, Y + 1.75 + y * 1.06, 0], 46, 1); };

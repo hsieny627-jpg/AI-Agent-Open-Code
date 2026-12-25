@@ -122,7 +122,7 @@
     var out = function (o) { g.iris(o || { a: .42 }, function () { O.G.visible = false; O.light(0); c.fn = null; g.hero.big = 0; p.z = 0; g.hero.roll = g.hero.pit = 0; g.tun(k); }); };
     if (RD[k]) {
       if (RD[k].n) g.wow(RD[k].n + '！'); if (k === 'wing') { g.hero.fly(W.bag('fw', Object.keys(W.FW), function (q) { return q !== g.wgk; })); g.wgk = g.hero.fk; g.wow(W.FW[g.wgk].n + '！'); W.fx(g.e, 'feather', { x: p.x, y: p.y + 1, z: -.2, s: 6, d: 1, a: 1.1 }); W.fx(g.e, 'star', { x: p.x, y: p.y + 1.1, z: .2, s: 5.4, d: .5, a: 1.1, c: W.FW[g.wgk].c }); }
-      r = g.ride(k); var gr = RD[k].grow, mid = k === 'wing', Tn = gr || mid ? .75 : 1.15, bx = x0 + (k === 'drag' ? .4 : 0), by = Y0 + (k === 'drag' ? .9 : .28);
+      r = g.ride(k); var gr = RD[k].grow, mid = k === 'wing', Tn = gr || mid ? .75 : 1.15, bx = x0 + (k === 'drag' ? .4 : 0), by = Y0 + (k === 'drag' ? .9 : RD[k].lv || .28);   /* lv ＝ 停在地面上多高（輪子、肚子不可以陷進地板）*/
       g.mode = function (dt) {
         t += dt; var q, u; if (ph === 0) {
           u = clamp(t / Tn, 0, 1); q = 1 - Math.pow(1 - u, 2.4); if (gr) { r.G.scale.setScalar(Math.max(.001, U.back(clamp(u * 1.3, 0, 1)))); g.rideUp(dt, x0, Y0 - RD[k].sy * (1 - q), 0, 0); g.hero.set(u > .5 ? 'fall' : 'idle'); p.y = Y0 + q * .02; }
@@ -200,6 +200,6 @@
   LAY.pass = function () { var A = [], k, i, z; for (k = 0; k < 9; k++) { z = -3.2 - k * 2.7; for (i = 0; i < 5; i++) { A.push([1 - 2.7, 5.6 * (i + .5) / 5, z, 1.0, 1.07, 1.1, 0, 0, 0]); A.push([1 + 2.7, 5.6 * (i + .5) / 5, z, 1.0, 1.07, 1.1, 0, 0, 0]); } for (i = 0; i < 7; i++) { var a = PI * (i + .5) / 7; A.push([1 + Math.cos(a) * 2.7, 5.6 + Math.sin(a) * 2.7, z, 1.0, 1.16, 1.1, 0, 0, a]); } } for (k = 0; k < 20; k++) A.push([1, .06, -1.6 - k * 1.3, 3.0, .12, 1.1, 0, 0, 0]); return A; };
 
   /* ===== 接進每一格 ===== */
-  var SP0 = P.step; P.step = function (dt) { var g = this; W.VTW = g.vt; SP0.call(g, dt); g.irUp(Math.min(dt, .05)); };
+  var SP0 = P.step; P.step = function (dt) { var g = this; W.VTW = g.vt; SP0.call(g, dt); g.irUp(Math.min(dt, .05)); var h = g.trp || g.sky ? 1 : 0; if (h !== g._pdh) { g._pdh = h; g.H.pad.style.display = g.H.j.style.display = h ? 'none' : ''; if (h) { g.in.l = g.in.r = g.in.j = 0; g.H.zn.classList.remove('on'); } } };   /* 坐交通工具、在奇幻的地方：不用左右和跳的按鈕 */
   var EN0 = P.enter; P.enter = function (z) { var g = this, r = g.rd; if (!g.lapGo) g.home(); else { g.vk = null; g.sky = null; if (g.vt) { g.vt.G.visible = false; g.vt.light(0); } if (g.tn) g.tn.G.visible = false; } EN0.call(g, z); if (g.dyn) g.dyn.visible = true; if (r && g.lapGo) g.rd = r; };
 })();
