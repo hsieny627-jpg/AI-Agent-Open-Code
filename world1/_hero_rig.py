@@ -214,11 +214,12 @@ def planar(P_, view, box, z, Zf, nr, nc, wfn, lift=None, ero=0, gl=.16, sides=(1
 # ── 背心：前面一片＋下面一圈（兩個尖角，照圖剪）──
 DK[0] = 96 if GIRL else 0; GM[0] = .22 if GIRL else 1.  # 少女的背心是金黃色的布（不是金屬）
 vest = Tube(300, 530, lambda y: -XI(y), XI, lambda y: ZF(y) - 1.0, ZB, e=2.15, ph=(-1.15, 1.15)); vest.paint(dict(F=[(399, 346), (460, 346), (460, 440), (463.5, 470), (467.5, 492), (472, 514), (429.5, 530), (387, 514), (391.5, 492), (395.5, 470), (399, 440)]), 420, 460, bnd=(200, 201), ero=2, gl=.22, wrap=False); vest.mesh(M, 18, 16, lambda P, y, p: spineW(P, y), ys=np.linspace(338, 530, 18))
-SKH = lambda I: np.interp(np.abs(((I + np.pi) % (2 * np.pi)) - np.pi), [0, .06, .345, 1.22, 1.6, 2.0, 2.905, 3.08, np.pi], [517, 519, 563, 523, 520, 523, 555.5, 529, 527])
+SKH = lambda I: np.interp(np.abs(((I + np.pi) % (2 * np.pi)) - np.pi), [0, .06, .345, 1.22, 1.6, 2.0, 2.905, 3.08, np.pi], [517, 519, 563, 523, 520, 523, 555.5, 529, 527]) if not GIRL else np.interp(np.abs(((I + np.pi) % (2 * np.pi)) - np.pi), [0, .06, .345, 1.22, 1.6, 2.0, 2.6, 2.905, np.pi], [517, 519, 563, 523, 520, 522, 531, 535, 536.5])  # 少女的後面是平滑的弧線
 SKX = tab((480, 80), (497, 81.5), (524, 84), (565, 86.5)); SKF = tab((480, 70), (500, 71.5), (524, 74.5), (565, 79)); SKB = tab((480, -50), (505, -56), (530, -61), (560, -66))
 def skirt():
-    y0 = 484.; f = lambda u, v: (lambda I: (lambda J: np.stack([SKX(J) * sp(np.sin(I), 2 / 2.15), J, (SKF(J) + SKB(J)) / 2 + (SKF(J) - SKB(J)) / 2 * sp(np.cos(I), 2 / 2.15)], -1))(y0 + v * (SKH(I) - y0)))((u * 2 - 1) * np.pi)
+    y0 = 484.; f = lambda u, v: (lambda I: (lambda J: (lambda n: np.stack([SKX(J) * sp(np.sin(I), n), J, (SKF(J) + SKB(J)) / 2 + (SKF(J) - SKB(J)) / 2 * sp(np.cos(I), n)], -1))(2 / (2.15 + 1.35 * sm(494, 512, J))))(y0 + v * (SKH(I) - y0)))((u * 2 - 1) * np.pi)
     F = [(346, 500), (385.5, 518.5), (389, 503), (470, 503), (473.5, 518.5), (513, 500), (511, 523), (461, 563), (429.5, 517), (398, 563), (348, 523)]; S_ = [(914, 500), (934, 517), (998, 494), (999, 511), (962, 542), (930, 566), (919, 545), (915, 520)]; B = [(1490, 501), (1526, 513), (1573, 518), (1620, 513), (1656, 501), (1654, 523), (1596, 555), (1573, 528), (1550, 555), (1492, 523)]
+    if GIRL: B = [(1490, 501), (1526, 513), (1573, 518), (1620, 513), (1656, 501), (1654, 520.5), (1620, 531.5), (1573, 536.5), (1526, 531.5), (1492, 520.5)]
     p = Patch(f, 1000, 150, dict(F=F, S=S_, B=B), (0, 520, 5), gl=.22, ero=2); us = np.unique(np.concatenate([np.linspace(0, 1, 49), (np.array([-2.905, -.345, -.06, 0, .06, .345, 2.905]) / np.pi + 1) / 2])); P = p.mesh(8, 0, lambda q: mix(len(q), [('spine', 1 - sm(490, 540, q[:, 1])), ('hips', sm(490, 540, q[:, 1]))]), us=us)
     o = P[-1]; i = o * np.array([.96, 1, .96]) + np.array([0, -1.5, 0]); q = np.stack([o, i]); uu, vv = at.uv(band, np.zeros((2, len(us))) + .5, np.zeros((2, len(us))) + .5); put(M, q, uu, vv, mix(q[..., 0].size, [('hips', 1.)]))
 skirt(); GM[0] = 1.; DK[0] = 0
@@ -326,7 +327,7 @@ lg = Leg(478, 846, li, lx, lf, lb, e=2.2); lg.pr = lg0.pr; KN = 802
 def legW(P, y, p):
     n = len(y); q = np.sin(p); a = sm(520, 600, y + 14 * q); b = sm(575, 665, y); e1 = sm(KN - 46, KN + 2, y); e2 = sm(KN - 2, KN + 46, y); up = 1 - e1; w1 = sm(960, 1000, y); w2 = sm(996, 1026, y)
     return mix(n, [('hips', (1 - a)), ('hhL', a * (1 - b)), ('ulL', a * b * up), ('knL', a * b * (1 - up) * (1 - e2)), ('llL', a * b * e2 * (1 - w2)), ('ftL', a * b * e2 * w2)])
-for sd in (1, -1): lg.mesh(M, 30, 24, legW, side=sd, r=lg0.r, ys=np.r_[np.linspace(478, 590, 8), np.linspace(605, 740, 9), np.linspace(752, 846, 13)])
+for sd in (1, -1): lg.mesh(M, 30, 24, legW, side=sd, r=lg0.r, ys=np.r_[np.linspace(507, 590, 7), np.linspace(605, 740, 9), np.linspace(752, 846, 13)])
 leather = tex(np.clip(flat((74, 50, 42), 200, 36, 4) * (1 - .35 * np.abs(np.linspace(-1, 1, 36))[:, None, None] ** 6), 0, 255).astype(np.float32), .42)
 def buckle(T, t, p, W, w=9., h=11.):  # 皮帶扣：方框
     c = T.at(t, p, grow=3.4); e = 1e-2; u = T.at(t, p + e) - T.at(t, p - e); u /= np.linalg.norm(u); v = np.array([0, 1., 0]); n = np.cross(v, u); n *= np.sign(n @ (c - T.at(t, p, grow=-5))); fr = [(-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1)]; o = np.array([c + u * x * w + v * y * h for x, y in fr]); i = np.array([c + u * x * (w - 3.2) + v * y * (h - 3.2) for x, y in fr]); q = np.stack([o - n * 2, o + n * 1.6, i + n * 1.6, i - n * 2]); uu, vv = at.uv(plain, np.zeros((4, 5)) + .5, np.array([[0.] * 5, [.3] * 5, [.8] * 5, [1.] * 5])); return q, uu, vv, W(q.reshape(-1, 3), np.full(20, float(t)), np.full(20, float(p)))
