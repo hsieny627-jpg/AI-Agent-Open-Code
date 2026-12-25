@@ -99,7 +99,9 @@ def step_sky():
     # 原本就看得到的地方 ➜ 用原圖（邊邊慢慢接）
     k2 = np.zeros((ch, cw), bool); k2[-Y0:-Y0 + H, -X0:-X0 + W] = kn; C = np.zeros((ch, cw, 3), np.float32); C[-Y0:-Y0 + H, -X0:-X0 + W] = a1; dt = cv2.distanceTransform(k2.astype(np.uint8), cv2.DIST_L2, 5); w = np.clip((dt - 1) / CF.FEATHER, 0, 1); w = w * w * (3 - 2 * w)
     # 接的地方顏色也要對：已知的「原圖 − 補的」往外擴散、慢慢變 0
-    r = (C - F) * k2[..., None]; s = 18; kk = k2.astype(np.float32); ro = cv2.GaussianBlur(r, (0, 0), s) / np.maximum(cv2.GaussianBlur(kk, (0, 0), s), .02)[..., None]; do = cv2.distanceTransform((~k2).astype(np.uint8), cv2.DIST_L2, 5); F = F + ro * np.exp(-do / 26)[..., None] * (1 - 0 * w[..., None]); O = np.clip(np.where(k2[..., None], F * (1 - w[..., None]) + C * w[..., None], F), 0, 1); sv('sky', O); show('sky', O, .6)
+    r = (C - F) * k2[..., None]; s = 18; kk = k2.astype(np.float32); ro = cv2.GaussianBlur(r, (0, 0), s) / np.maximum(cv2.GaussianBlur(kk, (0, 0), s), .02)[..., None]; do = cv2.distanceTransform((~k2).astype(np.uint8), cv2.DIST_L2, 5); F = F + ro * np.exp(-do / 26)[..., None]; O = np.clip(np.where(k2[..., None], F * (1 - w[..., None]) + C * w[..., None], F), 0, 1)
+    for r0, r1, sg in ((0, -Y0 - 60, 46), (-Y0 - 60, -Y0 - 16, 20), (-Y0 - 16, -Y0 + 6, 7)): q = cv2.GaussianBlur(O[:-Y0 + 60], (0, 0), sigmaX=sg, sigmaY=2); wy = np.clip((r1 - np.arange(-Y0 + 60)) / 26, 0, 1)[:, None, None]; O[:-Y0 + 60] = O[:-Y0 + 60] * (1 - wy) + q * wy
+    sv('sky', O); show('sky', O, .6)
 # ---------- 4. 被前面東西擋住的地方補出來（LaMa）＋ 邊邊的顏色洗乾淨（減掉後面透過來的天空） ----------
 def spread(a, w):
     """有顏色的地方往外擴散（給透明的地方用：縮小的時候邊邊才不會髒）"""
@@ -111,6 +113,7 @@ def step_fill():
     for i, n in enumerate(N):
         c = CF.LAYERS[n]; x0, y0, x1, y1 = [v * K for v in c['box']]; I = A.copy(); a = full(n); hm = np.zeros((H * K, W * K), bool); fr = np.zeros_like(hm)
         for p in c.get('hide', []): hm |= poly(p)
+        if hm.any(): hm = dil(hm, 3)
         for m in N[i + 1:]: fr |= dil(full(m) > .03, 4)
         for p in CF.FRONT: fr |= poly(p)
         hole = hm | (fr & ~(a > .97)) if n != 'ri' else hm | fr
@@ -169,6 +172,54 @@ def step_gear():
         e = np.zeros(sh, bool)
         for p in P: e |= poly([(x - x0, y - y0) for x, y in p], K, sh)
         L[..., 3] *= 1 - soft(e, .8); L[..., 3] = np.where(L[..., 3] < .02, 0, L[..., 3]); sv(n + '_d', L); a = L[..., 3:]; show('d_' + n, L[..., :3] * a + (1 - a) * np.array([.55, .70, .85]), min(1, 1500 / sh[1]))
+# ---------- 6. 排成一張大圖（atlas）＋ 會動的地方（flow：水往哪裡流、sway：葉子搖）＋ 位置表寫進 terr.js ----------
+def soft_rect(w, h, f): yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); return f((xx + .5) / w, (yy + .5) / h)
+def pack_rects(R, W_, H_):
+    """最大空白長方形（MaxRects，不轉方向）：R ＝ [(名字, 寬, 高)]；放不下回傳 None"""
+    free = [(0, 0, W_, H_)]; out = {}
+    for n, w, h in sorted(R, key=lambda r: -max(r[1], r[2]) * 4 - min(r[1], r[2])):
+        b = None
+        for (x, y, fw, fh) in free:
+            if fw >= w and fh >= h:
+                k = (min(fw - w, fh - h), max(fw - w, fh - h))
+                if b is None or k < b[0]: b = (k, x, y)
+        if b is None: return None
+        _, x, y = b; out[n] = (x, y); nf = []
+        for (fx, fy, fw, fh) in free:
+            if x >= fx + fw or x + w <= fx or y >= fy + fh or y + h <= fy: nf.append((fx, fy, fw, fh)); continue
+            if x > fx: nf.append((fx, fy, x - fx, fh))
+            if x + w < fx + fw: nf.append((x + w, fy, fx + fw - x - w, fh))
+            if y > fy: nf.append((fx, fy, fw, y - fy))
+            if y + h < fy + fh: nf.append((fx, y + h, fw, fy + fh - y - h))
+        free = [r for i, r in enumerate(nf) if not any(j != i and q[0] <= r[0] and q[1] <= r[1] and q[0] + q[2] >= r[0] + r[2] and q[1] + q[3] >= r[1] + r[3] and (q != r or j < i) for j, q in enumerate(nf))]
+    return out
+def step_pack():
+    from PIL import Image
+    AW, AH = CF.ATLAS; PD = 6; S = {}; T = {'hz': CF.HZ, 'w': W, 'h': H, 'cv': list(CF.CANVAS), 'l': [], 'g': [], 's': {}}; al4 = {}
+    for n, c in CF.LAYERS.items():
+        a = ld(n + ('_d' if n in CF.ER else '_c')); q = CF.SIZE.get(n, K) / K; m = a[..., 3] > .012; ys = np.where(m.any(1))[0]; xs = np.where(m.any(0))[0]; y0, y1, x0, x1 = max(0, ys[0] - 2), ys[-1] + 3, max(0, xs[0] - 2), xs[-1] + 3; a = a[y0:y1, x0:x1]; h, w = a.shape[:2]; bx = (c['box'][0] + x0 / K, c['box'][1] + y0 / K, w / K, h / K)
+        if q != 1: p = cv2.resize(np.dstack([a[..., :3] * a[..., 3:], a[..., 3]]), (int(round(w * q)), int(round(h * q))), interpolation=cv2.INTER_AREA); u = p[..., 3]; a = np.dstack([spread(p[..., :3] / np.maximum(u, 1e-3)[..., None], np.clip(u * 1.2, 0, 1)), u])
+        S[n] = a; al4[n] = (bx, a.shape[:2])
+    for n in CF.SPR: S['g_' + n] = ld('g_' + n)
+    for n in ('hand', 'mist', 'mist2'): S['g_' + n] = ld('g_' + n)
+    bl = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)); wh = lambda a: np.dstack([np.ones(a.shape + (3,), np.float32), a])
+    S['g_ray'] = wh(soft_rect(64, 256, lambda x, y: bl(np.minimum(x, 1 - x) * 2.6) * bl(y * 5) * bl((1 - y) * 1.5))); S['g_glow'] = wh(soft_rect(160, 160, lambda x, y: np.clip(1 - np.hypot(x * 2 - 1, y * 2 - 1), 0, 1) ** 2.2))
+    R = [(n, (a.shape[1] + PD * 2 + 3) // 4 * 4, (a.shape[0] + PD * 2 + 3) // 4 * 4) for n, a in S.items()]; pos = pack_rects(R, AW, AH); print('面積', sum(r[1] * r[2] for r in R) / AW / AH, '放得下' if pos else '放不下！'); assert pos
+    O = np.zeros((AH, AW, 4), np.float32); FL = np.full((AH // 4, AW // 4, 3), .5, np.float32); FL[..., 2] = 0
+    for n, a in S.items():
+        x, y = pos[n]; h, w = a.shape[:2]; O[y:y + h + PD * 2, x:x + w + PD * 2] = cv2.copyMakeBorder(a, PD, PD, PD, PD, cv2.BORDER_REPLICATE); O[y:y + h + PD * 2, x:x + w + PD * 2, 3] = 0; O[y + PD:y + PD + h, x + PD:x + PD + w, 3] = a[..., 3]; uv = [(x + PD) / AW, 1 - (y + PD + h) / AH, (x + PD + w) / AW, 1 - (y + PD) / AH]
+        if n in CF.LAYERS:
+            bx = al4[n][0]; T['l'].append([n] + [round(v, 2) for v in bx] + [round(v, 5) for v in uv]); k = w / bx[2] / 4; ox, oy = (x + PD) / 4 - bx[0] * k, (y + PD) / 4 - bx[1] * k; r = np.s_[(y + PD) // 4:(y + PD + h) // 4 + 1, (x + PD) // 4:(x + PD + w) // 4 + 1]
+            for (p, dx, dy, b) in CF.FLOW.get(n, []): m = np.zeros(FL.shape[:2], np.uint8); cv2.fillPoly(m, [np.round((np.array(p) * k + [ox, oy]) * 16).astype(np.int32)], 1, cv2.LINE_8, 4); m = cv2.GaussianBlur(ero(m > 0, max(1, int(b * k * .8))).astype(np.float32), (0, 0), max(.8, b * k * .6)); FL[r + (0,)] += (m * dx / 127.5)[r]; FL[r + (1,)] += (m * dy / 127.5)[r]
+            for (p, s, b) in CF.SWAY.get(n, []): m = np.zeros(FL.shape[:2], np.uint8); cv2.fillPoly(m, [np.round((np.array(p) * k + [ox, oy]) * 16).astype(np.int32)], 1, cv2.LINE_8, 4); FL[r + (2,)] = np.maximum(FL[r + (2,)], (cv2.GaussianBlur(m.astype(np.float32), (0, 0), max(.8, b * k)) * s)[r])
+        else: T['s'][n[2:]] = [round(v, 5) for v in uv]
+    T['g'] = [[g[0], round(g[1][0], 2), round(g[1][1], 2), g[2], g[3], g[4], g[5], list(g[6]), list(g[7]) if isinstance(g[7], tuple) else g[7], list(g[8]), g[9] if len(g) > 9 else 0] for g in CF.GEARS]; T['c'] = [CF.CLK['layer'], CF.CLK['c'][0], CF.CLK['c'][1]] if CF.CLK else 0
+    q8 = lambda a: (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8); os.makedirs(SITE, exist_ok=True)
+    Image.fromarray(q8(O), 'RGBA').save(SITE + '/%sa.webp' % ZN, quality=CF.Q[0], method=6, exact=True, alpha_quality=95); Image.fromarray(q8(ld('sky'))).save(SITE + '/%ss.webp' % ZN, quality=CF.Q[1], method=6); Image.fromarray(q8(FL)).save(SITE + '/%sm.webp' % ZN, lossless=True, method=6); show('atlas', O[..., :3] * O[..., 3:] + (1 - O[..., 3:]) * .4, .35); show('flow', FL)
+    f = os.path.join(HERE, '..', 'terr.js'); t = open(f, encoding='utf8').read(); mk = '/*PT:%s*/' % ZN; j = json.dumps(T, separators=(',', ':'), ensure_ascii=False)
+    if mk in t: i = t.index(mk) + len(mk); e = t.index(mk, i); open(f, 'w', encoding='utf8').write(t[:i] + j + t[e:])
+    else: print('terr.js 裡沒有', mk, '➜ 位置表：', OUT + '/table.json')
+    open(OUT + '/table.json', 'w').write(j); print({n: os.path.getsize(SITE + '/%s%s.webp' % (ZN, n)) // 1024 for n in 'asm'}, 'KB')
 ONLY = [s for s in STEP if s in CF.LAYERS]
 if __name__ == '__main__':
     for s in STEP:
