@@ -1,4 +1,4 @@
-/* node listen/2026-12-25_W1/_verify.js [VP=0～3] [ONLY=touch,sky,life,mech,how,up,end,gen,bot] [G=3 或 4] [BOT=3,4] [SHOW=1] — 《World One》試玩頁量測（2026-12-26 照新玩法重寫）
+/* node listen/2026-12-25_W1/_verify.js [VP=0～3] [ONLY=touch,sky,ride,life,mech,how,up,end,gen,bot] [G=3 或 4] [BOT=3,4] [SHOW=1] — 《World One》試玩頁量測（2026-12-26 照新玩法重寫）
    touch ① 四種螢幕都打得開、沒有錯誤 ② 真的用手指按：跑、跳、滑翔、暫停 ③ 點錯字 ➜ 掉進神祕地宮、少 1 格血 ➜ 排對 ➜ 坐交通工具 ➜ 飛 ➜ 降落在新的路上 ④ 每一題的字不會跑出畫面、不疊、夠大、不蓋到句子
    sky   四種飛法 ✕ 每一種交通工具：手指拖到哪裡就飛到哪裡、題目的字都在畫面裡、點對了會降落
    how   操作的秒懂動畫：第一次不能跳過、手指真的點在按鈕和對的字上、暫停／慢速／再播一次、看完才開始；第二次可以跳過
@@ -69,6 +69,16 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
       if (M !== 'eat') { await o.run(40); await o.tch('touchStart', [[o.w * .62, o.h * .30]]); await o.run(50); const y1 = await o.ev(() => G.e.scr(new THREE.Vector3(G.p.x, G.p.y + .8, G.p.z || 0), 0).y); await o.tch('touchMove', [[o.w * .62, o.h * .74]]); await o.run(50); const y2 = await o.ev(() => G.e.scr(new THREE.Vector3(G.p.x, G.p.y + .8, G.p.z || 0), 0).y); await o.tch('touchEnd', []); T(y2 > y1 + o.h * .12, N + '手指往下拖，主角跟著往下飛 ' + Math.round(y1) + '➜' + Math.round(y2)); }
       T(await o.until('G.sky&&' + Q0, 24) >= 0, N + '題目會出來 ' + JSON.stringify(await o.st())); await o.chk(N); await o.solve(N); const n = (await o.st()).sky.split(' ')[0]; T(await o.until('!G.sky&&!G.trp&&G.p.st==="play"&&G.p.on', 40) >= 0, N + '降落 ' + JSON.stringify(await o.st())); T(await o.p.evaluate(n => G.O.z.pic === n, n), N + '落地的背景不對'); await o.end(N);
     }
+  }
+
+  /* 每一種交通工具連續出現三次：第二、三次檔案已經下載好，程式走的順序不一樣（2026-12-26 超跑第二次出現當掉，就是這裡沒量到）*/
+  if (ON('ride')) for (const i of VL.slice(0, 1)) {
+    const o = await open(i, '&auto=1&bot=0&gen=0'), N = '交通工具 '; await o.run(60); const ks = await o.ev(() => Object.keys(W1.RD)); T(ks.length >= 17, N + '只有 ' + ks.length + ' 種');
+    for (const k of ks) for (const n of [1, 2, 3]) {
+      const e = await o.p.evaluate(async ([k, n]) => { const g = G, er = []; g.stop = 1; try { const c0 = g.e.S.children.length, r = g.ride(k); for (let i = 0; i < 40; i++) { g.rideUp(1 / 60, g.p.x, g.p.y + 2, 0, 0); if (i === 20) g.rideView(1); if (i % 10 === 0) await new Promise(q => setTimeout(q, n === 1 ? 60 : 0)); } let m = 0; r.G.traverse(q => { if (q.isMesh || q.isSkinnedMesh) m++; }); if (!m && ['door', 'drag', 'wing', 'mech'].indexOf(k) < 0) er.push('看不到東西'); /* 這四種不是另外做一台：門、光龍、翅膀、機甲 */ g.draw(.016); g.rideOff(); if (n === 3 && g.e.S.children.length > c0) er.push('收不乾淨 ' + c0 + '➜' + g.e.S.children.length); } catch (e) { er.push(e.message); } g.stop = 0; return er.join('｜'); }, [k, n]);
+      T(!e, N + k + ' 第 ' + n + ' 次：' + e);
+    }
+    await o.end(N);
   }
 
   /* 突然出現的生物：天上四種（鯨魚、魟魚、錦鯉、水母）、地上三種新驚奇 */

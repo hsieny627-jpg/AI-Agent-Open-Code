@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var T = THREE, W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, lerp = U.lerp, TAU = U.TAU, rnd = U.rnd, S = W.sh, P = W.Game.prototype, PI = Math.PI, RD = W.RD, HIP = .93, R2 = W.R2 = {};
-  function load(g, name, K, em, cb) { var G = new T.Group(); G.name = name; W.prop(name, function (p) { var m = W.propMesh(g.e, p, W.PK[K || 'gold'], { em: em || 1.6 }); G.add(m); G.m = m; G.h = p.h; if (cb) cb(m, p.h); }); return G; }
+  function load(g, name, K, em, cb) { var G = new T.Group(); G.name = name; W.prop(name, function (p) { var m = W.propMesh(g.e, p, W.PK[K || 'gold'], { em: em || 1.6 }); G.add(m); G.m = m; G.h = p.h; if (cb) cb(m, p.h, G); }); return G; }   /* 下載過的 ➜ cb 會馬上執行，這時候還沒回傳 ➜ cb 裡面要用第三個參數 G，不可以用外面的變數 */
   /* 噴射的火：一個發光的圓錐，火往 -x */
   function flame(par, x, y, z, L, r, c1, c2) {
     var m = W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { c1: lin(c1 || '#2f9dff'), c2: lin(c2 || '#e8fbff'), uK: 1 }, vd: 'varying vec3 vN;uniform float uK;', v: 'float q=uv.y;p.x*=uK*(.88+.12*sin(uTm*47.+p.x*3.));wp=modelMatrix*vec4(p,1.);vN=normalize(mat3(modelMatrix)*normal);', fd: 'uniform vec3 c1,c2;varying vec3 vN;', f: 'float x=vUv.y;float n=texture2D(uN,vec2(vUv.x*1.2,x*.55-uTm*2.2)).r;vec3 E=normalize(cameraPosition-vWp);float f=abs(dot(normalize(vN),E));float a=pow(1.-x,1.5)*smoothstep(.02,.5,f)*(.55+.9*n);float d=.5+.5*sin(x*42.-uTm*30.);vec3 c=mix(c1,c2,pow(1.-x,2.4)*f)*(1.+.35*d*(1.-x));gl_FragColor=vec4(c*a*1.25,0.);' });
@@ -25,7 +25,7 @@
   /* ===== 敞篷超跑：主角坐在裡面開；前面一直長出光的跑道 ===== */
   RD.car = {
     n: '星光超跑', lv: .46, sy: -HIP, ps: 'drive', vw: 'back', lk: PI / 2 - .30, sd: -.30, hx: 1.15, mk: function (g) {
-      var G = new T.Group(), A, rr, fl = [], wh = [], sp = 0; RD.car.sy = -HIP; A = load(g, 'car', 'blue', 1.8, function (m, h) {
+      var G = new T.Group(), A, rr, fl = [], wh = [], sp = 0; RD.car.sy = -HIP; A = load(g, 'car', 'blue', 1.8, function (m, h, A) {
         A.position.set(-h.seat[0], -h.seat[1], 0); h.wl.forEach(function (x) { [1, -1].forEach(function (s) { wh.push(glow(m, '#48dcff', h.R * 1.22, x, h.R, s * 1.0, 1)); }); }); [-.34, .34].forEach(function (z) { fl.push(flame(m, h.ex[0], h.ex[1] - .10, z, 1.25, .11)); glow(m, '#7fe8ff', .22, h.ex[0] - .04, h.ex[1] - .10, z).rotation.y = PI / 2; });
         rr = road(m, -.02, 3.0); rr.position.x = -h.seat[0] * 0 + .4; var u = glow(m, '#38c8ff', 1.5, 0, .06, 0); u.rotation.x = -PI / 2; u.scale.set(2.5, 1.35, 1);
       }); G.add(A);
@@ -37,7 +37,7 @@
   /* ===== 星空戰機：點字 ＝ 星光砲 ===== */
   RD.jet = {
     n: '星空戰機', lv: 1.12, sy: -HIP, ps: 'drive', vw: 'back', lk: PI / 2 - .34, sd: -.34, hx: 1.3, big: 1, jet: 1, mk: function (g) {
-      var G = new T.Group(), A, b = 0, fl = [], r; A = load(g, 'jet', 'blue', 1.7, function (m, h) { A.position.set(-h.seat[0], -h.seat[1], 0); [1, -1].forEach(function (s) { fl.push(flame(m, h.ex[0], h.ex[1], h.ex[2] * s, 2.4, .20)); glow(m, '#9feaff', .42, h.ex[0] - .06, h.ex[1], h.ex[2] * s).rotation.y = PI / 2; glow(m, '#48dcff', .20, h.wt[0], h.wt[1], h.wt[2] * s); }); }); G.add(A);
+      var G = new T.Group(), A, b = 0, fl = [], r; A = load(g, 'jet', 'blue', 1.7, function (m, h, A) { A.position.set(-h.seat[0], -h.seat[1], 0); [1, -1].forEach(function (s) { fl.push(flame(m, h.ex[0], h.ex[1], h.ex[2] * s, 2.4, .20)); glow(m, '#9feaff', .42, h.ex[0] - .06, h.ex[1], h.ex[2] * s).rotation.y = PI / 2; glow(m, '#48dcff', .20, h.wt[0], h.wt[1], h.wt[2] * s); }); }); G.add(A);
       return r = { G: G, A: A, view: function (v) { b = v; }, up: function (dt, t, p) { var h = A.h, i, k; if (!A.m) return; k = 1 + (g.sky && g.sky.bo ? g.sky.bo * .8 : 0); fl.forEach(function (o, i) { o.scale.x = (2.2 + .5 * Math.sin(t * 37 + i * 2)) * k; }); for (i = -1; i < 2; i += 2) { smoke(g, A, h.ex[0] - 1.2, h.ex[1], i * h.ex[2], 1, '#48dcff', 11, 1.2); if (!g.vk) { var q = at(A, h.wt[0], h.wt[1], h.wt[2] * i), d = dirOf(A); g.e.p(q.x, q.y, q.z, d.x * 7, d.y * 7, d.z * 7, .5, .16, lin('#9fe8ff').multiplyScalar(1.3), 0, 0, .3); } } } };
     }
   };
@@ -83,7 +83,7 @@
     b.t1.rotation.z = m(.05, -.25 + .10 * s(a)); b.t2.rotation.z = m(.03 * s(t * 1.3), -.30 + .12 * s(a - .8)); b.t3.rotation.z = m(.05 * s(t * 1.3 - .7), -.42 + .16 * s(a - 1.5)); b.t4.rotation.z = m(.07 * s(t * 1.3 - 1.4), -.20 + .20 * s(a - 2.2)); b.t5.rotation.z = m(.09 * s(t * 1.3 - 2.1), .10 + .26 * s(a - 2.9)); for (i = 1; i < 5; i++) b['t' + i].rotation.y = .10 * s(t * 1.9 - i * .8);
     b.root.rotation.z = m(0, .05 * s(a + .6)); b.neck1.rotation.z = m(.03 * s(t * 1.1), -.10 - .06 * s(a + .9)); b.neck2.rotation.z = m(.04 * s(t * 1.1 - .5), -.06 * s(a + .6)); b.head.rotation.z = m(.05 * s(t * 1.1 - 1), .08 * s(a + .3));
   };
-  function cre(g, name, em, cb) { var G = new T.Group(); G.name = name; W.prop(name, function (p) { var m = W.creMesh(g.e, p, W.PK.blue, { em: em || 1.8 }); G.add(m); G.m = m; G.h = p.h; if (cb) cb(m, p.h); }); return G; }
+  function cre(g, name, em, cb) { var G = new T.Group(); G.name = name; W.prop(name, function (p) { var m = W.creMesh(g.e, p, W.PK.blue, { em: em || 1.8 }); G.add(m); G.m = m; G.h = p.h; if (cb) cb(m, p.h, G); }); return G; }   /* 下載過的 ➜ cb 會馬上執行，這時候還沒回傳 ➜ cb 裡面要用第三個參數 G，不可以用外面的變數 */
   R2.cre = cre;
 
   /* ===== 星光飛馬 ===== */
