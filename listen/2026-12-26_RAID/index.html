@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>全班一起打怪獸（示範）</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0a1a4a;overflow:hidden}
+#w{position:fixed;left:0;top:0;right:0;bottom:0}
+#ld{position:fixed;left:0;top:0;right:0;bottom:0;background:radial-gradient(90% 90% at 50% 35%,#24509f,#0a1536);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;z-index:50;transition:opacity .5s}
+#ld i{display:block;width:min(70vw,560px);height:26px;border-radius:13px;border:3px solid #e0b25a;background:#0a1536;overflow:hidden;box-shadow:0 0 0 2px #6d420c}#ld i u{display:block;height:100%;width:6%;background:linear-gradient(180deg,#fff3b8,#ffc93a 46%,#f0a11c);transition:width .25s}#ld span{font-size:32px}
+</style></head><body><div id="w"></div><div id="ld"><span>全班準備中…</span><i><u></u></i></div>
+<script src="../../vs/a3/three.min.js"></script><script src="../../world1/bend.js"></script><script src="../../vs/a3/eng.js"></script>
+<script src="../../world1/deck.js"></script><script src="../../world1/bank.js"></script><script src="../../world1/terr.js"></script><script src="../../world1/zones.js"></script><script src="../../world1/rig.js"></script><script src="../../world1/fx.js"></script><script src="../../world1/hero.js"></script><script src="../../world1/play.js"></script><script src="../../world1/actors.js"></script><script src="../../world1/ui.js"></script><script src="../../world1/flow.js"></script><script src="../../world1/nm.js"></script><script src="../../world1/stage.js"></script>
+<script src="../../world1/crowd.js"></script><script src="../../world1/raidcore.js"></script><script src="../../world1/raid.js"></script><script src="../../world1/raidshow.js"></script><script src="../../world1/raidmoves.js"></script>
+<script>
+(function(){
+  /* 示範：28 位假的學生自己排句子。?man=1 ＝ 拍照、量測用；n=幾個人；st=風景；sp=快幾倍 */
+  var q=new URLSearchParams(location.search),W=W1,ld=document.getElementById('ld'),b=ld.querySelector('u'),n=+q.get('n')||28,L=[],i,r,k=0;E3.base('../../vs/a3/');for(i=1;i<=n;i++)L.push(i);
+  function go(){
+    r=window.R=new W.Raid(document.getElementById('w'),{seats:L,q:+q.get('q')||0,dpr:+q.get('dpr')||0,fm:q.get('fm')||'',fx:q.get('fx')||''});var ST=[];for(i=1;i<=16;i++)ST.push(i);ST.sort(function(){return Math.random()-.5});if(q.get('st'))ST=q.get('st').split(',').map(Number);r.places(ST);
+    /* 假的學生：每個人快慢不一樣 */
+    var B=L.map(function(s){return{s:s,v:(6+Math.random()*7)/(+q.get('sp')||1),t:0}});B.forEach(function(x){x.t=x.v*(.25+Math.random()*.9)});r.tick=function(dt){if(r.mode!=='fight'&&r.mode!=='boss')return;B.forEach(function(x){x.t-=dt;if(x.t<=0){x.t=x.v*(.65+Math.random()*.7);r.hit(x.s,40+Math.floor(Math.random()*60))}})};
+    var c=0,t=setInterval(function(){c++;b.style.width=Math.min(96,20+c*4)+'%';if(!r.ready()||E3.pend()||c<3)return;clearInterval(t);b.style.width='100%';window.ready=1;r.go1();if(!q.get('man'))r.start();ld.style.opacity=0;setTimeout(function(){ld.style.display='none'},520)},100);
+  }
+  var f=document.fonts&&document.fonts.load?document.fonts.load('700 40px Andika','Aa'):Promise.resolve(),once=function(){if(k)return;k=1;setTimeout(go,30)};f.then(once,once);setTimeout(once,2500);
+})();
+</script></body></html>
