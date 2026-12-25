@@ -1846,6 +1846,23 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 .gl .gltr.t5 b{text-shadow:0 1px 0 rgba(255,255,255,.5)}
 @keyframes gltrS{from{background-position:110% 0}to{background-position:-110% 0}}
 @media (prefers-reduced-motion:reduce){.gl .gltr.t5{animation:none}}
+/* live/_first.css — 2026-12-26 老師訊息 63、65：現場任務先點班級，下面才打開（配 live/_first.js）。🔒 只有圖示，全部不會動 */
+.fsx1.ask{border-color:#FFD54A;box-shadow:0 0 0 3px rgba(255,213,74,.28),0 0 34px rgba(255,201,58,.42)}
+.fsx1.ask h2{font-size:clamp(34px,4.6vh,48px);color:#FFE38A;gap:14px}.fsx1.ask .clsb{border-color:#FFD54A;color:#FFF3C8;background:linear-gradient(#4A3A0C,#2A2006);box-shadow:0 0 16px rgba(255,213,74,.38)}
+.fsx1.hey{box-shadow:0 0 0 7px rgba(255,213,74,.9),0 0 54px rgba(255,214,90,.9)}
+.fsxd{display:inline-block;width:52px;height:62px;transform:rotate(180deg)}.fsxd svg,.fsxh svg{width:100%;height:100%;display:block}
+.fsxL{cursor:pointer}.fsxL .fsxB{opacity:.3;pointer-events:none}
+.fsxS{padding:14px 14px 12px;margin:4px 0 16px;border-radius:24px;background:linear-gradient(#16233F,#0C1428);border:3px solid #E0B25A;text-align:center}
+.fsxr{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,30px)}.fsxa{font-style:normal;font-size:clamp(30px,4.4vh,46px);color:#FFD54A}
+.fsxf{width:clamp(170px,24vw,290px)}.fsxf>b{display:block;margin-top:8px;font-size:clamp(28px,3.8vh,40px);line-height:1.2;color:#FFF3C8}
+.fsxp{position:relative;height:clamp(104px,15vh,150px);display:flex;align-items:center;justify-content:center;gap:8px;border-radius:20px;background:#0A1122;border:2px solid #2C4068;overflow:hidden}.fsxp>svg{height:97%}
+.fsxc{font-size:clamp(28px,4vh,40px);padding:10px 26px;border-radius:16px;border:3px solid #FFF3C8;background:#FFC93A;color:#2A1703}
+.fsxh{position:absolute;left:58%;top:50%;width:54px;height:66px}.fsxf.c .fsxh{left:46%}
+.fsxf.b .fsxp{box-shadow:inset 0 0 26px rgba(255,213,74,.55);border-color:#FFD54A}
+.fsxg{width:25%;height:58%;border-radius:12px;background:linear-gradient(#6E8BFF,#3E52C8);border:3px solid #FFD54A;box-shadow:0 0 14px rgba(255,213,74,.6)}
+.fsxt{margin-top:12px;font-size:clamp(26px,3.4vh,36px);line-height:1.35;color:#fff}.fsxt.hey{color:#FFE13A}
+/* 直的平板：上面六步的圖示以前被切掉（放不下）➜ 可以排成兩行 */
+@media (max-width:900px){#hset .sett{display:block}#hset .stps{flex-wrap:wrap;justify-content:center;margin:0 auto;max-width:100%}}
 
 </style></head><body class="host">
 <script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
@@ -3164,6 +3181,26 @@ var CLSX=(function(){
   function boom(el,k){var t=TH[k%TH.length],cv=document.createElement('canvas');cv.className='lxfx';el.appendChild(cv);var F=fx(cv,t.pt);F.burst(.5,.3,130);F.burst(.25,.25,70);F.burst(.75,.25,70);F.conf(120);setTimeout(function(){F.burst(.5,.2,100)},900);setTimeout(function(){F.stop();cv.remove()},7000);return F}
   return {TH:TH,MUS:MUS,play:play,stop:stop,pick:pick,boom:boom,fan:fan,TT:TT}})();
 
+/* live/_first.js — 2026-12-26 第一百五十次（老師訊息 63 第 2 點）：現場任務一定先點班級，下面的按鈕才打開。
+   🔒 老師訊息 65：只要圖示，不要動畫 ➜ 這一塊全部不會動。
+   還沒選班級：① 的班級按鈕金色、一隻手指著它；② 上鎖，最上面三格圖示（點班級 ➜ 鎖打開 ➜ 選遊戲）。
+   點到上鎖的地方 ＝ 不罵人，只換一句話「從上面開始」，① 的框變粗。選了班級 ＝ ② 馬上打開。
+   老師沒選班級以前，② 裡面的按鈕、搜尋都按不下去（舊的量測 fdAll() 不上鎖）。 */
+var FSX={};
+FSX.HP='M37 86L37 17A10 10 0 0 1 57 17L57 60C57 49 76 50 76 62C76 52 94 54 94 67C94 58 110 60 110 72L110 104C110 128 101 136 99 146L51 146C49 136 40 128 33 118L12 92C5 82 17 71 26 79L37 90Z';
+FSX.hand=function(){return '<svg viewBox="-8 -4 136 172"><path d="'+FSX.HP+'" fill="#0d1a44" stroke="#0d1a44" stroke-width="11" stroke-linejoin="round"/><path d="'+FSX.HP+'" fill="#fff"/><path d="M57 63V84M76 66V87M94 71V90" fill="none" stroke="#8a9cd2" stroke-width="4" stroke-linecap="round"/><rect x="43" y="142" width="64" height="21" rx="6" fill="#FFC93A" stroke="#0d1a44" stroke-width="5"/></svg>'};
+FSX.lock=function(o){return '<svg viewBox="0 -24 120 154"><g'+(o?' transform="translate(0 -12) rotate(24 88 62)"':'')+'><path d="M32 62V42A28 28 0 0 1 88 42V62" fill="none" stroke="#0A1020" stroke-width="22" stroke-linecap="round"/><path d="M32 62V42A28 28 0 0 1 88 42V62" fill="none" stroke="#DCE6F7" stroke-width="13" stroke-linecap="round"/></g><rect x="14" y="56" width="92" height="66" rx="16" fill="#FFC93A" stroke="#0A1020" stroke-width="6"/><path d="M20 72Q20 62 30 62H90Q100 62 100 72V76H20Z" fill="#FFE9A0"/><circle cx="60" cy="84" r="9" fill="#5A3A00"/><path d="M55 86H65L68 106H52Z" fill="#5A3A00"/></svg>'};
+FSX.on=function(){return !H.cls&&!(typeof fdAll==='function'&&fdAll())};
+FSX.ttl=function(){return FSX.on()?'先點班級<i class="fsxd">'+FSX.hand()+'</i>':H.cls?'班級：'+esc(H.cls)+' 班 ✔':'哪一班'};
+FSX.strip=function(){if(!FSX.on())return '';
+  return '<div class="fsxS"><div class="fsxr"><div class="fsxf a"><div class="fsxp"><span class="fsxc">班級</span><i class="fsxh">'+FSX.hand()+'</i></div><b>點班級</b></div><i class="fsxa">➜</i>'+
+    '<div class="fsxf b"><div class="fsxp">'+FSX.lock(1)+'</div><b>鎖打開</b></div><i class="fsxa">➜</i>'+
+    '<div class="fsxf c"><div class="fsxp"><span class="fsxg"></span><span class="fsxg"></span><span class="fsxg"></span><i class="fsxh">'+FSX.hand()+'</i></div><b>選遊戲</b></div></div><div class="fsxt">老師好！先點班級，下面就會打開。</div></div>'};
+FSX.cls=function(){return FSX.on()?' fsxL':''};
+FSX.hey=function(){var s=document.querySelector('.fsx1'),m=document.querySelector('.fsxt');if(!s)return;var p=s.closest('.scr');try{if(p&&p.scrollHeight>p.clientHeight+4)p.scrollTop=0;window.scrollTo(0,0)}catch(e){}
+  s.classList.add('hey');if(m){m.textContent='從上面開始：點一個班級就可以了。';m.classList.add('hey')}};
+document.addEventListener('click',function(e){var t=e.target;if(FSX.on()&&t.closest&&t.closest('.fsxL')){e.preventDefault();e.stopPropagation();FSX.hey()}},true);
+
 /* live/_host_rt.js — ⚡ 現場任務 老師大螢幕（live/host.html）。只寫 ES5。要先載入 live/_db.js、live/_common.js、score/qr.js、score/_cer_rt.js；
    網頁裡有 GR（每一組 題目）、LIST（三／四年級 有 哪幾組）、CHAL（挑戰題）、ICON、BASE（到 repo 根目錄）。
    2026-10-18 第十二次 重做（老師 試玩：兩邊 不同步、不知道 怎麼 關 排行榜 開 下一題、音樂 難聽、頒獎 潦草、錯題 分析 要 比照 遊戲；規格 live/CLAUDE.md 最上面）：
@@ -3290,9 +3327,9 @@ function pwSet(on){var cls=H.cls;if(!cls||H.lvOld)return;H.lvpw=H.lvpw||{};H.lvp
   Promise.all([LDB.must('PUT','rooms/'+LV.room(cls)+'/lvpw',on?1:0,6),H.pw?post({a:'lvpw',pw:H.pw,cls:cls,on:on?1:0}).catch(function(){return null}):Promise.resolve(null)]).then(function(r){var e=$('#pwm');if(e&&H.cls===cls)e.textContent=r[0]?(on?'✅ 設好 了：學生 要 打 8 碼 密碼 才 能 登入':'✅ 設好 了：學生 只 打 班級 號碼 就 能 登入'):'⚠️ 沒有 存 到（網路），再 按 一次'})}
 function setDraw(){allSets(H.qg);var G=LV.game(H.game),L=LIST[H.qg]||[],secs=[];L.forEach(function(k){var s=GR[k].sec;if(secs.indexOf(s)<0)secs.push(s)});
   var h='<div class="sett"><h1>⚡ 現場任務</h1>'+LV.stepsHTML(HSTEPS,0)+'</div>'+
-  '<div class="sbox"><h2><b class="sn">1</b> 哪一班</h2><div class="row">'+[3,4].map(function(g){return CLS[g].map(function(c){return '<button data-sc="'+c+'" class="clsb'+(H.cls===c?' on':'')+'">'+c+(c==='400'?' 課後班':'')+'</button>'}).join('')}).join('<span class="gsep"></span>')+'</div><div id="wr3box">'+(typeof wr3Box==='function'?wr3Box():'')+'</div>'+pwRow()+
-  '</div><div class="sbox"><h2><b class="sn">2</b> 哪一種 遊戲</h2>'+chBox()+legBox()+fdMain(GRP.map(function(g){return '<div class="sgrp"><div class="sgh"><span class="sgi">'+g[1]+'</span><b>'+g[2]+'</b><small>'+g[3]+'</small></div><div class="ggrid">'+
-    g[4].map(function(k){var x=LV.game(k);return '<button data-sk="'+k+'" class="gcd'+(H.game===k?' on':'')+'">'+LV.badge(k)+'<span class="gtx"><b>'+x.nm+(k==='classic'?' <em>推薦</em>':'')+'</b><small>'+x.d+'</small></span></button>'}).join('')+'</div></div>'}).join(''))+'</div>'+(fdShowCls()?
+  '<div class="sbox fsx1'+(FSX.on()?' ask':'')+'"><h2><b class="sn">1</b> '+FSX.ttl()+'</h2><div class="row">'+[3,4].map(function(g){return CLS[g].map(function(c){return '<button data-sc="'+c+'" class="clsb'+(H.cls===c?' on':'')+'">'+c+(c==='400'?' 課後班':'')+'</button>'}).join('')}).join('<span class="gsep"></span>')+'</div><div id="wr3box">'+(typeof wr3Box==='function'?wr3Box():'')+'</div>'+pwRow()+
+  '</div><div class="sbox fsx2'+FSX.cls()+'"><h2><b class="sn">2</b> 哪一種 遊戲</h2>'+FSX.strip()+'<div class="fsxB">'+chBox()+legBox()+fdMain(GRP.map(function(g){return '<div class="sgrp"><div class="sgh"><span class="sgi">'+g[1]+'</span><b>'+g[2]+'</b><small>'+g[3]+'</small></div><div class="ggrid">'+
+    g[4].map(function(k){var x=LV.game(k);return '<button data-sk="'+k+'" class="gcd'+(H.game===k?' on':'')+'">'+LV.badge(k)+'<span class="gtx"><b>'+x.nm+(k==='classic'?' <em>推薦</em>':'')+'</b><small>'+x.d+'</small></span></button>'}).join('')+'</div></div>'}).join(''))+'</div></div>'+(fdShowCls()&&!FSX.on()?
   '<div class="sbox"><h2><b class="sn">3</b> 題目</h2><div class="row"><button data-qg="3" class="'+(H.qg===3?'on':'')+'">三年級 的 題目</button><button data-qg="4" class="'+(H.qg===4?'on':'')+'">四年級 的 題目</button>'+
     '<span class="gsep"></span><button data-sa="1">☑ 全選</button><button data-sa="0">☐ 全部 不選</button><span class="note">（每一行 後面 ＝ 那一組 有 幾題）</span></div>'+
   secs.map(function(s){return '<div class="secn">'+s+'</div><div class="row sets">'+L.filter(function(k){return GR[k].sec===s}).map(function(k){var on=!!H.sets[H.qg+'_'+k];

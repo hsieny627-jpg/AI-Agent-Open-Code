@@ -92,7 +92,7 @@ const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir
     if (!fs.existsSync(fp) || fs.readFileSync(fp, 'utf8') !== body) fs.writeFileSync(fp, body); });
   fs.readdirSync(dir).forEach(x => { if (!used.has(x.replace(/\.json$/, ''))) fs.unlinkSync(path.join(dir, x)); }); }
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
-const host = head('現場任務 大螢幕', CER) + `<body class="host">
+const host = head('現場任務 大螢幕', CER + R('_first.css')) + `<body class="host">
 <script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
 <div id="net" class="net" hidden>📶 網路 不穩：重新 連線 中…（不用 按 任何 東西）</div>
 <div id="hnav" class="hnav"><a href="../index.html">🏠 總首頁</a><a class="t" href="../teacher/index.html">老師看板</a></div>
@@ -118,6 +118,7 @@ const host = head('現場任務 大螢幕', CER) + `<body class="host">
 var BASE='../',GR=${J(QB.GR)},LIST=${J(QB.LIST)},CHAL=${J(CHAL)},ICON=${J(QB.ICON)},CRDS=${J({ 3: CRD, 4: CRD4 })},H4S=${J(H4S)};
 ${RT}
 ${CERRT}
+${R('_first.js')}
 ${R('_host_rt.js')}
 /* 第七十八次 老師：拼音 地圖 遊戲 選單 暫時 跟 預覽 頁 listen/2026-12-07_C77/ 版面 完全 一致（從 預覽 頁 讀 出 每 一區、每 一格）*/var PMV=${J(PMVIEW())};
 ${R('_cr_host.js')}

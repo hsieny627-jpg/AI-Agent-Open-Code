@@ -1,0 +1,17 @@
+/* live/_first.css — 2026-12-26 老師訊息 63、65：現場任務先點班級，下面才打開（配 live/_first.js）。🔒 只有圖示，全部不會動 */
+.fsx1.ask{border-color:#FFD54A;box-shadow:0 0 0 3px rgba(255,213,74,.28),0 0 34px rgba(255,201,58,.42)}
+.fsx1.ask h2{font-size:clamp(34px,4.6vh,48px);color:#FFE38A;gap:14px}.fsx1.ask .clsb{border-color:#FFD54A;color:#FFF3C8;background:linear-gradient(#4A3A0C,#2A2006);box-shadow:0 0 16px rgba(255,213,74,.38)}
+.fsx1.hey{box-shadow:0 0 0 7px rgba(255,213,74,.9),0 0 54px rgba(255,214,90,.9)}
+.fsxd{display:inline-block;width:52px;height:62px;transform:rotate(180deg)}.fsxd svg,.fsxh svg{width:100%;height:100%;display:block}
+.fsxL{cursor:pointer}.fsxL .fsxB{opacity:.3;pointer-events:none}
+.fsxS{padding:14px 14px 12px;margin:4px 0 16px;border-radius:24px;background:linear-gradient(#16233F,#0C1428);border:3px solid #E0B25A;text-align:center}
+.fsxr{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,30px)}.fsxa{font-style:normal;font-size:clamp(30px,4.4vh,46px);color:#FFD54A}
+.fsxf{width:clamp(170px,24vw,290px)}.fsxf>b{display:block;margin-top:8px;font-size:clamp(28px,3.8vh,40px);line-height:1.2;color:#FFF3C8}
+.fsxp{position:relative;height:clamp(104px,15vh,150px);display:flex;align-items:center;justify-content:center;gap:8px;border-radius:20px;background:#0A1122;border:2px solid #2C4068;overflow:hidden}.fsxp>svg{height:97%}
+.fsxc{font-size:clamp(28px,4vh,40px);padding:10px 26px;border-radius:16px;border:3px solid #FFF3C8;background:#FFC93A;color:#2A1703}
+.fsxh{position:absolute;left:58%;top:50%;width:54px;height:66px}.fsxf.c .fsxh{left:46%}
+.fsxf.b .fsxp{box-shadow:inset 0 0 26px rgba(255,213,74,.55);border-color:#FFD54A}
+.fsxg{width:25%;height:58%;border-radius:12px;background:linear-gradient(#6E8BFF,#3E52C8);border:3px solid #FFD54A;box-shadow:0 0 14px rgba(255,213,74,.6)}
+.fsxt{margin-top:12px;font-size:clamp(26px,3.4vh,36px);line-height:1.35;color:#fff}.fsxt.hey{color:#FFE13A}
+/* 直的平板：上面六步的圖示以前被切掉（放不下）➜ 可以排成兩行 */
+@media (max-width:900px){#hset .sett{display:block}#hset .stps{flex-wrap:wrap;justify-content:center;margin:0 auto;max-width:100%}}
