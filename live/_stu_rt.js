@@ -26,6 +26,7 @@ function reset(){if(S.unW)S.unW();S.unW=null;clearInterval(S.hb);S.code='';S.id=
 function loginDone(){SCH.close();scBar();ready()}
 LDB.onBad(function(b){var e=$('#net');if(e)e.hidden=!b});
 /* ── 登入以後：自動 進入 自己 班 的 遊戲 ── */
+function sndQ(){var K='snd_q',o;if(typeof LDB==='undefined'||!LDB.on())return;try{o=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!o||!o.length||!Array.isArray(o[0])||!/^rooms\/9\d{3}\/snd[a-z]\//.test(String(o[0][0]))||sndQ.b)return;sndQ.b=1;LDB.set(o[0][0],o[0][1]).then(function(ok){sndQ.b=0;if(ok){o.shift();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}sndQ()}else setTimeout(sndQ,6000)},function(){sndQ.b=0;setTimeout(sndQ,6000)})}
 function ready(){if(!LDB.on()){scr('soff');return}
   if(!SCID||!scAsked()){if(S.id)reset();if($('#sout').hidden)scr('sout');stepS(-1);now('');
     if(!SCID&&!S.autoIn){S.autoIn=1;setTimeout(function(){if(!SCID&&!(SCH&&SCH.on()))scLogin(loginDone)},250)}return}   /* 一 打開 ＝ 直接 出現 數字 鍵盤 */
@@ -33,6 +34,8 @@ function ready(){if(!LDB.on()){scr('soff');return}
   if(typeof scFetch==='function'&&SCON)scFetch('a=rpg&id='+SCID,null,6000).then(function(j){if(j&&j.ok){S.me=j.v;putMe()}},function(){});
   putMe();clearInterval(S.hb);S.hb=setInterval(putMe,20000);
   if(S.unW)S.unW();S.unW=LDB.watch(S.code,700,onM);qrOn(true);
+  /* 2026-12-25 第一百五十次：🎤 字母的聲音——上一頁還沒送完的錄音（snd/app.js 已經上鎖才存進平板）在這裡接著送 */
+  sndQ();
   /* 2026-10-26 第二十九次 第 1 點：老師 開了 🏫 三年級 課堂複習 ➜ 三年級 的 平板 自己 跳到 那 10 種 遊戲（g3mid/index.html?live=0304）*/
   if(S.unC)S.unC();if(/^[34]/.test(String(SCID)))S.unC=LDB.poll('rooms/'+S.code+'/cr',1500,function(v){if(!v||!v.on||Date.now()-(+v.t||0)>4*36e5)return;
     var o=document.getElementById('crgo');if(!o){o=document.createElement('div');o.id='crgo';document.body.appendChild(o)}o.innerHTML='<div class="crgob"><div style="font-size:clamp(70px,12vh,120px)">'+(String(SCID).charAt(0)==='4'?'📝':'🏫')+'</div><div class="crgot">老師 開了 '+(v.set==='vs'?'⚔️ 左右 對戰':v.set==='spl'?'✏️ 拼字 比賽':v.set==='snd'?'🎤 字母的聲音':v.set==='f25'?'🏁 期末 25 題 闖關':/^f2[a-er]/.test(v.set)?(v.set==='f2r'?'🔁 上一節的錯題 10 題':'🏁 期末〔新版〕'):v.set==='l34'?'📗 第三、四課 25 題 闖關':v.set==='l3b'?'🧱 第三課〔基本〕':v.set==='g25'?'成長測驗':v.set==='go'?'🤖 從 CVC 到 課本單字':v.set==='c25'?'CVC 單字 25 題 闖關':v.set==='h4'?'🎰 拼音拉霸機 25 題':v.set==='pm'?'🗺️ 拼音 地圖 遊戲':v.set==='r2s'?'🧩 句子 的 秘密':v.set==='az'?'🔠 A～Z 依序 背寫':String(SCID).charAt(0)==='4'?'四年級 複習':'課堂複習')+'！</div><div class="note big2">⏳ 馬上 進去…</div></div>';o.className='on';

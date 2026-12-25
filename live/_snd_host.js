@@ -5,10 +5,10 @@
 var SNL={a:'abcdefghijklmn',o:'opqrstuvwxyz'},SNN={a:'Aa～Nn',o:'Oo～Zz'};
 function snBig(l){return '<span class="en">'+l.toUpperCase()+l+'</span>'}
 function sndBox(){var k=CRS.sndk||'a',t=CRS.snd2?1:0,m=CRS.snds==='b'?'b':'a',B=function(a,on,b,s){return '<button '+a+' class="pmb'+(on?' on':'')+'"><b>'+b+'</b><small>'+s+'</small></button>'};
-  return '<div class="note">① 今天錄哪些字母：</div><div class="pmg r2sg">'+B('data-snk="a"',k==='a','Aa～Nn','14 個字母')+B('data-snk="o"',k==='o','Oo～Zz','12 個字母')+'</div>'+
+  return '<div class="sndb"><div class="note">① 今天錄哪些字母：</div><div class="pmg r2sg">'+B('data-snk="a"',k==='a','Aa～Nn','14 個字母')+B('data-snk="o"',k==='o','Oo～Zz','12 個字母')+'</div>'+
     '<div class="note">② 平板：</div><div class="pmg r2sg">'+B('data-snt="1"',!t,'🙋 一人一台','分兩批：單號錄音、雙號安靜聽，時間過一半自己交換')+B('data-snt="2"',t,'👥 兩人一台','你說我猜：一位說聲音，另一位聽、選字母')+'</div>'+
     (t?'':'<div class="note">③ 錄音以前：</div><div class="pmg r2sg">'+B('data-snm="a"',m==='a','👂 先聽老師，再說','練習用')+B('data-snm="b"',m==='b','🎤 不聽，直接說','看學生自己會不會')+'</div>')+
-    '🔒 錄音在平板上就鎖起來，只有老師看板打得開。每一台平板的字母順序都不一樣，旁邊的人說什麼都幫不上忙。'}
+    '🔒 錄音在平板上就鎖起來，只有老師看板打得開。每一台平板的字母順序都不一樣，旁邊的人說什麼都幫不上忙。</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-snk],[data-snt],[data-snm]');if(!b)return;if(b.hasAttribute('data-snk'))CRS.sndk=b.getAttribute('data-snk');else if(b.hasAttribute('data-snt'))CRS.snd2=b.getAttribute('data-snt')==='2';else CRS.snds=b.getAttribute('data-snm');crDraw()});
 /* 每一個人：錄了哪些、聽對幾題 */
 function snP(){var c=CRS.cfg||CRS.lastS,P={};Object.keys(CRS.crp||{}).forEach(function(id){var p=CRS.crp[id];if(p&&c&&p.t===c.t)P[id]=p});return P}
@@ -33,4 +33,7 @@ function sndDone(){var c=CRS.cfg||CRS.lastS;if(!c)return;CRS.lastS=c;var P=snP()
   $('#hcrr .in').innerHTML='<div class="sett crendp"><h1>🎉 全班一起錄好 <b class="snn">'+n+'</b> 個聲音！</h1></div>'+snCrys(P,c)+
     (A.length?'<div class="snw3"><h2>👂 最多人聽錯的'+(A.length>1?' '+A.length+' 個':'')+'聲音 ➜ 點一下，全班一起說</h2><div>'+A.map(function(l){return '<button class="snpl" data-snp="'+l+'">'+snBig(l)+'<em>🔊 '+W[l]+' 人聽錯</em></button>'}).join('')+'</div></div>':'')+
     '<div class="note big2">🎧 老師看板〔🎤 口說〕：聽錄音、按 ✔ 或 ✖。</div><div class="hbar"><button id="crend" class="big go">⏹ 結束（學生回現場任務）</button></div>'}
+/* 按了〔⏹ 結束〕：學生回現場任務；老師可以馬上去聽（同一台電腦打過密碼，不用再打）*/
+function sndEnd(){$('#hcrr .in').innerHTML='<div class="sett crendp"><h1>✅ 結束了，學生的平板回到現場任務</h1></div><div class="crlk crlkb"></div><div class="row"><button id="sngo" class="big go">🎧 去聽學生的錄音 ↗</button></div><div class="note big2">以後要聽：老師看板 ➜〔🎤 口說〕</div><div class="hbar"><button id="crhome" class="big">⬅ 回設定</button></div>'}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#sngo'))window.open('../snd/teacher.html?c='+H.cls,'_blank')});
 var SNA=null;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-snp]');if(!b)return;if(!SNA)SNA=new Audio();var u='../phonics/au/'+(SNAU[b.getAttribute('data-snp')])+'.mp3',n=0,g=b.__g=(b.__g||0)+1;b.classList.add('on');SNA.onended=function(){if(b.__g!==g)return;if(++n<2)setTimeout(function(){if(b.__g===g){SNA.currentTime=0;SNA.play()}},450);else b.classList.remove('on')};SNA.src=u;SNA.play()});

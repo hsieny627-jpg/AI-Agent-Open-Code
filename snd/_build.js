@@ -8,4 +8,7 @@ const data = { all: D.ABC.A.map(x => x.L), au: Object.fromEntries(D.ABC.A.map(x 
 const SCORE = require('../score/_client.js').home(0, '../', 'school') + '<script src="../live/fb.js"></script><script>' + rt('live', '_db.js') + '</script><script>' + rt('live', '_xlive_rt.js') + '</script>';
 let h = rt('snd', '_page.html'); h = h.replace('<!--@@SCORE@@-->', () => SCORE).replace('/*@@REC@@*/', () => rt('review2', '_rec.js')).replace('/*@@DATA@@*/', () => JSON.stringify(data)).replace(/@@V:([a-z.]+)@@/g, (m, f) => v(f));
 if (/@@[A-Z]+/.test(h)) ERR.push('樣板還有沒換掉的地方'); if (ERR.length) { console.log('✖ ' + ERR.join('\n')); process.exit(1); }
-fs.writeFileSync(path.join(__dirname, 'index.html'), h); console.log(`✔ snd/index.html：${data.set.a.length}＋${data.set.o.length} 個字母、${data.Q.length} 題聽聲音選字母`);
+fs.writeFileSync(path.join(__dirname, 'index.html'), h); /* 老師聽錄音的那一頁 ➜ snd/teacher.html（班級、顏色跟老師看板同一份）*/
+{ const SC = require('../score/_calc.js'), src = rt('score', '_teacher.js'), cc = new Function('return ' + src.match(/var CCOL=(\{[^;]+\});/)[1])(), cls = [].concat(SC.CLASSES[3], SC.CLASSES[4]).map(String), col = {}; [3, 4].forEach(g => SC.CLASSES[g].forEach((c, i) => { col[c] = cc[g][i]; }));
+  let t = rt('snd', '_teach.html'); t = t.replace('/*@@DB@@*/', () => rt('live', '_db.js')).replace('/*@@TDATA@@*/', () => JSON.stringify({ L: D.ABC.A.map(x => [x.L]), au: data.au, cls, col })).replace(/@@V:([a-z.]+)@@/g, (m, f) => v(f)); if (/@@[A-Z]+/.test(t) || ERR.length) { console.log('✖ 老師頁樣板：' + ERR.join('\n')); process.exit(1); } fs.writeFileSync(path.join(__dirname, 'teacher.html'), t); }
+console.log(`✔ snd/index.html：${data.set.a.length}＋${data.set.o.length} 個字母、${data.Q.length} 題聽聲音選字母`);

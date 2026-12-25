@@ -13,7 +13,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* 上面：誰＋現在做什麼 */
 .hd{width:100%;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2);flex:none}
 .who,.rl{height:calc(var(--u)*6.4);display:flex;align-items:center;padding:0 calc(var(--u)*2.4);border-radius:calc(var(--u)*3.2);background:rgba(10,16,60,.78);border:2px solid rgba(160,178,255,.38);font-size:calc(var(--u)*3.3);white-space:nowrap}
-.rl{font-size:calc(var(--u)*3.6)}.rl.rec{background:linear-gradient(#ff7a90,#e0304f);border-color:#ffc3cd}.rl.ear{background:linear-gradient(#8ea2ff,#4a55e0);border-color:#d3daff}.rl.twop{background:linear-gradient(#ffcf6a,#f09a18);border-color:#ffedc4;color:#2b1700}
+.lk{font-size:calc(var(--u)*2.7);color:#dbe4ff;white-space:nowrap}.rl{font-size:calc(var(--u)*3.6)}.rl.rec{background:linear-gradient(#ff7a90,#e0304f);border-color:#ffc3cd}.rl.ear{background:linear-gradient(#8ea2ff,#4a55e0);border-color:#d3daff}.rl.twop{background:linear-gradient(#ffcf6a,#f09a18);border-color:#ffedc4;color:#2b1700}
 /* 水晶：錄好了哪幾個字母 */
 .crs{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.9);flex:none}
 .crs i{position:relative;width:calc(var(--u)*5.9);height:calc(var(--u)*6.9);font-style:normal;display:flex;align-items:center;justify-content:center;-webkit-clip-path:polygon(50% 0,100% 26%,100% 74%,50% 100%,0 74%,0 26%);clip-path:polygon(50% 0,100% 26%,100% 74%,50% 100%,0 74%,0 26%);background:linear-gradient(160deg,#3b4687,#1c2354);color:#8f9bd8}

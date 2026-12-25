@@ -49,7 +49,7 @@ function crDraw(){var c=H.cls||'';if(CRS.cls!==c){CRS.cls=c;CRS.set=crSets()[0][
     return '<button data-crg="'+g[0]+'" class="crgb'+(on?' on':'')+'"><span class="crn">第 '+(i+1)+' 關</span><span class="cric">'+g[1]+'</span><b>'+esc(g[2])+'</b><em>'+(on?'☑':'☐')+'</em></button>'}).join('')+'</div></div>'+
   '<div class="sbox"><h2><b class="sn">3</b> 怎麼 玩</h2><div class="row"><button data-crm="self" class="crmb'+(CRS.m==='self'?' on':'')+'"><b>🙋 學生 自己 答</b><small>每個人 照 自己 的 速度 玩 老師 選 的 遊戲（一種 '+(crGr()==='4'?10:8)+' 題）</small></button>'+
     '<button data-crm="sync" class="crmb'+(CRS.m==='sync'?' on':'')+'"><b>👥 全班 同步</b><small>全班 一起 做 同一題，老師 按〔▶ 下一題〕</small></button></div></div>')+
-  '<div class="row mkrow"><button id="crstart" class="big">▶ 開始</button><button class="ghost hsay hsay0'+(H.say?'':' off')+'">'+sayTx()+'</button><button class="ghost hskw'+(typeof waSkip==='function'&&waSkip()?' off':'')+'">'+(typeof waSkipTx==='function'?waSkipTx():'')+'</button><button id="crback" class="ghost">⬅ 回 設定</button><span id="crmsg" class="note"></span></div>';
+  '<div class="row mkrow"><button id="crstart" class="big">▶ 開始</button>'+(CRS.set==='snd'?'':'<button class="ghost hsay hsay0'+(H.say?'':' off')+'">'+sayTx()+'</button><button class="ghost hskw'+(typeof waSkip==='function'&&waSkip()?' off':'')+'">'+(typeof waSkipTx==='function'?waSkipTx():'')+'</button>')+'<button id="crback" class="ghost">⬅ 回 設定</button><span id="crmsg" class="note"></span></div>';
   $('#hcr .in').innerHTML=h;if(CRS.vq)vsqApply();crWhoStart()}
 /* 第五十九次 老師 1-(1)：設定 畫面 就 看得到 誰 已經 登入；全班 到齊 ➜〔▶ 開始〕發光 */
 function crWhoStart(){var c=H.cls;if(!c||!LDB.on())return;if(CRS.wst)CRS.wst();clearInterval(CRS.wtm);
@@ -102,6 +102,7 @@ function crTbl(cfg){var R=[];
   return '<div class="crtw crendp"><button id="crtb" class="ghost">📋 看 全班 成績表（老師 看）</button><div id="crtt" hidden><table class="crtt"><tr><th>號碼</th><th>姓名</th><th>正確率</th><th>答對／題數</th></tr>'+R.map(function(x){return '<tr><td>'+(+x.id.slice(3))+'</td><td>'+esc(nmOf(x.id)||'')+'</td><td class="'+(x.s>=81?'p2':x.s>=60?'p1':'p0')+'">'+x.s+'%</td><td>'+x.ok+'／'+x.n+'</td></tr>'}).join('')+'</table></div></div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#crtb');if(!b)return;var t=$('#crtt');t.hidden=!t.hidden;b.textContent=t.hidden?'📋 看 全班 成績表（老師 看）':'📋 收起來'});
 function crEnd(){var cfg=CRS.cfg;if(!cfg)return;CRS.ended=1;if(f2C(cfg))LDB.del('rooms/'+H.code+'/k2');LDB.must('PATCH','rooms/'+H.code+'/cr',{on:0},6);if(CRS.stop)CRS.stop();CRS.stop=null;
+  if(cfg.set==='snd'){sndEnd();crLk(cfg.t);CRS.cfg=null;return}
   /* 結果：同步 ＝ 每一種 遊戲 的 正確率；自己 答 ＝ 每一個 座號 */
   var h='<div class="sett crendp"><h1>🏁 '+esc(crName())+' 結束 了</h1></div>';
   if(cfg.m==='sync'){var per={};cfg.deck.forEach(function(d,i){var A=CRS.ans[cfg.t+'_'+i]||{},k=Object.keys(A),p=per[d[0]]=per[d[0]]||[0,0];p[1]+=k.length;p[0]+=k.filter(function(x){return A[x]===1}).length});
