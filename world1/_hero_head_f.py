@@ -134,7 +134,9 @@ def build(P, af_add, uv, z=dict(F=6., S=6., face=7., ear=8.), Wd=1640):
     u, v = np.meshgrid(np.linspace(0, 1, 9), np.linspace(0, 1, 13)); xs = ex0 + (ex1 - ex0) * u; yy = ey0 + (ey1 - ey0) * v; t = (xs - 998) / 17.; EX = 46.5 + 14.5 * np.clip(t, 0, 1.2) ** .75 * (1 - .22 * ((yy - 188) / 17) ** 2); EZ = -10.5 - 18 * t; U, V = uv(re, u, v)
     for sg in (1, -1): O.grid(np.stack([EX * sg, yy, EZ], -1), np.stack([U, V], -1), np.stack([np.zeros_like(u), np.zeros_like(u)], -1), flip=sg < 0)
     # 耳朵後面、臉旁邊的皮膚
-    yy = np.linspace(168, 226, 9); aa = np.linspace(np.radians(58), np.radians(150), 9); Yg, A_ = np.meshgrid(yy, aa, indexing='ij'); w_ = np.interp(Yg, [168, 200, 214, 226], [42.5, 41, 35, 27]); X = w_ * np.sin(A_); Z = -9 + np.interp(Yg, [168, 226], [36, 24]) * np.cos(A_); U, V = uv(rsw, Yg * 0 + .5, Yg * 0 + .5)
+    yy = np.linspace(168, 226, 9); aa = np.linspace(np.radians(58), np.radians(101), 6); Yg, A_ = np.meshgrid(yy, aa, indexing='ij'); w_ = np.interp(Yg, [168, 200, 214, 226], [42.5, 41, 35, 27]); X = w_ * np.sin(A_); Z = -9 + np.interp(Yg, [168, 226], [36, 24]) * np.cos(A_); U, V = uv(rsw, Yg * 0 + .5, Yg * 0 + .5)
+    for sg in (1, -1): O.grid(np.stack([X * sg, Yg, Z], -1), np.stack([U, V], -1), np.zeros(X.shape + (2,)), flip=sg > 0)
+    rhb = af_add(np.zeros((16, 16, 3), np.float32) + np.array([146, 96, 58], np.float32), None, 2); aa = np.linspace(np.radians(101), np.radians(150), 5); Yg, A_ = np.meshgrid(yy, aa, indexing='ij'); w_ = np.interp(Yg, [168, 200, 214, 226], [42.5, 41, 35, 27]); X = w_ * np.sin(A_); Z = -9 + np.interp(Yg, [168, 226], [36, 24]) * np.cos(A_); U, V = uv(rhb, Yg * 0 + .5, Yg * 0 + .5)  # 耳朵後面：頭髮的顏色
     for sg in (1, -1): O.grid(np.stack([X * sg, Yg, Z], -1), np.stack([U, V], -1), np.zeros(X.shape + (2,)), flip=sg > 0)
     out['face'] = O.get()
     # 頭髮：一整圈

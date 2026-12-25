@@ -17,9 +17,11 @@
   /* 立體的東西放進場景：一塊一塊（會動的）各自一組；回傳 Group，.pt ＝ {名字: Group}，.em ＝ 發光強度，.ht ＝ 打到變亮 */
   W.PK = { gold: { rim: '#ffe2b0' }, dark: { rim: '#c9a0ff' }, blue: { rim: '#9fe6ff' } };
   W.propMat = function (p, K, o) { var m = W.toon(0, { c: p.t.c, m: p.t.m, n: W.flatN() }, K || W.PK.gold, o || {}); return m; };
+  /* 會動的每一塊：同一份點，畫不同的一段 */
+  W.propParts = function (p) { var L = p.h.parts || [{ k: 'all', p: [0, 0, 0], o: 0, n: p.h.t * 3 }]; L.forEach(function (q) { if (q.g) return; var a = q.g = new T.BufferGeometry(); ['position', 'normal', 'uv', 'aX'].forEach(function (k) { a.setAttribute(k, p.g.attributes[k]); }); a.setIndex(p.g.index); a.setDrawRange(q.o, q.n); }); return L; };
   W.propMesh = function (e, p, K, o) {
-    o = o || {}; var G = new T.Group(), em = G.em = { value: o.em === undefined ? 1.6 : o.em }, ht = G.ht = { value: 0 }, m = W.propMat(p, K, { em: em, ht: ht, side: T.FrontSide, br: o.br || '1.62' }), ol = e.q > 1 && !o.nol ? W.propMat(p, K, { ol: 1 }) : null, L = p.h.parts || [{ k: 'all', p: [0, 0, 0], o: 0, n: p.h.t * 3 }]; G.pt = {}; G.m = m;
-    L.forEach(function (q) { var g = q.g = q.g || (function () { var a = new T.BufferGeometry(); ['position', 'normal', 'uv', 'aX'].forEach(function (k) { a.setAttribute(k, p.g.attributes[k]); }); a.setIndex(p.g.index); a.setDrawRange(q.o, q.n); return a; })(), r = new T.Group(); r.position.set(q.p[0], q.p[1], q.p[2]); G.add(r); G.pt[q.k] = r; [m, ol].forEach(function (x, i) { if (!x) return; var s = new T.Mesh(g, x); s.position.set(-q.p[0], -q.p[1], -q.p[2]); s.frustumCulled = false; s.castShadow = !i; r.add(s); }); }); return G;
+    o = o || {}; var G = new T.Group(), em = G.em = { value: o.em === undefined ? 1.6 : o.em }, ht = G.ht = { value: 0 }, m = W.propMat(p, K, { em: em, ht: ht, side: T.FrontSide, br: o.br || '1.62' }), ol = e.q > 1 && !o.nol ? W.propMat(p, K, { ol: 1 }) : null, L = W.propParts(p); G.pt = {}; G.m = m;
+    L.forEach(function (q) { var g = q.g, r = new T.Group(); r.position.set(q.p[0], q.p[1], q.p[2]); G.add(r); G.pt[q.k] = r; [m, ol].forEach(function (x, i) { if (!x) return; var s = new T.Mesh(g, x); s.position.set(-q.p[0], -q.p[1], -q.p[2]); s.frustumCulled = false; s.castShadow = !i; r.add(s); }); }); return G;
   };
   W.flatN = function () { if (W._fn) return W._fn; var t = W._fn = new T.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); t.needsUpdate = true; return t; };
   /* 讀檔（同一個人只讀一次）*/
