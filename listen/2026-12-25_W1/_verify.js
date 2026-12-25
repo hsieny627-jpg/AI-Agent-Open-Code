@@ -1,8 +1,8 @@
-/* node listen/2026-12-25_W1/_verify.js [Z=1] [VP=0～3] [NOBOT=1 只量觸控] [BOT=3 或 4 只量自動玩到通關] — 《World One》試玩頁量測
+/* node listen/2026-12-25_W1/_verify.js [Z=1] [VP=0～3] [G=3 或 4 指定年級] [NOBOT=1 只量觸控] [BOT=3 或 4 只量自動玩到通關] — 《World One》試玩頁量測
    ① 三種平板＋教室螢幕都打得開、沒有錯誤、模型和圖都讀到 ② 真的用手指按：往前跑、跳、按住滑翔、點英文字 ➜ 排好 ➜ 橋長出來
    ③ 點錯字：句子不會出現錯的字 ④ 字不會跑出畫面、按鈕夠大、字夠大 ⑤ 自動玩可以從頭玩到通關 */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
-const VPS = [[1024, 768], [820, 1180], [1180, 820], [1920, 1080]]; let ok = 0, bad = [];
+const VPS = [[1024, 768], [820, 1180], [1180, 820], [1920, 1080]]; let ok = 0, bad = []; const GR = i => +process.env.G || (i % 2 ? 4 : 3);
 const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } };
 (async () => {
   const sv = await require('../../tools/serve.js').serve(), base = sv.url.replace(/\/$/, '') + '/listen/2026-12-25_W1/index.html';
@@ -13,8 +13,8 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
     const cdp = await cx.newCDPSession(p), tch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map((q, k) => ({ x: q[0], y: q[1], id: k + 1 })) });
     const run = (n, f) => p.evaluate(async ([n, f]) => { const G = window.G; for (let i = 0; i < n; i++) { G.step(1 / 60); if (i % 60 === 0) await new Promise(r => setTimeout(r, 0)); } G.draw(.016); }, [n, f]);
     const st = () => p.evaluate(() => ({ x: G.p.x, y: G.p.y, on: G.p.on, st: G.p.st, gl: G.p.gl, cur: G.cur && !G.cur.done && G.cur.q ? { i: G.cur.i, n: G.cur.q.t.length, miss: G.cur.miss, t: G.cur.q.t.map(x => x[0]) } : null, zone: G.zone, ok: G.stat.ok }));
-    await p.goto(base + '?man=1&dpr=.5&q=1&g=' + (i % 2 ? 4 : 3)); await p.waitForFunction('window.ready', null, { timeout: 120000 }); await p.waitForTimeout(800);
-    T(!(await p.evaluate(() => (E3.fail || []).length)), N + '有模型或圖沒讀到：' + JSON.stringify(await p.evaluate(() => E3.fail || [])));
+    await p.goto(base + '?man=1&dpr=.5&q=1&g=' + GR(i)); await p.waitForFunction('window.ready', null, { timeout: 120000 }); await p.waitForTimeout(800);
+    T(await p.evaluate(() => String(G.o.g)) === String(GR(i)), N + '年級不對：' + await p.evaluate(() => String(G.o.g))); T(!(await p.evaluate(() => (E3.fail || []).length)), N + '有模型或圖沒讀到：' + JSON.stringify(await p.evaluate(() => E3.fail || [])));
     /* 封面 */
     const btn = await p.evaluate(() => [].map.call(document.querySelectorAll('.w1m button'), x => { const r = x.getBoundingClientRect(); return [x.textContent, r.left, r.top, r.right, r.bottom]; }));
     const nh = await p.evaluate(() => W1.HEROES.length); T(btn.length === 3 + (nh > 1 ? nh : 0), N + '封面按鈕（2 個年級、' + (nh > 1 ? nh + ' 位主角、' : '') + '開始）＝ ' + btn.length); btn.forEach(r => T(r[1] >= 0 && r[2] >= 0 && r[3] <= w + 1 && r[4] <= h + 1 && r[3] - r[1] >= 56 && r[4] - r[2] >= 56, N + '封面按鈕超出或太小 ' + r)); T(btn.every((a, x) => btn.every((c, y) => x >= y || a[3] <= c[1] + 1 || c[3] <= a[1] + 1 || a[4] <= c[2] + 1 || c[4] <= a[2] + 1)), N + '封面按鈕疊在一起');
@@ -42,6 +42,6 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
     T(!er.length, N + '網頁有錯：' + er.slice(0, 3).join('｜')); await cx.close();
   }
   /* 自動玩到通關（每個年級一次）*/
-  if (!process.env.NOBOT) for (const g of (process.env.BOT ? process.env.BOT.split(',').map(Number) : [3, 4])) { const p = await b.newPage({ viewport: { width: 1024, height: 768 } }), er = []; p.on('pageerror', e => er.push(e.message)); p.on('response', r => { if (r.status() >= 400) er.push('讀不到 ' + r.url().split('/').slice(-3).join('/')); }); await p.goto(base + '?man=1&dpr=.3&q=1&auto=1&bot=1&g=' + g + (process.env.Z ? '&z=' + process.env.Z : '')); await p.waitForFunction('window.ready', null, { timeout: 120000 }); const r = await p.evaluate(async () => { const G = window.G; let n = 0; while (n < 60 * 700 && !document.querySelector('.w1c')) { G.step(1 / 60); n++; if (n % 120 === 0) { G.draw(.016); await new Promise(r => setTimeout(r, 0)); } } return { sec: Math.round(n / 60), zone: G.zone, x: G.p.x, ok: G.stat.ok, sen: G.stat.sen.length, end: !!document.querySelector('.w1c') }; }); console.log('自動玩', g, JSON.stringify(r)); T(r.end, '自動玩沒有通關 ' + JSON.stringify(r)); T(!er.length, '自動玩有錯 ' + er.slice(0, 2)); await p.close(); }
+  if (!process.env.NOBOT) for (const g of (process.env.BOT ? process.env.BOT.split(',').map(Number) : [3, 4])) { const p = await b.newPage({ viewport: { width: 1024, height: 768 } }), er = []; p.on('pageerror', e => er.push(e.message)); p.on('response', r => { if (r.status() >= 400) er.push('讀不到 ' + r.url().split('/').slice(-3).join('/')); }); await p.goto(base + '?man=1&dpr=.3&q=1&auto=1&bot=1&g=' + g + (process.env.Z ? '&z=' + process.env.Z : '')); await p.waitForFunction('window.ready', null, { timeout: 120000 }); const r = await p.evaluate(async () => { const G = window.G; let n = 0; while (n < 60 * 700 && !document.querySelector('.w1c')) { G.step(1 / 60); n++; if (n % 120 === 0) { G.draw(.016); await new Promise(r => setTimeout(r, 0)); } } return { g: String(G.o.g), t: G.stat.sen.map(q => q.t.map(x => x[0]).join(' ')).join('｜'), sec: Math.round(n / 60), zone: G.zone, x: G.p.x, ok: G.stat.ok, sen: G.stat.sen.length, end: !!document.querySelector('.w1c') }; }); console.log('自動玩', g, JSON.stringify(r)); T(r.g === String(g), '自動玩的年級不對 ' + r.g); T(r.end, '自動玩沒有通關 ' + JSON.stringify(r)); T(!er.length, '自動玩有錯 ' + er.slice(0, 2)); await p.close(); }
   await b.close(); sv.close(); console.log((bad.length ? '❌' : '✅') + ' World One：' + (ok + bad.length) + ' 項，' + bad.length + ' 個失敗'); process.exit(bad.length ? 1 : 0);
 })();

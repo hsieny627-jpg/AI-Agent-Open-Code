@@ -10,7 +10,7 @@
 
   /* ===== 封面 ===== */
   W.menu = function (g) {
-    css(); var c = g.cam, h = g.hero, u = g.ui, gr = LS('g') || '3', sk = W.WHO[LS('who')] ? LS('who') : 'b24', m, H = g.H; g.o.g = gr; h.skin(sk); H.pad.style.display = H.j.style.display = H.pz.style.display = H.co.style.display = 'none'; g.p.st = 'show'; g.p.pose = 'idle'; g.p.look = .5; g.menuT = 0; g.nova.go = [g.p.x - 1.35, g.p.y + 1.9, .5]; g.nova.yw = .5;
+    css(); var c = g.cam, h = g.hero, u = g.ui, gr = /^[34]$/.test(g.o.g) ? g.o.g : LS('g') || '3', sk = W.WHO[LS('who')] ? LS('who') : 'b24', m, H = g.H; g.o.g = gr; h.skin(sk); H.pad.style.display = H.j.style.display = H.pz.style.display = H.co.style.display = 'none'; g.p.st = 'show'; g.p.pose = 'idle'; g.p.look = .5; g.menuT = 0; g.nova.go = [g.p.x - 1.35, g.p.y + 1.9, .5]; g.nova.yw = .5;
     c.fn = function (dt) { g.menuT += dt; var a = Math.sin(g.menuT * .22) * .22 + .10, x = g.p.x, D = g.e.W / g.e.H < 1.1 ? 4.7 : 4.35; var ox = g.e.W / g.e.H < 1.1 ? 0 : D * .245, oy = g.e.W / g.e.H < 1.1 ? -.12 : -.02; g.e.look([x + ox + Math.sin(a) * D, g.p.y + 1.35 + oy, Math.cos(a) * D], [x + ox, g.p.y + 1.10 + oy, 0], 42, 1); };
     m = el(u, 'w1m', '<h1><img src="' + W.root + 'world1/h/logo.webp" alt="WORLD ONE"><small>用英文打開星光橋</small></h1><div class="bx"><div class="rw" id="w1g"></div><div class="rw" id="w1s"></div><button class="go">▶ 開始冒險</button></div>');
     m.addEventListener('pointerdown', function (e) { e.stopPropagation(); W.unlock(); });
