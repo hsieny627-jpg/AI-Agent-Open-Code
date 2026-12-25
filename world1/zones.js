@@ -8,7 +8,7 @@
     e.key.color.copy(lin(P.kc || '#fff1d6')); e.key.intensity = P.ki || 3; W.kd = V(P.kd[0], P.kd[1], P.kd[2]).normalize(); e.hem.color.copy(lin(P.hs || '#a9d4ff')); e.hem.groundColor.copy(lin(P.hg || '#c79a86')); e.hem.intensity = P.hi || .9;
     if (!W.rim) { W.rim = new T.DirectionalLight('#ffffff', 1); W.rim.castShadow = false; e.S.add(W.rim, W.rim.target); } W.rim.color.copy(lin(P.rc || '#ffd9a0')); W.rim.intensity = P.ri || 2; W.rd = V(P.rd[0], P.rd[1], P.rd[2]).normalize();
     S.uSn.value.copy(P.sd ? V(P.sd[0], P.sd[1], P.sd[2]).normalize() : W.kd); var k = lin(P.gs || '#fff0cc').multiplyScalar(P.gi || 1.25); S.uSc.value.set(k.r, k.g, k.b); k = lin(P.ga || '#9fc4ea').multiplyScalar(P.gk || .8); S.uAm.value.set(k.r, k.g, k.b);
-    var p = P.pp || {}; for (var q in p) e.pp[q] = typeof p[q] === 'string' ? lin(p[q]) : p[q]; W.pal = P;
+    var p = P.pp || {}; for (var q in p) e.pp[q] = typeof p[q] === 'string' ? lin(p[q]) : p[q]; W.pal = P; W.INV = W.inv(p);
   };
   /* 燈跟著主角走（影子才會清楚）*/
   W.lamp = function (e, x, y, r) { var t = e.key.target.position, k = 40 / 1024 * 2; x = Math.round(x / k) * k; t.set(x, y, 0); e.key.position.set(x + W.kd.x * 24, y + W.kd.y * 24, W.kd.z * 24); e.key.target.updateMatrixWorld(); W.rim.target.position.set(x, y, 0); W.rim.position.set(x + W.rd.x * 20, y + W.rd.y * 20, W.rd.z * 20); W.rim.target.updateMatrixWorld(); };
@@ -18,7 +18,7 @@
   Z[1] = {
     name: '晨光浮島', len: 206,
     kit: 1,
-    env: { fog: '#cfdcf4', fd: .0072, sky: { a: '#1a56bd', b: '#62aef0', c: '#ffe3c6', s: [-.78, .34, -.52], sc: '#ffdf9e', cloud: 0, sun: .0002, glow: .75, cc: '#fff4ea', panel: [[-9, 7, 6, 9, 5, '#ffe2b0', 5], [8, 5, -8, 7, 4, '#ffd9a8', 2.2], [0, -6, 4, 14, 8, '#7f8fc4', .5]] }, kc: '#ffe2b8', ki: 2.6, kd: [-.60, .66, .46], rc: '#ffd39a', ri: 1.9, rd: [.62, .40, -.68], hs: '#8dbbf4', hg: '#a58f86', hi: .72, sd: [-.60, .66, .46], gs: '#ffe2ac', gi: .98, ga: '#6d9fdc', gk: .62, hz: [.72, .75, .92], ca: [1, 1, 1], cb: [.98, .90, .90], pp: { bloom: .22, ex: 1, vig: 0, sat: 1, con: 1, tint: '#ffffff', lift: '#000000' } },
+    env: { fog: '#d9dfe6', fd: .0030, sky: { a: '#1a56bd', b: '#62aef0', c: '#ffe3c6', s: [-.78, .34, -.52], sc: '#ffdf9e', cloud: 0, sun: .0002, glow: .75, cc: '#fff4ea', panel: [[-9, 7, 6, 9, 5, '#ffe2b0', 5], [8, 5, -8, 7, 4, '#ffd9a8', 2.2], [0, -6, 4, 14, 8, '#7f8fc4', .5]] }, kc: '#ffe2b8', ki: 2.6, kd: [-.60, .66, .46], rc: '#ffd39a', ri: 1.9, rd: [.62, .40, -.68], hs: '#8dbbf4', hg: '#a58f86', hi: .72, sd: [-.60, .66, .46], gs: '#ffe2ac', gi: .98, ga: '#6d9fdc', gk: .62, hz: [.72, .75, .92], ca: [1, 1, 1], cb: [.98, .90, .90], pp: { bloom: .22, ex: .92, vig: 0, sat: 1.12, con: 1.10, tint: '#fffaf4', lift: '#01030a' } },
     gnd: { rock: 'cliff', rc: '#a3b1c4', g1: '#256b42', g2: '#5c9a3c', p1: '#a48660', sh: '#565a96', un: '#c98f94' },
     grs: { b1: '#2c7a45', b2: '#6fb04a', b3: '#b9c866' }, tree: { l1: '#8a3f80', l2: '#e77ea6', l3: '#ffd0c4' }, tree2: { l1: '#1f5f5c', l2: '#439a68', l3: '#a8cf72' }, crys: ['#0a6fd8', '#6ff0ff'],
     isles: [
