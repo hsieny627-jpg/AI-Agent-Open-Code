@@ -62,7 +62,7 @@ body.md0 .tz{display:none}body.noscb #scbar{display:none!important}.rows.eqrows{
 /* 老師 2026-12-02：開 注音／KK／IPA 也 要 簡潔 清爽：字 跟 字 拉開、列 跟 列 拉開、圖 先 收起來、方塊 小 一點 */
 body:not(.md0) #card .ap{display:none}body:not(.md0) .row{--gp:clamp(22px,3.2vw,48px)}body:not(.md0) .rows{gap:2.6vh}body:not(.md0) .pg .pw{gap:clamp(22px,3.4vw,52px)}
 body:not(.md0) .tz{font-size:.34em;gap:.14em;margin-top:.16em}body:not(.md0) .tl{min-width:1.3em;padding:0 .14em;border-radius:.3em}body:not(.md0) .zh{margin-top:.2em}body.mdkk .tl .z,body.mdip .tl .z{display:none}body.mdkk .tl .k,body.mdip .tl .p{display:inline}body.mdkk .tl.st,body.mdip .tl.st{flex-direction:row}
-body.md0 .gp>b{color:#fff;background:none}body.md0 .gp.apo>b,body.md0 .gp.dk>b,.gp.dk>b{color:#FF3B3B}
+body.md0 .gp>b{color:#fff;background:none;box-shadow:none}body.md0 .gp.apo>b,body.md0 .gp.dk>b,.gp.dk>b{color:#FF3B3B}
 .zh:where(:not(.wph,.wpc)){font-style:normal;color:#FFE9A8;font-size:.4em;border-top:3px solid #3A5070;margin-top:.12em;padding-top:.04em;min-width:1.6em;text-align:center;white-space:nowrap;line-height:1.3}
 .w.pu{cursor:default;padding-left:0;padding-right:0}.w.ct{margin-left:calc(-1 * var(--gp) + .06em)}.w.ct{padding-left:0}/* 老師 2026-12-03：句點、問號、逗號 緊 靠 最後 一個 字母（跟 一般 句子 一樣；有 主詞 框 的 字 才 留 框 的 空間）*/.w.pu{margin-left:calc(-1 * var(--gp))}.w.pu .gp>b{padding-left:0}.w:not([class*=" h-"]):has(+.w.pu){padding-right:0}.w:has(+.w.pu) .gp:last-child>b{padding-right:0}.w:has(+.w.pu) .zh{min-width:0}
 /* 2026-12-07 第七十八次 老師：’m ’s ’re 緊 黏 主詞、「是」對準 正下方 ➜ 主詞 的 中文 不 撐 寬度（它（牠）比 It 寬 也 一樣）；太 寬 的 往 左 長（.cpw）*/
@@ -125,12 +125,12 @@ body.md0 .gp>b{color:#fff;background:none}body.md0 .gp.apo>b,body.md0 .gp.dk>b,.
 .qpic svg{width:clamp(220px,30vh,340px);height:auto;border-radius:16px;display:block}
 .dlg{display:flex;flex-direction:column;gap:8px;width:100%;max-width:820px}.dlg div{display:flex;gap:12px;align-items:center;font:700 clamp(26px,4.2vh,42px) var(--en)}.dlg b{display:inline-flex;width:54px;height:54px;border-radius:50%;align-items:center;justify-content:center;background:#2BA8E0;font-size:26px;flex:none}.dlg div.B b{background:#E07A2B}.dlg .bl{color:var(--gold)}
 .lis{min-height:84px;padding:4px 30px;border-radius:22px;background:#22324A;border:3px solid #7CE0FF;color:#fff;font-size:30px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.opts button{min-height:88px;border-radius:20px;padding:8px 12px;font:700 clamp(24px,3.6vh,36px) var(--en);color:#fff;background:linear-gradient(#2A3A7A,#1D2A5C);border:3px solid #4C5FA8;box-shadow:0 6px 0 #0F1838}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.opts.o3{grid-template-columns:repeat(3,1fr)}.opts button{min-height:88px;border-radius:20px;padding:8px 12px;font:700 clamp(24px,3.6vh,36px) var(--en);color:#fff;background:linear-gradient(#2A3A7A,#1D2A5C);border:3px solid #4C5FA8;box-shadow:0 6px 0 #0F1838}
 .opts button.pic{padding:6px}.opts button.emo{font-size:clamp(44px,7vh,72px)}.opts button.pic svg{width:100%;max-width:260px;height:auto;border-radius:12px;display:block;margin:auto}
 .opts button.ok{background:linear-gradient(#22C77E,#118A55);border-color:#7CFFC0}.opts button.no{background:linear-gradient(#C23B3B,#8A1F1F);border-color:#FF9A9A}
 @media(max-width:700px){.opts{grid-template-columns:1fr}}
 .pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pool button{min-height:66px;min-width:90px;padding:4px 16px;border-radius:16px;background:linear-gradient(#FFF3C4,#F5D46A);color:#3A2600;font:900 clamp(24px,3.4vh,34px) var(--zh);box-shadow:0 5px 0 #B08A20}.pool button.en{font-family:var(--en)}.pool button.used{visibility:hidden}
-.slots .w.pu:not(.q) .zh{border:0;min-width:0}.slots .w:not(.pu) .zh,.slots .w.pu.q .zh{min-width:2.6em;min-height:1.45em;border:3px dashed #7CE0FF;border-radius:.2em;cursor:pointer}.slots .zh.f{border-style:solid;border-color:var(--gold);color:#FFE38A}.slots .zh.bad{border-color:var(--ng);background:rgba(255,80,80,.18)}.slots .zh.good{border-color:var(--ok)}
+.ordx{outline:.07em solid #E53935;outline-offset:.02em;border-radius:.15em}.lt.ordk{outline:.06em solid #FFD400;outline-offset:.04em;border-radius:.15em;box-shadow:0 0 .4em rgba(255,212,0,.8)}.slots .w.pu:not(.q) .zh{border:0;min-width:0}.slots .w:not(.pu) .zh,.slots .w.pu.q .zh{min-width:2.6em;min-height:1.45em;border:3px dashed #7CE0FF;border-radius:.2em;cursor:pointer}.slots .zh.f{border-style:solid;border-color:var(--gold);color:#FFE38A}.slots .zh.bad{border-color:var(--ng);background:rgba(255,80,80,.18)}.slots .zh.good{border-color:var(--ok)}
 .ordl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:84px;width:100%;border:3px dashed #7CE0FF;border-radius:18px;padding:8px}.ordl button{min-height:64px;padding:4px 18px;border-radius:14px;background:#22324A;border:3px solid var(--gold);color:#fff;font:700 clamp(26px,3.8vh,40px) var(--en)}
 .typw{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px auto;width:min(100%,760px)}.typw input{flex:1 1 300px;min-height:76px;font-size:38px;border-radius:18px;border:4px solid var(--gold);padding:4px 18px;text-align:center;font-family:Andika,var(--mix)}
 .typh{text-align:center;color:#BFD0EA;font-size:22px;margin:6px}/* 2026-12-13 第一百一十七次：✍️ 手寫（q.hw）、🔤 選 字母 拼字（q.spc）、📖 短文（q.psg）*/.hww{margin:8px auto;width:min(100%,1000px);text-align:center}.hwpad{position:relative;background:#fff;border-radius:18px;margin:6px auto;touch-action:none}.hwpad canvas{display:block;touch-action:none}.hwpad .lnlb{position:absolute;left:12px;font-size:16px;color:#E53935;font-weight:700}.hwsr{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start}.hwsc{display:flex;flex-direction:column;align-items:center}.hwsc .hwpad{margin:4px}.hwsc+.hwsc .lnlb{display:none}.hwsc .wap{min-height:52px;min-width:72px;font-size:34px;border-radius:14px;border:3px solid #5C6BC0;background:#1D2A5C;color:#fff;font-family:Andika,serif;font-weight:900}.hwsc .wap.on,.hwb .pn.on{background:var(--gold);color:#1A237E;border-color:var(--gold)}.hwb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px}.hwb button{min-height:68px;min-width:120px;font-size:28px;border-radius:18px;border:3px solid #5C6BC0;background:#1D2A5C;color:#fff;font-weight:900}.hwb button.ap{font-family:Andika,serif;font-size:42px;min-width:110px}.hwb button.ap.on{background:var(--gold);color:#1A237E;border-color:var(--gold)}.spcw{text-align:center;margin:8px auto}.spcs{display:flex;gap:10px;justify-content:center;margin:10px}.spcs b{min-width:80px;min-height:84px;display:flex;align-items:center;justify-content:center;font-size:48px;font-family:Andika,serif;background:#1D2A5C;border:4px dashed #7986CB;border-radius:16px;color:#fff;padding:0 10px}.spcs b.cur{border:4px solid var(--gold);box-shadow:0 0 18px var(--gold)}.spcs b.f{border-style:solid;border-color:#2EE59D}.spco{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.spco button{min-width:120px;min-height:84px;font-size:46px;font-family:Andika,serif;border-radius:18px;border:4px solid #fff;background:#2A3A78;color:#fff;font-weight:700}.psg{font-family:Andika,serif;font-size:clamp(24px,3.4vh,34px);line-height:1.5;background:#FFFDF2;color:#1A237E;border-radius:18px;padding:12px 20px;margin:8px auto;width:min(100%,900px);text-align:left;border:4px solid var(--gold)}.spkw{text-align:center;margin:8px auto;width:min(100%,900px)}.spks{font-size:clamp(34px,5.4vh,50px);font-weight:900;color:#fff;background:#1D2A5C;border:4px solid var(--gold);border-radius:22px;padding:10px 18px}
@@ -2480,7 +2480,7 @@ var LDB=(function(){
 /* 2026-12-25 第一百五十次（老師：一秒順利開啟任務）：哪一個任務（cr.set）在哪一個網頁 ＝ 只有這裡寫一次。
    大螢幕〔複製網址〕（live/_host_rt.js taskURL）、學生等待頁自己跳（live/_stu_rt.js）、作答頁換任務（下面 XEND 的 jump）都用這一個；以後加新任務只要加一行。
    以前的錯：平板停在一個任務的網頁，老師接著開另一種任務 ➜ 一直停在「等老師開始」；〔複製網址〕給的是三年級／四年級複習頁。 */
-function LVPAGE(set,room,pk){var g4=String(room||'').charAt(1)==='4',m={vs:'vs/index.html',c25:'phonics/games.html',go:'phonics/go.html',pm:'phonics/map.html',h4:'phonics/map4.html',l34:(g4?'g4l34':'g3l34')+'/index.html',l3b:'g3l3/b'+(+pk||1)+'/index.html',r2s:'review2/secret.html',spl:'spell/index.html'};
+function LVPAGE(set,room,pk){var g4=String(room||'').charAt(1)==='4',m={vs:'vs/index.html',c25:'phonics/games.html',go:'phonics/go.html',pm:'phonics/map.html',h4:'phonics/map4.html',l34:(g4?'g4l34':'g3l34')+'/index.html',l3b:'g3l3/b'+(+pk||1)+'/index.html',r2s:'review2/secret.html',spl:'spell/index.html',snd:'snd/index.html'};
   if(Object.prototype.hasOwnProperty.call(m,set))return m[set];if(set==='g25'||set==='az'||/^f2[a-er]$/.test(set||''))return 'g3mid/index.html';return (g4?'midterm':'g3mid')+'/index.html'}
 /*WHERE_END*/
 var XLV=(function(){
@@ -2564,11 +2564,11 @@ var XEND=(function(){
     '#xendN{position:fixed;top:0;left:0;right:0;z-index:2147483646;display:none;padding:10px;text-align:center;background:#B3261E;color:#fff;font:800 clamp(24px,3.6vh,36px)/1.25 system-ui,sans-serif}#xendN.on{display:block}'+
     '#xendP{position:fixed;inset:0;z-index:2147483645;display:none;align-items:center;justify-content:center;flex-direction:column;gap:2vh;background:rgba(20,10,10,.9);color:#fff;font:800 clamp(30px,5vh,52px)/1.3 system-ui,sans-serif;text-align:center;padding:20px}#xendP.on{display:flex}';
   function addCss(){if(document.getElementById('xendS'))return;var s=document.createElement('style');s.id='xendS';s.textContent=css;(document.head||document.documentElement).appendChild(s)}
-  function root(){var p=location.pathname,i=p.search(/\/(g3mid|midterm|vs|g3l34|g4l34|g3l3|g4l3|phonics|review2|spell|lesson|dream|live)\//);return i<0?'../':p.slice(0,i+1)}
+  function root(){var p=location.pathname,i=p.search(/\/(g3mid|midterm|vs|g3l34|g4l34|g3l3|g4l3|phonics|review2|spell|snd|lesson|dream|live)\//);return i<0?'../':p.slice(0,i+1)}
   function home(){location.href=root()+'live/index.html'}
   /* 老師開了別的任務，這一頁不是那個任務的網頁 ＝ 已經答的先送出，自己跳過去（量測 live/_verify_jump.js）*/
   var JP=0;function here(){var r=root(),p=location.pathname;if(r==='../')return '';p=p.slice(r.length);return /\.html$/.test(p)?p:p.replace(/\/?$/,'/')+'index.html'}
-  function jump(v){var h=here(),to;if(JP)return 1;if(!v.set||typeof LVPAGE!=='function'||Date.now()-(+v.t||0)>4*36e5||!/^(g3mid|midterm|vs|spell|g3l34|g4l34)\/index\.html$|^g3l3\/b\d\/index\.html$|^phonics\/(games|go|map|map4)\.html$|^review2\/secret\.html$/.test(h))return 0;to=LVPAGE(v.set,room,v.pk);if(to===h)return 0;
+  function jump(v){var h=here(),to;if(JP)return 1;if(!v.set||typeof LVPAGE!=='function'||Date.now()-(+v.t||0)>4*36e5||!/^(g3mid|midterm|vs|spell|snd|g3l34|g4l34)\/index\.html$|^g3l3\/b\d\/index\.html$|^phonics\/(games|go|map|map4)\.html$|^review2\/secret\.html$/.test(h))return 0;to=LVPAGE(v.set,room,v.pk);if(to===h)return 0;
     JP=1;var f=0;try{f=!LOCK&&window.xForce?window.xForce():0}catch(e){}setTimeout(function(){location.replace(root()+to+'?live='+room)},f?900:60);return 1}
   function draw(){if(!LOCK||!document.body)return;addCss();var o=document.getElementById('xendL');
     var h='<div class="x1">'+(why==='time'?'⏰':'⏹')+'</div><div class="x2">'+(why==='time'?'時間 到！':'老師 結束 了')+'</div><div class="x3"><b>👀</b> 請 看 大螢幕</div><div class="x4">📝 你 已經 答 的 題目 都 送 出 去 了</div>'+(why==='end'?'<button type="button" id="xendH">⬅ 回 現場任務</button>':'');
@@ -3022,7 +3022,7 @@ $('#goT').onclick=function(){/* 老師 2026-12-03：老師 上課 版 ＝ 跟 G3
 $('#goS').onclick=function(){playMode('S',STU[0])};
 $('#aToc').onclick=function(){clearT();tocBuild();show('toc')};$('#aHome').onclick=function(){clearT();show('lobby')};
 function picHTML(p){if(!p)return '';return '<div class="ap">'+(ART[p]?'<svg class="scv" viewBox="0 0 200 130">'+ART[p]+'</svg>':esc(p))+'</div>'}
-function scene(n,fast){clearT();clearTimeout(A.at);A.n=n;A.fast=!!fast;$('#cAll').disabled=false;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=true;$('#cQz').hidden=!qzCan(c);/* 這 一頁 沒有 英文 字 ＝ 不 放 📝 */
+function scene(n,fast){clearT();clearTimeout(A.at);A.n=n;A.fast=!!fast;$('#cAll').disabled=false;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=true;cd.style.zoom='';/* 2026-12-25：上一頁縮小過的比例先歸零，不然這一頁量到的寬度是錯的（字會跑出卡片）*/$('#cQz').hidden=!qzCan(c);/* 這 一頁 沒有 英文 字 ＝ 不 放 📝 */
   $('#pg').textContent=(n+1)+' ／ '+A.list.length;$('#aSec').textContent=SEC[c.sec]||'';
   if($('#dots'))$('#dots').innerHTML=A.list.length<=16?A.list.map(function(x,k){return '<i class="'+(k<n?'ok':k===n?'on':'')+'"></i>'}).join(''):'';
   var nx=$('#cNext'),pv=$('#cPrev'),stu=A.mode==='S',last=n+1>=A.list.length;pv.hidden=false;pv.disabled=n===0;pv.textContent=stu?'⬅ 回到 上一頁':'◀ 上一個';/* 第七十五次 第 16 點：學生 版 也 可以 回到 上一頁 */
@@ -3030,7 +3030,7 @@ function scene(n,fast){clearT();clearTimeout(A.at);A.n=n;A.fast=!!fast;$('#cAll'
   cd.innerHTML='<div class="ah"><span>'+(stu?'重點 '+(n+1):(i+1))+'</span>'+esc(c.h)+'</div>'+picHTML(c.pic);
   var steps=[],twice=stu&&!A.seen[c.id]&&!fast;
   KIND[c.kind](c,cd,steps,twice);
-  var az=document.createElement('div');az.className='az';az.textContent=c.z||'';if(c.z)cd.appendChild(az);var an=document.createElement('div');an.className='an';an.innerHTML='💡 '+esc(c.n||'');if(c.n)cd.appendChild(an);
+  var az=document.createElement('div');az.className='az keepsp';az.textContent=c.z||'';if(c.z)cd.appendChild(az);var an=document.createElement('div');an.className='an';an.innerHTML='💡 '+esc(c.n||'');if(c.n)cd.appendChild(an);
   fitCard(cd);
   steps.push(function(nn){az.classList.add('on');an.classList.add('on');T(nn,700)});
   if(twice&&c.again)steps.push(function(nn){c.again(nn)});
@@ -3121,7 +3121,7 @@ function mark(f,ms){steps.push(function(n){var i=k++;if(it[i])it[i].classList.ad
    [].forEach.call(tr.children,function(d,k){steps.push(function(n){d.classList.add('in');say(c.tr[k][1],c.tr[k][3]||'',function(){T(n,500)})})})}
 };
 function fitCard(cd){cd.style.zoom='';puFit(cd);var top=$('#ani .atop').getBoundingClientRect().bottom,ctl=$('#ani .ctl').getBoundingClientRect().height,av=innerHeight-top-ctl-28;
-  var h=cd.scrollHeight;if(h>av)cd.style.zoom=Math.max(.5,av/h).toFixed(3)}
+  var h=cd.scrollHeight;if(h>av){var z=Math.max(.5,av/h);cd.style.zoom=z.toFixed(3);/* 2026-12-25 第一百五十次：縮小以後裡面會變寬、圖會再長高 ➜ 再量幾次（直放的單字圖卡以前會把下面按鈕擠出去）*/for(var i=0;i<4;i++){var h2=cd.scrollHeight*z;if(h2<=av+1||z<=.5)break;z=Math.max(.5,z*av/h2);cd.style.zoom=z.toFixed(3)}}}
 function drawLink(cd,a,b){var zm=parseFloat(cd.style.zoom)||1,C=cd.getBoundingClientRect(),z=function(el){var r=el.getBoundingClientRect();return {x:(r.left-C.left+r.width/2)/zm,t:(r.top-C.top)/zm,b:(r.bottom-C.top)/zm}};var p=z(a),q=z(b);
   var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','link');s.setAttribute('width',cd.scrollWidth);s.setAttribute('height',cd.scrollHeight);
   var x1=p.x,y1=p.b+4,x2=q.x,y2=q.t-6,cy=(y1+y2)/2;
@@ -3217,9 +3217,9 @@ function newG(lv){RUNK=runK();var t=rndT(lv),id=typeof SCID!=='undefined'&&SCID?
 function goG(){show('game');trailDraw();if(G.rn>1){var nr=G.Q.filter(function(x){return x[2]}).length;var me=G;RND.ban(G.rn,nr,function(){if(G===me)next()})}else next()}
 function startGame(){hush();if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();startGame()});return}G=newG(!!(LP&&LP.t));goG()}
 $('#goG').onclick=startGame;
-function optsHTML(q){var ord=shuf(q.o.map(function(o,i){return i}));return '<div class="opts">'+ord.map(function(i){var o=q.o[i];var sv=q.pics&&ART[o];return '<button data-i="'+i+'" class="'+(sv?'pic':q.pics?'emo':'')+'">'+(sv?'<svg class="scv" viewBox="0 0 200 130">'+ART[o]+'</svg>':esc(o))+'</button>'}).join('')+'</div>'}
+function optsHTML(q){var ord=shuf(q.o.map(function(o,i){return i}));return '<div class="opts'+(q.o3?' o3':'')+'">'+ord.map(function(i){var o=q.o[i];var sv=q.pics&&ART[o];return '<button data-i="'+i+'" class="'+(sv?'pic':q.pics?'emo':'')+'">'+(sv?'<svg class="scv" viewBox="0 0 200 130">'+ART[o]+'</svg>':esc(o))+'</button>'}).join('')+'</div>'}
 function next(){clearInterval(TMR);hush();G.k++;if(G.k>=G.Q.length){end();return}var x=G.Q[G.k],q=QB[x[0]][x[1]];G.q=q;G.lock=false;G.my=null;G.skMine=null;
-  $('#gno').textContent='第 '+(G.k+1)+' ／ '+G.Q.length+' 題';var b=$('#qbox'),h=(x[2]?'<div style="text-align:center">'+RND.tag()+'</div>':'')+'<div class="qask">'+esc(q.ask)+'</div>';
+  $('#gno').textContent='第 '+(G.k+1)+' ／ '+G.Q.length+' 題';var b=$('#qbox'),h=(x[2]?'<div style="text-align:center">'+RND.tag()+'</div>':'')+'<div class="qask">'+esc(q.ask)+'</div>';if(q.zq)h+='<div class="qzq">'+esc(q.zq)+'</div>';/* 2026-12-25 第一百五十次 第 8 點：看中文寫英文的題，中文大字 */
   if(q.pic)h+='<div class="qpic"><svg class="scv" viewBox="0 0 200 130">'+ART[q.pic]+'</svg></div>';
   if(q.dlg)h+='<div class="dlg">'+q.dlg.map(function(d){return '<div class="'+d[0]+'"><b>'+d[0]+'</b><span class="'+(d[1]==='____'?'bl':'')+'">'+esc(d[1])+'</span></div>'}).join('')+'</div>';
   if(q.lis)h+='<button class="lis" id="lis">🔊 再 聽 一次</button>';
@@ -3255,23 +3255,25 @@ function decUI(q){var sl=$('#slots'),el=rowEl(q.dec);sl.appendChild(el);[].forEa
    沒有 麥克風（或 不 允許）＝ 那 一題 改 成 選 一句（q.o）。 */
 function typNorm(t){return String(t||'').replace(/[’‘`]/g,"'").replace(/[.!?。]+$/,'').replace(/\s+/g,' ').trim().toLowerCase()}
 function typStrict(t){return String(t||'').replace(/[’‘`]/g,"'").replace(/\s+/g,' ').replace(/\s+([.?!,])/g,'$1').trim()}
+/* 2026-12-25 第一百五十次 第 8 點：q.alt ＝ 別的寫法也算對（I am tall. ＝ I’m tall.）；拿最像的那一句來改 */
+function cpGrade(t,q,a){var g=CAPD.grade(t,a);(q.alt||[]).forEach(function(x){var y=CAPD.grade(t,x);if(!g.full&&(y.full||y.frac>g.frac))g=y});return g}
 function typUI(q){var i=$('#typi'),ok=$('#okb'),go=function(){if(G.lock||!i.value.trim())return;G.my=i.value.trim();
   /* 2026-12-15 第一百一十九次（老師 甲 甲 甲）：整句 題 ＝ 字＋大寫 開頭＋句點 一格 一格 算；錯 了 先 演 iPad 鍵盤 秒懂 動畫 再 進 答錯頁 */
-  if(q.strict&&typeof CAPD!=='undefined'){var g=CAPD.grade(i.value,q.typ);if(g.full){answer(0);return}G.cp=g;clearInterval(TMR);i.blur();CAPD.show(document.body,g,function(){answer(1)});return}
+  if(q.strict&&typeof CAPD!=='undefined'){var g=cpGrade(i.value,q,q.typ);if(g.full){answer(0);return}G.cp=g;clearInterval(TMR);i.blur();CAPD.show(document.body,g,function(){answer(1)});return}
   answer((q.strict?typStrict(i.value)===typStrict(q.typ):typNorm(i.value)===typNorm(q.typ))?0:1)};
   i.oninput=function(){ok.disabled=!i.value.trim()};i.onkeydown=function(e){if(e.key==='Enter')go()};ok.onclick=go;setTimeout(function(){try{i.focus()}catch(e){}},200)}
 /* 2026-12-13 第一百一十七次（老師 Q1 丙）：✍️ 手寫 q.hw ＝ 一條 長 四線格（紅線 ＝ 底線），電腦 照 左右 位置 切 成 字母，每 一個 用 g3mid/_hw.js 改（＝ spell/ 拼字 比賽 書寫 同 一套）；
    大小寫 要 對（I 一定 大寫）；’ ＝ 按〔’〕（有 ’ 的 字 要 按，沒有 的 不能 按）；可以〔🧽 擦掉〕重寫（練習 用，不是 比賽）。HW 由 頁面 自己 放（window.HW）。 */
 function hwPad(host){var cv=document.createElement('canvas'),cx=cv.getContext('2d'),u=0,W=0,Hh=0,st=[],cur=null,pid=null,dpr=Math.min(2,window.devicePixelRatio||1),lb=document.createElement('span'),P={};lb.className='lnlb';lb.textContent='紅線 ＝ 底線';host.appendChild(cv);host.appendChild(lb);
   function Y(g){return u*(g+.25)}
-  function size(){var n=+host.getAttribute('data-n')||0;if(n){u=Math.max(46,Math.min(innerHeight*(innerHeight>innerWidth?.2:.24),300)/3.5);W=Math.max(150,u*(n*.95+1.4));W=Math.min(W,Math.max(300,innerWidth-40))}else{W=Math.max(300,(host.getBoundingClientRect().width||innerWidth)-4);u=Math.min(Math.min(innerHeight*(innerHeight>innerWidth?.28:.32),400)/3.5,W/11);u=Math.max(u,46)}Hh=u*3.5;cv.width=W*dpr;cv.height=Hh*dpr;cv.style.width=W+'px';cv.style.height=Hh+'px';lb.style.top=(Y(2)+4)+'px';draw()}
+  function size(){var n=+host.getAttribute('data-n')||0;if(n){u=Math.max(40,Math.max(46,Math.min(innerHeight*(innerHeight>innerWidth?.2:.24),300)/3.5)*(G.hwz||1));W=Math.max(150,u*(n*.95+1.4));W=Math.min(W,Math.max(300,innerWidth-40))}else{W=Math.max(300,(host.getBoundingClientRect().width||innerWidth)-4);u=Math.min(Math.min(innerHeight*(innerHeight>innerWidth?.28:.32),400)/3.5,W/11);u=Math.max(u,46)}Hh=u*3.5;cv.width=W*dpr;cv.height=Hh*dpr;cv.style.width=W+'px';cv.style.height=Hh+'px';lb.style.top=(Y(2)+4)+'px';draw()}
   function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,Hh);[[0,'#9AA7B5',2,[10,8]],[1,'#9AA7B5',2,[10,8]],[2,'#E53935',5,[]],[3,'#9AA7B5',2,[10,8]]].forEach(function(l){cx.beginPath();cx.setLineDash(l[3]);cx.strokeStyle=l[1];cx.lineWidth=l[2];cx.moveTo(8,Y(l[0]));cx.lineTo(W-8,Y(l[0]));cx.stroke()});
     cx.setLineDash([]);cx.strokeStyle='#1A237E';cx.lineWidth=Math.max(8,u*.09);cx.lineCap='round';cx.lineJoin='round';st.forEach(function(s){cx.beginPath();s.forEach(function(p,i){if(i)cx.lineTo(p[0]*u,Y(p[1]));else cx.moveTo(p[0]*u,Y(p[1]))});if(s.length===1)cx.lineTo(s[0][0]*u+.1,Y(s[0][1]));cx.stroke()})}
   function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/u,(e.clientY-r.top)/u-.25]}
   cv.addEventListener('pointerdown',function(e){if(!G||G.lock)return;e.preventDefault();if(e.pointerType==='pen')window.__HWPEN=1;if(window.__HWPEN&&e.pointerType==='touch')return;if(cur&&pid!=null&&e.pointerId!==pid)return;pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];st.push(cur);draw()});
   cv.addEventListener('pointermove',function(e){if(!cur||(pid!=null&&e.pointerId!==pid))return;e.preventDefault();var p=pt(e),l=cur[cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.015){cur.push(p);draw()}});
   function up(e){if(e&&pid!=null&&e.pointerId!==pid)return;cur=null;pid=null}cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  P.clear=function(){st=[];draw()};P.strokes=function(){return st};P.set=function(x){st=x;draw()};P.u=function(){return u};setTimeout(size,0);addEventListener('resize',size);return P}
+  P.clear=function(){st=[];draw()};P.strokes=function(){return st};P.set=function(x){st=x;draw()};P.u=function(){return u};P.size=size;setTimeout(size,0);addEventListener('resize',size);return P}
 function hwJudge(sk,want){var HW=window.HW;sk=HW.clean(sk);if(!sk.length)return '';if(!want){var r=HW.rank(sk);return r.length?r[0].ch:'?'}
   if((want==='i'||want==='j')&&!HW.idot(sk))return '?';
   var j=HW.judge(sk,want);if(j.ok)return want;var j2=HW.judge(sk,want,1),pt=want===want.toUpperCase()?want.toLowerCase():want.toUpperCase();if(j2.ok&&j.got!==pt)return want;return j.got||'?'}
@@ -3303,7 +3305,7 @@ function hwUI(q){var P=hwPad($('#hwpad')),ap=$('#hwap'),want=String(q.hw).replac
    計分 ＝ CAPD（大寫 開頭、句點 各 多 算 1 格）；不 全對 ＝ 手寫 版 秒懂 動畫（CAPD.show hw）➜ 綠底 答錯頁；筆畫 照存（hwEnc7）。 */
 function hwsUI(q){var W=String(q.hws).replace(/[.?!]+$/,'').split(/\s+/),R=$('#hwsr'),Ps=[],pn=null;
   R.innerHTML=W.map(function(w,i){return '<div class="hwsc"><div class="hwpad" data-n="'+w.replace(/[^A-Za-z]/g,'').length+'"></div><button class="ap wap" data-i="'+i+'" title="撇號">’</button></div>'}).join('');
-  [].forEach.call(R.querySelectorAll('.hwpad'),function(e){Ps.push(hwPad(e))});G.hwPad=Ps[0];
+  [].forEach.call(R.querySelectorAll('.hwpad'),function(e){Ps.push(hwPad(e))});G.hwPad=Ps[0];G.hwPads=Ps;
   [].forEach.call(R.querySelectorAll('.wap'),function(b){b.onclick=function(){if(!G.lock)b.classList.toggle('on')}});
   [].forEach.call(document.querySelectorAll('.hwb .pn'),function(b){b.onclick=function(){if(G.lock)return;var on=!b.classList.contains('on');[].forEach.call(document.querySelectorAll('.hwb .pn'),function(x){x.classList.remove('on')});if(on)b.classList.add('on');pn=on?b.getAttribute('data-p'):null}});
   $('#hwclr').onclick=function(){if(!G.lock)Ps.forEach(function(P){P.clear()})};
@@ -3313,7 +3315,7 @@ function hwsUI(q){var W=String(q.hws).replace(/[.?!]+$/,'').split(/\s+/),R=$('#h
       try{if(sk.length){C7=C7.concat(hwClus(sk));L7+=lt}}catch(x){}
       if(!sk.length)return '';var k=0,o='';w.split('').forEach(function(c){if(/[A-Za-z]/.test(c)){o+=(got.charAt(k)||'□').replace('?','□');k++}else if(/[’']/.test(c)){if(apOn)o+='’'}else o+=c});if(got.length>k)o+=got.slice(k).replace(/\?/g,'□');if(apOn&&!hasAp)o+='’';return o}).filter(Boolean).join(' ')+(pn||'')}
     G.my=my;G.skMine=Ps.map(function(P){return P.strokes().map(function(s){return s.slice()})}).filter(function(x){return x.length});if(!G.skMine.length)G.skMine=null;try{G.sk7=C7.length?hwEnc7(C7,L7):''}catch(x){G.sk7=''}
-    if(typeof CAPD!=='undefined'){var g=CAPD.grade(my,q.hws);if(g.full){answer(0);return}G.cp=g;clearInterval(TMR);CAPD.show(document.body,g,function(){answer(1)},{hw:1});return}
+    if(typeof CAPD!=='undefined'){var g=cpGrade(my,q,q.hws);if(g.full){answer(0);return}G.cp=g;clearInterval(TMR);CAPD.show(document.body,g,function(){answer(1)},{hw:1});return}
     answer(typStrict(my)===typStrict(q.hws)?0:1)}}
 /* 🔤 選 字母 拼字 q.spc ＝ [['t','th'],['a','u','e'],['ll','l']]（每 一格 第一個 ＝ 對 的）：一格 一格 點，前面 的 留著 */
 function spcUI(q){var S=$('#spcs'),O=$('#spco'),got=[];S.innerHTML=q.spc.map(function(){return '<b>?</b>'}).join('');
@@ -3334,10 +3336,15 @@ function spkUI(q){var R=null,m=(window.L3AUD||{})[akey(q.spk)],b=$('#spkR'),M=$(
       var lv=function(v){var e=document.getElementById('spkV');if(e)e.style.width=Math.round(v*100)+'%'};
       REC.start(lv,stop);b.onclick=stop})}}
 /* 🧩 排 句子：點 字 ➜ 放到 上面；點 上面 的 字 ＝ 拿 回來 */
-function ordUI(q){var L=$('#ordl'),pool=$('#pool');pool.innerHTML=shuf(q.ord.concat(q.extra||[])).map(function(p){return '<button class="en" data-p="'+esc(p)+'">'+esc(p)+'</button>'}).join('');
+function ordUI(q){var L=$('#ordl'),pool=$('#pool');pool.innerHTML=shuf(q.ord.concat(q.extra||[])).map(function(p){return '<button class="en'+(/^[.?!,]$/.test(p)?' pz':'')+'" data-p="'+esc(p)+'">'+esc(p)+'</button>'}).join('');
   var chk=function(){$('#okb').disabled=L.children.length!==q.ord.length};
-  [].forEach.call(pool.children,function(bt){bt.onclick=function(){if(G.lock)return;var c=document.createElement('button');c.textContent=bt.getAttribute('data-p');c._b=bt;bt.classList.add('used');c.onclick=function(){if(G.lock)return;c._b.classList.remove('used');c.remove();chk()};L.appendChild(c);chk()}});
-  $('#okb').onclick=function(){var got=[].map.call(L.children,function(c){return c.textContent});G.my=got.join(' ');answer(got.join(' ')===q.ord.join(' ')?0:1)}}
+  [].forEach.call(pool.children,function(bt){bt.onclick=function(){if(G.lock)return;var c=document.createElement('button');c.textContent=bt.getAttribute('data-p');if(bt.classList.contains('pz'))c.className='pz';c._b=bt;bt.classList.add('used');c.onclick=function(){if(G.lock)return;c._b.classList.remove('used');c.remove();chk()};L.appendChild(c);chk()}});
+  $('#okb').onclick=function(){var got=[].map.call(L.children,function(c){return c.textContent});G.my=ordJ(got);G.got=got;answer(got.join(' ')===q.ord.join(' ')?0:1)}}
+/* 2026-12-25 第一百五十次 第 8 點：排字卡的答錯頁 ＝ 一個一個位置比：拿錯卡 ＝ 紅底（kwx）、位置錯 ＝ 紅框（ordx）；正確的那一句同一個位置 ＝ 金黃（kwok／ordk）；大寫、句點、問號也標 */
+function ordJ(a){return a.join(' ').replace(/ ([.?!,])/g,'$1')}
+function ordMark(q,R,you){var got=G.got||[],js=function(s){return String(s).replace(/’/g,"'")},x=R.filter(function(r){return js(r.r.en)===js(ordJ(q.ord))})[0];if(!x||got.length!==q.ord.length)return false;var W=[].slice.call(x.el.children);if(W.length!==q.ord.length)return false;
+  you.innerHTML=got.map(function(g,i){var c=g===q.ord[i]?'':q.ord.indexOf(g)<0?'kwx':'ordx';return (i&&!/^[.?!,]$/.test(g)?' ':'')+'<span class="'+c+'">'+esc(g)+'</span>'}).join('');
+  q.ord.forEach(function(w,i){if(got[i]===w)return;var t=W[i].querySelector('.lt');if(t){if(got.indexOf(w)<0)t.classList.add('kwok','kwself');else t.classList.add('ordk')}});return true}
 function answer(i,bt){if(G.lock)return;G.lock=true;clearInterval(TMR);var q=G.q,ok=i===0;var right=document.querySelector('.opts [data-i="0"]');
   if(right)right.classList.add('ok');if(!ok&&bt)bt.classList.add('no');
   if(ok){G.st++;var add=G.st>=3?8:4;G.sc+=add;G.ok++;$('#fire').textContent=G.st>=3?'🔥 ✖2':'';var bm=$('#boom');bm.textContent=G.st>=3?'🔥':'⭐';bm.classList.remove('go');void bm.offsetWidth;bm.classList.add('go')}
@@ -3352,11 +3359,13 @@ function fbShow(ok,my){var q=G.q,o=$('#fbk'),b=$('#fbi');o.className='fbk on '+(
   if(!ok&&my)h+='<div class="fbmy">你 的 答案：<s class="ypv">'+esc(my)+'</s></div>';
   if(!ok&&G.skMine)h+='<div class="hwmine"><span>✍️ 你 寫 的</span><span class="hwmc"></span></div>';   /* 2026-12-16 第一百二十次：錯題頁 看 自己 的 筆畫（照 原樣 畫 回來）*/
   if(q.fp)h+='<div class="qpic"><svg class="scv" viewBox="0 0 200 130">'+ART[q.fp]+'</svg></div>';
-  h+='<div class="rows" id="fbrows"></div><div class="az on">'+esc(q.fz)+'</div>'+(q.why?'<div class="fbw">💡 '+esc(q.why)+'</div>':'')+'<div class="fbrp"><button class="fbgo" id="fbgo" disabled>🔊 唸 中…</button>'+(ok?'':RP2BTN())+'<span id="w3w"></span></div>';b.innerHTML=h;if(!ok&&G.skMine){var hc=b.querySelector('.hwmc');G.skMine.forEach(function(sk){hc.appendChild(hwMineCv(sk,Math.min(120,Math.max(80,innerHeight*.12))))})}
+  h+='<div class="rows" id="fbrows"></div><div class="az on keepsp">'+esc(q.fz)+'</div>'+(q.why?'<div class="fbw">💡 '+esc(q.why)+'</div>':'')+'<div class="fbrp"><button class="fbgo" id="fbgo" disabled>🔊 唸 中…</button>'+(ok?'':RP2BTN())+'<span id="w3w"></span></div>';b.innerHTML=h;if(!ok&&G.skMine){var hc=b.querySelector('.hwmc');G.skMine.forEach(function(sk){hc.appendChild(hwMineCv(sk,Math.min(120,Math.max(80,innerHeight*.12))))})}
   var R=q.ft.map(function(r){var rw=document.createElement('div');rw.className='rw';if(r.sp)rw.innerHTML='<span class="sp in '+r.sp+'">'+r.sp+'</span>';var el=rowEl(r);rw.appendChild(el);$('#fbrows').appendChild(rw);[].forEach.call(el.children,function(w){w.classList.add('in')});fitRow(el,Math.min(innerWidth-(r.sp?130:70),1080));return {r:r,el:el}});
-  if(!ok){/* 對話 兩 行：只 跟「最 像 你 的 答案」那 一行 比（A 問 B 答 ➜ 選項 是 B 的 那 一句）*/var nz=function(t){return String(t).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean)},mw=nz(my||''),best=-1,fr=[];
-    R.forEach(function(x){var ws=nz(x.r.en||''),hit=ws.filter(function(w){return mw.indexOf(w)>=0}).length/Math.max(1,ws.length);if(hit>best){best=hit;fr=[].slice.call(x.el.querySelectorAll('.w'))}});/* 2026-12-11 第一百零五次：選項 只 是 一個 字／片語（Japan vs America）＝ 只 亮 正確 選項 那 幾 個 字（以前 整句 都 亮）*/var co=(q.o&&!q.pics&&!q.dec&&!q.ord&&!q.typ&&!q.spk)?nz(String(q.o[0]).replace(/^[^A-Za-z]+/,'')):[],cw=co.filter(function(w){return mw.indexOf(w)<0});if(cw.length&&co.length<=4&&mw.length<=4){var f2=fr.filter(function(w){var t=nz((w.getAttribute('data-w')||w.textContent));return t.some(function(x){return cw.indexOf(x)>=0})});if(f2.length)fr=f2}KWM(b.querySelector('.ypv'),fr,function(w){return [].map.call(w.querySelectorAll('.lt b'),function(x){return x.textContent}).join('')||w.textContent},function(w){return w.querySelector('.lt')})}
-  /* 2026-12-11 第一百零五次：關鍵字 黃框 加 了 以後 句子 變 寬（我 的 夢想 長 句子 超出 畫面）➜ 黃框 加 好 再 縮 一次 */R.forEach(function(x){fitRow(x.el,Math.min(innerWidth-(x.r.sp?130:70),1080))});
+  if(R.length>1){var FB2=$('#fbrows');/* 老師的永久規則 18、19：兩句第一個字母上下對齊；完整句 ＝ 縮寫句（q.feq），＝ 在下面那句左邊 */if(q.feq){FB2.classList.add('eqrows');[].forEach.call(FB2.children,function(rw,k){rw.classList.add('eqrw');rw.insertAdjacentHTML('afterbegin','<span class="eqg in'+(k?'':' e0')+'">＝</span>')})}else FB2.classList.add('lft');lftFit(FB2)}
+  if(!ok&&q.ord&&ordMark(q,R,b.querySelector('.ypv')||document.createElement('s'))){}
+  else if(!ok){/* 對話 兩 行：只 跟「最 像 你 的 答案」那 一行 比（A 問 B 答 ➜ 選項 是 B 的 那 一句）*/var nz=function(t){return String(t).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean)},mw=nz(my||''),best=-1,fr=[];
+    R.forEach(function(x){var ws=nz(x.r.en||''),hit=ws.filter(function(w){return mw.indexOf(w)>=0}).length/Math.max(1,ws.length);if(hit>best){best=hit;fr=[].slice.call(x.el.querySelectorAll('.w'))}});/* 2026-12-11 第一百零五次：選項 只 是 一個 字／片語（Japan vs America）＝ 只 亮 正確 選項 那 幾 個 字（以前 整句 都 亮）*/var co=(q.o&&!q.pics&&!q.dec&&!q.ord&&!q.typ&&!q.spk)?nz(String(q.o[0]).replace(/^[^A-Za-z]+/,'')):[],cw=co.filter(function(w){return mw.indexOf(w)<0});if(cw.length&&co.length<=4&&mw.length<=4){var CTJ=function(w){/* 2026-12-25 第一百五十次：I ＋ ’m 兩格合起來比（以前選錯縮寫 ＝ 整句都亮）*/var g=function(x){return x?x.getAttribute('data-w')||'':''},n=w.nextElementSibling,p=w.previousElementSibling;return w.classList.contains('ct')?g(p)+g(w):n&&n.classList.contains('ct')?g(w)+g(n):g(w)||w.textContent};var f2=fr.filter(function(w){var t=nz(CTJ(w));return t.some(function(x){return cw.indexOf(x)>=0})});if(f2.length)fr=f2}KWM(b.querySelector('.ypv'),fr,function(w){return [].map.call(w.querySelectorAll('.lt b'),function(x){return x.textContent}).join('')||w.textContent},function(w){return w.querySelector('.lt')})}
+  /* 2026-12-11 第一百零五次：關鍵字 黃框 加 了 以後 句子 變 寬（我 的 夢想 長 句子 超出 畫面）➜ 黃框 加 好 再 縮 一次 */R.forEach(function(x){fitRow(x.el,Math.min(innerWidth-(x.r.sp?130:70),1080))});if(R.length>1)lftFit($('#fbrows'));
   var W3I=ok?null:w3Make(b,q),W3D=0;   /* 2026-12-09 第八十九次 C 第二部分：錯題 分析 三拍（score/_why3.js）*/
   var times=ok?1:(RP2()?2:1),c=0,rb=b.querySelector('.rp2');
   if(rb)rb.onclick=function(){var on=!RP2();RP2(on);rb.classList.toggle('on',on);if(!on)return;if(times<2)times=2;var g=$('#fbgo');if(c>=1&&g&&!g.disabled){g.disabled=true;g.textContent='🔊 唸 中…';rd()}};
@@ -3376,7 +3385,7 @@ function end(){hush();rec();try{localStorage.removeItem(RUNK)}catch(e){}resumeBt
   [].forEach.call(document.querySelectorAll('#end .rndh'),function(e){e.remove()});if(G.rn>1)$('#res').insertAdjacentHTML('beforebegin',RND.head(G.rn,G.pv,p));$('#res').textContent='答對 '+(Math.round(G.ok*10)/10)+' ／ '+n+' 題　⭐ '+G.sc+' 分';$('#stars').textContent=p>=90?'⭐⭐⭐':p>=70?'⭐⭐':'⭐';
   var best=lsg('l34best_'+CFG.id)||0;if(G.sc>best)lss('l34best_'+CFG.id,G.sc);
   var W=G.wrong.map(function(k){var x=G.Q[k];return QB[x[0]][x[1]]});$('#endNote').textContent=W.length?'📒 錯題 總複習：每 一題 聽 3 次（它 會 自己 唸，也 可以 按 🔊），才 能 再 玩 一次':'🏆 全部 答對！太 厲害 了！';
-  $('#wl').innerHTML=W.map(function(q,i){return '<div data-k="'+i+'"><button>🔊</button><b>'+esc(q.fe)+'</b><i>'+esc(q.fz)+'</i></div>'}).join('');
+  $('#wl').innerHTML=W.map(function(q,i){return '<div data-k="'+i+'"><button>🔊</button><b>'+esc(q.fe)+'</b><i class="keepsp">'+esc(q.fz)+'</i></div>'}).join('');
   /* 2026-12-17 第一百二十四次：每 一題 聽 3 次（自動 連 播＋●●●）才 解鎖〔再 玩 一次〕（score/_l3.js）*/
   var ag=$('#again'),agT='🔁 再 玩 一次（題目 會 換）',rows=[].slice.call(document.querySelectorAll('#wl div'));ag.disabled=false;ag.textContent=agT;
   if(!W.length){L3.stop(1);lbEnd()}

@@ -27,6 +27,8 @@ const PAGES = [
   ['🤖 從 CVC 到 課本單字', 'phonics/go.html', '0304', { set: 'go', pk: 'g3' }],
   ['🧩 句子 的 秘密', 'review2/secret.html', '0402', { set: 'r2s', pk: '1' }],
   ['🏅 拼字 比賽 練習', 'spell/index.html', '0304', { set: 'spl', pk: '1', sm: 'ty' }],
+  ['🎤 字母的聲音（安靜聽）', 'snd/index.html', '0304', { set: 'snd', pk: 'a', ph: 2, two: 0, sm: 'a' }],
+  ['🎤 字母的聲音（錄音）', 'snd/index.html', '0304', { set: 'snd', pk: 'o', ph: 1, two: 0, sm: 'b' }],
   ['🔠 A～Z（時間 到 不 鎖）', 'g3mid/index.html', '0304', { set: 'az', as: 25 }],
 ];
 async function ctxOf(br, vp) { const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true });

@@ -2372,7 +2372,7 @@ var LDB=(function(){
 /* 2026-12-25 第一百五十次（老師：一秒順利開啟任務）：哪一個任務（cr.set）在哪一個網頁 ＝ 只有這裡寫一次。
    大螢幕〔複製網址〕（live/_host_rt.js taskURL）、學生等待頁自己跳（live/_stu_rt.js）、作答頁換任務（下面 XEND 的 jump）都用這一個；以後加新任務只要加一行。
    以前的錯：平板停在一個任務的網頁，老師接著開另一種任務 ➜ 一直停在「等老師開始」；〔複製網址〕給的是三年級／四年級複習頁。 */
-function LVPAGE(set,room,pk){var g4=String(room||'').charAt(1)==='4',m={vs:'vs/index.html',c25:'phonics/games.html',go:'phonics/go.html',pm:'phonics/map.html',h4:'phonics/map4.html',l34:(g4?'g4l34':'g3l34')+'/index.html',l3b:'g3l3/b'+(+pk||1)+'/index.html',r2s:'review2/secret.html',spl:'spell/index.html'};
+function LVPAGE(set,room,pk){var g4=String(room||'').charAt(1)==='4',m={vs:'vs/index.html',c25:'phonics/games.html',go:'phonics/go.html',pm:'phonics/map.html',h4:'phonics/map4.html',l34:(g4?'g4l34':'g3l34')+'/index.html',l3b:'g3l3/b'+(+pk||1)+'/index.html',r2s:'review2/secret.html',spl:'spell/index.html',snd:'snd/index.html'};
   if(Object.prototype.hasOwnProperty.call(m,set))return m[set];if(set==='g25'||set==='az'||/^f2[a-er]$/.test(set||''))return 'g3mid/index.html';return (g4?'midterm':'g3mid')+'/index.html'}
 /*WHERE_END*/
 var XLV=(function(){
@@ -2456,11 +2456,11 @@ var XEND=(function(){
     '#xendN{position:fixed;top:0;left:0;right:0;z-index:2147483646;display:none;padding:10px;text-align:center;background:#B3261E;color:#fff;font:800 clamp(24px,3.6vh,36px)/1.25 system-ui,sans-serif}#xendN.on{display:block}'+
     '#xendP{position:fixed;inset:0;z-index:2147483645;display:none;align-items:center;justify-content:center;flex-direction:column;gap:2vh;background:rgba(20,10,10,.9);color:#fff;font:800 clamp(30px,5vh,52px)/1.3 system-ui,sans-serif;text-align:center;padding:20px}#xendP.on{display:flex}';
   function addCss(){if(document.getElementById('xendS'))return;var s=document.createElement('style');s.id='xendS';s.textContent=css;(document.head||document.documentElement).appendChild(s)}
-  function root(){var p=location.pathname,i=p.search(/\/(g3mid|midterm|vs|g3l34|g4l34|g3l3|g4l3|phonics|review2|spell|lesson|dream|live)\//);return i<0?'../':p.slice(0,i+1)}
+  function root(){var p=location.pathname,i=p.search(/\/(g3mid|midterm|vs|g3l34|g4l34|g3l3|g4l3|phonics|review2|spell|snd|lesson|dream|live)\//);return i<0?'../':p.slice(0,i+1)}
   function home(){location.href=root()+'live/index.html'}
   /* 老師開了別的任務，這一頁不是那個任務的網頁 ＝ 已經答的先送出，自己跳過去（量測 live/_verify_jump.js）*/
   var JP=0;function here(){var r=root(),p=location.pathname;if(r==='../')return '';p=p.slice(r.length);return /\.html$/.test(p)?p:p.replace(/\/?$/,'/')+'index.html'}
-  function jump(v){var h=here(),to;if(JP)return 1;if(!v.set||typeof LVPAGE!=='function'||Date.now()-(+v.t||0)>4*36e5||!/^(g3mid|midterm|vs|spell|g3l34|g4l34)\/index\.html$|^g3l3\/b\d\/index\.html$|^phonics\/(games|go|map|map4)\.html$|^review2\/secret\.html$/.test(h))return 0;to=LVPAGE(v.set,room,v.pk);if(to===h)return 0;
+  function jump(v){var h=here(),to;if(JP)return 1;if(!v.set||typeof LVPAGE!=='function'||Date.now()-(+v.t||0)>4*36e5||!/^(g3mid|midterm|vs|spell|snd|g3l34|g4l34)\/index\.html$|^g3l3\/b\d\/index\.html$|^phonics\/(games|go|map|map4)\.html$|^review2\/secret\.html$/.test(h))return 0;to=LVPAGE(v.set,room,v.pk);if(to===h)return 0;
     JP=1;var f=0;try{f=!LOCK&&window.xForce?window.xForce():0}catch(e){}setTimeout(function(){location.replace(root()+to+'?live='+room)},f?900:60);return 1}
   function draw(){if(!LOCK||!document.body)return;addCss();var o=document.getElementById('xendL');
     var h='<div class="x1">'+(why==='time'?'⏰':'⏹')+'</div><div class="x2">'+(why==='time'?'時間 到！':'老師 結束 了')+'</div><div class="x3"><b>👀</b> 請 看 大螢幕</div><div class="x4">📝 你 已經 答 的 題目 都 送 出 去 了</div>'+(why==='end'?'<button type="button" id="xendH">⬅ 回 現場任務</button>':'');

@@ -26,6 +26,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .rw{position:relative;flex:none;width:calc(var(--u)*48);height:calc(var(--u)*48)}
 #ring{position:absolute;left:0;top:0;width:100%;height:100%}
 .lt{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*19.5);line-height:1;letter-spacing:-.02em;padding-bottom:calc(var(--u)*1.6);text-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.4) rgba(0,0,0,.6)}
+.lt.wd{font-size:calc(var(--u)*16.4)}
 .sd{flex:none;width:calc(var(--u)*64);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.5)}
 .stp{display:flex;align-items:center;gap:calc(var(--u)*1);font-size:calc(var(--u)*3.3);white-space:nowrap}
 .stp b{padding:calc(var(--u)*.7) calc(var(--u)*1.5);border-radius:calc(var(--u)*1.5);background:rgba(255,255,255,.08);color:#aab4ea}.stp i{font-style:normal;color:#6f7cc4}
@@ -62,7 +63,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);text-align:center;padding:0 calc(var(--u)*4)}.msg .mi{font-size:calc(var(--u)*13);line-height:1.1}.msg b{font-size:calc(var(--u)*5.6);line-height:1.35}.msg p{font-size:calc(var(--u)*3.8);color:#d5dcff}
 .msg.sw .mi{animation:sw 1.1s ease-in-out}@keyframes sw{from{transform:rotate(-360deg) scale(.4)}to{transform:none}}
 /* 直的平板：上面字母，下面做什麼 */
-.pt .rc{flex-direction:column;gap:calc(var(--u)*2)}.pt .rw{width:calc(var(--u)*35);height:calc(var(--u)*35)}.pt .lt{font-size:calc(var(--u)*14.2)}.pt .sd{width:calc(var(--u)*76)}.pt .crs{flex-wrap:nowrap;gap:calc(var(--u)*.25)}.pt .crs i{width:calc(var(--u)*5.3);height:calc(var(--u)*6.3)}.pt .crs b{font-size:calc(var(--u)*3.9)}
+.pt .rc{flex-direction:column;gap:calc(var(--u)*2)}.pt .rw{width:calc(var(--u)*35);height:calc(var(--u)*35)}.pt .lt{font-size:calc(var(--u)*14.2)}.pt .lt.wd{font-size:calc(var(--u)*11.9)}.pt .sd{width:calc(var(--u)*76)}.pt .crs{flex-wrap:nowrap;gap:calc(var(--u)*.25)}.pt .crs i{width:calc(var(--u)*5.3);height:calc(var(--u)*6.3)}.pt .crs b{font-size:calc(var(--u)*3.9)}
 .pt .ops{flex-wrap:wrap;width:calc(var(--u)*60);gap:calc(var(--u)*4.4) calc(var(--u)*3)}.pt .op{width:calc(var(--u)*27)}.pt .du{flex-direction:column}.pt .dc{width:calc(var(--u)*62);height:calc(var(--u)*27)}.pt .dc u{font-size:calc(var(--u)*8)}.pt .pg{grid-template-columns:repeat(6,calc(var(--u)*10.4))}
 .fin{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1);margin-top:calc(var(--u)*2)}
 .pt .sbt{font-size:calc(var(--u)*4.2);padding:0 calc(var(--u)*2.6)}.pt .sbt.big{font-size:calc(var(--u)*4.8)}
