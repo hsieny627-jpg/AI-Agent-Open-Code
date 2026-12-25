@@ -37,19 +37,20 @@
   var MJ = { hd: 'head', hR: 'haR', hL: 'haL', fR: 'ftR', fL: 'ftL', to: 'torso', hip: 'hips' };
   function HB(D, who, o) { var b = this; o = o || {}; b.D = D; b.o = o; b.big = o.big || 1; b.h = o.h || new W.Hero(D.e, { who: who }); b.h.set('ft', 1); b.fx = o.fx || b.h.K.fx; b.ok = 0; }
   HB.prototype = {
-    ready: function () { var h = this.h; return !!(h.real && (!this.o.mech || (h.mc && h.mc.ok))); },
+    ready: function () { var h = this.h; return !!(h.real && (!this.o.mech || (h.mc && h.mc.ok)) && (!this.o.suit || (h.su && h.su.ok))); },
     up: function (dt, f) {
       var b = this, h = b.h, o = b.o; h.fi = f; h.x = f.x; h.y = f.y + (f.lie ? 0 : 0); h.z = f.z; h.yaw = f.yw * 1.30 + f.tw; h.pit = f.pit; h.roll = f.rol * f.s; h.air = f.air || f.lie || 0; h.big = f.big; h.fl = f.fl; h.gOn = f.gon; h.fist = 1; if (h.st !== 'ft' && !f.own) h.set('ft', 1);
       if (o.mech && h.real) { if (!h.mc) { h.mecha(1); } if (h.mc.ok && h.mc.on && h.mc.a < 1.25) h.mc.a = 1.25; if (h.mc.G && !b.tint) { b.tint = 1; b.paint(h.mc.G); } if (h.mc.G) h.mc.G.ht.value = Math.max(h.mc.G.ht.value, f.fl * .9); }
-      h.up(Math.max(dt, .0001), 0, 0); if (o.foe && h.gls) h.gls.g.visible = false; h.root.visible = !f.gone && !!h.real;
+      if (!o.foe && h.rig && b.cr !== h.rig) { b.cr = h.rig; h.rig.O.forEach(function (x) { var m = x.material; if (m && m.defines && !m.defines.OUTL && m.defines.KIND !== 1 && m.defines.KIND !== 3) { m.defines.CTR = m.defines.KIND === 0 ? '.9' : '.45'; m.needsUpdate = true; } }); if (h.rig.tl.m) { h.rig.tl.m.defines.CTR = '.9'; h.rig.tl.m.needsUpdate = true; } }
+      if (o.suit && h.real && !h.su) h.su = new W.Suit(h, o.suit); h.up(Math.max(dt, .0001), 0, 0); if (o.foe && h.gls) h.gls.g.visible = false; h.root.visible = !f.gone && !!h.real; if (h.su) h.su.up(Math.max(dt, .0001));
     },
     /* 黑紅色的機甲：盔甲變暗、發光的地方變紅 */
     paint: function (G) { var o = this.o; G.traverse(function (m) { if (!m.material || !m.material.uniforms || !m.material.defines) return; m.material.defines.EVIL = 1; m.material.needsUpdate = true; if (o.ec && m.material.uniforms.uEc) m.material.uniforms.uEc.value = V(o.ec[0], o.ec[1], o.ec[2]); if (o.rim && m.material.uniforms.uRm) m.material.uniforms.uRm.value = lin(o.rim); }); },
-    at: function (n) { var h = this.h, m = h.mc, k = MJ[n]; if (this.o.mech && m && m.ok && m.on && k && m.pt[k]) { m.pt[k].updateWorldMatrix(true, false); return V().setFromMatrixPosition(m.pt[k].matrixWorld); } return h.at(n); }, kill: function () { var h = this.h; h.root.visible = false; h.e.S.remove(h.root); ['gls', 'ck', 'gho'].forEach(function (k) { if (h[k] && h[k].kill) h[k].kill(); }); h.e.S.remove(h.tr.o); }
+    at: function (n) { var h = this.h, m = this.o.suit ? h.su : h.mc, k = MJ[n]; if (m && m.ok && k && m.pt[k] && (this.o.suit ? m.rig : this.o.mech && m.on)) { m.pt[k].updateWorldMatrix(true, false); return V().setFromMatrixPosition(m.pt[k].matrixWorld); } return h.at(n); }, kill: function () { var h = this.h; h.root.visible = false; h.e.S.remove(h.root); if (h.su) h.su.kill(); ['gls', 'ck', 'gho'].forEach(function (k) { if (h[k] && h[k].kill) h[k].kill(); }); h.e.S.remove(h.tr.o); }
   };
   W.HB = HB; W.Fig = Fig;
   /* 可以出場的怪獸；之後的怪獸（黑甲霸主…）在 foes.js 加進來 */
-  W.FOE = { mecha: { n: '暗影機甲', c: '#ff3c5a', mk: function (D) { return new HB(D, 'b24', { foe: 1, mech: 1, big: 1.0, ec: [1.7, .16, .22], rim: '#ff6a7a', fx: '#ff3c5a' }); } } };
+  W.FOE = { mecha: { n: '暗影機甲', c: '#ff3c5a', mk: function (D) { return new HB(D, D.o.who || 'b24', { foe: 1, mech: 1, big: 1.0, ec: [1.7, .16, .22], rim: '#ff6a7a', fx: '#ff3c5a' }); } } };
 
   /* ===== 擂台 ===== o ＝ {g 年級, who 主角, qs 題目, onEnd} */
   W.Duel = function (host, o) {
@@ -188,7 +189,7 @@
     var D = this, r = D.round++, q; if (D.o.max && r >= D.o.max) return D.end(); q = D.pickQ(); var ns = D.o.stage || +W.bag('fst', D.o.stages || ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']), fk = D.o.foe || W.bag('ffo', Object.keys(W.FOE)); D.st.pre(ns, function () { D.foe(fk, function () { D.intro(ns, q); }); });
   };
   P.pickQ = function () { var D = this, L = D.all.filter(function (q) { return !(D.used = D.used || {})[q.en]; }); if (!L.length) { D.used = {}; L = D.all; } var q = D.o.q0 ? L.filter(function (x) { return x.en === D.o.q0; })[0] || pick(L) : pick(L); D.used[q.en] = 1; return q; };
-  P.foe = function (k, cb) { var D = this, F = D.fs = D.fs || {}, b = F[k]; if (!b) b = F[k] = W.FOE[k].mk(D); D.nf = [k, b]; var w = function () { if (b.ready()) cb(); else setTimeout(w, 60); }; if (!b.f) new Fig(D, -1, b); b.f.gone = 1; b.up(.001, b.f); w(); };
+  P.foe = function (k, cb) { var D = this, F = D.fs = D.fs || {}, b = F[k]; if (!b) b = F[k] = W.FOE[k].mk(D); D.nf = [k, b]; var w = function () { if (b.ready()) return cb(); b.up(.001, b.f); setTimeout(w, 60); }; if (!b.f) new Fig(D, -1, b); b.f.gone = 1; b.up(.001, b.f); w(); };
   P.intro = function (ns, q) {
     var D = this, A = D.A, e = D.e, k = D.nf[0], F = W.FOE[k], go = function () {
       if (D.B && D.B.b !== D.nf[1]) D.B.gone = 1; D.B = new Fig(D, -1, D.nf[1]); D.B.gone = 0; D.fhp = D.fhs = 1; D.air = 0; D.hold = 0; D.gyT = 0; S.uGy.value = 0; D.ts = D.tsT = 1; D.tl = []; D.tws = []; A.stopSpin(); A.s = A.yw = 1; A.big = A.b.big; A.x = -1.45; A.y = 0; A.z = 0; A.vx = A.vy = 0; A.air = 0; A.lie = 0; A.idle(0); D.B.x = 1.45; D.B.idle(0); D.st.show(ns); D.hudFoe(F, k); D.camSnap(); if (!D.fc0) { D.fc0 = 1; D.face(A, 'l', D.B); } D.face(D.B, 'r', A); D.mode = 'intro'; if (D.H.sq) { D.H.sq.parentNode.removeChild(D.H.sq); D.H.sq = null; } D.ui.classList.remove('ul'); D.combo = 0; D.hits(0); D.hpMe(); D.hpFoe(1);

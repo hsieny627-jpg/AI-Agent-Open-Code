@@ -23,7 +23,7 @@
     var u = q.u = { t: { value: null }, t2: { value: null }, uM: { value: 0 }, uN: { value: E3.noise() }, uTm: S.uTm, uGy: S.uGy, uDk: { value: 0 }, uTi: { value: new T.Vector4(1, 1, 1, 0) }, uBl: { value: 0 }, uLc: { value: V() }, uLp: { value: new T.Vector4(0, 0, 0, 4) }, uSq: { value: new T.Vector4(1, 1, 0, 0) } };
     var m = q.m = new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, toneMapped: false, vertexShader: 'varying vec2 vUv;varying vec3 vWp;void main(){vUv=uv;vWp=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: q.fs() }); m.userData.nb = 1; q.o = new T.Mesh(q.g, m); q.o.frustumCulled = false; q.o.renderOrder = -50; q.G.add(q.o);
     /* 近的東西（樹、柱子、欄杆）另外一層：鏡頭升高、左右移的時候，邊邊不會拉成長條 */
-    q.g2 = new T.BufferGeometry(); q.P2 = new Float32Array(nx * ny * 3); q.I2 = new Uint16Array(I.length); q.g2.setAttribute('position', new T.BufferAttribute(q.P2, 3)); q.g2.setAttribute('uv', q.g.attributes.uv); q.g2.setIndex(new T.BufferAttribute(q.I2, 1)); q.I = I; q.o2 = new T.Mesh(q.g2, m); q.o2.frustumCulled = false; q.o2.renderOrder = -49; q.G.add(q.o2);
+    q.g2 = new T.BufferGeometry(); q.P2 = new Float32Array(nx * ny * 3); q.I2 = new Uint16Array(I.length); q.g2.setAttribute('position', new T.BufferAttribute(q.P2, 3)); q.g2.setAttribute('uv', q.g.attributes.uv); q.g2.setIndex(new T.BufferAttribute(q.I2, 1)); q.I = I; q.A2 = new Float32Array(nx * ny); q.g2.setAttribute('aA', new T.BufferAttribute(q.A2, 1)); q.o2 = new T.Mesh(q.g2, q.m2 = new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, toneMapped: false, transparent: true, depthWrite: false, vertexShader: 'attribute float aA;varying float vA;varying vec2 vUv;varying vec3 vWp;void main(){vUv=uv;vWp=position;vA=aA;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: q.fs().replace('void main(){', 'varying float vA;void main(){').replace('w1I(clamp(c,0.,1.)),1.)', 'w1I(clamp(c,0.,1.)),smoothstep(0.,.75,vA))') })); q.m2.userData.nb = 1; q.o2.frustumCulled = false; q.o2.renderOrder = -49; q.G.add(q.o2);
     /* 腳下的影子（真的影子落在地上）*/
     q.sh = new T.Mesh(new T.PlaneGeometry(24, 9).rotateX(-PI / 2), new T.ShadowMaterial({ color: '#0a0f22', opacity: .74, transparent: true, depthWrite: false })); q.sh.position.set(0, .006, -.2); q.sh.receiveShadow = true; q.sh.renderOrder = -40; q.G.add(q.sh); if (e.q < 2) q.sh.visible = false;
     /* 沒有真影子的平板（慢的）＋貼近腳底那一圈：兩個軟軟的圓影 */
@@ -50,12 +50,16 @@
     /* 後面那一層 ＝ 附近最遠的（近的東西的邊邊後面有東西接著）*/
     for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { m = 0; for (r = -FR; r <= FR; r++) { c = i + r; if (c >= 0 && c < nx) m = Math.max(m, DN[j * nx + c]); } TM[j * nx + i] = m; }
     for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { m = 0; for (r = -FR; r <= FR; r++) { c = j + r; if (c >= 0 && c < ny) m = Math.max(m, TM[c * nx + i]); } k = j * nx + i; DF[k] = DN[k] < OB ? DN[k] : m; }
+    /* 平地接到後面站著的東西：從下往上，一排最多往後 1.28 倍 ➜ 不會有一條橫的接縫 */
+    for (j = NY + q.YT - 2; j >= 0; j--) for (i = 0; i < nx; i++) { k = j * nx + i; DN[k] = Math.min(DN[k], DN[k + nx] * 1.28); DF[k] = Math.min(DF[k], DF[k + nx] * 1.28); }
     for (k = 0, j = 0; j < ny; j++) for (i = 0; i < nx; i++, k++) {
       var u1 = UV[k * 2], v1 = UV[k * 2 + 1], X = (u1 - .5 + du) * PW / FP, Y = (v1 - YH) * PH / FP;
       if (j >= NY + q.YT) { var tt = (j - NY - q.YT + 1) * .5, pp = tt % 3, d0 = HR * FP / ((1 - .5 / NY - YH) * PH); if (pp > 1.5) pp = 3 - pp; d = d0 + pp; UV[k * 2 + 1] = YH + HR * FP / (PH * d); P[k * 3] = Q[k * 3] = X * d; P[k * 3 + 1] = Q[k * 3 + 1] = 0; P[k * 3 + 2] = Q[k * 3 + 2] = CZ - d0 + tt; DF[k] = DN[k] = d; continue; }
       d = DF[k]; P[k * 3] = X * d; P[k * 3 + 1] = HR - Y * d; P[k * 3 + 2] = CZ - d; d = DN[k]; Q[k * 3] = X * d; Q[k * 3 + 1] = HR - Y * d; Q[k * 3 + 2] = CZ - d;
     }
-    for (c = 0, k = 0; k < q.I.length; k += 3) { var i0 = q.I[k], i1 = q.I[k + 1], i2 = q.I[k + 2], lo = Math.min(DN[i0], DN[i1], DN[i2]), hi = Math.max(DN[i0], DN[i1], DN[i2]); if (hi < lo * 1.22 && (lo < DF[i0] * .93 || lo < DF[i1] * .93 || lo < DF[i2] * .93)) { q.I2[c++] = i0; q.I2[c++] = i1; q.I2[c++] = i2; } } q.g2.setDrawRange(0, c); q.g2.index.needsUpdate = q.g2.attributes.position.needsUpdate = true;
+    /* 近的那一層：東西本身不透明，往外一格慢慢變透明（不會看到方方的邊）*/
+    var A2 = q.A2, y, dm; for (k = 0; k < N; k++) A2[k] = DN[k] < DF[k] * .93 ? 1 : 0; for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { k = j * nx + i; if (A2[k] === 1) continue; dm = 1e9; for (y = -1; y < 2; y++) for (r = -1; r < 2; r++) { c = (j + y) * nx + i + r; if (j + y >= 0 && j + y < ny && i + r >= 0 && i + r < nx && A2[c] === 1) dm = Math.min(dm, DN[c]); } if (dm < 1e8) { A2[k] = .001; X = (UV[k * 2] - .5 + du) * PW / FP; Y = (UV[k * 2 + 1] - YH) * PH / FP; Q[k * 3] = X * dm; Q[k * 3 + 1] = HR - Y * dm; Q[k * 3 + 2] = CZ - dm; } }
+    for (c = 0, k = 0; k < q.I.length; k += 3) { var i0 = q.I[k], i1 = q.I[k + 1], i2 = q.I[k + 2]; if (A2[i0] > 0 && A2[i1] > 0 && A2[i2] > 0 && A2[i0] + A2[i1] + A2[i2] > .9) { q.I2[c++] = i0; q.I2[c++] = i1; q.I2[c++] = i2; } } q.g2.attributes.aA.needsUpdate = true; q.g2.setDrawRange(0, c); q.g2.index.needsUpdate = q.g2.attributes.position.needsUpdate = true;
     q.g.attributes.position.needsUpdate = q.g.attributes.uv.needsUpdate = true; q.light(n); q.trim();
   };
   P.light = function (n) {
