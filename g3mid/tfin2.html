@@ -25,6 +25,7 @@ a.b.g{background:#2BD46A;color:#03270F}
 .rb{display:flex;flex-wrap:wrap;gap:2px 12px;margin:6px 0}.rb span{text-align:center}.rb .ct{margin-left:-12px}.rb b{display:block;font-size:26px;line-height:1.25}.rb i{font-style:normal;font-size:19px;color:#FFE08A}
 .grs{display:flex;gap:12px;margin:0 0 16px}.grs a{font-size:28px;font-weight:800;padding:10px 30px;border-radius:16px;background:#2C3672;color:#fff;border:3px solid #4C5AA8;text-decoration:none}.grs a.on{background:#FFD54A;color:#3A2600;border-color:#FFD54A}.pcs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.pcs span{position:relative;width:170px;background:#fff;border-radius:12px;padding:4px;border:5px solid #C9D2F0}.pcs span.y{border-color:#22C55E}.pcs b{position:absolute;left:4px;top:0;color:#1B2A6B;font-size:26px}.pcs svg{width:100%;height:auto;display:block}.pg{background:#fff;color:#1B2A6B;border-radius:16px;padding:12px 18px;margin:12px 0;font-size:24px;line-height:1.5}.pg .zh{color:#5B6478}.pt{font-size:27px;color:#B45309}
 .shs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:10px 0 6px}.shs button{font:inherit;text-align:left;color:#fff;background:#1C2456;border:5px solid #4C5AA8;border-radius:20px;padding:0;overflow:hidden;cursor:pointer}.shs button.on{border-color:#FFD54A;box-shadow:0 0 0 4px rgba(255,213,74,.35)}.shs img,.shs .no{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#070B24}.shs .no{display:flex;align-items:center;justify-content:center;font-size:34px;color:#9FB0EE}.shs b{display:block;font-size:26px;padding:8px 14px 0}.shs small{display:block;font-size:20px;line-height:1.4;padding:2px 14px 12px;color:#C9D4FF}.shs button.on b:after{content:' ✔';color:#FFD54A}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}.ani{background:#232C63;border-radius:16px;padding:12px 14px}.ani b{display:block;font-size:25px;margin-bottom:6px}.ani a.b{font-size:22px;padding:10px 16px;min-height:48px;box-sizing:border-box}.ani a.b.s{background:#2C3672;color:#fff;border:3px solid #4C5AA8}
 </style></head><body><div class="wrap">
 <h1>🏁 <span id="gt">三年級</span> 期末〔新版〕：老師 專用</h1>
 <div class="grs"><a href="tfin2.html?g=3" data-g="3">三年級</a><a href="tfin2.html?g=4" data-g="4">四年級</a></div>
@@ -43,7 +44,8 @@ a.b.g{background:#2BD46A;color:#03270F}
   <div class="st">③ 上課 開 給 全班</div>
   <div class="hw"><a class="b" href="../live/host.html">⚡ 開 現場任務 大螢幕</a> ➜ 選 <span id="gt2">三年級</span> 的 班 ➜ 🏁 期末 ➜ 選 一個 主題 ➜〔▶ 開始〕</div>
  </div>
- <div class="card"><div class="st">④ 看 全部 題目 和 答案（點 一個 大題）</div><div class="tabs" id="tabs"></div><div id="psg"></div></div>
+ <div class="card" id="an"><div class="st">④ 看示範動畫（🎬 每一大題一部）</div><div class="hw">學生第一次做每一大題以前，一定要先看完才能開始；第 2 次以後，學生自己選要不要再看。</div><div class="ans" id="ans"></div></div>
+ <div class="card"><div class="st">⑤ 看 全部 題目 和 答案（點 一個 大題）</div><div class="tabs" id="tabs"></div><div id="psg"></div></div>
  <div id="list"></div>
 </div>
 </div>
@@ -64,6 +66,7 @@ var BQ=[],CUR='A';
 function url(u){return String(u||'').split('|').filter(Boolean)}
 function ruby(L){return '<span class="rb">'+L.map(function(x){return '<span'+(/^[’']/.test(x[0])?' class="ct"':'')+'><b>'+esc(x[0])+'</b><i>'+esc(x[1]||'　')+'</i></span>'}).join('')+'</span>'}
 function show(b){B=b;BQ=F2BK(b,'').qs;$('#lk').style.display='none';$('#main').style.display='';
+ $('#ans').innerHTML=!b.AN?'':Object.keys(SN).map(function(s){var u='index.html?f2t=a&an='+s+(G4?'&g=4':'');return '<div class="ani"><b>'+s+' '+esc(SN[s][1])+'</b><a class="b" href="'+u+'">▶ 第 1 次看的</a><a class="b s" href="'+u+'&s=1">▶ 短的</a></div>'}).join('');if(!b.AN)$('#an').style.display='none';
  $('#tabs').innerHTML=Object.keys(SN).map(function(s){var n=BQ.filter(function(q){return q.sec===s}).length;return '<button data-s="'+s+'">'+s+' '+esc(SN[s][1])+'<small>'+n+' 題</small></button>'}).join('');list(CUR)}
 function pics(r,q){if(!G4||!B.ART)return '';var L=r.sec==='D'?r.ln.map(function(l){return l.k}):r.sec==='C'||r.sec==='H'?r.o:r.k?[r.k]:[];if(!L.length)return '';return '<div class="pcs">'+L.map(function(k,i){var s=B.ART[k];return s?'<span class="'+(r.sec!=='D'&&r.sec!=='F'&&r.sec!=='G'&&k===(r.k||r.o[0])?'y':'')+'">'+(r.sec==='D'?'<b>'+'①②③④'[i]+'</b>':'')+s+'</span>':''}).join('')+'</div>'}
 function list(sec){CUR=sec;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x.dataset.s===sec)});
@@ -73,7 +76,7 @@ function list(sec){CUR=sec;[].forEach.call(document.querySelectorAll('#tabs butt
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){play(url(BQ[+b.dataset.p].au));return}b=e.target.closest('[data-s]');if(b)list(b.dataset.s)});
 function open(p){$('#msg').textContent='⏳ 解開 中…（約 1 秒）';F2.pass(p,ENC).then(function(r){show(r.B)},function(){$('#msg').textContent='❌ 通關密語 不對，請 再 試 一次'})}
 if(!F2.ok()){$('#msg').textContent='這台 電腦 的 瀏覽器 不能 解開（請 用 https 網址 打開）';return}
-var k=F2.saved();if(k)F2.dec(k,ENC).then(show,function(){});
+var k=F2.saved();if(k)F2.dec(k,ENC).then(function(b){show(b);if(location.hash==='#an')$('#an').scrollIntoView()},function(){});
 $('#go').onclick=function(){open($('#pw').value)};$('#pw').onkeydown=function(e){if(e.key==='Enter')open(this.value)};
 })();
 </script></body></html>

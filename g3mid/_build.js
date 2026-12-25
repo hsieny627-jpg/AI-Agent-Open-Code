@@ -7,7 +7,7 @@
  *   中途 離開 也 送（老師：平均 正確率 只 算 已經 作答 的 題目）。 */
 const fs = require('fs'), path = require('path');
 const C35CSS = (() => { const L = require('../midterm/_newgames.js').CSS.split('\n'), i = L.findIndex(l => /C35 第 1 題/.test(l)), j = L.findIndex(l => /#coop\.on/.test(l)); return L.slice(i, j + 1).join('\n') + '\n#fb .bsr{font-size:clamp(20px,2.8vh,28px);font-weight:700;color:#F3C5FF;background:#3A1450;border:2px solid #E040FB;border-radius:14px;padding:4px 14px}\n.cmb.mem{background:#3A2A08;color:#FFD54A}'; })();   /* 2026-10-31 C42 6B：四年級 C35 的 地圖、魔王、連對 火焰、全班 合作（同一份 CSS）*/
-const RVX = require('./_rva.js'), RVR = require('./_rva_data.js'), RVF = require('./_fin_rva.js'), N2UI = require('./_fin2ui.js'), N2U4 = require('./_fin2ui4.js');   /* 第六十五次：＋🏁 期末 的 動畫 */
+const RVX = require('./_rva.js'), RVR = require('./_rva_data.js'), RVF = require('./_fin_rva.js'), N2UI = require('./_fin2ui.js'), N2U4 = require('./_fin2ui4.js'), N2AN = require('./_n2ani.js');   /* 第六十五次：＋🏁 期末 的 動畫 */
 if (RVF.err.length) { console.error('✗ ' + RVF.err.join('\n✗ ')); process.exit(1); }   /* 2026-10-31 第三十六次 第 1 點：🎬 秒懂 複習 動畫＋⚡ 突擊 測驗 */
 if (RVR.err.length) { console.error('✗ ' + RVR.err.join('\n✗ ')); process.exit(1); }
 const SCN = require('./_scenes.js'), DECX = require('./_decode.js'), D = require('./_data.js'), GTD = require('./_gt_data.js'), HW = require('./_hw.js'), CL = require('../score/_client.js');
@@ -1261,7 +1261,7 @@ function nS2(s){return s==='D'||!!(NL[s]&&NL[s].n2)}
  RVDF.ne={id:'ne',ic:'💬',nm:'對話 填空',qz:[],key:[1,3],sc:q8.concat(q7)};
  RVDF.ng={id:'ng',ic:'📖',nm:'讀 短文',qz:[],key:[0,2],sc:[P(q2[0],'① 先 看 題目：是 問 誰？','先 找 題目 裡 的 名字，再 回去 短文 找 那 個 人'),P(dc[0],'② 找 那 個 人 說 的 那 一行','名字 後面 的 話 ＝ 他／她 說 的 話'),P(dc[1],'③ 看到 No ➜ 讀 後面 那 一句')]};
  RVDF.nh={id:'nh',ic:'📋',nm:'看 表格',qz:[],key:[0,1],sc:[P(q2[0],'① He ＝ 男生：找 男生 的 那 一行'),P(q2[1],'② She ＝ 女生：找 女生 的 那 一行'),P(q3[0],'③ 往 右 看：心情、樣子、東西','can make ＝ 會 做；看 那 一行 最 右邊 的 東西')]}})();
-function nSet(B){NB=B;document.body.classList.add('f2on');window.__ZNO=B.gr===4?1:0;
+function nSet(B){NB=B;if(window.N2AN)N2AN.set(B.AN);document.body.classList.add('f2on');window.__ZNO=B.gr===4?1:0;
   /* 2026-12-22 第一百四十五次 四年級：每 大題 是 什麼、幾 題、主題 名字、秒懂 動畫 都 放 在 加密 題庫 裡 */
   if(B.NL){NL=B.NL;NSEC=B.NSEC;NNAME=B.NNAME;NRV={};for(var n9 in NL)NRV[NL[n9].id]=NL[n9].id}
   if(B.PH)for(var p9 in B.PH)GL[p9]=B.PH[p9];
@@ -1362,6 +1362,7 @@ REN.nc=function(q,st){var my=QID,opts=shuf(q.o.slice()),w=H('div','gcw ncw');st.
 FB.nc=function(q,p){return {you:p&&p!==q.k?'<span class="gcy">'+gcPic(p)+'</span>':'',body:'<div class="gcfb">'+gcPic(q.k)+'</div>'+q.say.map(function(s){return gloss(s[1])}).join('').replace(/id="gls"/g,'').replace('class="gls"','class="gls" id="gls"')+nErr(q),say:q.en,sl:q.say,show:q.en}};
 ${N2UI.js}
 ${N2U4.js}
+${N2AN.js}
 var FBgs0=FB.gs;FB.gs=function(q,p){if(XBK!=='N')return FBgs0(q,p);var o=FBgs0(q,p);if(p!=null)o.body+=nErr(q);return o};
 /* 四年級 的 班 ＝ fin2enc4.js（要 用 的 時候 才 下載）*/
 function f2E(cb){var g4=(typeof SCG!=='undefined'&&SCG===4)||(window.F2T&&/[?&]g=4/.test(location.search));if(!g4){cb(window.FIN2E);return}if(window.FIN2E4){cb(window.FIN2E4);return}
@@ -1369,8 +1370,10 @@ function f2E(cb){var g4=(typeof SCG!=='undefined'&&SCG===4)||(window.F2T&&/[?&]g
 function f2Dec(k){return new Promise(function(ok,no){f2E(function(E){if(!E){no(0);return}F2.dec(k,E).then(ok,no)})})}
 function f2T(){var k=F2.saved();[].forEach.call(document.querySelectorAll('#grid .gc'),function(b){b.style.display='none'});var th=(/[?&]f2t=([a-e])/.exec(location.search)||[0,'a'])[1];NTH=th;
   if(!k){$('#xrow').innerHTML='<div class="xoff">🔑 這台 電腦 還沒 輸入 通關密語：請 先 打開 老師 專用 頁（tfin2.html）</div>';return}
-  $('#xrow').innerHTML='<div class="xoff">🔑 解開 題目 中…</div>';f2Dec(k).then(function(B){nSet(B);var hh=$('#lobby h1'),hs=$('#lobby .top .sub');if(hh)hh.textContent='🏁 '+(NB.gr===4?'四':'三')+'年級 期末 闖關〔新版〕';if(hs)hs.textContent='';$('#xrow').innerHTML='<button class="xb" id="f2go"><b>👩‍🏫 老師 試玩：🏁 '+(NB.gr===4?'四':'三')+'年級 期末 闖關〔新版〕'+(NNAME[th]||'')+'</b><small>不 記 成績 · 跟 學生 一模一樣 · 第 1 次 25 題 · '+nInfo(th)+'</small></button>';$('#f2go').onclick=function(){startN(th)}},function(){$('#xrow').innerHTML='<div class="xoff">❌ 鑰匙 不對：請 重新 打開 老師 專用 頁 輸入 通關密語</div>'})}
+  $('#xrow').innerHTML='<div class="xoff">🔑 解開 題目 中…</div>';f2Dec(k).then(function(B){nSet(B);if(n2Pv())return;var hh=$('#lobby h1'),hs=$('#lobby .top .sub');if(hh)hh.textContent='🏁 '+(NB.gr===4?'四':'三')+'年級 期末 闖關〔新版〕';if(hs)hs.textContent='';$('#xrow').innerHTML='<button class="xb" id="f2go"><b>👩‍🏫 老師 試玩：🏁 '+(NB.gr===4?'四':'三')+'年級 期末 闖關〔新版〕'+(NNAME[th]||'')+'</b><small>不 記 成績 · 跟 學生 一模一樣 · 第 1 次 25 題 · '+nInfo(th)+'</small></button>';$('#f2go').onclick=function(){startN(th)}},function(){$('#xrow').innerHTML='<div class="xoff">❌ 鑰匙 不對：請 重新 打開 老師 專用 頁 輸入 通關密語</div>'})}
 if(/[?&]f2t=/.test(location.search))window.F2T=1;
+/* 老師先看示範動畫：index.html?f2t=a&an=A（大題）&s=1（短版）；看完回老師專用頁 */
+function n2Pv(){var m=/[?&]an=([A-H])/.exec(location.search),L=m&&NL[m[1]];if(!L||!window.N2AN||!N2AN.has(L.id))return false;XBK='N';N2AN.go(L.id,function(){location.href='tfin2.html'+(NB.gr===4?'?g=4':'')+'#an'},{pv:1,s:/[?&]s=1/.test(location.search),end:'✔ 看完了',G:L});return true}
 /* 現場任務：大螢幕 開 f2a～f2e ➜ 拿 鑰匙（rooms/0班/k2，3 小時 內）➜ 解開 題庫 ➜ 一顆 大 按鈕 */
 function f2Load(cb,tries){if(NB){cb(true);return}if(typeof LDB==='undefined'||!LDB.on()||!CR){cb(false);return}
   LDB.get('rooms/'+CR.room+'/k2').then(function(v){if(!v||!v.k||Date.now()-(+v.t||0)>3*36e5)throw 0;return f2Dec(v.k)}).then(function(B){nSet(B);cb(true)},function(){if((tries||0)<40)setTimeout(function(){if(CR&&CR.cfg&&/^f2[a-er]/.test(CR.cfg.set||''))f2Load(cb,(tries||0)+1)},3000);else cb(false)})}
@@ -1919,7 +1922,7 @@ let html = `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>三年級 複習</title>
-<style>${CSS}${N2UI.css}${N2U4.css}${require('./_earfb.js').css}${DECX.CSS}${SCN.CSS}${RVX.css}${C35CSS}${require('../score/_actl.js').css}${require('./_duo.js').css}${require('../score/_wrev.js').cssFrom(CSS+'\n'+N2UI.css+'\n'+N2U4.css,'#fb','#okv')}${require('./_okv.js').css}${require('./_life.js').css}${require('../score/_wrev.js').css}${require('../score/_round.js').css}${require('../score/_wrev.js').cssFrom(CSS,'#fb')}
+<style>${CSS}${N2UI.css}${N2U4.css}${N2AN.css}${require('./_earfb.js').css}${DECX.CSS}${SCN.CSS}${RVX.css}${C35CSS}${require('../score/_actl.js').css}${require('./_duo.js').css}${require('../score/_wrev.js').cssFrom(CSS+'\n'+N2UI.css+'\n'+N2U4.css,'#fb','#okv')}${require('./_okv.js').css}${require('./_life.js').css}${require('../score/_wrev.js').css}${require('../score/_round.js').css}${require('../score/_wrev.js').cssFrom(CSS,'#fb')}
 .q2sc.q2svg{display:block;padding-top:0;width:4.6em;max-width:100%}.rmc .q2sc.q2svg{width:100%;font-size:inherit}
 ${D.FIN.ART.CSS}
 .p6{font-size:clamp(84px,15vh,150px);line-height:1;text-align:center;margin:2px 0}.p6f{font-size:clamp(70px,12vh,120px);line-height:1}.cw svg,.oi svg,.p6 svg,.p6f svg{vertical-align:middle}</style></head>
