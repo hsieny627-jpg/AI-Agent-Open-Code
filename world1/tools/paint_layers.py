@@ -1,14 +1,24 @@
 # world1/tools/paint_layers.py — 老師給的「一張畫」➜ 有前後的好幾層（每一層背後補好、柔邊、齒輪拆開、瀑布會流）
-#   python paint_layers.py 地方 [步驟…]      步驟：bg mask sky fill gear pack（不寫 ＝ 全部）；中間的結果放 $W1ENV/pl/地方/，成品 world1/env/
+#   python paint_layers.py 地方 [步驟…]      步驟：bg mask sky fill gear pack（不寫 ＝ 全部，約 2 分半）；中間的結果放 $W1ENV/pl/地方/，成品 world1/env/
+#   一步開一個程式（記憶體 ≦ 2 GB）；mask 再一層一層分開。只重做一層 ＝ 步驟後面加那一層的名字（例：mask tw、fill tw，再 gear pack）
 # 每一個地方一個設定檔 paint_z1.py（照抄一份改數字，就能切下一張畫）；座標一律 ＝ 原圖像素（1x），程式用放大 4 倍的圖、在 2 倍上做
-import sys, os, json, time, importlib
+import sys, os, json, time, importlib, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paint_seg import *
 from scipy import ndimage as nd
 from paint_gear import regear, hub_of, samp, D2
-ZN = sys.argv[1] if len(sys.argv) > 1 else 'z1'; CF = importlib.import_module('paint_' + ZN); STEP = sys.argv[2:] or ['bg', 'mask', 'sky', 'fill', 'gear', 'pack']
+ALL = ['bg', 'mask', 'sky', 'fill', 'gear', 'pack']; ZN = sys.argv[1] if len(sys.argv) > 1 else 'z1'; CF = importlib.import_module('paint_' + ZN); STEP = sys.argv[2:] or ALL
+# 設定檔一定要有 SRC SKY CANVAS HZ LAYERS，其他沒寫 ＝ 沒有那個東西（沒有雲海、沒有齒輪、沒有時鐘…）
+for k, v in dict(UP=4, CLOUD=[], FRONT=[], ANCHOR=[], STAMP=[], FEATHER=14, SPR={}, GEARS=[], HUB=None, ER={}, CLK=None, SEG=None, FLOW={}, SWAY={}, SIZE={}, Q=(90, 92), ATLAS=(4096, 2048), PROPS={}).items():
+    if not hasattr(CF, k): setattr(CF, k, v)
+DUG = [n for n in CF.LAYERS if n in CF.ER or (CF.CLK and CF.CLK['layer'] == n)]                  # 齒輪、指針要挖掉的那幾層
+ONLY = [s for s in STEP if s in CF.LAYERS]; TODO = [s for s in STEP if s in ALL]
+if __name__ == '__main__' and (len(TODO) > 1 or (TODO == ['mask'] and len(ONLY) != 1)):
+    for s in TODO:
+        for q in [[n] for n in ONLY or CF.LAYERS] if s == 'mask' else [ONLY]: subprocess.run([sys.executable, os.path.abspath(__file__), ZN, s] + q, check=True)
+    sys.exit()
 OUT = ENV + '/pl/' + ZN; os.makedirs(OUT, exist_ok=True); HERE = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(HERE, '..', 'env')
-K = 2; PIC = Pic(CF.SRC, CF.UP); W, H = PIC.w, PIC.h; A = cv2.resize(PIC.a, (W * K, H * K), interpolation=cv2.INTER_AREA).astype(np.float32) / 255   # 2x、RGB 0～1
+K = 2; PIC = Pic(CF.SEG if CF.SEG and TODO and TODO[0] in ('bg', 'mask') else CF.SRC, CF.UP); W, H = PIC.w, PIC.h; A = cv2.resize(PIC.a, (W * K, H * K), interpolation=cv2.INTER_AREA).astype(np.float32) / 255   # 2x、RGB 0～1；SEG ＝ 找邊用另外一張（同樣大小）
 def sv(n, a): np.save(OUT + '/' + n + '.npy', a.astype(np.float16) if a.dtype.kind == 'f' else a)
 def ld(n): a = np.load(OUT + '/' + n + '.npy'); return a.astype(np.float32) if a.dtype.kind == 'f' else a
 def show(n, a, s=1): cv2.imwrite(OUT + '/' + n + '.jpg', (np.clip(cv2.resize(a, None, fx=s, fy=s, interpolation=cv2.INTER_AREA), 0, 1)[..., ::-1] * 255).astype(np.uint8), [1, 88])
@@ -58,7 +68,7 @@ def layer_mask(n):
 def step_mask():
     for n in CF.LAYERS:
         if ONLY and n not in ONLY: continue
-        t = time.time(); c = CF.LAYERS[n]; m = layer_mask(n); bx = c['box']; x0, y0, x1, y1 = [v * K for v in bx]; M_ = m[y0:y1, x0:x1]; I = A[y0:y1, x0:x1]; b = c.get('band', 3); tri = np.where(ero(M_, b), 1., np.where(dil(M_, b), .5, 0.)).astype(np.float32); e = poly(c['poly'])[y0:y1, x0:x1]
+        t = time.time(); c = CF.LAYERS[n]; m = layer_mask(n); [S.pop(k, None) for k in ('enc', 'dec')]; PIC.E.clear(); bx = c['box']; x0, y0, x1, y1 = [v * K for v in bx]; M_ = m[y0:y1, x0:x1]; I = A[y0:y1, x0:x1]; b = c.get('band', 3); tri = np.where(ero(M_, b), 1., np.where(dil(M_, b), .5, 0.)).astype(np.float32); e = poly(c['poly'])[y0:y1, x0:x1]
         for p in c.get('hard', []): q = poly(p)[y0:y1, x0:x1]; tri[q & (tri == .5)] = M_[q & (tri == .5)]
         al = matte(I, tri); al = np.where(dil(M_, b + 1), al, 0)
         for p, rr in c.get('fade', []): al = al * np.clip(soft(poly(p), rr * K)[y0:y1, x0:x1] * 1.15 - .07, 0, 1)                          # 下面慢慢變淡（泡在雲裡）
@@ -88,7 +98,7 @@ def step_sky():
     for (x0, y0, x1, y1) in CF.STAMP:
         q = a1[y0:y1, x0:x1].copy(); w = ero(kn, 1)[y0:y1, x0:x1].astype(np.float32); s = 26; lo = cv2.GaussianBlur(q * w[..., None], (0, 0), s) / np.maximum(cv2.GaussianBlur(w, (0, 0), s), 1e-3)[..., None]; h, ww = w.shape; ex = np.minimum(np.minimum(np.arange(h) + .5, h - .5 - np.arange(h))[:, None] / (h * .34), np.minimum(np.arange(ww) + .5, ww - .5 - np.arange(ww))[None] / (ww * .30)); e = np.clip(ex, 0, 1); e = e * e * (3 - 2 * e) * cv2.GaussianBlur(ero(w > .5, 4).astype(np.float32), (0, 0), 4); T.append(((q - lo) * w[..., None], e.astype(np.float32), y0))
     D = np.zeros((ch, cw, 3), np.float32); y = CF.HZ + 14.
-    while y < Y1 + 60:
+    while T and y < Y1 + 60:
         sc = np.interp(y, [450, 520, 640, 800, 1000, 1400], [.62, .95, 1.35, 1.9, 2.6, 3.6]); am = np.interp(y, [445, 480, 760, 950, 1200, 1450], [.55, 1.0, .95, .62, .42, .22]); x = X0 - R.rand() * 90
         while x < X1 + 60:
             d, e, ys = T[R.randint(len(T))]; s = sc * (.85 + .4 * R.rand()); fl = R.rand() < .5; ay = .55 if y < 475 else (.8 if y < 520 else 1.0); w_, h_ = int(e.shape[1] * s), int(e.shape[0] * s * ay); dd = cv2.resize(d[:, ::-1] if fl else d, (w_, h_), interpolation=cv2.INTER_CUBIC); ee = cv2.resize(e[:, ::-1] if fl else e, (w_, h_), interpolation=cv2.INTER_LINEAR)
@@ -121,7 +131,7 @@ def step_fill():
         if hm.any(): hm = dil(hm, 3)
         for m in N[i + 1:]: fr |= dil(full(m) > .03, 4)
         for p in CF.FRONT: fr |= poly(p)
-        hole = hm | (fr & ~(a > .97)) if n != 'ri' else hm | fr
+        hole = hm | fr if c.get('under') else hm | (fr & ~(a > .97))
         for (cx0, cy0, cx1, cy1) in c.get('ctx', []):
             r = np.s_[cy0 * K:min(cy1, H) * K, cx0 * K:cx1 * K]; m = hole[r]; o = lama(np.where(m[..., None], 0, I[r]), m); w = soft(dil(m, 1), 1.5)[..., None]; w[m] = 1; I[r] = I[r] * (1 - w) + o * w
         if hm.any():
@@ -160,7 +170,7 @@ def puff(w, h, seed, f=(3, 6, 12, 24)):
     for q in f: z += (cv2.resize(R.rand(max(3, q * h // w + 2), q + 2).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) - .5) * am; am *= .56
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); e = np.hypot((xx + .5) / w * 2 - 1, (yy + .5) / h * 2 - 1); a = np.clip((1 - e) * 1.55 + z * .85 - .18, 0, 1); a = a * a * (3 - 2 * a) * np.clip((1 - e) * 4, 0, 1); g = cv2.GaussianBlur(a, (0, 0), h * .05); gy = np.roll(g, h // 14, 0) - g; c = .93 + np.clip(gy * 1.2, -.12, .07); return np.dstack([np.repeat(c[..., None], 3, 2), a])
 def step_gear():
-    I4 = PIC.a[:getattr(CF, 'GEAR_H', H) * 4].astype(np.float32) / 255; hb = hub_of(I4, *CF.HUB); G = {}; AL = {}
+    I4 = PIC.a[:getattr(CF, 'GEAR_H', H) * 4].astype(np.float32) / 255; hb = hub_of(I4, *CF.HUB) if CF.HUB else None; G = {}; AL = {}
     def a4(d):
         k = (d['ly'], d.get('al'))
         if k in AL: return AL[k]
@@ -180,12 +190,12 @@ def step_gear():
         y = (lp / ls)[ok]; u, v = np.cos(t[ok] * D2) * .82 * .5 + .5, np.sin(t[ok] * D2) * .82 * .5 + .5; M = np.stack([(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v], 1); mu = np.median(y); k = .8; S = np.linalg.solve(M.T @ M + k * np.eye(4), M.T @ (y - mu)) + mu; LT.append([round(float(np.clip(v, .55, 1.5)), 2) for v in S]); print(g[4], 'light', LT[-1], 'tone', (np.median(q.reshape(-1, 3), 0) * 255).round())
     json.dump(LT, open(OUT + '/light.json', 'w'))
     sv('g_hand', hands()); sv('g_mist', puff(512, 200, 5)); sv('g_mist2', puff(384, 160, 11))
-    w = sum(g.shape[1] for g in G.values()); o = np.ones((max(g.shape[0] for g in G.values()), w, 3), np.float32) * .6; x = 0
+    w = sum(g.shape[1] for g in G.values()); o = np.ones((max([g.shape[0] for g in G.values()] + [1]), w + 1, 3), np.float32) * .6; x = 0
     for g in G.values(): h, q = g.shape[:2]; o[:h, x:x + q] = g[..., :3] * g[..., 3:] + o[:h, x:x + q] * (1 - g[..., 3:]); x += q
     show('gears', o)
     # 畫裡的齒輪挖掉、指針補掉
-    for n, P in CF.ER.items():
-        c = CF.LAYERS[n]; x0, y0 = c['box'][:2]; L = ld(n + '_c'); sh = L.shape[:2]
+    for n in DUG:
+        P = CF.ER.get(n, []); c = CF.LAYERS[n]; x0, y0 = c['box'][:2]; L = ld(n + '_c'); sh = L.shape[:2]
         if CF.CLK and CF.CLK['layer'] == n:
             m = np.zeros(sh, bool)
             for p in CF.CLK['hf']: m |= poly([(x - x0, y - y0) for x, y in p], K, sh)
@@ -220,7 +230,7 @@ def step_pack():
     from PIL import Image
     AW, AH = CF.ATLAS; PD = 6; S = {}; T = {'hz': CF.HZ, 'w': W, 'h': H, 'cv': list(CF.CANVAS), 'l': [], 'g': [], 's': {}}; al4 = {}
     for n, c in CF.LAYERS.items():
-        a = ld(n + ('_d' if n in CF.ER else '_c')); q = CF.SIZE.get(n, K) / K; m = a[..., 3] > .012; ys = np.where(m.any(1))[0]; xs = np.where(m.any(0))[0]; y0, y1, x0, x1 = max(0, ys[0] - 2), ys[-1] + 3, max(0, xs[0] - 2), xs[-1] + 3; a = a[y0:y1, x0:x1]; h, w = a.shape[:2]; bx = (c['box'][0] + x0 / K, c['box'][1] + y0 / K, w / K, h / K)
+        a = ld(n + ('_d' if n in DUG else '_c')); q = CF.SIZE.get(n, K) / K; m = a[..., 3] > .012; ys = np.where(m.any(1))[0]; xs = np.where(m.any(0))[0]; y0, y1, x0, x1 = max(0, ys[0] - 2), ys[-1] + 3, max(0, xs[0] - 2), xs[-1] + 3; a = a[y0:y1, x0:x1]; h, w = a.shape[:2]; bx = (c['box'][0] + x0 / K, c['box'][1] + y0 / K, w / K, h / K)
         if q != 1: p = cv2.resize(np.dstack([a[..., :3] * a[..., 3:], a[..., 3]]), (int(round(w * q)), int(round(h * q))), interpolation=cv2.INTER_AREA); u = p[..., 3]; a = np.dstack([spread(p[..., :3] / np.maximum(u, 1e-3)[..., None], np.clip(u * 1.2, 0, 1)), u])
         S[n] = a; al4[n] = (bx, a.shape[:2])
     for n in CF.SPR: S['g_' + n] = ld('g_' + n)
@@ -243,7 +253,5 @@ def step_pack():
     if mk in t: i = t.index(mk) + len(mk); e = t.index(mk, i); open(f, 'w', encoding='utf8').write(t[:i] + j + t[e:])
     else: print('terr.js 裡沒有', mk, '➜ 位置表：', OUT + '/table.json')
     open(OUT + '/table.json', 'w').write(j); print({n: os.path.getsize(SITE + '/%s%s.webp' % (ZN, n)) // 1024 for n in 'asm'}, 'KB')
-ONLY = [s for s in STEP if s in CF.LAYERS]
 if __name__ == '__main__':
-    for s in STEP:
-        if 'step_' + s in globals(): t = time.time(); globals()['step_' + s](); print('---', s, round(time.time() - t, 1), 's', flush=True)
+    for s in TODO: t = time.time(); globals()['step_' + s](); print('---', s, *ONLY, round(time.time() - t, 1), 's', flush=True)
