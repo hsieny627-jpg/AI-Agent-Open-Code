@@ -196,7 +196,7 @@ body.md0 .gp>b{color:#fff;background:none;box-shadow:none}body.md0 .gp.apo>b,bod
 .sz{display:flex;justify-content:center;gap:clamp(8px,1.4vw,18px);flex-wrap:nowrap;align-items:flex-start;padding-bottom:1.1em;font-size:clamp(22px,3vh,30px)}
 .szt{position:relative;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(-16px);transition:opacity .35s,transform .35s,filter .35s}
 .szt.in{opacity:1;transform:none}
-.szt>b{display:block;white-space:nowrap;font:900 clamp(44px,min(9.4vh,9.4vw),104px)/1.16 var(--zh);color:#14181F;background:#fff;border-radius:.2em;padding:.04em .22em;box-shadow:0 .08em 0 rgba(4,8,30,.55);transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.szt>b{display:block;white-space:nowrap;font:900 calc(var(--szk,1)*clamp(44px,min(9.4vh,9.4vw),104px))/1.16 var(--zh);color:#14181F;background:#fff;border-radius:.2em;padding:.04em .22em;box-shadow:0 .08em 0 rgba(4,8,30,.55);transition:background .3s,color .3s,box-shadow .3s,transform .3s}
 .szt.c-s1>b{background:#FFD84D}.szt.c-s2>b{background:#FF9EDB}.szt.c-s3>b{background:#7FC8FF}.szt.c-s4>b{background:#E79BFF}.szt.c-q>b{background:#FF9F2E}.szt.c-v>b{background:#8FE9D6}.szt.c-n>b{background:#5B6788;color:#DCE4F6;box-shadow:none}.szt.pp>b{padding:.04em .1em;min-width:.66em;text-align:center}
 .szt.now>b{transform:scale(1.12);box-shadow:0 0 0 .07em #FFD54A,0 0 .5em rgba(255,213,74,.85)}
 .szt.used{opacity:.42}.szt.no{opacity:.3}
@@ -234,7 +234,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .row .w .glw,.szt .glw{animation:glw 2.3s ease-in-out both}@keyframes glw{0%,100%{transform:none;filter:none}16%,80%{transform:scale(1.17);filter:drop-shadow(0 0 .06em #FFF6B8) drop-shadow(0 0 .2em #FFC400)}}
 .row .w .glc,.szt .glc{animation:glc 2.3s ease-in-out both;transform-origin:50% 80%;border-radius:.12em}@keyframes glc{0%,100%{transform:none;background:rgba(255,240,77,0);box-shadow:none}16%,80%{transform:scale(1.36);background:#FFF04D;box-shadow:0 0 0 .05em #fff,0 0 .34em .08em #FFC400}}
 .w .c1.glc{z-index:3;color:#14181F!important}
-.row .w .glp,.szt .glp{animation:glp 1.5s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 78%;position:relative;z-index:4}@keyframes glp{0%,100%{transform:none;filter:none}26%,72%{transform:scale(1.75);filter:drop-shadow(0 0 .08em #FFF6B8) drop-shadow(0 0 .26em #FFC400)}}
+.row .w .glp,.szt .glp{animation:glp 1.5s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 78%;position:relative;z-index:4}@keyframes glp{0%,100%{transform:none;filter:none}26%,72%{transform:scale(var(--gpk,1.75));filter:drop-shadow(0 0 .08em #FFF6B8) drop-shadow(0 0 .26em #FFC400)}}
 .row .w .glq,.szt .glq{animation:glq 1.2s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 60%;position:relative;z-index:4}@keyframes glq{0%,100%{transform:none;filter:none}28%,72%{transform:scale(1.5);filter:drop-shadow(0 0 .08em #FFF6B8) drop-shadow(0 0 .26em #FFC400)}}
 /* 標點緊貼著最後一個字母 ➜ 只往右邊放大，才不會蓋住前面的字母、前面的中文 */
 .row .w.pu .glp,.szt .glp{transform-origin:0 78%}.row .w.pu .glq,.szt .glq{transform-origin:0 60%}
@@ -285,7 +285,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .kk .w.lit{background:rgba(255,226,122,.3);border-radius:.2em}.w.lit .lt{filter:drop-shadow(0 0 .14em #FFE27A)}
 .qazq{font:900 clamp(30px,4.8vh,52px)/1.3 var(--zh);color:#14213F;background:#FFE08A;border-radius:18px;padding:.04em .6em;opacity:0;transform:scale(.8);transition:.35s}.qazq.in{opacity:1;transform:none}
 /* 直述句 ⇄ 問句 */
-.flz .szt>b{font-size:clamp(40px,min(7.6vh,8vw),84px)}.sz.flz{padding-bottom:.2em}
+.flz .szt>b{font-size:calc(var(--szk,1)*clamp(40px,min(7.6vh,8vw),84px))}.sz.flz{padding-bottom:.2em}
 .flb{display:flex;flex-direction:column;align-items:flex-start;gap:1.6vh;align-self:center}.flb .row{--fs:clamp(48px,10.6vh,130px)}.flb .sm{opacity:0;transition:opacity .4s}.flb .sm.in{opacity:1}
 /* 4 個標點 */
 .pus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);width:100%;max-width:1500px}
@@ -3948,7 +3948,9 @@ function burst(e){if(quick()||!e)return;var r=QR(e),x=r.left+r.width/2,y=r.top+r
   if(c.animate)c.animate([{transform:'scale(.35)',opacity:1},{transform:'scale(1.25)',opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'});gone(c,540);
   for(var i=0;i<10;i++){var a=i/10*6.283+.3,s=11+i%3*4,o=el('i','fxd'),d=R*(1+i%3*.28);o.style.cssText='left:'+(x-s/2)+'px;top:'+(y-s/2)+'px;width:'+s+'px;height:'+s+'px';$('#ani').appendChild(o);if(o.animate)o.animate([{transform:'none',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(.3)',opacity:0}],{duration:560,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'});gone(o,580)}}
 /* ══ 中文塊 ══ x ＝ [中文, 顏色, 不用寫的說明]；最後的 ？ ＝ 橘色，跟「嗎」和英文的 ? 同一個顏色 */
-function zts(zt){var b=el('div','sz');zt.forEach(function(x){var pu=/^[。？！]$/.test(x[0]),c=x[0]==='？'?'q':x[1],s=el('span','szt'+(c?' c-'+c:'')+(pu?' pp':''));s.innerHTML='<b>'+esc(x[0])+'</b><i>'+esc(x[2]||'不用寫')+'</i>';b.appendChild(s)});return b}
+function zts(zt){var b=el('div','sz');zt.forEach(function(x){var pu=/^[。？！]$/.test(x[0]),c=x[0]==='？'?'q':x[1],s=el('span','szt'+(c?' c-'+c:'')+(pu?' pp':''));s.innerHTML='<b>'+esc(x[0])+'</b><i>'+esc(x[2]||'不用寫')+'</i>';b.appendChild(s)});requestAnimationFrame(function(){szFit(b)});return b}
+/* 很長的一句（直的平板）：最後的問號放大的時候不可以跑出畫面 ➜ 整行縮小一點點 */
+function szFit(b){var z=b.lastElementChild;if(!z||!b.offsetWidth)return;var a=QR(b.firstElementChild),r=QR(z),W=r.right-a.left,k=(innerWidth-5-(a.left+r.right)/2)/(W/2+.56*r.width);k=Math.max(.7,Math.min(1,k));if(k<1)b.style.setProperty('--szk',k.toFixed(3));var c=(a.left+r.right)/2+(W/2-r.width/2)*k;b.style.setProperty('--gpk',Math.max(1.2,Math.min(1.75,(innerWidth-6-(c-r.width*k/2))/(r.width*k))).toFixed(3))}
 function zlast(Z){var c=Z.lastChild;return c?c.querySelector('b'):null}
 /* 中文換一句（多了「嗎」、少了「嗎」）：一樣的塊滑過去，新的塊從 from 飛進來 */
 function zTo(Z,zt,from,done){var old={},nz=zts(zt);arr(Z.children).forEach(function(s){old[s.firstChild.textContent]=QR(s.firstChild)});Z.innerHTML='';while(nz.firstChild)Z.appendChild(nz.firstChild);

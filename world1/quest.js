@@ -109,8 +109,8 @@
   };
   /* 點錯：怪獸反擊，扣 1 格血 */
   P.bad = function (q) {
-    var g = this, s = g.cur, b = s && s.bs; BD0.call(g, q); if (g.demoQ) return; if (g.vk) return; if (!b || b.st !== 'idle') { g.dmg(1); return; } g.lockT = .42;
-    b.counter(function () { var p = g.p, c = b.core(), i; for (i = 0; i < 3; i++) W.fx(g.e, 'bolt', { x: lerp(c.x - 1, p.x, (i + 1) / 3), y: lerp(c.y, p.y + 1, (i + 1) / 3), z: .2, s: 4.4 - i * .5, d: .26, r: rnd(0, 6), a: .95, ro: 9 }); g.e.light({ x: p.x, y: p.y + 1, z: 1.4 }, b.K.sc, 26, 12, .3); g.e.sparks({ x: p.x, y: p.y + 1, z: .4 }, 18, 6, b.K.sc, .26); p.hu = .42; g.dmg(1); });
+    var g = this, s = g.cur, b = s && s.bs; BD0.call(g, q); if (g.demoQ) return; if (g.vk) return; if (!b || b.st !== 'idle') { g.dmg(1); g.wrong(.40); return; } g.lockT = 9;
+    b.counter(function () { var p = g.p, c = b.core(), i; for (i = 0; i < 3; i++) W.fx(g.e, 'bolt', { x: lerp(c.x - 1, p.x, (i + 1) / 3), y: lerp(c.y, p.y + 1, (i + 1) / 3), z: .2, s: 4.4 - i * .5, d: .26, r: rnd(0, 6), a: .95, ro: 9 }); g.e.light({ x: p.x, y: p.y + 1, z: 1.4 }, b.K.sc, 26, 12, .3); g.e.sparks({ x: p.x, y: p.y + 1, z: .4 }, 18, 6, b.K.sc, .26); p.hu = .42; g.dmg(1); g.wrong(.26); });
   };
 
   /* ===== 斷橋前面有一道看不見的牆：打怪獸的時候不會自己跑下去 ===== */
