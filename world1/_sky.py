@@ -71,7 +71,11 @@ def make(n, src, dep, out):
     cov = [''.join('1' if cv2.dilate(a, el(3))[y * H // GY:(y + 1) * H // GY + 1, x * W // GX:(x + 1) * W // GX + 1].max() > .01 else '0' for y in range(GY) for x in range(GX)) for a in (a1, a2)]
     hexs = [hex(int(c + '0' * (-len(c) % 4), 2))[2:].zfill((len(c) + 3) // 4) for c in cov]; np.savez_compressed(out + '/sk_%s.npz' % n, a1=a1, a2=a2)
     print(n, [os.path.getsize(out + '/sk_%s_%s.webp' % (n, k)) // 1024 for k in '012d'], 'KB', '中 %.0f%%' % (100 * cov[0].count('1') / len(cov[0])), '近 %.0f%%' % (100 * cov[1].count('1') / len(cov[1])), flush=True); return hexs
+def vault(src, dep, out):  # 地宮：ice.jpg（只留亮暗，遊戲裡染成七種冷色）、sanc.jpg（同一個構圖的金色版）、遠近
+    A = cv2.imread(src + '/ice.jpg'); G = cv2.imread(src + '/sanc.jpg'); d = cv2.imread(dep + '/ice_d.png', -1).astype(np.float32) / 65535; g = cv2.cvtColor(cv2.resize(A, (2048, 1024), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32); a, b = np.percentile(g, [.6, 99.7]); g = np.clip((g - a) / (b - a), 0, 1) ** .92
+    d = cv2.GaussianBlur(cv2.resize(d, (512, 256), interpolation=cv2.INTER_AREA), (0, 0), 1.6); q = lambda f, x, k: (cv2.imwrite(out + '/' + f, x, [cv2.IMWRITE_WEBP_QUALITY, k]), print(f, os.path.getsize(out + '/' + f) // 1024, 'KB')); q('vt_i.webp', (g * 255 + .5).astype(np.uint8), 80); q('vt_d.webp', (np.clip(d, 0, 1) * 255 + .5).astype(np.uint8), 90); q('vt_g.webp', cv2.resize(G, (2048, 1024), interpolation=cv2.INTER_AREA), 82)
 if __name__ == '__main__':
+    if sys.argv[1] == 'V': vault(*sys.argv[2:5]); sys.exit()  # python world1/_sky.py V 圖 深度 輸出
     if sys.argv[1] == 'D':  # python world1/_sky.py D 圖 深度 輸出 名字… ＝ 只重做遠近
         for n in sys.argv[5:]: donly(n, *sys.argv[2:5])
         sys.exit()

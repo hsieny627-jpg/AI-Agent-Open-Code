@@ -72,7 +72,7 @@
       L.a = r.a = 0; L.f = r.f = null; L.hold = r.hold = 0; L.d.style.opacity = r.d.style.opacity = L.r.style.opacity = r.r.style.opacity = 0; put(1); si = -1; next();
       g.onTick = function (dt) { t += dt; L.up(dt); r.up(dt); if (ST[si] && ST[si][1]()) next(); };
     }
-    function end() { LS('how', '1'); R.classList.add('nd'); S = el(g.ui, 'w1m hwe', '<h2>換你了！</h2><button class="go">▶ 開始冒險</button><button class="pk">再看一次</button><p>點錯、掉下去都沒關係，馬上再試一次。</p>'); S.addEventListener('pointerdown', function (e) { e.stopPropagation(); W.unlock(); }); S.querySelector('.go').onclick = out; S.querySelector('.pk').onclick = start; }
+    function end() { LS('how', '1'); R.classList.add('nd'); S = el(g.ui, 'w1m hwe', '<h2>換你了！</h2><button class="go">▶ 開始冒險</button><button class="pk">再看一次</button><p>點錯、掉下去 ➜ 掉進<b>神祕地宮</b>，少 1 格血！排對一句，才能飛出來。</p>'); S.addEventListener('pointerdown', function (e) { e.stopPropagation(); W.unlock(); }); S.querySelector('.go').onclick = out; S.querySelector('.pk').onclick = start; }
     function out() { W.howed = 1; if (S) S.parentNode.removeChild(S); R.parentNode.removeChild(R); g._how = null; g.onTick = null; g.demoQ = null; g.rate = 1; clean(); H.pad.style.display = H.j.style.display = 'none'; g.enter(zi); g.begin(); }
     start();
   };
