@@ -1,5 +1,5 @@
 # world1/tools/paint_z1.py — 第 1 個地方「晨光浮島」那一張畫的設定（座標 ＝ 原圖 2000×857 的像素）
-SRC = '/tmp/claude-0/s/371507992290/scratchpad/stage1/bg4.png'; UP = 4                      # 放大 4 倍的畫（Real-ESRGAN）；原圖 world1/env/src/z1.webp
+SRC = '/tmp/claude-0/s/371507992290/scratchpad/env/up/bg5.png'; UP = 4                      # 老師的原始大圖 stage1.jpg（3061✕1312）用 paint_up.py 放大成 8000✕3428（以前用 2000✕857 的那一張）
 SKY = [(100, 100), (900, 60), (1500, 100), (700, 300), (950, 380), (1900, 200)]
 CLOUD = [(100, 100), (80, 500), (250, 500), (620, 520), (800, 600), (680, 560), (960, 700), (1000, 820), (1480, 660), (1500, 520), (1700, 560), (1770, 520), (1850, 520), (1930, 520), (100, 480), (240, 480), (1025, 450), (1055, 450), (1090, 450), (1500, 450), (677, 560), (1480, 650), (1500, 700)]
 CANVAS = (-200, -230, 2330, 1450); HZ = 440; FEATHER = 14                                  # 天空＋雲海要多畫出去多少；地平線在第幾列
@@ -48,6 +48,7 @@ SPR = {   # 齒輪圖（paint_gear.py 用畫裡看得到的那一段拼成完整
  'brass': dict(ly='tw', c=(1168, 390.5), r=(28.6, 31.8), n=21, s=6, strip=(276.6, 293.8, 1), rin=.69, ri0=.668, wn=.026, root=.865, spoke=(80, 112), sc=96, sv=.31, si=.66, hub=.27, px=66, al='lum'),
  'far': dict(ly='ri', c=(1720.5, 325), r=(63.5, 70.5), n=21, s=6, strip=(260.2, 311.2, 3), rin=.735, root=.86, spoke=(317, 345), sc=329, sv=.45, si=.70, sf=(-4, 0), hub=.36, px=118),
  'haze': dict(ly='li', c=(588.5, 392), r=(39.7, 39.7), n=21, s=6, strip=(258.7, 311.6, 3), rin=.712, root=.875, spoke=(271, 298), sc=284, sv=.42, si=.68, hub=.36, px=88, hk=.97)}
+GEAR_H = 480                                                                                # 齒輪都在這一列以上（只讀這一段，省記憶體）
 HUB = ((1168.2, 390.3), (8.2, 9.1))                                                          # 完整的軸心（同心圓）從哪裡抄
 # (層, 中心, 半徑x, 半徑y, 哪一張齒輪圖, 一秒轉幾度, 厚度往哪邊(dx,dy), 側面的顏色（畫裡看到的）, 描線的顏色, 要不要畫在那一層的前面)；四個角的明暗 ＝ 程式照畫裡看得到的那一段算
 GEARS = [('li', (456.5, 383.5), 43, 43, 'haze', 2.2, (0, 0), 0, 0), ('li', (588.5, 392), 39.7, 39.7, 'haze', -2.6, (0, 0), 0, 0),
@@ -85,3 +86,50 @@ PROPS = {
  'isle': dict(b=(820, 715, 930, 825), pos=[(870, 745), (870, 780), (890, 770), (850, 750)], neg=[(840, 790), (920, 790), (825, 735)], one=1, g=742, m=3.0, px=170),
  'arr': dict(b=(570, 535, 645, 622), pos=[(595, 575), (595, 602), (593, 555)], neg=[(620, 570), (577, 570)], g=610, fd=3, m=.62, px=280),
 }
+# ---------- 被前面的東西擋住、畫裡看不到的地方 ➜ 用同一個畫風的岩石、草補成一座完整的浮空島（paint_layers.py 的 fill 最後會叫這一支） ----------
+# L ＝ 那一層（2 倍、RGBA 0～1），座標 ＝ (原圖 − box) ✕ 2；石頭、垂下來的草 ＝ paint_play.py 切好的老師平台圖（所以要先跑過 paint_play.py cards、cliff）
+def extra(n, L, ENV, SITE):
+    import numpy as np, cv2
+    from paint_style import tone, lab, rgb
+    h, w = L.shape[:2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); R = np.random.RandomState(4)
+    def fbm(s, seed, o=4):
+        r = np.random.RandomState(seed); z = np.zeros((h, w), np.float32); a = 1.
+        for i in range(o): z += (cv2.resize(r.rand(max(3, int(h / s) + 2), max(3, int(w / s) + 2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) - .5) * a; s /= 2; a *= .55
+        return z
+    st = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+    def over(c, m): L[..., :3] = L[..., :3] * L[..., 3:] * (1 - m[..., None]) + c * m[..., None]; a = L[..., 3] * (1 - m) + m; L[..., :3] /= np.maximum(a, 1e-4)[..., None]; L[..., 3] = a
+    strip = lambda k: np.load(ENV + '/ply/cl_%s.npz' % k)['arr_0'].astype(np.float32) / 255
+    def lay(s, E, u0, k, dy, x0, x1, ref=None, kt=.75, ky=1.):
+        """一條長圖沿著邊邊的曲線 E(x) 貼：u0 從哪一格開始、k 縮多小、dy 往下移多少；回傳 顏色、alpha"""
+        X = np.arange(w, dtype=np.float32); u = np.repeat((u0 + X / k)[None], h, 0) % s.shape[1]; v = (yy - E(X)[None] - dy) / (k * ky); q = np.dstack([s[..., :3] * s[..., 3:], s[..., 3]]); q = cv2.GaussianBlur(q, (0, 0), max(.3, .42 / k)); q = np.concatenate([q, q[:, :8]], 1); p = cv2.remap(q, u.astype(np.float32), v.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)); a = np.clip(p[..., 3], 0, 1) * ((X >= x0) & (X <= x1))[None]; c = np.clip(p[..., :3] / np.maximum(p[..., 3:], .05), 0, 1)
+        if ref is not None: c = tone(c, ref, a > .6, kt, kt)
+        return c, a
+    if n == 'ml':
+        px = lambda b: L[b[1]:b[3], b[0]:b[2], :3][L[b[1]:b[3], b[0]:b[2], 3] > .95].copy(); rk = np.concatenate([px((680, 544, 800, 630)), px((904, 440, 1000, 630))]); gr = np.concatenate([px((600, 440, 792, 520)), px((380, 420, 520, 470)), px((100, 340, 300, 372))]); L[..., 3] *= np.where((xx < 93) & (yy > 300), 0, 1); q = st((14 - np.abs(xx - 616)) / 8) * st((30 - np.abs(yy - 408)) / 10); L[..., :3] = L[..., :3] * (1 - q[..., None]) + np.roll(L[..., :3], -44, 1) * q[..., None]; org = L.copy()
+        E = lambda x: np.interp(x, [40, 58, 70, 86, 110, 140, 180, 230, 300, 380, 460, 540, 600, 720], [338, 346, 358, 378, 408, 436, 464, 490, 514, 532, 540, 544, 542, 540]).astype(np.float32) + 3.5 * np.sin(x * .061) + 2.2 * np.sin(x * .143 + 1)
+        # 草原：畫裡看得到的最下面那一排往下接（邊邊歪歪的，看不出接的地方）
+        hid = np.interp(np.arange(w), [0, 24, 88, 184, 224, 240, 496, 696, 760], [352, 346, 334, 314, 344, 368, 376, 384, 400])[None]; e = st((yy - hid + 16 + fbm(34, 3) * 30) / 26) * st((640 - xx + fbm(40, 9) * 60) / 90); G = cv2.imread(SITE + '/z1g.webp')[..., ::-1].astype(np.float32) / 255; v = np.clip((yy - 322) * .84, 3, 186); u = np.clip(2774 + xx * 1.04, 0, 3392); g = cv2.remap(G, u.astype(np.float32), v.astype(np.float32), cv2.INTER_CUBIC); g = tone(g, gr, np.ones((h, w), bool), .45, .35); ed = E(np.arange(w, dtype=np.float32))[None]; g = g * (1.10 - .34 * st((yy - ed + 92) / 100))[..., None] * (1 + .10 * st((330 - xx) / 260))[..., None]
+        L[..., :3] = L[..., :3] * (1 - e[..., None]) + g * e[..., None]; m = np.clip(ed - yy + .5, 0, 1) * st((xx - 56 + fbm(20, 5) * 14) / 8); L[..., 3] = np.where(xx < 640, np.where(yy > hid - 4, m * np.maximum(e, L[..., 3]), L[..., 3] * np.clip(ed - yy + .5, 0, 1)), L[..., 3])
+        # 左邊的灌木被柱子切成直的 ➜ 補一叢葉子（畫裡那棵樹左下角的葉子，縮小）
+        t = org[132:246, 116:262].copy(); t = np.dstack([t[..., :3] * t[..., 3:], t[..., 3]]); t = cv2.resize(t, None, fx=.80, fy=.86, interpolation=cv2.INTER_AREA); th, tw_ = t.shape[:2]; c = np.zeros((h, w, 3), np.float32); q = np.zeros((h, w), np.float32); c[254:254 + th, 48:48 + tw_] = t[..., :3]; q[254:254 + th, 48:48 + tw_] = np.clip(t[..., 3], 0, 1); c /= np.maximum(q, 1e-3)[..., None]; over(np.clip(c * np.array([.97, .93, .92], np.float32), 0, 1), q * st((132 - xx + fbm(26, 41) * 46) / 26)); lawn = L.copy()
+        # 岩石：後面的先畫（愈下面愈淡、愈藍，像畫裡遠遠的石頭）
+        a, b, l = strip('a'), strip('b'), strip('l'); hz = np.array([.70, .71, .72], np.float32); L[...] = 0
+        for (s, u0, k, dy, x0, x1, hzk, gn, t) in ((b, 2180, .80, 150, 236, 590, .42, .98, 40), (a, 160, .84, 74, 142, 640, .24, .92, 26), (b, 60, .74, -14, 78, 690, .06, 1.02, 14)):
+            c0, q = lay(s, E, u0, k, dy, x0, x1); c = tone(c0, rk, q > .6, .72, .45); tp = st((xx - x0 + fbm(26, u0 % 97) * 26) / t) * st((x1 - xx + fbm(30, u0 % 89) * 30) / 30); q = q * tp; d = (yy - ed - dy) / 200; c = c * (gn * (1.0 + .20 * st((260 - xx) / 220)))[..., None]; c = c * (1 - .42 * st(1 - (yy - ed - dy + 6) / 46))[..., None]; z = np.clip(hzk + .20 * st(d), 0, .8)[..., None]; over(c * (1 - z) + hz * z, q)
+        rkL = L.copy(); al = lawn[..., 3]; L[...] = lawn; L[..., :3] = rkL[..., :3] * rkL[..., 3:] * (1 - al[..., None]) + lawn[..., :3] * al[..., None]; q = rkL[..., 3] * (1 - al) + al; L[..., :3] /= np.maximum(q, 1e-4)[..., None]; L[..., 3] = q
+        keep = st((xx - 606 + fbm(36, 21) * 44) / 40) * (yy > 300); keep = np.maximum(keep, 0) * org[..., 3]; L[..., :3] = L[..., :3] * (1 - keep[..., None]) + org[..., :3] * keep[..., None]; L[..., 3] = np.maximum(L[..., 3] * (1 - st((xx - 640) / 60)), org[..., 3] * np.maximum(keep, (xx > 700) | (yy < 340)))
+        c, q = lay(l, E, 1130, .50, -46, 58, 640, gr, .35); q = q * st((xx - 58 + fbm(14, 15) * 16) / 14) * st((640 - xx + fbm(30, 14) * 60) / 70); c = c * (.98 + .12 * st((330 - xx) / 260))[..., None]; over(c * .92 + np.array([.62, .60, .50]) * .08, q)
+        B = np.interp(np.arange(w), [40, 100, 180, 280, 400, 520, 600, 680, 760, 1280], [470, 560, 640, 690, 700, 690, 668, 664, 664, 664])[None]; mist = st((B - yy + fbm(120, 31) * 130 + fbm(34, 37) * 26) / 74); L[..., 3] *= np.where(xx < 1056, np.where(xx < 700, mist, np.maximum(mist, 1 - st((xx - 700) / 60)) * 0 + mist), 1)
+    if n == 'ri':          # 右邊那座島的右半邊：下面不要是直直的一條線 ➜ 泡在一團一團的雲裡
+        B = np.interp(np.arange(w), [0, 590, 660, 1160], [760, 760, 492, 486])[None]; L[..., 3] *= np.where(xx > 560, st((B - yy + fbm(130, 61) * 96 + fbm(32, 62) * 18) / 60), 1)
+    if n == 'li':
+        org = L.copy(); X = np.arange(w, dtype=np.float32)
+        # 最左邊：太陽照到的草坡左右翻過來往左接，慢慢變低、收成一個岬角；岩石的紋路用畫裡這座島右邊那一頭（也翻過來）
+        S_ = 208; mir = np.clip(2 * S_ - xx, 0, w - 1); q = cv2.remap(np.dstack([org[..., :3] * org[..., 3:], org[..., 3]]), mir + (yy - 240) * .10, yy - np.clip(S_ - xx, 0, 200) * .20 + 3, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); P = np.array([(230, 200), (206, 226), (188, 236), (160, 243), (132, 254), (104, 268), (82, 282), (66, 296), (64, 306), (72, 326), (80, 352), (92, 376), (98, 402), (114, 424), (128, 450), (230, 480)], np.float32); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(P * 16).astype(np.int32)], 1, cv2.LINE_8, 4); d = cv2.distanceTransform(m, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - m, cv2.DIST_L2, 5) + fbm(14, 71) * 9 + fbm(5, 72, 2) * 4; m = np.clip(d / 1.6 + .5, 0, 1); a = np.clip(q[..., 3], 0, 1) * m * st((S_ + 14 - xx) / 28); c = np.clip(q[..., :3] / np.maximum(q[..., 3:], .02), 0, 1); L[..., 3] *= st((xx - 188) / 24); over(c, a)
+        P = np.array([(700, 303), (704, 322), (694, 356), (668, 404), (634, 436), (612, 452), (592, 462), (578, 440), (572, 330), (566, 304), (590, 294), (616, 296), (640, 294), (664, 297), (684, 292)], np.float32); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(P * 16).astype(np.int32)], 1, cv2.LINE_8, 4); m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2) * org[..., 3]
+        for (k, ox, oy, g, x1) in ((1.28, 226, 6, 1.0, 236), (1.10, 330, 34, 1.0, 330), (1.34, 470, 2, 1.0, 452)):          # 翻過來：右邊 704 ➜ 左邊
+            mx = (572 + (ox - xx) / k).astype(np.float32); my = (300 + (yy - 300 - oy) / k).astype(np.float32); q = cv2.remap(np.dstack([org[..., :3] * m[..., None], m]), mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)); a = np.clip(q[..., 3], 0, 1); c = np.clip(q[..., :3] / np.maximum(a, .02)[..., None], 0, 1) * g; f = (.46 + .16 * st((330 - xx) / 300))[..., None]; c = c * (1 - f) + np.array([.90, .765, .56], np.float32) * f          # 愈左邊愈靠近太陽 ➜ 愈亮、愈黃
+            if ox == 226: over(c, a * st((x1 - xx + fbm(40, int(ox)) * 40) / 50) * st((yy - 318 + fbm(24, 9) * 26) / 16) * .55 * L[..., 3])
+            else: over(c, a * st((x1 - xx + fbm(40, int(ox)) * 40) / 40) * st((xx - ox + 160 + fbm(40, int(ox) + 1) * 40) / 40) * st((yy - 330 + fbm(40, 9) * 30) / 30) * .7 * org[..., 3])
+        B = np.interp(X, [0, 60, 130, 240, 380, 520, 600, 640, 1100], [404, 424, 446, 452, 446, 446, 470, 560, 560])[None]; L[..., 3] *= np.where(xx < 640, st((B - yy + fbm(100, 51) * 70 + fbm(30, 52) * 16) / 46), 1)
+    return L

@@ -112,7 +112,11 @@ def step_fill():
     X0, Y0, X1, Y1 = CF.CANVAS; S = ld('sky'); B = cv2.resize(S[-Y0:-Y0 + H, -X0:-X0 + W], (W * K, H * K), interpolation=cv2.INTER_CUBIC); N = list(CF.LAYERS); al = {n: ld(n + '_a') for n in N}
     def full(n): c = CF.LAYERS[n]; x0, y0, x1, y1 = [v * K for v in c['box']]; m = np.zeros((H * K, W * K), np.float32); m[y0:y1, x0:x1] = al[n][:H * K - y0]; return m
     for i, n in enumerate(N):
-        c = CF.LAYERS[n]; x0, y0, x1, y1 = [v * K for v in c['box']]; I = A.copy(); a = full(n); hm = np.zeros((H * K, W * K), bool); fr = np.zeros_like(hm)
+        c = CF.LAYERS[n]; x0, y0, x1, y1 = [v * K for v in c['box']]
+        if ONLY and n not in ONLY:                                          # 只做其中一層：別層用上次做好的
+            if os.path.exists(OUT + '/%s_c.npy' % n): q = ld(n + '_c')[:H * K - y0]; B[y0:y1, x0:x1] = B[y0:y1, x0:x1] * (1 - q[..., 3:]) + q[..., :3] * q[..., 3:]
+            continue
+        I = A.copy(); a = full(n); hm = np.zeros((H * K, W * K), bool); fr = np.zeros_like(hm)
         for p in c.get('hide', []): hm |= poly(p)
         if hm.any(): hm = dil(hm, 3)
         for m in N[i + 1:]: fr |= dil(full(m) > .03, 4)
@@ -125,6 +129,7 @@ def step_fill():
             for p, rr in c.get('fade', []): fa *= np.clip(soft(poly(p), rr * K) * 1.15 - .07, 0, 1)
             a = np.maximum(a * (1 - hm), np.where(hm, np.maximum(e, dil(a > .5, 2) * hm), 0) * fa)
         I = I[y0:y1, x0:x1]; a = a[y0:y1, x0:x1]; b = B[y0:y1, x0:x1]; F = np.where((a > .04)[..., None], (I - (1 - a[..., None]) * b) / np.maximum(a, .04)[..., None], I); lo = cv2.erode(I, disk(3)); hi = cv2.dilate(I, disk(3)); F = np.clip(F, np.maximum(lo - .06, 0), np.minimum(hi + .02, 1)); w = np.clip((a - .35) / .5, 0, 1); F = spread(F, w); a = np.where(a < .012, 0, a)
+        if hasattr(CF, 'extra'): q = CF.extra(n, np.dstack([F, a]).astype(np.float32), ENV, SITE); F, a = q[..., :3], q[..., 3]                          # 畫裡看不到的地方自己補完整
         sv(n + '_c', np.dstack([F, a])); B[y0:y1, x0:x1] = b * (1 - a[..., None]) + F * a[..., None]; h, ww = a.shape; ck = (((np.arange(h)[:, None] // 40 + np.arange(ww)[None] // 40) % 2) * .25 + .35)[..., None]; show('f_' + n, F * a[..., None] + (1 - a[..., None]) * ck * np.array([1, .2, 1]), min(1, 1500 / ww)); print(n, 'ok', flush=True)
     show('comp', B, .5); show('diff', np.abs(B - A) * 3, .4)
 # ---------- 5. 齒輪、指針、霧 ----------
@@ -155,7 +160,7 @@ def puff(w, h, seed, f=(3, 6, 12, 24)):
     for q in f: z += (cv2.resize(R.rand(max(3, q * h // w + 2), q + 2).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) - .5) * am; am *= .56
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); e = np.hypot((xx + .5) / w * 2 - 1, (yy + .5) / h * 2 - 1); a = np.clip((1 - e) * 1.55 + z * .85 - .18, 0, 1); a = a * a * (3 - 2 * a) * np.clip((1 - e) * 4, 0, 1); g = cv2.GaussianBlur(a, (0, 0), h * .05); gy = np.roll(g, h // 14, 0) - g; c = .93 + np.clip(gy * 1.2, -.12, .07); return np.dstack([np.repeat(c[..., None], 3, 2), a])
 def step_gear():
-    I4 = PIC.a.astype(np.float32) / 255; hb = hub_of(I4, *CF.HUB); G = {}; AL = {}
+    I4 = PIC.a[:getattr(CF, 'GEAR_H', H) * 4].astype(np.float32) / 255; hb = hub_of(I4, *CF.HUB); G = {}; AL = {}
     def a4(d):
         k = (d['ly'], d.get('al'))
         if k in AL: return AL[k]
