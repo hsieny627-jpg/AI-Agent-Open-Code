@@ -102,7 +102,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 /* 會變成 ’ 的字母（am 的 a、are 的 a、is 的 i）＝ 紅色；有底色的字用深紅，深藍底用亮紅 */
 .rv{color:#C00000}em.rv{font-style:normal}.w .c1.rv{display:inline}
 .kk .w.k-f .rv,.row:not(.kk) .w:not([class*=" be"]) .rv,.shl u.uf .rv,.shl u.uf em.rv{color:#FF5C5C}.shl u.ur{color:#D01010;min-width:.9em;display:inline-block;text-align:center}.w .c1.rv.glc{color:#C00000!important}
-.ryb .kwok .rv{color:#FFC2C2}.qbox em.rv{color:#D01818}.qbox .qq em.rv,.qbox .dlg em.rv,.qbox .spks em.rv{color:#FF5C5C}
+.qbox em.rv{color:#D01818}.qbox .qq em.rv,.qbox .dlg em.rv,.qbox .spks em.rv{color:#FF5C5C}.qbox .opts em.rv{color:#FF7070}.w3 .row .w .lt.kwok .gp>b{color:#14181F}.ryb .row .w .rv,.w3 .row .w .lt.kwok .rv{color:#C4001A!important}.ryb .row .w .lt.kwok .rv{color:#D90018!important;text-shadow:.045em 0 #fff,-.045em 0 #fff,0 .045em #fff,0 -.045em #fff,.032em .032em #fff,-.032em .032em #fff,.032em -.032em #fff,-.032em -.032em #fff!important}
 .w.h-pink{background:rgba(195,160,255,.2);box-shadow:inset 0 0 0 4px #B98CFF}.w.h-mag{background:rgba(255,120,120,.18);box-shadow:inset 0 0 0 4px #FF7A7A}
 .cap .c-pink{color:#C9A9FF}.cap .c-mag{color:#FF9A9A}
 /* 左上角〔📑 目次〕放大（老師）*/
@@ -135,7 +135,7 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .fmb b{font-family:var(--en)}.fmb i{font:900 .72em/1.2 var(--zh);font-style:normal}.fmb.he,.hsb .he{background:#7FC8FF}.fmb.she,.hsb .she{background:#FF9A9A}.fmb.on{border-color:#fff;box-shadow:0 0 0 4px #FFD54A,0 5px 0 4px rgba(4,8,30,.6)}.fmb.dn::after{content:"✔";color:#0B5E2C;font-weight:900}
 .fam.rdy .fmb.nxt{animation:fmn 1s ease-in-out infinite alternate}@keyframes fmn{to{box-shadow:0 5px 0 rgba(4,8,30,.6),0 0 22px 6px rgba(255,255,255,.85)}}
 .hsb{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,34px);font:900 clamp(26px,3.8vh,40px)/1.2 var(--zh);color:#FFE38A}
-.hsb button{display:flex;align-items:baseline;gap:.3em;min-height:clamp(74px,11vh,120px);min-width:clamp(150px,18vw,280px);justify-content:center;border:5px solid #fff;border-radius:24px;color:#14181F;box-shadow:0 7px 0 rgba(4,8,30,.7);font-size:clamp(44px,7.4vh,80px)}.hsb button b{font-family:var(--en)}.hsb button i{font:900 .55em/1 var(--zh);font-style:normal}
+.hsb button{display:flex;align-items:baseline;gap:.3em;min-height:clamp(98px,12.8vh,130px);align-items:center;min-width:clamp(150px,18vw,280px);justify-content:center;border:5px solid #fff;border-radius:24px;color:#14181F;box-shadow:0 7px 0 rgba(4,8,30,.7);font-size:clamp(44px,7.4vh,80px)}.hsb button b{font-family:var(--en)}.hsb button i{font:900 .55em/1 var(--zh);font-style:normal}
 .hsb button:active{transform:translateY(5px)}.hsb button.no{animation:hno .45s;opacity:.55}@keyframes hno{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}.hsb button.ok{border-color:#2EE59D;box-shadow:0 0 0 5px #2EE59D,0 0 30px #2EE59D}
 @media(orientation:portrait){.fam{grid-template-columns:repeat(2,auto)}}
 /* 教室大螢幕：版面用寬一點 */

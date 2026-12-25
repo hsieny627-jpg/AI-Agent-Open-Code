@@ -193,7 +193,7 @@ RK.forEach(r => { const im = `<image href="ph/${r}.jpg" xlink:href="ph/${r}.jpg"
 const LAB = {}; Object.keys(art).forEach(k => { const m = /^r_(\w+?)_(\w+)$/.exec(k), p = /^p[tq]_(\w+)$/.exec(k); LAB[k] = m && ART.ROOM[m[1]] && ART.WHO[m[2]] ? ART.WHO[m[2]] + ' ' + ART.ROOM[m[1]][0] : p ? ART.PET[p[1]] + ' ' + p[1] : k; });
 SENT.borrow(__dirname, ['g4l34', 'g4l3', 'g3sent', 'g3l34', 'g3l3', 'g3l3/b1', 'g3l3/b2', 'g3l3/b3']);
 const r = L.out({ dir: __dirname, title: '四年級 期末句型：看中文，寫英文', css: (ART.CSS || '') + SENT.css, js: SENT.js, art, artLabel: LAB, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
-  cfg: { id: 'g4sent', set: 'g4gm_se-x25', lset: 'se', inOrder: 1, kn: '✍️ 四年級 期末句型｜25 題闖關', home: '../g4-review/index.html', t1: '✍️ 四年級 期末句型', t2: '看中文，寫英文句子', t3: '他在臥室。➜ He is in the bedroom.', stuMin: 8,
+  cfg: { id: 'g4sent', set: 'g4gm_se-x25', lset: 'se', inOrder: 1, kn: '✍️ 四年級 期末句型｜25 題闖關', home: '../g4-review/index.html', t1: '✍️ 四年級 期末句型', t2: '看中文，寫英文句子', t3: '他在臥室。➜ He is in the bedroom.', stuMin: 11, qkMin: 5,
     gameName: '🎧 聽 ➜ 🎤 說 ➜ 📖 讀 ➜ ✍️ 寫，最後看四個成績・第 2 次以後 10 題（錯的先出類似題）', note: '老師依課本第三、四課設計的練習。完整的句子和縮寫的句子都算對。', trail: ['✏️', '🧩', '🎧', '🪄', '✍️', '⭐'] },
   scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
 SENT.finish(__dirname);
