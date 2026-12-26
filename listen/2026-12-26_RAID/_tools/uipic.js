@@ -1,0 +1,5 @@
+// 看特效貼圖
+const ROOT0 = require('path').join(__dirname, '../../..');
+// 看一張貼圖：node uipic.js 輸出.png
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), R = process.env.ROOT || ROOT0;
+(async () => { const sv = await require(R + '/tools/serve.js').serve(), br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await br.newPage({ viewport: { width: 1024, height: 1024 } }); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(sv.url + '/listen/2026-12-26_RAID/big.html?man=1&dpr=.3&q=1&how=0&st=1'); await p.waitForFunction(() => window.ready === 1, null, { timeout: 60000 }).catch(() => console.log('no')); await p.evaluate(() => { const c = R.C.TX[R.x.ui].image, d = document.createElement('canvas'); d.width = d.height = 1024; const x = d.getContext('2d'); x.fillStyle = '#123'; x.fillRect(0, 0, 1024, 1024); x.drawImage(c, 0, 0); document.body.innerHTML = ''; document.body.style.margin = 0; document.body.appendChild(d); }); await p.screenshot({ path: process.argv[2] }); await br.close(); sv.close(); })();

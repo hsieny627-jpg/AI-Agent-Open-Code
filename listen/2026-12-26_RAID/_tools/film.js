@@ -1,0 +1,9 @@
+// 拍影片的每一格
+const ROOT0 = require('path').join(__dirname, '../../..');
+// node film.js 資料夾 寬x高 "參數" fps "秒數或動作|…"：數字 ＝ 拍幾秒、:程式、?條件（先跑到成立，不拍）
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), fs = require('fs'), R = process.env.ROOT || ROOT0;
+(async () => { const [dir, vp, qs, fps, L] = process.argv.slice(2), [w, h] = vp.split('x').map(Number); fs.mkdirSync(dir, { recursive: true }); const sv = await require(R + '/tools/serve.js').serve(), br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const p = await br.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(sv.url.replace(/\/$/, '') + '/listen/2026-12-26_RAID/big.html?man=1&dpr=1&q=3&' + qs); await p.waitForFunction('window.ready', null, { timeout: 60000 }); await p.waitForTimeout(1200); let n = 0; const N = +(process.env.N0 || 0), T = Date.now();
+  const st = (k, c) => p.evaluate(async ([k, c]) => { const f = c ? new Function('R', 'return (' + c + ')') : null; for (let i = 0; i < k; i++) { if (f && f(R)) return 1; R.step(1 / 60); if (i % 30 === 0) await new Promise(r => setTimeout(r, 4)); } return 0; }, [k, c || '']);
+  for (const a of L.split('|')) { if (a[0] === '?') console.log(a, await st(2400, a.slice(1))); else if (a[0] === ':') await p.evaluate(c => { eval(c); }, a.slice(1)); else for (let i = 0; i < +a * fps; i++) { await p.evaluate(k => { for (let j = 0; j < k; j++) R.step(1 / 60); R.e.render(); }, Math.round(60 / fps)); await p.screenshot({ path: dir + '/' + String(N + n++).padStart(5, '0') + '.jpg', type: 'jpeg', quality: 92 }); } }
+  console.log(dir, n, '張', Math.round((Date.now() - T) / 1000), '秒'); await br.close(); sv.close(); })();
