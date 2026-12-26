@@ -25,7 +25,7 @@ const css = `
 /* 點英文或中文 ➜ 兩個一起稍微放大、發光（老師 2026-12-26 訊息 68）*/
 #card .w,.szt,.zk,.ek,.cch,.rmz{cursor:pointer}.zk,.ek{display:inline-block;border-radius:.2em}
 .lt,.zh,.zk,.ek,.szt>b,.cch,.shl u{transition:transform .16s ease-out,filter .16s ease-out}
-.tapg{transform:scale(1.16)!important;filter:drop-shadow(0 0 .06em #fff) drop-shadow(0 0 .28em #FFE13A) drop-shadow(0 0 .5em rgba(255,214,58,.7))!important;z-index:9;position:relative}.zh.tapg,.zk.tapg{color:#FFF3B0!important}.cap .tapg{display:inline-block}
+.tapg{transform:scale(var(--tk,1.16))!important;filter:drop-shadow(0 0 min(.06em,3px) #fff) drop-shadow(0 0 min(.24em,11px) #FFE13A) drop-shadow(0 0 min(.4em,18px) rgba(255,214,58,.6))!important;z-index:9;position:relative}.zh.tapg,.zk.tapg{color:#FFF3B0!important}.cap .tapg{display:inline-block}
 .sz{display:flex;justify-content:center;gap:clamp(8px,1.4vw,18px);flex-wrap:nowrap;align-items:flex-start;padding-bottom:1.1em;font-size:clamp(22px,3vh,30px)}
 .szt{position:relative;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(-16px);transition:opacity .35s,transform .35s,filter .35s}
 .szt.in{opacity:1;transform:none}

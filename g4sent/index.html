@@ -177,7 +177,7 @@ body.md0 .gp>b{color:#fff;background:none;box-shadow:none}body.md0 .gp.apo>b,bod
 /* 點英文或中文 ➜ 兩個一起稍微放大、發光（老師 2026-12-26 訊息 68）*/
 #card .w,.szt,.zk,.ek,.cch,.rmz{cursor:pointer}.zk,.ek{display:inline-block;border-radius:.2em}
 .lt,.zh,.zk,.ek,.szt>b,.cch,.shl u{transition:transform .16s ease-out,filter .16s ease-out}
-.tapg{transform:scale(1.16)!important;filter:drop-shadow(0 0 .06em #fff) drop-shadow(0 0 .28em #FFE13A) drop-shadow(0 0 .5em rgba(255,214,58,.7))!important;z-index:9;position:relative}.zh.tapg,.zk.tapg{color:#FFF3B0!important}.cap .tapg{display:inline-block}
+.tapg{transform:scale(var(--tk,1.16))!important;filter:drop-shadow(0 0 min(.06em,3px) #fff) drop-shadow(0 0 min(.24em,11px) #FFE13A) drop-shadow(0 0 min(.4em,18px) rgba(255,214,58,.6))!important;z-index:9;position:relative}.zh.tapg,.zk.tapg{color:#FFF3B0!important}.cap .tapg{display:inline-block}
 .sz{display:flex;justify-content:center;gap:clamp(8px,1.4vw,18px);flex-wrap:nowrap;align-items:flex-start;padding-bottom:1.1em;font-size:clamp(22px,3vh,30px)}
 .szt{position:relative;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(-16px);transition:opacity .35s,transform .35s,filter .35s}
 .szt.in{opacity:1;transform:none}
@@ -4333,7 +4333,7 @@ function ekFill(e){if(!e||e._ek)return;e._ek=1;var w=document.createTreeWalker(e
 function dress(root){arr(root.querySelectorAll('.az')).forEach(function(a){if(a.textContent&&a._t!==a.textContent&&!a.querySelector('.zk'))zkFill(a,a.textContent)});arr(root.querySelectorAll('.an,.ah')).forEach(ekFill)}
 var TG=[],TGt=0;
 function tapOff(){clearTimeout(TGt);TG.forEach(function(x){x.classList.remove('tapg')});TG=[]}
-function tapOn(L){tapOff();L.forEach(function(x){if(x&&TG.indexOf(x)<0){TG.push(x);x.classList.add('tapg')}})}
+function tapOn(L){tapOff();L.forEach(function(x){if(x&&TG.indexOf(x)<0){TG.push(x);/* 很寬的字（房間頁）放大一點點就好，不超出畫面 */var r=QR(x),k=1.16,c=(r.left+r.right)/2,v=x.offsetWidth*zmOf(x);if(v>40)k=Math.max(1.02,Math.min(k,2*(Math.min(c,innerWidth-c)-6)/v));x.style.setProperty('--tk',k.toFixed(3));x.classList.add('tapg')}})}
 /* 亮：英文字母那一塊、它下面的中文、其他地方同一個意思的中文 */
 function litOf(W,Z,root){var L=[];W.forEach(function(w){L.push(w.querySelector('.lt'));if(!isP(w)||zhOf(w))L.push(w.querySelector('.zh'))});toks(root).forEach(function(t){if(Z.indexOf(t)<0&&mateZ(t,root).some(function(w){return W.indexOf(w)>=0}))Z.push(t)});Z.forEach(function(t){L.push(t.classList.contains('szt')?t.querySelector('b'):t)});return L}
 function tapWord(W,Z,root,quiet){var L=litOf(W,Z,root),t0=Date.now(),i=0,V=[],G0=[];
