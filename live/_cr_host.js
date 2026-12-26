@@ -416,7 +416,7 @@ function fdPanel(k,clsHTML){if(k==='c')return '<div class="fdp" data-fdp="c"><di
   return '<div class="fdp" data-fdp="'+k+'"><div class="fdph">'+fdTitle(k)+'</div>'+(k==='m'&&fdAll()&&typeof crBox==='function'?crBox():'')+   /* 舊 量測 用（老師 看不到）*/(FDSUB[k]||[]).map(function(s){var b=s[1].map(fdBtn).join('');return b?'<div class="fds"><div class="fdsh">'+s[0]+'</div><div class="fdtg">'+b+'</div></div>':''}).join('')+rdx+'</div>'}
 function fdCount(k){if(k==='c')return 11;if(k==='h'||k==='r'||k==='d'||k==='n')return 1;var n=0;(FDSUB[k]||[]).forEach(function(s){s[1].forEach(function(x){if(fdNm(x))n++})});return n}
 function fdMain(clsHTML){var all=fdAll(),o=FDS.o;
-  return '<div class="fdw">'+h4Card()+'<label class="fdq">🔎<input id="fdq" type="search" placeholder="搜尋 關鍵字（例：期末、字母、拼音、對戰、25）" value="'+esc(FDS.q)+'" autocomplete="off"></label><div id="fdmsg" class="fdmsg">'+(crGr()?'':'① 先 選 班，再 點 任務')+'</div>'+
+  return '<div class="fdw"><label class="fdq">🔎<input id="fdq" type="search" placeholder="搜尋 關鍵字（例：期末、字母、拼音、對戰、25）" value="'+esc(FDS.q)+'" autocomplete="off"></label><div id="fdmsg" class="fdmsg">'+(crGr()?'':'① 先 選 班，再 點 任務')+'</div>'+
     '<div class="fdg">'+fdM().map(function(f){return '<button data-fdo="'+f[0]+'" class="fdc'+(o===f[0]?' on':'')+'"><span class="fdi">'+f[1]+'</span><span class="fdtx"><b>'+f[2].replace('＋','<br>＋')+'</b><small>'+f[3]+'</small><em>📂 '+fdCount(f[0])+' 個 任務</em></span></button>'}).join('')+'</div>'+
     '<div id="fdres">'+(FDS.q?fdFind(FDS.q):'')+'</div>'+
     '<div id="fdpan"'+(FDS.q?' hidden':'')+'>'+(all?fdM().map(function(f){return fdPanel(f[0],f[0]==='c'?clsHTML:'')}).join(''):o?fdPanel(o,clsHTML):'<div class="fdhint">👆 點 一個 資料夾</div>')+'</div></div>'}
@@ -493,7 +493,9 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    點班級 ➜ 最上面一張金色大卡 ➜ 一整排照順序的大按鈕 ➜ 點一顆 ＝ 全班平板馬上開始（不用再按〔▶ 開始〕；預設 10 分鐘，開始以後可以改）。
    做過的 ✔；下一顆自己發亮。哪幾顆做過 ＝ rooms/0班/h4d/哪一顆 ＝ 時間（換一台電腦也一樣）；大卡打開 ＝ 記在這台電腦（lv_h4），下次不用再點。
    平板 ＝ phonics/map4.html?live=0班（cfg.pk ＝ e o a i u all g31…g44）。H4S ＝ live/_build.js 給的課名。 */
-var H4={o:(function(){try{return localStorage.getItem('lv_h4')==='1'}catch(e){return false}})(),d:{},c:'',b:'',x:''},H4V=['e','o','a','i','u'];
+/* 🔒 2026-12-26 老師訊息 68 第 1 點：「請刪除以上這個提示的 icon和所有文字」➜ 最上面那張金色大卡整個拿掉（不可以再放回來）。
+   拉霸機還是找得到：🗺️ 拼音 地圖 資料夾 ➜〔🎰 拼音拉霸機〕➜ 選一顆 ➜〔▶ 開始〕；搜尋「拉霸機」也可以。 */
+var H4={o:false,d:{},c:'',b:'',x:''},H4V=['e','o','a','i','u'];
 function h4All(){return H4V.concat(['all'],(H4S[crGr()||'3']||[]).map(function(x){return x[0]}))}
 function h4Nm(k){if(k==='all')return '五個母音一起';var r='';[3,4].forEach(function(g){(H4S[g]||[]).forEach(function(x){if(x[0]===k)r=(g===3?'三':'四')+'年級第 '+x[1]+' 課'})});return r||'母音 '+k}
 function h4Nx(){var L=h4All(),i=-1;L.forEach(function(k,n){if(H4.d[k])i=n});for(var j=i+1;j<L.length;j++)if(!H4.d[L[j]])return L[j];return L.filter(function(k){return !H4.d[k]})[0]||''}   /* 最後做過的那一顆的下一顆 */
@@ -510,7 +512,7 @@ function h4Day(t){var d=new Date(+t);return (d.getMonth()+1)+'/'+d.getDate()}
 function h4Card(){var ok=!!crGr(),op=ok&&H4.o;h4Load();
   return '<div class="h4w'+(op?' op':'')+(ok?'':' off')+'"><button id="h4card" class="h4c"><span class="h4i">🎰</span><span class="h4x"><b>拼音拉霸機 25 題闖關</b><small>'+(ok?(op?'👇 點一顆 ＝ '+esc(H.cls)+' 班的平板馬上開始（10 分鐘，開始以後可以改）':'👆 點這裡 ➜ 再點要上的那一顆，'+esc(H.cls)+' 班的平板就開始'):'① 先點上面的班級號碼')+'</small></span></button>'+
     (op?'<div id="h4rows">'+h4Rows('go')+'</div><div id="h4msg" class="h4m">'+esc(H4.x)+'</div>':'')+'</div>'}
-function h4Box(){return '🎰 選一顆（全班玩同一個；做完可以再玩，第 2 次以後 10 題、先出上次答錯的）：<div id="h4box">'+h4Rows('k')+'</div>分數 ＝ <b>💯 正確率</b>；時間到，答了幾題就送幾題'}
+function h4Box(){h4Load();return '🎰 選一顆（全班玩同一個；做完可以再玩，第 2 次以後 10 題、先出上次答錯的）：<div id="h4box">'+h4Rows('k')+'</div>分數 ＝ <b>💯 正確率</b>；時間到，答了幾題就送幾題'}
 /* 點一顆 ＝ 直接開始 */
 function h4Go(k){if(H4.b||!crGr())return;var c=H.cls;if(!LDB.on()){H4.x='📶 現場任務還沒設定好（Firebase）';h4Msg();return}
   H4.b=k;H4.x='';h4Ref();h4Msg();CRS.cls=c;CRS.only=null;CRS.set='h4';CRS.h4k=k;CRS.gs=null;CRS.fd='p';CRS.q='';CRS.fdT=fdTitle('p');CRS.min=10;CRS.minSet='h4|'+(crGr()==='4');crDraw();crStart();
