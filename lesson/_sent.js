@@ -216,6 +216,13 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 .pum{flex:none;width:clamp(92px,13vh,136px);text-align:center}.pum b{display:flex;align-items:center;justify-content:center;width:clamp(76px,11vh,116px);height:clamp(76px,11vh,116px);margin:0 auto;border-radius:22px;background:#fff;color:#C62828;font:700 clamp(84px,13vh,140px)/1 var(--en)}
 .pum b.qm{font-size:clamp(58px,8.6vh,94px);background:#FAFF2B;color:#14181F}.pum b i{font-style:normal;display:block}.pum b.lo i{transform:translateY(-.2em)}.pum b.hi i{transform:translateY(.24em)}
 .pum span{display:block;font:900 clamp(24px,3.2vh,34px)/1.3 var(--zh);color:#FFE38A;margin-top:4px}
+/* 〔前一版〕：12/26 下午 5 點換顏色以前（Where、在哪裡、? 都是橘色）；老師 2026-12-26 訊息 81 */
+body.v0 .szt.c-q.xwh>b,body.v0 .szt.pp.c-q>b,body.v0 .shl u.uq.xwh,body.v0 .shl u.uq.xqm,body.v0 .kk .w.k-q.xwh>.lt,body.v0 .kk .w.pu.k-q>.lt,body.v0 .pum b.qm{background:#FF9F2E}
+body.v0 .kk .w.k-q.xwh .zh{color:#FFB761}
+body.v0 .kk .w.ghost.xwh>.lt,body.v0 .kk .w.pu.ghost.k-q>.lt{background:rgba(255,159,46,.12)!important;border-color:#FF9F2E}
+body.v0 .kk .w.ghost.xwh .gp>b,body.v0 .kk .w.pu.ghost.k-q .gp>b{color:#FFB761!important}
+.atop .tb.pv{border-color:#8FA6FF;color:#DCE4FF;white-space:nowrap}.atop .tb.pv.on{background:var(--gold);border-color:#fff3c4;color:#3A2600}
+#pvt{position:absolute;left:50%;top:76px;transform:translate(-50%,-10px);z-index:40;padding:6px 22px;border-radius:16px;background:#FFD54A;color:#2A1C00;font:900 26px/1.4 var(--zh);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}#pvt.on{opacity:1;transform:translate(-50%,0)}
 .put{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}.put .row{--fs:clamp(40px,8.4vh,96px)}.put em{font:900 clamp(20px,2.7vh,28px)/1.3 var(--zh);color:#CFE3FF;font-style:normal;text-align:center;opacity:0;transition:opacity .3s}.put em.on{opacity:1}
 .w .pmk{animation:spp .7s cubic-bezier(.2,.8,.3,1.5)}.w .gp.apo.pmk b{color:#FF4D4D!important}.w .pmk b{color:#FF8A80!important;text-shadow:0 0 .2em rgba(255,120,110,.9)}.kk .w.k-q .pmk b{color:#14181F!important;text-shadow:none}.w .pmh{visibility:hidden}
 @media(orientation:portrait){.pus{grid-template-columns:1fr;max-width:760px}}
