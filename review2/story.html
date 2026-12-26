@@ -3846,7 +3846,7 @@ window.pickGo = function () { var me = this, a = arguments;
     if (o.stg === 'art') { artGo(); return; }
     if (!REC.supported()) { recNo('這 台 平板 不能 錄音'); return; } recLine(); }
   function where(o) { var n = function (x) { return '第 ' + x + ' 句'; };
-    if (o.stg === 'type') return '⌨️ 打字 打到 <b>' + n((+o.li || 0) + 1) + '</b>';
+    if (o.stg === 'type') return '⌨️ 打字 打到 <b>' + (+o.li ? n(+o.li) : '📌 標題') + '</b>';   /* 第一百五十次：跟打字那一頁上面的號碼一樣（標題不算第 1 句）*/
     if (o.stg === 'rec') return window.IL133 ? '⌨️ 打到 <b>' + n(+o.li || 1) + '</b> ✅<br>🎤 接著 錄 <b>' + n(+o.li || 1) + '</b>' : '⌨️ 7 句 都 打好 了 ✅<br>🎤 錄音 錄到 <b>' + n(+o.rl || 1) + '</b>' + (+o.mode === 2 ? '（兩個 人 都 要 錄 6 句）' : '');
     if (window.LS150 && LS150.left(o)) return '⌨️ 打字 ✅　🎤 錄音 ✅<br>💛 只 差 最後 一句：<b>對 寵物 說 的 話</b>';
     return '⌨️ 打字 ✅　🎤 錄音 ✅<br>🎨 只 差 畫 寵物 圖！'; }
