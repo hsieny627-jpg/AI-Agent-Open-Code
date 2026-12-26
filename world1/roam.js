@@ -144,7 +144,7 @@
       var e = g.e, p = g.p, h = g.hero, k = W.bag('w360', KEYS), D = PL[k], por = e.W < e.H, i, t = 0, ev = 0, cn = null, SV; if (TX.n !== k) load(g, k);
       css(); N.off(g); g.skp.G.visible = false; z.L = { n: D.n, li: D.li, am: D.am, ir: D.ir, fo: [.5, .5], ef: 0 }; z.wk = k; var L = D.li; g.stageLit({ k: L[0], ki: L[1], h: L[2], g: L[3], hi: L[4], r: L[5] });
       var w = z.w = new World(g, k), S = w.S, C3 = z.c3 = new Coin3(w), ar, lamps = [], solid = [], bots = [], CM = z.cm = { x: X1, y: Y0 + 7, z: 9, lx: X1, ly: Y0 + 10.5, lz: -20, f: 58 }, C1 = {}, WH = 0, HX = [0, 0], goal = '', cnt = 0, mx = 0, tw = 0, arrow, js = z.js = W.el(g.ui, 'rmj', '<b></b>'), hud = z.hud = W.el(g.ui, 'rmc', ''), A0, cool = 0, wv = 0, sF = 0, au = 0, lit = lin(D.lc), cool2 = 0;
-      z.cz = 0; z.v = z.vt = 0; z.ph = 'i'; z.D = 9; p.x = X1; p.y = Y0 + 11; p.z = 0; p.on = 0; p.vy = -2; p.look = PI; h.yaw = PI; h.air = 1; h.big = 0; h.pit = h.roll = 0; if (h.arm) h.arm(null); S.x = 0; S.z = 9; S.th = 0; S.ps = 0; S.v = 0;
+      z.cz = 0; z.v = z.vt = 0; z.ph = 'i'; z.D = 9; z.land = k === 'mead' || k === 'city' ? 1 : 0; p.x = X1; p.y = Y0 + 11; p.z = 0; p.on = 0; p.vy = -2; p.look = PI; h.yaw = PI; h.air = 1; h.big = 0; h.pit = h.roll = 0; if (h.arm) h.arm(null); S.x = 0; S.z = 9; S.th = 0; S.ps = 0; S.v = 0;
 
       /* 拱門在北邊；五盞燈一圈；其他東西躲開它們 */
       A0 = rnd(-.42, .42); ar = z.ar = new Arch(w, Math.sin(A0) * 16.5, -Math.cos(A0) * 16.5, -A0);
