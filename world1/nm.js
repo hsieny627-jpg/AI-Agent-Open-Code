@@ -26,7 +26,7 @@
   W.nmZh = function (k) { var q = N[k]; return q.t.map(function (w) { return w[1]; }).join(' ') + (q.e ? '！' : ''); };
   function zh(q, i) { return q.t[i][1] + (q.e && i === q.t.length - 1 ? '！' : ''); }
   W.nmSay = function (k, m, cb) { W.say(AU + (m ? 'm_' : 'f_') + k + '.mp3', cb || null, 1.6); };
-  function word(w, cb, slow) { W.say(AU + (slow ? 'v_' : 'w_') + w + '.mp3', cb || null, slow ? 2.2 : 1.1); }
+  function word(w, cb, slow) { (cb && W.sayT || W.say)(AU + (slow ? 'v_' : 'w_') + w + '.mp3', cb || null, slow ? 2.2 : 1.1); }
   /* 中文放在字的正下方，跟字一樣往右上斜 */
   function lab(k, i) { var g = G[k], p = g[3][i]; return [p[0] + 6, p[1] + g[2] * .262, g[2] * .30]; }
   /* 畫在畫布上（擂台的主角特寫）*/

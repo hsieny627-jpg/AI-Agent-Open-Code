@@ -25,7 +25,7 @@
   /* ===== 大招的英文大字：掉下來＋唸一次 ===== */
   P.wowN = function (k, quiet) {
     var g = this, G = W.NMG[k], pt = g.ui.clientWidth < g.ui.clientHeight, w = Math.min(pt ? 84 : 56, (pt ? 34 : 24) * G[0] / G[1]), d; css(); if (g._ww && g._ww.parentNode) g._ww.parentNode.removeChild(g._ww); d = g._ww = el(g.ui, 'wn', W.nmHTML(k, w, '', 1) + '<div class="wz keepsp">' + W.nmZh(k) + '</div>'); d.style.top = Math.max(g.ui.clientHeight * (pt ? .17 : .20), (g.topY || 0) + 6) + 'px'; setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2100);
-    g.nmT = g.rt || 0; if (!quiet) W.nmSay(k, male(g));
+    g.nmT = g.rt || 0; if (quiet) return; var w = (g.sayT || 0) - g.t, f = function () { W.nmSay(k, male(g)); }; if (w > 0 && w < 6) g.after(w, f); else f();   /* 正在唸句子 ➜ 等句子唸完再唸大招的名字 */
   };
   var WW = P.wow; P.wow = function (t) { var k = OLD[t]; if (!k) return WW.call(this, t); if (t === '光槍，全力發射！' && this.nmK) k = this.nmK; this.wowN(k); };
   /* 剛唸完大招的名字，夥伴不要馬上插話 */
