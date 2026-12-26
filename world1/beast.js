@@ -87,7 +87,7 @@
       var b = this, A = D.A, B = D.B, e = D.e, s = B.s, k = b.k, c = b.fx, x, i;
       var fly = function (vy) { A.fly(-A.s * 1.9, vy, 17); A.wp = 2.2; A.onLand = function () { A.stopSpin(); A.fr = .002; A.lie = 1; A.play('dn', { f: 3, sp: 1.6, bt: .03, rm: 0 }); D.slamFx(A.x, .6, c); D.at(.22, function () { D.rise(A, done); }); }; };
       if (k === 'wolf') { /* 蹲低 ➜ 撲過來 ➜ 三道爪痕 */
-        b.at0 = 0; D.at(.17, function () { x = A.x - s * .78; B.play('gd', { bt: .05 }); b.at0 = .17; B.fly((x - B.x) / .30, 3.3, 22); B.gon = 1; W.spr(e, 'comet', s > 0 ? 0 : 1, { x: B.x, y: 1.0, z: -.1, s: 2.6, sx: 1.7 * s, sy: .7, d: .3, a: .7, c: c, ca: .8, g0: .9, g1: 1, at: function (q) { q.x = B.x - s * 1.4; q.y = B.y + 1.0; } }); B.onLand = function () { B.vx = 0; B.fr = .0005; B.gon = 0; D.dust(B.x, 1.2); D.dust(B.x + .8, 1.2); };
+        b.at0 = 0; D.at(.17, function () { x = A.x - s * .78; B.play('gd', { bt: .05, rm: 0 }); b.at0 = .17; B.fly((x - B.x) / .30, 3.3, 22); B.gon = 1; W.spr(e, 'comet', s > 0 ? 0 : 1, { x: B.x, y: 1.0, z: -.1, s: 2.6, sx: 1.7 * s, sy: .7, d: .3, a: .7, c: c, ca: .8, g0: .9, g1: 1, at: function (q) { q.x = B.x - s * 1.4; q.y = B.y + 1.0; } }); B.onLand = function () { B.vx = 0; B.fr = .0005; B.gon = 0; D.dust(B.x, 1.2); D.dust(B.x + .8, 1.2); };
           D.at(.24, function () { for (i = -1; i < 2; i++) W.fx(e, 'slash', { c: c, x: A.x + s * -.1, y: 1.22 + i * .26, z: .5, s: 2.1, sx: s, d: .34, r: s * -.55, a: 1.1, g0: .5, g1: 1.1, ro: 41 }); D.hit({ x: A.x, y: 1.2, z: .3 }, 2.2, { to: A, re: 'rg', kb: 3.4, rs: 1, c: c }); D.hurt(); D.at(.58, done); }); }); return;
       }
       if (k === 'rex') { /* 大吼（一圈一圈的聲波）➜ 往前一咬 */
