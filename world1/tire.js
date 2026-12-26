@@ -59,8 +59,8 @@
 
   /* ===== 接進 World One ===== */
   function fresh(g) { var o = g.o.tire; end(g); g.tz = { use: o === undefined ? 1 : +o ? 1 : 0, st: 0, n: 0, L: [] }; }
-  var BG = P.begin; P.begin = function () { var r; fresh(this); r = BG.apply(this, arguments); EN.bar(this); RK.zero(this); this.tz.n = 0; if (this.hlo) this.hlo.o.visible = false; return r; };
-  var ET = P.enter; P.enter = function (z) { var g = this, r; end(g); r = ET.apply(g, arguments); if (!g.lapGo && g.H.en) { RK.zero(g); if (g.tz) g.tz.n = 0; } g.hudW = 0; return r; };
+  var BG = P.begin; P.begin = function () { var r; fresh(this); r = BG.apply(this, arguments); EN.bar(this); RK.zero(this); this.tz.n = 0; wear(this); return r; };
+  var ET = P.enter; P.enter = function (z) { var g = this, r; end(g); r = ET.apply(g, arguments); if (!g.lapGo && g.H.en) { RK.zero(g); if (g.tz) g.tz.n = 0; wear(g); } g.hudW = 0; return r; };
   var DV = P.dive; P.dive = function () { end(this); return DV.apply(this, arguments); };
   var ST = P.station; P.station = function (s) { var g = this, k = g.tz; if (k && k.st && !s.chg && !s.dun) return; if (g._rkU) RK.drop(g); return ST.call(g, s); };   /* 沒有 ⚡ 的時候不開始別的題目 */
   var MV = P.move; P.move = function (dt) {
@@ -76,31 +76,17 @@
   var HF = P.hitFoe; P.hitFoe = function (x, y) { if (this.tz && this.tz.st) { return 0; } return HF.call(this, x, y); };
   var HS = P.hitSign; P.hitSign = function (x, y) { if (this.tz && this.tz.st) return 0; return HS.call(this, x, y); };
 
-  /* ===== 位階：升上去的時候當場拿到那一階的東西 ===== */
+  /* ===== 位階：每一階自己的武器、戰袍、翅膀（rkgear.js）；升階 ＝ 典禮（rkcer.js），做完馬上穿著新裝備接著玩 ===== */
+  function wear(g) { var h = g.hero; if (!h || !h.dress || g.rkI === undefined) return; if (h.rkN !== g.rkI) h.dress(g.rkI); if (!g.el) g.arm(null); }
   P.rkCalm = function () { var g = this, k = g.tz; return walk(g) && !(k && k.st) && !(g._ww && g._ww.parentNode) && !g._cb && g.t > (g.sayT || 0) && !ahead(g, 12); };
-  P.rkGo = function (i, jump) {
-    var g = this, p = g.p, e = g.e, c = RK.L[i].c, j, n = 0, at = function (q) { q.x = p.x; q.y = p.y + 2.75; };
-    W.fx(e, 'pillar', { x: p.x, y: p.y + 2.75, z: -.55, s: 6.4, d: 1.6, a: .8, g0: .9, g1: 1.02, hold: 1, ro: 9, dt: 1, c: c, at: at }); e.ring({ x: p.x, y: p.y + .1, z: 0 }, 3.4, { c: c, m: .6 }); g.nova.face('happy');
-    for (j = i - jump + 1; j <= i; j++) (function (j) { g.after(.35 + .55 * n++, function () { give(g, j); }); })(j);
-  };
-  function give(g, j) {
-    var p = g.p, q = g.pet; if (g.over || g.away() || !g.run) { g.rkL = (g.rkL || []).concat(j); return; }
-    if (j === 2 && !g.el) g.giveW(g.forceW || g.bgW.take(), p.x + .9, p.y); else if (j === 3 && !g.wgk) g.giveF(g.forceF || g.bgF.take(), p.x, p.y); else if (j === 4 && q && q.on) { g.e.ring({ x: q.x, y: q.y + .4, z: 0 }, 3, { c: '#ffd257', m: .6 }); W.fx(g.e, 'star', { x: q.x, y: q.y + .7, z: .2, s: 4.6, d: .6, rv: 1, a: .9 }); q.cast(); } else if (j === 5 && !g.sp && !(g.gi > 0)) g.supGo('mech', { a: p.x, b: p.x + 70 }); else if (j === 6) W.fx(g.e, 'star', { x: p.x, y: p.y + 1.3, z: .3, s: 5.4, d: .7, rv: .8, a: .9 });
-  }
+  P.rkGo = function (i) { var g = this, p = g.p; wear(g); g.e.ring({ x: p.x, y: p.y + .1, z: 0 }, 3.0, { c: RK.L[i].c, m: .6 }); g.nova.face('happy'); };
   /* 升階的字還在 ➜ 武器、翅膀的名字不另外寫；別的大字等它走了再出來 */
   var WO = P.wow; P.wow = function (t) { var g = this, n = String(t).replace(/！$/, ''), k; if (!g._rkU) return WO.call(g, t); for (k in W.WP) if (W.WP[k].n === n) return; for (k in W.FW) if (W.FW[k].n === n) return; g.after(Math.max(.05, g.rkT + .1), function () { if (!(g.cur && !g.cur.done) && !g.away() && !g.over) WO.call(g, t); }); };
-  /* 戰神：背後一圈金色的時鐘神環（柔和）*/
-  function halo(g, dt) {
-    var on = g.rkI >= 6 && !g._menu && !g._how && !g.mcn && !g.mnt && !(g.gi > 0) && g.hero.root.visible, s = g.hlo, e = g.e, h = g.hero, b, z; if (!on) { if (s) { s.o.visible = false; g.hlK = 0; } return; }
-    if (!s) { s = g.hlo = W.spr(e, 'clk', 0, { x: 0, y: 0, z: 0, d: 9e5 }); e.spL.splice(e.spL.indexOf(s), 1); s.m.depthTest = true; s.o.renderOrder = 2; } g.hlK = Math.min(1, (g.hlK || 0) + dt * 1.4); g.hlT = (g.hlT || 0) + dt; b = h.at('bk'); z = 2.05 * (.6 + .4 * g.hlK);
-    s.o.visible = true; s.o.position.set(b.x, b.y + .10, (h.z || 0) - .46); s.o.quaternion.copy(e.cam[0].quaternion); s.o.rotateZ(g.hlT * .16); s.o.scale.set(z * 1.333, z, 1); s.m.uniforms.uA.value = .50 * g.hlK;
-  }
-
   /* ===== 每一格 ===== */
   var SP = P.step; P.step = function (dt) {
     var g = this, k = g.tz, b, d; SP.call(g, dt); if (!k || g.dead) return; if (k.st && (g.over || !g.run || g.trp || g.vk || g.sky)) end(g); if (k.L && k.L.length) foeUp(g, g.dt || 0); d = g.H.en; b = g.H.rk; if (!d || !b) return;
-    if (b._d !== d.style.display) b._d = b.style.display = d.style.display; if (b._v !== d.style.visibility) { b._v = b.style.visibility = d.style.visibility; } g.rkLow = k.use && g.run && !g.over; RK.up(g, dt); halo(g, dt);
-    if (g.rkL && g.rkL.length && g.rkCalm() && !g._rkU) { b = g.rkL.shift(); give(g, b); }
+    if (b._d !== d.style.display) b._d = b.style.display = d.style.display; if (b._v !== d.style.visibility) { b._v = b.style.visibility = d.style.visibility; } g.rkLow = k.use && g.run && !g.over; RK.up(g, dt);
+    g.hero.noHo = g.hero.noSh = !!(g.mcn || g.mnt || g.gi > 0 || g._menu);
   };
   W.tireState = function (g) { var k = g.tz || {}; return { use: k.use, st: k.st, n: k.n, en: g.en, pt: g.pt, rk: g.rkI, L: (k.L || []).filter(function (f) { return f.on; }).length, gy: S.uGy.value, zz: g.H.pad.classList.contains('zz') }; };
 })();

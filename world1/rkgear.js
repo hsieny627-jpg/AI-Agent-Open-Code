@@ -5,7 +5,7 @@
    ・戰袍 rb2～rb7（老師 42～45 號圖；做法 world1/_robe.py；robe.js 穿脫）。42、43 號（戰袍＋皇冠）只有第 7 階
    ・h.dress(第幾階 0～6)：全部換上；換主角（wear）以後自動再穿一次。h.arm(null)、h.fly(null) ＝ 回到自己的武器、翅膀
    寶箱、奇幻地方的武器翅膀 ＝ 借一下的驚喜，每個人都有（W.WPL、W.FWL）；自己的（own:1）不會從寶箱出來
-   放在 gear.js、foes.js、robe.js 後面 */
+   放在 gear.js、cape.js、robe.js 後面 */
 (function () {
   'use strict';
   var T = THREE, W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, lerp = U.lerp, TAU = U.TAU, rnd = U.rnd, D = Math.PI / 180, HP = W.Hero.prototype, WP = W.WP, FW = W.FW;
@@ -69,6 +69,9 @@
     s.k = Math.min(1, s.k + dt * 1.2); s.t += dt; b = h.at('bk'); c = h.e.cam[0]; z = 1.75 * (.7 + .3 * s.k) * (h.big || 1); s.o.position.copy(b).sub(c.position).normalize().multiplyScalar(.42 * (h.big || 1)).add(b); s.o.position.y += .26 * (h.big || 1); s.o.quaternion.copy(c.quaternion); s.o.rotateZ(s.t * .10); s.o.scale.set(z, z, 1); s.m.uniforms.uA.value = .62 * s.k; s.o.visible = true;
   }
 
+  HP.rgSh = function (k) { shield(this, k); };
+  /* 典禮已經一樣一樣穿好了 ➜ 只記下來是第幾階 */
+  HP.dressed = function (i) { this.rkN = i; this.own = RG[i]; this.dsR = this.rig; this.dsW = this.who; };
   /* ===== 換上第 i 階的全部裝備 ===== */
   HP.dress = function (i) { var h = this; i = i === undefined || i === null ? null : clamp(i | 0, 0, RG.length - 1); h.rkN = i; h.own = i === null ? null : RG[i]; h.dsR = null; put(h); };
   function put(h) {
