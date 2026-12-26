@@ -10,6 +10,12 @@
   function eu(x, y, z) { return new T.Quaternion().setFromEuler(new T.Euler(x, y || 0, z || 0)); }
   Object.assign(W.TTD, { 'SHIELD UP!': ['盾牌', '舉起來'], 'BLOCK THE FIST!': ['擋住', '', '拳頭'], 'THROW IT!': ['丟出去', ''] }); Object.assign(W.TTC, { '舉起神盾！': ['SHIELD UP!', 'gold'], '丟出神盾！': ['THROW IT!', 'gold'] });
 
+  /* 主角頂住盾牌：兩腳蹲穩、左手橫在前面、右手頂住（骨頭放平 ＝ 雙手平舉）*/
+  var IX = null, PO = {}, FI = { pose: function (r, w) {
+    var K = W.moBones(), n, q, s, t, sv = {}; if (!IX) { IX = {}; ['uaL', 'laL', 'haL', 'uaR', 'laR', 'haR', 'uchest', 'head'].forEach(function (k) { IX[k] = K.indexOf(k); }); var D3 = function (a) { return V(a[0], a[1], a[2]).normalize(); }, arm = function (S, u, f) { var x = V(S === 'L' ? 1 : -1, 0, 0), q1 = new T.Quaternion().setFromUnitVectors(x, D3(u)), q2 = new T.Quaternion().setFromUnitVectors(x, D3(f).applyQuaternion(q1.clone().invert())); PO['ua' + S] = q1; PO['la' + S] = q2; PO['ha' + S] = new T.Quaternion(); }; arm('L', [.30, -.30, .90], [-.62, .34, .70]); arm('R', [-.42, -.62, .66], [.40, .52, .76]); }
+    for (n in PO) sv[n] = r.q[IX[n]].clone(); r.clip('jump', 28.8, w); for (n in PO) { q = r.q[IX[n]]; s = sv[n]; t = PO[n]; q.copy(s); var g = q.x * t.x + q.y * t.y + q.z * t.z + q.w * t.w < 0 ? -w : w; q.x += t.x * g; q.y += t.y * g; q.z += t.z * g; q.w += t.w * g; }
+  } };
+
   /* 三面神盾：c 外面的光、c2 裡面的光 */
   var SH = W.SHD = { shd1: { n: '羅盤神盾', c: '#ffc24a', c2: '#7fd8ff' }, shd2: { n: '白鷹神盾', c: '#ffe2a0', c2: '#8fb8ff' }, shd3: { n: '蓮花神盾', c: '#7fdcff', c2: '#c9b0ff' } };
 
@@ -43,6 +49,7 @@
     ['R', 'L'].forEach(function (a) {
       var A = b.arm[a], ua = J['ua' + a], fa = J['fa' + a], n = A.s, r = 7, sc = 1, tr = 0, qu, qf; A.t += dt;
       if (n === 'go') { k = clamp(A.t / A.d, 0, 1); k = k * k * (2.2 - 1.2 * k); aim(b, a, A.x, A.y, A.z); ua.quaternion.copy(A.q0).slerp(A.qa, k); fa.quaternion.copy(A.f0).slerp(qI, Math.min(1, k * 1.25)); A.k = lerp(A.k0, A.rk, k); ua.scale.setScalar(A.k); J['ha' + a].quaternion.copy(qI); return; }
+      if (n === 'ht') { aim(b, a, A.x + Math.sin(b.t * 88) * .035, A.y + Math.cos(b.t * 97) * .03, A.z); ua.quaternion.copy(A.qa); fa.quaternion.copy(qI); A.k = A.rk; ua.scale.setScalar(A.k); J['ha' + a].quaternion.copy(qI); if (A.t > (A.hd || .11)) { Giant.set(b, a, 'bk'); if (A.f) { k = A.f; A.f = null; k(a); } } return; }
       if (n === 'bk') { k = A.t; qu = k < .20 ? 'fl' : 'gd'; r = k < .20 ? 15 : 6.5; if (A.t > .62) { A.s = 'gd'; A.t = 0; } n = qu; } if (n === 'up' || n === 'ov' || n === 'hd') { sc = 1.10; r = 6.5; tr = (A.u || 0); } if (n === 'st') { n = 'dn'; r = 5; }
       qu = pq(a, n, 0); qf = pq(a, n, 1); k = kf(dt, r); A.qu = A.cu || (A.cu = qu.clone()); A.cu.slerp(qu, k); A.cf = A.cf || qf.clone(); A.cf.slerp(qf, k); A.k += (sc - A.k) * k; ua.quaternion.copy(A.cu); fa.quaternion.copy(A.cf); if (tr > .35) { tr = (tr - .35) * .030; ua.rotation.x += Math.sin(b.t * 47) * tr; ua.rotation.z += Math.cos(b.t * 41) * tr; } else if (n === 'gd') { ua.rotation.x += .035 * Math.sin(b.t * 1.45 + (a === 'R' ? 1 : 0)); } ua.scale.setScalar(A.k); J['ha' + a].quaternion.copy(qI);
     });
@@ -51,7 +58,7 @@
   }
   /* 出拳：a ＝ 哪一手；sec 秒打到 */
   Giant.go = function (b, a, x, y, z, sec) { var A = b.arm[a], J = b.J; A.s = 'go'; A.t = 0; A.d = sec; A.x = x; A.y = y; A.z = z; A.k0 = A.k; A.q0 = J['ua' + a].quaternion.clone(); A.f0 = J['fa' + a].quaternion.clone(); };
-  Giant.set = function (b, a, s) { var A = b.arm[a]; if (A.s === s) return; if (A.s === 'go' || s === 'bk') { A.cu = b.J['ua' + a].quaternion.clone(); A.cf = b.J['fa' + a].quaternion.clone(); } A.s = s; A.t = 0; A.u = 0; };
+  Giant.set = function (b, a, s) { var A = b.arm[a]; if (A.s === s) return; if (A.s === 'go' || A.s === 'ht' || s === 'bk') { A.cu = b.J['ua' + a].quaternion.clone(); A.cf = b.J['fa' + a].quaternion.clone(); } A.s = s; A.t = 0; A.u = 0; };
 
   /* ===== 主角的盾牌：平常背在背上（看得到老師畫的正面），擋的時候拿到前面 ===== */
   var v1 = V(), v2 = V(), q1 = new T.Quaternion(), q2 = new T.Quaternion(), QY = new T.Quaternion().setFromAxisAngle(V(0, 1, 0), PI), one3 = V(1, 1, 1), ob = new T.Object3D();
@@ -63,7 +70,7 @@
   Shd.prototype.up = function (dt) {
     var q = this, g = q.g, h = g.hero, J = h.J, k, s = h.big || 1; q.t += dt; if (q.md === 'off' || !h.rig) { q.G.visible = false; return; } q.G.visible = true;
     if (q.md === 'bk') { J.bk.matrixWorld.decompose(v1, q1, v2); q1.multiply(QY); v2.set(0, -.08, .215).applyQuaternion(q1).multiplyScalar(s); v1.add(v2); k = kf(dt, 15); }
-    else if (q.md === 'hd') { v1.setFromMatrixPosition(h.rig.B.haL.matrixWorld); v2.setFromMatrixPosition(J.bk.matrixWorld); v1.lerp(v2, .30); v1.x += .02; v1.y += .10; v1.z = Math.min(v1.z, v2.z - .52) + q.vz; q1.setFromAxisAngle(va.set(1, 0, 0), -.10).multiply(QY); k = kf(dt, 30); }
+    else if (q.md === 'hd') { v1.setFromMatrixPosition(h.rig.B.haL.matrixWorld); v2.setFromMatrixPosition(h.rig.B.haR.matrixWorld); v1.add(v2).multiplyScalar(.5); v1.x = lerp(v1.x, g.p.x, .6); v1.y += .04; v1.z -= .16; v1.z += q.vz; q1.setFromAxisAngle(va.set(1, 0, 0), -.10).multiply(QY); k = kf(dt, 30); }
     else if (q.md === 'fly') { q.path(q, dt); q.G.position.copy(q.p); q.G.quaternion.copy(q.r); q.G.scale.setScalar(q.sc * s); return; }
     q.vz *= Math.pow(.002, dt); if (q.snap) { k = 1; q.snap = 0; } q.p.lerp(v1, k); q.r.slerp(q1, k); q.sc += (1 - q.sc) * k; q.G.position.copy(q.p); q.G.quaternion.copy(q.r); q.G.scale.setScalar(q.sc * s);
   };
@@ -71,15 +78,15 @@
   /* ===== 擋住的那一刻：老師的神盾變成一面很大的金色光盾，外面一圈防護罩 ===== */
   function Holo(g, S) {
     var q = this; q.g = g; q.t = 9; q.G = new T.Group(); q.G.visible = false; g.dyn.add(q.G); q.u = { uA: { value: 0 }, uT: { value: 0 }, c1: { value: lin(SH[S.k].c) }, c2: { value: lin(SH[S.k].c2) } };
-    var mk = function (p) { var m = W.shm({ add: 1, tr: 1, side: T.FrontSide, u: { tC: { value: p.t.c }, uA: q.u.uA, uT: q.u.uT, c1: q.u.c1, c2: q.u.c2 }, vd: 'varying vec3 vN;varying vec3 vO;', v: 'vO=p;wp=modelMatrix*vec4(p,1.);vN=normalize(mat3(modelMatrix)*normal);', fd: 'uniform sampler2D tC;uniform float uA,uT;uniform vec3 c1,c2;varying vec3 vN,vO;', f: 'vec3 k=texture2D(tC,vUv).rgb;float l=dot(k,vec3(.3,.59,.11));vec3 E=normalize(cameraPosition-vWp);float f=pow(1.-abs(dot(normalize(vN),E)),2.);float s=smoothstep(.10,.0,abs(fract(vO.y*.55-uT*1.6)-.5))*.5;vec3 c=mix(c1,k*1.2,.30)*(.16+1.05*l*l)+c2*f*.8+c1*s*(.3+l);gl_FragColor=vec4(c*uA,0.);' }), o = new T.Mesh(p.g, m); o.frustumCulled = false; o.renderOrder = 12; q.S = new T.Group(); q.S.add(o); q.S.rotation.y = 0; q.G.add(q.S); q.k = 1 / p.h.h; };
+    var mk = function (p) { var m = W.shm({ add: 1, tr: 1, side: T.FrontSide, u: { tC: { value: p.t.c }, uA: q.u.uA, uT: q.u.uT, c1: q.u.c1, c2: q.u.c2 }, vd: 'varying vec3 vN;varying vec3 vO;', v: 'vO=p;wp=modelMatrix*vec4(p,1.);vN=normalize(mat3(modelMatrix)*normal);', fd: 'uniform sampler2D tC;uniform float uA,uT;uniform vec3 c1,c2;varying vec3 vN,vO;', f: 'vec3 k=texture2D(tC,vUv).rgb;float l=dot(k,vec3(.3,.59,.11));vec3 E=normalize(cameraPosition-vWp);float f=pow(1.-abs(dot(normalize(vN),E)),2.);float s=smoothstep(.10,.0,abs(fract(vO.y*.55-uT*1.6)-.5))*.5;vec3 c=mix(c1,k*1.2,.38)*(.10+1.15*l*l)+c2*f*.7+c1*s*(.25+l);gl_FragColor=vec4(c*uA,0.);' }), o = new T.Mesh(p.g, m); o.frustumCulled = false; o.renderOrder = 12; q.S = new T.Group(); q.S.add(o); q.S.position.z = -.78; q.G.add(q.S); q.k = 1 / p.h.h; };
     if (S.pr) mk(S.pr); else S.on = mk;
     /* 防護罩：半圓球，六角形的格子，從打到的地方一圈一圈散開 */
-    q.dm = W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { uA: q.u.uA, uT: q.u.uT, c1: q.u.c1, c2: q.u.c2 }, vd: 'varying vec3 vN,vO;', v: 'vO=p;wp=modelMatrix*vec4(p,1.);vN=normalize(mat3(modelMatrix)*normal);', fd: 'uniform float uA,uT;uniform vec3 c1,c2;varying vec3 vN,vO;float hx(vec2 p){vec2 s=vec2(1.,1.7320508);vec4 h=floor(vec4(p,p-vec2(.5,1.))/s.xyxy)+.5;vec4 d=vec4(p-h.xy*s,p-(h.zw+.5)*s);vec2 q=dot(d.xy,d.xy)<dot(d.zw,d.zw)?d.xy:d.zw;q=abs(q);return max(dot(q,s*.5),q.x);}', f: 'vec3 E=normalize(cameraPosition-vWp);float f=pow(1.-abs(dot(normalize(vN),E)),2.4);float d=acos(clamp(-vO.z,-1.,1.));vec2 q=vO.xy*4.6;float h=smoothstep(.40,.49,hx(q));float w=exp(-pow((d-uT*3.4)*4.2,2.));float n=texture2D(uN,vO.xy*.8+uTm*.05).r;vec3 c=c2*(f*.55+h*(.08+1.3*w)+w*.32)+c1*(w*w*.9+f*f*.8)+c1*h*exp(-d*3.2)*.55*n;gl_FragColor=vec4(c*uA*smoothstep(1.62,1.25,d),0.);' });
-    var o = q.D = new T.Mesh(new T.SphereGeometry(1, 40, 26), q.dm); o.frustumCulled = false; o.renderOrder = 11; q.G.add(o);
+    q.dm = W.shm({ add: 1, tr: 1, side: T.DoubleSide, u: { uA: q.u.uA, uT: q.u.uT, c1: q.u.c1, c2: q.u.c2 }, vd: 'varying vec3 vN,vO;', v: 'vO=p;wp=modelMatrix*vec4(p,1.);vN=normalize(mat3(modelMatrix)*normal);', fd: 'uniform float uA,uT;uniform vec3 c1,c2;varying vec3 vN,vO;float hx(vec2 p){vec2 s=vec2(1.,1.7320508);vec4 h=floor(vec4(p,p-vec2(.5,1.))/s.xyxy)+.5;vec4 d=vec4(p-h.xy*s,p-(h.zw+.5)*s);vec2 q=dot(d.xy,d.xy)<dot(d.zw,d.zw)?d.xy:d.zw;q=abs(q);return max(dot(q,s*.5),q.x);}', f: 'vec3 E=normalize(cameraPosition-vWp);float f=pow(1.-abs(dot(normalize(vN),E)),2.4);float d=acos(clamp(-vO.z,-1.,1.));vec2 q=vO.xy*4.6;float h=smoothstep(.40,.49,hx(q));float w=exp(-pow((d-uT*3.4)*4.2,2.))*smoothstep(.0,.09,uT);float n=texture2D(uN,vO.xy*.8+uTm*.05).r;vec3 c=c2*(f*.55+h*(.08+1.3*w)+w*.32)+c1*(w*w*.9+f*f*.8)+c1*h*exp(-d*3.2)*.55*n;gl_FragColor=vec4(c*uA*smoothstep(1.62,1.25,d),0.);' });
+    var o = q.D = new T.Mesh(new T.SphereGeometry(1, 40, 26), q.dm); o.frustumCulled = false; o.renderOrder = 11; o.position.z = .75; q.G.add(o);
   }
   /* pw ＝ 多漂亮（0.4 太慢 … 1 剛好 … 1.7 最後的雙拳）*/
   Holo.prototype.go = function (x, y, z, pw, sec) { var q = this; q.t = 0; q.pw = pw; q.sec = sec || .62; q.G.position.set(x, y, z); q.G.visible = true; q.u.uT.value = 0; };
-  Holo.prototype.up = function (dt) { var q = this, k, s; if (q.t > q.sec) { if (q.G.visible) q.G.visible = false; return; } q.t += dt; k = clamp(q.t / q.sec, 0, 1); q.u.uT.value = q.t; q.u.uA.value = (1 - ss(.45, 1, k)) * Math.min(1, q.pw * 1.05); s = lerp(.62, 1, eo(Math.min(1, k * 3.4))) + .10 * k; if (q.S) q.S.scale.setScalar(q.k * (2.0 + 1.5 * q.pw) * s); q.D.scale.setScalar((1.55 + .75 * q.pw) * s); };
+  Holo.prototype.up = function (dt) { var q = this, k, s; if (q.t > q.sec) { if (q.G.visible) q.G.visible = false; return; } q.t += dt; k = clamp(q.t / q.sec, 0, 1); q.u.uT.value = q.t; q.u.uA.value = (1 - ss(.45, 1, k)) * Math.min(1, q.pw * 1.05); s = lerp(.62, 1, eo(Math.min(1, k * 3.4))) + .10 * k; if (q.S) q.S.scale.setScalar(q.k * (2.0 + 1.5 * q.pw) * s); q.D.scale.setScalar((1.70 + .62 * q.pw) * s); };
 
   /* ===== 腳下的光圈：慢慢縮小 ＝ 拳頭快來了；影子愈來愈大 ===== */
   function Aim(g) { var q = this; q.u = { uU: { value: 0 }, uA: { value: 0 }, c1: { value: lin('#7fe4ff') }, c2: { value: lin('#ff6a3a') } }; q.o = new T.Mesh(new T.PlaneGeometry(6.4, 6.4), W.shm({ tr: 1, side: T.DoubleSide, u: q.u, v: 'wp=modelMatrix*vec4(p,1.);', fd: 'uniform float uU,uA;uniform vec3 c1,c2;', f: 'vec2 q=(vUv-.5)*2.;float r=length(q),a=atan(q.y,q.x);vec3 c=mix(c1,c2,smoothstep(.35,.9,uU));float R=mix(.94,.25,uU);float rg=smoothstep(.030,.010,abs(r-R)),gl=exp(-abs(r-R)*16.)*.55;float tk=step(.5,fract(a*3.8197+uTm*.25))*smoothstep(.05,.03,abs(r-R-.055))*.8;float in0=smoothstep(.012,.004,abs(r-.235))*.75;float s=smoothstep(.10+.34*uU,.0,r)*(.30+.45*uU);float l=clamp(rg+gl+tk+in0,0.,1.);gl_FragColor=vec4(mix(vec3(.01,.012,.03),c*1.25,l/(l+s+.001)),clamp(l+s,0.,1.)*uA*smoothstep(1.,.96,r));' })); q.o.rotation.x = -PI / 2; q.o.position.set(X1, Y0 + .035, 0); q.o.frustumCulled = false; q.o.renderOrder = 3; g.dyn.add(q.o); }
@@ -96,7 +103,7 @@
   Beam.prototype.at = function (a, b, w, al) { var o = this.o, d = v2.copy(b).sub(a), l = d.length(); o.visible = al > .01; o.position.copy(a); o.quaternion.setFromUnitVectors(v1.set(0, 0, 1), d.normalize()); o.scale.set(w, w, l); this.m.uniforms.uL.value = l; this.m.uniforms.uA.value = al; };
 
   /* 畫面中間的小字：PERFECT! GREAT!（不出聲，讓單字的英文唸完）*/
-  function tag(g, t, c) { W.style(); var d = W.el(g.ui, 'gdt', W.TT(t, { c: c, h: 3.6, z: 1.9 })), s = 0; if (g._gdt && g._gdt.parentNode) g._gdt.parentNode.removeChild(g._gdt); g._gdt = d; css(); (g.fly1 = g.fly1 || []).push(function (dt) { s += dt; var k = s < .12 ? lerp(.6, 1.08, s / .12) : 1; if (s > .78 || g._gdt !== d) { if (d.parentNode) d.parentNode.removeChild(d); return false; } d.style.transform = 'translate(-50%,-50%) translateY(' + (-14 * s).toFixed(1) + 'px) scale(' + k.toFixed(3) + ')'; d.style.opacity = clamp((.78 - s) / .2, 0, 1).toFixed(2); return true; }); }
+  function tag(g, t, c) { W.style(); var d = W.el(g.ui, 'gdt', W.TT(t, { c: c, h: 4.6, z: 2.5 })), s = 0; if (g._gdt && g._gdt.parentNode) g._gdt.parentNode.removeChild(g._gdt); g._gdt = d; css(); (g.fly1 = g.fly1 || []).push(function (dt) { s += dt; var k = s < .12 ? lerp(.6, 1.08, s / .12) : 1; if (s > .78 || g._gdt !== d) { if (d.parentNode) d.parentNode.removeChild(d); return false; } d.style.transform = 'translate(-50%,-50%) translateY(' + (-14 * s).toFixed(1) + 'px) scale(' + k.toFixed(3) + ')'; d.style.opacity = clamp((.78 - s) / .2, 0, 1).toFixed(2); return true; }); }
   function css() { if (document.getElementById('w1gd')) return; var s = document.createElement('style'); s.id = 'w1gd'; s.textContent = '.w1ui .gdt{position:absolute;left:50%;top:57%;z-index:7;pointer-events:none;white-space:nowrap}@media (orientation:portrait){.w1ui .gdt{top:50%}}'; document.head.appendChild(s); }
 
   /* 字：左右兩邊各一排，中間留給巨人和主角 */
@@ -106,11 +113,11 @@
     if (por) { col(nl, .165, .40, .90); col(nr, .835, .36, .90); } else { col(nl, .125, nl > 3 ? .43 : .50, .89); col(nr, .875, nr > 4 ? .30 : .36, .89); } R.sort(function () { return Math.random() - .5; }); s.sp = R; R.forEach(function (q) { o.push(g.toW(q[0] * g.e.W, q[1] * g.e.H)); }); return o;
   };
 
-  var KS = ['R', 'L', 'E', 'K', 'B'];
+  var KS = ['R', 'L', 'E', 'K'];
   M.guard = {
     n: '舉盾擋拳頭', foot: 1, back: 1, nd: 1,
     go: function (g, z) {
-      var p = g.p, h = g.hero, e = g.e, por = e.W < e.H, sk = W.fixed.shd || W.bag('shd', Object.keys(SH)), b = z.b = Giant(g, W.fixed.gv !== undefined ? W.fixed.gv : W.bag('gva', [0, 1, 2, 3])), rd = z.road = new N.Road(g, { ax: 'z', y: Y0, z0: -3.5, z1: 3.5, cx: .1, L: 16.6, fl: 84, tw: 4.15 }), S = z.sh = new Shd(g, sk), HL = z.ho = new Holo(g, S), AI = z.ai = new Aim(g), CR = z.cr = new Crack(g, b.K.sc), db = z.db = new N.Debris(g, 110), gb = z.gb = new N.Debris(g, 50, 'gear'), bm = z.bm = new Beam(g, b.K.sc), b2 = z.b2 = new Beam(g, SH[sk].c), rock, ev = 0, t = 0, a = null, jp = null, wr = null, ex = null, last = '', seq = [], hs = 0, ps = 0, tq = 0, mst, sg = 0, CM = z.cm = { x: X1 - 1.4, y: Y0 + .75, z: 5.6, lx: X1, ly: Y1 + 3.2, lz: -9, f: 58 }, C1 = por ? { x: X1, y: Y1 + 2.9, z: 12.6, lx: X1, ly: Y1 + 1.75, lz: -5, f: 52 } : { x: X1, y: Y1 + 2.35, z: 9.0, lx: X1, ly: Y1 + 1.62, lz: -5, f: 50 }, cr = 2.2;
+      var p = g.p, h = g.hero, e = g.e, por = e.W < e.H, sk = W.fixed.shd || W.bag('shd', Object.keys(SH)), b = z.b = Giant(g, W.fixed.gv !== undefined ? W.fixed.gv : W.bag('gva', [0, 1, 2, 3])), rd = z.road = new N.Road(g, { ax: 'z', y: Y0, z0: -3.5, z1: 3.5, cx: .1, L: 16.6, fl: 84, tw: 4.15 }), S = z.sh = new Shd(g, sk), HL = z.ho = new Holo(g, S), AI = z.ai = new Aim(g), CR = z.cr = new Crack(g, b.K.sc), db = z.db = new N.Debris(g, 110), gb = z.gb = new N.Debris(g, 50, 'gear'), bm = z.bm = new Beam(g, b.K.sc), b2 = z.b2 = new Beam(g, SH[sk].c), rock, ev = 0, t = 0, a = null, jp = null, wr = null, ex = null, last = '', seq = [], hs = 0, ps = 0, tq = 0, mst, sg = 0, CM = z.cm = { x: X1 - 1.4, y: Y0 + .75, z: 5.6, lx: X1, ly: Y1 + 3.2, lz: -9, f: 58 }, C1 = por ? { x: X1, y: Y1 + 2.9, z: 12.6, lx: X1, ly: Y1 + 1.75, lz: -5, f: 52 } : { x: X1, y: Y1 + 2.35, z: 9.0, lx: X1, ly: Y1 + 1.62, lz: -5, f: 50 }, cr = 2.2; z.C1 = C1;
       N.off(g); g.look1 && 0; z.cz = -.05; z.v = z.vt = 0; z.D = z.Dt = 9; z.ctr = [(z.fx - .5) * 4.6656, (z.fy - .5) * 2 * .5]; p.x = X1; p.y = Y0; p.z = 0; p.on = 1; p.look = PI; h.yaw = PI; h.air = 0; h.arm(null); h.big = 1; z.ph = 'i'; z.a = null; b.G.visible = true; b.st = 'idle'; b.rise = 0; css();
       g.wow('舉起神盾！'); rock = z.rock = new T.Mesh(N.rockG(1, 7.7), N.stoneM(0, b.K.sc)); rock.frustumCulled = false; rock.visible = false; g.dyn.add(rock);
       /* 巨人腰上的雲 */
@@ -124,7 +131,7 @@
       function wind(k) { var q = b.q; q.r = 5; if (k === 'R' || k === 'L') { var d = k === 'R' ? -1 : 1, o = k === 'R' ? 'L' : 'R'; Giant.set(b, k, 'up'); if (b.arm[o].s !== 'bk') Giant.set(b, o, 'gd'); q.x = .02; q.y = .46 * d; q.hx = .10; q.hy = .12 * d; } else if (k === 'B') { Giant.set(b, 'R', 'ov'); Giant.set(b, 'L', 'ov'); q.x = -.16; q.y = 0; q.hx = .22; q.hy = 0; } else if (k === 'E') { Giant.set(b, 'R', 'op'); Giant.set(b, 'L', 'op'); q.x = -.10; q.y = 0; q.hx = .02; q.hy = 0; } else { Giant.set(b, 'R', 'hd'); Giant.set(b, 'L', 'hd'); q.x = -.12; q.y = 0; q.hx = .16; q.hy = 0; rock.visible = true; rock.scale.setScalar(.01); g.tw(rock.scale, 'x', 1.9, .4); g.tw(rock.scale, 'y', 1.9, .4); g.tw(rock.scale, 'z', 1.9, .4); } }
       /* 打過來：k ＝ 哪一招；f ＝ 打到的時候做什麼 */
       function strike(k, f, far) {
-        var y = Y0 + (far ? .35 : 1.42), q = b.q, d = .15, zz = far ? -.2 : -1.35; q.r = 13; b.em.value = 6; j0();
+        var y = Y0 + (far ? .35 : 1.42), q = b.q, d = .15, zz = far ? -.2 : -1.55; q.r = 13; b.em.value = 6; j0();
         if (k === 'R' || k === 'L') { var s = k === 'R' ? 1 : -1; q.x = .30; q.y = .30 * s; q.hx = .12; q.hy = -.10 * s; Giant.go(b, k, p.x - .05 * s, y, zz, d); }
         else if (k === 'B') { q.x = .42; q.y = 0; q.hx = .06; d = .20; Giant.go(b, 'R', p.x - .92, y + .15, zz, d); Giant.go(b, 'L', p.x + .92, y + .15, zz, d); }
         else if (k === 'E') { d = .17; q.x = .12; q.hx = .24; } else { d = .24; q.x = .30; q.hx = .10; Giant.set(b, 'R', 'fl'); Giant.set(b, 'L', 'fl'); }
@@ -133,10 +140,10 @@
       function j0() { if (jp) { var o = jp; jp = null; o.f(o); } }   /* 上一拳還沒打到 ➜ 馬上算打到 */
       /* 擋住了 */
       function block(j, pw) {
-        var c = SP().clone(), i; g.stop = pw > 1.3 ? .10 : .055; z.kf = Math.max(z.kf, .25 * pw); S.vz = .22; S.em && (S.em.value = 4, g.tw(S.em, 'value', 1.2, .5)); HL.go(p.x, Y0 + 1.22, -.55, pw, pw > 1.3 ? .95 : .60); W.fx(e, 'star', { x: c.x, y: c.y, z: c.z - .2, s: 4.2 + 3.4 * pw, d: .36, rv: 1.4, a: 1.05, ro: 12, c: SH[sk].c }); e.ring({ x: c.x, y: c.y, z: c.z }, 2.4 + 2.2 * pw, { c: SH[sk].c, m: .42 }); if (pw > .8) e.ring({ x: c.x, y: c.y, z: c.z - .3 }, 3.6 + 2.6 * pw, { c: SH[sk].c2, m: .6 }); e.light({ x: c.x, y: c.y, z: 1.2 }, SH[sk].c, 40 * pw, 16, .4); e.sparks(c, Math.round(16 + 16 * pw), 8, SH[sk].c, .28); for (i = 0; i < 10; i++) e.p(p.x + rnd(-.6, .6), Y0 + .08, rnd(-.4, .5), rnd(-3, 3), rnd(.3, 1.6), rnd(-1, 3), rnd(.35, .7), rnd(.4, .9), lin('#cfe2ff').multiplyScalar(.42), 2, -.3, 2);
-        hs = .34; ps = Math.max(ps, .10 + .10 * pw); b.kv -= 9 * pw; b.hv += 7 * pw; b.em.value = 7; b.sp = 12;
-        if (j.k === 'R' || j.k === 'L' || j.k === 'B') { (j.k === 'B' ? ['R', 'L'] : [j.k]).forEach(function (n) { Giant.set(b, n, 'bk'); var f = b.fp[n]; db.add(f.x, f.y, f.z, Math.round(7 + 7 * pw), 6, .26, { vy: 3.4, vz: -4 }); }); b.q.x = -.14; b.q.y = 0; b.q.hx = -.10; b.q.r = 12; }
-        else if (j.k === 'E') { ex = { t: 0, d: .30, k: 'E' }; b.q.x = -.10; b.q.r = 10; } else { ex = { t: 0, d: .26, k: 'K', a: V().copy(rock.position) }; b.q.x = -.10; b.q.r = 10; }
+        var c = SP().clone(), i; g.stop = pw > 1.3 ? .10 : .055; z.kf = Math.max(z.kf, pw > 1.3 ? .5 : .12); S.vz = .16; S.em && (S.em.value = 4, g.tw(S.em, 'value', 1.2, .5)); HL.go(p.x, Y0 + 1.22, -.35, pw, pw > 1.3 ? 1.05 : .66); W.fx(e, 'star', { x: c.x, y: c.y, z: -2.0, s: 5.4 + 4.6 * pw, d: .34, rv: 1.4, a: .95, ro: 8, dt: 1, c: SH[sk].c }); e.ring({ x: c.x, y: c.y, z: c.z }, 2.4 + 2.2 * pw, { c: SH[sk].c, m: .42 }); if (pw > .8) e.ring({ x: c.x, y: c.y, z: c.z - .3 }, 3.6 + 2.6 * pw, { c: SH[sk].c2, m: .6 }); e.light({ x: c.x, y: c.y + .3, z: -2.4 }, SH[sk].c, 52 * pw, 18, .4); e.sparks({ x: c.x, y: c.y, z: -1.5 }, Math.round(14 + 14 * pw), 8, SH[sk].c, .26); for (i = 0; i < 10; i++) e.p(p.x + rnd(-.6, .6), Y0 + .08, rnd(-.4, .5), rnd(-3, 3), rnd(.3, 1.6), rnd(-1, 3), rnd(.35, .7), rnd(.4, .9), lin('#cfe2ff').multiplyScalar(.42), 2, -.3, 2);
+        hs = .42; ps = Math.max(ps, .10 + .10 * pw); b.kv -= 9 * pw; b.hv += 7 * pw; b.em.value = 7; b.sp = 12;
+        if (j.k === 'R' || j.k === 'L' || j.k === 'B') { (j.k === 'B' ? ['R', 'L'] : [j.k]).forEach(function (n) { var A = b.arm[n], f = b.fp[n]; if (A.s === 'go') { A.s = 'ht'; A.t = 0; A.hd = .09 + .07 * pw; A.f = function (n) { var f = b.fp[n]; db.add(f.x, f.y, f.z, Math.round(5 + 6 * pw), 6, .24, { vy: 3.4, vz: -5 }); }; } db.add(f.x, f.y, f.z, Math.round(4 + 4 * pw), 5, .18, { vy: 2.4, vz: -2 }); }); b.q.x = -.14; b.q.y = 0; b.q.hx = -.10; b.q.r = 12; }
+        else if (j.k === 'E') { ex = { t: -.16, d: .30, k: 'E' }; b.q.x = -.10; b.q.r = 10; } else { ex = { t: 0, d: .26, k: 'K', a: V().copy(rock.position) }; b.q.x = -.10; b.q.r = 10; }
       }
       /* 太慢：自己舉盾，往後滑一點 */
       function late() { var q = a; q.n++; if (z.s && q.n >= 2) z.s.hint = 1; strike(q.k, function (j) { block(j, .45); ps = .85; CR.add(.10); e.p && 0; if (q.n >= 3 && !g.demoQ && !(g.one && (g.one.att || g.one.dm))) { g.dmg(1); } q.u = 0; q.t = -.7; q.w = 1; }); }
@@ -185,7 +192,7 @@
         } else if (a && a.k === 'K' && !a.go) { v2.copy(b.fp.R).add(b.fp.L).multiplyScalar(.5); rock.position.set(v2.x, v2.y + .4, v2.z + .3); rock.rotation.y += dt * .6; } else if (a && a.k === 'E' && !a.go) { b.em.value = Math.max(b.em.value, 2.4 + 3 * a.u); if (Math.random() < dt * 26) { k = rnd(0, TAU); e.p(b.eye.x + Math.cos(k) * 2.2, b.eye.y + Math.sin(k) * 1.6, b.eye.z + .6, -Math.cos(k) * 4, -Math.sin(k) * 3, 0, .5, rnd(.14, .34), lin(b.K.sc).multiplyScalar(1.5), 0, 0, 0); } }
         /* 彈回去：光束、石頭打在巨人身上 */
         if (ex) {
-          ex.t += dt; u = clamp(ex.t / ex.d, 0, 1); c = b.cp; if (ex.k === 'E') { bm.at(b.eye, SP().clone(), 1.5 * (1 - u), 1 - u); b2.at(SP().clone(), V(lerp(p.x, c.x + .8, Math.min(1, u * 1.6)), lerp(Y0 + 1.35, c.y + .6, Math.min(1, u * 1.6)), lerp(-.95, c.z + .4, Math.min(1, u * 1.6))), 1.3, u < .8 ? 1 : (1 - u) * 5); }
+          ex.t += dt; u = clamp(ex.t / ex.d, 0, 1); c = b.cp; if (ex.t < 0) { bm.at(b.eye, SP().clone(), 1.7, 1); if (Math.random() < .7) e.sparks(SP(), 3, 7, b.K.sc, .24); } else if (ex.k === 'E') { bm.at(b.eye, SP().clone(), 1.5 * (1 - u), 1 - u); b2.at(SP().clone(), V(lerp(p.x, c.x + .8, Math.min(1, u * 1.6)), lerp(Y0 + 1.35, c.y + .6, Math.min(1, u * 1.6)), lerp(-.95, c.z + .4, Math.min(1, u * 1.6))), 1.3, u < .8 ? 1 : (1 - u) * 5); }
           else { rock.position.set(lerp(ex.a.x, c.x - .6, u), lerp(ex.a.y, c.y + .4, u) + Math.sin(u * PI) * .9, lerp(ex.a.z, c.z + .6, u)); rock.rotation.x -= dt * 14; }
           if (u >= 1) { if (ex.k === 'K') { rock.visible = false; db.add(rock.position.x, rock.position.y, rock.position.z, 22, 9, .46, { vz: 3 }); } bm.at(b.eye, SP().clone(), 1, 0); b2.at(b.eye, SP().clone(), 1, 0); W.fx(e, 'star', { x: c.x, y: c.y + .4, z: c.z + .8, s: 9, d: .42, rv: 1.2, a: 1.1, ro: 9, c: b.K.sc }); e.sparks({ x: c.x, y: c.y + .4, z: c.z + .8 }, 26, 10, b.K.sc, .36); b.hv += 12; b.kv -= 7; b.em.value = 8; ex = null; }
         }
@@ -194,7 +201,7 @@
         if (z.ph === 'x') throwIt(dt);
         /* 主角 */
         ps *= Math.pow(.03, dt); p.z += (ps * 1.5 - p.z) * kf(dt, 16); if (z.ph !== 'x' || ev < 8) { p.x += (X1 - p.x) * kf(dt, 6); p.y = Y0; } p.on = 1; p.dir = 1; p.vx = p.vy = 0; p.look = PI; h.air = 0; h.fl *= Math.pow(.0005, dt); hs -= dt; sg = Math.max(0, sg - dt);
-        if (wr) { wr.t += dt; h.set('hurt'); if (S.md !== 'fly') S.md = 'bk'; } else if (z.ph === 'x') { } else if (hs > 0) { h.bk = clamp((h.bk || 0) + dt * 14, 0, .55); h.set('shoot'); if (S.md === 'bk') S.to('hd'); } else { h.bk = 0; h.set('idle'); if (S.md === 'hd') S.to('bk'); } if (p.hu > 0) p.hu -= dt;
+        if (wr) { wr.t += dt; h.set('hurt'); if (S.md !== 'fly') S.md = 'bk'; } else if (z.ph === 'x') { } else if (hs > 0) { h.fi = FI; h.set('ft'); h.pit = -4 - 16 * ps; if (S.md === 'bk') S.to('hd'); } else { h.set('idle'); h.pit = 0; if (S.md === 'hd') S.to('bk'); } if (p.hu > 0) p.hu -= dt;
         h.G && 0; S.up(dt); b.up(dt);
       };
       function throwIt(dt) {
@@ -219,7 +226,7 @@
     out: function (g, z, dt, t, w) {
       var e = ss(.10, 1.15, t), p = g.p, k = lerp(1, .20, e * e), h = g.hero; if (z.x0 === undefined) { z.x0 = p.x; z.y0 = p.y; h.set('jump'); } p.look = PI; p.x = lerp(z.x0, w[0], e); p.y = lerp(z.y0, w[1] - .9 * k, e) + Math.sin(e * PI) * 2.0; p.z = 0; p.on = 0; h.big = k; h.set(t < .22 ? 'jump' : 'spin'); if (t >= .22) h.pit = (h.pit + dt * 800) % 360; z.sh.up(dt); z.b.up(dt); z.db.up(dt); z.gb.up(dt); z.cr.up(dt); z.ho.up(dt); z.ai.u.uA.value = 0; for (var i = 0; i < 2; i++) g.e.p(p.x + rnd(-.3, .3), p.y + .9 * k + rnd(-.3, .3), 0, 0, 0, 0, .5, rnd(.2, .5) * k, lin(i ? '#7fe4ff' : '#ffd257').multiplyScalar(1.5), 0, 0, 1);
     },
-    end: function (g, z) { if (g.H.bb) g.bossOff(); if (z.b) z.b.kill(); if (z.sh) z.sh.G.visible = false; g.hero.big = 0; g.hero.pit = 0; g.hero.bk = 0; g.p.z = 0; g.p.look = undefined; g.hero.fl = 0; if (g._gdt && g._gdt.parentNode) g._gdt.parentNode.removeChild(g._gdt); }
+    end: function (g, z) { if (g.H.bb) g.bossOff(); if (z.b) z.b.kill(); if (z.sh) z.sh.G.visible = false; g.hero.big = 0; g.hero.pit = 0; g.hero.fi = null; g.p.z = 0; g.p.look = undefined; g.hero.fl = 0; if (g._gdt && g._gdt.parentNode) g._gdt.parentNode.removeChild(g._gdt); }
   };
   /* 點錯 ➜ 拳頭打下來 */
   var BD0 = P.bad; P.bad = function (q) { var g = this, z = g.sky; if (z && z.M === 'guard' && z.ph === 'q' && z.miss && !g.demoQ) z.miss(); return BD0.call(g, q); };
