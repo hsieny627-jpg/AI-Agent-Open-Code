@@ -10,7 +10,7 @@
    放在 energy.js、wname.js／power.js、treasure.js／raidpad.js 後面 */
 (function () {
   'use strict';
-  var T = THREE, W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, lerp = U.lerp, rnd = U.rnd, TAU = U.TAU, el = W.el, EN = W.EN, S = W.sh, B = W.B;
+  var T = THREE, W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, lerp = U.lerp, rnd = U.rnd, TAU = U.TAU, el = W.el, EN = W.EN || { css: function () { } }, S = W.sh, B = W.B;
   /* m 一共幾 ⚡、z 名字、en 英文、zh 每個字的中文、tt 大字的顏色、c 勳章後面的光、u 解鎖什麼 */
   var L = [
     { m: 0, z: '見習戰士', en: 'NEW WARRIOR', zh: ['新的', '戰士'], tt: 'steel', c: '#8fa9d6', u: '基本劍招' },
