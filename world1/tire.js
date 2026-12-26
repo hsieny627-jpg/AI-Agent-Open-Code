@@ -39,7 +39,7 @@
 
   /* ===== ⚡ 0 ===== */
   function tire(g) {
-    var k = g.tz, first = !k.n, p = g.p; k.n++; k.st = 1; k.at = C.wait; k.L = []; g.relax(); g.tip(''); g.H.nv.classList.remove('on'); if (g.sp) g.supEnd(); p.vx = 0; p.gl = 0; pads(g, 1); if (g._rkU) RK.drop(g);
+    var k = g.tz, first = !k.n, p = g.p; k.n++; k.st = 1; k.at = C.wait; k.L = []; g.relax(); g.tip(''); g.H.nv.classList.remove('on'); if (g.sp) g.supEnd(); p.vx = 0; p.gl = 0; pads(g, 1); if (g._rkU) RK.drop(g); if (g._cb) { if (g._cb.parentNode) g._cb.parentNode.removeChild(g._cb); g._cb = null; }   /* GOOD! 還在 ➜ 收掉，兩個大字不可以疊在一起 */
     if (!first) { g.wow('沒有能量！'); W.say('world1/wa/noen.mp3', null, 1.1); g.tw(S.uGy, 'value', .62, .7); g.nova.face('wow'); foes(g); g.e.ring({ x: p.x, y: p.y + .1, z: 0 }, 2.2, { c: '#7f8fb8', m: .6 }); }
     g.after(first ? .20 : 1.30, function () { if (k.st === 1 && !g.over && !g.away()) ask(g, first); });
   }
