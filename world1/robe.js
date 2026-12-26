@@ -15,9 +15,12 @@
   W.robeLoad = load;
   /* 每一件：br 亮度、cape 披風（top 掛在哪裡、w 上面和下面多寬、len 多長、inn 裡面的顏色）*/
   var K1 = .002742 / 2.6, X = function (u, y, z) { return [(u - 386) * K1, (1790 - y) * K1, (222 - z) * K1]; };
+  var TOP = function (d, z) { return [[-140, 22, 0], [-112, 10, 6], [-80, 4, 10], [-42, 0, 12], [0, -1, 12], [42, 0, 12], [80, 4, 10], [112, 10, 6], [140, 22, 0]].map(function (q) { return X(386 + q[0] * d, 430 + q[1], z + q[2]); }); };
   W.ROBES = {
+    rb4m: { br: '1.30', cape: { top: TOP(1, 328), w: [.31, .62], len: .98, inn: [.030, .055, .16], uv: [0, 1, 0, 1] } },
+    rb4w: { br: '1.30', cape: { top: TOP(.94, 324), w: [.30, .62], len: .97, inn: [.050, .045, .17], uv: [0, 1, 0, 1] } },
     rb7m: { br: '1.34', cape: { top: [X(236, 452, 330), X(268, 440, 338), X(304, 434, 342), X(344, 430, 344), X(386, 429, 344), X(428, 430, 344), X(468, 434, 342), X(504, 440, 338), X(536, 452, 330)], w: [.33, .70], len: 1.12, inn: [.035, .060, .18], uv: [0, 1, 0, 1] } },
-    rb7w: { br: '1.34', cape: { top: [X(246, 452, 326), X(274, 440, 332), X(306, 434, 336), X(344, 430, 338), X(386, 429, 338), X(428, 430, 338), X(466, 434, 336), X(498, 440, 332), X(526, 452, 326)], w: [.31, .70], len: 1.10, inn: [.045, .085, .24], uv: [0, 1, 0, 1] } }
+    rb7w: { br: '1.34', cape: { top: [X(246, 452, 326), X(274, 440, 332), X(306, 434, 336), X(344, 430, 338), X(386, 429, 338), X(428, 430, 338), X(466, 434, 336), X(498, 440, 332), X(526, 452, 326)], w: [.31, .70], len: 1.10, hip: 1.24, inn: [.045, .085, .24], uv: [0, 1, 0, 1] } }
   };
   function Robe(h, n, c) {
     var me = this, r = h.rig, o = W.ROBES[n], tx = { c: c.t.c, m: c.t.m, n: W.flatN() }, op = { ht: r.ht, hc: r.hc, dk: r.dk, em: r.em, rm: r.rm, br: o.br }; me.h = h; me.n = n; me.r = r; me.L = [];
@@ -27,7 +30,7 @@
       /* 披風：掛在上背那根骨頭（把骨頭「縫衣服那一刻」的位置反算回去 ➜ 掛的地方可以直接寫公尺）*/
       var B = r.B, k = r.L.indexOf(B.uchest), a = me.an = new T.Object3D(); a.matrixAutoUpdate = false; a.matrix.copy(r.sk.boneInverses[k]); B.uchest.add(a); a.updateMatrixWorld(true);
       var su = { h: h, K: r.K, G: { ht: r.ht }, p0: { torso: V() }, pt: { torso: a, tb: B.uchest, hips: B.hips, head: B.head, ulL: B.ulL, llL: B.llL, ftL: B.ftL, ulR: B.ulR, llR: B.llR, ftR: B.ftR } }, cp = me.cp = new W.Cape(su, Object.assign({ t: '../rb/' + n + 'k' }, o.cape)), m1 = new T.DataTexture(new Uint8Array([20, 60, 0, 255]), 1, 1); m1.needsUpdate = true;
-      cp.cap = [['hips', 'tb', .185, .132], ['ulL', 'llL', .135, .10], ['llL', 'ftL', .10, .085], ['ulR', 'llR', .135, .10], ['llR', 'ftR', .10, .085]].map(function (q) { return { a: q[0], b: q[1], r: q[2], s: q[3], A: V(), B: V() }; });
+      cp.cap = [['hips', 'tb', .185, .132], ['ulL', 'llL', .135, .10], ['llL', 'ftL', .10, .085], ['ulR', 'llR', .135, .10], ['llR', 'ftR', .10, .085]].map(function (q, i) { var k = i && i % 2 ? o.cape.hip || 1 : 1; return { a: q[0], b: q[1], r: q[2] * k, s: q[3] * k, A: V(), B: V() }; });
       var m = W.toon(0, { c: c.t.k, m: m1, n: W.flatN() }, r.K, { at: '.42', br: o.cbr || '1.30', ht: r.ht, hc: r.hc, rm: r.rm }), z = o.cape.inn; m.fragmentShader = m.fragmentShader.replace('#ifdef EVIL', 'if(!gl_FrontFacing)a=vec3(' + z.map(function (q) { return q.toFixed(3); }).join(',') + ')*(.72+.5*c.g);\n#ifdef EVIL'); cp.o.material = cp.m = m;
     }
   }
