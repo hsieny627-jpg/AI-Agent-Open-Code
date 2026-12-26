@@ -27,7 +27,7 @@
 | 網頁 | 做什麼 | 主要的檔 |
 |---|---|---|
 | `listen/2026-12-25_W1/` | World One 冒險（一人一台）| `play.js`＋下面的表 |
-| `listen/2026-12-26_FT/` | 個人打怪獸（格鬥）：5 句一局、5 種對手 | `duel.js moves.js super.js foes.js foe2d.js stage.js bout.js power.js` |
+| `listen/2026-12-26_FT/` | 個人打怪獸（格鬥）：5 句一局、8 種對手（lord2 mecha bld eye tnk wolf rex bull）| `duel.js moves.js super.js foes.js foe2d.js beast.js stage.js bout.js power.js` |
 | `listen/2026-12-26_RAID/` | 全班一起打怪獸。`index.html` ＝ 老師試玩（左邊大螢幕、右邊 1 號的平板）、`big.html` ＝ 教室大螢幕、`pad.html` ＝ 學生平板 | `raidcore.js raid.js raidshow.js raidmoves.js raiddrg.js raidhow.js raidlink.js raidpad.js crowd.js` |
 
 ## 全班一起打怪獸（預覽，老師說「同意」才接 `live/`）
@@ -43,10 +43,14 @@
 | 檔 | 做什麼 |
 |---|---|
 | `deck.js` | 抽籤袋 `W.bag W.peek`；網址 `?fix=名字:東西` 可以固定 |
-| `gen.js` | 每一次的路都不同：`W.GP[地方]`、六種排法；橋的敵人 `c.bk = W.bkPick ? W.bkPick() : 'titan'`（⏳ 現在永遠是雷電石巨神 ➜ 做好別的反派要寫 `W.bkPick`）|
+| `gen.js` | 每一次的路都不同：`W.GP[地方]`、六種排法；橋的敵人 `c.bk = W.bkPick()`（抽籤 `bk`：石巨神、機械魔狼、暴龍、蠻牛）|
+| `run.js run2.js run3.js run4.js` | **奇幻地方的 9 種新玩法**（2026-12-26，老師訊息 62、64、66）：`race` 跟機械魔狼賽跑、`gear` 時鐘巨輪從後面滾來、`herd` 獸群狂奔、`ball` 變成光球、`drg` 光龍載著走、`beat` 1‧2‧3 節拍方塊、`maze` 頭頂迷宮、`shadow` 影子世界、`hunt` 聽英文找星星。怎麼加新的看下面「奇幻地方加新玩法」 |
+| `treasure.js` | 出發以前選一樣寶物（8 種能力，圖 `tr/` ＝ 老師畫的，切圖程式 `tools/tre_up.py tools/tre_cut.py`）；連續答對 ➜ GOOD! GREAT! SUPER! WONDERFUL! 疊上去（點錯從頭來，天上只算不演）。`?tr=0` 不選、`?tr=star,egg,lamp` 指定三樣、`?trl=star` 神燈一定出這一樣；`man=1`（量測、拍照）預設不選。**一定要最後載入** |
+| `beast.js`、`bosses.js` | 老師的機械魔狼、暴龍、蠻牛（側面圖切成零件會動）；`W.beastPose W.beastDraw W.beastC`；橋上的怪獸 `W.BK.wolf…`、擂台對手 `W.FOE.wolf…` |
+| `wa/`、`rm/` | 新玩法的英文語音（READY? GO! GREAT!、數字、房間句子、寶物名字）；房間照片（從 `g4sent/ph/` 切的）|
 | `wonder.js`、`life.js`、`mech.js`、`mount.js`、`gun.js` | 突然出現的驚奇 `W.SUP[名字] = [大字, 幾秒, 開始, 每一格, 結束]`；`?sup=名字` 直接看。變身機甲、騎夥伴、星砲 |
 | `vault.js`、`trip.js` | 點錯 ➜ 地宮（冷色）➜ 答對 ➜ 交通工具 ➜ 時光隧道 ➜ 下一個地方 |
-| `sky.js sky2.js skyc.js` | 奇幻的地方 21 個（老師的畫切成三層）、4 種玩法 |
+| `sky.js sky2.js skyc.js` | 奇幻的地方 21 個（老師的畫切成三層）、天上飛的 4 種玩法 fly dive star eat |
 | `ride.js ride2.js` | 21 種交通工具 `W.RD` |
 | `quest.js`、`ult.js ult2.js`、`gear.js`、`fx.js`、`pet.js` | 打石巨神、五種大招、六把武器＋翅膀＋寶箱、特效圖、四隻夥伴 |
 | `nm.js`、`energy.js`、`wname.js`、`power.js` | 大招的英文名字和題目、⚡ 能量、接進 World One、接進打怪獸 |
@@ -64,6 +68,12 @@
 - `ui.js` 的樣式都有 `.w1ui ` 前綴，短的 class 名字會撞到（`pad ct cp sl sc fl hint rk rw nmx tp` 都用掉了）➜ 新的遊戲用自己的開頭（`rd… hw… pd… nm…`），先跑 `listen/2026-12-26_RAID/_tools/clash.js`；後插入的樣式會贏。
 - `vs/a3/eng.js` 的畫布要 `stencilBuffer`（24 位元遠近），不然主角在遠處會粗糙。
 - 一個方法常被好幾個檔一層一層包住（`P.ult P.ask P.step P.full P.wrong…`）➜ 加新的參數每一層都要傳下去。
+- **奇幻地方的 `z`（`g.sky`）這些名字已經用掉，蓋掉會壞**：`L`（畫的資料）、`sx sy`（畫的位移；蓋掉 ＝ 整張背景變灰）、`s v vt bx pan cz cx cy kf fx fy q t ph D Dt`。主角 `g.p.d` 裡的 `a b c` 也不可以用。
+- 鏡頭只有在畫的時候才會更新 ➜ 程式要算螢幕位置以前先 `W.RN.camUp(g)`；震動也只有畫的時候才會變小。
+- `W.spr` 在 World One 要自己每一格叫 `W.sprUp(g.e, dt)`。左右翻面（座標乘 －1）的材質一定要 `side: T.DoubleSide`，不然會看到背面（背景變灰就是這樣來的，2026-12-26 修好）。
+- 影子世界：`W.sh.w1Sd ＝ [圈的中心 x, y（像素，左下角 0）, 半徑（0 ＝ 沒開）, 圈外多黑]`、`w1Se ＝ [影子顏色, 圈裡多黑]`；在影子裡要照樣發光的東西 ➜ `W.toon／W.propMat` 加 `ns: 1`；離開一定要關掉（`z.stopSh()`）。
+- 晚上整個畫面變暗：會自己發光的東西要乘回去（`treasure.js` 的 `nightK`）。
+- `W.wd(字)` 用 `<i>` 標不發音的灰色字母 ➜ 自己的 CSS 不可以把 `i` 拿來當中文（用 `<em>`）。
 - 上限：一個畫面最多畫 150 次；環境 38 萬個三角形，變身、騎夥伴、出招那一瞬間 48 萬。
 - iOS 14 看得懂的寫法：不用 `?. ?? ||= .at()`、lookbehind、`inset`、`aspect-ratio`、`:has()`、`backdrop-filter`、emoji 14 以後的字。
 
@@ -100,11 +110,31 @@
 | 圖片放大 | Real-ESRGAN（BSD-3）|
 | 石頭、草的照片材質 | Poly Haven（CC0）|
 
+## 奇幻地方加新玩法（照 `run2.js` 的寫法）
+`W.SKYM.名字 = { n, back:1 從背後看, foot:1 腳踏路上（點一下＝跳）, drag:1 手指左右滑, tapAt(g,z,x,y) 點哪裡自己處理（`tapAll:1` ＝ 出題的時候也算）, go(g,z), out(g,z,dt,t,w) 離開時, end(g,z) 收乾淨 }` ➜ 放進去就會自動抽到；`?fix=sm:名字` 固定看。
+1. 流程 `z.ph`：'i' 開場 ➜ 'f' 自由玩幾秒 ➜ 'q' 出題（`W.SKYH.ask(g,z,{…})`，字的位置用 `s.scr`、`s.grid` 或 `s.pos`）➜ 自己的結尾（大字 `W.RN.big(g,'GREAT!')`）➜ `g.skyOut()`。
+2. 前兩次玩要有提示：`W.RN.hint(g,'代號','一句話',up)`。想答案的時候不震、鏡頭不動、特效不蓋字。
+3. 點錯 ➜ 掉進地宮 ➜ 同一句重排 ➜ 直接回到路上（不會回到剛剛那個玩法，這是原本的設計）。
+4. 量測 `ONLY=run RUN=名字`（從頭玩到降落、點錯、第二次）；`hunt` 有自己的一段。拍照 `listen/2026-12-25_W1/_tools/wo.js`（`~條件` ＝ 走到條件成立、`solve` ＝ 整句點對）。
+
+## 老師的圖用在哪裡（訊息 52 的 61 張；原圖不進 repo）
+| 圖 | 用在 |
+|---|---|
+| p21 p22 p24 p25 p27 p29 p31 p32 p34 p36 p38 p40 p42 p44 p46 p47 | 擂台 16 個風景 `ft/st01～16` |
+| p03 p05 p07 p08 p20 神劍、p01 水馬、p33 p35 p37 時鐘指針、p39 p41 銀河、p23 p26 p28 p30 火焰星、p43 p45 光環 | 大招（`super.js`）|
+| p10 p12 p14 p15 p17 p19 p56 魔法陣、p11 p13 p16 p18 p55 p57 p59 p61 打中的效果 | `ft/cir`、`ft/brs`、全班打怪獸的光 |
+| p48 六種爆發 | 打贏的時候 |
+| p02 p04 p06 p09 p52 三種黑紅機器人 | 個人打怪獸對手、全班打怪獸的小怪 |
+| **p58 p60 寶物** | 出發前選寶物 `tr/`（p51 p53 p54 是同樣八種、沒有發光的樣子，還沒用）|
+| p49 戰機、p50 步槍＋大砲 | 還沒用 |
+
+反派資料夾：`lord2` 黑甲霸主、`titan` 石巨神、`wolf rex bull` 機械動物、`mech` 大招圖 ＝ 用了；`lord1 lord3 mage dragon levi ship minion arms` ＝ 還沒做。
+
 ## 量測
 | 網頁 | 指令（`VP=0～3` ＝ 四種螢幕；`ONLY=` 一次跑幾項，三個同時跑約 1 分鐘）|
 |---|---|
-| World One | `node listen/2026-12-25_W1/_verify.js`；`ONLY=touch,sky,ride,life,mech,pet,name,how,up,end,gen,bot` |
-| 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,name,power,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk` 選一個對手 |
+| World One | `node listen/2026-12-25_W1/_verify.js`；`ONLY=touch,sky,run,tre,ride,life,mech,pet,name,how,up,end,gen,bot`；`RUN=race,hunt` 只量這幾種新玩法、`NOW=1` 不量點錯；`BK=wolf` 指定橋上的怪獸；`tre` ＝ 選寶物＋連續答對 |
+| 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,name,power,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull` 選一個對手 |
 | 全班打怪獸 | `node listen/2026-12-26_RAID/_verify.js`；`ONLY=code,core,how,big,play,long,pad,flow,try` |
 | 環境 | `node world1/tools/verify_env.js` |
 拍照、拍影片的小工具在每個網頁的 `_tools/`（`rs.js` 大螢幕、`pad.js` 平板、`try.js` 試玩頁、`shot2.js` 個人、`wo.js` World One、`film.js` 影片）。
