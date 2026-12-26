@@ -1,11 +1,11 @@
 /* 打怪獸（個人）量測：node listen/2026-12-26_FT/_verify.js
-   VP=0～3（1024x768、820x1180、1180x820、1920x1080；沒寫 ＝ 全部）；ONLY=cover,how,fit,touch,moves,ults,name,power,stages,bot,code（沒寫 ＝ 全部；name ＝ 大招名字的動畫和題目，power ＝ ⚡ 能量）；FOE=lord2,mecha,bld,eye,tnk 選一個對手（moves、ults、power 用）；G=3|4；SHOT=資料夾 ＝ 失敗的拍下來
+   VP=0～3（1024x768、820x1180、1180x820、1920x1080；沒寫 ＝ 全部）；ONLY=cover,how,fit,touch,moves,ults,name,power,stages,bot,code（沒寫 ＝ 全部；name ＝ 大招名字的動畫和題目，power ＝ ⚡ 能量）；FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull 選一個對手（moves、ults、power 用）；G=3|4；SHOT=資料夾 ＝ 失敗的拍下來
    🔒 老師的規則：想答案的時候畫面不震、招式不蓋字；第一次一定看怎麼玩；點錯扣 1 格血；沒有「遊戲結束」；錯的句子聽兩次才解鎖 */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..');
 let chromium; try { chromium = require('playwright').chromium; } catch (e) { chromium = require('/opt/node22/lib/node_modules/playwright').chromium; }
 const VPS = [[1024, 768], [820, 1180], [1180, 820], [1920, 1080]], only = (process.env.ONLY || '').split(',').filter(Boolean), on = k => !only.length || only.includes(k), vps = process.env.VP ? process.env.VP.split(',').map(Number) : [0, 1, 2, 3];
 let N = 0; const F = []; const ok = (c, m) => { N++; if (!c && !F.includes(m)) { F.push(m); console.log('✖ ' + m); } };
-const T0 = Date.now(), JS = ['stage', 'duel', 'foes', 'super', 'moves', 'bout', 'gear', 'hero', 'rig', 'fx', 'pet', 'end', 'how', 'nm', 'power', 'play', 'ui', 'crowd', 'foe2d', 'energy'], FOE = process.env.FOE || 'lord2';
+const T0 = Date.now(), JS = ['stage', 'duel', 'foes', 'super', 'moves', 'bout', 'gear', 'hero', 'rig', 'fx', 'pet', 'end', 'how', 'nm', 'power', 'play', 'ui', 'crowd', 'foe2d', 'beast', 'energy'], FOE = process.env.FOE || 'lord2';
 
 (async () => {
   /* ===== 檔案：iOS 14 看得懂的寫法、語音都在 ===== */
