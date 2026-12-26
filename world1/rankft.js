@@ -56,9 +56,9 @@
 
   /* ===== 接進打怪獸 ===== */
   W.rkNew = function (D) { css(); D.rkN = ''; if (D.tz) aura(D, 0); D.tz = { st: 0, t: 0, n: 0, sp: null, had: 0 }; D.x2 = 0; if (D._rkU) RK.drop(D); RK.zero(D); D.H.en.classList.remove('dbl', 'low'); gear(D); };
-  var FR = P.fresh; P.fresh = function () { var D = this, keep = D.rkKeep; D.rkKeep = 0; D.rk0 = keep ? RK.tot(D) : 0; if (!keep) D.rkW = ''; FR.call(D); W.rkNew(D); if (!D.H.en.querySelector('.x2')) { var x = document.createElement('em'); x.className = 'x2'; x.textContent = '✖2'; D.H.en.appendChild(x); } };
+  var FR = P.fresh; P.fresh = function () { var D = this, keep = D.rkKeep; D.rkKeep = 0; D.rk0 = keep ? RK.tot(D) : 0; if (!keep) D.rkW = ''; FR.call(D); W.rkNew(D); };
   var GA = P.gain; P.gain = function (from, sec, s1, s2) { var D = this, n = GA.call(D, from, sec, s1, s2); if (D.x2 && !D._how) { D.en = Math.min(100, D.en + n); D.pt += n; if (!from) { D.enV = D.en; D.ptV = D.pt; } EN.pop(D, '+' + 2 * n); } return n; };
-  var IT = P.intro; P.intro = function (ns, q) { var D = this; D.x2 = D.o.max > 1 && D.round >= D.o.max && !D._how ? 1 : 0; D.H.en && D.H.en.classList.toggle('dbl', !!D.x2); if (D.tz) { D.tz.st = 0; D.tz.t = 0; aura(D, 0); } return IT.call(D, ns, q); };
+  var IT = P.intro; P.intro = function (ns, q) { var D = this; D.x2 = D.o.max > 1 && D.round >= D.o.max && !D._how ? 1 : 0; if (D.H.en) { if (D.x2 && !D.H.en.querySelector('.x2')) { var x = document.createElement('em'); x.className = 'x2'; x.textContent = '✖2'; D.H.en.appendChild(x); } D.H.en.classList.toggle('dbl', !!D.x2); } if (D.tz) { D.tz.st = 0; D.tz.t = 0; aura(D, 0); } return IT.call(D, ns, q); };
 
   /* ===== 升階 ===== 主角站在中間，光柱、勳章、名字；身上馬上多一樣東西。做完 ➜ cb；不用升 ➜ 回 0 */
   var NW = { 1: 'vly', 2: 'wpn', 3: 'fly', 4: 'pet', 5: 'brk' };
