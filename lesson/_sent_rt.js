@@ -38,12 +38,13 @@ function sents(row){var out=[],c={w:[],p:''};wds(row).forEach(function(w){if(!is
 function paint(row,full){if(row.classList.contains('kk'))return row;row.classList.add('kk');sents(row).forEach(function(s){var q=s.p==='?';
     s.w.forEach(function(w,i){var k=kw(w),h=/(?:^| )h-(\w+)/.exec(w.className),c='';
       if(q&&i===0)c='q';else if(k==='your')c='pink';else if(k==='my')c='gold';else if(h)c=h[1];else if(beC(w)||/^(the|a|an)$/.test(k))c='f';else if(full)c=/^(in|have)$/.test(k)?'v':'c';
-      if(c)w.classList.add('k-'+c)});
+      if(c)w.classList.add('k-'+c);if(q&&i===0&&/^where/.test(k))w.classList.add('xwh')});
     if(s.pw&&(q||full))s.pw.classList.add(q?'k-q':'k-c')});redv(row);
   wds(row).forEach(function(w,i,L){if(i&&isP(w))L[i-1].classList.add('bp')});return row}
 /* 提示裡的〔you〕＝ 小方塊，顏色跟句子裡的字一樣 */
+/* 老師 2026-12-26 訊息 73：Where、mom、? 的底色太接近 ➜ Where（在哪裡）＝ 綠、mom ＝ 淡紅、? ＝ 亮黃（每一頁的問號都一樣）；「嗎」和 Are、Do 照舊橘色 */
 function tip(t){return esc(nogap(t)).replace(/\[([^\]]+)\]/g,function(m,w){var k=w.toLowerCase().replace(/[’']/g,''),c='';
-  if(w==='空一格')c='us';else if(w==='i'||w==='’')c='ur';else if(w==='?'||/^(Are|Do|Where|Is)$/.test(w))c='uq';else if(k==='i'||k==='my')c='u1';else if(k==='you'||k==='your')c='u2';else if(/^(he|dad|father|brother|grandpa)$/.test(k))c='u3';else if(/^(she|mom|mother|sister|grandma)$/.test(k))c='u4';else if(k==='it')c='u5';
+  if(w==='空一格')c='us';else if(w==='i'||w==='’')c='ur';else if(/^Where/.test(w))c='uq xwh';else if(w==='?')c='uq xqm';else if(/^(Are|Do|Is)$/.test(w))c='uq';else if(k==='i'||k==='my')c='u1';else if(k==='you'||k==='your')c='u2';else if(/^(he|dad|father|brother|grandpa)$/.test(k))c='u3';else if(/^(she|mom|mother|sister|grandma)$/.test(k))c='u4';else if(k==='it')c='u5';
   else if(/^(am|is|are|m|s|re|the|a)$/.test(k))c='uf';else if(k==='in'||k==='have')c='uv';return '<u'+(c?' class="'+c+'"':'')+'>'+redH(w)+'</u>'})}
 /* 這個字的第一個字母包起來（大寫的提示、變大寫變小寫用） */
 function c1of(w){var b=w.querySelector('.gp b');if(!b)return null;var x=b.querySelector('.c1');if(x)return x;var t=b.textContent;b.innerHTML='<span class="c1">'+esc(t.charAt(0))+'</span>'+esc(t.slice(1));return b.querySelector('.c1')}
@@ -73,7 +74,7 @@ function burst(e){if(quick()||!e)return;var r=QR(e),x=r.left+r.width/2,y=r.top+r
   if(c.animate)c.animate([{transform:'scale(.35)',opacity:1},{transform:'scale(1.25)',opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'});gone(c,540);
   for(var i=0;i<10;i++){var a=i/10*6.283+.3,s=11+i%3*4,o=el('i','fxd'),d=R*(1+i%3*.28);o.style.cssText='left:'+(x-s/2)+'px;top:'+(y-s/2)+'px;width:'+s+'px;height:'+s+'px';$('#ani').appendChild(o);if(o.animate)o.animate([{transform:'none',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(.3)',opacity:0}],{duration:560,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'});gone(o,580)}}
 /* ══ 中文塊 ══ x ＝ [中文, 顏色, 不用寫的說明]；最後的 ？ ＝ 橘色，跟「嗎」和英文的 ? 同一個顏色 */
-function zts(zt){var b=el('div','sz');zt.forEach(function(x){var pu=/^[。？！]$/.test(x[0]),c=x[0]==='？'?'q':x[1],s=el('span','szt'+(c?' c-'+c:'')+(pu?' pp':''));s.innerHTML='<b>'+esc(x[0])+'</b><i>'+esc(x[2]||'不用寫')+'</i>';b.appendChild(s)});requestAnimationFrame(function(){szFit(b)});return b}
+function zts(zt){var b=el('div','sz'),wh=zt.some(function(x){return /哪裡/.test(x[0])});zt.forEach(function(x){var pu=/^[。？！]$/.test(x[0]),c=x[0]==='？'?'q':x[1],s=el('span','szt'+(c?' c-'+c:'')+(pu?' pp':'')+(wh&&c==='q'&&!pu?' xwh':''));s.innerHTML='<b>'+esc(x[0])+'</b><i>'+esc(x[2]||'不用寫')+'</i>';b.appendChild(s)});requestAnimationFrame(function(){szFit(b)});return b}
 /* 很長的一句（直的平板）：最後的問號放大的時候不可以跑出畫面 ➜ 整行縮小一點點 */
 function szFit(b){var z=b.lastElementChild;if(!z||!b.offsetWidth)return;var a=QR(b.firstElementChild),r=QR(z),W=r.right-a.left,k=(innerWidth-5-(a.left+r.right)/2)/(W/2+.56*r.width);k=Math.max(.7,Math.min(1,k));if(k<1)b.style.setProperty('--szk',k.toFixed(3));var c=(a.left+r.right)/2+(W/2-r.width/2)*k;b.style.setProperty('--gpk',Math.max(1.2,Math.min(1.75,(innerWidth-6-(c-r.width*k/2))/(r.width*k))).toFixed(3))}
 function zlast(Z){var c=Z.lastChild;return c?c.querySelector('b'):null}
