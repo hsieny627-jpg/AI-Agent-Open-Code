@@ -170,6 +170,6 @@
     me.sel = sel; me.up(.0001); var last = 0; me.raf = function (t) { if (D._rk !== me || D.dead) return; requestAnimationFrame(me.raf); var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t; me.up(dt); e.render(); }; if (!W.manual) requestAnimationFrame(me.raf); return me;
   }
 
-  var RK = W.RK = { L: L, N: N, of: of, tot: tot, badge: badge, url: url, hud: hud, draw: draw, zero: zero, up: up, promo: promo, drop: dropU, can: can, css: css, stats: stats, IC: IC, en: nameE, LV: LV, open: open };
+  var RK = W.RK = { L: L, N: N, of: of, tot: tot, badge: badge, url: url, hud: hud, draw: draw, zero: zero, up: up, promo: promo, drop: dropU, can: can, css: css, stats: stats, IC: IC, en: nameE, LV: LV, open: open, sky: drop };
   L.forEach(function (q, i) { var im = new Image(); im.src = url(i); });
 })();
