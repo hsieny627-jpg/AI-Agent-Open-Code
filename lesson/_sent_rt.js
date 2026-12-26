@@ -213,9 +213,9 @@ KIND.cards=function(c,cd,steps,twice){var G=el('div','cds'+(c.sm?' sm':'')),pt=i
 KIND.qa=function(c,cd,steps,twice){var H=el('div','shl'),box=el('div','qar qarw'+(c.fam?' fm2':''));cd.appendChild(box);cd.appendChild(H);
   var X=c.rows.map(function(r){var rw=el('div','rw'),r0=paint(rowEl(r));rw.innerHTML='<span class="sp '+r.sp+'">'+r.sp+'</span>';rw.appendChild(r0);box.appendChild(rw);return {rw:rw,r:r0,d:r}});
   X.forEach(function(x){fitRow(x.r,innerWidth-150)});lftFit(box);
-  var ZQ=null;if(c.zq){ZQ=el('div','qazq',esc(nogap(c.zq)));cd.insertBefore(ZQ,box)}
+  var ZQ=null,ZR=(c.z||'')+' 很 嗎 在 哪裡 不是 沒有 是的 '+c.rows.map(function(r){return r.t.map(function(t){return zn(t.z||'')}).join(' ')}).join(' ');if(c.zq){ZQ=el('div','qazq');zkFill(ZQ,cutZ(c.zq,ZR),1);ZQ._rw=X[c.blank].rw;cd.insertBefore(ZQ,box)}
   function part(bl,cl,zq,rv){var B=X[bl],O=X[1-bl],bw=wds(B.r),ow=wds(O.r);
-    steps.push(function(n){H.classList.remove('on');if(rv){/* 反過來：另外一句變成空的 */if(ZQ){ZQ.classList.remove('in')}bw.forEach(function(w){w.classList.remove('in');w.classList.add('gap')});T(function(){if(ZQ){ZQ.textContent=nogap(zq);ZQ.classList.add('in')}T(n,900)},450);return}if(ZQ)ZQ.classList.add('in');T(n,ZQ?900:0)});
+    steps.push(function(n){H.classList.remove('on');if(rv){/* 反過來：另外一句變成空的 */if(ZQ){ZQ.classList.remove('in')}bw.forEach(function(w){w.classList.remove('in');w.classList.add('gap')});T(function(){if(ZQ){zkFill(ZQ,cutZ(zq,ZR),1);ZQ._rw=X[bl].rw;ZQ.classList.add('in')}T(n,900)},450);return}if(ZQ)ZQ.classList.add('in');T(n,ZQ?900:0)});
     if(!rv)steps.push(function(n){X.forEach(function(x){x.rw.querySelector('.sp').classList.add('in')});bw.forEach(function(w){w.classList.add('gap')});popAll(ow,200,n)});
     steps.push(function(n){readRow(O.d.en,O.d.v,wordsOf(O.r),function(){T(n,350)})});
     cl.forEach(function(k){steps.push(function(n){ow.forEach(function(w){w.classList.remove('lit')});(k.g||[]).forEach(function(i){ow[i].classList.add('lit');hit(ow[i])});H.innerHTML=tip(k.t);H.classList.add('on');
@@ -342,7 +342,7 @@ function lft2(box){var rs=arr(box.children),z=1;rs.forEach(function(r){z=Math.mi
 /* 每一種頁：畫好以後，下面放按鈕 */
 Object.keys(KIND).forEach(function(k){var F=KIND[k];KIND[k]=function(c,cd,steps,twice){F(c,cd,steps,twice);bar(cd,k)}});
 /* 換頁：〔標點提示〕變回關（老師：每一頁預設沒有）；同一頁按〔再一次〕不會關 */
-var SC0=scene;scene=function(n,fast){if(n!==S.pn){S.pt=0;S.pn=n}S.zp=null;S.lk=null;S.lay=null;S.gl=null;fxClear();SC0(n,fast);if(S.lay)S.lay()};
+var SC0=scene;scene=function(n,fast){if(n!==S.pn){S.pt=0;S.pn=n}S.zp=null;S.lk=null;S.lay=null;S.gl=null;fxClear();tapOff();SC0(n,fast);dress($('#card'));if(S.lay)S.lay()};
 var SH0=show;show=function(id){if(id!=='ani'){S.pt=0;S.pn=-1;fxClear();if(S.qk)qkSet(0)}SH0(id)};
 /* ══〔⏩ 快速複習〕══ 大廳一顆（從第 1 個重點開始）、每一頁下面一顆（從這一頁開始）；再按一次 ＝ 回到平常的速度 */
 function qkDraw(){var b=$('#cQk');if(!b)return;b.classList.toggle('on',!!S.qk);b.textContent=S.qk?'⏹ 停止快速複習':'⏩ 快速複習'}
@@ -381,6 +381,63 @@ S.credit=function(k){var r=(G.rec||[])[k];return !r?0:r[0]?1:String(r[r.length-1
 var END0=end;end=function(){END0();try{var c=[[0,0],[0,0],[0,0],[0,0]];G.Q.forEach(function(x,k){if(!(G.rec||[])[k])return;var s=SK[x[0]];c[s][1]++;c[s][0]+=S.credit(k)});[].forEach.call(document.querySelectorAll('#end .r4'),function(e){e.parentNode.removeChild(e)});
   var h=el('div','r4',SKN.map(function(x,i){var n=c[i][1],v=Math.round(c[i][0]*10)/10,p=n?c[i][0]/n:0;return n?'<div class="'+(p>=.9?'hi':p>=.7?'mid':'lo')+'"><b>'+x[0]+' '+x[1]+'</b><u>'+v+' / '+n+'</u><s><i data-p="'+Math.round(p*100)+'"></i></s><em>'+(p>=.9?'太強了！':p>=.7?'很棒！':'再練一次')+'</em></div>':''}).join(''));$('#res').insertAdjacentElement('afterend',h);h.style.gridTemplateColumns='repeat('+h.children.length+',minmax(0,1fr))';setTimeout(function(){[].forEach.call(h.querySelectorAll('s i'),function(e){e.style.width=e.getAttribute('data-p')+'%'})},30)}catch(e){}};
 /* 說的題：答完可以聽自己說的，跟正確的比一比 */
-var FS1=fbShow;fbShow=function(ok,my){FS1(ok,my);if(G.q&&G.q.spk&&RCD&&window.REC){var w=$('#fbi .fbrp');if(w){var b=el('button','fbgo mys','🎧 聽我說的');b.style.background='#2F6FE0';b.style.color='#fff';b.onclick=function(){hush();try{var a=new Audio(REC.wav(RCD));a.play().catch(function(){})}catch(e){}};w.appendChild(b)}}};
+var FS1=fbShow;fbShow=function(ok,my){FS1(ok,my);tapOff();dress($('#fbi'));if(G.q&&G.q.spk&&RCD&&window.REC){var w=$('#fbi .fbrp');if(w){var b=el('button','fbgo mys','🎧 聽我說的');b.style.background='#2F6FE0';b.style.color='#fff';b.onclick=function(){hush();try{var a=new Audio(REC.wav(RCD));a.play().catch(function(){})}catch(e){}};w.appendChild(b)}}};
 var NX2=next;next=function(){var s=skOf(G.k+1),p=skOf(G.k);if(s>=0&&s!==p&&!(G.rn>1)&&!window.__L34FAST&&!window.__SK4OFF){clearInterval(TMR);hush();var me=G,k=G.k;stage(s,function(){if(G===me&&G.k===k){NX2();S.after()}});return}NX2();S.after()};
+/* ══ 點任何一個英文字、任何一個中文 ➜ 英文字和它的中文「一起」稍微放大、發光，唸英文（中文不唸）══ 老師 2026-12-26 訊息 68 第 4 點
+   動畫每一頁、25 題的答錯頁都有。中文 ＝ 字下面的、上面的中文塊（.szt）、整句中文（.az .qazq 拆成一個詞一個詞 .zk）、照片上的字（.rmz）、單字卡的大字（.cch）
+   「嗎」➜ 最前面的 Are／Do ＋ 最後面的 ?；「很」➜ 英文不用寫（只亮自己、不唸）；I’m 是兩塊（I ＝ 我、’m ＝ 是）➜ 點哪一塊亮哪一塊，唸整個 I’m
+   〔🔍〕照舊 ＝ 發音秒懂頁；點標點、空白照舊 ＝ 唸整句；題目頁（還沒答）不做，才不會洩漏答案 */
+var ALI={'壯':'強壯','哪裡':'在哪裡','在':'在哪裡'},KEEPD={'我的':1,'你的':1,'他的':1,'她的':1,'它的':1,'是的':1};
+function zn(s){s=String(s||'').replace(/[\s，。？！、；：（）()…「」]/g,'');return KEEPD[s]||s.length<2?s:s.replace(/的$/,'')}
+function zhOf(w){var z=w.querySelector('.zh');return z?z.textContent:''}
+function units(root){var U=[];arr(root.querySelectorAll('.row')).forEach(function(r){if(!r.offsetWidth)return;sents(r).forEach(function(s){U.push(s)})});return U}
+/* 這個中文 ＝ 這一句的哪幾個英文字；k ＝ 這一段裡第幾次出現 */
+function inUnit(z,u,k,one){var t=zn(z),W=u.w,m,i,j;if(!t)return [];if(t==='嗎')return u.p==='?'&&W.length?[W[0],u.pw]:[];
+  m=W.filter(function(w){return zn(zhOf(w))===t});if(m.length>1&&k!=null&&!one)m=[m[Math.min(k,m.length-1)]];if(m.length)return m;
+  if(ALI[t]){m=W.filter(function(w){return zn(zhOf(w))===ALI[t]});if(m.length)return m}
+  /* 不是 ＝ 不＋是、我是 ＝ 我＋是：兩個英文字合起來（在英文裡一定相鄰）*/
+  for(i=0;i<W.length-1;i++){var a=zhOf(W[i]).replace(/\s/g,''),b=zhOf(W[i+1]).replace(/\s/g,''),x=String(z).replace(/\s/g,'');if(a+b===x||b+a===x)return [W[i],W[i+1]]}
+  return one?W.slice():[]}
+function segs(e){var n=0;arr(e.querySelectorAll('.zk,.ek')).forEach(function(x){n=Math.max(n,+x.getAttribute('data-s')+1)});return n}
+function mateZ(x,root){var U=units((x.parentNode&&x.parentNode._rw)||root),c=x.classList,z,out=[],e;if(c.contains('ek')||x.nodeName==='U'||(x.parentNode&&x.parentNode.classList&&x.parentNode.classList.contains('cap'))){var q=(/[A-Za-z][A-Za-z’' ]*/.exec(x.textContent)||[''])[0].trim().toLowerCase().replace(/'/g,'’');U.forEach(function(u){u.w.forEach(function(w){if(wsay(w).toLowerCase()===q||String(w.getAttribute('data-w')).toLowerCase()===q)out.push(w)})});return out}
+  if(c.contains('szt')){z=x.querySelector('b').textContent;U.forEach(function(u){out=out.concat(inUnit(z,u,0))});return out}
+  if(c.contains('cch')){z=(x.firstChild&&x.firstChild.nodeValue)||x.textContent;e=x.parentNode.querySelector('.row');return e?inUnit(z,sents(e)[0],0):[]}
+  if(c.contains('rmz')){U.forEach(function(u){out=out.concat(inUnit(x.textContent,u,0,1))});return out}
+  z=x.getAttribute('data-z');e=x.parentNode;var n=segs(e),s=+x.getAttribute('data-s'),k=+x.getAttribute('data-k'),one=arr(e.querySelectorAll('.zk')).filter(function(y){return y.getAttribute('data-s')===String(s)}).length===1,r=n&&U.length%n===0?U.length/n:0;
+  if(r===1||r===2)for(var i=0;i<r;i++)out=out.concat(inUnit(z,U[s*r+i],k,one));
+  if(!out.length)U.forEach(function(u){out=out.concat(inUnit(z,u,null))});return out}
+function wsay(w){var k=w.getAttribute('data-w')||'',n=w.nextElementSibling,p=w.previousElementSibling;if(/^[’']/.test(k))return (p?p.getAttribute('data-w'):'')+k;if(n&&n.classList.contains('ct'))return k+n.getAttribute('data-w');return k}
+function toks(root){return arr(root.querySelectorAll('.zk,.szt,.cch,.rmz')).filter(function(x){return x.offsetWidth})}
+/* 整句中文拆成一個詞一個詞（看起來一模一樣）；t ＝ 詞和詞空一格的原文 */
+/* 沒有空格的整句（練習題的中文）➜ 用同一頁空好格的中文當字典，一個詞一個詞切開 */
+function cutZ(t,ref){var V=(String(ref).match(/[\u4e00-\u9fff]+/g)||[]).filter(function(x,i,L){return L.indexOf(x)===i}).sort(function(a,b){return b.length-a.length});return String(t).replace(/[\u4e00-\u9fff]+/g,function(m){var o=[],i=0,v;while(i<m.length){v=V.filter(function(x){return m.substr(i,x.length)===x})[0]||m.charAt(i);o.push(v);i+=v.length}return o.join(' ')})}
+function zkFill(e,t,tight){var h='',s=0,has=0,cnt={},L=String(t).match(/[\u4e00-\u9fff]+|[A-Za-z][A-Za-z’']*|\s+|[^\s\u4e00-\u9fffA-Za-z]+/g)||[];L.forEach(function(x,i){if(/^\s/.test(x)){h+=tight&&!/[A-Za-z]/.test((L[i-1]||'')+(L[i+1]||''))?'':' ';return}
+    if(/^[\u4e00-\u9fff]/.test(x)){var k=s+x;cnt[k]=cnt[k]==null?0:cnt[k]+1;has=1;h+='<span class="zk" data-z="'+x+'" data-s="'+s+'" data-k="'+cnt[k]+'">'+x+'</span>';return}
+    if(/^[A-Za-z]/.test(x)){has=1;h+='<span class="ek" data-s="'+s+'">'+esc(x)+'</span>';return}
+    h+=esc(x);if(has&&/[。？！⇄、／]/.test(x)){s++;has=0}});e.innerHTML=h;e._t=t}
+/* 說明文字裡的英文字（💡、標題）也點得到 */
+function ekFill(e){if(!e||e._ek)return;e._ek=1;var w=document.createTreeWalker(e,4,null,false),L=[],n;while(n=w.nextNode())L.push(n);L.forEach(function(t){if(!/[A-Za-z]/.test(t.nodeValue)||t.parentNode.closest('u,button,.ek'))return;var x=document.createElement('span');x.innerHTML=esc(t.nodeValue).replace(/[A-Za-z][A-Za-z’]*/g,function(m){return m==='s'||m==='m'||!(window.L3AUD||{})[akey(m)]?m:'<span class="ek" data-s="0">'+m+'</span>'});while(x.firstChild)t.parentNode.insertBefore(x.firstChild,t);t.parentNode.removeChild(t)})}
+function dress(root){arr(root.querySelectorAll('.az')).forEach(function(a){if(a.textContent&&a._t!==a.textContent&&!a.querySelector('.zk'))zkFill(a,a.textContent)});arr(root.querySelectorAll('.an,.ah')).forEach(ekFill)}
+var TG=[],TGt=0;
+function tapOff(){clearTimeout(TGt);TG.forEach(function(x){x.classList.remove('tapg')});TG=[]}
+function tapOn(L){tapOff();L.forEach(function(x){if(x&&TG.indexOf(x)<0){TG.push(x);x.classList.add('tapg')}})}
+/* 亮：英文字母那一塊、它下面的中文、其他地方同一個意思的中文 */
+function litOf(W,Z,root){var L=[];W.forEach(function(w){L.push(w.querySelector('.lt'));if(!isP(w)||zhOf(w))L.push(w.querySelector('.zh'))});toks(root).forEach(function(t){if(Z.indexOf(t)<0&&mateZ(t,root).some(function(w){return W.indexOf(w)>=0}))Z.push(t)});Z.forEach(function(t){L.push(t.classList.contains('szt')?t.querySelector('b'):t)});return L}
+function tapWord(W,Z,root,quiet){var L=litOf(W,Z,root),t0=Date.now(),i=0,V=[],G0=[];
+  /* 同一句裡連在一起的字（我是 ➜ I am）有整段的錄音就唸整段；同一個字在兩句裡（I、I’m）只唸第一句的 */
+  W.forEach(function(w){if(isP(w))return;var g=G0[G0.length-1];if(!g||g.r!==w.parentNode)G0.push(g={r:w.parentNode,t:[]});var s=wsay(w);if(g.t.indexOf(s)<0)g.t.push(s)});
+  G0.forEach(function(g){var j=g.t.join(' ');(g.t.length>1&&(window.L3AUD||{})[akey(j)]?[j]:g.t).forEach(function(s){var a=akey(s);if(!V.some(function(v){v=akey(v);return v===a||(g.t.length===1&&a.replace(/['’].*$/,'')===v)}))V.push(s)})});tapOn(L);
+  if(quiet||!V.length){TGt=setTimeout(tapOff,1500);return V}
+  hush();(function nx(){if(i>=V.length){TGt=setTimeout(tapOff,Math.max(250,1150-(Date.now()-t0)));return}say(V[i++],'',nx)})();return V}
+S.tap={mateZ:mateZ,toks:toks,units:units,litOf:litOf,wsay:wsay,dress:dress,tapOff:tapOff};
+window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest||t.closest('button,#wpop,.slots,.opts,input,textarea'))return;var root=t.closest('#ani #card'),fb=root?null:t.closest('#fbi');root=root||fb;if(!root)return;
+  var w=t.closest('.w'),z=t.closest('.zk,.szt,.cch,.rmz,.ek,.shl u,.cap span'),W=null,Z=[];
+  if(w&&!isP(w)){if(!t.closest('.lt,.zh')&&t!==w)return;if(w.classList.contains('gap')||+getComputedStyle(w).opacity<.2)return;W=[w]}
+  else if(w){if(!t.closest('.zh')||zn(zhOf(w))!=='嗎')return;W=inUnit('嗎',units(root).filter(function(u){return u.pw===w})[0]||{w:[]},0)}
+  else if(z){if(z.nodeName==='U'&&!/^[A-Za-z][A-Za-z’ ]*$/.test(z.textContent)||z.parentNode.classList.contains('cap')&&!/[A-Za-z]/.test(z.textContent))return;W=mateZ(z,root);Z=[z]}
+  else return;
+  if(fb&&w){/* 答錯頁：唸和〔🔍〕照舊（lesson/_wrongzoom.js），這裡只多了「中文一起亮」 */tapWord(W,Z,root,1);return}
+  e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();if(A.busy&&!A.pause&&root.id==='card'){var pb=$('#cPause');if(pb)pb.click()}try{AU.pause()}catch(x){}
+  if(z&&!W.length){/* 英文不用寫（很）、說明裡的字 */if(/[A-Za-z]/.test(z.textContent)){tapOn([z]);hush();say((/[A-Za-z][A-Za-z’ ]*/.exec(z.textContent)||[''])[0].trim(),'',function(){TGt=setTimeout(tapOff,300)});return}tapOn([z.classList.contains('szt')?z.querySelector('b'):z]);TGt=setTimeout(tapOff,1300);return}
+  tapWord(W,Z,root);W.forEach(function(x){var b=x.querySelector('.wpz');if(!b)return;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('on')},4000)})},true);
 })();

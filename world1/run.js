@@ -67,7 +67,8 @@
   }
   /* 世界往前走：路、畫、字、正在飛過去的主角一起動 */
   function adv(g, z, dt, r) {
-    var mv, d = g.p.d; z.t += dt; z.v += (z.vt - z.v) * kf(dt, r || 2.6); mv = z.v * dt; z.bx += mv; g.p.x += mv; g.words.forEach(function (w) { w.hx += mv; }); if (d) { d.a[0] += mv; d.b[0] += mv; d.c[0] += mv; } if (z.s && z.s.c) z.s.c += mv; z.D += ((z.Dt || 10.6) - z.D) * kf(dt, 2.2); z.pan = Math.min(.95, z.pan + dt * (.003 + z.v * .0042)); H.pic(g, z, dt); H.amb(g, z, dt * .6); B.px = z.bx; if (z.road) z.road.up(z.bx); if (z.v > 9) { z.kf = Math.max(z.kf, clamp((z.v - 9) / 14, 0, .55)); line(g, z, dt); } }
+    var mv, d = g.p.d; z.t += dt; z.v += (z.vt - z.v) * kf(dt, r || 2.6); mv = z.v * dt; z.bx += mv; g.p.x += mv; g.words.forEach(function (w) { w.hx += mv; }); if (d) [d.a, d.b, d.c].forEach(function (q) { if (q && typeof q[0] === 'number') q[0] += mv; });   /* 弓箭沒有 a、b；戰機的 a 是兩顆光 ➜ 只移動真的是位置的（2026-12-26 自動玩抓到：拿著星光弓被大怪獸追，遊戲會停住）*/
+    if (z.s && z.s.c) z.s.c += mv; z.D += ((z.Dt || 10.6) - z.D) * kf(dt, 2.2); z.pan = Math.min(.95, z.pan + dt * (.003 + z.v * .0042)); H.pic(g, z, dt); H.amb(g, z, dt * .6); B.px = z.bx; if (z.road) z.road.up(z.bx); if (z.v > 9) { z.kf = Math.max(z.kf, clamp((z.v - 9) / 14, 0, .55)); line(g, z, dt); } }
   /* 衝的時候：一條一條往後飛的光 */
   function line(g, z, dt) { z.ln = (z.ln || 0) + dt * z.v * 2.2 * (g.e.q > 1 ? 1 : .5); while (z.ln > 1) { z.ln -= 1; g.e.p(z.bx + rnd(9, 13), YR + rnd(.3, 6), rnd(-3, 2), -z.v * .55, 0, 0, .8, rnd(.05, .13), lin(z.L.li[5]).multiplyScalar(1.2), 1, 0, 0); } }
   /* 路上的星輪：一排、一個拱（要跳）*/
