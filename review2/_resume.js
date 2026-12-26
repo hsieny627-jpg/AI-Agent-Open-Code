@@ -13,7 +13,7 @@
   var SKIP = 0;
   function snap(stg) { if (SKIP || !real() || !ST.ch || !ST.ch.pet) return;
     var o = { v: 1, mode: ST.mode, ids: ST.ids, ch: ST.ch, stg: stg, li: ST.li, miss: ST.miss, mt: ST.mt, el: Date.now() - (ST.t0 || Date.now()),
-      ty: { a: TY.a, lt: TY.lt, ln: TY.ln, sc: TY.sc }, ra: RC.a, rb: (RC.best || []).map(slim), rl: RC.li, rbp: (RC.bp || []).map(function (a) { return (a || []).map(slim); }), si: RC.si || 0, nomic: RC.nomic ? 1 : 0, sec: ST.sec || 0, seed: ST.seed || 1, t: Date.now() };
+      ty: { a: TY.a, lt: TY.lt, ln: TY.ln, sc: TY.sc }, ra: RC.a, rb: (RC.best || []).map(slim), rl: RC.li, rbp: (RC.bp || []).map(function (a) { return (a || []).map(slim); }), si: RC.si || 0, nomic: RC.nomic ? 1 : 0, ls: ST.ls || null, lr: ST.lr || null, sec: ST.sec || 0, seed: ST.seed || 1, t: Date.now() };
     try { localStorage.setItem(lk(), JSON.stringify(o)); } catch (e) {}
     var p = fbp(); if (p) try { LDB.set(p, JSON.parse(JSON.stringify(o))); } catch (e) {} }
   function clear() { try { localStorage.removeItem(lk()); } catch (e) {} var p = fbp(); if (p) try { LDB.del(p); } catch (e) {} }
@@ -30,7 +30,7 @@
   /* 接著 做 */
   function restore(o) { SKIP = 1; ST.mode = o.mode; ST.ids = o.ids; ST.ch = o.ch; ST.__r = 1; ST.__g = 1; ST.li = +o.li || 0; ST.miss = +o.miss || 0; ST.mt = nums(o.mt, 7);
     ST.t0 = Date.now() - (+o.el || 0); var ty = o.ty || {}; TY.a = nums(ty.a, 7); TY.lt = nums(ty.lt, 7); TY.ln = nums(ty.ln, 7); TY.sc = arr(ty.sc, 7);
-    RC.a = nums(o.ra, 7); ST.sec = +o.sec || 0; ST.seed = +o.seed || 1; HN = {}; if (o.nomic) RC.nomic = 1; SKIP = 0;
+    RC.a = nums(o.ra, 7); ST.ls = arr(o.ls, 2); ST.lr = nums(o.lr, 2); ST.sec = +o.sec || 0; ST.seed = +o.seed || 1; HN = {}; if (o.nomic) RC.nomic = 1; SKIP = 0;
     if (o.stg === 'type') { scr('type'); lineGo(); return; }
     scr('rec'); $('#rwho').textContent = whoTxt(); var L = lines(); RC.refs = {};
     for (var n = 1; n <= 6; n++) (function (n) { var k = refKey(L[n], n); if (STAUD[k]) REC.ref('st/' + STAUD[k][0], function (f) { RC.refs[n] = f; }); })(n);
@@ -43,6 +43,7 @@
   function where(o) { var n = function (x) { return '第 ' + x + ' 句'; };
     if (o.stg === 'type') return '⌨️ 打字 打到 <b>' + n((+o.li || 0) + 1) + '</b>';
     if (o.stg === 'rec') return window.IL133 ? '⌨️ 打到 <b>' + n(+o.li || 1) + '</b> ✅<br>🎤 接著 錄 <b>' + n(+o.li || 1) + '</b>' : '⌨️ 7 句 都 打好 了 ✅<br>🎤 錄音 錄到 <b>' + n(+o.rl || 1) + '</b>' + (+o.mode === 2 ? '（兩個 人 都 要 錄 6 句）' : '');
+    if (window.LS150 && LS150.left(o)) return '⌨️ 打字 ✅　🎤 錄音 ✅<br>💛 只 差 最後 一句：<b>對 寵物 說 的 話</b>';
     return '⌨️ 打字 ✅　🎤 錄音 ✅<br>🎨 只 差 畫 寵物 圖！'; }
   function ask(o, go, fresh) { var d = document.createElement('div'); d.id = 'r2res';
     d.setAttribute('style', 'position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center');

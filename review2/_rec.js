@@ -89,14 +89,15 @@ var REC = (function () {
     '#mcq .mcq-gap{height:min(36vh,360px);flex:none}#mcq .mcq-a{font-size:clamp(44px,8vh,84px);line-height:1;animation:mcqa .7s ease-in-out infinite alternate}@keyframes mcqa{to{transform:translateY(12px)}}' +
     '@media (max-height:520px){#mcq .mcq-p{width:min(70vw,56vh)}}';
   function close() { try { if (ST) ST.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} ST = null; }
-  function start(onLevel, onAuto) {
+  /* lim：{max 最長幾毫秒, sil 說完安靜多久自動停}；沒寫 ＝ 照舊 9 秒、1.3 秒。最後一句比較長、中間會停一下 ➜ 放寬（2026-12-26 第一百五十次） */
+  function start(onLevel, onAuto, lim) { var MX = (lim && lim.max) || MAXMS, SL = (lim && lim.sil) || 1300;
     var a = ctx(); BUF = []; ON = true; LV = onLevel; AUTO = onAuto; T0 = Date.now(); VO = 0; SIL = 0; SRTXT = []; SRDONE = null;
     SRC = a.createMediaStreamSource(ST); PROC = (a.createScriptProcessor || a.createJavaScriptNode).call(a, 4096, 1, 1);
     PROC.onaudioprocess = function (e) {
       if (!ON) return; var x = e.inputBuffer.getChannelData(0), c = new Float32Array(x.length), s = 0, i; for (i = 0; i < x.length; i++) { c[i] = x[i]; s += x[i] * x[i]; } BUF.push(c);
       var r = Math.sqrt(s / x.length); if (LV) LV(Math.min(1, r * 12));
       var dt = x.length / a.sampleRate * 1000; if (r > 0.02) { VO += dt; SIL = 0; } else if (VO > 300) SIL += dt;
-      if ((VO > 400 && SIL > 1300) || Date.now() - T0 > MAXMS) { if (AUTO) { var f = AUTO; AUTO = null; setTimeout(f, 0); } }
+      if ((VO > 400 && SIL > SL) || Date.now() - T0 > MX) { if (AUTO) { var f = AUTO; AUTO = null; setTimeout(f, 0); } }
     };
     SRC.connect(PROC); PROC.connect(a.destination);
     srStart();

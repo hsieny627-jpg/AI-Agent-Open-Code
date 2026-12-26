@@ -92,6 +92,15 @@ body.tall .hts{grid-template-columns:1fr;max-width:640px;gap:12px}body.tall .ht{
 .stg .vo{position:absolute;left:18px;bottom:10%;z-index:6;font-size:20px;font-weight:700;color:#CFE0FF;background:rgba(3,4,14,.7);border-radius:999px;padding:4px 16px}
 .stg .en{position:absolute;left:0;top:0;right:0;bottom:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,28px);background:radial-gradient(circle at 50% 40%,rgba(40,20,80,.72),rgba(0,0,0,.92));animation:up .5s ease-out both;padding:12px}
 .pol{background:#fff;color:#17123A;border-radius:14px;padding:14px 14px 10px;box-shadow:0 24px 80px rgba(0,0,0,.8);transform:rotate(-2deg);width:min(86vw,calc(var(--vh,1vh)*78))}.pol .im{display:flex;height:calc(min(86vw,calc(var(--vh,1vh)*78))*.56);overflow:hidden;border-radius:8px;background:#0A0D22}.pol .im div{position:relative;flex:1;overflow:hidden}.pol .im div+div{border-left:6px solid #FFD23F}.pol .im img,.pol .im svg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}.pol .im .he img{object-position:50% 14%;transform:scale(1.2);transform-origin:50% 22%}.pol .im .he.pt img{object-position:50% 50%;transform:scale(1.42);transform-origin:50% 36%;background:#fff}
+/* 🎨 戰士＋寵物合照：整張 4:3 放進拍立得 */
+.ftpic.dk{align-self:center;background:#0A0D22}
+.ftpic.dk:before{padding-top:75%}
+.ftpic.dk img{object-fit:contain}
+.pol.dk{width:min(80vw,calc(var(--vh,1vh)*84))}
+.pol.dk .im{height:calc(min(80vw,calc(var(--vh,1vh)*84))*.72);position:relative}
+.pol.dk .im img{object-fit:contain}
+.pol .dkc{position:absolute;right:6px;bottom:5px;font-size:15px;color:#fff;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:8px;text-decoration:none}
+.pol .dkm{font-size:clamp(18px,2.6vh,24px);font-weight:700;color:#5B3BE0;text-align:center;padding-top:6px}
 .pol .sn{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:clamp(26px,4.4vh,46px);font-weight:700;padding:8px 8px 0}.pol .sn .h{color:#FF2D55;white-space:nowrap}
 .xx{position:absolute;right:14px;top:14px;z-index:30;min-height:58px;border-radius:999px;padding:4px 22px;font-size:23px;font-weight:700;background:rgba(18,24,58,.92);border:2px solid rgba(255,255,255,.4)}
 .wt{position:absolute;left:14px;top:14px;z-index:30;min-height:52px;display:flex;align-items:center;border-radius:999px;padding:4px 20px;font-size:22px;font-weight:700;background:#FFD23F;color:#2A1A00}
@@ -114,3 +123,6 @@ body.tall .hts{grid-template-columns:1fr;max-width:640px;gap:12px}body.tall .ht{
 /* 教室大螢幕：信、全文的字和卡片放大 */
 @media (min-width:1500px){.ltr{max-width:1680px}.ltr .s{font-size:calc(clamp(42px,5vh,60px)*var(--z,1))}.ltr .to{font-size:3.4vh}.ltr .hs{font-size:3vh}}
 @media (prefers-reduced-motion:reduce){.cd.on .ph img{animation:none}}
+
+/* 💛 最後一句：兩行（I want to tell my dog, ／ “…”） */
+.lsv{display:inline-flex;flex-direction:column;align-items:center;gap:.06em}.ln .lsv,.tx .lsv,.ftlin .lsv{align-items:flex-start}.ln .lsv{font-size:.8em}.ltr .s.lsl{background:#FFE1EC}.sb .lsl .lsv{font-size:.7em}body.tall .sb .lsl .lsv{font-size:.46em}body.tall .ln .lsv{font-size:.7em}

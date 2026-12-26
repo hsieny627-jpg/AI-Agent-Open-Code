@@ -12,7 +12,8 @@ module.exports = function (o) {
   const SH = cut('function cap(s)', '/* 聲音 */') + cut('function pz(p)', '/* ── 開始') + cut('var STY=', 'function artGo()');
   const SCORE = require('../score/_client.js').home(4, '../', 'school');
   /* 🔍 全文、信、作品分析：每個英文字都連到秒懂頁（老師 2026-12-19 的永久規則）；點一行 ＝ 唸那一行 */
-  const WZ = require('../lesson/_wpzoom.js')([].concat(o.ZT, T), '../phonics/au/', { sel: '.ltr .gw, .gd .gw', w: 'function(t){var b=t.querySelector("b");return b?b.textContent.replace(/[.,!?]/g,""):""}', zh: 'function(t){var z=t.querySelector("i");return z?z.textContent.trim():""}', ic: 'function(t){return ""}' });
+  const LD = require('./last/_data.js'), LT = [].concat(...LD.G.map(g => g.L.map(x => x.w.map(u => u[0]).join(' ')))).concat(['I want to tell my']);   /* 💛 最後一句的字 */
+  const WZ = require('../lesson/_wpzoom.js')([].concat(o.ZT, T, LT), '../phonics/au/', { sel: '.ltr .gw, .gd .gw', w: 'function(t){var b=t.querySelector("b");return b?b.textContent.replace(/[.,!?“”]/g,""):""}', zh: 'function(t){var z=t.querySelector("i");return z?z.textContent.trim():""}', ic: 'function(t){return ""}' });
   if (WZ.miss.length) console.log('🔍 動態牆查不到：' + WZ.miss.join(' '));
   const html = `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -21,7 +22,7 @@ module.exports = function (o) {
 <script>window.SCNOPW=1</script>${SCORE}
 <script src="../live/fb.js"></script>
 <script>${fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8')}</script>
-<script src="st/aud.js"></script><script src="wl/aud.js"></script>
+<script src="st/aud.js"></script><script src="wl/aud.js"></script><script src="last/last.js"></script>
 <div id="app"><div id="feed"></div><div id="top"><a class="tb" href="index.html">⬅ 任務地圖</a><span class="sp"></span><span id="tg" style="display:flex;gap:10px"></span></div><div class="ov" id="ov"></div></div>
 <script>var D=${JSON.stringify(o.D)};${SH}</script>
 <script>${rd('_fx3d.js')}</script>

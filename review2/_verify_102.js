@@ -8,7 +8,7 @@ const td = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMo
   for (const vp of [[1024, 768], [820, 1180], [1920, 1080]]) { const tag = vp.join('×');
     const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true }); await ctx.route(/firebase|script\.google|gstatic/, r => r.abort());
     for (const st of [{}, { d1: td() }]) { const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-      await p.addInitScript(st => { window.__R2ANIOK = 1; localStorage.setItem('r2rc:40201', JSON.stringify(st)); }, st);
+      await p.addInitScript(st => { window.__R2ANIOK = 1; window.__NOLAST = 1; localStorage.setItem('r2rc:40201', JSON.stringify(st)); }, st);
       await p.goto('file://' + path.join(D, 'story.html')); await p.waitForTimeout(500);
       const r = await p.evaluate(() => { window.SCID = '40201'; try { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 'rate')); } catch (e) {}
         try { sendAll({ tot: 80, sec: 60 }); } catch (e) {} const c = document.getElementById('rcRem'); if (!c) return { no: 1 }; const a = c.querySelector('a'), q = a.getBoundingClientRect();
@@ -23,7 +23,7 @@ const td = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMo
       const r = await p.evaluate(() => { const c = document.getElementById('rcRem'); if (!c) return null; const a = c.querySelector('a').getBoundingClientRect(); return { h: a.height, out: a.right > innerWidth + 1 || a.left < -1, vis: !!c.offsetParent }; });
       ok(!!(r && r.vis) === want, tag + ' 大廳 ' + JSON.stringify(st) + ' 應該 ' + (want ? '有' : '沒有') + ' 卡');
       if (r && want) ok(r.h >= 56 && !r.out, tag + ' 大廳 按鈕 太小／超出'); await p.close(); }
-    const p = await ctx.newPage(); await p.addInitScript(() => { window.__R2ANIOK = 1; }); await p.goto('file://' + path.join(D, 'secret.html') + '?g=13'); await p.waitForTimeout(1200);
+    const p = await ctx.newPage(); await p.addInitScript(() => { window.__R2ANIOK = 1; window.__NOLAST = 1; }); await p.goto('file://' + path.join(D, 'secret.html') + '?g=13'); await p.waitForTimeout(1200);
     ok(await p.evaluate(() => /背誦/.test((document.getElementById('gT') || {}).textContent || '') || /背誦/.test(document.body.innerText.slice(0, 3000))), tag + ' secret.html?g=13 沒 打開 背誦'); await p.close();
     await ctx.close(); }
   await br.close(); E.forEach(e => console.log('✖ ' + e)); console.log((E.length ? '❌ ' : '✅ ') + n + ' 項 ' + E.length + ' 失敗'); process.exit(E.length ? 1 : 0); })();

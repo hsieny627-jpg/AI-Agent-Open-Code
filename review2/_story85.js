@@ -30,10 +30,10 @@
   /* 錄音 檔：記住 最後 一次 錄 的 聲音 */
   var _stop = REC.stop; REC.stop = function (cb) { return _stop(function (rec) { RC.last = rec; cb(rec); }); };
   /* 8 kHz、8 bit、去掉 前後 沒 聲音、音量 拉齊、最長 7 秒 ➜ data:audio/wav（約 每 秒 8 KB）*/
-  function enc(rec) { if (!rec || !rec.pcm || !rec.pcm.length) return ''; var x = rec.pcm, sr = rec.sr || 48000, r = sr / 8000, n = Math.floor(x.length / r), y = new Float32Array(n), i, pk = 0;
+  function enc(rec, mx) { mx = mx || 56000; if (!rec || !rec.pcm || !rec.pcm.length) return ''; var x = rec.pcm, sr = rec.sr || 48000, r = sr / 8000, n = Math.floor(x.length / r), y = new Float32Array(n), i, pk = 0;
     for (i = 0; i < n; i++) { var s = 0, a = Math.floor(i * r), b = Math.max(a + 1, Math.floor((i + 1) * r)); for (var j = a; j < b && j < x.length; j++) s += x[j]; y[i] = s / (b - a); if (Math.abs(y[i]) > pk) pk = Math.abs(y[i]); }
     if (pk < 1e-4) return ''; var th = pk * 0.06, st = 0, en = n - 1; while (st < n && Math.abs(y[st]) < th) st++; while (en > st && Math.abs(y[en]) < th) en--;
-    st = Math.max(0, st - 1600); en = Math.min(n - 1, en + 2400); if (en - st > 56000) en = st + 56000; var m = en - st + 1, g = 0.9 / pk, buf = new Uint8Array(44 + m), v = new DataView(buf.buffer);
+    st = Math.max(0, st - 1600); en = Math.min(n - 1, en + 2400); if (en - st > mx) en = st + mx; var m = en - st + 1, g = 0.9 / pk, buf = new Uint8Array(44 + m), v = new DataView(buf.buffer);
     var w = function (o, t) { for (var k = 0; k < t.length; k++) buf[o + k] = t.charCodeAt(k); };
     w(0, 'RIFF'); v.setUint32(4, 36 + m, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, m, true);
     for (i = 0; i < m; i++) buf[44 + i] = Math.max(0, Math.min(255, Math.round(128 + 127 * Math.max(-1, Math.min(1, y[st + i] * g)))));
@@ -78,7 +78,7 @@
       for (var n = 0; n <= 6; n++) { if (TY.sc[n] && !(ST.mode === 2 && n === 0) && owner(TY.a, n) === i) { var q = TY.sc[n]; ty.push({ n: n, en: lines()[n].en, tot: q.tot, acc: q.acc, spd: q.spd, cpm: q.cpm, miss: ST.mt[n] || 0, h: (TY.hn && TY.hn[n]) || {} }); }
         var b = RC.bp[i] && RC.bp[i][n]; if (n && b) sp.push(Object.assign({ n: n, en: lines()[n].en }, b.det || spDet(b))); }
       var d = { t: now, home: home, mode: ST.mode, mate: ST.mode === 2 ? ST.ids[1 - i] : '', ch: ST.ch, st: r && r.tot, ok: ST.noimg ? 0 : 1, fx: ST.fx == null ? null : ST.fx, sec: ST.sec || 0,
-        ty: { tot: P[i].ty, ln: ty }, sp: { tot: P[i].sp, ln: sp } };
+        ty: { tot: P[i].ty, ln: ty }, sp: { tot: P[i].sp, ln: sp }, ls: window.LS150 ? LS150.of(i) : null };
       LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2d/' + id + '/' + now.toString(36), JSON.parse(JSON.stringify(d)));
       try { localStorage.setItem('r2st:' + id, String(now)); } catch (e) {} }); };
   /* 🧩 句子 的 秘密：記 下 自己 的 短文（⑬ 我 的 短文 三色 秀、⑩ 記憶 翻牌 用）*/

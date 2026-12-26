@@ -9,7 +9,7 @@ const SHOT = process.env.SHOT || ''; let n = 0, bad = 0; const ok = (c, m) => { 
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   for (const [w, h] of [[1180, 820], [820, 1180], [1920, 1080]]) for (const mode of [1, 2]) { const tag = w + 'x' + h + (mode === 2 ? ' 兩人' : ' 一人');
     const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage(); const er = []; p.on('pageerror', e => er.push(e.message));
-    await p.addInitScript(() => { window.__R2OPEN = 1; window.__R2ANIOK = 1; window.__R2MOK = 1; });
+    await p.addInitScript(() => { window.__R2OPEN = 1; window.__R2ANIOK = 1; window.__NOLAST = 1; window.__R2MOK = 1; });
     await p.route('**/*', r => /score\/url\.js|live\/fb\.js|googleapis|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
     await p.goto('file://' + __dirname + '/story.html'); await p.waitForTimeout(500);
     const shot = async nm => { if (SHOT) { fs.mkdirSync(SHOT, { recursive: true }); await p.screenshot({ path: path.join(SHOT, nm + '_' + w + (mode === 2 ? '_2' : '_1') + '.png') }); } };

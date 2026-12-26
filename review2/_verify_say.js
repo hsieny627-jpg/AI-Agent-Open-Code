@@ -1,0 +1,16 @@
+/* review2/_verify_say.js — 自己打的一句話：審查規則（node review2/_verify_say.js；不開瀏覽器，1 秒）。好的話要通過，不好的話不可以通過。 */
+const S = require('./_say_ok.js'), W = require('./last/_words.js'), D = {}; Object.keys(W.W).forEach(k => { D[k] = [W.W[k][0], W.W[k][1], W.CAT[k]]; }); S._set(D);
+const C = { pet: 'dog', petZh: '狗', names: ['Amy', 'Coco'] }; let n = 0; const E = []; const t = (s, want, c) => { n++; const r = S.check(s, c || C); if (want.split('|').indexOf(r.st) < 0) E.push(`「${s}」要 ${want}，得到 ${r.st}（${r.msg.replace(/<[^>]+>/g, '')}）`); return r; };
+/* 要通過 */
+`i love you so much|Thank you for playing with me|You are my best friend|you make me happy every day|I will always love you|When I'm sad, you make me smile.|When I am angry, you help me feel better|I will never leave you.|Don't worry, I will take care of you|don't be sad I am here for you|You are not alone.|I love you just the way you are|Thank you for being my friend, Coco|I am so proud of you|You are the best dog in the world|i will be here for you|I feel safe with you|Thank you for listening to my secrets|You are very cute and smart|I want to play with you every day because you are fun|You make my life better|I love your big brown eyes|You are a good boy|It's okay to cry|I will never forget you|You are my sunshine|I hope you are happy and healthy|we will always be together|I miss you when I am at school|dont give up, you are strong|You teach me to be brave|You are part of my family|im so lucky to have you|Let's play together forever|I can't live without you|You are not just a pet, you are my family|I'm sorry, I love you|I was lonely, but you are my friend now|Thanks for making me laugh`.split('|').forEach(s => t(s, 'ok'));
+/* 不可以通過 */
+`I hate you|You are bad|You are ugly|go away|You are a pig|I don't like you|You are not my friend|I will eat you|I love to eat my dog|leave me alone|Kevin is bad|My mom is angry|I am sad|I love you go away|you|I love you 123|stop it|I never love you|You are old|You are a cat|I love Kevin|You make me angry|I like you but you are bad|I will leave you|goodbye my friend|I don't love you, I love my mom`.split('|').forEach(s => t(s, 'fix|ask'));
+/* 小地方自己改好 */
+[['i love you', 'I love you.'], ['im so happy to have you', 'I’m so happy to have you.'], ['thank you for playing with me , coco !!', 'Thank you for playing with me, Coco!'], ["don't worry.i am here for you", 'Don’t worry. I am here for you.'], ['its okay to cry', 'It’s okay to cry.']].forEach(([a, b]) => { n++; const r = S.check(a, C); if (r.text !== b || r.st !== 'ok') E.push(`「${a}」➜「${r.text}」（要「${b}」）${r.st}`); });
+/* 打錯字要猜得到 */
+[['lvoe', 'love'], ['freind', 'friend'], ['beautifull', 'beautiful'], ['hapy', 'happy'], ['alwas', 'always']].forEach(([a, b]) => { n++; const g = S.look(a, C)[0].sug; if (g !== b) E.push(`打錯「${a}」要猜「${b}」，猜到「${g}」`); });
+/* 每種寵物都可以說自己的寵物、不可以說別的動物 */
+['guinea pig', 'butterfly', 'fish', 'mouse', 'puppy'].forEach(p => { t('You are the best ' + p + ' in the world', 'ok', { pet: p, petZh: '牠', names: [] }); }); t('You are a tiger', 'fix|ask');
+/* 句子開頭那幾顆按鈕、24 句點選的句子：每一個字都要認得、都要通過 */
+require('./last/_data.js').G.forEach(g => g.L.forEach(x => t(x.w.map(u => u[0]).join(' '), 'ok')));
+if (E.length) console.log('失敗：\n  ' + E.join('\n  ')); console.log((E.length ? '❌' : '✅') + ' 自己打的話審查：' + n + ' 項，' + E.length + ' 失敗'); process.exit(E.length ? 1 : 0);

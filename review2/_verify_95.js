@@ -15,7 +15,7 @@ const R = path.join(__dirname, '..');
     /* 第一百五十次：作品牆 ➜ 📱 班級動態牆（wall.html；沒有班級號碼、隨機排、❤ 在 _verify_wall.js 量） */
     ok(!await p.$('#wall'), w + ' 舊 的 作品牆 還 在'); ok(/wall\.html\?my=1/.test(await p.evaluate(() => String(scr))), w + ' 沒有 接 到 動態牆');
     /* 選 單字 */
-    await p.evaluate(() => { window.__R2ANIOK = 1; /* 第九十八次：假設 看完 動畫 */ ST.ids = ['40230']; ST.mode = 1; ST.__r = 1; ST.__g = 1; ST.ch = { sx: 'b' }; ST.pk = null; pickGo(); var o = document.getElementById('rulesov'); if (o) o.remove(); });
+    await p.evaluate(() => { window.__R2ANIOK = 1; window.__NOLAST = 1; /* 第九十八次：假設 看完 動畫 */ ST.ids = ['40230']; ST.mode = 1; ST.__r = 1; ST.__g = 1; ST.ch = { sx: 'b' }; ST.pk = null; pickGo(); var o = document.getElementById('rulesov'); if (o) o.remove(); });
     await p.waitForTimeout(400);
     const st = await p.evaluate(() => ({ vis: [].filter.call(document.querySelectorAll('#picks>.pkrow'), r => r.offsetParent).length, tr: document.querySelectorAll('#picks .p9tab tr').length, pk: ST.pk, go: getComputedStyle(document.getElementById('pgo')).display }));
     ok(st.vis === 1 && st.tr === 7 && st.pk === 0 && st.go === 'none', w + ' 一次 一步 不對 ' + JSON.stringify(st));
