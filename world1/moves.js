@@ -13,7 +13,7 @@
   /* ===== 換武器：拿出來 ➜ 連斬兩三下 ===== [動作, 從第幾格, 多快, 打到的那一格, 離多遠, 反應, 刀光的角度] */
   var SL = { a: ['s1', 1, 1.25, 8, 1.62, 'rg', -.9], b: ['s3', 0, 1.0, 5, 1.62, 'rh', .15], c: ['s4', 0, 1.0, 5, 1.40, 'rg', .9] }, SQ = [['b', 'a'], ['c', 'a'], ['b', 'c'], ['b', 'c', 'a']];
   GM.wpn = function (D, fin) {
-    var A = D.A, B = D.B, h = A.b.h, e = D.e, k = D.nxW, q = WP[k], L, g, f0, i = 0; if (!k || !OK[k] || !h || !h.arm || A.b.o.mech) return GM.str(D, fin); D.nxW = W.bag('fwp', WL); need(D.nxW); if (k === 'bow') return bow(D, fin); L = SQ[+W.bag('fsq', ['0', '1', '2', '3'])]; g = sh(D); f0 = A.b.fx; A.b.fx = q.fx; h.arm(k); h.swF = 2;
+    var A = D.A, B = D.B, h = A.b.h, e = D.e, own = h && h.own && h.own.wk, k = own || D.nxW, q = WP[k], L, g, f0, i = 0; if (own) need(own); /* 有位階 ➜ 一定用自己這一階的武器 */ if (!k || !OK[k] || !h || !h.arm || A.b.o.mech) return GM.str(D, fin); if (!own) { D.nxW = W.bag('fwp', WL); need(D.nxW); if (k === 'bow') return bow(D, fin); } L = SQ[+W.bag('fsq', ['0', '1', '2', '3'])]; g = sh(D); f0 = A.b.fx; A.b.fx = q.fx; h.arm(k); h.swF = 2;
     var p = A.at('hR'); W.spr(e, 'brs', 2, { x: p.x, y: p.y, z: .4, s: 2.4, d: .34, c: q.fx, ca: .6, a: 1.1, g0: .3, g1: 1.1, rv: 2 }); W.spr(e, 'cir', k === 'ice' ? 1 : k === 'spr' ? 2 : 0, { x: A.x, y: .03, z: 0, lay: 1, s: 3.0, d: .6, a: 1, c: q.fx, ca: .6, g0: .3, g1: 1.05, rv: 4, dt: 1, ro: 3 }); e.glows({ x: p.x, y: p.y, z: .3 }, 14, 4, q.fx, .3, .5); D.kick = Math.max(D.kick, .5);
     function one() {
       var m = SL[L[i++]], last = i >= L.length, x = B.x - A.s * m[4] * A.big, d = Math.abs(x - A.x), sec = clamp(d / 15, .03, .16); if (d > .12) D.dash(A, x, sec); D.at(sec, function () {
@@ -27,6 +27,7 @@
 
   /* ===== 星光弓：退後拉弓 ➜ 連射三箭 ➜ 往天上射一箭，光箭像下雨一樣落下來 ===== */
   function arw(D, a, b, T0, c, k, cb) { var e = D.e, r = Math.atan2(b.y - a.y, b.x - a.x); W.spr(e, 'comet', 0, { x: a.x, y: a.y, z: .25, s: 2.6 * k, sx: 1.2, sy: .42, r: r, d: T0 + .03, a: 1.3, c: c, ca: .6, g0: 1, g1: 1, in: 0, out: .08, at: function (q, x) { x = Math.min(1, x * (T0 + .03) / T0); q.x = lerp(a.x, b.x, x) - Math.cos(r) * 1.1 * k; q.y = lerp(a.y, b.y, x) - sin(r) * 1.1 * k; } }); D.at(T0, function () { cb && cb(); }); }
+  GM.bow = function (D, fin) { var A = D.A, h = A.b.h; need('bow'); if (!OK.bow || !h || !h.arm || A.b.o.mech) return GM.wpn(D, fin); bow(D, fin); };
   function bow(D, fin) {
     var A = D.A, B = D.B, h = A.b.h, e = D.e, s = A.s, q = WP.bow, c = q.fx, f0 = A.b.fx, x0 = clamp(B.x - s * 3.7, -2.6, 2.6), i = 0, g = sh(D); A.b.fx = c; h.arm('bow'); h.swF = 1; if (Math.abs(B.x - x0) < 3) D.tw(B, 'x', clamp(x0 + s * 3.4, -2.6, 2.6), .28, eo); A.play('jump', { f: 6, to: 16, sp: 1.6, bt: .06, rm: 0 }); D.dust(A.x, 1, s); D.tw(A, 'x', x0, .24, eo); D.tw(A, 'y', .55, .12, eo, function () { D.tw(A, 'y', 0, .12, ei); });
     W.spr(e, 'cir', 3, { x: x0, y: .03, z: 0, lay: 1, s: 3.2, d: 1.5, a: 1, c: c, ca: .7, g0: .2, g1: 1, gp: 8, rv: 3, dt: 1, ro: 3 });

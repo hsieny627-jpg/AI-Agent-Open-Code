@@ -10,5 +10,7 @@
   };
   /* 平板送來：排好一句（big ＝ 放了哪一個大招）*/
   P.hit = function (s, en, big) { var r = this, q = HT.call(r, s, en, big); if (q && q.pt) { r.evs = r.evs || {}; r.evn = (r.evn || 0) + 1; q.w.forEach(function (x) { r.evs[x] = [r.evn, q.k, q.pt, q.w.filter(function (y) { return y !== x; })]; }); } return q; };
-  var RS = P.reset; P.reset = function () { this.evs = {}; this.rn = (this.rn || 1) + 1; return RS.apply(this, arguments); };
+  /* 平板送來：這個人是第幾階；up ＝ 剛剛升上去的 ➜ 成績頁多一行「升階」*/
+  P.rankIs = function (s, i, up) { var r = this; r.RKS = r.RKS || {}; r.RKS[s] = i; r._rk = ''; if (up) { r.ups = (r.ups || []).filter(function (q) { return q.s !== s; }); r.ups.push({ s: s, i: i }); if (r.upsDraw) r.upsDraw(); } };
+  var RS = P.reset; P.reset = function () { this.evs = {}; this.ups = []; this.rn = (this.rn || 1) + 1; return RS.apply(this, arguments); };
 })();

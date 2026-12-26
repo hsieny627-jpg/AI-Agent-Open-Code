@@ -121,7 +121,7 @@
     var g = this, p = g.p, O = g.vt, c = g.cam, k = W.bag('ride', W.RIDES), t = 0, ph = 0, x0 = p.x, r, a = V(), b = V(), D0 = c.D; g.trp = 1; g.vk = null; p.st = 'mode'; p.vx = p.vy = 0; p.on = 0; p.dir = 1; p.sl = p.ju = 0; g.hero.pit = 0; g.relax(); g.hero.sw = 0; g.nova.face('happy');
     var out = function (o) { g.iris(o || { a: .42 }, function () { O.G.visible = false; O.light(0); c.fn = null; g.hero.big = 0; p.z = 0; g.hero.roll = g.hero.pit = 0; g.tun(k); }); };
     if (RD[k]) {
-      if (RD[k].n) g.wow(RD[k].n + '！'); if (k === 'wing') { g.hero.fly(W.bag('fw', Object.keys(W.FW), function (q) { return q !== g.wgk; })); g.wgk = g.hero.fk; g.wow(W.FW[g.wgk].n + '！'); W.fx(g.e, 'feather', { x: p.x, y: p.y + 1, z: -.2, s: 6, d: 1, a: 1.1 }); W.fx(g.e, 'star', { x: p.x, y: p.y + 1.1, z: .2, s: 5.4, d: .5, a: 1.1, c: W.FW[g.wgk].c }); }
+      if (RD[k].n) g.wow(RD[k].n + '！'); if (k === 'wing') { g.hero.fly(W.bag('fw', (W.FWL || Object.keys(W.FW)), function (q) { return q !== g.wgk; })); g.wgk = g.hero.fk; g.wow(W.FW[g.wgk].n + '！'); W.fx(g.e, 'feather', { x: p.x, y: p.y + 1, z: -.2, s: 6, d: 1, a: 1.1 }); W.fx(g.e, 'star', { x: p.x, y: p.y + 1.1, z: .2, s: 5.4, d: .5, a: 1.1, c: W.FW[g.wgk].c }); }
       r = g.ride(k); var gr = RD[k].grow, mid = k === 'wing', Tn = gr || mid ? .75 : 1.15, bx = x0 + (k === 'drag' ? .4 : 0), by = Y0 + (k === 'drag' ? .9 : RD[k].lv || .28);   /* lv ＝ 停在地面上多高（輪子、肚子不可以陷進地板）*/
       g.mode = function (dt) {
         t += dt; var q, u; if (ph === 0) {

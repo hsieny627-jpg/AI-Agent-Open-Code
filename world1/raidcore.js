@@ -5,7 +5,7 @@
 (function (R) {
   'use strict';
   var PT = { solo: 100, pair: 200, help: 150, boss: 100 }, LAST = 5;
-  function Core(seats, o) { var c = this; o = o || {}; c.o = o; c.seats = seats.slice(); c.S = {}; c.last = o.last || LAST; c.seats.forEach(function (s, i) { c.S[s] = { s: s, n: 0, pt: 0, solo: 0, pair: 0, help: 0, got: 0, w: {}, on: 1, i: i }; }); c.place = 0; c.M = []; c.done = 0; c.t = 0; c.end = 0; c.late = []; c.id = 0; c.killed = 0; }
+  function Core(seats, o) { var c = this; o = o || {}; c.o = o; c.seats = seats.slice(); c.S = {}; c.last = o.last || LAST; c.seats.forEach(function (s, i) { c.S[s] = { s: s, n: 0, pt: 0, e: 0, solo: 0, pair: 0, help: 0, got: 0, w: {}, on: 1, i: i }; }); c.place = 0; c.M = []; c.done = 0; c.t = 0; c.end = 0; c.late = []; c.id = 0; c.killed = 0; }
   var P = Core.prototype; Core.PT = PT; Core.LAST = LAST;
   /* 同伴：每一個地方都換人，沒有同一組過的先；單數 ➜ 有一組 3 個人。用固定的亂數 ➜ 每次算都一樣 */
   P.pairs = function (k) {
@@ -39,7 +39,7 @@
   P.wait = function (m) { var c = this; return Math.min.apply(0, m.own.filter(function (s) { return m.hit.indexOf(s) < 0; }).map(function (s) { return c.S[s] ? c.S[s].n : 0; }).concat([999])); };
   /* 排好一句 ➜ 出招一次。回傳 {k: solo｜hold（先打一下，等同伴）｜pair｜help｜boss｜late, m, who:[出招的人], w:[加分的人], pt, win 這個地方打完了} */
   P.hit = function (s, en) {
-    var c = this, q = c.S[s], a, m, o; if (!q || c.end) return null; q.n++; q.pt += en || 0; if (c.done || !c.place) { c.late.push(s); return { k: 'late', who: [s], w: [], pt: 0 }; }
+    var c = this, q = c.S[s], a, m, o; if (!q || c.end) return null; q.n++; q.pt += en || 0; q.e += en || 0; if (c.done || !c.place) { c.late.push(s); return { k: 'late', who: [s], w: [], pt: 0 }; }
     if (c.boss) { c.boss.hp = Math.max(0, c.boss.hp - 1); q.pt += PT.boss; o = { k: 'boss', who: [s], w: [s], pt: PT.boss }; if (!c.boss.hp) { c.done = 1; c.end = 1; o.win = 1; } return o; }
     a = c.aim(s); m = a.m; if (a.k === 'wait') { c.late.push(s); return { k: 'late', who: [s], w: [], pt: 0 }; }
     if (a.k === 'solo') { m.on = 0; c.killed++; give(c, [s], 'solo'); o = { k: 'solo', m: m, who: [s], w: [s], pt: PT.solo }; }

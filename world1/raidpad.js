@@ -29,7 +29,7 @@
     var H = D.H; H.me = el(D.ui, 'pdme', bd(o.seat) + '<b>0</b>'); H.mp = el(D.ui, 'pdmp'); H.pw = el(D.ui, 'pdw'); return D;
   };
   /* 開始：第一次叫 */
-  PD.go = function (cb) { var D = this, S = D.lk.S, n = S && S.st || 1; D.stat = { ok: 0, miss: 0, first: 0, sen: [] }; D.setG(D.o.g); D.redo = []; EN.zero(D); EN.bar(D); D.hits(0); D.A.gone = 0; D.st.pre(n, function () { D.stand(n); D.first = 1; D.next(); if (cb) cb(); }); };
+  PD.go = function (cb) { var D = this, S = D.lk.S, n = S && S.st || 1; D.stat = { ok: 0, miss: 0, first: 0, sen: [] }; D.setG(D.o.g); D.redo = []; EN.zero(D); EN.bar(D); if (W.rkNew) W.rkNew(D); D.tellRk(0); D.hits(0); D.A.gone = 0; D.st.pre(n, function () { D.stand(n); D.first = 1; D.next(); if (cb) cb(); }); };
   /* 主角站好 */
   PD.stand = function (n) { var D = this, A = D.A; if (D.B) D.hide(D.B); D.tl = []; D.tws = []; D.air = 0; D.hold = 0; D.gyT = 0; D.ts = D.tsT = 1; A.stopSpin(); A.s = A.yw = 1; A.big = A.b.big; A.x = -1.45; A.y = A.z = 0; A.vx = A.vy = 0; A.air = 0; A.lie = 0; A.gone = 0; A.idle(0); D.st.show(n); D.camSnap(); if (!D.fc0) { D.fc0 = 1; D.H.l.querySelector('b').textContent = ''; D.face(A, 'l', null); } };
   /* ⚡ 條：全班一起打的時候，大約兩句放一次大招（分數照樣全部加）*/
@@ -49,6 +49,8 @@
   PD.who2 = function () { var D = this, a = D.aim, w = D.H.pw; if (D.wT !== undefined) return; if (a && (a.k === 'pair' || a.k === 'help') && a.w.length) { w.innerHTML = '跟' + bd(a.w[0]) + '號 一起打！'; w.className = 'pdw on'; } else if (a && a.k === 'boss') { w.innerHTML = '全班一起打！'; w.className = 'pdw on'; } else w.className = 'pdw'; };
   /* 中間的大字（等大螢幕的時候才有）*/
   PD.cen = function (h) { var D = this, d = D.H.pc; if (!h) { if (d && d.parentNode) d.parentNode.removeChild(d); D.H.pc = null; D._cn = ''; return; } if (D._cn === h) return; if (d && d.parentNode) d.parentNode.removeChild(d); D._cn = h; D.H.pc = el(D.ui, 'pdc', h); };
+  /* 告訴大螢幕：我現在是第幾階（up ＝ 剛剛升上去的）*/
+  PD.tellRk = function (up) { var D = this; if (D.lk.rank && D.rkI !== undefined) D.lk.rank(D.rkI, up ? 1 : 0); };
 
   /* ===== 一隻一隻 ===== */
   PD.next = function () {
@@ -98,7 +100,7 @@
   PD.vic = function () {
     var D = this, A = D.A, h = A.b.h, S = D.lk.S, i; D.mode = 'vic'; D.cen(''); D.busy = 1; D.que = []; D.freeze(0); D.clearCards(); D.hits(0); if (D.H.sq) { D.H.sq.parentNode.removeChild(D.H.sq); D.H.sq = null; } D.shot = null; D.aim = null; D.who2(); if (D.B && !D.B.gone && D.B.b.boom) { if (!D.B.b.o) D.B.b.up(.001, D.B); D.B.b.boom(); }
     D.top(); D.at(.55, function () { D.big('VICTORY!', 'gold', 2.0, 1); A.stopSpin(); A.play('swu', { f: 0, sp: .9, bt: .2, rm: 0 }); if (h) h.swF = 1; W.fx(D.e, 'pillar', { c: '#ffd257', x: A.x, y: 2.5, z: -.55, s: 7, sx: .42, d: 3, a: .62, hold: 1, ro: 5, dt: 1 }); W.spr(D.e, 'cir', 0, { x: A.x, y: .03, z: 0, lay: 1, s: 5.2, d: 3.4, a: 1, g0: .3, g1: 1, gp: 6, rv: .7, out: .2, dt: 1, ro: 3 }); });
-    for (i = 0; i < 8; i++) D.at(.7 + i * .24, function () { W.spr(D.e, 'brs', [0, 1, 2, 8, 10, 13, 14][Math.floor(rnd(0, 7))], { x: rnd(-2.6, 2.8), y: rnd(1.9, 3.3), z: -.6, s: rnd(1.2, 2.2), d: rnd(.7, 1.1), a: .9, g0: .2, g1: 1.15, out: .5, dt: 1, ro: 3 }); }); D.at(3.0, function () { D.res(); });
+    for (i = 0; i < 8; i++) D.at(.7 + i * .24, function () { W.spr(D.e, 'brs', [0, 1, 2, 8, 10, 13, 14][Math.floor(rnd(0, 7))], { x: rnd(-2.6, 2.8), y: rnd(1.9, 3.3), z: -.6, s: rnd(1.2, 2.2), d: rnd(.7, 1.1), a: .9, g0: .2, g1: 1.15, out: .5, dt: 1, ro: 3 }); }); /* 全班打贏了 ➜ 有升階的人，自己的平板演典禮；演完 ➜ 成績 */ D.at(3.0, function () { if (W.rkRise && W.rkRise(D, function () { D.mode = 'vic'; D.busy = 1; D.tellRk(1); D.res(); })) return; D.res(); });
   };
   PD.res = function () {
     var D = this, S = D.lk.S, n = D.stat.sen.length, w = D.stat.sen.filter(function (x) { return x.miss; }).length, d; if (D.H.pr) return; d = D.H.pr = el(D.ui, 'pdr', W.LT('VICTORY!', { c: 'gold' }) + '<div class="bx2"><div class="rk"><span>' + bd(D.seat) + '號</span><p>第<b>' + S.rk + '</b>名</p></div><div class="li"><div><b>' + S.pt + '</b>分</div><div><b>' + n + '</b>句排好了</div></div></div>'); d.addEventListener('pointerdown', function (e) { e.stopPropagation(); W.unlock(); });
@@ -107,7 +109,7 @@
   PD.done1 = function () { var D = this; D.mode = 'done'; D.ui.classList.remove('mn'); D.cen('<span>✔ 完成！</span>'); if (D.po.onDone) D.po.onDone(D.stat); };
   PD.play = PD.home = function () { this.done1(); };
   /* 老師按了「再玩一次」➜ 平板自己從第 1 個地方開始 */
-  PD.redo1 = function () { var D = this, g = D._cg; if (W._nm) W._nm.kill(); W.hush(); if (g) { D._cg = null; if (g._end && g._end.parentNode) g._end.parentNode.removeChild(g._end); } if (D.H.pr) { if (D.H.pr.parentNode) D.H.pr.parentNode.removeChild(D.H.pr); D.H.pr = null; } D.pause = 0; D.last = 0; D.ui.classList.remove('mn', 'nq', 'ul', 'ci'); D.ui.classList.add('pw0'); D.cen(''); D.aim = null; D.wT = undefined; D.who2(); D.que = []; D.busy = 1; D.shot = null; D.plc = 0; D.round = 0; D.again = []; D.evI = 0; D._pt = -1; EN.clear(D); D.go(); };
+  PD.redo1 = function () { var D = this, g = D._cg; if (D._rk) { D._rk.quit = 1; D._rk.out(); } if (W._nm) W._nm.kill(); W.hush(); if (g) { D._cg = null; if (g._end && g._end.parentNode) g._end.parentNode.removeChild(g._end); } if (D.H.pr) { if (D.H.pr.parentNode) D.H.pr.parentNode.removeChild(D.H.pr); D.H.pr = null; } D.pause = 0; D.last = 0; D.ui.classList.remove('mn', 'nq', 'ul', 'ci'); D.ui.classList.add('pw0'); D.cen(''); D.aim = null; D.wT = undefined; D.who2(); D.que = []; D.busy = 1; D.shot = null; D.plc = 0; D.round = 0; D.again = []; D.evI = 0; D._pt = -1; EN.clear(D); D.go(); };
 
   /* ===== 每一格 ===== */
   PD.step = function (dt) {

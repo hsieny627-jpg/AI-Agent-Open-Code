@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>升階典禮（老師試看）</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0a1230;overflow:hidden;overscroll-behavior:none}
+#w{position:fixed;left:0;top:0;right:0;bottom:0}
+#cv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;text-align:center;background:radial-gradient(90% 90% at 50% 32%,#24407f,#0a1230 70%);color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;line-height:1.25}
+#cv .md{display:flex;align-items:center;gap:26px}#cv .md img{width:clamp(110px,21vh,210px);height:auto;display:block}#cv .md b{font-size:clamp(34px,7vh,66px);color:#ffe13a;font-weight:900}
+#cv h1{margin:0;font-size:clamp(34px,6.6vh,64px);line-height:1.15}#cv p{margin:0;font-size:clamp(22px,3.4vh,32px);color:#cfe0ff}
+#cv .br{width:min(70vw,560px);height:26px;border-radius:13px;border:3px solid #e0b25a;background:#0a1230;overflow:hidden}#cv .br u{display:block;height:100%;width:6%;background:linear-gradient(180deg,#fff3b8,#ffc93a 46%,#f0a11c);transition:width .25s}
+#cv .bs{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}#cv button,#cv a{font:inherit;font-size:clamp(26px,4.4vh,42px);line-height:1.1;padding:.5em 1.1em;border-radius:1.2em;border:4px solid #7c4a0c;color:#2a1703;background:linear-gradient(180deg,#fff3b8,#ffc93a 46%,#f0a11c);box-shadow:0 6px 0 #6d420c;text-decoration:none;cursor:pointer;touch-action:manipulation}#cv .s{color:#fff;border-color:#8fa3d8;background:#1b2f74;box-shadow:0 6px 0 #0a1536}
+#cv.off,#cv [hidden]{display:none!important}
+</style></head><body><div id="w"></div><div id="cv"></div>
+<script src="../../vs/a3/three.min.js"></script><script src="../../world1/bend.js"></script><script src="../../vs/a3/eng.js"></script>
+<script src="../../world1/deck.js"></script><script src="../../world1/bank.js"></script><script src="../../world1/terr.js"></script><script src="../../world1/zones.js"></script><script src="../../world1/rig.js"></script><script src="../../world1/fx.js"></script><script src="../../world1/hero.js"></script><script src="../../world1/play.js"></script><script src="../../world1/actors.js"></script><script src="../../world1/ui.js"></script><script src="../../world1/flow.js"></script><script src="../../world1/how.js"></script><script src="../../world1/quest.js"></script><script src="../../world1/end.js"></script><script src="../../world1/wonder.js"></script><script src="../../world1/ult.js"></script><script src="../../world1/ult2.js"></script><script src="../../world1/gear.js"></script><script src="../../world1/vault.js"></script><script src="../../world1/trip.js"></script><script src="../../world1/ride.js"></script><script src="../../world1/ride2.js"></script><script src="../../world1/mech.js"></script><script src="../../world1/gun.js"></script>
+<script src="../../world1/pet.js"></script><script src="../../world1/tt.js"></script><script src="../../world1/nm.js"></script>
+<script src="../../world1/stage.js"></script><script src="../../world1/duel.js"></script><script src="../../world1/cape.js"></script><script src="../../world1/foes.js"></script><script src="../../world1/crowd.js"></script><script src="../../world1/foe2d.js"></script><script src="../../world1/beast.js"></script><script src="../../world1/super.js"></script><script src="../../world1/super2.js"></script><script src="../../world1/moves.js"></script><script src="../../world1/bout.js"></script><script src="../../world1/energy.js"></script><script src="../../world1/power.js"></script><script src="../../world1/robe.js"></script><script src="../../world1/rkgear.js"></script><script src="../../world1/rank.js"></script><script src="../../world1/rkcer.js"></script><script src="../../world1/rules.js"></script><script src="../../world1/rankft.js"></script>
+<script>
+(function(){
+  /* 老師試看：?r=1～6（升到第幾階：1 ＝ 銀刃劍士 … 6 ＝ 戰神）&who=b24|b25；?v=page&r=0～6 ＝ 位階頁。全部是假的能量，不會存 */
+  var q=new URLSearchParams(location.search),W=W1,RK=W.RK,L=RK.L,pg=q.get('v')==='page',who=q.get('who')==='b25'?'b25':'b24',r=Math.max(pg?0:1,Math.min(6,+q.get('r')||0)),cv=document.getElementById('cv'),D,ok=0;E3.base('../../vs/a3/');RK.save=0;
+  function nm(i){return i===6&&who==='b25'?'女戰神':L[i].z}
+  function url(o){return 'show.html?'+Object.keys(o).map(function(k){return k+'='+o[k]}).join('&')}
+  function md(a,b){return '<div class="md"><img src="../../world1/rk/b'+a+'.webp" alt="">'+(b===undefined?'':'<b>➜</b><img src="../../world1/rk/b'+b+'.webp" alt="">')+'</div>'}
+  var back='<a class="s" href="index.html?who='+who+'#r'+r+'">⬅ 回去</a>';
+  function cover(){cv.className='';cv.innerHTML=(pg?md(r)+'<h1>位階頁：'+nm(r)+'</h1>':md(r-1,r)+'<h1>升階典禮：'+nm(r)+'</h1>')+'<p>'+(who==='b25'?'女生':'男生')+'　·　大約 '+(pg?'10':[0,13,13,16,19,16,25][r])+' 秒</p><div class="br"><u></u></div><div class="bs" hidden><button>▶ 開始</button>'+back+'</div>'}
+  function last(){cv.className='';cv.innerHTML=md(r)+'<h1>'+nm(r)+'</h1><div class="bs"><button>🔁 再看一次</button>'+(r<6?'<a href="'+url({r:r+1,who:who})+'">▶ 下一階的典禮</a>':'')+'<a class="s" href="'+url({r:r,who:who==='b24'?'b25':'b24'})+'">看'+(who==='b24'?'女生':'男生')+'的</a>'+back+'</div>';cv.querySelector('button').onclick=play}
+  /* 假的一局：這一局 900 ⚡ */
+  function fake(i,k){D.sa={ok:46,no:4,f:33,best:12,sum:0};D.nmU=[1,2,3,4];D.rkCap=undefined;D.pt=D.ptV=900;var n=L[i+1];D.rk0=Math.round(L[i].m+(n?n.m-L[i].m:0)*k)-(pg?900:0);if(D.rk0<0)D.rk0=0;D.rkI=D.rkQ=i}
+  function play(){W.unlock();cv.className='off';if(pg){fake(r,.4);RK.open(D,{go:'回去',done:function(){location.href='index.html?who='+who+'#r'+r}});return}
+    fake(r-1,0);D.rk0=L[r].m-900+60;D.A.b.h.dress(r-1);if(!RK.cer(D,r,{auto:3600,done:function(){setTimeout(last,30)}}))setTimeout(play,300)}
+  function go(){
+    cover();var u=cv.querySelector('u'),n=0,c=0,p1=0,m=!!W.WHO[who].male;D=window.D=new W.Duel(document.getElementById('w'),{g:3,who:who,q:+q.get('q')||0,dpr:+q.get('dpr')||0,rules:0,how:0});
+    if(!W.rim){W.rim=new THREE.DirectionalLight('#ffffff',2);W.rim.castShadow=false;D.e.S.add(W.rim,W.rim.target);W.kd=new THREE.Vector3(-.55,.6,.6).normalize();W.rd=new THREE.Vector3(.6,.42,-.7).normalize()}
+    var t=setInterval(function(){n++;u.style.width=Math.min(96,8+n*3)+'%';if(!(D.moOK&&D.A.b.ready()))return;if(!p1){p1=1;D.A.idle(0);D.A.up(.001);if(!pg){RK.cerPre(r,m);W.rgPre(r-1,m)}else W.rgPre(r,m);n=Math.max(n,16);return}c=E3.pend()===0?c+1:0;if(c<5&&n<170)return;clearInterval(t);u.style.width='100%';ok=1;cv.querySelector('.bs').hidden=false;cv.querySelector('.br').hidden=true;cv.querySelector('button').onclick=play;window.ready=1},100);
+  }
+  window.SHOW={play:play,last:last};var f=document.fonts&&document.fonts.load?document.fonts.load('700 40px Andika','Aa'):Promise.resolve(),k=0,once=function(){if(k)return;k=1;setTimeout(go,30)};f.then(once,once);setTimeout(once,2500);
+})();
+</script></body></html>

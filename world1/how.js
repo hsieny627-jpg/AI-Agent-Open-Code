@@ -43,7 +43,7 @@
     R = g._how = el(g.ui, 'hw', '<div class="tg">先看怎麼玩</div>' + (skip ? '<button class="kp">跳過</button>' : '') + '<div class="bx"><div class="cp"></div><div class="ct"><button data-k="p"></button><button data-k="r">' + SV.re + '再播一次</button><button data-k="s">' + IC.sl + '慢速</button></div></div>'); cp = R.querySelector('.cp');
     ['pointerdown', 'pointermove', 'pointerup'].forEach(function (k) { R.addEventListener(k, function (e) { e.stopPropagation(); if (k === 'pointerdown') W.unlock(); }); });
     var pb = R.querySelector('[data-k="p"]'), sb = R.querySelector('[data-k="s"]'), pz = function (v) { g.hold = v ? 1 : 0; g.last = 0; pb.innerHTML = v ? IC.go + '繼續' : IC.pz + '暫停'; pb.classList.toggle('on', !!v); if (v) W.pause(1); else W.pause(0); };
-    pz(0); pb.onclick = function () { pz(!g.hold); }; sb.onclick = function () { g.rate = g.rate === .6 ? 1 : .6; sb.classList.toggle('on', g.rate === .6); }; R.querySelector('[data-k="r"]').onclick = function () { pz(0); start(); }; if (skip) R.querySelector('.kp').onclick = function () { pz(0); out(); };
+    pz(0); pb.onclick = function () { pz(!g.hold); }; sb.onclick = function () { g.rate = g.rate === .6 ? 1 : .6; sb.classList.toggle('on', g.rate === .6); }; R.querySelector('[data-k="r"]').onclick = function () { pz(0); start(); }; if (skip) R.querySelector('.kp').onclick = function () { pz(0); r.off(); L.off(); ruleOK() ? rule(1) : out(); };
     L = new Hand(R, 'l', g); r = new Hand(R, 'r', g);
     function cap(n, h) { cp.innerHTML = '<span class="n">' + n + '</span><span>' + h + '</span>'; cp.classList.remove('in'); void cp.offsetWidth; cp.classList.add('in'); g._how.n = n; }
     function say(k) { W.say('world1/au/' + k + '.mp3', null, 1); }
@@ -64,7 +64,7 @@
         if (wd && t > wt + .62) { r.tap(); g.tap(wd); wd = null; wt = t; if (s.i >= s.q.t.length - 1) g._how.w = t + 2.5; } return 0;
       }],
       [function () { r.off(); cap(4, '橋長好了，<b>跑過去！</b>'); L.go(fr, .45); ctr(L, 'r', fr); g._how.w = 0; }, function () { if (t > .55 && !I.r) { L.dn(1); key('r', 1); say('n03'); } if (H.sq && t > 1.2) g.slotsOff(); return p.x > 101.6; }],
-      [function () { L.off(); key('r', 0); p.vx = 0; p.st = 'show'; p.pose = 'win'; p.look = .4; say('n12'); wt = 0; }, function () { if (t > .9 && !fin) { fin = 1; end(); } return 0; }]
+      [function () { L.off(); key('r', 0); p.vx = 0; p.st = 'show'; p.pose = 'win'; p.look = .4; say('n12'); wt = 0; }, function () { if (t > .9 && !fin) { fin = 1; rule(); } return 0; }]
     ];
     function next() { si++; t = 0; if (ST[si]) ST[si][0](); }
     function clean() { W.hush(); ['l', 'r', 'j'].forEach(function (k) { key(k, 0); }); I.jb = 0; if (H.sq) { H.sq.parentNode.removeChild(H.sq); H.sq = null; g.topY = 0; } H.nv.classList.remove('on'); p.look = undefined; }
@@ -74,6 +74,10 @@
       L.a = r.a = 0; L.f = r.f = null; L.hold = r.hold = 0; L.d.style.opacity = r.d.style.opacity = L.r.style.opacity = r.r.style.opacity = 0; put(1); si = -1; next();
       g.onTick = function (dt) { t += dt; L.up(dt); r.up(dt); if (ST[si] && ST[si][1]()) next(); };
     }
+    /* 規則動畫（rules.js）：⚡ 怎麼來、滿了、用完、位階。第一次一定看完；有 rules=0 ＝ 不演（量測、拍照）*/
+    /* 按〔跳過〕的人：規則還沒看過 ➜ 先看一次規則（q ＝ 1），看完直接開始 */
+    function ruleOK() { return W.rules && W.RK && g.o.rules !== 0 && !W.rulesSeen(); }
+    function rule(q) { if (!W.rules || !W.RK || g.o.rules === 0) return end(); R.classList.add('nd'); W.hush(); g.hold = 1; g._how.ru = W.rules(g.ui, { who: g.hero.who, set: 'w1', done: function () { g.hold = 0; g.last = 0; if (!g._how) return; g._how.ru = null; if (q) out(); else end(); } }); }
     function end() { LS('how', '1'); R.classList.add('nd'); S = el(g.ui, 'w1m hwe', '<h2>換你了！</h2><div class="rl"><div>' + IC.ok + '<span><b>正確 ＋ 快</b> ＝ ' + BO() + ' 多，滿 100 <b>放大招</b></span></div><div>' + IC.no + '<span>點錯、掉下去 ＝ <b>少 1 格血</b></span></div></div><button class="go">▶ 開始冒險</button><button class="pk">再看一次</button>'); S.addEventListener('pointerdown', function (e) { e.stopPropagation(); W.unlock(); }); S.querySelector('.go').onclick = out; S.querySelector('.pk').onclick = start; }
     function out() { W.howed = 1; if (S) S.parentNode.removeChild(S); R.parentNode.removeChild(R); g._how = null; g.onTick = null; g.demoQ = null; g.rate = 1; clean(); H.pad.style.display = H.j.style.display = 'none'; g.enter(zi); g.begin(); }
     start();
