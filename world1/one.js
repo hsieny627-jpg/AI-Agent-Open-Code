@@ -26,6 +26,7 @@
     fly: { n: 'FLY HIGH!', z: '自由飛翔', c: 'ice', w: '飛上天空，<b>接住星輪</b>！', h: '<b>按住</b>，帶著主角飛', k: 'fol' },
     dive: { n: 'DIVE IN!', z: '飛進畫裡', c: 'violet', w: '穿過光圈，<b>飛進畫裡</b>！', h: '<b>按住</b>，穿過光圈', k: 'cir' },
     star: { n: 'STAR MAP', z: '連成星座', c: 'steel', w: '把字連成<b>星座</b>！', h: '<b>按住</b>，帶著主角飛', k: 'fol' },
+    roam: { n: 'RUN AROUND!', z: '四面八方自由跑', c: 'ice', w: '跑遍整個地方，<b>點亮 5 盞燈</b>！', h: '<b>按住拖</b>，就往那裡跑！', k: 'joy' },
     guard: { n: 'SHIELD UP!', z: '舉盾擋下巨人的拳頭', c: 'gold', w: '巨人打過來了，<b>舉起神盾</b>！', h: '<b>點一下</b>，舉起神盾！', k: 'sh', no: 'titan' },
     eat: { n: 'GOLDEN DRAGON', z: '變成黃金光龍', c: 'fire', w: '變成<b>黃金光龍</b>！', h: '<b>按住</b>，帶著光龍飛', k: 'fol', no: 'dragon' }
   };
@@ -66,7 +67,9 @@
       } else if (k === 'sh') { if (z.a && z.a.f && !z.a.tp && z.a.t > .62 && z.a !== q.c) { q.c = z.a; q.tap(); }
       } else if (k === 'beat') { if (q.n < 6 && q.t > (q.n + 1) * .66 - .10) { q.n++; q.tap(); } }
       else if (k === 'maze') { L = por ? [[.30, .45], [.72, .52], [.45, .74], [.70, .36]] : [[.36, .42], [.66, .50], [.44, .76], [.62, .36]]; if (q.n < L.length) { if (!q.st && q.t > .15 + q.n * 1.4) { q.st = 1; q.x = L[q.n][0] * w; q.y = L[q.n][1] * h; q.go(.4); } if (q.st && q.t > .62 + q.n * 1.4) { q.st = 0; q.n++; q.tap(); } } }
-      else if (k !== 'hunt') {
+      else if (k === 'joy') { /* 四面八方自由跑：左下角按住，往最近的燈那邊拖 */
+        if (q.t < .45 || !z.near8) return; if (!q.dn) { q.dn = 1; q.ev('d'); if (q.h) q.h.dn(1); q.px = q.x; q.py = q.y; } c = z.near8(); if (!c) return; s = z.w.at(c.x, c.z); tx = Math.atan2(s[0] - X1, -s[1]); ty = Math.min(w, h) * .085; s = 1 - Math.exp(-dt * 7); q.x += (q.px + Math.sin(tx) * ty - q.x) * s; q.y += (q.py - Math.cos(tx) * ty - q.y) * s; q.ev('m');
+      } else if (k !== 'hunt') {
         if (k === 'lr') { c = (z.rk && z.rk.L || []).filter(function (r) { return !r.wq && r.z < -3; }).sort(function (a, b) { return b.z - a.z; })[0]; tx = c ? clamp(c.x, -2.4, 2.4) : Math.sin(q.t * 2) * 1.8; ty = -.4; }
         else if (k === 'cir') { tx = Math.cos(q.t * 2.1 - 1.6) * 2.6; ty = .9 + Math.sin(q.t * 2.1 - 1.6) * 1.5; }
         else { c = (g.coins && g.coins.L || []).filter(function (c) { return c.on === 1 && c.x > p.x + .7; }).sort(function (a, b) { return a.x - b.x; })[0]; tx = z.M === 'chase' ? (por ? .9 : 1.7) : por ? -.4 : .5; ty = c && c.x < p.x + 9 ? c.y - Y1 : .9 + Math.sin(q.t * 2) * 1.3; if (z.pl) z.pl.forEach(function (o) { if (o.on && o.x > p.x - .4 && o.x < p.x + 4 && o.y0 !== undefined) ty = (o.y0 + o.y1) / 2 - Y1; }); }
@@ -74,7 +77,7 @@
       }
     },
     /* 手指現在放在螢幕的哪裡 */
-    sz: function (k) { var q = this, g = q.g, z = g.sky, s, por = g.e.W < g.e.H; if (k === 'hop' || k === 'beat' || k === 'sh') { q.x = g.e.W * (por ? .66 : .72); q.y = g.e.H * (por ? .60 : .58); return; } if (k === 'maze') return; s = g.e.scr(W.bend(V(z.bx + q.ox, Y1 + q.oy, 0)), 0); q.x = clamp(s.x, 12, g.e.W - 12); q.y = clamp(s.y, 12, g.e.H - 12); }
+    sz: function (k) { var q = this, g = q.g, z = g.sky, s, por = g.e.W < g.e.H; if (k === 'hop' || k === 'beat' || k === 'sh') { q.x = g.e.W * (por ? .66 : .72); q.y = g.e.H * (por ? .60 : .58); return; } if (k === 'maze') return; if (k === 'joy') { if (!q.dn) { q.x = g.e.W * (por ? .26 : .22); q.y = g.e.H * (por ? .74 : .70); } return; } s = g.e.scr(W.bend(V(z.bx + q.ox, Y1 + q.oy, 0)), 0); q.x = clamp(s.x, 12, g.e.W - 12); q.y = clamp(s.y, 12, g.e.H - 12); }
   };
 
   /* ===== 進到這種玩法（封面、示範用：不坐交通工具，用翅膀）===== */
