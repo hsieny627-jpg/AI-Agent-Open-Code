@@ -1,11 +1,11 @@
 """戰士位階的名字（老師 2026-12-26 訊息 72：高雅、powerful、莊重、神聖、沉穩、有力量、讓人信任的厚實感）
-   python -I world1/tools/rank/name.py 輸出資料夾 [甲|乙]   ➜ n0a n0b … n6a n6b n6c .webp（透明背景；一個名字切兩半，因為每個英文字正下方要對齊它的中文）
+   python -I world1/tools/rank/name.py 輸出資料夾   ➜ n0a n0b … n6a n6b n6c .webp（透明背景；一個名字切兩半，因為每個英文字正下方要對齊它的中文）
    字型：源石黑體 特粗（about-my-family/assets/fonts，SIL OFL 1.1）；每一階用勳章自己的金屬顏色；光從左上來，下面有厚度
    大小一律照字框（1 個字 ＝ 1 格，字和字中間 .12 格，四周留 .10 格）➜ 網頁上：圖高 ＝ 1.2 格；兩半接起來 margin-left ＝ －.08 格"""
 import os, sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'about-my-family/assets/fonts/GenSekiGothic2TW-H.otf')
-NAME = {'甲': ['見習戰士', '銀刃劍士', '精銳戰士', '星際戰士', '獅心統帥', '蒼穹劍聖', '戰神'], '乙': ['見習戰士', '疾風戰士', '精銳戰士', '星際戰士', '雷霆統帥', '蒼穹聖騎士', '戰神']}
+NAME = {'甲': ['見習戰士', '銀刃劍士', '精銳戰士', '星際戰士', '蒼穹戰將', '雷霆統帥', '戰神']}      # 老師 2026-12-27 訊息 89 決定第五、六階；第二、四階照舊
 SP, MG = .12, .10
 def mask(t, z, thin=.010, k=3):
     Z = z * k; f = ImageFont.truetype(F, Z); asc = f.getmetrics()[0]; n = len(t); im = Image.new('L', (int(Z * (n + (n - 1) * SP + 2 * MG)), int(Z * (1 + 2 * MG))), 0); d = ImageDraw.Draw(im)

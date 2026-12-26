@@ -68,7 +68,7 @@
       var r = h.rig, a = W.ROBES[n].add, u = { value: -9 }, L = [], q, t0 = h.robe && !W.ROBES[h.robe.n].add; if (!a) L = (h.robe ? h.robe.L.map(function (z) { return z[2]; }) : []).concat(r.O.filter(function (o) { return o.geometry === r.c.G.cloth; })).map(function (o) { return old(o, u); });
       h.robeOn(n, function () {
         q = h.robe; q.bu[0].value = 0; q.bu[1].value = 0; q.noC = 1; q.uf.value = 0; L.forEach(function (o) { r.r.add(o); o.bind(r.sk, new T.Matrix4()); }); if (!a && !t0) r.tl.v0(true);
-        cb({ set: function (k) { q.bu[0].value = k; u.value = k * 2.2; if (!a && k > .42 && !t0) { t0 = 1; r.tl.v0(false); } }, cape: function (k) { q.noC = 0; q.uf.value = k; }, crown: function (k) { q.bu[1].value = k; }, done: function () { q.bu[0].value = 9; q.bu[1].value = 1; q.uf.value = 9; q.noC = 0; if (!a) r.tl.v0(false); L.forEach(function (o) { r.r.remove(o); o.material.dispose(); }); L = []; } });
+        cb({ set: function (k) { q.bu[0].value = k; u.value = (k - .26) * 2.25; if (!a && k > .42 && !t0) { t0 = 1; r.tl.v0(false); } }, cape: function (k) { q.noC = 0; q.uf.value = k; }, crown: function (k) { q.bu[1].value = k; }, done: function () { q.bu[0].value = 9; q.bu[1].value = 1; q.uf.value = 9; q.noC = 0; if (!a) r.tl.v0(false); L.forEach(function (o) { r.r.remove(o); o.material.dispose(); }); L = []; } });
       });
     });
   };
