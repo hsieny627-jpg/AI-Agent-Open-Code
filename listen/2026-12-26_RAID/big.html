@@ -16,6 +16,8 @@
   function me0(){var o={},m=q.get('me');if(m)o[m]=q.get('who')==='b25'?'b25':'b24';return o}
   function go(){
     r=window.R=new W.Raid(document.getElementById('w'),{seats:L,rules:q.get('rules')==='0'?0:1,q:+q.get('q')||0,dpr:+q.get('dpr')||0,fm:q.get('fm')||'',fx:q.get('fx')||'',who:me0(),from:+q.get('p')||1,cls:'304',classes:[{c:'307',t:171},{c:'311',t:188}]});var ST=[];for(i=1;i<=16;i++)ST.push(i);ST.sort(function(){return Math.random()-.5});if(q.get('st'))ST=q.get('st').split(',').map(Number);r.places(ST);
+    /* 假的學生：每個人的位階不一樣（大部分是前三階）；打贏以後有兩個人升階 */
+    r.RKS={};L.forEach(function(s){var x=Math.random(),W0=[.30,.58,.78,.90,.96,.99],k=0;while(k<6&&x>W0[k])k++;r.RKS[s]=k});r.onResult=function(){var B=L.filter(function(s){return String(s)!==q.get('me')&&r.RKS[s]<5}).sort(function(){return Math.random()-.5});[1.6,3.4].forEach(function(t,i){r.at(t,function(){if(B[i])r.rankIs(B[i],r.RKS[B[i]]+1,1)})})};
     r.again=function(){r.reset();r.go1()};
     /* 假的學生：每個人快慢不一樣 */
     var me=+q.get('me')||0,B=L.filter(function(s){return s!==me}).map(function(s){return{s:s,v:(6+Math.random()*7)/(+q.get('sp')||1),t:0}});B.forEach(function(x){x.t=x.v*(.25+Math.random()*.9)});r.tick=function(dt){if(r.mode!=='fight'&&r.mode!=='boss')return;B.forEach(function(x){x.t-=dt;if(x.t<=0){x.t=x.v*(.65+Math.random()*.7);r.hit(x.s,40+Math.floor(Math.random()*60))}})};

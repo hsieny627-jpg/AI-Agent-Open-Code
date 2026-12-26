@@ -28,7 +28,7 @@
   F[0].src='big.html?wait=1&me=1&n='+(q.get('n')||28)+hm+ps('how')+ps('p')+ps('st')+ps('sp')+ps('q')+ps('man');F[1].src='pad.html?s=1&g='+(q.get('g')||3)+hm+ps('who')+ps('q')+ps('man')+ps('bot');
   function R(){try{return F[0].contentWindow.R}catch(e){return null}}function P(){return F[1].contentWindow}
   var t=setInterval(function(){var a=F[0].contentWindow,b=P();if(!a||!b||!a.ready||!b.ready)return;clearInterval(t);bt.disabled=false;bt.textContent='▶ 開始';window.ready=1},150);
-  bt.onclick=function(){go.style.display='none';on=1;P().LINK.on=function(en,big){R().hit(1,en,big)};F[0].contentWindow.begin();tick()};
+  bt.onclick=function(){go.style.display='none';on=1;P().LINK.on=function(en,big){R().hit(1,en,big)};P().LINK.onRank=function(i,up){R().rankIs(1,i,up)};if(P().LINK.rk)R().rankIs(1,P().LINK.rk[0],0);F[0].contentWindow.begin();tick()};
   function tick(){if(!on)return;var r=R();if(r&&r.padS&&P().LINK)P().LINK.S=r.padS(1);window.requestAnimationFrame(tick)}
   window.sync=function(){var r=R();P().LINK.S=r.padS(1)};
 })();

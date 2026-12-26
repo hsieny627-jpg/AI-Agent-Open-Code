@@ -8,13 +8,13 @@
    ・位階一直累加（rank.js），每一局都接著升
    ・升階：一隻打完、下一隻出來以前才演典禮，不打斷作答
    🔒 想答案的時候畫面不震、不閃：紅光是慢慢變大，不閃
-   放在 rank.js、power.js 後面；raidpad.js 也用 W.rkRise */
+   放在 rank.js、power.js 後面；全班一起打怪獸的平板 ➜ 全班打贏以後才演典禮（raidpad.js 用 W.rkRise）*/
 (function () {
   'use strict';
   var W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, lerp = U.lerp, rnd = U.rnd, el = W.el, P = W.Duel.prototype, GM = W.FGM, RK = W.RK, EN = W.EN;
   var C = W.FTE = { dr: 1, drPad: .5, at: 12, at1: 20 };
   /* 每一招、每一種大招（技能）要第幾階（0 ＝ 見習戰士）。每一階都有一個自己專屬的技能 ＝ rkgear.js 的 W.RG[階].sk ➜ 每一局第一次 ⚡ 滿一定放這一個；突然的驚喜（星砲、機甲、夥伴）每個人都有 */
-  var MV = { str: 0, flr: 0, bls: 0, vol: 1, vly: 1, wpn: 1, xsl: 2, fly: 3, pet: 4, brk: 5 };
+  var MV = { str: 0, flr: 0, bls: 0, vol: 1, vly: 1, wpn: 1, xsl: 2, fly: 3, bow: 3, pet: 4, brk: 5 };
   var UV = { fireball: 0, horse: 0, claws: 1, light: 1, flion: 2, icebird: 2, comet: 3, clock: 3, dragon: 4, dpower: 4, cannon: 4, ltiger: 5, beam: 5, laser: 5, sword: 6, hole: 6, robot: 6 };
   W.UV = UV;
   W.TTD['FINAL ROUND'] = ['最後的', '關卡'];
@@ -25,7 +25,12 @@
   /* ===== 照位階選招 ===== ⚡ 少 ➜ 比較基本的；⚡ 多 ➜ 這一階最強的 */
   P.mvL = function (t) { var r = lv(this), L = Object.keys(MV).filter(function (k) { return GM[k] && MV[k] <= r; }), M = t === 'a' ? L.filter(function (k) { return MV[k] <= Math.max(0, r - 2); }) : t === 'c' ? L.filter(function (k) { return MV[k] >= Math.min(4, Math.max(0, r - 1)); }) : L; return M.length ? M : L; };
   /* 打倒的最後一下（⚡ 沒滿的時候）*/
-  P.hvL = function () { var r = lv(this); return (r < 1 ? ['flr', 'bls'] : r < 2 ? ['bls', 'vol', 'vly'] : r < 4 ? ['wpn', 'xsl'] : ['wpn', 'pet', 'xsl']).filter(function (x) { return GM[x]; }); };
+  P.hvL = function () { var r = lv(this); return (r < 1 ? ['flr', 'bls'] : r < 2 ? ['bls', 'vol', 'vly'] : r < 4 ? ['wpn', 'xsl', 'wpn'] : ['wpn', 'pet', 'xsl', 'bow']).filter(function (x) { return GM[x]; }); };
+  /* 大招：第 1、3、5… 次 ＝ 這一階自己專屬的（rkgear.js 的 W.RG[階].sk），第 2、4、6… 次 ＝ 以前學會的抽一個（跟 World One 一樣）*/
+  var UT = P.ult; P.ult = function (fin) {
+    var D = this, r = lv(D), own = W.RG && W.RG[r] && W.RG[r].sk; if (D.o.ult || D.en < 100 || D._how || D.rkI === undefined || !own || !W.FULT[own]) return UT.call(D, fin);
+    D.o.ult = (D.ulN || 0) % 2 ? W.bag('ful', Object.keys(W.FULT), function (k) { return (UV[k] || 0) <= r && k !== own; }) : own; D.ulN = (D.ulN || 0) + 1; if (W.fult2Pre) W.fult2Pre(D.o.ult); UT.call(D, fin); D.o.ult = undefined;
+  };
   P.ulL = function () { var r = Math.max(lv(this), RK.of(RK.tot(this))); return function (k) { return (UV[k] || 0) <= r; }; };
   var AC = P.act; P.act = function (i, n, fin) { var D = this, k = D.rkN, m = D.o.mv; D.tzOff && D.tzOff(); if (k && !m && n - 1 - i > 2 && GM[k]) { D.rkN = ''; D.o.mv = k; AC.call(D, i, n, fin); D.o.mv = m; return; } return AC.call(D, i, n, fin); };
 
@@ -51,7 +56,7 @@
   }
 
   /* ===== 接進打怪獸 ===== */
-  W.rkNew = function (D) { css(); D.rkN = ''; if (D.tz) aura(D, 0); D.tz = { st: 0, t: 0, n: 0, sp: null, had: 0 }; D.x2 = 0; if (D._rkU) RK.drop(D); RK.zero(D); D.H.en.classList.remove('dbl', 'low'); gear(D); };
+  W.rkNew = function (D) { css(); D.rkN = ''; D.ulN = 0; if (D.tz) aura(D, 0); D.tz = { st: 0, t: 0, n: 0, sp: null, had: 0 }; D.x2 = 0; if (D._rkU) RK.drop(D); RK.zero(D); D.H.en.classList.remove('dbl', 'low'); gear(D); };
   var FR = P.fresh; P.fresh = function () { var D = this, keep = D.rkKeep; D.rkKeep = 0; D.rk0 = keep ? RK.tot(D) : 0; FR.call(D); W.rkNew(D); };
   var GA = P.gain; P.gain = function (from, sec, s1, s2) { var D = this, n = GA.call(D, from, sec, s1, s2); if (D.x2 && !D._how) { D.en = Math.min(100, D.en + n); D.pt += n; if (!from) { D.enV = D.en; D.ptV = D.pt; } EN.pop(D, '+' + 2 * n); } return n; };
   var IT = P.intro; P.intro = function (ns, q) { var D = this; D.x2 = D.o.max > 1 && D.round >= D.o.max && !D._how ? 1 : 0; if (D.H.en) { if (D.x2 && !D.H.en.querySelector('.x2')) { var x = document.createElement('em'); x.className = 'x2'; x.textContent = '✖2'; D.H.en.appendChild(x); } D.H.en.classList.toggle('dbl', !!D.x2); } if (D.tz) { D.tz.st = 0; D.tz.t = 0; aura(D, 0); } return IT.call(D, ns, q); };
