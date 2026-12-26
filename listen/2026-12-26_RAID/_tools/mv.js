@@ -1,0 +1,10 @@
+// 一招一招拍
+const ROOT0 = require('path').join(__dirname, '../../..');
+// 一招一招拍：node mv.js 前綴 寬x高 "參數" "招式,招式…" "秒,秒,…"（每一招：第 4 號打一隻，拍幾張接成一排）
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), R = process.env.ROOT || ROOT0;
+(async () => { const [pre, vp, qs, MV, TS] = process.argv.slice(2), [W, H] = vp.split('x').map(Number), sv = await require(R + '/tools/serve.js').serve(), br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const p = await br.newPage({ viewport: { width: W, height: H } }); p.on('pageerror', e => console.log('ERR', e.message, (e.stack || '').split('\n').slice(1, 3).join(' | '))); await p.goto(sv.url + '/listen/2026-12-26_RAID/big.html?man=1&dpr=1&q=3&how=0&' + qs); await p.waitForFunction(() => window.ready === 1, null, { timeout: 90000 }).catch(() => console.log('no')); await p.waitForTimeout(500);
+  await p.evaluate(() => { window.adv = s => { for (let i = 0; i < Math.round(s * 60); i++) R.step(1 / 60); }; });
+  await p.evaluate(() => { let n = 0; while (R.mode !== 'fight' && n++ < 1200) R.step(1 / 60); R.tick = null; });
+  for (const m of MV.split(',')) { await p.evaluate(m => { const big = m[0] === '*', x = big ? m.slice(1) : m; R.o.fm = R.o.fx = x; const h = R.hs[4], f = R.F.filter(f => f.on && f.st !== 'run' && !f.big && f.k)[2] || R.F.filter(f => f.on)[0]; if (!f) return; h.en = big ? 100 : 60; R.solo(h, f, { w: [4], pt: 100, k: 'solo' }, big); }, m); let t0 = 0, i = 0; for (const t of TS.split(',').map(Number)) { await p.evaluate(s => adv(s), t - t0); t0 = t; await p.evaluate(() => R.e.render()); await p.screenshot({ path: pre + m.replace('*', 'X') + (++i) + '.jpg', type: 'jpeg', quality: 88 }); } await p.evaluate(() => adv(1.6)); }
+  console.log('info', JSON.stringify(await p.evaluate(() => ({ calls: R.e.R.info.render.calls, tri: R.e.R.info.render.triangles, fail: E3.fail || 0, mode: R.mode })))); await br.close(); sv.close(); })();

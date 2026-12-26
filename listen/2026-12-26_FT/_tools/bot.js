@@ -1,0 +1,10 @@
+// 自動玩
+const ROOT0 = require('path').join(__dirname, '../../..');
+// node bot.js 前綴 寬x高 "參數" ：自己玩完一整局（固定時間快轉），結束頁拍照
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), R = ROOT0;
+(async () => { const [pre, vp, qs] = process.argv.slice(2), [W, H] = vp.split('x').map(Number), sv = await require(R + '/tools/serve.js').serve(), br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const p = await br.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); let err = 0; p.on('pageerror', e => { err++; console.log('ERR', e.message, (e.stack || '').split('\n').slice(1, 4).join(' | ')); }); p.on('console', m => { const t = m.text(); if (/error|warn/i.test(m.type()) && !/GPU stall|GL Driver|swiftshader/i.test(t)) console.log('LOG', t.slice(0, 300)); }); await p.route('**/*', r => /firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
+  await p.goto(sv.url + '/listen/2026-12-26_FT/index.html?man=1&cov=1&how=0&dpr=.5&q=2&' + qs); await p.waitForFunction(() => window.ready === 1, null, { timeout: 90000 }); await p.evaluate(() => document.getElementById('ld').style.display = 'none');
+  await p.evaluate(() => { W1.mute = 1; document.querySelector('.fdm .go').click(); }); let r, n = 0, seen = {}; const T0 = Date.now();
+  while (n++ < 90 && Date.now() - T0 < 100000) { r = await p.evaluate(() => { const t0 = performance.now(); while (performance.now() - t0 < 900) { if (D._cg) break; D.step(1 / 60); } if (!D._cg) D.e.render(); return W1.boutState(D); }); seen[r.round] = (seen[r.round] || 0) + 1; if (r.end) break; }
+  await p.waitForTimeout(1200); await p.screenshot({ path: pre + '.jpg', type: 'jpeg', quality: 86 }); console.log(vp, JSON.stringify(r), JSON.stringify(seen), 'err', err, 'fail', await p.evaluate(() => E3.fail || 0), JSON.stringify(await p.evaluate(() => ({ st: Object.assign({}, D.stat, { sen: D.stat.sen.map(q => q.en + ' ' + q.miss) }), best: D.best })))); await br.close(); sv.close(); })();

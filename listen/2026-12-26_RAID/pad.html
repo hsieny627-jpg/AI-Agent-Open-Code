@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>全班一起打怪獸：學生的平板（示範）</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0a1a4a;overflow:hidden;overscroll-behavior:none}
+#w{position:fixed;left:0;top:0;right:0;bottom:0}
+#ld{position:fixed;left:0;top:0;right:0;bottom:0;background:radial-gradient(90% 90% at 50% 35%,#24509f,#0a1536);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;z-index:50;transition:opacity .5s}
+#ld i{display:block;width:min(70vw,560px);height:26px;border-radius:13px;border:3px solid #e0b25a;background:#0a1536;overflow:hidden;box-shadow:0 0 0 2px #6d420c}#ld i u{display:block;height:100%;width:6%;background:linear-gradient(180deg,#fff3b8,#ffc93a 46%,#f0a11c);transition:width .25s}#ld span{font-size:28px}
+</style></head><body><div id="w"></div><div id="ld"><span>平板準備中…</span><i><u></u></i></div>
+<script src="../../vs/a3/three.min.js"></script><script src="../../world1/bend.js"></script><script src="../../vs/a3/eng.js"></script>
+<script src="../../world1/deck.js"></script><script src="../../world1/bank.js"></script><script src="../../world1/terr.js"></script><script src="../../world1/zones.js"></script><script src="../../world1/rig.js"></script><script src="../../world1/fx.js"></script><script src="../../world1/hero.js"></script><script src="../../world1/play.js"></script><script src="../../world1/actors.js"></script><script src="../../world1/ui.js"></script><script src="../../world1/flow.js"></script><script src="../../world1/how.js"></script><script src="../../world1/quest.js"></script><script src="../../world1/end.js"></script><script src="../../world1/wonder.js"></script><script src="../../world1/ult.js"></script><script src="../../world1/ult2.js"></script><script src="../../world1/gear.js"></script><script src="../../world1/vault.js"></script><script src="../../world1/trip.js"></script><script src="../../world1/ride.js"></script><script src="../../world1/ride2.js"></script><script src="../../world1/mech.js"></script><script src="../../world1/gun.js"></script>
+<script src="../../world1/pet.js"></script><script src="../../world1/nm.js"></script>
+<script src="../../world1/stage.js"></script><script src="../../world1/duel.js"></script><script src="../../world1/foes.js"></script><script src="../../world1/crowd.js"></script><script src="../../world1/foe2d.js"></script><script src="../../world1/super.js"></script><script src="../../world1/moves.js"></script><script src="../../world1/bout.js"></script><script src="../../world1/energy.js"></script><script src="../../world1/power.js"></script><script src="../../world1/raidpad.js"></script>
+<script>
+(function(){
+  /* 大螢幕 ➜ 平板：window.LINK.S（大螢幕每一格放進來）；平板 ➜ 大螢幕：window.LINK.hit（大螢幕接走）。單獨打開（?man=1）＝ 自己假裝大螢幕，拍照、量測用 */
+  var q=new URLSearchParams(location.search),W=W1,b=document.querySelector('#ld u'),ld=document.getElementById('ld'),D,k=0,L=window.LINK={S:null,log:[],hit:function(en,big){L.log.push([en,big]);if(L.on)L.on(en,big)}};E3.base('../../vs/a3/');
+  function go(){
+    var who=q.get('who');if(!W.WHO[who])who='b24';D=window.D=new W.Pad(document.getElementById('w'),{seat:+q.get('s')||1,g:+q.get('g')||3,who:who,q:+q.get('q')||0,dpr:+q.get('dpr')||0,link:L});b.style.width='40%';D.bot=+q.get('bot')||0;if(q.get('mv'))D.o.mv=q.get('mv');if(q.get('ult'))D.o.ult=q.get('ult');
+    var n=0,t=setInterval(function(){n++;var p=E3.pend();b.style.width=Math.min(96,40+n*3)+'%';if(!(D.moOK&&D.A.b.ready()&&p===0&&n>2))return;clearInterval(t);b.style.width='100%';D.A.idle(0);D.A.up(.001);D.go(function(){window.ready=1;if(!q.get('man'))D.start();ld.style.opacity=0;setTimeout(function(){ld.style.display='none'},520);});},100);
+  }
+  var f=document.fonts&&document.fonts.load?document.fonts.load('700 40px Andika','Aa'):Promise.resolve(),once=function(){if(k)return;k=1;setTimeout(go,30)};f.then(once,once);setTimeout(once,2500);
+})();
+</script></body></html>
