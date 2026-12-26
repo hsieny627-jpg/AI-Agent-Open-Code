@@ -15,11 +15,18 @@ class Beast:
     def __init__(s, C):
         s.C = C; s.a = PR.rd(C['src']); s.a = cv2.resize(s.a, (2688, 1512), interpolation=cv2.INTER_LANCZOS4) if s.a.shape[1] != 2688 else s.a; s.sh = s.a.shape[:2]; s.m = PR.cut(s.a, C.get('tol', 16)); bg = np.median(s.a[:8].reshape(-1, 3), 0); s.mm = (np.abs(cv2.GaussianBlur(s.a, (0, 0), .8) - bg).max(2) > 30).astype(np.uint8); s.M = PR.Mesh(); s.par = {}; s.cF, s.cB, s.cS = [v * K for v in C['c']]; s.Y0 = C['y0'] * K; s.S = C['h'] / ((C['y0'] - C['top']) * K)
         # 三張圖（正、背、側）排在一起；圖外面用旁邊的顏色補滿
-        z = s.z = C.get('z', .8); s.r = {}; col = []; x = 0
-        for k in 'FBS': x0, y0, x1, y1 = [int(v * K) for v in C['box'][k]]; q = np.maximum(s.m, s.mm)[y0:y1, x0:x1]; e = cv2.erode(q, np.ones((5, 5), np.uint8)); im = PR.fillup(s.a[y0:y1, x0:x1], e); h = C.get('H', 1024); w = int(round((x1 - x0) * z)); im = cv2.resize(im, (w, int(round((y1 - y0) * z))), interpolation=cv2.INTER_AREA); s.r[k] = (x0, y0, x, w, im.shape[0]); col.append(im); x += w
-        s.H = max(c.shape[0] for c in col); s.H += -s.H % 4; s.W = x + (-x % 4); s.col = np.zeros((s.H, s.W, 3), np.float32) + 60
-        for k, c in zip('FBS', col): s.col[:c.shape[0], s.r[k][2]:s.r[k][2] + c.shape[1]] = c
-    def uv(s, k, X, Y): x0, y0, ox, w, h = s.r[k]; return np.stack([(ox + np.clip((np.asarray(X) - x0) * s.z, 1.5, w - 1.5)) / s.W, np.clip((np.asarray(Y) - y0) * s.z, 1.5, h - 1.5) / s.H], -1)
+        #   zz ＝ 每一個方向自己的大小（例：從正面看的巨人，正面放大、背面側面小）；up ＝ 先放大 2 倍的正面圖；st ＝ 1 側面放在背面下面
+        z = C.get('z', .8); zz = C.get('zz', {}); s.r = {}; col = []; x = 0; yb = 0
+        for k in 'FBS':
+            x0, y0, x1, y1 = [int(v * K) for v in C['box'][k]]; zk = zz.get(k, z); q = np.maximum(s.m, s.mm)[y0:y1, x0:x1]; e = cv2.erode(q, np.ones((5, 5), np.uint8)); im = s.a[y0:y1, x0:x1]
+            if k in C.get('up', {}): im = PR.rd(C['up'][k]); e = cv2.resize(e, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
+            im = PR.fillup(im, e); w = int(round((x1 - x0) * zk)); im = cv2.resize(im, (w, int(round((y1 - y0) * zk))), interpolation=cv2.INTER_AREA); oy = 0
+            if C.get('st') and k == 'S': x -= s.r['B'][3]; oy = yb + 4
+            s.r[k] = (x0, y0, x, w, im.shape[0], oy, zk); col.append(im); x += w; yb = im.shape[0]
+        if C.get('st'): x = max(q[2] + q[3] for q in s.r.values())
+        s.H = max(c.shape[0] + s.r[k][5] for k, c in zip('FBS', col)); s.H += -s.H % 4; s.W = x + (-x % 4); s.col = np.zeros((s.H, s.W, 3), np.float32) + 60
+        for k, c in zip('FBS', col): s.col[s.r[k][5]:s.r[k][5] + c.shape[0], s.r[k][2]:s.r[k][2] + c.shape[1]] = c
+    def uv(s, k, X, Y): x0, y0, ox, w, h, oy, z = s.r[k]; return np.stack([(ox + np.clip((np.asarray(X) - x0) * z, 1.5, w - 1.5)) / s.W, (oy + np.clip((np.asarray(Y) - y0) * z, 1.5, h - 1.5)) / s.H], -1)
     def X(s, x, y, z): return np.stack(np.broadcast_arrays((np.asarray(x) - s.cF) * s.S, (s.Y0 - np.asarray(y)) * s.S, np.asarray(z) * s.S), -1)
     def part(s, k, par, piv): x, y, z = piv; s.M.part(k, s.X(x * K, y * K, (z * K - s.cS))); s.par[k] = par
     def poly(s, P, mir=0): P = A_(P); return P if not mir else np.stack([2 * s.cF - P[:, 0], P[:, 1]], 1)
@@ -45,11 +52,46 @@ class Beast:
         smp = lambda x, y: h[np.clip(np.asarray(y).astype(int), 0, s.sh[0] - 1), np.clip(np.asarray(x).astype(int), 0, s.sh[1] - 1)]; T0 = len(s.M.T); PR.relief(s.M, m, np.stack([gx.ravel(), gy.ravel()], 1), smp, lambda x, y, zz: s.X(x, y, np.asarray(zz) + z0), lambda x, y: s.uv('F', x, y), d=d, eps=1.6, wall=lambda x, y: np.full(np.shape(x), wall))
     def disc(s, cx, cy, r, z, h, n=40, mir=0, tl=0.):  # 圓的（時鐘、齒輪）：正面是圖
         c0 = np.array([cx, cy, 0]) * K; R = r * K; th = np.arange(n + 1) / n * 2 * pi; z0 = z * K - s.cS; rg = [(0, 1.), (.55, 1.), (.93, 1.), (1., .72), (1., -1.)]; P = np.array([np.stack([c0[0] + np.cos(th) * R * k, c0[1] + np.sin(th) * R * k, np.full(n + 1, z0 + h * K * q)], -1) for k, q in rg]); r_, c = P.shape[:2]; i = np.arange(r_ * c).reshape(r_, c); a, b, d, e = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, :-1].ravel(), i[1:, 1:].ravel(); F = np.concatenate([np.stack([a, b, d], 1), np.stack([b, e, d], 1)]); Q = P.reshape(-1, 3); W = s.X(Q[:, 0], Q[:, 1], Q[:, 2]); N = np.cross(W[F[:, 1]] - W[F[:, 0]], W[F[:, 2]] - W[F[:, 0]]); F = F[:, ::-1] if N[:, 2].sum() < 0 else F; s.M.tri(W, s.uv('F', c0[0] + (Q[:, 0] - c0[0]) * .97, c0[1] + (Q[:, 1] - c0[1]) * .97), F)
+    def rock(s, fr, c, h, rot, pt, seed=0, bv=.24, tl=.10, sc=1.):
+        """一塊切出來的石頭（每一面都是平的）：fr(P) ＝ 自己的座標 ➜ 公尺；c ＝ 中心、h ＝ 半徑（左右、上下、前後）、rot ＝ 轉幾度；pt ＝ 正面圖上的哪一塊石頭當花紋 (中心x, 中心y, 寬, 高)，1792 的座標"""
+        from scipy.spatial import HalfspaceIntersection, ConvexHull
+        R = np.random.RandomState(seed); h = np.asarray(h, float); m = h.min(); A = []
+        for i in range(3):
+            for q in (1, -1): n = np.zeros(3); n[i] = q; n += R.uniform(-tl, tl, 3) * (np.arange(3) != i); n /= np.linalg.norm(n); A.append(np.r_[n, -h[i]])
+        for i in range(3):
+            for a in (1, -1):
+                for b in (1, -1): n = np.zeros(3); j, k = [x for x in range(3) if x != i]; n[j], n[k] = a, b; n += R.uniform(-.16, .16, 3); n /= np.linalg.norm(n); A.append(np.r_[n, -(np.abs(n) @ h - m * bv * R.uniform(.7, 1.35))])
+        for a in (1, -1):
+            for b in (1, -1):
+                for d in (1, -1): n = np.array([a, b, d], float) + R.uniform(-.2, .2, 3); n /= np.linalg.norm(n); A.append(np.r_[n, -(np.abs(n) @ h - m * bv * R.uniform(1.5, 2.4))])
+        A = np.array(A); V_ = HalfspaceIntersection(A, np.zeros(3)).intersections; V_ = V_[np.isfinite(V_).all(1)]; a, b, d = np.radians(rot); Rx, Ry, Rz = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]]), np.array([[np.cos(b), 0, np.sin(b)], [0, 1, 0], [-np.sin(b), 0, np.cos(b)]]), np.array([[np.cos(d), -np.sin(d), 0], [np.sin(d), np.cos(d), 0], [0, 0, 1]]); RR = Rz @ Ry @ Rx
+        x0, y0, pw, ph = [v * K for v in pt]; px = 1 / s.S / sc
+        for n in A:  # 一面一面
+            on = np.abs(V_ @ n[:3] + n[3]) < 1e-6; q = V_[on]
+            if len(q) < 3: continue
+            q = q[np.unique(np.round(q, 5), axis=0, return_index=True)[1]]
+            if len(q) < 3: continue
+            nn = n[:3]; up = np.array([0, 1., 0]) if abs(nn[1]) < .8 else np.array([0, 0, 1.]); u = np.cross(up, nn); u /= np.linalg.norm(u); v = np.cross(nn, u); ce = q.mean(0); an = np.arctan2((q - ce) @ v, (q - ce) @ u); q = q[np.argsort(an)]; e = R.uniform(-1, 1, 3) * 2e-4  # 每一面差一點點 ➜ 邊邊是硬的
+            Q = np.concatenate([ce[None], q]) + e; off = R.uniform(-.5, .5, 2) * [pw * .4, ph * .4]; X, Y = x0 + off[0] + (Q - ce) @ u * px, y0 + off[1] - (Q - ce) @ v * px; X, Y = np.clip(X, x0 - pw / 2, x0 + pw / 2), np.clip(Y, y0 - ph / 2, y0 + ph / 2); k = len(q); F = np.array([[0, i + 1, (i + 1) % k + 1] for i in range(k)]); W = fr((RR @ Q.T).T + np.asarray(c)); N = fr((RR @ (nn[None] * .01 + ce[None]).T).T + np.asarray(c))[0] - W[0]; g = np.cross(W[1] - W[0], W[2] - W[0]); F = F[:, ::-1] if g @ N < 0 else F; s.M.tri(W, s.uv('F', X, Y), F)
+    def fist(s, L, piv, ax, mir, sz=1.):
+        """大石頭拳頭：piv ＝ 手腕（1792 的座標）、ax ＝ 前臂的方向；自己的座標 ＝ （左右、手背、往前打），往前打的那一面 ＝ 四根手指的關節"""
+        o = s.X(piv[0] * K, piv[1] * K, piv[2] * K - s.cS); d = np.array([ax[0], ax[1], 0.]); d /= np.linalg.norm(d); w = np.array([-d[1], d[0], 0.]) * (-1 if -d[1] < 0 else 1); g = -1 if mir else 1
+        fr = lambda P: o + sz * (np.asarray(P)[:, :1] * g * w + np.asarray(P)[:, 1:2] * np.array([0, 0, 1.]) + np.asarray(P)[:, 2:3] * d)
+        a, b, c, e, f = (238, 648, 52, 52), (292, 548, 46, 56), (214, 800, 46, 66), (232, 588, 38, 40), (412, 292, 40, 56)  # 膝蓋、腰、小腿、大腿、肩膀的石頭
+        s.rock(fr, (-.15, .10, .19), (.155, .155, .20), (0, 4, 3), a, 1); s.rock(fr, (.155, .10, .19), (.155, .16, .20), (0, -4, -3), c, 2)  # 手背兩大塊
+        for i in range(4):  # 四根手指（小指 ➜ 食指）：關節、前面、彎進去
+            x = -.245 + i * .163; r = [.90, 1.0, 1.05, .98][i]; s.rock(fr, (x, .165, .405), (.080, .085 * r, .095), (-28, 0, [3, 1, -1, -3][i]), [b, f, a, c][i], 10 + i, bv=.42); s.rock(fr, (x, -.005, .500), (.080, .150 * r, .088), (4, 0, [2, 1, -1, -2][i]), [f, a, c, b][i], 20 + i, bv=.36); s.rock(fr, (x * .98, -.165, .385), (.076, .070, .120), (24, 0, 0), e, 30 + i)
+        s.rock(fr, (.235, -.150, .300), (.105, .095, .150), (10, 18, 0), a, 41); s.rock(fr, (.130, -.215, .470), (.155, .078, .085), (8, -14, 9), c, 42, bv=.36); s.rock(fr, (-.075, -.205, .490), (.090, .068, .078), (4, 6, -6), f, 43, bv=.42)  # 大拇指
+        # 石頭中間的光：裡面一塊會發光的（時鐘中間的顏色）
+        s.rock(fr, (0, -.02, .315), (.285, .165, .170), (0, 0, 0), (290, 364, 8, 8), 50, bv=.30, tl=.0)
+        # 手腕的銅環（肩膀齒輪的顏色）
+        for z, r in ((-.02, .205), (.035, .222)): t = np.arange(21) / 20 * 2 * pi; ri = np.array([(r * .96, z - .028), (r, z - .018), (r, z + .018), (r * .96, z + .028)]); P = np.stack([np.stack([np.cos(t) * a_, np.sin(t) * a_ + .01, np.full(21, q)], 1) for a_, q in ri]); W = fr(P.reshape(-1, 3)).reshape(4, 21, 3); U = np.stack([(np.arange(21) % 2) * 9. + 168. * K, np.zeros(21)], 1); uu = s.uv('F', np.tile(U[:, 0], 4), np.repeat([298 * K, 300 * K, 303 * K, 305 * K], 21)); s.M.grid(W, uu[:, 0].reshape(4, 21), uu[:, 1].reshape(4, 21), flip=bool(mir))
     def save(s, name, q=86, glow=None, hd=None, boost=1.):
         c = s.col; g = PR.blue(c, .12, .34) if glow is None else glow(c); m = PR.mats(c, g, 1.2); PR.OUT = OUT; PR.save(name, s.M, s.W, s.H, np.clip(c * boost, 0, 255), m, dict(par=s.par, **(hd or {})), q, 46)
 SRC, OUT = sys.argv[1], sys.argv[2]; PR.SRC, PR.OUT = SRC, OUT
-def titan():  # 雷電石巨神：胸口是時鐘
-    B = Beast(dict(src='titan.jpg', c=(289, 1502, 1108), y0=928, top=130, h=4.3, z=.62, box=dict(F=(50, 80, 528, 936), B=(1268, 80, 1740, 936), S=(1010, 80, 1212, 936)))); M = B.M
+def titan2(): titan('titan2', dict(zz=dict(F=1.5, B=.55, S=.80), up=dict(F='titanF.png'), st=1))  # 從正面看的（盾牌擋拳頭）：正面的圖先用 Real-ESRGAN 放大 2 倍
+def titan(name='titan', opt={}):  # 雷電石巨神：胸口是時鐘
+    B = Beast(dict(dict(src='titan.jpg', c=(289, 1502, 1108), y0=928, top=130, h=4.3, z=.62, box=dict(F=(50, 80, 528, 936), B=(1268, 80, 1740, 936), S=(1010, 80, 1212, 936))), **opt)); M = B.M
     B.part('pelvis', '', (289, 520, 1112)); B.tube([(203, 472), (250, 482), (328, 482), (376, 472), (376, 508), (350, 522), (334, 560), (315, 588), (290, 594), (262, 588), (244, 560), (226, 522), (202, 508)], [(1050, 472), (1180, 480), (1192, 500), (1190, 545), (1150, 590), (1090, 592), (1050, 550), (1044, 505)], p=2.5)
     B.part('torso', 'pelvis', (289, 492, 1112)); B.tube([(262, 250), (316, 250), (330, 268), (354, 244), (376, 262), (392, 300), (392, 372), (380, 410), (372, 436), (356, 446), (354, 500), (222, 500), (222, 446), (206, 436), (198, 410), (186, 372), (186, 300), (202, 262), (224, 244), (248, 268)], [(1100, 250), (1138, 256), (1166, 288), (1192, 322), (1204, 360), (1202, 400), (1188, 440), (1180, 500), (1062, 500), (1048, 440), (1034, 390), (1032, 330), (1052, 282)], p=2.35, side=0, raw=1, n=12, ring=32)
     for mr in (0, 1): B.plate([(196, 262), (208, 232), (214, 228), (232, 250), (228, 270)], 1052, mr, hk=.9, hm=20)
@@ -68,11 +110,13 @@ def titan():  # 雷電石巨神：胸口是時鐘
         B.part('ua' + L, 'torso', (mx(168), 334, 1088)); B.tube([(118, 336), (188, 336), (192, 372), (186, 410), (166, 438), (120, 424), (108, 392)], [(1040, 336), (1130, 336), (1136, 380), (1120, 432), (1050, 432), (1036, 390)], mr, p=2.4)
         B.tube([(104, 408), (160, 414), (158, 458), (104, 452)], [(1040, 408), (1104, 408), (1108, 452), (1044, 452)], mr, p=2.2, n=3)
         B.part('fa' + L, 'ua' + L, (mx(130), 430, 1080)); B.tube([(66, 432), (82, 402), (96, 408), (104, 434), (152, 456), (152, 500), (136, 546), (98, 560), (64, 542), (62, 480)], [(1040, 404), (1064, 402), (1108, 430), (1150, 490), (1172, 540), (1120, 562), (1088, 548), (1052, 500), (1036, 440)], mr, p=2.5, n=8)
-        B.part('ha' + L, 'fa' + L, (mx(102), 552, 1128)); B.plate([(62, 550), (98, 540), (134, 550), (150, 606), (144, 620), (128, 612), (124, 600), (130, 640), (122, 662), (98, 654), (62, 614), (56, 580)], 1150, mr, hk=1.25, hm=44, wall=8., d=16, grid=13)
+        B.part('ha' + L, 'fa' + L, (mx(102), 552, 1128))
+        if name == 'titan2': B.fist(L, (mx(102), 552, 1112), ((-1 if not mr else 1) * .20, -1.), mr, 1.12)
+        else: B.plate([(62, 550), (98, 540), (134, 550), (150, 606), (144, 620), (128, 612), (124, 600), (130, 640), (122, 662), (98, 654), (62, 614), (56, 580)], 1150, mr, hk=1.25, hm=44, wall=8., d=16, grid=13)
         B.part('th' + L, 'pelvis', (mx(238), 540, 1112)); B.tube([(204, 510), (216, 512), (252, 576), (276, 600), (270, 640), (256, 690), (182, 684), (172, 640), (180, 570)], [(1066, 512), (1160, 512), (1178, 560), (1174, 610), (1156, 688), (1074, 686), (1062, 620), (1060, 560)], mr, p=2.6, n=8)
         B.tube([(178, 672), (244, 676), (246, 726), (176, 722)], [(1076, 670), (1140, 674), (1140, 726), (1076, 726)], mr, p=2.2, n=3, grow=-3)
         B.part('sh' + L, 'th' + L, (mx(212), 698, 1112)); B.tube([(174, 690), (188, 678), (232, 680), (242, 700), (238, 744), (252, 748), (242, 800), (234, 868), (154, 866), (150, 800), (166, 742), (172, 736)], [(1070, 700), (1120, 676), (1170, 676), (1174, 712), (1152, 752), (1146, 800), (1132, 872), (1046, 868), (1050, 800), (1044, 750), (1066, 732)], mr, p=2.6, n=9)
         B.part('ft' + L, 'sh' + L, (mx(194), 868, 1090)); B.tube([(116, 926), (122, 898), (150, 862), (222, 862), (226, 892), (212, 930), (150, 934)], [(1036, 924), (1044, 876), (1090, 866), (1130, 868), (1172, 890), (1208, 916), (1200, 930)], mr, p=3.0, n=5, cap=.12)
-    B.save('titan', hd=dict(H=4.3))
+    B.save(name, hd=dict(H=4.3))
 if __name__ == '__main__':
     for q in sys.argv[3:]: globals()[q]()

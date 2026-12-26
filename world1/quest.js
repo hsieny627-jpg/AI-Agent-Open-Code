@@ -134,5 +134,8 @@
   P.bossUp = function (n) { var d = this.H.bb; if (d) [].forEach.call(d.lastChild.children, function (u, i, L) { u.classList.toggle('o', i < n); }); };
   P.bossOff = function () { var g = this, d = g.H.bb; if (!d) return; g.H.bb = null; d.classList.add('off'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 500); };
   P.enter = function (zi) { var g = this; if (g.bs) { g.bs.kill(); g.bs = null; } g.bossOff(); if (g.day) { var d = g.day, pp = g.e.pp; pp.ex = d.ex; pp.sat = d.sat; pp.vig = d.vig; pp.tint.setRGB(d.r, d.g, d.b); g.day = null; } g.cam.up = 0; (W.Z[zi].sta || []).forEach(function (q) { if (q.bk && !W.BK[q.bk].pup) W.prop(q.bk, function () { }); }); g.hp = HPN; g.hpUI(); g.H.hp.style.display = g._menu || g._how ? 'none' : ''; EN0.call(g, zi); };
-  P.step = function (dt) { var g = this; if (g.bs) g.bs.up(Math.min(dt, .05) * (g.stop > 0 ? .06 : 1) * g.ts); SP0.call(g, dt); };
+  /* 怪獸的名字和血條在右上角。直放的小平板遇到長句子，句子格子會蓋到名字 ➜ 名字往下移到句子格子的下面（換句子、轉平板都會重算；平常不讀畫面，不會變慢）*/
+  function bbFit(g) { var d = g.H.bb, q = g.H.sq, x, k; if (g._bbD === d && g._bbQ === q && g._bbW === g.e.W && g._bbH === g.e.H) return; g._bbD = d; g._bbQ = q; g._bbW = g.e.W; g._bbH = g.e.H; d.style.top = ''; if (!q) return; x = g.ui.clientWidth / 2 + q.offsetWidth / 2; k = q.offsetTop + q.offsetHeight; if (d.offsetLeft < x + 6 && d.offsetTop < k + 4) d.style.top = k + 6 + 'px'; }
+  P.bbFit = function () { if (this.H.bb) bbFit(this); };
+  P.step = function (dt) { var g = this; if (g.bs) g.bs.up(Math.min(dt, .05) * (g.stop > 0 ? .06 : 1) * g.ts); SP0.call(g, dt); if (g.H.bb) bbFit(g); };
 })();

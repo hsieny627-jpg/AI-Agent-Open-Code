@@ -54,6 +54,7 @@
     getb(W.HDIR + f, function (b) { var q = head(b), n = q.h.n, nb = MO.nb, a = new Int16Array(b.slice(q.o, q.o + n * nb * 8)), t = new Int16Array(b.slice(q.o + n * nb * 8, q.o + n * nb * 8 + n * 6)), A = new Int16Array(MO.q.length + a.length), X = new Int16Array(MO.t.length + t.length), L; A.set(MO.q); A.set(a, MO.q.length); X.set(MO.t); X.set(t, MO.t.length); Object.keys(q.h.clips).forEach(function (k) { var z = q.h.clips[k].slice(); z[0] += MO.h.n; MO.h.clips[k] = z; }); MO.h.n += n; MO.q = A; MO.t = X; L = c[f]; c[f] = 1; L.forEach(function (g) { g(); }); });
   };
   W.moClip = function (n) { return MO && MO.h.clips[n]; };
+  W.moBones = function () { return MO && MO.h.bones; };   /* 骨頭的順序（自己擺姿勢的時候要用：guard.js 頂住盾牌）*/
   /* 這一段動作的第 f 格，人往前走了幾公尺 */
   W.moZ = function (n, f) { var c = MO && MO.h.clips[n], X, a, b; if (!c) return 0; f = clamp(f, 0, c[1] - 1); a = Math.floor(f); b = Math.min(c[1] - 1, a + 1); X = MO.t; return lerp(X[(c[0] + a) * 3 + 2], X[(c[0] + b) * 3 + 2], f - a) / 1e4; };
   /* 最後一步的顏色曲線改溫和：老師的圖（人物、背景）在畫面上才會跟原圖一樣鮮豔（只有《World One》這樣改）*/
