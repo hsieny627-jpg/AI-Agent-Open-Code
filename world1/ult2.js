@@ -88,8 +88,10 @@
   /* ===== 大招的流程 ===== */
   var HTN = { tiger: 1.62, lion: 1.86, wave: 1.96 }, NM = { tiger: '雷電猛虎！', lion: '火焰獅子！', wave: '奔馬巨浪！' };
   W.ULTS = ['dragon', 'phx', 'tiger', 'lion', 'wave'];
+  /* 位階愈高，大招愈多（老師 12/26 訊息 68）：精銳戰士有冰鳥、星光騎士有金龍；最少三種 */
+  W.ultOK = function (g) { var i = W.RK && g.rkI !== undefined ? g.rkI : 9; return function (k) { return k === 'dragon' ? i >= 3 : k === 'phx' ? i >= 2 : true; }; };
   var UL0 = P.ult; P.ult = function (b, f) {
-    var g = this, k = g.forceU || W.bag('ult', W.ULTS), fu = g.forceU; if (k === 'dragon' || k === 'phx') { g.forceU = k; UL0.call(g, b, f); g.forceU = fu; return; }
+    var g = this, k = g.forceU || W.bag('ult', W.ULTS, W.ultOK(g)), fu = g.forceU; if (k === 'dragon' || k === 'phx') { g.forceU = k; UL0.call(g, b, f); g.forceU = fu; return; }
     var p = g.p, e = g.e, c = b.core(), x0 = p.x, y0 = p.y, gp = g.cur && g.cur.gap, by = gp ? gp[2] : p.y, hx = (gp ? gp[0] : p.x) - 3.2, hy = by + 1.9, t = 0, hit = 0, u = g.U = g.U || {}, D0 = g.cam.D, yw = g.cam.yaw, HT = HTN[k], q, wv = k === 'wave', lion = k === 'lion', col = wv ? '#9ff4ff' : lion ? '#ffb04a' : '#9fdcff', C = V(hx - 2.3, by + 1.9, -1.3), ry = PI / 2 - .62, nr = [Math.sin(ry), 0, Math.cos(ry)], cl = [nr[0], 0, nr[2], nr[0] * C.x + nr[2] * C.z];
     p.st = 'mode'; p.on = 0; p.vx = p.vy = 0; p.dir = 1; g.hero.pit = 0; g.hero.fl = 0; g.hero.sq = 0; g.hero.ckOn = 0; g.tw(g.cam, 'D', D0 * (wv ? 1.22 : 1.12), .6); g.tw(g.cam, 'yaw', yw + .14, 1.0); g.wow(NM[k]);
     if (wv) { q = u.w = u.w || new W.Wave(e); W.mc(g, 1, { x: hx - 2.4, y: by + .35, z: .2, s: 3.0, d: 1.2, lay: 1, a: 1.2 }); } else { q = u[k] = u[k] || new W.Spirit(e, k); q.H = []; W.mc(g, lion ? 0 : 2, { x: C.x, y: C.y, z: C.z, s: 2.5, d: 1.35, ry: ry, rv: 2.4, a: 1.15 }); }

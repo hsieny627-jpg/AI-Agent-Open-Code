@@ -1,7 +1,7 @@
 /* world1/wname.js — World One 的 ⚡ 能量＋大招的英文名字（老師 2026-12-26 訊息 57～59、61～63）
    放在所有大招（ult.js ult2.js gun.js mech.js mount.js）的後面；要先載入 nm.js、energy.js。規則跟打怪獸（power.js）一樣：
    ・照順序點英文字，點得愈快 ⚡ 愈多；點錯 －10
-   ・⚡ 滿 100 ＝ 最後先點出大招的英文名字（第一次先看秒懂動畫）➜ 放大招，⚡ 用掉；沒有滿 ＝ 衝過去連砍三刀，也打得倒
+   ・⚡ 滿 100 ＝ 最後先點出大招的英文名字（第一次先看秒懂動畫）➜ 放大招，⚡ 用掉一半（留 50 才走得到下一個地方；rank.js 的規則）；沒有滿 ＝ 衝過去連砍三刀，也打得倒
    ・騎夥伴、機甲、星砲的那幾座橋：最後一定有大招（一樣先點出名字）
    ・加起來的 ⚡ ＝ 分數，寫在最後一頁；用過的大招也列出來，點一下會唸
    ・以前畫面上的中文招式名字 ➜ 全部換成立體英文大字＋中文意思＋唸一次
@@ -43,15 +43,15 @@
   /* 這一座橋會用哪一招：[大招代號, 一定有嗎（夥伴、機甲、星砲）, ult.js 的招式] */
   function which(g) {
     var s = g.cur, c = s && s.cn && s.cn.on && s.cn.m, k; if (g.mnt && g.mnt.boss && g.pet && g.pet.mt && !g.forceU) return [PK[g.pet.k], 1]; if (!g.forceU && c) return ['cannon', 1]; if (!g.forceU && W.gunOn && W.gunOn(g)) return [W.bag('nmr', ['laser', 'robot']), 1];
-    k = g.forceU || (s && s.uk) || W.bag('ult', W.ULTS); if (s) s.uk = k; return [UK[k], 0, k];
+    k = g.forceU || (s && s.uk) || W.bag('ult', W.ULTS, W.ultOK(g)); if (s) s.uk = k; return [UK[k], 0, k];
   }
   var UL = P.ult; P.ult = function (b, f) {
     var g = this, q, fu = g.forceU, go; if (!live(g)) return UL.call(g, b, f); q = which(g); go = function () { g.lockT = 2; if (q[2]) g.forceU = q[2]; UL.call(g, b, f); g.forceU = fu; g.nmK = null; };
-    EN.bar(g); if (!q[1] && g.en < 100 && !fu) return cut3(g, b, f); g.nmK = q[0]; if (g.nmU.indexOf(q[0]) < 0) g.nmU.push(q[0]); g.nameQ(q[0], function () { if (!q[1] || g.en >= 100) g.en = g.enV = 0; go(); });
+    EN.bar(g); if (!q[1] && g.en < 100 && !fu) return cut3(g, b, f); g.nmK = q[0]; if (g.nmU.indexOf(q[0]) < 0) g.nmU.push(q[0]); g.nameQ(q[0], function () { if (!q[1] || g.en >= 100) g.en = g.enV = 50; go(); });
   };
-  /* 沒有滿：衝過去，左右上連砍三刀 */
+  /* 沒有滿：衝過去，左右上連砍三刀（見習戰士只有一刀，升上勇敢戰士才有三刀）*/
   function cut3(g, b, f) {
-    var c = b.core(), p = g.p, x = c.x - 1.6, y = c.y + .3, i, hit = function () { g.hero.cn = 0; for (i = 0; i < 3; i++) (function (i) { g.after(i * .10, function () { W.fx(g.e, 'slash', { x: c.x - .6 + i * .3, y: c.y + .2, z: c.z + 1.8 + i * .1, s: 5.4 + i * 1.2, d: .30, r: [-.8, .7, 0][i], fx: i === 1 ? -1 : 1, a: 1.2, g0: .85, g1: 1.15, ro: 12, c: g.hero.K.fx }); g.e.sparks({ x: c.x - .8, y: c.y, z: 1 }, 14, 8, '#ffe27a', .28); g.kick = .8; if (i < 2) b.hit(0); else f('cut'); }); })(i); };
+    var c = b.core(), p = g.p, x = c.x - 1.6, y = c.y + .3, i, N = W.RK && !W.RK.can(g, 'triple') ? 1 : 3, hit = function () { g.hero.cn = 0; for (i = 0; i < N; i++) (function (i) { g.after(i * .10, function () { W.fx(g.e, 'slash', { x: c.x - .6 + i * .3, y: c.y + .2, z: c.z + 1.8 + i * .1, s: 5.4 + i * 1.2, d: .30, r: [-.8, .7, 0][i], fx: i === 1 ? -1 : 1, a: 1.2, g0: .85, g1: 1.15, ro: 12, c: g.hero.K.fx }); g.e.sparks({ x: c.x - .8, y: c.y, z: 1 }, 14, 8, '#ffe27a', .28); g.kick = .8; if (i < N - 1) b.hit(0); else f('cut'); }); })(i); };
     p.st = 'play'; g.lockT = 2; if (!g.dash(x, y, hit)) return hit(); if (p.d) { p.d.s = .24; if (p.d.b) p.d.b = [x, y - .95]; } g.kick = 1.4;
   }
 
@@ -70,7 +70,7 @@
   /* ===== 每一格 ===== */
   var ST = P.station; P.station = function (s) {
     ST.call(this, s); if (!s.bk || !live(this)) return; var g = this;   /* 先下載這一招的圖 */
-    g.after(1.2, function () { if (g.cur !== s || s.done) return; var L = s.bw === 'pet' ? [PK[g.petk]] : s.bw === 'cannon' ? ['cannon'] : s.bw === 'mech' ? ['robot', 'laser'] : [UK[s.uk = g.forceU || s.uk || W.bag('ult', W.ULTS)]]; L.forEach(function (k) { if (k) W.nmPre(k); }); });
+    g.after(1.2, function () { if (g.cur !== s || s.done) return; var L = s.bw === 'pet' ? [PK[g.petk]] : s.bw === 'cannon' ? ['cannon'] : s.bw === 'mech' ? ['robot', 'laser'] : [UK[s.uk = g.forceU || s.uk || W.bag('ult', W.ULTS, W.ultOK(g))]]; L.forEach(function (k) { if (k) W.nmPre(k); }); });
   };
   var SP = P.step; P.step = function (dt) {
     var g = this, q = W._nm, d; g.rt = (g.rt || 0) + dt; SP.call(g, dt); d = g.H.en; if (!d) return; EN.up(g, dt); var v = g.H.hp && g.H.hp.style.display !== 'none' || (g._how && g._how.n === 3); if (v !== g.enO) { g.enO = v; d.style.display = v ? '' : 'none'; g.hudW = 0; }

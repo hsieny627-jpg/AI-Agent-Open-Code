@@ -14,7 +14,8 @@
   function css() { if (document.getElementById('w1encss')) return; var s = document.createElement('style'); s.id = 'w1encss'; s.textContent = CSS; document.head.appendChild(s); }
 
   /* ===== 能量條 ===== */
-  function zero(D) { D.en = D.pt = D.enS = D.ptS = D.enV = D.ptV = 0; D.popT = null; D.nmU = []; }
+  /* D.sa ＝ 這一局的能力分析（位階頁 rank.js 用）：ok 點對幾個字、no 點錯幾次、f 裡面有幾個是「快」、t 一共幾秒、run 現在連續答對、best 最多連續 */
+  function zero(D) { D.en = D.pt = D.enS = D.ptS = D.enV = D.ptV = 0; D.popT = null; D.nmU = []; D.sa = { ok: 0, no: 0, f: 0, t: 0, run: 0, best: 0 }; }
   function bar(D) { var H = D.H, d = H.en; if (d) return d; css(); if (D.en === undefined) zero(D); d = H.en = el(D.ui, 'en0', '<div class="bo">' + BOLT + '</div><div class="ba"><i></i></div><b>0</b><u></u>'); d.f = d.querySelector('.ba i'); d.n = d.querySelector('b'); d.p = d.querySelector('u'); D.orbs = []; return d; }
   function draw(D) { var d = bar(D); d.f.style.transform = 'scaleX(' + clamp(D.enS / 100, 0, 1).toFixed(3) + ')'; var n = Math.round(clamp(D.enS, 0, 100)), f = D.enS >= 99.5; if (d.n0 !== n) { d.n0 = n; d.n.innerHTML = n + '<s>/100</s>'; } d.classList.toggle('full', f); }
   function isFull(D) { return D.enS >= 99.5 && !(D.orbs && D.orbs.length); }
@@ -27,11 +28,12 @@
   }
   /* 點對的字卡變成一顆光：飛過主角 ➜ 飛進能量條 */
   function orb(D, from) { var d = bar(D), u = D.ui.getBoundingClientRect(), a = from.getBoundingClientRect(), b = d.firstChild.getBoundingClientRect(), h = D.A || D.p, v = V(h.x, h.y + 1.1, 0), s = D.e.scr(D.A ? v : W.bend(v), 0); D.orbs.push({ el: el(D.ui, 'eorb'), t: 0, a: [a.left - u.left + a.width / 2, a.top - u.top + a.height / 2], c: [s.x, s.y], b: [b.left - u.left + b.width / 2, b.top - u.top + b.height / 2] }); up(D, 0); }
-  function gain(D, from, sec, s1, s2) { var n = D._how || sec <= s1 ? 30 : sec <= s2 ? 20 : 10; D.en = Math.min(100, D.en + n); D.pt += n; pop(D, '+' + n); if (from) orb(D, from); else { D.enV = D.en; D.ptV = D.pt; } return n; }
-  function lose(D) { D.en = Math.max(0, D.en - 10); D.pt = Math.max(0, D.pt - 10); D.enV = D.en; D.ptV = D.pt; pop(D, '−10', 1); }
+  function gain(D, from, sec, s1, s2) { var n = D._how || sec <= s1 ? 30 : sec <= s2 ? 20 : 10, a = D.sa; if (a && !D._how) { a.ok++; a.t += Math.min(sec, 20); if (n === 30) a.f++; a.run++; if (a.run > a.best) a.best = a.run; } D.en = Math.min(100, D.en + n); D.pt += n; pop(D, '+' + n); if (from) orb(D, from); else { D.enV = D.en; D.ptV = D.pt; } return n; }
+  function lose(D) { var a = D.sa; if (a && !D._how) { a.no++; a.run = 0; } D.en = Math.max(0, D.en - 10); D.pt = Math.max(0, D.pt - 10); D.enV = D.en; D.ptV = D.pt; pop(D, '−10', 1); }
   /* 結束頁：這一局用過的大招，點一下會唸 */
   function used(D, g) { var m = g._end, L = m && m.querySelector('.ls'), d; if (!L || !D.nmU || !D.nmU.length) return; W.nmCss(); d = document.createElement('div'); d.className = 'nmU'; D.nmU.forEach(function (k) { var b = document.createElement('button'); b.innerHTML = W.NM[k].t.map(function (w) { return W.nmPic(w[2]); }).join('') + '<span><b class="en">' + W.NM[k].t.map(function (w) { return W.wd(w[0]); }).join(W.NM[k].j ? '' : ' ') + (W.NM[k].e ? '!' : '') + '</b><em class="keepsp">' + W.nmZh(k) + '</em></span>'; b.onclick = function (e) { e.stopPropagation(); W.unlock(); W.nmSay(k, 0); }; d.appendChild(b); }); L.insertBefore(d, L.firstChild); }
-  function html(D) { return '<span><i class="bo2">' + BOLT + '</i>能量</span><b>' + D.pt + '</b>'; }
+  /* 最後一頁：最後的位階（rank.js 有載入才有）＋一共的能量 */
+  function html(D) { var k = W.RK && D.rkI !== undefined ? D.rkI : -1; return (k < 0 ? '' : '<span class="rke">' + W.RK.badge(k, 8) + '<u>' + W.RK.L[k].z + '</u></span>') + '<span><i class="bo2">' + BOLT + '</i>能量</span><b>' + D.pt + '</b>'; }
   function clear(D) { bar(D); D.orbs.splice(0).forEach(function (q) { if (q.el.parentNode) q.el.parentNode.removeChild(q.el); }); D.H.en.p.style.opacity = 0; D.popT = null; D.H.en.classList.remove('po'); draw(D); }
   W.EN = { css: css, zero: zero, bar: bar, draw: draw, pop: pop, up: up, gain: gain, lose: lose, used: used, html: html, clear: clear, isFull: isFull };
 })();

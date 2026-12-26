@@ -1,7 +1,7 @@
 /* world1/power.js — 打怪獸的 ⚡ 能量＋大招的名字題（老師 2026-12-26 訊息 57～59、61～63）
    規則只有一條：照順序點英文字，點得愈快 ⚡ 愈多。
    ・點對：第一個字 6 秒內 ＋30、11 秒內 ＋20、更慢 ＋10；其他的字 3 秒內 ＋30、6 秒內 ＋20、更慢 ＋10。點錯 －10（不會少於 0）
-   ・⚡ 愈多，招式愈強（少：拳腳；中：能量彈、武器；多：夥伴、換地方）；⚡ 滿 100 ＝ 點出大招的名字 ➜ 放大招（用掉 100）
+   ・⚡ 愈多，招式愈強（少：拳腳；中：能量彈、武器；多：夥伴、換地方）；⚡ 滿 100 ＝ 點出大招的名字 ➜ 放大招（用掉一半，留 50）
    ・沒有滿：最後一下用武器或夥伴重重打一下，也會打倒；最後一隻怪獸一定補滿 ➜ 每一局至少放一次大招
    ・加起來的 ⚡ ＝ 分數（D.pt）
    🔒 出名字題的時候：主角在後面蓄力，畫面不震、不閃 */
@@ -42,7 +42,7 @@
     D.shot = function (dt, c) { var pt = D.e.W / D.e.H < 1, k = 1 - Math.exp(-dt * 6), x = A.x + A.s * (pt ? .1 : 1.50); c.x += (x - c.x) * k; c.lx += (x - c.lx) * k; c.y += ((pt ? 1.0 : .95) - c.y) * k; c.ly += ((pt ? 1.22 : .98) - c.ly) * k; c.z += ((pt ? 5.4 : 3.9) - c.z) * k; };
     D.chT = [W.spr(D.e, 'cir', 0, { x: A.x, y: .03, z: 0, lay: 1, s: 4.4, d: 600, a: 1, g0: 1, g1: 1, rv: 1.6, dt: 1, ro: 3 }), W.spr(D.e, 'aura', 1, { x: A.x, y: 1.0, z: -.3, s: 2.9, sx: .66, d: 600, a: .8, c: '#ffd257', ca: .5, g0: 1, g1: 1, wv: .05, wy: .8, dt: 1, ro: 4 })];
     /* 等光點飛進去、能量條真的滿了，才出題（老師 12/26 訊息 68：以前早了半秒，看起來沒有滿）*/
-    var qt = 0, go1 = function () { if (D.mode !== 'name') return; if (!EN.isFull(D) && (qt += .06) < 1.2) return D.at(.06, go1); W.nmGo(D.ui, k, { m: m, pool: L, lv: how ? 0 : undefined, demo: how, noshow: how, ty: how ? 'a' : undefined, ok: function (e, ms) { D.gain(null, ms / 1000, 4, 8); }, bad: function () { D.lose(); } }, function () { D.ui.classList.remove('nq'); (D.chT || []).forEach(function (s) { if (s && s.q) s.q.off = 1; }); D.chT = null; D.en = D.enV = 0; D.shot = null; D.mode = 'ult'; cb(); }); }; go1();
+    var qt = 0, go1 = function () { if (D.mode !== 'name') return; if (!EN.isFull(D) && (qt += .06) < 1.2) return D.at(.06, go1); W.nmGo(D.ui, k, { m: m, pool: L, lv: how ? 0 : undefined, demo: how, noshow: how, ty: how ? 'a' : undefined, ok: function (e, ms) { D.gain(null, ms / 1000, 4, 8); }, bad: function () { D.lose(); } }, function () { D.ui.classList.remove('nq'); (D.chT || []).forEach(function (s) { if (s && s.q) s.q.off = 1; }); D.chT = null; D.en = D.enV = 50; D.shot = null; D.mode = 'ult'; cb(); }); }; go1();
   };
   /* 自己玩的測試、示範 */
   var ST = P.step; P.step = function (dt) { var D = this, q; ST.call(D, dt); up(D, dt); q = W._nm; if (D.bot && q && !D._how) { D.nT = (D.nT || 0) + dt; if (D.nT > (D.bot > 1 ? .8 : .35)) { D.nT = 0; if (q.kind === 'show') { if (D.bot === 1) q.out(); } else { var w = q.need(), L = q.cards.filter(function (c) { return !c.off && (D.bot > 2 && Math.random() < .25 ? c.w !== w : c.w === w); }); if (L.length) q.tap(L[0]); } } } };
