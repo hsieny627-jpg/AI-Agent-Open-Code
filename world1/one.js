@@ -26,6 +26,7 @@
     fly: { n: 'FLY HIGH!', z: '自由飛翔', c: 'ice', w: '飛上天空，<b>接住星輪</b>！', h: '<b>按住</b>，帶著主角飛', k: 'fol' },
     dive: { n: 'DIVE IN!', z: '飛進畫裡', c: 'violet', w: '穿過光圈，<b>飛進畫裡</b>！', h: '<b>按住</b>，穿過光圈', k: 'cir' },
     star: { n: 'STAR MAP', z: '連成星座', c: 'steel', w: '把字連成<b>星座</b>！', h: '<b>按住</b>，帶著主角飛', k: 'fol' },
+    guard: { n: 'SHIELD UP!', z: '舉盾擋下巨人的拳頭', c: 'gold', w: '巨人打過來了，<b>舉起神盾</b>！', h: '<b>點一下</b>，舉起神盾！', k: 'sh', no: 'titan' },
     eat: { n: 'GOLDEN DRAGON', z: '變成黃金光龍', c: 'fire', w: '變成<b>黃金光龍</b>！', h: '<b>按住</b>，帶著光龍飛', k: 'fol', no: 'dragon' }
   };
 
@@ -62,6 +63,7 @@
       if (k === 'hop') {
         L = g.coins && g.coins.L; if (L !== q.c) { q.c = L; q.j = 0; } if (!(p.on || z.M === 'herd' && !(p.hop > 0))) return;
         if (L && q.j * 13 + 4 < L.length) { if (p.x > L[q.j * 13 + 4].x - .8) { q.j++; q.nx = 1.2; q.tap(); } } else if ((q.nx -= dt) < 0) { q.nx = 1.5; q.tap(); }
+      } else if (k === 'sh') { if (z.a && z.a.f && !z.a.tp && z.a.t > .62 && z.a !== q.c) { q.c = z.a; q.tap(); }
       } else if (k === 'beat') { if (q.n < 6 && q.t > (q.n + 1) * .66 - .10) { q.n++; q.tap(); } }
       else if (k === 'maze') { L = por ? [[.30, .45], [.72, .52], [.45, .74], [.70, .36]] : [[.36, .42], [.66, .50], [.44, .76], [.62, .36]]; if (q.n < L.length) { if (!q.st && q.t > .15 + q.n * 1.4) { q.st = 1; q.x = L[q.n][0] * w; q.y = L[q.n][1] * h; q.go(.4); } if (q.st && q.t > .62 + q.n * 1.4) { q.st = 0; q.n++; q.tap(); } } }
       else if (k !== 'hunt') {
@@ -72,7 +74,7 @@
       }
     },
     /* 手指現在放在螢幕的哪裡 */
-    sz: function (k) { var q = this, g = q.g, z = g.sky, s, por = g.e.W < g.e.H; if (k === 'hop' || k === 'beat') { q.x = g.e.W * (por ? .66 : .72); q.y = g.e.H * (por ? .60 : .58); return; } if (k === 'maze') return; s = g.e.scr(W.bend(V(z.bx + q.ox, Y1 + q.oy, 0)), 0); q.x = clamp(s.x, 12, g.e.W - 12); q.y = clamp(s.y, 12, g.e.H - 12); }
+    sz: function (k) { var q = this, g = q.g, z = g.sky, s, por = g.e.W < g.e.H; if (k === 'hop' || k === 'beat' || k === 'sh') { q.x = g.e.W * (por ? .66 : .72); q.y = g.e.H * (por ? .60 : .58); return; } if (k === 'maze') return; s = g.e.scr(W.bend(V(z.bx + q.ox, Y1 + q.oy, 0)), 0); q.x = clamp(s.x, 12, g.e.W - 12); q.y = clamp(s.y, 12, g.e.H - 12); }
   };
 
   /* ===== 進到這種玩法（封面、示範用：不坐交通工具，用翅膀）===== */
