@@ -262,9 +262,9 @@ const kip = p => { const q = p.replace(/[12]/g, ''); return KV[q] || KC[q] || KV
 const isV = p => p !== 'ER0' && p !== 'RC' && !!BKV[p.replace(/\d/g, '')];
 /* 一個 字 ➜ [{l 字母, k 種類, t [方塊]}]；方塊 {t, s(右上 小), c:'v'|'c', st(上下 疊)} */
 Object.assign(W, require('./_zy_read.js'));   /* 第一百一十三次：朗讀 比賽 稿 的 字 */
-{ const XM = require('./_zy_xmas.js'); Object.keys(XM).forEach(k => { if (!W[k]) W[k] = XM[k]; }); }   /* 2026-12-23 第一百四十六次：聖誕卡片 的 字（已經 有 的 不 蓋掉）*/
-{ const WL = require('./_zy_wall.js'); Object.keys(WL).forEach(k => { if (!W[k]) W[k] = WL[k]; }); }   /* 2026-12-25 第一百五十次：Review 2 班級動態牆 */
-{ const LS = require('./_zy_last.js'); Object.keys(LS).forEach(k => { if (!W[k]) W[k] = LS[k]; }); }   /* 2026-12-26 第一百五十次：Review 2 最後一句「對寵物說的話」 */
+{ const XM = require('./_zy_xmas.js'); Object.keys(XM).forEach(k => { if (!W[k] && !BOOK.W[k]) W[k] = XM[k]; }); }   /* 2026-12-23 第一百四十六次：聖誕卡片 的 字（已經 有 的 不 蓋掉）*/
+{ const WL = require('./_zy_wall.js'); Object.keys(WL).forEach(k => { if (!W[k] && !BOOK.W[k]) W[k] = WL[k]; }); }   /* 2026-12-25 第一百五十次：Review 2 班級動態牆 */
+{ const LS = require('./_zy_last.js'); Object.keys(LS).forEach(k => { if (!W[k] && !BOOK.W[k]) W[k] = LS[k]; }); }   /* 2026-12-26 第一百五十次：Review 2 最後一句「對寵物說的話」。課本已經有的字（when、white、happy…）一律照課本那一份：when 的 h 是灰色 */
 function groups(word) {
   const key = word.toLowerCase().replace(/’/g, "'");
   const B = BOOK.W[key] || (BOOK.WX || {})[key], x = W[key] || (B && { g: B.g, sy: B.sy }), NN = x && x.nn, TL = x && x.tail;

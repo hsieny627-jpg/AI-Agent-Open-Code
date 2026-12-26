@@ -300,7 +300,9 @@ $('#goT').onclick=function(){/* 老師 2026-12-03：老師 上課 版 ＝ 跟 G3
 $('#goS').onclick=function(){playMode('S',STU[0])};
 $('#aToc').onclick=function(){clearT();tocBuild();show('toc')};$('#aHome').onclick=function(){clearT();show('lobby')};
 function picHTML(p){if(!p)return '';return '<div class="ap">'+(ART[p]?'<svg class="scv" viewBox="0 0 200 130">'+ART[p]+'</svg>':esc(p))+'</div>'}
-function scene(n,fast){clearT();clearTimeout(A.at);A.n=n;A.fast=!!fast;$('#cAll').disabled=false;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=true;cd.style.zoom='';/* 2026-12-25：上一頁縮小過的比例先歸零，不然這一頁量到的寬度是錯的（字會跑出卡片）*/$('#cQz').hidden=!qzCan(c);/* 這 一頁 沒有 英文 字 ＝ 不 放 📝 */
+/* 老師 2026-12-27：期末句型第 17 頁只出現「你的」就停住 ➜ 上一頁還是暫停的（按過〔⏸️ 暫停〕、或還在演的時候點了一個字），換頁以後新的一頁也停在第一步。換頁 ＝ 一定從「沒有暫停」開始演 */
+function unPause(){if(!A.pause)return;A.pause=false;var b=$('#cPause');if(b){b.classList.remove('on');b.textContent='⏸️ 暫停'}document.body.classList.remove('paused')}
+function scene(n,fast){clearT();unPause();clearTimeout(A.at);A.n=n;A.fast=!!fast;$('#cAll').disabled=false;var i=A.list[n],c=SC[i],cd=$('#card');A.busy=true;cd.style.zoom='';/* 2026-12-25：上一頁縮小過的比例先歸零，不然這一頁量到的寬度是錯的（字會跑出卡片）*/$('#cQz').hidden=!qzCan(c);/* 這 一頁 沒有 英文 字 ＝ 不 放 📝 */
   $('#pg').textContent=(n+1)+' ／ '+A.list.length;$('#aSec').textContent=SEC[c.sec]||'';
   if($('#dots'))$('#dots').innerHTML=A.list.length<=16?A.list.map(function(x,k){return '<i class="'+(k<n?'ok':k===n?'on':'')+'"></i>'}).join(''):'';
   var nx=$('#cNext'),pv=$('#cPrev'),stu=A.mode==='S',last=n+1>=A.list.length;pv.hidden=false;pv.disabled=n===0;pv.textContent=stu?'⬅ 回到 上一頁':'◀ 上一個';/* 第七十五次 第 16 點：學生 版 也 可以 回到 上一頁 */
