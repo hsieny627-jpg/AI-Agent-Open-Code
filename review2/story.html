@@ -3539,7 +3539,7 @@ function r2AniOk() { var o = {}; try { o = JSON.parse(localStorage.getItem('r2ss
 var _pickGo98 = window.pickGo;
 /* 2026-12-16 第一百二十一次（老師：🧩 12 段 太 長、學生 不 耐煩 ➜ 換成 🎬 看懂 短文 how.html 約 3 分鐘；第二次 寫 可以 選 要不要 看）
  * 看過（r2how_seen，或 以前 看完 🧩 12 段）＝ 直接 選 單字，上面 多 一顆〔🎬 再 看 一次〕；how.html 選 的 字（r2pre，3 小時 內）先 幫 他 選好，可以 改。 */
-function r2HowOk() { try { return localStorage.getItem('r2how_seen') === '1'; } catch (e) { return false; } }
+function r2HowOk() { try { return localStorage.getItem('r2how_seen') === '1' || !!(window.R2M && R2M.half && ST.ids && R2M.half(ST.ids)); /* 第一百五十次：上次寫到一半（看過動畫才寫得到）＝ 換平板也不用再看一次 */ } catch (e) { return false; } }
 window.pickGo = function () { var me = this, a = arguments;
   if (r2HowOk() || r2AniOk() || window.__R2ANIOK) {
     try { if (!/[?&]adv=1/.test(location.search) && !window.__r2preUsed) { window.__r2preUsed = 1; var p = JSON.parse(localStorage.getItem('r2pre') || 'null');
@@ -3605,7 +3605,7 @@ window.pickGo = function () { var me = this, a = arguments;
   var _show = window.recShow;
   window.recShow = function (s) { var p = RC.who, n = RC.li; _show(s);
     if (s && !s.silent && RC.bp[p][n] === s) { var id = ST.ids[p], a = enc(RC.last); s.det = spDet(s);
-      if (okId(id) && window.LDB && LDB.on() && a) try { LDB.set('rooms/9' + id.slice(0, 3) + '/r2a/' + id + '/' + n, { a: a, s: s.tot, en: lines()[n].en, t: Date.now() }); } catch (e) {} }
+      if (okId(id) && window.LDB && LDB.on() && a) try { LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2a/' + id + '/' + n, { a: a, s: s.tot, en: lines()[n].en, t: Date.now() }, 40);   /* 第一百五十次：網路斷一下 ＝ 自己再送（以前只送一次，斷掉那一句的聲音就不見）*/ } catch (e) {} }
     $('#rprog').innerHTML = recProg();
     var b = document.querySelector('#rres .big.b3'); if (b) b.textContent = RC.si < RC.steps.length - 1 ? '➡ 下 一個（第 ' + RC.steps[RC.si + 1].n + ' 句・' + badge(RC.steps[RC.si + 1].p).replace(/<[^>]+>/g, '') + '）' : '📸 看 我 的 寵物 照片 ➜'; };
   window.recNext = function () { if (RC.fix) { RC.fix = 0; artGo(); return; } if (RC.si < RC.steps.length - 1) { useStep(RC.si + 1); recLine(); } else { try { REC.close(); } catch (e) {} artGo(); } };
@@ -3638,7 +3638,7 @@ window.pickGo = function () { var me = this, a = arguments;
       for (var n = 0; n <= 6; n++) { if (TY.sc[n] && !(ST.mode === 2 && n === 0) && owner(TY.a, n) === i) { var q = TY.sc[n]; ty.push({ n: n, en: lines()[n].en, tot: q.tot, acc: q.acc, spd: q.spd, cpm: q.cpm, miss: ST.mt[n] || 0, h: (TY.hn && TY.hn[n]) || {} }); }
         var b = RC.bp[i] && RC.bp[i][n]; if (n && b) sp.push(Object.assign({ n: n, en: lines()[n].en }, b.det || spDet(b))); }
       var d = { t: now, home: home, mode: ST.mode, mate: ST.mode === 2 ? ST.ids[1 - i] : '', ch: ST.ch, st: r && r.tot, ok: ST.noimg ? 0 : 1, fx: ST.fx == null ? null : ST.fx, sec: ST.sec || 0,
-        ty: { tot: P[i].ty, ln: ty }, sp: { tot: P[i].sp, ln: sp }, ls: window.LS150 ? LS150.of(i) : null };
+        ty: { tot: P[i].ty, ln: ty }, sp: { tot: P[i].sp, ln: sp }, ls: window.LS150 ? LS150.of(i) : null, my: lines().map(function (x) { return x.en; }) };   /* my ＝ 7 句（換平板的時候，🏅 背、🎮 複習拿來用）*/
       LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2d/' + id + '/' + now.toString(36), JSON.parse(JSON.stringify(d)));
       try { localStorage.setItem('r2st:' + id, String(now)); } catch (e) {} }); };
   /* 🧩 句子 的 秘密：記 下 自己 的 短文（⑬ 我 的 短文 三色 秀、⑩ 記憶 翻牌 用）*/
@@ -3797,9 +3797,9 @@ window.pickGo = function () { var me = this, a = arguments;
   window.scQAdd = function (r) { var x = orig.apply(this, arguments);
     try { if (r && r.set === 'g4gm_r2-x25' && !r.part && ok(r.id)) { var id = r.id;
       try { localStorage.setItem('r2x:' + id, String(Date.now())); } catch (e) {}
-      if (fb()) LDB.set('rooms/9' + id.slice(0, 3) + '/r2x/' + id, Date.now());
+      if (fb()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2x/' + id, Date.now(), 40);
       has('r2t2:post:' + id, 'rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/post', function (post) { if (post) return;
-        has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { /* 第一百四十九次：任務 地圖 的 順序 ＝ 先 🚀 第二篇、再 後測 ➜ 還 沒 寫 第二篇 ＝ 不 跳 後測，請 他 回 地圖 */ if (st && +(ls('r2stn:' + id) || 0) >= 2) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
+        has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { /* 第一百四十九次：任務 地圖 的 順序 ＝ 先 🚀 第二篇、再 後測 ➜ 還 沒 寫 第二篇 ＝ 不 跳 後測，請 他 回 地圖 */ if (st && (+(ls('r2stn:' + id) || 0) >= 2 || (window.R2M && R2M.advLast && R2M.advLast(id)))) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
     return x; };
 })();
 </script>
@@ -3835,39 +3835,52 @@ window.pickGo = function () { var me = this, a = arguments;
   /* 接著 做 */
   function restore(o) { SKIP = 1; ST.mode = o.mode; ST.ids = o.ids; ST.ch = o.ch; ST.__r = 1; ST.__g = 1; ST.li = +o.li || 0; ST.miss = +o.miss || 0; ST.mt = nums(o.mt, 7);
     ST.t0 = Date.now() - (+o.el || 0); var ty = o.ty || {}; TY.a = nums(ty.a, 7); TY.lt = nums(ty.lt, 7); TY.ln = nums(ty.ln, 7); TY.sc = arr(ty.sc, 7);
-    RC.a = nums(o.ra, 7); ST.ls = arr(o.ls, 2); ST.lr = nums(o.lr, 2); ST.sec = +o.sec || 0; ST.seed = +o.seed || 1; HN = {}; if (o.nomic) RC.nomic = 1; SKIP = 0;
-    if (o.stg === 'type') { scr('type'); lineGo(); return; }
-    scr('rec'); $('#rwho').textContent = whoTxt(); var L = lines(); RC.refs = {};
-    for (var n = 1; n <= 6; n++) (function (n) { var k = refKey(L[n], n); if (STAUD[k]) REC.ref('st/' + STAUD[k][0], function (f) { RC.refs[n] = f; }); })(n);
-    /* 第八十五次：每 人 錄 6 句。舊 的 存檔（各 3 句）＝ 照 原本 誰 錄 的 放 回去，沒 錄 的 句子 接著 錄 */
+    RC.a = nums(o.ra, 7); ST.ls = arr(o.ls, 2); ST.lr = nums(o.lr, 2); ST.sec = +o.sec || 0; ST.seed = +o.seed || 1; HN = {}; if (o.nomic) RC.nomic = 1;
     var bp = o.rbp ? [arr(o.rbp[0], 7), arr(o.rbp[1], 7)] : [arr(null, 7), arr(null, 7)];
     if (!o.rbp && o.rb) { var ob = arr(o.rb, 7); for (var q = 1; q <= 6; q++) if (ob[q]) bp[ST.mode === 2 ? (+RC.a[q] || 0) : 0][q] = ob[q]; }
+    if (o.stg === 'type') { if (window.R85) R85.resume(bp, null);   /* 第一百五十次：上次錄好的句子也要拿回來（以前接著打字，前面錄的會不見，最後要重錄）*/ SKIP = 0; scr('type'); lineGo(); return; }
+    SKIP = 0; scr('rec'); $('#rwho').textContent = whoTxt(); var L = lines(); RC.refs = {};
+    for (var n = 1; n <= 6; n++) (function (n) { var k = refKey(L[n], n); if (STAUD[k]) REC.ref('st/' + STAUD[k][0], function (f) { RC.refs[n] = f; }); })(n);
+    /* 第八十五次：每 人 錄 6 句。舊 的 存檔（各 3 句）＝ 照 原本 誰 錄 的 放 回去，沒 錄 的 句子 接著 錄 */
     if (window.R85) R85.resume(bp, null); else { RC.best = arr(o.rb, 7); RC.li = Math.max(1, Math.min(6, +o.rl || 1)); }
     if (o.stg === 'art') { artGo(); return; }
     if (!REC.supported()) { recNo('這 台 平板 不能 錄音'); return; } recLine(); }
   function where(o) { var n = function (x) { return '第 ' + x + ' 句'; };
-    if (o.stg === 'type') return '⌨️ 打字 打到 <b>' + n((+o.li || 0) + 1) + '</b>';
+    if (o.stg === 'type') return '⌨️ 打字 打到 <b>' + (+o.li ? n(+o.li) : '📌 標題') + '</b>';   /* 第一百五十次：跟打字那一頁上面的號碼一樣（標題不算第 1 句）*/
     if (o.stg === 'rec') return window.IL133 ? '⌨️ 打到 <b>' + n(+o.li || 1) + '</b> ✅<br>🎤 接著 錄 <b>' + n(+o.li || 1) + '</b>' : '⌨️ 7 句 都 打好 了 ✅<br>🎤 錄音 錄到 <b>' + n(+o.rl || 1) + '</b>' + (+o.mode === 2 ? '（兩個 人 都 要 錄 6 句）' : '');
     if (window.LS150 && LS150.left(o)) return '⌨️ 打字 ✅　🎤 錄音 ✅<br>💛 只 差 最後 一句：<b>對 寵物 說 的 話</b>';
     return '⌨️ 打字 ✅　🎤 錄音 ✅<br>🎨 只 差 畫 寵物 圖！'; }
   function ask(o, go, fresh) { var d = document.createElement('div'); d.id = 'r2res';
     d.setAttribute('style', 'position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center');
     d.innerHTML = '<div style="font-size:clamp(34px,6vh,54px);font-weight:900;color:#FFE38A">💾 上次 做到 一半！</div>' +
-      '<div style="font-size:clamp(22px,3.4vh,32px);font-weight:900;color:#fff">' + esc(o.mode === 2 ? '👥 ' + o.ids[0] + ' ＋ ' + o.ids[1] : '🙋 ' + o.ids[0]) + '</div>' +
+      '<div style="font-size:clamp(22px,3.4vh,32px);font-weight:900;color:#fff">' + esc(o.mode === 2 ? '👥 ' + o.ids[0] + ' ＋ ' + o.ids[1] : '🙋 ' + o.ids[0] + (o.mate ? '（上次和 ' + o.mate + ' 一起寫的，今天自己接著寫）' : '')) + '</div>' +
       '<div style="width:min(100%,720px);background:#FFF8E1;color:#2A1A00;border-radius:24px;padding:16px 20px;font-size:clamp(24px,3.6vh,34px);font-weight:900;line-height:1.5">🐾 ' + esc(o.ch.pet ? String(o.ch.pet) : '') + '　' + where(o) + '</div>' +
       '<button class="big b3" id="r2rgo">▶ 接著 做</button><button class="big b4" id="r2rnew" style="min-height:64px">🔄 重新 開始（剛剛 的 不要 了）</button>';
     document.body.appendChild(d);
     d.querySelector('#r2rgo').onclick = function () { d.parentNode.removeChild(d); go(); };
     d.querySelector('#r2rnew').onclick = function () { d.parentNode.removeChild(d); fresh(); }; }
   var _pk = window.pickGo;
-  function good(o) { return o && o.v === 1 && o.ch && o.ch.pet && o.ids && o.ids.slice().sort().join('+') === ST.ids.slice().sort().join('+') && Date.now() - (+o.t || 0) < 21 * 864e5; }
+  function good(o) { return o && o.v === 1 && o.ch && o.ch.pet && o.ids && o.ids.slice().sort().join('+') === ST.ids.slice().sort().join('+') && Date.now() - (+o.t || 0) < 21 * 864e5 && (!window.R2M || !R2M.fresh || R2M.fresh(ST.ids, +o.t)); }
+  /* 2026-12-26 第一百五十次（402 班彩排）：上次兩個人一起寫到一半，今天第二位沒來（或在家）➜ 自己一台也可以接著寫。兩個人的那一份還留著，第二位下次也可以自己接著寫。 */
+  function mine(o, id) { var i = o && o.ids ? o.ids.indexOf(id) : -1; if (i < 0 || +o.mode !== 2) return null; var c = JSON.parse(JSON.stringify(o)); c.mate = o.ids[1 - i]; c.mode = 1; c.ids = [id];
+    c.rbp = [o.rbp ? o.rbp[i] || null : null]; if (!o.rbp && o.rb) { c.rbp = [arr(o.rb, 7).map(function (b, n) { return b && (+(o.ra || [])[n] || 0) === i ? b : null; })]; } c.rb = arr(c.rbp[0], 7); c.ra = [0, 0, 0, 0, 0, 0, 0]; c.ls = [o.ls ? o.ls[i] || null : null]; c.lr = [o.lr ? +o.lr[i] || 0 : 0]; if (c.stg !== 'type') { var n = +c.li || 1; if (c.rbp[0] && c.rbp[0][n] && n < 6) { c.stg = 'type'; c.li = n + 1; } } return c; }
+  function findMine(id, cb) { var best = null, take = function (o) { var c = mine(o, id); if (c && good(c) && (!best || +c.t > +best.t)) best = c; };
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^r2s:/.test(k) && k.indexOf('+') > 0 && k.indexOf(id) > 0) take(JSON.parse(localStorage.getItem(k) || 'null')); } } catch (e) {}
+    if (best || !(window.LDB && LDB.on() && window.fetch)) return cb(best);
+    fetch(window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/r2s.json?shallow=true', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var K = Object.keys(v || {}).filter(function (x) { return x !== id && x.split('_').indexOf(id) >= 0; }), n = K.length; if (!n) return cb(null);
+      K.forEach(function (x) { LDB.get('rooms/9' + id.slice(0, 3) + '/r2s/' + x).then(function (o) { take(o); if (!--n) cb(best); }, function () { if (!--n) cb(best); }); }); }, function () { cb(null); }); }
   /* 這 台 平板 有 存 ＝ 馬上 問；沒有 ＝ 先 照常 到 選 單字，背後 查 Firebase（別 台 平板 存 的），查到 而且 還 在 選 單字 ＝ 再 問（不用 等）*/
   window.pickGo = function () { var me = this, a = arguments, inner = function () { return _pk.apply(me, a); };
     if (ST.__rs || !real()) return inner(); ST.__rs = 1; var o = null; try { o = JSON.parse(localStorage.getItem(lk()) || 'null'); } catch (e) {}
     if (o) { if (!good(o)) { clear(); return inner(); } ask(o, function () { restore(o); }, function () { clear(); inner(); }); return; }
-    var r = inner(), p = fbp(), ids = ST.ids.slice();
-    if (p) LDB.get(p).then(function (v) { if (!good(v) || ids.join() !== ST.ids.join() || !document.querySelector('#pick.on') || document.getElementById('r2res')) return;
-      ask(v, function () { restore(v); }, function () { clear(); }); }, function () {});
+    /* 2026-12-26 第一百五十次（402 班彩排抓到的）：換了一台平板 ➜ 雲端的回答比「規則動畫」早到，那時候還沒到選單字的畫面 ➜ 以前就不問了，學生從頭寫。
+     * 現在：大廳已經知道「上次寫到一半」＝ 先拿那一份、先問（不演規則、不先選單字）；大廳不知道的（直接打開這一頁）＝ 等到選單字的畫面再問。 */
+    var p = fbp(), ids = ST.ids.slice(), adv = /[?&]adv=1/.test(location.search);
+    var find = function (cb) { var alone = function () { if (ST.mode !== 1 || ids.length !== 1 || adv) return cb(null); findMine(ids[0], cb); }; if (p) LDB.get(p).then(function (v) { if (good(v)) cb(v); else alone(); }, alone); else alone(); };
+    var again = function (v) { restore(v); if (v.mate) snap(v.stg); }, anew = function (v) { if (!v.mate) clear(); };
+    if (window.R2M && R2M.half && R2M.half(ST.ids)) { var over = 0, w8 = function (x) { if (typeof r2Wait === 'function') r2Wait(x); }, end = function (v) { if (over) return; over = 1; w8(0); if (v) ask(v, function () { again(v); }, function () { anew(v); inner(); }); else inner(); };
+      w8(1); setTimeout(function () { end(null); }, 6000); find(end); return; }
+    var r = inner(); find(function (v) { if (!v) return; var n = 0, tm = setInterval(function () { if (ids.join() !== ST.ids.join() || ++n > 600) return clearInterval(tm); if (!document.querySelector('#pick.on')) return; clearInterval(tm); if (!document.getElementById('r2res')) ask(v, function () { again(v); }, function () { anew(v); }); }, 300); });
     return r; };
 
   /* 🏁 丙：送出 作品 ➜〔🖼 放上 作品牆〕＝ 還 沒 做 後測 的 人 先 做 後測＋問卷 */
@@ -4187,7 +4200,7 @@ var SAYOK = (function () {
   function stop() { if (BZ !== 1) return; BZ = 2; FXH.level = function () { return 0; }; $('#lrB').innerHTML = '<div class="rmsg think">💛 ' + esc(petName()) + ' 在聽…</div>'; REC.stop(function (r) { var q = REC.score(r, null, { text: fullEn(ST.ls[P]).replace(/[“”]/g, '').replace(/’/g, "'"), skip: [], foils: [] }); BZ = 0;
       if (!q || q.silent) { FXH.stop(); setBlur($('#lrP'), 1); btns(1); $('#lrB').insertAdjacentHTML('afterbegin', '<div class="rmsg">🙉 沒有聽到聲音。靠近一點，再說一次！</div>'); return; }
       if (URL1) try { URL.revokeObjectURL(URL1); } catch (e) {} URL1 = REC.wav(r); save(r); arr2(); ST.lr[P] = 1; snap(); done(); }); }
-  function save(r) { var id = ST.ids[P], a = ''; try { a = R85.enc(r, 112000); } catch (e) {} if (!okId(id) || !a || !(window.LDB && LDB.on())) return; var o = ST.ls[P]; try { LDB.set('rooms/9' + id.slice(0, 3) + '/r2a/' + id + '/7', { a: a, en: fullEn(o), ls: 1, k: o.k || 0, t: Date.now() }); } catch (e) {} }
+  function save(r) { var id = ST.ids[P], a = ''; try { a = R85.enc(r, 112000); } catch (e) {} if (!okId(id) || !a || !(window.LDB && LDB.on())) return; var o = ST.ls[P]; try { LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2a/' + id + '/7', { a: a, en: fullEn(o), ls: 1, k: o.k || 0, t: Date.now() }, 40); } catch (e) {} }
   function done() { setBlur($('#lrP'), .28); FXH.burst(); steps(4); var nx = people() === 2 && !ST.lr[1 - P] ? '➡ 換 ' + esc(nmOf(1 - P)) + ' 選一句' : '📸 看 ' + esc(petName()) + ' 的照片 ➜';
     $('#lrB').innerHTML = '<div class="lsd">💛 ' + esc(petName()) + ' 聽到了！</div><div class="row2"><button class="big b4" id="lrM">▶ 聽我說的</button><button class="big b4" id="lrR">🔁 再錄一次</button><button class="big b3" id="lrN">' + nx + '</button></div>';
     $('#lrM').onclick = mine; $('#lrR').onclick = function () { ST.lr[P] = 0; HEARD = 1; rec2(); }; $('#lrN').onclick = function () { next(); }; setTimeout(function () { if (document.querySelector('#lrec.on') && $('#lrM')) mine(); }, ms(500)); }
@@ -4632,19 +4645,38 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   function pairClr() { try { localStorage.removeItem('r2pair'); } catch (e) { } }
   function ids(id) { id = id || me(); if (!id) return []; var o = !tch() && tmode0(id) === 2 ? pairGet(id) : null; return o && o.b ? [id, o.b] : [id]; }
   function needPair(id) { return !tch() && !!id && tmode0(id) === 2 && !pairGet(id); }
-  function st2(id) { var I = ids(id), s = st(I[0]); if (I.length < 2) return s; var t = st(I[1]); ['st', 'pre', 'rc', 'x25', 'q', 'adv'].forEach(function (k) { s[k] = s[k] && t[k]; }); s.how = s.how || t.how; return s; }
+  function st2(id) { var I = ids(id), s = st(I[0]); s.how = s.how || half(I); if (I.length < 2) return s; var t = st(I[1]); ['st', 'pre', 'rc', 'x25', 'q', 'adv'].forEach(function (k) { s[k] = s[k] && t[k]; }); s.how = s.how || t.how; return s; }
+  /* ══ 2026-12-26 第一百五十次（老師：402 班 12/28 早上 8:30 要用；用 402 班真的進度彩排抓到的）══
+   * 換一台平板登入 ＝ 這台沒有紀錄。以前地圖馬上叫學生「先做前測」（其實做過了，按進去才說「已經做過」）；寫到一半的短文也要再看一次 3 分鐘的動畫。
+   * 現在：登入、選好第二位以後，先問雲端「上次做到哪裡」（前測、後測、短文、背、25 題、寫到一半的短文），問到以前寫「🔎 正在找…」，最多 3 秒；同一個分頁問過 ＝ 不再等（背後更新）。 */
+  var LD = {}, HALF = {}, HP = {};
+  function pk(I) { return I.slice().sort().join('_'); }
+  function ses(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  /* 最後一次寫完短文的時間；草稿比「每一個人最後寫完的時間」都舊 ＝ 過期（例：自己一台寫到一半，後來跟同學一起寫完了）*/
+  function doneAt(id) { return Math.max(+(ls('r2stt:' + id) || 0), +(ls('r2st:' + id) || 0)); }
+  function fresh(I, t) { return !!t && !I.every(function (x) { return doneAt(x) > t; }); }
+  function half(I) { I = I || ids(); if (!I.length) return false; var k = pk(I), t = Math.max(+HALF[k] || 0, +ses('r2hf:' + k) || 0), h = String(ses('r2half') || '').split('|'); if (h[0] === k) t = Math.max(t, +h[1] || 0); try { t = Math.max(t, +JSON.parse(ls('r2s:' + k.replace('_', '+')) || '{}').t || 0); } catch (e) { } return fresh(I, t) ? t : 0; }
+  function busy(id) { if (tch() || !id || !window.LIVE_DB || !window.fetch) return false; var I = ids(id); for (var i = 0; i < I.length; i++) if (!LD[I[i]]) return true; return !LD['s:' + pk(I)]; }
+  /* 問完（或 3 秒到了）才算知道 */
+  function ask(k, n) { var left = n, fin = function () { if (LD[k]) return; LD[k] = 1; ses('r2ld:' + k, '1'); last = ''; if (document.getElementById('lobby')) render(); }; if (ses('r2ld:' + k)) LD[k] = 1; setTimeout(fin, 3000); return function () { if (--left <= 0) fin(); }; }
+  /* 這一對（或自己一台）有沒有寫到一半的短文；自己一台 ＝ 上次兩個人一起寫到一半的也算（_resume.js 會問要不要自己接著寫）*/
+  function syncHalf(id) { var I = ids(id), k = pk(I); if (!id || tch() || asked['s:' + k] || !window.LIVE_DB || !window.fetch) return; asked['s:' + k] = 1; var done = ask('s:' + k, 1);
+    try { fetch(window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/r2s.json?shallow=true', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { v = v || {}; var C = v[k] ? [k] : I.length === 1 ? Object.keys(v).filter(function (x) { return x.split('_').indexOf(I[0]) >= 0; }) : [], n = C.length; if (!n) return done();
+      C.forEach(function (x) { fetch(window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/r2s/' + x + '/t.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) { HALF[k] = Math.max(+HALF[k] || 0, +t || 0); ses('r2hf:' + k, String(HALF[k]));   /* 登入以後這一頁會重新整理一次 ➜ 要記在分頁裡 */ if (!--n) done(); }, function () { if (!--n) done(); }); }); }, done); } catch (e) { done(); } }
   function rcWho(id) { var I = ids(id); for (var i = 0; i < I.length; i++) if (!st(I[i]).rc) return I[i]; return I[0]; }
-  function steps(id) { var L = [], Q2 = ids(id), ID2 = Q2.join(','), P2 = Q2.length > 1, rw = P2 ? rcWho(id) : '';
+  function steps(id) { var L = [], Q2 = ids(id), ID2 = Q2.join(','), P2 = Q2.length > 1, rw = P2 ? rcWho(id) : '', hf = id && half(Q2) ? '接著上次寫的' : '', sd = hf && st2(id).st;
     if (pp()) L.push({ k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + ID2 });
     L.push({ k: 'how', w: '看懂 6 句 的 意思：名字、顏色、喜歡 的 東西、會 做 的 事', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
-    L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；唸 清楚', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1' });
+    L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；唸 清楚', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1', wt: sd ? '' : hf });
     L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 短文', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13' + (P2 ? '&as=' + rw : ''), skip: 1, wt: P2 ? (rw === Q2[1] ? '🅱 ' : '🅰 ') + rw : '' });
     L.push({ k: 'x25', w: 'He／She、likes 的 s、can 後面 不 加 s', ic: '🎮', t: '複習＋25 題', s: '用 我 的 短文 複習 ➜ 闖關', go: 'how.html?my=1&to=25', wt: window.L34RUN && L34RUN() ? '從 第 ' + L34RUN() + ' 題 繼續' : '' });
     /* 2026-12-18 第一百二十五次（老師：先 進階，再 後測）：開 前後測 的 班（pp）＝ 🚀 第二篇 ➜ 😊 後測＋問卷（全部 學完 才 測，後測 才 量得到 進階 的 學習）；只 做 回顧 問卷 的 班 照舊 */
     var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + ID2 }
       : { k: 'q', w: '說 出 自己 真的 的 感覺', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id };
-    var A = { k: 'adv', w: '用 新 的 字，再 寫 一篇 更 棒 的', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1' };
-    /* 2026-12-18 第一百二十七次（老師：第 5 步 ＝ 進階：第二篇、第 6 步 才 是 問卷；每 一班 都 一樣）*/ L.push(A); L.push(Q);
+    var A = { k: 'adv', w: '用 新 的 字，再 寫 一篇 更 棒 的', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1', wt: sd ? hf : '' };
+    /* 2026-12-18 第一百二十七次（老師：第 5 步 ＝ 進階：第二篇、第 6 步 才 是 問卷；每 一班 都 一樣）*/
+    /* 2026-12-26 第一百五十次：老師可以一班一班決定（老師專區〔🔓 每 一班 開放〕③，rooms/9000/r2adv/班 ＝ 'q'）：先後測，第二篇給做完的人選做；沒設 ＝ 照舊 */
+    if (advLast(id)) { A.s = '必做的都完成了！想挑戰再寫一篇'; L.push(Q); L.push(A); } else { L.push(A); L.push(Q); }
     return L; }
   var PSEL = '';
   function pairHTML(id) { var c = id.slice(0, 3), me0 = id.slice(3), g = '', i;
@@ -4706,6 +4738,7 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
     h += (T ? '' : '<div class="mtk">👩‍🏫 一人 或 兩人：老師 決定' + (id ? '' : '（登入 以後 會 亮）') + '</div>') + '<div class="mmode' + (T ? '' : ' tk') + '" id="r2mmode">' + bt(1, '🙋 一人 一台 平板', '自己 寫 自己 的 短文') + bt(2, '👥 兩人 一台 平板', '兩個 人 一起 寫，各 算 各 的 分數') + '</div>' + (!T && id && tmode0(id) === 2 && pairGet(id) ? '<div class="sb g2n">' + (PR.length > 1 ? '👥 兩個 人 都 做完，才 解鎖 下一個。' : '🙋 今天 自己 一台 平板') + '　<button type="button" class="sk" id="r2prx">🔄 ' + (PR.length > 1 ? '換 第二位 同學' : '第二位 同學 來 了') + '</button></div>' : '');
     if (!T && id && !tmv) return h + '<div class="mwait" id="r2wait"><div class="hg">⏳</div><b>請 等 老師 設定</b><em>' + id.slice(0, 3) + ' 班：老師 還沒 決定「一人 一台」還是「兩人 一台」</em><em>老師 設定 好，這 一頁 會 自己 變。</em></div>';
     if (needPair(id)) return h + pairHTML(id);
+    if (busy(id)) return h + '<div class="mwait" id="r2ld"><div class="hg">🔎</div><b>正在找' + (PR.length > 1 ? '你們' : '你') + '上次做到哪裡…</b></div>';
     h += '<div class="mh">🗺 我 的 任務 地圖　<small>' + (id ? '做完 一個 ➜ 🔓 解鎖 下一個' : '🔑 先 登入，才 知道 你 做到 哪裡') + '</small></div><div class="mrow">';
     for (var i = 0; i < L.length; i++) { var d = id && s[L[i].k], cls = d ? 'dn' + (T || L[i].k === 'how' || L[i].k === 'st' || L[i].k === 'x25' || L[i].k === 'rc' ? ' open' : '') : (i === c && id ? 'now' : (T ? 'open' : ''));
       h += (i ? '<span class="mar">➜</span>' : '') + '<div class="mst ' + cls + '" data-mk="' + L[i].k + '" data-go="' + L[i].go + '"><span class="n">' + (d ? '✔' : (cls ? i + 1 : '🔒')) + '</span><span class="i">' + L[i].ic + '</span><span class="t">' + L[i].t + '</span></div>'; }
@@ -4728,23 +4761,27 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   /* 2026-12-19 第一百三十一次（老師 選 甲）：老師 設「兩人 一台 平板」的 班，🏠 回家 時間 自動 變 一人 一台（學生 在家 一個 人 就 能 做完）。
    * 回家 時間 ＝ 週一、二、四 16:00 以後；週三、五 12:40 以後；早上 8:00 以前；週六、日 整天；課後班 400 星期二 到 17:30 才 算 回家。量測：window.__R2NOW ＝ 假 的 現在（毫秒）；只 給 __R2TM 沒 給 __R2NOW ＝ 當 上課 時間 */
   var atHome = function (id, K) { var t = window[K]; if (t == null) { if (window.__R2TM || window.__DRCONF) return false; t = Date.now(); } var d = new Date(+t + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; if (wd === 2 && String(id).slice(0, 3) === '400') return m >= 1050; return m >= (wd === 3 || wd === 5 ? 760 : 960); };
+  function adConf() { if (window.__R2AD) return window.__R2AD; try { return JSON.parse(ls('r2ad') || '{}') || {}; } catch (e) { return {}; } }
+  function advLast(id) { return !!id && adConf()[String(id).slice(0, 3)] === 'q'; }
   function tmode(id) { var m = tmode0(id); if (m === 2 && !tch()) { var o = pairGet(id); if (o && !o.b) return 1; } return m; }
   function tmode0(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; if (v === '2' && atHome(id, '__R2NOW')) return 1; return v === '2' ? 2 : v === '1' ? 1 : 0; }
   function tmHome(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; return v === '2' && atHome(id, '__R2NOW'); }
-  function tmRefresh(cb) { if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
+  function tmRefresh(cb) { if (!window.__R2AD && window.LIVE_DB && window.fetch) try { fetch(window.LIVE_DB + '/rooms/9000/r2adv.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}); if (x !== (ls('r2ad') || '{}')) { ls('r2ad', x); if (cb) cb(true); } }, function () { }); } catch (e) { }
+    if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
   function mode() { if (!tch()) return tmode(me()) || 1; return ls('r2mode') === '2' ? 2 : 1; }
   function mok(v) { try { if (v === undefined) return window.__R2MOK ? '1' : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? '1' : ''; } }
-  function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (k === 'x25' && window.L34RUN && L34RUN()) { var gr = document.getElementById('goR'); if (gr) { gr.click(); return; } }   /* 第一百五十次：25 題做到一半離開 ➜ 地圖的〔現在做〕接著做（以前一律從第 1 題重來）*/
+  function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (/story\.html/.test(url)) ses('r2half', half() ? pk(ids()) + '|' + half() : null);   /* 寫到一半 ＝ 短文那一頁也不再叫他先看動畫（_story80.js r2HowOk）*/ if (k === 'x25' && window.L34RUN && L34RUN()) { var gr = document.getElementById('goR'); if (gr) { gr.click(); return; } }   /* 第一百五十次：25 題做到一半離開 ➜ 地圖的〔現在做〕接著做（以前一律從第 1 題重來）*/
     if (k === 'x25' && /index\.html$|\/$/.test(location.pathname) && ls('r2myrev:' + me())) { var b = document.getElementById('goG'); if (b) { b.click(); return; } } location.href = url; }
   var last = '';
   function render() { var at = document.querySelector('#lobby .r2x'); if (!at) return; css(); var id = me(), m = document.getElementById('r2map');
     if (!m) { m = document.createElement('div'); m.id = 'r2map'; at.parentNode.insertBefore(m, at);
       m.addEventListener('click', function (e) { var t = e.target, mdb = t.closest && t.closest('#r2mmode button'); if (mdb) { if (!tch()) return; ls('r2mode', mdb.getAttribute('data-md')); last = ''; render(); return; }
-        var lg = t.closest && t.closest('#r2glog'); if (lg) { var sw = document.getElementById('scSwap'); if (sw) sw.click(); else if (typeof window.scLogin === 'function') window.scLogin(function () { /* 第一百四十九次：以前 沒有 關 登入 視窗 ➜ 按 ✅ 以後 一直 停 在「✅ 402 班 5 號」 */ try { SCH.close(); if (typeof scBar === 'function') scBar(); } catch (e) { } last = ''; render(); }); return; }
+        var lg = t.closest && t.closest('#r2glog'); if (lg) { var sw = document.getElementById('scSwap'); if (sw) sw.click(); else if (typeof window.scLogin === 'function') window.scLogin(function () { /* 第一百四十九次：以前 沒有 關 登入 視窗 ➜ 按 ✅ 以後 一直 停 在「✅ 402 班 5 號」 */ try { SCH.close(); if (typeof scBar === 'function') scBar(); } catch (e) { }
+          /* 第一百五十次：換了人 ＝ 這一頁要重新整理一次（照新號碼的班級看老師開放了沒）。以前等 1.5 秒才重新整理 ➜ 學生剛點好第二位的座號就被洗掉 ➜ 現在馬上 */ if (ID0 !== null && me() !== ID0 && !window.__R2OPEN) { location.reload(); return; } last = ''; render(); }); return; }
         var sb = t.closest && t.closest('.pgd button[data-seat]'); if (sb && !sb.disabled) { PSEL = sb.getAttribute('data-seat'); last = ''; render(); return; }
         if (t.closest && t.closest('#r2prno')) { PSEL = ''; last = ''; render(); return; }
-        if (t.closest && t.closest('#r2prok')) { pairSet(me(), me().slice(0, 3) + PSEL); PSEL = ''; last = ''; sync(ids()[1]); render(); return; }
-        if (t.closest && t.closest('#r2solo')) { pairSet(me(), ''); PSEL = ''; last = ''; render(); return; }
+        if (t.closest && t.closest('#r2prok')) { pairSet(me(), me().slice(0, 3) + PSEL); PSEL = ''; last = ''; sync(ids()[1]); syncHalf(me()); render(); return; }
+        if (t.closest && t.closest('#r2solo')) { pairSet(me(), ''); PSEL = ''; last = ''; syncHalf(me()); render(); return; }
         if (t.closest && t.closest('#r2prx')) { pairClr(); PSEL = ''; last = ''; render(); return; }
         var sk = t.closest && t.closest('#r2msk'); if (sk) { ids().forEach(function (x) { ls('r2m_skip:' + x, '1'); }); last = ''; render(); return; }
         var b = t.closest && t.closest('#r2mgo'); if (b) { e.preventDefault(); var L = steps(me()), c = cur(L, st2(me())); go(L[c].k, L[c].go); return; }
@@ -4760,7 +4797,7 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
     if (T) mb2.style.display = ''; else { mb2.style.display = 'none'; document.body.classList.add('r2fold'); }
     cheer(id); }
   /* 🎉 做完 一個 ➜ 🔓 下一個 解鎖 了（回到 大廳 那一刻 演 一次）*/
-  function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ if (needPair(id) || !tmode0(id)) return; var L = steps(id), s = st2(id), c = cur(L, s), k = 'r2m_at:' + ids(id).join('+'), old = ls(k);
+  function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ if (needPair(id) || !tmode0(id) || busy(id)) return; var L = steps(id), s = st2(id), c = cur(L, s), k = 'r2m_at:' + ids(id).join('+'), old = ls(k);
     if (old === null) { ls(k, String(c)); return; } if (+old >= c) return; ls(k, String(c)); var d = L[c - 1], n = L[c];
     var o = document.createElement('div'); o.id = 'r2cheer';
     o.innerHTML = '<div class="c1">✅ ' + d.ic + ' ' + d.t + '　做完 了！</div><div class="lk">' + (n ? '🔓' : '🏆') + '</div>' + (n ? '<div class="c2">下一個 任務 解鎖 了：' + n.ic + ' ' + n.t + '</div><a class="big" id="r2cgo" href="' + n.go + '" style="display:flex;align-items:center;justify-content:center;min-height:88px;padding:8px 40px;border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(28px,4.2vh,40px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829)">' + n.ic + ' 現在 去 ▶</a>' : '<div class="c2">全部 任務 完成！</div>') + '<button class="sk" id="r2cno" style="min-height:56px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:20px;font-weight:800;padding:4px 22px">🗺 看 地圖</button>';
@@ -4768,14 +4805,21 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
     var g = document.getElementById('r2cgo'); if (g) g.onclick = function (e) { e.preventDefault(); o.remove(); go(n.k, n.go); }; }
   /* 這 台 沒有 紀錄 ➜ 問 Firebase（換 平板、12/16 在 學校 做 的）*/
   var asked = {};
-  function sync(id) { if (!id || asked[id] || !window.LIVE_DB || !window.fetch) return; asked[id] = 1; var b = window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/';
-    var q = function (p, f) { try { fetch(b + p).then(function (r) { return r.json(); }).then(f, function () { }); } catch (e) { } };
-    q('r2d/' + id + '.json?shallow=true', function (v) { if (v) { var n = Object.keys(v).length; if (!ls('r2st:' + id)) ls('r2st:' + id, '1'); if (n > +(ls('r2stn:' + id) || 0)) ls('r2stn:' + id, String(n)); } });
+  function sync(id) { if (!id || asked[id] || !window.LIVE_DB || !window.fetch) return; asked[id] = 1; var b = window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/', done = ask(id, 7);
+    var q = function (p, f) { try { fetch(b + p, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { try { f(v); } catch (e) { } done(); }, done); } catch (e) { done(); } };
+    q('r2t2/' + id + '.json', function (v) { ['pre', 'post'].forEach(function (F) { if (v && v[F] && !ls('r2t2:' + F + ':' + id)) ls('r2t2:' + F + ':' + id, JSON.stringify(v[F])); }); });
+    q('r2p2/' + id + '.json?shallow=true', function (v) { HP[id] = v || {}; });
+    q('r2rc/' + id + '.json', function (v) { if (v && v.d1 && !j('r2rc:' + id).d1) ls('r2rc:' + id, JSON.stringify(v)); });
+    /* 自己的短文（換平板的時候，🏅 背、🎮 複習、寵物都要用；以前會拿到這台平板上一位同學寫的）*/
+    if (ls('r2my:' + id)) done(); else q('r2d/' + id + '.json?orderBy=%22$key%22&limitToLast=1', function (v) { var d = v && v[Object.keys(v)[0]], c = d && d.ch; if (!c || !c.pet) return; var h = c.sx === 'b' ? 'He' : 'She', cap = c.pet.replace(/(^| )[a-z]/g, function (x) { return x.toUpperCase(); });
+      ls('r2my:' + id, JSON.stringify(d.my || ['About My ' + cap, 'My name is ' + c.nm + '.', 'I have a ' + c.pet + '.', (h === 'He' ? 'His' : 'Her') + ' name is ' + c.pnm + '.', h + '’s ' + c.col + '.', h + ' likes ' + c.lk + '.', h + ' can ' + c.cn + '.'])); });
+    q('r2d/' + id + '.json?shallow=true', function (v) { if (v) { var n = Object.keys(v).length, tt = 0; Object.keys(v).forEach(function (x) { tt = Math.max(tt, parseInt(x, 36) || 0); }); ls('r2stt:' + id, String(tt)); if (!ls('r2st:' + id)) ls('r2st:' + id, '1'); if (n > +(ls('r2stn:' + id) || 0)) ls('r2stn:' + id, String(n)); } });
     q('r2x/' + id + '.json', function (v) { if (v && !ls('r2x:' + id)) ls('r2x:' + id, String(v)); });
     q('r2rt/' + id + '/t.json', function (v) { if (v && !ls('r2rt:' + id)) ls('r2rt:' + id, String(v)); }); }
-  window.R2M = { st: st, st2: st2, ids: ids, needPair: needPair, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
+  window.R2M = { st: st, st2: st2, ids: ids, needPair: needPair, advLast: advLast, half: half, fresh: fresh, busy: busy, hp: function (id, F) { return !!(HP[id] && HP[id][F || 'pre']) || !!ls('r2p2:' + (F || 'pre') + ':' + id); }, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id) || busy(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
+  var ID0 = null;
   function boot() { var P = location.pathname;
-    if (document.getElementById('lobby')) { var id0 = me(), tk = 0; render(); sync(me()); tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); setInterval(function () { if (++tk % 4 === 0 && !tch()) tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); /* 在 大廳 才 登入（或 換 人）＝ 重新 整理 一次：照 新 號碼 的 班級 看 老師 開放 了 沒 */ if (me() !== id0 && !window.__R2OPEN) { var ov = document.getElementById('scov'); if (!ov || getComputedStyle(ov).display === 'none') { id0 = me(); location.reload(); return; } } sync(me()); if (ids()[1]) sync(ids()[1]); wallSync(me(), function () { last = ''; render(); }); render(); }, 1500); wallSync(me(), function () { last = ''; render(); }); }
+    if (document.getElementById('lobby')) { var id0 = me(), tk = 0; ID0 = id0; sync(me()); if (ids()[1]) sync(ids()[1]); if (me() && !needPair(me())) syncHalf(me()); render(); tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); setInterval(function () { if (++tk % 4 === 0 && !tch()) tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); /* 在 大廳 才 登入（或 換 人）＝ 重新 整理 一次：照 新 號碼 的 班級 看 老師 開放 了 沒 */ if (me() !== id0 && !window.__R2OPEN) { var ov = document.getElementById('scov'); if (!ov || getComputedStyle(ov).display === 'none') { id0 = me(); location.reload(); return; } } sync(me()); if (ids()[1]) sync(ids()[1]); if (me() && !needPair(me())) syncHalf(me()); wallSync(me(), function () { last = ''; render(); }); render(); }, 1500); wallSync(me(), function () { last = ''; render(); }); }
     if (/story\.html/.test(P)) { css();
       /* 第一百四十九次：大廳 已經 知道 第二位 ➜ 不 再 問 一次 */
       var pa0 = window.pairAsk; if (typeof pa0 === 'function') window.pairAsk = function () { var I = ids(); if (I.length > 1 && window.ST && ST.ids && ST.ids[0] === I[0]) { ST.ids = I.slice(); pickGo(); return; } return pa0.apply(this, arguments); };

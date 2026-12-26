@@ -133,7 +133,7 @@
   /* 第九十九次：背誦 總驗收 用 */
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function rcGet() { try { return JSON.parse(localStorage.getItem('r2rc:' + (me() || 'x')) || '{}'); } catch (e) { return {}; } }
-  function rcSet(o) { try { localStorage.setItem('r2rc:' + (me() || 'x'), JSON.stringify(o)); } catch (e) {} }
+  function rcSet(o) { try { localStorage.setItem('r2rc:' + (me() || 'x'), JSON.stringify(o)); } catch (e) {} var u = me(); try { if (/^4\d{4}$/.test(u) && window.LDB && LDB.on() && LDB.must) LDB.must('PUT', 'rooms/9' + u.slice(0, 3) + '/r2rc/' + u, o, 20); } catch (e) {} }   /* 第一百五十次：雲端也記，換平板不用再背一次 */
   function petPhoto() { var L = myStory(), m = null; L.some(function (q) { m = /^I have (?:an? |two |three )?(.+?)s?\.?$/i.exec(String(q.en).replace(/’/g, "'")); return !!m; });
     if (!m) return ''; var k = m[1].toLowerCase(), P = D.ph || {}; return P[k] ? 'ph/' + P[k] : P[k + 's'] ? 'ph/' + P[k + 's'] : ''; }
   function startGame(id) {
@@ -382,7 +382,7 @@
       why: '看 中文＋照片 就 說 得 出 英文 ＝ 真的 記 住 了（隔天 再 說 一次 更 記得 久）' }
   };
   /* 自己 的 短文（寫 短文 存 在 這 台：r2my:號碼）；沒有 ＝ 範例 */
-  function myStory() { var u = me(), raw = null; try { raw = (u && localStorage.getItem('r2my:' + u)) || localStorage.getItem('r2my:last'); } catch (e) {}
+  function myStory() { var u = me(), raw = null; try { raw = localStorage.getItem('r2my:' + (u || 'last'));   /* 第一百五十次：登入了就只看自己的（以前會拿到這台平板上一位同學寫的）*/ } catch (e) {}
     var L = null; try { L = raw && JSON.parse(raw); } catch (e) {} var out = [];
     if (L && L.length) L.forEach(function (en, k) { if (!k) return; var q = D.parse(en); if (q) out.push(q); });
     if (out.length >= 4) { out.mine = true; return out; } var d = D.story.slice(); d.mine = false; return d; }

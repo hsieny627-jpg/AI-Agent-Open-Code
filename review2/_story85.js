@@ -45,7 +45,7 @@
   var _show = window.recShow;
   window.recShow = function (s) { var p = RC.who, n = RC.li; _show(s);
     if (s && !s.silent && RC.bp[p][n] === s) { var id = ST.ids[p], a = enc(RC.last); s.det = spDet(s);
-      if (okId(id) && window.LDB && LDB.on() && a) try { LDB.set('rooms/9' + id.slice(0, 3) + '/r2a/' + id + '/' + n, { a: a, s: s.tot, en: lines()[n].en, t: Date.now() }); } catch (e) {} }
+      if (okId(id) && window.LDB && LDB.on() && a) try { LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2a/' + id + '/' + n, { a: a, s: s.tot, en: lines()[n].en, t: Date.now() }, 40);   /* 第一百五十次：網路斷一下 ＝ 自己再送（以前只送一次，斷掉那一句的聲音就不見）*/ } catch (e) {} }
     $('#rprog').innerHTML = recProg();
     var b = document.querySelector('#rres .big.b3'); if (b) b.textContent = RC.si < RC.steps.length - 1 ? '➡ 下 一個（第 ' + RC.steps[RC.si + 1].n + ' 句・' + badge(RC.steps[RC.si + 1].p).replace(/<[^>]+>/g, '') + '）' : '📸 看 我 的 寵物 照片 ➜'; };
   window.recNext = function () { if (RC.fix) { RC.fix = 0; artGo(); return; } if (RC.si < RC.steps.length - 1) { useStep(RC.si + 1); recLine(); } else { try { REC.close(); } catch (e) {} artGo(); } };
@@ -78,7 +78,7 @@
       for (var n = 0; n <= 6; n++) { if (TY.sc[n] && !(ST.mode === 2 && n === 0) && owner(TY.a, n) === i) { var q = TY.sc[n]; ty.push({ n: n, en: lines()[n].en, tot: q.tot, acc: q.acc, spd: q.spd, cpm: q.cpm, miss: ST.mt[n] || 0, h: (TY.hn && TY.hn[n]) || {} }); }
         var b = RC.bp[i] && RC.bp[i][n]; if (n && b) sp.push(Object.assign({ n: n, en: lines()[n].en }, b.det || spDet(b))); }
       var d = { t: now, home: home, mode: ST.mode, mate: ST.mode === 2 ? ST.ids[1 - i] : '', ch: ST.ch, st: r && r.tot, ok: ST.noimg ? 0 : 1, fx: ST.fx == null ? null : ST.fx, sec: ST.sec || 0,
-        ty: { tot: P[i].ty, ln: ty }, sp: { tot: P[i].sp, ln: sp }, ls: window.LS150 ? LS150.of(i) : null };
+        ty: { tot: P[i].ty, ln: ty }, sp: { tot: P[i].sp, ln: sp }, ls: window.LS150 ? LS150.of(i) : null, my: lines().map(function (x) { return x.en; }) };   /* my ＝ 7 句（換平板的時候，🏅 背、🎮 複習拿來用）*/
       LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2d/' + id + '/' + now.toString(36), JSON.parse(JSON.stringify(d)));
       try { localStorage.setItem('r2st:' + id, String(now)); } catch (e) {} }); };
   /* 🧩 句子 的 秘密：記 下 自己 的 短文（⑬ 我 的 短文 三色 秀、⑩ 記憶 翻牌 用）*/
