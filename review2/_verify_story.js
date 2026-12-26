@@ -9,7 +9,7 @@ const fails = []; let n = 0; const ok = (c, m) => { n++; if (!c) fails.push(m); 
   const b = await chromium.launch();
   for (const [W, H] of VPS) for (const mode of [1, 2]) {
     const tag = W + 'x' + H + (mode === 2 ? ' 兩人' : ' 一人');
-    const p = await b.newPage({ viewport: { width: W, height: H } }); await p.addInitScript(() => { window.__R2ANIOK = 1; window.__R2OPEN = 1; window.__R2OLDFLOW = 1;   /* 第一百三十三次：這 支 量 舊 流程（7 句 打完 才 錄）；新 流程 ＝ _verify_133.js */ }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    const p = await b.newPage({ viewport: { width: W, height: H } }); await p.addInitScript(() => { window.__R2ANIOK = 1; window.__NOLAST = 1; window.__R2OPEN = 1; window.__R2OLDFLOW = 1;   /* 第一百三十三次：這 支 量 舊 流程（7 句 打完 才 錄）；新 流程 ＝ _verify_133.js */ }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.route('**/*', r => /score\/url\.js|live\/fb\.js|googleapis|firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
     await p.goto('file://' + __dirname + '/story.html'); await p.waitForTimeout(500);
     await p.evaluate(() => { window.SCID = '40230'; window.__MEM = {}; LDB.on = () => true;

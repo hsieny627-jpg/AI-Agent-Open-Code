@@ -68,6 +68,9 @@
   function heroes0() { var s = (ST.seed || 1) >>> 0, a = mine() || AVW[s % 6], b = AVW[6 + s % 10]; return IDS.length > 1 ? [a, b === a ? AVW[7] : b] : [a]; }
   function bgAt(s) { var L = (window.DCBG || []); return L.length ? L[s % Math.min(8, L.length)].k : ''; }
   function mys() { var L = [], A = window.LS150; if (!A || !A.pairs) return L; IDS.forEach(function (id, i) { var w = A.pairs(i); if (w) L.push(w); }); return L; }
+  /* 看分數的時候先把戰士、背景、寵物的圖抓好 ➜ 按〔合照〕馬上看得到（教室網路慢） */
+  var PRE = [];
+  function pre() { if (PRE.length) return; try { IDS = ids(); var b = bgAt(ST.seed || 1) || 'gala', P = petL()[0], L = heroes0().map(function (k) { return '../deco/hero/' + k + '.webp'; }); L.push('../deco/bg/' + b + '_t.jpg', '../deco/bg/' + b + '.jpg'); if (P) L.push(P.u); L.forEach(function (u) { var i = new Image(); i.src = u; PRE.push(i); }); } catch (e) { } }
   function open(go) { if (go) GO = go; IDS = ids(); var p = esc(pn()), two = IDS.length > 1, o = el(), P = petL()[0], h0 = heroes0()[0], pet = P ? '<img class="q' + (P.rd ? ' rd' : '') + '" src="' + P.u + '" alt="">' : ''; o.className = 'on';
     o.innerHTML = '<h2>📷 跟 ' + p + ' 拍一張合照！</h2><p>拍好可以畫畫、加相框和特效，也可以什麼都不加。</p><div class="sfk">' +
       (sfOK() ? '<button id="sfo" class="sfc1 a"><span class="sfpv" style="background-image:url(../deco/bg/park_t.jpg)"><svg viewBox="0 0 200 220"><g fill="rgba(255,255,255,.34)" stroke="#fff" stroke-width="5" stroke-dasharray="13 10" stroke-linejoin="round"><path d="M100 18c-34 0-56 25-56 60s23 64 56 64 56-29 56-64-22-60-56-60z"/><path d="M14 226c3-50 34-72 86-72s83 22 86 72z"/></g></svg><u></u>' + pet + '<i>📸</i></span><b>' + (two ? '我們自拍' : '我自拍') + '＋' + p + '</b><small>🔒 照片會鎖起來，只有老師看得到</small></button>' : '') +
@@ -98,7 +101,7 @@
     ST3 = function () { var s = $('#sfst'); if (s) s.textContent = qGet().length ? '📶 等有網路，會自己送' : '📮 已經送到老師的專區'; }; ST3(); setTimeout(function () { if (ST3) ST3(); }, 2500); $('#sfg').onclick = done; setTimeout(function () { if (my === TKN && GO) done(); }, window.__R2ANIOK ? 2500 : 6000); }
   /* 接 上 評分 頁：〔📷 合照〕按鈕＋第一次 按〔🗺 回 任務 地圖〕先 問 */
   function ready() { return !!(window.DECO && window.ST && ST.ch && ids().length); }
-  function hook() { var mb = document.getElementById('r2mback'); if (!mb) return; if (ready() && !document.getElementById('r2selb')) { el(); var b = document.createElement('button'); b.id = 'r2selb'; b.textContent = '📷 跟 ' + pn() + ' 合照＋🎨 裝飾'; b.onclick = function () { mb.__s = 1; open(null); }; mb.parentNode.insertBefore(b, mb); }
+  function hook() { var mb = document.getElementById('r2mback'); if (!mb) return; if (ready() && !document.getElementById('r2selb')) { el(); var b = document.createElement('button'); b.id = 'r2selb'; b.textContent = '📷 跟 ' + pn() + ' 合照＋🎨 裝飾'; b.onclick = function () { mb.__s = 1; open(null); }; mb.parentNode.insertBefore(b, mb); pre(); }
     if (!mb.__h) { mb.__h = 1; mb.addEventListener('click', function (e) { if (mb.__s || !ready()) return; e.preventDefault(); mb.__s = 1; open(function () { location.href = mb.href; }); }); } }
   window.R2SEL = { open: open, lock: lock, send: send, ready: ready, put: put, q: qGet, key: function () { return PUB; }, pets: petL };
   setInterval(function () { hook(); }, 500); setInterval(send, 5000); setTimeout(function () { keyGet(6); send(); }, 1200); addEventListener('pagehide', stopCam);
