@@ -114,3 +114,6 @@ body.tall .hts{grid-template-columns:1fr;max-width:640px;gap:12px}body.tall .ht{
 /* 教室大螢幕：信、全文的字和卡片放大 */
 @media (min-width:1500px){.ltr{max-width:1680px}.ltr .s{font-size:calc(clamp(42px,5vh,60px)*var(--z,1))}.ltr .to{font-size:3.4vh}.ltr .hs{font-size:3vh}}
 @media (prefers-reduced-motion:reduce){.cd.on .ph img{animation:none}}
+
+/* 💛 最後一句：兩行（I want to tell my dog, ／ “…”） */
+.lsv{display:inline-flex;flex-direction:column;align-items:center;gap:.06em}.ln .lsv,.tx .lsv,.ftlin .lsv{align-items:flex-start}.ln .lsv{font-size:.8em}.ltr .s.lsl{background:#FFE1EC}.sb .lsl .lsv{font-size:.7em}body.tall .sb .lsl .lsv{font-size:.46em}body.tall .ln .lsv{font-size:.7em}

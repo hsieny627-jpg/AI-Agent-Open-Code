@@ -1,0 +1,29 @@
+/* review2/_lastt150.js — 💛 最後一句「對寵物說的話」：老師專區（老師 2026-12-26 訊息 72）。放在 teacher.html 最後面。只寫 ES5。
+ * ① 學生自己打、電腦不確定的話 ➜ 最上面「🔒 等您看」：〔✅ 同意〕同學才看得到｜〔🗑 不要放〕同學看不到（學生自己的作品頁也不出現）。
+ * ② 〔🖼 作品〕每一張卡多最後一句；③ 點一個人 ➜ 多一塊「💛 最後一句」＋▶ 聽錄音；④ 全部自己打的話列在作品上面，隨時可以收回。
+ * 資料：rooms/9班/r2/作品/ls/號碼 ＝ {k 第幾句}｜{t 自己打的, z 中文, ok 1 通過｜0 等老師｜-1 收回}；錄音 r2a/號碼/7。 */
+(function () {
+  var Q = window.R2LAST, A = {}; if (!Q) return; Q.G.forEach(function (g) { g.L.forEach(function (x) { A[x.k] = x; }); });
+  var st = document.createElement('style'); st.textContent = '#lqa{margin:10px 12px;background:#3A2A08;border:4px solid #FFD54A;border-radius:22px;padding:14px 18px;display:none}#lqa.on{display:block}#lqa h2{margin:0 0 8px;font-size:28px;color:#FFE38A}' +
+    '.lqr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:#141C3F;border-radius:18px;padding:12px 16px;margin-top:10px}.lqr .w{font-size:21px;font-weight:900;color:#FFD54A}.lqr .t{flex:1 1 380px;font-size:28px;font-weight:900;line-height:1.35}.lqr .t small{display:block;font-size:20px;color:#BFD3FF;font-weight:700}' +
+    '.lqr button{min-height:60px;border-radius:16px;border:0;font-size:22px;font-weight:900;padding:4px 20px}.lqy{background:#2BCB6C;color:#05301A}.lqn{background:#FF8A80;color:#3A0500}.lqp{background:#2BA8E0;color:#fff}' +
+    '.gws .lqs{display:block;margin-top:6px;padding:6px 10px;border-radius:12px;background:#4A1D36;color:#FFD9E8}.lqs u{text-decoration:none;font-size:.86em;color:#FFE38A}.lqb{background:#2E1428;border:3px solid #FF7DB8;border-radius:18px;padding:12px 16px;margin:12px 0;font-size:24px;font-weight:800;line-height:1.5}.lqb b{color:#FFB3D2}' +
+    '#lqm{margin:0 0 14px}#lqm summary{cursor:pointer;font-size:22px;font-weight:900;color:#FFB3D2;min-height:52px;display:flex;align-items:center}';
+  document.head.appendChild(st); var box = document.createElement('div'); box.id = 'lqa'; var tp = document.querySelector('.top');
+  function txt(o) { return A[o.k] ? A[o.k].w.map(function (u) { return u[0]; }).join(' ') : String(o.t || ''); }
+  function zh(o) { return A[o.k] ? A[o.k].zh : (o.z || []).filter(Boolean).join(' '); }
+  function full(o, w) { return 'I want to tell my ' + ((w.c || {}).pet || 'pet') + ', “' + txt(o) + '”'; }
+  function mark(o) { return !o.t ? '' : o.ok === 1 ? '✏️ 自己打的' : o.ok === -1 ? '🗑 老師收回了' : '🔒 等老師看'; }
+  function each(f) { Object.keys(W).forEach(function (k) { var L = W[k] && W[k].ls || {}; (W[k].m || []).forEach(function (id) { if (L[id] && (A[L[id].k] || L[id].t)) f(k, id, L[id], W[k]); }); }); }
+  function who(id) { return esc(id.slice(0, 3)) + ' 班 ' + esc(id.slice(3)) + ' 號' + nm(id); }
+  function row(k, id, o, w, a) { return '<div class="lqr"><span class="w">' + who(id) + '</span><span class="t">' + esc(full(o, w)) + '<small>' + esc(zh(o)) + '</small></span><button class="lqp" data-lqp="' + id + '">▶ 聽</button>' + (o.ok === 1 ? '' : '<button class="lqy" data-lq="1" data-k="' + esc(k) + '" data-id="' + id + '">✅ 同意</button>') + (o.ok === -1 ? '' : '<button class="lqn" data-lq="-1" data-k="' + esc(k) + '" data-id="' + id + '">' + (o.ok === 1 ? '🗑 收回' : '🗑 不要放') + '</button>') + '</div>'; }
+  function draw() { var P = [], T = []; each(function (k, id, o, w) { if (!o.t) return; if (!o.ok) P.push(row(k, id, o, w)); else T.push(row(k, id, o, w)); });
+    if (tp.nextSibling !== box) tp.parentNode.insertBefore(box, tp.nextSibling);   /* 最上面（在「每一班開放」的上面）*/
+    box.className = P.length ? 'on' : ''; box.innerHTML = P.length ? '<h2>🔒 ' + P.length + ' 句自己打的話，等您看</h2><div class="note">按〔✅ 同意〕以後，同學才看得到。</div>' + P.join('') : '';
+    var g = $('gal'), L = Object.keys(W).sort(function (a, b) { return String((W[a].m || [])[0]).localeCompare(String((W[b].m || [])[0])); }); [].forEach.call(g.querySelectorAll('.gw .gws'), function (e, i) { var w = W[L[i]], h = ''; if (!w || !w.ls) return; (w.m || []).forEach(function (id) { var o = w.ls[id]; if (o && (A[o.k] || o.t)) h += '<span class="lqs">💛 ' + esc(full(o, w)) + (o.t ? '<br><u>' + mark(o) + '</u>' : '') + '</span>'; }); e.insertAdjacentHTML('beforeend', h); });
+    if (T.length) g.insertAdjacentHTML('afterbegin', '<details id="lqm"><summary>✏️ 學生自己打的話（' + T.length + ' 句）：點一下打開，隨時可以收回</summary>' + T.join('') + '</details>'); }
+  var _p = window.paint; window.paint = function () { var r = _p.apply(this, arguments); draw(); return r; };
+  var _o = window.open1; window.open1 = function (id) { var r = _o.apply(this, arguments), p = person(id), w = p.ws.filter(function (x) { return x.ls && x.ls[id]; })[0], o = w && w.ls[id]; if (!o || !(A[o.k] || o.t)) return r; var d = document.createElement('div'); d.className = 'lqb'; d.innerHTML = '<b>💛 最後一句：對寵物說的話</b>　' + mark(o) + '<br>' + esc(full(o, w)) + '<br><span class="note">' + esc(zh(o)) + '（只錄音，不打分數）</span> <button class="play" data-lqp="' + id + '">▶ 聽</button>'; var t = $('dd').querySelector('.two'); if (t) t.parentNode.insertBefore(d, t.nextSibling); else $('dd').appendChild(d); return r; };
+  var RA = {}; function play(id, b) { var go = function (v) { var a = v && (v[7] || v['7']); if (!a || !a.a) { b.textContent = '沒有錄音'; b.disabled = true; return; } AP.pause(); AP.src = a.a; AP.play(); }; if (RA[id]) return go(RA[id]); b.textContent = '⏳'; LDB.get('rooms/9' + id.slice(0, 3) + '/r2a/' + id).then(function (v) { RA[id] = v || {}; b.textContent = '▶ 聽'; go(RA[id]); }, function () { b.textContent = '📶 再按一次'; }); }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lqp],[data-lq]'); if (!b) return; if (b.hasAttribute('data-lqp')) return play(b.getAttribute('data-lqp'), b); var k = b.getAttribute('data-k'), id = b.getAttribute('data-id'), v = +b.getAttribute('data-lq'); if (!W[k] || !W[k].ls || !W[k].ls[id]) return; W[k].ls[id].ok = v; LDB.patch('rooms/9' + CLS + '/r2/' + k + '/ls/' + id, { ok: v }); window.paint(); });
+})();
