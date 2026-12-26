@@ -169,5 +169,5 @@
     out: function (g, z, dt, t, w) { var e = ss(.05, 1.15, t), p = g.p, b = z.bl, k = lerp(1, .16, e * e); if (z.x0 === undefined) { z.x0 = p.x; z.y0 = p.y; z.r0 = b.R; } b.R = z.r0 * k; p.x = lerp(z.x0, w[0], e); p.y = lerp(z.y0, w[1] - b.R, e) + Math.sin(e * PI) * 1.4; b.up(dt, p.x, p.y + b.R, 0, dt * 26, 0); g.hero.big = .80 * Math.min(1.6, b.R / .96); g.hero.set('spin'); g.hero.pit = (g.hero.pit + dt * 900) % 360; z.v += dt * 40; W.SKYB.wind(g, z, dt); z.road.m.uniforms.uFl.value = Math.max(.1, z.road.m.uniforms.uFl.value - dt * 90); z.db.up(dt); if (z.wall) z.wall.up(dt); for (var i = 0; i < 2; i++) g.e.p(p.x + rnd(-.3, .3), p.y + b.R + rnd(-.3, .3), 0, 0, 0, 0, .5, rnd(.2, .5) * k, lin(i ? '#7fe4ff' : '#ffd257').multiplyScalar(1.5), 0, 0, 1); },
     end: function (g) { g.hero.big = 0; g.hero.pit = 0; g.p.z = 0; g.hero.fl = 0; }
   };
-  W.RN.Debris = Debris; W.RN.Wheel = Wheel; W.RN.stoneM = stoneM; W.RN.goldM = goldM; W.RN.rockG = rockG; W.RN.stick = stick; W.RN.camUp = camUp; W.RN.Wall = Wall; W.RN.Ball = Ball; W.RN.Rocks = Rocks;
+  W.RN.Debris = Debris; W.RN.Wheel = Wheel; W.RN.stoneM = stoneM; W.RN.goldM = goldM; W.RN.rockG = rockG; W.RN.stick = stick; W.RN.camUp = camUp; W.RN.ray = ray; W.RN.Wall = Wall; W.RN.Ball = Ball; W.RN.Rocks = Rocks;
 })();
