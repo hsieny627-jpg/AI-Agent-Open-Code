@@ -9,6 +9,8 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright'); const R
   await p.evaluate(() => { W1.unlock(); W1.mute = 1; window.adv = (s) => { for (let i = 0; i < Math.round(s * 60); i++) G.step(1 / 60); }; adv(3.6); });
   for (const a0 of act.split('|')) { const a = a0.trim(), k = a[0], v = a.slice(1); if (!a) continue;
     if (k === ':') { const r = await p.evaluate(c => { const x = eval(c); return typeof x === 'object' ? JSON.stringify(x) : String(x); }, v); if (r !== 'undefined') console.log('  ', v.slice(0, 60), '=>', r.slice(0, 600)); }
+    else if (k === '~') { let ok = 0; for (let i = 0; i < 500 && !ok; i++) { ok = await p.evaluate(c => { adv(.05); return !!eval(c); }, v); await p.waitForTimeout(12); } if (!ok) console.log('等不到', v); }   /* ~條件：一小段一小段走，走到條件成立（下載、語音都來得及）*/
+    else if (a === 'solve') { for (let i = 0; i < 12; i++) { const r = await p.evaluate(() => { if (!G.cur || G.cur.done) return 0; const q = G.words.filter(q => q.on === 1 && G.good(q))[0]; if (q) G.tap(q); adv(.8); return 1; }); await p.waitForTimeout(30); if (!r) break; } }   /* 把這一句全部點對 */
     else if (k === '?') await p.waitForFunction(v, null, { timeout: 60000 });
     else if (a.startsWith('sup')) await p.evaluate(k => { const s = (G.segs || []).filter(q => G.p.x >= q.a - 1 && G.p.x < q.b)[0] || { a: G.p.x, b: G.p.x + 20 }; s.on = 1; G.supGo(k, s); }, a.slice(3));
     else if (k === 'x') await p.evaluate(v => { G.st.forEach(s => { if (s.x < +v - 3) { s.on = 1; s.done = 1; } }); const y = G.O.top(+v); G.p.x = +v; G.p.y = y; G.p.st = 'play'; G.p.on = 1; G.p.vx = 0; G.p.safe = [+v, y]; G.cam.x = +v; G.cam.y = y; W1.B.py = y; }, v);

@@ -15,7 +15,7 @@
     var q = this, g = q.g, p = g.p, i, o, k = 0, dx, dy, d, b = q.ob, qz = g.sky && g.sky.ph === 'q' && g.cur && !g.cur.done; for (i = 0; i < NC; i++) {
       o = q.L[i]; if (!o.on) continue; if (qz && o.on === 1 && o.z > -16) { o.s -= dt * 5; if (o.s <= 0) { o.on = 0; continue; } }   /* 在看題目 ➜ 飛到前面的星輪收起來，不擋字 */ if (o.on === 1) { o.z += v * dt; dx = p.x - o.x; dy = p.y + .9 - o.y; if (o.z > -3.2 && o.z < 2 && dx * dx + dy * dy < 3.4) { o.on = 2; o.v = 6; } if (o.z > 8.5) o.on = 0; }
       if (o.on === 2) { o.v += dt * 60; dx = p.x - o.x; dy = p.y + .9 - o.y; d = Math.sqrt(dx * dx + dy * dy + o.z * o.z) || .01; var m = Math.min(d, o.v * dt); o.x += dx / d * m; o.y += dy / d * m; o.z -= o.z / d * m; if (d < .6) { o.on = 0; g.gain(1, o); continue; } }
-      if (!o.on || !q.m) continue; b.position.set(o.x, o.y, o.z); b.rotation.set(0, Math.sin(g.t * 1.7 + o.p) * .6, -g.t * .6 - o.p); b.scale.setScalar(o.s); b.updateMatrix(); q.m.setMatrixAt(k++, b.matrix);
+      if (!o.on || !q.m) continue; d = q.cv && o.on === 1 ? q.cv(o.z) : null; b.position.set(o.x + (d ? d[0] : 0), o.y + (d ? d[1] : 0), o.z); b.rotation.set(0, Math.sin(g.t * 1.7 + o.p) * .6, -g.t * .6 - o.p); b.scale.setScalar(o.s); b.updateMatrix(); q.m.setMatrixAt(k++, b.matrix);
     } if (q.m) { q.m.count = k; q.m.visible = k > 0; q.m.instanceMatrix.needsUpdate = true; }
   };
   /* 一次一種隊形：z0 ＝ 多遠的地方開始 */
@@ -39,6 +39,8 @@
   function picB(g, z) { var x = g.p.x - X1, y = g.p.y - Y1 + 1.1; g.skp.view(z.ctr[0] + x * .018, z.ctr[1] + y * .014, x * .05, y * .04, z.cz, .84); }
   /* 風：一條一條從前面衝過來的光 */
   function wind(g, z, dt) { z.wn = (z.wn || 0) + dt * z.v * 1.5 * (g.e.q > 1 ? 1 : .5); var c = lin(z.L.li[5]).multiplyScalar(1.2); while (z.wn > 1) { z.wn -= 1; var a = rnd(0, TAU), r = rnd(2.6, 9); g.e.p(X1 + Math.cos(a) * r, Y1 + 1.6 + Math.sin(a) * r * .8, rnd(-34, -16), 0, 0, z.v * 1.5 + 6, 1.2, rnd(.05, .15), c, 1, 0, 0); } }
+
+  W.SKYB = { steer: steerB, cam: backCam, pic: picB, wind: wind, Stream: Stream, F3: F3, out: out, glow: glow };   /* run2.js、run3.js 也用 */
 
   M.dive = {
     n: '飛進畫裡', back: 1, go: function (g, z) {

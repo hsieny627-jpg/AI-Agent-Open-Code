@@ -184,12 +184,12 @@
   /* o ＝ 剛剛還在同一個地方飛 ➜ 從那個位置接著降落（gen.js）*/
   P.nextG = function (k, o) {
     var g = this, p = g.p, hp = g.hp, r = g.rd, t = 0, TN = o ? 1.5 : 1.05, ax = -3.4, ay = 6, zi = g.nextZ ? g.nextZ() : g.zone; g.lap = (g.lap || 0) + 1; g.lapGo = 1; g.enter(zi); g.lapGo = 0; g.hp = hp; g.hpUI(); g.trp = 1; p.st = 'mode'; p.on = 0; if (!o) { if (W.Z[zi].pic && W.Z[zi].pic === g.lastPic) g.wow(W.bag('ld', ['登陸！', '衝下去！', '踩上去！', '繼續衝！'])); else g.title('WORLD 1', W.Z[zi].name); }
-    var gx = p.x, gy = p.y, ld = 0; g.cam.x = gx; g.cam.y = gy; g.cam.vx = 2.2; g.hero.yaw = .86; if (r) { r.G.rotation.set(0, 0, 0); r.G.scale.setScalar(1); }
+    var gx = p.x, gy = p.y, ld = 0; g.cam.x = gx; g.cam.y = gy; g.cam.vx = 2.2; g.hero.yaw = .86; if (r) { r.G.rotation.set(0, 0, 0); r.G.scale.setScalar(1); if (g.rideView) g.rideView(0); /* 隧道是從背後看的 ➜ 降落要轉回側面 */ }
     if (o) { ax = 2.2 + o.x; ay = Math.max(2.4, o.y + .6); g.cam.D = o.D; g.tw(g.cam, 'D', g.D0, 1.3); }
     p.x = gx + ax; p.y = gy + ay; g.nova.x = p.x - 2; g.nova.y = p.y + 2; g.hero.jumpTo();
     g.mode = function (dt) {
       t += dt; var q = clamp(t / TN, 0, 1), e1 = o ? q * q * (3 - 2 * q) : 1 - Math.pow(1 - q, 2.2), x = lerp(gx + ax, gx, e1), y = lerp(gy + ay, gy + .75, e1) + Math.sin(e1 * PI) * (o ? .9 : .5); p.vx = 3; p.vy = 0; if (!ld) { if (r) g.rideUp(dt, x, y, 0, 1); else { p.x = x; p.y = y; g.hero.set('glide'); } }
-      if (q >= 1 && !ld) { ld = 1; g.mode = null; g.trp = 0; p.st = 'play'; p.z = 0; p.vy = 6.5; p.vx = 3; p.on = 0; p.aj = 1; g.hero.air = 0; if (r) { var s = 0, x1 = r.x, y1 = r.y; (g.fly1 = g.fly1 || []).push(function (dt) { if (g.rd !== r) return false; s += dt; g.rideUp(dt, x1 + 3 * s + 14 * s * s, y1 + 9 * s * s, -6 * s * s, 0); if (r.k === 'bub') { r.G.scale.setScalar(Math.max(.001, 1 + s * 1.2)); r.m.uniforms.uA.value = Math.max(0, 1 - s * 3.2); } if (r.fd !== undefined || r.k === 'drag') r.fd = Math.max(0, 1 - s); if (s > 1.3) { g.rideOff(); return false; } return true; }); } }
+      if (q >= 1 && !ld) { ld = 1; g.mode = null; g.trp = 0; p.st = 'play'; p.z = 0; p.look = undefined; /* 2026-12-26：在奇幻的地方點錯 ➜ 地宮 ➜ 直接落到路上，主角會一直背對畫面 */ p.vy = 6.5; p.vx = 3; p.on = 0; p.aj = 1; g.hero.air = 0; if (r) { var s = 0, x1 = r.x, y1 = r.y; (g.fly1 = g.fly1 || []).push(function (dt) { if (g.rd !== r) return false; s += dt; g.rideUp(dt, x1 + 3 * s + 14 * s * s, y1 + 9 * s * s, -6 * s * s, 0); if (r.k === 'bub') { r.G.scale.setScalar(Math.max(.001, 1 + s * 1.2)); r.m.uniforms.uA.value = Math.max(0, 1 - s * 3.2); } if (r.fd !== undefined || r.k === 'drag') r.fd = Math.max(0, 1 - s); if (s > 1.3) { g.rideOff(); return false; } return true; }); } }
     };
   };
   /* 時間到的時候剛好不在平常的地面：站好（地宮、奇幻的地方都站得住）*/
