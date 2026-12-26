@@ -3,7 +3,8 @@
  * 量測：node review2/_verify_80b.js */
 const fs = require('fs'), path = require('path');
 const TDm = require('./_test_data.js');
-const TD = { pre: TDm.form('pre'), post: TDm.form('post'), keep: TDm.KEEP };
+TDm.reCheck();   /* 重做的 7 題：跟舊前測完全不同，不對就停 */
+const TD = { pre: TDm.form('pre'), post: TDm.form('post'), re: TDm.form('re'), keep: TDm.KEEP };
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
 const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
 const ACTL = require('../score/_actl.js'), FAIR = fs.readFileSync(path.join(__dirname, '_fair.js'), 'utf8');   /* 第一百五十次：⚖️ 公平秒懂動畫（前測、後測、問卷以前）*/
@@ -34,7 +35,7 @@ const CSS = BASE + `
 .scr.on{display:flex}
 .who{font-size:clamp(19px,2.6vh,25px);font-weight:900;color:#FFE38A;text-align:center}
 .ist{width:min(100%,860px);background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:12px 18px;font-size:clamp(20px,2.8vh,28px);font-weight:800;line-height:1.45}
-.ist .n{color:#FFD54A;font-size:1.2em;margin-right:6px}
+.ist .n{color:#FFD54A;font-size:1.2em;margin-right:6px}.ist i{font-style:normal}
 .ist small{display:block;color:#BFD3FF;font-size:.72em}
 .ist.two{background:#123B3B;border-color:#00A6A6}
 /* 問卷 */
@@ -125,7 +126,7 @@ const test = `<!DOCTYPE html>
  <div class="who" style="color:#BFD3FF;font-size:18px">沒有 對 錯，照 真心 選；老師 只 看 全班 的 樣子</div></section>
 <section class="scr" id="svo"><h2>✏️ 你 想 對 老師 說 什麼？（可以 不 寫）</h2><textarea id="sotxt" maxlength="200" placeholder="例：我 喜歡 錄音…"></textarea><button class="big b3" onclick="svDone()">✅ 好 了</button></section>
 <section class="scr" id="tin"><h1>🎯 挑戰 開始！</h1><div class="who" id="tiwho"></div>
- <div class="ist"><span class="n">🎧</span> A 聽 ➜ 選 圖（7 題）</div><div class="ist"><span class="n">📖</span> B 讀 短文 ➜ 回答（5 題）</div><div class="ist"><span class="n">⌨️</span> C 照 規則 打 句子（5 題）</div><div class="ist"><span class="n">🎤</span> D 大聲 唸 句子（2 題）</div>
+ <div class="ist"><span class="n">🎧</span> A 聽 ➜ 選 圖（<i data-p="A">4</i> 題）</div><div class="ist"><span class="n">📖</span> B 讀 短文 ➜ 回答（<i data-p="B">3</i> 題）</div><div class="ist"><span class="n">⌨️</span> C 照 規則 打 句子（<i data-p="C">3</i> 題）</div><div class="ist"><span class="n">🎤</span> D 大聲 唸 句子（<i data-p="D">2</i> 題）</div>
  <div class="cmt">每 一題 選 了 就 下 一題，<b>不 會 告訴 你 對 錯</b>（做完 才 看 分數）。不會 的 猜 一個 就好 😊</div>
  <button class="big b3" onclick="tGo()">🚀 開始</button></section>
 <section class="scr" id="tst"><div class="who" id="twho"></div><div class="tprog" id="tprog"></div><div class="thead" id="thead"></div><div class="tbody" id="tbody"></div></section>
@@ -232,7 +233,7 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 .note{font-size:17px;color:#BFD3FF;line-height:1.5}
 .op{font-size:19px;line-height:1.6}
 .bx.hl{border-color:#FFD54A}.bx h3{color:#9BF5B8;font-size:21px;margin:12px 0 6px}
-.vd{background:#0E1533;border-radius:18px;padding:12px 16px;font-size:20px;font-weight:800;line-height:1.6}.vd .big{font-size:clamp(22px,2.8vh,30px)}.vd b{color:#FFD54A}
+.vd{background:#0E1533;border-radius:18px;padding:12px 16px;font-size:20px;font-weight:800;line-height:1.6}.rebx{margin-top:12px;background:#0E1533;border:2px solid #7CE0FF;border-radius:18px;padding:12px 16px;font-size:20px;font-weight:800;line-height:1.5}.rebx b{color:#7CE0FF}.rebx table{border-collapse:collapse;margin:8px 0;width:min(100%,620px)}.rebx th,.rebx td{padding:6px 14px;border-bottom:1px solid #2A3466;text-align:center;font-size:20px}.rebx td:first-child,.rebx th:first-child{text-align:left}.rebx td:last-child{color:#FFD54A;font-weight:900}.vd .big{font-size:clamp(22px,2.8vh,30px)}.vd b{color:#FFD54A}
 .ok{color:#7CFFB2}.dn{color:#FFB4B4}.gy{color:#BFD3FF}.sm{font-size:16px;color:#BFD3FF;font-weight:600}
 .dmb{width:100%;max-width:900px;display:block}
 .prg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;margin:12px 0}.prg h3{margin:4px 0 8px}.prs{width:100%;max-width:640px;display:block;background:#0E1533;border-radius:18px;margin-bottom:8px}
@@ -247,7 +248,7 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 <div class="top"><a class="tb" href="qr.html">⬅ QR Code</a><b style="font-size:22px">📊 Review 2 前後測＋英文 心情 問卷</b><span></span></div>
 <div class="wrap">
 <div class="bx"><h2>① 選 班級（可以 選 很多 班）</h2><div class="cls" id="cls"></div><div class="note" id="st">📶 讀取 中…</div></div>
-<div class="bx hl"><h2>② 🎯 學習 成效：有 沒有 進步？</h2><div id="v1"></div><h3>每 一 部分</h3><div id="parts" class="ib"></div>
+<div class="bx hl"><h2>② 🎯 學習 成效：有 沒有 進步？</h2><div id="re1"></div><div id="v1"></div><h3>每 一 部分</h3><div id="parts" class="ib"></div>
  <h3>每 一位（● 前測 ➜ ● 後測；綠 ＝ 進步、紅 ＝ 退步，進步 最多 的 在 上面）</h3><div id="dmb" style="overflow:auto"></div></div>
 <div class="bx hl"><h2>③ 😊 英語 學習 動機 和 興趣：有 沒有 提升？</h2><div id="v2"></div><div id="sv" class="ib"></div>
  <h3>每 一位 的 動機（1～4）</h3><div id="dmb2" style="overflow:auto"></div><div class="note" id="alpha"></div></div>

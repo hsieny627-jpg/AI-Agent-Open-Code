@@ -44,8 +44,8 @@ sub("function pic(w, c) { if (c) return '<span class=\"sw\" style=\"background:'
   "function pic(w) { w = String(w || ''); if (!w) return ''; if (/^f:/.test(w)) return '<span class=\"fl\">' + (TFLG[w.slice(2)] || '') + '</span>';\n  var k = /^p:/.test(w) ? w.slice(2) : TJPH[w]; return k ? '<img class=\"ph\" alt=\"\" src=\"ph/' + k + '_s.jpg\">' : '<span class=\"em\">❓</span>'; }");
 J = J.replace(/^\/\*[\s\S]*?\*\/\n/, "/* 引擎 ＝ review2/_test.js（dream/_test_build.js 換 成 夢想 的 鑰匙、語音、圖、題型）*/\n");
 sub("r2t2", "drt"); sub("r2q2", "drq"); sub("r2p2", "drp");
-sub("set: 'g4gm_r2-' + F", "set: 'g' + id.charAt(0) + 'gm_dr-' + F"); sub("rec2 = { v: 20, w: 80,", "rec2 = { v: 20, w: 80, fk: FK,");
-sub("Review 2", "我 的 夢想"); sub("寵物 短文", "夢想 短文"); sub("看 全班 作品牆", "看 我 的 夢想"); sub("（約 6 分鐘）", "（約 6 分鐘）");
+sub("set: 'g4gm_r2-pre', name:", "set: 'g' + id.charAt(0) + 'gm_dr-pre', name:"); sub("set: 'g4gm_r2-' + F", "set: 'g' + id.charAt(0) + 'gm_dr-' + F"); sub("rec2 = { v: 20, w: 80,", "rec2 = { v: 20, w: 80, fk: FK,");
+sub("Review 2", "我 的 夢想"); sub("寵物 短文", "夢想 短文"); sub("看 班級 動態牆", "看 我 的 夢想"); sub("qp('f') === 're' ? 're' : ", "");   /* 夢想 沒有「只重做聽、讀」（402 班 Review 2 才有）*/ sub("（約 6 分鐘）", "（約 6 分鐘）");
 J = J.replace(/function backGo\(\) \{[^\n]*\n/, m => { return "function backGo() { var h = G === 3 ? 'g3/index.html' : 'index.html'; if (BK === '1' || BK === '3') location.replace('write.html?g=' + G); else location.replace(h); }\n"; });
 if (J.indexOf("write.html?g=' + G") < 0) die('backGo 沒 換到');
 sub("x.k === 'txt' ? '<span class=\"tw\">' + esc(w) + '</span>' :", "x.k === 'ph' ? pic(w) : x.k === 'txt' ? '<span class=\"tw\">' + esc(w) + '</span>' :");
@@ -82,7 +82,7 @@ hsub('<script src="st/aud.js"></script>', '<script src="audio/aud.js"></script><
 hsub('<title>四年級 Review 2｜前測／後測＋英文 心情 問卷</title>', '<title>🌟 我 的 夢想｜前測／後測＋英文 心情 問卷</title>');
 hsub('<a class="tb" href="index.html">⬅ Review 2 大廳</a>', '<a class="tb" id="tbk" href="index.html">⬅ 我 的 夢想</a>');
 hsub('📝 Review 2 挑戰', '📝 我 的 夢想 挑戰');
-hsub('A 聽 ➜ 選 圖（7 題）', 'A 聽 ➜ 選 圖（4 題）'); hsub('B 讀 短文 ➜ 回答（5 題）', 'B 讀 短文 ➜ 選 圖（3 題）'); hsub('C 照 規則 打 句子（5 題）', 'C 看 中文 ➜ 打 英文 句子（3 題）');
+hsub('B 讀 短文 ➜ 回答（', 'B 讀 短文 ➜ 選 圖（'); hsub('C 照 規則 打 句子（', 'C 看 中文 ➜ 打 英文 句子（');   /* 題數 ＝ data-p，_test.js 自己 算 */
 H = H.replace(/<script>var TD=[\s\S]*?<\/script>/, () => '<script>var TD=' + JSON.stringify({ A: TD.A, B: TD.B }) + ',TSV=' + JSON.stringify(TD.SV) + ',TFORMA=' + JSON.stringify(TD.FORMA) + ',TJPH=' + JSON.stringify(JPH) + ',TFLG=' + JSON.stringify(FLG) + ';if(/[?&]g=3/.test(location.search))document.getElementById("tbk").href="g3/index.html";</script>');
 if (H.indexOf('TFORMA') < 0) die('資料 沒 換到');
 H = H.replace('@@LDB@@', () => R.LDB).replace('@@RU@@', () => RU).replace('@@REC@@', () => R.REC).replace('@@TJS@@', () => J);

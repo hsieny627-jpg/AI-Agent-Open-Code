@@ -6,13 +6,16 @@
 const PIC = {   /* 圖：寵物、喜歡 的 東西、會 做 的 事（不 用 容易 搞混 的 ✏️／✍️ 放 同 一題）*/
   rabbit: '🐰', bird: '🐦', cat: '🐱', dog: '🐶', fish: '🐟', turtle: '🐢', hamster: '🐹', parrot: '🦜', frog: '🐸', duck: '🦆',
   carrots: '🥕', bones: '🦴', apples: '🍎', bananas: '🍌', cookies: '🍪', eggs: '🥚', seeds: '🌻', balls: '⚽', bugs: '🐛', worms: '🪱', cheese: '🧀',
-  sing: '🎤', read: '📖', dance: '💃', swim: '🏊', fly: '🕊️', run: '🏃', climb: '🧗', talk: '💬', jump: '🦘', draw: '🎨'
+  sing: '🎤', read: '📖', dance: '💃', swim: '🏊', fly: '🕊️', run: '🏃', climb: '🧗', talk: '💬', jump: '🦘', draw: '🎨',
+  /* 重做的 7 題（form('re')）才用的字 */
+  monkey: '🐵', lion: '🦁', horse: '🐴', pig: '🐷', dinosaur: '🦖', tiger: '🐯', panda: '🐼', penguin: '🐧', books: '📚', flowers: '🌸', shoes: '👟', toys: '🧸', cook: '🍳', clap: '👏', skate: '🛹', write: '✍️'
 };
 const COL = { red: '#E53935', blue: '#1E88E5', green: '#43A047', yellow: '#FDD835', purple: '#8E24AA', orange: '#FB8C00', pink: '#F48FB1', brown: '#8D5524', black: '#222', white: '#FAFAFA', gray: '#9E9E9E' };
 /* type：lw 聽 字 選 圖（3 分）、ls 聽 句子 選 圖（5 分）、rd 讀 短文 回答（5 分）、wr 照 規則 打 句子（5 分）、sp 唸 句子（12.5 分）
  * o ＝ 選項（第一個 ＝ 正確，畫面 上 會 打亂）；c:1 ＝ 顏色 方塊 */
 const KEEP = [0, 3, 5, 6, 7, 9, 11, 12, 14, 15, 17, 18];
 function form(f) {
+  if (f === 're') return reForm();
   const P = f === 'pre';
   const lw = (w, o, c) => ({ p: 'A', type: 'lw', au: w, o: o, c: c ? 1 : 0, pts: 3 });
   const ls = (s, o) => ({ p: 'A', type: 'ls', au: s, o: o, pts: 5 });
@@ -44,6 +47,28 @@ function form(f) {
   const ALL = A.concat(B, C, D), PTS = [5, 5, 7.5, 7.5, 8, 8, 9, 8, 8, 9, 12.5, 12.5];
   return { story: story, items: KEEP.map((oi, j) => Object.assign({}, ALL[oi], { oi: oi, pts: PTS[j] })), all19: ALL.length };
 }
+/* 🔁 前測的「聽、讀」重做（老師 2026-12-27：「402 班的前測 : 乙 只重做「聽、讀」7 題」「新的前測題目 : 必須和 舊的前測題目 完全不同」）
+ * 12/24 前測大部分是兩人一台，旁邊有同學幫忙 ➜ 12/28 每人一台，聽 4 題、讀 3 題重做；打字、說沿用 12/24 的分數。
+ * 題型、題數、配分、難度跟舊的一樣（分數才能放在一起算、才能跟後測比）；每一個答案、每一個選項、句子、短文、名字都換掉。
+ * reCheck()：新題目用到的字，舊前測（連以前刪掉的題目）一個都不可以出現；也不可以是後測的答案。不對 ＝ build 失敗。 */
+function reForm() {
+  const it = (p, type, o, pts, x) => Object.assign({ p, type, o, pts, c: 0 }, x);
+  const story = { t: 'About My Dinosaur', s: ['My name is Ben.', 'I have a dinosaur.', 'His name is Sunny.', 'He’s red.', 'He likes grass.', 'He can skate.'] };
+  return { story, items: [
+    it('A', 'lw', ['monkey', 'lion', 'horse', 'pig'], 5, { au: 'monkey' }), it('A', 'lw', ['blue', 'red', 'white', 'purple'], 5, { au: 'blue', c: 1 }),
+    it('A', 'ls', ['draw', 'run', 'cook', 'clap'], 7.5, { au: 'He can draw.' }), it('A', 'ls', ['books', 'flowers', 'shoes', 'toys'], 7.5, { au: 'She likes books.' }),
+    it('B', 'rd', ['dinosaur', 'tiger', 'panda', 'penguin'], 8, { q: 'What is Ben’s pet?', zh: 'Ben 養 什麼？', k: 'pic' }), it('B', 'rd', ['red', 'white', 'purple', 'blue'], 8, { q: 'What color is he?', zh: '牠 是 什麼 顏色？', k: 'col' }),
+    it('B', 'rd', ['skate', 'jump', 'write', 'cook'], 9, { q: 'What can he do?', zh: '牠 會 做 什麼？', k: 'pic' })].map((x, j) => Object.assign(x, { oi: KEEP[j] })), all19: 7 };
+}
+function reCheck() {
+  const FN = /^(about|my|name|is|i|have|a|his|her|he|she|he's|she's|likes|can|what|color|do|does|like|pet|amy's|leo's|ben's|s)$/, W = L => [].concat(...L).join(' ').replace(/[’]/g, "'").toLowerCase().split(/[^a-z']+/).filter(w => w && !FN.test(w));
+  const all = (m, old) => W([m.story.t, m.story.s].concat(m.items.map(x => [].concat(x.o || [], x.au || [], x.q || [], x.tiles || [], x.ans || [], x.s || [])), old || [])), pre = form('pre'), post = form('post'), re = reForm();
+  const OLD = ['rabbit turtle cat bird carrots cookies apples bones dance sing swim read yellow orange green pink fish frog dog bananas eggs mimi momo max coco seeds bugs'], bad = [], P = all(pre, OLD);
+  all(re).forEach(w => { if (P.includes(w)) bad.push('舊前測有「' + w + '」'); });
+  const PA = post.items.map(x => x.o ? x.o[0] : '').filter(Boolean); re.items.forEach(x => { if (PA.includes(x.o[0])) bad.push('後測的答案也是「' + x.o[0] + '」'); });
+  re.items.forEach((x, j) => { const q = pre.items[j]; if (x.p !== q.p || x.type !== q.type || x.pts !== q.pts || x.o.length !== q.o.length || !!x.c !== !!q.c) bad.push('第 ' + (j + 1) + ' 題的題型、配分跟舊的不一樣'); });
+  if (bad.length) throw new Error('重做的前測題目：' + bad.join('、')); return re.items.length;
+}
 /* 😊 英語 學習 動機 問卷（四點 量表：😄 4 非常 同意、🙂 3 同意、😐 2 不 同意、😟 1 非常 不 同意；rev:1 ＝ 反向 題，分析 時 5−分數）
  * 核心 8 題 前測、後測 都 問（才 能 比 前後）；po:1 ＝ 後測 才 問（Review 2 的 學習 經驗，前測 還 沒 用 過）。
  * 依據（老師 教案 附錄三 的 向度）：學習 興趣、自我 效能（Bandura）、口說 自信、書寫 自信、堅持、反向 題（焦慮）、SEL 安全感＋本 單元 的 操作、提醒、AI 分析、合作、作品 */
@@ -65,4 +90,4 @@ const SV = [
 /* 第八十五次：問卷 核心 8 ➜ 6 題（留 興趣、自信、口說、書寫、堅持、反向 焦慮；刪 閱讀、安全感），後測 多 問 的 5 ➜ 3 題（留 錄音 分析、合作、作品；刪 操作、提醒）。
  * 刪掉 的 題目 標 off:1（舊 資料 還 看得到，分析 不 算）。 */
 ['rd', 'sel', 'qr', 'hint'].forEach(k => { SV.find(x => x.k === k).off = 1; });
-module.exports = { form, SV, PIC, COL, KEEP };
+module.exports = { form, SV, PIC, COL, KEEP, reCheck };
