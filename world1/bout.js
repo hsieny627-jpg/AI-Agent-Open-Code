@@ -59,7 +59,7 @@
   /* ===== 結束 ➜ 錯題分析（跟 World One 同一頁：第一次沒排對的句子，每一句聽兩次才解鎖）===== */
   P.onEnd0 = function () {
     var D = this; css(); D.ui.classList.add('mn'); D.H.sq && D.H.sq.parentNode && D.H.sq.parentNode.removeChild(D.H.sq); D.H.sq = null; D.shot = null; D.pause = 1;
-    var g = D._cg = { stat: D.stat, ui: D.ui, coin: 0, cn: D.cnHTML ? D.cnHTML() : '<span>最高連擊</span><b>' + (D.best || 0) + '</b>', o: { g: D.o.g, set: D.o.set }, H: { co: { style: {} } }, redoSave: GP.redoSave, redoLoad: GP.redoLoad, out: function (again) { D._cg = null; D.pause = 0; D.last = 0; if (again) D.play(); else D.home(); }, onEnd: D.o.onDone };
+    var g = D._cg = { stat: D.stat, ui: D.ui, coin: 0, cn: D.cnHTML ? D.cnHTML() : '<span>最高連擊</span><b>' + (D.best || 0) + '</b>', o: { g: D.o.g, set: D.o.set }, H: { co: { style: {} } }, redoSave: GP.redoSave, redoLoad: GP.redoLoad, out: function (again) { D._cg = null; D.pause = 0; D.last = 0; if (again) { D.rkKeep = 1; D.play(); } else D.home(); }, onEnd: D.o.onDone };
     W.cert(g); if (D.endMoves) D.endMoves(g);
   };
 

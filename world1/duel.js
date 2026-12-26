@@ -77,7 +77,7 @@
   /* 想答案的時候：身體呼吸、飄的那一點點不算 ➜ 鏡頭完全不動 */
   P.still = function (i, y) { var D = this, h = D._hy || (D._hy = [y, y]); if (D.mode === 'ask' && !D.busy && Math.abs(y - h[i]) < .14) return h[i]; return h[i] = y; };
   P.camUp = function (dt) {
-    var D = this, e = D.e, c = D.cam, A = D.A, B = D.B || A, asp = e.W / e.H, k = 1 - Math.exp(-dt * 7), pt = asp < 1, fov = pt ? 52 : 42, tn = Math.tan(fov * D2 / 2), hw = tn * asp, dx = Math.abs(A.x - B.x), dy = 0, ya = D.still(0, A.b.at('hip').y), yb = D.still(1, B.b.at('hip').y), bk = B.b.bk ? B.b.bk * (B.yw > 0 ? -1 : 1) : 0, mx = (A.x + B.x + bk) / 2, fo = D.fo || .5, my = Math.max(.08, Math.max(ya, .8) * (1 - fo) + Math.max(yb, .8) * fo - 1.0), y0 = D.fy0 || .29, y1 = D.fy1 || .87, H, z = Math.max((Math.max(0, Math.abs(ya - yb) - .42) + 2.40) / ((y1 - y0) * 2 * tn), ((dx + Math.abs(bk)) / 2 + (pt ? .85 : 1.25)) / hw, pt ? 5.6 : 5.0); D.fo = (D.fo || .5) + (.5 - (D.fo || .5)) * Math.min(1, dt * 2.2); D.kick *= Math.pow(.004, dt); z = Math.min(z, 8.2); mx = clamp(mx, -1.15, 1.15);
+    var D = this, e = D.e, c = D.cam, A = D.A, B = D.B || A, asp = e.W / e.H, k = 1 - Math.exp(-dt * 7), pt = asp < 1, fov = pt ? 52 : 42, tn = Math.tan(fov * D2 / 2), hw = tn * asp, dx = Math.abs(A.x - B.x), dy = 0, ya = D.still(0, A.b.at('hip').y), yb = D.still(1, B.b.at('hip').y), bk = B.b.bk ? B.b.bk * (B.yw > 0 ? -1 : 1) : 0, mx = (A.x + B.x + bk) / 2, fo = D.fo || .5, my = Math.max(.08, Math.max(ya, .8) * (1 - fo) + Math.max(yb, .8) * fo - 1.0), y0 = D.fy0 || .29, y1 = D.fy1 || .87, H, z = Math.max((Math.max(0, Math.abs(ya - yb) - .42) + 2.40) / ((y1 - y0) * 2 * tn), ((dx + Math.abs(bk)) / 2 + (pt ? .85 : 1.25)) / hw, pt ? 5.6 : 5.0); D.fo = (D.fo || .5) + (.5 - (D.fo || .5)) * Math.min(1, dt * 2.2); D.kick *= Math.pow(.004, dt); z = Math.min(z, pt ? 9.8 : 8.2); mx = clamp(mx, -1.15, 1.15);
     if (D.shot) { D.shot(dt, c); } else { c.x += (mx - c.x) * k; c.z += (z - c.z) * k; c.lx += (mx - c.lx) * k; H = c.z * 2 * tn; k = 1 - Math.exp(-dt * (my > .4 ? 11 : 7)); var ty = my + 1.02 + ((y0 + y1) / 2 - .5) * H; c.ly += (ty - c.ly) * k; c.y += (Math.max(.55, ty - .02 - (my > .4 ? .25 : 0)) - c.y) * k; c.fov += (fov - c.fov) * k; }
     e.look([c.x, c.y, c.z - D.kick * .5], [c.lx, c.ly, 0], c.fov - D.kick * 2, 1);
   };
@@ -166,7 +166,11 @@
   P.freeze = function (v) { var D = this, e = D.e; if (v === D.hold) return; D.hold = v; D.tsT = v ? .035 : 1; if (!v) D.ts = 1; D.gyT = v ? .82 : 0; if (v) { var mx = (D.A.x + D.B.x) / 2, my = (D.A.y + D.B.y) / 2 + .9; D.clk = W.spr(e, 'clk', 0, { x: mx, y: my, z: -1.6, s: 5.2, sx: 1.333, d: 600, a: .80, g0: 1, g1: 1, ro: 2, in: 0, dt: 1, at: function (q, x, dt) { q.r = -D.rt * .10; q.x = (D.A.x + D.B.x) / 2; } }); } else { if (D.clk && D.clk.q) D.clk.q.off = 1; D.clk = null; e.ring({ x: (D.A.x + D.B.x) / 2, y: 1.6, z: 0 }, 3, { c: '#ffe9b0', m: .4 }); } };
   /* 點錯：怪獸反擊，扣一格血 */
   P.bad = function (c) {
-    var D = this, A = D.A, B = D.B, e = D.e, n; c.el.classList.remove('no'); void c.el.offsetWidth; c.el.classList.add('no'); setTimeout(function () { c.el.classList.remove('no'); }, 900); D.miss++; D.stat.miss++; D.wr.push([D.i, c.w]); if (D.miss >= 2) D.hint(1); if (D.busy || D.que.length) return; D.busy = 1; D.freeze(0); D.combo = 0; D.hits(0); D.mode = 'cnt';
+    var D = this; c.el.classList.remove('no'); void c.el.offsetWidth; c.el.classList.add('no'); setTimeout(function () { c.el.classList.remove('no'); }, 900); D.miss++; D.stat.miss++; D.wr.push([D.i, c.w]); if (D.miss >= 2) D.hint(1); if (D.busy || D.que.length) return; D.counter();
+  };
+  /* 怪獸打過來，扣一格血（點錯、⚡ 用完太久都一樣）*/
+  P.counter = function () {
+    var D = this, A = D.A, B = D.B, n; D.busy = 1; D.freeze(0); D.combo = 0; D.hits(0); D.mode = 'cnt';
     var done = function () { D.mode = 'ask'; D.busy = 0; if (D.que.length) D.pump(); };
     if (D.air) { D.air = 0; B.stopSpin(); B.play('slm', { f: 4, sp: 1.4, bt: .08, rm: 0 }); D.dash(B, A.x - B.s * .6, .16, A.y + .5); D.at(.26, function () { D.hit({ x: A.x, y: A.y + 1.1, z: .3 }, 2, { to: A, re: 'la', kb: 0, c: B.b.fx }); D.hurt(); A.fly(-A.s * 1.6, -11, 10); A.onLand = function () { A.fr = .002; A.lie = 1; A.play('dn', { f: 3, sp: 1.6, bt: .03, rm: 0 }); D.slamFx(A.x, .7, B.b.fx); D.at(.26, function () { D.rise(A, done); }); }; B.fly(0, 1, 15); B.play('jump', { f: 16, to: 21, sp: .7, bt: .12, rm: 0 }); B.onLand = function () { B.idle(); B.fr = .0005; B.vx = 0; }; }); return; }
     if (B.b.atk) return B.b.atk(D, done);   /* 機械動物有自己的攻擊（beast.js）*/
@@ -176,7 +180,7 @@
 
   /* ===== 大招（ult 在 super.js 也可以再加）===== */
   W.FULT = W.FULT || {};
-  P.ult = function (fin) { var D = this, L = Object.keys(W.FULT), k = D.o.ult && W.FULT[D.o.ult] ? D.o.ult : W.bag('ful', L); D.mode = 'ult'; if (D.air) { D.air = 0; } D.nameQ(k, function () { W.FULT[k].go(D, function () { D.ko(fin); }); }); };
+  P.ult = function (fin) { var D = this, L = Object.keys(W.FULT), k = D.o.ult && W.FULT[D.o.ult] ? D.o.ult : W.bag('ful', L, D.ulL && D.ulL()); D.mode = 'ult'; if (D.air) { D.air = 0; } D.nameQ(k, function () { W.FULT[k].go(D, function () { D.ko(fin); }); }); };
   P.nameQ = function (k, cb) { cb(); };   /* 名字題：power.js */
   /* K.O.：放慢，怪獸慢慢飛走 */
   P.ko = function (fin) {
@@ -199,7 +203,7 @@
   P.intro = function (ns, q) {
     var D = this, A = D.A, e = D.e, k = D.nf[0], F = W.FOE[k], go = function () {
       if (D.B && D.B.b !== D.nf[1]) D.hide(D.B); D.B = new Fig(D, -1, D.nf[1]); D.B.gone = 0; D.fhp = D.fhs = 1; D.air = 0; D.hold = 0; D.gyT = 0; S.uGy.value = 0; D.ts = D.tsT = 1; D.tl = []; D.tws = []; A.stopSpin(); A.s = A.yw = 1; A.big = A.b.big; A.x = -1.45; A.y = 0; A.z = 0; A.vx = A.vy = 0; A.air = 0; A.lie = 0; A.idle(0); D.B.x = 1.45; D.B.idle(0); D.st.show(ns); D.hudFoe(F, k); D.camSnap(); if (!D.fc0) { D.fc0 = 1; D.face(A, 'l', D.B); } D.face(D.B, 'r', A); D.mode = 'intro'; if (D.H.sq) { D.H.sq.parentNode.removeChild(D.H.sq); D.H.sq = null; } D.ui.classList.remove('ul', 'mn'); D.combo = 0; D.hits(0); D.hpMe(); D.hpFoe(1);
-      D.st.u.uDk.value = 0; var c = D.cam, t = 0; c.x = -.9; c.z = 3.1; c.y = .7; c.ly = 1.15; c.lx = -.9; D.shot = function (dt, c) { t += dt; var k = 1 - Math.exp(-dt * 3.4); if (t < .75) { c.x += (.95 - c.x) * k * 1.3; c.lx = c.x + .15; } else { D.shot = null; } }; D.big('ROUND ' + D.round, 'steel', .95, 1); D.at(1.0, function () { D.big('FIGHT!', 'fire', .50, 1.5); D.kick = 1; }); D.at(1.58, function () { D.slots(q); }); D.at(1.66, function () { D.ask(q); });
+      D.st.u.uDk.value = 0; var c = D.cam, t = 0; c.x = -.9; c.z = 3.1; c.y = .7; c.ly = 1.15; c.lx = -.9; D.shot = function (dt, c) { t += dt; var k = 1 - Math.exp(-dt * 3.4); if (t < .75) { c.x += (.95 - c.x) * k * 1.3; c.lx = c.x + .15; } else { D.shot = null; } }; D.big(D.x2 ? 'FINAL ROUND' : 'ROUND ' + D.round, D.x2 ? 'red' : 'steel', .95, 1); D.at(1.0, function () { D.big('FIGHT!', 'fire', .50, 1.5); D.kick = 1; }); D.at(1.58, function () { D.slots(q); }); D.at(1.66, function () { D.ask(q); });
     }; if ((D.round === 1 && !D.glass1) || !D.st.n) go(); else { D.glass1 = 0; D.glass(go); }
   };
   P.end = function () { var D = this; D.mode = 'end'; if (D.onEnd0) D.onEnd0(); else if (D.o.onEnd) D.o.onEnd(D.stat); };
@@ -243,7 +247,7 @@
   /* 連擊數字 */
   P.hits = function (n) { var D = this, h = D.H.ht; if (!n) { h.classList.remove('on'); D.combo = 0; return; } D.combo += n; D.htT = D.rt + 2.2; h.innerHTML = W.TT(String(D.combo), { c: D.combo > 19 ? 'fire' : 'gold', h: 6.4, nz: 1 }) + W.TT(D.combo > 1 ? 'HITS' : 'HIT', { c: 'steel', h: 2.6 }); h.classList.add('on'); h.classList.remove('p'); void h.offsetWidth; D.hitsAt(); h.classList.add('p'); };
   /* 連擊數字放在句子的左邊；句子太長 ➜ 放在句子下面（不會蓋到主角的臉、不會蓋到字）*/
-  P.hitsAt = function () { var D = this, h = D.H.ht, q = D.H.sq && D.H.sq.getBoundingClientRect(), U0 = D.ui.getBoundingClientRect(), hb = D.H.l.getBoundingClientRect(); if (!q) return; var y0 = (D.H.en ? D.H.en.getBoundingClientRect() : hb).bottom - U0.top + 4, w = h.offsetLeft + h.offsetWidth + 4; h.style.top = (w < q.left - U0.left ? y0 : q.bottom - U0.top + 4).toFixed(0) + 'px'; };
+  P.hitsAt = function () { var D = this, h = D.H.ht, q = D.H.sq && D.H.sq.getBoundingClientRect(), U0 = D.ui.getBoundingClientRect(); if (!q) return; var y0 = (D.H.rk || D.H.en || D.H.l).getBoundingClientRect().bottom - U0.top + 4, w = h.offsetLeft + h.offsetWidth + 4; h.style.top = (w < q.left - U0.left ? y0 : q.bottom - U0.top + 4).toFixed(0) + 'px'; };
   /* 畫面中間的大字：從很大衝進來 ➜ 停一下 ➜ 變大散掉 */
   P.big = function (s, c, sec, k, y) { var D = this, d = D.H.bg, o = document.createElement('div'), t0 = D.rt, u; o.innerHTML = W.TT(s, { c: c, h: s === 'K.O.' ? 9 : Math.min(7.4, 52 / W.TTw(s)) }); d.style.top = y || '44%'; d.appendChild(o); D.bigs = D.bigs || []; k = 1; var fit = 1; D.bigs.push(function () { var t = D.rt - t0, z = t < .14 ? lerp(1.5, 1, eo(t / .14)) : 1, a = t < .14 ? t / .14 : t < sec ? 1 : 1 - (t - sec) / .22;   /* 小一點、柔和（老師 12/26 訊息 68）*/ if (t > sec && a <= 0) { if (o.parentNode) d.removeChild(o); return 0; } o.style.transform = 'scale(' + (z * k * fit).toFixed(3) + ')'; o.style.opacity = a.toFixed(3); return 1; }); D.bigs[D.bigs.length - 1](); };
   P.hudUp = function (dt) { var D = this; if (D.bigs) D.bigs = D.bigs.filter(function (f) { return f(); }); if (D.combo && D.rt > D.htT && !D.hold) D.hits(0); if (D.trs) D.trs = D.trs.filter(function (q) { q.t -= D.dt; if (D.dt > .002) q.f(D.dt); return q.t > 0; }); if (D.bm) D.bm(D.dt); S.uGy.value += ((D.gyT || 0) - S.uGy.value) * Math.min(1, dt * 9); if (D.mode === 'ask' && !D.busy && D.rt > D.hintT) { D.hintT = 9e9; D.hint(1); } };

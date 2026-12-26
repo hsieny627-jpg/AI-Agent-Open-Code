@@ -29,7 +29,7 @@
     var H = D.H; H.me = el(D.ui, 'pdme', bd(o.seat) + '<b>0</b>'); H.mp = el(D.ui, 'pdmp'); H.pw = el(D.ui, 'pdw'); return D;
   };
   /* 開始：第一次叫 */
-  PD.go = function (cb) { var D = this, S = D.lk.S, n = S && S.st || 1; D.stat = { ok: 0, miss: 0, first: 0, sen: [] }; D.setG(D.o.g); D.redo = []; EN.zero(D); EN.bar(D); D.hits(0); D.A.gone = 0; D.st.pre(n, function () { D.stand(n); D.first = 1; D.next(); if (cb) cb(); }); };
+  PD.go = function (cb) { var D = this, S = D.lk.S, n = S && S.st || 1; D.stat = { ok: 0, miss: 0, first: 0, sen: [] }; D.setG(D.o.g); D.redo = []; EN.zero(D); EN.bar(D); if (W.rkNew) W.rkNew(D); D.hits(0); D.A.gone = 0; D.st.pre(n, function () { D.stand(n); D.first = 1; D.next(); if (cb) cb(); }); };
   /* 主角站好 */
   PD.stand = function (n) { var D = this, A = D.A; if (D.B) D.hide(D.B); D.tl = []; D.tws = []; D.air = 0; D.hold = 0; D.gyT = 0; D.ts = D.tsT = 1; A.stopSpin(); A.s = A.yw = 1; A.big = A.b.big; A.x = -1.45; A.y = A.z = 0; A.vx = A.vy = 0; A.air = 0; A.lie = 0; A.gone = 0; A.idle(0); D.st.show(n); D.camSnap(); if (!D.fc0) { D.fc0 = 1; D.H.l.querySelector('b').textContent = ''; D.face(A, 'l', null); } };
   /* ⚡ 條：全班一起打的時候，大約兩句放一次大招（分數照樣全部加）*/
@@ -52,7 +52,7 @@
 
   /* ===== 一隻一隻 ===== */
   PD.next = function () {
-    var D = this, S = D.lk.S; D.round++; D.clearCards(); if (!S || (S.m !== 'fight' && S.m !== 'boss' && S.m !== 'win')) return D.hold1(); if (S.m === 'win') return D.vic(); D.cen(''); if (S.p !== D.plc) return D.goto1(function () { D.mon(); }); if (S.k === 'wait') return D.hold1(); D.mon();
+    var D = this, S = D.lk.S; if (S && S.m !== 'win' && W.rkRise && W.rkRise(D, function () { D.next(); }, 1.7)) return; D.round++; D.clearCards(); if (!S || (S.m !== 'fight' && S.m !== 'boss' && S.m !== 'win')) return D.hold1(); if (S.m === 'win') return D.vic(); D.cen(''); if (S.p !== D.plc) return D.goto1(function () { D.mon(); }); if (S.k === 'wait') return D.hold1(); D.mon();
   };
   /* 等大螢幕：還沒開始、全班正在往下一個地方走 */
   PD.hold1 = function () { var D = this; D.mode = 'wait'; D.busy = 1; D.aim = null; D.who2(); if (D.H.sq) { D.H.sq.parentNode.removeChild(D.H.sq); D.H.sq = null; } if (D.st.n && !D.A.air) D.A.idle(.2); };

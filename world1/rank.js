@@ -24,6 +24,8 @@
   L.forEach(function (q, i) { if (W.TTD) W.TTD[q.en + '!'] = W.TTD[q.en] = q.zh; });
   if (W.TTD) { W.TTD['WAR GODDESS'] = W.TTD['WAR GODDESS!'] = ['戰', '女神']; W.TTD['NO ENERGY!'] = ['沒有', '能量']; }
   if (W.TTC) { W.TTC['沒有能量！'] = ['NO ENERGY!', 'steel']; W.TTC['充滿能量！'] = ['POWER UP!', 'gold']; }
+  /* 一共的 ⚡：打怪獸「接著打下一局」會留著前面幾局的（D.rk0）*/
+  function tot(D, v) { return (D.rk0 || 0) + (v === undefined ? D.pt || 0 : v); }
   function url(i) { return W.root + 'world1/rk/b' + i + '.webp'; }
   function of(pt) { var i = 0, k; for (k = 1; k < N; k++) if (pt >= L[k].m) i = k; return i; }
   function male(D) { var h = hero(D); return !!((W.WHO && W.WHO[h && h.who]) || {}).male; }
@@ -36,7 +38,7 @@
     /* 左上角的勳章按鈕 */
     '.rkb{position:absolute;left:calc(.8*var(--u));top:calc(.7*var(--u));width:calc(10.3*var(--u));height:calc(10.3*var(--u));z-index:7;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .2s}.rkb:before{content:"";position:absolute;left:-12px;top:-12px;right:-12px;bottom:-12px}.rkb .rg{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-transform:rotate(-90deg);transform:rotate(-90deg)}.rkb .rg circle{fill:none;stroke-width:5}.rkb .rg .a{stroke:rgba(8,16,44,.72);fill:rgba(8,16,44,.46)}.rkb .rg .b{stroke-linecap:round;transition:stroke-dashoffset .5s}.rkb .rkM{position:absolute;left:calc(.35*var(--u));top:calc(.35*var(--u))}.rkb.go .rkM{animation:rkpo .5s cubic-bezier(.2,.8,.3,1)}@keyframes rkpo{40%{transform:scale(1.22)}}' +
     /* World One 左上角：勳章 ➜ ⚡ ➜ 血 ➜ 時間、星幣 */
-    '.w1ui.rk1:not(.nmq) .en0{top:calc(13.7*var(--u))}.w1ui.rk1 .en0 b{font-size:max(20px,calc(3*var(--u)))}.w1ui.rk1 .hp{top:calc(18.8*var(--u))}.w1ui.rk1 .tm{top:calc(24.2*var(--u));font-size:calc(3.4*var(--u))}.w1ui.rk1 .tm svg{width:calc(3.8*var(--u));height:calc(3.8*var(--u))}.w1ui.rk1 .co{left:calc(14*var(--u));top:calc(24.2*var(--u));padding:0;gap:calc(.6*var(--u));border:0;background:none;box-shadow:none;font-size:calc(3.4*var(--u));color:#fff;text-shadow:0 2px 0 #12204a,0 0 6px #12204a}.w1ui.rk1 .co svg{width:calc(3.8*var(--u));height:calc(3.8*var(--u))}.w1ui.rk1 .pw{top:calc(29.2*var(--u))}.w1ui.nmq .rkb,.w1ui.rk0 .rkb{opacity:0;pointer-events:none}' +
+    '.w1ui.rk1:not(.nmq):not(.fd) .en0{top:calc(13.7*var(--u))}.w1ui.rk1:not(.fd) .en0 b{font-size:max(20px,calc(3*var(--u)))}.w1ui.rk1:not(.fd) .hp{top:calc(18.8*var(--u))}.w1ui.rk1:not(.fd) .tm{top:calc(24.2*var(--u));font-size:calc(3.4*var(--u))}.w1ui.rk1:not(.fd) .tm svg{width:calc(3.8*var(--u));height:calc(3.8*var(--u))}.w1ui.rk1:not(.fd) .co{left:calc(14*var(--u));top:calc(24.2*var(--u));padding:0;gap:calc(.6*var(--u));border:0;background:none;box-shadow:none;font-size:calc(3.4*var(--u));color:#fff;text-shadow:0 2px 0 #12204a,0 0 6px #12204a}.w1ui.rk1:not(.fd) .co svg{width:calc(3.8*var(--u));height:calc(3.8*var(--u))}.w1ui.rk1:not(.fd) .pw{top:calc(29.2*var(--u))}.w1ui.nmq .rkb,.w1ui.rk0 .rkb{opacity:0;pointer-events:none}' +
     '.en0.nd{animation:rknd .5s}@keyframes rknd{25%{transform:scale(1.12)}50%{transform:scale(1)}75%{transform:scale(1.12)}}.en0{-webkit-transform-origin:0 50%;transform-origin:0 50%}.en0.low .ba{border-color:#ff9c8c}.en0.low .bo{animation:rklo .8s ease-in-out infinite alternate}@keyframes rklo{to{opacity:.35}}.w1ui .pad.zz,.w1ui .jp.zz{opacity:.26;-webkit-filter:grayscale(1);filter:grayscale(1)}.w1ui .pad,.w1ui .jp{transition:opacity .3s}' +
     /* 打怪獸：勳章在 ⚡ 的左邊 */
     '.fd.rk1 .rkb{left:calc(1*var(--u));top:calc(8.4*var(--u));width:calc(8.6*var(--u));height:calc(8.6*var(--u))}.fd.rk1 .rkb .rkM{--m:7.9!important}.fd.rk1 .en0{left:calc(10.2*var(--u))}.fd.mn .rkb,.fd.dm .rkb{visibility:hidden}.fd.ci .rkb,.fd.ul .rkb,.fd.nq .rkb{opacity:0;pointer-events:none}' +
@@ -63,21 +65,21 @@
     var H = D.H, b = H.rk; css(); if (b) return b; b = H.rk = document.createElement('button'); b.className = 'rkb'; b.setAttribute('aria-label', '戰士位階'); b.innerHTML = '<svg class="rg" viewBox="0 0 100 100"><circle class="a" cx="50" cy="50" r="46"/><circle class="b" cx="50" cy="50" r="46" stroke-dasharray="' + RC.toFixed(1) + '"/></svg><span></span>'; D.ui.appendChild(b); D.ui.classList.add('rk1'); b.r = b.querySelector('.b');
     ['pointerdown', 'pointerup'].forEach(function (k) { b.addEventListener(k, function (e) { e.stopPropagation(); }); }); b.onclick = function (e) { e.stopPropagation(); W.unlock(); RK.open(D); }; b.i = -1; return b;
   }
-  function draw(D) { var b = hud(D), i = D.rkI || 0, n = L[i + 1], k = n ? clamp((D.ptV - L[i].m) / (n.m - L[i].m), 0, 1) : 1, o = Math.round((1 - k) * RC); if (b.i !== i) { b.i = i; b.lastChild.innerHTML = badge(i, 9.6); b.r.setAttribute('stroke', L[Math.min(N - 1, i + 1)].c); b.o = -1; } if (b.o !== o) { b.o = o; b.r.style.strokeDashoffset = o; } }
+  function draw(D) { var b = hud(D), i = D.rkI || 0, n = L[i + 1], k = n ? clamp((tot(D, D.ptV) - L[i].m) / (n.m - L[i].m), 0, 1) : 1, o = Math.round((1 - k) * RC); if (b.i !== i) { b.i = i; b.lastChild.innerHTML = badge(i, 9.6); b.r.setAttribute('stroke', L[Math.min(N - 1, i + 1)].c); b.o = -1; } if (b.o !== o) { b.o = o; b.r.style.strokeDashoffset = o; } }
 
   /* ===== 一局開始 ＝ 從見習戰士開始（老師的選擇題第 14 題：先照「每一局從頭開始」做）===== */
-  function zero(D) { var p = +(D.o && D.o.pt0) || 0; D.rkI = of(p); D.rkQ = D.rkI; if (p) { D.pt = D.ptS = D.ptV = p; } if (D._rkU && D._rkU.parentNode) D._rkU.parentNode.removeChild(D._rkU); D._rkU = null; D.rkT = 0; draw(D); }
+  function zero(D) { var p = +(D.o && D.o.pt0) || 0; if (p) { D.pt = D.ptS = D.ptV = p; } D.rkI = of(tot(D)); D.rkQ = D.rkI; if (D._rkU && D._rkU.parentNode) D._rkU.parentNode.removeChild(D._rkU); D._rkU = null; D.rkT = 0; draw(D); }
 
   /* ===== 升階：等學生做完這一句才演，不打斷 =====
      D.rkCalm() ＝ 現在可不可以演；D.rkGo(i) ＝ 這個遊戲自己要做的事（拿到武器、翅膀…）*/
   function up(D, dt) {
-    var n; if (D.rkI === undefined || !D.H.en) return; draw(D); D.H.en.classList.toggle('low', !!D.rkLow && D.enV <= 20); n = of(D.ptV); if (n > D.rkQ) D.rkQ = n; if (D.rkT > 0) { D.rkT -= dt; return; } if (D.rkQ > D.rkI && !D._rkU && D.rkCalm && D.rkCalm()) promo(D, D.rkQ);
+    var n; if (D.rkI === undefined || !D.H.en) return; draw(D); D.H.en.classList.toggle('low', !!D.rkLow && D.enV <= 20); n = of(tot(D, D.ptV)); if (n > D.rkQ) D.rkQ = n; if (D.rkT > 0) { D.rkT -= dt; return; } if (D.rkQ > D.rkI && !D._rkU && D.rkCalm && D.rkCalm()) promo(D, D.rkQ);
   }
-  function promo(D, i) {
-    var q = L[i], en = nameE(D, i), pt = D.ui.clientWidth < D.ui.clientHeight, d = D._rkU = el(D.ui, 'rku', badge(i, 15.5) + W.TT(en + '!', { c: q.tt, h: Math.min(5, (pt ? 84 : 56) / W.TTw(en + '!')) }) + '<p>解鎖 <b>' + q.u + '</b></p>'), jump = i - D.rkI; D.rkI = i; D.rkT = 2.6;
+  function promo(D, i, sec) {
+    var q = L[i], en = nameE(D, i), pt = D.ui.clientWidth < D.ui.clientHeight, d = D._rkU = el(D.ui, 'rku', badge(i, 15.5) + W.TT(en + '!', { c: q.tt, h: Math.min(5, (pt ? 84 : 56) / W.TTw(en + '!')) }) + '<p>解鎖 <b>' + q.u + '</b></p>'), jump = i - D.rkI; D.rkI = i; D.rkQ = Math.max(D.rkQ || 0, i); D.rkT = sec || 2.6;
     W.say('world1/wa/rk' + (i === N - 1 && !male(D) ? 'g' : i) + '.mp3', null, 1.4); if (D.rkGo) D.rkGo(i, jump);
     var fin = function () { if (!d.parentNode) return; var m = d.firstChild, a = m.getBoundingClientRect(), b = hud(D).getBoundingClientRect(); d.classList.add('off'); m.style.animation = 'none'; void m.offsetWidth; m.style.transform = 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2).toFixed(0) + 'px,' + (b.top + b.height / 2 - a.top - a.height / 2).toFixed(0) + 'px) scale(.5)'; setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); if (D._rkU === d) D._rkU = null; var k = hud(D); k.classList.remove('go'); void k.offsetWidth; k.classList.add('go'); }, 360); };
-    setTimeout(fin, 1900); return d;
+    setTimeout(fin, (sec || 2.6) * 1000 - 700); return d;
   }
 
   /* 題目要開始了 ➜ 升階的字馬上收起來 */
@@ -98,7 +100,7 @@
   function pct(a, b) { return b ? Math.round(a / b * 100) : null; }
   /* 四格：前兩格就是規則「正確 ＋ 快」，都是百分比 ➜ 同一種長條；後兩格 ＝ 次數，只寫數字 */
   function stats(D) {
-    var a = D.sa || { ok: 0, no: 0, f: 0, best: 0 }, p = pct(a.ok, a.ok + a.no), f = pct(a.f, a.ok), nt = W.NM ? Object.keys(W.NM).length : 17, L4 = [{ k: 'ok', t: '正確', v: p, c: '#5fe39a' }, { k: 'fast', t: '快', v: f, c: '#ffd23c' }, { k: 'run', t: '連續答對', n: a.best, s: '字' }, a.hlp !== undefined && D.seat ? { k: 'help', t: '幫助同學', n: a.hlp, s: '次' } : { k: 'ult', t: '大招', n: (D.nmU || []).length, s: '／' + nt + ' 種' }];
+    var a = D.sa || { ok: 0, no: 0, f: 0, best: 0 }, p = pct(a.ok, a.ok + a.no), f = pct(a.f, a.ok), nt = W.NM ? Object.keys(W.NM).length : 17, L4 = [{ k: 'ok', t: '正確', v: p, c: '#5fe39a' }, { k: 'fast', t: '快', v: f, c: '#ffd23c' }, { k: 'run', t: '連續答對', n: a.best, s: '' }, a.hlp !== undefined && D.seat ? { k: 'help', t: '幫助同學', n: a.hlp, s: '次' } : { k: 'ult', t: '大招', n: (D.nmU || []).length, s: '／' + nt + ' 種' }];
     return L4.map(function (q) { return '<div><div class="h">' + IC[q.k] + q.t + '<b>' + (q.v === undefined ? q.n + '<small>' + q.s + '</small>' : q.v === null ? '—' : q.v + '<small>%</small>') + '</b></div>' + (q.v === undefined ? '' : '<div class="br"><i data-v="' + (q.v || 0) / 100 + '" style="background:' + q.c + '"></i></div>') + '</div>'; }).join('');
   }
   function tipOf(D) { var a = D.sa, p, f; if (!a || a.ok + a.no < 4) return '答對，而且愈快 ➜ ⚡ 愈多 ➜ 位階愈高！'; p = pct(a.ok, a.ok + a.no); f = pct(a.f, a.ok); return p < 80 ? '先看清楚再點 ➜ ⚡ 會更多！' : f < 50 ? '很準！再快一點 ➜ ⚡ 會更多！' : '又準又快，太棒了！'; }
@@ -133,9 +135,9 @@
     function gear(i, fl) {
       if (me.i === i) return; me.i = i; var c = L[i].c; h.arm(i >= 2 ? (D.el && D.el.k) || wk0 || me.wk || (me.wk = ['sun', 'ham', 'spr', 'ice', 'scy'][Math.floor(Math.random() * 5)]) : null); h.fly(i >= 3 ? (i >= 4 ? 'gold' : D.wgk || fk0 || 'fly') : null); h.set(i ? 'win' : 'idle', 0); h.ts = 0; h.K = h.rig.K; bd.m.uniforms.uG.value.copy(lin(c));
       sk.forEach(function (q) { if (q && q.q) q.q.off = 1; }); sk = [];
-      sk.push(W.spr(e, 'cir', i >= 6 ? 0 : i >= 4 ? 0 : i >= 2 ? 1 : 4, { x: me.X, y: me.Y + .03, z: 0, lay: 1, s: 2.5 + .28 * i, d: 9e5, in: 1e-7, out: 1e-7, a: .55 + .07 * i, c: c, ca: i >= 4 ? .35 : .7, g0: 1, g1: 1, rv: .35, dt: 1, ro: 3 }));
-      if (i >= 5) sk.push(W.spr(e, 'aura', i >= 6 ? 1 : 0, { x: me.X, y: me.Y + 1.0, z: -.35, s: 3.1, sx: .72, d: 9e5, in: 1e-7, out: 1e-7, a: i >= 6 ? .62 : .42, c: c, ca: .35, g0: 1, g1: 1, wv: .05, wy: .7, dt: 1, ro: 2 }));
-      if (i >= 6) sk.push(W.spr(e, 'clk', 0, { x: me.X, y: me.Y + 1.30, z: -.75, s: 2.9, sx: 1.333, d: 9e5, in: 1e-7, out: 1e-7, a: .72, g0: 1, g1: 1, rv: .16, dt: 1, ro: 1 }));
+      sk.push(W.spr(e, 'cir', i >= 6 ? 0 : i >= 4 ? 0 : i >= 2 ? 1 : 4, { x: me.X, y: me.Y + .03, z: 0, lay: 1, s: 2.5 + .28 * i, d: 600, in: 0, out: 0, a: .55 + .07 * i, c: c, ca: i >= 4 ? .35 : .7, g0: 1, g1: 1, rv: .35, dt: 1, ro: 3 }));
+      if (i >= 5) sk.push(W.spr(e, 'aura', i >= 6 ? 1 : 0, { x: me.X, y: me.Y + 1.0, z: -.35, s: 3.1, sx: .72, d: 600, in: 0, out: 0, a: i >= 6 ? .62 : .42, c: c, ca: .35, g0: 1, g1: 1, wv: .05, wy: .7, dt: 1, ro: 2 }));
+      if (i >= 6) sk.push(W.spr(e, 'clk', 0, { x: me.X, y: me.Y + 1.30, z: -.75, s: 2.9, sx: 1.333, d: 600, in: 0, out: 0, a: .72, g0: 1, g1: 1, rv: .16, dt: 1, ro: 1 }));
       if (fl) { W.spr(e, 'brs', i >= 4 ? 2 : i >= 3 ? 4 : 13, { x: me.X, y: me.Y + 1.05, z: .3, s: 3.2, d: .55, a: .8, c: c, ca: .5, g0: .2, g1: 1.1, rv: 1, out: .6 }); W.spr(e, 'cir', 1, { x: me.X, y: me.Y + .04, z: 0, lay: 1, s: 4, d: .7, a: .9, c: c, ca: .6, g0: .2, g1: 1.05, rv: 3, dt: 1, ro: 3 }); }
       petOn(i >= 4);
     }
@@ -145,7 +147,7 @@
     }
 
     /* 畫面 */
-    u.classList.add('rko'); var P = me.d = el(u, 'rkp', '<div class="rkl"><b></b><p></p></div><div class="rkr"><div class="nw"></div><div class="ld"><div class="tk"></div></div><div class="an">' + stats(D) + '</div><p class="tp1">' + tipOf(D) + '</p><button class="gb">▶ ' + (o.go || '繼續玩') + '</button></div>'), q = L[cur], n = L[cur + 1], pt = D.pt || 0, nm = P.querySelector('.rkl b'), un = P.querySelector('.rkl p'), LD = P.querySelector('.ld'), tk = P.querySelector('.tk'), BT;
+    u.classList.add('rko'); var P = me.d = el(u, 'rkp', '<div class="rkl"><b></b><p></p></div><div class="rkr"><div class="nw"></div><div class="ld"><div class="tk"></div></div><div class="an">' + stats(D) + '</div><p class="tp1">' + tipOf(D) + '</p><button class="gb">▶ ' + (o.go || '繼續玩') + '</button></div>'), q = L[cur], n = L[cur + 1], pt = tot(D), nm = P.querySelector('.rkl b'), un = P.querySelector('.rkl p'), LD = P.querySelector('.ld'), tk = P.querySelector('.tk'), BT;
     P.querySelector('.nw').innerHTML = badge(cur, 13) + '<div><h3>' + q.z + '</h3><p>' + (n ? '再 ' + BO + '<b>' + Math.max(1, n.m - pt) + '</b> ➜ <b>' + n.z + '</b>' : '<b>最高的位階！</b>') + '</p></div><div class="pt"><b>' + BO + '0</b>一共的能量</div>'; me.pb = P.querySelector('.pt b');
     BT = L.map(function (x, i) { var b = document.createElement('button'); b.innerHTML = badge(i, 7.6, i > cur) + '<span>' + (x.z.length > 2 ? x.z.slice(0, 2) + '<br>' + x.z.slice(2) : x.z + '<br>&nbsp;') + '</span><i class="n">' + BO + x.m + '</i>'; b.className = i <= cur ? 'ok' : ''; b.onclick = function () { W.unlock(); if (me.t < me.T1) return; sel(i, 1); }; LD.appendChild(b); return b; });
     P.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); W.unlock(); }); ['pointermove', 'pointerup'].forEach(function (z) { P.addEventListener(z, function (ev) { ev.stopPropagation(); }); }); P.querySelector('.gb').onclick = function () { W.unlock(); me.out(); };
@@ -168,6 +170,6 @@
     me.sel = sel; me.up(.0001); var last = 0; me.raf = function (t) { if (D._rk !== me || D.dead) return; requestAnimationFrame(me.raf); var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t; me.up(dt); e.render(); }; if (!W.manual) requestAnimationFrame(me.raf); return me;
   }
 
-  var RK = W.RK = { L: L, N: N, of: of, badge: badge, url: url, hud: hud, draw: draw, zero: zero, up: up, promo: promo, drop: dropU, can: can, css: css, stats: stats, IC: IC, en: nameE, LV: LV, open: open };
+  var RK = W.RK = { L: L, N: N, of: of, tot: tot, badge: badge, url: url, hud: hud, draw: draw, zero: zero, up: up, promo: promo, drop: dropU, can: can, css: css, stats: stats, IC: IC, en: nameE, LV: LV, open: open };
   L.forEach(function (q, i) { var im = new Image(); im.src = url(i); });
 })();

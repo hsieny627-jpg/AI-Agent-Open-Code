@@ -27,13 +27,13 @@
   var BD = P.bad; P.bad = function (c) { this.lose(); this.tT = this.rt; return BD.call(this, c); };
   /* ⚡ 愈多，招式愈強 */
   var LO = ['str', 'flr', 'bls'], MI = ['vol', 'vly', 'wpn', 'fly'], HI = ['wpn', 'xsl', 'pet', 'brk'];
-  var AC = P.act; P.act = function (i, n, fin) { var D = this, m = D.o.mv, t = D.en < 40 ? 'a' : D.en < 75 ? 'b' : 'c'; if (!m && n - 1 - i > 2) D.o.mv = W.bag('fg' + t, (t === 'a' ? LO : t === 'b' ? MI : HI).filter(function (k) { return GM[k]; })); AC.call(D, i, n, fin); D.o.mv = m; };
+  var AC = P.act; P.act = function (i, n, fin) { var D = this, m = D.o.mv, t = D.en < 40 ? 'a' : D.en < 75 ? 'b' : 'c'; if (!m && n - 1 - i > 2) D.o.mv = W.bag('fg' + t, D.mvL ? D.mvL(t) : (t === 'a' ? LO : t === 'b' ? MI : HI).filter(function (k) { return GM[k]; })); AC.call(D, i, n, fin); D.o.mv = m; };
   var NX = P.next; P.next = function () { NX.call(this); if (this.mode !== 'end') dots(this); };
   /* 最後點句點、問號：⚡ 滿了 ➜ 大招；沒滿 ➜ 重重一下 */
   var UL = P.ult; P.ult = function (fin) {
-    var D = this, last = D.o.max && D.round >= D.o.max; if (D.o.ult || D.en >= 100) return UL.call(D, fin);
+    var D = this, last = !W.RK && D.o.max && D.round >= D.o.max; if (D.o.ult || D.en >= 100) return UL.call(D, fin);
     if (last) { D.mode = 'ult'; D.pop0 = 1; D.en = D.enV = 100; D.big('POWER UP!', 'gold', .75, 1.1); W.spr(D.e, 'cir', 0, { x: D.A.x, y: .03, z: 0, lay: 1, s: 4.6, d: 1.1, a: 1.1, g0: .2, g1: 1.05, rv: 4, dt: 1, ro: 3 }); return D.at(.95, function () { UL.call(D, fin); }); }
-    D.mode = 'ult'; if (D.air) D.air = 0; var k = W.bag('fhv', ['wpn', 'pet', 'xsl'].filter(function (x) { return GM[x]; })), did = 0, go = function () { if (did || D.mode !== 'ult') return; did = 1; GM[k](D, function () { D.ko(fin); }); }; if (D.B.lie || D.B.c.n === 'gu') { D.rise(D.B, go); D.at(1.3, go); } else go();
+    D.mode = 'ult'; if (D.air) D.air = 0; var k = W.bag('fhv', D.hvL ? D.hvL() : ['wpn', 'pet', 'xsl'].filter(function (x) { return GM[x]; })), did = 0, go = function () { if (did || D.mode !== 'ult') return; did = 1; GM[k](D, function () { D.ko(fin); }); }; if (D.B.lie || D.B.c.n === 'gu') { D.rise(D.B, go); D.at(1.3, go); } else go();
   };
   /* 名字題：主角蓄力，⚡ 滿滿地等學生點出名字 */
   P.nameQ = function (k, cb) {
