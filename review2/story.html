@@ -3799,7 +3799,7 @@ window.pickGo = function () { var me = this, a = arguments;
       try { localStorage.setItem('r2x:' + id, String(Date.now())); } catch (e) {}
       if (fb()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2x/' + id, Date.now(), 40);
       has('r2t2:post:' + id, 'rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/post', function (post) { if (post) return;
-        has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { /* 第一百四十九次：任務 地圖 的 順序 ＝ 先 🚀 第二篇、再 後測 ➜ 還 沒 寫 第二篇 ＝ 不 跳 後測，請 他 回 地圖 */ if (st && +(ls('r2stn:' + id) || 0) >= 2) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
+        has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { /* 第一百四十九次：任務 地圖 的 順序 ＝ 先 🚀 第二篇、再 後測 ➜ 還 沒 寫 第二篇 ＝ 不 跳 後測，請 他 回 地圖 */ if (st && (+(ls('r2stn:' + id) || 0) >= 2 || (window.R2M && R2M.advLast && R2M.advLast(id)))) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
     return x; };
 })();
 </script>
@@ -4674,7 +4674,9 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
     var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + ID2 }
       : { k: 'q', w: '說 出 自己 真的 的 感覺', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id };
     var A = { k: 'adv', w: '用 新 的 字，再 寫 一篇 更 棒 的', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1', wt: sd ? hf : '' };
-    /* 2026-12-18 第一百二十七次（老師：第 5 步 ＝ 進階：第二篇、第 6 步 才 是 問卷；每 一班 都 一樣）*/ L.push(A); L.push(Q);
+    /* 2026-12-18 第一百二十七次（老師：第 5 步 ＝ 進階：第二篇、第 6 步 才 是 問卷；每 一班 都 一樣）*/
+    /* 2026-12-26 第一百五十次：老師可以一班一班決定（老師專區〔🔓 每 一班 開放〕③，rooms/9000/r2adv/班 ＝ 'q'）：先後測，第二篇給做完的人選做；沒設 ＝ 照舊 */
+    if (advLast(id)) { A.s = '必做的都完成了！想挑戰再寫一篇'; L.push(Q); L.push(A); } else { L.push(A); L.push(Q); }
     return L; }
   var PSEL = '';
   function pairHTML(id) { var c = id.slice(0, 3), me0 = id.slice(3), g = '', i;
@@ -4759,10 +4761,13 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   /* 2026-12-19 第一百三十一次（老師 選 甲）：老師 設「兩人 一台 平板」的 班，🏠 回家 時間 自動 變 一人 一台（學生 在家 一個 人 就 能 做完）。
    * 回家 時間 ＝ 週一、二、四 16:00 以後；週三、五 12:40 以後；早上 8:00 以前；週六、日 整天；課後班 400 星期二 到 17:30 才 算 回家。量測：window.__R2NOW ＝ 假 的 現在（毫秒）；只 給 __R2TM 沒 給 __R2NOW ＝ 當 上課 時間 */
   var atHome = function (id, K) { var t = window[K]; if (t == null) { if (window.__R2TM || window.__DRCONF) return false; t = Date.now(); } var d = new Date(+t + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; if (wd === 2 && String(id).slice(0, 3) === '400') return m >= 1050; return m >= (wd === 3 || wd === 5 ? 760 : 960); };
+  function adConf() { if (window.__R2AD) return window.__R2AD; try { return JSON.parse(ls('r2ad') || '{}') || {}; } catch (e) { return {}; } }
+  function advLast(id) { return !!id && adConf()[String(id).slice(0, 3)] === 'q'; }
   function tmode(id) { var m = tmode0(id); if (m === 2 && !tch()) { var o = pairGet(id); if (o && !o.b) return 1; } return m; }
   function tmode0(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; if (v === '2' && atHome(id, '__R2NOW')) return 1; return v === '2' ? 2 : v === '1' ? 1 : 0; }
   function tmHome(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; return v === '2' && atHome(id, '__R2NOW'); }
-  function tmRefresh(cb) { if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
+  function tmRefresh(cb) { if (!window.__R2AD && window.LIVE_DB && window.fetch) try { fetch(window.LIVE_DB + '/rooms/9000/r2adv.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}); if (x !== (ls('r2ad') || '{}')) { ls('r2ad', x); if (cb) cb(true); } }, function () { }); } catch (e) { }
+    if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
   function mode() { if (!tch()) return tmode(me()) || 1; return ls('r2mode') === '2' ? 2 : 1; }
   function mok(v) { try { if (v === undefined) return window.__R2MOK ? '1' : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? '1' : ''; } }
   function go(k, url) { try { if (/story\.html/.test(url)) sessionStorage.setItem('r2mgo', String(mode())); } catch (e) { } if (/story\.html/.test(url)) ses('r2half', half() ? pk(ids()) + '|' + half() : null);   /* 寫到一半 ＝ 短文那一頁也不再叫他先看動畫（_story80.js r2HowOk）*/ if (k === 'x25' && window.L34RUN && L34RUN()) { var gr = document.getElementById('goR'); if (gr) { gr.click(); return; } }   /* 第一百五十次：25 題做到一半離開 ➜ 地圖的〔現在做〕接著做（以前一律從第 1 題重來）*/
@@ -4771,7 +4776,8 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
   function render() { var at = document.querySelector('#lobby .r2x'); if (!at) return; css(); var id = me(), m = document.getElementById('r2map');
     if (!m) { m = document.createElement('div'); m.id = 'r2map'; at.parentNode.insertBefore(m, at);
       m.addEventListener('click', function (e) { var t = e.target, mdb = t.closest && t.closest('#r2mmode button'); if (mdb) { if (!tch()) return; ls('r2mode', mdb.getAttribute('data-md')); last = ''; render(); return; }
-        var lg = t.closest && t.closest('#r2glog'); if (lg) { var sw = document.getElementById('scSwap'); if (sw) sw.click(); else if (typeof window.scLogin === 'function') window.scLogin(function () { /* 第一百四十九次：以前 沒有 關 登入 視窗 ➜ 按 ✅ 以後 一直 停 在「✅ 402 班 5 號」 */ try { SCH.close(); if (typeof scBar === 'function') scBar(); } catch (e) { } last = ''; render(); }); return; }
+        var lg = t.closest && t.closest('#r2glog'); if (lg) { var sw = document.getElementById('scSwap'); if (sw) sw.click(); else if (typeof window.scLogin === 'function') window.scLogin(function () { /* 第一百四十九次：以前 沒有 關 登入 視窗 ➜ 按 ✅ 以後 一直 停 在「✅ 402 班 5 號」 */ try { SCH.close(); if (typeof scBar === 'function') scBar(); } catch (e) { }
+          /* 第一百五十次：換了人 ＝ 這一頁要重新整理一次（照新號碼的班級看老師開放了沒）。以前等 1.5 秒才重新整理 ➜ 學生剛點好第二位的座號就被洗掉 ➜ 現在馬上 */ if (ID0 !== null && me() !== ID0 && !window.__R2OPEN) { location.reload(); return; } last = ''; render(); }); return; }
         var sb = t.closest && t.closest('.pgd button[data-seat]'); if (sb && !sb.disabled) { PSEL = sb.getAttribute('data-seat'); last = ''; render(); return; }
         if (t.closest && t.closest('#r2prno')) { PSEL = ''; last = ''; render(); return; }
         if (t.closest && t.closest('#r2prok')) { pairSet(me(), me().slice(0, 3) + PSEL); PSEL = ''; last = ''; sync(ids()[1]); syncHalf(me()); render(); return; }
@@ -4810,9 +4816,10 @@ window.SYLMAP=Object.assign(window.SYLMAP||{},{"bear":"0-0S0-","shark":"0-0S0-0-
     q('r2d/' + id + '.json?shallow=true', function (v) { if (v) { var n = Object.keys(v).length, tt = 0; Object.keys(v).forEach(function (x) { tt = Math.max(tt, parseInt(x, 36) || 0); }); ls('r2stt:' + id, String(tt)); if (!ls('r2st:' + id)) ls('r2st:' + id, '1'); if (n > +(ls('r2stn:' + id) || 0)) ls('r2stn:' + id, String(n)); } });
     q('r2x/' + id + '.json', function (v) { if (v && !ls('r2x:' + id)) ls('r2x:' + id, String(v)); });
     q('r2rt/' + id + '/t.json', function (v) { if (v && !ls('r2rt:' + id)) ls('r2rt:' + id, String(v)); }); }
-  window.R2M = { st: st, st2: st2, ids: ids, needPair: needPair, half: half, fresh: fresh, busy: busy, hp: function (id, F) { return !!(HP[id] && HP[id][F || 'pre']) || !!ls('r2p2:' + (F || 'pre') + ':' + id); }, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id) || busy(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
+  window.R2M = { st: st, st2: st2, ids: ids, needPair: needPair, advLast: advLast, half: half, fresh: fresh, busy: busy, hp: function (id, F) { return !!(HP[id] && HP[id][F || 'pre']) || !!ls('r2p2:' + (F || 'pre') + ':' + id); }, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id) || busy(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
+  var ID0 = null;
   function boot() { var P = location.pathname;
-    if (document.getElementById('lobby')) { var id0 = me(), tk = 0; sync(me()); if (ids()[1]) sync(ids()[1]); if (me() && !needPair(me())) syncHalf(me()); render(); tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); setInterval(function () { if (++tk % 4 === 0 && !tch()) tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); /* 在 大廳 才 登入（或 換 人）＝ 重新 整理 一次：照 新 號碼 的 班級 看 老師 開放 了 沒 */ if (me() !== id0 && !window.__R2OPEN) { var ov = document.getElementById('scov'); if (!ov || getComputedStyle(ov).display === 'none') { id0 = me(); location.reload(); return; } } sync(me()); if (ids()[1]) sync(ids()[1]); if (me() && !needPair(me())) syncHalf(me()); wallSync(me(), function () { last = ''; render(); }); render(); }, 1500); wallSync(me(), function () { last = ''; render(); }); }
+    if (document.getElementById('lobby')) { var id0 = me(), tk = 0; ID0 = id0; sync(me()); if (ids()[1]) sync(ids()[1]); if (me() && !needPair(me())) syncHalf(me()); render(); tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); setInterval(function () { if (++tk % 4 === 0 && !tch()) tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); /* 在 大廳 才 登入（或 換 人）＝ 重新 整理 一次：照 新 號碼 的 班級 看 老師 開放 了 沒 */ if (me() !== id0 && !window.__R2OPEN) { var ov = document.getElementById('scov'); if (!ov || getComputedStyle(ov).display === 'none') { id0 = me(); location.reload(); return; } } sync(me()); if (ids()[1]) sync(ids()[1]); if (me() && !needPair(me())) syncHalf(me()); wallSync(me(), function () { last = ''; render(); }); render(); }, 1500); wallSync(me(), function () { last = ''; render(); }); }
     if (/story\.html/.test(P)) { css();
       /* 第一百四十九次：大廳 已經 知道 第二位 ➜ 不 再 問 一次 */
       var pa0 = window.pairAsk; if (typeof pa0 === 'function') window.pairAsk = function () { var I = ids(); if (I.length > 1 && window.ST && ST.ids && ST.ids[0] === I[0]) { ST.ids = I.slice(); pickGo(); return; } return pa0.apply(this, arguments); };

@@ -22,6 +22,6 @@
       try { localStorage.setItem('r2x:' + id, String(Date.now())); } catch (e) {}
       if (fb()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2x/' + id, Date.now(), 40);
       has('r2t2:post:' + id, 'rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/post', function (post) { if (post) return;
-        has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { /* 第一百四十九次：任務 地圖 的 順序 ＝ 先 🚀 第二篇、再 後測 ➜ 還 沒 寫 第二篇 ＝ 不 跳 後測，請 他 回 地圖 */ if (st && +(ls('r2stn:' + id) || 0) >= 2) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
+        has('r2st:' + id, 'rooms/9' + id.slice(0, 3) + '/r2d/' + id, function (st) { /* 第一百四十九次：任務 地圖 的 順序 ＝ 先 🚀 第二篇、再 後測 ➜ 還 沒 寫 第二篇 ＝ 不 跳 後測，請 他 回 地圖 */ if (st && (+(ls('r2stn:' + id) || 0) >= 2 || (window.R2M && R2M.advLast && R2M.advLast(id)))) setTimeout(function () { ask(id); }, 2500); }); }); } } catch (e) {}
     return x; };
 })();
