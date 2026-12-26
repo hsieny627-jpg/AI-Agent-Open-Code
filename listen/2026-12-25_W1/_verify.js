@@ -153,7 +153,7 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
   };
   /* 光之路上的新玩法（run.js、run2.js…）：每一種都從頭玩到降落。RUN=race,gear 只量這幾種；左右翻面、年級輪流 */
   if (ON('run')) for (const i of VL) {
-    const RL = (process.env.RUN || 'race,gear,herd,ball,drg,beat,maze,shadow,hunt,chase/levi,chase/dragon/ride,chase/dragon/boom,roam').split(','); let k = 0;
+    const RL = (process.env.RUN || 'race,gear,herd,ball,drg,beat,maze,shadow,hunt,chase/levi,chase/dragon/ride,chase/dragon/boom,roam/sea,roam/mead,roam/nite,roam/city').split(','); let k = 0;
     const seen = o => o.ev(() => { G.e.camUp(1 / 60, 0); const q = G.e.scr(new THREE.Vector3(G.p.x, G.p.y + .8, G.p.z || 0), 0), e = G.e, i = (e.R.info.autoReset = false, e.R.info.reset(), G.draw(.016), [e.R.info.render.calls, e.R.info.render.triangles]); e.R.info.autoReset = true; return { x: q.x / e.W, y: q.y / e.H, c: i[0], t: i[1], sh: e.C.sh, cam: [e.C.p.x - G.sky.bx, e.C.p.y, e.C.p.z] }; });
     for (const M0 of RL) {
       const [M, X1, X2] = M0.split('/'), FX = X1 ? ',chb:' + X1 + (X2 ? ',che:' + X2 : '') : '';   /* chase/dragon/boom ＝ 指定哪一隻怪獸、哪一種結尾 */
