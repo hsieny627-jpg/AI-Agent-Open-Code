@@ -142,7 +142,7 @@ module.exports = {
   15: { ti: '寵物的五個需要', ng: ['take good care of you', 128],
     use: [{ ic: '📚', zh: '美國小說《Little Men》，1871 年', q: 'Mother Bhaer will take good care of you', qz: '巴爾 媽媽 會 好好 照顧 你', src: ['Project Gutenberg《Little Men》', 'https://www.gutenberg.org/ebooks/2788'] }],
     st: [
-      { bg: P('park'), c: { t: 'steps', x: 'five', no: 1, a: [['🏠', '住的地方'], ['🥣', '食物'], ['🎾', '能跑能玩'], ['🐾', '同伴'], ['🩺', '不受傷不生病']] }, zh: ['英國（英格蘭和威爾斯）的法律寫著：', '寵物有五個需要'], src: LAW },
+      { bg: P('park'), c: { t: 'steps', x: 'five', no: 1, a: [['🏠', '住的地方'], ['🥣', '食物'], ['🎾', '能跑能玩'], ['🐾', '同伴'], ['🩺', '不痛不生病']] }, zh: ['英國（英格蘭和威爾斯）的法律寫著：', '寵物有五個需要'], src: LAW },
       { bg: P('ahosp'), zh: ['牠生病了，要帶牠去看醫生', '不可以讓牠一直痛'], fx: 'heart', src: LAW },
       { bg: G('kit'), fg: [['dog_p6', .5, .9, 'jump']], fx: 'paw', zh: ['每天餵飯、換水、散步', '就是「好好照顧」'], me: 1 }],
     deep: ['愛，要做出來', '每天的小事，就是「我愛你」'],
@@ -201,7 +201,7 @@ module.exports = {
     st: [
       { bg: GRIER, real: 1, f: [.42, .4, 1.02, 1.16], zh: ['他是 Rosey Grier', '美國的美式足球大明星'], src: FREE },
       { bg: P('stage'), c: { t: 'disc', y: 1972, q: 'It’s All Right to Cry', w: '哭，沒有關係' }, zh: ['1972 年，他為孩子唱了一首歌', '告訴大家：哭，沒有關係'], src: FREE },
-      { bg: GRIER, real: 1, f: [.42, .4, 1.16, 1.03], c: { t: 'steps', no: 1, a: [['📺', '1974 年上電視'], ['🏆', '得到艾美獎', 'hi']] }, zh: ['這張唱片後來拍成電視節目', '還得到艾美獎'], src: FREE }],
+      { bg: G('liv'), c: { t: 'steps', no: 1, a: [['📺', '1974 年上電視'], ['🏆', '得到艾美獎', 'hi']] }, zh: ['這張唱片後來拍成電視節目', '還得到艾美獎'], src: FREE }],
     deep: ['會哭，不是不勇敢', '哭一哭，心會輕一點'],
     when: [['🐶', '對 @P', '牠想念家人的時候'], ['👫', '對朋友', '他的寵物生病了'], ['🪞', '對自己', '忍了很久的時候']] },
   23: { ti: '作文上的一張紙條', ng: ['I believe in you', 191],

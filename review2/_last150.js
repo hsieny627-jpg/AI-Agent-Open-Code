@@ -42,7 +42,7 @@
     try { var p = AU.play(); if (p && p.catch) p.catch(function () { setTimeout(end, ms(600)); }); } catch (e) { end(); } }
   function saySen(k, els, cb) { stopSay(); playF('last/au/l' + k + '.mp3', Q.U['l' + k] || 1.6, els, cb); }
   function sayFront(els, cb) { var n = 'g_' + ST.ch.pet.replace(/ /g, '_'); playF('last/au/' + n + '.mp3', Q.U[n] || 1.4, els, cb); }
-  function wordUrl(w) { var k = w.replace(/[^A-Za-z’'-]/g, '').toLowerCase(), a = k.replace(/’/g, "'"), b = k.replace(/'/g, '’'); if (Q.WD[b]) return ['last/wd/' + Q.WD[b][0], Q.WD[b][1]]; var S = window.WPSND, f = S && S.W && (S.W[a] || S.W[b]); return f ? ['../' + S.D[f[0]] + (/\/$/.test(S.D[f[0]]) ? '' : '/') + f[1], 1] : null; }
+  function wordUrl(w) { var k = w.replace(/[^A-Za-z’'-]/g, '').toLowerCase(), a = k.replace(/’/g, "'"), b = k.replace(/'/g, '’'); if (Q.WD[b]) return ['last/wd/' + Q.WD[b][0] + '.mp3', Q.WD[b][1]]; var S = window.WPSND, f = S && S.W && (S.W[a] || S.W[b]); return f ? ['../' + S.D[f[0]] + (/\/$/.test(S.D[f[0]]) ? '' : '/') + f[1] + '.mp3', 1] : null; }
   /* 自己打的句子：沒有整句的錄音 ➜ 一個字一個字唸 */
   function sayWords(els, cb) { var i = 0, my = SEQ; (function nx() { if (my !== SEQ) return; if (i >= els.length) { if (cb) cb(); return; } var u = els[i++], f = wordUrl(u.textContent); if (!f) { nx(); return; } playF(f[0], f[1], [u], function () { setTimeout(nx, ms(90)); }); })(); }
   function sayFull(o, box, cb) { stopSay(); var U = $$('.lsw u', box), nF = frontEn().trim().split(' ').length, A = U.slice(0, nF), B = U.slice(nF), my = SEQ;
@@ -135,7 +135,7 @@
   var _rs = window.recShow; window.recShow = function (s) { var r = _rs.apply(this, arguments), b = document.querySelector('#rres .big.b3'); if (b && /📸/.test(b.textContent) && todo() >= 0) b.textContent = '💛 最後一句：對 ' + petName() + ' 說的話 ➜'; return r; };
   addEventListener('pagehide', function () { KEEP = 0; });
   function clean(i) { arr2(); var o = ST.ls[i]; return !o ? null : o.t ? { t: String(o.t).slice(0, 120), z: ownUnits(String(o.t).slice(0, 120)).map(function (u) { return u[1]; }), ok: o.ok ? 1 : 0 } : { k: o.k }; }
-  window.LS150 = { of: function (i) { var o = clean(i); if (o) { o.en = fullEn(o); o.rec = ST.lr[i] ? 1 : 0; } return o; }, work: function () { var m = {}, n = 0; ST.ids.forEach(function (id, i) { var o = clean(i); if (o && okId(id)) { m[id] = o; n = 1; } }); return n ? m : null; },
+  window.LS150 = { pairs: function (i) { var o = clean(i); return o ? wOf(o).map(function (u) { return [u[0], u[1] || '']; }) : null; }, of: function (i) { var o = clean(i); if (o) { o.en = fullEn(o); o.rec = ST.lr[i] ? 1 : 0; } return o; }, work: function () { var m = {}, n = 0; ST.ids.forEach(function (id, i) { var o = clean(i); if (o && okId(id)) { m[id] = o; n = 1; } }); return n ? m : null; },
     left: function (o) { var n = o.mode === 2 ? 2 : 1, L = o.lr || []; for (var i = 0; i < n; i++) if (!L[i]) return 1; return 0; }, pick: pick, todo: todo, en: fullEn, zh: fullZh, units: units, all: ALL };
   /* 📜 寫短文以前的規則：多一條 */
   try { RULES.R.story.splice(3, 0, ['💛', '最後一句：<b>對寵物說心裡的話</b>', '點一句 ➜ 錄音（不用打字、不打分數）']); } catch (e) {}

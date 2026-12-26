@@ -13,7 +13,7 @@ module.exports = function (pets) {
     if (!s.use || !s.use.length || !s.use.every(ok)) E.push('第 ' + x.k + ' 句：沒有出處網址');
     if (!s.st.every(q => q.me || ok(q))) E.push('第 ' + x.k + ' 句：故事有一幕沒有出處網址');
     if (s.st.length < 3 || s.st.length > 4 || !s.st.some(q => !q.me)) E.push('第 ' + x.k + ' 句：故事要 3～4 幕');
-    s.st.forEach((q, i) => { if (q.bg && !fs.existsSync(path.join(__dirname, q.bg[0]))) E.push('第 ' + x.k + ' 句第 ' + (i + 1) + ' 幕：沒有照片 ' + q.bg[0]); (q.fg || []).forEach(f => { if (!fs.existsSync(path.join(__dirname, 'cut', f[0] + '.webp'))) E.push('第 ' + x.k + ' 句第 ' + (i + 1) + ' 幕：沒有剪好的 ' + f[0]); }); if (q.zh.length > 2 || q.zh.some(t => t.length > 24)) E.push('第 ' + x.k + ' 句第 ' + (i + 1) + ' 幕：字太長'); });
+    s.st.forEach((q, i) => { if (q.bg && !fs.existsSync(path.join(__dirname, q.bg[0]))) E.push('第 ' + x.k + ' 句第 ' + (i + 1) + ' 幕：沒有照片 ' + q.bg[0]); (q.fg || []).forEach(f => { if (!fs.existsSync(path.join(__dirname, 'cut', f[0] + '.webp'))) E.push('第 ' + x.k + ' 句第 ' + (i + 1) + ' 幕：沒有剪好的 ' + f[0]); }); if (q.zh.length > 2 || q.zh.some(t => t.replace(/[\x20-\x7e]/g, '').length + t.replace(/[^\x20-\x7e]/g, '').length * .55 > 24)) E.push('第 ' + x.k + ' 句第 ' + (i + 1) + ' 幕：字太長'); });
     if (!s.deep || s.deep.length !== 2 || !s.when || s.when.length !== 3) E.push('第 ' + x.k + ' 句：意思或什麼時候說 沒寫完');
     if (!s.ng || !(s.ng[1] > 0)) E.push('第 ' + x.k + ' 句：沒有書裡的次數');
   });
