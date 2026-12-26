@@ -27,7 +27,7 @@
 | 網頁 | 做什麼 | 主要的檔 |
 |---|---|---|
 | `listen/2026-12-25_W1/` | World One 冒險（一人一台）| `play.js`＋下面的表 |
-| `listen/2026-12-26_FT/` | 個人打怪獸（格鬥）：5 句一局、8 種對手（lord2 mecha bld eye tnk wolf rex bull）| `duel.js moves.js super.js foes.js foe2d.js beast.js stage.js bout.js power.js` |
+| `listen/2026-12-26_FT/` | 個人打怪獸（格鬥）：5 句一局、9 種對手（lord2 mecha bld eye tnk wolf rex bull dragon）| `duel.js moves.js super.js foes.js foe2d.js beast.js stage.js bout.js power.js` |
 | `listen/2026-12-26_RAID/` | 全班一起打怪獸。`index.html` ＝ 老師試玩（左邊大螢幕、右邊 1 號的平板）、`big.html` ＝ 教室大螢幕、`pad.html` ＝ 學生平板 | `raidcore.js raid.js raidshow.js raidmoves.js raiddrg.js raidhow.js raidlink.js raidpad.js crowd.js` |
 
 ## 全班一起打怪獸（預覽，老師說「同意」才接 `live/`）
@@ -43,10 +43,12 @@
 | 檔 | 做什麼 |
 |---|---|
 | `deck.js` | 抽籤袋 `W.bag W.peek`；網址 `?fix=名字:東西` 可以固定 |
-| `gen.js` | 每一次的路都不同：`W.GP[地方]`、六種排法；橋的敵人 `c.bk = W.bkPick()`（抽籤 `bk`：石巨神、機械魔狼、暴龍、蠻牛）|
-| `run.js run2.js run3.js run4.js` | **奇幻地方的 9 種新玩法**（2026-12-26，老師訊息 62、64、66）：`race` 跟機械魔狼賽跑、`gear` 時鐘巨輪從後面滾來、`herd` 獸群狂奔、`ball` 變成光球、`drg` 光龍載著走、`beat` 1‧2‧3 節拍方塊、`maze` 頭頂迷宮、`shadow` 影子世界、`hunt` 聽英文找星星。怎麼加新的看下面「奇幻地方加新玩法」 |
+| `gen.js` | 每一次的路都不同：`W.GP[地方]`、六種排法；橋的敵人 `c.bk = W.bkPick()`（抽籤 `bk`：石巨神、機械魔狼、暴龍、蠻牛、機械飛龍）|
+| `run.js run2.js run3.js run4.js` | **奇幻地方的新玩法**（2026-12-26，老師訊息 62、64、66）：`race` 跟機械魔狼賽跑、`gear` 時鐘巨輪從後面滾來、`herd` 獸群狂奔、`ball` 變成光球、`drg` 光龍載著走、`beat` 1‧2‧3 節拍方塊、`maze` 頭頂迷宮、`shadow` 影子世界、`hunt` 聽英文找星星。怎麼加新的看下面「奇幻地方加新玩法」 |
+| `run5.js` | 新玩法 `chase` 大怪獸從後面追（老師訊息 64）：深海龍（畫是海底一定是牠）或機械飛龍。按住拖主角逃 ➜ 躲開咬 ＋3、砍碎石柱 ＋2、被碰到只翻一圈（不扣血）➜ 兩題 ➜ 結尾 `ride`（FRIENDS! 變朋友騎上去）或 `boom`（打爆，只有飛龍）。`?fix=sm:chase,sp:sea`、`sm:chase,sp:volc,chb:dragon,che:boom` |
+| `ride3.js` | 時光大砲 `W.RD.shot`（老師訊息 64）：時光大門變成老師的星空大砲 ➜ THREE! TWO! ONE! FIRE! BOOM! ➜ 主角變成彗星飛到下一個地方，天上也坐著彗星飛，降落像流星。抽籤 `shv`：`up` 往上、`far` 往遠方（地宮只有 up）；`shf` 兩種彗星。`?fix=ride:shot,shv:far` |
 | `treasure.js` | 出發以前選一樣寶物（8 種能力，圖 `tr/` ＝ 老師畫的，切圖程式 `tools/tre_up.py tools/tre_cut.py`）；連續答對 ➜ GOOD! GREAT! SUPER! WONDERFUL! 疊上去（點錯從頭來，天上只算不演）。`?tr=0` 不選、`?tr=star,egg,lamp` 指定三樣、`?trl=star` 神燈一定出這一樣；`man=1`（量測、拍照）預設不選。**一定要最後載入** |
-| `beast.js`、`bosses.js` | 老師的機械魔狼、暴龍、蠻牛（側面圖切成零件會動）；`W.beastPose W.beastDraw W.beastC`；橋上的怪獸 `W.BK.wolf…`、擂台對手 `W.FOE.wolf…` |
+| `beast.js`、`bosses.js` | 老師的機械魔狼、暴龍、蠻牛、機械飛龍、深海龍（側面圖切成零件會動）；`W.beastPose W.beastDraw W.beastC(e,名字,{hi:'大圖檔名'})`；橋上的怪獸 `W.BK.wolf…dragon`、擂台對手 `W.FOE.wolf…dragon`。深海龍的身體是一條長帶子切成 44 段（`crowd.js` `strip()`，資料裡有 `wv`），只在追逐玩法出現 |
 | `wa/`、`rm/` | 新玩法的英文語音（READY? GO! GREAT!、數字、房間句子、寶物名字）；房間照片（從 `g4sent/ph/` 切的）|
 | `wonder.js`、`life.js`、`mech.js`、`mount.js`、`gun.js` | 突然出現的驚奇 `W.SUP[名字] = [大字, 幾秒, 開始, 每一格, 結束]`；`?sup=名字` 直接看。變身機甲、騎夥伴、星砲 |
 | `vault.js`、`trip.js` | 點錯 ➜ 地宮（冷色）➜ 答對 ➜ 交通工具 ➜ 時光隧道 ➜ 下一個地方 |
@@ -73,6 +75,11 @@
 - `W.spr` 在 World One 要自己每一格叫 `W.sprUp(g.e, dt)`。左右翻面（座標乘 －1）的材質一定要 `side: T.DoubleSide`，不然會看到背面（背景變灰就是這樣來的，2026-12-26 修好）。
 - 影子世界：`W.sh.w1Sd ＝ [圈的中心 x, y（像素，左下角 0）, 半徑（0 ＝ 沒開）, 圈外多黑]`、`w1Se ＝ [影子顏色, 圈裡多黑]`；在影子裡要照樣發光的東西 ➜ `W.toon／W.propMat` 加 `ns: 1`；離開一定要關掉（`z.stopSh()`）。
 - 晚上整個畫面變暗：會自己發光的東西要乘回去（`treasure.js` 的 `nightK`）。
+- 🔒 **聲音唸完才會往下走的地方，一律用 `W.sayT(網址, 做什麼, 秒)`，不可以用 `W.say`**：`W.say` 被別的聲音打斷，「唸完了」的通知就不見。教訓（2026-12-26）：地宮的寶箱變身機甲，SUPER ROBOT 的聲音插進來 ➜ 學生卡在地宮出不去。只有「聽兩次才解鎖」（`end.js`）故意用 `W.say`。
+- 字的位置 `P.labels`：互相推開到沒有疊為止；每個字決定住在左上角星幣的旁邊或下面就不換邊（不然會突然跳）。改了要跑壓力測試（亂排 2,000 次，疊到 0 次、每一格最多動 3 個像素）。
+- `W.Puppet` 的角度（怪獸面向左）：正 ＝ 順時針（頭 ＋ ＝ 往上仰、翅膀 － ＝ 往上舉、下巴 － ＝ 張開）。
+- 擂台怪獸反擊把主角打飛：一定先 `D.hit({…}, 2.2, {to:A, re:'la', kb:0})` 再 `A.fly(…)`，不然主角停在半空中，整場卡住；最後一定要叫 `done`。
+- 主角飛著不要殘影、刀尖不要拉線 ➜ 每一格 `h.noG = 2; h.tr.cut()`。
 - `W.wd(字)` 用 `<i>` 標不發音的灰色字母 ➜ 自己的 CSS 不可以把 `i` 拿來當中文（用 `<em>`）。
 - 上限：一個畫面最多畫 150 次；環境 38 萬個三角形，變身、騎夥伴、出招那一瞬間 48 萬。
 - iOS 14 看得懂的寫法：不用 `?. ?? ||= .at()`、lookbehind、`inset`、`aspect-ratio`、`:has()`、`backdrop-filter`、emoji 14 以後的字。
@@ -128,13 +135,13 @@
 | **p58 p60 寶物** | 出發前選寶物 `tr/`（p51 p53 p54 是同樣八種、沒有發光的樣子，還沒用）|
 | p49 戰機、p50 步槍＋大砲 | 還沒用 |
 
-反派資料夾：`lord2` 黑甲霸主、`titan` 石巨神、`wolf rex bull` 機械動物、`mech` 大招圖 ＝ 用了；`lord1 lord3 mage dragon levi ship minion arms` ＝ 還沒做。
+反派資料夾：`lord2` 黑甲霸主、`titan` 石巨神、`wolf rex bull` 機械動物、`mech` 大招圖 ＝ 用了；`dragon levi` 也用了（12/26：打怪獸、橋上、追逐玩法）；`lord1 lord3 mage ship minion arms` ＝ 還沒做。
 
 ## 量測
 | 網頁 | 指令（`VP=0～3` ＝ 四種螢幕；`ONLY=` 一次跑幾項，三個同時跑約 1 分鐘）|
 |---|---|
-| World One | `node listen/2026-12-25_W1/_verify.js`；`ONLY=touch,sky,run,tre,ride,life,mech,pet,name,how,up,end,gen,bot`；`RUN=race,hunt` 只量這幾種新玩法、`NOW=1` 不量點錯；`BK=wolf` 指定橋上的怪獸；`tre` ＝ 選寶物＋連續答對 |
-| 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,name,power,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull` 選一個對手 |
+| World One | `node listen/2026-12-25_W1/_verify.js`；`ONLY=touch,sky,run,shot,tre,ride,life,mech,pet,name,how,up,end,gen,bot`；`RUN=race,hunt,chase/dragon/boom` 只量這幾種新玩法、`NOW=1` 不量點錯；`BK=wolf` 指定橋上的怪獸；`shot` ＝ 時光大砲；`tre` ＝ 選寶物＋連續答對 |
+| 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,name,power,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull,dragon` 選一個對手 |
 | 全班打怪獸 | `node listen/2026-12-26_RAID/_verify.js`；`ONLY=code,core,how,big,play,long,pad,flow,try` |
 | 環境 | `node world1/tools/verify_env.js` |
 拍照、拍影片的小工具在每個網頁的 `_tools/`（`rs.js` 大螢幕、`pad.js` 平板、`try.js` 試玩頁、`shot2.js` 個人、`wo.js` World One、`film.js` 影片）。

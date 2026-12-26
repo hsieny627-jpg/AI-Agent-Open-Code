@@ -1,4 +1,4 @@
-# 三種機器人切成會動的零件（工作資料夾 W1S、專案資料夾 W1R 用環境變數給）
+# 三種機器人、機械動物切成會動的零件（工作資料夾 W1S、專案資料夾 W1R、模型 W1ENV 用環境變數給）
 import os
 # 三隻機器人 ➜ 一片一片的零件（有轉軸）＋後面被擋住的地方補好 ➜ 一張圖＋位置表。座標 ＝ 切圖座標（eye 740×640、bld 690×770、tnk 760×740），都是向左的側面
 import sys, os, json, numpy as np, cv2
@@ -40,7 +40,12 @@ BOT = {
   ['an', '(258,420)(270,360)(330,350)(420,345)(470,330)(540,335)(556,390)(520,440)(450,490)(330,530)(262,520)', (490, 370), 'bd']])}
 def feather(m, r=1.2): return cv2.GaussianBlur(m.astype(np.float32), (0, 0), r)
 def run(k):
-    a = cv2.imread(S + k + '.png'); h, w = a.shape[:2]; q = BOT[k]; al = cut1.matte(a, q['seeds']); img = a[..., ::-1].astype(np.float32) / 255
+    a = cv2.imread(S + k + '.png'); h, w = a.shape[:2]; q = BOT[k]; al = cut1.matte(a, q['seeds']);
+    for bx in q.get('wb', ()):  # 這幾塊裡面很亮、沒有顏色的 ＝ 背景（鹿角中間）
+        x0, y0, x1, y1 = bx; z = a[y0:y1, x0:x1].astype(np.int32); al[y0:y1, x0:x1] = np.where((z.min(2) > 176) & (z.max(2) - z.min(2) < 22), 0, al[y0:y1, x0:x1])
+    if q.get('red'):  # 淺紅色的光刃：跟灰底很像 ➜ 用「有多紅」來分
+        rd = a[..., 2].astype(np.int32) - np.maximum(a[..., 1], a[..., 0]).astype(np.int32); al = np.where(rd > 22, 1, al).astype(np.uint8); g = (np.abs(a.astype(np.int32) - a[4, 4].astype(np.int32)).max(2) < 16) & (rd < 9); al = np.where(g, 0, al).astype(np.uint8); al = cv2.medianBlur(cv2.medianBlur(al * 255, 5), 5) // 255; n9, l9, s9, _ = cv2.connectedComponentsWithStats(al); al = np.isin(l9, [i for i in range(1, n9) if s9[i, 4] > 400]).astype(np.uint8)
+    img = a[..., ::-1].astype(np.float32) / 255
     # 邊邊一格白光去掉：最外面 2 格的顏色用裡面的
     inn = cv2.erode(al, np.ones((5, 5), np.uint8)); L = cv2.inpaint(a, (inn == 0).astype(np.uint8), 4, cv2.INPAINT_TELEA) if False else a
     dist, lab = cv2.distanceTransformWithLabels((inn == 0).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); ys, xs = np.nonzero(inn); idx = np.zeros(lab.max() + 1, np.int64); idx[lab[ys, xs]] = ys * w + xs; col = img.reshape(-1, 3)[idx[lab]]; out = np.where((inn == 0)[..., None], col, img)
@@ -62,10 +67,13 @@ def run(k):
         front = (OW > i) & (al > 0); grow = 34 if i != bi else 400; near = cv2.dilate(own.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * min(grow, 60) + 1,) * 2)) > 0
         if i == bi: hole = front & (M[bi] > 0)
         else:
-            c = np.zeros((h, w), np.uint8); cv2.circle(c, tuple(int(v) for v in p[2]), 40 if k != 'eye' else 46, 1, -1); hole = front & near & (c > 0)
-        if p[0] in ('bd', 'tr', 'hd'): w2 = own & wh; own = own & ~w2; hole = hole | w2
+            c = np.zeros((h, w), np.uint8); cv2.circle(c, tuple(int(v) for v in p[2]), 40 if k != 'eye' else 46, 1, -1)
+            if p[0] in q.get('ng', ()): c[:] = 0
+            for ex in q.get('ex', {}).get(p[0], ()): cv2.circle(c, ex[:2], ex[2], 1, -1)
+            hole = front & near & (c > 0)
+        if p[0] in ('bd', 'tr', 'hd') and not q.get('nowh'): w2 = own & wh; own = own & ~w2; hole = hole | w2
         if hole.sum() > 40:
-            full |= hole; ys, xs = np.nonzero(full); x0, x1, y0, y1 = max(0, xs.min() - 30), min(w, xs.max() + 31), max(0, ys.min() - 30), min(h, ys.max() + 31); msk = cv2.dilate((~own & (hole | front | wh)).astype(np.uint8), np.ones((3, 3), np.uint8))[y0:y1, x0:x1]; f = lama(x[y0:y1, x0:x1], msk); x[y0:y1, x0:x1] = np.where(msk[..., None] > 0, f, x[y0:y1, x0:x1])
+            full |= hole; ys, xs = np.nonzero(full); x0, x1, y0, y1 = max(0, xs.min() - 30), min(w, xs.max() + 31), max(0, ys.min() - 30), min(h, ys.max() + 31); msk = cv2.dilate((~own & (hole | front | wh)).astype(np.uint8), np.ones((q.get('dil', 3),) * 2, np.uint8))[y0:y1, x0:x1]; f = lama(x[y0:y1, x0:x1], msk); x[y0:y1, x0:x1] = np.where(msk[..., None] > 0, f, x[y0:y1, x0:x1])
         ed = cv2.erode(full.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; d2, lb2 = cv2.distanceTransformWithLabels((~ed).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); ys, xs = np.nonzero(ed); idx = np.zeros(lb2.max() + 1, np.int64); idx[lb2[ys, xs]] = ys * w + xs; x = np.where((~ed)[..., None], x.reshape(-1, 3)[idx[lb2]], x)
         fa = np.clip(cv2.GaussianBlur(full.astype(np.float32), (0, 0), 1.0) * 1.7 - .45, 0, 1); ys, xs = np.nonzero(fa > .02); x0, x1, y0, y1 = xs.min() - 3, xs.max() + 4, ys.min() - 3, ys.max() + 4; X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
         res[p[0]] = dict(im=np.dstack([x, fa])[Y0:Y1, X0:X1], x=int(X0), y=int(Y0), pv=p[2], up=p[3], z=i); print(k, p[0], (X1 - X0, Y1 - Y0), int(hole.sum()))
