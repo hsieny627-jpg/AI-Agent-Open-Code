@@ -21,7 +21,9 @@
 | 57、59、61、62 | 大招用最簡單的英文名字，先看動畫教意思，再出題；中文照老師定的（詞和詞空一格，表在 `nm.js` `W.NM`）；英文字在上 ➜ 正下方 ＝ 遊戲裡的圖 ➜ 圖的右邊 ＝ 中文；美式發音稍微慢 |
 | 60、63 | 開任務以前老師先選〔個人打怪〕或〔全班一起打怪〕；兩種都要一看就懂，開始以前先看秒懂動畫，一幕只講一件事 |
 | 62、64、66 | World One 照老師給的影片升級：12 種新玩法＋6 個點子（清單檔一之三十八） |
-| 67 | **不發音的字母 ＝ 灰色**（`_gy.js` 的 `mask(字)`；例 sword 的 w）|
+| 67、68 | **不發音的字母 ＝ 灰色**（`_gy.js` 的 `mask(字)`；例 sword 的 w）：**只有秒懂動畫、題目、選項**；遊戲進行中的大字用原本的顏色 |
+| 68 | 大字：上面英文、每個英文字正下方小小的中文，不可以太大、不可以破壞畫面；WOW! 下面不寫中文；提示一律寫「**正確 ＋ 快**」（不寫「點得快」）；手指圖示小一點 |
+| 68、69 | **戰士位階＋⚡ 用完不能動＋開始以前的規則動畫**：看下面「戰士位階」那一節 |
 
 ## 三個網頁
 | 網頁 | 做什麼 | 主要的檔 |
@@ -58,6 +60,8 @@
 | `ride.js ride2.js` | 21 種交通工具 `W.RD` |
 | `quest.js`、`ult.js ult2.js`、`gear.js`、`fx.js`、`pet.js` | 打石巨神、五種大招、六把武器＋翅膀＋寶箱、特效圖、四隻夥伴 |
 | `nm.js`、`energy.js`、`wname.js`、`power.js` | 大招的英文名字和題目、⚡ 能量、接進 World One、接進打怪獸 |
+| `tt.js` | 遊戲畫面裡的英文大字 `W.TT(英文,{c 顏色, h 幾個 u 高, zh 每個字的中文, ln:1})`；加新的大字一定先在 `W.TTD` 寫每個字的中文（`ONLY=tt` 會抓漏寫的）；中文 `'小心*2'` ＝ 兩個英文字合起來一個意思 |
+| `rank.js`、`rankft.js`、`tire.js`、`rules.js` | 戰士位階、打怪獸的位階、World One ⚡ 用完不能動、開始以前的規則動畫（看下面「戰士位階」）|
 | `end.js`、`how.js` | 錯題分析 `W.cert(g)`、怎麼玩的動畫 |
 | `duel.js` | 擂台引擎：`new W.Duel(host,o)`；`next ➜ pickQ ➜ ask ➜ tap ➜ act ➜ ult/ko ➜ win`；對手 `W.FOE[代號].mk(D)`；動作 `W.FMV`、`ft/mf.bin` |
 | `foe2d.js` | 老師的三種機器人（切成會動的零件）當擂台對手；`W.DB` ＝ 發條巨龍 |
@@ -119,6 +123,29 @@
 | 圖片放大 | Real-ESRGAN（BSD-3）|
 | 石頭、草的照片材質 | Poly Haven（CC0）|
 
+## 戰士位階、⚡ 用完、規則動畫（2026-12-27，老師訊息 68、69、72；**老師還沒說「同意」**）
+老師原話：「答題正確且速度越快 ＝ 能量越高 ＝ 戰士等級越高 ＝ 招式和武器越強大」「如果學生完全沒有能量，就無法移動，也沒有任何能力，這個時候最容易受到攻擊」「遊戲開始之前，請用秒懂動畫事先告訴學生……以示公平、公正、公開」「勳章亮度必須微亮且柔和，嚴禁刺眼」。
+
+🔒 **規則只有一份，三個遊戲都一樣**（改了數字，`world1/tools/verify_rules.js` 會抓到動畫和遊戲不一樣）：
+| 規則 | 數字 | 寫在哪裡 |
+|---|---|---|
+| 點對一個字 ➜ ⚡ | 快 ＋30、普通 ＋20、慢 ＋10；點錯 －10 | `energy.js` `W.EN` |
+| 多快算快 | 每一題第一個字 6 秒內 ＝ 快、11 秒內 ＝ 普通；其他的字 3 秒、6 秒。**大招的名字題也一樣** | `energy.js`、`nm.js`、`wname.js`、`power.js` |
+| ⚡ 滿 100 ➜ 大招 | 用掉一半，剩 50 | `wname.js`、`power.js` |
+| 成績 ＝ 名次 ＝ 位階 | 看「一共得到的 ⚡」`D.pt`；走路、放大招都不會扣 | `rank.js` |
+| 7 階 | 0 見習戰士、100 銀刃劍士、200 精銳戰士、400 星際戰士、600 獅心統帥、800 蒼穹劍聖、1000 戰神 | `rank.js` `L` |
+| 每一階多什麼 | 基本劍招 ➜ 連砍三刀 ➜ 六把神兵 ➜ 翅膀 ➜ 神獸夥伴 ➜ 變身機甲、星砲 ➜ 神環＋最大的大招 | `rank.js` `RK.can`、`rankft.js` `MV UV` |
+| ⚡ 用完（World One）| 跑 1 秒 －5、跳一次 －3；0 ➜ 主角蹲下、不能走不能打，三隻機械怪慢慢圍過來，馬上出一句充電題；18 秒沒有答對一個字 ➜ 被撲一下、扣一格血；排好 ➜ 站起來，怪獸全部打倒。想答案、天上、地宮、坐交通工具、騎夥伴、變身的時候不扣 | `tire.js` `W.TIRE` |
+| ⚡ 用完（打怪獸）| 想答案的時候每秒 －1；0 ➜ 跪下，12 秒後怪獸打過來、扣一格血；答對一個字 ➜ 馬上站起來。怪獸在空中（時間停住）、名字題、出招的時候不扣 | `rankft.js` `W.FTE` |
+
+- 一局剛開始 ⚡ ＝ 0 ➜ World One 先答一句才能出發（這一次沒有怪獸）；打怪獸第一題多給幾秒。
+- **規則動畫 `rules.js`**：4 幕 ① 正確 ＋ 快 ➜ ⚡ 多 ② 滿 100 ➜ 放大招 ③ 用完 ➜ 不能動 ④ ⚡ 愈多 ➜ 位階愈高；全班打怪獸再多 2 幕（`raidhow.js`）：⑤ 電腦幫你找夥伴、到新的地方換夥伴 ⑥ 幫別人 ＝ 兩個人都加分（分數直接讀 `raidcore.js` 的 `PT`）。第一次一定看完（`localStorage w1_rule`），第二次才有〔跳過〕；都有〔⏸〕〔🔁〕〔🐢〕。網址 `rules=0` 不演規則、`how=0` 怎麼玩和規則都不演。
+- **位階頁** `RK.open(D)`：按左上角的勳章 ➜ 現在的戰士卡＋四條（正確、快、⚡、連續答對）＋7 階一排。**升階** `RK.promo`：不打斷作答（World One 排好一句以後、打怪獸一隻打完以後）。
+- 圖：勳章 `rk/b0～b6`（老師 49A～49G，`tools/rank/medal.py`）、名字的金屬字 `rk/n0a…n6c`（`tools/rank/name.py 輸出 [甲|乙]`）、戰士卡 `rk/c24_0～c25_6`（`tools/cards/card.js`）、規則動畫的照片 `rk/n_*`（都是遊戲真的畫面）。
+- ❓ 等老師：四個新名字甲／乙（現在用甲）。選乙 ＝ 重跑 `name.py 輸出 乙`、改 `L`、重錄 `wa/rk1 rk3 rk4 rk5`。
+- 量測、拍照（`man=1`）平常不會用完 ⚡、位階當作最高 ➜ 要看位階加 `rk=1` 或 `pt0=數字`，要看「用完不能動」加 `tire=1`。
+- 🔒 **排好一句以後要收句子格子 ➜ `g.slotsOff(s)` 一定要給是哪一題**：語音被別的聲音打斷，「唸完了」會晚幾秒才來；那時候下一題已經開始了，收了 ＝ 下一題的格子不見、點字就出錯（2026-12-27 模擬一整局才抓到）。
+
 ## 奇幻地方加新玩法（照 `run2.js` 的寫法）
 `W.SKYM.名字 = { n, back:1 從背後看, foot:1 腳踏路上（點一下＝跳）, drag:1 手指左右滑, tapAt(g,z,x,y) 點哪裡自己處理（`tapAll:1` ＝ 出題的時候也算）, go(g,z), out(g,z,dt,t,w) 離開時, end(g,z) 收乾淨 }` ➜ 放進去就會自動抽到；`?fix=sm:名字` 固定看。
 1. 流程 `z.ph`：'i' 開場 ➜ 'f' 自由玩幾秒 ➜ 'q' 出題（`W.SKYH.ask(g,z,{…})`，字的位置用 `s.scr`、`s.grid` 或 `s.pos`）➜ 自己的結尾（大字 `W.RN.big(g,'GREAT!')`）➜ `g.skyOut()`。
@@ -156,8 +183,8 @@
 ## 量測
 | 網頁 | 指令（`VP=0～3` ＝ 四種螢幕；`ONLY=` 一次跑幾項，三個同時跑約 1 分鐘）|
 |---|---|
-| World One | `node listen/2026-12-25_W1/_verify.js`；`ONLY=touch,sky,run,shot,tre,ride,life,mech,pet,name,how,up,end,gen,bot`；`RUN=race,hunt,chase/dragon/boom` 只量這幾種新玩法、`NOW=1` 不量點錯；`BK=wolf` 指定橋上的怪獸；`shot` ＝ 時光大砲；`tre` ＝ 選寶物＋連續答對 |
-| 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,name,power,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull,dragon` 選一個對手 |
+| World One | `node listen/2026-12-25_W1/_verify.js`；`ONLY=tt,touch,sky,run,shot,tre,ride,life,mech,pet,name,tire,rank,how,up,end,gen,bot`；`RUN=race,hunt,chase/dragon/boom` 只量這幾種新玩法、`NOW=1` 不量點錯；`BK=wolf` 指定橋上的怪獸；`shot` ＝ 時光大砲；`tre` ＝ 選寶物＋連續答對 |
+| 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,name,power,rank,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull,dragon` 選一個對手 |
 | 全班打怪獸 | `node listen/2026-12-26_RAID/_verify.js`；`ONLY=code,core,how,big,play,long,pad,flow,try` |
 | 環境 | `node world1/tools/verify_env.js` |
 拍照、拍影片的小工具在每個網頁的 `_tools/`（`rs.js` 大螢幕、`pad.js` 平板、`try.js` 試玩頁、`shot2.js` 個人、`wo.js` World One、`film.js` 影片）。
