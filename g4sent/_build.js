@@ -33,7 +33,7 @@ const zqd = p => '你養' + PZ[p] + '嗎？', SQD = p => '你 養 ' + PZ[p] + ' 
 const zsh = (w, p) => WHO[w][1] + '養' + PZ[p] + '。', SPH = (w, p) => WHO[w][1] + ' 養 ' + PZ[p] + '。';
 const nP = (p, k) => PK[(PK.indexOf(p) + k) % 6], nR = (r, k) => RK[(RK.indexOf(r) + k) % 5];
 /* 順序 ＝ 老師 2026-12-26 訊息 51 指定 */
-const SEC = ['👑 我、你、他、她配哪一個「是」', '🏠 5 個房間', '✍️ 誰在哪裡', '❓ 問「在哪裡」', '🐶 你養…嗎？', '💬 問和答', '✅ 標點和檢查'];
+const SEC = ['👑 我、你、他、她配哪一個「是」', '🏠 5 個房間', '✍️ 誰在哪裡', '❓ 問「在哪裡」', '🐶 你養…嗎？', '💬 問和答', '✅ 標點和檢查', '🧩 意思完整嗎？in the＋房間'];
 const S = [], sc = o => { S.push(o); return S.length - 1; };
 const C = (k, t) => '<span class="c-' + k + '">' + t + '</span>';
 /* ── 👑 我、你、他、她 ➜ 誰配哪一個「是」➜ 四個縮寫 ── */
@@ -103,6 +103,17 @@ const iQa3 = sc({ id: 'qa3', sec: 5, kind: 'qa', blank: 1, zq: '不，我沒有�
 const iPu = sc({ id: 'pu', sec: 6, kind: 'pun', it: [{ m: '.', n: '句點', r: RH('I', 'dog'), t: '說完了', at: [4] }, { m: '?', n: '問號', r: RA('you'), t: '在問人', at: [3] }, { m: ',', n: '逗號', r: R('Yes, {I} do.', { v: 'm' }), t: 'Yes、No 後面，停一下', at: [1] }, { m: '’', n: '撇號', r: RAC('he'), t: '字母不見了，放在那裡', ap: 1 }],
   toc: '4 個標點', tocE: '.　?　,　’', h: '4 個標點：什麼時候寫？' });
 const iCk = sc({ id: 'ck', sec: 6, kind: 'chk', rows: [RF('She', 'bath'), RA('he'), RD('bird')], toc: '寫完檢查 5 件事', tocE: '✔✔✔✔✔', h: '寫完，自己檢查 5 件事', z: '她 在 浴室。他 在 哪裡？你 養 鳥 嗎？' });
+/* ── 🧩 意思完整嗎？（老師 2026-12-26 訊息 76，放在最後一頁）── 老師的 6 步照原來的順序：bedroom ➜ the bedroom ➜ in the bedroom ➜ I’m ➜ I’m in the bedroom ➜ I’m in the bedroom.
+   預設英文字下面沒有中文，按〔中文〕才有（老師指定）。寫「還不完整」不寫「錯」：回答 Where are you? 只說 In the bedroom. 也可以（電影對白常有）。
+   依據：617 部電影對白 in the＋五個房間 148 次、沒有 the 只有 1 次；一塊一塊學 https://doi.org/10.1002/rev3.3413 ；the 是中文母語的人最容易漏的字 https://doi.org/10.1191/026765800672262975 */
+sc({ id: 'mw', sec: 7, kind: 'whole', toc: '意思完整嗎？一塊一塊接起來', tocE: 'bedroom ➜ I’m in the bedroom.', h: '意思完整嗎？',
+  st: [{ r: R('bedroom'), ok: 0, q: '哪一間？', t: '哪一間臥室？｜➜ 前面要加 [the]（這間）' },
+    { r: R('the bedroom'), ok: 0, q: '裡面？｜外面？', pz: '裡面？', q2: '外面？', t: '在臥室裡面？還是外面？｜➜ 前面要加 [in]', fr: [0, [0, 0]] },
+    { r: R('in the bedroom'), ok: 0, q: '誰？', pz: '誰？', t: '<u class="uv">in the bedroom</u> ＝ 一個組合。｜誰在臥室？ ➜ 前面要加「誰」', fr: [0, [1, 0], [1, 1]], bx: [[0, 2, '']], w: 3200 },
+    { r: R('{I}’m'), ok: 0, q: '在哪裡？', pz: '我在哪裡？', t: '我在哪裡？｜➜ 後面要加「地方」', bx: [[0, 1, 'gd']] },
+    { r: R('{I}’m in the bedroom'), ok: 2, q: '還少句點', pz: '意思完整了！', t: '意思完整了！｜➜ 最後還少一個句點 [.]', fr: [[3, 0], [3, 1], [2, 0], [2, 1], [2, 2]], bx: [[0, 1, 'gd'], [2, 4, '']], bi: 1, w: 3000 },
+    { r: R('{I}’m in the bedroom.'), ok: 1, q: '完整！', pz: '完整的一句！', t: '大寫、’、空一格、句點都有｜➜ 完整的一句！', fr: [[4, 0], [4, 1], [4, 2], [4, 3], [4, 4], 0], bx: [[0, 1, 'gd'], [2, 4, '']], bi: 1 }],
+  end: '<u class="u1">I’m</u> 誰＋是｜<u class="uv">in the bedroom</u> 在哪裡｜<u>.</u> 句點' });
 /* 學生自學版 ＝ 全部的頁（老師 2026-12-26：目次少了號碼 ➜ 兩個版本一樣多、號碼一樣）；要快 ➜〔⏩ 快速複習〕*/
 const STU = S.map((_, i) => i);
 /* ════ 25 題闖關：愈後面，自己寫愈多 ════ */
@@ -193,7 +204,7 @@ RK.forEach(r => { const im = `<image href="ph/${r}.jpg" xlink:href="ph/${r}.jpg"
 const LAB = {}; Object.keys(art).forEach(k => { const m = /^r_(\w+?)_(\w+)$/.exec(k), p = /^p[tq]_(\w+)$/.exec(k); LAB[k] = m && ART.ROOM[m[1]] && ART.WHO[m[2]] ? ART.WHO[m[2]] + ' ' + ART.ROOM[m[1]][0] : p ? ART.PET[p[1]] + ' ' + p[1] : k; });
 SENT.borrow(__dirname, ['g4l34', 'g4l3', 'g3sent', 'g3l34', 'g3l3', 'g3l3/b1', 'g3l3/b2', 'g3l3/b3']);
 const r = L.out({ dir: __dirname, title: '四年級 期末句型：看中文，寫英文', css: (ART.CSS || '') + SENT.css, js: SENT.js, art, artLabel: LAB, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
-  cfg: { id: 'g4sent', set: 'g4gm_se-x25', lset: 'se', inOrder: 1, kn: '✍️ 四年級 期末句型｜25 題闖關', home: '../g4-review/index.html', t1: '✍️ 四年級 期末句型', t2: '看中文，寫英文句子', t3: '他在臥室。➜ He is in the bedroom.', stuMin: 11, qkMin: 5,
+  cfg: { id: 'g4sent', set: 'g4gm_se-x25', lset: 'se', inOrder: 1, kn: '✍️ 四年級 期末句型｜25 題闖關', home: '../g4-review/index.html', t1: '✍️ 四年級 期末句型', t2: '看中文，寫英文句子', t3: '他在臥室。➜ He is in the bedroom.', stuMin: 12, qkMin: 5,
     gameName: '🎧 聽 ➜ 🎤 說 ➜ 📖 讀 ➜ ✍️ 寫，最後看四個成績・第 2 次以後 10 題（錯的先出類似題）', note: '老師依課本第三、四課設計的練習。完整的句子和縮寫的句子都算對。', trail: ['✏️', '🧩', '🎧', '🪄', '✍️', '⭐'] },
   scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
 SENT.finish(__dirname);
