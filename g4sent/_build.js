@@ -69,7 +69,7 @@ sc(bqw('he', { id: 'q1' })); sc(bqw('you', { id: 'q2' })); sc(bqw('mom', { id: '
 const iEq2 = sc({ id: 'eq2', sec: 3, kind: 'eq', be: 1, eqs: [eqO('Where is', 'Where’s'), eqO('do not', 'don’t', [1, 1], [0, 3])], toc: '縮寫：在哪裡是、沒有', tocE: 'Where’s　don’t', h: '縮寫：紅色的字母不見了 ➜ 換成 ’', z: '在哪裡是、沒有', n: 'i 或 o 不見了，那裡放一個 ’' });
 /* 老師 2026-12-26 訊息 51 重點 9：「為何上面是直述句、下面是問句？」➜ 改成跟真的對話一樣：上面問、下面答，一條一條線連下來 */
 sc({ id: 'fw', sec: 3, kind: 'ask', rows: [R(ASK.he[0], { sp: 'A' }), R(`{He} is in the ${RM.bed[0]}.`, { sp: 'B', v: 'm' })],
-  lk: [[2, [0], '回答的時候 [he] 跑到最前面，變大寫 [He]', '#7FC8FF'], [1, [1], '[is] 跟在後面', '#FFFFFF'], [0, [2, 3, 4], '問 [Where]（在哪裡）➜ 回答地方：[in the bedroom]', '#FF9F2E'], [3, [5], '問號 ➜ 變成句點', '#FFE38A']],
+  lk: [[2, [0], '回答的時候 [he] 跑到最前面，變大寫 [He]', '#7FC8FF'], [1, [1], '[is] 跟在後面', '#FFFFFF'], [0, [2, 3, 4], '問 [Where]（在哪裡）➜ 回答地方：[in the bedroom]', '#22C55E'], [3, [5], '問號 ➜ 變成句點', '#FAFF2B']],
   toc: '他在哪裡？➜ 他在臥室。', tocE: 'Where is he? ➜ He is …', h: '先問，再回答', z: '他 在 哪裡？ 他 在 臥室。', n: '問 Where ➜ 回答地方；問句寫問號，回答寫句點' });
 /* ── 🐶 你養…嗎？── */
 const iPt = sc({ id: 'pt', sec: 4, kind: 'cards', cols: 3, colp: 2, it: PK.map(p => ({ p: 'pt_' + p, r: R('a ' + p) })), sm: 1, toc: '6 種寵物', tocE: 'a cat　a dog　a bird…', h: '6 種寵物：前面都有 a', z: '一隻 貓、一隻 狗、一隻 鳥、一條 魚、一隻 兔子、一隻 烏龜' });
