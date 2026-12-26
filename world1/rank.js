@@ -173,21 +173,21 @@
 
   function open(D, o) {
     var e = D.e, h = hero(D), u = D.ui; if (D._rk || !h || !h.rig || D._menu || D._how || D._pz || (D.hold && !D._rk) || D.pause || D._end || D._cg) return null; css(); o = o || {}; W.hush(); if (D.relax) D.relax();
-    var g1 = !!D.hero, st0 = h.st, w0 = {}, s0 = snap(e), pos = [h.x, h.y, h.z, h.yaw, h.pit, h.roll, h.look, h.fl, h.big, h.sq, h.ckOn, h.swF, h.wgF, h.lx, h.air, h.root.visible], k, wk0 = h.wk, fk0 = h.fk, rk0 = h.rkN, me = { t: 0, i: -1, X: h.x, Y: h.y }, cur = D.rkI || 0, bd = drop(e), sk = [], pet = null, clk = null, big = null; for (k in h.w) w0[k] = h.w[k];
+    var g1 = !!D.hero, st0 = h.st, w0 = {}, s0 = snap(e), pos = [h.x, h.y, h.z, h.yaw, h.pit, h.roll, h.look, h.fl, h.big, h.sq, h.ckOn, h.swF, h.wgF, h.lx, h.air, h.root.visible], k, wk0 = h.wk, fk0 = h.fk, rk0 = h.rkN, me = { t: 0, i: -1, X: h.x, Y: h.y }, cur = D.rkI || 0, bd = drop(e), sk = [], pet = null, SD = null; for (k in h.w) w0[k] = h.w[k];
     if (g1) D.hold = 1; else { D.pause = 1; } D.last = 0; D._rk = me;
     e.S.children.forEach(function (q) { if (!q.isLight && q !== h.root && q !== bd.o && q.type !== 'Object3D') q.visible = false; }); if (D.bdy) D.bdy.visible = false;
     if (B) { B.ring = B.zc = B.tw = B.side = B.drop = B.wa = 0; B.px = h.x; B.py = h.y; if (W.bendUp) W.bendUp(); }
-    S.uGy.value = 0; e.pp.ex = 1; e.pp.sat = 1.04; e.pp.con = 1.03; e.pp.vig = 0; e.pp.ca = e.pp.rad = e.pp.fl = 0; e.pp.bloom = .5; e.pp.tint.copy(lin('#ffffff')); e.pp.lift.copy(lin('#000000')); e.key.color.copy(lin(ENV.kc)); e.key.intensity = ENV.ki; W.kd = V(ENV.kd[0], ENV.kd[1], ENV.kd[2]).normalize(); e.hem.color.copy(lin(ENV.hs)); e.hem.groundColor.copy(lin(ENV.hg)); e.hem.intensity = ENV.hi; if (W.rim) { W.rim.color.copy(lin(ENV.rc)); W.rim.intensity = ENV.ri; W.rd = V(ENV.rd[0], ENV.rd[1], ENV.rd[2]).normalize(); } if (S.uFg) S.uFg.value.w = 0; if (e.S.fog) e.S.fog.density = 0; W.lamp && W.lamp(e, h.x, h.y, 17);
-    h.z = 0; h.pit = h.roll = h.look = h.fl = h.sq = 0; h.big = 0; h.ckOn = 0; h.swF = h.wgF = h.lx = 0; h.air = 0; h.root.visible = true; if (h.tr) h.tr.cut();
+    S.uGy.value = 0; e.pp.ex = 1; e.pp.sat = 1.04; e.pp.con = 1.03; e.pp.vig = 0; e.pp.ca = e.pp.rad = e.pp.fl = 0; e.pp.bloom = .34; e.pp.tint.copy(lin('#ffffff')); e.pp.lift.copy(lin('#000000')); e.key.color.copy(lin(ENV.kc)); e.key.intensity = ENV.ki; W.kd = V(ENV.kd[0], ENV.kd[1], ENV.kd[2]).normalize(); e.hem.color.copy(lin(ENV.hs)); e.hem.groundColor.copy(lin(ENV.hg)); e.hem.intensity = ENV.hi; if (W.rim) { W.rim.color.copy(lin(ENV.rc)); W.rim.intensity = ENV.ri; W.rd = V(ENV.rd[0], ENV.rd[1], ENV.rd[2]).normalize(); } if (S.uFg) S.uFg.value.w = 0; if (e.S.fog) e.S.fog.density = 0; W.lamp && W.lamp(e, h.x, h.y, 17);
+    h.z = 0; h.pit = h.roll = h.look = h.fl = h.sq = 0; h.big = 0; h.ckOn = 0; h.swF = h.wgF = h.lx = 0; h.air = 0; h.root.visible = true; if (h.tr) h.tr.cut(); if (W.RK.Stand) SD = new W.RK.Stand(h);
 
-    /* 主角照第 i 階的裝備 */
+    /* 主角照第 i 階的裝備。fl ＝ 學生自己點的 ➜ 地上一圈柔柔的光（老師：不可以刺眼、不可以一直閃）*/
     function gear(i, fl) {
-      if (me.i === i) return; me.i = i; var c = L[i].c; if (h.dress) h.dress(i); h.set(i ? 'win' : 'idle', 0); h.ts = 0; h.K = h.rig.K; bd.m.uniforms.uG.value.copy(lin(c));
+      if (me.i === i) return; me.i = i; var c = L[i].c; if (h.dress) h.dress(i); if (SD) SD.go(i); else { h.set(i ? 'win' : 'idle', 0); h.ts = 0; } h.K = h.rig.K; bd.m.uniforms.uG.value.copy(lin(c));
       sk.forEach(function (q) { if (q && q.q) q.q.off = 1; }); sk = [];
-      sk.push(W.spr(e, 'cir', i >= 6 ? 0 : i >= 4 ? 0 : i >= 2 ? 1 : 4, { x: me.X, y: me.Y + .03, z: 0, lay: 1, s: 2.5 + .28 * i, d: 600, in: 0, out: 0, a: .55 + .07 * i, c: c, ca: i >= 4 ? .35 : .7, g0: 1, g1: 1, rv: .35, dt: 1, ro: 3 }));
-      if (i >= 5) sk.push(W.spr(e, 'aura', i >= 6 ? 1 : 0, { x: me.X, y: me.Y + 1.0, z: -.35, s: 3.1, sx: .72, d: 600, in: 0, out: 0, a: i >= 6 ? .62 : .42, c: c, ca: .35, g0: 1, g1: 1, wv: .05, wy: .7, dt: 1, ro: 2 }));
-      if (fl) { W.spr(e, 'brs', i >= 4 ? 2 : i >= 3 ? 4 : 13, { x: me.X, y: me.Y + 1.05, z: .3, s: 3.2, d: .55, a: .8, c: c, ca: .5, g0: .2, g1: 1.1, rv: 1, out: .6 }); W.spr(e, 'cir', 1, { x: me.X, y: me.Y + .04, z: 0, lay: 1, s: 4, d: .7, a: .9, c: c, ca: .6, g0: .2, g1: 1.05, rv: 3, dt: 1, ro: 3 }); }
-      petOn(i >= 4);
+      sk.push(W.spr(e, 'cir', i >= 4 ? 0 : i >= 2 ? 1 : 4, { x: me.X, y: me.Y + .03, z: 0, lay: 1, s: 2.5 + .28 * i, d: 600, in: 0, out: 0, a: .40 + .03 * i, c: c, ca: i >= 4 ? .35 : .7, g0: 1, g1: 1, rv: .35, dt: 1, ro: 3 }));
+      if (i >= 5) sk.push(W.spr(e, 'aura', i >= 6 ? 1 : 0, { x: me.X, y: me.Y + 1.0, z: -.35, s: 3.1, sx: .72, d: 600, in: 0, out: 0, a: i >= 6 ? .30 : .26, c: c, ca: .35, g0: 1, g1: 1, wv: .05, wy: .7, dt: 1, ro: 2 }));
+      if (fl) W.spr(e, 'cir', 1, { x: me.X, y: me.Y + .04, z: 0, lay: 1, s: 4, d: .9, a: .42, c: c, ca: .6, g0: .3, g1: 1.05, rv: 1.5, dt: 1, ro: 3, in: .25, out: .6 });
+      petOn(i >= 4 && pr0());      /* 橫的平板左邊放不下夥伴 */
     }
     function petOn(v) {
       var PT = W.PETS, n = D.petk || (PT && PT[D.nxP] ? D.nxP : 'tig'), c; if (!PT || !W.R2 || !W.R2.cre) return; if (!v) { if (pet) pet.G.visible = false; return; } pet = pet || D._rkPet; if (pet && pet.k !== n) { e.S.remove(pet.G); pet = null; }
@@ -203,19 +203,19 @@
     function uw() { var w = u.clientWidth; return w / Math.min(w * .0098, u.clientHeight * .013); }      /* 畫面寬 ＝ 幾個 u */
     function nameF() { return Math.min(5.2, (uw() * (pr0() ? 1 : .58) - (pr0() ? 9.2 : 7) - 10.4 - 3.2 - (num(pt).length * 3.8 + 6)) / (q.z.length * 1.12 + .08)); }
     function sel(i, fl) { BT.forEach(function (b, j) { b.classList.toggle('se', j === i); b.classList.toggle('me', j === cur && me.k1 >= cur); }); nm.innerHTML = nameH(D, i, 2.7, pr0() ? 90 : uw() * .42 - 3, 6.6); un.innerHTML = '⚔ <b>' + L[i].u[0] + '</b>　✨ <b>' + L[i].u[1] + '</b>'; gear(i, fl); }
-    /* 一打開：一階一階往上長到現在的位階 */
-    me.k1 = 0; me.T0 = .35; me.TS = cur > 3 ? .34 : .42; me.T1 = me.T0 + cur * me.TS + .3; sel(0, 0); BT.forEach(function (b, i) { if (i) b.classList.remove('ok'); });
+    /* 一打開：主角已經穿好現在這一階的裝備（一次只下載一套）；下面的勳章一個一個亮到現在的位階 */
+    me.k1 = 0; me.T0 = .35; me.TS = .20; me.T1 = me.T0 + cur * me.TS + .3; sel(cur, 0); BT.forEach(function (b, i) { if (i) b.classList.remove('ok'); });
 
     me.up = function (dt) {
-      var pr = e.W / e.H < 1, k, D0, x; me.t += dt; k = clamp(Math.floor((me.t - me.T0) / me.TS), 0, cur); if (k > me.k1) { me.k1 = k; BT[k].classList.add('ok', 'in'); tk.style.transform = 'scaleX(' + (k / (N - 1)).toFixed(3) + ')'; sel(k, 1); } if (me.t > me.T1 && !me.dn) { me.dn = 1; sel(cur, 0); if (me.gf) me.gf.style.width = me.gf.getAttribute('data-w') + '%'; tk.style.transform = 'scaleX(' + ((cur + (n ? clamp((pt - q.m) / (n.m - q.m), 0, 1) : 0)) / (N - 1)).toFixed(3) + ')'; [].forEach.call(P.querySelectorAll('.br i'), function (b) { b.style.transform = 'scaleX(' + b.getAttribute('data-v') + ')'; }); }
+      var pr = e.W / e.H < 1, k, D0, x; me.t += dt; k = clamp(Math.floor((me.t - me.T0) / me.TS), 0, cur); if (k > me.k1) { me.k1 = k; BT[k].classList.add('ok', 'in'); tk.style.transform = 'scaleX(' + (k / (N - 1)).toFixed(3) + ')'; } if (me.t > me.T1 && !me.dn) { me.dn = 1; sel(cur, 0); if (me.gf) me.gf.style.width = me.gf.getAttribute('data-w') + '%'; tk.style.transform = 'scaleX(' + ((cur + (n ? clamp((pt - q.m) / (n.m - q.m), 0, 1) : 0)) / (N - 1)).toFixed(3) + ')'; [].forEach.call(P.querySelectorAll('.br i'), function (b) { b.style.transform = 'scaleX(' + b.getAttribute('data-v') + ')'; }); }
       x = Math.round(pt * U.eo(clamp((me.t - .3) / Math.max(.9, me.T1), 0, 1))); if (x !== me.pn) { me.pn = x; me.pb.innerHTML = BO + num(x); }
       bd.m.uniforms.uA.value = clamp(me.t / .5, 0, 1); var as = e.W / e.H, ia = 2048 / 878, z = 1.06 + .03 * Math.sin(me.t * .12); bd.m.uniforms.uS.value.set(Math.min(1, as / ia) / z, Math.min(1, ia / as) / z, pr ? -.17 : -.06 + .01 * Math.sin(me.t * .16), pr ? .10 : .02); bd.m.uniforms.uP.value.set(pr ? .5 : .21, pr ? .74 : .52, as);
-      S.uTm.value += dt; h.x = me.X; h.y = me.Y; h.z = 0; h.yaw += ((.34 + .30 * Math.sin(me.t * .55)) - h.yaw) * Math.min(1, dt * 4); h.up(Math.max(dt, .0001), 0, 0); h.root.visible = true;
+      S.uTm.value += dt; k = SD ? SD.up1 || 0 : 0; me.hy = me.hy === undefined ? k : me.hy + (k - me.hy) * Math.min(1, dt * 4); h.x = me.X; h.y = me.Y + me.hy + (k ? Math.sin(me.t * 1.5) * .03 : 0); h.z = 0; h.yaw += ((SD ? .12 + .24 * Math.sin(me.t * .55) : .34 + .30 * Math.sin(me.t * .55)) - h.yaw) * Math.min(1, dt * 4); if (SD) SD.pre(dt); h.up(Math.max(dt, .0001), 0, 0); if (SD) SD.up(); h.root.visible = true;
       if (pet && pet.G.visible && pet.m) { pet.t += dt; pet.a += dt * 5; pet.f += dt * (pet.K.up ? 7 : 5); pet.sc = Math.min(1, (pet.sc || 0) + dt * 3); pet.G.scale.setScalar(U.back(pet.sc) * .60); if (pet.k === 'phx') { W.flap(pet.m.bn, pet.f, .8, pet.t); pet.I.rotation.z = -.40; } else { W.gallop(pet.m.bn, pet.a, pet.f, 0, pet.t, 0); if (W.petFold) W.petFold(pet.m.bn, 1, pet.a, pet.t); } }
       W.sprUp(e, dt); e.dt = dt; D0 = pr ? 8.8 : 4.5; e.look(pr ? [me.X, me.Y - .95, D0] : [me.X + D0 * .30, me.Y + 1.18, D0], pr ? [me.X, me.Y - 1.28, 0] : [me.X + D0 * .30, me.Y + .95, 0], 42, 1);
     };
     me.out = function () {
-      if (D._rk !== me) return; D._rk = null; u.classList.remove('rko'); if (P.parentNode) P.parentNode.removeChild(P); if (pet) e.S.remove(pet.G); e.S.remove(bd.o); bd.m.dispose(); bd.t.dispose(); if (h.dress) h.dress(rk0); h.arm(wk0); h.fly(fk0); h.w = w0; h.st = st0; h.x = pos[0]; h.y = pos[1]; h.z = pos[2]; h.yaw = pos[3]; h.pit = pos[4]; h.roll = pos[5]; h.look = pos[6]; h.fl = pos[7]; h.big = pos[8]; h.sq = pos[9]; h.ckOn = pos[10]; h.swF = pos[11]; h.wgF = pos[12]; h.lx = pos[13]; h.air = pos[14]; if (g1 && D.arm && D.el) { h.K = Object.assign({}, W.WHO[h.who], { fx: W.WP[D.el.k].fx, glow: W.WP[D.el.k].c }); } back(e, s0); h.root.visible = pos[15]; if (h.tr) h.tr.cut();
+      if (D._rk !== me) return; D._rk = null; u.classList.remove('rko'); if (P.parentNode) P.parentNode.removeChild(P); if (pet) e.S.remove(pet.G); e.S.remove(bd.o); bd.m.dispose(); bd.t.dispose(); if (SD) SD.out(); if (h.dress) h.dress(rk0); h.arm(wk0); h.fly(fk0); h.w = w0; h.st = st0; h.x = pos[0]; h.y = pos[1]; h.z = pos[2]; h.yaw = pos[3]; h.pit = pos[4]; h.roll = pos[5]; h.look = pos[6]; h.fl = pos[7]; h.big = pos[8]; h.sq = pos[9]; h.ckOn = pos[10]; h.swF = pos[11]; h.wgF = pos[12]; h.lx = pos[13]; h.air = pos[14]; if (g1 && D.arm && D.el) { h.K = Object.assign({}, W.WHO[h.who], { fx: W.WP[D.el.k].fx, glow: W.WP[D.el.k].c }); } back(e, s0); h.root.visible = pos[15]; if (h.tr) h.tr.cut();
       D.last = 0; if (g1) D.hold = 0; else D.pause = 0; if (o.done) o.done();
     };
     me.sel = sel; me.up(.0001); var last = 0; me.raf = function (t) { if (D._rk !== me || D.dead) return; requestAnimationFrame(me.raf); var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t; me.up(dt); e.render(); }; if (!W.manual) requestAnimationFrame(me.raf); return me;

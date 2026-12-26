@@ -131,6 +131,30 @@
   };
 
 
+  /* ===== 武器、盾牌朝哪裡（典禮、位階頁一起用）===== wq：這個東西的 +y 朝 u、+z 朝 f ➜ 它自己要轉幾度 */
+  var a1 = new T.Quaternion(), a2 = new T.Quaternion(), a3 = V(), a4 = V(), ax = V(), ay = V(), az = V(), aM = new T.Matrix4(), YV = V(0, 1, 0);
+  function wq(o, u, f) { o.parent.updateWorldMatrix(true, false); o.parent.matrixWorld.decompose(a3, a2, a4); ay.set(u[0], u[1], u[2]).normalize(); az.set(f[0], f[1], f[2]); az.addScaledVector(ay, -az.dot(ay)).normalize(); ax.crossVectors(ay, az); a1.setFromRotationMatrix(aM.makeBasis(ax, ay, az)); a2.invert(); return a1.premultiply(a2); }
+  function aimW(h, gr, AM) { if (!AM || !h.swd) return; var m0 = h.swd, ry = ((W.WP[gr.wk] || {}).ry || 0) * R; if ((m0.wk || null) !== (gr.wk || null) || !h.swF) return; [m0, m0.m2].forEach(function (o, j) { var z = AM.l[j]; if (!o || !z || !o.parent) return; wq(o, z.u, z.f || [0, 0, 1]); o.quaternion.setFromAxisAngle(YV, ry).slerp(a1, AM.k); o.position.copy(ay).multiplyScalar((z.of || 0) * AM.k).applyQuaternion(a2); }); }
+  function aimS(h, SF) { if (!SF) return; var g = h.shG, r = h.rig, c, y; if (!g || g.parent !== r.B.laL) return; if (!SF.g) { SF.g = g; SF.q = g.quaternion.clone(); SF.p = g.position.clone(); } y = h.yaw + SF.a; wq(g, [sin(y) * -.10, 1, cos(y) * -.10], [sin(y), .10, cos(y)]); g.quaternion.copy(a1).multiply(a1.setFromAxisAngle(V(0, 0, 1), (1 - SF.k) * 2.6)); c = V(r.B.haL.position.x * .52, 0, 0); ax.copy(az).multiplyScalar(.10 + (1 - SF.k) * .5); ax.y += (1 - SF.k) * 1.1; ax.x += (1 - SF.k) * 1.15 * cos(h.yaw); g.position.copy(c).add(ax.applyQuaternion(a2)); g.scale.setScalar(Math.max(.01, SF.s)); }
+  /* ===== 位階頁：第 k 階（0～6）站好的樣子 ＝ 典禮最後的姿勢；臉、武器都看得到 ===== */
+  var ST = {
+    0: hands(LG, HIP, [[-.38, .90, .20], [-1, -.3, -.5], 0]),                                                              /* 左手叉腰，劍斜斜朝下 */
+    1: END[1], 2: END[2],
+    3: hands(PO.fl, null, [[-.43, 1.36, .22], [-.7, -1, -.2], -50]),                                                      /* 浮在空中，劍舉高 */
+    4: hands(LG, [[.22, 1.22, .34], [1, -.7, -.1], -30], [[-.42, 1.30, .22], [-.7, -1, -.2], -50]),                       /* 舉盾，太陽劍直直舉高 */
+    5: END[5], 6: END[6]
+  }, SA = { 0: [{ u: [-.86, -.62, .20] }], 1: [{ u: [-.42, 1, .06] }, { u: [.42, 1, .06] }], 2: [{ u: [-.05, 1, .02], of: -.46 }], 3: [{ u: [-.20, 1, .06] }], 4: [{ u: [-.10, 1, .04] }], 5: [{ u: [-.07, 1, .02], of: -.36 }], 6: [{ u: [0, -1, .04], of: 0 }] };
+  RK.Stand = function (h) {
+    var me = this, ps = new Pose(h), AM = null, SF = null, n = 0, os = Object.prototype.hasOwnProperty.call(h, 'onSword') ? h.onSword : undefined, fi = h.fi; h.onSword = null; if (!W.moClip('swu')) W.moAdd('../ft/mf.bin', function () { });
+    /* 換下一階、關掉以前：武器、盾牌放回原來的方向 */
+    var W0 = []; function sb() { if (SF && SF.g) { SF.g.quaternion.copy(SF.q); SF.g.position.copy(SF.p); SF.g.scale.setScalar(1); } SF = null; W0.forEach(function (z) { z[0].quaternion.copy(z[1]); z[0].position.copy(z[2]); }); W0 = []; h.swOn = -1; }
+    function kp(o) { if (o && !W0.some(function (z) { return z[0] === o; })) W0.push([o, o.quaternion.clone(), o.position.clone()]); }
+    me.go = function (k) { sb(); me.k = k; ps.go(ST[k], n++ ? .5 : .001); h.fi = ps; h.set('ft', 1); h.swF = 1; h.wgF = k > 2 ? 1 : 0; h.fist = 1; h.air = k === 3 ? 1 : 0; me.up1 = k === 3 ? .24 : 0; AM = SA[k] ? { l: SA[k], k: 1 } : null; SF = RG[k].sh ? { a: 0, k: 1, s: 1.04 } : null; };
+    me.pre = function (dt) { ps.dt = dt; };                                                                     /* h.up() 以前 */
+    me.up = function () { if (!AM && !SF) return; if (h.swd) { kp(h.swd); kp(h.swd.m2); } h.root.updateMatrixWorld(true); aimW(h, RG[me.k], AM); aimS(h, SF); };   /* h.up() 以後 */
+    me.out = function () { sb(); h.fi = fi; h.fist = 0; h.air = 0; if (os === undefined) delete h.onSword; else h.onSword = os; };
+  };
+
   /* ===== 夥伴 ===== x z 站在哪裡、ry 面向、s 大小、up 多高 */
   function Pet(D, k, o) {
     var me = this, K = W.PETS[k], G = me.G = new T.Group(), I = new T.Group(); me.k = k; me.o = o; me.t = rnd(0, 9); me.f = 0; me.a = 0; me.run = o.run || 0; me.sc = { k: 0 }; me.A = W.R2.cre({ e: D.e }, k, K.em * (o.em || .9), function (m) { me.m = m; m.traverse(function (x) { x.castShadow = false; if (!(x.material && x.material.defines && x.material.defines.OUTL)) x.layers.enable(LY); else if (o.nol) x.visible = false; }); }); me.A.scale.setScalar(K.s * (o.s || 1)); I.add(me.A); G.add(I); D.e.S.add(G); G.position.set(o.x, (o.y || 0) + (K.up ? .55 : 0), o.z); G.rotation.y = o.ry || 0; G.visible = false; me.I = I;
@@ -216,12 +240,11 @@
     function pet(k, o3, sec) { if (!W.R2 || !W.R2.cre || !W.PETS) return null; o3.nol = i === 6;   /* 戰神典禮四隻一起來 ➜ 不畫描邊，舊平板才跑得動 */ var p = new Pet(D, k, o3); me.X.push(p); PT.push(p); tw(0, sec || .9, function (x) { p.sc.k = eo(x); }); return p; }
 
     /* 武器指向哪裡（最後的樣子）：[右手的 {u 刀尖方向, f 刀面朝哪裡, of 手握在刀身的哪裡（公尺）}, 左手的]；慢慢轉過去 */
-    var PT = [], AM = null, SF = null, a1 = new T.Quaternion(), a2 = new T.Quaternion(), a3 = V(), a4 = V(), ax = V(), ay = V(), az = V(), aM = new T.Matrix4(), YV = V(0, 1, 0);
+    var PT = [], AM = null, SF = null;
     function aim(l, sec) { AM = { l: l, k: 0 }; tw(0, sec || .9, function (k) { if (AM) AM.k = k; }, so); }
-    function wq(o, u, f) { o.parent.updateWorldMatrix(true, false); o.parent.matrixWorld.decompose(a3, a2, a4); ay.set(u[0], u[1], u[2]).normalize(); az.set(f[0], f[1], f[2]); az.addScaledVector(ay, -az.dot(ay)).normalize(); ax.crossVectors(ay, az); a1.setFromRotationMatrix(aM.makeBasis(ax, ay, az)); a2.invert(); return a1.premultiply(a2); }
-    function aimUp() { var m0 = h.swd, ry = (W.WP[gr.wk].ry || 0) * R; if (!AM || !m0 || m0.wk !== gr.wk || !h.swF) return; [m0, m0.m2].forEach(function (o, j) { var z = AM.l[j]; if (!o || !z || !o.parent) return; wq(o, z.u, z.f || [0, 0, 1]); o.quaternion.setFromAxisAngle(YV, ry).slerp(a1, AM.k); o.position.copy(ay).multiplyScalar((z.of || 0) * AM.k).applyQuaternion(a2); }); }
+    function aimUp() { aimW(h, gr, AM); }
     /* 盾牌：正面朝向鏡頭、直直的，離手臂一點點 */
-    function shUp() { var g = h.shG, r = h.rig, c, y; if (!SF || !g || g.parent !== r.B.laL) return; if (!SF.g) { SF.g = g; SF.q = g.quaternion.clone(); SF.p = g.position.clone(); } y = h.yaw + SF.a; wq(g, [sin(y) * -.10, 1, cos(y) * -.10], [sin(y), .10, cos(y)]); g.quaternion.copy(a1).multiply(a1.setFromAxisAngle(V(0, 0, 1), (1 - SF.k) * 2.6)); c = V(r.B.haL.position.x * .52, 0, 0); ax.copy(az).multiplyScalar(.10 + (1 - SF.k) * .5); ax.y += (1 - SF.k) * 1.1; ax.x += (1 - SF.k) * 1.15 * cos(h.yaw); g.position.copy(c).add(ax.applyQuaternion(a2)); g.scale.setScalar(Math.max(.01, SF.s)); }
+    function shUp() { aimS(h, SF); }
 
     /* ===== 時間表 ===== */
     var c = 0; function seg(d) { var a = c; c += d; return a; }
