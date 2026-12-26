@@ -94,7 +94,7 @@
   /* 斷橋＋怪獸（這一座島最後 10 公尺是平的）*/
   C.bridge = function (bk) {
     var c = this, r = c.r, I = c.I, xa = c.x + .6, xb = xa + 17.8, ya = c.y - .05, dy = r.k([0, 0, .2, -.2]), yb = Math.max(.15, ya + dy), wb = r.k([['ring', -.030], ['ring', .022], ['tw', .034], ['tw', -.030], 0]); if (!I.fix) I.calm.push([xa - 13.6, xa + 1.4]); c.deco();
-    c.z.sta.push({ x: xa - 6.1, c: xa - 2.9, w: 8.9, cc: xa - 1.6, cp: xa - 3.0, gap: [xa, xb, ya, yb], y: 2.25, rs: 1.45, D: 11.5, up: 1.05, r: 3, first: c.first ? 1 : 0, bk: bk, onStart: function (g) { ['ring', 'tw'].forEach(function (k) { g.tw(B, k, 0, 2.2); }); }, after: function (g) { g.tell(rnd(0, 1) < .5 ? 'go' : 'here'); if (wb) g.tw(B, wb[0], wb[1], 4.5); } }); c.x = xb + .6; c.y = yb + .05; c.br = 1;
+    c.z.sta.push({ x: xa - 6.1, c: xa - 2.9, w: 8.9, cc: xa - 1.6, cp: xa - 3.0, gap: [xa, xb, ya, yb], y: 2.46, rs: 1.42, D: 11.5, up: 1.05, r: 3, first: c.first ? 1 : 0, bk: bk, onStart: function (g) { ['ring', 'tw'].forEach(function (k) { g.tw(B, k, 0, 2.2); }); }, after: function (g) { g.tell(rnd(0, 1) < .5 ? 'go' : 'here'); if (wb) g.tw(B, wb[0], wb[1], 4.5); } }); c.x = xb + .6; c.y = yb + .05; c.br = 1;
   };
   C.gate = function () { var c = this, x = c.x - 9; c.z.gate = x; c.z.x1 = x + 6; c.I.calm.push([x - 6.5, c.x]); c.I.bare.push([x - 2.6, x + 5.6, -3.9, -.1]); c.z.trig.push([x - 17, function (g) { ['ring', 'tw'].forEach(function (k) { g.tw(B, k, 0, 2.6); }); }]); c.z.len = c.x; };
   /* 驚奇在哪裡：離排句子的地方遠一點；從哪裡開始每次不一樣 */
