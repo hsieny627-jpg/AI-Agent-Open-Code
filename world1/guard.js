@@ -225,7 +225,7 @@
           if (u >= 1) { bm.at(b.eye, SP().clone(), 1, 0); b2.at(b.eye, SP().clone(), 1, 0); self(b.K.sc); ex = null; }
         }
         /* 雙拳擋下來 ➜ 丟盾牌 ➜ 時鐘碎開 */
-        if ((z.ph === 'e' || z.ph === 'x' && ev < 3) && b.lw > .4) for (i = 0; i < 2; i++) { k = t * 3.4 + i * PI; v2.setFromMatrixPosition(b.J.head.matrixWorld); e.p(v2.x + Math.cos(k) * 3.0, v2.y + 4.3 + Math.sin(k * 2) * .25, v2.z + 1 + Math.sin(k) * 2.0, 0, 0, 0, .30, 1.5, lin(i ? '#ffe27a' : '#ffffff').multiplyScalar(1.5), 3, 0, 0); }
+        if ((z.ph === 'e' || z.ph === 'x' && ev < 3) && b.lw > .4) { /* 牠暈了：頭上一圈電光、眼睛忽明忽暗（一秒兩次，不刺眼）*/ b.em.value = 2.2 + 1.5 * Math.sin(t * 12.5); if ((z.zp = (z.zp || 0) - dt) < 0) { z.zp = .13; k = t * 5 + rnd(-.5, .5); v2.setFromMatrixPosition(b.J.head.matrixWorld); W.fx(e, 'bolt', { x: v2.x + Math.cos(k) * 2.6, y: v2.y + 2.7 + Math.sin(k) * .9, z: v2.z + 2.2, s: rnd(3.2, 4.6), d: .26, r: rnd(0, 6), a: .9, g0: .75, g1: 1.05, ro: 8, dt: 1, c: b.K.sc }); } }
         if (z.ph === 'e' && Math.random() < dt * 16) { c = b.cp; e.p(c.x + rnd(-3, 3), c.y + rnd(-1, 5), c.z + rnd(-.4, .8), rnd(-1, 1), rnd(-1, 1), rnd(0, 2), rnd(.7, 1.3), rnd(.14, .4), lin(b.K.dust), 5, 12, .3); }
         if (z.ph === 'x') throwIt(dt);
         /* 主角 */

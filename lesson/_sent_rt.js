@@ -285,6 +285,20 @@ KIND.cut=function(c,cd,steps,twice){var H=el('div','shl'),box=el('div','ser cutb
 /* 紅色的字母飛走（原來的位置留著，完整的句子還看得到）*/
 function flyOff(e){if(quick()||!e||!document.body.animate)return;var r=QR(e),f=el('div','cutf',esc(e.textContent));f.style.left=r.left+'px';f.style.top=r.top+'px';f.style.fontSize=r.height/1.12+'px';$('#ani').appendChild(f);f.className='cutf sfly0';
   f.animate([{transform:'none',opacity:1},{transform:'translate(30px,-90px) rotate(25deg) scale(1.6)',opacity:1,offset:.35},{transform:'translate(260px,-330px) rotate(300deg) scale(.4)',opacity:0}],{duration:1000/spd(),easing:'ease-in',fill:'forwards'});gone(f,1040/spd())}
+/* ══ 〔前一版〕══（老師 2026-12-26 訊息 81：「按下去之後，該頁就會變成：上一版本的關鍵字底色及上一版本的所有功能」；老師說前一版 ＝ 12/26 下午 5 點換顏色以前）
+   body.v0 ＝ 前一版的顏色（Where、在哪裡、? 都是橘色；樣式在 _sent.js 的「前一版」那一段）；功能兩版一樣。按一次 ＝ 前一版（翻頁也是），再按一次 ＝ 回到新版；重新打開網頁 ＝ 新版。量測 lesson/_verify_prev.js（跟那時候上線的網頁一頁一頁比顏色） */
+var NV={'#22C55E':'#FF9F2E','#FAFF2B':'#FFE38A'};
+function v0(){return document.body.classList.contains('v0')}
+function lkc(c){return v0()&&NV[c]||c}
+(function(){var t=$('#aToc'),b,tm=0,por=null;if(!t)return;b=el('button','tb pv');b.id='aPv';
+  /* 橫放 ＝ 左上角〔目次〕旁邊；直放 ＝ 下面〔上一個〕的左邊（最上面那一排放不下，會把字擠小）*/
+  function place(){var o=innerWidth<innerHeight,q=por!==null;if(o===por)return;por=o;if(o)$('#cPrev').parentNode.insertBefore(b,$('#cPrev'));else t.parentNode.insertBefore(b,t.nextSibling);if(q&&typeof refitAll==='function')refitAll()}
+  place();window.addEventListener('resize',place);
+  function lab(){b.textContent=v0()?'回到新版':'前一版';b.classList.toggle('on',v0())}
+  function say0(x){var o=$('#pvt');if(!o){o=el('div');o.id='pvt';$('#ani').appendChild(o)}o.textContent=x;o.style.top=(QR($('#ani .atop')).bottom+4)+'px';o.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){o.classList.remove('on')},1700)}
+  b.addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('v0');try{sessionStorage.setItem('sentv0',v0()?'1':'')}catch(x){}lab();if(S.lk)S.lk();
+    var q=SC[A.list&&A.list[A.n]!==undefined?A.list[A.n]:S.pn]||SC[S.pn]||{},d=$('#card').querySelector('.xwh,.xqm,.pu.k-q,.szt.pp.c-q,.pum .qm,.asklk');say0(!v0()?'新版':q.id==='mw'?'前一版還沒有這一頁':d?'前一版的顏色':'這一頁，兩版的顏色一樣')});
+  try{if(sessionStorage.getItem('sentv0'))document.body.classList.add('v0')}catch(x){}lab()})();
 /* ── 先問、再回答（老師 2026-12-26：為什麼問句在下面？➜ 改成跟真的對話一樣：上面問、下面答）── c ＝ {rows:[問, 答], lk:[[問句的第幾個字, [回答的第幾個字…], '提示', 顏色],…]}：一條一條線連下來，看得到回答的每一個字從哪裡來 */
 KIND.ask=function(c,cd,steps,twice){var H=el('div','shl'),box=el('div','qar askb');cd.appendChild(box);cd.appendChild(H);
   var X=c.rows.map(function(r){var rw=el('div','rw'),r0=paint(rowEl(r),1);rw.innerHTML='<span class="sp '+r.sp+'">'+r.sp+'</span>';rw.appendChild(r0);box.appendChild(rw);return {rw:rw,r:r0,d:r}});
@@ -292,7 +306,7 @@ KIND.ask=function(c,cd,steps,twice){var H=el('div','shl'),box=el('div','qar askb
   function tell(t){H.innerHTML=tip(t);H.classList.add('on')}
   /* 線：從問句的字的下面，彎到回答的字的上面 */
   function draw(last){var o=cd.querySelector('.asklk');if(o)cd.removeChild(o);if(!on.length)return;var z=zmOf(cd),C=QR(cd),s=document.createElementNS('http://www.w3.org/2000/svg','svg'),h='';
-    on.forEach(function(k){var a=QR(qw[k[0]]),l=k[1],b0=QR(aw[l[0]].querySelector('.lt')),b1=QR(aw[l[l.length-1]].querySelector('.lt')),x0=(a.left+a.width/2-C.left)/z,y0=(a.bottom-C.top)/z+4,L=(b0.left-C.left)/z,Rr=(b1.right-C.left)/z,x1=(L+Rr)/2,y1=(b0.top-C.top)/z-(l.length>1?26:18),d=y1-y0,cl=k[3];
+    on.forEach(function(k){var a=QR(qw[k[0]]),l=k[1],b0=QR(aw[l[0]].querySelector('.lt')),b1=QR(aw[l[l.length-1]].querySelector('.lt')),x0=(a.left+a.width/2-C.left)/z,y0=(a.bottom-C.top)/z+4,L=(b0.left-C.left)/z,Rr=(b1.right-C.left)/z,x1=(L+Rr)/2,y1=(b0.top-C.top)/z-(l.length>1?26:18),d=y1-y0,cl=lkc(k[3]);
       h+='<path class="ln" style="stroke:'+cl+'" d="M'+x0+' '+y0+' C'+x0+' '+(y0+d*.7)+' '+x1+' '+(y1-d*.7)+' '+x1+' '+y1+'"/>'+(l.length>1?'<path class="ln br" style="stroke:'+cl+'" d="M'+(L+6)+' '+(y1+18)+' L'+(L+6)+' '+y1+' L'+(Rr-6)+' '+y1+' L'+(Rr-6)+' '+(y1+18)+'"/>':'<path class="ah2" style="fill:'+cl+'" d="M'+(x1-13)+' '+(y1-3)+' L'+(x1+13)+' '+(y1-3)+' L'+x1+' '+(y1+16)+'z"/>')});
     s.setAttribute('class','malk asklk');s.setAttribute('width',cd.clientWidth);s.setAttribute('height',cd.clientHeight);s.innerHTML=h;cd.appendChild(s);
     if(last&&!quick()){var ps=s.querySelectorAll('path'),p=ps[ps.length-2],q=ps[ps.length-1];if(p.animate){var n=p.getTotalLength();p.style.strokeDasharray=n;p.animate([{strokeDashoffset:n},{strokeDashoffset:0}],{duration:620/spd(),easing:'ease-in-out'});q.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],{duration:720/spd()})}}}
