@@ -74,8 +74,10 @@
     D.camUp(dt0); W.lamp(e, (D.A.x + (D.B ? D.B.x : 0)) / 2, 0, 5); W.fxUp(e, dt); W.sprUp(e, dt); e.step(Math.max(dt, .0001)); e.ppUp(dt0); D.hudUp(dt0);
   };
   /* 鏡頭：兩個人都看得到；打中往前推一點點 */
+  /* 想答案的時候：身體呼吸、飄的那一點點不算 ➜ 鏡頭完全不動 */
+  P.still = function (i, y) { var D = this, h = D._hy || (D._hy = [y, y]); if (D.mode === 'ask' && !D.busy && Math.abs(y - h[i]) < .14) return h[i]; return h[i] = y; };
   P.camUp = function (dt) {
-    var D = this, e = D.e, c = D.cam, A = D.A, B = D.B || A, asp = e.W / e.H, k = 1 - Math.exp(-dt * 7), pt = asp < 1, fov = pt ? 52 : 42, tn = Math.tan(fov * D2 / 2), hw = tn * asp, dx = Math.abs(A.x - B.x), dy = 0, ya = A.b.at('hip').y, yb = B.b.at('hip').y, mx = (A.x + B.x) / 2, fo = D.fo || .5, my = Math.max(.08, Math.max(ya, .8) * (1 - fo) + Math.max(yb, .8) * fo - 1.0), y0 = D.fy0 || .29, y1 = D.fy1 || .87, H, z = Math.max((Math.max(0, Math.abs(ya - yb) - .42) + 2.40) / ((y1 - y0) * 2 * tn), (dx / 2 + (pt ? .85 : 1.25)) / hw, pt ? 5.6 : 5.0); D.fo = (D.fo || .5) + (.5 - (D.fo || .5)) * Math.min(1, dt * 2.2); D.kick *= Math.pow(.004, dt); z = Math.min(z, 8.2); mx = clamp(mx, -1.15, 1.15);
+    var D = this, e = D.e, c = D.cam, A = D.A, B = D.B || A, asp = e.W / e.H, k = 1 - Math.exp(-dt * 7), pt = asp < 1, fov = pt ? 52 : 42, tn = Math.tan(fov * D2 / 2), hw = tn * asp, dx = Math.abs(A.x - B.x), dy = 0, ya = D.still(0, A.b.at('hip').y), yb = D.still(1, B.b.at('hip').y), mx = (A.x + B.x) / 2, fo = D.fo || .5, my = Math.max(.08, Math.max(ya, .8) * (1 - fo) + Math.max(yb, .8) * fo - 1.0), y0 = D.fy0 || .29, y1 = D.fy1 || .87, H, z = Math.max((Math.max(0, Math.abs(ya - yb) - .42) + 2.40) / ((y1 - y0) * 2 * tn), (dx / 2 + (pt ? .85 : 1.25)) / hw, pt ? 5.6 : 5.0); D.fo = (D.fo || .5) + (.5 - (D.fo || .5)) * Math.min(1, dt * 2.2); D.kick *= Math.pow(.004, dt); z = Math.min(z, 8.2); mx = clamp(mx, -1.15, 1.15);
     if (D.shot) { D.shot(dt, c); } else { c.x += (mx - c.x) * k; c.z += (z - c.z) * k; c.lx += (mx - c.lx) * k; H = c.z * 2 * tn; k = 1 - Math.exp(-dt * (my > .4 ? 11 : 7)); var ty = my + 1.02 + ((y0 + y1) / 2 - .5) * H; c.ly += (ty - c.ly) * k; c.y += (Math.max(.55, ty - .02 - (my > .4 ? .25 : 0)) - c.y) * k; c.fov += (fov - c.fov) * k; }
     e.look([c.x, c.y, c.z - D.kick * .5], [c.lx, c.ly, 0], c.fov - D.kick * 2, 1);
   };

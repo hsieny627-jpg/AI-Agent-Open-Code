@@ -88,10 +88,10 @@
   };
   /* 唸整句，字一個一個亮；唸完 ➜ 下一隻 */
   PD.win = function (fin) {
-    var D = this, A = D.A, a = D.aim || {}, h = A.b.h, q = D.q, s = Math.max(1.25, (q.s || 1.4) + .45); if (D.mode === 'vic') return; if (D.mode === 'ko') D.at(.34, function () { if (D.mode === 'win' && D.B) D.B.gone = 1; }); D.mode = 'win'; A.air = 0; A.g = 0; if (A.y > .02) D.tw(A, 'y', 0, .12); A.play('swu', { f: 0, sp: 1.15, bt: .16, rm: 0, nx: 'gd' }); if (h) h.swF = 1; W.spr(D.e, 'cir', 0, { x: A.x, y: .03, z: 0, lay: 1, s: 4.4, d: 1.5, a: 1, g0: .3, g1: 1, gp: 6, rv: .9, out: .3, dt: 1, ro: 3 });
+    var D = this, A = D.A, a = D.aim || {}, h = A.b.h, q = D.q, s = Math.max(1.25, (q.s || 1.4) + .45); if (D.mode === 'vic') return; if (D.mode === 'ko') D.at(.34, function () { if (D.mode === 'win' && D.B) D.B.gone = 1; }); D.mode = 'win'; A.air = 0; A.g = 0; if (A.y > .02) D.tw(A, 'y', 0, .12); var x1 = A.x; if (a.k === 'boss') { /* 巨龍還在 ➜ 主角跳回左邊，不擋到牠 */ x1 = -1.65; A.s = 1; A.stopSpin(); if (Math.abs(A.x - x1) > .1) D.tw(A, 'x', x1, .26); } A.play('swu', { f: 0, sp: 1.15, bt: .16, rm: 0, nx: 'gd' }); if (h) h.swF = 1; W.spr(D.e, 'cir', 0, { x: x1, y: .03, z: 0, lay: 1, s: 4.4, d: 1.5, a: 1, g0: .3, g1: 1, gp: 6, rv: .9, out: .3, dt: 1, ro: 3 });
     D.ui.classList.remove('ul'); D.clearCards(); D.lit(q);
-    /* 只剩主角 ➜ 鏡頭看主角 */
-    D.shot = function (dt, c) { var k = 1 - Math.exp(-dt * 5), pt = D.e.W / D.e.H < 1, x = clamp(A.x, -1.9, 1.9) + (A.x < 0 ? .7 : -.7), bs = a.k === 'boss'; if (bs) x = 0; c.x += (x - c.x) * k; c.lx += (x - c.lx) * k; c.y += (.95 - c.y) * k; c.ly += (1.15 - c.ly) * k; c.z += ((pt ? 6.2 : bs ? 5.6 : 5) - c.z) * k; c.fov += ((pt ? 52 : 42) - c.fov) * k; }; D.stat.sen.push({ en: q.en, z: q.z, miss: D.miss, t: q.t, sec: D.rt - D.t0, wr: D.wr, q: q }); D.at(s, function () { if (h) h.swF = 0; if (fin) fin(); if (D.mode !== 'vic') D.next(); });
+    /* 只剩主角 ➜ 鏡頭看主角；巨龍還在 ➜ 鏡頭照舊，兩個都看得到 */
+    D.shot = a.k === 'boss' ? null : function (dt, c) { var k = 1 - Math.exp(-dt * 5), pt = D.e.W / D.e.H < 1, x = clamp(A.x, -1.9, 1.9) + (A.x < 0 ? .7 : -.7); c.x += (x - c.x) * k; c.lx += (x - c.lx) * k; c.y += (.95 - c.y) * k; c.ly += (1.15 - c.ly) * k; c.z += ((pt ? 6.2 : 5) - c.z) * k; c.fov += ((pt ? 52 : 42) - c.fov) * k; }; D.stat.sen.push({ en: q.en, z: q.z, miss: D.miss, t: q.t, sec: D.rt - D.t0, wr: D.wr, q: q }); D.at(s, function () { if (h) h.swF = 0; if (fin) fin(); if (D.mode !== 'vic') D.next(); });
   };
 
   /* ===== 全班贏了 ===== */
