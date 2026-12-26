@@ -119,7 +119,7 @@ var FX={
   end:function(r,ms){wds(r).forEach(function(w){if(isP(w))glow(w.querySelector('.lt'),'glq',ms);arr(w.querySelectorAll('.gp.apo')).forEach(function(a){glow(a,'glq',ms)})});return ms||2300}};
 /* 這一頁有沒有那種字：沒有就不放那一顆 */
 function able(k,rows,kind){return rows.some(function(r){if(k==='cap')return kind!=='cards'&&kind!=='pron'&&firsts(r).length>0;if(k==='be')return wds(r).some(function(w){return !!beC(w)});if(k==='the')return wds(r).some(function(w){return /^(the|a|an)$/.test(kw(w))});if(k==='sp')return gapList(r).length>0;return !!r.querySelector('.w.pu,.gp.apo')})}
-function press(b,ms){var k=b.getAttribute('data-ck'),t=0;rowsNow().forEach(function(r){t=Math.max(t,FX[k](r,ms)||0)});b.classList.add('on','hot');clearTimeout(b._h);b._h=setTimeout(function(){b.classList.remove('hot')},t||1200);return t}
+function press(b,ms){var k=b.getAttribute('data-ck'),t=0,L=rowsNow();if(S.only)L=S.only(k,L);L.forEach(function(r){t=Math.max(t,FX[k](r,ms)||0)});b.classList.add('on','hot');clearTimeout(b._h);b._h=setTimeout(function(){b.classList.remove('hot')},t||1200);return t}
 function bar(cd,kind){var B=$('#skc');if(!B){B=el('div','skc');B.id='skc';var ctl=$('#ani .ctl');ctl.insertBefore(B,ctl.firstChild)}B.innerHTML='';var rows=arr(cd.querySelectorAll('.row')),ks=CKO.filter(function(k){return able(k,rows,kind)});B.style.display=ks.length?'':'none';
   ks.forEach(function(k){var b=el('button','',CKT[k]);b.type='button';b.setAttribute('data-ck',k);b.onclick=function(){press(b)};B.appendChild(b)});
   if(ks.indexOf('end')>=0){var p=el('button','pts');p.type='button';p.id='pts';B.appendChild(p);var dr=function(){p.classList.toggle('on',!!S.pt);p.innerHTML='標點提示：'+(S.pt?'開':'關')};p.onclick=function(){S.pt=S.pt?0:1;dr();if(S.pt&&!A.busy)reread()};dr()}
@@ -328,6 +328,43 @@ KIND.pun=function(c,cd,steps,twice){var G=el('div','pus');cd.appendChild(G);
     steps.push(function(n){T(function(){fly(x.m.querySelector('b'),x.mk[0],function(){x.mk.forEach(function(b){b.classList.remove('pmh');b.classList.add('pmk')});T(n,300)})},500)});
     steps.push(function(n){x.e.classList.add('on');readRow(x.it.r.en,x.it.r.v,wordsOf(x.r),function(){x.d.classList.remove('now');T(n,500)})})});
   c.again=function(n){var k=0;(function nx(){if(k>=X.length){T(n,300);return}var x=X[k++];x.d.classList.add('now');readRow(x.it.r.en,x.it.r.v,wordsOf(x.r),function(){x.d.classList.remove('now');T(nx,200)})})()}};
+/* ── 意思完整嗎？（老師 2026-12-26 訊息 76）── bedroom ➜ the bedroom ➜ in the bedroom ➜ I’m ➜ I’m in the bedroom ➜ I’m in the bedroom.
+   一行一行：字飛過來接上 ➜ 唸一次 ➜ 問「意思完整嗎？」➜ 學生按了才揭曉還少什麼 ➜ 圖跟著變。按錯不扣分，馬上看原因。寫「還不完整」，不寫「錯」（回答 Where are you? 只說 In the bedroom. 也可以）
+   新接上的那一塊 ＝ 金色（一次只有一塊有顏色）；中文預設關，按〔中文〕才出現（位置先留好，按了不會跳） */
+KIND.whole=function(c,cd,steps,twice){var N=c.st.length,B=el('div','mwb'),L=el('div','mwl'+(S.zo?' zo':'')),P=el('div','mwp'),C2=el('div','mwc2'),K=el('div','mwk'),Q=el('div','mwq'),H=el('div','shl'),HD=el('div','mwh'),ah=cd.querySelector('.ah'),zb=el('button','',''),cur=null,FR=[],ph=c.ph||'ph/',im=function(k,n){return '<img class="'+k+'" src="'+ph+'mw_'+n+'.webp" alt="" draggable="false">'};
+  P.innerHTML='<div class="mwi ma">'+im('','a')+'</div><div class="mwi mb">'+im('','b')+'</div><div class="mwi mc">'+im('','c')+'</div>'+im('mo','q')+im('mq','q')+im('mi','i')+'<div class="mz"></div><div class="mz mz2"></div>';P.setAttribute('data-s',1);P.setAttribute('data-a',0);if(quick())P.classList.add('nt');
+  var R=c.st.map(function(s,k){var d=el('div','mwr'),e=el('div','mwe'),a=el('div','mwa'),r=rowEl(s.r);r.classList.add('kk');wds(r).forEach(function(w,i,W){if(i&&isP(w))W[i-1].classList.add('bp');if(i&&w.classList.contains('ct'))W[i-1].classList.add('bc')});d.appendChild(el('b','mwn',k+1));e.appendChild(r);d.appendChild(e);d.appendChild(a);L.appendChild(d);return {d:d,r:r,a:a,w:wds(r),s:s}});
+  HD.appendChild(ah);HD.appendChild(zb);zb.type='button';zb.id='zts';B.appendChild(L);B.appendChild(C2);C2.appendChild(P);C2.appendChild(K);K.appendChild(H);K.appendChild(Q);cd.appendChild(B);H.classList.add('on');var bs=[0,1].map(function(v){var b=el('button','b'+v,v?'✅ 完整':'❌ 還不完整');b.type='button';b.setAttribute('data-mw',v);b.onclick=function(){if(!cur)return;if(A.pause)$('#cPause').click();var q=cur;cur=null;show1(q.k,v,q.n)};Q.appendChild(b);return b});
+  function tell(h){H.innerHTML='<span>'+(!h?'&nbsp;':h.split('｜').map(function(s){return '<span class="mwnb">'+(s.indexOf('</u>')>0?redH(s):tip(s))+'</span>'}).join(' '))+'</span>'}/* ｜ ＝ 只在這裡換行 */
+  function pos(f){var r=f.parentNode,a=f._ab[0],b=f._ab[1],x0=off(a,r,'offsetLeft'),x1=off(b,r,'offsetLeft')+b.offsetWidth,y=off(a,r,'offsetTop'),h=a.offsetHeight;if(f._dot){f.style.left=x1+3+'px';f.style.width=h*.26+'px';f.style.top=y+h*.52+'px';f.style.height=h*.4+'px';return}f.style.left=x0-3+'px';f.style.width=x1-x0+6+'px';f.style.top=y-1+'px';f.style.height=h+2+'px'}
+  function frame(x,i,j,cl,pop){var f=el('i','mwf'+(cl?' '+cl:'')+(pop&&!quick()?' pop':''));f._ab=[x.w[i].querySelector('.lt'),x.w[j].querySelector('.lt')];x.r.appendChild(f);FR.push(f);pos(f);return f}
+  function dot(x){var f=el('i','mwd');f._dot=1;f._ab=[x.w[0].querySelector('.lt'),x.w[x.w.length-1].querySelector('.lt')];x.r.appendChild(f);FR.push(f);pos(f)}
+  /* 版面：剩下的高度 6 行一樣高；字先大，放不下再縮小（開了注音、中文也一樣）。橫放 ＝ 左 6 行、右 標題＋圖＋說明＋按鈕；直放 ＝ 上 標題＋6 行、下 圖＋說明＋按鈕 */
+  function lay(){cd.style.zoom='';HD.style.zoom='';var top=$('#ani .atop').getBoundingClientRect().bottom,ctl=$('#ani .ctl').getBoundingClientRect().height,W=Math.min(innerWidth-20,1200)-6,land=innerWidth>innerHeight,h=innerHeight-top-ctl-36-innerHeight*.012,pw,lw,lh,z;B.classList.toggle('pt',!land);
+    if(land){C2.insertBefore(HD,P);pw=Math.min(W*.35,470);C2.style.width=pw+'px';var ot=HD.offsetHeight+K.offsetHeight+22;if(pw/1.5>h-ot)P.style.width=Math.max(200,(h-ot)*1.5)+'px';else P.style.width=pw+'px';lh=h;lw=W-pw-18;z=(pw-2)/HD.scrollWidth;if(z<1)HD.style.zoom=z.toFixed(3)}
+    else{cd.insertBefore(HD,B);pw=Math.min(W*.5,h*.36*1.5);C2.style.width=W+'px';P.style.width=pw+'px';lh=h-HD.offsetHeight-Math.max(pw/1.5,K.offsetHeight)-26;lw=W}
+    P.style.height=parseFloat(P.style.width)/1.5+'px';L.style.width=lw+'px';var rh=Math.max(40,Math.min(land?108:112,Math.floor((lh+5)/N)-5)),cf=Math.max(20,Math.min(land?27:32,rh*.4)),aw=Math.ceil(cf*7.7),fs=Math.min(84,rh*.8),i;R.forEach(function(x){x.d.style.height=rh+'px';x.a.style.width=aw+'px'});L.style.setProperty('--mwc',cf+'px');
+    for(i=0;i<30;i++){L.style.setProperty('--mwf',fs.toFixed(1)+'px');R.forEach(function(x){x.r.style.zoom='';puFit(x.r)});var mh=0,mw=0;R.forEach(function(x){mh=Math.max(mh,x.r.offsetHeight);mw=Math.max(mw,x.r.offsetWidth)});if(mh<=rh-6&&mw<=lw-aw-60)break;fs*=.96}
+    FR.forEach(pos)}
+  S.lay=lay;
+  /*〔中文〕開關（老師：預設不出現，按了，每個英文字的正下方才有中文）*/
+  function zd(){zb.classList.toggle('on',!!S.zo);zb.textContent='中文：'+(S.zo?'開':'關');L.classList.toggle('zo',!!S.zo)}
+  zb.onclick=function(){S.zo=S.zo?0:1;zd();lay()};zd();
+  function stage(k,a,z,z2){P.setAttribute('data-s',k+1);P.setAttribute('data-a',a);var m=P.querySelectorAll('.mz');if(z!=null){m[0].textContent=z;m[1].textContent=z2||''}}
+  /* 字接上來：上面那一行的字滑下來；新的那一塊從「還少什麼」飛過來 */
+  function bring(k,n){var x=R[k],F=x.s.fr||[],nw=x.w.filter(function(w,i){return !F[i]});R.forEach(function(y,j){y.d.classList.toggle('now',j===k);if(j<k)y.w.forEach(function(w){w.classList.remove('k-gold')})});x.d.classList.add('on');bs.forEach(function(b){b.classList.remove('hit0','hit1')});tell('');stage(k,0);
+    x.w.forEach(function(w){w.style.transition='none';w.classList.add('in')});nw.forEach(function(w){w.classList.add('k-gold')});FR.forEach(pos);if(quick()||S.qk){if(x.s.bx&&x.s.bi)x.s.bx.forEach(function(b){frame(x,b[0],b[1],b[2])});T(n,30);return}
+    var from=k&&F.length?QR(R[k-1].a):null;x.w.forEach(function(w,i){if(!w.animate)return;var q=QR(w),z=zmOf(w),f=F[i],o=f?QR(R[f[0]].w[f[1]]):null;if(o){var dx=(o.left-q.left)/z,dy=(o.top-q.top)/z,t0='translate('+dx+'px,'+dy+'px)';w.animate([{transform:t0},{transform:t0,offset:.12},{transform:'none'}],{duration:1000/spd(),easing:'ease-in-out'});return}
+      var fx=from?((from.left+from.width*.4)-(q.left+q.width/2))/z:0,fy=from?((from.top+from.height/2)-(q.top+q.height/2))/z:-90;w.style.zIndex=6;w.animate([{transform:'translate('+fx+'px,'+fy+'px) scale(.4)',opacity:0},{transform:'translate('+fx+'px,'+fy+'px) scale(.7)',opacity:from?.2:0,offset:from?.4:.1},{transform:'translate('+fx*.24+'px,'+(fy*.24-14)+'px) scale(1.3)',opacity:1,offset:.76},{transform:'none',opacity:1}],{duration:1500/spd(),easing:'ease-in-out'})});
+    T(function(){if(nw.length)burst(nw[nw.length>1&&isP(nw[nw.length-1])?0:nw.length-1].querySelector('.lt'));if(x.s.bi)x.s.bx.forEach(function(b){frame(x,b[0],b[1],b[2],1)});T(n,350)},nw.length?1500:1050)}
+  function ask(k,n){var x=R[k];x.a.className='mwa qq';x.a.textContent='意思完整嗎？';if(A.fast||S.qk||(window.__L34FAST&&!window.__MWASK)){show1(k,null,n);return}tell('想一想，再按：意思完整嗎？');Q.classList.add('ask');var me=cur={k:k,n:n},t=0;(function w(){if(cur!==me)return;if(A.auto&&++t>13){cur=null;show1(k,null,n);return}T(w,500)})()}
+  function show1(k,my,n){var x=R[k],s=x.s,bad=my!=null&&s.ok!==2&&my!==s.ok;Q.classList.remove('ask');if(bad){tell('再想一想，看圖…');stage(k,1,s.q.replace(/　.*/,''),s.q2);T(function(){done1(k,s.ok,n)},1300);return}done1(k,my==null?s.ok===2?1:s.ok:my,n)}
+  function done1(k,v,n){var x=R[k],s=x.s;bs[v].classList.add('hit'+v);x.a.className='mwa '+(s.ok===1?'ok':s.ok===2?'hf':'no')+(quick()?'':' pop');x.a.innerHTML='<i>'+(s.ok?'✔':'✖')+'</i>'+esc(s.q);stage(k,1,s.pz||s.q,s.q2);tell(s.t);if(s.bx&&!s.bi)s.bx.forEach(function(b){frame(x,b[0],b[1],b[2],1)});if(s.ok===2)dot(x);if(s.ok===1)x.w.forEach(function(w){if(isP(w))puGlow(w,1500)});T(n,S.qk?700:s.w||2600)}
+  c.st.forEach(function(s,k){steps.push(function(n){if(k===0)lay();bring(k,n)});if(!S.qk)steps.push(function(n){readRow(s.r.en,s.r.v,wordsOf(R[k].r),function(){T(n,300)})});steps.push(function(n){ask(k,n)})});
+  steps.push(function(n){var x=R[N-1];R.forEach(function(y){y.d.classList.remove('now')});FR.forEach(function(f){if(f._dot&&f.parentNode){f.parentNode.removeChild(f)}});FR=FR.filter(function(f){return !f._dot});x.d.classList.add('now');tell(c.end||'');x.w.forEach(function(w){w.classList.remove('k-gold')});readRow(x.s.r.en,x.s.r.v,wordsOf(x.r),function(){x.w.forEach(function(w){if(isP(w))puGlow(w,1500)});T(n,900)})});
+  c.again=function(n){var x=R[N-1];readRow(x.s.r.en,x.s.r.v,wordsOf(x.r),function(){T(n,300)})};
+  S.only=function(k,L){return k==='the'?L:L.slice(-1)};/* 下面的按鈕：the 每一行都亮；其他只看最後那一行 */
+  lay()};
 /* ── 交卷前檢查：下面的按鈕自己一個一個亮 ── */
 KIND.chk=function(c,cd,steps,twice){var box=el('div','ckr');cd.appendChild(box);
   var X=c.rows.map(function(r){var e=paint(rowEl(r));box.appendChild(e);return {r:e,d:r}});X.forEach(function(x){fitRow(x.r,innerWidth-60)});lft2(box);
@@ -343,7 +380,7 @@ function lft2(box){var rs=arr(box.children),z=1;rs.forEach(function(r){z=Math.mi
 /* 每一種頁：畫好以後，下面放按鈕 */
 Object.keys(KIND).forEach(function(k){var F=KIND[k];KIND[k]=function(c,cd,steps,twice){F(c,cd,steps,twice);bar(cd,k)}});
 /* 換頁：〔標點提示〕變回關（老師：每一頁預設沒有）；同一頁按〔再一次〕不會關 */
-var SC0=scene;scene=function(n,fast){if(n!==S.pn){S.pt=0;S.pn=n}S.zp=null;S.lk=null;S.lay=null;S.gl=null;fxClear();tapOff();SC0(n,fast);dress($('#card'));if(S.lay)S.lay()};
+var SC0=scene;scene=function(n,fast){if(n!==S.pn){S.pt=0;S.zo=0;S.pn=n}S.only=null;S.zp=null;S.lk=null;S.lay=null;S.gl=null;fxClear();tapOff();SC0(n,fast);dress($('#card'));if(S.lay)S.lay()};
 var SH0=show;show=function(id){if(id!=='ani'){S.pt=0;S.pn=-1;fxClear();if(S.qk)qkSet(0)}SH0(id)};
 /* ══〔⏩ 快速複習〕══ 大廳一顆（從第 1 個重點開始）、每一頁下面一顆（從這一頁開始）；再按一次 ＝ 回到平常的速度 */
 function qkDraw(){var b=$('#cQk');if(!b)return;b.classList.toggle('on',!!S.qk);b.textContent=S.qk?'⏹ 停止快速複習':'⏩ 快速複習'}

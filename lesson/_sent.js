@@ -15,6 +15,8 @@
  *   cut    整句縮寫（紅色的 i 飛走 ➜ 紅色的 ’ 掉下來）：{it:[[完整的列, 縮寫的列],…]}
  *   ask    先問再回答（上面問、下面答，一條一條線連下來）：{rows:[問, 答], lk:[[問句第幾個字, [回答第幾個字…], 提示, 線的顏色],…]}
  *   qa     多兩種：rev:{zq, cl} ＝ 同一頁反過來再做一次；fam:[{e, z, g:'He'／'She', r}]＋ans:{He, She} ＝ 換一位家人，選 He 還是 She
+ *   whole 意思完整嗎？（2026-12-26 訊息 76）：{st:[{r:列, ok:0 還少／1 完整／2 意思完整了、少句點, q:'還少什麼（短）', t:'原因', fr:[[從第幾行, 第幾個字]｜0 新的,…], bx:[[第幾個字, 到第幾個字, 顏色]]}], ph:圖的資料夾}
+ *          一行一行問：學生按〔❌ 還不完整〕〔✅ 完整〕才揭曉；〔中文〕開關預設關（老師指定）；圖 ph/mw_a b c（三間臥室）、mw_i（我）、mw_q（誰？）
  * 🔒 am 的 a、are 的 a、is 的 i、’ 一律紅色（.rv）；〔⏩ 快速複習〕＝ S.qk（語音 1.2 倍、等的時間一半、只唸整句、自己換頁）
  * 🔒 畫面上只有正確的英文；「漏掉」一律用虛線空格表示（老師第七十七次：不要看錯句）。
  * 🔒 顏色（老師 2026-12-25 訊息 41：「中文的你是紅色，英文的你卻不是，反而 Are 是紅色」）：同一個意思 ＝ 同一個底色（paint）
@@ -63,6 +65,45 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 /* 問句先看到頭和尾：中間的字先畫底線、最後的 ? 先淡淡的 */
 .w.slot{opacity:1!important;transform:none!important}.w.slot .lt,.w.slot .zh{visibility:hidden}.w.slot::before{content:"";position:absolute;left:.12em;right:.12em;top:1.04em;height:.07em;border-radius:.04em;background:rgba(255,255,255,.6)}
 .kk .w.ghost>.lt{background:rgba(255,159,46,.12)!important;border:.045em dashed #FF9F2E;box-shadow:none!important}body .kk .w.ghost .gp>b{color:#FFB761!important}.kk .w.ghost.xwh>.lt{background:rgba(34,197,94,.14)!important;border-color:#22C55E}body .kk .w.ghost.xwh .gp>b{color:#7CF0A0!important}.kk .w.pu.ghost.k-q>.lt{background:rgba(250,255,43,.12)!important;border-color:#FAFF2B}body .kk .w.pu.ghost.k-q .gp>b{color:#FAFF2B!important}.w.ghost .zh{opacity:.6}
+/* 意思完整嗎？（老師 2026-12-26 訊息 76）：左邊 6 行（整條高度）；右邊 標題＋〔中文〕、圖、說明、兩顆按鈕（固定在同一個地方，不移動，只發光）*/
+.mwb{display:flex;width:100%;gap:18px;align-items:stretch;justify-content:center}.mwb.pt{flex-direction:column;gap:12px;align-items:center}
+.mwh{display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap}.mwh .ah{white-space:nowrap}
+.mwh button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:2px 14px;border-radius:16px;border:3px solid #59648C;background:#1A2140;color:#E4EAFF;font:900 22px/1.2 var(--zh)}.mwh button::before{content:"";width:40px;height:22px;border-radius:99px;background:#59648C radial-gradient(circle at 11px 50%,#fff 0,#fff 8px,transparent 9px)}
+.mwh button.on{background:#0F4A36;border-color:#4CE08E;color:#fff}.mwh button.on::before{background:#22C77E radial-gradient(circle at 29px 50%,#fff 0,#fff 8px,transparent 9px)}
+.mwl{flex:none;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;--mwf:44px;--mwc:26px}
+.mwr{position:relative;display:flex;align-items:center;box-sizing:border-box;border-radius:16px;border:2px dashed rgba(140,160,215,.26);padding:0 8px;transition:background .3s,border-color .3s}
+.mwr.on{border-style:solid;border-color:rgba(140,160,215,.42);background:rgba(28,42,92,.42)}.mwr.now{border-color:#FFD54A;background:rgba(255,213,74,.12)}
+.mwn{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 19px/1 var(--en);color:#C9D3F0;background:#26356E;margin-right:8px}.mwr.now .mwn{background:#FFD54A;color:#2A1D00}
+.mwe{flex:1 1 auto;min-width:0}.mwe .row{--fs:var(--mwf);justify-content:flex-start;position:relative;width:max-content}.mwe .w{padding-top:0;padding-bottom:0}.mwl:not(.zo) .row .zh{display:none}.mwe .row .zh{font-size:max(20px,.44em);line-height:1.12;margin-top:0;padding-top:0;border-top-width:2px}
+/* 中文關、沒有注音：I’m 靠緊（兩個字是一個字的樣子）；開了中文、注音才留「我」「是」的位置 */
+body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{padding-right:0;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}body.md0 .mwl:not(.zo) .w.ct{margin-left:calc(-1 * var(--gp))}body.md0 .mwl:not(.zo) .w.ct>.lt{border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.mwnb{display:inline-block;max-width:100%}
+.mwa{flex:none;box-sizing:border-box;font:900 var(--mwc)/1.2 var(--zh);color:#FFE38A;white-space:nowrap;text-align:left;display:flex;align-items:center;gap:.3em}
+.mwa i{font-style:normal;flex:none;width:1.36em;height:1.36em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.92em;color:#fff}
+.mwa.no{color:#FFC4BC}.mwa.no i{background:#E5484D}.mwa.hf{color:#FFE38A}.mwa.hf i,.mwa.ok i{background:#1FA463}.mwa.ok{color:#8CF5B8}
+.mwa.pop{animation:mwpo .5s cubic-bezier(.2,.8,.3,1.4)}@keyframes mwpo{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none}}
+.mwa.qq{animation:mwqq 1s ease-in-out infinite alternate}@keyframes mwqq{0%{opacity:.62}100%{opacity:1}}
+/* 一塊一塊：in the bedroom 自己一個框、I’m 自己一個框 */
+.mwf{position:absolute;box-sizing:border-box;border-radius:.24em;pointer-events:none;border:3px solid #8FE9D6;box-shadow:0 0 12px rgba(143,233,214,.45)}.mwf.gd{border-color:#FFD84D;box-shadow:0 0 12px rgba(255,216,77,.45)}.mwf.pop{animation:mwpo .5s cubic-bezier(.2,.8,.3,1.4)}
+.mwd{position:absolute;box-sizing:border-box;border:3px dashed #FFD54A;border-radius:.16em;animation:mwqq .7s ease-in-out infinite alternate;pointer-events:none}
+/* 右邊那一欄 */
+.mwc2{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.mwb.pt .mwc2{flex-direction:row;gap:16px}.mwk{display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%}.mwb.pt .mwk{flex:1 1 0;min-width:0}
+.mwk .shl{display:flex;flex-direction:column;justify-content:center;min-height:2.7em;font-size:clamp(23px,3.2vh,30px);line-height:1.35}.mwk .shl u{padding:0 .16em;margin:0 .04em}.mwq{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.mwq button{flex:1 1 auto;min-height:66px;padding:4px 10px;border-radius:18px;font:900 clamp(21px,2.9vh,28px)/1.2 var(--zh);color:#fff;border:3px solid #6F86A6;background:#22324A;white-space:nowrap;opacity:.42;pointer-events:none;transition:opacity .25s}
+.mwq.ask button{opacity:1;pointer-events:auto;animation:mwgl 1.1s ease-in-out infinite alternate}.mwq.ask .b0{border-color:#FF9A92;background:#5A2230}.mwq.ask .b1{border-color:#6FE3A1;background:#17513A}@keyframes mwgl{0%{box-shadow:0 0 0 rgba(255,213,74,0)}100%{box-shadow:0 0 18px rgba(255,213,74,.85)}}
+.mwq button.hit0{opacity:1;border-color:#FF9A92;background:#8E2B34}.mwq button.hit1{opacity:1;border-color:#8CF5B8;background:#1E7A50}
+/* 圖：三間臥室 ➜ 這一間 ➜ 裡面 ➜ 誰 ➜ 我 ➜ 我在臥室裡 */
+.mwp{position:relative;flex:none;border-radius:20px;background:#0F1838;border:3px solid #33458A;overflow:hidden}
+.mwp div,.mwp img{position:absolute;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease,opacity .45s ease}.mwp .mwi{overflow:hidden;border-radius:14px}.mwp .mwi img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+.mwp .ma{left:1.5%;top:1.5%;width:47.5%;height:47.5%}.mwp .mb{left:51%;top:1.5%;width:47.5%;height:47.5%}.mwp .mc{left:26%;top:51%;width:48%;height:47.5%}
+.mwp .mi{left:43.7%;top:42.2%;width:23.4%;opacity:0}.mwp .mq,.mwp .mo{width:23.4%;opacity:0}.mwp .mq{left:43.7%;top:42.2%}.mwp .mo{left:2.5%;top:36%}
+.mwp:not([data-s="1"]) .ma,.mwp:not([data-s="1"]) .mb{opacity:0}.mwp:not([data-s="1"]) .mc{left:0;top:0;width:100%;height:100%;border-radius:0}
+.mwp[data-s="2"][data-a="1"] .mc{left:30%;top:15%;width:67%;height:67%;border-radius:14px;box-shadow:0 0 0 4px #FFD54A}.mwp[data-s="2"][data-a="1"] .mq{left:59.3%;top:43.3%;width:15.7%;opacity:1}.mwp[data-s="2"][data-a="1"] .mo{left:7%;top:43.3%;width:15.7%;opacity:1}
+.mwp[data-s="3"] .mc{box-shadow:inset 0 0 0 7px #8FE9D6}.mwp[data-s="3"][data-a="1"] .mq{opacity:1}
+.mwp[data-s="4"] .mc{opacity:0}.mwp[data-s="4"] .mi{left:33%;top:5%;width:34%;opacity:1}.mwp[data-s="5"] .mi,.mwp[data-s="6"] .mi{opacity:1}
+.mwp .mz{left:50%;top:50%;transform:translate(-50%,-50%);font:900 clamp(22px,3.2vh,32px)/1.2 var(--zh);color:#fff;background:rgba(10,18,52,.88);border:3px solid #FFD54A;border-radius:999px;padding:.1em .6em;white-space:nowrap;opacity:0;transition:opacity .35s ease}
+.mwp[data-a="1"] .mz{opacity:1}.mwp .mz2{display:none}.mwp[data-s="2"] .mz{left:67%;top:27%}.mwp[data-s="2"] .mz2{display:block;left:15.5%;top:27%}.mwp[data-s="3"] .mz{left:55%;top:31%}.mwp[data-s="4"] .mz{left:50%;top:88%}.mwp[data-s="5"] .mz,.mwp[data-s="6"] .mz{left:50%;top:14%;border-color:#4CE08E;color:#B8FFD6}
+.mwp.nt div,.mwp.nt img{transition:none}
 /* 按了按鈕、唸到標點：稍微放大、稍微發光，再變回來 */
 .row .w .glw,.szt .glw{animation:glw 2.3s ease-in-out both}@keyframes glw{0%,100%{transform:none;filter:none}16%,80%{transform:scale(1.17);filter:drop-shadow(0 0 .06em #FFF6B8) drop-shadow(0 0 .2em #FFC400)}}
 .row .w .glc,.szt .glc{animation:glc 2.3s ease-in-out both;transform-origin:50% 80%;border-radius:.12em}@keyframes glc{0%,100%{transform:none;background:rgba(255,240,77,0);box-shadow:none}16%,80%{transform:scale(1.36);background:#FFF04D;box-shadow:0 0 0 .05em #fff,0 0 .34em .08em #FFC400}}
