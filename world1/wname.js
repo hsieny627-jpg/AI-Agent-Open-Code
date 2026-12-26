@@ -49,7 +49,7 @@
     var g = this, q, fu = g.forceU, go; if (!live(g)) return UL.call(g, b, f); q = which(g); go = function () { g.lockT = 2; if (q[2]) g.forceU = q[2]; UL.call(g, b, f); g.forceU = fu; g.nmK = null; };
     EN.bar(g); if (!q[1] && g.en < 100 && !fu) return cut3(g, b, f); g.nmK = q[0]; if (g.nmU.indexOf(q[0]) < 0) g.nmU.push(q[0]); g.nameQ(q[0], function () { if (!q[1] || g.en >= 100) g.en = g.enV = 50; go(); });
   };
-  /* 沒有滿：衝過去，左右上連砍三刀（見習戰士只有一刀，升上勇敢戰士才有三刀）*/
+  /* 沒有滿：衝過去，左右上連砍三刀（見習戰士只有一刀，升上銀刃劍士才有三刀）*/
   function cut3(g, b, f) {
     var c = b.core(), p = g.p, x = c.x - 1.6, y = c.y + .3, i, N = W.RK && !W.RK.can(g, 'triple') ? 1 : 3, hit = function () { g.hero.cn = 0; for (i = 0; i < N; i++) (function (i) { g.after(i * .10, function () { W.fx(g.e, 'slash', { x: c.x - .6 + i * .3, y: c.y + .2, z: c.z + 1.8 + i * .1, s: 5.4 + i * 1.2, d: .30, r: [-.8, .7, 0][i], fx: i === 1 ? -1 : 1, a: 1.2, g0: .85, g1: 1.15, ro: 12, c: g.hero.K.fx }); g.e.sparks({ x: c.x - .8, y: c.y, z: 1 }, 14, 8, '#ffe27a', .28); g.kick = .8; if (i < N - 1) b.hit(0); else f('cut'); }); })(i); };
     p.st = 'play'; g.lockT = 2; if (!g.dash(x, y, hit)) return hit(); if (p.d) { p.d.s = .24; if (p.d.b) p.d.b = [x, y - .95]; } g.kick = 1.4;

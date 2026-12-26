@@ -69,7 +69,7 @@
     v = b[q.k === 'phx' ? pick(['t5', 't4', 'w3L', 'w3R']) : q.gr > .5 ? pick(['fcL', 'fcR', 'hdL', 'hdR']) : pick(['t5', 't4', 'fcL', 'hdR'])].getWorldPosition(a0); g.e.p(v.x, v.y, v.z, -q.vx * .1 + rnd(-.6, .6), rnd(.1, 1.1), rnd(-.2, .4), rnd(.4, .9), rnd(.10, .28), lin(pick(c)).multiplyScalar(1.3), q.k === 'phx' ? 4 : q.k === 'kir' ? 1 : pick([0, 3]), q.k === 'phx' ? -1.2 : .3, .8);
   };
   /* ===== 出招：撲過去（星虎、麒麟、鳳凰）或原地噴光（銀河龍）；到了那一刻叫 f() ===== */
-  PP.atk = function (x, y, f) { var q = this; if (!q.on || q.at || q.ap < .8 || (W.RK && !W.RK.can(q.g, 'pet'))) return false; /* 升到黃金將軍，夥伴才會一起打 */ q.at = { t: 0, x0: q.x, y0: q.y, z0: q.z, x: x, y: y, f: f, h: 0, d: x >= q.x ? 1 : -1 }; q.rl = 1; return true; };
+  PP.atk = function (x, y, f) { var q = this; if (!q.on || q.at || q.ap < .8 || (W.RK && !W.RK.can(q.g, 'pet'))) return false; /* 升到獅心統帥（第 4 階），夥伴才會一起打 */ q.at = { t: 0, x0: q.x, y0: q.y, z0: q.z, x: x, y: y, f: f, h: 0, d: x >= q.x ? 1 : -1 }; q.rl = 1; return true; };
   PP.atUp = function (dt) {
     var q = this, g = q.g, a = q.at, d = q.k === 'gdr' ? .30 : .24, u, e; a.t += dt; u = clamp(a.t / d, 0, 1); e = u * u * (3 - 2 * u); q.fl = true; q.gr += (0 - q.gr) * Math.min(1, dt * 14); q.yw += ((a.d > 0 ? -.12 : -(PI - .12)) - q.yw) * Math.min(1, dt * 16);
     if (q.k === 'gdr') { q.y += ((a.y0 + .55) - q.y) * Math.min(1, dt * 8); q.vx = 0; q.pt = lerp(q.pt, .16, Math.min(1, dt * 12)); }

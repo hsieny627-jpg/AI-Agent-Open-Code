@@ -88,7 +88,7 @@
   /* ===== 大招的流程 ===== */
   var HTN = { tiger: 1.62, lion: 1.86, wave: 1.96 }, NM = { tiger: '雷電猛虎！', lion: '火焰獅子！', wave: '奔馬巨浪！' };
   W.ULTS = ['dragon', 'phx', 'tiger', 'lion', 'wave'];
-  /* 位階愈高，大招愈多（老師 12/26 訊息 68）：精銳戰士有冰鳥、星光騎士有金龍；最少三種 */
+  /* 位階愈高，大招愈多（老師 12/26 訊息 68）：精銳戰士有冰鳥、星際戰士有金龍；最少三種 */
   W.ultOK = function (g) { var i = W.RK && g.rkI !== undefined ? g.rkI : 9; return function (k) { return k === 'dragon' ? i >= 3 : k === 'phx' ? i >= 2 : true; }; };
   var UL0 = P.ult; P.ult = function (b, f) {
     var g = this, k = g.forceU || W.bag('ult', W.ULTS, W.ultOK(g)), fu = g.forceU; if (k === 'dragon' || k === 'phx') { g.forceU = k; UL0.call(g, b, f); g.forceU = fu; return; }
