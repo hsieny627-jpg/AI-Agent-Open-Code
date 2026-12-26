@@ -12,6 +12,8 @@
   W.BOT.bull = { n: '機械蠻牛', img: 'bull', W: 1024, H: 1024, s: 2.35 / 660, ox: 555, oy: 687, cx: 555, cy: 320, h: 2.2, sw: 1.75, far: [40, 12], fr: ['fu', 'fl', 'fm', 'ff'], bk: ['hu', 'hm', 'hl', 'hf'], hl: 0, pt: { hd: ['hd', 130, 260], to: ['bd', 480, 320], hip: ['bd', 555, 320], hR: ['hd', 60, 60], hL: ['ff', 360, 660], fR: ['ff', 360, 670], fL: ['hf', 800, 670] } };
   /* 機械飛龍：wg ＝ 翅膀的零件（wa 上臂、wf 前臂、wm 紅色的膜、ws 小骨頭、w1～w4 四片光刃）；q.fly 0～1 ＝ 在天上（1 ＝ 停在空中拍翅膀）*/
   W.BOT.dragon = { n: '機械飛龍', img: 'dragon', W: 1024, H: 1024, s: 3.1 / 607, ox: 420, oy: 698, cx: 420, cy: 440, h: 3.0, sw: 2.0, far: [40, -6], fr: ['fu', 'fl', 'fh'], bk: ['hu', 'hm', 'hl', 'hf'], wg: ['wm', 'ws', 'wa', 'wf', 'w1', 'w2', 'w3', 'w4'], hl: 1, pt: { hd: ['hd', 90, 200], to: ['bd', 300, 440], hip: ['bd', 440, 470], hR: ['jw', 70, 258], hL: ['fh', 205, 650], fR: ['fh', 205, 672], fL: ['hf', 440, 690], cr: ['bd', 152, 470], wt: ['w2', 600, 214] } };
+  /* 深海龍：身體 ＝ 一條會彎的長條（D.wv），頭、下巴、鰭 ＝ 一片一片；ox oy ＝ 胸口（整隻轉的中心）；沒有腳，不當橋上和擂台的對手 */
+  W.BOT.levi = { n: '深海龍', img: 'levi', W: 2048, H: 1024, s: .0100, ox: 330, oy: 330, cx: 330, cy: 330, h: 3.0, sw: 0, far: [58, -26], fr: ['f1'], bk: ['f2'], wv: 1, pt: { hd: ['hd', 110, 180], ey: ['hd', 80, 181], ms: ['hd', 34, 214], jt: ['jw', 40, 262], cr: ['hd', 188, 96], ba: ['bd', 640, 270] } };
   W.BEASTS = ['wolf', 'rex', 'bull', 'dragon'];
   /* 一邊的翅膀：p 拍到哪裡（弧度）、k 拍多大力、o 張多開（－1 收起來～1 全開）、b 往下壓多少 */
   function wing(o, p, k, op, b) { var u = sin(p + .45 * sin(p)), v = sin(p - .75), e = (op + 1) / 2; o.wa = lerp(.42, -.16, e) + b * .8 + (u > 0 ? .50 : .34) * k * u; o.wf = lerp(.36, -.06, e) + b * .5 + .40 * k * v; o.wm = lerp(.16, 0, e) + .16 * k * v; o.ws = .16 * k * sin(p - 1.3); u = lerp(-.30, .17, e) + .13 * k * sin(p - 1.2); o.w1 = lerp(.34, -.12, e) - u * .9; o.w2 = lerp(.12, -.04, e) - u * .28; o.w3 = lerp(-.14, .04, e) + u * .34; o.w4 = lerp(-.34, .10, e) + u * .9; }
@@ -35,6 +37,22 @@
     D.bd = [x, y]; A.sh = A.fu * .30; if (!B.zs) { B.zs = {}; B.fr.concat(B.bk, B.wg).forEach(function (s) { B.zs[s] = 1; }); } for (e in A) if (Z[e] === undefined || !B.zs[e]) Z[e] = A[e];
   }
 
+  /* 深海龍的身體：從胸口往兩邊一小段一小段接起來，每一段轉多少 th ➜ 像海浪一樣往後傳 */
+  var LN = 46, LA = 120, LB = 1310, L0 = 372, LY = 345, LD = (LB - LA) / LN;
+  function Wv() { this.n = 'bd'; this.nx = 44; this.th = []; this.cx = []; this.cy = []; }
+  Wv.prototype.set = function (f) { var q = this, i, i0 = Math.round((L0 - LA) / LD), a; for (i = 0; i <= LN; i++) q.th[i] = f(LA + LD * i); q.cx[i0] = LA + LD * i0; q.cy[i0] = LY; for (i = i0 + 1; i <= LN; i++) { a = (q.th[i] + q.th[i - 1]) / 2; q.cx[i] = q.cx[i - 1] + cos(a) * LD; q.cy[i] = q.cy[i - 1] + sin(a) * LD; } for (i = i0 - 1; i >= 0; i--) { a = (q.th[i] + q.th[i + 1]) / 2; q.cx[i] = q.cx[i + 1] - cos(a) * LD; q.cy[i] = q.cy[i + 1] - sin(a) * LD; } };
+  Wv.prototype.map = function (x, y) { var q = this, k = (x - LA) / LD, i = mx(0, mn(LN - 1, Math.floor(k))), u = k - i, a = lerp(q.th[i], q.th[i + 1], mx(0, mn(1, u))); return [lerp(q.cx[i], q.cx[i + 1], u) - sin(a) * (y - LY), lerp(q.cy[i], q.cy[i + 1], u) + cos(a) * (y - LY), a]; };
+  Wv.prototype.at = function (x, y) { var w = this.map(x, y), c = cos(w[2]), s = sin(w[2]); return [c, s, -s, c, w[0] - c * x + s * y, w[1] - s * x - c * y]; };
+  function levi(f, B, A, Z, D, t, q) {
+    var r = q.run || 0, hk = q.hk || 0, at = q.at === undefined ? -1 : q.at, ro = q.roar || 0, ly = q.lay || 0, p = (q.ph === undefined ? t * lerp(.34, .62, r) : q.ph) * TAU, w = D.wv = D.wv || new Wv(), am = lerp(.62, 1.12, r) * (1 - .55 * ly), e = 0, op, x = 0, y = 13 * sin(p), u, bn = q.bend || 0, nk = 0;
+    /* 咬：往後縮、嘴巴張到最大 ➜ 衝出去、咬下去 ➜ 慢慢收回來 */
+    op = .10 + .07 * sin(t * 2.1); if (ro) op = lerp(op, 1.0, ro); if (at >= 0) { e = at < .34 ? -io(at / .34) : at < .48 ? lerp(-1, 1, io((at - .34) / .14)) : 1 - sm(.50, .80, at); op = at < .34 ? lerp(op, 1.12, io(at / .30)) : at < .44 ? 1.12 : at < .50 ? lerp(1.12, -.02, (at - .44) / .06) : lerp(-.02, op, sm(.62, .80, at)); u = mx(0, e); x += -210 * u + 95 * mx(0, -e); nk = .20 * mx(0, -e) - .16 * u; } op = lerp(op, .30, hk); op = lerp(op, .03, ly);
+    w.set(function (x) { var u = (x - L0) / 900, k = u > 0 ? lerp(.06, .34, mn(1, u * 1.15)) : lerp(.06, .10, mn(1, -u * 4)); return am * k * sin(p - (x - L0) * TAU / 860) + bn * u * (u > 0 ? 1 : .6) + (u < 0 ? nk * mn(1, -u * 4.2) + .14 * ro * mn(1, -u * 4.2) - .22 * ly * mn(1, -u * 4) : .10 * mx(0, e) * u); });
+    A.bd = .035 * sin(p + .7) + hk * .10 - .03 * mx(0, e); A.hd = -.05 * sin(p + .3) - nk * .8 + .05 * ro + .02 * ro * sin(t * 44) + hk * .16 + (q.hd || 0); A.jw = lerp(.52, -.16, op); x += hk * 60; y += ly * 30;
+    A.f1 = .10 + .26 * sin(p - .9) * lerp(.6, 1, r) + .42 * mx(0, e) - .2 * ly; A.f2 = .05 + .26 * sin(p - 2.0) * lerp(.6, 1, r) + .2 * mx(0, e); Z.f1 = A.f1 + .22 * sin(p - 1.5) - .14; Z.f2 = A.f2 + .2 * sin(p - 2.7) - .12;
+    D.bd = [x, y]; if (!B.zs) B.zs = { f1: 1, f2: 1 }; for (e in A) if (Z[e] === undefined || !B.zs[e]) Z[e] = A[e];
+  }
+
   /* 一隻前腳：a ＝ 這隻腳走到哪裡（弧度）、k ＝ 跑多用力 */
   function fore(B, o, a, k, wk) {
     var f = B.fr, sw = mx(0, cos(a)), st = sin(a), am = lerp(.30, .74, k) * wk; o[f[0]] = (st * am + .06 * k) ; if (f.length === 3) { o[f[1]] = -(.95 * k + .5) * sw * wk + .16 * mx(0, -cos(a)) * wk; o[f[2]] = -.55 * sw * wk + .35 * mx(0, -st) * k * wk; } else { o[f[1]] = -(.75 * k + .4) * sw * wk; o[f[2]] = -(.55 * k + .3) * sw * wk; o[f[3]] = -.4 * sw * wk + .3 * mx(0, -st) * k * wk; }
@@ -42,7 +60,7 @@
   function hind(B, o, a, k, wk) { var f = B.bk, sw = mx(0, cos(a)), st = sin(a), am = lerp(.28, .66, k) * wk; o[f[0]] = st * am + .05 * k; o[f[1]] = (-.62 * k - .25) * sw * wk + .30 * mx(0, -st) * k * wk; o[f[2]] = (.78 * k + .3) * sw * wk - .22 * mx(0, -st) * k * wk; o[f[3]] = -.25 * sw * wk + .55 * mx(0, -st) * k * wk; }
   W.beastPose = function (f, n, t, q) {
     var B = W.BOT[n], A = f.A = f.A || {}, Z = f.Z = f.Z || {}, D = f.D = f.D || {}, r = q.run || 0, w = q.w || 0, k = mx(r, w * .35), mv = mx(r, w) > .02 ? 1 : 0, p = (q.ph === undefined ? t * lerp(1.15, 2.35, r) : q.ph) * TAU, i0 = sin(t * 2.0), hk = q.hk || 0, at = q.at === undefined ? -1 : q.at, ro = q.roar || 0, ly = q.lay || 0, e, x = 0, y = 0, u;
-    if (B.wg) return dragon(f, B, A, Z, D, t, q);
+    if (B.wv) return levi(f, B, A, Z, D, t, q); if (B.wg) return dragon(f, B, A, Z, D, t, q);
     var wk = mn(1, mx(r, w) * 3.2), iw = 1 - wk;
     if (mv) {
       if (n === 'rex') { hind(B, A, p, k, wk); hind(B, Z, p + PI, k, wk); A.bd = -.05 * r + .035 * sin(p * 2 + .4); y = -20 * k * Math.abs(sin(p + .5)); }
@@ -82,7 +100,7 @@
   var U = E3.U, V = U.V, clamp = U.clamp, lerp = U.lerp, rnd = U.rnd, TAU = U.TAU, PI = Math.PI;
   function dot() { var c = U.mk(64, 64), x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.5, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; }
   /* 一種動物一個大方塊清單（全部的零件一次畫完）*/
-  W.beastC = function (e, k, o) { var K = e._bst = e._bst || {}, id = k + ((o && o.id) || ''); if (K[id]) return K[id]; var c = K[id] = new W.Crowd(e, o || { ro: 1, dt: 1 }), r = W.root + 'world1/rd/' + W.BOT[k].img; c.a = c.t(r + '.webp'); c.d = c.t(dot()); c.P = null; fetch(r + '.json').then(function (q) { return q.json(); }).then(function (j) { c.P = j; }, function () { E3.fail = (E3.fail || 0) + 1; }); return c; };
+  W.beastC = function (e, k, o) { var K = e._bst = e._bst || {}, id = k + ((o && o.id) || ''); if (K[id]) return K[id]; var c = K[id] = new W.Crowd(e, o || { ro: 1, dt: 1 }), r = W.root + 'world1/rd/' + (o && o.hi || W.BOT[k].img); c.a = c.t(r + '.webp'); c.d = c.t(dot()); c.P = null; fetch(r + '.json').then(function (q) { return q.json(); }).then(function (j) { c.P = j; }, function () { E3.fail = (E3.fail || 0) + 1; }); return c; };
   if (!W.FOE) return;   /* World One 只要上面那些 */
   /* 脖子前面 ＝ 主角打得到的地方（ax）；身體往後面長出去 */
   var O = { wolf: { ol: [1, .42, .18, .55], sc: .80, ax: 235, to: ['bd', 290, 330], big: 1.12, fx: '#ff4a2c', hot: '#ffb45a', pf: [0, .02, 2.3, 23, .0] }, rex: { ol: [1, .30, .24, .55], sc: .74, ax: 250, to: ['bd', 380, 300], big: 1.25, fx: '#ff3a3a', hot: '#ff9a7a', pf: [0, .02, 2.3, 24, .0] }, bull: { ol: [.35, .78, 1, .55], sc: .84, ax: 215, to: ['bd', 290, 330], big: 1.18, fx: '#4ab8ff', hot: '#bfe8ff', pf: [0, .10, 2.3, 27, .06] }, dragon: { ol: [1, .34, .24, .55], sc: .80, ax: 120, to: ['bd', 230, 430], big: 1.3, fx: '#ff3a3a', hot: '#ffb27a', pf: [0, .02, 2.3, 24, .0] } };
