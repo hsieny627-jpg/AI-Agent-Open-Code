@@ -320,7 +320,42 @@ S44 = dict(name='rb4m', bone='b24', silver=1, C=dict(tone=silver, pre=pre44), no
     gem=[('F', 319, 434, 453, 566), ('S', 80, 448, 143, 556), ('S', 252, 364, 362, 478), ('F', 147, 374, 206, 446), ('F', 566, 374, 625, 446)],
     cape=dict(y=(505, 885), v=[(0, 505), (.79, 700), (1, 885)], l=[(505, 224), (560, 217), (636, 213), (715, 192), (829, 170), (885, 164)], hem=[(165, 844), (198, 847), (244, 869), (300, 880), (368, 885)]))
 S45 = dict(S44, name='rb4w', bone='b25', C=dict(tone=silver, pre=pre45, so=-14))
+# ── 第 2、3、5、6 階（老師還沒給圖 ➜ 先用 44、45 號的鎧甲換顏色、拿掉幾塊；戰神的 42、43 號不可以拿來改：老師說只有戰神可以穿）──
+def hsv(c): c = cv2.GaussianBlur(np.asarray(c, np.float32), (0, 0), .8); mx, mn = c.max(2), c.min(2); d = np.maximum(mx - mn, 1e-3); r, g, b = c[..., 0], c[..., 1], c[..., 2]; h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60; return h, d / np.maximum(mx, 1), mx
+def zones(c):  # 哪裡是鎧甲、鎧甲上的細線、布邊的細花紋、布、星星寶石、皮帶
+    h, sa, mx = hsv(c); E = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); k = sm(.36, .18, sa) * sm(50, 105, mx); kb = (k > .45).astype(np.uint8); big = cv2.dilate(cv2.morphologyEx(kb, cv2.MORPH_OPEN, E(11)), E(9)) & kb; thin = kb & (1 - big); cl = cv2.morphologyEx(big, cv2.MORPH_CLOSE, E(13)); line = cl & (1 - kb) & (mx < 125).astype(np.uint8)
+    G = lambda m: cv2.GaussianBlur(np.asarray(m, np.float32), (0, 0), .9); hb = (h > 183) & (h < 305); return dict(arm=G(big), trim=G(thin) * sm(120, 170, mx), line=G(line), cloth=sm(.22, .40, sa) * hb * sm(212, 176, mx) * sm(46, 74, mx), suit=sm(.10, .20, sa) * hb * sm(74, 46, mx), gem=sm(.20, .36, sa) * ((h > 165) & (h < 222)) * sm(172, 208, mx), lea=sm(.34, .52, sa) * ((h < 48) | (h > 345)) * sm(40, 80, mx))
+def ramp(L, *P): L = np.clip(L, 0, 1); x = [p[0] for p in P]; return np.stack([np.interp(L, x, [p[1][i] for p in P]) for i in range(3)], -1).astype(np.float32)
+def paint(Q):  # Q ＝ {哪裡: [(亮度, 顏色)…]} ➜ 換顏色（明暗照老師的圖）
+    def f(c):
+        c = np.asarray(c, np.float32); z = zones(c); L = c.mean(2) / 255; o = c.copy()
+        for k in ('lea', 'suit', 'cloth', 'arm', 'line', 'trim', 'gem'):
+            if k in Q: m = z[k][..., None]; o = o * (1 - m) + ramp(L, *Q[k]) * m
+        return o
+    return f
+def shine(L):  # 金屬、亮度、發光各多少：{哪裡: (金屬, 亮度, 發光)}
+    def f(raw): z = zones(raw); o = np.zeros(raw.shape[:2] + (3,), np.float32) + [0, .14, 0]; [np.copyto(o, o * (1 - z[k][..., None]) + np.array(v, np.float32) * z[k][..., None]) for k, v in L.items()]; return np.clip(o, 0, 1) * 255
+    return f
+CU = [(0, (40, 14, 16)), (.25, (92, 40, 38)), (.5, (160, 82, 72)), (.75, (218, 146, 126)), (1, (255, 224, 208))]      # 第 3 階：赤銅金的鎧甲、深紅色的布、紅寶石
+P3 = paint(dict(arm=CU, suit=[(0, (22, 6, 10)), (.3, (60, 14, 22))], trim=[(0, (120, 70, 20)), (.5, (226, 160, 60)), (1, (255, 226, 140))], cloth=[(0, (34, 4, 8)), (.2, (92, 10, 18)), (.42, (176, 24, 30)), (.7, (236, 82, 64))], gem=[(0, (120, 0, 10)), (.6, (235, 30, 44)), (.85, (255, 130, 110)), (1, (255, 240, 225))], lea=[(0, (20, 12, 12)), (.5, (92, 60, 48)), (1, (190, 150, 120))]))
+M3 = shine(dict(arm=(.62, .46, 0), trim=(.8, .6, 0), line=(.3, .2, 0), gem=(0, .6, .40)))
+P5 = paint(dict(arm=[(0, (4, 20, 76)), (.25, (10, 52, 150)), (.5, (24, 98, 222)), (.75, (92, 168, 255)), (1, (222, 242, 255))], suit=[(0, (10, 16, 40)), (.3, (30, 44, 92))], line=[(0, (150, 104, 30)), (.5, (240, 190, 84)), (1, (255, 232, 160))], trim=[(0, (150, 104, 30)), (.5, (240, 190, 84)), (1, (255, 236, 170))], cloth=[(0, (92, 116, 172)), (.16, (140, 166, 218)), (.36, (196, 216, 252)), (.7, (232, 244, 255))], gem=[(0, (190, 120, 20)), (.6, (255, 196, 60)), (.85, (255, 232, 150)), (1, (255, 252, 236))], lea=[(0, (90, 56, 16)), (.4, (214, 156, 62)), (1, (255, 230, 160))]))
+M5 = shine(dict(arm=(.66, .50, 0), trim=(.86, .62, 0), line=(.86, .60, 0), lea=(.8, .55, 0), cloth=(0, .20, 0), gem=(.1, .6, .40)))
+P6 = paint(dict(arm=[(0, (6, 8, 22)), (.3, (18, 22, 50)), (.6, (40, 48, 96)), (.82, (86, 100, 168)), (1, (196, 210, 255))], line=[(0, (190, 130, 36)), (.5, (250, 196, 84)), (1, (255, 236, 170))], trim=[(0, (170, 116, 30)), (.5, (246, 190, 78)), (1, (255, 236, 170))], cloth=[(0, (20, 8, 46)), (.2, (46, 20, 96)), (.42, (88, 44, 168)), (.7, (160, 110, 236))], gem=[(0, (40, 90, 255)), (.6, (90, 190, 255)), (.85, (190, 240, 255)), (1, (255, 255, 255))], lea=[(0, (16, 12, 30)), (.4, (60, 48, 96)), (1, (200, 180, 240))]))
+M6 = shine(dict(arm=(.70, .52, 0), trim=(.86, .62, .05), line=(.86, .62, .12), gem=(0, .6, .42)))
+LITE = ('pau', 'gau', 'elb', 'kn', 'shk', 'cui', 'win'); T3 = ('dsc', 'cowl', 'col2')
+def V2(q, n, **k): return dict(q, name=n, C=dict(q['C'], **{a: b for a, b in k.pop('C', {}).items()}), **k)
 SET = {'44': S44, '45': S45, '42': dict(name='rb7m', bone='b24'), '43': S43}
+for g, sr, q in (('m', '44', S44), ('w', '45', S45)):
+    SET['2' + g] = V2(q, 'rb2' + g, src=sr, keep=LITE, fat=1.035, only=1); SET['3' + g] = V2(q, 'rb3' + g, src=sr, C=dict(tone=P3), mats=M3, drop=('dsc',)); SET['5' + g] = V2(q, 'rb5' + g, src=sr, C=dict(tone=P5), mats=M5, big={'pau': 1.10}); SET['6' + g] = V2(q, 'rb6' + g, src=sr, C=dict(tone=P6), mats=M6, big={'pau': 1.24, 'tas': 1.12, 'gau': 1.10, 'shk': 1.12, 'kn': 1.10})
+def prune(s, o):  # 拿掉幾塊、放大幾塊
+    ks = [q[0] for q in s.M.pt]; st = [q[2] for q in s.M.pt] + [len(s.M.T)]; T, pt = [], []; hit = lambda k, L: any(k.startswith(p) and k[len(p):] in ('', 'L', 'R') for p in L)
+    for i, k in enumerate(ks):
+        if ('keep' in o and not hit(k, o['keep'])) or hit(k, o.get('drop', ())): continue
+        Q = s.M.T[st[i]:st[i + 1]]; z = [v for p, v in o.get('big', {}).items() if hit(k, (p,))]; z = (z[0] if z else 1) * o.get('fat', 1)
+        if z != 1 and Q: A = np.concatenate([t[0] for t in Q]); c = (A.min(0) + A.max(0)) / 2; Q = [(c + (t[0] - c) * z, *t[1:]) for t in Q]
+        pt.append((k, s.M.pt[i][1], len(T))); T += Q
+    s.M.T, s.M.pt = T, pt
 def bones(f): b = open(f, 'rb').read(); l = struct.unpack('<I', b[:4])[0]; return {q[0]: i for i, q in enumerate(json.loads(b[4:4 + l])['bones'])}
 if __name__ == '__main__':
-    n = _a[2]; o = SET[n]; s = build(n, o['name'], o); s.save(o['name'], mats(s, o), bones(os.path.join(_h, 'h', o['bone'] + 'r.bin'))); cape(s, o['name'], o)
+    n = _a[2]; o = SET[n]; s = build(o.get('src', n), o['name'], o); prune(s, o); s.save(o['name'], o['mats'](s.raw) if 'mats' in o else mats(s, o), bones(os.path.join(_h, 'h', o['bone'] + 'r.bin'))); cape(s, o['name'], o)

@@ -36,7 +36,7 @@
       free = function (sec, n) { var i, L; z.ph = 'f'; z.ft = 0; z.fs = sec; z.vt = 12; z.Dt = 12.6; g.tw(z, 'cx', por ? -.6 : -1.1, .6); g.tw(z, 'cy', por ? 1.4 : .35, .6); z.hx = por ? .9 : 1.5; z.hy = .5; tx = por ? -4.0 : -4.3; bn = 1.1; N.hint(g, 'chase', '手指按住，帶著主角逃！'); L = H.coins(z.bx + 10, Y1 + .3); if (sec > 4) L = L.concat(H.coins(z.bx + 32, Y1 + .3)); g.coins = new W.Coins(g, L, .84); for (i = 0; i < n; i++) z.pl.push(pillar(z, z.bx + 18 + i * 13 + rnd(-1, 1), (i + (z.q % 2)) % 2, por)); };
       /* 點錯：一口咬過來 ➜ 掉進地宮 */
       z.bite = function () { bt = 0; nb = 1; };
-      end = function () { z.ph = 'e'; e = 0; ev = 0; z.vt = 3; z.Dt = por ? 11.5 : 14.6; g.tw(z, 'cx', por ? -1.2 : -2.2, .9); g.tw(z, 'cy', por ? 1.0 : .5, .9); if (g.rd) { N.off(g); h.fly(W.bag('fw', Object.keys(W.FW), function (x) { return x !== g.wgk; })); } p.st = 'mode'; jx = p.x - z.bx; jy = p.y - Y1; };
+      end = function () { z.ph = 'e'; e = 0; ev = 0; z.vt = 3; z.Dt = por ? 11.5 : 14.6; g.tw(z, 'cx', por ? -1.2 : -2.2, .9); g.tw(z, 'cy', por ? 1.0 : .5, .9); if (g.rd) { N.off(g); h.fly(W.bag('fw', (W.FWL || Object.keys(W.FW)), function (x) { return x !== g.wgk; })); } p.st = 'mode'; jx = p.x - z.bx; jy = p.y - Y1; };
       g.mode = function (dt) {
         var hx, hy, u, i, m, v0 = z.v; e += dt; N.adv(g, z, dt, z.ph === 'q' ? 3.2 : 2.4); if (z.s && z.ph === 'q') N.stick(g, z.s, z.v * dt); b.on = b.ready() ? 1 : 0;
         if (z.ph === 'i') {
