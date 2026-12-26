@@ -76,7 +76,7 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
 
   /* 光之路上的新玩法（run.js、run2.js…）：每一種都從頭玩到降落。RUN=race,gear 只量這幾種；左右翻面、年級輪流 */
   if (ON('run')) for (const i of VL) {
-    const RL = (process.env.RUN || 'race,gear,herd,ball').split(','); let k = 0;
+    const RL = (process.env.RUN || 'race,gear,herd,ball,drg,beat,maze').split(','); let k = 0;
     const seen = o => o.ev(() => { G.e.camUp(1 / 60, 0); const q = G.e.scr(new THREE.Vector3(G.p.x, G.p.y + .8, G.p.z || 0), 0), e = G.e, i = (e.R.info.autoReset = false, e.R.info.reset(), G.draw(.016), [e.R.info.render.calls, e.R.info.render.triangles]); e.R.info.autoReset = true; return { x: q.x / e.W, y: q.y / e.H, c: i[0], t: i[1], sh: e.C.sh, cam: [e.C.p.x - G.sky.bx, e.C.p.y, e.C.p.z] }; });
     for (const M of RL) {
       const o = await open(i, '&auto=1&bot=0&fix=sm:' + M + ',sf:' + ((i + k++) % 2 ? '-1' : '1')), N = o.w + '×' + o.h + ' ' + M + '：', bk = await o.p.evaluate(M => !!W1.SKYM[M].back, M); let mx = [0, 0], r; const eye = async n => { r = await seen(o); mx = [Math.max(mx[0], r.c), Math.max(mx[1], r.t)]; T(r.x > -.02 && r.x < 1.02 && r.y > -.05 && r.y < 1.02, N + n + ' 主角跑出畫面 ' + r.x.toFixed(2) + ',' + r.y.toFixed(2)); };
@@ -84,6 +84,7 @@ const T = (c, m) => { if (c) ok++; else { bad.push(m); console.log('❌', m); } 
       T(await o.until('G.sky.ph==="f"', 8) >= 0, N + '開場沒有結束'); await eye('自由跑'); T(await o.ev(() => !!document.querySelector('.w1ui .fh')), N + '第一次玩沒有提示'); { const f = await o.mid('.w1ui .fh'); if (f) T(f[0] - f[2] / 2 >= 0 && f[0] + f[2] / 2 <= o.w && f[1] - f[3] / 2 >= 0 && f[1] + f[3] / 2 <= o.h, N + '提示超出畫面 ' + f.map(Math.round)); }
       /* 點一下 ＝ 跳；從背後看的 ＝ 手指左右滑 */
       if (bk) { await o.tch('touchStart', [[o.w * .30, o.h * .6]]); await o.tch('touchMove', [[o.w * .28, o.h * .6]]); await o.p.waitForTimeout(80); await o.run(30); const a = (await o.st()).x; await o.tch('touchMove', [[o.w * .74, o.h * .6]]); await o.p.waitForTimeout(80); await o.run(30); const b = (await o.st()).x; await o.tch('touchEnd', []); T(b > a + 1.5, N + '手指往右滑，主角沒有跟著 ' + a.toFixed(1) + '➜' + b.toFixed(1)); }
+      else if (await o.p.evaluate(M => !!W1.SKYM[M].tapAt, M)) { /* 迷宮：點哪裡就跑到哪裡 */ const a = await o.ev(() => [G.p.x, G.p.z]), t = await o.ev(() => { G.e.camUp(1 / 60, 0); const q = G.e.scr(new THREE.Vector3(G.p.x > 0 ? -3 : 3, G.p.y, -1.6), 0); return [q.x, q.y]; }); await o.tap(t[0], t[1]); await o.run(30); const m = await o.ev(() => [G.p.x, G.p.z]); await o.run(110); const b = await o.ev(() => { G.e.camUp(1 / 60, 0); const q = G.e.scr(new THREE.Vector3(G.p.x, G.p.y, G.p.z), 0); return [q.x, q.y, G.coin]; }); T(Math.hypot(m[0] - a[0], m[1] - a[1]) > .6, N + '點一下沒有跑 ' + a + ' ➜ ' + m); T(Math.hypot(b[0] - t[0], b[1] - t[1]) < o.w * .13, N + '沒有跑到點的地方 ' + t.map(Math.round) + ' ➜ ' + b.map(Math.round)); }
       else { const y0 = (await o.st()).y; await o.tap(o.w * .6, o.h * .6); let m = y0; for (let q = 0; q < 5; q++) { await o.run(5); m = Math.max(m, await o.ev(() => G.p.y)); } T(m > y0 + 1, N + '點一下沒有跳 ' + y0.toFixed(1) + '➜' + m.toFixed(1)); }
       await eye('跳'); T(await o.until('G.sky&&G.sky.ph==="q"&&' + Q0, 24) >= 0, N + '題目沒有出來 ' + JSON.stringify(await o.st())); await o.run(90); await o.chk(N); await eye('題目');
       /* 想答案的時候：畫面不震、鏡頭不動 */
