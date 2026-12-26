@@ -30,6 +30,7 @@
 |---|---|---|
 | `listen/2026-12-25_W1/` | World One 冒險（一人一台）| `play.js`＋下面的表 |
 | `listen/2026-12-26_FT/` | 個人打怪獸（格鬥）：5 句一局、9 種對手（lord2 mecha bld eye tnk wolf rex bull dragon）| `duel.js moves.js super.js foes.js foe2d.js beast.js stage.js bout.js power.js` |
+| `listen/2026-12-27_RANK/` | 戰士位階：給老師試看（七階裝備、六個升階典禮、位階頁、從哪一階開始玩）| `rank.js rkgear.js robe.js rkcer.js` |
 | `listen/2026-12-26_RAID/` | 全班一起打怪獸。`index.html` ＝ 老師試玩（左邊大螢幕、右邊 1 號的平板）、`big.html` ＝ 教室大螢幕、`pad.html` ＝ 學生平板 | `raidcore.js raid.js raidshow.js raidmoves.js raiddrg.js raidhow.js raidlink.js raidpad.js crowd.js` |
 
 ## 全班一起打怪獸（預覽，老師說「同意」才接 `live/`）
@@ -61,7 +62,8 @@
 | `quest.js`、`ult.js ult2.js`、`gear.js`、`fx.js`、`pet.js` | 打石巨神、五種大招、六把武器＋翅膀＋寶箱、特效圖、四隻夥伴 |
 | `nm.js`、`energy.js`、`wname.js`、`power.js` | 大招的英文名字和題目、⚡ 能量、接進 World One、接進打怪獸 |
 | `tt.js` | 遊戲畫面裡的英文大字 `W.TT(英文,{c 顏色, h 幾個 u 高, zh 每個字的中文, ln:1})`；加新的大字一定先在 `W.TTD` 寫每個字的中文（`ONLY=tt` 會抓漏寫的）；中文 `'小心*2'` ＝ 兩個英文字合起來一個意思 |
-| `rank.js`、`rankft.js`、`tire.js`、`rules.js` | 戰士位階、打怪獸的位階、World One ⚡ 用完不能動、開始以前的規則動畫（看下面「戰士位階」）|
+| `rank.js`、`rkgear.js`、`robe.js`、`cape.js`、`rkcer.js`、`rankft.js`、`tire.js`、`rules.js` | 戰士位階、每一階的裝備、立體戰袍、披風、升階典禮、打怪獸的位階、World One ⚡ 用完不能動、開始以前的規則動畫（看下面「戰士位階」）|
+| `ult3.js`、`super2.js` | 每一階自己的大招（第 1、3、5…次放自己的，中間穿插以前學會的）|
 | `end.js`、`how.js` | 錯題分析 `W.cert(g)`、怎麼玩的動畫 |
 | `duel.js` | 擂台引擎：`new W.Duel(host,o)`；`next ➜ pickQ ➜ ask ➜ tap ➜ act ➜ ult/ko ➜ win`；對手 `W.FOE[代號].mk(D)`；動作 `W.FMV`、`ft/mf.bin` |
 | `foe2d.js` | 老師的三種機器人（切成會動的零件）當擂台對手；`W.DB` ＝ 發條巨龍 |
@@ -123,8 +125,9 @@
 | 圖片放大 | Real-ESRGAN（BSD-3）|
 | 石頭、草的照片材質 | Poly Haven（CC0）|
 
-## 戰士位階、⚡ 用完、規則動畫（2026-12-27，老師訊息 68、69、72；**老師還沒說「同意」**）
-老師原話：「答題正確且速度越快 ＝ 能量越高 ＝ 戰士等級越高 ＝ 招式和武器越強大」「如果學生完全沒有能量，就無法移動，也沒有任何能力，這個時候最容易受到攻擊」「遊戲開始之前，請用秒懂動畫事先告訴學生……以示公平、公正、公開」「勳章亮度必須微亮且柔和，嚴禁刺眼」。
+## 戰士位階、升階典禮、⚡ 用完、規則動畫（2026-12-27，老師訊息 68、69、72、89、90；**老師還沒看過，說「同意」才接到學生的網頁**）
+計畫和每一階的表：`world1/2026-12-27_訊息89_位階_計畫.md`。給老師試看：https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-27_RANK/ 。
+老師原話：「答題正確且速度越快 ＝ 能量越高 ＝ 戰士等級越高 ＝ 招式和武器越強大」「如果學生完全沒有能量，就無法移動，也沒有任何能力，這個時候最容易受到攻擊」「嚴禁讓學生太快累積能量，太快達到戰神的位置」「自己還需要多少能量才能升級到更高一階」「務必以全自動的方式……自動為學生進行升階典禮」「光度和亮度必須最輕微且最柔和。嚴禁：頻繁閃爍。嚴禁：刺眼強光」「唯有戰神能夠披上戰神專屬的戰袍、皇冠」「每升一階的武器和技能，絕對要和之前低的一階有很明顯的差距」。
 
 🔒 **規則只有一份，三個遊戲都一樣**（改了數字，`world1/tools/verify_rules.js` 會抓到動畫和遊戲不一樣）：
 | 規則 | 數字 | 寫在哪裡 |
@@ -132,18 +135,23 @@
 | 點對一個字 ➜ ⚡ | 快 ＋30、普通 ＋20、慢 ＋10；點錯 －10 | `energy.js` `W.EN` |
 | 多快算快 | 每一題第一個字 6 秒內 ＝ 快、11 秒內 ＝ 普通；其他的字 3 秒、6 秒。**大招的名字題也一樣** | `energy.js`、`nm.js`、`wname.js`、`power.js` |
 | ⚡ 滿 100 ➜ 大招 | 用掉一半，剩 50 | `wname.js`、`power.js` |
-| 成績 ＝ 名次 ＝ 位階 | 看「一共得到的 ⚡」`D.pt`；走路、放大招都不會扣 | `rank.js` |
-| 7 階 | 0 見習戰士、100 銀刃劍士、200 精銳戰士、400 星際戰士、600 獅心統帥、800 蒼穹劍聖、1000 戰神 | `rank.js` `L` |
-| 每一階多什麼 | 基本劍招 ➜ 連砍三刀 ➜ 六把神兵 ➜ 翅膀 ➜ 神獸夥伴 ➜ 變身機甲、星砲 ➜ 神環＋最大的大招 | `rank.js` `RK.can`、`rankft.js` `MV UV` |
+| 成績 ＝ 名次 | 看這一局得到的 ⚡ `D.pt`；走路、放大招都不會扣 | `rank.js` |
+| 位階 ＝ **一直累加**的 ⚡ | 每一次玩都加上去，不會歸零；**一天最多算 2,000**（`RK.CAP`，AI 的建議，等老師決定）；升上去不會掉 | `rank.js`（`localStorage w1_life`；登入以後 `RK.who` ＝ 號碼，一個人一份）|
+| 7 階 | 0 見習戰士、1,000 銀刃劍士、4,000 精銳戰士、10,000 星際戰士、20,000 蒼穹戰將、40,000 雷霆統帥、80,000 戰神（女生 ＝ 女戰神）| `rank.js` `L` |
+| 每一階自己的裝備 | 武器、戰袍、翅膀、盾牌、神環、大招都不同（表在計畫檔）；驚喜（機甲、星砲、寶箱、夥伴）每個人都有，不看位階 | `rkgear.js` `W.RG`、`ult3.js`、`super2.js` |
 | ⚡ 用完（World One）| 跑 1 秒 －5、跳一次 －3；0 ➜ 主角蹲下、不能走不能打，三隻機械怪慢慢圍過來，馬上出一句充電題；18 秒沒有答對一個字 ➜ 被撲一下、扣一格血；排好 ➜ 站起來，怪獸全部打倒。想答案、天上、地宮、坐交通工具、騎夥伴、變身的時候不扣 | `tire.js` `W.TIRE` |
 | ⚡ 用完（打怪獸）| 想答案的時候每秒 －1；0 ➜ 跪下，12 秒後怪獸打過來、扣一格血；答對一個字 ➜ 馬上站起來。怪獸在空中（時間停住）、名字題、出招的時候不扣 | `rankft.js` `W.FTE` |
 
 - 一局剛開始 ⚡ ＝ 0 ➜ World One 先答一句才能出發（這一次沒有怪獸）；打怪獸第一題多給幾秒。
-- **規則動畫 `rules.js`**：4 幕 ① 正確 ＋ 快 ➜ ⚡ 多 ② 滿 100 ➜ 放大招 ③ 用完 ➜ 不能動 ④ ⚡ 愈多 ➜ 位階愈高；全班打怪獸再多 2 幕（`raidhow.js`）：⑤ 電腦幫你找夥伴、到新的地方換夥伴 ⑥ 幫別人 ＝ 兩個人都加分（分數直接讀 `raidcore.js` 的 `PT`）。第一次一定看完（`localStorage w1_rule`），第二次才有〔跳過〕；都有〔⏸〕〔🔁〕〔🐢〕。網址 `rules=0` 不演規則、`how=0` 怎麼玩和規則都不演。
-- **位階頁** `RK.open(D)`：按左上角的勳章 ➜ 現在的戰士卡＋四條（正確、快、⚡、連續答對）＋7 階一排。**升階** `RK.promo`：不打斷作答（World One 排好一句以後、打怪獸一隻打完以後）。
-- 圖：勳章 `rk/b0～b6`（老師 49A～49G，`tools/rank/medal.py`）、名字的金屬字 `rk/n0a…n6c`（`tools/rank/name.py 輸出 [甲|乙]`）、戰士卡 `rk/c24_0～c25_6`（`tools/cards/card.js`）、規則動畫的照片 `rk/n_*`（都是遊戲真的畫面）。
-- ❓ 等老師：四個新名字甲／乙（現在用甲）。選乙 ＝ 重跑 `name.py 輸出 乙`、改 `L`、重錄 `wa/rk1 rk3 rk4 rk5`。
-- 量測、拍照（`man=1`）平常不會用完 ⚡、位階當作最高 ➜ 要看位階加 `rk=1` 或 `pt0=數字`，要看「用完不能動」加 `tire=1`。
+- **規則動畫 `rules.js`**：4 幕 ① 正確 ＋ 快 ➜ ⚡ 多 ② 滿 100 ➜ 放大招 ③ 用完 ➜ 不能動 ④ 一直加上去 ➜ 位階愈高；全班打怪獸再多 2 幕（`raidhow.js`）：⑤ 電腦幫你找夥伴、到新的地方換夥伴 ⑥ 幫別人 ＝ 兩個人都加分（分數直接讀 `raidcore.js` 的 `PT`）。第一次一定看完（`localStorage w1_rule`），第二次才有〔跳過〕；都有〔⏸〕〔🔁〕〔🐢〕。網址 `rules=0` 不演規則、`how=0` 怎麼玩和規則都不演。
+- **位階頁** `RK.open(D)`：按左上角的勳章 ➜ 一共的 ⚡、「還差 ⚡ N ➜ 下一階」長條、大約再玩幾局、七階一排（點哪一階就換哪一階的裝備）、四格。主角的姿勢 ＝ `RK.Stand`（跟典禮最後的樣子一樣，臉和武器都看得到）；**一次只下載一套裝備；不放爆炸的光**。
+- **升階典禮 `rkcer.js`** `RK.cer(D, 1～6, {done, auto})`：到了那個能量就自己演，不打斷作答（World One 排好一句以後、打怪獸一隻打完以後、全班打怪獸 ＝ 全班打贏以後在自己的平板演、大螢幕寫「⬆ 升階」）；離下一階不到 900 ⚡ 就先在背後下載（`RK.cerPre`）；25 秒沒按〔▶ 繼續〕自己繼續。
+- 🔒 **典禮、位階頁的光**：改了一定跑 `node listen/2026-12-27_RANK/_tools/light.js 1,2,3,4,5,6 b24`（位階頁 `PG=1 … 0,1,2,3,4,5,6`）：任何一秒最多閃 1 次、幾乎全白 ≦ 4%、平均亮度 ≦ 62%（12/27：全部 0 次閃爍、最白 0.3%、最亮 62%）。
+- 三角形：典禮最多 48 萬、畫 ≦ 150 次（換完衣服，舊的一定要 `visible = false`；夥伴的描邊不進倒影）。
+- **立體戰袍** `robe.js`＋`rb/`（做法 `_robe.py`，計畫檔第四節）；`h.dress(第幾階)` 換上全部裝備、`h.dress(null)` 脫掉；`h.dressed(i)` 只是「記下來已經穿好」，不是問有沒有穿好（問 ➜ 看 `h.wk h.fk h.rbN h.robe`）。披風 `cape.js`。
+- 圖：勳章 `rk/b0～b6`（老師 49A～49G，`tools/rank/medal.py`；第五階 `medal5.py` ＝ 老師 48 號圖的白鷹盾，獅頭老師不要）、名字的金屬字 `rk/n0a…n6c`（`tools/rank/name.py`）、戰士卡 `rk/c24_0～c25_6`（第 1 階 `tools/cards/card.js`、其他 `card2.js`）、神環 `rk/ho1～7`、武器 `h/rw2～rw7`（老師 47 號圖，`_rankw.py`）、翅膀 `h/wg_rg4～rg7`（老師 46 號圖，`tools/rank/wings.py`）、規則動畫的照片 `rk/n_*`。
+- 量測、拍照（`man=1`）平常不會用完 ⚡、位階當作最高 ➜ 要看位階加 `rk=1` 或 `pt0=數字`，要看「用完不能動」加 `tire=1`。網址有 `man pt0 bot life=0` ➜ 不讀也不存累加的能量。`_verify.js` 遇到典禮會自己演完（要量典禮 ➜ `window.holdCer = 1`）；共用檢查 `tools/verify_cer.js`。
+- 🔒 自己開的展示畫面一定要：關掉世界彎（`B.ring=B.zc=B.tw=B.side=B.drop=B.wa=0; W.bendUp()`）、自己設主角身上的光（`uSn uSc uAm`）、有 `W.rim`；每一格都會跑的函式裡，給 `at` 用的數字包一層函式存起來。
 - 🔒 **排好一句以後要收句子格子 ➜ `g.slotsOff(s)` 一定要給是哪一題**：語音被別的聲音打斷，「唸完了」會晚幾秒才來；那時候下一題已經開始了，收了 ＝ 下一題的格子不見、點字就出錯（2026-12-27 模擬一整局才抓到）。
 
 ## 奇幻地方加新玩法（照 `run2.js` 的寫法）
@@ -184,8 +192,9 @@
 | 網頁 | 指令（`VP=0～3` ＝ 四種螢幕；`ONLY=` 一次跑幾項，三個同時跑約 1 分鐘）|
 |---|---|
 | World One | `node listen/2026-12-25_W1/_verify.js`；`ONLY=tt,touch,sky,run,shot,tre,ride,life,mech,pet,name,tire,rank,how,up,end,gen,bot`；`RUN=race,hunt,chase/dragon/boom` 只量這幾種新玩法、`NOW=1` 不量點錯；`BK=wolf` 指定橋上的怪獸；`shot` ＝ 時光大砲；`tre` ＝ 選寶物＋連續答對 |
-| 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,name,power,rank,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull,dragon` 選一個對手 |
-| 全班打怪獸 | `node listen/2026-12-26_RAID/_verify.js`；`ONLY=code,core,how,big,play,long,pad,flow,try` |
+| 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,ultseq,name,power,rank,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull,dragon` 選一個對手 |
+| 全班打怪獸 | `node listen/2026-12-26_RAID/_verify.js`；`ONLY=code,core,how,big,play,long,pad,flow,rank,try` |
+| 戰士位階試看頁 | `node listen/2026-12-27_RANK/_verify.js`；`ONLY=list,cer,page`、`VP=0～5` |
 | 環境 | `node world1/tools/verify_env.js` |
 拍照、拍影片的小工具在每個網頁的 `_tools/`（`rs.js` 大螢幕、`pad.js` 平板、`try.js` 試玩頁、`shot2.js` 個人、`wo.js` World One、`film.js` 影片）。
 

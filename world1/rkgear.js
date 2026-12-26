@@ -32,6 +32,9 @@
     rg7: { n: '戰神六翼', e: 'SIX WINGS', zh: ['六', '翼'], own: 1, fd: [.86, .20, .66], s: [0, 1.57, -.94, 1.23], L: [[1.08, -9, 0], [.86, 36, .8], [.66, 78, 1.6]], c: '#ffe6a0', c2: '#ffffff', f: 'c=c*c*(.80+.20*n)+c*.22;c+=(.5+.5*cos(6.28*(vUv.x*.7-uTm*.10+vec3(0.,.33,.67))))*w*l*.16*a;' }
   });
   W.FWL = ['gold', 'fly', 'volt', 'gem'];
+  /* 搭飛翼、天上長出翅膀的時候張開的是自己的 ➜ 大字寫自己的名字；寶箱開出翅膀 ➜ 已經有自己的翅膀了，改成武器 */
+  if (W.TTC) [['rg4', 'steel'], ['rg5', 'gold'], ['rg6', 'ice'], ['rg7', 'gold']].forEach(function (z) { var q = FW[z[0]]; W.TTD[q.e + '!'] = W.TTD[q.e] = q.zh; if (!W.TTC[q.n + '！']) W.TTC[q.n + '！'] = [q.e + '!', z[1]]; });
+  if (W.Game && W.Game.prototype.giveF) { var GF = W.Game.prototype.giveF; W.Game.prototype.giveF = function (k, x, y) { var o = this.hero && this.hero.own; if (o && o.fw && this.giveW && this.bgW) return this.giveW(this.forceW || this.bgW.take(), x, y); return GF.apply(this, arguments); }; }
 
   /* ===== 每一階自己有什麼 ===== wk 武器、fw 翅膀、rb 戰袍、sh 盾牌、ho 神環（背後一直看得到）、pet 夥伴永遠跟著、sk 專屬技能（代號 ＝ nm.js 的大招） */
   var RG = W.RG = [
