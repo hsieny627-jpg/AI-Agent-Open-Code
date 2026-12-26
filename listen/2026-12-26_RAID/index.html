@@ -1,24 +1,35 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>全班一起打怪獸（示範）</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>全班一起打怪獸（老師試玩）</title>
 <style>
-@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0a1a4a;overflow:hidden}
-#w{position:fixed;left:0;top:0;right:0;bottom:0}
-#ld{position:fixed;left:0;top:0;right:0;bottom:0;background:radial-gradient(90% 90% at 50% 35%,#24509f,#0a1536);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;z-index:50;transition:opacity .5s}
-#ld i{display:block;width:min(70vw,560px);height:26px;border-radius:13px;border:3px solid #e0b25a;background:#0a1536;overflow:hidden;box-shadow:0 0 0 2px #6d420c}#ld i u{display:block;height:100%;width:6%;background:linear-gradient(180deg,#fff3b8,#ffc93a 46%,#f0a11c);transition:width .25s}#ld span{font-size:32px}
-</style></head><body><div id="w"></div><div id="ld"><span>全班準備中…</span><i><u></u></i></div>
-<script src="../../vs/a3/three.min.js"></script><script src="../../world1/bend.js"></script><script src="../../vs/a3/eng.js"></script>
-<script src="../../world1/deck.js"></script><script src="../../world1/bank.js"></script><script src="../../world1/terr.js"></script><script src="../../world1/zones.js"></script><script src="../../world1/rig.js"></script><script src="../../world1/fx.js"></script><script src="../../world1/hero.js"></script><script src="../../world1/play.js"></script><script src="../../world1/actors.js"></script><script src="../../world1/ui.js"></script><script src="../../world1/flow.js"></script><script src="../../world1/nm.js"></script><script src="../../world1/stage.js"></script>
-<script src="../../world1/crowd.js"></script><script src="../../world1/raidcore.js"></script><script src="../../world1/raid.js"></script><script src="../../world1/raidshow.js"></script><script src="../../world1/raidmoves.js"></script>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:linear-gradient(180deg,#0d1c4e,#060d2a);overflow:hidden;overscroll-behavior:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;color:#fff}
+.bx{position:absolute}.bx h2{position:absolute;left:0;right:0;margin:0;text-align:center;line-height:1.15;color:#ffe13a;white-space:nowrap}
+.fr{position:absolute;left:0;overflow:hidden;background:#0a1536;border-radius:14px;box-shadow:0 0 0 4px #e0b25a,0 0 0 7px #4a2402,0 14px 34px rgba(0,0,0,.6)}#pb .fr{border-radius:26px;box-shadow:0 0 0 12px #10131c,0 0 0 15px #8b93a8,0 14px 34px rgba(0,0,0,.6)}
+.fr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;-webkit-transform-origin:0 0;background:#0a1536}
+#go{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(5,10,34,.80);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+#go h1{margin:0 0 .5em;font-size:min(8vw,64px);line-height:1.15;color:#ffe13a}#go ol{list-style:none;margin:0 0 1em;padding:0;text-align:left;font-size:min(4.6vw,36px);line-height:1.35}#go li{display:flex;align-items:center;gap:.5em;margin:.45em 0}#go li i{flex:none;font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#f0a11c);color:#2a1703}
+#go button{font:inherit;font-size:min(7vw,52px);line-height:1;padding:.55em 1.6em;border-radius:1.2em;border:4px solid #7c4a0c;background:linear-gradient(180deg,#fff3b8,#ffc93a 46%,#f0a11c);color:#2a1703;box-shadow:0 7px 0 #6d420c;cursor:pointer}#go button:disabled{filter:grayscale(1);opacity:.65}
+#go p{margin:1em 0 0;font-size:min(3.6vw,24px);line-height:1.5;color:#cfdcff}
+.tb{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:16px}.tb button{font:inherit;font-size:max(18px,min(1.9vw,28px));line-height:1;padding:.6em 1.1em;border-radius:1.4em;border:3px solid #8fa3d8;background:#16296b;color:#fff;cursor:pointer;touch-action:manipulation}.tb button.on{border-color:#7c4a0c;background:linear-gradient(180deg,#fff3b8,#ffc93a 46%,#f0a11c);color:#2a1703}
+</style></head><body>
+<div class="bx" id="bb"><h2>教室大螢幕</h2><div class="fr"><iframe title="教室大螢幕" allow="autoplay"></iframe></div></div>
+<div class="bx" id="pb"><h2>👉 1 號學生的平板（請點這裡）</h2><div class="fr"><iframe title="1 號學生的平板" allow="autoplay"></iframe></div></div>
+<div class="tb"><button class="on">兩個一起看</button><button>放大 大螢幕</button><button>放大 平板</button></div>
+<div id="go"><h1>全班一起打怪獸</h1><ol><li><i>1</i><span id="t1">左邊</span>：教室大螢幕</li><li><i>2</i><span id="t2">右邊</span>：1 號學生的平板</li><li><i>3</i>照順序點平板的英文字，1 號就出招！</li></ol><button disabled>準備中…</button><p>這是示範：其他 27 位是電腦假裝的學生，成績不會記下來。</p></div>
 <script>
 (function(){
-  /* 示範：28 位假的學生自己排句子。?man=1 ＝ 拍照、量測用；n=幾個人；st=風景；sp=快幾倍 */
-  var q=new URLSearchParams(location.search),W=W1,ld=document.getElementById('ld'),b=ld.querySelector('u'),n=+q.get('n')||28,L=[],i,r,k=0;E3.base('../../vs/a3/');for(i=1;i<=n;i++)L.push(i);
-  function go(){
-    r=window.R=new W.Raid(document.getElementById('w'),{seats:L,q:+q.get('q')||0,dpr:+q.get('dpr')||0,fm:q.get('fm')||'',fx:q.get('fx')||''});var ST=[];for(i=1;i<=16;i++)ST.push(i);ST.sort(function(){return Math.random()-.5});if(q.get('st'))ST=q.get('st').split(',').map(Number);r.places(ST);
-    /* 假的學生：每個人快慢不一樣 */
-    var B=L.map(function(s){return{s:s,v:(6+Math.random()*7)/(+q.get('sp')||1),t:0}});B.forEach(function(x){x.t=x.v*(.25+Math.random()*.9)});r.tick=function(dt){if(r.mode!=='fight'&&r.mode!=='boss')return;B.forEach(function(x){x.t-=dt;if(x.t<=0){x.t=x.v*(.65+Math.random()*.7);r.hit(x.s,40+Math.floor(Math.random()*60))}})};
-    var c=0,t=setInterval(function(){c++;b.style.width=Math.min(96,20+c*4)+'%';if(!r.ready()||E3.pend()||c<3)return;clearInterval(t);b.style.width='100%';window.ready=1;r.go1();if(!q.get('man'))r.start();ld.style.opacity=0;setTimeout(function(){ld.style.display='none'},520)},100);
-  }
-  var f=document.fonts&&document.fonts.load?document.fonts.load('700 40px Andika','Aa'):Promise.resolve(),once=function(){if(k)return;k=1;setTimeout(go,30)};f.then(once,once);setTimeout(once,2500);
+  /* 老師試玩：左邊 big.html（教室大螢幕）、右邊 pad.html（1 號的平板）。直的螢幕 ➜ 上下排。
+     big.R.padS(1) ➜ 每一格放進 pad.LINK.S；pad 排好一句 ➜ big.R.hit(1, ⚡, 大招) */
+  var q=new URLSearchParams(location.search),bb=document.getElementById('bb'),pb=document.getElementById('pb'),go=document.getElementById('go'),bt=go.querySelector('button'),F=[bb.querySelector('iframe'),pb.querySelector('iframe')],S=[[1280,720],[1024,768]],on=0,vw=+q.get('vw')||0,B=[].slice.call(document.querySelectorAll('.tb button')),ps=function(k){return q.get(k)?'&'+k+'='+q.get(k):''},hm='&dpr='+(q.get('dpr')||1);
+  function put(b,x,y,w,i){var s=S[i],k=w/s[0],h=s[1]*k,f=b.querySelector('.fr'),t=b.querySelector('h2'),fs=Math.max(18,Math.min(34,innerWidth*.021));b.style.left=x+'px';b.style.top=y+'px';b.style.width=w+'px';t.style.fontSize=fs+'px';t.style.top=(-fs*1.75)+'px';f.style.width=w+'px';f.style.height=h+'px';F[i].style.width=s[0]+'px';F[i].style.height=s[1]+'px';F[i].style.transform=F[i].style.webkitTransform='scale('+k+')';return h}
+  function lay(){var W=innerWidth,H=innerHeight,g=26,fs=Math.max(18,Math.min(34,W*.021))*1.75;
+    var bh=B[0].offsetHeight+22;H-=bh;B.forEach(function(b,i){b.className=i===vw?'on':''});document.getElementById('t1').textContent=W/H>1.05?'左邊':'上面';document.getElementById('t2').textContent=W/H>1.05?'右邊':'下面';
+    if(W/H>1.05){var A=W-g*3,mx=H-fs-g,w1=A*[.56,.76,.28][vw],w2=A-w1;w1=Math.min(w1,mx/.5625);w2=Math.min(w2,mx/.75);var x=(W-w1-w2-g)/2;put(bb,x,fs+(mx-w1*.5625)/2,w1,0);put(pb,x+w1+g,fs+(mx-w2*.75)/2,w2,1)}
+    else{var w=W-g*2,a=w*.5625,b=w*.75,t=H-fs*2-g*2.5,m=Math.min(1,t/(a+b));put(bb,(W-w*m)/2,fs+g/2,w*m,0);put(pb,(W-w*m)/2,fs*2+g*1.5+a*m,w*m,1)}}
+  B.forEach(function(b,i){b.onclick=function(){vw=i;lay()}});lay();addEventListener('resize',lay);
+  F[0].src='big.html?wait=1&me=1&n='+(q.get('n')||28)+hm+ps('how')+ps('p')+ps('st')+ps('sp')+ps('q')+ps('man');F[1].src='pad.html?s=1&g='+(q.get('g')||3)+hm+ps('who')+ps('q')+ps('man')+ps('bot');
+  function R(){try{return F[0].contentWindow.R}catch(e){return null}}function P(){return F[1].contentWindow}
+  var t=setInterval(function(){var a=F[0].contentWindow,b=P();if(!a||!b||!a.ready||!b.ready)return;clearInterval(t);bt.disabled=false;bt.textContent='▶ 開始';window.ready=1},150);
+  bt.onclick=function(){go.style.display='none';on=1;P().LINK.on=function(en,big){R().hit(1,en,big)};F[0].contentWindow.begin();tick()};
+  function tick(){if(!on)return;var r=R();if(r&&r.padS&&P().LINK)P().LINK.S=r.padS(1);window.requestAnimationFrame(tick)}
+  window.sync=function(){var r=R();P().LINK.S=r.padS(1)};
 })();
 </script></body></html>

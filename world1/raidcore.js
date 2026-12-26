@@ -5,7 +5,7 @@
 (function (R) {
   'use strict';
   var PT = { solo: 100, pair: 200, help: 150, boss: 100 }, LAST = 5;
-  function Core(seats, o) { var c = this; o = o || {}; c.o = o; c.seats = seats.slice(); c.S = {}; c.last = o.last || LAST; c.seats.forEach(function (s, i) { c.S[s] = { s: s, n: 0, pt: 0, solo: 0, pair: 0, help: 0, got: 0, w: {}, on: 1, i: i }; }); c.place = 0; c.M = []; c.done = 0; c.t = 0; c.end = 0; c.late = []; c.id = 0; }
+  function Core(seats, o) { var c = this; o = o || {}; c.o = o; c.seats = seats.slice(); c.S = {}; c.last = o.last || LAST; c.seats.forEach(function (s, i) { c.S[s] = { s: s, n: 0, pt: 0, solo: 0, pair: 0, help: 0, got: 0, w: {}, on: 1, i: i }; }); c.place = 0; c.M = []; c.done = 0; c.t = 0; c.end = 0; c.late = []; c.id = 0; c.killed = 0; }
   var P = Core.prototype; Core.PT = PT; Core.LAST = LAST;
   /* 同伴：每一個地方都換人，沒有同一組過的先；單數 ➜ 有一組 3 個人。用固定的亂數 ➜ 每次算都一樣 */
   P.pairs = function (k) {
@@ -42,9 +42,9 @@
     var c = this, q = c.S[s], a, m, o; if (!q || c.end) return null; q.n++; q.pt += en || 0; if (c.done || !c.place) { c.late.push(s); return { k: 'late', who: [s], w: [], pt: 0 }; }
     if (c.boss) { c.boss.hp = Math.max(0, c.boss.hp - 1); q.pt += PT.boss; o = { k: 'boss', who: [s], w: [s], pt: PT.boss }; if (!c.boss.hp) { c.done = 1; c.end = 1; o.win = 1; } return o; }
     a = c.aim(s); m = a.m; if (a.k === 'wait') { c.late.push(s); return { k: 'late', who: [s], w: [], pt: 0 }; }
-    if (a.k === 'solo') { m.on = 0; give(c, [s], 'solo'); o = { k: 'solo', m: m, who: [s], w: [s], pt: PT.solo }; }
-    else if (a.k === 'pair') { m.hit.push(s); if (m.hit.length < m.own.length) return { k: 'hold', m: m, who: [s], w: a.w, pt: 0 }; m.on = 0; give(c, m.own, 'pair'); m.own.forEach(function (x) { m.own.forEach(function (y) { if (x !== y) c.S[x].w[y] = (c.S[x].w[y] || 0) + 1; }); }); o = { k: 'pair', m: m, who: m.own.slice(), w: m.own.slice(), pt: PT.pair }; }
-    else { var f = a.w[0] === undefined ? m.own[0] : a.w[0]; if (m.big && m.own.length - m.hit.length > 1) { m.hit.push(f); return { k: 'hold', m: m, who: [s], w: [f], pt: 0, help: 1 }; } m.on = 0; give(c, [s, f], 'help'); c.S[s].w[f] = (c.S[s].w[f] || 0) + 1; c.S[f].got++; o = { k: 'help', m: m, who: [s], w: [s, f], pt: PT.help }; }
+    if (a.k === 'solo') { m.on = 0; c.killed++; give(c, [s], 'solo'); o = { k: 'solo', m: m, who: [s], w: [s], pt: PT.solo }; }
+    else if (a.k === 'pair') { m.hit.push(s); if (m.hit.length < m.own.length) return { k: 'hold', m: m, who: [s], w: a.w, pt: 0 }; m.on = 0; c.killed++; give(c, m.own, 'pair'); m.own.forEach(function (x) { m.own.forEach(function (y) { if (x !== y) c.S[x].w[y] = (c.S[x].w[y] || 0) + 1; }); }); o = { k: 'pair', m: m, who: m.own.slice(), w: m.own.slice(), pt: PT.pair }; }
+    else { var f = a.w[0] === undefined ? m.own[0] : a.w[0]; if (m.big && m.own.length - m.hit.length > 1) { m.hit.push(f); return { k: 'hold', m: m, who: [s], w: [f], pt: 0, help: 1 }; } m.on = 0; c.killed++; give(c, [s, f], 'help'); c.S[s].w[f] = (c.S[s].w[f] || 0) + 1; c.S[f].got++; o = { k: 'help', m: m, who: [s], w: [s, f], pt: PT.help }; }
     if (!c.left()) { c.done = 1; o.win = 1; } return o;
   };
   /* 名次：分數一樣 ➜ 排好的句子多的在前面 */
