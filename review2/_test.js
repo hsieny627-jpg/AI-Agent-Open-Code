@@ -1,10 +1,11 @@
 /* review2/_test.js — 📝 前測／後測＋😊 動機 問卷 的 畫面（ES5；review2/_test_build.js 塞進 test.html）
+ * 2026-12-27 老師（402 班 12/28）：test.html?f=re ＝ 前測的「聽、讀」重做 7 題（題目完全不同，_test_data.js reForm()）；不做問卷、打字、說；存 rooms/9班級/r2t2/號碼/re，舊的 pre 不動；老師看板送「前測」＝ 新的聽、讀＋舊的打字、說。
  * 網址：test.html?f=pre｜post（&ids=40201,40215&back=1 ＝ 從 短文 頁 自動 帶 過來，做完 回 短文 頁）
  * 順序：每 一個 人 ① 😊 問卷 ➜ ② 🎯 挑戰（A 聽 ➜ B 讀 ➜ C 打 ➜ D 說）➜ 下 一個 人。
  * 成績：g4gm_r2-pre／g4gm_r2-post（m:'g'，20 格 ＝ 每 格 5 分）；Firebase rooms/9班級/r2t2/號碼/pre｜post、問卷 rooms/9班級/r2q2/號碼/pre｜post（只有 5 碼）。 */
 var $ = function (s) { return document.querySelector(s); };
 function qp(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; }
-var F = qp('f') === 'post' ? 'post' : 'pre', BACK = qp('back') === '1', BK = qp('back');   /* back：1 ＝ 回 寫 短文、2 ＝ 回 大廳、3 ＝ 回 作品牆（第八十四次）*/
+var F = qp('f') === 'post' ? 'post' : qp('f') === 're' ? 're' : 'pre', RE = F === 're', BACK = qp('back') === '1', BK = qp('back');   /* back：1 ＝ 回 寫 短文、2 ＝ 回 大廳、3 ＝ 回 作品牆（第八十四次）*/
 var FM = TD[F], ITEMS = FM.items, SVL = TSV.filter(function (x) { return !x.off && (F === 'post' || !x.po); });
 var T = { ids: [], who: 0, mode: 1, sv: {}, si: 0, ii: 0, ans: [], pts: [], t0: 0, recBest: [], wr: [] };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -28,7 +29,7 @@ function pic(w, c) { if (c) return '<span class="sw" style="background:' + (TCOL
 /* ── 開始 ── */
 function boot() {
   var ids = qp('ids').split(',').filter(okId);
-  $('#ttl').textContent = F === 'pre' ? '📝 Review 2 前測（暖身 挑戰）' : '📝 Review 2 後測（進步 挑戰）';
+  $('#ttl').textContent = RE ? '📝 Review 2 前測：聽、讀' : F === 'pre' ? '📝 Review 2 前測（暖身 挑戰）' : '📝 Review 2 後測（進步 挑戰）';
   if (ids.length) { T.ids = ids; T.mode = ids.length; introGo(); return; }
   scr('home');
 }
@@ -46,14 +47,23 @@ function tDone(id, cb) { try { if (localStorage.getItem('r2t2:' + F + ':' + id))
   LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/' + F).then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
     if (v) try { localStorage.setItem('r2t2:' + F + ':' + id, JSON.stringify(v)); } catch (e) {} cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
 function backGo() { if (BK === '1') location.replace('story.html?pre=1&res=1'); else if (BK === '2') location.replace('index.html'); else if (BK === '3') location.replace('wall.html?my=1'); else location.href = F === 'post' ? 'wall.html?my=1' : 'story.html'; }
-function introGo() { if (T.__ck) return introGo0(); var ids = T.ids, left = [], k = 0;
+/* 重做聽、讀：一定要先有「前測」（打字、說用舊的分數）；雲端說沒有 ➜ 帶去做完整的前測；網路問不到 ➜ 照樣做 */
+function reFirst(cb) { var n = T.ids.length, no = []; T.ids.forEach(function (id) { var one = function (none) { if (none) no.push(id); if (--n) return; if (no.length) { location.replace('test.html?f=pre&back=' + (BK || '2') + '&ids=' + no.join(',')); return; } cb(); };
+    var h = null; try { h = localStorage.getItem('r2t2:pre:' + id); } catch (e) {} if (h || !(window.LDB && LDB.on())) return one(0); var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; one(0); } }, 2500);
+    LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id).then(function (v) { if (fin) return; fin = 1; clearTimeout(t); if (v && v.pre) try { localStorage.setItem('r2t2:pre:' + id, JSON.stringify(v.pre)); } catch (e) {} one(!(v && v.pre)); }, function () { if (fin) return; fin = 1; clearTimeout(t); one(0); }); }); }
+function introGo() { if (T.__ck) return introGo0(); if (RE && !T.__rf) { T.__rf = 1; return reFirst(introGo); } var ids = T.ids, left = [], k = 0;
   ids.forEach(function (id) { tDone(id, function (d) { if (!d) left.push(id); if (++k < ids.length) return; T.__ck = 1;
     if (!left.length) { scr('done'); $('#dwho').textContent = ids.join(' ＋ '); $('#dsc').textContent = '✅'; $('#dbars').innerHTML = '';
-      $('#dmsg').innerHTML = '✅ 已經 做過 ' + (F === 'pre' ? '前測' : '後測') + '＋問卷 了，不用 再 做！'; $('#dnext').innerHTML = BK === '1' ? '✍️ 開始 寫 寵物 短文 ➜' : BK === '3' ? '📱 看 班級 動態牆 ➜' : '🏠 回 Review 2'; T.who = 9; return; }
+      $('#dmsg').innerHTML = RE ? '✅ 聽、讀已經做過了，不用再做！' : '✅ 已經 做過 ' + (F === 'pre' ? '前測' : '後測') + '＋問卷 了，不用 再 做！'; $('#dnext').innerHTML = BK === '1' ? '✍️ 開始 寫 寵物 短文 ➜' : BK === '3' ? '📱 看 班級 動態牆 ➜' : '🏠 回 Review 2'; T.who = 9; return; }
     left.sort(function (x, y) { return ids.indexOf(x) - ids.indexOf(y); }); T.ids = left; T.mode = left.length; introGo0(); }); }); }
 function introGo0() {
   var two = T.ids.length > 1;
   $('#iwho').textContent = two ? '👥 ' + T.ids[0] + ' ＋ ' + T.ids[1] : '🙋 ' + T.ids[0];
+  /* 從任務地圖來的（前一頁已經說過要做什麼）、自己一台 ➜ 少一頁，直接公平動畫 ➜ 題目 */
+  if (RE && !two && BK) { T.who = 0; personGo(); return; }
+  if (RE) { document.querySelector('#intro h1').textContent = '📝 前測：聽、讀'; $('#igo').setAttribute('onclick', 'personGo()');
+    $('#isteps').innerHTML = '<div class="ist"><b>全部是新題目，只有 7 題</b>（約 3 分鐘）</div><div class="ist"><span class="n">🎧</span> 聽 ➜ 選圖（4 題）</div><div class="ist"><span class="n">📖</span> 讀短文 ➜ 回答（3 題）</div><div class="ist"><span class="n">✅</span> 打字、說：上次做過了，不用再做</div>' + (two ? '<div class="ist two">👥 兩個人輪流：🅰 ' + T.ids[0] + ' 先做完，再把平板交給 🅱 ' + T.ids[1] + '</div>' : '');
+    T.who = 0; $('#igo').textContent = two ? '👉 開始（🅰 ' + T.ids[0] + ' 先）' : '👉 開始'; scr('intro'); return; }
   $('#isteps').innerHTML = (F === 'pre' ? '<div class="ist"><b>開始 學 Review 2 以前，先 做 兩件 小事</b>（約 6 分鐘）</div>' : '<div class="ist"><b>' + (BK === '3' ? '短文 寫完 了！' : 'Review 2 學完 了！') + '看看 自己 進步 多少</b>（約 12 分鐘）</div>') +
     '<div class="ist"><span class="n">①</span> 😊 我 的 英文 心情（' + SVL.length + ' 題）<small>沒有 對 錯，照 真心 選</small></div>' +
     '<div class="ist"><span class="n">②</span> 🎯 ' + (F === 'pre' ? '暖身' : '進步') + ' 挑戰（🎧 聽 ➜ 📖 讀 ➜ ⌨️ 打 ➜ 🎤 說）<small>' + (F === 'pre' ? '看看 你 現在 會 多少；不會 的 猜 一個 就好，' : '') + '老師 用來 看 你 進步 多少</small></div>' +
@@ -62,6 +72,7 @@ function introGo0() {
 }
 function personGo() { T.sv = {}; T.si = 0; T.ii = 0; T.ans = []; T.pts = []; T.recBest = []; T.wr = []; T.t0 = Date.now(); T.svd = 0; $('#swho').textContent = tag();
   pLoad(function (o, qd) {
+    if (RE) { if (o && +o.ii > 0) { T.ii = Math.min(+o.ii || 0, ITEMS.length - 1); T.ans = pArr(o.ans, T.ii); T.pts = pArr(o.pts, T.ii); T.wr = pArr(o.wr, T.ii); T.t0 = Date.now() - (+o.el || 0); } T.svd = 1; fair('pre', function () { if (T.ii > 0) pToast('💾 接著上次：第 ' + (T.ii + 1) + ' 題'); itGo(); }); return; }
     if (qd || (o && o.svd)) { T.svd = 1;   /* 😊 問卷 做過 了 ＝ 不 再 問 */
       if (o && (+o.ii > 0 || o.st === 't')) { T.ii = Math.min(+o.ii || 0, ITEMS.length - 1); T.ans = pArr(o.ans, T.ii); T.pts = pArr(o.pts, T.ii); T.wr = pArr(o.wr, T.ii); T.t0 = Date.now() - (+o.el || 0);
         fair(F, function () { pToast('💾 接著 上次：🎯 挑戰 第 ' + (T.ii + 1) + ' 題'); itGo(); }); return; }
@@ -102,7 +113,7 @@ function saveSv(o) { var id = me(), rec = { a: T.sv, o: o, n: SVL.length, t: Dat
   if (/^\d{5}$/.test(id) && window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2q2/' + id + '/' + F, rec); }
 /* ── ② 🎯 挑戰 ── */
 var PART = { A: ['🎧', 'Listen and choose.', '聽 ➜ 選 圖'], B: ['📖', 'Read and choose.', '讀 短文 ➜ 回答'], C: ['⌨️', 'Type it the right way.', '照 規則 打 句子（大寫、空格、句點）'], D: ['🎤', 'Read it out loud.', '大聲 唸 出 句子'] };
-function tIntro() { scr('tin'); $('#tiwho').textContent = tag(); }
+function tIntro() { scr('tin'); $('#tiwho').textContent = tag(); [].forEach.call(document.querySelectorAll('#tin i[data-p]'), function (e) { var k = e.getAttribute('data-p'); e.textContent = ITEMS.filter(function (x) { return x.p === k; }).length; }); }
 function itGo() { var x = ITEMS[T.ii]; scr('tst'); $('#twho').textContent = tag();
   $('#tprog').innerHTML = ITEMS.map(function (it, n) { return '<b class="p' + it.p + (n < T.ii ? ' done' : n === T.ii ? ' now' : '') + '"></b>'; }).join('');
   var P = PART[x.p]; $('#thead').innerHTML = '<span class="pt">' + P[0] + ' ' + x.p + '</span> ' + P[1] + '<small>' + P[2] + '</small>';
@@ -168,7 +179,19 @@ function sum() { var P = { A: 0, B: 0, C: 0, D: 0 }, dSkip = 0;
   else if (dSkip === 1) tot = (P.A + P.B + P.C) * 100 / 75 * 0.75 + P.D * 2;   /* 只 錄 一題：D ＝ 那 一題 ✕ 2 */
   Object.keys(P).forEach(function (k) { P[k] = Math.round(P[k] * 10) / 10; });
   return { A: P.A, B: P.B, C: P.C, D: dSkip >= 2 ? null : P.D, tot: Math.round(tot), dSkip: dSkip }; }
-function finish() { var id = me(), r = sum(), sec = Math.round((Date.now() - T.t0) / 1000);
+/* 前測總分 ＝ 新的聽、讀＋舊的打字、說（這台沒有舊的 ➜ 只用聽、讀換算）*/
+function reTot(id, r) { var o = null; try { o = JSON.parse(localStorage.getItem('r2t2:pre:' + id) || 'null'); } catch (e) {} if (!o || o.C == null) return { tot: Math.round((r.A + r.B) * 2), old: 0 }; return { tot: Math.round(o.D == null ? (r.A + r.B + o.C) * 100 / 75 : r.A + r.B + o.C + o.D), old: 1 }; }
+function reFinish() { var id = me(), r = sum(), sec = Math.round((Date.now() - T.t0) / 1000), m = reTot(id, r), A = Math.round((r.A + r.B) * 10) / 10,
+    o = { v: 20, re: 1, A: r.A, B: r.B, tot: A, m: m.tot, ans: T.ans.map(function (v) { return v == null ? -1 : v; }), pk: T.wr.map(String), sec: sec, t: Date.now() };
+  try { localStorage.setItem('r2t2:re:' + id, JSON.stringify(o)); } catch (e) {} pClear();
+  if (/^\d{5}$/.test(id)) { if (window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/re', o, 40);
+    if (typeof scQAdd === 'function' && typeof scLive === 'function' && scLive()) { var ok = Math.round(m.tot / 5), qs = []; for (var i = 0; i < 20; i++) qs.push([i < ok ? 1 : 0, 0, Math.round(sec / 20), 0, i < ok ? 1 : 0, i]);
+      scQAdd({ id: id, set: 'g4gm_r2-pre', name: '📝 Review 2 前測（聽、讀重做' + (m.old ? '' : '，只有聽、讀') + '）', m: 'g', qs: qs, raw: m.tot, fix: 0, mp: 0, mw: 0, sec: sec, src: window.SCSRC, dev: window.SCDEV, u: id + F + Date.now().toString(36), t: Date.now() });
+      if (typeof scFlush === 'function') try { scFlush(); } catch (e) {} } }
+  scr('done'); $('#dwho').textContent = tag(); $('#dsc').innerHTML = '✅'; $('#dbars').innerHTML = [['🎧 聽', r.A], ['📖 讀', r.B]].map(function (p) { return '<div class="bar"><span>' + p[0] + '</span><span class="t"><i data-w="' + Math.round(p[1] / 25 * 100) + '"></i></span><b>' + p[1] + '／25</b></div>'; }).join('');
+  setTimeout(function () { [].forEach.call(document.querySelectorAll('#dbars .t i[data-w]'), function (i) { i.style.width = i.getAttribute('data-w') + '%'; }); }, 150);
+  $('#dmsg').innerHTML = '🚀 這是你<b>自己一個人</b>做的，最準！<br>等一下寫完短文，後測再看你進步多少。'; var last = T.who >= T.ids.length - 1; $('#dnext').innerHTML = last ? (BK === '1' ? '✍️ 開始寫短文 ➜' : '🗺 回任務地圖 ➜') : '👉 換 🅱 ' + T.ids[1] + ' 做'; }
+function finish() { if (RE) return reFinish(); var id = me(), r = sum(), sec = Math.round((Date.now() - T.t0) / 1000);
   var rec2 = { v: 20, w: 80, A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot, ds: r.dSkip, ans: T.ans.map(function (v) { return v == null ? -1 : Math.round(v * 100) / 100; }), wr: T.wr.map(function (v, i) { return ITEMS[i].type === 'wr' ? String(v) : ''; }), sec: sec, t: Date.now() };
   try { localStorage.setItem('r2t2:' + F + ':' + id, JSON.stringify(rec2)); } catch (e) {} pClear();
   if (/^\d{5}$/.test(id)) {
@@ -178,7 +201,7 @@ function finish() { var id = me(), r = sum(), sec = Math.round((Date.now() - T.t
       if (typeof scFlush === 'function') try { scFlush(); } catch (e) {} } }
   doneShow(r); }
 function doneShow(r) { scr('done'); $('#dwho').textContent = tag(); var pre = null;
-  if (F === 'post') try { pre = JSON.parse(localStorage.getItem('r2t2:pre:' + me()) || 'null'); } catch (e) {}
+  if (F === 'post') try { pre = JSON.parse(localStorage.getItem('r2t2:pre:' + me()) || 'null'); var re = JSON.parse(localStorage.getItem('r2t2:re:' + me()) || 'null'); if (pre && re) { pre.A = re.A; pre.B = re.B; pre.tot = reTot(me(), re).tot; } } catch (e) {}
   $('#dsc').textContent = '0'; var n = 0, t = setInterval(function () { n = Math.min(r.tot, n + 2); $('#dsc').textContent = n; if (n >= r.tot) clearInterval(t); }, 25);
   var L = [['A', '🎧 聽', r.A, 25], ['B', '📖 讀', r.B, 25], ['C', '⌨️ 打', r.C, 25], ['D', '🎤 說', r.D, 25]];
   $('#dbars').innerHTML = L.map(function (p) { var pv = pre ? pre[p[0]] : null; return '<div class="bar"><span>' + p[1] + '</span><span class="t">' + (pv != null ? '<i class="pv" style="width:' + Math.round(pv / p[3] * 100) + '%"></i>' : '') + '<i data-w="' + (p[2] == null ? 0 : Math.round(p[2] / p[3] * 100)) + '"></i></span><b>' + (p[2] == null ? '—' : p[2] + '／' + p[3]) + '</b></div>'; }).join('') +

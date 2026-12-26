@@ -165,7 +165,7 @@ window.pickGo = function () { var me = this, a = arguments; if (ST.__r) return _
 var R2PRE = /[?&]pre=1/.test(location.search) && !window.R2TOFF;   /* 第九十八次：前測 先 隱藏（_toff.js）*/
 function preDone(id, cb) { try { if (localStorage.getItem('r2t2:pre:' + id)) { cb(1); return; } } catch (e) {}
   if (!(window.LDB && LDB.on())) { cb(0); return; } var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; cb(0); } }, 2500);
-  LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/pre').then(function (v) { if (fin) return; fin = 1; clearTimeout(t); cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
+  LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id).then(function (v) { if (fin) return; fin = 1; clearTimeout(t); ['pre', 'post', 're'].forEach(function (F) { if (v && v[F]) try { localStorage.setItem('r2t2:' + F + ':' + id, JSON.stringify(v[F])); } catch (e) {} }); cb(v && v.pre ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
 var _pickGo80 = window.pickGo;
 window.pickGo = function () { var me = this, a = arguments;
   if (!R2PRE || ST.__g) return _pickGo80.apply(me, a); ST.__g = 1;
@@ -173,8 +173,10 @@ window.pickGo = function () { var me = this, a = arguments;
   if (!ids.length) return _pickGo80.apply(me, a);
   if (typeof r2Wait === 'function') r2Wait(1);   /* 第八十二次：查 前測 的 時候 蓋「⏳ 準備 中…」，學生 知道 有 在 動 */
   ids.forEach(function (id) { preDone(id, function (d) { if (!d) need.push(id); if (++k < ids.length) return;
-    if (!need.length) { if (typeof r2Wait === 'function') r2Wait(0); _pickGo80.apply(me, a); return; }
+    var rq = !need.length && window.R2M && R2M.needRe ? ids.filter(R2M.needRe) : [];   /* 2026-12-27：直接打開寫短文的網址（沒有經過任務地圖）的 402 班，也先重做聽、讀 7 題 */
+    if (!need.length && !rq.length) { if (typeof r2Wait === 'function') r2Wait(0); _pickGo80.apply(me, a); return; }
     try { sessionStorage.setItem('r2res', JSON.stringify({ mode: ST.mode, ids: ST.ids })); } catch (e) {}
+    if (rq.length) { location.href = 'test.html?f=re&back=1&ids=' + rq.join(','); return; }
     need.sort(function (x, y) { return ST.ids.indexOf(x) - ST.ids.indexOf(y); }); location.href = 'test.html?f=pre&back=1&ids=' + need.join(','); }); }); };
 addEventListener('load', function () {
   if (R2PRE) { var s = document.querySelector('#home .sub'); if (s) s.innerHTML += '<br><b style="color:#FFE38A">🌟 第一次 進來：先 做 😊 英文 心情 問卷＋🎯 暖身 挑戰（約 6 分鐘），再 開始 寫</b>'; }

@@ -24,8 +24,13 @@ function load() { var st = $('st'); STOPS.forEach(function (f) { f(); }); STOPS 
   if (!LDB.on()) { st.textContent = '📶 雲端 資料庫 沒有 設定（現場任務 的 Firebase），讀不到'; return; }
   if (!SEL.length) { paint(); st.textContent = '👆 選 一個 班'; return; }
   var got = {}; SEL.forEach(function (c) { [KT(), KQ()].forEach(function (k) { STOPS.push(LDB.poll('rooms/9' + c + '/' + k, 15000, function (v) { got[c + k] = v || {};
-    DT = {}; DQ = {}; SEL.forEach(function (c2) { Object.assign(DT, got[c2 + KT()] || {}); Object.assign(DQ, got[c2 + KQ()] || {}); });
+    DT = {}; DQ = {}; SEL.forEach(function (c2) { Object.assign(DT, got[c2 + KT()] || {}); Object.assign(DQ, got[c2 + KQ()] || {}); }); Object.keys(DT).forEach(function (i) { DT[i] = reMix(DT[i]); });
     paint(); st.innerHTML = '✅ 自動 更新 中（每 15 秒）：' + Object.keys(DT).length + ' 人 有 測驗、' + Object.keys(DQ).length + ' 人 有 問卷・' + new Date().toLocaleTimeString(); })); }); }); }
+/* 2026-12-27（老師訊息 89、91）：402 班前測的「聽、讀」重做 7 題（12/24 大部分兩人一台；題目完全不同）。前測 ＝ 重做的聽、讀＋第一次的打字、說；第一次的聽、讀留著比較 */
+function reMix(v) { if (!v || !v.pre || !v.re || !v.re.ans) return v; var p = v.pre, a = p.v === 12 || p.v === 20 ? (p.ans || []).slice() : TD.keep.map(function (k) { return (p.ans || [])[k]; }), j; for (j = 0; j < 7; j++) a[j] = v.re.ans[j]; return { pre: Object.assign({}, p, { v: 20, ans: a, re: 1 }), post: v.post, pre0: p, re: v.re }; }
+function reBox() { var L = Object.keys(DT).filter(function (i) { return DT[i].re && DT[i].pre0; }).sort(), a = [], b = []; if (!L.length) return ''; L.forEach(function (i) { var x = core(DT[i].pre0), y = core(DT[i].pre); a.push(x.A + x.B); b.push(y.A + y.B); });
+  var one = function (t, w) { return '<tr><td>' + t + '</td><td>' + f1(avg(L.map(function (i) { return w(core(DT[i].pre0)); }))) + '</td><td>' + f1(avg(L.map(function (i) { return w(core(DT[i].pre)); }))) + '</td></tr>'; };
+  return '<div class="rebx"><b>📝 前測的聽、讀：' + L.length + ' 人重做過（每人一台、新題目）</b><table><tr><th></th><th>第一次</th><th>重做</th></tr>' + one('🎧 聽（25 分）', function (c) { return c.A; }) + one('📖 讀（25 分）', function (c) { return c.B; }) + one('聽＋讀（50 分）', function (c) { return c.A + c.B; }) + '</table><div class="sm">這一頁的「前測」＝ 重做的聽、讀＋第一次的打字、說。還沒重做的人，照第一次的分數。</div></div>'; }
 /* ── 統計 ── */
 function avg(a) { a = a.filter(function (x) { return x != null && !isNaN(x); }); return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : null; }
 function sd(a) { var m = avg(a), n = a.length; if (n < 2) return null; return Math.sqrt(a.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (n - 1)); }
@@ -80,7 +85,7 @@ function paint() {
   ids.forEach(function (i) { C[i] = { pre: core(DT[i].pre), post: core(DT[i].post) }; if (C[i].pre && C[i].pre.old) old++; });
   both = both.filter(function (i) { return C[i].pre && C[i].post; });
   var T = paired(both.map(function (i) { return C[i].pre.tot; }), both.map(function (i) { return C[i].post.tot; }));
-  $('v1').innerHTML = verdict(T, ' 分', '🎯 英文 成績（100 分）') + (old ? '<div class="sm">📌 有 ' + old + ' 人 的 前測 是 舊 的 19 題：只 取 跟 現在 一樣 的 12 題 來 算，前後 才 公平。</div>' : '');
+  $('v1').innerHTML = verdict(T, ' 分', '🎯 英文 成績（100 分）') + (old ? '<div class="sm">📌 有 ' + old + ' 人 的 前測 是 舊 的 19 題：只 取 跟 現在 一樣 的 12 題 來 算，前後 才 公平。</div>' : ''); if ($('re1')) $('re1').innerHTML = reBox();
   var parts = [['A', '🎧 聽'], ['B', '📖 讀'], ['C', '⌨️ 打'], ['D', '🎤 說']].map(function (p) { var a = [], b = []; both.forEach(function (i) { var x = C[i].pre[p[0]], y = C[i].post[p[0]]; if (x != null && y != null) { a.push(x); b.push(y); } });
     var o = paired(a, b); return [p[1] + '（25 分）', o.pre, o.post, o.n >= 2 && o.p != null ? (o.p < 0.05 && o.md > 0 ? '✅ 顯著' : '➖') + ' dz ' + (o.dz === Infinity ? '∞' : f2(o.dz)) : '']; });
   $('parts').innerHTML = '<div></div><div class="leg"><i style="background:#8FA4D8"></i>前測 <i style="background:#FFD54A"></i>後測</div>' + bars2(parts, 25);
@@ -115,6 +120,7 @@ function qa() { var lab = function (x) { var o = (x.o || []).slice(), a = o[0];
     return '🎤 唸 出 句子：<b>' + esc(x.s) + '</b>（' + (VER === 'old' ? '發音 70%＋語調 30%' : '發音 80%＋語調 20%') + '）'; };
   var h = ''; ['pre', 'post'].forEach(function (f) { var M = TD[f]; h += '<div class="qf"><h3>' + (f === 'pre' ? '📝 前測' : '📝 後測') + '（12 題，100 分）</h3><div class="qst">📖 短文：<b>' + esc(M.story.t) + '</b> ' + M.story.s.map(esc).join(' ') + '</div><ol>' +
     M.items.map(function (x) { return '<li><span class="pp">' + x.p + '・' + x.pts + ' 分</span> ' + lab(x) + '</li>'; }).join('') + '</ol></div>'; });
+  if (TD.re && VER !== 'old') h += '<div class="qf"><h3>📝 前測的聽、讀：新題目（402 班重做；7 題，50 分）</h3><div class="qst">📖 短文：<b>' + esc(TD.re.story.t) + '</b> ' + TD.re.story.s.map(esc).join(' ') + '</div><ol>' + TD.re.items.map(function (x) { return '<li><span class="pp">' + x.p + '・' + x.pts + ' 分</span> ' + lab(x) + '</li>'; }).join('') + '</ol></div>';
   h += '<div class="qf"><h3>😊 問卷（四點：😄 4 非常 同意、🙂 3 同意、😐 2 不 同意、😟 1 非常 不 同意）</h3><ol>' + TSV.filter(function (x) { return !x.off; }).map(function (x) { return '<li><b>' + esc(x.d) + '</b>' + (x.rev ? '（反向 題：分析 時 5 − 分數）' : '') + (x.po ? '（只有 後測 問）' : '') + '：' + esc(x.t) + '</li>'; }).join('') + '<li>✏️ 想 對 老師 說 的 話（可以 跳過）</li></ol></div>';
   $('qa').innerHTML = h; }
 function csv() { var L = [['號碼', '前測(12題)', '後測(12題)', '進步', '進步%', '前A', '前B', '前C', '前D', '後A', '後B', '後C', '後D', '前動機', '後動機'].concat(TSV.filter(function (x) { return !x.off; }).map(function (x) { return '前_' + x.d; }), TSV.filter(function (x) { return !x.off; }).map(function (x) { return '後_' + x.d; }), ['前_想說', '後_想說', '練習次數(前測➜後測)', '練習分鐘(前測➜後測)'])];

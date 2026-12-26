@@ -24,7 +24,7 @@ h2{margin:0;font-size:clamp(24px,3.4vh,34px);text-align:center}
 .scr.on{display:flex}
 .who{font-size:clamp(19px,2.6vh,25px);font-weight:900;color:#FFE38A;text-align:center}
 .ist{width:min(100%,860px);background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:12px 18px;font-size:clamp(20px,2.8vh,28px);font-weight:800;line-height:1.45}
-.ist .n{color:#FFD54A;font-size:1.2em;margin-right:6px}
+.ist .n{color:#FFD54A;font-size:1.2em;margin-right:6px}.ist i{font-style:normal}
 .ist small{display:block;color:#BFD3FF;font-size:.72em}
 .ist.two{background:#123B3B;border-color:#00A6A6}
 /* 問卷 */
@@ -2332,14 +2332,14 @@ var LDB=(function(){
  <div class="who" style="color:#BFD3FF;font-size:18px">沒有 對 錯，照 真心 選；老師 只 看 全班 的 樣子</div></section>
 <section class="scr" id="svo"><h2>✏️ 你 想 對 老師 說 什麼？（可以 不 寫）</h2><textarea id="sotxt" maxlength="200" placeholder="例：我 喜歡 錄音…"></textarea><button class="big b3" onclick="svDone()">✅ 好 了</button></section>
 <section class="scr" id="tin"><h1>🎯 挑戰 開始！</h1><div class="who" id="tiwho"></div>
- <div class="ist"><span class="n">🎧</span> A 聽 ➜ 選 圖（7 題）</div><div class="ist"><span class="n">📖</span> B 讀 短文 ➜ 回答（5 題）</div><div class="ist"><span class="n">⌨️</span> C 照 規則 打 句子（5 題）</div><div class="ist"><span class="n">🎤</span> D 大聲 唸 句子（2 題）</div>
+ <div class="ist"><span class="n">🎧</span> A 聽 ➜ 選 圖（<i data-p="A">4</i> 題）</div><div class="ist"><span class="n">📖</span> B 讀 短文 ➜ 回答（<i data-p="B">3</i> 題）</div><div class="ist"><span class="n">⌨️</span> C 照 規則 打 句子（<i data-p="C">3</i> 題）</div><div class="ist"><span class="n">🎤</span> D 大聲 唸 句子（<i data-p="D">2</i> 題）</div>
  <div class="cmt">每 一題 選 了 就 下 一題，<b>不 會 告訴 你 對 錯</b>（做完 才 看 分數）。不會 的 猜 一個 就好 😊</div>
  <button class="big b3" onclick="tGo()">🚀 開始</button></section>
 <section class="scr" id="tst"><div class="who" id="twho"></div><div class="tprog" id="tprog"></div><div class="thead" id="thead"></div><div class="tbody" id="tbody"></div></section>
 <section class="scr" id="done"><h1>🎉 完成！</h1><div class="who" id="dwho"></div><div class="dsc" id="dsc">0</div><div class="bars" id="dbars"></div><div class="cmt" id="dmsg"></div>
  <button class="big b3" id="dnext" onclick="dNext()"></button></section>
 <div class="ov" id="kov"><div class="who" id="kmsg"></div><div class="kd" id="kd"></div><div class="kp"><button onclick="kpKey('1')">1</button><button onclick="kpKey('2')">2</button><button onclick="kpKey('3')">3</button><button onclick="kpKey('4')">4</button><button onclick="kpKey('5')">5</button><button onclick="kpKey('6')">6</button><button onclick="kpKey('7')">7</button><button onclick="kpKey('8')">8</button><button onclick="kpKey('9')">9</button><button onclick="kpKey('del')">⌫</button><button onclick="kpKey('0')">0</button><button onclick="kpKey('ok')" style="background:#2BCB6C">✔</button></div><button class="tool" onclick="$('#kov').classList.remove('on')">✖ 取消</button></div>
-<script>var TD={"pre":{"story":{"t":"About My Hamster","s":["My name is Amy.","I have a hamster.","Her name is Mimi.","She’s brown.","She likes seeds.","She can climb."]},"items":[{"p":"A","type":"lw","au":"rabbit","o":["rabbit","turtle","cat","bird"],"c":0,"pts":5,"oi":0},{"p":"A","type":"lw","au":"yellow","o":["yellow","orange","green","pink"],"c":1,"pts":5,"oi":3},{"p":"A","type":"ls","au":"She can sing.","o":["sing","read","dance","swim"],"pts":7.5,"oi":5},{"p":"A","type":"ls","au":"He likes apples.","o":["apples","bananas","eggs","cookies"],"pts":7.5,"oi":6},{"p":"B","type":"rd","q":"What is Amy’s pet?","zh":"Amy 養 什麼？","o":["hamster","rabbit","turtle","dog"],"k":"pic","pts":8,"oi":7},{"p":"B","type":"rd","q":"What color is she?","zh":"牠 是 什麼 顏色？","o":["brown","black","orange","gray"],"k":"col","pts":8,"oi":9},{"p":"B","type":"rd","q":"What can she do?","zh":"牠 會 做 什麼？","o":["climb","swim","fly","sing"],"k":"pic","pts":9,"oi":11},{"p":"C","type":"wr","tiles":["my","name","is","amy"],"ans":"My name is Amy.","pts":8,"oi":12},{"p":"C","type":"wr","tiles":["she’s","yellow"],"ans":"She’s yellow.","pts":8,"oi":14},{"p":"C","type":"wr","tiles":["he","likes","fish"],"ans":"He likes fish.","pts":9,"oi":15},{"p":"D","type":"sp","s":"I have a rabbit.","pic":"rabbit","pts":12.5,"oi":17},{"p":"D","type":"sp","s":"She likes carrots.","pic":"carrots","pts":12.5,"oi":18}],"all19":19},"post":{"story":{"t":"About My Parrot","s":["My name is Leo.","I have a parrot.","His name is Kiki.","He’s green.","He likes bananas.","He can talk."]},"items":[{"p":"A","type":"lw","au":"turtle","o":["turtle","rabbit","cat","bird"],"c":0,"pts":5,"oi":0},{"p":"A","type":"lw","au":"purple","o":["purple","pink","blue","red"],"c":1,"pts":5,"oi":3},{"p":"A","type":"ls","au":"She can read.","o":["read","sing","dance","fly"],"pts":7.5,"oi":5},{"p":"A","type":"ls","au":"He likes cookies.","o":["cookies","apples","eggs","carrots"],"pts":7.5,"oi":6},{"p":"B","type":"rd","q":"What is Leo’s pet?","zh":"Leo 養 什麼？","o":["parrot","duck","frog","cat"],"k":"pic","pts":8,"oi":7},{"p":"B","type":"rd","q":"What color is he?","zh":"牠 是 什麼 顏色？","o":["green","blue","yellow","white"],"k":"col","pts":8,"oi":9},{"p":"B","type":"rd","q":"What can he do?","zh":"牠 會 做 什麼？","o":["talk","run","jump","read"],"k":"pic","pts":9,"oi":11},{"p":"C","type":"wr","tiles":["my","name","is","ken"],"ans":"My name is Ken.","pts":8,"oi":12},{"p":"C","type":"wr","tiles":["he’s","blue"],"ans":"He’s blue.","pts":8,"oi":14},{"p":"C","type":"wr","tiles":["she","likes","balls"],"ans":"She likes balls.","pts":9,"oi":15},{"p":"D","type":"sp","s":"I have a turtle.","pic":"turtle","pts":12.5,"oi":17},{"p":"D","type":"sp","s":"He likes worms.","pic":"worms","pts":12.5,"oi":18}],"all19":19},"keep":[0,3,5,6,7,9,11,12,14,15,17,18]},TSV=[{"k":"int","d":"興趣","t":"我 喜歡 上 英文 課。"},{"k":"eff","d":"自信","t":"我 覺得 我 可以 學好 英文。"},{"k":"rd","d":"閱讀","t":"我 看得懂 簡單 的 英文 短文。","off":1},{"k":"sp","d":"口說","t":"我 敢 開口 說 英文 句子。"},{"k":"wr","d":"書寫","t":"我 會 自己 打 出 正確 的 英文 句子（大寫、空格、句點）。"},{"k":"per","d":"堅持","t":"遇到 不會 的 英文，我 會 再 試 一次。"},{"k":"anx","d":"反向","t":"上 英文 課 的 時候，我 常常 覺得 很 緊張。","rev":1},{"k":"sel","d":"安全感","t":"在 英文 課 唸錯、寫錯 也 沒 關係，同學 和 老師 會 幫 我。","off":1},{"k":"qr","d":"操作","t":"掃 QR Code 進來 寫 短文 很 容易。","po":1,"off":1},{"k":"hint","d":"提醒","t":"打字 的 小 提醒（大寫、空格、句點）幫助 我 打對 句子。","po":1,"off":1},{"k":"ai","d":"錄音 分析","t":"錄音 的 分數 和 說明 讓 我 想 再 錄 一次。","po":1},{"k":"pair","d":"合作","t":"跟 同學 一起 完成，讓 我 學得 更 好。","po":1},{"k":"art","d":"作品","t":"看到 自己 的 寵物 圖 和 作品牆，我 更 想 寫 英文。","po":1}],TPIC={"rabbit":"🐰","bird":"🐦","cat":"🐱","dog":"🐶","fish":"🐟","turtle":"🐢","hamster":"🐹","parrot":"🦜","frog":"🐸","duck":"🦆","carrots":"🥕","bones":"🦴","apples":"🍎","bananas":"🍌","cookies":"🍪","eggs":"🥚","seeds":"🌻","balls":"⚽","bugs":"🐛","worms":"🪱","cheese":"🧀","sing":"🎤","read":"📖","dance":"💃","swim":"🏊","fly":"🕊️","run":"🏃","climb":"🧗","talk":"💬","jump":"🦘","draw":"🎨"},TCOL={"red":"#E53935","blue":"#1E88E5","green":"#43A047","yellow":"#FDD835","purple":"#8E24AA","orange":"#FB8C00","pink":"#F48FB1","brown":"#8D5524","black":"#222","white":"#FAFAFA","gray":"#9E9E9E"};</script>
+<script>var TD={"pre":{"story":{"t":"About My Hamster","s":["My name is Amy.","I have a hamster.","Her name is Mimi.","She’s brown.","She likes seeds.","She can climb."]},"items":[{"p":"A","type":"lw","au":"rabbit","o":["rabbit","turtle","cat","bird"],"c":0,"pts":5,"oi":0},{"p":"A","type":"lw","au":"yellow","o":["yellow","orange","green","pink"],"c":1,"pts":5,"oi":3},{"p":"A","type":"ls","au":"She can sing.","o":["sing","read","dance","swim"],"pts":7.5,"oi":5},{"p":"A","type":"ls","au":"He likes apples.","o":["apples","bananas","eggs","cookies"],"pts":7.5,"oi":6},{"p":"B","type":"rd","q":"What is Amy’s pet?","zh":"Amy 養 什麼？","o":["hamster","rabbit","turtle","dog"],"k":"pic","pts":8,"oi":7},{"p":"B","type":"rd","q":"What color is she?","zh":"牠 是 什麼 顏色？","o":["brown","black","orange","gray"],"k":"col","pts":8,"oi":9},{"p":"B","type":"rd","q":"What can she do?","zh":"牠 會 做 什麼？","o":["climb","swim","fly","sing"],"k":"pic","pts":9,"oi":11},{"p":"C","type":"wr","tiles":["my","name","is","amy"],"ans":"My name is Amy.","pts":8,"oi":12},{"p":"C","type":"wr","tiles":["she’s","yellow"],"ans":"She’s yellow.","pts":8,"oi":14},{"p":"C","type":"wr","tiles":["he","likes","fish"],"ans":"He likes fish.","pts":9,"oi":15},{"p":"D","type":"sp","s":"I have a rabbit.","pic":"rabbit","pts":12.5,"oi":17},{"p":"D","type":"sp","s":"She likes carrots.","pic":"carrots","pts":12.5,"oi":18}],"all19":19},"post":{"story":{"t":"About My Parrot","s":["My name is Leo.","I have a parrot.","His name is Kiki.","He’s green.","He likes bananas.","He can talk."]},"items":[{"p":"A","type":"lw","au":"turtle","o":["turtle","rabbit","cat","bird"],"c":0,"pts":5,"oi":0},{"p":"A","type":"lw","au":"purple","o":["purple","pink","blue","red"],"c":1,"pts":5,"oi":3},{"p":"A","type":"ls","au":"She can read.","o":["read","sing","dance","fly"],"pts":7.5,"oi":5},{"p":"A","type":"ls","au":"He likes cookies.","o":["cookies","apples","eggs","carrots"],"pts":7.5,"oi":6},{"p":"B","type":"rd","q":"What is Leo’s pet?","zh":"Leo 養 什麼？","o":["parrot","duck","frog","cat"],"k":"pic","pts":8,"oi":7},{"p":"B","type":"rd","q":"What color is he?","zh":"牠 是 什麼 顏色？","o":["green","blue","yellow","white"],"k":"col","pts":8,"oi":9},{"p":"B","type":"rd","q":"What can he do?","zh":"牠 會 做 什麼？","o":["talk","run","jump","read"],"k":"pic","pts":9,"oi":11},{"p":"C","type":"wr","tiles":["my","name","is","ken"],"ans":"My name is Ken.","pts":8,"oi":12},{"p":"C","type":"wr","tiles":["he’s","blue"],"ans":"He’s blue.","pts":8,"oi":14},{"p":"C","type":"wr","tiles":["she","likes","balls"],"ans":"She likes balls.","pts":9,"oi":15},{"p":"D","type":"sp","s":"I have a turtle.","pic":"turtle","pts":12.5,"oi":17},{"p":"D","type":"sp","s":"He likes worms.","pic":"worms","pts":12.5,"oi":18}],"all19":19},"re":{"story":{"t":"About My Dinosaur","s":["My name is Ben.","I have a dinosaur.","His name is Sunny.","He’s red.","He likes grass.","He can skate."]},"items":[{"p":"A","type":"lw","o":["monkey","lion","horse","pig"],"pts":5,"c":0,"au":"monkey","oi":0},{"p":"A","type":"lw","o":["blue","red","white","purple"],"pts":5,"c":1,"au":"blue","oi":3},{"p":"A","type":"ls","o":["draw","run","cook","clap"],"pts":7.5,"c":0,"au":"He can draw.","oi":5},{"p":"A","type":"ls","o":["books","flowers","shoes","toys"],"pts":7.5,"c":0,"au":"She likes books.","oi":6},{"p":"B","type":"rd","o":["dinosaur","tiger","panda","penguin"],"pts":8,"c":0,"q":"What is Ben’s pet?","zh":"Ben 養 什麼？","k":"pic","oi":7},{"p":"B","type":"rd","o":["red","white","purple","blue"],"pts":8,"c":0,"q":"What color is he?","zh":"牠 是 什麼 顏色？","k":"col","oi":9},{"p":"B","type":"rd","o":["skate","jump","write","cook"],"pts":9,"c":0,"q":"What can he do?","zh":"牠 會 做 什麼？","k":"pic","oi":11}],"all19":7},"keep":[0,3,5,6,7,9,11,12,14,15,17,18]},TSV=[{"k":"int","d":"興趣","t":"我 喜歡 上 英文 課。"},{"k":"eff","d":"自信","t":"我 覺得 我 可以 學好 英文。"},{"k":"rd","d":"閱讀","t":"我 看得懂 簡單 的 英文 短文。","off":1},{"k":"sp","d":"口說","t":"我 敢 開口 說 英文 句子。"},{"k":"wr","d":"書寫","t":"我 會 自己 打 出 正確 的 英文 句子（大寫、空格、句點）。"},{"k":"per","d":"堅持","t":"遇到 不會 的 英文，我 會 再 試 一次。"},{"k":"anx","d":"反向","t":"上 英文 課 的 時候，我 常常 覺得 很 緊張。","rev":1},{"k":"sel","d":"安全感","t":"在 英文 課 唸錯、寫錯 也 沒 關係，同學 和 老師 會 幫 我。","off":1},{"k":"qr","d":"操作","t":"掃 QR Code 進來 寫 短文 很 容易。","po":1,"off":1},{"k":"hint","d":"提醒","t":"打字 的 小 提醒（大寫、空格、句點）幫助 我 打對 句子。","po":1,"off":1},{"k":"ai","d":"錄音 分析","t":"錄音 的 分數 和 說明 讓 我 想 再 錄 一次。","po":1},{"k":"pair","d":"合作","t":"跟 同學 一起 完成，讓 我 學得 更 好。","po":1},{"k":"art","d":"作品","t":"看到 自己 的 寵物 圖 和 作品牆，我 更 想 寫 英文。","po":1}],TPIC={"rabbit":"🐰","bird":"🐦","cat":"🐱","dog":"🐶","fish":"🐟","turtle":"🐢","hamster":"🐹","parrot":"🦜","frog":"🐸","duck":"🦆","carrots":"🥕","bones":"🦴","apples":"🍎","bananas":"🍌","cookies":"🍪","eggs":"🥚","seeds":"🌻","balls":"⚽","bugs":"🐛","worms":"🪱","cheese":"🧀","sing":"🎤","read":"📖","dance":"💃","swim":"🏊","fly":"🕊️","run":"🏃","climb":"🧗","talk":"💬","jump":"🦘","draw":"🎨","monkey":"🐵","lion":"🦁","horse":"🐴","pig":"🐷","dinosaur":"🦖","tiger":"🐯","panda":"🐼","penguin":"🐧","books":"📚","flowers":"🌸","shoes":"👟","toys":"🧸","cook":"🍳","clap":"👏","skate":"🛹","write":"✍️"},TCOL={"red":"#E53935","blue":"#1E88E5","green":"#43A047","yellow":"#FDD835","purple":"#8E24AA","orange":"#FB8C00","pink":"#F48FB1","brown":"#8D5524","black":"#222","white":"#FAFAFA","gray":"#9E9E9E"};</script>
 <style>.actl{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(8px,1.6vw,18px);margin-top:clamp(8px,1.4vh,14px)}.actl button{min-height:56px;min-width:140px;font:inherit;font-size:clamp(19px,2.5vh,24px);font-weight:700;border-radius:16px;border:3px solid #5E7FA8;background:#14263F;color:#fff;cursor:pointer;padding:0 14px}.actl button.on{background:#FFB300;color:#2A1A00;border-color:#FFE07A}</style><script>var ACTL=(function ACTLSRC() {
   var A = { host: null, pz: false, slow: false, tm: [], rf: null, iv: 0 };
   function anims() { var h = A.host; if (!h) return []; try { return h.getAnimations ? h.getAnimations({ subtree: true }) : []; } catch (e) { return []; } }
@@ -2556,14 +2556,15 @@ var REC = (function () {
     '#mcq .mcq-gap{height:min(36vh,360px);flex:none}#mcq .mcq-a{font-size:clamp(44px,8vh,84px);line-height:1;animation:mcqa .7s ease-in-out infinite alternate}@keyframes mcqa{to{transform:translateY(12px)}}' +
     '@media (max-height:520px){#mcq .mcq-p{width:min(70vw,56vh)}}';
   function close() { try { if (ST) ST.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} ST = null; }
-  function start(onLevel, onAuto) {
+  /* lim：{max 最長幾毫秒, sil 說完安靜多久自動停}；沒寫 ＝ 照舊 9 秒、1.3 秒。最後一句比較長、中間會停一下 ➜ 放寬（2026-12-26 第一百五十次） */
+  function start(onLevel, onAuto, lim) { var MX = (lim && lim.max) || MAXMS, SL = (lim && lim.sil) || 1300;
     var a = ctx(); BUF = []; ON = true; LV = onLevel; AUTO = onAuto; T0 = Date.now(); VO = 0; SIL = 0; SRTXT = []; SRDONE = null;
     SRC = a.createMediaStreamSource(ST); PROC = (a.createScriptProcessor || a.createJavaScriptNode).call(a, 4096, 1, 1);
     PROC.onaudioprocess = function (e) {
       if (!ON) return; var x = e.inputBuffer.getChannelData(0), c = new Float32Array(x.length), s = 0, i; for (i = 0; i < x.length; i++) { c[i] = x[i]; s += x[i] * x[i]; } BUF.push(c);
       var r = Math.sqrt(s / x.length); if (LV) LV(Math.min(1, r * 12));
       var dt = x.length / a.sampleRate * 1000; if (r > 0.02) { VO += dt; SIL = 0; } else if (VO > 300) SIL += dt;
-      if ((VO > 400 && SIL > 1300) || Date.now() - T0 > MAXMS) { if (AUTO) { var f = AUTO; AUTO = null; setTimeout(f, 0); } }
+      if ((VO > 400 && SIL > SL) || Date.now() - T0 > MX) { if (AUTO) { var f = AUTO; AUTO = null; setTimeout(f, 0); } }
     };
     SRC.connect(PROC); PROC.connect(a.destination);
     srStart();
@@ -2713,12 +2714,13 @@ var REC = (function () {
 })();
 </script>
 <script>/* review2/_test.js — 📝 前測／後測＋😊 動機 問卷 的 畫面（ES5；review2/_test_build.js 塞進 test.html）
+ * 2026-12-27 老師（402 班 12/28）：test.html?f=re ＝ 前測的「聽、讀」重做 7 題（題目完全不同，_test_data.js reForm()）；不做問卷、打字、說；存 rooms/9班級/r2t2/號碼/re，舊的 pre 不動；老師看板送「前測」＝ 新的聽、讀＋舊的打字、說。
  * 網址：test.html?f=pre｜post（&ids=40201,40215&back=1 ＝ 從 短文 頁 自動 帶 過來，做完 回 短文 頁）
  * 順序：每 一個 人 ① 😊 問卷 ➜ ② 🎯 挑戰（A 聽 ➜ B 讀 ➜ C 打 ➜ D 說）➜ 下 一個 人。
  * 成績：g4gm_r2-pre／g4gm_r2-post（m:'g'，20 格 ＝ 每 格 5 分）；Firebase rooms/9班級/r2t2/號碼/pre｜post、問卷 rooms/9班級/r2q2/號碼/pre｜post（只有 5 碼）。 */
 var $ = function (s) { return document.querySelector(s); };
 function qp(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; }
-var F = qp('f') === 'post' ? 'post' : 'pre', BACK = qp('back') === '1', BK = qp('back');   /* back：1 ＝ 回 寫 短文、2 ＝ 回 大廳、3 ＝ 回 作品牆（第八十四次）*/
+var F = qp('f') === 'post' ? 'post' : qp('f') === 're' ? 're' : 'pre', RE = F === 're', BACK = qp('back') === '1', BK = qp('back');   /* back：1 ＝ 回 寫 短文、2 ＝ 回 大廳、3 ＝ 回 作品牆（第八十四次）*/
 var FM = TD[F], ITEMS = FM.items, SVL = TSV.filter(function (x) { return !x.off && (F === 'post' || !x.po); });
 var T = { ids: [], who: 0, mode: 1, sv: {}, si: 0, ii: 0, ans: [], pts: [], t0: 0, recBest: [], wr: [] };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -2742,7 +2744,7 @@ function pic(w, c) { if (c) return '<span class="sw" style="background:' + (TCOL
 /* ── 開始 ── */
 function boot() {
   var ids = qp('ids').split(',').filter(okId);
-  $('#ttl').textContent = F === 'pre' ? '📝 Review 2 前測（暖身 挑戰）' : '📝 Review 2 後測（進步 挑戰）';
+  $('#ttl').textContent = RE ? '📝 Review 2 前測：聽、讀' : F === 'pre' ? '📝 Review 2 前測（暖身 挑戰）' : '📝 Review 2 後測（進步 挑戰）';
   if (ids.length) { T.ids = ids; T.mode = ids.length; introGo(); return; }
   scr('home');
 }
@@ -2760,14 +2762,23 @@ function tDone(id, cb) { try { if (localStorage.getItem('r2t2:' + F + ':' + id))
   LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/' + F).then(function (v) { if (fin) return; fin = 1; clearTimeout(t);
     if (v) try { localStorage.setItem('r2t2:' + F + ':' + id, JSON.stringify(v)); } catch (e) {} cb(v ? 1 : 0); }, function () { if (fin) return; fin = 1; clearTimeout(t); cb(0); }); }
 function backGo() { if (BK === '1') location.replace('story.html?pre=1&res=1'); else if (BK === '2') location.replace('index.html'); else if (BK === '3') location.replace('wall.html?my=1'); else location.href = F === 'post' ? 'wall.html?my=1' : 'story.html'; }
-function introGo() { if (T.__ck) return introGo0(); var ids = T.ids, left = [], k = 0;
+/* 重做聽、讀：一定要先有「前測」（打字、說用舊的分數）；雲端說沒有 ➜ 帶去做完整的前測；網路問不到 ➜ 照樣做 */
+function reFirst(cb) { var n = T.ids.length, no = []; T.ids.forEach(function (id) { var one = function (none) { if (none) no.push(id); if (--n) return; if (no.length) { location.replace('test.html?f=pre&back=' + (BK || '2') + '&ids=' + no.join(',')); return; } cb(); };
+    var h = null; try { h = localStorage.getItem('r2t2:pre:' + id); } catch (e) {} if (h || !(window.LDB && LDB.on())) return one(0); var fin = 0, t = setTimeout(function () { if (!fin) { fin = 1; one(0); } }, 2500);
+    LDB.get('rooms/9' + id.slice(0, 3) + '/r2t2/' + id).then(function (v) { if (fin) return; fin = 1; clearTimeout(t); if (v && v.pre) try { localStorage.setItem('r2t2:pre:' + id, JSON.stringify(v.pre)); } catch (e) {} one(!(v && v.pre)); }, function () { if (fin) return; fin = 1; clearTimeout(t); one(0); }); }); }
+function introGo() { if (T.__ck) return introGo0(); if (RE && !T.__rf) { T.__rf = 1; return reFirst(introGo); } var ids = T.ids, left = [], k = 0;
   ids.forEach(function (id) { tDone(id, function (d) { if (!d) left.push(id); if (++k < ids.length) return; T.__ck = 1;
     if (!left.length) { scr('done'); $('#dwho').textContent = ids.join(' ＋ '); $('#dsc').textContent = '✅'; $('#dbars').innerHTML = '';
-      $('#dmsg').innerHTML = '✅ 已經 做過 ' + (F === 'pre' ? '前測' : '後測') + '＋問卷 了，不用 再 做！'; $('#dnext').innerHTML = BK === '1' ? '✍️ 開始 寫 寵物 短文 ➜' : BK === '3' ? '📱 看 班級 動態牆 ➜' : '🏠 回 Review 2'; T.who = 9; return; }
+      $('#dmsg').innerHTML = RE ? '✅ 聽、讀已經做過了，不用再做！' : '✅ 已經 做過 ' + (F === 'pre' ? '前測' : '後測') + '＋問卷 了，不用 再 做！'; $('#dnext').innerHTML = BK === '1' ? '✍️ 開始 寫 寵物 短文 ➜' : BK === '3' ? '📱 看 班級 動態牆 ➜' : '🏠 回 Review 2'; T.who = 9; return; }
     left.sort(function (x, y) { return ids.indexOf(x) - ids.indexOf(y); }); T.ids = left; T.mode = left.length; introGo0(); }); }); }
 function introGo0() {
   var two = T.ids.length > 1;
   $('#iwho').textContent = two ? '👥 ' + T.ids[0] + ' ＋ ' + T.ids[1] : '🙋 ' + T.ids[0];
+  /* 從任務地圖來的（前一頁已經說過要做什麼）、自己一台 ➜ 少一頁，直接公平動畫 ➜ 題目 */
+  if (RE && !two && BK) { T.who = 0; personGo(); return; }
+  if (RE) { document.querySelector('#intro h1').textContent = '📝 前測：聽、讀'; $('#igo').setAttribute('onclick', 'personGo()');
+    $('#isteps').innerHTML = '<div class="ist"><b>全部是新題目，只有 7 題</b>（約 3 分鐘）</div><div class="ist"><span class="n">🎧</span> 聽 ➜ 選圖（4 題）</div><div class="ist"><span class="n">📖</span> 讀短文 ➜ 回答（3 題）</div><div class="ist"><span class="n">✅</span> 打字、說：上次做過了，不用再做</div>' + (two ? '<div class="ist two">👥 兩個人輪流：🅰 ' + T.ids[0] + ' 先做完，再把平板交給 🅱 ' + T.ids[1] + '</div>' : '');
+    T.who = 0; $('#igo').textContent = two ? '👉 開始（🅰 ' + T.ids[0] + ' 先）' : '👉 開始'; scr('intro'); return; }
   $('#isteps').innerHTML = (F === 'pre' ? '<div class="ist"><b>開始 學 Review 2 以前，先 做 兩件 小事</b>（約 6 分鐘）</div>' : '<div class="ist"><b>' + (BK === '3' ? '短文 寫完 了！' : 'Review 2 學完 了！') + '看看 自己 進步 多少</b>（約 12 分鐘）</div>') +
     '<div class="ist"><span class="n">①</span> 😊 我 的 英文 心情（' + SVL.length + ' 題）<small>沒有 對 錯，照 真心 選</small></div>' +
     '<div class="ist"><span class="n">②</span> 🎯 ' + (F === 'pre' ? '暖身' : '進步') + ' 挑戰（🎧 聽 ➜ 📖 讀 ➜ ⌨️ 打 ➜ 🎤 說）<small>' + (F === 'pre' ? '看看 你 現在 會 多少；不會 的 猜 一個 就好，' : '') + '老師 用來 看 你 進步 多少</small></div>' +
@@ -2776,6 +2787,7 @@ function introGo0() {
 }
 function personGo() { T.sv = {}; T.si = 0; T.ii = 0; T.ans = []; T.pts = []; T.recBest = []; T.wr = []; T.t0 = Date.now(); T.svd = 0; $('#swho').textContent = tag();
   pLoad(function (o, qd) {
+    if (RE) { if (o && +o.ii > 0) { T.ii = Math.min(+o.ii || 0, ITEMS.length - 1); T.ans = pArr(o.ans, T.ii); T.pts = pArr(o.pts, T.ii); T.wr = pArr(o.wr, T.ii); T.t0 = Date.now() - (+o.el || 0); } T.svd = 1; fair('pre', function () { if (T.ii > 0) pToast('💾 接著上次：第 ' + (T.ii + 1) + ' 題'); itGo(); }); return; }
     if (qd || (o && o.svd)) { T.svd = 1;   /* 😊 問卷 做過 了 ＝ 不 再 問 */
       if (o && (+o.ii > 0 || o.st === 't')) { T.ii = Math.min(+o.ii || 0, ITEMS.length - 1); T.ans = pArr(o.ans, T.ii); T.pts = pArr(o.pts, T.ii); T.wr = pArr(o.wr, T.ii); T.t0 = Date.now() - (+o.el || 0);
         fair(F, function () { pToast('💾 接著 上次：🎯 挑戰 第 ' + (T.ii + 1) + ' 題'); itGo(); }); return; }
@@ -2816,7 +2828,7 @@ function saveSv(o) { var id = me(), rec = { a: T.sv, o: o, n: SVL.length, t: Dat
   if (/^\d{5}$/.test(id) && window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2q2/' + id + '/' + F, rec); }
 /* ── ② 🎯 挑戰 ── */
 var PART = { A: ['🎧', 'Listen and choose.', '聽 ➜ 選 圖'], B: ['📖', 'Read and choose.', '讀 短文 ➜ 回答'], C: ['⌨️', 'Type it the right way.', '照 規則 打 句子（大寫、空格、句點）'], D: ['🎤', 'Read it out loud.', '大聲 唸 出 句子'] };
-function tIntro() { scr('tin'); $('#tiwho').textContent = tag(); }
+function tIntro() { scr('tin'); $('#tiwho').textContent = tag(); [].forEach.call(document.querySelectorAll('#tin i[data-p]'), function (e) { var k = e.getAttribute('data-p'); e.textContent = ITEMS.filter(function (x) { return x.p === k; }).length; }); }
 function itGo() { var x = ITEMS[T.ii]; scr('tst'); $('#twho').textContent = tag();
   $('#tprog').innerHTML = ITEMS.map(function (it, n) { return '<b class="p' + it.p + (n < T.ii ? ' done' : n === T.ii ? ' now' : '') + '"></b>'; }).join('');
   var P = PART[x.p]; $('#thead').innerHTML = '<span class="pt">' + P[0] + ' ' + x.p + '</span> ' + P[1] + '<small>' + P[2] + '</small>';
@@ -2882,7 +2894,19 @@ function sum() { var P = { A: 0, B: 0, C: 0, D: 0 }, dSkip = 0;
   else if (dSkip === 1) tot = (P.A + P.B + P.C) * 100 / 75 * 0.75 + P.D * 2;   /* 只 錄 一題：D ＝ 那 一題 ✕ 2 */
   Object.keys(P).forEach(function (k) { P[k] = Math.round(P[k] * 10) / 10; });
   return { A: P.A, B: P.B, C: P.C, D: dSkip >= 2 ? null : P.D, tot: Math.round(tot), dSkip: dSkip }; }
-function finish() { var id = me(), r = sum(), sec = Math.round((Date.now() - T.t0) / 1000);
+/* 前測總分 ＝ 新的聽、讀＋舊的打字、說（這台沒有舊的 ➜ 只用聽、讀換算）*/
+function reTot(id, r) { var o = null; try { o = JSON.parse(localStorage.getItem('r2t2:pre:' + id) || 'null'); } catch (e) {} if (!o || o.C == null) return { tot: Math.round((r.A + r.B) * 2), old: 0 }; return { tot: Math.round(o.D == null ? (r.A + r.B + o.C) * 100 / 75 : r.A + r.B + o.C + o.D), old: 1 }; }
+function reFinish() { var id = me(), r = sum(), sec = Math.round((Date.now() - T.t0) / 1000), m = reTot(id, r), A = Math.round((r.A + r.B) * 10) / 10,
+    o = { v: 20, re: 1, A: r.A, B: r.B, tot: A, m: m.tot, ans: T.ans.map(function (v) { return v == null ? -1 : v; }), pk: T.wr.map(String), sec: sec, t: Date.now() };
+  try { localStorage.setItem('r2t2:re:' + id, JSON.stringify(o)); } catch (e) {} pClear();
+  if (/^\d{5}$/.test(id)) { if (window.LDB && LDB.on()) LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2t2/' + id + '/re', o, 40);
+    if (typeof scQAdd === 'function' && typeof scLive === 'function' && scLive()) { var ok = Math.round(m.tot / 5), qs = []; for (var i = 0; i < 20; i++) qs.push([i < ok ? 1 : 0, 0, Math.round(sec / 20), 0, i < ok ? 1 : 0, i]);
+      scQAdd({ id: id, set: 'g4gm_r2-pre', name: '📝 Review 2 前測（聽、讀重做' + (m.old ? '' : '，只有聽、讀') + '）', m: 'g', qs: qs, raw: m.tot, fix: 0, mp: 0, mw: 0, sec: sec, src: window.SCSRC, dev: window.SCDEV, u: id + F + Date.now().toString(36), t: Date.now() });
+      if (typeof scFlush === 'function') try { scFlush(); } catch (e) {} } }
+  scr('done'); $('#dwho').textContent = tag(); $('#dsc').innerHTML = '✅'; $('#dbars').innerHTML = [['🎧 聽', r.A], ['📖 讀', r.B]].map(function (p) { return '<div class="bar"><span>' + p[0] + '</span><span class="t"><i data-w="' + Math.round(p[1] / 25 * 100) + '"></i></span><b>' + p[1] + '／25</b></div>'; }).join('');
+  setTimeout(function () { [].forEach.call(document.querySelectorAll('#dbars .t i[data-w]'), function (i) { i.style.width = i.getAttribute('data-w') + '%'; }); }, 150);
+  $('#dmsg').innerHTML = '🚀 這是你<b>自己一個人</b>做的，最準！<br>等一下寫完短文，後測再看你進步多少。'; var last = T.who >= T.ids.length - 1; $('#dnext').innerHTML = last ? (BK === '1' ? '✍️ 開始寫短文 ➜' : '🗺 回任務地圖 ➜') : '👉 換 🅱 ' + T.ids[1] + ' 做'; }
+function finish() { if (RE) return reFinish(); var id = me(), r = sum(), sec = Math.round((Date.now() - T.t0) / 1000);
   var rec2 = { v: 20, w: 80, A: r.A, B: r.B, C: r.C, D: r.D, tot: r.tot, ds: r.dSkip, ans: T.ans.map(function (v) { return v == null ? -1 : Math.round(v * 100) / 100; }), wr: T.wr.map(function (v, i) { return ITEMS[i].type === 'wr' ? String(v) : ''; }), sec: sec, t: Date.now() };
   try { localStorage.setItem('r2t2:' + F + ':' + id, JSON.stringify(rec2)); } catch (e) {} pClear();
   if (/^\d{5}$/.test(id)) {
@@ -2892,7 +2916,7 @@ function finish() { var id = me(), r = sum(), sec = Math.round((Date.now() - T.t
       if (typeof scFlush === 'function') try { scFlush(); } catch (e) {} } }
   doneShow(r); }
 function doneShow(r) { scr('done'); $('#dwho').textContent = tag(); var pre = null;
-  if (F === 'post') try { pre = JSON.parse(localStorage.getItem('r2t2:pre:' + me()) || 'null'); } catch (e) {}
+  if (F === 'post') try { pre = JSON.parse(localStorage.getItem('r2t2:pre:' + me()) || 'null'); var re = JSON.parse(localStorage.getItem('r2t2:re:' + me()) || 'null'); if (pre && re) { pre.A = re.A; pre.B = re.B; pre.tot = reTot(me(), re).tot; } } catch (e) {}
   $('#dsc').textContent = '0'; var n = 0, t = setInterval(function () { n = Math.min(r.tot, n + 2); $('#dsc').textContent = n; if (n >= r.tot) clearInterval(t); }, 25);
   var L = [['A', '🎧 聽', r.A, 25], ['B', '📖 讀', r.B, 25], ['C', '⌨️ 打', r.C, 25], ['D', '🎤 說', r.D, 25]];
   $('#dbars').innerHTML = L.map(function (p) { var pv = pre ? pre[p[0]] : null; return '<div class="bar"><span>' + p[1] + '</span><span class="t">' + (pv != null ? '<i class="pv" style="width:' + Math.round(pv / p[3] * 100) + '%"></i>' : '') + '<i data-w="' + (p[2] == null ? 0 : Math.round(p[2] / p[3] * 100)) + '"></i></span><b>' + (p[2] == null ? '—' : p[2] + '／' + p[3]) + '</b></div>'; }).join('') +

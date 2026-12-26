@@ -3946,10 +3946,11 @@ function r2Wait(on){var o=document.getElementById('r2wait');if(!o){o=document.cr
 /* 2026-12-13 第一百一十六次：老師 在 review2/teacher.html 把 這 一班 設 成「🧪 前測 ➜ 後測」（R2MODE 'pp'，_andika.js）＝ 打開；其他 照舊 藏著 */
 window.R2TOFF = window.R2MODE === 'pp' ? 0 : 1;
 </script><script>(function(){if(window.R2TOFF)return;var did={};function ok(i){return /^4\d{2}(0[1-9]|[12]\d|30)$/.test(String(i||''))}
-setInterval(function(){var id=window.SCID;if(!ok(id)||did[id]||document.getElementById('r2pre84'))return;if(window.R2M&&R2M.wait(id))return;/* 第一百四十九次：先 知道 第二位 是 誰，兩個 人 一起 去 前測 */var ov=document.getElementById('scov');if(ov&&getComputedStyle(ov).display!=='none')return;var IDS=window.R2M?R2M.ids(id):[id];did[id]=1;var d=1;var ND=[];IDS.forEach(function(x){try{if(!localStorage.getItem('r2t2:pre:'+x)){d=0;ND.push(x)}}catch(e){}});if(d)return;var HF=window.R2M&&R2M.hp&&ND.every(function(x){return R2M.hp(x)});/* 第一百五十次（402 班彩排）：只寫還沒做完的人；上次做到一半 ＝「接著做」 */
+setInterval(function(){var id=window.SCID;if(!ok(id)||did[id]||document.getElementById('r2pre84'))return;if(window.R2M&&R2M.wait(id))return;/* 第一百四十九次：先 知道 第二位 是 誰，兩個 人 一起 去 前測 */var ov=document.getElementById('scov');if(ov&&getComputedStyle(ov).display!=='none')return;var IDS=window.R2M?R2M.ids(id):[id];did[id]=1;var d=1;var ND=[];IDS.forEach(function(x){try{if(!localStorage.getItem('r2t2:pre:'+x)){d=0;ND.push(x)}}catch(e){}});var RQ=d&&window.R2M&&R2M.needRe?IDS.filter(R2M.needRe):[];if(d&&!RQ.length)return;var HF=window.R2M&&R2M.hp&&ND.every(function(x){return R2M.hp(x)});/* 第一百五十次（402 班彩排）：只寫還沒做完的人；上次做到一半 ＝「接著做」 */
 var o=document.createElement('div');o.id='r2pre84';o.setAttribute('style','position:fixed;inset:0;z-index:90;background:rgba(5,8,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;color:#fff;font-family:inherit');
 o.innerHTML='<div style="font-size:clamp(34px,6vh,56px);font-weight:900;color:#FFE38A">'+(HF?'💾 前測 上次 做到 一半':'🌟 第一次 進來')+'</div><div style="font-size:clamp(24px,3.6vh,34px);font-weight:900">'+(ND.length>1?'👥 '+ND.join(' ＋ '):'🙋 '+ND[0])+(HF?'：接著 上次 停 的 地方<br>做完 ':'：開始 學 Review 2 以前<br>先 做 ')+'<b style="color:#FFE38A">😊 英文 心情 問卷</b>＋<b style="color:#7CE0FF">🎯 暖身 挑戰（前測）</b><br><small style="font-size:.75em;color:#BFD3FF">'+(HF?'前面 做過 的 不用 再 做':ND.length>1?'兩個 人 輪流，各 約 6 分鐘':'約 6 分鐘')+'・做完 自動 回 這裡</small></div><button id="r2pre84go" style="min-height:84px;width:min(100%,560px);border:0;border-radius:24px;font-size:clamp(26px,3.8vh,34px);font-weight:900;color:#05301A;background:linear-gradient(#9BF5B8,#2BCB6C);box-shadow:0 8px 0 #12783C">👉 現在 去（<span id="r2pre84n">5</span>）</button>';
-document.body.appendChild(o);var n=5,u='test.html?f=pre&back=2&ids='+IDS.join(','),go=function(){clearInterval(t);location.href=u};document.getElementById('r2pre84go').onclick=go;
+if(RQ.length)/* 2026-12-27 老師：402 班前測只重做聽、讀 7 題 */o.innerHTML='<div style="font-size:clamp(34px,6vh,56px);font-weight:900;color:#FFE38A">📝 先做 7 題新題目</div><div style="font-size:clamp(24px,3.6vh,34px);font-weight:900;line-height:1.5">'+(RQ.length>1?'👥 '+RQ.join(' ＋ '):'🙋 '+RQ[0])+'<br>前測：<b style="color:#7CE0FF">🎧 聽 4 題 ➜ 📖 讀 3 題</b><br><small style="font-size:.75em;color:#BFD3FF">約 3 分鐘・自己一個人做・打字和說上次做過了，不用再做</small></div><button id="r2pre84go" style="min-height:84px;width:min(100%,560px);border:0;border-radius:24px;font-size:clamp(26px,3.8vh,34px);font-weight:900;color:#05301A;background:linear-gradient(#9BF5B8,#2BCB6C);box-shadow:0 8px 0 #12783C">👉 現在去（<span id="r2pre84n">5</span>）</button>';
+document.body.appendChild(o);var n=5,u=RQ.length?'test.html?f=re&back=2&ids='+RQ.join(','):'test.html?f=pre&back=2&ids='+IDS.join(','),go=function(){clearInterval(t);location.href=u};document.getElementById('r2pre84go').onclick=go;
 var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)e.textContent=n;if(n<=0)go()},1000)},700)})()</script><script>/* review2/_x85.js — 2026-12-08 第八十五次（老師：寫完 短文＋25 題 闖關 至少 一次 才 能 做 後測＋問卷）
  * 大廳（index.html）：25 題 闖關 做完（不是 做 一半）＝ 記 r2x:號碼＋Firebase rooms/9班級/r2x/號碼。
  * 做完 的 時候 短文 也 送出 過（r2st:號碼 或 Firebase r2d/號碼）、還 沒 做 後測 ＝ 蓋「🎉 可以 做 後測 了」➜ test.html?f=post&back=2。 */
@@ -4222,7 +4223,7 @@ var FAIR = (function () {
   var j = function (k) { try { return JSON.parse(ls(k) || '{}') || {}; } catch (e) { return {}; } };
   function st(id) { var s = {}; if (!id) return s;
     s.st = !!(ls('r2st:' + id) || ls('r2my:' + id));
-    s.pre = !!ls('r2t2:pre:' + id) || s.st;
+    s.pre = (!!ls('r2t2:pre:' + id) || s.st) && !needRe(id);
     s.how = ls('r2how_seen') === '1' || s.st;
     s.rc = !!j('r2rc:' + id).d1 || !!ls('r2m_skip:' + id) || !mic();
     s.x25 = !!ls('r2x:' + id);
@@ -4233,6 +4234,13 @@ var FAIR = (function () {
    * 👥 老師 設「兩人 一台」的 班：登入 以後 馬上 問「第二位 同學 是 幾號？」（以前 到 寫 短文 才 問 ➜ 第二位 看完 教學 動畫 才 做 前測，前測 就 不準 了）。
    *   沒有 第二位 ＝〔🙋 我 自己 一台 平板〕。記 在 這 台 今天（localStorage r2pair ＝ {a,b,d}；b ＝ '' ＝ 自己 一台）。
    *   兩個 人 都 要 做完 才 算 做完 一格：前測／後測 ids=a,b 輪流；短文 不 再 問 第二位；🏅 背 一個 一個 來（secret.html&as=號碼）；25 題 兩個 人 輪流 答、各 記 一筆。 */
+  /* ══ 2026-12-27 老師（訊息 89、91）：402 班「前測只重做聽、讀 7 題」（題目完全不同；test.html?f=re）、「寫完第一篇 ➜ 先後測，做完的人再寫第二篇」══
+   * 老師沒有另外按 ＝ 照這裡的 DEF；老師在老師專區〔🔓 每 一班 開放〕③④ 按了 ＝ 照老師按的（rooms/9000/r2adv/班 ＝ 'q'｜'2'；rooms/9000/r2re/班 ＝ '0' 不重做｜時間（毫秒）＝ 那個時間以前做的前測要重做）。
+   * 402：12/27 00:00 以前做的前測要重做（12/24 大部分兩人一台）；12/27 以後才第一次做前測的人（自己一台）不用。⚠ _open116.js 有一份一樣的 DEF（_verify_150r.js 會比）。 */
+  var DEF = { adv: { '402': 'q' }, re: { '402': 1798300800000 } };
+  function reConf() { if (window.__R2RE) return window.__R2RE; try { return JSON.parse(ls('r2re') || '{}') || {}; } catch (e) { return {}; } }
+  function reCut(id) { var c = String(id).slice(0, 3), v = reConf()[c]; return v == null || v === '' ? DEF.re[c] || 0 : +v || 0; }
+  function needRe(id) { var c = pp() && id ? reCut(id) : 0, p; if (!c || ls('r2t2:re:' + id) || ls('r2t2:post:' + id)) return false; p = j('r2t2:pre:' + id); return !!p.t && p.t < c; }
   var day = function () { var d = new Date(Date.now() + 8 * 36e5); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); };
   function pairGet(id) { id = id || me(); var o = null; try { o = JSON.parse(ls('r2pair') || 'null'); } catch (e) { } return o && o.a === id && o.d === day() ? o : null; }
   function pairSet(id, b) { ls('r2pair', JSON.stringify({ a: id, b: b || '', d: day() })); }
@@ -4259,7 +4267,8 @@ var FAIR = (function () {
       C.forEach(function (x) { fetch(window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/r2s/' + x + '/t.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) { HALF[k] = Math.max(+HALF[k] || 0, +t || 0); ses('r2hf:' + k, String(HALF[k]));   /* 登入以後這一頁會重新整理一次 ➜ 要記在分頁裡 */ if (!--n) done(); }, function () { if (!--n) done(); }); }); }, done); } catch (e) { done(); } }
   function rcWho(id) { var I = ids(id); for (var i = 0; i < I.length; i++) if (!st(I[i]).rc) return I[i]; return I[0]; }
   function steps(id) { var L = [], Q2 = ids(id), ID2 = Q2.join(','), P2 = Q2.length > 1, rw = P2 ? rcWho(id) : '', hf = id && half(Q2) ? '接著上次寫的' : '', sd = hf && st2(id).st;
-    if (pp()) L.push({ k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + ID2 });
+    var RQ = Q2.filter(needRe);
+    if (pp()) L.push(RQ.length ? { k: 'pre', w: '自己一個人做，照自己會的答', ic: '📝', t: '前測：聽、讀', s: '新題目 7 題，約 3 分鐘', go: 'test.html?f=re&back=2&ids=' + RQ.join(',') } : { k: 'pre', w: '不會 沒關係，照 自己 會 的 答', ic: '📝', t: '前測', s: '先 看看 我 會 多少', go: 'test.html?f=pre&back=2&ids=' + ID2 });
     L.push({ k: 'how', w: '看懂 6 句 的 意思：名字、顏色、喜歡 的 東西、會 做 的 事', ic: '🎬', t: '看懂 短文', s: '3 分鐘 學會 造句', go: 'how.html' });
     L.push({ k: 'st', w: '大寫 開頭、字 和 字 空 一格、句點；唸 清楚', ic: '✍️', t: '寫 我 的 短文', s: '打字＋錄音 ➜ 寵物 照片', go: 'story.html?pre=1', wt: sd ? '' : hf });
     L.push({ k: 'rc', w: '不 看 英文，看 照片 說 出 我 的 短文', ic: '🏅', t: '背 我 的 短文', s: '看 照片 說 出來', go: 'secret.html?g=13' + (P2 ? '&as=' + rw : ''), skip: 1, wt: P2 ? (rw === Q2[1] ? '🅱 ' : '🅰 ') + rw : '' });
@@ -4356,11 +4365,12 @@ var FAIR = (function () {
    * 回家 時間 ＝ 週一、二、四 16:00 以後；週三、五 12:40 以後；早上 8:00 以前；週六、日 整天；課後班 400 星期二 到 17:30 才 算 回家。量測：window.__R2NOW ＝ 假 的 現在（毫秒）；只 給 __R2TM 沒 給 __R2NOW ＝ 當 上課 時間 */
   var atHome = function (id, K) { var t = window[K]; if (t == null) { if (window.__R2TM || window.__DRCONF) return false; t = Date.now(); } var d = new Date(+t + 8 * 36e5), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); if (wd === 0 || wd === 6 || m < 480) return true; if (wd === 2 && String(id).slice(0, 3) === '400') return m >= 1050; return m >= (wd === 3 || wd === 5 ? 760 : 960); };
   function adConf() { if (window.__R2AD) return window.__R2AD; try { return JSON.parse(ls('r2ad') || '{}') || {}; } catch (e) { return {}; } }
-  function advLast(id) { return !!id && adConf()[String(id).slice(0, 3)] === 'q'; }
+  function advLast(id) { var c = String(id || '').slice(0, 3), v = adConf()[c]; return !!id && (v || DEF.adv[c]) === 'q'; }
   function tmode(id) { var m = tmode0(id); if (m === 2 && !tch()) { var o = pairGet(id); if (o && !o.b) return 1; } return m; }
   function tmode0(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; if (v === '2' && atHome(id, '__R2NOW')) return 1; return v === '2' ? 2 : v === '1' ? 1 : 0; }
   function tmHome(id) { var v = id ? String(tmConf()[id.slice(0, 3)] || '') : ''; return v === '2' && atHome(id, '__R2NOW'); }
-  function tmRefresh(cb) { if (!window.__R2AD && window.LIVE_DB && window.fetch) try { fetch(window.LIVE_DB + '/rooms/9000/r2adv.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}); if (x !== (ls('r2ad') || '{}')) { ls('r2ad', x); if (cb) cb(true); } }, function () { }); } catch (e) { }
+  function tmRefresh(cb) { if (!window.__R2RE && window.LIVE_DB && window.fetch) try { fetch(window.LIVE_DB + '/rooms/9000/r2re.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}); if (x !== (ls('r2re') || '{}')) { ls('r2re', x); if (cb) cb(true); } }, function () { }); } catch (e) { }
+    if (!window.__R2AD && window.LIVE_DB && window.fetch) try { fetch(window.LIVE_DB + '/rooms/9000/r2adv.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}); if (x !== (ls('r2ad') || '{}')) { ls('r2ad', x); if (cb) cb(true); } }, function () { }); } catch (e) { }
     if (window.__R2TM || !window.LIVE_DB || !window.fetch) return; try { fetch(window.LIVE_DB + '/rooms/9000/r2mode.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { var x = JSON.stringify(v || {}), ch = x !== (ls('r2tm') || '{}'); ls('r2tm', x); if (cb) cb(ch); }, function () { }); } catch (e) { } }
   function mode() { if (!tch()) return tmode(me()) || 1; return ls('r2mode') === '2' ? 2 : 1; }
   function mok(v) { try { if (v === undefined) return window.__R2MOK ? '1' : (sessionStorage.getItem('r2mok') || ''); sessionStorage.setItem('r2mok', v); } catch (e) { return window.__R2MOK ? '1' : ''; } }
@@ -4392,7 +4402,7 @@ var FAIR = (function () {
     cheer(id); }
   /* 🎉 做完 一個 ➜ 🔓 下一個 解鎖 了（回到 大廳 那一刻 演 一次）*/
   function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ if (needPair(id) || !tmode0(id) || busy(id)) return; var L = steps(id), s = st2(id), c = cur(L, s), k = 'r2m_at:' + ids(id).join('+'), old = ls(k);
-    if (old === null) { ls(k, String(c)); return; } if (+old >= c) return; ls(k, String(c)); var d = L[c - 1], n = L[c];
+    if (old === null) { ls(k, String(c)); return; } if (+old >= c) return; ls(k, String(c)); var d = L[+old] || L[c - 1], n = L[c];
     var o = document.createElement('div'); o.id = 'r2cheer';
     o.innerHTML = '<div class="c1">✅ ' + d.ic + ' ' + d.t + '　做完 了！</div><div class="lk">' + (n ? '🔓' : '🏆') + '</div>' + (n ? '<div class="c2">下一個 任務 解鎖 了：' + n.ic + ' ' + n.t + '</div><a class="big" id="r2cgo" href="' + n.go + '" style="display:flex;align-items:center;justify-content:center;min-height:88px;padding:8px 40px;border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(28px,4.2vh,40px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829)">' + n.ic + ' 現在 去 ▶</a>' : '<div class="c2">全部 任務 完成！</div>') + '<button class="sk" id="r2cno" style="min-height:56px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:20px;font-weight:800;padding:4px 22px">🗺 看 地圖</button>';
     document.body.appendChild(o); document.getElementById('r2cno').onclick = function () { o.remove(); };
@@ -4401,7 +4411,7 @@ var FAIR = (function () {
   var asked = {};
   function sync(id) { if (!id || asked[id] || !window.LIVE_DB || !window.fetch) return; asked[id] = 1; var b = window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/', done = ask(id, 7);
     var q = function (p, f) { try { fetch(b + p, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { try { f(v); } catch (e) { } done(); }, done); } catch (e) { done(); } };
-    q('r2t2/' + id + '.json', function (v) { ['pre', 'post'].forEach(function (F) { if (v && v[F] && !ls('r2t2:' + F + ':' + id)) ls('r2t2:' + F + ':' + id, JSON.stringify(v[F])); }); });
+    q('r2t2/' + id + '.json', function (v) { ['pre', 'post', 're'].forEach(function (F) { if (v && v[F] && !ls('r2t2:' + F + ':' + id)) ls('r2t2:' + F + ':' + id, JSON.stringify(v[F])); }); });
     q('r2p2/' + id + '.json?shallow=true', function (v) { HP[id] = v || {}; });
     q('r2rc/' + id + '.json', function (v) { if (v && v.d1 && !j('r2rc:' + id).d1) ls('r2rc:' + id, JSON.stringify(v)); });
     /* 自己的短文（換平板的時候，🏅 背、🎮 複習、寵物都要用；以前會拿到這台平板上一位同學寫的）*/
@@ -4410,7 +4420,7 @@ var FAIR = (function () {
     q('r2d/' + id + '.json?shallow=true', function (v) { if (v) { var n = Object.keys(v).length, tt = 0; Object.keys(v).forEach(function (x) { tt = Math.max(tt, parseInt(x, 36) || 0); }); ls('r2stt:' + id, String(tt)); if (!ls('r2st:' + id)) ls('r2st:' + id, '1'); if (n > +(ls('r2stn:' + id) || 0)) ls('r2stn:' + id, String(n)); } });
     q('r2x/' + id + '.json', function (v) { if (v && !ls('r2x:' + id)) ls('r2x:' + id, String(v)); });
     q('r2rt/' + id + '/t.json', function (v) { if (v && !ls('r2rt:' + id)) ls('r2rt:' + id, String(v)); }); }
-  window.R2M = { st: st, st2: st2, ids: ids, needPair: needPair, advLast: advLast, half: half, fresh: fresh, busy: busy, hp: function (id, F) { return !!(HP[id] && HP[id][F || 'pre']) || !!ls('r2p2:' + (F || 'pre') + ':' + id); }, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id) || busy(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
+  window.R2M = { needRe: needRe, DEF: DEF, st: st, st2: st2, ids: ids, needPair: needPair, advLast: advLast, half: half, fresh: fresh, busy: busy, hp: function (id, F) { return !!(HP[id] && HP[id][F || 'pre']) || !!ls('r2p2:' + (F || 'pre') + ':' + id); }, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id) || busy(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
   var ID0 = null;
   function boot() { var P = location.pathname;
     if (document.getElementById('lobby')) { var id0 = me(), tk = 0; ID0 = id0; sync(me()); if (ids()[1]) sync(ids()[1]); if (me() && !needPair(me())) syncHalf(me()); render(); tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); setInterval(function () { if (++tk % 4 === 0 && !tch()) tmRefresh(function (ch) { if (ch) { last = ''; render(); } }); /* 在 大廳 才 登入（或 換 人）＝ 重新 整理 一次：照 新 號碼 的 班級 看 老師 開放 了 沒 */ if (me() !== id0 && !window.__R2OPEN) { var ov = document.getElementById('scov'); if (!ov || getComputedStyle(ov).display === 'none') { id0 = me(); location.reload(); return; } } sync(me()); if (ids()[1]) sync(ids()[1]); if (me() && !needPair(me())) syncHalf(me()); wallSync(me(), function () { last = ''; render(); }); render(); }, 1500); wallSync(me(), function () { last = ''; render(); }); }
