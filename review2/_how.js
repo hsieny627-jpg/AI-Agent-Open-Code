@@ -121,7 +121,7 @@
   /* ── 複習 版：拿 自己 的 短文（這 台 的 r2my:號碼 ➜ Firebase r2d 最新 一篇 ➜ 範例）── */
   function fromLines(L) { try { var c = {}; c.pet = /^About My (.+)$/.exec(L[0])[1].toLowerCase(); c.nm = /^My name is (.+)\.$/.exec(L[1])[1]; var m = /^(His|Her) name is (.+)\.$/.exec(L[3]); c.sx = m[1] === 'His' ? 'b' : 'g'; c.pnm = m[2];
       c.col = /^(?:He|She)[’']s (.+)\.$/.exec(L[4])[1]; c.lk = /^(?:He|She) likes (.+)\.$/.exec(L[5])[1]; c.cn = /^(?:He|She) can (.+)\.$/.exec(L[6])[1]; return c; } catch (e) { return null; } }
-  function boot() { if (!MY) { draw(); return; } var id = me(), raw = null, c = null; try { raw = (id && ls('r2my:' + id)) || ls('r2my:last'); if (raw) c = fromLines(JSON.parse(raw)); } catch (e) {}
+  function boot() { if (!MY) { draw(); return; } var id = me(), raw = null, c = null; try { raw = ls('r2my:' + (id || 'last')); if (raw) c = fromLines(JSON.parse(raw)); } catch (e) {}
     if (c) { H.ch = c; draw(); return; }
     var fb = window.LIVE_DB; if (!fb || !id || !window.fetch) { draw(); return; } var fin2 = false, t = setTimeout(function () { if (!fin2) { fin2 = true; draw(); } }, 2500);
     fetch(fb + '/rooms/9' + id.slice(0, 3) + '/r2d/' + id + '.json?orderBy=%22$key%22&limitToLast=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { if (fin2) return; fin2 = true; clearTimeout(t); try { var k = Object.keys(v || {})[0]; if (k && v[k].ch && v[k].ch.pet) H.ch = v[k].ch; } catch (e) {} draw(); }, function () { if (!fin2) { fin2 = true; clearTimeout(t); draw(); } }); }

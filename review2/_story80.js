@@ -225,7 +225,7 @@ function r2AniOk() { var o = {}; try { o = JSON.parse(localStorage.getItem('r2ss
 var _pickGo98 = window.pickGo;
 /* 2026-12-16 第一百二十一次（老師：🧩 12 段 太 長、學生 不 耐煩 ➜ 換成 🎬 看懂 短文 how.html 約 3 分鐘；第二次 寫 可以 選 要不要 看）
  * 看過（r2how_seen，或 以前 看完 🧩 12 段）＝ 直接 選 單字，上面 多 一顆〔🎬 再 看 一次〕；how.html 選 的 字（r2pre，3 小時 內）先 幫 他 選好，可以 改。 */
-function r2HowOk() { try { return localStorage.getItem('r2how_seen') === '1'; } catch (e) { return false; } }
+function r2HowOk() { try { return localStorage.getItem('r2how_seen') === '1' || !!(window.R2M && R2M.half && ST.ids && R2M.half(ST.ids)); /* 第一百五十次：上次寫到一半（看過動畫才寫得到）＝ 換平板也不用再看一次 */ } catch (e) { return false; } }
 window.pickGo = function () { var me = this, a = arguments;
   if (r2HowOk() || r2AniOk() || window.__R2ANIOK) {
     try { if (!/[?&]adv=1/.test(location.search) && !window.__r2preUsed) { window.__r2preUsed = 1; var p = JSON.parse(localStorage.getItem('r2pre') || 'null');

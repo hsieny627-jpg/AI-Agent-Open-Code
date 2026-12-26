@@ -33,7 +33,7 @@ module.exports = async o => { const FROM = o.FROM || '', on = k => { const O = [
     ok(end, '第 ' + nth + ' 篇 沒有 寫完'); if (!end) { await shot('短文卡住'); throw new Error('短文 卡住'); }
     await p.waitForTimeout(1500); await lay('評分' + nth); ok(typed.length >= (P2 ? 6 : 7), '打字 句數 不對：' + typed); for (let w = 0; w < IDS.length; w++) for (let n = 1; n <= 6; n++) ok(rec[w + ':' + n], '第 ' + nth + ' 篇 第 ' + (w + 1) + ' 位 沒有 錄 第 ' + n + ' 句');
     for (const id of IDS) { const d = db.get('rooms/9402/r2d/' + id); ok(d && Object.keys(d).length >= nth, '短文 沒有 存 ' + id + ' ' + JSON.stringify(d && Object.keys(d))); ok(db.get('rooms/9402/r2a/' + id), '錄音 沒有 存 ' + id); }
-    const W9 = db.get('rooms/9402/r2/' + IDS.join('_')); ok(W9 && W9.ls && IDS.every(i => W9.ls[i] && (W9.ls[i].k || W9.ls[i].t)), '第 ' + nth + ' 篇 作品裡沒有最後一句 ' + JSON.stringify(W9 && W9.ls)); IDS.forEach(i => ok(db.get('rooms/9402/r2a/' + i + '/7'), '最後一句的錄音沒有存 ' + i));
+    const W9 = db.get('rooms/9402/r2/' + IDS.slice().sort().join('_')); ok(W9 && W9.ls && IDS.every(i => W9.ls[i] && (W9.ls[i].k || W9.ls[i].t)), '第 ' + nth + ' 篇 作品裡沒有最後一句 ' + JSON.stringify(W9 && W9.ls)); IDS.forEach(i => ok(db.get('rooms/9402/r2a/' + i + '/7'), '最後一句的錄音沒有存 ' + i));
     ok(!!await vis('#r2mback'), '評分 頁 沒有〔🗺 回 任務 地圖〕'); step('story ' + nth); };
   /* 📷 回任務地圖以前問合照：第一篇 ＝ 戰士＋寵物＋老師的相框；第二篇 ＝ 不拍 */
   const photo = async nth => { await until(() => { const e = document.getElementById('sfn'); return e && e.getBoundingClientRect().height > 0; }, 5000, '回任務地圖以前沒有問合照'); await lay('合照' + nth); if (nth === 2) { await X.tap(p, '#sfn'); return; }
