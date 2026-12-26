@@ -77,9 +77,12 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .mwe{flex:1 1 auto;min-width:0}.mwe .row{--fs:var(--mwf);justify-content:flex-start;position:relative;width:max-content}.mwe .w{padding-top:0;padding-bottom:0}.mwl:not(.zo) .row .zh{display:none}.mwe .row .zh{font-size:max(20px,.44em);line-height:1.12;margin-top:0;padding-top:0;border-top-width:2px}
 /* 中文關、沒有注音：I’m 靠緊（兩個字是一個字的樣子）；開了中文、注音才留「我」「是」的位置 */
 body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{padding-right:0;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}body.md0 .mwl:not(.zo) .w.ct{margin-left:calc(-1 * var(--gp))}body.md0 .mwl:not(.zo) .w.ct>.lt{border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
-.mwnb{display:inline-block;max-width:100%}
+.mwnb{display:inline-block;max-width:100%}.mwr.on .mwn,.mwr.on .mwa{cursor:pointer}
+/* 開了注音／KK／IPA：一次放大一行，其他行變成號碼 */
+.mwl.fc{flex-direction:row;flex-wrap:wrap;gap:8px 10px}.mwl.fc .mwr{order:2;flex:0 0 auto;height:46px;padding:0 10px}.mwl.fc .mwr:not(.now) .mwe,.mwl.fc .mwr:not(.now) .mwa span,.mwl.nr .mwa span{display:none}.mwl.fc .mwr:not(.on){opacity:.45}.mwl.fc .mwr.on:not(.now){cursor:pointer}
+.mwl.fc .mwr.now{order:1;flex:1 1 100%;height:auto}.mwl.fc .mwr .mwn{margin-right:6px}.mwe .tz{font-size:.38em!important}.mwb.pt.ptc .mwc2{flex-direction:column;gap:10px}.mwb.pt.ptc .mwk{flex:none;width:100%}
 .mwa{flex:none;box-sizing:border-box;font:900 var(--mwc)/1.2 var(--zh);color:#FFE38A;white-space:nowrap;text-align:left;display:flex;align-items:center;gap:.3em}
-.mwa i{font-style:normal;flex:none;width:1.36em;height:1.36em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.92em;color:#fff}
+.mwa span{line-height:1.14}.mwa.qq span{font-size:.9em}.mwa i{font-style:normal;flex:none;width:1.36em;height:1.36em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.92em;color:#fff}
 .mwa.no{color:#FFC4BC}.mwa.no i{background:#E5484D}.mwa.hf{color:#FFE38A}.mwa.hf i,.mwa.ok i{background:#1FA463}.mwa.ok{color:#8CF5B8}
 .mwa.pop{animation:mwpo .5s cubic-bezier(.2,.8,.3,1.4)}@keyframes mwpo{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none}}
 .mwa.qq{animation:mwqq 1s ease-in-out infinite alternate}@keyframes mwqq{0%{opacity:.62}100%{opacity:1}}
