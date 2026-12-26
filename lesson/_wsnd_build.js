@@ -25,7 +25,7 @@ function need() {
   const walk = d => { for (const f of fs.readdirSync(d)) { if (f === 'node_modules' || f === '.git' || f === 'listen') continue; const p = path.join(d, f), st = fs.statSync(p); if (st.isDirectory()) { walk(p); continue; } if (!/\.html$/.test(f)) continue;
     const s = fs.readFileSync(p, 'utf8'); const re = /window\.ZYMAP=Object\.assign\(window\.ZYMAP\|\|\{\},(\{[\s\S]*?\})\);/g; let m; while ((m = re.exec(s))) { try { Object.keys(JSON.parse(m[1])).forEach(k => S.add(k)); } catch (e) {} } const m2 = /window\.ZYMAP=(\{[\s\S]*?\});/.exec(s); if (m2) { try { Object.keys(JSON.parse(m2[1])).forEach(k => S.add(k)); } catch (e) {} } } };
   walk(ROOT);
-  ["he's", "she's", "it's", "i'm", "you're", "we're", "they're", "who's", "what's", "where's", "how's", "that's", "isn't", "aren't", "don't", "doesn't", "didn't", "can't", "won't", "let's", "wasn't"].forEach(k => S.add(k));
+  ["he's", "she's", "it's", "i'm", "you're", "we're", "they're", "who's", "what's", "where's", "how's", "that's", "isn't", "aren't", "don't", "doesn't", "didn't", "can't", "won't", "let's", "wasn't", "i'll", "you'll", "we'll", "he'll", "she'll", "it'll", "i've", "you've", "we've", "there's"].forEach(k => S.add(k));
   const out = new Set(); S.forEach(k => { const w = String(k).toLowerCase().replace(/’/g, "'"); if (/^[a-z][a-z' \-]*$/.test(w)) out.add(w); });
   return out;
 }
@@ -35,7 +35,8 @@ function cands() {
     if (!/^[a-z][a-z' \-]*$/.test(k)) return; const p = path.posix.normalize(d + '/' + t[k][0]); if (!ok(p)) return;
     if (W.has(k)) put(k, p); else if (/[ \-]/.test(k) && k.split(/[ \-]+/).length <= 3 && k.split(/[ \-]+/).every(x => W.has(x))) put(k, p); }); });
   const pre = (d, x) => fs.readdirSync(path.join(ROOT, d)).filter(f => f.startsWith(x) && /\.mp3$/.test(f)).forEach(f => { const k = f.slice(x.length, -4).toLowerCase().replace(/_/g, ' '); if (W.has(k)) put(k, d + '/' + f); });
-  ['az_', 'bk_', 'cx_', 'x_', 'xr_', 'go_', 'sy_'].forEach(x => pre('phonics/au', x)); pre('reading/au/w', ''); pre('spell/au', '');
+  ['az_', 'bk_', 'cx_', 'x_', 'xr_', 'go_', 'sy_'].forEach(x => pre('phonics/au', x)); pre('reading/au/w', ''); pre('spell/au', ''); pre('review2/last/wd', '');   /* Review 2 最後一句的字；I’ll、You’ve 這種縮寫檔名是 i_ll、you_ve */
+  fs.readdirSync(path.join(ROOT, 'review2/last/wd')).forEach(f => { const m = /^([a-z]+)_(ll|ve|s)\.mp3$/.exec(f), k = m && m[1] + "'" + m[2]; if (k && W.has(k)) put(k, 'review2/last/wd/' + f); });
   return { W, C };
 }
 if (require.main === module) {

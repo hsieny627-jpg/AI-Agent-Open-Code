@@ -8,6 +8,7 @@ const BG = [['gala', '銀河'], ['cloud', '雲端王國'], ['sea', '深海宮殿
   ['park', '公園'], ['field', '草原'], ['flower', '花園'], ['farm', '農場'], ['sky', '天空'], ['space', '太空'], ['stage', '舞台'], ['stadium', '球場'], ['city', '城市'], ['library', '圖書館'], ['room', '房間'], ['kitchen', '廚房']];
 module.exports = function () {
   const has = fs.readdirSync(path.join(__dirname, 'bg')); BG.forEach(b => ['.jpg', '_t.jpg'].forEach(x => { if (!has.includes(b[0] + x)) throw new Error('缺背景 ' + b[0] + x); })); const more = has.filter(f => !/_t\.jpg$/.test(f) && !BG.some(b => b[0] + '.jpg' === f)); if (more.length) throw new Error('背景沒有寫名字：' + more);
+  for (let i = 1; i < 9; i++) ['.webp', '_t.webp'].forEach(x => { if (!fs.existsSync(path.join(__dirname, 'frame', 't' + i + x))) throw new Error('缺相框 t' + i + x); });
   const H = fs.readdirSync(path.join(__dirname, 'hero')).filter(f => /\.webp$/.test(f)).map(f => f.replace('.webp', '')).sort();
   const js = '/* 🎨 自動產生：node deco/_build.js（不要直接改這個檔）*/\nwindow.DCBG=' + JSON.stringify(BG.map(b => ({ k: b[0], n: b[1] }))) + ';window.DCHERO=' + JSON.stringify(H) + ';\n' + ['brush.js', 'frame.js', 'sticker.js', 'deco.js'].map(R).join('\n;\n');
   fs.writeFileSync(path.join(__dirname, 'all.js'), js); return require('crypto').createHash('md5').update(js).digest('hex').slice(0, 8); };
