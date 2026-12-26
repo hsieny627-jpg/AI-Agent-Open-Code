@@ -123,7 +123,7 @@
     z = g.sky = { n: n, L: L, M: M, m: W.SKYM[M], t: 0, bx: X1, v: 0, vt: 9, tx: -2.8, ty: 0, bo: 0, q: o.n || 1, pan: 0, pt: 0, cz: 0, cx: 0, cy: 0, kf: 0, fx: q.u.uZ.value.w > 0 ? L.fo[0] : 1 - L.fo[0], fy: L.fo[1], rings: [], am: 0, k: k };
     g.trp = 0; p.st = 'play'; p.on = 0; p.vx = p.vy = 0; p.dir = 1; p.z = 0; p.sl = p.ju = 0; p.look = undefined; B.px = X1; B.py = Y1; g.hero.pit = g.hero.roll = 0; g.hero.big = 0; g.hero.yaw = .86; g.hero.air = 1; g.hero.jumpTo(); g.foes = []; g.coins = { up: NO };
     if (W.SKYM[M].foot) { g.hero.fly && g.hero.fly(null); } else if (!g.rd && M !== 'eat' && (k === 'tower' || k === 'mirror' || k === 'door' || !k)) { /* 沒有交通工具 ➜ 長出翅膀 */ var w = W.bag('fw', Object.keys(W.FW), function (x) { return x !== g.wgk; }); g.hero.fly(w); g.wgk = w; }
-    if (g.rideView) g.rideView(z.m.back); z.m.go(g, z); g.title('奇幻聖地', L.n); g.e.C.init = 0; c.fn(0); if (lf) g.liftOut(lf);
+    if (g.rideView) g.rideView(z.m.back); z.m.go(g, z); r = g._ww; if (!(r && r.parentNode && /^ww/.test(r.className))) g.title('', L.n);   /* 一次只出一個大字：有玩法的名字 ➜ 不再寫地方的名字 */ g.e.C.init = 0; c.fn(0); if (lf) g.liftOut(lf);
   };
   P.skyOff = function () { var g = this, z = g.sky; if (!z) return; g.sky = null; if (z.m.end) z.m.end(g, z); if (g.skp) g.skp.G.visible = false; if (g.skS) { g.skS.G.visible = false; if (z.dy || g.dyn) { var d = g.dyn; if (d && d.parent === g.skS.G) { g.skS.G.remove(d); g.dyn = null; } } } g.cam.fn = null; g.hero.air = 0; g.hero.roll = 0; g.hero.big = 0; g.p.look = undefined; if (g.rd) { g.rd.G.rotation.order = 'XYZ'; } if (g._fh) { g._fh.parentNode && g._fh.parentNode.removeChild(g._fh); g._fh = null; } g.skpN = 1; };
 
