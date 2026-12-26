@@ -342,16 +342,18 @@ KIND.whole=function(c,cd,steps,twice){var N=c.st.length,B=el('div','mwb'),L=el('
   /* 版面：〔無〕＝ 6 行都看得到（橫放 ＝ 左 6 行、右 標題＋圖＋說明＋按鈕；直放 ＝ 上下），字先大，放不下再縮小。
      開了〔雙語注音〕〔KK〕〔IPA〕＝ 一次只放大一行（字和符號才夠大），其他行變成號碼，點號碼就換一行 */
   function nowI(){for(var i=N-1;i>=0;i--)if(R[i].d.classList.contains('now'))return i;return 0}
-  function lay(){cd.style.zoom='';HD.style.zoom='';var fc=!document.body.classList.contains('md0'),top=$('#ani .atop').getBoundingClientRect().bottom,ctl=$('#ani .ctl').getBoundingClientRect().height,W=Math.min(innerWidth-20,1760)-6,land=innerWidth>innerHeight,h=innerHeight-top-ctl-36-innerHeight*.012,pw,lw,lh,z,cf,aw,fs,i,ph;
+  /* 〔無〕：6 行都放，字如果比 34（橫放 30）還小（小 iPad 直放、打開〔中文〕）➜ 也改成一次放大一行 */
+  function lay(){if(!document.body.classList.contains('md0')||lay1(0)<(innerWidth>innerHeight?30:34))lay1(1);P.style.setProperty('--mzf',Math.max(20,Math.min(32,innerHeight*.032,parseFloat(P.style.width)*.088)).toFixed(1)+'px')}
+  function lay1(fc){cd.style.zoom='';HD.style.zoom='';var top=$('#ani .atop').getBoundingClientRect().bottom,ctl=$('#ani .ctl').getBoundingClientRect().height,W=Math.min(innerWidth-20,1760)-6,land=innerWidth>innerHeight,h=innerHeight-top-ctl-36-innerHeight*.012,pw,lw,lh,z,cf,aw,fs,i,ph;
     cd.style.maxWidth=W+6+'px';B.classList.toggle('pt',!land||fc);B.classList.toggle('ptc',fc&&!land);L.classList.toggle('fc',fc);L.classList.toggle('nr',fc&&!land);R.forEach(function(x){x.d.style.height='';x.a.style.width=''});
-    if(fc){K.insertBefore(HD,H);var x=R[nowI()],kh,room=h-46-24;cf=Math.max(22,Math.min(land?Math.max(27,innerWidth*.02):30,34));L.style.setProperty('--mwc',cf+'px');L.style.width=W+'px';aw=Math.ceil(land?cf*5.7:cf*1.4);x.a.style.width=aw+'px';C2.style.width=W+'px';kh=K.offsetHeight;ph=land?Math.max(kh,170):Math.min(270,W*.5/1.5)+kh+10;
+    H.style.minHeight='';if(fc){K.insertBefore(HD,H);var x=R[nowI()],kh,room=h-46-24,nt=!land&&room<560;/* nt ＝ 直放、高度不夠（小 iPad）：圖在左、標題和說明在右 */if(nt)B.classList.remove('ptc');cf=Math.max(22,Math.min(land?Math.max(27,innerWidth*.02):30,34));L.style.setProperty('--mwc',cf+'px');L.style.width=W+'px';aw=Math.ceil(land?cf*5.7:cf*1.4);x.a.style.width=aw+'px';C2.style.width=W+'px';if(nt){pw=Math.min(W*.36,300);P.style.width=pw+'px';P.style.height=pw/1.5+'px';z=K.clientWidth/HD.scrollWidth;if(z<1)HD.style.zoom=(z*.99).toFixed(3);var h0=H.innerHTML,hm=0;c.st.concat([{t:c.end||''}]).forEach(function(s){tell(s.t);hm=Math.max(hm,H.firstChild.offsetHeight)});H.innerHTML=h0;H.style.minHeight=hm+4+'px'}kh=K.offsetHeight;ph=nt?Math.max(kh,pw/1.5):land?Math.max(kh,170):Math.min(270,W*.5/1.5)+kh+10;
       for(i=0,fs=120;i<40;i++){L.style.setProperty('--mwf',fs.toFixed(1)+'px');x.r.style.zoom='';puFit(x.r);if(x.r.offsetHeight+16<=room-ph&&x.r.offsetWidth<=W-aw-78)break;fs*=.96}
-      x.d.style.height=x.r.offsetHeight+16+'px';z=room-x.r.offsetHeight-16;pw=Math.min(W*.5,(land?z:Math.max(150,z-kh-10))*1.5);P.style.width=pw+'px';P.style.height=pw/1.5+'px';FR.forEach(pos);return}
+      x.d.style.height=x.r.offsetHeight+16+'px';z=room-x.r.offsetHeight-16;if(!nt){pw=Math.min(W*.5,(land?z:Math.max(150,z-kh-10))*1.5);P.style.width=pw+'px';P.style.height=pw/1.5+'px'}FR.forEach(pos);return fs}
     if(land){C2.insertBefore(HD,P);pw=Math.min(W*.35,620);C2.style.width=pw+'px';var ot=HD.offsetHeight+K.offsetHeight+22;if(pw/1.5>h-ot)P.style.width=Math.max(200,(h-ot)*1.5)+'px';else P.style.width=pw+'px';lh=h;lw=W-pw-18;z=(pw-2)/HD.scrollWidth;if(z<1)HD.style.zoom=z.toFixed(3)}
     else{cd.insertBefore(HD,B);pw=Math.min(W*.46,h*.29*1.5);C2.style.width=W+'px';P.style.width=pw+'px';lh=h-HD.offsetHeight-Math.max(pw/1.5,K.offsetHeight)-26;lw=W}
     P.style.height=parseFloat(P.style.width)/1.5+'px';L.style.width=lw+'px';var rh=Math.max(40,Math.min(land?124:112,Math.floor((lh+5)/N)-5));cf=Math.max(20,Math.min(land?Math.max(27,innerWidth*.02):32,rh*.4));aw=Math.ceil(cf*5.7);fs=Math.min(96,rh*.8);R.forEach(function(x){x.d.style.height=rh+'px';x.a.style.width=aw+'px'});L.style.setProperty('--mwc',cf+'px');
     for(i=0;i<34;i++){L.style.setProperty('--mwf',fs.toFixed(1)+'px');R.forEach(function(x){x.r.style.zoom='';puFit(x.r)});var mh=0,mw=0;R.forEach(function(x){mh=Math.max(mh,x.r.offsetHeight);mw=Math.max(mw,x.r.offsetWidth)});if(mh<=rh-6&&mw<=lw-aw-76)break;fs*=.97}
-    FR.forEach(pos)}
+    FR.forEach(pos);return fs}
   /* 點號碼（或右邊的 ✖ ✔）＝ 回去看那一行的圖和說明 */
   function look(k){var s=R[k].s;if(A.busy||!R[k].d.classList.contains('on'))return;R.forEach(function(y,j){y.d.classList.toggle('now',j===k)});stage(k,1,s.pz||s.q,s.q2);tell(k===N-1&&c.end?c.end:s.t);lay()}
   R.forEach(function(x,k){x.d.onclick=function(e){if(!e.target.closest('.row'))look(k)}});
@@ -464,6 +466,8 @@ function zkFill(e,t,tight){var h='',s=0,has=0,cnt={},L=String(t).match(/[\u4e00-
     h+=esc(x);if(has&&/[。？！⇄、／]/.test(x)){s++;has=0}});e.innerHTML=h;e._t=t}
 /* 說明文字裡的英文字（💡、標題）也點得到 */
 function ekFill(e){if(!e||e._ek)return;e._ek=1;var w=document.createTreeWalker(e,4,null,false),L=[],n;while(n=w.nextNode())L.push(n);L.forEach(function(t){if(!/[A-Za-z]/.test(t.nodeValue)||t.parentNode.closest('u,button,.ek'))return;var x=document.createElement('span');x.innerHTML=esc(t.nodeValue).replace(/[A-Za-z][A-Za-z’]*/g,function(m){return m==='s'||m==='m'||!(window.L3AUD||{})[akey(m)]?m:'<span class="ek" data-s="0">'+m+'</span>'});while(x.firstChild)t.parentNode.insertBefore(x.firstChild,t);t.parentNode.removeChild(t)})}
+/* 後面緊接著縮寫的字 ➜ bz（〔🔍〕放左上角）*/
+var RW0=rowEl;rowEl=function(){var r=RW0.apply(null,arguments);arr(r.querySelectorAll('.w.ct')).forEach(function(w){var p=w.previousElementSibling;if(p&&p.classList.contains('w'))p.classList.add('bz')});return r};
 function dress(root){arr(root.querySelectorAll('.az')).forEach(function(a){if(a.textContent&&a._t!==a.textContent&&!a.querySelector('.zk'))zkFill(a,a.textContent)});arr(root.querySelectorAll('.an,.ah')).forEach(ekFill)}
 var TG=[],TGt=0;
 function tapOff(){clearTimeout(TGt);TG.forEach(function(x){x.classList.remove('tapg')});TG=[]}

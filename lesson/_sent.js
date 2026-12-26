@@ -77,6 +77,8 @@ body .kk .w.k-gold .gp.x>b,body .kk .w.k-pink .gp.x>b,body .kk .w.k-blue .gp.x>b
 .mwe{flex:1 1 auto;min-width:0}.mwe .row{--fs:var(--mwf);justify-content:flex-start;position:relative;width:max-content}.mwe .w{padding-top:0;padding-bottom:0}.mwl:not(.zo) .row .zh{display:none}.mwe .row .zh{font-size:max(20px,.44em);line-height:1.12;margin-top:0;padding-top:0;border-top-width:2px}
 /* 中文關、沒有注音：I’m 靠緊（兩個字是一個字的樣子）；開了中文、注音才留「我」「是」的位置 */
 body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{padding-right:0;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}body.md0 .mwl:not(.zo) .w.ct{margin-left:calc(-1 * var(--gp))}body.md0 .mwl:not(.zo) .w.ct>.lt{border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+/* 〔🔍〕：後面緊接著 ’m ’s ’re 的字（I、Where、You…）放左上角 ➜ 手指點 ’s 才不會打開旁邊的〔🔍〕 */
+.row .w.bz>.wpz{right:auto;left:0;transform:translate(-60%,-56%)}.mwe .wpz{width:26px;height:26px;min-width:26px;min-height:26px}
 .mwnb{display:inline-block;max-width:100%}.mwr.on .mwn,.mwr.on .mwa{cursor:pointer}
 /* 開了注音／KK／IPA：一次放大一行，其他行變成號碼 */
 .mwl.fc{flex-direction:row;flex-wrap:wrap;gap:8px 10px}.mwl.fc .mwr{order:2;flex:0 0 auto;height:46px;padding:0 10px}.mwl.fc .mwr:not(.now) .mwe,.mwl.fc .mwr:not(.now) .mwa span,.mwl.nr .mwa span{display:none}.mwl.fc .mwr:not(.on){opacity:.45}.mwl.fc .mwr.on:not(.now){cursor:pointer}
@@ -104,8 +106,8 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 .mwp[data-s="2"][data-a="1"] .mc{left:30%;top:15%;width:67%;height:67%;border-radius:14px;box-shadow:0 0 0 4px #FFD54A}.mwp[data-s="2"][data-a="1"] .mq{left:59.3%;top:43.3%;width:15.7%;opacity:1}.mwp[data-s="2"][data-a="1"] .mo{left:7%;top:43.3%;width:15.7%;opacity:1}
 .mwp[data-s="3"] .mc{box-shadow:inset 0 0 0 7px #8FE9D6}.mwp[data-s="3"][data-a="1"] .mq{opacity:1}
 .mwp[data-s="4"] .mc{opacity:0}.mwp[data-s="4"] .mi{left:33%;top:5%;width:34%;opacity:1}.mwp[data-s="5"] .mi,.mwp[data-s="6"] .mi{opacity:1}
-.mwp .mz{left:50%;top:50%;transform:translate(-50%,-50%);font:900 clamp(22px,3.2vh,32px)/1.2 var(--zh);color:#fff;background:rgba(10,18,52,.88);border:3px solid #FFD54A;border-radius:999px;padding:.1em .6em;white-space:nowrap;opacity:0;transition:opacity .35s ease}
-.mwp[data-a="1"] .mz{opacity:1}.mwp .mz2{display:none}.mwp[data-s="2"] .mz{left:67%;top:27%}.mwp[data-s="2"] .mz2{display:block;left:15.5%;top:27%}.mwp[data-s="3"] .mz{left:55%;top:31%}.mwp[data-s="4"] .mz{left:50%;top:88%}.mwp[data-s="5"] .mz,.mwp[data-s="6"] .mz{left:50%;top:14%;border-color:#4CE08E;color:#B8FFD6}
+.mwp .mz{left:50%;top:50%;transform:translate(-50%,-50%);font:900 var(--mzf,26px)/1.2 var(--zh);color:#fff;background:rgba(10,18,52,.88);border:3px solid #FFD54A;border-radius:999px;padding:.1em .6em;white-space:nowrap;opacity:0;transition:opacity .35s ease}
+.mwp[data-a="1"] .mz{opacity:1}.mwp .mz2{display:none}.mwp[data-s="2"] .mz{left:67%;top:27%}.mwp[data-s="2"] .mz2{display:block;left:20.5%;top:27%}.mwp[data-s="3"] .mz{left:55%;top:31%}.mwp[data-s="4"] .mz{left:50%;top:88%}.mwp[data-s="5"] .mz,.mwp[data-s="6"] .mz{left:50%;top:14%;border-color:#4CE08E;color:#B8FFD6}
 .mwp.nt div,.mwp.nt img{transition:none}
 /* 按了按鈕、唸到標點：稍微放大、稍微發光，再變回來 */
 .row .w .glw,.szt .glw{animation:glw 2.3s ease-in-out both}@keyframes glw{0%,100%{transform:none;filter:none}16%,80%{transform:scale(1.17);filter:drop-shadow(0 0 .06em #FFF6B8) drop-shadow(0 0 .2em #FFC400)}}
