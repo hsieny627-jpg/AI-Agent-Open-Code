@@ -26,8 +26,8 @@
     1: { n: 'moon', m: [.645, .27], o: [.36, .45], li: ['#dfe8ff', 2.5, '#7c92cc', '#1a2140', 1.05, '#ffb46a'], f: '#1b2438', r: 3.3, ho: 1, dr: [['#ff8a7a', '#ffb0a0', '#dfe9ff'], 5, 9, -.55] },
     2: { n: 'volc', m: [.685, .38], o: [.30, .42], li: ['#ffd9b8', 2.6, '#c46a50', '#4c160a', 1.05, '#ff9a4a'], f: '#2a1512', r: 3.5, ho: 5, dr: [['#ff8a3c', '#ffc46a', '#ff5a2a'], 0, 16, .75] },
     3: { n: 'stage4', m: [.635, .38], o: [.28, .42], li: ['#e6ecff', 2.5, '#8c9cf0', '#1c2060', 1.05, '#8fe8ff'], f: '#161c40', r: 3.7, ho: 3, dr: [['#bcd6ff', '#ffffff', '#b8a8ff'], 3, 16, -.10] },
-    4: { n: 'cloud', m: [.655, .40], o: [.42, .47], li: ['#fff0d8', 2.8, '#ffdccb', '#c79aa6', 1.05, '#fff0c0'], f: '#8a6a58', r: 3.9, ho: 6, dr: [['#ffe6a8', '#ffffff', '#ffd0d8'], 5, 10, -.40] },
-    5: { n: 'stage5', m: [.455, .42], o: [.72, .42], li: ['#e8f0ff', 2.4, '#90a4c8', '#24304c', 1.0, '#9fd8ff'], f: '#20293a', r: 4.1, ho: 4, dr: [['#9fd8ff', '#ffffff', '#ffe6a8'], 0, 13, .35] },
+    4: { n: 'cloud', br: .73, m: [.655, .40], o: [.42, .47], li: ['#fff0d8', 2.6, '#ffdccb', '#c79aa6', 1.05, '#fff0c0'], f: '#8a6a58', r: 3.9, ho: 6, dr: [['#ffe6a8', '#ffffff', '#ffd0d8'], 5, 10, -.40] },
+    5: { n: 'stage5', br: .92, m: [.455, .42], o: [.72, .42], li: ['#e8f0ff', 2.4, '#90a4c8', '#24304c', 1.0, '#9fd8ff'], f: '#20293a', r: 4.1, ho: 4, dr: [['#9fd8ff', '#ffffff', '#ffe6a8'], 0, 13, .35] },
     6: { n: 'colo', m: [.50, .40], o: [.50, .42], li: ['#fff6e6', 2.8, '#9fb4f0', '#3c3a5c', 1.08, '#ffd97a'], f: '#33324e', r: 4.6, ho: 7, dr: [['#ffe6a0', '#ffffff', '#9fd4ff'], 3, 18, -.16] }
   };
   /* 畫只讀一次；快要升階的時候先讀（RK.cerPre）*/
@@ -52,11 +52,11 @@
   function Floor(e, q, sky) {
     var me = this, r = q.r, G = me.G = new T.Group(), rt = null, vc = new T.PerspectiveCamera(), M = new T.Matrix4(), on = e.q > 1, f0 = lin(q.f), kc = hot(q.li[0], .55 + q.li[1] * .16), old = new T.Color(), ck = new T.Color();
     vc.layers.set(LY); var u = { uR: { value: null }, uM: { value: M }, uRd: r, uF: f0, uK: kc, uGd: hot('#ffcf6a', 1), uL: { value: W.kd }, uHz: { value: .5 }, uOn: on ? 1 : 0, uAl: { value: 0 }, uFt: { value: new T.Vector3(0, 0, 1) }, uC: { value: lin(L[1].c) }, uP: { value: 0 }, uRs: { value: new T.Vector2(1, 1) } }, k; for (k in sky.u) u[k] = sky.u[k];
-    var m = me.m = W.shm({ tr: 1, dw: true, u: u, vd: 'uniform mat4 uM;varying vec4 vR;', v: 'wp=modelMatrix*vec4(p,1.);vR=uM*wp;', fd: 'uniform sampler2D uR;uniform float uRd,uHz,uOn,uAl,uP;uniform vec3 uF,uK,uGd,uL,uFt,uC;uniform vec2 uRs;varying vec4 vR;' + W.inv({ ex: 1, sat: 1.04, con: 1.03 }) + sky.gl + 'float ln(vec2 p,vec2 A,vec2 C,float w,float t){vec2 d=C-A;float s=abs((p.x-A.x)*d.y-(p.y-A.y)*d.x)/length(d);return smoothstep(t+w,t,s);}',
+    var m = me.m = W.shm({ tr: 1, dw: true, u: u, vd: 'uniform mat4 uM;varying vec4 vR;', v: 'wp=modelMatrix*vec4(p,1.);vR=uM*wp;', fd: 'uniform sampler2D uR;uniform float uRd,uHz,uOn,uAl,uP,uA;uniform vec3 uF,uK,uGd,uL,uFt,uC;uniform vec2 uRs;varying vec4 vR;' + W.inv({ ex: 1, sat: 1.04, con: 1.03 }) + sky.gl + 'float ln(vec2 p,vec2 A,vec2 C,float w,float t){vec2 d=C-A;float s=abs((p.x-A.x)*d.y-(p.y-A.y)*d.x)/length(d);return smoothstep(t+w,t,s);}',
       f: 'vec2 q=vWp.xz/uRd;float d=length(q),an=atan(q.x,q.y),w=max(fwidth(d)*1.3,.0012);if(d>1.)discard;float n=texture2D(uN,vWp.xz*.11).r,n2=texture2D(uN,vWp.xz*.43+.3).g,ve=pow(1.-abs(n*2.-1.+(n2-.5)*.7),12.);vec3 st=uF*(.42+.75*n2)+(uF*1.6+.05)*ve*.55;' +
         'float g=smoothstep(.022+w,.022,abs(d-.972))+smoothstep(.0035+w,.0035,abs(d-.905))+smoothstep(.0035+w,.0035,abs(d-.62))+smoothstep(.003+w,.003,abs(d-.30));float t=abs(fract(an/6.28318*36.)-.5);g+=smoothstep(.12,.08,t)*step(.914,d)*step(d,.945);' +
         'float a8=abs(mod(an+3.14159/8.,6.28318/8.)-3.14159/8.),a16=abs(mod(an,6.28318/16.)-3.14159/16.);vec2 p8=d*vec2(cos(a8),sin(a8)),pg=d*vec2(cos(a16),sin(a16));g+=ln(p8,vec2(.62,0.),.30*vec2(.92388,.38268),w,.0035)*step(.30,d)*step(d,.62);g+=ln(pg,vec2(.905,0.),.66*vec2(.98079,.19509),w,.0028)*step(.655,d)*step(d,.905);g+=ln(p8,vec2(.30,0.),.12*vec2(.92388,.38268),w,.003)*step(.12,d)*step(d,.30);g=clamp(g,0.,1.);' +
-        'vec3 v=normalize(cameraPosition-vWp);float fr=mix(.40,.95,pow(1.-clamp(v.y,0.,1.),3.));vec2 sc=gl_FragCoord.xy/uRs,wb=(vec2(n2,n)-.5)*.012;vec3 bg=w1I(clamp(sky(vec2(sc.x,clamp(2.*uHz-sc.y,0.,1.))+wb,.006),0.,1.));vec4 rf=vec4(0.);if(uOn>.5)rf=texture2D(uR,vR.xy/vR.w+wb*.55);vec3 re=rf.rgb+bg*(1.-rf.a);' +
+        'vec3 v=normalize(cameraPosition-vWp);float fr=mix(.40,.95,pow(1.-clamp(v.y,0.,1.),3.));vec2 sc=gl_FragCoord.xy/uRs,wb=(vec2(n2,n)-.5)*.012;vec3 bg=w1I(clamp(sky(vec2(sc.x,clamp(2.*uHz-sc.y,0.,1.))+wb,.006)*uA,0.,1.));vec4 rf=vec4(0.);if(uOn>.5)rf=texture2D(uR,vR.xy/vR.w+wb*.55);vec3 re=rf.rgb+bg*(1.-rf.a);' +
         'vec3 hv=normalize(v+uL);float sp=pow(max(hv.y,0.),60.)*.35;vec3 c=st*uK*.72*(1.-fr*.45)+re*fr*.80;c=mix(c,uGd*uGd*uK*.42+uGd*(sp*2.2)+re*uGd*.75,g*.90);float fd=length((vWp.xz-uFt.xy)*vec2(1.,1.25));c*=1.-.50*exp(-fd*fd*5.)*uFt.z;c+=uC*(exp(-fd*fd*.9)*.10+g*exp(-pow((d-uP*1.1)*7.,2.))*.42*step(.001,uP)*(1.-uP));c+=sp*uK*.4*(1.-g);gl_FragColor=vec4(c,smoothstep(1.,1.-w*2.,d)*uAl);' }); m.extensions.derivatives = true;
     var o = me.o = new T.Mesh(new T.CircleGeometry(r, 72).rotateX(-PI / 2), m); o.frustumCulled = false; o.renderOrder = -50; G.add(o);
     /* 邊邊的金色矮牆＋會發亮的小水晶（慢慢上下飄，光柔柔的，不閃）*/
@@ -157,9 +157,9 @@
 
     /* 舞台 */
     e.S.children.forEach(function (x) { if (!x.isLight && x !== h.root && !(h.robe && h.robe.cp && x === h.robe.cp.o) && x.type !== 'Object3D') x.visible = false; }); if (D.bdy) D.bdy.visible = false; if (B) { B.ring = B.zc = B.tw = B.side = B.drop = B.wa = 0; B.px = B.py = 0; if (W.bendUp) W.bendUp(); }
-    var li = q.li; S.uGy.value = 0; e.pp.ex = 1; e.pp.sat = 1.04; e.pp.con = 1.03; e.pp.vig = 0; e.pp.ca = e.pp.rad = e.pp.fl = 0; e.pp.bloom = .34; e.pp.tint.copy(lin('#ffffff')); e.pp.lift.copy(lin('#000000')); e.key.color.copy(lin(li[0])); e.key.intensity = li[1]; e.hem.color.copy(lin(li[2])); e.hem.groundColor.copy(lin(li[3])); e.hem.intensity = li[4]; if (S.uFg) S.uFg.value.w = 0; if (e.S.fog) e.S.fog.density = 0; if (W.rim) { W.rim.color.copy(lin(li[5])); W.rim.intensity = 2.8; }
+    var li = q.li; S.uGy.value = 0; e.pp.ex = 1; e.pp.sat = 1.04; e.pp.con = 1.03; e.pp.vig = 0; e.pp.ca = e.pp.rad = e.pp.fl = 0; e.pp.bloom = .34; e.pp.tint.copy(lin('#ffffff')); e.pp.lift.copy(lin('#000000')); e.key.color.copy(lin(li[0])); e.key.intensity = li[1]; e.hem.color.copy(lin(li[2])); e.hem.groundColor.copy(lin(li[3])); e.hem.intensity = li[4]; S.uSc.value.set(.98, .745, .404); S.uAm.value.set(.095, .215, .444);   /* 主角身上的光：三個遊戲都一樣 */ if (S.uFg) S.uFg.value.w = 0; if (e.S.fog) e.S.fog.density = 0; if (W.rim) { W.rim.color.copy(lin(li[5])); W.rim.intensity = 2.8; }
     /* 光跟著鏡頭換邊：主光永遠從鏡頭的左上方來 */
-    function light(a) { W.kd = V(-.55 * cos(a) + .60 * sin(a), .60, .55 * sin(a) + .60 * cos(a)).normalize(); W.rd = V(.60 * cos(a) - .70 * sin(a), .42, -.60 * sin(a) - .70 * cos(a)).normalize(); if (W.lamp) W.lamp(e, 0, .9, 6); }
+    function light(a) { W.kd = V(-.55 * cos(a) + .60 * sin(a), .60, .55 * sin(a) + .60 * cos(a)).normalize(); W.rd = V(.60 * cos(a) - .70 * sin(a), .42, -.60 * sin(a) - .70 * cos(a)).normalize(); S.uSn.value.copy(W.kd); if (W.lamp) W.lamp(e, 0, .9, 6); }
     if (!W.moClip('swu')) W.moAdd('../ft/mf.bin', function () { });
     light(PI); var sky = new Sky(e, q), fl = new Floor(e, q, sky); fl.u.uC.value.copy(lin(L[i].c)); me.fl = fl; me.sky = sky; fl.u.uL.value = W.kd; fl.mg.uniforms.uL.value = W.kd;
     e.S.children.forEach(function (x) { if (x.isLight) x.layers.enable(LY); });
@@ -225,7 +225,7 @@
     /* ===== 時間表 ===== */
     var c = 0; function seg(d) { var a = c; c += d; return a; }
     var MX = q.m[0], MY = q.m[1], OX = q.o[0], OY = q.o[1], big = i === 6;
-    tw(0, .9, function (k) { vl.style.opacity = 1 - k; sky.u.uA.value = .35 + .65 * k; }); tw(.1, 1.0, function (k) { fl.u.uAl.value = k; }); tw(.4, 2.0, function (k) { fl.sm.uniforms.uA.value = k * (.10 + .012 * i); });
+    tw(0, 1.5, function (k) { vl.style.opacity = 1 - k; sky.u.uA.value = (q.br || 1) * (.45 + .55 * k); }); tw(.1, 1.0, function (k) { fl.u.uAl.value = k; }); tw(.4, 2.0, function (k) { fl.sm.uniforms.uA.value = k * (.10 + .012 * i); });
     /* 1 背對鏡頭看風景 */
     var s = seg(big ? 4.0 : 2.5); cam(big ? { a: 186, d: 9.0, y: 3.5, l: 1.6, f: 40, bx: MX, by: MY - .02, bz: 1.02 } : { a: 188, d: 5.6, y: 1.25, l: 1.30, f: 40, s: .16, bx: MX, by: MY + .02, bz: 1.04 }, big ? { a: 180, d: 5.0, y: 1.45, l: 1.35, by: MY + .02, bz: 1.12 } : { a: 180, d: 4.5, y: 1.35, bz: 1.12 }, big ? 4.0 : 2.7);
     at(s + .35, function () { txt('RANK UP!', W.TTD ? W.TTD['RANK UP!'] : ['位階', '上升'], 'gold', (big ? 2.7 : 1.5), 'rc_up'); });
