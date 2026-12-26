@@ -64,7 +64,7 @@
       var i, a, r, y = p.y + (g.mcn ? 2 : g.mnt ? 1.6 : 1.05); t += dt; if (fr) h.set('idle'); for (i = 0; i < 3; i++) { a = rnd(0, TAU); r = rnd(1.2, 2.4); g.e.p(p.x + Math.cos(a) * r, y + Math.sin(a) * r, rnd(-.3, .5), -Math.cos(a) * r * 2.4, -Math.sin(a) * r * 2.4, 0, .40, rnd(.12, .34), lin(i ? '#ffd257' : '#8fe2ff').multiplyScalar(1.4), i % 3 ? 0 : 3, 0, 0); }
       if (t > nx) { nx = t + .9; g.e.ring({ x: p.x, y: p.y + .1, z: 0 }, 3.2, { c: '#ffd257', m: .6 }); }
     };
-    W.nmGo(g.ui, k, { m: male(g), pool: ALL, ok: function (e, ms) { EN.gain(g, null, ms / 1000, 4, 8); }, bad: function () { EN.lose(g); } }, function () { g.nmA = 0; g.ui.classList.remove('nmq'); g.mode = null; if (fr) h.ckOn = ck; if (s && c0 !== undefined) { s.cc = c0; s.cp = c1; } p.st = 'play'; cb(); });
+    W.nmGo(g.ui, k, { m: male(g), pool: ALL, ok: function (e, ms, i) { EN.gain(g, null, ms / 1000, i ? 3 : 6, i ? 6 : 11); }, bad: function () { EN.lose(g); } }, function () { g.nmA = 0; g.ui.classList.remove('nmq'); g.mode = null; if (fr) h.ckOn = ck; if (s && c0 !== undefined) { s.cc = c0; s.cp = c1; } p.st = 'play'; cb(); });
   };
 
   /* ===== 每一格 ===== */

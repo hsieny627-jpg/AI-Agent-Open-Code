@@ -29,7 +29,7 @@
     [['3', '三年級'], ['4', '四年級']].forEach(function (q) { var b = btn(m.querySelector('#fdG'), 'pk' + (gr === q[0] ? ' on' : ''), q[1]); b.onclick = function () { gr = q[0]; LS('g', gr); D.setG(gr); [].forEach.call(m.querySelectorAll('#fdG .pk'), function (x) { x.classList.toggle('on', x === b); }); }; }); btn(m.querySelector('#fdG'), 'pk hx', '怎麼玩');
     W.HEROES.forEach(function (q) { var k = q[0], b = btn(m.querySelector('#fdS'), 'hc' + (wh === k ? ' on' : ''), '<i style="background-image:url(' + W.root + 'world1/h/' + k + 'p.webp)"></i><b>' + q[1] + '</b>'); b.setAttribute('aria-label', q[1]); b.onclick = function () { if (wh === k) return; wh = k; LS('who', k); D.who(k); W.spr(D.e, 'cir', 1, { x: D.A.x, y: .03, z: 0, lay: 1, s: 4, d: .9, a: 1.1, c: W.WHO[k].fx, ca: .6, g0: .2, g1: 1.05, rv: 4, dt: 1, ro: 3 }); [].forEach.call(m.querySelectorAll('.hc'), function (x) { x.classList.toggle('on', x === b); }); }; });
     go = function (f) { return function () { W.unlock(); if (!D.B || !D.A.b.ready()) return; if (m.parentNode) m.parentNode.removeChild(m); D._menu = null; f(); }; };
-    m.querySelector('.go').onclick = go(function () { if (LS('fhow') === '1' || D.o.how === 0) D.play(); else D.how(); }); m.querySelector('.hx').onclick = go(function () { D.how(); });
+    m.querySelector('.go').onclick = go(function () { if (D.o.how === 0) D.play(); else if (LS('fhow') !== '1') D.how(); else if (ruleOK(D)) rules(D, 1, function () { D.play(); }); else D.play(); }); m.querySelector('.hx').onclick = go(function () { D.how(); });
   };
   P.stL = function () { var L = [], i; for (i = 1; i <= 16; i++) L.push(String(i)); return this.o.stages || L; };
   P.foL = function () { return this.o.foes || Object.keys(W.FOE); };
@@ -64,11 +64,14 @@
   };
 
   /* ===== 怎麼玩（真的擂台＋一隻手示範）===== 一幕一件事：① 看中文 ② 照順序點英文字，正確＋快 ＝ ⚡ 多 ③ ⚡ 滿 100（手先指能量條）➜ 點出大招的名字 ➜ ⚡ 用掉，從 0 再開始 */
+  /* 規則動畫（rules.js）：⚡ 怎麼來、滿了（full）、用完、位階。看過怎麼玩、還沒看過規則的人 ➜ 按〔開始〕先看一次 */
+  function ruleOK(D) { return W.rules && W.RK && D.o.rules !== 0 && !W.rulesSeen(); }
+  function rules(D, full, cb) { W.hush(); D.ui.classList.add('mn'); D.pause = 1; return W.rules(D.ui, { who: D.o.who, set: 'ft', full: full, done: function () { D.pause = 0; D.last = 0; cb(); } }); }
   P.how = function () {
     css(); var D = this, R, cp, r, end = null, si = -1, t = 0, skip = LS('fhow') === '1', q0 = W1BANK[3][4].filter(function (q) { return q.en === 'I am strong.'; })[0], me, wd = null, pb, sb, all0 = D.all, ult0 = D.o.ult, BO = '<i class="bo2">' + W.BOLT + '</i>';
     R = el(D.ui, 'hw fdh', '<div class="cp"></div><div class="ct"><button data-k="p"></button><button data-k="r">' + SV.re + '再播一次</button><button data-k="s">' + IC.sl + '慢速</button>' + (skip ? '<button class="kp2" data-k="k">跳過</button>' : '') + '</div>'); cp = R.querySelector('.cp'); ['pointerdown', 'pointermove', 'pointerup'].forEach(function (k) { R.addEventListener(k, function (e) { e.stopPropagation(); if (k === 'pointerdown') W.unlock(); }); });
     pb = R.querySelector('[data-k="p"]'); sb = R.querySelector('[data-k="s"]'); function pz(v) { D.pause = v ? 1 : 0; D.last = 0; pb.innerHTML = v ? IC.go + '繼續' : IC.pz + '暫停'; pb.classList.toggle('on', !!v); W.pause(v ? 1 : 0); } pz(0);
-    pb.onclick = function () { pz(!D.pause); }; sb.onclick = function () { D.rate = D.rate === .55 ? 1 : .55; sb.classList.toggle('on', D.rate === .55); }; R.querySelector('[data-k="r"]').onclick = function () { pz(0); start(); }; if (skip) R.querySelector('.kp2').onclick = function () { pz(0); out(); };
+    pb.onclick = function () { pz(!D.pause); }; sb.onclick = function () { D.rate = D.rate === .55 ? 1 : .55; sb.classList.toggle('on', D.rate === .55); }; R.querySelector('[data-k="r"]').onclick = function () { pz(0); start(); }; if (skip) R.querySelector('.kp2').onclick = function () { pz(0); if (W._nm) W._nm.kill(); ruleOK(D) ? rule(1) : out(); };
     r = new W.Hand(R, 'r', { ui: D.ui, get t() { return D.rt; } }); r.sz = .55;
     function cap(n, h) { cp.innerHTML = '<span class="n">' + n + '</span><span>' + h + '</span>'; cp.classList.remove('in'); void cp.offsetWidth; cp.classList.add('in'); me.n = n; }
     function mid(d, fx, fy) { var b = d.getBoundingClientRect(), a = D.ui.getBoundingClientRect(); return [b.left - a.left + b.width * (fx === undefined ? .5 : fx), b.top - a.top + b.height * (fy === undefined ? .5 : fy)]; }
@@ -77,15 +80,17 @@
     var ST = [
       [function () { cap(1, '看<b>中文</b>'); }, function () { if (D.mode !== 'ask' || !D.H.sq) { t = 0; return 0; } if (!me.g) { me.g = 1; t = 0; r.go(function () { return mid(D.H.sq.L[0].querySelector('.z'), .5, .7); }, .45); } if (t > .6 && !me.a) { me.a = 1; r.tap(); } if (t > 1.05 && me.a === 1) { me.a = 2; r.tap(); } return t > 1.5; }],
       [function () { cap(2, '照順序點：<b>正確 ＋ 快</b> ＝ ' + BO + ' 多！'); wd = null; }, function () { if (D.mode === 'name') return 1; tapNext(); return 0; }],
-      [function () { wd = null; me.b = me.f = 0; }, function () { var q = W._nm, c; if (D.mode !== 'name') { if (!me.b) { me.b = 1; r.off(); cap(4, BO + ' 用掉了，<b>從 0 再開始</b>'); } return D.mode === 'win'; }
+      [function () { wd = null; me.b = me.f = 0; }, function () { var q = W._nm, c; if (D.mode !== 'name') { if (!me.b) { me.b = 1; r.off(); cap(4, W.RK ? BO + ' 大招用掉<b>一半</b>' : BO + ' 用掉了，<b>從 0 再開始</b>'); } return D.mode === 'win'; }
         /* 能量條真的滿了（光點飛進去、整條亮起來）才說滿了；手先指給學生看 */
         if (!me.f) { if (!W.EN.isFull(D) && t < 2) return 0; me.f = 1; t = 0; cap(3, BO + ' <b>滿 100</b>，可以放大招！'); var ba = D.H.en.querySelector('.ba'); D.H.en.classList.add('lk'); r.go(function () { return mid(ba, .92, .8); }, .4); return 0; }
         if (me.f === 1) { if (t > .5 && !me.t1) { me.t1 = 1; r.tap(); } if (t < 1.5 || !q) return 0; me.f = 2; me.t1 = 0; t = .4; D.H.en.classList.remove('lk'); cap(3, '點出<b>大招的名字</b>'); return 0; }
         if (!q || t < 1) return 0; if (!wd) { c = q.cards.filter(function (x) { return !x.off && x.w === q.need(); })[0]; if (!c) return 0; wd = c; r.go(function () { return mid(c.el, .5, .62); }, .42); t = 1; } else if (t > 1.56) { r.tap(); c = wd; wd = null; t = .7; q.tap(c); } return 0; }],
-      [function () { me.c = 0; }, function () { if (t > 1.5 && !end) fin(); return 0; }]
+      [function () { me.c = 0; }, function () { if (t > 1.5 && !end && !me.ru) rule(); return 0; }]
     ];
     function next() { si++; t = 0; if (ST[si]) ST[si][0](); }
     function start() { if (end) { end.parentNode.removeChild(end); end = null; } R.classList.remove('nd'); W.hush(); D.fresh(); D.ui.classList.remove('mn', 'ul', 'ci'); D.ui.classList.add('dm'); D.all = [Object.assign({}, q0, { d: [q0.d[0]] })]; D.redo = []; D.o.q0 = ''; D.o.max = 99; D.o.mv = 'str'; D.o.ult = 'sword'; r.a = 0; r.f = null; r.hold = 0; r.d.style.opacity = r.r.style.opacity = 0; me.a = me.b = me.g = me.f = me.t1 = 0; D.H.en && D.H.en.classList.remove('lk'); si = -1; next(); D.H.sq && D.H.sq.parentNode.removeChild(D.H.sq); D.H.sq = null; D.clearCards(); D.next(); }
+    /* 「滿 100 放大招」上面已經真的放過一次 ➜ full 0。按〔跳過〕的人（q ＝ 1）：還沒看過規則 ➜ 先看一次，看完直接開始 */
+    function rule(q) { if (!W.rules || !W.RK || D.o.rules === 0) return fin(); r.off(); R.classList.add('nd'); me.ru = rules(D, q ? 1 : 0, function () { me.ru = null; if (q) out(); else fin(); }); }
     function fin() { LS('fhow', '1'); D.tl = []; R.classList.add('nd'); D.ui.classList.add('mn'); end = el(D.ui, 'w1m hwe', '<h2>換你了！</h2><div class="rl"><div>' + IC.ok + '<span><b>正確 ＋ 快</b> ＝ ' + BO + ' 多，招式更強</span></div><div>' + IC.no + '<span>點錯 ＝ ' + BO + ' 變少，<b>怪獸反擊</b></span></div></div><button class="go">▶ 開始</button><button class="pk">再看一次</button>'); end.addEventListener('pointerdown', function (e) { e.stopPropagation(); W.unlock(); }); end.querySelector('.go').onclick = out; end.querySelector('.pk').onclick = start; }
     function out() { if (end) end.parentNode.removeChild(end); if (R.parentNode) R.parentNode.removeChild(R); D._how = null; D.rate = 1; D.all = all0; D.o.mv = D.o.mv0 || ''; D.o.ult = ult0; if (W._nm) W._nm.kill(); W.hush(); D.ui.classList.remove('dm', 'ul', 'ci'); D.setG(D.o.g); D.play(); }
     me = D._how = { n: 0, up: function (dt) { t += dt; r.up(dt); if (ST[si] && ST[si][1]()) next(); }, out: out, get end() { return end; } }; start();
