@@ -66,7 +66,7 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     for (let i = 0; i < 2; i++) { const t = await p.evaluate(() => lines()[ST.li].en); await p.type('#inp', t.replace('’', "'")); await p.click('#tnext'); await p.waitForTimeout(400); }
     ok(await p.evaluate(() => JSON.parse(localStorage.getItem('r2s:40203')).li === 2), tag + ' 打 2 句 沒有 存');
     await p.reload(); await p.waitForTimeout(500); await p.evaluate(() => { window.SCID = '40203'; RULES.show = (k, n, f) => f(); }); await p.click('text=一個人 寫'); await p.waitForTimeout(500);
-    ok(await p.isVisible('#r2res') && /第 3 句/.test(await p.textContent('#r2res')), tag + ' 沒有 問「接著 做」');
+    /* 第一百五十次：號碼跟打字頁一樣（📌 標題不算一句）➜ 打完標題和第 1 句 ＝ 第 2 句 */ ok(await p.isVisible('#r2res') && /第 2 句/.test(await p.textContent('#r2res')), tag + ' 沒有 問「接著 做」');
     ok(await p.evaluate(() => [...document.querySelectorAll('#r2res button')].every(b => { const r = b.getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth && r.height >= 60; })), tag + ' 接著 做 按鈕 超出 畫面 或 太 小');
     await p.click('#r2rgo'); await p.waitForTimeout(500);
     ok(await p.evaluate(() => !!document.querySelector('#type.on') && ST.li === 2 && ST.ch.pet === 'cat' && ST.ch.cn === 'sing' && !document.getElementById('inp').disabled), tag + ' 接著 做 沒有 到 第 3 句');
@@ -80,7 +80,7 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     await p.evaluate(() => { const o = { v: 1, mode: 1, ids: ['40204'], ch: { pet: 'dog', sx: 'b', nm: 'Ken', pnm: 'Max', col: 'black', lk: 'bones', cn: 'run' }, stg: 'type', li: 4, miss: 0, mt: [0, 0, 0, 0, 0, 0, 0], el: 1000, ty: { a: [0, 0, 0, 0, 0, 0, 0], lt: [1, 1, 1, 1, 0, 0, 0], ln: [5, 5, 5, 5, 0, 0, 0] }, ra: [0, 0, 0, 0, 0, 0, 0], rl: 1, t: Date.now() };
       __MEM.rooms['9402'].r2s = { '40204': o }; sessionStorage.setItem('__mem', JSON.stringify(__MEM)); });
     await p.reload(); await p.waitForTimeout(500); await p.evaluate(() => { window.SCID = '40204'; RULES.show = (k, n, f) => f(); }); await p.click('text=一個人 寫'); await p.waitForTimeout(600);
-    ok(await p.isVisible('#r2res') && /第 5 句/.test(await p.textContent('#r2res')), tag + ' 別 台 平板 存 的 沒有 問');
+    ok(await p.isVisible('#r2res') && /第 4 句/.test(await p.textContent('#r2res')), tag + ' 別 台 平板 存 的 沒有 問');
     await p.click('#r2rgo'); await p.waitForTimeout(400); ok(await p.evaluate(() => ST.li === 4 && ST.ch.pet === 'dog' && !!document.querySelector('#type.on')), tag + ' 別 台 平板 接著 做 不對');
     /* ⑤ 丙：送出 作品 ➜ 作品牆 ＝ 先 後測 */
     await p.evaluate(() => { localStorage.setItem('r2x:40205', '1'); ST.ids = ['40205']; r2Wall(); }); await p.waitForURL(/test\.html\?f=post&back=3&ids=40205/, { timeout: 5000 }).catch(() => ok(0, tag + ' 作品牆 前 沒有 去 後測：' + p.url()));

@@ -8,7 +8,7 @@
   function pick(L) { return L[Math.floor(Math.random() * L.length)]; }
   function kf(dt, r) { return 1 - Math.exp(-dt * r); }
   function eu(x, y, z) { return new T.Quaternion().setFromEuler(new T.Euler(x, y || 0, z || 0)); }
-  Object.assign(W.TTD, { 'SHIELD UP!': ['盾牌', '舉起來'], 'BLOCK THE FIST!': ['擋住', '', '拳頭'], 'THROW IT!': ['丟出去', ''] }); Object.assign(W.TTC, { '舉起神盾！': ['SHIELD UP!', 'gold'], '丟出神盾！': ['THROW IT!', 'gold'] });
+  Object.assign(W.TTD, { 'SHIELD UP!': ['盾牌', '舉起來'], 'BLOCK THE FIST!': ['擋住', '', '拳頭'], 'THROW IT!': ['丟出', '它'] }); Object.assign(W.TTC, { '舉起神盾！': ['SHIELD UP!', 'gold'], '丟出神盾！': ['THROW IT!', 'gold'] });
 
   /* 主角頂住盾牌：兩腳張開蹲穩、左手橫在前面、右手頂住。寫的是「大腿、小腿、手臂往哪個方向」（人面向 +z、左手 +x）*/
   var IX = null, PO = null, OV = ['hips', 'ulL', 'llL', 'ftL', 'ulR', 'llR', 'ftR', 'uaL', 'laL', 'haL', 'uaR', 'laR', 'haR'];
@@ -124,28 +124,41 @@
   Beam.prototype.at = function (a, b, w, al) { var o = this.o, d = v2.copy(b).sub(a), l = d.length(); o.visible = al > .01; o.position.copy(a); o.quaternion.setFromUnitVectors(v1.set(0, 0, 1), d.normalize()); o.scale.set(w, w, l); this.m.uniforms.uL.value = l; this.m.uniforms.uA.value = al; };
 
   /* 畫面中間的小字：PERFECT! GREAT!（不出聲，讓單字的英文唸完）*/
-  function tag(g, t, c) { W.style(); var d = W.el(g.ui, 'gdt', W.TT(t, { c: c, h: 4.6, z: 2.5 })), s = 0; if (g._gdt && g._gdt.parentNode) g._gdt.parentNode.removeChild(g._gdt); g._gdt = d; css(); (g.fly1 = g.fly1 || []).push(function (dt) { s += dt; var k = s < .12 ? lerp(.6, 1.08, s / .12) : 1; if (s > .78 || g._gdt !== d) { if (d.parentNode) d.parentNode.removeChild(d); return false; } d.style.transform = 'translate(-50%,-50%) translateY(' + (-14 * s).toFixed(1) + 'px) scale(' + k.toFixed(3) + ')'; d.style.opacity = clamp((.78 - s) / .2, 0, 1).toFixed(2); return true; }); }
+  function tag(g, t, c) { if (g.one && g.one.att) return; W.style(); var d = W.el(g.ui, 'gdt', W.TT(t, { c: c, h: 4.6, z: 2.5 })), s = 0; if (g._gdt && g._gdt.parentNode) g._gdt.parentNode.removeChild(g._gdt); g._gdt = d; css(); (g.fly1 = g.fly1 || []).push(function (dt) { s += dt; var k = s < .12 ? lerp(.6, 1.08, s / .12) : 1; if (s > .78 || g._gdt !== d) { if (d.parentNode) d.parentNode.removeChild(d); return false; } d.style.transform = 'translate(-50%,-50%) translateY(' + (-14 * s).toFixed(1) + 'px) scale(' + k.toFixed(3) + ')'; d.style.opacity = clamp((.78 - s) / .2, 0, 1).toFixed(2); return true; }); }
   function css() { if (document.getElementById('w1gd')) return; var s = document.createElement('style'); s.id = 'w1gd'; s.textContent = '.w1ui .gdt{position:absolute;left:50%;top:57%;z-index:7;pointer-events:none;white-space:nowrap}@media (orientation:portrait){.w1ui .gdt{top:50%}}'; document.head.appendChild(s); }
 
-  /* 字：左右兩邊各一排，中間留給巨人和主角 */
+  /* 字：左右兩邊各一排，中間留給巨人和主角；右邊那一排從牠的名字和血條的下面開始（hh ＝ 字的一半高＋空一點）*/
+  function cols(g, n, hh) {
+    var H = g.e.H, por = g.e.W < H, nl = Math.floor(n / 2), nr = n - nl, d = g.H.bb, tp = d ? (d.offsetTop + d.offsetHeight + hh) / H : 0, R = [], i;
+    var col = function (m, x, a, b) { for (i = 0; i < m; i++) R.push([x + (i % 2 ? .012 : -.008), m > 1 ? lerp(a, b, i / (m - 1)) : (a + b) / 2]); };
+    if (por) { col(nl, .165, .40, .90); col(nr, .835, Math.max(.36, tp), .90); } else { col(nl, .125, nl > 3 ? .43 : .50, .89); col(nr, .875, Math.max(nr > 4 ? .30 : .36, tp), .89); } return R;
+  }
   var SP0 = P.spread; P.spread = function (s, L) {
-    if (!s.gd) return SP0.call(this, s, L); var g = this, n = L.length, por = g.e.W < g.e.H, nl = Math.floor(n / 2), nr = n - nl, o = [], R = [], i, y; N.camUp(g);
-    var col = function (m, x, a, b) { for (i = 0; i < m; i++) { y = m > 1 ? lerp(a, b, i / (m - 1)) : (a + b) / 2; R.push([x + (i % 2 ? .012 : -.008), y]); } };
-    if (por) { col(nl, .165, .40, .90); col(nr, .835, .36, .90); } else { col(nl, .125, nl > 3 ? .43 : .50, .89); col(nr, .875, nr > 4 ? .30 : .36, .89); } R.sort(function () { return Math.random() - .5; }); s.sp = R; R.forEach(function (q) { o.push(g.toW(q[0] * g.e.W, q[1] * g.e.H)); }); return o;
+    if (!s.gd) return SP0.call(this, s, L); var g = this, R = cols(g, L.length, 44); N.camUp(g); s.gx = L.map(function (w, i) { return i; }).sort(function () { return Math.random() - .5; }); s.sp = R; return s.gx.map(function (k) { return g.toW(R[k][0] * g.e.W, R[k][1] * g.e.H); });
   };
+  /* 名字和血條出來以後、平板轉方向以後：字照真的大小再排一次 */
+  function relay(g, s, bob) {   /* bob ＝ 字會上下飄多少（像素）*/
+    var L = g.words.filter(function (q) { return q.gk !== undefined && q.on; }), h = 0, R; if (!L.length || !s || !s.gx) return; L.forEach(function (q) { h = Math.max(h, q.el.offsetHeight); }); R = s.sp = cols(g, s.gx.length, h / 2 + 10 + bob);
+    L.forEach(function (q) { var k = R[s.gx[q.gk]], o = g.toW(k[0] * g.e.W, k[1] * g.e.H); q.x = q.hx = o[0]; q.y = q.hy = o[1]; q.ox = q.oy = q.hz = q.wd = 0; });
+  }
 
   var KS = ['R', 'L', 'E', 'F'];
   M.guard = {
     n: '舉盾擋拳頭', foot: 1, back: 1, nd: 1, tapAt: function (g, z) { if (z.tap) z.tap(); },
     go: function (g, z) {
-      var p = g.p, h = g.hero, e = g.e, por = e.W < e.H, sk = W.fixed.shd || W.bag('shd', Object.keys(SH)), b = z.b = Giant(g, W.fixed.gv !== undefined ? W.fixed.gv : W.bag('gva', [0, 1, 2, 3])), rd = z.road = new N.Road(g, { ax: 'z', y: Y0, z0: -3.5, z1: 3.5, cx: .1, L: 16.6, fl: 84, tw: 4.15 }), S = z.sh = new Shd(g, sk), HL = z.ho = new Holo(g, S), AI = z.ai = new Aim(g), CR = z.cr = new Crack(g, b.K.sc), db = z.db = new N.Debris(g, 110), gb = z.gb = new N.Debris(g, 50, 'gear'), bm = z.bm = new Beam(g, b.K.sc), b2 = z.b2 = new Beam(g, SH[sk].c), ev = 0, t = 0, a = null, jp = null, wr = null, ex = null, last = '', seq = [], hs = 0, ps = 0, tq = 0, mst, sg = 0, CM = z.cm = { x: X1 - 1.4, y: Y0 + .75, z: 5.6, lx: X1, ly: Y1 + 3.2, lz: -9, f: 58 }, C1 = por ? { x: X1, y: Y1 + 2.9, z: 12.6, lx: X1, ly: Y1 + 1.75, lz: -5, f: 52 } : { x: X1, y: Y1 + 2.35, z: 9.0, lx: X1, ly: Y1 + 1.62, lz: -5, f: 50 }, cr = 2.2; z.C1 = C1;
+      var p = g.p, h = g.hero, e = g.e, por = e.W < e.H, sk = W.fixed.shd || W.bag('shd', Object.keys(SH)), b = z.b = Giant(g, W.fixed.gv !== undefined ? W.fixed.gv : W.bag('gva', [0, 1, 2, 3])), rd = z.road = new N.Road(g, { ax: 'z', y: Y0, z0: -3.5, z1: 3.5, cx: .1, L: 16.6, fl: 84, tw: 4.15 }), S = z.sh = new Shd(g, sk), HL = z.ho = new Holo(g, S), AI = z.ai = new Aim(g), CR = z.cr = new Crack(g, b.K.sc), db = z.db = new N.Debris(g, 110), gb = z.gb = new N.Debris(g, 50, 'gear'), bm = z.bm = new Beam(g, b.K.sc), b2 = z.b2 = new Beam(g, SH[sk].c), ev = 0, t = 0, a = null, jp = null, wr = null, ex = null, last = '', seq = [], hs = 0, ps = 0, tq = 0, mst, sg = 0, CM = z.cm = { x: X1 - 1.4, y: Y0 + .75, z: 5.6, lx: X1, ly: Y1 + 3.2, lz: -9, f: 58 }, C1 = {}, WH = e.W * 1e4 + e.H; z.C1 = C1; c1();
       N.off(g); g.look1 && 0; z.cz = -.05; z.v = z.vt = 0; z.D = z.Dt = 9; z.ctr = [(z.fx - .5) * 4.6656, (z.fy - .5) * 2 * .5]; p.x = X1; p.y = Y0; p.z = 0; p.on = 1; p.look = PI; h.yaw = PI; h.air = 0; h.arm(null); h.big = 1; z.ph = 'i'; z.a = null; b.G.visible = true; b.st = 'idle'; b.rise = 0; css();
       g.wow('舉起神盾！');
       /* 巨人腰上的雲 */
       mst = z.mst = W.puffs([[-7, -1.2, -7.6, 3.6, .92], [-3.4, -2.0, -7.0, 3.4, .95], [3.4, -2.0, -7.0, 3.5, .95], [7, -1.1, -7.6, 3.7, .92], [0, -2.6, -6.8, 3.2, .95], [-10.5, -.6, -8.4, 3.8, .85], [10.6, -.5, -8.4, 3.9, .85], [-5.2, -.2, -12.6, 4.2, .8], [5.4, -.1, -12.6, 4.4, .8]], { c1: b.K.pc[0], c2: b.K.pc[1], ro: 0 }); mst.position.set(X1, Y0 - .4, 0); mst.material.uniforms.uFa.value = 0; g.dyn.add(mst);
       g.cam.fn = function (dt) { dt = dt || 0; z.kf *= Math.pow(.12, dt); e.look([CM.x, CM.y, CM.z], [CM.lx, CM.ly, CM.lz], CM.f + z.kf * 9, 1); if (z.kf > .05) e.pp.rad = Math.max(e.pp.rad, z.kf * .05); };
       function cam(o, dt, r) { var k = kf(dt, r); ['x', 'y', 'z', 'lx', 'ly', 'lz', 'f'].forEach(function (n) { CM[n] += (o[n] - CM[n]) * k; }); }
-      var HX = function () { return p.x; }, SP = function () { return v1.set(p.x, Y0 + 1.30, -.95); };
+      function c1() { por = e.W < e.H; var q = por ? { x: X1, y: Y1 + 2.9, z: 12.6, lx: X1, ly: Y1 + 1.75, lz: -5, f: 52 } : g.one && g.one.att ? { x: X1 + 1.4, y: Y1 + 3.75, z: 11.5, lx: X1 + 2.6, ly: Y1 + 4.22, lz: -5, f: 54 } /* 封面：右邊是選主角的卡片 ➜ 巨人和主角站左邊 */ : { x: X1, y: Y1 + 2.35, z: 9.0, lx: X1, ly: Y1 + 1.62, lz: -5, f: 50 }, k; for (k in q) C1[k] = q[k]; }
+      /* 平板轉方向：鏡頭和字馬上照新的方向排好 */
+      function turn() { c1(); if (z.ph !== 'q' || !z.s || z.s.done) return; for (var k in C1) CM[k] = C1[k]; lay(); }
+      /* 照鏡頭最後停的地方排字（鏡頭可能還在走）*/
+      function lay() { var o = {}, k, eye = function () { g.cam.fn(0); N.camUp(g); }; for (k in C1) { o[k] = CM[k]; CM[k] = C1[k]; } eye(); if (g.bbFit) g.bbFit(); relay(g, z.s, .17 * e.H / (2 * C1.z * Math.tan(C1.f * PI / 360))); for (k in o) CM[k] = o[k]; eye(); }
+      var SP = function () { return v1.set(p.x, Y0 + 1.30, -.95); };
 
       /* 下一招：右拳、左拳、眼睛的光、丟石頭、雙拳；不會連續兩次一樣；最後一個字一定是雙拳 */
       function next() { var s = z.s, k, L; if (!s || s.done) return; if (s.i >= s.q.t.length - 1) k = 'B'; else if (!last) k = pick(['R', 'L']); else { if (!seq.length) { seq = KS.slice(); seq.sort(function () { return Math.random() - .5; }); } L = seq.filter(function (q) { return q !== last; }); k = L[0] || 'R'; seq.splice(seq.indexOf(k), 1); } if (W.fixed.ga && k !== 'B') k = W.fixed.ga; last = k; a = z.a = { k: k, u: 0, t: 0, n: a && a.i === s.i ? a.n : 0, i: s.i }; wind(k); }
@@ -184,11 +197,12 @@
       function ask() {
         z.ph = 'q'; z.nx = .1; tq = g.t + .6; a = z.a = null; last = ''; seq = [];
         H.ask(g, z, { gd: 1, onTake: function (g, s) { if (g.H.bb) g.bossUp(s.i); }, onFull: function () { stun(); }, after: function () { if (g.sky !== z) return; z.ph = 'x'; t = 0; ev = 0; g.wow('丟出神盾！'); } }); g.boss(b, z.s.q.t.length); if (g.one && (g.one.att || g.one.dm)) g.bossOff();
+        g.words.slice(-z.s.gx.length).forEach(function (q, i) { q.gk = i; }); lay();
       }
       function stun() { z.ph = 'e'; t = 0; a = z.a = null; b.low = 1; b.em.value = 8; Giant.set(b, 'R', 'fl'); Giant.set(b, 'L', 'fl'); g.after(.42, function () { if (g.sky === z) { Giant.set(b, 'R', 'st'); Giant.set(b, 'L', 'st'); } }); b.q = { x: .05, y: .06, hx: .20, hy: .10, r: 4 }; db.add(b.cp.x, b.cp.y, b.cp.z, 40, 8, .34, { w: 4, h: 4, vz: 3 }); b.J && b.J.fa && (b.fz = 1); if (z.kfx) z.kfx(); }
 
       g.mode = function (dt) {
-        var i, k, u, c, s = z.s, o; z.t += dt; t += dt; SB.pic(g, z); H.amb(g, z, dt * .6); rd.up(X1, 0); db.up(dt); gb.up(dt); CR.up(dt); HL.up(dt); if (z.ph === 'q') N.camUp(g);
+        var i, k, u, c, s = z.s, o; z.t += dt; t += dt; SB.pic(g, z); H.amb(g, z, dt * .6); rd.up(X1, 0); db.up(dt); gb.up(dt); CR.up(dt); HL.up(dt); if (WH !== e.W * 1e4 + e.H) { WH = e.W * 1e4 + e.H; turn(); } if (z.ph === 'q') N.camUp(g);
         /* 出場 */
         if (z.ph === 'i') {
           if (!b.ready()) { t = Math.min(t, .30); }
