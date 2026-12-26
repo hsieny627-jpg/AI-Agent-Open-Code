@@ -3,11 +3,12 @@
 #   圖的資料夾裡要有（先用 Real-ESRGAN 放大 4 倍）：sea_a4.png 全景、sea_b4.png 八樣東西；sea_c.png 地板（原圖）
 #   輸出：w360/sea_a.webp 全景 4096✕1024（左右接起來）、sea_p.webp 八樣東西去背（2048✕2048）、sea_f.webp 地板 1024✕1024（四邊接起來）
 #         w360/sea.json ＝ 每一樣東西在圖的哪裡、拱門的外框（貼進 world1/roam.js 的 PT）
-import sys, os, json, numpy as np, cv2
+import sys, os, json, itertools, numpy as np, cv2
 SRC, OUT, NAME = sys.argv[1:4]; DO = sys.argv[4:] or ['pano', 'prop', 'floor']
 # rows ＝ 全景要用原圖的哪幾列（346 列 ➜ 1024）；eight ＝ 八樣東西的名字（左上 ➜ 右下）；hole ＝ 中間有破洞、看得到後面的
+# pale ＝ {名字: 從上面算起多少以下} 縫隙裡很淡、沒有顏色的地方也是背景；big ＝ 圖裡要放大一點的（主角會走到很近的東西）
 P = {
- 'sea': dict(rows=(80, 426), eight=['coral', 'fan', 'col', 'clam', 'lamp', 'weed', 'arch', 'crys'], hole=['coral', 'fan', 'lamp', 'weed', 'arch'], trim=16),
+ 'sea': dict(rows=(80, 426), eight=['coral', 'fan', 'col', 'clam', 'lamp', 'weed', 'arch', 'crys'], hole=['coral', 'fan', 'lamp', 'weed', 'arch'], trim=16, pale={'coral': 0, 'weed': 0, 'lamp': .42}, big={'arch': 1.35, 'col': 1.15, 'crys': 1.05, 'clam': .85, 'lamp': .95}),
  'mead': dict(rows=(124, 470), eight=['tree', 'blos', 'col', 'arch', 'rose', 'isle', 'lamp', 'wall'], hole=['tree', 'blos', 'col', 'arch', 'rose', 'isle', 'wall'], trim=0),
  'nite': dict(rows=(80, 426), eight=['tree', 'crys', 'mush', 'will', 'lamp', 'fern', 'arch', 'rock'], hole=['tree', 'will', 'fern', 'arch', 'crys', 'lamp'], trim=0),
  'city': dict(rows=(66, 412), eight=['lamp', 'foun', 'tree', 'clok', 'lion', 'gear', 'arch', 'plan'], hole=['lamp', 'foun', 'tree', 'gear', 'arch', 'plan'], trim=0),
@@ -19,7 +20,7 @@ def blur(a, s): return cv2.GaussianBlur(a, (0, 0), s)
 def pano():
     a = rd(NAME + '_a4.png').astype(np.float32); k = a.shape[0] / 704.; y0, y1 = [int(round(v * k)) for v in P['rows']]; h, w = a.shape[:2]
     # 左右兩邊本來就接得起來（只差一點點顏色）➜ 把接縫的色差慢慢抹掉，不會看到一條線
-    d = blur(a[:, 0] - a[:, -1], 9).reshape(h, 1, 3); n = int(110 * k / 4); t = (1 - np.arange(n) / n).reshape(1, n, 1) ** 2 * .5; a[:, :n] -= d * t; a[:, w - n:] += d * t[:, ::-1]
+    d = blur((a[:, 0] - a[:, -1]).reshape(h, 1, 3), 9).reshape(h, 1, 3); n = int(110 * k / 4); t = (1 - np.arange(n) / n).reshape(1, n, 1) ** 2 * .5; a[:, :n] -= d * t; a[:, w - n:] += d * t[:, ::-1]
     a = a[y0:y1]; a = cv2.resize(a, (4096, 1024), interpolation=cv2.INTER_AREA); wr(NAME + '_a.webp', np.clip(a, 0, 255).astype(np.uint8), 84)
 
 def floor():
@@ -32,12 +33,13 @@ def floor():
     lo = a - blur(np.tile(a, (3, 3, 1)), 120)[1024:2048, 1024:2048] * .55; a = lo + a.mean((0, 1)) * .55  # 大片的明暗抹平一點 ➜ 一直重複也看不出來
     wr(NAME + '_f.webp', np.clip(a, 0, 255).astype(np.uint8), 82)
 
-def key(c, hole):
+def key(c, hole, pale=None):
     """素面灰底去背：c ＝ 一格的圖（放大 4 倍）；回傳 顏色、透明度"""
     c = c.astype(np.float32); h, w = c.shape[:2]; b = np.concatenate([c[:24].reshape(-1, 3), c[-24:].reshape(-1, 3), c[:, :24].reshape(-1, 3), c[:, -24:].reshape(-1, 3)]); bg = np.median(b, 0)
     lab = cv2.cvtColor((c / 255).astype(np.float32), cv2.COLOR_BGR2LAB); lb = cv2.cvtColor((bg / 255).reshape(1, 1, 3).astype(np.float32), cv2.COLOR_BGR2LAB)[0, 0]; d = np.sqrt((((lab - lb) * np.array([1., 1.6, 1.6])) ** 2).sum(-1)); d = blur(d, 1.2)
     near = (d < 5.).astype(np.uint8); n, L, st, _ = cv2.connectedComponentsWithStats(near, connectivity=4); ed = set(np.unique(np.concatenate([L[0], L[-1], L[:, 0], L[:, -1]]))) - {0}; out = np.isin(L, list(ed))
     if hole: big = [i for i in range(1, n) if st[i, 4] > 160]; out |= np.isin(L, big)  # 珊瑚、海扇的網子：中間看得到後面
+    if pale is not None: q = ((lab[..., 0] > 70) & (np.hypot(lab[..., 1], lab[..., 2]) < 13)).astype(np.uint8); q[:int(h * pale)] = 0; n, L, st, _ = cv2.connectedComponentsWithStats(q, connectivity=4); pq = np.isin(L, [i for i in range(1, n) if st[i, 4] > 40]); out |= pq; d = np.where(cv2.dilate(pq.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0, np.minimum(d, 3.5), d)
     out = cv2.dilate(out.astype(np.uint8), np.ones((3, 3), np.uint8)); fg = 1 - out; n, L, st, _ = cv2.connectedComponentsWithStats(fg, connectivity=8); m = st[1:, 4].max(); keep = [i for i in range(1, n) if st[i, 4] > max(500, m * .004)]; fg = np.isin(L, keep).astype(np.uint8)
     inn = cv2.erode(fg, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))); s = np.clip((d - 3.) / 15., 0, 1); a = np.where(inn > 0, 1., s * (cv2.dilate(fg, np.ones((3, 3), np.uint8)) > 0)); a = blur(a.astype(np.float32), 1.1); a = np.clip((a - .10) / .80, 0, 1)
     # 邊邊的灰色拿掉：往裡面找真的顏色
@@ -46,16 +48,20 @@ def key(c, hole):
 def prop():
     b = rd(NAME + '_b4.png'); H, W = b.shape[:2]; R, cw, ch = {}, W // 4, H // 2
     for i, n in enumerate(P['eight']):
-        x, y = i % 4 * cw, i // 4 * ch; c, a = key(b[y:y + ch, x:x + cw], n in P['hole']); ys, xs = np.where(a > .08); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1; R[n] = (c[y0:y1, x0:x1], a[y0:y1, x0:x1]); print(n, x1 - x0, y1 - y0, '碰到邊' if x0 == 0 or y0 == 0 or x1 == cw or y1 == ch else '', flush=True)
-    # 排進 2048✕2048：上下兩排，每一樣盡量大
-    S = 2048; g = 14; ats = np.zeros((S, S, 4), np.float32); T = {}; rowsN = [P['eight'][:4], P['eight'][4:]]; hs = []
-    for r in rowsN: asp = sum(R[n][0].shape[1] / R[n][0].shape[0] for n in r); hs.append((S - g * 5) / asp)
-    f = min(1., (S - g * 3) / sum(hs)); y = g
-    for r, h0 in zip(rowsN, hs):
-        hh = int(h0 * f); x = g
+        x, y = i % 4 * cw, i // 4 * ch; c, a = key(b[y:y + ch, x:x + cw], n in P['hole'], P.get('pale', {}).get(n)); ys, xs = np.where(a > .08); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1; R[n] = (c[y0:y1, x0:x1], a[y0:y1, x0:x1]); print(n, x1 - x0, y1 - y0, '碰到邊' if x0 == 0 or y0 == 0 or x1 == cw or y1 == ch else '', flush=True)
+    # 排進 2048✕2048：分成三排，試過全部的排法，挑最大的
+    S = 2048; g = 14; ats = np.zeros((S, S, 4), np.float32); T = {}; E = P['eight']; bg = P.get('big', {}); hw = {n: bg.get(n, 1.) for n in E}; ww = {n: hw[n] * R[n][0].shape[1] / R[n][0].shape[0] for n in E}; best = (0, None)
+    for q in itertools.product(range(3), repeat=len(E)):
+        rw = [[n for n, k in zip(E, q) if k == r] for r in range(3)]
+        if not all(rw): continue
+        f = min([(S - g * (len(r) + 1)) / sum(ww[n] for n in r) for r in rw] + [(S - g * 4) / sum(max(hw[n] for n in r) for r in rw)])
+        if f > best[0]: best = (f, rw)
+    f, rowsN = best; y = g
+    for r in rowsN:
+        x = g
         for n in r:
-            c, a = R[n]; w2 = int(round(c.shape[1] / c.shape[0] * hh)); it = cv2.INTER_AREA if hh < c.shape[0] else cv2.INTER_CUBIC; pm = cv2.resize(np.dstack([c * a[..., None], a * 255]), (w2, hh), interpolation=it); ats[y:y + hh, x:x + w2] = pm; T[n] = [x, y, w2, hh]; x += w2 + g
-        y += hh + g
+            c, a = R[n]; hh = int(hw[n] * f); w2 = int(ww[n] * f); it = cv2.INTER_AREA if hh < c.shape[0] else cv2.INTER_CUBIC; pm = cv2.resize(np.dstack([c * a[..., None], a * 255]), (w2, hh), interpolation=it); ats[y:y + hh, x:x + w2] = pm; T[n] = [x, y, w2, hh]; x += w2 + g; print(n, w2, hh, '（原圖高', c.shape[0], '）', flush=True)
+        y += int(max(hw[n] for n in r) * f) + g
     a = np.clip(ats[..., 3:], 0, 255); c = ats[..., :3] / np.maximum(a / 255, 1e-3); c = np.where(a > 2, c, 0)
     # 透明的地方也填上旁邊的顏色 ➜ 縮小的時候邊邊不會有黑線
     m = (a > 200).astype(np.float32); fill = c.copy(); cur, cm = c * m, m[..., 0]

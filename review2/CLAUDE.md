@@ -111,7 +111,7 @@ Firebase：`rooms/9班/r2f/作品/5碼 ＝ {m 給的人, h '11010' 五項, s [�
 
 修好的錯：登入按 ✅ 後停住（等成績伺服器）、不知道第二位就跳前測、兩人一台的班看完動畫變成「一個人寫」、橫放 iPad「我的短文」表格掉到畫面下面、錄音分析卡深色字看不到、測驗頁最上面字疊在一起、過期的「✖5 到 12/13」拿掉、還沒寫第二篇就跳後測。
 ⚠ `_verify_80b.js` 偶爾會說 D（錄音）＝ 0：假麥克風的聲音有時候太短；單獨重跑就 0 失敗（第一百四十九次新舊兩版各跑 2 次都對照過）。兩個人各錄 6 句的那一段要跑約 2 分鐘，不是卡住。
-量測（假 Firebase、假伺服器，不連真的）：`node review2/_verify_149.js pair|alone|solo 寬x高`；`FROM=how|st|rc|x25|adv|q ONE=1` ＝ 只跑一段（平行跑）；`JUMP=1` ＝ 25 題只看結束頁；`SHOT=資料夾`。照片：`node review2/_verify_sel149.js 寬x高`（真的 Code.gs）。
+量測（假 Firebase、假伺服器，不連真的）：`node review2/_verify_149.js pair|alone|solo 寬x高`；`FROM=how|st|rc|x25|adv|q ONE=1` ＝ 只跑一段（平行跑）；**`ADV=q` ＝ 寫完第一篇先後測（402 班從 12/27 起預設是這樣，不加 ＝ 每一班都照「先寫第二篇」走）**；`JUMP=1` ＝ 25 題只看結束頁；`SHOT=資料夾`。照片：`node review2/_verify_sel149.js 寬x高`（真的 Code.gs）。
 
 ## 2026-12-23 第一百四十五次（先讀）：📱 作品＋班級動態牆 ＝ **預覽頁，還沒放進網站**
 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-23_WALL/ （`listen/2026-12-23_WALL/`：`wall.js` 24 種版面、`wall.css`、`app.js` 3D 作品導演／給回饋／收回饋＋成長卡／老師專區；`data.js` ＝ AI 編的 12 篇示範；`fx.js` ＝ `_fx3d.js` 的複製）。量測 `node listen/2026-12-23_WALL/_verify.js`（229 項）。

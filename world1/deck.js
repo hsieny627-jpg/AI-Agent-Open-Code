@@ -16,6 +16,7 @@
     k = C[Math.floor(Math.random() * C.length)]; d.s.push(k); d.l = k; save(n); return k;
   };
   /* 下一個是什麼（先把圖準備好）：先抽好放著，下次 W.bag 就給這一個 */
-  var NX = {}, B0 = W.bag; W.peek = function (n, L, ok) { if (NX[n] === undefined || L.map(String).indexOf(NX[n]) < 0) NX[n] = B0(n, L, ok); return NX[n]; };
-  W.bag = function (n, L, ok) { var k = NX[n]; if (k !== undefined && L.map(String).indexOf(k) >= 0 && (!ok || ok(k))) { delete NX[n]; return k; } return B0(n, L, ok); };
+  var NX = {}, B0 = W.bag, FI = function (n, L) { return FX[n] !== undefined && L.map(String).indexOf(FX[n]) >= 0; };   /* 指定要哪一個（?fix=、一人一台的 W.one）➜ 比先抽好放著的優先 */
+  W.peek = function (n, L, ok) { if (FI(n, L)) return FX[n]; if (NX[n] === undefined || L.map(String).indexOf(NX[n]) < 0) NX[n] = B0(n, L, ok); return NX[n]; };
+  W.bag = function (n, L, ok) { var k = NX[n]; if (FI(n, L)) return FX[n]; if (k !== undefined && L.map(String).indexOf(k) >= 0 && (!ok || ok(k))) { delete NX[n]; return k; } return B0(n, L, ok); };
 })();
