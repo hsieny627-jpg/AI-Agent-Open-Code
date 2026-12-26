@@ -9,11 +9,13 @@
   W.prof = function (P) { return function (x) { var n = P.length, i; if (x <= P[0][0]) return P[0][1]; if (x >= P[n - 1][0]) return P[n - 1][1]; for (i = 1; i < n; i++) if (x <= P[i][0]) { var a = P[i - 1], b = P[i], t = (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * t * t * (3 - 2 * t); } return P[n - 1][1]; }; };
 
   /* ===== 共用的小段著色器 ===== */
-  var FOG = 'uniform vec4 uFg;vec3 w1F(vec3 c,float d){float f=1.-exp(-uFg.w*uFg.w*d*d);return mix(c,uFg.rgb,f);}';
+  /* 影子世界（run4.js）：w1Sd ＝ [中心 x, 中心 y, 半徑（像素；0 ＝ 沒有開）, 圓圈外面多黑]、w1Se ＝ [影子的顏色, 圓圈裡面多黑]；光的圓圈往外擴大，圈裡圈外是兩種世界 */
+  S.w1Sd = S.w1Sd || { value: new T.Vector4(0, 0, 0, 0) }; S.w1Se = S.w1Se || { value: new T.Vector4(.004, .005, .014, 0) };
+  var FOG = 'uniform vec4 uFg,w1Sd,w1Se;float w1K(){return w1Sd.z>0.?mix(w1Se.w,w1Sd.w,smoothstep(w1Sd.z*.80,w1Sd.z+4.,distance(gl_FragCoord.xy,w1Sd.xy))):0.;}vec3 w1F(vec3 c,float d){float f=1.-exp(-uFg.w*uFg.w*d*d);c=mix(c,uFg.rgb,f);float k=w1K();return k>0.?mix(c,w1Se.rgb+c*.012,k):c;}';
   W.FOG = FOG;
   /* 自己打光的材質（草、葉子、水晶、水、雲）：u ＝ 額外的 uniform、at ＝ 屬性、v ＝ 頂點 (p 位置)、f ＝ 顏色 */
   W.shm = function (o) {
-    var u = { uN: { value: E3.noise() }, uTm: S.uTm, uGy: S.uGy, uHr: S.uHr, uFg: S.uFg, uSn: S.uSn, uSc: S.uSc, uAm: S.uAm }, k; for (k in o.u || {}) u[k] = o.u[k] && o.u[k].value !== undefined ? o.u[k] : { value: o.u[k] };
+    var u = { uN: { value: E3.noise() }, uTm: S.uTm, uGy: S.uGy, uHr: S.uHr, uFg: S.uFg, w1Sd: S.w1Sd, w1Se: S.w1Se, uSn: S.uSn, uSc: S.uSc, uAm: S.uAm }, k; for (k in o.u || {}) u[k] = o.u[k] && o.u[k].value !== undefined ? o.u[k] : { value: o.u[k] };
     var m = new T.ShaderMaterial({ uniforms: u, vertexShader: 'uniform sampler2D uN;uniform float uTm;uniform vec4 uHr;' + (o.vd || '') + 'varying vec2 vUv;varying float vD;varying vec3 vWp;void main(){vUv=uv;vec3 p=position;vec4 wp;' + o.v + 'vWp=wp.xyz;vec4 mv=viewMatrix*vec4(' + (o.nb ? 'wp.xyz' : 'w1P(wp.xyz)') + ',1.);vD=-mv.z;' + (o.v2 || '') + 'gl_Position=projectionMatrix*mv;}', fragmentShader: 'precision highp float;uniform sampler2D uN;uniform float uTm;uniform vec3 uSn,uSc,uAm;' + FOG + (o.fd || '') + 'varying vec2 vUv;varying float vD;varying vec3 vWp;void main(){' + o.f + '}', transparent: !!o.tr, depthWrite: o.dw !== undefined ? o.dw : !o.tr, side: o.side || T.FrontSide, toneMapped: false, blending: o.add ? T.CustomBlending : T.NormalBlending, blendSrc: o.add ? T.OneFactor : T.SrcAlphaFactor, blendDst: o.add ? T.OneFactor : T.OneMinusSrcAlphaFactor });
     if (o.nb) m.userData.nb = 1; return m;
   };
@@ -42,7 +44,7 @@
      ======================================================================================== */
   /* 「畫」的材質：aC ＝ 顏色倍數＋（>.5 會接到主角的影子、.25 實心不透光）；aG ＝ 齒輪（中心 x、y、轉多快）或（遠遠的霧, 0, 0, 風吹搖多少）*/
   W.pnMat = function (n, rep) {
-    if (W._pnI !== W.INV) { W._pn = {}; W._pnI = W.INV; } if (W._pn[n]) return W._pn[n]; var u = T.UniformsUtils.clone(T.UniformsLib.lights); u.tA = { value: W.btx(n, rep) }; u.uTm = S.uTm; u.uGy = S.uGy; u.uHr = S.uHr; u.uFg = S.uFg; u.uHz = S.uHz || (S.uHz = { value: new T.Vector3(.80, .85, .93) });
+    if (W._pnI !== W.INV) { W._pn = {}; W._pnI = W.INV; } if (W._pn[n]) return W._pn[n]; var u = T.UniformsUtils.clone(T.UniformsLib.lights); u.tA = { value: W.btx(n, rep) }; u.uTm = S.uTm; u.uGy = S.uGy; u.uHr = S.uHr; u.uFg = S.uFg; u.w1Sd = S.w1Sd; u.w1Se = S.w1Se; u.uHz = S.uHz || (S.uHz = { value: new T.Vector3(.80, .85, .93) });
     /* 換地方就換顏色（gen.js 的 W.GP）：uKg ＝ 草葉 暗中亮、石頭 暗中亮；uKs ＝ [草換多少, 石頭換多少, 花留多少, 亮度]；0 ＝ 老師原圖的顏色 */
     u.uKg = S.uKg || (S.uKg = { value: [0, 1, 2, 3, 4, 5].map(function () { return new T.Vector3(1, 1, 1); }) }); u.uKs = S.uKs || (S.uKs = { value: new T.Vector4(0, 0, 0, 1) });
     return W._pn[n] = new T.ShaderMaterial({ uniforms: u, lights: true, toneMapped: false, side: T.DoubleSide, transparent: true, depthWrite: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
