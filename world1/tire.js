@@ -24,7 +24,7 @@
   function foes(g) {
     var k = g.tz, p = g.p, O = g.O, L = k.L = g.foes.filter(function (f) { return f.on && !f.gold && Math.abs(f.x - p.x) < 7; }).slice(0, 3), i, d, x, R = [[1, 2.5], [-1, 2.3], [1, 3.8]];
     for (i = 0; i < 3; i++) { d = R[i][0]; x = p.x + d * rnd(8.5, 10.5); var h = O.top(p.x + d * R[i][1]), h2 = O.top(x), gd = h > -900 && Math.abs(h - p.y) < 1.4 && h2 > -900 && Math.abs(h2 - p.y) < 3 && O.top((x + p.x) / 2) > -900, f = L[i]; if (!f) { f = new W.Foe(g, [gd && i !== 2 ? 'bug' : 'fly', x, -1e9, 1e9, p.y + .72, 0]); g.foes.push(f); L[i] = f; } else if (f.k === 'fly') f.by = f.y; f.tz = { d: L[i].x < p.x ? -1 : 1, r: R[i][1], pu: 0, q: 0, i: i, by: p.y + .72 }; f.a = -1e9; f.b = 1e9; f.sp = 0; f.nc = 1; }
-    var n = [0, 0]; L.forEach(function (f) { var j = f.tz.d > 0 ? 0 : 1; f.tz.r = 2.4 + 1.35 * n[j]++; });
+    var n = [0, 0]; L.forEach(function (f) { var j = f.tz.d > 0 ? 0 : 1; f.tz.r = (j ? 2.1 : 2.4) + 1.35 * n[j]++; });
   }
   function foeUp(g, dt) {
     var k = g.tz, p = g.p, L = k.L, a, i; if (!L || !L.length) return; if (k.st === 2 && !g.lockT) { k.at -= dt; if (k.at <= 0) { a = L.filter(function (f) { return f.on; })[0]; k.at = C.again; if (a) a.tz.q = .001; } }
@@ -45,7 +45,8 @@
   }
   function ask(g, first) {
     var k = g.tz, p = g.p, m = p.y, i, h; for (i = -1; i < 10; i++) { h = g.O.top(p.x + i); if (h > -900 && h < p.y + 5) m = Math.max(m, h); } h = clamp(m - p.y - .4, 0, 1.7); k.st = 2; g.tw(g.cam, 'up', .9, .9);
-    g.station({ x: p.x, r: 99, c: p.x + 3.9, w: 10.2, cc: p.x + 3.4, cp: p.x + 1.5, cy: p.y + h * .55, by: p.y + h, y: 2.35, D: 10.6, dun: 1, chg: 1, done: 0, first: first ? 1 : 0,
+    g.station({ x: p.x, r: 99, c: p.x + (first ? 3.9 : 2.8), w: first ? 10.2 : 9.2, cc: p.x + (first ? 3.4 : 2.3), cp: p.x + 1.5,   /* 有怪獸的時候鏡頭往左一點，左邊那一隻才看得到 */
+      cy: p.y + h * .55, by: p.y + h, y: 2.35, D: 10.6, dun: 1, chg: 1, done: 0, first: first ? 1 : 0,
       onTake: function (g) { k.at = Math.max(k.at, C.wait * .7); (k.L || []).forEach(function (f) { if (f.tz) f.tz.pu = Math.min(3.2, f.tz.pu + 1.5); }); g.e.ring({ x: p.x, y: p.y + .1, z: 0 }, 2.6, { c: '#ffd257', m: .45 }); g.e.glows({ x: p.x, y: p.y + .9, z: .2 }, 10, 2.6, '#ffe27a', .3, .6); },
       onFull: function (g) { go(g); }, after: function (g) { g.tw(g.cam, 'up', 0, 1.2); } });
   }
