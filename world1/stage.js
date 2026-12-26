@@ -68,7 +68,7 @@
   };
   /* 一閃：照亮附近的石頭 */
   P.flash = function (p, c, k, r) { var u = this.u, q = lin(c).multiplyScalar(k || 1); u.uLc.value.set(q.r, q.g, q.b); u.uLp.value.set(p.x, p.y, p.z || 0, r || 4); };
-  P.up = function (dt, F) { var q = this, u = q.u; u.uLc.value.multiplyScalar(Math.pow(.004, dt)); q.bl.forEach(function (o, i) { var f = F[i]; o.visible = !!f && !f.gone; if (!o.visible) return; var h = Math.max(0, f.y), k = 1 / (1 + h * .75), w = (f.lie ? 2.1 : 1.05) * (f.big || 1) * (1 + h * .22); o.position.x = f.x; o.position.z = f.z || 0; o.scale.set(w * 1.15, 1, w * .75); o.material.uniforms.uA.value = .86 * k; }); };
+  P.up = function (dt, F) { var q = this, u = q.u; u.uLc.value.multiplyScalar(Math.pow(.004, dt)); q.bl.forEach(function (o, i) { var f = F[i]; o.visible = !!f && !f.gone && !(f.b && f.b.nosh); if (!o.visible) return; var h = Math.max(0, f.y), k = 1 / (1 + h * .75), w = (f.lie ? 2.1 : 1.05) * (f.big || 1) * (1 + h * .22); o.position.x = f.x; o.position.z = f.z || 0; o.scale.set(w * 1.15, 1, w * .75); o.material.uniforms.uA.value = .86 * k; }); };
   P.kill = function () { this.e.S.remove(this.G); var k; for (k in this.TX) this.TX[k].t.dispose(); };
 
   /* ===== 老師的特效圖 ===== 格子：[幾欄, 幾列]；W.spr(e, 'brs', 第幾格, {x y z s sx sy d r rv a g0 g1 lay in out c ca ro at ry}) */

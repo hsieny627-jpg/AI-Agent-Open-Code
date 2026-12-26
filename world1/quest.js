@@ -86,7 +86,7 @@
   var ST0 = P.station, FU0 = P.full, TK0 = P.take, BD0 = P.bad, EN0 = P.enter, MV0 = P.move, SP0 = P.step;
   P.station = function (s) {
     var g = this; if (!s.bk) return ST0.call(g, s); s.on = 1; g.cur = s; s.q = null; s.i = 0; s.t0 = g.t + 99; g.relaxRun && g.relaxRun(); var b = s.bs = g.bs = new W.Beast(g, s.bk, s), a = b.K.at(g, s); b.G.position.set(a[0], a[1], a[2]); g.p.vx = Math.min(g.p.vx, 3); g.tw(g.cam, 'D', s.D, 1.0); g.tw(g.cam, 'up', s.up || 0, 1.0); g.storm(b.K.st || 1, 1.1); g.tip(''); g.H.nv.classList.remove('on'); g.duel = s.gap[0] - (g.e.W / g.e.H < 1 ? 3.6 : 4.7);
-    W.prop(s.bk, function () { }); b.enter(function () { if (g.cur !== s) return; g.duel = 0; ST0.call(g, s); g.boss(b, s.q.t.length); });
+    if (!b.K.pup) W.prop(s.bk, function () { }); b.enter(function () { if (g.cur !== s) return; g.duel = 0; ST0.call(g, s); g.boss(b, s.q.t.length); });
   };
   /* 點對一個字：砍過去的刀光飛到怪獸身上 */
   P.take = function (q) { var g = this, s = g.cur, b = s && s.bs, x = q.x, y = q.y, n; if (!b || b.st === 'off') return TK0.call(g, q); n = s.i; s.fin = n + 1 >= s.q.t.length; TK0.call(g, q); if (!s.fin) g.wave(x, y, b, function () { b.hit(); g.bossUp(n + 1); }); };
@@ -110,7 +110,7 @@
   /* 點錯：怪獸反擊，扣 1 格血 */
   P.bad = function (q) {
     var g = this, s = g.cur, b = s && s.bs; BD0.call(g, q); if (g.demoQ) return; if (g.vk) return; if (!b || b.st !== 'idle') { g.dmg(1); g.wrong(.40); return; } g.lockT = 9;
-    b.counter(function () { var p = g.p, c = b.core(), i; for (i = 0; i < 3; i++) W.fx(g.e, 'bolt', { x: lerp(c.x - 1, p.x, (i + 1) / 3), y: lerp(c.y, p.y + 1, (i + 1) / 3), z: .2, s: 4.4 - i * .5, d: .26, r: rnd(0, 6), a: .95, ro: 9 }); g.e.light({ x: p.x, y: p.y + 1, z: 1.4 }, b.K.sc, 26, 12, .3); g.e.sparks({ x: p.x, y: p.y + 1, z: .4 }, 18, 6, b.K.sc, .26); p.hu = .42; g.dmg(1); g.wrong(.26); });
+    b.counter(function () { var p = g.p, c = b.core(), i; if (b.strike) b.strike(p); else for (i = 0; i < 3; i++) W.fx(g.e, 'bolt', { x: lerp(c.x - 1, p.x, (i + 1) / 3), y: lerp(c.y, p.y + 1, (i + 1) / 3), z: .2, s: 4.4 - i * .5, d: .26, r: rnd(0, 6), a: .95, ro: 9 }); g.e.light({ x: p.x, y: p.y + 1, z: 1.4 }, b.K.sc, 26, 12, .3); g.e.sparks({ x: p.x, y: p.y + 1, z: .4 }, 18, 6, b.K.sc, .26); p.hu = .42; g.dmg(1); g.wrong(.26); });
   };
 
   /* ===== 斷橋前面有一道看不見的牆：打怪獸的時候不會自己跑下去 ===== */
@@ -133,6 +133,6 @@
   P.boss = function (b, n) { var g = this, d = g.H.bb, i, h = ''; if (d) d.parentNode.removeChild(d); for (i = 0; i < n; i++) h += '<u></u>'; g.H.bb = el(g.ui, 'bb', '<b>' + b.K.n + '</b><div>' + h + '</div>'); };
   P.bossUp = function (n) { var d = this.H.bb; if (d) [].forEach.call(d.lastChild.children, function (u, i, L) { u.classList.toggle('o', i < n); }); };
   P.bossOff = function () { var g = this, d = g.H.bb; if (!d) return; g.H.bb = null; d.classList.add('off'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 500); };
-  P.enter = function (zi) { var g = this; if (g.bs) { g.bs.kill(); g.bs = null; } g.bossOff(); if (g.day) { var d = g.day, pp = g.e.pp; pp.ex = d.ex; pp.sat = d.sat; pp.vig = d.vig; pp.tint.setRGB(d.r, d.g, d.b); g.day = null; } g.cam.up = 0; (W.Z[zi].sta || []).forEach(function (q) { if (q.bk) W.prop(q.bk, function () { }); }); g.hp = HPN; g.hpUI(); g.H.hp.style.display = g._menu || g._how ? 'none' : ''; EN0.call(g, zi); };
+  P.enter = function (zi) { var g = this; if (g.bs) { g.bs.kill(); g.bs = null; } g.bossOff(); if (g.day) { var d = g.day, pp = g.e.pp; pp.ex = d.ex; pp.sat = d.sat; pp.vig = d.vig; pp.tint.setRGB(d.r, d.g, d.b); g.day = null; } g.cam.up = 0; (W.Z[zi].sta || []).forEach(function (q) { if (q.bk && !W.BK[q.bk].pup) W.prop(q.bk, function () { }); }); g.hp = HPN; g.hpUI(); g.H.hp.style.display = g._menu || g._how ? 'none' : ''; EN0.call(g, zi); };
   P.step = function (dt) { var g = this; if (g.bs) g.bs.up(Math.min(dt, .05) * (g.stop > 0 ? .06 : 1) * g.ts); SP0.call(g, dt); };
 })();
