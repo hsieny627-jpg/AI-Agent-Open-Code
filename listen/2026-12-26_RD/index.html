@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>朗讀比賽 示範聲音 試聽</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1428;color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:26px;line-height:1.5}
+main{max-width:1240px;margin:0 auto;padding:22px 26px 60px}
+h1{font-size:40px;margin:0 0 4px;color:#ffd76a}
+.sub{font-size:28px;margin:0 0 18px;color:#dfe8ff}
+.gr{display:flex;gap:16px;margin-bottom:18px}
+.gr button,.sp button{font-family:inherit;font-weight:700;font-size:34px;line-height:1.2;border:3px solid #41578c;border-radius:16px;background:#16254a;color:#fff;padding:14px 34px;cursor:pointer}
+.gr button.on,.sp button.on{background:#ffd76a;color:#1a1500;border-color:#ffd76a}
+.vs{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
+.v{flex:1 1 260px;display:flex;align-items:center;gap:14px;text-align:left;font-family:inherit;color:#fff;background:#16254a;border:4px solid #41578c;border-radius:20px;padding:16px 18px;cursor:pointer}
+.v .k{flex:none;width:70px;height:70px;border-radius:50%;background:#2f6bff;display:flex;align-items:center;justify-content:center}
+.v .k:before{content:"";border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:9px}
+.v b{display:block;font-size:36px;line-height:1.15}
+.v em{display:block;font-style:normal;font-size:23px;color:#cfe0ff;white-space:nowrap}
+.v.old .k{background:#7a859c}
+.v.on{border-color:#ffd76a;background:#22366b;box-shadow:0 0 0 4px rgba(255,215,106,.35)}
+.v.on .k{background:#ffd76a}
+.v.on .k:before{border:0;margin:0;width:26px;height:30px;border-left:9px solid #1a1500;border-right:9px solid #1a1500}
+.sp{display:flex;align-items:center;gap:14px;margin:4px 0 20px;flex-wrap:wrap}
+.sp span{font-size:28px;font-weight:700}
+.sp button{padding:10px 26px;font-size:28px}
+.ln{border-radius:16px;padding:10px 20px;margin:0 0 8px;background:#101d3b;border-left:10px solid transparent}
+.ln .en{font-family:Andika,sans-serif;font-size:35px;line-height:1.35}
+.ln .zh{font-size:25px;color:#b9c8ea}
+.ln.on{background:#ffe13a;color:#141000;border-left-color:#ff8a00}
+.ln.on .zh{color:#3b3100}
+.ask{margin-top:24px;border:4px solid #ffd76a;border-radius:20px;padding:18px 24px;font-size:32px;font-weight:700;color:#ffe9ad}
+.nt{margin-top:16px;font-size:23px;color:#b9c8ea}
+@media (max-width:900px){.v{flex:1 1 44%}h1{font-size:36px}}
+</style></head><body><main>
+<h1>朗讀比賽：示範聲音 試聽</h1>
+<p class="sub">點一個聲音，聽一段。唸到哪一句，那一句就變黃色。</p>
+<div class="gr"><button data-g="3">三年級</button><button data-g="4">四年級</button></div>
+<div class="vs" id="vs"></div>
+<div class="sp"><span>唸的速度：</span><button data-s="0.8">慢 0.8</button><button data-s="0.9">0.9</button><button data-s="1">原本 1.0</button></div>
+<div id="tx"></div>
+<div class="ask">請老師用耳朵選，直接在對話裡告訴我：A、B、C，或「都不好」。</div>
+<p class="nt">三種新聲音都是電腦做的，電腦聽寫檢查過：一個字都沒有唸錯。自然不自然、好不好聽，電腦聽不出來，要請老師決定。<br>老師選好以後，我才把三年級 25 句、四年級 34 句全部換成那個聲音。</p>
+</main>
+<script>
+var J={"3": {"t": [["One day, a monster came to our classroom.", "有一天，一隻 怪獸 來到 我們 的 教室。"], ["He didn’t know any of the rules.", "他 一條 規則 都 不 知道。"], ["We had to show him how to sit on the carpet.", "我們 必須 教 他 怎麼 坐 在 地毯 上。"], ["Monster tried to sit on the carpet.", "怪獸 試著 坐 在 地毯 上。"], ["“No, Monster! We don’t have to sit on a carpet in the gym!”", "「不是 啦，怪獸！在 體育館 我們 不用 坐 在 地毯 上！」"], ["We went to the lunchroom.", "我們 去了 午餐 室。"], ["Monster sat at a table.", "怪獸 在 桌子 旁 坐下。"], ["“Good job, Monster!”", "「做得 好，怪獸！」"], ["Monster was confused.", "怪獸 搞 糊塗 了。"], ["Poor Monster.", "可憐 的 怪獸。"]], "v": {"0": {"s": [0.0, 4.06, 6.81, 10.4, 13.31, 18.16, 20.41, 23.0, 25.14, 27.68], "w": 131}, "A": {"s": [0.0, 3.55, 5.78, 8.85, 11.49, 16.28, 18.17, 20.75, 22.6, 24.79], "w": 150}, "B": {"s": [0.0, 3.53, 5.22, 7.87, 10.6, 15.12, 17.2, 19.72, 21.65, 23.82], "w": 155}, "C": {"s": [0.0, 3.15, 5.14, 7.78, 10.71, 14.74, 16.17, 18.67, 20.22, 22.44], "w": 165}}}, "4": {"t": [["Just then, he realized something was wrong.", "就 在 那時，他 發現 不對勁 了。"], ["“I cannot get my hand out of the jar,” he shouted.", "「我 的 手 從 罐子 裡 拿 不 出來！」他 大叫。"], ["“The neck of the jar is too small.", "「罐子 的 瓶口 太 小 了。"], ["What can I do? HELP ME!”", "我 該 怎麼辦？救救 我！」"], ["His little sister, who is a great fan of Harry Potter, came into the room.", "他 的 妹妹，一個 超級 哈利波特 迷，走進 了 房間。"], ["“What’s wrong?” she asked.", "「怎麼 了？」她 問。"], ["She looked at his hand and said, “I know what to do!”", "她 看了看 他 的 手，說：「我 知道 該 怎麼辦！」"]], "v": {"0": {"s": [0.0, 4.28, 8.7, 11.83, 14.37, 20.14, 22.94], "w": 139}, "A": {"s": [0.0, 3.64, 7.3, 9.63, 12.32, 17.83, 20.14], "w": 161}, "B": {"s": [0.0, 3.83, 6.92, 8.96, 11.56, 15.5, 17.16], "w": 187}, "C": {"s": [0.0, 3.42, 6.98, 9.33, 12.3, 17.43, 19.87], "w": 164}}}},N={0:['現在的','放慢 0.7 倍'],A:['A','女生，說故事'],B:['B','女生，老師示範'],C:['C','男生，說故事']},g='3',k='',A=new Audio(),sp=1,T=0,$=function(i){return document.getElementById(i)};
+A.preservesPitch=A.webkitPreservesPitch=true;
+function draw(){var o=J[g];$('vs').innerHTML=Object.keys(N).map(function(q){return '<button class="v'+(q==='0'?' old':'')+'" data-v="'+q+'"><i class="k"></i><span><b>'+N[q][0]+'</b><em>'+N[q][1]+'<br>每分鐘 '+o.v[q].w+' 個字</em></span></button>'}).join('');$('tx').innerHTML=o.t.map(function(t){return '<div class="ln"><div class="en" lang="en">'+t[0]+'</div><div class="zh">'+t[1]+'</div></div>'}).join('');mark()}
+function mark(){[].forEach.call(document.querySelectorAll('[data-g]'),function(b){b.classList.toggle('on',b.dataset.g===g)});[].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.classList.toggle('on',b.dataset.v===k)});[].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.classList.toggle('on',+b.dataset.s===sp)})}
+function line(i){[].forEach.call(document.querySelectorAll('.ln'),function(d,n){d.classList.toggle('on',n===i)})}
+function stop(){A.pause();k='';line(-1);mark()}
+function play(v){k=v;A.src='au/g'+g+'_'+v+'.mp3';A.playbackRate=sp;var p=A.play();if(p&&p.catch)p.catch(function(){});A.playbackRate=sp;mark()}
+A.onended=stop;
+setInterval(function(){if(!k||A.paused)return;var s=J[g].v[k].s,i=0;while(i<s.length-1&&A.currentTime>=s[i+1]-.05)i++;line(i)},60);
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;if(d.g){stop();g=d.g;draw()}else if(d.v!==undefined){if(k===d.v)stop();else play(d.v)}else if(d.s){sp=+d.s;A.playbackRate=sp;mark()}});
+draw();window.ready=1;
+</script></body></html>
