@@ -32,8 +32,8 @@
   function lose(D) { var a = D.sa; if (a && !D._how) { a.no++; a.run = 0; } D.en = Math.max(0, D.en - 10); D.pt = Math.max(0, D.pt - 10); D.enV = D.en; D.ptV = D.pt; pop(D, '−10', 1); }
   /* 結束頁：這一局用過的大招，點一下會唸 */
   function used(D, g) { var m = g._end, L = m && m.querySelector('.ls'), d; if (!L || !D.nmU || !D.nmU.length) return; W.nmCss(); d = document.createElement('div'); d.className = 'nmU'; D.nmU.forEach(function (k) { var b = document.createElement('button'); b.innerHTML = W.NM[k].t.map(function (w) { return W.nmPic(w[2]); }).join('') + '<span><b class="en">' + W.NM[k].t.map(function (w) { return W.wd(w[0]); }).join(W.NM[k].j ? '' : ' ') + (W.NM[k].e ? '!' : '') + '</b><em class="keepsp">' + W.nmZh(k) + '</em></span>'; b.onclick = function (e) { e.stopPropagation(); W.unlock(); W.nmSay(k, 0); }; d.appendChild(b); }); L.insertBefore(d, L.firstChild); }
-  /* 最後一頁：最後的位階（rank.js 有載入才有）＋一共的能量 */
-  function html(D) { var k = W.RK && D.rkI !== undefined ? D.rkI : -1; return (k < 0 ? '' : '<span class="rke">' + W.RK.badge(k, 8) + '<u>' + W.RK.L[k].z + '</u></span>') + '<span><i class="bo2">' + BOLT + '</i>能量</span><b>' + (k < 0 ? D.pt : W.RK.tot(D)) + '</b>'; }
+  /* 最後一頁：現在的位階（rank.js 有載入才有）＋這一局得到的能量（＝ 這一局的成績）；一共的能量在位階頁 */
+  function html(D) { var k = W.RK && D.rkI !== undefined ? D.rkI : -1; return (k < 0 ? '' : '<span class="rke">' + W.RK.badge(k, 8) + '<u>' + W.RK.L[k].z + '</u></span>') + '<span><i class="bo2">' + BOLT + '</i>能量</span><b>' + D.pt + '</b>'; }
   function clear(D) { bar(D); D.orbs.splice(0).forEach(function (q) { if (q.el.parentNode) q.el.parentNode.removeChild(q.el); }); D.H.en.p.style.opacity = 0; D.popT = null; D.H.en.classList.remove('po'); draw(D); }
   W.EN = { css: css, zero: zero, bar: bar, draw: draw, pop: pop, up: up, gain: gain, lose: lose, used: used, html: html, clear: clear, isFull: isFull };
 })();

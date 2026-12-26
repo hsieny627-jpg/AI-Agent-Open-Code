@@ -1,11 +1,11 @@
 /* 全班一起打怪獸 量測：node listen/2026-12-26_RAID/_verify.js
-   ONLY=code,core,how,big,play,long,pad,flow,try（沒寫 ＝ 全部）；VP=0～3（大螢幕 1024x768、1280x720、1920x1080、1180x820；平板 1024x768、820x1180、1180x820、1366x1024）；SHOW=1 ＝ 印每一段花幾秒
+   ONLY=code,core,how,big,play,long,pad,flow,rank,try（沒寫 ＝ 全部）；VP=0～3（大螢幕 1024x768、1280x720、1920x1080、1180x820；平板 1024x768、820x1180、1180x820、1366x1024）；SHOW=1 ＝ 印每一段花幾秒
    🔒 老師的規則：兩個人一起打倒兩個人都加分、幫同學也加分、分數高的在前面；想答案的時候畫面不震、招式不蓋字；大螢幕不寫誰答錯；一個人斷線不可以卡住全班；說明每一幕只講一件事，可以暫停、再播、慢速 */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..');
 let chromium; try { chromium = require('playwright').chromium; } catch (e) { chromium = require('/opt/node22/lib/node_modules/playwright').chromium; }
 const only = (process.env.ONLY || '').split(',').filter(Boolean), on = k => !only.length || only.includes(k), vps = process.env.VP ? process.env.VP.split(',').map(Number) : [0, 1, 2, 3], BV = [[1024, 768], [1280, 720], [1920, 1080], [1180, 820]], PV = [[1024, 768], [820, 1180], [1180, 820], [1366, 1024]];
 let N = 0; const F = []; const ok = (c, m) => { N++; if (!c && !F.includes(m)) { F.push(m); console.log('✖ ' + m); } };
-const T0 = Date.now(), JS = ['crowd', 'raidcore', 'raid', 'raidshow', 'raidmoves', 'raiddrg', 'raidhow', 'raidlink', 'raidpad', 'foe2d'], Core = require(R + '/world1/raidcore.js'), RULE = require('../../world1/tools/verify_rules.js');
+const T0 = Date.now(), JS = ['crowd', 'raidcore', 'raid', 'raidshow', 'raidmoves', 'raiddrg', 'raidhow', 'raidlink', 'raidpad', 'foe2d'], Core = require(R + '/world1/raidcore.js'), RULE = require('../../world1/tools/verify_rules.js'), CER = require('../../world1/tools/verify_cer.js');
 
 /* ===== 檔案 ===== */
 if (on('code')) {
@@ -27,7 +27,7 @@ if (on('core')) {
 }
 
 const done = () => { console.log((F.length ? '✖ ' : '✅ ') + '全班一起打怪獸：' + N + ' 項，' + F.length + ' 失敗，' + ((Date.now() - T0) / 1000).toFixed(0) + ' 秒'); process.exit(F.length ? 1 : 0); };
-if (!['how', 'big', 'play', 'long', 'pad', 'flow', 'try'].some(on)) done(); else (async () => {
+if (!['how', 'big', 'play', 'long', 'pad', 'flow', 'rank', 'try'].some(on)) done(); else (async () => {
   const sv = await require(R + '/tools/serve.js').serve(), br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   async function open(vp, url, ready) {
     const cx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, deviceScaleFactor: 1, hasTouch: true }), p = await cx.newPage(), tag = vp.join('x') + ' '; p.on('pageerror', e => ok(0, tag + url.slice(0, 40) + ' 程式錯誤 ' + e.message + ' ' + (e.stack || '').split('\n')[1])); p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) ok(0, '讀不到 ' + r.url().replace(sv.url, '')); }); await p.route('**/*', r => /firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
@@ -64,6 +64,8 @@ if (!['how', 'big', 'play', 'long', 'pad', 'flow', 'try'].some(on)) done(); else
     if (on('play')) await run('play', BV[i], 'big.html' + Q + 'how=0&st=1,6,9,12,3&sp=2.2&n=' + [27, 28, 30, 12][i], async (p, tag) => {
       for (let k = 1; k <= 5; k++) { ok(await until(p, 'gb', 'R.core.place===' + k + '&&(R.mode==="fight"||R.mode==="boss")', 80) >= 0, tag + '沒有走到第 ' + k + ' 個地方'); (await p.evaluate(h => { gb(1.2); return new Function('return (' + h + ')')()(); }, HUD.toString())).forEach(x => ok(0, tag + '第 ' + k + ' 個地方：' + x)); }
       ok(await until(p, 'gb', 'R.mode==="win"', 120) >= 0, tag + '巨龍一直打不倒'); ok(await until(p, 'gb', '!!document.querySelector(".rd .res")', 16) >= 0, tag + '沒有勝利頁'); await p.waitForTimeout(600); const r = await p.evaluate(() => { gb(.8); const o = [], d = document.querySelector('.rd .res'), T = [...d.querySelectorAll('.rh .lt,.rl2,.rr,.rr>div,.du,button,.big2 b,.cl div')].filter(vis); T.forEach(x => { if (!inV(box(x))) o.push((x.getAttribute('class') || x.tagName) + ' 超出畫面 ' + box(x).map(Math.round)); if (x.scrollWidth > x.clientWidth + 2 && x.clientWidth) o.push((x.className || x.tagName) + '「' + x.textContent.slice(0, 10) + '」放不下'); }); const pb = box(d.querySelector('.rl2')), t = box(d.querySelector('.big2 b')); if (t[2] > pb[2] - 2) o.push('時間超出框框'); if (d.querySelectorAll('.rr>div').length !== 10) o.push('前 10 名少了人'); const S = R.core.rank(); if (d.querySelector('.rr .bdg').textContent.trim() !== String(S[0].s)) o.push('第 1 名不對'); return [o, Math.round(R.secs), S[0].pt]; }); r[0].forEach(x => ok(0, tag + '勝利頁：' + x)); ok(r[1] > 20, tag + '全班的時間不對 ' + r[1]);
+      /* 成績頁：前 10 名旁邊有自己的勳章；有人升階 ➜ 多一行「⬆ 升階」 */
+      await p.evaluate(() => { R.rankIs(3, 4, 1); R.rankIs(5, 6, 1); gb(1); }); const up = await p.evaluate(() => { const o = [], d = document.querySelector('.rd .res'), u = d.querySelector('.upz'), I = [...d.querySelectorAll('.rr .rkM img')]; if (I.length < 10) o.push('前 10 名旁邊的勳章只有 ' + I.length + ' 個'); R.core.rank().slice(0, 10).forEach((q, j) => { const m = I[j], n = (R.RKS || {})[q.s] || 0; if (m && m.src.indexOf('/b' + n + '.webp') < 0) o.push(q.s + ' 號的勳章不對'); }); if (!u) return o.concat('沒有寫誰升階'); if (!inV(box(u))) o.push('「升階」那一行超出畫面 ' + box(u).map(Math.round)); if (u.scrollWidth > u.clientWidth + 2) o.push('「升階」那一行放不下'); if (!/雷霆|戰神/.test(u.textContent)) o.push('沒有寫升到哪一階'); [...d.querySelectorAll('.rr>div,button,.big2')].filter(vis).forEach(x => { if (hitR(box(u), box(x), 2)) o.push('「升階」和「' + x.textContent.slice(0, 8) + '」疊在一起'); if (!inV(box(x))) o.push('加了「升階」以後，「' + x.textContent.slice(0, 8) + '」超出畫面'); }); return o; }); up.forEach(x => ok(0, tag + '勝利頁：' + x)); N += 6;
       await p.evaluate(() => [...document.querySelectorAll('.rd .res button')].filter(b => /再玩/.test(b.textContent))[0].click()); ok(await until(p, 'gb', 'R.core.place===1&&R.mode==="fight"&&!document.querySelector(".rd .res")', 12) >= 0, tag + '再玩一次沒有用'); ok(await p.evaluate(() => R.core.rank().reduce((a, q) => a + q.pt, 0) < 3000), tag + '再玩一次，分數沒有歸零');
     });
     /* ===== 全班不可以卡住：很多場從頭玩到尾（學生答得很快、人數單雙都有）===== */
@@ -98,6 +100,12 @@ if (!['how', 'big', 'play', 'long', 'pad', 'flow', 'try'].some(on)) done(); else
       await p.tap('.pdr button'); ok(await p.evaluate(() => !!(D._cg && D._cg._end) || /答錯|聽/.test(D.ui.textContent)), tag + '沒有答錯的句子的頁面');
       await setS(p, { m: 'fight', p: 1, st: 1, k: 'solo', w: [], pt: 0, r: 2, hp: 1, ev: null }); ok(await until(p, 'gp', 'D.mode==="ask"&&D.plc===1', 12) >= 0, tag + '老師再玩一次，平板沒有跟著開始'); ok(await p.evaluate(() => D.stat.sen.length === 0 && !D.H.pr && !(D._cg) && D.pt === 0), tag + '再玩一次，上一場的東西還在'); await p.evaluate(() => gp(.5)); await ph(p, tag, '再玩一次');
     });
+    /* ===== 戰士位階（老師訊息 69、89）：打的時候不打斷；全班打贏以後，自己的平板才演升階典禮 ➜ 告訴大螢幕 ➜ 成績頁 ===== */
+    if (on('rank')) { const k = [1, 4, 6, 3][i], M = [0, 1000, 4000, 10000, 20000, 40000, 80000]; await run('rank', PV[i], 'pad.html' + Q + 's=7&g=' + (i % 2 ? 3 : 4) + '&pt0=' + (M[k] - 40), async (p, tag) => {
+      await p.evaluate(() => { W1.manual = 1; }); await setS(p, { m: 'fight', st: 6 }); ok(await until(p, 'gp', 'D.mode==="ask"', 8) >= 0, tag + '位階：沒有題目'); ok(await p.evaluate(k => D.rkI === k - 1 && LINK.rk && LINK.rk[0] === k - 1 && LINK.rk[1] === 0, k), tag + '位階：一開始沒有告訴大螢幕自己是第幾階'); await CER.pre(p, 'D', k);
+      await p.evaluate(() => { while (D.mode === 'ask') { const w = D.q.t[D.i][0]; D.tap(D.wc.filter(c => !c.off && c.w === w)[0]); } }); ok(await until(p, 'gp', 'D.mode==="win"', 30) >= 0, tag + '位階：沒有打倒怪獸'); ok(await until(p, 'gp', 'D.mode==="ask"', 9) >= 0 && await p.evaluate(k => !D._rk && D.rkI === k - 1, k), tag + '位階：打到一半就演典禮了');
+      await setS(p, { m: 'win', hp: 0, pt: 1000, rk: 4 }); ok(await until(p, 'gp', '!!(D._rk&&D._rk.fl)', 12) >= 0, tag + '位階：全班打贏以後沒有演典禮'); ok(await p.evaluate(() => !D.H.pr), tag + '位階：典禮和成績頁疊在一起'); await CER.cer(p, { v: 'D', i: k, tag, ok }); ok(await p.evaluate(k => LINK.rk[0] === k && LINK.rk[1] === 1, k), tag + '位階：升階沒有告訴大螢幕'); ok(await until(p, 'gp', '!!D.H.pr', 9) >= 0, tag + '位階：典禮以後沒有成績頁');
+    }); }
     /* ===== 老師試玩頁：左邊大螢幕、右邊平板 ===== */
     if (on('try')) await run('try', PV[i], 'index.html?man=1&q=2&dpr=.4&how=0&st=6,9', async (p, tag) => {
       const r = await p.evaluate(() => { const o = []; [...document.querySelectorAll('#go h1,#go li,#go button,#go p')].forEach(x => { if (!inV(box(x))) o.push('「' + x.textContent.slice(0, 12) + '」超出畫面'); }); return o; }); r.forEach(x => ok(0, tag + '開始頁：' + x)); await p.click('#go button');

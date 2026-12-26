@@ -1,12 +1,12 @@
 /* 打怪獸（個人）量測：node listen/2026-12-26_FT/_verify.js
-   VP=0～3（1024x768、820x1180、1180x820、1920x1080；沒寫 ＝ 全部）；ONLY=cover,how,fit,touch,moves,ults,name,power,rank,stages,bot,code（沒寫 ＝ 全部；name ＝ 大招名字的動畫和題目，power ＝ ⚡ 能量）；FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull 選一個對手（moves、ults、power 用）；G=3|4；SHOT=資料夾 ＝ 失敗的拍下來
+   VP=0～3（1024x768、820x1180、1180x820、1920x1080；沒寫 ＝ 全部）；ONLY=cover,how,fit,touch,moves,ults,ultseq,name,power,rank,stages,bot,code（沒寫 ＝ 全部；name ＝ 大招名字的動畫和題目，power ＝ ⚡ 能量）；FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull 選一個對手（moves、ults、power 用）；G=3|4；SHOT=資料夾 ＝ 失敗的拍下來
    🔒 老師的規則：想答案的時候畫面不震、招式不蓋字；第一次一定看怎麼玩；點錯扣 1 格血；沒有「遊戲結束」；錯的句子聽兩次才解鎖 */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..');
 let chromium; try { chromium = require('playwright').chromium; } catch (e) { chromium = require('/opt/node22/lib/node_modules/playwright').chromium; }
 const VPS = [[1024, 768], [820, 1180], [1180, 820], [1920, 1080]], only = (process.env.ONLY || '').split(',').filter(Boolean), on = k => !only.length || only.includes(k), vps = process.env.VP ? process.env.VP.split(',').map(Number) : [0, 1, 2, 3];
 let N = 0; const F = []; const ok = (c, m) => { N++; if (!c && !F.includes(m)) { F.push(m); console.log('✖ ' + m); } };
-const RULE = require('../../world1/tools/verify_rules.js');
-const T0 = Date.now(), JS = ['stage', 'duel', 'foes', 'super', 'moves', 'bout', 'gear', 'hero', 'rig', 'fx', 'pet', 'end', 'how', 'nm', 'power', 'play', 'ui', 'crowd', 'foe2d', 'beast', 'energy', 'rank', 'rankft', 'rules'], FOE = process.env.FOE || 'lord2';
+const RULE = require('../../world1/tools/verify_rules.js'), CER = require('../../world1/tools/verify_cer.js');
+const T0 = Date.now(), JS = ['stage', 'duel', 'foes', 'super', 'moves', 'bout', 'gear', 'hero', 'rig', 'fx', 'pet', 'end', 'how', 'nm', 'power', 'play', 'ui', 'crowd', 'foe2d', 'beast', 'energy', 'rank', 'rankft', 'rules', 'super2', 'robe', 'cape', 'rkgear', 'rkcer', 'ult3', 'tire'], FOE = process.env.FOE || 'lord2';
 
 (async () => {
   /* ===== 檔案：iOS 14 看得懂的寫法、語音都在 ===== */
@@ -22,7 +22,7 @@ const T0 = Date.now(), JS = ['stage', 'duel', 'foes', 'super', 'moves', 'bout', 
     Object.keys(NM).forEach(k => { ex(k + '.webp'); ['m_', 'f_', 'sm_', 'sf_'].forEach(a => ex('au/' + a + k + '.mp3')); NM[k].t.forEach(w => { ex('w/' + w[2] + '.webp'); ex('au/w_' + w[2] + '.mp3'); ex('au/v_' + w[2] + '.mp3'); }); });
     const w = {}; new Function('window', fs.readFileSync(R + '/world1/bank.js', 'utf8'))(w); const G = w.W1GY, must = { sword: '.x...', time: '...x', black: '...x.', hole: '...x', beam: '..x.', ice: '..x', lightning: '..xx.....', fire: '...x', claws: '...x.', fight: '..xx.', are: '..x', have: '...x', you: '.x.', where: '.x..x', kitchen: '..x....', turtle: '.....x' }; Object.keys(must).forEach(k => ok(G[k] === must[k], '灰色字母不對：' + k + ' ' + G[k])); ['sky', 'stop', 'star', 'stars', 'water', 'horses', 'dragon', 'golden', 'tiger', 'lion', 'bird', 'robot', 'super', 'laser', 'cannon', 'power', 'ball', 'is', 'am', 'he', 'she', 'happy', 'strong'].forEach(k => ok(!G[k], k + ' 沒有不發音的字母，卻標了灰色 ' + G[k]));
   }
-  if (!['cover', 'how', 'fit', 'touch', 'moves', 'ults', 'name', 'power', 'rank', 'stages', 'bot'].some(on)) return done();
+  if (!['cover', 'how', 'fit', 'touch', 'moves', 'ults', 'ultseq', 'name', 'power', 'rank', 'stages', 'bot'].some(on)) return done();
   const sv = await require(R + '/tools/serve.js').serve(), br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   async function open(vp, qs, fresh) {
     const cx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, deviceScaleFactor: 1, hasTouch: true }), p = await cx.newPage(), tag = vp.join('x') + ' '; p.tag = tag; p.on('pageerror', e => ok(0, tag + '程式錯誤 ' + e.message + ' ' + (e.stack || '').split('\n')[1])); p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) ok(0, '讀不到 ' + r.url().replace(sv.url, '')); }); await p.route('**/*', r => /firebase|script\.google/.test(r.request().url()) ? r.abort() : r.continue());
@@ -30,7 +30,7 @@ const T0 = Date.now(), JS = ['stage', 'duel', 'foes', 'super', 'moves', 'bout', 
       /* 名字題：自己點對（holdNm ＝ 1 就停在那裡）*/
       window.nmDo = () => { const q = W1._nm; if (!q) return; if (q.kind === 'show') return q.out(); const w = q.need(), c = q.cards.filter(c => !c.off && c.w === w)[0]; if (c) q.tap(c); };
       /* 量測用：走 s 秒（或走到 f 成立），每一格都檢查規則 */
-      window.go = (s, f) => { const n = Math.round(s * 60); let i = 0; for (; i < n; i++) { if (f && f()) return i / 60; if (W1._nm && !window.holdNm && !D._how) nmDo(); D.step(1 / 60); if (window.rule) window.rule(); } return f ? (f() ? s : -1) : s; };
+      window.go = (s, f) => { const n = Math.round(s * 60); let i = 0; for (; i < n; i++) { if (f && f()) return i / 60; if (W1._nm && !window.holdNm && !D._how) nmDo(); if (D._rk && D._rk.fl && !window.holdCer) { D._rk.skip(D._rk.end + 1.2); D._rk.out(); } /* 升階典禮：平常直接演完；要量 ➜ holdCer ＝ 1 */ D.step(1 / 60); if (window.rule) window.rule(); } return f ? (f() ? s : -1) : s; };
       window.box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }; window.hitR = (a, b, m) => a[0] < b[2] - m && a[2] > b[0] + m && a[1] < b[3] - m && a[3] > b[1] + m;
       window.inV = r => r[0] >= -1 && r[1] >= -1 && r[2] <= innerWidth + 1 && r[3] <= innerHeight + 1;
       window.right = () => { const w = D.q.t[D.i][0]; return D.wc.filter(c => !c.off && c.w === w)[0]; };
@@ -84,7 +84,7 @@ const T0 = Date.now(), JS = ['stage', 'duel', 'foes', 'super', 'moves', 'bout', 
       if (process.env.SHOW) console.log('  最多畫', await p.evaluate(() => window.mxs), '次');
     });
     if (on('ults')) await run('ults', vp, 'go=1&g=4&foe=' + FOE, async p => {
-      await until(p, 'D.mode==="ask"', 8); for (const k of ['sword', 'clock', 'beam', 'horse', 'comet', 'hole']) { const r = await p.evaluate(k => { const o = []; D.o.ult = k; let mxc = 0, mxt = 0, i = 0; while (D.mode === 'ask') D.tap(right()); for (; i < 60 * 45 && D.mode !== 'win'; i++) { if (W1._nm) nmDo(); D.step(1 / 60); if (i % 24 === 0) { D.e.render(); mxc = Math.max(mxc, D.e.R.info.render.calls); mxt = Math.max(mxt, D.e.R.info.render.triangles); } } if (D.mode !== 'win') o.push('沒有打倒怪獸'); if (mxc > 150) o.push('一個畫面畫 ' + mxc + ' 次'); if (mxt > 480000) o.push('三角形 ' + mxt); go(.6); const fz = D.H.sq && D.H.sq.querySelector('.fz'); if (!fz || getComputedStyle(D.H.sq).opacity < .9) o.push('勝利的時候看不到整句'); return o; }, k); r.forEach(x => ok(0, tag + '大招 ' + k + '：' + x)); N += 4; ok(await until(p, 'D.mode==="ask"', 12) >= 0, tag + '大招 ' + k + '：沒有進下一回合'); ok(await p.evaluate(() => !(D.A.gone || D.B.gone || D.st.u.uDk.value > .05 || D.gyT)), tag + '大招 ' + k + '：下一回合畫面沒有恢復'); }
+      await until(p, 'D.mode==="ask"', 8); for (const k of await p.evaluate(() => Object.keys(W1.FULT))) { const r = await p.evaluate(k => { const o = []; D.o.ult = k; let mxc = 0, mxt = 0, i = 0; while (D.mode === 'ask') D.tap(right()); for (; i < 60 * 45 && D.mode !== 'win'; i++) { if (W1._nm) nmDo(); D.step(1 / 60); if (i % 24 === 0) { D.e.render(); mxc = Math.max(mxc, D.e.R.info.render.calls); mxt = Math.max(mxt, D.e.R.info.render.triangles); } } if (D.mode !== 'win') o.push('沒有打倒怪獸'); if (mxc > 150) o.push('一個畫面畫 ' + mxc + ' 次'); if (mxt > 480000) o.push('三角形 ' + mxt); go(.6); const fz = D.H.sq && D.H.sq.querySelector('.fz'); if (!fz || getComputedStyle(D.H.sq).opacity < .9) o.push('勝利的時候看不到整句'); return o; }, k); r.forEach(x => ok(0, tag + '大招 ' + k + '：' + x)); N += 4; ok(await until(p, 'D.mode==="ask"', 12) >= 0, tag + '大招 ' + k + '：沒有進下一回合'); ok(await p.evaluate(() => !(D.A.gone || D.B.gone || D.st.u.uDk.value > .05 || D.gyT)), tag + '大招 ' + k + '：下一回合畫面沒有恢復'); }
     });
     /* ===== 大招的名字：秒懂動畫、四種題目 ===== */
     if (on('name')) await run('name', vp, 'go=1&g=4&foe=' + FOE, async p => {
@@ -129,19 +129,23 @@ const T0 = Date.now(), JS = ['stage', 'duel', 'foes', 'super', 'moves', 'bout', 
       await p.evaluate(() => { D.tap(right()); go(4, () => !D.busy && !D.que.length); }); s = await S(); ok(s.en > 0 && s.en <= 30, tag + '答對一個字，⚡ 應該有 30 以內 ' + s.en); const e0 = s.en; await p.evaluate(() => go(3)); s = await S(); ok(Math.abs(e0 - s.en - 3) < .4, tag + '想答案 3 秒，⚡ 應該少 3，少了 ' + (e0 - s.en).toFixed(1));
       ok(await until(p, 'W1.rftState(D).st===1', 40) >= 0, tag + '⚡ 用完沒有跪下'); await p.evaluate(() => go(.4)); let r = await p.evaluate(() => { const o = []; if (!(D.gyT > .3)) o.push('沒有變灰'); if (D.hp !== 5) o.push('還沒打過來就扣血'); const k0 = W1.rftState(D).k; go(6); const k1 = W1.rftState(D).k; if (!(k1 > k0 + .2)) o.push('紅光沒有慢慢變大 ' + k0 + ' ' + k1); return o; }); r.forEach(x => ok(0, tag + '⚡ 用完：' + x));
       const w = await until(p, 'D.hp===4', 9); ok(w >= 0 && w < 7.5, tag + '⚡ 用完 12 秒，怪獸沒有打過來 ' + w); ok(await until(p, 'D.mode==="ask"&&!D.busy', 8) >= 0, tag + '被打以後卡住'); await p.evaluate(() => { D.tap(right()); go(1); }); s = await S(); ok(s.st === 0 && s.en > 0 && await p.evaluate(() => D.gyT < .1), tag + '答對以後沒有站起來 ' + JSON.stringify(s));
-      /* 升階：一隻打完才升 ➜ 名字、勳章都在畫面裡 ➜ 接下一隻；解鎖的東西穿在身上 */
-      for (const [pt, k] of [[100, 1], [400, 3], [1000, 6]]) {
-        /* 整句點完，把 ⚡ 調到剛好這一階 */
-        await p.evaluate(() => { D.o.ult = 'sword'; localStorage.w1_nms = '{"sword":1}'; D.en = D.enV = 20; D.pt = D.ptV = 0; }); for (let i = 0; i < 90; i++) { const st = await p.evaluate(v => { const last = D.mode === 'ask' && D.i === D.n - 1; if (D.mode === 'ask' && !D.busy && right()) D.tap(right()); if (last || D.mode === 'ko' || D.mode === 'ult' || D.mode === 'name') D.pt = D.ptV = v - D.rk0; go(.3, () => D.mode === 'rk'); return D.mode; }, pt); if (st === 'rk') break; await p.waitForTimeout(8); }
-        ok(await until(p, 'D.mode==="rk"', 12) >= 0, tag + 'pt ' + pt + ' 打倒怪獸以後沒有升階'); await p.evaluate(() => go(1.4)); await p.waitForTimeout(500);
-        r = await p.evaluate(k => { const o = [], u = D._rkU; if (D.rkI !== k) o.push('應該升到第 ' + k + ' 階，現在 ' + D.rkI); if (!u) return o.concat('沒有升階的畫面'); u.querySelectorAll('img').forEach(m => { const b = box(m); if (b[2] - b[0] > 4 && !inV(b)) o.push('升階的圖超出畫面 ' + b.map(Math.round)); if (m.complete && !m.naturalWidth) o.push('圖讀不到 ' + m.src); }); if (D.H.sq) o.push('升階的時候句子還在'); return o; }, k); r.forEach(x => ok(0, tag + '升到第 ' + k + ' 階：' + x));
-        ok(await until(p, 'D.mode==="ask"&&!D.busy', 14) >= 0, tag + '升階以後卡住'); s = await S(); ok(k < 3 || !!s.fk, tag + '第 ' + k + ' 階沒有翅膀'); ok(!(await p.evaluate(() => !!D._rkU && !!D._rkU.parentNode)), tag + '升階的畫面沒有收起來');
+      /* 升階（老師訊息 89）：一隻打完才演典禮，不打斷作答；演完穿著新裝備接下一隻。從前一階開始，把 ⚡ 調到剛好過關 */
+      await CER.life(p, { v: 'D', tag, ok }); await p.evaluate(() => { window.holdCer = 1; }); const KS = i % 2 ? [1, 3, 5] : [2, 4, 6];
+      for (const k of KS) {
+        await CER.pre(p, 'D', k); await p.evaluate(k => { D.o.ult = 'sword'; localStorage.w1_nms = '{"sword":1}'; D.o.pt0 = W1.RK.L[k - 1].m; D.rk0 = 0; W1.rkNew(D); D.en = D.enV = 20; D.pt = D.ptV = 0; }, k); ok(await p.evaluate(k => D.rkI === k - 1, k), tag + '沒有從第 ' + (k - 1) + ' 階開始');
+        for (let i = 0; i < 90; i++) { const st = await p.evaluate(k => { const last = D.mode === 'ask' && D.i === D.n - 1; if (D.mode === 'ask' && !D.busy && right()) D.tap(right()); if (last || D.mode === 'ko' || D.mode === 'ult' || D.mode === 'name') D.pt = D.ptV = W1.RK.L[k].m - D.rk0 + 25; go(.3, () => D.mode === 'rk'); return D.mode; }, k); if (st === 'rk') break; await p.waitForTimeout(8); }
+        ok(await until(p, 'D.mode==="rk"', 12) >= 0, tag + '第 ' + k + ' 階：打倒怪獸以後沒有升階'); ok(await p.evaluate(() => !D.H.sq), tag + '演典禮的時候句子還在'); await CER.cer(p, { v: 'D', i: k, tag, ok });
+        ok(await until(p, 'D.mode==="ask"&&!D.busy', 14) >= 0, tag + '第 ' + k + ' 階：典禮以後卡住'); r = await p.evaluate(k => { const h = D.A.b.h, G = W1.RG[k], o = []; go(1); if (h.wk !== G.wk) o.push('拿的武器是 ' + h.wk); if ((h.fk || null) !== (G.fw || null)) o.push('翅膀是 ' + h.fk); return o; }, k); r.forEach(x => ok(0, tag + '第 ' + k + ' 階：' + x));
       }
-      /* 能力分析頁：暫停也打得開；四種螢幕字都放得下 */
-      const RP = await p.evaluate(async () => { const o = []; let done = 0; const me = W1.RK.open(D, { done: () => { done = 1; } }); if (!D._rk) return ['打不開']; for (let i = 0; i < 240; i++) D._rk.up(1 / 60); await new Promise(r => setTimeout(r, 700)); const R = D._rk.d; if (!R) return ['找不到位階頁']; [...R.querySelectorAll('button,h2,b,span,p')].forEach(e => { const s = getComputedStyle(e), b = box(e); if (s.visibility === 'hidden' || +s.opacity < .1 || b[2] - b[0] < 2 || !e.textContent.trim()) return; if (!inV(b)) o.push('「' + e.textContent.slice(0, 10) + '」超出畫面 ' + b.map(Math.round)); if (e.children.length === 0 && parseFloat(s.fontSize) < 16) o.push('「' + e.textContent.slice(0, 10) + '」字太小 ' + s.fontSize); }); return [...new Set(o)]; }); RP.forEach(x => ok(0, tag + '位階頁：' + x)); N += 6;
-      await p.evaluate(() => { const R = D._rk && D._rk.d, b = R && [...R.querySelectorAll('button')].pop(); if (b) b.click(); go(.3); }); ok(await p.evaluate(() => !D._rk), tag + '位階頁關不掉');
-      /* 再打一局 ➜ 位階留著；回首頁 ➜ 從頭開始 */
-      await p.evaluate(() => { D.rkKeep = 1; D.play(); }); await until(p, 'D.mode==="ask"', 8); s = await S(); ok(s.rk === 6 && s.tot >= 1000, tag + '再打一局，位階沒有留著 ' + JSON.stringify(s)); await p.evaluate(() => { D.coverOK = 0; D.home(); }); await until(p, 'D.coverOK===1', 8); await p.tap('.fdm .go'); await until(p, 'D.mode==="ask"', 8); s = await S(); ok(s.rk === 0 && s.tot === 0, tag + '回首頁以後，位階沒有從頭開始 ' + JSON.stringify(s));
+      /* 位階頁 */
+      await p.evaluate(() => W1.RK.open(D, {})); await CER.page(p, { v: 'D', tag, ok }); await p.evaluate(() => { D._rk.d.querySelector('.gb').click(); go(.3); }); ok(await p.evaluate(() => !D._rk), tag + '位階頁關不掉'); if (i === 2) await CER.gear(p, { v: 'D', tag, ok });
+      /* 再打一局 ➜ 位階留著 */
+      const k9 = KS[KS.length - 1]; await p.evaluate(() => { D.o.pt0 = 0; D.rkKeep = 1; D.play(); }); await until(p, 'D.mode==="ask"', 8); s = await S(); ok(s.rk === k9, tag + '再打一局，位階沒有留著 ' + JSON.stringify(s));
+    });
+    /* ===== 每一階連放 6 次大招：第 1、3、5 次 ＝ 自己專屬的，第 2、4、6 次 ＝ 以前學會的（老師訊息 89）===== */
+    if (on('ultseq') && i % 2 === 0) for (const k of [0, 1, 2, 3, 4, 5, 6].filter(k => k % 2 === i / 2 % 2)) await run('ultseq ' + k, vp, 'go=1&g=4&foe=wolf&rk=1&max=9&pt0=' + [0, 1500, 5000, 12000, 25000, 50000, 90000][k], async p => {
+      const r = await p.evaluate(async () => { const K = [], wait = ms => new Promise(r => setTimeout(r, ms)); let g = 0; D.nameQ = function (k, cb) { K.push(k); cb(); }; while (K.length < 6 && g++ < 3000) { for (let i = 0; i < 12; i++) D.step(1 / 60); if (g % 6 === 0) await wait(2); if (D.mode === 'ask' && !D.busy && !D.que.length && D.q) { if (D.i === 0) D.en = D.enV = 100; const c = right(); if (c) D.tap(c); } } return { K, rk: D.rkI, sk: W1.RG[D.rkI].sk, uv: K.map(k => W1.UV[k]) }; });
+      ok(r.rk === k && r.K.length === 6 && r.K.every((x, j) => j % 2 ? r.uv[j] <= r.rk && x !== r.sk : x === r.sk), tag + '第 ' + k + ' 階的大招順序 ' + JSON.stringify(r)); N += 5;
     });
     if (on('stages')) await run('stages', vp, 'go=1&g=3', async p => { for (let s = 1; s <= 16; s++) { const r = await p.evaluate(async s => { await new Promise((ok, no) => { D.st.pre(s, ok); setTimeout(ok, 15000); }); if (!(D.st.TX[s] && D.st.TX[s].ok)) return ['讀不到']; D.st.show(s); D.camSnap(); D.step(1 / 60); D.e.render(); return D.e.R.info.render.calls > 60 ? ['站著就畫 ' + D.e.R.info.render.calls + ' 次'] : []; }, s); r.forEach(x => ok(0, tag + '擂台 ' + s + '：' + x)); N += 2; } ok(await p.evaluate(() => !(E3.fail || 0)), tag + '有圖讀不到'); });
     /* ===== 從頭玩到結束：結束頁每一句聽兩次才解鎖 ===== */

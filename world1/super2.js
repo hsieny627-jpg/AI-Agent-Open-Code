@@ -18,7 +18,7 @@
   function pet(D, k) { var S = D.sp5 = D.sp5 || {}; if (!S[k]) S[k] = k === 'dragon' ? new W.LongDragon(D.e) : new W.Spirit(D.e, k); return S[k]; }
   function off(D) { var S = D.sp5; if (!S) return; if (S.dragon) S.dragon.o.visible = false; if (S.lion) S.lion.off(); if (S.tiger) S.tiger.off(); D.tk5 = null; }
   /* 自己的每一格（跟 D.tick 分開，不會互相蓋掉）*/
-  var ST = P.step; P.step = function (dt0) { ST.call(this, dt0); var D = this; if (D.tk5) D.tk5(D.dt); };
+  var ST = P.step; P.step = function (dt0) { ST.call(this, dt0); var D = this; if (D.tk5) D.tk5(D.dt); if (D.fly1 && D.fly1.length) D.fly1 = D.fly1.filter(function (f) { return f(D.dt); }); };   /* fly1 ＝ 立著的魔法陣（W.mc）*/
   var FR = P.fresh; P.fresh = function () { off(this); this.nmOff(); return FR.apply(this, arguments); };
   /* 先下載（名字題的時候叫）*/
   W.fult2Pre = function (k) { var H = '../../world1/h/', n = { flion: ['ultl', 'mcir'], ltiger: ['ultt', 'mcir'], dragon: ['ultd'] }[k]; if (n) n.forEach(function (x) { E3.tex(H + x, 0); }); };

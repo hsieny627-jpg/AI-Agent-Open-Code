@@ -133,7 +133,7 @@
 
   /* ===== 夥伴 ===== x z 站在哪裡、ry 面向、s 大小、up 多高 */
   function Pet(D, k, o) {
-    var me = this, K = W.PETS[k], G = me.G = new T.Group(), I = new T.Group(); me.k = k; me.o = o; me.t = rnd(0, 9); me.f = 0; me.a = 0; me.run = o.run || 0; me.sc = { k: 0 }; me.A = W.R2.cre({ e: D.e }, k, K.em * (o.em || .9), function (m) { me.m = m; m.traverse(function (x) { x.castShadow = false; x.layers.enable(LY); }); }); me.A.scale.setScalar(K.s * (o.s || 1)); I.add(me.A); G.add(I); D.e.S.add(G); G.position.set(o.x, (o.y || 0) + (K.up ? .55 : 0), o.z); G.rotation.y = o.ry || 0; G.visible = false; me.I = I;
+    var me = this, K = W.PETS[k], G = me.G = new T.Group(), I = new T.Group(); me.k = k; me.o = o; me.t = rnd(0, 9); me.f = 0; me.a = 0; me.run = o.run || 0; me.sc = { k: 0 }; me.A = W.R2.cre({ e: D.e }, k, K.em * (o.em || .9), function (m) { me.m = m; m.traverse(function (x) { x.castShadow = false; if (!(x.material && x.material.defines && x.material.defines.OUTL)) x.layers.enable(LY); else if (o.nol) x.visible = false; }); }); me.A.scale.setScalar(K.s * (o.s || 1)); I.add(me.A); G.add(I); D.e.S.add(G); G.position.set(o.x, (o.y || 0) + (K.up ? .55 : 0), o.z); G.rotation.y = o.ry || 0; G.visible = false; me.I = I;
     me.up = function (dt) { var s = me.sc.k; me.t += dt; me.a += dt * 8; me.f += dt * (K.up ? 6.4 : 4.6); G.visible = s > .01 && !!me.m && !me.hide; if (!G.visible) return; G.scale.setScalar(Math.max(.01, s)); if (k === 'phx') { W.flap(me.m.bn, me.f, .75, me.t); I.rotation.z = o.tilt === undefined ? -.40 : o.tilt; } else { W.gallop(me.m.bn, me.a, me.f, me.run, me.t, 0); if (W.petFold && !me.run) W.petFold(me.m.bn, o.fold === undefined ? .55 : o.fold, me.a, me.t); if (me.bow && me.m.bn.neck1) { me.m.bn.neck1.rotation.z -= .42 * me.bow; me.m.bn.head.rotation.z -= .20 * me.bow; } } };
     me.kill = function () { D.e.S.remove(G); };
   }
@@ -186,6 +186,7 @@
     function vo(k) { var c = e.cam[0]; if (k) c.setViewOffset(1000, 1000, 0, k * 500, 1000, 1000); else if (c.view && c.view.enabled) c.clearViewOffset(); }
     function camUp() {
       var pt = e.W / e.H < 1, a = cv('a') * R, d = cv('d') * (pt ? cs.a.pd || 1.42 : 1), f = cv('f'), y = cv('y'), l = cv('l'), hh = d * Math.tan(f * R / 2), s = (pt ? cs.b.ps === undefined ? 0 : cs.b.ps : cv('s')) * hh * e.W / e.H, v = pt ? 0 : cv('v') * hh, cx = me.hx * (cs.a.fo === undefined ? 1 : cs.a.fo), cz = me.hz, rx = cos(a), rz = -sin(a);
+      if (me.cd) { e.look(me.cd[0], me.cd[1], me.cd[2], 1); light(a); fl.u.uL.value = W.kd; fl.mg.uniforms.uL.value = W.kd; e.camUp(.0001, 0); vo(0); fl.up(e.cam[0]); return; }   /* 拍戰士卡：鏡頭自己給 */
       if (pt) { y = l + (y - l) * 1.2 + (cs.b.pv ? .75 : 0); } e.look([cx + sin(a) * d + rx * s, y - v, cz + cos(a) * d + rz * s], [cx + rx * s, l - v, cz + rz * s], f, 1); light(a); fl.u.uL.value = W.kd; fl.mg.uniforms.uL.value = W.kd; e.camUp(.0001, 0); vo(pt ? cs.b.pv || 0 : 0); fl.up(e.cam[0]);
       var b = sky.b; b.x0 = cs.a.bx; b.y0 = cs.a.by; b.x = cv('bx') + (pt ? 0 : 0); b.y = cv('by'); b.z = cv('bz'); b.bl = cv('bl'); sky.up();
     }
@@ -212,7 +213,7 @@
     function wave(sec) { tw(0, sec || 1.5, function (k) { fl.u.uP.value = k; }, function (x) { return x; }); }
     function glow(n, y, c, sp) { e.glows({ x: me.hx, y: me.hy + y, z: me.hz + .2 }, e.q > 1 ? n : Math.round(n / 2), sp || 2.2, c || L[i].c, .22, 1.3); }
     function mist(sec) { tw(0, sec, function (k) { sky.u.uG.value.w = sin(k * PI) * .16; }, function (x) { return x; }); sky.u.uGc.value.copy(lin(L[i].c)); }
-    function pet(k, o3, sec) { if (!W.R2 || !W.R2.cre || !W.PETS) return null; var p = new Pet(D, k, o3); me.X.push(p); PT.push(p); tw(0, sec || .9, function (x) { p.sc.k = eo(x); }); return p; }
+    function pet(k, o3, sec) { if (!W.R2 || !W.R2.cre || !W.PETS) return null; o3.nol = i === 6;   /* 戰神典禮四隻一起來 ➜ 不畫描邊，舊平板才跑得動 */ var p = new Pet(D, k, o3); me.X.push(p); PT.push(p); tw(0, sec || .9, function (x) { p.sc.k = eo(x); }); return p; }
 
     /* 武器指向哪裡（最後的樣子）：[右手的 {u 刀尖方向, f 刀面朝哪裡, of 手握在刀身的哪裡（公尺）}, 左手的]；慢慢轉過去 */
     var PT = [], AM = null, SF = null, a1 = new T.Quaternion(), a2 = new T.Quaternion(), a3 = V(), a4 = V(), ax = V(), ay = V(), az = V(), aM = new T.Matrix4(), YV = V(0, 1, 0);
