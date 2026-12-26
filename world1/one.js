@@ -115,7 +115,7 @@
       var z = g.sky, s = g.cur, c, w; t += dt; r.up(dt); if (fin || !z) return;
       if (st === 0) { if (z.ph === 'f' && t > .9) { st = 1; t = 0; if (O.h !== O.w) cap(1, O.h); } }
       else if (st === 1) { if (s && z.ph === 'q' && g.words.length && g.words.every(function (x) { return g.t > x.t0 + .4; })) { st = 2; t = 0; pt = 0; s0 = s; if (hunt) cap(2, '<b>聽英文</b>，點對的窗戶！'); else { cap(2, '先看<b>上面的中文</b>'); c = g.H.sq && g.H.sq.L && g.H.sq.L[0].lastChild; w = null; r.go(function () { return w || (w = c ? mid(c, 1.12) : [g.e.W / 2, g.e.H * .2]); }, .5); } } }
-      else if (st === 2) { if (hunt) { if (t > 1.5) { st = 3; t = 0; } } else { if (t > .55 && !pt) { pt = 1; r.tap(); g.blink(); } if (t > 1.05 && pt === 1) { pt = 2; r.tap(); } if (t > 1.5) { st = 3; t = 0; cap(3, '<b>照順序</b>點，快 ＝ ' + BO + ' 多！'); } } }
+      else if (st === 2) { if (hunt) { if (t > 1.5) { st = 3; t = 0; } } else { if (t > .55 && !pt) { pt = 1; r.tap(); g.blink(); } if (t > 1.05 && pt === 1) { pt = 2; r.tap(); } if (t > 1.5) { st = 3; t = 0; cap(3, '<b>正確 ＋ 快</b> ＝ ' + BO + ' 多！'); } } }
       else if (st === 3) {
         if (s0.done) { st = 4; t = 0; r.off(); return; }
         if (!wd && g.p.st === 'play') { wd = g.words.filter(function (x) { return x.on === 1 && g.good(x); })[0]; if (!wd) return; w = wd; c = Math.min(16, g.e.H * .02); r.go(function () { if (w.win) { var a = g.e.scr(W.bend(V(w.win.x, w.win.y, -.3)), 0); return [a.x, a.y]; } return [w.sx, w.sy + c]; }, .5); wt = t; }
@@ -123,7 +123,7 @@
       } else if (st === 4) { if (s0.o1 && t > .5) end(); }
     }
     function end() {
-      fin = 1; LS('o_' + q.m, '1'); R.classList.add('nd'); R.n = 0; W.mute = 1; g.ui.classList.add('o1c'); q.au = null; S = el(g.ui, 'w1m hwe o1e', '<h2>換你了！</h2><div class="rl"><div>' + I.ok + '<span>點得快 ＝ ' + BO + ' 多，滿了<b>放大招</b></span></div><div>' + I.no + '<span>點錯 ＝ 掉進<b>地宮</b>，再排一次</span></div><div><i class="mo">' + MON + '</i><span>過 ' + q.nr + ' 關 ➜ <b>打大怪獸</b></span></div></div><button class="go">▶ 開始</button><button class="pk">再看一次</button>');
+      fin = 1; LS('o_' + q.m, '1'); R.classList.add('nd'); R.n = 0; W.mute = 1; g.ui.classList.add('o1c'); q.au = null; S = el(g.ui, 'w1m hwe o1e', '<h2>換你了！</h2><div class="rl"><div>' + I.ok + '<span><b>正確 ＋ 快</b> ＝ ' + BO + ' 多，滿 100 <b>放大招</b></span></div><div>' + I.no + '<span>點錯 ＝ 掉進<b>地宮</b>，再排一次</span></div><div><i class="mo">' + MON + '</i><span>過 ' + q.nr + ' 關 ➜ <b>打大怪獸</b></span></div></div><button class="go">▶ 開始</button><button class="pk">再看一次</button>');
       S.addEventListener('pointerdown', function (e) { e.stopPropagation(); W.unlock(); }); S.querySelector('.go').onclick = out; S.querySelector('.pk').onclick = function () { g.hold = 0; g.last = 0; go(); }; if (hunt) { W.hush(); g.hold = 1; }
     }
     function out() { g.hold = 0; g.last = 0; g.rate = 1; if (S) S.parentNode.removeChild(S); S = null; if (R.parentNode) R.parentNode.removeChild(R); g._how = null; g.onTick = null; g.demoQ = null; q.dm = 0; W.hush(); start(g); }
@@ -187,7 +187,7 @@
   };
 
   /* ===== 贏了 ===== */
-  function win(g) { var q = g.one, a = LS('seen'), t = g.tell; q.win = 1; g.run = 0; g.over = 1; prog(g); g.tell = NO; g.clear(); if (t === P.tell || t === undefined) delete g.tell; else g.tell = t; if (g.hasOwnProperty('tell') && g.tell === NO) delete g.tell; if (a !== '1') LS('seen', null); N.big(g, 'YOU WIN!', { sec: 1.7, y: g.e.W < g.e.H ? '30%' : '28%' }); }
+  function win(g) { var q = g.one, a = LS('seen'), t = g.tell; q.win = 1; g.run = 0; g.over = 1; prog(g); g.plates.forEach(function (a) { a.sw = 0; if (a.sg) a.sg.visible = false; });   /* 橋上的英文字先收起來，才不會跟 YOU WIN! 疊在一起 */ g.tell = NO; g.clear(); if (t === P.tell || t === undefined) delete g.tell; else g.tell = t; if (g.hasOwnProperty('tell') && g.tell === NO) delete g.tell; if (a !== '1') LS('seen', null); N.big(g, 'YOU WIN!', { sec: 1.7, y: g.e.W < g.e.H ? '30%' : '28%' }); }
   var CT0 = W.cert; W.cert = function (g) { var r = CT0(g), d; if (g.one && g._end) { g._end.classList.add('o1f'); d = g._end.querySelector('.ft .pk'); if (d) d.textContent = '其他遊戲'; g.out = function (again) { if (again) start(g); else quit(g); }; } return r; };
   /* 左上角：①②③ 大怪獸 */
   function prog(g) {

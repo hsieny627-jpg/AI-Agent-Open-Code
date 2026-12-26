@@ -86,7 +86,7 @@
   var ST0 = P.station, FU0 = P.full, TK0 = P.take, BD0 = P.bad, EN0 = P.enter, MV0 = P.move, SP0 = P.step;
   P.station = function (s) {
     var g = this; if (!s.bk) return ST0.call(g, s); s.on = 1; g.cur = s; s.q = null; s.i = 0; s.t0 = g.t + 99; g.relaxRun && g.relaxRun(); var b = s.bs = g.bs = new W.Beast(g, s.bk, s), a = b.K.at(g, s); b.G.position.set(a[0], a[1], a[2]); g.p.vx = Math.min(g.p.vx, 3); g.tw(g.cam, 'D', s.D, 1.0); g.tw(g.cam, 'up', s.up || 0, 1.0); g.storm(b.K.st || 1, 1.1); g.tip(''); g.H.nv.classList.remove('on'); g.duel = s.gap[0] - (g.e.W / g.e.H < 1 ? 3.6 : 4.7);
-    if (!b.K.pup) W.prop(s.bk, function () { }); var w = 0, go = function () { if (g.cur !== s) return; var d = g._ww; if (d && d.parentNode && / wn\b|^wn\b/.test(d.className) && (w += .1) < 1.6) return g.after(.1, go); /* 大招的英文名字還在畫面上 ➜ 等它走了才出題，不蓋字 */ g.duel = 0; ST0.call(g, s); g.boss(b, s.q.t.length); }; b.enter(go);
+    if (!b.K.pup) W.prop(s.bk, function () { }); var tS = g.t, sn = 0, go = function () { if (g.cur !== s) return; var d = g._ww, on = d && d.parentNode && /^wn/.test(d.className); if (on) sn = 1; if ((on || (/^(mech|cannon|pet)$/.test(s.bw || '') && g.hero.rig && !sn && g.t - tS < 1.5)) && g.t - tS < 3.6) return g.after(.08, go); /* 夥伴、機甲、星砲的英文名字還沒走 ➜ 等它走了才出題，字才不會疊在一起 */ g.duel = 0; ST0.call(g, s); g.boss(b, s.q.t.length); }; b.enter(go);
   };
   /* 點對一個字：砍過去的刀光飛到怪獸身上 */
   P.take = function (q) { var g = this, s = g.cur, b = s && s.bs, x = q.x, y = q.y, n; if (!b || b.st === 'off') return TK0.call(g, q); n = s.i; s.fin = n + 1 >= s.q.t.length; TK0.call(g, q); if (!s.fin) g.wave(x, y, b, function () { b.hit(); g.bossUp(n + 1); }); };
