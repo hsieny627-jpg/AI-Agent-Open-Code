@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, rnd = U.rnd, TAU = U.TAU, el = W.el, EN = W.EN, P = W.Game.prototype;
-  var UK = { dragon: 'dragon', phx: 'icebird', tiger: 'ltiger', lion: 'flion', wave: 'horse' }, PK = { tig: 'claws', gdr: 'dpower', kir: 'light', phx: 'fireball' }, ALL = ['dragon', 'icebird', 'ltiger', 'flion', 'horse', 'claws', 'dpower', 'light', 'fireball', 'cannon', 'laser', 'robot'];
+  var UK = { dragon: 'dragon', phx: 'icebird', tiger: 'ltiger', lion: 'flion', wave: 'horse', fire: 'fireball', claw: 'claws', comet: 'comet', sword: 'sword' }, PK = { tig: 'claws', gdr: 'dpower', kir: 'light', phx: 'fireball' }, ALL = ['dragon', 'icebird', 'ltiger', 'flion', 'horse', 'claws', 'dpower', 'light', 'fireball', 'comet', 'sword', 'cannon', 'laser', 'robot'];
   /* 以前的中文 ➜ 大招代號 */
   var OLD = { '黃金光龍！': 'dragon', '冰晶鳳凰！': 'icebird', '雷電猛虎！': 'ltiger', '火焰獅子！': 'flion', '奔馬巨浪！': 'horse', '星光三連斬！': 'claws', '星河吐息！': 'dpower', '萬雷齊發！': 'light', '烈焰流星！': 'fireball', '星砲，全力發射！': 'cannon', '星砲 出動！': 'cannon', '光槍，全力發射！': 'laser', '變身！英雄機甲！': 'robot', '變身機甲！': 'robot', '英雄機甲！': 'robot' };
   var CSS = '.w1ui .en0{top:calc(19.8*var(--u))}.w1ui .en0 .ba{width:calc(11.4*var(--u))}.w1ui .en0 b{margin-left:calc(.7*var(--u))}.w1ui .en0 u{left:calc(3.6*var(--u));margin:0;font-size:max(20px,calc(2.7*var(--u)))}.w1ui:not(.nmq) .en0.po b{opacity:0}.w1ui .pw{top:calc(25.8*var(--u))}' +
@@ -33,21 +33,23 @@
 
   /* ===== ⚡ 能量 ===== */
   function fresh(g) { css(); if (W._nm) W._nm.kill(); g.ui.classList.remove('nmq'); g.nmA = 0; g.nmK = null; EN.zero(g); EN.clear(g); g.tT = g.rt = g.rt || 0; }
-  var BG = P.begin; P.begin = function () { var r = BG.apply(this, arguments); fresh(this); return r; };
+  var BG = P.begin; P.begin = function () { this.ulN = 0; var r = BG.apply(this, arguments); fresh(this); return r; };
   var EN0 = P.enter; P.enter = function (z) { var g = this; if (!g.lapGo && (g.H.en || W._nm)) fresh(g); return EN0.call(g, z); };
   var SL = P.slots; P.slots = function () { this.tT = (this.rt || 0) + .6; return SL.apply(this, arguments); };
   var TK = P.take; P.take = function (q) { var g = this, s = g.cur, n = s ? s.i : 0; if (s && s.q) { css(); EN.bar(g); EN.gain(g, q.el, Math.max(0, (g.rt || 0) - (g.tT || 0)), n ? 3 : 6, n ? 6 : 11); g.tT = g.rt || 0; } return TK.call(g, q); };
   var BD = P.bad; P.bad = function (q) { var g = this; if (live(g)) { EN.bar(g); EN.lose(g); g.tT = g.rt || 0; } return BD.call(g, q); };
 
   /* ===== 最後一擊 ===== */
+  /* 單數次 ＝ 這一階自己專屬的大招，雙數次 ＝ 這一階以前學會的抽一個（老師 12/27 訊息 89；每一階的大招 ＝ ult3.js 的 W.ULTO）*/
+  function pickU(g) { var s = g.cur, r = g.rkI, k = g.forceU || (s && s.uk), own = r === undefined ? null : W.ULTO[r], ok = W.ultOK(g); if (!k) k = own && !((g.ulN || 0) % 2) ? own : W.bag('ult', W.ULTS, function (x) { return ok(x) && x !== own; }); if (s) s.uk = k; return k; }
   /* 這一座橋會用哪一招：[大招代號, 一定有嗎（夥伴、機甲、星砲）, ult.js 的招式] */
   function which(g) {
     var s = g.cur, c = s && s.cn && s.cn.on && s.cn.m, k; if (g.mnt && g.mnt.boss && g.pet && g.pet.mt && !g.forceU) return [PK[g.pet.k], 1]; if (!g.forceU && c) return ['cannon', 1]; if (!g.forceU && W.gunOn && W.gunOn(g)) return [W.bag('nmr', ['laser', 'robot']), 1];
-    k = g.forceU || (s && s.uk) || W.bag('ult', W.ULTS, W.ultOK(g)); if (s) s.uk = k; return [UK[k], 0, k];
+    k = pickU(g); return [UK[k], 0, k];
   }
   var UL = P.ult; P.ult = function (b, f) {
     var g = this, q, fu = g.forceU, go; if (!live(g)) return UL.call(g, b, f); q = which(g); go = function () { g.lockT = 2; if (q[2]) g.forceU = q[2]; UL.call(g, b, f); g.forceU = fu; g.nmK = null; };
-    EN.bar(g); if (!q[1] && g.en < 100 && !fu) return cut3(g, b, f); g.nmK = q[0]; if (g.nmU.indexOf(q[0]) < 0) g.nmU.push(q[0]); g.nameQ(q[0], function () { if (!q[1] || g.en >= 100) g.en = g.enV = 50; go(); });
+    EN.bar(g); if (!q[1] && g.en < 100 && !fu) return cut3(g, b, f); g.nmK = q[0]; if (q[2]) g.ulN = (g.ulN || 0) + 1; if (g.nmU.indexOf(q[0]) < 0) g.nmU.push(q[0]); g.nameQ(q[0], function () { if (!q[1] || g.en >= 100) g.en = g.enV = 50; go(); });
   };
   /* 沒有滿：衝過去，左右上連砍三刀（見習戰士只有一刀，升上銀刃劍士才有三刀）*/
   function cut3(g, b, f) {
@@ -70,7 +72,7 @@
   /* ===== 每一格 ===== */
   var ST = P.station; P.station = function (s) {
     ST.call(this, s); if (!s.bk || !live(this)) return; var g = this;   /* 先下載這一招的圖 */
-    g.after(1.2, function () { if (g.cur !== s || s.done) return; var L = s.bw === 'pet' ? [PK[g.petk]] : s.bw === 'cannon' ? ['cannon'] : s.bw === 'mech' ? ['robot', 'laser'] : [UK[s.uk = g.forceU || s.uk || W.bag('ult', W.ULTS, W.ultOK(g))]]; L.forEach(function (k) { if (k) W.nmPre(k); }); });
+    g.after(1.2, function () { if (g.cur !== s || s.done) return; var L = s.bw === 'pet' ? [PK[g.petk]] : s.bw === 'cannon' ? ['cannon'] : s.bw === 'mech' ? ['robot', 'laser'] : [UK[pickU(g)]]; L.forEach(function (k) { if (k) W.nmPre(k); }); if (W.ult3Pre) W.ult3Pre(s.uk); });
   };
   var SP = P.step; P.step = function (dt) {
     var g = this, q = W._nm, d; g.rt = (g.rt || 0) + dt; SP.call(g, dt); d = g.H.en; if (!d) return; EN.up(g, dt); var v = g.H.hp && g.H.hp.style.display !== 'none' || (g._how && g._how.n === 3); if (v !== g.enO) { g.enO = v; d.style.display = v ? '' : 'none'; g.hudW = 0; }

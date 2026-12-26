@@ -69,7 +69,7 @@
     v = b[q.k === 'phx' ? pick(['t5', 't4', 'w3L', 'w3R']) : q.gr > .5 ? pick(['fcL', 'fcR', 'hdL', 'hdR']) : pick(['t5', 't4', 'fcL', 'hdR'])].getWorldPosition(a0); g.e.p(v.x, v.y, v.z, -q.vx * .1 + rnd(-.6, .6), rnd(.1, 1.1), rnd(-.2, .4), rnd(.4, .9), rnd(.10, .28), lin(pick(c)).multiplyScalar(1.3), q.k === 'phx' ? 4 : q.k === 'kir' ? 1 : pick([0, 3]), q.k === 'phx' ? -1.2 : .3, .8);
   };
   /* ===== 出招：撲過去（星虎、麒麟、鳳凰）或原地噴光（銀河龍）；到了那一刻叫 f() ===== */
-  PP.atk = function (x, y, f) { var q = this; if (!q.on || q.at || q.ap < .8 || (W.RK && !W.RK.can(q.g, 'pet'))) return false; /* 升到獅心統帥（第 4 階），夥伴才會一起打 */ q.at = { t: 0, x0: q.x, y0: q.y, z0: q.z, x: x, y: y, f: f, h: 0, d: x >= q.x ? 1 : -1 }; q.rl = 1; return true; };
+  PP.atk = function (x, y, f) { var q = this; if (!q.on || q.at || q.ap < .8 ) return false; q.at = { t: 0, x0: q.x, y0: q.y, z0: q.z, x: x, y: y, f: f, h: 0, d: x >= q.x ? 1 : -1 }; q.rl = 1; return true; };
   PP.atUp = function (dt) {
     var q = this, g = q.g, a = q.at, d = q.k === 'gdr' ? .30 : .24, u, e; a.t += dt; u = clamp(a.t / d, 0, 1); e = u * u * (3 - 2 * u); q.fl = true; q.gr += (0 - q.gr) * Math.min(1, dt * 14); q.yw += ((a.d > 0 ? -.12 : -(PI - .12)) - q.yw) * Math.min(1, dt * 16);
     if (q.k === 'gdr') { q.y += ((a.y0 + .55) - q.y) * Math.min(1, dt * 8); q.vx = 0; q.pt = lerp(q.pt, .16, Math.min(1, dt * 12)); }
@@ -95,7 +95,7 @@
 
   /* ===== 接進遊戲 ===== */
   P.petSet = function (k, big) { var g = this; if (!PT[k]) k = PL[0]; if (g.pet && g.pet.k === k) return g.pet; if (g.pet) g.pet.kill(); g.petk = k; g.pet = new W.Pet(g, k); if (big) g.pet.t = 0; RD.pet.lv = PT[k].lv; RD.pet.pp = [k]; return g.pet; };
-  var ST0 = P.step; P.step = function (dt) { var g = this; ST0.call(g, dt); if (g.pet && !g.hold) g.pet.up(Math.min(dt, .05) * (g.ts === undefined ? 1 : Math.max(.35, g.ts))); };
+  var ST0 = P.step; P.step = function (dt) { var g = this; ST0.call(g, dt); if (g.pet && !g.hold) { g.pet.up(Math.min(dt, .05) * (g.ts === undefined ? 1 : Math.max(.35, g.ts))); var q = g.pet; if (q.bm && !g.mnt && (!q.at || !q.on || q.ap < .5)) q.bm.o.visible = false; /* 銀河龍噴光噴到一半被大招打斷 ➜ 光線要收掉（以前會留一條細線）*/ } };
   var BG0 = P.begin; P.begin = function () { var g = this, r = BG0.apply(g, arguments); if (!g.pet && g.o.pet !== 0) g.petSet(PT[g.o.pet] ? g.o.pet : PT[LS('pet')] ? LS('pet') : pick(PL), 1); return r; };   /* 沒有經過封面（測試）也要有夥伴 */
   var EN0 = P.enter; P.enter = function (z) { var g = this, r = EN0.call(g, z), q = g.pet; if (q) { q.at = null; q.x = g.p.x - q.K.gap; q.y = g.p.y + (q.K.up || 0); q.vx = 0; } return r; };
   /* 主角打倒一隻 ➜ 旁邊還有 ➜ 夥伴接著打（夥伴打倒的不會再接下去）*/
