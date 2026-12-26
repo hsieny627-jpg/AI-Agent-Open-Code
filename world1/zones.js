@@ -48,10 +48,10 @@
     /* 驚奇會出現的地方（wonder.js）：[從, 到]，都離排句子的地方很遠 */
     seg: [[6, 27], [48, 66], [104, 130], [169, 184]],
     sta: [
-      { x: 76.5, c: 79.7, w: 8.9, cc: 81, cp: 79.6, gap: [82.6, 100.4, 1.75, 1.75], y: 2.25, rs: 1.45, D: 11.5, up: 1.05, r: 3, first: 1, bk: 'titan', after: function (g) { g.tell('go'); g.tw(W.B, 'ring', -.030, 4.5); } },
-      { x: 140, c: 143.7, w: 8.9, cc: 145, cp: 143.6, gap: [146.6, 165.4, 2.55, 2.55], y: 2.25, rs: 1.45, D: 11.5, up: 1.05, r: 3, last: 1, bk: 'titan', onStart: function (g) { g.tw(W.B, 'ring', 0, 2.5); }, after: function (g) { g.tell('wow'); g.tw(W.B, 'tw', .034, 4); } },
+      { x: 76.5, c: 79.7, w: 8.9, cc: 81, cp: 79.6, gap: [82.6, 100.4, 1.75, 1.75], y: 2.46, rs: 1.42, D: 11.5, up: 1.05, r: 3, first: 1, bk: 'titan', after: function (g) { g.tell('go'); g.tw(W.B, 'ring', -.030, 4.5); } },
+      { x: 140, c: 143.7, w: 8.9, cc: 145, cp: 143.6, gap: [146.6, 165.4, 2.55, 2.55], y: 2.46, rs: 1.42, D: 11.5, up: 1.05, r: 3, last: 1, bk: 'titan', onStart: function (g) { g.tw(W.B, 'ring', 0, 2.5); }, after: function (g) { g.tell('wow'); g.tw(W.B, 'tw', .034, 4); } },
       /* 第 2 圈以後才有：第一個大洞也變成斷橋（那一圈沒有平台）*/
-      { lap: 1, x: 29.5, c: 31.2, w: 8.9, cc: 32.4, cp: 31, gap: [33.6, 44.4, .68, .88], y: 2.25, rs: 1.45, D: 11.5, up: 1.05, r: 3, bk: 'titan' }
+      { lap: 1, x: 29.5, c: 31.2, w: 8.9, cc: 32.4, cp: 31, gap: [33.6, 44.4, .68, .88], y: 2.46, rs: 1.42, D: 11.5, up: 1.05, r: 3, bk: 'titan' }
     ],
     trig: [[46, function (g) { g.tell('follow'); }], [105, function (g) { g.tell('watch'); }], [178, function (g) { g.tw(W.B, 'tw', 0, 3); }]]
   };
