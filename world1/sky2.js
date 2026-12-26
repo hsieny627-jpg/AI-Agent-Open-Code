@@ -9,7 +9,7 @@
 
   /* ===== 從前面飛過來的星輪（飛進畫裡用）===== */
   var NC = 72;
-  function Stream(g) { var q = this; q.g = g; q.L = []; q.ob = new T.Object3D(); for (var i = 0; i < NC; i++) q.L.push({ on: 0 }); W.prop('coin', function (p) { W.coinMat = W.coinMat || W.propMat(p, W.PK.gold, { side: T.FrontSide, br: '2.35', em: { value: 2.4 } }); q.m = new T.InstancedMesh(p.g, W.coinMat, NC); q.m.frustumCulled = false; q.m.count = 0; if (g.dyn) g.dyn.add(q.m); }); }
+  function Stream(g) { var q = this; q.g = g; q.L = []; q.ob = new T.Object3D(); for (var i = 0; i < NC; i++) q.L.push({ on: 0 }); W.prop('coin', function (p) { W.coinMat = W.coinMat || W.propMat(p, W.PK.gold, { side: T.FrontSide, ns: 1, br: '2.35', em: { value: 2.4 } }); q.m = new T.InstancedMesh(p.g, W.coinMat, NC); q.m.frustumCulled = false; q.m.count = 0; if (g.dyn) g.dyn.add(q.m); }); }
   Stream.prototype.add = function (L) { var q = this, i = 0; L.forEach(function (a) { while (i < NC && q.L[i].on) i++; if (i >= NC) return; var o = q.L[i]; o.on = 1; o.s = 1; o.x = a[0]; o.y = a[1]; o.z = a[2]; o.p = i * .7; }); };
   Stream.prototype.up = function (dt, v) {
     var q = this, g = q.g, p = g.p, i, o, k = 0, dx, dy, d, b = q.ob, qz = g.sky && g.sky.ph === 'q' && g.cur && !g.cur.done; for (i = 0; i < NC; i++) {
