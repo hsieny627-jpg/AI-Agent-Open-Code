@@ -42,7 +42,7 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
     for (const cls of ['304', '402']) { const g = cls.charAt(0);
       await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200);
       /* 每 一個 資料夾 打開 ＝ 對 的 任務 */
-      /* 第一百一十七次：第三、四課 資料夾 多〔🧱 第三課 基本〕*/ const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: g === '3' ? ['l34', 'l3b', 'f25', 'f2a', 'f2b', 'f2c', 'f2d', 'f2e', 'f2r'] : ['l34', 'l3b', 'f25', 'f2a', 'f2b', 'f2c', 'f2d', 'f2e', 'f2r'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az', 'snd'] : ['g25', 'az', 'snd'], p: ['h4', 'go', 'pm', 'c25'], v: ['vs'] };
+      /* 第一百一十七次：第三、四課 資料夾 多〔🧱 第三課 基本〕*/ const want = { m: g === '3' ? ['g3m', 'c1', 'c2', 'c3', 'x25', 'x50', 'n25', 'n50'] : ['mt', 'x25', 'x50', 'n25', 'n50'], f: g === '3' ? ['se', 'l34', 'l3b', 'f25', 'f2a', 'f2b', 'f2c', 'f2d', 'f2e', 'f2r'] : ['se', 'l34', 'l3b', 'f25', 'f2a', 'f2b', 'f2c', 'f2d', 'f2e', 'f2r'], l: g === '3' ? ['g25', 'lw', 'la', 'lf', 'az', 'snd'] : ['g25', 'az', 'snd'], p: ['h4', 'go', 'pm', 'c25'], v: ['vs'] };
       for (const k of Object.keys(want)) { await h.click('[data-fdo="' + k + '"]'); await h.waitForTimeout(120);
         n++; const got = await h.evaluate(() => [].map.call(document.querySelectorAll('#fdpan [data-crt]'), b => b.getAttribute('data-crt')));
         if (got.slice().sort().join() !== want[k].slice().sort().join()) E.push(tag + ' ' + cls + ' 資料夾 ' + k + ' ' + got.join()); }
@@ -58,7 +58,7 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
       n++; const c = await h.evaluate(() => ({ sk: document.querySelectorAll('#fdpan [data-sk]').length, s3: /3 題目/.test(document.querySelector('#hset').textContent), mk: !!document.querySelector('#mk') }));
       if (c.sk !== 11 || !c.s3 || !c.mk) E.push(tag + ' 全班 搶答 資料夾 ' + JSON.stringify(c));
       /* 搜尋 */
-      for (const [q, need] of [['期末', 'f25'], ['字母', 'g25'], ['對戰', 'vs'], ['拼音', 'pm'], ['第三', 'l34']]) { await h.fill('#fdq', q); await h.waitForTimeout(80);
+      for (const [q, need] of [['期末', 'f25'], ['字母', 'g25'], ['對戰', 'vs'], ['拼音', 'pm'], ['第三', 'l34'], ['句型', 'se']]) { await h.fill('#fdq', q); await h.waitForTimeout(80);
         n++; const r = await h.evaluate(() => ({ ids: [].map.call(document.querySelectorAll('#fdres [data-crt]'), b => b.getAttribute('data-crt')), pan: document.querySelector('#fdpan').hidden }));
         if (r.ids.indexOf(need) < 0 || !r.pan) E.push(tag + ' ' + cls + ' 搜尋「' + q + '」' + JSON.stringify(r)); }
       await h.fill('#fdq', 'zzz'); await h.waitForTimeout(60); n++; if (!/找不到/.test(await h.textContent('#fdres'))) E.push(tag + ' 搜尋 找不到 沒有 說');
@@ -69,29 +69,34 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
         n++; const r2 = await h.evaluate(() => { const L = document.querySelectorAll('[data-r2k]'); const sm = [].filter.call(L, b => b.getBoundingClientRect().height < 56 || b.getBoundingClientRect().right > innerWidth + 1).length; const b3 = document.querySelector('[data-r2k="3"]'); if (b3) b3.click(); return { n: L.length, on: (document.querySelector('[data-r2k].on') || {}).getAttribute ? document.querySelector('[data-r2k].on').getAttribute('data-r2k') : '', min: (document.querySelector('[data-crmin].on') || {}).textContent, small: sm }; });
         if (r2.n !== 12 || r2.on !== '3' || !/8 分鐘/.test(r2.min || '') || r2.small) E.push(tag + ' 句子 的 秘密 設定 ' + JSON.stringify(r2));
         await h.evaluate(() => { FDS.o = ''; scr('hset'); if (typeof crDraw === 'function') crDraw(); }); await h.waitForTimeout(200); }
-      /* 點 任務 ＝ 直接 進 設定 */
-      await h.click('[data-fdo="f"]'); await h.waitForTimeout(100); await h.click('[data-crt="l34"]'); await h.waitForTimeout(300);
-      n++; const d = await h.evaluate(() => ({ scr: H.scr, h1: document.querySelector('#hcr h1').textContent, on: (document.querySelector('[data-crs].on') || {}).textContent, ds: /第三、四課/.test(document.querySelector('#hcr').textContent) }));
-      if (d.scr !== 'hcr' || !/第三、四課/.test(d.h1) || !/第三、四課 25 題/.test(d.on || '')) E.push(tag + ' ' + cls + ' 點 任務 ' + JSON.stringify(d));
+      /* 點 任務 ＝ 直接 進 設定；兩個 25 題 闖關：📗 第三、四課、✍️ 期末句型（2026-12-27 第一百五十次）*/
+      for (const T of [{ st: 'l34', dir: 'l34', nm: '第三、四課', re: /第三、四課/, on: /第三、四課 25 題/, min: /12 分鐘/ }, { st: 'se', dir: 'sent', nm: '期末句型', re: /期末句型/, on: /期末句型 25 題/, min: /15 分鐘/ }]) {
+      if (T.st === 'se' && vp[0] === 1920) { await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200); }
+      await h.evaluate(st => { const b = document.querySelector('[data-crt="' + st + '"]'); if (!b || !b.getBoundingClientRect().height) document.querySelector('[data-fdo="f"]').click(); }, T.st); await h.waitForTimeout(150); await h.click('[data-crt="' + T.st + '"]'); await h.waitForTimeout(300);
+      n++; const d = await h.evaluate(() => ({ scr: H.scr, h1: document.querySelector('#hcr h1').textContent, on: (document.querySelector('[data-crs].on') || {}).textContent, m: (document.querySelector('[data-crmin].on') || {}).textContent, ses: [].map.call(document.querySelectorAll('[data-ses]'), b => { const r = b.getBoundingClientRect(); return [b.getAttribute('data-ses'), b.classList.contains('on'), r.height >= 56 && r.right <= innerWidth + 1]; }) }));
+      if (T.st === 'se') { n++; if (JSON.stringify(d.ses) !== '[["a",true,true],["b",false,true]]') E.push(tag + ' ' + cls + ' 期末句型 說的題 兩顆按鈕 ' + JSON.stringify(d.ses)); await h.click('[data-ses="b"]'); await h.waitForTimeout(150); if (process.env.SHOT) await h.screenshot({ path: process.env.SHOT + '/hostse_' + vp[0] + '_' + cls + '.jpg', type: 'jpeg', quality: 75 }); }
+      if (d.scr !== 'hcr' || !T.re.test(d.h1) || !T.on.test(d.on || '') || !T.min.test(d.m || '')) E.push(tag + ' ' + cls + ' 點 任務 ' + JSON.stringify(d));
       /* 開始 ➜ 平板 跳 過去、開始 25 題、答 一題 ➜ crp、結束 ➜ 送 成績 */
       if (vp[0] === 1920) {
         await h.click('#crstart'); await h.waitForTimeout(600);
-        const room = '0' + cls, cr = dget('rooms/' + room + '/cr'); n++; if (!cr || cr.on !== 1 || cr.set !== 'l34') E.push(tag + ' ' + cls + ' 開始 Firebase ' + JSON.stringify(cr).slice(0, 120));
+        const room = '0' + cls, cr = dget('rooms/' + room + '/cr'); n++; if (!cr || cr.on !== 1 || cr.set !== T.st || (T.st === 'se' && cr.sp !== 'b')) E.push(tag + ' ' + cls + ' 開始 Firebase ' + JSON.stringify(cr).slice(0, 120));
         const sid = cls + '01', s = await stuPage(ctx, HTTP + '/live/index.html', sid);
-        await s.waitForURL(new RegExp('g' + g + 'l34/index\\.html\\?live=' + room), { timeout: 12000 }).catch(() => {});
-        n++; if (!new RegExp('g' + g + 'l34/index\\.html\\?live=' + room).test(s.url())) E.push(tag + ' ' + cls + ' 平板 沒有 跳到 第三、四課 ' + s.url());
+        await s.waitForURL(new RegExp('g' + g + T.dir + '/index\\.html\\?live=' + room), { timeout: 12000 }).catch(() => {});
+        n++; if (!new RegExp('g' + g + T.dir + '/index\\.html\\?live=' + room).test(s.url())) E.push(tag + ' ' + cls + ' 平板 沒有 跳到 ' + T.nm + ' ' + s.url());
         await s.evaluate(() => { window.__L34FAST = 1; });
         await s.waitForFunction(() => window.__L34 && __L34.g && __L34.g.Q && __L34.g.live, null, { timeout: 12000 }).catch(() => {});
         n++; const g0 = await s.evaluate(() => ({ live: __L34.g && __L34.g.live, n: __L34.g && __L34.g.Q && __L34.g.Q.length, on: document.querySelector('#game').classList.contains('on') }));
         if (!g0.live || g0.n !== 25 || !g0.on) E.push(tag + ' ' + cls + ' 平板 沒有 開始 25 題 ' + JSON.stringify(g0));
         await s.evaluate(() => __L34.answer(0)); await s.waitForTimeout(900);
-        n++; const p = dget('rooms/' + room + '/crp/' + sid); if (!p || p.n !== 1 || p.ok !== 1 || p.g !== 'l34' || p.t !== cr.t) E.push(tag + ' ' + cls + ' 答 一題 沒有 寫 crp ' + JSON.stringify(p));
+        n++; const p = dget('rooms/' + room + '/crp/' + sid); if (!p || p.n !== 1 || p.ok !== 1 || p.g !== T.st || p.t !== cr.t) E.push(tag + ' ' + cls + ' 答 一題 沒有 寫 crp ' + JSON.stringify(p));
         const before = POSTS.length; await h.click('#crend'); await h.waitForTimeout(400); if (await h.$('#crend')) { await h.click('#crend').catch(() => {}); }
         await s.waitForTimeout(3500);
-        n++; const sent = POSTS.slice(before).join('|'); if (!new RegExp('g' + g + 'gm_l34-x25').test(sent)) E.push(tag + ' ' + cls + ' 結束 沒有 送 成績 ' + sent.slice(0, 160));
+        n++; const sent = POSTS.slice(before).join('|'); if (!new RegExp('g' + g + 'gm_' + T.st + '-x25').test(sent)) E.push(tag + ' ' + cls + ' 結束 沒有 送 成績 ' + sent.slice(0, 160));
+        if (T.st === 'se') { n++; if (await s.evaluate(() => window.SPKMODE) !== '') E.push(tag + ' ' + cls + ' 期末句型 選了真的錄音，平板不是錄音'); }
         n++; const t = await s.evaluate(() => document.querySelector('#lmsg').textContent); if (!/結束|時間 到/.test(t)) E.push(tag + ' ' + cls + ' 平板 結束 沒有 說 ' + t.slice(0, 60));
         await s.close(); await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); if (await h.$('#pw')) { await h.fill('#pw', PW).catch(() => {}); await h.click('#pwgo').catch(() => {}); await h.waitForTimeout(400); }
       } else { await h.click('#crback'); await h.waitForTimeout(150); }
+      }
       /* 2026-12-24 第一百四十六次：🤖 從 CVC 到 課本單字（set go）：選 一個 ➜ 開始 ➜ 平板 跳到 phonics/go.html ➜ 答 3 題 ➜ 排行榜 ➜ 結束 ➜ 送 成績 */
       if (vp[0] === 1920) { await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200); } await h.evaluate(() => { const b = document.querySelector('[data-crt="go"]'); if (!b || !b.getBoundingClientRect().height) document.querySelector('[data-fdo="p"]').click(); }); await h.waitForTimeout(150); await h.click('[data-crt="go"]', { timeout: 5000 }); await h.waitForTimeout(300);
       n++; const gd = await h.evaluate(() => { const L = document.querySelectorAll('[data-gok]'), on = (document.querySelector('[data-gok].on') || {}).textContent, m = (document.querySelector('[data-crmin].on') || {}).textContent, sm = [].filter.call(L, b => { const r = b.getBoundingClientRect(); return r.height < 56 || r.right > innerWidth + 1; }).length; return { n: L.length, on, m, sm }; });
