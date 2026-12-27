@@ -5,9 +5,12 @@
 ## 2026-12-27～28 第一百五十次（先讀）：3D 左右對戰接進正式的 ⚔️＋老師訊息 121、122（《灌籃》《海底》）
 - 老師：「眼花撩亂, 畫面跳來跳去…根本無法好好作答，我已經點了正確單字，還是沒有反應，非常氣餒」➜ **預設改回「🅰 四選一（原本）」、25 題、15 分鐘**；3D 排第二。
 - 🔒 **新版面 `vs/a3/calm.js`**（玩法檔寫 `calm: { s3, busy(g), full(g, s), word(g, s, k, n) }` 就會用）：上面 ＝ 對戰畫面（橫放 47%、直放 42%，鏡頭不動、不震）；下面 ＝ 不透明作答區，字牌完全不動；點對 ➜ 馬上滑進格子；點錯 ➜ 變紅 0.65 秒＋「先找 [他]」；想 7 秒或點錯 2 次 ➜ 正確的字框起來；排好一整句才演一次大招，一次只演一個。自己的名字一律 c 開頭（避免跟玩法檔撞名）。
-- `_a3.js` `ORD = ['fish','hoop']` ＝ 現在正式的 ⚔️ 只有這兩種；**改好一種、老師說可以，才加進去**。還沒改的 18 種：kick swing hammer mech beam dragon cannon siege blade snake gem storm top tower gun race hockey light。
+- **12/28 03:30 抽題**：這一場兩邊都還沒出過的題目先出（以前只避開最近 6 題 ➜ 25 題裡偶爾重複）；`sqp` 主題一格有好幾種 ➜ 出得最少的家族先出。**老師的電腦（1080×466）**：開場一頁看得完、題目和選項的字放大、答錯頁放得下（`_build.js` 的 `@media (orientation:landscape) and (max-height:640px)`；量測多跑 `VP=1080x466` 的 `_verify_q.js`、`_verify_fit.js`、`_verify_a3.js`）。
+- **12/28 03:00 另外 17 種也改好了**（kick swing hammer beam cannon siege blade dragon snake gem storm top tower gun race hockey light）➜ 在試玩頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-24_A3/index.html 。`_a3.js` `ORD = ['fish','hoop']` ＝ 正式的 ⚔️ 還是只有這兩種；**老師說可以，才把其他的加進 `ORD`**（同時改 `live/_cr_host.js` `VPM` 的說明）。`mech`（機甲組裝）不放：老師說學生看不懂「機甲」這兩個字（AI 的決定，檔案留著）。
+- 🔒 **大招也不可以移動鏡頭**（`calm.js` `G.sim` 最後一步把鏡頭放回去；`gun race hockey` 有左右兩個鏡頭，寫在各自的 `tick`／`cam`）。🔒 **誰贏 ＝ 排好比較多句的人**（`G.val`；一樣多 ➜ 下一句放了幾個字 ➜ 血量或公尺）。🔒 **字牌永遠清楚**：被打倒、演大招的時候也不變淡（`k_fire.js` `C.dimT`）。老師的電腦（1080×466）：對戰畫面 35%、字放大（`g.cSm`）。
+- 🔒 教訓：`m_cannon.js` 的 `.a3q` 跟 `calm.js` 的字牌撞名 ➜ 重砲的字牌全部看不見；檢查只量位置、沒量看不看得到，看照片才發現。現在 `_verify_calm.js` 會量「不透明、沒有被蓋住」。新的 class 先查 `vs/a3/` 有沒有同名。
 - 每答完 3 題打一場、一場 22 秒、輸贏不算成績（AI 定的）；太慢的平板連續 2 場 ➜ 這台不再開 3D。
-- 檢查 `MODE=hoop,fish VP=寬x高 node vs/_verify_calm.js`。
+- 檢查 `MODE=玩法,玩法 VP=寬x高 node vs/_verify_calm.js`（七種螢幕：1180x820 1024x768 1920x1080 820x1180 768x1024 810x1080 1080x466；一種玩法約 20 秒）；試玩頁的題目、教學、一人一台 ＝ `node listen/2026-12-24_A3/_verify.js`。
 - **🏁 母音家族 25 題 次第闖關（`vs/_v8.js`，三、四年級都有）**：主題 `phv81`～`phv85` ＝ 母音站的 5 個闖關（① 家族 1➜2➜3➜複習 ② 4➜5➜6➜複習 ③ 大複習 1～6 ④ 7➜8➜複習 ⑤ 總複習 1～8）。題目 ＝ `phonics/_vow8_bank.js` 365 題，**第幾題 ＝ 題庫的題號，不可以改**；題目的 `f` ＝ 家族號碼＋題型（`1ls`、`9sw`）；`seq` 25 格（一格可以有好幾種題型，隨機一種）＋`sqp:1`（老師選 10／15／20／25 題都從第一個家族走到複習，`_vs.js` `pickFam()`）。聽力題兩邊同一題、沒有圖和中文。檢查 `K=phv81 GOAL=10|25 node vs/_verify_v8.js`、`ONLY=phv81,… node vs/_verify_q.js`、`_verify_fit.js`。
 - 🎮 拼字遊戲的 4 個主題（`phgob phgoa phgo3 phgo4`）題目改成白話：哪一個是母音？／聲音是怎麼排的？／拍手拍幾下？／把字切成 2 塊，切在哪裡？（`_more.js` `goTopics`，題號沒有變）。
 

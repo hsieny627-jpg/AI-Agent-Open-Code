@@ -19,8 +19,10 @@
     e.mkRock(X.mat('rock1', { col: '#c9a8b0' })); var em = lin('#fff0cc').multiplyScalar(1.3), ac = 0; e.ups.push(function (dt) { ac += dt * (e.q > 1 ? 15 : 7); while (ac > 1) { ac--; e.p(rnd(-13, 13), rnd(-4, 8), rnd(-26, -8), rnd(-.3, .3), rnd(-.1, .3), rnd(5, 11), rnd(1.6, 3), rnd(.05, .13), em, Math.random() < .3 ? 3 : 0, 0, 0); } });
   };
 
-  A.def('dragon', { name: '神獸 空戰', how: '手指 拖著 神獸，飛去 吃字！', gap: 1.9, cy: .60, ci: .80,
+  A.def('dragon', { name: '神獸 空戰', how: '點一下對的字；排好一句，神獸俯衝！', gap: 1.9, cy: .60, ci: .80,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '手指 <u>拖著 神獸</u>，飛去 <u>吃掉</u> 那個 字！', '湊完 一句 ➜ <u>火焰 吐息</u>！'],
+    /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
+    calm: { s3: '湊完一句 ➜ <u>火焰吐息</u>！', busy: function (g) { return g.s.some(function (s) { return s.ut || s.koT > 0; }); }, full: function (g, s) { var m = g.mode; s.ut = 1; s.un = s.un === undefined ? s.k : s.un + 1; g.after(.1, function () { if (s.koT > 0 || g.phase === 'end') { s.ut = 0; return; } m[UL[s.un % 2]](g, s); }); }, word: function (g, s, i) { if (i) { s.gr = Math.min(1, s.gr + .2); s.bk = 1; } } },
     stage: function (g, e) {
       E3.STG.skyisle(e); g.SH = C.shots(g);
       g.s.forEach(function (s) {
@@ -30,7 +32,7 @@
         /* 火焰 吐息：圓錐 火焰＋中間 白熱 的 芯 */
         var fm = E3.fxm('float y=vUv.y;float n=texture2D(uN,vec2(vUv.x*2.,y*.9-uT*2.2)).b*.5+texture2D(uN,vec2(vUv.x*5.,y*2.2-uT*3.6)).g*.5;float f=pow(vF,.85);float e=smoothstep(uK,uK-.16,y);float a=smoothstep(.16,.85,n*.75+f*.62-y*.16)*e*smoothstep(0.,.05,y);vec3 c=mix(uD*.8,uC*1.5,smoothstep(.2,.65,f+n*.35-y*.2));c=mix(c,vec3(1.8,1.6,1.15),smoothstep(.72,1.1,f+n*.3-y*.32));gl_FragColor=vec4(c*a*uA*1.5,0.);', { c: s.fc, d: s.fd, vs: 'varying vec2 vUv;varying float vF;void main(){vUv=uv;vec3 p=position;float y=uv.y;float s=sin(y*9.-uT*12.)*.05*y+sin(y*21.-uT*23.)*.03*y;p.y+=s*4.;vec4 mv=modelViewMatrix*vec4(p,1.);vF=abs(dot(normalize(normalMatrix*normal),normalize(-mv.xyz)));gl_Position=projectionMatrix*mv;}', f0: 'varying float vF;' }); fm.vertexShader = 'uniform float uT;' + fm.vertexShader; fm.uniforms.uK.value = 0; s.fm = fm; s.fc3 = [0, 1].map(function (i) { var o = new T.Mesh(new T.CylinderGeometry(i ? .62 : 1, i ? .05 : .1, 1, 26, 24, true).translate(0, .5, 0).rotateZ(-Math.PI / 2), fm); o.frustumCulled = false; o.renderOrder = 38 + i; o.visible = false; e.S.add(o); return o; }); e.ups.push(function () { fm.uniforms.uT.value = e.t; });
       }); this.size(g); },
-    size: function (g) { var por = g.por; C.cam(g, { hw: por ? 6.2 : 8.4, hm: 4, y: 2.1, gy: 0, foot: .72, fov: 40 }); g.y0 = g.h1 + g.sf * 1.32 + g.zf * 1.25 + 26; g.y1 = g.H - 8; g.bh = g.hw * .40 / (g.W / (g.cm.hw * 2 || 16.8)); },
+    size: function (g) { var por = g.por; C.cam(g, g.calm ? { hw: 6.2, hm: 3.1, y: 2.3, gy: 0, foot: .86, fov: 40 } : { hw: por ? 6.2 : 8.4, hm: 4, y: 2.1, gy: 0, foot: .72, fov: 40 }); g.y0 = g.h1 + g.sf * 1.32 + g.zf * 1.25 + 26; g.y1 = g.H - 8; g.bh = g.hw * .40 / (g.W / (g.cm.hw * 2 || 16.8)); },
     lay: function (g, s) { C.around(g, s); },
     words: function (g, s) { g.pack(s, 1).forEach(function (o, i) { g.tile(s, o.t, o.i, { dl: i * .07 }); }); g.lay(s); },
     near: function (g, s, x, y) { var b = null, m = 1e9; s.tiles.forEach(function (q) { if (q.dead || q.hx === undefined) return; var d = Math.abs(x - q.x) + Math.abs(y - q.yy); if (g.hitT(q, x, y, 14) && d < m) { m = d; b = q; } }); return b; },

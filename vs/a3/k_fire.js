@@ -21,5 +21,5 @@
   /* 第一次放大招不可以頓一下：「對決」畫面的時候，先把這一種玩法要用的特效準備好（在看不見的地方畫 3 格）。
      每一格都叫一次：C.warm(g, f)；f(1, y) ＝ 在 y（很深的地方）把特效都叫出來、f(0, y) ＝ 收起來 */
   C.warm = function (g, f) { var e = g.e, R = e.R, y = -90; if (g.wm > 3) return; if (!g.wm) { if (E3.pend && E3.pend()) return; g.wm = 1; try { R.setRenderTarget(e.rt); R.compile(e.S, e.cam[0]); } catch (x) { } R.setRenderTarget(null); var P = V(0, y, 0), c = g.s[0].fc; e.hit(P, c, .2); e.light(P, c, .1, 1, .1); e.shock(P, .2, { c: c }); C.burst(g, P, .2, { c: c }); if (e.heroes[0] && e.heroes[0].ghost) e.heroes[0].ghost(lin(c), .03); if (f) f(1, y); } else if (++g.wm > 3 && f) f(0, y); };
-  C.dimT = function (s, M, y, dt) { var v = M.to === undefined ? 1 : M.to; v += (y - v) * Math.min(1, dt * 9); if (Math.abs(v - y) < .02) v = y; M.to = v; s.tiles.forEach(function (q) { if (!q.dead && (q.op || 1) !== v) { q.op = v; q.el.style.opacity = v === 1 ? '' : v.toFixed(2); } }); };
+  C.dimT = function (s, M, y, dt) { var v = M.to === undefined ? 1 : M.to; v += (y - v) * Math.min(1, dt * 9); if (Math.abs(v - y) < .02) v = y; M.to = v; s.tiles.forEach(function (q) { if (q.el.classList.contains('a3q')) return; /* 好好作答的版面：字牌永遠清楚，被打倒、演大招的時候也不變淡 */ if (!q.dead && (q.op || 1) !== v) { q.op = v; q.el.style.opacity = v === 1 ? '' : v.toFixed(2); } }); };
 })();

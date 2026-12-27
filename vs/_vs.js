@@ -59,7 +59,9 @@ var VS = (function () {
     var p = P[0] || P[1]; if (p) return p.f;
     /* 2026-12-25 第一百五十次（🎰 拼音拉霸機）：五關由易到難，一回 10／15／20／25 題 ＝ 每一關 2／3／4／5 題 */
     /* 2026-12-28（🏁 母音 25 題 次第闖關）：照順序、由易到難；一回 10／15／20／25 題都從第一個家族走到最後的複習；一格有好幾種 ＝ 隨機一種 */
-    if (TOPIC && TOPIC.sqp) { var gl0 = (live() ? goal() : lim()) || 10, sq0 = TOPIC.seq[Math.min(TOPIC.seq.length - 1, Math.floor(((S.r - 1) % gl0) * TOPIC.seq.length / gl0))]; return typeof sq0 === 'string' ? sq0 : sq0[Math.floor(Math.random() * sq0.length)]; }
+    if (TOPIC && TOPIC.sqp) { var gl0 = (live() ? goal() : lim()) || 10, sq0 = TOPIC.seq[Math.min(TOPIC.seq.length - 1, Math.floor(((S.r - 1) % gl0) * TOPIC.seq.length / gl0))]; if (typeof sq0 === 'string') return sq0;
+      /* 一格有好幾種 ➜ 這一場出得最少的家族先出（10 題也會遇到大部分的家族）*/
+      var fc = S.fc = S.fc || {}, fk = function (x) { return parseInt(x, 10) || x; }, mn = Math.min.apply(null, sq0.map(function (x) { return fc[fk(x)] || 0; })), sqL = sq0.filter(function (x) { return (fc[fk(x)] || 0) === mn; }), sq1 = sqL[Math.floor(Math.random() * sqL.length)]; fc[fk(sq1)] = (fc[fk(sq1)] || 0) + 1; return sq1; }
     if (TOPIC && TOPIC.sq5) return TOPIC.seq[Math.floor((S.r - 1) / Math.max(1, Math.round((live() ? goal() : lim() || 10) / TOPIC.seq.length))) % TOPIC.seq.length];
     if (TOPIC && TOPIC.seq) return TOPIC.seq[(S.r - 1) % TOPIC.seq.length];   /* 第七十八次：照 學習 順序（g3l3）*/
     if (!S.bag.length) { S.bag = TOPIC && TOPIC.bag ? spread(TOPIC.bag.filter(function (x) { return S.F[x]; })) : shuf(Object.keys(S.F)); if (S.bag[0] === S.lastF && S.bag.length > 1) S.bag.push(S.bag.shift()); }
@@ -68,7 +70,9 @@ var VS = (function () {
   /* 期末 5 個主題：每一大題出幾成照考卷（bag），同一大題盡量不連著 */
   function spread(B) { var b = shuf(B), t, n, bad = 1e9, best = b; for (t = 0; t < 40; t++) { b = shuf(B); n = 0; for (var i = 1; i < b.length; i++) if (b[i] === b[i - 1]) n++; if (n < bad) { bad = n; best = b; } if (!n) break; } return best.slice(); }
   /* g ＝ 同一種小題（例：同一個考點）：再挑戰的時候先找同一種的另一題 */
-  function pickItem(f, not, avoidAns, g) { var F0 = S.F[f], G0 = g ? F0.filter(function (i) { return BK()[i].g === g && not.indexOf(i) < 0; }) : []; if (G0.length) F0 = G0; var L = F0.filter(function (i) { return not.indexOf(i) < 0 && (!avoidAns || A0(i) !== avoidAns); }); if (!L.length) L = F0.filter(function (i) { return not.indexOf(i) < 0; }); if (!L.length) L = F0; return L[Math.floor(Math.random() * L.length)]; }
+  function pickItem(f, not, avoidAns, g) { var F0 = S.F[f], G0 = g ? F0.filter(function (i) { return BK()[i].g === g && not.indexOf(i) < 0; }) : []; if (G0.length) F0 = G0; var L = F0.filter(function (i) { return not.indexOf(i) < 0 && (!avoidAns || A0(i) !== avoidAns); }); if (!L.length) L = F0.filter(function (i) { return not.indexOf(i) < 0; }); if (!L.length) L = F0;
+    /* 2026-12-28：這一場兩邊都還沒出過的題目先出（以前只避開最近 6 題 ➜ 25 題裡偶爾重複）*/
+    var SN = [].concat.apply([], S.side.map(function (sd) { return sd ? sd.seen : []; })), N0 = L.filter(function (i) { return SN.indexOf(i) < 0; }); if (N0.length) L = N0; return L[Math.floor(Math.random() * L.length)]; }
   function derange(n, base) { for (var t = 0; t < 60; t++) { var p = shuf(base); if (p.every(function (v, i) { return v !== base[i]; })) return p; } return base.slice(1).concat(base[0]); }
   function round() {
     if (!S || S.over) return; S.r++; var f = pickFam(); S.lastF = f;

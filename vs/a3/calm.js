@@ -10,7 +10,7 @@
   var G = A3.P, el = A3.U.el, meas = A3.U.meas, O = {}, CS = 0;
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  ['size', 'words', 'lay', 'tiles', 'dn', 'mv', 'up', 'botTick', 'cap', 'skPos', 'no', 'slow', 'sim', 'vsTick', 'cutin', 'finish', 'clear', 'clearLeft', 'flyW', 'hp', 'slots'].forEach(function (n) { O[n] = G[n]; });
+  ['size', 'words', 'lay', 'tiles', 'dn', 'mv', 'up', 'botTick', 'cap', 'skPos', 'no', 'slow', 'sim', 'vsTick', 'cutin', 'finish', 'clear', 'clearLeft', 'flyW', 'hp', 'slots', 'val'].forEach(function (n) { O[n] = G[n]; });
 
   function css() { if (CS) return; CS = 1; var s = document.createElement('style'); s.textContent = [
     '.a3bd{position:absolute;left:0;top:var(--sh);bottom:0;width:50%;background:linear-gradient(#171c52,#0d1036);border-top:6px solid var(--c)}.a3bd.r{left:50%;border-left:4px solid #05040f}.a3bd.l{border-right:4px solid #05040f}',
@@ -30,14 +30,15 @@
   ].join(''); document.head.appendChild(s); }
 
   /* ===== 大小：對戰畫面、作答區 ===== */
-  G.fitC = function () { css(); var g = this, b = g.R.getBoundingClientRect(); g.cFW = Math.max(320, Math.round(b.width)); g.cFH = Math.max(300, Math.round(b.height)); g.cPo = g.cFH > g.cFW ? 1 : 0; g.cSH = Math.round(g.cFH * (g.cPo ? .42 : .47)); g.gl.style.height = g.cSH + 'px'; g.R.classList.add('cl'); if (!g.cB) { g.cB = el('a3y'); g.R.insertBefore(g.cB, g.yT); g.cBd = [el('a3bd l', g.cB), el('a3bd r', g.cB)]; g.cHn = [el('a3hn', g.cB), el('a3hn r', g.cB)]; g.cDn = [el('a3dn', g.cB), el('a3dn r', g.cB)]; g.cQ = []; } };
+  G.fitC = function () { css(); var g = this, b = g.R.getBoundingClientRect(); g.cFW = Math.max(320, Math.round(b.width)); g.cFH = Math.max(300, Math.round(b.height)); g.cPo = g.cFH > g.cFW ? 1 : 0; g.cSm = !g.cPo && g.cFH <= 640 ? 1 : 0; /* 老師的電腦（畫面放大 175%，很矮）：對戰畫面小一點，字才放得大 */ g.cSH = Math.round(g.cFH * (g.cPo ? .42 : g.cSm ? .35 : .47)); g.gl.style.height = g.cSH + 'px'; g.R.classList.add('cl'); if (!g.cB) { g.cB = el('a3y'); g.R.insertBefore(g.cB, g.yT); g.cBd = [el('a3bd l', g.cB), el('a3bd r', g.cB)]; g.cHn = [el('a3hn', g.cB), el('a3hn r', g.cB)]; g.cDn = [el('a3dn', g.cB), el('a3dn r', g.cB)]; g.cQ = []; } };
   G.size = function () { if (!this.calm) return O.size.call(this); var g = this, st = g.R.style, v = function (n, x) { st.setProperty(n, x + 'px'); }; g.W = g.e.W; g.H = g.e.H; g.mx = g.hw = g.W / 2; g.por = false; g.u = Math.min(g.hw, g.cFH * .8) / 100; g.h1 = clamp(g.cFH * .072, 48, 80);
-    g.fs = clamp(Math.min(g.hw * (g.cPo ? .118 : .098), g.cFH * .07), 32, 84); g.sf = clamp(Math.min(g.hw * (g.cPo ? .094 : .08), g.cFH * .057), 29, 66); g.zf = clamp(g.sf * .68, 23, 42); g.R.classList.toggle('po', !!g.cPo);
-    v('--h1', g.h1); v('--sh', g.cSH); v('--hwx', g.hw); v('--mf', clamp(Math.min(g.W * .034, g.cFH * .048), 26, 56)); v('--hz', clamp(g.zf * 1.1, 26, 42)); v('--eb', 14); v('--le', clamp(Math.min(g.hw * .078, g.cFH * .056), 27, 54)); v('--lz', clamp(Math.min(g.hw * .05, g.cFH * .036), 22, 36)); v('--ct', g.cSH); v('--ch', 0); g.s.forEach(function (s) { g.slots(s); }); g.areaC(); };
-  G.areaC = function () { var g = this; g.y1 = g.cFH - 16; g.s.forEach(function (s) { g.areaS(s); }); g.y0 = g.s[0].cy0; };
-  G.areaS = function (s) { var g = this, i = s.sl && s.sl.firstChild, a = g.cSH + 14 + (i ? i.offsetHeight : 0) + 8, h = clamp(g.zf * 1.1, 26, 42) * 1.35, e = g.cDn[s.k]; g.cHn[s.k].style.top = a + 'px'; s.cy0 = a + h + 4; e.style.top = s.cy0 + 'px'; e.style.height = (g.y1 - s.cy0) + 'px'; };
+    g.fs = clamp(Math.min(g.hw * (g.cPo ? .118 : .098), g.cFH * .07), 32, 84); g.sf = clamp(Math.min(g.hw * (g.cPo ? .094 : .08), g.cFH * .057), 29, 66); g.zf = clamp(g.sf * .68, 23, 42); if (g.cSm) { g.h1 = 44; g.fs = clamp(Math.min(g.hw * .08, g.cFH * .088), 26, 60); g.sf = clamp(Math.min(g.hw * .06, g.cFH * .062), 22, 44); g.zf = clamp(g.sf * .72, 18, 32); } g.R.classList.toggle('po', !!g.cPo);
+    v('--h1', g.h1); v('--sh', g.cSH); v('--hwx', g.hw); v('--mf', clamp(Math.min(g.W * .034, g.cFH * .048), 26, 56)); v('--hz', g.cTp()); v('--eb', 14); v('--le', clamp(Math.min(g.hw * .078, g.cFH * .056), 27, 54)); v('--lz', clamp(Math.min(g.hw * .05, g.cFH * .036), 22, 36)); v('--ct', g.cSH); v('--ch', 0); g.s.forEach(function (s) { g.slots(s); }); g.areaC(); };
+  G.cTp = function () { return this.cSm ? 20 : clamp(this.zf * 1.1, 26, 42); };
+  G.areaC = function () { var g = this; g.y1 = g.cFH - (g.cSm ? 10 : 16); g.s.forEach(function (s) { g.areaS(s); }); g.y0 = g.s[0].cy0; var c = g.e.C; /* 記住鏡頭現在的位置：作答的時候一直停在這裡，大招也不可以移動它 */ if (c && c.p) g.cHo = [c.p.clone(), c.l.clone(), c.fov]; };
+  G.areaS = function (s) { var g = this, i = s.sl && s.sl.firstChild, a = g.cSH + 14 + (i ? i.offsetHeight : 0) + (g.cSm ? 3 : 8), h = g.cTp() * 1.35, e = g.cDn[s.k]; g.cHn[s.k].style.top = a + 'px'; s.cy0 = a + h + 4; e.style.top = s.cy0 + 'px'; e.style.height = (g.y1 - s.cy0) + 'px'; };
   /* 格子：先縮小一點點；英文不到 27 像素還放不下 ➜ 排成兩行（字太小看不清楚）*/
-  G.slots = function (s) { var g = this; if (!g.calm) return O.slots.call(g, s); O.slots.call(g, s); var n = s.sl.firstChild, f = g.sf, z = g.zf, set = function () { n.style.setProperty('--sf', f + 'px'); n.style.setProperty('--zf', z + 'px'); }, W = g.hw - 22; n.style.flexWrap = 'nowrap'; n.style.maxWidth = ''; set(); while (n.offsetWidth > W && f > 27) { f *= .95; z = Math.max(20, z * .96); set(); } if (n.offsetWidth > W) { f = Math.max(27, g.sf * .86); z = Math.max(21, g.zf * .88); n.style.flexWrap = 'wrap'; n.style.justifyContent = 'center'; n.style.maxWidth = W + 'px'; set(); while (n.offsetHeight > f * 1.32 * 2.2 + z * 1.25 * 2.2 && f > 20) { f *= .95; z = Math.max(18, z * .96); set(); } } if (g.y1) g.areaS(s); };
+  G.slots = function (s) { var g = this; if (!g.calm) return O.slots.call(g, s); O.slots.call(g, s); var n = s.sl.firstChild, f = g.sf, z = g.zf, set = function () { n.style.setProperty('--sf', f + 'px'); n.style.setProperty('--zf', z + 'px'); }, W = g.hw - 22; n.style.flexWrap = 'nowrap'; n.style.maxWidth = ''; set(); while (n.offsetWidth > W && f > (g.cSm ? 20 : 27)) { f *= .95; z = Math.max(g.cSm ? 16 : 20, z * .96); set(); } if (n.offsetWidth > W) { f = Math.max(g.cSm ? 20 : 27, g.sf * .86); z = Math.max(g.cSm ? 16 : 21, g.zf * .88); n.style.flexWrap = 'wrap'; n.style.justifyContent = 'center'; n.style.maxWidth = W + 'px'; set(); while (n.offsetHeight > f * 1.32 * 2.2 + z * 1.25 * 2.2 && f > 20) { f *= .95; z = Math.max(18, z * .96); set(); } } if (g.y1) g.areaS(s); };
 
   /* ===== 字牌 ===== */
   G.tip = function (s, h) { this.cHn[s.k].innerHTML = h || ''; };
@@ -70,7 +71,9 @@
   G.slow = function (t, k) { if (!this.calm) O.slow.call(this, t, k); };
 
   /* ===== 時間：不震、不閃；大招一個一個演 ===== */
-  G.sim = function (dt) { var g = this; O.sim.call(g, dt); if (!g.calm) return; var e = g.e; e.C.sh = 0; e.pp.fl = 0; e.pp.ca = 0; if (g.cQ.length && (g.phase === 'play' || g.phase === 'tut') && !g.mode.calm.busy(g)) g.mode.calm.full(g, g.cQ.shift()); };
+  G.sim = function (dt) { var g = this; O.sim.call(g, dt); if (!g.calm) return; var e = g.e, h = g.cHo, on = g.phase === 'play' || g.phase === 'tut'; if (g.cQ.length && on && !g.mode.calm.busy(g)) g.mode.calm.full(g, g.cQ.shift()); /* 大招可能會動鏡頭 ➜ 最後才把鏡頭放回去 */ e.CV.forEach(function (c) { if (c) c.sh = 0; }); e.pp.fl = 0; e.pp.ca = 0; if (h && !(g.mode.views > 1) && on) { e.C.p.copy(h[0]); e.C.l.copy(h[1]); e.C.fov = h[2]; e.C.sp = 1; e.C.ro = 0; } };
+  /* 🔒 誰贏 ＝ 排好比較多句的人（一樣多 ➜ 看下一句放了幾個字 ➜ 再看血量或公尺）*/
+  G.val = function (s) { var g = this; if (!g.calm) return O.val.call(g, s); return s.done * 1000 + s.wi * 10 + Math.min(9, g.mode.val ? g.mode.val(g, s) / 1000 : s.hp * .05); };
   G.finish = function () { var g = this; if (g.calm && g.phase !== 'end') { /* 還在排隊的大招 ＝ 直接算，不可以白白排好一句 */ g.cQ.forEach(function (s) { var t = g.s[1 - s.k]; g.hit(t, 26, [0, 0], { num: '' }); }); g.cQ = []; g.cHn.concat(g.cDn).forEach(function (x) { x.innerHTML = ''; }); } O.finish.call(g); };
   G.vsTick = function (dt) { O.vsTick.call(this, dt); if (this.calm) this.yT.style.opacity = this.phase === 'play' ? 1 : 0; };
 

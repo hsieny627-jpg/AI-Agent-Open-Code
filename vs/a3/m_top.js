@@ -54,8 +54,10 @@
     var O = { G: G, I: I, P: P, L: L, bl: bl, au: au, am: am, a: rnd(0, 6), burst: 0 }; e.ups.push(function () { bl.uniforms.uT.value = au.uniforms.uT.value = e.t; }); return O;
   }
 
-  A.def('top', { name: '雷霆 陀螺', how: '手指 往 字 的 方向 一彈，陀螺 衝過去！', gap: 1.9, cy: .60, ci: .80,
+  A.def('top', { name: '雷霆 陀螺', how: '點一下對的字；排好一句，陀螺必殺！', gap: 1.9, cy: .60, ci: .80,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '手指 往 那個 字 <u>一彈</u>，陀螺 就 <u>衝過去</u>！', '湊完 一句 ➜ <u>超級 必殺</u>！'],
+    /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
+    calm: { s3: '湊完一句 ➜ <u>超級必殺</u>！', busy: function (g) { return g.s.some(function (s) { return s.ut || s.koT > 0; }); }, full: function (g, s) { g.mode.ult(g, s); }, word: function (g, s, i, n) { if (i) g.e.ring(V(s.x, .3, s.z), 1.1, { c: s.col2, m: .3, rx: -Math.PI / 2 }); } },
     stage: function (g, e) { E3.STG.steeldome(e); g.s.forEach(function (s) {
         s.O = mk(g, s); s.x = -s.d * 3; s.z = .3; s.y = 0; s.ux = s.uz = 0; s.wb = 0; s.pw = 0; s.rp = 1; s.lx = s.lz = 0; s.halo = C.halo(g, s, { flat: 1, a: .75, hy: function (p) { return by(p) + .05; } }); s.rbs = [C.ribbon(g, 26, .5, s.col, 0), C.ribbon(g, 26, .16, '#ffffff', 0)];
         s.M = C.fighter(g, s, { x: -s.d * 6.5, y: 1.2, z: -4.3, h: 2.7, ph: 1.2, px: -1.25, py: 1.3, turn: .25 });
@@ -69,7 +71,7 @@
         var sm = s.sm = E3.fxm('vec2 q=(vUv-.5)*2.;float r=length(q),a=atan(q.y,q.x)*uR;float sw=a+uT*7.-log(r+.06)*2.9;float n=texture2D(uN,vec2(sw*.159155*2.,r*.55-uT*.5)).g*.6+texture2D(uN,vec2(sw*.159155*5.,r*1.3-uT*.9)).b*.4;float arm=.5+.5*cos(sw*3.);float d=smoothstep(.30,.78,n*.75+arm*.42)*smoothstep(1.,.55,r)*smoothstep(.05,.16,r);vec3 c=mix(uD*.6,uC,smoothstep(.35,.7,n*.6+arm*.4));c=mix(c,vec3(1.5),smoothstep(.78,1.,n*.6+arm*.45));float ed=smoothstep(.035,.0,abs(r-.93-.03*sin(a*9.+uT*9.)));gl_FragColor=vec4((c*d*1.25+uC*ed*.9)*uA,d*uA*.55);', { nb: 1, c: s.col2, d: s.col, f0: 'uniform float uR;', u: { uR: 1 } }); sm.uniforms.uR = { value: s.k ? -1 : 1 }; sm.blending = T.CustomBlending; sm.blendSrc = T.OneFactor; sm.blendDst = T.OneMinusSrcAlphaFactor; [[3.6, .25], [2.9, 1.5]].forEach(function (q, i) { var o = new T.Mesh(new T.PlaneGeometry(q[0] * 2, q[0] * 2).rotateX(-Math.PI / 2), sm); o.position.y = q[1]; o.rotation.y = i * 1.1; o.frustumCulled = false; o.renderOrder = 34 + i * 5; s.TW.add(o); });
         s.TW.visible = false; s.tm = m; e.S.add(s.TW); e.ups.push(function () { m.uniforms.uT.value = sm.uniforms.uT.value = e.t; }); });
       this.size(g); },
-    size: function (g) { var por = g.por, fv = 42, k = Math.tan(fv * Math.PI / 360), a = g.W / g.H, D = Math.max(por ? 0 : 13.2, 7.1 / (k * a)), el = 50 * Math.PI / 180, m = g.cm = { x: 0, y: D * Math.sin(el), z: por ? -.2 : .25, D: D * Math.cos(el), ly: 0, fov: fv, hw: 7.1 }; g.e.look([0, m.y, m.z + m.D], [0, 0, m.z], fv, .1); g.y0 = g.h1 + g.sf * 1.32 + g.zf * 1.25 + 26; g.y1 = g.H - 8; g.hx = por ? 2.9 : 3.35; },
+    size: function (g) { var por = g.por, fv = 42, k = Math.tan(fv * Math.PI / 360), a = g.W / g.H, D = g.calm ? Math.max(8.6, 5.6 / (k * a)) : Math.max(por ? 0 : 13.2, 7.1 / (k * a)), el = (g.calm ? 40 : 50) * Math.PI / 180, m = g.cm = { x: 0, y: D * Math.sin(el), z: por ? -.2 : .25, D: D * Math.cos(el), ly: 0, fov: fv, hw: 7.1 }; g.e.look([0, m.y, m.z + m.D], [0, 0, m.z], fv, .1); if (g.calm) { g.y0 = g.h1 + 4; g.y1 = g.H - 4; } else { g.y0 = g.h1 + g.sf * 1.32 + g.zf * 1.25 + 26; g.y1 = g.H - 8; } g.hx = por ? 2.9 : 3.35; },
     lay: function (g, s) { C.around(g, s); }, words: function (g, s) { g.pack(s, 1).forEach(function (o, i) { g.tile(s, o.t, o.i, { dl: i * .07 }); }); g.lay(s); },
     pick: function (g, s, i) { return C.aim(g, s, i, g.e.scr(V(s.x, .6, s.z), 0)); },
     down: function (g, s, i) { if (s.koT > 0 || s.ut) return; s.aim = 1; s.tg = this.pick(g, s, i); }, move: function (g, s, i) { if (s.aim) s.tg = this.pick(g, s, i); }, up: function (g, s, i) { if (!s.aim) return; s.aim = 0; var q = s.tg; s.tg = null; if (q && !q.dead && !s.ut && !(s.koT > 0)) { if (s.go) s.nx = q; else this.dash(g, s, q); } },

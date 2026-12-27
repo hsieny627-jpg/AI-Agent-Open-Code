@@ -219,6 +219,15 @@ ${require('../score/_l3.js').css}
 #va3w{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,4,15,.94)}#va3w b{font-size:clamp(40px,8vh,84px);color:#FFE07A}#va3w span{font-size:clamp(26px,4.4vh,44px);font-weight:800;color:#fff}
 .va3r{align-self:center;color:#8EFFFF;font-weight:900;font-size:clamp(20px,2.9vh,30px)}.va3r b{font-size:1.3em;color:#fff}.va3r small{font-size:.72em;color:#C9C3F2;margin-left:6px}
 /* 開場示範：3D 對戰只有 3 行說明 ➜ 字放大 */.vpmd .pmd.a3{height:clamp(150px,25vh,270px)}.vpmd .pmd.a3~.pmst{gap:8px;max-width:1100px}.vpmd .pmd.a3~.pmst span{font-size:clamp(20px,2.7vh,30px)}
+/* 2026-12-28 第一百五十次（老師訊息 123：字要大、按鈕要小）：老師的電腦畫面放大 175%，網頁只有 1080×466 ➜ 開場一頁看得完、題目和選項的字放大。平板的高度都超過 640，不受影響 */
+@media (orientation:landscape) and (max-height:640px){
+#vcv{gap:8px;padding:8px 14px 12px}#vcv .vci{font-size:27px;line-height:1.2}#vcv .vcs{font-size:20px;line-height:1.25;margin:0}
+#vcv .vil{width:min(1050px,97vw);display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}#vcv .vil li{padding:5px 12px;font-size:20px;line-height:1.22;gap:10px}#vcv .vil li i{white-space:nowrap}
+#vcv .vbig{min-height:56px;font-size:27px;padding:4px 28px}#vcv .vghost{min-height:48px}
+#vcv .vpmd{margin:0}#vcv .vpmd .pmd,#vcv .vpmd .pmd.a3{height:122px}#vcv .vpmd .pmst{gap:5px}#vcv .vpmd .pmst span,#vcv .vpmd .pmd.a3~.pmst span{font-size:20px;line-height:1.15;padding:3px 10px}#vcv .vpmd~.vil{gap:5px 10px}#vcv .vpmd~.vil li{padding:3px 12px}
+.vh{gap:7px;padding:7px 12px 8px}.vq{font-size:31px;line-height:1.34;padding:7px 10px}.vb{font-size:33px;line-height:1.15;min-height:58px}.vtfc,.vsen{font-size:30px;padding:10px}.vst{font-size:17px;line-height:1.15}.vh:not(.q1) .vo.zy .vb{font-size:38px}.vh.q1:not(.q3) .vo.zy .vb{font-size:30px}.vh:not(.q2) .vq .vask{font-size:20px;line-height:1.15;margin-bottom:0}.vh:not(.q2) .vq .vqq{font-size:32px;line-height:1.25}
+.vh.fb{flex-flow:row wrap;align-content:center;gap:5px 10px}.vh.fb>*{flex:0 1 auto}.vh.fb .vfh{font-size:24px;line-height:1.15}.vh.fb .vrgt{flex:0 1 auto;min-width:56%}.vh.fb .vwhy{margin:0}.vh.fb .w3{margin:0;padding:3px 8px}.vh.fb .vwrg s .vazL,.vh.fb .vwrg s .vzy,.vh.fb .vwrg s .vazz,.vh.fb .vwrg s .gok{font-size:19px}.vh.fb .rp2{min-height:44px;padding:4px 12px}.vh.fb.t3{gap:1px 10px;padding-top:2px;padding-bottom:2px}.vh.fb.t3 .rp2{min-height:36px;padding:1px 12px}
+}
 /* 這 一頁 自己 問 左邊、右邊 登入 ➜ 不 用「請問 這是您嗎？」*/#scwho,#scbar{display:none!important}`;
 const PMD = require('./_pmdemo.js');   /* 2026-12-14 第一百一十八次：5 種 玩法 秒懂 動畫 */
 const html = `<!DOCTYPE html>
