@@ -2,10 +2,11 @@
  * 每答完 3 題 ➜ 一場 3D 對戰（約 22 秒，每一場換一種）➜ 再答 3 題 … 做到目標題數、時間到為止。
  * 🔒 對戰的輸贏不算進 💯 正確率、⚡ 速度分數；答對幾題只決定「對戰開始的時候有多強」。
  * 🔒 絕對不可以卡住：3D 程式選到這個玩法才在背景下載；下載不到、平板跑不動、畫面停住 ➜ 自動跳過，繼續答題；老師結束、時間到、重新開始 ➜ 馬上收掉。
- * 引擎和 20 種對戰 ＝ vs/a3/（規格 vs/2026-12-24_第一百五十次_3D對戰_計畫.md）；試玩頁 ＝ listen/2026-12-24_A3/。只寫 iOS 14 看得懂的寫法。 */
+ * 引擎和 19 種對戰 ＝ vs/a3/（規格 vs/2026-12-24_第一百五十次_3D對戰_計畫.md）；試玩頁 ＝ listen/2026-12-24_A3/。只寫 iOS 14 看得懂的寫法。 */
 var VSA3 = (function () {
   var KIT = ['three.min', 'eng', 'h/list', 'stages', 'game', 'calm', 'cast', 'kit', 'horde', 'solo', 'bots', 'deck', 'rex', 'roof', 'sky', 'jets', 'vg', 'k_fire', 'pick'],
-    ORD = ['fish', 'hoop'],   /* 🔒 只放改成「點一下就算、畫面不動」的（vs/a3/calm.js；老師訊息 121、122）；改好一種加一種 */
+    /* 🔒 只放改成「點一下就算、畫面不動」的（vs/a3/calm.js；老師訊息 121、122）。19 種全部改好了；2026-12-28 老師：「17 種 3D 對戰，請 放進 現場任務 左右對戰。」 */
+    ORD = ['fish', 'hoop', 'light', 'kick', 'swing', 'hammer', 'beam', 'snake', 'gem', 'hockey', 'tower', 'gun', 'storm', 'dragon', 'top', 'cannon', 'race', 'siege', 'blade'],
     EASY = ['hoop', 'fish'],   /* 第一場先出最容易懂的 */
     SEC = 22, st = 0, cbs = [], G = null, box = null, iv = 0, iv2 = 0, PK = null, cur = null, bad = 0, bag = [];
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
