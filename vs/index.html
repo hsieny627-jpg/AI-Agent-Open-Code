@@ -2779,14 +2779,14 @@ var VSZH = (function () {
 })();
 
 /* vs/_a3.js — 🆕 3D 對戰接進 ⚔️ 左右對戰（2026-12-27 第一百五十次，老師訊息 92 第 11 點「3D 遊戲暫時全部換進左右對戰」、訊息 104「明天請某些班級的全部學生試玩新的左右對戰 25 題闖關」）
- * 每答完 3 題 ➜ 一場 3D 對戰（約 22 秒，每一場換一種，20 種）➜ 再答 3 題 … 做到目標題數、時間到為止。
+ * 每答完 3 題 ➜ 一場 3D 對戰（約 22 秒，每一場換一種）➜ 再答 3 題 … 做到目標題數、時間到為止。
  * 🔒 對戰的輸贏不算進 💯 正確率、⚡ 速度分數；答對幾題只決定「對戰開始的時候有多強」。
  * 🔒 絕對不可以卡住：3D 程式選到這個玩法才在背景下載；下載不到、平板跑不動、畫面停住 ➜ 自動跳過，繼續答題；老師結束、時間到、重新開始 ➜ 馬上收掉。
  * 引擎和 20 種對戰 ＝ vs/a3/（規格 vs/2026-12-24_第一百五十次_3D對戰_計畫.md）；試玩頁 ＝ listen/2026-12-24_A3/。只寫 iOS 14 看得懂的寫法。 */
 var VSA3 = (function () {
-  var KIT = ['three.min', 'eng', 'h/list', 'stages', 'game', 'cast', 'kit', 'horde', 'solo', 'bots', 'deck', 'rex', 'roof', 'sky', 'jets', 'vg', 'k_fire', 'pick'],
-    ORD = ['fish', 'hoop', 'light', 'kick', 'swing', 'hammer', 'mech', 'beam', 'snake', 'gem', 'hockey', 'tower', 'gun', 'storm', 'dragon', 'top', 'cannon', 'race', 'siege', 'blade'],
-    EASY = ['hoop', 'kick', 'gun', 'cannon', 'hammer', 'blade'],   /* 第一場先出最容易懂的 */
+  var KIT = ['three.min', 'eng', 'h/list', 'stages', 'game', 'calm', 'cast', 'kit', 'horde', 'solo', 'bots', 'deck', 'rex', 'roof', 'sky', 'jets', 'vg', 'k_fire', 'pick'],
+    ORD = ['fish', 'hoop'],   /* 🔒 只放改成「點一下就算、畫面不動」的（vs/a3/calm.js；老師訊息 121、122）；改好一種加一種 */
+    EASY = ['hoop', 'fish'],   /* 第一場先出最容易懂的 */
     SEC = 22, st = 0, cbs = [], G = null, box = null, iv = 0, iv2 = 0, PK = null, cur = null, bad = 0, bag = [];
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var clean = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); };
@@ -2795,7 +2795,7 @@ var VSA3 = (function () {
   /* 程式：一個一個照順序下載；每個最多試 2 次 */
   function load(cb) { if (cb) { if (st === 2 || st === -1) { cb(st === 2); return; } cbs.push(cb); } if (st) return; st = 1; if (!gl()) { fin(-1); return; }
     var L = KIT.concat(ORD.map(function (m) { return 'm_' + m; }));
-    (function nx(i, n) { if (i >= L.length) { try { E3.base('a3/'); fin(typeof A3 !== 'undefined' && A3.MODES ? 2 : -1); } catch (e) { fin(-1); } return; }
+    (function nx(i, n) { if (i >= L.length) { try { E3.base('a3/'); if (typeof A3 !== 'undefined' && A3.MODES) ORD = ORD.filter(function (m) { return A3.MODES[m] && A3.MODES[m].calm; }); /* 🔒 只出「點一下就算、畫面不動」的（calm.js；老師訊息 121）*/ fin(ORD.length ? 2 : -1); } catch (e) { fin(-1); } return; }
       var s = document.createElement('script'); s.src = 'a3/' + L[i] + '.js'; s.onload = function () { nx(i + 1, 0); }; s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); if (n < 1) setTimeout(function () { nx(i, n + 1); }, 900); else if (/^m_/.test(L[i])) { ORD = ORD.filter(function (m) { return 'm_' + m !== L[i]; }); nx(i + 1, 0); } else fin(-1); }; document.head.appendChild(s); })(0, 0); }
   function fin(v) { st = v; var L = cbs; cbs = []; L.forEach(function (f) { try { f(v === 2); } catch (e) { } }); }
   function on() { return st !== -1 && bad < 2; }
