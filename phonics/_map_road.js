@@ -32,37 +32,37 @@ async function qkPlay(w){const root=$('#stage'),me=++TOK,T=pcParts(w);PAUSED=fal
   el.classList.add('seen','on');qsa(el,'.dt i').forEach(d=>d.classList.add('on'));const t0=Date.now();await sayQ(a,me);const left=620-(Date.now()-t0);if(left>0&&!FAST)await wait(left);el.classList.remove('on')}
  if(me!==TOK)return;cks.forEach(e=>e.classList.add('seen'));await wait(260);await sayWhole(row,T.au,me);if(me!==TOK)return;await wait(120);qs(root,'.wpc').classList.add('show');await wait(1500)}
 /* 一條路的順序：[站, 種類, 代號, 名字] */
-const RDL=[];RDS.forEach((s,n)=>s[2].forEach(x=>RDL.push([n+1,'k',x[0],x[1]])));[3,4].forEach(g=>RDW[g].forEach(x=>RDL.push([7,'w',x[0],x[0],g])));
+const RDL=[];VWG.forEach((g,i)=>g[2].forEach(x=>RDL.push([0,'v',x[0],x[1],i+1])));   /* ⭐ 母音站（_map_vow.js）排最前面 */RDS.forEach((s,n)=>s[2].forEach(x=>RDL.push([n+1,'k',x[0],x[1]])));[3,4].forEach(g=>RDW[g].forEach(x=>RDL.push([7,'w',x[0],x[0],g])));
 let RDK=-1,RDT=0,RDG=LS.g('rdg',3);const RDCH=SC.filter(x=>x.k!=='chain').length,rdCut=()=>{if(SC.length>RDCH)SC.length=RDCH;if(SCI>=RDCH)SCI=0};
 function rdDraw(){let o=$('#road');if(!o){o=H('div','');o.id='road';$('#s_ani').insertBefore(o,$('#s_ani').firstChild)}
  const sn=LS.g('rdsn',[]),bt=(n,cls,a,b,ok)=>'<button class="rdb '+cls+(ok?' ok':'')+'" data-rd="'+n+'"><b>'+a+'</b><small>'+b+'</small></button>';let n=0;
- o.innerHTML='<div class="rdh"><h2>🚀 從 CVC 到課本單字</h2><span>點一下，馬上播</span><a class="rd3" href="go.html#secret">🤖 第一次上課：先看 3D 動畫「拼音的秘密」</a></div><div class="rds">'+RDS.map((s,i)=>{const h='<div class="rdst s'+(i+1)+'"><div class="rdt"><i>'+(i+1)+'</i><b>'+s[0]+'</b><em>'+s[1]+'</em><button class="rdr" data-rdrun="'+n+'">▶ 連播</button></div><div class="rdbs">'+s[2].map(x=>bt(n++,'',x[1],x[2],sn.indexOf(x[0])>=0)).join('')+'</div></div>';return h}).join('')+
+ o.innerHTML='<div class="rdh"><h2>🚀 從 CVC 到課本單字</h2><span>點一下，馬上播</span><a class="rd3" href="go.html#secret">🤖 第一次上課：先看 3D 動畫「拼音的秘密」</a></div>'+vwHome(()=>n++,sn)+'<div class="rds">'+RDS.map((s,i)=>{const h='<div class="rdst s'+(i+1)+'"><div class="rdt"><i>'+(i+1)+'</i><b>'+s[0]+'</b><em>'+s[1]+'</em><button class="rdr" data-rdrun="'+n+'">▶ 連播</button></div><div class="rdbs">'+s[2].map(x=>bt(n++,'',x[1],x[2],sn.indexOf(x[0])>=0)).join('')+'</div></div>';return h}).join('')+
   '<div class="rdst s7"><div class="rdt"><i>7</i><b>課本單字</b><button data-rdg="3" class="rdgb'+(RDG===3?' on':'')+'">三年級</button><button data-rdg="4" class="rdgb'+(RDG===4?' on':'')+'">四年級</button>'+qkSeg()+'<button class="rdr" data-rdrun="'+RDL.findIndex(x=>x[0]===7&&x[4]===RDG)+'">▶ 連播</button></div><div class="rdbs">'+[3,4].map(g=>RDW[g].map(x=>{const k=n++;return g===RDG?bt(k,'w'+(RDQ?' qk':''),x[1]+' '+x[0],x[2],sn.indexOf(x[0])>=0):''}).join('')).join('')+'</div></div>'+
   '<div class="rdst s8"><div class="rdt"><i>🎮</i><b>會了！來玩</b><em>3D 機甲</em></div><div class="rdbs"><a class="rdb g" href="go.html#lab"><b>🤖 結構基礎</b><small>子＋母＋子</small></a><a class="rdb g" href="go.html#lab2"><b>🤖🤖 結構進階</b><small>bed＋room</small></a><a class="rdb g" href="go.html#g3"><b>🏁 三年級</b><small>25 題闖關</small></a><a class="rdb g" href="go.html#g4"><b>🏁 四年級</b><small>25 題闖關</small></a></div></div></div>'+
   '<div class="rdf"><button id="rdOld">📑 全部 '+RDCH+' 段</button><small class="rdcr">📷 貓的照片：zaimoku_woodpile（CC BY 2.0，creativecommons.org/licenses/by/2.0）；其他照片：Pexels</small></div>';
  $('#rdOld').onclick=()=>{rdOff();rdCut();scCard(SCI);idxDraw()}}
 function qkSeg(){return '<span class="rdsg"><button data-rdq="0" class="'+(RDQ?'':'on')+'">🎬 一步一步</button><button data-rdq="1" class="'+(RDQ?'on':'')+'">⏩ 快速複習</button></span>'}
-function rdOff(){RDK=-1;RDT++;const s=$('#s_ani');s.classList.remove('road','rdp','qkon');document.body.classList.remove('rdpon')}
+function rdOff(){RDK=-1;RDT++;const s=$('#s_ani');s.classList.remove('road','rdp','qkon','vwon');document.body.classList.remove('rdpon')}
 /* 會捲動的是 main，不是整個網頁（2026-12-27 抓到：以前從最下面的第 7 站點一個字，畫面不會回到最上面）；回一條路 ➜ 回到剛剛看的那個地方 */
 let RDSC=0;const mnTop=y=>{const m=$('main');if(m)m.scrollTop=y||0};
-function rdShow(){rdCut();TOK++;PAUSED=false;AU.pause();rdDraw();const s=$('#s_ani');s.classList.remove('rdp','qkon');document.body.classList.remove('rdpon');s.classList.add('road');RDK=-1;RDT++;$('#scIdx').hidden=true;mnTop(RDSC)}
+function rdShow(){rdCut();TOK++;PAUSED=false;AU.pause();rdDraw();const s=$('#s_ani');s.classList.remove('rdp','qkon','vwon');document.body.classList.remove('rdpon');s.classList.add('road');RDK=-1;RDT++;$('#scIdx').hidden=true;mnTop(RDSC)}
 /* 馬上播第 n 個；auto ＝ 連播 */
-async function rdGo(n,auto){const L=RDL[n];if(!L)return rdShow();const s=$('#s_ani');if(s.classList.contains('road'))RDSC=$('main').scrollTop;s.classList.remove('road');s.classList.add('rdp');document.body.classList.add('rdpon');$('#game').hidden=true;$('#scIdx').hidden=true;RDK=n;const my=++RDT;let i;
- if(L[1]==='w'){i=RDCH;SC[i]=chainScene(L[2])}else i=SC.findIndex(x=>x.k===L[2]);
+async function rdGo(n,auto){const L=RDL[n];if(!L)return rdShow();const s=$('#s_ani');if(s.classList.contains('road'))RDSC=$('main').scrollTop;s.classList.remove('road');s.classList.add('rdp');document.body.classList.add('rdpon');$('#game').hidden=true;$('#scIdx').hidden=true;RDK=n;const my=++RDT,VW=L[1]==='v';let i;
+ if(VW)i=-1;else if(L[1]==='w'){i=RDCH;SC[i]=chainScene(L[2])}else i=SC.findIndex(x=>x.k===L[2]);
  const sn=LS.g('rdsn',[]);if(sn.indexOf(L[2])<0){sn.push(L[2]);LS.s('rdsn',sn)}
  let b=$('#rdbar');if(!b){b=H('div','');b.id='rdbar';s.insertBefore(b,s.firstChild)}
  const S7=L[0]===7,M=RDL.filter(x=>x[0]===L[0]&&x[4]===L[4]),j=M.indexOf(L);
- b.innerHTML='<button id="rdBk" class="gold">🚀 回一條路</button><button id="rdPv"'+(n?'':' disabled')+'>◀ 上一個</button><span class="rdn"><i>'+L[0]+'</i>'+(S7?(L[4]===3?'三年級':'四年級')+'課本單字':RDS[L[0]-1][0])+'　<b>'+(j+1)+'／'+M.length+'</b></span><button id="rdNx"'+(n<RDL.length-1?'':' disabled')+'>下一個 ▶</button><button id="rdAu" class="'+(auto?'on':'')+'">'+(auto?'⏹ 停止連播':'▶▶ 連播')+'</button>'+(S7?qkSeg():'');
- $('#rdBk').onclick=rdShow;$('#rdPv').onclick=()=>rdGo(n-1);$('#rdNx').onclick=()=>rdGo(n+1);$('#rdAu').onclick=()=>{if(auto){auto=0;$('#rdAu').textContent='▶▶ 連播';$('#rdAu').classList.remove('on');RDK=n;s.dataset.au=''}else rdGo(n,1)};s.dataset.au=auto?'1':'';
- mnTop(0);const QK=S7&&RDQ;s.classList.toggle('qkon',!!QK);const p=QK?qkPlay(L[2]):scPlay(i,'step'),t=TOK;await p;if(RDT!==my)return;/* 子音母音那一段（cv）最後會自己多唸一次 cat ＝ TOK 多 1 */const u=TOK;$('#rdNx').classList.add('pulse');
- if(u-t<=(SC[i].cv?1:0)&&s.dataset.au==='1'&&n<RDL.length-1&&RDL[n+1][0]===L[0]&&RDL[n+1][4]===L[4]){await wait(QK?700:2000);if(TOK===u&&RDT===my&&s.dataset.au==='1')rdGo(n+1,1)}}
+ b.innerHTML='<button id="rdBk" class="gold">🚀 回一條路</button><button id="rdPv"'+(n?'':' disabled')+'>◀ 上一個</button><span class="rdn"><i>'+(VW?'⭐':L[0])+'</i>'+(VW?VWG[L[4]-1][0]:S7?(L[4]===3?'三年級':'四年級')+'課本單字':RDS[L[0]-1][0])+'　<b>'+(j+1)+'／'+M.length+'</b></span><button id="rdNx"'+(n<RDL.length-1?'':' disabled')+'>下一個 ▶</button><button id="rdAu" class="'+(auto?'on':'')+'">'+(auto?'⏹ 停止連播':'▶▶ 連播')+'</button>'+(S7?qkSeg():'')+(VW?'<button id="rdVq" data-vq="1">🏁 25 題</button>':'');
+ $('#rdBk').onclick=rdShow;$('#rdPv').onclick=()=>rdGo(n-1);$('#rdNx').onclick=()=>rdGo(n+1);$('#rdAu').onclick=()=>{if(auto){auto=0;$('#rdAu').textContent='▶▶ 連播';$('#rdAu').classList.remove('on');RDK=n;s.dataset.au=''}else rdGo(n,1)};s.dataset.au=auto?(auto===2?'2':'1'):'';
+ mnTop(0);const QK=S7&&RDQ;s.classList.toggle('qkon',!!QK);s.classList.toggle('vwon',VW);const p=VW?vwPlay(L[2]):QK?qkPlay(L[2]):scPlay(i,'step'),t=TOK;await p;if(RDT!==my)return;/* 子音母音那一段（cv）最後會自己多唸一次 cat ＝ TOK 多 1 */const u=TOK;$(VW&&RDL[n+1][1]!=='v'?'#rdVq':'#rdNx').classList.add('pulse');const A2=s.dataset.au==='2';
+ if(u-t<=(i>=0&&SC[i].cv?1:0)&&(s.dataset.au==='1'||A2)&&n<RDL.length-1&&RDL[n+1][0]===L[0]&&(A2||RDL[n+1][4]===L[4])){await wait(QK?700:2000);if(TOK===u&&RDT===my&&s.dataset.au)rdGo(n+1,A2?2:1)}}
 document.addEventListener('click',e=>{const q=x=>e.target.closest&&e.target.closest(x),s=$('#s_ani');
  if(s.classList.contains('rdp')){const n=q('[data-next],#aNext'),p=!n&&q('[data-prev],#aPrev');if(n||p){e.stopPropagation();e.preventDefault();rdGo(RDK+(n?1:-1));return}if(q('[data-sc]'))rdOff()}
  const pc=q('[data-pc]');if(pc){e.stopPropagation();const root=pc.closest('.pnl'),w=pc.closest('.wpc').dataset.w,k=pc.dataset.pc;if(k==='say'){sayWhole(qs(root,'.wpc .wrow'),pcParts(w).au,++TOK)}else if(k==='re'){if(RDK>=0)rdGo(RDK);else qkPlay(w)}else{const rw=qs(root,'.rows'),on=rw.classList.toggle('pcoff');qs(root,'.wpc').classList.toggle('sm',!on);pc.textContent=on?'👀 看剛剛的步驟':'🖼 看圖案和中文'}return}
  const qk=q('[data-rdq]');if(qk){e.stopPropagation();RDQ=+qk.dataset.rdq;LS.s('rdq',RDQ);if(s.classList.contains('rdp')&&RDK>=0)rdGo(RDK,s.dataset.au==='1');else rdDraw();return}
- if(s.classList.contains('rdp')&&s.classList.contains('qkon')&&q('#aAgain')){e.stopPropagation();e.preventDefault();rdGo(RDK);return}
+ if(s.classList.contains('rdp')&&(s.classList.contains('qkon')||s.classList.contains('vwon'))&&q('#aAgain')){e.stopPropagation();e.preventDefault();rdGo(RDK);return}
  const g=q('[data-rdg]');if(g){RDG=+g.dataset.rdg;LS.s('rdg',RDG);rdDraw();return}
- const r=q('[data-rdrun]');if(r){rdGo(+r.dataset.rdrun,1);return}const b=q('[data-rd]');if(b){rdGo(+b.dataset.rd);return}
+ const r=q('[data-rdrun]');if(r){rdGo(+r.dataset.rdrun,r.dataset.all?2:1);return}const b=q('[data-rd]');if(b){rdGo(+b.dataset.rd);return}
  if(q('#tabs button[data-tab="ani"]'))rdShow()},true);
 $$('#tabs button[data-tab="ani"]').forEach(b=>b.onclick=()=>{tab('ani');rdShow()});
 if(TAB==='ani'&&!(SC[SCI]&&SC[SCI].k==='chain')&&!/[?&](play|live)=/.test(location.search)&&(!FAST||window.__ROAD))rdShow();
