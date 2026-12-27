@@ -10,12 +10,8 @@
   function tx(h) { return nz(String(h || '').replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, '’').replace(/&amp;/g, '&')); }
   /* 說明文字：兩個中文字中間不空格（老師第三十五次） */
   function nosp(s) { return nz(s).replace(new RegExp('([' + HAN + '：，。？！、（）「」｜]) +(?=[' + HAN + '：，。？！、（）「」｜])', 'g'), '$1'); }
-  /* 整句中文：詞和詞空一格（老師第三十八次）。已經空好的照舊；沒有空的，用全站的詞表 ＋ 這一題自己的詞 */
-  function spz(z, ag) {
-    z = nz(z); if (new RegExp('[' + HAN + '] [' + HAN + ']').test(z)) return z; var D = {}, mx = 1, add = function (w) { if (w.length > 1) { D[w] = 1; mx = Math.max(mx, w.length); } };
-    (window.ZSPW || []).forEach(add); (ag || []).forEach(function (a) { String(a[1] || '').split(new RegExp('[^' + HAN + ']+')).forEach(add); });
-    return z.replace(new RegExp('[' + HAN + ']+', 'g'), function (r) { var out = [], i = 0, k, hit; while (i < r.length) { hit = 1; for (k = Math.min(mx, r.length - i); k > 1; k--) if (D[r.substr(i, k)]) { hit = k; break; } out.push(r.substr(i, hit)); i += hit; } return out.join(' '); });
-  }
+  /* 整句中文：詞和詞空一格（老師第三十八次）＝ ⚔️ 重做題目的時候就空好了（score/_zsp.js 的 sen）；這裡只整理 */
+  function spz(z) { return nz(z); }
   /* 語音檔：主題檔寫的路徑從 vs/ 算 ➜ 改成從網站最上面算 */
   function path(p) { if (!p) return ''; p = String(p); try { p = decodeURI(p); } catch (e) { } var a = ('vs/' + p).split('/'), o = []; a.forEach(function (x) { if (x === '..') o.pop(); else if (x && x !== '.') o.push(x); }); return o.join('/'); }
   function sec(t) { return Math.min(6, .45 + nz(t).length * .068); }
@@ -81,7 +77,7 @@
   function chunks(s, CH) { var W0 = split(s), o = [], i = 0, n, w; while (i < W0.length) { for (n = 4; n > 1; n--) { w = W0.slice(i, i + n).join(' '); if (i + n <= W0.length && CH[low(w)]) break; } if (n > 1) { o.push(W0.slice(i, i + n).join(' ')); i += n; } else o.push(W0[i++]); } return o; }
 
   function item(d, q) {
-    var k = d.g + '_' + d.k, ot = (q.ot && q.ot.length ? q.ot : q.o).map(nz), a0 = nz(q.dg ? '' : ot[0]), ask = tx((/<div class="vask">([\s\S]*?)<\/div>/.exec(q.t) || [])[1] || ''), m = mode(k, q, ask, a0), r = { i: q.i, k: k, f: q.f || '', m: m, ask: nosp(ask), en: nz(q.ae), z: spz(q.az, q.ag) }, g, t, T, i;
+    var k = d.g + '_' + d.k, ot = (q.ot && q.ot.length ? q.ot : q.o).map(nz), a0 = nz(q.dg ? '' : ot[0]), ask = tx((/<div class="vask">([\s\S]*?)<\/div>/.exec(q.t) || [])[1] || ''), m = mode(k, q, ask, a0), r = { i: q.i, k: k, f: q.f || '', m: m, ask: nosp(ask), en: nz(q.ae), z: spz(q.az) }, g, t, T, i;
     if (m === 'D') { r.m = 'D'; r.t = q.dg.w.map(function (w, j) { return [nz(w[0]), nz(q.dg.ans[j])]; }); r.d = q.dg.pool.map(nz); r.t.forEach(function (x) { var j = r.d.indexOf(x[1]); if (j >= 0) r.d.splice(j, 1); }); r.a = aud(q.gl && q.gl[0] && q.gl[0].au || q.au, q.ae); r.rv = 1; return r; }
     if (m !== 'C') {
       g = null; (q.gl || []).forEach(function (x) { if (!g && low(lineEn(x)) === low(a0)) g = x; }); r.en = a0; t = align(a0, g ? g.t : q.ag, r.z);
