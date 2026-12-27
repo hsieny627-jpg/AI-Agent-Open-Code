@@ -709,7 +709,13 @@ var XPAGES = [
 var TRX = {
   "He's a farmer.":'他是一位農夫。', "He's a student.":'他是一位學生。', "She's a cook.":'她是一位廚師。',
   'Is he my father?':'他是我的爸爸嗎？', 'Is she my mother?':'她是我的媽媽嗎？', 'Is he my grandfather?':'他是我的爺爺嗎？',
-  'He is my uncle.':'他是我的叔叔。', 'She is my aunt.':'她是我的阿姨。', "It's a book.":'它是一本書。'
+  'He is my uncle.':'他是我的叔叔。', 'She is my aunt.':'她是我的阿姨。', "It's a book.":'它是一本書。',
+  /* 2026-12-27：🔄 變身術、🪤 陷阱、📝 複習題 的這幾句以前沒有整句中文（答錯頁少一行；老師看板、左右對戰寫成「是 他 你的 爸爸」「🙋 句尾是 .」）*/
+  'Is he your father?':'他是你的爸爸嗎？', 'Is he your uncle?':'他是你的叔叔嗎？', 'Is he my brother?':'他是我的哥哥嗎？', 'Is your brother a nurse?':'你的哥哥是一位護理師嗎？',
+  'He is your uncle.':'他是你的叔叔。', 'She is your aunt.':'她是你的阿姨。', 'He is your grandpa.':'他是你的爺爺。', 'She is your mom.':'她是你的媽媽。',
+  'He is my brother.':'他是我的哥哥。', 'She is my mother.':'她是我的媽媽。', 'She is my grandmother.':'她是我的奶奶。',
+  'Your dad is a teacher.':'你的爸爸是一位老師。', 'Your brother is a nurse.':'你的哥哥是一位護理師。', 'My father is a cook.':'我的爸爸是一位廚師。',
+  'Who is she?':'她是誰？', "Who's your father?":'你的爸爸是誰？'
 };
 /* 2026-10-16 C4 第 7 題：在家複習〔📘 Review 1〕句型卡 ＝ 教學網站 review1.html 同一份卡片＋同一組 📝 複習（成績算在一起，來源 🏠 在家）；
    〔🔒 開關〕代號 r1-s（sentences/_review_sites.js） */

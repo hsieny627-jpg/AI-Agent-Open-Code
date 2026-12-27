@@ -28,18 +28,26 @@ const QB = require('../live/_qbank.js')(), TDIR = path.join(__dirname, 't'), TLI
 if (!fs.existsSync(TDIR)) fs.mkdirSync(TDIR);
 const unI = h => String(h == null ? '' : h).replace(/§i:([^§]+)§/g, (m, k) => QB.ICON[k] || '');
 const stripT = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const MEMLB = {};
+const MEMLB = {}, FILLBAD = [];
 [3, 4].forEach(g => QB.LIST[g].forEach(k => { const G = QB.GR[k];
   const qs = G.qs.filter(q => q.ty === 'mc' && !q.ls && !q.al && q.o && q.o.length >= 2 && q.o.length <= 4).map(q => ({
     t: unI(q.t), o: q.o.map(unI), ot: q.ot, h: q.o.map((x, j) => j ? (q.h || '') : ''), ag: (q.ag || []).reduce((o, w) => { if (/^[.?!,]+$/.test(w[0]) && o.length) o[o.length - 1] = [o[o.length - 1][0] + w[0], o[o.length - 1][1]]; else o.push(w); return o; }, []),   /* 句點、問號 接 在 前一個 字 */ az: q.az || (q.ag || []).map(w => w[1]).filter(Boolean).join(' ') || stripT((/<small>([\s\S]*?)<\/small>/.exec(q.t) || ['', ''])[1]),   /* 沒有 整句 翻譯 ＝ 用 逐字 中文 接 起來 */ au: q.au || '', ae: q.ae || q.ot[0], i: q.i }));
+  /* 2026-12-27：✏️ 填空題（I like to ＿＿ badminton.）的答案頁以前只寫「play」、下面沒有中文 ➜ 寫整句：每個字下面有中文、整句中文、唸整句（框起來的還是填進去的那個字：onlyAns）*/
+  if (/8$/.test(k)) { const BK = require('../score/_bank.js'), dir = k.charAt(0) === '3' ? 'G3 - L1 + L2' : k.charAt(0) === '4' ? 'sentences' : 'review1';
+    qs.forEach(q => { if (!/class="blk"/.test(q.t)) return; const s = stripT(q.t.replace(/<br>[\s\S]*$/, '').replace(/<span class="blk">[^<]*<\/span>/, ' ' + q.ot[0] + ' ')).replace(/ ([?.,!])/g, '$1').replace(/ (['’](s|m|re)\b)/g, '$1').replace(/^./, c => c.toUpperCase());
+      const x = BK.enrich(dir, { q: s, o: [s], sp: s }); if (!BK.okZ(x.az, s) || !x.au || x.ag.some(w => /[A-Za-z]/.test(w[0]) && !w[1] && !/^(to|a|an|the)$/i.test(w[0]))) { FILLBAD.push(k + ' ' + s + '｜' + x.az + '｜' + (x.au ? '' : '沒有語音') + '｜' + x.ag.filter(w => !w[1]).map(w => w[0]).join(',')); return; }
+      q.ae = s; q.az = x.az; q.au = x.au; q.ag = x.ag.reduce((o, w) => { if (/^[.?!,]+$/.test(w[0]) && o.length) o[o.length - 1] = [o[o.length - 1][0] + w[0], o[o.length - 1][1]]; else o.push(w); return o; }, []); }); }
   qs.forEach(q => { if (!q.ag.length) q.ag = [[q.ae, q.az]]; });   /* 沒有 逐字 中文 ＝ 整個 答案 ＋ 中文 意思 */
   for (let j = qs.length - 1; j >= 0; j--) if (!/[㐀-鿿]/.test(qs[j].az)) qs.splice(j, 1);   /* 沒有 中文 意思 的 題目（例：哪個 字母 不 發音）不 放 */
   if (qs.length < 4 || new Set(qs.map(q => q.ot[0])).size < 2) return;
+  qs.forEach(q => { q.az = require('../score/_zsp.js').sen(q.az); });   /* 整句中文：詞和詞空一格（老師第三十八次）*/
+  qs.forEach(q => { if (/[.?!]$/.test(q.ae) && / /.test(q.ae) && !require('../score/_bank.js').okZ(q.az, q.ae)) throw new Error('⚔️ ' + k + ' 第 ' + q.i + ' 題的整句中文不對：' + q.ae + ' ⇒ ' + q.az + '（補在那個網站 _data.js 的 TRX）'); });   /* 2026-12-27：以前會寫成「是 他 你的 爸爸」「🙋 句尾是 .」 */
   const tk = k.replace(/^[34]/, ''), file = g + '_' + tk + '.js';
   fs.writeFileSync(path.join(TDIR, file), 'VST(' + J({ k: tk, g, nm: G.nm, sec: G.sec, qs }) + ');');
   /* 2026-12-25 第一百五十次：記憶配對變成的題目（原本的遊戲沒有題庫）➜ 老師看板的題目從這裡來 */
   if (/_6$|^sg6$/.test(tk)) MEMLB['g' + g + 'gm_vs-' + tk] = { name: '⚔️ 左右 對戰｜' + G.nm, qs: qs.map((q, j) => require('./_more.js').bankQ(Object.assign({}, q, { h: [].concat(q.h || []) }), '⚔️ 左右 對戰｜' + G.nm)) };
   TLIST[g].push({ k: tk, nm: G.nm, sec: G.sec, n: qs.length }); }));
+if (FILLBAD.length) console.log('⚠ 填空題寫不出整句 ' + FILLBAD.length + ' 題：\n  ' + [...new Set(FILLBAD)].join('\n  '));
 /* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
 { const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), (tp.pre || '') + 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0, tmin: tp.tmin || 0, seq: tp.seq || 0, sq5: tp.sq5 || undefined }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
   /* 第七十次：新 主題（🎧 聽力、🔤 自然發音 新 考法）的 老師看板 題庫 ＝ score/_bank.js 讀 */

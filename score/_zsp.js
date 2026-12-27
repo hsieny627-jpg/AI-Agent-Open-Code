@@ -25,4 +25,21 @@ function SRC(W, CJK) {
 const fix = SRC(W, CJK);
 /* 網頁 用：window.ZSP(字串) */
 const js = 'window.ZSP=(' + SRC.toString() + ')(' + JSON.stringify(W) + ',' + JSON.stringify(CJK) + ');';
-module.exports = { W, fix, js };
+/* 2026-12-27：⚔️ 左右對戰（World One 讀同一份）的整句中文，重做題目的時候就空好：sen('我喜歡唱歌。') ➜ '我 喜歡 唱歌。'
+ * 已經空好的照舊；中文和英文、數字中間也空一格；沒有句尾標點的（一個詞的意思）不動。詞表 ＝ 全部主題的逐字中文，world1/_verify_topic.js 會檢查有沒有切壞的 */
+const W2 = ('我的 你的 他的 她的 牠的 我們 你們 他們 不是 是的 什麼 名字 幾歲 一位 一個 一隻 一條 這個 這間 這是 哪裡 沒有 不在 不會 不能 可以 而且 如何 喜歡 收集 聊天 去看 在家 朋友 家人 公園 外面 東西 ' +
+  '老師 學生 醫生 護理師 農夫 廚師 爸爸 媽媽 爺爺 奶奶 哥哥 姊姊 叔叔 阿姨 姪子 姪女 高的 矮的 瘦的 強壯 強壯的 疲累 疲累的 累的 生氣 生氣的 難過 難過的 快樂 快樂的 開心 開心的 可愛 可愛的 很好的 還好的 好的 餓的 ' +
+  '臥室 廚房 浴室 廁所 客廳 飯廳 房間 謝謝 歡迎 自便 午安 早安 哈囉 耶誕 耶誕節 萬聖節 讓我們 進來 找到 寵物 小狗 小貓 兔子 烏龜 倉鼠 鸚鵡 青蛙 鴨子 刺蝟 毛毛蟲 蝴蝶 蘋果 香蕉 紅蘿蔔 餅乾 骨頭 箱子 種子 蟲蟲 起司 ' +
+  '寫字 挖洞 說話 打滾 玩球 單腳跳 跑步 游泳 唱歌 跳舞 畫畫 閱讀 做菜 紅色 綠色 紫色 白色 藍色 黃色 粉紅色 紅色的 綠色的 紫色的 白色的 藍色的 黃色的 粉紅色的 ' +
+  '籃球 羽毛球 足球 棒球 躲避球 腳踏車 露營 鋼琴 跆拳道 英文 手工藝 鬼抓人 吉他 魔術 電動 手遊 影片 電視 音樂 漫畫 點心 玩具 遊樂園 蛋糕 貼紙 程式 樂高 ' +
+  '洋芋片 泡麵 巧克力 糖果 軟糖 甜甜圈 冰淇淋 珍珠奶茶 可樂 果汁 薯條 炸雞 漢堡 熱狗 義大利麵 壽司 拉麵 咖哩 披薩 草莓 牛奶 娃娃 絨毛娃娃 戰鬥陀螺 智慧型手機 平板電腦 電玩 遊戲 當個創世神 機器磚塊 寶可夢卡 寶可夢卡牌手遊 漆彈大作戰 瑪利歐賽車 動物森友會 偵探故事 繪本 科學漫畫 ' +
+  '六歲 七歲 八歲 九歲 十歲 十一歲 十二歲 一歲 二歲 三歲 四歲 五歲 十一 十二 叫什麼 待在家' + ' 一本').split(' ');
+const sen = (function () {
+  const D = {}, H = '[' + CJK + ']'; let mx = 1; W2.forEach(w => { D[w] = 1; mx = Math.max(mx, w.length); });
+  return z => {
+    z = String(z == null ? '' : z).trim(); if (!/[。？！]$/.test(z)) return z; z = z.replace(/(幾|[一二三四五六七八九十]) 歲/g, '$1歲').replace(/還 好/g, '還好');
+    if (!new RegExp(H + ' ' + H).test(z)) z = z.replace(new RegExp(H + '+', 'g'), r => { const o = []; for (let i = 0, k; i < r.length; i += k) { for (k = Math.min(mx, r.length - i); k > 1 && !D[r.substr(i, k)]; k--); o.push(r.substr(i, k)); } return o.join(' '); });
+    return z.replace(new RegExp('(' + H + ')([A-Za-z0-9])', 'g'), '$1 $2').replace(new RegExp('([A-Za-z0-9])(' + H + ')', 'g'), '$1 $2');
+  };
+})();
+module.exports = { W, fix, js, sen };

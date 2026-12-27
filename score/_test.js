@@ -258,6 +258,9 @@ ok(nG >= 5 && nT >= 8 && nR >= 2, '找得到全部的遊戲頁（' + nG + '）�
     D.qs.forEach((q, j) => { const r = qOf('g' + g + 'gm_vs-' + tp.k + '#' + (q.i != null ? q.i : j)), x = r && r.q, A = [q.ot ? q.ot[0] : '', q.o[0], q.ae].map(N).filter(Boolean), B = x ? [x.o && x.o[0], x.ae, x.q].map(N).filter(Boolean) : [];
       if (!x || !A.some(a => B.some(z => z === a || (a.length > 2 && z.indexOf(a) >= 0) || (z.length > 2 && a.indexOf(z) >= 0)))) { bad++; if (!ex) ex = '第 ' + q.i + ' 題 ' + (q.ae || '') + ' ➜ ' + (x ? x.ae : '沒有題目'); } });
     ok(!bad, '⚔️ ' + g + ' 年級 ' + tp.k + '：老師看板題目對不上 ' + bad + ' 題（' + ex + '）'); })); }
+/* 2026-12-27：整句中文（以前會寫成「你聽到哪一句」「他是誰他是我的哥哥」「🙋 句尾是 .」）＝ 每一個英文整句都要有中文、有標點、沒有題目的字、沒有代號 */
+{ const BKZ = require('./_bank.js'); ok(BKZ.zmiss.length === 0, '整句中文還是空白的：' + BKZ.zmiss.slice(0, 5).map(x => x[0] + ' ' + x[2]).join('、')); ok(!BKZ.okZ('你聽到哪一句', 'She is my mother.') && !BKZ.okZ('🙋 句尾是 .', 'She is your mom.') && !BKZ.okZ('他是我的哥哥', 'He is my brother.') && BKZ.okZ('他是我的哥哥。', 'He is my brother.'), 'okZ 抓不到錯的整句中文');
+  Object.keys(BKZ).forEach(k => (BKZ[k].qs || []).forEach((q, i) => { const e = String(q.ae || ''); if (/[.?!]$/.test(e) && / /.test(e) && !/_{2,}/.test(e)) ok(BKZ.okZ(String(q.az || ''), e), '整句中文不對：' + k + ' 第 ' + i + ' 題 ' + e + ' ⇒ ' + q.az); })); }
 Object.keys(BANK).forEach(k => { const b = BANK[k]; if (!b.mem && !b.nq) ok(b.qs.length && b.qs.every(q => q.q && q.o && q.o.length >= 2 && q.o.length <= 4 && q.o.every(x => x)), '題庫 ' + k + '：每一題都要有題目和 2～4 個選項'); });
 
 /* 2026-10-15 D 第 8 件：❤ 用心程度（D12 ① 小華 87 分）、👀 看字卡（D12 ②） */
