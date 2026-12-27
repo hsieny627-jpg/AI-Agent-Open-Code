@@ -159,10 +159,10 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await h.click('[data-vtp="phm2"]'); await h.waitForTimeout(100);
   ok(await h.evaluate(() => vsTg() === 4 && CRS.vtp === 'phm2'), tag + ' 四年級 的 題目 沒有 選到');
   await h.click('[data-vtg="3"]'); await h.waitForTimeout(150); ok(await h.evaluate(() => vsTg() === 3 && CRS.vtp === ''), tag + ' 換 回 三年級 主題 沒有 清掉');
-  /* 2026-12-27：玩法 一打開 ＝ 🆕 3D 對戰；這一段量的是原本的四選一 ➜ 先換回來（3D 的流程在 _verify_a3.js）*/
-  ok(await h.evaluate(() => { const b = document.querySelector('[data-vpm].on'); return b && b.getAttribute('data-vpm') === 'a3'; }), tag + ' 玩法一打開不是 3D 對戰'); await h.click('[data-vpm=""]'); await h.waitForTimeout(100);
+  /* 2026-12-27 晚上（老師訊息 121）：玩法 一打開 ＝ 🅰 四選一（3D 對戰修改中，3D 的流程在 _verify_a3.js）*/
+  ok(await h.evaluate(() => { const b = document.querySelector('[data-vpm].on'); return b && b.getAttribute('data-vpm') === ''; }), tag + ' 玩法一打開不是四選一'); await h.click('[data-vpm=""]'); await h.waitForTimeout(100);
   await h.click('#crstart'); await h.waitForTimeout(800);
-  const cr = dget('/rooms/0304/cr'); ok(cr && cr.on && cr.set === 'vs' && cr.vm === 'e' && cr.qs === 12 && cr.tp === '' && cr.tg === 3 && cr.d === 600000 && !cr.qk, tag + ' Firebase cr 不對 ' + JSON.stringify(cr));
+  const cr = dget('/rooms/0304/cr'); ok(cr && cr.on && cr.set === 'vs' && cr.vm === 'e' && cr.qs === 12 && cr.tp === '' && cr.tg === 3 && cr.d === 900000 && cr.vn === 25 && cr.pm === '' && !cr.qk, tag + ' Firebase cr 不對 ' + JSON.stringify(cr));
   ok(/vs\/index\.html\?live=0304/.test(await h.evaluate(() => taskURL())), tag + ' QR 網址 不是 vs 頁');
   /* 平板：從 現場任務 的 g3mid 頁 也 會 自己 跳 過來 */
   const t = await ctx.newPage(); t.on('pageerror', e => errs.push('平板 ' + e.message));
