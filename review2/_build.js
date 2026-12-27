@@ -167,7 +167,7 @@ var t=setInterval(function(){n--;var e=document.getElementById('r2pre84n');if(e)
 h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_fastin.js'), 'utf8') + '</script>' + PRE84 + '<script>' + fs.readFileSync(path.join(__dirname, '_x85.js'), 'utf8') + '</script><script>' + ACTL.js + '\n' + fs.readFileSync(path.join(__dirname, '_fair.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '_pair149.js'), 'utf8') + '</script><script>/* 🧩 句子 的 秘密 第 12 個 遊戲 ＝ ?go=g 直接 開 25 題 */if(/[?&]go=g\\b/.test(location.search))setTimeout(function(){var b=document.getElementById(\'goG\');if(b)b.click()},300);</script></body>');   /* 第八十五次 */
 /* 第九十九次：25 題 的 🎤 說 ＝ 用 寫 短文 一樣 的 錄音 計分（_rec.js）*/
 /* 第一百零二次 ②：大廳 隔天 再 背 一次 提醒 */
-h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rc102.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '_map121.js'), 'utf8') + '</script>\n</body>');   /* 第一百二十一次：🗺 任務 地圖 */
+h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rc102.js'), 'utf8') + '</script><script>' + require('./_hw150.js').src() + '</script><script>' + fs.readFileSync(path.join(__dirname, '_map121.js'), 'utf8') + '</script>\n</body>');   /* 第一百二十一次：🗺 任務 地圖 */
 if (h.indexOf('var REC = (function') < 0) h = h.replace('</body>', () => '<script>' + fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8') + '</script>\n</body>');
 /* ════ 2026-12-18 第一百二十八次：25 題「帶著 寵物 闖關」外殼（_petrun.js＋_petrun.css，疊 在 lesson 引擎 上面）。PETRUN 改 0 重 build ＝ 整個 退回 舊版 ════ */
 const PETRUN = 1;

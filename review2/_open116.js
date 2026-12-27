@@ -6,8 +6,8 @@
   var CL = ['402', '406', '409', '410', '400'], REC = { '406': 'pp', '402': 'pp', '409': 'rt', '410': 'rt' }, OPEN = {}, TM = {}, AD = {};
   /* 2026-12-19 第一百三十次（老師：一人／兩人 ＝ 老師 事先 決定；這裡＋⚡ 現場任務〔🐾 四年級 Review 2〕資料夾 是 同 一個 設定）：rooms/9000/r2mode/班 ＝ '1'｜'2'；沒 設 ＝ 學生「⏳ 請 等 老師 設定」*/
   var TMB = [['1', '🙋 一人 一台 平板'], ['2', '👥 兩人 一台 平板']];
-  /* 2026-12-26 第一百五十次（老師：402 班複習時間不夠）：③ 寫完第一篇以後的順序，rooms/9000/r2adv/班 ＝ 'q' ＝ 先後測，第二篇給做完的人選做；沒設 ＝ 先寫第二篇再後測（照舊）。只有開前後測的班才有 */
-  var ADB = [['2', '🚀 先寫第二篇 ➜ 再後測', '大約多 1 節課'], ['q', '😊 先後測 ➜ 第二篇選做', '做完的人再寫第二篇']];
+  /* 2026-12-26 第一百五十次（老師：402 班複習時間不夠）：③ 寫完第一篇以後的順序，rooms/9000/r2adv/班 ＝ 'q' ＝ 先後測 ➜ 第二篇（作業成績，必做）➜ 第二次後測（老師 12/27 訊息 92）；'p' ＝ 一樣，但是背和 25 題放到最後（課堂時間不夠，回家做）；沒設 ＝ 先寫第二篇再後測（照舊）。只有開前後測的班才有 */
+  var ADB = [['2', '🚀 先寫第二篇 ➜ 再後測', '大約多 1 節課'], ['q', '😊 25 題 ➜ 後測 ➜ 第二篇 ➜ 第二次後測', '第二篇 ＝ 📒 作業成績，必做'], ['p', '⏱ 馬上後測 ➜ 第二篇 ➜ 第二次後測', '時間不夠用這個：背和 25 題回家做']];
   /* 2026-12-27（老師訊息 89、91）：④ 前測的「聽、讀」重做 7 題（題目完全不同）；rooms/9000/r2re/班 ＝ '0' 不重做｜時間（毫秒）＝ 那個時間以前做的前測要重做。沒按過 ＝ 照 DEF（跟 _map121.js 一樣）*/
   var DEF = { adv: { '402': 'q' }, re: { '402': 1798300800000 } }, RE = {}, REB = [['1', '🔁 重做 7 題', '新題目，約 3 分鐘'], ['0', '不重做', '用第一次的分數']];
   function adv(c) { return String(AD[c] || DEF.adv[c] || '2'); }
@@ -26,7 +26,7 @@
     [].forEach.call(d.querySelectorAll('button[data-tc]'), function (b) { b.onclick = function () { var c = b.getAttribute('data-tc'), m = b.getAttribute('data-tm'), old = TM[c]; TM[c] = m; draw('⏳ 存 中…');
       LDB.must('PUT', 'rooms/9000/r2mode/' + c, m).then(function (ok) { if (!ok) TM[c] = old; draw(ok ? '✅ ' + c + ' 班 ＝ ' + (m === '2' ? '👥 兩人 一台 平板' : '🙋 一人 一台 平板') + '（學生 的 平板 幾 秒 內 自己 變）' : '📶 沒有 存到，請 再 按 一次'); }); }; }); }
   function initAd() { var d = document.getElementById('r2op'); d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-ac]'); if (!b) return; var c = b.getAttribute('data-ac'), m = b.getAttribute('data-am'), old = AD[c]; AD[c] = m; draw('⏳ 存 中…');
-      LDB.must('PUT', 'rooms/9000/r2adv/' + c, m).then(function (ok) { if (!ok) AD[c] = old; draw(ok ? '✅ ' + c + ' 班：' + (m === 'q' ? '寫完第一篇 ➜ 先後測，第二篇給做完的人選做' : '寫完第一篇 ➜ 先寫第二篇，再後測') + '（學生的平板幾秒內自己變）' : '📶 沒有 存到，請 再 按 一次'); }); });
+      LDB.must('PUT', 'rooms/9000/r2adv/' + c, m).then(function (ok) { if (!ok) AD[c] = old; draw(ok ? '✅ ' + c + ' 班：' + (m === 'q' ? '寫完第一篇 ➜ 背、25 題 ➜ 第一次後測 ➜ 第二篇（作業成績）➜ 第二次後測' : m === 'p' ? '寫完第一篇 ➜ 馬上第一次後測 ➜ 第二篇（作業成績）➜ 第二次後測；背和 25 題回家做' : '寫完第一篇 ➜ 先寫第二篇，再後測') + '（學生的平板幾秒內自己變）' : '📶 沒有 存到，請 再 按 一次'); }); });
     d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-rc]'); if (!b) return; var c = b.getAttribute('data-rc'), on = b.getAttribute('data-rm') === '1', old = RE[c], v = on ? (DEF.re[c] ? '' : String(Date.now())) : '0'; if ((reOn(c) === '1') === on) return; RE[c] = v; draw('⏳ 存 中…');
       (v ? LDB.must('PUT', 'rooms/9000/r2re/' + c, v) : LDB.must('DELETE', 'rooms/9000/r2re/' + c)).then(function (ok) { if (!ok) RE[c] = old; draw(ok ? '✅ ' + c + ' 班：前測的聽、讀 ' + (on ? '重做 7 題（登入以後第一個任務就是）' : '不重做') + '（學生的平板幾秒內自己變）' : '📶 沒有 存到，請 再 按 一次'); }); }); }
   function init() { if (!(window.LDB && LDB.on())) return; css(); var d = document.createElement('div'); d.id = 'r2op'; var t = document.querySelector('.top'); if (t && t.parentNode) t.parentNode.insertBefore(d, t.nextSibling); else document.body.insertBefore(d, document.body.firstChild);

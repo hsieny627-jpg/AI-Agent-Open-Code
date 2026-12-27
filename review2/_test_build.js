@@ -3,8 +3,8 @@
  * 量測：node review2/_verify_80b.js */
 const fs = require('fs'), path = require('path');
 const TDm = require('./_test_data.js');
-TDm.reCheck();   /* 重做的 7 題：跟舊前測完全不同，不對就停 */
-const TD = { pre: TDm.form('pre'), post: TDm.form('post'), re: TDm.form('re'), keep: TDm.KEEP };
+TDm.reCheck(); TDm.p2Check();   /* 重做的 7 題：跟舊前測完全不同，不對就停 */
+const TD = { pre: TDm.form('pre'), post: TDm.form('post'), re: TDm.form('re'), post2: TDm.form('post2'), keep: TDm.KEEP };
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
 const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
 const ACTL = require('../score/_actl.js'), FAIR = fs.readFileSync(path.join(__dirname, '_fair.js'), 'utf8');   /* 第一百五十次：⚖️ 公平秒懂動畫（前測、後測、問卷以前）*/
