@@ -95,7 +95,7 @@ h2.st{margin:4px 0 8px;font-size:clamp(24px,3vw,34px);color:#FFE07A;text-align:c
 #game{position:fixed;inset:0;z-index:40;background:radial-gradient(900px 500px at 50% 0,#22306E,transparent 70%),linear-gradient(180deg,#0A0F2E,#04060F);display:flex;flex-direction:column;align-items:center;overflow:hidden}
 #game[hidden]{display:none}
 #ghud{width:100%;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(0,0,0,.35);border-bottom:1px solid var(--ln);font-size:20px;font-weight:900;min-height:60px}
-#ghud .gt{flex:1;text-align:center;font-size:clamp(18px,2.2vw,26px);color:#FFE07A}
+#ghud .gt{flex:1;text-align:center;font-size:clamp(18px,2.2vw,26px);color:#FFE07A}@media (max-width:900px) and (orientation:portrait){#ghud{flex-wrap:wrap;justify-content:space-between}#ghud .gt{order:9;flex:1 0 100%;font-size:20px}}/* 直放 平板：遊戲 名字 自己 一行（以前 擠 成 8 行）*/
 #gq{color:#BFD0FF}#gsc{color:#FFE07A}#gx{font-size:18px;border-radius:12px;border:1px solid var(--ln);background:#3A1010;padding:8px 14px;min-height:46px}
 #gtm{width:100%;height:12px;background:#151B3A}#gtm i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2EE59D,#FFE07A);transform-origin:left}
 #gtm.lo i{background:#FF5C7A}
@@ -497,7 +497,7 @@ body.m3 main{top:64px}#m3{max-width:1200px;margin:0 auto;padding:12px 16px;text-
 #scRoute{padding:10px 12px;margin-bottom:10px}.scrt{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}.scrt b{font-size:26px;color:#FFE07A}.scrt small{font-size:19px;color:#DCE4FF}
 .scrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}@media (max-width:900px){.scrs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.scrs{grid-template-columns:1fr}}
 .scrc{background:#141B3D;border:2px solid #2A3570;border-radius:16px;padding:8px}.scrn{font-size:19px;font-weight:800;color:#F1F4FF}.scrn em{font-style:normal;color:#FFE07A;margin-right:6px}.scrn span{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.scrn .sdtile{font-size:20px}
-.scrb{display:flex;gap:6px;margin-top:6px}.scrb .btn{flex:1;font-size:20px!important;min-height:52px}.scrb .btn.dn{box-shadow:0 0 0 3px #2EE59D inset}
+.scrb{display:flex;gap:6px;margin-top:6px}.scrb .btn{flex:1;font-size:20px!important;min-height:52px;white-space:nowrap;padding-left:4px;padding-right:4px}.scrb .btn.dn{box-shadow:0 0 0 3px #2EE59D inset}
 .scar{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .scfoe{position:relative;display:flex;align-items:center;gap:12px}.scfoe img{height:min(22vh,170px);filter:drop-shadow(0 0 18px #B04DFF);transition:transform .2s}
 .scfoe.hit img{animation:scHit .45s}.scfoe.laugh img{animation:scLaugh .5s}.scfoe.ko img{filter:grayscale(1) brightness(.5);transform:rotate(-12deg) translateY(12px)}
@@ -539,7 +539,7 @@ body.m3 main{top:64px}#m3{max-width:1200px;margin:0 auto;padding:12px 16px;text-
 /* 小 牌面（kqFace）：基礎 ＝ 注音 方塊＋字母、進階 ＝ 只有 字母 */
 .kqf{display:inline-flex;align-items:stretch;border-radius:14px;background:#FFF7E8;border:3px solid #C9A86A;box-shadow:0 6px 16px #0008;overflow:hidden;pointer-events:none}
 .kqf .scz{display:flex}.kqf .scz .sdtile{font-size:clamp(30px,3.6vw,46px);border-radius:0;height:100%;align-items:center;cursor:default}.kqf .scz .sdtile.v{color:#7A1E10;text-shadow:none}.kqf .scz .sdtile.c{color:#1A3350}
-.kqf .kqL{display:flex;align-items:center;justify-content:center;white-space:nowrap;background:#fff;padding:2px 10px;min-width:1.6em}.kqf .kqL .sp{font-size:clamp(30px,3.8vw,48px)}.kqf .kqS{display:none}.kqf .kqL:not(.m1){gap:.3em}
+.kqf .kqL{display:flex;align-items:center;justify-content:center;white-space:nowrap;background:#fff;padding:2px 10px;min-width:1.6em}.kqf .kqL .sp{font-size:clamp(30px,3.8vw,48px)}.kqf .kqS{display:none}.kqf .kqL:not(.m1){gap:9px}.kqf .kqL .sp~.sp{border-left:2px solid #DCCBA6;padding-left:9px}.sp .dm{opacity:.45}/* 2026-12-27：好幾 種 拼法 中間 一條 細線（以前 all ong aw au 黏 在 一起）；ll、ng 淡 一點 ＝ 唸 ㄛ 的 是 a、o */
 .kqf.a .kqL .sp{font-size:clamp(36px,4.6vw,58px)}
 .sgA{position:relative;width:100%;max-width:1160px;height:min(56vh,600px);border-radius:24px;overflow:hidden;border:3px solid #2A3570;user-select:none;-webkit-user-select:none}
 .sgA.shk{animation:sgShk .4s}@keyframes sgShk{20%{transform:translate(-9px,4px)}40%{transform:translate(8px,-5px)}60%{transform:translate(-6px,3px)}80%{transform:translate(4px,-2px)}}
@@ -580,7 +580,7 @@ body.m3 main{top:64px}#m3{max-width:1200px;margin:0 auto;padding:12px 16px;text-
 /* 🔮 水晶 */
 .sgOrb{background:radial-gradient(circle at 50% 50%,#3A1F7A,#120830 60%,#05020F)}
 .sgrune2{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1;max-height:92%;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed #C4B5FD66;animation:sgSpin 30s linear infinite}@keyframes sgSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.sgcry{position:absolute;display:flex;flex-direction:column;align-items:center;padding:10px;clip-path:polygon(50% 0,100% 30%,92% 100%,8% 100%,0 30%);background:linear-gradient(160deg,#E9D5FF,#7C3AED 55%,#3B0764);min-width:clamp(130px,15vw,190px);padding-top:30px;filter:drop-shadow(0 0 16px #C4B5FD)}
+.sgcry{position:absolute;display:flex;flex-direction:column;align-items:center;padding:10px 26px 14px;clip-path:polygon(50% 0,100% 30%,92% 100%,8% 100%,0 30%);background:linear-gradient(160deg,#E9D5FF,#7C3AED 55%,#3B0764);min-width:clamp(130px,15vw,190px);padding-top:30px;filter:drop-shadow(0 0 16px #C4B5FD)}
 .sgcry.hov{filter:drop-shadow(0 0 34px #FFE07A) brightness(1.3)}.sgcry.hit{animation:sgBreak .6s forwards}.sgcry.no{filter:grayscale(.8) drop-shadow(0 0 20px #FF4D4D)}.sgcg{display:none}
 .sgball{position:absolute;left:50%;top:50%;width:clamp(110px,13vw,150px);height:clamp(110px,13vw,150px);margin:calc(clamp(110px,13vw,150px)/-2) 0 0 calc(clamp(110px,13vw,150px)/-2);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9EF0FF 30%,#3B82F6 70%,#1E1B4B);box-shadow:0 0 40px #9EF0FF,0 0 90px #7C5CFF;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:grab;z-index:10;touch-action:none;animation:sgPulse 1.4s ease-in-out infinite}
 .sgball b{font-size:44px}.sgball small{font-size:17px;font-weight:900;color:#0B1236}.sgball.on{box-shadow:0 0 70px #FFE07A,0 0 120px #FFE07A}.sgball.drag{animation:none;cursor:grabbing}.sgball.in{animation:sgBreak .5s forwards}@keyframes sgPulse{50%{box-shadow:0 0 60px #9EF0FF,0 0 120px #C4B5FD}}
@@ -593,6 +593,13 @@ body.m3 main{top:64px}#m3{max-width:1200px;margin:0 auto;padding:12px 16px;text-
 .sgshd{position:absolute;padding:6px;border-radius:18px;background:linear-gradient(160deg,#1F6F4F,#0A2A1E);border:4px solid #7CFF9E;box-shadow:0 0 18px #7CFF9E88;pointer-events:none}.sgshd.hit{animation:sgBreak .5s forwards}.sgshd.no{border-color:#FF4D4D;filter:grayscale(.6)}
 .sgcan{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:56px;z-index:7;pointer-events:none;filter:drop-shadow(0 0 12px #7CFF9E)}
 .sglaser{position:absolute;height:6px;margin-top:-3px;transform-origin:0 50%;background:linear-gradient(90deg,#fff,#7CFF9E);box-shadow:0 0 16px #7CFF9E,0 0 30px #2EE59D;border-radius:3px;z-index:8;pointer-events:none;animation:sgLz .25s}@keyframes sgLz{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* 🎯 第 6 關 聽音 射擊、🧺 第 8 關 拼法 接接樂（2026-12-27）*/
+.sgFly{background:radial-gradient(circle at 50% 112%,#2C4FB8,#0B1740 52%,#040819);cursor:crosshair}
+.sgtg{position:absolute;padding:12px;border-radius:30px;border:4px solid #FFE07A;background:rgba(255,224,122,.16);box-shadow:0 0 20px #FFE07A88;pointer-events:none}.sgtg.hit{animation:sgBreak .45s forwards}.sgtg.no{border-color:#FF4D4D;background:rgba(255,77,77,.25);animation:sdShake .4s}
+.sgtur{position:absolute;left:50%;bottom:-2px;width:120px;height:100px;margin-left:-60px;z-index:7;pointer-events:none;filter:drop-shadow(0 0 12px #9EF0FF)}.sgtur svg{width:100%;height:100%;overflow:visible}
+.sgDrop{background:linear-gradient(#0B1A4A,#1B0B3A)}
+.sgbk{position:absolute;bottom:4px;font-size:84px;line-height:1;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:5;pointer-events:none;filter:drop-shadow(0 0 14px #FFE07A)}
+.sgdc{position:absolute;z-index:4;pointer-events:none}.sgdc.okc{animation:sgBreak .45s forwards}.sgdc.noc .kqf{border-color:#FF4D4D;filter:grayscale(.6)}
 /* 🌋 熔岩 */
 .sgJump{background:linear-gradient(#2A0606,#5A1206 45%,#1A0402);touch-action:manipulation}
 .sgvol{position:absolute;left:0;right:0;top:0;height:40%;background:radial-gradient(40% 70% at 70% 100%,#FF6A00aa,transparent),radial-gradient(30% 60% at 20% 100%,#FF2D00aa,transparent)}

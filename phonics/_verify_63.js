@@ -31,7 +31,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
     await p.close(); }
   /* ② 聽音 卡牌 */
   { const p = await pg('phonics/sounds.html'); const rt = await p.evaluate(() => ({ c: document.querySelectorAll('#scRoute .scrc').length, b: document.querySelectorAll('#scRoute [data-scg]').length }));
-    ok(rt.c === 10 && rt.b === 20, tag + ' 練習 路線 不對 ' + JSON.stringify(rt));
+    ok(rt.c === 12 && rt.b === 24, tag + ' 練習 路線 不對 ' + JSON.stringify(rt));
     for (const [cg, i] of CARD) for (const l of 'ba') { const r = await p.evaluate(async a => { const [i, l] = a, o = { n: [], tile: [], dup: 0, over: 0, small: 0, ks: new Set() }; PHSND.start('sc' + SND.GS[i].id + l); await new Promise(r => setTimeout(r, 150)); const b = document.getElementById('gGo'); if (b) b.click(); await new Promise(r => setTimeout(r, 1400));
         for (let q = 0; q < 10; q++) { let G = PHSND.G(); for (let w = 0; w < 40 && (!document.querySelector('.scd') || G.lock === G.q); w++) { await new Promise(r => setTimeout(r, 100)); G = PHSND.G(); }
           const cs = [...document.querySelectorAll('.scd')]; o.n.push(cs.length); o.tile.push(cs.every(c => !!c.querySelector('.scz'))); const tx = cs.map(c => c.querySelector('.kqL').textContent.replace(/\s/g, ''));

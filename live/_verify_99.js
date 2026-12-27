@@ -39,7 +39,7 @@ const inV = (b, vw, vh) => b && b.w > 0 && b.l >= -1 && b.t >= -1 && b.r <= vw +
     await h.click('#hnvP'); await h.waitForTimeout(200); ok(await h.evaluate(() => H.scr === 'hset'), tag + ' 前一頁 沒有 回 設定 首頁');
     await h.click('[data-crgo]'); await h.waitForTimeout(250);
     await h.click('[data-crs="vs"]').catch(() => E.push(tag + ' 沒有 ⚔️')); await h.waitForTimeout(200);
-    const pmb = await h.$$eval('[data-vpm]', b => b.map(x => x.getAttribute('data-vpm'))); ok(pmb.join() === ',dragon,tf,spot,train,balloon,auto', tag + ' 玩法 按鈕 ' + pmb);
+    const pmb = await h.$$eval('[data-vpm]', b => b.map(x => x.getAttribute('data-vpm'))); ok(pmb.join() === 'a3,,dragon,tf,spot,train,balloon,auto'/* 2026-12-27：🆕 3D 對戰放第一個，原本的都留著 */, tag + ' 玩法 按鈕 ' + pmb);
     await h.click('[data-vpm="spot"]'); await h.waitForTimeout(150); await chk('⚔️ 設定', true);
     await h.click('#crstart'); await h.waitForTimeout(900);
     ok((dget('rooms/0304/cr') || {}).pm === 'spot', tag + ' 開始 沒有 寫 cfg.pm ' + JSON.stringify(dget('rooms/0304/cr') || {}).slice(0, 80));

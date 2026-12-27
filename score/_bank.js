@@ -283,11 +283,11 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
     AQA = AB.A.map(x => ({ k: 'g', kn: '🔤 字母 的 聲音', q: '🔊 ' + x.L.toUpperCase() + x.L, o: [x.L.toUpperCase() + x.L, '（答錯）'], ae: x.L, ag: [[x.L, '']], az: '', au: '../phonics/au/' + x.au + '.mp3', al: '../phonics/au/' + x.au + '.mp3', say: x.L.toUpperCase() + x.L })),   /* 第九十三次 老師 5：錯題 分析 附 題目 的 聲音（al／say ＝ 聽力 題〔🔊 再聽一次〕）*/
     AQW = AB.W.map(w => ({ k: 'g', kn: '🔤 字首音', q: '🔊 ' + w.w + '（' + w.zh + '）', o: [w.L.toUpperCase() + w.L, '（答錯）'], ae: w.w, ag: [[w.w, w.zh]], az: w.zh, au: '../phonics/au/' + w.au + '.mp3', al: '../phonics/au/' + w.au + '.mp3', say: w.w }));
   [3, 4].forEach(g => Object.keys(AZN).forEach(id => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-az' + id + l, { name: '🔤 自然發音｜字母 的 聲音 ' + AZR[+id[1] - 1] + ' ' + AZT[id[0]] + ' ' + (l === 'b' ? '基礎' : '進階') + '｜' + AZN[id], qs: id[0] === 'p' ? AQA : AQW }))));
-  /* 第六十四次：練習 路線 10 關（代號 v1 v2 vr1 v3 v4 vr2 va 3 4 5）＋舊 的 sc0～sc2（只 看 舊 成績）*/
-  const SGN = { card: '🃏 聽音 卡牌 對決', bow: '🏹 星弓 神射手', run: '🏃 極速 跑酷 傳送門', beat: '🥁 雷霆 節奏', orb: '🔮 共鳴 水晶', orbit: '🛰️ 軌道 狙擊', jump: '🌋 熔岩 跳躍 總決戰' };
+  /* 練習 路線（2026-12-27 重排 ＝ 12 關：v1 w2 w3 wr1 w4 w5 wr2 w6 wa 3 4 5）＋換掉 的 舊 關（只 看 舊 成績：sc0～sc2、12/27 以前 的 v2 vr1 v3 v4 vr2 va）*/
+  const SGN = { card: '🃏 聽音 卡牌 對決', bow: '🏹 星弓 神射手', run: '🏃 極速 跑酷 傳送門', beat: '🥁 雷霆 節奏', orb: '🔮 共鳴 水晶', orbit: '🛰️ 軌道 狙擊', fly: '🎯 聽音 射擊', drop: '🧺 拼法 接接樂', jump: '🌋 熔岩 跳躍 總決戰' };
   [3, 4].forEach(g => SN.GS.forEach((t, i) => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-sc' + t.id + l, { name: '🔤 自然發音｜44 音 第 ' + (i + 1) + ' 關 ' + (l === 'b' ? '基礎' : '進階') + '｜' + SGN[t.g] + '：' + t.n, qs: SQ }))));
-  [3, 4].forEach(g => SN.GSOLD.forEach(t => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-sc' + t.id + l, { name: '🔤 自然發音｜🃏 聽音 卡牌 ' + (l === 'b' ? '基礎' : '進階') + '：' + t.n, qs: SQ }))));
-  [3, 4].forEach(g => SN.TH.forEach((t, i) => put('g' + g + 'gm_ph-sd' + i, { name: '🔤 自然發音｜44 音 ' + (i + 1) + '：' + t.n + '｜' + SN.GN[t.g][1], qs: SQ })));
+  [3, 4].forEach(g => SN.GSOLD.forEach(t => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-sc' + t.id + l, { name: '🔤 自然發音｜' + (SGN[t.g] || '🃏 聽音 卡牌') + ' ' + (l === 'b' ? '基礎' : '進階') + '：' + t.n, qs: SQ }))));
+  [3, 4].forEach(g => SN.TH.forEach((t, i) => put('g' + g + 'gm_ph-sd' + (t.id == null ? i : t.id), { name: '🔤 自然發音｜44 音 ' + (i + 1) + '：' + t.n + '｜' + SN.GN[t.g][1], qs: SQ })));
   /* 2026-12-24 第一百四十六次：🤖 從 CVC 到 課本單字（phonics/go.html，代號 gl1 gl2 gw3 gw4）：第幾題 ＝ phonics/_go_ord.json 的 位置（只 可以 接 在 後面）*/
   const GOQ = require('../phonics/_go_ord.json').map(x => { const au = '../phonics/au/' + x[2] + '.mp3'; return { k: 'g', kn: '🤖 從 CVC 到 課本單字', q: '🔊 ' + x[0], o: [x[0], '（答錯）'], h: x[0] + '（' + x[1] + '）', ae: x[0], ag: [[x[0], x[1]]], az: x[1], au, al: au, say: x[0] }; });
   [3, 4].forEach(g => [['gl1', '結構 基礎（子＋母、子＋母＋子）'], ['gl2', '結構 進階（兩台 合體）'], ['gw3', '三年級 25 題 闖關'], ['gw4', '四年級 25 題 闖關']].forEach(k => put('g' + g + 'gm_ph-' + k[0], { name: '🔤 自然發音｜🤖 從 CVC 到 課本單字：' + k[1], qs: GOQ })));
