@@ -358,14 +358,14 @@ const cssx = `
 .evsr{max-width:min(94vw,1200px);text-align:left;display:flex;flex-direction:column;gap:14px;font:700 clamp(21px,2.9vh,30px)/1.45 var(--zh)}.evsr div{background:#17235C;border-radius:16px;padding:10px 20px}.evsr a{color:#9BEBFF;word-break:break-all;font-family:var(--en);font-weight:400}.evsr p{margin:0;color:#CFE0FF}.evsr h3{margin:0;font:900 clamp(26px,3.8vh,42px)/1.3 var(--zh);color:#FFE38A;text-align:center}
 /* 🔒 矮的畫面（老師的電腦 1080×466）第二段：意思完整嗎？／還要加什麼字？／研究證據動畫 —— 按鈕變矮，字放大（要放在最後面，才蓋得過上面的大小）*/
 @media(orientation:landscape) and (max-height:640px){
-#card .ah .evbt{min-height:36px;margin-left:12px;padding:0 12px;border-width:2px;border-radius:12px;font-size:18px}
+#card .ah .evbt{min-height:42px;margin-left:12px;padding:0 12px;border-width:2px;border-radius:12px;font-size:18px}
 .mwh{gap:10px}.mwh button{min-height:36px;padding:0 10px;border-width:2px;border-radius:12px;font-size:18px;gap:6px}
 .mwb.pt .mwk{gap:6px}.mwb.pt .mwk .shl{min-height:1.4em;font-size:23px}.mwb.pt{gap:8px}.mwb.pt .mwq button{min-height:46px}
 .mwl.fc{gap:6px 10px}.mwl.fc .mwr{height:38px}.mwe .tz{font-size:.42em!important}
-.nwb.ls{gap:4px 24px}.nwb.ls .nws{min-height:2.6em;font-size:26px}.nwqb{gap:6px}
+.nwb.ls{gap:4px 24px}.nwb.ls .nws{min-height:2.5em;font-size:24px;line-height:1.25}.nwqb{gap:5px}.nwb.ls .nwo{gap:7px 10px;min-height:0}.nwb.ls .nwop{min-height:52px;padding:0 6px 3px;border-width:3px;border-radius:14px;font-size:33px}.nwh{font-size:20px;line-height:1.2}.nwz{font-size:21px;line-height:1.25}.nwi{border-width:3px;border-radius:13px}
 .evh{padding:3px 12px}.evh b{font-size:21px}.evc{padding:3px 8px;gap:6px 10px}.evc button,.evh button{min-height:38px;padding:0 14px;border-width:2px;border-radius:12px;font-size:17px}
 .evb{height:5px;margin:3px 5vw}.evd{gap:8px;padding:1px 0 5px}.evd i{width:10px;height:10px}.evt{font-size:30px;line-height:1.3;padding:0 14px}
-.evsr{max-width:1040px;gap:6px;font-size:19px;line-height:1.36}.evsr div{padding:5px 16px;border-radius:12px}.evsr h3{font-size:22px}.evk{padding:8px 18px}.evf{gap:10px}
+.evsr{max-width:1040px;gap:6px;font-size:19px;line-height:1.36}.evsr div{padding:5px 16px;border-radius:12px}.evsr h3{font-size:22px}.evk{padding:8px 18px}.evf{gap:10px}.evf .evr .row .zh{font-size:16px}.nwb .nws span{text-wrap:balance}
 }
 `;
 /* 網頁上跑的程式 ＝ lesson/_sent_rt.js */
