@@ -124,7 +124,7 @@
     '.mpr .solo{min-height:64px;border-radius:999px;border:3px solid #8FA4D8;background:#141C40;color:#fff;font:inherit;font-size:clamp(22px,2.9vh,28px);font-weight:900;padding:6px 28px;cursor:pointer}.mpr .pw{display:flex;align-items:center;gap:14px;font-size:clamp(34px,5.4vh,54px);font-weight:900}.mpr .pw span{padding:8px 24px;border-radius:20px}.mpr .pa{background:#1E88E5;color:#fff}.mpr .pb{background:#D81B60;color:#fff}.g2n .sk{min-height:46px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:19px;font-weight:800;padding:2px 16px;cursor:pointer}.mpr .sk{min-height:56px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:21px;font-weight:800;padding:4px 24px;cursor:pointer}.mpr .gbig{margin-top:6px}';
   CSS += 'body.r2pq #lobby .ls0,body.r2pq #lobby .ls1,body.r2pq #r2map .mmode,body.r2pq #r2map .mtk{display:none!important}body.r2pq #lobby .lt0{margin:0;font-size:30px}';
   CSS += '.mhw{font-size:clamp(14px,1.9vh,18px);font-weight:900;background:#D81B60;color:#fff;border-radius:10px;padding:1px 6px;line-height:1.3;white-space:nowrap}';
-  CSS += '.r2wl{display:flex;align-items:center;justify-content:center;gap:14px;min-height:92px;width:min(100%,760px);margin:14px auto;border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(26px,3.6vh,36px);line-height:1.2;color:#fff;background:#1C2650;border:3px solid #FF7DA8;padding:8px 22px;box-sizing:border-box}.r2wl .wi{font-size:1.3em}.r2wl small{display:block;font-size:.62em;font-weight:800;margin-top:2px}.r2wl.crd{min-height:78px;border-color:#FF9F5A;background:#3A2434;font-size:clamp(24px,3.2vh,32px)}.r2wl.hot{background:linear-gradient(135deg,#FF2D78,#FF8A3C);border-color:#fff;box-shadow:0 0 26px rgba(255,70,130,.6)}';
+  CSS += '.r2wl{display:flex;align-items:center;justify-content:center;gap:14px;min-height:92px;width:min(100%,760px);margin:14px auto;border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(26px,3.6vh,36px);line-height:1.2;color:#fff;background:#1C2650;border:3px solid #FF7DA8;padding:8px 22px;box-sizing:border-box}.r2wl .wi{font-size:1.3em}.r2wl small{display:block;font-size:.62em;font-weight:800;margin-top:2px}.r2wl.crd{min-height:78px;border-color:#FF9F5A;background:#3A2434;font-size:clamp(24px,3.2vh,32px)}.r2wl.scr{flex-direction:row!important;min-height:78px;border-color:#6FA8FF;background:#16305E;font:inherit;font-weight:900;font-size:clamp(24px,3.2vh,32px);line-height:1.2;cursor:pointer}.r2wl.hot{background:linear-gradient(135deg,#FF2D78,#FF8A3C);border-color:#fff;box-shadow:0 0 26px rgba(255,70,130,.6)}';
   var cssOn = 0; function css() { if (cssOn) return; cssOn = 1; var e = document.createElement('style'); e.textContent = CSS; document.head.appendChild(e); }
   function html(id) { var L = steps(id), s = st2(id), T = tch(), c = id ? cur(L, s) : 0, h = '', PR = ids(id);
     var md = mode();
@@ -148,9 +148,12 @@
     if (!id) h += T ? '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>' : '<button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 第一步：按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，馬上 出現 你 的 第一個 任務。</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
     else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? ' <span style="display:inline-block;white-space:nowrap;font-size:.8em">（' + n.wt + '）</span>' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
-    h += '</div>' + cardH(id); var w = wallH(id, s); return w && WL.n < 3 ? w + h : h + w; }
-  /* ❤️ 心情逆轉勝 COMEBACK CARD（老師 2026-12-27；舊名 心情救生卡）：做過的人，地圖下面有自己的卡（card.html）；換一台平板 ➜ sync() 會問雲端 */
-  function cardH(id) { return !tch() && ids(id).some(function (i) { return !!ls('r2lx:' + i); }) ? '<a class="r2wl crd" id="r2crd" href="card.html"><span class="wi">❤️</span><span>我的「心情逆轉勝」卡 ▶<small>COMEBACK CARD｜難過的時候，打開它</small></span></a>' : ''; }   /* 還沒給滿 3 份 ＝ 在最上面；給滿了 ＝ 在〔現在做〕下面 */
+    h += '</div>' + scoreH(id) + cardH(id); var w = wallH(id, s); return w && WL.n < 3 ? w + h : h + w; }
+  /* ❤️ 心情小卡 MOOD CARD（老師 2026-12-27；舊名 心情救生卡）：做過的人，地圖下面有自己的卡（card.html）；換一台平板 ➜ sync() 會問雲端 */
+  function cardH(id) { return !tch() && ids(id).some(function (i) { return !!ls('r2lx:' + i); }) ? '<a class="r2wl crd" id="r2crd" href="card.html"><span class="wi">❤️</span><span>我的「心情小卡」 ▶<small>MOOD CARD｜難過的時候，打開它</small></span></a>' : ''; }   /* 還沒給滿 3 份 ＝ 在最上面；給滿了 ＝ 在〔現在做〕下面 */
+  /* 📊 我的分數（老師 2026-12-27 訊息 102：學生如何得知自己前測和後測的分數？）：做過前測就有；點了 ＝ 跟學習單一樣的表格（_score150.js）*/
+  function scoreI(id) { return !window.R2SC || !pp() || !id ? [] : ids(id).filter(function (i) { return R2SC.rows(i, needRe(i)).length; }); }
+  function scoreH(id) { return scoreI(id).length ? '<button type="button" class="r2wl scr" id="r2scb"><span class="wi">📊</span><span>我的分數 ▶<small>前測、後測' + (advLast(id) ? '｜抄到學習單' : '') + '</small></span></button>' : ''; }
   /* 📱 班級動態牆（2026-12-25 第一百五十次）：老師在老師專區〔📱 動態牆〕打開「同學互相給回饋」（rooms/9000/r2fb/班）➜ 寫完短文的學生，大廳最上面出現一顆大按鈕；
    * 還沒給滿 3 份 ＝「看 3 位同學的影片」；給滿了 ＝ 有新的信才寫「你收到 N 封信」。老師沒開 ＝ 什麼都沒有（大廳只留任務地圖）。 */
   var WL = { on: 0, n: 0, u: 0, t: 0, id: '' };
@@ -191,6 +194,7 @@
         if (t.closest && t.closest('#r2solo')) { pairSet(me(), ''); PSEL = ''; last = ''; syncHalf(me()); render(); return; }
         if (t.closest && t.closest('#r2prx')) { pairClr(); PSEL = ''; last = ''; render(); return; }
         var sk = t.closest && t.closest('#r2msk'); if (sk) { ids().forEach(function (x) { ls('r2m_skip:' + x, '1'); }); last = ''; render(); return; }
+        if (t.closest && t.closest('#r2scb')) { R2SC.show(scoreI(me()), needRe, advLast(me())); return; }
         var b = t.closest && t.closest('#r2mgo'); if (b) { e.preventDefault(); var L = steps(me()), c = cur(L, st2(me())); go(L[c].k, L[c].go); return; }
         var s = t.closest && t.closest('.mst.now,.mst.open'); if (s) go(s.getAttribute('data-mk'), s.getAttribute('data-go')); });
       /* 2026-12-18 第一百二十七次（老師：老師 上課 版、學生 自學 精簡 版、25 題 闖關 等 按鈕 一律 暫時 先 隱藏，只 留 任務 地圖）：
@@ -225,7 +229,7 @@
       ls('r2my:' + id, JSON.stringify(d.my || ['About My ' + cap, 'My name is ' + c.nm + '.', 'I have a ' + c.pet + '.', (h === 'He' ? 'His' : 'Her') + ' name is ' + c.pnm + '.', h + '’s ' + c.col + '.', h + ' likes ' + c.lk + '.', h + ' can ' + c.cn + '.'])); });
     q('r2d/' + id + '.json?shallow=true', function (v) { if (v) { var n = Object.keys(v).length, tt = 0; Object.keys(v).forEach(function (x) { tt = Math.max(tt, parseInt(x, 36) || 0); }); ls('r2stt:' + id, String(tt)); if (!ls('r2st:' + id)) ls('r2st:' + id, '1'); if (n > +(ls('r2stn:' + id) || 0)) ls('r2stn:' + id, String(n)); } });
     q('r2x/' + id + '.json', function (v) { if (v && !ls('r2x:' + id)) ls('r2x:' + id, String(v)); });
-    q('r2lx/' + id + '.json', function (v) { if (v && v.m && !ls('r2lx:' + id)) ls('r2lx:' + id, JSON.stringify(v)); });   /* ❤️ 心情逆轉勝 */
+    q('r2lx/' + id + '.json', function (v) { if (v && v.m && !ls('r2lx:' + id)) ls('r2lx:' + id, JSON.stringify(v)); });   /* ❤️ 心情小卡 */
     q('r2rt/' + id + '/t.json', function (v) { if (v && !ls('r2rt:' + id)) ls('r2rt:' + id, String(v)); }); }
   window.R2M = { needRe: needRe, DEF: DEF, st: st, st2: st2, ids: ids, needPair: needPair, advLast: advLast, x25Last: x25Last, half: half, fresh: fresh, busy: busy, hp: function (id, F) { return !!(HP[id] && HP[id][F || 'pre']) || !!ls('r2p2:' + (F || 'pre') + ':' + id); }, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id) || busy(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
   var ID0 = null;

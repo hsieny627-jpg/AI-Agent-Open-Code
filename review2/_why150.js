@@ -1,16 +1,16 @@
-/* review2/_why150.js — ❤ 心情逆轉勝 COMEBACK CARD：為什麼要做這張卡？（老師 2026-12-27 訊息 94 第 7 點）只寫 ES5。
+/* review2/_why150.js — ❤ 心情小卡 MOOD CARD：為什麼要做這張卡？（老師 2026-12-27 訊息 94 第 7 點）只寫 ES5。
  * 老師原話：「(1) 名稱：請改成精簡易懂、更合適、更酷、更帥、更受學生喜愛與認同的名稱……中文名稱下方，請增加百分之百正確（道地）的英文名稱，幫助學生水平學習英文。
  *   (2) 請用秒懂動畫，幫助學生真正理解：為何進行〔心情救生卡〕的任務。對學生有什麼幫助？……科學實證研究的證據是什麼？請提供證據的來源出處和證據網址，以供查證」
  * PWR.show({go 按了以後, pet 寵物英文, ph 照片, again 1 ＝ 從卡片那一頁打開}) ＝ 5 幕動畫＋〔📚 證據和網址〕；第一次看完〔👌〕才亮。PWR.first(id, 選項) ＝ 每位學生只自己演一次（r2pwr:號碼）。
- * 名字：comeback ＝ Merriam-Webster（Kids Definition）「a return to a former position or condition (as of health, power, popularity, or prosperity) : recovery」。老師 2026-12-27：不喜歡「滿血復活卡」。
+ * 名字：老師 2026-12-27 訊息 101 指定「心情小卡」（以前：心情救生卡、滿血復活卡、心情逆轉勝）。英文 MOOD CARD ＝ AI 選的：mood ＝ Merriam-Webster（Kids Definition）「an emotional state of mind or feeling」。
  * 證據都看過摘要；數字照摘要寫（Webb 2012：k ＝ 21、N ＝ 1306、d ＝ .91）。量測：window.__LASTFAST ＝ 不等時間。 */
 if (typeof window !== 'undefined') window.PWR = (function () {
-  var NAME = '心情逆轉勝', EN = [['COMEBACK', '逆轉'], ['CARD', '卡']];
+  var NAME = '心情小卡', EN = [['MOOD', '心情'], ['CARD', '小卡']];
   var EV = [
     ['🧩', '現在先決定：難過的時候，要做什麼', '21 組實驗、1,306 個人：先決定好的人，更能讓自己的心情變好。', 'Webb, Schweiger Gallo, Miles, Gollwitzer & Sheeran（2012）', 'Effective regulation of affect: An action control perspective on emotion regulation. European Review of Social Psychology, 23(1), 143–186.', 'https://doi.org/10.1080/10463283.2012.718134'],
     ['💬', '把心情說出來', '把感覺變成一句話，會比較不難過。', 'Torre & Lieberman（2018）', 'Putting feelings into words: Affect labeling as implicit emotion regulation. Emotion Review, 10(2), 116–124.', 'https://doi.org/10.1177/1754073917742706'],
     ['🐾', '有寵物陪', '22 份研究：養寵物的孩子，比較有自信、比較不孤單。（兩件事有關係，不是每個人都一定會這樣）', 'Purewal 等 7 位（2017）', 'Companion animals and child/adolescent development: A systematic review of the evidence. International Journal of Environmental Research and Public Health, 14(3), 234.', 'https://doi.org/10.3390/ijerph14030234'],
-    ['⚾', 'comeback 是什麼意思？', '從不好的樣子，又變回好的樣子。球賽從輸變贏，也這樣說。', 'Merriam-Webster 美式英語字典（兒童版解釋）', 'comeback (noun): a return to a former position or condition; recovery', 'https://www.merriam-webster.com/dictionary/comeback']];
+    ['❤️', 'mood 是什麼意思？', '心情。開心、難過、生氣，都是一種 mood。心情很好 ＝ in a good mood。', 'Merriam-Webster 美式英語字典（兒童版解釋）', 'mood (noun): an emotional state of mind or feeling', 'https://www.merriam-webster.com/dictionary/mood']];
   var CSS = '#r2why{position:fixed;left:0;top:0;right:0;bottom:0;z-index:97;background:#0A1130;color:#fff;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.9vh,20px);padding:12px 16px;overflow:auto;text-align:center}' +
     '.wyn{line-height:1.15}.wyn b{display:block;font-size:clamp(34px,6vh,62px);font-weight:900;color:#FFE38A}.wye{display:inline-flex;gap:.5em;border:0;background:none;font:inherit;color:#fff;cursor:pointer;padding:4px 10px;min-height:56px;align-items:flex-start}.wye span{display:flex;flex-direction:column;align-items:center;line-height:1.15}.wye u{text-decoration:none;font-size:clamp(24px,3.9vh,40px);font-weight:900;letter-spacing:.04em}.wye i{font-style:normal;font-size:clamp(18px,2.4vh,24px);color:#BFD0FF;font-weight:700}.wye.on u{color:#FFD54A}' +
     '.wyS{position:relative;width:min(100%,1060px);height:clamp(230px,41vh,430px)}.wys{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,30px);opacity:0;transition:opacity .45s;pointer-events:none}.wys.on{opacity:1}' +

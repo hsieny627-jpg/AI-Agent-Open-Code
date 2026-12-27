@@ -1,7 +1,7 @@
 /* review2/_ltask150.js — 💛 最後一句的任務（老師 2026-12-27 訊息 92）。放在 _last150.js 後面。只寫 ES5。
  * 老師原話：「點一句想對寵物說的話 ➜ 邀請學生必須看完這一句的故事並且事先以秒懂動畫提醒學生：看完這個故事之後有：自我測驗。➜ 看完故事的測驗 ➜ 錄音。不用打字，系統必須給予用心程度的評分」
  *   「最後一句以後，請加任務〔1. 學生必須從這個任務當中，學習與運用 100% 正確、道地、最基本、最活用的英文單字和英文句子。2. 必須在 5 分鐘之內完成。〕：甲 為什麼選這一句 + 乙 心情救生卡 = 丙 兩個都要……並且給予學生〔用心程度〕的評分」
- * 一個人的順序：點一句 ➜ 📢 提醒 ➜ 🎬 故事（不能跳過）➜ 📝 小測驗 3 題 ➜ 🎤 說給牠聽 ➜ 💬 為什麼選這一句（點感覺 ➜ 排句子 ➜ 說）➜ ❤ 心情逆轉勝（舊名：心情救生卡；先看 _why150.js 的「為什麼要做」動畫 ➜ 點心情 ➜ 點方法 ➜ 排句子 ➜ 說）➜ 💛 用心程度。兩人一台 ＝ 一個人整串做完，換另一個人。
+ * 一個人的順序：點一句 ➜ 📢 提醒 ➜ 🎬 故事（不能跳過）➜ 📝 小測驗 3 題 ➜ 🎤 說給牠聽 ➜ 💬 為什麼選這一句（點感覺 ➜ 排句子 ➜ 說）➜ ❤ 心情小卡（舊名：心情救生卡；先看 _why150.js 的「為什麼要做」動畫 ➜ 點心情 ➜ 點方法 ➜ 排句子 ➜ 說）➜ 💛 用心程度。兩人一台 ＝ 一個人整串做完，換另一個人。
  * 用心程度 100 分（AI 定的，提醒動畫先跟學生說清楚）：
  *   看完故事 20｜小測驗 30（一題 10：第一次就對 10、改對 6）｜排句子 20（一句 10：沒點錯 10、點錯 1～2 次 8、3 次以上 6）｜說出整句 30（一句 10：整句說完 10、只說一部分 5）
  *   自己打的句子沒有故事 ➜「自己想一句話」50（代替故事＋小測驗）。平板不能錄音 ➜ 其他 70 分換算成 100。
@@ -23,7 +23,7 @@
   function stage(p) { var o = ST.ls && ST.ls[p], x; if (!o) return 'pick'; x = lx(p); if (x.d) return 'done';
     if (o.k) { if (!x.v) return 'story'; if (x.q.length < 3) return 'quiz'; }
     if (!x.r[0]) return 'r0'; if (x.f == null) return 'why'; if (x.fe == null) return 'o1'; if (!x.r[1]) return 'r1'; if (x.m == null) return 'mood'; if (x.a == null) return 'act'; if (x.ae == null) return 'o2'; if (!x.r[2]) return 'r2'; return 'score'; }
-  var NM = { quiz: '小測驗', r0: '說給牠聽', why: '為什麼選這一句？', o1: '排成一句', r1: '說出來', mood: '心情逆轉勝', act: '心情逆轉勝', o2: '排成一句', r2: '說出來', score: '看我的用心程度' };
+  var NM = { quiz: '小測驗', r0: '說給牠聽', why: '為什麼選這一句？', o1: '排成一句', r1: '說出來', mood: '心情小卡', act: '心情小卡', o2: '排成一句', r2: '說出來', score: '看我的用心程度' };
   /* fresh ＝ 學生剛剛按了〔我要說這一句〕；從存檔回來、還沒看故事 ➜ 停在點句子那一頁 */
   function run(fresh) { var p = P(), s = stage(p); K.stopSay();
     if (s === 'pick' || (s === 'story' && !fresh)) { K.pick(p); return; }
@@ -91,7 +91,7 @@
   function enM(m, a) { return wM1(m).concat(wM2(a)).map(function (u) { return u[0]; }).join(' '); }
   var CK = 'f', CS = null;
   var WHY = [['Why', '為什麼'], ['did', ''], ['you', '你'], ['choose', '選'], ['this', '這個'], ['sentence?', '句子']];
-  function choose(k) { CK = k; CS = null; var x = lx(P()), T = k === 'f' ? '<span class="ltwh">' + K.units(WHY) + '</span>' : k === 'm' ? '❤️ 心情逆轉勝 <span class="ltno">1／2</span>　點一個不舒服的心情' : '❤️ 心情逆轉勝 <span class="ltno">2／2</span>　點一個好方法';
+  function choose(k) { CK = k; CS = null; var x = lx(P()), T = k === 'f' ? '<span class="ltwh">' + K.units(WHY) + '</span>' : k === 'm' ? '❤️ 心情小卡 <span class="ltno">1／2</span>　點一個不舒服的心情' : '❤️ 心情小卡 <span class="ltno">2／2</span>　點一個好方法';
     $i('ltcT').innerHTML = K.title(T); K.petPic($i('ltcP'), k === 'f' ? .4 : .28); fr(); var L = k === 'f' ? TK.FEEL : k === 'm' ? TK.MOOD : TK.ACT;
     $i('ltG').className = 'ltG g-' + k; $i('ltG').innerHTML = L.map(function (o, i) { var ph = k === 'a'; return '<button data-i="' + i + '"><em>' + (ph ? o.ic : o[2]) + '</em><span class="ltw">' + K.units(ph ? o.w : [[o[0], o[1]]]) + '</span></button>'; }).join('');
     ok0(); scr('ltch'); if (k === 'f') K.playF('last/au/why.mp3', U.why || 2, qa('.ltwh u'), null); void x; }
@@ -133,7 +133,7 @@
   function score() { var p = P(), x = lx(p), own = !!ST.ls[p].t, c = calc(x, own); x.sc = c.sc; x.sec = Math.round((Date.now() - (x.t0 || Date.now())) / 1000); x.d = 1; K.snap(); send(p, x, c);
     var L = own ? [['✏️', '自己想一句話', c.a, 50]] : [['🎬', '看完故事', c.a, 20], ['📝', '小測驗', c.b, 30]]; L.push(['🧩', '排句子', c.c, 20]); L.push(['🎤', '說出整句', c.d, 30]);
     $i('ltsT').innerHTML = K.title('💛 我的用心程度'); $i('ltsR').innerHTML = L.map(function (r) { return '<div class="ltsl"><em>' + r[0] + '</em><span>' + r[1] + '</span><div class="ltb"><i data-w="' + (r[2] == null ? 0 : r[2] / r[3]) + '"></i></div><b>' + (r[2] == null ? '—' : r[2] + '<small>／' + r[3] + '</small>') + '</b></div>'; }).join('');
-    $i('ltsM').innerHTML = '<b>' + word(c.sc) + '</b><br>❤️ 你的「心情逆轉勝」卡收好了。心情不好的時候，在任務地圖打開它，聽聽自己說的話。' + (c.d == null ? '<br><small>（這台平板不能錄音：用其他 70 分換算）</small>' : '');
+    $i('ltsM').innerHTML = '<b>' + word(c.sc) + '</b><br>❤️ 你的「心情小卡」收好了。心情不好的時候，在任務地圖打開它，聽聽自己說的話。' + (c.d == null ? '<br><small>（這台平板不能錄音：用其他 70 分換算）</small>' : '');
     var nx = LS.todo(), b = $i('ltsGo'); b.innerHTML = nx >= 0 ? '➡ 換 ' + esc(K.nmOf(nx)) + ' 選一句' : '📸 看 ' + esc(K.petName()) + ' 的照片 ➜'; b.onclick = function () { K.leave(); };
     scr('ltsc'); var N = $i('ltsN'), n = 0, w = window.__LASTFAST ? 1 : 26; N.textContent = '0'; (function f() { n = Math.min(c.sc, n + 2); N.textContent = n; if (n < c.sc) setTimeout(f, w); })(); setTimeout(function () { qa('.ltsr .ltb i').forEach(function (i) { i.style.transform = 'scaleX(' + i.getAttribute('data-w') + ')'; }); }, ms(200)); }
   function of(i) { var x = ST.lx && ST.lx[i]; if (!x || x.fe == null) return null; var o = { sc: x.sc == null ? null : x.sc, q: x.q || [], r: x.r || [], f: TK.FEEL[x.f][0], fe: x.fe, sec: x.sec || 0 }; if (x.ae != null) { o.m = TK.MOOD[x.m][0]; o.a = TK.ACT[x.a].k; o.ae = x.ae; o.e2 = enM(x.m, x.a); o.z2 = zhM(x.m, x.a); } o.e1 = enF(x.f); o.z1 = zhF(x.f); if (x.sc != null) { var c = calc(x, !!(ST.ls[i] && ST.ls[i].t)); o.p = [c.a, c.b, c.c, c.d]; } return o; }
