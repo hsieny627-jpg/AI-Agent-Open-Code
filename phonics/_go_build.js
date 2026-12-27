@@ -1,4 +1,4 @@
-/* node phonics/_go_build.js — 🤖 從 CVC 到課本單字（go.html ＝ go.src.html＋go.js＋go3d.js）2026-12-24 第一百四十六次 老師第 1、3 點
+/* node phonics/_go_build.js — 🎮 拼字遊戲：從 CVC 到課本單字（go.html ＝ go.src.html＋go.js＋舞台 _map_v8s.js）2026-12-24 第一百四十六次 老師第 1、3 點；2026-12-28 照訊息 100 拿掉機甲
  * 字的資料：_book.js（課本字）＋ lesson/_zy.js（每個字母群的雙語注音／KK／IPA、第幾個音節）；聲音 phonics/au/（全部是網站原本就有的）。只會放「有聲音」的字，少一個 ＝ build 失敗。 */
 const fs = require('fs'), path = require('path'), cr = require('crypto'), D = f => path.join(__dirname, f), Z = require('../lesson/_zy.js'), BK = require('./_book.js');
 const AU = new Set(fs.readdirSync(D('au')).map(f => f.replace(/\.mp3$/, ''))), err = [], need = c => { if (c) c.split(',').forEach(x => { if (!AU.has(x)) err.push('沒有聲音：' + x); }); return c; };
@@ -7,7 +7,7 @@ const SH_ = { h: { b: 's_b', c: 's_k', d: 's_d', f: 's_f', g: 's_g', h: 's_h', j
   f: { b: 's_eb', d: 's_ed', g: 's_eg', k: 's_ek', ck: 's_ek', m: 's_em', n: 's_nv', p: 's_ep', t: 's_et', s: 's_s', ll: 's_el', sh: 's_sh', th: 's_th', ng: 's_ng', rd: 's_ed', rt: 's_rr,s_et' } };
 const VS = { 'æ': 's_ae', 'ɛ': 's_eh', 'ɪ': 's_ih', 'ɑ': 's_aa', 'ɑː': 's_aa', 'ʌ': 's_uh', 'i': 's_ee', 'iː': 's_ee', 'oʊ': 's_oa', 'uː': 's_uu', 'ɔː': 's_ao', 'ɔ': 's_ao', 'aɪ': 's_ii', 'ə': 's_ax', 'eɪ': 's_ai', 'ɜ': 's_er', 'ɜː': 's_er', 'ɝ': 's_er' };
 const tiles = g => { const o = { z: [], k: [], i: [] }; g.forEach(x => x.t.forEach(t => { o.z.push(t.st /* r ＝ ㄖㄨ，兩個一樣大（老師 2026-12-25）*/ ? [t.t + t.s, '', 0] : [t.t, t.s || '', t.c === 'v' ? 1 : 0]); o.k.push(t.kk || ''); o.i.push(t.ipa || ''); })); return { z: o.z, k: o.k.join(''), i: o.i.join('') }; };
-/* 一個字 ➜ 幾台機甲（音節），每台 頭／心／腳 */
+/* 一個字 ➜ 幾塊（音節），每一塊 開頭子音 h／母音 c／結尾子音 f */
 function word(w, au, zh, ic, o) {
   o = o || {}; const g = Z.zy(w); if (!g) { err.push('lesson/_zy.js 沒有這個字：' + w); return null; } const S = [];
   g.forEach(x => { (S[x.s] = S[x.s] || []).push(x); });
@@ -29,17 +29,17 @@ B3.concat(B4, ['room']).forEach(w => { const b = BK.W[w]; add(w, 'bk_' + w, nb(b
 const X = {}; [['bad', 'b-ae-d', '壞的'], ['cut', 'k-uh-t', '剪'], ['dig', 'd-ih-g', '挖'], ['dug', 'd-uh-g', '挖（過去）'], ['tin', 't-ih-n', '錫罐'], ['fin', 'f-ih-n', '鰭'], ['think', 'cx_think', '想'], ['thick', 'cx_thick', '厚的'], ['ball', 'cx_ball', '球'], ['fall', 'cx_fall', '跌倒'], ['hall', 'cx_hall', '大廳'], ['shirt', 'cx_shirt', '襯衫'], ['shop', 'cx_shop', '商店'], ['string', 'cx_string', '細繩'], ['song', 'cx_song', '歌'], ['long', 'cx_long', '長的'], ['funny', 'cx_funny', '好笑的'], ['sunny', 'cx_sunny', '晴朗的'], ['dish', 'cx_dish', '盤子'], ['wish', 'cx_wish', '希望'], ['girl', 'cx_girl', '女孩'], ['when', 'cx_when', '什麼時候'], ['white', 'cx_white', '白色'], ['so', 'cx_so', '所以']].forEach(x => { need(x[1]); X[x[0]] = { au: x[1], zh: x[2] }; });
 const AIM = { he: ['she', 'me', 'we'], she: ['he', 'we', 'me'], no: ['go', 'so', 'not'], sad: ['mad', 'bad', 'red'], yes: ['net', 'bus', 'pen'], not: ['net', 'nut', 'hot'], thin: ['tin', 'fin', 'thick'], tall: ['ball', 'fall', 'hall'], short: ['shirt', 'shop', 'not'], strong: ['string', 'song', 'long'], happy: ['funny', 'sunny', 'angry'], angry: ['happy', 'funny', 'sunny'], tired: ['tall', 'red', 'sad'],
   cat: ['cut', 'hat', 'bat'], dog: ['dig', 'dug', 'log'], fish: ['dish', 'wish', 'fin'], bird: ['girl', 'bed', 'shirt'], bedroom: ['bathroom', 'room', 'bed'], bathroom: ['bedroom', 'room', 'bat'], rabbit: ['cat', 'kitchen', 'turtle'], kitchen: ['living', 'dining', 'rabbit'], dining: ['living', 'kitchen', 'dog'], living: ['dining', 'kitchen', 'rabbit'], turtle: ['tall', 'rabbit', 'girl'], where: ['when', 'white', 'web'] };
-/* 進化：會的那一塊 ＋ 哪一塊？ [第一塊, 第一塊的聲音, 正確的, [別的塊, 變成哪個字（中文）]…] */
+/* 接一塊：會的那一塊 ＋ 哪一塊？ [第一塊, 第一塊的聲音, 正確的, [別的塊, 變成哪個字（中文）]…] */
 const GROW = { he: ['h', 's_h', 'e', ['i', 'hi（嗨）'], ['a', 'ha（哈）']], she: ['sh', 's_sh', 'e', ['op', 'shop（商店）'], ['ip', 'ship（船）']], no: ['n', 's_n', 'o', ['et', 'net（網子）'], ['ut', 'nut（堅果）']], sad: ['sa', 'cv_sad_0', 'd', ['ck', 'sack（袋子）'], ['p', 'sap（樹汁）']], yes: ['ye', 'cv_yes_0', 's', ['t', 'yet（還沒）'], ['ll', 'yell（大叫）']], not: ['no', 'cv_not_0', 't', ['d', 'nod（點頭）'], ['w', 'now（現在）']], thin: ['th', 's_th', 'in', ['ick', 'thick（厚的）'], ['ing', 'thing（東西）']], tall: ['t', 's_t', 'all', ['ell', 'tell（告訴）'], ['ub', 'tub（浴缸）']], short: ['sh', 's_sh', 'ort', ['irt', 'shirt（襯衫）'], ['op', 'shop（商店）']], strong: ['str', 'cl_strong_0_3', 'ong', ['ing', 'string（細繩）'], ['eet', 'street（街道）']], happy: ['ha', 'sy_happy_0', 'ppy', ['nd', 'hand（手）'], ['t', 'hat（帽子）']], angry: ['an', 'sy_angry_0', 'gry', ['t', 'ant（螞蟻）'], ['d', 'and（和）']], tired: ['ti', 'cv_tired_0', 'red', ['ger', 'tiger（老虎）'], ['me', 'time（時間）']],
   cat: ['ca', 'cv_cat_0', 't', ['p', 'cap（鴨舌帽）'], ['n', 'can（可以）']], dog: ['do', 'cv_dog_0', 'g', ['t', 'dot（點）'], ['ll', 'doll（洋娃娃）']], fish: ['fi', 'cv_fish_0', 'sh', ['n', 'fin（鰭）'], ['t', 'fit（合身）']], bird: ['b', 's_b', 'ird', ['ed', 'bed（床）'], ['all', 'ball（球）']], bedroom: ['bed', 'b-eh-d', 'room', ['time', 'bedtime（睡覺時間）'], ['side', 'bedside（床邊）']], bathroom: ['bath', 'b-ae-th', 'room', ['tub', 'bathtub（浴缸）'], ['robe', 'bathrobe（浴袍）']], rabbit: ['ra', 'sy_rabbit_0', 'bbit', ['cket', 'racket（球拍）'], ['bbi', 'rabbi（猶太老師）']], kitchen: ['ki', 'sy_kitchen_0', 'tchen', ['tten', 'kitten（小貓）'], ['ng', 'king（國王）']], dining: ['di', 'sy_dining_0', 'ning', ['ve', 'dive（潛水）'], ['me', 'dime（一角硬幣）']], living: ['li', 'sy_living_0', 'ving', ['ttle', 'little（小的）'], ['ps', 'lips（嘴唇）']], turtle: ['tur', 'sy_turtle_0', 'tle', ['key', 'turkey（火雞）'], ['n', 'turn（轉）']], where: ['wh', 's_w', 'ere', ['en', 'when（什麼時候）'], ['ite', 'white（白色）']] };
 GROW.rabbit = ['ra', 'sy_rabbit_0', 'bbit', ['cket', 'racket（球拍）'], ['pid', 'rapid（很快的）']];
 Object.keys(GROW).forEach(w => { need(GROW[w][1]); if (GROW[w][0] + GROW[w][2] !== w) err.push('進化拼不起來：' + w); GROW[w].slice(3).forEach(o => { if (o[1].replace(/（.*/, '') !== GROW[w][0] + o[0]) err.push('進化選項拼錯：' + w + ' ' + o[1]); }); });
 /* 切音節：[字, 切在第幾個字母後面] */
 const CUT = { bedroom: 3, bathroom: 4, rabbit: 2, kitchen: 2, dining: 2, living: 2, turtle: 3, happy: 2, angry: 2 };
-/* 兩台機甲：CVC＋CVC 的長字（聲音 go_*.mp3 ＝ 2026-12-24 新做；每一台的聲音 ＝ 網站原本的 CVC）*/
+/* 兩塊拼起來的長字：CVC＋CVC（聲音 go_*.mp3 ＝ 2026-12-24 新做；每一塊的聲音 ＝ 網站原本的 CVC）*/
 [['sunset', '日落', '🌇', 's-uh-n', 's-eh-t'], ['catfish', '鯰魚', '🐟', 'k-ae-t', 'f-ih-sh'], ['bathtub', '浴缸', '🛁', 'b-ae-th', 't-uh-b'], ['laptop', '筆電', '💻', 'l-ae-p', 't-aa-p'], ['backpack', '背包', '🎒', 'b-ae-k', 'p-ae-k'], ['cobweb', '蜘蛛網', '🕸️', 'k-aa-b', 'w-eh-b']].forEach(x => { const y = word(x[0], 'go_' + x[0], x[1], x[2], { sau: [x[3], x[4]] }); if (y) { W[x[0]] = y; CUT[x[0]] = y.syl[0].h.l.length + 1 + y.syl[0].f.l.length; } });
 Object.keys(CUT).forEach(w => { if (w === 'turtle') need('sy_turtle_1'); W[w].cut = CUT[w]; });
-/* 換一塊機器：3 頭 ✕ 5 心 ✕ 3 腳 */
+/* 換一塊：3 個開頭 ✕ 5 個母音 ✕ 3 個結尾 */
 const BAD = new Set(require('./_badc.json')), MX = { h: [['m', 'm'], ['p', 'p'], ['h', 'h']], v: [['a', 'ae'], ['e', 'eh'], ['i', 'ih'], ['o', 'aa'], ['u', 'uh']], f: [['t', 't'], ['g', 'g'], ['n', 'n']] }; MX.h.forEach(h => MX.v.forEach(v => MX.f.forEach(f => { const c = h[1] + '-' + v[1] + '-' + f[1]; need(c); if (BAD.has(c)) err.push('不雅字 ' + c); })));
 ['m-ee', 'h-ee', 'b-ee', 'm-ae-n', 'p-uh-g', 's_m', 's_ee', 's_h', 's_b', 's_ae', 's_aa', 's_t', 's_k', 's_nv', 's_uh', 's_p', 's_g', 'zy_a', 'zy_b', 'zy_ba'].forEach(need);
 if (err.length) { console.error('✗ ' + [...new Set(err)].join('\n✗ ')); process.exit(1); }
@@ -48,9 +48,9 @@ const ORD = [...new Set((fs.existsSync(D('_go_ord.json')) ? JSON.parse(fs.readFi
 const DATA = 'window.GOORD=' + JSON.stringify(ORD) + ';' + 'window.GOD=' + JSON.stringify({ W, X, AIM, GROW, B3, B4, MX }) + ';';
 const zw = Object.keys(W).concat(Object.keys(X), ['man', 'pug']).filter(w => Z.zy(w)), P = require('../lesson/_wpzoom.js')(zw, 'au/', { sel: '.wz[data-w]', w: 'function(t){return t.getAttribute("data-w")||""}', zh: 'function(t){return t.getAttribute("data-z")||""}', ic: 'function(t){return ""}' });
 const CL = require('../score/_client.js'), RD = require('../score/_round.js'), L3 = require('../score/_l3.js'), rd = (...p) => fs.readFileSync(path.join(__dirname, ...p), 'utf8');
-const v = cr.createHash('sha1').update(rd('go.js')).update(rd('go3d.js')).update(rd('go.src.html')).update(DATA).digest('hex').slice(0, 8);
+const v = cr.createHash('sha1').update(rd('go.js')).update(rd('_map_v8s.js')).update(rd('go.src.html')).update(DATA).digest('hex').slice(0, 8);
 let h = rd('go.src.html'); const put = (k, s) => { if (h.indexOf(k) < 0) throw new Error('go.src.html 少了 ' + k); h = h.replace(k, () => s); };
-put('/*WPCSS*/', P.CSS); put('<!--WP-->', P.HTML); put('/*DATA*/', DATA);
+put('/*WPCSS*/', P.CSS); put('<!--WP-->', P.HTML); put('/*DATA*/', DATA); put('/*STAGE*/', rd('_map_v8s.js'));
 put('<!--SCORE-->', '<style>' + RD.css + L3.css + '</style><script>' + RD.js + L3.js + '</script>' + CL.home(0, '../', 'school') + '<script src="../live/fb.js"></script><script>' + rd('..', 'live', '_db.js') + '</script><script>' + rd('..', 'live', '_xlive_rt.js') + '</script><script>' + rd('..', 'live', '_lb.js') + '</script>');
-fs.writeFileSync(D('go.html'), '<!-- 由 phonics/_go_build.js 產生：改 go.src.html、go.js、go3d.js -->\n' + h.replace(/\?v=V/g, '?v=' + v));
+fs.writeFileSync(D('go.html'), '<!-- 由 phonics/_go_build.js 產生：改 go.src.html、go.js -->\n' + h.replace(/\?v=V/g, '?v=' + v));
 console.log('✅ go.html ' + v + '｜字 ' + Object.keys(W).length + '、選項字 ' + Object.keys(X).length + '、' + Math.round(h.length / 1024) + ' KB' + (P.miss.length ? '｜秒懂頁沒有 ' + P.miss : ''));
