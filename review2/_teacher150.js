@@ -2,7 +2,7 @@
  * 放在 teacher.html 的 _lastt150.js 後面。只寫 ES5。分頁〔📒 作業成績〕（_teacher127.js 的 TABS 'hw'）＝ #hw150：
  *   每一位：第一篇 ⌨️ 🎤 💛｜第二篇（作業）⌨️ 🎤 💛＋三項平均｜前測 ➜ 第一次後測 ➜ 第二次後測＋進步；上面寫誰還沒交、誰還沒測；〔⬇ 存成 Excel〕。
  *   寫超過兩篇 ＝ 第二篇以後取三項平均最高的那一篇（跟錄音「留最高分」一樣，AI 定的）。
- * 點一個人 ➜ 多一塊「💛 用心程度」：四項分數、為什麼選這一句、心情救生卡＋▶ 聽（r2a/號碼 的 8、9）。
+ * 點一個人 ➜ 多一塊「💛 用心程度」：四項分數、為什麼選這一句、滿血復活卡＋▶ 聽（r2a/號碼 的 8、9）。
  * 資料：r2d（作品細節，ls.x ＝ 用心程度）、r2t2（前測 pre、重做 re、第一次後測 post、第二次後測 post2）。前測有重做聽、讀的 ＝ 重做的聽、讀＋第一次的打字、說（跟 result.html 一樣）。分數算法都沒有改。 */
 (function () {
   var T2 = {}, TC = '', TT = 0;
@@ -42,7 +42,7 @@
   var PN = ['🎬 看完故事', '📝 小測驗', '🧩 排句子', '🎤 說出整句'], PM = [20, 30, 20, 30];
   var o0 = window.open1; window.open1 = function (id) { var r = o0.apply(this, arguments), L = person(id).ds.filter(function (d) { return eff(d) != null; }); if (!L.length) return r; var x = L[0].ls.x, own = !L[0].ls.k, d = document.createElement('div'); d.className = 'lqb h5x';
     d.innerHTML = '<b>💛 用心程度 ' + x.sc + ' 分</b>' + (x.p ? '<div class="p">' + x.p.map(function (v, i) { if (own && i === 1) return ''; return '<span>' + (own && !i ? '✏️ 自己想一句話' : PN[i]) + ' <b>' + (v == null ? '—' : v) + '</b>／' + (own && !i ? 50 : PM[i]) + '</span>'; }).join('') + '</div>' : '') +
-      (x.e1 ? '<p>💬 ' + esc(x.e1) + ' <button class="play" data-h5p="' + id + '|8">▶ 聽</button><small>' + esc(x.z1) + '</small></p>' : '') + (x.e2 ? '<p>🧡 ' + esc(x.e2) + ' <button class="play" data-h5p="' + id + '|9">▶ 聽</button><small>' + esc(x.z2) + '</small></p>' : '');
+      (x.e1 ? '<p>💬 ' + esc(x.e1) + ' <button class="play" data-h5p="' + id + '|8">▶ 聽</button><small>' + esc(x.z1) + '</small></p>' : '') + (x.e2 ? '<p>❤️ ' + esc(x.e2) + ' <button class="play" data-h5p="' + id + '|9">▶ 聽</button><small>' + esc(x.z2) + '</small></p>' : '');
     var a = $('dd').querySelector('.lqb'), t = $('dd').querySelector('.two'); a = a || t; if (a) a.parentNode.insertBefore(d, a.nextSibling); else $('dd').appendChild(d); return r; };
   var RA = {}; function play(k, b) { var s = k.split('|'), id = s[0], n = s[1], go = function (v) { var a = v && v[n]; if (!a || !a.a) { b.textContent = '沒有錄音'; b.disabled = true; return; } AP.pause(); AP.src = a.a; AP.play(); }; if (RA[id]) return go(RA[id]); b.textContent = '⏳'; LDB.get('rooms/9' + id.slice(0, 3) + '/r2a/' + id).then(function (v) { RA[id] = v || {}; b.textContent = '▶ 聽'; go(RA[id]); }, function () { b.textContent = '📶 再按一次'; }); }
   document.addEventListener('click', function (e) { var t = e.target.closest ? e.target.closest('[data-h5],[data-h5x],[data-h5p],.h5t tr[data-id]') : null; if (!t) return; if (t.hasAttribute('data-h5p')) return play(t.getAttribute('data-h5p'), t); if (t.hasAttribute('data-h5x')) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv()], { type: 'text/csv' })); a.download = 'Review2_作業成績_' + CLS + '.csv'; document.body.appendChild(a); a.click(); a.remove(); return; } window.open1(t.getAttribute('data-h5') || t.getAttribute('data-id')); });

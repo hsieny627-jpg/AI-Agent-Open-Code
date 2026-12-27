@@ -6,7 +6,7 @@
  * ④ 寵物照片這時候還是模糊的；學生對著牠說話，照片慢慢變清楚（說完才看得到，接原本的 📸＋3D 特效）。
  * 資料：ST.ls[第幾個人] ＝ {k 第幾句} 或 {t 自己打的字, ok 1 通過｜0 等老師}；ST.lr[第幾個人] ＝ 1 錄好了。
  * 存：錄音 rooms/9班/r2a/號碼/7（ls:1）；作品 rooms/9班/r2/作品 的 ls:{號碼:{…}}；老師專區 r2d 的 ls。
- * 2026-12-27（老師訊息 92）：點一句 ➜ 提醒 ➜ 故事（不能跳過）➜ 3 題小測驗 ➜ 錄音 ➜ 為什麼選這一句 ➜ 心情救生卡 ➜ 用心程度 ＝ _ltask150.js（LTASK）。這一支只管「點一句、自己打、錄音」。
+ * 2026-12-27（老師訊息 92）：點一句 ➜ 提醒 ➜ 故事（不能跳過）➜ 3 題小測驗 ➜ 錄音 ➜ 為什麼選這一句 ➜ 滿血復活卡 ➜ 用心程度 ＝ _ltask150.js（LTASK）。這一支只管「點一句、自己打、錄音」。
  *   錄音 rec(工作)：工作 ＝ {n 第幾次 0～2, key r2a 的第幾格 7～9, t 標題, W(el) 畫句子, zh, say(box,cb), en, refs [示範音檔], b0 b1 照片從多模糊到多清楚, back 換一句}；沒給 ＝ 最後一句。
  * 量測：window.__NOLAST ＝ 不出現這一步；window.__LASTFAST ＝ 不等時間。 */
 (function () {
@@ -154,7 +154,7 @@
   function clean(i) { arr2(); var o = ST.ls[i]; return !o ? null : o.t ? { t: String(o.t).slice(0, 120), z: ownUnits(String(o.t).slice(0, 120)).map(function (u) { return u[1]; }), ok: o.ok ? 1 : 0 } : { k: o.k }; }
   window.LS150 = { pairs: function (i) { var o = clean(i); return o ? wOf(o).map(function (u) { return [u[0], u[1] || '']; }) : null; }, of: function (i) { var o = clean(i); if (o) { o.en = fullEn(o); o.rec = ST.lr[i] ? 1 : 0; if (window.LTASK) o.x = LTASK.of(i); } return o; }, work: function () { var m = {}, n = 0; ST.ids.forEach(function (id, i) { var o = clean(i); if (o && okId(id)) { m[id] = o; n = 1; } }); return n ? m : null; },
     left: function (o) { var n = o.mode === 2 ? 2 : 1, L = window.LTASK ? (o.lx || []).map(function (x) { return x && x.d; }) : o.lr || []; for (var i = 0; i < n; i++) if (!L[i]) return 1; return 0; }, pick: pick,
-    k: { P: function () { return P; }, set: function (p) { P = p; }, mk: mk, units: units, title: title, petPic: petPic, setBlur: setBlur, petName: petName, nmOf: nmOf, okId: okId, ms: ms, stopSay: stopSay, playF: playF, wordUrl: wordUrl, saySen: saySen, rec: rec, pick: pick, leave: leave, snap: snap, people: people, seen: function (k) { return !!SEEN[P + ':' + k]; }, qa: $$ }, todo: todo, en: fullEn, zh: fullZh, units: units, all: ALL };
+    k: { P: function () { return P; }, set: function (p) { P = p; }, mk: mk, units: units, title: title, petPic: petPic, phUrl: function () { return window.R85 && R85.phUrl ? R85.phUrl(ST.ch, ST.seed) : ''; }, setBlur: setBlur, petName: petName, nmOf: nmOf, okId: okId, ms: ms, stopSay: stopSay, playF: playF, wordUrl: wordUrl, saySen: saySen, rec: rec, pick: pick, leave: leave, snap: snap, people: people, seen: function (k) { return !!SEEN[P + ':' + k]; }, qa: $$ }, todo: todo, en: fullEn, zh: fullZh, units: units, all: ALL };
   /* 📜 寫短文以前的規則：多一條 */
   try { RULES.R.story.splice(3, 0, ['💛', '最後一句：<b>對寵物說心裡的話</b>', '看完故事 ➜ 小測驗 ➜ 錄音，會算「用心程度」']); } catch (e) {}
 })();
