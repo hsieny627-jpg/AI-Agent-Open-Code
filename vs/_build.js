@@ -214,6 +214,11 @@ ${require('../score/_l3.js').css}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #xlvT{top:auto!important;bottom:8px}
 #xlvT{pointer-events:none}#vcv{padding-bottom:78px;overflow-y:auto;justify-content:safe center}   /* 第一百零一次：開場 多 一行 🎯 ➜〔開始〕不 可以 被 底下 ⏱ 蓋住 */
+/* 🆕 2026-12-27 第一百五十次：3D 對戰（vs/_a3.js）*/
+#va3{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:#05040f;overflow:hidden}#va3h{position:absolute;top:0;left:0;right:0;bottom:0}body.va3on #xlvT{visibility:hidden}
+#va3w{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,4,15,.94)}#va3w b{font-size:clamp(40px,8vh,84px);color:#FFE07A}#va3w span{font-size:clamp(26px,4.4vh,44px);font-weight:800;color:#fff}
+.va3r{align-self:center;color:#8EFFFF;font-weight:900;font-size:clamp(20px,2.9vh,30px)}.va3r b{font-size:1.3em;color:#fff}.va3r small{font-size:.72em;color:#C9C3F2;margin-left:6px}
+/* 開場示範：3D 對戰只有 3 行說明 ➜ 字放大 */.vpmd .pmd.a3{height:clamp(150px,25vh,270px)}.vpmd .pmd.a3~.pmst{gap:8px;max-width:1100px}.vpmd .pmd.a3~.pmst span{font-size:clamp(20px,2.7vh,30px)}
 /* 這 一頁 自己 問 左邊、右邊 登入 ➜ 不 用「請問 這是您嗎？」*/#scwho,#scbar{display:none!important}`;
 const PMD = require('./_pmdemo.js');   /* 2026-12-14 第一百一十八次：5 種 玩法 秒懂 動畫 */
 const html = `<!DOCTYPE html>
@@ -234,6 +239,7 @@ ${require('../score/_kw.js').JS}
 ${require('../score/_why3.js').js}
 ${require('../score/_l3.js').js}
 ${fs.readFileSync(path.join(__dirname, '_zh150.js'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, '_a3.js'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
 VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
