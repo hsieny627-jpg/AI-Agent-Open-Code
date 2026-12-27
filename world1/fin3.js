@@ -65,6 +65,15 @@
     e.pp.ex = 1; e.pp.sat = 1.05; e.pp.con = 1.03; e.pp.vig = .12; e.pp.ca = e.pp.rad = e.pp.fl = 0; e.pp.bloom = .36; e.pp.tint.copy(lin('#ffffff')); e.pp.lift.copy(lin('#000000')); e.key.color.copy(lin(l[0])); e.key.intensity = l[1]; e.hem.color.copy(lin(l[2])); e.hem.groundColor.copy(lin(l[3])); e.hem.intensity = l[4]; W.rim.color.copy(lin(l[5])); S.uSc.value.set(.98, .745, .404); S.uAm.value.set(.095, .215, .444);
     me.sky = new C.Sky(e, q); me.fl = new C.Floor(e, q, me.sky); me.fl.u.uC.value.copy(lin(q.c)); me.fl.u.uAl.value = 1; me.fl.u.uFt.value.set(0, 0, 0); me.sky.u.uA.value = q.br || 1; e.S.children.forEach(function (x) { if (x.isLight) x.layers.enable(LY); }); me.light(0);
   };
+  /* 開始以前，在黑幕後面先全部畫兩次（圖和材質先送到顯示卡）➜ 出場那一刻不會頓，也不會有一格是黑的。X ＝ 還要先畫的東西 [物件, 位置] */
+  var CT = {};
+  P.warm = function (X) {
+    var me = this, e = me.e, B0 = [], n; ['brs', 'cir', 'comet', 'tsw'].forEach(function (k) { var t = W.shT(k); if (t.ok) e.R.initTexture(t); }); Object.keys(CT).forEach(function (k) { var t = CT[k]; if (t.version && t.image) e.R.initTexture(t); }); if (W.fxOK) e.R.initTexture(W.fxT());
+    me.A.forEach(function (x) { B0.push([x.on, x.wg, x.sc]); x.on = 1; x.wg = 1; }); (X || []).forEach(function (z) { z[0].visible = true; if (z[1]) z[0].position.set(z[1][0], z[1][1], z[1][2]); });
+    for (n = 0; n < 2; n++) { me.A.forEach(function (x) { x.up(.0001); }); me.X.forEach(function (x) { if (x.up) x.up(.0001); }); me.camUp(); e.render(); }
+    me.A.forEach(function (x, i) { x.on = B0[i][0]; x.wg = B0[i][1]; x.sc = B0[i][2]; x.up(.0001); }); (X || []).forEach(function (z) { z[0].visible = false; });
+  };
+  P.placeOK = function () { var q = PL[this.pk]; return !!q && [0, 1, 2].every(function (i) { return C.tex(q.n + '_' + i).ok; }); };
   P.pre = function (k) { var q = PL[k]; [0, 1, 2].forEach(function (i) { C.tex(q.n + '_' + i); }); };
   P.light = function (a) { W.kd = V(-.55 * cos(a) + .60 * sin(a), .62, .55 * sin(a) + .60 * cos(a)).normalize(); W.rd = V(.60 * cos(a) - .70 * sin(a), .42, -.60 * sin(a) - .70 * cos(a)).normalize(); S.uSn.value.copy(W.kd); if (W.lamp) W.lamp(this.e, 0, .9, 6); this.fl.u.uL.value = W.kd; this.fl.mg.uniforms.uL.value = W.kd; };
   /* 鏡頭：{p 眼睛, l 看哪裡, f 視角, bx by bz 看畫的哪裡、放大, bl 糊多少}；cam(從, 到, 幾秒, 曲線) */
@@ -94,7 +103,7 @@
   P.wave = function (c, s) { var u = this.fl.u; if (c) u.uC.value.copy(lin(c)); this.tw(0, s || 1.6, function (k) { u.uP.value = k; }, li); };
   P.glow = function (x, y, z, n, c, v, sz, lf) { this.e.glows({ x: x, y: y, z: z }, this.e.q > 1 ? n : Math.round(n / 2), v || 2.2, c, sz || .22, lf || 1.3); };
   P.clearX = function () { var me = this; me.cl(); me.X.forEach(function (x) { if (x.kill) x.kill(); }); me.X = []; me.A.forEach(function (a) { a.kill(); }); me.A = []; (me.e.fxL || []).forEach(function (x) { if (x.q) { x.q = null; x.o.visible = false; } }); (me.e.spL || []).forEach(function (x) { if (x.q) { x.q = null; x.o.visible = false; } }); me.tick = null; me.sh = me.sv = 0; me.dk = 0; me.vl.style.opacity = 0; };
-  P.kill = function () { this.clearX(); this.dead = 1; if (this.sky) { this.sky.kill(); this.fl.kill(); } if (this.gl.parentNode) this.gl.parentNode.removeChild(this.gl); if (this.ui.parentNode) this.ui.parentNode.removeChild(this.ui); };
+  P.kill = function () { if (this.dead) return; this.clearX(); this.dead = 1; if (this.sky) { this.sky.kill(); this.fl.kill(); } this.e.kill(); if (this.gl.parentNode) this.gl.parentNode.removeChild(this.gl); if (this.ui.parentNode) this.ui.parentNode.removeChild(this.ui); };
 
   /* ============================================================ 台上的戰士（學生自己的那一位）============================================================
      q ＝ {who 'b24'|'b25', rk 0～6}；on ＝ 看得到；x y z yaw；sc ＝ 大小（出場的時候從光裡慢慢變大）*/
@@ -153,8 +162,10 @@
   };
 
   /* ============================================================ 戰士卡（第 10～4 名）：立體的金框卡片，會轉 ============================================================ */
-  var CT = {}; function cardT(n) { var t = CT[n]; if (t) return t; t = CT[n] = new T.TextureLoader().load((W.HDIR || '').replace(/h\/$/, 'rk/') + n + '.webp', undefined, undefined, function () { E3.fail = (E3.fail || 0) + 1; }); t.colorSpace = T.NoColorSpace; t.anisotropy = 4; return t; }
+  function cardT(n) { var t = CT[n]; if (t) return t; t = CT[n] = new T.TextureLoader().load((W.HDIR || '').replace(/h\/$/, 'rk/') + n + '.webp', undefined, undefined, function () { E3.fail = (E3.fail || 0) + 1; CT[n].bad = 1; }); t.colorSpace = T.NoColorSpace; t.anisotropy = 4; return t; }
   W.finCardT = cardT;
+  /* 這幾個人的卡片都下載好了嗎（沒有等 ➜ 卡片轉出來是黑的）*/
+  W.finCards = function (R) { return R.map(function (r) { return cardT('c' + r.who.slice(1) + '_' + clamp(r.k | 0, 0, 6)); }).every(function (t) { return !!(t.image && (t.image.width || t.image.naturalWidth)) || t.bad; }); };
   W.FinCard = function (st, who, rk) {
     var me = this, e = st.e, w = 1.5, h = 2, d = .07, sh = new T.Shape(), r = .10, a = w / 2 + .06, b = h / 2 + .06, g, m, fm; me.G = new T.Group(); sh.moveTo(-a + r, -b); sh.lineTo(a - r, -b); sh.quadraticCurveTo(a, -b, a, -b + r); sh.lineTo(a, b - r); sh.quadraticCurveTo(a, b, a - r, b); sh.lineTo(-a + r, b); sh.quadraticCurveTo(-a, b, -a, b - r); sh.lineTo(-a, -b + r); sh.quadraticCurveTo(-a, -b, -a + r, -b);
     g = new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2, curveSegments: 5 }).translate(0, 0, -d / 2); fm = W.shm({ side: T.DoubleSide, u: { uL: { value: W.kd }, uC: lin(RK.L[rk].c) }, vd: 'varying vec3 vN,vO;', v: 'vO=p;vN=normalize(mat3(modelMatrix)*normal);wp=modelMatrix*vec4(p,1.);', fd: W.GOLD + 'uniform vec3 uL,uC;varying vec3 vN,vO;', f: 'vec3 N=normalize(vN),E=normalize(cameraPosition-vWp);if(dot(N,E)<0.)N=-N;vec3 c=w1Gold(N,E,uL,.4)*.72;float bk=step(vO.z,0.)*step(.6,abs(vN.z));vec2 q=abs(vO.xy)/vec2(.81,1.06);float in1=step(max(q.x,q.y),.92);float s=length(vO.xy);c=mix(c,vec3(.02,.03,.09)+uC*(.20*exp(-s*s*2.)+.35*smoothstep(.02,.0,abs(s-.42))),bk*in1);gl_FragColor=vec4(c,1.);' }); me.G.add(new T.Mesh(g, fm));
