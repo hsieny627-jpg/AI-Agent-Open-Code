@@ -6,7 +6,7 @@
  * 選項只有正確的英文；拼字題的選項只放「缺的那幾個字母」，不放拼錯的整個字。只寫 ES5（iPad iOS 14）。 */
 var F2VS = (function () {
   var NO = '①②③④⑤', TN = { a: 0, b: 1, c: 2, d: 3, e: 4 };
-  var RG = { 3: ['A～C 大題', 'A～D 大題', 'A～F 大題', '整張 A～H', 'E～H 大題（閱讀）'], 4: ['A～C 大題', 'A～E 大題', 'A～F 大題', '整張 A～H', 'F～H 大題（閱讀）'] };
+  var RG = { 3: ['A～C', 'A～D', 'A～F', 'A～H', 'E～H'], 4: ['A～C', 'A～E', 'A～F', 'A～H', 'F～H'] };   /* 老師 2026-12-27：畫面上不寫「考卷」「大題」，避免學生、家長誤會是照考卷出題 */
   /* 三年級每一大題出幾成（跟一人一台的 25 題一樣；四年級的在加密題庫裡 NSEC）*/
   var SEC3 = { a: [['A', 8], ['B', 8], ['C', 9]], b: [['A', 4], ['B', 4], ['C', 5], ['D', 12]], c: [['A', 2], ['B', 2], ['C', 3], ['D', 6], ['E', 6], ['F', 6]], d: [['A', 2], ['B', 2], ['C', 3], ['D', 6], ['E', 3], ['F', 3], ['G', 3], ['H', 3]], e: [['E', 7], ['F', 6], ['G', 6], ['H', 6]] };
   /* 一題最少幾秒（老師選的比較短也一樣）：讀短文、看表格要比較久 */
@@ -93,7 +93,7 @@ var F2VS = (function () {
     return { k: 'f2' + th, nm: make.nm(g, th), bag: bag, mix: 1, zx: zx, css: CSS + (typeof window !== 'undefined' && (window.F2ARTCSS || '') + (window.F2HWCSS || '') || ''), qs: out };
   }
   make.bad = [];
-  make.nm = function (g, th) { var t = TN[th] || 0; return '🏁 期末主題' + NO.charAt(t) + ' 考卷 ' + RG[g][t]; };
+  make.nm = function (g, th) { var t = TN[th] || 0; return '🏁 期末主題' + NO.charAt(t) + ' ' + RG[g][t]; };
   /* 老師看板、大螢幕錯題分析：同一批題目，題號 ＝ ix */
   make.bank = function (B, base) { var D = make(B, '*', base, {}), g4 = B.gr === 4, T = function (h) { return String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<u class="vbl"><\/u>/g, '＿＿').replace(/<u class="f2b(?: f2b(\d))?"><\/u>/g, function (m, k) { return new Array((+k || 1) + 1).join('\u0001'); }).replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/🔊 🔊/g, '').replace(/\s+/g, ' ').trim().replace(/\u0001/g, '\u200A_\u200A'); };
     return { name: '⚔️ 左右對戰｜🏁 ' + (g4 ? '四' : '三') + '年級 期末〔新版〕', ix: D.qs.map(function (q) { return q.i; }), qs: D.qs.map(function (q) { return { k: 'g', kn: '⚔️ 左右對戰｜🏁 期末〔新版〕', q: T(q.t) + (q.ls && !q.hw ? '（聽到：' + ap(q.ae) + '）' : ''), o: q.ot.map(T), h: q.h.filter(Boolean)[0] || '', ae: ap(q.ae), ag: q.ag, az: q.az, au: (q.au && q.au[0] && q.au[0].push ? q.au.map(function (x) { return x[0]; }) : q.au ? [q.au[0]] : []).join('|') }; }) }; };

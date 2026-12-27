@@ -264,6 +264,7 @@ const isV = p => p !== 'ER0' && p !== 'RC' && !!BKV[p.replace(/\d/g, '')];
 Object.assign(W, require('./_zy_read.js'));   /* 第一百一十三次：朗讀 比賽 稿 的 字 */
 { const XM = require('./_zy_xmas.js'); Object.keys(XM).forEach(k => { if (!W[k] && !BOOK.W[k]) W[k] = XM[k]; }); }   /* 2026-12-23 第一百四十六次：聖誕卡片 的 字（已經 有 的 不 蓋掉）*/
 { const WL = require('./_zy_wall.js'); Object.keys(WL).forEach(k => { if (!W[k] && !BOOK.W[k]) W[k] = WL[k]; }); }   /* 2026-12-25 第一百五十次：Review 2 班級動態牆 */
+{ const SL = require('./_zy_sel.js'); Object.keys(SL).forEach(k => { if (!W[k] && !BOOK.W[k]) W[k] = SL[k]; }); }   /* 2026-12-27 第一百五十次：Review 2「為什麼選這一句」「心情救生卡」*/
 { const LS = require('./_zy_last.js'); Object.keys(LS).forEach(k => { if (!W[k] && !BOOK.W[k]) W[k] = LS[k]; }); }   /* 2026-12-26 第一百五十次：Review 2 最後一句「對寵物說的話」。課本已經有的字（when、white、happy…）一律照課本那一份：when 的 h 是灰色 */
 function groups(word) {
   const key = word.toLowerCase().replace(/’/g, "'");

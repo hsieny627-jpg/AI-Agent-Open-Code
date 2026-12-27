@@ -44,8 +44,8 @@ a.b.g{background:#2BD46A;color:#03270F}
   <div class="st">③ 上課 開 給 全班</div>
   <div class="hw"><a class="b" href="../live/host.html">⚡ 開 現場任務 大螢幕</a> ➜ 選 <span id="gt2">三年級</span> 的 班 ➜ 🏁 期末 ➜ 選 一個 主題 ➜〔▶ 開始〕</div>
  </div>
- <div class="card" id="an"><div class="st">④ 看示範動畫（🎬 每一大題一部）</div><div class="hw">學生第一次做每一大題以前，一定要先看完才能開始；第 2 次以後，學生自己選要不要再看。</div><div class="ans" id="ans"></div></div>
- <div class="card"><div class="st">⑤ 看 全部 題目 和 答案（點 一個 大題）</div><div class="tabs" id="tabs"></div><div id="psg"></div></div>
+ <div class="card" id="an"><div class="st">④ 看示範動畫（🎬 每一關一部）</div><div class="hw">學生第一次做每一關以前，一定要先看完才能開始；第 2 次以後，學生自己選要不要再看。</div><div class="ans" id="ans"></div></div>
+ <div class="card"><div class="st">⑤ 看 全部 題目 和 答案（點 一關）</div><div class="tabs" id="tabs"></div><div id="psg"></div></div>
  <div id="list"></div>
 </div>
 </div>
@@ -55,8 +55,8 @@ a.b.g{background:#2BD46A;color:#03270F}
 var $=function(s){return document.querySelector(s)},A=new Audio(),B,G4=/[?&]g=4/.test(location.search),ENC=G4?window.FIN2E4:window.FIN2E,SN=G4?F2SN4:F2SN;$('#gt').textContent=$('#gt2').textContent=G4?'四年級':'三年級';document.title=(G4?'四':'三')+'年級 期末〔新版〕老師 專用';[].forEach.call(document.querySelectorAll('.grs a'),function(a){a.classList.toggle('on',a.dataset.g===(G4?'4':'3'))});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function play(list){var i=0;function nx(){if(i>=list.length)return;var u=list[i++];if(!u){nx();return}A.src=u;A.onended=function(){setTimeout(nx,300)};A.play().catch(nx)}nx()}
-var TH=[['a','主題 ①','考卷 A～C 大題','選 字母、開頭 的 音、聽 句子 選 圖'],['b','主題 ②','考卷 A～D 大題','全部 聽力，加 🔢 聽 4 句 排 順序'],['c','主題 ③','考卷 A～F 大題','聽力＋對話 填空＋看 圖 拼字'],['d','主題 ④','整張 考卷 A～H','8 大題 都 有'],['e','主題 ⑤','閱讀 考卷 E～H','不用 聽：對話、拼字、短文、表格']];
-if(G4)TH=[['a','主題 ①','考卷 A～C 大題','聽 字 排 順序、看 字＋聽 字、聽 句子 選 圖'],['b','主題 ②','考卷 A～E 大題','全部 聽力，加 🔢 聽 4 個 詞、✍️ 寫 第一個 字母'],['c','主題 ③','考卷 A～F 大題','聽力＋✏️ 看 圖 拼 兩個 字'],['d','主題 ④','整張 考卷 A～H','8 大題 都 有'],['e','主題 ⑤','閱讀 考卷 F～H','不用 聽：拼字、對話、短文']];
+var TH=[['a','主題 ①','A～C','選 字母、開頭 的 音、聽 句子 選 圖'],['b','主題 ②','A～D','全部 聽力，加 🔢 聽 4 句 排 順序'],['c','主題 ③','A～F','聽力＋對話 填空＋看 圖 拼字'],['d','主題 ④','A～H','全部 都 有'],['e','主題 ⑤','E～H','不用 聽：對話、拼字、短文、表格']];
+if(G4)TH=[['a','主題 ①','A～C','聽 字 排 順序、看 字＋聽 字、聽 句子 選 圖'],['b','主題 ②','A～E','全部 聽力，加 🔢 聽 4 個 詞、✍️ 寫 第一個 字母'],['c','主題 ③','A～F','聽力＋✏️ 看 圖 拼 兩個 字'],['d','主題 ④','A～H','全部 都 有'],['e','主題 ⑤','F～H','不用 聽：拼字、對話、短文']];
 var SH=1;try{var s0=localStorage.getItem('f2shp');if(s0!==null)SH=+s0||0}catch(e){}
 var SHL=[[1,'甲　魔法對決','自己的戰士 ⚔ 反派：極光砲、雷電、流星雨、劍陣、神獸'],[2,'乙　射靶','魔法光砲打靶子、飛碟：連對變三連發、飛彈齊發'],[3,'丙　PS5 槍戰風格','第一人稱光束槍，打的是機器人'],[0,'素面版','現在學生玩的樣子，沒有戰鬥畫面']];
 function shs(){$('#shs').innerHTML=SHL.map(function(x){return '<button data-sh="'+x[0]+'"'+(x[0]===SH?' class="on"':'')+'>'+(x[0]?'<img src="img/f2sh'+x[0]+'.jpg" alt="">':'<span class="no">📝</span>')+'<b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('');
