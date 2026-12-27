@@ -2,14 +2,14 @@
  * 假伺服器跑真的 Code.gs＋假資料（名單是「測試…」），絕對不送到真的成績表；Firebase 擋掉。
  * 每一個數字都用這個檔自己另外算一次再比（不用成績專區的程式算）。
  *   node score/_verify_zone.js                       全部螢幕、全部項目
- *   VP=1180x820 ONLY=num,ui,special,show,perf SHOT=資料夾 node score/_verify_zone.js
- * num 數字　ui 每一顆按鈕、排版、字的大小、名字不外露　special 特別的情況　show 全班訂正　perf 資料很多的時候 */
+ *   VP=1180x820 ONLY=num,text,ui,special,show,perf SHOT=資料夾 node score/_verify_zone.js
+ * num 數字　text 全部題組（六百多組）的題目和選項都看得懂（沒有代號、沒有程式的字）　ui 每一顆按鈕、排版、字的大小、名字不外露　special 特別的情況　show 全班訂正　perf 資料很多的時候 */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const path = require('path');
 const { make } = require('./_gas_stub.js'), SC = require('./_calc.js'), BANK = require('./_bank.js');
 const URL0 = 'https://script.test/exec', PW = 'pw-zone', MIN = 6e4, H = 36e5, D = 24 * H, now = Date.now();
 const VPS = (process.env.VP ? [process.env.VP] : ['1180x820', '1024x768', '1366x768', '1920x1080', '1280x720', '820x1180', '768x1024']).map(v => v.split('x').map(Number));
-const ONLY = (process.env.ONLY || 'num,ui,special,show,perf').split(','), SHOT = process.env.SHOT || '';
+const ONLY = (process.env.ONLY || 'num,text,ui,special,show,perf').split(','), SHOT = process.env.SHOT || '';
 let n = 0; const E = []; const ok = (c, m) => { n++; if (!c) E.push(m); };
 const rnd = s => { let x = s; return () => { x = (x * 1103515245 + 12345) & 0x7fffffff; return x / 0x7fffffff; }; };
 const SETA = 'g3gm_l34-x25', SETB = 'g3u1_1-1b', SETD = 'g3gm_g3m-x25', SETV = 'g3gm_vs-l3l', SETN = 'g3gm_dr-st', SETF = 'g3gm_g3f-x25';
@@ -103,6 +103,11 @@ async function words(p) {
   const T = [['She’s tall.', 'He’s tall.', 'she|he'], ['He tall.', 'He’s tall.', '|’s'], ['Whose he?', 'Who’s he?', 'whose|who’s'], ['I is ten.', 'I am ten.', 'is|am'], ['This is a cat.', 'This is cat.', 'a|'], ['b', 'd', 'b|d'], ['👧 tall', '👦 tall', '👧|👦'], ['他 是 我的 爸爸。', '她 是 我的 爸爸。', '他|她'], ['她很高', '他很高', '她|他'], ['Is he a cook?', 'He is a cook.', null], ['I can’t swim.', 'I can swim.', 'n’t|'], ['Do you have a dog?', 'Does he have a cat?', null], ['in kitchen', 'in the kitchen', '|the']];
   const R = await p.evaluate(L => L.map(x => znDiff(x[0], x[1]).map(y => y.map(z => z.toLowerCase()).join('|'))), T); T.forEach((x, i) => { const g = R[i].join(';'); ok(x[2] == null ? !R[i].length || R[i].length <= 2 : g === x[2], p.tag + '搞混的字「' + x[0] + '」「' + x[1] + '」算成 ' + g); });
 }
+/* 全部題組：老師看得到的題目、選項沒有代號（r_bed_mom）、沒有 <b>、沒有 undefined */
+async function text(p) {
+  const R = await p.evaluate(() => { let n = 0; const L = [], bad = /<\/?[a-z]|\b(r|pt|px|jb|ic)_[a-z]+_?[a-zA-Z]*|undefined|NaN|\[object|&[a-z]+;/; for (const k in BANK) { const b = BANK[k]; if (!b.qs) continue; b.qs.forEach((q, j) => { if (!q) return; const i = b.ix ? b.ix[j] : j, T = [['題目', qText(q)]].concat((q.o || []).map((o, m) => ['選項' + m, optTxt(q, m)])); T.forEach(t => { n++; if (bad.test(String(t[1])) && !/^[aeiou]_e$/.test(String(t[1])) || String(t[1]) === '' || t[1] == null) L.push(k + '#' + i + ' ' + t[0] + '「' + String(t[1]).slice(0, 50) + '」'); }); }); } return [n, L.length, L.slice(0, 20)]; });
+  n += R[0]; ok(!R[1], p.tag + '看不懂的題目或選項 ' + R[1] + ' 個：' + R[2].join('；'));
+}
 /* 排版：不超出、字夠大、字不疊、名字不外露 */
 const LAY = () => { const O = []; const W = document.documentElement; if (W.scrollWidth > innerWidth + 1) O.push('整頁左右超出 ' + (W.scrollWidth - innerWidth));
   const root = document.querySelector('#modal.on #mbox .zn') || document.querySelector('#pane .zn'); if (!root) return ['沒有畫面']; const box = (document.querySelector('#modal.on #mbox') || document.querySelector('#pane')).getBoundingClientRect(), L = [], tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let x;
@@ -112,7 +117,7 @@ const LAY = () => { const O = []; const W = document.documentElement; if (W.scro
   return [...new Set(O)].slice(0, 12); };
 async function ui(p, br) {
   const t = p.tag + '畫面 ', lay = async m => { await p.evaluate(() => { document.querySelectorAll('.zn-b').forEach(b => b.classList.add('go')); document.querySelectorAll('.zn [data-to]').forEach(d => { d.zt = 1e9; d.textContent = d.getAttribute('data-to'); }); }); await p.waitForTimeout(60); const O = await p.evaluate(LAY); n += 20; O.forEach(x => E.push(t + m + '：' + x)); };
-  await p.zn(); await p.go2('304', SETA); await lay('一打開');
+  await p.zn(); await p.go2('304', SETA); await lay('一打開'); if (p.viewportSize().width >= 1180) { const g = await p.evaluate(() => { const e = document.querySelector('.zn-gw'); return [document.querySelectorAll('#zn4 thead button').length, e.scrollWidth - e.clientWidth, document.querySelector('#zn4 td').offsetWidth]; }); ok(g[0] === 25 && g[1] <= 0 && g[2] >= 27, t + '25 題的大表要往右滑才看得完 ' + g); }
   /* ①②③ 一打開沒有學生名字（可以投影）；點了才有 */
   const leak = () => p.evaluate(() => ['#zn1', '#zn2', '#zn3'].filter(q => /測試/.test((document.querySelector(q) || {}).textContent || ''))); ok(!(await leak()).length, t + '一打開就看得到學生名字 ' + await leak()); await p.cl('[data-znms]'); ok((await leak()).join() === '#zn1', t + '還沒做：點了看不到名字'); await lay('還沒做打開'); await p.cl('[data-znms]'); ok(!(await leak()).length, t + '還沒做收不起來');
   for (const k of ['q-lo', 'q-mid', 'q-hi', 's-lo', 's-mid', 's-hi']) { const dis = await p.evaluate(q => document.querySelector('[data-zndo="' + q + '"]').disabled, k); if (dis) continue; await p.cl('[data-zndo="' + k + '"]'); const c = await p.evaluate(() => [document.querySelectorAll('#znDo [data-znq],#znDo [data-znp]').length, parseInt(document.querySelector('.zn-do .on b').textContent), document.querySelectorAll('.zn-do .on').length]); ok(c[0] === Math.min(c[1], 30) && c[2] === 1, t + k + ' 清單 ' + c); await lay(k); }
@@ -152,6 +157,6 @@ async function perf(br) {
 }
 (async () => {
   const br = await chromium.launch(); const has = k => ONLY.includes(k);
-  for (const vp of VPS) { const { G, SENT } = seed(), N0 = G.books['紀錄'].d.length, first1 = vp === VPS[0]; const p = await open(br, vp, G); try { if (has('num') && first1) { await num(p, SENT); await words(p); } if (has('ui')) await ui(p, br); if (has('special') && first1) await special(p); if (has('show')) await show(p); } catch (x) { E.push(p.tag + '檢查停住了：' + x.message.split('\n')[0]); } ok(G.books['紀錄'].d.length === N0, p.tag + '成績表被改到了'); await p.end(); }
+  for (const vp of VPS) { const { G, SENT } = seed(), N0 = G.books['紀錄'].d.length, first1 = vp === VPS[0]; const p = await open(br, vp, G); try { if (has('num') && first1) { await num(p, SENT); await words(p); } if (has('text') && first1) await text(p); if (has('ui')) await ui(p, br); if (has('special') && first1) await special(p); if (has('show')) await show(p); } catch (x) { E.push(p.tag + '檢查停住了：' + x.message.split('\n')[0]); } ok(G.books['紀錄'].d.length === N0, p.tag + '成績表被改到了'); await p.end(); }
   if (has('perf')) await perf(br); await br.close(); const U = [...new Set(E)]; U.slice(0, 60).forEach(x => console.log('✖ ' + x)); console.log('成績專區：' + n + ' 項，' + U.length + ' 失敗'); process.exit(U.length ? 1 : 0);
 })();

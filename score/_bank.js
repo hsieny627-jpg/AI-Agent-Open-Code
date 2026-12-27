@@ -51,7 +51,7 @@ Object.keys(SITES).forEach(dir => {
       Object.keys(T[uk]).forEach(k => {
         if (!nm[k]) throw new Error('老師看板：' + dir + ' Unit ' + u + ' 的題組 ' + k + ' 沒有名稱');
         put(gp + 'u' + u + '_' + k, { name: gn + ' Unit ' + u + '｜' + nm[k],
-          qs: T[uk][k].map(q => ({ k: q.k, q: q.q, show: q.show, say: q.say, sp: q.sp, o: q.o, h: q.h })) });
+          qs: T[uk][k].map(q => ({ k: q.k, q: q.q == null ? q.q : String(q.q).replace(/<\/?[a-z][^>]*>/gi, ''), show: q.show, say: q.say, sp: q.sp, o: q.o, h: q.h })) });
       });
     });
   }
@@ -293,7 +293,10 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
 /* 2026-12-02 第六十七次：三年級 第三、四課 句型 25 題 闖關（g3l34/，lesson/ 共用 引擎；第幾題 ＝ g3l34/_bank.json 的 位置，題型 A～H 接 下去，只 可以 接 在 後面）*/
 put('g3gm_l34-x25', { name: '📗 三年級 第三、四課｜25 題 闖關', qs: require('../g3l34/_bank.json') });
 /* 2026-12-03 第七十一次：四年級 第三、四課 25 題 闖關（g4l34/，預覽；老師 同意 才 上架）*/
-put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs: require('../g4l34/_bank.json') });
+/* 2026-12-27：題目裡的圖以前寫成代號（r_kit_mom、pt_dog、px_dog_cat），老師看不懂 ➜ 寫成字。選項的代號留著（要唸英文），畫面上由 _teacher.js picT、live/_wa98.js waO 換成字 */
+const PICR = { bath: '浴室', kit: '廚房', bed: '臥室', din: '飯廳', liv: '客廳' }, PICW = { I: '我', B: '男生', G: '女生', mom: '媽媽', dad: '爸爸', gma: '奶奶', gpa: '爺爺' }, PICP = { bird: '鳥', rabbit: '兔子', turtle: '烏龜', cat: '貓', dog: '狗', fish: '魚' };
+const picQ = t => String(t).replace(/\br_([a-z]+)_([A-Za-z]+)/g, (m, r, w) => PICR[r] && PICW[w] ? PICW[w] + '在' + PICR[r] : m).replace(/\bpx_([a-z]+)_([a-z]+)/g, (m, a, b) => PICP[a] && PICP[b] ? '沒有' + PICP[a] + '，有' + PICP[b] : m).replace(/\bpt_([a-z]+)/g, (m, p) => PICP[p] || m);
+put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs: require('../g4l34/_bank.json').map(q => Object.assign({}, q, { q: picQ(q.q) })) });
 /* 2026-12-09 第九十一次：⚡ 等人 小遊戲 的 三年級 第三課 題目（三、四年級 都 玩；第幾題 ＝ g3l3/_bank.json 的 位置）*/
 ['g3', 'g4'].forEach(g => { const f = BANK[g + 'gm_' + g + 'f-f25']; if (f) put(g + 'gm_lm-f', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜🏁 期末 練習', lm: 1, qs: f.qs }); });   /* 第一百四十五次 第 5 步 */
 ['g3', 'g4'].forEach(g => put(g + 'gm_lm-l3', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜📗 三年級 第三課', lm: 1, qs: require('../g3l3/_bank.json') }));

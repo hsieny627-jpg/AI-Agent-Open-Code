@@ -76,8 +76,8 @@ function znDiff(no, ok) {
 }
 /* recs ＝ 要看哪些答案；一起算 ➜ [{a,b,n,q:{第幾題}}]，次數多的在前 */
 function znMix(recs) {
-  var M = {}; recs.forEach(function (r) { r.qs.forEach(function (q) { if (q[0] || !(q[1] > 0)) return; var o = qOf(r.set + '#' + q[5]); if (!o || !o.q.o || o.q.k === 'read' && !o.q.o[q[1]] || o.q.o[q[1]] == null || znBad(o.q.o[q[1]])) return;
-    znDiff(o.q.o[q[1]], o.q.o[0]).forEach(function (p) { var K = [znLow(p[0]), znLow(p[1])], k = p[0] && p[1] ? K.slice().sort().join('|') : K.join('|'), x = M[k] = M[k] || { a: p[1], b: p[0], n: 0, q: {}, miss: !p[0], more: !p[1] }; x.n++; x.q[q[5]] = (x.q[q[5]] || 0) + 1; }); }); });
+  var M = {}; recs.forEach(function (r) { r.qs.forEach(function (q) { if (q[0] || !(q[1] > 0)) return; var o = qOf(r.set + '#' + q[5]); if (!o || !o.q.o || o.q.k === 'read' && !o.q.o[q[1]] || o.q.o[q[1]] == null || znBad(o.q.o[q[1]]) || /^[⭕❌]/.test(o.q.o[0])) return;
+    znDiff(picT(o.q.o[q[1]], 1), picT(o.q.o[0], 1)).forEach(function (p) { var K = [znLow(p[0]), znLow(p[1])], k = p[0] && p[1] ? K.slice().sort().join('|') : K.join('|'), x = M[k] = M[k] || { a: p[1], b: p[0], n: 0, q: {}, miss: !p[0], more: !p[1] }; x.n++; x.q[q[5]] = (x.q[q[5]] || 0) + 1; }); }); });
   return Object.keys(M).map(function (k) { return M[k]; }).sort(function (x, y) { return y.n - x.n; });
 }
 function znW(w) { return /^[A-Z][a-z’]+$/.test(w) && !/^(Ken|Emma|Amy|Jim|Bill|Ricky|Andy|Mr|Mrs|Ms)/.test(w) ? w.toLowerCase() : w; }
@@ -144,7 +144,10 @@ function paneZN() {
 }
 /* 看得到那一塊才開始演 */
 function znUp(b) { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); [].forEach.call(b.querySelectorAll('[data-to]'), function (d) { var to = +d.getAttribute('data-to'), t0 = Date.now(), my = d.zt = (d.zt || 0) + 1; if (!(to >= 0)) return; (function f() { if (d.zt !== my || !document.body.contains(d)) return; var k = Math.min(1, (Date.now() - t0) / 900); k = 1 - Math.pow(1 - k, 3); d.textContent = Math.round(to * k); if (k < 1) setTimeout(f, 30); })(); }); }
-function znSee() { if (ZNO) { ZNO.disconnect(); ZNO = null; } var L = [].slice.call(document.querySelectorAll('#pane .zn-b')).filter(function (b) { return !b.classList.contains('go'); }); if (!('IntersectionObserver' in window)) { L.forEach(znUp); return; } ZNO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.classList.contains('go')) znUp(e.target); }); }, { rootMargin: '0px 0px -12% 0px' }); L.forEach(function (b) { ZNO.observe(b); }); }
+/* 大表：量一下畫面多寬，格子剛好放得下就不用往右滑（一格 27～46 寬） */
+function znFit() { var g = document.querySelector('#zn4 .zn-gw'), t = g && g.querySelector('.zn-g'), c = t && t.querySelector('tbody .c0'), n = t ? +t.style.getPropertyValue('--n') : 0; if (!c || !n) return; var w = (g.clientWidth - 5 - c.offsetWidth - 4 * (n + 2)) / n; t.style.setProperty('--w', Math.max(27, Math.min(46, Math.floor(w * 10) / 10)) + 'px'); }
+window.addEventListener('resize', function () { if (TAB === 'u') znFit(); });
+function znSee() { znFit(); if (ZNO) { ZNO.disconnect(); ZNO = null; } var L = [].slice.call(document.querySelectorAll('#pane .zn-b')).filter(function (b) { return !b.classList.contains('go'); }); if (!('IntersectionObserver' in window)) { L.forEach(znUp); return; } ZNO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.classList.contains('go')) znUp(e.target); }); }, { rootMargin: '0px 0px -12% 0px' }); L.forEach(function (b) { ZNO.observe(b); }); }
 /* 只換一塊，不會跳回最上面 */
 function znRe(i) { var f = { 1: zn1, 4: zn4, 5: zn5 }[i], o = document.getElementById('zn' + i), Z = ZNC; if (!o || !Z) return; if (i === 5) { Z.mode = ZN.pm || Z.mode; Z.pg = Z.mode === 'same' ? Z.same : znProg(Z.P, 'own', Z.RC, Z.v); } var d = document.createElement('div'); d.innerHTML = f(Z); o.parentNode.replaceChild(d.firstChild, o); if (i === 1) { o = document.getElementById('zn1'); o.classList.add('go'); } else znSee(); }
 

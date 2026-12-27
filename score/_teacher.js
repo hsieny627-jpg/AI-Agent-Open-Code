@@ -1306,7 +1306,7 @@ function person(id){
   var W={};V.forEach(function(x){(x.qs||[]).forEach(function(q,j){if(q[0])return;var k=x.set+'#'+(q[5]==null?j:q[5]),o=W[k]=W[k]||{k:k,n:0,pk:0,t:0};o.n++;if(x.t>=o.t){o.t=x.t;o.pk=q[1]}})});
   var WL=Object.keys(W).map(function(k){return W[k]}).filter(function(x){return qOf(x.k)}).sort(function(a,b){return b.n-a.n||b.t-a.t}).slice(0,3);
   h+='<h3>❌ 最常錯的 3 題</h3>'+(WL.length?WL.map(function(x){var o=qOf(x.k),q=o.q;return '<div class="pw"><div class="pq">'+sbQ(q,x.k)+' '+esc(qText(q))+'<em>'+esc(o.set.name)+(x.n>1?'・錯了 '+x.n+' 次':'')+'</em></div>'+
-    '<div class="pa"><span class="no">❌ '+(x.pk<0?'⏰ 時間到沒有選':sbO(q,x.k,x.pk)+esc(q.o[x.pk]))+'</span><span class="ok">✅ '+sbO(q,x.k,0)+esc(q.o[0])+'</span></div></div>'}).join(''):'<div class="note">沒有答錯的題目 🎉</div>');
+    '<div class="pa"><span class="no">❌ '+(x.pk<0?'⏰ 時間到沒有選':sbO(q,x.k,x.pk)+esc(picT(q.o[x.pk])))+'</span><span class="ok">✅ '+sbO(q,x.k,0)+esc(picT(q.o[0]))+'</span></div></div>'}).join(''):'<div class="note">沒有答錯的題目 🎉</div>');
   }
   /* ⑦ 明細（作廢在這裡） */
   h+='<button id="pdb" class="pdb">📋 看全部明細（作廢在這裡）</button><div id="pdet" hidden><div class="note">每一組：正確率的變化（綠點 ＝ 練習次數 ＋1；灰色刪除線 ＝ 作廢）。遊戲的正確率只算每一題第一次作答。</div>'+pdetail(A)+'</div>';
@@ -1356,7 +1356,10 @@ function pdetail(A){var h='',by={};A.forEach(function(x){(by[x.set]=by[x.set]||[
 /* 2026-11-03 第四十二次 第 5 點（老師）：學生 做到 一半 就 離開 ＝ 成績 旁邊 註明「⏸ 任務只完成到第 13 題」（做完 以後 自動 換成 做完 的 那一筆）*/
 function ptTag(n,t){return '<span class="ptg">⏸ 任務只完成到第 '+n+' 題'+(t&&t<999?'（共 '+t+' 題）':'（沒有 玩完）')+'</span>'}
 function stats(k){var R=QDS&&QDR?QDR:sets()[F.cls?'C':'G'],x=SC.questions(R).filter(function(z){return z.k===k})[0];var mis=-9,mv=0;[1,2,3].forEach(function(i){if((x.p[i]||0)>mv){mv=x.p[i];mis=i}});return {x:x,mis:mis}}
-function optTxt(q,i){return q.k==='read'?'🔊 '+'①②③④'.charAt(i):q.o[i]}
+function optTxt(q,i){return q.k==='read'?'🔊 '+'①②③④'.charAt(i):picT(q.o[i])}
+/* 選項是一張圖（代號 r_bed_mom）➜ 寫看得懂的字「🖼 媽媽在臥室」；w ＝ 詞和詞中間空一格（一個詞一個詞比的時候用）；⭕ ❌ 多寫一個字，才不會跟答對答錯的 ✔ ✖ 搞混 */
+var PICR={bath:'浴室',kit:'廚房',bed:'臥室',din:'飯廳',liv:'客廳'},PICW={I:'我',B:'男生',G:'女生',mom:'媽媽',dad:'爸爸',gma:'奶奶',gpa:'爺爺'};
+function picT(t,w){var s=String(t==null?'':t),m=/^r_([a-z]+)(?:_([A-Za-z]+))?$/.exec(s),r=m&&PICR[m[1]];if(s==='⭕')return '⭕ 對';if(s==='❌')return '❌ 不對';if(!r)return s;var p=m[2]?PICW[m[2]]||'':'';return w?(p?p+' 在 ':'')+r:'🖼 '+(p?p+'在':'')+r}
 function qDetail(k){
   var S=stats(k),x=S.x,mis=S.mis,o=qOf(k),q=o.q;
   var h='<button class="x" id="mx">✕ 關閉</button><h3 style="font-size:clamp(26px,2.4vw,42px)">'+(isLsn(q)?'':sbQ(q,k)+' ')+esc(qText(q))+'</h3>'+
@@ -1382,7 +1385,7 @@ function show(k,st){
   h+='<div class="sq">'+(isLsn(q)?'':sbQ(q,k)+' ')+esc(qText(q))+'</div>';
   if(isLsn(q))h+='<div class="sl"><button data-snd="al" data-q="'+k+'">🔊 再聽一次</button>'+(st>=3&&q.say?'<span class="shw">'+esc(q.say)+'</span>':'')+'</div>';
   h+='<div class="so'+(st>=3?' cp':st===2?' c3':'')+'">'+ord.map(function(i,n){var pc=Math.round((x.p[i]||0)/x.n*100),c=st>=3?(i===0?'ok go':'dim'):st===2&&i===mis&&nmis?'mis go':'';
-    return '<div class="'+c+'"><span>'+(q.k==='read'?'<button data-snd="o'+i+'" data-q="'+k+'" class="ob">🔊</button>':sbO(q,k,i))+'①②③④'.charAt(n)+' '+(q.k==='read'&&st<3?'':esc(q.o[i]))+'</span>'+
+    return '<div class="'+c+'"><span>'+(q.k==='read'?'<button data-snd="o'+i+'" data-q="'+k+'" class="ob">🔊</button>':sbO(q,k,i))+'①②③④'.charAt(n)+' '+(q.k==='read'&&st<3?'':esc(picT(q.o[i])))+'</span>'+
       (st>=1?'<span class="pb"><i data-w="'+pc+'"></i></span><span class="pc">'+pc+'% 的人選這個</span>':'')+
       (st===2&&i===mis&&nmis?'<span class="lb">👥 最多人選的錯答案</span>':'')+(st>=3&&i===0?'<span class="lb">✅ 正確答案</span>':'')+'</div>'}).join('')+'</div>';
   if(st===0)h+='<div class="sth"><span class="em">🤔</span> 先想一想：你會選哪一個？</div><div class="stm"><i></i></div>';
@@ -1400,7 +1403,7 @@ function show(k,st){
    ④ ✅ 正確 答案 ＝ 圖（照片 或 圖示，彈 出來）＋英文 每一個 字 正下方 中文＋整句 中文＋唸 3 次 */
 function spicHTML(q){return q.pimg?'<div class="spic"><img src="'+esc(q.pimg)+'" alt=""></div>':q.pe?'<div class="spic"><span class="pe">'+esc(q.pe)+'</span></div>':''}
 function difTok(t){return String(t||'').match(/[A-Za-z][A-Za-z’']*|[0-9]+/g)||[]}
-function difHTML(q,mis){var a=difTok(q.o[mis]),b=difTok(q.o[0]);if(!a.length||!b.length)return '';var lc=function(x){return x.toLowerCase().replace(/’/g,"'")},A=a.map(lc),B=b.map(lc),n=A.length,m=B.length,L=[],i,j;
+function difHTML(q,mis){var a=difTok(picT(q.o[mis],1)),b=difTok(picT(q.o[0],1));if(!a.length||!b.length)return '';var lc=function(x){return x.toLowerCase().replace(/’/g,"'")},A=a.map(lc),B=b.map(lc),n=A.length,m=B.length,L=[],i,j;
   for(i=0;i<=n;i++){L.push([]);for(j=0;j<=m;j++)L[i][j]=0}for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
   var sa={},sb={};i=0;j=0;while(i<n&&j<m){if(A[i]===B[j]){sa[i]=sb[j]=1;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
   var Z={};(q.ag||[]).forEach(function(x){Z[lc(x[0])]=x[1]});b.forEach(function(w){var k=lc(w),m=/^([a-z]+?)(n't|'(?:s|m|re|ll|ve|d))$/.exec(k);if(m&&!Z[k]){var z=[Z[m[1]],Z[m[2]]].filter(Boolean);if(z.length)Z[k]=z.join(' ')}});var keys=[];
@@ -1419,7 +1422,7 @@ function excel(){
   var C=[['班級','有做的人','班級人數','參與率','平均正確率','平均總分','作答總次數','平均進步','練習時間（平均每一個人，分鐘）','練習分數（平均每一個人）']].concat(SC.classes(psG,F.g,SIZES).map(function(c){
     return [c.cls,c.n,c.size||'',c.size?Math.round(c.n/c.size*100)/100:'',c.acc==null?'':c.acc,c.s==null?'':c.s,c.count,c.prog==null?'':c.prog,c.secP==null?'':Math.round(c.secP/6)/10,c.careP==null?'':c.careP]}));
   var W=[['題組','第幾題','題型','題目','正確答案','答錯率','答錯','作答人次','選正解','選項 2','選項 2 人次','選項 3','選項 3 人次','選項 4','選項 4 人次','時間到','為什麼']];
-  SC.questions(S.C).forEach(function(x){var o=qOf(x.k);if(!o)return;var q=o.q;W.push([o.set.name,x.i+1,kn(q),isLsn(q)?'🔊 '+q.say+'　'+(q.k==='listen'?q.q:''):qText(q),q.o[0],x.rate/100,x.bad,x.n,x.p[0]||0,q.o[1],x.p[1]||0,q.o[2],x.p[2]||0,q.o[3],x.p[3]||0,x.p[-1]||0,q.h])});
+  SC.questions(S.C).forEach(function(x){var o=qOf(x.k);if(!o)return;var q=o.q;W.push([o.set.name,x.i+1,kn(q),isLsn(q)?'🔊 '+q.say+'　'+(q.k==='listen'?q.q:''):qText(q),picT(q.o[0]),x.rate/100,x.bad,x.n,x.p[0]||0,picT(q.o[1]),x.p[1]||0,picT(q.o[2]),x.p[2]||0,picT(q.o[3]),x.p[3]||0,x.p[-1]||0,q.h])});
   var r=range(),RAW=[SC.COLS.slice(0,2).concat(['姓名'],SC.COLS.slice(2))].concat(ALL.filter(function(x){return x.g===F.g&&(!F.cls||x.cls===F.cls)&&(r.from==null||x.t>=r.from)&&(r.to==null||x.t<r.to)&&(!F.src||SC.when(x)===F.src)&&(!F.cat||SC.cat(x.set).k===F.cat)})
     .sort(function(a,b){return a.t-b.t}).map(function(x){var row=SC.toRow(x);row[0]=dt(x.t);row[SC.CI['題組名稱']]=(bankOf(x.set)||{}).name||x.name;
       row[SC.CI['來源']]=SC.when(x)==='out'?'課後時間':'上課時間';row[SC.CI['作廢']]=x.x?'作廢':'';row.splice(2,0,nm(x.id));return row}));
@@ -1667,7 +1670,7 @@ function paneX(g,hm,nw){if(nw)f2Ld();var CC=SC.CLASSES[g]||[],c=G3C&&CC.indexOf(
   /* ③ 錯題 排行榜 ＋ 詳解 */
   var W=Q.filter(function(x){return x.bad>0&&qOf(x.k)}).slice(0,15);
   h+='<h3 class="xh">③ ❌ 錯題 排行榜（答錯率 最高 的 15 題）：點 一題 ＝ 詳解＋📺 全班 訂正（逐字 中文、唸 3 次 美式 發音）</h3>'+(W.length?W.map(function(x,n){var o=qOf(x.k);
-    return '<div class="wq" data-q="'+x.k+'" data-qx="1"><span class="n">'+(n+1)+'</span><span class="q"><b>'+sbQ(o.q,x.k)+' '+esc(qText(o.q))+'</b><em>'+esc(nw&&o.q.sec?o.q.sec+' 大題':o.set.name)+'・✅ '+sbO(o.q,x.k,0)+esc(String(o.q.o[0]))+'</em></span><span class="r"><span>答錯 '+x.rate+'%（'+x.bad+'／'+x.n+'）</span><span class="t"><i style="width:'+x.rate+'%"></i></span></span></div>'}).join(''):'<div class="note">沒有 答錯 的 題目 🎉</div>');
+    return '<div class="wq" data-q="'+x.k+'" data-qx="1"><span class="n">'+(n+1)+'</span><span class="q"><b>'+sbQ(o.q,x.k)+' '+esc(qText(o.q))+'</b><em>'+esc(nw&&o.q.sec?o.q.sec+' 大題':o.set.name)+'・✅ '+sbO(o.q,x.k,0)+esc(picT(o.q.o[0]))+'</em></span><span class="r"><span>答錯 '+x.rate+'%（'+x.bad+'／'+x.n+'）</span><span class="t"><i style="width:'+x.rate+'%"></i></span></span></div>'}).join(''):'<div class="note">沒有 答錯 的 題目 🎉</div>');
   return h}
 /* ══ 2026-11-17 第五十八次 第 11 點（老師：400 班 成長測驗 字母 書寫 是「完全 寫錯／時間 到 不會 寫」還是「只 是 沒 碰到 線」？第二次 用 Apple Pencil 提高 多少？）══
    ✍️ 字母 書寫 分析：成長測驗 第 1～26 題（聽寫 字母）每 一位 學生 照 時間 排：第 1 次、第 2 次 的 正確率＋進步；錯 的 原因 ＝ 每一題 第 7 格（11/17 晚上 以後 的 新 版 才 有）：
@@ -2109,7 +2112,7 @@ function sOver(o){var sc=o.P.map(sScore).filter(function(v){return v!=null});if(
   return '<h3 class="xh">① 📊 全班 整體 表現</h3><div class="sOv"><div class="sOn"><div><small>平均</small><b class="'+g3Col(o.avg)+'">'+Math.round(o.avg)+'</b></div><div><small>最高</small><b>'+Math.round(mx)+'</b></div><div><small>最低</small><b>'+Math.round(mn)+'</b></div><div><small>人數</small><b>'+N+'</b></div></div>'+
     '<div class="sObs">'+bar(hi,'hi','🟢 80 分 以上',0)+bar(md,'mid','🟡 60～79',1)+bar(lo,'lo','🔴 60 分 以下',2)+'</div></div>'}
 function sWrongRank(R,n){var Q=SC.questions(R).filter(function(x){return x.bad>0&&qOf(x.k)}).slice(0,n||10);
-  return Q.length?Q.map(function(x,i){var o=qOf(x.k);return '<div class="wq" data-q="'+x.k+'" data-qx="1"><span class="n">'+(i+1)+'</span><span class="q"><b>'+sbQ(o.q,x.k)+' '+esc(qText(o.q))+'</b><em>✅ '+sbO(o.q,x.k,0)+esc(String(o.q.o[0]))+'</em></span><span class="r"><span>答錯 '+x.rate+'%（'+x.bad+'／'+x.n+'）</span><span class="t"><i style="width:'+x.rate+'%"></i></span></span></div>'}).join(''):'<div class="note">沒有 答錯 的 題目 🎉</div>'}
+  return Q.length?Q.map(function(x,i){var o=qOf(x.k);return '<div class="wq" data-q="'+x.k+'" data-qx="1"><span class="n">'+(i+1)+'</span><span class="q"><b>'+sbQ(o.q,x.k)+' '+esc(qText(o.q))+'</b><em>✅ '+sbO(o.q,x.k,0)+esc(picT(o.q.o[0]))+'</em></span><span class="r"><span>答錯 '+x.rate+'%（'+x.bad+'／'+x.n+'）</span><span class="t"><i style="width:'+x.rate+'%"></i></span></span></div>'}).join(''):'<div class="note">沒有 答錯 的 題目 🎉</div>'}
 /* 2026-12-17 第一百二十四次 老師 4：這 位 學生 這 一次 的 秒懂 圖表（我 vs 全班 兩條 長條、每 一題 一格 ✔✘＋秒數、一句 話）*/
 function sPerC(o,L){var qs=L.qs||[],s=sScore(L),av=o.avg,ok=qs.filter(function(q){return q[0]}).length,na=qs.filter(function(q){return !q[0]&&q[1]===-1&&!(+q[2])}).length,bad=qs.length-ok-na,
     T=qs.filter(function(q){return +q[2]>0}),ms=T.length?T.reduce(function(a,q){return a+(+q[2])},0)/T.length:null,CT=[],sc=o.P.map(sScore).filter(function(v){return v!=null}).sort(function(a,b){return b-a}),rk=s==null?0:sc.indexOf(s)+1;
@@ -2162,8 +2165,8 @@ function h25Done(g,re){var w=h25Win(),CC=SC.CLASSES[g]||[],D={};
   return h+'</div><div class="h5sum">🏫 '+(g===3?'三':'四')+'年級 一共：✅ '+dn+' ／ '+tot+' 人 做完（<b>'+(tot?Math.round(dn/tot*100):0)+'%</b>）</div>'}
 function h25Per(id,RS){var L=null;RS.forEach(function(x){if(x.id===id&&(!L||x.t>=L.t))L=x});   /* 一樣 時間 ＝ 後面 那一筆（跟 ① 表 一樣）*/if(!L)return '';var G={},GO=[],rows='';
   (L.qs||[]).forEach(function(q,j){var k=L.set+'#'+(q[5]==null?j:q[5]),o=qOf(k),ic=o?String(o.q.q||'').split(' ')[0]||'?':'?',a=G[ic];if(!a){a=G[ic]={ok:0,n:0};GO.push(ic)}a.n++;if(q[0])a.ok++;
-    var you=!o?'':q[1]<0?'⏰ 時間 到':q[0]?'':o.q.o[q[1]]!=null?String(o.q.o[q[1]]):'❌';
-    rows+='<div class="h5q '+(q[0]?'ok':'no')+(o?'" data-q="'+k+'" data-qx="1':'')+'" style="animation-delay:'+Math.min(j*.04,1.2)+'s"><span class="n">'+(j+1)+'</span><span class="r">'+(q[0]?'✅':'❌')+'</span><span class="q"><b>'+(o?sbQ(o.q,k)+' ':'')+esc(o?qText(o.q):'（題目 找不到）')+'</b>'+(o?'<em>✅ '+sbO(o.q,k,0)+esc(String(o.q.o[0]))+(you?'　｜　他 選：'+(q[1]>=0&&!q[0]?sbO(o.q,k,q[1]):'')+'<s>'+esc(you)+'</s>':'')+'</em>':'')+'</span><span class="sec">'+(q[2]!=null?q[2]+' 秒':'')+'</span></div>'});
+    var you=!o?'':q[1]<0?'⏰ 時間 到':q[0]?'':o.q.o[q[1]]!=null?picT(o.q.o[q[1]]):'❌';
+    rows+='<div class="h5q '+(q[0]?'ok':'no')+(o?'" data-q="'+k+'" data-qx="1':'')+'" style="animation-delay:'+Math.min(j*.04,1.2)+'s"><span class="n">'+(j+1)+'</span><span class="r">'+(q[0]?'✅':'❌')+'</span><span class="q"><b>'+(o?sbQ(o.q,k)+' ':'')+esc(o?qText(o.q):'（題目 找不到）')+'</b>'+(o?'<em>✅ '+sbO(o.q,k,0)+esc(picT(o.q.o[0]))+(you?'　｜　他 選：'+(q[1]>=0&&!q[0]?sbO(o.q,k,q[1]):'')+'<s>'+esc(you)+'</s>':'')+'</em>':'')+'</span><span class="sec">'+(q[2]!=null?q[2]+' 秒':'')+'</span></div>'});
   var ok=(L.qs||[]).filter(function(q){return q[0]}).length;
   return '<div class="h5p"><div class="h5ph">🔍 '+esc(id)+' '+esc(nm(id)||'')+'：最近 一次 '+dt(L.t)+'　<b class="'+g3Col(L.s)+'">'+L.s+' 分</b>　答對 '+ok+' ／ '+(L.qs||[]).length+' 題</div>'+
     '<div class="h5lv">'+GO.map(function(ic,i){var a=G[ic],v=Math.round(a.ok/a.n*100);return '<div><b>'+esc(ic)+'</b><span class="t"><i class="'+g3Col(v)+'" style="width:'+v+'%;animation-delay:'+(i*.1)+'s"></i></span><span>'+a.ok+' ／ '+a.n+'</span></div>'}).join('')+'</div>'+
