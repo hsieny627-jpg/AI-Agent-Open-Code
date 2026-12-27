@@ -55,7 +55,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
       ok(r.rec === 'g3gm_ph-sc' + g.id + l, tg + ' 成績 代號 ' + r.rec); }
     await p.close(); }
   /* ③ 5 個 真的 玩法：每 種 一場（答對、答錯 交錯）*/
-  if (!process.env.LV) { const p = await pg('phonics/map.html#map'); for (const k of ['mvow', 'mon', 'mpat', 'mcoin', 'mking']) { const r = await p.evaluate(async k => { PHM.start(k); await new Promise(r => setTimeout(r, 100)); const b = document.getElementById('gGo'); if (b) b.click(); await new Promise(r => setTimeout(r, 300));
+  if (!process.env.LV || process.env.LV === 'real') { const p = await pg('phonics/map.html#map'); for (const k of ['mvow', 'mon', 'mpat', 'mcoin', 'mking']) { const r = await p.evaluate(async k => { PHM.start(k); await new Promise(r => setTimeout(r, 100)); const b = document.getElementById('gGo'); if (b) b.click(); await new Promise(r => setTimeout(r, 300));
         let G = PHM.G(); const o = { real: 0 };
         for (let q = 0; q < 5; q++) { for (let w = 0; w < 60 && (!G.hk || G.lock === G.q || G.Q.length > q); w++) { await new Promise(r => setTimeout(r, 60)); G = PHM.G(); }
           o.real += document.querySelector('#gbody [data-real]') ? 1 : 0; (q % 2 ? G.hk.no : G.hk.ok)(); for (let w = 0; w < 80 && G.Q.length <= q; w++) await new Promise(r => setTimeout(r, 60)); }
