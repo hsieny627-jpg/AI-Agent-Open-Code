@@ -14,7 +14,7 @@ const SITES = [{ d: 'g3-review', src: 'G3 - L1 + L2', games: 'g3,g5,g9,g2,g4,g1,
 (async () => {
   let fails = 0, n = 0;
   const br = await chromium.launch();
-  for (const S of SITES) for (const vp of [[1024, 768], [820, 1180]]) {
+  for (const S of SITES) for (const vp of (process.env.VP ? [process.env.VP.split('x').map(Number)] : [[1024, 768], [820, 1180]])) {
     const p = await br.newPage({ viewport: { width: vp[0], height: vp[1] } }); await NOGAS(p);
     const f = path.join(ROOT, S.d, 'index.html');
     await p.goto(pathToFileURL(f).href); await p.waitForTimeout(300);
@@ -27,11 +27,13 @@ const SITES = [{ d: 'g3-review', src: 'G3 - L1 + L2', games: 'g3,g5,g9,g2,g4,g1,
     ['r1/index.html', 'r1.html', 'r1/games.html'].forEach(h => { if (r.links.indexOf(h) < 0) e.push('首頁沒有 📘 Review 1 的 ' + h); });
     if (!!S.jobs !== r.links.some(h => /English-Jobs-New/.test(h))) e.push(S.jobs ? '四年級首頁沒有〔💼 職業單字網站 ↗〕' : '三年級首頁不該有職業單字網站');
     if (/精簡/.test(r.txt)) e.push('網站上出現「精簡」');
+    if (r.links.indexOf('../' + (S.d === 'g3-review' ? 'g3sent' : 'g4sent') + '/index.html?home=1') < 0) e.push('首頁沒有〔✍️ 期末句型〕');
     if (r.small) e.push(r.small + ' 個按鈕的字小於 16px');
     r.links.forEach(h => { if (/^https?:/.test(h)) return; const q = path.resolve(path.dirname(f), decodeURIComponent(h.split('#')[0].split('?')[0])); if (!fs.existsSync(q)) e.push('連不到 ' + h);
       /* 2026-10-07 使用者第 12 點：在家複習的網站獨立，不可以連到老師教學用的頁面 */
       if (S.d === 'g3-review' && h === '../g3mid/lw.html') return;
       /* 2026-12-13 第一百一十四次：拼字 比賽、朗讀 比賽（自己 年級）*/ if (h === '../spell/index.html?g=' + (S.d === 'g3-review' ? 3 : 4) || h === '../reading/index.html?g=' + (S.d === 'g3-review' ? 3 : 4) + '&home=1') return;
+      if (h === '../' + (S.d === 'g3-review' ? 'g3sent' : 'g4sent') + '/index.html?home=1') return;   /* 2026-12-27 第一百五十次（老師 訊息 92 第 4 點、訊息 114）：✍️ 期末句型 秒懂動畫＋25題（lesson/_verify_sent*.js 自己量）*/
       if ((S.d === 'g3-review' && h === '../g3l34/index.html?home=1') || (S.d === 'g3-review' && h === '../g3l3/index.html?home=1') || (S.d === 'g4-review' && h === '../g4l34/index.html?home=1') || (S.d === 'g4-review' && h === '../review2/index.html?home=1') || h === '../xmas/index.html?home=' + (S.d === 'g3-review' ? 3 : 4)) return;   /* 2026-12-02 第六十七次：三年級 第三、四課 句型 動畫＋25 題（?home ＝ 🏠 回 在家複習；lesson/_verify.js 自己 量）*/   /* 2026-11-03 第四十一次：三年級 在家複習 的 ✍️ 字母 書寫 */
       /* 2026-12-13 第一百一十七次：🧱 第三課〔基本〕（g3l3/_verify_117.js 量）、🌟 進步之星 規則（score/_verify_star.js 量）*/ if (h === '../g3l3/b/index.html?g=' + (S.d === 'g3-review' ? 3 : 4) || h === '../score/star.html' || h === '../score/eff.html' /* 第一百一十八次 score/_verify_eff.js 量 */) return;
       if (/^\.\.\/(g3mid|midterm)\/fin\.html$/.test(h)) { if (h !== '../' + (S.d === 'g3-review' ? 'g3mid' : 'midterm') + '/fin.html') e.push('期末 25題闖關 連到 別的 年級'); return; }   /* 2026-11-26 第六十五次：〔🏁 期末 25題闖關〕（g3mid/_verify_fin.js 自己 量）*/
@@ -39,7 +41,7 @@ const SITES = [{ d: 'g3-review', src: 'G3 - L1 + L2', games: 'g3,g5,g9,g2,g4,g1,
       if (path.dirname(q) !== path.join(ROOT, S.d) && path.dirname(q) !== path.join(ROOT, S.d, 'r1')) e.push('連到複習網站外面：' + h); });
     n += 5 + r.links.length;
     /* 🏰 守城、🎣 釣魚 是 遊戲，另外 量（fun/_verify.js，第二十九次）。補充（複製進來的單字結構、單字故事）：沒有 JS 錯誤、字體和語音檔載得到、🏠 回複習首頁、老師網站的按鈕藏起來 */
-    for (const h of r.links.filter(h => !/^(u[12]|games|index|r1|today|stars|castle|fish)\.html|^r1\/|^https?:|^\.\.\/(g3mid|midterm)\/(home|fin)\.html$|^\.\.\/g[34]l34\/|^\.\.\/g3l3\/|^\.\.\/review2\/|^\.\.\/xmas\/|^\.\.\/(spell|reading)\/|^\.\.\/score\/(star|eff)\.html$/.test(h))) {   /* 拼字、朗讀 自己 量（spell/_verify.js、reading/_verify.js）；25題闖關 自己 量（g3mid/_verify_home.js）*/
+    for (const h of r.links.filter(h => !/^(u[12]|games|index|r1|today|stars|castle|fish)\.html|^r1\/|^https?:|^\.\.\/(g3mid|midterm)\/(home|fin)\.html$|^\.\.\/g[34]l34\/|^\.\.\/g[34]sent\/|^\.\.\/g3l3\/|^\.\.\/review2\/|^\.\.\/xmas\/|^\.\.\/(spell|reading)\/|^\.\.\/score\/(star|eff)\.html$/.test(h))) {   /* 拼字、朗讀 自己 量（spell/_verify.js、reading/_verify.js）；25題闖關 自己 量（g3mid/_verify_home.js）*/
       const q = await br.newPage({ viewport: { width: vp[0], height: vp[1] } }), er = []; await NOGAS(q);
       q.on('pageerror', x => er.push('JS 例外：' + x.message)); q.on('requestfailed', x => /script\.google/.test(x.url()) || er.push('載不到：' + x.url().split('/').slice(-2).join('/')));
       await q.goto(pathToFileURL(path.join(ROOT, S.d, h)).href); await q.waitForTimeout(500);

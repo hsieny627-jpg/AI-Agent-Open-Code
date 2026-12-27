@@ -1,8 +1,9 @@
 /* lesson/_verify_sent.js — g3sent、g4sent（期末句型）每一題的題目頁、答對頁、答錯頁都放得下、正確答案整塊亮黃又最大（2026-12-25 第一百五十次 第 8 點）
  *   node lesson/_verify_sent.js g3sent            三種螢幕 ✕〔無〕〔雙語注音〕
- *   VP=820x1180 MD=0 ONLY=A,J SHOT=資料夾 node lesson/_verify_sent.js g4sent   只量一部分、失敗的拍下來 */
+ *   VP=820x1180 MD=0 SH=0/6 ONLY=A,J SHOT=資料夾 node lesson/_verify_sent.js g4sent   只量一部分（SH ＝ 拆成幾份的第幾份）、失敗的拍下來 */
 const { chromium } = require('playwright'), path = require('path'); const R = path.join(__dirname, '..'), DIR = process.argv[2] || 'g3sent';
 const VPS = process.env.VP ? [process.env.VP] : ['1024x768', '820x1180', '1920x1080'], MDS = process.env.MD ? process.env.MD.split(',') : ['0', 'zh'], ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
+const SH = process.env.SH ? process.env.SH.split('/').map(Number) : null; let QN = 0;   /* SH=0/6 ＝ 拆成 6 份同時跑的第 1 份 */
 (async () => { let n = 0; const E = {}, t0 = Date.now(), br = await chromium.launch(); let shots = 0;
   const bad = (k, i) => { (E[k] = E[k] || []).push(i); };
   for (const vp of VPS) for (const md of MDS) { const [W, H] = vp.split('x').map(Number), p = await br.newPage({ viewport: { width: W, height: H } });
@@ -11,7 +12,7 @@ const VPS = process.env.VP ? [process.env.VP] : ['1024x768', '820x1180', '1920x1
     await p.goto('file://' + path.join(R, DIR, 'index.html')); await p.waitForTimeout(300);
     const qb = await p.evaluate(() => Object.keys(QB).map(k => [k, QB[k].length]));
     for (const [k, len] of qb) { if (ONLY.length && ONLY.indexOf(k) < 0) continue;
-      for (let i = 0; i < len; i++) { const q0 = await p.evaluate(([k, i, md]) => { document.querySelector('#fbk').className = 'fbk'; window.__L34.startWith([[k, i, [0, 1, 2, 3]], [k, i, [0, 1, 2, 3]]]); const b = document.querySelector('#game .mdsw button[data-md="' + md + '"]'); if (b && !b.classList.contains('on')) b.click(); const q = window.__L34.g.q; return { ord: !!q.ord, o: q.o ? q.o.length : 0, md: !!b }; }, [k, i, md]);
+      for (let i = 0; i < len; i++) { if (SH && (QN++) % SH[1] !== SH[0]) continue; const q0 = await p.evaluate(([k, i, md]) => { document.querySelector('#fbk').className = 'fbk'; window.__L34.startWith([[k, i, [0, 1, 2, 3]], [k, i, [0, 1, 2, 3]]]); const b = document.querySelector('#game .mdsw button[data-md="' + md + '"]'); if (b && !b.classList.contains('on')) b.click(); const q = window.__L34.g.q; return { ord: !!q.ord, o: q.o ? q.o.length : 0, md: !!b }; }, [k, i, md]);
         if (!q0.md) bad(vp + ' 沒有〔' + md + '〕按鈕', k + i); await p.waitForTimeout(40);
         const look = lab => p.evaluate(([lab, W, H]) => { const out = [], box = document.querySelector('#qbox'); [].forEach.call(box.querySelectorAll('*'), e => { const r = e.getBoundingClientRect(); if (r.width && r.height && (r.right > W + 1 || r.left < -1)) out.push(lab + '超出左右'); });
           [].forEach.call(box.querySelectorAll('.opts button,.okb,#pool button'), b => { if (b.scrollWidth > b.clientWidth + 1) out.push(lab + '按鈕的字跑出去 ' + b.textContent.trim().slice(0, 12)); }); const go = box.querySelector('#okb,.okb'), gr = go && go.getBoundingClientRect(); if (gr && gr.width && gr.bottom > Math.max(H, document.documentElement.scrollHeight) + 1) out.push(lab + '按鈕看不到'); if (box.getBoundingClientRect().bottom > H + 1) out.push(lab + '超出下面 ' + Math.round((box.getBoundingClientRect().bottom - H) / 40) * 40); return out.filter((x, j) => out.indexOf(x) === j); }, [lab, W, H]);

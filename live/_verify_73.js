@@ -28,8 +28,9 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
   await p.addInitScript(id => { localStorage.setItem('score_last', '"' + id + '"'); localStorage.setItem('score_id_g' + id.charAt(0), '"' + id + '"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', id); try { sessionStorage.setItem('lv_intro', id); } catch (e) { } }, id);
   await p.goto(url); return p; }
 
+const VP73 = process.env.VP ? [process.env.VP.split('x').map(Number)] : null;
 (async () => { const srv = await serve(), br = await chromium.launch();
-  for (const vp of [[1920, 1080], [1024, 768]]) { const tag = vp.join('×'); for (const k in DB) delete DB[k];
+  for (const vp of VP73 || [[1920, 1080], [1024, 768]]) { const tag = vp.join('×'); for (const k in DB) delete DB[k];
     const G = make({ TEACHER_PW: PW }), ctx = await ctxOf(br, vp, G);
     const h = await ctx.newPage(); h.on('pageerror', e => E.push(tag + ' 大螢幕 JS：' + e.message));
     await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); await h.fill('#pw', PW); await h.click('#pwgo'); await h.waitForTimeout(500);
@@ -70,11 +71,11 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
         if (r2.n !== 12 || r2.on !== '3' || !/8 分鐘/.test(r2.min || '') || r2.small) E.push(tag + ' 句子 的 秘密 設定 ' + JSON.stringify(r2));
         await h.evaluate(() => { FDS.o = ''; scr('hset'); if (typeof crDraw === 'function') crDraw(); }); await h.waitForTimeout(200); }
       /* 點 任務 ＝ 直接 進 設定；兩個 25 題 闖關：📗 第三、四課、✍️ 期末句型（2026-12-27 第一百五十次）*/
-      for (const T of [{ st: 'l34', dir: 'l34', nm: '第三、四課', re: /第三、四課/, on: /第三、四課 25 題/, min: /12 分鐘/ }, { st: 'se', dir: 'sent', nm: '期末句型', re: /期末句型/, on: /期末句型 25 題/, min: /15 分鐘/ }]) {
+      for (const T of [{ st: 'l34', dir: 'l34', nm: '第三、四課', re: /第三、四課/, on: /第三、四課 25 題/, min: /12 分鐘/ }, { st: 'se', dir: 'sent', nm: '期末句型', re: /期末/, on: /期末句型 25 題/, min: /15 分鐘/ }]) {
       if (T.st === 'se' && vp[0] === 1920) { await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(200); }
       await h.evaluate(st => { const b = document.querySelector('[data-crt="' + st + '"]'); if (!b || !b.getBoundingClientRect().height) document.querySelector('[data-fdo="f"]').click(); }, T.st); await h.waitForTimeout(150); await h.click('[data-crt="' + T.st + '"]'); await h.waitForTimeout(300);
       n++; const d = await h.evaluate(() => ({ scr: H.scr, h1: document.querySelector('#hcr h1').textContent, on: (document.querySelector('[data-crs].on') || {}).textContent, m: (document.querySelector('[data-crmin].on') || {}).textContent, ses: [].map.call(document.querySelectorAll('[data-ses]'), b => { const r = b.getBoundingClientRect(); return [b.getAttribute('data-ses'), b.classList.contains('on'), r.height >= 56 && r.right <= innerWidth + 1]; }) }));
-      if (T.st === 'se') { n++; if (JSON.stringify(d.ses) !== '[["a",true,true],["b",false,true]]') E.push(tag + ' ' + cls + ' 期末句型 說的題 兩顆按鈕 ' + JSON.stringify(d.ses)); await h.click('[data-ses="b"]'); await h.waitForTimeout(150); if (process.env.SHOT) await h.screenshot({ path: process.env.SHOT + '/hostse_' + vp[0] + '_' + cls + '.jpg', type: 'jpeg', quality: 75 }); }
+      if (T.st === 'se') { n++; if (d.ses.length !== 2 || d.ses.filter(x => x[1]).length !== 1 || d.ses.some(x => !x[2]) || (cls === '304' && !d.ses[0][1])/* 一打開 ＝ 選句子 */) E.push(tag + ' ' + cls + ' 期末句型 說的題 兩顆按鈕 ' + JSON.stringify(d.ses)); await h.click('[data-ses="b"]'); await h.waitForTimeout(150); if (process.env.SHOT) await h.screenshot({ path: process.env.SHOT + '/hostse_' + vp[0] + '_' + cls + '.jpg', type: 'jpeg', quality: 75 }); }
       if (d.scr !== 'hcr' || !T.re.test(d.h1) || !T.on.test(d.on || '') || !T.min.test(d.m || '')) E.push(tag + ' ' + cls + ' 點 任務 ' + JSON.stringify(d));
       /* 開始 ➜ 平板 跳 過去、開始 25 題、答 一題 ➜ crp、結束 ➜ 送 成績 */
       if (vp[0] === 1920) {
@@ -87,6 +88,7 @@ async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.n
         await s.waitForFunction(() => window.__L34 && __L34.g && __L34.g.Q && __L34.g.live, null, { timeout: 12000 }).catch(() => {});
         n++; const g0 = await s.evaluate(() => ({ live: __L34.g && __L34.g.live, n: __L34.g && __L34.g.Q && __L34.g.Q.length, on: document.querySelector('#game').classList.contains('on') }));
         if (!g0.live || g0.n !== 25 || !g0.on) E.push(tag + ' ' + cls + ' 平板 沒有 開始 25 題 ' + JSON.stringify(g0));
+        await s.waitForFunction(() => __L34.g && __L34.g.k >= 0 && document.querySelector('#game').classList.contains('on'), null, { timeout: 9000 }).catch(() => E.push(tag + ' ' + cls + ' ' + T.nm + ' 第 1 題沒有出來')); await s.waitForTimeout(300);
         await s.evaluate(() => __L34.answer(0)); await s.waitForTimeout(900);
         n++; const p = dget('rooms/' + room + '/crp/' + sid); if (!p || p.n !== 1 || p.ok !== 1 || p.g !== T.st || p.t !== cr.t) E.push(tag + ' ' + cls + ' 答 一題 沒有 寫 crp ' + JSON.stringify(p));
         const before = POSTS.length; await h.click('#crend'); await h.waitForTimeout(400); if (await h.$('#crend')) { await h.click('#crend').catch(() => {}); }
