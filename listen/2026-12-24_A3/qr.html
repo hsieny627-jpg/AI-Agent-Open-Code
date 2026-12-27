@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一人一台平板 3D 遊戲｜給學生掃的 QR Code</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0a0826;color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#w{min-height:100%;display:flex;align-items:center;justify-content:center;padding:16px 24px}
+#q{flex:none;width:86vh;max-width:46vw;background:#fff;border-radius:22px;padding:14px}#q svg{display:block;width:100%;height:auto}
+#t{margin-left:4vw;max-width:46vw}
+h1{font-size:46px;line-height:1.25;font-weight:900;color:#ffd23c}
+ol{list-style:none;margin-top:18px}li{display:flex;align-items:center;font-size:36px;line-height:1.35;font-weight:800;margin-top:10px}li i{flex:none;width:52px;height:52px;border-radius:50%;background:#1fd2ff;color:#07203a;font-style:normal;font-weight:900;text-align:center;line-height:52px;margin-right:16px}
+p{margin-top:16px;font-size:26px;line-height:1.4;color:#cfc9ff;font-weight:700}
+#b{margin-top:16px}#b button,#b a{display:inline-block;min-height:50px;line-height:50px;padding:0 20px;border-radius:14px;border:0;background:#2b2470;color:#fff;font:inherit;font-size:22px;font-weight:800;line-height:50px;text-decoration:none;margin:0 12px 10px 0;cursor:pointer}
+#u{font-size:17px;color:#9a94d8;word-break:break-all;margin-top:4px}
+@media (orientation:portrait){#w{flex-direction:column}#q{width:80vw;max-width:none}#t{margin:22px 0 0;max-width:86vw}}
+@media (orientation:landscape) and (max-height:640px){#w{padding:8px 18px}#q{width:92vh;max-width:44vw;padding:10px;border-radius:16px}#t{margin-left:28px;max-width:54vw}h1{font-size:36px}ol{margin-top:8px}li{font-size:30px;margin-top:6px}li i{width:42px;height:42px;line-height:42px;margin-right:12px}p{font-size:22px;margin-top:10px}#b{margin-top:10px}#b button,#b a{min-height:38px;line-height:38px;font-size:18px;padding:0 14px;margin-bottom:4px}#u{font-size:14px}}
+@media (min-width:1700px){h1{font-size:68px}li{font-size:52px;margin-top:16px}li i{width:74px;height:74px;line-height:74px;margin-right:22px}p{font-size:36px;margin-top:24px}#b{margin-top:24px}#b button,#b a{font-size:28px;min-height:62px;line-height:62px}#u{font-size:22px}}
+</style></head><body>
+<div id="w"><div id="q"></div><div id="t"><h1>一人一台平板 3D 遊戲</h1>
+<ol><li><i>1</i>掃 QR Code</li><li><i>2</i>選一個遊戲，選戰士</li><li><i>3</i>看中文，點一下對的英文字</li></ol>
+<p>一場 90 秒。不用登入，不記成績。</p>
+<div id="b"><button id="c">📋 複製網址</button><a id="o">▶ 我先試玩</a><a href="index.html">回試玩頁</a></div><div id="u"></div></div></div>
+<script src="../../score/qr.js"></script>
+<script>
+(function(){var u=new URL('index.html?one=1',location.href).href,q=document.getElementById('q'),c=document.getElementById('c');
+try{var k=qrcode(0,'M');k.addData(u);k.make();q.innerHTML=k.createSvgTag({cellSize:8,margin:1,scalable:true})}catch(e){q.innerHTML='<b style="color:#111;font-size:28px">QR Code 做不出來，請用下面的網址</b>'}
+document.getElementById('u').textContent=u;document.getElementById('o').href=u;
+function ok(){c.textContent='✅ 複製好了';setTimeout(function(){c.textContent='📋 複製網址'},1600)}
+function fb(){var a=document.createElement('textarea');a.value=u;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.parentNode.removeChild(a);ok()}
+c.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()}})();
+</script></body></html>

@@ -25,6 +25,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .gm.on{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,210,60,.35)}
 #go{position:sticky;top:0;z-index:3;margin:0 auto 14px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;background:rgba(10,8,38,.9);padding:10px;border-radius:18px}
 #go button{min-height:68px;padding:0 26px;border-radius:16px;font-size:25px;font-weight:900}
+.b4{background:#0c8f4c}
+/* 學生用的入口（?one=1）：只有一人一台的遊戲，點一張卡就開始 */
+#sh{display:none}body.stuone .new,body.stuone .tabs,body.stuone .modes,body.stuone #go,body.stuone #home h1{display:none}body.stuone #sh{display:flex;align-items:center;justify-content:center;gap:18px;flex:none;padding:4px 0 12px;font-size:34px;font-weight:900}body.stuone #sh button{min-height:52px;padding:0 20px;border-radius:14px;background:#221c58;border:3px solid #4a42a0;font-size:22px;font-weight:800;color:#cfc9ff}body.stuone #home{padding:12px 14px 14px;overflow:hidden}body.stuone .grid{flex:1 1 0;min-height:0;max-width:none;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr;gap:14px}body.stuone .gm{min-height:0;border-color:#5b52c8}body.stuone .gm img{flex:1 1 0;min-height:0;aspect-ratio:auto;object-position:50% 22%}body.stuone .gm b{font-size:32px;padding:8px 14px 0}body.stuone .gm span{font-size:23px;padding:2px 14px 12px}body.stuone .gm.on{border-color:#5b52c8;box-shadow:none}
 .b1{background:#ff2d55}.b2{background:#1f8fff}.b3{background:#5b4bd6}
 /* 題目 */
 #quiz{background:var(--bg)}
@@ -72,6 +75,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .rd .rq{align-items:center;margin-bottom:8px}.rd .gl{gap:4px;--ef:32px;--zf:25px}.rd .gl span{padding:0 6px}.rd .gl em{color:#ffe680}.rd .gl .bl{border-bottom:0;position:relative}.rd .gl .bl::after{content:"";position:absolute;left:0;right:0;bottom:.14em;height:6px;border-radius:3px;background:var(--gold)}
 #nx{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;min-height:70px;padding:0 34px;border-radius:18px;background:#ff2d55;font-size:28px;font-weight:900;border:4px solid #fff;display:none;white-space:nowrap}
 #war{background:#000}#ho{position:absolute;left:0;top:0;right:0;bottom:0}
+/* 平板跑不動、畫面停住、網路太慢的時候給學生看的 */
+#zmsg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0a0826}#zmsg p{font-size:36px;line-height:1.5;font-weight:900;margin-bottom:26px}#zmsg button{min-height:70px;padding:0 28px;margin:0 8px 10px;border-radius:16px;font-size:26px;font-weight:900}
+/* 結束畫面：下面留位置給兩顆按鈕，不可以蓋到句子 */#ho .a3.cl .a3e{padding-bottom:92px}
 #ex{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9;display:none;gap:12px}#ex button{min-height:64px;padding:0 24px;border-radius:16px;font-size:24px;font-weight:900;white-space:nowrap;border:3px solid #fff}
 #bk{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:9}
 @media (orientation:portrait){.rd .rq{flex-direction:column-reverse;gap:8px}.rd .gl{--ef:34px;--zf:25px}.grid{grid-template-columns:repeat(2,1fr)}.qz{font-size:min(6.4vw,58px)}.op{max-height:900px;padding-bottom:10px}.op button{font-size:min(4.3vw,46px)}.gl{--ef:30px;--zf:22px;gap:3px}.big .gl{--ef:34px;--zf:24px}.gl span{padding:3px 4px 5px}.zz{font-size:27px}.why{font-size:27px}.rd button{font-size:31px}.half{padding:10px 10px 14px}.fb{gap:26px}.bx .lab{padding:3px 12px;font-size:24px;left:8px}.fb .win img{max-height:480px}}
@@ -81,16 +87,18 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (max-height:800px) and (orientation:landscape){#quiz.solo .gl{--ef:38px;--zf:27px}#quiz.solo .rd .gl{--ef:36px;--zf:25px}#quiz.solo .bxy{padding-top:38px}#quiz.solo .bxn{padding-top:20px}#quiz.solo .rd button{min-height:64px;font-size:37px}#quiz.solo .rs{font-size:29px}#quiz.solo .zz{font-size:28px}#quiz.solo .why{font-size:29px}}
 .gm{position:relative}.new.od{background:#5a4a12;color:#ffe9b0}.new{max-width:1100px;margin:0 auto 12px;padding:10px 18px;border-radius:14px;background:#0b7a3e;color:#fff;font-size:24px;font-weight:900;line-height:1.35;text-align:center}
 /* 老師的電腦（畫面放大 175%，很矮）：按鈕縮成小小的，一打開就看得到玩法 */
-@media (orientation:landscape) and (max-height:640px){#home{padding:6px 12px 14px}#home h1{display:none}.new{font-size:19px;padding:4px 14px;margin-bottom:6px}.tabs{margin:0 0 6px}.tab{min-height:44px;font-size:20px;padding:0 16px;border-radius:12px;border-width:3px}.modes{margin:0 0 6px}.pill{min-height:40px;font-size:18px;padding:0 14px;border-radius:10px}#go{margin:0 0 8px;gap:10px}#go button{min-height:44px;font-size:20px;padding:0 18px;border-radius:12px}.grid{grid-template-columns:repeat(4,1fr);gap:9px}.gm b{font-size:20px;padding:5px 9px 0}.gm span{font-size:16px;padding:0 9px 7px}}</style></head><body>
+@media (orientation:landscape) and (max-height:640px){#home{padding:6px 12px 14px}#home h1{display:none}.new{font-size:19px;padding:4px 14px;margin-bottom:6px}.tabs{margin:0 0 6px}.tab{min-height:44px;font-size:20px;padding:0 16px;border-radius:12px;border-width:3px}.modes{margin:0 0 6px}.pill{min-height:40px;font-size:18px;padding:0 14px;border-radius:10px}#go{margin:0 0 8px;gap:10px}#go button{min-height:44px;font-size:20px;padding:0 18px;border-radius:12px}.grid{grid-template-columns:repeat(4,1fr);gap:9px}#ho .a3.cl .a3e{padding-bottom:62px}#ex{bottom:8px}#ex button{min-height:46px;font-size:20px;padding:0 18px}body.stuone #sh{font-size:24px;padding:0 0 6px}body.stuone #sh button{min-height:40px;font-size:18px}body.stuone #home{padding:6px 10px 8px}body.stuone .grid{gap:9px}body.stuone .gm b{font-size:22px;padding:4px 10px 0}body.stuone .gm span{font-size:17px;padding:0 10px 6px}.gm b{font-size:20px;padding:5px 9px 0}.gm span{font-size:16px;padding:0 9px 7px}}</style></head><body>
 <div id="home" class="scr on"><h1>3D 新玩法（試玩）</h1>
+<div id="sh"><span>選一個遊戲，點一下就開始！</span><button id="rs2">換戰士</button></div>
 <div class="new" id="nw">✅ 左右對戰全部改好了：上面看對戰，下面點字。點一下就算，畫面不會動。</div>
 <div class="tabs"><button class="tab on" data-t="0">⚔️ 左右對戰 <span id="n0"></span> 種</button><button class="tab" data-t="1">🙋 一人一台平板 <span id="n1"></span> 種</button></div>
 <div class="modes"><button class="pill on" data-b="1">右邊＝電腦</button><button class="pill" data-b="0">兩個人一起玩</button><button class="pill rst" id="rs">重新選戰士</button></div>
-<div id="go"><button class="b1" id="g1">▶ 完整玩（題目➜對戰）</button><button class="b2" id="g2">直接看對戰</button><button class="b3" id="g3">看電腦示範</button></div>
+<div id="go"><button class="b1" id="g1">▶ 完整玩（題目➜對戰）</button><button class="b2" id="g2">直接看對戰</button><button class="b3" id="g3">看電腦示範</button><button class="b4" id="qb">📱 給學生掃的 QR Code</button></div>
 <div class="grid" id="grid"></div>
 </div>
 <div id="quiz" class="scr"><div class="half l" id="h0"></div><div class="half r" id="h1"></div><button id="nx"></button></div>
 <div id="war" class="scr"><div id="ho"></div></div>
+<div id="zmsg"><p id="zmt"></p><div><button class="b1" id="zm1">🔄 再試一次</button><button class="b3" id="zm2">回去選遊戲</button></div></div>
 <div id="ex"><button class="b1" id="e1">▶ 再一場</button><button class="b3" id="e2">換玩法</button></div>
 <script src="../../vs/a3/three.min.js"></script><script src="../../vs/a3/eng.js"></script><script src="../../vs/a3/h/list.js"></script><script src="../../vs/a3/stages.js"></script><script src="../../vs/a3/game.js"></script><script src="../../vs/a3/calm.js"></script><script src="../../vs/a3/cast.js"></script><script src="../../vs/a3/kit.js"></script><script src="../../vs/a3/horde.js"></script><script src="../../vs/a3/solo.js"></script><script src="../../vs/a3/bots.js"></script><script src="../../vs/a3/deck.js"></script><script src="../../vs/a3/rex.js"></script><script src="../../vs/a3/roof.js"></script><script src="../../vs/a3/sky.js"></script><script src="../../vs/a3/jets.js"></script><script src="../../vs/a3/vg.js"></script><script src="../../vs/a3/k_fire.js"></script><script src="../../vs/a3/pick.js"></script><script src="../../vs/a3/m_blade.js"></script><script src="../../vs/a3/m_siege.js"></script><script src="../../vs/a3/m_gun.js"></script><script src="../../vs/a3/m_cannon.js"></script><script src="../../vs/a3/m_race.js"></script><script src="../../vs/a3/m_dragon.js"></script><script src="../../vs/a3/m_top.js"></script><script src="../../vs/a3/m_storm.js"></script><script src="../../vs/a3/m_snake.js"></script><script src="../../vs/a3/m_gem.js"></script><script src="../../vs/a3/m_beam.js"></script><script src="../../vs/a3/m_mech.js"></script><script src="../../vs/a3/m_hammer.js"></script><script src="../../vs/a3/m_swing.js"></script><script src="../../vs/a3/m_kick.js"></script><script src="../../vs/a3/m_light.js"></script><script src="../../vs/a3/m_hoop.js"></script><script src="../../vs/a3/m_fish.js"></script>
 <script src="../../vs/a3/m_hockey.js"></script><script src="../../vs/a3/m_tower.js"></script><script src="../../vs/a3/m_raid.js"></script><script src="../../vs/a3/m_fps.js"></script><script src="../../vs/a3/m_run.js"></script><script src="../../vs/a3/m_jet.js"></script>
@@ -113,16 +121,17 @@ var Q=[
 [[E('She is a nurse.','她|是|一位|護理師。','她 是 一位 護理師。'),E('He is a nurse.','他|是|一位|護理師。','他 是 一位 護理師。'),E('She is a teacher.','她|是|一位|老師。','她 是 一位 老師。'),E('She is a cook.','她|是|一位|廚師。','她 是 一位 廚師。')],
  [E('He is a cook.','他|是|一位|廚師。','他 是 一位 廚師。'),E('She is a cook.','她|是|一位|廚師。','她 是 一位 廚師。'),E('He is a doctor.','他|是|一位|醫生。','他 是 一位 醫生。'),E('He is a teacher.','他|是|一位|老師。','他 是 一位 老師。')]]];
 var ORD=['fish','hoop','light','kick','swing','hammer','beam','snake','gem','hockey','tower','gun','storm','dragon','top','cannon','race','siege','blade'],ORD1=['raid','fps','run','jet'],HE=['b11','b20'],PE=['p18','p21'],NM=['左邊','右邊'],
- S={m:'gun',pk:0,bot:1,qi:0,r:0,side:null,auto:0,T:15,G:null},F=location.search,FAST=/fast=1/.test(F);
-window.VS10={S:S,Q:Q,ORD:ORD,ORD1:ORD1};
+ S={m:'gun',pk:0,bot:1,qi:0,r:0,side:null,auto:0,T:15,G:null},F=location.search,FAST=/fast=1/.test(F),ONE=/[?&]one=1/.test(F);
+var ALL=(function(){var o={},L=[];Q.forEach(function(t){t.forEach(function(k){k.forEach(function(e){var x=e.w.join(' ');if(!o[x]){o[x]=1;L.push(e)}})})});return L})();
+window.VS10={S:S,Q:Q,ORD:ORD,ORD1:ORD1,ALL:ALL};
 function solo(){return !!A3.MODES[S.m].solo}
 function zh(t){return t.replace(/([^\x00-\x7f]) +(?=[^\x00-\x7f])/g,'$1')}
 E3.base('../../vs/a3/');
 /* 分頁：一人一台的玩法不用選「右邊是誰」 */
 $('n0').textContent=ORD.length;$('n1').textContent=ORD1.length;
-function tab(t){S.tab=t;$('nw').textContent=t?'🔧 這 4 種還沒改：現在要用手指拖、按住、滑、畫圈。1 月 1 日以後會照左右對戰的做法，改成點一下就算。':'✅ 左右對戰全部改好了：上面看對戰，下面點字。點一下就算，畫面不會動。';$('nw').classList.toggle('od',!!t);var L=t?ORD1:ORD;S.last_m=S.last_m||[ORD[0],ORD1[0]];if(L.indexOf(S.m)<0)S.m=S.last_m[t];[].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',+x.getAttribute('data-t')===t)});[].forEach.call(document.querySelectorAll('.pill[data-b]'),function(x){x.style.display=t?'none':''});$('grid').className='grid'+(L.length<2?' one':'');$('grid').innerHTML=L.map(function(m){var o=A3.MODES[m];return '<button class="gm'+(m===S.m?' on':'')+'" data-m="'+m+'"><img src="th/'+m+'.jpg" alt="">'+'<b>'+zh(o.name)+'</b><span>'+zh(o.how)+'</span></button>'}).join('')}
+function tab(t){S.tab=t;$('nw').textContent=t?'✅ 一人一台 4 種全部改好了：上面看戰鬥，下面點字。點一下就算，畫面不會動。':'✅ 左右對戰全部改好了：上面看對戰，下面點字。點一下就算，畫面不會動。';$('qb').style.display=t?'':'none';var L=t?ORD1:ORD;S.last_m=S.last_m||[ORD[0],ORD1[0]];if(L.indexOf(S.m)<0)S.m=S.last_m[t];[].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',+x.getAttribute('data-t')===t)});[].forEach.call(document.querySelectorAll('.pill[data-b]'),function(x){x.style.display=t?'none':''});$('grid').className='grid'+(L.length<2?' one':'');$('grid').innerHTML=L.map(function(m){var o=A3.MODES[m];return '<button class="gm'+(m===S.m?' on':'')+'" data-m="'+m+'"><img src="th/'+m+'.jpg" alt="">'+'<b>'+zh(o.name)+'</b><span>'+zh(o.how)+'</span></button>'}).join('')}
 [].forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){tab(+b.getAttribute('data-t'))}});tab(0);
-$('grid').onclick=function(e){var b=e.target.closest?e.target.closest('.gm'):null;if(!b)return;S.m=b.getAttribute('data-m');S.last_m[S.tab]=S.m;[].forEach.call(document.querySelectorAll('.gm'),function(x){x.classList.toggle('on',x===b)})};
+$('grid').onclick=function(e){var b=e.target.closest?e.target.closest('.gm'):null;if(!b)return;S.m=b.getAttribute('data-m');S.last_m[S.tab]=S.m;[].forEach.call(document.querySelectorAll('.gm'),function(x){x.classList.toggle('on',x===b)});if(ONE)$('g2').onclick()};
 [].forEach.call(document.querySelectorAll('.pill[data-b]'),function(b){b.onclick=function(){if(S.bot!==+b.getAttribute('data-b'))S.pk=0;S.bot=+b.getAttribute('data-b');[].forEach.call(document.querySelectorAll('.pill[data-b]'),function(x){x.classList.toggle('on',x===b)})}});
 function scr(i){['home','quiz','war'].forEach(function(x){$(x).classList.toggle('on',x===i)});$('ex').style.display='none'}
 function home(){if(S.P){S.P.stop();S.P=null}if(S.G){S.G.stop();S.G=null}clearInterval(S.tm);scr('home')}
@@ -150,14 +159,20 @@ function show(){S.side.forEach(function(s){var q=s.q,a=q[0],m=s.ans>0?q[s.ans]:n
 function redo(s,b){if(s.fixed)return;if(b.getAttribute('data-w')!==s.gw){b.classList.add('bad');return}s.fixed=1;s.pow+=.5;var h=$('h'+s.k);h.querySelector('.pw').innerHTML=pows(s.k);h.querySelector('.rd .bl').textContent=s.gw;h.querySelector('.rd .ra').innerHTML='<b style="font-size:32px;color:#7dffb0">✨ 學會了！能量 ＋半格</b>';next()}
 function next(){if(!all(function(x){return x.fixed}))return;var last=S.r>=2;setTimeout(function(){var n=$('nx');n.textContent=last?'開戰！':'下一題 ▶';n.style.display='block';n.onclick=function(){n.style.display='none';if(last)war();else{S.r++;round()}}},FAST?50:700)}
 /* ===== 對戰 ===== */
-function war(demo){scr('war');if(S.G)S.G.stop();var pr=function(s){return s.say.slice().sort(function(a,b){return b.b-a.b}).map(function(x){return x.e})};
- var one=solo(),sd=S.side||(one?[0]:[0,1]).map(function(k){return{k:k,pow:2,say:(one?[0,1,2,3,4,5]:[0,1,2]).map(function(i){return{e:Q[i][one?i%2:k][0],b:0}})}});
+function stuck(t){$('zmt').innerHTML=t;$('zmsg').style.display='flex'}
+$('zm1').onclick=function(){location.reload()};$('zm2').onclick=function(){$('zmsg').style.display='none';try{home()}catch(e){location.reload()}};
+function war(demo){try{war1(demo)}catch(e){S.G=null;stuck('這台平板跑不動 3D 遊戲。<br>請舉手，換一台平板。');return}
+ var G0=S.G,cv=$('ho').querySelectorAll('canvas');[].forEach.call(cv,function(c){c.addEventListener('webglcontextlost',function(e){if(S.G!==G0||!G0)return;e.preventDefault();stuck('畫面停住了。<br>按〔再試一次〕就可以再玩。')})});
+ clearTimeout(S.lt);S.lt=setTimeout(function(){if(S.G===G0&&G0&&G0.phase==='load')stuck('網路比較慢，遊戲還沒下載好。<br>等一下再按〔再試一次〕。')},75000)}
+function war1(demo){scr('war');if(S.G)S.G.stop();var pr=function(s){return s.say.slice().sort(function(a,b){return b.b-a.b}).map(function(x){return x.e})};
+ var one=solo(),pool=one&&!FAST?shuf(ALL):null,sd=S.side||(one?[0]:[0,1]).map(function(k){return{k:k,pow:2,say:pool?pool.map(function(e){return{e:e,b:0}}):(one?[0,1,2,3,4,5]:[0,1,2]).map(function(i){return{e:Q[i][one?i%2:k][0],b:0}})}});
  S.G=A3.play({host:$('ho'),mode:S.m,sec:S.sec||(one?undefined:22),intro:FAST?0:1.9,tut:FAST?0:demo?0:undefined,skip:0,hand:demo?1:0,sides:sd.map(function(s,k){return{name:one?(demo?'電腦示範':'你'):NM[k]+((k&&S.bot)||demo?'（電腦）':''),hero:HE[k],pet:PE[k],pow:s.pow,say:pr(s),bot:demo?1:k&&S.bot?.62:0}}),onEnd:function(r){window.RES=r;$('ex').style.display='flex'}});S.last=demo;window.G=S.G}
 /* 還沒有戰士 ➜ 先選一個（選過就記得；〔重新選戰士〕清掉）*/
 function pick(go,demo){if(S.pk||FAST||demo){go();return}scr('war');S.P=A3.pick({host:$('ho'),base:'../../vs/a3/',sides:(solo()?[0]:[0,1]).map(function(k){return{name:solo()?'你':NM[k],bot:k&&S.bot}}),done:function(s){S.P=null;S.pk=1;s.forEach(function(x,k){HE[k]=x.hero;PE[k]=x.pet});go()}})}
-$('rs').onclick=function(){S.pk=0;pick(function(){scr('home')})};
+$('rs').onclick=$('rs2').onclick=function(){S.pk=0;pick(function(){scr('home')})};$('qb').onclick=function(){location.href='qr.html'};
 $('g1').onclick=function(){pick(start)};$('g2').onclick=function(){pick(function(){S.side=null;S.auto=1;war()})};$('g3').onclick=function(){S.side=null;S.auto=1;war(1)};
 $('e1').onclick=function(){$('ex').style.display='none';if(S.auto)war(S.last);else start()};$('e2').onclick=home;
-var mm=/m=(\w+)/.exec(F);if(mm&&A3.MODES[mm[1]]){S.m=mm[1];tab(solo()?1:0);if(/demo=1/.test(F))$('g3').onclick()}
+if(ONE){document.body.classList.add('stuone');tab(1);$('e2').textContent='換遊戲';document.title='一人一台平板 3D 遊戲'}
+var mm=/[?&]m=(\w+)/.exec(F);if(mm&&A3.MODES[mm[1]]){S.m=mm[1];tab(solo()?1:0);if(/demo=1/.test(F))$('g3').onclick()}
 })();
 </script></body></html>
