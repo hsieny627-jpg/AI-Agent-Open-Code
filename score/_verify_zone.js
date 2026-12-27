@@ -9,7 +9,7 @@ const path = require('path');
 const { make } = require('./_gas_stub.js'), SC = require('./_calc.js'), BANK = require('./_bank.js');
 const URL0 = 'https://script.test/exec', PW = 'pw-zone', MIN = 6e4, H = 36e5, D = 24 * H, now = Date.now();
 const VPS = (process.env.VP ? [process.env.VP] : ['1180x820', '1024x768', '1366x768', '1920x1080', '1280x720', '820x1180', '768x1024']).map(v => v.split('x').map(Number));
-const ONLY = (process.env.ONLY || 'num,text,ui,special,show,all,perf').split(','), SHOT = process.env.SHOT || '';
+const ONLY = (process.env.ONLY || 'num,text,ui,special,show,all,perf,one').split(','), SHOT = process.env.SHOT || '';
 let n = 0; const E = []; const ok = (c, m) => { n++; if (!c) E.push(m); };
 const rnd = s => { let x = s; return () => { x = (x * 1103515245 + 12345) & 0x7fffffff; return x / 0x7fffffff; }; };
 const SETA = 'g3gm_l34-x25', SETB = 'g3u1_1-1b', SETD = 'g3gm_g3m-x25', SETV = 'g3gm_vs-l3l', SETN = 'g3gm_dr-st', SETF = 'g3gm_g3f-x25';
@@ -163,12 +163,22 @@ async function all(p) {
         } catch (e) { say(k, '停住 ' + e.message); } } ALL = keep; return [n, out]; }, KEYS.slice(a, a + 25)); n += R[0]; R[1].forEach(x => E.push(t + x)); }
   ok(KEYS.length > 600, t + '只有 ' + KEYS.length + ' 組'); console.log('題組 ' + KEYS.length + ' 組都畫過了');
 }
+/* 2026-12-28（老師訊息 94 第 5 點 甲）：一打開 ＝ 同一頁：上面〔🔎 找成績〕，往下是成績專區 */
+async function one(p, vp) {
+  const t = p.tag + '同一頁　'; await p.waitForFunction(() => document.querySelector('#znbox .zn') && document.querySelector('#sres .sCol'), null, { timeout: 8000 }).catch(() => 0);
+  const A = () => p.evaluate(() => { const R = q => { const e = document.querySelector(q); return e ? e.getBoundingClientRect() : { top: -1, bottom: -1, width: 0, height: 0 }; }, y = scrollY; return { sq: R('#sq').top + y, res: R('#sres').bottom + y, box: R('#znbox').top + y, zn: !!document.querySelector('#znbox #zn1') && !!document.querySelector('#znbox #zn4 tbody tr'), j: R('.zjmp'), q: (document.querySelector('#sq') || {}).value, c: ZN.c, w: document.documentElement.scrollWidth - innerWidth, tab: TAB, top: R('#znbox').top, sc: document.querySelectorAll('#sres .sT').length }; });
+  let a = await A(); ok(a.tab === 's' && a.sq > 0 && a.sq < 500, t + '一打開沒有先看到搜尋 ' + a.sq); ok(a.zn && a.box >= a.res - 2, t + '下面沒有成績專區 ' + JSON.stringify([a.zn, a.box, a.res])); ok(a.j.height >= 44 && a.j.width > 100, t + '沒有〔往下〕按鈕'); ok(a.w <= 1, t + '左右超出 ' + a.w);
+  await p.fill('#sq', '304'); await p.waitForTimeout(350); await p.click('.zjmp'); await p.waitForTimeout(1100); a = await A(); ok(Math.abs(a.top) < 60, t + '按〔往下〕沒有到成績專區 ' + a.top); const n0 = a.sc;
+  await p.cl('#znbox [data-znc="307"]'); let b = await A(); ok(b.c === '307' && b.zn, t + '按班級沒有換 ' + b.c); ok(b.q === '304' && b.sc === n0 && n0 > 0, t + '上面的搜尋被清掉 ' + b.q + ' ' + b.sc + '/' + n0); ok(Math.abs(b.top - a.top) < 4, t + '按了以後畫面跳走 ' + a.top + ' ➜ ' + b.top);
+  await p.cl('#znbox [data-znlist]'); await p.cl('#znbox [data-znf="H"]'); await p.cl('#znbox [data-znf=""]'); await p.cl('#znbox [data-znlist]'); await p.cl('#znbox [data-zns="nm"],#znbox [data-zns]'); b = await A(); ok(b.zn && b.q === '304', t + '按成績專區的按鈕以後不見了');
+  await p.evaluate(() => { scrollTo(0, 0); }); await p.click('[data-spr="w"]'); await p.waitForTimeout(250); b = await A(); ok(b.zn && b.c === '307' && b.q === '304', t + '換日期以後成績專區不見了或換班了 ' + JSON.stringify([b.zn, b.c, b.q])); if (SHOT) { await p.evaluate(() => { SQ.q = ''; draw(); }); await p.waitForTimeout(300); await p.screenshot({ path: path.join(SHOT, 'one_' + vp.join('x') + '.jpg'), type: 'jpeg', quality: 84 }); await p.evaluate(() => { document.querySelector('#znbox').scrollIntoView(); }); await p.waitForTimeout(1300); await p.screenshot({ path: path.join(SHOT, 'one2_' + vp.join('x') + '.jpg'), type: 'jpeg', quality: 84 }); }
+}
 async function perf(br) {
   const { G } = seed(), R = G.books['紀錄'].d, base = R.slice(1); for (let k = 1; k <= 60; k++) base.forEach((r, i) => { const x = r.slice(); x[0] = new Date(now - 10 * D - k * D - i * 1e3).toISOString(); x[21] = 'p' + k + '_' + i; R.push(x); });
   const p = await open(br, [1180, 820], G); const m = await p.evaluate(() => { const T = []; TAB = 'u'; for (const c of ['304', '307']) { ZN.c = c; ZN.k = ''; const t0 = performance.now(); draw(); T.push(Math.round(performance.now() - t0)); } return [ALL.length, Math.max(...T)]; }); ok(m[1] < 1500, '資料很多（' + m[0] + ' 筆）的時候畫一次要 ' + m[1] + ' 毫秒'); console.log('資料 ' + m[0] + ' 筆，畫一次 ' + m[1] + ' 毫秒'); await p.end();
 }
 (async () => {
   const br = await chromium.launch(); const has = k => ONLY.includes(k);
-  for (const vp of VPS) { const { G, SENT } = seed(), N0 = G.books['紀錄'].d.length, first1 = vp === VPS[0]; const p = await open(br, vp, G); try { if (has('num') && first1) { await num(p, SENT); await words(p); } if (has('text') && first1) await text(p); if (has('ui')) await ui(p, br); if (has('special') && first1) await special(p); if (has('show')) await show(p); if (has('all') && first1) await all(p); } catch (x) { E.push(p.tag + '檢查停住了：' + x.message.split('\n')[0]); } ok(G.books['紀錄'].d.length === N0, p.tag + '成績表被改到了'); await p.end(); }
+  for (const vp of VPS) { const { G, SENT } = seed(), N0 = G.books['紀錄'].d.length, first1 = vp === VPS[0]; const p = await open(br, vp, G); try { if (has('one')) await one(p, vp); if (has('num') && first1) { await num(p, SENT); await words(p); } if (has('text') && first1) await text(p); if (has('ui')) await ui(p, br); if (has('special') && first1) await special(p); if (has('show')) await show(p); if (has('all') && first1) await all(p); } catch (x) { E.push(p.tag + '檢查停住了：' + x.message.split('\n')[0]); } ok(G.books['紀錄'].d.length === N0, p.tag + '成績表被改到了'); await p.end(); }
   if (has('perf')) await perf(br); await br.close(); const U = [...new Set(E)]; U.slice(0, 60).forEach(x => console.log('✖ ' + x)); console.log('成績專區：' + n + ' 項，' + U.length + ' 失敗'); process.exit(U.length ? 1 : 0);
 })();

@@ -1632,6 +1632,9 @@ em.ok{background:#0F3A20;border-color:#3BD16F;color:#C8FFD9}em.no{background:#3A
 .drms .drmup{color:#7CF0A8;font-weight:900}.drms .drmdn{color:#FFB3A8;font-weight:900}
 
 .tabs button.ztab,.tabs button.ztab.on{background:#4FE0A0;border-color:#4FE0A0;color:#04220F;font-weight:900}.tabs button.ztab.on{outline:4px solid #fff}
+/* 2026-12-28（老師訊息 94 第 5 點 甲）：找成績下面接著就是成績專區 */
+.sBar .zjmp{min-height:52px;padding:4px 18px;border-radius:14px;border:3px solid #4FE0A0;background:#0F3A2A;color:#CFFFE6;font-size:22px;font-weight:900;margin-left:auto}
+#znbox{margin-top:34px;padding-top:18px;border-top:6px solid #4FE0A0;scroll-margin-top:12px}.zn-top{margin:0 0 14px;font-size:clamp(30px,2.6vw,46px);color:#4FE0A0}
 .zn{--hi:#43D18A;--mid:#FFD54F;--lo:#FF7A7A;--ln:#2C3650;font-size:clamp(22px,1.45vw,28px);line-height:1.45;color:#EEF3FB}.zn u{text-decoration:none}
 .zn h2{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:clamp(28px,2.1vw,40px);line-height:1.25}.zn h3{font-size:clamp(24px,1.7vw,32px);margin:22px 0 10px}.zn p{margin:8px 0}.zn a{color:#8FC6FF}
 .zn button{font:inherit;font-weight:800;color:inherit;border-radius:16px;border:2px solid var(--ln);background:#161E30;min-height:54px;padding:6px 18px;cursor:pointer}.zn button:active{transform:scale(.985)}.zn button[disabled]{opacity:.4;cursor:default;transform:none}
@@ -3949,7 +3952,7 @@ function draw(){
   var h='';
   document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z'||TAB==='j'||TAB==='d'||TAB==='n'||TAB==='q'||TAB==='u');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
   if(TAB==='s')h=paneS();else if(TAB==='u')h=paneZN();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneXC();else if(TAB==='j')h=paneJ();else if(TAB==='d')h=paneDR();else if(TAB==='n')h=paneXM();else if(TAB==='q')h=paneSN();else h=paneK(ps,S);
-  $('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();
+  var zb=TAB==='s'&&$('#znbox');$('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();if(TAB==='s')znPut(zb);
 }
 /* 2026-12-24 第一百四十六次（老師：老師看板 創建「聖誕卡片」專區）：畫面 ＝ xmas/teacher.html（同一個網站；姓名只從這一頁的 nm() 拿，不外傳）*/
 /* 2026-12-25 第一百五十次（老師 12/21 第 3-(6) F 點、Q4 甲）：🎤 字母的聲音 錄音任務 ➜ 畫面 ＝ snd/teacher.html（聽錄音、按 ✔ ✖、全班 26 個字母、刪除錄音；規格 snd/CLAUDE.md）*/
@@ -5106,7 +5109,7 @@ function paneS(){setTimeout(function(){sRes();var i=$('#sq');if(i&&SQ.foc){i.foc
   return '<div class="sBar"><input id="sq" type="search" autocomplete="off" placeholder="🔎 打 關鍵字：班級 406、5 碼 40612、姓名、遊戲 名字（例：成長測驗）" value="'+esc(SQ.q)+'">'+
    '<div class="sDt sCls"><b>🏫 班級 最近 成績：</b>'+[3,4].map(function(g){return (SC.CLASSES[g]||[]).map(function(c){return '<button data-scls="'+c+'" class="'+(SQ.q.trim()===c?'on':'')+'" style="--cc:'+ccol(c)+'">'+esc(SC.cname(c))+'</button>'}).join('')}).join('')+'</div>'+
    '<div class="sDt sGr">'+[[0,'全部 年級'],[3,'三年級'],[4,'四年級']].map(function(x){return '<button data-sgr="'+x[0]+'" class="'+(SQ.g===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><div class="sDt">'+[['t','今天'],['y','昨天'],['w','這週'],['7','最近 7 天'],['all','全部'],['c','📅 自己 選']].map(function(x){return '<button data-spr="'+x[0]+'" class="'+(SQ.pr===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+
-   '<span class="sCd"'+(SQ.pr==='c'?'':' hidden')+'><input type="date" id="sd1" value="'+SQ.d1+'"> ～ <input type="date" id="sd2" value="'+SQ.d2+'"></span></div></div><div id="sres"></div>'}
+   '<span class="sCd"'+(SQ.pr==='c'?'':' hidden')+'><input type="date" id="sd1" value="'+SQ.d1+'"> ～ <input type="date" id="sd2" value="'+SQ.d2+'"></span><button class="zjmp" data-zjump="1">⬇ 往下：📊 成績專區</button></div></div><div id="sres"></div><div id="znbox"></div>'}
 
 /* ══ 2026-11-19 第六十二次 老師 6-(1)B：✍️ 字母 書寫 截圖 分析（獨立 一頁，每 一題 一頁）══
  * 1. 正確 寫法 的 動畫（四線格 上 一筆 一筆 寫）2. 每 一位 學生 最後 送出 的 真實 筆畫（時間 到 還 沒 送出 ＝ 板子 上 的 樣子）
@@ -5663,7 +5666,13 @@ function paneZN() {
 function znUp(b) { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); [].forEach.call(b.querySelectorAll('[data-to]'), function (d) { var to = +d.getAttribute('data-to'), t0 = Date.now(), my = d.zt = (d.zt || 0) + 1; if (!(to >= 0)) return; (function f() { if (d.zt !== my || !document.body.contains(d)) return; var k = Math.min(1, (Date.now() - t0) / 900); k = 1 - Math.pow(1 - k, 3); d.textContent = Math.round(to * k); if (k < 1) setTimeout(f, 30); })(); }); }
 /* 大表：量一下畫面多寬，格子剛好放得下就不用往右滑（一格 27～46 寬） */
 function znFit() { var g = document.querySelector('#zn4 .zn-gw'), t = g && g.querySelector('.zn-g'), c = t && t.querySelector('tbody .c0'), n = t ? +t.style.getPropertyValue('--n') : 0; if (!c || !n) return; var w = (g.clientWidth - 5 - c.offsetWidth - 4 * (n + 2)) / n; t.style.setProperty('--w', Math.max(27, Math.min(46, Math.floor(w * 10) / 10)) + 'px'); }
-window.addEventListener('resize', function () { if (TAB === 'u') znFit(); });
+window.addEventListener('resize', function () { if (znOn()) znFit(); });
+/* 2026-12-28 第一百五十次（老師訊息 94 第 5 點 甲）：老師看板一打開 ＝ 同一頁：上面〔🔎 找成績〕，往下是成績專區。
+   按成績專區裡面的按鈕只重畫這一塊（上面的搜尋不動、畫面不會跳）；重新整理有新成績才重算。 */
+function znOn() { return TAB === 'u' || TAB === 's'; }
+function znIn(b) { b.innerHTML = '<h1 class="zn-top">📊 成績專區</h1>' + paneZN(); }
+function znPut(old) { var b = $('#znbox'); if (!b) return; var t = DATA.now + '|' + ALL.length; if (old && old !== b && old.firstChild && old.zt0 === t) { b.parentNode.replaceChild(old, b); return; } b.zt0 = t; setTimeout(function () { if (document.body.contains(b) && !b.firstChild) znIn(b); }, 60); }
+function znDraw() { var b = TAB === 's' && $('#znbox'); if (b) znIn(b); else draw(); }
 function znSee() { znFit(); if (ZNO) { ZNO.disconnect(); ZNO = null; } var L = [].slice.call(document.querySelectorAll('#pane .zn-b')).filter(function (b) { return !b.classList.contains('go'); }); if (!('IntersectionObserver' in window)) { L.forEach(znUp); return; } ZNO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.classList.contains('go')) znUp(e.target); }); }, { rootMargin: '0px 0px -12% 0px' }); L.forEach(function (b) { ZNO.observe(b); }); }
 /* 只換一塊，不會跳回最上面 */
 function znRe(i) { var f = { 1: zn1, 4: zn4, 5: zn5 }[i], o = document.getElementById('zn' + i), Z = ZNC; if (!o || !Z) return; if (i === 5) { Z.mode = ZN.pm || Z.mode; Z.pg = Z.mode === 'same' ? Z.same : znProg(Z.P, 'own', Z.RC, Z.v); } var d = document.createElement('div'); d.innerHTML = f(Z); o.parentNode.replaceChild(d.firstChild, o); if (i === 1) { o = document.getElementById('zn1'); o.classList.add('go'); } else znSee(); }
@@ -5683,18 +5692,19 @@ function znPer(id, j) {
 /* ===== 全班一起訂正：一題接一題（用本來的投影畫面） ===== */
 function znShow(L) { if (!L.length || !ZNC) return; QDR = ZNC.st; QDS = true; ZNQ = { L: L, i: 0 }; SH = null; show(L[0], 0); }
 var znShow0 = show; show = function (k, st) { znShow0(k, st); if (!ZNQ || ZNQ.L[ZNQ.i] !== k) return; var s = document.querySelector('#show .sst'), x = document.getElementById('sc'); if (s && ZNQ.L.length > 1) s.insertAdjacentHTML('afterbegin', '<span class="zn-cn">第 ' + (ZNQ.i + 1) + '／' + ZNQ.L.length + ' 題</span>'); if (x && st === 3 && ZNQ.i < ZNQ.L.length - 1) { var n = document.createElement('button'); n.id = 'znNx'; n.textContent = '▶ 下一題'; x.parentNode.insertBefore(n, x); } };
-document.addEventListener('keydown', function (e) { if (TAB === 'u' && (e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('zn-w')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown', function (e) { if (znOn() && (e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('zn-w')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('click', function (e) {
   var c = function (q) { return e.target.closest && e.target.closest(q); }, b, x; if (c('#sc')) { ZNQ = null; return; } if (c('#znNx')) { if (ZNQ) { ZNQ.i++; SH = null; show(ZNQ.L[ZNQ.i], 0); } return; }
   if ((b = c('[data-znat]'))) { x = +b.getAttribute('data-znat'); znPer($('#mbox [data-znh]').getAttribute('data-znh'), x < 0 ? null : x); return; }
   if ((b = c('[data-znok]'))) { $('#znOk').hidden = false; b.hidden = true; return; }
   if ((b = c('[data-znh]'))) { var id = b.getAttribute('data-znh'); $('#modal').classList.remove('on'); HQ.g = +id.charAt(0); HQ.c = id.slice(0, 3); HQ.id = id; $('#tabs button[data-t="h"]').click(); setTimeout(function () { var d = $('#hDet'); if (d) d.scrollIntoView({ block: 'start' }); }, 60); return; }
-  if (TAB !== 'u' || !c('#pane')) return;
-  if ((b = c('[data-znc]'))) { x = !!b.closest('.zn-ot'); ZN.c = b.getAttribute('data-znc'); if (!x) ZN.k = ''; ZN.list = 0; ZN.v = 'now'; ZN.pm = ''; ZN.dq = ''; ZN.all = 0; ZN.ms = 0; try { localStorage.setItem('zn_c', ZN.c); } catch (y) { } draw(); return; }
-  if (c('[data-znlist]')) { ZN.list = ZN.list ? 0 : 1; ZN.n = 6; draw(); return; }
-  if ((b = c('[data-znf]'))) { ZN.f = b.getAttribute('data-znf'); ZN.n = 6; draw(); return; } if (c('[data-znmore]')) { ZN.n += 6; draw(); return; }
-  if ((b = c('[data-znk]'))) { ZN.k = b.getAttribute('data-znk'); ZN.list = 0; ZN.v = 'now'; ZN.pm = ''; ZN.dq = ''; ZN.all = 0; ZN.ms = 0; draw(); return; }
-  if ((b = c('[data-znv]'))) { ZN.v = b.getAttribute('data-znv'); ZN.dq = ''; draw(); return; }
+  if (c('[data-zjump]')) { x = $('#znbox'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (!znOn() || !c('#pane')) return;
+  if ((b = c('[data-znc]'))) { x = !!b.closest('.zn-ot'); ZN.c = b.getAttribute('data-znc'); if (!x) ZN.k = ''; ZN.list = 0; ZN.v = 'now'; ZN.pm = ''; ZN.dq = ''; ZN.all = 0; ZN.ms = 0; try { localStorage.setItem('zn_c', ZN.c); } catch (y) { } znDraw(); return; }
+  if (c('[data-znlist]')) { ZN.list = ZN.list ? 0 : 1; ZN.n = 6; znDraw(); return; }
+  if ((b = c('[data-znf]'))) { ZN.f = b.getAttribute('data-znf'); ZN.n = 6; znDraw(); return; } if (c('[data-znmore]')) { ZN.n += 6; znDraw(); return; }
+  if ((b = c('[data-znk]'))) { ZN.k = b.getAttribute('data-znk'); ZN.list = 0; ZN.v = 'now'; ZN.pm = ''; ZN.dq = ''; ZN.all = 0; ZN.ms = 0; znDraw(); return; }
+  if ((b = c('[data-znv]'))) { ZN.v = b.getAttribute('data-znv'); ZN.dq = ''; znDraw(); return; }
   if ((b = c('[data-zngo]'))) { x = $('#zn' + b.getAttribute('data-zngo')); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if ((b = c('[data-znre]'))) { znUp(b.closest('.zn-b')); return; } if (c('[data-znms]')) { ZN.ms = ZN.ms ? 0 : 1; znRe(1); return; }
   if ((b = c('[data-zndo]'))) { x = b.getAttribute('data-zndo'); ZN.dq = ZN.dq === x ? '' : x; $$('#zn2 [data-zndo]').forEach(function (y) { y.classList.toggle('on', y === b && !!ZN.dq); }); $('#znDo').innerHTML = znDo(ZNC); return; }

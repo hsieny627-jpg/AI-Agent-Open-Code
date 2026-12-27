@@ -842,7 +842,7 @@ function draw(){
   var h='';
   document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z'||TAB==='j'||TAB==='d'||TAB==='n'||TAB==='q'||TAB==='u');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
   if(TAB==='s')h=paneS();else if(TAB==='u')h=paneZN();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneXC();else if(TAB==='j')h=paneJ();else if(TAB==='d')h=paneDR();else if(TAB==='n')h=paneXM();else if(TAB==='q')h=paneSN();else h=paneK(ps,S);
-  $('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();
+  var zb=TAB==='s'&&$('#znbox');$('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();if(TAB==='s')znPut(zb);
 }
 /* 2026-12-24 第一百四十六次（老師：老師看板 創建「聖誕卡片」專區）：畫面 ＝ xmas/teacher.html（同一個網站；姓名只從這一頁的 nm() 拿，不外傳）*/
 /* 2026-12-25 第一百五十次（老師 12/21 第 3-(6) F 點、Q4 甲）：🎤 字母的聲音 錄音任務 ➜ 畫面 ＝ snd/teacher.html（聽錄音、按 ✔ ✖、全班 26 個字母、刪除錄音；規格 snd/CLAUDE.md）*/
@@ -1996,7 +1996,7 @@ function paneS(){setTimeout(function(){sRes();var i=$('#sq');if(i&&SQ.foc){i.foc
   return '<div class="sBar"><input id="sq" type="search" autocomplete="off" placeholder="🔎 打 關鍵字：班級 406、5 碼 40612、姓名、遊戲 名字（例：成長測驗）" value="'+esc(SQ.q)+'">'+
    '<div class="sDt sCls"><b>🏫 班級 最近 成績：</b>'+[3,4].map(function(g){return (SC.CLASSES[g]||[]).map(function(c){return '<button data-scls="'+c+'" class="'+(SQ.q.trim()===c?'on':'')+'" style="--cc:'+ccol(c)+'">'+esc(SC.cname(c))+'</button>'}).join('')}).join('')+'</div>'+
    '<div class="sDt sGr">'+[[0,'全部 年級'],[3,'三年級'],[4,'四年級']].map(function(x){return '<button data-sgr="'+x[0]+'" class="'+(SQ.g===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><div class="sDt">'+[['t','今天'],['y','昨天'],['w','這週'],['7','最近 7 天'],['all','全部'],['c','📅 自己 選']].map(function(x){return '<button data-spr="'+x[0]+'" class="'+(SQ.pr===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+
-   '<span class="sCd"'+(SQ.pr==='c'?'':' hidden')+'><input type="date" id="sd1" value="'+SQ.d1+'"> ～ <input type="date" id="sd2" value="'+SQ.d2+'"></span></div></div><div id="sres"></div>'}
+   '<span class="sCd"'+(SQ.pr==='c'?'':' hidden')+'><input type="date" id="sd1" value="'+SQ.d1+'"> ～ <input type="date" id="sd2" value="'+SQ.d2+'"></span><button class="zjmp" data-zjump="1">⬇ 往下：📊 成績專區</button></div></div><div id="sres"></div><div id="znbox"></div>'}
 
 /* ══ 2026-11-19 第六十二次 老師 6-(1)B：✍️ 字母 書寫 截圖 分析（獨立 一頁，每 一題 一頁）══
  * 1. 正確 寫法 的 動畫（四線格 上 一筆 一筆 寫）2. 每 一位 學生 最後 送出 的 真實 筆畫（時間 到 還 沒 送出 ＝ 板子 上 的 樣子）
