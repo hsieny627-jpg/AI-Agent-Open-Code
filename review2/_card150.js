@@ -1,4 +1,4 @@
-/* review2/_card150.js — ❤ 滿血復活卡 POWER-UP CARD（舊名：心情救生卡；card.html；老師 2026-12-27 訊息 92「乙 心情救生卡」）。只寫 ES5。
+/* review2/_card150.js — ❤ 心情逆轉勝 COMEBACK CARD（舊名：心情救生卡；card.html；老師 2026-12-27 訊息 92「乙 心情救生卡」）。只寫 ES5。
  * 心情不好的時候打開：看到自己的寵物、自己寫的卡，按一下 ＝ 聽自己的聲音（錄音 r2a/號碼 的 7 最後一句、8 為什麼、9 救生卡）。沒有錄到的那一句 ＝ 示範聲音。
  * 資料：rooms/9班/r2lx/號碼（_ltask150.js 做完存的），這台平板也有一份 localStorage r2lx:號碼。只看得到自己登入的那一張。
  * 三句話：① 💛 最後一句 ② 💬 I feel happy when I’m with my dog. ③ 🧡 When my dog and I are sad, we can listen to music together. */
@@ -53,13 +53,13 @@
   function all() { stop(); lab(1); var g = GEN, O = [1, 2, 0].filter(function (i) { return C.R[i]; }); (function nx(j) { if (g !== GEN) return; if (j >= O.length) { stop(); var d = $('#ckd'); if (d) d.className = 'ckd on'; return; } row(O[j], function () { setTimeout(function () { nx(j + 1); }, window.__CKFAST ? 5 : 450); }); })(0); }
 
   /* ── 拿資料 ── */
-  function load(i) { CUR = i; stop(); var id = ids()[i]; C = null; REC = {}; if (!id) { none('先登入，才看得到你的卡', '在任務地圖按〔🔑 登入〕，再打開滿血復活卡。'); return; }
+  function load(i) { CUR = i; stop(); var id = ids()[i]; C = null; REC = {}; if (!id) { none('先登入，才看得到你的卡', '在任務地圖按〔🔑 登入〕，再打開「心情逆轉勝」卡。'); return; }
     var c = 'rooms/9' + id.slice(0, 3) + '/', L = null; try { L = JSON.parse(ls('r2lx:' + id) || 'null'); } catch (e) {} if (L && L.m) { C = L; draw(); } else none('正在找你的卡…', id);
     if (!(window.LDB && LDB.on && LDB.on())) { if (!C) empty(); return; }
     LDB.get(c + 'r2lx/' + id).then(function (v) { if (ids()[CUR] !== id) return; if (v && v.m && (!C || (v.t || 0) > (C.t || 0))) { C = v; try { ls('r2lx:' + id, JSON.stringify(v)); } catch (e) {} draw(); } if (!C) { empty(); return; }
       LDB.get(c + 'r2a/' + id).then(function (r) { if (ids()[CUR] !== id || !r) return; var n = 0; [7, 8, 9].forEach(function (k) { var o = r[k], w = C.R.filter(function (q) { return q.key === k; })[0]; if (o && o.a && w && (!o.en || !w.en || norm(o.en) === norm(w.en))) { REC[k] = o; n++; } }); REC.__own = n > 0; lab(0); }, function () {}); }, function () { if (!C) empty(); }); }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z]/g, ''); }
-  function empty() { none('還沒有滿血復活卡', '寫完短文，選「💛 最後一句」，做完就會有一張自己的卡。'); }
+  function empty() { none('還沒有「心情逆轉勝」卡', '寫完短文，選「💛 最後一句」，做完就會有一張自己的卡。'); }
   document.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null; unlock(); if (!b) return; if (b.getAttribute('data-wy') === 'say' && b.parentNode && b.parentNode.id === 'cknm') { stop(); PWR.say(b); return; } if (b.id === 'ckwh') { stop(); PWR.show({ again: 1, ph: C && CKH[C.pet] ? 'ph/' + CKH[C.pet][(C.sd || 1) % CKH[C.pet].length] : '' }); return; } if (b.id === 'ckgo') { if (b.classList.contains('on')) stop(); else all(); return; }
     if (b.className === 'ckpl') { var i = +b.getAttribute('data-i'); stop(); lab(1); row(i, stop); return; } if (b.parentNode && b.parentNode.className === 'ckt') load(+b.getAttribute('data-p')); });
   window.CK = { load: load, all: all, stop: stop, get: function () { return { c: C, rec: REC, cur: CUR }; } };

@@ -49,7 +49,7 @@ const FAKE = () => { window.__MEM = JSON.parse(sessionStorage.getItem('__mem') |
     ok(await p.evaluate(() => !!document.querySelector('#tst.on') && T.ii === 3 && T.ans.slice(0, 3).join() === '1,1,1'), tag + ' 挑戰 沒有 接著 第 4 題、或 問卷 又 問 一次');
     await toEnd(); ok(await p.isVisible('#done'), tag + ' 前測 沒有 做完');
     ok(await p.evaluate(() => !localStorage.getItem('r2p2:pre:40201') && !(__MEM.rooms['9402'].r2p2 && __MEM.rooms['9402'].r2p2['40201'] && __MEM.rooms['9402'].r2p2['40201'].pre)), tag + ' 做完 了 進度 沒有 清掉');
-    ok(/回 Review 2 大廳/.test(await p.textContent('#dnext')), tag + ' 做完 按鈕 不是 回 大廳');
+    ok(/回任務地圖/.test(await p.textContent('#dnext')), tag + ' 做完 按鈕 不是 回 大廳');
     await p.click('#dnext'); await p.waitForURL(/index\.html/, { timeout: 4000 }).catch(() => ok(0, tag + ' 沒有 回 大廳'));
     await p.evaluate(() => { window.SCID = '40201'; }); await p.waitForTimeout(1200); ok(!(await p.$('#r2pre84')), tag + ' 做過 前測 大廳 還 跳');
     /* ③ 別 台 平板 做過（只有 Firebase）*/

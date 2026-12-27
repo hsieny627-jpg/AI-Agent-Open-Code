@@ -1,5 +1,5 @@
 /* review2/_last_build.js — 💛 最後一句：把 last/_data.js（24 句）、_words.js（安全單字）、_story.js（故事）、語音長度合成 review2/last/last.js（句子、語音長度；story.html、wall.html、teacher.html 都用）和 more.js（故事、安全單字；只有 story.html 用）＝ window.R2LAST。
- * 2026-12-27：last/task.js ＝ window.R2TASK（小測驗 24 句 ✕ 3 題、為什麼選這一句、滿血復活卡的字和語音長度；last/_task.js ➜ story.html、card.html 用）。
+ * 2026-12-27：last/task.js ＝ window.R2TASK（小測驗 24 句 ✕ 3 題、為什麼選這一句、心情逆轉勝的字和語音長度；last/_task.js ➜ story.html、card.html 用）。
  *   _story_build.js 會自動叫；單獨跑：node review2/_last_build.js */
 const fs = require('fs'), path = require('path'), L = path.join(__dirname, 'last');
 const js = f => fs.existsSync(path.join(L, f)) ? JSON.parse(fs.readFileSync(path.join(L, f), 'utf8')) : {};

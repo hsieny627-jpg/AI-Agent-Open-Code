@@ -2721,7 +2721,7 @@ var REC = (function () {
 <script>/* 引擎 ＝ review2/_test.js（dream/_test_build.js 換 成 夢想 的 鑰匙、語音、圖、題型）*/
 var $ = function (s) { return document.querySelector(s); };
 function qp(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; }
- /* post2 ＝ 第二次後測（第二篇寫完；12 題全部沒考過、沒有問卷；存 drt/號碼/post2、成績 g4gm_r2-post2）*/
+ /* post2 ＝ 第二次後測（第二篇寫完；12 題全部沒考過、沒有問卷；存 drt/號碼/post2、成績代號最後是 -post2）*/
 var F = qp('f') === 'post' ? 'post' : qp('f') === 'post2' ? 'post2' : 'pre', RE = F === 're', P2 = F === 'post2', FN2 = P2 ? '第二次後測' : F === 'post' ? '後測' : '前測', BACK = qp('back') === '1', BK = qp('back');   /* back：1 ＝ 回 寫 短文、2 ＝ 回 大廳、3 ＝ 回 作品牆（第八十四次）*/
 var G = qp('g') === '3' ? 3 : 4, FK = 'A', FM = TD.A, ITEMS = FM.items, SVL = TSV.filter(function (x) { return !x.off && (F === 'post' || !x.po); });
 var T = { ids: [], who: 0, mode: 1, sv: {}, si: 0, ii: 0, ans: [], pts: [], t0: 0, recBest: [], wr: [] };

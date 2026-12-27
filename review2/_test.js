@@ -5,7 +5,7 @@
  * 成績：g4gm_r2-pre／g4gm_r2-post（m:'g'，20 格 ＝ 每 格 5 分）；Firebase rooms/9班級/r2t2/號碼/pre｜post、問卷 rooms/9班級/r2q2/號碼/pre｜post（只有 5 碼）。 */
 var $ = function (s) { return document.querySelector(s); };
 function qp(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; }
- /* post2 ＝ 第二次後測（第二篇寫完；12 題全部沒考過、沒有問卷；存 r2t2/號碼/post2、成績 g4gm_r2-post2）*/
+ /* post2 ＝ 第二次後測（第二篇寫完；12 題全部沒考過、沒有問卷；存 r2t2/號碼/post2、成績代號最後是 -post2）*/
 var F = qp('f') === 'post' ? 'post' : qp('f') === 'post2' ? 'post2' : qp('f') === 're' ? 're' : 'pre', RE = F === 're', P2 = F === 'post2', FN2 = P2 ? '第二次後測' : F === 'post' ? '後測' : '前測', BACK = qp('back') === '1', BK = qp('back');   /* back：1 ＝ 回 寫 短文、2 ＝ 回 大廳、3 ＝ 回 作品牆（第八十四次）*/
 var FM = TD[F], ITEMS = FM.items, SVL = TSV.filter(function (x) { return !x.off && (F === 'post' || !x.po); });
 var T = { ids: [], who: 0, mode: 1, sv: {}, si: 0, ii: 0, ans: [], pts: [], t0: 0, recBest: [], wr: [] };
