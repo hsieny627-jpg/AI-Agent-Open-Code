@@ -54,7 +54,7 @@
     var O = { G: G, I: I, P: P, L: L, bl: bl, au: au, am: am, a: rnd(0, 6), burst: 0 }; e.ups.push(function () { bl.uniforms.uT.value = au.uniforms.uT.value = e.t; }); return O;
   }
 
-  A.def('top', { name: '雷霆 陀螺', how: '手指 往 字 的 方向 一彈，陀螺 衝過去！', gap: 1.9, cy: .60, ci: .80,
+  A.def('top', { name: '雷霆 陀螺', how: '點一下對的字；排好一句，陀螺必殺！', gap: 1.9, cy: .60, ci: .80,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '手指 往 那個 字 <u>一彈</u>，陀螺 就 <u>衝過去</u>！', '湊完 一句 ➜ <u>超級 必殺</u>！'],
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
     calm: { s3: '湊完一句 ➜ <u>超級必殺</u>！', busy: function (g) { return g.s.some(function (s) { return s.ut || s.koT > 0; }); }, full: function (g, s) { g.mode.ult(g, s); }, word: function (g, s, i, n) { if (i) g.e.ring(V(s.x, .3, s.z), 1.1, { c: s.col2, m: .3, rx: -Math.PI / 2 }); } },

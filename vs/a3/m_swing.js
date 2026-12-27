@@ -188,7 +188,7 @@
   /* ===== 規則 ===== */
   function near(g, s, x, y, m) { var b = null, z = 1e9; s.tiles.forEach(function (q) { if (q.dead || q.hx === undefined) return; var d = Math.abs(x - q.x) + Math.abs(y - q.yy); if (g.hitT(q, x, y, m) && d < z) { z = d; b = q; } }); return b; }
 
-  A.def('swing', { name: '高樓飛盪', how: '點字盪起來，盪進金圈再點一下！', gap: 2.5, cy: .585, ci: .87, tutU: 2.6,
+  A.def('swing', { name: '高樓飛盪', how: '點一下對的字；排好一句，盪過去一擊！', gap: 2.5, cy: .585, ci: .87, tutU: 2.6,
     steps: ['看<u>中文</u>：下一個字是什麼？', '<u>點</u>那個字盪起來，盪進<u>金圈</u>再<u>點一下</u>！', '湊完一句 ➜ <u>大招</u>！'],
     dbg: { ult: function (g, s, n) { s.un = n; s.M.ut = 1; s.M.ua = 1; ULT[UL[n]](g, s, foe(s, g)); }, both: function (g) { g.s.forEach(function (s) { s.M.ut = 1; }); ult(g, g.s[0]); ult(g, g.s[1]); }, hook: function (g, s) { hook(g, s, 0); }, kick: function (g, s, y) { s.M.sy = y + 2; kick(g, s); }, gold: gold, at: function (g, s) { var p = g.e.scr(s.M.HO.g.position, 0); return [p.x, p.y]; } },
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */

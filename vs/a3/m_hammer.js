@@ -162,7 +162,7 @@
   /* 飛鎚轉起來的光圈 */
   function disc(g, s) { var m = E3.fxm('vec2 p=(vUv-.5)*2.;float r=length(p),a=atan(p.y,p.x);float n=texture2D(uN,vec2(a*.955+uT*3.6*uK,r*.55)).g,n2=texture2D(uN,vec2(a*.318+uT*2.2*uK,r*.9-uT*.3)).b;float rg=exp(-pow((r-.82)*13.,2.))*(.55+.9*n)+smoothstep(.98,.30,r)*smoothstep(.10,.75,r)*(smoothstep(.45,.95,n)*.55+smoothstep(.80,.97,n2)*.9);float tr=smoothstep(.1,1.,fract(-a*.1592*uK*2.+uT*1.7));gl_FragColor=vec4((mix(uD,uC,clamp(rg*(.5+tr),0.,1.))*rg*(.45+1.1*tr)+vec3(1.)*rg*rg*tr*.45)*uA*smoothstep(1.,.93,r),0.);', { c: s.col2, d: s.col }), o = new T.Mesh(E3.planeV(), m); m.uniforms.uK.value = -s.d; o.renderOrder = 38; o.frustumCulled = false; o.visible = false; g.e.S.add(o); return o; }
 
-  A.def('hammer', { name: '雷神重鎚', how: '按住字往上舉，再往下砸！', gap: 2.4, cy: .44, ci: .87, tutU: 2.5,
+  A.def('hammer', { name: '雷神重鎚', how: '點一下對的字；排好一句，舉起重鎚砸下去！', gap: 2.4, cy: .44, ci: .87, tutU: 2.5,
     steps: ['看<u>中文</u>：下一個字是什麼？', '按住那個字<u>往上舉</u>，再<u>往下砸</u>！', '湊完一句 ➜ <u>大招</u>！'],
     dbg: { ult: function (g, s, n) { s.un = n; s.M.ut = 1; s.M.ua = 1; ULT[UL[n]](g, s, foe(s, g)); }, both: function (g) { g.s.forEach(function (s) { s.M.ut = 1; }); ult(g, g.s[0]); ult(g, g.s[1]); }, at: function (g, s, w) { var z = s.wi; s.wi = w + 1; slam(g, s, function (h) { atk(g, s, h); s.wi = z; }); } },
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */

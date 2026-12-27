@@ -26,7 +26,7 @@
     e.ups.push(function () { if (Math.random() < .22) e.p(rnd(-9, 9), rnd(.2, 2.4), rnd(-7, 3), rnd(-.3, .3), rnd(.05, .4), rnd(-.2, .2), rnd(2, 3.6), rnd(.05, .10), lin(Math.random() < .6 ? '#ffe27a' : '#8affc8').multiplyScalar(2.2), 0, 0, 0); });
   };
 
-  A.def('tower', { name: '神獸 塔戰', how: '把 字卡 拖到 戰場，召喚 神獸！', gap: 1.8, cy: .40, ci: .82,
+  A.def('tower', { name: '神獸 塔戰', how: '點一下對的字；排好一句，召喚超巨大神獸！', gap: 1.8, cy: .40, ci: .82,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '把 那張 <u>字卡</u>，往上 <u>拖到 戰場</u>！', '湊完 一句 ➜ <u>超巨大 神獸</u> 現身！'],
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
     calm: { s3: '湊完一句 ➜ <u>超巨大神獸</u>！', busy: function (g) { return g.s.some(function (s) { return s.ut || s.koT > 0; }); }, full: function (g, s) { g.mode.ult(g, s); }, word: function (g, s, i, n) { if (i) s.M.fl = .3; } },

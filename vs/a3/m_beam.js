@@ -116,7 +116,7 @@
       g.anim('u' + s.k, 1.80, function (z) { var t = z * 1.80, k; M.au = Math.max(M.au, 1.3); M.rk = 1; g.dm = ss(.45, .72, t) * (1 - ss(1.45, 1.75, t)); if (t < .72) { g.dr = Math.max(g.dr, .25 + .75 * ss(.1, .7, t)); F.be = -.08 * ss(0, .4, t); if (Math.random() < .5) { var q = rnd(0, TAU); e.p(x + Math.cos(q) * 2.4, PT + .2, BZ + Math.sin(q) * 1.6, 0, rnd(2, 5), 0, .5, .3, lin(s.col2).multiplyScalar(1.8), 1, 0, 0); } } else { k = ss(.72, .84, t); SB.set(a, b, 1.6, 2.7 * (1 - ss(1.25, 1.62, t)) * (1 + .06 * Math.sin(e.t * 40)), lerp(.25, 1, k), 1 - ss(1.35, 1.62, t)); if (t > .80) { if (!hit) { hit = 1; impact(g, s, 45); e.crack(V(x, PT + .08, BZ), 2.4, { c: s.col2, d: s.fd, m: 1.4 }); } g.dr = Math.max(g.dr, .7 * (1 - ss(1.2, 1.7, t))); O.M.F.fl = Math.max(O.M.F.fl, .28 * (1 - ss(1.1, 1.5, t))); if (Math.random() < .8) e.glows(V(x + rnd(-1, 1), PT + rnd(0, 3), BZ + .6), 3, 5, s.col2, .5, .4, 1.6); } } }, function () { SB.off(); F.be = 0; g.dm = 0; g.bx = g.bt = 0; g.bv = 0; free(g, s); }); }
   };
 
-  A.def('beam', { name: '能量對撞', how: '在字上連點 3 下，把光束推過去！', gap: 2.0, cy: .44, ci: .87,
+  A.def('beam', { name: '能量對撞', how: '點一下對的字；排好一句，光束推過去！', gap: 2.0, cy: .44, ci: .87,
     steps: ['看<u>中文</u>：下一個字是什麼？', '在那個字上面<u>連點 3 下</u>！', '湊完一句 ➜ <u>大招</u>！'],
     dbg: { ult: function (g, s, n) { s.un = n; s.M.ut = 1; s.M.ua = 1; ULT[UL[n]](g, s, foe(s, g)); }, both: function (g) { ult(g, g.s[0]); ult(g, g.s[1]); } },
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */

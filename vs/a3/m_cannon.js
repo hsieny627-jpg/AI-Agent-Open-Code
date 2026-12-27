@@ -15,7 +15,7 @@
   };
   /* 黑洞：黑色球＋會轉的吸積盤 */
   function hole(e, s) { var G = new T.Group(), b = new T.Mesh(new T.SphereGeometry(1, 32, 24), new T.MeshBasicMaterial({ color: '#000004', fog: false })), m = E3.fxm('vec2 q=(vUv-.5)*2.;float r=length(q),a=atan(q.y,q.x);float n=texture2D(uN,vec2(a*.318+r*1.6-uT*.9,r*.9-uT*.35)).b*.6+texture2D(uN,vec2(a*.636+r*2.4-uT*1.5,r*1.7)).g*.5;float f=smoothstep(.36,.44,r)*smoothstep(1.,.5,r);float h=smoothstep(.42,.40,r)*smoothstep(.34,.40,r);vec3 c=mix(uD,uC,smoothstep(.4,.8,n));gl_FragColor=vec4((c*f*(n*1.9)+uC*h*2.2)*uA,f*n*.5);', { c: s.fc, d: s.fd, nb: 1 }), d = new T.Mesh(new T.PlaneGeometry(5, 5), m); m.uniforms.uA.value = 1; d.renderOrder = 43; b.renderOrder = 42; d.rotation.x = -.45; G.add(b, d); G.visible = false; G.sc = function (v) { G.scale.setScalar(v); }; e.S.add(G); e.ups.push(function () { m.uniforms.uT.value = e.t * (s.k ? -1 : 1) + 40; }); return G; }
-  A.def('cannon', { name: '星艦 重砲', how: '按住 字 ＝ 蓄力，放開 ＝ 發射！', gap: 1.9, cy: .44, ci: .87,
+  A.def('cannon', { name: '星艦 重砲', how: '點一下對的字；排好一句，重砲發射！', gap: 1.9, cy: .44, ci: .87,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '<u>按住</u> 那個 字 ➜ 蓄力 1・2・3，<u>放開</u> ➜ 發射！', '湊完 一句 ➜ <u>大招</u>！'],
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
     calm: { s3: '湊完一句 ➜ <u>發射</u>！', busy: function (g) { return g.s.some(function (s) { return s.koT > 0 || g.t < (s.uE || 0); }); }, full: function (g, s) { var O = foe(s, g); s.uE = g.t + 3.1; s.cl = 0; s.un = s.un === undefined ? s.k : s.un + 1; g.after(.05, function () { if (!(O.koT > 0) && g.phase !== 'end') ULT[UL[s.un % 3]](g, s, O); }); }, word: function (g, s, i, n) { s.cl = i / n * 2.6; if (i) g.e.ring(s.K.mz, .8, { c: s.col2, m: .28 }); } },

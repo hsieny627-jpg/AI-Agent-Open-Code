@@ -275,7 +275,7 @@
     best.forEach(function (p) { p[0].hx = p[1]; p[0].hy = p[2] + rnd(-1, 1) * clamp(best.fv * .28, 0, g.fs * .22) * (p[2] <= g.y0 + h * .6 || p[2] >= g.y1 - h * .6 ? .25 : 1); });
   }
 
-  A.def('kick', { name: '足球 PK', how: '從球畫一條線到字，放開就踢！', gap: 2.75, sec: 90, cy: .872, ci: .90, tutU: 2.7,
+  A.def('kick', { name: '足球 PK', how: '點一下對的字；排好一句，踢出火焰球！', gap: 2.75, sec: 90, cy: .872, ci: .90, tutU: 2.7,
     steps: ['看<u>中文</u>：下一個字是什麼？', '從<u>球</u>畫一條線到<u>那個字</u>，放開 ＝ 踢！', '湊完一句 ➜ <u>大招</u>！'],
     dbg: { ult: function (g, s, n) { s.un = n; s.M.ut = 1; s.M.ua = 1; s.M.dr = 0; ULT[UL[n]](g, s, foe(s, g)); }, both: function (g) { g.s.forEach(function (s) { s.M.ut = 1; ult(g, s); }); }, spot: spot, arc: arc, kick: function (g, s, right, c) { var n = g.need(s), q = s.tiles.filter(function (z) { return !z.dead && !z.rs && n && (z.t === n.t) === !!right; })[0]; if (q) launch(g, s, arc(g, s, q, c || 0, 14), q); return q; } },
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才射門 */

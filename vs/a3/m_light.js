@@ -350,7 +350,7 @@
   /* 大圓盤的石頭座 */
   function base3(g, s, st) { var G = new T.Group(), q = new T.CylinderGeometry(.98, 1.42, 1, 4, 1).rotateY(Math.PI / 4), t = q.attributes.uv, i, a = new T.Mesh(q, st), b; for (i = 0; i < t.count; i++) t.setXY(i, t.getX(i) * 2, t.getY(i) * .5); a.position.y = .5; G.add(a); b = new T.Mesh(new T.CylinderGeometry(1.10, 1.06, .10, 4, 1).rotateY(Math.PI / 4), C.shiny('gold')); b.position.y = 1.0; G.add(b); g.e.S.add(G); return G; }
 
-  A.def('light', { name: '神殿光束', how: '轉動大圓盤，光照到字，放開就發射！', gap: 2.75, sec: 90, cy: .565, ci: .90, tutU: 2.7,
+  A.def('light', { name: '神殿光束', how: '點一下對的字，鏡子就亮一面；排好一句，光束發射！', gap: 2.75, sec: 90, cy: .565, ci: .90, tutU: 2.7,
     steps: ['看<u>中文</u>：下一個字是什麼？', '按住<u>大圓盤</u>轉圈圈，光照到<u>那個字</u>，放開 ＝ 發射！', '湊完一句 ➜ <u>大招</u>！'],
     dbg: { ult: function (g, s, n) { s.un = n; s.M.ut = 1; s.M.ua = 1; s.M.on = 0; ULT[UL[n]](g, s, foe(s, g)); }, both: function (g) { g.s.forEach(function (s) { s.M.ut = 1; ult(g, s); }); }, toTurn: toTurn, arcP: arcP,
       /* 轉到這個字（不放開）*/ aim: function (g, s, right) { var n = g.need(s), q = s.tiles.filter(function (z) { return !z.dead && n && (z.t === n.t) === !!right; })[0], P; if (!q) return null; P = arcP(g.DC[s.k], toTurn(s.M, q), 14); g.dn(s, P[0][0], P[0][1]); P.slice(1).forEach(function (p) { g.mv(s, p[0], p[1]); }); return q; }, fire: function (g, s, right) { var q = this.aim(g, s, right); if (q) g.up(s); return q; } },

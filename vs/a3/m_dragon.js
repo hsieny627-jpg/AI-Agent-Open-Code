@@ -19,7 +19,7 @@
     e.mkRock(X.mat('rock1', { col: '#c9a8b0' })); var em = lin('#fff0cc').multiplyScalar(1.3), ac = 0; e.ups.push(function (dt) { ac += dt * (e.q > 1 ? 15 : 7); while (ac > 1) { ac--; e.p(rnd(-13, 13), rnd(-4, 8), rnd(-26, -8), rnd(-.3, .3), rnd(-.1, .3), rnd(5, 11), rnd(1.6, 3), rnd(.05, .13), em, Math.random() < .3 ? 3 : 0, 0, 0); } });
   };
 
-  A.def('dragon', { name: '神獸 空戰', how: '手指 拖著 神獸，飛去 吃字！', gap: 1.9, cy: .60, ci: .80,
+  A.def('dragon', { name: '神獸 空戰', how: '點一下對的字；排好一句，神獸俯衝！', gap: 1.9, cy: .60, ci: .80,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '手指 <u>拖著 神獸</u>，飛去 <u>吃掉</u> 那個 字！', '湊完 一句 ➜ <u>火焰 吐息</u>！'],
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
     calm: { s3: '湊完一句 ➜ <u>火焰吐息</u>！', busy: function (g) { return g.s.some(function (s) { return s.ut || s.koT > 0; }); }, full: function (g, s) { var m = g.mode; s.ut = 1; s.un = s.un === undefined ? s.k : s.un + 1; g.after(.1, function () { if (s.koT > 0 || g.phase === 'end') { s.ut = 0; return; } m[UL[s.un % 2]](g, s); }); }, word: function (g, s, i) { if (i) { s.gr = Math.min(1, s.gr + .2); s.bk = 1; } } },
