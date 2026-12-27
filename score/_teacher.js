@@ -333,7 +333,7 @@ h3{margin:18px 0 8px;font-size:clamp(22px,1.8vw,32px)}
 .lsb,.ob{background:#0F2A40;border-color:#7FD4FF}
 .sbt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 .3em;margin:0 .25em 0 0;border-radius:12px;border:2px solid #7FD4FF;background:#0F2A40;color:#fff;font-size:22px;line-height:1;vertical-align:middle;cursor:pointer}
 .why{background:#141A20;border:1px solid #2A3A4A;border-radius:14px;padding:10px 14px;font-size:clamp(20px,1.5vw,28px);margin:10px 0}
-#show{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;padding:2vh 3vw;text-align:center;overflow:auto}
+#show{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:1.6vh;padding:2vh 3vw;text-align:center;overflow:auto}#show>:first-child{margin-top:auto}#show>:last-child{margin-bottom:auto}
 /* ❌ 錯題分析（2026-10-15 D 第 9 件，第三批 四-3、四-4、D18 A）：一步一步（① 想一想 ➜ ② 大家選什麼 ➜ ③ 錯在哪裡 ➜ ④ 正確答案）、字放大到最後一排看得到 */
 #show .sst{display:flex;gap:1vw;flex-wrap:wrap;justify-content:center}
 #show .sst span{border:3px solid #333;border-radius:999px;padding:.3vh 1.2vw;font-size:clamp(18px,min(2.8vh,2.4vw),32px);color:#9A9A9A}
@@ -358,7 +358,7 @@ h3{margin:18px 0 8px;font-size:clamp(22px,1.8vw,32px)}
 #show .so .lb{font-size:.62em;color:#FFB0B0}#show .so div.ok .lb{color:#9FF0B8}
 #show .so .ob{font-size:.8em;padding:.4vh 1vw;margin-right:.6vw}
 #show .sans{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.4vh 1.6vw;transition:transform .35s,filter .35s}
-#show .sans span{display:flex;flex-direction:column;align-items:center}
+#show .sans span{display:flex;flex-direction:column;align-items:center}#show .sans span.ct{margin-left:-1.6vw}
 #show .sans b{font-size:clamp(44px,min(9vh,7vw),110px);line-height:1.1;color:#E8FFF0}
 #show .sans i{font-style:normal;font-size:clamp(22px,min(3.8vh,3.2vw),46px);color:#FFE07A;min-height:1.2em}
 #show .sans.big{transform:scale(1.12);filter:brightness(1.5) drop-shadow(0 0 22px rgba(120,255,170,.9))}
@@ -369,7 +369,7 @@ h3{margin:18px 0 8px;font-size:clamp(22px,1.8vw,32px)}
 #show .sq{font-size:clamp(28px,min(6.4vh,5vw),80px);font-weight:700;line-height:1.3}
 #show .so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vh 1.6vw;width:min(1400px,94vw)}
 #show .so div{background:#121212;border:3px solid #333;border-radius:22px;padding:1.2vh 1.6vw;font-size:clamp(24px,min(4.6vh,3.8vw),56px);font-weight:700;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6vh 1vw}
-#show .so .pb{flex:1 1 100%}#show .so.cp div{font-size:clamp(20px,min(3vh,2.6vw),36px);padding:.6vh 1.2vw}#show .so.cp .pb{display:none}
+#show .so .pb{flex:1 1 100%}#show .so.cp div{font-size:clamp(20px,min(3vh,2.6vw),36px);padding:.6vh 1.2vw}#show .so.cp .pb{display:none}#show .so.c3 div{font-size:clamp(23px,min(3.7vh,3.2vw),46px);padding:.5vh 1.4vw;gap:.3vh 1vw}#show .so.c3 .pb{height:clamp(12px,1.7vh,20px)}
 #show .so div.ok{border-color:var(--ok);background:#0F3323}#show .so div.mis{border-color:var(--no)}
 #show .so .pc{font-size:.7em;color:var(--gold)}
 #show .sw{font-size:clamp(22px,min(3.6vh,3vw),44px);color:#CFE3F5;max-width:1500px}
@@ -650,12 +650,12 @@ em.ok{background:#0F3A20;border-color:#3BD16F;color:#C8FFD9}em.no{background:#3A
 .dwr.play .dwrr{opacity:.15}.dwr.play .dwrr .t i{width:0!important}.dwr.play .dwrr.show{opacity:1}.dwr.play .dwrr.show .t i{width:var(--w,100%)!important}
 .dwr .dwrr.spk{transform:scale(1.04);box-shadow:0 0 0 3px #FFE07A,0 0 22px rgba(255,224,122,.55)}.dwr .dwrr.spk .ww b,.dwr .dwrr.spk .ww i{transform:scale(1.15);text-shadow:0 0 14px rgba(255,236,150,.9)}.dwr .ww b,.dwr .ww i{display:inline-block;transition:transform .25s}
 #show .spic{display:flex;justify-content:center;align-items:center;gap:16px;margin:6px 0}#show .spic img{height:clamp(110px,18vh,220px);border-radius:16px;border:5px solid var(--ok);box-shadow:0 0 22px rgba(46,158,91,.55);animation:spicIn .7s cubic-bezier(.2,1.6,.4,1)}#show .spic .pe{font-size:clamp(80px,13vh,160px);animation:spicIn .7s cubic-bezier(.2,1.6,.4,1)}@keyframes spicIn{from{transform:scale(.3) rotate(-12deg);opacity:0}}
-#show .sdif{display:flex;flex-direction:column;gap:10px;align-items:center;margin:8px auto;max-width:96%}#show .sdif .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:clamp(26px,3.2vw,48px)}
+#show .sdif{display:flex;flex-direction:column;gap:.8vh;align-items:center;margin:0 auto;max-width:96%}#show .sdif .row{display:flex;flex-wrap:wrap;gap:4px .42em;align-items:center;justify-content:center;font-size:clamp(26px,min(3.2vw,4.8vh),48px)}
 #show .sdif .lab{font-size:.6em;font-weight:700;padding:2px 10px;border-radius:10px}#show .sdif .bad .lab{background:#5A1010;color:#FFB4B4}#show .sdif .ok .lab{background:#0F3323;color:#9FF0B5}
-#show .sdif .w{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}#show .sdif .w i{font-style:normal;font-size:.55em;color:#CFE6FF;min-height:1.1em}
+#show .sdif .w{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}#show .sdif .w b{line-height:1.28}#show .sdif .w i:empty{display:none}#show .sdif .w i{font-style:normal;font-size:.55em;color:#CFE6FF;min-height:1.1em}
 #show .sdif .w.x b{color:#FF8A8A;text-decoration:line-through;animation:sdx 1s .6s 2}#show .sdif .w.k b{color:#7BF0A8;animation:sdk 1.2s 1.4s 2}#show .sdif .w.k{border-bottom:4px solid #7BF0A8}
 @keyframes sdx{50%{transform:scale(1.18)}}@keyframes sdk{50%{transform:scale(1.22);text-shadow:0 0 18px #7BF0A8}}
-#show .skey{font-size:clamp(24px,2.8vw,40px);font-weight:700;color:#FFE07A;background:rgba(255,224,122,.1);border:3px solid rgba(255,224,122,.5);border-radius:16px;padding:6px 18px;animation:spicIn .6s 2s both}
+#show .skey{font-size:clamp(24px,min(2.8vw,4vh),40px);font-weight:700;color:#FFE07A;background:rgba(255,224,122,.1);border:3px solid rgba(255,224,122,.5);border-radius:16px;padding:6px 18px;animation:spicIn .6s 2s both}
 #show .soi{height:1.6em;vertical-align:middle;border-radius:8px;margin-right:6px}
 @media (prefers-reduced-motion:reduce){.dwr .dwrr,#show .spic img,#show .spic .pe,#show .sdif .w b,#show .skey{animation:none;transition:none}}
 .ptg{display:block;margin-top:4px;padding:2px 8px;border-radius:10px;background:#5A3A00;border:2px solid #FFB300;color:#FFE58A;font-size:max(17px,.6em);font-weight:700;white-space:nowrap}
@@ -713,6 +713,7 @@ ${GROWM.CSS}
 ${CERCSS}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.wq{grid-template-columns:2em 1fr}.wq .r{grid-column:2}}
 ${require('./_tdream.js').CSS}
+${require('./_zone.js').CSS}
 </style></head><body>
 <div id="login"><h1>老師看板</h1><div class="note">🔑 輸入老師密碼</div>
  <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" aria-label="密碼">
@@ -732,7 +733,7 @@ ${require('./_tdream.js').CSS}
   <select id="fs" aria-label="什麼時候做的"><option value="">上課＋課後</option><option value="in">🕘 上課 時間</option><option value="out">🌙 課後 時間</option></select>
  </div>
  <div class="tiles" id="tiles"></div>
- <div class="tabs" id="tabs"><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="n">🎄 聖誕創意卡</button><button data-t="q">🎤 口說</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="j">💼 職業 成績</button><button data-t="d">🌟 我 的 夢想</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
+ <div class="tabs" id="tabs"><button data-t="u" class="ztab">📊 成績專區</button><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="n">🎄 聖誕創意卡</button><button data-t="q">🎤 口說</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="j">💼 職業 成績</button><button data-t="d">🌟 我 的 夢想</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
  <div class="pane" id="pane"></div>
 </div>
 <div id="modal"><div id="mbox"></div></div>
@@ -837,8 +838,8 @@ function draw(){
   /* 分頁上面的紅色數字：🔔 要關心 ＝ 🔴 幾個人（9 甲） */
   var red=ps.filter(function(p){return light(rowOf(p,{}))===0});$('#kbdg').hidden=!red.length;$('#kbdg').textContent=red.length;RED=red.map(function(p){return p.id}).sort();
   var h='';
-  document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z'||TAB==='j'||TAB==='d'||TAB==='n'||TAB==='q');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
-  if(TAB==='s')h=paneS();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneXC();else if(TAB==='j')h=paneJ();else if(TAB==='d')h=paneDR();else if(TAB==='n')h=paneXM();else if(TAB==='q')h=paneSN();else h=paneK(ps,S);
+  document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z'||TAB==='j'||TAB==='d'||TAB==='n'||TAB==='q'||TAB==='u');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
+  if(TAB==='s')h=paneS();else if(TAB==='u')h=paneZN();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneXC();else if(TAB==='j')h=paneJ();else if(TAB==='d')h=paneDR();else if(TAB==='n')h=paneXM();else if(TAB==='q')h=paneSN();else h=paneK(ps,S);
   $('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();
 }
 /* 2026-12-24 第一百四十六次（老師：老師看板 創建「聖誕卡片」專區）：畫面 ＝ xmas/teacher.html（同一個網站；姓名只從這一頁的 nm() 拿，不外傳）*/
@@ -1095,7 +1096,10 @@ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.clo
   var o=qOf(b.getAttribute('data-q'));if(!o)return;var qq=o.q,w=b.getAttribute('data-snd');SAYN++;
   if(w==='al')lsn(qq);else if(w==='q')sPlay(sQ(qq));else{var oi=+w.slice(1);if(qq.k==='read')play(qq.ao&&qq.ao[oi],qq.o[oi]);else sPlay(sOf(qq,qq.o[oi],oi,sG(b.getAttribute('data-q'))))}},true);
 /* 正確答案：每一個英文字正下方是中文（第三批 四-3 (3)） */
-function ansHTML(q){if(!q.ae)return '';return '<div class="sans" id="sans">'+q.ag.map(function(x){return '<span><b>'+esc(x[0])+'</b><i>'+(x[1]?esc(x[1]):'&nbsp;')+'</i></span>'}).join('')+'</div>'+(q.az?'<div class="saz">'+esc(q.az)+'</div>':'')}
+/* 2026-12-27：縮寫（He＋’s）緊接前面的字、句點和問號緊接最後一個字（老師的永久規則）。對著整句 q.ae 找每一個字的位置；找不到就照原來的樣子 */
+function agTok(q){var cq=function(t){return String(t||'').replace(/['‘]/g,'’')},A=cq(q.ae),AL=A.toLowerCase(),at=0,L=[],i,k;for(i=0;i<q.ag.length;i++){var w=cq(q.ag[i][0]);k=w?AL.indexOf(w.toLowerCase(),at):-1;if(k<0)return q.ag.map(function(x){return {t:x[0],z:x[1],ct:0}});L.push({t:w,z:q.ag[i][1],a:k,b:k+w.length});at=k+w.length}
+  L.forEach(function(x,j){x.ct=j&&L[j-1].b===x.a&&/^’|^n’t|^[.,?!。，？！]+$/.test(x.t)?1:0;var e=x.b,end=j<L.length-1?L[j+1].a:A.length;while(e<end&&/[.,?!。，？！]/.test(A.charAt(e)))e++;x.t=A.slice(x.a,e)});return L}
+function ansHTML(q){if(!q.ae)return '';return '<div class="sans" id="sans">'+agTok(q).map(function(x){return '<span'+(x.ct?' class="ct"':'')+'><b>'+esc(x.t)+'</b><i>'+(x.z?esc(x.z):'&nbsp;')+'</i></span>'}).join('')+'</div>'+(q.az?'<div class="saz">'+esc(q.az)+'</div>':'')}
 /* 唸 3 次：每唸一次，英文放大＋變亮一次（第三批 四-3 (2)） */
 var SAYN=0;
 /* 2026-11-01 第三十八次 第 11-(9) 點：投影 的 錯題 分析 唸 3 次 ＝ 唸到 哪 一個 字，那個 字 稍微 放大、稍微 發亮（不閃；照 語音檔 播到 哪，沒有 語音檔 ＝ 照 字數 估）*/
@@ -1357,7 +1361,7 @@ function qDetail(k){
   var S=stats(k),x=S.x,mis=S.mis,o=qOf(k),q=o.q;
   var h='<button class="x" id="mx">✕ 關閉</button><h3 style="font-size:clamp(26px,2.4vw,42px)">'+(isLsn(q)?'':sbQ(q,k)+' ')+esc(qText(q))+'</h3>'+
     (isLsn(q)?'<button data-snd="al" data-q="'+k+'" class="lsb">🔊 再聽一次</button>':'')+
-    '<div class="note">'+esc(o.set.name)+'・第 '+(x.i+1)+' 題・'+kn(q)+'・'+x.n+' 人次作答'+(q.k==='g'?'（只算第一次作答）':'')+'</div>';
+    '<div class="note">'+esc(o.set.name)+'・第 '+(x.i+1)+' 題・'+(kn(q)&&kn(q)!==o.set.name?kn(q)+'・':'')+x.n+' 人次作答'+(q.k==='g'?'（只算第一次作答）':'')+'</div>';
   h+=q.o.map(function(t,i){var c=x.p[i]||0,pc=Math.round(c/x.n*100);return '<div class="opt'+(i===0?' ok':i===mis?' mis':'')+'"><span>'+(i===0?'✅':i===mis?'❌':'　')+'</span><span>'+
     (q.k==='read'?'<button data-snd="o'+i+'" data-q="'+k+'" class="ob">🔊</button> ':sbO(q,k,i)+' ')+esc(t)+'</span><span>'+pc+'%（'+c+'）</span>'+
     '<span class="t" style="grid-column:2/4"><i style="width:'+pc+'%"></i></span>'+(i===mis?'<span class="w" style="color:var(--no)">👥 最多人選的錯答案</span>':'')+'</div>'}).join('');
@@ -1377,7 +1381,7 @@ function show(k,st){
   var h='<div class="sst">'+STN.map(function(t,i){return '<span class="'+(i===st?'on':i<st?'dn':'')+'">'+(i+1)+' '+t+'</span>'}).join('')+'</div>';
   h+='<div class="sq">'+(isLsn(q)?'':sbQ(q,k)+' ')+esc(qText(q))+'</div>';
   if(isLsn(q))h+='<div class="sl"><button data-snd="al" data-q="'+k+'">🔊 再聽一次</button>'+(st>=3&&q.say?'<span class="shw">'+esc(q.say)+'</span>':'')+'</div>';
-  h+='<div class="so'+(st>=3?' cp':'')+'">'+ord.map(function(i,n){var pc=Math.round((x.p[i]||0)/x.n*100),c=st>=3?(i===0?'ok go':'dim'):st===2&&i===mis&&nmis?'mis go':'';
+  h+='<div class="so'+(st>=3?' cp':st===2?' c3':'')+'">'+ord.map(function(i,n){var pc=Math.round((x.p[i]||0)/x.n*100),c=st>=3?(i===0?'ok go':'dim'):st===2&&i===mis&&nmis?'mis go':'';
     return '<div class="'+c+'"><span>'+(q.k==='read'?'<button data-snd="o'+i+'" data-q="'+k+'" class="ob">🔊</button>':sbO(q,k,i))+'①②③④'.charAt(n)+' '+(q.k==='read'&&st<3?'':esc(q.o[i]))+'</span>'+
       (st>=1?'<span class="pb"><i data-w="'+pc+'"></i></span><span class="pc">'+pc+'% 的人選這個</span>':'')+
       (st===2&&i===mis&&nmis?'<span class="lb">👥 最多人選的錯答案</span>':'')+(st>=3&&i===0?'<span class="lb">✅ 正確答案</span>':'')+'</div>'}).join('')+'</div>';
@@ -1399,7 +1403,7 @@ function difTok(t){return String(t||'').match(/[A-Za-z][A-Za-z’']*|[0-9]+/g)||
 function difHTML(q,mis){var a=difTok(q.o[mis]),b=difTok(q.o[0]);if(!a.length||!b.length)return '';var lc=function(x){return x.toLowerCase().replace(/’/g,"'")},A=a.map(lc),B=b.map(lc),n=A.length,m=B.length,L=[],i,j;
   for(i=0;i<=n;i++){L.push([]);for(j=0;j<=m;j++)L[i][j]=0}for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
   var sa={},sb={};i=0;j=0;while(i<n&&j<m){if(A[i]===B[j]){sa[i]=sb[j]=1;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
-  var Z={};(q.ag||[]).forEach(function(x){Z[lc(x[0])]=x[1]});var keys=[];
+  var Z={};(q.ag||[]).forEach(function(x){Z[lc(x[0])]=x[1]});b.forEach(function(w){var k=lc(w),m=/^([a-z]+?)(n't|'(?:s|m|re|ll|ve|d))$/.exec(k);if(m&&!Z[k]){var z=[Z[m[1]],Z[m[2]]].filter(Boolean);if(z.length)Z[k]=z.join(' ')}});var keys=[];
   var row=function(T,S,cl,lab){return '<div class="row '+cl+'"><span class="lab">'+lab+'</span>'+T.map(function(w,k){var on=!S[k];if(on&&cl==='ok'&&Z[lc(w)])keys.push(w);return '<span class="w'+(on?(cl==='ok'?' k':' x'):'')+'"><b>'+esc(w)+'</b><i>'+(cl==='ok'&&Z[lc(w)]?esc(Z[lc(w)]):'')+'</i></span>'}).join('')+'</div>'};
   var h='<div class="sdif">'+row(a,sa,'bad','👥 最多人選 ❌')+row(b,sb,'ok','✅ 正確')+'</div>';
   if(keys.length)h+='<div class="skey">🎯 難點：'+(isLsn(q)?'聽到':'看到')+' '+keys.slice(0,3).map(function(w){return '<b>'+esc(w)+'</b>（'+esc(Z[lc(w)])+'）'}).join('、')+(isLsn(q)?' 就 是 這一個！':' 才 對！')+'</div>';
@@ -2300,6 +2304,8 @@ function paneXC(){if(XQ.k==='rdc')return paneRD();var g=XQ.g||F.g||3,k=XQ.k,t=XQ
 /* 2026-12-15 第一百一十九次 G：〔💼 職業 成績〕English-Jobs-New 的 作答 情形（老師 加問 2）。三、四年級 都 能 練；
    紀錄 ＝ g年級gm_job-遊戲（7 種）、g年級l_job-s站（🎧 聽完 字卡）、g年級v_job（👀 看 字卡 秒數）。只 讀，不 改 任何 分數。 */
 ${require('./_tdream.js').JS}
+/* 2026-12-27 第一百五十次（老師訊息 69 D）：〔📊 成績專區〕（程式 ＝ score/_zone_rt.js、樣式 ＝ score/_zone.js）。只讀，不改任何分數。 */
+${require('./_zone.js').JS}
 var JG=[['memory','🃏 記憶翻牌'],['mole','🔨 打地鼠'],['lava','🌋 火山大逃亡'],['dark','🔦 黑夜搜查'],['beat','🥁 拍數節奏'],['detect','🕵️ 職業神探'],['magnet','🧲 興趣磁鐵']],JQ={g:0,p:'w',k:''};
 /* 2026-12-18 第一百二十八次：職業 單字 網站 新 的 兩 樣（第一百二十四次 做 的）也 放 進 這 張 表。
    ⚡ 圖鑑 挑戰 ＝ g?gm_job-qz1～qz5（一站 7 題）、🌟 代表 人物 閱讀 測驗 ＝ g?gm_job-h-人物（5 題）。一格 ＝ 做了 幾 站／幾 位＋最高 正確率；點 一格 ＝ 每 一站／每 一位 的 細節。只 讀，不 改 分數。 */
