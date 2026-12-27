@@ -24,7 +24,7 @@
     { k: 'aa', t: 'aa', sp: ['o'], au: 's_aa', ex: ['b.o.d', 'b-aa-d', 'bod'], cue: '', cf: ['uh', 'ae', 'ar'] },
     { k: 'ar', t: 'ar', sp: ['ar'], au: 's_ar', ex: ['b.ar.d', 'b-ar-d', 'bard'], cue: '', cf: ['or', 'er', 'aa'] },
     { k: 'ii', t: 'ii', sp: ['i_e'], au: 's_ii', ex: ['b.i!=ii.d.e~', 'b-ii-d', 'bide'], cue: '', cf: ['ih', 'ai', 'oy'] },
-    { k: 'oy', t: 'oy', sp: ['oi', 'oy'], au: 's_oy', ex: ['b.oy=oy', 'b-oy', 'boy'], cue: '', cf: ['ii', 'oa', 'or'] },
+    { k: 'oy', t: 'oy', sp: ['oi', 'oy'], au: 's_oy', ex: ['b.oy=oy', 'b-oy', 'boy'], cue: '', cf: ['ii', 'oa', 'or', 'ao'] },
     { k: 'or', t: 'or', sp: ['or'], au: 's_or', ex: ['f.or.k', 'cx_fork', 'fork'], cue: '', cf: ['ar', 'er', 'aa'] },
     { k: 'ear', t: 'ear', sp: ['ear'], au: 's_ear', ex: ['h.ear=ear', 'w_c62_hear', 'hear'], cue: '', cf: ['air', 'er', 'ee'] },
     { k: 'air', t: 'air', sp: ['air'], au: 's_air', ex: ['h.air=air', 'w_c62_hair', 'hair'], cue: '', cf: ['ear', 'ar', 'eh'] }];
@@ -60,14 +60,16 @@
     { n: '一 組合 母音', ic: '🔴', items: ['ih', 'ee', 'yu'], g: 'shoot', goal: '聽 一ㄜ、一、一ㄨ ➜ 打中 對 的 拼法', why: 'i（一ㄜ）和 ee（一）分 得 清楚 ＝ ship／sheep 不 會 唸 錯' },
     { n: 'ㄨ 組合 母音', ic: '🔴', items: ['uu', 'oo'], g: 'pick', goal: '看 oo ➜ 分 得 出 長 ㄨ（boot）、短 ㄨㄜ（book）', why: '同 一個 oo 有 兩種 聲音 ＝ 看到 字 會 想 兩種 唸法' },
     { n: 'ㄜ 組合 母音', ic: '🔴', items: ['uh', 'oa', 'er'], g: 'catch', goal: '聽 ㄜ、ㄜㄨ、ㄜㄦ', why: 'ㄜㄨ 有 o_e、oa、ow 三種 拼法 ＝ 聽寫 會 想 到 全部' },
-    { n: 'ㄚ 組合 母音', ic: '🔴', items: ['aa', 'ar'], g: 'shoot', goal: '聽 ㄚ、ㄚㄦ ➜ 打中 o、ar', why: 'hot 的 o ＝ ㄚ（不是 ㄛ）＝ 唸 得 跟 美國人 一樣' },
-    { n: 'ㄞ、ㄛ一、ㄦ 其他 母音', ic: '🔴', items: ['ii', 'oy', 'or', 'ear', 'air'], g: 'pick', goal: '看 i_e、oi、or、ear、air ➜ 選 對 的 聲音', why: '44 音 的 母音 全部 學完 ＝ 看 到 任何 母音 組合 都 唸 得 出來' },
-    { n: '子音 ① 嘴唇', ic: '🔵', items: ['b', 'p', 'm', 'f', 'v'], g: 'shoot', goal: '聽 ㄅ ㄆ ㄇ ㄈ v ➜ 打中 對 的 字母', why: 'b／p、f／v 分 得 出來 ＝ 聽寫 不 會 寫 錯' },
-    { n: '子音 ② 舌尖', ic: '🔵', items: ['d', 't', 'n', 'l'], g: 'pick', goal: '看 d t n l ➜ 選 對 的 聲音', why: 'd／t、n／l 分 得 出來 ＝ 唸 得 清楚' },
-    { n: '子音 ③ 舌根', ic: '🔵', items: ['g', 'k', 'h', 'ng'], g: 'catch', goal: '聽 ㄍ ㄎ ㄏ ㄥ（ㄎ 有 c、k、ck）', why: 'ㄎ 有 c、k、ck 三種 拼法 ＝ 拼字 會 選 對' },
-    { n: '子音 ④ 嘶嘶 聲', ic: '🔵', items: ['s', 'z', 'th', 'dh'], g: 'pick', goal: '看 s z th ➜ 選 對 的 聲音（th 有 兩種）', why: 'th 不是 ㄙ ＝ thin／sin 不 會 唸 錯' },
-    { n: '子音 ⑤ 嘟嘴', ic: '🔵', items: ['j', 'ch', 'sh', 'zh'], g: 'shoot', goal: '聽 ㄓ ㄔ ㄕ ➜ 打中 對 的 字母', why: 'ch／sh 分 得 出來 ＝ chip／ship 不 會 唸 錯' },
-    { n: '子音 ⑥ 滑音', ic: '🔵', items: ['r', 'y', 'w'], g: 'pick', goal: '看 r y w ➜ 選 對 的 聲音', why: 'r 不是 ㄌ ＝ red／led 分 得 出來' }];
+    /* 2026-12-27 第一百五十次（老師訊息 112）：6 ＝ ㄛ 組合 [ㄛ][ㄛ一][ㄛㄦ]、7 ＝ ㄚ 組合 [ㄚ][ㄚㄦ][ㄞ]、8 ＝ ㄦ 組合 5 個；子音 往 後 移。id ＝ 遊戲 代號 sd<id>（換 了 位置 也 不 變，舊 成績 對 得 上）*/
+    { id: 6, n: 'ㄛ 組合 母音', ic: '🔴', items: ['ao', 'oy', 'or'], g: 'pick', goal: '看 all、oi、or ➜ 選 對 的 聲音', why: 'ball、boy、fork 的 母音 開頭 都 是 ㄛ ＝ 一起 學 分 得 出來' },
+    { id: 5, n: 'ㄚ 組合 母音', ic: '🔴', items: ['aa', 'ar', 'ii'], g: 'shoot', goal: '聽 ㄚ、ㄚㄦ、ㄞ ➜ 打中 o、ar、i_e', why: 'hot 的 o ＝ ㄚ（不是 ㄛ）＝ 唸 得 跟 美國人 一樣' },
+    { id: 15, n: 'ㄦ 組合 母音', ic: '🔴', items: ['ar', 'or', 'er', 'air', 'ear'], g: 'catch', goal: '聽 ㄚㄦ、ㄛㄦ、ㄜㄦ、ㄝㄦ、一ㄦ', why: '看到 母音＋r ➜ 兩個 一起 唸 ＝ 44 音 的 母音 全部 學完' },
+    { id: 7, n: '子音 ① 嘴唇', ic: '🔵', items: ['b', 'p', 'm', 'f', 'v'], g: 'shoot', goal: '聽 ㄅ ㄆ ㄇ ㄈ v ➜ 打中 對 的 字母', why: 'b／p、f／v 分 得 出來 ＝ 聽寫 不 會 寫 錯' },
+    { id: 8, n: '子音 ② 舌尖', ic: '🔵', items: ['d', 't', 'n', 'l'], g: 'pick', goal: '看 d t n l ➜ 選 對 的 聲音', why: 'd／t、n／l 分 得 出來 ＝ 唸 得 清楚' },
+    { id: 9, n: '子音 ③ 舌根', ic: '🔵', items: ['g', 'k', 'h', 'ng'], g: 'catch', goal: '聽 ㄍ ㄎ ㄏ ㄥ（ㄎ 有 c、k、ck）', why: 'ㄎ 有 c、k、ck 三種 拼法 ＝ 拼字 會 選 對' },
+    { id: 10, n: '子音 ④ 嘶嘶 聲', ic: '🔵', items: ['s', 'z', 'th', 'dh'], g: 'pick', goal: '看 s z th ➜ 選 對 的 聲音（th 有 兩種）', why: 'th 不是 ㄙ ＝ thin／sin 不 會 唸 錯' },
+    { id: 11, n: '子音 ⑤ 嘟嘴', ic: '🔵', items: ['j', 'ch', 'sh', 'zh'], g: 'shoot', goal: '聽 ㄓ ㄔ ㄕ ➜ 打中 對 的 字母', why: 'ch／sh 分 得 出來 ＝ chip／ship 不 會 唸 錯' },
+    { id: 12, n: '子音 ⑥ 滑音', ic: '🔵', items: ['r', 'y', 'w'], g: 'pick', goal: '看 r y w ➜ 選 對 的 聲音', why: 'r 不是 ㄌ ＝ red／led 分 得 出來' }];
   var GN = { sort: ['🔀', '母音 子音 分類 閘門', '一個 聲音 方塊 飛 進來 🔊 ➜ 用 手指 <b>拖</b> 進 🔴 母音 門 或 🔵 子音 門'], catch: ['🧺', '拼法 接接樂', '聽 🔊 ➜ 字母 塊 從 天上 掉 下來 ➜ 左右 <b>拖</b> 籃子，<b>接住 每 一個</b> 對 的 拼法、躲開 錯 的'],
     shoot: ['🎯', '聽音 射擊', '聽 🔊 ➜ 字母 靶 在 畫面 上 飛 來 飛 去 ➜ <b>打中</b> 對 的 那 一個'], pick: ['🔊', '看字 選聲', '看 字母 ➜ 點 三顆 聲音 球 聽聽看 ➜ 把 字母 <b>拖</b> 進 聲音 一樣 的 那 一顆'] };
   /* 2026-11-19 第六十三次 老師 2：🃏 聽音 卡牌 6 關（每 關 7～8 個 音）＝ 先〔基礎〕聽 ➜ 選「注音／KK＋字母」卡，再〔進階〕聽 同樣 的 音 ➜ 選「只有 字母」卡（老師 截圖）。
@@ -78,12 +80,16 @@
   var V1 = ['ae', 'eh', 'ih', 'aa', 'uh'], V2 = ['ai', 'ee', 'yu', 'ou'], V3 = ['uu', 'oo', 'oa', 'er', 'ar'], V4 = ['ii', 'oy', 'or', 'ear', 'air'];
   var GS = [
     { id: 'v1', n: '母音 ①：CVC 短 母音', items: V1, g: 'card' },
-    { id: 'v2', n: '母音 ②：ㄝ一、一、一ㄨ、ㄠ', items: V2, g: 'bow' },
-    { id: 'vr1', n: '🔁 複習：母音 ①＋②', items: V1.concat(V2), g: 'run', rev: 1 },
-    { id: 'v3', n: '母音 ③：ㄨ、ㄨㄜ、ㄜㄨ、ㄜㄦ、ㄚㄦ', items: V3, g: 'beat' },
-    { id: 'v4', n: '母音 ④：ㄞ、ㄛ一、ㄛㄦ、一ㄦ、ㄝㄦ', items: V4, g: 'orb' },
-    { id: 'vr2', n: '🔁 複習：母音 ③＋④', items: V3.concat(V4), g: 'orbit', rev: 1 },
-    { id: 'va', n: '🏆 母音 總複習（全部 19 個）', items: V1.concat(V2, V3, V4), g: 'jump', rev: 2 },
+    /* 2026-12-27 第一百五十次（老師訊息 112）：第 2 關 ㄝ ㄝ一 ㄝㄚ ㄝㄠ、第 3 關 一 一ㄜ 一ㄨ、第 4 關 第 1～3 關 統整 複習、第 8 關 ㄚㄦ ㄛㄦ ㄜㄦ ㄝㄦ 一ㄦ。
+       第 5、6、7、9 關 老師 沒 說 ➜ 照 第六十六次 給 老師 看 過 的 新 路線（GS2）：ㄨ＋ㄜ 組、ㄛ＋ㄚ 組、🔁、🏆。第 6、8 關 的 玩法 ＝ 下半部 已經 有 的 聽音 射擊、拼法 接接樂（新 遊戲 要 先 給 老師 看）*/
+    { id: 'w2', n: '母音 ②：ㄝ、ㄝ一、ㄝㄚ、ㄝㄠ', items: ['eh', 'ai', 'ae', 'ou'], g: 'bow' },
+    { id: 'w3', n: '母音 ③：一、一ㄜ、一ㄨ', items: ['ee', 'ih', 'yu'], g: 'orb' },
+    { id: 'wr1', n: '🔁 第 1 到 第 3 關：母音 字母 統整 綜合 複習', items: ['ae', 'eh', 'ih', 'aa', 'uh', 'ai', 'ou', 'ee', 'yu'], g: 'run', rev: 1 },
+    { id: 'w4', n: '母音 ④：ㄨ、ㄨㄜ、ㄜ、ㄜㄨ', items: ['uu', 'oo', 'uh', 'oa'], g: 'beat' },
+    { id: 'w5', n: '母音 ⑤：ㄛ、ㄛ一、ㄚ、ㄞ', items: ['ao', 'oy', 'aa', 'ii'], g: 'fly' },
+    { id: 'wr2', n: '🔁 第 5 到 第 6 關：母音 字母 統整 綜合 複習', items: ['uu', 'oo', 'uh', 'oa', 'ao', 'oy', 'aa', 'ii'], g: 'orbit', rev: 1 },
+    { id: 'w6', n: '母音 ⑥：ㄚㄦ、ㄛㄦ、ㄜㄦ、ㄝㄦ、一ㄦ', items: ['ar', 'or', 'er', 'air', 'ear'], g: 'drop' },
+    { id: 'wa', n: '🏆 母音 總複習（全部 20 個）', items: ['ae', 'eh', 'ih', 'aa', 'uh', 'ai', 'ou', 'ee', 'yu', 'uu', 'oo', 'oa', 'ao', 'oy', 'ii', 'ar', 'or', 'er', 'air', 'ear'], g: 'jump', rev: 2 },
     { id: '3', n: '子音 ①：嘴唇、舌尖', items: ['b', 'p', 'm', 'f', 'v', 'd', 't', 'n'], g: 'card' },
     { id: '4', n: '子音 ②：舌尖、舌根、嘶嘶 聲', items: ['l', 'g', 'k', 'h', 'ng', 's', 'z', 'th'], g: 'card' },
     { id: '5', n: '子音 ③：有聲 th、嘟嘴、滑音', items: ['dh', 'j', 'ch', 'sh', 'zh', 'r', 'y', 'w'], g: 'card' }];
@@ -91,7 +97,7 @@
      母音 照 老師 Q5 #1～#3 的 注音 分組：CVC ➜ ㄝ 組 ➜ 一 組 ➜ 🔁 ➜ ㄨ＋ㄜ 組 ➜ ㄚ＋ㄛ 組 ➜ 🔁 ➜ 母音＋ㄦ ➜ 🏆
      子音 照 第六十四次 計畫 第七節：嘴唇 ➜ 舌尖 ➜ 🔁 ➜ 舌根 ➜ 嘶嘶 ➜ 🔁 ➜ 嘟嘴 ➜ 滑音 ➜ 🔁 ➜ 🏆（一次 4～5 個）
      g:'soon' ＝ 那 一關 的「全新 遊戲」還在 做（不 拿 別 關 的 遊戲 充數）*/
-  var W1 = ['ae', 'eh', 'ih', 'aa', 'uh'], W2 = ['eh', 'ai', 'ae', 'ou'], W3 = ['ee', 'ih', 'yu'], W4 = ['uu', 'oo', 'uh', 'oa'], W5 = ['aa', 'ii', 'oy'], W6 = ['ar', 'or', 'er', 'air', 'ear'];
+  var W1 = ['ae', 'eh', 'ih', 'aa', 'uh'], W2 = ['eh', 'ai', 'ae', 'ou'], W3 = ['ee', 'ih', 'yu'], W4 = ['uu', 'oo', 'uh', 'oa'], W5 = ['ao', 'oy', 'aa', 'ii'], W6 = ['ar', 'or', 'er', 'air', 'ear'];
   var K1 = ['b', 'p', 'm', 'f', 'v'], K2 = ['d', 't', 'n', 'l'], K3 = ['g', 'k', 'h', 'ng'], K4 = ['s', 'z', 'th', 'dh'], K5 = ['j', 'ch', 'sh', 'zh'], K6 = ['r', 'y', 'w'];
   var U = function (a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; };
   var GS2 = [
@@ -100,9 +106,9 @@
     { id: 'w3', n: '母音 ③：一 組（ee ea e_e 一、i 一ㄜ、u_e 一ㄨ）', items: W3, g: 'orb' },
     { id: 'wr1', n: '🔁 複習：ㄝ 組＋一 組', items: U(W2.concat(W3)), g: 'run', rev: 1 },
     { id: 'w4', n: '母音 ④：ㄨ 組＋ㄜ 組（oo ㄨ、oo ㄨㄜ、u ㄜ、o_e oa ow ㄜㄨ）', items: W4, g: 'beat' },
-    { id: 'w5', n: '母音 ⑤：ㄚ 組＋ㄛ 組（o ㄚ、i_e ㄞ、oi oy ㄛ一）', items: W5, g: 'soon' },
+    { id: 'w5', n: '母音 ⑤：ㄛ 組＋ㄚ 組（all ong aw au ㄛ、oi oy ㄛ一、o ㄚ、i_e ㄞ）', items: W5, g: 'fly' },
     { id: 'wr2', n: '🔁 複習：ㄨ ㄜ 組＋ㄚ ㄛ 組', items: U(W4.concat(W5)), g: 'orbit', rev: 1 },
-    { id: 'w6', n: '母音 ⑥：母音＋ㄦ（ar ㄚㄦ、or ㄛㄦ、er ir ur ㄜㄦ、air ㄝㄦ、ear 一ㄦ）', items: W6, g: 'soon' },
+    { id: 'w6', n: '母音 ⑥：母音＋ㄦ（ar ㄚㄦ、or ㄛㄦ、er ir ur ㄜㄦ、air ㄝㄦ、ear 一ㄦ）', items: W6, g: 'drop' },
     { id: 'wa', n: '🏆 母音 總複習', items: U(W1.concat(W2, W3, W4, W5, W6)), g: 'jump', rev: 2 },
     { id: 'k1', n: '子音 ①：嘴唇（b p m f v）', items: K1, g: 'soon' },
     { id: 'k2', n: '子音 ②：舌尖（d t n l）', items: K2, g: 'soon' },
@@ -116,8 +122,14 @@
     { id: 'ka', n: '🏆 子音 總複習（24 個）', items: K1.concat(K2, K3, K4, K5, K6), g: 'soon', rev: 2 }];
   if (typeof window !== 'undefined' && window.SND_V2) GS = GS2;
   /* 第六十三次 的 母音 3 關（成績 代號 sc0～sc2）＝ 只 給 老師看板 看 舊 成績 */
-  var GSOLD = [{ id: '0', n: '母音 ①：ㄝ 組、一 組（舊）' }, { id: '1', n: '母音 ②：ㄨ 組、ㄜ 組、ㄚ 組（舊）' }, { id: '2', n: '母音 ③：ㄞ、ㄛ一、ㄦ＋複習（舊）' }];
+  var GSOLD = [{ id: '0', n: '母音 ①：ㄝ 組、一 組（舊）' }, { id: '1', n: '母音 ②：ㄨ 組、ㄜ 組、ㄚ 組（舊）' }, { id: '2', n: '母音 ③：ㄞ、ㄛ一、ㄦ＋複習（舊）' },
+    /* 2026-12-27 換掉 的 6 關（12/27 以前 的 成績、⚔️ 錯題 分析 還 要 看 得到 ➜ items 留著）*/
+    { id: 'v2', n: '母音 ②：ㄝ一、一、一ㄨ、ㄠ（舊）', items: V2, g: 'bow' }, { id: 'vr1', n: '🔁 複習：母音 ①＋②（舊）', items: V1.concat(V2), g: 'run', rev: 1 }, { id: 'v3', n: '母音 ③：ㄨ、ㄨㄜ、ㄜㄨ、ㄜㄦ、ㄚㄦ（舊）', items: V3, g: 'beat' },
+    { id: 'v4', n: '母音 ④：ㄞ、ㄛ一、ㄛㄦ、一ㄦ、ㄝㄦ（舊）', items: V4, g: 'orb' }, { id: 'vr2', n: '🔁 複習：母音 ③＋④（舊）', items: V3.concat(V4), g: 'orbit', rev: 1 }, { id: 'va', n: '🏆 母音 總複習（舊）', items: V1.concat(V2, V3, V4), g: 'jump', rev: 2 }];
   var ALL = V.concat(C), BY = {}; ALL.forEach(function (x, i) { x.i = i; x.v = i < V.length; BY[x.k] = x; });
+  /* 2026-12-27 第一百五十次（老師訊息 112「保留 [ㄛ]」）：第 20 個 母音 ㄛ ➜ 20 母音＋24 子音 ＝ 44 個 聲音。🔒 第幾題 ＝ ALL 的 位置，只 可以 接 在 最 後面（第 43 個）。
+     拼法：all（ball tall）、ong（strong long）＝ a 在 ll 前面、o 在 ng 前面；aw（draw）、au 兩個 字母 同色（老師訊息 92 第 15 點）。跟 aa（ㄚ）不 一起 當 選項：很多 美國人 兩個 唸 一樣 */
+  var AO = { k: 'ao', t: 'ao', sp: ['all', 'ong', 'aw', 'au'], au: 's_ao', ex: ['b.a=ao.ll', 'w_ball', 'ball'], cue: '', lb: 'all 的 a、ong 的 o、aw、au', cf: ['oa', 'or', 'oy'], i: ALL.length, v: true };   /* lb ＝ 一句話 裡 怎麼 說（ll、ng 自己 有 聲音，唸 ㄛ 的 只有 a、o）*/ ALL.push(AO); BY.ao = AO; V.splice(13, 0, AO);
   /* ══ 2026-12-12 第一百一十二次 老師：增加 兩個 子音 專區（不 算進 44 個 聲音，ALL 不變；只 放 BY＋TH）══
      ① 🔗 H 家族：ch（tch）、sh、ph、兩種 th ＝ 子音＋h 變成 一個 新 的 聲音（pair ＝ 拆開 的 兩個 字母，ex2 ＝ 第二個 例字）
      ② 🎭 雙面人：l m n r（有時候 y）＝ 字首、字尾 唸法 不同（sides ＝ 每 一面：w 位置、t 聲音 碼、coda 字尾、au 單獨 的 聲音、ex 例字；pool ＝ 遊戲 用 的 字）*/
@@ -142,8 +154,8 @@
     zi('y', { k: 'Dy', zone: 'd', L: 'y', sides: [{ w: 0, t: 'y', au: 's_y', lab: '子音：短短 滑過去', ex: ['y.e.s', 'y-eh-s', 'yes'] }, { w: 1, t: 'ee', au: 's_ee', lab: '母音：拉長', ex: ['h.a|pp.y', 'bk_happy', 'happy'] }, { w: 1, t: 'ii', au: 's_ii', lab: '母音', ex: ['m.y=ii', 'w_c112_my', 'my'] }],
       pool: [[0, 'y.e.t', 'y-eh-t', 'yet'], [1, 'b.a!=ai|b.y', 'w_baby', 'baby'], [1, 's.u|nn.y', 'cx_sunny', 'sunny'], [1, 'f.u|nn.y', 'cx_funny', 'funny']] })];
   ZD.forEach(function (x) { x.sp = [x.L]; x.cf = []; x.ex = x.sides[0].ex; });
-  TH.push({ n: 'H 家族：ch（tch）、sh、ph、兩種 th', ic: '🔗', items: ZH.map(function (x) { return x.k; }), g: 'shoot', zone: 'h', goal: '子音＋h ➜ 變成 一個 新 的 聲音', why: 'sh 不是 s＋h、ph 唸 f ＝ 看到 字 就 唸 對' });
-  TH.push({ n: '雙面人：l m n r（有時候 y）', ic: '🎭', items: ZD.map(function (x) { return x.k; }), g: 'side', zone: 'd', goal: '字首、字尾 唸法 不一樣', why: 'ball 的 l 唸 ㄛ、car 的 r 唸 ㄦ ＝ 字尾 唸 對 才 像 美國人' });
+  TH.push({ id: 13, n: 'H 家族：ch（tch）、sh、ph、兩種 th', ic: '🔗', items: ZH.map(function (x) { return x.k; }), g: 'shoot', zone: 'h', goal: '子音＋h ➜ 變成 一個 新 的 聲音', why: 'sh 不是 s＋h、ph 唸 f ＝ 看到 字 就 唸 對' });
+  TH.push({ id: 14, n: '雙面人：l m n r（有時候 y）', ic: '🎭', items: ZD.map(function (x) { return x.k; }), g: 'side', zone: 'd', goal: '字首、字尾 唸法 不一樣', why: 'ball 的 l 唸 ㄛ、car 的 r 唸 ㄦ ＝ 字尾 唸 對 才 像 美國人' });
   GN.side = ['🎭', '雙面人 大門', '看 字 裡 發亮 的 字母 ➜ 把 它 <b>拖</b> 進 🟢 字首 門 或 🔴 字尾 門（門 上 的 聲音 可以 先 點 來 聽）'];
   var M = { V: V, C: C, ALL: ALL, BY: BY, TH: TH, GN: GN, GS: GS, GSOLD: GSOLD, ZH: ZH, ZD: ZD };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.SND = M;

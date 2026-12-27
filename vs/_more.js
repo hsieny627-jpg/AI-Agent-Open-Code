@@ -320,20 +320,27 @@ function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 
   const VTN = x => String(x).replace(/(ck|[bdgpkt])$/, (m, c, o, s) => /n$/.test(s.slice(0, o)) && /[gk]/.test(m) ? m : ({ b: 'p', d: 't', g: 'k', ck: 'k' })[m] || m), VTW = (a, b) => a !== b && VTN(a) === VTN(b);
   const SAY = '<div class="vlsn">🔊 🔊</div>', T = {};
   /* ── 🔤 44 音 10 關（phonics/_snd.js GS）✕ 🟢 基礎（注音＋小 KK＋拼法）／🔵 進階（只有 拼法）── */
-  const TSZ = ['th', 's', 'z'], conf = (a, b) => a === b || (TSZ.indexOf(a.k) >= 0 && TSZ.indexOf(b.k) >= 0) || a.sp.some(s => b.sp.indexOf(s) >= 0) || zt(a.t) === zt(b.t);
+  const TSZ = ['th', 's', 'z'], conf = (a, b) => a === b || (TSZ.indexOf(a.k) >= 0 && TSZ.indexOf(b.k) >= 0) || (a.k === 'aa' && b.k === 'ao') || (a.k === 'ao' && b.k === 'aa')/* ㄚ、ㄛ：很多 美國人 唸 一樣 */ || a.sp.some(s => b.sp.indexOf(s) >= 0) || zt(a.t) === zt(b.t);
   const spl = x => x.sp.join('／');
   const face = (x, lv) => '<span class="vaz">' + (lv === 'b' ? '<span class="vazz"><span><b' + ((TT[x.t] || {}).sup ? ' class="hs"' : '') + '>' + (TT[x.t] || { zh: x.t }).zh + ((TT[x.t] || {}).sup ? '<sup>' + TT[x.t].sup + '</sup>' : '') + '</b><small>/' + ((TT[x.t] || {}).kk || x.t) + '/</small></span></span>' : '') + '<b class="vazL">' + esc(spl(x)) + '</b></span>';
-  const G44 = {};
-  S.GS.forEach((g, gi) => ['b', 'a'].forEach(lv => { const L = g.items.map(k => S.BY[k]), qs = [], rounds = Math.ceil(10 / L.length);
+  const G44 = {}, G44OLD = {};
+  /* 2026-12-27 第一百五十次（老師訊息 112：44 音 路線 重排）：先 照 舊 的 10 關 順序 做（亂數 順序 一模一樣 ➜ 留著 的 關、② ～ ⑧ 的 題目 和 選項 一個 字 都 不 會 變，以前 的 成績 看得到 對的 題目）；
+     換掉 的 6 關 ＝ 只 留 在 老師看板 題庫（G44OLD），不 再 當 主題；新 的 8 關（id w…）用 自己 的 亂數，第幾題 ＝ ALL 的 位置 ＋ 100 ✕ 第幾輪 */
+  const GALL = S.GS.concat(S.GSOLD.filter(g => g.items)), GRUN = ['v1', 'v2', 'vr1', 'v3', 'v4', 'vr2', 'va', '3', '4', '5'].map(id => GALL.find(g => g.id === id)).concat(S.GS.filter(g => /^w/.test(g.id)));
+  let seed0 = 0; GRUN.forEach(g => { const NW = /^w/.test(g.id), OLD = S.GS.indexOf(g) < 0, HM = NW ? 100 : 43, gi = S.GS.indexOf(g); if (NW && !seed0) { seed0 = seed; seed = 1227; }
+   const PRE = NW ? S.GS.slice(0, gi).reduce((q, h) => q.concat(h.items), []).filter((k, i, Q0) => Q0.indexOf(k) === i && g.items.indexOf(k) < 0).map(k => S.BY[k]) : [];   /* 這 一關 不 夠 4 個 ➜ 用 前面 關 學過 的 補 */
+   ['b', 'a'].forEach(lv => { const L = g.items.map(k => S.BY[k]), qs = [], rounds = Math.ceil(10 / L.length);
     for (let r = 0; r < rounds; r++) L.forEach(x => { const P = L.filter(y => !conf(x, y)), out = [x], ok = y => out.every(z => !conf(y, z));
       SH(P.filter(y => x.cf.indexOf(y.k) >= 0)).forEach(y => { if (out.length < (lv === 'a' ? 3 : 2) && ok(y)) out.push(y); });
       SH(P).forEach(y => { if (out.length < 4 && ok(y)) out.push(y); });
+      if (NW) SH(PRE).forEach(y => { if (out.length < 4 && ok(y)) out.push(y); });
       if (out.length < 2) { ERR.push('44 音 選項 不夠：' + x.k); return; }
       const o = SH(out.slice(1)); o.splice(r % (o.length + 1), 0, out[0]); o.unshift(o.splice(o.indexOf(out[0]), 1)[0]);   /* 正確 答案 放 第一個（⚔️ 自己 會 洗）*/
       const a = AU(x.au), ex = x.ex && x.ex[1] ? AU(x.ex[1]) : null; if (!a) return;
       qs.push(mk({ t: '<div class="vask">🎧 聽 這個 聲音 ➜ 選 它 的 拼法</div>' + SAY, o: o.map(y => face(y, lv)), ot: o.map(spl), ls: 1, pk: 'az', f: 'p', gl: [{ au: a, t: [[spl(x), zt(x.t)]] }].concat(ex ? [{ au: ex, t: [[x.ex[2], zt(x.t)]] }] : []),
-        az: zt(x.t) + '（/' + ((TT[x.t] || {}).kk || x.t) + '/）的 拼法 ＝ ' + spl(x) + (x.ex ? '，例 ' + x.ex[2] : ''), ae: spl(x), why: zt(x.t) + ' ＝ ' + spl(x), i: S.ALL.indexOf(x) + 43 * r })); });
-    G44['phs' + g.id + lv] = { nm: (lv === 'b' ? '🟢 基礎' : '🔵 進階') + '｜' + g.n, qs }; }));
+        az: zt(x.t) + '（/' + ((TT[x.t] || {}).kk || x.t) + '/）的 拼法 ＝ ' + spl(x) + (x.ex ? '，例 ' + x.ex[2] : ''), ae: spl(x), why: zt(x.t) + ' ＝ ' + spl(x), i: S.ALL.indexOf(x) + HM * r })); });
+    (OLD ? G44OLD : G44)['phs' + g.id + lv] = { nm: (lv === 'b' ? '🟢 基礎' : '🔵 進階') + '｜' + g.n, qs }; }); });
+  seed = seed0 || seed; { const o = {}; S.GS.forEach(g => ['b', 'a'].forEach(lv => { o['phs' + g.id + lv] = G44['phs' + g.id + lv]; delete G44['phs' + g.id + lv]; })); Object.assign(G44, o); }   /* 主題 照 路線 的 順序 排 */
   /* ── 🗺️ 拼音 地圖 8 階段（live/_cr_host.js PMS 的 順序）：聽 ➜ 選 字 ── */
   const has = c => fs.existsSync(path.join(ROOT, 'phonics', 'au', c + '.mp3'));
   const QW = Q.filter(x => has(x.c)), sim = (a, b) => (a.c.split('-')[0] === b.c.split('-')[0]) + (a.vc === b.vc) + (a.c.split('-')[2] === b.c.split('-')[2]) + (a.v === b.v) * .5;
@@ -366,9 +373,9 @@ function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 
       const dd = d.slice(0, 2).concat(pickW(x, 1, QW, y => y.v === x.v && d.indexOf(y) < 0)).slice(0, 3); mn.push(wq(x, dd, '🎧 聽 ➜ 選 字（同 一個 母音 字母 ' + x.v + '，聲音 不 一樣）', 100 + Q.indexOf(x))); });
     STG.phm7 = ['⑦ 🔀 一 個 字母 多 個 聲音：聽 ➜ 選 字', mn];
     /* ① 聲音 和 字母（44 音 全部）＝ 10 關 的 基礎 題 混 在 一起（每 個 音 一次）；⑧ 總複習 ＝ ②～⑦ 各 抽＋課本 單字 */
-    const seen = new Set(); STG.phm1 = ['① 🔤 聲音 和 字母（44 音 全部）：聽 ➜ 選 拼法', [].concat(...S.GS.map(g => G44['phs' + g.id + 'b'].qs)).filter(q => !seen.has(q.gl[0].au[0]) && seen.add(q.gl[0].au[0])).map((q, n) => Object.assign({}, q, { i: n }))];
+    const seen = new Set(); STG.phm1 = ['① 🔤 聲音 和 字母（44 音 全部）：聽 ➜ 選 拼法', [].concat(...GRUN.map(g => (G44['phs' + g.id + 'b'] || G44OLD['phs' + g.id + 'b']).qs)).filter(q => !seen.has(q.gl[0].au[0]) && seen.add(q.gl[0].au[0])).map((q, n) => Object.assign({}, q, { i: n }))];   /* 舊 的 順序 在 前（題號 不 變），ㄛ 接 在 最後 */
     STG.phm8 = ['⑧ 🏆 總複習（②～⑦ 混合＋課本 單字）', null]; }
-  return { G44, STG }; }
+  return { G44, G44OLD, STG }; }
 /* ════ 主題 清單（新 的 放 在 最 前面）════ */
 /* ════ 🐾 四年級 Review 2（第八十一次 老師 第 6 點：「Review 2 25 題 闖關 要 包含 2 人 左右 對戰」）════
  * 題目 ＝ review2/_bank.json（25 題 闖關 的 題庫，第幾題 ＝ 原本 題號）：🖼 看 圖 選 句子、✂️ 縮寫、I ___ a cat. 填空、🎧 聽 句子 選 圖（兩人 同 一句）。🔓 解碼 題 不 放（另 有 拖曳）。 */
@@ -498,11 +505,12 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   /* 第七十次：自然發音 嚴禁 考 意思 ➜ 看字 找圖、課本 單字 找圖 拿掉；換成 老師 准 的 考法 */
   const pl = phonL(), SL = '🎧 聽力（同 一句）';
   { const Z = abcTopics(), SZ = '🔤 字母 的 聲音 A～Z（9 個 遊戲 ✕ 🟢 基礎／🔵 進階）'; [3, 4].forEach(g => Object.keys(Z).forEach(k => add(g, SZ, k, Z[k].nm, Z[k].qs, AZCSS))); }
-  { const P = phStageTopics(), SM = '🗺️ 拼音 地圖 8 階段（只 考 聲音）', S44 = '🔤 44 音 10 關 ✕ 🟢 基礎／🔵 進階（只 考 聲音）';
+  { const P = phStageTopics(), SM = '🗺️ 拼音 地圖 8 階段（只 考 聲音）', S44 = '🔤 44 音 12 關 ✕ 🟢 基礎／🔵 進階（只 考 聲音）';
     const mix = [].concat(...['phm2', 'phm3', 'phm4', 'phm5', 'phm6', 'phm7'].map(k => P.STG[k][1].filter((q, n) => n % 4 === 0))).concat(pl.bk);
     P.STG.phm8[1] = mix.map((q, n) => Object.assign({}, q, { i: n }));   /* 停用的字也算在裡面挑 ＝ 舊的題號不變 */
     { const J = require('../phonics/_qwords.json'), off = q => J[q.i] && J[q.i].off; ['phm2', 'phm3', 'phm4', 'phm5'].forEach(k => { const L = P.STG[k][1]; P.STG[k][1] = Object.assign(L.filter(q => !off(q)), { offq: L.filter(off) }); }); }   /* 2026-12-25 第一百五十次：唸法不對的字（won）不再出題；題庫還留著（offq）＝ 以前的成績看得到題目 */
-    [3, 4].forEach(g => { Object.keys(P.STG).sort().forEach(k => add(g, SM, k, P.STG[k][0], P.STG[k][1], k === 'phm1' ? AZCSS : '')); Object.keys(P.G44).forEach(k => add(g, S44, k, P.G44[k].nm, P.G44[k].qs, AZCSS)); }); }
+    [3, 4].forEach(g => { Object.keys(P.STG).sort().forEach(k => add(g, SM, k, P.STG[k][0], P.STG[k][1], k === 'phm1' ? AZCSS : '')); Object.keys(P.G44).forEach(k => add(g, S44, k, P.G44[k].nm, P.G44[k].qs, AZCSS)); });
+    /* 換掉 的 關：只 留 題庫 */ [3, 4].forEach(g => Object.keys(P.G44OLD).forEach(k => { const o = P.G44OLD[k], nm = '⚔️ 左右 對戰｜' + o.nm; LB['g' + g + 'gm_vs-' + k] = Object.assign({ name: nm, qs: o.qs.map(q => bankQ(q, nm)) }, o.qs.some((q, j) => q.i !== j) ? { ix: o.qs.map(q => q.i) } : {}); })); }
   { const Q = goTopics(), SG = '🤖 從 CVC 到 課本單字（頭 心 腳）'; [3, 4].forEach(g => { add(g, SG, 'phgob', '🤖 結構 基礎：找 心、哪一種 結構、注音 換 英文', Q.b, GOCSS); add(g, SG, 'phgoa', '🤖🤖 結構 進階：切成 兩台、幾顆 心、聽 長 的 字', Q.a, GOCSS); add(g, SG, 'phgo' + g, '🏁 從 CVC 到 ' + (g === 3 ? '三' : '四') + '年級 課本單字', Q[g], GOCSS); }); }
   /* 2026-12-25 第一百五十次：🎰 拼音拉霸機 17 站（老師 (10)A：25 題闖關要能套用在左右對戰）*/
   { const S4H = '🎰 拼音拉霸機（照順序：e ➜ o ➜ a ➜ i ➜ u ➜ 課本單字）'; require('./_h4.js')({ mk, esc, ERR, ROOT }).forEach(t => [3, 4].forEach(g => { if (t.g && t.g !== g) return; T[g].push({ k: t.k, nm: t.nm, sec: S4H, qs: t.qs, css: t.css, seq: t.seq, sq5: 1, max: 25, ls: 1 }); })); }
