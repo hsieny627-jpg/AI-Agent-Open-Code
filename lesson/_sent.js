@@ -17,6 +17,9 @@
  *   qa     多兩種：rev:{zq, cl} ＝ 同一頁反過來再做一次；fam:[{e, z, g:'He'／'She', r}]＋ans:{He, She} ＝ 換一位家人，選 He 還是 She
  *   whole 意思完整嗎？（2026-12-26 訊息 76）：{st:[{r:列, ok:0 還少／1 完整／2 意思完整了、少句點, q:'還少什麼（短）', t:'原因', fr:[[從第幾行, 第幾個字]｜0 新的,…], bx:[[第幾個字, 到第幾個字, 顏色]]}], ph:圖的資料夾}
  *          一行一行問：學生按〔❌ 還不完整〕〔✅ 完整〕才揭曉；〔中文〕開關預設關（老師指定）；圖 ph/mw_a b c（三間臥室）、mw_i（我）、mw_q（誰？）
+ *   add   還要加什麼字？（2026-12-27 訊息 92 第 20 點）：lesson/_sent_add.js；〔📊 看研究證據〕c.ev：lesson/_sent_ev.js（兩個都只有 SENT.mod 有放的年級才有）
+ *   cut 多一行 best:{t:'平常最常說', rows:[列,…]}（第 5 點）
+ * 🔒 🎨 一次只亮一個字、最後只留 2 個重點；〔🎨 全部顏色〕開 ＝ 每個字都有顏色（第 19 點；_sent_rt.js 的 hueNow、hueKeys）
  * 🔒 am 的 a、are 的 a、is 的 i、’ 一律紅色（.rv）；〔⏩ 快速複習〕＝ S.qk（語音 1.2 倍、等的時間一半、只唸整句、自己換頁）
  * 🔒 畫面上只有正確的英文；「漏掉」一律用虛線空格表示（老師第七十七次：不要看錯句）。
  * 🔒 顏色（老師 2026-12-25 訊息 41：「中文的你是紅色，英文的你卻不是，反而 Are 是紅色」）：同一個意思 ＝ 同一個底色（paint）
@@ -189,7 +192,7 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 .hsb button:active{transform:translateY(5px)}.hsb button.no{animation:hno .45s;opacity:.55}@keyframes hno{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}.hsb button.ok{border-color:#2EE59D;box-shadow:0 0 0 5px #2EE59D,0 0 30px #2EE59D}
 @media(orientation:portrait){.fam{grid-template-columns:repeat(2,auto)}}
 /* 橫的平板比較矮，整頁會縮小 ➜ 家人按鈕、He／She 先做高一點，縮小以後手指還是好按 */
-@media(orientation:landscape) and (max-height:830px){.shl{font-size:35px}.shl.rmh{font-size:30px}.fmb{min-height:82px}.hsb button{min-height:106px}}
+@media(orientation:landscape) and (max-height:830px){.shl{font-size:35px}.shl.rmh{font-size:30px}.fmb{min-height:82px}.hsb button{min-height:112px}}
 /* 教室大螢幕：版面用寬一點 */
 @media(min-width:1500px){#ani .card{max-width:1560px}#ani .atop{max-width:1560px}#lobby .big{width:min(92%,980px);max-width:none;font-size:44px;padding:12px 20px 16px}#lobby .big small{font-size:27px}}
 #lobby .big small{font-size:clamp(19px,2.5vh,27px)}
@@ -264,9 +267,58 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 .r4 s{display:block;width:86%;height:18px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden;text-decoration:none}.r4 s i{display:block;height:100%;border-radius:9px;width:0;transition:width 1s .3s;background:#FFB45C}.r4 .hi{border-color:#2EE59D}.r4 .hi s i{background:#2EE59D}.r4 .mid{border-color:#FFD54A}.r4 .mid s i{background:#FFD54A}
 .r4 em{font:900 clamp(20px,min(2.8vh,2.8vw),28px)/1.3 var(--zh);font-style:normal;color:#CFE3FF;white-space:nowrap}
 .qbox .spks.hn{letter-spacing:.06em;color:#FFE38A;margin-bottom:1.6vh;font-size:clamp(36px,min(7vh,6.6vw),78px);line-height:1.4}.spks.e0{display:none}.spkw .hnb{font-size:clamp(28px,3.8vh,40px)}
+/* 🎨 一次只亮一個字、最後只留 2 個重點（老師 2026-12-27 訊息 92 第 19 點）；body.hu1 ＝〔🎨 全部顏色：關〕（預設）*/
+body.hu1 #card .kk .w>.lt,body.hu1 #card .szt>b{transition:background .22s,transform .16s ease-out,filter .16s ease-out}
+body.hu1 #card .kk .w.k-gold:not(.hue)>.lt,body.hu1 #card .kk .w.k-pink:not(.hue)>.lt,body.hu1 #card .kk .w.k-blue:not(.hue)>.lt,body.hu1 #card .kk .w.k-mag:not(.hue)>.lt,body.hu1 #card .kk .w.k-green:not(.hue)>.lt,body.hu1 #card .kk .w.k-q:not(.hue)>.lt,body.hu1 #card .kk .w.k-v:not(.hue)>.lt{background:#fff}
+body.hu1 #card .kk .w.k-gold:not(.hue) .zh,body.hu1 #card .kk .w.k-pink:not(.hue) .zh,body.hu1 #card .kk .w.k-blue:not(.hue) .zh,body.hu1 #card .kk .w.k-mag:not(.hue) .zh,body.hu1 #card .kk .w.k-green:not(.hue) .zh,body.hu1 #card .kk .w.k-q:not(.hue) .zh,body.hu1 #card .kk .w.k-v:not(.hue) .zh{color:#E6ECFF}
+body.hu1 #card .szt:not(.hue):not(.now):not(.c-n)>b{background:#fff}
+body.hu1 #card .kk .w.hq.hue>.lt{background:#FF9F2E}
+/* 📊 研究證據的按鈕 */
+.ctl .skc .ptx{font-style:normal}.ctl .skc .pty{font-style:normal}@media(max-width:1100px){.ctl .skc .pty{display:none}}@media(max-width:1250px){.ctl .skc .ptx{display:none}.ctl .skc{gap:clamp(5px,.7vw,16px)}}
+#card .ah .evbt{display:inline-flex;align-items:center;min-height:48px;margin-left:20px;padding:0 18px;border-radius:16px;background:#0F4A5A;border:3px solid #4FD2F2;color:#fff;font:900 clamp(20px,2.8vh,28px)/1.2 var(--zh);cursor:pointer;white-space:nowrap;vertical-align:middle}#card .ah .evbt.on{background:#FFE13A;border-color:#fff;color:#14181F}
+.ctl .skc button.evbt{background:#0F4A5A;border-color:#4FD2F2;color:#fff;border-radius:16px;box-shadow:0 5px 0 #062A35}.ctl .skc button.evbt::before{display:none}.ctl .skc button.evbt.on{background:#FFE13A;border-color:#fff;color:#14181F}
+/* ⭐ 平常最常說 */
+.bst{display:flex;align-items:center;justify-content:center;gap:4px 34px;flex-wrap:wrap;margin:8px auto 0;padding:4px 22px 8px;border-radius:22px;border:3px solid #FFD54A;background:rgba(255,213,74,.1);opacity:0;transition:opacity .4s;width:max-content;max-width:100%;box-sizing:border-box}.bst.in{opacity:1}.bst>b{font:900 clamp(24px,3.4vh,36px)/1.2 var(--zh);color:#FFE38A;white-space:nowrap}.bst .row{--fs:clamp(32px,5.2vh,58px);width:max-content}
+`;
+/* 只有四年級要用的：還要加什麼字（add）、研究證據（ev）*/
+const cssx = `
+/* 還要加什麼字？（add，四年級第 32～34 頁）*/
+.nwb{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;--nww:360px;--nwf:26px}.nwp{display:flex;justify-content:center;gap:20px}
+.nwb.ls{display:grid;grid-template-columns:auto auto;grid-template-areas:"p q" "r r";gap:8px 24px;align-items:center;justify-content:center}.nwb.ls .nwp{grid-area:p}.nwb.ls .nwqb{grid-area:q}.nwb.ls .nwr{grid-area:r}.nwqb{width:100%;display:flex;flex-direction:column;gap:12px}
+.nwb.ls .nws{min-height:3.9em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(23px,3.4vh,40px)}.nwb:not(.ls) .nws{font-size:clamp(24px,3.5vw,38px)}.nwb:not(.ls) .nwh{font-size:clamp(21px,2.5vh,30px)}.nwb:not(.ls) .nwz{font-size:clamp(22px,2.7vh,32px)}.nwb.ls .nwo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nwb.ls .nwop{padding:2px 6px 6px;min-width:0;font-size:clamp(28px,min(4.8vh,2.8vw),52px)}
+.nwc{width:var(--nww);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;text-align:center}.nwc.in{opacity:1;transform:none}
+.nwh{font:900 clamp(21px,3.1vh,30px)/1.3 var(--zh);color:#CFE0FF;white-space:nowrap}.nwR .nwh{color:#FFE38A}
+.nwi{position:relative;height:calc(var(--nww)/1.5);box-sizing:border-box;border-radius:18px;overflow:hidden;border:4px solid #7F9BFF;background:#0E183A;transition:border-color .4s,box-shadow .4s}.nwi img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.nwi b{position:absolute;transform:translate(-50%,-50%);font:900 var(--nwf)/1.2 var(--zh);color:#fff;background:rgba(10,18,52,.88);border:3px solid #FFD54A;border-radius:999px;padding:.08em .55em;white-space:nowrap}
+.nwR .nwi{border-color:#FFB24D}.nwc.ok .nwi{border-color:#37E09A;box-shadow:0 0 18px rgba(55,224,154,.55)}
+.nwz{font:900 clamp(23px,3.4vh,34px)/1.35 var(--zh);color:#fff;white-space:nowrap}.nwR .nwz{color:#FFD0B8}.nwR.ok .nwz{color:#A9FFD3}.nwR.ok .nwz::after{content:" ✔"}
+.nwr{display:flex;justify-content:center;width:100%}.nwr .row{width:max-content;opacity:0;transition:opacity .3s}.nwr .row.nwin{opacity:1}
+.nwo{display:flex;gap:10px 16px;flex-wrap:wrap;justify-content:center;visibility:hidden;min-height:70px}.nwo.on{visibility:visible}
+.nwop .rv{color:#FF8A8A}.nwop{min-height:66px;min-width:104px;padding:2px 20px 8px;border-radius:18px;border:4px solid #7C93FF;background:#22325F;color:#fff;font:700 clamp(30px,min(4.8vh,4.5vw),48px)/1.25 var(--en);cursor:pointer;opacity:.55;pointer-events:none;white-space:nowrap}
+.nwo.ask .nwop{opacity:1;pointer-events:auto;animation:mwgl 1.1s ease-in-out infinite alternate}.nwo.ask .nwop.no{opacity:.32;pointer-events:none;border-color:#FF8A8A;animation:nwsh .5s}@keyframes nwsh{0%,100%{transform:none}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}.nwop.ok{opacity:1;background:#17513A;border-color:#37E09A}
+.mwf.nwf{border-width:4px;border-radius:16px}
+/* 📊 研究證據（一幕一句話）*/
+.evxo{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9000;background:#0B1437;display:flex;flex-direction:column;color:#fff;font-family:var(--zh)}
+.evh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 16px;background:#131F52}.evh b{font:900 clamp(24px,3.6vh,40px)/1.25 var(--zh);color:#FFE38A}
+.evc button,.evh button{flex:none;min-height:52px;padding:2px 18px;border-radius:16px;font:900 clamp(20px,2.8vh,30px)/1.2 var(--zh);background:#25326B;border:3px solid #6C80CF;color:#fff;cursor:pointer;white-space:nowrap}.evc button:disabled{opacity:.35}.evc button.on{background:#FFE13A;color:#14181F;border-color:#fff}.evh button{background:#7A2230;border-color:#FF9A92}
+.evs{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}.evf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:max-content;max-width:calc(100vw - 20px)}
+.evt{flex:none;text-align:center;font:900 clamp(28px,4.7vh,54px)/1.35 var(--zh);color:#fff;padding:2px 18px 4px}.evt em{font-style:normal;color:#FFE13A}.evt u{text-decoration:none;font-family:var(--en);font-weight:700;background:#fff;color:#14181F;border-radius:.2em;padding:0 .2em}
+.evb{flex:none;height:8px;background:#22306A;margin:6px 5vw}.evb i{display:block;height:100%;background:#FFD54A;width:0}.evc{flex:none;display:flex;justify-content:center;gap:8px 12px;flex-wrap:wrap;padding:6px 8px}.evd{flex:none;display:flex;justify-content:center;gap:10px;padding:4px 0 10px}.evd i{width:14px;height:14px;border-radius:50%;background:#33458A}.evd i.on{background:#FFD54A}.evd i.ok{background:#37E09A}
+.evf [data-at]{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .45s,transform .45s}.evf [data-at].on{opacity:1;transform:none}.evf .evw i[data-at],.evf .ev100 i[data-at],.evf .evn[data-at]{opacity:1;transform:none}
+.evl{display:flex;align-items:center;justify-content:center;gap:12px 30px;flex-wrap:wrap}.evk{background:#17235C;border:4px solid #4B5FA8;border-radius:22px;padding:12px 26px;text-align:center}.evk.gd{border-color:#37E09A;background:#123F38}.evk .row{width:max-content;margin:0 auto}.evf .row{--fs:clamp(34px,6vh,64px)}.evk small{display:block;font:900 clamp(21px,3vh,30px)/1.3 var(--zh);color:#CFE0FF;margin-top:4px}
+.evr{display:grid;grid-template-columns:max-content auto;gap:12px 18px;align-items:center;justify-items:start}.evr .row{--fs:clamp(28px,4.4vh,46px);justify-self:end;width:max-content}.evw{width:min(52vw,760px);height:clamp(34px,5vh,54px);background:#1B2759;border-radius:12px;position:relative}.evw i{display:block;height:100%;width:0;min-width:6px;border-radius:12px;transition:width 1.1s cubic-bezier(.2,.7,.2,1);background:#37E09A}.evw.lo i{background:#FF9A9A}.evw b{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:900 clamp(24px,3.6vh,38px)/1 var(--zh);color:#fff}
+.evf .evw b[data-at],.evf .evw b[data-at].on{transform:translateY(-50%)}
+@media(orientation:portrait){.evr{grid-template-columns:auto;gap:4px 0}.evr .row{justify-self:start;margin-top:12px}.evw{width:min(88vw,760px)}.evc{flex-wrap:nowrap;gap:6px}.evc button{padding:2px 9px;font-size:clamp(20px,2.85vw,30px)}}
+.evbig{font:900 clamp(56px,11vh,130px)/1.1 var(--en);color:#FFE13A}.evbig small{font:900 .36em/1.2 var(--zh);color:#fff;margin-left:.25em}.evic{font-size:clamp(50px,10vh,110px);line-height:1.1}
+.ev100{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;width:min(88vw,1000px)}.ev100 i{height:clamp(24px,4.6vh,44px);border-radius:8px;background:#2B7F62;box-sizing:border-box;transition:background .3s,border-color .3s}.ev100 i.m.on{background:transparent;border:4px dashed #FF8A8A}
+.evp{display:grid;grid-template-columns:repeat(9,1fr);gap:8px 14px;font-size:clamp(30px,min(6.4vh,6.4vw),64px);line-height:1.1}
+.evme{position:relative;width:min(80vw,900px);height:clamp(150px,27vh,260px)}.evme .t{position:absolute;left:0;right:0;top:52%;height:18px;border-radius:9px;background:#33458A}.evme .t i{display:block;height:100%;width:0;border-radius:9px;background:#37E09A;transition:width 1.4s cubic-bezier(.2,.7,.2,1);opacity:1!important;transform:none!important}.evme s{position:absolute;top:calc(52% + 26px);transform:translateX(-50%);text-decoration:none;text-align:center;font:900 clamp(21px,3vh,30px)/1.25 var(--zh);color:#CFE0FF;white-space:nowrap}.evme s::before{content:"";position:absolute;left:50%;top:-34px;width:4px;height:30px;background:#fff;opacity:.7}.evme b{position:absolute;top:0;font:900 clamp(30px,5vh,54px)/1.15 var(--zh);color:#FFE13A;white-space:nowrap}.evme [data-at].pt{transform:translateX(-50%)}
+.evsr{max-width:min(94vw,1200px);text-align:left;display:flex;flex-direction:column;gap:14px;font:700 clamp(21px,2.9vh,30px)/1.45 var(--zh)}.evsr div{background:#17235C;border-radius:16px;padding:10px 20px}.evsr a{color:#9BEBFF;word-break:break-all;font-family:var(--en);font-weight:400}.evsr p{margin:0;color:#CFE0FF}.evsr h3{margin:0;font:900 clamp(26px,3.8vh,42px)/1.3 var(--zh);color:#FFE38A;text-align:center}
 `;
 /* 網頁上跑的程式 ＝ lesson/_sent_rt.js */
-const js = require('fs').readFileSync(require('path').join(__dirname, '_sent_rt.js'), 'utf8');
+const RTJ = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), RT = RTJ('_sent_rt.js'), js = RT.replace('/*@@MOD@@*/', '');
+/* mod(['_sent_add.js','_sent_ev.js']) ＝ 多放這幾種（放在同一個範圍裡面）*/
+const mod = L => RT.replace('/*@@MOD@@*/', () => L.map(RTJ).join('\n'));
 /* 題庫檢查：題數夠兩回、選項不重複、選項和對話沒有中文、整句題一定有標點 */
 function check(Q, QUOTA) {
   const err = [], ZH = /[\u4e00-\u9fff]/;
@@ -299,4 +351,4 @@ function finish(dir) {
   const fs = require('fs'), path = require('path'), f = path.join(dir, 'index.html'), HW = require('../g3mid/_hw.js').js, REC = fs.readFileSync(path.join(__dirname, '..', 'review2', '_rec.js'), 'utf8');
   let h = fs.readFileSync(f, 'utf8'); h = h.replace('</body></html>', () => '<script>' + HW + '\nwindow.HW=HW;</script>\n<script>' + REC + '</script>\n</body></html>'); fs.writeFileSync(f, h);
 }
-module.exports = { css, js, check, borrow, finish, foils };
+module.exports = { css, cssx, js, mod, check, borrow, finish, foils };

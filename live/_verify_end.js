@@ -20,6 +20,8 @@ const PAGES = [
   ['⚔️ 左右 對戰', 'vs/index.html', '0304', { set: 'vs', vm: 'e', qs: 15, vn: 10 }],
   ['三年級 第三、四課 25 題', 'g3l34/index.html', '0304', { set: 'l34' }],
   ['四年級 第三、四課 25 題', 'g4l34/index.html', '0402', { set: 'l34' }],
+  ['三年級 期末句型 25 題', 'g3sent/index.html', '0304', { set: 'se', sp: 'a' }],
+  ['四年級 期末句型 25 題', 'g4sent/index.html', '0402', { set: 'se', sp: 'a' }],
   ['第三課〔基本〕主題 1', 'g3l3/b1/index.html', '0304', { set: 'l3b', pk: '1', sp: 'a' }],
   ['🏁 CVC 25 題', 'phonics/games.html', '0304', { set: 'c25' }],
   ['🗺️ 拼音 地圖 遊戲', 'phonics/map.html', '0304', { set: 'pm', pk: 'srA' }],

@@ -7,8 +7,8 @@ const path = require('path');
 const ART = require('../g4l34/_art.js'), SENT = require('../lesson/_sent.js');
 const GL = { where: '在哪裡', who: '誰', am: '是', is: '是', are: '是', "'m": '是', "'re": '是', "'s": '是', in: '在', the: '這間', i: '我', you: '你', he: '他', she: '她', it: '它（牠）', we: '我們', they: '他們',
   your: '你的', mom: '媽媽', dad: '爸爸', grandpa: '爺爺', grandma: '奶奶', father: '爸爸', mother: '媽媽', brother: '哥哥', sister: '姊姊', bathroom: '浴室', bedroom: '臥室', kitchen: '廚房', 'dining room': '飯廳', 'living room': '客廳', do: '有', "don't": '沒有', have: '養', a: '一隻', not: '不', yes: '是的', no: '不',
-  bird: '鳥', rabbit: '兔子', turtle: '烏龜', cat: '貓', dog: '狗', fish: '魚' };
-const HL = { i: 'gold', you: 'pink', he: 'blue', she: 'mag', it: 'green', we: 'pink', they: 'pink', dad: 'blue', mom: 'mag', grandpa: 'blue', grandma: 'mag', father: 'blue', mother: 'mag', brother: 'blue', sister: 'mag' };
+  bird: '鳥', rabbit: '兔子', turtle: '烏龜', cat: '貓', dog: '狗', fish: '魚', ken: 'Ken' };
+const HL = { i: 'gold', you: 'pink', he: 'blue', she: 'mag', it: 'green', we: 'pink', they: 'pink', dad: 'blue', mom: 'mag', grandpa: 'blue', grandma: 'mag', father: 'blue', mother: 'mag', brother: 'blue', sister: 'mag', ken: 'blue' };
 const L = require('../lesson/_lib.js')(GL, HL), T1 = w => L.row(w)[0];
 /* a fish ＝ 一條；問句最前面的 Do ＝ 嗎（照四年級第三、四課的網頁）*/
 const R = (en, o) => { o = Object.assign({}, o || {}); const z = {}; if (/\ba fish\b/.test(en)) z.a = '一條'; if (/^Do /.test(en)) z.do = '嗎'; o.z = Object.assign(z, o.z || {}); return L.R(en, o); };
@@ -64,7 +64,8 @@ const bqw = (k, o) => { const x = ASK[k], fam = k === 'mom' || k === 'dad', be =
       .concat([{ z: fam ? 3 : 2, e: fam ? 4 : 3, t: '在問人 ➜ 最後寫問號 [?]' }]), toc: zqa(k), tocE: pl(x[0]), h: '看中文，寫英文' }, o || {}); };
 const iW3 = sc({ id: 'w3', sec: 3, kind: 'rows', rows: [RA('you'), RA('he'), RA('she')], toc: '你、他、她在哪裡？', tocE: 'Where are you?／Where is he?', h: '3 句一起看：Where 的後面是哪一個「是」？', z: '你 在 哪裡？ 他 在 哪裡？ 她 在 哪裡？', n: 'you 配 are；he、she 配 is' });
 /* 老師 2026-12-26 訊息 51 重點 6：Where is he? ➜ Where’s he?。真的常不常用（電影對話 617 部：Where is he? 102 次、Where’s he? 1 次；Where’s＋人名 307 次、Where is＋人名 50 次）➜ g3sent/2026-12-26_訊息51_查證.md */
-sc({ id: 'ws', sec: 3, kind: 'cut', it: [[RA('he'), RAC('he')], [RA('she'), RAC('she')]], toc: '縮寫：他在哪裡？她在哪裡？', tocE: 'Where is he? ＝ Where’s he?', h: '縮寫：Where is ＝ Where’s', z: '' });
+const EV = require('./_ev.js')(R);   /* 〔📊 為什麼？看研究證據〕（老師 2026-12-27 訊息 92 第 5、40、41 點）*/
+sc({ id: 'ws', sec: 3, kind: 'cut', it: [[RA('he'), RAC('he')], [RA('she'), RAC('she')]], best: { t: '平常最常說', rows: [RA('he'), RA('she')] }, ev: EV.wis, toc: '縮寫：他在哪裡？她在哪裡？', tocE: 'Where is he? ＝ Where’s he?', h: '縮寫：Where is ＝ Where’s', z: '' });
 sc(bqw('he', { id: 'q1' })); sc(bqw('you', { id: 'q2' })); sc(bqw('mom', { id: 'q3' }));
 const iEq2 = sc({ id: 'eq2', sec: 3, kind: 'eq', be: 1, eqs: [eqO('Where is', 'Where’s'), eqO('do not', 'don’t', [1, 1], [0, 3])], toc: '縮寫：在哪裡是、沒有', tocE: 'Where’s　don’t', h: '縮寫：紅色的字母不見了 ➜ 換成 ’', z: '在哪裡是、沒有', n: 'i 或 o 不見了，那裡放一個 ’' });
 /* 老師 2026-12-26 訊息 51 重點 9：「為何上面是直述句、下面是問句？」➜ 改成跟真的對話一樣：上面問、下面答，一條一條線連下來 */
@@ -106,7 +107,7 @@ const iCk = sc({ id: 'ck', sec: 6, kind: 'chk', rows: [RF('She', 'bath'), RA('he
 /* ── 🧩 意思完整嗎？（老師 2026-12-26 訊息 76，放在最後一頁）── 老師的 6 步照原來的順序：bedroom ➜ the bedroom ➜ in the bedroom ➜ I’m ➜ I’m in the bedroom ➜ I’m in the bedroom.
    預設英文字下面沒有中文，按〔中文〕才有（老師指定）。寫「還不完整」不寫「錯」：回答 Where are you? 只說 In the bedroom. 也可以（電影對白常有）。
    依據：617 部電影對白 in the＋五個房間 148 次、沒有 the 只有 1 次；一塊一塊學 https://doi.org/10.1002/rev3.3413 ；the 是中文母語的人最容易漏的字 https://doi.org/10.1191/026765800672262975 */
-sc({ id: 'mw', sec: 7, kind: 'whole', toc: '意思完整嗎？一塊一塊接起來', tocE: 'bedroom ➜ I’m in the bedroom.', h: '意思完整嗎？',
+sc({ id: 'mw', sec: 7, kind: 'whole', ev: EV.art, toc: '意思完整嗎？一塊一塊接起來', tocE: 'bedroom ➜ I’m in the bedroom.', h: '意思完整嗎？',
   st: [{ r: R('bedroom'), ok: 0, q: '哪一間？', t: '哪一間臥室？｜➜ 前面要加 [the]（這間）' },
     { r: R('the bedroom'), ok: 0, q: '裡面？｜外面？', pz: '裡面？', q2: '外面？', t: '在臥室裡面？還是外面？｜➜ 前面要加 [in]', fr: [0, [0, 0]] },
     { r: R('in the bedroom'), ok: 0, q: '誰？', pz: '誰？', t: '<u class="uv">in the bedroom</u> ＝ 一個組合。｜誰在臥室？ ➜ 前面要加「誰」', fr: [0, [1, 0], [1, 1]], bx: [[0, 2, '']], w: 3200 },
@@ -114,6 +115,23 @@ sc({ id: 'mw', sec: 7, kind: 'whole', toc: '意思完整嗎？一塊一塊接起
     { r: R('{I}’m in the bedroom'), ok: 2, q: '還少句點', pz: '意思完整了！', t: '意思完整了！｜➜ 最後還少一個句點 [.]', fr: [[3, 0], [3, 1], [2, 0], [2, 1], [2, 2]], bx: [[0, 1, 'gd'], [2, 4, '']], bi: 1, w: 3000 },
     { r: R('{I}’m in the bedroom.'), ok: 1, q: '完整！', pz: '完整的一句！', t: '大寫、’、空一格、句點都有｜➜ 完整的一句！', fr: [[4, 0], [4, 1], [4, 2], [4, 3], [4, 4], 0], bx: [[0, 1, 'gd'], [2, 4, '']], bi: 1 }],
   end: '<u class="u1">I’m</u> 誰＋是｜<u class="uv">in the bedroom</u> 在哪裡｜<u>.</u> 句點' });
+/* ── 🧩 還要加什麼字？（老師 2026-12-27 訊息 92 第 20 點：「請引導學生逐步思考，請問學生：還需要加什麼英文單字，讓整句話的意思更完整並且不會造成溝通上的誤解」）──
+   ① 少了「誰」② 少了「在…裡面」「這間」③ 自己說整句，字一個一個不見。左邊 ＝ 我想說的，右邊 ＝ 別人聽到的；兩張照片一樣了 ＝ 別人聽懂了。照片出處 ph/credits.json */
+const NB = { 'Where': '[Where] ＝ 在哪裡，是在問別人', 'Do': '[Do] ＝「嗎」，是在問別人' };
+sc({ id: 'nw1', sec: 7, kind: 'add', ev: EV.col, r: RC('She', 'kit'), on: [2, 3, 4], so: [['in the kitchen', [2, 3, 4]]], p: 'nw_kit', zl: '她在廚房。', ch: [2, 4],
+  st: [{ p: 'nw_kitq', z: [['誰？', 50, 36]], zr: '誰在廚房？', q: '別人不知道是「誰」。還要加哪一個英文字？', o: ['She’s', 'He’s', 'Where', 'Do'], put: [0, 1], y: '[She]（她）＋[’s]（是）➜ 知道是誰了', no: { 'He’s': '[He] ＝ 他（男生）。照片是女生，再想一想', 'Where': NB.Where + '。現在少的是「誰」', 'Do': NB.Do + '。現在少的是「誰」' } }],
+  toc: '還要加什麼字？① 誰', tocE: 'in the kitchen ➜ She’s …', h: '還要加什麼字？① 誰' });
+sc({ id: 'nw2', sec: 7, kind: 'add', r: RC('He', 'bath'), on: [0, 1, 4], so: [['He’s', [0, 1]], ['bathroom', [4]]], p: 'nw_bath', zl: '他在浴室。', ch: [2, 4],
+  st: [{ p: 'nw_bathq', z: [['外面？', 20.5, 13], ['裡面？', 70, 13]], zr: '在裡面？在外面？', q: '別人不知道他在「裡面」。還要加哪一個英文字？', o: ['in', 'a', 'have', 'Where'], put: [2], y: '[in] ＝ 在…裡面', no: { a: '[a] ＝ 一間。現在少的是「在…裡面」', have: '[have] ＝ 養。現在少的是「在…裡面」', 'Where': NB.Where + '。現在要說「在…裡面」' } },
+    { p: 'nw_bathw', z: [['哪一間？', 27, 15]], zr: '在哪一間浴室？', q: '還少一個字！是「這間」浴室。加哪一個？', o: ['the', 'a', 'in', 'do'], put: [3], y: '[the] ＝ 這間（家裡的這一間）', no: { a: '[a] ＝ 某一間，別人不知道是哪一間', 'in': '[in] 前面已經有了', 'do': '[do] ＝ 有。現在少的是「這間」' } }],
+  toc: '還要加什麼字？② 在…裡面', tocE: 'He’s … bathroom ➜ in the', h: '還要加什麼字？② 在…裡面' });
+sc({ id: 'nw3', sec: 7, kind: 'add', r: RC('I', 'liv'), on: [], so: [], p: 'nw_liv', zl: '我在客廳。', ch: [2, 4], hide: [[2, 3], [0, 1, 2, 3, 4, 5]],
+  st: [{ p: 'nw_dark', z: [['？？？', 50, 50]], zr: '什麼都不知道', q: '先說「誰」。加哪一個？', o: ['I’m', 'You’re', 'He’s', 'She’s'], put: [0, 1], y: '[I]（我）＋[’m]（是）', no: { 'You’re': '[You] ＝ 你。中文是「我」', 'He’s': '[He] ＝ 他。中文是「我」', 'She’s': '[She] ＝ 她。中文是「我」' } },
+    { p: 'nw_livi', z: [['在哪裡？', 74, 40]], zr: '我在哪裡？', q: '再說「在…裡面」。加哪一組？', o: ['in the', 'Where is', 'do not', 'have a'], put: [2, 3], y: '[in]（在）＋[the]（這間）', no: { 'Where is': '[Where is] 是問別人「在哪裡」。現在要說自己在哪裡', 'do not': '[do not] ＝ 沒有', 'have a': '[have a] ＝ 養一隻' } },
+    { p: 'nw_livw', z: [['哪一間？', 72, 26]], zr: '我在哪一間？', q: '最後說「哪一間」。加哪一個？', o: ['living room', 'dining room', 'bedroom', 'kitchen'], put: [4], y: '[living room] ＝ 客廳，2 個字，中間[空一格]', no: { 'dining room': '[dining room] ＝ 飯廳。中文是「客廳」', bedroom: '[bedroom] ＝ 臥室。中文是「客廳」', kitchen: '[kitchen] ＝ 廚房。中文是「客廳」' } },
+    { p: 'nw_liv', z: [], zr: '我在客廳。', q: '意思完整了！寫完，最後還少什麼？', o: ['.', '?', ',', '’'], put: [5], y: '說完了 ➜ 句點', no: { '?': '問號 ＝ 在問人。這句不是問別人', ',': '逗號 ＝ 停一下，還沒說完', '’': '[’] 前面的 I’m 已經有了' } }],
+  toc: '還要加什麼字？③ 自己說整句', tocE: 'I’m in the living room.', h: '還要加什麼字？③ 自己說整句' });
+['in the kitchen', 'in the bathroom', 'in the living room', 'in the bedroom', 'in the', 'in', 'the', 'bathroom', 'living room', 'She’s', 'He’s', 'I’m', 'a cat'].forEach(t => L.say(t));
 /* 學生自學版 ＝ 全部的頁（老師 2026-12-26：目次少了號碼 ➜ 兩個版本一樣多、號碼一樣）；要快 ➜〔⏩ 快速複習〕*/
 const STU = S.map((_, i) => i);
 /* ════ 25 題闖關：愈後面，自己寫愈多 ════ */
@@ -203,8 +221,8 @@ RK.forEach(r => { const im = `<image href="ph/${r}.jpg" xlink:href="ph/${r}.jpg"
 /* 老師看板的圖：寫「👦 bathroom」「🐱 cat」，不寫圖的代號（2026-12-25）*/
 const LAB = {}; Object.keys(art).forEach(k => { const m = /^r_(\w+?)_(\w+)$/.exec(k), p = /^p[tq]_(\w+)$/.exec(k); LAB[k] = m && ART.ROOM[m[1]] && ART.WHO[m[2]] ? ART.WHO[m[2]] + ' ' + ART.ROOM[m[1]][0] : p ? ART.PET[p[1]] + ' ' + p[1] : k; });
 SENT.borrow(__dirname, ['g4l34', 'g4l3', 'g3sent', 'g3l34', 'g3l3', 'g3l3/b1', 'g3l3/b2', 'g3l3/b3']);
-const r = L.out({ dir: __dirname, title: '四年級 期末句型：看中文，寫英文', css: (ART.CSS || '') + SENT.css, js: SENT.js, art, artLabel: LAB, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
-  cfg: { id: 'g4sent', set: 'g4gm_se-x25', lset: 'se', inOrder: 1, kn: '✍️ 四年級 期末句型｜25 題闖關', home: '../g4-review/index.html', t1: '✍️ 四年級 期末句型', t2: '看中文，寫英文句子', t3: '他在臥室。➜ He is in the bedroom.', stuMin: 12, qkMin: 5,
+const r = L.out({ dir: __dirname, title: '四年級 期末句型：看中文，寫英文', css: (ART.CSS || '') + SENT.css + SENT.cssx, js: SENT.mod(['_sent_add.js', '_sent_ev.js']), art, artLabel: LAB, tdir: path.join(__dirname, '..', 'g3l34', 'audio', 't'),
+  cfg: { id: 'g4sent', set: 'g4gm_se-x25', lset: 'se', inOrder: 1, kn: '✍️ 四年級 期末句型｜25 題闖關', home: '../g4-review/index.html', t1: '✍️ 四年級 期末句型', t2: '看中文，寫英文句子', t3: '他在臥室。➜ He is in the bedroom.', stuMin: 15, qkMin: 6,
     gameName: '🎧 聽 ➜ 🎤 說 ➜ 📖 讀 ➜ ✍️ 寫，最後看四個成績・第 2 次以後 10 題（錯的先出類似題）', note: '老師依課本第三、四課設計的練習。完整的句子和縮寫的句子都算對。', trail: ['✏️', '🧩', '🎧', '🪄', '✍️', '⭐'] },
   scenes: S, stu: STU, secs: SEC, qb: Q, quota: QUOTA });
 SENT.finish(__dirname);
