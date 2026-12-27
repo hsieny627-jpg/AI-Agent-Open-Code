@@ -56,7 +56,7 @@ if (FILLBAD.length) console.log('⚠ 填空題寫不出整句 ' + FILLBAD.length
   fs.writeFileSync(path.join(__dirname, '_lbank.json'), JSON.stringify(Object.assign(MM.LB, MEMLB))); }
 /* 2026-12-25 第一百五十次：🏁 期末〔新版〕三、四年級各 5 個主題（f2a～f2e）。題庫加密，所以 vs/t/ 裡沒有檔（enc:1）；平板拿到鑰匙才解開 ➜ vs/f2vs.js 換成題目。題數 ＝ 量測 vs/_verify_f2.js 會核對 */
 { const F2V = require('./f2vs.js'), F2N = { 3: { a: 48, b: 96, c: 138, d: 178, e: 82 }, 4: { a: 50, b: 104, c: 140, d: 193, e: 89 } };
-  [3, 4].forEach(g => { TLIST[g] = Object.keys(F2N[g]).map(k => ({ k: 'f2' + k, nm: F2V.nm(g, k), sec: '🏁 期末〔新版〕：照考卷的大題（🔑 要通關密語，只在學校用）', n: F2N[g][k], enc: 1 })).concat(TLIST[g]); });
+  [3, 4].forEach(g => { TLIST[g] = Object.keys(F2N[g]).map(k => ({ k: 'f2' + k, nm: F2V.nm(g, k), sec: '🏁 期末〔新版〕：期末 終極任務（🔑 要通關密語，只在學校用）', n: F2N[g][k], enc: 1 })).concat(TLIST[g]); });
   /* 公開的一格漫畫（全部都放；考題自己的圖在加密題庫裡）*/
   const SCN = require('../g3mid/_scenes.js'), ART = require('../g3mid/_fin_art.js'), o = {}; SCN.KEYS.forEach(k => { o[k] = SCN.svg(k); });
   Object.keys(ART.SCENE).forEach(k => { o[k] = '<svg class="scv sc-' + k + '" viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">' + ART.SCENE[k] + '</svg>'; });

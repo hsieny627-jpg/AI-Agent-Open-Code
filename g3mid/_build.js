@@ -696,7 +696,7 @@ var G=null,R=null,TM={t0:0,used:0,run:false,T:15,raf:0},BUSY=false;
 function lobby(){if(CR&&CR.cfg&&CR.cfg.m==='sync')return;shOff();document.body.classList.remove('lwm');decClose();coopStop();$('#xq').classList.remove('on');if(R&&!R.sent&&R.Q&&R.Q.length&&!(R.x&&!R.crs))rec1();if(R&&R.x&&!R.crs&&!R.sent)recPart();   /* 25／50 題 中途 離開 ＝ 存 進度（xSave），做完 才 送 */
  /* 2026-10-26 第二十八次 第 1、2 點：大廳 最上面〔📝 25 題〕〔📝 50 題〕（10 關 連著 玩）*/
  var xk0=XBK;$('#xrow').innerHTML=[[25,'A'],[50,'A'],[25,'B'],[50,'B'],[25,'G'],[25,'F']].map(function(a){XBK=a[1];var n=a[0],bk=' data-bk="'+a[1]+'"',b=ls('g3m_bx'+XS()+n),v=xLoad(n),nm=XNM(n);if(!v)xRemote(n,a[1],xRemoteRe);if(v)return '<div class="xbw"><button class="xb xr" data-xr="'+n+'"'+bk+'><b>▶ 繼續 '+nm+'</b><small>已經 做到 第 '+v.Q.length+' ／ '+n+' 題 · 從 第 '+(v.Q.length+1)+' 題 接著 做</small></button><button class="xb2" data-x="'+n+'"'+bk+'>🔄 重新 開始</button></div>';
-   return '<button class="xb" data-x="'+n+'"'+bk+'><b>📝 '+nm+'</b><small>'+(a[1]==='G'?'3 關 跟 考卷 一樣：🔤 聽寫 字母 15 · 👂 開頭 的 音 6 · 🖼 聽 一句 選 圖 4':a[1]==='F'?'🔓 解碼 8 題＋9 種 遊戲 17 題':'11 關 連著 玩')+' · 每題 '+(100/n)+' 分 · 滿分 100</small>'+(b?'<span class="best">🏆 最高 '+b+' 分</span>':'')+'</button>'}).join('');XBK=xk0;document.body.classList.remove('ing');QID++;stopSay();cancelAnimationFrame(TM.raf);TM.run=false;$('#stage').innerHTML='';$('#go').classList.remove('on');$('#wp').classList.remove('on');$('#game').hidden=true;$('#endv').hidden=true;$('#lobby').hidden=false;$('#fb').classList.remove('on');
+   return '<button class="xb" data-x="'+n+'"'+bk+'><b>📝 '+nm+'</b><small>'+(a[1]==='G'?'3 關：🔤 聽寫 字母 15 · 👂 開頭 的 音 6 · 🖼 聽 一句 選 圖 4':a[1]==='F'?'🔓 解碼 8 題＋9 種 遊戲 17 題':'11 關 連著 玩')+' · 每題 '+(100/n)+' 分 · 滿分 100</small>'+(b?'<span class="best">🏆 最高 '+b+' 分</span>':'')+'</button>'}).join('');XBK=xk0;document.body.classList.remove('ing');QID++;stopSay();cancelAnimationFrame(TM.raf);TM.run=false;$('#stage').innerHTML='';$('#go').classList.remove('on');$('#wp').classList.remove('on');$('#game').hidden=true;$('#endv').hidden=true;$('#lobby').hidden=false;$('#fb').classList.remove('on');
  $('#grid').innerHTML=GM.map(function(g,i){var b=ls('g3m_best_'+g.id);return '<button class="gc" data-g="'+i+'" style="--c1:'+g.c1+';--c2:'+g.c2+'"><span class="bd">'+g.ic+'</span><span><b>'+(i+1)+'　'+g.nm+'</b><small>'+g.how+'</small>'+(b?'<span class="best">🏆 最高 '+b+' 分</span>':'')+'</span></button>'}).join('');
  window.scrollTo(0,0)}
 function start(i){if(typeof SCON!=='undefined'&&SCON&&!SCID){scLogin(function(){SCH.close();scBar();start(i)});return}
@@ -1239,7 +1239,7 @@ FB.gc=function(q,p){return {you:p&&p!==q.k?'<span class="gcy">'+gcPic(p)+'</span
    XBK 'N'：主題 NTH（a ＝ 考卷 A～C）；一題 ＝ {id, sec, fam, …, e:[錯誤 類型]}；題號 ＝ id（XA() ＝ NB.Q）。
    第 1 次 25 題（A 8、B 8、C 9；同 一大題 先 抽 這位 學生 練 最少 次 的 家族、先 出 沒 做過 的）；第 2 次 以後 10 題（先 出 上次 錯 的 原題 ➜ 同 家族 類似題 ➜ 補）。
    素面版：作答 核心 ＝ 現成 的（👂 開頭 的 音 REN.gs）＋ 兩個 新 的（na 聽 字 選 第一個 字母、nc 聽 句子 兩張 圖 選 一張）；遊戲 外殼 等 老師 說「同意」再 加。 */
-var NB=null,NTH='a',NW={},NERR={},NCODE={a:'x25',b:'n25',c:'g25',d:'x50',e:'n50'},NNAME={a:'主題 ① 考卷 A～C',b:'主題 ② 考卷 A～D',c:'主題 ③ 考卷 A～F',d:'主題 ④ 整張 考卷 A～H',e:'主題 ⑤ 閱讀 考卷 E～H'},
+var NB=null,NTH='a',NW={},NERR={},NCODE={a:'x25',b:'n25',c:'g25',d:'x50',e:'n50'},NNAME={a:'主題 ① A～C',b:'主題 ② A～D',c:'主題 ③ A～F',d:'主題 ④ A～H',e:'主題 ⑤ E～H'},
  NSEC={a:[['A',8],['B',8],['C',9]],b:[['A',4],['B',4],['C',5],['D',12]],c:[['A',2],['B',2],['C',3],['D',6],['E',6],['F',6]],d:[['A',2],['B',2],['C',3],['D',6],['E',3],['F',3],['G',3],['H',3]],e:[['E',7],['F',6],['G',6],['H',6]]},   /* 2026-12-22 第一百四十五次：D 一組 ＝ 2 題 的 分（12 ＝ 6 組）*/
  NRV={na:'q1',gs:'gs',nc:'q2',nd:'nd',ne:'ne',nf:'q6',ng:'ng',nh:'nh'},
  NL={A:{id:'na',ic:'🔤',nm:'聽 字 ➜ 第一個 字母',how:'🔊 聽 一個 字 ➜ 兩個 字母 選 一個（這個 字 的 第一個 字母）',t:15,c1:'#5B2BD6',c2:'#2BB3FF'},
@@ -1263,7 +1263,7 @@ function nS2(s){return s==='D'||!!(NL[s]&&NL[s].n2)}
  RVDF.nh={id:'nh',ic:'📋',nm:'看 表格',qz:[],key:[0,1],sc:[P(q2[0],'① He ＝ 男生：找 男生 的 那 一行'),P(q2[1],'② She ＝ 女生：找 女生 的 那 一行'),P(q3[0],'③ 往 右 看：心情、樣子、東西','can make ＝ 會 做；看 那 一行 最 右邊 的 東西')]}})();
 function nSet(B){NB=B;if(window.N2AN)N2AN.set(B.AN);document.body.classList.add('f2on');window.__ZNO=B.gr===4?1:0;
   /* 2026-12-22 第一百四十五次 四年級：每 大題 是 什麼、幾 題、主題 名字、秒懂 動畫 都 放 在 加密 題庫 裡 */
-  if(B.NL){NL=B.NL;NSEC=B.NSEC;NNAME=B.NNAME;NRV={};for(var n9 in NL)NRV[NL[n9].id]=NL[n9].id}
+  if(B.NL){NL=B.NL;NSEC=B.NSEC;NNAME={};for(var k9 in B.NNAME)NNAME[k9]=String(B.NNAME[k9]).replace(/整張 |閱讀 |考卷 | 大題/g,'');/* 老師 2026-12-27：畫面上不寫「考卷」「大題」 */NRV={};for(var n9 in NL)NRV[NL[n9].id]=NL[n9].id}
   if(B.PH)for(var p9 in B.PH)GL[p9]=B.PH[p9];
 NW=B.W||{};NERR=B.ERR||{};window.F2AU=B.AU||{};var Z=B.ART||{},k;for(k in Z)SCSVG[k]=Z[k];Z=B.GL||{};for(k in Z)GL[k]=Z[k];
   if(B.RV){var tk=function(s){var T=toks(s),o=[];for(var i=0;i<T.length;i++){var z=zhAt(T,i),w=T[i].replace(/’/g,"'");while(/^[.,?!]$/.test(T[i+1]||''))w+=T[++i];o.push([w,z.replace('（名字）','名字')])}return o};
