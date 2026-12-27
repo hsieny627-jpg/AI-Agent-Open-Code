@@ -4034,10 +4034,11 @@ function ctr(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.t
 function earBtn(au){const b=H('button','ear','🔊 再 聽 一次');b.onclick=()=>{b.classList.add('on');say(au).then(()=>b.classList.remove('on'))};return b}
 async function play1(au){const b=$('#gbody .ear');if(b)b.classList.add('on');await say(au);if(b)b.classList.remove('on')}
 /* ── 答 ── */
-async function answer(ok,info){if(G.lock===G.q)return;G.lock=G.q;if(G.t)G.t.stop();const left=G.t?G.t.left():0,sec=G.t?G.t.sec():0,N=G.N||NQ;
+async function answer(ok,info){const me=G;if(!me||G.lock===G.q)return;G.lock=G.q;if(G.t)G.t.stop();const left=G.t?G.t.left():0,sec=G.t?G.t.sec():0,N=G.N||NQ;
   G.Q.push([ok?1:0,ok?0:(info.yours==null?-1:info.oi||1),Math.round(sec*10)/10,info.yours!=null&&sec<1?1:0,ok?Math.round(left*1000)/1000:0,info.idx]);G.res.push(ok?1:0);if(typeof mPub==='function')mPub(G);
   if(ok){G.combo++;let p=100+Math.round(100*left);const m=(G.combo>=3?2:1)*(G.q===N-1?2:1)*(info.hm||1);p*=m;   /* 第六十次：⏱️ 你 來 拼 不 看 提示 ✖5（info.hm）*/G.score+=p;G.ok++;const c=ctr(B());fx('＋'+p+(m>1?'（✖'+m+'）':''),c[0]-60,c[1]-140);gHud();await okPage(info)}
   else{G.combo=0;G.wrong.push(info);if(info.x&&!G.re&&G.q<(G.N||NQ)-1){G.rq=G.rq||[];G.rq.push({x:info.x,at:G.q+2})}gHud();await noPage(info)}
+  if(G!==me)return;   /* 離開 這 個 遊戲、馬上 玩 下 一個 ＝ 上 一個 遊戲 慢 一步 才 唸完，不可以 跳過 新 遊戲 的 第 1 題 */
   G.q++;if(G.q>=N){end();return}next()}
 function wordBoxHTML(x,o){return '<div class="wrow">'+wordHTML(info2spec(x),Object.assign({dots:1},o||{}))+'</div>'}
 function info2spec(x){return x.spec||specOf(x)}
