@@ -1,10 +1,11 @@
 /* world1/raidcore.js — 全班一起打怪獸的規則（老師 2026-12-26 訊息 55、56、58）。只有算的，沒有畫面 ➜ 大螢幕、平板、檢查程式都用這一份
    一個地方：每個人 1 隻自己的怪獸 ➜ 再跟電腦安排的同伴一起打 1 隻大怪獸（每到一個新地方就換人）➜ 打完的人自動去幫還沒打完的同學
    第 5 個地方 ＝ 魔王：全班一起打。每排好一句英文 ＝ 出招一次（c.hit(座號, 能量)）
-   分數（⚡ 能量也加在裡面）：自己打倒 1 隻 ＋100；兩個人一起打倒大怪獸，兩個人都 ＋200；幫同學打倒他的怪獸，兩個人都 ＋150；打魔王一次 ＋100 */
+   分數（⚡ 能量也加在裡面）：自己打倒 1 隻 ＋100；兩個人一起打倒大怪獸，兩個人都 ＋150；幫同學打倒他的怪獸 ＋150；打魔王一次 ＋100
+   🔒 老師 2026-12-27 訊息 94、101：兩種合作都 ＋150；「被幫的同學也要排好自己的句子，才 ＋150，不然會有人等別人幫」➜ 被幫的人先記著（owe），他自己排好一句的時候才拿到（一句拿一次）*/
 (function (R) {
   'use strict';
-  var PT = { solo: 100, pair: 200, help: 150, boss: 100 }, LAST = 5;
+  var PT = { solo: 100, pair: 150, help: 150, boss: 100 }, LAST = 5;
   function Core(seats, o) { var c = this; o = o || {}; c.o = o; c.seats = seats.slice(); c.S = {}; c.last = o.last || LAST; c.seats.forEach(function (s, i) { c.S[s] = { s: s, n: 0, pt: 0, e: 0, solo: 0, pair: 0, help: 0, got: 0, w: {}, on: 1, i: i }; }); c.place = 0; c.M = []; c.done = 0; c.t = 0; c.end = 0; c.late = []; c.id = 0; c.killed = 0; }
   var P = Core.prototype; Core.PT = PT; Core.LAST = LAST;
   /* 同伴：每一個地方都換人，沒有同一組過的先；單數 ➜ 有一組 3 個人。用固定的亂數 ➜ 每次算都一樣 */
@@ -44,9 +45,11 @@
     a = c.aim(s); m = a.m; if (a.k === 'wait') { c.late.push(s); return { k: 'late', who: [s], w: [], pt: 0 }; }
     if (a.k === 'solo') { m.on = 0; c.killed++; give(c, [s], 'solo'); o = { k: 'solo', m: m, who: [s], w: [s], pt: PT.solo }; }
     else if (a.k === 'pair') { m.hit.push(s); if (m.hit.length < m.own.length) return { k: 'hold', m: m, who: [s], w: a.w, pt: 0 }; m.on = 0; c.killed++; give(c, m.own, 'pair'); m.own.forEach(function (x) { m.own.forEach(function (y) { if (x !== y) c.S[x].w[y] = (c.S[x].w[y] || 0) + 1; }); }); o = { k: 'pair', m: m, who: m.own.slice(), w: m.own.slice(), pt: PT.pair }; }
-    else { var f = a.w[0] === undefined ? m.own[0] : a.w[0]; if (m.big && m.own.length - m.hit.length > 1) { m.hit.push(f); return { k: 'hold', m: m, who: [s], w: [f], pt: 0, help: 1 }; } m.on = 0; c.killed++; give(c, [s, f], 'help'); c.S[s].w[f] = (c.S[s].w[f] || 0) + 1; c.S[f].got++; o = { k: 'help', m: m, who: [s], w: [s, f], pt: PT.help }; }
+    else { var f = a.w[0] === undefined ? m.own[0] : a.w[0]; if (m.big && m.own.length - m.hit.length > 1) { m.hit.push(f); return { k: 'hold', m: m, who: [s], w: [f], pt: 0, help: 1 }; } m.on = 0; c.killed++; give(c, [s], 'help'); c.S[s].w[f] = (c.S[s].w[f] || 0) + 1; c.S[f].got++; c.S[f].owe = (c.S[f].owe || 0) + 1; o = { k: 'help', m: m, who: [s], w: [s], f: f, pt: PT.help }; }
     if (!c.left()) { c.done = 1; o.win = 1; } return o;
   };
+  /* 有人幫過你 ➜ 你自己排好一句的時候，才拿到那 ＋150（o.ow）*/
+  var H0 = P.hit; P.hit = function (s, en) { var c = this, q = c.S[s], w = q && !c.end && q.owe ? 1 : 0, o; if (w) { q.owe--; q.pt += PT.help; q.help++; } o = H0.call(c, s, en); if (o && w) o.ow = PT.help; return o; };
   /* 名次：分數一樣 ➜ 排好的句子多的在前面 */
   P.rank = function () { var c = this; return c.seats.map(function (s) { return c.S[s]; }).sort(function (a, b) { return b.pt - a.pt || b.n - a.n || a.s - b.s; }); };
   /* 最佳搭檔：一起打倒最多隻的兩個人 */

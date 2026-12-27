@@ -40,7 +40,7 @@
     var D = this, S = D.lk.S, H = D.H, i, h; if (!S) return; h = S.pt || 0; if (h !== D._pt) { D._pt = h; H.me.lastChild.textContent = h; H.me.classList.remove('p'); void H.me.offsetWidth; H.me.classList.add('p'); }
     h = S.p + '/' + S.n + S.m; if (h !== D._mp) { D._mp = h; h = ''; for (i = 1; i <= S.n; i++) h += (i > 1 ? '<b class="' + (i <= S.p ? 'd' : '') + '"></b>' : '') + '<i class="' + (i < S.p || S.m === 'win' ? 'd' : i === S.p ? 'n' : '') + '">' + (i < S.p || S.m === 'win' ? OK : i === S.n ? DR : i) + '</i>'; H.mp.innerHTML = h; }
     /* 加分：自己排好、跟同伴一起打倒、同學幫了忙 */
-    if (S.ev && S.ev[0] !== D.evI) { D.evI = S.ev[0]; if (S.ev[1] !== 'boss' || D.rt - (D.wT0 || -9) > 1.4) D.tip('<b>+' + S.ev[2] + '</b>' + (S.ev[3].length ? '跟' + bd(S.ev[3][0]) + '號 一起打倒！' : ''), 1.7); }
+    if (S.ev && S.ev[0] !== D.evI) { D.evI = S.ev[0]; if (S.ev[1] !== 'boss' || D.rt - (D.wT0 || -9) > 1.4) D.tip(S.ev[1] === 'got' ? bd(S.ev[3][0]) + '號幫了你！排好這一句 ➜ <b>+' + S.ev[2] + '</b>' : '<b>+' + S.ev[2] + '</b>' + (S.ev[4] ? '<b>+' + S.ev[4] + '</b>' : '') + (S.ev[1] === 'help' ? '幫了' + bd(S.ev[3][0]) + '號！' : S.ev[3].length ? '跟' + bd(S.ev[3][0]) + '號 一起打倒！' : ''), S.ev[1] === 'got' ? 2.6 : 1.7); }
     if (D.wT !== undefined && D.rt > D.wT) { D.wT = undefined; D.who2(); }
     if (S.hp !== D._hp && D.aim && D.aim.k === 'boss') { D._hp = S.hp; D.hpFoe(Math.max(.02, S.hp)); }
   };

@@ -88,6 +88,8 @@ h1{margin:0;font-size:clamp(28px,3vw,44px)}
 #rmb em{font-style:normal;display:block;font-size:20px;color:var(--dim);font-weight:400}
 #lmsg{min-height:1.4em;color:var(--no);font-weight:700;font-size:26px}
 #out{border-color:#7A3A3A}
+/* 老師的電腦（畫面放大 175%，網頁只剩 466 高）：登入一頁看得完 */
+@media (orientation:landscape) and (max-height:640px){#login{margin-top:3vh;gap:10px}#login h1{font-size:34px;margin:0}#login input#pw{min-height:60px;font-size:36px}#login button{min-height:58px;font-size:28px;padding:8px 56px}}
 #app[hidden],#login[hidden]{display:none}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
 .top .sp{flex:1}
