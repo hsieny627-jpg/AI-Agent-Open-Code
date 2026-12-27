@@ -44,10 +44,11 @@ function ctr(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.t
 function earBtn(au){const b=H('button','ear','🔊 再 聽 一次');b.onclick=()=>{b.classList.add('on');say(au).then(()=>b.classList.remove('on'))};return b}
 async function play1(au){const b=$('#gbody .ear');if(b)b.classList.add('on');await say(au);if(b)b.classList.remove('on')}
 /* ── 答 ── */
-async function answer(ok,info){if(G.lock===G.q)return;G.lock=G.q;if(G.t)G.t.stop();const left=G.t?G.t.left():0,sec=G.t?G.t.sec():0,N=G.N||NQ;
-  G.Q.push([ok?1:0,ok?0:(info.yours==null?-1:1),Math.round(sec*10)/10,info.yours!=null&&sec<1?1:0,ok?Math.round(left*1000)/1000:0,info.idx]);G.res.push(ok?1:0);if(typeof mPub==='function')mPub(G);
+async function answer(ok,info){const me=G;if(!me||G.lock===G.q)return;G.lock=G.q;if(G.t)G.t.stop();const left=G.t?G.t.left():0,sec=G.t?G.t.sec():0,N=G.N||NQ;
+  G.Q.push([ok?1:0,ok?0:(info.yours==null?-1:info.oi||1),Math.round(sec*10)/10,info.yours!=null&&sec<1?1:0,ok?Math.round(left*1000)/1000:0,info.idx]);G.res.push(ok?1:0);if(typeof mPub==='function')mPub(G);
   if(ok){G.combo++;let p=100+Math.round(100*left);const m=(G.combo>=3?2:1)*(G.q===N-1?2:1)*(info.hm||1);p*=m;   /* 第六十次：⏱️ 你 來 拼 不 看 提示 ✖5（info.hm）*/G.score+=p;G.ok++;const c=ctr(B());fx('＋'+p+(m>1?'（✖'+m+'）':''),c[0]-60,c[1]-140);gHud();await okPage(info)}
   else{G.combo=0;G.wrong.push(info);if(info.x&&!G.re&&G.q<(G.N||NQ)-1){G.rq=G.rq||[];G.rq.push({x:info.x,at:G.q+2})}gHud();await noPage(info)}
+  if(G!==me)return;   /* 離開 這 個 遊戲、馬上 玩 下 一個 ＝ 上 一個 遊戲 慢 一步 才 唸完，不可以 跳過 新 遊戲 的 第 1 題 */
   G.q++;if(G.q>=N){end();return}next()}
 function wordBoxHTML(x,o){return '<div class="wrow">'+wordHTML(info2spec(x),Object.assign({dots:1},o||{}))+'</div>'}
 function info2spec(x){return x.spec||specOf(x)}
@@ -110,7 +111,7 @@ async function pk2Say(d,f,first,dead){if(!d.o.length)return;const cs=[...f.query
   '.pk2a{font-size:clamp(28px,4.4vh,44px);color:#FFE680;align-self:center}.pk2y{font-size:clamp(18px,2.4vh,24px);color:#E8FFE8;font-weight:800;margin-top:2px}'+
   '#fb.no.pk2s{gap:4px}#fb.no.pk2s .wrow{transform:scale(.8);margin:-12px 0}#fb.no.pk2s .tip,#fb.no.pk2s .sum{font-size:18px}'+
   '@keyframes pk2in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes pk2z{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';document.head.appendChild(st)})();
-function noPage(info){return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;f.dataset.au=info.au||'';
+function noPage(info){if(info.vq)return vqNo(info);return new Promise(async res=>{const f=$('#fb');f.className='no';f.hidden=false;f.dataset.au=info.au||'';
   f.innerHTML='<h2>'+(info.yours==null?'⏰ 時間 到':'❌ 再 看 一次')+'</h2>'+(info.yours!=null?'<div class="yo">你 選 的：<s class="en">'+info.yours+'</s></div>':'')+'<div class="tip">✅ 正確：</div>'+wordBoxHTML(info.x||info)+
     '<div class="sum">'+patTxt(info2spec(info.x||info))+'：<b>'+countOf(info2spec(info.x||info)).n+' 個 聲音</b></div>'+(info.tip?'<div class="tip">💡 '+info.tip+'</div>':'')+'<button class="btn go" id="fbGo" disabled>🔊 聽 …</button>';phMark(f.querySelector('.yo s'),[...f.querySelectorAll('.wrow .L')]);
   const go=$('#fbGo');await readWord(info2spec(info.x||info),info.au,f);await wait(300);await say(info.au);{const d=pk2Key(info);if(d&&f.contains(go)){const e=document.createElement('div');e.innerHTML=pk2HTML(d);f.insertBefore(e.firstChild,go);if(f.scrollHeight>f.clientHeight+2)f.classList.add('pk2s');let sk=false,r1=false;const mo=pk2Mou(d);await pk2Say(d,f,()=>{r1=true;go.disabled=false;go.textContent='⏭ 我 懂了';go.onclick=()=>{sk=true;f.hidden=true;res()}},()=>sk||(mo&&r1));if(sk)return;if(mo&&!(window.__PHFAST&&!window.__PHFB)){await mouShow(mo.y,mo.o);if(sk)return;f.hidden=true;res();return}   /* 第一百二十八次：短 o／短 u 搞混 ➜ 第 2 次 換成 o 🆚 u 嘴巴 比 一比（_mouth_ou.js）*/   /* 第九十次：現場任務 也 唸出來；第九十一次：唸 兩次＋〔⏭ 我 懂了〕*/}}go.disabled=false;go.textContent='▶ 繼續';if(window.__PHFAST){f.hidden=true;res();return}go.onclick=()=>{f.hidden=true;res()}})}
@@ -455,7 +456,7 @@ function mPub(g){const D=MLDB();if(!MP||!D||!g||!g.live||typeof SCID==='undefine
   if(typeof XLV!=='undefined'&&D===LDB)XLV.prog(MP.room,MP.t,SCID,o);else D.set('rooms/'+MP.room+'/crp/'+SCID,Object.assign(o,{t:MP.t}))}
 function mMsg(t,extra){$('#game').hidden=false;B().innerHTML='<div class="pnl" style="padding:26px 30px;text-align:center;max-width:900px"><div style="font-size:72px">🗺️</div><h2 class="st">'+t+'</h2>'+(extra||'')+'</div>'}
 function mStart(pk){const st=/^st([mb])(\d+)$/.exec(pk);if(st)stgStart(st[1],st[2]==='25'?0:+st[2],st[2]==='25');else if(GM[pk])start(pk);else return;
-  if(G){G.live=1;G.pk=pk;if(!st)G.N=10}const go=$('#gGo');if(go)go.click()}
+  if(G){G.live=1;G.pk=pk;if(!st&&pk!=='vw')G.N=10}const go=$('#gGo');if(go)go.click()}
 window.xForce=function(){const g=G;if(!g||!g.live||g.sent)return false;if(g.t)g.t.stop();TOK++;rec(g);mPub(g);G=null;$('#fb').hidden=true;mMsg('⏰ 時間 到！','<div class="cap">答了 '+g.res.length+' 題，對 '+g.ok+' 題，成績 送 給 老師 了。👀 抬頭 看 大螢幕</div>');return true};
 function mOn(v){if(!MP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e){}
   if(!v||!v.on||v.set!=='pm'||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.res.length){const g=G;rec(g);mPub(g);G=null;mMsg('✅ 老師 結束 了，謝謝！','<a class="btn go" href="../live/index.html">⬅ 回 現場任務</a>')}

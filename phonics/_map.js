@@ -152,14 +152,14 @@ async function scPlay(i,mode,root){root=root||$('#stage');const inGame=root!==$(
   alignRows(root,S.al||'col');root.classList.toggle('hhs',!!S.hh);ALG=[root,S.al||'col'];if(S.ltr)setTimeout(()=>alignLtr(root),0);const cap=qs(root,'.cap'),rowsOf=()=>S.rows;if(S.cv)return cvPlay(i,mode,root,me,inGame);if(S.how)return howPlay(i,mode,root,me,inGame);if(S.more)qs(root,'#more2').onclick=()=>more2(root);
   const sum=(ri,r)=>{if(r.x)return;const C=countOf(r.s);qs(root,'[data-sum="'+ri+'"]').innerHTML=patTxt(r.s)+'：'+C.b+' 個 方框、<b>'+C.n+' 個 聲音</b>'+(C.v>1?'、'+C.v+' 個 紅框 ＝ '+C.v+' 個 音節':'')};
   if(ALL){rowsOf().forEach((r,ri)=>{sum(ri,r);if(r.dim)qs(root,'.wrow[data-r="'+ri+'"]').style.opacity=.6});if(S.pw)pcShow(S.pw,root,me,1);capShow(cap,S);scDone(i,root,inGame);return}
-  let solo='';for(let ri=0;ri<S.rows.length;ri++){if(me!==TOK)return;const r=S.rows[ri],row=qs(root,'.wrow[data-r="'+ri+'"]'),bx=qsa(row,'.bx'),all=[];if(!inGame&&!FAST&&ri){try{row.closest('.rw').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}parse(r.s).forEach(B=>B.forEach(b=>all.push(b)));
+  for(let ri=0;ri<S.rows.length;ri++){if(me!==TOK)return;const r=S.rows[ri],row=qs(root,'.wrow[data-r="'+ri+'"]'),bx=qsa(row,'.bx'),all=[];if(!inGame&&!FAST&&ri){try{row.closest('.rw').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}parse(r.s).forEach(B=>B.forEach(b=>all.push(b)));
     /* (1) 方框＋字母 一個 一個 出來（引導 思考：先 不 出 聲，學生 自己 先 唸）*/
     if(THINK){bx.forEach(e=>e.classList.remove('hid'));if(!await think(root,ri===0?'🤔 先 自己 唸唸 看：每 一個 字母 是 什麼 聲音？':'🤔 跟 上面 比，哪裡 不一樣？先 自己 唸 唸 看',me))return}
     /* 2026-12-27 第一百五十次 老師訊息 100：只有一個聲音的那一行（he 的 h、she 的 sh、no 的 n、tall 的 t、where 的 wh）＝ 字母、音標、圓點一起出來，**只唸一次**（以前同一個聲音連唸 4 次）*/
-    if(r.au&&!r.s.startsWith('[')&&countOf(r.s).n===1){bx.forEach(e=>e.classList.remove('hid'));qsa(row,'.tl[data-t]').forEach(t=>t.classList.remove('hide'));await wait(350);if(me!==TOK)return;qsa(row,'.dt i').forEach(d=>d.classList.add('on'));await sayWhole(row,r.au,me);if(me!==TOK)return;sum(ri,r);if(r.dim)row.style.opacity=.6;solo=r.au;await wait(700);continue}
-    /* 上一行剛唸過這個聲音 ➜ 這一行的第一個字母只發亮、不再唸（h ➜ e ➜ he），同一個聲音不會連續聽到兩次 */ const had=solo;solo='';
+    if(r.au&&!r.s.startsWith('[')&&countOf(r.s).n===1){bx.forEach(e=>e.classList.remove('hid'));qsa(row,'.tl[data-t]').forEach(t=>t.classList.remove('hide'));await wait(350);if(me!==TOK)return;qsa(row,'.dt i').forEach(d=>d.classList.add('on'));await sayWhole(row,r.au,me);if(me!==TOK)return;sum(ri,r);if(r.dim)row.style.opacity=.6;await wait(700);continue}
+    /* 2026-12-27 老師訊息 112：字母一亮，就一定唸它的聲音（he 第二行的 h 也要唸；以前只發亮、沒有聲音 ＝ 學生以為壞了）*/
     for(let bi=0;bi<bx.length;bi++){if(me!==TOK)return;const el=bx[bi],b=all[bi];el.classList.remove('hid');const cks=qsa(el,'.ck');
-      for(let ci=0;ci<b.ch.length;ci++){const c=b.ch[ci],a=c.au||auOf(c.t,b.coda);if(r.once){const tl=qs(cks[ci],'.tl[data-t]');if(tl)tl.classList.remove('hide');qsa(cks[ci],'.dt i').forEach(d=>d.classList.add('on'))}if(!a||c.sil){await wait(300);continue}cks[ci].classList.add('on');if(had&&had===a&&!bi&&!ci)await wait(420);else await sayW(a,me);cks[ci].classList.remove('on')}}
+      for(let ci=0;ci<b.ch.length;ci++){const c=b.ch[ci],a=c.au||auOf(c.t,b.coda);if(r.once){const tl=qs(cks[ci],'.tl[data-t]');if(tl)tl.classList.remove('hide');qsa(cks[ci],'.dt i').forEach(d=>d.classList.add('on'))}if(!a||c.sil){await wait(300);continue}cks[ci].classList.add('on');await sayW(a,me);cks[ci].classList.remove('on')}}
     /* (2) 合 起來 唸（〔1️⃣ 單字 唸 一次〕＝ 這裡 不 唸，最後 才 唸）*/
     if(r.au&&(!ONE||r.once)){if(THINK&&!await think(root,'🤔 合 起來 怎麼 唸？',me))return;await sayWhole(row,r.au,me)}
     if(r.once){if(me!==TOK)return;sum(ri,r);await wait(500);continue}   /* not：每一步 n、o、t 各唸一次 ➜ 合起來 */
@@ -534,6 +534,6 @@ function m3How(){capAni(M3K==='spell'?{cap:'🧱 聲音 積木：聽到 一個 �
 {const cur=M3?3:M2?2:1,nv=H('div','vnav','<a class="vbtn'+(cur===1?' cur':'')+'" href="map.html#map">🗺️ 拼音 地圖</a><a class="vbtn'+(cur===2?' cur':'')+'" href="map2.html#map">🆕 新版（▲▼ 直接 換）</a><a class="vbtn'+(cur===3?' cur':'')+'" href="map3.html">🧱 聲音 積木 拼字台</a><a class="vbtn hm" href="index.html">🔤 自然發音 首頁</a><a class="vbtn hm" href="../index.html">🏠 總首頁</a>');
   if(M2||M3)document.body.insertBefore(nv,document.body.firstChild);else{const sm=$('#s_map');nv.id='mnav';nv.hidden=TAB!=='map';sm.parentNode.insertBefore(nv,sm)}}
 if(M3){document.body.classList.add('m3');$('#m3').hidden=false;qsa(document,'main>.scr').forEach(e=>e.hidden=true);if($('#tabs'))$('#tabs').style.display='none';m3New();if(!LS.g('m3intro',0)&&!FAST){LS.s('m3intro',1);m3How()}}
-window.PHM={RDL:()=>RDL,pracPool,m3Opts,STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start,QW,GM,q25Seq,MAPC};
+window.PHM={RDL:()=>RDL,vw:k=>{const n=typeof RDL==='undefined'?-1:RDL.findIndex(x=>x[2]===k);if(n>=0)rdGo(n);return n},pracPool,m3Opts,STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start:(k,o)=>start(k,o),QW,GM,q25Seq,MAPC};
 /*__ROAD__*/
 })();
