@@ -7,7 +7,7 @@
  * 字首音 的 字：只 用 開頭 是 那 個 字母「最 常見 的 聲音」的 字（a ＝ ant 的 ㄝㄚ，不 用 apron；g ＝ gas，不 用 gem）。*/
 (function (root) {
   var A = [
-    { L: 'a', k: 'ae', au: 's_ae', cf: ['e', 'u', 'o'], w: [['ant', 'a.n.t', 'az_ant', '螞蟻', '🐜'], ['angry', 'a.n|g.r.y=ee', 'az_angry', '生氣的', '😠']] },
+    { L: 'a', k: 'ae', au: 's_ae', cf: ['e', 'u', 'o'], w: [['ant', 'a.n.t', 'az_ant', '螞蟻', '🐜'], ['angry', 'a.n=ng|g.r.y=ee', 'az_angry', '生氣的', '😠']] },
     { L: 'b', k: 'b', au: 's_b', cf: ['p', 'd'], w: [['bag', 'b.a.g', 'b-ae-g', '袋子', '👜'], ['bed', 'b.e.d', 'b-eh-d', '床', '🛏️'], ['bus', 'b.u.s', 'b-uh-s', '公車', '🚌'], ['box', 'b.o.x', 'az_box', '盒子', '📦']] },
     { L: 'c', k: 'k', au: 's_k', cf: ['g'], w: [['cat', 'c.a.t', 'k-ae-t', '貓', '🐱'], ['cap', 'c.a.p', 'k-ae-p', '帽子', '🧢'], ['cup', 'c.u.p', 'k-uh-p', '杯子', '🥤'], ['can', 'c.a.n', 'k-ae-n', '罐子；會', '🥫']] },
     { L: 'd', k: 'd', au: 's_d', cf: ['t', 'b'], w: [['dog', 'd.o.g', 'd-aa-g', '狗', '🐶'], ['dad', 'd.a.d', 'd-ae-d', '爸爸', '👨'], ['dig', 'd.i.g', 'd-ih-g', '挖', '⛏️'], ['dot', 'd.o.t', 'd-aa-t', '點', '⚫']] },
