@@ -8,6 +8,7 @@
 - `_a3.js` `ORD = ['fish','hoop']` ＝ 現在正式的 ⚔️ 只有這兩種；**改好一種、老師說可以，才加進去**。還沒改的 18 種：kick swing hammer mech beam dragon cannon siege blade snake gem storm top tower gun race hockey light。
 - 每答完 3 題打一場、一場 22 秒、輸贏不算成績（AI 定的）；太慢的平板連續 2 場 ➜ 這台不再開 3D。
 - 檢查 `MODE=hoop,fish VP=寬x高 node vs/_verify_calm.js`。
+- **🏁 母音家族 25 題 次第闖關（`vs/_v8.js`，三、四年級都有）**：主題 `phv81`～`phv85` ＝ 母音站的 5 個闖關（① 家族 1➜2➜3➜複習 ② 4➜5➜6➜複習 ③ 大複習 1～6 ④ 7➜8➜複習 ⑤ 總複習 1～8）。題目 ＝ `phonics/_vow8_bank.js` 365 題，**第幾題 ＝ 題庫的題號，不可以改**；題目的 `f` ＝ 家族號碼＋題型（`1ls`、`9sw`）；`seq` 25 格（一格可以有好幾種題型，隨機一種）＋`sqp:1`（老師選 10／15／20／25 題都從第一個家族走到複習，`_vs.js` `pickFam()`）。聽力題兩邊同一題、沒有圖和中文。檢查 `K=phv81 GOAL=10|25 node vs/_verify_v8.js`、`ONLY=phv81,… node vs/_verify_q.js`、`_verify_fit.js`。
 - 🎮 拼字遊戲的 4 個主題（`phgob phgoa phgo3 phgo4`）題目改成白話：哪一個是母音？／聲音是怎麼排的？／拍手拍幾下？／把字切成 2 塊，切在哪裡？（`_more.js` `goTopics`，題號沒有變）。
 
 ## 2026-12-25 第一百五十次：✍️ 期末句型放進左右對戰（`se`）＋題目頁一定放得下
