@@ -72,7 +72,7 @@
     if (g.en <= 0) tire(g);
   };
   /* 沒有 ⚡ ➜ 點字不用衝過去：字自己變成光飛進主角 */
-  var TP = P.tap; P.tap = function (q) { var g = this, s = g.cur; if (!s || !s.chg || s.done) return TP.call(g, q); if (q.on !== 1 || g.lockT > 0 || g.p.st !== 'play') return; if (!g.good(q)) return g.bad(q); q.on = 2; g.take(q); };
+  var TP = P.tap; P.tap = function (q) { var g = this, s = g.cur; if (!s || !s.chg || s.done) return TP.call(g, q); if ((q.on !== 1 && q.on !== 4) || g.lockT > 0 || g.p.st !== 'play') return; if (s.q.ch && !W.CH.can(g, q)) return; if (!g.good(q)) return g.bad(q); q.on = 2; g.take(q); };
   var HF = P.hitFoe; P.hitFoe = function (x, y) { if (this.tz && this.tz.st) { return 0; } return HF.call(this, x, y); };
   var HS = P.hitSign; P.hitSign = function (x, y) { if (this.tz && this.tz.st) return 0; return HS.call(this, x, y); };
 

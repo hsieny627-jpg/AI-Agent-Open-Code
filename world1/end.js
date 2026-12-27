@@ -18,26 +18,26 @@
   function css() { if (document.getElementById('w1ecss')) return; var s = document.createElement('style'); s.id = 'w1ecss'; s.textContent = CSS; document.head.appendChild(s); }
 
   /* 第一次作答的結果：同一句後來又做對，還是算「第一次沒排對」*/
-  W.first = function (L) { var m = {}, A = []; L.forEach(function (q) { if (m[q.en]) { if (!q.miss) m[q.en].later = 1; return; } var o = { en: q.en, z: q.z, t: q.t, q: q.q, miss: q.miss, wr: q.wr || [], later: 0 }; m[q.en] = o; A.push(o); }); return A; };
+  W.first = function (L) { var m = {}, A = []; L.forEach(function (q) { if (q.q && q.q.ch) return; /* 選一個：一題一筆（ask.js），整組的不算 */ if (m[q.en]) { if (!q.miss) m[q.en].later = 1; return; } var o = { en: q.en, z: q.z, t: q.t, q: q.q, miss: q.miss, wr: q.wr || [], later: 0 }; m[q.en] = o; A.push(o); }); return A; };
   /* 下一局先出：這一局第一次沒排對、後來也還沒有第一次就排對的句子 */
-  P.redoSave = function (A) { var g = this, k = 're_' + (g.o.set || g.o.g), B = A.filter(function (q) { return q.miss; }).map(function (q) { return q.en; }); LS(k, JSON.stringify(B.slice(0, 12))); return B; };
+  P.redoSave = function (A) { if (this.o && this.o.tp) return []; /* 老師選的題目：ask.js 一題一題記 */ var g = this, k = 're_' + (g.o.set || g.o.g), B = A.filter(function (q) { return q.miss; }).map(function (q) { return q.en; }); LS(k, JSON.stringify(B.slice(0, 12))); return B; };
   P.redoLoad = function () { try { return JSON.parse(LS('re_' + (this.o.set || this.o.g)) || '[]') || []; } catch (e) { return []; } };
 
   W.cert = function (g) {
-    W.menuCss(); css(); var S = g.stat, A = W.first(S.sen), n = A.length || 1, B = A.filter(function (q) { return q.miss; }), okn = A.length - B.length, pc = okn / n, m, L, C = [], ft, go, cur = -1, dead = 0, on = 1; g.redoSave(A);
+    W.menuCss(); css(); var S = g.stat, A = W.first(S.sen), tp = g.o && g.o.tp, UN = tp ? '題' : '句', n = A.length || 1, B = A.filter(function (q) { return q.miss; }), okn = A.length - B.length, pc = okn / n, m, L, C = [], ft, go, cur = -1, dead = 0, on = 1; g.redoSave(A);
     var C0 = 2 * Math.PI * 42, ring = '<div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="rgba(6,14,44,.7)" stroke="rgba(160,190,255,.28)" stroke-width="11"/><circle cx="50" cy="50" r="42" fill="none" stroke="' + (pc === 1 ? '#ffd23c' : '#3ddc84') + '" stroke-opacity="' + (pc ? 1 : 0) + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + (C0 * pc).toFixed(1) + ' 400" transform="rotate(-90 50 50)"/></svg><b>' + okn + '／' + A.length + '</b></div>';
-    m = el(g.ui, 'w1m w1c w1e', '<div class="tp1">' + ring + '<div class="h"><h2>' + (B.length ? '這 ' + B.length + ' 句，再聽兩次！' : '全部第一次就排對！') + '</h2><p>' + (B.length ? '<em>✖ <s class="en">is</s></em> 你點的字<strong class="en">am</strong> 正確的字' : '一句都沒有錯，太厲害了！') + '</p></div><div class="cn">' + (g.cn || W.star() + '<b>' + g.coin + '</b>') + '</div></div><div class="ls"></div><div class="ft"><button class="go"></button><button class="pk">回首頁</button></div>');
+    m = el(g.ui, 'w1m w1c w1e', '<div class="tp1">' + ring + '<div class="h"><h2>' + (B.length ? '這 ' + B.length + ' ' + UN + '，再聽兩次！' : tp ? '全部第一次就答對！' : '全部第一次就排對！') + '</h2><p>' + (B.length ? tp ? '<em>✖ 你選的</em><strong>正確答案</strong>' : '<em>✖ <s class="en">is</s></em> 你點的字<strong class="en">am</strong> 正確的字' : '一' + UN + '都沒有錯，太厲害了！') + '</p></div><div class="cn">' + (g.cn || W.star() + '<b>' + g.coin + '</b>') + '</div></div><div class="ls"></div><div class="ft"><button class="go"></button><button class="pk">回首頁</button></div>');
     m.addEventListener('pointerdown', function (e) { e.stopPropagation(); W.unlock(); }); L = m.querySelector('.ls'); ft = m.querySelector('.ft'); go = ft.querySelector('.go'); g._end = m;
     (B.length ? B : A).forEach(function (q, i) {
       var bad = {}, d, c; q.wr.forEach(function (w) { (bad[w[0]] = bad[w[0]] || []).indexOf(w[1]) < 0 && bad[w[0]].push(w[1]); });
       /* 一個英文字一欄，中文在正下方；句點、問號緊緊靠著最後一個字母 */
-      var h = '', t = q.t, j, one = function (j, pn) { var b = bad[j]; return '<div class="t' + (pn ? ' pn' : '') + (b ? ' bd' : '') + '" data-j="' + j + '"><i class="x en">' + (b ? '✖ ' + b.slice(0, 2).map(function (x) { return '<s>' + W.wd(x) + '</s>'; }).join(' ') : '') + '</i><b class="en">' + W.wd(t[j][0]) + '</b></div>'; };
-      for (j = 0; j < t.length; j++) { var pn = t[j + 1] && /^[.?!]$/.test(t[j + 1][0]); h += '<div class="k"><div class="bs">' + one(j) + (pn ? one(j + 1, 1) : '') + '</div><u>' + t[j][1] + (pn ? t[j + 1][1] : '') + '</u></div>'; if (pn) j++; }
-      d = el(L, 'cd', '<div class="g">' + h + '<div class="zz keepsp">' + q.z.replace(/ /g, '&nbsp;') + '</div></div><div class="sp"><button class="hr" aria-label="再聽一次">' + SV.spk + '</button><div class="dt"><i></i><i></i></div></div>');
+      var one0 = function (j) { return '<div class="t" data-j="' + j + '"><b class="en">' + W.wd(t[j][0]) + '</b></div>'; }, h = '', t = q.t, j, one = function (j, pn) { var b = bad[j]; return '<div class="t' + (pn ? ' pn' : '') + (b ? ' bd' : '') + '" data-j="' + j + '"><i class="x en">' + (b ? '✖ ' + b.slice(0, 2).map(function (x) { return '<s>' + W.wd(x) + '</s>'; }).join(' ') : '') + '</i><b class="en">' + W.wd(t[j][0]) + '</b></div>'; };
+      if (q.q && q.q.c1) h = W.CH.wrong(q, one0); else for (j = 0; j < t.length; j++) { var pn = t[j + 1] && /^[.?!]$/.test(t[j + 1][0]); h += '<div class="k"><div class="bs">' + one(j) + (pn ? one(j + 1, 1) : '') + '</div><u>' + t[j][1] + (pn ? t[j + 1][1] : '') + '</u></div>'; if (pn) j++; }
+      d = el(L, 'cd', '<div class="g">' + h + (q.z ? '<div class="zz keepsp">' + esc(q.z).replace(/ /g, '&nbsp;') + '</div>' : '') + '</div><div class="sp"><button class="hr" aria-label="再聽一次">' + SV.spk + '</button><div class="dt"><i></i><i></i></div></div>');
       c = { d: d, q: q, n: B.length ? 0 : 2 }; if (!B.length) d.querySelector('.dt').style.display = 'none'; C.push(c); d.addEventListener('click', function () { on = 0; play(i, 1); });
     });
     function left() { return C.reduce(function (a, c) { return a + Math.max(0, 2 - c.n); }, 0); }
-    function foot() { var r = left(); go.classList.toggle('lk', !!r); go.innerHTML = r ? LOCK + '<span>每一句聽 2 次（' + (C.length * 2 - r) + '／' + C.length * 2 + '）</span>' : '▶ ' + (g.next ? '下一步' : '再玩一次'); ft.querySelector('.pk').style.display = r || g.next ? 'none' : ''; }
+    function foot() { var r = left(); go.classList.toggle('lk', !!r); go.innerHTML = r ? LOCK + '<span>每一' + UN + '聽 2 次（' + (C.length * 2 - r) + '／' + C.length * 2 + '）</span>' : '▶ ' + (g.next ? '下一步' : '再玩一次'); ft.querySelector('.pk').style.display = r || g.next ? 'none' : ''; }
     function lit(c, i) { [].forEach.call(c.d.querySelectorAll('.bs'), function (b) { var on = 0; [].forEach.call(b.children, function (k) { var y = +k.getAttribute('data-j') === i; k.classList.toggle('lt', y); if (y) on = 1; }); b.classList.toggle('sc', !!on); }); }
     /* 唸一句：唸到哪個字，那個字就變大；唸完才算一次 */
     function play(i, one) {

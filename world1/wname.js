@@ -36,7 +36,7 @@
   var BG = P.begin; P.begin = function () { this.ulN = 0; var r = BG.apply(this, arguments); fresh(this); return r; };
   var EN0 = P.enter; P.enter = function (z) { var g = this; if (!g.lapGo && (g.H.en || W._nm)) fresh(g); return EN0.call(g, z); };
   var SL = P.slots; P.slots = function () { this.tT = (this.rt || 0) + .6; return SL.apply(this, arguments); };
-  var TK = P.take; P.take = function (q) { var g = this, s = g.cur, n = s ? s.i : 0; if (s && s.q) { css(); EN.bar(g); EN.gain(g, q.el, Math.max(0, (g.rt || 0) - (g.tT || 0)), n ? 3 : 6, n ? 6 : 11); g.tT = g.rt || 0; } return TK.call(g, q); };
+  var TK = P.take; P.take = function (q) { var g = this, s = g.cur, n = s ? s.i : 0; if (s && s.q) { css(); EN.bar(g); EN.gain(g, q.el, Math.max(0, (g.rt || 0) - (g.tT || 0)), n && !s.q.ch ? 3 : 6, n && !s.q.ch ? 6 : 11); /* 選一個：每一題都要讀題目，都用第一個字的秒數 */ g.tT = g.rt || 0; } return TK.call(g, q); };
   var BD = P.bad; P.bad = function (q) { var g = this; if (live(g)) { EN.bar(g); EN.lose(g); g.tT = g.rt || 0; } return BD.call(g, q); };
 
   /* ===== 最後一擊 ===== */

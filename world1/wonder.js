@@ -34,7 +34,7 @@
   P.clockUI = function () { var g = this, d = g.H.tm, t = Math.max(0, Math.ceil(g.left)), s = Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); if (!d) d = g.H.tm = el(g.ui, 'tm', W.CLK + '<b></b>'); if (g.tmS !== s) { g.tmS = s; d.lastChild.textContent = s; d.classList.toggle('hu', t <= 30); } };
   /* 時間到：讓學生把這一句做完（最多再 25 秒）*/
   P.timeUp = function () {
-    var g = this, s = g.cur; if (g.over || g.trp) return; if (g.left > -25 && (g.vk || (s && !s.done) || g.t < (g.sayT || 0))) return; g.over = 1; if (s && !s.done && s.q) { g.stat.sen.push({ en: s.q.en, z: s.q.z, t: s.q.t, q: s.q, miss: Math.max(1, s.miss), wr: s.wr || [] }); g.dropSta(s); } if (g.away()) g.settle(); g.supEnd(); g.wow('時間到！'); CL0.call(g);
+    var g = this, s = g.cur; if (g.over || g.trp) return; if (g.left > -25 && (g.vk || (s && !s.done) || g.t < (g.sayT || 0))) return; g.over = 1; if (s && !s.done && s.q) { if (s.q.ch) W.CH.left(g, s.q); else g.stat.sen.push({ en: s.q.en, z: s.q.z, t: s.q.t, q: s.q, miss: Math.max(1, s.miss), wr: s.wr || [] }); g.dropSta(s); } if (g.away()) g.settle(); g.supEnd(); g.wow('時間到！'); CL0.call(g);
   };
   var CL0 = P.clear;
   P.clear = function () { var g = this; g.supEnd(); if (g.run && g.left > 25 && !g.over) return g.nextLap(); g.over = 1; CL0.call(g); };
@@ -46,16 +46,16 @@
   /* ===== 出哪一題 ===== */
   function findQ(g, en) { var r = null, b = g.o.Q ? { a: g.o.Q } : W1BANK[g.o.g || 3]; Object.keys(b).forEach(function (z) { b[z].forEach(function (x) { [].concat(x).forEach(function (y) { if (y.en === en) r = y; }); }); }); return r; }
   P.pick = function (s) {
-    var g = this, u = g.used = g.used || {}, R = g.redo = g.redo || [], L, q, i, b; if (g.demoQ) return g.demoQ; if (s && s.keep) { q = s.keep; s.keep = null; return q; } g.nq = (g.nq || 0) + 1;
+    var g = this, u = g.used = g.used || {}, R = g.redo = g.redo || [], L, q, i, b; if (g.demoQ) return g.demoQ; if (s && s.keep) { q = s.keep; s.keep = null; return q.ch ? W.CH.rest(q) : q; } g.nq = (g.nq || 0) + 1; if (g.o.tp) return W.CH.pick(g, s);
     /* 沒排對的：地宮、魔王一定先出；其他的站隔一題出一次 */
     L = R.filter(function (r) { return g.nq - r.n >= 2 || (s && (s.dun || s.last)); }); if (L.length && (s && (s.dun || s.last) || !g.wasR)) { i = L[0]; R.splice(R.indexOf(i), 1); g.wasR = 1; u[i.q.en] = 1; return i.q; } g.wasR = 0;
     b = g.o.Q || W1BANK[g.o.g || 3][1 + (g.lap || 0) % 4]; L = b.filter(function (q) { return !u[q.en]; }); if (!L.length && !g.o.Q) for (i = 1; i < 5; i++) L = L.concat(W1BANK[g.o.g || 3][i].filter(function (q) { return !u[q.en]; })); if (!L.length) { g.used = u = {}; L = b; } if (s && s.dun) { q = L.filter(function (q) { return q.t.length <= 5; }); if (q.length) L = q; } q = pickR(L); u[q.en] = 1; return q;
   };
   /* 排完一句（P.lit ＝ 開始唸整句）：記下來哪些要再出 */
-  var LT0 = P.lit; P.lit = function (q) { var g = this, s = g.cur; LT0.call(g, q); g.sayT = g.t + .4 + (q.s || 1.5) + .5; if (g.demoQ || !g.redo) return; g.redo = g.redo.filter(function (r) { return r.q.en !== q.en; }); if (s && s.miss) g.redo.push({ q: q, n: g.nq }); };
+  var LT0 = P.lit; P.lit = function (q) { var g = this, s = g.cur; LT0.call(g, q); g.sayT = g.t + .4 + (q.s || 1.5) + .5; if (g.demoQ || !g.redo) return; if (q.tp) return W.CH.done(g, s, q); g.redo = g.redo.filter(function (r) { return r.q.en !== q.en; }); if (s && s.miss) g.redo.push({ q: q, n: g.nq }); };
 
   /* ===== 開始一局 ===== */
-  var BG0 = P.begin; P.begin = function () { var g = this; BG0.call(g); g.left = g.o.sec || 300; g.run = 1; g.over = 0; g.nq = 0; g.wasR = 0; g.kc = 0; g.deck = []; g.vo = shuf([0, 1, 2, 3]); g.vo.splice(g.vo.indexOf(0), 1); g.vo.unshift(0); g.nb = 0; g.vi = 0; g.redo = g.redoLoad().map(function (en) { var q = findQ(g, en); return q && { q: q, n: -9 }; }).filter(Boolean); css(); if (g.arm) { g.arm(null); g.hero.fly(null); g.wgk = null; } (g.st || []).forEach(function (s) { if (s.bk) s.va = g.vo[g.nb++ % 4]; }); };
+  var BG0 = P.begin; P.begin = function () { var g = this; BG0.call(g); g.left = g.o.sec || 300; g.run = 1; g.over = 0; g.nq = 0; g.wasR = 0; g.kc = 0; g.deck = []; g.vo = shuf([0, 1, 2, 3]); g.vo.splice(g.vo.indexOf(0), 1); g.vo.unshift(0); g.nb = 0; g.vi = 0; if (g.o.tp) W.CH.begin(g); g.redo = g.o.tp ? [] : g.redoLoad().map(function (en) { var q = findQ(g, en); return q && { q: q, n: -9 }; }).filter(Boolean); css(); if (g.arm) { g.arm(null); g.hero.fly(null); g.wgk = null; } (g.st || []).forEach(function (s) { if (s.bk) s.va = g.vo[g.nb++ % 4]; }); };
   var EN0 = P.enter; P.enter = function (zi) {
     var g = this, z = W.Z[zi], old = LS('seen') === '1', L; g.vk = null; g.mode = null; if (!g.lapGo) { g.lap = 0; g.run = 0; g.over = 0; } g.supEnd && g.sp && g.supEnd(); (g.chs || []).forEach(function (q) { q.t = 99; }); g.chUp && g.chUp(0); g.signs = []; g.frz = 0; S.uGy.value = 0; if (g.gi) { g.gi = 0; g.hero.big = 0; } g.shd = 0; if (g.shM) g.shM.visible = false; if (g.xc) { g.xc = null; } g.mt = []; if (g.pp0) g.look1(LAP[0]);
     EN0.call(g, zi); if (g._how) return; L = LP(g); g.look1(L);
