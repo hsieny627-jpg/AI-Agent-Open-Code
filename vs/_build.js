@@ -225,7 +225,8 @@ ${require('../score/_l3.js').css}
 #vcv .vil{width:min(1050px,97vw);display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}#vcv .vil li{padding:5px 12px;font-size:20px;line-height:1.22;gap:10px}#vcv .vil li i{white-space:nowrap}
 #vcv .vbig{min-height:56px;font-size:27px;padding:4px 28px}#vcv .vghost{min-height:48px}
 #vcv .vpmd{margin:0}#vcv .vpmd .pmd,#vcv .vpmd .pmd.a3{height:122px}#vcv .vpmd .pmst{gap:5px}#vcv .vpmd .pmst span,#vcv .vpmd .pmd.a3~.pmst span{font-size:20px;line-height:1.15;padding:3px 10px}#vcv .vpmd~.vil{gap:5px 10px}#vcv .vpmd~.vil li{padding:3px 12px}
-.vh{gap:7px;padding:7px 12px 8px}.vq{font-size:31px;line-height:1.18;padding:4px 10px}.vb{font-size:33px;line-height:1.15;min-height:58px}.vtfc,.vsen{font-size:30px;padding:10px}.vst{font-size:17px;line-height:1.15}
+.vh{gap:7px;padding:7px 12px 8px}.vq{font-size:31px;line-height:1.34;padding:7px 10px}.vb{font-size:33px;line-height:1.15;min-height:58px}.vtfc,.vsen{font-size:30px;padding:10px}.vst{font-size:17px;line-height:1.15}.vh:not(.q1) .vo.zy .vb{font-size:38px}.vh.q1:not(.q3) .vo.zy .vb{font-size:30px}.vh:not(.q2) .vq .vask{font-size:20px;line-height:1.15;margin-bottom:0}
+.vh.fb{flex-flow:row wrap;align-content:center;gap:5px 10px}.vh.fb>*{flex:0 1 auto}.vh.fb .vfh{font-size:24px;line-height:1.15}.vh.fb .vrgt{flex:0 1 auto;min-width:56%}.vh.fb .vwhy{margin:0}.vh.fb .w3{margin:0;padding:3px 8px}.vh.fb .vwrg s .vazL,.vh.fb .vwrg s .vzy,.vh.fb .vwrg s .vazz,.vh.fb .vwrg s .gok{font-size:19px}.vh.fb .rp2{min-height:44px;padding:4px 12px}.vh.fb.t3{gap:1px 10px;padding-top:2px;padding-bottom:2px}.vh.fb.t3 .rp2{min-height:36px;padding:1px 12px}
 }
 /* 這 一頁 自己 問 左邊、右邊 登入 ➜ 不 用「請問 這是您嗎？」*/#scwho,#scbar{display:none!important}`;
 const PMD = require('./_pmdemo.js');   /* 2026-12-14 第一百一十八次：5 種 玩法 秒懂 動畫 */
