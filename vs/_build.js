@@ -38,6 +38,8 @@ const MEMLB = {}, FILLBAD = [];
       const x = BK.enrich(dir, { q: s, o: [s], sp: s }); if (!BK.okZ(x.az, s) || !x.au || x.ag.some(w => /[A-Za-z]/.test(w[0]) && !w[1] && !/^(to|a|an|the)$/i.test(w[0]))) { FILLBAD.push(k + ' ' + s + '｜' + x.az + '｜' + (x.au ? '' : '沒有語音') + '｜' + x.ag.filter(w => !w[1]).map(w => w[0]).join(',')); return; }
       q.ae = s; q.az = x.az; q.au = x.au; q.ag = x.ag.reduce((o, w) => { if (/^[.?!,]+$/.test(w[0]) && o.length) o[o.length - 1] = [o[o.length - 1][0] + w[0], o[o.length - 1][1]]; else o.push(w); return o; }, []); }); }
   qs.forEach(q => { if (!q.ag.length) q.ag = [[q.ae, q.az]]; });   /* 沒有 逐字 中文 ＝ 整個 答案 ＋ 中文 意思 */
+  /* 2026-12-27：「my father 我的爸爸 ➜ He」的答案頁以前寫成 He ＝ 我的爸爸 ➜ He ＝ 他，唸老師錄的 he／she */
+  qs.forEach(q => { const m = /^my [^<]+<br><small>我的 ?([^<]+)<\/small>$/.exec(q.t); if (!m || !/^(He|She)$/.test(q.ae)) return; const z = q.ae === 'He' ? '他' : '她'; q.ag = [[q.ae, z]]; q.az = '我的' + m[1] + ' ➜ ' + z; q.au = '../g3l34/audio/t/' + q.ae.toLowerCase() + '.mp3'; if (!fs.existsSync(path.join(__dirname, q.au))) throw new Error('沒有語音 ' + q.au); });
   for (let j = qs.length - 1; j >= 0; j--) if (!/[㐀-鿿]/.test(qs[j].az)) qs.splice(j, 1);   /* 沒有 中文 意思 的 題目（例：哪個 字母 不 發音）不 放 */
   if (qs.length < 4 || new Set(qs.map(q => q.ot[0])).size < 2) return;
   qs.forEach(q => { q.az = require('../score/_zsp.js').sen(q.az); });   /* 整句中文：詞和詞空一格（老師第三十八次）*/
