@@ -234,10 +234,10 @@ sndReview=async function(ti,root){if(typeof ti==='string'&&/^S\d+$/.test(ti)){co
 function scRoute(){const h=$('#scRoute');if(!h)return;const card=(g,i)=>{if(!SGI[g.g])return '<div class="scrc soon"><div class="scrn"><em>第 '+(i+1)+' 關</em>'+g.n+'<span class="scgm">🔜 這一關 的 全新 遊戲 製作 中</span><span>'+(g.rev?'<b class="scrcnt">'+g.items.length+' 個 音 混 在 一起</b>':g.items.map(k=>sdTile(SND.BY[k])).join(''))+'</span></div></div>';const s=SGI[g.g];return '<div class="scrc'+(g.rev?' rv'+g.rev:'')+'"><div class="scrn"><em>第 '+(i+1)+' 關</em>'+g.n+'<span class="scgm">'+s[0]+' '+s[1]+'</span><span>'+(g.rev?'<b class="scrcnt">'+g.items.length+' 個 音 混 在 一起</b>':g.items.map(k=>sdTile(SND.BY[k])).join(''))+'</span></div><div class="scrb">'+['b','a'].map(l=>'<button class="btn'+(l==='b'?' go':' gold')+(LS.g('pl_sc'+g.id+l,0)?' dn':'')+'" data-scg="'+g.id+l+'">'+SCL[l]+(LS.g('pl_sc'+g.id+l,0)?' ✔':'')+'</button>').join('')+'</div></div>'};
   h.innerHTML='<div class="scrt"><b>🎮 44 音 練習 路線</b><small>每 一關：先 看 動畫 ➜ 🟢 基礎（注音＋字母）➜ 🔵 進階（只 有 字母）；一次 只 練 3～5 個 新 的 音，學 幾 關 就 複習</small></div>'+
   '<div class="sckk">🔎 注音 下面 的 小字（例：<b>/æ/</b>）＝ <b>KK 音標</b>：雙語 注音 是 照 KK 音標 一個 一個 轉 出來 的</div>'+
-  (window.SND_V2?'<a class="v2why" href="why.html">🎬 先 看：為什麼 要 學 44 個 音？雙語 注音 是 什麼？拼音 的 結構</a>':'')+'<div class="scgh">🔴 母音</div><div class="scrs">'+SND.GS.map((g,i)=>[g,i]).filter(z=>z[0].items.every(k=>SND.BY[k].v)).map(z=>card(z[0],z[1])).join('')+'</div>'+
+  (window.SND_V2?'<a class="v2why" href="why.html">🎬 先 看：為什麼 要 學 44 個 音？雙語 注音 是 什麼？拼音 的 結構</a>':'')+'<div class="scgh">🔴 母音</div><div class="scrs">'+SND.GS.map((g,i)=>[g,i]).filter(z=>z[0].items.every(k=>SND.BY[k].v)).map(z=>card(z[0],z[1])).join('')+'</div>'+(typeof v8Rt==='function'?v8Rt():'')+
   '<div class="scgh">🔵 子音</div><div class="scrs">'+SND.GS.map((g,i)=>[g,i]).filter(z=>!z[0].items.every(k=>SND.BY[k].v)).map(z=>card(z[0],z[1])).join('')+'</div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scg]');if(b)start('sc'+b.dataset.scg)});
-const sdTab0=sdTab;sdTab=function(){sdTab0();scRoute()};
+const sdTab0=sdTab;sdTab=function(){sdTab0();scRoute();if(typeof k8Snd==='function')k8Snd()};
 window.PHTSZ={onNear:onNear,bkNear:bkNear,scConf:scConf,sdDist:sdDist,SND:SND};   /* 第七十四次 量測 用（phonics/_verify_74.js）*/
 
 /* 2026-12-07 第七十七次 老師 3(2)C：注音 ㄝ 正下方 ＝ 字母 e，字母 e 正下方 ＝ 例字 bed 的 e（例字 左右 移，讓 那 個 字母 對準）*/

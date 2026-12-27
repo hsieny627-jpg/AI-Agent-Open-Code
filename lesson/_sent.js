@@ -125,7 +125,7 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 .w .c1{position:relative;display:inline-block}
 /* 空一格：先大大的（淡藍斜線 ＝ 空的），再變成小小淡淡的記號 */
 .sgb{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;border:.035em solid rgba(143,230,255,.72);border-top:0;border-radius:0 0 .05em .05em;transition:top .35s,height .35s,opacity .35s}
-.sgb.big{border:0;border-radius:.09em;background:#9BEBFF;background:repeating-linear-gradient(45deg,#8FE6FF 0,#8FE6FF 7px,#CFF6FF 7px,#CFF6FF 14px);box-shadow:0 0 0 .03em #fff,0 0 .3em rgba(143,230,255,.95);animation:sgi .42s cubic-bezier(.2,.8,.3,1.5)}@keyframes sgi{0%{transform:scale(.1,.5);opacity:0}100%{transform:none;opacity:1}}
+.sgb.big{min-height:0;margin:0;padding:0;border:0;border-radius:.09em;background:#9BEBFF;background:repeating-linear-gradient(45deg,#8FE6FF 0,#8FE6FF 7px,#CFF6FF 7px,#CFF6FF 14px);box-shadow:0 0 0 .03em #fff,0 0 .3em rgba(143,230,255,.95);animation:sgi .42s cubic-bezier(.2,.8,.3,1.5)}@keyframes sgi{0%{transform:scale(.1,.5);opacity:0}100%{transform:none;opacity:1}}
 .sgb.off{opacity:0}
 .sgf{position:absolute;z-index:5;pointer-events:none;font-size:.62em;line-height:1;filter:drop-shadow(0 .05em .08em rgba(0,0,0,.6))}
 /* 每一頁英文句子下面的按鈕：在控制按鈕的最上面一排，每一頁位置一樣、大小一樣（不跟著卡片縮小） */
@@ -172,8 +172,8 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 .ctl .qkbt{background:linear-gradient(#FFB56B,#F07A1E);color:#2E1200;border-color:#FFE0C0;font-weight:900}.ctl .qkbt.on{background:#3A3010;color:#FFE38A;border-color:var(--gold)}
 .qke{position:fixed;left:0;top:0;right:0;bottom:0;z-index:66;display:flex;align-items:center;justify-content:center;background:rgba(5,8,28,.82)}.qkb{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92%,700px);background:linear-gradient(#22306E,#141C44);border:5px solid var(--gold);border-radius:32px;padding:3vh 20px 3.4vh}.qkb>b{font:900 clamp(38px,6.6vh,72px)/1.3 var(--zh);color:var(--gold)}
 /* 房間：一間一頁，先看大照片 */
-.rmb{position:relative;width:100%;max-width:1500px}.rmp{position:absolute;left:50%;top:var(--t1,0);height:var(--p1,44%);transform:translateX(-50%);opacity:0;border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:height .55s cubic-bezier(.4,0,.2,1),top .55s cubic-bezier(.4,0,.2,1),opacity .4s}
-.rmp.in{opacity:1}.rmp.rmL{top:var(--t2,0);height:var(--p2,100%);z-index:4}.rmL .rmz{font-size:calc(var(--p2,400px)*.165)}.rmp img{display:block;height:100%;width:auto;-webkit-user-drag:none}
+.rmb{position:relative;width:100%;max-width:1500px}.rmp{position:absolute;left:var(--l1,50%);top:var(--t1,0);height:var(--p1,44%);transform:translateX(-50%);opacity:0;border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:height .55s cubic-bezier(.4,0,.2,1),top .55s cubic-bezier(.4,0,.2,1),left .55s cubic-bezier(.4,0,.2,1),opacity .4s}
+.rmb.sd .rmw{left:auto;right:0;width:var(--rw);top:0;height:100%!important;align-items:center;padding:0}.rmp.in{opacity:1}.rmp.rmL{left:50%;top:var(--t2,0);height:var(--p2,100%);z-index:4}.rmL .rmz{font-size:calc(var(--p2,400px)*.165)}.rmp img{display:block;height:100%;width:auto;-webkit-user-drag:none}
 .rmz{position:absolute;left:0;top:0;font:900 40px/1.2 var(--zh);font-size:calc(var(--p1,240px)*.165);transition:font-size .55s;color:#14213F;background:#FFE13A;border-radius:0 0 18px 0;padding:.04em .5em .08em}
 .rmw .w.spk>.lt{filter:drop-shadow(0 0 .04em #FFE98A)}.rmw{position:absolute;left:0;right:0;bottom:0;height:55%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}.rmw .row .w.in{opacity:1}.rmw.two .gp.gsp>b{width:.72em}
 .rmw .rgl{position:absolute;transform:translate(-50%,-112%);font:900 clamp(24px,3.8vh,40px)/1.2 var(--zh);color:#04384A;background:#9BEBFF;border-radius:12px;padding:0 .5em .06em;white-space:nowrap}
@@ -194,6 +194,32 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 @media(orientation:portrait){.fam{grid-template-columns:repeat(2,auto)}}
 /* 橫的平板比較矮，整頁會縮小 ➜ 家人按鈕、He／She 先做高一點，縮小以後手指還是好按 */
 @media(orientation:landscape) and (max-height:830px){.shl{font-size:35px}.shl.rmh{font-size:30px}.fmb{min-height:82px}.hsb button{min-height:112px}}
+/* 🔒 按鈕小一點、字大一點（老師 2026-12-28）：橫的畫面，下面的按鈕一律排成一排（barFit 自動縮到放得下，手指還是好按） */
+@media(orientation:landscape){#ani .ctl{gap:8px;margin-top:4px}#ani .ctl button{min-height:50px;padding:2px 13px;border-radius:14px}#ani .ctl .skc{margin-bottom:2px}#ani .ctl .skc button{min-height:44px}}
+/* iPad（寬 1024、1080）：左右留白小一點，兩排按鈕才各自排得進一排（以前〔▶ 下一個〕自己掉到第三排）*/@media(orientation:landscape) and (max-width:1130px) and (min-height:641px){#ani .ctl,#ani .ctl .skc{gap:6px}#ani .ctl button{padding:2px 7px}}
+/* 手指點中文、英文 ＝ 點到誰就是誰（沒有這一行，瀏覽器會自己跳去選旁邊的小放大鏡）*/.szt:active,.szt:active b,.zk:active,.row .w:active,.row .w:active .zh{-webkit-tap-highlight-color:transparent;outline-color:transparent}
+.fitm *{transform:none!important;transition:none!important;animation:none!important}.fitm>.ser.cutb{margin:0!important}
+/* 🔒 矮的畫面（老師 2026-12-28 截圖：「字太小，按鈕較大」）：老師的電腦放大 175%，網頁只剩大約 1080×466 ➜ 按鈕全部縮成一排、上面一條變矮，空出來的地方全部給字。平板橫放比 640 高，不受影響 */
+@media(orientation:landscape) and (max-height:640px){
+#ani{padding-top:4px;padding-bottom:4px}
+#ani .atop{gap:6px;font-size:17px;flex-wrap:nowrap}#ani #pg{font-size:17px}
+#ani .atop .tb{min-height:38px;font-size:19px;padding:0 10px;border-width:2px;border-radius:11px}
+#ani .atop .tb.toc{font-size:19px;padding:0 14px;border-width:3px;box-shadow:0 3px 0 #9A6A00}
+#ani .mdsw{border-width:2px;border-radius:11px}#ani .mdsw button{min-height:34px;min-width:44px;font-size:16px;padding:0 10px}
+#ani .card{padding:0}
+#ani .ctl{gap:6px;margin-top:2px;flex-wrap:wrap}
+#ani .ctl button{min-height:38px;font-size:16px;padding:0 10px;border-width:2px;border-radius:11px}
+#ani .ctl .skc{font-size:16px;gap:6px;margin-bottom:0}
+#ani .ctl .skc button{min-height:32px;font-size:1em;padding:0 .6em .06em;border-width:2px;box-shadow:0 2px 0 #121A3F}
+#ani .ctl .skc button.pts,#ani .ctl .skc button.evbt{border-radius:11px}
+/* 字旁邊的小放大鏡縮小一點，不可以蓋到上一行的中文 */.wpz{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
+#ani .ah{font-size:20px}.shl,.shl.rmh{font-size:26px}.qarw.fm2+.shl{font-size:28px}.fmb{min-height:54px;padding:0 14px 2px;align-items:center}.fam{gap:8px 12px}.hsb button{min-height:80px;border-width:4px}
+/* 首頁：按鈕兩個兩個一排，一個畫面看得完 */
+#lobby.on{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;padding:6px 16px}#lobby>*{flex:0 0 auto}#lobby>.home{position:absolute;left:12px;top:8px;min-height:40px;font-size:17px}
+#lobby>.lt0,#lobby>.ls0,#lobby>.ls1,#lobby>.note{flex:1 0 100%;max-width:none}#lobby .lt0{font-size:34px;margin:4px 0 0}#lobby .ls0{font-size:23px;margin:0}#lobby .ls1{font-size:19px;margin:0 0 2px}#lobby .note{font-size:16px;margin:0}
+#lobby .big{width:calc(50% - 20px);max-width:520px;min-height:82px;margin:7px 10px 9px;font-size:27px;padding:4px 14px 6px;box-shadow:0 5px 0 rgba(4,8,30,.75)}#lobby .big small{font-size:18px}
+.toch .tt{font-size:26px}.toch .big{min-height:44px!important;font-size:19px;padding:2px 16px}.toch .home{min-height:42px;font-size:17px}.tocg button{min-height:56px}
+}
 /* 教室大螢幕：版面用寬一點 */
 @media(min-width:1500px){#ani .card{max-width:1560px}#ani .atop{max-width:1560px}#lobby .big{width:min(92%,980px);max-width:none;font-size:44px;padding:12px 20px 16px}#lobby .big small{font-size:27px}}
 #lobby .big small{font-size:clamp(19px,2.5vh,27px)}
@@ -254,6 +280,22 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 .ryb .w.h-gold{background:#FFF9DF;box-shadow:inset 0 0 0 4px #D98200}.ryb .w.h-pink{background:#F6F0FF;box-shadow:inset 0 0 0 4px #7A3FE0}.ryb .w.h-blue{background:#EFF8FF;box-shadow:inset 0 0 0 4px #1C7ED6}.ryb .w.h-mag{background:#FFF0F0;box-shadow:inset 0 0 0 4px #E0353F}
 .ryb .w.spk .lt{filter:none}.ryb .w.spk{background:#fff;box-shadow:inset 0 0 0 4px #FF7A00}
 .ryb .kwok.kwself{background:#0C8A40!important;color:#fff!important;box-shadow:0 0 0 .07em #fff,0 0 .5em rgba(12,138,64,.95)!important}.ryb .kwok .gp>b,body.md0 .ryb .kwok .gp>b{color:#fff!important}.ryb .kwok .gp.x>b,body.md0 .ryb .kwok .gp.x>b{color:rgba(255,255,255,.62)!important}.ryb .lt.ordk{outline-color:#0C8A40;box-shadow:0 0 0 .05em #fff}
+@media(orientation:landscape) and (max-height:640px){
+/* 25 題的題目頁：上面一條變矮、小圖示那一排不放，圖和〔再聽一次〕放同一排，題目和選項放大 */
+.gtop{font-size:19px;gap:8px;max-width:1400px}.gtop .sc{font-size:25px}.gtop .fire{font-size:19px}.gtop .tbar{height:12px}.gtop .mdsw button{min-height:34px;padding:0 9px;font-size:16px}.trail{display:none}
+.qbox{max-width:1400px;padding:6px 16px 8px;gap:6px 18px;border-radius:18px;margin-top:4px;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start}.qbox>*{flex:1 0 100%}.qbox>.qpic,.qbox>.lis,.qbox>.okb,.qbox>.lwch{flex:0 0 auto}
+.qbox .qask{font-size:22px}.qzq{font-size:46px;line-height:1.2}.qbox .qq{font-size:54px;line-height:1.2}.qbox .qpic svg{width:176px}.qbox .lis{min-height:50px;padding:2px 20px;border-radius:14px;font-size:24px}
+.qbox .opts{gap:8px 12px}.qbox .opts button,.qbox .opts.o3 button{min-height:68px;padding:3px 10px;border-radius:14px;box-shadow:0 4px 0 #0F1838;font-size:40px}.qbox .opts button.pic svg{max-width:164px}
+.qbox .dlg{gap:4px}.qbox .dlg div{font-size:40px;gap:10px}.qbox .dlg b{width:46px;height:46px;font-size:25px}
+.qbox .pool{gap:8px}.qbox .pool button,.qbox .ordl button{min-height:60px;min-width:64px;padding:2px 14px;border-radius:14px;font-size:40px}.qbox .ordl{min-height:76px;padding:4px 8px}
+.qbox .rndt{display:none}.qbox .hww{margin:0;width:100%;max-width:none}.qbox .hwsr{gap:4px 12px}.qbox .hwpad{margin:2px auto}.qbox .hww .ap{min-height:36px;padding-top:0;padding-bottom:0}.qbox .hwb{margin:3px 0}.qbox .hwb button{min-height:44px;padding-top:0;padding-bottom:0}.qbox .hww .typh{font-size:16px;line-height:1.3}
+.qbox .okb{min-height:48px;font-size:24px;padding:2px 26px;border-radius:14px}.qbox .typw{margin:2px auto}.qbox .typw input{min-height:70px;font-size:46px;border-radius:14px}.qbox .typh{font-size:19px;margin:0}.qbox .spks{font-size:50px;line-height:1.2}.qbox .spks.hn{font-size:44px;margin-bottom:4px;line-height:1.25}.qbox .spkz{font-size:23px;margin:0}
+/* 25 題的答對頁、答錯頁：左邊 ＝ 大大的正確答案，右邊 ＝ 你的答案、中文、說明、按鈕（以前一直往下疊 ➜ 全部被縮小）*/
+.fbk{padding:4px}.fbi{width:100%;max-width:1400px;padding:8px 16px;border-width:3px;border-radius:20px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:1fr repeat(7,auto) 1fr;gap:0 16px;align-items:center;justify-items:center}
+.fbi::before{content:"";grid-column:2;grid-row:1}.fbi>*{grid-column:2;margin:4px 0!important;max-width:100%}.fbi>.ryb{grid-column:1;grid-row:1/-1;justify-self:stretch;margin:0!important;border-width:4px;border-radius:20px;padding:6px 14px 8px;gap:4px;box-shadow:0 0 20px rgba(255,225,58,.5)}
+.fbi .row{--fs:58px}.fbi .eqrw{font-size:58px}.fbi .ryb .row .zh{font-size:max(20px,.36em)}.fbi .az{font-size:25px;line-height:1.3;text-align:center}.fbi .fbh{font-size:32px}.fbi .fbmy{font-size:21px}.fbi .fbw{font-size:18px;padding:5px 12px;border-radius:12px}.fbi .fbgo{min-height:48px;font-size:22px;padding:2px 20px;border-radius:14px}.fbi .fbrp{gap:8px}
+.ryl{font-size:26px}.ryb .qpic svg{width:206px;height:auto}.fbi .w3 .row{--fs:34px}
+}
 .qtag{font:900 clamp(20px,2.6vh,28px)/1.3 var(--zh);color:#14213F;background:#FFE08A;border-radius:999px;padding:.08em .9em}
 /* 聽、說、讀、寫（老師 2026-12-25 訊息 15：25 題 [聽 說 讀 寫]）：每一站開頭大字、上面一直看得到現在是哪一站、最後四個成績 */
 .sk4{position:fixed;left:0;top:0;right:0;bottom:0;z-index:64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;background:radial-gradient(90% 90% at 50% 40%,#24509F,#0A1236)}
@@ -276,7 +318,7 @@ body.hu1 #card .szt:not(.hue):not(.now):not(.c-n)>b{background:#fff}
 body.hu1 #card .kk .w.hq.hue>.lt{background:#FF9F2E}
 /* 📊 研究證據的按鈕 */
 .ctl .skc .ptx{font-style:normal}.ctl .skc .pty{font-style:normal}@media(max-width:1100px){.ctl .skc .pty{display:none}}@media(max-width:1250px){.ctl .skc .ptx{display:none}.ctl .skc{gap:clamp(5px,.7vw,16px)}}
-#card .ah .evbt{display:inline-flex;align-items:center;min-height:48px;margin-left:20px;padding:0 18px;border-radius:16px;background:#0F4A5A;border:3px solid #4FD2F2;color:#fff;font:900 clamp(20px,2.8vh,28px)/1.2 var(--zh);cursor:pointer;white-space:nowrap;vertical-align:middle}#card .ah .evbt.on{background:#FFE13A;border-color:#fff;color:#14181F}
+#card .ah .evbt{display:inline-flex;align-items:center;min-height:56px;margin-left:20px;padding:0 18px;border-radius:16px;background:#0F4A5A;border:3px solid #4FD2F2;color:#fff;font:900 clamp(20px,2.8vh,28px)/1.2 var(--zh);cursor:pointer;white-space:nowrap;vertical-align:middle}#card .ah .evbt.on{background:#FFE13A;border-color:#fff;color:#14181F}
 .ctl .skc button.evbt{background:#0F4A5A;border-color:#4FD2F2;color:#fff;border-radius:16px;box-shadow:0 5px 0 #062A35}.ctl .skc button.evbt::before{display:none}.ctl .skc button.evbt.on{background:#FFE13A;border-color:#fff;color:#14181F}
 /* ⭐ 平常最常說 */
 .bst{display:flex;align-items:center;justify-content:center;gap:4px 34px;flex-wrap:wrap;margin:8px auto 0;padding:4px 22px 8px;border-radius:22px;border:3px solid #FFD54A;background:rgba(255,213,74,.1);opacity:0;transition:opacity .4s;width:max-content;max-width:100%;box-sizing:border-box}.bst.in{opacity:1}.bst>b{font:900 clamp(24px,3.4vh,36px)/1.2 var(--zh);color:#FFE38A;white-space:nowrap}.bst .row{--fs:clamp(32px,5.2vh,58px);width:max-content}
@@ -315,6 +357,17 @@ const cssx = `
 .evp{display:grid;grid-template-columns:repeat(9,1fr);gap:8px 14px;font-size:clamp(30px,min(6.4vh,6.4vw),64px);line-height:1.1}
 .evme{position:relative;width:min(80vw,900px);height:clamp(150px,27vh,260px)}.evme .t{position:absolute;left:0;right:0;top:52%;height:18px;border-radius:9px;background:#33458A}.evme .t i{display:block;height:100%;width:0;border-radius:9px;background:#37E09A;transition:width 1.4s cubic-bezier(.2,.7,.2,1);opacity:1!important;transform:none!important}.evme s{position:absolute;top:calc(52% + 26px);transform:translateX(-50%);text-decoration:none;text-align:center;font:900 clamp(21px,3vh,30px)/1.25 var(--zh);color:#CFE0FF;white-space:nowrap}.evme s::before{content:"";position:absolute;left:50%;top:-34px;width:4px;height:30px;background:#fff;opacity:.7}.evme b{position:absolute;top:0;font:900 clamp(30px,5vh,54px)/1.15 var(--zh);color:#FFE13A;white-space:nowrap}.evme [data-at].pt{transform:translateX(-50%)}
 .evsr{max-width:min(94vw,1200px);text-align:left;display:flex;flex-direction:column;gap:14px;font:700 clamp(21px,2.9vh,30px)/1.45 var(--zh)}.evsr div{background:#17235C;border-radius:16px;padding:10px 20px}.evsr a{color:#9BEBFF;word-break:break-all;font-family:var(--en);font-weight:400}.evsr p{margin:0;color:#CFE0FF}.evsr h3{margin:0;font:900 clamp(26px,3.8vh,42px)/1.3 var(--zh);color:#FFE38A;text-align:center}
+/* 🔒 矮的畫面（老師的電腦 1080×466）第二段：意思完整嗎？／還要加什麼字？／研究證據動畫 —— 按鈕變矮，字放大（要放在最後面，才蓋得過上面的大小）*/
+@media(orientation:landscape) and (max-height:640px){
+#card .ah .evbt{min-height:42px;margin-left:12px;padding:0 12px;border-width:2px;border-radius:12px;font-size:18px}
+.mwh{gap:10px}.mwh button{min-height:36px;padding:0 10px;border-width:2px;border-radius:12px;font-size:18px;gap:6px}
+.mwb.pt .mwk{gap:6px}.mwb.pt .mwk .shl{min-height:1.4em;font-size:23px}.mwb.pt{gap:8px}.mwb.pt .mwq button{min-height:46px}
+.mwl.fc{gap:6px 10px}.mwl.fc .mwr{height:38px}.mwe .tz{font-size:.42em!important}
+.nwb.ls{gap:4px 24px}.nwb.ls .nws{min-height:2.5em;font-size:24px;line-height:1.25}.nwqb{gap:5px}.nwb.ls .nwo{gap:7px 10px;min-height:0}.nwb.ls .nwop{min-height:52px;padding:0 6px 3px;border-width:3px;border-radius:14px;font-size:33px}.nwh{font-size:20px;line-height:1.2}.nwz{font-size:21px;line-height:1.25}.nwi{border-width:3px;border-radius:13px}
+.evh{padding:3px 12px}.evh b{font-size:21px}.evc{padding:3px 8px;gap:6px 10px}.evc button,.evh button{min-height:38px;padding:0 14px;border-width:2px;border-radius:12px;font-size:17px}
+.evb{height:5px;margin:3px 5vw}.evd{gap:8px;padding:1px 0 5px}.evd i{width:10px;height:10px}.evt{font-size:30px;line-height:1.3;padding:0 14px}
+.evsr{max-width:1040px;gap:6px;font-size:19px;line-height:1.36}.evsr div{padding:5px 16px;border-radius:12px}.evsr h3{font-size:22px}.evk{padding:8px 18px}.evf{gap:10px}.evf .evr .row .zh{font-size:16px}.nwb .nws span{text-wrap:balance}
+}
 `;
 /* 網頁上跑的程式 ＝ lesson/_sent_rt.js */
 const RTJ = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), RT = RTJ('_sent_rt.js'), js = RT.replace('/*@@MOD@@*/', '');

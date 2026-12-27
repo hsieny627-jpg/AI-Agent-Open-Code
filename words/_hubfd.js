@@ -21,7 +21,7 @@ const DATA = [
     { ic: '🏠', nm: '在家 複習', it: [['🏠', '四年級 在家 複習', 'g4-review/index.html']] }] },
   { k: 'ph', ic: '🔤', nm: '自然 發音', col: '#39D98A', fd: [
     /* 2026-12-24 第一百四十六次 第 1、2、3 點 */
-    { ic: '🤖', nm: '從 CVC 到 課本單字', it: [['🎬', '拼音 的 秘密（秒懂 動畫）', 'phonics/go.html#secret'], ['🤖', '結構 遊戲 基礎（子＋母＋子）', 'phonics/go.html#lab'], ['🤖', '結構 遊戲 進階（bed＋room）', 'phonics/go.html#lab2'], ['🏁', '三年級 25 題 闖關', 'phonics/go.html#g3'], ['🏁', '四年級 25 題 闖關', 'phonics/go.html#g4'], ['🚀', '全部 秒懂 動畫（一條路）', 'phonics/map.html#ani']] },
+    { ic: '🎮', nm: '拼字遊戲：從 CVC 到課本單字', it: [['🎬', '拼音的秘密（秒懂動畫）', 'phonics/go.html#secret'], ['👂', '短的字：c＋a＋t（10 題）', 'phonics/go.html#lab'], ['✂️', '長的字：bed＋room（10 題）', 'phonics/go.html#lab2'], ['🏁', '三年級單字 25 題闖關', 'phonics/go.html#g3'], ['🏁', '四年級單字 25 題闖關', 'phonics/go.html#g4'], ['🚀', '全部 秒懂 動畫（一條路）', 'phonics/map.html#ani']] },
     { ic: '🔤', nm: '字母 和 聲音', it: [['🃏', 'CVC 字卡', 'phonics/index.html'], ['🔤', '44 音 字卡', 'phonics/sounds.html']] },
     { ic: '🗺️', nm: '拼音 地圖', it: [['🗺️', '拼音 地圖（動畫＋遊戲）', 'phonics/map.html'], ['🗺️', '新版 拼音 地圖', 'phonics/map2.html']] },
     { ic: '🎮', nm: 'CVC 遊戲', it: [['🎮', 'CVC 遊戲', 'phonics/games.html'], ['🏁', '三年級 CVC 25 題', 'phonics/games.html?c25=3'], ['🏁', '四年級 CVC 25 題', 'phonics/games.html?c25=4']] }] }];

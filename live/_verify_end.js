@@ -26,7 +26,7 @@ const PAGES = [
   ['🏁 CVC 25 題', 'phonics/games.html', '0304', { set: 'c25' }],
   ['🗺️ 拼音 地圖 遊戲', 'phonics/map.html', '0304', { set: 'pm', pk: 'srA' }],
   ['🎰 拼音拉霸機', 'phonics/map4.html', '0304', { set: 'h4', pk: 'e' }],
-  ['🤖 從 CVC 到 課本單字', 'phonics/go.html', '0304', { set: 'go', pk: 'g3' }],
+  ['🎮 拼字遊戲：從 CVC 到課本單字', 'phonics/go.html', '0304', { set: 'go', pk: 'g3' }],
   ['🧩 句子 的 秘密', 'review2/secret.html', '0402', { set: 'r2s', pk: '1' }],
   ['🏅 拼字 比賽 練習', 'spell/index.html', '0304', { set: 'spl', pk: '1', sm: 'ty' }],
   ['🎤 字母的聲音（安靜聽）', 'snd/index.html', '0304', { set: 'snd', pk: 'a', ph: 2, two: 0, sm: 'a' }],
