@@ -901,6 +901,17 @@ body.rdpon #scbar,body.rdpon .vnav{display:none!important}#s_ani.qkon #aStep,#s_
 .v8rt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:10px;margin:6px 0 4px}.v8rc{background:linear-gradient(180deg,#4A2A86,#2A1758);border:2px solid #A98BFF;border-radius:16px;padding:8px 8px 10px;text-align:center}.v8rc>b{font-size:34px;color:#FFE07A;line-height:1.1}.v8rc>span{display:block;font-size:22px;font-weight:900;color:#fff;margin:2px 0 6px;white-space:nowrap}.v8rc .btn{width:100%;margin:4px 0 0;font-size:21px;min-height:52px;padding:4px 6px}
 #k8Snd{padding:10px 12px 14px;margin-bottom:10px}
 @media (max-width:1100px){.v8rt{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (orientation:portrait){.v8rt{grid-template-columns:repeat(2,minmax(0,1fr))}.v8rc:last-child{grid-column:1/-1}.v8rc>div{display:flex}.v8rc .btn{margin:4px}}
+
+@media (orientation:landscape) and (max-height:640px){
+#top{height:44px}#top a{font-size:15px;padding:5px 10px;border-radius:10px}#top .ttl{font-size:19px}.mdSw{padding:2px}.mdSw button{min-height:32px;font-size:15px;padding:2px 9px}
+#tabs{top:44px;height:44px}#tabs button{min-height:34px;font-size:15px;padding:3px 11px;border-radius:11px}
+main{top:88px;padding-top:6px;padding-bottom:12px}
+.ctl{gap:6px;margin:5px 0}.ctl button,.btn{min-height:38px;font-size:16px;padding:3px 12px;border-radius:11px}
+#rdbar{padding:0}#rdbar button{min-height:36px;font-size:16px;margin:0 3px;padding:1px 11px;border-width:2px;border-radius:11px}#rdbar .rdsg button{min-height:32px;font-size:15px;padding:1px 10px}#rdbar .rdn{font-size:16px}
+body.rdpon #tabs{display:none}body.rdpon #top{left:auto;height:44px;padding-left:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}body.rdpon #top>a:not(:last-child),body.rdpon #top>.ttl{display:none}
+body.rdpon main{top:0;padding-top:4px;padding-bottom:4px}body.rdpon #rdbar{min-height:40px;justify-content:flex-start;flex-wrap:nowrap;padding-right:290px;white-space:nowrap}
+body.rdpon #s_ani>.ctl:not(.top){margin:4px 0 0}
+}
 </style></head><body><script>window.SNDP=1</script>
 <div id="top"><a href="index.html">🔤 CVC 字卡</a><a href="games.html">🎮 遊戲場</a><div class="ttl">🗺️ 拼音 地圖：從 CVC 到 課本</div>
 <div id="mdSw" class="mdSw"><button data-md="no">無</button><button data-md="zh">雙語注音</button><button data-md="kk">KK</button><button data-md="ipa">IPA</button></div><a href="../index.html">🏠</a></div>
@@ -5500,12 +5511,12 @@ function vwTx(spec){return '<span class="vwx">'+parse(spec).map(S=>S.map(b=>b.ch
 function vwPic(w){const P=typeof RDPIC!=='undefined'&&RDPIC[w]||'';if(P.indexOf('ph:')===0)return '<img src="pic/'+P.slice(3)+'.jpg" alt="">';if(/^<(rect|g|path)/.test(P))return '<svg class="vwsv" viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice">'+P+'</svg>';if(P.indexOf('<svg')===0)return '<span class="em sv">'+P+'</span>';return '<span class="em'+(/👉/.test(P)?' two':'')+'">'+(P||(VQB.W[w]||[])[3]||'')+'</span>'}
 function vwZh(w){return (typeof RDZH!=='undefined'&&RDZH[w])||(VQB.W[w]||[])[2]||''}
 /* 大小：把 #stage 當成一張投影片 */
-function vwFit(){const s=$('#stage');if(!s||!s.classList.contains('vwsl'))return;const m=$('main'),c=qs($('#s_ani'),'.ctl:not(.top)');s.style.height='';const top=s.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop,h=Math.max(300,m.clientHeight-top-(c?c.offsetHeight+16:70)-12),w=s.clientWidth-8,pt=innerHeight>innerWidth;
+function vwFit(){const s=$('#stage');if(!s||!s.classList.contains('vwsl'))return;const m=$('main'),c=qs($('#s_ani'),'.ctl:not(.top)');s.style.height='';const top=s.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop,lo=innerHeight<=640&&innerWidth>innerHeight,h=Math.max(lo?220:300,m.clientHeight-top-(c?c.offsetHeight+(lo?6:16):70)-(lo?6:12)),w=s.clientWidth-8,pt=innerHeight>innerWidth;
  s.style.height=h+'px';s.classList.toggle('vwpt',pt);const u=pt?Math.min(w/60,(h-10)/78):Math.min(w/100,(h-10)/52);s.style.setProperty('--u',u.toFixed(2)+'px');s.style.setProperty('--uq',(u*(pt?1.15:1.32)).toFixed(2)+'px')}
 /* 這一頁的東西比舞台高 ➜ 整頁一起縮小到剛好放得下（標題、下面那一句都不會被蓋到）*/
-function vwIn(){const S=$('#stage'),B=qs(S,'.vwb');if(!B)return;B.style.removeProperty('--u');B.style.removeProperty('--uq');B.classList.add('fit');const cs=getComputedStyle(S),u0=parseFloat(cs.getPropertyValue('--u')),q0=parseFloat(cs.getPropertyValue('--uq'));let K=1;
+function vwIn(){const S=$('#stage'),B=qs(S,'.vwb');if(!B)return;B.style.removeProperty('--u');B.style.removeProperty('--uq');B.classList.add('fit');const mx=innerHeight<=640&&innerWidth>innerHeight?1.5:1;/* 矮的畫面（老師的電腦）：還有空的地方 ➜ 放大 */const cs=getComputedStyle(S),u0=parseFloat(cs.getPropertyValue('--u')),q0=parseFloat(cs.getPropertyValue('--uq'));let K=1;
  for(let n=0;n<4;n++){const b=B.getBoundingClientRect();let t=1e9,m=-1e9,l=1e9,r=-1e9;for(const e of qsa(B,'*')){if(e.closest('svg')&&e.tagName!=='svg'||e.closest('.vwbh,.vwbu,.q9m,.k8fx'))continue;const x=e.getBoundingClientRect();if(!x.width||!x.height)continue;t=Math.min(t,x.top);m=Math.max(m,x.bottom);l=Math.min(l,x.left);r=Math.max(r,x.right)}
-  const k=Math.min((b.height-4)/(m-t),(b.width-4)/(r-l),1);if(!(k<.995)||K*k<.3)break;K*=k*.99;B.style.setProperty('--u',(u0*K).toFixed(2)+'px');B.style.setProperty('--uq',(q0*K).toFixed(2)+'px')}void B.offsetHeight;B.classList.remove('fit')}
+  const k=Math.min((b.height-4)/(m-t),(b.width-4)/(r-l),mx/K);if(!(k<.995||k>1.03)||K*k<.3)break;K*=k*.99;B.style.setProperty('--u',(u0*K).toFixed(2)+'px');B.style.setProperty('--uq',(q0*K).toFixed(2)+'px')}void B.offsetHeight;B.classList.remove('fit')}
 addEventListener('resize',()=>setTimeout(()=>{vwFit();vwIn()},60));
 /* ══ 一頁一件事（老師 2026-12-27 訊息 115：「點擊『下一頁』就是到下一頁」「一步一步，有學習順序和次第引導學生思考，先思考，再公布答案」「嚴禁一次同時呈現一大堆龐雜資訊」）
  * 每一段 ＝ 好幾頁（VWA[代號].pg ＝ [一頁一個函式]）。一頁的流程：問 ➜ T.ask（停下來想；按〔👀 看答案〕、點「？」、鍵盤 →／翻頁筆 才公布；連播 ＝ 自己等 3 秒）➜ 公布＋聲音 ➜ 同一顆大按鈕變成〔下一頁 ▶〕。

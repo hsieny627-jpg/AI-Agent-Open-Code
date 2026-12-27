@@ -199,3 +199,14 @@
 .v8rt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:10px;margin:6px 0 4px}.v8rc{background:linear-gradient(180deg,#4A2A86,#2A1758);border:2px solid #A98BFF;border-radius:16px;padding:8px 8px 10px;text-align:center}.v8rc>b{font-size:34px;color:#FFE07A;line-height:1.1}.v8rc>span{display:block;font-size:22px;font-weight:900;color:#fff;margin:2px 0 6px;white-space:nowrap}.v8rc .btn{width:100%;margin:4px 0 0;font-size:21px;min-height:52px;padding:4px 6px}
 #k8Snd{padding:10px 12px 14px;margin-bottom:10px}
 @media (max-width:1100px){.v8rt{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (orientation:portrait){.v8rt{grid-template-columns:repeat(2,minmax(0,1fr))}.v8rc:last-child{grid-column:1/-1}.v8rc>div{display:flex}.v8rc .btn{margin:4px}}
+/* 🔒 矮的畫面（老師 2026-12-28：「字太小，按鈕較大」）：老師的電腦放大 175%，網頁只剩大約 1080×466 ➜ 上面的按鈕變小；播動畫的時候上面只留一排，地方全部給字。平板橫放比 640 高，不受影響 */
+@media (orientation:landscape) and (max-height:640px){
+#top{height:44px}#top a{font-size:15px;padding:5px 10px;border-radius:10px}#top .ttl{font-size:19px}.mdSw{padding:2px}.mdSw button{min-height:32px;font-size:15px;padding:2px 9px}
+#tabs{top:44px;height:44px}#tabs button{min-height:34px;font-size:15px;padding:3px 11px;border-radius:11px}
+main{top:88px;padding-top:6px;padding-bottom:12px}
+.ctl{gap:6px;margin:5px 0}.ctl button,.btn{min-height:38px;font-size:16px;padding:3px 12px;border-radius:11px}
+#rdbar{padding:0}#rdbar button{min-height:36px;font-size:16px;margin:0 3px;padding:1px 11px;border-width:2px;border-radius:11px}#rdbar .rdsg button{min-height:32px;font-size:15px;padding:1px 10px}#rdbar .rdn{font-size:16px}
+body.rdpon #tabs{display:none}body.rdpon #top{left:auto;height:44px;padding-left:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}body.rdpon #top>a:not(:last-child),body.rdpon #top>.ttl{display:none}
+body.rdpon main{top:0;padding-top:4px;padding-bottom:4px}body.rdpon #rdbar{min-height:40px;justify-content:flex-start;flex-wrap:nowrap;padding-right:290px;white-space:nowrap}
+body.rdpon #s_ani>.ctl:not(.top){margin:4px 0 0}
+}
