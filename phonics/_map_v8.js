@@ -22,7 +22,7 @@ const V8CU=[null,
  {nm:'總複習 1～8',st:['rune','isle','gift','egg','guard'].map(s=>({g:8,n:5,sh:s,nm:'20 個母音'}))}];
 const V8RE=/^v([wu])([1-5])([ab]?)$/,v8ti=(k,m)=>m[1]==='w'?'母音 25 題 '+V8NO[m[2]]+'　'+V8CH[m[2]].nm:'44 音 25 題 '+V8NO[m[2]]+'　'+V8CU[m[2]].nm+(m[3]==='a'?'　🔵 進階':'　🟢 基礎');
 /* 名單：rec、排行榜、老師看板都用 GM[代號] 的名字 */
-['w1','w2','w3','w4','w5'].concat(...[1,2,3,4,5].map(i=>['u'+i+'b','u'+i+'a'])).forEach(c=>{const k='v'+c,m=V8RE.exec(k);GM[k]={ic:'🏁',nm:v8ti(k,m),goal:'',how:'',T:20,N:25,q:()=>v8Ask()}});
+['w1','w2','w3','w4','w5'].concat(...[1,2,3,4,5].map(i=>['u'+i+'b','u'+i+'a'])).forEach(c=>{const k='v'+c,m=V8RE.exec(k);const u=m[1]==='u',S=(u?V8CU:V8CH)[m[2]].st;GM[k]={ic:'🏁',nm:v8ti(k,m),goal:u?(m[3]==='a'?'聽聲音 ➜ 只看字母選':'聽聲音 ➜ 選注音＋字母'):S.map(x=>x.nm||v8fn(x.f)).filter((x,i,a)=>a.indexOf(x)===i).join(' ➜ '),how:'👆 看題目（或聽聲音）➜ 點一下對的按鈕',T:20,N:25,q:()=>v8Ask()}});
 /* ══ 出題 ══ */
 function v8Pool(){const seen=new Set(LS.g('v8seen',[])),used=new Set(),say=new Set();return {take(f){let L=VQ8.all.filter(q=>!used.has(q.id)&&f(q));if(!L.length)return null;let A=L.filter(q=>!say.has(q.say));if(A.length)L=A;A=L.filter(q=>!seen.has(q.id));if(A.length)L=A;const q=R(L);used.add(q.id);say.add(q.say);return q}}}
 function v8Pick(n,rn,W){const C=V8CH[n],P=v8Pool(),out=[],ord=['ls','lt','tx','mt','mv','mp'],put=(q,s,re)=>{if(q)out.push(Object.assign({},q,{s:s,re:re?1:0}));return !!q};

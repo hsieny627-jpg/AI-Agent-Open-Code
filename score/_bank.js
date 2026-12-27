@@ -288,6 +288,15 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
   [3, 4].forEach(g => SN.GS.forEach((t, i) => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-sc' + t.id + l, { name: '🔤 自然發音｜44 音 第 ' + (i + 1) + ' 關 ' + (l === 'b' ? '基礎' : '進階') + '｜' + SGN[t.g] + '：' + t.n, qs: SQ }))));
   [3, 4].forEach(g => SN.GSOLD.forEach(t => ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-sc' + t.id + l, { name: '🔤 自然發音｜' + (SGN[t.g] || '🃏 聽音 卡牌') + ' ' + (l === 'b' ? '基礎' : '進階') + '：' + t.n, qs: SQ }))));
   [3, 4].forEach(g => SN.TH.forEach((t, i) => put('g' + g + 'gm_ph-sd' + (t.id == null ? i : t.id), { name: '🔤 自然發音｜44 音 ' + (i + 1) + '：' + t.n + '｜' + SN.GN[t.g][1], qs: SQ })));
+  /* 2026-12-28 第一百五十次（老師訊息 113、115、116）：🏁 母音 25 題 次第闖關：vw1～vw5（第幾題 ＝ phonics/_vow8_bank.js 的 id，只可以接在後面；記得到學生選了哪一個）、vu1～vu5 ✕ 基礎／進階（第幾題 ＝ 上面的 SQ）；vw ＝ 12/27 的舊母音 25 題（phonics/_vow_bank.js）*/
+  const ZYV = { eh: 'ㄝ', ai: 'ㄝ一', ae: 'ㄝㄚ', ou: 'ㄝㄠ', ih: '一ㄜ', ee: '一', yu: '一ㄨ', uu: 'ㄨ', oo: 'ㄨㄜ', uh: 'ㄜ', oa: 'ㄜㄨ', er: 'ㄜㄦ', aa: 'ㄚ', ar: 'ㄚㄦ', ii: 'ㄞ', oy: 'ㄛ一', or: 'ㄛㄦ', ear: '一ㄦ', air: 'ㄝㄦ', ao: 'ㄛ' };
+  const zyT = s => String(s || '').replace(/\{(\w+)\}/g, (m, k) => '「' + (ZYV[k] || k) + '」'), spW = s => String(s || '').split(/[.|]/).map(x => x.replace(/=.*$/, '').replace(/[!~]/g, '')).join('');
+  const vowQ = q => { const w = spW(q.sp), T = x => q.ot === 'T' ? ZYV[x] || x : x, s = /^s_(\w+)$/.exec(q.au || ''), pre = q.au ? '🔊 ' + (s ? '「' + (ZYV[s[1]] || s[1]) + '」' : w) + '　' : q.tile ? '「' + (ZYV[q.tile] || q.tile) + '」　' : '', A = a => a ? '../phonics/au/' + a + '.mp3' : '';
+    const r = { k: 'g', kn: '🔴 母音 25 題', q: pre + zyT(q.q), o: q.o.map(T), h: zyT(q.why), ae: w, ag: [[w, q.zh || '']], az: q.zh || '', au: A(q.say), say: w }; if (q.au) r.al = A(q.au); return r; };
+  const V8N = ['', '① 家族 1～3＋複習', '② 家族 4～6＋複習', '③ 大複習 1～6', '④ 家族 7～8＋複習', '⑤ 總複習 1～8'], V8U = ['', '① 第 1～4 關', '② 第 5～7 關', '③ 大複習 1～7', '④ 第 8 關＋複習', '⑤ 總複習 1～8'];
+  const V8Q = require('../phonics/_vow8_bank.js').all.map(vowQ), V0Q = require('../phonics/_vow_bank.js').all.map(vowQ);
+  [3, 4].forEach(g => { put('g' + g + 'gm_ph-vw', { name: '🔤 自然發音｜⭐ 母音 25 題（12/27）', qs: V0Q });
+    for (let i = 1; i <= 5; i++) { put('g' + g + 'gm_ph-vw' + i, { name: '🔤 自然發音｜🏁 母音 25 題 ' + V8N[i], qs: V8Q }); ['b', 'a'].forEach(l => put('g' + g + 'gm_ph-vu' + i + l, { name: '🔤 自然發音｜🏁 44 音 25 題 ' + V8U[i] + ' ' + (l === 'b' ? '基礎' : '進階'), qs: SQ })); } });
   /* 2026-12-24 第一百四十六次：🤖 從 CVC 到 課本單字（phonics/go.html，代號 gl1 gl2 gw3 gw4）：第幾題 ＝ phonics/_go_ord.json 的 位置（只 可以 接 在 後面）*/
   const GOQ = require('../phonics/_go_ord.json').map(x => { const au = '../phonics/au/' + x[2] + '.mp3'; return { k: 'g', kn: '🤖 從 CVC 到 課本單字', q: '🔊 ' + x[0], o: [x[0], '（答錯）'], h: x[0] + '（' + x[1] + '）', ae: x[0], ag: [[x[0], x[1]]], az: x[1], au, al: au, say: x[0] }; });
   [3, 4].forEach(g => [['gl1', '結構 基礎（子＋母、子＋母＋子）'], ['gl2', '結構 進階（兩台 合體）'], ['gw3', '三年級 25 題 闖關'], ['gw4', '四年級 25 題 闖關']].forEach(k => put('g' + g + 'gm_ph-' + k[0], { name: '🔤 自然發音｜🤖 從 CVC 到 課本單字：' + k[1], qs: GOQ })));

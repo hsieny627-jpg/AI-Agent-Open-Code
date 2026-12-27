@@ -11,7 +11,7 @@ const PMVIEW = () => { const h = require('fs').readFileSync(require('path').join
   if (out.length !== 8 || out.some(x => !x[3].length)) throw new Error('預覽 頁 C77 讀不 出 8 區');
   return out; };
 /* 2026-12-09 第九十一次（老師 2 甲）：⚡ 等人 小遊戲 ＝ 拼音 地圖 真的 遊戲（照 8 個 學習 階段 輪流；25 題 闖關 太 長 不 放）＋三年級 第三課 題目（g3l3/_bank.json 四選一，🔓 拖曳 不 放）*/
-const MINIPM = () => PMVIEW().map(s => [s[0] + ' ' + s[1].trim(), s[3].filter(g => !/25$/.test(g[0])).map(g => [g[0], g[2]])]).filter(s => s[1].length);
+const MINIPM = () => PMVIEW().map(s => [s[0] + ' ' + s[1].trim(), s[3].filter(g => !/25$|^v[wu]\d/.test(g[0])).map(g => [g[0], g[2]])]).filter(s => s[1].length);
 const MINIL3 = () => { const { akey } = require('../tools/audio_pack'), A = JSON.parse(/=\s*(\{[\s\S]*\});/.exec(fs.readFileSync(path.join(__dirname, '..', 'g3l3', 'audio', 'aud.js'), 'utf8'))[1]);
   const out = []; require('../g3l3/_bank.json').forEach((q, i) => { if (!q.o || q.o[1] === '（答錯）' || q.o.length < 3) return;
     const lis = /^🔊 /.test(q.q), t = q.q.replace(/^🔊 /, '').replace(/'/g, '’'), a = A[akey(lis ? t : q.say || '')];
