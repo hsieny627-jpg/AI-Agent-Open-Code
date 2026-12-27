@@ -2,7 +2,7 @@
  * PART=code（題庫、聲音、樣子撞名）｜ani（25 段、約 200 頁：主題＋重點 ➜ 想 ➜ 答案、下一頁真的到下一頁、還沒按看不到答案、字不超出不疊；K=fa2,vo6 只量這幾段）｜quiz（100 題 ✕ 答對／答錯）｜flow（25 題做完、第 2 次 10 題、成績、時間到、現場任務）；VPS=tv,tvs,ipadL,ipadS,ipadP,ipadT,phone；SHOT=資料夾 */
 const { chromium } = require('playwright'), path = require('path'), http = require('http'), fs = require('fs'), R = path.join(__dirname, '..');
 const TY = { html: 'text/html', js: 'text/javascript', mp3: 'audio/mpeg', woff2: 'font/woff2', svg: 'image/svg+xml', jpg: 'image/jpeg', webp: 'image/webp' };
-const VP = { tv: [1920, 1080], ipadL: [1180, 820], ipadS: [1024, 768], ipadP: [820, 1180], ipadT: [768, 1024], ipad10: [810, 1080], phone: [390, 844] };
+const VP = { tv: [1920, 1080], ipadL: [1180, 820], ipadS: [1024, 768], ipadP: [820, 1180], ipadT: [768, 1024], ipad10: [810, 1080], phone: [390, 844], pc: [1080, 466] /* 老師的電腦（畫面放大 175%）*/ };
 const PART = (process.env.PART || 'code,ani,quiz,flow').split(','), VS = (process.env.VPS || 'tv,ipadL,ipadS,ipadP,ipadT,ipad10').split(','), SHOT = process.env.SHOT || '';
 let N = 0, F = 0; const ok = (c, m) => { N++; if (!c) { F++; if (F < 60) console.log('❌ ' + m); } };
 /* 畫面裡每一塊看得到的字：在不在框裡、疊不疊、多大 */
