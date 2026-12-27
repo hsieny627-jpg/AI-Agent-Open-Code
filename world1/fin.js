@@ -38,7 +38,7 @@
   function ccol(c) { var g = String(c).charAt(0) === '3' ? 3 : 4, i = CLS[g].indexOf(String(c)); return i < 0 ? '#C9A0FF' : CCOL[g][i]; }
 
   /* ============================================================ ① 水晶柱 ============================================================ */
-  var US = 3.3 / 100;   /* 1 分 ＝ 3.3 公分高（從 0 開始，不誇大差距）*/
+  var US = 2.9 / 100;   /* 1 分 ＝ 2.9 公分高（從 0 開始，不誇大差距）*/
   W.FinTower = function (st, c) {
     var me = this, e = st.e, q = st.q, r = .56, P = [], N = [], X = [], Y = [], j, k, pr = [[r + .16, 0, 1], [r + .16, .06, 1], [r + .11, .10, 1], [r + .09, .17, 1], [r + .02, .20, 1], [r, .20, 0], [r * .93, 1, 0], [r * .72, 2, 0], [0, 2, 0]]; me.h = 0; me.x = 0; me.z = 0;
     /* y：0～0.2 ＝ 金色底座（公尺）；1 ＝ 柱子的肩膀、2 ＝ 最上面 */
@@ -77,7 +77,7 @@
     /* 清單 */
     '.fi .fwR{display:flex;align-items:center;gap:calc(1.6*var(--u));padding:calc(.5*var(--u)) calc(1.8*var(--u)) calc(.6*var(--u)) calc(1.4*var(--u));border-radius:calc(2*var(--u));background:rgba(255,255,255,.075);border:calc(.22*var(--u)) solid rgba(170,200,255,.32);cursor:pointer;opacity:0}.fi .fwR>b{flex:none;width:calc(5.4*var(--u));text-align:center;font-size:calc(6*var(--u));color:#ffd84a;line-height:1}.fi .fwR .fww{flex:1 1 auto;min-width:0}.fi .fwQ{flex:none;width:calc(34*var(--u))}.fi .fwQ p{margin:calc(.3*var(--u)) 0 0;font-size:calc(3.3*var(--u));line-height:1.2;color:#fff;white-space:nowrap;text-align:right}.fi .fwQ p b{font-size:1.3em;color:#ffd9c8}' +
     /* 一句一頁 */
-    '.fi .fzH{flex:none;width:100%;display:flex;align-items:center;justify-content:space-between;font-size:calc(4*var(--u));line-height:1.2;white-space:nowrap}.fi .fzH .hd{flex:0 0 calc(20*var(--u));font-size:calc(6.2*var(--u))}.fi .fzH p{flex:0 0 calc(20*var(--u));margin:0;color:#dbe6ff;text-align:right}.fi .fzH p b{color:#ffb79a;font-size:1.4em}.fi .fzH p i{font-style:normal;font-size:.8em}.fi .fzZ{flex:1 1 auto;text-align:center;font-size:calc(7.4*var(--u));line-height:1.2;color:#ffe6a0;white-space:nowrap}' +
+    '.fi .fzH{flex:none;width:100%;display:flex;align-items:center;justify-content:space-between;font-size:calc(4*var(--u));line-height:1.2;white-space:nowrap}.fi .fzH .hd{flex:0 0 calc(20*var(--u));font-size:calc(6.2*var(--u))}.fi .fzH p{flex:0 0 calc(20*var(--u));margin:0;color:#dbe6ff;text-align:right}.fi .fzH p b{color:#ffb79a;font-size:1.4em}.fi .fzH p i{font-style:normal;font-size:.8em}.fi .fzZ{flex:1 1 0;min-width:0;text-align:center;font-size:calc(7.4*var(--u));line-height:1.2;color:#ffe6a0;white-space:nowrap}' +
     '.fi .fzS{flex:none;width:100%;position:relative;display:flex;align-items:flex-start;justify-content:center;margin-top:calc(6*var(--u));gap:0 .16em;font-size:calc(10.6*var(--u));white-space:nowrap}.fi .fzc{position:relative;display:flex;flex-direction:column;align-items:center}.fi .fzb{position:relative;box-sizing:border-box;min-width:.95em;height:1.46em;padding:0 .19em;display:flex;align-items:center;justify-content:center;border-radius:.21em;border:.038em dashed rgba(190,212,255,.62);line-height:1;white-space:pre;transition:transform .14s}.fi .fzb b{opacity:0;color:#fff;font-weight:700}.fi .fzc.pn{margin-left:-.14em}.fi .fzc.pn .fzb{min-width:.48em;padding:0 .10em}.fi .fzc>u{display:block;text-decoration:none;margin-top:.16em;font-size:.46em;line-height:1.2;color:#ffe6a0;min-height:1.2em}.fi .fzc.on .fzb{border:.038em solid rgba(150,186,255,.75);background:rgba(20,42,112,.92)}.fi .fzc.on .fzb b{opacity:1}.fi .fzc.ky .fzb{background:#FFE13A;border-color:#f0a11c;box-shadow:0 0 .32em rgba(255,225,58,.5)}.fi .fzc.ky .fzb b{color:#17103c}.fi .fzc.ky .fzb .gy{color:#8a7a2a}.fi .fzc.ky .fzb .ap{color:#d3122e}.fi .fzc.lt .fzb{transform:scale(1.10)}.fi .fzc.lt>u{color:#fff}' +
     '.fi .fzX,.fi .fzY{position:absolute;left:50%;opacity:0;pointer-events:none;white-space:nowrap}.fi .fzX{top:.73em}.fi .fzX b{display:block;font-size:calc(5*var(--u));line-height:1.1;font-weight:700;color:#ffd4d4;background:#8c1228;border-radius:calc(1.3*var(--u));padding:calc(.45*var(--u)) calc(1.4*var(--u))}.fi .fzY{bottom:calc(100% + .5*var(--u));font-size:calc(3.4*var(--u));line-height:1.2;color:#ffc4c4;transform:translateX(-50%)}' +
     /* 為什麼（公式）*/
@@ -88,6 +88,9 @@
   /* 放得下的最大字：b ＝ 最大幾個 u、w h ＝ 可以用的寬高（像素）*/
   function fit(d, b, w, h) { var i, k = b, a = d.firstElementChild, z = d.lastElementChild, x; for (i = 0; i < 40; i++) { d.style.fontSize = 'calc(' + k.toFixed(2) + '*var(--u))'; x = a ? z.offsetLeft + z.offsetWidth - a.offsetLeft : d.scrollWidth; if (getComputedStyle(d).flexDirection === 'column') { x = 0; [].forEach.call(d.children, function (c) { x = Math.max(x, c.scrollWidth); }); } if (x <= w + .6 && (!h || d.offsetHeight <= h + .6)) break; k *= .965; } return k; }
 
+  /* 一行字：放不下自己這一格 ➜ 縮小 */
+  function fit1(d, k, w) { for (var i = 0; i < 40; i++) { d.style.fontSize = 'calc(' + k.toFixed(2) + '*var(--u))'; if (w ? d.offsetWidth <= w : d.scrollWidth <= d.clientWidth + 1) break; k *= .96; } }
+
   /* ============================================================ ② 為什麼：由答錯的字自動找重點（只用正確的英文，中文用這一句自己的中文）============================================================ */
   function low(w) { return String(w).toLowerCase().replace(/[’']/g, '\'').replace(/[.,?!]/g, ''); }
   function zhOf(t) { return t ? String(t[1] || '').replace(/嗎？$|[？。]$/, '') : ''; }
@@ -97,6 +100,8 @@
   function ch(e, z, y) { return '<span class="fc' + (y ? ' y' : '') + '"><b class="en">' + W.wd(e) + '</b><u>' + (z || '&nbsp;') + '</u></span>'; }
   function gp(a, y) { return '<span class="fg' + (y ? ' y' : '') + '">' + a + '</span>'; }
   function fr(L) { return '<div class="fr">' + L.map(function (a) { return '<div>' + a + '</div>'; }).join('') + '</div>'; }
+  /* 比較用的那個字：I 和 I’m、You’re、He’s、She’s 一定大寫開頭（不可以出現 i’m），其他用小寫 */
+  function pf(x) { var a = low(x), s = SC[a]; return s ? s[0] + a.slice(s[0].length).replace('\'', '’') : a === 'i' ? 'I' : a; }
   var AR = '<em>➜</em>', PL = '<em>＋</em>';
   /* q 句子、i 第幾格、x 點錯的字 ➜ {id 哪一種重點, t 一句話, v 公式（一句一頁用，可以兩行）, s 公式（表格用，一行）} */
   W.finKey = function (q, i, x) {
@@ -121,7 +126,7 @@
     if (r === 'not') return K('not', z + ' ＝ ' + E('not'), [c(i - 1) + c(i, 1)]);
     if (r === 'yes' || r === 'no') return K('yn', '是的 ＝ ' + E('Yes') + '，不 ＝ ' + E('No'), [ch('Yes', '是的', r === 'yes') + ch('No', '不', r === 'no')]);
     if (PR[r]) return K('pr:' + r, PR[r][1] + ' ＝ ' + E(PR[r][0]), [['i', 'you', 'he', 'she'].map(function (k) { return ch(PR[k][0], PR[k][1], k === r); }).join('')]);
-    var zx = X && X !== r ? dict(X) : ''; return K('w:' + r, z + ' ＝ ' + E(tk), [ch(tk, z, 1) + (zx ? ch(low(x) === x ? x : tk.charAt(0) === tk.charAt(0).toLowerCase() ? low(x) : x, zx) : '')]);
+    var zx = X && X !== r ? dict(X) : ''; return K('w:' + r, z + ' ＝ ' + E(tk), [ch(tk, z, 1) + (zx ? ch(pf(x), zx) : '')]);
   };
   /* 每一句最多人點錯的那一格 */
   function worst(w) { return (w.wr || []).slice().sort(function (a, z) { return z[2] - a[2]; })[0] || [0, '', 0]; }
@@ -154,7 +159,7 @@
       all.forEach(function (x) { x.t = new W.FinTower(st, x.c); x.N = el(X, 'faN', '0<b>分</b>'); x.B = el(X, 'faB', '<span style="color:' + ccol(x.c) + '"><i>' + x.c + ' 班</i></span>'); x.R = el(X, 'faR', '<s></s>'); x.na = x.ba = x.ra = 0; }); ord.forEach(function (x, i) { x.rk = i && ord[i - 1].a === x.a ? ord[i - 1].rk : i + 1; x.tx = (i - (n - 1) / 2) * sp; x.R.firstChild.style.backgroundImage = 'url(' + W.finWreath(x.rk) + ')'; });
       var ti = el(X, 'faT', '<span class="hd wt">' + kick + '</span><span class="hd gd">班級平均</span>'); st.dk = 1; st.dim(0, 0, .9); st.cam({ p: [2.2, 1.9, D0 + 2.6], l: [0, LK - .1, 0], f: 34, bx: q.o[0] + .03, by: q.o[1] - .02, bz: 1.02, bl: .001 }, { p: [0, 2.0, D0], l: [0, LK - .18, 0], bx: q.o[0] }, 2.2, so); tw(.2, .7, function (k) { ti.style.opacity = k; }, eo);
       function put(d, x, y, a, s) { d.style.opacity = a; d.style.transform = 'translate(' + (x - d.offsetWidth / 2).toFixed(1) + 'px,' + y.toFixed(1) + 'px)' + (s ? ' scale(' + s.toFixed(3) + ')' : ''); }
-      st.tick = function () { var u = W.finU(st), sx = n > 1 ? Math.abs(st.scr(sp, 0, .72).x - st.scr(0, 0, .72).x) : 1e4, mb = 1, mn = 1; all.forEach(function (x) { mb = Math.max(mb, x.B.offsetWidth); mn = Math.max(mn, x.N.offsetWidth); }); mb = Math.min(1, sx * .96 / mb); mn = Math.min(1, sx * .98 / mn); all.forEach(function (x) { var a = st.scr(x.t.x, x.t.h + .16, x.t.z), b = st.scr(x.t.x, 0, x.t.z + .72), r = st.scr(x.t.x, 1.2, x.t.z + .5); put(x.N, a.x, a.y - 10.4 * u, x.na, mn); put(x.B, b.x, b.y + u, x.ba, mb); put(x.R, r.x, r.y - 5.7 * u, x.ra, x.rs || 1); }); };
+      st.tick = function () { var u = W.finU(st), fb = ui.querySelector('.fnB'), lim = (fb ? fb.offsetTop : e.H) - .7 * u, sx = n > 1 ? Math.abs(st.scr(sp, 0, .72).x - st.scr(0, 0, .72).x) : 1e4, mb = 1, mn = 1; all.forEach(function (x) { mb = Math.max(mb, x.B.offsetWidth); mn = Math.max(mn, x.N.offsetWidth); }); mb = Math.min(1, sx * .96 / mb); mn = Math.min(1, sx * .98 / mn); all.forEach(function (x) { var a = st.scr(x.t.x, x.t.h + .16, x.t.z), b = st.scr(x.t.x, 0, x.t.z + .72), r = st.scr(x.t.x, 1.2, x.t.z + .5); put(x.N, a.x, a.y - 10.4 * u, x.na, mn); put(x.B, b.x, Math.min(b.y + u, lim - x.B.offsetHeight * (1 + mb) / 2), x.ba, mb); put(x.R, r.x, r.y - 5.7 * u, x.ra, x.rs || 1); }); };
       function grow(x, s, d) { at(s, function () { x.t.on = 1; tw(0, .5, function (k) { x.ba = k; }); tw(0, .4, function (k) { x.na = k; }); tw(0, d, function (k) { x.t.h = x.a * US * k; x.N.firstChild.nodeValue = Math.round(x.a * k); }, so); tw(d, .6, function (k) { x.t.u.uG.value = x.me ? k : k * .3; }); at(d * .92, function () { st.fl.u.uC.value.copy(lin(ccol(x.c))); st.wave(ccol(x.c), 1.6); st.glow(x.t.x, x.a * US + .2, x.t.z, 18, ccol(x.c), 1.5, .22, 1.2); }); }); }
       var t = .9; grow(m, t, 1.7); t += 2.5;
       if (n > 1) {
@@ -163,7 +168,7 @@
         at(t, function () { all.forEach(function (x) { var a = x.t.x; tw(0, 1.3, function (k) { x.t.x = lerp(a, x.tx, k); x.t.z = Math.sin(k * Math.PI) * (x.tx > a ? -.9 : x.tx < a ? .9 : 0); }, so); }); }); t += 1.4;
         ord.forEach(function (x, i) { tw(t + i * .12, .5, function (k) { x.ra = k; x.rs = lerp(1.5, 1, k); }, eo); }); at(t, function () { m.t.u.uG.value = 1; st.wave(ccol(m.c), 2); }); t += .8;
       }
-      var up = ord[0].a - m.a, tie = ord.filter(function (x) { return x.rk === 1; }), tx = n === 1 ? '第一個完成這個任務的班級！' : m.rk === 1 ? (tie.length > 1 ? tie.map(function (x) { return x.c; }).join('、') + ' 班並列<b>第 1 名</b>！' : D.cls + ' 班<b>第 1 名</b>！') : '再多 <b>' + up + ' 分</b>，就追上第 1 名！', S = el(X, 'faS', '<div>' + tx + '<p>平均 ＝ 全班第一次就排對的句子（滿分 100）</p></div>');
+      var up = ord[0].a - m.a, tie = ord.filter(function (x) { return x.rk === 1; }), tx = n === 1 ? '第一個完成這個任務的班級！' : m.rk === 1 ? (tie.length > 1 ? tie.map(function (x) { return x.c; }).join('、') + ' 班並列<b>第 1 名</b>！' : D.cls + ' 班<b>第 1 名</b>！') : '再多 <b>' + up + ' 分</b>，就追上第 1 名！', S = el(X, 'faS', '<div>' + tx + '<p>平均 ＝ 全班第一次就排對的句子（滿分 100）</p></div>'); fit1(S.firstChild, 6.4, S.clientWidth - 4 * W.finU(st));
       tw(t, .35, function (k) { ti.style.opacity = 1 - k; }); tw(t + .2, .6, function (k) { S.style.opacity = k; S.style.transform = 'translateY(' + ((1 - k) * -16).toFixed(1) + 'px)'; }, eo); var nx = NW ? ['▶ 錯最多的 ' + NW + ' 句', me.wrong] : ['▶ 前 10 名頒獎典禮', function () { me.top(); }];
       at(t + .5, function () { me.sub = 'end'; btn([['🔁 再看一次', me.avg], [nx[0], nx[1], 1]]); }); btn([nx]); me.all = all;
     };
@@ -185,7 +190,7 @@
       W.hush(); st.cl(); me.step = 2; me.sub = 'one'; me.i = i; var L = me.L, w = L[i], q = w.q, b = worst(w), k = W.finKey(q, b[0], b[1]), n = q.t.length, my = me.tk = (me.tk || 0) + 1, u = W.finU(st);
       panel('<div class="fzH"><div class="hd gd">第 ' + (i + 1) + ' 句</div><div class="fzZ keepsp">' + q.z.replace(/ /g, '&nbsp;') + '</div><p><b>' + w.n + '</b> 人排錯<br><i>' + w.m + ' 人答</i></p></div><div class="fzS">' + q.t.map(function (t) { var p = /^[.?!]$/.test(t[0]); return '<div class="fzc' + (p ? ' pn' : '') + '"><div class="fzb"><b class="en">' + W.wd(t[0]) + '</b></div><u>' + (p ? (/^嗎/.test(t[1]) ? '嗎' : '') : t[1]) + '</u></div>'; }).join('') + '</div><div class="fzK"><div class="fkt hd">' + k.t + '</div>' + k.v + '</div>');
       fade(X, 0, .3, 0); var S = X.querySelector('.fzS'), Cc = [].slice.call(S.children), K = X.querySelector('.fzK'), FR = K.querySelector('.fr'), KT = K.querySelector('.fkt'), ky = Cc[b[0]], g, x, y, iw = X.clientWidth - 5.4 * u, H;
-      fit(S, 10.6, iw); fit(KT, 6.4, iw); H = K.clientHeight - KT.offsetHeight - 1.6 * u; g = fit(FR, 6, iw, H);
+      fit1(X.querySelector('.fzZ'), 7.4); fit(S, 10.6, iw); fit(KT, 6.4, iw); H = K.clientHeight - KT.offsetHeight - 1.6 * u; g = fit(FR, 6, iw, H);
       if (FR.children.length > 1) { FR.classList.add('rw'); if (fit(FR, 6, iw, H) < g) { FR.classList.remove('rw'); fit(FR, 6, iw, H); } }
       Cc.forEach(function (c, j) { if (j < b[0]) c.classList.add('on'); });
       if (b[1]) { x = el(ky, 'fzX', '<b class="en">✖ ' + W.wd(b[1]) + '</b>'); y = el(ky, 'fzY', b[2] + ' 個人點'); tw(.5, .5, function (z) { x.style.opacity = y.style.opacity = z; x.style.transform = 'translate(-50%,-50%) translateY(' + ((1 - z) * -5 * u).toFixed(1) + 'px)'; }, eo); tw(2.1, .6, function (z) { x.style.opacity = y.style.opacity = 1 - z; x.style.transform = 'translate(-50%,-50%) translateY(' + (z * z * 12 * u).toFixed(1) + 'px) rotate(' + (z * 9).toFixed(1) + 'deg)'; }, li); }

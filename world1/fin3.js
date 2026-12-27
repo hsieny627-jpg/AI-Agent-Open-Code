@@ -11,7 +11,7 @@
   function io(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); } function so(x) { x = clamp(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); } function eo(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); } function li(x) { return x; } function ei(x) { return x * x * x; }
   function hot(c, k) { return lin(c).multiplyScalar(k); }
   function pick(A) { return A[Math.floor(Math.random() * A.length)]; }
-  function tag(x) { if (x) x.traverse(function (y) { if (!(y.material && y.material.defines && y.material.defines.OUTL)) y.layers.enable(LY); }); }
+  function tag(x, no, sk) { if (x) x.traverse(function (y) { if (no || (sk && y.geometry && (y.geometry === sk.hair || y.geometry === sk.face || y.geometry === sk.skin))) y.layers.disable(LY); else if (!(y.material && y.material.defines && y.material.defines.OUTL)) y.layers.enable(LY); }); }
 
   /* ===== 地方 ===== n 哪一張畫、m 畫的主角在哪裡、o 正面看哪裡（0～1）、z 放大、br 亮度、li 光 [主光色, 強, 天光, 地光, 強, 邊光色]、f 地板石頭、c 主色、dr 空中飄的東西 [顏色, 種類, 一秒幾個, 往下多快] */
   var PL = W.FINPL = {
@@ -48,7 +48,7 @@
   W.FinStage = function (host, o) {
     var me = this, k; o = o || {}; me.o = o; if (W.style) W.style(); RK.css(); W.finCss('w1ficss', CSS); me.host = host; me.gl = el(host, 'w1gl'); me.ui = el(host, 'w1ui fi'); me.vl = el(me.ui, 'fv');
     var e = me.e = new E3.Eng(me.gl, { q: o.q, dpr: o.dpr, fd: 0, fog: '#0a1230' }); for (k in B) if (/^(ring|tw|side|drop|wa|zc)$/.test(k)) B[k] = 0; B.px = B.py = 0; if (W.bendUp) W.bendUp();
-    if (!W.rim || W.rim.e1 !== e) { W.rim = new T.DirectionalLight('#ffffff', 2.4); W.rim.e1 = e; W.rim.castShadow = false; e.S.add(W.rim, W.rim.target); } W.kd = V(-.55, .6, .6).normalize(); W.rd = V(.6, .42, -.7).normalize(); if (S.uFg) S.uFg.value.w = 0; S.uGy.value = 0; e.shadow(5.2, 0, 0, 1024);
+    if (!W.rim || W.rim.e1 !== e) { W.rim = new T.DirectionalLight('#ffffff', 2.4); W.rim.e1 = e; W.rim.castShadow = false; e.S.add(W.rim, W.rim.target); } W.kd = V(-.55, .6, .6).normalize(); W.rd = V(.6, .42, -.7).normalize(); if (S.uFg) S.uFg.value.w = 0; S.uGy.value = 0; e.key.castShadow = false; e.R.shadowMap.enabled = false; e.key.target.position.set(0, 0, 0);   /* 不算影子：看不出差別，三個人一起站的時候少畫 20 萬個三角形 */
     me.t = 0; me.Q = []; me.TW = []; me.P = []; me.X = []; me.A = []; me.sh = 0; me.sv = 0; me.dk = 0; me.dead = 0; me.n = 0; if (!W.moClip('swu')) W.moAdd('../ft/mf.bin', function () { me.moOK = 1; }); else me.moOK = 1;
     var last = 0; me.raf = function (t) { if (me.dead) return; requestAnimationFrame(me.raf); if (me.pause) { last = 0; return; } var ms = last ? t - last : 16, d = Math.min(.4, ms / 1000), n, i; last = t; e.tune(ms);
       /* 有音樂 ➜ 照音樂走（電腦慢的時候一格走好幾小步，高潮的那一秒才對得上）*/
@@ -122,7 +122,9 @@
     me.free = function () { AM = null; };
     me.up = function (dt) {
       if (!mk()) { h.up(Math.max(dt, .0001), 0, 0); h.root.visible = false; return; } ps.dt = dt; var v = me.on && h.real && h.rig, cp = h.robe && h.robe.cp; h.x = me.x; h.y = me.y + me.hy + (me.hv ? me.hv + sin(st.t * 1.5 + me.x) * .035 : 0); h.z = me.z; h.yaw = me.yaw; if (!v) { h.yo = undefined; } h.wgF = me.wg; h.big = me.sc === 1 ? 0 : me.sc; h.noHo = !v || me.nh; h.up(Math.max(dt, .0001), 0, 0); h.root.visible = !!v; if (me.noW && h.swd) { h.swd.visible = false; if (h.swd.m2) h.swd.m2.visible = false; } if (cp) { cp.o.visible = !!v; if (!v) cp.init = 0; }
-      if (h.hoM && !v) h.hoM.o.visible = false; if (!v) { if (h.tr) h.tr.cut(); return; } if (me.tg !== h.rig || me.tr !== h.robe || me.ts !== h.swd || me.tw2 !== h.wings || me.tsh !== h.shG) { me.tg = h.rig; me.tr = h.robe; me.ts = h.swd; me.tw2 = h.wings; me.tsh = h.shG; tag(h.root); if (cp) tag(cp.o); }
+      if (h.hoM && !v) h.hoM.o.visible = false; if (!v) { if (h.tr) h.tr.cut(); return; } if (me.tg !== h.rig || me.tr !== h.robe || me.ts !== h.swd || me.tw2 !== h.wings || me.tsh !== h.shG) { me.tg = h.rig; me.tr = h.robe; me.ts = h.swd; me.tw2 = h.wings; me.tsh = h.shG; me.rf = -1; }
+      /* 倒影：看得到的才畫（0 腳的倒影都在畫面外面、1 只看得到腳和衣服、2 連頭都看得到）*/
+      var rf = e.scr(V(me.x, .12 - h.y, me.z), 0).y > e.H * 1.02 ? 0 : e.scr(V(me.x, -1.3 - h.y, me.z), 0).y > e.H * 1.02 ? 1 : 2; if (rf !== me.rf) { me.rf = rf; tag(h.root, !rf, rf < 2 && h.rig.c.G); if (cp) tag(cp.o, !rf); }
       if (AM || SF) { h.root.updateMatrixWorld(true); C.aimW(h, gr, AM); C.aimS(h, SF); }
     };
     me.kill = function () { h.root.visible = false; e.S.remove(h.root); if (h.robe && h.robe.cp) e.S.remove(h.robe.cp.o); if (h.hoM) h.hoM.kill(); if (h.rig) { h.rig.kill(); if (h.ck) h.ck.kill(); if (h.gls) h.gls.kill(); if (h.gho) h.gho.kill(); } if (h.tr && h.tr.o) e.S.remove(h.tr.o); };
