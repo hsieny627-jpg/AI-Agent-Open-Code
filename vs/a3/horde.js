@@ -59,7 +59,7 @@
     H.count = function () { var n = 0; L.forEach(function (s) { if (s.st === 1 || s.st === 2) n++; }); return n; };
     /* 每一格 */
     H.tick = function (w, hx, hz, run, caps, hold) { var k, s, a, d, dx, dz; H.ft = (H.ft || 0) - w; if (H.ft <= 0) { H.ft = rnd(.18, .5); s = L[Math.floor(Math.random() * N)]; if (s.st === 2 && !s.fe) s.fe = .001; }
-      for (k = 0; k < N; k++) { s = L[k]; s.ht = Math.max(0, s.ht - w * 3.2);
+      for (k = 0; k < N; k++) { s = L[k]; s.ht = Math.max(0, s.ht - w * 3.2); if ((s.st === 1 || s.st === 2) && !s.h) { s.st = 0; s.w = .4; } /* 沒有空位的小兵先退回去等 */
         if (s.st === 0) { s.w -= w; if (s.w <= 0 && !hold && s.i < H.max) H.come(s, hx, hz); else { M[s.t].hide(s.j); continue; } }
         if (s.st === 1 || s.st === 2) { var tx = s.h.x, tz = s.h.z, sp = 0; dx = tx - s.x; dz = tz - s.z; d = Math.sqrt(dx * dx + dz * dz); if (s.di > 0) s.di = Math.max(0, s.di - w * 1.6); var ax0 = hx - s.x, az0 = hz - s.z, hd = Math.sqrt(ax0 * ax0 + az0 * az0) || .01, mx = 0, mz = 0; if (d > .12) { sp = Math.min(s.st === 1 ? 3.1 : 1.6, d * 4); mx = dx / d * sp; mz = dz / d * sp; } else s.st = 2;
           if (hd < 2.3 && !run) { mx -= ax0 / hd * (2.3 - hd) * 2.4; mz -= az0 / hd * (2.3 - hd) * 2.4; } if (caps) for (a = 0; a < caps.length; a++) { var c = caps[a], cx = s.x - c.x, cz = s.z - c.z, cd = Math.sqrt(cx * cx + cz * cz) || .01, cr = 1.5 * c.sc; if (cd < cr) { mx += cx / cd * (cr - cd) * 5; mz += cz / cd * (cr - cd) * 5; } }

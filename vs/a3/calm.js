@@ -27,7 +27,7 @@
     '.a3.cl .a3w{text-shadow:none;color:#15103a;background:#FFE13A;border-radius:.3em;padding:0 .25em}',
     '.a3.cl .a3e{top:var(--sh);bottom:0;padding-top:14px;justify-content:center;background:#0d1036}.a3.cl .a3e .rk{animation:none;text-shadow:none;font-size:min(calc(var(--h1)*1.15),calc(var(--hwx)/7.2))}.a3.cl .a3e .li{box-shadow:none}',
     /* 一個人（一人一台平板）：作答區整個寬度都是他的 */
-    '.a3.cl.so .a3bd.l{width:100%;border-right:0}.a3.cl.so .a3bd.r,.a3.cl.so .a3hn.r,.a3.cl.so .a3dn.r{display:none}.a3.cl.so .a3hn,.a3.cl.so .a3dn{width:100%}.a3.cl.so .a3h.l{align-items:flex-start;padding-top:6px;box-sizing:content-box}.a3.cl.so .a3h.l .nm{justify-content:flex-start;min-height:1.15em}.a3.cl.so .a3h.l .nm span:first-child{display:none}.a3.cl.so .a3h.l .ko{display:inline;font-size:calc(var(--h1)*.42);color:#7dffb0}.a3.cl.so .a3e{padding-top:14px;background:#0d1036}.a3.cl.so .a3e .rk{text-shadow:none}',
+    '.a3.cl.so .a3bd.l{width:100%;border-right:0}.a3.cl.so .a3bd.r,.a3.cl.so .a3hn.r,.a3.cl.so .a3dn.r{display:none}.a3.cl.so .a3hn,.a3.cl.so .a3dn{width:100%}.a3.cl.so .a3h.l{align-items:flex-start;padding-top:6px;box-sizing:content-box}.a3.cl.so .a3h.l .nm{justify-content:flex-start;min-height:1.15em}.a3.cl.so .a3h.l .nm span:first-child{display:none}.a3.cl.so .a3h.l .ko{display:inline;font-size:calc(var(--h1)*.42);color:#7dffb0}.a3.cl.so .a3e{padding-top:14px;background:#0d1036}.a3.cl.so .a3e .rk{text-shadow:none}.a3.cl.so .a3e .li2{max-width:1500px;display:grid;grid-template-columns:1fr 1fr;column-gap:44px}.a3.cl.so .a3e .li2 p{min-width:0}',
     '.a3.cl .a3k{height:calc(var(--sh) - var(--h1));top:var(--h1);display:flex;align-items:center;justify-content:center;font-size:calc(var(--h1)*1.5);animation:a3kc 1.2s linear forwards}@keyframes a3kc{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}'
   ].join(''); document.head.appendChild(s); }
 
@@ -81,6 +81,7 @@
   /* 🔒 誰贏 ＝ 排好比較多句的人（一樣多 ➜ 看下一句放了幾個字 ➜ 再看血量或公尺）*/
   G.val = function (s) { var g = this; if (!g.calm) return O.val.call(g, s); return s.done * 1000 + s.wi * 10 + Math.min(9, g.mode.val ? g.mode.val(g, s) / 1000 : s.hp * .05); };
   G.finish = function () { var g = this; if (g.calm && g.phase !== 'end') { /* 還在排隊的大招 ＝ 直接算，不可以白白排好一句 */ g.cQ.forEach(function (s) { if (g.solo) return; var t = g.s[1 - s.k]; g.hit(t, 26, [0, 0], { num: '' }); }); g.cQ = []; g.cHn.concat(g.cDn).forEach(function (x) { x.innerHTML = ''; }); } O.finish.call(g); };
+  G.endC = function () { var g = this; [].forEach.call(g.R.querySelectorAll('.a3e'), function (x) { var l = x.querySelector('.li'), P; if (!l) return; if (g.solo && !g.cPo && l.children.length > 3) { l.classList.add('li2'); [].forEach.call(l.children, function (p) { var f = 1, i; for (i = 0; i < 14 && p.scrollWidth > p.clientWidth + 1; i++) { f *= .94; p.style.fontSize = f + 'em'; p.firstChild.style.fontSize = 'calc(var(--le)*' + f + ')'; } }); } while ((P = l.children).length > 1 && x.scrollHeight > x.clientHeight + 1) l.removeChild(P[0]); }); };
   G.vsTick = function (dt) { O.vsTick.call(this, dt); if (this.calm) this.yT.style.opacity = this.phase === 'play' ? 1 : 0; };
 
   /* ===== 說明、示範 ===== */
