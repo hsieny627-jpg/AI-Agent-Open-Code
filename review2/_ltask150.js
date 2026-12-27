@@ -41,8 +41,8 @@
 
   /* ── 📢 提醒：4 張卡一張一張亮，分數加進「用心程度」── */
   function remind(go) { var id = lid(P()), own = !!(ST.ls[P()] && ST.ls[P()].t), k = 'r2lrm:' + id + (own ? ':t' : ''), saw = 0; try { saw = localStorage.getItem(k); } catch (e) {} if (saw) { go(); return; }
-    var C = own ? [['e', '✏️', '自己想一句話', '做到了！', 50]] : [['a', '🎬', '看完故事', '不能跳過，大約 1 分鐘', 20], ['b', '📝', '3 題小測驗', '考剛剛的故事和英文', 30]];
-    C.push(['c', '🧩', '排 2 個句子', '照順序點英文字', 20], ['d', '🎤', '說 3 次英文', '把整句說完', 30]);
+    var C = own ? [['e', '✏️', '自己想一句話', '做到了！', 50]] : [['a', '🎬', '看完故事', '不能跳過，<br>大約 1 分鐘', 20], ['b', '📝', '3 題小測驗', '考剛剛的<br>故事和英文', 30]];
+    C.push(['c', '🧩', '排 2 個句子', '照順序<br>點英文字', 20], ['d', '🎤', '說 3 次英文', '把整句說完', 30]);
     $i('ltrT').innerHTML = K.title(own ? '接下來還有 2 件事' : '看完故事，馬上有小測驗！');
     $i('ltR').innerHTML = C.map(function (c, i) { return '<div class="ltrc" data-c="' + i + '"><div class="ltv ltv-' + c[0] + '">' + SC[c[0]] + '</div><b>' + c[2] + '</b><small>' + c[3] + '</small><u>＋' + c[4] + '</u></div>'; }).join('');
     var b = $i('ltGo'); b.disabled = true; b.innerHTML = own ? '👌 懂了，開始 ➜' : '👌 懂了，看故事 ➜'; b.onclick = function () { ACTL.off(); try { localStorage.setItem(k, '1'); } catch (e) {} go(); };
@@ -63,9 +63,11 @@
   function quiz() { QN = lx(P()).q.length; QT = 0; ask(); scr('ltqz'); }
   function item() { var q = TK.Q[ST.ls[P()].k]; return QN === 0 ? { t: q[0][0], o: q[0][1], s: q[0][2] } : QN === 1 ? { t: '什麼時候，可以說這一句？', o: q[1], sen: 1 } : { o: q[2][1], gap: q[2][0] }; }
   function gapU(x, g, fill) { var hit = 0; return x.w.map(function (u) { var L = u[0].split(' '); return '<span class="lsw"><b>' + L.map(function (t) { var c = t.replace(/[.,!?]/g, ''); if (!hit && c === g) { hit = 1; return '<u' + (fill ? ' class="ltgf"' : ' class="ltgp"') + '>' + (fill ? esc(c) : '&nbsp;') + '</u>' + esc(t.slice(c.length)); } return '<u>' + esc(t) + '</u>'; }).join(' ') + '</b><i class="keepsp">' + (esc(u[1]) || '&nbsp;') + '</i></span>'; }).join(''); }
-  function opt(t, en) { var a = String(t).split('|'); return en ? '<b class="en">' + esc(a[0]) + '</b>' : '<em>' + a[0] + '</em><span>' + esc(a[1]) + '</span>'; }
+  /* 長句子斷在自然的地方：'~' 或逗號後面 */
+  function brk(t) { return esc(t).replace(/~/g, '<wbr>').replace(/，/g, '，<wbr>'); }
+  function opt(t, en) { var a = String(t).split('|'); return en ? '<b class="en">' + esc(a[0]) + '</b>' : '<em>' + a[0] + '</em><span>' + brk(a[1]) + '</span>'; }
   function ask() { var it = item(), x = LS.all[ST.ls[P()].k]; QL = 0; $i('ltqT').innerHTML = K.title('📝 小測驗 <span class="ltno">' + (QN + 1) + '／3</span>'); $i('ltX').hidden = true; $i('ltO').hidden = false; $i('ltQ').hidden = false;
-    $i('ltQ').innerHTML = it.gap ? '<div class="ltsen">' + gapU(x, it.gap) + '</div><div class="ltq2">空格要放哪一個字？</div>' : (it.sen ? '<div class="ltsen sm">' + K.units(x.w) + '</div>' : '') + '<div class="ltq1">' + esc(it.t) + '</div>';
+    $i('ltQ').innerHTML = it.gap ? '<div class="ltsen">' + gapU(x, it.gap) + '</div><div class="ltq2">空格要放哪一個字？</div>' : (it.sen ? '<div class="ltsen sm">' + K.units(x.w) + '</div>' : '') + '<div class="ltq1">' + brk(it.t) + '</div>';
     $i('ltO').className = 'ltO' + (it.gap ? ' en' : ''); $i('ltO').innerHTML = shuf(it.o).map(function (t) { return '<button data-v="' + esc(t) + '">' + opt(t, it.gap) + '</button>'; }).join(''); }
   $i('ltO').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button'); if (!b || QL) return; var it = item(), v = b.getAttribute('data-v'), ok = v === it.o[0]; QT++; QL = 1;
     if (ok) { b.className = 'ok'; var x = lx(P()); x.q.push(QT); QT = 0; K.snap(); var nx = function () { setTimeout(function () { if (!$i('ltqz').classList.contains('on')) return; if (x.q.length >= 3) { run(); return; } QN = x.q.length; ask(); }, ms(700)); };
@@ -104,7 +106,7 @@
   var ON = 1, OI = 0, OE = 0, OW = 0, OC = [];
   function chunks(n) { var x = lx(P()), A; if (n === 1) return ['I feel', TK.FEEL[x.f][0], 'when I’m', 'with', 'my ' + pet() + '.']; A = TK.ACT[x.a]; return ['When my ' + pet() + ' and I', 'are ' + TK.MOOD[x.m][0] + ',', 'we can', A.w.map(function (u) { return u[0]; }).join(' '), 'together.']; }
   function order(n) { ON = n; OI = OE = OW = 0; OC = chunks(n); var x = lx(P()), I = OC.map(function (_, i) { return i; }), S, g = 0; do { S = shuf(I); } while (++g < 30 && S.every(function (v, i) { return v === i; }));
-    $i('ltoT').innerHTML = K.title('🧩 照順序點，排成一句'); $i('ltoZ').textContent = n === 1 ? zhF(x.f) : zhM(x.m, x.a); $i('ltoN').innerHTML = '';
+    $i('ltoT').innerHTML = K.title('🧩 照順序點，排成一句'); $i('ltoZ').textContent = n === 1 ? zhF(x.f) : zhM(x.m, x.a); $i('ltoN').innerHTML = ''; $i('ltod').classList.toggle('two', n === 2);
     $i('ltS').innerHTML = OC.map(function (t, i) { return '<span class="lts' + (i ? '' : ' nx') + '" style="min-width:' + Math.max(3, t.length * .5).toFixed(1) + 'em">' + (i ? '' : '1') + '</span>'; }).join('');
     $i('ltK').innerHTML = S.map(function (i) { return '<button data-i="' + i + '">' + esc(OC[i]) + '</button>'; }).join(''); scr('ltod'); }
   $i('ltK').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-i]'); if (!b || b.disabled || OI >= OC.length) return; var i = +b.getAttribute('data-i'), S = qa('.lts', $i('ltS'));
