@@ -12,7 +12,7 @@
   var T = THREE, W = window.W1, U = E3.U, V = U.V, lin = U.lin, clamp = U.clamp, lerp = U.lerp, rnd = U.rnd, TAU = U.TAU, el = W.el, RK = W.RK, RG = W.RG, C = RK.C, PI = Math.PI, R = PI / 180, sin = Math.sin, cos = Math.cos;
   function io(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); } function so(x) { x = clamp(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); } function eo(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); } function li(x) { return x; }
   function hot(c, k) { return lin(c).multiplyScalar(k); }
-  if (W.TTD) { [['FIRST PLACE!', ['第一', '名']], ['SECOND PLACE!', ['第二', '名']], ['THIRD PLACE!', ['第三', '名']], ['TOP 10', ['前', '十名']], ['TOP 5', ['前', '五名']]].forEach(function (q) { W.TTD[q[0]] = q[1]; }); }
+  if (W.TTD) { [['FIRST PLACE!', ['第一', '名']], ['SECOND PLACE!', ['第二', '名']], ['THIRD PLACE!', ['第三', '名']], ['TOP 10', ['前', '十名']], ['TOP 5', ['前', '五名']], ['TOP 3', ['前', '三名']]].forEach(function (q) { W.TTD[q[0]] = q[1]; }); }
 
   /* ===== 十種會場：b 爆開的圖（brs 第幾格）、ci 魔法陣（cir 第幾格）、pt 粒子種類 ===== */
   var FX = { stad: [12, 1, 0], cast: [2, 0, 5], neon: [11, 2, 0], volc2: [1, 0, 4], auro: [4, 1, 7], crys3: [10, 6, 3], base: [13, 7, 0], stage5: [11, 1, 0], colo: [9, 0, 5], stage4: [0, 5, 3] };
@@ -34,29 +34,30 @@
     /* 台子下面的名牌 */
     '.fi .ftN{position:absolute;left:0;top:0;transform-origin:0 0;padding:calc(.5*var(--u)) calc(1.1*var(--u)) calc(.6*var(--u)) calc(.7*var(--u));border-radius:calc(1.5*var(--u));background:rgba(9,16,50,.88);border:calc(.26*var(--u)) solid #e9b64c;font-size:calc(3.9*var(--u));line-height:1.12;white-space:nowrap;opacity:0;will-change:transform}.fi .ftN p{margin:0;display:flex;align-items:center;justify-content:center;gap:.22em}.fi .ftN p+p{font-size:.78em;color:#ffe9a8;margin-top:.10em;gap:.4em}.fi .ftN s{text-decoration:none;font-variant-numeric:tabular-nums}.fi .ftN.r1{border-color:#ffe28a}' +
     /* 前三名出場：下面一大條名字 */
-    '.fi .ftB{position:absolute;left:0;right:0;bottom:calc(4.4*var(--u));display:flex;justify-content:center;pointer-events:none;opacity:0}.fi .ftB>div{display:flex;align-items:center;gap:calc(1.8*var(--u));padding:calc(.9*var(--u)) calc(4*var(--u)) calc(.9*var(--u)) calc(2.2*var(--u));border-radius:calc(3*var(--u));background:linear-gradient(90deg,rgba(8,14,46,.40),rgba(8,14,46,.90) 14%,rgba(8,14,46,.90) 86%,rgba(8,14,46,.40));border-top:calc(.34*var(--u)) solid #f0bd52;border-bottom:calc(.34*var(--u)) solid #f0bd52;font-size:calc(8.2*var(--u));line-height:1.1;white-space:nowrap}.fi .ftB s{text-decoration:none;color:#ffe9a8;font-size:.72em;margin-left:.3em;font-variant-numeric:tabular-nums}.fi .ftB .fno{font-size:.86em}.fi .ftW{display:block;flex:none;width:calc(15.4*var(--u));height:calc(14.2*var(--u));margin:0 calc(-1*var(--u)) 0 calc(-.6*var(--u));background:center/calc(28.4*var(--u)) calc(14.2*var(--u)) no-repeat}' +
-    '.fi .ftH{position:absolute;left:0;top:calc(2.2*var(--u));right:calc(min(48*var(--u),36.5vw) + 1.6*var(--u));display:flex;justify-content:center;align-items:flex-start;gap:calc(2.6*var(--u));font-size:calc(6.6*var(--u));opacity:0}.fi .ftH .tt{animation:none}' +
+    '.fi .ftB{position:absolute;left:0;right:0;bottom:calc(11.4*var(--u));display:flex;justify-content:center;pointer-events:none;opacity:0}.fi .ftB>div{display:flex;align-items:center;gap:calc(1.8*var(--u));padding:calc(.9*var(--u)) calc(4*var(--u)) calc(.9*var(--u)) calc(2.2*var(--u));border-radius:calc(3*var(--u));background:linear-gradient(90deg,rgba(8,14,46,.40),rgba(8,14,46,.90) 14%,rgba(8,14,46,.90) 86%,rgba(8,14,46,.40));border-top:calc(.34*var(--u)) solid #f0bd52;border-bottom:calc(.34*var(--u)) solid #f0bd52;font-size:calc(8.2*var(--u));line-height:1.1;white-space:nowrap}.fi .ftB s{text-decoration:none;color:#ffe9a8;font-size:.72em;margin-left:.3em;font-variant-numeric:tabular-nums}.fi .ftB .fno{font-size:.86em}.fi .ftW{display:block;flex:none;width:calc(15.4*var(--u));height:calc(14.2*var(--u));margin:0 calc(-1*var(--u)) 0 calc(-.6*var(--u));background:center/calc(28.4*var(--u)) calc(14.2*var(--u)) no-repeat}' +
+    '.fi .ftH{position:absolute;left:0;top:calc(2.2*var(--u));right:calc(min(48*var(--u),36.5vw) + 1.6*var(--u));display:flex;justify-content:center;align-items:flex-start;gap:calc(2.6*var(--u));font-size:calc(6.6*var(--u));opacity:0}.fi .ftH.al{right:0}.fi .ftH .tt{animation:none}' +
     '.fi .ftT{position:absolute;left:0;right:0;top:calc(4*var(--u));display:flex;justify-content:center;pointer-events:none;opacity:0}.fi .ftT .tt{animation:none}.fi .ftK{position:absolute;left:0;right:0;top:calc(24*var(--u));text-align:center;font-size:calc(11*var(--u));opacity:0;pointer-events:none}' +
-    '@media(orientation:portrait){.fi .ftL{--lw:calc(100vw - 4*var(--u));--f:calc(var(--lw)/104);left:calc(2*var(--u));right:auto;top:auto;bottom:calc(12*var(--u));flex-flow:row wrap;align-content:flex-end;justify-content:flex-start;gap:calc(1*var(--f)) calc(2*var(--f))}.fi .ftR{flex:0 0 auto;width:calc(51*var(--f));height:calc(9*var(--f))}.fi .ftH{right:0}.fi .ftB{bottom:calc(10*var(--u))}.fi .ftT{top:calc(10*var(--u))}}';
+    '@media(orientation:portrait){.fi .ftL{--lw:calc(100vw - 4*var(--u));--f:calc(var(--lw)/104);left:calc(2*var(--u));right:auto;top:auto;bottom:calc(12*var(--u));flex-flow:row wrap;align-content:flex-end;justify-content:flex-start;gap:calc(1*var(--f)) calc(2*var(--f))}.fi .ftR{flex:0 0 auto;width:calc(51*var(--f));height:calc(9*var(--f))}.fi .ftH{right:0}.fi .ftB{bottom:calc(14*var(--u))}.fi .ftT{top:calc(10*var(--u))}.fi .ftK{top:calc(31*var(--u))}}';
 
   W.finTop = function (st, D, o) {
-    o = o || {}; W.finCss('w1ftcss', CSS); if (W.TTcss) W.TTcss(); st.clearX(); var me = { t0: st.t }, e = st.e, sty = o.sty || W.finSty(), mu = o.mu || { c: 36, d: 66 }, rows = D.rows.slice().sort(function (a, b) { return a.rk - b.rk; }).slice(0, o.result ? 5 : 10), top = rows.slice(0, 3), rest = rows.slice(3), fx = FX[sty.pl] || FX.stad, X = me.d = el(st.ui, 'ftX'), c = mu.c, res = !!o.result;
+    o = o || {}; W.finCss('w1ftcss', CSS); if (W.TTcss) W.TTcss(); st.clearX(); var me = { t0: st.t }, e = st.e, sty = o.sty || W.finSty(), mu = o.mu || { c: 36, d: 66 }, rows = D.rows.slice().sort(function (a, b) { return a.rk - b.rk; }).slice(0, o.result ? 5 : 10), top = rows.slice(0, 3), rest = rows.slice(3), fx = FX[sty.pl] || FX.stad, X = me.d = el(st.ui, 'ftX'), c = mu.c, res = !!o.result, TN = rows.length > 5 ? 10 : rows.length > 3 ? 5 : 3;
     X.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0'; me.sty = sty; st.place(sty.pl, e.W < e.H ? 12 : e.W / e.H < 1.5 ? 9 : 6.8); var q = st.q, col = q.c;
     function at(s, f) { st.at(Math.max(0, s - (st.t - me.t0)), f); } function tw(s, d, f, z) { st.tw(s, d, f, z); }
-    function pt() { return e.W < e.H; } function lw() { return pt() ? 0 : Math.min(48 * W.finU(st), e.W * .365) + 1.6 * W.finU(st); }
+    function pt() { return e.W < e.H; } function lw() { return pt() || !rest.length ? 0 : Math.min(48 * W.finU(st), e.W * .365) + 1.6 * W.finU(st); }
     var S3 = [{ n: 1, x: 0, z: .42, h: 1.06, r: 1.14 }, { n: 2, x: -2.34, z: -.52, h: .76, r: 1.02 }, { n: 3, x: 2.34, z: -.52, h: .54, r: 1.02 }], L = top.map(function (r, i) { return Object.assign({}, S3[i], { n: r.rk }); });
     me.L = L; var PD = me.pd = new W.FinPodium(st, L), A = me.A = top.map(function (r, i) { var a = new W.FinAct(st, { who: r.who, rk: r.k }); a.x = L[i].x; a.y = L[i].h; a.z = L[i].z; a.yaw = [0, .16, -.16][i]; L[i].act = a; return a; });
 
     /* ===== 名單 ===== */
-    var LS = el(X, 'ftL'), RW = rest.map(function (r) { return { r: r }; }); RW.forEach(function (w) { w.d = el(LS, 'ftR', '<b>' + w.r.rk + '</b>' + RK.badge(w.r.k, 1) + '<i class="fno">' + w.r.s + '</i><u>' + W.esc(w.r.nm) + '</u><s>' + BO + num(w.r.pt) + '</s>'); w.d.querySelector('.rkM').style.setProperty('--m', '1'); fitN(w.d.querySelector('u'), w.r.nm); });
+    var LS = el(X, 'ftL'), RW = rest.map(function (r) { return { r: r }; }); RW.forEach(function (w) { w.d = el(LS, 'ftR', '<b>' + w.r.rk + '</b>' + RK.badge(w.r.k, 1) + '<i class="fno">' + w.r.s + '</i><u>' + W.esc(w.r.nm) + '</u><s>' + BO + num(w.r.pt) + '</s>'); w.d.querySelector('.rkM').style.setProperty('--m', '1'); });
     var lk = 0; function list(on) { var a = lk; if (Math.abs(a - on) < .001) return; tw(0, .6, function (k) { lk = lerp(a, on, k); LS.style.opacity = Math.min(1, lk * 1.4); LS.style.transform = lk > .999 ? '' : 'translateX(' + ((1 - lk) * 112).toFixed(1) + '%)'; }, so); } function list0(k) { lk = k; LS.style.opacity = k; LS.style.transform = k ? '' : 'translateX(112%)'; }
-    function fitN(d, nm) { if (nm.length > 3) d.style.fontSize = (3.2 / nm.length + .06).toFixed(2) + 'em'; }
-    function rowM() { var f = (LS.clientWidth || 400) / (pt() ? 104 : 51); RW.forEach(function (w) { var m = w.d.querySelector('.rkM'); m.style.setProperty('--m', (f * 7.8 / W.finU(st)).toFixed(2)); }); }
+    /* 名單上名字那一格有多寬，名字就縮到放得下 */
+    function fitN() { RW.forEach(function (w) { var u = w.d.querySelector('u'), i, k = 1; u.style.fontSize = ''; for (i = 0; i < 24 && u.scrollWidth > u.clientWidth + 1; i++) { k *= .955; u.style.fontSize = k.toFixed(3) + 'em'; } }); }
+    function rowM() { var f = (LS.clientWidth || 400) / (pt() ? 104 : 51); RW.forEach(function (w) { var m = w.d.querySelector('.rkM'); m.style.setProperty('--m', (f * 7.8 / W.finU(st)).toFixed(2)); }); fitN(); }
 
     /* ===== 最後一頁的標題 ===== */
-    function head() { var h = el(X, 'ftH', '<div class="hd wt">' + (D.kick || '') + '</div>' + W.TT('TOP ' + (rows.length > 5 ? 10 : 5), { c: 'gold', h: pt() ? 6.4 : 5.4 })); tw(0, .7, function (k) { h.style.opacity = k; h.style.transform = 'translateY(' + ((1 - k) * -14).toFixed(1) + 'px)'; }, eo); }
+    function head() { var h = el(X, 'ftH' + (rest.length ? '' : ' al'), '<div class="hd wt">' + (D.kick || '') + '</div>' + W.TT('TOP ' + TN, { c: 'gold', h: pt() ? 6.4 : 5.4 })); tw(0, .7, function (k) { h.style.opacity = k; h.style.transform = 'translateY(' + ((1 - k) * -14).toFixed(1) + 'px)'; }, eo); }
     /* ===== 台子下面的名牌 ===== */
-    var PN = top.map(function (r, i) { var d = el(X, 'ftN r' + r.rk, '<p>' + RK.badge(r.k, i ? 6 : 6.6) + '<span>' + W.esc(r.nm) + '</span></p><p><i class="fno">' + r.s + '</i><s>' + BO + num(r.pt) + '</s></p>'); fitN(d.querySelector('span'), r.nm); return { d: d, a: 0 }; });
+    var PN = top.map(function (r, i) { var d = el(X, 'ftN r' + r.rk, '<p>' + RK.badge(r.k, i ? 6 : 6.6) + '<span>' + W.esc(r.nm) + '</span></p><p><i class="fno">' + r.s + '</i><s>' + BO + num(r.pt) + '</s></p>'); W.finFit(d.querySelector('p>span:last-child'), 3.25); return { d: d, a: 0 }; });
     function plv(i) { return st.scr(L[i].x, 0, L[i].z + L[i].r * .90); }
     function platUp() {
       if (!PN.some(function (p) { return p.a >= .01; })) { PN.forEach(function (p) { p.d.style.opacity = 0; }); return; }
@@ -65,13 +66,14 @@
 
     /* ===== 大字、名字 ===== */
     function txt(en, cl, sec, au, h) { var d = el(X, 'ftT', W.TT(en, { c: cl, h: Math.min(h || 7.2, (pt() ? 88 : 90) / W.TTw(en)) })); tw(0, .55, function (k) { d.style.opacity = k; d.style.transform = 'translateY(' + ((1 - k) * 18).toFixed(1) + 'px)'; }, eo); st.at(sec, function () { tw(0, .5, function (k) { d.style.opacity = 1 - k; }); st.at(.55, function () { if (d.parentNode) d.parentNode.removeChild(d); }); }); if (au && o.say) o.say(au); return d; }
-    function big(r, sec) { var d = el(X, 'ftB', '<div><em class="ftW" style="background-image:url(' + W.finWreath(r.rk) + ')"></em>' + RK.badge(r.k, 12.5) + '<i class="fno">' + r.s + '</i><span>' + W.esc(r.nm) + '</span><s>' + BO + num(r.pt) + '</s></div>'); tw(0, .6, function (k) { d.style.opacity = k; d.style.transform = 'translateY(' + ((1 - k) * 26).toFixed(1) + 'px)'; }, eo); st.at(sec, function () { tw(0, .5, function (k) { d.style.opacity = 1 - k; }); st.at(.55, function () { if (d.parentNode) d.parentNode.removeChild(d); }); }); }
+    function big(r, sec) { var d = el(X, 'ftB', '<div><em class="ftW" style="background-image:url(' + W.finWreath(r.rk) + ')"></em>' + RK.badge(r.k, 12.5) + '<i class="fno">' + r.s + '</i><span>' + W.esc(r.nm) + '</span><s>' + BO + num(r.pt) + '</s></div>'); W.finFit(d.querySelector('div>span:not(.rkM)'), 3.3); tw(0, .6, function (k) { d.style.opacity = k; d.style.transform = 'translateY(' + ((1 - k) * 26).toFixed(1) + 'px)'; }, eo); st.at(sec, function () { tw(0, .5, function (k) { d.style.opacity = 1 - k; }); st.at(.55, function () { if (d.parentNode) d.parentNode.removeChild(d); }); }); }
 
     /* ===== 鏡頭 ===== */
     var F = 36, TF = Math.tan(F / 2 * R);
     /* 全部看得到的距離：台子左右一共 7 公尺 */
-    function wide() { var a = e.W / e.H, fr = pt() ? 1 : 1 - lw() / e.W, d = Math.max(8.6, 7.8 / fr / a / 2 / TF); return { p: [0, 2.05 + (d - 8.8) * .10, d], l: [0, 1.62, 0], f: F, bx: q.o[0], by: q.o[1], bz: q.z || 1.06 }; }
-    function side(on) { var a = st.sh, b = st.sv, ta = on && !pt() ? lw() / e.W / 2 : 0, tb = pt() && on ? .22 : 0; tw(0, .95, function (k) { st.sh = lerp(a, ta, k); st.sv = lerp(b, tb, k); }, so); }
+    function wide(z) { var a = e.W / e.H, fr = pt() ? 1 : 1 - lw() / e.W, d = Math.max(8.6, 7.8 / fr / a / 2 / TF) * (z && !pt() ? rest.length ? 1.08 : 1.24 : 1); return { p: [0, 2.05 + (d - 8.8) * .10, d], l: [0, 1.62, 0], f: F, bx: q.o[0], by: q.o[1], bz: q.z || 1.06 }; }
+    /* on ＝ 右邊有名單；v ＝ 往上移幾成（下面有名字的大條、名牌）*/
+    function side(on, v) { var a = st.sh, b = st.sv, ta = on && !pt() ? lw() / e.W / 2 : 0, tb = pt() ? (on ? .22 : .04) : v || 0; tw(0, .95, function (k) { st.sh = lerp(a, ta, k); st.sv = lerp(b, tb, k); }, so); }
     function shot(i, big1) { var p = L[i], s = i === 1 ? -1 : i === 2 ? 1 : -.6, m = pt() ? 1.62 : e.W / e.H < 1.5 ? 1.12 : 1, d = big1 ? 6.7 : 6.3; return [{ p: [p.x + s * 1.7, p.h + .30, p.z + (d - .5) * m], l: [p.x, p.h + 1.10, p.z], f: 40, bx: q.o[0] + s * .05, by: q.o[1] - .02, bz: (q.z || 1.06) + .10, bl: .0012 }, { p: [p.x + s * .35, p.h + (big1 ? .70 : .85), p.z + d * m], l: [p.x, p.h + (big1 ? .98 : .86), p.z], f: 40, bx: q.o[0] - s * .03, by: q.o[1] + .04, bz: (q.z || 1.06) + .05, bl: .0008 }]; }
 
     /* ===== 出場（hit ＝ 開始以後第幾秒「到了」）===== */
@@ -120,7 +122,7 @@
     st.tick = function () { rowUp(); platUp(); }; rowM(); me.resize = function () { rowM(); PN.forEach(function (p) { p.w = 0; }); };
 
     function plates(s) { PN.forEach(function (p, i) { tw(s + i * .16, .6, function (k) { p.a = k; }, eo); }); }
-    function last(s) { list(1); side(1); st.cam(st.cs ? now() : wide(), wide(), s || 1.4, so); plates(.9); st.at(1.8, fin); }
+    function last(s) { list(1); side(1, .125); st.cam(now(), wide(1), s || 1.4, so); plates(.9); st.at(1.8, fin); }
     /* 現在鏡頭在哪裡（接著往下移，不會跳）*/
     function now() { return st.now(); }
     me.now = now;
@@ -128,13 +130,13 @@
     /* ===== 先把全部要用的東西下載好才開始（卡片、戰士、畫）===== */
     RW.forEach(function (w) { w.cd = new W.FinCard(st, w.r.who, w.r.k); });
     me.ready = function () { return !E3.pend() && A.every(function (x) { return x.ready(); }); };
-    var wt = 0, tick0 = st.tick; st.tick = function (dt) { tick0(dt); if (me.on) return; wt += dt; if ((wt > .1 && me.ready()) || wt > (o.max || 14)) { me.on = 1; me.t0 = st.t; if (o.onStart) o.onStart(me); (res ? result : full)(); } };
+    var wt = 0, tick0 = st.tick; st.tick = function (dt) { tick0(dt); if (me.on) return; wt += dt; if ((wt > .1 && me.ready() && (!o.wait || o.wait())) || wt > (o.max || 14)) { me.on = 1; me.t0 = st.t; if (o.onStart) o.onStart(me); (res ? result : full)(); } };
     if (!st.cs) st.cam({ p: [0, 2.2, 15], l: [0, 2.2, 0], f: 44, bx: q.o[0], by: q.o[1], bz: 1.0 });
     function up(i, s, d) { var p = L[i], y0 = p.up === undefined ? 1 : p.up; tw(s, d || 1.1, function (k) { p.up = lerp(y0, 1, k); }, so); st.at(s + (d || 1.1) * .55, function () { st.glow(p.x, .25, p.z + p.r * .8, 18, col, 1.7, .26, 1.2); }); }
 
     /* ============ 直接看結果：前 5 名 ============ */
     function result() {
-      var g = wide(); st.dk = 1; st.dim(0, 0, .8); RW.forEach(function (w) { w.d.classList.add('on'); }); st.sh = pt() ? 0 : lw() / e.W / 2; st.sv = pt() ? .22 : 0; st.cam(Object.assign({}, g, { p: [g.p[0], g.p[1] + .5, g.p[2] + 1.6] }), g, 2.0); A.forEach(function (a, i) { a.on = 1; a.go(C.ST[a.rk], .001); a.wg = 0; a.stand(.02); ring(L[i], .6, .9); PD.lit(i, 1, 1); }); halo(); rain(9); st.at(.5, function () { FI[sty.fi](); }); plates(.5); st.at(1.2, fin); list0(0); st.at(.2, function () { list(1); });
+      var g = wide(1); st.dk = 1; st.dim(0, 0, .8); RW.forEach(function (w) { w.d.classList.add('on'); }); st.sh = pt() ? 0 : lw() / e.W / 2; st.sv = pt() ? .22 : .125; st.cam(Object.assign({}, g, { p: [g.p[0], g.p[1] + .5, g.p[2] + 1.6] }), g, 2.0); A.forEach(function (a, i) { a.on = 1; a.go(C.ST[a.rk], .001); a.wg = 0; a.stand(.02); ring(L[i], .6, .9); PD.lit(i, 1, 1); }); halo(); rain(9); st.at(.5, function () { FI[sty.fi](); }); plates(.5); st.at(1.2, fin); list0(0); st.at(.2, function () { list(1); });
     }
     function fin() { me.end = 1; head(); if (o.onEnd) o.onEnd(me); }
 
@@ -144,24 +146,24 @@
       list0(0); st.dk = 1; st.dim(0, 0, 1.3); if (n) L.forEach(function (p) { p.up = 0; });
       /* 1 飛進會場：地上的魔法陣亮起來 */
       st.cam({ p: [5.2, 5.4, 15], l: [0, 2.4, 0], f: 44, bx: q.m[0] + .06, by: q.m[1] - .04, bz: 1.0 }, { p: [0, 2.2, w0.p[2] - .4], l: [0, 1.75, 0], f: F, bx: q.o[0], by: q.o[1], bz: (q.z || 1.06) }, Math.max(2.6, s0 + .4), so);
-      var kc = el(X, 'ftK hd wt', D.kick || ''); at(.5, function () { tw(0, .6, function (k) { kc.style.opacity = k; }, eo); txt('TOP ' + (rows.length > 5 ? 10 : 5), 'gold', Math.max(1.6, s0 - 1.2), 'fi_top' + (rows.length > 5 ? 10 : 5), 9.5); }); at(Math.max(2.0, s0 - .7), function () { tw(0, .5, function (k) { kc.style.opacity = 1 - k; }); });
+      var kc = el(X, 'ftK hd wt', D.kick || ''); at(.5, function () { tw(0, .6, function (k) { kc.style.opacity = k; }, eo); txt('TOP ' + TN, 'gold', Math.max(1.6, s0 - 1.2), 'fi_top' + TN, 9.5); }); at(Math.max(2.0, s0 - .7), function () { tw(0, .5, function (k) { kc.style.opacity = 1 - k; }); });
       /* 2 第 10～4 名 */
-      if (n) { at(.5, function () { W.spr(e, 'cir', fx[1], { x: CX, y: .05, z: CZ - .5, lay: 1, s: 5.2, d: s0 + iv * n + .4, a: .55, g0: .3, g1: 1, gp: 3, rv: .35, dt: 1, ro: 3, in: .10, out: .05 }); }); at(s0 - .9, function () { side(1); list(1); }); at(s0 - .5, function () { st.cam(now(), { p: [0, 2.05, 8.3 * k0], l: [0, 1.62, 0], f: F, bx: q.o[0] + .02, bz: (q.z || 1.06) + .03 }, iv * n + .8, li); }); RW.slice().reverse().forEach(function (w, i) { at(s0 + i * iv, function () { card(w, iv, i); }); }); L.forEach(function (p, i) { at(up1 + (2 - i) * .12, function () { up(i, 0, 1.15); }); }); }
+      if (n) { at(.5, function () { W.spr(e, 'cir', fx[1], { x: CX, y: .05, z: CZ - .5, lay: 1, s: 5.2, d: s0 + iv * n + .4, a: .55, g0: .3, g1: 1, gp: 3, rv: .35, dt: 1, ro: 3, in: .10, out: .05 }); }); at(s0 - .9, function () { side(1, 0); list(1); }); at(s0 - .5, function () { st.cam(now(), { p: [0, 2.05, 8.3 * k0], l: [0, 1.62, 0], f: F, bx: q.o[0] + .02, bz: (q.z || 1.06) + .03 }, iv * n + .8, li); }); RW.slice().reverse().forEach(function (w, i) { at(s0 + i * iv, function () { card(w, iv, i); }); }); L.forEach(function (p, i) { at(up1 + (2 - i) * .12, function () { up(i, 0, 1.15); }); }); }
       /* 3 第 3 名、第 2 名 */
       if (top.length > 2) go(2, t3, sty.e3, 'THIRD PLACE!', 'fire', 'fi_p3'); if (top.length > 1) go(1, t2, sty.e2, 'SECOND PLACE!', 'steel', 'fi_p2');
       /* 4 全場慢慢變暗 ➜ 音樂的高潮 ＝ 第 1 名 */
       var h1 = HIT[sty.e1] || 1, sp = shot(0, 1);
-      at(c - 1.95, function () { list(0); side(0); st.cam(now(), { p: [-1.1, .75, L[0].z + 5.2 * k0], l: [0, 1.9, L[0].z], f: 42, bx: q.o[0], by: q.o[1] - .03, bz: (q.z || 1.06) + .08, bl: .0016 }, 1.7, so); st.dim(.46, 0, 1.1); W.spr(e, 'brs', 2, { x: 0, y: L[0].h + 1.3, z: L[0].z - .6, s: 5.4, d: 3.2, a: .34, g0: .4, g1: 1, rv: .08, dt: 1, ro: 1, in: .35, out: .35 }); txt('FIRST PLACE!', 'gold', 2.3, 'fi_p1', 8.6); A.slice(1).forEach(function (a) { if (a.rk > 2) a.wings(.42, 1.3); }); });
+      at(c - 1.95, function () { list(0); side(0, .10); st.cam(now(), { p: [-1.1, .75, L[0].z + 5.2 * k0], l: [0, 1.9, L[0].z], f: 42, bx: q.o[0], by: q.o[1] - .03, bz: (q.z || 1.06) + .08, bl: .0016 }, 1.7, so); st.dim(.46, 0, 1.1); W.spr(e, 'brs', 2, { x: 0, y: L[0].h + 1.3, z: L[0].z - .6, s: 5.4, d: 3.2, a: .34, g0: .4, g1: 1, rv: .08, dt: 1, ro: 1, in: .35, out: .35 }); txt('FIRST PLACE!', 'gold', 2.3, 'fi_p1', 8.6); A.slice(1).forEach(function (a) { if (a.rk > 2) a.wings(.42, 1.3); }); });
       at(c - h1, function () { EN[sty.e1](first, L[0], 0); });
       at(c, function () { st.dim(0, 0, .8); PD.lit(0, 1, 1.0); st.cam(now(), sp[1], 7.6); W.spr(e, 'cir', 0, { x: 0, y: L[0].h + .03, z: L[0].z, lay: 1, s: 5.6, d: 5, a: .5, g0: .25, g1: 1.05, rv: .3, dt: 1, ro: 3, in: .08, out: .4 }); st.wave('#ffe6a0', 2.2); rain(16); });
       at(c + .9, halo); at(c + 1.15, function () { big(rows[0], 6.2); }); at(c + 3.2, function () { st.wave('#ffe6a0', 2.4); st.glow(0, L[0].h + 1.4, L[0].z, 30, '#ffe6a0', 2.4, .26, 1.6); });
       /* 5 三個人一起、神獸飛過 ➜ 名單回來 */
       at(c + 7.8, function () { A.slice(1).forEach(function (a) { if (a.rk > 2) a.wings(1, 1.2); }); });
       at(c + 8.6, function () { A.forEach(function (a) { a.free(); a.h.swF = 1; a.go({ clip: 'swu', f0: 6, f1: 56, d: 1.25 }, .45); }); st.wave('#ffe6a0', 2.0); st.at(1.9, function () { A.forEach(function (a) { a.stand(.7); }); }); });
-      at(c + 7.6, function () { var g = wide(); st.cam(now(), Object.assign({}, g, { p: [0, 1.5, g.p[2] - .9], l: [0, 1.95, 0] }), 3.0, so); FI[sty.fi](); }); at(c + 11.4, function () { last(1.8); });
+      at(c + 7.6, function () { var g = wide(1); side(0, .06); st.cam(now(), Object.assign({}, g, { p: [0, 1.5, g.p[2] - .9], l: [0, 1.95, 0] }), 3.0, so); FI[sty.fi](); }); at(c + 11.4, function () { last(1.8); });
       me.c = c; me.s0 = s0; me.iv = iv; me.t3 = t3; me.t2 = t2;
     }
-    function go(i, t, en, tx, cl, au) { var p = L[i], a = A[i], h = HIT[en] || 1; at(t - .3, function () { list(0); side(0); }); at(t, function () { var s = shot(i); st.cam(now(), s[0], .75, so); st.at(.76, function () { st.cam(s[0], s[1], 7.4); }); txt(tx, cl, 2.3, au); }); at(t + 2.0 - h, function () { EN[en](a, p, i); }); at(t + 2.0, function () { PD.lit(i, 1, 1.2); }); at(t + 2.75, function () { big(rows[i], i === 1 ? 4.35 : 4.8); }); }
+    function go(i, t, en, tx, cl, au) { var p = L[i], a = A[i], h = HIT[en] || 1; at(t - .3, function () { list(0); side(0, .11); }); at(t, function () { var s = shot(i); st.cam(now(), s[0], .75, so); st.at(.76, function () { st.cam(s[0], s[1], 7.4); }); txt(tx, cl, 2.3, au); }); at(t + 2.0 - h, function () { EN[en](a, p, i); }); at(t + 2.0, function () { PD.lit(i, 1, 1.2); }); at(t + 2.75, function () { big(rows[i], i === 1 ? 4.35 : 4.8); }); }
     return me;
   };
   /* 一個 --u 是幾個像素 */

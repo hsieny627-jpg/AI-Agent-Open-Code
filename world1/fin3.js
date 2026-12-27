@@ -40,6 +40,8 @@
     '.fi .gd{color:#ffd84a;text-shadow:0 .035em 0 #a85a08,0 .07em 0 #6a3404,0 0 .10em #1a0d02,0 .10em .22em rgba(0,0,0,.75)}.fi .wt{color:#fff;text-shadow:0 .05em 0 #20305c,0 0 .12em #0a1230,0 .08em .24em rgba(0,0,0,.8)}' +
     '.fi .fbo{font-style:normal;display:inline-block;width:.62em;height:.92em;margin-right:.12em;vertical-align:-.10em}.fi .fbo svg{width:100%;height:100%;display:block;overflow:visible}' +
     '.fi .fno{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:1.62em;height:1.32em;padding:0 .22em;box-sizing:border-box;border-radius:.34em;background:linear-gradient(180deg,#2c55c4,#0b1a52);border:.09em solid #ffc93a;color:#fff;line-height:1;font-variant-numeric:tabular-nums;text-shadow:none}';
+  /* 名字：最寬 m 個中文字的寬度，太長（或英文名字）自己縮小 */
+  W.finFit = function (d, m) { d.style.fontSize = ''; var w = d.getBoundingClientRect().width, z = d.offsetWidth ? w / d.offsetWidth : 1, em = parseFloat(getComputedStyle(d).fontSize); w = d.scrollWidth > d.offsetWidth ? d.scrollWidth : w / (z || 1); if (w > m * em) d.style.fontSize = Math.max(.42, m * em / w).toFixed(3) + 'em'; };
   W.finCss = function (id, s) { if (document.getElementById(id)) return; var d = document.createElement('style'); d.id = id; d.textContent = s; document.head.appendChild(d); };
 
   /* ============================================================ 舞台 ============================================================ */
@@ -48,7 +50,9 @@
     var e = me.e = new E3.Eng(me.gl, { q: o.q, dpr: o.dpr, fd: 0, fog: '#0a1230' }); for (k in B) if (/^(ring|tw|side|drop|wa|zc)$/.test(k)) B[k] = 0; B.px = B.py = 0; if (W.bendUp) W.bendUp();
     if (!W.rim || W.rim.e1 !== e) { W.rim = new T.DirectionalLight('#ffffff', 2.4); W.rim.e1 = e; W.rim.castShadow = false; e.S.add(W.rim, W.rim.target); } W.kd = V(-.55, .6, .6).normalize(); W.rd = V(.6, .42, -.7).normalize(); if (S.uFg) S.uFg.value.w = 0; S.uGy.value = 0; e.shadow(5.2, 0, 0, 1024);
     me.t = 0; me.Q = []; me.TW = []; me.P = []; me.X = []; me.A = []; me.sh = 0; me.sv = 0; me.dk = 0; me.dead = 0; me.n = 0; if (!W.moClip('swu')) W.moAdd('../ft/mf.bin', function () { me.moOK = 1; }); else me.moOK = 1;
-    var last = 0; me.raf = function (t) { if (me.dead) return; requestAnimationFrame(me.raf); if (me.pause) { last = 0; return; } var ms = last ? t - last : 16; last = t; e.tune(ms); me.up(Math.min(.05, ms / 1000)); e.render(); }; if (!W.manual) requestAnimationFrame(me.raf);
+    var last = 0; me.raf = function (t) { if (me.dead) return; requestAnimationFrame(me.raf); if (me.pause) { last = 0; return; } var ms = last ? t - last : 16, d = Math.min(.4, ms / 1000), n, i; last = t; e.tune(ms);
+      /* 有音樂 ➜ 照音樂走（電腦慢的時候一格走好幾小步，高潮的那一秒才對得上）*/
+      if (me.sync) { var a = me.sync(); if (a !== null) d = clamp(d + clamp(a - (me.t - me.syn0), -.012, .20), 0, .45); } n = Math.max(1, Math.ceil(d / .05)); for (i = 0; i < n && !me.dead; i++) me.up(d / n); if (!me.dead && !me.flat) e.render(); }; if (!W.manual) requestAnimationFrame(me.raf);
   };
   var P = W.FinStage.prototype;
   /* 時間表：at（幾秒以後做）、tw（從現在起慢慢變）；gen ＝ 換節目以後，舊的時間表自動作廢 */
@@ -100,7 +104,9 @@
     /* 動作的資料還沒下載好 ➜ 先記下來 */
     function mk() { if (ps || !W.moBones()) return ps; ps = me.ps = new C.Pose(h); h.fi = ps; h.set('ft', 1); ps.go(wt[0], .001); return ps; }
     me.go = function (p, s) { if (mk()) ps.go(p, s); else wt = [p, s]; }; mk();
-    me.ready = function () { return !!(ps && h.real && h.rig && h.dsR === h.rig); };
+    /* 武器、盾牌、戰袍、翅膀全部下載好、穿上了，才算準備好（不可以先穿便服站出來，過一下才換衣服）*/
+    var nd = 0, male = !!(W.WHO[q.who] || {}).male; function need(f) { nd++; var d = 0; f(function () { if (d) return; d = 1; nd--; }); } if (gr.wk) need(function (c) { W.prop(gr.wk, c); }); if (gr.sh) need(function (c) { W.prop(gr.sh, c); }); if (gr.rb && W.robeLoad) need(function (c) { W.robeLoad(W.rgRobe(rk, male), c); });
+    me.ready = function () { return !!(ps && h.real && h.rig && h.dsR === h.rig && !nd && (!gr.rb || h.robe)); };
     /* 自己那一階的站姿：武器、盾牌朝對的方向 */
     me.stand = function (s) { me.go(C.ST[rk], s || .5); h.swF = 1; h.fist = 1; h.air = rk === 3 ? 1 : 0; var a = me.hv; st.tw(0, .9, function (k) { me.hv = lerp(a, rk === 3 ? .22 : 0, k); }); AM = C.SA[rk] ? { l: C.SA[rk], k: 0 } : null; if (AM) st.tw(.05, Math.max(.05, (s || .5)), function (k) { AM.k = k; }); if (gr.sh && !SF) { SF = { a: 0, k: 0, s: 1.04 }; st.tw(0, .9, function (k) { SF.k = k; }, so); } me.wings(rk > 2 ? 1 : 0, 1.1); };
     me.wings = function (to, s) { var a = me.wg; if (!gr.fw) return; st.tw(0, s || 1, function (k) { me.wg = lerp(a, to, k); }, so); };
