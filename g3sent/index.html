@@ -4173,7 +4173,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
    以前：縮小的時候多縮了 3～4 次、內容少的頁不會放大 ➜ 平板浪費 1 成，老師的電腦（放大 175%）浪費 4 成。自己排版的頁（房間、意思完整嗎、還要加什麼字）照舊 */
 var FC0=fitCard,ZMAX=1.6;
 function tipsOf(c){var o=[];(function go(x,k,d){if(typeof x==='string'){if(/^t[1-4ab]?$/.test(k))o.push(x)}else if(x&&typeof x==='object'&&d<5)Object.keys(x).forEach(function(q){go(x[q],Array.isArray(x)?'':q,d+1)})})(c,'',0);return o.sort(function(a,b){return b.length-a.length}).slice(0,1)}
-fitCard=function(cd){ctlFit();var sd=Math.max(16,innerWidth*.036);/* 左右留一點：唸到的字會放大 */if(S.lay||!cd.children.length){FC0(cd);return}cd.style.zoom='';puFit(cd);
+fitCard=function(cd){ctlFit();var sd=Math.max(16,innerWidth*(innerWidth<innerHeight?.042:.036));/* 左右留一點：唸到的字會放大 */if(S.lay||!cd.children.length){FC0(cd);return}cd.style.zoom='';puFit(cd);
   var ct=$('#ani .ctl'),top=$('#ani .atop').getBoundingClientRect().bottom,av=innerHeight-(parseFloat(getComputedStyle($('#ani')).paddingBottom)||0)-ct.getBoundingClientRect().height-(parseFloat(getComputedStyle(ct).marginTop)||0)-top-10;
   var c=SC[A.list[A.n]],H=cd.querySelector(':scope>.shl'),h0=H?H.innerHTML:'',t=H&&c?tipsOf(c)[0]:'';if(t)H.innerHTML=tip(t);cd.classList.add('fitm');
   var L=arr(cd.querySelectorAll('*')).filter(function(e){return !e.closest('svg')&&!e.closest('.wpz')&&!/^(BR|I)$/.test(e.tagName)});
