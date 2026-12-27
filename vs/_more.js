@@ -352,10 +352,10 @@ function phStageTopics() { const H = fs.readFileSync(path.join(ROOT, 'phonics', 
     STG.phm5 = ['⑤ 🪄 唸 名字 的 母音（magic e、ai ee oa…）：聽 ➜ 選 字', lg.map(x => wq(x, pickW(x, 3), 0, Q.indexOf(x)))];
     /* ⑥ 音節：聽 ➜ 幾 個 音節（phonics/_map.js SYL／SYL3／SYL4＋一 音節 CVC）*/
     const src = fs.readFileSync(path.join(ROOT, 'phonics', '_map.js'), 'utf8'), arr = n => eval(new RegExp('const ' + n + '=(\\[\\[.*?\\]\\]);').exec(src)[1]);
-    const sw = w => ['bk_' + w, 'w_c58_' + w, 'w_c55_' + w].filter(has)[0], sy = [], NO = ['1 個', '2 個', '3 個', '4 個'];
+    const sw = w => ['bk_' + w, 'w_c58_' + w, 'w_c55_' + w].filter(has)[0], sy = [], NO = n => [n].concat([1, 2, 3, 4].filter(x => x !== n)).map(x => x + ' 個');   /* 第一個 ＝ 正確答案（2026-12-27 修：以前 一律 從 1 個 排，bathroom 的 正確答案 變成「1 個」）*/
     [[arr('SYL'), 2], [arr('SYL3'), 3], [arr('SYL4'), 4]].forEach(([L, n]) => L.forEach(x => { const c = sw(x[0]); if (!c) { ERR.push('沒有 音節 語音：' + x[0]); return; } const parts = x[1].split('|').map(p => p.replace(/!?=[a-z0-9]+/g, '').replace(/[.~]/g, ''));
-      sy.push(mk({ t: '<div class="vask">🎧 聽 ➜ 有 幾 個 音節（幾 拍）？</div>' + SAY, o: NO.slice(), ot: NO.slice(), ls: 1, gl: [{ au: AU(c), t: [[x[0], x[2]]] }], az: x[0] + ' ＝ ' + parts.join('·') + '：' + n + ' 個 音節', ae: x[0], why: parts.join(' · ') + ' ＝ ' + n + ' 拍', i: sy.length })); }));
-    SH(cvc).slice(0, 8).forEach(x => sy.push(mk({ t: '<div class="vask">🎧 聽 ➜ 有 幾 個 音節（幾 拍）？</div>' + SAY, o: NO.slice(), ot: NO.slice(), ls: 1, gl: [{ au: AU(x.c), t: [[x.w, zyOf(x.c)]] }], az: x.w + ' ＝ 1 個 母音 聲音 ＝ 1 個 音節', ae: x.w, why: x.w + ' ＝ 1 拍', i: 100 + Q.indexOf(x) })));
+      sy.push(mk({ t: '<div class="vask">🎧 聽 ➜ 有 幾 個 音節（幾 拍）？</div>' + SAY, o: NO(n), ot: NO(n), ls: 1, gl: [{ au: AU(c), t: [[x[0], x[2]]] }], az: x[0] + ' ＝ ' + parts.join('·') + '：' + n + ' 個 音節', ae: x[0], why: parts.join(' · ') + ' ＝ ' + n + ' 拍', i: sy.length })); }));
+    SH(cvc).slice(0, 8).forEach(x => sy.push(mk({ t: '<div class="vask">🎧 聽 ➜ 有 幾 個 音節（幾 拍）？</div>' + SAY, o: NO(1), ot: NO(1), ls: 1, gl: [{ au: AU(x.c), t: [[x.w, zyOf(x.c)]] }], az: x.w + ' ＝ 1 個 母音 聲音 ＝ 1 個 音節', ae: x.w, why: x.w + ' ＝ 1 拍', i: 100 + Q.indexOf(x) })));
     STG.phm6 = ['⑥ 🎵 音節：聽 ➜ 有 幾 個 音節', sy];
     /* ⑦ 一 個 字母 多 個 聲音：MANY 每 一組＋同 一個 母音 字母、不同 聲音 的 字（hop／hope）*/
     const MANY = eval(/const MANY=(\[\[[\s\S]*?\]\]\]\]);/.exec(src)[1]), sp = s => s.replace(/!?=[a-z0-9]+/g, '').replace(/[.~|]/g, ''), mn = [];
