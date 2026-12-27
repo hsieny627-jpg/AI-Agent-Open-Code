@@ -5,6 +5,9 @@ const fs = require('fs'), path = require('path');
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
 const CSS = `
 .tabs button.ztab,.tabs button.ztab.on{background:#4FE0A0;border-color:#4FE0A0;color:#04220F;font-weight:900}.tabs button.ztab.on{outline:4px solid #fff}
+/* 2026-12-28（老師訊息 94 第 5 點 甲）：找成績下面接著就是成績專區 */
+.sBar .zjmp{min-height:52px;padding:4px 18px;border-radius:14px;border:3px solid #4FE0A0;background:#0F3A2A;color:#CFFFE6;font-size:22px;font-weight:900;margin-left:auto}
+#znbox{margin-top:34px;padding-top:18px;border-top:6px solid #4FE0A0;scroll-margin-top:12px}.zn-top{margin:0 0 14px;font-size:clamp(30px,2.6vw,46px);color:#4FE0A0}
 .zn{--hi:#43D18A;--mid:#FFD54F;--lo:#FF7A7A;--ln:#2C3650;font-size:clamp(22px,1.45vw,28px);line-height:1.45;color:#EEF3FB}.zn u{text-decoration:none}
 .zn h2{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:clamp(28px,2.1vw,40px);line-height:1.25}.zn h3{font-size:clamp(24px,1.7vw,32px);margin:22px 0 10px}.zn p{margin:8px 0}.zn a{color:#8FC6FF}
 .zn button{font:inherit;font-weight:800;color:inherit;border-radius:16px;border:2px solid var(--ln);background:#161E30;min-height:54px;padding:6px 18px;cursor:pointer}.zn button:active{transform:scale(.985)}.zn button[disabled]{opacity:.4;cursor:default;transform:none}

@@ -146,7 +146,13 @@ function paneZN() {
 function znUp(b) { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); [].forEach.call(b.querySelectorAll('[data-to]'), function (d) { var to = +d.getAttribute('data-to'), t0 = Date.now(), my = d.zt = (d.zt || 0) + 1; if (!(to >= 0)) return; (function f() { if (d.zt !== my || !document.body.contains(d)) return; var k = Math.min(1, (Date.now() - t0) / 900); k = 1 - Math.pow(1 - k, 3); d.textContent = Math.round(to * k); if (k < 1) setTimeout(f, 30); })(); }); }
 /* 大表：量一下畫面多寬，格子剛好放得下就不用往右滑（一格 27～46 寬） */
 function znFit() { var g = document.querySelector('#zn4 .zn-gw'), t = g && g.querySelector('.zn-g'), c = t && t.querySelector('tbody .c0'), n = t ? +t.style.getPropertyValue('--n') : 0; if (!c || !n) return; var w = (g.clientWidth - 5 - c.offsetWidth - 4 * (n + 2)) / n; t.style.setProperty('--w', Math.max(27, Math.min(46, Math.floor(w * 10) / 10)) + 'px'); }
-window.addEventListener('resize', function () { if (TAB === 'u') znFit(); });
+window.addEventListener('resize', function () { if (znOn()) znFit(); });
+/* 2026-12-28 第一百五十次（老師訊息 94 第 5 點 甲）：老師看板一打開 ＝ 同一頁：上面〔🔎 找成績〕，往下是成績專區。
+   按成績專區裡面的按鈕只重畫這一塊（上面的搜尋不動、畫面不會跳）；重新整理有新成績才重算。 */
+function znOn() { return TAB === 'u' || TAB === 's'; }
+function znIn(b) { b.innerHTML = '<h1 class="zn-top">📊 成績專區</h1>' + paneZN(); }
+function znPut(old) { var b = $('#znbox'); if (!b) return; var t = DATA.now + '|' + ALL.length; if (old && old !== b && old.firstChild && old.zt0 === t) { b.parentNode.replaceChild(old, b); return; } b.zt0 = t; setTimeout(function () { if (document.body.contains(b) && !b.firstChild) znIn(b); }, 60); }
+function znDraw() { var b = TAB === 's' && $('#znbox'); if (b) znIn(b); else draw(); }
 function znSee() { znFit(); if (ZNO) { ZNO.disconnect(); ZNO = null; } var L = [].slice.call(document.querySelectorAll('#pane .zn-b')).filter(function (b) { return !b.classList.contains('go'); }); if (!('IntersectionObserver' in window)) { L.forEach(znUp); return; } ZNO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.classList.contains('go')) znUp(e.target); }); }, { rootMargin: '0px 0px -12% 0px' }); L.forEach(function (b) { ZNO.observe(b); }); }
 /* 只換一塊，不會跳回最上面 */
 function znRe(i) { var f = { 1: zn1, 4: zn4, 5: zn5 }[i], o = document.getElementById('zn' + i), Z = ZNC; if (!o || !Z) return; if (i === 5) { Z.mode = ZN.pm || Z.mode; Z.pg = Z.mode === 'same' ? Z.same : znProg(Z.P, 'own', Z.RC, Z.v); } var d = document.createElement('div'); d.innerHTML = f(Z); o.parentNode.replaceChild(d.firstChild, o); if (i === 1) { o = document.getElementById('zn1'); o.classList.add('go'); } else znSee(); }
@@ -166,18 +172,19 @@ function znPer(id, j) {
 /* ===== 全班一起訂正：一題接一題（用本來的投影畫面） ===== */
 function znShow(L) { if (!L.length || !ZNC) return; QDR = ZNC.st; QDS = true; ZNQ = { L: L, i: 0 }; SH = null; show(L[0], 0); }
 var znShow0 = show; show = function (k, st) { znShow0(k, st); if (!ZNQ || ZNQ.L[ZNQ.i] !== k) return; var s = document.querySelector('#show .sst'), x = document.getElementById('sc'); if (s && ZNQ.L.length > 1) s.insertAdjacentHTML('afterbegin', '<span class="zn-cn">第 ' + (ZNQ.i + 1) + '／' + ZNQ.L.length + ' 題</span>'); if (x && st === 3 && ZNQ.i < ZNQ.L.length - 1) { var n = document.createElement('button'); n.id = 'znNx'; n.textContent = '▶ 下一題'; x.parentNode.insertBefore(n, x); } };
-document.addEventListener('keydown', function (e) { if (TAB === 'u' && (e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('zn-w')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown', function (e) { if (znOn() && (e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('zn-w')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('click', function (e) {
   var c = function (q) { return e.target.closest && e.target.closest(q); }, b, x; if (c('#sc')) { ZNQ = null; return; } if (c('#znNx')) { if (ZNQ) { ZNQ.i++; SH = null; show(ZNQ.L[ZNQ.i], 0); } return; }
   if ((b = c('[data-znat]'))) { x = +b.getAttribute('data-znat'); znPer($('#mbox [data-znh]').getAttribute('data-znh'), x < 0 ? null : x); return; }
   if ((b = c('[data-znok]'))) { $('#znOk').hidden = false; b.hidden = true; return; }
   if ((b = c('[data-znh]'))) { var id = b.getAttribute('data-znh'); $('#modal').classList.remove('on'); HQ.g = +id.charAt(0); HQ.c = id.slice(0, 3); HQ.id = id; $('#tabs button[data-t="h"]').click(); setTimeout(function () { var d = $('#hDet'); if (d) d.scrollIntoView({ block: 'start' }); }, 60); return; }
-  if (TAB !== 'u' || !c('#pane')) return;
-  if ((b = c('[data-znc]'))) { x = !!b.closest('.zn-ot'); ZN.c = b.getAttribute('data-znc'); if (!x) ZN.k = ''; ZN.list = 0; ZN.v = 'now'; ZN.pm = ''; ZN.dq = ''; ZN.all = 0; ZN.ms = 0; try { localStorage.setItem('zn_c', ZN.c); } catch (y) { } draw(); return; }
-  if (c('[data-znlist]')) { ZN.list = ZN.list ? 0 : 1; ZN.n = 6; draw(); return; }
-  if ((b = c('[data-znf]'))) { ZN.f = b.getAttribute('data-znf'); ZN.n = 6; draw(); return; } if (c('[data-znmore]')) { ZN.n += 6; draw(); return; }
-  if ((b = c('[data-znk]'))) { ZN.k = b.getAttribute('data-znk'); ZN.list = 0; ZN.v = 'now'; ZN.pm = ''; ZN.dq = ''; ZN.all = 0; ZN.ms = 0; draw(); return; }
-  if ((b = c('[data-znv]'))) { ZN.v = b.getAttribute('data-znv'); ZN.dq = ''; draw(); return; }
+  if (c('[data-zjump]')) { x = $('#znbox'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (!znOn() || !c('#pane')) return;
+  if ((b = c('[data-znc]'))) { x = !!b.closest('.zn-ot'); ZN.c = b.getAttribute('data-znc'); if (!x) ZN.k = ''; ZN.list = 0; ZN.v = 'now'; ZN.pm = ''; ZN.dq = ''; ZN.all = 0; ZN.ms = 0; try { localStorage.setItem('zn_c', ZN.c); } catch (y) { } znDraw(); return; }
+  if (c('[data-znlist]')) { ZN.list = ZN.list ? 0 : 1; ZN.n = 6; znDraw(); return; }
+  if ((b = c('[data-znf]'))) { ZN.f = b.getAttribute('data-znf'); ZN.n = 6; znDraw(); return; } if (c('[data-znmore]')) { ZN.n += 6; znDraw(); return; }
+  if ((b = c('[data-znk]'))) { ZN.k = b.getAttribute('data-znk'); ZN.list = 0; ZN.v = 'now'; ZN.pm = ''; ZN.dq = ''; ZN.all = 0; ZN.ms = 0; znDraw(); return; }
+  if ((b = c('[data-znv]'))) { ZN.v = b.getAttribute('data-znv'); ZN.dq = ''; znDraw(); return; }
   if ((b = c('[data-zngo]'))) { x = $('#zn' + b.getAttribute('data-zngo')); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if ((b = c('[data-znre]'))) { znUp(b.closest('.zn-b')); return; } if (c('[data-znms]')) { ZN.ms = ZN.ms ? 0 : 1; znRe(1); return; }
   if ((b = c('[data-zndo]'))) { x = b.getAttribute('data-zndo'); ZN.dq = ZN.dq === x ? '' : x; $$('#zn2 [data-zndo]').forEach(function (y) { y.classList.toggle('on', y === b && !!ZN.dq); }); $('#znDo').innerHTML = znDo(ZNC); return; }
