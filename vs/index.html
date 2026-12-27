@@ -2818,7 +2818,7 @@ var VSA3 = (function () {
     zs = (z.match(/[^。？！]+[。？！]+/g) || []).map(function (x) { return x.trim(); }); if (zs.length === 1 && P.length > 1) P = P.slice(-1); if (!P.length || zs.length !== P.length) return [];
     P.forEach(function (x, i) { if (good(x[0], x[1], zs[i])) out.push({ w: x[0], g: x[1], z: zs[i] }); }); return out; }
   function good(w, g, z) { var n = 0, all = w.join(' ').toLowerCase(), bd = 0; if (w.length < 2 || w.length > 6 || !/[\u4e00-\u9fff]/.test(z)) return false;
-    var e = w[w.length - 1].slice(-1), k = z.slice(-1); if ((e === '?') !== (k === '？')) return false;
+    var e = w[w.length - 1].slice(-1), k = z.slice(-1); if ((e === '?') !== (k === '？')) return false; if (/^是的/.test(z) !== /^yes\b/.test(all) || /^不，/.test(z) !== /^no\b/.test(all)) return false;   /* 中文說「是的／不」，英文就一定有 Yes／No */
     w.forEach(function (x, i) { n += 1 + (/’(?!$)/.test(x) ? 1 : 0) + (/[.,?!]$/.test(x) ? 1 : 0); if (x.length > 15 || !/^[A-Za-z][A-Za-z’ .?!,-]*$/.test(x) || (!g[i] && !/^(to|a|an|the)$/i.test(x))) bd = 1; });
     (z.match(/[A-Za-z]+/g) || []).forEach(function (x) { if (all.indexOf(x.toLowerCase()) < 0) bd = 1; });   /* 中文裡出現句子沒有的名字 ＝ 對不上，不用 */
     return !bd && n <= 7; }
