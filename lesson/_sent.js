@@ -196,6 +196,7 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 @media(orientation:landscape) and (max-height:830px){.shl{font-size:35px}.shl.rmh{font-size:30px}.fmb{min-height:82px}.hsb button{min-height:112px}}
 /* 🔒 按鈕小一點、字大一點（老師 2026-12-28）：橫的畫面，下面的按鈕一律排成一排（barFit 自動縮到放得下，手指還是好按） */
 @media(orientation:landscape){#ani .ctl{gap:8px;margin-top:4px}#ani .ctl button{min-height:50px;padding:2px 13px;border-radius:14px}#ani .ctl .skc{margin-bottom:2px}#ani .ctl .skc button{min-height:44px}}
+/* iPad（寬 1024、1080）：左右留白小一點，兩排按鈕才各自排得進一排（以前〔▶ 下一個〕自己掉到第三排）*/@media(orientation:landscape) and (max-width:1130px) and (min-height:641px){#ani .ctl,#ani .ctl .skc{gap:6px}#ani .ctl button{padding:2px 7px}}
 /* 手指點中文、英文 ＝ 點到誰就是誰（沒有這一行，瀏覽器會自己跳去選旁邊的小放大鏡）*/.szt:active,.szt:active b,.zk:active,.row .w:active,.row .w:active .zh{-webkit-tap-highlight-color:transparent;outline-color:transparent}
 .fitm *{transform:none!important;transition:none!important;animation:none!important}.fitm>.ser.cutb{margin:0!important}
 /* 🔒 矮的畫面（老師 2026-12-28 截圖：「字太小，按鈕較大」）：老師的電腦放大 175%，網頁只剩大約 1080×466 ➜ 按鈕全部縮成一排、上面一條變矮，空出來的地方全部給字。平板橫放比 640 高，不受影響 */
