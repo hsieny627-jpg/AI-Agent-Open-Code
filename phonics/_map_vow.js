@@ -43,7 +43,7 @@ const VWB3=[['b.a.d','b-ae-d','','不好的','👎'],['c.a.t','bk_cat','cat'],['
 async function vwBub(B,T){for(let k=0;k<VWB3.length;k++){const x=VWB3[k],L=[];parse(x[0]).forEach(S=>S.forEach(b=>b.ch.forEach(c=>L.push({l:c.l,t:c.t,cd:!!b.coda,v:b.type!=='c'}))));
   B.innerHTML='<div class="vwbd"><div class="vwb3">'+L.map((c,i)=>'<div class="vwl3 '+(c.v?'v':i?'e':'c')+'"><div class="vwbu">'+tileHTML(c.t,c.cd)+'</div><b>'+c.l+'</b>'+vwTL+'</div>').join('')+'</div><div class="pz3"><div class="pc">'+(x[2]?vwPic(x[2]):'<span class="em">'+x[4]+'</span>')+'</div><b>'+(x[2]?vwZh(x[2]):x[3])+'</b></div></div>';const E=qsa(B,'.vwl3');T.c(k?'一個字母，一個聲音':'每一個<span class="vwtl">字母</span>，都有自己的<span class="vwts">聲音</span>');await T.w(k?250:900);
   for(let i=0;i<L.length;i++){E[i].classList.add('on','hot');await T.s(auOf(L[i].t,L[i].cd),k?90:260);E[i].classList.remove('hot')}
-  T.c('三個聲音合起來');E.forEach(e=>e.classList.add('hot'));await T.s(x[1],200);E.forEach(e=>e.classList.remove('hot'));qs(B,'.pz3').classList.add('on');await T.w(k?1100:1500)}
+  T.c('三個聲音合起來');const all=n=>{E.forEach(e=>e.classList.toggle('hot',n));qs(B,'.vwb3').classList.toggle('vwgl',n)};all(true);await T.s(x[1],200);all(false);qs(B,'.pz3').classList.add('on');await T.w(k?500:700);all(true);await T.s(x[1],k?350:600);all(false)}
  T.c('三個字母的字，你會唸了！');await T.w(1300)}
 /* 👂 只用耳朵：整個字 ➜ 只聽母音 ➜ 是哪一個字母 */
 async function vwHear(B,T,L,cards){for(let k=0;k<L.length;k++){const w=L[k],T0=pcV(w),bx=[];T0.sp.forEach(s=>parse(s).forEach((S,si)=>S.forEach(b=>bx.push(b))));
@@ -51,7 +51,7 @@ async function vwHear(B,T,L,cards){for(let k=0;k<L.length;k++){const w=L[k],T0=p
   const E=qs(B,'.hre'),H=qsa(B,'.hb');T.c('① 先聽整個字');await T.w(k?300:700);E.classList.add('on');await T.s(T0.au,250);E.classList.remove('on');
   for(let i=0;i<bx.length;i++){const b=bx[i];if(b.type==='c'||b.type==='g')continue;const rr=bx[i+1]&&bx[i+1].rr,card=rr?b.ch[0].l+'r':b.ch[0].l==='a'&&bx[i+1]&&bx[i+1].ch[0].l==='ll'?'all':b.ch.map(c=>c.l).join(''),tk=rr?({ar:'ar',or:'or'}[card]||'er'):b.ch[0].t,h=[H[i]].concat(rr?[H[i+1]]:[]);
    T.c('② 只聽母音的聲音');await T.w(300);h.forEach(e=>e.classList.add('t','hot'));await T.s('s_'+tk,350);T.c('③ 這個聲音，是哪一個字母？');h.forEach(e=>e.classList.add('q'));await T.w(k<2?1700:1300);const cd=qs(B,'.hrc span[data-c="'+card+'"]');if(cd)cd.classList.add('on');h.forEach(e=>{e.classList.remove('q');e.classList.add('ok')});await T.w(700);h.forEach(e=>e.classList.remove('hot'));if(cd)cd.classList.remove('on')}
-  H.forEach(e=>e.classList.add('t','ok'));T.c('④ 整個字');await T.s(T0.au,150);qs(B,'.hrp').classList.add('on');await T.w(1100)}
+  H.forEach(e=>e.classList.add('t','ok'));T.c('④ 整個字');const all=n=>{H.forEach(e=>e.classList.toggle('hot',n));qs(B,'.hrb').classList.toggle('vwgl',n)};all(true);await T.s(T0.au,150);all(false);qs(B,'.hrp').classList.add('on');await T.w(550);all(true);await T.s(T0.au,350);all(false)}
  T.c('聽出母音的聲音 ➜ 就知道是哪一個母音字母');await T.w(1500)}
 /* ══ 3 課本 25 個單字：只看母音的後面 ══
  * V ＝ [[母音是第幾個方框, [後面是哪幾個方框], 後面是什麼, 唸什麼, 這時候的一句話], …]；'' ＝ 輕輕唸的，不特別教 */
@@ -70,7 +70,7 @@ async function vwOne(B,T,w,slow,o){o=o||{};const P=pcV(w),V=VWW[w];qs(B,'.vwwd')
   if(R){st(1);if(v[2]==='en'||v[2]==='yy')end.classList.add('on');bh.forEach((e,i)=>{e.classList.add('bh');if(i===bh.length-1)e.insertAdjacentHTML('beforeend','<span class="vwbh">'+(v[2]==='vv'?'第二個母音':R[0])+'</span>')});T.c((slow?'② 看後面：':'後面：')+'<b>'+R[0]+'</b> ➜ '+vwSay(R[1]));await T.w(slow?1300:420)}
   st(2);b.classList.remove('pre');if(v[2]==='me'||v[2]==='vv')X.forEach(e=>{if(e.classList.contains('g'))e.classList.remove('pre')});tl.forEach(e=>e.classList.remove('hide'));b.classList.add('hot');if(v[2]==='r')X[v[0]+1].classList.add('hot');
   const a=v[2]==='r'?'s_'+({bird:'er',turtle:'er',short:'or',car:'ar',corn:'or',where:'eh'}[w]||'er'):auOf(tk,b.classList.contains('c'));await T.s(a,slow?300:90);b.classList.remove('hot','vq');if(v[2]==='r')X[v[0]+1].classList.remove('hot');bh.forEach(e=>e.classList.remove('bh'));qsa(B,'.vwbh').forEach(e=>e.remove());end.classList.remove('on')}
- X.forEach(e=>e.classList.remove('pre'));qsa(B,'.vwwd .tl').forEach(e=>e.classList.remove('hide'));X.forEach(e=>e.classList.add('hot'));await T.s(P.au,60);X.forEach(e=>e.classList.remove('hot'));qs(B,'.pz4').classList.add('on');st(-1);await T.w(slow?1100:620);
+ X.forEach(e=>e.classList.remove('pre'));qsa(B,'.vwwd .tl').forEach(e=>e.classList.remove('hide'));const wh=qs(B,'.vww'),all=n=>{X.forEach(e=>e.classList.toggle('hot',n));wh.classList.toggle('vwgl',n)};all(true);await T.s(P.au,60);all(false);qs(B,'.pz4').classList.add('on');st(-1);await T.w(slow?700:450);/* 老師訊息 112：圖和中文出來以後，再唸一次整個字（字和外框一起發亮）*/all(true);await T.s(P.au,slow?350:120);all(false);
  if(!o.no){const c=H('span','vwcp','<b>'+w+'</b>');c.dataset.w=w;qs(B,'.vwls').appendChild(c);if(o.n!=null)T.m(o.n)}await T.w(slow?300:160)}
 function vwWFit(B){const f=qs(B,'.vwwb'),w=f&&qs(f,'.wrow');if(!w)return;w.style.transform='';const k=Math.min(1,(f.clientWidth-4)/w.scrollWidth);if(k<1)w.style.transform='scale('+k.toFixed(3)+')'}
 const vwWB=(rule,steps)=>'<div class="vwws"><div class="vwru">'+rule+'</div>'+(steps?'<div class="vwst"><span>① 找母音</span><span>② 看後面</span><span>③ 唸出來</span></div>':'')+'<div class="vwwd"></div><div class="vwls"></div></div>';
