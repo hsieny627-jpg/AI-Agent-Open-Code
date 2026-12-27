@@ -3,8 +3,8 @@
  * 量測：node review2/_verify_80b.js */
 const fs = require('fs'), path = require('path');
 const TDm = require('./_test_data.js');
-TDm.reCheck();   /* 重做的 7 題：跟舊前測完全不同，不對就停 */
-const TD = { pre: TDm.form('pre'), post: TDm.form('post'), re: TDm.form('re'), keep: TDm.KEEP };
+TDm.reCheck(); TDm.p2Check();   /* 重做的 7 題：跟舊前測完全不同，不對就停 */
+const TD = { pre: TDm.form('pre'), post: TDm.form('post'), re: TDm.form('re'), post2: TDm.form('post2'), keep: TDm.KEEP };
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
 const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
 const ACTL = require('../score/_actl.js'), FAIR = fs.readFileSync(path.join(__dirname, '_fair.js'), 'utf8');   /* 第一百五十次：⚖️ 公平秒懂動畫（前測、後測、問卷以前）*/
@@ -248,7 +248,7 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 <div class="top"><a class="tb" href="qr.html">⬅ QR Code</a><b style="font-size:22px">📊 Review 2 前後測＋英文 心情 問卷</b><span></span></div>
 <div class="wrap">
 <div class="bx"><h2>① 選 班級（可以 選 很多 班）</h2><div class="cls" id="cls"></div><div class="note" id="st">📶 讀取 中…</div></div>
-<div class="bx hl"><h2>② 🎯 學習 成效：有 沒有 進步？</h2><div id="re1"></div><div id="v1"></div><h3>每 一 部分</h3><div id="parts" class="ib"></div>
+<div class="bx hl"><h2>② 🎯 學習 成效：有 沒有 進步？</h2><div id="re1"></div><div id="p2x"></div><div id="v1"></div><h3>每 一 部分</h3><div id="parts" class="ib"></div>
  <h3>每 一位（● 前測 ➜ ● 後測；綠 ＝ 進步、紅 ＝ 退步，進步 最多 的 在 上面）</h3><div id="dmb" style="overflow:auto"></div></div>
 <div class="bx hl"><h2>③ 😊 英語 學習 動機 和 興趣：有 沒有 提升？</h2><div id="v2"></div><div id="sv" class="ib"></div>
  <h3>每 一位 的 動機（1～4）</h3><div id="dmb2" style="overflow:auto"></div><div class="note" id="alpha"></div></div>
@@ -273,7 +273,7 @@ td.up{color:#7CFFB2;font-weight:900}td.dn{color:#FFB4B4;font-weight:900}
 <script>var TD=${JSON.stringify(TD)},TSV=${JSON.stringify(TDm.SV)};</script>
 <script>@@R85@@
 </script></body></html>`;
-W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_prac103.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_retro116.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_result123.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_stu127.js'), 'utf8')));   /* 第一百二十三次：秒懂化（分頁＋秒懂 卡）*/
+W('result.html', res.replace('@@LDB@@', () => LDB).replace('@@R85@@', () => fs.readFileSync(path.join(__dirname, '_result85.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_post2.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_prac103.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_retro116.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_result123.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '_stu127.js'), 'utf8')));   /* 第一百二十三次：秒懂化（分頁＋秒懂 卡）*/
 console.log('test／qr／result ok：前測 ' + TD.pre.items.length + ' 題、後測 ' + TD.post.items.length + ' 題、問卷 ' + TDm.SV.length + ' 題');
 if (MAIN) require('./_andika.js')();
 module.exports = { CSS, test, SCORE, LDB, RU, REC, TJS };

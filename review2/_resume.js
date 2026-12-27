@@ -13,7 +13,7 @@
   var SKIP = 0;
   function snap(stg) { if (SKIP || !real() || !ST.ch || !ST.ch.pet) return;
     var o = { v: 1, mode: ST.mode, ids: ST.ids, ch: ST.ch, stg: stg, li: ST.li, miss: ST.miss, mt: ST.mt, el: Date.now() - (ST.t0 || Date.now()),
-      ty: { a: TY.a, lt: TY.lt, ln: TY.ln, sc: TY.sc }, ra: RC.a, rb: (RC.best || []).map(slim), rl: RC.li, rbp: (RC.bp || []).map(function (a) { return (a || []).map(slim); }), si: RC.si || 0, nomic: RC.nomic ? 1 : 0, ls: ST.ls || null, lr: ST.lr || null, sec: ST.sec || 0, seed: ST.seed || 1, t: Date.now() };
+      ty: { a: TY.a, lt: TY.lt, ln: TY.ln, sc: TY.sc }, ra: RC.a, rb: (RC.best || []).map(slim), rl: RC.li, rbp: (RC.bp || []).map(function (a) { return (a || []).map(slim); }), si: RC.si || 0, nomic: RC.nomic ? 1 : 0, ls: ST.ls || null, lr: ST.lr || null, lx: ST.lx || null, sec: ST.sec || 0, seed: ST.seed || 1, t: Date.now() };
     try { localStorage.setItem(lk(), JSON.stringify(o)); } catch (e) {}
     var p = fbp(); if (p) try { LDB.set(p, JSON.parse(JSON.stringify(o))); } catch (e) {} }
   function clear() { try { localStorage.removeItem(lk()); } catch (e) {} var p = fbp(); if (p) try { LDB.del(p); } catch (e) {} }
@@ -30,7 +30,7 @@
   /* 接著 做 */
   function restore(o) { SKIP = 1; ST.mode = o.mode; ST.ids = o.ids; ST.ch = o.ch; ST.__r = 1; ST.__g = 1; ST.li = +o.li || 0; ST.miss = +o.miss || 0; ST.mt = nums(o.mt, 7);
     ST.t0 = Date.now() - (+o.el || 0); var ty = o.ty || {}; TY.a = nums(ty.a, 7); TY.lt = nums(ty.lt, 7); TY.ln = nums(ty.ln, 7); TY.sc = arr(ty.sc, 7);
-    RC.a = nums(o.ra, 7); ST.ls = arr(o.ls, 2); ST.lr = nums(o.lr, 2); ST.sec = +o.sec || 0; ST.seed = +o.seed || 1; HN = {}; if (o.nomic) RC.nomic = 1;
+    RC.a = nums(o.ra, 7); ST.ls = arr(o.ls, 2); ST.lr = nums(o.lr, 2); ST.lx = arr(o.lx, 2); ST.sec = +o.sec || 0; ST.seed = +o.seed || 1; HN = {}; if (o.nomic) RC.nomic = 1;
     var bp = o.rbp ? [arr(o.rbp[0], 7), arr(o.rbp[1], 7)] : [arr(null, 7), arr(null, 7)];
     if (!o.rbp && o.rb) { var ob = arr(o.rb, 7); for (var q = 1; q <= 6; q++) if (ob[q]) bp[ST.mode === 2 ? (+RC.a[q] || 0) : 0][q] = ob[q]; }
     if (o.stg === 'type') { if (window.R85) R85.resume(bp, null);   /* 第一百五十次：上次錄好的句子也要拿回來（以前接著打字，前面錄的會不見，最後要重錄）*/ SKIP = 0; scr('type'); lineGo(); return; }
@@ -43,7 +43,7 @@
   function where(o) { var n = function (x) { return '第 ' + x + ' 句'; };
     if (o.stg === 'type') return '⌨️ 打字 打到 <b>' + (+o.li ? n(+o.li) : '📌 標題') + '</b>';   /* 第一百五十次：跟打字那一頁上面的號碼一樣（標題不算第 1 句）*/
     if (o.stg === 'rec') return window.IL133 ? '⌨️ 打到 <b>' + n(+o.li || 1) + '</b> ✅<br>🎤 接著 錄 <b>' + n(+o.li || 1) + '</b>' : '⌨️ 7 句 都 打好 了 ✅<br>🎤 錄音 錄到 <b>' + n(+o.rl || 1) + '</b>' + (+o.mode === 2 ? '（兩個 人 都 要 錄 6 句）' : '');
-    if (window.LS150 && LS150.left(o)) return '⌨️ 打字 ✅　🎤 錄音 ✅<br>💛 只 差 最後 一句：<b>對 寵物 說 的 話</b>';
+    if (window.LS150 && LS150.left(o)) return '⌨️ 打字 ✅　🎤 錄音 ✅<br>💛 接著 最後 一句：<b>對 寵物 說 的 話</b>';
     return '⌨️ 打字 ✅　🎤 錄音 ✅<br>🎨 只 差 畫 寵物 圖！'; }
   function ask(o, go, fresh) { var d = document.createElement('div'); d.id = 'r2res';
     d.setAttribute('style', 'position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center');
@@ -58,7 +58,7 @@
   function good(o) { return o && o.v === 1 && o.ch && o.ch.pet && o.ids && o.ids.slice().sort().join('+') === ST.ids.slice().sort().join('+') && Date.now() - (+o.t || 0) < 21 * 864e5 && (!window.R2M || !R2M.fresh || R2M.fresh(ST.ids, +o.t)); }
   /* 2026-12-26 第一百五十次（402 班彩排）：上次兩個人一起寫到一半，今天第二位沒來（或在家）➜ 自己一台也可以接著寫。兩個人的那一份還留著，第二位下次也可以自己接著寫。 */
   function mine(o, id) { var i = o && o.ids ? o.ids.indexOf(id) : -1; if (i < 0 || +o.mode !== 2) return null; var c = JSON.parse(JSON.stringify(o)); c.mate = o.ids[1 - i]; c.mode = 1; c.ids = [id];
-    c.rbp = [o.rbp ? o.rbp[i] || null : null]; if (!o.rbp && o.rb) { c.rbp = [arr(o.rb, 7).map(function (b, n) { return b && (+(o.ra || [])[n] || 0) === i ? b : null; })]; } c.rb = arr(c.rbp[0], 7); c.ra = [0, 0, 0, 0, 0, 0, 0]; c.ls = [o.ls ? o.ls[i] || null : null]; c.lr = [o.lr ? +o.lr[i] || 0 : 0]; if (c.stg !== 'type') { var n = +c.li || 1; if (c.rbp[0] && c.rbp[0][n] && n < 6) { c.stg = 'type'; c.li = n + 1; } } return c; }
+    c.rbp = [o.rbp ? o.rbp[i] || null : null]; if (!o.rbp && o.rb) { c.rbp = [arr(o.rb, 7).map(function (b, n) { return b && (+(o.ra || [])[n] || 0) === i ? b : null; })]; } c.rb = arr(c.rbp[0], 7); c.ra = [0, 0, 0, 0, 0, 0, 0]; c.ls = [o.ls ? o.ls[i] || null : null]; c.lr = [o.lr ? +o.lr[i] || 0 : 0]; c.lx = [o.lx ? o.lx[i] || null : null]; if (c.stg !== 'type') { var n = +c.li || 1; if (c.rbp[0] && c.rbp[0][n] && n < 6) { c.stg = 'type'; c.li = n + 1; } } return c; }
   function findMine(id, cb) { var best = null, take = function (o) { var c = mine(o, id); if (c && good(c) && (!best || +c.t > +best.t)) best = c; };
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^r2s:/.test(k) && k.indexOf('+') > 0 && k.indexOf(id) > 0) take(JSON.parse(localStorage.getItem(k) || 'null')); } } catch (e) {}
     if (best || !(window.LDB && LDB.on() && window.fetch)) return cb(best);

@@ -1,0 +1,67 @@
+/* review2/_ltask150.css — 💛 最後一句的任務（_ltask150.js）。class 一律 lt 開頭（story.html 已經有 .lt .lt0，這裡都不用）。 */
+#ltrm,#ltqz,#ltch,#ltod,#ltsc{gap:clamp(8px,1.9vh,20px);justify-content:center}
+#ltrm h2,#ltqz h2,#ltch h2,#ltod h2,#ltsc h2{font-size:clamp(28px,4.4vh,44px);color:#FFE38A;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px}
+.ltno{display:inline-block;background:#1C2650;border:3px solid #8FA4E8;color:#fff;border-radius:16px;padding:0 14px;font-size:.8em}
+/* 提醒 */
+.ltR{display:flex;gap:14px;justify-content:center;width:min(100%,1160px)}
+.ltrc{flex:1 1 0;min-width:0;background:#141C3F;border:4px solid #3A4780;border-radius:26px;padding:12px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:#fff;opacity:.45;transition:transform .35s,opacity .35s,border-color .35s}
+.ltrc b{font-size:clamp(23px,3.7vh,36px);line-height:1.25}.ltrc small{font-size:clamp(18px,2.7vh,26px);font-weight:800;color:#CFE0FF;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
+.ltrc u{text-decoration:none;font-size:clamp(24px,3.6vh,36px);font-weight:900;color:#2A1A00;background:#FFD54A;border-radius:14px;padding:0 16px}
+.ltrc.on{opacity:1;border-color:#FFD54A;transform:scale(1.05);background:#2B2408}.ltrc.ok{opacity:1;border-color:#2BCB6C}
+.ltv{position:relative;width:100%;height:clamp(96px,23vh,230px);border-radius:18px;background:#0B1026;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px}
+.ltv i{font-style:normal}.ltv .sc,.ltv .mc{font-size:clamp(50px,11vh,112px);line-height:1}.ltv em{font-style:normal}
+.ltv .bar{position:absolute;left:10%;right:10%;bottom:12px;height:12px;border-radius:6px;background:#2C3A72;overflow:hidden}.ltv .bar s{display:block;height:100%;background:#FFD54A;transform-origin:0 50%;transform:scaleX(0)}
+.on .ltv .bar s{animation:ltbar 2.4s linear infinite}@keyframes ltbar{to{transform:scaleX(1)}}.on .ltv .sc{animation:lttilt .7s ease-in-out infinite alternate}@keyframes lttilt{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.ltv .o{width:28%;height:46%;border-radius:12px;background:#2C3A72;color:#fff;font-size:clamp(24px,4.2vh,40px);font-weight:900;display:flex;align-items:center;justify-content:center}.ltv .fg{position:absolute;left:50%;top:58%;font-size:clamp(32px,5.4vh,54px);line-height:1}
+.on .ltv .y{animation:ltyel 2.4s infinite}@keyframes ltyel{0%,45%{background:#2C3A72;color:#fff;transform:none}55%,100%{background:#FFE13A;color:#1B1405;transform:scale(1.12)}}.on .ltv .fg{animation:ltfg 2.4s infinite}@keyframes ltfg{0%{transform:translate(60%,60%)}40%,100%{transform:translate(-30%,0)}}
+.ltv .w,.ltv .w3{background:#FFF8E1;color:#241A05;border-radius:12px;padding:4px 10px;font-size:clamp(20px,3.3vh,32px);font-weight:900}.ltv-c{gap:6px}.on .ltv .w1{animation:ltw1 2.4s infinite}.on .ltv .w2{animation:ltw2 2.4s infinite}@keyframes ltw1{0%,35%{transform:none}60%,100%{transform:translateX(-168%)}}@keyframes ltw2{0%,35%{transform:none}60%,100%{transform:translateX(72%)}}
+.ltv .v{display:flex;align-items:center;gap:5px;height:60%}.ltv .v s{display:block;width:9px;height:100%;border-radius:5px;background:#7CE0FF;transform:scaleY(.2)}.on .ltv .v s{animation:ltv .5s ease-in-out infinite alternate}.ltv .v s:nth-child(2){animation-delay:.12s!important}.ltv .v s:nth-child(3){animation-delay:.24s!important}.ltv .v s:nth-child(4){animation-delay:.08s!important}.ltv .v s:nth-child(5){animation-delay:.3s!important}@keyframes ltv{to{transform:scaleY(1)}}
+.ltM{display:flex;align-items:center;gap:16px;width:min(100%,1000px);font-size:clamp(24px,3.6vh,36px);font-weight:900;color:#FFE38A}.ltM b{min-width:2.2em;font-size:1.3em;color:#FFE13A}
+.ltb{flex:1;height:clamp(22px,3.4vh,32px);border-radius:16px;background:#1B2550;overflow:hidden;border:2px solid #4C5FA5}.ltb i{display:block;height:100%;width:100%;border-radius:16px;background:linear-gradient(90deg,#FF7DB8,#FFD54A);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s}
+#ltGo{min-height:84px}
+/* 小測驗 */
+.ltQ{width:min(100%,1160px);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ltq1{font-size:clamp(30px,min(5.8vh,5.4vw),58px);font-weight:900;color:#fff;line-height:1.35}.ltq2{font-size:clamp(22px,3vh,30px);font-weight:800;color:#CFE0FF}
+.ltsen{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;background:rgba(255,255,255,.07);border-radius:24px;padding:12px 20px}.ltsen .lsw b{font-size:clamp(30px,5.8vh,58px)}.ltsen .lsw i{font-size:clamp(20px,3.2vh,32px)}.ltsen.sm .lsw b{font-size:clamp(27px,4.1vh,41px)}.ltsen.sm .lsw i{font-size:clamp(18px,2.5vh,25px)}
+.ltsen u.ltgp{display:inline-block;min-width:3.2em;border-bottom:6px dashed #FFD54A;line-height:1}.ltsen u.ltgf{color:#FFE13A}
+.ltO{display:flex;gap:16px;justify-content:center;width:min(100%,1160px)}.ltO[hidden],.ltX[hidden],.ltQ[hidden]{display:none}
+.ltO button{flex:1 1 0;min-width:0;min-height:clamp(170px,38vh,380px);border-radius:28px;border:4px solid #8FA4E8;background:#17224C;color:#fff;font:inherit;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;cursor:pointer}
+.ltO button em{font-style:normal;font-size:clamp(56px,13vh,130px);line-height:1.1}.ltO button span{font-size:clamp(25px,min(4.3vh,3vw),38px);line-height:1.35}.ltO button span,.ltq1,.ltxy span,.ltxn span{word-break:keep-all;overflow-wrap:break-word}.ltO button b.en{font-size:clamp(38px,min(7.6vh,5.6vw),68px)}.ltO.en button{min-height:clamp(120px,25vh,250px)}
+.ltO button.ok{background:linear-gradient(#9BF5B8,#2BCB6C);color:#05301A;border-color:#D7FFE5;animation:ltpop .4s}.ltO button.no{background:#4A1C22;border-color:#C9525C;color:#FFD9DC}@keyframes ltpop{50%{transform:scale(1.06)}}
+.ltX{width:min(100%,1080px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,16px)}
+.ltxy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px;background:#FFE13A;color:#1B1405;border-radius:28px;padding:12px 34px 14px;font-weight:900;box-shadow:0 10px 30px rgba(255,225,58,.28)}.ltxy small{flex:0 0 100%;text-align:center;font-size:clamp(20px,2.7vh,26px)}.ltxy em{font-style:normal;font-size:clamp(54px,9vh,92px);line-height:1.1}.ltxy span{font-size:clamp(32px,5.2vh,52px);line-height:1.3}.ltxy b.en{font-size:clamp(50px,8.4vh,84px);line-height:1.1}
+.ltxn{display:flex;align-items:center;gap:10px;background:#4A1C22;color:#F3B7BC;border-radius:16px;padding:4px 16px;font-weight:800}.ltxn small{font-size:clamp(16px,2.1vh,20px)}.ltxn em{font-style:normal;font-size:clamp(22px,3vh,28px)}.ltxn span,.ltxn b.en{font-size:clamp(18px,2.4vh,23px)}
+.ltwy{font-size:clamp(25px,3.7vh,37px);font-weight:800;line-height:1.45;color:#FFF3C4;text-align:center}.ltwy b{color:#fff;font-size:1.1em}
+/* 點一個 */
+.ltwh{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 12px}.ltwh .lsw b{font-size:clamp(28px,4.6vh,46px);color:#FFE38A}.ltwh .lsw i{font-size:clamp(17px,2.4vh,23px)}
+.ltgu em{display:inline-block;width:clamp(120px,15vw,200px);border-bottom:5px dashed #FFD54A;height:.9em}
+.ltG{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(100%,1120px)}
+.ltG button{min-height:clamp(104px,19vh,190px);border-radius:24px;border:4px solid #56689E;background:#141C3F;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;cursor:pointer}.ltG button em{font-style:normal;font-size:clamp(38px,7.4vh,74px);line-height:1.1}
+.ltG .ltw{display:flex;flex-wrap:wrap;justify-content:center;gap:0 9px}.ltG .lsw b{font-size:clamp(25px,4.4vh,43px)}.ltG .lsw i{font-size:clamp(17px,2.9vh,28px)}
+.ltG.g-a button{min-height:clamp(92px,14.2vh,140px)}.ltG.g-a button em{font-size:clamp(32px,5.2vh,52px)}.ltG.g-a .lsw b{font-size:clamp(21px,3vh,30px)}.ltG.g-a .lsw i{font-size:clamp(16px,2.2vh,21px)}
+.ltG button.on{border-color:#FFD54A;background:#3A2E0A;box-shadow:0 0 0 4px rgba(255,213,74,.28)}
+/* 排成一句 */
+.ltz{text-align:center;font-size:clamp(27px,4.3vh,42px)!important;color:#FFE9A8!important;line-height:1.4}
+.ltS{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:min(100%,1160px);background:rgba(255,255,255,.06);border-radius:26px;padding:16px;min-height:clamp(100px,17vh,170px);align-items:center}
+.lts{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(62px,11vh,110px);border:4px dashed #56689E;border-radius:18px;padding:2px 16px;font-size:clamp(29px,5.4vh,54px);font-weight:900;color:#8FA4E8;white-space:nowrap}.lts.nx{border-color:#FFD54A;color:#FFD54A}.lts.in{border:4px solid #2BCB6C;background:#0F3322;color:#fff;animation:ltpop .3s}
+.ltK{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:min(100%,1160px)}.ltK button{min-height:clamp(78px,13.5vh,136px);border-radius:22px;border:0;background:#FFF8E1;color:#1B1405;font:inherit;font-size:clamp(31px,5.8vh,58px);font-weight:900;padding:4px 26px;box-shadow:0 6px 0 #C9A85A;cursor:pointer;white-space:nowrap}
+.ltK button.use{opacity:.14;box-shadow:none}.ltK button.bad{animation:ltbad .42s;background:#FFC9CE}.ltK button.hint{box-shadow:0 0 0 6px #FFD54A,0 6px 0 #C9A85A}@keyframes ltbad{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#ltod.two .lts{min-height:clamp(58px,9vh,92px);font-size:clamp(28px,4.8vh,48px)}#ltod.two .ltK{gap:14px}#ltod.two .ltK button{min-height:clamp(70px,11vh,112px);font-size:clamp(30px,5vh,50px)}
+.ltn{min-height:1.6em;font-size:clamp(26px,4vh,40px);font-weight:900;color:#9BF5B8}
+/* 用心程度 */
+.ltsw{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,44px);width:min(100%,1120px)}
+.ltsn{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(190px,34vh,330px);height:clamp(190px,34vh,330px);border-radius:50%;border:8px solid #FFD54A;background:#2B2408;color:#FFE13A;box-shadow:0 0 44px rgba(255,213,74,.35)}.ltsn .ltsh{font-size:clamp(34px,6vh,60px);line-height:1}.ltsn b{font-size:clamp(74px,14vh,140px);line-height:1.02}.ltsn small{font-size:clamp(20px,2.8vh,28px);font-weight:900}
+.ltsr{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px)}.ltsl{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3.6vh,36px);font-weight:900;color:#fff}.ltsl em{font-style:normal;font-size:1.25em;line-height:1}.ltsl span{flex:0 0 6.2em}.ltsl b{flex:0 0 4.4em;text-align:right;color:#FFE13A}.ltsl b small{font-size:.66em;color:#CFE0FF}
+.ltsm{text-align:center;font-size:clamp(22px,3.1vh,31px);font-weight:800;line-height:1.5;color:#DCE6FF;max-width:1080px}.ltsm b{font-size:1.2em;color:#9BF5B8}
+#ltsGo{min-height:84px}
+#lsov.lsmu .svb [data-a="x"]{display:none}#lsov .svb button:disabled{opacity:.32}
+.ltz,#lrec .lsz{word-break:keep-all}
+@media (orientation:portrait){#ltrm,#ltqz,#ltch,#ltod,#ltsc{gap:clamp(8px,1.3vh,16px)}
+ .ltR{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ltrc{padding:8px;gap:2px}.ltrc small{min-height:0;font-size:clamp(18px,2.5vw,24px)}.ltrc small br{display:none}.ltv{height:clamp(90px,11.5vh,150px)}.ltv .sc,.ltv .mc{font-size:clamp(50px,7.4vh,92px)}
+ .ltO{flex-direction:column}.ltO button{flex:none;width:100%;min-height:clamp(128px,14vh,190px);flex-direction:row;gap:20px;justify-content:flex-start;padding:10px 26px;text-align:left}.ltO.en button{min-height:clamp(96px,11vh,140px);justify-content:center}.ltO button span{font-size:clamp(28px,4.4vw,40px)}.ltO button em{font-size:clamp(56px,8vh,96px)}
+ #ltch .lsFr .lsw b{font-size:clamp(24px,3.7vw,38px)}#ltch .lsFr .lsw i{font-size:clamp(16px,2.3vw,23px)}#ltch .lspet{width:clamp(76px,8.6vh,110px);height:clamp(76px,8.6vh,110px)}
+ .ltG{gap:10px}.ltG button{min-height:clamp(128px,15vh,190px)}.ltG button em{font-size:clamp(40px,6vh,72px)}.ltG .lsw b{font-size:clamp(24px,3.9vw,38px)}.ltG .lsw i{font-size:clamp(17px,2.4vw,24px)}
+ .ltG.g-a{grid-template-columns:repeat(3,1fr)}.ltG.g-a button{min-height:clamp(104px,11.6vh,156px);padding:4px 2px}.ltG.g-a button em{font-size:clamp(32px,4.4vh,54px)}.ltG.g-a .lsw b{font-size:clamp(20px,2.85vw,30px)}.ltG.g-a .ltw{gap:0 7px}.ltwh .lsw b{font-size:clamp(28px,4.4vw,44px)}
+ .lts,.ltK button{font-size:clamp(28px,4.6vw,46px)}#ltod.two .lts,#ltod.two .ltK button{font-size:clamp(27px,4.4vw,44px)}#ltod.two .lts{min-height:clamp(56px,6.6vh,84px)}#ltod.two .ltK button{min-height:clamp(70px,8.4vh,108px)}
+ .ltsw{flex-direction:column;gap:14px}.ltsn{width:clamp(180px,24vh,300px);height:clamp(180px,24vh,300px)}.ltsn b{font-size:clamp(70px,10vh,120px)}.ltsr{width:100%}#lrec .lspet.xl{width:clamp(130px,17vh,220px);height:clamp(130px,17vh,220px)}}
+@media (orientation:landscape) and (max-height:800px){#ltch{padding-top:64px;gap:7px}#ltch .lspet{width:72px;height:72px}#ltch .lsF{padding:4px 14px}#ltch .lsFr .lsw b{font-size:26px}#ltch .lsFr .lsw i{font-size:17px}.ltG{gap:9px}.ltG button{min-height:100px}.ltG.g-a button{min-height:92px}#ltch .lsB{padding:4px 0 6px}#ltch .lsB .big{min-height:64px}#ltch h2{font-size:28px}.ltwh .lsw b{font-size:29px}}
