@@ -31,6 +31,7 @@
 | `listen/2026-12-25_W1/` | World One 冒險（一人一台）| `play.js`＋下面的表 |
 | `listen/2026-12-26_FT/` | 個人打怪獸（格鬥）：5 句一局、9 種對手（lord2 mecha bld eye tnk wolf rex bull dragon）| `duel.js moves.js super.js foes.js foe2d.js beast.js stage.js bout.js power.js` |
 | `listen/2026-12-27_RANK/` | 戰士位階：給老師試看（七階裝備、六個升階典禮、位階頁、從哪一階開始玩）| `rank.js rkgear.js robe.js rkcer.js` |
+| `listen/2026-12-27_END/` | 每次任務結束的 4 個步驟（教室大螢幕）：給老師試看 | `fin.js fin3.js fintop.js finp.js` |
 | `listen/2026-12-26_RAID/` | 全班一起打怪獸。`index.html` ＝ 老師試玩（左邊大螢幕、右邊 1 號的平板）、`big.html` ＝ 教室大螢幕、`pad.html` ＝ 學生平板 | `raidcore.js raid.js raidshow.js raidmoves.js raiddrg.js raidhow.js raidlink.js raidpad.js crowd.js` |
 
 ## 全班一起打怪獸（預覽，老師說「同意」才接 `live/`）
@@ -209,6 +210,15 @@
 - 固定：`?fix=sm:lock,sp:地方,lkf:v|ring|wave|two,fw:gold`；`z.st8()` 看狀態、`z.au = 1` 自己鎖定、`z.T` 改「想太久」的秒數。一人一台 ＝ `play.html?m=lock`（示範手勢 `lk` 在 `one.js`）。
 - 量測 `ONLY=run RUN=lock VP=0～3 [G=3|4]`（真的手指滑動、點一台、都不碰、轉平板、想太久三次、兩句、點錯、第二次）；最多畫 74 次、17 萬個三角形（一人一台最後的大怪獸 100 次、33 萬）。
 
+## 每次任務結束的 4 個步驟（2026-12-27，老師訊息 69；老師說「同意」才接現場任務）
+設計、資料的樣子、怎麼接、9 項檢驗表 ＝ **`world1/2026-12-27_任務結束4步驟_計畫.md`**。① 班級平均和排行 ② 錯最多的 5 句＋必須牢記的 3 個重點 ③ 前 10 名頒獎典禮（約 37 秒）④ 進步之星（約 30 秒）。
+- 🔒 音樂 30 首 ＝ Scott Buckley（CC BY 4.0）：**畫面上一定要有作曲家的名字**；剪輯對準第 1 名出場的那一秒（`W.finLead`），改了典禮的時間 ➜ 音樂要重剪。
+- 🔒 標題用 `fi/w1h.woff2`（只有用到的字）：多了新的中文標題字 ➜ 重做 `_finfont.py`。
+- 🔒 台上的戰士一定等戰袍、武器都穿好才出場（`FinAct.ready`）；大卡片的圖一開始就一起下載（`W.finCards`）；開始以前在黑幕後面先畫兩次（`P.warm`），出場才不會頓。
+- 這個舞台不算影子（看不出差別）；倒影只畫看得到的部分（`me.rf`）。關掉一定叫 `kill()`（會釋放顯示卡）。
+- 直放的平板：重點一組一行（`.fr.cl`），字才會大。
+- 量測 `node listen/2026-12-27_END/_verify.js`；改到 `rkcer.js` ➜ 也要跑 `listen/2026-12-27_RANK/_verify.js`。
+
 ## 老師的圖用在哪裡（訊息 52 的 61 張；原圖不進 repo）
 | 圖 | 用在 |
 |---|---|
@@ -229,6 +239,7 @@
 | 個人打怪獸 | `node listen/2026-12-26_FT/_verify.js`；`ONLY=code,cover,how,fit,touch,moves,ults,ultseq,name,power,rank,stages,bot`、`FOE=lord2,mecha,bld,eye,tnk,wolf,rex,bull,dragon` 選一個對手 |
 | 全班打怪獸 | `node listen/2026-12-26_RAID/_verify.js`；`ONLY=code,core,how,big,play,long,pad,flow,rank,try` |
 | 戰士位階試看頁 | `node listen/2026-12-27_RANK/_verify.js`；`ONLY=list,cer,page`、`VP=0～5` |
+| 任務結束 4 個步驟 | `node listen/2026-12-27_END/_verify.js`；`ONLY=code,list,key,avg,wrong,cer,flow,light`、`VP=0～6`、`PL=地方` |
 | 環境 | `node world1/tools/verify_env.js` |
 拍照、拍影片的小工具在每個網頁的 `_tools/`（`rs.js` 大螢幕、`pad.js` 平板、`try.js` 試玩頁、`shot2.js` 個人、`wo.js` World One、`film.js` 影片）。
 

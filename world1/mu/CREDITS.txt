@@ -1,0 +1,35 @@
+Music used in the award ceremonies (world1/fin.js)
+
+All tracks: composed and produced by Scott Buckley, released under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Changes: each track was cut to about one minute, faded in/out and levelled in volume.
+
+pomp.mp3     “Pomp and Celebration” by Scott Buckley – https://archive.org/details/soundcloud-674509223
+legion.mp3   “Legionnaire” by Scott Buckley – https://archive.org/details/sb_legionnaire2022
+light.mp3    “Light in Dark Places” by Scott Buckley – https://archive.org/details/soundcloud-615024363
+wonder.mp3   “Age Of Wonder” by Scott Buckley – https://archive.org/details/age-of-wonder
+unknown.mp3  “Into The Unknown” by Scott Buckley – https://archive.org/details/Scott_Buckley-into-the-unknown
+jubilee.mp3  “Jubilee” by Scott Buckley – https://archive.org/details/soundcloud-99447173
+helios.mp3   “Helios” by Scott Buckley – https://archive.org/details/soundcloud-820965454
+flight.mp3   “The Miracle Of Flight” by Scott Buckley – https://archive.org/details/soundcloud-879494221
+clarion.mp3  “Clarion” by Scott Buckley – https://archive.org/details/soundcloud-903355303
+sun.mp3      “Race The Sun” by Scott Buckley – https://archive.org/details/sb_racethesun
+inflect.mp3  “Inflection” by Scott Buckley – https://archive.org/details/soundcloud-855614974
+discover.mp3 “Discovery” by Scott Buckley – https://archive.org/details/soundcloud-752594128
+soar.mp3     “Soar” by Scott Buckley – https://archive.org/details/soundcloud-748609759
+inbound.mp3  “Inbound” by Scott Buckley – https://archive.org/details/soundcloud-720271276
+jade.mp3     “Jade” by Scott Buckley – https://archive.org/details/soundcloud-276582813
+glow.mp3     “Glow” by Scott Buckley – https://archive.org/details/Scott_Buckley-glow
+moonlt.mp3   “Moonlight” by Scott Buckley – https://archive.org/details/Scott_Buckley-moonlight
+resolut.mp3  “Resolutions” by Scott Buckley – https://archive.org/details/Scott_Buckley-resolutions
+midsom.mp3   “Midsommar” by Scott Buckley – https://archive.org/details/soundcloud-871740445
+lumin.mp3    “Luminance” by Scott Buckley – https://archive.org/details/soundcloud-863715331
+home.mp3     “Homeward” by Scott Buckley – https://archive.org/details/soundcloud-286896503
+solst.mp3    “Solstice” by Scott Buckley – https://archive.org/details/soundcloud-340104320
+newyear.mp3  “A New Year” by Scott Buckley – https://archive.org/details/soundcloud-380460887
+grow.mp3     “Growing Up” by Scott Buckley – https://archive.org/details/soundcloud-448777701
+child.mp3    “Childhood” by Scott Buckley – https://archive.org/details/soundcloud-565756284
+life.mp3     “Life Is” by Scott Buckley – https://archive.org/details/soundcloud-347776619
+air.mp3      “Air” by Scott Buckley – https://archive.org/details/soundcloud-41199233
+wander.mp3   “Wanderlust” by Scott Buckley – https://archive.org/details/soundcloud-889202728
+there.mp3    “There Was A Time” by Scott Buckley – https://archive.org/details/sb_therewasatime
+journey.mp3  “Journeys” by Scott Buckley – https://archive.org/details/soundcloud-309298309

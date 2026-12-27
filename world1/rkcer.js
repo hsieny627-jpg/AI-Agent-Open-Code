@@ -70,13 +70,13 @@
 
     /* 倒影 */
     if (on) o.onBeforeRender = function (rd, sc, cam) {
-      if (me.busy || cam === vc) return; me.busy = 1; var w = Math.max(64, Math.round(e.pw * .5)), h = Math.max(64, Math.round(e.ph * .5)); if (!rt || rt.width !== w || rt.height !== h) { if (rt) rt.dispose(); rt = me.rt = new T.WebGLRenderTarget(w, h, { type: e.rt.texture.type, depthBuffer: true, stencilBuffer: true, minFilter: T.LinearFilter, magFilter: T.LinearFilter, generateMipmaps: false }); u.uR.value = rt.texture; m.uniforms.uR.value = rt.texture; }
+      if (me.busy || cam === vc) return; m.uniforms.uOn.value = e.q > 1 ? 1 : 0; if (e.q < 2) return;   /* 電腦太慢 ➜ 不畫倒影 */ me.busy = 1; var w = Math.max(64, Math.round(e.pw * .5)), h = Math.max(64, Math.round(e.ph * .5)); if (!rt || rt.width !== w || rt.height !== h) { if (rt) rt.dispose(); rt = me.rt = new T.WebGLRenderTarget(w, h, { type: e.rt.texture.type, depthBuffer: true, stencilBuffer: true, minFilter: T.LinearFilter, magFilter: T.LinearFilter, generateMipmaps: false }); u.uR.value = rt.texture; m.uniforms.uR.value = rt.texture; }
       var p = V().setFromMatrixPosition(cam.matrixWorld), z = V(0, 0, -1).transformDirection(cam.matrixWorld), y = V(0, 1, 0).transformDirection(cam.matrixWorld); vc.position.set(p.x, -p.y, p.z); vc.up.set(-y.x, y.y, -y.z); vc.lookAt(p.x + z.x, -(p.y + z.y), p.z + z.z); vc.updateMatrix(); vc.updateMatrixWorld(true); vc.projectionMatrix.copy(cam.projectionMatrix); vc.projectionMatrix.elements[9] *= -1;   /* 畫面往上移過 ➜ 倒影要反過來移 */ vc.projectionMatrixInverse.copy(vc.projectionMatrix).invert(); vc.matrixWorldInverse.copy(vc.matrixWorld).invert();
       M.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse);
       var bk = sc.background, au = rd.shadowMap.autoUpdate, ca = rd.getClearAlpha(), tg = rd.getRenderTarget(), ac = rd.autoClear; rd.getClearColor(old); sc.background = null; rd.shadowMap.autoUpdate = false; rd.autoClear = false; rd.setClearColor(ck.setRGB(0, 0, 0), 0); rd.setRenderTarget(rt); rd.state.buffers.depth.setMask(true); rd.clear(true, true, true); rd.render(sc, vc); sc.background = bk; rd.shadowMap.autoUpdate = au; rd.autoClear = ac; rd.setClearColor(old, ca); rd.setRenderTarget(tg); me.busy = 0;
     };
     /* 直放的平板鏡頭比較遠 ➜ 石台放大，前面才不會看到石台的邊 */
-    me.up = function (cam) { var kz = e.W < e.H ? 2.1 : 1; if (me.kz !== kz) { me.kz = kz; G.scale.set(kz, 1, kz); so2.scale.set(1 / kz, 1, 1 / kz); m.uniforms.uRd.value = r * kz; } u.uRs.value.set(e.pw, e.ph); var l = V(0, 0, -1).transformDirection(cam.matrixWorld), v = V(cam.position.x + l.x * 1000, cam.position.y, cam.position.z + l.z * 1000).project(cam); u.uHz.value = v.y * .5 + .5; };
+    me.up = function (cam) { var kz = e.W < e.H ? q.kz || 2.1 : 1; if (me.kz !== kz) { me.kz = kz; G.scale.set(kz, 1, kz); so2.scale.set(1 / kz, 1, 1 / kz); m.uniforms.uRd.value = r * kz; } u.uRs.value.set(e.pw, e.ph); var l = V(0, 0, -1).transformDirection(cam.matrixWorld), v = V(cam.position.x + l.x * 1000, cam.position.y, cam.position.z + l.z * 1000).project(cam); u.uHz.value = v.y * .5 + .5; };
     me.u = u; me.kill = function () { e.S.remove(G); [o, wl, cr, so2, gl].forEach(function (x) { x.geometry.dispose(); x.material.dispose(); }); if (rt) rt.dispose(); };
   }
 
@@ -343,4 +343,6 @@
     me.skip = function (t) { while (me.t < t && !me.dead) me.up(1 / 60); };   /* 量測、拍照 */
     me.len = me.end; me.up(.0001); var last = 0; me.raf = function (t) { if (D._rk !== me || D.dead || me.dead) return; requestAnimationFrame(me.raf); var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t; me.up(dt); if (!me.dead) e.render(); }; if (!W.manual) requestAnimationFrame(me.raf); return me;
   };
+  /* 任務結束的頒獎典禮（fin3.js）也用同一套：背景、石台、姿勢、武器朝哪裡、夥伴 */
+  RK.C = { Sky: Sky, Floor: Floor, Lines: Lines, Pose: Pose, hands: hands, PO: PO, KN: KN, LG: LG, HIP: HIP, END: END, ST: ST, SA: SA, aimW: aimW, aimS: aimS, Pet: Pet, tex: tex, io: io, so: so, eo: eo, css: css };
 })();
