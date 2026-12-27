@@ -558,7 +558,8 @@ var XPAGES = [
 /* 答錯頁「整句翻譯」：資料裡自動收集不到的幾句（_gloss.js 讀這裡） */
 var GLX = { 'how':'如何' };
 var TRX = { 'You are seven.':'你七歲。', "You're seven.":'你七歲。', 'I am ten.':'我十歲。', "I'm ten.":'我十歲。',
-  'I am ten years old.':'我十歲。', "I'm ten years old.":'我十歲。', 'I am Ken.':'我是 Ken。', "I'm Ken.":'我是 Ken。' };
+  'I am ten years old.':'我十歲。', "I'm ten years old.":'我十歲。', 'I am Ken.':'我是 Ken。', "I'm Ken.":'我是 Ken。',
+  'Your name is Emma.':'你的名字是 Emma。' };   /* 2026-12-27 */
 /* 男生名字的句子（不是一問一答）用男聲（2026-10-04 使用者指定）：引擎 boyV()、語音檔 sentences/_audio_collect.js */
 var BOYS = ['Ken', 'Alan', 'Mike'];
 /* 2026-10-16 C4 第 7 題：在家複習〔📘 Review 1〕句型卡 ＝ 教學網站 review1.html 同一份卡片＋同一組 📝 複習（成績算在一起，來源 🏠 在家）；

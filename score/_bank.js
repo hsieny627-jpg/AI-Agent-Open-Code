@@ -163,11 +163,27 @@ const R1W = {}; try { require(path.join(ROOT, 'review1', '_data.js')).WORDS.forE
 const BALL = /^(basketball|badminton|soccer|baseball|dodgeball)$/i;
 function gUnits(s, GL) { let r = [], re = /[A-Za-zÀ-ÿ]+n[’']t\b|[A-Za-zÀ-ÿ]+|[’'][A-Za-z]+|[?.!,]/g, m;
   while ((m = re.exec(s))) r.push(m[0]);
-  for (let i = 0; i < r.length; i++) for (let n = 3; n >= 2; n--) { const ph = r.slice(i, i + n); if (ph.length === n && R1W[gKey(ph.join(' '))]) { r.splice(i, n, ph.join(' ')); break; } }
+  for (let i = 0; i < r.length; i++) for (let n = 5; n >= 2; n--) { const ph = r.slice(i, i + n); if (ph.length === n && R1W[gKey(ph.join(' '))]) { r.splice(i, n, ph.join(' ')); break; } }
   for (let i = 0; i + 1 < r.length; i++) { const two = gKey(r[i] + ' ' + r[i + 1]); if (/[a-z]/.test(r[i + 1]) && GL[two] && /^(how old|years old|year old)$/.test(two)) r.splice(i, 2, r[i] + ' ' + r[i + 1]); }
   return r; }
 function gZh(t, GL, nx) { const k = gKey(t); if (GL[k] != null && GL[k] !== '') return GL[k]; if (R1W[k]) return R1W[k]; if (k === 'play' && BALL.test(nx || '')) return '玩'; if (GL[k] != null) return GL[k]; if (/^[a-z]+n't$/.test(k) && GL[k.replace(/n't$/, '')]) return GL[k.replace(/n't$/, '')] + ' 不'; return ''; }
 const isEn = a => /[A-Za-z]/.test(a) && !/[㐀-鿿]/.test(a);
+/* 2026-12-27：整句中文（老師看板、⚡ 現場任務、⚔️ 左右對戰都用這一份）。以前字典裡沒有的句子，拿「題目裡的中文字」來用 ➜ 寫成「你聽到哪一句」「他是誰他是我的哥哥」「🙋 句尾是 .」「§i:play baseball§我喜歡…」
+ *   ① 字典；名字、數字、職業換一個也查得到（跟學生答錯頁同一支 mTr，_miss_rt.js）② 題目「…」裡面、🔓 後面那一句中文（標點留著）③ 正確選項的中文 ④ 別的題組同一句的中文（fixZ）*/
+const MTR = {}; { const s = fs.readFileSync(path.join(ROOT, 'sentences', '_miss_rt.js'), 'utf8'), a = s.indexOf('function gKey('), b = s.indexOf('/* 念到哪一個字'); MTR.src = s.slice(a, b); }
+const trOf = (dir, e) => { if (!MTR[dir]) { const G = glossOf(dir); MTR[dir] = new Function('GL', 'TR', MTR.src + ';return mTr')(G.GL, G.TR); } return trimZ(MTR[dir](e) || ''); };   /* trimZ：Review 1 填空題的中文前面有圖示 */
+const HZ = /[\u3400-\u9fff]/, isSen = e => /[.?!]$/.test(e) && / /.test(e.trim());
+const trimZ = z => String(z || '').replace(/§[^§]*§/g, '').replace(/^[^\u3400-\u9fffA-Za-z0-9「（(＿_]+/, '').trim();
+const okZ = (z, e) => HZ.test(z) && !/§|句尾是|聽到哪|哪一個|號碼|的 ?圖$|錯 ?了|➜|＝/.test(z) && (!isSen(e) || /[。？！]$/.test(z.trim()) && (!/\?$/.test(e) || /？/.test(z)));
+function zOfQ(q, e) { const Q = txt(q.q), m = Q.match(/「([^」]*[\u3400-\u9fff][^」]*)」/); let z = m && !isEn(m[1]) ? m[1] : /^🔓/.test(Q) ? trimZ(Q) : ''; if (/_{2,}|＿{2,}/.test(e) && z) return z; return okZ(z, e) ? z : ''; }
+function fixZ(BK, extra, more) {   /* 還是沒有的：找別的題組同一句（同年級先）；一句一句找也可以 */
+  const D = {}, k0 = e => String(e).replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(), put = (g, e, z) => { e = String(e || ''); if (!isSen(e) || !okZ(String(z || ''), e)) return; [g, 0].forEach(x => { const o = D[x + '|' + k0(e)] = D[x + '|' + k0(e)] || {}; o[z] = (o[z] || 0) + 1; }); };
+  const best = o => Object.keys(o).sort((a, b) => o[b] - o[a])[0], get = (g, e) => { const o = D[g + '|' + k0(e)] || D['0|' + k0(e)]; return o ? best(o) : ''; };
+  [BK, extra || {}].forEach(B => Object.keys(B).forEach(k => (B[k].qs || []).forEach(q => put(+k.charAt(1) || 0, q.ae, q.az))));
+  const miss = []; Object.keys(BK).forEach(k => { const g = +k.charAt(1) || 0; (BK[k].qs || []).forEach((q, i) => { const e = String(q.ae || ''); if (!isSen(e) || okZ(String(q.az || ''), e) || /_{2,}/.test(e) && HZ.test(q.az || '')) return;
+    let z = get(g, e); if (!z) { const S = e.match(/[^.?!]+[.?!]+/g) || [], Z = S.map(s => get(g, s.trim())); if (S.length > 1 && Z.every(Boolean)) z = Z.join(''); }
+    if (!z && more) z = more(e);
+    if (z) q.az = z; else miss.push([k, i, e, q.az || '']); }); }); return miss; }
 function ansEn(q) {
   if (typeof q.sp === 'string') return isEn(q.sp) || !q.sp ? q.sp : ((q.sp.match(/[A-Za-z][A-Za-z’' ,]*[A-Za-z.?!]/g) || []).sort((x, y) => y.length - x.length)[0] || '');
   if (q.k === 'read') return q.show;
@@ -182,7 +198,10 @@ function enrich(dir, q) {
   const G = glossOf(dir), A = audOf(dir), au = t => { const x = t && A[akey(t)]; return x ? '../' + dir + '/audio/' + x[0] : ''; };
     const e = ansEn(q); if (e) { q.ae = e; q.ag = gUnits(e, G.GL).map((t, i, a) => [t, /^[?.!,]$/.test(t) ? '' : gZh(t, G.GL, a[i + 1])]);
       const qz = txt(q.q).replace(/〔[^〕]*〕/g, '').replace(/[^\u3400-\u9fff]/g, '');   /* 題目只有中文（例「🩺 醫生」）＝ 那個字的中文 */
-      q.az = G.TR[gKey(e)] || (isEn(txt(q.o[0])) ? (!/[A-Za-z]/.test(txt(q.q)) && qz ? qz : '') : txt(q.o[0]));
+      const o0 = trimZ(txt(q.o[0])), zq = trimZ(q.az), sen = isSen(e),
+        z0 = okZ(zq, e) && (sen || /^[A-Za-z’' ]{3,}$/.test(e) && !/^(True|False)$/i.test(e) && !/[。？！，]/.test(zq)) ? zq : '';   /* 題庫自己有寫中文（突擊測驗、成長測驗）➜ 用它 */
+      const one = !sen && q.ag.length === 1 && q.ag[0][1] || '';   /* 一個字 ➜ 那個字的中文（以前拿題目裡的字：Who ＝「問人要用哪一個字」）*/
+      q.az = trOf(dir, e) || z0 || (sen || /_{2,}/.test(e) ? zOfQ(q, e) : '') || (isEn(txt(q.o[0])) ? (!sen && !/[A-Za-z]/.test(txt(q.q)) && qz ? (okZ(qz, e) && !/英文|用哪/.test(qz) ? qz : one || zOfQ(q, e) || qz) : '') : sen && !okZ(o0, e) ? '' : o0);
       /* 一個字、一個詞（沒有句點、問號）：每一個字都查不到中文 ＝ 整個詞一格，下面寫整個的中文 */
       if (q.az && !/[.?!]/.test(e) && q.ag.every(x => !x[1])) q.ag = [[e, q.az]];
       q.au = au(e); }
@@ -313,6 +332,18 @@ if (fs.existsSync(path.join(ROOT, 'vs', '_lbank.json'))) { const LBK = JSON.pars
   Object.keys(LBK).filter(k => /_vs-ph(az|m\d|s)/.test(k)).forEach(k => LBK[k].qs.forEach(q => { const ws = q.ae.split(' / '); q.say = q.ae; if (ws.length === 2) { q.al = abAu(ws[0]); q.al2 = abAu(ws[1]); } else q.al = q.au; })); }
 const SC = require('./_calc.js');
 Object.keys(BANK).forEach(k => { if (!SC.cat(k.replace('g*', 'g3')).k) throw new Error('老師看板：題組代號 ' + k + ' 不合規則（score/_calc.js 的 SETRE）'); });
+/* 別的地方都找不到的幾句 */
+const FAMZ = { mom: '媽媽', mother: '媽媽', dad: '爸爸', father: '爸爸', grandpa: '爺爺', grandfather: '爺爺', grandma: '奶奶', grandmother: '奶奶', brother: '哥哥', sister: '姊姊' }, JOBZ = { teacher: '老師', farmer: '農夫', doctor: '醫生', nurse: '護理師', cook: '廚師', student: '學生' },
+  NUMZ = { one: '一', two: '二', three: '三', four: '四', five: '五', six: '六', seven: '七', eight: '八', nine: '九', ten: '十', eleven: '十一', twelve: '十二', thirteen: '十三' },
+  ZX = { 'Good job.': '做得好。', 'Good job!': '做得好！', 'Good afternoon.': '午安。', 'He is in the kitchen.': '他在廚房。', "You're in the kitchen.": '你在廚房。', "Where's Ken?": 'Ken 在哪裡？', "Where's Wendy?": 'Wendy 在哪裡？', 'Come in, please.': '請進。', "That's OK. Come in, please.": '沒關係，請進。', 'Have a seat, please.': '請坐。',
+    'Same first sound!': '第一個聲音一樣！', 'Is she your aunt?': '她是你的阿姨嗎？', "What's his name?": '他的名字是什麼？', 'She never sang on stage again.': '她再也沒有上台唱歌。', 'Her name is Lulu.': '牠的名字是 Lulu。' };
+const zxOf = e => { const k = String(e).replace(/[’‘]/g, "'"); let m; if (ZX[k]) return ZX[k];
+  if ((m = /^Is your (\w+) a (\w+)\?$/.exec(k)) && FAMZ[m[1]] && JOBZ[m[2]]) return '你的' + FAMZ[m[1]] + '是一位' + JOBZ[m[2]] + '嗎？';
+  if ((m = /^(My|Your|His|Her) name is ([A-Z][a-z]+)\.$/.exec(k))) return { My: '我的', Your: '你的', His: '他的', Her: '她的' }[m[1]] + '名字是 ' + m[2] + '。';
+  if ((m = /^I(?:'m| am) ([A-Z][a-z]+)\.$/.exec(k))) return '我是 ' + m[1] + '。';
+  if (/^\w+, \w+, \w+\.$/.test(k) && (m = k.toLowerCase().match(/[a-z]+/g)).every(w => NUMZ[w])) return m.map(w => NUMZ[w]).join('、') + '。';
+  return ''; };
+const ZMISS = fixZ(BANK, null, zxOf);   /* 2026-12-27：整句中文還是空白的（score/_test.js 會檢查） */
 module.exports = BANK;
 /* 工具（不可以 變成 題組：不可以 列舉） */
-['LMN', 'enrich', 'gameQ', 'txt'].forEach((k, i) => Object.defineProperty(BANK, k, { value: [LMN, enrich, gameQ, txt][i], enumerable: false }));
+['LMN', 'enrich', 'gameQ', 'txt', 'okZ', 'trimZ', 'zmiss'].forEach((k, i) => Object.defineProperty(BANK, k, { value: [LMN, enrich, gameQ, txt, okZ, trimZ, ZMISS][i], enumerable: false }));
