@@ -2447,8 +2447,8 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
     else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? ' <span style="display:inline-block;white-space:nowrap;font-size:.8em">（' + n.wt + '）</span>' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
     h += '</div>' + cardH(id); var w = wallH(id, s); return w && WL.n < 3 ? w + h : h + w; }
-  /* 🧡 心情救生卡（老師 2026-12-27）：做過的人，地圖下面有自己的卡（card.html）；換一台平板 ➜ sync() 會問雲端 */
-  function cardH(id) { return !tch() && ids(id).some(function (i) { return !!ls('r2lx:' + i); }) ? '<a class="r2wl crd" id="r2crd" href="card.html"><span class="wi">🧡</span><span>我的心情救生卡 ▶<small>心情不好的時候，打開它，聽自己說的話</small></span></a>' : ''; }   /* 還沒給滿 3 份 ＝ 在最上面；給滿了 ＝ 在〔現在做〕下面 */
+  /* ❤️ 心情逆轉勝 COMEBACK CARD（老師 2026-12-27；舊名 心情救生卡）：做過的人，地圖下面有自己的卡（card.html）；換一台平板 ➜ sync() 會問雲端 */
+  function cardH(id) { return !tch() && ids(id).some(function (i) { return !!ls('r2lx:' + i); }) ? '<a class="r2wl crd" id="r2crd" href="card.html"><span class="wi">❤️</span><span>我的「心情逆轉勝」卡 ▶<small>COMEBACK CARD｜難過的時候，打開它</small></span></a>' : ''; }   /* 還沒給滿 3 份 ＝ 在最上面；給滿了 ＝ 在〔現在做〕下面 */
   /* 📱 班級動態牆（2026-12-25 第一百五十次）：老師在老師專區〔📱 動態牆〕打開「同學互相給回饋」（rooms/9000/r2fb/班）➜ 寫完短文的學生，大廳最上面出現一顆大按鈕；
    * 還沒給滿 3 份 ＝「看 3 位同學的影片」；給滿了 ＝ 有新的信才寫「你收到 N 封信」。老師沒開 ＝ 什麼都沒有（大廳只留任務地圖）。 */
   var WL = { on: 0, n: 0, u: 0, t: 0, id: '' };
@@ -2502,14 +2502,15 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
     if (T) mb2.style.display = ''; else { mb2.style.display = 'none'; document.body.classList.add('r2fold'); }
     cheer(id); hwTell(id); }
   /* 📒 事先告訴學生「第二篇要算作業成績」（老師 12/27）：還沒寫第二篇、前測做完的人，一人看一次（review2/_hw150.js）*/
-  function hwTell(id) { if (!window.HWK || !id || tch() || !pp() || !advLast(id) || !tmode0(id) || needPair(id) || busy(id) || document.getElementById('r2cheer') || document.getElementById('r2hwk')) return; var ov = document.getElementById('scov'), mp = document.getElementById('r2map'); if ((ov && getComputedStyle(ov).display !== 'none') || !mp || !mp.offsetParent) return; var s = st2(id), k = 'r2hw1:' + pk(ids(id)); if (!s.pre || s.adv || ls(k)) return; HWK.show({ w: 1, go: function () { ls(k, '1'); } }); }
+  function hwDue(id) { if (!window.HWK || !id || tch() || !pp() || !advLast(id) || !tmode0(id) || needPair(id) || busy(id)) return ''; var s = st2(id), k = 'r2hw1:' + pk(ids(id)); return !s.pre || s.adv || ls(k) ? '' : k; }
+  function hwTell(id) { var k = hwDue(id); if (!k || document.getElementById('r2cheer') || document.getElementById('r2hwk') || document.getElementById('r2x85')) return; var ov = document.getElementById('scov'), mp = document.getElementById('r2map'); if ((ov && getComputedStyle(ov).display !== 'none') || !mp || !mp.offsetParent) return; HWK.show({ w: 1, go: function () { ls(k, '1'); } }); }
   /* 🎉 做完 一個 ➜ 🔓 下一個 解鎖 了（回到 大廳 那一刻 演 一次）*/
   function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ if (needPair(id) || !tmode0(id) || busy(id)) return; var L = steps(id), s = st2(id), c = cur(L, s), k = 'r2m_at:' + ids(id).join('+'), old = ls(k);
     if (old === null) { ls(k, String(c)); return; } if (+old >= c) return; ls(k, String(c)); var d = L[+old] || L[c - 1], n = L[c];
     var o = document.createElement('div'); o.id = 'r2cheer';
     o.innerHTML = '<div class="c1">✅ ' + d.ic + ' ' + d.t + '　做完 了！</div><div class="lk">' + (n ? '🔓' : '🏆') + '</div>' + (n ? '<div class="c2">下一個 任務 解鎖 了：' + n.ic + ' ' + n.t + (n.hw ? '（📒 作業成績）' : '') + '</div><a class="big" id="r2cgo" href="' + n.go + '" style="display:flex;align-items:center;justify-content:center;min-height:88px;padding:8px 40px;border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(28px,4.2vh,40px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829)">' + n.ic + ' 現在 去 ▶</a>' : '<div class="c2">全部 任務 完成！</div>') + '<button class="sk" id="r2cno" style="min-height:56px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:20px;font-weight:800;padding:4px 22px">🗺 看 地圖</button>';
     document.body.appendChild(o); document.getElementById('r2cno').onclick = function () { o.remove(); };
-    var g = document.getElementById('r2cgo'); if (g) g.onclick = function (e) { e.preventDefault(); o.remove(); go(n.k, n.go); }; }
+    var g = document.getElementById('r2cgo'); if (g) g.onclick = function (e) { e.preventDefault(); o.remove(); var w = hwDue(id); if (w) HWK.show({ w: 1, go: function () { ls(w, '1'); go(n.k, n.go); } }); else go(n.k, n.go); }; }   /* 按〔現在去〕以前，還沒看過「第二篇算作業成績」的人先看（2026-12-27：以前要到 25 題做完才看到）*/
   /* 這 台 沒有 紀錄 ➜ 問 Firebase（換 平板、12/16 在 學校 做 的）*/
   var asked = {};
   function sync(id) { if (!id || asked[id] || !window.LIVE_DB || !window.fetch) return; asked[id] = 1; var b = window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/', done = ask(id, 8);
@@ -2522,7 +2523,7 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
       ls('r2my:' + id, JSON.stringify(d.my || ['About My ' + cap, 'My name is ' + c.nm + '.', 'I have a ' + c.pet + '.', (h === 'He' ? 'His' : 'Her') + ' name is ' + c.pnm + '.', h + '’s ' + c.col + '.', h + ' likes ' + c.lk + '.', h + ' can ' + c.cn + '.'])); });
     q('r2d/' + id + '.json?shallow=true', function (v) { if (v) { var n = Object.keys(v).length, tt = 0; Object.keys(v).forEach(function (x) { tt = Math.max(tt, parseInt(x, 36) || 0); }); ls('r2stt:' + id, String(tt)); if (!ls('r2st:' + id)) ls('r2st:' + id, '1'); if (n > +(ls('r2stn:' + id) || 0)) ls('r2stn:' + id, String(n)); } });
     q('r2x/' + id + '.json', function (v) { if (v && !ls('r2x:' + id)) ls('r2x:' + id, String(v)); });
-    q('r2lx/' + id + '.json', function (v) { if (v && v.m && !ls('r2lx:' + id)) ls('r2lx:' + id, JSON.stringify(v)); });   /* 🧡 心情救生卡 */
+    q('r2lx/' + id + '.json', function (v) { if (v && v.m && !ls('r2lx:' + id)) ls('r2lx:' + id, JSON.stringify(v)); });   /* ❤️ 心情逆轉勝 */
     q('r2rt/' + id + '/t.json', function (v) { if (v && !ls('r2rt:' + id)) ls('r2rt:' + id, String(v)); }); }
   window.R2M = { needRe: needRe, DEF: DEF, st: st, st2: st2, ids: ids, needPair: needPair, advLast: advLast, x25Last: x25Last, half: half, fresh: fresh, busy: busy, hp: function (id, F) { return !!(HP[id] && HP[id][F || 'pre']) || !!ls('r2p2:' + (F || 'pre') + ':' + id); }, wait: function (id) { return !tch() && (!tmode0(id) || needPair(id) || busy(id)); }, pairGet: pairGet, pairSet: pairSet, steps: steps, cur: cur, me: me, render: render, sync: sync, tmode: tmode, mode: mode, tmRefresh: tmRefresh, done: function () { last = ''; } };
   var ID0 = null;

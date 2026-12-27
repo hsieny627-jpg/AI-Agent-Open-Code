@@ -204,14 +204,15 @@
     if (T) mb2.style.display = ''; else { mb2.style.display = 'none'; document.body.classList.add('r2fold'); }
     cheer(id); hwTell(id); }
   /* 📒 事先告訴學生「第二篇要算作業成績」（老師 12/27）：還沒寫第二篇、前測做完的人，一人看一次（review2/_hw150.js）*/
-  function hwTell(id) { if (!window.HWK || !id || tch() || !pp() || !advLast(id) || !tmode0(id) || needPair(id) || busy(id) || document.getElementById('r2cheer') || document.getElementById('r2hwk')) return; var ov = document.getElementById('scov'), mp = document.getElementById('r2map'); if ((ov && getComputedStyle(ov).display !== 'none') || !mp || !mp.offsetParent) return; var s = st2(id), k = 'r2hw1:' + pk(ids(id)); if (!s.pre || s.adv || ls(k)) return; HWK.show({ w: 1, go: function () { ls(k, '1'); } }); }
+  function hwDue(id) { if (!window.HWK || !id || tch() || !pp() || !advLast(id) || !tmode0(id) || needPair(id) || busy(id)) return ''; var s = st2(id), k = 'r2hw1:' + pk(ids(id)); return !s.pre || s.adv || ls(k) ? '' : k; }
+  function hwTell(id) { var k = hwDue(id); if (!k || document.getElementById('r2cheer') || document.getElementById('r2hwk') || document.getElementById('r2x85')) return; var ov = document.getElementById('scov'), mp = document.getElementById('r2map'); if ((ov && getComputedStyle(ov).display !== 'none') || !mp || !mp.offsetParent) return; HWK.show({ w: 1, go: function () { ls(k, '1'); } }); }
   /* 🎉 做完 一個 ➜ 🔓 下一個 解鎖 了（回到 大廳 那一刻 演 一次）*/
   function cheer(id) { var mp = document.getElementById('r2map'); if (!id || tch() || document.getElementById('r2cheer') || !mp || !mp.offsetParent) return;   /* 只 在 看得到 大廳 的 時候 演（25 題 的 結束 頁、錯題 總複習 不 蓋）*/ if (needPair(id) || !tmode0(id) || busy(id)) return; var L = steps(id), s = st2(id), c = cur(L, s), k = 'r2m_at:' + ids(id).join('+'), old = ls(k);
     if (old === null) { ls(k, String(c)); return; } if (+old >= c) return; ls(k, String(c)); var d = L[+old] || L[c - 1], n = L[c];
     var o = document.createElement('div'); o.id = 'r2cheer';
     o.innerHTML = '<div class="c1">✅ ' + d.ic + ' ' + d.t + '　做完 了！</div><div class="lk">' + (n ? '🔓' : '🏆') + '</div>' + (n ? '<div class="c2">下一個 任務 解鎖 了：' + n.ic + ' ' + n.t + (n.hw ? '（📒 作業成績）' : '') + '</div><a class="big" id="r2cgo" href="' + n.go + '" style="display:flex;align-items:center;justify-content:center;min-height:88px;padding:8px 40px;border-radius:26px;text-decoration:none;font-weight:900;font-size:clamp(28px,4.2vh,40px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829)">' + n.ic + ' 現在 去 ▶</a>' : '<div class="c2">全部 任務 完成！</div>') + '<button class="sk" id="r2cno" style="min-height:56px;border-radius:999px;border:2px solid #8FA4D8;background:transparent;color:#CFE0FF;font:inherit;font-size:20px;font-weight:800;padding:4px 22px">🗺 看 地圖</button>';
     document.body.appendChild(o); document.getElementById('r2cno').onclick = function () { o.remove(); };
-    var g = document.getElementById('r2cgo'); if (g) g.onclick = function (e) { e.preventDefault(); o.remove(); go(n.k, n.go); }; }
+    var g = document.getElementById('r2cgo'); if (g) g.onclick = function (e) { e.preventDefault(); o.remove(); var w = hwDue(id); if (w) HWK.show({ w: 1, go: function () { ls(w, '1'); go(n.k, n.go); } }); else go(n.k, n.go); }; }   /* 按〔現在去〕以前，還沒看過「第二篇算作業成績」的人先看（2026-12-27：以前要到 25 題做完才看到）*/
   /* 這 台 沒有 紀錄 ➜ 問 Firebase（換 平板、12/16 在 學校 做 的）*/
   var asked = {};
   function sync(id) { if (!id || asked[id] || !window.LIVE_DB || !window.fetch) return; asked[id] = 1; var b = window.LIVE_DB + '/rooms/9' + id.slice(0, 3) + '/', done = ask(id, 8);
