@@ -1,5 +1,5 @@
 /* review2/_lstory.js — 🎬 這一句的秒懂動畫（老師 2026-12-26 訊息 74：「每一句選項的句點後方，增加一個切換按鈕…該句的來源出處、來源出處網址，以及該句的意義、深意和內涵與典故…證明這句是英語母語人士真正使用的話語」）
- * LSTORY.open(第幾句, {pet, pnm, sel 選這一句, close 關掉, rec 1 ＝ 看完就去錄音}) ；資料 ＝ window.R2LAST.S[k]（review2/last/_story.js）。只寫 ES5。
+ * LSTORY.open(第幾句, {pet, pnm, sel 下面綠色按鈕, close 關掉, seen 整個看完了, must 1 ＝ 不能跳過（老師 2026-12-27 訊息 92：「嚴禁學生：按〔⏭ 直接錄音〕跳過」）：演完的那幾幕才能跳著看，最後一幕演完〔📝 做小測驗〕才會亮}) ；資料 ＝ window.R2LAST.S[k]（review2/last/_story.js）。只寫 ES5。
  * 一句 ＝ 6～8 幕，一幕只講一件事：① 這一句（唸一次）② 真的有人這樣說（出處＋網址）③ 故事 3～4 幕（真的照片慢慢推近＋數字、愛心、雪…）④ 這句話的意思 ⑤ 什麼時候可以說 ⑥ 今天就說一次
  * 每一幕都有〔⏸ 暫停〕〔🐢 慢速〕〔🔁 再播一次〕〔◀〕〔▶〕（老師的永久規則）。量測：window.__LASTFAST。 */
 (function () {
@@ -25,12 +25,15 @@
       if (a === 'x') { close(1); return; } if (a === 'ok') { close(); O.sel && O.sel(); return; } if (a === 'p') { pause(!PA); return; } if (a === 'r') { go(0); return; } if (a === 'b') { go(Math.max(0, I - 1)); return; } if (a === 'n') { if (I < L.length - 1) go(I + 1); return; }
       if (a === 's') { SLOW = SLOW ? 0 : 1; b.classList.toggle('on', !!SLOW); A.playbackRate = SLOW ? .78 : 1; return; } if (a === 'say') { sing(find(K)); } }); FX = fx($('.svc')); }
   function ms(t) { return window.__LASTFAST ? 25 : t * (SLOW ? 1.7 : 1); }
-  function open(k, o) { mk(); O = o || {}; K = k; L = plan(k); OV.classList.add('on'); $('.svd').innerHTML = L.map(function (_, i) { return '<button data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 幕"><i></i></button>'; }).join(''); PA = 0; $('.svb [data-a="ok"]').innerHTML = O.rec ? '🎤 去錄音 ➜' : '✅ 我要說這一句'; $('.svb [data-a="x"]').innerHTML = O.rec ? '⏭ 直接錄音' : '⬅ 回去選'; if (O.view) OV.classList.add('vw'); go(0); }
+  function open(k, o) { mk(); O = o || {}; K = k; L = plan(k); OV.classList.add('on'); $('.svd').innerHTML = L.map(function (_, i) { return '<button data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 幕"><i></i></button>'; }).join(''); PA = 0; MAX = -1; OV.classList.toggle('lsmu', !!O.must); $('.svb [data-a="ok"]').innerHTML = O.must ? '📝 做小測驗 ➜' : '✅ 我要說這一句'; if (O.view) OV.classList.add('vw'); go(0); }
   function close(cb) { SEQ++; clearTimeout(T); hush(); AN = []; if (FX) FX.stop(); OV.classList.remove('on'); if (cb && O.close) O.close(); }
   function hush() { try { A.onended = null; A.pause(); } catch (x) {} }
-  function go(i) { SEQ++; clearTimeout(T); hush(); AN = []; I = i; PA = 0; $('.svb [data-a="p"]').innerHTML = '⏸ 暫停'; OV.classList.remove('pz'); [].forEach.call(OV.querySelectorAll('.svd button'), function (b, j) { b.className = j < i ? 'dn' : j === i ? 'on' : ''; b.firstChild.style.animation = 'none'; });
-    var c = L[i], d = ms(c.ms); draw(c, d); LEFT = d; T0 = Date.now(); T = setTimeout(step, d); var bar = OV.querySelectorAll('.svd button')[i].firstChild; void bar.offsetWidth; bar.style.animation = 'svbar ' + d + 'ms linear forwards'; if (i === L.length - 1) OV.classList.add('fin'); }
-  function step() { if (I < L.length - 1) go(I + 1); }
+  /* 演完一幕 ➜ 記下來；MAX ＝ 演完的最後一幕 */
+  var MAX = -1;
+  function ctl() { if (!O.must) { [].forEach.call(OV.querySelectorAll('.svb button,.svd button'), function (b) { b.disabled = false; }); return; } $('.svb [data-a="n"]').disabled = I > MAX || I === L.length - 1; $('.svb [data-a="ok"]').disabled = MAX < L.length - 1; [].forEach.call(OV.querySelectorAll('.svd button'), function (b, j) { b.disabled = j > MAX + 1; }); }
+  function go(i) { if (O.must && i > MAX + 1) return; SEQ++; clearTimeout(T); hush(); AN = []; I = i; PA = 0; $('.svb [data-a="p"]').innerHTML = '⏸ 暫停'; OV.classList.remove('pz'); [].forEach.call(OV.querySelectorAll('.svd button'), function (b, j) { b.className = j < i ? 'dn' : j === i ? 'on' : ''; b.firstChild.style.animation = 'none'; });
+    var c = L[i], d = ms(c.ms); draw(c, d); LEFT = d; T0 = Date.now(); T = setTimeout(step, d); var bar = OV.querySelectorAll('.svd button')[i].firstChild; void bar.offsetWidth; bar.style.animation = 'svbar ' + d + 'ms linear forwards'; if (i === L.length - 1 && !O.must) OV.classList.add('fin'); ctl(); }
+  function step() { MAX = Math.max(MAX, I); if (I < L.length - 1) { go(I + 1); return; } ctl(); OV.classList.add('fin'); if (O.seen) { var f = O.seen; O.seen = null; f(); } }
   function pause(p) { PA = p ? 1 : 0; $('.svb [data-a="p"]').innerHTML = PA ? '▶ 繼續' : '⏸ 暫停'; OV.classList.toggle('pz', !!PA); if (PA) { clearTimeout(T); LEFT = Math.max(400, LEFT - (Date.now() - T0)); AN.forEach(function (a) { try { a.pause(); } catch (x) {} }); try { A.pause(); } catch (x) {} } else { T0 = Date.now(); T = setTimeout(step, LEFT); AN.forEach(function (a) { try { a.play(); } catch (x) {} }); if (A.src && !A.ended && A.currentTime > 0) try { A.play(); } catch (x) {} } }
   /* 唸這一句：唸到哪個字，那個字亮 */
   function sing(x, cb) { var my = SEQ, n = 'l' + x.k, sec = Q.U[n] || 1.6, U = [].slice.call(OV.querySelectorAll('.svm .lsw u')), W = U.map(function (u) { return Math.max(2, u.textContent.length); }), s = W.reduce(function (a, b) { return a + b; }, 0) || 1, a = 0, C = W.map(function (w) { a += w; return a / s; }); hush(); A.src = 'last/au/' + n + '.mp3'; A.playbackRate = SLOW ? .78 : 1;
