@@ -5,6 +5,6 @@ module.exports = {
   upset: { g: 'u:AH p:P s:S e:EH t:T', sy: 'up·set' }, together: { g: 't:T o:AH0 g:G e:EH th:DH e:AH0 r:RC', sy: 'to·ge·ther' }, skateboarding: { g: 's:S k:K a:EY t:T e:- b:B oa:AO r:RC d:D i:IH ng:NG', sy: 'skate·boar·ding' },
   skating: { g: 's:S k:K a:EY t:T i:IH ng:NG', sy: 'ska·ting' }, roller: { g: 'r:R o:OW ll:L e:AH0 r:RC', sy: 'ro·ller' }, bikes: { g: 'b:B i:AY k:K e:- s:S', sy: 'bikes' }, deep: { g: 'd:D ee:IY p:P', sy: 'deep' },
   breaths: { g: 'b:B r:R ea:EH th:TH s:S', sy: 'breaths' }, choose: { g: 'ch:CH oo:UW s:Z e:-', sy: 'choose' }, sentence: { g: 's:S e:EH n:N t:T e:AH0 n:N c:S e:-', sy: 'sen·tence' },
-  /* 滿血復活卡 POWER-UP CARD（老師訊息 94）*/
-  power: { g: 'p:P ow:AW e:AH0 r:RC', sy: 'pow·er' }, card: { g: 'c:K a:AA r:RC d:D', sy: 'card' }, up: { g: 'u:AH p:P', sy: 'up' }
+  /* 心情逆轉勝 COMEBACK CARD（老師訊息 94、97）*/
+  comeback: { g: 'c:K o:AH m:M e:- b:B a:AE ck:K', sy: 'come·back' }, card: { g: 'c:K a:AA r:RC d:D', sy: 'card' }, up: { g: 'u:AH p:P', sy: 'up' }
 };

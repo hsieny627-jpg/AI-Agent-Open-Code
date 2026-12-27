@@ -768,7 +768,7 @@ var KP='<svg class="kp" viewBox="0 0 64 40" aria-hidden="true"><g font-family="A
 var UA='<svg class="ua" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2 L38 22 H27 V46 H13 V22 H2 Z" fill="#3BD16F" stroke="#0B3D1E" stroke-width="2" stroke-linejoin="round"/></svg>',CNTIC='';
 var THELP=0,RED=[];
 /* 老師 2026-12-27：畫面上不寫「考卷」「大題」（以前存的成績名字也一起改）*/
-function nmCl(r){if(r&&r.name&&/考卷|大題/.test(r.name))r.name=r.name.replace(/整張 考卷 |閱讀 考卷 |考卷 | 大題/g,'');return r}
+function nmCl(r){if(r&&r.name&&/考卷|大題|[A-H]～[A-H]/.test(r.name))r.name=r.name.replace(/整張 考卷 |閱讀 考卷 |考卷 | 大題/g,'').replace(/([A-H])～([A-H])/g,function(m,a,b){return (a.charCodeAt(0)-64)+'～'+(b.charCodeAt(0)-64)});return r}
 var URL0=String(window.SCORE_URL||'').trim(),PW='',DATA=null,ALL=[],SIZES={},NM={},RCLS={},F={g:3,cls:'',p:'w',src:'',cat:''},TAB='s',SORT={k:'last',d:1},BT='sec',BS='grade';
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -1651,7 +1651,7 @@ function g3Col(v){return v<=59?'p0':v<=80?'p1':'p2'}
 var QDR=null,QDS=false;
 function paneX(g,hm,nw){if(nw)f2Ld();var CC=SC.CLASSES[g]||[],c=G3C&&CC.indexOf(G3C)>=0?G3C:(F.g===g&&F.cls?F.cls:CC[0]);G3C=c;var FN=hm==='f',HK=FN?'f25':'h25',r=range(),re=FN?(g===3?/^g3gm_g3f-(f)(25)$/:/^g4gm_g4f-(f)(25)$/):hm?(g===3?/^g3gm_g3m-(h)(25)$/:/^g4gm_mt-(h)(25)$/):nw?(g===3?/^g3gm_g3f-([xng])(25|50)$/:/^g4gm_g4f-([xng])(25|50)$/):g===3?/^g3gm_g3m-([xng])(25|50)$/:/^g4gm_(?:mt|g3m)-([xng])(25|50)$/;   /* 第四十六次：四年級 的 班（400 課後班）也 有 成長測驗 g4gm_g3m-g25 */
   var RS=ALL.filter(function(x){return re.test(x.set)&&!x.x&&x.cls===c&&(r.from==null||x.t>=r.from)&&(r.to==null||x.t<r.to)});QDR=nw?RS.map(function(x){return Object.assign({},x,{set:'g'+g+'gm_g'+g+'f-x00'})}):RS;   /* 期末〔新版〕：5 個 主題 共用 同 一個 題庫 ➜ 同 一題 合 起來 算（不 重複 列 5 次）*/
-  var COLS=hm?[[HK,FN?'🏁 最近 一次':'🏠 最近 一次'],['hb','🏆 最高'],['hd','📅 最近 哪一天']]:nw?(g===3?[['x25','① A～C'],['n25','② A～D'],['g25','③ A～F'],['x50','④ A～H'],['n50','⑤ E～H']]:[['x25','① A～C'],['n25','② A～E'],['g25','③ A～F'],['x50','④ A～H'],['n50','⑤ F～H']]):[['x25','📝 25 題'],['x50','📝 50 題'],['n25','📝 新 25 題'],['n50','📝 新 50 題']].concat(nw?[]:[['g25','📝 成長測驗']]),P={};
+  var COLS=hm?[[HK,FN?'🏁 最近 一次':'🏠 最近 一次'],['hb','🏆 最高'],['hd','📅 最近 哪一天']]:nw?(g===3?[['x25','① 1～3'],['n25','② 1～4'],['g25','③ 1～6'],['x50','④ 1～8'],['n50','⑤ 5～8']]:[['x25','① 1～3'],['n25','② 1～5'],['g25','③ 1～6'],['x50','④ 1～8'],['n50','⑤ 6～8']]):[['x25','📝 25 題'],['x50','📝 50 題'],['n25','📝 新 25 題'],['n50','📝 新 50 題']].concat(nw?[]:[['g25','📝 成長測驗']]),P={};
   RS.slice().sort(function(a,b){return a.t-b.t}).forEach(function(x){var m=re.exec(x.set),k=m[1]+m[2],p=P[x.id]=P[x.id]||{};p[k]=p[k]||{n:0};p[k].n++;p[k].s=x.s;p[k].q=(x.qs||[]).length;p[k].pt=x.pt;p[k].pto=x.ptot;if(hm){p.hb=p.hb||{n:0,s:-1};p.hb.n++;if(x.s>p.hb.s)p.hb.s=x.s;p.hd={n:0,d:dt(x.t).split(' ')[0]}}});XROWS={g:g,hm:hm,c:c,cols:COLS,ids:null,P:P};
   var ids=(RCLS[c]||[]).slice();Object.keys(P).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id)});ids.sort();
   XROWS.ids=ids;var h='<div class="fvhd g3h">'+(FN?'🏁 '+(g===3?'三':'四')+'年級 期末 25 題 闖關（上課＋回家）：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的）</small>':hm?'🏠 '+(g===3?'三':'四')+'年級 25 題 闖關（回家）：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的）</small>':(nw?'🏁 '+(g===3?'三':'四')+'年級 期末〔新版〕5 個 主題（上課）':'📝 '+(g===3?'三':'四')+'年級 期中 挑戰')+'：學生 成績、錯題 排行榜、錯題 分析<small>（時間 ＝ 上面 選 的；分數 ＝ 最近 一次）</small>')+'</div>'+
@@ -1672,7 +1672,7 @@ function paneX(g,hm,nw){if(nw)f2Ld();var CC=SC.CLASSES[g]||[],c=G3C&&CC.indexOf(
   /* ③ 錯題 排行榜 ＋ 詳解 */
   var W=Q.filter(function(x){return x.bad>0&&qOf(x.k)}).slice(0,15);
   h+='<h3 class="xh">③ ❌ 錯題 排行榜（答錯率 最高 的 15 題）：點 一題 ＝ 詳解＋📺 全班 訂正（逐字 中文、唸 3 次 美式 發音）</h3>'+(W.length?W.map(function(x,n){var o=qOf(x.k);
-    return '<div class="wq" data-q="'+x.k+'" data-qx="1"><span class="n">'+(n+1)+'</span><span class="q"><b>'+sbQ(o.q,x.k)+' '+esc(qText(o.q))+'</b><em>'+esc(nw&&o.q.sec?'〔'+o.q.sec+'〕':o.set.name)+'・✅ '+sbO(o.q,x.k,0)+esc(picT(o.q.o[0]))+'</em></span><span class="r"><span>答錯 '+x.rate+'%（'+x.bad+'／'+x.n+'）</span><span class="t"><i style="width:'+x.rate+'%"></i></span></span></div>'}).join(''):'<div class="note">沒有 答錯 的 題目 🎉</div>');
+    return '<div class="wq" data-q="'+x.k+'" data-qx="1"><span class="n">'+(n+1)+'</span><span class="q"><b>'+sbQ(o.q,x.k)+' '+esc(qText(o.q))+'</b><em>'+esc(nw&&o.q.sec?'〔'+(/^[A-H]$/.test(o.q.sec)?o.q.sec.charCodeAt(0)-64:o.q.sec)+'〕':o.set.name)+'・✅ '+sbO(o.q,x.k,0)+esc(picT(o.q.o[0]))+'</em></span><span class="r"><span>答錯 '+x.rate+'%（'+x.bad+'／'+x.n+'）</span><span class="t"><i style="width:'+x.rate+'%"></i></span></span></div>'}).join(''):'<div class="note">沒有 答錯 的 題目 🎉</div>');
   return h}
 /* ══ 2026-11-17 第五十八次 第 11 點（老師：400 班 成長測驗 字母 書寫 是「完全 寫錯／時間 到 不會 寫」還是「只 是 沒 碰到 線」？第二次 用 Apple Pencil 提高 多少？）══
    ✍️ 字母 書寫 分析：成長測驗 第 1～26 題（聽寫 字母）每 一位 學生 照 時間 排：第 1 次、第 2 次 的 正確率＋進步；錯 的 原因 ＝ 每一題 第 7 格（11/17 晚上 以後 的 新 版 才 有）：
