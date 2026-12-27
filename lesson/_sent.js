@@ -194,6 +194,29 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 @media(orientation:portrait){.fam{grid-template-columns:repeat(2,auto)}}
 /* 橫的平板比較矮，整頁會縮小 ➜ 家人按鈕、He／She 先做高一點，縮小以後手指還是好按 */
 @media(orientation:landscape) and (max-height:830px){.shl{font-size:35px}.shl.rmh{font-size:30px}.fmb{min-height:82px}.hsb button{min-height:112px}}
+/* 🔒 按鈕小一點、字大一點（老師 2026-12-28）：橫的畫面，下面的按鈕一律排成一排（barFit 自動縮到放得下，手指還是好按） */
+@media(orientation:landscape){#ani .ctl{gap:8px;margin-top:4px}#ani .ctl button{min-height:50px;padding:2px 13px;border-radius:14px}#ani .ctl .skc{margin-bottom:2px}#ani .ctl .skc button{min-height:42px}}
+.fitm *{transform:none!important;transition:none!important;animation:none!important}.fitm>.ser.cutb{margin:0!important}
+/* 🔒 矮的畫面（老師 2026-12-28 截圖：「字太小，按鈕較大」）：老師的電腦放大 175%，網頁只剩大約 1080×466 ➜ 按鈕全部縮成一排、上面一條變矮，空出來的地方全部給字。平板橫放比 640 高，不受影響 */
+@media(orientation:landscape) and (max-height:640px){
+#ani{padding-top:4px;padding-bottom:4px}
+#ani .atop{gap:6px;font-size:17px;flex-wrap:nowrap}#ani #pg{font-size:17px}
+#ani .atop .tb{min-height:38px;font-size:19px;padding:0 10px;border-width:2px;border-radius:11px}
+#ani .atop .tb.toc{font-size:19px;padding:0 14px;border-width:3px;box-shadow:0 3px 0 #9A6A00}
+#ani .mdsw{border-width:2px;border-radius:11px}#ani .mdsw button{min-height:34px;min-width:44px;font-size:16px;padding:0 10px}
+#ani .card{padding:0}
+#ani .ctl{gap:6px;margin-top:2px;flex-wrap:wrap}
+#ani .ctl button{min-height:38px;font-size:16px;padding:0 10px;border-width:2px;border-radius:11px}
+#ani .ctl .skc{font-size:16px;gap:6px;margin-bottom:0}
+#ani .ctl .skc button{min-height:32px;font-size:1em;padding:0 .6em .06em;border-width:2px;box-shadow:0 2px 0 #121A3F}
+#ani .ctl .skc button.pts,#ani .ctl .skc button.evbt{border-radius:11px}
+#ani .ah{font-size:20px}.shl,.shl.rmh{font-size:26px}
+/* 首頁：按鈕兩個兩個一排，一個畫面看得完 */
+#lobby.on{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;padding:6px 16px}#lobby>*{flex:0 0 auto}#lobby>.home{position:absolute;left:12px;top:8px;min-height:40px;font-size:17px}
+#lobby>.lt0,#lobby>.ls0,#lobby>.ls1,#lobby>.note{flex:1 0 100%;max-width:none}#lobby .lt0{font-size:34px;margin:4px 0 0}#lobby .ls0{font-size:23px;margin:0}#lobby .ls1{font-size:19px;margin:0 0 2px}#lobby .note{font-size:16px;margin:0}
+#lobby .big{width:calc(50% - 20px);max-width:520px;min-height:82px;margin:7px 10px 9px;font-size:27px;padding:4px 14px 6px;box-shadow:0 5px 0 rgba(4,8,30,.75)}#lobby .big small{font-size:18px}
+.toch .tt{font-size:26px}.toch .big{min-height:44px!important;font-size:19px;padding:2px 16px}.toch .home{min-height:42px;font-size:17px}.tocg button{min-height:56px}
+}
 /* 教室大螢幕：版面用寬一點 */
 @media(min-width:1500px){#ani .card{max-width:1560px}#ani .atop{max-width:1560px}#lobby .big{width:min(92%,980px);max-width:none;font-size:44px;padding:12px 20px 16px}#lobby .big small{font-size:27px}}
 #lobby .big small{font-size:clamp(19px,2.5vh,27px)}

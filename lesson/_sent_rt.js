@@ -129,7 +129,24 @@ function bar(cd,kind,c){var B=$('#skc');if(!B){B=el('div','skc');B.id='skc';var 
   if(ks.indexOf('end')>=0){var p=el('button','pts');p.type='button';p.id='pts';B.appendChild(p);var dr=function(){p.classList.toggle('on',!!S.pt);p.innerHTML='<span>標點提示<i class="ptx">：'+(S.pt?'開':'關')+'</i></span>'};p.onclick=function(){S.pt=S.pt?0:1;dr();if(S.pt&&!A.busy)reread()};dr()}
   barFit(B);return B}
 /* 橫放：按鈕剛好多出一顆掉到第二排 ➜ 字縮小一點點，排成一排（最小 20）*/
-function barFit(B){B.style.fontSize='';if(innerWidth<innerHeight||!B.children.length)return;var f=parseFloat(getComputedStyle(B).fontSize),i;for(i=0;i<12&&f>20;i++){if(B.lastElementChild.offsetTop<=B.firstElementChild.offsetTop+4)break;f=Math.max(20,f*.965);B.style.fontSize=f.toFixed(1)+'px'}}
+function barFit(B){B.style.fontSize='';if(innerWidth<innerHeight||!B.children.length)return;var f=parseFloat(getComputedStyle(B).fontSize),i;var mn=innerHeight<=640?13:20;for(i=0;i<12&&f>mn;i++){if(B.lastElementChild.offsetTop<=B.firstElementChild.offsetTop+4)break;f=Math.max(mn,f*.965);B.style.fontSize=f.toFixed(1)+'px'}}
+/* 下面的〔自動播放〕…〔下一個〕也排成一排（橫的畫面）*/
+function ctlFit(){var C=$('#ani .ctl');if(!C)return;var B=arr(C.children).filter(function(b){return b.tagName==='BUTTON'&&b.offsetWidth});if(!B.length)return;B.forEach(function(b){b.style.fontSize=''});if(innerWidth<innerHeight)return;
+  var f=parseFloat(getComputedStyle(B[0]).fontSize),mn=innerHeight<=640?14:17,i;for(i=0;i<14&&f>mn;i++){if(B[B.length-1].offsetTop<=B[0].offsetTop+4)break;f=Math.max(mn,f*.965);B.forEach(function(b){b.style.fontSize=f.toFixed(1)+'px'})}}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ani .ctl'))setTimeout(ctlFit,0)});/* 〔自動播放〕按下去字會變長（停止自動）➜ 再排一次 */
+/* 🔒 字儘量大（老師 2026-12-28 截圖：「字太小，按鈕較大」）：上面那一條到下面按鈕中間的地方，剛好放滿。
+   以前：縮小的時候多縮了 3～4 次、內容少的頁不會放大 ➜ 平板浪費 1 成，老師的電腦（放大 175%）浪費 4 成。自己排版的頁（房間、意思完整嗎、還要加什麼字）照舊 */
+var FC0=fitCard,ZMAX=1.6;
+function tipsOf(c){var o=[];(function go(x,k,d){if(typeof x==='string'){if(/^t[1-4ab]?$/.test(k))o.push(x)}else if(x&&typeof x==='object'&&d<5)Object.keys(x).forEach(function(q){go(x[q],Array.isArray(x)?'':q,d+1)})})(c,'',0);return o.sort(function(a,b){return b.length-a.length}).slice(0,1)}
+fitCard=function(cd){ctlFit();var sd=Math.max(16,innerWidth*.036);/* 左右留一點：唸到的字會放大 */if(S.lay||!cd.children.length){FC0(cd);return}cd.style.zoom='';puFit(cd);
+  var ct=$('#ani .ctl'),top=$('#ani .atop').getBoundingClientRect().bottom,av=innerHeight-(parseFloat(getComputedStyle($('#ani')).paddingBottom)||0)-ct.getBoundingClientRect().height-(parseFloat(getComputedStyle(ct).marginTop)||0)-top-10;
+  var c=SC[A.list[A.n]],H=cd.querySelector(':scope>.shl'),h0=H?H.innerHTML:'',t=H&&c?tipsOf(c)[0]:'';if(t)H.innerHTML=tip(t);cd.classList.add('fitm');
+  var L=arr(cd.querySelectorAll('*')).filter(function(e){return !e.closest('svg')&&!e.closest('.wpz')&&!/^(BR|I)$/.test(e.tagName)});
+  function ok(z){cd.style.zoom=z.toFixed(3);var a=1e9,b=-1e9,l=1e9,r=-1e9;L.forEach(function(e){var q=e.getBoundingClientRect();if(!q.width||!q.height)return;if(q.top<a)a=q.top;if(q.bottom>b)b=q.bottom;if(q.left<l)l=q.left;if(q.right>r)r=q.right});return b-a<=av&&l>=sd&&r<=innerWidth-sd}
+  var lo=.42,hi=ZMAX,i,m;if(!ok(hi)){if(ok(1))lo=1;else hi=1;for(i=0;i<8;i++){m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}cd.style.zoom=lo.toFixed(3)}
+  cd.classList.remove('fitm');if(t)H.innerHTML=h0};
+/* 放大過的卡片裡，一句話最寬不可以超出畫面 */
+var FR0=fitRow;fitRow=function(r,max){var cd=$('#card'),z=cd&&cd.contains(r)?parseFloat(cd.style.zoom)||1:1;if(z<=1){FR0(r,max);return}var m0=max||r._mx;FR0(r,Math.min(m0||innerWidth-40,innerWidth*.928/z));r._mx=m0};
 /* 交卷前檢查：按鈕自己一個一個亮 */
 function runCk(steps,ms){CKO.forEach(function(k){steps.push(function(n){var b=document.querySelector('#skc button[data-ck="'+k+'"]');if(!b){n();return}if(A.fast){b.classList.add('on');n();return}var t=press(b,S.qk?ms*.6:ms);T(n,Math.min(t,k==='sp'?9e3:t)*.92)})})}
 /* 開了〔標點提示〕而且這一頁已經演完 ➜ 馬上把這一頁的句子再唸一次，看得到標點放大發光 */
