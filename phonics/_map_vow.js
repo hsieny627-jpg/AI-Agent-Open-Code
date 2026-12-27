@@ -204,7 +204,7 @@ function vqStart(){const rk=phRndT('vw'),RV=RND.get(rk,phRndId()),rn=RV.n+1;
  B().innerHTML='<div class="pnl vqin"><h2 class="st">⭐ 母音 25 題闖關</h2><div class="vqls">'+VWG.map((g,i)=>'<div class="vql"><i>'+VWL[i]+'</i><b>第 '+(i+1)+' 關　'+VQB.st[i]+'</b><span>5 題</span>'+(MP?'':'<button class="btn" data-vqa="'+g[2][0][0]+'">🎬 先看動畫</button>')+'</div>').join('')+'</div><div class="ctl"><button class="btn go" id="gGo">▶ 開始</button></div></div>';
  $('#gGo').onclick=()=>{TOK++;cd()};if(window.__PHAUTO)$('#gGo').click()}
 const _startV=start;start=function(k,o){return k==='vw'?vqStart():_startV(k,o)};
-document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-vq],[data-vqa]');if(!c)return;e.stopPropagation();if(c.dataset.vq){vqStart();return}const k=c.dataset.vqa,n=RDL.findIndex(x=>x[2]===k);gQuit();tab('ani');rdGo(n)},true);
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-vq],[data-vqa]');if(!c)return;e.stopPropagation();if(c.dataset.vq){if(V8ON)start('vw'+(+c.dataset.vq||5));else vqStart();return}const k=c.dataset.vqa,n=RDL.findIndex(x=>x[2]===k);gQuit();tab('ani');rdGo(n)},true);
 /* 字母一個一個：hl ＝ [第幾個開始, 幾個]（要看的字母）；gap ＝ 空格 */
 const vqW=q=>q.word?parse(q.word).map(S=>S.map(b=>b.ch.map(c=>c.l).join('')).join('')).join(''):(q.w||'');
 function vqWd(q,ans){const w=vqW(q),a=q.hl||q.gap||[0,0];return '<span class="vqd en">'+(q.gap?w.slice(0,a[0])+'<u class="gp'+(ans?' in':'')+'">'+(ans||'？')+'</u>'+w.slice(a[0]+a[1]):w.slice(0,a[0])+'<u class="hl">'+w.slice(a[0],a[0]+a[1])+'</u>'+w.slice(a[0]+a[1]))+'</span>'}
@@ -230,7 +230,7 @@ const _endV=end;end=async function(){const g=G,p=_endV();if(g&&g.k==='vw'&&g.vs)
  if(pn){pn.insertAdjacentHTML('afterbegin','<div class="skan vqa"><div class="skt">📊 5 關，每一關對幾題</div>'+Object.keys(by).map(s=>{const v=by[s],r=Math.round(v[0]/v[1]*100);return '<div class="skr"><span><i class="'+(r===100?'ok':'')+'">'+VWL[s-1]+'</i>'+VQB.st[s-1]+'</span><span class="skb"><i class="'+(r>=80?'hi':r>=60?'mid':'lo')+'" style="width:'+Math.max(4,r)+'%"></i></span><b>'+v[0]+' ／ '+v[1]+'</b>'+(r<100&&!g.live?'<button class="btn" data-vqa="'+VWG[s-1][2][0][0]+'">🎬 再看動畫</button>':'<span></span>')+'</div>'}).join('')+'</div>');if(g.rn>1)pn.insertAdjacentHTML('afterbegin',RND.head(g.rn,pv,sc))}}return p};
 /* 首頁最上面那一大塊（_map_road.js rdDraw 叫它；nx() ＝ RDL 的下一個號碼）*/
 /* 🗺️ 學習地圖（老師 113、115：1 ➜ 2 ➜ 3 ➜ 複習；4 ➜ 5 ➜ 6 ➜ 複習；大複習；7 ➜ 8 ➜ 複習；總複習；每一排最後 ＝ 一個 25 題闖關）；#ani、#snd 下半部用同一張。下一個該學的 ＝ 亮；做過 ＝ ✔；不鎖 */
-let V8ON=0;   /* 5 個「25 題次第闖關」做好了 ＝ 1（還沒好 ＝ 只有總複習有 25 題：原本的母音 25 題闖關）*/
+let V8ON=1;   /* 5 個「25 題 次第闖關」（_map_v8.js）；0 ＝ 只有總複習有 25 題 */
 const v8go=n=>n&&(V8ON||n===5)?n:0,k8dn=()=>LS.g('vwdn',[]),k8q=n=>{const r=RND.get(phRndT('vw'+n),phRndId());return r&&r.n?r.n:0};
 /* 封面 ＝ 原本的卡片（老師 2026-12-27 訊息 120：「母音家族，請採用原本已經很棒的 [ㄝ 家族]、[一家族]、[ㄜ 家族]... 這樣簡潔、秒懂的封面」）：大字的名字＋下面幾個例字，**不放別的注音**。
  * 從左到右、從上到下 ＝ 老師的次第：1 2 3 複習 ／ 4 5 6 複習 ／ 大複習 7 8 複習 ／ 總複習；複習的卡片裡面有兩顆：🎬 動畫、🏁 25 題 */
