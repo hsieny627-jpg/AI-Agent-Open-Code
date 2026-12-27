@@ -133,10 +133,10 @@ const CHAIN={cat:[['c.a','cv_cat_0'],['c.a.t','bk_cat']],dog:[['d.o','cv_dog_0']
   dining:[['d.i!=ii.n.e~','w_c59_dine',0,'🍽️ dine ＝ 用餐'],['d.i!=ii|n.i.ng','bk_dining',0,'🍽️ dining ＝ 用餐（的）：e 拿掉 ＋ ing']],living:[['l.i.v.e~','w_c59_live',0,'🏡 live ＝ 住、生活'],['l.i.v|i.ng','bk_living',0,'🛋️ living ＝ 生活（的）：e 拿掉 ＋ ing']],
   where:[['wh','s_w'],['wh.e=eh.r=rr.e~','bk_where']],bird:[['b.ir','cv_bird_0'],['b.ir.d','bk_bird']],turtle:[['t.ur','sy_turtle_0'],['t.le=el','sy_turtle_1'],['t.ur|t.le=el','bk_turtle']],
   strong:[['s.o=ao.ng','w_song'],['st.o=ao.ng','w_stong',1],['str.o=ao.ng','bk_strong']],short:[['sh.o.t','sh-aa-t'],['sh.or.t','bk_short']],tall:[['t','s_t'],['t.a=ao.ll','bk_tall']],
-  tired:[['t.i!=ii','cv_tired_0'],['t.i!=ii.r=rr.e~.d','bk_tired']],angry:[['a.n','sy_angry_0'],['gr.y','sy_angry_1'],['a.n|gr.y','bk_angry']],happy:[['h.a','sy_happy_0'],['pp.y','sy_happy_1'],['h.a|pp.y','bk_happy']]};
+  tired:[['t.i!=ii','cv_tired_0'],['t.i!=ii.r=rr.e~.d','bk_tired']],angry:[['a.n=ng','sy_angry_0'],['gr.y','sy_angry_1'],['a.n=ng|gr.y','bk_angry']],happy:[['h.a','sy_happy_0'],['pp.y','sy_happy_1'],['h.a|pp.y','bk_happy']]};
 CHAIN['dining room']=CHAIN.dining;CHAIN['living room']=CHAIN.living;
 function chainScene(w){const C=CHAIN[w];if(!C)return null;return {ltr:/^living/.test(w)?1:0,k:'chain',t:'🎬 從 CVC 到 課本：'+w,g:C.map(r=>r[0].replace(/[.|]|!?=[a-z0-9]+|~/g,'')).join(' ➜ ')+'：每 次 只 加 一點點',w:'從 你 已經 會 的 那 一塊 開始，一步 一步 變成 課本 的 字',
-  rows:C.map(r=>({s:r[0],au:r[1],fake:r[2],nt:r[3]})),ask:'🤔 從 上 一行 到 下 一行，改變 了 哪裡？',cap:'<b>'+w+'</b>：從 '+C[0][0].replace(/[.|]|!?=[a-z0-9]+|~/g,'')+' 一步 一步 變 過來 ➜ 每 一步 只 改 一個 地方',qz:'spell'}}
+  pw:w,rows:C.map(r=>({s:r[0],au:r[1],fake:r[2],nt:r[3],once:w==='not'?1:0})),ask:'🤔 從 上 一行 到 下 一行，改變 了 哪裡？',cap:'<b>'+w+'</b>：從 '+C[0][0].replace(/[.|]|!?=[a-z0-9]+|~/g,'')+' 一步 一步 變 過來 ➜ 每 一步 只 改 一個 地方',qz:'spell'}}
 let ALG=null,ANI=LS.g('ani',1);
 let SCI=LS.g('sci3',0),STR=false,SMODE=LS.g('smode','step'),THINK=false;if(SCI>=SC.length)SCI=0;
 const qs=(r,s)=>r.querySelector(s),qsa=(r,s)=>[].slice.call(r.querySelectorAll(s));
@@ -151,14 +151,17 @@ async function scPlay(i,mode,root){root=root||$('#stage');const inGame=root!==$(
     (S.more?'<div class="ctl"><button class="btn gold" id="more2">➕ 再 看 '+MORE2.length+' 個 課本 的 兩 音節 字</button></div><div id="more2w"></div>':'')+'<div class="think" hidden></div><div class="cap"></div>'+(inGame?'':'<div class="ctl qzrow" hidden><button class="btn" data-prev="1">⬅ 上一段</button><button class="btn gold" data-qz="'+i+'">📝 隨堂 測驗（3 題）</button><button class="btn" data-next="1">下一段 ▶</button>'+(typeof STGM!=='undefined'&&stgOfSeg(i)>=0&&i===STGM[stgOfSeg(i)][STGM[stgOfSeg(i)].length-1]?'<button class="btn go stgb" data-stg="m'+stgOfSeg(i)+'">⚔️ 第 '+(stgOfSeg(i)+1)+' 關 試煉</button>':S.k==='chain'?'<button class="btn go stgb" data-stg="b'+Math.max(0,STB.findIndex(W=>W.some(w=>S.t.indexOf('：'+w)>0)))+'">⚔️ 課本 單字 試煉</button>':'')+'</div>');
   alignRows(root,S.al||'col');root.classList.toggle('hhs',!!S.hh);ALG=[root,S.al||'col'];if(S.ltr)setTimeout(()=>alignLtr(root),0);const cap=qs(root,'.cap'),rowsOf=()=>S.rows;if(S.cv)return cvPlay(i,mode,root,me,inGame);if(S.how)return howPlay(i,mode,root,me,inGame);if(S.more)qs(root,'#more2').onclick=()=>more2(root);
   const sum=(ri,r)=>{if(r.x)return;const C=countOf(r.s);qs(root,'[data-sum="'+ri+'"]').innerHTML=patTxt(r.s)+'：'+C.b+' 個 方框、<b>'+C.n+' 個 聲音</b>'+(C.v>1?'、'+C.v+' 個 紅框 ＝ '+C.v+' 個 音節':'')};
-  if(ALL){rowsOf().forEach((r,ri)=>{sum(ri,r);if(r.dim)qs(root,'.wrow[data-r="'+ri+'"]').style.opacity=.6});capShow(cap,S);scDone(i,root,inGame);return}
-  for(let ri=0;ri<S.rows.length;ri++){if(me!==TOK)return;const r=S.rows[ri],row=qs(root,'.wrow[data-r="'+ri+'"]'),bx=qsa(row,'.bx'),all=[];parse(r.s).forEach(B=>B.forEach(b=>all.push(b)));
+  if(ALL){rowsOf().forEach((r,ri)=>{sum(ri,r);if(r.dim)qs(root,'.wrow[data-r="'+ri+'"]').style.opacity=.6});if(S.pw)pcShow(S.pw,root,me,1);capShow(cap,S);scDone(i,root,inGame);return}
+  for(let ri=0;ri<S.rows.length;ri++){if(me!==TOK)return;const r=S.rows[ri],row=qs(root,'.wrow[data-r="'+ri+'"]'),bx=qsa(row,'.bx'),all=[];if(!inGame&&!FAST&&ri){try{row.closest('.rw').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}parse(r.s).forEach(B=>B.forEach(b=>all.push(b)));
     /* (1) 方框＋字母 一個 一個 出來（引導 思考：先 不 出 聲，學生 自己 先 唸）*/
     if(THINK){bx.forEach(e=>e.classList.remove('hid'));if(!await think(root,ri===0?'🤔 先 自己 唸唸 看：每 一個 字母 是 什麼 聲音？':'🤔 跟 上面 比，哪裡 不一樣？先 自己 唸 唸 看',me))return}
+    /* 2026-12-27 第一百五十次 老師訊息 100：只有一個聲音的那一行（he 的 h、she 的 sh、no 的 n、tall 的 t、where 的 wh）＝ 字母、音標、圓點一起出來，**只唸一次**（以前同一個聲音連唸 4 次）*/
+    if(r.au&&!r.s.startsWith('[')&&countOf(r.s).n===1){bx.forEach(e=>e.classList.remove('hid'));qsa(row,'.tl[data-t]').forEach(t=>t.classList.remove('hide'));await wait(350);if(me!==TOK)return;qsa(row,'.dt i').forEach(d=>d.classList.add('on'));await sayWhole(row,r.au,me);if(me!==TOK)return;sum(ri,r);if(r.dim)row.style.opacity=.6;await wait(700);continue}
     for(let bi=0;bi<bx.length;bi++){if(me!==TOK)return;const el=bx[bi],b=all[bi];el.classList.remove('hid');const cks=qsa(el,'.ck');
-      for(let ci=0;ci<b.ch.length;ci++){const c=b.ch[ci],a=c.au||auOf(c.t,b.coda);if(!a||c.sil){await wait(300);continue}cks[ci].classList.add('on');await sayW(a,me);cks[ci].classList.remove('on')}}
+      for(let ci=0;ci<b.ch.length;ci++){const c=b.ch[ci],a=c.au||auOf(c.t,b.coda);if(r.once){const tl=qs(cks[ci],'.tl[data-t]');if(tl)tl.classList.remove('hide');qsa(cks[ci],'.dt i').forEach(d=>d.classList.add('on'))}if(!a||c.sil){await wait(300);continue}cks[ci].classList.add('on');await sayW(a,me);cks[ci].classList.remove('on')}}
     /* (2) 合 起來 唸（〔1️⃣ 單字 唸 一次〕＝ 這裡 不 唸，最後 才 唸）*/
-    if(r.au&&!ONE){if(THINK&&!await think(root,'🤔 合 起來 怎麼 唸？',me))return;await sayWhole(row,r.au,me)}
+    if(r.au&&(!ONE||r.once)){if(THINK&&!await think(root,'🤔 合 起來 怎麼 唸？',me))return;await sayWhole(row,r.au,me)}
+    if(r.once){if(me!==TOK)return;sum(ri,r);await wait(500);continue}   /* not：每一步 n、o、t 各唸一次 ➜ 合起來 */
     /* (3) 字母 正下方 一個 一個 出現 音標＋唸，再 合 起來 */
     if(!r.s.startsWith('[')){for(let bi=0;bi<bx.length;bi++){const b=all[bi];const cks=qsa(bx[bi],'.ck');for(let ci=0;ci<b.ch.length;ci++){if(me!==TOK)return;const c=b.ch[ci],tl=qs(cks[ci],'.tl[data-t]');if(tl){tl.classList.remove('hide');tl.classList.add('on')}const a=auOf(c.t,b.coda);if(a&&!c.sil)await sayW(a,me);else await wait(300);if(tl)tl.classList.remove('on')}}
       if(r.au){await sayWhole(row,r.au,me)}}
@@ -167,7 +170,7 @@ async function scPlay(i,mode,root){root=root||$('#stage');const inGame=root!==$(
     if(THINK&&!await think(root,'🤔 數 一 數：有 幾 個 聲音？（不 發音 的 灰色 字母 不 算）',me))return;
     for(const d of row.querySelectorAll('.dt i')){if(me!==TOK)return;d.classList.add('on');await wait(260)}
     sum(ri,r);if(r.dim)row.style.opacity=.6;await wait(400)}
-  if(me!==TOK)return;if(THINK&&S.ask&&!await think(root,S.ask,me))return;capShow(cap,S);scDone(i,root,inGame)}
+  if(me!==TOK)return;if(THINK&&S.ask&&!await think(root,S.ask,me))return;if(S.pw&&!await pcShow(S.pw,root,me))return;capShow(cap,S);scDone(i,root,inGame)}
 /* 2026-11-18 第五十九次 老師 2-5、4-(4)(5)：唸 整個 字 ＝ 金色 框 框 起來＋每 個 字母 同時 稍微 放大、發光 */
 async function sayWhole(el,au,me){const w=el.classList&&el.classList.contains('wrow')?el:(el.querySelector('.wrow')||el),bx=qsa(w,'.bx');w.classList.add('gold');bx.forEach(e=>e.classList.add('say'));await sayW(au,me);bx.forEach(e=>e.classList.remove('say'));w.classList.remove('gold')}
 /* 第五十九次 老師 2-(2)：〔🔤 拼讀〕＝ 每 個 字母（聲音）一個 一個 唸＋發亮 ➜ 合 起來 唸 整個 字 */

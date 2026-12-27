@@ -12,8 +12,8 @@ function word(w, au, zh, ic, o) {
   o = o || {}; const g = Z.zy(w); if (!g) { err.push('lesson/_zy.js 沒有這個字：' + w); return null; } const S = [];
   g.forEach(x => { (S[x.s] = S[x.s] || []).push(x); });
   const syl = o.nos ? [null] : S.map((L, si) => { const vi = L.findIndex(x => x.k === 'v' || x.k === 'nm'); if (vi < 0) return null; const part = (A, k) => A.length ? Object.assign({ l: A.map(x => x.l).join(''), k, gr: A.map(x => [x.l, x.k === 'x' ? 1 : 0]) }, tiles(A)) : null;
-    const h = part(L.slice(0, vi), 'h'), c = part([L[vi]], 'c'), rest = L.slice(vi + 1), f = part(rest, 'f'); if (L[vi].k === 'nm') c.nm = 1;
-    if (h) h.au = need(SH_.h[h.l] || (err.push(w + ' 字首 ' + h.l), '')); c.au = need(o.vau && o.vau[si] || VS[c.i] || (err.push(w + ' 母音 ' + c.i), '')); if (f) f.au = need(SH_.f[f.l] || (err.push(w + ' 字尾 ' + f.l), '')); return { h, c, f, au: S.length > 1 ? need(o.sau ? o.sau[si] : 'sy_' + w + '_' + si) : null }; });
+    const h = part(L.slice(0, vi), 'h'), c = part([L[vi]], 'c'), rest = L.slice(vi + 1), f = part(rest, 'f'); if (f && f.k === 'f' && f.i === 'ŋ' && f.l === 'n') f.k_ng = 1;   /* angry 的 n ＝ ㄥ ŋ（老師 2026-12-27）*/ if (L[vi].k === 'nm') c.nm = 1;
+    if (h) h.au = need(SH_.h[h.l] || (err.push(w + ' 字首 ' + h.l), '')); c.au = need(o.vau && o.vau[si] || VS[c.i] || (err.push(w + ' 母音 ' + c.i), '')); if (f) f.au = need((f.l === 'n' && f.k_ng ? SH_.f.ng : SH_.f[f.l]) || (err.push(w + ' 字尾 ' + f.l), '')); return { h, c, f, au: S.length > 1 ? need(o.sau ? o.sau[si] : 'sy_' + w + '_' + si) : null }; });
   if (syl.some(x => !x)) { if (!o.nos) err.push(w + ' 有一個音節沒有母音字母'); return { w, au: need(au), zh, ic, syl: null, g: g.map(x => Object.assign({ l: x.l, x: x.k === 'x' ? 1 : 0, v: x.k === 'v' || x.k === 'nm' ? 1 : 0 }, tiles([x]))) }; }
   return { w, au: need(au), zh, ic, syl };
 }
