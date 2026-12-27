@@ -27,6 +27,7 @@
     dive: { n: 'DIVE IN!', z: '飛進畫裡', c: 'violet', w: '穿過光圈，<b>飛進畫裡</b>！', h: '<b>按住</b>，穿過光圈', k: 'cir' },
     star: { n: 'STAR MAP', z: '連成星座', c: 'steel', w: '把字連成<b>星座</b>！', h: '<b>按住</b>，帶著主角飛', k: 'fol' },
     roam: { n: 'RUN AROUND!', z: '四面八方自由跑', c: 'ice', w: '跑遍整個地方，<b>點亮 5 盞燈</b>！', h: '<b>按住拖</b>，就往那裡跑！', k: 'joy' },
+    lock: { n: 'LOCK ON!', z: '鎖定連射，打下戰艦', c: 'violet', w: '戰艦來了，<b>鎖定、發射</b>！', h: '<b>滑過去</b>鎖定，<b>放開</b>發射！', k: 'lk', e: 2.6 },
     guard: { n: 'SHIELD UP!', z: '舉盾擋下巨人的拳頭', c: 'gold', w: '巨人打過來了，<b>舉起神盾</b>！', h: '<b>點一下</b>，舉起神盾！', k: 'sh', no: 'titan' },
     eat: { n: 'GOLDEN DRAGON', z: '變成黃金光龍', c: 'fire', w: '變成<b>黃金光龍</b>！', h: '<b>按住</b>，帶著光龍飛', k: 'fol', no: 'dragon' }
   };
@@ -69,6 +70,10 @@
       else if (k === 'maze') { L = por ? [[.30, .45], [.72, .52], [.45, .74], [.70, .36]] : [[.36, .42], [.66, .50], [.44, .76], [.62, .36]]; if (q.n < L.length) { if (!q.st && q.t > .15 + q.n * 1.4) { q.st = 1; q.x = L[q.n][0] * w; q.y = L[q.n][1] * h; q.go(.4); } if (q.st && q.t > .62 + q.n * 1.4) { q.st = 0; q.n++; q.tap(); } } }
       else if (k === 'joy') { /* 四面八方自由跑：左下角按住，往最近的燈那邊拖 */
         if (q.t < .45 || !z.near8) return; if (!q.dn) { q.dn = 1; q.ev('d'); if (q.h) q.h.dn(1); q.px = q.x; q.py = q.y; } c = z.near8(); if (!c) return; s = z.w.at(c.x, c.z); tx = Math.atan2(s[0] - X1, -s[1]); ty = Math.min(w, h) * .085; s = 1 - Math.exp(-dt * 7); q.x += (q.px + Math.sin(tx) * ty - q.x) * s; q.y += (q.py - Math.cos(tx) * ty - q.y) * s; q.ev('m');
+      } else if (k === 'lk') { /* 鎖定連射：按住，一台一台滑過去，全部鎖定以後放開 */
+        if (!z.live) return; L = z.live().filter(function (o) { return !o.lk; }).map(function (o) { var a = g.e.scr(V(o.x, o.y, o.z), 0); return [a.x, a.y]; }); c = function (a) { return Math.hypot(a[0] - q.x, a[1] - q.y); };
+        if (!q.dn) { if (z.wt > 1.25 && z.wt < 3 && L.length > 3) { s = L.sort(function (a, b) { return a[0] - b[0]; })[0]; q.x = Math.max(20, s[0] - w * .06); q.y = s[1] + h * .05; q.dn = 1; q.nx = .16; q.ev('d'); q.go(.12); if (q.h) q.h.dn(1); } return; }
+        if (L.length) { s = L.sort(function (a, b) { return c(a) - c(b); })[0]; tx = c(s) || 1; ty = Math.min(tx, dt * Math.max(w, h) * .95); q.x += (s[0] - q.x) / tx * ty; q.y += (s[1] - q.y) / tx * ty; q.nx = .16; q.ev('m'); } else if ((q.nx -= dt) < 0) { q.dn = 0; q.ev('u'); if (q.h) q.h.dn(0); }
       } else if (k !== 'hunt') {
         if (k === 'lr') { c = (z.rk && z.rk.L || []).filter(function (r) { return !r.wq && r.z < -3; }).sort(function (a, b) { return b.z - a.z; })[0]; tx = c ? clamp(c.x, -2.4, 2.4) : Math.sin(q.t * 2) * 1.8; ty = -.4; }
         else if (k === 'cir') { tx = Math.cos(q.t * 2.1 - 1.6) * 2.6; ty = .9 + Math.sin(q.t * 2.1 - 1.6) * 1.5; }
@@ -77,7 +82,7 @@
       }
     },
     /* 手指現在放在螢幕的哪裡 */
-    sz: function (k) { var q = this, g = q.g, z = g.sky, s, por = g.e.W < g.e.H; if (k === 'hop' || k === 'beat' || k === 'sh') { q.x = g.e.W * (por ? .66 : .72); q.y = g.e.H * (por ? .60 : .58); return; } if (k === 'maze') return; if (k === 'joy') { if (!q.dn) { q.x = g.e.W * (por ? .26 : .22); q.y = g.e.H * (por ? .74 : .70); } return; } s = g.e.scr(W.bend(V(z.bx + q.ox, Y1 + q.oy, 0)), 0); q.x = clamp(s.x, 12, g.e.W - 12); q.y = clamp(s.y, 12, g.e.H - 12); }
+    sz: function (k) { var q = this, g = q.g, z = g.sky, s, por = g.e.W < g.e.H; if (k === 'lk') { if (!q.dn) { q.x = g.e.W * .30; q.y = g.e.H * .56; } return; } if (k === 'hop' || k === 'beat' || k === 'sh') { q.x = g.e.W * (por ? .66 : .72); q.y = g.e.H * (por ? .60 : .58); return; } if (k === 'maze') return; if (k === 'joy') { if (!q.dn) { q.x = g.e.W * (por ? .26 : .22); q.y = g.e.H * (por ? .74 : .70); } return; } s = g.e.scr(W.bend(V(z.bx + q.ox, Y1 + q.oy, 0)), 0); q.x = clamp(s.x, 12, g.e.W - 12); q.y = clamp(s.y, 12, g.e.H - 12); }
   };
 
   /* ===== 進到這種玩法（封面、示範用：不坐交通工具，用翅膀）===== */
@@ -111,7 +116,8 @@
     var pb = R.querySelector('[data-k="p"]'), sb = R.querySelector('[data-k="s"]'), pz = function (v) { g.hold = v ? 1 : 0; g.last = 0; pb.innerHTML = v ? I.go + '繼續' : I.pz + '暫停'; pb.classList.toggle('on', !!v); W.pause(v ? 1 : 0); };
     pz(0); pb.onclick = function () { pz(!g.hold); }; sb.onclick = function () { g.rate = g.rate === .6 ? 1 : .6; sb.classList.toggle('on', g.rate === .6); }; R.querySelector('[data-k="r"]').onclick = function () { pz(0); go(); }; if (skip) R.querySelector('.kp').onclick = function () { pz(0); out(); };
     r = new W.Hand(R, 'r', g);
-    function cap(n, h) { cp.innerHTML = '<span class="n">' + n + '</span><span>' + h + '</span>'; cp.classList.remove('in'); void cp.offsetWidth; cp.classList.add('in'); R.n = n; }
+    function cap(n, h) { var bx = cp.parentNode, f, i; cp.style.fontSize = ''; cp.innerHTML = '<span class="n">' + n + '</span><span>' + h + '</span>'; for (i = 0; i < 6 && wide(bx); i++) { f = parseFloat(getComputedStyle(cp).fontSize); cp.style.fontSize = (f * .93).toFixed(1) + 'px'; } cp.classList.remove('in'); void cp.offsetWidth; cp.classList.add('in'); R.n = n; }
+    function wide(bx) { var a = bx.getBoundingClientRect(), b = bx.firstChild.getBoundingClientRect(), c = bx.lastChild.lastChild.getBoundingClientRect(); return b.left < a.left - 1 || c.right > a.right + 1; }   /* 這一排放不下 */
     function mid(d, fy) { var b = d.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height * fy]; }
     function go() {
       if (S) { S.parentNode.removeChild(S); S = null; } W.hush(); W.mute = 0; q.att = 0; q.dm = 1; fin = 0; st = 0; t = 0; wd = null; s0 = null; g.ui.classList.remove('o1c'); R.classList.remove('nd'); g.demoQ = hunt ? null : Q; r.a = 0; r.f = null; r.hold = 0; r.sz = .55; r.d.style.opacity = r.r.style.opacity = 0; q.au = new Auto(g, O.k, r); into(g); cap(1, O.w); g.onTick = tick;
@@ -125,7 +131,7 @@
         if (s0.done) { st = 4; t = 0; r.off(); return; }
         if (!wd && g.p.st === 'play') { wd = g.words.filter(function (x) { return x.on === 1 && g.good(x); })[0]; if (!wd) return; w = wd; c = Math.min(16, g.e.H * .02); r.go(function () { if (w.win) { var a = g.e.scr(W.bend(V(w.win.x, w.win.y, -.3)), 0); return [a.x, a.y]; } return [w.sx, w.sy + c]; }, .5); wt = t; }
         if (wd && t > wt + .62) { r.tap(); g.tap(wd); wd = null; wt = t; }
-      } else if (st === 4) { if (s0.o1 && t > .5) end(); }
+      } else if (st === 4) { if (s0.o1 && t > .5 && (pt = pt > 9 ? pt + dt : 10) > 10 + (O.e || 0)) end(); }   /* O.e ＝ 排好以後多看幾秒 */
     }
     function end() {
       fin = 1; LS('o_' + q.m, '1'); R.classList.add('nd'); R.n = 0; W.mute = 1; g.ui.classList.add('o1c'); q.au = null; S = el(g.ui, 'w1m hwe o1e', '<h2>換你了！</h2><div class="rl"><div>' + I.ok + '<span><b>正確 ＋ 快</b> ＝ ' + BO + ' 多，滿 100 <b>放大招</b></span></div><div>' + I.no + '<span>點錯 ＝ 掉進<b>地宮</b>，再排一次</span></div><div><i class="mo">' + MON + '</i><span>過 ' + q.nr + ' 關 ➜ <b>打大怪獸</b></span></div></div><button class="go">▶ 開始</button><button class="pk">再看一次</button>');

@@ -129,9 +129,9 @@
 
   /* 字：左右兩邊各一排，中間留給巨人和主角；右邊那一排從牠的名字和血條的下面開始（hh ＝ 字的一半高＋空一點）*/
   function cols(g, n, hh) {
-    var H = g.e.H, por = g.e.W < H, nl = Math.floor(n / 2), nr = n - nl, d = g.H.bb, tp = d ? (d.offsetTop + d.offsetHeight + hh) / H : 0, R = [], i;
+    var H = g.e.H, por = g.e.W < H, nl = Math.floor(n / 2), nr = n - nl, d = g.H.bb, tp = d ? (d.offsetTop + d.offsetHeight + hh + 12) / H : 0, R = [], i;
     var col = function (m, x, a, b) { for (i = 0; i < m; i++) R.push([x + (i % 2 ? .012 : -.008), m > 1 ? lerp(a, b, i / (m - 1)) : (a + b) / 2]); };
-    if (por) { col(nl, .165, .40, .90); col(nr, .835, Math.max(.36, tp), .90); } else { col(nl, .125, nl > 3 ? .43 : .50, .89); col(nr, .875, Math.max(nr > 4 ? .30 : .36, tp), .89); } return R;
+    if (por) { col(nl, .165, .40, .90); col(nr, .835, Math.max(.36, tp), .90); } else { i = nl > 3 ? .43 : .50; var hb = ((g.hudB || 0) + hh + 12) / H; if (hb > i && (.89 - hb) * H > (nl - 1) * (2 * hh - 12)) i = hb; /* 左邊那一排從血、時間、翅膀名字的下面開始；放不下 ➜ relay 把第一個字移到右邊 */ col(nl, .125, i, .89); col(nr, .875, Math.max(nr > 4 ? .30 : .36, tp), .89); } return R;
   }
   var SP0 = P.spread; P.spread = function (s, L) {
     if (!s.gd) return SP0.call(this, s, L); var g = this, R = cols(g, L.length, 44); N.camUp(g); s.gx = L.map(function (w, i) { return i; }).sort(function () { return Math.random() - .5; }); s.sp = R; return s.gx.map(function (k) { return g.toW(R[k][0] * g.e.W, R[k][1] * g.e.H); });
@@ -139,9 +139,10 @@
   /* 名字和血條出來以後、平板轉方向以後：字照真的大小再排一次 */
   function relay(g, s, bob) {   /* bob ＝ 字會上下飄多少（像素）*/
     var L = g.words.filter(function (q) { return q.gk !== undefined && q.on; }), h = 0, R; if (!L.length || !s || !s.gx) return; L.forEach(function (q) { h = Math.max(h, q.el.offsetHeight); }); R = s.sp = cols(g, s.gx.length, h / 2 + 10 + bob);
-    L.forEach(function (q) { var k = R[s.gx[q.gk]], o = g.toW(k[0] * g.e.W, k[1] * g.e.H); q.x = q.hx = o[0]; q.y = q.hy = o[1]; q.ox = q.oy = q.hz = q.wd = 0; });
+    L.forEach(function (q) { var k = R[s.gx[q.gk]], w = q.el.offsetWidth / 2, o; if (k[0] < .5 && k[1] * g.e.H - h / 2 - bob < (g.hudB || 0) + 2 && k[0] * g.e.W - w < (g.hudR || 0) + 4) k[0] = ((g.hudR || 0) + w + 14) / g.e.W; o = g.toW(k[0] * g.e.W, k[1] * g.e.H); q.x = q.hx = o[0]; q.y = q.hy = o[1]; q.ox = q.oy = q.hz = q.wd = 0; });
   }
 
+  W.GD = { cols: cols, relay: relay, tag: tag };   /* lock.js 也用 */
   var KS = ['R', 'L', 'E', 'F'];
   M.guard = {
     n: '舉盾擋拳頭', foot: 1, back: 1, nd: 1, tapAt: function (g, z) { if (z.tap) z.tap(); },
@@ -157,7 +158,7 @@
       /* 平板轉方向：鏡頭和字馬上照新的方向排好 */
       function turn() { c1(); if (z.ph !== 'q' || !z.s || z.s.done) return; for (var k in C1) CM[k] = C1[k]; lay(); }
       /* 照鏡頭最後停的地方排字（鏡頭可能還在走）*/
-      function lay() { var o = {}, k, eye = function () { g.cam.fn(0); N.camUp(g); }; for (k in C1) { o[k] = CM[k]; CM[k] = C1[k]; } eye(); if (g.bbFit) g.bbFit(); relay(g, z.s, .17 * e.H / (2 * C1.z * Math.tan(C1.f * PI / 360))); for (k in o) CM[k] = o[k]; eye(); }
+      function lay() { g.hudNow(); var o = {}, k, kk = z.kf, eye = function () { g.cam.fn(0); N.camUp(g); }; z.kf = 0;   /* 照鏡頭停好的樣子算 */ for (k in C1) { o[k] = CM[k]; CM[k] = C1[k]; } eye(); if (g.bbFit) g.bbFit(); relay(g, z.s, .17 * e.H / (2 * C1.z * Math.tan(C1.f * PI / 360))); for (k in o) CM[k] = o[k]; z.kf = kk; eye(); }
       var SP = function () { return v1.set(p.x, Y0 + 1.30, -.95); };
 
       /* 下一招：右拳、左拳、眼睛的光、丟石頭、雙拳；不會連續兩次一樣；最後一個字一定是雙拳 */
