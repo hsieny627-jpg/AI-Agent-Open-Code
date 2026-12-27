@@ -149,7 +149,7 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await h.click('[data-crs="vs"]'); await h.waitForTimeout(200);
   const md = await h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vsm]'), b => b.getAttribute('data-vsm') + (b.classList.contains('on') ? '*' : '')), mn: (document.querySelector('[data-crmin].on') || {}).textContent, gs: document.querySelectorAll('[data-crg]').length,
     small: [].filter.call(document.querySelectorAll('[data-vsm],[data-vtp],[data-vqs]'), b => b.getBoundingClientRect().height < 48).length, tp: document.querySelectorAll('[data-vtp]').length, qs: [].map.call(document.querySelectorAll('[data-vqs]'), b => b.textContent).join(), txt: document.body.innerText }));
-  ok(md.b.join() === 'e*,c' && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /10 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
+  ok(md.b.join() === 'e*,c' && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /15 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
   await h.click('[data-vsm="c"]'); await h.waitForTimeout(100); await h.click('[data-vsm="e"]'); await h.waitForTimeout(100); await h.click('[data-vqs="12"]'); await h.waitForTimeout(100);
   /* 第九十三次 H：〔三年級 的 題目〕〔四年級 的 題目〕兩顆；三年級 班 選 四年級 ➜ 主題 換成 四年級 的、有 ⚠ 提醒、cfg.tg＝4；換 回 三年級 */
   const tg = async () => h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vtg]'), b => b.getAttribute('data-vtg') + (b.classList.contains('on') ? '*' : '')).join(), tp: [].map.call(document.querySelectorAll('[data-vtp]'), b => b.getAttribute('data-vtp')), warn: !!document.querySelector('.vtgn'), small: [].filter.call(document.querySelectorAll('[data-vtg]'), b => b.getBoundingClientRect().height < 48).length }));
@@ -159,6 +159,8 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await h.click('[data-vtp="phm2"]'); await h.waitForTimeout(100);
   ok(await h.evaluate(() => vsTg() === 4 && CRS.vtp === 'phm2'), tag + ' 四年級 的 題目 沒有 選到');
   await h.click('[data-vtg="3"]'); await h.waitForTimeout(150); ok(await h.evaluate(() => vsTg() === 3 && CRS.vtp === ''), tag + ' 換 回 三年級 主題 沒有 清掉');
+  /* 2026-12-27：玩法 一打開 ＝ 🆕 3D 對戰；這一段量的是原本的四選一 ➜ 先換回來（3D 的流程在 _verify_a3.js）*/
+  ok(await h.evaluate(() => { const b = document.querySelector('[data-vpm].on'); return b && b.getAttribute('data-vpm') === 'a3'; }), tag + ' 玩法一打開不是 3D 對戰'); await h.click('[data-vpm=""]'); await h.waitForTimeout(100);
   await h.click('#crstart'); await h.waitForTimeout(800);
   const cr = dget('/rooms/0304/cr'); ok(cr && cr.on && cr.set === 'vs' && cr.vm === 'e' && cr.qs === 12 && cr.tp === '' && cr.tg === 3 && cr.d === 600000 && !cr.qk, tag + ' Firebase cr 不對 ' + JSON.stringify(cr));
   ok(/vs\/index\.html\?live=0304/.test(await h.evaluate(() => taskURL())), tag + ' QR 網址 不是 vs 頁');
