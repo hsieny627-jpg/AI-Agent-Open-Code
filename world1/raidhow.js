@@ -34,7 +34,7 @@
   /* ⑥ 分數：自己打 ＋100、兩個人一起打 兩個人都 ＋150、幫同學 ＋150；被幫的人要排好自己的句子，才 ＋150（老師 12/27 訊息 101）*/
   function score(me, k) {
     k.cap(k.n, '幫別人 ＝ <b>兩個人都加分！</b>'); k.sc.className = 'rusc r7'; var PT = W.RaidCore.PT, T = [['自己打倒', [5], PT.solo], ['兩個人一起打倒', [5, 12], PT.pair], ['幫同學打倒', [5, 12], PT.help]];
-    k.sc.innerHTML = T.map(function (q, i) { return '<div class="cd"><div class="im" style="background-image:url(' + k.root + 'rk/n_rd_' + (i + 1) + '.webp)"></div><div><p>' + q[0] + '</p><div class="pt">' + q[1].map(function (n) { return '<div><i class="rdn">' + n + '</i>' + (i === 2 ? '<em>' + (n === 5 ? '幫忙的人' : '排好自己的句子') + '</em>' : '') + '<b>＋' + q[2] + '</b></div>'; }).join('') + '</div></div></div>'; }).join('');
+    k.sc.innerHTML = T.map(function (q, i) { return '<div class="cd"><div class="im" style="background-image:url(' + k.root + 'rk/n_rd_' + (i + 1) + '.webp)"></div><div><p>' + q[0] + '</p><div class="pt">' + q[1].map(function (n) { return '<div><i class="rdn">' + n + '</i>' + (i === 2 ? '<em>' + (n === 5 ? '幫忙的人' : '自己也排好') + '</em>' : '') + '<b>＋' + q[2] + '</b></div>'; }).join('') + '</div></div></div>'; }).join('');
     var C = k.sc.querySelectorAll('.cd'), on = -1, P = [[.3, 0, 0], [1.1, 0, 1], [2.3, 1, 0], [3.2, 1, 1], [4.8, 2, 0], [5.7, 2, 1], [7.0, 1, 2], [7.0, 2, 2]];
     return function (t) { while (on < P.length - 1 && t >= P[on + 1][0]) { var q = P[++on]; if (!q[2]) { C[q[1]].classList.add('on'); if (q[1] === 2) k.cap(k.n, '被幫的人<b>自己排好</b>才加分！'); } else if (q[2] === 1) [].forEach.call(C[q[1]].querySelectorAll('.pt b'), function (b) { b.classList.add('on'); }); else C[q[1]].classList.add('gl'); } return t > 9.4; };
   }
