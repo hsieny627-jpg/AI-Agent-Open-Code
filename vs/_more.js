@@ -219,13 +219,15 @@ function phonL() { const PH = require('../phonics/_ph.js'), W = require('../phon
       why: w + ' 的 ' + nm + ' ＝ ' + ans, i: l3.length }));
     /* 看字 選 音標（雙語 注音 方塊＋下面 小 的 KK）*/
     const sym = (k, end) => { const kk = k === 'c' ? 'c_hard' : k === 'g' ? 'g_hard' : k; return (end && PH.CONS[kk + '_end']) || PH.CONS[kk] || PH.VOW[k]; };
-    const zyH = (i, v, e) => '<span class="vzy">' + [sym(i), PH.VOW[v], sym(e, 1)].map((o, j) => [].concat(o.zh).map((z, n) => '<span class="' + (j === 1 ? 'zv' : 'zc') + '"><b>' + z + (n === 0 && o.sup && o.sup !== '〃' ? '<sup>' + o.sup + '</sup>' : '') + '</b><small>' + [].concat(o.kk)[n] + '</small></span>').join('')).join('') + '</span>';
+    /* 2026-12-27：r ＝ ㄖㄨ 是一個聲音（一塊、下面一個 r）；以前拆成兩塊，第二塊下面多寫了「undefined」。說明的注音：小的先唸（cat ＝ ㄎ ㄝㄚ ㄊ、pig ＝ ㄆ 一ㄜ ㄍ），以前漏掉小的 */
+    const cell = o => Array.isArray(o.zh) && !Array.isArray(o.kk) ? [o.zh.join('')] : [].concat(o.zh), zT = o => (o.sup && !/[〃~]/.test([].concat(o.sup).join('')) ? o.sup : '') + [].concat(o.zh).join('') + (o.sup === '~' ? '~' : '');
+    const zyH = (i, v, e) => '<span class="vzy">' + [sym(i), PH.VOW[v], sym(e, 1)].map((o, j) => cell(o).map((z, n) => '<span class="' + (j === 1 ? 'zv' : 'zc') + '"><b>' + z + (n === 0 && o.sup && o.sup !== '〃' ? '<sup>' + o.sup + '</sup>' : '') + '</b><small>' + [].concat(o.kk)[n] + '</small></span>').join('')).join('') + '</span>';
     const zk = (i, v, e) => [sym(i), PH.VOW[v], sym(e, 1)].map(o => [].concat(o.zh).join('') + (o.sup || '') + [].concat(o.kk).join('')).join('|');
     const alts = [], seenZ = new Set([zk(p.i, p.v, p.e)]);
     [['v', 'eiou'], ['i', CF[p.i] || ''], ['e', CF[p.e] || ''], ['v', 'aeiou']].forEach(([ps, L]) => L.split('').forEach(x => { if (alts.length >= 3) return; const q = Object.assign({}, p, { [ps]: x });
       if (!sym(q.i) || !PH.VOW[q.v] || !sym(q.e, 1) || (SAME[p[ps]] || '').indexOf(x) >= 0) return; const k = zk(q.i, q.v, q.e); if (seenZ.has(k)) return; seenZ.add(k); alts.push(q); }));
     if (alts.length === 3 && sym(p.i) && sym(p.e, 1)) zp.push(mk({ t: '<div class="vask">👀 看 字 ➜ 選 對 的 音標</div><div class="vword">' + esc(p.i) + '<i>' + p.v + '</i>' + esc(p.e) + '</div>', o: [p].concat(alts).map(q => zyH(q.i, q.v, q.e)), ot: [p].concat(alts).map(q => q.i + q.v + q.e), pk: 'zy',
-      gl: G, az: w + '（' + zh + '）：' + [sym(p.i), PH.VOW[p.v], sym(p.e, 1)].map(o => [].concat(o.zh).join('')).join(' '), ae: w, why: '看 母音 ' + p.v + ' 和 頭、尾 的 字母', i: zp.length })); });
+      gl: G, az: w + '（' + zh + '）：' + [sym(p.i), PH.VOW[p.v], sym(p.e, 1)].map(zT).join(' '), ae: w, why: '看 母音 ' + p.v + ' 和 頭、尾 的 字母', i: zp.length })); });
   /* 課本 的 字：聽 ➜ 選 字（錯 的 ＝ 課本 裡 長得 像 的 字）*/
   const BWL = []; BK.topics.forEach(t => t.ls.forEach(l => l.w.forEach(w => { if (BWL.indexOf(w) < 0) BWL.push(w); })));
   const near = (a, b) => { let n = 0; for (let k = 0; k < Math.max(a.length, b.length); k++) if (a[k] !== b[k]) n++; return n + Math.abs(a.length - b.length); };
