@@ -31,7 +31,7 @@ function waAgg(v, t0) { var S = {}, ids = Object.keys(v || {});
   return Object.keys(S).map(function (k) { return S[k]; }).filter(function (s) { return s.w > 0; })
     .sort(function (a, b) { return b.w - a.w || b.w / b.n - a.w / a.n || (a.k < b.k ? -1 : 1) || a.qi - b.qi; }); }
 /* 圖 的 選項（四年級 第三、四課：r_bath_I ＝ 我 在 浴室）➜ 看得懂 的 字 */
-var WAPIC = { bath: '🛁 浴室', kit: '🍳 廚房', bed: '🛏️ 臥室', din: '🍽️ 餐廳', liv: '🛋️ 客廳' }, WAWHO = { I: '我', B: '他', G: '她', mom: '媽媽', dad: '爸爸', gma: '奶奶', gpa: '爺爺' };
+var WAPIC = { bath: '🛁 浴室', kit: '🍳 廚房', bed: '🛏️ 臥室', din: '🍽️ 飯廳', liv: '🛋️ 客廳' }, WAWHO = { I: '我', B: '他', G: '她', mom: '媽媽', dad: '爸爸', gma: '奶奶', gpa: '爺爺' };
 function waO(t) { t = String(t == null ? '' : t); var m = /^r_([a-z]+)_([A-Za-z]+)$/.exec(t); if (m && WAPIC[m[1]]) return WAPIC[m[1]] + '（' + (WAWHO[m[2]] || m[2]) + '）';
   m = /^r_([a-z]+)$/.exec(t); if (m && WAPIC[m[1]]) return WAPIC[m[1]]; return t; }
 function waLsn(q) { return !!(q.al || (q.au && /🎧|聽/.test(String(q.q || '')))); }
