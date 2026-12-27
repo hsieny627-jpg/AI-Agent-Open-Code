@@ -512,6 +512,8 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
     [3, 4].forEach(g => { Object.keys(P.STG).sort().forEach(k => add(g, SM, k, P.STG[k][0], P.STG[k][1], k === 'phm1' ? AZCSS : '')); Object.keys(P.G44).forEach(k => add(g, S44, k, P.G44[k].nm, P.G44[k].qs, AZCSS)); });
     /* 換掉 的 關：只 留 題庫 */ [3, 4].forEach(g => Object.keys(P.G44OLD).forEach(k => { const o = P.G44OLD[k], nm = '⚔️ 左右 對戰｜' + o.nm; LB['g' + g + 'gm_vs-' + k] = Object.assign({ name: nm, qs: o.qs.map(q => bankQ(q, nm)) }, o.qs.some((q, j) => q.i !== j) ? { ix: o.qs.map(q => q.i) } : {}); })); }
   { const Q = goTopics(), SG = '🎮 拼字遊戲：從 CVC 到課本單字'; [3, 4].forEach(g => { add(g, SG, 'phgob', '短的字：找母音、子音和母音怎麼排、注音換英文', Q.b, GOCSS); add(g, SG, 'phgoa', '長的字：切成 2 塊、拍手拍幾下、聽長的字', Q.a, GOCSS); add(g, SG, 'phgo' + g, '🏁 ' + (g === 3 ? '三' : '四') + '年級課本單字', Q[g], GOCSS); }); }
+  /* 2026-12-28 第一百五十次：🏁 母音家族 5 個 25 題 次第闖關（老師訊息 113、115、116）*/
+  { const H4C = require('./_h4.js')({ mk, esc, ERR, ROOT })[0].css; require('./_v8.js')({ mk, esc, ERR, ROOT, css: H4C }).forEach(t => [3, 4].forEach(g => T[g].push(Object.assign({ sec: '🏁 母音家族 25 題 次第闖關（照順序：①➜②➜③➜④➜⑤）' }, t)))); }
   /* 2026-12-25 第一百五十次：🎰 拼音拉霸機 17 站（老師 (10)A：25 題闖關要能套用在左右對戰）*/
   { const S4H = '🎰 拼音拉霸機（照順序：e ➜ o ➜ a ➜ i ➜ u ➜ 課本單字）'; require('./_h4.js')({ mk, esc, ERR, ROOT }).forEach(t => [3, 4].forEach(g => { if (t.g && t.g !== g) return; T[g].push({ k: t.k, nm: t.nm, sec: S4H, qs: t.qs, css: t.css, seq: t.seq, sq5: 1, max: 25, ls: 1 }); })); }
   /* 2026-12-25 第一百五十次：✍️ 期末句型（看中文 ➜ 英文句子）*/
@@ -521,7 +523,7 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   [3, 4].forEach(g => { add(g, SP, 'phl1', '🎧 聽 ➜ 選 對 的 字（CVC）', pl.l1); add(g, SP, 'phl3', '🎧 聽 ➜ 選 字首／字中／字尾 字母', pl.l3); add(g, SP, 'phbk', '🎧 聽 ➜ 選 課本 單字', pl.bk); add(g, SP, 'phzy', '👀 看 字 ➜ 選 音標', pl.zp, ZYCSS); });
   [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2|ph|hw|se$)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
   /* 新 主題：老師看板 題庫（只 可以 接 在 後面：題目 順序 ＝ 資料 順序）*/
-  [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd|l3[a-z]\d?|r2[a-z]|hw[a-z]|se)$/.test(tp.k)) return; if (!/^(l3|phh4|se$)/.test(tp.k)) { tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; } { const QA = tp.qs.concat(tp.qs.offq || []); LB['g' + g + 'gm_vs-' + tp.k] = Object.assign({ name: '⚔️ 左右 對戰｜' + tp.nm, qs: QA.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }, QA.some((q, j) => q.i !== j) ? { ix: QA.map(q => q.i) } : {}); } }));   /* 2026-12-25 第一百五十次：ix ＝ 這一題的「第幾題」（成績記的是 q.i，不是清單位置）。以前沒有 ix ➜ 72 個主題在老師看板、全班錯題分析寫成別的題目 */
+  [3, 4].forEach(g => T[g].forEach(tp => { if (!/^(ph[a-z0-9]+|lis|dg|rd|l3[a-z]\d?|r2[a-z]|hw[a-z]|se)$/.test(tp.k)) return; if (!/^(l3|phh4|phv8|se$)/.test(tp.k)) { tp.ls = tp.qs.some(q => q.ls) ? 1 : 0; if (tp.ls) tp.max = 10; } { const QA = tp.qs.concat(tp.qs.offq || []); LB['g' + g + 'gm_vs-' + tp.k] = Object.assign({ name: '⚔️ 左右 對戰｜' + tp.nm, qs: QA.map(q => bankQ(q, '⚔️ 左右 對戰｜' + tp.nm)) }, QA.some((q, j) => q.i !== j) ? { ix: QA.map(q => q.i) } : {}); } }));   /* 2026-12-25 第一百五十次：ix ＝ 這一題的「第幾題」（成績記的是 q.i，不是清單位置）。以前沒有 ix ➜ 72 個主題在老師看板、全班錯題分析寫成別的題目 */
   /* 聽力 主題 放 最 前面 */
   [3, 4].forEach(g => { const L = T[g].filter(tp => tp.k === 'lis'); T[g] = L.concat(T[g].filter(tp => tp.k !== 'lis')); });
   /* 檢查：選項 2～4 個 不一樣、每 一行 都 有 語音、每 一個 字 都 有 中文 */

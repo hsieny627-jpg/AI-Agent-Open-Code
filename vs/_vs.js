@@ -58,6 +58,8 @@ var VS = (function () {
     var P = S.side.map(function (sd, k) { return sd && sd.pend.filter(function (p) { return S.r - p.r >= 2; })[0]; });
     var p = P[0] || P[1]; if (p) return p.f;
     /* 2026-12-25 第一百五十次（🎰 拼音拉霸機）：五關由易到難，一回 10／15／20／25 題 ＝ 每一關 2／3／4／5 題 */
+    /* 2026-12-28（🏁 母音 25 題 次第闖關）：照順序、由易到難；一回 10／15／20／25 題都從第一個家族走到最後的複習；一格有好幾種 ＝ 隨機一種 */
+    if (TOPIC && TOPIC.sqp) { var gl0 = (live() ? goal() : lim()) || 10, sq0 = TOPIC.seq[Math.min(TOPIC.seq.length - 1, Math.floor(((S.r - 1) % gl0) * TOPIC.seq.length / gl0))]; return typeof sq0 === 'string' ? sq0 : sq0[Math.floor(Math.random() * sq0.length)]; }
     if (TOPIC && TOPIC.sq5) return TOPIC.seq[Math.floor((S.r - 1) / Math.max(1, Math.round((live() ? goal() : lim() || 10) / TOPIC.seq.length))) % TOPIC.seq.length];
     if (TOPIC && TOPIC.seq) return TOPIC.seq[(S.r - 1) % TOPIC.seq.length];   /* 第七十八次：照 學習 順序（g3l3）*/
     if (!S.bag.length) { S.bag = TOPIC && TOPIC.bag ? spread(TOPIC.bag.filter(function (x) { return S.F[x]; })) : shuf(Object.keys(S.F)); if (S.bag[0] === S.lastF && S.bag.length > 1) S.bag.push(S.bag.shift()); }
@@ -440,7 +442,7 @@ var VS = (function () {
   function intro(vm, done) {
     var L = [['👈👉', '左半邊 ＝ 坐 <b>左邊</b> 的 人；右半邊 ＝ 坐 <b>右邊</b> 的 人'],
       vm === 'e' ? ['🎯', '兩邊 的 題目 <b>不一樣</b>' + (TOPIC ? '、正確 答案 也 不一樣' : '（只 換 一個 字）') + ' ➜ 偷看 沒有 用'] : ['🔒', '同 一題、選項 位置 不一樣；按了 只 顯示 🔒，兩個 人 都 答完 才 公布'],
-      ['⏱', '一題 <b>' + Math.round(T / 1000) + ' 秒</b>' + (TOPIC && TOPIC.mix ? '（讀短文、看表格比較久）' : '') + (TOPIC ? '・主題：' + TOPIC.nm : '')],
+      ['⏱', '一題 <b>' + Math.round(T / 1000) + ' 秒</b>' + (TOPIC && TOPIC.mix && !TOPIC.sqp ? '（讀短文、看表格比較久）' : '') + (TOPIC ? '・主題：' + TOPIC.nm : '')],
       ['🏆', '💯 正確率 ＋ ⚡ 答對 又 快 分數 高（答錯 0 分）'],
       ['🔁', '答錯 的 句型 等一下 換 一個 字 再 考 ➜ 答對 ＝ ✨ 學會 了'],
       S && S.max ? ['🔟', S.side.filter(Boolean).map(function (sd) { var n = sd.redo.length; return esc(seat(sd.id)) + '：第 <b>' + sd.rn + '</b> 次' + (sd.rn >= 2 ? (n ? ' ➜ 前 <b>' + n + '</b> 題 ＝ 上次 錯 的 類似 題' : ' ➜ 上次 全對，都 是 新 題') : ''); }).join('<br>') + '<br>這 一場 目標 <b>' + goal() + ' 題</b>'] : null,
@@ -473,7 +475,7 @@ var VS = (function () {
       loadTopic(v.tp || '', function () { login(function (A, B) { begin(TOPIC && TOPIC.ls ? 'c' : CRP.vm, A, B); }); }); } }   /* 第七十次：聽力 ＝ 兩邊 同 一句（🔒 同 一題、位置 不同）*/
   /* 主題 題目：vs/t/年級_主題.js ➜ VST(資料)；載入 失敗 ＝ 用 專用 題 */
   function loadTopic(tp, cb) { TOPIC = null; if (!tp) { cb(); return; } var done = false, fin = function () { if (done) return; done = true; cb(); };
-    window.VST = function (d) { if (window.VSZH) VSZH.X = d.zx || null; TOPIC = { k: d.k, nm: d.nm, seq: d.seq || 0, sq5: d.sq5 || 0, bag: d.bag, mix: d.mix, zx: d.zx, B: d.qs.map(function (q) { return { f: q.f || 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, ls: q.ls, dg: q.dg, hw: q.hw, g: q.g, ts: q.ts, ra: q.ra, pma: q.pma, rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd }; }), ls: d.ls, max: d.max };
+    window.VST = function (d) { if (window.VSZH) VSZH.X = d.zx || null; TOPIC = { k: d.k, nm: d.nm, seq: d.seq || 0, sq5: d.sq5 || 0, sqp: d.sqp || 0, bag: d.bag, mix: d.mix, zx: d.zx, B: d.qs.map(function (q) { return { f: q.f || 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, ls: q.ls, dg: q.dg, hw: q.hw, g: q.g, ts: q.ts, ra: q.ra, pma: q.pma, rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd }; }), ls: d.ls, max: d.max };
       if (d.tmin && (!window.__VSFAST || window.__VSTMIN)) T = Math.max(T, d.tmin * 1000);   /* 第七十一次：拖曳、短文 一題 至少 幾 秒（老師 選 的 比較 短 也 一樣）*/
       var st = document.getElementById('vstcss'); if (!st) { st = document.createElement('style'); st.id = 'vstcss'; document.head.appendChild(st); } st.textContent = d.css || ''; fin(); };
     if (/^f2[a-e]$/.test(tp)) { f2Topic(tp, cb); return; }
