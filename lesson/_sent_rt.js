@@ -8,9 +8,9 @@ function arr(x){return [].slice.call(x)}
 function nogap(s){return String(s).replace(/([\u3400-\u9fff\u3001-\u303f\uff01-\uff20])\s+(?=[\u3400-\u9fff\u3001-\u303f\uff01-\uff20])/g,'$1')}
 /* 〔⚡ 全部出來〕或量測快轉：不演、不等 */
 function quick(){return A.fast||window.__L34FAST}
-/* 〔⏩ 快速複習〕（老師 2026-12-26 訊息 51）：英文照正常、稍微快一點點（做好的語音是 0.9 倍 ➜ 播 1.2 倍 ＝ 1.08 倍）；等的時間變一半；一個一個字不唸，只唸整句；不檢查按鈕；自己換頁 */
-function spd(){return S.qk?1.9:RATE<1?.75:1}
-var T0=T;T=function(f,ms){T0(f,S.qk?ms*.52:ms)};
+/* 〔⏩ 快速複習〕（老師 2026-12-26 訊息 51；2026-12-27 訊息 119「速度太快」➜ 放慢）：英文 ＝ 原本的語速（不加快）；等的時間只短一點點；一頁演完停 2 秒才換頁。快 ＝ 少唸重複的（一個一個字不唸，只唸整句；不檢查按鈕），不是唸得快 */
+function spd(){return S.qk?1.15:RATE<1?.75:1}
+var T0=T;T=function(f,ms){T0(f,S.qk?ms*.9:ms)};
 /* 量「螢幕上真的在哪裡」：舊平板的瀏覽器，縮小過的東西量到的是縮小以前的數字 ➜ 換算回來 */
 var ZOLD=null;
 function zmOf(e){var z=1;while(e&&e.nodeType===1){z*=parseFloat(getComputedStyle(e).zoom)||1;e=e.parentNode}return z}
@@ -88,7 +88,7 @@ function zTo(Z,zt,from,done){var old={},nz=zts(zt);arr(Z.children).forEach(funct
   T(done,arr(Z.children).some(function(s){return s.classList.contains('c-q')&&!s.classList.contains('pp')})&&from?1700:1150)}
 function popAll(els,ms,n){var k=0;(function one(){if(k>=els.length){T(n,250);return}els[k++].classList.add('in');T(one,ms)})()}
 function pop1(w){w.classList.add('in');w.classList.add('pop1');setTimeout(function(){w.classList.remove('pop1')},760)}
-function say1(w,n){/* 一個字落下來 ＝ 唸那個字 */var k=w.getAttribute('data-k');pop1(w);if(S.qk){T(n,240);return}if(!k||/^[’']/.test(w.getAttribute('data-w')||'')){T(n,350);return}readRow(k==='i'?'I':k,'',[w],function(){T(n,120)})}
+function say1(w,n){/* 一個字落下來 ＝ 唸那個字 */var k=w.getAttribute('data-k');pop1(w);if(S.qk){T(n,480);return}if(!k||/^[’']/.test(w.getAttribute('data-w')||'')){T(n,350);return}readRow(k==='i'?'I':k,'',[w],function(){T(n,120)})}
 /* ══ 空一格 ══ 一列裡每一個空格：[前一個字, 後一個字]；living room 中間那一格 ＝ [那一格] */
 function gapList(row){var ws=wds(row),out=[];ws.forEach(function(w,i){if(i&&!isP(w)&&!w.classList.contains('ct'))out.push([ws[i-1],w]);arr(w.querySelectorAll('.gp.gsp')).forEach(function(g){out.push([g])})});return out}
 function off(e,row,k){var x=0;while(e&&e!==row){x+=e[k];e=e.offsetParent}return x}
@@ -288,7 +288,7 @@ KIND.cut=function(c,cd,steps,twice){var H=el('div','shl'),box=el('div','ser cutb
       T(n,1900)});
     steps.push(function(n){x.q.classList.add('in');readRow(x.p[1].en,x.p[1].v,wordsOf(x.b),function(){T(function(){H.classList.remove('on');small(x,n)},500)})})});
   steps.push(function(n){H.classList.remove('on');T(n,100)});
-  if(BS){steps.push(function(n){BS.classList.add('in');T(n,700)});BR.forEach(function(x){steps.push(function(n){popAll(wds(x[1]),S.qk?20:150,function(){readRow(x[0].en,x[0].v,wordsOf(x[1]),function(){T(n,350)})})})})}
+  if(BS){steps.push(function(n){BS.classList.add('in');T(n,700)});BR.forEach(function(x){steps.push(function(n){popAll(wds(x[1]),S.qk?110:150,function(){readRow(x[0].en,x[0].v,wordsOf(x[1]),function(){T(n,350)})})})})}
   c.again=function(n){var L=[];X.forEach(function(x){L.push([x.p[0],x.a],[x.p[1],x.b])});var k=0;(function nx(){if(k>=L.length){T(n,300);return}var q=L[k++];readRow(q[0].en,q[0].v,wordsOf(q[1]),function(){T(nx,250)})})()}};
 /* 紅色的字母飛走（原來的位置留著，完整的句子還看得到）*/
 function flyOff(e){if(quick()||!e||!document.body.animate)return;var r=QR(e),f=el('div','cutf',esc(e.textContent));f.style.left=r.left+'px';f.style.top=r.top+'px';f.style.fontSize=r.height/1.12+'px';$('#ani').appendChild(f);f.className='cutf sfly0';
@@ -421,18 +421,20 @@ function hueNow(){var on=!!(HC&&HUK[HC.k]&&!S.hc),bd=document.body.classList,cd=
 (function(){var q=0;function go(){q=0;try{hueNow()}catch(e){}}new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(go)}}).observe($('#card'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setInterval(go,220)})();
 S.hue={keys:hueKeys,now:hueNow};
 /* 換頁：〔標點提示〕變回關（老師：每一頁預設沒有）；同一頁按〔再一次〕不會關 */
-var SC0=scene;scene=function(n,fast){if(S.EV)S.EV.close();$('#card').style.maxWidth='';if(n!==S.pn){S.pt=0;S.zo=0;S.pn=n}S.only=null;S.zp=null;S.lk=null;S.lay=null;S.gl=null;fxClear();tapOff();SC0(n,fast);dress($('#card'));if(S.lay)S.lay()};
+var SC0=scene;scene=function(n,fast){if(S.EV)S.EV.close();$('#card').style.maxWidth='';if(n!==S.pn){S.pt=0;S.zo=0;S.pn=n}S.only=null;S.zp=null;S.lk=null;S.lay=null;S.gl=null;fxClear();tapOff();SC0(n,fast);dress($('#card'));qkV();if(S.lay)S.lay()};
 var SH0=show;show=function(id){if(id!=='ani'){S.pt=0;S.pn=-1;fxClear();if(S.qk)qkSet(0)}SH0(id)};
 /* ══〔⏩ 快速複習〕══ 大廳一顆（從第 1 個重點開始）、每一頁下面一顆（從這一頁開始）；再按一次 ＝ 回到平常的速度 */
 function qkDraw(){var b=$('#cQk');if(!b)return;b.classList.toggle('on',!!S.qk);b.textContent=S.qk?'⏹ 停止快速複習':'⏩ 快速複習'}
 function qkEnd(){var o=$('#qkE');if(o)o.parentNode.removeChild(o)}
-function qkSet(v){S.qk=v?1:0;RATE=v?1.2:1;var sl=$('#cSlow');if(sl){sl.classList.remove('on');sl.textContent='🐢 慢速'}qkEnd();qkDraw()}
-var AN0=autoNext;autoNext=function(n,last){if(!S.qk){AN0(n,last);return}clearTimeout(A.at);if(last){T0(qkDone,600);return}A.at=setTimeout(function go(){if(!S.qk||A.n!==n||!$('#ani').classList.contains('on'))return;if(A.pause){A.at=setTimeout(go,400);return}scene(n+1)},window.__L34FAST?50:650)};
+function qkSet(v){S.qk=v?1:0;RATE=1;var sl=$('#cSlow');if(sl){sl.classList.remove('on');sl.textContent='🐢 慢速'}qkEnd();qkDraw();qkV()}
+/* 快速複習的單字頁（單字卡、房間）：母音字母 ＝ 紅色（老師 2026-12-27 訊息 119）；不發音的照舊灰色 */
+function qkV(){var c=$('#card'),k=SC[A.n]&&SC[A.n].kind,on=!!S.qk&&/^(cards|room)$/.test(k||'');c.classList.toggle('qkv',on);if(on)arr(c.querySelectorAll('.gp.v>b')).forEach(function(b){if(b.children.length||!/[^aeiouy]/i.test(b.textContent))return;b.innerHTML=b.textContent.replace(/[aeiou]/gi,'<em class="qv">$&</em>');b.parentNode.classList.add('qm')})}
+var AN0=autoNext;autoNext=function(n,last){if(!S.qk){AN0(n,last);return}clearTimeout(A.at);if(last){T0(qkDone,1600);return}A.at=setTimeout(function go(){if(!S.qk||A.n!==n||!$('#ani').classList.contains('on'))return;if(A.pause){A.at=setTimeout(go,400);return}scene(n+1)},window.__L34FAST?50:2000)};
 function qkDone(){qkEnd();var o=el('div','qke','<div class="qkb"><b>🎉 複習完了！</b><button type="button" class="big" data-k="a">⏩ 再快速複習一次</button><button type="button" class="big b3" data-k="g">🎮 開始 25 題闖關</button><button type="button" class="big b2" data-k="t">📑 回目次</button></div>');o.id='qkE';document.body.appendChild(o);
   o.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');qkEnd();if(k==='a'){qkSet(1);scene(0)}else if(k==='g'){qkSet(0);clearT();startGame()}else{qkSet(0);$('#aToc').click()}})}
 (function(){var b=el('button','qkbt','');b.id='cQk';b.type='button';var pv=$('#cPrev');pv.parentNode.insertBefore(b,pv);b.onclick=function(){if(S.qk){qkSet(0);return}if(A.pause)$('#cPause').click();qkSet(1);scene(A.n)};qkDraw();
   $('#cSlow').addEventListener('click',function(){if(S.qk){S.qk=0;qkDraw()}});['#cQz','#cAuto'].forEach(function(k){$(k).addEventListener('click',function(){if(S.qk)qkSet(0)},true)});
-  var g=el('button','big b5','⏩ 快速複習<small>'+SC.length+' 個重點，英文唸快一點，自己換頁（約 '+(CFG.qkMin||5)+' 分鐘）</small>');g.id='goQ';g.type='button';var gs=$('#goS');gs.parentNode.insertBefore(g,gs.nextSibling);g.onclick=function(){qkSet(1);playMode('T',0)};
+  var g=el('button','big b5','⏩ 快速複習<small>'+SC.length+' 個重點，自己換頁（約 '+(CFG.qkMin||5)+' 分鐘）</small>');g.id='goQ';g.type='button';var gs=$('#goS');gs.parentNode.insertBefore(g,gs.nextSibling);g.onclick=function(){qkSet(1);playMode('T',0)};
   /* 兩個版本的頁一樣多、號碼一樣（老師 2026-12-26：目次少了號碼）*/gs.firstChild.nodeValue='🎬 學生自學版';$('#stuN').textContent='從第 1 個重點開始，一頁一頁看（'+SC.length+' 頁，約 '+CFG.stuMin+' 分鐘）'})();
 (function(){function ng(t){var v=t.nodeValue,s=nogap(v);if(s!==v)t.nodeValue=s}function all(r){var w=document.createTreeWalker(r,4,null,false),n;while(n=w.nextNode())ng(n)}
   ['#lobby','#ani .ctl','#ani .atop','#toc .toch'].forEach(function(k){var r=$(k);if(!r)return;all(r);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')ng(m.target);else [].forEach.call(m.addedNodes,function(x){if(x.nodeType===3)ng(x);else if(x.nodeType===1)all(x)})})}).observe(r,{childList:true,characterData:true,subtree:true})})})();

@@ -181,12 +181,12 @@ VF.forEach((F,i)=>{VWA['fa'+(i+1)]={n:'家族 '+(i+1)+'　'+F.z,h:'母音家族 
 const VWRV=[['rv1',[0,1,2],'複習 1～3',1],['rv2',[3,4,5],'複習 4～6',2],['rv3',[0,1,2,3,4,5],'大複習 1～6',3],['rv4',[6,7],'複習 7～8',4],['rv5',[0,1,2,3,4,5,6,7],'總複習 1～8',5]];
 VWRV.forEach(r=>{VWA[r[0]]={n:r[2],h:(r[3]===5?'🏆 ':'🔁 ')+r[2]+'：母音家族',pg:k8rv(r[1],r[3]===5),go:r[3]}});
 /* 首頁：[組名, 說明, [[代號, 大字, 小字], …]]；第 4 組 ＝ 學習地圖（VWM 一行一個闖關）*/
-const VWM=[[['fa1','a e i o u'],['fa2','ㄝ'],['fa3','一'],['rv1','複習 1～3']],[['fa4','ㄨ'],['fa5','ㄜ'],['fa6','ㄛ'],['rv2','複習 4～6']],[['rv3','複習 1～6']],[['fa7','ㄚ'],['fa8','ㄦ'],['rv4','複習 7～8']],[['rv5','總複習 1～8']]];
+const VWM=[[['fa1','a e i o u'],['fa2','ㄝ 家族'],['fa3','一 家族'],['rv1','複習 1～3']],[['fa4','ㄨ 家族'],['fa5','ㄜ 家族'],['fa6','ㄛ 家族'],['rv2','複習 4～6']],[['rv3','複習 1～6']],[['fa7','ㄚ 家族'],['fa8','ㄦ 家族'],['rv4','複習 7～8']],[['rv5','總複習 1～8']]];
 const vwNm=L=>VWA[L[2]].n||VWG[L[4]-1][0];
 const VWG=[['母音','名字和聲音',[['vo1','a e i o u','5 個母音字母'],['vo2','字母 ➜ 聲音','名字和聲音']]],
  ['三個字母的字','聽得出，唸得出',[['vo3','dap','中間的母音'],['vo4','bad','合起來唸'],['vo5','👂 cat','聽出母音']]],
  ['課本單字','一頁一個字',[['vo6','sad　cat','後面是子音'],['vo7','he　tired','唸名字'],['vo8','bird','後面是 r'],['vo9','tall　room','住在一起']]],
- ['母音家族','從 1 開始，一站一站走',[].concat(...VWM)],
+ ['母音家族','同一個聲音・幾種寫法',[].concat(...VWM)],
  ['自己會用','會唸、會聽',[['vo13','a 有 4 種唸法','看後面'],['vo14','👂 happy','聽出母音'],['vo15','mop','沒學過的字']]]];
 /* ══ 🏁 25 題闖關：照 5 組動畫的順序，一關 5 題；第 2 次以後 10 題（先出上次錯的那一種）══ */
 GM.vw={ic:'⭐',nm:'母音 25 題闖關',goal:'母音 ➜ 三個字母的字 ➜ 課本單字',how:'',T:20,N:25,q:vqAsk};
@@ -230,10 +230,12 @@ const _endV=end;end=async function(){const g=G,p=_endV();if(g&&g.k==='vw'&&g.vs)
 /* 首頁最上面那一大塊（_map_road.js rdDraw 叫它；nx() ＝ RDL 的下一個號碼）*/
 /* 🗺️ 學習地圖（老師 113、115：1 ➜ 2 ➜ 3 ➜ 複習；4 ➜ 5 ➜ 6 ➜ 複習；大複習；7 ➜ 8 ➜ 複習；總複習；每一排最後 ＝ 一個 25 題闖關）；#ani、#snd 下半部用同一張。下一個該學的 ＝ 亮；做過 ＝ ✔；不鎖 */
 const k8dn=()=>LS.g('vwdn',[]),k8q=n=>{const r=RND.get(phRndT('vw'+n),phRndId());return r&&r.n?r.n:0};
-/* 老師訊息 118：封面不可以有一大堆注音 ➜ 一站 ＝ 一個大圖示＋一個名字，站和站用一條線連起來 */
-const K8P={fa1:'🐱',fa2:'🎂',fa3:'🐝',fa4:'📖',fa5:'⛵',fa6:'⚽',fa7:'🚗',fa8:'🐦',rv1:'🔁',rv2:'🔁',rv3:'🔁',rv4:'🔁',rv5:'🏆'};
-function k8Map(){const D=k8dn();let hit=0;const st=(c,d,ic,a,ok,n)=>{const nx=!ok&&!hit;if(nx)hit=1;return '<button class="k8b '+c+(ok?' ok':'')+(nx?' now':'')+'" '+d+'><span class="c">'+ic+(n?'<i>'+n+'</i>':'')+'</span><b>'+a+'</b></button>'};
- return '<div class="k8map">'+VWM.map((r,i)=>'<div class="k8row r'+(i+1)+'">'+r.map(x=>st(/^rv/.test(x[0])?'rv':'fa','data-k8="'+x[0]+'"',K8P[x[0]],x[1],D.indexOf(x[0])>=0,/^fa/.test(x[0])?x[0].slice(2):'')).join('')+st('q','data-vq="'+(i+1)+'"','🏁','25 題',k8q(i+1)>0,'')+'</div>').join('')+'</div>'}
+/* 封面 ＝ 原本的卡片（老師 2026-12-27 訊息 120：「母音家族，請採用原本已經很棒的 [ㄝ 家族]、[一家族]、[ㄜ 家族]... 這樣簡潔、秒懂的封面」）：大字的名字＋下面幾個例字，**不放別的注音**。
+ * 從左到右、從上到下 ＝ 老師的次第：1 2 3 複習 ／ 4 5 6 複習 ／ 大複習 7 8 複習 ／ 總複習；複習的卡片裡面有兩顆：🎬 動畫、🏁 25 題 */
+const K8E={fa1:'cat　bed　pig',fa2:'bed　cake　sad',fa3:'he　fish　cute',fa4:'room　book',fa5:'cup　no　bird',fa6:'tall　boy　short',fa7:'not　car　bike',fa8:'park　bird　hair'};
+function k8Map(){const D=k8dn(),fa=x=>'<button class="rdb v k8f'+(D.indexOf(x[0])>=0?' ok':'')+'" data-k8="'+x[0]+'"><i>'+x[0].slice(2)+'</i><b>'+x[1]+'</b><small>'+K8E[x[0]]+'</small></button>',
+  rv=(x,n)=>'<div class="k8r8'+(n===5?' z':'')+'"><b>'+(n===5?'🏆 ':'🔁 ')+x[1]+'</b><span><button data-k8="'+x[0]+'"'+(D.indexOf(x[0])>=0?' class="ok"':'')+'>🎬 動畫</button><button class="q'+(k8q(n)>0?' ok':'')+'" data-vq="'+n+'">🏁 25 題</button></span></div>';
+ return '<div class="k8map">'+VWM.map((r,i)=>r.map(x=>/^rv/.test(x[0])?rv(x,i+1):fa(x)).join('')).join('')+'</div>'}
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-k8]');if(!c)return;e.stopPropagation();const n=RDL.findIndex(x=>x[2]===c.dataset.k8);if(n<0)return;tab('ani');rdGo(n)},true);
 /* 首頁最上面那一大塊（_map_road.js rdDraw 叫它；nx() ＝ RDL 的下一個號碼）*/
-function vwHome(nx,sn){return '<div class="rdst s0"><div class="rdt"><i>⭐</i><b>母音 a e i o u</b></div><div class="vwgs">'+VWG.map((g,i)=>{const h='<div class="vwgt"><i>'+(i+1)+'</i><b>'+g[0]+'</b></div>';if(i===3){g[2].forEach(()=>nx());return '<div class="vwg g4">'+h+k8Map()+'</div>'}return '<div class="vwg g'+(i+1)+'">'+h+'<div class="rdbs">'+g[2].map(x=>'<button class="rdb v'+(sn.indexOf(x[0])>=0?' ok':'')+'" data-rd="'+nx()+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('')+'</div></div>'}).join('')+'</div></div>'}
+function vwHome(nx,sn){return '<div class="rdst s0"><div class="rdt"><i>⭐</i><b>母音 a e i o u</b><em>最重要：母音 ➜ 三個字母的字 ➜ 課本單字</em></div><div class="vwgs">'+VWG.map((g,i)=>{const h='<div class="vwgt"><i>'+(i+1)+'</i><b>'+g[0]+'</b><small>'+g[1]+'</small></div>';if(i===3){g[2].forEach(()=>nx());return '<div class="vwg g4">'+h+k8Map()+'</div>'}return '<div class="vwg g'+(i+1)+'">'+h+'<div class="rdbs">'+g[2].map(x=>'<button class="rdb v'+(sn.indexOf(x[0])>=0?' ok':'')+'" data-rd="'+nx()+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('')+'</div></div>'}).join('')+'</div></div>'}

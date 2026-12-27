@@ -20,7 +20,7 @@
  *   add   還要加什麼字？（2026-12-27 訊息 92 第 20 點）：lesson/_sent_add.js；〔📊 看研究證據〕c.ev：lesson/_sent_ev.js（兩個都只有 SENT.mod 有放的年級才有）
  *   cut 多一行 best:{t:'平常最常說', rows:[列,…]}（第 5 點）
  * 🔒 🎨 一次只亮一個字、最後只留 2 個重點；〔🎨 全部顏色〕開 ＝ 每個字都有顏色（第 19 點；_sent_rt.js 的 hueNow、hueKeys）
- * 🔒 am 的 a、are 的 a、is 的 i、’ 一律紅色（.rv）；〔⏩ 快速複習〕＝ S.qk（語音 1.2 倍、等的時間一半、只唸整句、自己換頁）
+ * 🔒 am 的 a、are 的 a、is 的 i、’ 一律紅色（.rv）；〔⏩ 快速複習〕＝ S.qk（語音不加快、只唸整句、一頁停 2 秒自己換頁；單字頁母音字母紅色 qkV）
  * 🔒 畫面上只有正確的英文；「漏掉」一律用虛線空格表示（老師第七十七次：不要看錯句）。
  * 🔒 顏色（老師 2026-12-25 訊息 41：「中文的你是紅色，英文的你卻不是，反而 Are 是紅色」）：同一個意思 ＝ 同一個底色（paint）
  *    我 I 金、你 you（we they）紫、他 he 藍、她 she 淡紅、它 it 綠（2026-12-26 訊息 51：She 和 You 太接近 ➜ 換成明顯不同；男生的家人 ＝ 藍、女生的家人 ＝ 淡紅）；橘色 ＝ 在問人（嗎、哪裡、？、Are／Do／Where、?）；在 in、養 have 薄荷綠；其他的字白色；「很」灰色 ＝ 不用寫
@@ -167,6 +167,7 @@ body.md0 .mwl:not(.zo) .w.bc{padding-right:0}body.md0 .mwl:not(.zo) .w.bc>.lt{pa
 /* 目次的號碼 ＝ 金色小方塊（「3　4 個縮寫」以前看起來像 34）*/
 .tocg button b{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.5em;padding:0 .3em;margin-right:.45em;border-radius:.4em;background:#FFD54A;color:#2A1C00}
 /* 快速複習 */
+.qkv .gp.v:not(.qm)>b,.qkv .gp.nm>b,.qkv .qv{color:#FF4747;font-style:normal}.qkv .k-f .gp.v>b{color:#FF4747}.qkv .w[class*=" k-"]:not(.k-f) .gp.v:not(.qm)>b,.qkv .w[class*=" k-"]:not(.k-f) .gp.nm>b,.qkv .w[class*=" k-"]:not(.k-f) .qv,.qkv .w[class*=" h-"] .gp.v:not(.qm)>b,.qkv .w[class*=" h-"] .gp.nm>b{color:#C00000}
 .big.b5{background:linear-gradient(#FFC58A,#FF8A2B);color:#3A1700;box-shadow:0 8px 0 #A84C00}
 .ctl .qkbt{background:linear-gradient(#FFB56B,#F07A1E);color:#2E1200;border-color:#FFE0C0;font-weight:900}.ctl .qkbt.on{background:#3A3010;color:#FFE38A;border-color:var(--gold)}
 .qke{position:fixed;left:0;top:0;right:0;bottom:0;z-index:66;display:flex;align-items:center;justify-content:center;background:rgba(5,8,28,.82)}.qkb{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92%,700px);background:linear-gradient(#22306E,#141C44);border:5px solid var(--gold);border-radius:32px;padding:3vh 20px 3.4vh}.qkb>b{font:900 clamp(38px,6.6vh,72px)/1.3 var(--zh);color:var(--gold)}
