@@ -88,7 +88,7 @@
   /* 飛起來以後 .7 秒：請一種出來（一種一種輪；自己正在騎的那一種不用）；排完第一句再飛的時候：錦鯉或水母 */
   function visit(g, z, dt) {
     var L = z.lf = z.lf || [], k; L.slice().forEach(function (v) { if (v.up(dt) === false) { v.kill(); L.splice(L.indexOf(v), 1); } });
-    if (z.lv || z.ph !== 'f' || (g.cur && !g.cur.done)) { z.vt0 = 0; return; } z.vt0 = (z.vt0 || 0) + dt; if (z.vt0 < .7 || z.vd === z.fs + '|' + z.q) return; z.vd = z.fs + '|' + z.q; if (L.length) return;
+    if (z.nov || z.lv || z.ph !== 'f' || (g.cur && !g.cur.done)) { z.vt0 = 0; return; } z.vt0 = (z.vt0 || 0) + dt; if (z.vt0 < .7 || z.vd === z.fs + '|' + z.q) return; z.vd = z.fs + '|' + z.q; if (L.length) return;
     if (z.fs > 4.2) k = W.bag('vis', Object.keys(VIS), function (q) { return !(q === 'whale' && z.k === 'swh') && !(q === 'manta' && z.k === 'man') && !(z.land && (q === 'jelly' || q === 'koi')); /* z.land ＝ 花園、城市：水母、錦鯉不來 */ }); else k = W.bag('vis2', ['koi', 'jelly', '', 'koi', 'jelly'].map(function (a, i) { return a + '#' + i; })).split('#')[0]; if (k) L.push(VIS[k](g, z));
   }
   var ST2 = P.step; P.step = function (dt) { ST2.call(this, dt); var z = this.sky; if (z && this.dt) visit(this, z, this.dt); };

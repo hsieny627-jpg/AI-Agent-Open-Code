@@ -142,6 +142,7 @@
     L.forEach(function (q) { var k = R[s.gx[q.gk]], o = g.toW(k[0] * g.e.W, k[1] * g.e.H); q.x = q.hx = o[0]; q.y = q.hy = o[1]; q.ox = q.oy = q.hz = q.wd = 0; });
   }
 
+  W.GD = { cols: cols, relay: relay, tag: tag };   /* lock.js 也用 */
   var KS = ['R', 'L', 'E', 'F'];
   M.guard = {
     n: '舉盾擋拳頭', foot: 1, back: 1, nd: 1, tapAt: function (g, z) { if (z.tap) z.tap(); },
