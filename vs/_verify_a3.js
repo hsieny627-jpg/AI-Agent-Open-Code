@@ -1,5 +1,5 @@
 /* vs/_verify_a3.js — 🆕 3D 對戰接進 ⚔️ 左右對戰（vs/_a3.js；2026-12-27 第一百五十次）。只印失敗項和一行總結。
- *   PART=flow VP=1180x820 [M=gun,kick] node vs/_verify_a3.js     開場 ➜ 答 3 題 ➜ 選戰士 ➜ 對戰 ➜ 回來答題 ➜ 第二場（不再問戰士、換一種）
+ *   PART=flow VP=1180x820 [M=hoop,fish] node vs/_verify_a3.js     開場 ➜ 答 3 題 ➜ 選戰士 ➜ 對戰 ➜ 回來答題 ➜ 第二場（不再問戰士、換一種）
  *   PART=safe [K=0..4] node vs/_verify_a3.js                      絕對不會卡住：老師結束、時間到、重新開始、檔案讀不到、平板沒有 3D、畫面停住、太慢、沒有人點戰士、只有一個人、時間不夠
  *   PART=lines G=3 SH=0/4 [FIN2P=密語] node vs/_verify_a3.js      每一個主題的題目 ➜ 對戰的句子：英文、逐字中文、整句中文都對得上
  *   PART=set VP=1024x768 node vs/_verify_a3.js                    老師大螢幕：〔🆕 3D 對戰〕一打開就選好、25 題、15 分鐘；換成原本的玩法 ＝ 10 題、10 分鐘
@@ -25,7 +25,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
   const q4 = (p, r, ms) => p.waitForFunction(r => { const S = VS.st(); return S && S.r === r && S.cur && !S.cur.rev && document.querySelector('#h0 .vb') && !document.querySelector('#va3'); }, r, { timeout: ms || 60000 }).then(() => 1, () => 0);
   const inside = sel => { const o = []; document.querySelectorAll(sel).forEach(e => { if (!e.offsetWidth) return; const r = e.getBoundingClientRect(); if (r.left < -1.5 || r.right > innerWidth + 1.5 || r.top < -1.5 || r.bottom > innerHeight + 1.5) o.push((e.textContent || e.className).trim().slice(0, 14)); }); return o; };
 
-  if (PART === 'flow') { const at = W + 'x' + H, M = (E.M || 'gun,kick').split(','), p = await open({ bag: M, tag: at });
+  if (PART === 'flow') { const at = W + 'x' + H, M = (E.M || 'hoop,fish').split(','), p = await open({ bag: M, tag: at });
     let r = await p.evaluate(() => { const d = document.querySelector('.vpmd .pmd.a3'), st = [].slice.call(document.querySelectorAll('.vpmd .pmst span')), b = document.querySelector('#vok').getBoundingClientRect(), L = document.querySelectorAll('.vil li').length; return { d: !!d && d.getBoundingClientRect().height, im: d ? [].slice.call(d.querySelectorAll('img')).filter(i => !i.naturalWidth).length : 9, fs: Math.min.apply(null, st.map(s => parseFloat(getComputedStyle(s).fontSize))), n: st.length, b: b.bottom, L }; });
     ok(r.d > 120 && r.im === 0 && r.n === 3, '開場沒有「3D 對戰」秒懂動畫', at + JSON.stringify(r)); ok(r.fs >= 20, '開場 3 行說明太小 ' + r.fs, at); ok(r.b <= H + 1 && r.L === 3, '開場按鈕看不到', at + ' ' + r.b); (await p.evaluate(inside, '.vpmd .pmst span,.vpmd .pmd.a3,.vil li,#vok')).forEach(x => ok(0, '開場超出畫面 ' + x, at)); n += 4;
     await begin(p); await p.waitForFunction(() => document.querySelector('#h0 .vb'), null, { timeout: 20000 }); ok(/再答 3 題/.test(await p.textContent('#vbt')), '上面沒有寫「再答 3 題」', at); ok(/3D/.test(await p.textContent('#vmode')), '上面沒有寫 3D', at);

@@ -328,7 +328,9 @@
     M.ip.push(x.toFixed(1) + ',' + y.toFixed(1)); if (M.ip.length > 40) M.ip.shift(); p = M.ip.join(' '); v.firstChild.setAttribute('points', p); v.lastChild.setAttribute('points', p); v.firstChild.setAttribute('stroke-width', (g.fs * .42).toFixed(1)); v.lastChild.setAttribute('stroke-width', (g.fs * .13).toFixed(1)); v.style.opacity = 1;
   }
 
-  A.def('hoop', { name: '空中灌籃', how: '在字上面打勾，戰士就跳起來灌籃！', gap: 2.75, sec: 90, cy: .60, ci: .88, tutU: 2.7,
+  A.def('hoop', { name: '空中灌籃', how: '點一下對的字；排好一句，戰士就灌籃！', gap: 2.75, sec: 90, cy: .60, ci: .88, tutU: 2.7,
+    /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才灌籃 */
+    calm: { s3: '湊完一句 ➜ <u>灌籃</u>！', busy: function (g) { return g.s.some(function (s) { var M = s.M; return M.ut || M.ua || M.an || M.wu || M.kd || M.rv || s.koT > 0; }); }, full: function (g, s) { s.M.ut = 1; s.M.wu = 1; }, word: function (g, s, i, n) { s.M.ch = i / n; } },
     steps: ['看<u>中文</u>：下一個字是什麼？', '在<u>那個字</u>上面打勾，戰士就跳起來<u>灌籃</u>！', '湊完一句 ➜ <u>大招</u>！'],
     dbg: { ult: function (g, s, n) { s.un = n; s.M.ut = 1; s.M.ua = 1; ULT[UL[n]](g, s, foe(s, g)); }, both: function (g) { g.s.forEach(function (s) { s.M.ut = 1; ult(g, s); }); }, dunk: function (g, s, right) { var n = g.need(s), q = s.tiles.filter(function (z) { return !z.dead && n && (z.t === n.t) === !!right; })[0]; if (q) dunk(g, s, q); return q; },
       hold: function (g, s, a, b) { var n = g.need(s), q = s.tiles.filter(function (z) { return !z.dead && n && z.t === n.t; })[0]; if (!q) return; g.dn(s, q.x, q.yy); g.mv(s, q.x + 3, q.yy + g.h1 * a); if (b) g.mv(s, q.x + 9, q.yy + g.h1 * (a - b)); return q; } },
@@ -339,7 +341,7 @@
         M.B = ballO(g, s.fc, s.fd); M.B2 = ballO(g, s.fc, s.fd); M.B2.o.visible = false; M.B2.heat(.75); M.cm = C.comet(g, s.fc, s.fd); M.RG = ringO(g, s.fc, s.fd); M.RS = []; for (i = 0; i < 3; i++) M.RS.push(ringO(g, s.fc, s.fd)); M.RB = ringO(g, s.fc, s.fd); M.KR = ringO(g, s.fc, s.fd); M.GR = ringO(g, '#ffd257', '#ff8a14', { gold: 1 }); });
       this.size(g); },
     size: function (g) {
-      var e = g.e, w = e.WD, por = g.por, hx, k = Math.tan(18 * Math.PI / 180), a = g.W / g.H, D; C.cam(g, { hw: por ? 3.35 : 4.6, hm: 3.5, y: 4.2, gy: 0, foot: .93, fov: 36 }); e.camUp(0, 0); w.size(); if (g.tr) g.tr.size(); hx = g.cm.vw; D = g.cm.D; g.FX = por ? 1.72 : Math.min(3.3, hx * .575); g.y0 = g.h1 + g.sf * 1.32 + g.zf * 1.25 + 30; g.y1 = g.H * (por ? .55 : .535);
+      var e = g.e, w = e.WD, por = g.por, hx, k = Math.tan(18 * Math.PI / 180), a = g.W / g.H, D; if (g.calm) C.cam(g, { hw: 4.4, hm: 2.3, y: 2.7, gy: 0, foot: .90, fov: 36 }); else C.cam(g, { hw: por ? 3.35 : 4.6, hm: 3.5, y: 4.2, gy: 0, foot: .93, fov: 36 }); e.camUp(0, 0); w.size(); if (g.tr) g.tr.size(); hx = g.cm.vw; D = g.cm.D; g.FX = g.calm ? hx * .5 : por ? 1.72 : Math.min(3.3, hx * .575); g.y0 = g.h1 + g.sf * 1.32 + g.zf * 1.25 + 30; g.y1 = g.H * (por ? .55 : .535);
       w.HP.forEach(function (o, i) { var d = i ? 1 : -1, z = -4.3; o.position.set(d * Math.min(6.9, (D - z) * k * a * .84), 0, z); o.rotation.y = -d * .55; }); w.MS.forEach(function (o, i) { var d = i ? 1 : -1, z = -7.9; o.position.set(d * Math.min(9.6, (D - z) * k * a * .86), 0, z); });
       g.s.forEach(function (s) { var F = s.M.F; F.hx = -s.d * g.FX; F.px = por ? -.95 : -1.15; if (!F.busy && !s.M.air) F.x = F.hx; }); },
     lay: lay,
@@ -365,7 +367,7 @@
         /* 籃球架：灌進一球就亮一下、網子甩一下 */
         r = W.HP[k]; r.fv = Math.max(r.fl ? 1 : 0, (r.fv || 0) - dt * 2.2); r.fl = 0; r.net.u.uT.value = e.t; r.net.u.uSw.value = r.fv; if (!(W.dkv > 0)) r.lb.color.copy(W.LB[k].c0).multiplyScalar(.42 + 1.5 * r.fv);
         /* 提示 */
-        M.hi = Math.max(0, M.hi - dt); q = null; if (g.phase === 'play' || g.phase === 'tut') { if (M.hi > 0 && M.hq && !M.hq.dead) q = M.hq; else if ((s.tut ? s.idle > .5 : !s.bot && s.idle > 3.2) && !M.ut && !(s.koT > 0) && g.need(s)) { t = g.need(s).t; q = s.tiles.filter(function (z) { return !z.dead && z.t === t && g.t - z.t0 > .5; })[0]; } } hintB(g, s, q, M.hi > 0 && !s.bot);
+        M.hi = Math.max(0, M.hi - dt); q = null; if (g.phase === 'play' || g.phase === 'tut') { if (M.hi > 0 && M.hq && !M.hq.dead) q = M.hq; else if ((s.tut ? s.idle > .5 : !s.bot && s.idle > 3.2) && !M.ut && !(s.koT > 0) && g.need(s)) { t = g.need(s).t; q = s.tiles.filter(function (z) { return !z.dead && z.t === t && g.t - z.t0 > .5; })[0]; } } if (!g.calm) hintB(g, s, q, M.hi > 0 && !s.bot);
         if (M.wu) { s.ultT = g.t; if (!(O.koT > 0) && g.phase !== 'end') ult(g, s); } dm = Math.max(dm, M.dm); });
       g.dk += (dm - g.dk) * Math.min(1, dt * 7); e.pp.ex = g.ex0 - .16 * g.dk; var any = g.SH.I.some(function (q) { return q.on || q.w; }); if (any) g.SH.up(w); g.SH.M.visible = any; },
     tiles: floatT,
