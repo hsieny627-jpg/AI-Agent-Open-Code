@@ -27,7 +27,7 @@ const VSK={kn:'📖 認識',lt:'👂 聽辨字母',wd:'👂 聽音辨字',sp:'�
 let VQK=0;
 function vwPages(k,fresh){const V=VWA[k];if(typeof V.pg!=='function')return V.pg;if(fresh||!VWBAG[k])VWBAG[k]=V.pg();return VWBAG[k]}
 /* 每一段動畫用的小工具：換一頁（TOK 變了）就停 */
-function vwT(me,root){const ck=()=>{if(me!==TOK)throw VWX},T={ck,FA:FAST,async w(ms){await wait(ms);ck()},async s(f,gap){ck();while(PAUSED){await wait(100);ck()}await say(f);ck();await wait(gap==null?180:gap);ck()},
+function vwT(me,root){const ck=()=>{if(me!==TOK)throw VWX},T={ck,FA:FAST,async w(ms){await wait(T.q?ms*1.35:ms);ck()},async s(f,gap){ck();while(PAUSED){await wait(100);ck()}await say(f);ck();await wait(gap==null?180:gap);ck()},
   c(h){const c=qs(root,'.vwc');c.innerHTML=h;c.classList.remove('in');void c.offsetWidth;c.classList.add('in')},h(h){qs(root,'.vwh').innerHTML=h},
   /* 想一想：停在這裡，等〔👀 看答案〕；el ＝ 正在問的那一格（點它也可以）*/
   async ask(t,el){ck();if(t!=null&&!T.q)T.c(t);if(FAST||T.q){await wait(1);ck();return}const b=qs(root,'.vwa');b.className='vwa ask';b.innerHTML='👀 看答案';let go=0,left=vwAu()?3200:1e9,last=Date.now();VWGO=()=>{go=1};if(el)el.classList.add('k8q');
@@ -35,11 +35,11 @@ function vwT(me,root){const ck=()=>{if(me!==TOK)throw VWX},T={ck,FA:FAST,async w
    VWGO=null;b.className='vwa';if(el)el.classList.remove('k8q')}};return T}
 async function vwPlay(k,pg){const V=VWA[k],P=vwPages(k),root=$('#stage'),me=++TOK;VWP=Math.max(0,Math.min(P.length-1,pg||0));VWGO=null;PAUSED=false;if($('#aPause')){$('#aPause').textContent='⏸️ 暫停';$('#aPause').classList.remove('on')}
  root.className='pnl vwsl '+(V.c||'');root.innerHTML='<div class="vwh"><span class="vsk'+(VQK?' q':'')+'">'+(VQK?'⚡ 快速複習':VSK[P[VWP].k])+'</span><b class="vkp">'+P[VWP].t+'</b></div><div class="vwb"></div><div class="vwf"><div class="vwc"></div><button class="vwa" type="button"></button></div>'+(VQK?'':'<div class="vin"><p class="vt">'+V.h+'</p><p class="vk"><i>🎯 學習重點</i><b>'+P[VWP].t+'</b></p></div>');vwFit();
- try{const T=vwT(me,root),vin=qs(root,'.vin');T.q=VQK;if(vin){await T.w(VWP?1500:2100);vin.classList.add('out');await T.w(260);vin.remove()}const pr=(VQK&&P[VWP].q||P[VWP])(qs(root,'.vwb'),T,root);vwIn();await pr;const b=qs(root,'.vwa'),L=VWP===P.length-1;root.classList.add('done');b.className='vwa nx'+(L&&V.go?' go':'');b.innerHTML=L&&V.go?'🏁 25 題闖關':'下一頁 ▶';if(L){const D=LS.g('vwdn',[]);if(D.indexOf(k)<0){D.push(k);LS.s('vwdn',D)}}return true}catch(e){if(e!==VWX)throw e;return false}}
+ try{const T=vwT(me,root),vin=qs(root,'.vin');T.q=VQK;if(vin){await T.w(VWP?1500:2100);vin.classList.add('out');await T.w(260);vin.remove()}const pr=(VQK&&P[VWP].q||P[VWP])(qs(root,'.vwb'),T,root);vwIn();await pr;const b=qs(root,'.vwa'),L=VWP===P.length-1;root.classList.add('done');b.className='vwa nx'+(L&&v8go(V.go)?' go':'');b.innerHTML=L&&v8go(V.go)?'🏁 25 題闖關':'下一頁 ▶';if(L){const D=LS.g('vwdn',[]);if(D.indexOf(k)<0){D.push(k);LS.s('vwdn',D)}}return true}catch(e){if(e!==VWX)throw e;return false}}
 /* 下一頁（d ＝ 1）、上一頁（d ＝ －1）*/
 function vwNx(d){const k=RDL[RDK][2],n=vwPages(k).length,a=+($('#s_ani').dataset.au||0);if(VWP+d>=0&&VWP+d<n)rdGo(RDK,a,VWP+d);else if(d>0)rdGo(RDK+1,a);else if(RDK>0)rdGo(RDK-1,a,-1)}
 /* 大按鈕：正在問 ➜ 看答案；這一頁演完了 ➜ 下一頁（複習站最後一頁 ＝ 去闖關）*/
-function vwBig(){const r=$('#stage');if(VWGO){VWGO();return}if(!r.classList.contains('done'))return;const V=VWA[RDL[RDK][2]];if(V&&V.go&&VWP===vwPages(RDL[RDK][2]).length-1)vqStart(V.go);else vwNx(1)}
+function vwBig(){const r=$('#stage');if(VWGO){VWGO();return}if(!r.classList.contains('done'))return;const V=VWA[RDL[RDK][2]];if(V&&v8go(V.go)&&VWP===vwPages(RDL[RDK][2]).length-1)vqStart(V.go);else vwNx(1)}
 const vwOn=()=>{const s=$('#s_ani');return s.classList.contains('rdp')&&s.classList.contains('vwon')&&!s.hidden&&$('#game').hidden};
 addEventListener('keydown',e=>{if(!vwOn()||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();vwBig()}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();vwNx(-1)}});
 /* 點一下 ＝ 聽（正在問的那一格 ＝ 看答案；還蓋著的不會唸）*/
@@ -230,12 +230,13 @@ const _endV=end;end=async function(){const g=G,p=_endV();if(g&&g.k==='vw'&&g.vs)
  if(pn){pn.insertAdjacentHTML('afterbegin','<div class="skan vqa"><div class="skt">📊 5 關，每一關對幾題</div>'+Object.keys(by).map(s=>{const v=by[s],r=Math.round(v[0]/v[1]*100);return '<div class="skr"><span><i class="'+(r===100?'ok':'')+'">'+VWL[s-1]+'</i>'+VQB.st[s-1]+'</span><span class="skb"><i class="'+(r>=80?'hi':r>=60?'mid':'lo')+'" style="width:'+Math.max(4,r)+'%"></i></span><b>'+v[0]+' ／ '+v[1]+'</b>'+(r<100&&!g.live?'<button class="btn" data-vqa="'+VWG[s-1][2][0][0]+'">🎬 再看動畫</button>':'<span></span>')+'</div>'}).join('')+'</div>');if(g.rn>1)pn.insertAdjacentHTML('afterbegin',RND.head(g.rn,pv,sc))}}return p};
 /* 首頁最上面那一大塊（_map_road.js rdDraw 叫它；nx() ＝ RDL 的下一個號碼）*/
 /* 🗺️ 學習地圖（老師 113、115：1 ➜ 2 ➜ 3 ➜ 複習；4 ➜ 5 ➜ 6 ➜ 複習；大複習；7 ➜ 8 ➜ 複習；總複習；每一排最後 ＝ 一個 25 題闖關）；#ani、#snd 下半部用同一張。下一個該學的 ＝ 亮；做過 ＝ ✔；不鎖 */
-const k8dn=()=>LS.g('vwdn',[]),k8q=n=>{const r=RND.get(phRndT('vw'+n),phRndId());return r&&r.n?r.n:0};
+let V8ON=0;   /* 5 個「25 題次第闖關」做好了 ＝ 1（還沒好 ＝ 只有總複習有 25 題：原本的母音 25 題闖關）*/
+const v8go=n=>n&&(V8ON||n===5)?n:0,k8dn=()=>LS.g('vwdn',[]),k8q=n=>{const r=RND.get(phRndT('vw'+n),phRndId());return r&&r.n?r.n:0};
 /* 封面 ＝ 原本的卡片（老師 2026-12-27 訊息 120：「母音家族，請採用原本已經很棒的 [ㄝ 家族]、[一家族]、[ㄜ 家族]... 這樣簡潔、秒懂的封面」）：大字的名字＋下面幾個例字，**不放別的注音**。
  * 從左到右、從上到下 ＝ 老師的次第：1 2 3 複習 ／ 4 5 6 複習 ／ 大複習 7 8 複習 ／ 總複習；複習的卡片裡面有兩顆：🎬 動畫、🏁 25 題 */
 const K8E={fa1:'cat　bed　pig',fa2:'bed　cake　sad',fa3:'he　fish　cute',fa4:'room　book',fa5:'cup　no　bird',fa6:'tall　boy　short',fa7:'not　car　bike',fa8:'park　bird　hair'};
 function k8Map(){const D=k8dn(),fa=x=>'<button class="rdb v k8f'+(D.indexOf(x[0])>=0?' ok':'')+'" data-k8="'+x[0]+'"><i>'+x[0].slice(2)+'</i><b>'+x[1]+'</b><small>'+K8E[x[0]]+'</small></button>',
-  rv=(x,n)=>'<div class="k8r8'+(n===5?' z':'')+'"><b>'+(n===5?'🏆 ':'🔁 ')+x[1]+'</b><span><button data-k8="'+x[0]+'"'+(D.indexOf(x[0])>=0?' class="ok"':'')+'>🎬 動畫</button><button class="q'+(k8q(n)>0?' ok':'')+'" data-vq="'+n+'">🏁 25 題</button></span></div>';
+  rv=(x,n)=>'<div class="k8r8'+(n===5?' z':'')+'"><b>'+(n===5?'🏆 ':'🔁 ')+x[1]+'</b><span><button data-k8="'+x[0]+'"'+(D.indexOf(x[0])>=0?' class="ok"':'')+'>🎬 動畫</button>'+(v8go(n)?'<button class="q'+(k8q(n)>0?' ok':'')+'" data-vq="'+n+'">🏁 25 題</button>':'')+'</span></div>';
  return '<div class="k8map">'+VWM.map((r,i)=>r.map(x=>/^rv/.test(x[0])?rv(x,i+1):fa(x)).join('')).join('')+'</div>'}
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-k8]');if(!c)return;e.stopPropagation();const n=RDL.findIndex(x=>x[2]===c.dataset.k8);if(n<0)return;tab('ani');rdGo(n)},true);
 /* 首頁最上面那一大塊（_map_road.js rdDraw 叫它；nx() ＝ RDL 的下一個號碼）*/
