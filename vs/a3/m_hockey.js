@@ -66,6 +66,8 @@
   A.def('hockey', { name: '極光 冰球', how: '手指 推著 戰士，去 撞 對的 字！', gap: 2.25, views: 2, cy: .24, ci: .84,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '手指 推著 戰士，<u>撞</u> 那個 字 ➜ <u>射門</u>！', '湊完 一句 ➜ <u>超級 射門</u>！'],
 
+    /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
+    calm: { s3: '湊完一句 ➜ <u>超級射門</u>！', busy: function (g) { return g.s.some(function (s) { return s.L.R.bz || s.koT > 0 || g.t < (s.uE || 0); }); }, full: function (g, s) { s.uE = g.t + 2.3; g.mode.ult(g, s); }, word: function (g, s, i) { if (i) s.L.R.hop = .5; } },
     stage: function (g, e) { var m = this, D = g.D3 = new T.Object3D(), st;
       e.fog('#06162c', .010); e.pp.ex = 1.06; e.pp.bloom = .62; e.pp.vig = .34;
       e.sky({ a: '#02040f', b: '#04243a', c: '#0a4a52', s: [0, .5, -1], sc: '#8affd8', star: 0, sun: 0, glow: .6, panel: [[-9, 7, 1, 5, 9, '#28ffb0', 8], [9, 7, 1, 5, 9, '#7a5cff', 8], [0, 13, -2, 12, 4, '#dff4ff', 9], [0, 6, -13, 18, 4, '#20c8ff', 8], [0, 5, 13, 12, 3, '#b8d8ff', 5]] });

@@ -64,6 +64,8 @@
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '<u>點一下</u> 那個 字，車子 就 <u>衝過去</u>！', '湊完 一句 ➜ <u>超級加速</u>！'],
     show: function (g, s) { return Math.round(s.dist || 0) + ' 公尺'; }, val: function (g, s) { return s.dist; },
     koT: function (g, s) { var d = Math.round((s.dist || 0) - (foe(s, g).dist || 0)); return d > 1 ? '領先 ' + d + ' 公尺' : d < -1 ? '還差 ' + -d + ' 公尺' : '　'; },
+    /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
+    calm: { s3: '湊完一句 ➜ <u>超級加速</u>！', busy: function (g) { return g.s.some(function (s) { return s.ut || s.ub; }); }, full: function (g, s) { g.mode.ult(g, s); }, word: function (g, s, i, n) { if (i && i < n) { s.bo = Math.min(60, s.bo + 22 * (1 + .12 * (s.pow || 0))); s.kf = 1; } } },
     stage: function (g, e) {
       scene(g, e); e.CV[1] = { p: V(), l: V(), fov: FV, p2: V(), l2: V(), sh: 0, ro: 0, sp: 1 };
       g.s.forEach(function (s) {
@@ -103,7 +105,7 @@
         if (u === 'jump') { s.gp = [s.sd + 40, s.sd + 40 + 158]; s.jd = 0; s.wh = 0; } else { s.tn.visible = true; for (var i = 0; i < 9; i++) g.after(.1 + i * .16, function () { off(s, e.ring(V(cen(s), 1.5, -4), 5.4, { c: Math.random() < .5 ? '#38e0ff' : '#ff4ad0', m: .45 }).o); }); } }); },
     endU: function (g, s) { var e = g.e; s.ub = 0; s.gp = null; s.rp.visible = false; s.tn.visible = false; s.C.cn.visible = false; s.bo = 70; s.py = 0; s.pi = 0; off(s, e.shock(V(cen(s) + s.px, .02, 0), 7, { c: s.col2, m: .6 }).o); off(s, e.ring(V(cen(s) + s.px, 1.2, 0), 5, { c: s.col2, m: .45 }).o); e.sparks(V(cen(s) - 1, .2, 1.6), 22, 8, s.col2, .14, { x: 0, y: .3, z: 1 }); e.sparks(V(cen(s) + 1, .2, 1.6), 22, 8, s.col2, .14, { x: 0, y: .3, z: 1 }); var c = e.CV[s.k]; if (g.phase !== 'tut') c.sh = Math.max(c.sh, .22); },
     tick: function (g, dt, w, e) {
-      var m = this, pl = g.phase === 'play' || g.phase === 'tut'; g.kt = (g.kt || 0) + dt; if (g.kt > .2) { g.kt = 0; g.s.forEach(function (s) { var k = s.hd.querySelector('.ko'), t = m.koT(g, s); if (k.textContent !== t) k.textContent = t; k.classList.toggle('on', (s.dist || 0) > (foe(s, g).dist || 0) + 1); }); }
+      var m = this, pl = g.phase === 'play' || g.phase === 'tut'; g.kt = (g.kt || 0) + dt; if (g.kt > .2 && !g.calm) { g.kt = 0; g.s.forEach(function (s) { var k = s.hd.querySelector('.ko'), t = m.koT(g, s); if (k.textContent !== t) k.textContent = t; k.classList.toggle('on', (s.dist || 0) > (foe(s, g).dist || 0) + 1); }); }
       g.s.forEach(function (s) {
         var c = e.CV[s.k], x0 = cen(s), M = s.M, K = s.C, i, ut = s.ub ? g.t - s.u0 : 0; s.bo *= Math.exp(-dt / 1.05); s.kf = Math.max(0, (s.kf || 0) - dt * 2.6); var tv = V0 + s.bo + (s.ub ? 96 : 0) + (s.pow || 0) * 1.5; s.sp += (tv - s.sp) * Math.min(1, dt * (s.ub ? 9 : 5)); var mv = s.sp * dt; s.sd += mv; if (pl && g.phase === 'play') s.dist += mv; else if (g.phase === 'tut') s.dist = 0;
         /* 飛越 斷橋／光之隧道 */

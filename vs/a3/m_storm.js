@@ -26,6 +26,8 @@
 
   A.def('storm', { name: '火山 生存戰', how: '點 那個 字，戰士 就 跳過去！', gap: 1.9, cy: .60, ci: .80,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '<u>點</u> 那個 字，戰士 就 <u>跳過去</u>！', '湊完 一句 ➜ <u>火山 大爆發</u>！'],
+    /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
+    calm: { s3: '湊完一句 ➜ <u>火山大爆發</u>！', busy: function (g) { return g.s.some(function (s) { return s.ut || s.koT > 0; }); }, full: function (g, s) { g.mode.ult(g, s); }, word: function (g, s, i, n) { if (i) { s.M.fl = .3; g.e.ring(V(s.M.x, .3, s.M.z), 1.2, { c: s.col2, m: .3, rx: -Math.PI / 2 }); } } },
     stage: function (g, e) { E3.STG.volcano(e); var N = 34, m = this;
       /* 石柱（全部 用 同 一個 形狀）＋腳下 的 紅光 */
       g.rkM = new T.InstancedMesh(colG(), hot(E3.mat('volc', { n: 1.5, rough: .85, env: 1.3, col: '#cfc3d0' })), N); g.rkM.castShadow = g.rkM.receiveShadow = true; g.rkM.frustumCulled = false; e.S.add(g.rkM);
@@ -39,7 +41,7 @@
       g.big = [0, 1].map(function (k) { var o = new T.Mesh(C.rockG(), C.lava(g.s[k].fc, g.s[k].fd)); o.visible = false; o.castShadow = true; o.frustumCulled = false; e.S.add(o); return o; });
       g.s.forEach(function (s) { s.hr = g.rk[s.k]; s.at = s.hr; s.M = C.fighter(g, s, { x: -s.d * 3.4, z: .4, h: 2.75, ph: 1.15, px: -1.15, py: 1.55, pz: -.1, turn: .22 }); s.halo = C.halo(g, s, { flat: 1, a: .95 }); s.ap = C.dots(g, 9, s.col2); s.lx = 1; });
       this.size(g); },
-    size: function (g) { var e = g.e, por = g.por, fv = 42, k = Math.tan(fv * Math.PI / 360), a = g.W / g.H, D = Math.max(13.2, 7.1 / (k * a)), el = 45 * Math.PI / 180, z = por ? -.2 : .3, m = g.cm = { x: 0, y: D * Math.sin(el), z: z, D: D * Math.cos(el), ly: 0, fov: fv }; e.look([0, m.y, m.z + m.D], [0, 0, m.z], fv, .1); e.C.init = 0; e.camUp(0, 0); g.y0 = g.h1 + g.sf * 1.32 + g.zf * 1.25 + 26; g.y1 = g.H - 8;
+    size: function (g) { var e = g.e, por = g.por, fv = 42, k = Math.tan(fv * Math.PI / 360), a = g.W / g.H, D = g.calm ? Math.max(8.8, 6.2 / (k * a)) : Math.max(13.2, 7.1 / (k * a)), el = (g.calm ? 33 : 45) * Math.PI / 180, z = por ? -.2 : .3, m = g.cm = { x: 0, y: D * Math.sin(el), z: z, D: D * Math.cos(el), ly: 0, fov: fv }; e.look([0, m.y, m.z + m.D], [0, 0, m.z], fv, .1); e.C.init = 0; e.camUp(0, 0); if (g.calm) { g.y0 = g.h1 + 4; g.y1 = g.H - 4; } else { g.y0 = g.h1 + g.sf * 1.32 + g.zf * 1.25 + 26; g.y1 = g.H - 8; }
       g.s.forEach(function (s) { var p = C.gnd(e, g.hw * (s.k + .5), g.y0 + (g.y1 - g.y0) * (por ? .52 : .56), 0), h = s.hr; h.x = p.x; h.z = p.z; h.r = 1.18; h.y = h.ty = 0; s.M.hx = p.x; s.M.hz = p.z; if (!s.go) { s.M.x = p.x; s.M.z = p.z; s.M.y = 0; s.at = h; } }); },
     /* 字 ➜ 石柱 */
     rocks: function (g, s) { var e = g.e; s.tiles.forEach(function (q) { if (q.dead || q.hx === undefined) return; var p = C.gnd(e, q.hx, q.hy, 0), px = 40 / Math.max(.01, C.gnd(e, q.hx + 20, q.hy, 0).x - C.gnd(e, q.hx - 20, q.hy, 0).x), r = q.rk; if (!r) { g.rk.forEach(function (z) { if (!r && !z.hm && !z.q && z !== s.at && z.y < -2.6) r = z; }); if (!r) return; q.rk = r; r.q = q; r.y = -3.4; r.v = 0; r.ry = rnd(0, 6); r.dl = rnd(0, .28); } r.x = p.x; r.z = p.z; r.r = clamp(q.w * .62 / px, .92, 1.7); r.ty = 0; }); },
