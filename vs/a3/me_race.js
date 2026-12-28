@@ -25,6 +25,7 @@
   /* 三條車道：離中間不要太遠，自己一直整個人看得到 */
   o.lanes = function (g, s) { var h = g.cz * Math.tan(FV * Math.PI / 360) * g.asp, w = Math.min(2.6, h * .56); return [-w, 0, w]; };
   o.lvl = function (g, f, n, show) { var q = LV[n], s = f.s; f.lv = n; f.fx = q[1]; f.fx2 = '#ffffff'; if (s.C) paint(s, f.fx); if (show) { g.pop(q[0], f.at(1.0, 2.25, 0), { v: f.k, c: '#ffffff', nc: f.fx, m: 1.5, fs: Math.max(24, g.fs * .62) }); ME.spark(g, f.at(0, .8, 0), f.fx, 1); } };
+  o.cs = [.46, .35, .42];
   o.stage = function (g, e) { W.INV = W.inv({ ex: 1.02, sat: 1.16, con: 1.07 }); R.stage.call(this, g, e); W.INV = W.inv({ ex: 1.02, sat: 1.16, con: 1.07 }); ME.sun(e, [-.42, .62, .66]); e.pp.bloom = .6; g.F = g.s.map(function (s) { return s.f; }); g.F[0].fo = g.F[1]; g.F[1].fo = g.F[0]; W.fxT();
     /* 左右兩個畫面裡，對手的位置不一樣：骨架要跟著重新算一次，不然看不到人 */
     var pv = e.preView; e.preView = function (k) { pv.call(e, k); g.F.forEach(function (f) { if (!f.sks) { if (!f.on) return; f.sks = []; f.h.root.traverse(function (z) { if (z.skeleton && f.sks.indexOf(z.skeleton) < 0) f.sks.push(z.skeleton); }); } f.sks.forEach(function (z) { z.frame = -1; }); }); }; };

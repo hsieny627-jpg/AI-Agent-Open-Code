@@ -21,7 +21,7 @@
   function back(g, f, done) { f.act = 0; f.pi_ = f.rl_ = 0; if (f.lv < 5) f.weapon(f.lv + 1, 1); done(); }
   var ULT = [breath, stars, dash];
 
-  ME.def('me_snake', { name: '🐉 神龍爭霸', act: 'guide', place: 'mead', dk0: .50, ug: 'hold', bare: 1, s3: '排好一句 ➜ <u>按住</u>，發大招！',
+  ME.def('me_snake', { cs: [.48, .35, .43], name: '🐉 神龍爭霸', act: 'guide', place: 'mead', dk0: .50, ug: 'hold', bare: 1, s3: '排好一句 ➜ <u>按住</u>，發大招！',
     cam: function (g, a) { return a < 1.05 ? { x: 2.5, y: 4.35, z: ZZ + 3.1, lx: -.10, ly: 2.75, fov: 50 } : a > 2 ? { x: 3.0, y: 4.0, z: ZZ + 2.6, lx: .05, ly: 2.85, fov: 40 } : { x: 2.8, y: 4.2, z: ZZ + 2.9, lx: 0, ly: 2.8, fov: 43 }; },
     lvl: function (g, f, n, show) { var q = LV[n]; f.lv = n; f.fx = q[1]; f.fx2 = '#ffffff'; f.mb.m.uniforms.c1.value.copy(lin(f.fx)); if (n && f.dr.ec) f.dr.ec.value.copy(lin(f.fx)); if (show) { g.pop(q[0], f.at(.9, 1.9, 0), { v: f.k, c: '#ffffff', nc: f.fx, m: 1.5, fs: Math.max(24, g.fs * .62) }); f.dr.fl = 1; ME.spark(g, f.at(0, 1, .4), f.fx, 1); } },
     stage2: function (g) { g.F.forEach(function (f) { f.z = f.d * ZZ; f.y = FY; f.base = 'ride'; f.dr = new Dragon(g, f); f.mb = new ME.Beam(g, '#8fd0ff'); f.px = f.py = 0;

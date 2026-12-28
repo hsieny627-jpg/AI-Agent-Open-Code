@@ -36,7 +36,7 @@
   function back(g, f, done) { f.act = 0; if (f.lv < 5) f.weapon(f.lv + 1, 1); done(); }
   var ULT = [giant, shower, five];
 
-  ME.def('me_siege', { name: '🏹 彈弓攻城', act: 'sling', place: 'city', dk0: .44, ug: 'down', s3: '排好一句 ➜ <u>往下拉、放開</u>，發大招！',
+  ME.def('me_siege', { cs: [.48, .36, .43], name: '🏹 彈弓攻城', act: 'sling', place: 'city', dk0: .44, ug: 'down', s3: '排好一句 ➜ <u>往下拉、放開</u>，發大招！',
     lvl: function (g, f, n, show) { var q = LV[n]; f.lv = n; f.fx = q[1]; f.fx2 = '#ffffff'; f.bow = 1; if (f.h.wk !== 'bow') f.h.arm('bow'); if (show) { g.pop(q[0], f.at(.55, 2.02, 0), { v: f.k, c: '#ffffff', nc: f.fx, m: 1.5, fs: Math.max(24, g.fs * .62) }); ME.spark(g, bowAt(f), f.fx, .8); } },
     stage2: function (g) { g.F.forEach(function (f) { f.am = 0; f.pl = 0; f.ax = 0; f.ay = 0; f.tw_ = new Tower(g, f); }); },
     hit1: function (g, s, q) { var f = s.f, t = f.tw_, o = f.fo, p = t.top(), k = Math.min(3, s.cmb || 1); boom(g, f, p, 9, .9 + k * .1); t.hit(3 + k, 1); g.hit(o.s, 6, ME.wp(f, .45), { v: f.k, num: q.t }); if (!o.act && !o.lie) o.hurt(.6); },
