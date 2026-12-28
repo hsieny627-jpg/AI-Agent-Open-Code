@@ -3,7 +3,7 @@
  * 老師 決定（需求檔 sentences/2026-10-16_C_需求與問題.md 第四節 最下面「第五十四次」）：
  *   預設「戊 各自 闖關 PK」＝ 左右「同 一個 句型、只 換 一個 字」的 配對 題（正確 答案 一定 不一樣 ➜ 偷瞄 沒有 用）；
  *   乙／丙 ＝ 同 一題、選項 位置 不同（丙 再 加 防抄：按了 只 顯示 🔒、兩 人 都 答完 才 同時 公布）。
- * 🔒 題目、選項 全 英文（Andika）；錯 的 選項 一律 跟 答案 相近（每 一個 錯 選項 只 錯 一個 點，h ＝ 那一個 點 的 秒懂 說明）。
+ * 🔒 題目、選項 全 英文（Andika）；錯 的 選項 一律 跟 答案 相近，而且 **一定 是 正確 的 英文**（老師 2026-12-28；意思 不合 才 是 錯；h ＝ 那一句 的 中文 意思）。
  * 每 一題：{ f 句型 代號, w 換 的 那個 字, cue 圖示（大）, cuet 圖示 下面 的 英文, q 題目, o [正解, 錯1, 錯2, 錯3], h [null, 錯1 為什麼, …],
  *           say 要 唸 的 英文（要 有 預錄 語音，_build.js 查 不到 ＝ build 失敗）, ag 逐字 中文 [[英文, 中文]…], az 整句 中文（詞 和 詞 空 一格）}
  * ⚠ 題目 的 順序（第幾題）＝ 老師看板 錯題 分析 用 的 編號 ➜ **只 可以 接 在 後面 加，不可以 刪、不可以 換 順序**。
@@ -18,6 +18,7 @@ const NEAR4 = { eleven: ['seven', 'twelve', 'seventeen'], twelve: ['twenty', 'tw
 const WHO = { brother: ['👦', '哥哥', 'sister'], dad: ['👨', '爸爸', 'mom'], grandpa: ['👴', '爺爺', 'grandma'], sister: ['👧', '姊姊', 'brother'], mom: ['👩', '媽媽', 'dad'], grandma: ['👵', '奶奶', 'grandpa'] };
 const JOB = { doctor: ['🩺', '醫生'], nurse: ['💉', '護理師'], teacher: ['📚', '老師'], cook: ['🍳', '廚師'], farmer: ['🌾', '農夫'], student: ['🎒', '學生'] };
 const JNEAR = { doctor: 'nurse', nurse: 'doctor', teacher: 'student', student: 'teacher', cook: 'farmer', farmer: 'cook' };
+const ZHY = w => w === 'two' ? '兩' : ZH[w];   /* 2 歲 ＝ 兩 歲（不說「二 歲」）*/
 const AP = '’';
 
 /* ══ 三年級（Unit 1 What’s your name?／Unit 2 How old are you?）══ */
@@ -26,11 +27,11 @@ const G3 = [];
 ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].forEach(w => G3.push({ f: 'age', w, cue: '🎂', cuet: String(NUMV[w]), q: 'How old are you?',
   o: ['I' + AP + 'm ' + w + ' years old.', 'I' + AP + 'm ' + w + ' year old.', 'I' + AP + 'm ' + w + ' old.', 'I' + AP + 'm ' + w + ' years.'],
   h: [null, '兩歲 以上 ＝ years（要 有 s）', '少了 years：數字 ＋ years old', '少了 old：數字 ＋ years old'],
-  say: 'I' + AP + 'm ' + w + ' years old.', ag: [['I' + AP + 'm', '我 是'], [w, ZH[w]], ['years old', '歲']], az: '我 ' + ZH[w] + ' 歲。' }));
+  say: 'I' + AP + 'm ' + w + ' years old.', ag: [['I' + AP + 'm', '我 是'], [w, ZHY(w)], ['years old', '歲']], az: '我 ' + ZHY(w) + ' 歲。' }));
 /* ② 🔢 I’m ___ years old.（看 數字 選 英文 字）*/
 Object.keys(NEAR3).forEach(w => G3.push({ f: 'num', w, cue: '🎂', cuet: String(NUMV[w]), q: 'I' + AP + 'm ___ years old.',
   o: [w].concat(NEAR3[w]), h: [null].concat(NEAR3[w].map(x => x + ' ＝ ' + NUMV[x] + '，' + w + ' ＝ ' + NUMV[w])),
-  say: 'I' + AP + 'm ' + w + ' years old.', ag: [['I' + AP + 'm', '我 是'], [w, ZH[w]], ['years old', '歲']], az: '我 ' + ZH[w] + ' 歲。' }));
+  say: 'I' + AP + 'm ' + w + ' years old.', ag: [['I' + AP + 'm', '我 是'], [w, ZHY(w)], ['years old', '歲']], az: '我 ' + ZHY(w) + ' 歲。' }));
 /* ③ 🏷️ What’s your name? ➜ I’m ___.（I’m ＝ I am）*/
 ['Bella', 'Daisy', 'Holly', 'Penny', 'Nate'].forEach(n => G3.push({ f: 'name', w: n, cue: '🏷️', cuet: n, q: 'What' + AP + 's your name?',
   o: ['I' + AP + 'm ' + n + '.', 'I' + AP + 'm is ' + n + '.', 'My name ' + n + '.', 'I ' + n + '.'],
@@ -82,6 +83,26 @@ const G4 = [];
 [['he', '👦', 'He', ['eleven', 'twelve', 'thirteen', 'nineteen']], ['she', '👧', 'She', ['eleven', 'fifteen']]].forEach(([s, ic, S, L]) => L.forEach(w => G4.push({ f: 'age4', w: s + '-' + w, cue: ic + '🎂', cuet: String(NUMV[w]), q: S + AP + 's ___.',
   o: [w].concat(NEAR4[w]), h: [null].concat(NEAR4[w].map(x => x + ' ＝ ' + NUMV[x] + '，' + w + ' ＝ ' + NUMV[w])),
   say: S + AP + 's ' + w + '.', ag: [[S + AP + 's', (s === 'he' ? '他' : '她') + ' 是'], [w, ZH[w] + ' 歲']], az: (s === 'he' ? '他' : '她') + ' ' + ZH[w] + ' 歲。' })));
+
+/* ══ 2026-12-29 第一百五十次（老師 12/28 訊息 126-5：「左右對戰有些錯的選項是錯的英文，例如 I likes chocolate.。要全部換成正確的英文。」）══
+ * 12/28 換了 524 題，漏掉這一份專用題（I’m two year old.／Yes, she’s.／My name Bella.…）。現在：舊題 off:1（不再出題，題號不變 ➜ 老師看板的舊成績照樣看得到），
+ * 換過選項的新題接在最後面。錯的選項一律是「正確的英文、意思跟題目不合」；💡 ＝ 那一句的中文意思。 */
+const LOOK = { doctor: ['nurse', 'teacher', 'cook'], nurse: ['doctor', 'cook', 'teacher'], teacher: ['student', 'doctor', 'nurse'], student: ['teacher', 'nurse', 'farmer'], cook: ['farmer', 'nurse', 'student'], farmer: ['cook', 'student', 'teacher'] };
+const KIN = { brother: ['sister', 'dad'], dad: ['mom', 'grandpa'], grandpa: ['grandma', 'dad'], sister: ['brother', 'mom'], mom: ['dad', 'grandma'], grandma: ['grandpa', 'mom'] };
+const REDO = {
+  age: q => { const N = NEAR3[q.w].filter(x => x !== 'one').slice(0, 2); return [['You' + AP + 're ' + q.w + ' years old.', '你 ' + ZHY(q.w) + ' 歲。']].concat(N.map(x => ['I' + AP + 'm ' + x + ' years old.', '我 ' + ZHY(x) + ' 歲。'])); },
+  name: q => { const L = ['Bella', 'Daisy', 'Holly', 'Penny', 'Nate'], o = L[(L.indexOf(q.w) + 1) % 5]; return [['You' + AP + 're ' + q.w + '.', '你 是 ' + q.w + '。'], ['I' + AP + 'm ' + o + '.', '我 是 ' + o + '。'], ['I' + AP + 'm ten.', '我 十 歲。（這 是 回答 幾 歲）']]; },
+  ask: q => /^a-/.test(q.w) ? [['What' + AP + 's your name?', '你的 名字 是 什麼？'], ['How are you?', '你 好 嗎？'], ['How old am I?', '我 幾 歲？']] : [['How old are you?', '你 幾 歲？'], ['How are you?', '你 好 嗎？'], ['What' + AP + 's my name?', '我的 名字 是 什麼？']],
+  whoh: q => [['She' + AP + 's my ' + KIN[q.w][0] + '.', '她 是 我的 ' + WHO[KIN[q.w][0]][1] + '。'], ['He' + AP + 's my ' + KIN[q.w][1] + '.', '他 是 我的 ' + WHO[KIN[q.w][1]][1] + '。'], ['You' + AP + 're my ' + q.w + '.', '你 是 我的 ' + WHO[q.w][1] + '。']],
+  whos: q => [['He' + AP + 's my ' + KIN[q.w][0] + '.', '他 是 我的 ' + WHO[KIN[q.w][0]][1] + '。'], ['She' + AP + 's my ' + KIN[q.w][1] + '.', '她 是 我的 ' + WHO[KIN[q.w][1]][1] + '。'], ['You' + AP + 're my ' + q.w + '.', '你 是 我的 ' + WHO[q.w][1] + '。']],
+  job: q => LOOK[q.w].map(x => ['a ' + x, '一位 ' + JOB[x][1]]),
+  yn: q => { const he = q.f === 'ynhe', s = he ? 'he' : 'she', S = he ? 'He' : 'She', z = he ? '他' : '她', o = he ? 'she' : 'he', O = he ? 'She' : 'He', y = he ? '她' : '他', m = /^n-(\w+)-(\w+)$/.exec(q.w);
+    if (!m) return [['Yes, ' + o + ' is.', '是的，' + y + ' 是。'], ['No, ' + s + ' isn' + AP + 't.', '不，' + z + ' 不是。'], ['Yes, it is.', '是的，它（牠） 是。']];
+    const a = m[1], b = m[2], t = LOOK[b].filter(x => x !== a)[0];
+    return [['Yes, ' + s + ' is. ' + S + AP + 's a ' + a + '.', '是的，' + z + ' 是。' + z + ' 是 一位 ' + JOB[a][1] + '。'], ['No, ' + o + ' isn' + AP + 't. ' + O + AP + 's a ' + b + '.', '不，' + y + ' 不是。' + y + ' 是 一位 ' + JOB[b][1] + '。'], ['No, ' + s + ' isn' + AP + 't. ' + S + AP + 's a ' + t + '.', '不，' + z + ' 不是。' + z + ' 是 一位 ' + JOB[t][1] + '。']]; } };
+REDO.jobhe = REDO.jobshe = REDO.job; REDO.ynhe = REDO.ynshe = REDO.yn;
+[G3, G4].forEach(L => { const n = L.length; for (let i = 0; i < n; i++) { const q = L[i], f = REDO[q.f]; if (!f) continue; const r = f(q);
+  L.push(Object.assign({}, q, { was: i, o: [q.o[0]].concat(r.map(x => x[0])), h: [null].concat(r.map(x => x[0] + ' ＝ ' + x[1])), ag: q.ag.map(x => x.slice()) })); q.off = 1; } });
 
 /* 句型 的 名字（老師看板、平板 上面 小字）*/
 const FN = { age: '🎂 幾 歲（整句）', num: '🔢 數字', name: '🏷️ 我 的 名字', ask: '💬 選 問句', whoh: '👦 他 是 誰', whos: '👧 她 是 誰', jobhe: '🩺 他 的 職業', jobshe: '🩺 她 的 職業', ynhe: '❓ Is he…?', ynshe: '❓ Is she…?', age4: '🎂 十幾 歲' };

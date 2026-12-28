@@ -17,7 +17,9 @@ const bad = [];
   if (!q.ag.length || !q.az) bad.push(g + '-' + i + ' 要 有 逐字 中文、整句 中文');
 }));
 /* 戊：同 一個 句型 至少 要 有 兩個「正確 答案 不一樣」的 題目（才 能 配對）*/
-[3, 4].forEach(g => { const F = {}; D.BANK[g].forEach(q => { (F[q.f] = F[q.f] || new Set()).add(q.o[0]); }); Object.keys(F).forEach(f => { if (F[f].size < 2) bad.push(g + ' ' + f + ' 配不成 對'); }); });
+/* 現在真的會出的題目（off ＝ 2026-12-29 換掉的舊題，只留給老師看板查舊成績）；i ＝ 題號 */
+const LIVEQ = { 3: [], 4: [] }; [3, 4].forEach(g => { LIVEQ[g] = D.BANK[g].map((q, i) => { const n = Object.assign({ i }, q); delete n.was; return n; }).filter(q => !q.off); });
+[3, 4].forEach(g => { const F = {}; LIVEQ[g].forEach(q => { (F[q.f] = F[q.f] || new Set()).add(q.o[0]); }); Object.keys(F).forEach(f => { if (F[f].size < 2) bad.push(g + ' ' + f + ' 配不成 對'); }); });
 if (bad.length) { console.error('✗ ' + bad.join('\n✗ ')); process.exit(1); }
 const J = o => JSON.stringify(o).replace(/</g, '\\u003c');
 /* ══ 2026-11-15 第五十五次 第 7 點：任何 一個 主題 都 可以 ⚔️ 左右 對戰 ══
@@ -194,7 +196,7 @@ body.lsn #h0{padding-right:calc(clamp(110px,15vh,150px)/2 + 14px)}body.lsn #h1{p
 .vh.fb .vwrg s .vzy,.vh.fb .vwrg s .vazz,.vh.fb .vwrg s .gok{font-size:clamp(24px,3.4vh,36px);opacity:.82}.vh.fb .vwrg s .vazL{font-size:clamp(28px,4vh,42px);color:#D8D2F2}.vdn{outline:4px solid #E5213F;outline-offset:1px;border-radius:10px}.vdy{outline:5px solid #0C8A40;outline-offset:2px;border-radius:10px}
 .vh.fb .vrgt b.kwok{background:#fff!important;color:#1B1036!important;box-shadow:0 0 0 4px #0C8A40!important;animation:none}.vh.fb .w3{border-color:rgba(255,255,255,.55)}
 /* 2026-12-25 第一百五十次：t0 ＝ 先縮「關鍵在這裡」那一塊（正確答案才是最大的） */.vh.fb.t0 .w3{padding:4px 8px;margin:2px auto}.vh.fb.t0 .w3 .w3c b{font-size:clamp(20px,2.7vh,30px)}.vh.fb.t0 .w3 .w3c i{font-size:clamp(15px,1.9vh,20px)}.vh.fb.t0 .w3 .w3a{font-size:clamp(20px,2.7vh,30px)}.vh.fb.t0 .w3 .w3h{font-size:clamp(16px,2vh,20px)}.vh.fb.t0 .w3 .w3y{font-size:clamp(16px,2vh,20px);margin-top:0}
-/* 第七十一次：公布 頁 放不下 才 縮 */.vh.fb.t1 .vgl .w b{font-size:clamp(20px,3.2vh,34px)}.vh.fb.t1 .vfh{font-size:clamp(22px,3.4vh,36px)}.vh.fb.t1 .vgl{gap:2px 6px}.vh.fb.t1 .vgl .w{padding:2px 5px}.vh.fb.t1 .vgls{gap:2px}.vh.fb.t1 .vrgt{padding:4px 8px}.vh.fb.t1 .vwrg{padding:2px 10px 2px 4px}
+/* 第七十一次：公布 頁 放不下 才 縮 */.vh.fb.t1 .vgl .w b{font-size:clamp(20px,3.2vh,34px)}.vh.fb.t1 .vfh{font-size:clamp(22px,3.4vh,36px)}.vh.fb.t1 .vgl{gap:2px 6px}.vh.fb.t1 .vgl .w{padding:2px 5px}.vh.fb.t1 .vgls{gap:2px}.vh.fb.t1 .vrgt{padding:4px 8px}.vh.fb.t1 .vwrg{padding:2px 10px 2px 4px}.vh.fb.t1 .vwrg s .vazL{font-size:clamp(20px,2.9vh,30px)}.vh.fb.t1 .vwrg s .vzy,.vh.fb.t1 .vwrg s .vazz,.vh.fb.t1 .vwrg s .gok{font-size:clamp(19px,2.6vh,27px)}
 .vh.fb.t2 .vgl .w b{font-size:clamp(18px,2.6vh,28px)}.vh.fb.t2 .vgl .w small{font-size:clamp(13px,1.8vh,18px)}.vh.fb.t2 .vme,.vh.fb.t2 .vaz{font-size:clamp(16px,2.2vh,22px)}.vh.fb.t2 .vwhy{font-size:clamp(14px,2vh,19px);padding:3px 10px}.vh.fb.t3 .vwhy,.vh.fb.t3 .vcombo{padding:1px 10px}.vh.fb.t3 .vfh{font-size:clamp(20px,2.7vh,28px)}.vh.fb.t3 .vgl .w{padding:0 4px}.vh.fb.t3 .vgl .w b{line-height:1.05}.vh.fb.t3 .vrgt{padding:2px 8px}.vh.fb.t3{gap:3px}
 .vh.endh{justify-content:center;gap:clamp(8px,1.4vh,14px)}.vrn{text-align:center;font-size:clamp(20px,3vh,30px);font-weight:900;color:#fff;background:#6B3FD8;border-radius:14px;padding:4px 12px}.vet{text-align:center;font-size:clamp(24px,3.8vh,40px);color:var(--gold)}
 .vee{display:grid;grid-template-columns:1fr auto;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 14px}.vee span{font-size:clamp(16px,2.2vh,22px)}.vee b{font-size:clamp(28px,4.6vh,46px);color:#fff}.vee small{grid-column:1/3;font-size:clamp(13px,1.7vh,16px);opacity:.8}
@@ -243,7 +245,7 @@ ${CL.home(0, '../', 'school')}
 <div id="vsplit"><div class="vh" id="h0"></div><div class="vh" id="h1"></div></div>
 <button id="vspk" hidden aria-label="再 聽 一次">🔊<small>聽</small></button>
 <div id="vmsg" hidden></div><div id="vcv" hidden></div>
-<script>var VSBANK=${J(D.BANK)},VSAUD=${J(AUD)},VSPMD=${J(Object.fromEntries(PMD.ORD.concat(['auto']).map(k => [k, PMD.html(k)])))};
+<script>var VSBANK=${J(LIVEQ)},VSAUD=${J(AUD)},VSPMD=${J(Object.fromEntries(PMD.ORD.concat(['auto']).map(k => [k, PMD.html(k)])))};
 ${fs.readFileSync(path.join(ROOT, 'live', '_db.js'), 'utf8')}
 ${fs.readFileSync(path.join(ROOT, 'live', '_xlive_rt.js'), 'utf8')}
 ${require('../score/_kw.js').JS}
@@ -256,7 +258,7 @@ ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
 VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
 fs.writeFileSync(path.join(__dirname, 'index.html'), require('../lesson/_wrongzoom.js').inject(html, path.join(__dirname, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
-console.log('vs ok：主題 三年級 ' + TLIST[3].length + ' 個、四年級 ' + TLIST[4].length + ' 個；三年級 ' + D.BANK[3].length + ' 題、四年級 ' + D.BANK[4].length + ' 題；語音 ' + Object.keys(AUD).length + ' 句；' + Math.round(html.length / 1024) + ' KB');
+console.log('vs ok：主題 三年級 ' + TLIST[3].length + ' 個、四年級 ' + TLIST[4].length + ' 個；三年級 ' + LIVEQ[3].length + ' 題、四年級 ' + LIVEQ[4].length + ' 題；語音 ' + Object.keys(AUD).length + ' 句；' + Math.round(html.length / 1024) + ' KB');
 /* 2026-12-14 第一百一十八次：vs/pm.html ＝ ⚔️ 5 種 玩法 秒懂 動畫（老師 大螢幕〔🎬 玩法 秒懂 動畫〕、學生 在家 也 能 看）*/
 fs.writeFileSync(path.join(__dirname, 'pm.html'), `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

@@ -55,6 +55,7 @@
 | `heart/_quiz.js` | 題庫（題型 tap ear heart head feet read spell bk bkh pick taph snd sleep build）。題號上線後固定，只能接在後面 |
 | `heart/app.js`、`app.css` | 畫面。轉輪是畫布畫的真圓筒；大小全部用 `--u` |
 | `heart/lamp.js` | **每一格正上方的小圓燈：頭、心、腳**（`window.HS`；圖 `img/lp_{h,c,f}{1,0}.webp`，`_bake.js` 畫的）。裝上字母 ＝ 燈亮、唸到 ＝ 變大變亮、答對 ＝ 一起亮、拿掉母音 ＝ 全部變暗。整頁不用 3D。老師 2026-12-25：機械戰神「很突兀、很奇怪、很醜陋、很難看」➜ 拿掉 |
+| 小圓燈的三種樣子（老師 2026-12-27 訊息 92 第 7 點：「1 圖案／2 寫字／3 表情：預設1圖案，請增加切換按鈕, 按下去之後, 可呈現 2，可呈現 3。」）| 按鈕「燈〔圖案〕〔文字〕〔表情〕」（`#lt`）：首頁在小機器右邊、橫的畫面在〔回到路線〕下面、直的平板在最上面那一排；做 25 題、現場任務不出現（不要分心，AI 的決定）。圖 `img/lp_*`（圖案）、`lpt_*`（頭 心 腳）、`lpe_*`（🙂 ❤️ 🦶）；`HS.sty('' ｜ 't' ｜ 'e')`；記在這台平板 `localStorage h4lamp` |
 | `heart/mech.js`、`scene.js`、`flat.js` | **沒有使用**（以前的機械戰神，檔案留著）|
 | `slot1.html`、`slot2.html`、`slot3.html` | 第 1、2、3 版（1 換一個字母、2 看字會唸、3 聽音會拼）。同一套程式，只多一行 `window.HVER=1`；動畫、題目的字在 `_data.js` 的 `MV`、`_quiz.js` 的 `Q.v1 v2 v3`。**舊的 `map.html#map`、`map2.html`、`map3.html` 沒有動，老師說「同意」才換** |
 | 〔📑 目次〕〔自動播放：開／關〕〔基礎｜進階〕 | 老師 12/24 對 `go.html` 的 (1)(3)(6)，都做在這一頁（`app.js` `toc()`、`AUTO`、`seqL()`；做法表在計畫檔「〇、第 3 版」）。逐點對照 ＝ 清單檔「一之十一」。**舊的 `go.html` 沒有動** |
@@ -72,6 +73,7 @@
   - r ＝ **ㄖㄨ 兩個一樣大**（`_build.js`：`st` 的字放在同一格）；`phonics/_go_build.js` 也改了。其他網頁本來就是上下疊、一樣大（`_zy.js` `st:1`、`_ph.js` `stack`）。
   - 每一個聲音下面一個圓點（`npc(p,i,j)`；空格下面也有）；th、sh 這種兩個字母一個聲音 ＝ 動畫把兩個字母框起來。
 - 圖卡位置（`app.js` `picAt()`）：短的字 ＝ 機器右邊；長的字（sister 以上）動畫頁 ＝ 字幕下面 `.lo`、題目頁 ＝ 題目那一句的最前面（`.qc`）。答錯頁在直的平板：「你選的／正確答案」放在那一排的上面，字母塊寬度照字數縮（`app.css` `.pt #why`）。
+- **when、white 的 h 是灰色（不發音）**，跟 what、where、why 一樣（`lesson/_zy_last.js`、`_zy_xmas.js`；2026-12-29 以前寫成 wh 一整塊，全站 412 個網頁一起換掉）。
 - **停用的字**：`_qwords.json` 的 `"off":1`（現在只有 won：照規則唸 /wɑn/，真的唸 /wʌn/，跟 one 一樣）。拼音地圖、⚔️ 出題時拿掉，**那一筆留在原來的位置 ＝ 題號不變**（`_qwords_build.js` `OFF`）。668 個字跟 CMU 美式字典比過，只有這一個不對。
 - ⚡ 現場任務：`live/CLAUDE.md` 最上面。⚔️ 左右對戰：接好了（2026-12-25，`vs/_h4.js`，三、四年級各 13 個主題；規格 `vs/CLAUDE.md` 最上面）。**改了題目要接著跑 `node vs/_build.js` ➜ `node live/_build.js` ➜ `node score/_build.js`。**
 - 老師看板的選項文字（`heart/_bank.json`）：小的注音先唸，寫在前面（name 的 a ＝ ㄝ一），而且有 🔊。
