@@ -4,7 +4,7 @@
   var U = E3.U, C = A.C, V = U.V, rnd = U.rnd, eo = U.eo, clamp = U.clamp, lerp = U.lerp, GR = -17, UL = ['meteor', 'sword', 'storm'];
   function foe(s, g) { return g.s[1 - s.k]; }
   function hurt(g, s, p, r, dm, k, big) { var O = foe(s, g), n = O.ft.hit(p, r, 7 + k * 3); if (O.koT > 0) return; O.M.hurt(k * .5); if (n > 0) g.e.rocks(p, 6 + n, 5, .1); g.hit(O, dm, V(p.x, p.y + 1.1, p.z + .6)); }
-  A.def('siege', { name: '彈射 攻城', how: '點一下對的字；排好一句，轟垮對手的城堡！', gap: 1.7, cy: .44, ci: .87,
+  A.def('siege', { hit1: function (g, s) { if (s.koT > 0 || foe(s, g).koT > 0) return; s.v = null; this.shoot(g, s, 1); }, name: '彈射 攻城', how: '點一下對的字；排好一句，轟垮對手的城堡！', gap: 1.7, cy: .44, ci: .87,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '按住 那個 字，<u>往後 拉</u>，放開！', '湊完 一句 ➜ <u>大招</u>！'],
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
     calm: { s3: '湊完一句 ➜ <u>攻城大招</u>！', busy: function (g) { return g.s.some(function (s) { return s.koT > 0 || g.t < (s.uE || 0); }); }, full: function (g, s) { var e = g.e, O = foe(s, g), ft = O.ft, test = function (p) { return p.y < ft.y + .25 && Math.abs(p.x - ft.x) < ft.w || ft.near(p, .5) || p.y < -4; }; s.uE = g.t + 2.9; s.un = s.un === undefined ? s.k : s.un + 1; g.after(.05, function () { e.rune(V(s.M.x, s.M.y + .02, s.M.z), 1.5, { c: s.col2, d: s.col, k: s.un % 6, m: 1.6 }); if (O.koT > 0 || g.phase === 'end') return; C.ult[UL[s.un % 3]](g, s, V(ft.x, ft.y, ft.z + .3), function (dm, k, p, last) { hurt(g, s, V(p.x, Math.max(p.y, ft.y + (last ? .8 : rnd(.8, 2.4))), p.z), last ? 1.5 : .7, dm, k); }, test); }); }, word: function (g, s, i) { if (i) { s.M.fl = .25; g.e.ring(s.B.n.clone(), .8, { c: s.col2, m: .28 }); } } },

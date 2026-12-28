@@ -20,7 +20,7 @@
     else { gather(.4, .9); e.pillar(V(F.hx, 0, F.hz - .8), .95, 9, { c: s.col, m: 1.3, a: .8 }); var H = 0; for (var j = 0; j < 7; j++) g.after(.42 + j * .1, function () { H++; var x = O.hx + rnd(-1, 1) * (H === 7 ? 0 : 1.1), z = O.hz + rnd(-.2, .7), top = V(x + rnd(-1.5, 1.5), 8, z - .4), b = V(x, .05, z); e.bolt(top, b, { c: s.col2, w: H === 7 ? .3 : .15, m: .32 }); e.light(V(x, 1.2, z + 1), s.col2, 34, 12, .2); e.shock(b, H === 7 ? 3.4 : 1.4, { c: s.col2, m: .4 }); e.sparks(V(x, .2, z), 12, 6, s.col2, .32); if (H % 2) strike(g, s, 5, .8, 1.6); if (H === 7) { e.boom(V(O.hx, .4, O.hz + .2), s.fc, s.fd, 1.3); e.shake(g.phase === 'tut' ? .15 : .36); strike(g, s, 8, 1.4, 1.5); } }); end(1.35); }
   }
 
-  A.def('blade', { name: '劍氣 對決', how: '點一下對的字；排好一句，衝過去一斬！', gap: 1.6,
+  A.def('blade', { hit1: function (g, s) { var F = g.F[s.k]; if (s.koT > 0) return; F.q.push(1); next(g, F); }, name: '劍氣 對決', how: '點一下對的字；排好一句，衝過去一斬！', gap: 1.6,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '手指 <u>劃過</u> 那個 字 ➜ 斬！', '湊完 一句 ➜ <u>大招</u>！'],
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
     calm: { s3: '湊完一句 ➜ <u>劍氣大招</u>！', busy: function (g) { return g.s.some(function (s) { return s.koT > 0; }) || g.F.some(function (F) { return F.busy || F.q.length; }); }, full: function (g, s) { var F = g.F[s.k]; F.q.push('U'); next(g, F); }, word: function (g, s, i) { if (i) g.F[s.k].fl = .25; } },
