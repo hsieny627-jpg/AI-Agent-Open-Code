@@ -1,0 +1,34 @@
+diff --git a/review2/_andika.js b/review2/_andika.js
+index a6169e8e..4e6f04ad 100644
+--- a/review2/_andika.js
++++ b/review2/_andika.js
+@@ -9,7 +9,7 @@ const TAG = '<style id="r2andika">@font-face{font-family:Andika;src:url(%F%/andi
+  * R2HIDE = 1 ＝ 學生 打開 任何 Review 2 頁 只 看到「🔒 老師 還沒 開放」；
+  * 老師 專用（teacher.html、result.html、qr.html）不 鎖；在 這台 電腦 登入 過 老師看板（localStorage t25ok，30 天）也 打得開。
+  * 要 重新 開放：R2HIDE 改 0，再 跑 node review2/_andika.js（或 任何 review2 build）。 */
+-const R2HIDE = 1, NOLOCK = /^(teacher|result|qr|retro|mysay|saysee)\.html$/;   /* mysay（學生自己打號碼，開關 ＝ 老師專區⑤）、saysee（只有老師看板登入過的電腦）自己擋 */
++const R2HIDE = 1, NOLOCK = /^(teacher|result|qr|retro|mysay|saysee|demo)\.html$/;   /* mysay（學生自己打號碼，開關 ＝ 老師專區⑤）、saysee（只有老師看板登入過的電腦）自己擋 */
+ /* 2026-12-13 第一百一十六次（老師 Q3 甲、Q4 甲）：Review 2 **一班 一班 開放**（老師 在 review2/teacher.html〔🔓 每 一班 開放〕設定，存 Firebase rooms/9000/r2open）：
+  *   沒 設 ＝ 🔒 跟 以前 一樣 鎖著；'pp' ＝ 🧪 前測 ➜ 上課 ➜ 後測（406：真正 的 起點；這 一班 前後測、問卷 打開 ＝ window.R2MODE 'pp' ➜ _toff.js R2TOFF 0）；
+  *   'rt' ＝ 🔁 作品 開放＋回溯 問卷（410／409／402：已經 練過，不 補 前測；比 第一次 vs 最近 一次）。
+@@ -33,7 +33,9 @@ function lockFn(DB) {
+   if (DB && window.fetch) fetch(DB + '/rooms/9000/r2open.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { v = v || {}; try { localStorage.setItem('r2open', JSON.stringify(v)); } catch (e) {} if (cls && (v[cls] || '') !== m) location.reload(); }, function () {});
+ }
+ const LOCK = '<script id="r2hide">(' + lockFn.toString() + ')(' + JSON.stringify(DB) + ');</script>';
+-function fix(file, fontDir) { let s = fs.readFileSync(file, 'utf8'); s = s.replace(/<style id="r2andika">[\s\S]*?<\/style>/, '').replace(/<script id="r2hide">[\s\S]*?<\/script>/, '');
++/* 2026-12-28（老師訊息 126 第 3 點）：🧭 評審體驗版 demo.html 把這一頁放在框裡 ➜ 最先叫外面的 R2DEMO.install()（資料全部留在評審的瀏覽器裡、不連真的雲端）；平常打開（沒有框）＝ 什麼都不做 */
++const DEMO = '<script id="r2demo">try{if(window.parent!==window&&window.parent.R2DEMO)window.parent.R2DEMO.install(window)}catch(e){}</script>';
++function fix(file, fontDir) { let s = fs.readFileSync(file, 'utf8'); s = s.replace(/<script id="r2demo">[\s\S]*?<\/script>/, ''); if (path.basename(file) !== 'demo.html') s = s.replace(/<head>/i, m => m + DEMO); s = s.replace(/<style id="r2andika">[\s\S]*?<\/style>/, '').replace(/<script id="r2hide">[\s\S]*?<\/script>/, '');
+   const t = TAG.replace(/%F%/g, fontDir) + (R2HIDE && !NOLOCK.test(path.basename(file)) ? LOCK : ''); if (!/<\/head>/i.test(s)) return 0; s = s.replace(/<\/head>/i, t + '</head>'); fs.writeFileSync(file, s); return 1; }
+ function run() { let n = 0; const D = __dirname;
+   fs.readdirSync(D).filter(f => /\.html$/.test(f)).forEach(f => { n += fix(path.join(D, f), '../words/fonts'); });
+diff --git a/review2/_secret.css b/review2/_secret.css
+index edd5256e..f158cde0 100644
+--- a/review2/_secret.css
++++ b/review2/_secret.css
+@@ -163,3 +163,5 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+ .rcs{display:flex;flex-direction:column;align-items:center}
+ 
+ /* 第一百四十九次 */.rcnx{display:flex;align-items:center;justify-content:center;min-height:84px;width:min(100%,720px);margin:14px auto;border:0;border-radius:24px;text-decoration:none;font-family:inherit;font-weight:900;font-size:clamp(26px,3.8vh,36px);color:#3A2600;background:linear-gradient(#FFE07A,#F5B829);box-shadow:0 7px 0 #9A6B00;cursor:pointer;padding:6px 20px}#rcturn{position:fixed;inset:0;z-index:60;background:#0B1030;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;color:#fff}#rcturn .t1{font-size:clamp(36px,6vh,58px);font-weight:900;color:#FFE38A}#rcturn .t2{font-size:clamp(24px,3.6vh,34px);font-weight:800;color:#CFE0FF}
++/* 登入列放在上面那一排（2026-12-28：以前比那一排高，〔👋 登出〕的上緣被切掉）*/
++.top #scbar{margin:0;padding:2px 6px;border:0;background:none;flex-wrap:nowrap}.top #scbar button{min-height:44px;padding:2px 16px;font-size:20px}.top #scbar b{font-size:20px}
