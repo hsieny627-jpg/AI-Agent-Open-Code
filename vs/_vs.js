@@ -106,9 +106,9 @@ var VS = (function () {
     var ty = function (x) { return String(x).replace(/^\d+/, ''); }; if (r < 0) r = go(all.filter(function (j) { return !!B[j].ls === !!q.ls && ty(B[j].f) === ty(f) && !!B[j].dg === !!q.dg && !!B[j].hw === !!q.hw; }));
     if (r < 0) r = go(all.filter(function (j) { return !!B[j].ls === !!q.ls && !!B[j].dg === !!q.dg && !!B[j].hw === !!q.hw; })); if (r < 0) r = go(all); return r < 0 ? i : r; }
   /* 右邊的題型：跟左邊不同（照學習順序的主題 ➜ 同一關，題目不同）；左邊是聽力 ➜ 右邊也是同一種聽力（一樣難，才公平）。每一種題型，兩個人出的次數差不多 */
-  function pickFam2(f, o) { if (TOPIC && TOPIC.seq) return f; var B = BK(), l = !!(o != null && B[o].ls), ks = Object.keys(S.F).filter(function (x) { return S.F[x].some(function (i) { return !!B[i].ls === l; }); }); if (l || ks.length < 2) return ks.indexOf(f) >= 0 ? f : ks[0] || f; var ok = function (x) { return ks.indexOf(x) >= 0; }, b = S.bag2 = (S.bag2 || []).filter(ok), i; if (!b.length || b.every(function (x) { return x === f; })) b = S.bag2 = b.concat(TOPIC && TOPIC.bag ? spread(TOPIC.bag.filter(ok)) : shuf(ks)); for (i = 0; i < b.length; i++) if (b[i] !== f) return b.splice(i, 1)[0]; return f; }
+  function pickFam2(f, o) { if (TOPIC && TOPIC.seq) return f; var B = BK(), l = !!(o != null && B[o].ls), ks = Object.keys(S.F).filter(function (x) { return S.F[x].some(function (i) { return !!B[i].ls === l; }); }); if (l || ks.length < 2) return ks.indexOf(f) >= 0 ? f : ks[0] || f; var C = S.nf || [{}, {}], sc = function (x) { return (C[0][x] || 0) - (C[1][x] || 0); }, L = shuf(ks.filter(function (x) { return x !== f; })).sort(function (a, b) { return sc(b) - sc(a); }); return ks.indexOf(f) >= 0 && sc(f) - sc(L[0]) > 2 ? f : L[0]; }   /* 左邊出過、右邊還沒出的題型先出 ➜ 一場下來兩個人每一種題型一樣多（差不到 3 題）*/
   function round() {
-    if (!S || S.over) return; S.r++; var two = !!(S.side[0] && S.side[1]), fq = TOPIC && TOPIC.seq ? pickFam() : null, fs = [null, null], items = [null, null], rc = [false, false], rd = [false, false], f;
+    if (!S || S.over) return; S.r++; if (A3ON() && VSA3.ok()) VSA3.warm(); var two = !!(S.side[0] && S.side[1]), fq = TOPIC && TOPIC.seq ? pickFam() : null, fs = [null, null], items = [null, null], rc = [false, false], rd = [false, false], f;
     /* 每個人出自己的題：① 上次錯的類似題（2026-12-09 第九十二次 老師 1 甲：第 2 次以後 10 題，錯幾題先出幾題）② 剛剛錯的，隔 2 題換一題再考 ③ 新的題目 */
     [0, 1].forEach(function (k) { var sd = S.side[k], o = items[1 - k], j, w; if (!sd) return;
       /* 可以配對面那一題嗎（題目、句子、答案不同，聽力配聽力）*/ var fit = function (x) { return (S.F[x.f] || []).some(function (i) { return i !== x.i && lsk(i, o) && okPair(o, i); }); };
@@ -117,7 +117,7 @@ var VS = (function () {
       fs[k] = fq || (o == null ? pickFam() : pickFam2(fs[0], o)); if (o != null && !fit({ f: fs[k], i: -1 }) && fit({ f: fs[0], i: -1 })) fs[k] = fs[0]; items[k] = pickFor(k, fs[k], [], o); });
     f = fs[0] || fs[1]; S.lastF = f;
     [0, 1].forEach(function (k) { if (items[k] == null || !(rc[k] || rd[k]) || !isEZ(BK()[items[k]])) return; var o = items[1 - k]; items[k] = noEZ(items[k], (o != null ? [o] : []).concat(S.side[k].seen.slice(-6))); });
-    if (two) items[1] = mate(items[0], items[1], fs[1], 1);
+    if (two) { items[1] = mate(items[0], items[1], fs[1], 1); S.nf = S.nf || [{}, {}]; [0, 1].forEach(function (k) { var x = (BK()[items[k]] || {}).f; S.nf[k][x] = (S.nf[k][x] || 0) + 1; }); }
     var nO = function (i) { return BK()[i].o.length; }, base = function (n) { var b = []; for (var j = 0; j < n; j++) b.push(j); return b; };
     var ordL = shuf(base(nO(items[0] != null ? items[0] : items[1]))), ordR, tr = 0; do { ordR = shuf(base(nO(items[1] != null ? items[1] : items[0]))); } while (two && ordR.length > 1 && !two2(items[0], items[1]) && ordR.indexOf(0) === ordL.indexOf(0) && ++tr < 60);   /* 正確答案的位置（A B C D、顏色）也不同 ➜ 照抄位置也沒有用 */
     S.cur = { f: f, t0: Date.now(), q: [0, 1].map(function (k) { return S.side[k] ? { i: items[k], f: BK()[items[k]] ? BK()[items[k]].f : f, ord: k ? ordR : ordL, pick: null, ms: null, rc: rc[k], rd: rd[k], t0: Date.now(), wt: 0 } : null; }) };
@@ -477,7 +477,7 @@ var VS = (function () {
       if (its.length) { var nt = document.createElement('div'); first.appendChild(nt); L3.run({ host: $('#h0').parentNode, items: its, note: nt, stop: stopSay, scroll: true, alive: function () { return !!(S && S.over); } }); } } }
 
   /* ── 登入：左 ➜ 右（自己 的 5 碼＋密碼；一樣 的 號碼 不行；要 是 這 一班）── */
-  function cover(t, sub, btn) { var o = $('#vcv'); o.innerHTML = '<div class="vci">' + t + '</div>' + (sub ? '<div class="vcs">' + sub + '</div>' : '') + (btn || ''); o.hidden = false; }
+  function cover(t, sub, btn) { var o = $('#vcv'); o.classList.remove('i1', 'i2', 'i3'); o.innerHTML = '<div class="vci">' + t + '</div>' + (sub ? '<div class="vcs">' + sub + '</div>' : '') + (btn || ''); o.hidden = false; }
   var LH = null;   /* 2026-12-23 第一百四十五次：老師 重新 開始／改 設定 ＝ 登入 畫面 重 來，舊 的 按鈕 監聽 一定 先 拿掉（以前 會 疊 兩 個 ➜ 按 一次 登入 跳 兩 次）*/
   function login(after) {
     if (LH) { document.removeEventListener('click', LH); LH = null; }
@@ -509,7 +509,8 @@ var VS = (function () {
     if (A3ON()) L = [S && !S.side[1] && VSA3.me() ? ['🙋', '今天只有你一個人：整個畫面都是你的主角，對手 ＝ 電腦'] : L[0], L[1], LS, L[2], L[5], live() && !LS ? ['🎯', '目標 <b>' + goal() + ' 題</b>；做完還有時間，就繼續答題、繼續對戰'] : null];
     else if (LS) L.splice(2, 0, LS);
     L = L.filter(Boolean); cover('<span class="vih">⚔️ 左右 對戰：' + MODE[vm] + '</span>', pmh + '<ol class="vil">' + L.map(function (x) { return '<li><i>' + x[0] + '</i><span>' + x[1] + '</span></li>'; }).join('') + '</ol>', '<button id="vok" class="vbig" disabled>✅ 我們 懂 了，開始！</button>');
-    var b = $('#vok'); setTimeout(function () { b.disabled = false; }, window.__VSFAST ? 50 : 3000);
+    var b = $('#vok'), V = $('#vcv'), fitI = function () { if (!document.body.contains(b)) { window.removeEventListener('resize', fitI); return; } V.classList.remove('i1', 'i2', 'i3'); ['i1', 'i2', 'i3'].some(function (c) { if (V.scrollHeight <= V.clientHeight + 1) return true; V.classList.add(c); return false; }); };   /* 說明比較長（聽力、第 2 次）或平板直放 ➜ 字和間隔縮一點，〔開始〕一定看得到 */
+    fitI(); setTimeout(fitI, 700); window.addEventListener('resize', fitI); setTimeout(function () { b.disabled = false; }, window.__VSFAST ? 50 : 3000);
     b.onclick = function () { if (b.disabled) return; $('#vcv').hidden = true; done(); };
   }
   function begin(vm, A, B) {
@@ -570,5 +571,5 @@ var VS = (function () {
     CRP = { room: m[1], t: 0 }; var D = DB(); if (!D) { cover('📶 現場任務 還沒 開'); return; }
     cover('⏳ 等 老師 開始 ⚔️ 左右 對戰…'); D.poll('rooms/' + CRP.room + '/cr', 900, crOn); }
   window.xForce = function () { if (!S || S.over) return false; var did = send(); endView('⏰ 時間 到！成績 送 給 老師 了。<br>👀 請 看 大螢幕：排行榜 和 頒獎 典禮'); return did; };
-  return { _ez: { is: isEZ, no: noEZ }, init: init, tap: tap, st: function () { return S; }, bk: function () { return BK(); }, T: function () { return T; }, topic: function () { return TOPIC && TOPIC.k; }, _round: round, _seq: function () { return !!(TOPIC && TOPIC.seq); }, _show: function (k, i, m) { var q = BK()[i], o = q.o.map(function (x, j) { return j; }); S.cur.rev = 0; S.cur.q[k] = { i: i, f: q.f, ord: shuf(o), pick: null, ms: null, rd: 1, pm: m && !q.dg && !q.hw ? fitPM(m, q) : '' }; draw(k); return $('#h' + k); }, _load: function (tp, cb) { loadTopic(tp, cb); }, _reveal: reveal, _draw: draw, _bm: function () { return BM.v; }, _fin: function () { return isFin(); }, _fit: function (pm) { var B = BK(), n = 0; for (var i = 0; i < B.length; i++) if (!B[i].dg && fitPM(pm, B[i]) === pm) n++; return [n, B.length]; } };
+  return { _ez: { is: isEZ, no: noEZ }, okPair: okPair, init: init, tap: tap, st: function () { return S; }, bk: function () { return BK(); }, T: function () { return T; }, topic: function () { return TOPIC && TOPIC.k; }, _round: round, _seq: function () { return !!(TOPIC && TOPIC.seq); }, _show: function (k, i, m) { var q = BK()[i], o = q.o.map(function (x, j) { return j; }); S.cur.rev = 0; S.cur.q[k] = { i: i, f: q.f, ord: shuf(o), pick: null, ms: null, rd: 1, pm: m && !q.dg && !q.hw ? fitPM(m, q) : '' }; draw(k); return $('#h' + k); }, _load: function (tp, cb) { loadTopic(tp, cb); }, _reveal: reveal, _draw: draw, _bm: function () { return BM.v; }, _fin: function () { return isFin(); }, _fit: function (pm) { var B = BK(), n = 0; for (var i = 0; i < B.length; i++) if (!B[i].dg && fitPM(pm, B[i]) === pm) n++; return [n, B.length]; } };
 })();

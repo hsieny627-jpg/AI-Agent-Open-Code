@@ -33,6 +33,12 @@ var VSA3 = (function () {
   /* 每一場換一種：全部輪過一次才會再出（這台平板記得上次玩到哪裡）*/
   function next() { if (!bag.length) { var o = []; try { o = JSON.parse(localStorage.getItem(BKY) || '[]').filter(function (m) { return ORD.indexOf(m) >= 0; }); } catch (e) { } if (!o.length) { o = shuf(ORD); var e = o.filter(function (m) { return EASY.indexOf(m) >= 0; })[0]; if (e) { o.splice(o.indexOf(e), 1); o.unshift(e); } } bag = o; } var m = bag.shift(); try { localStorage.setItem(BKY, JSON.stringify(bag)); } catch (e) { } return ORD.indexOf(m) >= 0 || !ORD.length ? m : next(); }
 
+  /* 答題的時候，先在背景把下一場的圖、模型下載好（2026-12-29：一種 4～7 MB，全班同時開打才下載會等很久）。清單 ＝ vs/_a3pre.json（node vs/_a3pre.js 真的開每一種玩法記下來的），一個一個慢慢下載，不搶網路 */
+  var PRE = {}/*PREX*/, wm = {}, wb = 0;
+  function peek() { var m = next(); bag.unshift(m); try { localStorage.setItem(BKY, JSON.stringify(bag)); } catch (e) { } return m; }
+  function warm() { if (st !== 2 || !ME || wb || !on() || !window.fetch) return; var m = String(peek() || '').replace(/_1$/, ''), L = (PRE.all || []).concat(PRE[m] || []).filter(function (u) { return !wm[u]; }); if (!L.length) return; wb = 1;
+    (function nx(i) { if (i >= L.length || G) { wb = 0; return; } wm[L[i]] = 1; fetch(BASE + L[i]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function () { nx(i + 1); }, function () { wm[L[i]] = 0; setTimeout(function () { nx(i + 1); }, 400); }); })(0); }
+
   /* ── 一題 ➜ 對戰裡照順序點的句子：{w:[英文字], g:[正下方的中文], z:整句中文}；不能用的題目（單字、字母）＝ null ── */
   function lines(q, tk) { var az = clean(q.az), out = [];
     if (/^ri\d_[16]$/.test(tk || '') && q.ag && q.ag.length === 1) return one([['I', '我'], ['like', '喜歡'], [clean(q.ag[0][0]) + '.', clean(q.ag[0][1])]], '我 喜歡 ' + clean(q.ag[0][1]) + '。');
@@ -87,5 +93,5 @@ var VSA3 = (function () {
     if (typeof A3.pickMe !== 'function' || sides.every(function (s) { return s.who || s.bot; })) { sides.forEach(function (s, k) { if (!s.who) s.who = sides[1 - k].who === 'b25' ? 'b24' : 'b25'; }); end(); return; }
     box = document.createElement('div'); box.id = 'va3'; var h = document.createElement('div'); h.id = 'va3h'; box.appendChild(h); document.body.appendChild(box); document.body.classList.add('va3on'); iv2 = setTimeout(end, window.__VSA3PICK || 30000);
     try { P = A3.pickMe({ host: h, base: '../world1/h/', sides: sides, wait: window.__VSA3PICK || 15000, done: end }); PK = P; } catch (e) { end(); } }
-  return { me: function () { return !!ME; }, load: load, use: use, solo1: solo1, only: only, on: on, ok: function () { return st === 2; }, play: play, pick: pick, stop: stop, lines: lines, fall: fall, used: used, who: who, st: function () { return { st: st, bad: bad, mode: cur, G: G, on: !!box }; }, _bag: function (L) { bag = L.slice(); }, ORD: function () { return ORD.slice(); } };
+  return { me: function () { return !!ME; }, load: load, warm: warm, _pre: function () { return { L: PRE, wm: wm }; }, use: use, solo1: solo1, only: only, on: on, ok: function () { return st === 2; }, play: play, pick: pick, stop: stop, lines: lines, fall: fall, used: used, who: who, st: function () { return { st: st, bad: bad, mode: cur, G: G, on: !!box }; }, _bag: function (L) { bag = L.slice(); }, ORD: function () { return ORD.slice(); } };
 })();
