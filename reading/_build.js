@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), D = __dirname, DATA = require('./_data.js');
 const rd = f => fs.readFileSync(path.join(D, '..', f), 'utf8');
 const DUR = (() => { try { return JSON.parse(fs.readFileSync(path.join(D, 'au', '_dur.json'), 'utf8')); } catch (e) { return {}; } })();
-const S = {}; [3, 4].forEach(g => { S[g] = { title: DATA[g].title, zt: DATA[g].zt, segs: DATA[g].segs.map((s, i) => { const k = 'g' + g + '_' + String(i + 1).padStart(2, '0'); if (!fs.existsSync(path.join(D, 'au', k + '.mp3'))) throw new Error('沒有 語音 ' + k); return { en: s[0], zh: s[1], tip: s[2], emo: s[3], au: 'au/' + k + '.mp3', d: DUR[k] || 3 }; }) }; });
+const S = {}; [3, 4].forEach(g => { S[g] = { title: DATA[g].title, zt: DATA[g].zt, segs: DATA[g].segs.map((s, i) => { const k = 'g' + g + '_' + String(i + 1).padStart(2, '0'); if (!fs.existsSync(path.join(D, 'au', k + '.mp3'))) throw new Error('沒有 語音 ' + k); ['b', 'c'].forEach(v => { if (!fs.existsSync(path.join(D, 'au', v, k + '.mp3'))) throw new Error('沒有 語音 ' + v + '/' + k); }); return { en: s[0], zh: s[1], tip: s[2], emo: s[3], au: 'au/b/' + k + '.mp3', d: DUR['b/' + k] || 3, db: DUR['b/' + k] || 3, dc: DUR['c/' + k] || 3 }; }) }; });
 /* 第一百一十三次 老師 4(1)：每 一個 英文 字 正下方 的 中文、雙語注音／KK／IPA（右上角 切換，預設 無）*/
 const GL = require('./_gloss.js'), { zy } = require('../lesson/_zy.js');
 const ze = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
