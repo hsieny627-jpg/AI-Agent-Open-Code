@@ -351,4 +351,4 @@ var baseCSS = CSS; CSS = baseCSS + CZ.CSS + H2CSS + GX.CSS + '#pgBack:disabled{o
 /* 量測、語音 收集 用：全部 的 卡 */
 var ALL = [].concat(TAB1, TAB2, TAB3, TAB4B, TAB4A, TAB5B, TAB5A, TAB6, TAB7, XM.TAB);
 
-module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX, GLX: { we: '我們', they: '他們', good: '好的', job: '工作', try: '試', again: '再一次' }, ALL: ALL, SAY3: SAY3, mkFix: mkFix, baseCSS: baseCSS };
+module.exports = { SIL: SIL, CONTR: CONTR, ICON: ICON, SUB: SUBX, TABS34: TABS1, U1: [], U2: [], RV1: [], RV2: [], TABS1: TABS1, PAGES: PAGES, CSS: CSS, TRX: require('./_tq_data.js').TRX, GLX: Object.assign({}, XM.GLX, { we: '我們', they: '他們', good: '好的', job: '工作', try: '試', again: '再一次' }), ALL: ALL, SAY3: SAY3, mkFix: mkFix, baseCSS: baseCSS };

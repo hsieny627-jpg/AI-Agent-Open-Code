@@ -93,8 +93,10 @@ const TQ = [
   { k: 'trap', o: ['gift', 'stocking', 'Santa Claus', 'Christmas tree'], q: '🎁 = ?', h: '禮物 ＝ gift。' },
   { k: 'trap', o: ['Merry Christmas.', 'Merry christmas.', 'merry Christmas.', 'Merry Christmas'], q: C, h: 'Christmas 第一個字母大寫；句子開頭大寫、最後有句點。' }
 ];
-const TRX = { 'Merry Christmas.': '耶誕 快樂。' };
+const TRX = { 'Merry Christmas.': '耶誕 快樂。', 'stocking': '長襪', 'gift': '禮物', 'Christmas tree': '耶誕樹', 'Santa Claus': '耶誕老人' };
+/* 答錯頁：每一個英文字正下方的中文（2026-12-29：以前這 5 題的答錯頁沒有中文）*/
+const GLX = { stocking: '長襪', gift: '禮物', christmas: '耶誕節', tree: '樹', santa: '耶誕', claus: '老人', merry: '快樂的' };
 /* 引擎的卡片中間多放一張圖（只有這一頁） */
 const REP = [["    tk.map(tkHTML).join('')+'</div></div>';", "    tk.map(function(x,n,a){return (x.br?'<i class=\"lbr b'+x.br+'\"></i>':'')+tkHTML(x,n,a)}).join('')+'</div></div>';", 1],
   ["'</span><div id=\"cardIn\">'+sceneHTML(c)+h+", "'</span><div id=\"cardIn\">'+sceneHTML(c)+(c.xpic||'')+h+", 1]];
-module.exports = { TAB, CSS, HTML: '<script>(' + JS.toString() + ')()</script>', AUD, MISS, TQ, TRX, REP, SC, W };
+module.exports = { TAB, CSS, HTML: '<script>(' + JS.toString() + ')()</script>', AUD, MISS, TQ, TRX, GLX, REP, SC, W };
