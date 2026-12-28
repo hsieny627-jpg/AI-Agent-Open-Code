@@ -8,8 +8,11 @@
  * HS.storm(v) 天空：1 ＝ 晚上（剛開始）➜ 0 ＝ 天亮（題目都做完）*/
 (function () {
   'use strict';
-  var K = ['h', 'c', 'f'], RT = 370 / 300, CY = .42, BT = .965, B = null, P = [], CUR = [], SG = null, R = null, IM = 'heart/img/lp', HS = window.HS = { ok: 0, u: 10, max: 11.6 };
-  function mk(i) { var o = P[i] = {}; K.forEach(function (k) { var d = document.createElement('i'); d.className = k; d.innerHTML = '<span><u></u><b></b><img class="n" alt="" src="' + IM + '_' + k + '0.webp"><img class="m" alt="" src="' + IM + '_' + k + '1.webp"></span>'; B.appendChild(d); o[k] = { d: d, x: 0, y: 0, w: 0, v: 0 }; }); return o; }
+  var K = ['h', 'c', 'f'], RT = 370 / 300, CY = .42, BT = .965, B = null, P = [], CUR = [], SG = null, R = null, IM = 'heart/img/lp', ST = '', HS = window.HS = { ok: 0, u: 10, max: 11.6 };
+  /* 2026-12-29（老師訊息 92 第 7 點）：小圓燈三種樣子：'' 圖案（預設）、t 文字（頭、心、腳）、e 表情 */
+  function im(k, on) { return IM + ST + '_' + k + on + '.webp'; }
+  HS.sty = function (v) { if (v !== undefined && /^[te]?$/.test(v)) { ST = v; P.forEach(function (o) { K.forEach(function (k) { o[k].d.querySelector('.n').src = im(k, 0); o[k].d.querySelector('.m').src = im(k, 1); }); }); } return ST; };
+  function mk(i) { var o = P[i] = {}; K.forEach(function (k) { var d = document.createElement('i'); d.className = k; d.innerHTML = '<span><u></u><b></b><img class="n" alt="" src="' + im(k, 0) + '"><img class="m" alt="" src="' + im(k, 1) + '"></span>'; B.appendChild(d); o[k] = { d: d, x: 0, y: 0, w: 0, v: 0 }; }); return o; }
   /* x ＝ 中間，y ＝ 燈座踩在哪裡 */
   function put(i, k, x, y, w) { var q = (P[i] || mk(i))[k], s = q.d.style, h = w * RT; q.x = x; q.y = y - h * BT; q.w = w; if (!q.v) { s.transition = 'none'; } s.width = w + 'px'; s.height = h + 'px'; s.transform = 'translate(' + (x - w / 2) + 'px,' + q.y + 'px)'; if (!q.v) { void q.d.offsetWidth; s.transition = ''; q.d.classList.add('v'); } q.z = 1; }
   function lay() {
