@@ -251,6 +251,7 @@ ${require('../score/_why3.js').js}
 ${require('../score/_l3.js').js}
 ${fs.readFileSync(path.join(__dirname, '_zh150.js'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, '_a3.js'), 'utf8')}
+${fs.readFileSync(path.join(__dirname, '_try.js'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
 VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
