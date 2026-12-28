@@ -77,7 +77,7 @@
   G.holdC = function () { var c = this.e.C; if (c && c.p) { this.cHo = [c.p.clone(), c.l.clone(), c.fov]; c.init = 0; } };
 
   /* ===== 時間：不震、不閃；大招一個一個演 ===== */
-  G.sim = function (dt) { var g = this; O.sim.call(g, dt); if (!g.calm) return; var e = g.e, h = g.cHo, on = g.phase === 'play' || g.phase === 'tut'; if (g.cQ.length && on && !g.mode.calm.busy(g)) g.mode.calm.full(g, g.cQ.shift()); /* 大招可能會動鏡頭 ➜ 最後才把鏡頭放回去 */ e.CV.forEach(function (c) { if (c) c.sh = 0; }); e.pp.fl = 0; e.pp.ca = 0; if (h && !(g.mode.views > 1) && on) { e.C.p.copy(h[0]); e.C.l.copy(h[1]); e.C.fov = h[2]; e.C.sp = 1; e.C.ro = 0; } };
+  G.sim = function (dt) { var g = this; O.sim.call(g, dt); if (!g.calm) return; var e = g.e, h = g.cHo, on = g.phase === 'play' || g.phase === 'tut'; if (g.cQ.length && on && !g.mode.calm.busy(g)) g.mode.calm.full(g, g.cQ.shift()); /* 大招可能會動鏡頭 ➜ 最後才把鏡頭放回去 */ e.CV.forEach(function (c) { if (c) c.sh = 0; }); e.pp.fl = 0; e.pp.ca = 0; if (h && !(g.mode.views > 1) && !g.mode.one && on) { e.C.p.copy(h[0]); e.C.l.copy(h[1]); e.C.fov = h[2]; e.C.sp = 1; e.C.ro = 0; } };
   /* 🔒 誰贏 ＝ 排好比較多句的人（一樣多 ➜ 看下一句放了幾個字 ➜ 再看血量或公尺）*/
   G.val = function (s) { var g = this; if (!g.calm) return O.val.call(g, s); /* 賽車（自己的操作）：跑得比較遠的人贏。每放對一個字就往前衝，所以還是看放對幾個字 */ if (g.opt.act && g.mode.far) return s.dist || 0; return s.done * 1000 + s.wi * 10 + Math.min(9, g.mode.val ? g.mode.val(g, s) / 1000 : s.hp * .05); };
   G.finish = function () { var g = this; if (g.calm && g.phase !== 'end') { /* 還在排隊的大招 ＝ 直接算，不可以白白排好一句 */ g.cQ.forEach(function (s) { if (g.solo) return; var t = g.s[1 - s.k]; g.hit(t, 26, [0, 0], { num: '' }); }); g.cQ = []; g.cHn.concat(g.cDn).forEach(function (x) { x.innerHTML = ''; }); } O.finish.call(g); };

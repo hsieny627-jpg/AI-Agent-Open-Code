@@ -28,11 +28,12 @@
   o.cs = [.46, .35, .42];
   o.stage = function (g, e) { W.INV = W.inv({ ex: 1.02, sat: 1.16, con: 1.07 }); R.stage.call(this, g, e); W.INV = W.inv({ ex: 1.02, sat: 1.16, con: 1.07 }); ME.sun(e, [-.42, .62, .66]); e.pp.bloom = .6; g.F = g.s.map(function (s) { return s.f; }); g.F[0].fo = g.F[1]; g.F[1].fo = g.F[0]; W.fxT();
     /* 左右兩個畫面裡，對手的位置不一樣：骨架要跟著重新算一次，不然看不到人 */
-    var pv = e.preView; e.preView = function (k) { pv.call(e, k); g.F.forEach(function (f) { if (!f.sks) { if (!f.on) return; f.sks = []; f.h.root.traverse(function (z) { if (z.skeleton && f.sks.indexOf(z.skeleton) < 0) f.sks.push(z.skeleton); }); } f.sks.forEach(function (z) { z.frame = -1; }); }); }; };
+    if (this.one) e.pv1 = 1; var pv = e.preView; e.preView = function (k) { pv.call(e, k); g.F.forEach(function (f) { if (!f.sks) { if (!f.on) return; f.sks = []; f.h.root.traverse(function (z) { if (z.skeleton && f.sks.indexOf(z.skeleton) < 0) f.sks.push(z.skeleton); }); } f.sks.forEach(function (z) { z.frame = -1; }); }); }; };
   o.calm = { s3: '排好一句 ➜ <u>往上劃</u>，超級加速！', busy: function () { return 0; }, full: function (g, s) { ME.full(g, s); }, word: R.calm.word };
   /* 大招：飛越斷橋、光之隧道、彗星衝刺（輪流）*/
   o.ult = function (g, s, f, done) { var m = this, n = (s.done || 1) - 1, e = g.e; f.act = 1; if (n % 3 === 2) { s.ub = 1; s.ut = 'comet'; s.u0 = g.t; s.C.cn.visible = true; for (var i = 0; i < 6; i++) g.after(.1 + i * .2, function () { e.ring(V(s.C.G.position.x, 1.1, -3.4), 1.7, { c: f.fx, m: .4 }).o.layers.set(1 + s.k); }); g.after(1.5, function () { if (s.ut === 'comet' && s.ub) m.endU(g, s); }); } else { s.un = n % 3 + s.k; R.ult.call(m, g, s); } var t0 = g.t, chk = function () { if (s.ub || g.t - t0 < 1.2) { if (g.t - t0 < 4) { g.after(.1, chk, 1); return; } } f.act = 0; if (f.lv < 5) f.weapon(f.lv + 1, 1); done(); }; g.after(.6, chk, 1); };
   o.tick = function (g, dt, w, e) { W.sh.uTm.value = e.t; e.pp.fl = 0; e.pp.ca = 0; e.CV.forEach(function (c) { if (c) c.sh = 0; }); R.tick.call(this, g, dt, w, e); if (W.fxUp) W.fxUp(e, w); g.s.forEach(function (s) { if (s.ub && s.ut === 'comet') { var u = g.t - s.u0; s.rl = TAU * io(clamp((u - .25) / .7, 0, 1)) * (s.k ? -1 : 1); s.py = .5 * Math.sin(clamp(u / 1.4, 0, 1) * Math.PI); s.px *= .9; } else if (s.ub) s.px *= .93; }); };
   o.reset = function (g) { R.reset.call(this, g); g.F.forEach(function (f) { f.act = 0; f.lie = 0; f.R.tw = 0; f.h.swF = 0; f.stand(.1); f.weapon(clamp(f.s.pow0 || 0, 0, 5)); f.s.ul = null; }); };
   A3.def('me_race', o);
+  /* 🙋 一人一台：整個畫面都是自己的重機（me.js 的 on1）*/ var p1 = {}; for (k in o) p1[k] = o[k]; p1.one = 1; p1.views = 1; A3.def('me_race_1', p1);
 })(A3);
