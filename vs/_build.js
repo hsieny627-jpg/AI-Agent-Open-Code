@@ -64,6 +64,7 @@ if (FILLBAD.length) console.log('⚠ 填空題寫不出整句 ' + FILLBAD.length
   /* 公開的一格漫畫（全部都放；考題自己的圖在加密題庫裡）*/
   const SCN = require('../g3mid/_scenes.js'), ART = require('../g3mid/_fin_art.js'), o = {}; SCN.KEYS.forEach(k => { o[k] = SCN.svg(k); });
   Object.keys(ART.SCENE).forEach(k => { o[k] = '<svg class="scv sc-' + k + '" viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">' + ART.SCENE[k] + '</svg>'; });
+  /* 🙋 一人一台的 3D 對戰（期末新版等 25 題闖關用；vs/_a3one.js）*/ fs.writeFileSync(path.join(__dirname, 'a3one.js'), '/* vs/a3one.js — node vs/_build.js 產生（不要直接改）：vs/_a3.js ＋ vs/_a3one.js */\n' + fs.readFileSync(path.join(__dirname, '_a3.js'), 'utf8') + fs.readFileSync(path.join(__dirname, '_a3one.js'), 'utf8'));
   fs.writeFileSync(path.join(__dirname, 'f2hw.js'), '/* vs/f2hw.js — node vs/_build.js 產生（不要直接改）：四線格寫字板，內容 ＝ vs/_hwvs.js */\n' + require('./_hwvs.js').JS + '\nwindow.F2HWCSS=' + J(require('./_hwvs.js').CSS) + ';\n');
   const css = (SCN.CSS + '\n' + ART.CSS).replace(/^\s*\.scv\{[^}]*\}/, '');
   fs.writeFileSync(path.join(__dirname, 'f2art.js'), '/* vs/f2art.js — node vs/_build.js 產生（不要直接改）：g3mid/_scenes.js＋_fin_art.js 全部的一格漫畫 */\nwindow.F2ART=' + J(o) + ';window.F2ARTCSS=' + J(css) + ';\n'); }

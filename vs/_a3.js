@@ -11,7 +11,7 @@ var VSA3 = (function () {
     MEO = ['me_blade', 'me_gem', 'me_siege', 'me_light', 'me_hoop', 'me_snake', 'me_race'], WD = function (n) { return '../../world1/' + n; },
     MEK = ['three.min', WD('bend'), 'eng', WD('terr'), WD('fx'), WD('rig'), WD('hero'), function () { window.W1.Game = window.W1.Game || function () { }; window.W1.HDIR = '../world1/h/'; window.W1.RD = window.W1.RD || {}; window.W1.RIDES = window.W1.RIDES || []; }, WD('gear'), WD('ride2'), 'h/list', 'stages', 'game', 'calm', 'cast', 'kit', 'k_fire', 'm_race', 'acts', 'me', 'me_fx', 'me_pick'],
     EASY = ['hoop', 'fish'],   /* 第一場先出最容易懂的 */
-    SEC = 22, st = 0, cbs = [], G = null, box = null, iv = 0, iv2 = 0, PK = null, cur = null, bad = 0, bag = [], ME = 0;
+    SEC = 22, st = 0, cbs = [], G = null, box = null, iv = 0, iv2 = 0, PK = null, cur = null, bad = 0, bag = [], ME = 0, BASE = '', BKY = 'vsa3bag';
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var clean = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); };
   /* 平板有沒有 3D（只量一次）*/
@@ -19,15 +19,17 @@ var VSA3 = (function () {
   /* 程式：一個一個照順序下載；每個最多試 2 次 */
   function load(cb) { if (cb) { if (st === 2 || st === -1) { cb(st === 2); return; } cbs.push(cb); } if (st) return; st = 1; if (!gl()) { fin(-1); return; }
     var L = ME ? MEK.concat(ORD.map(function (m) { return m.replace(/_1$/, ''); })) : KIT.concat(ORD.map(function (m) { return 'm_' + m; }));
-    (function nx(i, n) { if (i >= L.length) { try { E3.base('a3/'); if (typeof A3 !== 'undefined' && A3.MODES) ORD = ORD.filter(function (m) { return A3.MODES[m] && A3.MODES[m].calm; }); if (ME && !A3.ME) ORD = []; /* 🔒 只出「點一下就算、畫面不動」的（calm.js；老師訊息 121）*/ fin(ORD.length ? 2 : -1); } catch (e) { fin(-1); } return; }
+    (function nx(i, n) { if (i >= L.length) { try { E3.base(BASE + 'a3/'); if (typeof A3 !== 'undefined' && A3.MODES) ORD = ORD.filter(function (m) { return A3.MODES[m] && A3.MODES[m].calm; }); if (ME && !A3.ME) ORD = []; /* 🔒 只出「點一下就算、畫面不動」的（calm.js；老師訊息 121）*/ fin(ORD.length ? 2 : -1); } catch (e) { fin(-1); } return; }
       if (typeof L[i] === 'function') { L[i](); nx(i + 1, 0); return; }
-      var s = document.createElement('script'); s.src = 'a3/' + L[i] + '.js'; s.onload = function () { nx(i + 1, 0); }; s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); if (n < 1) setTimeout(function () { nx(i, n + 1); }, 900); else if (/^m_/.test(L[i])) { ORD = ORD.filter(function (m) { return 'm_' + m !== L[i]; }); nx(i + 1, 0); } else fin(-1); }; document.head.appendChild(s); })(0, 0); }
+      var s = document.createElement('script'); s.src = BASE + 'a3/' + L[i] + '.js'; s.onload = function () { nx(i + 1, 0); }; s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); if (n < 1) setTimeout(function () { nx(i, n + 1); }, 900); else if (/^m_/.test(L[i])) { ORD = ORD.filter(function (m) { return 'm_' + m !== L[i]; }); nx(i + 1, 0); } else fin(-1); }; document.head.appendChild(s); })(0, 0); }
   /* 只玩這一種（試玩）*/
   function only(m) { if (MEO.indexOf(m.replace(/_1$/, '')) >= 0) { ME = 1; ORD = [m]; } else if (ORD.indexOf(m) >= 0) ORD = [m]; else return false; bag = []; return true; }
+  /* 🙋 一人一台（老師 2026-12-29 訊息 135）：7 種手勢輪流，整個畫面都是自己的主角；b ＝ 這個網頁到 vs/ 的路（期末新版用 ../vs/）*/
+  function solo1(b) { ME = 1; BASE = b || ''; BKY = 'vsa3bag1'; ORD = MEO.map(function (m) { return m + '_1'; }); EASY = ['me_race_1', 'me_blade_1']; bag = []; }
   function fin(v) { st = v; var L = cbs; cbs = []; L.forEach(function (f) { try { f(v === 2); } catch (e) { } }); }
   function on() { return st !== -1 && bad < 2; }
   /* 每一場換一種：全部輪過一次才會再出（這台平板記得上次玩到哪裡）*/
-  function next() { if (!bag.length) { var o = []; try { o = JSON.parse(localStorage.getItem('vsa3bag') || '[]').filter(function (m) { return ORD.indexOf(m) >= 0; }); } catch (e) { } if (!o.length) { o = shuf(ORD); var e = o.filter(function (m) { return EASY.indexOf(m) >= 0; })[0]; if (e) { o.splice(o.indexOf(e), 1); o.unshift(e); } } bag = o; } var m = bag.shift(); try { localStorage.setItem('vsa3bag', JSON.stringify(bag)); } catch (e) { } return ORD.indexOf(m) >= 0 || !ORD.length ? m : next(); }
+  function next() { if (!bag.length) { var o = []; try { o = JSON.parse(localStorage.getItem(BKY) || '[]').filter(function (m) { return ORD.indexOf(m) >= 0; }); } catch (e) { } if (!o.length) { o = shuf(ORD); var e = o.filter(function (m) { return EASY.indexOf(m) >= 0; })[0]; if (e) { o.splice(o.indexOf(e), 1); o.unshift(e); } } bag = o; } var m = bag.shift(); try { localStorage.setItem(BKY, JSON.stringify(bag)); } catch (e) { } return ORD.indexOf(m) >= 0 || !ORD.length ? m : next(); }
 
   /* ── 一題 ➜ 對戰裡照順序點的句子：{w:[英文字], g:[正下方的中文], z:整句中文}；不能用的題目（單字、字母）＝ null ── */
   function lines(q, tk) { var az = clean(q.az), out = [];
@@ -78,5 +80,5 @@ var VSA3 = (function () {
     if (typeof A3.pickMe !== 'function' || sides.every(function (s) { return s.who || s.bot; })) { sides.forEach(function (s, k) { if (!s.who) s.who = sides[1 - k].who === 'b25' ? 'b24' : 'b25'; }); end(); return; }
     box = document.createElement('div'); box.id = 'va3'; var h = document.createElement('div'); h.id = 'va3h'; box.appendChild(h); document.body.appendChild(box); document.body.classList.add('va3on'); iv2 = setTimeout(end, window.__VSA3PICK || 30000);
     try { P = A3.pickMe({ host: h, base: '../world1/h/', sides: sides, wait: window.__VSA3PICK || 15000, done: end }); PK = P; } catch (e) { end(); } }
-  return { load: load, only: only, on: on, ok: function () { return st === 2; }, play: play, pick: pick, stop: stop, lines: lines, fall: fall, who: who, st: function () { return { st: st, bad: bad, mode: cur, G: G, on: !!box }; }, _bag: function (L) { bag = L.slice(); }, ORD: function () { return ORD.slice(); } };
+  return { load: load, solo1: solo1, only: only, on: on, ok: function () { return st === 2; }, play: play, pick: pick, stop: stop, lines: lines, fall: fall, who: who, st: function () { return { st: st, bad: bad, mode: cur, G: G, on: !!box }; }, _bag: function (L) { bag = L.slice(); }, ORD: function () { return ORD.slice(); } };
 })();
