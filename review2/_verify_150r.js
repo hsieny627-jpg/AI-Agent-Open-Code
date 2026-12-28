@@ -13,7 +13,7 @@ const CH = { pet: 'dog', sx: 'g', nm: 'Mia', pnm: 'Bella', col: 'brown', lk: 'ba
 const draft = (ids, stg, li, k, t) => ({ v: 1, mode: ids.length, ids, ch: CH, stg, li, miss: 0, mt: [0, 0, 0, 0, 0, 0, 0], el: 60000, ty: { a: [0, 0, 1, 0, 1, 0, 1], lt: [0, 0, 0, 0, 0, 0, 0], ln: [0, 0, 0, 0, 0, 0, 0], sc: [null, { tot: 90, acc: 100, spd: 60 }, { tot: 90, acc: 100, spd: 60 }, null, null, null, null] }, ra: [0, 1, 0, 1, 0, 1, 0], rbp: ids.map(() => bp(k)), rl: k, si: 0, nomic: 0, sec: 0, seed: 1, t });
 const NOW = Date.now(), DAY = 864e5, d36 = t => t.toString(36);
 const story = t => ({ [d36(t)]: { t, ch: CH, my: MY, st: 80, ok: 1, ty: { tot: 90, ln: [] }, sp: { tot: 88, ln: [] } } });
-const cloud = (mode, R9, set) => ({ rooms: { 9000: Object.assign({ r2open: { 402: 'pp' }, r2mode: { 402: mode } }, set || {}), 9402: R9 } });
+const cloud = (mode, R9, set) => ({ rooms: { 9000: Object.assign({ r2plon: { 402: '0' }, r2open: { 402: 'pp' }, r2mode: { 402: mode } }, set || {}), 9402: R9 } });
 const done = ids => { const o = { r2t2: {}, r2q2: {} }; ids.forEach(i => { o.r2t2[i] = { pre }; o.r2q2[i] = { pre: q2 }; }); return o; };
 (async () => {
   const s = await X.server(PORT), b = await X.browser(path.join(X.ROOT, 'review2/_t/fake_ken.wav'));
