@@ -19,7 +19,7 @@ const ref = fs.readFileSync(path.join(__dirname, '..', 'ref', '朗讀比賽_稿.
     await p.click('[data-tab="all"]'); await p.waitForTimeout(300); ck(await p.$$eval('.sc', a => a.length) === D[g].segs.length, T + '每 一段 都 有');
     ck(await ov() === 0, T + '全文 不 超出'); ck(await p.$$eval('.sc .e .w.st', a => a.length) > 20, T + '重音 字 橘色');
     ck(await p.$$eval('.sc .bt button', a => a.every(e => e.getBoundingClientRect().height >= 56)), T + '按鈕 ≧ 56px');
-    await p.click('.sc[data-k="1"] [data-p]'); await p.waitForTimeout(400); ck(/au\/g\d_02\.mp3$/.test(await p.evaluate(() => __RD.src())) && (await p.evaluate(() => __RD.src())).indexOf('au/g' + g + '_02.mp3') >= 0, T + '🔊 唸 對 的 那 一段');
+    await p.click('.sc[data-k="1"] [data-p]'); await p.waitForTimeout(400); ck((await p.evaluate(() => __RD.src())).indexOf('au/b/g' + g + '_02.mp3') >= 0, T + '🔊 唸 對 的 那 一段');
     await p.click('#zh'); await p.waitForTimeout(200); ck(!(await p.isVisible('.sc .z')), T + '中文 關');
     await p.click('[data-tab="rec"]'); await p.waitForTimeout(300); ck(await p.$$eval('[data-r]', a => a.length) === D[g].segs.length, T + '每 一段 都 能 錄');
     ck((await p.textContent('.prog')).includes('0／' + D[g].segs.length), T + '進度');
