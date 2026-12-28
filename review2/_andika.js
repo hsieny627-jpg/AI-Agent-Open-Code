@@ -9,7 +9,7 @@ const TAG = '<style id="r2andika">@font-face{font-family:Andika;src:url(%F%/andi
  * R2HIDE = 1 ＝ 學生 打開 任何 Review 2 頁 只 看到「🔒 老師 還沒 開放」；
  * 老師 專用（teacher.html、result.html、qr.html）不 鎖；在 這台 電腦 登入 過 老師看板（localStorage t25ok，30 天）也 打得開。
  * 要 重新 開放：R2HIDE 改 0，再 跑 node review2/_andika.js（或 任何 review2 build）。 */
-const R2HIDE = 1, NOLOCK = /^(teacher|result|qr|retro|mysay|saysee|plansee)\.html$/;   /* mysay（學生自己打號碼，開關 ＝ 老師專區⑤）、saysee（只有老師看板登入過的電腦）自己擋 */
+const R2HIDE = 1, NOLOCK = /^(teacher|result|qr|retro|mysay|saysee|plansee|planshow)\.html$/;   /* mysay（學生自己打號碼，開關 ＝ 老師專區⑤）、saysee（只有老師看板登入過的電腦）自己擋 */
 /* 2026-12-13 第一百一十六次（老師 Q3 甲、Q4 甲）：Review 2 **一班 一班 開放**（老師 在 review2/teacher.html〔🔓 每 一班 開放〕設定，存 Firebase rooms/9000/r2open）：
  *   沒 設 ＝ 🔒 跟 以前 一樣 鎖著；'pp' ＝ 🧪 前測 ➜ 上課 ➜ 後測（406：真正 的 起點；這 一班 前後測、問卷 打開 ＝ window.R2MODE 'pp' ➜ _toff.js R2TOFF 0）；
  *   'rt' ＝ 🔁 作品 開放＋回溯 問卷（410／409／402：已經 練過，不 補 前測；比 第一次 vs 最近 一次）。
