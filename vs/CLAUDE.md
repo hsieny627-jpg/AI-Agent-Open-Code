@@ -27,6 +27,7 @@
 | ① 7 種樣品 | `vs/a3/acts.js`（`A3.play({act:1})` 才用；正式的 ⚔️ 沒有開）；試玩頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-28_ACT/ ；**設計、程式、每一種學了哪幾款、進度 ＝ `vs/2026-12-28_自己的操作_計畫.md`**；參考的遊戲和研究 ＝ `ref/熱門遊戲_好玩的原因.md`。老師說「對」才做其他 12＋4 種、才換進現場任務 |
 | 量測 | `MODE=race VP=1180x820 node vs/_verify_act.js`（真的手指事件）；改到 `game.js`、`calm.js`、`m_*.js` ➜ `_verify_calm.js` 全部玩法也要 0 失敗 |
 | ② 錯的選項（老師訊息 126-5：I likes chocolate. 這種錯的英文要全部換成正確的英文）| **`vs/_ok150.js`**：對照表＋`fix(g, 主題, 題目)`；`vs/_build.js`、`_more.js` 出題時換掉，一共 524 題。錯的選項現在都是正確的英文、只有一個地方跟題目不合，💡 寫出那一句的中文意思。考大寫、句點的題例外（選項就是要比大寫、句點）|
+| ② 補漏（12/29）| 12/28 只換了主題檔的 524 題，**漏掉一打開預設的「專用題」`vs/_data.js`**（I’m two year old.／Yes, she’s.／No, he is. He’s a…，81 題）➜ `_data.js` 最下面的 `REDO`：舊題 `off:1`（不再出題，題號不變）、換過選項的新題接在最後面（題號 35～58、63～119）；`_build.js` 只把沒有 `off` 的題目放進網頁（`LIVEQ`，每題帶自己的 `i`）。🔒 教訓：說「全部換好」以前，**每一份題庫都要掃過，還要看真的畫面照片**；掃描的方法 ＝ 列出「從來沒有當過正確答案的選項」，一句一句看 |
 | 題號（🔒）| 新題號 ＝ 舊題號＋500；舊題收在 `offq`，舊成績在老師看板還看得到原本的題目（`score/_teacher.js` `bankOf`、`live/_wa98.js` `waKey`、`score/_bank.js`）|
 | 還沒換的地方 | 在家複習、現場任務其他遊戲裡同樣的錯英文選項 ➜ 問老師要不要一起換；r2v、r2m 沒開放，還是舊的 |
 
@@ -322,6 +323,7 @@
 | 老師看板 | 〔🏫 課堂複習〕第 4 張 大卡〔⚔️ 左右 對戰〕（`_teacher.js` `paneVS`）：一位 學生 一列 ＝ 💯、⚡、📈 跟 自己 比、✨ 學會 了、**👀 請 看一下**（這一次 💯 比 自己 前面 3 次 平均 高 30 分 以上：可能 偷看／被 告訴／真的 進步；不 扣分、不 公開）、做 了 幾 次；點 名字 ＝ 成績卡（錯題）|
 
 ## 題庫（`_data.js`；⚠ 第幾題 ＝ 老師看板 錯題 編號，只 可以 接 在 後面 加）
+（2026-12-29：下面括號裡的錯選項是舊的；現在錯的選項全部是正確的英文，見最上面「② 補漏」）
 三年級 35 題：🎂 How old are you? ➜ I’m ___ years old.（整句：year／old 漏掉）、🔢 數字 字（拼法 相近：seven／eleven…）、🏷️ What’s your name? ➜ I’m ___.（I’m is／My name ___／I ___）、💬 看 回答 選 問句（How old are you?／What’s your name?／How old is you?／What’s you name?…）。
 四年級 63 題：👦 Who’s he? ➜ He’s my ___.（She’s／His／換 家人）、👧 Who’s she?、🩺 He’s／She’s ___.（a ___／___／an ___／a 相近 職業）、❓ Is he／she a ___? ➜ Yes, he is.／No, he isn’t. He’s a ___.（Yes, he’s.／No, he is.／換 職業）、🎂 He’s／She’s 十幾 歲。
 規則：題目、選項 全 英文（Andika）；每 一個 錯 選項 只 錯 一個 點＋💡；語音 一律 用 網站 已經 有 的 預錄 HiFi-Captain（`_build.js` 查 `midterm/audio/s`、`g3mid/audio`、`midterm/audio`、`sentences/audio`、`G3 - L1 + L2/audio`，**查不到 ＝ build 失敗**；新 句子 要 先 用 `tools/tts_gen.py` 做 語音）。人名 ＝ 三年級 題庫 B 檢查 過 的 名字。考卷 沒有 進 這裡。
