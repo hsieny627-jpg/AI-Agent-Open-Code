@@ -55,6 +55,7 @@ const MEMLB = {}, FILLBAD = [];
   TLIST[g].push({ k: tk, nm: G.nm, sec: G.sec, n: qs.length }); }));
 if (FILLBAD.length) console.log('⚠ 填空題寫不出整句 ' + FILLBAD.length + ' 題：\n  ' + [...new Set(FILLBAD)].join('\n  '));
 /* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
+let A3SRC = '';
 { const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), (tp.pre || '') + 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0, tmin: tp.tmin || 0, seq: tp.seq || 0, sq5: tp.sq5 || undefined, sqp: tp.sqp || undefined, mix: tp.mix || undefined }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
   /* 第七十次：新 主題（🎧 聽力、🔤 自然發音 新 考法）的 老師看板 題庫 ＝ score/_bank.js 讀 */
   fs.writeFileSync(path.join(__dirname, '_lbank.json'), JSON.stringify(Object.assign(MM.LB, MEMLB))); }
@@ -64,7 +65,9 @@ if (FILLBAD.length) console.log('⚠ 填空題寫不出整句 ' + FILLBAD.length
   /* 公開的一格漫畫（全部都放；考題自己的圖在加密題庫裡）*/
   const SCN = require('../g3mid/_scenes.js'), ART = require('../g3mid/_fin_art.js'), o = {}; SCN.KEYS.forEach(k => { o[k] = SCN.svg(k); });
   Object.keys(ART.SCENE).forEach(k => { o[k] = '<svg class="scv sc-' + k + '" viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">' + ART.SCENE[k] + '</svg>'; });
-  /* 🙋 一人一台的 3D 對戰（期末新版等 25 題闖關用；vs/_a3one.js）*/ fs.writeFileSync(path.join(__dirname, 'a3one.js'), '/* vs/a3one.js — node vs/_build.js 產生（不要直接改）：vs/_a3.js ＋ vs/_a3one.js */\n' + fs.readFileSync(path.join(__dirname, '_a3.js'), 'utf8') + fs.readFileSync(path.join(__dirname, '_a3one.js'), 'utf8'));
+  /* 3D 對戰沒有整句的時候用的句子 ＝ 這個年級的期末句型（vs/t/年級_se.js）*/
+  { const src = fs.readFileSync(path.join(__dirname, '_a3.js'), 'utf8'), V3 = new Function(src + ';return VSA3;')(), FX = {}; [3, 4].forEach(g => { let d = null; new Function('VST', fs.readFileSync(path.join(TDIR, g + '_se.js'), 'utf8'))(x => { d = x; }); const seen = {}, L = []; d.qs.forEach(q => { if (q) V3.lines({ gl: q.gl, ag: q.ag, az: q.az }, 'se').forEach(o => { const k = o.w.join(' '); if (!seen[k]) { seen[k] = 1; L.push([o.w, o.g, o.z]); } }); }); if (L.length < 30) { console.error('✗ 3D 對戰的句子太少 ' + g + '：' + L.length); process.exitCode = 1; } FX[g] = L; }); if (src.indexOf('{}/*FALLX*/') < 0) { console.error('✗ _a3.js 找不到 FALLX'); process.exitCode = 1; } A3SRC = src.replace('{}/*FALLX*/', () => J(FX)); }
+  /* 🙋 一人一台的 3D 對戰（期末新版等 25 題闖關用；vs/_a3one.js）*/ fs.writeFileSync(path.join(__dirname, 'a3one.js'), '/* vs/a3one.js — node vs/_build.js 產生（不要直接改）：vs/_a3.js ＋ vs/_a3one.js */\n' + A3SRC + fs.readFileSync(path.join(__dirname, '_a3one.js'), 'utf8'));
   fs.writeFileSync(path.join(__dirname, 'f2hw.js'), '/* vs/f2hw.js — node vs/_build.js 產生（不要直接改）：四線格寫字板，內容 ＝ vs/_hwvs.js */\n' + require('./_hwvs.js').JS + '\nwindow.F2HWCSS=' + J(require('./_hwvs.js').CSS) + ';\n');
   const css = (SCN.CSS + '\n' + ART.CSS).replace(/^\s*\.scv\{[^}]*\}/, '');
   fs.writeFileSync(path.join(__dirname, 'f2art.js'), '/* vs/f2art.js — node vs/_build.js 產生（不要直接改）：g3mid/_scenes.js＋_fin_art.js 全部的一格漫畫 */\nwindow.F2ART=' + J(o) + ';window.F2ARTCSS=' + J(css) + ';\n'); }
@@ -183,6 +186,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 /* 2026-12-03 第七十次：🎧 聽力（同 一句）：中間 一個 大 喇叭、唸 兩次；唸完 才 可以 選 */
 .vlsn{font-size:clamp(34px,6vh,60px);letter-spacing:.3em;opacity:.35}
 #vspk{position:fixed;left:50%;top:calc(clamp(54px,8vh,74px) + 46%);transform:translate(-50%,-50%);z-index:6;width:clamp(110px,15vh,150px);height:clamp(110px,15vh,150px);border-radius:50%;border:6px solid #fff;background:radial-gradient(circle at 35% 30%,#FFE27A,#F5A800);color:#3A2600;font-size:clamp(46px,7vh,70px);box-shadow:0 0 0 8px rgba(255,210,74,.35),0 10px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer}
+/* 一人一台：大喇叭放右邊，不蓋到題目 */body.one1.lsn #h0{padding-right:calc(clamp(110px,15vh,150px) + 40px)}body.one1 #vspk{left:auto;right:18px;transform:translate(0,-50%)}body.one1 #vspk.play{animation-name:vspk1}@keyframes vspk1{0%,100%{transform:translate(0,-50%)}50%{transform:translate(0,-50%) scale(1.08)}}body.one1 #h0.fb.z2>*{zoom:1.14}body.one1 #h0.fb.nz>*{zoom:1}
 #vspk[hidden]{display:none}#vspk small{font-size:clamp(14px,2vh,19px);font-weight:800;margin-top:4px}
 #vspk.play{animation:vspk .8s ease-in-out infinite}@keyframes vspk{0%,100%{box-shadow:0 0 0 8px rgba(255,210,74,.35),0 10px 24px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 26px rgba(255,210,74,.15),0 10px 24px rgba(0,0,0,.5);transform:translate(-50%,-50%) scale(1.08)}}
 .vb.wait{opacity:.45;pointer-events:none}
@@ -253,7 +257,7 @@ ${require('../score/_kw.js').JS}
 ${require('../score/_why3.js').js}
 ${require('../score/_l3.js').js}
 ${fs.readFileSync(path.join(__dirname, '_zh150.js'), 'utf8')}
-${fs.readFileSync(path.join(__dirname, '_a3.js'), 'utf8')}
+${A3SRC}
 ${fs.readFileSync(path.join(__dirname, '_try.js'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
 VS.init();
