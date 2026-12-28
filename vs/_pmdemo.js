@@ -6,7 +6,7 @@ const PMD = {
   ORD: ['a3', 'dragon', 'tf', 'spot', 'train', 'balloon'],
   NAME: { a3: ['🆕', '3D 對戰'], dragon: ['🐾', '戰士 寵物'], tf: ['⚡', '真假 兩步'], spot: ['🔍', '找碴 掃描'], train: ['🚂', '句子 列車'], balloon: ['☄️', '流星 符文'], auto: ['🔀', '每 回合 自動 換'] },
   STEP: {
-    a3: ['兩個人一起答 <b>3 題</b>，答對 ＝ ⚡ 能量', '打一場 <b>3D 對戰</b>：看中文，照順序點英文字', '再答 3 題 ➜ <b>換一種</b> 3D 對戰（輸贏不算進成績）'],
+    a3: ['兩個人一起答 <b>5 題</b>，答對 ＝ ⚡ 能量', '打一場 <b>3D 對戰</b>：看中文，照順序點英文字', '再答 5 題 ➜ <b>換一種</b> 3D 對戰（輸贏不算進成績）'],
     dragon: ['你 的 戰士＋寵物 上場', '👆 點 <b>對</b> 的 光球', '✔ 寵物 衝 過去 撈 回來'],
     tf: ['一次 只 出 <b>一個</b> 答案：⭕ 對？❌ 不對？', '選 ❌ ➜ 還 要 👆 點 出 <b>錯 的 字</b>', '亂猜 沒有 用：兩步 都 對 才 算 對'],
     spot: ['句子 裡 有 <b>一個</b> 字 錯 了', '① 👆 點 錯 的 那 個 字', '② 👆 選 對 的 字 換 上去'],
@@ -60,10 +60,10 @@ const PMD = {
     '.pmd.balloon .h{animation:pmTapB 4.5s infinite}.pmd.balloon .ok{animation:pmOk 4.5s infinite}' +
     '@keyframes pmUp{from{bottom:-25%}to{bottom:110%}}@keyframes pmUp2{0%{bottom:-25%}48%{bottom:40%;opacity:1;transform:none}58%{bottom:40%;opacity:0;transform:scale(1.8)}100%{opacity:0}}' +
     '@keyframes pmTapB{0%,28%{left:80%;top:100%}46%{left:49%;top:50%}50%{left:49%;top:52%;transform:scale(.85)}60%,100%{left:49%;top:50%}}' +
-    /* 🆕 3D 對戰：① 答 3 題 ➜ ② 對戰 ➜ ③ 再答 3 題，一格一格慢慢亮 */
+    /* 🆕 3D 對戰：① 答 5 題 ➜ ② 對戰 ➜ ③ 再答 5 題，一格一格慢慢亮 */
     '.pmd.a3{background:linear-gradient(#141046,#07051C)}.pmd.a3 .c{position:absolute;top:7%;height:86%;width:29%;border-radius:16px;overflow:hidden;border:4px solid #5B53A8;background:#1B1650;animation:pmA3 9s ease-in-out infinite}.pmd.a3 .c1{left:2%}.pmd.a3 .c2{left:35.5%;animation-delay:3s}.pmd.a3 .c3{left:69%;animation-delay:6s}' +
     '.pmd.a3 .c img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}.pmd.a3 .c em{position:absolute;left:0;right:0;bottom:0;padding:3px 4px;background:rgba(5,4,20,.82);color:#FFE27A;font-style:normal;font-weight:900;text-align:center;font-size:clamp(18px,2.9vh,28px);white-space:nowrap}' +
-    '.pmd.a3 .q3{position:absolute;left:0;right:0;top:10%;text-align:center;color:#FFF8E1;font-weight:800;font-size:clamp(18px,3vh,30px)}.pmd.a3 .tk{position:absolute;left:0;right:0;top:40%;display:flex;justify-content:center;gap:5%;font-size:clamp(26px,5vh,48px)}' +
+    '.pmd.a3 .q3{position:absolute;left:0;right:0;top:10%;text-align:center;color:#FFF8E1;font-weight:800;font-size:clamp(18px,3vh,30px)}.pmd.a3 .tk{position:absolute;left:0;right:0;top:40%;display:flex;justify-content:center;gap:5%;font-size:clamp(26px,5vh,48px)}.pmd.a3 .tk.t5{gap:2%;font-size:clamp(20px,3.6vh,36px)}' +
     '.pmd.a3 .ar{position:absolute;top:36%;width:5%;text-align:center;color:#FFE27A;font-weight:900;font-size:clamp(24px,4.4vh,44px)}.pmd.a3 .a1{left:30.7%}.pmd.a3 .a2{left:64.2%}' +
     '.pmd.a3 .c3 img{animation:pmA3p 9s infinite}.pmd.a3 .c3 img:nth-child(2){animation-delay:3s}.pmd.a3 .c3 img:nth-child(3){animation-delay:6s}' +
     '@keyframes pmA3{0%,30%{border-color:#FFD23C;transform:scale(1.03)}36%,96%{border-color:#5B53A8;transform:none}100%{border-color:#FFD23C;transform:scale(1.03)}}@keyframes pmA3p{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}' +
@@ -77,7 +77,7 @@ const PMD = {
     const q = '<div class="q">她 很 高。</div>', h = '<div class="h">👆</div>', ok = '<div class="ok">✅</div>';
     let b = '';
     const TH = m => '<img src="../listen/2026-12-24_A3/th/' + m + '.jpg" alt="">';
-    if (pm === 'a3') b = '<div class="c c1"><div class="q3">答 3 題</div><div class="tk"><span>✅</span><span>✅</span><span>✅</span></div><em>⚡⚡⚡ 能量</em></div><div class="ar a1">➜</div><div class="c c2">' + TH('hoop') + '<em>3D 對戰 22 秒</em></div><div class="ar a2">➜</div><div class="c c3">' + TH('dragon') + TH('race') + TH('light') + '<em>每一場都不同</em></div>';
+    if (pm === 'a3') b = '<div class="c c1"><div class="q3">答 5 題</div><div class="tk t5"><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span></div><em>⚡⚡⚡ 能量</em></div><div class="ar a1">➜</div><div class="c c2">' + TH('hoop') + '<em>3D 對戰 22 秒</em></div><div class="ar a2">➜</div><div class="c c3">' + TH('dragon') + TH('race') + TH('light') + '<em>每一場都不同</em></div>';
     else if (pm === 'dragon') b = q + '<div class="w w1">He is tall.</div><div class="w w2">She is tall.</div><div class="w w3">She are tall.</div><img class="pi hi" src="../rpg/chars/b31.jpg" alt=""><img class="pi pe" src="../rpg/pets/p07.jpg" alt="">' + h + ok;
     else if (pm === 'tf') b = q + '<div class="w">She <span class="bw">are</span> tall.</div><div class="b yes">⭕</div><div class="b no">❌</div>' + h + ok;
     else if (pm === 'spot') b = q + '<div class="s">She <span class="bad"></span> tall.</div><div class="o o1">is</div><div class="o o2">am</div>' + h + ok;

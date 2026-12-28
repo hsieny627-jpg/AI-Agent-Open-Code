@@ -32,35 +32,67 @@ function sdSp(s,x){const NM=['ai','ay','ee','ea','oa','ow'],nm=x&&['ai','ee','oa
   for(const c of s)h+='<i class="'+(V.test(c)?'vr':'cb')+'">'+c+'</i>';return '<span class="sp">'+h+'</span>'}
 async function sdW(ms,me){await wait(ms);return me===TOK}
 async function sdSay(a,me,el){if(me!==TOK)return false;while(PAUSED&&me===TOK)await wait(100);if(me!==TOK)return false;if(el)el.classList.add('on');await say(a);if(el)el.classList.remove('on');return me===TOK}
-function sdCap(root,t){const c=root.querySelector('.sdcap');if(c){c.innerHTML=t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
+function sdCap(root,t){const c=root.querySelector('.sdcap');if(c){c.innerHTML=t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');sdSee(root,1)}}
+/* ══ 2026-12-29 第一百五十次（老師 12/28 訊息 126 第 14 點）：每一種拼法一個「最常見的單字」＋字母的聲音只唸一次 ══
+ * 老師：「將每一部動畫中的每一種聲音組合 皆必須呈現 : [最常見 單字] 動畫。每一部動畫 : 呈現字母的聲音時，清晰唸一次即可」
+ * 一部 ＝ ① 注音方塊：聲音唸一次 ② 一種拼法一種拼法：拼法（不再唸）➜ 單字一個聲音一個聲音唸一次 ➜ 整個字唸一次，圖和中文這時候才出來 ③ 拼法超過一種：最後排成一排，每個字亮一下唸一次。
+ * 🔒 第七十七次：注音 ➜ 拼法 ➜ 單字裡的那個字母，永遠上下對齊（sdAlign：移動注音和拼法，單字不動 ＝ 長的字也不會超出）。
+ * 大小：全部用 --sk（一格）算，sdFit() 照「看得到的高度」算 ＝ 任何螢幕一眼看完，不用捲動。字表 ＝ _snd_wd.js。*/
+function sdWd(k){return (window.SNDWD||{})[k]||[]}
+function sdPicOf(w){const p=w[5];if(!p)return vwPic(w[3]);if(/^<svg/.test(p))return '<span class="em sv">'+p+'</span>';return '<span class="em'+([...p.replace(/[\uFE0F\u200D\u20E3]/g,'')].length>2?' tri':[...p.replace(/[\uFE0F\u200D\u20E3]/g,'')].length>1?' two':'')+'">'+p+'</span>'}
+/* 整個字，只有那一種拼法有顏色 */
+function sdWM(w,x){const W=w[3],s=w[0];let i;if(/_e$/.test(s)){const m=/^(.*?)([aeiou])([^aeiou]+)(e)$/i.exec(W);return m?m[1]+'<i class="ny">'+m[2]+'</i>'+m[3]+'<i class="gr">e</i>':W}
+  i=x&&x.zone==='d'&&w.end?W.toLowerCase().lastIndexOf(s):W.toLowerCase().indexOf(s);if(i<0)return W;const o=W.slice(i,i+s.length),h=sdSp(s,x).replace(/^<span class="sp">|<\/span>$/g,'');return W.slice(0,i)+(o===s?h:h.replace(/>([a-z])/,(m,c)=>'>'+c.toUpperCase()))+W.slice(i+s.length)}
+function sdHead(p,th,sps){return '<div class="sdh"><span class="sdht">第 '+(p+1)+' 部｜'+th.ic+' '+th.n.replace(/([\u3100-\u9fff]) (?=[\u3100-\u9fff])/g,'$1')+'</span>'+(sps&&sps.length>1?'<span class="sdchs">'+sps.map(h=>'<em>'+h+'</em>').join('')+'</span>':'')+'</div>'}
+function sdBd(cls,tile){return '<div class="sdbd '+cls+'"><div class="sdg3"><div class="sdl3"><div class="sdtop">'+tile+'</div><div class="sdsps"></div><div class="sdex" hidden></div></div><div class="sdr3"><b class="sdqm">？</b><div class="sdpc"></div><div class="sdzh"></div></div></div><div class="sdall" hidden></div></div><div class="sdcap"></div>'}
+/* 看得到的高度分給畫面：標題、一句話、按鈕扣掉，剩下的就是一格一格 */
+function sdFit(root){const b=root&&root.querySelector('.sdbd');if(!b)return;const st=root===$('#sdStage'),sh=innerWidth>innerHeight&&innerHeight<=640,c=getComputedStyle(root);let o=parseFloat(c.paddingTop)+parseFloat(c.paddingBottom);
+  [].forEach.call(root.children,e=>{if(e===b)return;const k=getComputedStyle(e);if(k.position!=='absolute')o+=e.offsetHeight+parseFloat(k.marginTop)+parseFloat(k.marginBottom)});if(st&&!sh&&!root.querySelector('.sdend'))o+=76;   /* 最後的按鈕先留位子，畫面才不會跳 */
+  const H=Math.max(170,Math.min(st?sdView()-o-sdCtlH()-10:Math.max(280,innerHeight*.5),620)),W=b.clientWidth;b.style.height=Math.round(H)+'px';let sk=Math.max(18,Math.min(H/(+b.dataset.rows||8.1),W/(+b.dataset.cols||12.5)));
+  /* 放不下就再小一點（量真的高度、寬度，不用猜）*/
+  for(let t=0;t<4;t++){b.style.setProperty('--sk',sk+'px');let q=1;const l3=b.querySelector('.sdl3'),r3=b.querySelector('.sdr3');[l3,r3].forEach(e=>{if(!e||!e.offsetHeight)return;let h=0;[].forEach.call(e.children,c=>{if(!c.classList.contains('sdqm'))h+=c.offsetHeight});q=Math.min(q,(H-10)/(h+(e===r3?sk*.2:0)))});qsa(b,'.sdall:not([hidden]) .sdmini').forEach(e=>{q=Math.min(q,e.clientHeight/e.scrollHeight,e.clientWidth/e.scrollWidth)});const zq=b.querySelector('.zhm');if(zq)q=Math.min(q,(W-16)/zq.scrollWidth,(H-12)/(zq.offsetHeight+(b.querySelector('.zhnote')||{offsetHeight:0}).offsetHeight+sk*.2));if(q>=.995)break;sk*=q*.985}
+  const zb=b.querySelector('.sdzh b'),r3=b.querySelector('.sdr3');if(zb&&zb.offsetWidth){zb.style.fontSize='';const n=zb.scrollWidth,a=r3.clientWidth-sk*.45;if(n>a)zb.style.fontSize=(parseFloat(getComputedStyle(zb).fontSize)*a/n)+'px'}
+  qsa(b,'.sdex').forEach(e=>{const w=e.querySelector('.wrow');if(!w||e.hidden)return;w.style.transform='';let k=1;for(let t=0;t<3;t++){e.style.setProperty('--wk',k);const o=root._sdx?sdOver(root,root._sdx):[0,0],a=e.clientWidth-10-o[0]-o[1],n=w.offsetWidth;if(n>a)k=Math.max(.36,k*a/n*.985);else{w.style.transform='translateX('+Math.round((o[0]-o[1])/2)+'px)';break}}});if(root._sdx)sdAlign(root,root._sdx)}
+/* 注音方塊、拼法比那個字母寬，會凸出單字的左邊或右邊多少 */
+function sdOver(root,x){const w=root.querySelector('.sdex .wrow'),H=sdHitL(root,x);if(!w||!H.length)return [0,0];const r=w.getBoundingClientRect(),R=H.map(e=>e.getBoundingClientRect()),m=(R[0].left+R[R.length-1].right)/2,t=Math.max.apply(null,['.sdtop>*','.sdsps>.sp'].map(q=>{const e=root.querySelector(q);return e?e.offsetWidth:0}))/2+4;return [Math.max(0,t-(m-r.left)),Math.max(0,t-(r.right-m))]}
+function sdFit0(root){const b=root.querySelector('.sdin');if(!b||root!==$('#sdStage'))return;const sh=innerWidth>innerHeight&&innerHeight<=640,c=getComputedStyle(root);let o=parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+14;[].forEach.call(root.children,e=>{if(e===b)return;const k=getComputedStyle(e);if(k.position!=='absolute')o+=e.offsetHeight+parseFloat(k.marginTop)+parseFloat(k.marginBottom)});if(!sh&&!root.querySelector('.sdend'))o+=76;const A=sdView()-sdCtlH()-o;let z=1;b.style.zoom=1;for(let t=0;t<3;t++){const h=b.getBoundingClientRect().height,w=b.scrollWidth/b.clientWidth;if(h<=A&&w<=1.01)break;z*=Math.min(A/h,1/w)*.98;b.style.zoom=z}}
+function sdView(){const m=document.querySelector('main');return m?m.clientHeight:innerHeight}
+function sdCtlH(){const c=document.querySelector('#s_snd .sdmain>.ctl');if(!c||!c.offsetHeight)return 0;const a=c.getBoundingClientRect(),b=$('#sdStage').getBoundingClientRect();return a.left>=b.right-4?0:a.height+10}
+/* 把動畫捲到看得到的地方；soft ＝ 只有超出去、而且老師自己沒有捲過，才補一次 */
+function sdSee(root,soft){const m=document.querySelector('main');if(!m||root!==$('#sdStage'))return;const M=m.getBoundingClientRect(),r=root.getBoundingClientRect();if(soft&&(Math.abs(m.scrollTop-(root._ss||0))>3||(r.top>=M.top-2&&r.bottom+sdCtlH()<=M.bottom+2)))return;m.scrollTop+=r.top-M.top-4;root._ss=m.scrollTop}
+/* 一個單字：拼法 ➜ 一個聲音一個聲音唸一次 ➜ 整個字唸一次＋圖＋中文 */
+async function sdWord(root,x,w,i,me,cap){const sps=root.querySelector('.sdsps'),ex=root.querySelector('.sdex'),pc=root.querySelector('.sdpc'),zh=root.querySelector('.sdzh');
+  root._sdx={t:w.t||x.t,k:x.k,ex:[w[1],w[2],w[3]],end:w.end,s:w[0]};pc.className='sdpc';zh.className='sdzh';pc.parentNode.classList.remove('ok');sps.innerHTML=sdSp(w[0],x);ex.hidden=false;ex.innerHTML='<div class="wrow" data-ckspec="'+w[1]+'">'+wordHTML(w[1])+'</div>';ex.classList.add('wait');
+  if(w[3][0]!==w[3][0].toLowerCase()){const L=ex.querySelector('.ck .L');if(L)L.textContent=L.textContent[0].toUpperCase()+L.textContent.slice(1)}
+  pc.innerHTML=sdPicOf(w);zh.innerHTML='<b class="en">'+sdWM(w,Object.assign({},x,{zone:x.zone}))+'</b><span>'+w[4]+'</span>';sdFit(root);sps.lastChild.classList.add('in');sdCap(root,cap);if(!await sdW(750,me))return false;
+  ex.classList.remove('wait');ex.classList.add('in');if(!await sdW(450,me))return false;if(!await sdRead(root._sdx,ex,me,1))return false;
+  if(!await sdW(200,me))return false;pc.parentNode.classList.add('ok');pc.classList.add('in');zh.classList.add('in');await sayWhole(ex.querySelector('.wrow'),w[2],me);if(me!==TOK)return false;return sdW(950,me)}
+/* 最後一排：每個字亮一下、唸一次 */
+async function sdRow(root,x,L,me){const b=root.querySelector('.sdbd'),g=root.querySelector('.sdg3'),a=root.querySelector('.sdall');const po=innerWidth<innerHeight&&L.length>2;g.hidden=true;root._sdx=null;b.dataset.rows=po?11.4:6.9;const ml=Math.max.apply(null,L.map(w=>w[3].length)),cw=Math.max(4,ml*.76+.9);b.dataset.cols=po?Math.max(8.6,cw*2+.6):Math.max(9,L.length*cw+.6);a.hidden=false;a.className='sdall n'+L.length;
+  a.innerHTML=(x.zone==='d'?'':'<div class="sdat">'+sdTile(x)+'</div>')+'<div class="sdar3">'+L.map(w=>'<button class="sdmini" data-sdau="'+w[2]+'">'+(w.tl?'<span class="sdmt">'+(w.end?'🔴 字尾':'🟢 字首')+w.tl.replace(' big"','"')+'</span>':'')+'<span class="sdpc in">'+sdPicOf(w)+'</span><b class="en">'+sdWM(w,x)+'</b><span class="sdmz">'+w[4]+'</span></button>').join('')+'</div>';sdFit(root);
+  for(const c of qsa(a,'.sdmini')){c.classList.add('on');await sayW(c.dataset.sdau,me);if(me!==TOK)return false;c.classList.remove('on');c.classList.add('dn');if(!await sdW(280,me))return false}return true}
 /* ── 一部 動畫 ── */
 async function sdPlay(p,root,fast){root=root||$('#sdStage');const me=++TOK,it=SDLIST[p];if(!it)return;PAUSED=false;if(root===$('#sdStage')){SDP=p;LS.s('sdp',p);sdNav()}
   const th=SND.TH[it.ti];
-  if(it.intro===1){root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sd44"><div class="sdrow" id="sdV"></div><div class="sdrow" id="sdC"></div></div><div class="sdn" id="sdN">0</div><div class="sdcap"></div>';
-    sdCap(root,'英文 有 <b>44</b> 個 聲音');if(!await sdW(900,me))return;
-    const N=root.querySelector('#sdN');let n=0;sdCap(root,'🔴 <b>'+SND.V.length+'</b> 個 母音：嘴巴 打開，聲音 自由 出來');
-    for(const x of SND.V){root.querySelector('#sdV').insertAdjacentHTML('beforeend',sdTile(x));N.textContent=++n;if(!await sdW(fast?40:130,me))return}
-    if(!await sdSay('s_eh',me))return;sdCap(root,'🔵 <b>'+SND.C.length+'</b> 個 子音：嘴唇、舌頭、牙齒 擋 一下');
-    for(const x of SND.C){root.querySelector('#sdC').insertAdjacentHTML('beforeend',sdTile(x));N.textContent=++n;if(!await sdW(fast?40:110,me))return}
-    if(!await sdSay('s_b',me))return;sdCap(root,SND.V.length+' ＋ '+SND.C.length+' ＝ <b>'+(SND.V.length+SND.C.length)+'</b> 個 聲音　👆 點 任何 一個 聽聽看');return sdDone(p,root)}
-  if(it.intro===2){const E=SND.BY.ee,EH=SND.BY.eh;root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sdlane" id="sdL1"><span class="sdl">👀 看 字 ➜ 🔊 唸</span><span class="sdq"></span></div><div class="sdlane" id="sdL2"><span class="sdl">👂 聽 ➜ ✏️ 哪些 字母？</span><span class="sdq"></span></div><div class="sdcap"></div>';
-    const q1=root.querySelector('#sdL1 .sdq'),q2=root.querySelector('#sdL2 .sdq');
-    sdCap(root,'看到 字母 <b class="en">e</b> ➜ 唸 出 它 的 聲音');q1.innerHTML=sdSp('e')+'<span class="sdar">➜</span>';if(!await sdW(700,me))return;q1.insertAdjacentHTML('beforeend',sdTile(EH,1));if(!await sdSay(EH.au,me,q1.lastChild))return;if(!await sdSay(EH.au,me,q1.lastChild))return;
-    sdCap(root,'聽到 <b>'+sdZy(E)+'</b> ➜ 可能 是 好幾種 字母');q2.innerHTML=sdTile(E,1)+'<span class="sdar">➜</span>';if(!await sdSay(E.au,me,q2.firstChild))return;
-    for(const s of E.sp){q2.insertAdjacentHTML('beforeend',sdSp(s,E));if(!await sdSay(E.au,me,q2.lastChild))return;if(!await sdW(250,me))return}
-    sdCap(root,'💪 這 是 最 重要 的 基本 能力：<b>看 字 ➜ 唸</b>、<b>聽 聲音 ➜ 知道 有 哪些 字母</b>');return sdDone(p,root)}
+  /* 開頭兩部：全部先放好（看不見），照看得到的高度縮放，再一個一個出現 ＝ 畫面不會跳、不用捲動 */
+  if(it.intro===1){const N0=SND.V.length,NN=N0+SND.C.length;root.innerHTML=sdHead(p,th)+'<div class="sdin"><div class="sd44"><div class="sdrow">'+SND.V.map(x=>sdTile(x)).join('')+'</div><div class="sdrow">'+SND.C.map(x=>sdTile(x)).join('')+'</div></div><div class="sdn">0</div></div><div class="sdcap"></div>';const T=qsa(root,'.sdtile'),N=root.querySelector('.sdn');T.forEach(t=>t.classList.add('hd'));sdFit0(root);sdSee(root);
+    sdCap(root,'英文有 <b>'+NN+'</b> 個聲音');if(!await sdW(900,me))return;sdCap(root,'🔴 <b>'+N0+'</b> 個母音：嘴巴打開，聲音自由出來');
+    for(let i=0;i<N0;i++){T[i].classList.remove('hd');N.textContent=i+1;if(!await sdW(fast?40:130,me))return}
+    if(!await sdSay('s_eh',me,T[0]))return;sdCap(root,'🔵 <b>'+SND.C.length+'</b> 個子音：嘴唇、舌頭、牙齒擋一下');
+    for(let i=N0;i<NN;i++){T[i].classList.remove('hd');N.textContent=i+1;if(!await sdW(fast?40:110,me))return}
+    if(!await sdSay('s_b',me,T[N0]))return;sdCap(root,N0+' ＋ '+SND.C.length+' ＝ <b>'+NN+'</b> 個聲音　👆 點任何一個聽聽看');return sdDone(p,root)}
+  if(it.intro===2){const E=SND.BY.ee,EH=SND.BY.eh,AR='<span class="sdar">➜</span>';root.innerHTML=sdHead(p,th)+'<div class="sdin"><div class="sdlane" id="sdL1"><span class="sdl">👀 看字 ➜ 🔊 唸</span><span class="sdq">'+sdSp('e')+AR+sdTile(EH,1)+'</span></div><div class="sdlane" id="sdL2"><span class="sdl">👂 聽 ➜ ✏️ 哪些字母？</span><span class="sdq">'+sdTile(E,1)+AR+E.sp.map(s=>sdSp(s,E)).join('')+'</span></div></div><div class="sdcap"></div>';
+    const q1=qsa(root,'#sdL1 .sdq>*'),q2=qsa(root,'#sdL2 .sdq>*'),show=e=>{e.classList.remove('hd');e.classList.add('in')};q1.concat(q2).forEach(e=>e.classList.add('hd'));sdFit0(root);sdSee(root);
+    sdCap(root,'看到字母 <b class="en">e</b> ➜ 唸出它的聲音');show(q1[0]);if(!await sdW(900,me))return;show(q1[1]);show(q1[2]);if(!await sdSay(EH.au,me,q1[2]))return;if(!await sdW(1100,me))return;
+    sdCap(root,'聽到 <b>'+sdZy(E)+'</b> ➜ 可能是好幾種字母');show(q2[0]);if(!await sdSay(E.au,me,q2[0]))return;if(!await sdW(500,me))return;show(q2[1]);
+    for(const e of q2.slice(2)){show(e);if(!await sdW(750,me))return}   /* 聲音前面唸過了，只看拼法 */
+    sdCap(root,'💪 最重要的兩種能力：<b>看字 ➜ 唸</b>、<b>聽聲音 ➜ 想到字母</b>');return sdDone(p,root)}
   const x=SND.BY[it.k],multi=x.sp.length>1;if(x.zone==='h')return sdPlayH(p,root,x,th,me);if(x.zone==='d')return sdPlayD(p,root,x,th,me);
-  root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="sdcard '+(x.v?'v':'c')+'"><div class="sdtop">'+sdTile(x,1)+'<span class="sdbub">🔊</span></div><div class="sddn">⬇ <span>字母</span></div><div class="sdsps"></div></div><div class="sdex" hidden></div><div class="sdcap"></div>';
-  const tile=root.querySelector('.sdtile'),sps=root.querySelector('.sdsps');
-  sdCap(root,'🔊 聽：<b>'+sdZy(x)+'</b>');tile.classList.add('in');if(!await sdSay(x.au,me,tile))return;if(!await sdW(300,me))return;if(!await sdSay(x.au,me,tile))return;
-  root.querySelector('.sddn').classList.add('in');
-  for(const s of x.sp){sps.insertAdjacentHTML('beforeend',sdSp(s,x));const el=sps.lastChild;el.classList.add('in');if(!await sdSay(x.au,me,el))return;if(!await sdW(250,me))return}
-  sdCap(root,multi?'👂 聽到 <b>'+sdZy(x)+'</b> ➜ 可能 是 <b class="en">'+sdLb(x)+'</b>':'👀 看到 <b class="en">'+x.sp[0]+'</b> ➜ 唸 <b>'+sdZy(x)+'</b>');if(!await sdW(900,me))return;
-  /* 第七十八次 老師 乙：嘴巴 提示 句子 全部 刪 */
-  const ex=root.querySelector('.sdex');ex.hidden=false;ex.innerHTML='<div class="wrow" data-ckspec="'+x.ex[0]+'">'+wordHTML(x.ex[0],{dots:1})+'</div><button class="wsay" data-sdw="'+p+'">🔊 '+x.ex[2]+'</button>';ex.classList.add('in');sdAlign(root,x);
-  sdCap(root,'例字：<b class="en">'+x.ex[2]+'</b>'+(x.weak?'（第二個 e 唸 得 很 輕 ＝ 弱化音）':''));
-  if(!await sdRead(x,ex,me))return;
-  if(multi){sdCap(root,'👀 看 <b class="en">'+sdLb(x)+'</b> ➜ 都 唸 <b>'+sdZy(x)+'</b>　　👂 聽 <b>'+sdZy(x)+'</b> ➜ 想 到 '+x.sp.length+' 種 拼法')}
+  const L=sdWd(x.k);root._sdx=null;root.innerHTML=sdHead(p,th,L.map(w=>sdSp(w[0],x)))+sdBd(x.v?'v':'c',sdTile(x,1));const tile=root.querySelector('.sdtile'),ch=qsa(root,'.sdchs em');sdFit(root);sdSee(root);
+  sdCap(root,'🔊 <b>'+sdZy(x)+'</b>');tile.classList.add('in');if(!await sdSay(x.au,me,tile))return;if(!await sdW(450,me))return;
+  for(let i=0;i<L.length;i++){ch.forEach((c,j)=>c.className=j===i?'on':j<i?'dn':'');if(!await sdWord(root,x,L[i],i,me,multi?'<b>'+sdZy(x)+'</b> ➜ 第 '+(i+1)+' 種拼法：<b class="en">'+L[i][0]+'</b>':'👀 看到 <b class="en">'+L[i][0]+'</b> ➜ 唸 <b>'+sdZy(x)+'</b>'))return}
+  if(L.length>1){ch.forEach(c=>c.className='dn');sdCap(root,'👂 聽到 <b>'+sdZy(x)+'</b> ➜ 有 '+L.length+' 種拼法：<b class="en">'+L.map(w=>w[0]).join('、')+'</b>');if(!await sdRow(root,x,L,me))return}
+  else if(x.weak)sdCap(root,'（第二個 e 唸得很輕 ＝ 弱化音）');
   return sdDone(p,root)}
 /* ══ 2026-12-12 第一百一十二次 老師：兩個 子音 專區（資料 _snd.js ZH、ZD）══ */
 function zTile(t,coda,au,big){const o=tileOf(t,coda);const tx=MD==='zh'?'<span class="zgrp"><span class="zrow"><b class="zm">'+o.zh+'</b>'+(o.sup?'<sup class="zc">'+o.sup+'</sup>':'')+'</span>'+(o.kk?'<em class="kkm">/'+o.kk+'/</em>':'')+'</span>':'<b class="zm en">'+(MD==='kk'?o.kk:o.ipa)+'</b>';return '<span class="sdtile c'+(big?' big':'')+'" data-sda="'+au+'">'+tx+'</span>'}
@@ -68,25 +100,24 @@ function zZy(t,coda){const o=tileOf(t,coda);return MD==='zh'?(o.sup||'')+o.zh:MD
 async function zWord(host,ex,t,me){host.innerHTML='<div class="wrow" data-ckspec="'+ex[0]+'">'+wordHTML(ex[0],{dots:1})+'</div><button class="wsay" data-zw="'+ex[1]+'">🔊 '+ex[2]+'</button>';host.classList.add('in');return sdRead({t,k:'',ex},host,me)}
 /* 🔗 H 家族：c ＋ h ➜ ch（新 的 聲音）➜ 例字 */
 async function sdPlayH(p,root,x,th,me){const a=SND.BY[x.own],h=SND.BY.h;
-  root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="zhm"><div class="zhp" id="zA">'+sdSp(x.pair[0])+sdTile(a)+'</div><b class="zpl">＋</b><div class="zhp" id="zB">'+sdSp('h')+sdTile(h)+'</div><b class="zar">➜</b><div class="zhp zhn" id="zN"><div class="sdsps">'+x.sp.map(s=>sdSp(s,x)).join('')+'</div>'+sdTile(x,1)+'</div></div><div class="zhnote"></div><div class="zexr"><div class="sdex" hidden></div><div class="sdex zex2" hidden></div></div><div class="sdcap"></div>';
-  const A=root.querySelector('#zA'),Bh=root.querySelector('#zB'),N=root.querySelector('#zN');
-  sdCap(root,'🔗 <b>H 家族</b>：字母 ＋ <b class="en">h</b> ➜ 變成 一個 <b>新 的 聲音</b>');if(!await sdW(700,me))return;
-  A.classList.add('in');sdCap(root,'<b class="en">'+x.pair[0]+'</b> 自己 唸 <b>'+sdZy(a)+'</b>');if(!await sdSay(a.au,me,A))return;
-  Bh.classList.add('in');sdCap(root,'<b class="en">h</b> 自己 唸 <b>'+sdZy(h)+'</b>');if(!await sdSay(h.au,me,Bh))return;if(!await sdW(300,me))return;
-  A.classList.add('fade');Bh.classList.add('fade');N.classList.add('in');sdCap(root,'合 在 一起 ✖ 不是 '+sdZy(a)+'＋'+sdZy(h)+' ➜ ✔ 新 聲音 <b>'+sdZy(x)+'</b>');
-  if(!await sdSay(x.au,me,N))return;if(!await sdW(300,me))return;if(!await sdSay(x.au,me,N))return;
-  const nt=root.querySelector('.zhnote');nt.innerHTML='💡 '+x.note;nt.classList.add('in');if(!await sdW(1200,me))return;
-  const ex=root.querySelector('.sdex');ex.hidden=false;sdCap(root,'例字：<b class="en">'+x.ex[2]+'</b>');if(!await zWord(ex,x.ex,x.t,me))return;
-  if(x.ex2){const e2=root.querySelector('.zex2');e2.hidden=false;sdCap(root,'例字：<b class="en">'+x.ex2[2]+'</b>');if(!await zWord(e2,x.ex2,x.t,me))return}
-  sdCap(root,'👀 看到 <b class="en">'+x.sp.join('、')+'</b> ➜ 唸 <b>'+sdZy(x)+'</b>（不是 '+sdZy(a)+'＋'+sdZy(h)+'）');return sdDone(p,root)}
+  const L=sdWd(x.k);root._sdx=null;root.innerHTML=sdHead(p,th)+'<div class="sdbd c eq" data-rows="7" data-cols="15"><div class="zhm"><div class="zhp" id="zA">'+sdSp(x.pair[0])+sdTile(a)+'</div><b class="zpl">＋</b><div class="zhp" id="zB">'+sdSp('h')+sdTile(h)+'</div><b class="zar">➜</b><div class="zhp zhn" id="zN"><div class="sdsps">'+x.sp.map(s=>sdSp(s,x)).join('')+'</div>'+sdTile(x,1)+'</div></div><div class="zhnote"></div></div><div class="sdcap"></div>';
+  const A=root.querySelector('#zA'),Bh=root.querySelector('#zB'),N=root.querySelector('#zN');sdFit(root);sdSee(root);
+  sdCap(root,'🔗 <b>H 家族</b>：字母 ＋ <b class="en">h</b> ➜ 變成一個<b>新的聲音</b>');if(!await sdW(900,me))return;
+  A.classList.add('in');sdCap(root,'<b class="en">'+x.pair[0]+'</b> 自己唸 <b>'+sdZy(a)+'</b>');if(!await sdSay(a.au,me,A))return;if(!await sdW(250,me))return;
+  Bh.classList.add('in');sdCap(root,'<b class="en">h</b> 自己唸 <b>'+sdZy(h)+'</b>');if(!await sdSay(h.au,me,Bh))return;if(!await sdW(350,me))return;
+  A.classList.add('fade');Bh.classList.add('fade');N.classList.add('in');sdCap(root,'合在一起 ➜ 新的聲音 <b>'+sdZy(x)+'</b>（不是 '+sdZy(a)+'＋'+sdZy(h)+'）');if(!await sdW(350,me))return;
+  if(!await sdSay(x.au,me,N))return;const nt=root.querySelector('.zhnote');nt.innerHTML='💡 '+x.note;nt.classList.add('in');if(!await sdW(1900,me))return;
+  {const m=document.querySelector('main'),own=m&&Math.abs(m.scrollTop-(root._ss||0))<=3;root.innerHTML=sdHead(p,th,L.length>1?L.map(w=>'<span class="sp">'+w[3]+'</span>'):0)+sdBd('c',sdTile(x,1));sdFit(root);if(own)sdSee(root)}const ch=qsa(root,'.sdchs em');
+  for(let i=0;i<L.length;i++){ch.forEach((c,j)=>c.className=j===i?'on':j<i?'dn':'');if(!await sdWord(root,x,L[i],i,me,'👀 看到 <b class="en">'+L[i][0]+'</b> ➜ 唸 <b>'+sdZy(x)+'</b>'))return}
+  if(L.length>1){ch.forEach(c=>c.className='dn');sdCap(root,'👀 看到 <b class="en">'+x.sp.join('、')+'</b> ➜ 唸 <b>'+sdZy(x)+'</b>（不是 '+sdZy(a)+'＋'+sdZy(h)+'）');if(!await sdRow(root,x,L,me))return}return sdDone(p,root)}
 /* 🎭 雙面人：同 一個 字母，字首 一種 唸法、字尾 另 一種 */
 async function sdPlayD(p,root,x,th,me){
-  root.innerHTML='<div class="sdh">第 '+(p+1)+' 部｜'+th.ic+' '+th.n+'</div><div class="zdl">'+sdSp(x.L)+'<small>🎭 雙面人</small></div>'+x.sides.map((s,i)=>'<div class="sdlane zds '+(s.w?'end':'beg')+'" id="zS'+i+'"><span class="sdl">'+(s.w?'🔴 在 字尾':'🟢 在 字首')+'</span><span class="sdq"><span class="ztl">'+zTile(s.t,s.coda,s.au,1)+(s.lab?'<small>'+s.lab+'</small>':'')+'</span><span class="sdar">➜</span><span class="zdw"></span></span></div>').join('')+'<div class="sdcap"></div>';
-  sdCap(root,'🎭 同 一個 <b class="en">'+x.L+'</b>，在 <b>字首</b> 和 <b>字尾</b> 唸法 不一樣');if(!await sdW(900,me))return;
-  for(let i=0;i<x.sides.length;i++){const s=x.sides[i],ln=root.querySelector('#zS'+i),tl=ln.querySelector('.sdtile');ln.classList.add('in');
-    sdCap(root,(s.w?'🔴 <b class="en">'+x.L+'</b> 在 字尾':'🟢 <b class="en">'+x.L+'</b> 在 字首')+' ➜ 唸 <b>'+zZy(s.t,s.coda)+'</b>');if(!await sdSay(s.au,me,tl))return;if(!await sdW(250,me))return;if(!await sdSay(s.au,me,tl))return;
-    if(!await zWord(ln.querySelector('.zdw'),s.ex,s.t,me))return;if(!await sdW(400,me))return}
-  sdCap(root,'👀 <b class="en">'+x.L+'</b>：字首 唸 <b>'+zZy(x.sides[0].t,0)+'</b>　➜　字尾 唸 <b>'+x.sides.slice(1).map(s=>zZy(s.t,s.coda)).join(' 或 ')+'</b>');return sdDone(p,root)}
+  const L=sdWd(x.k).map((w,i)=>{const o=w.slice(),s=x.sides[i];o.t=s.t;o.end=s.w;o.tl=zTile(s.t,s.coda,s.au,1);o.zy=zZy(s.t,s.coda);return o}),pos=w=>w.end?'🔴 字尾':'🟢 字首';root._sdx=null;
+  root.innerHTML=sdHead(p,th,L.map(w=>'<span class="sp">'+w[3]+'</span>'))+sdBd('c','');const ch=qsa(root,'.sdchs em'),tp=root.querySelector('.sdtop');root.querySelector('.sdsps').innerHTML=sdSp(x.L);sdFit(root);sdSee(root);
+  sdCap(root,'🎭 同一個 <b class="en">'+x.L+'</b>，在<b>字首</b>和<b>字尾</b>唸法不一樣');if(!await sdW(1300,me))return;
+  for(let i=0;i<L.length;i++){const w=L[i];ch.forEach((c,j)=>c.className=j===i?'on':j<i?'dn':'');tp.innerHTML=w.tl;tp.lastChild.classList.add('in');sdCap(root,pos(w)+'的 <b class="en">'+x.L+'</b> ➜ 唸 <b>'+w.zy+'</b>');if(!await sdSay(x.sides[i].au,me,tp.lastChild))return;if(!await sdW(300,me))return;
+    if(!await sdWord(root,x,w,i,me,pos(w)+'的 <b class="en">'+x.L+'</b> ➜ 唸 <b>'+w.zy+'</b>'))return}
+  ch.forEach(c=>c.className='dn');sdCap(root,'👀 <b class="en">'+x.L+'</b>：字首唸 <b>'+L[0].zy+'</b>　➜　字尾唸 <b>'+L.slice(1).map(w=>w.zy).join(' 或 ')+'</b>');if(!await sdRow(root,x,L,me))return;return sdDone(p,root)}
 /* 🎭 遊戲：看 字 裡 發亮 的 字母 ➜ 拖 進 字首 門 或 字尾 門 */
 function sdSide(x){const all=x.sides.map(s=>[s.w,s.ex[0],s.ex[1],s.ex[2]]).concat(x.pool),w=R(all),end=w[0]===1;
   const S=parse(w[1]);let pos=-1,k=0;S.forEach(Bx=>Bx.forEach(b=>b.ch.forEach(c=>{if(c.l&&c.l[0]===x.L&&(end?true:pos<0))pos=k;k++})));
@@ -99,12 +130,15 @@ function sdSide(x){const all=x.sides.map(s=>[s.w,s.ex[0],s.ex[1],s.ex[2]]).conca
   const info=ok=>({spec:w[1],au:w[2],zh:'',idx:x.i,yours:ok?undefined:(end?'字首':'字尾'),tip:'<b class="en">'+w[3]+'</b> 的 <b class="en">'+x.L+'</b> 在 '+(end?'字尾 ➜ 唸 '+ends.map(s=>zZy(s.t,s.coda)).join('／'):'字首 ➜ 唸 '+zZy(beg.t,0))});
   const go=v=>{const ok=v===end;const gt=B().querySelector('.sdgate[data-v="'+(v?1:0)+'"]');gt.classList.add(ok?'ok':'no');const c=ctr(gt);if(ok)sparks(c[0],c[1],18);if(!ok&&!G.re&&G.q<(G.N||NQ)-1){G.sdr=G.sdr||[];G.sdr.push({x,at:G.q+2})}answer(ok,info(ok))};
   sdDrag(blk,gs,t=>go(t.dataset.v==='1'));G.hk={ok:()=>go(end),no:()=>go(!end)};begin(15,()=>info(false));play1(w[2])}
-async function sdRead(x,ex,me){const S=parse(x.ex[0]),cks=qsa(ex,'.ck');let k=0;for(const Bx of S)for(const b of Bx)for(const c of b.ch){const el=cks[k++];if(!c.t||b.type==='g'||!el)continue;const hit=c.t===x.t||(x.k==='ax'&&c.t==='ah');if(hit)el.classList.add('sdhit');if(!await sdSay(auOf(c.t,b.coda)==='s_ah'&&x.k==='ax'?'s_ax':auOf(c.t,b.coda),me,el))return false}
-  if(!await sdW(250,me))return false;await sayWhole(ex.querySelector('.wrow'),x.ex[1],me);return me===TOK}
+async function sdRead(x,ex,me,only){const S=parse(x.ex[0]),cks=qsa(ex,'.ck'),H=sdHits(x),bd=ex.closest('.sdbd');let k=0;for(const Bx of S)for(const b of Bx)for(const c of b.ch){const n=k++,el=cks[n];if(!c.t||b.type==='g'||!el)continue;const hit=H.indexOf(n)>=0||(x.k==='ax'&&c.t==='ah');if(hit)el.classList.add('sdhit');
+    qsa(el,'.dt i').forEach(i=>i.classList.add('on'));if(hit&&bd)bd.classList.add('lit');const ok=await sdSay(auOf(c.t,b.coda)==='s_ah'&&x.k==='ax'?'s_ax':auOf(c.t,b.coda),me,el);if(bd)bd.classList.remove('lit');if(!ok)return false}
+  if(only)return true;if(!await sdW(250,me))return false;await sayWhole(ex.querySelector('.wrow'),x.ex[1],me);return me===TOK}
 function sdDone(p,root){if(root!==$('#sdStage'))return;SDDONE[sdKey(p)]=1;LS.s('sdd2',SDDONE);const it=SDLIST[p],th=SND.TH[it.ti],last=!SDLIST[p+1]||SDLIST[p+1].ti!==it.ti;
-  root.insertAdjacentHTML('beforeend','<div class="sdend">'+(last?'<button class="btn go sdgo" data-sdg="'+it.ti+'">🎮 練習 這個 主題：'+SND.GN[th.g][0]+' '+SND.GN[th.g][1]+'</button>':'')+(SDLIST[p+1]?'<button class="btn gold" data-sdp="'+(p+1)+'">▶ 下 一部：'+SDLIST[p+1].n+'</button>':'')+'</div>');sdNav()}
+  root.insertAdjacentHTML('beforeend','<div class="sdend">'+(last?'<button class="btn go sdgo" data-sdg="'+it.ti+'">🎮 <span class="sdlgt">練習這個主題：</span>'+SND.GN[th.g][0]+' '+SND.GN[th.g][1]+'</button>':'')+(SDLIST[p+1]?'<button class="btn gold" data-sdp="'+(p+1)+'">▶ 下一部：'+SDLIST[p+1].n+'</button>':'')+'</div>');const hd=root.querySelector('.sdh');if(hd)hd.classList.add(root.querySelector('.sdchs')?'e':'ed');sdFit(root);sdFit0(root);sdNav();sdSee(root,1)}
 /* ── 分頁 畫面 ── */
-function sdNav(){const t=$('#sdThs');if(!t)return;const cur=SDLIST[SDP]?SDLIST[SDP].ti:SDT;
+/* 左邊（直放 ＝ 上面）的清單重畫，高度會變 ➜ 把捲動補回來，正在看的動畫不會跑掉 */
+function sdNav(){const m=document.querySelector('main'),st=$('#sdStage'),y=st&&st.offsetHeight?st.getBoundingClientRect().top:null,own=m&&st&&Math.abs(m.scrollTop-(st._ss||0))<=3;sdNav0();if(m&&y!==null){const d=st.getBoundingClientRect().top-y;if(Math.abs(d)>1){m.scrollTop+=d;if(own)st._ss=m.scrollTop}}}
+function sdNav0(){const t=$('#sdThs');if(!t)return;const cur=SDLIST[SDP]?SDLIST[SDP].ti:SDT;
   t.innerHTML=SND.TH.map((x,i)=>{const ps=SDLIST.map((y,j)=>[y,j]).filter(z=>z[0].ti===i),dn=ps.every(z=>SDDONE[sdKey(z[1])]);return '<button class="sdthb'+(i===cur?' on':'')+(dn?' dn':'')+'" data-sdt="'+i+'"><b>'+(i+1)+'</b> '+x.ic+' '+x.n+'<small>動畫 第 '+(ps[0][1]+1)+(ps.length>1?'～'+(ps[ps.length-1][1]+1):'')+' 部'+(dn?' ✔':'')+'</small></button>'}).join('');
   const th=SND.TH[cur],ps=SDLIST.map((y,j)=>[y,j]).filter(z=>z[0].ti===cur);
   $('#sdInfo').innerHTML='<div class="sdgoal">🎯 <b>'+th.goal+'</b>　💪 '+th.why+'</div><div class="sdps">'+ps.map(z=>'<button class="sdpb'+(z[1]===SDP?' on':'')+(SDDONE[sdKey(z[1])]?' dn':'')+'" data-sdp="'+z[1]+'">'+(z[0].k?sdTile(SND.BY[z[0].k]):'<span class="sdtile c">'+(z[0].intro===1?'44':'⇄')+'</span>')+'<span>第 '+(z[1]+1)+' 部</span></button>').join('')+
@@ -132,7 +166,9 @@ async function sndReview(ti,root){const me=++TOK,th=SND.TH[ti],L=th.items.length
   for(const x of L){if(me!==TOK)return;if(x.zone==='d'){R0.innerHTML='<div class="zdl sm">'+sdSp(x.L)+'</div>'+x.sides.map(s=>'<div class="sdlane zds in '+(s.w?'end':'beg')+'"><span class="sdl">'+(s.w?'🔴 字尾':'🟢 字首')+'</span><span class="sdq">'+zTile(s.t,s.coda,s.au,1)+'<b class="en zrw">'+s.ex[2]+'</b></span></div>').join('');sdCap(root,'🎭 <b class="en">'+x.L+'</b>：字首、字尾 唸法 不一樣');for(const t of qsa(R0,'.sdtile')){if(!await sdSay(t.dataset.sda,me,t))return;if(!await sdW(250,me))return}if(!await sdW(900,me))return;continue}
     R0.innerHTML='<div class="sdcard '+(x.v?'v':'c')+' sm"><div class="sdtop">'+sdTile(x,1)+'</div><div class="sdsps">'+x.sp.map(s=>sdSp(s,x)).join('')+'</div></div>';
     if(th.items.length)sdCap(root,(x.sp.length>1?'👂 聽到 <b>'+sdZy(x)+'</b> ➜ <b class="en">'+sdLb(x)+'</b>':'👀 <b class="en">'+x.sp[0]+'</b> ➜ 🔊 <b>'+sdZy(x)+'</b>'));
-    if(!await sdSay(x.au,me,R0.querySelector('.sdtile')))return;if(!await sdW(250,me))return;if(!await sdSay(x.au,me,R0.querySelector('.sdsps')))return;if(!await sdW(Math.max(900,Math.round(24000/L.length)-2200),me))return}
+    const W=sdWd(x.k);if(W.length)R0.insertAdjacentHTML('beforeend','<div class="sdar3 rv">'+W.map(w=>'<span class="sdmini" data-sdau="'+w[2]+'"><span class="sdpc in">'+sdPicOf(w)+'</span><b class="en">'+sdWM(w,x)+'</b><span class="sdmz">'+w[4]+'</span></span>').join('')+'</div>');
+    if(!await sdSay(x.au,me,R0.querySelector('.sdtile')))return;if(L.length<=7)for(const c of qsa(R0,'.sdmini')){if(!await sdW(200,me))return;c.classList.add('on');await sayW(c.dataset.sdau,me);c.classList.remove('on');if(me!==TOK)return}   /* 2026-12-29：聲音只唸一次，再唸最常見的單字 */
+    if(!await sdW(Math.max(800,Math.round(24000/L.length)-1500-W.length*1000),me))return}
   sdCap(root,'✔ 複習 完 了！按〔▶ 開始〕')}
 /* ══ 遊戲：sd0～sd12（每 個 主題 一個；名字 ＝ 真的 玩法）══ */
 SND.TH.forEach((t,i)=>{const g=SND.GN[t.g],sd='sd'+sdId(i);GM[sd]={ic:g[0],nm:'44 音 '+(i+1)+'｜'+g[1],goal:t.goal,how:g[2],T:t.g==='catch'?20:t.g==='sort'?12:15,q:()=>sdQ(i)};GREV[sd]=['snd'+i,t.why]});
@@ -184,7 +220,7 @@ function sdPickG(x,ti){const s=R(x.sp),amb=SND.ALL.some(y=>y!==x&&y.sp.indexOf(s
   os.forEach((o,i)=>o.onclick=()=>{if(o.classList.contains('drag'))return;os.forEach(q=>q.classList.remove('on'));o.classList.add('on');say(orbs[i].au).then(()=>o.classList.remove('on'))});
   const go=i=>{const ok=orbs[i]===x;os[i].classList.add(ok?'ok':'no');const c=ctr(os[i]);if(ok)sparks(c[0],c[1],20);sdAns(ok,x,'選了 '+'ABC'[i]+'（'+sdZy(orbs[i])+'）')};
   sdDrag(gem,os,t=>go(+t.dataset.o));G.hk={ok:()=>go(orbs.indexOf(x)),no:()=>go(orbs.findIndex(y=>y!==x))};begin(GM['sd'+sdId(ti)].T,()=>sdInfo(x))}
-window.PHSND={SDLIST,sdPlay,sdCard,sndReview,sdTab,sdIdx,start:k=>start(k),G:()=>G,sdId,sdKey,get SDP(){return SDP}};
+window.PHSND={hit:(r)=>sdHitL(r,r._sdx),SDLIST,sdPlay,sdCard,sndReview,sdTab,sdIdx,start:k=>start(k),G:()=>G,sdId,sdKey,get SDP(){return SDP}};
 
 /* ══ 2026-11-19 第六十三次 老師 1、2：🃏 聽音 卡牌 對決（6 關 ✕ 🟢 基礎／🔵 進階）══
  * 基礎 ＝ 聽 一個 音 ➜ 選「注音／KK／IPA 方塊＋字母」卡（老師 截圖 1）；進階 ＝ 同樣 的 音 ➜ 選「只有 字母」卡（老師 截圖 2）。
@@ -241,14 +277,17 @@ const sdTab0=sdTab;sdTab=function(){sdTab0();scRoute();if(typeof k8Snd==='functi
 window.PHTSZ={onNear:onNear,bkNear:bkNear,scConf:scConf,sdDist:sdDist,SND:SND};   /* 第七十四次 量測 用（phonics/_verify_74.js）*/
 
 /* 2026-12-07 第七十七次 老師 3(2)C：注音 ㄝ 正下方 ＝ 字母 e，字母 e 正下方 ＝ 例字 bed 的 e（例字 左右 移，讓 那 個 字母 對準）*/
-function sdHits(x){const S=parse(x.ex[0]),o=[];let k=0;for(const Bx of S)for(const b of Bx)for(const c of b.ch){if(c.t&&b.type!=='g'&&c.t===x.t)o.push(k);k++}return o}
-function sdAlign(root,x){const ex=root.querySelector('.sdex'),w=ex&&ex.querySelector('.wrow'),sps=root.querySelector('.sdsps');if(!w||!sps)return;w.style.transform='';
-  const cks=qsa(w,'.ck'),H=sdHits(x).map(i=>cks[i]).filter(Boolean);if(!H.length)return;
-  const hx=H.map(e=>e.getBoundingClientRect()),hc=(Math.min.apply(null,hx.map(r=>r.left))+Math.max.apply(null,hx.map(r=>r.right)))/2,ht=H.map(e=>e.textContent.trim()).join('');
-  const ch=[].slice.call(sps.children);let tg=ch[0];ch.forEach(c=>{const t=c.textContent.replace(/_e|_/g,'').replace(/\s/g,'');if(t===ht)tg=c});if(!tg)return;
-  const r=tg.getBoundingClientRect(),dx=(r.left+r.right)/2-hc,wr=w.getBoundingClientRect(),vw=document.documentElement.clientWidth,d=Math.max(8-wr.left,Math.min(vw-8-wr.right,dx));
-  w.style.transform='translateX('+Math.round(d)+'px)';w.style.transition='transform .4s'}
-addEventListener('resize',()=>{const r=$('#sdStage'),i=SDLIST[SDP];if(r&&i&&i.k&&SND.BY[i.k])sdAlign(r,SND.BY[i.k])});
+function sdHits(x){const S=parse(x.ex[0]),o=[],L=[];let k=0;for(const Bx of S)for(const b of Bx)for(const c of b.ch){if(c.t&&b.type!=='g'&&c.t===x.t)o.push(k);L.push(c.l);k++}
+  if(!o.length&&x.s)for(let i=0;i<L.length;i++)for(let j=i+1;j<=L.length;j++)if(!o.length&&L.slice(i,j).join('')===x.s)for(let q=i;q<j;q++)o.push(q);   /* ar or er ＝ 兩格（母音、r）*/
+  return o}
+function sdHitL(root,x){const w=root.querySelector('.sdex .wrow');if(!w)return [];const cks=qsa(w,'.ck');let I=sdHits(x);if(!I.length)return [];if(x.end)I=I.slice(-1);else{const g=[I[0]];for(let i=1;i<I.length&&I[i]===g[g.length-1]+1;i++)g.push(I[i]);I=g}   /* 一個字裡有兩個一樣的聲音（mom）➜ 字首看第一個、字尾看最後一個 */
+  return I.map(i=>cks[i].querySelector('.L')||cks[i])}
+function sdAlign(root,x){const sps=root.querySelector('.sdsps'),top=root.querySelector('.sdtop'),sp=sps&&sps.lastElementChild,L=sdHitL(root,x);if(!sp||!top||!L.length)return;
+  const ht=L.map(e=>e.textContent.trim()).join('').toLowerCase(),mid=A=>{const R=A.map(e=>e.getBoundingClientRect());return (Math.min.apply(null,R.map(q=>q.left))+Math.max.apply(null,R.map(q=>q.right)))/2};
+  const E=[top,sps],old=E.map(e=>e.style.transform);E.forEach(e=>{e.style.transition='none';e.style.transform=''});const hc=mid(L),same=[].find.call(sp.children,c=>c.textContent===ht)||sp,D=[hc-mid([top.firstElementChild||top]),hc-mid([same])];
+  E.forEach((e,i)=>{e.style.transform=old[i]});void top.offsetWidth;E.forEach((e,i)=>{e.style.transition='transform .45s cubic-bezier(.3,1.2,.5,1)';e.style.transform='translateX('+Math.round(D[i])+'px)'})}
+addEventListener('resize',()=>{const r=$('#sdStage');if(r&&r.querySelector('.sdbd'))sdFit(r);else if(r&&r.querySelector('.sdin'))sdFit0(r)});
+document.addEventListener('click',e=>{const m=e.target.closest('.sdmini');if(!m)return;m.classList.add('on');sayW(m.dataset.sdau,++TOK).then(()=>m.classList.remove('on'))});
 /* 2026-12-07 第七十七次 老師 3(2)D：點 例字 的 每 一個 字母 ＝ 唸 那 個 字母 的 聲音（b ➜ ㄅ），金框＋放大＋發光 */
 document.addEventListener('click',e=>{const ck=e.target.closest('[data-ckspec] .ck');if(!ck)return;const w=ck.closest('[data-ckspec]'),cks=qsa(w,'.ck'),i=cks.indexOf(ck);if(i<0)return;e.stopPropagation();
   const S=parse(w.dataset.ckspec);let k=0,au=null;for(const Bx of S)for(const b of Bx)for(const c of b.ch){if(k===i&&!c.sil&&b.type!=='g')au=c.au||auOf(c.t,b.coda);k++}if(!au)return;

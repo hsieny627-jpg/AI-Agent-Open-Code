@@ -23,7 +23,7 @@ var VS = (function () {
   var BK = function () { return TOPIC ? TOPIC.B : VSBANK[TG()]; };
   var A0 = function (i) { var q = BK()[i]; return (q.ot || q.o)[0]; };   /* 正確 答案（比較 用）*/
   var OT = function (q, j) { return (q.ot || q.o)[j]; };
-  var DB = function () { return window.__VSLIVE || (typeof LDB !== 'undefined' && LDB.on && LDB.on() ? LDB : null); };
+  var DB = function () { if (typeof VSTRY !== 'undefined' && VSTRY.m) return null; return window.__VSLIVE || (typeof LDB !== 'undefined' && LDB.on && LDB.on() ? LDB : null); };
   var seat = function (id) { return id ? String(id).slice(0, 3) + ' 班 ' + (+String(id).slice(3)) + ' 號' : ''; };
 
   /* ── 聲音：預錄 語音（VSAUD：英文 ➜ [檔案, 秒]）；一次 唸 一句，唸到 哪 亮到 哪；平板 擋 聲音 也 不會 卡住（安全 計時）── */
@@ -99,9 +99,10 @@ var VS = (function () {
     if (TOPIC && TOPIC.mix) document.body.classList.toggle('lsn', !!(BK()[items[0] != null ? items[0] : items[1]] || {}).ls);
     var pm = curPM(); S.cur.pmr = pm; [0, 1].forEach(function (k) { var c = S.cur.q[k]; if (c && pm && !(BK()[c.i] || {}).dg && !(BK()[c.i] || {}).hw) c.pm = fitPM(pm, BK()[c.i]); });
     [0, 1].forEach(function (k) { if (S.side[k]) S.side[k].seen.push(items[k]); draw(k); });
-    scores(); document.body.classList.toggle('vfin', isFin() && !!(S.side[0] && S.side[1])); var vbt = $('#vbt'); if (vbt) vbt.textContent = isFin() ? '👑 決勝 時刻：最後 3 題 能量 ✖2' : A3ON() && VSA3.on() && a3left() > A3MIN ? '⚔️ 再答 ' + (3 - (S.r - 1) % 3) + ' 題 ➜ 3D 對戰' : '⚡ 能量 光束：答對 把 光球 推 向 對方';
+    scores(); document.body.classList.toggle('vfin', isFin() && !!(S.side[0] && S.side[1])); var vbt = $('#vbt'); if (vbt) vbt.textContent = isFin() ? '👑 決勝 時刻：最後 3 題 能量 ✖2' : A3ON() && VSA3.on() && a3left() > A3MIN ? '⚔️ 再答 ' + (A3N - (S.r - 1) % A3N) + ' 題 ➜ PK 對戰！' : '⚡ 能量 光束：答對 把 光球 推 向 對方';
     clearInterval(S.tk); S.tk = setInterval(tick, 100); tick();
     var q0 = BK()[items[0] != null ? items[0] : items[1]]; if (q0 && q0.ls) listen(q0);
+    if (TRY()) VSTRY.bot(S, tap, function () { return S && S.cur; });
   }
   /* 第七十次：🎧 聽力（同 一句）＝ 中間 大 喇叭 唸 兩次，唸完 才 可以 選、才 開始 計時；按 喇叭 ＝ 再 聽 一次（不 影響 時間）*/
   function listen(q) { var c = S.cur, sp = $('#vspk'); c.wait = 1; sp.hidden = false; sp.classList.add('play');
@@ -303,7 +304,7 @@ var VS = (function () {
     pub(); scores();
     var go = function (i) { if (!S || S.over) return; if (i >= seq.length) { if (live() && S.r === goal() && !S.gd) { S.gd = 1; goalPop(); }
       if (!live() && lim() && S.r >= lim()) { send(); endView('🏁 ' + lim() + ' 題 做完 了！成績 送 給 老師 了。<br>👀 請 看 大螢幕'); return; }
-      if (a3due()) { setTimeout(function () { if (S && !S.over) a3war(round); }, window.__VSFAST ? 60 : 700); return; }   /* 🆕 每 3 題 ➜ 一場 3D 對戰 */
+      if (a3due()) { setTimeout(function () { if (S && !S.over) a3war(round); }, window.__VSFAST ? 60 : 700); return; }   /* 🆕 每 5 題 ➜ 一場 3D 對戰 */
       setTimeout(round, window.__VSFAST ? 100 : 900); return; }   /* 第七十次：一回 最多 10 題 */
       var k = seq[i][0], q = seq[i][1], nOf = function () { return seq[i][2] ? 1 : (RP2() ? 2 : 1); }, sp = [].slice.call(document.querySelectorAll('#h' + k + ' .vgl .w'));
       document.querySelectorAll('.vh').forEach(function (x) { x.classList.toggle('talk', x.id === 'h' + k); });
@@ -362,48 +363,49 @@ var VS = (function () {
     var one = function (j) { if (j >= q.gl.length) { cb(); return; } var sp = rows[j] ? [].slice.call(rows[j].querySelectorAll('.w:not(.pu),.wl')) : [];
       say(q.gl[j].t.map(function (x) { return x[0]; }).join(' '), sp, function () { setTimeout(function () { one(j + 1); }, 200); }, q.gl[j].au); }; one(0); }
   function scores() { [0, 1].forEach(function (k) { var sd = S.side[k], e = $('#vp' + k); if (!e) return; if (!sd) { e.innerHTML = ''; return; }
-    e.innerHTML = '<b>' + (k ? '👉 ' : '👈 ') + esc(seat(sd.id)) + '</b><span>💯 ' + acc(sd) + '</span><span>⚡ ' + gp(sd) + '</span>' + (sd.st >= 3 ? '<span class="vst3">🔥' + sd.st + '</span>' : ''); });
+    e.innerHTML = '<b>' + (k ? '👉 ' : '👈 ') + (TRY() ? VSTRY.name(k) : esc(seat(sd.id))) + '</b><span>💯 ' + acc(sd) + '</span><span>⚡ ' + gp(sd) + '</span>' + (sd.st >= 3 ? '<span class="vst3">🔥' + sd.st + '</span>' : ''); });
     var r = $('#vrnd'); if (r) r.textContent = !live() ? '第 ' + S.r + ' 題' : S.r <= goal() ? '🎯 第 ' + S.r + ' ／ ' + goal() + ' 題' : '🎯 ' + goal() + ' 題 ✔ ＋ 挑戰 第 ' + (S.r - goal()) + ' 題'; }
   function goalPop() { var d = document.createElement('div'); d.className = 'vgoal'; d.innerHTML = '<b>🎯 ' + goal() + ' 題 完成！</b><span>繼續 挑戰 到 時間 到 ⏱<br>每 一題 都 算 分 💯</span>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, window.__VSFAST ? 300 : 2600); }
   function acc(sd) { return sd.n ? Math.round(sd.ok / sd.n * 1000) / 10 : 0; }
   function gp(sd) { return sd.n ? Math.round(sd.pt / (sd.n * 1000) * 1000) / 10 : 0; }
   /* 大螢幕 即時 排行榜：crp/5碼（一個 人 一行；兩 人 一台 也 各 算 各 的，不 寫 搭檔 ＝ 不 是 一組）*/
-  function pub() { var D = DB(); if (!D || !CRP) return; S.side.forEach(function (sd) { if (!sd) return;
+  function pub() { if (TRY()) return; /* 🔒 試玩不寫任何資料 */ var D = DB(); if (!D || !CRP) return; S.side.forEach(function (sd) { if (!sd) return;
     var o = { n: sd.n, ok: sd.ok, s: acc(sd), gp: gp(sd), lr: sd.lr, g: 'vs' }; if (sd.b) { o.b0 = sd.b[0]; o.b1 = sd.b[1]; }
     if (typeof XLV !== 'undefined' && D === LDB) XLV.prog(CRP.room, CRP.t, sd.id, o); else D.set('rooms/' + CRP.room + '/crp/' + sd.id, Object.assign(o, { t: CRP.t })); }); }
 
   /* ── 📈 跟 自己 比：最近 3 次 的 平均 ── */
-  function base(id, cb) { var loc = LS.g('vs_h_' + id, []), done = false, fin = function (h) { if (done) return; done = true; var L = (h && h.length ? h : loc).slice(-3); cb(L.length ? [avg(L, 0), avg(L, 1)] : null); };
+  function base(id, cb) { if (TRY()) { cb(null); return; } var loc = LS.g('vs_h_' + id, []), done = false, fin = function (h) { if (done) return; done = true; var L = (h && h.length ? h : loc).slice(-3); cb(L.length ? [avg(L, 0), avg(L, 1)] : null); };
     if (typeof scFetch !== 'function' || typeof SCURL === 'undefined' || !SCURL) { fin(null); return; }
     setTimeout(function () { fin(null); }, 5000);
     scFetch('a=view&id=' + id + '&set=' + encodeURIComponent(setKey()), null, 5000).then(function (j) { fin(j && j.set && j.set.h); }, function () { fin(null); }); }
   function avg(L, i) { var s = 0; L.forEach(function (x) { s += +x[i] || 0; }); return Math.round(s / L.length * 10) / 10; }
 
   /* ── 送 成績（兩 個 人 各 一筆）── */
-  function send() { if (!S || S.sent) return false; S.sent = 1; var any = false;
+  function send() { if (!S || S.sent || TRY()) return false; S.sent = 1; var any = false;
     S.side.forEach(function (sd) { if (!sd || !sd.Q.length) return; any = true;
       LS.s('vs_h_' + sd.id, LS.g('vs_h_' + sd.id, []).concat([[acc(sd), gp(sd)]]).slice(-10)); rset(sd);
       try { if (typeof scQAdd === 'function' && typeof SCON !== 'undefined' && SCON) scQAdd({ id: sd.id, set: setKey(), name: '⚔️ 左右 對戰｜' + (TOPIC ? TOPIC.nm : '⚔️ 左右 對戰 專用題') + '｜' + MODE[S.vm], m: sd.Q.length > 10 ? 'g' : 'q', qs: sd.Q, raw: gp(sd), fix: sd.lr, mp: 0, mw: 0,
         sec: Math.round((Date.now() - S.t0) / 1000), src: 'school', dev: typeof SCDEV !== 'undefined' ? SCDEV : '', lc: 1, u: sd.id + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() }); } catch (e) { }
       if (window.__VSREC) window.__VSREC.push({ id: sd.id, set: setKey(), n: sd.Q.length, raw: gp(sd), fix: sd.lr }); });
     return any; }
-  /* ══ 🆕 2026-12-27 第一百五十次：3D 對戰（vs/_a3.js；老師大螢幕選 cfg.pm ＝ 'a3'）══ 每 3 題一場；輸贏不算進成績；跑不動就自動跳過 */
-  var A3MIN = 70000;
+  /* ══ 🆕 2026-12-27 第一百五十次：3D 對戰（vs/_a3.js；老師大螢幕選 cfg.pm ＝ 'a3'）══ 每 5 題一場；輸贏不算進成績；跑不動就自動跳過 */
+  var A3MIN = 70000, A3N = 5;   /* 每 5 題一場（老師 2026-12-28 訊息 131；以前 3 題 ＝ AI 定的）*/
+  var TRY = function () { return typeof VSTRY !== 'undefined' && !!VSTRY.m; };
   function A3ON() { return typeof VSA3 !== 'undefined' && (CRP && CRP.pm || window.__VSPM || '') === 'a3'; }
   function a3stop() { if (typeof VSA3 !== 'undefined') VSA3.stop(); }
   function a3left() { if (!live() || !CRP.left) return 1e9; return CRP.left - (Date.now() - (CRP.lat || 0)); }
-  function a3due() { return A3ON() && VSA3.on() && S.r % 3 === 0 && a3left() > (window.__VSFAST ? 0 : A3MIN); }   /* 剩不到 70 秒 ＝ 不開新的對戰，專心答題 */
+  function a3due() { return A3ON() && VSA3.on() && S.r % A3N === 0 && a3left() > (window.__VSFAST ? 0 : A3MIN); }   /* 剩不到 70 秒 ＝ 不開新的對戰，專心答題 */
   function a3war(next) { var my = S, tk = TOPIC ? TOPIC.k : '', g = TG(), go = function () { if (S !== my || S.over) return; next(); };
-    var side = function (k) { var sd = S.side[k], L = (sd && sd.a3 || []).slice(-3), say = [], seen = {}, add = function (o) { if (o && !seen[o.z]) { seen[o.z] = 1; say.push(o); } };
+    var side = function (k) { var sd = S.side[k], L = (sd && sd.a3 || []).slice(-A3N), say = [], seen = {}, add = function (o) { if (o && !seen[o.z]) { seen[o.z] = 1; say.push(o); } };
       /* 答錯的句子先出，再出答對的；不夠 3 句 ➜ 前面答過的 ➜ 這個年級學過的 */
-      L.filter(function (x) { return !x[1]; }).concat(L.filter(function (x) { return x[1]; })).concat((sd && sd.a3 || []).slice(0, -3).reverse()).some(function (x) { VSA3.lines(BK()[x[0]], tk).forEach(add); return say.length >= 4; });
+      L.filter(function (x) { return !x[1]; }).concat(L.filter(function (x) { return x[1]; })).concat((sd && sd.a3 || []).slice(0, -A3N).reverse()).some(function (x) { VSA3.lines(BK()[x[0]], tk).forEach(add); return say.length >= 5; });
       if (say.length < 3) VSA3.fall(g).some(function (o) { add(o); return say.length >= 3; });
-      return { sd: sd, pow: L.filter(function (x) { return x[1]; }).length, say: say }; };
+      var ok5 = L.filter(function (x) { return x[1]; }).length; return { sd: sd, pow: Math.round(ok5 * 3 / A3N), p5: Math.max(0, ok5 - 2), say: say }; };   /* 答對幾題 ＝ 開場的武器有多強（只影響對戰，不影響成績）*/
     var A = [side(0), side(1)], run = function (ok) { if (S !== my || S.over) return; if (!ok) { go(); return; } stopSay();
       if (!A[1].sd) { A[1].say = A[0].say.slice(1).concat(A[0].say[0]); A[1].pow = Math.max(1, A[0].pow); }
       [0, 1].forEach(function (j) { $('#h' + j).classList.remove('talk'); });
-      var P = A.map(function (a, k) { var w = a.sd ? VSA3.who(a.sd.id, a.sd.eq) : { h: '', p: '' }; return { name: a.sd ? (+String(a.sd.id).slice(3)) + ' 號' : '電腦', id: a.sd ? a.sd.id : '', hero: w.h, pet: w.p, pow: a.pow, say: a.say, bot: a.sd ? (window.__VSA3BOT || 0) : .62 }; });
-      VSA3.pick(P, function (P) { if (S !== my || S.over) return; VSA3.play({ sides: P, done: function (r) { if (S !== my) return; if (r) { my.a3n = (my.a3n || 0) + 1; if (r.win >= 0 && my.side[r.win]) my.side[r.win].a3w = (my.side[r.win].a3w || 0) + 1; } go(); } }); }); };
+      var P = A.map(function (a, k) { var w = a.sd ? VSA3.who(a.sd.id, a.sd.eq) : { h: '', p: '' }; return { p5: a.p5, name: TRY() ? VSTRY.name(k) : a.sd ? (+String(a.sd.id).slice(3)) + ' 號' : '電腦', id: a.sd ? a.sd.id : '', hero: w.h, pet: w.p, pow: a.pow, say: a.say, bot: a.sd && !(TRY() && k && !VSTRY.two) ? (window.__VSA3BOT || 0) : .62 }; });
+      VSA3.pick(P, function (P) { if (S !== my || S.over) return; VSA3.play({ sides: P, done: function (r) { if (S !== my) return; if (r) { my.a3n = (my.a3n || 0) + 1; if (r.win >= 0 && my.side[r.win]) my.side[r.win].a3w = (my.side[r.win].a3w || 0) + 1; } if (TRY()) { if (S === my && !S.over) VSTRY.end(r, cover, function (pk) { $('#vcv').hidden = true; if (pk) a3war(next); else go(); }); return; } go(); } }); }); };
     if (VSA3.ok()) { run(true); return; }
     /* 還在下載 ➜ 最多等 6 秒，還沒好就先繼續答題 */
     var dn = 0, one = function (ok) { if (dn) return; dn = 1; var o = document.getElementById('va3w'); if (o) o.parentNode.removeChild(o); run(ok); }, d = document.createElement('div'); d.id = 'va3w'; d.innerHTML = '<b>⚔️ 3D 對戰</b><span>準備戰場…</span>'; document.body.appendChild(d); VSA3.load(function (ok) { one(ok); }); setTimeout(function () { one(false); }, window.__VSFAST ? 1500 : 6000); }
@@ -466,7 +468,7 @@ var VS = (function () {
     S.side.forEach(function (sd) { if (sd) base(sd.id, function (b) { sd.b = b; }); });
     BM.v = 0; BM.show = 0; beamOn();
     /* 第一百二十次：自己 在 戰神之路 選 的 戰士、寵物（拿不到 ＝ 預設 圖）*/
-    S.side.forEach(function (sd) { if (!sd || typeof scFetch !== 'function' || typeof SCON === 'undefined' || !SCON) return; try { scFetch('a=rpg&id=' + sd.id, null, 5000).then(function (j) { var e = j && j.ok && j.v && j.v.st && j.v.st.eq; if (e && (e.h || e.p)) sd.eq = { h: e.h || '', p: e.p || '' }; }, function () { }); } catch (x) { } });
+    S.side.forEach(function (sd) { if (!sd || TRY() || typeof scFetch !== 'function' || typeof SCON === 'undefined' || !SCON) return; try { scFetch('a=rpg&id=' + sd.id, null, 5000).then(function (j) { var e = j && j.ok && j.v && j.v.st && j.v.st.eq; if (e && (e.h || e.p)) sd.eq = { h: e.h || '', p: e.p || '' }; }, function () { }); } catch (x) { } });
     document.body.classList.add('playing'); document.body.classList.toggle('lsn', !!(TOPIC && TOPIC.ls)); $('#vmode').textContent = MODE[vm] + (CRP && CRP.pm ? '・' + (CRP.pm === 'auto' ? '🔀 每 回合 換 玩法' : CRP.pm === 'a3' ? '🆕 3D 對戰' : PMS[CRP.pm][0] + ' ' + PMS[CRP.pm][1]) : '') + (TOPIC ? '・' + TOPIC.nm : '') + '・' + Math.round(T / 1000) + ' 秒';
     intro(vm, function () { S.t0 = Date.now(); scores(); pub(); round(); });
   }
@@ -497,6 +499,11 @@ var VS = (function () {
     try { var u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .8; speechSynthesis.speak(u); } catch (x) { } }
   /* 點一個字母 ＝ 唸那個字母在這個字裡的聲音（one 的 o 有兩個聲音 ＝ 接著唸）*/
   function tapAu(L) { var F = String(L || '').split(',').filter(Boolean); if (!F.length) return; try { if (AU) AU.pause(); } catch (x) { } try { TAU = TAU || new Audio(); var n = 0; TAU.onended = function () { n++; if (n < F.length) { TAU.src = F[n]; var q = TAU.play(); if (q && q.catch) q.catch(function () { }); } else TAU.onended = null; }; TAU.src = F[0]; var p = TAU.play(); if (p && p.catch) p.catch(function () { }); } catch (x) { } }
+  /* 試玩（vs/_try.js）：先答 5 題 ➜ PK；不登入、不送成績 */
+  function tryGo() { var g = VSTRY.g; CRP = { room: '0' + g + '99', t: 0, tg: 0, vn: 25, vm: 'e', pm: 'a3' }; T = window.__VSFAST ? 4000 : 15000; if (!VSA3.only(VSTRY.m)) { cover('⚠️ 沒有這一種遊戲', '', '<a class="vbig" href="../listen/2026-12-28_ACT/index.html">⬅ 回試玩頁</a>'); return; } VSTRY.bar(); VSA3.load();
+    var on = function () { var mk = function (id) { return { id: id, n: 0, ok: 0, pt: 0, lr: 0, Q: [], pend: [], seen: [], W: [], b: null, rn: 1, redo: [] }; }; S = { vm: 'e', side: [mk('t1'), mk('t2')], r: 0, F: famBag(), bag: [], t0: Date.now(), over: 0, max: 0 }; BM.v = 0; BM.show = 0; beamOn(); document.body.classList.add('playing'); $('#vmode').textContent = '試玩（不記成績）'; $('#vcv').hidden = true; };
+    if (VSTRY.now) { on(); cover('⏳ 準備戰場…'); var L = VSA3.fall(g); S.side.forEach(function (sd) { sd.a3 = []; }); VSA3.load(function () { if (S) { $('#vcv').hidden = true; a3war(round); } }); return; }
+    cover('<span class="vih">先答 5 題 ➜ 再 PK！</span>', VSTRY.two ? '左邊、右邊各一個人' : '你坐左邊，右邊 ＝ 電腦', '<button id="vtg" class="vbig">▶ 開始</button>'); $('#vtg').onclick = function () { on(); scores(); round(); }; }
   function init() {
     document.addEventListener('click', function (e) { var tl = e.target.closest && e.target.closest('.vh.fb .vgl .wl'); if (tl) { tapAu(tl.getAttribute('data-au')); tl.classList.add('tap'); setTimeout(function () { tl.classList.remove('tap'); }, 800); return; }
       var tw = e.target.closest && e.target.closest('.vh.fb .vgl .w'); if (tw && !tw.classList.contains('pu') && !e.target.closest('button')) { var tb = tw.querySelector('b'), w = tb ? tb.textContent.trim().replace(/[.,!?]+$/, '') : '';
@@ -504,6 +511,7 @@ var VS = (function () {
         if (/[A-Za-z]/.test(w)) { tapSay(w); tw.classList.add('tap'); setTimeout(function () { tw.classList.remove('tap'); }, 800); } return; }
       var b = e.target.closest && e.target.closest('.vb'); if (b && !b.classList.contains('vgo') && !b.classList.contains('vtf2')) tap(+b.getAttribute('data-s'), +b.getAttribute('data-o'));
       if (e.target.closest && e.target.closest('#vspk') && S && S.cur && !S.cur.rev && !S.cur.wait) { var q = BK()[S.cur.q[0] ? S.cur.q[0].i : S.cur.q[1].i]; if (q && q.ls) say(q.say, [], function () { }, q.au); } });
+    if (TRY()) { tryGo(); return; }
     var m = /[?&]live=(\d{4})/.exec(location.search); if (!m) { cover('⚔️ 左右 對戰 只 在〔⚡ 現場任務〕開', '請 從 現場任務 進來', '<a class="vbig" href="../live/index.html">⚡ 去 現場任務</a>'); return; }
     CRP = { room: m[1], t: 0 }; var D = DB(); if (!D) { cover('📶 現場任務 還沒 開'); return; }
     cover('⏳ 等 老師 開始 ⚔️ 左右 對戰…'); D.poll('rooms/' + CRP.room + '/cr', 900, crOn); }

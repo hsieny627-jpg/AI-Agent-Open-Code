@@ -1,0 +1,19 @@
+/* vs/_try.js — 試玩（2026-12-29 第一百五十次；老師訊息 131：「學生必須答完 5 題，才能進入 PK 戰鬥的遊戲畫面。」）
+ * 試玩頁 listen/2026-12-28_ACT/ 點一張卡 ➜ vs/index.html?try=me_blade：跟上課一模一樣（四選一 5 題 ➜ 選主角 ➜ PK ➜ 再 5 題 ➜ PK…），差別只有：
+ *   不用登入、不連伺服器、不記成績；右邊 ＝ 電腦（two=1 ＝ 兩個人一起玩）；now=1 ＝ 先看 PK，不用先答題（老師先看樣子用）；g=3 ＝ 三年級的題目。
+ * 🔒 這裡不可以送任何成績、不可以寫任何資料；「好玩幾顆星」回到試玩頁才給。 */
+var VSTRY = (function () {
+  var Q = location.search, g = function (n) { return (new RegExp('[?&]' + n + '=([^&#]*)').exec(Q) || [])[1] || ''; }, m = /^[a-z_]{2,20}$/.test(g('try')) ? g('try') : '', T = [], S = null;
+  var BACK = '../listen/2026-12-28_ACT/index.html';
+  function clr() { T.forEach(clearTimeout); T = []; }
+  return {
+    m: m, two: g('two') === '1', now: g('now') === '1', g: g('g') === '3' ? 3 : 4, n: 0,
+    name: function (k) { return k ? (this.two ? '右邊' : '電腦') : '左邊'; },
+    /* 右邊的電腦：想 2.5～6 秒，十題對八題 */
+    bot: function (st, tap, alive) { clr(); if (this.two || !st || !st.cur) return; var c = st.cur.q[1], n = c && c.ord ? c.ord.length : 0, my = st.cur; if (!n) return; T.push(setTimeout(function () { if (alive() !== my) return; tap(1, Math.random() < .8 ? 0 : 1 + Math.floor(Math.random() * (n - 1))); }, window.__VSFAST ? 60 : 2500 + Math.random() * 3500)); },
+    bar: function () { var d = document.createElement('a'); d.id = 'vtryb'; d.href = BACK; d.textContent = '⬅ 回試玩頁'; document.body.appendChild(d); },
+    /* 一場 PK 打完：再玩一次、換別種、給星星 */
+    end: function (r, cover, again) { var win = !r ? '' : r.win < 0 ? '🤝 平手！' : r.win === 0 ? '🏆 左邊贏了！' : '🏆 ' + this.name(1) + '贏了！', x = this; cover(win || '🏁 這一場結束了', '上課的時候：再答 5 題 ➜ 下一場 PK', '<button id="vty1" class="vbig">▶ 再答 5 題，再 PK</button><button id="vty2" class="vghost">⚔️ 只要 PK</button><a class="vbig" href="' + BACK + '?rate=' + m + '">⬅ 換一種遊戲</a>');
+      document.getElementById('vty1').onclick = function () { again(0); }; document.getElementById('vty2').onclick = function () { again(1); }; x.n++; }
+  };
+})();
