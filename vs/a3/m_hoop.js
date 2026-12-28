@@ -328,7 +328,7 @@
     M.ip.push(x.toFixed(1) + ',' + y.toFixed(1)); if (M.ip.length > 40) M.ip.shift(); p = M.ip.join(' '); v.firstChild.setAttribute('points', p); v.lastChild.setAttribute('points', p); v.firstChild.setAttribute('stroke-width', (g.fs * .42).toFixed(1)); v.lastChild.setAttribute('stroke-width', (g.fs * .13).toFixed(1)); v.style.opacity = 1;
   }
 
-  A.def('hoop', { name: '空中灌籃', how: '點一下對的字；排好一句，戰士就灌籃！', gap: 2.75, sec: 90, cy: .60, ci: .88, tutU: 2.7,
+  A.def('hoop', { /* 下面投進一球 ➜ 球從對手頭上的籃框砸下來 */ hit1: function (g, s) { var M = s.M, O = foe(s, g), R = M.RG, hp, d = 0; if (O.koT > 0 || M.ut || M.ua || M.an) return; hp = headOf(O); R.G.position.set(hp.x, hp.y + 1.05, hp.z); R.G.rotation.set(0, 0, 0); g.anim('h1' + s.k, .66, function (z) { var f; if (M.ut || M.ua) { R.v(0); return; } R.v(z < .28 ? back(z / .28) * .999 : z > .8 ? 1 - (z - .8) / .2 : 1, .62); if (z > .24 && !d) { f = clamp((z - .24) / .30, 0, 1); ball(M.B2, V(hp.x, hp.y + 1.6 - f * f * 1.5, hp.z), .27, .3); R.pass(clamp(f * 1.3, 0, 1), .9 * (1 - z), .5); if (f >= 1) { d = 1; M.B2.o.visible = false; M.b2 = { t: 0, x: hp.x, y: hp.y, z: hp.z, vx: -s.d * rnd(-1, 1.6), vy: rnd(3, 4) }; strike(g, s, hp, 4, .62); } } }, function () { if (!M.ut && !M.ua) R.v(0); }); }, name: '空中灌籃', how: '點一下對的字；排好一句，戰士就灌籃！', gap: 2.75, sec: 90, cy: .60, ci: .88, tutU: 2.7,
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才灌籃 */
     calm: { s3: '湊完一句 ➜ <u>灌籃</u>！', busy: function (g) { return g.s.some(function (s) { var M = s.M; return M.ut || M.ua || M.an || M.wu || M.kd || M.rv || s.koT > 0; }); }, full: function (g, s) { s.M.ut = 1; s.M.wu = 1; }, word: function (g, s, i, n) { s.M.ch = i / n; } },
     steps: ['看<u>中文</u>：下一個字是什麼？', '在<u>那個字</u>上面打勾，戰士就跳起來<u>灌籃</u>！', '湊完一句 ➜ <u>大招</u>！'],

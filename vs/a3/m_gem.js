@@ -39,7 +39,7 @@
     /* 從 洞頂 照下來 的 光、慢慢 飄 的 霧 */
     e.shaft(-3.4, 6.4, zb + 2.4, 1.5, 8, .20, '#5aa8ff', .20); e.shaft(3.6, 6.4, zb + 2.0, 1.7, 8, -.18, '#ff9a5a', .16); e.shaft(.3, 7, zb + 1.2, 1.2, 9, .04, '#c8a8ff', .22); e.mist(0, 1.4, zb + 2.6, 13, 2.2, '#26307a', .34, .010); };
 
-  A.def('gem', { name: '水晶 連線', how: '點一下對的字；排好一句，水晶衝過去！', gap: 2.15, cy: .60, ci: .80,
+  A.def('gem', { hit1: function (g, s) { if (s.ut || s.koT > 0) return; this.shoot(g, s, V(s.M.x + s.d * .7, 1.3, .3), 2, 3); }, name: '水晶 連線', how: '點一下對的字；排好一句，水晶衝過去！', gap: 2.15, cy: .60, ci: .80,
     steps: ['看 <u>中文</u>：下一個 字 是 什麼？', '手指 不放開，<u>一筆 連過去</u>！', '湊完 一句 ➜ <u>水晶 大招</u>！'],
     /* 🔒 好好作答的版面（calm.js）：點一下就算；排好一句才演大招 */
     calm: { s3: '湊完一句 ➜ <u>水晶大招</u>！', busy: function (g) { return g.s.some(function (s) { return s.ut || s.koT > 0; }); }, full: function (g, s) { g.mode.ult(g, s); }, word: function (g, s, i, n) { if (i) { s.M.fl = .3; g.e.ring(V(s.hm.x, .3, s.hm.z), 1.2, { c: s.col2, m: .3, rx: -Math.PI / 2 }); } } },
