@@ -39,7 +39,7 @@ const CSS =
   '.ssbar button{min-height:56px;padding:4px 18px;border-radius:16px;border:3px solid #6F86A6;background:#22324A;color:#fff;font-family:inherit;font-weight:900;font-size:clamp(20px,3vh,28px);line-height:1.1;cursor:pointer}' +
   '.ssbar button.on{background:#FFD24A;color:#3A2600;border-color:#FFD24A}.ssbar button.pc{background:#3B2A66;border-color:#B79CFF}.ssbar button.pc.used{opacity:.4}' +
   '.ss.hhc{gap:clamp(4px,1vh,10px)}.ss.hhc .ssrow{padding-top:2.4em}.ss.hhc .ssb.lo{bottom:100%}.ss.hhc .ssrow{padding-top:2.6em}.ss.hhc .sw .tk .en{font-size:clamp(44px,8.6vh,96px)}.ss.hhc .ssok:empty{min-height:0;height:0}' +
-  '.ssbar.hh{flex-wrap:wrap;gap:6px;max-width:calc(100% - 150px);margin:0 auto}@media (min-aspect-ratio:1/1){.ssbar.hh{flex-wrap:nowrap;max-width:calc(100% - 270px)}.ssbar.hh button{font-size:clamp(16px,min(2.6vh,1.55vw),26px)!important;padding:2px 7px!important}}.ssbar.hh button{min-height:50px;padding:2px 10px;font-size:clamp(17px,min(2.6vh,1.9vw),26px);white-space:nowrap}' +
+  '.ssbar.hh{flex-wrap:wrap;gap:6px;max-width:calc(100% - 150px);margin:0 auto}@media (min-aspect-ratio:1/1){.ssbar.hh{flex-wrap:nowrap;max-width:calc(100% - 270px)}.ssbar.hh button{font-size:clamp(16px,min(2.6vh,1.55vw),23px)!important;padding:2px 7px!important}}.ssbar.hh button{min-height:50px;padding:2px 10px;font-size:clamp(17px,min(2.6vh,1.9vw),26px);white-space:nowrap}' +
   '.ssbar button.ok{background:#1F7A3A;border-color:#7CF0A0}.ssbar button.no{background:#7A1F1F;border-color:#FF9A9A}' +
   '.ss.find .sw{cursor:pointer}.ss.find .sw .tk .en{outline:.05em dashed rgba(255,255,255,.45);border-radius:.15em}' +
   '.sw.bad{animation:ssShk .4s ease-in-out 2}' +

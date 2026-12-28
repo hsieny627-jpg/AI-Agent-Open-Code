@@ -83,6 +83,7 @@ const JS = function (MQS) {
   /* 放大到剛好放得下。同一張卡多了一行（變小）或收起一行（變大）＝ 慢慢變，不會跳 */
   var key = '', kl = 1, f0 = fit;
   function up() { if (!on) return; var inn = document.getElementById('cardIn'), id = (typeof TCUR === 'undefined' ? 0 : TCUR) + ':' + (typeof i === 'undefined' ? 0 : i), k0 = parseFloat(card.getAttribute('data-k') || 1), k, B, cs, W, H, n, L, same = id === key; if (!inn) return; key = id;
+    /* 圖還沒載入 ➜ 載入以後再量一次（不然圖一出來，字就被擠出去）*/ [].forEach.call(inn.querySelectorAll('img'), function (m) { if (!m.complete && !m._t175) { m._t175 = 1; m.addEventListener('load', function () { fit(); }); } });
     card.style.paddingRight = ''; side(inn); f0(); k0 = parseFloat(card.getAttribute('data-k') || 1);
     /* 🎰 拉霸機、🧩 句子結構的秘密：自己會算大小（轉輪停的位置照自己的高度算，整張再放大就會停歪）➜ 這裡不放大 */
     if (inn.querySelector('.gxsl,.ss')) { kl = k0; return; }
