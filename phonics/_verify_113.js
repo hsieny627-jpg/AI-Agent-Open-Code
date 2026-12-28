@@ -17,7 +17,7 @@ async function run(br, vp) { const tag = vp.join('×'), ctx = await br.newContex
   { const p = await pg('phonics/map3.html'); await p.evaluate(() => { localStorage.setItem('phm_m3intro', '1'); localStorage.setItem('phm_mlv', '"a"'); localStorage.setItem('phm_m3k', '"spell"'); }); await p.reload(); await p.waitForTimeout(400);
     const r = await p.evaluate(async () => { const G = { a_e: 1, ai: 1, ay: 1, e_e: 2, ee: 2, ea: 2, o_e: 3, oa: 3, ow: 3 }; let y = null, tries = 0;
       document.querySelectorAll('.m3how,.hov,#m3how').forEach(e => e.remove());
-      for (; tries < 600; tries++) { PHM.m3New(); y = PHM.M3S().y; if (G[y.v]) break; } if (!G[y.v]) return { no: 1 };
+      for (; tries < 600; tries++) { PHM.m3New(); y = PHM.M3S().y; if (G[y.v] && Object.keys(G).some(v => v !== y.v && G[v] === G[y.v] && PHM.MAPC.ok(y.o, v, y.c))) break; y = null; }   /* faith coach toast… 7 個字本來就沒有第二種合規則的拼法 ➜ 不量 */ if (!y) return { no: 1 };
       const btn = (k, v) => document.querySelector('[data-m3b="' + k + '"][data-v="' + v + '"]');
       const vs = [...document.querySelectorAll('[data-m3b="v"]')].map(b => b.dataset.v), alt = vs.find(v => v !== y.v && G[v] === G[y.v]);
       if (!alt) return { noalt: 1, v: y.v, vs };
