@@ -336,6 +336,9 @@ put('g4gm_dr-x25', { name: '🌟 四年級 我 的 夢想｜25 題 闖關', qs: 
 put('g3gm_dr-x25', { name: '🌟 三年級 我 的 夢想｜25 題 闖關', qs: require('../dream/g3/_bank.json') });
 /* 2026-12-03 第七十次：⚔️ 左右 對戰 新 主題（🎧 聽力 同 一句、🔤 自然發音 只 用 老師 准 的 考法）＝ vs/_lbank.json（node vs/_build.js 做；題號 只 可以 接 在 後面）*/
 if (fs.existsSync(path.join(ROOT, 'vs', '_lbank.json'))) { const LBK = JSON.parse(fs.readFileSync(path.join(ROOT, 'vs', '_lbank.json'), 'utf8')); Object.keys(LBK).forEach(k => put(k, LBK[k]));
+  /* 2026-12-28 第一百五十次（老師訊息 126-5）：⚡ 等人小遊戲（期末）的題目跟左右對戰同一份 ➜ 換過選項的新題（題號 ＋500，vs/_ok150.js）也要查得到；舊題照舊 */
+  ['g3', 'g4'].forEach(g => { const N = LBK[g + 'gm_vs-x' + g + 'f-f25_m'], b = BANK[g + 'gm_lm-f']; if (!N || !N.ix || !b) return; const n0 = b.qs.length, add = N.qs.map((q, j) => [N.ix[j], q]).filter(x => x[0] >= 500); b.ix = b.qs.map((q, j) => j).concat(add.map(x => x[0])); b.qs = b.qs.concat(add.map(x => x[1])); if (n0 > 500) throw new Error('等人小遊戲題目超過 500 題，題號會撞在一起'); });
+
   /* 第九十三次 老師 5：⚔️ 字母 的 聲音（phaz）錯題 分析 附 題目 的 聲音 ＝ al（異同 題 兩個 字 ＝ al＋al2）*/
   const ABW = require('../phonics/_abc.js').W, abAu = w => { const x = ABW.find(y => y.w === w); return x ? '../phonics/au/' + x.au + '.mp3' : ''; };
   Object.keys(LBK).filter(k => /_vs-ph(az|m\d|s)/.test(k)).forEach(k => LBK[k].qs.forEach(q => { const ws = q.ae.split(' / '); q.say = q.ae; if (ws.length === 2) { q.al = abAu(ws[0]); q.al2 = abAu(ws[1]); } else q.al = q.au; })); }
