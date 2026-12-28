@@ -2563,21 +2563,21 @@ var XEND=(function(){
   st.textContent =
     '.w3{margin:.35em auto 0;max-width:96%;border-radius:18px;background:rgba(10,40,24,.55);border:3px solid #FFD400;padding:.3em .6em;text-align:center;animation:w3in .35s ease-out both}' +
     '.w3 .w3h{font-weight:900;color:#FFE680;font-size:clamp(18px,2.4vh,24px)}' +
-    '.w3 .w3r{display:flex;align-items:flex-end;justify-content:center;gap:.5em;flex-wrap:wrap}' +
+    '.w3 .w3r{padding-top:.5em;display:flex;align-items:flex-end;justify-content:center;gap:.5em;flex-wrap:wrap}' +
     '.w3 .w3c{cursor:pointer;border-radius:10px}.w3 .w3c.tap{background:rgba(255,224,122,.35)}' +
     '.w3 .w3c.ok+.w3c.ok{margin-left:clamp(12px,2.2vw,34px)}' +   /* 第一百四十五次：兩個 金色 字 放大 的 時候 不 疊 */
     '.w3 .w3c{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}' +
     '.w3 .w3c b{font-size:clamp(30px,5vh,52px);font-family:Andika,inherit;padding:0 .18em;border-radius:.2em}' +
     '.w3 .w3c i{font-style:normal;font-size:clamp(20px,2.8vh,28px);color:#fff;font-weight:800}' +
     '.w3 .w3c.no b{background:#E53935;color:#fff;text-decoration:line-through;text-decoration-thickness:.08em}' +
-    '.w3 .w3c.ok b{background:#FFD400;color:#2A1A00;box-shadow:0 0 0 .07em #fff,0 0 .5em .15em rgba(255,212,0,.9);animation:w3z 1.1s ease-in-out .25s 2}' +
+    '.w3 .w3c.ok b{background:#FFD400;color:#2A1A00;box-shadow:0 0 0 .07em #fff,0 0 .5em .15em rgba(255,212,0,.9);transform-origin:50% 100%;animation:w3z 1.1s ease-in-out .25s 2}' +
     '.w3 .w3a{font-size:clamp(28px,4.4vh,44px);color:#FFE680;align-self:center}' +
     '.w3 .w3y{font-size:clamp(18px,2.4vh,24px);color:#E8FFE8;font-weight:800;margin-top:.15em}' +
     '.w3 .gls{margin:.1em auto 0}.w3 .w3n .lt b,.w3 .gw.w3n b{background:#2E7DFF;color:#fff;border-radius:.2em;padding:0 .12em}' +
     '.w3nx{min-height:48px;padding:4px 18px;border-radius:14px;border:3px solid #FFD400;background:#2A1A00;color:#FFE680;font-weight:900;font-size:clamp(18px,2.6vh,24px);font-family:inherit;cursor:pointer;margin-left:.4em}' +
     '.w3.w3s{padding:.15em .4em}.w3.w3s .w3c b{font-size:clamp(24px,3.6vh,40px)}.w3.w3s .w3c i{font-size:clamp(18px,2.4vh,24px)}.w3.w3s .w3h,.w3.w3s .w3y{font-size:clamp(16px,2.1vh,22px)}' +
     '@keyframes w3in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}' +
-    '@keyframes w3z{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';
+    '@keyframes w3z{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}';
   (document.head || document.documentElement).appendChild(st);
   var nz = function (w) { return String(w || '').replace(/[’‘]/g, "'").replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, '').toLowerCase(); };
   var wds = function (s) { return (String(s || '').replace(/[’]/g, "'").match(/[A-Za-z0-9]+(?:'[A-Za-z]+)?/g) || []).map(nz); };
