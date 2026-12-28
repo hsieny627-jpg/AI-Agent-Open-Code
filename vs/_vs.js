@@ -349,7 +349,7 @@ var VS = (function () {
       sd.Q.push([ok ? 1 : 0, c.pick == null ? -1 : q.rec1 && c.pick ? 1 : c.pick, Math.round((c.ms == null ? TT() : c.ms) / 100) / 10, c.ms != null && c.ms < 1000 ? 1 : 0, ok ? Math.round(Math.max(0, TT() - c.ms) / TT() * 1000) / 1000 : 0, q.i != null ? q.i : c.i]);
       (sd.a3 = sd.a3 || []).push([c.i, ok ? 1 : 0]);
       var em = energy(k, ok); fb(k, q, c, ok, p, em); seq.push([k, q, ok]); if (ok) { burst(k, em); if (sd.st === 3 || sd.st === 5) ult(k, sd.st === 5 ? '🔥 五連對！能量 ✖' + em : '🔥 三連對！能量 ✖' + em); } });
-    pub(); scores();
+    pub(); scores(); keepRun();
     var go = function (i) { if (!S || S.over) return; if (i >= seq.length) { if (live() && S.r === goal() && !S.gd) { S.gd = 1; goalPop(); }
       if (!live() && lim() && S.r >= lim()) { send(); endView('🏁 ' + lim() + ' 題 做完 了！成績 送 給 老師 了。<br>👀 請 看 大螢幕'); return; }
       if (a3due()) { setTimeout(function () { if (S && !S.over) a3war(round); }, window.__VSFAST ? 60 : 700); return; }   /* 🆕 每 5 題 ➜ 一場 3D 對戰 */
@@ -429,7 +429,7 @@ var VS = (function () {
   function avg(L, i) { var s = 0; L.forEach(function (x) { s += +x[i] || 0; }); return Math.round(s / L.length * 10) / 10; }
 
   /* ── 送 成績（兩 個 人 各 一筆）── */
-  function send() { if (!S || S.sent || TRY()) return false; S.sent = 1; var any = false;
+  function send() { if (!S || S.sent || TRY()) return false; S.sent = 1; LS.s('vsrun', null); var any = false;
     S.side.forEach(function (sd) { if (!sd || !sd.Q.length) return; any = true;
       LS.s('vs_h_' + sd.id, LS.g('vs_h_' + sd.id, []).concat([[acc(sd), gp(sd)]]).slice(-10)); rset(sd);
       try { if (typeof scQAdd === 'function' && typeof SCON !== 'undefined' && SCON) scQAdd({ id: sd.id, set: setKey(), name: '⚔️ 左右 對戰｜' + (TOPIC ? TOPIC.nm : '⚔️ 左右 對戰 專用題') + '｜' + MODE[S.vm], m: sd.Q.length > 10 ? 'g' : 'q', qs: sd.Q, raw: gp(sd), fix: sd.lr, mp: 0, mw: 0,
@@ -513,16 +513,21 @@ var VS = (function () {
     fitI(); setTimeout(fitI, 700); window.addEventListener('resize', fitI); setTimeout(function () { b.disabled = false; }, window.__VSFAST ? 50 : 3000);
     b.onclick = function () { if (b.disabled) return; $('#vcv').hidden = true; done(); };
   }
+  /* 🔁 接著做（2026-12-29）：網頁自己重新整理（舊平板記憶體不夠）、學生不小心按到 ➜ 同一場任務、同一個號碼再登入 ＝ 從剛剛那一題繼續，答過的題、分數都還在 */
+  function keepRun() { if (TRY() || !live() || !S || S.over || S.sent) return; var o = { t: CRP.t, m: CRP.room, k: TOPIC ? TOPIC.k : '', r: S.r, t0: S.t0, gd: S.gd || 0, nf: S.nf, ln: S.ln || 0, a3n: S.a3n || 0, at: Date.now(), sd: {} };
+    S.side.forEach(function (sd) { if (sd && sd.n) o.sd[sd.id] = { n: sd.n, ok: sd.ok, pt: sd.pt, lr: sd.lr, Q: sd.Q, pend: sd.pend, seen: sd.seen.slice(-60), W: sd.W, a3: (sd.a3 || []).slice(-20), a3w: sd.a3w || 0, redo: sd.redo, st: sd.st || 0 }; }); LS.s('vsrun', o); }
+  function backRun() { var o = live() && !TRY() ? LS.g('vsrun', null) : null, got = 0, j; if (!o || o.t !== CRP.t || o.m !== CRP.room || o.k !== (TOPIC ? TOPIC.k : '') || Date.now() - o.at > 40 * 6e4) return; S.side.forEach(function (sd) { var x = sd && o.sd[sd.id]; if (!x) return; got++; for (j in x) sd[j] = x[j]; }); if (got) { S.r = o.r; S.t0 = o.t0; S.gd = o.gd; S.nf = o.nf || S.nf; S.ln = o.ln; S.a3n = o.a3n; S.back = 1; } }
   function begin(vm, A, B) {
     var mk = function (id) { if (!id) return null; var v = rget(id); return { id: id, n: 0, ok: 0, pt: 0, lr: 0, Q: [], pend: [], seen: [], W: [], b: null, rn: v.n + 1, redo: v.w.slice(0, RMAX) }; };
     S = { vm: vm, side: [mk(A), mk(B)], r: 0, F: famBag(), bag: [], t0: Date.now(), over: 0 };
     S.max = S.side.some(function (sd) { return sd && sd.rn >= 2; }) ? RMAX : 0;
     S.side.forEach(function (sd) { if (sd) base(sd.id, function (b) { sd.b = b; }); });
-    BM.v = 0; BM.show = 0; beamOn();
+    backRun(); BM.v = 0; BM.show = 0; beamOn();
     /* 第一百二十次：自己 在 戰神之路 選 的 戰士、寵物（拿不到 ＝ 預設 圖）*/
     S.side.forEach(function (sd) { if (!sd || TRY() || typeof scFetch !== 'function' || typeof SCON === 'undefined' || !SCON) return; try { scFetch('a=rpg&id=' + sd.id, null, 5000).then(function (j) { var e = j && j.ok && j.v && j.v.st && j.v.st.eq; if (e && (e.h || e.p)) sd.eq = { h: e.h || '', p: e.p || '' }; }, function () { }); } catch (x) { } });
     document.body.classList.toggle('one1', !B && A3ON() && VSA3.me());   /* 你就是主角、這台平板只有一個人 ➜ 題目也用整個畫面 */
     document.body.classList.add('playing'); document.body.classList.toggle('lsn', !!(TOPIC && TOPIC.ls)); $('#vmode').textContent = MODE[vm] + (CRP && CRP.pm ? '・' + (CRP.pm === 'auto' ? '🔀 每 回合 換 玩法' : A3ON() ? '⚔️ 3D 對戰' : PMS[CRP.pm][0] + ' ' + PMS[CRP.pm][1]) : '') + (TOPIC ? '・' + TOPIC.nm : '') + '・' + Math.round(T / 1000) + ' 秒';
+    if (S.back) { cover('🔁 接著做', S.side.filter(Boolean).map(function (sd) { return esc(seat(sd.id)) + (sd.n ? '：剛剛答過 <b>' + sd.n + '</b> 題，都還在' : '：現在加入'); }).join('<br>') + '<br>從第 <b>' + (S.r + 1) + '</b> 題繼續', '<button id="vok" class="vbig">▶ 接著做</button>'); $('#vok').onclick = function () { $('#vcv').hidden = true; scores(); pub(); round(); }; return; }
     intro(vm, function () { S.t0 = Date.now(); scores(); pub(); round(); });
   }
   /* ── 現場任務：rooms/0班/cr（set 'vs'）── */

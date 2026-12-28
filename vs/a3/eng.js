@@ -45,7 +45,7 @@ var E3 = (function () {
     var e = this; o = o || {}; e.host = host; e.o = o; e.t = 0; e.dt = 0; e.dead = 0; e.fx = []; e.ups = []; e.heroes = []; e.views = o.views || 1;
     e.cv = document.createElement('canvas'); e.cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;display:block'; host.appendChild(e.cv);
     var R = e.R = new T.WebGLRenderer({ canvas: e.cv, antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance' }); R.setPixelRatio(1); R.autoClear = false; R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.info.autoReset = false;
-    e.gl2 = R.capabilities.isWebGL2; e.q = clamp(o.q || +(localStorage.a3q || 3), 1, 3); e.S = new T.Scene(); e.cam = []; for (var i = 0; i < 2; i++) { var c = new T.PerspectiveCamera(40, 1, .1, 260); c.layers.enable(1 + i); e.cam.push(c); }
+    e.gl2 = R.capabilities.isWebGL2; e.q = clamp(o.q || +(localStorage.a3q || (Math.min(screen.width, screen.height) <= 768 && (window.devicePixelRatio || 1) >= 2 ? 2 : 3)), 1, 3); /* 9.7 吋的舊 iPad（第 5、6 代，記憶體 2 GB）從第 2 級畫質開始（不順會自己再降，不會自己升） */ e.S = new T.Scene(); e.cam = []; for (var i = 0; i < 2; i++) { var c = new T.PerspectiveCamera(40, 1, .1, 260); c.layers.enable(1 + i); e.cam.push(c); }
     e.C = { p: V(0, 2, 9), l: V(0, 1.4, 0), fov: 40, p2: V(), l2: V(), sh: 0, ro: 0, sp: 1 }; e.CV = [e.C, null];
     e.pp = { bloom: 1, ex: 1, vig: .42, ca: 0, rad: 0, rc: new T.Vector2(.5, .4), fl: 0, flc: lin('#ffffff'), sat: 1.08, con: 1.04, tint: lin('#ffffff'), lift: lin('#000000') };
     /* 固定的燈：主光＋天空光＋三顆會動的特效燈（數量固定，材質不用重新編譯）*/

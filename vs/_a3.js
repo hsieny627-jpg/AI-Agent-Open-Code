@@ -71,14 +71,19 @@ var VSA3 = (function () {
   function used(L, g) { g = g === 4 ? 4 : 3; L.forEach(function (o) { FN[g].push(o.z + o.w[0]); }); if (FN[g].length > 40) FN[g] = FN[g].slice(-20); }
 
   /* ── 開打：o = {sides:[{name,hero,pet,pow,say,bot}…], done(結果 或 null)} ── */
+  /* 🔒 PK 打到一半，網頁自己重新整理（舊平板記憶體不夠）➜ 第 1 次：這台畫質降一級；第 2 次：最省的畫質；第 3 次：這台今天不再開 PK，專心答題 */
+  var RK = 'vsa3run', BK3 = 'vsa3bad';
+  function day() { var d = new Date(); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function mark(on, m) { try { if (on) localStorage.setItem(RK, JSON.stringify({ t: Date.now(), m: m })); else localStorage.removeItem(RK); } catch (e) { } }
+  (function () { try { var L = JSON.parse(localStorage.getItem(RK) || 'null'), B = JSON.parse(localStorage.getItem(BK3) || 'null'); if (!B || B.d !== day()) B = { d: day(), n: 0 }; localStorage.removeItem(RK); if (L && Date.now() - L.t < 10 * 6e4) { B.n++; localStorage.setItem(BK3, JSON.stringify(B)); var q = +(localStorage.a3q || 3); localStorage.a3q = B.n >= 2 ? 1 : Math.max(1, q - 1); } if (B.n >= 3) bad = 2; } catch (e) { } })();
   function play(o) { stop(); var over = 0, t0 = Date.now(), lt = -1, lt0 = Date.now(), m = next(); if (ME && o.one && A3.MODES[m + '_1']) m += '_1'; cur = m;   /* 這台平板只有一個人 ➜ 整個畫面都是自己的主角 */
-    var end = function (r, err) { if (over) return; over = 1; clearInterval(iv); iv = 0; var s = G && G.stat; if (err || s && s.n > 20 && s.sum / s.n > (window.__VSA3SLOW || .095)) bad++; close(); o.done(r); };   /* 太慢（一秒不到 10 格）也算跑不動：連續兩場 ➜ 這台平板不再開 3D，專心答題 */
+    mark(1, m); var end = function (r, err) { if (over) return; over = 1; clearInterval(iv); iv = 0; mark(0); var s = G && G.stat; if (err || s && s.n > 20 && s.sum / s.n > (window.__VSA3SLOW || .095)) bad++; close(); o.done(r); };   /* 太慢（一秒不到 10 格）也算跑不動：連續兩場 ➜ 這台平板不再開 3D，專心答題 */
     box = document.createElement('div'); box.id = 'va3'; var h = document.createElement('div'); h.id = 'va3h'; box.appendChild(h); document.body.appendChild(box); document.body.classList.add('va3on');
     var M = A3.MODES[m] || {}; try { G = A3.play({ host: h, mode: m, act: M.me ? 1 : 0, sec: window.__VSA3SEC || (M.me ? M.sec : SEC), intro: 1.9, tut: window.__VSA3TUT, endT: 3.6, endPad: 24, sides: o.sides, onEnd: function (r) { setTimeout(function () { end(r); }, 0); } }); } catch (e) { G = null; setTimeout(function () { end(null, 1); }, 30); return; }
     /* 保險：畫面停住 8 秒（下載圖的時候 20 秒）、或整場超過 80 秒 ➜ 收掉，繼續答題 */
     iv = setInterval(function () { if (over || !G) return; var now = Date.now(), t = +G.t || 0; if (document.hidden) { lt0 = now; t0 += 1000; return; } if (t !== lt) { lt = t; lt0 = now; } if (now - lt0 > (window.__VSA3FRZ || (G.phase === 'load' ? 32000 : 8000))) end(null, 1); else if (now - t0 > (window.__VSA3MAX || 110000)) end(null, 1); }, 1000); }
   function close() { try { if (G) G.stop(); } catch (e) { } G = null; if (box && box.parentNode) box.parentNode.removeChild(box); box = null; document.body.classList.remove('va3on'); }
-  function stop() { clearInterval(iv); iv = 0; clearTimeout(iv2); try { if (PK) PK.stop(); } catch (e) { } PK = null; close(); }
+  function stop() { mark(0); clearInterval(iv); iv = 0; clearTimeout(iv2); try { if (PK) PK.stop(); } catch (e) { } PK = null; close(); }
   /* 戰士從哪裡來：① 戰神之路自己選的 ② 這台平板上次選的（一個號碼一份）③ 都沒有 ➜ 第一場以前先演「點一個，上場！」（vs/a3/pick.js；老師：學生沒有事先選戰士，要用秒懂動畫提示該怎麼做）*/
   function who(id, eq) { var I = {}, o = {}; try { I = E3.info(); } catch (e) { } try { o = JSON.parse(localStorage.getItem('vsa3h:' + id) || '{}') || {}; } catch (e) { } return { h: eq && I[eq.h] ? eq.h : I[o.h] ? o.h : '', p: eq && I[eq.p] ? eq.p : I[o.p] ? o.p : '' }; }
   function keep(id, h, p) { try { localStorage.setItem('vsa3h:' + id, JSON.stringify({ h: h, p: p })); } catch (e) { } }
