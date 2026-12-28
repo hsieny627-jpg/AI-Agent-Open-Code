@@ -2945,7 +2945,7 @@ var VS = (function () {
   function stopSay() { AUtok++; try { if (AU) AU.pause(); } catch (e) { } }
 
   /* ── 出題 ── */
-  function famBag() { var F = {}; BK().forEach(function (q, i) { (F[q.f] = F[q.f] || []).push(i); }); return F; }
+  function famBag() { var F = {}; BK().forEach(function (q, i) { if (q.vi === undefined) (F[q.f] = F[q.f] || []).push(i); }); return F; }
   function pickFam() {
     var P = S.side.map(function (sd, k) { return sd && sd.pend.filter(function (p) { return S.r - p.r >= 2; })[0]; });
     var p = P[0] || P[1]; if (p) return p.f;
@@ -2965,6 +2965,19 @@ var VS = (function () {
   function pickItem(f, not, avoidAns, g) { var F0 = S.F[f], G0 = g ? F0.filter(function (i) { return BK()[i].g === g && not.indexOf(i) < 0; }) : []; if (G0.length) F0 = G0; var L = F0.filter(function (i) { return not.indexOf(i) < 0 && (!avoidAns || A0(i) !== avoidAns); }); if (!L.length) L = F0.filter(function (i) { return not.indexOf(i) < 0; }); if (!L.length) L = F0;
     /* 2026-12-28：這一場兩邊都還沒出過的題目先出（以前只避開最近 6 題 ➜ 25 題裡偶爾重複）*/
     var SN = [].concat.apply([], S.side.map(function (sd) { return sd ? sd.seen : []; })), N0 = L.filter(function (i) { return SN.indexOf(i) < 0; }); if (N0.length) L = N0; return L[Math.floor(Math.random() * L.length)]; }
+  /* 2026-12-29（老師訊息 92 第 10 點：乙 換別種題目）：類似題的每個英文字下面有中文 ➜「看英文，選中文」會直接看到答案。
+     ① 同一種題型裡換成別種題目 ② 整個主題都是這一種 ➜ 同一題反過來：看中文，選英文 ③ 都不行 ➜ 同一句的別種題目。成績還是記原本那一題（vi、i）*/
+  function pln(x) { return String(x == null ? '' : x).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function zhk(x) { return pln(x).replace(/[^\u3400-\u9fff]/g, ''); }
+  function isEZ(q) { return !!(q && q.html && q.o && q.o.length > 1 && !q.ls && !q.dg && !q.hw && !/^ph/.test(TOPIC && TOPIC.k || '') && /[A-Za-z]{2}/.test(pln(q.q)) && q.o.every(function (x) { x = pln(x); return zhk(x) && !/[A-Za-z]{2}/.test(x); }) && zhSame(q.o[0], q.az)); }
+  /* 正確答案就是那一句的中文（「句尾是 ? 還是 .」這種題不算）*/ function zhSame(a, b) { a = zhk(a); b = zhk(b); if (!b) return true; var n = 0; a.split('').forEach(function (c) { if (b.indexOf(c) >= 0) n++; }); return n * 2 > Math.min(a.length, b.length); }
+  function flip(i) { var B = BK(), q = B[i]; if (q.fl !== undefined) return q.fl; q.fl = -1; if (!q.say || !q.az || !q.ag || !q.ag.length) return -1; var M = {}; B.forEach(function (x) { if (isEZ(x) && x.say && !M[zhk(x.o[0])]) M[zhk(x.o[0])] = x.say; });
+    var en = q.o.map(function (x, j) { return j ? M[zhk(x)] : q.say; }); if (!en.every(Boolean) || en.some(function (x, j) { return en.indexOf(x) !== j; })) return -1;
+    var zh = q.ag.length === 1 ? q.ag[0][1] : q.az, n = {}; for (var a in q) n[a] = q[a]; n.vi = i; n.i = q.i != null ? q.i : i; n.q = '<span class="qz">' + esc(zh) + '</span><br><small>英文 是 哪 一個？</small>'; n.o = en; n.ot = en; n.h = en.map(function (x, j) { return j ? zh + ' ＝ ' + en[0] : ''; }); B.push(n); q.fl = B.length - 1; return q.fl; }
+  function noEZ(i, not) { var B = BK(), q = B[i]; if (!isEZ(q)) return i; not = not.concat([i]); var rnd = function (L) { return L[Math.floor(Math.random() * L.length)]; }, good = function (j) { return not.indexOf(j) < 0 && !isEZ(B[j]) && !B[j].ls && !B[j].dg && !B[j].hw && B[j].vi === undefined; };
+    var L = (S.F[q.f] || []).filter(good), G = L.filter(function (j) { return q.g && B[j].g === q.g; }); if (L.length > 3) return rnd(G.length ? G : L);
+    var f = flip(i); if (f >= 0) return f; if (L.length) return rnd(L); var all = []; B.forEach(function (x, j) { if (good(j)) all.push(j); }); var sm = all.filter(function (j) { return q.say && B[j].say === q.say; }); return all.length ? rnd(sm.length ? sm : all) : i; }
+  function oi(i) { var q = BK()[i]; return q && q.vi !== undefined ? q.vi : i; }
   function derange(n, base) { for (var t = 0; t < 60; t++) { var p = shuf(base); if (p.every(function (v, i) { return v !== base[i]; })) return p; } return base.slice(1).concat(base[0]); }
   function round() {
     if (!S || S.over) return; S.r++; var f = pickFam(); S.lastF = f;
@@ -2984,13 +2997,14 @@ var VS = (function () {
     else { var one = items[0] != null ? items[0] : items[1] != null ? items[1] : pickItem(f, S.side[0].seen.slice(-6)); items = [one, one]; }
     /* 第七十八次：聽力 題 兩邊 一定 同 一句（中間 喇叭 只 唸 一句）*/
     var one2 = items[0] != null ? items[0] : items[1]; if (one2 != null && BK()[one2].ls && S.side[0] && S.side[1]) items = [one2, one2];
+    [0, 1].forEach(function (k) { if (items[k] == null || !(rc[k] || rd[k]) || !isEZ(BK()[items[k]])) return; var o = items[1 - k], n = noEZ(items[k], (o != null && o !== items[k] ? [o] : []).concat(S.side[k].seen.slice(-6))); if (n === items[k]) return; if (o === items[k]) items[1 - k] = n; items[k] = n; });
     var nO = function (i) { return BK()[i].o.length; }, base = function (n) { var b = []; for (var j = 0; j < n; j++) b.push(j); return b; };
     var ordL = shuf(base(nO(items[0] != null ? items[0] : items[1]))), ordR = S.vm === 'e' ? shuf(base(nO(items[1] != null ? items[1] : items[0]))) : derange(ordL.length, ordL);
     S.cur = { f: f, t0: Date.now(), q: [0, 1].map(function (k) { return S.side[k] ? { i: items[k], f: BK()[items[k]] ? BK()[items[k]].f : f, ord: k ? ordR : ordL, pick: null, ms: null, rc: rc[k], rd: rd[k] } : null; }) };
     S.cur.T = T; if (!window.__VSFAST) items.forEach(function (i) { var qq = i != null && BK()[i]; if (qq && qq.ts) S.cur.T = Math.max(S.cur.T, qq.ts * 1000); });
     if (TOPIC && TOPIC.mix) document.body.classList.toggle('lsn', !!(BK()[items[0] != null ? items[0] : items[1]] || {}).ls);
     var pm = curPM(); S.cur.pmr = pm; [0, 1].forEach(function (k) { var c = S.cur.q[k]; if (c && pm && !(BK()[c.i] || {}).dg && !(BK()[c.i] || {}).hw) c.pm = fitPM(pm, BK()[c.i]); });
-    [0, 1].forEach(function (k) { if (S.side[k]) S.side[k].seen.push(items[k]); draw(k); });
+    [0, 1].forEach(function (k) { if (S.side[k]) S.side[k].seen.push(oi(items[k])); draw(k); });
     scores(); document.body.classList.toggle('vfin', isFin() && !!(S.side[0] && S.side[1])); var vbt = $('#vbt'); if (vbt) vbt.textContent = isFin() ? '👑 決勝 時刻：最後 3 題 能量 ✖2' : A3ON() && VSA3.on() && a3left() > A3MIN ? '⚔️ 再答 ' + (A3N - (S.r - 1) % A3N) + ' 題 ➜ PK 對戰！' : '⚡ 能量 光束：答對 把 光球 推 向 對方';
     clearInterval(S.tk); S.tk = setInterval(tick, 100); tick();
     var q0 = BK()[items[0] != null ? items[0] : items[1]]; if (q0 && q0.ls) listen(q0);
@@ -3189,7 +3203,7 @@ var VS = (function () {
     var seq = [];
     [0, 1].forEach(function (k) { var sd = S.side[k], c = S.cur.q[k]; if (!sd) return; var q = BK()[c.i], ok = c.pick === 0, p = pts(k);
       sd.n++; if (ok) sd.ok++; sd.pt += p; if (c.rc && ok) sd.lr++;
-      if (!ok) { sd.pend.push({ f: c.f, i: c.i, r: S.r }); sd.W.push({ f: c.f, i: c.i }); }
+      if (!ok) { sd.pend.push({ f: c.f, i: oi(c.i), r: S.r }); sd.W.push({ f: c.f, i: oi(c.i) }); }
       sd.Q.push([ok ? 1 : 0, c.pick == null ? -1 : q.rec1 && c.pick ? 1 : c.pick, Math.round((c.ms == null ? TT() : c.ms) / 100) / 10, c.ms != null && c.ms < 1000 ? 1 : 0, ok ? Math.round(Math.max(0, TT() - c.ms) / TT() * 1000) / 1000 : 0, q.i != null ? q.i : c.i]);
       (sd.a3 = sd.a3 || []).push([c.i, ok ? 1 : 0]);
       var em = energy(k, ok); fb(k, q, c, ok, p, em); seq.push([k, q, ok]); if (ok) { burst(k, em); if (sd.st === 3 || sd.st === 5) ult(k, sd.st === 5 ? '🔥 五連對！能量 ✖' + em : '🔥 三連對！能量 ✖' + em); } });
@@ -3408,7 +3422,7 @@ var VS = (function () {
     CRP = { room: m[1], t: 0 }; var D = DB(); if (!D) { cover('📶 現場任務 還沒 開'); return; }
     cover('⏳ 等 老師 開始 ⚔️ 左右 對戰…'); D.poll('rooms/' + CRP.room + '/cr', 900, crOn); }
   window.xForce = function () { if (!S || S.over) return false; var did = send(); endView('⏰ 時間 到！成績 送 給 老師 了。<br>👀 請 看 大螢幕：排行榜 和 頒獎 典禮'); return did; };
-  return { init: init, tap: tap, st: function () { return S; }, bk: function () { return BK(); }, T: function () { return T; }, topic: function () { return TOPIC && TOPIC.k; }, _round: round, _show: function (k, i, m) { var q = BK()[i], o = q.o.map(function (x, j) { return j; }); S.cur.rev = 0; S.cur.q[k] = { i: i, f: q.f, ord: shuf(o), pick: null, ms: null, rd: 1, pm: m && !q.dg && !q.hw ? fitPM(m, q) : '' }; draw(k); return $('#h' + k); }, _load: function (tp, cb) { loadTopic(tp, cb); }, _reveal: reveal, _draw: draw, _bm: function () { return BM.v; }, _fin: function () { return isFin(); }, _fit: function (pm) { var B = BK(), n = 0; for (var i = 0; i < B.length; i++) if (!B[i].dg && fitPM(pm, B[i]) === pm) n++; return [n, B.length]; } };
+  return { _ez: { is: isEZ, no: noEZ }, init: init, tap: tap, st: function () { return S; }, bk: function () { return BK(); }, T: function () { return T; }, topic: function () { return TOPIC && TOPIC.k; }, _round: round, _show: function (k, i, m) { var q = BK()[i], o = q.o.map(function (x, j) { return j; }); S.cur.rev = 0; S.cur.q[k] = { i: i, f: q.f, ord: shuf(o), pick: null, ms: null, rd: 1, pm: m && !q.dg && !q.hw ? fitPM(m, q) : '' }; draw(k); return $('#h' + k); }, _load: function (tp, cb) { loadTopic(tp, cb); }, _reveal: reveal, _draw: draw, _bm: function () { return BM.v; }, _fin: function () { return isFin(); }, _fit: function (pm) { var B = BK(), n = 0; for (var i = 0; i < B.length; i++) if (!B[i].dg && fitPM(pm, B[i]) === pm) n++; return [n, B.length]; } };
 })();
 
 VS.init();
