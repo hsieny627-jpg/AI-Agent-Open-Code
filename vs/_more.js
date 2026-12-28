@@ -81,7 +81,7 @@ function g3l34() { const html = fs.readFileSync(path.join(ROOT, 'g3l34', 'index.
 
 
 /* ════ 1b 三年級 第三課（g3l3，2026-12-07 第七十八次）：照 學習 順序（f ＝ 題型：U 主詞 ➜ N am/is/are ➜ E 縮寫 ➜ L/B/P/S 句子 ➜ W 書寫）════
- * 聽力 題（ls）兩邊 一定 同 一題（_vs.js round）；圖 選項 ＝ SVG。三、四年級 的 班 都 有（老師：任何 年級 都 可以 玩）。 */
+ * 聽力 題（ls）：2026-12-29 老師 訊息 140～142 ＝ 兩邊 題目 一定 不同、一次 一個 人 聽（_vs.js listen）；圖 選項 ＝ SVG。三、四年級 的 班 都 有（老師：任何 年級 都 可以 玩）。 */
 function g3l3() { const html = fs.readFileSync(path.join(ROOT, 'g3l3', 'index.html'), 'utf8');
   const QB = JSON.parse(html.match(/,QB=(\{.*?\}),QUOTA=/s)[1]), ART = require('../g3l3/_art.js'), out = {};
   const svg = k => '<svg class="scv" viewBox="0 0 200 130">' + ART.SCENE[k] + '</svg>';
@@ -500,10 +500,10 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   T[4].push({ k: 'dg', nm: '🔓 拖曳 解碼：中文 放到 英文 字 下面（第三、四課）', sec: SD, qs: dragTopic('g4l34', 'g4l34/audio'), css: DGCSS, tmin: 30 });
   T[4].push({ k: 'rd', nm: '📖 短文：讀 一小段 ➜ 回答（第三、四課）', sec: SD, qs: passTopic(), css: PSCSS, tmin: 30 });
   /* 2026-12-13 第一百一十四次 老師（甲）：Review 2 先 隱藏 ➜ ⚔️ 的 🐾 Review 2 四 個 主題 也 拿掉（R2HIDE 改 0 就 回來）*/
-  if (!require('../review2/_andika.js').R2HIDE) { const r2 = r2Topic(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2m', '🎮 Review 2 25 題 闖關 題目（看 圖、縮寫、填空）', r2.vis); add(4, SR, 'r2l', '🎧 Review 2 聽力：兩人 聽 同 一句 ➜ 選 圖（一回 10 題）', r2.lis); }
+  if (!require('../review2/_andika.js').R2HIDE) { const r2 = r2Topic(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2m', '🎮 Review 2 25 題 闖關 題目（看 圖、縮寫、填空）', r2.vis); add(4, SR, 'r2l', '🎧 Review 2 聽力：聽 一句 ➜ 選 圖（一回 10 題）', r2.lis); }
   if (!require('../review2/_andika.js').R2HIDE) { const r2s = r2SecretTopics(), SR = '🐾 四年級 Review 2（About My Pet）'; add(4, SR, 'r2s', '🧩 句子 的 秘密：找 🧠 主詞、❤️ 動詞', r2s.s); add(4, SR, 'r2v', '🧩 句子 的 秘密：填 動詞（是／動作／can）＋ 一個／很多個', r2s.v); }   /* 2026-12-10 第九十九次 */
   /* 第七十次：自然發音 嚴禁 考 意思 ➜ 看字 找圖、課本 單字 找圖 拿掉；換成 老師 准 的 考法 */
-  const pl = phonL(), SL = '🎧 聽力（同 一句）';
+  const pl = phonL(), SL = '🎧 聽力（一次一個人聽，題目不同）';
   { const Z = abcTopics(), SZ = '🔤 字母 的 聲音 A～Z（9 個 遊戲 ✕ 🟢 基礎／🔵 進階）'; [3, 4].forEach(g => Object.keys(Z).forEach(k => add(g, SZ, k, Z[k].nm, Z[k].qs, AZCSS))); }
   { const P = phStageTopics(), SM = '🗺️ 拼音 地圖 8 階段（只 考 聲音）', S44 = '🔤 44 音 12 關 ✕ 🟢 基礎／🔵 進階（只 考 聲音）';
     const mix = [].concat(...['phm2', 'phm3', 'phm4', 'phm5', 'phm6', 'phm7'].map(k => P.STG[k][1].filter((q, n) => n % 4 === 0))).concat(pl.bk);
@@ -521,7 +521,7 @@ function topics() { const T = { 3: [], 4: [] }, add = (g, sec, k, nm, qs, css) =
   { const H = hwTopics(), SW = '✍️ 字母 書寫（聽 ➜ 寫，比 誰 寫對＋快）'; /* 字尾 hwe：老師 問「字尾 音 不容易 聽辨」➜ 先 不 上架，等 老師 回答（review2/2026-12-11_第一百零五次_計畫.md）*/ const HWE_ON = 0;
     [3, 4].forEach(g => Object.keys(H.T).forEach(k => { if (k === 'hwe' && !HWE_ON) return; add(g, SW, k, H.T[k].nm, H.T[k].qs, H.CSS); const tp = T[g][T[g].length - 1]; if (tp.k === k) { tp.pre = H.JS; tp.tmin = 20; } })); }
   [3, 4].forEach(g => { add(g, SP, 'phl1', '🎧 聽 ➜ 選 對 的 字（CVC）', pl.l1); add(g, SP, 'phl3', '🎧 聽 ➜ 選 字首／字中／字尾 字母', pl.l3); add(g, SP, 'phbk', '🎧 聽 ➜ 選 課本 單字', pl.bk); add(g, SP, 'phzy', '👀 看 字 ➜ 選 音標', pl.zp, ZYCSS); });
-  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2|ph|hw|se$)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 同 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
+  [3, 4].forEach(g => { const all = [].concat(...T[g].filter(tp => tp.sec !== SP && tp.k !== 'dg' && tp.k !== 'rd' && !/^(l3|r2|ph|hw|se$)/.test(tp.k)).map(tp => tp.qs));   /* 第七十八次：第三課 新 題 不 收（舊 的 聽力 題 順序 不 變）*/ add(g, SL, 'lis', '🎧 聽力：聽 一句 ➜ 選 句子（一回 10 題）', listenTopic(all)); });
   /* 2026-12-28 第一百五十次（老師訊息 126-5）：錯的選項也要是正確的英文 ＝ vs/_ok150.js（題目位置不變，題號 ＋500；舊題收在 offq）*/
   { const OK5 = require('./_ok150.js'); [3, 4].forEach(g => T[g].forEach(tp => { const r = OK5.fix(g, tp.k, tp.qs); if (!r.old.length) return; const off = (tp.qs.offq || []).concat(r.old); tp.qs = r.qs; tp.qs.offq = off; tp.ok5 = 1; })); }
   /* 新 主題：老師看板 題庫（只 可以 接 在 後面：題目 順序 ＝ 資料 順序）*/
