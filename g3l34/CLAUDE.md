@@ -1,5 +1,9 @@
 # 📗 三年級 第三、四課 We Can Help（g3l34/）— 規格（2026-12-02 第六十七次 第 9 點；接手 的 Claude 先 讀完）
 
+## 2026-12-28 第一百五十次（先讀）
+- **老師上課版在老師的電腦（1080×466）**：字放到最大、按鈕上下各一排 ➜ 規格在 `lesson/CLAUDE.md` 最上面「老師上課版」。平板、觸控螢幕沒有變。
+- **🎄 聖誕節 5 題的答錯頁**：12/24 上線時英文字下面沒有中文（12/28 自己量到）➜ 補好。字典在 `teach/_xm148.js` 的 `GLX`（一個字一個中文）、`TRX`（整句），`teach/_data.js` 要一起放進去。**以後加新的分頁、新的字 ➜ 這兩個字典一定要補**，`node lesson/_verify_cardzy.js g3l34/teach` 會抓。
+
 ## 2026-12-24 第一百四十八次（先讀）：老師第 12 點 🎄 Merry Christmas（第四課之後）
 老師原話：「三年級：第四課之後：請根據我提供的課本截圖，請增加：Merry Christmas 的單字和句子以及秒懂動畫以及每一個單字的[單字發音秒懂頁面]。單字: gift, stocking, Christmas tree, Santa Claus. 句子：Merry Christmas. We wish you a Merry Christmas and a happy New Year.」
 | 項目 | 做法 |

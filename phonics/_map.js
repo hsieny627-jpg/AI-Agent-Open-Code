@@ -54,6 +54,7 @@ function parse(spec){return spec.split('|').map(sy=>{let seenV=false;const out=[
     if(c==='ve'&&seenV){o.ch.push({l:'v',t:'v'},{l:'e',t:null,sil:1});return}   /* ve ＝ v（e 灰）*/
     if(c==='b'&&seenV&&parts[pi-1]==='m'){o.ch.push({l:'b',t:null,sil:1});return}
     let t=ov&&parts.length===1?ov:(CMAP[c]||c);if(!seenV&&pi>0&&parts[0]==='s'&&/^(p|t|k|c)$/.test(c))t={p:'b_u',t:'d_u',k:'g_u',c:'g_u'}[c];
+    if(seenV&&c==='n'&&parts[pi+1]==='k')t='ng';/* 2026-12-28：bank、think 的 n ＝ ㄥ／ŋ（老師訊息 100：angry 的 n ＝ ㄥ／ŋ；字卡、秒懂頁本來就是）*/
     o.ch.push({l:c,t})});out.push(o)});return out})}
 function nOf(b,c){return b.type==='g'||c.sil?0:b.zy?1:(c.t?NSND(c.t):0)}
 function bxHTML(B,o){o=o||{};return B.map((b,bi)=>'<div class="bx '+b.type+(b.rr?' rr':'')+(o.hide?' hid':'')+(o.sx!=null?(o.sx?' sx':' su'):'')+'" data-b="'+bi+'"'+(o.shade&&b.type!=='c'&&b.type!=='g'&&o.shade[bi]?' style="--sh:'+o.shade[bi]+';background:'+o.shade[bi]+'"':'')+'>'+
@@ -314,7 +315,17 @@ $('#aStress').onclick=()=>{STR=!STR;strBtn();scPlay(SCI,SMODE)};
 const XBS=new Set(typeof XBAD!=='undefined'?XBAD:[]),BDS=new Set(typeof BADC!=='undefined'?BADC:[]),MAPC=window.MAPC,ON=MAPC.ON,VV=MAPC.VV,CO=MAPC.CO;
 /* 第六十次：ll ff ss、all、短 oo、沒有 字首 的 常見 真的 字（_realreg 用 規則 拼法 找 不到）*/
 const REALW=new Set('badge edge ledge hedge wedge ridge bridge judge fudge lodge dodge have give bell tell sell well fell yell hill fill will bill pill mill doll dull gull puff cuff cliff stiff stuff sniff fluff kiss miss boss moss toss less mess pass mass glass class grass dress press cross bliss ball tall fall call hall wall mall small stall good hood wood foot look cook hook took shook stood at an in on it up am and ant ask end ink'.split(' '));
+/* 2026-12-28 第一百五十次 老師訊息 126-10(3)(4)(5)：① 字首、② 母音、③ 字尾 各自有〔🟢 基礎〕〔🔵 進階〕（樣子跟最上面兩顆一樣，都是 .ctl button）。
+ * ML ＝ 三欄各自的程度（記在這台平板 ml3，只有第一版 map.html 用）；最上面兩顆 ＝ 三欄一起換；三欄不一樣 ＝ 最上面兩顆都不亮。map2、map3、遊戲照舊用 MLV。
+ * 〔ㄅㄆㄇ 注音順序〕的母音一律列全部（第六十三次老師：少了很多字母）➜ 打開的時候母音自動變成〔進階〕，要只看 a e i o u 再按〔基礎〕。*/
 let MLV=LS.g('mlv','b'),MS=LS.g('ms2',{o:'b',v:'a',c:'t'}),MG={o:LS.g('mgo','b'),c:LS.g('mgc','b')};
+let ML=LS.g('ml3',null);if(!ML||!ML.o||!ML.v||!ML.c||M2||window.MAP3)ML={o:MLV,v:(!M2&&!window.MAP3&&LS.g('mzo',{}).v)?'a':MLV,c:MLV};
+const mlAll=l=>ML.o===l&&ML.v===l&&ML.c===l;
+function mlList(k,l){return k==='o'?['無'].concat(ON.b,l==='a'?ON.a2.concat(ON.a3):[]):k==='v'?VV.b.concat(l==='a'?VV.a.concat(VV.t):[]):CO.b.concat(CO.d,l==='a'?CO.a2.concat(CO.n2,CO.a3):[])}
+function mlSet(o){Object.keys(o).forEach(k=>{ML[k]=o[k];if(o[k]==='b'&&mlList(k,'b').indexOf(MS[k])<0)MS[k]={o:'b',v:'a',c:'t'}[k]});MLV=mlAll('a')?'a':'b';LS.s('ml3',ML);LS.s('mlv',MLV);mapDraw()}
+/* 練習的字跟著三欄走：〔基礎〕＝ 只有那一欄看得到的；只有一、兩欄〔進階〕＝ 那一欄一定是進階才有的（一次只多學一個地方）；三欄都進階 ＝ 全部 */
+function mapPool(){if(M2)return pracPool();if(mlAll('a'))return pracPool(1);const K=['o','v','c'],lo=(k,y)=>mlList(k,'b').indexOf(y[k]||'無')>=0,hi=K.filter(k=>ML[k]==='a');
+  const L=pracPool(1).filter(y=>K.every(k=>ML[k]==='a'?mlList(k,'a').indexOf(y[k]||'無')>=0:lo(k,y))),P=L.filter(y=>hi.every(k=>!lo(k,y)));return P.length>=8?P:L.filter(y=>hi.some(k=>!lo(k,y)))}
 const VNM={e_e:'e_e',a:'a',e:'e',i:'i',o:'o',u:'u',a_e:'a_e',i_e:'i_e',o_e:'o_e',u_e:'u_e',ai:'ai',ay:'ay',ee:'ee',ea:'ea',oa:'oa',ow:'ow',ou:'ou',ow2:'ow',oi:'oi',oy:'oy',au:'au',aw:'aw',oo:'oo',oo2:'oo',ar:'ar',or:'or',er:'er',ir:'ir',ur:'ur'};
 /* 2026-12-13 第一百一十三次 Q8 甲：聽 ➜ 拼 的 時候，聲音 一樣 的 拼法（a_e／ai／ay ㄝ一…）都 算 對，再 告訴 學生 這個 字 真的 拼法 */
 const SAMEV={a_e:1,ai:1,ay:1,e_e:2,ee:2,ea:2,o_e:3,oa:3,ow:3,oi:4,oy:4,au:5,aw:5,er:6,ir:6,ur:6};const sameV=(a,b)=>a!==b&&SAMEV[a]&&SAMEV[a]===SAMEV[b];
@@ -333,7 +344,8 @@ function why(o,v,c){if(MAPC.ok(o,v,c))return '';const sh=VV.b.indexOf(v)>=0;
   return '英文 很少 這樣 拼'}
 /* 2026-12-07 第七十九次 老師 3-(3)(5)：母音 按鈕 ai ay ee ea oa ow ＝ 第一個 黃、第二個 灰（不 發音）；每 一顆 按鈕 下面 ＝ 跟著 右上角 切換 的 雙語 注音／KK／IPA（〔無〕＝ 不 放）*/
 function chPh(k,x){if(NOZY||x==='無')return '';if(k==='c'&&(x==='ll'||x==='l')&&MD==='zh')return '<i class="cph">ㄛ</i>';/* 2026-12-12 第一百一十二次 老師 乙：字尾 單一個 l 也 ＝ ㄛ *//* 2026-12-12 第一百一十一次 老師 3：字尾 ll 正下方 ＝ ㄛ（m n 暫時 不改）*/const tk=k==='o'?(MAPC.ONC?MAPC.ONC(x):({c:'k',qu:'kw',wh:'w'}[x]||x)):k==='c'?(({x:'ks',tch:'ch',ll:'l',ff:'f',ss:'s',dge:'dj',ve:'v',ck:'k',zz:'z'}[x])||x):MAPC.VC[x];
-  const f=t=>{const T=TT[t];return T?(MD==='zh'?(T.sup||'')+T.zh:MD==='kk'?T.kk:T.ipa):''};const r=String(tk||'').split('-').map(f).join(MD==='zh'?'':'');return r?'<i class="cph'+(MD==='zh'?'':' an')+'">'+(MD==='zh'?r:'/'+r+'/')+'</i>':''}
+  const f=t=>{const T=UNASP[t]?{zh:UNASP[t][0],kk:UNASP[t][1],ipa:UNASP[t][1]}:TT[t];return T?(MD==='zh'?(T.sup||'')+T.zh:MD==='kk'?T.kk:T.ipa):''};const r=(TT[tk]||k==='v'||String(tk).indexOf('-')>=0?String(tk||'').split('-'):cluTk(k,x)).map(f).join('');return r?'<i class="cph'+(MD==='zh'?'':' an')+'">'+(MD==='zh'?r:'/'+r+'/')+'</i>':''}
+/* 兩個、三個子音（bl、st、nk…）下面也有注音：照方框唸的那幾個聲音（parse），不發音的不寫 */const CLU={};function cluTk(k,x){const id=k+x;if(!CLU[id]){const B=parse(specOfMap(k==='o'?x:'無','a',k==='c'?x:'t'))[0].filter(b=>b.type==='c');const b=k==='o'?B[0]:B[B.length-1];CLU[id]=b?b.ch.filter(c=>!c.sil&&c.t).map(c=>c.t):[]}return CLU[id]}
 function chLab(k,x){return k==='v'?vLab(x):x==='th2'?'th':x}
 function chipHTML(lab,list,k,tag){return '<div class="mg">'+lab+'</div><div class="chips">'+list.map(x=>{const t=Object.assign({},MS);t[k]=x;const ok=MAPC.ok(t.o,t.v,t.c);
   return '<button class="chip en'+(MS[k]===x?' on':'')+(ok?'':' dim')+'" data-mk="'+k+'" data-mv="'+x+'"><span class="cl">'+chLab(k,x)+'</span>'+chPh(k,x)+(x==='th2'?'<small>有聲</small>':'')+(k==='v'&&VSUB[x]?'<small>'+VSUB[x]+'</small>':tag?'<small>'+(x==='ld'||x==='lk'?'⚠ old talk':'新')+'</small>':'')+'</button>'}).join('')+'</div>'}
@@ -366,17 +378,17 @@ function zRows(k,L){const has=x=>x==='無'||L.indexOf(x)>=0;const R=ZROW[k].map(
 function zTools(k,A){const n=NCN[k]||1,L2=k==='o'?ON.a2:CO.a2.concat(CO.n2),L3=k==='o'?ON.a3:CO.a3;return '<div class="zht"><button class="zhb'+(ZHH[k]?' on':'')+'" data-zhh="'+k+'">'+(ZHH[k]?'👀 注音：顯示':'🙈 注音：隱藏')+'</button>'+(A?'<span class="ztn">子音：</span>'+[[1,'1 個',null],[2,'2 個',L2],[3,'3 個',L3]].filter(b=>b[0]===1||(b[2]&&b[2].length)).map(b=>'<button class="ncb'+(n===b[0]?' on':'')+'" data-ncn="'+k+'" data-n="'+b[0]+'">'+b[1]+'</button>').join(''):'')+'</div>'}
 function zBody(k,A,L1){const n=A?(NCN[k]||1):1;if(n===1)return zRows(k,L1);const L=n===2?(k==='o'?ON.a2:CO.a2.concat(CO.n2)):(k==='o'?ON.a3:CO.a3);const ix=x=>{const i=(k==='o'?ZON:ZCO).indexOf(x[0]);return i<0?99:i};return '<div class="zrows">'+zChips(L.slice().sort((a,b)=>ix(a)-ix(b)),k)+'</div>'}
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zhh]'),c=e.target.closest('[data-ncn]');if(z){ZHH[z.dataset.zhh]=ZHH[z.dataset.zhh]?0:1;LS.s('mzhh',ZHH);mapDraw()}else if(c){NCN[c.dataset.ncn]=+c.dataset.n;LS.s('mncn',NCN);mapDraw()}});
-function mapDrawZ(A){const has=(L,x)=>L.indexOf(x)>=0;
+function mapDrawZ(){let A=ML.o==='a';const has=(L,x)=>L.indexOf(x)>=0;
   if(ZO.o){const L=ON.b;$('#mOn').innerHTML=zoBtn('o')+zTools('o',A)+zBody('o',A,ZON.filter(x=>has(L,x)).concat(L.filter(x=>!has(ZON,x))));$('#mOn').classList.toggle('nozh',!ZHH.o)}else $('#mOn').classList.remove('nozh');
-  if(ZO.v){const L=VV.b.concat(VV.a,VV.t);$('#mV').innerHTML=zoBtn('v')+ZVG.map(g=>{const xs=g[1].filter(x=>has(L,x));return xs.length?'<div class="mg zg">'+g[0]+'</div>'+zChips(xs,'v'):''}).join('')}
+  A=ML.c==='a';if(ZO.v){const L=mlList('v',ML.v);$('#mV').innerHTML=zoBtn('v')+ZVG.map(g=>{const xs=g[1].filter(x=>has(L,x));return xs.length?'<div class="mg zg">'+g[0]+'</div>'+zChips(xs,'v'):''}).join('')}
   if(ZO.c){const L=CO.b.concat(CO.d);$('#mCo').innerHTML=zoBtn('c')+zTools('c',A)+zBody('c',A,ZCO.filter(x=>has(L,x)).concat(L.filter(x=>!has(ZCO,x))));$('#mCo').classList.toggle('nozh',!ZHH.c)}else $('#mCo').classList.remove('nozh');
   ['o','v','c'].forEach(k=>{if(!ZO[k]){const el=$(k==='o'?'#mOn':k==='v'?'#mV':'#mCo');el.insertAdjacentHTML('afterbegin',zoBtn(k))}})}
-function mapDraw(){const A=MLV==='a';$('#lvB').classList.toggle('on',!A);$('#lvA').classList.toggle('on',A);
-  if(!A){$('#mOn').innerHTML=chipHTML(OG[0][1],['無'].concat(ON.b),'o');$('#mV').innerHTML=chipHTML(VG[0][1],VV.b,'v');$('#mCo').innerHTML=chipHTML(CG[0][1],CO.b,'c')+chipHTML(CG[1][1],CO.d,'c')}
-  else{/* 🔵 進階：字首、字尾 上面 分組 按鈕，一次 只 看 一組（不 眼花）*/
-    const og=OG.find(g=>g[0]===MG.o)||OG[0],cg=CG.find(g=>g[0]===MG.c)||CG[0];
-    $('#mOn').innerHTML=grpTabs('o',OG,og[0])+chipHTML(og[1],og[0]==='b'?['無'].concat(og[2]):og[2],'o');$('#mV').innerHTML=VG.map(g=>chipHTML(g[1],g[2],'v')).join('');$('#mCo').innerHTML=grpTabs('c',CG,cg[0])+chipHTML(cg[1],cg[2],'c',cg[3])}
-  if(!M2)mapDrawZ(A);mapOut()}
+function mapDraw(){$('#lvB').classList.toggle('on',mlAll('b'));$('#lvA').classList.toggle('on',mlAll('a'));$$('[data-ml]').forEach(b=>b.classList.toggle('on',ML[b.dataset.ml]===b.dataset.lv));
+  const og=OG.find(g=>g[0]===MG.o)||OG[0],cg=CG.find(g=>g[0]===MG.c)||CG[0];/* 🔵 進階：字首、字尾 上面 分組 按鈕，一次 只 看 一組（不 眼花）*/
+  $('#mOn').innerHTML=ML.o==='b'?chipHTML(OG[0][1],['無'].concat(ON.b),'o'):grpTabs('o',OG,og[0])+chipHTML(og[1],og[0]==='b'?['無'].concat(og[2]):og[2],'o');
+  $('#mV').innerHTML=ML.v==='b'?chipHTML(VG[0][1],VV.b,'v'):VG.map(g=>chipHTML(g[1],g[2],'v')).join('');
+  $('#mCo').innerHTML=ML.c==='b'?chipHTML(CG[0][1],CO.b,'c')+chipHTML(CG[1][1],CO.d,'c'):grpTabs('c',CG,cg[0])+chipHTML(cg[1],cg[2],'c',cg[3]);
+  if(!M2)mapDrawZ();mapOut()}
 function mapSet(o,v,c){MS={o,v,c};LS.s('ms2',MS);if(TAB==='map')mapDraw()}
 function xrChart(X,code){const zh=t=>{const T=TT[t];return T?'<b>'+(T.sup?'<sup>'+T.sup+'</sup>':'')+T.zh+'</b>':'<b>'+t+'</b>'};const n=Math.max(X.rule.length,X.real.length);let a='',b='';
   for(let i=0;i<n;i++){const r=X.rule[i],t=X.real[i],d=r!==t;a+='<span class="xt'+(d?' xr':'')+'">'+(r?zh(r):'')+'</span>';b+='<span class="xt'+(d?' xg':'')+'">'+(t?zh(t):'')+'</span>'}
@@ -389,13 +401,14 @@ async function mapOut(){TOK++;const o=MS.o,v=MS.v,c=MS.c,box=M2?$('#m2w'):$('#ma
   if(M2)m2Arrows();else if(PRAC&&PRAC.kind==='spell'&&!PRAC.done)m2Arrows(box);/* 2026-12-13 第一百一十三次 原文 11-(6)：聽音 拼字 ＝ 每 個 方框 下面 4 個 選項＋注音 提示 */$('#mSay2').onclick=()=>sayWhole(box,code,++TOK);   /* 第六十次 老師 4-(4)：整個 字 ＝ 金框＋每 個 字母 一起 放大 發光 */$('#mSay1').onclick=()=>mapSay(spec,code,box);if(XR){const b2=$('#mSay2');b2.textContent='🔊 真的 唸法';b2.onclick=()=>sayWhole(box,'xr_'+XR.w,++TOK);qsa(box,'[data-xra]').forEach(b=>b.onclick=()=>sayW(b.dataset.xra,++TOK))}if(has&&!FAST&&!PRAC)mapSay(spec,code,box)}
 async function mapSay(spec,code,box){const me=++TOK,S=parse(spec),cks=qsa(box,'.ck');let k=0;for(const B of S)for(const b of B)for(const c of b.ch){const el=cks[k++];const a=auOf(c.t,b.coda);if(!a||c.sil||b.type==='g')continue;if(me!==TOK)return;el.classList.add('on');await sayW(a,me);el.classList.remove('on')}
   await sayWhole(box,code,me)}
-document.addEventListener('click',e=>{const z=e.target.closest('[data-zo]');if(z){ZO[z.dataset.zo]=ZO[z.dataset.zo]?0:1;LS.s('mzo',ZO);mapDraw();return}const g=e.target.closest('[data-gk]');if(g){MG[g.dataset.gk]=g.dataset.gv;LS.s('mg'+g.dataset.gk,g.dataset.gv);mapDraw();return}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zo]');if(z){const k=z.dataset.zo;ZO[k]=ZO[k]?0:1;LS.s('mzo',ZO);if(k==='v'&&ZO.v&&ML.v==='b')mlSet({v:'a'});else mapDraw();return}const g=e.target.closest('[data-gk]');if(g){MG[g.dataset.gk]=g.dataset.gv;LS.s('mg'+g.dataset.gk,g.dataset.gv);mapDraw();return}
   const b=e.target.closest('[data-mk]');if(!b)return;MS[b.dataset.mk]=b.dataset.mv;LS.s('ms2',MS);if(PRAC&&PRAC.k)PRAC.k[b.dataset.mk]=1;mapDraw();if(PRAC){pracCheck();pracSteps()}});
-$('#lvB').onclick=()=>{MLV='b';LS.s('mlv','b');if(VV.b.indexOf(MS.v)<0)MS.v='a';if(ON.b.indexOf(MS.o)<0)MS.o='b';if(CO.b.concat(CO.d).indexOf(MS.c)<0)MS.c='t';mapDraw()};$('#lvA').onclick=()=>{MLV='a';LS.s('mlv','a');mapDraw()};
-$('#mRand').onclick=()=>{const L=MAPC.all().filter(x=>AV.has(x.code)&&!XBS.has(x.code)&&!BDS.has(x.code)&&(MLV==='a'||(ON.b.indexOf(x.o)>=0&&VV.b.indexOf(x.v)>=0&&CO.b.concat(CO.d).indexOf(x.c)>=0)));const x=R(L);MS={o:x.o,v:x.v,c:x.c};LS.s('ms2',MS);mapDraw()};
+$('#lvB').onclick=()=>mlSet({o:'b',v:'b',c:'b'});$('#lvA').onclick=()=>mlSet({o:'a',v:'a',c:'a'});
+$$('[data-ml]').forEach(b=>b.onclick=()=>mlSet({[b.dataset.ml]:b.dataset.lv}));
+$('#mRand').onclick=()=>{const L=MAPC.all().filter(x=>AV.has(x.code)&&!XBS.has(x.code)&&!BDS.has(x.code)&&['o','v','c'].every(k=>mlList(k,ML[k]).indexOf(x[k]||'無')>=0));const x=R(L);MS={o:x.o,v:x.v,c:x.c};LS.s('ms2',MS);mapDraw()};
 /* 🎧 你 來 拼（聽 ➜ 自己 點 字首、母音、字尾）／👀 你 來 讀（看 ➜ 先 自己 唸 ➜ 再 聽 對 不 對）：我 做 ➜ 一起 做 ➜ 你 做 */
 let PRAC=null;
-function pracPool(){return QW.filter(x=>MLV==='a'||(!x.long&&x.on.join('').length<=2&&x.co.join('').length<=2)).map(x=>{const o=x.on.join(''),c=x.co.join('')||'無',v=x.v+(x.mg?'_e':'');return {o,v,c:c==='ck'?'k':c==='zz'?'z':c,x}}).filter(y=>MAPC.ok(y.o,y.v,y.c)&&codeOf(y.o,y.v,y.c)===y.x.c)}
+function pracPool(all){return QW.filter(x=>all||MLV==='a'||(!x.long&&x.on.join('').length<=2&&x.co.join('').length<=2)).map(x=>{const o=x.on.join(''),c=x.co.join('')||'無',v=x.v+(x.mg?'_e':'');return {o,v,c:c==='ck'?'k':c==='zz'?'z':c,x}}).filter(y=>MAPC.ok(y.o,y.v,y.c)&&codeOf(y.o,y.v,y.c)===y.x.c)}
 /* 2026-12-07 第七十九次 老師 3-(6)B：一步 一步 的 步驟 條＋要 點 的 那 一欄 金框 呼吸（秒懂 下一步 做 什麼）*/
 const PSP=[['ear','🔊 ① 聽'],['o','🔵 ② 點 字首'],['v','🔴 ③ 點 母音'],['c','🔵 ④ 點 字尾'],['ok','🎉 ⑤ 拼 好 了']],PRD=['🔴 ① 找 母音','👆 ② 一格 一格 心裡 唸','🔗 ③ 合 起來 大聲 唸','🔊 ④ 聽 答案'];
 function pracCols(k){$$('.mapw>.mcol').forEach((e,i)=>e.classList.toggle('tgt',['o','v','c'][i]===k))}
@@ -407,7 +420,7 @@ async function pracRead(){const P=PRAC,me=++TOK,box=M2?$('#m2w'):$('#mapOut'),bx
   else if(P.st===1){for(const b of bx){if(me!==TOK)return;b.classList.add('pglow');await wait(1300);b.classList.remove('pglow')}}
   else if(P.st===2){bx.forEach(b=>b.classList.add('pglow'))}
   else{$$('#mapOut .tl,#m2w .tl').forEach(t=>t.classList.remove('hide'));mapSay(specOfMap(P.y.o,P.y.v,P.y.c),P.y.x.c,box)}}
-function pracStart(kind){const y=R(pracPool());if(!y)return;PRAC={kind,y,k:{},st:0,ear:0};if(kind==='spell')mapDraw();const P=$('#prac');P.hidden=false;
+function pracStart(kind){const y=R(mapPool());if(!y)return;PRAC={kind,y,k:{},st:0,ear:0};if(kind==='spell')mapDraw();const P=$('#prac');P.hidden=false;
   if(kind==='spell'){/* 2026-11-18 第六十次 老師 3-(2)C：〔🔊 再 聽 一次〕大大 的、會 呼吸 發光；拼 對／公布 答案 ＝ 整個 字 唸 兩次 就 停，等 學生 按〔🔊 再 聽 一次〕或〔➡ 下一題〕*/
     P.innerHTML='<div class="tq">✏️ 聽音 拼字：聽 一個 字 ➜ 照 金框 一步 一步 點</div><div class="psteps" id="pSteps"></div><div class="ctl"><button class="btn bigear" id="pEar">🔊 再 聽 一次</button><button class="btn gold" id="pAns">👉 公布 答案</button><button class="btn go" id="pNx2">➡ 下一題</button><button class="btn" id="pX">✖ 結束 練習</button></div><div class="ctl"><button class="btn rush" id="pRush">⏱️ 限時 挑戰：⚡ 音素 解碼 競速（每 題 30 秒、不 看 提示 ✖5）</button></div><div id="pRes" class="cap"></div>';
     pracSteps();say(y.x.c).then(()=>{if(PRAC&&PRAC.y===y){PRAC.ear=1;pracSteps()}});$('#pEar').onclick=()=>{const b=$('#pEar');b.classList.add('on');say(y.x.c).then(()=>{b.classList.remove('on');if(PRAC){PRAC.ear=1;pracSteps()}})};$('#pAns').onclick=()=>pracReveal();$('#pNx2').onclick=()=>pracStart('spell');$('#pRush').onclick=()=>{TOK++;start('srA')}}
@@ -426,13 +439,13 @@ function m2List(k){const A=MLV==='a';return k==='o'?(A?ON.b.concat(ON.a2,ON.a3):
 function m2Pick(k){const y=PRAC.y,L=m2List(k).filter(x=>x!==y[k]),near=L.filter(x=>x!==y[k]&&(x[0]===y[k][0]||x.length===y[k].length)),far=L.filter(x=>x!==y[k]&&near.indexOf(x)<0);
   const O=SH([y[k]].concat(SH(near).concat(SH(far)).filter(x=>{const T=Object.assign({},y);T[k]=x;return MAPC.ok(T.o,T.v,T.c)}).slice(0,3)));if(k==='v'){const a2=altV(y);if(a2&&O.indexOf(a2)<0){const r=O.findIndex(x=>x!==y.v);if(r>=0)O[r]=a2}}PRAC.op=PRAC.op||{};PRAC.op[k]=PRAC.op[k]||O;return PRAC.op[k]}
 function m2Arrows(bx0){const box=bx0||$('#m2w');let seenV=false;const PK=PRAC&&PRAC.kind==='spell';qsa(box,'.bx').forEach(b=>{if(b.classList.contains('g')||b.classList.contains('rr'))return;const k=b.classList.contains('c')?(seenV?'c':'o'):(seenV=true,'v');
-  if(PK){b.appendChild(H('div','m2p',m2Pick(k).map(x=>'<button data-m2p="'+k+'" data-v="'+x+'" class="'+(MS[k]===x?'on':'')+'">'+(k==='v'?VNM[x]:chLab(k,x))+(M2?'':(chPh(k,x)||''))+'</button>').join('')));return}
+  if(PK){b.appendChild(H('div','m2p',m2Pick(k).map(x=>'<button data-m2p="'+k+'" data-v="'+x+'" class="'+(MS[k]===x?'on':'')+'">'+(k==='v'?VNM[x]:chLab(k,x))+(chPh(k,x)||'')+'</button>').join('')));return}
   b.appendChild(H('div','m2a','<button data-m2="'+k+'" data-d="-1">▲</button><span>'+(k==='o'?'字首':k==='v'?'母音':'字尾')+'</span><button data-m2="'+k+'" data-d="1">▼</button>'))})}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-m2p]');if(p){e.stopPropagation();MS[p.dataset.m2p]=p.dataset.v;LS.s('ms2',MS);if(PRAC&&PRAC.k)PRAC.k[p.dataset.m2p]=1;mapDraw();if(PRAC){pracCheck();if(!M2)pracSteps()}return}},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-m2]');if(!a)return;e.stopPropagation();const k=a.dataset.m2,L=m2List(k);let i=L.indexOf(MS[k]);for(let t=0;t<L.length;t++){i=(i+(+a.dataset.d)+L.length)%L.length;const T=Object.assign({},MS);T[k]=L[i];if(MAPC.ok(T.o,T.v,T.c))break}MS[k]=L[i];LS.s('ms2',MS);mapDraw();if(PRAC)pracCheck()},true);
 
 /* ══ ③ 🪜 多 音節（重音 ＝ 第一個 音節）；唸 到 的 音節 整個 放大＋發亮（老師 4-14）══ */
-const SYL=[['bathroom','b.a.th|r.oo.m','浴室'],['bedroom','b.e.d|r.oo.m','臥室'],['rabbit','r.a|bb.i.t','兔子'],['happy','h.a|pp.y','快樂的'],['kitchen','k.i|tch.e=ah.n','廚房'],['baby','b.a!=ai|b.y','嬰兒'],['angry','a.n|gr.y','生氣的'],['turtle','t.ur|t.le=el','烏龜'],['dining','d.i!=ii|n.i.ng','用餐'],['living','l.i|v.i.ng','生活']];
+const SYL=[['bathroom','b.a.th|r.oo.m','浴室'],['bedroom','b.e.d|r.oo.m','臥室'],['rabbit','r.a|bb.i.t','兔子'],['happy','h.a|pp.y','快樂的'],['kitchen','k.i|tch.e=ah.n','廚房'],['baby','b.a!=ai|b.y','嬰兒'],['angry','a.n=ng|gr.y','生氣的'],['turtle','t.ur|t.le=el','烏龜'],['dining','d.i!=ii|n.i.ng','用餐'],['living','l.i|v.i.ng','生活']];
 /* 2026-11-17 第五十八次 老師 (6)-1：進階版 ＝ 3 音節、4 音節（從 CVC 一塊 一塊 走到 課本 的 長 字）；第 4 格 ＝ 重音 在 第幾 個 音節；語音 tools/ph_syl58.py（整個 字 電腦 聽寫 12／12 對、音節 從 真的 字 切）*/
 const SYL3=[['banana','b.a=ah|n.a|n.a=ah','香蕉',1],['umbrella','u.m|br.e|ll.a=ah','雨傘',1],['tomato','t.o=ah|m.a!=ai|t.o!=oa','番茄',1],['hamburger','h.a.m|b.ur|g.er','漢堡',0],['fantastic','f.a.n|t.a.s|t.i.c','好 棒 的',1],['family','f.a|m.i=ah|l.y','家人',0],['animal','a|n.i=ah|m.a=ah.l','動物',0],['elephant','e|l.e=ah|ph.a=ah.nt','大象',0]];
 const SYL4=[['watermelon','w.a=ao|t.er|m.e|l.o=ah.n','西瓜',0],['caterpillar','c.a|t.er|p.i|ll.ar=er1','毛毛蟲',0],['alligator','a|ll.i=ah|g.a!=ai|t.or=er1','短吻鱷',0],['helicopter','h.e|l.i=ah|c.o.p|t.er','直升機',0]];
@@ -457,7 +470,8 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ma]');if(r
 /* 2026-12-07 第七十九次 老師 3-(1)：〔無〕〔雙語注音〕〔KK〕〔IPA〕：〔無〕＝ 注音／音標 方塊 收起來（NOZY，記 在 這台 平板；MD 不 變，遊戲 照舊）*/
 let NOZY=LS.g('nozy',0);
 function mdDraw(){document.body.classList.toggle('nozy',!!NOZY);$$('.mdSw button').forEach(b=>b.classList.toggle('on',b.dataset.md==='no'?!!NOZY:(!NOZY||!b.closest('#mdSw'))&&b.dataset.md===MD))}
-$$('.mdSw button').forEach(b=>b.onclick=()=>{if(b.dataset.md==='no'){NOZY=1;LS.s('nozy',1);mdDraw();if(TAB==='map')mapDraw();return}NOZY=0;LS.s('nozy',0);MD=b.dataset.md;LS.s('md',MD);mdDraw();retile();if(TAB==='map')mapDraw()});
+$$('.mdSw button').forEach(b=>b.onclick=()=>{if(b.dataset.md==='no'){NOZY=1;LS.s('nozy',1);mdDraw();mdMap();return}NOZY=0;LS.s('nozy',0);MD=b.dataset.md;LS.s('md',MD);mdDraw();retile();mdMap()});
+/* 老師訊息 126-11：新版、聲音積木的右上角也要能切換 ➜ 積木、選項、方框裡的注音一起換 */function mdMap(){if(M3){if(M3S&&M3K==='spell')m3Draw()}else if(TAB==='map')mapDraw()}
 let TAB='ani';function tab(t){TAB=t;TOK++;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['snd','ani','map','syl','many','play'].forEach(k=>$('#s_'+k).hidden=k!==t);if($('#mnav'))$('#mnav').hidden=t!=='map';if(t==='snd')sdTab();
   if(t==='ani')scCard(SCI);if(t==='map')mapDraw();if(t==='syl')sylDraw();if(t==='many')manyDraw();if(t==='play')gList();try{history.replaceState(null,'','#'+t)}catch(e){}}
 $$('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -489,11 +503,12 @@ function m3Keep(){const y=M3S.y;M3S={y,put:{o:null,v:null,c:null},tries:0};m3Dra
 /* 2026-11-18 第五十九次 老師 3：版面 重排（上 ➜ 下 一條 動線：① 聽 ➜ ② 選 積木 ➜ ③ 對 答案）；上面 的 字 ＝ 方框 本身（magic e 自己 跑 到 最後：f i l e）；
  * 每 個 聲音 一個 黃點，在 發 那 個 聲音 的 字母 正下方；點 字母 ＝ 唸＋發光、點〔🔊 整個 字〕＝ 全部 字母 一起 發光＋金框；對 答案 以後 不 自動 跳 題（只有〔➡ 下 一個〕才 跳）、結果 就 在 字 的 正下方 */
 function m3Units(k,val,y){/* 一格 裡 的「聲音 單位」：[{l:字母,n:幾 個 聲音,a:聲音 檔,sil}] */const T=Object.assign({},y);T[k]=val;const S=parse(specOfMap(T.o,T.v,T.c))[0];const i=k==='o'?0:k==='v'?(T.o?1:0):(T.o?2:1),b=S[i];if(!b)return [];
-  return b.ch.map(c=>({l:c.l,n:nOf(b,c),a:c.sil?null:auOf(c.t,b.coda),sil:!!c.sil,nm:!!c.nm}))}
+  return b.ch.map(c=>({l:c.l,t:c.t,n:nOf(b,c),a:c.sil?null:auOf(c.t,b.coda),sil:!!c.sil,nm:!!c.nm}))}
+/* 方框裡每一個聲音正下方的注音／KK／IPA：跟積木下面寫的一樣（chPh 的規則）*/function unPh(t,k,v){if(!t)return '';if(k==='c'&&t==='l'&&MD==='zh')return 'ㄛ';const T=UNASP[t]?{zh:UNASP[t][0],kk:UNASP[t][1],ipa:UNASP[t][1]}:TT[t];return T?(MD==='zh'?(T.sup||'')+T.zh:'/'+(MD==='kk'?T.kk:T.ipa)+'/'):''}
 function m3Slot(k,S,y,nm){const v=S.put[k],cls='m3s '+(k==='v'?(v&&/_e$/.test(v)?'n':'v'):'c')+(v!=null?' full':'')+(S.bad&&S.bad[k]?' bad':'')+(S.good?' good':'');
   if(v==null){const n=m3Units(k,y[k],y).reduce((a,u)=>a+u.n,0);return '<div class="'+cls+'" data-m3s="'+k+'"><small>'+nm[k]+'</small><b>？</b><span class="m3dt">'+Array.from({length:n},()=>'<i></i>').join('')+'</span></div>'}
   if(v==='無')return '<div class="'+cls+'" data-m3s="'+k+'"><small>'+nm[k]+'</small><b>—</b><span class="m3dt"></span></div>';
-  return '<div class="'+cls+'" data-m3s="'+k+'"><small>'+nm[k]+'</small><div class="m3u">'+m3Units(k,v,y).map(u=>'<span class="m3l1'+(u.sil?' sil':'')+(u.nm?' nm':'')+'"'+(u.a?' data-m3a="'+u.a+'"':'')+'><b>'+u.l+'</b><span class="m3dt">'+Array.from({length:u.n},()=>'<i></i>').join('')+'</span></span>').join('')+'</div></div>'}
+  return '<div class="'+cls+'" data-m3s="'+k+'"><small>'+nm[k]+'</small><div class="m3u">'+m3Units(k,v,y).map(u=>'<span class="m3l1'+(u.sil?' sil':'')+(u.nm?' nm':'')+'"'+(u.a?' data-m3a="'+u.a+'"':'')+'><b>'+u.l+'</b>'+(NOZY?'':'<i class="cph'+(MD==='zh'?'':' an')+'">'+(u.sil?'':unPh(u.t,k,v))+'</i>')+'<span class="m3dt">'+Array.from({length:u.n},()=>'<i></i>').join('')+'</span></span>').join('')+'</div></div>'}
 function m3Draw(){const W=$('#m3'),S=M3S,y=S.y,ks=['o','v','c'].filter(k=>k!=='o'||y.o),nm={o:'字首 子音',v:'母音',c:'字尾 子音'},full=ks.every(k=>S.put[k]!=null);
   let h='<div class="m3top"><button data-m3k="spell" class="'+(M3K==='spell'?'on':'')+'">🎧 聽 ➜ 拼</button><button data-m3k="read" class="'+(M3K==='read'?'on':'')+'">👀 看 ➜ 讀</button><button id="m3lv" class="lv">'+(MLV==='a'?'🔵 進階':'🟢 基礎')+'</button><button id="m3how" class="how">❓ 怎麼 玩</button><button id="m3rush" class="rush">⏱️ 限時 挑戰</button><span class="m3f">🔥 連對 <b>'+M3F+'</b></span></div>';
   if(M3K==='spell'){const st=S.good||S.bad?2:full?2:Object.values(S.put).some(v=>v!=null)?1:0;
@@ -501,7 +516,7 @@ function m3Draw(){const W=$('#m3'),S=M3S,y=S.y,ks=['o','v','c'].filter(k=>k!=='o
     h+='<div class="m3word"><div class="m3side"><button class="m3ear" id="m3ear">🔊 再 聽 一次</button>'+(TAILON&&y.c!=='無'?'<button class="m3tail" id="m3tail">👂 聽 最後 的 聲音</button>':'')+'<button class="m3whole" id="m3whole"'+(full?'':' disabled')+'>🔊 整個 字</button></div><div class="m3slots wrow" id="m3sl">'+ks.map(k=>m3Slot(k,S,y,nm)).join('')+(S.put.v&&/_e$/.test(S.put.v)?'<div class="m3s g full" data-m3s="e"><small>不 發音</small><div class="m3u"><span class="m3l1 sil"><b>e</b><span class="m3dt"></span></span></div></div>':'')+'</div></div>';
     h+='<div class="m3msg'+(S.good?' good':S.bad?' bad':'')+'" id="m3msg">'+(S.msg||'💡 黃點 ＝ 這 一格 有 幾 個 聲音')+'</div>';
     if(S.good)h+='<div class="m3ctl"><button class="btn" id="m3again">🔊 再 聽 一次</button><button class="btn go big" id="m3nx">➡ 下 一個</button></div>';
-    else{h+=ks.map(k=>'<div class="m3row"><span class="m3l '+(k==='v'?'v':'c')+'">'+nm[k]+'</span>'+(S.op&&S.op[k]||(S.op=S.op||{},S.op[k]=m3Opts(y,k))).map(x=>'<button class="m3b '+(k==='v'?'v':'c')+(S.put[k]===x?' on':'')+'" data-m3b="'+k+'" data-v="'+x+'">'+(x==='無'?'—':k==='v'?vLab(x):chLab(k,x))+(k==='c'&&ECUE[x]?'<small class="m3cue">'+ECUE[x]+'</small>':'')+'</button>').join('')+'</div>').join('');
+    else{h+=ks.map(k=>'<div class="m3row"><span class="m3l '+(k==='v'?'v':'c')+'">'+nm[k]+'</span>'+(S.op&&S.op[k]||(S.op=S.op||{},S.op[k]=m3Opts(y,k))).map(x=>'<button class="m3b '+(k==='v'?'v':'c')+(S.put[k]===x?' on':'')+'" data-m3b="'+k+'" data-v="'+x+'">'+(x==='無'?'—':'<span class="cl">'+(k==='v'?vLab(x):chLab(k,x))+'</span>')+(chPh(k,x)||'')+(k==='c'&&ECUE[x]?'<small class="m3cue">'+ECUE[x]+'</small>':'')+'</button>').join('')+'</div>').join('');
       h+='<div class="m3ctl"><button class="btn gold big" id="m3ck"'+(full?'':' disabled')+'>✅ 對 答案</button><button class="btn" id="m3sk">👉 看 答案</button><button class="btn go" id="m3nx">➡ 下 一個</button></div>'}}
   else{const sp=specOfMap(y.o,y.v,y.c);h+='<div class="m3steps">'+['👀 ① 找 🔴 母音','👆 ② 點 每 一格 聽','🔗 ③ 合 起來 唸'].map((t,j)=>'<span class="'+(j===0?'on':'')+'">'+t+'</span>').join('')+'</div><div class="wrow m3w" id="m3w">'+wordHTML(sp,{hideT:1,dots:1,lab:1})+'</div>'+
     '<div class="m3ctl"><button class="btn gold big" id="m3bl">🔗 合 起來（聽 答案）</button><button class="btn go" id="m3nx">➡ 下 一個</button></div>'}
@@ -534,6 +549,6 @@ function m3How(){capAni(M3K==='spell'?{cap:'🧱 聲音 積木：聽到 一個 �
 {const cur=M3?3:M2?2:1,nv=H('div','vnav','<a class="vbtn'+(cur===1?' cur':'')+'" href="map.html#map">🗺️ 拼音 地圖</a><a class="vbtn'+(cur===2?' cur':'')+'" href="map2.html#map">🆕 新版（▲▼ 直接 換）</a><a class="vbtn'+(cur===3?' cur':'')+'" href="map3.html">🧱 聲音 積木 拼字台</a><a class="vbtn hm" href="index.html">🔤 自然發音 首頁</a><a class="vbtn hm" href="../index.html">🏠 總首頁</a>');
   if(M2||M3)document.body.insertBefore(nv,document.body.firstChild);else{const sm=$('#s_map');nv.id='mnav';nv.hidden=TAB!=='map';sm.parentNode.insertBefore(nv,sm)}}
 if(M3){document.body.classList.add('m3');$('#m3').hidden=false;qsa(document,'main>.scr').forEach(e=>e.hidden=true);if($('#tabs'))$('#tabs').style.display='none';m3New();if(!LS.g('m3intro',0)&&!FAST){LS.s('m3intro',1);m3How()}}
-window.PHM={RDL:()=>RDL,vw:k=>{const n=typeof RDL==='undefined'?-1:RDL.findIndex(x=>x[2]===k);if(n>=0)rdGo(n);return n},pracPool,m3Opts,STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start:(k,o)=>start(k,o),QW,GM,q25Seq,MAPC};
+window.PHM={ML:()=>ML,mlSet,mapPool,RDL:()=>RDL,vw:k=>{const n=typeof RDL==='undefined'?-1:RDL.findIndex(x=>x[2]===k);if(n>=0)rdGo(n);return n},pracPool,m3Opts,STGM:()=>typeof STGM!=='undefined'?STGM:null,blendRow,capAni,cvPlay,m3New,M3S:()=>M3S,BDS,SC,CHAIN,chainScene,MORE2,parse,countOf,patTxt,scPlay,scCard,qzStart,qzMake,tab,MS:()=>MS,mapOut,mapSet,codeOf,spellOf,AV,G:()=>G,start:(k,o)=>start(k,o),QW,GM,q25Seq,MAPC};
 /*__ROAD__*/
 })();

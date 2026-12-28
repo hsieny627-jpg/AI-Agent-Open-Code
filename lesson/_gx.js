@@ -379,16 +379,18 @@ const JS = function (GXD) {
     /* 大 螢幕 的 翻頁 箭頭 在 卡片 外面 ➜ 也 不 可以 超過 卡片 本身 的 寬度 */
     var cdc = $('card') ? getComputedStyle($('card')) : null; if (cdc) inner = Math.min(inner, Math.floor(cdw - parseFloat(cdc.paddingLeft) - parseFloat(cdc.paddingRight) - 8));
     root.style.maxWidth = inner + 'px'; root.style.marginLeft = root.style.marginRight = 'auto';
-    var avail = inner - pad - gap * (cols.length - 1) - 26 * R.length - 8;
+    /* 老師的電腦（很矮的畫面）：〔🎰 Spin!〕在轉輪右邊（lesson/_tch175.js），轉輪少一塊寬度 */
+    var LOW = innerHeight <= 640 && innerWidth > innerHeight, gpb = root.querySelector('.gpl');
+    var avail = inner - pad - gap * (cols.length - 1) - 26 * R.length - 8 - (LOW && gpb ? gpb.offsetWidth + 22 : 0);
     var rw = function (r, g) { return Math.max(W[r] * g / 100, Z[r] * Math.max(18, g * .55) / 100); };
     var tot = function (g) { return R.reduce(function (a, L, r) { return a + rw(r, g); }, 0) + F * g / 100; };
-    var gf = Math.min(60, Math.round(innerHeight * .052)); while (gf > 18 && tot(gf) > avail) gf--;   /* 直 的 iPad（820 寬）：20px 還是 壓到 翻頁 箭頭 ➜ 可以 到 18 */
+    var gf = LOW ? 44 : Math.min(60, Math.round(innerHeight * .052)); while (gf > 18 && tot(gf) > avail) gf--;   /* 直 的 iPad（820 寬）：20px 還是 壓到 翻頁 箭頭 ➜ 可以 到 18 */
     var setG = function (g) { gf = g; root.style.setProperty('--gf', g + 'px'); W.forEach(function (w, r) { rl.style.setProperty('--w' + r, Math.ceil(rw(r, g) + 26) + 'px'); }); };
     setG(gf);
     /* 高度 不夠（句子＋注音 也 要 放得下）：先 縮 句子（最 小 28px）、再 縮 轉輪（最 小 24px）；只 縮 不 放，整頁 不 被 切掉、不 蓋到 右上角 按鈕 */
     var gf0 = gf;
     /* 轉輪 換 大小 以後，停 在 最後 一格（不 歪）*/
-    var snap = function () { R.forEach(function (L, n) { var rs = $('gxr' + n); if (!rs) return; var h = rs.parentNode.getBoundingClientRect().height; rs.style.transition = 'none'; rs.style.transform = 'translateY(-' + ((rs.children.length - 1) * h) + 'px)'; }); };
+    var snap = function () { R.forEach(function (L, n) { var rs = $('gxr' + n); if (!rs) return; var m = rs.children.length; rs.style.transition = 'none'; rs.style.transform = 'translateY(-' + (100 * (m - 1) / m).toFixed(4) + '%)'; }); };   /* 2026-12-28：停的位置用「自己高度的幾 %」算。以前用畫面上量到的高度，矮畫面（老師的電腦）整張卡縮小過 ➜ 轉輪停的字跟句子不一樣 */
     /* reel ＝ 可以 改 轉輪 大小（一 開始、換〔雙語注音〕〔KK〕〔IPA〕的 時候）；拉 完 只 縮 句子 */
     var vfit = function (sen, reel) { var cd = $('card'), ci = $('cardIn'); if (!cd || !ci) return;
       var need = function () { var cs = getComputedStyle(cd); return ci.scrollHeight - (cd.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)); };
@@ -398,7 +400,7 @@ const JS = function (GXD) {
       while (need() > 0) { if (sen && fs > min) { fs -= 2; sen.style.fontSize = fs + 'px'; } else if (reel && gf > (on ? 16 : 24)) { setG(gf - 2); } else if (sen && fs > 20) { min = 20; } else break; }
       /* 量 的 時候 版面 還 在 動（右上角 按鈕 剛 換）＝ 縮 過頭 ➜ 再 放大 回去（轉輪 先、句子 後，放得下 為止）*/
       var ok = function () { if (need() > 0) return false; if (!sen) return true; var a = sen.children; return !a.length || a[a.length - 1].offsetTop - a[0].offsetTop < (on ? a[0].offsetHeight * 1.3 : 8); };
-      var top = Math.min(54, Math.max(30, Math.round(innerHeight * .05)));
+      var top = LOW ? 54 : Math.min(54, Math.max(30, Math.round(innerHeight * .05)));
       var gR = function () { if (reel) while (gf < gf0) { setG(gf + 2); if (!ok()) { setG(gf - 2); break; } } };
       var gS = function () { if (sen) while (fs < top) { fs += 2; sen.style.fontSize = fs + 'px'; if (!ok()) { fs -= 2; sen.style.fontSize = fs + 'px'; break; } } };
       /* 第七十六次 老師 2(3)：開 了 注音／KK／IPA ＝ 先 把 句子（和 下面 的 注音）放大，轉輪 小 一點 沒關係 */
@@ -430,7 +432,7 @@ const JS = function (GXD) {
         if (s) { if (window.WPOP) WPOP(s.getAttribute('data-w'), s.getAttribute('data-z'), ''); else window.say(s.getAttribute('data-w')); return; }
         read(); };
       /* 句子 一定 一行：太 寬 就 一點 一點 縮小（最 小 22px）*/
-      var sen = out0.firstChild, fs = Math.min(54, Math.max(30, Math.round(innerHeight * .05)));
+      var sen = out0.firstChild, fs = LOW ? 54 : Math.min(54, Math.max(30, Math.round(innerHeight * .05)));
       /* 開 了 注音／KK／IPA：字 比較 寬 ➜ 可以 排 兩 行（字 不 可以 太 小）*/
       var md0 = (window.ZYMD ? ZYMD() : '0') === '0', lim = md0 ? 8 : sen.firstChild.offsetHeight * 1.3;
       var one = function () { var a = sen.children; return !a.length || a[a.length - 1].offsetTop - a[0].offsetTop < lim; };
@@ -469,10 +471,10 @@ const JS = function (GXD) {
       var prevP = LAST ? LAST.P : [], pick = R.map(function (L, n) { var k, g = 0; do { k = Math.floor(Math.random() * L.length); } while (L.length > 1 && L[k] === prevP[n] && ++g < 20); return k; });   /* 四個 都 換 成 不一樣 的 */
       var out = $('gxOut'); out.style.visibility = 'hidden'; out.classList.remove('win');
       R.forEach(function (L, n) {
-        var rs = $('gxr' + n), h = rs.parentNode.getBoundingClientRect().height, seq = '';
+        var rs = $('gxr' + n), m = 12 + n * 5, seq = '';
         for (var k = 0; k < 12 + n * 5; k++) seq += cell(L[Math.floor(Math.random() * L.length)], n);
         seq += cell(L[pick[n]], n); rs.style.transition = 'none'; rs.style.transform = 'none'; rs.innerHTML = seq; void rs.offsetWidth;
-        rs.style.transition = 'transform ' + (1.1 + n * .45) + 's cubic-bezier(.2,.7,.2,1)'; rs.style.transform = 'translateY(-' + ((12 + n * 5) * h) + 'px)';
+        rs.style.transition = 'transform ' + (1.1 + n * .45) + 's cubic-bezier(.2,.7,.2,1)'; rs.style.transform = 'translateY(-' + (100 * m / (m + 1)).toFixed(4) + '%)';
       });
       api.T(function () {
         var P = R.map(function (L, n) { return L[pick[n]]; });
