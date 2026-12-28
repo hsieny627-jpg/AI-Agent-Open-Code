@@ -94,11 +94,12 @@ var VS = (function () {
   function two2(a, b) { var f = function (i) { var q = BK()[i]; return q.k4 || (q.k4 = (q.ot || q.o || []).slice().sort().join('|')); }, q = BK()[a]; return !!(q.o && q.o.length === 2 && f(a) === f(b)); }
   function kd(i) { var q = BK()[i]; return q.f + '|' + (q.g || pln(q.cue || '')); }
   /* 出一題給 k：f 題型、not 不要這幾題、o 另一邊的題目、g 再挑戰的時候先找同一種小題。聽力題一定配聽力題（公平、不互相干擾：老師 2026-12-29 訊息 141）*/
-  function lsk(i, o) { return o == null || !!BK()[i].ls === !!BK()[o].ls; }
+  function aun(i) { var a = BK()[i].au; return Array.isArray(a) ? a.length : String(a || '').split(',').length; }
+  function lsk(i, o) { return o == null || !!BK()[i].ls === !!BK()[o].ls && (!BK()[i].ls || aun(i) === aun(o)); }   /* 聽力配聽力，而且一次唸的句數一樣（一句配一句、一問一答配一問一答）*/
   function pickFor(k, f, not, o, g) { var B = BK(), F0 = S.F[f] || [], sd = S.side[k], os = S.side[1 - k], L = F0.filter(function (i) { return not.indexOf(i) < 0 && okPair(o, i) && lsk(i, o); }), M, SN, w; if (!L.length) L = F0.filter(function (i) { return okPair(o, i) && lsk(i, o); }); if (!L.length) L = F0.filter(function (i) { return okPair(o, i); }); if (!L.length) L = F0.slice();
     var some = function (P) { var X = L.filter(P); if (X.length) L = X; return X.length; }, rec = function (n) { return sd.seen.slice(-n).concat(os ? os.seen.slice(-n) : []); };
     if (o == null && os) some(function (i) { return F0.some(function (j) { return j !== i && lsk(j, i) && okPair(i, j); }); });   /* 先出的人：挑一題「同一種題型裡，找得到另一題可以給對面」的 */
-    if (g) { M = rec(4); some(function (i) { return B[i].g === g && M.indexOf(i) < 0; }); } else if (o != null) some(function (i) { return kd(i) !== kd(o); });
+    if (g) { M = rec(4); some(function (i) { return B[i].g === g && M.indexOf(i) < 0; }); } else if (o != null && (B[o].o || []).length === 2) { var eq = Math.random() < .5; some(function (i) { return two2(o, i) && (qk(i)[3] === qk(o)[3]) === eq; }); }   /* 兩個選項 ➜ 答案跟對面一樣、不一樣各一半（丟銅板），看對面猜不出來 */ else if (o != null) some(function (i) { return kd(i) !== kd(o); });
     SN = sd.seen.concat(os ? os.seen : []); if (!some(function (i) { return SN.indexOf(i) < 0; })) for (w = 6; w > 0; w--) { M = rec(w); if (some(function (i) { return M.indexOf(i) < 0; })) break; }   /* 這一場兩邊都沒出過的先出；剛剛出過的（包括對面的）不馬上再出 */
     return L[Math.floor(Math.random() * L.length)]; }
   /* 最後再檢查一次：還是撞題 ➜ 同一種題型裡換一題 ➜ 整個主題裡找 */
