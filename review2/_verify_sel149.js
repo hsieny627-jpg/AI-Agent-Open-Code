@@ -4,7 +4,7 @@
  * 成績 伺服器 ＝ 真的 score/Code.gs（_gas_stub.js，記憶體）；Firebase ＝ 記憶體；相機 ＝ 瀏覽器 的 假 相機。**不 連 真的**。只 印 失敗 和 一行 總結。 */
 const X = require('./_e2e149.js'), { make } = require('../score/_gas_stub.js'); const [W, H] = (process.argv[2] || '1180x820').split('x').map(Number), SHOT = process.env.SHOT, PORT = 8600 + (W * 7 + H * 3) % 300 + ({ me: 300, k: 600 }[process.env.PART] || 0), U = 'http://localhost:' + PORT + '/review2/';
 let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('❌ ' + W + 'x' + H + ' ' + m); } };
-(async () => { const s = await X.server(PORT), b = await X.browser(), db = X.DB({ rooms: { 9000: { r2open: { 402: 'pp' }, r2mode: { 402: '2' } } } });
+(async () => { const s = await X.server(PORT), b = await X.browser(), db = X.DB({ rooms: { 9000: { r2plon: { 402: '0' }, r2open: { 402: 'pp' }, r2mode: { 402: '2' } } } });
   let G = make({ TEACHER_PW: 'test-pw-1', ROSTER: 'off' }), OLD = 0, DOWN = 0; const OUT = [];
   const gas = async c => { await c.route(u => /script\.google|googleusercontent/.test(u.href), async r => { const q = r.request(), u = new URL(q.url()); if (DOWN) return r.abort(); let j; if (q.method() === 'POST') { const d = q.postData(); OUT.push(d); const o = JSON.parse(d); j = OLD && o.a === 'phk' ? { err: 'a' } : G.post(d); } else { const o = Object.fromEntries(u.searchParams); j = OLD && o.a === 'phk' ? { ok: true, app: 'score' } : G.get(o); }
       r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(j) }); }); };

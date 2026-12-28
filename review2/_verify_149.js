@@ -8,7 +8,7 @@ const KIND = A[0], [W, H] = A[1].split('x').map(Number), SHOT = process.env.SHOT
 let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('❌ ' + TAG + '：' + m); } }; const PORT = 9000 + process.pid % 1000;
 (async () => {
   const s = await X.server(PORT), b = await X.browser(path.join(X.ROOT, 'review2/_t/fake_ken.wav')), U = 'http://localhost:' + PORT + '/review2/';
-  const db = X.DB({ rooms: { 9000: { r2open: { 402: 'pp' }, r2mode: { 402: KIND === 'solo' ? '1' : '2' }, r2adv: { 402: process.env.ADV === 'q' ? 'q' : '2' } } } })   /* ADV=q ＝ 先後測、第二篇選做（402 班現在的順序，老師 12/27）；沒寫 ＝ 先第二篇再後測（其他班）*/, sc = [], ctx = await X.context(b, W, H, db, sc), p = await ctx.newPage();
+  const db = X.DB({ rooms: { 9000: { r2plon: { 402: '0' }, r2open: { 402: 'pp' }, r2mode: { 402: KIND === 'solo' ? '1' : '2' }, r2adv: { 402: process.env.ADV === 'q' ? 'q' : '2' } } } })   /* ADV=q ＝ 先後測、第二篇選做（402 班現在的順序，老師 12/27）；沒寫 ＝ 先第二篇再後測（其他班）*/, sc = [], ctx = await X.context(b, W, H, db, sc), p = await ctx.newPage();
   const IDS = KIND === 'pair' ? ['40205', '40206'] : ['40205'];
   p.on('pageerror', e => ok(0, '程式 錯誤 ' + p.url().split('/').pop() + ' ' + e.message)); p.on('dialog', d => d.accept());
   await p.addInitScript(() => { window.__HOWFAST = 1; window.__L3FAST = 1; window.__LASTFAST = 1; window.__HWFAST = 1; window.__R2NOW = Date.UTC(2026, 11, 24, 6, 0);   /* 下午 2:00 */

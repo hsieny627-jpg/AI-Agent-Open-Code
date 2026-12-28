@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學習計畫單：全班和每一位學生的進步</title>
+<!-- ▶ 給評審看的動畫（不用登入）：網址 # 後面 ＝ 全班的數字（PV.pack），只有代號和分數；沒有姓名、座號、學生寫的字；不連任何伺服器。老師在 plansee.html 按〔🔗〕產生 -->
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#10122B;color:#F4F6FF;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}button{touch-action:manipulation}
+#a{height:100vh;height:var(--h,100vh);display:flex;flex-direction:column}.h{flex:0 0 auto;display:flex;align-items:center;flex-wrap:wrap;padding:8px 14px 0}.h b{font-size:24px;margin-right:auto}.h small{font-size:18px;color:#C6CDF2;font-weight:700;margin-left:14px}.h button{min-height:46px;border-radius:14px;border:2px solid #5A64A0;background:#1A1F47;color:#F4F6FF;font:inherit;font-size:20px;font-weight:800;padding:2px 16px;margin-left:8px;cursor:pointer}.h button.on{background:#FFD54A;border-color:#FFD54A;color:#2A1D00}#p{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.no{margin:auto;font-size:26px;font-weight:800;text-align:center;line-height:1.6;padding:20px}
+@media (orientation:landscape) and (max-height:640px){.h b{font-size:20px}.h button{min-height:38px;font-size:17px}}</style><style id="r2andika">@font-face{font-family:Andika;src:url(../words/fonts/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}[data-rpg],.scH,.shgo{display:none!important}</style></head><body><div id="a"></div>
+<script src="plandata.js"></script><script src="planviz.js"></script>
+<script>
+(function(){var st=document.createElement('style');st.textContent=PV.PCSS;document.head.appendChild(st);function vh(){document.documentElement.style.setProperty('--h',window.innerHeight+'px')}vh();window.addEventListener('resize',vh);
+var A=document.getElementById('a'),L=null,TAB='all',PLR=null;try{L=PV.unpack(location.hash.slice(1))}catch(e){}
+if(!L||!L.length){A.innerHTML='<div class="no">這個網址不完整。<br>請從教案裡的連結打開。</div>';return}
+var D=PV.agg(L),S={all:PV.scenes(D),one:L.map(function(r){return PV.stu(r,1)})};
+function draw(){A.innerHTML='<div class="h"><b>🎯 學習計畫單</b><button data-t="all"'+(TAB==='all'?' class="on"':'')+'>全班</button><button data-t="one"'+(TAB==='one'?' class="on"':'')+'>每一位學生</button><small>學生用代號，不是座號</small></div><div id="p"></div>';if(PLR)PLR.stop();PLR=PV.play(document.getElementById('p'),S[TAB],{loop:1});[].forEach.call(A.querySelectorAll('[data-t]'),function(b){b.onclick=function(){TAB=b.getAttribute('data-t');draw()}})}
+draw();window.__SHOW={S:S,D:D,p:function(){return PLR}}})();
+</script></body></html>
