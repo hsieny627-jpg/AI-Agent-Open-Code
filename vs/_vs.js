@@ -143,7 +143,7 @@ var VS = (function () {
     a.innerHTML = m === 'play' ? '<i>👂</i><b>' + vno(k) + '</b><u><s></s><s></s><s></s><s></s><s></s></u>' : '<i>👆</i><b>' + vno(k) + '</b><em>選答案</em>'; b.innerHTML = '<b>第 ' + n + ' 次</b><u><s class="on"></s><s' + (n > 1 ? ' class="on"' : '') + '></s></u>'; }
   function lsnOff() { var p = $('#vspk'); if (p) { p.hidden = true; p.className = ''; } strip(0, ''); cov(0, ''); cov(1, ''); [].forEach.call(document.querySelectorAll('.vcd'), function (e) { e.parentNode.removeChild(e); }); }
   function listen() { var c = S.cur, sp = $('#vspk'), L = [0, 1].filter(function (k) { return c.q[k]; }), two = L.length > 1, slow = window.__VSFAST && !window.__VSLSNSLOW, isL = function (k) { return !!BK()[c.q[k].i].ls; }; if (!L.some(isL)) return; S.ln = (S.ln || 0) + 1; if (two && S.ln % 2 === 0) L.reverse(); c.wait = 1; c.ord = L.slice();
-    var dead = function () { return S.cur !== c || c.rev || S.over; }, quiet = function (o, k, t, nx) { cov(o, '<i>🤫</i><b>請安靜</b><span>' + vno(k) + t + '</span>' + (nx ? '<small>等一下換你</small>' : '')); };
+    var dead = function () { return !S || S.cur !== c || c.rev || S.over; }, quiet = function (o, k, t, nx) { cov(o, '<i>🤫</i><b>請安靜</b><span>' + vno(k) + t + '</span>' + (nx ? '<small>等一下換你</small>' : '')); };
     L.forEach(function (k) { c.q[k].wt = 1; [].forEach.call(document.querySelectorAll('#h' + k + ' .vb'), function (x) { x.classList.add('wait'); }); });
     /* 倒數 3 秒：輪到的那一半整片亮起來 */
     var count = function (k, done) { var h = $('#h' + k), e = document.createElement('div'), n = 3; e.className = 'vcd ' + (k ? 'r' : 'l'); e.innerHTML = '<div class="vch"><i></i><i></i><i></i></div><b>' + vno(k) + '</b><span>👂 準備聽！</span><div class="vcn"></div>'; h.appendChild(e);
