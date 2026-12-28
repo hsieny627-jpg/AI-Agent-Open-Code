@@ -27,21 +27,28 @@
   function std(L, quiet) { var o = loadStd(L); return o.p.then(function () { return play(quiet ? o.q : o.u, o.sec); }); }
 
   /* ══ 麥克風：一直開著，說完自己停。⚠ 降噪、自動音量一定關掉——s、p 這種只有氣的聲音會被平板當成雜音刪掉 ══ */
-  var MIC = (function () { var AC = null, STM = null, PR = null, SRC = null, on = null, M = {};
-    function ac() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended' && AC.resume) AC.resume(); return AC; }
+  var MIC = (function () { var AC = null, STM = null, PR = null, SRC = null, on = null, M = {}, TK = 0, HID = 0;
+    function ac() { if (AC && AC.state === 'closed') AC = null; if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running' && AC.resume) { try { var p = AC.resume(); if (p && p.then) p.then(null, function () { }); } catch (e) { } } return AC; }
+    /* 2026-12-29 第一百五十次：iPad 會讓麥克風停住（平板睡著、鬧鐘、換 App）➜ 以前第二次就一直「沒聽到你的聲音」。停住 ➜ 全部換新的（跟 review2/_rec.js 一樣）*/
+    function live() { if (STM === 1) return true; try { var t = STM.getAudioTracks()[0]; return !HID && !!t && t.readyState !== 'ended' && !t.muted; } catch (e) { return false; } }
+    function off() { HID = 0; try { STM.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { } STM = null; var a = AC; AC = null; try { if (a) a.close(); } catch (e) { } }
+    try { document.addEventListener('visibilitychange', function () { if (document.hidden && STM && STM !== 1) HID = 1; }); } catch (e) { }
     M.has = function () { return !!STM; };
-    M.open = function (cb) { if (window.__SNDMIC) { STM = STM || 1; cb(null); return; } if (STM) { ac(); cb(null); return; } if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { cb('no'); return; } ac();
+    M.open = function (cb) { if (window.__SNDMIC) { STM = STM || 1; cb(null); return; } if (STM && !live()) off(); if (STM) { ac(); cb(null); return; } if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { cb('no'); return; } ac();
       REC.gate(function () { return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }, function (e, s) { if (e) { cb(e); return; } STM = s; cb(null); }); };
-    M.cancel = function () { on = null; stopG(); };
+    M.cancel = function () { TK++; on = null; stopG(); };
     function stopG() { try { if (PR) { PR.onaudioprocess = null; SRC.disconnect(); PR.disconnect(); } } catch (e) { } PR = SRC = null; }
     /* rec({lv 音量, go 可以說了}) ➜ Promise({x, sr, err:'quiet'|'noise'}) */
     M.rec = function (o) { stopG(); if (window.__SNDMIC) return new Promise(function (r) { o.go(); setTimeout(function () { r(window.__SNDMIC(o.L)); }, 10); });
+      var tk = ++TK; return new Promise(function (r) { (function go(k) { var again = function () { off(); M.open(function (e) { if (tk !== TK) return; if (e) { r({ x: new Float32Array(0), sr: 48000, err: 'dead' }); return; } go(k + 1); }); };
+        if (!live() && k < 3) { again(); return; } rec1(o).then(function (z) { if (tk !== TK) return; if (z.err === 'dead' && k < 3) { again(); return; } r(z); }); })(0); }); };
+    function rec1(o) {
       return new Promise(function (r) { var a = ac(), B = [], n = 0, ns = [], th = .02, vo = 0, si = 0, go = 0, me = {}, gt = 0; on = me; SRC = a.createMediaStreamSource(STM); PR = a.createScriptProcessor(1024, 1, 1);
         var fin = function (e) { if (on !== me) return; on = null; stopG(); var x = new Float32Array(n), k = 0; B.forEach(function (b) { x.set(b, k); k += b.length; }); r({ x: x, sr: a.sampleRate, err: e || '', ns: th }); };
         PR.onaudioprocess = function (e) { if (on !== me) return; var x = e.inputBuffer.getChannelData(0), c = new Float32Array(x), s = 0, i; for (i = 0; i < c.length; i++) s += c[i] * c[i]; var v = Math.sqrt(s / c.length), dt = c.length / a.sampleRate; B.push(c); n += c.length; o.lv(Math.min(1, Math.sqrt(v / .22)), go && (vo > .015 || v > Math.max(th * 2.3, .0055)) ? 1 : 0);
           if (!go) { ns.push(v); if (n / a.sampleRate > .32) { ns.sort(function (p, q) { return p - q; }); th = ns[Math.floor(ns.length * .4)]; go = 1; gt = n; o.go(); if (th > .06) { fin('noise'); } } return; }
           if (v > Math.max(th * 2.3, .0055)) { vo += dt; si = 0; } else if (vo > .015) si += dt; if (vo > .015 && si > .5 || (n - gt) / a.sampleRate > 4.6 || vo > 3.2) fin(vo > .015 ? '' : 'quiet'); };
-        SRC.connect(PR); PR.connect(a.destination); setTimeout(function () { fin(n ? '' : 'dead'); }, 8000); }); };
+        SRC.connect(PR); PR.connect(a.destination); setTimeout(function () { if (!n) fin('dead'); }, 1700); setTimeout(function () { fin(''); }, 8000); }); }
     return M; })();
 
   /* ══ 上鎖＋上傳（跟 Review 2 合照同一把老師的公開鑰匙；打開的鑰匙只在老師的成績伺服器，要密碼才給）══ */

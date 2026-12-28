@@ -4930,11 +4930,26 @@ window.HW=HW;</script>
 var REC = (function () {
   var CAL = { LO: 0.5, HI: 0.9, M0: 50, MK: 500, K: 2 };   /* 沒有 對照 句：DTW 距離 ≦LO ＝ 100、≧HI ＝ 0；有 對照 句：40＋400 ×（對照 句 平均 距離 − 這 句 距離）÷ 對照 句 平均（_verify_rec.js 校正）*/
   var AC = null, ST = null, SRC = null, PROC = null, BUF = [], ON = false, LV = null, AUTO = null, T0 = 0, VO = 0, SIL = 0, MAXMS = 9000, SR = null, SRTXT = [], SRDONE = null, NOSR = false, REF = {};
-  function ctx() { if (!AC) { var C = window.AudioContext || window.webkitAudioContext; AC = new C(); } if (AC.state === 'suspended' && AC.resume) AC.resume(); return AC; }
+  /* 🔧 2026-12-29 第一百五十次（老師：「一開始可以錄音，但是後來第二次準備錄音的時候，平板卻無法錄音。」）
+     iPad 會讓網頁的麥克風停住：睡著、換到別的 App、鬧鐘或來電、語音辨識卡住（WebKit 283419、321436）。以前網頁不知道，一直用那一支停住的麥克風 ➜ 怎麼按都錄不到。現在：
+     ① 每次打開以前先看麥克風還活著嗎，停住了就換新的 ② 錄的時候每 0.3 秒看一次「真的有聲音進來嗎」，沒有 ➜ 自己重新打開，再請學生說一次（自動 2 次 ➜ 請學生按一下 ➜ 重新打開這一頁）
+     ③ 錄完發現整段沒有聲音 ➜ 下一次全部換新的 ④ 離開畫面再回來 ➜ 下一次換新的 ⑤ 出問題的時候把原因記到雲端 rooms/9班級/r2mic/號碼（只有原因，沒有聲音）。量測 node review2/_verify_mic.js */
+  var FRESH = 0, DEADN = 0, HL = 0, HEAL = 0, GEN = 0, W = 0, CBN = 0, LAST = 0, PK = 0, TP = 0, TK = 0, MXN = 9000, SLN = 1300, RATE = 48000, SROFF = 0, SOFT = 0, Z2 = 0, QUIET = 0, BADN = 0, SRN = 0, LOGN = 0, TIP = 0;
+  /* iPad 的狀態除了 suspended，還有 interrupted（被打斷）：只要不是 running 就叫醒 */
+  function ctx() { if (AC && AC.state === 'closed') AC = null; if (!AC) { var C = window.AudioContext || window.webkitAudioContext; AC = new C(); } if (AC.state !== 'running' && AC.resume) { try { var p = AC.resume(); if (p && p.then) p.then(null, function () {}); } catch (e) {} } return AC; }
+  function shut() { var a = AC; AC = null; try { if (a && a.close && a.state !== 'closed') { var p = a.close(); if (p && p.then) p.then(null, function () {}); } } catch (e) {} }
+  function track() { try { return (ST && ST.getAudioTracks()[0]) || null; } catch (e) { return null; } }
+  function alive() { var t = track(); return !!t && t.readyState !== 'ended' && !t.muted; }
+  function drop(s) { try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+  function mic() { return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  function log(w, x) { try { if (LOGN++ > 9 || typeof LDB === 'undefined' || !LDB.on || !LDB.on()) return; var id = String(window.SCID || sessionStorage.getItem('sc_ok') || ''), u = navigator.userAgent, v = /Version\/([\d.]+)/.exec(u) || /Chrome\/(\d+)/.exec(u), k = track(), t = Date.now(); if (!/^\d{5}$/.test(id)) return;
+      LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2mic/' + id + '/' + t.toString(36), { w: String(w).slice(0, 30), x: String(x == null ? '' : x).slice(0, 40), p: location.pathname.split('/').slice(-2).join('/').slice(-40), a: AC ? AC.state : '', m: k ? k.readyState + (k.muted ? ' muted' : '') : '', v: v ? v[1] : '', t: t }, 2); } catch (e) {} }
+  try { document.addEventListener('visibilitychange', function () { if (document.hidden && ST) FRESH = 1; }); window.addEventListener('pagehide', function () { drop(ST); ST = null; shut(); }); } catch (e) {}
   function supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)); }
   function open(cb) {
+    if (FRESH || (ST && !alive())) { if (ST) log('reopen', FRESH ? 'fresh' : 'dead'); off(); FRESH = 0; }
     ctx(); if (ST) { cb(null); return; }
-    gate(function () { return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }, function (e, s) { if (e) { cb(e); return; } ST = s; cb(null); });
+    gate(mic, function (e, s) { if (e) { log('open', e.name || e); cb(e); return; } ST = s; cb(null); });
   }
   /* 🎤 2026-12-24 第一百五十次（老師：「學生在錄音之前，請用秒懂動畫事先提醒學生：iPad 點選錄音之前，會跳出視窗，請務必點選：『同意』。」）
      這一頁第一次打開麥克風以前：畫一台 iPad ➜ 跳出小視窗 ➜ 手指點〔允許〕➜ 又跳一次、再點一次 ➜ 麥克風亮起來 ➜〔👌 我知道了〕➜ 才真的打開。
@@ -4950,7 +4965,7 @@ var REC = (function () {
     var skip = !!(window.__MICOK || PM === 'granted'), tries = 0, tok = 0;
     function out(e) { tok++; mq(''); cb(e); }
     function run() {
-      var my = ++tok, t0 = Date.now(), hint = setTimeout(function () { if (my === tok) mq('wait', { none: function () { tok++; mq('no2', { skip: function () { out('no'); } }); } }); }, skip || PASS ? 600 : 0);
+      var my = ++tok, t0 = Date.now(), hint = setTimeout(function () { if (my === tok) mq('wait', { none: function () { tok++; mq('no2', { skip: function () { out('no'); } }); }, ms: skip || PASS ? 4000 : 9000 }); }, skip || PASS ? 1200 : 0);
       tries++;
       get().then(function (s) { clearTimeout(hint); if (my !== tok) { try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
         if (skip || PASS) { PASS = 1; mq(''); cb(null, s); return; }
@@ -4963,11 +4978,11 @@ var REC = (function () {
   /* iPad 的第二個視窗（語音辨識）也先問完；沒有這個功能、不給用 ＝ 直接往下（分數只用聲音比對，跟以前一樣）*/
   function warm(next) {
     var C = window.SpeechRecognition || window.webkitSpeechRecognition, r, d = false, w = 0, z = 0; if (!C || NOSR) { next(); return; }
-    function fin() { if (d) return; d = true; clearTimeout(w); clearTimeout(z); next(); }
+    function fin() { if (d) return; d = true; clearTimeout(w); clearTimeout(z); srKill(r); next(); }
     try { r = new C(); r.lang = 'en-US'; r.interimResults = false; r.continuous = false;
       r.onstart = function () { clearTimeout(z); z = setTimeout(fin, 1500); setTimeout(function () { try { r.stop(); } catch (e) { fin(); } }, 150); };
       r.onerror = function (e) { var k = e && e.error; if (k === 'not-allowed' || k === 'service-not-allowed' || k === 'network') NOSR = true; fin(); };
-      r.onend = fin; r.start(); w = setTimeout(function () { if (!d) mq('wait2'); }, 700); z = setTimeout(fin, 20000);
+      r.onend = fin; r.start(); w = setTimeout(function () { if (!d) mq('wait2', { none: fin, ms: 4000 }); }, 700); z = setTimeout(fin, 20000);
     } catch (e) { fin(); }
   }
   function mqLater(ms, f) { MQT.push(setTimeout(f, window.__MICFAST ? 30 : ms)); }
@@ -4988,8 +5003,9 @@ var REC = (function () {
       (function loop() { var t = 0, at = function (d, f) { t += d; mqLater(t, f); }; step('');
         [0, 1].forEach(function (k) { at(k ? 250 : 350, function () { document.getElementById('mcqQ').innerHTML = Q[k]; step('w'); }); at(650, function () { step('w f'); }); at(620, function () { step('w f tap'); }); at(480, function () { step('f'); }); });
         at(250, function () { step('done'); if (g.disabled) { g.disabled = false; g.textContent = '👌 我知道了，打開麥克風'; } }); at(2200, loop); })(); return; }
-    if (st === 'wait' || st === 'wait2') { H.innerHTML = '<div class="mcq-t big">' + (st === 'wait2' ? '又跳出來了，再點一次' : '現在點') + '<em>〔允許〕</em></div><div class="mcq-a">👇</div><div class="mcq-gap"></div><div class="mcq-a">👆</div><div class="mcq-t big">〔允許〕就是同意</div>'; if (o.none) mqLater(9000, function () { var d = document.createElement('button'); d.className = 'mcq-b sm'; d.id = 'mcqNo'; d.textContent = '沒有跳出視窗？按這裡'; H.appendChild(d); d.onclick = o.none; }); return; }
+    if (st === 'wait' || st === 'wait2') { H.innerHTML = '<div class="mcq-t big">' + (st === 'wait2' ? '又跳出來了，再點一次' : '現在點') + '<em>〔允許〕</em></div><div class="mcq-a">👇</div><div class="mcq-gap"></div><div class="mcq-a">👆</div><div class="mcq-t big">〔允許〕就是同意</div>'; if (o.none) mqLater(o.ms || 9000, function () { var d = document.createElement('button'); d.className = 'mcq-b sm'; d.id = 'mcqNo'; d.textContent = '沒有跳出視窗？按這裡'; H.appendChild(d); d.onclick = o.none; }); return; }
     if (st === 'ok') { H.innerHTML = '<div class="mcq-big">✅</div><div class="mcq-t big">麥克風打開了！</div><div class="mcq-s">準備開始說……</div>'; return; }
+    if (st === 'slp') { H.innerHTML = '<div class="mcq-big">🎤</div><div class="mcq-t">麥克風停住了</div><div class="mcq-s">' + N('按下面的按鈕，') + N('重新打開，') + N('再說一次') + '</div>' + B('mcqGo2', 'go', '🎤 重新打開麥克風') + B('mcqRl', 'sm', '🔄 重新打開這一頁'); document.getElementById('mcqGo2').onclick = o.go; document.getElementById('mcqRl').onclick = function () { location.reload(); }; return; }
     if (st === 'no') { H.innerHTML = '<div class="mcq-big">😮</div><div class="mcq-t">剛剛點到〔不允許〕了</div><div class="mcq-s">' + N('沒關係！') + N('再按一次，') + N('這次點<em>〔允許〕</em>') + '</div>' + B('mcqRe', 'go', '🔄 再試一次') + B('mcqSk', 'sm', '這台不能錄音，先跳過'); }
     else { H.innerHTML = '<div class="mcq-big">🎤</div><div class="mcq-t">麥克風還是關著</div><div class="mcq-s">' + N('① 按〔重新打開這一頁〕　') + N('② 跳出視窗，') + N('點<em>〔允許〕</em>') + '</div>' + B('mcqRl', 'go', '🔄 重新打開這一頁') + B('mcqSk', 'sm', '這台不能錄音，先跳過') +
       '<div class="mcq-l">還是不行，請舉手找老師。<br>老師：按網址列左邊的圖示 ➜ 網站設定 ➜ 麥克風 ➜ 允許</div>'; }
@@ -5008,37 +5024,61 @@ var REC = (function () {
     '#mcq .mcq-b{cursor:pointer;min-height:clamp(66px,10vh,100px);padding:0 1.2em;border-radius:26px;font-size:clamp(26px,4.2vh,42px);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}#mcq .mcq-b.go{width:min(92vw,760px);color:#05301A;background:linear-gradient(#9BF5B8,#2BCB6C);box-shadow:0 8px 0 #12783C}#mcq .mcq-b.go:disabled{background:#46527A;color:#D5DEF7;box-shadow:none}#mcq .mcq-b.sm{min-height:62px;font-size:clamp(22px,3vh,28px);color:#DCE6FF;border:3px solid #6F7FB0}' +
     '#mcq .mcq-gap{height:min(36vh,360px);flex:none}#mcq .mcq-a{font-size:clamp(44px,8vh,84px);line-height:1;animation:mcqa .7s ease-in-out infinite alternate}@keyframes mcqa{to{transform:translateY(12px)}}' +
     '@media (max-height:520px){#mcq .mcq-p{width:min(70vw,56vh)}}';
-  function close() { try { if (ST) ST.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} ST = null; }
+  function off() { drop(ST); ST = null; shut(); }   /* 下一次打開 ＝ 麥克風、聲音程式全部換新的 */
+  function close() { ON = false; AUTO = null; HEAL = 0; clearInterval(W); unplug(); srKill(SR); off(); }
   /* lim：{max 最長幾毫秒, sil 說完安靜多久自動停}；沒寫 ＝ 照舊 9 秒、1.3 秒。最後一句比較長、中間會停一下 ➜ 放寬（2026-12-26 第一百五十次） */
-  function start(onLevel, onAuto, lim) { var MX = (lim && lim.max) || MAXMS, SL = (lim && lim.sil) || 1300;
-    var a = ctx(); BUF = []; ON = true; LV = onLevel; AUTO = onAuto; T0 = Date.now(); VO = 0; SIL = 0; SRTXT = []; SRDONE = null;
-    SRC = a.createMediaStreamSource(ST); PROC = (a.createScriptProcessor || a.createJavaScriptNode).call(a, 4096, 1, 1);
+  function start(onLevel, onAuto, lim) { MXN = (lim && lim.max) || MAXMS; SLN = (lim && lim.sil) || 1300;
+    ON = true; LV = onLevel; AUTO = onAuto; SRDONE = null; HL = HEAL = SROFF = SOFT = Z2 = BADN = 0; zero(); watch();
+    if (FRESH || !alive()) { FRESH = 0; HEAL = 1; off(); ctx(); grab(1); return; }   /* 有的網頁「再說一次」不會先打開麥克風 */
+    plug(); srStart(); }
+  function zero() { BUF = []; T0 = Date.now(); VO = 0; SIL = 0; SRTXT = []; }
+  function plug() {
+    var my = ++GEN, a; CBN = LAST = PK = TK = 0; TP = Date.now();
+    try { a = ctx(); RATE = a.sampleRate; SRC = a.createMediaStreamSource(ST); PROC = (a.createScriptProcessor || a.createJavaScriptNode).call(a, 4096, 1, 1); } catch (e) { SRC = PROC = null; return; }   /* 接不上 ➜ watch 會發現 ➜ 重新打開 */
     PROC.onaudioprocess = function (e) {
-      if (!ON) return; var x = e.inputBuffer.getChannelData(0), c = new Float32Array(x.length), s = 0, i; for (i = 0; i < x.length; i++) { c[i] = x[i]; s += x[i] * x[i]; } BUF.push(c);
+      if (!ON || my !== GEN) return; var x = e.inputBuffer.getChannelData(0), c = new Float32Array(x.length), s = 0, i; for (i = 0; i < x.length; i++) { c[i] = x[i]; s += x[i] * x[i]; } BUF.push(c); CBN++; LAST = Date.now(); if (s > PK) PK = s;
       var r = Math.sqrt(s / x.length); if (LV) LV(Math.min(1, r * 12));
-      var dt = x.length / a.sampleRate * 1000; if (r > 0.02) { VO += dt; SIL = 0; } else if (VO > 300) SIL += dt;
-      if ((VO > 400 && SIL > SL) || Date.now() - T0 > MX) { if (AUTO) { var f = AUTO; AUTO = null; setTimeout(f, 0); } }
+      var dt = x.length / RATE * 1000; if (r > 0.02) { VO += dt; SIL = 0; } else if (VO > 300) SIL += dt;
+      if ((VO > 400 && SIL > SLN) || Date.now() - T0 > MXN) { if (AUTO) { var f = AUTO; AUTO = null; setTimeout(f, 0); } }
     };
     SRC.connect(PROC); PROC.connect(a.destination);
-    srStart();
   }
+  function unplug() { GEN++; try { if (PROC) PROC.onaudioprocess = null; if (SRC) SRC.disconnect(); if (PROC) PROC.disconnect(); } catch (e) {} SRC = PROC = null; }
+  /* 每 0.3 秒看一次：真的有聲音進來嗎？連續兩次都不對才算停住（平板忙一下不算）*/
+  function watch() { clearInterval(W); W = setInterval(function () {
+    if (!ON) { clearInterval(W); return; } if (HEAL) return; TK++; var now = Date.now(), t = track(), y = '';
+    if (now - T0 > MXN + 1500) { if (AUTO) { var f = AUTO; AUTO = null; f(); } return; }   /* 時間到一定會停，不會卡住 */
+    if (!t || t.readyState === 'ended') y = 'ended'; else if (t.muted && now - TP > 900) y = 'muted'; else if (!CBN && now - TP > 1200) y = 'nothing'; else if (CBN && now - LAST > 1400) y = 'stopped'; else if (CBN > 8 && !PK && now - TP > 2000) { if (SOFT || QUIET) Z2 = 1; else y = 'zero'; }
+    if (!y || TK < 4) { BADN = 0; return; } if (++BADN < 2) return; BADN = 0; if (y === 'zero') SOFT = 1; heal(y);
+  }, 300); }
+  function heal(y) { HEAL = 1; HL++; log(y, HL); unplug(); srKill(SR); if (HL > 1) SROFF = 1; off(); PASS = 1;
+    if (HL > 3) { mq('no2', { skip: function () { mq(''); HEAL = 0; give(); } }); return; }
+    if (HL > 2) { mq('slp', { go: function () { mq(''); ctx(); grab(); } }); return; }
+    grab(); }
+  function grab(a) { gate(mic, function (e, s) { if (!ON) { drop(s); HEAL = 0; return; } if (e) { log('heal', e.name || e); HEAL = 0; give(); return; }
+    ST = s; zero(); plug(); if (!SROFF) srStart(); HEAL = 0; tip(a); }); }
+  function give() { FRESH = 1; if (AUTO) { var f = AUTO; AUTO = null; f(); } }
+  function tip(a) { var d = document.getElementById('mcqtip'); if (!d) { d = document.createElement('div'); d.id = 'mcqtip'; d.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147479000;pointer-events:none;background:#0B7A3B;color:#fff;font:900 clamp(24px,3.6vh,38px)/1.3 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:12px 26px;border-radius:22px;border:3px solid #9BF5B8;text-align:center;max-width:92vw'; document.body.appendChild(d); } d.textContent = a ? '🎤 麥克風打開了，請說' : '🎤 麥克風打開了，請再說一次'; clearTimeout(TIP); TIP = setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3200); }
   function srStart() {
-    var C = window.SpeechRecognition || window.webkitSpeechRecognition; if (!C || NOSR) return;
+    var C = window.SpeechRecognition || window.webkitSpeechRecognition, r; if (!C || NOSR || SROFF) return;
     try {
-      SR = new C(); SR.lang = 'en-US'; SR.interimResults = false; SR.maxAlternatives = 5; SR.continuous = false;
-      SR.onresult = function (e) { for (var i = 0; i < e.results.length; i++) for (var j = 0; j < e.results[i].length; j++) SRTXT.push(String(e.results[i][j].transcript || '')); };
-      SR.onerror = function (e) { var k = e && e.error; if (k === 'not-allowed' || k === 'service-not-allowed' || k === 'audio-capture' || k === 'network') NOSR = true; if (SRDONE) { var f = SRDONE; SRDONE = null; f(); } };
-      SR.onend = function () { if (SRDONE) { var f = SRDONE; SRDONE = null; f(); } SR = null; };
-      SR.start();
+      r = SR = new C(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+      r.onresult = function (e) { for (var i = 0; i < e.results.length; i++) for (var j = 0; j < e.results[i].length; j++) SRTXT.push(String(e.results[i][j].transcript || '')); };
+      r.onerror = function (e) { var k = e && e.error; if (k === 'not-allowed' || k === 'service-not-allowed' || k === 'audio-capture' || k === 'network') NOSR = true; if (SR === r && SRDONE) { var f = SRDONE; SRDONE = null; f(); } };
+      r.onend = function () { if (SR !== r) return; SR = null; if (SRDONE) { var f = SRDONE; SRDONE = null; f(); } };   /* 上一次的辨識晚一點才結束，不可以把這一次的關掉 */
+      r.start();
     } catch (e) { SR = null; }
   }
-  /* 停 ➜ 等 辨識 結果（最多 1.6 秒）➜ cb({pcm, sr, txt:[…], srOk}) */
+  function srKill(r) { if (!r) return; if (SR === r) SR = null; try { r.onresult = r.onerror = r.onend = r.onstart = null; r.abort(); } catch (e) {} }
+  /* 停 ➜ 等 辨識 結果（最多 1.6 秒）➜ cb({pcm, sr, txt:[…], srOk, dead 整段沒有聲音進來}) */
   function stop(cb) {
-    ON = false; AUTO = null; try { SRC.disconnect(); PROC.disconnect(); } catch (e) {}
+    var dead = !CBN || !PK, r = SR; ON = false; AUTO = null; HEAL = 0; clearInterval(W); unplug();
     var n = 0, i, k = 0; for (i = 0; i < BUF.length; i++) n += BUF[i].length; var pcm = new Float32Array(n); for (i = 0; i < BUF.length; i++) { pcm.set(BUF[i], k); k += BUF[i].length; }
-    var out = { pcm: pcm, sr: ctx().sampleRate, txt: SRTXT, srOk: false }, done = false;
-    function fin() { if (done) return; done = true; out.txt = SRTXT.slice(); out.srOk = out.txt.length > 0; cb(out); }
-    if (SR) { SRDONE = fin; try { SR.stop(); } catch (e) { fin(); } setTimeout(fin, 1600); } else fin();
+    var out = { pcm: pcm, sr: RATE, txt: SRTXT, srOk: false, dead: dead }, done = false;
+    if (dead) { FRESH = 1; DEADN++; log('dead', DEADN); } else { DEADN = 0; if (Z2) QUIET = 1; if (HL === 2) { NOSR = true; log('sr', 'off'); } }   /* 這台安靜的時候本來就是 0（不是停住）➜ 以後不為了這個重新打開 */
+    function fin(late) { if (done) return; done = true; if (SRDONE === fin) SRDONE = null; if (late === 1) { SRN++; if (SRN > 1) { NOSR = true; log('sr', 'hang'); } } else if (SRTXT.length) SRN = 0; if (r && SR === r) srKill(r); out.txt = SRTXT.slice(); out.srOk = out.txt.length > 0; cb(out);
+      if (dead && DEADN > 1) setTimeout(function () { if (!ON) mq('no2', { skip: function () { mq(''); } }); }, 500); }   /* 連續兩次整段沒有聲音 ➜ 請學生重新打開這一頁 */
+    if (r) { SRDONE = fin; try { r.stop(); } catch (e) { fin(); } setTimeout(function () { fin(1); }, 1600); } else fin();
   }
   /* ── 聲音 特徵 ── */
   function resample(x, sr) { if (sr === 16000) return x; var r = sr / 16000, n = Math.floor(x.length / r), y = new Float32Array(n), i;
@@ -5097,8 +5137,8 @@ var REC = (function () {
   function ref(url, cb) {
     if (REF[url]) { cb(REF[url]); return; }
     fetch(url).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
-      var a = ctx(), ok = function (buf) { var f = feat(buf.getChannelData(0), buf.sampleRate); REF[url] = f; cb(f); };
-      var p = a.decodeAudioData(ab, ok, function () { cb(null); }); if (p && p.then) p.then(function () {}, function () {});
+      var cp = ab.slice(0), n = 0, go = function (b) { var a = ctx(), p, no = function () { if (a !== AC && n++ < 2) { go(cp.slice(0)); return; } cb(null); };   /* 解到一半麥克風重新打開 ➜ 再解一次 */
+        try { p = a.decodeAudioData(b, function (buf) { var f = feat(buf.getChannelData(0), buf.sampleRate); REF[url] = f; cb(f); }, no); if (p && p.then) p.then(function () {}, function () {}); } catch (e) { no(); } }; go(ab);
     }, function () { cb(null); });
   }
   /* ── 字 有沒有 被 聽 出來 ── */
