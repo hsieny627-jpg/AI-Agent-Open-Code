@@ -265,8 +265,9 @@ REP.push(["    if(c[k]){c[k]=rep(c[k],oldZh,z)}", "    if(c[k]){var o0=c[k];c[k]
 /* 第七十二次 1(9)：〔📑 目次〕搬到 畫面 左上角（分頁 那 一排 的 左邊；金框，最 明顯；不 在 字卡 裡，不 搶 學習 重點，按鈕列 也 不 多 一排）*/
 /* 第七十六次（量測 抓到 的 明顯 錯誤）：直立 iPad〔📑 目次〕蓋住 分頁「1 主詞」的 1 ➜ 分頁 那 一排 左右 各 留 目次 的 寬度（置中 不 變；真的 蓋到 才 留，橫 的 螢幕 照舊 一排）*/
 var TOCMV = '<script>(function(){var t=document.getElementById("tocBtn");if(t){document.body.appendChild(t);t.classList.add("tocbig");var tb=document.getElementById("tabs");function f(){if(!tb)return;tb.style.paddingLeft=tb.style.paddingRight="";var r=t.getBoundingClientRect(),hit=[].some.call(tb.querySelectorAll("button"),function(b){var q=b.getBoundingClientRect();return q.left<r.right+4&&q.top<r.bottom&&q.bottom>r.top});if(!hit)return;var w=Math.ceil(r.right)+6;tb.style.paddingLeft=tb.style.paddingRight=w+"px";tb.style.boxSizing="border-box"}f();addEventListener("resize",f)}})()</script>';
+var T175 = require('../../lesson/_tch175.js');   /* 2026-12-28 老師訊息 126-1：老師的電腦（1080×466）字放大、按鈕一排（三、四年級共用）*/
 var T75 = require('../../lesson/_t75.js');   /* 第七十五次 ⑪⑫⑬（三、四年級 共用）*/
-var mkFix = function (czHTML) { var RP = REP.concat([['</body>', TP + czHTML + TOCMV + T75.HTML + '</body>', 1]]); return function (h) {
+var mkFix = function (czHTML) { var RP = REP.concat([['</body>', TP + czHTML + TOCMV + T75.HTML + T175.HTML + '</body>', 1]]); return function (h) {
   RP.forEach(function (r) { var n = h.split(r[0]).length - 1; if (n !== r[2]) throw new Error('老師 上課 版：引擎 變了，找不到（' + n + ' 個）' + r[0].slice(0, 60)); h = h.split(r[0]).join(r[1]); });
   return h.split('src="avatars/').join('src="' + G3D + 'avatars/').split('src=\\"avatars/').join('src=\\"' + G3D + 'avatars/');
 }; };

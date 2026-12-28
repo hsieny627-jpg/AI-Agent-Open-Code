@@ -67,6 +67,7 @@ const JS = function () {
     /* 放得下：一排 字 太 寬 ＝ 這 一排 等比 縮小；整個 太 高 ＝ 整個 縮小（引擎 的 fit 量不到 置中 往 兩邊 長 的 一排）*/
     var ssFit = function () { if (!ss) return; ss.style.zoom = ''; row.style.zoom = ''; var cd = box.closest('#card') || box.parentNode, cs = getComputedStyle(cd);
       var aw = cd.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) - 16, ts = [].slice.call(row.children), gp = parseFloat(getComputedStyle(row).columnGap) || 0;
+      if (getComputedStyle(ss).display === 'grid') { var lw = ss.clientWidth - (c.sst === 'd' ? 0 : Math.max($('ssbar').offsetWidth, $('ssAg').parentNode.offsetWidth) + 26); if (lw > 200) aw = lw; }   /* 老師的電腦：按鈕在右邊一欄（lesson/_tch175.js）*/
       var need = ts.reduce(function (a, x) { return a + x.offsetWidth + (parseFloat(getComputedStyle(x).marginLeft) || 0); }, 0) + gp * Math.max(0, ts.length - 1); if (need > aw && aw > 0) row.style.zoom = (aw / need).toFixed(3);
       var ah = cd.clientHeight - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0), top = ss.getBoundingClientRect().top - cd.getBoundingClientRect().top - parseFloat(cs.paddingTop || 0);
       if (ss.scrollHeight + top > ah - 14 && ah > 0) ss.style.zoom = Math.max(.45, (ah - top - 14) / ss.scrollHeight).toFixed(3); };
@@ -97,7 +98,7 @@ const JS = function () {
         else { m.classList.remove('bad'); void m.offsetWidth; m.classList.add('bad'); stamp(why[r] || '再 找 一次', 1); } }; };
     /* 卡片 裡 的 按鈕、找 動詞 的 字：點 了 不要 傳 到 字卡 引擎（不然 引擎 當成「點 卡片」重 演 一次、或 打開 秒懂 頁）；平常 點 英文 字 ＝ 秒懂 頁 照舊 */
     ss.addEventListener('click', function (e) { if (!e.target.closest('.tk') || ss.classList.contains('find')) e.stopPropagation(); });
-    var K = c.sst; ss.classList.toggle('noeq', K === 'a' || K === 'c' || K === 'e' || K === 'h');
+    var K = c.sst; ss.classList.add('ssk-' + K); ss.classList.toggle('noeq', K === 'a' || K === 'c' || K === 'e' || K === 'h');
     if (K === 'h') { /* 2026-12-13 第一百一十三次 第 9 點：主詞 ＝ 頭、動詞 ＝ 心；第一百一十五次（老師）：I eat. ➜ I eat rice.（rice ＝ 🦶 腳），I am. ➜ I am Ken.（Ken ＝ 🦶 腳）＝ 有 頭、心、腳 才 是 意義 完整 的 句子 */
       var HS = [['I', '我', '🧒'], ['You', '你', '👧'], ['He', '他', '👦'], ['She', '她', '👩'], ['It', '牠', '🐶'], ['Emma', '艾瑪', '👧'], ['My dad', '我的 爸爸', '👨'], ['We', '我們', '🧑‍🤝‍🧑'], ['They', '他們', '👨‍👩‍👧']];
       var one3 = function (n) { if (n === 'ken') return [['I', '我', 's'], ['am', '是', 'b'], ['Ken', '肯', 'f'], ['.', '']];
