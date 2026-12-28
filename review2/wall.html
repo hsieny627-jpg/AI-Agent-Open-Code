@@ -2711,7 +2711,7 @@ function wsEn(s) { return wsW(s).map(function (w) { return w[0]; }).join(' '); }
     var Q = pp() ? { k: 'q', w: '看看 自己 進步 多少', ic: '😊', t: '後測＋問卷', s: '看看 我 進步 多少', go: 'test.html?f=post&back=2&ids=' + ID2 }
       : { k: 'q', w: '說 出 自己 真的 的 感覺', ic: '😊', t: '問卷', s: '2 分鐘，沒有 對 錯', go: 'retro.html?back=1&id=' + id };
     var PB = Q2.filter(function (x) { return plDue(x) === 'b'; }), PC = Q2.filter(function (x) { return plDue(x) === 'c'; }), qd = function (x) { return !!ls('r2t2:post:' + x); };
-    if (PB.length && Q2.every(qd)) Q = { k: 'q', w: '看分數，想一想哪個方法最有用', ic: '🎯', t: '計畫單：我學會了嗎？', s: '看看自己進步多少，約 2 分鐘', go: 'plan.html?back=1&ids=' + PB.join(',') };
+    if (PB.length && Q2.every(qd)) Q = { k: 'q', w: '看分數，想一想哪個方法最有用', ic: '🎯', t: '我學會了嗎？', s: '看看自己進步多少，約 2 分鐘', go: 'plan.html?back=1&ids=' + PB.join(',') };
     var A = { k: 'adv', w: '用 新 的 字，再 寫 一篇 更 棒 的', ic: '🚀', t: '進階：第二篇', s: '換 新 寵物＋✨ 新 字', go: 'story.html?pre=1&adv=1', wt: sd ? hf : '' };
     /* 2026-12-18 第一百二十七次（老師：第 5 步 ＝ 進階：第二篇、第 6 步 才 是 問卷；每 一班 都 一樣）*/
     /* 2026-12-26 第一百五十次：老師可以一班一班決定（老師專區〔🔓 每 一班 開放〕③，rooms/9000/r2adv/班 ＝ 'q'）：先後測，第二篇給做完的人選做；沒設 ＝ 照舊 */
@@ -2720,7 +2720,7 @@ function wsEn(s) { return wsW(s).map(function (w) { return w[0]; }).join(' '); }
      *   'p' ＝ 時間不夠的時候：第一篇 ➜ 馬上第一次後測，背和 25 題放到最後（回家做）。 */
     var MY = id && sayOn(id) ? { k: 'my', w: '沒有對錯，說出真心話', ic: '💬', t: '說說我的想法', s: '老師想聽你說，約 6 分鐘', go: 'mysay.html?back=1&ids=' + ID2 } : null;
     if (advLast(id)) { A.t = '第二篇'; A.hw = 1; A.s = '📒 算作業成績，每個人都要寫'; A.w = '換一隻新的寵物，用新的字，自己寫、自己唸'; Q.t = pp() && Q.ic !== '🎯' ? '第一次後測＋問卷' : Q.t; L.push(Q); if (MY) L.push(MY); L.push(A);
-      if (PC.length && Q2.every(function (x) { return !!ls('r2t2:post2:' + x); })) L.push({ k: 'q2', w: '這是計畫單的最後一步', ic: '🎯', t: '計畫單：對自己說一句話', s: '約 1 分鐘', go: 'plan.html?back=1&ids=' + PC.join(',') });
+      if (PC.length && Q2.every(function (x) { return !!ls('r2t2:post2:' + x); })) L.push({ k: 'q2', w: '這是計畫單的最後一步', ic: '🎯', t: '對自己說一句話', s: '約 1 分鐘', go: 'plan.html?back=1&ids=' + PC.join(',') });
       else if (pp()) L.push({ k: 'q2', w: '全部是新題目，自己一個人做', ic: '🏆', t: '第二次後測', s: '看看自己又進步多少，約 7 分鐘', go: 'test.html?f=post2&back=2&ids=' + ID2 });
       if (x25Last(id)) { var E = L.filter(function (x) { return x.k === 'rc' || x.k === 'x25'; }); L = L.filter(function (x) { return E.indexOf(x) < 0; }).concat(E); } } else { L.push(A); L.push(Q); if (MY) L.push(MY); }
     return L; }

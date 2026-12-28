@@ -1,5 +1,5 @@
 /* review2/_verify_plan.js — 🎯 數位學習計畫單（老師 2026-12-28 訊息 128）：假 Firebase＋假 成績 伺服器，絕對 不 連 真的。
- *   node review2/_verify_plan.js flow|late|b|pair|off|safe|teacher|pages 寬x高 [段]   （一份約 1 分鐘以內；不給 ＝ 列出全部份） */
+ *   node review2/_verify_plan.js flow|late|b|pair|off|safe|teacher 寬x高   （一份約 1 分鐘以內；不給 ＝ 列出全部份） */
 const X = require('./_e2e149.js'), fs = require('fs'), path = require('path'); const PART = process.argv[2] || '', [W, H] = (process.argv[3] || '1180x820').split('x').map(Number);
 let n = 0, bad = 0; const ok = (t, v, m) => { n++; if (!v) { bad++; console.log('❌ ' + t + (m == null ? '' : '：' + String(typeof m === 'string' ? m : JSON.stringify(m)).slice(0, 260))); } };
 const NOW = Date.now(), PRE = { v: 20, A: 17.5, B: 25, C: 13.4, D: 18.6, tot: 75, t: 1798094315910 }, RE = { v: 20, re: 1, A: 25, B: 25, tot: 50, m: 82, t: 1798425209148 }, POST = { v: 20, A: 25, B: 25, C: 20.2, D: 20.4, tot: 91, t: NOW }, POST2 = { v: 20, A: 25, B: 25, C: 22, D: 23, tot: 95, t: NOW };
