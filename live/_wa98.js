@@ -13,7 +13,7 @@ function waBtn() { return '<button class="big go wa98b" data-wa98="1">🔍 錯�
 function waKey(set) {
   var mo = /^g([34])gm_vs-o(.+)$/.exec(set); if (mo) return waKey('g' + (mo[1] === '3' ? 4 : 3) + 'gm_vs-' + mo[2]);
   var c = [], mx = /^g(\d)gm_vs-x([a-z0-9]+-[a-z0-9]+)(?:_[a-z0-9]+)?$/.exec(set), m = /^g(\d)gm_vs-([sr])(.+)$/.exec(set);
-  if (mx) c.push('g' + mx[1] + 'gm_' + mx[2]); else if (m) c.push(set, 'g' + m[1] + 'gm_' + m[3], 'g*r1_' + m[3]); else c.push(set, String(set).replace(/^g\d/, 'g*'));
+  if (mx) c.push(set, 'g' + mx[1] + 'gm_' + mx[2]); else if (m) c.push(set, 'g' + m[1] + 'gm_' + m[3], 'g*r1_' + m[3]); else c.push(set, String(set).replace(/^g\d/, 'g*'));
   if (/^g[34]gm_vs-f2[a-e]$/.test(set)) return set;   /* 2026-12-25 第一百五十次：⚔️ 左右對戰的期末主題 ＝ 也是加密的，用 vs/f2vs.js 換成題目 */
   if (F2SET(set)) return set;   /* 期末〔新版〕：題庫 加密，大螢幕 自己 解開（waF2）*/
   for (var i = 0; i < c.length; i++) if (QBF[c[i]]) return c[i]; return ''; }

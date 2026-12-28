@@ -44,10 +44,12 @@ const MEMLB = {}, FILLBAD = [];
   if (qs.length < 4 || new Set(qs.map(q => q.ot[0])).size < 2) return;
   qs.forEach(q => { q.az = require('../score/_zsp.js').sen(q.az); });   /* 整句中文：詞和詞空一格（老師第三十八次）*/
   qs.forEach(q => { if (/[.?!]$/.test(q.ae) && / /.test(q.ae) && !require('../score/_bank.js').okZ(q.az, q.ae)) throw new Error('⚔️ ' + k + ' 第 ' + q.i + ' 題的整句中文不對：' + q.ae + ' ⇒ ' + q.az + '（補在那個網站 _data.js 的 TRX）'); });   /* 2026-12-27：以前會寫成「是 他 你的 爸爸」「🙋 句尾是 .」 */
-  const tk = k.replace(/^[34]/, ''), file = g + '_' + tk + '.js';
-  fs.writeFileSync(path.join(TDIR, file), 'VST(' + J({ k: tk, g, nm: G.nm, sec: G.sec, qs }) + ');');
+  /* 2026-12-28 第一百五十次（老師訊息 126-5）：錯的選項也要是正確的英文 ＝ vs/_ok150.js；舊題號照樣查得到（ix） */
+  const tk = k.replace(/^[34]/, ''), file = g + '_' + tk + '.js', OK5 = require('./_ok150.js').fix(g, tk, qs), nmV = '⚔️ 左右 對戰｜' + G.nm, bq = q => require('./_more.js').bankQ(Object.assign({}, q, { h: [].concat(q.h || []) }), nmV);
+  fs.writeFileSync(path.join(TDIR, file), 'VST(' + J({ k: tk, g, nm: G.nm, sec: G.sec, qs: OK5.qs }) + ');');
+  if (OK5.old.length) { const QA = OK5.qs.concat(OK5.old); MEMLB['g' + g + 'gm_vs-' + tk] = { name: nmV, qs: QA.map(bq), ix: QA.map(q => q.i) }; }
   /* 2026-12-25 第一百五十次：記憶配對變成的題目（原本的遊戲沒有題庫）➜ 老師看板的題目從這裡來 */
-  if (/_6$|^sg6$/.test(tk)) MEMLB['g' + g + 'gm_vs-' + tk] = { name: '⚔️ 左右 對戰｜' + G.nm, qs: qs.map((q, j) => require('./_more.js').bankQ(Object.assign({}, q, { h: [].concat(q.h || []) }), '⚔️ 左右 對戰｜' + G.nm)) };
+  if (/_6$|^sg6$/.test(tk) && !OK5.old.length) MEMLB['g' + g + 'gm_vs-' + tk] = { name: '⚔️ 左右 對戰｜' + G.nm, qs: qs.map((q, j) => require('./_more.js').bankQ(Object.assign({}, q, { h: [].concat(q.h || []) }), '⚔️ 左右 對戰｜' + G.nm)) };
   TLIST[g].push({ k: tk, nm: G.nm, sec: G.sec, n: qs.length }); }));
 if (FILLBAD.length) console.log('⚠ 填空題寫不出整句 ' + FILLBAD.length + ' 題：\n  ' + [...new Set(FILLBAD)].join('\n  '));
 /* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
