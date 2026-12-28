@@ -133,9 +133,11 @@ async function sdRead(x,ex,me,only){const S=parse(x.ex[0]),cks=qsa(ex,'.ck'),H=s
     qsa(el,'.dt i').forEach(i=>i.classList.add('on'));if(hit&&bd)bd.classList.add('lit');const ok=await sdSay(auOf(c.t,b.coda)==='s_ah'&&x.k==='ax'?'s_ax':auOf(c.t,b.coda),me,el);if(bd)bd.classList.remove('lit');if(!ok)return false}
   if(only)return true;if(!await sdW(250,me))return false;await sayWhole(ex.querySelector('.wrow'),x.ex[1],me);return me===TOK}
 function sdDone(p,root){if(root!==$('#sdStage'))return;SDDONE[sdKey(p)]=1;LS.s('sdd2',SDDONE);const it=SDLIST[p],th=SND.TH[it.ti],last=!SDLIST[p+1]||SDLIST[p+1].ti!==it.ti;
-  root.insertAdjacentHTML('beforeend','<div class="sdend">'+(last?'<button class="btn go sdgo" data-sdg="'+it.ti+'">🎮 <span class="lg">練習這個主題：</span>'+SND.GN[th.g][0]+' '+SND.GN[th.g][1]+'</button>':'')+(SDLIST[p+1]?'<button class="btn gold" data-sdp="'+(p+1)+'">▶ 下一部：'+SDLIST[p+1].n+'</button>':'')+'</div>');const hd=root.querySelector('.sdh');if(hd)hd.classList.add(root.querySelector('.sdchs')?'e':'ed');sdFit(root);sdNav()}
+  root.insertAdjacentHTML('beforeend','<div class="sdend">'+(last?'<button class="btn go sdgo" data-sdg="'+it.ti+'">🎮 <span class="sdlgt">練習這個主題：</span>'+SND.GN[th.g][0]+' '+SND.GN[th.g][1]+'</button>':'')+(SDLIST[p+1]?'<button class="btn gold" data-sdp="'+(p+1)+'">▶ 下一部：'+SDLIST[p+1].n+'</button>':'')+'</div>');const hd=root.querySelector('.sdh');if(hd)hd.classList.add(root.querySelector('.sdchs')?'e':'ed');sdFit(root);sdNav()}
 /* ── 分頁 畫面 ── */
-function sdNav(){const t=$('#sdThs');if(!t)return;const cur=SDLIST[SDP]?SDLIST[SDP].ti:SDT;
+/* 左邊（直放 ＝ 上面）的清單重畫，高度會變 ➜ 把捲動補回來，正在看的動畫不會跑掉 */
+function sdNav(){const m=document.querySelector('main'),st=$('#sdStage'),y=st&&st.offsetHeight?st.getBoundingClientRect().top:null;sdNav0();if(m&&y!==null){const d=st.getBoundingClientRect().top-y;if(Math.abs(d)>1)m.scrollTop+=d}}
+function sdNav0(){const t=$('#sdThs');if(!t)return;const cur=SDLIST[SDP]?SDLIST[SDP].ti:SDT;
   t.innerHTML=SND.TH.map((x,i)=>{const ps=SDLIST.map((y,j)=>[y,j]).filter(z=>z[0].ti===i),dn=ps.every(z=>SDDONE[sdKey(z[1])]);return '<button class="sdthb'+(i===cur?' on':'')+(dn?' dn':'')+'" data-sdt="'+i+'"><b>'+(i+1)+'</b> '+x.ic+' '+x.n+'<small>動畫 第 '+(ps[0][1]+1)+(ps.length>1?'～'+(ps[ps.length-1][1]+1):'')+' 部'+(dn?' ✔':'')+'</small></button>'}).join('');
   const th=SND.TH[cur],ps=SDLIST.map((y,j)=>[y,j]).filter(z=>z[0].ti===cur);
   $('#sdInfo').innerHTML='<div class="sdgoal">🎯 <b>'+th.goal+'</b>　💪 '+th.why+'</div><div class="sdps">'+ps.map(z=>'<button class="sdpb'+(z[1]===SDP?' on':'')+(SDDONE[sdKey(z[1])]?' dn':'')+'" data-sdp="'+z[1]+'">'+(z[0].k?sdTile(SND.BY[z[0].k]):'<span class="sdtile c">'+(z[0].intro===1?'44':'⇄')+'</span>')+'<span>第 '+(z[1]+1)+' 部</span></button>').join('')+
