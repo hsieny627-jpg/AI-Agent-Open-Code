@@ -148,8 +148,8 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await h.click('[data-crs="vs"]'); await h.waitForTimeout(200);
   const md = await h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vsm]'), b => b.getAttribute('data-vsm') + (b.classList.contains('on') ? '*' : '')), mn: (document.querySelector('[data-crmin].on') || {}).textContent, gs: document.querySelectorAll('[data-crg]').length,
     small: [].filter.call(document.querySelectorAll('[data-vsm],[data-vtp],[data-vqs]'), b => b.getBoundingClientRect().height < 48).length, tp: document.querySelectorAll('[data-vtp]').length, qs: [].map.call(document.querySelectorAll('[data-vqs]'), b => b.textContent).join(), txt: document.body.innerText }));
-  ok(md.b.join() === 'e*,c' && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /15 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
-  await h.click('[data-vsm="c"]'); await h.waitForTimeout(100); await h.click('[data-vsm="e"]'); await h.waitForTimeout(100); await h.click('[data-vqs="12"]'); await h.waitForTimeout(100);
+  ok(!md.b.length && /兩個人的題目一定不同/.test(md.txt) && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /15 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
+  await h.click('[data-vqs="12"]'); await h.waitForTimeout(100);
   /* 第九十三次 H：〔三年級 的 題目〕〔四年級 的 題目〕兩顆；三年級 班 選 四年級 ➜ 主題 換成 四年級 的、有 ⚠ 提醒、cfg.tg＝4；換 回 三年級 */
   const tg = async () => h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vtg]'), b => b.getAttribute('data-vtg') + (b.classList.contains('on') ? '*' : '')).join(), tp: [].map.call(document.querySelectorAll('[data-vtp]'), b => b.getAttribute('data-vtp')), warn: !!document.querySelector('.vtgn'), small: [].filter.call(document.querySelectorAll('[data-vtg]'), b => b.getBoundingClientRect().height < 48).length }));
   const t3 = await tg(); ok(t3.b === '3*,4' && !t3.warn && !t3.small, tag + ' 三年級 班 一開始 不是〔三年級 的 題目〕 ' + JSON.stringify(t3).slice(0, 200));
