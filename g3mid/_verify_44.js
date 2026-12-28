@@ -142,7 +142,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
       ok(d3.dif >= 1 && /homework（作業）|Show（給…看）/.test(d3.key), vp.join('×') + ' 詳解 ③ 要 比較 錯 答案 ↔ 正確 答案＋🎯 難點 ' + JSON.stringify(d3));
       const d4 = await p.evaluate(k => { QDS = true; show(k, 3); const s = document.getElementById('show'), im = s.querySelector('.spic img'); const g = [].map.call(s.querySelectorAll('#sans span'), x => x.querySelector('b').textContent + '=' + x.querySelector('i').textContent); return { im: im ? im.getAttribute('src') : '', g }; }, k);
       await p.waitForTimeout(400); const im2 = await p.evaluate(() => { const i = document.querySelector('#show .spic img'); return i ? i.naturalWidth : 0; });
-      ok(/homework\.jpg$/.test(d4.im) && im2 > 0 && d4.g.indexOf('Show=給…看') >= 0 && d4.g.indexOf('homework=作業') >= 0 && d4.g.indexOf('please=請') >= 0, vp.join('×') + ' 詳解 ④ 要 有 圖＋Show／homework／please 中文 ' + JSON.stringify(d4) + im2);
+      ok(/homework\.jpg$/.test(d4.im) && im2 > 0 && ['Show=給…看', 'homework=作業', 'please=請'].every(k => d4.g.map(x => x.replace(/[,.?!]=/, '=')).indexOf(k) >= 0) /* 標點跟著英文字 */, vp.join('×') + ' 詳解 ④ 要 有 圖＋Show／homework／please 中文 ' + JSON.stringify(d4) + im2);
       ok(!e.length, vp.join('×') + ' 老師看板 JS 例外 ' + e.slice(0, 2).join(' | '));
       await ctx.close(); } }
   /* ⑥ 戰神之路 保底 寶箱 */
@@ -165,7 +165,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
     await ctx.close(); }
   /* ⑧ 頒獎 典禮 */
   if (SKIP.indexOf('a') < 0) { const A = require('../score/_awd.js');
-    ok(!/backdrop-filter/.test(A.CSS), '頒獎 典禮 還有 backdrop-filter（教室 電腦 3D 會 出現 一片 怪 畫面）');
+    ok(!/backdrop-filter/.test(A.CSS.replace(/\/\*[\s\S]*?\*\//g, '')), '頒獎 典禮 還有 backdrop-filter（教室 電腦 3D 會 出現 一片 怪 畫面）');
     ok(!/\.pt\{[^}]*rotateX\(90deg\)/.test(A.CSS), '頒獎台 頂面 還是 3D 轉 90 度 的 平面');
     for (const vp of [[1024, 768], [1920, 1080]]) { const p = await br.newPage({ viewport: { width: vp[0], height: vp[1] } }), e = []; p.on('pageerror', x => e.push(x.message));
       const rows = []; for (let i = 1; i <= 10; i++) rows.push({ rk: i, code: '410' + String(i).padStart(2, '0'), nm: '測試' + i, sc: (100 - i) + ' 分', ln: '', h: '', p: '', w: '' });
@@ -173,7 +173,8 @@ const W = ms => new Promise(r => setTimeout(r, ms));
       const st = await p.evaluate(async rows => { AWD.play(document.getElementById('s'), { kick: '410 班', title: '🏆 頒獎 典禮', rows }); const t0 = Date.now(); let got = null;
         while (Date.now() - t0 < 16000) { await new Promise(s => setTimeout(s, 250)); const L = document.querySelectorAll('.aws'); if (L.length === 5) { const v = [].map.call(L, x => ({ t: x.querySelector('b').textContent, op: +getComputedStyle(x).opacity, y: Math.round(x.getBoundingClientRect().top), d: parseFloat(x.style.animationDelay) }));
             if (!got) got = { first: v }; if (v.every(x => x.op > .95)) { got.last = v; break; } } }
-        const r1 = document.querySelector('.awgrp.r1'); return Object.assign(got || {}, { crown: !!(r1 && r1.querySelector('.awcrown')), rays: !!(r1 && r1.querySelector('.awrays')), champ: !!(r1 && r1.querySelector('.awchamp')) }); }, rows);
+        while (Date.now() - t0 < 60000 && !document.querySelector('.awgrp.r1')) await new Promise(s => setTimeout(s, 300));   /* 第 1 名 最後 才 出來 */
+        const r1 = document.querySelector('.awgrp.r1'); return Object.assign(got || {}, { crown: !!(r1 && r1.querySelector('.awcrown')), rays: !!(r1 && document.querySelector('.awbc')) /* 第四十五次起：光芒改畫在畫布上 */, champ: !!(r1 && r1.querySelector('.awchamp')) }); }, rows);
       const L = st.last || [];
       ok(L.length === 5 && L[0].t === '第 6 名' && L[4].t === '第 10 名' && L[4].y > L[0].y && L[4].d === 0 && L[0].d > L[1].d && st.first && st.first[4].op >= st.first[0].op, vp.join('×') + ' 頒獎：第 10～6 名 要 是 階梯（最 下面 第 10 名、由下 往上）' + JSON.stringify(st).slice(0, 400));
       ok(st.crown && st.rays && st.champ, vp.join('×') + ' 頒獎：第 1 名 要 有 皇冠、光芒、「👑 冠軍」' + JSON.stringify(st).slice(0, 200));

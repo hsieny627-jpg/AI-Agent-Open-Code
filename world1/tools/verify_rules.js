@@ -6,9 +6,9 @@ const fs = require('fs'), path = require('path'), W1 = path.join(__dirname, '..'
 exports.code = function (ok) {
   const ru = rd('rules.js'), en = rd('energy.js'), wn = rd('wname.js'), pw = rd('power.js'), nm = rd('nm.js'), rh = rd('raidhow.js'), Core = require(path.join(W1, 'raidcore.js')), S = /S1 = (\d+), S2 = (\d+), S3 = (\d+)/.exec(ru);
   ok(S && +S[1] === 3 && +S[2] === 6, '規則動畫的碼錶不是 3 秒、6 秒'); ok(/sec <= s1 \? 30 : sec <= s2 \? 20 : 10/.test(en) && /D\.en - 10/.test(en), '能量的分數不是 30、20、10、－10');
-  ok(/\? 3 : 6, \w+ \? 6 : 11/.test(wn) && (wn.match(/\? 3 : 6, \w+ \? 6 : 11/g) || []).length === 2 && (pw.match(/\? 3 : 6, \w+ \? 6 : 11/g) || []).length === 2 && /o\.ok\(c\.el, Date\.now\(\) - t0, i\)/.test(nm), '句子和大招名字，幾秒算「快」要一樣（第一個字 6、11 秒，其他 3、6 秒）');
+  ok((wn.match(/\? 3 : 6, [^,;]{1,20} \? 6 : 11/g) || []).length === 2 && (pw.match(/\? 3 : 6, [^,;]{1,20} \? 6 : 11/g) || []).length === 2 && /o\.ok\(c\.el, Date\.now\(\) - t0, i\)/.test(nm), '句子和大招名字，幾秒算「快」要一樣（第一個字 6、11 秒，其他 3、6 秒）');
   ['＋30', '＋20', '＋10', '－10', '3 秒內', '6 秒內', '第一個字：6 秒內都算「快」', '大招用掉<b>一半</b>'].forEach(t => ok(ru.replace(/' \+ BO \+ '/g, '').includes(t), '規則動畫少了「' + t + '」'));
-  ok(/g\.en = g\.enV = 50/.test(wn) && /D\.en = D\.enV = 50/.test(pw), '放完大招，能量不是剩一半'); ok(/W\.RaidCore\.PT/.test(rh) && Core.PT.solo === 100 && Core.PT.pair === 200 && Core.PT.help === 150, '合作的分數對不上');
+  ok(/g\.en = g\.enV = 50/.test(wn) && /D\.en = D\.enV = 50/.test(pw), '放完大招，能量不是剩一半'); ok(/W\.RaidCore\.PT/.test(rh) && Core.PT.solo === 100 && Core.PT.pair === 150 /* 老師 12/28 訊息 101：兩種合作都 ＋150 */ && Core.PT.help === 150, '合作的分數對不上');
 };
 exports.walk = async function (p, o) {
   const ok = o.ok, tag = (o.tag || '') + '規則動畫：';
