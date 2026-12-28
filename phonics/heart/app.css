@@ -184,3 +184,6 @@ body.hold #say{font-size:calc(var(--u)*5)}
 body.home .ti h1 b{margin:0 .18em}body.ver:not(.pt) .ti{top:calc(var(--u)*7.6)}
 /* 直的平板：圖＋中文放在題目那一句的上面，共兩行 ➜ 整塊往下移，不碰到機器；下面的字母塊也跟著往下 */
 .pt #say.q2{margin-top:calc(var(--u)*2.6)}.pt #say.q2~#ops{margin-top:calc(var(--u)*4.2)}
+
+/* 老師的電腦（畫面放大 175%，網頁只剩 1080×466）：最上面兩組切換按鈕的字放大（老師：「字太小」）*/
+@media (orientation:landscape) and (max-height:640px){#lt button,#lt i,#nt button{font-size:15px}#nt button,body #lt button{height:30px}#lt i{padding-left:9px}}
