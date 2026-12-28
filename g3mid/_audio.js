@@ -13,10 +13,12 @@ const w = pack({ texts: SAY.filter(one), dir: path.join(__dirname, 'audio/w'), v
    每個 字 挑 聽寫 對 的 速度：m1（打地鼠 平常 唸、數字 金幣磚 答對）＝ 男聲 0.8，vest 用 0.7、two 用 0.72（0.8 聽成 do）；m2（〔🐢 慢慢 唸〕）＝ 男聲 0.65，pig 用 0.75。ant 聽成 and（美式 同音，全站 一樣）。
    做 一次 存 在 audio/m1、audio/m2（檔名 ＝ 聲音＋速度＋字），已經 有 的 不 重做（沒有 TTS 模型 也 可以 build） */
 const fs = require('fs'), os = require('os'), crypto = require('crypto');
+/* 2026-12-29 第一百五十次（老師 12/28 訊息 129：字首音要聽得清楚）：m1 裡 41 個電腦聽寫聽不清楚的字換成新的錄音、102 個字音量調成一樣 ➜ g3mid/_m1fix.json（字 ➜ [檔, 秒]），這裡一律用它，不再重做 */
+const M1FIX = JSON.parse(fs.readFileSync(path.join(__dirname, '_m1fix.json'), 'utf8'));
 function slowM(dir, varName, base, alt) {
   const out = path.join(__dirname, 'audio', dir), man = {}, need = {};
   fs.mkdirSync(out, { recursive: true });
-  require('./_data').SAYM.forEach(w => { const sp = alt[w] || base, nm = crypto.createHash('sha1').update('hfc_m|' + sp + '|' + w).digest('hex').slice(0, 12) + '.mp3';
+  require('./_data').SAYM.forEach(w => { if (dir === 'm1' && M1FIX[w]) { man[w] = M1FIX[w].slice(); return; } const sp = alt[w] || base, nm = crypto.createHash('sha1').update('hfc_m|' + sp + '|' + w).digest('hex').slice(0, 12) + '.mp3';
     man[w] = [nm, sp]; if (!fs.existsSync(path.join(out, nm))) (need[sp] = need[sp] || []).push(w); });
   Object.keys(need).forEach(sp => { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'g3m-'));
     pack({ texts: need[sp].map(w => 'm:' + w), dir: tmp, varName: 'X', speed: +sp });
