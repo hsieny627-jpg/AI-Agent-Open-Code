@@ -502,7 +502,16 @@ function goG2(){if(G.rn>1){var nr=G.Q.filter(function(x){return x[2]}).length;va
 function startGame(){hush();if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();startGame()});return}G=newG(!!(LP&&LP.t));goG()}
 $('#goG').onclick=startGame;
 function optsHTML(q){var ord=shuf(q.o.map(function(o,i){return i}));return '<div class="opts'+(q.o3?' o3':'')+'">'+ord.map(function(i){var o=q.o[i];var sv=q.pics&&ART[o];return '<button data-i="'+i+'" class="'+(sv?'pic':q.pics?'emo':'')+'">'+(sv?'<svg class="scv" viewBox="0 0 200 130">'+ART[o]+'</svg>':esc(o))+'</button>'}).join('')+'</div>'}
-function next(){clearInterval(TMR);hush();G.k++;if(G.k>=G.Q.length){end();return}var x=G.Q[G.k],q=QB[x[0]][x[1]];G.q=q;G.lock=false;G.my=null;G.skMine=null;
+/* ⚔️ 一個人一台：每答 5 題 ➜ 用剛剛 5 題的句子打一場 3D 對戰，再答 5 題（老師 2026-12-29 訊息 135；共用 vs/a3one.js，網頁要在根目錄下一層）。
+   老師說「同意」以前，只有網址加 ?pk=1 才有。輸贏不算成績，對戰的時間不算進作答時間；下載不到、平板跑不動 ＝ 直接下一題 */
+var PKON=/[?&]pk=1/.test(location.search)&&!/[?&]live=/.test(location.search);
+if(PKON)(function(){var s=document.createElement('script');s.src='../vs/a3one.js';s.onload=function(){try{A3ONE.load()}catch(e){}};document.head.appendChild(s)})();
+function pkGo(go){if(!PKON||!window.A3ONE||!G||G.two||G.k<0||(G.k+1)%5||G.pkk===G.k)return false;G.pkk=G.k;if(!A3ONE.on())return false;
+  var me=G,L=[],n=0,t0=Date.now(),id=typeof SCID!=='undefined'&&SCID?String(SCID):'';
+  for(var i=G.k-4;i<=G.k;i++){var x=G.Q[i],q=x&&(QB[x[0]]||[])[x[1]],ag=[];if(!q)continue;if(G.res[i])n++;(q.ft||[]).forEach(function(r){(r.t||[]).forEach(function(t){ag.push([t.e||t.p||'',t.z||''])})});L.push({k:G.res[i]?1:0,ag:ag,zh:q.fz||'',en:q.fe||''})}
+  L=L.filter(function(x){return !x.k}).concat(L.filter(function(x){return x.k}));/* 答錯的句子先出 */
+  A3ONE.play({g:/^g4/.test(CFG.set||'')?4:3,L:L,ok:n,name:id?(+id.slice(3))+' 號':'你',id:id,wd:L.map(function(x){return x.en}).join(' '),done:function(){if(G!==me)return;if(G.t0)G.t0+=Date.now()-t0;go()}});return true}
+function next(){clearInterval(TMR);hush();if(pkGo(next))return;G.k++;if(G.k>=G.Q.length){end();return}var x=G.Q[G.k],q=QB[x[0]][x[1]];G.q=q;G.lock=false;G.my=null;G.skMine=null;
   $('#gno').textContent='第 '+(G.k+1)+' ／ '+G.Q.length+' 題';var b=$('#qbox'),h=(x[2]?'<div style="text-align:center">'+RND.tag()+'</div>':'')+'<div class="qask">'+esc(q.ask)+'</div>';if(q.zq)h+='<div class="qzq">'+esc(q.zq)+'</div>';/* 2026-12-25 第一百五十次 第 8 點：看中文寫英文的題，中文大字 */
   if(q.pic)h+='<div class="qpic"><svg class="scv" viewBox="0 0 200 130">'+ART[q.pic]+'</svg></div>';
   if(q.dlg)h+='<div class="dlg">'+q.dlg.map(function(d){return '<div class="'+d[0]+'"><b>'+d[0]+'</b><span class="'+(d[1]==='____'?'bl':'')+'">'+esc(d[1])+'</span></div>'}).join('')+'</div>';
