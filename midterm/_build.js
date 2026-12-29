@@ -325,8 +325,9 @@ function duoStart(N){var go=function(){var A=SCID;DUOI.login(A,function(){duoMsg
      duoRun(A,B,N)})})})};   /* 第四十次 4-(2)：先 演 DUOI.login（誰 先 登入、平板 交給 第 2 個 人）*/
  if(typeof SCON!=='undefined'&&SCON&&!SCID){scLogin(function(){SCH.close();scBar();go()});return}go()}
 /* 2026-11-01 第三十八次 第 5 點：先 秒懂 說明（g3mid/_duo.js）➜ ☑ 我懂了 ➜ 第 1 次 號碼 小 的 先、第 2 次 號碼 大 的 先 …；〔🔁 再 挑戰 一次〕不用 再 登入 */
-function duoRun(A,B,N){var F=DUOI.first(A,B);DUOI.intro(A,B,F,function(){XQUIET=1;SCID=A;startX(N);var RA=R;SCID=B;startX(N);var RB=R;XQUIET=0;var c=F===A?0:1;SCID=[A,B][c];R=[RA,RB][c];
-   DUO={R:[RA,RB],id:[A,B],cur:c,done:[0,0],rc:[],rv:{}};window.DUOLAST={A:A,B:B,N:N};clr();coopStart();duoMsg('<b class="'+(c?'p2':'p1')+'">👉 請</b>'+duoNm(F)+'（'+F+'）作答',1300,show)})}
+function duoQuiet(A,B,go){QUIET.play({who:[A,B].map(function(x){return (+String(x).slice(3))+' 號'}),turn:1,done:go})}   /* 老師 2026-12-29 訊息 143：兩個人都按〔我會用心做到〕才開始 */
+function duoRun(A,B,N){var F=DUOI.first(A,B);DUOI.intro(A,B,F,function(){duoQuiet(A,B,function(){XQUIET=1;SCID=A;startX(N);var RA=R;SCID=B;startX(N);var RB=R;XQUIET=0;var c=F===A?0:1;SCID=[A,B][c];R=[RA,RB][c];
+   DUO={R:[RA,RB],id:[A,B],cur:c,done:[0,0],rc:[],rv:{}};window.DUOLAST={A:A,B:B,N:N};clr();coopStart();duoMsg('<b class="'+(c?'p2':'p1')+'">👉 請</b>'+duoNm(F)+'（'+F+'）作答',1300,show)})})}
 /* 秒懂 動畫 看完：突擊 測驗 答了 單數 題 ＝ 下一題 換 另一個 人 */
 function duoAfterRv(){if(!DUO||DUO.done[1-DUO.cur])return false;duoTo(1-DUO.cur);return true}
 function duoTo(o){DUO.cur=o;R=DUO.R[o];SCID=DUO.id[o];duoMsg('<b class="'+(o?'p2':'p1')+'">👉 請</b>'+duoNm(DUO.id[o])+'（'+DUO.id[o]+'）作答',1300,function(){if(R.shownK===R.k)R.k++;if(R.k>=R.idx.length){fin();return}show()})}
@@ -500,6 +501,8 @@ ${require('../score/_kw.js').JS}
 ${require('../score/_round.js').js}
 /* 2026-12-09 第八十九次 C 第二部分：錯題 分析 三拍（score/_why3.js；老師 1 甲 2 甲 3 甲）*/
 ${require('../score/_why3.js').js}
+/* 老師 2026-12-29 訊息 143 第 2 點（🔒 永久）：有聽力題 ➜ 開始以前先演「全程安靜」動畫，學生按〔我會用心做到〕才開始（score/_quiet.js）*/
+${require('../score/_quiet.js').js}
 function w3Pool(){var o=[],seen=[];function walk(x,d){if(d>5||x==null)return;if(typeof x==='string'){o.push(x);return}if(typeof x!=='object'||seen.indexOf(x)>=0)return;seen.push(x);if(Array.isArray(x))x.forEach(function(y){walk(y,d+1)});else for(var k in x)walk(x[k],d+1)}
  try{[XB,XB2,XBF].forEach(function(A){walk(A,0)})}catch(e){}return o}
 function w3Make(box,q,id){if(!window.W3||!q.fe)return null;return W3.make(box,{tap:function(w){sayList([['',w]])},zh:function(w){return zhOf(w,q.gx)},gloss:function(s){return gloss(s,q.gx).replace(' id="gls"','')},has:function(s){return !!aud(s,'')},
@@ -617,13 +620,15 @@ function crInit(){var m=/[?&]live=(\\d{4})/.exec(location.search);if(!m){crAuto(
   if(typeof SCON!=='undefined'&&SCON&&!SCID){scLogin(function(){SCH.close();scBar();crInit2()});return}crInit2()}
 function crInit2(){crWait('⏳ 等 老師 開始…');if(typeof LDB==='undefined'||!LDB.on()){crWait('📶 現場任務 還沒 開（老師 要 先 設定 Firebase）');return}LDB.poll('rooms/'+CR.room+'/cr',900,crOn)}
 function crStop(){clr();stopSay();FBN++;$('#wf').classList.remove('on')}
-function crOn(v){if(!CR)return;if(v&&v.on&&Date.now()-(+v.t||0)<4*36e5&&LVPAGE(v.set,CR.room,v.pk)!=='midterm/index.html'){location.replace('../'+LVPAGE(v.set,CR.room,v.pk)+'?live='+CR.room);return}   /* 別的任務 ＝ 跳到那一頁（live/_xlive_rt.js LVPAGE）*/XLV.cfg(v);if(!v||!v.on){if(CR.cfg){crFlush();CR.cfg=null;R=null;crStop();$('#app').innerHTML='';document.body.classList.remove('crs');
+function crOn(v){if(!CR)return;if(v&&v.on&&Date.now()-(+v.t||0)<4*36e5&&LVPAGE(v.set,CR.room,v.pk)!=='midterm/index.html'){location.replace('../'+LVPAGE(v.set,CR.room,v.pk)+'?live='+CR.room);return}   /* 別的任務 ＝ 跳到那一頁（live/_xlive_rt.js LVPAGE）*/XLV.cfg(v);if(!v||!v.on||v.t!==CR.t)QUIET.stop();if(!v||!v.on){if(CR.cfg){crFlush();CR.cfg=null;R=null;crStop();$('#app').innerHTML='';document.body.classList.remove('crs');
       crWait('✅ 老師 結束 了，謝謝！','<a class="crbk" href="../live/index.html">⬅ 回 現場任務</a>')}else crWait('⏳ 等 老師 開始…');return}
   if(v.t!==CR.t){if(CR.cfg)crFlush();CR.t=v.t;CR.cfg=v;CR.acc={};CR.n=0;CR.ok=0;CR.q=-9;CR.sc=0;CR.st=0;CR.rd={};R=null;crStop();
-    document.body.classList.toggle('crs',v.m==='sync');if(v.m==='self'){crWait('');hub();if(/^[xn]\\d+$/.test(v.set||''))XLV.intro(Math.round((+v.d||0)/60000),function(){})}else{$('#app').innerHTML='';crWait('⏳ 等 老師 出 第 1 題…')}}
+    document.body.classList.toggle('crs',v.m==='sync');if(v.m==='self'){crWait('');hub();if(/^[xn]\\d+$/.test(v.set||''))XLV.intro(Math.round((+v.d||0)/60000),function(){})}else{$('#app').innerHTML='';crWait('⏳ 等 老師 出 第 1 題…');crQuiet(v)}}
   if(v.m==='sync'&&v.q!==CR.q){CR.q=v.q;if(v.q>=0&&v.deck&&v.deck[v.q])crQ(v.deck[v.q]);else if(v.q>=0)crWait('⏳ 等 老師…')}}
 /* 全班 同步：一題 ＝ 一次 小 回合（答完 不 自己 走，等 老師 按 下一題）*/
-function crQ(d){var g=GMA.filter(function(x){return x.id===d[0]})[0];if(!g||!g.B[d[1]])return;crWait('');
+/* 老師 2026-12-29 訊息 143：全班同步、有聽力題 ➜ 第 1 題以前先演「全程安靜」；還沒按〔我會用心做到〕老師就出題 ➜ 按了馬上看到最新的那一題 */
+var CRQW=null;function crQuiet(v){CRQW=null;if((v.deck||[]).some(function(d){var g=GMA.filter(function(x){return x.id===d[0]})[0];return !!g&&/^(🔊 *)?聽/.test(g.how||'')}))QUIET.play({who:[''],done:function(){var d=CRQW;CRQW=null;if(d)crQ(d)}})}
+function crQ(d){if(QUIET.on()){CRQW=d;return}var g=GMA.filter(function(x){return x.id===d[0]})[0];if(!g||!g.B[d[1]])return;crWait('');
   if(R&&R.crs&&!R.done&&!R.Q.length)R.Q.push([0,-1,0,0,0,R.qi]);   /* 還沒 答 老師 就 換 ＝ 答錯（時間 到 沒有 選 ＝ 答錯）*/
   if(R&&R.crs)crKeep();crStop();
   R={g:g,idx:[d[1]],k:0,sc:CR.sc||0,st:CR.st||0,Q:[],W:[],t0:Date.now(),rd:CR.rd,crs:1};show()}
@@ -644,7 +649,7 @@ function crProg(ok){if(!CR||!CR.cfg||CR.cfg.m!=='self'||typeof LDB==='undefined'
 function xAcc(){var Q=R&&R.Q||[];if(!Q.length)return 0;var k=0;Q.forEach(function(x){k+=x[0]?1:(+x[4]||0)});return Math.round(k/Q.length*1000)/10}
 function xPub(c){if(!CR||!CR.cfg||!SCID)return;c=c||(CR.pn||{})[SCID]||{n:0,ok:0};var o={n:c.n,ok:c.ok,g:R&&R.g?R.g.id:'',s:R&&R.x?xAcc():(c.n?Math.round(c.ok/c.n*1000)/10:0)};if(R&&R.x&&!DUO){o.r=R.rn||1;var rh=rndRH();if(rh&&rh.length)o.rh=rh;o.okt=c.ok;(rh||[]).forEach(function(h){o.okt+=h.ok})}if(DUO)o.p=DUO.id[1-DUO.cur];XLV.prog(CR.room,CR.t,SCID,o)}
 /* 2026-10-30 第三十四次 第 10、12-(4) 點：老師 大螢幕 時間 到 ➜ 答了 幾題 就 送 幾題（沒 答 的 0 分；兩人 一台 兩個 人 都 送）*/
-window.xForce=function(){if(!R||!R.x||R.crs||R.fz)return false;var sent=false;try{decClose()}catch(e){}coopStop();clr();stopSay();
+window.xForce=function(){QUIET.stop();if(!R||!R.x||R.crs||R.fz)return false;var sent=false;try{decClose()}catch(e){}coopStop();clr();stopSay();
   var one=function(){R.fz=1;if(R.Q.length&&!R.sent){if(rec1())sent=true}xDel(R.x);xPub()};
   if(DUO){var D=DUO;[0,1].forEach(function(k){if(D.done[k])return;R=D.R[k];SCID=D.id[k];D.done[k]=1;one()});DUO=null;SCID=D.id[0]}else one();
   $('#app').innerHTML='';return sent};
@@ -684,6 +689,7 @@ if(window.FIN25){XBK='F';document.title='四年級 期末 25 題 闖關';crAuto=
    $('#hmgo').onclick=fnGo;var nw=$('#hmnew');if(nw)nw.onclick=function(){xDel(25);fnGo()}};
  var lobbyF=hub;hub=function(){lobbyF.apply(this,arguments);fnCover()};
  setTimeout(function(){if(typeof SCON!=='undefined'&&SCON&&!SCID)fnGo()},50)}
+(function(){var O={skip:function(){return typeof SCON!=='undefined'&&SCON&&!SCID&&!window.F2T||typeof XQUIET!=='undefined'&&XQUIET}};QUIET.wrap('startX',function(){return true},O);QUIET.wrap('start',function(id){var g=GM.filter(function(x){return x.id===id})[0];return !!g&&/^(🔊 *)?聽/.test(g.how||'')},O);QUIET.wrap('resumeX',function(){return true},{skip:function(){return O.skip()||QUIET.seen()}})})();
 hub();crInit();
 `;
 

@@ -716,9 +716,10 @@ function duoStart(N){var go=function(){var A=SCID;DUOI.login(A,function(){$('#du
      duoRun(A,B,N)})},1500)})};   /* 第四十次 4-(2)：先 演 DUOI.login */
  if(typeof SCON!=='undefined'&&SCON&&!SCID){scLogin(function(){SCH.close();scBar();go()});return}go()}
 /* 2026-11-01 第三十八次 第 5 點：先 秒懂 說明（g3mid/_duo.js）➜ ☑ 我懂了 ➜ 第 1 次 號碼 小 的 先、第 2 次 號碼 大 的 先 …；〔🔁 再 挑戰 一次〕不用 再 登入 */
-function duoRun(A,B,N){var F=DUOI.first(A,B);DUOI.intro(A,B,F,function(){XQUIET=1;SCID=A;startX(N);var RA=R;SCID=B;startX(N);var RB=R;XQUIET=0;var c=F===A?0:1;SCID=[A,B][c];R=[RA,RB][c];
+function duoQuiet(A,B,go){QUIET.play({who:[A,B].map(function(x){return (+String(x).slice(3))+' 號'}),turn:1,done:go})}   /* 老師 2026-12-29 訊息 143：兩個人都按〔我會用心做到〕才開始 */
+function duoRun(A,B,N){var F=DUOI.first(A,B);DUOI.intro(A,B,F,function(){duoQuiet(A,B,function(){XQUIET=1;SCID=A;startX(N);var RA=R;SCID=B;startX(N);var RB=R;XQUIET=0;var c=F===A?0:1;SCID=[A,B][c];R=[RA,RB][c];
    DUO={R:[RA,RB],id:[A,B],cur:c,done:[0,0],st:0,rv:{}};window.DUOLAST={A:A,B:B,N:N};
-   document.body.classList.add('ing','duoon');$('#lobby').hidden=true;$('#endv').hidden=true;$('#game').hidden=false;$('#sc').textContent='0';$('#cmb').className='cmb';$('#stage').innerHTML='';duoTag();duoShow(next)})}
+   document.body.classList.add('ing','duoon');$('#lobby').hidden=true;$('#endv').hidden=true;$('#game').hidden=false;$('#sc').textContent='0';$('#cmb').className='cmb';$('#stage').innerHTML='';duoTag();duoShow(next)})})}
 /* 秒懂 動畫 看完：突擊 測驗 答了 單數 題 ＝ 下一題 換 另一個 人（一人 一題 接 下去）*/
 function duoAfterRv(){if(!DUO||DUO.done[1-DUO.cur])return false;R.k--;DUO.sw=0;return duoSw()}
 function duoTag(){var t=$('#duot');if(t)t.innerHTML='<span class="'+(DUO.cur?'p2':'p1')+'">👤 '+duoNm(DUO.id[DUO.cur])+'</span>'}
@@ -871,6 +872,8 @@ ${require('../score/_kw.js').JS}
 ${require('../score/_round.js').js}
 /* 2026-12-09 第八十九次 C 第二部分：錯題 分析 三拍（score/_why3.js；老師 1 甲 2 甲 3 甲）*/
 ${require('../score/_why3.js').js}
+/* 老師 2026-12-29 訊息 143 第 2 點（🔒 永久）：有聽力題 ➜ 開始以前先演「全程安靜」動畫，學生按〔我會用心做到〕才開始（score/_quiet.js）*/
+${require('../score/_quiet.js').js}
 function w3Pool(){var o=[],seen=[];function walk(x,d){if(d>4||x==null)return;if(typeof x==='string'){o.push(x);return}if(typeof x!=='object'||seen.indexOf(x)>=0)return;seen.push(x);if(Array.isArray(x))x.forEach(function(y){walk(y,d+1)});else for(var k in x)walk(x[k],d+1)}
  try{[XALL,XALL2,XALLF].forEach(function(A){walk(A,0)})}catch(e){}return o}
 function w3Make(box,o,q){if(!window.W3||o.no3)return null;return W3.make(box,{tap:function(w){sayList([['',w]])},zh:zhOf,gloss:function(s){return gloss(s).replace(' id="gls"','')},has:function(s){return !!aud(s,'')},
@@ -1589,13 +1592,15 @@ function crInit(){var m=/[?&]live=(\\d{4})/.exec(location.search);if(!m){crAuto(
   if(typeof SCON!=='undefined'&&SCON&&!SCID){scLogin(function(){SCH.close();scBar();crInit2()});return}crInit2()}
 function crInit2(){crWait('⏳ 等 老師 開始 課堂複習…');if(typeof LDB==='undefined'||!LDB.on()){crWait('📶 現場任務 還沒 開（老師 要 先 設定 Firebase）');return}LDB.poll('rooms/'+CR.room+'/cr',900,crOn)}
 function crBanks(set){GM.forEach(function(g){g.B=set==='g3m'||!CB[set]?g.B0:CB[set][g.id]})}
-function crOn(v){if(!CR)return;if(v&&v.on&&Date.now()-(+v.t||0)<4*36e5&&LVPAGE(v.set,CR.room,v.pk)!=='g3mid/index.html'){location.replace('../'+LVPAGE(v.set,CR.room,v.pk)+'?live='+CR.room);return}   /* 別的任務 ＝ 跳到那一頁（live/_xlive_rt.js LVPAGE）*/XLV.cfg(v);if(!v||!v.on){if(CR.cfg){crFlush();CR.cfg=null;R=null;stopSay();cancelAnimationFrame(TM.raf);$('#game').hidden=true;$('#endv').hidden=true;$('#fb').classList.remove('on');
+function crOn(v){if(!CR)return;if(v&&v.on&&Date.now()-(+v.t||0)<4*36e5&&LVPAGE(v.set,CR.room,v.pk)!=='g3mid/index.html'){location.replace('../'+LVPAGE(v.set,CR.room,v.pk)+'?live='+CR.room);return}   /* 別的任務 ＝ 跳到那一頁（live/_xlive_rt.js LVPAGE）*/XLV.cfg(v);if(!v||!v.on||v.t!==CR.t)QUIET.stop();if(!v||!v.on){if(CR.cfg){crFlush();CR.cfg=null;R=null;stopSay();cancelAnimationFrame(TM.raf);$('#game').hidden=true;$('#endv').hidden=true;$('#fb').classList.remove('on');
       crWait('✅ 老師 結束 了，謝謝！','<a class="crbk" href="../live/index.html">⬅ 回 現場任務</a>')}else crWait('⏳ 等 老師 開始 課堂複習…');return}
   if(v.t!==CR.t){if(CR.cfg)crFlush();CR.t=v.t;CR.cfg=v;CR.acc={};CR.n=0;CR.ok=0;CR.q=-9;CR.sc=0;crBanks(v.set);$('#lobby h1').textContent=crName();
-    if(v.m==='self'){crWait('');R=null;$('#qx').hidden=false;lobby();if(/^[xn]\\d+$/.test(v.set||''))XLV.intro(Math.round((+v.d||0)/60000),function(){})}else{$('#lobby').hidden=true;crWait('⏳ 等 老師 出 第 1 題…')}}
+    if(v.m==='self'){crWait('');R=null;$('#qx').hidden=false;lobby();if(/^[xn]\\d+$/.test(v.set||''))XLV.intro(Math.round((+v.d||0)/60000),function(){})}else{$('#lobby').hidden=true;crWait('⏳ 等 老師 出 第 1 題…');crQuiet(v)}}
   if(v.m==='sync'&&v.q!==CR.q){CR.q=v.q;if(v.q>=0&&v.deck&&v.deck[v.q])crQ(v.deck[v.q]);else if(v.q>=0)crWait('⏳ 等 老師…')}}
 /* 全班 同步：一題 ＝ 一次 小 回合（答完 不 自己 走，等 老師 按 下一題）*/
-function crQ(d){var i=-1;GM.forEach(function(g,j){if(g.id===d[0])i=j});if(i<0)return;var q=GM[i].B[d[1]];if(!q)return;crWait('');
+/* 老師 2026-12-29 訊息 143：全班同步、有聽力題 ➜ 第 1 題以前先演「全程安靜」；還沒按〔我會用心做到〕老師就出題 ➜ 按了馬上看到最新的那一題 */
+var CRQW=null;function crQuiet(v){CRQW=null;if((v.deck||[]).some(function(d){var g=GM.filter(function(x){return x.id===d[0]})[0];return !!g&&/^(🔊 *)?聽/.test(g.how||'')}))QUIET.play({who:[''],done:function(){var d=CRQW;CRQW=null;if(d)crQ(d)}})}
+function crQ(d){if(QUIET.on()){CRQW=d;return}var i=-1;GM.forEach(function(g,j){if(g.id===d[0])i=j});if(i<0)return;var q=GM[i].B[d[1]];if(!q)return;crWait('');
   if(R&&R.crs&&R.k<R.qs.length&&R.Q.length<=R.k)qRec(0,null);   /* 上一題 還沒 答 老師 就 換 ＝ 算 答錯（時間 到 沒有 選 ＝ 答錯，老師 第二十九次 ③ A）*/
   if(R&&R.crs)crKeep();
   QID++;stopSay();cancelAnimationFrame(TM.raf);$('#fb').classList.remove('on');document.body.classList.add('ing');G=GM[i];FHP=4;
@@ -1619,7 +1624,7 @@ function crProg(ok){if(!CR||!CR.cfg||CR.cfg.m!=='self'||typeof LDB==='undefined'
 function xAcc(){var Q=R&&R.Q||[];if(!Q.length)return 0;var k=0;Q.forEach(function(x){k+=x[0]?1:(+x[4]||0)});return Math.round(k/Q.length*1000)/10}
 function xPub(c){if(!CR||!CR.cfg||!SCID)return;c=c||(CR.pn||{})[SCID]||{n:0,ok:0};var o={n:c.n,ok:c.ok,g:G?G.id:'',s:R&&(R.x||R.lw)?xAcc():(c.n?Math.round(c.ok/c.n*1000)/10:0)};if(R&&R.lw)o.gp=R.score;if(R&&R.x&&!DUO){o.r=R.rn||1;var rh=rndRH();if(rh&&rh.length)o.rh=rh;o.okt=c.ok;(rh||[]).forEach(function(h){o.okt+=h.ok})}if(DUO)o.p=DUO.id[1-DUO.cur];XLV.prog(CR.room,CR.t,SCID,o)}
 /* 2026-10-30 第三十四次 第 10、12-(4) 點：老師 大螢幕 時間 到 ➜ 答了 幾題 就 送 幾題（沒 答 的 0 分；兩人 一台 兩個 人 都 送）*/
-window.xForce=function(){if(!R||!(R.x||R.lw)||R.crs||R.fz)return false;var sent=false;QID++;stopSay();try{decClose()}catch(e){}cancelAnimationFrame(TM.raf);TM.run=false;BUSY=true;$('#fb').classList.remove('on');
+window.xForce=function(){QUIET.stop();if(!R||!(R.x||R.lw)||R.crs||R.fz)return false;var sent=false;QID++;stopSay();try{decClose()}catch(e){}cancelAnimationFrame(TM.raf);TM.run=false;BUSY=true;$('#fb').classList.remove('on');
   var one=function(){R.fz=1;if(R.az&&R.Q.length)azPad();if(R.Q.length){var a=rec1();if(a)sent=true}xDel(R.x);xPub()};
   if(DUO){var D=DUO;[0,1].forEach(function(k){if(D.done[k])return;R=D.R[k];SCID=D.id[k];D.done[k]=1;one()});DUO=null;SCID=D.id[0];document.body.classList.remove('duoon')}else one();
   $('#game').hidden=true;return sent};
@@ -1906,6 +1911,9 @@ if(window.HOMELW){LWM='lwh';document.title='✍️ 字母 書寫';crAuto=functio
  var lobbyL=lobby;lobby=function(){lobbyL.apply(this,arguments);lwCover()};
  setTimeout(function(){if(typeof SCON!=='undefined'&&SCON&&!SCID)lwGo()},50)}
 if(!/[?&]live=/.test(location.search))lobby();   /* 第三十二次：一 打開 就 照 新 的 大廳（沒有 25／50 題） */
+(function(){var O={skip:function(){return typeof SCON!=='undefined'&&SCON&&!SCID&&!window.F2T||typeof XQUIET!=='undefined'&&XQUIET}},L=function(g){return !!g&&/^(🔊 *)?聽/.test(g.how||'')};
+ QUIET.wrap('startX',function(){return true},O);QUIET.wrap('startN',function(th){return (th||NTH)!=='e'},O);QUIET.wrap('startLW',function(m){var w=m&&LWP[m]?m:LWM;return w==='la'||w==='lf'},O);QUIET.wrap('start',function(i){return L(GM[i])},O);
+ QUIET.wrap('resumeX',function(){return true},{skip:function(){return O.skip()||QUIET.seen()}})})();
 crInit();
 
 `;

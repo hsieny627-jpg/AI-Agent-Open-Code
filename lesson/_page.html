@@ -243,7 +243,7 @@ body.crm #again,body.crm #toLobby{display:none!important}
 window.SPKMODE=window.SPKMODE||'';
 var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
 function lsg(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function show(id){if(id!=='ani'&&typeof qzFlush==='function')qzFlush(1);[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});document.body.classList.toggle('noscb',id!=='lobby'&&id!=='end');scrollTo(0,0)}
+function show(id){if(id!=='game')QUIET.stop();if(id!=='ani'&&typeof qzFlush==='function')qzFlush(1);[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});document.body.classList.toggle('noscb',id!=='lobby'&&id!=='end');scrollTo(0,0)}
 /* ── 聲音：預先 做好 的 語音檔（L3AUD，HiFi-Captain）；每 一次 都 有 安全 計時（iPad 擋 聲音 也 不會 卡住）── */
 var AU=new Audio(),RATE=1,SID=0;function akey(s){return String(s).replace(/[’]/g,"'").replace(/[{}=＝≠➜→⇒…＿_　]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
 function say(t,v,done,onT){var my=++SID,k=(v==='m'?'m:':'')+akey(t),m=(window.L3AUD||{})[k]||(window.L3AUD||{})[akey(t)],fin=false,end=function(){if(fin||my!==SID)return;fin=true;clearTimeout(g);done&&done()};
@@ -483,7 +483,7 @@ function pick(){var seen=lsg(SEENK)||{},Q=[];Object.keys(QUOTA).forEach(function
   lss(SEENK,seen);var o=shuf(Q);if(CFG.inOrder)return Q;/* 2026-12-07 第七十八次：g3l3 照 學習 順序 出題（同 一 型 裡 隨機）*//* 同一型 不 連 三題 */for(var t=0;t<30;t++){var bad=false;for(var i=2;i<o.length;i++)if(o[i][0]===o[i-1][0]&&o[i][0]===o[i-2][0]){var j=Math.floor(Math.random()*o.length),x=o[i];o[i]=o[j];o[j]=x;bad=true}if(!bad)break}return o}
 function resumeBtn(){RWHO=whoK();var r=runGet(),b=$('#goR');if(r){b.hidden=false;b.innerHTML='▶ 繼續 上次 的 闖關<small>從 第 '+(r.k+2)+' 題 開始（已經 答對 '+r.ok+' 題）</small>'}else b.hidden=true}
 resumeBtn();
-$('#goR').onclick=function(){var r=runGet();if(!r){resumeBtn();return}G=r;RUNK=runK();if(r.ta!=null)r.t0=Date.now()-r.ta;r.tq0=0;show('game');trailDraw();next()};
+$('#goR').onclick=function(){var r=runGet();if(!r){resumeBtn();return}G=r;RUNK=runK();if(r.ta!=null)r.t0=Date.now()-r.ta;r.tq0=0;show('game');trailDraw();if(QTG)next();else quietG(next)};
 window.L34RUN=function(){var r=runGet();return r?r.k+2:0};/* 接著從第幾題（0 ＝ 沒有做到一半的）*/
 setInterval(function(){var l=$('#lobby');if(whoK()!==RWHO&&l&&l.classList.contains('on'))resumeBtn()},700);/* 登入、換人 ＝ 重看一次是不是他的 */
 function trailDraw(){$('#trail').innerHTML=G.Q.map(function(_,i){return '<i class="'+(G.res&&G.res[i]===1?'got':G.res&&G.res[i]===0?'bad':'')+'">'+CFG.trail[i%CFG.trail.length]+'</i>'}).join('');$('#gsc').textContent=G.sc}
@@ -494,7 +494,11 @@ function newG(lv){RUNK=runK();var t=rndT(lv),id=typeof SCID!=='undefined'&&SCID?
   if(rn>1){var TY=Object.keys(QUOTA),seen=lsg(SEENK)||{},P=TY.map(function(k){return QB[k].map(function(_,i){return i})}),W=(R.w||[]).map(function(w){return [TY.indexOf(w[0]),w[1]]}).filter(function(w){return w[0]>=0}),cap=TY.map(function(k){return QUOTA[k]});
     Q=RND.pick(P,W,function(l,k){return seen[TY[l]+':'+k]},cap).map(function(x){seen[TY[x[0]]+':'+x[1]]=1;return [TY[x[0]],x[1],x[2]]});lss(SEENK,seen)}else Q=pick();
   return {who:whoK(),Q:Q,k:-1,sc:0,st:0,wrong:[],ok:0,res:[],rec:[],t0:Date.now(),live:lv?1:0,rn:rn,rt:t,rh:R.h||[],pv:R.h&&R.h.length?R.h[R.h.length-1].s:null}}
-function goG(){show('game');trailDraw();if(G.rn>1){var nr=G.Q.filter(function(x){return x[2]}).length;var me=G;RND.ban(G.rn,nr,function(){if(G===me)next()})}else next()}
+/* 老師 2026-12-29 訊息 143 第 2 點（🔒 永久）：這一回有聽力題、口說題 ➜ 開始以前先演「全程安靜」秒懂動畫，學生自己按〔我會用心做到〕才開始（score/_quiet.js）*/
+var QTG=null;function quietG(cb){var L=G.Q.map(function(x){return (QB[x[0]]||[])[x[1]]||{}}),sp=window.SPKMODE!=='a'&&L.some(function(q){return q.spk}),ls=L.some(function(q){return q.lis||q.lisu});
+  if(!sp&&!ls||window.__L34FAST&&!window.__QTSHOW){cb();return}var me=G,tw=G.two&&G.two.length===2&&!G.live;QTG=me;QUIET.play({who:tw?G.two.map(function(x){return (+String(x).slice(3))+' 號'}):[''],turn:tw,kind:sp?(ls?'both':'rec'):'lis',tap:function(){try{if(AU.paused){AU.muted=true;var p=AU.play();if(p&&p.catch)p.catch(function(){});AU.pause();AU.muted=false}}catch(e){}},done:function(){if(G===me)cb()}})}
+function goG(){show('game');trailDraw();quietG(goG2)}
+function goG2(){if(G.rn>1){var nr=G.Q.filter(function(x){return x[2]}).length;var me=G;RND.ban(G.rn,nr,function(){if(G===me)next()})}else next()}
 function startGame(){hush();if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();startGame()});return}G=newG(!!(LP&&LP.t));goG()}
 $('#goG').onclick=startGame;
 function optsHTML(q){var ord=shuf(q.o.map(function(o,i){return i}));return '<div class="opts'+(q.o3?' o3':'')+'">'+ord.map(function(i){var o=q.o[i];var sv=q.pics&&ART[o];return '<button data-i="'+i+'" class="'+(sv?'pic':q.pics?'emo':'')+'">'+(sv?'<svg class="scv" viewBox="0 0 200 130">'+ART[o]+'</svg>':esc(o))+'</button>'}).join('')+'</div>'}
