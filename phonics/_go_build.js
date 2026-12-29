@@ -51,6 +51,6 @@ const CL = require('../score/_client.js'), RD = require('../score/_round.js'), L
 const v = cr.createHash('sha1').update(rd('go.js')).update(rd('_map_v8s.js')).update(rd('go.src.html')).update(DATA).digest('hex').slice(0, 8);
 let h = rd('go.src.html'); const put = (k, s) => { if (h.indexOf(k) < 0) throw new Error('go.src.html 少了 ' + k); h = h.replace(k, () => s); };
 put('/*WPCSS*/', P.CSS); put('<!--WP-->', P.HTML); put('/*DATA*/', DATA); put('/*STAGE*/', rd('_map_v8s.js'));
-put('<!--SCORE-->', '<style>' + RD.css + L3.css + '</style><script>' + RD.js + L3.js + '</script>' + CL.home(0, '../', 'school') + '<script src="../live/fb.js"></script><script>' + rd('..', 'live', '_db.js') + '</script><script>' + rd('..', 'live', '_xlive_rt.js') + '</script><script>' + rd('..', 'live', '_lb.js') + '</script>');
+put('<!--SCORE-->', '<style>' + RD.css + L3.css + '</style><script>' + RD.js + L3.js + require('../score/_quiet.js').js + '</script>' + CL.home(0, '../', 'school') + '<script src="../live/fb.js"></script><script>' + rd('..', 'live', '_db.js') + '</script><script>' + rd('..', 'live', '_xlive_rt.js') + '</script><script>' + rd('..', 'live', '_lb.js') + '</script>');
 fs.writeFileSync(D('go.html'), '<!-- 由 phonics/_go_build.js 產生：改 go.src.html、go.js -->\n' + h.replace(/\?v=V/g, '?v=' + v));
 console.log('✅ go.html ' + v + '｜字 ' + Object.keys(W).length + '、選項字 ' + Object.keys(X).length + '、' + Math.round(h.length / 1024) + ' KB' + (P.miss.length ? '｜秒懂頁沒有 ' + P.miss : ''));
