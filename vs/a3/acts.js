@@ -40,7 +40,7 @@
     /* 賽車：第幾名 */ '.a3rn{position:absolute;left:10px;top:calc(var(--h1)*1.14);font-size:calc(var(--h1)*.40);line-height:1;font-weight:900;color:#dfe6ff;text-shadow:0 2px 4px #000,0 0 10px #000}.a3rn.r{left:auto;right:10px}.a3rn b{display:inline-block;font-size:1.75em;vertical-align:-.12em;padding:0 .04em}.a3rn.one{color:#FFE13A}',
     /* 排好一句的整句中文：下面有深色底，在每一種場地上都看得清楚 */
     '.a3.ac .a3dn span{background:rgba(9,8,36,.86);border-radius:.4em;padding:.18em .6em}.a3.ac .a3hn{text-shadow:0 0 6px #000}'].join('');
-  function skin(g, a) { if (g.aK) return; g.aK = 1; var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); var b = el('a3bg'); g.cB.insertBefore(b, g.cB.firstChild); if (a.bg) b.style.backgroundImage = 'url(' + E3.url('o/act/' + a.bg) + ')'; g.R.classList.add('ac', 'ac-' + g.mode.act); (a.pre || []).forEach(im); }
+  function skin(g, a) { if (g.aK) return; g.aK = 1; var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); var b = el('a3bg'); g.cB.insertBefore(b, g.cB.firstChild); if (a.bg) b.style.backgroundImage = 'url(' + E3.url('o/act/' + a.bg) + ')'; g.R.classList.add('ac', 'ac-' + (a.css || g.mode.act)); (a.pre || []).forEach(im); }
   /* ===== 作答區的畫布（兩邊共用一張）===== */
   function fit(g) { var c = g.aC, d = Math.min(window.devicePixelRatio || 1, 1.6), w = g.cFW, h = g.cFH - g.cSH; if (!c) { c = g.aC = document.createElement('canvas'); c.style.cssText = 'position:absolute;left:0;pointer-events:none'; g.R.insertBefore(c, act(g).under ? g.yT : g.yF); (g.cDn || []).forEach(function (d) { d.style.pointerEvents = 'none'; g.R.insertBefore(d, g.yF); }); /* 「✔ 中文」「往下拉，發大招！」放在特效上面：碎石頭、光、圓盤都不可以蓋到字 */ g.aX = c.getContext('2d'); g.aP = []; } if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.width = w + 'px'; c.style.height = h + 'px'; } c.style.top = g.cSH + 'px'; g.aD = d; }
   G.areaC = function () { O.areaC.call(this); var a = act(this); if (a) { skin(this, a); fit(this); } };
@@ -74,7 +74,7 @@
   A3.ACTPICK = pick; /* 檢查用 */
   /* ===== 接上手指 ===== */
   G.cutin = function (s, S) { O.cutin.call(this, s, S); if (act(this) && S.re && s.rI !== s.si && s.wi >= S.n) { s.lrn = (s.lrn || 0) + 1; this.cDn[s.k].innerHTML = '<span><b class="lrn">✨ 學會了！</b><br>' + S.z + '</span>'; } };
-  G.words = function (s) { O.words.call(this, s); var a = act(this); if (a && !s.tut && this.sen(s).re) this.tip(s, '🔁 剛剛錯的，再挑戰一次'); if (a) { s.T = null; s.aH = null; s.aI = 0; s.A = s.A || {}; a.start(this, s, s.A); } };
+  G.words = function (s) { O.words.call(this, s); var a = act(this); if (a && !s.tut && this.sen(s).re) this.tip(s, '🔁 剛剛錯的，再挑戰一次'); if (a) { if (!a.keep) s.T = null; s.aH = null; s.aI = 0; s.A = s.A || {}; a.start(this, s, s.A); } };
   G.lay = function (s) { var g = this, a = act(g), y; if (!a) return O.lay.call(g, s); s.A = s.A || {}; if (a.lay) return a.lay(g, s); y = g.y1; g.y1 = y - (a.foot ? a.foot(g, s) : 0); g.aG = a.gap || 1; g.aR = a.row || 0; O.lay.call(g, s); g.aG = g.aR = 0; g.y1 = y; };
   G.dn = function (s, x, y, id) { var g = this, a = act(g), o = s.T; if (!a) return O.dn.call(g, s, x, y); if (!live(g) || !g.need(s)) return; /* 手掌靠在平板上不算：已經有一隻手指在動，就不理第二隻 */ if (o && o.on && o.id !== id && g.t - o.m < .45) return; s.aH = null; s.aI = 0; s.T = { on: 1, id: id, x: x, y: y, px: x, py: y, x0: x, y0: y, t: g.t, m: g.t, L: 0, V: [[g.t, x, y]] }; a.dn(g, s, s.T, s.A); };
   G.mv = function (s, x, y, id) { var g = this, a = act(g), t = s.T, d; if (!a) return O.mv.call(g, s, x, y); if (!t || !t.on || t.id !== id) return; d = hyp(x - t.x, y - t.y); if (d < .5) return; t.px = t.x; t.py = t.y; t.x = x; t.y = y; t.L += d; t.m = g.t; s.aI = 0; t.V.push([g.t, x, y]); while (t.V.length > 2 && g.t - t.V[0][0] > .1) t.V.shift(); if (a.mv && live(g) && g.need(s)) a.mv(g, s, t, s.A); };
@@ -293,6 +293,29 @@
       var X = x0 + w * (A.x + .5), R = clamp(Math.min(w * .30, (y1 - y0) * .33), 25, 62), Yw = y1 - 10 - R * 1.32; this.wheel(c, s, X, Yw, R, clamp((A.to - A.x) * 1.9 + A.v * .07, -1.4, 1.4), lv, A.on ? A.ch : 0); if (A.lu && (k = (g.t - A.lu) / .3) < 1) ring(c, X, Yw, R * (1.24 + .7 * k), LC[lv], 8 * (1 - k) + 1, 1 - k);
       if (!A.on && !A.go) { [-1, 1].forEach(function (d) { var x = X + d * (R + 15 + Math.sin(g.t * 3) * 4); if (x < x0 + 12 || x > x0 + g.hw - 12) return; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 7; c.beginPath(); c.moveTo(x, Yw - 13); c.lineTo(x + d * 13, Yw); c.lineTo(x, Yw + 13); c.stroke(); }); }
       if (A.ck && (k = (g.t - A.ck[2]) / .5) < 1) cross(c, A.ck[0], A.ck[1], k); } };
+
+  /* ══ 🏎 真的在開（老師 2026-12-29 訊息 159「讓學生真的有駕駛賽車加速和轉彎[衝去 選答案]的遊戲快感」）：
+     車子一直往前衝；手指在哪裡，車就開到哪裡；按住 ＝ 加速，放開 ＝ 慢下來看清楚；三個答案 ＝ 前面三個光門，車子衝過去 ＝ 選。
+     這一組還沒碰過 ➜ 光門在前面等，不會自己算錯；點一下路牌 ＝ 自己開過去。DV ＝ 每一級速度，開到光門要幾秒 ══ */
+  var DV = [2.5, 2, 1.65, 1.4], k0; ACT.drive = {}; for (k0 in ACT.steer) ACT.drive[k0] = ACT.steer[k0];
+  (function (D) {
+    D.css = 'steer'; D.keep = 1; D.dur = 1.6; D.how = '<u>按住</u>加速，<u>左右滑</u>轉彎，<u>衝過</u>對的光門！'; D.card = '按住加速，左右滑轉彎，衝過對的光門';
+    D.start = function (g, s, A) { if (A.x === undefined) { A.x = A.to = 1; A.v = A.sp = A.ch = 0; } A.go = A.auto = 0; A.dz = 1; three(g, s); };
+    D.dn = function (g, s, t, A) { A.on = A.tch = 1; A.auto = 0; A.to = this.lane(g, s, t.x); };
+    D.mv = function (g, s, t, A) { A.on = A.tch = 1; A.to = this.lane(g, s, t.x); };
+    D.up = function (g, s, t, A) { A.on = 0; var q = tapQ(s, t); if (q) { A.to = q.ln; A.tch = A.auto = 1; } else if (s.bot || s.tut) A.auto = 1; };
+    D.wait = function (g, s, A) { return A.go || A.on || A.auto || A.nx || g.t - (A.t0 || 0) < .35; };
+    D.path = function (g, s, q) { var y = g.y1 - clamp((g.y1 - s.cy0) * .22, 34, 80), x = X0(g, s) + g.hw / this.lanes * (clamp(s.A.x, 0, 2) + .5), X = X0(g, s) + g.hw / this.lanes * (q.ln + .5); return [[x, y, 0], [x, y, 1], [x, y, 1], [lerp(x, X, .6), y, 1], [X, y, 1], [X, y, 1], [X, y, 1], [X, y, 0]]; };
+    D.tick = function (g, s, dt, A, c) {
+      var nd = g.need(s), v = A.x, sl = A.sl ? clamp((g.t - A.sl) / .8, 0, 1) : 1, run, lv, to, q, l, a, b, e; if (A.on && !(s.T && s.T.on)) A.on = 0;
+      if (A.t0 !== A.tz) { A.tz = A.t0; A.dz = 1; A.tch = A.on ? 1 : 0; A.auto = 0; } run = A.on || A.auto ? 1 : 0;
+      A.ch = run ? Math.min(2.6, (A.ch || 0) + dt) : Math.max(0, (A.ch || 0) - dt * 2.5); lv = LV.filter(function (z) { return A.ch >= z; }).length; if (lv > (A.lv || 0)) A.lu = g.t; A.lv = lv;
+      A.sp = lerp(A.sp || 0, (run ? 1 / DV[lv] : .13) * (.2 + .8 * sl), Math.min(1, dt * 5));
+      /* 車子有重量，慢慢靠過去；快到光門 ➜ 自動對準那一條車道 */ to = A.dz < .25 ? lerp(A.to, Math.round(A.to), .85) : A.to; A.x += (to - A.x) * Math.min(1, dt * 11); A.v = lerp(A.v || 0, (A.x - v) / Math.max(dt, .001), .5);
+      if (nd && !A.go && !A.nx) { A.dz -= A.sp * dt; if (!A.tch && A.dz < .34) A.dz = .34; if (A.dz <= 0) { A.dz = 0; l = Math.round(A.x); q = T(s).filter(function (z) { return z.ln === l; })[0]; if (q) { A.go = 1; A.gq = q; A.gl = lv; A.auto = 0; A.ok = q.t === nd.t; this.dash(g, s, A); if (!A.ok) { A.sl = g.t; A.ch = 0; } } } } else if (A.go && !A.ok) A.dz = Math.min(.85, A.dz + dt * 2.4);   /* 撞錯 ➜ 彈回來，重新衝一次 */
+      a = A.on; b = A.ch; e = A.v; A.on = run; A.v = e * 2; A.rd = (A.rd || 0) + dt * (.3 + A.sp * 3.4); ACT.steer.tick.call(this, g, s, 0, A, c); A.on = a; A.ch = b; A.v = e;
+      /* 光門還有多遠：選到的路牌下面那一條，滿了 ＝ 衝過去 */ if (nd && !A.go && !A.nx) { l = Math.round(A.x); q = T(s).filter(function (z) { return z.ln === l; })[0]; if (q) { c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(q.x - q.w / 2, q.yy + q.h / 2 + 2, q.w, 8); c.fillStyle = lv ? LC[lv] : '#ffffff'; c.fillRect(q.x - q.w / 2, q.yy + q.h / 2 + 2, q.w * (1 - A.dz), 8); } } };
+  })(ACT.drive);
 
   /* 做一張字牌（跟 calm.js 一樣的樣子）*/
   G.mkC = function (s, o) { var g = this, p = /^[.?!,]$/.test(o.t), d = el('a3q en' + (s.k ? ' r' : ''), g.yT, '<span' + (p ? ' style="font-size:1.35em"' : '') + '>' + o.t.replace('’', '<u>’</u>') + '</span>'), q = { s: s, t: o.t, i: o.i, el: d, y: d, p: p, w: 0, h: 0, pd: 0, x: 0, yy: 0, k: 1, t0: g.t }; s.tiles.push(q); return q; };
