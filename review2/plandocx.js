@@ -2,7 +2,7 @@
  *   PD.gif(寬, 高, [{d:RGBA, ms}])        ➜ 會動的圖（第一格 ＝ 完整的圖，印出來、轉 PDF 都看得到）
  *   PD.make(內容)                         ➜ 新的 Word 檔（Blob）
  *   PD.into(教案檔 ArrayBuffer, 內容)     ➜ 放進老師的教案：放在「附件3」前面；放過 ＝ 換成新的（書籤 PLANA～PLANZ）
- *   內容 ＝ [{t:'h1'|'h2'|'p'|'q', s:'文字'} | {t:'img', b:Uint8Array, e:'gif'|'png', w:公分, h:公分, alt, cap} | {t:'row', rows:[{no, img, w, h, L:[文字…]}]} | {t:'br'}] */
+ *   內容 ＝ [{t:'h1'|'h2'|'p'|'q', s:'文字'} | {t:'a', s:'文字', u:'網址'} | {t:'img', b:Uint8Array, e:'gif'|'png', w:公分, h:公分, alt, cap} | {t:'row', rows:[{no, img, w, h, L:[文字…]}]} | {t:'br'}] */
 window.PD = (function () {
   var enc = new TextEncoder(), dec = new TextDecoder();
   /* ── 會動的圖（GIF89a）── */
@@ -35,6 +35,7 @@ window.PD = (function () {
       else if (o.t === 'h2') x += para(run(o.s, 13, 1, '1F3A8A'), { b: 160, a: 40, keep: 1 });
       else if (o.t === 'p') x += para(run(o.s, 12), { a: 50 });
       else if (o.t === 'q') x += para(run(o.s, 12), { a: 30, ind: 360 });
+      else if (o.t === 'a') { var ua = String(o.u).split('#'); x += para('<w:fldSimple w:instr=" HYPERLINK &quot;' + X(ua[0]) + '&quot;' + (ua[1] ? ' \\l &quot;' + X(ua[1]) + '&quot;' : '') + ' ">' + run(o.s, 12, 0, '0563C1').replace('</w:rPr>', '<w:u w:val="single"/></w:rPr>') + '</w:fldSimple>', { a: 50 }); } /* 可以按的字（長網址不寫出來）*/
       else if (o.t === 'img') { x += para(pic(add(o.b, o.e), id++, o.w, o.h, o.alt), { c: 1, a: 20, l: 240, keep: 1 }); if (o.cap) x += para(run(o.cap, 11, 0, '444444'), { a: 100, l: 250 }); }
       else if (o.t === 'row') { x += '<w:tbl><w:tblPr><w:tblW w:w="9640" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (s) { return '<w:' + s + ' w:val="single" w:sz="4" w:space="0" w:color="8A93B5"/>'; }).join('') + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="5500"/><w:gridCol w:w="4140"/></w:tblGrid>' + o.rows.map(function (r) { return '<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="5500" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>' + para(pic(add(r.img, r.e || 'gif'), id++, r.w, r.h, '學生 ' + r.no + '：' + r.L.join('；')), { a: 0, l: 240 }) + '</w:tc><w:tc><w:tcPr><w:tcW w:w="4140" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>' + para(run('學生 ' + r.no, 13, 1), { a: 20, l: 260 }) + r.L.map(function (s) { return para(run(s, 11), { a: 10, l: 250 }); }).join('') + '</w:tc></w:tr>'; }).join('') + '</w:tbl>' + para('', { a: 0, l: 120 }); } }); return { x: x, M: M }; }
   var RT = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
