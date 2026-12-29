@@ -9,7 +9,7 @@ const TAG = '<style id="r2andika">@font-face{font-family:Andika;src:url(%F%/andi
  * R2HIDE = 1 ＝ 學生 打開 任何 Review 2 頁 只 看到「🔒 老師 還沒 開放」；
  * 老師 專用（teacher.html、result.html、qr.html）不 鎖；在 這台 電腦 登入 過 老師看板（localStorage t25ok，30 天）也 打得開。
  * 要 重新 開放：R2HIDE 改 0，再 跑 node review2/_andika.js（或 任何 review2 build）。 */
-const R2HIDE = 1, NOLOCK = /^(teacher|result|qr|retro|mysay|saysee|plansee|planshow)\.html$/;   /* mysay（學生自己打號碼，開關 ＝ 老師專區⑤）、saysee（只有老師看板登入過的電腦）自己擋 */
+const R2HIDE = 1, NOLOCK = /^(teacher|result|qr|retro|mysay|saysee|plansee|planshow|demo)\.html$/;   /* mysay（學生自己打號碼，開關 ＝ 老師專區⑤）、saysee（只有老師看板登入過的電腦）自己擋 */
 /* 2026-12-13 第一百一十六次（老師 Q3 甲、Q4 甲）：Review 2 **一班 一班 開放**（老師 在 review2/teacher.html〔🔓 每 一班 開放〕設定，存 Firebase rooms/9000/r2open）：
  *   沒 設 ＝ 🔒 跟 以前 一樣 鎖著；'pp' ＝ 🧪 前測 ➜ 上課 ➜ 後測（406：真正 的 起點；這 一班 前後測、問卷 打開 ＝ window.R2MODE 'pp' ➜ _toff.js R2TOFF 0）；
  *   'rt' ＝ 🔁 作品 開放＋回溯 問卷（410／409／402：已經 練過，不 補 前測；比 第一次 vs 最近 一次）。
@@ -35,7 +35,9 @@ function lockFn(DB) {
 const LOCK = '<script id="r2hide">(' + lockFn.toString() + ')(' + JSON.stringify(DB) + ');</script>';
 /* 2026-12-28（老師訊息 128）：🎯 學習計畫單的帶路（_plan128.js）＝ 登入後第一步，放在會做任務的 5 頁 */
 const PLAN = require('./_plan128.js')(DB), PLANP = /^(index|how|story|secret|test)\.html$/;
-function fix(file, fontDir) { let s = fs.readFileSync(file, 'utf8'); s = s.replace(/<style id="r2andika">[\s\S]*?<\/style>/, '').replace(/<script id="r2hide">[\s\S]*?<\/script>/, '').replace(/<script id="r2plg">[\s\S]*?<\/script>/, '');
+/* 2026-12-30（老師訊息 126 第 3 點）：🧭 評審體驗頁 demo.html 把這一頁放在框裡 ➜ 最先叫外面的 R2DEMO.install()（資料全部留在評審的瀏覽器裡、不連真的雲端）；平常打開（沒有框）＝ 什麼都不做 */
+const DEMO = '<script id="r2demo">try{if(window.parent!==window&&window.parent.R2DEMO)window.parent.R2DEMO.install(window)}catch(e){}</script>';
+function fix(file, fontDir) { let s = fs.readFileSync(file, 'utf8'); s = s.replace(/<script id="r2demo">[\s\S]*?<\/script>/, ''); if (path.basename(file) !== 'demo.html') s = s.replace(/<head>/i, m => m + DEMO); s = s.replace(/<style id="r2andika">[\s\S]*?<\/style>/, '').replace(/<script id="r2hide">[\s\S]*?<\/script>/, '').replace(/<script id="r2plg">[\s\S]*?<\/script>/, '');
   const t = TAG.replace(/%F%/g, fontDir) + (R2HIDE && !NOLOCK.test(path.basename(file)) ? LOCK : '') + (PLANP.test(path.basename(file)) && !/cards/.test(path.dirname(file)) ? PLAN : ''); if (!/<\/head>/i.test(s)) return 0; s = s.replace(/<\/head>/i, t + '</head>'); fs.writeFileSync(file, s); return 1; }
 function run() { let n = 0; const D = __dirname;
   fs.readdirSync(D).filter(f => /\.html$/.test(f)).forEach(f => { n += fix(path.join(D, f), '../words/fonts'); });

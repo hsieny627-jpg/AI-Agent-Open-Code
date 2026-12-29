@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>評審體驗頁・看得見的聲音：About My Pet</title><meta name="robots" content="noindex">
+<!-- 🧭 評審不用登入就能體驗（老師 2026-12-28 訊息 126 第 3 點）。核心 ＝ demo.js（資料全部留在評審的瀏覽器裡）；規格 review2/CLAUDE.md；量測 review2/_verify_demo.js -->
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#0E1230;color:#F4F6FF;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#hub{min-height:100%;padding:26px 34px 40px;background:radial-gradient(900px 480px at 78% -6%,#2C3A86 0,rgba(44,58,134,0) 70%),#0E1230}
+.wrp{max-width:1360px;margin:0 auto}
+.hd{display:flex;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}.hd h1{margin:0;font-size:44px;line-height:1.15;font-weight:900}.hd h1 small{display:block;font-size:21px;font-weight:700;color:#AEB9F0;margin-bottom:4px}
+.ok3{margin-left:auto;display:flex;flex-wrap:wrap}.ok3 span{font-size:20px;font-weight:800;color:#9BF0C0;margin:6px 0 0 22px;white-space:nowrap}
+h2{font-size:28px;font-weight:900;margin:22px 0 10px}h2 small{font-size:19px;color:#AEB9F0;font-weight:700;margin-left:10px}
+.q4{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:18px}
+.k{position:relative;display:block;width:100%;padding:0;border:2px solid #37427F;border-radius:20px;background:#182052;text-align:left;overflow:hidden;transition:transform .16s,border-color .16s}
+.k:hover,.k:focus-visible{transform:translateY(-4px);border-color:#FFD257;outline:0}
+.k img{display:block;width:100%;height:auto}.k b{display:block;font-size:25px;font-weight:900;line-height:1.25;padding:12px 16px 2px}.k p{margin:0;padding:0 16px 14px;font-size:18px;line-height:1.45;color:#C7D0FA}
+.k b i{display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#FFD257;color:#2A1D00;text-align:center;font-size:22px;font-style:normal;margin-right:10px}
+.k .sm,.r .sm{display:inline-block;background:#8A4B00;color:#FFF3D6;border-radius:8px;font-style:normal;font-weight:800;line-height:1.35}.k .sm{position:absolute;right:10px;top:10px;font-size:17px;padding:3px 10px}.r .sm{font-size:15px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+.k.sn.dn b:after,.r.dn .t:after{content:"✔";color:#6BE6A0;margin-left:8px}
+.go{display:inline-flex;align-items:center;min-height:60px;padding:6px 30px;border:0;border-radius:999px;background:linear-gradient(#FFE08A,#F6B92C);color:#2A1D00;font-size:25px;font-weight:900}
+.ls{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:18px}.ls h3{font-size:21px;font-weight:900;margin:0 0 8px;color:#FFD257}.ls h3 small{display:block;color:#AEB9F0;font-size:17px;font-weight:700}
+.r{display:flex;align-items:center;width:100%;min-height:62px;margin:0 0 9px;padding:7px 14px 7px 8px;border:2px solid #37427F;border-radius:16px;background:#182052;text-align:left}.r:hover,.r:focus-visible{border-color:#FFD257;outline:0}
+.r img{flex:0 0 auto;width:78px;height:49px;object-fit:cover;border-radius:9px;margin-right:12px}.r .t{font-size:20px;font-weight:800;line-height:1.3}
+.ft{margin-top:24px;font-size:17px;line-height:1.7;color:#AEB9F0}
+#play{display:none;position:fixed;left:0;top:0;right:0;bottom:0;flex-direction:column;background:#0B0F28}body.on #play{display:flex}body.on{overflow:hidden}
+#bar{flex:0 0 auto;display:flex;align-items:center;min-height:58px;padding:6px 14px;background:#1B2357;border-bottom:3px solid #FFD257}
+#bar button{flex:0 0 auto;min-height:44px;padding:4px 18px;border-radius:12px;border:2px solid #5564B4;background:#263075;font-size:19px;font-weight:800;margin-right:10px;white-space:nowrap}#bar button.nx{background:#FFD257;border-color:#FFD257;color:#2A1D00;margin:0 0 0 10px}
+#bar .w{flex:1 1 auto;min-width:0;line-height:1.3;padding:0 6px}#bar .w b{font-size:21px;font-weight:900;color:#FFD257;margin-right:12px;white-space:nowrap}#bar .w span{font-size:19px;font-weight:700}
+#fr{flex:1 1 auto;width:100%;border:0;background:#0B0F28}
+@media (min-width:1700px) and (min-height:860px){.wrp{max-width:1700px}#hub{padding:34px 40px 46px}.hd h1{font-size:58px}.hd h1 small{font-size:27px}.ok3 span{font-size:26px}h2{font-size:36px;margin:28px 0 14px}h2 small{font-size:24px}.k b{font-size:32px}.k b i{width:46px;height:46px;line-height:46px;font-size:28px}.k p{font-size:23px}.ls h3{font-size:27px}.r{min-height:80px}.r img{width:100px;height:63px}.r .t{font-size:26px}.go{min-height:76px;font-size:32px}.ft{font-size:21px}#bar{min-height:74px}#bar button{min-height:54px;font-size:25px}#bar .w b{font-size:29px}#bar .w span{font-size:25px}}
+@media (max-width:1100px){.q4,.ls{grid-template-columns:repeat(2,1fr)}.ok3{margin-left:0}.ok3 span{margin:6px 22px 0 0}}
+@media (orientation:landscape) and (max-height:700px){#hub{padding:14px 26px 26px}.hd{margin-bottom:8px}.hd h1{font-size:34px}.hd h1 small{font-size:18px;margin:0}h2{margin:14px 0 8px;font-size:25px}.q4,.ls{grid-template-columns:repeat(4,1fr);grid-gap:14px}.k b{font-size:22px;padding:8px 14px 0}.k p{font-size:17px;padding:0 14px 10px;line-height:1.4}#bar{min-height:48px;padding:3px 10px}#bar button{min-height:38px;font-size:17px;padding:2px 14px}#bar .w b{font-size:19px}#bar .w span{font-size:17px}}
+@media (orientation:portrait){#bar{flex-wrap:wrap}#bar .w{order:9;flex-basis:100%;padding:4px 2px 2px}#bar .nx{margin-left:auto}}
+</style><style id="r2andika">@font-face{font-family:Andika;src:url(../words/fonts/andika-400.woff2) format("woff2");font-weight:400}@font-face{font-family:Andika;src:url(../words/fonts/andika-700.woff2) format("woff2");font-weight:700 900}html body,html body *{font-family:Andika,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif!important}[data-rpg],.scH,.shgo{display:none!important}</style></head><body>
+<div id="hub"><div class="wrp">
+<div class="hd"><h1><small>四年級英語・Review 2</small>看得見的聲音：About My Pet</h1><div class="ok3"><span>✔ 不用登入</span><span>✔ 沒有麥克風，就用示範錄音</span><span>✔ 網站不會存下您按的、說的</span></div></div>
+<h2>3 分鐘看重點<small>點一張圖就開始</small></h2><div class="q4" id="q4"></div>
+<h2>照上課順序，當一次四年級學生<small>每一步都是學生用的網頁</small></h2><div class="ls" id="ls"></div>
+<div style="margin-top:16px"><button class="go" data-k="map">🗺 從任務地圖開始，自己一步一步走 ▶</button></div>
+<div class="ft">這一頁給評審體驗用。示範學生、分數、同學的作品和回饋都是編的，不是真的學生。寵物照片來源：Pexels。</div>
+</div></div>
+<div id="play"><div id="bar"><button id="bk">⬅ 回體驗首頁</button><div class="w"><b id="bt"></b><span id="bs"></span></div><button id="mc"></button><button id="rs">🔄 重來</button><button class="nx" id="nx">下一個 ▶</button></div><iframe id="fr" title="Review 2" allow="microphone; autoplay"></iframe></div>
+<script src="demo.js"></script>
+<script>
+var D=window.R2DEMO,ID=D.id,NOW=Date.now(),DAY=864e5;
+/* ── 示範資料（全部是編的）── */
+var CH={pet:'dog',sx:'g',nm:'Mia',pnm:'Lucky',col:'white',lk:'balls',cn:'run'},MY=['About My Dog','My name is Mia.','I have a dog.','Her name is Lucky.','She’s white.','She likes balls.','She can run.'];
+function base(){var c={};c[ID]={};return{rooms:{9000:{r2open:{402:'pp'},r2mode:{402:'1'},r2adv:{402:'q'},r2fb:{402:1},r2re:{402:'0'}},9402:{}}}}
+function ls0(){var o={score_id_g4:JSON.stringify(ID),r2open:'{"402":"pp"}',r2tm:'{"402":"1"}',r2ad:'{"402":"q"}',r2re:'{"402":"0"}',r2how_seen:'1'};o['r2hw1:'+ID]='1';o['r2hw2:'+ID]='1';o['r2pwr:'+ID]='1';return o}
+function me(t,k,v){t.rooms[9402][k]=t.rooms[9402][k]||{};t.rooms[9402][k][ID]=v}
+function test(tot,a,t){return{v:20,w:80,ans:a,A:Math.round(tot*.27),B:Math.round(tot*.27),C:Math.round(tot*.23),D:Math.round(tot*.23),tot:tot,sec:380,t:t}}
+/* 做到哪裡：pre 前測做完、st 短文寫完、rc 背過、x25 闖關過、q 後測做完 */
+function upto(L){var t=base(),l=ls0();if(L.indexOf('pre')>=0){var p=test(64,[1,1,.5,1,1,0,1,.6,.5,.7,.6,.6],NOW-2*DAY);me(t,'r2t2',{pre:p});me(t,'r2q2',{pre:{a:{int:3,eff:2,sp:2,wr:3,per:3,anx:3},n:6,t:NOW-2*DAY}});l['r2t2:pre:'+ID]=JSON.stringify(p);if(L.indexOf('noplan')<0){me(t,'r2pl',{a:{v:1,t:NOW-2*DAY,sec:170}});l['r2pl:a:'+ID]=String(NOW-2*DAY)}}
+ if(L.indexOf('st')>=0){me(t,'r2d',{a1:{t:NOW-DAY,my:MY,ch:CH,st:88,ok:1,ty:90,sp:86}});l['r2my:'+ID]=JSON.stringify(MY);l['r2st:'+ID]='1';l['r2stn:'+ID]='1';me(t,'r2lx',{k:5,m:1,t:NOW-DAY})}
+ if(L.indexOf('rc')>=0){me(t,'r2rc',{d1:'2026-12-28'});l['r2rc:'+ID]='{"d1":"2026-12-28"}'}if(L.indexOf('x25')>=0){me(t,'r2x',NOW);l['r2x:'+ID]=String(NOW)}
+ if(L.indexOf('q')>=0){var q=test(86,[1,1,1,1,1,1,.5,.9,.8,.9,.8,.8],NOW);t.rooms[9402].r2t2[ID].post=q;t.rooms[9402].r2q2[ID].post={a:{int:4,eff:4,sp:3,wr:4,per:4,anx:2,rd:4,wk:3,bk:4},n:9,t:NOW};l['r2t2:post:'+ID]=JSON.stringify(q);t.rooms[9402].r2pl[ID].b={v:1,t:NOW,sec:120};l['r2pl:b:'+ID]=String(NOW)}return[t,l]}
+/* 短文寫到哪裡 */
+function half(stg,li,done){var r=upto(['pre']),b=[],i;for(i=0;i<7;i++)b.push(done&&i?{tot:88-i%3*4,p:88-i%3*4,i:90,t:1,s:88}:null);var o={v:1,mode:1,ids:[ID],ch:CH,stg:stg,li:li,miss:1,mt:[0,0,0,0,0,0,0],el:240000,ty:{a:[0,0,0,0,0,0,0],lt:[14,15,13,18,12,16,12],ln:[14,15,13,18,12,16,12],sc:[100,95,100,95,100,90,100].map(function(v,i){return{tot:v,acc:100,spd:i%2?75:100,t:1}})},ra:[0,0,0,0,0,0,0],rb:b,rl:li,rbp:[b,null],si:0,nomic:0,ls:[null],lr:[0],lx:[null],sec:240,seed:3,t:NOW-60000};if(done==='all'){o.ls=[{k:5}];o.lr=[1];o.lx=[{k:5,d:1}]}r[1]['r2s:'+ID]=JSON.stringify(o);me(r[0],'r2s',o);return r}
+/* 同學的作品（動態牆）*/
+var MATES=[['cat','g','Amy','Coco','gray','fish','jump'],['rabbit','b','Leo','Max','white','carrots','run'],['panda','g','Ruby','Bella','black and white','bananas','climb'],['penguin','b','Owen','Snow','black','fish','swim'],['tiger','b','Ben','Rocky','orange','balls','run']];
+function wall(){var r=upto(['pre','st','rc','x25','q']),w={},h={},f={},i;MATES.forEach(function(m,i){var a='402'+(25+i);w[a]={m:[a],c:{pet:m[0],sx:m[1],nm:m[2],pnm:m[3],col:m[4],lk:m[5],cn:m[6]},st:i%4,sd:11+i*7,mg:1,fr:'gold',ok:1,ai:92-i*3,fx:i*3,t:NOW-(i+1)*3e6};h[a]={};for(var j=0;j<i%4;j++)h[a]['402'+(20+j)]=1});w[ID]={m:[ID],c:CH,st:1,sd:5,mg:1,fr:'gold',ok:1,ai:90,fx:4,t:NOW-DAY};f[ID]={40225:{m:['40225'],h:'11101',s:[1,3],w:0,t:1},40226:{m:['40226'],h:'11111',s:[2,5],w:6,t:2}};r[0].rooms[9402].r2=w;r[0].rooms[9402].r2h=h;r[0].rooms[9402].r2f=f;r[1]['r2give:'+ID]='1';return r}
+/* 全班前測、後測、問卷（給老師的分析頁）*/
+function klass(){var t=base(),l={r2rcls:'["402"]',r2tcls:'402',t25ok:String(NOW+DAY)},s=7,rnd=function(){s=(s*16807)%2147483647;return s/2147483647},T={},Q={},i,k;for(i=1;i<=26;i++){k='402'+(i<10?'0':'')+i;var a=[],b=[],j,g=.5+rnd()*.34,dd=-.1+rnd()*.25;for(j=0;j<12;j++){var x=j<7?(rnd()<g+.17?1:0):Math.round(Math.min(1,g+rnd()*.25)*100)/100,y=j<7?(rnd()<g+.17+dd?1:0):Math.round(Math.min(1,g+dd+rnd()*.25)*100)/100;a.push(x);b.push(y)}T[k]={pre:{v:20,ans:a,t:NOW-3*DAY,sec:400},post:{v:20,ans:b,t:NOW-DAY,sec:360}};var q=function(u){var o={};['int','eff','rd','sp','wr','per','sel'].forEach(function(z){o[z]=Math.max(1,Math.min(4,Math.round(1.7+u+rnd()*1.5)))});o.anx=Math.max(1,Math.min(4,Math.round(3.1-u+rnd()*.8)));return o};Q[k]={pre:{a:q(0),n:6,t:NOW-3*DAY},post:{a:q(.17),n:9,t:NOW-DAY,o:''}}}t.rooms[9402].r2t2=T;t.rooms[9402].r2q2=Q;return[t,l]}
+/* ── 每一張卡：代號、名字、看什麼、打開哪一頁、圖、示範資料 ── */
+var K={
+how:['看懂短文','每個英文字下面都有中文。先想一想，再按「下一步」看答案。','how.html','how',function(){var r=upto(['pre']);delete r[1].r2how_seen;return r}],
+rec:['打一句、說一句','示範錄音是電腦聲音：第 1 次故意有一個字不清楚，看它變橘色。右邊可以改用自己的麥克風。','story.html','rec',function(){return half('rec',1)},1],
+fx:['短文變成影片','學生寫完短文、錄完音以後看到的獎勵。','story.html','fx',function(){return half('art',6,'all')},1],
+result:['老師看：進步多少','前測和後測比、每一種能力、每一位學生。（示範資料）','result.html','t1',klass],
+pre:['前測：看見自己的起點','先回答 6 題心情問卷，再做聽、讀、打字、說 12 題。','test.html?f=pre&back=2&ids='+ID,'test',function(){return upto([])}],
+plan:['我的學習計畫單','看前測的分數，自己訂目標、選方法。這是自主學習的第一步。','plan.html?back=1&ids='+ID,'pl',function(){return upto(['pre','noplan'])}],
+pick:['選單字：介紹誰？','點一下，聽發音、看中文，選自己的寵物。','story.html?pre=1','pick',function(){return upto(['pre'])}],
+last:['最後一句：對寵物說的話','24 句選一句，看小故事，再說給寵物聽。','story.html','last',function(){return half('art',6,1)},1],
+back:['背短文','把英文藏起來，看照片說出來。','secret.html?g=13','back',function(){return upto(['pre','st'])}],
+run:['25 題闖關','聽、說、讀、寫都有，答錯馬上看得懂為什麼。','index.html?go=g','run',function(){return upto(['pre','st','rc'])}],
+post:['後測：我進步了嗎？','題型和前測一樣，題目完全不同。','test.html?f=post&back=2&ids='+ID,'test',function(){return upto(['pre','st','rc','x25'])}],
+wall:['班級動態牆','看同學的影片，送 2 句優點、1 句建議。（同學的作品是示範資料）','wall.html','wv',wall],
+my:['說說我的想法','學生排出最喜歡、最困難的任務，寫下原因。','mysay.html?back=1&ids='+ID,'my',function(){return upto(['pre','st','rc','x25','q'])}],
+say:['老師看：學生說了什麼','最喜歡、最困難、想增加的任務。（示範資料）','saysee.html?demo=1','t2',klass],
+pls:['老師看：學習計畫單','全班的目標和方法，老師知道要先幫誰。（示範資料）','plansee.html?demo=1','t3',klass],
+map:['任務地圖','做完一個任務，才解鎖下一個。按「現在做」就開始。','index.html','map',function(){var r=upto(['pre']);delete r[1].r2how_seen;return r}]};
+var Q=['how','rec','fx','result'],SEC=[['第一節　我想介紹我的寵物','',['pre','plan','how','pick']],['第二節　我的聲音看得見','',['rec','last','fx','back','run']],['第三節　欣賞、檢查、再出發','',['post','wall','my']],['老師看到什麼','',['pls','result','say']]],ORDER=['pre','plan','how','pick','rec','last','fx','back','run','post','wall','my','pls','result','say'],LIST=ORDER,CUR='',DONE={};
+function $(i){return document.getElementById(i)}
+$('q4').innerHTML=Q.map(function(k,i){return '<button class="k sn" data-k="'+k+'" data-q="1"><img src="sayimg/'+K[k][3]+'.jpg" alt="">'+(k==='result'?'<i class="sm">示範資料</i>':'')+'<b><i>'+(i+1)+'</i>'+K[k][0]+'</b><p>'+({how:'每個英文字下面都有中文，換一個字，就變成自己的句子。',rec:'哪一個字要再練、語調的高低，學生自己看得見。',fx:'打字和發音愈好，解鎖的特效愈多。',result:'一眼看到誰進步、哪一種能力要加強。'})[k]+'</p></button>'}).join('');
+$('ls').innerHTML=SEC.map(function(s){return '<div><h3>'+s[0]+'</h3>'+s[2].map(function(k){return '<button class="r" data-k="'+k+'"><img src="sayimg/'+K[k][3]+'.jpg" alt=""><span class="t">'+K[k][0].replace(/^老師看：/,'')+(k==='result'||k==='say'||k==='pls'?'<i class="sm">示範資料</i>':'')+'</span></button>'}).join('')+'</div>'}).join('');
+var MICP={rec:1,last:1,back:1,run:1,pre:1,post:1,map:1};
+function micUI(){var m=$('mc');m.style.display=MICP[CUR]?'':'none';m.textContent=D.mic()==='sample'?'🔊 現在：示範錄音':'🎤 現在：我的麥克風'}
+function open_(k,list){CUR=k;if(list)LIST=list;var c=K[k],r=c[4]();D.seed(r[0],r[1],{sc_ok:ID,r2mok:'1',r2mgo:'1'});document.body.classList.add('on');$('bt').textContent=c[0];$('bs').textContent=c[1];micUI();var i=LIST.indexOf(k);$('nx').textContent=i>=0&&i<LIST.length-1?'下一個 ▶':'✔ 看完了';var f=$('fr');f.src='about:blank';setTimeout(function(){f.src=c[2]},30);clearInterval(open_.t);if(c[5]){var n=0;open_.t=setInterval(function(){if(++n>80||CUR!==k){clearInterval(open_.t);return}try{var x=f.contentWindow.document.getElementById('r2rgo');if(x&&f.contentWindow.location.href.indexOf('story')>0){clearInterval(open_.t);x.click()}}catch(e){}},120)}DONE[k]=1;[].forEach.call(document.querySelectorAll('[data-k="'+k+'"]'),function(e){e.classList.add('dn')})}
+function home(){document.body.classList.remove('on');$('fr').src='about:blank';CUR=''}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-k]');if(b)open_(b.getAttribute('data-k'),b.getAttribute('data-q')?Q:ORDER)});
+$('bk').onclick=home;$('rs').onclick=function(){open_(CUR)};$('nx').onclick=function(){var i=LIST.indexOf(CUR);if(i>=0&&i<LIST.length-1)open_(LIST[i+1]);else home()};
+$('mc').onclick=function(){D.mic(D.mic()==='sample'?'own':'sample');open_(CUR)};
+D.onout=function(){$('bs').textContent='體驗版只看 Review 2。這個連結請到學習網站的首頁看。'};
+window.__DEMO={K:K,open:open_,home:home};
+</script></body></html>
