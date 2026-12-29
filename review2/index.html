@@ -3194,7 +3194,7 @@ var NOZH=[],CFG={"id":"review2","set":"g4gm_r2-x25","inOrder":1,"kn":"🐾 四�
 window.SPKMODE=window.SPKMODE||'';
 var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
 function lsg(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function show(id){if(id!=='game')QUIET.stop();if(id!=='ani'&&typeof qzFlush==='function')qzFlush(1);[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});document.body.classList.toggle('noscb',id!=='lobby'&&id!=='end');scrollTo(0,0)}
+function show(id){if(id!=='game'){QUIET.stop();if(window.A3ONE)A3ONE.stop()}if(id!=='ani'&&typeof qzFlush==='function')qzFlush(1);[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});document.body.classList.toggle('noscb',id!=='lobby'&&id!=='end');scrollTo(0,0)}
 /* ── 聲音：預先 做好 的 語音檔（L3AUD，HiFi-Captain）；每 一次 都 有 安全 計時（iPad 擋 聲音 也 不會 卡住）── */
 /* 2026-12-29 老師緊急（點完單字，下一步還是鎖住）：SAYN ＝ 現在這一句唸完要做的事；學生點單字 ➜ tapSay()：先唸那個字，唸完接著做，不會卡住 */var AU=new Audio(),RATE=1,SID=0,SAYN=null;function akey(s){return String(s).replace(/[’]/g,"'").replace(/[{}=＝≠➜→⇒…＿_　]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
 function say(t,v,done,onT){var my=++SID,k=(v==='m'?'m:':'')+akey(t),m=(window.L3AUD||{})[k]||(window.L3AUD||{})[akey(t)],fin=false,end=function(){if(fin||my!==SID)return;fin=true;clearTimeout(g);SAYN=null;done&&done()};SAYN=done||null;
@@ -3445,7 +3445,7 @@ function rndT(lv){return CFG.set+(lv&&LP&&LP.t?'_L'+LP.room+'_'+LP.t:'')}
 function newG(lv){RUNK=runK();var t=rndT(lv),id=typeof SCID!=='undefined'&&SCID?SCID:'',R=RND.get(t,id),rn=R.n+1,Q;
   if(rn>1){var TY=Object.keys(QUOTA),seen=lsg(SEENK)||{},P=TY.map(function(k){return QB[k].map(function(_,i){return i})}),W=(R.w||[]).map(function(w){return [TY.indexOf(w[0]),w[1]]}).filter(function(w){return w[0]>=0}),cap=TY.map(function(k){return QUOTA[k]});
     Q=RND.pick(P,W,function(l,k){return seen[TY[l]+':'+k]},cap).map(function(x){seen[TY[x[0]]+':'+x[1]]=1;return [TY[x[0]],x[1],x[2]]});lss(SEENK,seen)}else Q=pick();
-  return {who:whoK(),Q:Q,k:-1,sc:0,st:0,wrong:[],ok:0,res:[],rec:[],t0:Date.now(),live:lv?1:0,rn:rn,rt:t,rh:R.h||[],pv:R.h&&R.h.length?R.h[R.h.length-1].s:null}}
+  return {who:whoK(),Q:Q,k:-1,sc:0,st:0,wrong:[],ok:0,res:[],rec:[],t0:Date.now(),live:lv?1:0,lt:lv&&LP?LP.t:0,rn:rn,rt:t,rh:R.h||[],pv:R.h&&R.h.length?R.h[R.h.length-1].s:null}}
 /* 老師 2026-12-29 訊息 143 第 2 點（🔒 永久）：這一回有聽力題、口說題 ➜ 開始以前先演「全程安靜」秒懂動畫，學生自己按〔我會用心做到〕才開始（score/_quiet.js）*/
 var QTG=null;function quietG(cb){var L=G.Q.map(function(x){return (QB[x[0]]||[])[x[1]]||{}}),sp=window.SPKMODE!=='a'&&L.some(function(q){return q.spk}),ls=L.some(function(q){return q.lis||q.lisu});
   if(!sp&&!ls||window.__L34FAST&&!window.__QTSHOW){cb();return}var me=G,tw=G.two&&G.two.length===2&&!G.live;QTG=me;QUIET.play({who:tw?G.two.map(function(x){return (+String(x).slice(3))+' 號'}):[''],turn:tw,kind:sp?(ls?'both':'rec'):'lis',tap:function(){try{if(AU.paused){AU.muted=true;var p=AU.play();if(p&&p.catch)p.catch(function(){});AU.pause();AU.muted=false}}catch(e){}},done:function(){if(G===me)cb()}})}
@@ -3456,8 +3456,10 @@ $('#goG').onclick=startGame;
 function optsHTML(q){var ord=shuf(q.o.map(function(o,i){return i}));return '<div class="opts'+(q.o3?' o3':'')+'">'+ord.map(function(i){var o=q.o[i];var sv=q.pics&&ART[o];return '<button data-i="'+i+'" class="'+(sv?'pic':q.pics?'emo':'')+'">'+(sv?'<svg class="scv" viewBox="0 0 200 130">'+ART[o]+'</svg>':esc(o))+'</button>'}).join('')+'</div>'}
 /* ⚔️ 一個人一台：每答 5 題 ➜ 用剛剛 5 題的句子打一場 3D 對戰，再答 5 題（老師 2026-12-29 訊息 135；共用 vs/a3one.js，網頁要在根目錄下一層）。
    老師說「同意」以前，只有網址加 ?pk=1 才有。輸贏不算成績，對戰的時間不算進作答時間；下載不到、平板跑不動 ＝ 直接下一題 */
-var PKON=/[?&]pk=1/.test(location.search)&&!/[?&]live=/.test(location.search);
-if(PKON)(function(){var s=document.createElement('script');s.src='../vs/a3one.js';s.onload=function(){try{A3ONE.load()}catch(e){}};document.head.appendChild(s)})();
+/* ⚡ 現場任務：老師在大螢幕選〔開〕（cfg.pk5）才有。?pk=1 ＝ 老師自己試玩：不用登入、不記成績 */
+var PKT=/[?&]pk=1/.test(location.search)&&!/[?&]live=/.test(location.search),PKON=PKT;
+function pkLoad(){if(pkLoad.o)return;pkLoad.o=1;var s=document.createElement('script');s.src='../vs/a3one.js';s.onload=function(){try{A3ONE.load()}catch(e){}};document.head.appendChild(s)}
+if(PKT){if(typeof SCON!=='undefined')SCON=0;pkLoad();setTimeout(function(){if(!window.__L34FAST)startGame()},400)}
 function pkGo(go){if(!PKON||!window.A3ONE||!G||G.two||G.k<0||(G.k+1)%5||G.pkk===G.k)return false;G.pkk=G.k;if(!A3ONE.on())return false;
   var me=G,L=[],n=0,t0=Date.now(),id=typeof SCID!=='undefined'&&SCID?String(SCID):'';
   for(var i=G.k-4;i<=G.k;i++){var x=G.Q[i],q=x&&(QB[x[0]]||[])[x[1]],ag=[];if(!q)continue;if(G.res[i])n++;(q.ft||[]).forEach(function(r){(r.t||[]).forEach(function(t){ag.push([t.e||t.p||'',t.z||''])})});L.push({k:G.res[i]?1:0,ag:ag,zh:q.fz||'',en:q.fe||''})}
@@ -3654,7 +3656,10 @@ function lOn(v){if(!LP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e
   if(v&&v.on&&CFG.lset&&v.set===CFG.lset&&CFG.lpk&&v.pk&&+v.pk!==+CFG.lpk&&Date.now()-(+v.t||0)<4*36e5&&!window.__L34LIVE){location.href='../b'+(+v.pk)+'/index.html?live='+LP.room;return}
   if(!v||!v.on||v.set!==(CFG.lset||'l34')||(CFG.lpk&&+v.pk!==+CFG.lpk)||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.rec&&G.rec.length){rec();lPub();G.live=0;lMsg('✅ 老師 結束 了，謝謝！','<a class="lmgo" href="../live/index.html">⬅ 回 現場任務</a>')}
     else if(!G||!G.live)lMsg('⏳ 等 老師 開始 25 題 闖關…');return}
-  if(v.t!==LP.t){LP.t=v.t;try{localStorage.removeItem(RUNK)}catch(e){}G=newG(1);goG()}}
+  if(v.t!==LP.t){LP.t=v.t;PKON=!!v.pk5;if(PKON)pkLoad();
+    /* 2026-12-29：做到一半網頁重新整理（舊平板記憶體不夠、不小心按到）➜ 同一場任務、同一位學生從剛剛那一題接著做，以前會從第 1 題重來 */
+    var sv=runGet();if(sv&&sv.live&&sv.lt===v.t){G=sv;RUNK=runK();if(sv.ta!=null)sv.t0=Date.now()-sv.ta;sv.tq0=0;show('game');trailDraw();lPub();quietG(next);return}
+    try{localStorage.removeItem(RUNK)}catch(e){}G=newG(1);goG()}}
 function lInit(){var m=/[?&]live=(\d{4})/.exec(location.search);if(!m)return;LP={room:m[1],t:0};document.body.classList.add('crm');
   var go=function(){var D=lDB();if(!D){lMsg('📶 現場任務 還沒 開');return}lMsg('⏳ 等 老師 開始 25 題 闖關…');D.poll('rooms/'+LP.room+'/cr',900,lOn)};
   if(typeof SCON!=='undefined'&&SCON&&(typeof SCID==='undefined'||!SCID)&&typeof scLogin==='function'&&!window.__L34NOLOGIN){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();go()});return}go()}
@@ -4519,12 +4524,14 @@ if (typeof window !== 'undefined') window.R2SC = (function () {
     if (!id) h += T ? '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>' : '<button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 第一步：按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，馬上 出現 你 的 第一個 任務。</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
     else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? ' <span style="display:inline-block;white-space:nowrap;font-size:.8em">（' + n.wt + '）</span>' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
-    h += '</div>' + scoreH(id) + cardH(id); var w = wallH(id, s); return w && WL.n < 3 ? w + h : h + w; }
+    h += '</div>' + scoreH(id) + statH(id) + cardH(id); var w = wallH(id, s); return w && WL.n < 3 ? w + h : h + w; }
   /* ❤️ 心情小卡 MOOD CARD（老師 2026-12-27；舊名 心情救生卡）：做過的人，地圖下面有自己的卡（card.html）；換一台平板 ➜ sync() 會問雲端 */
   function cardH(id) { return !tch() && ids(id).some(function (i) { return !!ls('r2lx:' + i); }) ? '<a class="r2wl crd" id="r2crd" href="card.html"><span class="wi">❤️</span><span>我的「心情小卡」 ▶<small>MOOD CARD｜難過的時候，打開它</small></span></a>' : ''; }   /* 還沒給滿 3 份 ＝ 在最上面；給滿了 ＝ 在〔現在做〕下面 */
   /* 📊 我的分數（老師 2026-12-27 訊息 102：學生如何得知自己前測和後測的分數？）：做過前測就有；點了 ＝ 跟學習單一樣的表格（_score150.js）*/
   function scoreI(id) { return !window.R2SC || !pp() || !id ? [] : ids(id).filter(function (i) { return R2SC.rows(i, needRe(i)).length; }); }
   function scoreH(id) { return scoreI(id).length ? '<button type="button" class="r2wl scr" id="r2scb"><span class="wi">📊</span><span>我的分數 ▶<small>前測、後測' + (advLast(id) && !plOn(id) ? '｜抄到學習單' : '') + '</small></span></button>' : ''; }
+  /* 📊 我的成長報告（老師 2026-12-29 訊息 150：統計數據秒懂動畫）：前測、第一次後測都做完的人才有；stat.html 只看得到自己的分數＋全班的平均 */
+  function statH(id) { return !tch() && id && ids(id).every(function (i) { return !!ls('r2t2:post:' + i); }) ? '<a class="r2wl scr" id="r2stat" href="stat.html?back=1&ids=' + ids(id).join(',') + '"><span class="wi">📈</span><span>我的成長報告 ▶<small>前測、後測的數字，在說什麼？</small></span></a>' : ''; }
   /* 📱 班級動態牆（2026-12-25 第一百五十次）：老師在老師專區〔📱 動態牆〕打開「同學互相給回饋」（rooms/9000/r2fb/班）➜ 寫完短文的學生，大廳最上面出現一顆大按鈕；
    * 還沒給滿 3 份 ＝「看 3 位同學的影片」；給滿了 ＝ 有新的信才寫「你收到 N 封信」。老師沒開 ＝ 什麼都沒有（大廳只留任務地圖）。 */
   var WL = { on: 0, n: 0, u: 0, t: 0, id: '' };
