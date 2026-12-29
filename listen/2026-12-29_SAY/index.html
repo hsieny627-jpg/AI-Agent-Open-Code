@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- listen/2026-12-29_SAY/ — 🎤 口說題試玩頁（老師 2026-12-29 訊息 143）。遊戲本體 ＝ vs/say.html（node vs/_say_build.js 產生）；計畫 vs/2026-12-29_口說題_計畫.md -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🎤 口說題（試玩）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:14px 16px 20px;background:linear-gradient(#0b1236,#141b52 60%,#0b1236);color:#fff;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-weight:700;text-align:center}
+h1{margin:0;font-size:clamp(32px,5.4vh,60px);line-height:1.2;color:#FFE13A;font-weight:900}.s{margin:2px 0 12px;font-size:clamp(24px,3.6vh,40px);line-height:1.3}
+.r{display:flex;justify-content:center;flex-wrap:wrap;max-width:1300px;margin:0 auto}.c{flex:1 1 300px;margin:8px;padding:14px 12px 16px;border-radius:26px;border:4px solid rgba(255,255,255,.35)}.c b{display:block;font-size:clamp(28px,4vh,44px);line-height:1.25;font-weight:900}.c span{display:block;margin:2px 0 12px;font-size:clamp(20px,2.7vh,30px);line-height:1.3;color:#dfe8ff}
+.c1{background:#0e6b4a}.c2{background:#1f49b8}.c3{background:#8a2466}.c div{display:flex}.c a{flex:1 1 0;margin:0 6px;min-height:76px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:#FFE13A;color:#241a00;text-decoration:none;font-size:clamp(28px,3.8vh,42px);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.g{display:flex;justify-content:center;flex-wrap:wrap;max-width:1300px;margin:10px auto 0}.g p{flex:1 1 230px;margin:6px;padding:10px 8px;border-radius:18px;background:rgba(255,255,255,.1);font-size:clamp(21px,2.9vh,32px);line-height:1.35}.g i{font-style:normal;display:block;font-size:clamp(34px,5vh,56px);line-height:1.15}.g em{font-style:normal;color:#FFE13A;display:inline-block;white-space:nowrap}
+.n{margin:12px 0 0;font-size:clamp(20px,2.6vh,28px);color:#c9d6f5}
+@media (orientation:landscape) and (max-height:640px){body{padding:6px 14px}.s{margin-bottom:4px}.c{padding:6px 10px 10px;margin:5px}.c span{margin-bottom:6px}.c a{min-height:58px}.g{margin-top:2px}.g p{margin:4px;padding:4px 6px}.g i{display:inline;font-size:30px;margin-right:6px}.n{margin-top:4px}}
+@media (min-width:1500px) and (min-height:860px){body{padding-top:34px}h1{font-size:84px}.s{font-size:54px;margin-bottom:26px}.r,.g{max-width:1800px}.c{padding:26px 22px 30px}.c b{font-size:62px}.c span{font-size:40px;margin-bottom:22px}.c a{min-height:130px;font-size:60px}.g{margin-top:26px}.g p{font-size:42px;padding:18px 12px}.g i{font-size:78px}.n{font-size:38px;margin-top:26px}}
+@media (orientation:landscape) and (min-height:641px) and (max-width:1499px){body{padding-top:22px}h1{font-size:46px}.s{font-size:32px;margin-bottom:18px}.c b{font-size:33px}.c span{font-size:23px}.c a{min-height:92px;font-size:34px}.g{margin-top:18px}.g p{font-size:25px}.g i{font-size:46px}.n{font-size:24px;margin-top:18px}}
+</style></head><body>
+<h1>🎤 口說題（試玩）</h1><p class="s">兩個人輪流說英文 ➜ 說 5 題 ➜ PK！</p>
+<div class="r">
+<div class="c c1"><b>🤖 先看電腦示範</b><span>不用說話，看完整個流程</span><div><a data-q="g=3&two=1&demo=1">三年級</a><a data-q="g=4&two=1&demo=1">四年級</a></div></div>
+<div class="c c2"><b>👥 兩個人 一台</b><span>左邊、右邊輪流說</span><div><a data-q="g=3&two=1">三年級</a><a data-q="g=4&two=1">四年級</a></div></div>
+<div class="c c3"><b>🙋 一個人 一台</b><span>PK 的對手 ＝ 電腦</span><div><a data-q="g=3&one=1">三年級</a><a data-q="g=4&one=1">四年級</a></div></div>
+</div>
+<div class="g"><p><i>🎤</i>自己先說 ＝ <em>全部的分數</em></p><p><i>💡</i>按提示 ＝ <em>一半的分數</em></p><p><i>⏳</i>10 秒沒說 ＝ <em>0 分</em></p><p><i>📊</i>說完馬上看<em>分析圖表</em></p></div>
+<p class="n">第一次會問麥克風，請按〔允許〕。不用登入，不記成績。</p>
+<script>
+/* 每一次進去，5 題以後的 PK 換一種（7 種「你就是主角」）*/
+(function () { var M = ['me_race', 'me_hoop', 'me_siege', 'me_blade', 'me_light', 'me_snake', 'me_gem'], n = 0; try { n = +localStorage.getItem('sayn') || 0; } catch (e) {} var A = document.querySelectorAll('[data-q]');
+  for (var i = 0; i < A.length; i++) { A[i].href = '../../vs/say.html?try=' + M[(n + i) % 7] + '&tp=say&' + A[i].getAttribute('data-q'); A[i].onclick = function () { try { localStorage.setItem('sayn', (n + 1) % 7); } catch (e) {} }; } })();
+</script></body></html>
