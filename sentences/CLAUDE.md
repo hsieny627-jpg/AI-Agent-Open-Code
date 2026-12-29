@@ -1,5 +1,8 @@
 # 英文句型網站 — 規格（接手的 Claude 先讀完再動手）
 
+## 2026-12-29 第一百五十次：🤫「全程安靜」動畫（老師訊息 143，🔒 永久；全站共用，規格 `score/CLAUDE.md` 最上面）
+共用引擎 `_shared.js` 最後面接 `score/_quiet.js`。遊戲名字有「聽力」（聽力狙擊）➜ `_build_games.js` `gGo` 先演；〔📝 複習題 5 題〕有聽的題（`listen`、`read`）➜ `_tq.js` `tqStart(q1)` 先演；15 分鐘以內看過就不再演（AI 自己決定的）。G3、在家複習、Review 1 的遊戲同一份引擎，一起有。量測 `ONLY=聽力 node score/_verify_quiet.js`、`ONLY=複習題 …`。
+
 > **2026-12-24 第一百四十六次**：三、四年級在家複習首頁最上面多〔🎄 聖誕卡片　送給家人〕（`_build_review.js` `#goxm`，12/31 23:59 以後自己收起來；網址加 `#xmlogin` ＝ 直接打開登入，登入好了回聖誕卡片）。只改首頁時量測：`HOME_ONLY=1 ONLY=g3-review node sentences/_verify_review.js`。
 
 > **2026-12-17 第一百二十四次：🎧 一回 做完 的 錯題：每 一題 正確 答案 聽 3 次（●●●）才 解鎖〔再 一次〕**——`_shared.js` `missAll()` 答錯 整理（遊戲、暖身題、複習題、Review 1、在家複習）。共用 `score/_l3.js`，規格＋量測 ＝ `score/CLAUDE.md` 最上面「第一百二十四次」。
