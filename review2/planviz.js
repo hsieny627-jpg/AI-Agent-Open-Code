@@ -84,7 +84,7 @@ window.PV = (function () {
   /* 一位學生的文字（放進 Word 的右邊那一格）*/
   function words(r) { var L = ['最想進步：' + nm(P.S, r.g), '目標：' + Math.round(r.pre.tot) + ' ➜ ' + r.goal + ' 分', '方法：' + r.m.map(short).join('、')]; if (r.post) L.push('結果：' + res(r)); if (r.best) L.push('最有用：' + short(r.best)); var w = r.bestx || r.whyx; if (w && !r.__nox) L.push('我說：「' + w + '」'); return L; }
   /* 全班的文字（一段一段）*/
-  function text(D, nox) { var L = scenes(D).map(function (s) { return s.cap; }), q = []; if (!nox) { D.L.forEach(function (r) { if (r.bestx) q.push('「' + r.bestx + '」（最有用的方法：' + short(r.best) + '）'); }); D.L.forEach(function (r) { if (r.say) q.push('「' + r.say + '」（第二次後測以後，對自己說）'); }); if (!q.length) D.L.forEach(function (r) { if (r.whyx) q.push('「' + r.whyx + '」（為什麼想進步）'); }); } return { p: L, q: q }; }
+  function text(D, nox) { var L = scenes(D).map(function (s) { return s.cap; }), q = []; if (!nox) { D.L.forEach(function (r) { if (r.bestx) q.push('「' + r.bestx + '」（最有用的方法：' + short(r.best) + '）'); }); D.L.forEach(function (r) { if (r.say) q.push('「' + r.say + '」（第二次後測以後，對自己說）'); }); D.L.forEach(function (r) { if (r.whyx && r.whyx.length > 3) q.push('「' + r.whyx + '」（為什麼想進步）'); }); } return { p: L, q: q }; }
   /* ── 把全班的數字放進網址（給評審看的動畫 planshow.html；只有代號和數字，沒有號碼、沒有學生寫的字）── */
   function bits(L, A) { var v = 0; L.forEach(function (x, i) { if (A.indexOf(x[0]) >= 0) v |= 1 << i; }); return v; }
   function unb(L, v) { return L.filter(function (x, i) { return v >> i & 1; }).map(function (x) { return x[0]; }); }

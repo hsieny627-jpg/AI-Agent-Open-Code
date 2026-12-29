@@ -57,11 +57,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function play(list){var i=0;function nx(){if(i>=list.length)return;var u=list[i++];if(!u){nx();return}A.src=u;A.onended=function(){setTimeout(nx,300)};A.play().catch(nx)}nx()}
 var TH=[['a','主題 ①','1～3','選 字母、開頭 的 音、聽 句子 選 圖'],['b','主題 ②','1～4','全部 聽力，加 🔢 聽 4 句 排 順序'],['c','主題 ③','1～6','聽力＋對話 填空＋看 圖 拼字'],['d','主題 ④','1～8','全部 都 有'],['e','主題 ⑤','5～8','不用 聽：對話、拼字、短文、表格']];
 if(G4)TH=[['a','主題 ①','1～3','聽 字 排 順序、看 字＋聽 字、聽 句子 選 圖'],['b','主題 ②','1～5','全部 聽力，加 🔢 聽 4 個 詞、✍️ 寫 第一個 字母'],['c','主題 ③','1～6','聽力＋✏️ 看 圖 拼 兩個 字'],['d','主題 ④','1～8','全部 都 有'],['e','主題 ⑤','6～8','不用 聽：拼字、對話、短文']];
-var SH=1;try{var s0=localStorage.getItem('f2shp');if(s0!==null)SH=+s0||0}catch(e){}
-var SHL=[[1,'甲　魔法對決','自己的戰士 ⚔ 反派：極光砲、雷電、流星雨、劍陣、神獸'],[2,'乙　射靶','魔法光砲打靶子、飛碟：連對變三連發、飛彈齊發'],[3,'丙　PS5 槍戰風格','第一人稱光束槍，打的是機器人'],[0,'素面版','現在學生玩的樣子，沒有戰鬥畫面']];
+var SH=4;try{var s0=localStorage.getItem('f2shp4');if(s0!==null)SH=+s0||0}catch(e){}
+var SHL=[[4,'丁　3D 對戰（新）','你就是主角：答 5 題 ➜ 用剛剛那 5 題的句子 PK ➜ 再答 5 題；7 種手勢輪流'],[1,'甲　魔法對決','自己的戰士 ⚔ 反派：極光砲、雷電、流星雨、劍陣、神獸'],[2,'乙　射靶','魔法光砲打靶子、飛碟：連對變三連發、飛彈齊發'],[3,'丙　PS5 槍戰風格','第一人稱光束槍，打的是機器人'],[0,'素面版','現在學生玩的樣子，沒有戰鬥畫面']];
 function shs(){$('#shs').innerHTML=SHL.map(function(x){return '<button data-sh="'+x[0]+'"'+(x[0]===SH?' class="on"':'')+'>'+(x[0]?'<img src="img/f2sh'+x[0]+'.jpg" alt="">':'<span class="no">📝</span>')+'<b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('');
 $('#ths').innerHTML=TH.map(function(t){return '<a class="th" href="index.html?f2t='+t[0]+(G4?'&g=4':'')+(SH?'&sh='+SH:'')+'"><b>🎮 '+t[1]+'</b><span>'+t[2]+'</span><small>'+t[3]+'</small></a>'}).join('')}
-shs();document.addEventListener('click',function(e){var b=e.target.closest('[data-sh]');if(!b)return;SH=+b.dataset.sh;try{localStorage.setItem('f2shp',SH)}catch(x){}shs()});
+shs();document.addEventListener('click',function(e){var b=e.target.closest('[data-sh]');if(!b)return;SH=+b.dataset.sh;try{localStorage.setItem('f2shp4',SH)}catch(x){}shs()});
 var BQ=[],CUR='A';
 function url(u){return String(u||'').split('|').filter(Boolean)}
 function ruby(L){return '<span class="rb">'+L.map(function(x){return '<span'+(/^[’']/.test(x[0])?' class="ct"':'')+'><b>'+esc(x[0])+'</b><i>'+esc(x[1]||'　')+'</i></span>'}).join('')+'</span>'}

@@ -49,7 +49,7 @@ function pic(f,gif){var k=f.k+(gif?'g':'p');if(CA[k])return Promise.resolve(CA[k
 function prep(){if(JOB)return;var S=SIG,F=figs(),i=0;JOB=1;(function f(){if(S!==SIG||i>=F.length||$('dl')){JOB=null;return}var q=F[i++];if(CA[q.k+'g'])return f();setTimeout(function(){pic(q,1).then(f)},30)})()}
 /* ── 一鍵放進教案 ── */
 function items(F,P){var d=new Date(),day=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(),O=[{t:'h1',s:'附錄四　學習計畫單分析（全班＋每一位學生）',br:1},{t:'p',s:'學生登入 Review 2 以後，先寫數位的學習計畫單：看自己的前測分數、訂目標、選方法；第一次後測以後，再看自己進步多少、想下一次怎麼做。下面的圖表和文字，由網站照學生寫的資料自動產生（'+day+'，'+D.n+' 位學生）。學生用代號，不是座號。'}];
- if(!DEMO)O.push({t:'p',s:'▶ 會動的圖表（不用登入）：'+BASE+PV.pack(D)});O.push({t:'h2',s:'一、全班'});SC.forEach(function(s,i){O.push({t:'img',b:P[i].b,e:P[i].e,w:12.9,h:7.256,alt:s.cap,cap:s.cap})});
+ if(!DEMO)O.push({t:'a',s:'▶ 會動的圖表：按這裡打開（不用登入，沒有學生的姓名和座號）',u:BASE+PV.pack(D)});O.push({t:'h2',s:'一、全班'});SC.forEach(function(s,i){O.push({t:'img',b:P[i].b,e:P[i].e,w:12.9,h:7.256,alt:s.cap,cap:s.cap})});
  if(OPT.one){O.push({t:'h2',s:'二、每一位學生'});O.push({t:'row',rows:L.map(function(r,i){r.__nox=!OPT.say;var p=P[SC.length+i];return{no:r.no,img:p.b,e:p.e,w:9.4,h:3.917,L:PV.words(r)}})})}
  var q=OPT.say?PV.text(D).q:[];if(q.length){O.push({t:'h2',s:(OPT.one?'三':'二')+'、學生自己說的話'});q.forEach(function(s){O.push({t:'q',s:s})})}return O}
 function dlg(){var o=document.createElement('div');o.id='dl';var tg=function(k,a,b,c){return '<span>'+a+'</span><button class="sb'+(OPT[k]?' on':'')+'" data-o="'+k+'" data-v="1">'+b+'</button><button class="sb'+(OPT[k]?'':' on')+'" data-o="'+k+'" data-v="0">'+c+'</button>'};

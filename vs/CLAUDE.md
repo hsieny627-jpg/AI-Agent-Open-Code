@@ -2,6 +2,17 @@
 
 # ⚔️ 左右 對戰（vs/）— 規格（接手 的 Claude 先 讀完 再 動手）
 
+## 2026-12-29 第一百五十次：⚔️ 一個人一台的 25 題闖關，每答 5 題接一場 PK（老師訊息 135、137）
+老師原話（137）：「以上這 7 種學習遊戲都可以套用在 : 所有的題目 以及 25 題闖關」，優先三、四年級期末〔新版〕、期末句型。**預設是「關」，老師自己選「開」才有。**
+| 項目 | 做法 |
+|---|---|
+| 老師試玩（不用登入、不記成績）| https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-29_PK25/ ：三年級期末句型 `g3sent/index.html?pk=1`、四年級期末句型 `g4sent/index.html?pk=1`、期末〔新版〕`g3mid/tfin2.html` 選單「丁」（要通關密語）|
+| 現場任務 | 大螢幕選期末句型或期末〔新版〕➜「⚔️ 每答 5 題，PK 一場」〔關（原本）〕〔開（7 種 3D 對戰）〕；開 ➜ `cfg.pk5=1`、限時自動多 5 分鐘（期末句型 20、期末〔新版〕25）。沒選「開」➜ 平板完全不下載 3D，跟以前一樣 |
+| 規則 | 每答完 5 題 ➜ 用剛剛那 5 題的句子（答錯的先出）打一場 30 秒 ➜ 回到下一題；對手 ＝ 電腦；輸贏不算成績，對戰的時間不算進作答時間；圖下載不到、平板太舊 ➜ 跳過，直接下一題；老師結束、時間到 ➜ 馬上收掉 |
+| 程式 | `vs/_a3one.js` ➜ `vs/a3one.js`（`node vs/_build.js`；`A3ONE.load／play／stop／on／ok／st／last`，路徑寫死 `../vs/` ➜ 只能用在根目錄底下一層的網頁）；`lesson/_page.html` `PKT`、`pkLoad()`、`pkGo()`；`g3mid/_build.js` `pkFin`、`pkLive()`；`live/_cr_host.js` `pk5Is()`、`pk5On()`、`pk5Box()` |
+| 網路 | 一種玩法的圖約 6～7 MB（答題的時候先在背景下載下一場）|
+| 量測 | `SITE=g3sent｜g4sent VP=1024x690 node lesson/_verify_pk.js`（`MODE=live` ＝ 現場任務的平板）、`FIN2P=通關密語 G=3｜4 TH=a node g3mid/_verify_f2pk.js`、`FIN2P=… PK5=1 VPI=1 TH=a node g3mid/_verify_fin2.js`（大螢幕＋平板）、`node live/_verify_pk5.js`（大螢幕的開關）|
+
 ## 2026-12-29 第一百五十次（最新，先讀）：🎤 口說題（老師訊息 143）＝ **試玩頁，還沒放進現場任務**
 老師原話在 `AGENTS.md` 第四節「聽力題、口說題」。試玩頁 https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-29_SAY/ （三年級｜四年級 ✕ 電腦示範｜兩個人一台｜一個人一台；不用登入、不連伺服器、不記成績）。**老師用真的平板試過、說「可以」，才放進現場任務。**
 | 項目 | 做法 |
