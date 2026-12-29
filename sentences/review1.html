@@ -2414,7 +2414,7 @@ window.QUIET=(function QTSRC() {
   /* 很短的遊戲（5～10 題）：同一位學生、15 分鐘以內看過 ➜ 不再演（這是 AI 自己決定的）*/
   function who1() { return typeof SCID !== 'undefined' && SCID ? String(SCID) : ''; }
   function mark(k) { (k === 'both' || k === 'say' ? ['lis', 'rec'] : [k || 'lis']).forEach(function (x) { SN[x] = [Date.now(), who1()]; try { sessionStorage.setItem('hq_' + x, SN[x].join('|')); } catch (e) { } }); }
-  function seen(k) { k = k || 'lis'; var v = SN[k]; if (!v) try { v = (sessionStorage.getItem('hq_' + k) || '').split('|'); } catch (e) { v = []; } return +v[0] && Date.now() - v[0] < 9e5 && (v[1] || '') === who1() ? 1 : 0; }
+  function seen(k) { k = k || 'lis'; if (k === 'both' || k === 'say') return seen('lis') && seen('rec'); var v = SN[k]; if (!v) try { v = (sessionStorage.getItem('hq_' + k) || '').split('|'); } catch (e) { v = []; } return +v[0] && Date.now() - v[0] < 9e5 && (v[1] || '') === who1() ? 1 : 0; }
   function once(cb, o) { o = o || {}; if (seen(o.kind)) { cb(); return; } play({ who: [''], kind: o.kind || 'lis', tap: o.tap, done: cb }); }
   /* 等一下要錄音（review2/_rec.js 第一次打開麥克風以前叫這個；換到下一頁，15 分鐘以內不再演）；兩個人一台 ➜ 兩個人都要按 */
   function rec(cb) { if (seen('rec')) { cb(); return; } var I = []; try { I = window.R2M && R2M.ids ? R2M.ids() : []; } catch (e) { } var t = I.length > 1; play({ who: t ? I.map(function (x) { return (+String(x).slice(3)) + ' 號'; }) : [''], turn: t, kind: 'rec', done: cb }); }

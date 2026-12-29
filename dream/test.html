@@ -2504,7 +2504,7 @@ var RULES = (function () {
   /* 很短的遊戲（5～10 題）：同一位學生、15 分鐘以內看過 ➜ 不再演（這是 AI 自己決定的）*/
   function who1() { return typeof SCID !== 'undefined' && SCID ? String(SCID) : ''; }
   function mark(k) { (k === 'both' || k === 'say' ? ['lis', 'rec'] : [k || 'lis']).forEach(function (x) { SN[x] = [Date.now(), who1()]; try { sessionStorage.setItem('hq_' + x, SN[x].join('|')); } catch (e) { } }); }
-  function seen(k) { k = k || 'lis'; var v = SN[k]; if (!v) try { v = (sessionStorage.getItem('hq_' + k) || '').split('|'); } catch (e) { v = []; } return +v[0] && Date.now() - v[0] < 9e5 && (v[1] || '') === who1() ? 1 : 0; }
+  function seen(k) { k = k || 'lis'; if (k === 'both' || k === 'say') return seen('lis') && seen('rec'); var v = SN[k]; if (!v) try { v = (sessionStorage.getItem('hq_' + k) || '').split('|'); } catch (e) { v = []; } return +v[0] && Date.now() - v[0] < 9e5 && (v[1] || '') === who1() ? 1 : 0; }
   function once(cb, o) { o = o || {}; if (seen(o.kind)) { cb(); return; } play({ who: [''], kind: o.kind || 'lis', tap: o.tap, done: cb }); }
   /* 等一下要錄音（review2/_rec.js 第一次打開麥克風以前叫這個；換到下一頁，15 分鐘以內不再演）；兩個人一台 ➜ 兩個人都要按 */
   function rec(cb) { if (seen('rec')) { cb(); return; } var I = []; try { I = window.R2M && R2M.ids ? R2M.ids() : []; } catch (e) { } var t = I.length > 1; play({ who: t ? I.map(function (x) { return (+String(x).slice(3)) + ' 號'; }) : [''], turn: t, kind: 'rec', done: cb }); }
@@ -2878,7 +2878,8 @@ function introGo0() {
     (two ? '<div class="ist two">👥 兩個 人 <b>輪流</b>：🅰 ' + T.ids[0] + ' 先 做 完，再 把 平板 交給 🅱 ' + T.ids[1] + '（另一位 先 不要 看、不要 說 答案 喔）</div>' : '');
   T.who = 0; $('#igo').textContent = two ? '👉 開始（🅰 ' + T.ids[0] + ' 先）' : '👉 開始'; scr('intro');
 }
-function personGo() { setForm(me()); T.sv = {}; T.si = 0; T.ii = 0; T.ans = []; T.pts = []; T.recBest = []; T.wr = []; T.t0 = Date.now(); T.svd = 0; $('#swho').textContent = tag();
+function personGo(q1) { if (q1 !== 1 && window.QUIET) { QUIET.once(function () { personGo(1); }, { kind: 'both' }); return; }   /* 🤫 老師 2026-12-29 訊息 143：前後測有聽力題、也要用英文說 ➜ 先演「全程安靜」；時間從按了以後才開始算 */
+  setForm(me()); T.sv = {}; T.si = 0; T.ii = 0; T.ans = []; T.pts = []; T.recBest = []; T.wr = []; T.t0 = Date.now(); T.svd = 0; $('#swho').textContent = tag();
   pLoad(function (o, qd) {
     if (RE || P2) { if (o && +o.ii > 0) { T.ii = Math.min(+o.ii || 0, ITEMS.length - 1); T.ans = pArr(o.ans, T.ii); T.pts = pArr(o.pts, T.ii); T.wr = pArr(o.wr, T.ii); T.t0 = Date.now() - (+o.el || 0); } T.svd = 1; fair(P2 ? 'post' : 'pre', function () { if (T.ii > 0) pToast('💾 接著上次：第 ' + (T.ii + 1) + ' 題'); itGo(); }); return; }
     if (qd || (o && o.svd)) { T.svd = 1;   /* 😊 問卷 做過 了 ＝ 不 再 問 */
