@@ -222,16 +222,16 @@ ${require('../score/_l3.js').css}
 @media (orientation:portrait){.vo{grid-template-columns:minmax(0,1fr)}.vb{min-height:60px}.vce{font-size:clamp(44px,6vh,80px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #xlvT{top:auto!important;bottom:8px}
-#xlvT{pointer-events:none}#vcv{padding-bottom:78px;overflow-y:auto;justify-content:safe center}   /* 第一百零一次：開場 多 一行 🎯 ➜〔開始〕不 可以 被 底下 ⏱ 蓋住 */
+#xlvT{pointer-events:none;white-space:nowrap}@media (orientation:portrait){#xlvT{font-size:clamp(24px,3vh,34px)!important;gap:8px!important;padding:5px 18px!important}}#vcv{padding-bottom:78px;overflow-y:auto;justify-content:safe center}   /* 第一百零一次：開場 多 一行 🎯 ➜〔開始〕不 可以 被 底下 ⏱ 蓋住 */
 /* 🆕 2026-12-27 第一百五十次：3D 對戰（vs/_a3.js）*/
 #va3{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:#05040f;overflow:hidden}#va3h{position:absolute;top:0;left:0;right:0;bottom:0}body.va3on #xlvT{visibility:hidden}
 #va3w{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,4,15,.94)}#va3w b{font-size:clamp(40px,8vh,84px);color:#FFE07A}#va3w span{font-size:clamp(26px,4.4vh,44px);font-weight:800;color:#fff}
 .va3r{align-self:center;color:#8EFFFF;font-weight:900;font-size:clamp(20px,2.9vh,30px)}.va3r b{font-size:1.3em;color:#fff}.va3r small{font-size:.72em;color:#C9C3F2;margin-left:6px}
-#vcv.i1{gap:10px;padding-top:12px}#vcv.i1 .vil{gap:6px}#vcv.i1 .vil li{padding:5px 14px;font-size:clamp(17px,2.2vh,23px);line-height:1.25}#vcv.i1 .vpmd{margin:0}#vcv.i2 .vih,#vcv.i2 .vci{font-size:clamp(24px,3vh,34px)}#vcv.i2 .vpmd .pmd,#vcv.i2 .vpmd .pmd.a3{height:clamp(104px,14vh,160px)}#vcv.i2 .vpmd .pmd.a3~.pmst{gap:5px}#vcv.i2 .vpmd .pmd.a3~.pmst span{font-size:clamp(17px,2vh,22px);padding:3px 10px;line-height:1.2}#vcv.i3{gap:6px;padding-top:6px}#vcv.i3 .vil{gap:4px}#vcv.i3 .vil li{font-size:17px;padding:3px 10px;line-height:1.2}#vcv.i3 .vbig{min-height:52px;font-size:24px;padding:4px 26px}
+#vcv.i1{gap:10px;padding-top:12px}#vcv.i1 .vil{gap:6px}#vcv.i1 .vil li{padding:5px 14px;font-size:clamp(17px,2.2vh,23px);line-height:1.25}#vcv.i1 .vpmd{margin:0}#vcv.i2 .vih,#vcv.i2 .vci{font-size:clamp(24px,3vh,34px)}#vcv.i2 .vpmd .pmd,#vcv.i2 .vpmd .pmd.a3{height:clamp(124px,18vh,170px)}#vcv.i2 .vpmd .pmd.a3~.pmst{gap:5px}#vcv.i2 .vpmd .pmd.a3~.pmst span{font-size:clamp(17px,2vh,22px);padding:3px 10px;line-height:1.2}#vcv.i3{gap:6px;padding-top:6px}#vcv.i3 .vil{gap:4px}#vcv.i3 .vil li{font-size:17px;padding:3px 10px;line-height:1.2}#vcv.i3 .vbig{min-height:52px;font-size:24px;padding:4px 26px}
 /* 開場示範：3D 對戰只有 3 行說明 ➜ 字放大 */.vpmd .pmd.a3{height:clamp(150px,25vh,270px)}.vpmd .pmd.a3~.pmst{gap:8px;max-width:1100px}.vpmd .pmd.a3~.pmst span{font-size:clamp(20px,2.7vh,30px)}
 /* 2026-12-28 第一百五十次（老師訊息 123：字要大、按鈕要小）：老師的電腦畫面放大 175%，網頁只有 1080×466 ➜ 開場一頁看得完、題目和選項的字放大。平板的高度都超過 640，不受影響 */
 @media (orientation:landscape) and (max-height:640px){
-#vcv{gap:8px;padding:8px 14px 12px}#vcv .vci{font-size:27px;line-height:1.2}#vcv .vcs{font-size:20px;line-height:1.25;margin:0}
+#vcv{gap:8px;padding:8px 14px 12px}#vcv:not([hidden])~#xlvT{left:auto!important;right:10px;transform:none!important}#vcv .vci{font-size:27px;line-height:1.2}#vcv .vcs{font-size:20px;line-height:1.25;margin:0}
 #vcv .vil{width:min(1050px,97vw);display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}#vcv .vil li{padding:5px 12px;font-size:20px;line-height:1.22;gap:10px}#vcv .vil li i{white-space:nowrap}
 #vcv .vbig{min-height:56px;font-size:27px;padding:4px 28px}#vcv .vghost{min-height:48px}
 #vcv .vpmd{margin:0}#vcv .vpmd .pmd,#vcv .vpmd .pmd.a3{height:122px}#vcv .vpmd .pmst{gap:5px}#vcv .vpmd .pmst span,#vcv .vpmd .pmd.a3~.pmst span{font-size:20px;line-height:1.15;padding:3px 10px}#vcv .vpmd~.vil{gap:5px 10px}#vcv .vpmd~.vil li{padding:3px 12px}

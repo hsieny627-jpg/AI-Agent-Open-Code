@@ -508,13 +508,12 @@ var VS = (function () {
       S && S.max ? ['🔟', S.side.filter(Boolean).map(function (sd) { var n = sd.redo.length; return esc(seat(sd.id)) + '：第 <b>' + sd.rn + '</b> 次' + (sd.rn >= 2 ? (n ? ' ➜ 前 <b>' + n + '</b> 題 ＝ 上次 錯 的 類似 題' : ' ➜ 上次 全對，都 是 新 題') : ''); }).join('<br>') + '<br>這 一場 目標 <b>' + goal() + ' 題</b>'] : null,
       live() ? ['🎯', '目標 <b>' + goal() + ' 題</b>；做完 <b>不 停</b>，繼續 挑戰 到 <b>時間 到</b>（每 一題 都 算 💯 正確率）'] : null,
       ['📈', '排行榜 只 比 <b>自己</b>：跟 最近 的 自己 比，進步 最多 的 上 大螢幕']];
-    /* 有聽力題 ➜ 先說清楚規則（老師 2026-12-29 訊息 141）*/ var hasL = BK().some(function (q) { return q.ls; }), LS = hasL && S && S.side[0] && S.side[1] ? ['🎧', '聽力題：倒數 3 秒 ➜ <b>一次一個人聽</b>（唸兩次）➜ 馬上選。左右輪流先聽；換對方聽的時候，請安靜'] : null;
+    /* 有聽力題 ➜ 聽力的規則不寫在這裡：按〔開始〕以後，「全程安靜」動畫會演（score/_quiet.js；老師 2026-12-29 訊息 143）*/
     /* 第一百一十八次：老師 選 了 玩法 ＝ 先 演 那 一種 的 秒懂 動畫（vs/_pmdemo.js） */
     var pmk = CRP && CRP.pm || window.__VSPM || '', pmh; if (A3ON() && VSA3.me()) pmk = 'me'; pmh = typeof VSPMD !== 'undefined' && VSPMD[pmk] ? '<div class="vpmd">' + VSPMD[pmk] + '</div>' : '';
-    if (A3ON()) L = [S && !S.side[1] && VSA3.me() ? ['🙋', '今天只有你一個人：整個畫面都是你的主角，對手 ＝ 電腦'] : L[0], L[1], LS, L[2], L[5], live() && !LS ? ['🎯', '目標 <b>' + goal() + ' 題</b>；做完還有時間，就繼續答題、繼續對戰'] : null];
-    else if (LS) L.splice(2, 0, LS);
+    if (A3ON()) L = [S && !S.side[1] && VSA3.me() ? ['🙋', '今天只有你一個人：整個畫面都是你的主角，對手 ＝ 電腦'] : L[0], L[1], L[2], L[5], live() ? ['🎯', '目標 <b>' + goal() + ' 題</b>；做完還有時間，就繼續答題、繼續對戰'] : null];
     L = L.filter(Boolean); cover('<span class="vih">⚔️ 左右 對戰：' + MODE[vm] + '</span>', pmh + '<ol class="vil">' + L.map(function (x) { return '<li><i>' + x[0] + '</i><span>' + x[1] + '</span></li>'; }).join('') + '</ol>', '<button id="vok" class="vbig" disabled>✅ 我們 懂 了，開始！</button>');
-    var b = $('#vok'), V = $('#vcv'), fitI = function () { if (!document.body.contains(b)) { window.removeEventListener('resize', fitI); return; } V.classList.remove('i1', 'i2', 'i3'); ['i1', 'i2', 'i3'].some(function (c) { if (V.scrollHeight <= V.clientHeight + 1) return true; V.classList.add(c); return false; }); };   /* 說明比較長（聽力、第 2 次）或平板直放 ➜ 字和間隔縮一點，〔開始〕一定看得到 */
+    var b = $('#vok'), V = $('#vcv'), fitI = function () { if (!document.body.contains(b)) { window.removeEventListener('resize', fitI); return; } V.classList.remove('i1', 'i2', 'i3'); var X = document.getElementById('xlvT'), Y = X && X.getBoundingClientRect(); V.style.paddingBottom = Y && Y.height && Y.top > window.innerHeight * .6 && window.innerHeight > 640 ? Math.ceil(window.innerHeight - Y.top) + 10 + 'px' : ''; ['i1', 'i2', 'i3'].some(function (c) { if (V.scrollHeight <= V.clientHeight + 1) return true; V.classList.add(c); return false; }); };   /* 說明比較長（聽力、第 2 次）或平板直放 ➜ 字和間隔縮一點，〔開始〕一定看得到 */
     fitI(); setTimeout(fitI, 700); window.addEventListener('resize', fitI); setTimeout(function () { b.disabled = false; }, window.__VSFAST ? 50 : 3000);
     b.onclick = function () { if (b.disabled) return; $('#vcv').hidden = true; done(); };
   }
