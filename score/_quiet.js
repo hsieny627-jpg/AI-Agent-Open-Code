@@ -39,7 +39,8 @@ function QTSRC() {
     Array.prototype.forEach.call(B, function (b, i) { b.onclick = function () { if (b.disabled || okd[i]) return; if (!tapd) { tapd = 1; try { if (o.tap) o.tap(); } catch (e) { } } okd[i] = 1; b.classList.add('hqon'); b.querySelector('span').textContent = '✔ 我會用心做到'; if (okd.every(function (x) { return x; })) setTimeout(function () { if (!box) return; window.removeEventListener('resize', fit); stop(); mark(o.kind); o.done(); }, 650); }; });
   }
   /* 很短的遊戲（5～10 題）：同一位學生、15 分鐘以內看過 ➜ 不再演（這是 AI 自己決定的）*/
-  function who1() { return typeof SCID !== 'undefined' && SCID ? String(SCID) : ''; }
+  /* 是誰看過：一個人 ＝ 他的號碼；兩個人一台 ＝ 兩個號碼合在一起（換另一位背短文，不用兩個人再按一次）*/
+  function who1() { try { var I = window.R2M && R2M.ids ? R2M.ids() : []; if (I.length > 1) return I.slice().sort().join('+'); } catch (e) { } return typeof SCID !== 'undefined' && SCID ? String(SCID) : ''; }
   function mark(k) { (k === 'both' || k === 'say' ? ['lis', 'rec'] : [k || 'lis']).forEach(function (x) { SN[x] = [Date.now(), who1()]; try { sessionStorage.setItem('hq_' + x, SN[x].join('|')); } catch (e) { } }); }
   function seen(k) { k = k || 'lis'; if (k === 'both' || k === 'say') return seen('lis') && seen('rec'); var v = SN[k]; if (!v) try { v = (sessionStorage.getItem('hq_' + k) || '').split('|'); } catch (e) { v = []; } return +v[0] && Date.now() - v[0] < 9e5 && (v[1] || '') === who1() ? 1 : 0; }
   function once(cb, o) { o = o || {}; if (seen(o.kind)) { cb(); return; } play({ who: [''], kind: o.kind || 'lis', tap: o.tap, done: cb }); }
@@ -48,7 +49,7 @@ function QTSRC() {
   /* 把一頁的「開始」包起來。20 秒內的第二次呼叫（自己叫自己、等雲端回來再叫一次）＝ 同一次開始，不重複演 */
   var AT0 = 0;
   function wrap(n, has, o) { var f = window[n]; if (typeof f !== 'function') return; o = o || {}; window[n] = function () { var me = this, a = arguments, k; if (Date.now() - AT0 < 20000 || o.skip && o.skip() || !(k = has.apply(me, a))) return f.apply(me, a); play({ who: [''], kind: k === true ? 'lis' : k, tap: o.tap, done: function () { AT0 = Date.now(); f.apply(me, a); } }); }; }
-  return { play: play, stop: stop, wrap: wrap, on: function () { return !!box; }, seen: seen, once: once, rec: rec };
+  return { play: play, stop: stop, wrap: wrap, on: function () { return !!box; }, seen: seen, once: once, rec: rec, who: who1 };
 }
 const CSS = [
   '.hushq{position:fixed;left:0;right:0;top:0;bottom:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:12px 16px;background:linear-gradient(#0b1236,#141b52 55%,#0b1236);color:#fff;text-align:center;font-size:16px;font-weight:700;font-style:normal;line-height:1.3;letter-spacing:normal;white-space:normal;text-shadow:none;--sp:1;overflow:hidden;box-sizing:border-box}.hushq.hqsl{--sp:1.6}.hushq *{box-sizing:border-box}',
