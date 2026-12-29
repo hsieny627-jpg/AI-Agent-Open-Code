@@ -65,7 +65,8 @@ const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><m
 <title>🎤 朗讀 比賽 練功 秘笈</title><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>${CSS}%ZCSS%</style></head><body><script>/* 只有 ⚡ 現場任務（網址 有 ?live=）不用 密碼：只 打 班級＋座號；平常 在家 照舊 要 密碼 */if(/[?&]live=/.test(location.search))window.SCNOPW=1</script>
 ${SCORE}
-<script>${rd('review2/_rec.js')}</script>
+<script>${require('../score/_quiet.js').js}
+${rd('review2/_rec.js')}</script>
 <div id="hd"><div id="gtop"></div></div><div id="app"></div><div id="ov"></div>
 <script>${JS}</script></body></html>`;
 fs.writeFileSync(path.join(D, 'index.html'), html.replace('%ZCSS%', ZW.CSS).replace('</body></html>', SAYW + ZW.HTML + '</body></html>'));

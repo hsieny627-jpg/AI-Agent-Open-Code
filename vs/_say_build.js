@@ -43,7 +43,7 @@ rp('rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd }; })', 'rt: q.rt, nk: q.nk, sq: q.sq
 rp("    document.body.classList.toggle('lsn', items.some(function (i, k) {", "    if ((BK()[items[0] != null ? items[0] : items[1]] || {}).spk) { sayRound(); return; }\n    document.body.classList.toggle('lsn', items.some(function (i, k) {");
 rp('  function tryGo() { var g = VSTRY.g;', fs.readFileSync(path.join(__dirname, '_sayvs.js'), 'utf8').split('/*＝＝＝*/')[1] + '\n  function tryGo() { if (/[?&]tp=say/.test(location.search)) { sayTry(); return; } var g = VSTRY.g;');
 rp("var BACK = '../listen/2026-12-28_ACT/index.html';", "var BACK = '../listen/2026-12-29_SAY/index.html';");
-rp('var QUIET=(function', 'var QUIET0=(function');   /* 換成有口說規則的新版（下面放在最前面）*/
+rp(H.indexOf('window.QUIET=(function') < 0 ? 'var QUIET=(function' : 'window.QUIET=(function', 'var QUIET0=(function');   /* 換成有口說規則的新版（下面放在最前面）*/
 rp('⬅ 換一種遊戲</a>', '⬅ 回試玩頁</a>'); rp('上課的時候：再答 5 題 ➜ 下一場 PK', '再說 5 題 ➜ 下一場 PK'); rp('▶ 再答 5 題，再 PK</button>', '▶ 再說 5 題，再 PK</button>');
 rp('function lsk(i, o) { return o == null || ', 'function lsk(i, o) { return o == null || (!BK()[i].spk || BK()[i].f === BK()[o].f) && ');   /* 口說：兩個人一定是同一種題型（公平），題目、句子不同 */
 const REC = require('./_near.js').near(fs.readFileSync(path.join(ROOT, 'review2/_rec.js'), 'utf8')), S1 = require('../score/_say.js'), QT = require('../score/_quiet.js'), DEMO = fs.readFileSync(path.join(__dirname, '_sayvs.js'), 'utf8').split('/*＝＝＝*/')[2];

@@ -74,7 +74,8 @@ function introGo0() {
     (two ? '<div class="ist two">👥 兩個 人 <b>輪流</b>：🅰 ' + T.ids[0] + ' 先 做 完，再 把 平板 交給 🅱 ' + T.ids[1] + '（另一位 先 不要 看、不要 說 答案 喔）</div>' : '');
   T.who = 0; $('#igo').textContent = two ? '👉 開始（🅰 ' + T.ids[0] + ' 先）' : '👉 開始'; scr('intro');
 }
-function personGo() { T.sv = {}; T.si = 0; T.ii = 0; T.ans = []; T.pts = []; T.recBest = []; T.wr = []; T.t0 = Date.now(); T.svd = 0; $('#swho').textContent = tag();
+function personGo(q1) { if (q1 !== 1 && window.QUIET) { QUIET.once(function () { personGo(1); }, { kind: 'both' }); return; }   /* 🤫 老師 2026-12-29 訊息 143：前後測有聽力題、也要用英文說 ➜ 先演「全程安靜」；時間從按了以後才開始算 */
+  T.sv = {}; T.si = 0; T.ii = 0; T.ans = []; T.pts = []; T.recBest = []; T.wr = []; T.t0 = Date.now(); T.svd = 0; $('#swho').textContent = tag();
   pLoad(function (o, qd) {
     if (RE || P2) { if (o && +o.ii > 0) { T.ii = Math.min(+o.ii || 0, ITEMS.length - 1); T.ans = pArr(o.ans, T.ii); T.pts = pArr(o.pts, T.ii); T.wr = pArr(o.wr, T.ii); T.t0 = Date.now() - (+o.el || 0); } T.svd = 1; fair(P2 ? 'post' : 'pre', function () { if (T.ii > 0) pToast('💾 接著上次：第 ' + (T.ii + 1) + ' 題'); itGo(); }); return; }
     if (qd || (o && o.svd)) { T.svd = 1;   /* 😊 問卷 做過 了 ＝ 不 再 問 */

@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const D = require('./_dream.js'), FL = require('../lesson/_flags.js');
 const J = x => JSON.stringify(x);
 const FX3 = fs.readFileSync(path.join(__dirname, '..', 'review2', '_fx3d.js'), 'utf8');
-const REC = fs.readFileSync(path.join(__dirname, '..', 'review2', '_rec.js'), 'utf8'), LDBJS = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8'), GATE = require('./_gate.js');
+const REC = require('../score/_quiet.js').js + '\n' + fs.readFileSync(path.join(__dirname, '..', 'review2', '_rec.js'), 'utf8'), LDBJS = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8'), GATE = require('./_gate.js');
 /* 第一百二十三次「💭 想 一想」（老師 同意 的 設計稿）：選 職業 以前 先 想「我 最 喜歡 做 什麼」➜ 把 像 的 職業 排 在 最 前面（全部 職業 都 還 在，不 替 學生 選）。每 個 職業 至少 一類（少 ＝ build 失敗）*/
 const LIKE = [['help', '🤝', '幫助 別人', 'doctor,nurse,vet,police officer,firefighter,pharmacist,lawyer,teacher,kindergarten teacher,flight attendant,coach'],
   ['make', '🛠', '動手 做 東西', 'baker,cook,engineer,programmer,game designer,architect,scientist,florist,hairdresser,farmer'],

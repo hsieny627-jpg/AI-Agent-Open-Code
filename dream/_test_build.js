@@ -35,7 +35,7 @@ let J = R.TJS;
 const sub = (a, b) => { if (J.indexOf(a) < 0) die('引擎 找不到：' + a.slice(0, 70)); J = J.split(a).join(b); };
 sub("var FM = TD[F], ITEMS = FM.items, SVL", "var G = qp('g') === '3' ? 3 : 4, FK = 'A', FM = TD.A, ITEMS = FM.items, SVL");
 sub("function me() { return T.ids[T.who]; }", "function me() { return T.ids[T.who]; }\n/* A／B 卷：FORMA 的 班 前測 A、後測 B；其他 班 對調 */\nfunction setForm(id) { var a = TFORMA.indexOf(String(id).slice(0, 3)) >= 0; FK = (F === 'pre') === a ? 'A' : 'B'; FM = TD[FK]; ITEMS = FM.items; if (/^[34]/.test(id)) G = +String(id).charAt(0); }");
-sub("function personGo() { T.sv = {};", "function personGo() { setForm(me()); T.sv = {};");
+sub("  T.sv = {}; T.si = 0; T.ii = 0;", "  setForm(me()); T.sv = {}; T.si = 0; T.ii = 0;");
 sub("/^4\\d{2}(0[1-9]|[12]\\d|30)$/", "/^[34]\\d{2}(0[1-9]|[12]\\d|30)$/");
 sub("var k = STAUD[akey(s)]; if (!k)", "var kk = akey(s), dt = DTAUD[kk], k = dt || L3AUD[kk]; if (!k)"); sub("AU.src = 'st/' + k[0];", "AU.src = (dt ? 'taud/' : 'audio/') + k[0];");
 sub("var a = STAUD[k]; if (!a) { cb(null); return; } REC.ref('st/' + a[0],", "var dt = DTAUD[k], a = dt || L3AUD[k]; if (!a) { cb(null); return; } REC.ref((dt ? 'taud/' : 'audio/') + a[0],");

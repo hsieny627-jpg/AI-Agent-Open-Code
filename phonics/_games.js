@@ -203,8 +203,8 @@ function rec(g){try{if(typeof scLive!=='function'||!scLive()||!g.Q.length||g.sen
 function start(k,opt){opt=opt||{};if(typeof SCON!=='undefined'&&SCON&&!SCID&&typeof scLogin==='function'){scLogin(function(){SCH.close();if(typeof scBar==='function')scBar();start(k,opt)});return}
   G={k:k,q:0,ok:0,score:0,combo:0,res:[],wrong:[],Q:[],t0:Date.now(),lock:-1};if(k==='c25'){G.N=C25N;G.seq=c25Seq();G.gr=opt.gr||c25Gr();G.bw=bkOrder(G.gr);c25Rnd(G)}Object.assign(G,opt.g||{});const g=G,M=GM[k];$('#lobby').hidden=true;const s=$('#game');s.hidden=false;s.onclick=null;$('#quit').hidden=false;$('#ttl').textContent=M.ic+' '+M.nm;
   s.innerHTML='<div class="intro pnl pop"><div class="ie">'+M.ic+'</div><h2>'+M.nm+'</h2><div class="how">'+M.how+'</div><div class="rules">'+(k==='c25'?'<span>📝 25 題：前 15 題 CVC＋最後 10 題 課本（'+(G.gr===4?'四年級 My Home':'三年級 We Can Help')+'）</span><span>🎲 每 一回合 遊戲 組合 都 不一樣</span>':''+(k==='line'?'<span>⚔️ 8 回合</span><span>⏱ 每 回合 30 秒</span>':'<span>📝 一局 5 題</span><span>⏱ 每題 '+M.T+' 秒</span>'))+'<span>⚡ 愈 快 分數 愈 高</span></div><div class="rxb"><button class="say" data-rx="fever">🔥 連對 加倍 是 什麼？</button><button class="say" data-rx="boss">👑 最後 一題 ✖2 是 什麼？</button></div><button class="big" id="go">▶ 開始！</button></div>';
-  $('#go').onclick=async()=>{await countdown();if(alive(g))M.q(g)};if(window.__PHAUTO){$('#go').click();return}
-  if(g.rn>1&&typeof RND!=='undefined'){s.innerHTML='';RND.ban(g.rn,g.re||0,async()=>{if(!alive(g))return;await countdown();if(alive(g))M.q(g)});return}   /* 第九十一次：第 2 次 以後 不 看 說明，直接 開始 */
+  $('#go').onclick=()=>QUIET.once(async()=>{if(!alive(g))return;await countdown();if(alive(g))M.q(g)});   /* 🤫 老師 2026-12-29 訊息 143：有聽力題，先演「全程安靜」*/if(window.__PHAUTO){$('#go').click();return}
+  if(g.rn>1&&typeof RND!=='undefined'){s.innerHTML='';QUIET.once(()=>{if(!alive(g))return;RND.ban(g.rn,g.re||0,async()=>{if(!alive(g))return;await countdown();if(alive(g))M.q(g)})});return}   /* 第九十一次：第 2 次 以後 不 看 說明，直接 開始 */
   if(!LS.g('rx_seen',0)){LS.s('rx_seen',1);ruleShow('fever',()=>ruleShow('boss'))}}
 /* ══ 🎰 拉霸機 ══ */
 function slotQ(g){const real=Math.random()<.5&&realOf().length,w=real?R(realOf()):R(pseOf()),p=parts(w);g.w=w;

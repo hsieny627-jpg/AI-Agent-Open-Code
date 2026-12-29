@@ -6,7 +6,7 @@ D.ABC.A.forEach(x => { if (!fs.existsSync(path.join(R, 'phonics/au', x.au + '.mp
 D.Q.forEach((q, i) => { if (new Set(q.o).size !== 4 || q.o[0] !== q.L) ERR.push('選項錯了 第 ' + i + ' 題'); q.o.forEach((a, j) => q.o.forEach((b, k) => { if (j < k && D.bad(a, b)) ERR.push(`第 ${i} 題 ${a}、${b} 聲音一樣`); })); });
 const data = { all: D.ABC.A.map(x => x.L), au: Object.fromEntries(D.ABC.A.map(x => [x.L, x.au])), set: { a: D.SETS.a.L.split(''), o: D.SETS.o.L.split('') }, nm: { a: D.SETS.a.n, o: D.SETS.o.n }, Q: D.Q.map(q => q.o) };
 const SCORE = require('../score/_client.js').home(0, '../', 'school') + '<script src="../live/fb.js"></script><script>' + rt('live', '_db.js') + '</script><script>' + rt('live', '_xlive_rt.js') + '</script>';
-let h = rt('snd', '_page.html'); h = h.replace('<!--@@SCORE@@-->', () => SCORE).replace('/*@@REC@@*/', () => rt('review2', '_rec.js')).replace('/*@@DATA@@*/', () => JSON.stringify(data)).replace(/@@V:([a-z.]+)@@/g, (m, f) => v(f));
+let h = rt('snd', '_page.html'); h = h.replace('<!--@@SCORE@@-->', () => SCORE).replace('/*@@REC@@*/', () => require('../score/_quiet.js').js + '\n' + rt('review2', '_rec.js')).replace('/*@@DATA@@*/', () => JSON.stringify(data)).replace(/@@V:([a-z.]+)@@/g, (m, f) => v(f));
 if (/@@[A-Z]+/.test(h)) ERR.push('樣板還有沒換掉的地方'); if (ERR.length) { console.log('✖ ' + ERR.join('\n')); process.exit(1); }
 fs.writeFileSync(path.join(__dirname, 'index.html'), h); /* 老師聽錄音的那一頁 ➜ snd/teacher.html（班級、顏色跟老師看板同一份）*/
 { const SC = require('../score/_calc.js'), src = rt('score', '_teacher.js'), cc = new Function('return ' + src.match(/var CCOL=(\{[^;]+\});/)[1])(), cls = [].concat(SC.CLASSES[3], SC.CLASSES[4]).map(String), col = {}; [3, 4].forEach(g => SC.CLASSES[g].forEach((c, i) => { col[c] = cc[g][i]; }));
