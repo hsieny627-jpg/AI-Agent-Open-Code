@@ -8,11 +8,11 @@ var A3ONE = (function () {
   function cov(h) { css(); if (!W) { W = document.createElement('div'); W.id = 'va3w1'; document.body.appendChild(W); } W.innerHTML = h; }
   function unc() { clearTimeout(tm); if (W && W.parentNode) W.parentNode.removeChild(W); W = null; }
   function say(o) { var L = [], seen = {}, add = function (x) { var k = x.w.join(' '); if (!seen[k] && L.length < 5) { seen[k] = 1; L.push(x); } }; (o.L || []).forEach(function (q) { try { VSA3.lines({ ag: q.ag, az: q.zh }, '').forEach(add); } catch (e) { } }); var n = L.length; if (n < 3) VSA3.fall(o.g, o.wd).forEach(function (x) { if (L.length < 3) add(x); }); VSA3.used(L, o.g); L.own = n; return L; }
-  function play(o) { var my = play.id = (play.id || 0) + 1, t0 = Date.now(), end = function (r) { if (my !== play.id) return; play.id++; unc(); o.done(r || null); }; if (!VSA3.on()) { end(null); return; }
+  function play(o) { var my = play.id = (play.id || 0) + 1, t0 = Date.now(), end = function (r) { if (my !== play.id) return; play.id++; unc(); VSLOCK.off(); o.done(r || null); }; if (!VSA3.on()) { end(null); return; } VSLOCK.on();   /* PK 的時候，手指怎麼滑網頁都不動；打完馬上放開，題目頁照樣可以捲 */
     var go = function () { if (my !== play.id) return; if (!VSA3.ok()) { if (!VSA3.on() || Date.now() - t0 > (window.__A3WAIT || 9000)) { end(null); return; } tm = setTimeout(go, 200); return; }
       var L = say(o), P = [{ p5: Math.max(0, (o.ok || 0) - 2), pow: Math.round((o.ok || 0) * 3 / 5), name: o.name || '你', id: o.id || '', say: L, bot: 0 }, { p5: 1, pow: 1, name: '電腦', id: '', say: L.slice(1).concat(L[0]), bot: .56 }]; api.last = { own: L.own, L: L };
       tm = setTimeout(function () { if (my !== play.id) return; unc(); css(); VSA3.pick(P, function (P) { if (my !== play.id) return; VSA3.play({ sides: P, done: end }); }); }, window.__VSFAST ? 30 : Math.max(0, 1300 - (Date.now() - t0))); };
     cov('<b>⚔️ PK！</b><span>用剛剛 5 題的句子對戰</span>'); go(); }
-  var api = { load: function () { VSA3.load(); }, on: VSA3.on, ok: VSA3.ok, st: VSA3.st, play: play, stop: function () { play.id = (play.id || 0) + 1; unc(); VSA3.stop(); }, last: null };
+  var api = { load: function () { VSA3.load(); }, on: VSA3.on, ok: VSA3.ok, st: VSA3.st, play: play, stop: function () { play.id = (play.id || 0) + 1; unc(); VSLOCK.off(); VSA3.stop(); }, last: null };
   return api;
 })();

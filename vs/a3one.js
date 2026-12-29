@@ -1,4 +1,28 @@
-/* vs/a3one.js — node vs/_build.js 產生（不要直接改）：vs/_a3.js ＋ vs/_a3one.js */
+/* vs/a3one.js — node vs/_build.js 產生（不要直接改）：vs/_lock.js ＋ vs/_a3.js ＋ vs/_a3one.js */
+/* vs/_lock.js — 🔒 手指滑來滑去，網頁不會跟著跑（2026-12-29 第一百五十次）
+ * 老師訊息 146：「大部分學生覺得在滑動作答的時候不好操作，常常滑動網頁，甚至不小心滑出網頁外面、不小心關閉網頁。」
+ * ① 手指往哪裡滑，網頁都不動、也不會放大（兩個人同時碰平板，Safari 會以為是「兩根手指放大」）➜ touch-action:none ＋ 擋 gesturestart；真的可以捲動的清單（overflow:auto）照樣可以捲
+ * ② 從最左邊、最右邊往中間滑 ＝ Safari 的「上一頁／下一頁」➜ 擋住（iPadOS 13.4 以後擋得住）。擋住以後 Safari 不會送「點一下」➜ 自己補送，靠邊的按鈕照樣可以按
+ * ③ 萬一還是回到上一頁 ➜ 歷史紀錄自己多放一格，還是在同一頁
+ * 網頁擋不住的（iPad 自己的手勢）：從螢幕最下面往上滑（回主畫面）、從最上面往下拉、四五隻手指 ➜ 遊戲裡手指要按住的東西不可以貼在最下面（vs/a3/acts.js、me.js）
+ * 放在：vs/index.html、vs/say.html（一打開就擋）；vs/a3one.js（一人一台 25 題，只有 PK 的時候擋）。只寫 iOS 14 看得懂的寫法。檢查：node vs/_verify_lock.js */
+var VSLOCK = (function () {
+  var on = 0, E = 32, T = null, dead = 0;
+  function near(x) { return x < E || x > window.innerWidth - E; }
+  function typing(t) { return !!(t && t.closest && t.closest('input,textarea,select,[contenteditable]')); }
+  function ts(e) { if (!on) return; var t = e.changedTouches[0]; if (e.touches.length > 1) { T = null; return; } if (!t || !near(t.clientX) || typing(t.target)) { T = null; return; } if (e.cancelable) e.preventDefault(); T = { id: t.identifier, x: t.clientX, y: t.clientY, t: Date.now() }; }
+  function tm(e) { if (!on || !T) return; var t = pick(e); if (t && Math.abs(t.clientX - T.x) + Math.abs(t.clientY - T.y) > 18) T.mv = 1; }
+  function pick(e) { for (var i = 0; i < e.changedTouches.length; i++) if (T && e.changedTouches[i].identifier === T.id) return e.changedTouches[i]; return null; }
+  function te(e) { if (!on || !T) return; var t = pick(e), g = T, el; if (!t) return; T = null; if (g.mv || Math.abs(t.clientX - g.x) + Math.abs(t.clientY - g.y) > 18 || Date.now() - g.t > 900) return; el = document.elementFromPoint(t.clientX, t.clientY) || t.target; if (!el) return; if (e.cancelable) e.preventDefault(); if (el.click && el.tagName !== 'svg') el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); }
+  function gs(e) { if (on && e.cancelable !== false) e.preventDefault(); }
+  /* 歷史紀錄多放一格：只放一次；要在手指點過以後放（Safari 不理沒有點過就放的）*/
+  function push() { if (!on || dead) return; try { if (!(history.state && history.state.vslock)) history.pushState({ vslock: 1 }, ''); } catch (e) { dead = 1; } }
+  function pop() { if (!on || dead) return; try { if (!(history.state && history.state.vslock)) history.pushState({ vslock: 1 }, ''); } catch (e) { dead = 1; } }
+  var O = { passive: false, capture: true }, wired = 0;
+  function wire() { if (wired) return; wired = 1; document.addEventListener('touchstart', ts, O); document.addEventListener('touchmove', tm, { passive: true, capture: true }); document.addEventListener('touchend', te, O); document.addEventListener('touchcancel', function () { T = null; }, true); document.addEventListener('gesturestart', gs, O); document.addEventListener('gesturechange', gs, O); document.addEventListener('touchend', push, true); document.addEventListener('click', push, true); window.addEventListener('popstate', pop);
+    var s = document.createElement('style'); s.textContent = 'html.vslk,html.vslk body{touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none}html.vslk body{-webkit-user-select:none;user-select:none}html.vslk input,html.vslk textarea{-webkit-user-select:text;user-select:text;touch-action:manipulation}'; (document.head || document.documentElement).appendChild(s); }
+  return { on: function () { on = 1; wire(); document.documentElement.classList.add('vslk'); }, off: function () { on = 0; T = null; document.documentElement.classList.remove('vslk'); }, is: function () { return on; } };
+})();
 /* vs/_a3.js — 🆕 3D 對戰接進 ⚔️ 左右對戰（2026-12-27 第一百五十次，老師訊息 92 第 11 點「3D 遊戲暫時全部換進左右對戰」、訊息 104「明天請某些班級的全部學生試玩新的左右對戰 25 題闖關」）
  * 每答完 5 題 ➜ 一場 3D 對戰（約 22 秒，每一場換一種）➜ 再答 5 題 … 做到目標題數、時間到為止（老師 2026-12-28 訊息 131：「學生必須答完 5 題，才能進入 PK 戰鬥的遊戲畫面。」以前 3 題 ＝ AI 自己定的）。
  * 🔒 對戰的輸贏不算進 💯 正確率、⚡ 速度分數；答對幾題只決定「對戰開始的時候有多強」。
@@ -111,11 +135,11 @@ var A3ONE = (function () {
   function cov(h) { css(); if (!W) { W = document.createElement('div'); W.id = 'va3w1'; document.body.appendChild(W); } W.innerHTML = h; }
   function unc() { clearTimeout(tm); if (W && W.parentNode) W.parentNode.removeChild(W); W = null; }
   function say(o) { var L = [], seen = {}, add = function (x) { var k = x.w.join(' '); if (!seen[k] && L.length < 5) { seen[k] = 1; L.push(x); } }; (o.L || []).forEach(function (q) { try { VSA3.lines({ ag: q.ag, az: q.zh }, '').forEach(add); } catch (e) { } }); var n = L.length; if (n < 3) VSA3.fall(o.g, o.wd).forEach(function (x) { if (L.length < 3) add(x); }); VSA3.used(L, o.g); L.own = n; return L; }
-  function play(o) { var my = play.id = (play.id || 0) + 1, t0 = Date.now(), end = function (r) { if (my !== play.id) return; play.id++; unc(); o.done(r || null); }; if (!VSA3.on()) { end(null); return; }
+  function play(o) { var my = play.id = (play.id || 0) + 1, t0 = Date.now(), end = function (r) { if (my !== play.id) return; play.id++; unc(); VSLOCK.off(); o.done(r || null); }; if (!VSA3.on()) { end(null); return; } VSLOCK.on();   /* PK 的時候，手指怎麼滑網頁都不動；打完馬上放開，題目頁照樣可以捲 */
     var go = function () { if (my !== play.id) return; if (!VSA3.ok()) { if (!VSA3.on() || Date.now() - t0 > (window.__A3WAIT || 9000)) { end(null); return; } tm = setTimeout(go, 200); return; }
       var L = say(o), P = [{ p5: Math.max(0, (o.ok || 0) - 2), pow: Math.round((o.ok || 0) * 3 / 5), name: o.name || '你', id: o.id || '', say: L, bot: 0 }, { p5: 1, pow: 1, name: '電腦', id: '', say: L.slice(1).concat(L[0]), bot: .56 }]; api.last = { own: L.own, L: L };
       tm = setTimeout(function () { if (my !== play.id) return; unc(); css(); VSA3.pick(P, function (P) { if (my !== play.id) return; VSA3.play({ sides: P, done: end }); }); }, window.__VSFAST ? 30 : Math.max(0, 1300 - (Date.now() - t0))); };
     cov('<b>⚔️ PK！</b><span>用剛剛 5 題的句子對戰</span>'); go(); }
-  var api = { load: function () { VSA3.load(); }, on: VSA3.on, ok: VSA3.ok, st: VSA3.st, play: play, stop: function () { play.id = (play.id || 0) + 1; unc(); VSA3.stop(); }, last: null };
+  var api = { load: function () { VSA3.load(); }, on: VSA3.on, ok: VSA3.ok, st: VSA3.st, play: play, stop: function () { play.id = (play.id || 0) + 1; unc(); VSLOCK.off(); VSA3.stop(); }, last: null };
   return api;
 })();

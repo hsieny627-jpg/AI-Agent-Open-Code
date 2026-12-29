@@ -139,20 +139,24 @@
     L.forEach(function (q, i) { put3(q, x0 + w[i][1], top + h / 2 + (i === 1 ? 0 : st), w[i][0], h, f); }); }
   function put3(q, x, y, w, h, f) { q.w = w; q.h = h; q.x = q.hx = x; q.yy = q.hy = y; var t = q.el.style; t.left = (x - w / 2).toFixed(1) + 'px'; t.top = (y - h / 2).toFixed(1) + 'px'; t.width = w.toFixed(1) + 'px'; t.height = h.toFixed(1) + 'px'; t.fontSize = f.toFixed(1) + 'px'; }
 
-  /* ══ 🏀 投球：抓住球，往那個字甩出去 ══ */
+  /* ══ 🏀 投球：點一下那個字，球就投進去。2026-12-29 老師訊息 146：「大部分學生覺得在滑動作答的時候不好操作，常常滑動網頁，甚至不小心滑出網頁外面」➜ 改成點一下（從球往那個字甩出去也還是可以）══ */
   function ballR(g, s) { return clamp(Math.min(g.hw * .092, (g.y1 - s.cy0) * .15), 27, 60); }
   ACT.flick = {
-    bg: 'bg_hoop.jpg', pre: ['ball.webp'], how: '抓住<u>籃球</u>，往那個字<u>甩出去</u>！', card: '抓住籃球，往對的字甩出去', three: 3, dur: 1.3, rr: .14,
+    bg: 'bg_hoop.jpg', pre: ['ball.webp'], how: '<u>點一下</u>對的字，<u>投籃</u>！', card: '點一下對的字，籃球就投進去', three: 3, dur: .95, rr: .14,
     lay: function (g, s) { var rm = this.rim(g, s); tri(g, s, rm * 1.6, g.y1 - ballR(g, s) * 2.05 - 8, rm); },
     rim: function (g, s) { return clamp(ballR(g, s) * .78, 21, 40); },
     start: function (g, s, A) { A.st = 0; A.aim = null; A.pop = g.t; A.B = null; three(g, s); },
     home: function (g, s) { return [X0(g, s) + g.hw / 2, g.y1 - ballR(g, s) - 4]; },
     aimAt: function (g, s, bx, by, dx, dy) { var r = null, b = .5, a = Math.atan2(dy, dx); if (dy > -.08 * hyp(dx, dy)) return null; T(s).forEach(function (q) { var a1 = Math.atan2(q.yy - by, q.x - q.w * .36 - bx), a2 = Math.atan2(q.yy - by, q.x + q.w * .36 - bx), am = Math.atan2(q.yy - by, q.x - bx), d = a >= Math.min(a1, a2) && a <= Math.max(a1, a2) ? Math.abs(a - am) * .25 : Math.min(Math.abs(a - a1), Math.abs(a - a2)); d += hyp(q.x - bx, q.yy - by) * .00012; if (d < b) { b = d; r = q; } }); return r; },
     dir: function (t) { var v = vel(t); return hyp(v[0], v[1]) > 260 ? v : [t.x - t.x0, t.y - t.y0]; },
-    dn: function (g, s, t, A) { var h = this.home(g, s), R = ballR(g, s); if (A.st === 2) return; if (A.nx) { t.on = 0; return; } if (t.y > h[1] - R * 1.7 || hyp(t.x - h[0], t.y - h[1]) < R * 2.2) { A.st = 1; A.aim = null; A.gx = A.bx || h[0]; A.gy = A.by || h[1]; } else { t.on = 0; help(g, s); } },
+    /* 手一碰到字（或那個字下面的籃框），球馬上飛出去 */
+    hit: function (g, s, x, y) { var q = at(s, x, y, 7), rm = this.rim(g, s); if (!q) T(s).forEach(function (z) { if (!q && Math.abs(x - z.x) < rm * 1.35 && y > z.yy && y < z.yy + z.h / 2 + rm * 1.6) q = z; }); return q; },
+    shoot: function (g, s, A, q, x, y, v) { var rm = this.rim(g, s), ry = q.yy + q.h / 2 + rm * .32; A.aim = null; A.st = 2; A.F = { x: x, y: y, q: q, rx: q.x, ry: ry, ay: Math.min(ry - ballR(g, s) * 1.5, q.yy - 2), t: 0, d: clamp(hyp(q.x - x, ry - y) / 1200, .2, .36), sp: 10 + Math.min(16, v / 90) }; },
+    dn: function (g, s, t, A) { var h = this.home(g, s), R = ballR(g, s), q; if (A.st === 2) return; if (A.nx) { t.on = 0; return; } q = this.hit(g, s, t.x, t.y); if (q) { t.on = 0; this.shoot(g, s, A, q, A.bx || h[0], A.by || h[1], 900); return; } if (t.y > h[1] - R * 1.7 || hyp(t.x - h[0], t.y - h[1]) < R * 2.2) { A.st = 1; A.aim = null; A.gx = A.bx || h[0]; A.gy = A.by || h[1]; } else { t.on = 0; help(g, s); } },
     mv: function (g, s, t, A) { if (A.st !== 1) return; var d = this.dir(t); A.aim = hyp(t.x - t.x0, t.y - t.y0) > 16 ? this.aimAt(g, s, t.x, t.y, d[0], d[1]) : null; },
-    up: function (g, s, t, A) { if (A.st !== 1) return; var d = this.dir(t), v = hyp(d[0], d[1]), q = at(s, t.x, t.y, 0) || (hyp(t.x - t.x0, t.y - t.y0) > 16 ? this.aimAt(g, s, t.x, t.y, d[0], d[1]) : null); A.aim = null; if (!q) { A.st = 0; A.bk = [t.x, t.y, g.t]; if (t.L < 16) help(g, s); return; } var rm = this.rim(g, s), ry = q.yy + q.h / 2 + rm * .32; A.st = 2; A.F = { x: t.x, y: t.y, q: q, rx: q.x, ry: ry, ay: Math.min(ry - ballR(g, s) * 1.5, q.yy - 2), t: 0, d: clamp(hyp(q.x - t.x, ry - t.y) / 1200, .2, .36), sp: 10 + Math.min(16, v / 90) }; },
-    path: function (g, s, q) { var h = this.home(g, s), k = .40; return [[h[0], h[1], 0], [h[0], h[1], 1], [lerp(h[0], q.x, .12), lerp(h[1], q.yy, .12), 1], [lerp(h[0], q.x, k), lerp(h[1], q.yy, k), 1], [lerp(h[0], q.x, k + .06), lerp(h[1], q.yy, k + .06), 0]]; },
+    up: function (g, s, t, A) { if (A.st !== 1) return; var d = this.dir(t), v = hyp(d[0], d[1]), q = at(s, t.x, t.y, 0) || (hyp(t.x - t.x0, t.y - t.y0) > 16 ? this.aimAt(g, s, t.x, t.y, d[0], d[1]) : null); A.aim = null; if (!q) { A.st = 0; A.bk = [t.x, t.y, g.t]; if (t.L < 16) help(g, s); return; } this.shoot(g, s, A, q, t.x, t.y, v); },
+    /* 示範：小手移到那個字上面，點一下 */
+    path: function (g, s, q) { var h = this.home(g, s), x = q.x + q.w * .12, y = q.yy + q.h * .12, a = lerp(h[0], x, .45), b = lerp(h[1], y, .45); return [[a, b, 0], [lerp(a, x, .7), lerp(b, y, .7), 0], [x, y, 0], [x, y, 1], [x, y, 1], [x, y, 0]]; },
     wait: function (g, s, A) { return A.st === 2 || A.nx; },
     ball: function (c, x, y, r, a, al) { if (al !== undefined) c.globalAlpha = al; cell(c, 'ball.webp', a, 12, x, y, r, 0); c.globalAlpha = 1; },
     /* 籃框：後半圈、（球）、網子＋前半圈 */
@@ -165,7 +169,7 @@
       if (A.B) { A.B.t += dt; A.B.vy += 1700 * dt; A.B.x += A.B.vx * dt; A.B.y += A.B.vy * dt; me.ball(c, A.B.x, A.B.y, R * .75, A.a * 2, clamp(1.4 - A.B.t / .5, 0, 1)); if (A.B.t > .7) A.B = null; }
       if (!g.need(s) || F) { A.bx = 0; return; }
       if (A.st === 1 && t) { A.gx += (t.x - A.gx) * Math.min(1, dt * 34); A.gy += (t.y - A.gy) * Math.min(1, dt * 34); if (A.aim) { var D = [], i; for (i = 1; i < 10; i++) { k = i / 10; var v = 1 - k, ry = yy(A.aim), ay = ry - R * 1.5; D.push([v * v * A.gx + 2 * v * k * (A.gx + A.aim.x) / 2 + k * k * A.aim.x, v * v * A.gy + 2 * v * k * (Math.min(A.gy, ay) - 50) + k * k * ay]); } dots(c, D, '#fff3c0', 6); frame(c, A.aim, GOLD, 6, 5, me.rr); } me.ball(c, A.gx, A.gy, R * 1.16, A.a); return; }
-      k = clamp((g.t - (A.pop || 0)) / .24, 0, 1); var bx = h[0], by = h[1], z = g.t - (A.pop || 0); if (A.bk && g.t - A.bk[2] < .18) { var w = eo((g.t - A.bk[2]) / .18); bx = lerp(A.bk[0], bx, w); by = lerp(A.bk[1], by, w); } else if (z > 1.2) by -= Math.abs(Math.sin((z - 1.2) * 3.2)) * Math.max(0, 10 * Math.min(1, z - 1.2)); A.bx = bx; A.by = by; c.fillStyle = 'rgba(0,0,0,.38)'; c.beginPath(); c.ellipse(h[0], h[1] + R * .96, R * .9, R * .2, 0, 0, TAU); c.fill(); ring(c, h[0], h[1], R + 9 + Math.sin(g.t * 3) * 2, '#ffffff', 3, .65); me.ball(c, bx, by, R * eo(k), A.a); } };
+      k = clamp((g.t - (A.pop || 0)) / .24, 0, 1); var bx = h[0], by = h[1], z = g.t - (A.pop || 0); if (A.bk && g.t - A.bk[2] < .18) { var w = eo((g.t - A.bk[2]) / .18); bx = lerp(A.bk[0], bx, w); by = lerp(A.bk[1], by, w); } else if (z > 1.2) by -= Math.abs(Math.sin((z - 1.2) * 3.2)) * Math.max(0, 10 * Math.min(1, z - 1.2)); A.bx = bx; A.by = by; c.fillStyle = 'rgba(0,0,0,.38)'; c.beginPath(); c.ellipse(h[0], h[1] + R * .96, R * .9, R * .2, 0, 0, TAU); c.fill(); me.ball(c, bx, by, R * eo(k), A.a); } };
 
   /* 離這個點最近的字牌（m ＝ 差多少還算）*/
   function near(s, x, y, m) { var r = null, b = m; T(s).forEach(function (q) { var d = hyp(Math.max(0, Math.abs(x - q.x) - q.w / 2), Math.max(0, Math.abs(y - q.yy) - q.h / 2)); if (d < b) { b = d; r = q; } }); return r; }

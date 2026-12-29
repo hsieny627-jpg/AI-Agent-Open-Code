@@ -27,7 +27,7 @@
 | 🎧 試聽頁（老師 12/27 選了 B＋C，見上面）| https://hsieny627-jpg.github.io/AI-Agent-Open-Code/listen/2026-12-26_RD/ ：現在的、A 女生說故事、B 女生老師示範、C 男生說故事（Qwen3-TTS 1.7B，Apache-2.0；聽寫一個字都沒錯）。老師選了才全部換；換了以後要重新確認錄音分數正常（`REC.score` 拿示範聲音比發音和語調）、`SPD0` 改回 '1' |
 
 ## 2026-12-24 第一百五十次
-- 🎤 第一次按錄音先演「iPad 會跳出視窗，請務必點同意（允許）」動畫（共用 `review2/_rec.js` `REC.gate`，規格 `review2/CLAUDE.md` 最上面）。量測 `ONLY=朗讀 node review2/_verify_150.js micpage`。
+- 🎤 第一次按錄音先演「iPad 跳出視窗，務必點〔允許〕才能錄音」動畫（2026-12-29 老師訊息 148 ＝ 一律寫〔允許〕）（共用 `review2/_rec.js` `REC.gate`，規格 `review2/CLAUDE.md` 最上面）。量測 `ONLY=朗讀 node review2/_verify_150.js micpage`。
 - 整支 `_verify_124.js` 要 8 分鐘以上 ➜ `PART=1/6 node reading/_verify_124.js`（1～6 分開同時跑）。
 
 ## 2026-12-18 第一百二十九次（先讀）— 整篇 分數 兩個 數字（老師 Q4 甲＋乙）
