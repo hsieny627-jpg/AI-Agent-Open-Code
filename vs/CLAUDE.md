@@ -9,6 +9,9 @@
 - **愈快答對，威力愈大（1～5）**：`Math.floor(剩下的時間比例 × 5) + 1`；打掉的血 14／20／28／38／50；特效愈大、愈多。口說題寫「說得愈清楚，招式愈強」。
 - **畫面（老師訊息 154：嚴禁幼稚、無聊、老套；要最酷、最帥、最震撼）**：格鬥遊戲的樣子——擂台 ＝ `world1/sky/sk_*`（一場一個，三層）；戰士 ＝ 去背大圖 `vs/a3/h/*.webp`（自己在 PK 選的主角）；招式卡和飛過去的武器 ＝ **老師畫的 12 把武器** `rpg/shop/s07xxi.webp`；威力 3 以上先有必殺特寫（戰士臉部放大＋招式大字），威力 5 多一行 MAX POWER。🔒 不可以再用程式自己畫龍頭、鎚子、星星這種簡單的圖形。
 - 12 招：FIRE DRAGON、THUNDER HAMMER、ICE STORM、STAR RAIN、DARK SLASH、WIND ARROWS、GALAXY BLAST、HOLY SPEAR、TIME BREAK、SWORD BEAM、METEOR CRASH、PHOENIX CLAW（`SKM`；特效 `SKK`）。英文正下方中文；3 招不重複，12 招輪完才再出現。
+- **最後一擊**（老師訊息 157）：每一場 PK 贏的人選一招，最大威力，一招 K.O.（`strike(cb, W)`，W ＝ 贏的那一邊；平手、電腦贏 ＝ 不演）。
+- **只玩出招**：現場任務〔⚡ 答對就出招（格鬥）〕＝ `pm:'stk'`（`STK()`）：沒有 PK，也不下載 3D 對戰的檔；開場動畫 `_pmdemo.js` `stk`。量測 `M=stk node vs/_verify_live7.js`。
+- **7 種保留自己的手勢**（老師訊息 158：只有點 ＝ 千篇一律）；滑不準、只碰到對的字就放開 ＝ 也算（`acts.js` `tapQ`）。畫面只教手勢，不寫「點一下也可以」。量測 `node vs/_verify_tap.js`（兩根手指同時點、點錯不算、最後一擊）。
 - **不影響成績**（正確率、遊戲分數照舊）；作答的時候畫面不動，出招是另外一頁。光：最亮的白光 ≦ 0.18，不閃。
 - 量測：`VP=1024x690 node vs/_verify_stk.js`（`PG=say.html` ＝ 口說頁）；指定招式 `M='[[1,1,6],[10,1,11]]'`；12 種特效一次看完 ＝ 開頁前設 `window.__VSFXT`。`__VSFAST` 會跳過出招，要一起量加 `__VSSTK=1`。
 

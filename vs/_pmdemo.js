@@ -3,9 +3,10 @@
  * 用 在：① vs/pm.html（老師 大螢幕〔🎬 玩法 秒懂 動畫〕、在家 看）② 平板 開場 說明（`_vs.js` intro：老師 選 了 哪 一種 就 演 哪 一種）
  * 只 改 這裡 的 字 和 動畫；玩法 本身 在 `_vs.js` PMS。 */
 const PMD = {
-  ORD: ['me', 'a3', 'dragon', 'tf', 'spot', 'train', 'balloon'],
-  NAME: { me: ['🆕', '你就是主角（7 種 3D 對戰）'], a3: ['⚔️', '3D 對戰（19 種）'], dragon: ['🐾', '戰士 寵物'], tf: ['⚡', '真假 兩步'], spot: ['🔍', '找碴 掃描'], train: ['🚂', '句子 列車'], balloon: ['☄️', '流星 符文'], auto: ['🔀', '每 回合 自動 換'] },
+  ORD: ['stk', 'me', 'a3', 'dragon', 'tf', 'spot', 'train', 'balloon'],
+  NAME: { stk: ['⚡', '答對就出招（格鬥）'], me: ['🆕', '你就是主角（7 種 3D 對戰）'], a3: ['⚔️', '3D 對戰（19 種）'], dragon: ['🐾', '戰士 寵物'], tf: ['⚡', '真假 兩步'], spot: ['🔍', '找碴 掃描'], train: ['🚂', '句子 列車'], balloon: ['☄️', '流星 符文'], auto: ['🔀', '每 回合 自動 換'] },
   STEP: {
+    stk: ['答對 1 題 ➜ <b>馬上選一招</b>', '愈快答對 ➜ <b>招式愈強</b>', '打倒對手 ＝ <b>K.O.！</b>（輸贏不算進成績）'],
     me: ['先答 <b>5 題</b>：答對愈多，開場的武器愈強', '用這 5 題的句子 <b>PK</b>：手指一滑，你的主角就出招', '排好一句 ➜ <b>大招</b>！再答 5 題 ➜ 下一場（輸贏不算進成績）'],
     a3: ['兩個人一起答 <b>5 題</b>，答對 ＝ ⚡ 能量', '打一場 <b>3D 對戰</b>：看中文，照順序點英文字', '再答 5 題 ➜ <b>換一種</b> 3D 對戰（輸贏不算進成績）'],
     dragon: ['你 的 戰士＋寵物 上場', '👆 點 <b>對</b> 的 光球', '✔ 寵物 衝 過去 撈 回來'],
@@ -81,6 +82,7 @@ const PMD = {
     const TH = m => '<img src="../listen/2026-12-24_A3/th/' + m + '.jpg" alt="">';
     const TM = m => '<img src="../listen/2026-12-28_ACT/th/me_' + m + '.jpg" alt="">';
     if (pm === 'me') b = '<div class="c c1"><div class="q3">答 5 題</div><div class="tk t5"><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span></div><em>⚡ 武器變強</em></div><div class="ar a1">➜</div><div class="c c2">' + TM('blade') + '<i class="fg">👆</i><em>手指一滑就出招</em></div><div class="ar a2">➜</div><div class="c c3">' + TM('race') + TM('hoop') + TM('snake') + '<em>排好一句 ＝ 大招！</em></div>';
+    else if (pm === 'stk') b = '<div class="c c1"><div class="q3">答對 1 題</div><div class="tk"><span>✅</span></div><em>愈快愈強</em></div><div class="ar a1">➜</div><div class="c c2"><img src="../rpg/shop/s0702i.webp" alt=""><i class="fg">👆</i><em>選一招</em></div><div class="ar a2">➜</div><div class="c c3"><img src="../listen/2026-12-28_ACT/th/stk1.jpg" alt=""><img src="../listen/2026-12-28_ACT/th/stk2.jpg" alt=""><img src="../listen/2026-12-28_ACT/th/stk3.jpg" alt=""><em>打倒對手！</em></div>';
     else if (pm === 'a3') b = '<div class="c c1"><div class="q3">答 5 題</div><div class="tk t5"><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span></div><em>⚡⚡⚡ 能量</em></div><div class="ar a1">➜</div><div class="c c2">' + TH('hoop') + '<em>3D 對戰 22 秒</em></div><div class="ar a2">➜</div><div class="c c3">' + TH('dragon') + TH('race') + TH('light') + '<em>每一場都不同</em></div>';
     else if (pm === 'dragon') b = q + '<div class="w w1">He is tall.</div><div class="w w2">She is tall.</div><div class="w w3">She are tall.</div><img class="pi hi" src="../rpg/chars/b31.jpg" alt=""><img class="pi pe" src="../rpg/pets/p07.jpg" alt="">' + h + ok;
     else if (pm === 'tf') b = q + '<div class="w">She <span class="bw">are</span> tall.</div><div class="b yes">⭕</div><div class="b no">❌</div>' + h + ok;
@@ -88,7 +90,7 @@ const PMD = {
     else if (pm === 'train') b = q + '<div class="tr"><div class="c c1"></div><div class="c c2"></div><div class="c c3"></div></div><div class="go">🚂 開車</div>' + h;
     else if (pm === 'balloon') b = q + '<div class="w w1">He is tall.</div><div class="w w2">She is tall.</div><div class="w w3">She is short.</div>' + h + ok;
     else b = '<div class="r"><span>🐾</span><span>⚡</span><span>🔍</span><span>🚂</span><span>☄️</span></div>';
-    return '<div class="pmd ' + (pm === 'me' ? 'a3' : pm) + '">' + b + '</div><div class="pmst">' + (PMD.STEP[pm] || []).map((s, i) => '<span>' + (i + 1) + ' ' + s + '</span>').join('') + '</div>';
+    return '<div class="pmd ' + (pm === 'me' || pm === 'stk' ? 'a3' : pm) + '">' + b + '</div><div class="pmst">' + (PMD.STEP[pm] || []).map((s, i) => '<span>' + (i + 1) + ' ' + s + '</span>').join('') + '</div>';
   }
 };
 if (typeof module !== 'undefined') module.exports = PMD;
