@@ -162,12 +162,14 @@
     if (!id) h += T ? '<div class="sb">👆 按 上面 的〔🔑 登入〕</div>' : '<button type="button" class="gbig" id="r2glog"><span class="gf">👉</span>🔑 第一步：按 這裡 登入</button><div class="gdemo"><span class="gd1">🏫 班級</span><span class="ga">➜</span><span class="gd2">🪑 座號</span><span class="ga">➜</span><span class="gd3">✅</span></div><div class="sb">登入 以後，馬上 出現 你 的 第一個 任務。</div>';
     else if (c >= L.length) h += '<div class="mall">🏆 全部 完成！你 太 棒 了！</div><div class="sb">想 再 寫 一篇、再 玩 一次？點 上面 任何 一格。</div>';
     else { var n = L[c]; h += '<a class="big" id="r2mgo" href="' + n.go + '"><span>' + n.ic + '</span><span>現在 做：' + n.t + (n.wt ? ' <span style="display:inline-block;white-space:nowrap;font-size:.8em">（' + n.wt + '）</span>' : '') + ' ▶</span></a><div class="sb">' + n.s + '</div>' + (!tch() && n.w ? '<div class="mwhy"><div><b>🎯 重點</b>' + n.w + '</div>' + (L[c + 1] ? '<div><b>➡ 下一步</b>' + L[c + 1].ic + ' ' + L[c + 1].t + '</div>' : '') + '</div>' : '') + (n.skip ? '<button class="sk" id="r2msk">⏭ 下次 再 背（先 做 下一個）</button>' : ''); }
-    h += '</div>' + scoreH(id) + cardH(id); var w = wallH(id, s); return w && WL.n < 3 ? w + h : h + w; }
+    h += '</div>' + scoreH(id) + statH(id) + cardH(id); var w = wallH(id, s); return w && WL.n < 3 ? w + h : h + w; }
   /* ❤️ 心情小卡 MOOD CARD（老師 2026-12-27；舊名 心情救生卡）：做過的人，地圖下面有自己的卡（card.html）；換一台平板 ➜ sync() 會問雲端 */
   function cardH(id) { return !tch() && ids(id).some(function (i) { return !!ls('r2lx:' + i); }) ? '<a class="r2wl crd" id="r2crd" href="card.html"><span class="wi">❤️</span><span>我的「心情小卡」 ▶<small>MOOD CARD｜難過的時候，打開它</small></span></a>' : ''; }   /* 還沒給滿 3 份 ＝ 在最上面；給滿了 ＝ 在〔現在做〕下面 */
   /* 📊 我的分數（老師 2026-12-27 訊息 102：學生如何得知自己前測和後測的分數？）：做過前測就有；點了 ＝ 跟學習單一樣的表格（_score150.js）*/
   function scoreI(id) { return !window.R2SC || !pp() || !id ? [] : ids(id).filter(function (i) { return R2SC.rows(i, needRe(i)).length; }); }
   function scoreH(id) { return scoreI(id).length ? '<button type="button" class="r2wl scr" id="r2scb"><span class="wi">📊</span><span>我的分數 ▶<small>前測、後測' + (advLast(id) && !plOn(id) ? '｜抄到學習單' : '') + '</small></span></button>' : ''; }
+  /* 📊 我的成長報告（老師 2026-12-29 訊息 150：統計數據秒懂動畫）：前測、第一次後測都做完的人才有；stat.html 只看得到自己的分數＋全班的平均 */
+  function statH(id) { return !tch() && id && ids(id).every(function (i) { return !!ls('r2t2:post:' + i); }) ? '<a class="r2wl scr" id="r2stat" href="stat.html?back=1&ids=' + ids(id).join(',') + '"><span class="wi">📈</span><span>我的成長報告 ▶<small>前測、後測的數字，在說什麼？</small></span></a>' : ''; }
   /* 📱 班級動態牆（2026-12-25 第一百五十次）：老師在老師專區〔📱 動態牆〕打開「同學互相給回饋」（rooms/9000/r2fb/班）➜ 寫完短文的學生，大廳最上面出現一顆大按鈕；
    * 還沒給滿 3 份 ＝「看 3 位同學的影片」；給滿了 ＝ 有新的信才寫「你收到 N 封信」。老師沒開 ＝ 什麼都沒有（大廳只留任務地圖）。 */
   var WL = { on: 0, n: 0, u: 0, t: 0, id: '' };
