@@ -466,7 +466,7 @@ function seBox(){var g4=String((H&&H.cls)||'').charAt(0)==='4',sp=CRS.seS==='b'?
 /* ⚔️ 一個人一台的 25 題闖關：每答 5 題 PK 一場（cfg.pk5）。老師 2026-12-29 訊息 135、137：「以上這 7 種學習遊戲都可以套用在 : 所有的題目 以及 25 題闖關」，優先三、四年級期末新版、期末句型。一打開 ＝ 關（原本的樣子）；開 ＝ 限時自動多 5 分鐘；輸贏不算成績 */
 function pk5Is(){return CRS.set==='se'||/^f2[a-e]$/.test(CRS.set)}
 function pk5On(){return !!CRS.pk5&&pk5Is()}
-function pk5Box(){return '<div class="note">⚔️ 每答 5 題，PK 一場：</div><div class="pmg r2sg">'+[['','關（原本）','只有答題'],['1','⚔️ 開（7 種 3D 對戰）','你就是主角，一場 30 秒；限時自動多 5 分鐘；輸贏不算成績']].map(function(x){return '<button data-pk5="'+x[0]+'" class="pmb'+(!!CRS.pk5===!!x[0]?' on':'')+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')+'</div>'}
+function pk5Box(){return '<div class="note">⚔️ 每答 5 題，PK 一場：</div><div class="pmg r2sg" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">'+[['','關（原本）','只有答題'],['1','⚔️ 開（7 種 3D 對戰）','你就是主角，一場 30 秒；限時自動多 5 分鐘；輸贏不算成績']].map(function(x){return '<button data-pk5="'+x[0]+'" class="pmb'+(!!CRS.pk5===!!x[0]?' on':'')+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pk5]');if(!b)return;CRS.pk5=b.getAttribute('data-pk5')?1:0;CRS.min=0;crDraw()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ses]');if(!b)return;CRS.seS=b.getAttribute('data-ses');crDraw()});
 /* 2026-12-13 第一百一十七次：🧱 三年級 第三課〔基本〕6 個 主題（set 'l3b'，cfg.pk ＝ 主題 1～6；cfg.sp ＝ 🎤 說 的 題 a 選 句子／b 真的 錄音，老師 開 任務 前 決定；平板 ＝ g3l3/bN/index.html?live=0班）*/
