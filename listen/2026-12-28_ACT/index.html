@@ -28,7 +28,7 @@ h1{font-size:36px;line-height:1.25;text-align:center;font-weight:900}h1 u{text-d
 <script>
 (function(){'use strict';
 function $(i){return document.getElementById(i)}
-var L=[['race','🏎 極速賽車','騎上你的重機<br>左右滑，開到對的字'],['hoop','🏀 空中灌籃','手拿籃球，甩向對的字<br>排好一句，跳起來灌籃'],['siege','🏹 彈弓攻城','往後拉，把弓拉滿<br>放開，射垮對手的高塔'],['blade','⚔️ 劍氣對決','劃過去，切開對的字<br>你就揮出那一劍'],['light','🔆 神殿光束','轉時光輪，照對的水晶<br>放開，光打中對手'],['snake','🐉 神龍爭霸','手指帶你的龍往前飛<br>吃對的字，吐出光球'],['gem','💎 水晶連線','手指連成一句<br>你在空中畫出魔法']];
+var L=[['race','🏎 極速賽車','騎上你的重機<br>左右滑，開到對的字'],['hoop','🏀 空中灌籃','點一下對的字，球就投進去<br>排好一句，跳起來灌籃'],['siege','🏹 彈弓攻城','往後拉，把弓拉滿<br>放開，射垮對手的高塔'],['blade','⚔️ 劍氣對決','劃過去，切開對的字<br>你就揮出那一劍'],['light','🔆 神殿光束','轉時光輪，照對的水晶<br>放開，光打中對手'],['snake','🐉 神龍爭霸','手指帶你的龍往前飛<br>吃對的字，吐出光球'],['gem','💎 水晶連線','手指連成一句<br>你在空中畫出魔法']];
 var F=location.search,O={two:'0',now:'0',g:'4'};try{var o=JSON.parse(localStorage.getItem('act3o')||'{}');['two','now','g'].forEach(function(k){if(/^[0-4]$/.test(o[k]||''))O[k]=o[k]})}catch(e){}
 $('grid').innerHTML=L.map(function(x){return '<button class="gm" data-m="me_'+x[0]+'"><i style="background-image:url(th/me_'+x[0]+'.jpg)"></i><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join('')+'<div class="gm sr"><em>★</em><button id="g8"><b>大家覺得好玩嗎？</b></button><a href="old.html">看 12 月 28 日的版本</a></div>';
 function pt(){[].forEach.call(document.querySelectorAll('.bar span'),function(s){var k=s.getAttribute('data-k');[].forEach.call(s.children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===O[k])})})}pt();

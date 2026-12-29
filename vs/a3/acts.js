@@ -156,7 +156,7 @@
     mv: function (g, s, t, A) { if (A.st !== 1) return; var d = this.dir(t); A.aim = hyp(t.x - t.x0, t.y - t.y0) > 16 ? this.aimAt(g, s, t.x, t.y, d[0], d[1]) : null; },
     up: function (g, s, t, A) { if (A.st !== 1) return; var d = this.dir(t), v = hyp(d[0], d[1]), q = at(s, t.x, t.y, 0) || (hyp(t.x - t.x0, t.y - t.y0) > 16 ? this.aimAt(g, s, t.x, t.y, d[0], d[1]) : null); A.aim = null; if (!q) { A.st = 0; A.bk = [t.x, t.y, g.t]; if (t.L < 16) help(g, s); return; } this.shoot(g, s, A, q, t.x, t.y, v); },
     /* 示範：小手移到那個字上面，點一下 */
-    path: function (g, s, q) { var h = this.home(g, s), x = q.x + q.w * .12, y = q.yy + q.h * .12, a = lerp(h[0], x, .45), b = lerp(h[1], y, .45); return [[a, b, 0], [lerp(a, x, .7), lerp(b, y, .7), 0], [x, y, 0], [x, y, 0], [x, y, 1], [x, y, 0]]; },
+    path: function (g, s, q) { var h = this.home(g, s), x = q.x + q.w * .12, y = q.yy + q.h * .12, a = lerp(h[0], x, .45), b = lerp(h[1], y, .45); return [[a, b, 0], [lerp(a, x, .7), lerp(b, y, .7), 0], [x, y, 0], [x, y, 1], [x, y, 1], [x, y, 0]]; },
     wait: function (g, s, A) { return A.st === 2 || A.nx; },
     ball: function (c, x, y, r, a, al) { if (al !== undefined) c.globalAlpha = al; cell(c, 'ball.webp', a, 12, x, y, r, 0); c.globalAlpha = 1; },
     /* 籃框：後半圈、（球）、網子＋前半圈 */
