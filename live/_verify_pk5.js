@@ -1,0 +1,24 @@
+/* live/_verify_pk5.js — 大螢幕「⚔️ 每答 5 題，PK 一場」〔關（原本）〕〔開〕：期末句型（se）三、四年級 ✕ 三種螢幕
+ *   （期末〔新版〕的同一排按鈕在 g3mid/_verify_fin2.js PK5=1 量）
+ *   量：一打開是「關」、按鈕放得下、字夠大；沒選 ＝ cr 裡沒有 pk5、限時照舊；選「開」＝ 限時 20 分鐘、cr.pk5 = 1；換成別的任務 ＝ 沒有 pk5。假雲端、假伺服器，不連外面。
+ *   node live/_verify_pk5.js（要先 node live/_build.js） */
+const { chromium } = require('playwright'), { make } = require('../score/_gas_stub.js'), PW = 'pw', URL0 = 'https://script.test/exec', E = []; let n = 0; const ck = (c, m) => { n++; if (!c) E.push(m); };
+const DB = {}, seg = p => p.replace(/^\/+|\.json$/g, '').split('/').filter(Boolean);
+const dget = p => { let o = DB; for (const k of seg(p)) { if (o == null || typeof o !== 'object') return null; o = o[k]; } return o === undefined ? null : o; };
+const dset = (p, v, patch) => { const S = seg(p); let o = DB; for (let i = 0; i < S.length - 1; i++) { if (typeof o[S[i]] !== 'object' || o[S[i]] === null) o[S[i]] = {}; o = o[S[i]]; } const k = S[S.length - 1]; if (patch && typeof o[k] === 'object' && o[k]) Object.assign(o[k], v); else if (v === null) delete o[k]; else o[k] = v; };
+(async () => { const sv = await require('../tools/serve.js').serve(), br = await chromium.launch();
+  for (const vp of [[1920, 1080], [1080, 466], [1024, 768]]) for (const cls of ['304', '402']) { const tag = vp.join('×') + ' ' + cls; for (const k in DB) delete DB[k]; const G = make({ TEACHER_PW: PW }), ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] } });
+    await ctx.route(u => u.href.indexOf(sv.url) !== 0 && !/^(data|blob):/.test(u.href) && !/fake\.test|script\.test/.test(u.href), r => r.abort());
+    await ctx.addInitScript(u => { window.__WAGFAST = 1; Object.defineProperty(window, 'SCORE_URL', { get: () => u, set: () => {}, configurable: true }); Object.defineProperty(window, 'LIVE_DB', { get: () => 'https://fake.test', set: () => {}, configurable: true }); }, URL0);
+    await ctx.route(/fake\.test/, async r => { const u = new URL(r.request().url()), m = r.request().method(); let b = null; if (m === 'GET') b = dget(u.pathname); else { const v = m === 'DELETE' ? null : JSON.parse(r.request().postData() || 'null'); dset(u.pathname, v, m === 'PATCH'); b = v; } await r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(b) }); });
+    await ctx.route(URL0 + '**', async r => { const q = Object.fromEntries(new URL(r.request().url()).searchParams), body = r.request().method() === 'POST' ? G.post(r.request().postData()) : G.get(q); await r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) }); });
+    const h = await ctx.newPage(); h.on('pageerror', e => E.push(tag + ' JS：' + e.message)); h.on('dialog', d => d.accept());
+    await h.goto(sv.url + '/live/host.html'); await h.waitForTimeout(500); await h.fill('#pw', PW); await h.click('#pwgo'); await h.waitForTimeout(600); await h.click('[data-sc="' + cls + '"]'); await h.waitForTimeout(250); await h.click('[data-crgo]'); await h.waitForTimeout(250);
+    const pick = s => h.evaluate(s => { const b = document.querySelector('[data-crs="' + s + '"]'); if (!b) return 0; b.click(); return 1; }, s), P = () => h.$$eval('[data-pk5]', L => L.map(b => { const r = b.getBoundingClientRect(); return { v: b.getAttribute('data-pk5'), on: b.classList.contains('on'), h: Math.round(r.height), in: r.right <= innerWidth + 1 && r.left >= -1, fs: parseFloat(getComputedStyle(b.querySelector('b')).fontSize) }; })), M = () => h.$$eval('.crmin.on', L => L.map(b => b.textContent).join());
+    ck(await pick('se'), tag + ' 找不到期末句型'); await h.waitForTimeout(250); const a = await P(), m0 = await M(); ck(a.length === 2 && a[0].on && !a[1].on, tag + ' 一打開不是「關」' + JSON.stringify(a)); ck(a.every(x => x.h >= 56 && x.in && x.fs >= 20), tag + ' 按鈕太小或超出 ' + JSON.stringify(a));
+    if (process.env.SHOT) { await h.evaluate(() => document.querySelector('[data-pk5]').scrollIntoView({ block: 'center' })); await h.screenshot({ path: process.env.SHOT + '/pk5se_' + vp[0] + '_' + cls + '.jpg', type: 'jpeg', quality: 70 }); }
+    await h.evaluate(() => document.querySelector('[data-pk5="1"]').click()); await h.waitForTimeout(250); const c = await P(), m1 = await M(); ck(!c[0].on && c[1].on, tag + ' 按「開」沒有變'); ck(m1 === '20 分鐘' && m0 !== m1, tag + ' 限時不對 ' + m0 + ' ➜ ' + m1);
+    await h.evaluate(() => document.querySelector('#crstart').click()); await h.waitForTimeout(900); const cr = dget('rooms/0' + cls + '/cr') || {}; ck(cr.set === 'se' && cr.pk5 === 1 && cr.d === 1200000, tag + ' 開始以後的設定不對 ' + JSON.stringify([cr.set, cr.pk5, cr.d]));
+    await ctx.close(); /* 沒選「開」、換成別的任務 */
+    for (const k in DB) delete DB[k]; }
+  await br.close(); sv.close(); console.log(E.slice(0, 20).map(x => '✗ ' + x).join('\n')); console.log((E.length ? '❌' : '✅') + ' 大螢幕「每答 5 題 PK 一場」（期末句型）：' + n + ' 項，' + E.length + ' 個失敗'); process.exit(E.length ? 1 : 0); })();
