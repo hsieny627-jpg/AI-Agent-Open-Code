@@ -2,7 +2,7 @@
  *   第 1 段放進 vs/_vs.js 的裡面（用得到 S、BK()、round()…）；第 2 段放在最前面：「電腦示範」（?demo=1）用錄音代替麥克風，老師不用說話就可以看完整個流程，量測也用它 */
 /*＝＝＝*/
   /* 🎤 一回合口說：兩個人輪流，一個人說完、看到分析，才換另一個人（規則在 score/_say.js） */
-  function sayQ(i) { var b = BK()[i], s = b.spk; return { ty: s.ty, en: b.say, az: s.az, gl: s.gl, au: s.au, fo: s.fo, pic: s.pic, qau: s.qau, qen: s.qen, ask: s.ask, it: s.it }; }
+  function sayQ(i) { var b = BK()[i], s = b.spk; return { ty: s.ty, en: b.say, az: s.az, zh: s.zh, gl: s.gl, au: s.au, fo: s.fo, pic: s.pic, qau: s.qau, qen: s.qen, ask: s.ask, it: s.it }; }
   function sayRound() { var c = S.cur, my = S; clearInterval(S.tk); c.T = 1e9; c.rev = 1; lsnOff(); document.body.classList.remove('lsn'); document.body.classList.add('sayq'); S.sn = (S.sn || 0) + 1; scores();
     var side = function (k) { var x = c.q[k]; return x ? { h: $('#h' + k), who: vno(k), q: sayQ(x.i) } : null; };
     S.off = SAY.round({ sides: [side(0), side(1)], first: S.sn % 2 ? 0 : 1, dead: function () { return S !== my || !!S.over || S.cur !== c; },
