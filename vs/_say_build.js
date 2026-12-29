@@ -52,7 +52,7 @@ for (const g of [3, 4]) {
 
 /* ── vs/say.html ── */
 let H = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'); const rp = (a, b, n) => { const c = H.split(a).length - 1; if (c !== (n || 1)) { ERR.push('say.html 找不到要改的地方（' + c + ' 個）：' + a.slice(0, 70)); return; } H = H.split(a).join(b); };
-rp('rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd }; })', 'rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, spk: q.spk }; })');
+rp('rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, sy: q.sy }; })', 'rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, spk: q.spk }; })');
 rp("    document.body.classList.toggle('lsn', items.some(function (i, k) {", "    if ((BK()[items[0] != null ? items[0] : items[1]] || {}).spk) { sayRound(); return; }\n    document.body.classList.toggle('lsn', items.some(function (i, k) {");
 rp('  function tryGo() { var g = VSTRY.g;', fs.readFileSync(path.join(__dirname, '_sayvs.js'), 'utf8').split('/*＝＝＝*/')[1] + '\n  function tryGo() { if (/[?&]tp=say/.test(location.search)) { sayTry(); return; } var g = VSTRY.g;');
 rp("var BACK = '../listen/2026-12-28_ACT/index.html';", "var BACK = '../listen/2026-12-29_SAY/index.html';"); rp(`<a class="vbig" href="' + BACK + '?rate=' + m + '">⬅ 換一種遊戲</a>`, `<a class="vbig" href="../listen/2026-12-28_ACT/index.html?rate=me_say&bk=say">⭐ 給這個遊戲星星</a>`);
