@@ -56,6 +56,7 @@ const MEMLB = {}, FILLBAD = [];
 if (FILLBAD.length) console.log('⚠ 填空題寫不出整句 ' + FILLBAD.length + ' 題：\n  ' + [...new Set(FILLBAD)].join('\n  '));
 /* 2026-12-03 第六十九次 第 1 點：更多 主題（三、四年級 第三、四課、期末 25 題、自然發音）＝ vs/_more.js；放 在 清單 最 前面 */
 let A3SRC = '';
+const LOCKSRC = fs.readFileSync(path.join(__dirname, '_lock.js'), 'utf8');   /* 🔒 手指滑動，網頁不會跟著跑（老師 2026-12-29 訊息 146）*/
 { const MM = require('./_more.js'), MO = MM.topics(); [3, 4].forEach(g => { const L = MO[g].map(tp => { fs.writeFileSync(path.join(TDIR, g + '_' + tp.k + '.js'), (tp.pre || '') + 'VST(' + J({ k: tp.k, g, nm: tp.nm, sec: tp.sec, css: tp.css, qs: tp.qs, ls: tp.ls || 0, max: tp.max || 0, tmin: tp.tmin || 0, seq: tp.seq || 0, sq5: tp.sq5 || undefined, sqp: tp.sqp || undefined, mix: tp.mix || undefined }) + ');'); return { k: tp.k, nm: tp.nm, sec: tp.sec, n: tp.qs.length, ls: tp.ls || 0, max: tp.max || 0 }; }); TLIST[g] = L.concat(TLIST[g]); });
   /* 第七十次：新 主題（🎧 聽力、🔤 自然發音 新 考法）的 老師看板 題庫 ＝ score/_bank.js 讀 */
   fs.writeFileSync(path.join(__dirname, '_lbank.json'), JSON.stringify(Object.assign(MM.LB, MEMLB))); }
@@ -67,7 +68,7 @@ let A3SRC = '';
   Object.keys(ART.SCENE).forEach(k => { o[k] = '<svg class="scv sc-' + k + '" viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">' + ART.SCENE[k] + '</svg>'; });
   /* 3D 對戰沒有整句的時候用的句子 ＝ 這個年級的期末句型（vs/t/年級_se.js）*/
   { const src = fs.readFileSync(path.join(__dirname, '_a3.js'), 'utf8'), V3 = new Function(src + ';return VSA3;')(), FX = {}; [3, 4].forEach(g => { let d = null; new Function('VST', fs.readFileSync(path.join(TDIR, g + '_se.js'), 'utf8'))(x => { d = x; }); const seen = {}, L = []; d.qs.forEach(q => { if (q) V3.lines({ gl: q.gl, ag: q.ag, az: q.az }, 'se').forEach(o => { const k = o.w.join(' '); if (!seen[k]) { seen[k] = 1; L.push([o.w, o.g, o.z]); } }); }); if (L.length < 30) { console.error('✗ 3D 對戰的句子太少 ' + g + '：' + L.length); process.exitCode = 1; } FX[g] = L; }); if (src.indexOf('{}/*FALLX*/') < 0) { console.error('✗ _a3.js 找不到 FALLX'); process.exitCode = 1; } const PRE = JSON.parse(fs.readFileSync(path.join(__dirname, '_a3pre.json'), 'utf8')); Object.keys(PRE).forEach(k => PRE[k].forEach(u => { if (!fs.existsSync(path.join(__dirname, u))) { console.error('✗ 先下載的圖不見了（node vs/_a3pre.js 重跑）：' + u); process.exitCode = 1; } })); if (src.indexOf('{}/*PREX*/') < 0) { console.error('✗ _a3.js 找不到 PREX'); process.exitCode = 1; } A3SRC = src.replace('{}/*FALLX*/', () => J(FX)).replace('{}/*PREX*/', () => J(PRE)); }
-  /* 🙋 一人一台的 3D 對戰（期末新版等 25 題闖關用；vs/_a3one.js）*/ fs.writeFileSync(path.join(__dirname, 'a3one.js'), '/* vs/a3one.js — node vs/_build.js 產生（不要直接改）：vs/_a3.js ＋ vs/_a3one.js */\n' + A3SRC + fs.readFileSync(path.join(__dirname, '_a3one.js'), 'utf8'));
+  /* 🙋 一人一台的 3D 對戰（期末新版等 25 題闖關用；vs/_a3one.js）*/ fs.writeFileSync(path.join(__dirname, 'a3one.js'), '/* vs/a3one.js — node vs/_build.js 產生（不要直接改）：vs/_lock.js ＋ vs/_a3.js ＋ vs/_a3one.js */\n' + LOCKSRC + A3SRC + fs.readFileSync(path.join(__dirname, '_a3one.js'), 'utf8'));
   fs.writeFileSync(path.join(__dirname, 'f2hw.js'), '/* vs/f2hw.js — node vs/_build.js 產生（不要直接改）：四線格寫字板，內容 ＝ vs/_hwvs.js */\n' + require('./_hwvs.js').JS + '\nwindow.F2HWCSS=' + J(require('./_hwvs.js').CSS) + ';\n');
   const css = (SCN.CSS + '\n' + ART.CSS).replace(/^\s*\.scv\{[^}]*\}/, '');
   fs.writeFileSync(path.join(__dirname, 'f2art.js'), '/* vs/f2art.js — node vs/_build.js 產生（不要直接改）：g3mid/_scenes.js＋_fin_art.js 全部的一格漫畫 */\nwindow.F2ART=' + J(o) + ';window.F2ARTCSS=' + J(css) + ';\n'); }
@@ -259,6 +260,8 @@ ${require('../score/_why3.js').js}
 ${require('../score/_l3.js').js}
 ${require('../score/_quiet.js').js}
 ${fs.readFileSync(path.join(__dirname, '_zh150.js'), 'utf8')}
+${LOCKSRC}
+VSLOCK.on();
 ${A3SRC}
 ${fs.readFileSync(path.join(__dirname, '_try.js'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
