@@ -3196,15 +3196,16 @@ var $=function(s){return document.querySelector(s)},esc=function(s){return Strin
 function lsg(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function show(id){if(id!=='game')QUIET.stop();if(id!=='ani'&&typeof qzFlush==='function')qzFlush(1);[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id===id)});document.body.classList.toggle('noscb',id!=='lobby'&&id!=='end');scrollTo(0,0)}
 /* ── 聲音：預先 做好 的 語音檔（L3AUD，HiFi-Captain）；每 一次 都 有 安全 計時（iPad 擋 聲音 也 不會 卡住）── */
-var AU=new Audio(),RATE=1,SID=0;function akey(s){return String(s).replace(/[’]/g,"'").replace(/[{}=＝≠➜→⇒…＿_　]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
-function say(t,v,done,onT){var my=++SID,k=(v==='m'?'m:':'')+akey(t),m=(window.L3AUD||{})[k]||(window.L3AUD||{})[akey(t)],fin=false,end=function(){if(fin||my!==SID)return;fin=true;clearTimeout(g);done&&done()};
+/* 2026-12-29 老師緊急（點完單字，下一步還是鎖住）：SAYN ＝ 現在這一句唸完要做的事；學生點單字 ➜ tapSay()：先唸那個字，唸完接著做，不會卡住 */var AU=new Audio(),RATE=1,SID=0,SAYN=null;function akey(s){return String(s).replace(/[’]/g,"'").replace(/[{}=＝≠➜→⇒…＿_　]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
+function say(t,v,done,onT){var my=++SID,k=(v==='m'?'m:':'')+akey(t),m=(window.L3AUD||{})[k]||(window.L3AUD||{})[akey(t)],fin=false,end=function(){if(fin||my!==SID)return;fin=true;clearTimeout(g);SAYN=null;done&&done()};SAYN=done||null;
   var est=Math.max(1.2,String(t).split(/\s+/).length*.5)/RATE,g=setTimeout(end,(m?m[1]/RATE:est)*1000+2500);
   if(window.A&&A.fast){if(onT)onT(.999);setTimeout(end,0);return}
   if(window.__L34FAST){window.__L34SAID=(window.__L34SAID||[]);window.__L34SAID.push([k,!!m]);if(onT)onT(.5);setTimeout(end,40);return}
   if(m){try{AU.pause()}catch(e){}AU.src='audio/'+m[0];AU.playbackRate=RATE;AU.onended=end;AU.onerror=end;var pl=AU.play();if(pl&&pl.catch)pl.catch(function(){});
     if(onT)(function lp(){if(fin||my!==SID)return;if(AU.duration>0)onT(Math.min(.999,AU.currentTime/AU.duration));requestAnimationFrame(lp)})()}
   else{try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang='en-US';u.rate=.85*RATE;u.onend=end;speechSynthesis.speak(u)}catch(e){}if(onT){var t0=performance.now();(function lp(){if(fin||my!==SID)return;onT(Math.min(.999,(performance.now()-t0)/(est*1000)));requestAnimationFrame(lp)})()}}}
-function hush(){SID++;try{AU.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function tapSay(t,v,done){var nx=SAYN;say(t,v,function(){done&&done();nx&&nx()})}
+function hush(){SID++;SAYN=null;try{AU.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 /* ── 一個 字：字母（顏色）＋正下方 雙語 注音＋正下方 中文 ── */
 function tileHTML(t){var la=/^[a-zθð]$/.test(t.t)?' la':'',kp='<i class="k">'+esc(t.kk)+'</i><i class="p">'+esc(t.ipa)+'</i>';if(t.st)return '<span class="tl c st"><i class="z"><span>'+t.t+'</span><span>'+t.s+'</span></i>'+kp+'</span>';return '<span class="tl '+t.c+la+'"><i class="z">'+t.t+(t.s?'<sup>'+t.s+'</sup>':'')+'</i>'+kp+'</span>'}
 function tokHTML(t,i){if(t.p)return '<span class="w pu'+(t.z?' q':'')+'" data-i="'+i+'"><span class="lt"><span class="gp"><b>'+esc(t.p)+'</b><span class="tz"></span></span></span><i class="zh">'+esc(t.z||'')+'</i></span>';
@@ -3228,7 +3229,7 @@ function wordsOf(r){return [].slice.call(r.querySelectorAll('.w')).filter(functi
 function readRow(t,v,ws,done){var L=ws.map(function(w){return Math.max(2,(w.getAttribute('data-w')||'').length)}),S=L.reduce(function(a,b){return a+b},0)||1,acc=0,cut=L.map(function(x){acc+=x;return acc/S});
   say(t,v,function(){ws.forEach(function(w){w.classList.remove('spk')});done&&done()},function(f){var k=cut.findIndex(function(c){return f<c});ws.forEach(function(w,i){w.classList.toggle('spk',i===k)})})}
 /* 點 一個 字 ＝ 唸 那 個 字 */
-document.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('.w[data-k]');if(!w||!w.getAttribute('data-k')||w.closest('.slots'))return;if(A.busy)return;var k=w.getAttribute('data-k');w.classList.add('spk');say(k==='i'?'I':k,'',function(){w.classList.remove('spk')})});
+document.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('.w[data-k]');if(!w||!w.getAttribute('data-k')||w.closest('.slots'))return;if(A.busy)return;var k=w.getAttribute('data-k');w.classList.add('spk');tapSay(k==='i'?'I':k,'',function(){w.classList.remove('spk')})});
 /* ══ 大廳 ══ */
 $('#lt0').textContent=CFG.t1;$('#ls0').textContent=CFG.t2;$('#ls1').textContent=CFG.t3;$('#lnote').textContent=CFG.note;
 $('#stuN').textContent=STU.length+' 頁　一頁 一個 重點（約 '+CFG.stuMin+' 分鐘）';$('#gmN').textContent=CFG.gameName;
@@ -3613,11 +3614,13 @@ function fbShow(ok,my){var q=G.q,o=$('#fbk'),b=$('#fbi');o.className='fbk on '+(
   var W3I=ok?null:w3Make(b,q),W3D=0;   /* 2026-12-09 第八十九次 C 第二部分：錯題 分析 三拍（score/_why3.js）*/
   var times=ok?1:(RP2()?2:1),c=0,rb=b.querySelector('.rp2');
   if(rb)rb.onclick=function(){var on=!RP2();RP2(on);rb.classList.toggle('on',on);if(!on)return;if(times<2)times=2;var g=$('#fbgo');if(c>=1&&g&&!g.disabled){g.disabled=true;g.textContent='🔊 唸 中…';rd()}};
-  function rd(){if(c>=times&&W3I&&!W3D){W3D=1;W3I.run(function(){return o.classList.contains('on')&&G.q===q},function(sk){if(sk){hush();o.className='fbk';next()}else rd()},$('#w3w'));return}if(c>=times){var g=$('#fbgo');g.disabled=false;g.textContent=G.k+1<G.Q.length?'➡ 下一題':'🏁 看 成績';g.onclick=function(){o.className='fbk';next()};return}var j=0;(function one(){if(j>=R.length){c++;setTimeout(rd,window.__L34FAST?10:350);return}var x=R[j++];readRow(x.r.en,x.r.v,wordsOf(x.el),function(){setTimeout(one,window.__L34FAST?10:250)})})()}rd()}
+  function ul(){var g=$('#fbgo');if(!g||!g.disabled)return;g.disabled=false;g.textContent=G.k+1<G.Q.length?'➡ 下一題':'🏁 看 成績';g.onclick=function(){o.className='fbk';next()}}
+  /* 保險：安靜 9 秒還鎖著（聲音壞掉、網頁睡著…）➜ 自動解鎖 */var sq=0,gd=setInterval(function(){if(!o.classList.contains('on')||G.q!==q){clearInterval(gd);return}var g=$('#fbgo');if(!g||!g.disabled){sq=0;return}sq=(!AU.paused&&!AU.ended)||(window.speechSynthesis&&speechSynthesis.speaking)?0:sq+1;if(sq>=9)ul()},1000);
+  function rd(){if(c>=times&&W3I&&!W3D){W3D=1;W3I.run(function(){return o.classList.contains('on')&&G.q===q},function(sk){if(sk){hush();o.className='fbk';next()}else rd()},$('#w3w'));return}if(c>=times){ul();return}var j=0;(function one(){if(j>=R.length){c++;setTimeout(rd,window.__L34FAST?10:350);return}var x=R[j++];readRow(x.r.en,x.r.v,wordsOf(x.el),function(){setTimeout(one,window.__L34FAST?10:250)})})()}rd()}
 /* 2026-12-09 第八十九次：三拍 ③ 的 候選 ＝ 這 一課 題庫 裡 每 一行（有 逐字 中文、有 語音）*/
 var W3R=null;function w3Rows(){if(W3R)return W3R;W3R={r:{},z:{}};Object.keys(QB).forEach(function(k){QB[k].forEach(function(q){(q.ft||[]).forEach(function(r){if(!r||!r.en||!r.t)return;W3R.r[r.en]=r;r.t.forEach(function(t){if(t.e&&t.z&&!t.p)W3R.z[t.e.toLowerCase().replace(/’/g,"'")]=t.z})})})});return W3R}
 function w3Make(b,q){if(!window.W3)return null;var D=w3Rows(),right=(q.ft||[]).map(function(r){return r.en||''}).join(' ');
-  return W3.make(b,{tap:function(w){say(w)},cell:'.w',okSel:'#fbrows .kwok',word:function(w){return [].map.call(w.querySelectorAll('.lt b'),function(x){return x.textContent}).join('')||w.textContent},mark:function(w){return w.querySelector('.lt')},
+  return W3.make(b,{tap:function(w){tapSay(w,'')},cell:'.w',okSel:'#fbrows .kwok',word:function(w){return [].map.call(w.querySelectorAll('.lt b'),function(x){return x.textContent}).join('')||w.textContent},mark:function(w){return w.querySelector('.lt')},
     zh:function(w){return D.z[String(w).toLowerCase().replace(/’/g,"'")]||''},fit3:function(el){[].forEach.call(el.querySelectorAll('.row'),function(r){fitRow(r,window.W3MAX?W3MAX():Math.min(innerWidth-120,1040))})},gloss:function(s){var r=D.r[s];if(!r)return '';var d=document.createElement('div');d.className='rows';var rw=document.createElement('div');rw.className='rw';var e3=rowEl(r);[].forEach.call(e3.children,function(w){w.classList.add('in')});rw.appendChild(e3);d.appendChild(rw);return d.outerHTML},
     has:function(s){return !!D.r[s]&&!!((window.L3AUD||{})[akey(s)])},pool:function(){return Object.keys(D.r)},right:right,swap:!q.dec,
     say:function(bx,s,done){var r=D.r[s];if(bx&&r){var el=bx.querySelector('.row');readRow(s,r.v,el?wordsOf(el):[],done)}else say(s,'',done)},stop:hush})}
