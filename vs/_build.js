@@ -257,6 +257,7 @@ ${fs.readFileSync(path.join(ROOT, 'live', '_xlive_rt.js'), 'utf8')}
 ${require('../score/_kw.js').JS}
 ${require('../score/_why3.js').js}
 ${require('../score/_l3.js').js}
+${require('../score/_quiet.js').js}
 ${fs.readFileSync(path.join(__dirname, '_zh150.js'), 'utf8')}
 ${A3SRC}
 ${fs.readFileSync(path.join(__dirname, '_try.js'), 'utf8')}

@@ -28,6 +28,10 @@ var VS = (function () {
 
   /* ── 聲音：預錄 語音（VSAUD：英文 ➜ [檔案, 秒]）；一次 唸 一句，唸到 哪 亮到 哪；平板 擋 聲音 也 不會 卡住（安全 計時）── */
   var AU = null, AUtok = 0;
+  /* 🔊 iPad 的聲音一定要在「手指點的那一刻」先打開一次；聽力題倒數 3 秒以後才唸，不先打開就會沒有聲音（2026-12-29）*/
+  var ULK = 0, SIL0 = (function () { var n = 400, s = 'RIFF', w = function (v, k) { for (var i = 0; i < k; i++) s += String.fromCharCode(v >> 8 * i & 255); }; w(36 + n, 4); s += 'WAVEfmt '; w(16, 4); w(1, 2); w(1, 2); w(8000, 4); w(8000, 4); w(1, 2); w(8, 2); s += 'data'; w(n, 4); while (n--) s += String.fromCharCode(128); try { return 'data:audio/wav;base64,' + btoa(s); } catch (e) { return ''; } })();
+  function unlockAU() { if (ULK || window.__VSFAST) return; try { if (!AU) AU = new Audio(); ULK = 1; if (AU.src && !AU.paused && !AU.ended) return; AU.src = SIL0; var p = AU.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') ULK = 0; }); } catch (e) { ULK = 0; } }
+  try { ['touchend', 'pointerup', 'click'].forEach(function (k) { document.addEventListener(k, unlockAU, true); }); } catch (e) { }
   function akey(s) { return String(s).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); }
   function say(text, spans, cb, au) {
     /* 2026-12-25 第一百五十次：au ＝ 好幾個檔（對話兩句、聽 3 個字）➜ 一個一個接著唸 */
@@ -529,7 +533,9 @@ var VS = (function () {
     document.body.classList.toggle('one1', !B && A3ON() && VSA3.me());   /* 你就是主角、這台平板只有一個人 ➜ 題目也用整個畫面 */
     document.body.classList.add('playing'); document.body.classList.toggle('lsn', !!(TOPIC && TOPIC.ls)); $('#vmode').textContent = MODE[vm] + (CRP && CRP.pm ? '・' + (CRP.pm === 'auto' ? '🔀 每 回合 換 玩法' : A3ON() ? '⚔️ 3D 對戰' : PMS[CRP.pm][0] + ' ' + PMS[CRP.pm][1]) : '') + (TOPIC ? '・' + TOPIC.nm : '') + '・' + Math.round(T / 1000) + ' 秒';
     if (S.back) { cover('🔁 接著做', S.side.filter(Boolean).map(function (sd) { return esc(seat(sd.id)) + (sd.n ? '：剛剛答過 <b>' + sd.n + '</b> 題，都還在' : '：現在加入'); }).join('<br>') + '<br>從第 <b>' + (S.r + 1) + '</b> 題繼續', '<button id="vok" class="vbig">▶ 接著做</button>'); $('#vok').onclick = function () { $('#vcv').hidden = true; scores(); pub(); round(); }; return; }
-    intro(vm, function () { S.t0 = Date.now(); scores(); pub(); round(); });
+    /* 有聽力題 ➜ 先演「全程安靜」動畫，每一位學生自己按〔我會用心做到〕才開始（老師 2026-12-29 訊息 143，🔒 永久）*/
+    var go1 = function () { S.t0 = Date.now(); scores(); pub(); round(); }, hasL = Object.keys(S.F).some(function (f) { return S.F[f].some(function (i) { return BK()[i].ls; }); });
+    intro(vm, function () { if (!hasL || typeof QUIET === 'undefined') return go1(); QUIET.play({ who: S.side.filter(Boolean).map(function (sd) { return (+String(sd.id).slice(3)) + ' 號'; }), tap: unlockAU, done: function () { if (S && !S.over) go1(); } }); });
   }
   /* ── 現場任務：rooms/0班/cr（set 'vs'）── */
   function crOn(v) { if (typeof XLV !== 'undefined') try { XLV.cfg(v); } catch (e) { }
