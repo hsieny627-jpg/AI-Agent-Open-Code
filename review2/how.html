@@ -2752,7 +2752,12 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
   function ctl(okNext, last) { return '<div class="hctl"><button data-h="p"' + (H.i ? '' : ' disabled') + '>◀ 上 一句</button><button data-h="z">' + (H.pause ? '▶ 繼續' : '⏸ 暫停') + '</button><button data-h="r">🔁 再 播 一次</button><button data-h="s" class="' + (H.slow ? 'on' : '') + '">🐢 慢速</button>' +
       '<button data-h="n" class="nx' + (okNext ? ' go' : '') + '"' + (okNext ? '' : ' disabled') + '>' + (last || '下 一句 ▶') + '</button></div>'; }
   function setNext(ok) { var b = $('.hctl .nx'); if (b) { b.disabled = !ok; b.classList.toggle('go', !!ok); } if (ok) H.done[H.i] = 1; }
-  function draw() { stop(); var st = $('#hstage'); window.scrollTo(0, 0);
+  /* 2026-12-29 老師緊急（402 班好幾位學生：點完單字，〔下一步〕還是鎖住）：句子還在唸，學生先點了單字 ➜ say() 會 stop()，把「出題目」「解鎖」的計時一起清掉 ➜ 永遠卡住。
+     現在：H.pend ＝ 這一頁接下來一定要出現的事（出題目／解鎖）。先點單字 ➜ 單字照樣唸，題目馬上出來；另外每秒看一次，超過 16 秒還沒出來 ➜ 自動出來 */
+  function pend(f) { H.pend = f; H.pt = Date.now(); }
+  function flush() { var f = H.pend; H.pend = null; if (f) { H.wait = null; f(); } }
+  setInterval(function () { if (H.pause) { H.pt = Date.now(); return; } if (H.pend && Date.now() - H.pt > (H.slow ? 21000 : 16000)) flush(); }, 1000);
+  function draw() { stop(); H.pend = null; H.wait = null; var st = $('#hstage'); window.scrollTo(0, 0);
     if (H.i === 0) return intro(st);
     if (H.i === SC.length + 1) return fin(st);
     if (H.i > SC.length + 1) return window.HOWX.draw(st, H.i - SC.length - 2);   /* 第一百三十次：✏️ 寫字 3 個 規則（_how130.js）*/
@@ -2760,8 +2765,9 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
     st.innerHTML = bar() + '<div class="hhd"><span class="hn">第 ' + s.n + ' 句</span><span class="hic">' + s.ic + '</span><b>' + s.t + '</b></div>' +
       '<div class="hbox" id="hbox">' + rowHTML(s.tok(c), { pop: 1 }) + '<div class="hz" id="hz">＝ ' + esc(s.z(c)) + '</div></div>' +
       '<div class="htip" id="htip" hidden>💡 ' + tip + '</div><div class="hask" id="hask" hidden></div>' + ctl(H.done[H.i] || (H.seen && !MY));
+    pend(function () { var t = $('#htip'); if (t) t.hidden = false; ask(s); });
     later(function () { say(sen(s), [].slice.call(document.querySelectorAll('#hbox .hw')), function () { later(function () { var t = $('#htip'); if (t) t.hidden = false; later(function () { ask(s); }, 2200); }, 350); }); }, 900); }
-  function ask(s) { var a = $('#hask'); if (!a) return; a.hidden = false;
+  function ask(s) { var a = $('#hask'); H.pend = null; if (!a) return; a.hidden = false;
     if (MY) { var f = s.find; a.innerHTML = '<div class="hq">👆 點 出「<b>' + f[0] + '</b>」的 英文 字</div>'; $('#hbox').classList.add('pick'); return; }
     if (s.sx && !H.picked.sx) { a.innerHTML = '<div class="hq">' + s.ask + '</div><div class="hchips"><button class="hc sx' + (H.ch.sx === 'b' ? ' on' : '') + '" data-ck="sx" data-cv="b"><span>👦</span><b class="sb">His・He</b><i>男生</i></button><button class="hc sx' + (H.ch.sx === 'g' ? ' on' : '') + '" data-ck="sx" data-cv="g"><span>👧</span><b class="sg">Her・She</b><i>女生</i></button></div>'; return; }
     a.innerHTML = '<div class="hq">' + (s.sx ? s.ask2 : s.ask) + ' <small>＝ 換 一個 字 就是 你 的 句子</small></div>' + chips(s.k, H.picked[s.k] ? H.ch[s.k] : null); }
@@ -2796,13 +2802,14 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
       else if (k === 'skip' || k === 'go') go(); else if (k === 'all') readAll(0);
       return; }
     var c = t.closest && t.closest('.hc'); if (c && H.i >= 1 && H.i <= SC.length) { var s = SC[H.i - 1], ck = c.getAttribute('data-ck'), cv = c.getAttribute('data-cv'); H.ch[ck] = cv; H.picked[ck] = 1;
-      if (ck === 'sx') { repaint(s); say(sen(s), [].slice.call(document.querySelectorAll('#hbox .hw')), function () { ask(s); }); return; }
+      if (ck === 'sx') { repaint(s); pend(function () { ask(s); }); say(sen(s), [].slice.call(document.querySelectorAll('#hbox .hw')), flush); return; }
       [].forEach.call(document.querySelectorAll('.hc'), function (x) { x.classList.toggle('on', x === c); }); repaint(s, 1);
-      say(sen(s), [].slice.call(document.querySelectorAll('#hbox .hw')), function () { var a = $('#hask .hq'); if (a) a.innerHTML = '✔ 這 是 <b>你 的 句子</b>！<small>（還 可以 換 別 的 字）</small>'; setNext(1); }); return; }
+      pend(function () { var a = $('#hask .hq'); if (a) a.innerHTML = '✔ 這 是 <b>你 的 句子</b>！<small>（還 可以 換 別 的 字）</small>'; setNext(1); });
+      say(sen(s), [].slice.call(document.querySelectorAll('#hbox .hw')), flush); return; }
     var w = t.closest && t.closest('#hbox .hw'); if (w && H.i >= 1 && H.i <= SC.length) { var s2 = SC[H.i - 1];
       if (MY && $('#hbox').classList.contains('pick')) { var ok = +w.getAttribute('data-i') === s2.find[1]; w.classList.add(ok ? 'ok' : 'no'); setTimeout(function () { w.classList.remove('no'); }, 700);
         var q = $('#hask .hq'); if (ok) { $('#hbox').classList.remove('pick'); if (q) q.innerHTML = '✔ 對！<b>' + esc(w.getAttribute('data-w')) + '</b> ＝ ' + s2.find[0]; setNext(1); } else if (q) q.innerHTML = '再 找 找：「<b>' + s2.find[0] + '</b>」的 英文 字 <small>（看 每 個 字 正下方 的 中文）</small>'; return; }
-      say(w.getAttribute('data-w'), [w]); } });
+      say(w.getAttribute('data-w'), [w]); flush(); } });
   /* ── 複習 版：拿 自己 的 短文（這 台 的 r2my:號碼 ➜ Firebase r2d 最新 一篇 ➜ 範例）── */
   function fromLines(L) { try { var c = {}; c.pet = /^About My (.+)$/.exec(L[0])[1].toLowerCase(); c.nm = /^My name is (.+)\.$/.exec(L[1])[1]; var m = /^(His|Her) name is (.+)\.$/.exec(L[3]); c.sx = m[1] === 'His' ? 'b' : 'g'; c.pnm = m[2];
       c.col = /^(?:He|She)[’']s (.+)\.$/.exec(L[4])[1]; c.lk = /^(?:He|She) likes (.+)\.$/.exec(L[5])[1]; c.cn = /^(?:He|She) can (.+)\.$/.exec(L[6])[1]; return c; } catch (e) { return null; } }
