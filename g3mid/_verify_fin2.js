@@ -32,6 +32,7 @@ async function ctxOf(br, vp, G) { const ctx = await br.newContext({ viewport: { 
   return ctx; }
 async function stuPage(ctx, url, id) { const p = await ctx.newPage(); p.on('pageerror', e => E.push('平板 JS：' + e.message));
   await p.addInitScript(id => { localStorage.setItem('score_last', '"' + id + '"'); localStorage.setItem('score_id_g' + id.charAt(0), '"' + id + '"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', id); try { sessionStorage.setItem('lv_intro', id); } catch (e) { } }, id);
+  if (process.env.PK5) await p.addInitScript(() => { try { localStorage.a3q = 1; } catch (e) { } window.__VSFAST = 1; window.__VSA3TUT = 0; window.__VSA3SEC = 12; window.__VSA3PICK = 700; window.__VSA3FRZ = 9e8; window.__VSA3SLOW = 9; window.__VSA3MAX = 9e8; window.__A3WAIT = 60000; });
   await p.goto(url); return p; }
 /* 答 這一題：ok ＝ 答對／答錯 */
 const answer = (p, ok) => p.evaluate(ok => { const q = R.q, id = G.id; let b;
@@ -48,7 +49,7 @@ const answer = (p, ok) => p.evaluate(ok => { const q = R.q, id = G.id; let b;
   if (!b) return 'no ' + id; b.click(); return id; }, ok);
 async function waitQ(p, i, ms) { const t = Date.now() + (ms || 30000); while (Date.now() < t) { const s = await p.evaluate(() => R && R.k >= 0 && R.q && !BUSY && document.querySelector('#stage button') ? R.k : -1).catch(() => -1); if (s >= i) return s + 1;   /* 一組 ＝ 2 題 的 分 ➜ 跳 2 格 */ await p.waitForTimeout(150); } return false; }
 async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#fb:not([hidden]) .fbnx:not([disabled]), #fb .nx:not([disabled]), #okv button:not([disabled])'); if (b) { await b.click().catch(() => {}); return; } await p.waitForTimeout(200); } }
-(async () => { const srv = await serve(), br = await chromium.launch();
+(async () => { const srv = await serve(), PK5 = !!process.env.PK5, br = await chromium.launch(PK5 ? { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : {});
   /* ① 公開 的 檔案 抓不到 題目 句子（有 鑰匙 才 比對）*/
   if (BANK) { const old = fs.readdirSync(path.join(ROOT, 'g3mid')).filter(f => /^_.*\.js$/.test(f) && !/fin2/.test(f)).map(f => 'g3mid/' + f).concat(['live/qb/g3gm_g3f-f25.json', 'live/qb/g3gm_vs-lis.json']).map(f => fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), 'utf8') : '').join('\n').replace(/’/g, "'");
     const pub = ['g3mid/index.html', 'g3mid/tfin2.html', 'live/host.html', 'g3mid/fin2enc.js', 'g3mid/fin2enc4.js', 'g3mid/f2bank.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
@@ -74,9 +75,11 @@ async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#
     await h.click('[data-sc="' + CLS + '"]'); await h.waitForTimeout(200); await h.click('[data-crgo]'); await h.waitForTimeout(200);
     n++; const fd = await h.$('[data-crs="' + SET + '"]'); if (!fd) { E.push(tag + ' 大螢幕 沒有〔🏁 期末〔新版〕主題 ①〕'); await ctx.close(); continue; }
     await h.evaluate(S => { const b = document.querySelector('[data-crs="' + S + '"]'); b.click(); }, SET); await h.waitForTimeout(200);
+    /* 2026-12-29 老師訊息 135、137：⚔️ 每答 5 題 PK 一場〔關（原本）〕〔開〕：一打開是「關」；按「開」＝ 限時自動變 25 分鐘 */
+    { const P = () => h.$$eval('[data-pk5]', L => L.map(b => { const r = b.getBoundingClientRect(); return [b.getAttribute('data-pk5'), b.classList.contains('on'), Math.round(r.height), r.right <= innerWidth + 1, parseFloat(getComputedStyle(b.querySelector('b')).fontSize)]; })); n++; const a = await P(); if (a.length !== 2 || !a[0][1] || a[1][1] || a.some(x => x[2] < 56 || !x[3] || x[4] < 22)) E.push(tag + ' 大螢幕「每 5 題 PK」兩顆按鈕不對 ' + JSON.stringify(a)); if (PK5) { await h.click('[data-pk5="1"]'); await h.waitForTimeout(200); n++; const c = await P(), m = await h.$$eval('.crmin.on', L => L.map(b => b.textContent)); if (c[0][1] || !c[1][1] || m.join() !== '25 分鐘') E.push(tag + ' 按「開」以後不對 ' + JSON.stringify([c, m])); if (process.env.SHOT) await h.screenshot({ path: process.env.SHOT + '/pk5_host_' + vp[0] + '.png' }); } }
     await h.click('#crstart'); await h.waitForTimeout(tag === '1024×768' ? 3500 : 1200);
     n++; const k2 = dget('rooms/' + RM + '/k2'), cr = dget('rooms/' + RM + '/cr'); if (!k2 || k2.k !== KEY || !cr || cr.set !== SET || cr.on !== 1) E.push(tag + ' 按〔▶ 開始〕沒有 寫 鑰匙／cr ' + JSON.stringify({ k2: !!k2, cr: cr && cr.set }));
-    n++; if (cr && cr.qk) E.push(tag + ' 期末 新版 不可以 是 快速 模式');
+    n++; if (cr && cr.qk) E.push(tag + ' 期末 新版 不可以 是 快速 模式'); n++; if (cr && (PK5 ? cr.pk5 !== 1 || cr.d !== 1500000 : cr.pk5)) E.push(tag + ' cr.pk5 不對 ' + JSON.stringify([cr.pk5, cr.d]));
     /* ④ 平板：自己 跳 過來 ➜ 一顆 大 按鈕 ➜ 25 題（A 8、B 8、C 9）*/
     const s = await stuPage(ctx, HTTP + '/live/index.html', SID); await s.waitForURL(/g3mid\/index\.html\?live=0\d+/, { timeout: 12000 }).catch(() => {});
     n++; if (s.url().indexOf('live=' + RM) < 0) E.push(tag + ' 平板 沒有 跳到 g3mid ' + s.url());
@@ -87,6 +90,11 @@ async function skipFb(p) { for (let k = 0; k < 60; k++) { const b = await p.$('#
     if (!(await s.evaluate(() => !!(R&&R.qs)))) { console.log(E, await s.evaluate(() => [document.getElementById('xrow').textContent, typeof SCID!=='undefined'&&SCID, document.body.className, (document.querySelector('.sch')||{}).textContent])); }
     n++; const st = await s.evaluate(() => ({ n: R.qs.length, sec: R.qs.reduce((a, q) => (a[q.sec] = (a[q.sec] || 0) + 1, a), {}), bk: R.bk, x: R.x }));
     if (st.n !== 25 || Object.keys(st.sec).map(k => k + st.sec[k]).join('') !== MIXS || st.bk !== 'N') E.push(tag + ' 主題 ' + TH + ' 第 1 次 不是 25 題（' + MIXS + '）' + JSON.stringify(st));
+    if (!PK5) { n++; if (await s.evaluate(() => SHM || !!document.querySelector('script[src*="a3one"]'))) E.push(tag + ' 老師沒選「開」，平板不應該下載對戰'); }
+    else { /* 答 5 題 ➜ PK 出來 ➜ 老師按〔⏹ 結束〕➜ 對戰馬上收掉、畫面鎖住 */ await s.waitForFunction(() => window.A3ONE && SHM === 4, null, { timeout: 25000 }).catch(() => E.push(tag + ' 老師選「開」，平板沒有載入對戰'));
+      await s.evaluate(async () => { const w = ms => new Promise(o => setTimeout(o, ms)); OKV.ok = (h, L, d) => setTimeout(d, 5); let last = null, t0 = Date.now(); while (!document.querySelector('#va3,#va3w1') && Date.now() - t0 < 60000) { if (R.q !== last && !BUSY && document.querySelector('#stage').children.length) { last = R.q; const q = R.q, st = document.querySelector('#stage'); tPause(); BUSY = false; if (G.id === 'nd' || G.id === 'n3') n2Fin(q, q.ln.map((l, i) => i + 1), st); else good(st); } await w(20); } });
+      n++; if (!(await s.waitForSelector('#va3', { timeout: 90000 }).then(() => 1, () => 0))) E.push(tag + ' 答完 5 題沒有 PK'); await s.waitForTimeout(2500); if (process.env.SHOT) await s.screenshot({ path: process.env.SHOT + '/pk5_tab_' + vp[0] + '.png' }); const k0 = await s.evaluate(() => R && R.Q ? R.Q.length : 0);
+      await h.click('#crend').catch(() => {}); await s.waitForTimeout(3500); n++; const z = await s.evaluate(() => ({ box: !!document.querySelector('#va3,#va3w1'), game: !document.querySelector('#game').hidden, lock: /結束|抬頭|大螢幕/.test(document.body.innerText) })); if (z.box || !z.lock || k0 < 5) E.push(tag + ' 老師結束以後對戰沒有收乾淨 ' + JSON.stringify([z, k0])); await ctx.close(); continue; }
     /* ⑤ 答題：第 1、2 題 錯（A），其他 對；量 畫面 */
     let wrongIds = [];
     const FULL = tag === '1024×768' && TH === 'a', LIM = FULL ? st.n : 4;
