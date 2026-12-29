@@ -21,7 +21,7 @@ async function game(ctx, o, plan, tag) { const p = await ctx.newPage(), errs = [
     const st = await p.evaluate(() => { const S = VS.st(), B = VS.bk(); if (S.over) return null; return { r: S.r, q: S.cur.q.map(c => c && { i: c.i, f: B[c.i].f, rd: !!c.rd, tag: /上次 錯 的 類似 題/.test(document.getElementById('h' + S.cur.q.indexOf(c)).innerText) }) }; });
     if (!st) break; R.push(st); if (!plan) { /* 第 1 次：只 玩 8 題 */ }
     const pl = (plan || [])[i] || [1, 1];
-    for (const k of [0, 1]) { if (!st.q[k]) continue; await p.click('#h' + k + ' .vb[data-o="' + (pl[k] ? 0 : 1) + '"]'); await p.waitForTimeout(30); }
+    for (const k of await p.evaluate(() => VS.st().cur.ord || [0, 1])) { if (!st.q[k]) continue; await p.waitForFunction(k => { const c = VS.st().cur; return c.rev || !c.q[k].wt; }, k, { timeout: 20000 }); await p.click('#h' + k + ' .vb[data-o="' + (pl[k] ? 0 : 1) + '"]'); await p.waitForTimeout(30); }
     if (o.stopAt && i + 1 >= o.stopAt) { await p.waitForTimeout(400); await p.evaluate(() => window.xForce()); break; }
     await p.waitForFunction(r => { const S = VS.st(); return S.over || (S.r > r && S.cur && !S.cur.rev); }, st.r, { timeout: 30000 }).catch(() => E.push(tag + ' 等 下一題 太 久'));
   }
@@ -50,9 +50,9 @@ let SV = null;   /* 2026-12-25：用網址打開（file:// 重新整理會忘記
       
       ok(g2.end.rec.length === 2 && g2.end.rec.every(x => x.n === 12), tag + ' 第 2 次 成績 沒有 送 ' + JSON.stringify(g2.end.rec));
       for (const [k, W, nm] of [[0, wA, '左'], [1, wB, '右']]) { const rd = g2.R.map(r => r.q[k]).filter(c => c.rd);
-        const want = vm === 'e' ? W.length : null;
-        if (want != null) { ok(g2.R.slice(0, want).every(r => r.q[k].rd) && rd.length === want, tag + ' ' + nm + ' 前 ' + want + ' 題 不是 類似 題 ' + g2.R.map(r => r.q[k].rd ? 1 : 0).join(''));
-          ok(rd.every((c, j) => c.f === W[j].f && c.i !== W[j].i), tag + ' ' + nm + ' 類似 題 題型 不對 或 同 一題 ' + JSON.stringify(rd.map(c => c.f)) + ' 要 ' + JSON.stringify(W.map(c => c.f))); }
+        const want = Math.min(W.length, 10);   /* 2026-12-29 老師訊息 140：每個人各出自己上次錯的類似題（以前同一題的模式輪流）*/
+        if (want != null) { ok(g2.R.slice(0, Math.min(10, want + 3)).filter(r => r.q[k].rd).length === want && rd.length === want /* 2026-12-29：跟對面會撞題的時候，晚一題再出（兩個人的題目一定不同，老師訊息 140）*/, tag + ' ' + nm + ' 前 ' + want + ' 題 不是 類似 題 ' + g2.R.map(r => r.q[k].rd ? 1 : 0).join(''));
+          ok(rd.map(c => c.f).sort().join() === W.slice(0, want).map(c => c.f).sort().join() && rd.every(c => W.some(w => w.f === c.f && w.i !== c.i)), tag + ' ' + nm + ' 類似 題 題型 不對 或 同 一題 ' + JSON.stringify(rd.map(c => c.f)) + ' 要 ' + JSON.stringify(W.map(c => c.f))); }
         else ok(rd.length >= Math.min(W.length, 1) && g2.R.slice(0, Math.max(wA.length, wB.length)).every(r => r.q[0].rd || r.q[1].rd), tag + ' ' + nm + ' 同 一題 模式 前面 不是 類似 題 ' + g2.R.map(r => (r.q[0].rd ? 'L' : '') + (r.q[1].rd ? 'R' : '') || '-').join(','));
         ok(rd.every(c => c.tag), tag + ' ' + nm + ' 類似 題 沒有 寫〔🔁 上次 錯 的 類似 題〕'); }
       /* 錯 12 題 ➜ 第 3 次 10 題 全部 類似 題（左）*/

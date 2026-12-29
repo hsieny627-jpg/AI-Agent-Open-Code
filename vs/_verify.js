@@ -28,11 +28,12 @@ async function ctxOf(br, vp) { const ctx = await br.newContext({ viewport: { wid
   return ctx; }
 /* 一回合：等 題目 出來 ➜ 照 計畫 按 ➜ 等 下一題 */
 async function playRound(p, plan) {
-  await p.waitForFunction(() => { const S = VS.st(); return S && S.cur && !S.cur.rev && !S.cur.wait && document.querySelector('#h0 .vb'); }, null, { timeout: 15000 });
+  await p.waitForFunction(() => { const S = VS.st(); return S && S.cur && !S.cur.rev && document.querySelector('#h0 .vb'); }, null, { timeout: 15000 });
   const st = await p.evaluate(() => { const S = VS.st(), B = VS.bk();
-    return { r: S.r, vm: S.vm, f: S.cur.f, q: S.cur.q.map(c => c && { i: c.i, ord: c.ord, rc: c.rc, o0: (B[c.i].ot || B[c.i].o)[0], f: B[c.i].f }) }; });
-  for (const k of [0, 1]) { const c = st.q[k]; if (!c) continue; const want = plan[k]; if (want == null) continue;
-    const oi = want ? 0 : 1; await p.click('#h' + k + ' .vb[data-o="' + oi + '"]'); await p.waitForTimeout(40); }
+    return { r: S.r, vm: S.vm, f: S.cur.f, od: S.cur.ord || [0, 1], q: S.cur.q.map(c => c && { i: c.i, ord: c.ord, rc: c.rc, o0: (B[c.i].ot || B[c.i].o)[0], f: B[c.i].f }) }; });
+  /* 2026-12-29 老師訊息 140～142：兩個人的題目不同；聽力題一次一個人 ➜ 等輪到他才按 */
+  for (const k of st.od) { const c = st.q[k]; if (!c) continue; const want = plan[k]; if (want == null) continue;
+    await p.waitForFunction(k => { const c = VS.st().cur; return c.rev || !c.q[k].wt; }, k, { timeout: 30000 }); const oi = want ? 0 : 1; await p.click('#h' + k + ' .vb[data-o="' + oi + '"]'); await p.waitForTimeout(40); }
   return st; }
 async function waitNext(p, r) { await p.waitForFunction(r => { const S = VS.st(); return !S || S.over || (S.r > r && S.cur && !S.cur.rev); }, r, { timeout: 30000 }); }
 
@@ -45,7 +46,7 @@ async function tablet(br, vp, room, vm, opt) { opt = opt || {}; const tag = vp.j
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {});
   const it = await p.evaluate(() => { const o = document.getElementById('vcv'); return { t: o.innerText, n: o.querySelectorAll('.vil li').length, b: o.querySelector('#vok') ? o.querySelector('#vok').getBoundingClientRect().height : 0 }; });
   ok(it.n >= 6 && it.n <= 8 /* 第一百二十九次：6 行＋現場任務「🎯 目標」（第一百零一次）＋第 2 次「🔟」（第九十二次）*/ && /一題 .*秒/.test(it.t) && !/戊|丙|乙|防抄/.test(it.t) && /左右 對戰/.test(it.t) && it.b >= 56, tag + ' 開場 說明 不對 n=' + it.n + ' b=' + it.b + ' ' + JSON.stringify(it.t).slice(-260));
-  ok(vm === 'e' ? /題目 不一樣/.test(it.t) : /🔒/.test(it.t), tag + ' 開場 沒有 說 這個 模式');
+  ok(opt.solo || /題目 不一樣/.test(it.t), tag + ' 開場 沒有 說 兩個人的題目不一樣');
   if (opt.tp) { const tk = await p.evaluate(() => VS.topic()); ok(tk === opt.tp, tag + ' 主題 沒有 載入 ' + tk); }
   await p.waitForTimeout(120); await p.click('#vok');
   const R = [], plans = [[1, 0], [0, 1], [1, 1], [0, 0], [1, 0], [1, 1], [1, 1], [1, 1]];
@@ -61,9 +62,7 @@ async function tablet(br, vp, room, vm, opt) { opt = opt || {}; const tag = vp.j
         return out; });
       ok(!L.length, tag + ' 版面 ' + L.slice(0, 3).join('；')); }
     if (!opt.solo) {
-      ok(st.q[0].f === st.q[1].f, tag + ' 第 ' + st.r + ' 題 兩邊 句型 不一樣');
-      if (vm === 'e') ok(st.q[0].o0 !== st.q[1].o0, tag + ' 戊：兩邊 正確 答案 一樣（偷看 有用）' + st.q[0].o0);
-      else { ok(st.q[0].i === st.q[1].i, tag + ' ' + vm + '：兩邊 不是 同一題'); ok(st.q[0].ord.every((v, j) => v !== st.q[1].ord[j]), tag + ' ' + vm + '：有 選項 位置 一樣（會 抄）' + st.q[0].ord + '|' + st.q[1].ord); }
+      ok(st.q[0].i !== st.q[1].i, tag + ' 第 ' + st.r + ' 題 兩邊 同 一題'); const t2 = st.q[0].ord.length === 2; ok(t2 || st.q[0].o0 !== st.q[1].o0, tag + ' 兩邊 正確 答案 一樣（偷看 有用）' + st.q[0].o0); ok(t2 || st.q[0].ord.indexOf(0) !== st.q[1].ord.indexOf(0), tag + ' 正確 答案 的 位置 一樣（會 抄）' + st.q[0].ord + '|' + st.q[1].ord);
     }
     /* 按了 以後 的 樣子 */
     if (i === 0) { const lk = await p.evaluate(() => { const b = document.querySelector('#h0 .vb.lock,#h0 .vb.ok,#h0 .vb.no'); const l = b && b.querySelector('.vlk'); return b ? b.className + (l && getComputedStyle(l).display !== 'none' ? ' 🔒看得到' : '') : ''; });
@@ -78,7 +77,7 @@ async function tablet(br, vp, room, vm, opt) { opt = opt || {}; const tag = vp.j
     await waitNext(p, st.r);
   }
   /* 換 字 再 考：右邊 第 1 題 錯 ➜ 之後 有 一題 同 句型、標 🔁、題目 不是 同一題 */
-  if (!opt.solo && vm === 'e') { const miss = R[0].q[1], rc = R.slice(2).find(x => x.q[1].rc); ok(rc && rc.f === miss.f && rc.q[1].i !== miss.i, tag + ' 沒有 換 字 再 考 ' + JSON.stringify(rc && rc.q[1])); }
+  if (!opt.solo) { const miss = R[0].q[1], rc = R.slice(2).find(x => x.q[1].rc); ok(rc && rc.q[1].f === miss.f && rc.q[1].i !== miss.i, tag + ' 沒有 換 字 再 考 ' + JSON.stringify(rc && rc.q[1])); }
   const s0 = await p.evaluate(() => { const S = VS.st(); return S.side.map(x => x && { n: x.n, ok: x.ok, pt: x.pt, lr: x.lr, b: x.b }); });
   ok(s0[0].n === plans.length && s0[0].ok === plans.filter(x => x[0]).length, tag + ' 左邊 題數／答對 不對 ' + JSON.stringify(s0[0]));
   ok(s0[0].pt >= 600 * s0[0].ok && s0[0].pt <= 1000 * s0[0].ok, tag + ' 左邊 ⚡ 分數 不在 600～1000 ✕ 答對 ' + s0[0].pt);
@@ -149,8 +148,8 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await h.click('[data-crs="vs"]'); await h.waitForTimeout(200);
   const md = await h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vsm]'), b => b.getAttribute('data-vsm') + (b.classList.contains('on') ? '*' : '')), mn: (document.querySelector('[data-crmin].on') || {}).textContent, gs: document.querySelectorAll('[data-crg]').length,
     small: [].filter.call(document.querySelectorAll('[data-vsm],[data-vtp],[data-vqs]'), b => b.getBoundingClientRect().height < 48).length, tp: document.querySelectorAll('[data-vtp]').length, qs: [].map.call(document.querySelectorAll('[data-vqs]'), b => b.textContent).join(), txt: document.body.innerText }));
-  ok(md.b.join() === 'e*,c' && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /15 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
-  await h.click('[data-vsm="c"]'); await h.waitForTimeout(100); await h.click('[data-vsm="e"]'); await h.waitForTimeout(100); await h.click('[data-vqs="12"]'); await h.waitForTimeout(100);
+  ok(!md.b.length && /兩個人的題目一定不同/.test(md.txt) && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /15 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
+  await h.click('[data-vqs="12"]'); await h.waitForTimeout(100);
   /* 第九十三次 H：〔三年級 的 題目〕〔四年級 的 題目〕兩顆；三年級 班 選 四年級 ➜ 主題 換成 四年級 的、有 ⚠ 提醒、cfg.tg＝4；換 回 三年級 */
   const tg = async () => h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vtg]'), b => b.getAttribute('data-vtg') + (b.classList.contains('on') ? '*' : '')).join(), tp: [].map.call(document.querySelectorAll('[data-vtp]'), b => b.getAttribute('data-vtp')), warn: !!document.querySelector('.vtgn'), small: [].filter.call(document.querySelectorAll('[data-vtg]'), b => b.getBoundingClientRect().height < 48).length }));
   const t3 = await tg(); ok(t3.b === '3*,4' && !t3.warn && !t3.small, tag + ' 三年級 班 一開始 不是〔三年級 的 題目〕 ' + JSON.stringify(t3).slice(0, 200));
@@ -211,12 +210,12 @@ async function l3bTest(br, vp, room, tp, vm) { const tag = vp.join('×') + ' ' +
   const ctx = await ctxOf(br, vp), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   const A = room.slice(1) + '01', B = room.slice(1) + '02';
   await p.addInitScript(INIT, { u: URL0, ids: [A, B], cr: { on: 1, t: 1, set: 'vs', vm, d: 600000, left: 600000, tp, qs: 15, tg: 0 }, hist: {} });
-  await p.addInitScript(() => { window.__VSLSNSLOW = 1; });
+  await p.addInitScript(() => { window.__VSLSNSLOW = 0; });
   await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(120); await p.click('#vok');
   const bk = await p.evaluate(() => VS.bk().length); ok(bk === (tp === 'l3b5' ? 34 : 25) /* 第一百二十九次：主題 5 第一百一十九次 多 9 題 書寫 句子（⚔️ 用 選擇題）＝ 34 */, tag + ' 題目 數 不對：' + bk);
   for (let i = 0; i < 12; i++) { const ov = await p.evaluate(() => VS.st().over); if (ov) break;
-    await p.waitForFunction(() => { const S = VS.st(); return S.over || (S.cur && !S.cur.wait && !S.cur.rev); }, null, { timeout: 15000 }).catch(() => {});
+    await p.waitForFunction(() => { const S = VS.st(); return S.over || (S.cur && !S.cur.rev); }, null, { timeout: 15000 }).catch(() => {});
     const z = await p.evaluate(() => { const o = [], S = VS.st(); [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
       document.querySelectorAll('#h' + k + ' .vb,#h' + k + ' .vq svg').forEach(b => { const r = b.getBoundingClientRect(); if (r.width && (r.left < h.left - 1 || r.right > h.right + 1 || r.bottom > h.bottom + 1)) o.push(k + ' 超出 一半：' + (b.innerText || b.tagName).slice(0, 20)); }); });
       if (/null|undefined/.test(document.body.innerText)) o.push('畫面 有 null／undefined'); return { o, f: S.cur && S.cur.q[0] && S.cur.q[0].f }; });
@@ -237,11 +236,12 @@ async function listenTest(br, vp, room, tp, tg) { const tag = vp.join('×') + ' 
   await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(120); await p.click('#vok');
   await p.waitForFunction(() => { const S = VS.st(); return S && S.cur && S.cur.wait; }, null, { timeout: 8000 }).catch(() => {});
-  const w = await p.evaluate(() => { const S = VS.st(), sp = document.getElementById('vspk'), r = sp.getBoundingClientRect(), ov = [];
-    document.querySelectorAll('.vb,.vq,.vst').forEach(e => { const b = e.getBoundingClientRect(); if (b.right > r.left + 2 && b.left < r.right - 2 && b.bottom > r.top + 2 && b.top < r.bottom - 2) ov.push(e.className); });
-    VS.tap(0, 0); return { vm: S.vm, wait: !!S.cur.wait, sp: !sp.hidden && r.width >= 100, wt: document.querySelectorAll('.vb.wait').length, pick: S.cur.q[0].pick, same: S.cur.q[0].i === S.cur.q[1].i, ord: S.cur.q[0].ord.every((v, j) => v !== S.cur.q[1].ord[j]), ov, max: VS.st() && window.__lsnmax }; });
-  ok(w.vm === 'c', tag + ' 聽力 沒有 變成 同 一題 ' + w.vm); ok(w.wait && w.sp && w.wt >= 4, tag + ' 一開始 沒有 大 喇叭／選項 沒有 先 鎖住 ' + JSON.stringify(w));
-  ok(w.pick == null, tag + ' 還在 唸 就 可以 選'); ok(w.same && w.ord, tag + ' 兩邊 不是 同一句／選項 位置 一樣'); ok(!w.ov.length, tag + ' 大 喇叭 蓋到 ' + w.ov.slice(0, 3).join('、'));
+  await p.waitForFunction(() => !document.getElementById('vspk').hidden, null, { timeout: 9000 }).catch(() => {});
+  const w = await p.evaluate(() => { const S = VS.st(), sp = document.getElementById('vspk'), r = sp.getBoundingClientRect(), ov = [], F = S.cur.ord[0];
+    document.querySelectorAll('#h' + F + ' .vb,#h' + F + ' .vq,#h' + F + ' .vst').forEach(e => { const b = e.getBoundingClientRect(); if (b.right > r.left + 2 && b.left < r.right - 2 && b.bottom > r.top + 2 && b.top < r.bottom - 2) ov.push(e.className); });
+    VS.tap(0, 0); VS.tap(1, 0); const c = S.cur; window.__VSLSNSLOW = 0; return { F, wait: !!c.wait, sp: !sp.hidden && r.width >= 100, wt: document.querySelectorAll('.vb.wait').length, pick: [c.q[0].pick, c.q[1].pick], same: c.q[0].i === c.q[1].i || VS.bk()[c.q[0].i].au === VS.bk()[c.q[1].i].au && !!VS.bk()[c.q[0].i].au, cov: !!document.querySelector('#h' + (1 - F) + ' .vcov') && !document.querySelector('#h' + F + ' .vcov'), ov }; });
+  ok(w.F === 0 && w.cov, tag + ' 第 1 題 不是 左邊 先 聽、右邊 沒有 蓋 起來 ' + JSON.stringify(w)); ok(w.wait && w.sp && w.wt >= 4, tag + ' 沒有 大 喇叭／選項 沒有 先 鎖住 ' + JSON.stringify(w));
+  ok(w.pick[0] == null && w.pick[1] == null, tag + ' 還在 唸 就 可以 選'); ok(!w.same, tag + ' 兩邊 同 一題（老師 2026-12-29：一定 不同）'); ok(!w.ov.length, tag + ' 大 喇叭 蓋到 ' + w.ov.slice(0, 3).join('、'));
   /* 第九十二次：🔤 字母 的 聲音 ── 選項（注音 方塊＋字母）不 超出 按鈕、按鈕 不 超出 自己 那 一半；基礎 有 注音＋KK、進階 沒有 */
   if (/^ph(az|s|m1)/.test(tp)) { const z = await p.evaluate(() => { const o = []; [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
       document.querySelectorAll('#h' + k + ' .vb').forEach(b => { const r = b.getBoundingClientRect(); if (r.left < h.left - 1 || r.right > h.right + 1 || r.bottom > h.bottom + 1) o.push(k + ' 按鈕 超出 一半');
@@ -336,21 +336,21 @@ async function hwTest(br, vp, room, tp) { const tag = vp.join('×') + ' ' + room
   const L = await p.evaluate(() => { const o = []; [0, 1].forEach(k => { const h = document.getElementById('h' + k).getBoundingClientRect();
       document.querySelectorAll('#h' + k + ' .vpad canvas,#h' + k + ' .vhwb button,#h' + k + ' .vq').forEach(e => { const r = e.getBoundingClientRect(); if (r.left < h.left - 1 || r.right > h.right + 1 || r.bottom > h.bottom + 1 || r.top < h.top - 1) o.push(k + ' 超出 一半 ' + e.className + ' ' + Math.round(r.bottom) + '>' + Math.round(h.bottom)); });
       document.querySelectorAll('#h' + k + ' .vhwb button').forEach(b => { if (b.getBoundingClientRect().height < 60) o.push(k + ' 按鈕 太 小'); });
-      const c = document.querySelector('#h' + k + ' .vpad canvas').getBoundingClientRect(); if (c.height < 150) o.push(k + ' 寫字 格 太 小 ' + Math.round(c.height)); }); return { o, want: VS.bk()[VS.st().cur.q[0].i].hw, same: VS.st().cur.q[0].i === VS.st().cur.q[1].i }; });
-  L.o.forEach(x => ok(false, tag + ' ' + x)); ok(L.same, tag + ' 兩邊 不是 同 一題');
-  const bad = L.want.toLowerCase() === 'o' ? 'x' : (L.want === L.want.toUpperCase() ? 'O' : 'o');
-  await draw(0, L.want); await p.click('#h0 .vhwb .go'); await draw(1, bad); await p.click('#h1 .vhwb .go');
+      const c = document.querySelector('#h' + k + ' .vpad canvas').getBoundingClientRect(); if (c.height < 150) o.push(k + ' 寫字 格 太 小 ' + Math.round(c.height)); }); return { o, want: VS.bk()[VS.st().cur.q[0].i].hw, w1: VS.bk()[VS.st().cur.q[1].i].hw, same: VS.st().cur.q[0].i === VS.st().cur.q[1].i }; });
+  L.o.forEach(x => ok(false, tag + ' ' + x)); ok(!L.same && L.want !== L.w1, tag + ' 兩邊 同 一題 ' + L.want + '/' + L.w1);
+  const bad = L.w1.toLowerCase() === 'o' ? 'x' : (L.w1 === L.w1.toUpperCase() ? 'O' : 'o');
+  await draw(0, L.want); await p.click('#h0 .vhwb .go'); await p.waitForFunction(() => !VS.st().cur.q[1].wt, null, { timeout: 20000 }); await draw(1, bad); await p.click('#h1 .vhwb .go');
   await p.waitForFunction(() => VS.st().cur.rev, null, { timeout: 8000 }).catch(() => {});
   const R = await p.evaluate(() => { const S = VS.st(); return { pk: S.cur.q.map(c => c.pick), my: S.cur.q[1].my, c0: !!document.querySelector('#h0 .vhwok canvas'), c1: !!document.querySelector('#h1 .vhwok canvas'), me: (document.querySelector('#h1 .vhwme') || {}).textContent || '', g0: document.getElementById('h0').className }; });
-  ok(R.pk[0] === 0, tag + ' 寫 對 的 ' + L.want + ' 被 判 錯 ' + JSON.stringify(R)); ok(R.pk[1] === 1, tag + ' 寫 錯 的 ' + bad + '（要 ' + L.want + '）被 判 對');
+  ok(R.pk[0] === 0, tag + ' 寫 對 的 ' + L.want + ' 被 判 錯 ' + JSON.stringify(R)); ok(R.pk[1] === 1, tag + ' 寫 錯 的 ' + bad + '（要 ' + L.w1 + '）被 判 對');
   ok(R.c0 && R.c1, tag + ' 答對頁／答錯頁 沒有 正確 寫法'); ok(/寫成|看不出|頂天|點|一橫|格/.test(R.me), tag + ' 答錯頁 沒有 說 錯 在 哪裡 ' + R.me);
   const ov = await p.evaluate(() => [0, 1].map(k => { const h = document.getElementById('h' + k); return h.scrollHeight > h.clientHeight + 4; }));
   ok(!ov[0] && !ov[1], tag + ' 公布 頁 放不下 ' + ov);
   /* 一回 10 題 ＋ 繼續 到 時間 到 ➜ 兩 人 成績 */
+  await p.evaluate(() => { window.__VSLSNSLOW = 0; });
   for (let i = 0; i < 14; i++) { const r0 = await p.evaluate(() => VS.st().r); await waitNext(p, r0);
     const done = await p.evaluate(() => VS.st().over); if (done) break;
-    await p.waitForFunction(() => { const S = VS.st(); return S.over || (S.cur && !S.cur.wait && !S.cur.rev); }, null, { timeout: 15000 });
-    await p.evaluate(i => { VS.tap(0, i % 3 ? 0 : 1); VS.tap(1, 1); }, i); }
+    for (const k of await p.evaluate(() => VS.st().cur.ord || [0, 1])) { await p.waitForFunction(k => { const S = VS.st(); return S.over || S.cur.rev || !S.cur.q[k].wt; }, k, { timeout: 20000 }); await p.evaluate(([i, k]) => { VS.tap(k, k ? 1 : i % 3 ? 0 : 1); }, [i, k]); } }
   await p.evaluate(() => window.xForce()); await p.waitForTimeout(200);
   const e = await p.evaluate(() => window.__VSREC.map(x => x.set + ':' + x.n));
   ok(e.length === 2 && e.every(x => x.indexOf('g' + room.charAt(1) + 'gm_vs-' + tp + ':') === 0 && +x.split(':')[1] >= 12), tag + ' 成績 不對 ' + e.join(' '));

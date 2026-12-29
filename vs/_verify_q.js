@@ -1,6 +1,7 @@
 /* vs/_verify_q.js — ⚔️ 每一個主題、每一題的「題目頁」：放得下、按鈕夠大、選項的字不超出按鈕、字夠大（2026-12-25 第一百五十次）
  *   node vs/_verify_q.js              全部（三、四年級 ✕ 四種螢幕）；答錯頁、答對頁 ＝ _verify_fit.js
  *   G=4 VP=768x1024 ONLY=se,lis node vs/_verify_q.js   只量一部分；SHOT=資料夾 ＝ 有問題的拍下來
+ * ONE1=1 ＝ 一個人一台（整個畫面都是題目）的版面
  * 拖曳（dg）、寫字（hw）另外量：_verify.js、_verify_H.js */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright'), path = require('path'), fs = require('fs'); const R = path.join(__dirname, '..');
 const VPS = process.env.VP ? [process.env.VP] : ['1024x768', '768x1024', '820x1180', '1920x1080'], GS = process.env.G ? [process.env.G] : ['3', '4'], ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
@@ -11,16 +12,18 @@ const INIT = o => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__VSREC = 
   for (const vp of VPS) for (const g of GS) { const [W, H] = vp.split('x').map(Number), c = g === '3' ? '304' : '402', ctx = await br.newContext({ viewport: { width: W, height: H }, hasTouch: true });
     await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => r.abort()); await ctx.route(/script\.test/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"dup":[]}' }));
     const p = await ctx.newPage(); p.on('pageerror', e => E.push(vp + ' ' + g + ' JS ' + e.message.slice(0, 160)));
-    await p.addInitScript(INIT, { ids: [c + '01', c + '02'], cr: { on: 1, t: 1, set: 'vs', vm: 'c', left: 6000000, tp: '', qs: 25, tg: 0, pm: '' } }); await p.goto(SV.url + '/vs/index.html?live=0' + c);
+    if (process.env.ONE1) await p.addInitScript(() => { window.__ONE1 = 1; }); await p.addInitScript(INIT, { ids: [c + '01', c + '02'], cr: { on: 1, t: 1, set: 'vs', vm: 'c', left: 6000000, tp: '', qs: 25, tg: 0, pm: '' } }); await p.goto(SV.url + '/vs/index.html?live=0' + c);
     await p.waitForSelector('#vok', { timeout: 9000 }); await p.waitForTimeout(150); await p.click('#vok'); await p.waitForFunction(() => { const S = VS.st(); return S && S.cur && !S.cur.rev && !S.cur.wait && document.querySelector('#h0 .vb'); }, null, { timeout: 30000 });
     await p.evaluate(() => { VS.st().over = 1; return document.fonts.ready.then(() => 1); });
     const keys = [''].concat(fs.readdirSync(path.join(R, 'vs', 't')).filter(f => new RegExp('^' + g + '_.*\\.js$').test(f)).map(f => f.replace(/^\d_|\.js$/g, ''))).filter(k => !ONLY.length || ONLY.indexOf(k || 'base') >= 0);
     for (const k of keys) { const r = await p.evaluate(async k => { await new Promise(o => VS._load(k, o)); const B = VS.bk(), S = VS.st(), bad = []; let n = 0; const rc = e => e.getBoundingClientRect();
+        document.body.classList.toggle('one1', !!window.__ONE1); const SD = window.__ONE1 ? [0] : [0, 1], SPK = document.getElementById('vspk');
         /* 按鈕裡每一段真的字（A B C D、鎖頭不算）：字的框、字的大小 */
         const TX = x => { const w = document.createTreeWalker(x, 4), L = []; let t; while ((t = w.nextNode())) { if (!t.data.trim()) continue; const P = t.parentNode; if (P.closest('em,.vlk,svg')) continue; const r = document.createRange(); r.selectNodeContents(t); L.push({ t: t.data, sm: !!P.closest('small,sup'), z: parseFloat(getComputedStyle(P).fontSize), rs: [].slice.call(r.getClientRects()).filter(z => z.width > 1 && z.height > 1) }); } return L; };
         for (let i = 0; i < B.length; i++) { const q = B[i]; if (q.dg || q.hw) continue; const N = q.o.length, o = q.o.map((x, j) => j), a = o.slice(1).concat(0), b = o.slice(2).concat(o.slice(0, 2)); clearInterval(S.tk);
           document.body.classList.toggle('lsn', !!q.ls); S.over = 0; S.cur.rev = 0; S.cur.wait = 0; [0, 1].forEach(s => { S.cur.q[s] = { i: i, f: q.f, ord: s ? b : a, pick: null, ms: null, rc: s, rd: s ? 0 : 1 }; VS._draw(s); }); S.over = 1;
-          [0, 1].forEach(s => { const h = document.getElementById('h' + s), HB = rc(h), v = h.querySelector('.vq'), V = rc(v); n += 6;
+          if (SPK) { SPK.hidden = !q.ls; if (q.ls) { const K = rc(SPK); n++; SD.forEach(s => document.getElementById('h' + s).querySelectorAll('.vq,.vb').forEach(e => { const r = rc(e); if (Math.min(r.right, K.right) - Math.max(r.left, K.left) > 2 && Math.min(r.bottom, K.bottom) - Math.max(r.top, K.top) > 2) bad.push([i, s, '大喇叭蓋到' + (e.classList.contains('vq') ? '題目' : '選項')]); })); if (K.right > innerWidth + 1 || K.left < 0) bad.push([i, 0, '大喇叭超出畫面']); } }
+          SD.forEach(s => { const h = document.getElementById('h' + s), HB = rc(h), v = h.querySelector('.vq'), V = rc(v); n += 6;
             if (h.scrollHeight - h.clientHeight > 2) bad.push([i, s, '放不下 ' + (h.scrollHeight - h.clientHeight)]); if (h.scrollWidth - h.clientWidth > 2) bad.push([i, s, '太寬 ' + (h.scrollWidth - h.clientWidth)]);
             if (v.scrollWidth > v.clientWidth + 1 || v.scrollHeight > v.clientHeight + 1) bad.push([i, s, '題目超出白框 ' + (v.scrollWidth - v.clientWidth) + '/' + (v.scrollHeight - v.clientHeight)]);
             if (V.left < HB.left - 1 || V.right > HB.right + 1) bad.push([i, s, '白框超出自己那一半']);
