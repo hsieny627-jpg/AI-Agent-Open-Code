@@ -249,6 +249,7 @@ ${CL.home(0, '../', 'school')}
 <script src="../live/fb.js"></script>
 <div id="vtop"><div class="vp" id="vp0"></div><div class="vmid"><span id="vrnd">⚔️ 左右 對戰</span><span id="vmode"></span></div><div class="vp" id="vp1"></div></div>
 <div id="vbeam"><canvas></canvas><b id="vbt">⚡ 能量 光束：答對 把 光球 推 向 對方</b></div>
+<style>${require('../score/_sycut.js').css}.sybx{width:calc(50vw - 76px);max-width:620px;margin:2px auto}</style>
 <div id="vsplit"><div class="vh" id="h0"></div><div class="vh" id="h1"></div></div>
 <button id="vspk" hidden aria-label="再 聽 一次">🔊<small>聽</small></button><div id="vsda" hidden></div><div id="vsdb" hidden></div><div id="vwav" hidden><svg viewBox="0 0 44 92" width="44" height="92"><path d="M6 30Q15 46 6 62"/><path d="M18 20Q33 46 18 72"/><path d="M30 10Q50 46 30 82"/></svg></div>
 <div id="vmsg" hidden></div><div id="vcv" hidden></div>
@@ -259,6 +260,7 @@ ${require('../score/_kw.js').JS}
 ${require('../score/_why3.js').js}
 ${require('../score/_l3.js').js}
 ${require('../score/_quiet.js').js}
+${require('../score/_sycut.js').js}
 ${fs.readFileSync(path.join(__dirname, '_zh150.js'), 'utf8')}
 ${LOCKSRC}
 VSLOCK.on();
