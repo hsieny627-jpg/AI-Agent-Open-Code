@@ -29,9 +29,22 @@ for (const g of [3, 4]) {
   }
   /* 對照句：電腦用來分辨「說的是不是這一句」➜ 選字不一樣的 8 句 */
   const ALL = [...new Set(Q.map(q => q.en))], ws = s => s.toLowerCase().replace(/[.,?!]/g, '').replace(/[’]/g, "'").split(' '), foil = (en, n) => { const W = ws(en), sc = s => ws(s).filter(w => W.indexOf(w) >= 0).length / Math.max(W.length, ws(s).length); return ALL.filter(s => s !== en && sc(s) < .55).map((s, i) => [(i * 7 + n * 3) % 31, s]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]); };
+  /* 🎬 情境動畫：每一題配一個小故事（一問一答，或兩句話）。t ＝ 等一下要說的是第幾句（0｜1）。沒有逐字中文、整句中文、錄音 ＝ build 失敗 */
+  const ZH = { 'Where’s he?': '他 在 哪裡？', 'Where’s she?': '她 在 哪裡？', 'Where’s your mom?': '你的 媽媽 在 哪裡？', 'Where’s your dad?': '你的 爸爸 在 哪裡？' }, iaz = en => AZ[en] || ZH[en] || (ERR.push(g + ' 年級情境沒有整句中文：' + en), ''), one = (en, ic) => ({ ic, en, gl: gl(en), au: au(en), az: iaz(en).replace(/ /g, '') });
+  const story = (q, i) => { const A = '🧒', B = '👧', mk = (a, b, t, k, sm) => ({ t, pic: svg(k), a: one(a, A), b: one(b, sm ? A : B) }), e = q.en; let m;
+    if (q.ty === 'pic') return mk(q.qen, e, 1, q.k);
+    if (g === 4) { const RK = { bathroom: 'bath', kitchen: 'kit', bedroom: 'bed', 'dining room': 'din', 'living room': 'liv' }, RL = Object.keys(RK), rm = RL[i % 5];
+      if ((m = /^(He is|She is|I am|You are) in the (.*)\.$/.exec(e))) return mk({ 'He is': 'Where is he?', 'She is': 'Where is she?', 'I am': 'Where are you?', 'You are': 'Where are you?' }[m[1]], e, 1, 'r_' + RK[m[2]] + '_' + { 'He is': 'B', 'She is': 'G', 'I am': 'I', 'You are': i % 2 ? 'G' : 'B' }[m[1]], m[1] === 'You are');
+      if ((m = /^Where (is|are) (.*)\?$/.exec(e))) { const w = { he: ['He is', 'B'], she: ['She is', 'G'], you: ['I am', 'I'], 'your mom': ['She is', 'mom'], 'your dad': ['He is', 'dad'] }[m[2]]; return mk(e, w[0] + ' in the ' + rm + '.', 0, 'r_' + RK[rm] + '_' + w[1]); }
+      if ((m = /^Do you have a (.*)\?$/.exec(e))) return mk(e, 'Yes, I do.', 0, 'pt_' + m[1]);
+      if ((m = /^I have a (.*)\.$/.exec(e))) return mk('Do you have a ' + m[1] + '?', e, 1, 'pt_' + m[1]); }
+    else { const NO = { tall: 'short', short: 'tall', strong: 'thin', thin: 'strong', tired: 'happy', angry: 'happy', happy: 'sad', sad: 'happy' }, OT = { 'He is': 'She is', 'She is': 'He is', 'I am': 'You are', 'You are': 'I am' }, SX = { 'He is': 'B', 'She is': 'G', 'I am': 'G', 'You are': 'B' };
+      if ((m = /^(He is|She is|I am|You are) (.*)\.$/.exec(e))) { const sb = OT[m[1]], ad = [NO[m[2]]].concat(Object.keys(NO)).find(x => x !== m[2] && has(sb + ' ' + x + '.')); return mk(sb + ' ' + ad + '.', e, 1, m[2] + SX[m[1]], 1); }
+      if ((m = /^Are you (.*)\?$/.exec(e))) return mk(e, 'Yes, I am.', 0, m[1] + (i % 2 ? 'G' : 'B')); }
+    ERR.push('沒有情境：' + e); };
   const qs = Q.map((q, i) => { const p = q.ty === 'pic', yes = { 3: ['Yes, I am.', 'No, I’m not.'], 4: ['Yes, I do.', 'No, I don’t.'] }[g], Z = az(q.en), o = q.two ? [q.en].concat(yes.filter(x => x !== q.en)) : [q.en], L = en => ({ au: [au(en)], t: gl(en) });
     return { i, f: q.f, t: (p ? q.k + '｜' + q.qen : '看中文說英文｜' + Z.replace(/ /g, '')), o, ot: o, h: o.map(() => ''), gl: p ? [L(q.qen), L(q.en)] : [L(q.en)], az: Z, ae: q.en,
-      spk: { ty: q.ty, az: Z.replace(/ /g, ''), gl: gl(q.en), au: au(q.en), fo: foil(q.en, i).map(au), pic: p ? svg(q.k) : undefined, qau: p ? au(q.qen) : undefined, qen: p ? q.qen : undefined, ask: p ? q.ask : undefined } }; });
+      spk: { ty: q.ty, az: Z.replace(/ /g, ''), gl: gl(q.en), au: au(q.en), fo: foil(q.en, i).map(au), pic: p ? svg(q.k) : undefined, qau: p ? au(q.qen) : undefined, qen: p ? q.qen : undefined, ask: p ? q.ask : undefined, it: story(q, i) } }; });
   const seq = g === 3 ? ['s1', 's3', 's1', 's2', 's3', 's1', 's2', 's3', 's1', 's3'] : ['s1', 's5', 's3', 's6', 's2', 's5', 's1', 's4', 's6', 's5'];
   TOP[g] = { k: 'say', g, nm: '🎤 ' + (g === 3 ? '三' : '四') + '年級 口說', css: ART[g].CSS || '', qs, seq, sqp: 0, ls: 0 };
   fs.writeFileSync(path.join(__dirname, 't', g + '_say.js'), 'VST(' + JSON.stringify(TOP[g]) + ');');
