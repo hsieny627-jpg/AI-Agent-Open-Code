@@ -82,7 +82,7 @@ const SCORE = require('../score/_client.js').home(4, '../', 'school');
 /* 第一百零四次 老師 3(1)：三年級 也 可以 在 ⚡ 現場任務 玩（網址 ?live=03xx ＝ 三年級：登入 三年級 的 號碼、成績 g3gm_r2-s…）*/
 const SCORE3 = SCORE.replace('var SCG=4,', "var SCG=/[?&]live=03/.test(location.search)?3:4,");
 if (SCORE3 === SCORE) throw new Error('SCG 換不掉');
-const REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8');
+const REC = require('../score/_quiet.js').js + '\n' + fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8');
 let html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>🧩 句子 的 秘密｜Review 2</title>
 <style>${fs.readFileSync(path.join(__dirname, '_secret.css'), 'utf8')}</style></head><body><script>window.SCNOPW=1</script>
 <div class="top"><a class="tb" href="index.html">⬅ Review 2</a><div class="tt" id="gT0">🧩 句子 的 秘密</div><div id="scbarW"></div></div>

@@ -126,7 +126,7 @@ function start(k,opt){opt=opt||{};if(typeof SCON!=='undefined'&&SCON&&!SCID&&typ
     (GREV[k]?(LS.g('pl_'+k,0)?'<button class="btn gold" id="grevB">🎬 看 30 秒 複習（可以 不 看）</button><div class="grev" id="grevW" hidden><div class="pnl" id="grevS"></div></div>':'<div class="grev"><div class="grevt">🎬 先 複習 一下（約 30 秒）</div><div class="pnl" id="grevS"></div></div>'):'')+'<div class="cap" style="font-size:22px;color:#FFE07A">📝 '+(G.N||NQ)+' 題　⚡ 愈 快 分數 愈 高</div><button class="btn go" id="gGo" style="font-size:30px;min-height:70px;padding:10px 40px">▶ 開始！</button></div>';
   /* 第六十一次 老師 2-(3)：字 太 多 ➜ 只 留 目標＋一句 玩法；玩 過 一次 以後 複習 動畫 不 自動 演（學生 自己 選 要不要 看）*/const rv=$('#grevB');if(rv)rv.onclick=()=>{rv.hidden=true;$('#grevW').hidden=false;const one=ONE;ONE=1;revPlay(k).then(()=>{ONE=one})};
   if(GREV[k]&&!window.__PHFAST&&!LS.g('pl_'+k,0)){const one=ONE;ONE=1;revPlay(k).then(()=>{ONE=one;const b=$('#gGo');if(b)b.textContent='▶ 開始！'});const b=$('#gGo');if(b)b.textContent='我 會 了 ▶ 開始'}
-  $('#gGo').onclick=async()=>{TOK++;LS.s('pl_'+k,1);for(const n of ['3','2','1','GO!']){B().innerHTML='<div class="big3">'+n+'</div>';await wait(window.__PHFAST?5:650)}next()};if(window.__PHAUTO)$('#gGo').click()}
+  $('#gGo').onclick=()=>QUIET.once(async()=>{   /* 🤫 老師 2026-12-29 訊息 143 */ TOK++;LS.s('pl_'+k,1);for(const n of ['3','2','1','GO!']){B().innerHTML='<div class="big3">'+n+'</div>';await wait(window.__PHFAST?5:650)}next()});if(window.__PHAUTO)$('#gGo').click()}
 function next(){if(!G)return;   /* 第一百二十九次：3 2 1 倒數 的 時候 按 ✕ 離開 ＝ G 沒 了，不要 當掉 */const me=G;G.cur=GM[G.seq?G.seq[G.q]:G.k];gHud();if(G.seq&&(G.q===0||G.seq[G.q]!==G.seq[G.q-1])&&!window.__PHFAST){const b=H('div','ban',G.cur.ic+' '+G.cur.nm+'<br><span style="font-size:.7em">🎯 '+G.cur.goal+'</span>');document.body.appendChild(b);setTimeout(()=>{b.remove();if(G===me)G.cur.q()},1300)}else G.cur.q()}
 function q25Seq(){const last=LS.g('q25last','');let pick;for(let t=0;t<30;t++){pick=SH(GK).slice(0,5);if(pick.slice().sort().join()!==last)break}LS.s('q25last',pick.slice().sort().join());return [].concat(...pick.map(g=>[g,g,g,g,g]))}
 function gQuit(){if(G&&G.t)G.t.stop();G=null;TOK++;$('#game').hidden=true;$('#fb').hidden=true}
@@ -429,7 +429,7 @@ function stgStart(f,i,q25){const rk=q25?phRndT('st'+f+'25'):'',RV=q25&&typeof RN
     '<div class="cap" style="font-size:20px;color:#BFD0FF">📝 '+n+' 題　⏱ 每 題 15 秒　🔥 連對 3 題 ✖2　👑 最後 一題 ✖2　🛡️ 答對 ＝ 打掉 守護者 的 血</div>'+
     '<div class="ctl"><button class="btn gold" id="stRev">🎬 快速 複習（先 看 重點）</button><button class="btn go" id="gGo" style="font-size:30px;min-height:70px;padding:10px 40px">▶ 開始 '+(q25?'闖關':'試煉')+'！</button></div></div>';
   $('#stRev').onclick=()=>stgReview(f,q25?null:i);
-  $('#gGo').onclick=async()=>{TOK++;const o=$('#capAni');if(o)o.hidden=true;for(const n of ['3','2','1','GO!']){B().innerHTML='<div class="big3">'+n+'</div>';await wait(window.__PHFAST?5:650)}next()};
+  $('#gGo').onclick=()=>QUIET.once(async()=>{TOK++;const o=$('#capAni');if(o)o.hidden=true;for(const n of ['3','2','1','GO!']){B().innerHTML='<div class="big3">'+n+'</div>';await wait(window.__PHFAST?5:650)}next()});
   if(!window.__PHFAST&&!LS.g('strev_'+k,0)){LS.s('strev_'+k,1);stgReview(f,q25?null:i)}if(window.__PHAUTO)$('#gGo').click()}
 /* 🎬 快速 複習 ＝ 這 一階段 每 一部 動畫 的 關鍵 幕（拼音 地圖 ＝ 每 段 最後 2 幕；課本 字 ＝ 從 會 的 一塊 ➜ 課本 字）*/
 function stgReview(f,i){let fr=[];const IS=i==null?(f==='m'?STGM:STB).map((_,k)=>k):[i];

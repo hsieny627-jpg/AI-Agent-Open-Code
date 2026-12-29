@@ -26,7 +26,9 @@ var REC = (function () {
       LDB.must('PUT', 'rooms/9' + id.slice(0, 3) + '/r2mic/' + id + '/' + t.toString(36), { w: String(w).slice(0, 30), x: String(x == null ? '' : x).slice(0, 40), p: location.pathname.split('/').slice(-2).join('/').slice(-40), a: AC ? AC.state : '', m: k ? k.readyState + (k.muted ? ' muted' : '') : '', v: v ? v[1] : '', t: t }, 2); } catch (e) {} }
   try { document.addEventListener('visibilitychange', function () { if (document.hidden && ST) FRESH = 1; }); window.addEventListener('pagehide', function () { drop(ST); ST = null; shut(); }); } catch (e) {}
   function supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)); }
+  var QTD = 0;   /* 🤫 老師 2026-12-29 訊息 143：第一次打開麥克風以前先演「全程安靜」（score/_quiet.js）；網頁裡沒有那支程式 ＝ 照舊 */
   function open(cb) {
+    if (!ST && !QTD && window.QUIET && window.QUIET.rec) { QTD = 1; ctx(); window.QUIET.rec(function () { open(cb); }); return; }   /* 一定要寫 window.：這支程式裡面也有一個叫 QUIET 的數字 */
     if (FRESH || (ST && !alive())) { if (ST) log('reopen', FRESH ? 'fresh' : 'dead'); off(); FRESH = 0; }
     ctx(); if (ST) { cb(null); return; }
     gate(mic, function (e, s) { if (e) { log('open', e.name || e); cb(e); return; } ST = s; cb(null); });

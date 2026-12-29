@@ -3,11 +3,12 @@
  *   一共 3 幕（9.6 秒）：① 有人說話 ➜ 全班都聽不清楚 ② 全班安靜 ➜ 每個人都聽清楚 ③ 輪到你：專心聽、馬上選／輪到別人：不說話（一人一台 ➜ 安靜聽、安靜選）
  *   口說（kind: 'say'）：後面再演 4 幕規則（自己先說 ＝ 全部的分數；按〔💡 提示〕＝ 分數一半；10 秒沒說 ＝ 0 分；只算你的聲音），一共 7 幕 23 秒
  *   kind: 'rec' ＝ 等一下要錄音（一樣 3 幕，沒有口說的 4 條規則）；kind: 'both' ＝ 有聽力題、也要用英文說
+ *   QUIET.once(函式, { kind }) ＝ 很短的遊戲用：15 分鐘以內看過就直接開始
  *   turn: 1 ＝ 兩個人一台、一人一題輪流（不是左右對戰）；QUIET.seen() ＝ 這次打開網頁以後已經看過了
  *   QUIET.wrap('開始的函式名字', 有沒有聽力（true ＝ 聽力，或 'rec'、'both'；沒有 ＝ 不演）, { skip: 還沒登入…就先不演 }) ＝ 按開始 ➜ 先演 ➜ 按了才真的開始
  *   演完才可以按；〔⏸ 暫停〕〔🔁 再看一次〕〔🐢 慢速〕。自動檢查（navigator.webdriver）一律跳過，要量動畫的檢查寫 window.__QTSHOW = 1。只寫舊語法（iOS 14）*/
 function QTSRC() {
-  var box = null, iv = 0, CS = 0, SEEN = 0;
+  var box = null, iv = 0, CS = 0, SN = {};
   function css() { if (CS) return; CS = 1; var s = document.createElement('style'); s.textContent = __QTCSS__; document.head.appendChild(s); }
   function stop() { clearInterval(iv); iv = 0; if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
   var W = '<svg class="hushw" viewBox="0 0 120 40"><path class="hqn" d="M2 20l8-14 8 26 8-22 8 24 8-28 8 26 8-20 8 24 8-26 8 22 8-16 8 10 8-6"/><path class="hqg" d="M2 20q14-22 29 0t29 0 29 0 29 0"/></svg>';
@@ -35,12 +36,19 @@ function QTSRC() {
     iv = setInterval(function () { if (!box || !document.body.contains(box)) { clearInterval(iv); window.removeEventListener('resize', fit); return; } var n = Date.now(), d = Math.min(400, n - last); last = n; if (pz) return; t += d / (slow ? 1.6 : 1); if (sc < AT.length && t > AT[sc]) show(sc + 1); else if (sc === AT.length && t > END && !end) { done1(); } }, 60);
     K[0].onclick = function () { pz = pz ? 0 : 1; box.classList.toggle('hqpz', !!pz); K[0].textContent = pz ? '▶ 繼續' : '⏸ 暫停'; };
     K[1].onclick = reset; K[2].onclick = function () { slow = slow ? 0 : 1; box.classList.toggle('hqsl', !!slow); K[2].classList.toggle('hqon', !!slow); };
-    Array.prototype.forEach.call(B, function (b, i) { b.onclick = function () { if (b.disabled || okd[i]) return; if (!tapd) { tapd = 1; try { if (o.tap) o.tap(); } catch (e) { } } okd[i] = 1; b.classList.add('hqon'); b.querySelector('span').textContent = '✔ 我會用心做到'; if (okd.every(function (x) { return x; })) setTimeout(function () { if (!box) return; window.removeEventListener('resize', fit); stop(); SEEN = 1; o.done(); }, 650); }; });
+    Array.prototype.forEach.call(B, function (b, i) { b.onclick = function () { if (b.disabled || okd[i]) return; if (!tapd) { tapd = 1; try { if (o.tap) o.tap(); } catch (e) { } } okd[i] = 1; b.classList.add('hqon'); b.querySelector('span').textContent = '✔ 我會用心做到'; if (okd.every(function (x) { return x; })) setTimeout(function () { if (!box) return; window.removeEventListener('resize', fit); stop(); mark(o.kind); o.done(); }, 650); }; });
   }
+  /* 很短的遊戲（5～10 題）：同一位學生、15 分鐘以內看過 ➜ 不再演（這是 AI 自己決定的）*/
+  function who1() { return typeof SCID !== 'undefined' && SCID ? String(SCID) : ''; }
+  function mark(k) { (k === 'both' || k === 'say' ? ['lis', 'rec'] : [k || 'lis']).forEach(function (x) { SN[x] = [Date.now(), who1()]; try { sessionStorage.setItem('hq_' + x, SN[x].join('|')); } catch (e) { } }); }
+  function seen(k) { k = k || 'lis'; var v = SN[k]; if (!v) try { v = (sessionStorage.getItem('hq_' + k) || '').split('|'); } catch (e) { v = []; } return +v[0] && Date.now() - v[0] < 9e5 && (v[1] || '') === who1() ? 1 : 0; }
+  function once(cb, o) { o = o || {}; if (seen(o.kind)) { cb(); return; } play({ who: [''], kind: o.kind || 'lis', tap: o.tap, done: cb }); }
+  /* 等一下要錄音（review2/_rec.js 第一次打開麥克風以前叫這個；換到下一頁，15 分鐘以內不再演）；兩個人一台 ➜ 兩個人都要按 */
+  function rec(cb) { if (seen('rec')) { cb(); return; } var I = []; try { I = window.R2M && R2M.ids ? R2M.ids() : []; } catch (e) { } var t = I.length > 1; play({ who: t ? I.map(function (x) { return (+String(x).slice(3)) + ' 號'; }) : [''], turn: t, kind: 'rec', done: cb }); }
   /* 把一頁的「開始」包起來。20 秒內的第二次呼叫（自己叫自己、等雲端回來再叫一次）＝ 同一次開始，不重複演 */
   var AT0 = 0;
   function wrap(n, has, o) { var f = window[n]; if (typeof f !== 'function') return; o = o || {}; window[n] = function () { var me = this, a = arguments, k; if (Date.now() - AT0 < 20000 || o.skip && o.skip() || !(k = has.apply(me, a))) return f.apply(me, a); play({ who: [''], kind: k === true ? 'lis' : k, tap: o.tap, done: function () { AT0 = Date.now(); f.apply(me, a); } }); }; }
-  return { play: play, stop: stop, wrap: wrap, on: function () { return !!box; }, seen: function () { return SEEN; } };
+  return { play: play, stop: stop, wrap: wrap, on: function () { return !!box; }, seen: seen, once: once, rec: rec };
 }
 const CSS = [
   '.hushq{position:fixed;left:0;right:0;top:0;bottom:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:12px 16px;background:linear-gradient(#0b1236,#141b52 55%,#0b1236);color:#fff;text-align:center;font-size:16px;font-weight:700;font-style:normal;line-height:1.3;letter-spacing:normal;white-space:normal;text-shadow:none;--sp:1;overflow:hidden;box-sizing:border-box}.hushq.hqsl{--sp:1.6}.hushq *{box-sizing:border-box}',
@@ -62,4 +70,4 @@ const CSS = [
   '.hushq.hqpz *{animation-play-state:paused!important}@keyframes husht{0%,100%{transform:translateX(-50%) rotate(-9deg)}50%{transform:translateX(-50%) rotate(9deg) scale(1.08)}}@keyframes hushn{0%{transform:translateY(-3px)}50%{transform:translateY(4px) scaleY(1.25)}100%{transform:translateY(-3px)}}@keyframes hushi{0%{opacity:0}100%{opacity:1}}@keyframes hushd{0%{stroke-dashoffset:260}100%{stroke-dashoffset:0}}@keyframes hushl{0%{opacity:.28}35%{opacity:1}100%{opacity:1}}@keyframes hushg{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 0 3px rgba(255,225,58,.55)}50%{box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 0 7px rgba(255,225,58,.95)}}',
   '@media (orientation:landscape) and (max-height:640px){.hushq{padding:6px 14px}.hushs{height:38vh}.hushk button{min-height:40px;font-size:18px}.hushb button{min-height:66px;padding:2px 10px}.hushb small{display:inline;font-size:22px;margin-right:12px}.hushb span{display:inline;font-size:30px}}'
 ].join('');
-module.exports = { css: CSS, js: 'var QUIET=(' + QTSRC.toString().replace('__QTCSS__', () => JSON.stringify(CSS)) + ')();' };
+module.exports = { css: CSS, js: 'window.QUIET=(' + QTSRC.toString().replace('__QTCSS__', () => JSON.stringify(CSS)) + ')();' };

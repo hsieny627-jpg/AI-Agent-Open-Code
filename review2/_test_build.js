@@ -6,7 +6,7 @@ const TDm = require('./_test_data.js');
 TDm.reCheck(); TDm.p2Check();   /* 重做的 7 題：跟舊前測完全不同，不對就停 */
 const TD = { pre: TDm.form('pre'), post: TDm.form('post'), re: TDm.form('re'), post2: TDm.form('post2'), keep: TDm.KEEP };
 const LDB = fs.readFileSync(path.join(__dirname, '..', 'live', '_db.js'), 'utf8');
-const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
+const RU = fs.readFileSync(path.join(__dirname, '_rules.js'), 'utf8'), REC = require('../score/_quiet.js').js + '\n' + fs.readFileSync(path.join(__dirname, '_rec.js'), 'utf8'), TJS = fs.readFileSync(path.join(__dirname, '_test.js'), 'utf8');
 const ACTL = require('../score/_actl.js'), FAIR = fs.readFileSync(path.join(__dirname, '_fair.js'), 'utf8');   /* 第一百五十次：⚖️ 公平秒懂動畫（前測、後測、問卷以前）*/
 const SCORE = require('../score/_client.js').home(4, '../', 'school');
 const MAIN = require.main === module;   /* 第一百二十三次：dream/_test_build.js 也 用 這裡 的 樣板（require 進來 的 時候 不 寫 檔）*/

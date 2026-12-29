@@ -209,7 +209,9 @@ function tqOpen(){
   tqTick=setInterval(function(){var e=$('#tqdn');if(!e){tqStop();return}
     var f=((Date.now()-t0)%4000)/4000;e.textContent=100+Math.round(900*(1-f))},80);
 }
-function tqStart(){
+function tqStart(q1){
+  /* 🤫 老師 2026-12-29 訊息 143：這 5 題裡有聽力題 ➜ 先演「全程安靜」，按了〔我會用心做到〕才開始 */
+  if(q1!==1&&(tqSet()||[]).some(function(q){return q.k==='listen'||q.k==='read'})){tqStop();sayStop();QUIET.once(function(){tqStart(1)});return}
   tqStop();sayStop();missHide(false);
   tqQ=tqSet();tqN=0;tqScore=0;tqOK=0;MISSLOG=[];clearTimeout(SCAUTO);SCEND=null;scStart();window.SCPARTF=function(){return document.body.classList.contains('tqon')&&tqQ&&SCQ.length&&SCQ.length<tqQ.length?{m:'q',raw:tqScore,part:tqQ.length}:null};   /* 第四十二次 第 5 點：做 到 一半 離開 ＝ 送「只完成到第 N／5 題」*/
   tqAsk();

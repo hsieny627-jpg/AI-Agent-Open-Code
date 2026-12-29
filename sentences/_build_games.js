@@ -1225,7 +1225,7 @@ $('#gscore').addEventListener('click',function(){if(SCEND){SCH.open();scScene()}
 /* ══ 成績紀錄（2026-10-08 對話 D）══ */
 /* 2026-10-09 E：老師派了任務 ➜ 沒被指定的（或還沒開放、已經截止的）按了只說為什麼鎖住，不能開始 */
 function gGo(id){if(typeof scLkGate==='function'&&!scLkGate('gm-'+id,function(){gGo(id)}))return;   /* 在家複習：老師〔🔒 開關〕鎖住的遊戲（D 第 7 件） */
-  scGate(function(){scTkGo(SCH.keyOf(id),function(){if(SCH.on())SCH.close();begin(id)})})}
+  scGate(function(){scTkGo(SCH.keyOf(id),function(){if(SCH.on())SCH.close();var m=META.filter(function(x){return x.id===id})[0];if(m&&/聽力/.test(m.name))QUIET.once(function(){begin(id)});else begin(id)})})}   /* 🤫 聽力狙擊：先演「全程安靜」（老師 2026-12-29 訊息 143）*/
 function gScHub(){clearTimeout(gScT);clearTimeout(SCAUTO);SCEND=null;if(SCH)SCH.close();var m=$('#scme');if(m)m.innerHTML=scMeHTML()}
 function gScBegin(){GQ=[];GSEEN=[];GSIM=[];gFix=0;gMp=0;gMw=0;gFirst=false;gHelp=0;clearTimeout(gScT);SCH.close();$('#gscore').hidden=true;scStart(g!=='g6');
   /* 2026-11-03 第四十二次 第 5 點：玩 到 一半 離開（〔⬅ 回遊戲大廳〕、切到 別的 畫面、關掉）＝ 已經 答 的 題目 立刻 送 給 老師（「任務只完成到第 N 題（沒有 玩完）」，不算 練習次數；下次 重新 玩 一場）*/

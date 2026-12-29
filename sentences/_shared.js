@@ -661,4 +661,4 @@ function simRank(me,list,txt,hint){
 const MISS2 = require('./_gloss').JS() + '\n' + require('fs').readFileSync(__dirname + '/_miss_rt.js', 'utf8');
 const HOME = (href) => `<a href="${href}">🏠 首頁</a>`;
 
-module.exports = { HEAD, TTS, SFX, UTIL, HOME, RATEBAR, RATEJS, MISS: MISS + MISS2 + '\n' + require('../score/_l3.js').js };
+module.exports = { HEAD, TTS, SFX, UTIL, HOME, RATEBAR, RATEJS, MISS: MISS + MISS2 + '\n' + require('../score/_l3.js').js + '\n' + require('../score/_quiet.js').js };
