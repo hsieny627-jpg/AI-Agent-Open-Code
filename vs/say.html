@@ -4041,7 +4041,7 @@ var VS = (function () {
         var hd = $('#h' + k + ' .syhd'), n5 = (S.r - 1) % 5 + 1, L = sd.a3.slice(-n5), g = $('#h' + k + ' .sygm'); if (hd && g) { g.innerHTML = [0, 1, 2, 3, 4].map(function (j) { return '<i class="' + (L[j] && L[j][1] ? 'g' : '') + (j === n5 - 1 && ok ? ' new' : '') + '">💎</i>'; }).join(''); SAY.fit($('#h' + k)); } },
       done: function () { document.body.classList.remove('sayq'); if (a3due()) { a3war(round); return; } round(); } }); }
   function sayTry() { var g = VSTRY.g, two = VSTRY.two || !VSTRY.one, demo = /[?&]demo=1/.test(location.search), BK2 = '<a class="vbig" href="../listen/2026-12-29_SAY/index.html">⬅ 回試玩頁</a>'; VSTRY.two = two; CRP = { room: '0' + g + '99', t: 0, tg: 0, vn: 25, vm: 'e', pm: 'a3' }; T = 15000;
-    if (!VSA3.only(VSTRY.m + (VSTRY.one ? '_1' : ''))) { cover('⚠️ 沒有這一種遊戲', '', BK2); return; } VSTRY.bar(); VSA3.load(); cover('⏳ 準備題目…');
+    if (!VSA3.only(VSTRY.m + (VSTRY.one && /^me_/.test(VSTRY.m) ? '_1' : ''))) { cover('⚠️ 沒有這一種遊戲', '', BK2); return; } VSTRY.bar(); VSA3.load(); cover('⏳ 準備題目…');
     loadTopic('say', function () { if (!TOPIC || TOPIC.k !== 'say') { cover('📶 題目沒有下載好', '請按下面的按鈕，再試一次', BK2); return; }
       cover('<span class="vih">🎤 用英文說 5 題 ➜ PK！</span>', (demo ? '🤖 電腦示範：聽到的是<b>電腦的聲音</b>，不是學生' : two ? '左邊、右邊輪流說' : '一個人說') + '<br>說對一題 ➜ 💎 一顆能量石 ➜ PK 的武器更強<br>不用登入，不記成績', '<button id="vtg" class="vbig">▶ 開始</button>');
       $('#vtg').onclick = function () { unlockAU(); SAY.unlock(); if (REC.wake) REC.wake(); var mk = function (id) { return { id: id, n: 0, ok: 0, pt: 0, lr: 0, Q: [], pend: [], seen: [], W: [], b: null, rn: 1, redo: [] }; };
