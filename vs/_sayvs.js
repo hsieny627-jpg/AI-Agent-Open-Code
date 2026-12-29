@@ -2,7 +2,7 @@
  *   第 1 段放進 vs/_vs.js 的裡面（用得到 S、BK()、round()…）；第 2 段放在最前面：「電腦示範」（?demo=1）用錄音代替麥克風，老師不用說話就可以看完整個流程，量測也用它 */
 /*＝＝＝*/
   /* 🎤 一回合口說：兩個人輪流，一個人說完、看到分析，才換另一個人（規則在 score/_say.js） */
-  function sayQ(i) { var b = BK()[i], s = b.spk; return { ty: s.ty, en: b.say, az: s.az, gl: s.gl, au: s.au, fo: s.fo, pic: s.pic, qau: s.qau, qen: s.qen, ask: s.ask }; }
+  function sayQ(i) { var b = BK()[i], s = b.spk; return { ty: s.ty, en: b.say, az: s.az, zh: s.zh, gl: s.gl, au: s.au, fo: s.fo, pic: s.pic, qau: s.qau, qen: s.qen, ask: s.ask, it: s.it }; }
   function sayRound() { var c = S.cur, my = S; clearInterval(S.tk); c.T = 1e9; c.rev = 1; lsnOff(); document.body.classList.remove('lsn'); document.body.classList.add('sayq'); S.sn = (S.sn || 0) + 1; scores();
     var side = function (k) { var x = c.q[k]; return x ? { h: $('#h' + k), who: vno(k), q: sayQ(x.i) } : null; };
     S.off = SAY.round({ sides: [side(0), side(1)], first: S.sn % 2 ? 0 : 1, dead: function () { return S !== my || !!S.over || S.cur !== c; },
@@ -10,7 +10,7 @@
         if (!ok || r.hint) { sd.pend.push({ f: x.f, i: oi(x.i), r: S.r }); sd.W.push({ f: x.f, i: oi(x.i) }); } (sd.a3 = sd.a3 || []).push([x.i, ok ? 1 : 0]); scores();
         /* 💎 說對一題 ＝ 一顆能量石（按了提示也有）；5 題以後 PK，能量石越多，一開始的武器越強（_vs.js a3war 的 p5）*/
         var hd = $('#h' + k + ' .syhd'), n5 = (S.r - 1) % 5 + 1, L = sd.a3.slice(-n5), g = $('#h' + k + ' .sygm'); if (hd && g) { g.innerHTML = [0, 1, 2, 3, 4].map(function (j) { return '<i class="' + (L[j] && L[j][1] ? 'g' : '') + (j === n5 - 1 && ok ? ' new' : '') + '">💎</i>'; }).join(''); SAY.fit($('#h' + k)); } },
-      done: function () { document.body.classList.remove('sayq'); if (a3due()) { a3war(round); return; } round(); } }); }
+      done: function () { strike(function () { document.body.classList.remove('sayq'); if (a3due()) { a3war(round); return; } round(); }); } }); }
   function sayTry() { var g = VSTRY.g, two = VSTRY.two || !VSTRY.one, demo = /[?&]demo=1/.test(location.search), BK2 = '<a class="vbig" href="../listen/2026-12-29_SAY/index.html">⬅ 回試玩頁</a>'; VSTRY.two = two; CRP = { room: '0' + g + '99', t: 0, tg: 0, vn: 25, vm: 'e', pm: 'a3' }; T = 15000;
     if (!VSA3.only(VSTRY.m + (VSTRY.one && /^me_/.test(VSTRY.m) ? '_1' : ''))) { cover('⚠️ 沒有這一種遊戲', '', BK2); return; } VSTRY.bar(); VSA3.load(); cover('⏳ 準備題目…');
     loadTopic('say', function () { if (!TOPIC || TOPIC.k !== 'say') { cover('📶 題目沒有下載好', '請按下面的按鈕，再試一次', BK2); return; }
@@ -18,7 +18,7 @@
       $('#vtg').onclick = function () { unlockAU(); SAY.unlock(); if (REC.wake) REC.wake(); var mk = function (id) { return { id: id, n: 0, ok: 0, pt: 0, lr: 0, Q: [], pend: [], seen: [], W: [], b: null, rn: 1, redo: [] }; };
         if (!two) document.body.classList.add('one1'); S = { vm: 'e', side: [mk('t1'), two ? mk('t2') : null], r: 0, F: famBag(), bag: [], t0: Date.now(), over: 0, max: 0 }; BM.v = 0; BM.show = 0; document.body.classList.add('playing'); $('#vmode').textContent = '🎤 口說（試玩，不記成績）'; $('#vcv').hidden = true; scores();
         var U = {}; BK().forEach(function (b) { if (b.spk) U[b.spk.au] = 1; }); SAY.warm(Object.keys(U)); var wake = function () { unlockAU(); SAY.unlock(); if (REC.wake) REC.wake(); };
-        QUIET.play({ kind: 'say', who: two ? [vno(0), vno(1)] : [''], tap: wake, done: function () { wake(); REC.open(function (e) { if (e) { cover('🎤 這台平板現在不能錄音', '沒有麥克風，或是剛剛沒有點〔允許〕', BK2); return; } round(); }); } }); }; }); }
+        SAY.guide(function () { wake(); QUIET.play({ kind: 'say', who: two ? [vno(0), vno(1)] : [''], tap: wake, done: function () { wake(); REC.open(function (e) { if (e) { cover('🎤 這台平板現在不能錄音', '沒有麥克風，或是剛剛沒有點〔允許〕', BK2); return; } round(); }); } }); }); }; }); }
 /*＝＝＝*/
 /* 🤖 電腦示範（?demo=1）：麥克風換成「電腦放的錄音」。每一次輪到人說的時候，照順序演：說得好 ➜ 說得慢 ➜ 按提示 ➜ 說錯句子再說一次 ➜ 都沒有說 */
 var SAYDEMO = (function () { if (!/[?&]demo=1/.test(location.search)) return null; var AC = null, OUT = null, N = 0, BUF = {}, LOG = [], PLAN = (/[?&]plan=([a-z]+)/.exec(location.search) || [])[1] || 'gshwgzgngs', T = [];
