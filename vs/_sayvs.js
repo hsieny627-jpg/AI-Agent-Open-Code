@@ -48,7 +48,9 @@
   function s5Back() { var o = live() && !TRY() ? LS.g('s5run', null) : null, got = 0; if (!o || o.t !== CRP.t || o.m !== CRP.room || Date.now() - o.at > 40 * 6e4) return 0; S.side.forEach(function (sd) { var x = sd && o.sd[sd.id], j; if (!x) return; got++; for (j in x) sd[j] = x[j]; }); if (!got) return 0; S.r = o.r; S.t0 = o.t0; S.sn = o.sn;
     /* 這一題只有一個人說完就重新整理 ➜ 還沒說的那個人，最後補說 */
     S.side.forEach(function (sd) { if (!sd) return; for (var j = 0; j < S.r; j++) { var f = TOPIC.seq[j]; if (!sd.an.some(function (a) { return a.f === f; }) && !sd.na.some(function (a) { return a.f === f; })) sd.na.push({ f: f, i: -1 }); } }); return got; }
-  function s5Send() { if (!S || S.sent || TRY()) return false; S.sent = 1; LS.s('s5run', null); var any = false;
+  /* 說完 5 題、時間到、老師按結束 ➜ 麥克風馬上關掉（保護學生；iPad 關了麥克風，正確說法的聲音也比較大聲）。下一場 s5Begin 會再打開 */
+  function s5Mic() { try { REC.close(); } catch (e) { } }
+  function s5Send() { if (!S || S.sent || TRY()) return false; S.sent = 1; s5Mic(); LS.s('s5run', null); var any = false;
     S.side.forEach(function (sd) { if (!sd) return; s5Cloud(sd, 1); if (!sd.Q.length) return; any = true; var T = s5Tot(sd), rec = { id: sd.id, set: setKey(), name: '⚔️ 左右 對戰｜' + TOPIC.nm, m: 'q', qs: sd.Q, raw: T, fix: 0, mp: 0, mw: 0, sec: Math.round((Date.now() - S.t0) / 1000), src: 'school', dev: typeof SCDEV !== 'undefined' ? SCDEV : '', lc: 1, u: sd.id + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() };
       if (sd.an.length < 5) rec.part = 5; rset(sd);
       try { if (typeof scQAdd === 'function' && typeof SCON !== 'undefined' && SCON) scQAdd(rec); } catch (e) { } if (window.__VSREC) window.__VSREC.push(rec); });
@@ -60,10 +62,12 @@
   var S5T = 0;
   /* 最下面有〔再 PK 一場〕或老師的訊息 ➜ 成績頁往上讓，不蓋住字 */
   function s5Room(on) { document.body.classList.toggle('s5p', !!on); [0, 1].forEach(function (k) { var h = $('#h' + k); if (h && /syxe/.test(h.className)) SAYAN.fit(h); }); }
+  /* 有人正在看某一題的分析 ➜〔再 PK 一場〕先收起來（才不會蓋住〔⬅ 回我的成績〕，也不會打斷同學）*/
+  function s5One() { document.body.classList.toggle('s5one', !!document.querySelector('#h0 .synx,#h1 .synx')); }
   function s5View(msg) { document.body.classList.toggle('s5p', !!msg); clearInterval(S.tk); clearTimeout(S5T); stopSay(); lsnOff(); document.body.classList.remove('lsn'); document.body.classList.add('sayq'); var o = $('#vmsg'); if (o) { o.innerHTML = msg || ''; o.hidden = !msg; }
     [0, 1].forEach(function (k) { var sd = S.side[k], h = $('#h' + k), cls = 'syh ' + (k ? 'r' : 'l'); if (!h) return; if (!sd) { h.innerHTML = ''; h.className = 'vh off'; return; } sd.rs = sd.rs || {};
-      var back = function () { SAYAN.end(h, cls, { who: vno(k), L: sd.an, Q: s5q, open: one }); }, one = function (j) { var a = sd.an[j], q = s5q(a.i); SAY.show(h, cls, vno(k) + '　第 ' + (j + 1) + ' 題', q, sd.rs[j] || SAYAN.un(a)); var g = h.querySelector('.sytb'), b = document.createElement('button'); if (!g) { g = document.createElement('div'); g.className = 'sytb'; (h.querySelector('.syfo') || h).appendChild(g); } h.classList.add('rv'); b.type = 'button'; b.className = 'synx'; b.innerHTML = '⬅ 回我的成績'; b.onclick = back; g.appendChild(b);
-        var B = h.querySelector('.sypb'), w = h.querySelector('.syws'); if (B && w) { B.innerHTML = '<button type="button">🔁 聽正確的說法</button>'; B.querySelector('button').onclick = function () { SAY.pl({ bar: B, list: [{ el: w, q: q, au: q.au }], dead: function () { return !document.body.contains(w); } }); }; } SAY.fit(h); }; back(); });
+      var back = function () { SAYAN.end(h, cls, { who: vno(k), L: sd.an, Q: s5q, open: one }); s5One(); }, one = function (j) { var a = sd.an[j], q = s5q(a.i); SAY.show(h, cls, vno(k) + '　第 ' + (j + 1) + ' 題', q, sd.rs[j] || SAYAN.un(a)); var g = h.querySelector('.sytb'), b = document.createElement('button'); if (!g) { g = document.createElement('div'); g.className = 'sytb'; (h.querySelector('.syfo') || h).appendChild(g); } h.classList.add('rv'); b.type = 'button'; b.className = 'synx'; b.innerHTML = '⬅ 回我的成績'; b.onclick = back; g.appendChild(b);
+        var B = h.querySelector('.sypb'), w = h.querySelector('.syws'); if (B && w) { B.innerHTML = '<button type="button">🔁 聽正確的說法</button>'; B.querySelector('button').onclick = function () { SAY.pl({ bar: B, list: [{ el: w, q: q, au: q.au }], dead: function () { return !document.body.contains(w); } }); }; } SAY.fit(h); s5One(); }; back(); });
     /* 還有時間 ➜ 想再 PK 一場可以按（先讓學生看 12 秒自己的分析；PK 輸贏一樣不算成績）*/
     var old = $('#s5pk'); if (old) old.parentNode.removeChild(old); if (!msg && live() && A3ON() && !STK()) S5T = setTimeout(function () { if (!S || !S.over || a3left() < A3MIN || $('#s5pk')) return; var b = document.createElement('button'); b.id = 's5pk'; b.type = 'button'; b.innerHTML = '⚔️ 再 PK 一場'; document.body.appendChild(b); s5Room(1);
       b.onclick = function () { b.parentNode.removeChild(b); if (!S || a3left() < A3MIN) return; stopSay(); S.over = 0; a3war(function () { if (!S) return; S.over = 1; s5View(''); }); }; }, window.__SAYFAST ? 300 : 12000); }
