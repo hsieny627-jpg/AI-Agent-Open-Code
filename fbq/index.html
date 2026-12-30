@@ -16,5 +16,6 @@ p{margin:2.4vh 0 0;font-size:clamp(20px,1.9vw,32px);color:#cdd6ff}
 <div id="g"><button data-k="me_drive"><i style="background-image:url(../listen/2026-12-28_ACT/th/me_drive.jpg)"></i>左右對戰 3D</button><button data-k="one_jet"><i style="background-image:url(../listen/2026-12-24_A3/th/jet.jpg)"></i>一人一台</button><button data-k="sayb"><i class="i" style="background-image:url(pic/mic.webp)"></i>口說</button></div>
 <p>試試看，不會存起來。</p>
 <script src="opts.js"></script><script src="q.js"></script>
-<script>document.getElementById('g').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k'),w=/[?&]two=1/.test(location.search)&&k!=='one_jet';FBQ.open({list:[k],who:w?['5 號','12 號']:null,base:'../',try:1,done:function(ok,o){window.LAST=o}})}</script>
+<script>document.getElementById('g').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k'),w=/[?&]two=1/.test(location.search)&&k!=='one_jet';go([k],w)};
+function go(L,w){FBQ.open({list:L,who:w?['5 號','12 號']:null,base:'../',try:1,done:function(ok,o){window.LAST=o}})}if(/[?&]pick=1/.test(location.search))go(['me_drive','me_hoop','me_stk'],/[?&]two=1/.test(location.search))   /* ?pick=1 ＝ 看「剛剛玩了三種遊戲」那一頁 */</script>
 </body></html>
