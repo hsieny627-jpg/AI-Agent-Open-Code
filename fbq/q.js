@@ -1,6 +1,6 @@
 /* fbq/q.js — 📝 遊戲結束的問卷（老師 2026-12-30 訊息 166 第 4 點）。先載入 opts.js。
  *   FBQ.open({ list: ['me_drive', …], who: ['5 號', '12 號'], base: '../', cls: '410', g: 4, db: 網址, root: 元素, done: 函式 })
- *   一頁只問一件事：① 幾顆星 ② 最喜歡（照順序選 3 個）③ 幫你學會什麼（照順序選 3 個）④ 哪裡要改（選幾個都可以）⑤ 還想說什麼（打字，不寫也可以）
+ *   一頁只問一件事：① 幾顆星 ② 最喜歡（照順序選 3 個）③ 幫你學會什麼（照順序選 3 個）④ 哪裡要改（選幾個都可以）⑤ 想改什麼？想增加什麼玩法？（打字，沒有寫也可以送出）
  *   選「無」➜ 要打字說原因。每個人看到的選項順序不一樣（不然大家都點第一個；Krosnick & Alwin 1987）。
  *   存 rooms/9000/fbq/遊戲/編號 ＝ {t, g 年級, c 班級, s 星星, y[3], h[3], z[…], yn hn zn 選「無」的原因, x 想說的話, d 幾秒填完}；🔒 沒有號碼、沒有姓名。
  *   class 一律 fbz 開頭、樣式前面都有 #fbzR（別的網頁的樣式蓋不過來）。root ＝ 要放進哪一個元素（平板鎖住的畫面 #xendL 在最上層，要放進它裡面）。 */
@@ -68,7 +68,11 @@
     #fbzR .fbzd{position:fixed;z-index:10;pointer-events:none;font-size:62px;line-height:1;transition:left .9s cubic-bezier(.4,0,.3,1),top .9s cubic-bezier(.4,0,.3,1),transform .18s,opacity .3s;filter:drop-shadow(0 5px 8px rgba(0,0,0,.5))}
     #fbzR .fbzw{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:2vh}
     #fbzR .fbzw textarea{width:min(900px,94%);height:clamp(120px,24vh,260px);margin-top:2.4vh;border-radius:22px;border:4px solid #FFD54F;padding:14px 18px;font:inherit;font-size:clamp(24px,2.5vw,40px);line-height:1.4;color:#142462;background:#fff;-webkit-user-select:text;user-select:text;resize:none;outline:0}
-    #fbzR .fbzw p{margin:1.4vh 0 0;font-size:clamp(22px,2.1vw,34px);color:#cdd6ff}
+    #fbzR .fbzq{font-size:clamp(30px,3.9vw,64px)}
+    #fbzR .fbzq b,#fbzR .fbzq em{font-style:normal;font-weight:900;white-space:nowrap}
+    #fbzR .fbzq em{color:#FFD54F}
+    #fbzR .fbzu{text-align:center;margin-top:1.2vh;font-size:clamp(26px,2.9vw,50px);line-height:1.2;color:#FFD54F;font-weight:900}
+    #fbzR .fbzgm .fbzPR{transform:translateY(5px);box-shadow:0 0 0 6px #FFC527}
     #fbzR .fbzc{text-align:center}
     #fbzR .fbzc svg{width:min(34vh,34vw);height:min(34vh,34vw)}
     #fbzR .fbzc circle{fill:none;stroke:#5DF29A;stroke-width:9;stroke-dasharray:290;stroke-dashoffset:290;animation:fbzdr .6s ease-out forwards}
@@ -101,7 +105,9 @@
     #fbzR .fbzp u{width:32px}
     #fbzR .fbzs button{width:17.5vw;height:17.5vw}
     #fbzR .fbzb button{font-size:clamp(26px,3.3vw,38px);padding:4px 22px}
-    #fbzR .fbzw textarea{height:22vh;font-size:clamp(26px,3.3vw,40px)}
+    #fbzR .fbzw textarea{height:26vh;font-size:clamp(26px,3.3vw,40px)}
+    #fbzR .fbzq b,#fbzR .fbzq em{display:block}
+    #fbzR .fbzu{font-size:clamp(30px,4.4vw,50px)}
     }@media (orientation:landscape) and (max-height:640px){#fbzR.fbz{padding:6px 14px 8px}
     #fbzR .fbzt{min-height:44px}
     #fbzR .fbzt .fbzg{height:40px;width:60px}
@@ -126,8 +132,10 @@
     #fbzR .fbzs button{width:116px;height:116px}
     #fbzR .fbzl{font-size:30px}
     #fbzR .fbzw textarea{height:120px;margin-top:8px;font-size:24px}
-    #fbzR .fbzw p{margin-top:6px;font-size:21px}
+    #fbzR .fbzq{font-size:36px}
+    #fbzR .fbzu{font-size:26px;margin-top:2px}
     #fbzR .fbzgm i{height:110px}
+    #fbzR .fbzMA i{height:68px}
     #fbzR .fbzgm{margin-top:8px}
     }`;
   function css() { if (D.getElementById('fbzcss')) return; var s = mk('style'); s.id = 'fbzcss'; s.textContent = CSS + (window.__FBFAST ? '#fbzR,#fbzR *{animation:none!important;transition:none!important}' : ''); D.head.appendChild(s); }
@@ -144,6 +152,8 @@
   function who() {   /* 兩個人一台：先告訴學生輪到誰 */
     R.pi = -1; R.a = { t0: Date.now() }; if (R.who.length < 2) { R.pi = 0; page(); return; } top(); var m = body('<div class="fbzn"><div class="fbzh">' + img('chat') + '輪到你說說想法</div><strong>' + R.who[R.wi] + '</strong><br><button type="button" class="fbzNX">開始 ▶</button></div>'); foot(''); m.querySelector('.fbzNX').onclick = function () { R.a = { t0: Date.now() }; R.pi = 0; page(); };
   }
+  /* 小手示範：移過去 ➜ 點一下 */
+  function hand(b, done) { var r = b.getBoundingClientRect(), h = mk('div', 'fbzd', '👆'), s = h.style; s.left = r.right + 40 + 'px'; s.top = r.bottom + 60 + 'px'; s.opacity = 0; R.el.appendChild(h); h.offsetWidth; s.opacity = 1; s.left = r.left + r.width * .5 - 24 + 'px'; s.top = r.top + r.height * .45 + 'px'; setTimeout(function () { s.transform = 'scale(.82)'; }, 950); setTimeout(function () { s.transform = ''; if (h.parentNode) done(); }, 1150); setTimeout(function () { s.opacity = 0; }, 1700); setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 2100); }
   function page() { top(); var o = ORD[R.pi]; if (o === 's') stars(); else if (o === 'x') words(); else pick(o); }
   function go(d) { R.pi += d; if (R.pi >= ORD.length) return send(); if (R.pi < 0) R.pi = 0; page(); }
   function nav(ok, tx, no) {
@@ -175,7 +185,7 @@
     var kk = m.querySelector('.fbzk'); if (kk) kk.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var i = +b.getAttribute('data-k'); if (a[o][i]) { a[o].splice(i, 1); pt(); } };
     /* 秒懂動畫：還沒有人點 ➜ 小手示範「點一下 ➜ 變成第 1 名」 */
     function stopD() { clearTimeout(R.dm); R.dm = 0; [].forEach.call(R.el.querySelectorAll('.fbzd'), function (e) { e.parentNode.removeChild(e); }); }
-    function demo() { if (!R || a[o].length || a[o + 'n'] || !m.parentNode) return; var B = m.querySelectorAll('.fbzo button'), b = B[Math.floor(B.length / 2) - 1], r = b.getBoundingClientRect(), h = mk('div', 'fbzd', '👆'), s = h.style; s.left = r.right + 40 + 'px'; s.top = r.bottom + 60 + 'px'; s.opacity = 0; R.el.appendChild(h); h.offsetWidth; s.opacity = 1; s.left = r.left + r.width * .5 - 24 + 'px'; s.top = r.top + r.height * .45 + 'px'; setTimeout(function () { s.transform = 'scale(.82)'; }, 950); setTimeout(function () { s.transform = ''; if (N && h.parentNode && !a[o].length) fly(b, 0); }, 1150); setTimeout(function () { s.opacity = 0; }, 1700); setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 2100); R.dm = setTimeout(demo, 5200); }
+    function demo() { if (!R || a[o].length || a[o + 'n'] || !m.parentNode) return; var B = m.querySelectorAll('.fbzo button'), b = B[Math.floor(B.length / 2) - 1]; hand(b, function () { if (N && !a[o].length) fly(b, 0); }); R.dm = setTimeout(demo, 5200); }
     pt(); stopD(); R.dm = setTimeout(demo, 1100);
   }
   /* 選「無」➜ 一定要打字說原因（老師訊息 166） */
@@ -184,22 +194,24 @@
     t.value = a[o + 'w'] || ''; var b = foot('<button type="button" class="fbzBK">⬅ 回去選</button><button type="button" class="fbzNX" disabled>好了 ▶</button>'), n = b.querySelector('.fbzNX'), f = function () { var ok = t.value.replace(/\s/g, '').length > 1; a[o + 'w'] = t.value; n.disabled = !ok; n.classList.toggle('fbzOK', ok); };
     t.oninput = f; f(); b.querySelector('.fbzBK').onclick = function () { pick(o); }; n.onclick = function () { a[o] = []; a[o + 'n'] = t.value.replace(/\s+/g, ' ').trim().slice(0, 120); t.blur(); go(1); }; try { t.focus(); } catch (e) {}
   }
+  var MX = 300;   /* 最多打幾個字（老師訊息 174：說明愈詳細愈好；以前 160）*/
   function words() {
-    var a = R.a, m = body('<div class="fbzh">' + img('chat') + Q.q.x + '</div><textarea maxlength="160" placeholder="例：我想要更多招式"></textarea><p>想寫再寫，不寫也可以</p>', 'fbzw'), t = m.querySelector('textarea'); t.value = a.x || ''; t.oninput = function () { a.x = t.value; }; var b = nav(1, '📮 送出'); b.querySelector('.fbzNX').classList.add('fbzGL');
+    var a = R.a, X = typeof Q.q.x === 'string' ? ['想改什麼？想增加什麼玩法？', '說明愈詳細愈好。'] : Q.q.x,   /* 平板裡還是舊的 opts.js 也不會壞 */ m = body('<div class="fbzh fbzq">' + img('chat') + '<span><b>' + X[0] + '</b><em>' + X[1] + '</em></span></div><textarea maxlength="' + MX + '" placeholder="' + ((Q.eg || {})[game().K] || '') + '"></textarea>', 'fbzw'), t = m.querySelector('textarea'); t.value = a.x || ''; m.onclick = function (e) { if (e.target !== t) t.blur(); };   /* 點旁邊 ➜ 收起鍵盤，看得到〔送出〕*/ t.oninput = function () { a.x = t.value; }; var b = nav(1, '📮 送出'); b.querySelector('.fbzNX').classList.add('fbzGL');
   }
   function send() {
     var g = game(), a = R.a, r = { t: Date.now(), s: a.s || 0, y: a.y || [], h: a.h || [], z: a.z || [], d: Math.round((Date.now() - a.t0) / 1000) }; if (R.g) r.g = R.g; if (R.cls) r.c = R.cls;
-    ['y', 'h', 'z'].forEach(function (k) { if (a[k + 'n']) r[k + 'n'] = a[k + 'n']; }); var x = (a.x || '').replace(/\s+/g, ' ').trim(); if (x) r.x = x.slice(0, 160);
+    ['y', 'h', 'z'].forEach(function (k) { if (a[k + 'n']) r[k + 'n'] = a[k + 'n']; }); var x = (a.x || '').replace(/\s+/g, ' ').trim(); if (x) r.x = x.slice(0, MX);
     try { var pf = JSON.parse(sessionStorage.a3pf || '[]'); if (pf.length) { r.p = [0, 1, 2].map(function (i) { return i === 1 ? Math.max.apply(null, pf.map(function (x) { return x[1]; })) : Math.round(pf.reduce(function (a, x) { return a + x[i]; }, 0) / pf.length); }).concat(pf.length); } } catch (e) {} /* p ＝ 平板跑得順不順：平均一秒畫幾張、最慢一張幾毫秒、算一張幾毫秒、玩了幾場 */
     R.out.push([g.k, r]); if (R.db && window.fetch) { try { fetch(R.db + '/rooms/9000/fbq/' + g.k + '.json', { method: 'POST', body: JSON.stringify(r) }).catch(function () {}); } catch (e) {} }
     R.pi = ORD.length; top(); body('<div class="fbzc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M29 52 44 67 73 35"/></svg><div>謝謝你！</div></div>'); foot(''); var my = R;
     setTimeout(function () { if (R !== my) return; R.dn[g.k + '|' + R.wi] = 1; if (R.wi + 1 < R.who.length) { R.wi++; who(); } else if (R.list.length > 1) { R.wi = 0; games(); } else shut(1); }, window.__FBFAST ? 250 : 1700);
   }
-  /* 這一場玩了好幾種 ➜ 先選一種 */
+  /* 這一場玩了好幾種 ➜ 先點一種。老師訊息 174：「說說哪一個遊戲？」看不懂 ➜ 直接說要做什麼＋小手示範；寫完一種 ➜ 可以再點一個，或按〔寫完了〕 */
   function games() {
-    var t = R.el.querySelector('.fbzt'), done = function (k) { return R.dn[k + '|' + (R.who.length - 1)]; }, left = R.list.filter(function (k) { return !done(k); }); if (!left.length) return shut(1);
+    var t = R.el.querySelector('.fbzt'), done = function (k) { return R.dn[k + '|' + (R.who.length - 1)]; }, left = R.list.filter(function (k) { return !done(k); }); var more = left.length < R.list.length; if (!left.length) return shut(1);
     t.innerHTML = '<b></b><span class="fbzp"></span><button type="button" class="fbzx" aria-label="關閉">✕</button>'; t.querySelector('.fbzx').onclick = function () { shut(Object.keys(R.dn).length ? 1 : 0); };
-    var m = body('<div class="fbzh">' + img('chat') + '說說哪一個遊戲？</div><div class="fbzgm' + (R.list.length > 4 ? ' fbzMA' : '') + '">' + R.list.map(function (k, i) { var g = Q.gm[k] || [k, 'g', '']; return '<button type="button" data-i="' + i + '"' + (done(k) ? ' class="fbzDN" disabled' : '') + '><i' + (g[2] ? '' : ' class="fbzIM"') + ' style="background-image:url(' + (g[2] ? R.base + g[2] : pic('mic')) + ')"></i><b>' + (done(k) ? '✔ ' : '') + g[0] + '</b></button>'; }).join('') + '</div>'); foot('');
+    var m = body('<div class="fbzh">' + img('chat') + (more ? '還可以再點一個遊戲' : '請點一個剛剛玩過的遊戲') + '</div>' + (more ? '' : '<div class="fbzu">告訴老師：好玩嗎？哪裡要改？</div>') + '<div class="fbzgm' + (R.list.length > 4 ? ' fbzMA' : '') + '">' + R.list.map(function (k, i) { var g = Q.gm[k] || [k, 'g', '']; return '<button type="button" data-i="' + i + '"' + (done(k) ? ' class="fbzDN" disabled' : '') + '><i' + (g[2] ? '' : ' class="fbzIM"') + ' style="background-image:url(' + (g[2] ? R.base + g[2] : pic('mic')) + ')"></i><b>' + (done(k) ? '✔ ' : '') + g[0] + '</b></button>'; }).join('') + '</div>'), b = foot(more ? '<span></span><button type="button" class="fbzNX fbzOK fbzGL">寫完了 ✔</button>' : ''), f = b.querySelector('.fbzNX'); if (f) f.onclick = function () { shut(1); };
+    function demo() { var c = m.querySelector('.fbzgm button'); if (!R || !m.parentNode) return; hand(c, function () { c.classList.add('fbzPR'); setTimeout(function () { c.classList.remove('fbzPR'); }, 420); }); R.dm = setTimeout(demo, 5200); } if (!more) R.dm = setTimeout(demo, 1100);
     m.querySelector('.fbzgm').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; R.gi = +b.getAttribute('data-i'); R.wi = 0; R.od = {}; who(); };
   }
   function shut(ok) { if (!R) return; var r = R; clearTimeout(r.dm); R = null; r.el.classList.remove('fbzON'); setTimeout(function () { if (r.el.parentNode) r.el.parentNode.removeChild(r.el); }, 260); if (r.done) r.done(!!ok, r.out); }
