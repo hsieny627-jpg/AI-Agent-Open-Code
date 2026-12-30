@@ -12,7 +12,7 @@ function znAvg(a) { return a.length ? a.reduce(function (x, y) { return x + y; }
 function znR(v) { return v == null ? '—' : Math.round(v); }
 function znT(a, b) { return a.t - b.t; }
 /* 這一班有「每一題」的成績（作廢、看字卡、現場任務獎勵、今日任務不算；聖誕卡片有自己的分頁） */
-function znRecs(c) { return ALL.filter(function (r) { return !r.x && r.cls === c && r.acc != null && r.qs && r.qs.length && !/^g\d(td|lv|v|l)_|^g\dgm_xm-/.test(r.set); }).sort(znT); }
+function znRecs(c) { return ALL.filter(function (r) { return !r.x && r.cls === c && r.acc != null && r.qs && r.qs.length && !/^g\d(td|lv|v|l)_|^g\dgm_xm-/.test(r.set); }).map(zsRec).sort(znT); }   /* zsRec：🎤 口說 5 題的分數 ＝ 5 題加起來（score/_zone_say_rt.js）*/
 function znTasks(R) {
   var M = {}; R.forEach(function (r) { var o = M[r.set] = M[r.set] || { k: r.set, name: '', t1: 0, R: [], h: 0 }; o.R.push(r); if (r.src === 'home') o.h++; if (r.t >= o.t1) { o.t1 = r.t; o.name = r.name || r.set; } });
   return Object.keys(M).map(function (k) { var o = M[k]; o.home = o.h * 2 > o.R.length; return o; }).sort(function (a, b) { return b.t1 - a.t1; });
@@ -23,7 +23,7 @@ function znDone(L) { var D = L.filter(function (r) { return !r.pt; }); return D.
 function znPt(q) { if (q[0]) return 1; var m = /^~c(\d+)\.(\d+)$/.exec(q[6] || ''); return m && +m[2] ? Math.min(1, m[1] / m[2]) : 0; }
 /* 一位學生現在的樣子：now ＝ 每一題看最後一次的答案；first ＝ 第一次做完的那一次。同一次裡面同一題出現兩次 ➜ 看前面那一次（後面是訂正） */
 function znState(L, v) {
-  var D = znDone(L), B = v === 'first' ? [D[0]] : L, M = {}, last = B[B.length - 1];
+  var D = znDone(L), B = v === 'first' ? [D[0]] : L[0].zs ? [D[D.length - 1]] : L, M = {}, last = B[B.length - 1];
   B.forEach(function (r) { var S = {}; r.qs.forEach(function (q, j) { var i = q[5] == null ? j : +q[5]; if (!S[i]) { S[i] = 1; M[i] = q[5] == null ? q.slice(0, 5).concat([i], q.slice(6)) : q; } }); });
   var qs = Object.keys(M).map(function (i) { return M[i]; }), ok = qs.reduce(function (s, q) { return s + znPt(q); }, 0);
   return { id: last.id, cls: last.cls, set: last.set, M: M, qs: qs, acc: B.length === 1 ? last.acc : ok / qs.length * 100, one: B.length === 1, r: last, pt: B.length === 1 ? last.pt : 0, fast: last.qs.filter(function (q) { return q[3]; }).length * 2 > last.qs.length };
@@ -42,13 +42,13 @@ function znProg(P, mode, RC, v) {
   }); return L.sort(function (x, y) { return y.d - x.d || y.b - x.b || (x.id < y.id ? -1 : 1); });
 }
 function znCalc(RC, c, k, v) {
-  var P = znBy(RC.filter(function (r) { return r.set === k; })), ids = Object.keys(P).sort(), Z = { c: c, k: k, v: v, P: P, ids: ids, RC: RC };
+  var P = znBy(RC.filter(function (r) { return r.set === k; })), ids = Object.keys(P).sort(), Z = { c: c, k: k, v: v, P: P, ids: ids, RC: RC, say: zsIs(k) };
   Z.st = ids.map(function (id) { return znState(P[id], v); }); Z.by = {}; Z.st.forEach(function (s) { s.lv = znB(Math.round(s.acc)); Z.by[s.id] = s; }); Z.avg = znAvg(Z.st.map(function (s) { return s.acc; }));
   Z.miss = (RCLS[c] || []).filter(function (id) { return !P[id]; }).sort(); Z.re = ids.some(function (id) { return P[id].length > 1; });
   /* 每一題：幾成的人答對。只有一兩個人做到的題目不拿來下結論 */
   Z.Q = SC.questions(Z.st).map(function (x) { x.ok = 100 - x.rate; x.lv = znB(x.ok); return x; }); Z.QM = {}; Z.Q.forEach(function (x) { Z.QM[x.i] = x; }); var need = Math.min(3, ids.length); Z.QQ = Z.Q.filter(function (x) { return x.n >= need; }); if (Z.QQ.length < 3) Z.QQ = Z.Q;
   Z.nob = !Z.Q.some(function (x) { return qOf(x.k); }); Z.lock = Z.nob && /^g[34]gm_(g[34]f-[xng](25|50)|vs-f2[a-e])$/.test(k);
-  Z.oth = znOthers(k); Z.same = znProg(P, 'same'); Z.mode = ZN.pm || (Z.same.length > 2 ? 'same' : 'own'); Z.pg = Z.mode === 'same' ? Z.same : znProg(P, 'own', RC, v); return Z;
+  Z.oth = znOthers(k); Z.same = znProg(P, 'same'); Z.mode = Z.say ? 'same' : ZN.pm || (Z.same.length > 2 ? 'same' : 'own'); Z.pg = Z.mode === 'same' ? Z.same : znProg(P, 'own', RC, v); return Z;
 }
 function znSeat(id) { return '<b class="zn-st">' + (+id.slice(3)) + '</b>'; }
 function znNm(id) { return znSeat(id) + (nm(id) ? '<span>' + esc(nm(id)) + '</span>' : ''); }
@@ -126,7 +126,7 @@ function zn4(Z) {
 function znPM(D) { return D > 0 ? '＋' + D : D < 0 ? '－' + -D : '0'; }
 function zn5(Z) {
   var L = Z.pg, up = L.filter(function (x) { return x.d > 0; }).length, dn = L.filter(function (x) { return x.d < 0; }).length, a = znAvg(L.map(function (x) { return x.a; })), b = znAvg(L.map(function (x) { return x.b; })), D = L.length ? Math.round(b) - Math.round(a) : 0, S = Z.mode === 'same', h = znHd(5, '進步多少', '🔒 有學生名字，請不要投影');
-  h += '<div class="zn-sw"><button data-znpm="same" class="' + (S ? 'on' : '') + '"' + (Z.same.length ? '' : ' disabled') + '>這個任務：第 1 次 ➜ 現在</button><button data-znpm="own" class="' + (S ? '' : 'on') + '">跟自己以前的任務比</button></div>';
+  if (!Z.say) h += '<div class="zn-sw"><button data-znpm="same" class="' + (S ? 'on' : '') + '"' + (Z.same.length ? '' : ' disabled') + '>這個任務：第 1 次 ➜ 現在</button><button data-znpm="own" class="' + (S ? '' : 'on') + '">跟自己以前的任務比</button></div>';
   if (!L.length) return znBlk(5, h + '<p class="zn-say">' + (S ? '還沒有人做第 2 次。' : '這是第一個任務，還沒有以前的成績可以比。') + '</p>');
   h += '<div class="zn-pt"><span class="' + znB(Math.round(a)) + '">' + znR(a) + '</span><i>➜</i><span class="' + znB(Math.round(b)) + '">' + znR(b) + '</span><b class="' + (D > 0 ? 'zn-up' : D < 0 ? 'zn-dn' : '') + '">' + (D ? znPM(D) + ' 分' : '一樣') + '</b><p>' + L.length + ' 位：進步 ' + up + ' 位　一樣 ' + (L.length - up - dn) + ' 位　退步 ' + dn + ' 位</p></div>';
   h += '<div class="zn-pg">' + L.map(function (x, i) { var l = Math.min(x.a, x.b), w = Math.abs(x.b - x.a), dl = Math.min(i * .05, 1.5).toFixed(2); return '<button data-znp="' + x.id + '"><span class="w">' + znNm(x.id) + '</span><i class="k"><u class="ln ' + (x.d < 0 ? 'dn' : 'up') + '" style="left:' + l.toFixed(1) + '%;--w:' + w.toFixed(1) + '%;transition-delay:' + dl + 's' + (x.d < 0 ? ';transform-origin:right' : '') + '"></u><u class="d0" style="left:' + x.a.toFixed(1) + '%"></u><u class="d1 ' + znB(Math.round(x.b)) + '" style="--a:' + x.a.toFixed(1) + '%;--b:' + x.b.toFixed(1) + '%;transition-delay:' + dl + 's"></u></i><b class="' + (x.d > 0 ? 'zn-up' : x.d < 0 ? 'zn-dn' : '') + '">' + znPM(x.d) + '</b><em>' + znR(x.a) + ' ➜ ' + znR(x.b) + '</em></button>'; }).join('') + '</div><p class="zn-sub">空心圓 ＝ ' + (S ? '第 1 次' : '以前最近 3 次任務的平均') + '，實心圓 ＝ ' + (S ? '現在' : '這個任務') + '。最左邊 0 分，最右邊 100 分。</p>';
@@ -139,8 +139,9 @@ function paneZN() {
   var Z = ZNC = znCalc(RC, ZN.c, ZN.k, ZN.v); if (!Z.re && ZN.v === 'first') { ZN.v = 'now'; Z = ZNC = znCalc(RC, ZN.c, ZN.k, 'now'); }
   h += '<div class="zn-r"><h2>任務</h2><button class="zn-now" data-znlist="1" aria-expanded="' + (ZN.list ? 'true' : 'false') + '"><b>' + (o.home ? '🏠' : '⚡') + ' ' + esc(o.name) + '</b><span>' + dt(o.t1) + '</span><em>' + (ZN.list ? '▲ 收起來' : '▼ 換一個') + '</em></button>' + (Z.re ? [['now', '現在'], ['first', '第 1 次']].map(function (x) { return '<button data-znv="' + x[0] + '" class="zn-v' + (ZN.v === x[0] ? ' on' : '') + '">' + x[1] + '</button>'; }).join('') : '') + '</div>';
   if (ZN.list) { var F0 = T.filter(function (x) { return !ZN.f || (ZN.f === 'H') === x.home; }); h += '<div class="zn-ls"><div class="zn-sw">' + [['', '全部'], ['L', '⚡ 上課做的'], ['H', '🏠 回家做的']].map(function (x) { return '<button data-znf="' + x[0] + '" class="' + (ZN.f === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div><div class="zn-tks">' + F0.slice(0, ZN.n).map(function (x) { return znCard(x, x.k === ZN.k); }).join('') + '</div>' + (F0.length > ZN.n ? '<button class="zn-mo" data-znmore="1">⬇ 再看 ' + Math.min(6, F0.length - ZN.n) + ' 個（還有 ' + (F0.length - ZN.n) + ' 個）</button>' : F0.length ? '' : '<p class="zn-say">沒有這一種任務。</p>') + '</div>'; }
-  h += '<div class="zn-nav">' + [['1', '① 平均'], ['2', '② 怎麼做'], ['3', '③ 錯最多'], ['4', '④ 每一位'], ['5', '⑤ 進步']].map(function (x) { return '<button data-zngo="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
-  setTimeout(znSee, 30); return h + '<div class="zn-co">' + zn1(Z) + zn2(Z) + '</div>' + zn3(Z) + zn4(Z) + zn5(Z) + '<p class="zn-sub">分數 ＝ 每一題第一次作答就答對的比率，滿分 100。' + (Z.re ? '「現在」＝ 每一題看最後一次的答案。' : '') + '</p></div>';
+  if (Z.say) zsLoad(Z.c);
+  h += '<div class="zn-nav">' + [['1', '① 平均'], ['2', Z.say ? '② 哪一種難' : '② 怎麼做'], ['3', Z.say ? '③ 說得怎麼樣' : '③ 錯最多'], ['4', '④ 每一位'], ['5', '⑤ 進步']].map(function (x) { return '<button data-zngo="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  setTimeout(znSee, 30); return h + '<div class="zn-co">' + zn1(Z) + (Z.say ? zs2 : zn2)(Z) + '</div>' + (Z.say ? zs3(Z) + zs4(Z) : zn3(Z) + zn4(Z)) + zn5(Z) + '<p class="zn-sub">' + (Z.say ? '分數 ＝ 5 題加起來，一題最多 20 分，滿分 100。' + (Z.re ? '「現在」＝ 最後一次。' : '') : '分數 ＝ 每一題第一次作答就答對的比率，滿分 100。' + (Z.re ? '「現在」＝ 每一題看最後一次的答案。' : '')) + '</p></div>';
 }
 /* 看得到那一塊才開始演 */
 function znUp(b) { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); [].forEach.call(b.querySelectorAll('[data-to]'), function (d) { var to = +d.getAttribute('data-to'), t0 = Date.now(), my = d.zt = (d.zt || 0) + 1; if (!(to >= 0)) return; (function f() { if (d.zt !== my || !document.body.contains(d)) return; var k = Math.min(1, (Date.now() - t0) / 900); k = 1 - Math.pow(1 - k, 3); d.textContent = Math.round(to * k); if (k < 1) setTimeout(f, 30); })(); }); }
@@ -155,11 +156,11 @@ function znPut(old) { var b = $('#znbox'); if (!b) return; var t = DATA.now + '|
 function znDraw() { var b = TAB === 's' && $('#znbox'); if (b) znIn(b); else draw(); }
 function znSee() { znFit(); if (ZNO) { ZNO.disconnect(); ZNO = null; } var L = [].slice.call(document.querySelectorAll('#pane .zn-b')).filter(function (b) { return !b.classList.contains('go'); }); if (!('IntersectionObserver' in window)) { L.forEach(znUp); return; } ZNO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.classList.contains('go')) znUp(e.target); }); }, { rootMargin: '0px 0px -12% 0px' }); L.forEach(function (b) { ZNO.observe(b); }); }
 /* 只換一塊，不會跳回最上面 */
-function znRe(i) { var f = { 1: zn1, 4: zn4, 5: zn5 }[i], o = document.getElementById('zn' + i), Z = ZNC; if (!o || !Z) return; if (i === 5) { Z.mode = ZN.pm || Z.mode; Z.pg = Z.mode === 'same' ? Z.same : znProg(Z.P, 'own', Z.RC, Z.v); } var d = document.createElement('div'); d.innerHTML = f(Z); o.parentNode.replaceChild(d.firstChild, o); if (i === 1) { o = document.getElementById('zn1'); o.classList.add('go'); } else znSee(); }
+function znRe(i) { var f = (ZNC && ZNC.say ? { 1: zn1, 2: zs2, 3: zs3, 4: zs4, 5: zn5 } : { 1: zn1, 4: zn4, 5: zn5 })[i], o = document.getElementById('zn' + i), Z = ZNC; if (!o || !Z) return; if (i === 5) { Z.mode = Z.say ? 'same' : ZN.pm || Z.mode; Z.pg = Z.mode === 'same' ? Z.same : znProg(Z.P, 'own', Z.RC, Z.v); } var d = document.createElement('div'); d.innerHTML = f(Z); o.parentNode.replaceChild(d.firstChild, o); if (i === 1) { o = document.getElementById('zn1'); o.classList.add('go'); } else znSee(); }
 
 /* ===== 一位學生：每一次、每一題（j ＝ 第幾次；沒給 ＝ 現在，每一題看最後一次） ===== */
 function znPer(id, j) {
-  var Z = ZNC; if (!Z || !Z.P[id]) return; var A = Z.P[id], n = A.length, all = j == null, s = all ? znState(A, 'now') : znState([A[j]], 'now'), f = znState(A, 'first'), av = Math.round(znAvg(Z.ids.map(function (x) { return znState(Z.P[x], 'now').acc; }))), v = Math.round(s.acc), d = v - av, say = [];
+  var Z = ZNC; if (!Z || !Z.P[id]) return; if (Z.say) { zsPer(id); return; } var A = Z.P[id], n = A.length, all = j == null, s = all ? znState(A, 'now') : znState([A[j]], 'now'), f = znState(A, 'first'), av = Math.round(znAvg(Z.ids.map(function (x) { return znState(Z.P[x], 'now').acc; }))), v = Math.round(s.acc), d = v - av, say = [];
   if (all) { say.push(d >= 5 ? '比全班平均高 ' + d + ' 分' : d <= -5 ? '比全班平均低 ' + -d + ' 分' : '跟全班平均差不多'); if (n > 1) { var D = v - Math.round(f.acc), W = f.qs.filter(function (q) { return !q[0]; }), fx = W.filter(function (q) { return s.M[q[5]] && s.M[q[5]][0]; }).length; say.push('第 1 次 ' + znR(f.acc) + ' 分 ➜ 現在 ' + v + ' 分' + (D ? '，' + (D > 0 ? '進步 ' + D : '退步 ' + -D) + ' 分' : '')); if (W.length) say.push('第 1 次錯 ' + W.length + ' 題，現在會了 ' + (fx ? '<b>' + fx + ' 題</b>' : '0 題')); } }
   else say.push('這是第 ' + (j + 1) + ' 次的成績'); var L0 = all ? A[n - 1] : A[j], fs = L0.qs.filter(function (q) { return q[3]; }).length; if (fs * 2 > L0.qs.length) say.push('⚡ 有 ' + fs + ' 題按太快，可能沒有看題目'); if (L0.pt) say.push('⏸ 只做到第 ' + L0.pt + ' 題');
   var MX = znMix([s]).filter(function (x) { return x.n > 1; }).slice(0, 2); if (MX.length) say.push('最常搞混：' + MX.map(function (x) { return '<span class="zn-mt">' + znMixT(x) + '</span>（' + x.n + ' 次）'; }).join('　'));

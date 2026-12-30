@@ -715,7 +715,7 @@ ${GROWM.CSS}
 ${CERCSS}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.wq{grid-template-columns:2em 1fr}.wq .r{grid-column:2}}
 ${require('./_tdream.js').CSS}
-${require('./_zone.js').CSS}
+${require('./_zone.js').CSS}${require('./_zone_say.js').CSS}
 </style></head><body>
 <div id="login"><h1>老師看板</h1><div class="note">🔑 輸入老師密碼</div>
  <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" aria-label="密碼">
@@ -2313,6 +2313,8 @@ function paneXC(){if(XQ.k==='rdc')return paneRD();var g=XQ.g||F.g||3,k=XQ.k,t=XQ
 ${require('./_tdream.js').JS}
 /* 2026-12-27 第一百五十次（老師訊息 69 D）：〔📊 成績專區〕（程式 ＝ score/_zone_rt.js、樣式 ＝ score/_zone.js）。只讀，不改任何分數。 */
 ${require('./_zone.js').JS}
+/* 2026-12-30 第一百五十次（老師訊息 162、164）：🎤 口說 5 題的分析（score/_zone_say.js）。只讀，不改任何分數。 */
+${require('./_zone_say.js').JS}
 var JG=[['memory','🃏 記憶翻牌'],['mole','🔨 打地鼠'],['lava','🌋 火山大逃亡'],['dark','🔦 黑夜搜查'],['beat','🥁 拍數節奏'],['detect','🕵️ 職業神探'],['magnet','🧲 興趣磁鐵']],JQ={g:0,p:'w',k:''};
 /* 2026-12-18 第一百二十八次：職業 單字 網站 新 的 兩 樣（第一百二十四次 做 的）也 放 進 這 張 表。
    ⚡ 圖鑑 挑戰 ＝ g?gm_job-qz1～qz5（一站 7 題）、🌟 代表 人物 閱讀 測驗 ＝ g?gm_job-h-人物（5 題）。一格 ＝ 做了 幾 站／幾 位＋最高 正確率；點 一格 ＝ 每 一站／每 一位 的 細節。只 讀，不 改 分數。 */

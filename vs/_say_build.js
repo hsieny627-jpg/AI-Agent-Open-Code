@@ -50,7 +50,16 @@ for (const g of [3, 4]) {
   fs.writeFileSync(path.join(__dirname, 't', g + '_say.js'), 'VST(' + JSON.stringify(TOP[g]) + ');');
   const n = {}; qs.forEach(q => { n[q.f] = (n[q.f] || 0) + 1; }); console.log('🎤 ' + g + ' 年級 口說 ' + qs.length + ' 題', JSON.stringify(n)); }
 
+/* 🎤 口說 5 題（獨立主題 say5，正式的現場任務；老師 2026-12-30 訊息 162～165）➜ vs/t/4_say5.js */
+{ const S5 = require('./_say5.js'), T5 = S5.topic(TOP[4]); if (T5.qs.length !== S5.N) ERR.push('口說 5 題的題數變了：' + T5.qs.length + '（_say5.js 的 N ＝ ' + S5.N + '；第幾題只可以接在後面）'); fs.writeFileSync(path.join(__dirname, 't', '4_say5.js'), 'VST(' + JSON.stringify(T5) + ');'); console.log('🎤 口說 5 題 ' + T5.qs.length + ' 題'); }
+
 /* ── vs/say.html ── */
+/* 口說 5 題：開始以前的計分說明、〔再 PK 一場〕（class、id 一律 s5 開頭）*/
+const S5CSS = '.s5how{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}.s5how>div{min-width:150px;margin:6px;padding:12px 18px;border-radius:22px;background:#16224F;border:3px solid #5B79FF;color:#fff}.s5how b{display:block;font-size:44px;line-height:1.1}.s5how span{display:block;font-size:26px;font-weight:800;line-height:1.3}.s5how i{display:block;font-style:normal;font-size:34px;font-weight:900;color:#FFE13A;line-height:1.2}.s5how .g{border-color:#43D18A;background:#0F3B2A}.s5how .y{border-color:#FFD54F;background:#4A3A08}.s5how u{text-decoration:none;font-size:34px;font-weight:900;color:#fff;margin:0 2px}.s5p{margin:4px 0;font-size:27px;font-weight:700;line-height:1.45}' +
+  '@media (max-height:640px){.s5how>div{min-width:120px;padding:6px 14px;margin:4px}.s5how b{font-size:30px}.s5how span{font-size:22px}.s5how i{font-size:26px}.s5p{font-size:22px;line-height:1.35}}' +
+  /* ⏱ 倒數移到上面那一條（在最下面會蓋住〔下一題〕〔回我的成績〕）*/
+  'body.s5.sayq.playing #vsplit{top:calc(clamp(54px,8vh,74px) + clamp(30px,4.4vh,42px))}body.s5.sayq #vbeam b,body.s5.sayq #vbeam canvas{visibility:hidden}body.s5.sayq #xlvT{top:calc(clamp(54px,8vh,74px) + 1px)!important;bottom:auto!important;height:calc(clamp(30px,4.4vh,42px) - 3px);box-sizing:border-box;padding:0 16px!important;border-width:2px;font-size:clamp(20px,2.9vh,28px)!important;gap:8px!important;box-shadow:none}body.s5.sayq #xlvT small{font-size:.64em}' +
+  'body.s5p .syh.syxe{padding-bottom:84px}#s5pk{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;min-height:60px;padding:6px 26px;border-radius:32px;border:4px solid #FFD54F;background:#B45309;color:#fff;font-size:28px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45)}';
 let H = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'); const rp = (a, b, n) => { const c = H.split(a).length - 1; if (c !== (n || 1)) { ERR.push('say.html 找不到要改的地方（' + c + ' 個）：' + a.slice(0, 70)); return; } H = H.split(a).join(b); };
 rp('rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, sy: q.sy }; })', 'rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, spk: q.spk }; })');
 rp("    document.body.classList.toggle('lsn', items.some(function (i, k) {", "    if ((BK()[items[0] != null ? items[0] : items[1]] || {}).spk) { sayRound(); return; }\n    document.body.classList.toggle('lsn', items.some(function (i, k) {");
@@ -59,9 +68,15 @@ rp("var BACK = '../listen/2026-12-28_ACT/index.html';", "var BACK = '../listen/2
 rp(H.indexOf('window.QUIET=(function') < 0 ? 'var QUIET=(function' : 'window.QUIET=(function', 'var QUIET0=(function');   /* 換成有口說規則的新版（下面放在最前面）*/
 rp('上課的時候：再答 5 題 ➜ 下一場 PK', '再說 5 題 ➜ 下一場 PK'); rp('▶ 再答 5 題，再 PK</button>', '▶ 再說 5 題，再 PK</button>');
 rp('function lsk(i, o) { return o == null || ', 'function lsk(i, o) { return o == null || (!BK()[i].spk || BK()[i].f === BK()[o].f) && ');   /* 口說：兩個人一定是同一種題型（公平），題目、句子不同 */
-const REC = require('./_near.js').near(fs.readFileSync(path.join(ROOT, 'review2/_rec.js'), 'utf8')), S1 = require('../score/_say.js'), QT = require('../score/_quiet.js'), DEMO = fs.readFileSync(path.join(__dirname, '_sayvs.js'), 'utf8').split('/*＝＝＝*/')[2];
-const js = [DEMO, REC, S1.js, QT.js].join('\n'); if (/<\/script/i.test(js)) ERR.push('程式裡有 </script');
-const at = H.indexOf('VSTRY = ('); if (at < 0) ERR.push('找不到 VSTRY'); const sc = H.lastIndexOf('<script', at); H = H.slice(0, sc) + '<style>' + S1.css + '#vsplit>.syh{min-height:0}body.sayq #vmid,body.sayq .vmidx{display:none}</style>\n<script>\n' + js + '\n</script>\n' + H.slice(sc);
-H = H.replace(/<title>[^<]*<\/title>/, '<title>🎤 口說 左右對戰（試玩）</title>');
+/* 現場任務：這一頁也會自己跳到老師開的任務；口說的主題 ＝ 留在這一頁 */
+rp('||!/^(g3mid|midterm|vs|', '||!/^vs\\/say\\.html$|^(g3mid|midterm|vs|'); rp('to=LVPAGE(v.set,room,v.pk);if(to===h)return 0;', "to=LVPAGE(v.set,room,v.pk);if(v.set==='vs'&&/^say/.test(v.tp||''))to='vs/say.html';if(to===h)return 0;");
+/* 大螢幕的全班錯題分析：按了提示、說對了 ＝ 不算錯 */
+rp('x[0]?1:0]}).filter(function(x){return x[0]>=0})', "x[0]||/^~c([89]|1[0-2])\\.12$/.test(x[6]||'')?1:0]}).filter(function(x){return x[0]>=0})");
+const REC = require('./_near.js').near(fs.readFileSync(path.join(ROOT, 'review2/_rec.js'), 'utf8')), S1 = require('../score/_say.js'), SA = require('../score/_sayan.js'), QT = require('../score/_quiet.js'), DEMO = fs.readFileSync(path.join(__dirname, '_sayvs.js'), 'utf8').split('/*＝＝＝*/')[2];
+const js = [DEMO, REC, S1.js, SA.js, QT.js].join('\n'); if (/<\/script/i.test(js)) ERR.push('程式裡有 </script');
+/* 🔒 樣式名字不可以撞名（2026-12-30：切音節動畫也用 syh、syw ➜ 麥克風的圓圈歪掉）*/
+{ const nm = t => new Set(t.match(/\.(sy|s5)[a-zA-Z0-9]+/g) || []), a1 = nm(S1.css + SA.css + S5CSS), b1 = nm((H.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).join('')), hit = [...a1].filter(c => b1.has(c)); if (hit.length) ERR.push('樣式名字撞名：' + hit.join(' ')); }
+const at = H.indexOf('VSTRY = ('); if (at < 0) ERR.push('找不到 VSTRY'); const sc = H.lastIndexOf('<script', at); H = H.slice(0, sc) + '<style>' + S1.css + SA.css + S5CSS + '#vsplit>.syh{min-height:0}body.sayq #vmid,body.sayq .vmidx{display:none}</style>\n<script>\n' + js + '\n</script>\n' + H.slice(sc);
+H = H.replace(/<title>[^<]*<\/title>/, '<title>🎤 口說 左右對戰</title>');
 if (ERR.length) { console.error('✗ ' + ERR.slice(0, 20).join('\n✗ ')); process.exit(1); }
 fs.writeFileSync(path.join(__dirname, 'say.html'), H); console.log('vs/say.html', Math.round(H.length / 1024) + ' KB');

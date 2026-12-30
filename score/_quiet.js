@@ -1,7 +1,7 @@
 /* score/_quiet.js — 🤫 聽力題、口說題開始以前：「全程安靜」秒懂動畫 ➜ 每一位學生自己按〔我會用心做到〕才能開始（老師 2026-12-29 訊息 143 第 2 點，🔒 永久，全站共用）
  *   QUIET.play({ who: ['5 號', '12 號'] ｜ [''], tap: 第一次按的時候叫一次（用來打開 iPad 的聲音）, done: 全部的人都按了 })；QUIET.stop() ＝ 收掉
  *   一共 3 幕（9.6 秒）：① 有人說話 ➜ 全班都聽不清楚 ② 全班安靜 ➜ 每個人都聽清楚 ③ 輪到你：專心聽、馬上選／輪到別人：不說話（一人一台 ➜ 安靜聽、安靜選）
- *   口說（kind: 'say'）：後面再演 4 幕規則（自己先說 ＝ 全部的分數；按〔💡 提示〕＝ 分數一半；10 秒沒說 ＝ 0 分；只算你的聲音），一共 7 幕 23 秒
+ *   口說（kind: 'say'）：後面再演 4 幕規則（沒有按提示就說對 ＝ 分數 ✖ 2；按了〔💡 提示〕＝ 分數不加倍（老師 2026-12-30 訊息 165）；10 秒沒說 ＝ 0 分；只算你的聲音），一共 7 幕 23 秒
  *   kind: 'rec' ＝ 等一下要錄音（一樣 3 幕，沒有口說的 4 條規則）；kind: 'both' ＝ 有聽力題、也要用英文說
  *   QUIET.once(函式, { kind }) ＝ 很短的遊戲用：15 分鐘以內看過就直接開始
  *   turn: 1 ＝ 兩個人一台、一人一題輪流（不是左右對戰）；QUIET.seen() ＝ 這次打開網頁以後已經看過了
@@ -13,8 +13,8 @@ function QTSRC() {
   function stop() { clearInterval(iv); iv = 0; if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
   var W = '<svg class="hushw" viewBox="0 0 120 40"><path class="hqn" d="M2 20l8-14 8 26 8-22 8 24 8-28 8 26 8-20 8 24 8-26 8 22 8-16 8 10 8-6"/><path class="hqg" d="M2 20q14-22 29 0t29 0 29 0 29 0"/></svg>';
   /* 口說的 4 條規則：每一幕一件事 */
-  var RULE = '<div class="hushx hqx4"><b>🎤</b><div class="hushbar"><i></i><em>全部的分數</em></div></div>' +
-    '<div class="hushx hqx5"><div class="hushtip">💡 提示<u>👆</u></div><b>🔊</b><div class="hushbar"><i></i><em>一半的分數</em></div></div>' +
+  var RULE = '<div class="hushx hqx4"><b>🎤</b><div class="hushbar"><i></i><em>分數 ✖ 2</em></div></div>' +
+    '<div class="hushx hqx5"><div class="hushtip">💡 提示<u>👆</u></div><b>🔊</b><div class="hushbar"><i></i><em>分數不加倍</em></div></div>' +
     '<div class="hushx hqx6"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="hushgo" cx="50" cy="50" r="44"/></svg><span class="hushn1">10 秒</span><span class="hushn0">0 分</span></div>' +
     '<div class="hushx hqx7"><div class="hushfar">👦<em>✖ 不算</em></div><div class="hushnear"><b>👧</b><u></u><u></u><u></u><i>🎤</i><em>✔ 算</em></div><div class="hushfar">👦<em>✖ 不算</em></div></div>';
   function pad(i) { return '<div class="hushp hqp' + i + '"><u>💬</u><i>🤫</i><b>👂</b>' + W + '<em class="hqx">❓</em><em class="hqv">✔</em></div>'; }
@@ -26,7 +26,7 @@ function QTSRC() {
       '<div class="hushk"><button data-hk="p">⏸ 暫停</button><button data-hk="r">🔁 再看一次</button><button data-hk="s">🐢 慢速</button></div><div class="hushb">' + who.map(function (w, i) { return '<button class="hqb' + i + '" data-hw="' + i + '" disabled>' + (w ? '<small>' + w + '</small>' : '') + '<span>我會用心做到</span></button>'; }).join('') + '</div>';
     document.body.appendChild(box); var S = box.querySelector('.hushs'), C = box.querySelector('.hushc'), K = box.querySelectorAll('.hushk button'), B = box.querySelectorAll('.hushb button');
     var CP = ['有人說話 ➜ <b class="hqr">全班都聽不清楚</b>', '全班安靜 ➜ <b class="hqg">每個人都聽清楚</b>', two ? (turn ? '兩個人輪流' : '左右輪流先' + (say ? '說' : '聽')) + '，<b class="hqy">從頭到尾</b>都安靜' : '<b class="hqy">從頭到尾</b>都安靜，全班才公平'], AT = [0, 3000, 6200];
-    if (say) { CP = CP.concat(['自己先說 ➜ <b class="hqg">全部的分數</b>', '按〔💡 提示〕➜ <b class="hqy">分數變一半</b>', '10 秒都沒有說 ➜ <b class="hqr">0 分</b>', '靠近平板說，<b class="hqg">只算你的聲音</b>']); AT = AT.concat([9600, 12800, 16400, 19800]); }
+    if (say) { CP = CP.concat(['沒有按提示就說對 ➜ <b class="hqg">分數 ✖ 2</b>', '按了〔💡 提示〕➜ <b class="hqy">分數不加倍</b>', '10 秒都沒有說 ➜ <b class="hqr">0 分</b>', '靠近平板說，<b class="hqg">只算你的聲音</b>']); AT = AT.concat([9600, 12800, 16400, 19800]); }
     var END = say ? 23200 : 9600;
     function fit() { if (!box) return; var x = document.getElementById('xlvT'), r = x && x.getBoundingClientRect(); box.style.paddingBottom = (r && r.height && r.top > window.innerHeight * .6 ? Math.ceil(window.innerHeight - r.top) + 8 : 12) + 'px'; }
     function show(n) { sc = n; S.className = 'hushs'; void S.offsetWidth; S.className = 'hushs hqs' + n; C.innerHTML = CP[n - 1]; }
