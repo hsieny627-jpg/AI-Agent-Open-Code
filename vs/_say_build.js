@@ -53,17 +53,17 @@ for (const g of [3, 4]) {
 /* 🎤 口說 5 題（獨立主題 say5，正式的現場任務；老師 2026-12-30 訊息 162～165）➜ vs/t/4_say5.js */
 { const S5 = require('./_say5.js'), T5 = S5.topic(TOP[4]); if (T5.qs.length !== S5.N) ERR.push('口說 5 題的題數變了：' + T5.qs.length + '（_say5.js 的 N ＝ ' + S5.N + '；第幾題只可以接在後面）'); /* 平板上還開著 12/30 以前的 index.html（那時候還不認得口說主題）➜ 題目檔自己把網頁換到 say.html；新的 index.html 會自己換，不會走到這裡 */
   const G5 = "if(typeof location!=='undefined'&&/\\/vs\\/(index\\.html)?$/.test(location.pathname)&&/[?&]live=/.test(location.search))location.replace('say.html'+location.search);else ";
-  fs.writeFileSync(path.join(__dirname, 't', '4_say5.js'), G5 + 'VST(' + JSON.stringify(T5) + ');'); console.log('🎤 口說 5 題 ' + T5.qs.length + ' 題'); }
+  fs.writeFileSync(path.join(__dirname, 't', '4_say5.js'), G5 + 'VST(' + JSON.stringify(T5) + ');'); fs.writeFileSync(path.join(__dirname, 't', S5.KB.replace(/^/, '4_') + '.js'), G5 + 'VST(' + JSON.stringify(S5.basic(T5)) + ');'); console.log('🎤 口說 5 題 ' + T5.qs.length + ' 題（〔基礎〕一樣多）'); }
 
 /* ── vs/say.html ── */
 /* 口說 5 題：開始以前的計分說明、〔再 PK 一場〕（class、id 一律 s5 開頭）*/
-const S5CSS = '.s5how{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}.s5how>div{min-width:150px;margin:6px;padding:12px 18px;border-radius:22px;background:#16224F;border:3px solid #5B79FF;color:#fff}.s5how b{display:block;font-size:44px;line-height:1.1}.s5how span{display:block;font-size:26px;font-weight:800;line-height:1.3}.s5how i{display:block;font-style:normal;font-size:34px;font-weight:900;color:#FFE13A;line-height:1.2}.s5how .g{border-color:#43D18A;background:#0F3B2A}.s5how .y{border-color:#FFD54F;background:#4A3A08}.s5how u{text-decoration:none;font-size:34px;font-weight:900;color:#fff;margin:0 2px}.s5p{margin:4px 0;font-size:27px;font-weight:700;line-height:1.45}' +
-  '@media (max-height:640px){.s5how>div{min-width:120px;padding:6px 14px;margin:4px}.s5how b{font-size:30px}.s5how span{font-size:22px}.s5how i{font-size:26px}.s5p{font-size:22px;line-height:1.35}}' +
+const S5CSS = '.s5p{margin:4px 0;font-size:27px;font-weight:700;line-height:1.45}' +
+  '@media (max-height:640px){.s5p{font-size:22px;line-height:1.35}}' +
   /* ⏱ 倒數移到上面那一條（在最下面會蓋住〔下一題〕〔回我的成績〕）*/
   'body.s5.sayq.playing #vsplit{top:calc(clamp(54px,8vh,74px) + clamp(30px,4.4vh,42px))}body.s5.sayq #vbeam b,body.s5.sayq #vbeam canvas{visibility:hidden}body.s5.sayq #xlvT{top:calc(clamp(54px,8vh,74px) + 1px)!important;bottom:auto!important;height:calc(clamp(30px,4.4vh,42px) - 3px);box-sizing:border-box;padding:0 16px!important;border-width:2px;font-size:clamp(20px,2.9vh,28px)!important;gap:8px!important;box-shadow:none}body.s5.sayq #xlvT small{font-size:.64em}' +
   'body.s5p .syh.syxe{padding-bottom:84px}body.s5one #s5pk{display:none}#s5pk{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;min-height:60px;padding:6px 26px;border-radius:32px;border:4px solid #FFD54F;background:#B45309;color:#fff;font-size:28px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45)}';
 let H = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'); const rp = (a, b, n) => { const c = H.split(a).length - 1; if (c !== (n || 1)) { ERR.push('say.html 找不到要改的地方（' + c + ' 個）：' + a.slice(0, 70)); return; } H = H.split(a).join(b); };
-rp('rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, sy: q.sy }; })', 'rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, spk: q.spk }; })');
+rp('rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, sy: q.sy, cmp: q.cmp }; })', 'rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, spk: q.spk }; })');
 rp("    document.body.classList.toggle('lsn', items.some(function (i, k) {", "    if ((BK()[items[0] != null ? items[0] : items[1]] || {}).spk) { sayRound(); return; }\n    document.body.classList.toggle('lsn', items.some(function (i, k) {");
 rp('  function tryGo() { var g = VSTRY.g;', fs.readFileSync(path.join(__dirname, '_sayvs.js'), 'utf8').split('/*＝＝＝*/')[1] + '\n  function tryGo() { if (/[?&]tp=say/.test(location.search)) { sayTry(); return; } var g = VSTRY.g;');
 rp("var BACK = '../listen/2026-12-28_ACT/index.html';", "var BACK = '../listen/2026-12-29_SAY/index.html';"); rp(`<a class="vbig" href="' + BACK + '?rate=' + m + '">⬅ 換一種遊戲</a>`, `<a class="vbig" href="../listen/2026-12-28_ACT/index.html?rate=me_say&bk=say">⭐ 給這個遊戲星星</a>`);
@@ -75,9 +75,11 @@ rp('||!/^(g3mid|midterm|vs|', '||!/^vs\\/say\\.html$|^(g3mid|midterm|vs|'); rp('
 /* 大螢幕的全班錯題分析：按了提示、說對了 ＝ 不算錯 */
 rp('x[0]?1:0]}).filter(function(x){return x[0]>=0})', "x[0]||/^~c([89]|1[0-2])\\.12$/.test(x[6]||'')?1:0]}).filter(function(x){return x[0]>=0})");
 const REC = require('./_near.js').near(fs.readFileSync(path.join(ROOT, 'review2/_rec.js'), 'utf8')), S1 = require('../score/_say.js'), SA = require('../score/_sayan.js'), QT = require('../score/_quiet.js'), DEMO = fs.readFileSync(path.join(__dirname, '_sayvs.js'), 'utf8').split('/*＝＝＝*/')[2];
-const js = [DEMO, REC, S1.js, SA.js, QT.js].join('\n'); if (/<\/script/i.test(js)) ERR.push('程式裡有 </script');
+const HOW = fs.readFileSync(path.join(ROOT, 'score/sayhow.js'), 'utf8');   /* 秒懂動畫「聽 ➜ 說 ➜ 出招」：跟口說首頁同一個檔 */
+const js = [DEMO, REC, HOW, S1.js, SA.js, QT.js].join('\n'); if (/<\/script/i.test(js)) ERR.push('程式裡有 </script');
 /* 🔒 樣式名字不可以撞名（2026-12-30：切音節動畫也用 syh、syw ➜ 麥克風的圓圈歪掉）*/
-{ const nm = t => new Set(t.match(/\.(sy|s5)[a-zA-Z0-9]+/g) || []), a1 = nm(S1.css + SA.css + S5CSS), b1 = nm((H.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).join('')), hit = [...a1].filter(c => b1.has(c)); if (hit.length) ERR.push('樣式名字撞名：' + hit.join(' ')); }
+{ const nm = t => new Set(t.match(/\.(sy|s5)[a-zA-Z0-9]+/g) || []), a1 = nm(S1.css + SA.css + S5CSS), b1 = nm((H.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).join('')), hit = [...a1].filter(c => b1.has(c)); if (hit.length) ERR.push('樣式名字撞名：' + hit.join(' '));
+  const sh = new Set(HOW.match(/\.oz[a-zA-Z0-9]+(?=[{.,: ])/g) || []), h2 = [...sh].filter(c => new RegExp(c.replace('.', '\\.') + '(?![\\w-])').test((H.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).join('') + S1.css + SA.css)); if (h2.length) ERR.push('動畫的樣式名字撞名：' + h2.join(' ')); }
 const at = H.indexOf('VSTRY = ('); if (at < 0) ERR.push('找不到 VSTRY'); const sc = H.lastIndexOf('<script', at); H = H.slice(0, sc) + '<style>' + S1.css + SA.css + S5CSS + '#vsplit>.syh{min-height:0}body.sayq #vmid,body.sayq .vmidx{display:none}</style>\n<script>\n' + js + '\n</script>\n' + H.slice(sc);
 H = H.replace(/<title>[^<]*<\/title>/, '<title>🎤 口說 左右對戰</title>');
 if (ERR.length) { console.error('✗ ' + ERR.slice(0, 20).join('\n✗ ')); process.exit(1); }
