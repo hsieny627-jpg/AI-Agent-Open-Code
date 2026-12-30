@@ -128,7 +128,7 @@ Object.keys(SITES).forEach(dir => {
   { const GT = require(path.join(ROOT, 'g3mid', '_gt_data.js')), GTI = { gl: '🔤 聽寫 字母', gs: '👂 開頭 的 音', gc: '🖼 聽 一句 選 圖' };
     const CEZ2 = { hello: '揮手 打招呼 的 圖', morn: '早上 的 圖', aft: '下午 的 圖', bye: '離開 揮手 的 圖', thank: '送 禮物 的 圖', goodjob: '老師 比讚 的 圖', listen: '聽 的 圖', look: '看 的 圖', quiet: '安靜 的 圖', openbook: '打開 書 的 圖', closebook: '闔上 書 的 圖', sitdown: '坐下 的 圖', standup: '起立 的 圖' };
     put('g3gm_g3m-g25', { name: '🏫 三年級 複習｜📝 成長測驗 25 題 挑戰', qs: GT.GTALL.map(c => c.up ? { k: 'g', kn: '📝 成長測驗', q: txt('🔤 🔊 聽 ' + c.up + ' ➜ 寫 大寫＋小寫'), o: [c.up + ' ' + c.lo, '❌ 寫錯 了'], h: txt(c.zh), ae: c.up + ' ' + c.lo, gid: 'gl', gn: GTI.gl }
-      : c.a ? { k: 'g', kn: '📝 成長測驗', q: txt('👂 🔊 ' + c.a + '、' + c.b + '：開頭 的 音 一樣 嗎？'), o: c.o.map(x => x === 'same' ? '⭕ Same' : '❌ Different'), h: txt(c.zh), ae: c.a + ', ' + c.b, gid: 'gs', gn: GTI.gs }
+      : c.a ? { k: 'g', kn: '📝 成長測驗', q: txt('👂 🔊 ' + c.a + '、' + c.b + '：開頭 的 音 一樣 嗎？'), o: c.o.map(x => x === 'same' ? '⭕ Same 一樣' : '❌ Different 不一樣'), h: txt(c.zh), ae: c.a + ', ' + c.b, gid: 'gs', gn: GTI.gs }
       : { k: 'g', kn: '📝 成長測驗', q: txt('🖼 🔊 ' + c.say + '：選 圖'), o: c.o.map(k => CEZ2[k] || k), h: txt(c.zh), ae: c.en, az: c.zh, gid: 'gc', gn: GTI.gc, pimg: GT.PICS[c.k] === 'img' ? '../g3mid/img/' + c.k + '.jpg' : '' }) }); }
     put('g4gm_g3m-g25', Object.assign({}, BANK['g3gm_g3m-g25'], { name: '📝 四年級 班｜📝 成長測驗 25 題 挑戰' }));   /* 2026-11-10 第四十六次：400 課後班（四年級 的 班）做 成長測驗 ＝ 同 一份 題庫 */
 }   
@@ -315,7 +315,7 @@ Object.keys(BANK).forEach(k => { if (/_fun-/.test(k)) return;   /* 🏰 守城�
   const ak = t => String(t).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
   MAPS.forEach(d => { const o = JSON.parse(fs2.readFileSync(path.join(ROOT, d, 'aud.js'), 'utf8').match(/=(\{.*\})/s)[1]); Object.keys(o).forEach(k => { if (!AL[k]) AL[k] = '../' + d + '/' + o[k][0]; }); });
   [3, 4].forEach(g => put('g' + g + 'gm_vs-q1', { name: '⚔️ 左右 對戰｜⚔️ 左右 對戰', qs: VD.BANK[g].map(q => ({ k: 'g', kn: '⚔️ 左右 對戰｜' + (VD.FN[q.f] || q.f),
-    q: txt((q.cuet ? q.cue + ' ' + q.cuet + '　' : q.cue + '　') + q.q), o: q.o.slice(), h: q.h.slice(1).filter(Boolean).join('；'), ae: q.say, ag: q.ag, az: q.az, au: AL[ak(q.say)] || '' })) }));
+    q: txt((q.jp ? '（圖：' + q.jp[1] + '）' : q.cuet ? q.cue + ' ' + q.cuet + '　' : q.cue + '　') + q.q), o: q.o.slice(), h: q.h.slice(1).filter(Boolean).join('；'), ae: q.say, ag: q.ag, az: q.az, au: AL[ak(q.say)] || '' })) }));
 })();
 /* 代號一定要是 _calc.js 認得的（以後新的教材登記錯了 build 就失敗） */
 /* 2026-12-02 第六十七次：三年級 第三、四課 句型 25 題 闖關（g3l34/，lesson/ 共用 引擎；第幾題 ＝ g3l34/_bank.json 的 位置，題型 A～H 接 下去，只 可以 接 在 後面）*/
@@ -327,7 +327,9 @@ const picQ = t => String(t).replace(/\br_([a-z]+)_([A-Za-z]+)/g, (m, r, w) => PI
 put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs: require('../g4l34/_bank.json').map(q => Object.assign({}, q, { q: picQ(q.q) })) });
 /* 2026-12-30 第一百五十次（老師訊息 162、164）：🎤 四年級 期末句型 口說 5 題（vs/say.html；第幾題 ＝ vs/t/4_say5.js 的 i，只可以接在後面）。選項：0 ＝ 說對、1 ＝ 說的不是這一句；沒有說 ＝ 時間到 */
 { const S5 = require('../vs/_say5.js'), f5 = path.join(ROOT, 'vs/t/4_say5.js'); if (fs.existsSync(f5)) { let D5 = null; new Function('VST', fs.readFileSync(f5, 'utf8'))(d => { D5 = d; });
-  put('g4gm_vs-say5', { name: '⚔️ 左右 對戰｜' + S5.NM, qs: D5.qs.map(q => { const s = q.spk, p = s.ty === 'pic'; return { k: 'g', kn: '⚔️ 左右 對戰｜' + S5.NM, q: p ? '🎤 圖：' + picQ(String(q.t).split('｜')[0]) + '　🔊 ' + s.qen + ' ➜ 用英文回答' : '🎤 看中文，用英文說：' + s.az, o: [s.en || q.ae, '（說的不是這一句）'], h: '', ae: q.ae, ag: s.gl.map(x => [x[0], x[1] || '']), az: s.zh, au: s.au, say: q.ae }; }) }); } }
+  put('g4gm_vs-say5', { name: '⚔️ 左右 對戰｜' + S5.NM, qs: D5.qs.map(q => { const s = q.spk, p = s.ty === 'pic'; return { k: 'g', kn: '⚔️ 左右 對戰｜' + S5.NM, q: p ? '🎤 圖：' + picQ(String(q.t).split('｜')[0]) + '　🔊 ' + s.qen + ' ➜ 用英文回答' : '🎤 看中文，用英文說：' + s.az, o: [s.en || q.ae, '（說的不是這一句）'], h: '', ae: q.ae, ag: s.gl.map(x => [x[0], x[1] || '']), az: s.zh, au: s.au, say: q.ae }; }) });
+  /* 〔基礎〕同一份題目，直接給句子（老師 2026-12-30 訊息 166）*/
+  put('g4gm_vs-sayb', { name: '⚔️ 左右 對戰｜' + S5.NMB, qs: D5.qs.map(q => { const s = q.spk; return { k: 'g', kn: '⚔️ 左右 對戰｜' + S5.NMB, q: '🎤 看著句子，用英文說', o: [q.ae, '（還不太像這一句）'], h: '', ae: q.ae, ag: s.gl.map(x => [x[0], x[1] || '']), az: s.zh, au: s.au, say: q.ae }; }) }); } }
 /* 2026-12-09 第九十一次：⚡ 等人 小遊戲 的 三年級 第三課 題目（三、四年級 都 玩；第幾題 ＝ g3l3/_bank.json 的 位置）*/
 ['g3', 'g4'].forEach(g => { const f = BANK[g + 'gm_' + g + 'f-f25']; if (f) put(g + 'gm_lm-f', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜🏁 期末 練習', lm: 1, qs: f.qs }); });   /* 第一百四十五次 第 5 步 */
 ['g3', 'g4'].forEach(g => put(g + 'gm_lm-l3', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜📗 三年級 第三課', lm: 1, qs: require('../g3l3/_bank.json') }));

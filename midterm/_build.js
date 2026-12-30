@@ -78,7 +78,7 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;touch-action:manip
 .qzh{font-size:clamp(20px,2.8vh,28px);color:#BFD3E6}
 /* 四色 選項（大螢幕 一樣 的 顏色＋形狀） */
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.opts.n3{grid-template-columns:repeat(3,1fr)}.opts.one{grid-template-columns:1fr}
-.o{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:20px;min-height:clamp(84px,12vh,130px);padding:8px 14px;font-size:clamp(24px,3.6vh,40px);box-shadow:0 6px 0 rgba(0,0,0,.35);text-align:center}
+.sdz{font-style:normal;font-size:.8em;font-weight:800}.o{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:20px;min-height:clamp(84px,12vh,130px);padding:8px 14px;font-size:clamp(24px,3.6vh,40px);box-shadow:0 6px 0 rgba(0,0,0,.35);text-align:center}
 .o.c0{background:var(--k0)}.o.c1{background:var(--k1)}.o.c2{background:var(--k2)}.o.c3{background:var(--k3)}
 .o:active{transform:translateY(3px)}.o.ok{box-shadow:0 0 0 6px #fff,0 0 30px #7BF0A8;animation:pop .4s}.o.no{opacity:.35}.o.bad{animation:shk .4s;opacity:.5}
 @keyframes pop{50%{transform:scale(1.07)}}@keyframes shk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
@@ -94,9 +94,9 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;touch-action:manip
 /* 圖片 卡（人 ＋ 職業） */
 .pics{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%}
 .pc{position:relative;width:clamp(170px,24vw,250px);height:clamp(170px,24vw,240px);border-radius:24px;border:4px solid #34475C;background:linear-gradient(#F4F8FF,#D9E6F7);display:flex;align-items:center;justify-content:center}
-.pc .pw{font-size:clamp(90px,14vh,140px);line-height:1}.pc .pj{position:absolute;right:10px;bottom:8px;width:44%;height:44%;border-radius:50%;background:#fff;border:4px solid #FFB300;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,6vh,64px);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.pc .pw{font-size:clamp(90px,14vh,140px);line-height:1}.pc .pj{position:absolute;right:10px;bottom:8px;width:44%;height:44%;border-radius:50%;background:#fff;color:#17306F;font-weight:900;line-height:1;border:4px solid #FFB300;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,6vh,64px);box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .pc.ok{border-color:var(--ok);box-shadow:0 0 0 6px var(--ok)}.pc.no{opacity:.35}.pc.bad{border-color:var(--no);animation:shk .4s}
-.pc.sm{width:clamp(130px,17vw,180px);height:clamp(130px,17vw,170px)}.pc.sm .pw{font-size:clamp(70px,10vh,100px)}
+.pc.pjb{flex-direction:column;justify-content:flex-start;overflow:hidden;padding:0}.pji{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:50% 40%;display:block}.pjw{position:absolute;left:4px;top:4px;font-size:clamp(34px,5vh,52px);line-height:1.1;background:#fff;border:3px solid #FFB300;border-radius:50%;padding:2px 5px}.pjz{flex:none;width:100%;text-align:center;font-size:clamp(20px,2.2vw,24px);font-weight:900;line-height:1.35;color:#14244F;background:#fff}.pc.sm{width:clamp(130px,17vw,180px);height:clamp(130px,17vw,170px)}.pc.sm .pw{font-size:clamp(70px,10vh,100px)}
 /* 📷 照片 */
 .ph{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,920px)}
 .ph button{padding:0;border:5px solid #34475C;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:3/2}.ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -441,9 +441,11 @@ function readScene(q){var n=Object.keys(R.rd).length+1,c=window.__RD||15,k=R.k; 
   (function cd(){if(!R||R.k!==k||R.rd[q.pas])return;if(c<=0){var g=$('#rdgo');g.disabled=false;g.textContent='▶ 開始 回答（第 '+(R.k+1)+' 題）';$('#rc').textContent='✔';return}
     $('#rc').textContent=c;if(b)b.style.width=(c/(window.__RD||15)*100)+'%';c--;later(cd,1000)})()}
 function opts(ord,cls){var q=R.q,isM2=R.g.id==='m2';var o=isM2?[0,1].map(function(_,j){return q.o.indexOf(j===0?'⭕ Same':'❌ Different')}):ord;
-  return '<div class="opts '+(cls||'')+(o.length===2?'':'')+'">'+o.map(function(i,j){return '<button class="o c'+(isM2?(j?0:3):j)+'" data-o="'+i+'">'+esc(q.o[i])+'</button>'}).join('')+'</div>'}
+  return '<div class="opts '+(cls||'')+(o.length===2?'':'')+'">'+o.map(function(i,j){return '<button class="o c'+(isM2?(j?0:3):j)+'" data-o="'+i+'">'+esc(q.o[i])+(isM2?'<i class="sdz">'+(j?'不一樣':'一樣')+'</i>':'')+'</button>'}).join('')+'</div>'}
 function picF(p){var s=String(p);if(/^h:/.test(s))return {w:HALF[s.slice(2)],j:null};var m=/^(\\w+)([@#])(\\w+)$/.exec(s);if(m)return {w:WHO[m[1]],j:m[2]==='@'?ROOMF[m[3]]:PETF[m[3]]};return null}   /* 第六十五次：誰@房間、誰#寵物、h:萬聖節 */
-function pic(p,attr){var F=picF(p);if(F)return '<button class="pc" '+attr+' aria-label="'+esc(F.w[1]+(F.j?' '+F.j[1]:''))+'"><span class="pw">'+F.w[0]+'</span>'+(F.j?'<span class="pj">'+F.j[0]+'</span>':'')+'</button>';var a=String(p).split('|'),w=WHO[a[0]],j=a[1]?JOB[a[1]]:null;return '<button class="pc" '+attr+' aria-label="'+esc(w[1]+(j?' '+j[1]:''))+'"><span class="pw">'+w[0]+'</span>'+(j?'<span class="pj">'+j[0]+'</span>':'')+'</button>'}
+/* 老師 2026-12-30 訊息 168：職業的圖一看就懂（jobpic/，分男生、女生）；左上角是家人，下面小小的中文 */
+function pjH(a,w,j){if(!j)return '<span class="pw">'+w[0]+'</span>';return '<img class="pji" src="../jobpic/'+a[1]+'_'+(/^(mom|sister|grandma)$/.test(a[0])?'f':'m')+'.webp" alt=""><span class="pjw">'+w[0]+'</span><span class="pjz">'+esc(w[1]+'・'+j[1])+'</span>'}
+function pic(p,attr){var F=picF(p);if(F)return '<button class="pc" '+attr+' aria-label="'+esc(F.w[1]+(F.j?' '+F.j[1]:''))+'"><span class="pw">'+F.w[0]+'</span>'+(F.j?'<span class="pj">'+F.j[0]+'</span>':'')+'</button>';var a=String(p).split('|'),w=WHO[a[0]],j=a[1]?JOB[a[1]]:null;return '<button class="pc'+(j?' pjb':'')+'" '+attr+' aria-label="'+esc(w[1]+(j?' '+j[1]:''))+'">'+pjH(a,w,j)+'</button>'}
 function tbtn(w,c){var i=R.q.o.indexOf(w);return '<button class="'+c+'" data-o="'+(i<0?3:i)+'" data-w="'+w+'">'+WHO[w][0]+'</button>'}   /* 2026-10-26 第二十九次：選項 不 寫 中文（家族樹 只 有 人 的 圖）*/
 function blank(s){return esc(s).replace('___','<span class="bl" id="bl">&nbsp;</span>')}
 /* 這一個 位置 的 字母 顏色：放對 ＝ 照 q.lc（母音 紅、不發音 灰）；放錯 ＝ 母音 紅 */
@@ -489,7 +491,7 @@ function gloss(s,gx,red1){var T=toks(s),h='',fg=(typeof XBK!=='undefined'&&XBK==
 /* 2026-10-28 第三十三次 第 7 點（老師：短文 偵探 答錯 的 講解 每一個 英文 單字 正下方 中文）：題目 填好 正確 答案 也 逐字 中文；名字 後面 的 ’s ＝ 的（Jason’s ＝ Jason 的） */
 function glossQ(s){return gloss(s,null,0).replace('id="gls"','id="glq"').replace(/(<b>(?!He<|She<|Who<|What<|That<|It<|Let<)([A-Z][a-z]+)<\\/b><i>（名字）<\\/i><\\/span><span class="gw ct"><b>’s([^<]*)<\\/b><i>)是(<\\/i>)/g,'$1的$4')}
 function m8Q(q){var o=q.o[0],t=q.q.replace(/^📖 /,'');return /___/.test(t)?t.replace('___',o):t+' '+o}
-function picDiv(p){var F=picF(p);if(F)return '<div class="pc"><span class="pw">'+F.w[0]+'</span>'+(F.j?'<span class="pj">'+F.j[0]+'</span>':'')+'</div>';var a=String(p).split('|'),w=WHO[a[0]],j=a[1]?JOB[a[1]]:null;return '<div class="pc"><span class="pw">'+w[0]+'</span>'+(j?'<span class="pj">'+j[0]+'</span>':'')+'</div>'}
+function picDiv(p){var F=picF(p);if(F)return '<div class="pc"><span class="pw">'+F.w[0]+'</span>'+(F.j?'<span class="pj">'+F.j[0]+'</span>':'')+'</div>';var a=String(p).split('|'),w=WHO[a[0]],j=a[1]?JOB[a[1]]:null;return '<div class="pc'+(j?' pjb':'')+'">'+pjH(a,w,j)+'</div>'}
 function exHTML(q){var id=R.g.id;
   if(id==='n1')return q.ic?'<span class="ic">'+q.ic+'</span>':'';if(id==='n2'||(id==='n6'&&q.tree))return picDiv(q.o[0]);if(id==='n5')return '<span class="ic">'+q.ic+'</span>';
   if(id==='n3')return q.photo?'<img src="img/'+q.o[0]+'.jpg" alt="">':'<span class="num">'+esc(q.o[0])+'</span>';

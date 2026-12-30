@@ -14,28 +14,30 @@ const JS = function () {
   /* 👀 看 字＋聽 字（唸 2 次；題目 畫面 沒有 單字 圖）*/
   REN.nw = function (q, st) { $('#how').textContent = ''; var my = QID, w = H('div', 'n4w'), sp;
     w.innerHTML = '<div class="n4a"><span class="n4l">👀 看到 的 字</span><b class="n4b">' + esc(q.w) + '</b></div><button class="n4s"><span class="n4l">🔊 聽到 的 字</span><span class="n4k">🔊</span></button>'; sp = w.querySelector('.n4s');
-    function say(d) { sp.classList.add('on'); sayList([['', q.a]], function () { sp.classList.remove('on'); if (d) d(); }); }
+    function say(d) { sp.classList.add('on'); sayList([n4V(q, q.a)], function () { sp.classList.remove('on'); if (d) d(); }); }
     sp.onclick = function () { if (!BUSY) say(); };
     st.appendChild(H('div', 'ask', '看到 的 字 和 聽到 的 字 <b>一樣</b> 嗎？')); st.appendChild(w); var O = H('div', 'gso');
-    [['same', '⭕', 'Same'], ['diff', '❌', 'Different']].forEach(function (x) { var b = H('button', 'gsk ' + x[0], '<b>' + x[1] + '</b><span>' + x[2] + '</span>'); b.onclick = function () { if (BUSY) return; if (x[0] === q.o[0]) { b.classList.add('ok'); good(b); } else { b.classList.add('no'); R.pick = x[0]; miss(x[0]); } }; O.appendChild(b); }); st.appendChild(O);
+    [['same', '⭕', 'Same', '一樣'], ['diff', '❌', 'Different', '不一樣']].forEach(function (x) { var b = H('button', 'gsk ' + x[0], '<b>' + x[1] + '</b><span>' + x[2] + '<i>' + x[3] + '</i></span>'); b.onclick = function () { if (BUSY) return; if (x[0] === q.o[0]) { b.classList.add('ok'); good(b); } else { b.classList.add('no'); R.pick = x[0]; miss(x[0]); } }; O.appendChild(b); }); st.appendChild(O);
     setTimeout(function () { if (R.q !== q || my !== QID) return; tPause(); say(function () { setTimeout(function () { if (my === QID) say(function () { if (R.q === q && !BUSY) tGo(); }); }, 700); }); }, 400); };
+  /* 2026-12-30（老師訊息 168）：這一題寫的是男聲就播男聲 —— 每一題選最清楚的那個聲音；以前一律播女聲 */
+  function n4V(q, t) { var h = (q.sl || []).filter(function (x) { return x[1] === t; })[0]; return [h ? h[0] : '', t]; }
   FB.nw = function (q, p) { var f = function (l, x, y) { return '<div class="n4f"><span class="n4l">' + l + '</span><span class="n4e">' + (NW[x] || ['', ''])[1] + '</span><b>' + x.split('').map(function (c, i) { return y && y[i] !== c ? '<u class="n2yy">' + c + '</u>' : c; }).join('') + '</b><i>' + esc((NW[x] || [''])[0]) + '</i></div>'; };
-    return { efb: function () { var A = NW[q.w] || ['', ''], B = NW[q.a] || ['', '']; return EFB.two({ whole: 1, you: p, same: q.same, a: { w: q.w, zh: A[0], ic: A[1], tag: '👀 看到的字' }, b: { w: q.a, zh: B[0], ic: B[1], tag: '🔊 聽到的字' }, sl: [['', q.w], ['', q.a]], late: p == null }); },
+    return { efb: function () { var A = NW[q.w] || ['', ''], B = NW[q.a] || ['', '']; return EFB.two({ whole: 1, you: p, same: q.same, a: { w: q.w, zh: A[0], ic: A[1], tag: '👀 看到的字' }, b: { w: q.a, zh: B[0], ic: B[1], tag: '🔊 聽到的字' }, sl: [n4V(q, q.w), n4V(q, q.a)], late: p == null }); },
       you: p ? (p === 'same' ? '⭕ Same' : '❌ Different') : '', body: '<div class="gsfb">' + f('👀 看到', q.w, q.same ? '' : q.a) + '<span class="gsx ' + (q.same ? 'y' : 'n') + '">' + (q.same ? '⭕ 一樣' : '❌ 不一樣') + '</span>' + f('🔊 聽到', q.a, q.same ? '' : q.w) + '</div>' + (p == null ? '' : nErr(q)),
-      say: q.a, sl: q.same ? [['', q.w]] : [['', q.w], ['', q.a]], show: q.same ? q.w : q.w + ' ／ ' + q.a, nokw: 1, no3: 1 }; };
+      say: q.a, sl: q.same ? [n4V(q, q.w)] : [n4V(q, q.w), n4V(q, q.a)], show: q.same ? q.w : q.w + ' ／ ' + q.a, nokw: 1, no3: 1 }; };
 
   /* ✍️ 聽 字 ➜ 寫 第一個 字母（小寫）；上面 的 提示 字母 ＝ 題庫 NL.E.hl */
-  REN.nx = function (q, st) { $('#how').textContent = ''; var my = QID, SL = [['', q.w], ['', q.w]]; R.lastImg = null; R.lastLn = null; R.lastSk = null;
+  REN.nx = function (q, st) { $('#how').textContent = ''; var my = QID, SL = [n4V(q, q.w), n4V(q, q.w)]; R.lastImg = null; R.lastLn = null; R.lastSk = null;
     writeUI(st, q, function (L) { var mi = H('div', 'mirror lis', '<button class="mlis" aria-label="聽">🔊</button>'); L.appendChild(mi); mi.querySelector('.mlis').onclick = function () { sayList(SL.slice(0, 1)); };
       L.appendChild(H('div', 'ask', '🔊 聽 一個 字 ➜ 寫 <b>第一個 字母</b><small>小寫、頂天立地、不超線</small>'));
       L.appendChild(H('div', 'n4h', '<span>從 這 ' + G.hl.length + ' 個 選：</span>' + G.hl.split('').map(function (c) { return '<b>' + c + '</b>'; }).join('')));
       setTimeout(function () { if (R.q !== q || my !== QID) return; tPause(); sayList(SL, function () { if (R.q === q && !BUSY) tGo(); }); }, 350); });
     WOK = function (q2, L) { good(L); }; };
   FB.nx = function (q, p) { var o = fbWrite(q), A = NW[q.w] || ['', ''];
-    o.body = '<div class="n4x"><div class="ltr" id="ltr"></div><div class="n4f"><span class="n4e">' + A[1] + '</span><b><u class="n2yy">' + esc(q.w[0]) + '</u>' + esc(q.w.slice(1)) + '</b><i>' + esc(A[0]) + '</i></div></div>' + (p == null ? '' : nErr(q)); o.efb = function () { return efHand(q, p, q.w, A[0], A[1], ['', q.w]); };
+    o.body = '<div class="n4x"><div class="ltr" id="ltr"></div><div class="n4f"><span class="n4e">' + A[1] + '</span><b><u class="n2yy">' + esc(q.w[0]) + '</u>' + esc(q.w.slice(1)) + '</b><i>' + esc(A[0]) + '</i></div></div>' + (p == null ? '' : nErr(q)); o.efb = function () { return efHand(q, p, q.w, A[0], A[1], n4V(q, q.w)); };
     o.after = function (rt) { var l = (rt || document).querySelector('#ltr'); if (!l) return; var big = Math.round(Math.min(innerHeight * .2, 200)), f = H('div', 'ltf', '<span>✅ 小寫 <b>' + esc(q.want) + '</b></span>'); f.appendChild(letterCanvas(q.want, big, '#0A5E2D', 1)); l.appendChild(f);
       var ln = R.lastLn && !R.lastLn.ok ? R.lastLn : null, m = $('#mysk'); if (m && ln && R.lastSk) m.appendChild(skCanvas(R.lastSk, Math.round(Math.min(innerHeight * .13, 130)), ln)); };
-    o.say = q.w; o.sl = [['', q.w]]; o.show = q.w; o.nokw = 1; o.no3 = 1; return o; };
+    o.say = q.w; o.sl = [n4V(q, q.w)]; o.show = q.w; o.nokw = 1; o.no3 = 1; return o; };
 
   /* ✏️ 看 圖 ➜ 兩個 空格 拼字：第一個 字母 已經 有；點 字母 ➜ 放進 亮 的 那 一格 */
   REN.ny = function (q, st) { $('#how').textContent = ''; n2Zh4(st); var my = QID, act = 0, B = q.bl.map(function (w) { var ps = []; for (var i = 1; i < w.length; i++) if (w[i] !== ' ') ps.push(i); var T = shuf(ps.map(function (i) { return w[i]; })), t = 0; while (T.join('') === ps.map(function (i) { return w[i]; }).join('') && t++ < 9) T = shuf(T); return { w: w, ps: ps, T: T, put: {} }; });

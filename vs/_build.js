@@ -75,7 +75,7 @@ const LOCKSRC = fs.readFileSync(path.join(__dirname, '_lock.js'), 'utf8');   /* 
 /* 第九十三次 H：別的 年級 的 題目 成績 ＝ g?gm_vs-o主題（伺服器 底線 後面 最多 16 個 字）➜ 主題 名字 不 可以 o 開頭、vs-o主題 ≦ 16 */
 Object.keys(TLIST).forEach(g => TLIST[g].forEach(x => { if (/^o/.test(x.k)) throw new Error('⚔️ 主題 不 可以 o 開頭：' + x.k); if (('vs-o' + x.k).length > 16) throw new Error('⚔️ 主題 名字 太 長（vs-o' + x.k + ' > 16）'); }));
 /* 🎤 口說 5 題（老師 2026-12-30 訊息 162、164：獨立的學習主題，列入正式成績）：題目檔由 vs/_say_build.js 產生，平板用 vs/say.html */
-TLIST[4].unshift(require('./_say5.js').entry);
+TLIST[4].unshift(require('./_say5.js').entryB, require('./_say5.js').entry);
 fs.writeFileSync(path.join(TDIR, 'list.json'), JSON.stringify(TLIST));
 const CSS = `
 
@@ -151,7 +151,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#3A1F8F 0%,var(--bg) 60%);col
 .vtb{height:10px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden}.vtb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--gold),var(--no));transition:width .1s linear}
 .vrc{align-self:center;background:#7C5CFF;border-radius:999px;padding:4px 16px;font-size:clamp(15px,1.9vw,20px);animation:vpop .5s}
 .vcue{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:22px;padding:clamp(6px,1vh,12px)}
-.vce{font-size:clamp(52px,9vh,96px);line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}.vct{font-size:clamp(30px,5.4vh,60px);color:var(--gold);background:rgba(0,0,0,.35);border-radius:16px;padding:0 16px}
+.vjob{flex-direction:column;gap:2px;padding:6px 14px 8px}.vjob img{height:clamp(110px,23vh,240px);width:auto;border-radius:18px;display:block}.vjob b{font-size:clamp(22px,3.4vh,36px);font-weight:900;line-height:1.2;color:#fff}.vce{font-size:clamp(52px,9vh,96px);line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}.vct{font-size:clamp(30px,5.4vh,60px);color:var(--gold);background:rgba(0,0,0,.35);border-radius:16px;padding:0 16px}
 .vq{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(8px,1.4vh,14px) 14px;text-align:center;font-size:clamp(26px,4.6vh,46px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .vzw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top}.vzw b{font-weight:inherit}.vzw small{display:block;font-family:system-ui,"PingFang TC",sans-serif;font-size:max(20px,.52em);line-height:1.25;font-weight:800;color:#5B4BB7;white-space:nowrap}.vct .vzw small{color:#FFE9A8}.zhon .vzw{margin:0 .1em}.zhlong .vq.rich,.zhlong .vq{font-size:clamp(18px,2.7vh,28px);line-height:1.15;padding:6px 8px}.zhlong .vzw small{font-size:max(18px,.72em);line-height:1.15}.zhlong .vq .vask{font-size:18px;margin:0}.zhlong .vq .vqq{font-size:1em!important}
 .vq u{text-decoration:none;border-bottom:4px solid #7C5CFF;display:inline-block;min-width:3em}

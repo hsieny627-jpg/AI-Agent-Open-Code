@@ -735,7 +735,7 @@ ${require('./_zone.js').CSS}${require('./_zone_say.js').CSS}
   <select id="fs" aria-label="什麼時候做的"><option value="">上課＋課後</option><option value="in">🕘 上課 時間</option><option value="out">🌙 課後 時間</option></select>
  </div>
  <div class="tiles" id="tiles"></div>
- <div class="tabs" id="tabs"><button data-t="u" class="ztab">📊 成績專區</button><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="n">🎄 聖誕創意卡</button><button data-t="q">🎤 口說</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="j">💼 職業 成績</button><button data-t="d">🌟 我 的 夢想</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
+ <div class="tabs" id="tabs"><button data-t="u" class="ztab">📊 成績專區</button><button data-t="s" class="on stab">🔎 找 成績</button><button data-t="n">🎄 聖誕創意卡</button><button data-t="q">🎤 口說</button><button data-t="e">💬 學生回饋</button><button data-t="h" class="htab">📈 每個人 歷程</button><button data-t="p">👤 個人</button><button data-t="b">🏆 個人排行榜</button><button data-t="c">🏫 班級排行榜</button><button data-t="v">📊 班級 總平均</button><button data-t="z">🌟 進步之星</button><button data-t="y">✍️ 書寫 作答 專區</button><button data-t="w">❌ 錯題</button><button data-t="k">🔔 要關心<em class="bdg" id="kbdg" hidden></em></button><button data-t="l">🔒 開放／上鎖</button><!-- 2026-10-27 第三十二次 第 8 點：〔📅 一鍵設定〕〔📌 任務〕〔🔒 開關〕合併 成 這一個（paneO、paneT 程式 留著）--><button data-t="r">🎁 全班 獎勵</button><button data-t="f">📊 最受歡迎</button><button data-t="x">🏅 比賽 練習</button><button data-t="j">💼 職業 成績</button><button data-t="d">🌟 我 的 夢想</button><button data-t="g">🏫 課堂複習</button><button data-t="m">📱 給家長</button><!-- 2026-10-27 第三十二次 第 1 點：〔⚔ 階級 能力〕暫時 拿掉（paneA 留著）--></div>
  <div class="pane" id="pane"></div>
 </div>
 <div id="modal"><div id="mbox"></div></div>
@@ -842,12 +842,15 @@ function draw(){
   /* 分頁上面的紅色數字：🔔 要關心 ＝ 🔴 幾個人（9 甲） */
   var red=ps.filter(function(p){return light(rowOf(p,{}))===0});$('#kbdg').hidden=!red.length;$('#kbdg').textContent=red.length;RED=red.map(function(p){return p.id}).sort();
   var h='';
-  document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z'||TAB==='j'||TAB==='d'||TAB==='n'||TAB==='q'||TAB==='u');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
-  if(TAB==='s')h=paneS();else if(TAB==='u')h=paneZN();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneXC();else if(TAB==='j')h=paneJ();else if(TAB==='d')h=paneDR();else if(TAB==='n')h=paneXM();else if(TAB==='q')h=paneSN();else h=paneK(ps,S);
+  document.body.classList.toggle('tabS',TAB==='s'||TAB==='h'||TAB==='v'||TAB==='x'||TAB==='z'||TAB==='j'||TAB==='d'||TAB==='n'||TAB==='q'||TAB==='e'||TAB==='u');   /* 找 成績：上面 的 篩選 和 大 數字 先 收起來（不 影響 搜尋，免得 看錯）*/
+  if(TAB==='s')h=paneS();else if(TAB==='e')h=paneFQ();else if(TAB==='u')h=paneZN();else if(TAB==='h')h=paneH();else if(TAB==='p')h=paneP(ps,RK);else if(TAB==='b')h=paneB(psG);else if(TAB==='c')h=paneC(psG);else if(TAB==='w')h=paneW(S.C);else if(TAB==='t')h=paneT();else if(TAB==='l')h=paneL();else if(TAB==='o')h=paneO();else if(TAB==='r')h=paneR();else if(TAB==='f')h=paneF();else if(TAB==='g')h=paneG();else if(TAB==='m')h=paneM(psG);else if(TAB==='v')h=paneV();else if(TAB==='z')h=paneZ();else if(TAB==='y')h=paneY();else if(TAB==='a')h=paneA();else if(TAB==='x')h=paneXC();else if(TAB==='j')h=paneJ();else if(TAB==='d')h=paneDR();else if(TAB==='n')h=paneXM();else if(TAB==='q')h=paneSN();else h=paneK(ps,S);
+  if(TAB==='e'&&$('#fqfr'))return;   /* 已經開著就不重新載入 */
   var zb=TAB==='s'&&$('#znbox');$('#pane').innerHTML=h;kanGo();if(TAB==='y')yDraw();if(TAB==='s')znPut(zb);
 }
 /* 2026-12-24 第一百四十六次（老師：老師看板 創建「聖誕卡片」專區）：畫面 ＝ xmas/teacher.html（同一個網站；姓名只從這一頁的 nm() 拿，不外傳）*/
 /* 2026-12-25 第一百五十次（老師 12/21 第 3-(6) F 點、Q4 甲）：🎤 字母的聲音 錄音任務 ➜ 畫面 ＝ snd/teacher.html（聽錄音、按 ✔ ✖、全班 26 個字母、刪除錄音；規格 snd/CLAUDE.md）*/
+/* 💬 學生回饋（老師 2026-12-30 訊息 166 第 4 點）＝ fbq/teacher.html */
+function paneFQ(){return '<iframe id="fqfr" title="學生回饋" src="../fbq/teacher.html" style="display:block;width:100%;height:calc(100vh - 14px);min-height:420px;scroll-margin-top:7px;border:0;border-radius:18px;background:#0f1430"></iframe>'}
 function paneSN(){return '<iframe id="snfr" title="字母的聲音 口說" allow="autoplay" src="../snd/teacher.html?c='+(F.cls||SC.CLASSES[F.g][0])+'" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:18px;background:#0c1230"></iframe>'}
 function paneXM(){return '<iframe id="xmfr" title="聖誕創意卡專區" allow="autoplay" src="../xmas/teacher.html?c='+(F.cls||SC.CLASSES[F.g][0])+'" style="display:block;width:100%;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:18px;background:#0b1534"></iframe>'}
 /* 2026-10-12 D6-A：只留 7 欄（其他點那個人看；Excel 照樣全部都有）。燈號：🔴 正確率不到 60 或太快亂按超過 3 成；🟡 正確率不到 80 或太快亂按超過 1 成；🟢 其他 */
@@ -2645,7 +2648,7 @@ document.addEventListener('click',function(e){var t=e.target,c=function(s){retur
   if(c('#go')){login($('#pw').value.trim());return}
   if(c('#out')){forget();PW='';DATA=null;$('#pw').value='';$('#lmsg').textContent='👋 已經登出';$('#app').hidden=true;$('#login').hidden=false;return}
   if((b=c('#fg button'))){F.g=+b.getAttribute('data-g');F.cls='';$$('#fg button').forEach(function(x){x.classList.toggle('on',x===b)});clsSel();draw();return}
-  if((b=c('#tabs button'))){TAB=b.getAttribute('data-t');$$('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});draw();return}
+  if((b=c('#tabs button'))){TAB=b.getAttribute('data-t');$$('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});draw();if(TAB==='e')setTimeout(function(){var q=$('#fqfr');if(q)q.scrollIntoView({block:'start'})},60);   /* 老師的電腦分頁有五排 ➜ 直接捲到內容 */return}
   if((b=c('th[data-k]'))){var k=b.getAttribute('data-k');SORT={k:k,d:SORT.k===k?-SORT.d:1};draw();return}
   if((b=c('tr.row'))){person(b.getAttribute('data-id'));return}
   if((b=c('.kc'))||(b=c('.kr'))){person(b.getAttribute('data-pid'));return}
