@@ -11,10 +11,11 @@
 | 在哪一頁跑 | 口說主題 ＝ `say.html`，其他主題 ＝ `index.html`；老師換主題 ➜ 平板自動換頁（`_vs.js` `crOn()`）；平板還開著 12/30 以前的舊 `index.html` ➜ 題目檔 `t/4_say5.js` 第一句自己把網頁換到 `say.html` |
 | 分數 | 一題 20 分：說對先得 8～10（`r.b`），沒有按提示 ✖ 2 ＝ 16～20；按提示不加倍；不是這一句 1～4；10 秒沒說 0；平板聽不清楚（`na`）➜ 5 題以後同題型換一個字補說一次，還是不行 ＝ 不算那一題。總分 ＝ `round(P/n*5)`。正確的說法：說對唸 2 次、沒說對唸 3 次 |
 | 送成績 | `_sayvs.js` `s5Send`（格式在 `score/CLAUDE.md` 最上面）；說完 5 題馬上送，接著可以 PK（PK 不算成績）；時間到、老師結束 ➜ 照說過的題目算；網頁重新整理 ➜ 從那一題接著說 |
+| 🎤 麥克風 | 說完 5 題、時間到、老師按結束 ➜ `s5Mic()` 馬上關掉（iPad 上面的橘點不見）；下一場 `s5Begin` 再打開。結束以後〔⭐ 給遊戲星星〕列「🎤 口說題」（`_vs.js` `FBK` 那一行，看 `body.s5`） |
 | 🔒 電腦示範 | 現場任務的網址（`?live=`）不可以用 `demo=1`（電腦的聲音會拿滿分） |
 | 時間 | 兩個人說完 10 題 ≈ 5 分 10 秒 ＋ 開場動畫約 40 秒；要接著 PK 選 15～20 分鐘 |
 | 新賽車 | `_a3.js` `MEO` 最後一個 ＝ `me_drive`；`NEW` ＝ `me_race`（以前的賽車，只能單獨選） |
-| 量測 | `PART=calc｜pair｜fit｜flow [VP= ONE=1 M=me PLAN= RELOAD=2 END=up｜off SWAP=1 SLOW=1] node vs/_verify_say5.js`；大螢幕 `VP= node live/_verify_say5h.js`；口說試玩頁兩個人要加 `MAX=430`（10 題 ≈ 310 秒） |
+| 量測 | `PART=calc｜pair｜fit｜flow [VP= ONE=1 M=me PLAN= RELOAD=2 END=up｜off SWAP=1 SLOW=1] node vs/_verify_say5.js`；`PART=real [ONE=1] [END=off]` ＝ 真的按數字鍵盤登入、真的打開（假的）麥克風、結束鎖、麥克風有沒有關、投票；大螢幕 `VP= node live/_verify_say5h.js`；口說試玩頁兩個人要加 `MAX=430`（10 題 ≈ 310 秒） |
 
 ## 2026-12-29 晚上：⚡ 答對就出招、🎤 口說題新版、投票加打字建議（老師訊息 149、151；12/30 10:50 四年級全班試用）
 
