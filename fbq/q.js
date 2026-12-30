@@ -84,7 +84,11 @@
     #fbzR .fbzgm i.fbzIM{background-size:auto 74%;background-repeat:no-repeat}
     #fbzR .fbzgm b{display:block;padding:8px 6px 10px;font-size:clamp(24px,2.6vw,44px)}
     #fbzR .fbzgm .fbzDN{opacity:.5}
-    @media (orientation:portrait){#fbzR.fbz{padding:16px 18px 20px}
+    #fbzR .fbzMA button{width:23%;margin:7px 1%}
+    #fbzR .fbzMA i{height:clamp(66px,13vh,170px)}
+    #fbzR .fbzMA b{font-size:clamp(22px,2.1vw,38px);padding:5px 4px 7px}
+    @media (orientation:portrait){#fbzR .fbzMA button{width:30%}
+    #fbzR.fbz{padding:16px 18px 20px}
     #fbzR .fbzo{grid-template-columns:repeat(3,1fr)}
     #fbzR .fbzo button{min-height:clamp(96px,11.6vh,170px);padding:6px 4px 6px 10px}
     #fbzR .fbzo img{width:clamp(52px,7.4vw,84px);height:clamp(52px,7.4vw,84px);margin-right:8px}
@@ -194,7 +198,7 @@
   function games() {
     var t = R.el.querySelector('.fbzt'), done = function (k) { return R.dn[k + '|' + (R.who.length - 1)]; }, left = R.list.filter(function (k) { return !done(k); }); if (!left.length) return shut(1);
     t.innerHTML = '<b></b><span class="fbzp"></span><button type="button" class="fbzx" aria-label="關閉">✕</button>'; t.querySelector('.fbzx').onclick = function () { shut(Object.keys(R.dn).length ? 1 : 0); };
-    var m = body('<div class="fbzh">' + img('chat') + '說說哪一個遊戲？</div><div class="fbzgm">' + R.list.map(function (k, i) { var g = Q.gm[k] || [k, 'g', '']; return '<button type="button" data-i="' + i + '"' + (done(k) ? ' class="fbzDN" disabled' : '') + '><i' + (g[2] ? '' : ' class="fbzIM"') + ' style="background-image:url(' + (g[2] ? R.base + g[2] : pic('mic')) + ')"></i><b>' + (done(k) ? '✔ ' : '') + g[0] + '</b></button>'; }).join('') + '</div>'); foot('');
+    var m = body('<div class="fbzh">' + img('chat') + '說說哪一個遊戲？</div><div class="fbzgm' + (R.list.length > 4 ? ' fbzMA' : '') + '">' + R.list.map(function (k, i) { var g = Q.gm[k] || [k, 'g', '']; return '<button type="button" data-i="' + i + '"' + (done(k) ? ' class="fbzDN" disabled' : '') + '><i' + (g[2] ? '' : ' class="fbzIM"') + ' style="background-image:url(' + (g[2] ? R.base + g[2] : pic('mic')) + ')"></i><b>' + (done(k) ? '✔ ' : '') + g[0] + '</b></button>'; }).join('') + '</div>'); foot('');
     m.querySelector('.fbzgm').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; R.gi = +b.getAttribute('data-i'); R.wi = 0; R.od = {}; who(); };
   }
   function shut(ok) { if (!R) return; var r = R; clearTimeout(r.dm); R = null; r.el.classList.remove('fbzON'); setTimeout(function () { if (r.el.parentNode) r.el.parentNode.removeChild(r.el); }, 260); if (r.done) r.done(!!ok, r.out); }
