@@ -74,6 +74,8 @@ const LOCKSRC = fs.readFileSync(path.join(__dirname, '_lock.js'), 'utf8');   /* 
   fs.writeFileSync(path.join(__dirname, 'f2art.js'), '/* vs/f2art.js — node vs/_build.js 產生（不要直接改）：g3mid/_scenes.js＋_fin_art.js 全部的一格漫畫 */\nwindow.F2ART=' + J(o) + ';window.F2ARTCSS=' + J(css) + ';\n'); }
 /* 第九十三次 H：別的 年級 的 題目 成績 ＝ g?gm_vs-o主題（伺服器 底線 後面 最多 16 個 字）➜ 主題 名字 不 可以 o 開頭、vs-o主題 ≦ 16 */
 Object.keys(TLIST).forEach(g => TLIST[g].forEach(x => { if (/^o/.test(x.k)) throw new Error('⚔️ 主題 不 可以 o 開頭：' + x.k); if (('vs-o' + x.k).length > 16) throw new Error('⚔️ 主題 名字 太 長（vs-o' + x.k + ' > 16）'); }));
+/* 🎤 口說 5 題（老師 2026-12-30 訊息 162、164：獨立的學習主題，列入正式成績）：題目檔由 vs/_say_build.js 產生，平板用 vs/say.html */
+TLIST[4].unshift(require('./_say5.js').entry);
 fs.writeFileSync(path.join(TDIR, 'list.json'), JSON.stringify(TLIST));
 const CSS = `
 

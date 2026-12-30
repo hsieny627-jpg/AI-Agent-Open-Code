@@ -325,6 +325,9 @@ put('g3gm_l34-x25', { name: '📗 三年級 第三、四課｜25 題 闖關', qs
 const PICR = { bath: '浴室', kit: '廚房', bed: '臥室', din: '飯廳', liv: '客廳' }, PICW = { I: '我', B: '男生', G: '女生', mom: '媽媽', dad: '爸爸', gma: '奶奶', gpa: '爺爺' }, PICP = { bird: '鳥', rabbit: '兔子', turtle: '烏龜', cat: '貓', dog: '狗', fish: '魚' };
 const picQ = t => String(t).replace(/\br_([a-z]+)_([A-Za-z]+)/g, (m, r, w) => PICR[r] && PICW[w] ? PICW[w] + '在' + PICR[r] : m).replace(/\bpx_([a-z]+)_([a-z]+)/g, (m, a, b) => PICP[a] && PICP[b] ? '沒有' + PICP[a] + '，有' + PICP[b] : m).replace(/\bpt_([a-z]+)/g, (m, p) => PICP[p] || m);
 put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs: require('../g4l34/_bank.json').map(q => Object.assign({}, q, { q: picQ(q.q) })) });
+/* 2026-12-30 第一百五十次（老師訊息 162、164）：🎤 四年級 期末句型 口說 5 題（vs/say.html；第幾題 ＝ vs/t/4_say5.js 的 i，只可以接在後面）。選項：0 ＝ 說對、1 ＝ 說的不是這一句；沒有說 ＝ 時間到 */
+{ const S5 = require('../vs/_say5.js'), f5 = path.join(ROOT, 'vs/t/4_say5.js'); if (fs.existsSync(f5)) { let D5 = null; new Function('VST', fs.readFileSync(f5, 'utf8'))(d => { D5 = d; });
+  put('g4gm_vs-say5', { name: '⚔️ 左右 對戰｜' + S5.NM, qs: D5.qs.map(q => { const s = q.spk, p = s.ty === 'pic'; return { k: 'g', kn: '⚔️ 左右 對戰｜' + S5.NM, q: p ? '🎤 圖：' + picQ(String(q.t).split('｜')[0]) + '　🔊 ' + s.qen + ' ➜ 用英文回答' : '🎤 看中文，用英文說：' + s.az, o: [s.en || q.ae, '（說的不是這一句）'], h: '', ae: q.ae, ag: s.gl.map(x => [x[0], x[1] || '']), az: s.zh, au: s.au, say: q.ae }; }) }); } }
 /* 2026-12-09 第九十一次：⚡ 等人 小遊戲 的 三年級 第三課 題目（三、四年級 都 玩；第幾題 ＝ g3l3/_bank.json 的 位置）*/
 ['g3', 'g4'].forEach(g => { const f = BANK[g + 'gm_' + g + 'f-f25']; if (f) put(g + 'gm_lm-f', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜🏁 期末 練習', lm: 1, qs: f.qs }); });   /* 第一百四十五次 第 5 步 */
 ['g3', 'g4'].forEach(g => put(g + 'gm_lm-l3', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜📗 三年級 第三課', lm: 1, qs: require('../g3l3/_bank.json') }));
