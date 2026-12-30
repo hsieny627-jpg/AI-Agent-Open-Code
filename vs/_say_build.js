@@ -51,7 +51,9 @@ for (const g of [3, 4]) {
   const n = {}; qs.forEach(q => { n[q.f] = (n[q.f] || 0) + 1; }); console.log('🎤 ' + g + ' 年級 口說 ' + qs.length + ' 題', JSON.stringify(n)); }
 
 /* 🎤 口說 5 題（獨立主題 say5，正式的現場任務；老師 2026-12-30 訊息 162～165）➜ vs/t/4_say5.js */
-{ const S5 = require('./_say5.js'), T5 = S5.topic(TOP[4]); if (T5.qs.length !== S5.N) ERR.push('口說 5 題的題數變了：' + T5.qs.length + '（_say5.js 的 N ＝ ' + S5.N + '；第幾題只可以接在後面）'); fs.writeFileSync(path.join(__dirname, 't', '4_say5.js'), 'VST(' + JSON.stringify(T5) + ');'); console.log('🎤 口說 5 題 ' + T5.qs.length + ' 題'); }
+{ const S5 = require('./_say5.js'), T5 = S5.topic(TOP[4]); if (T5.qs.length !== S5.N) ERR.push('口說 5 題的題數變了：' + T5.qs.length + '（_say5.js 的 N ＝ ' + S5.N + '；第幾題只可以接在後面）'); /* 平板上還開著 12/30 以前的 index.html（那時候還不認得口說主題）➜ 題目檔自己把網頁換到 say.html；新的 index.html 會自己換，不會走到這裡 */
+  const G5 = "if(typeof location!=='undefined'&&/\\/vs\\/(index\\.html)?$/.test(location.pathname)&&/[?&]live=/.test(location.search))location.replace('say.html'+location.search);else ";
+  fs.writeFileSync(path.join(__dirname, 't', '4_say5.js'), G5 + 'VST(' + JSON.stringify(T5) + ');'); console.log('🎤 口說 5 題 ' + T5.qs.length + ' 題'); }
 
 /* ── vs/say.html ── */
 /* 口說 5 題：開始以前的計分說明、〔再 PK 一場〕（class、id 一律 s5 開頭）*/
