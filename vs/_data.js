@@ -60,20 +60,20 @@ const G4 = [];
   h: [null, '女生 ＝ She' + AP + 's（她 是），He' + AP + 's ＝ 他 是', 'She 後面 要 有 ' + AP + 's（She' + AP + 's ＝ She is）', '圖 是 ' + WHO[w][1] + '（' + w + '），' + WHO[w][2] + ' ＝ ' + WHO[WHO[w][2]][1]],
   say: 'She' + AP + 's my ' + w + '.', ag: [['She' + AP + 's', '她 是'], ['my', '我的'], [w, WHO[w][1]]], az: '她 是 我的 ' + WHO[w][1] + '。' }));
 /* ⑦ 🩺 He’s / She’s ___.（職業 前面 a）*/
-[['he', '👨', 'He'], ['she', '👩', 'She']].forEach(([s, ic, S]) => ['doctor', 'nurse', 'teacher', 'cook', 'farmer', 'student'].forEach(w => G4.push({ f: 'job' + s, w, cue: ic + JOB[w][0], cuet: '', q: S + AP + 's ___.',
+[['he', '👨', 'He'], ['she', '👩', 'She']].forEach(([s, ic, S]) => ['doctor', 'nurse', 'teacher', 'cook', 'farmer', 'student'].forEach(w => G4.push({ f: 'job' + s, w, cue: ic + JOB[w][0], jp: [w + '_' + (s === 'he' ? 'm' : 'f'), JOB[w][1] + '・' + (s === 'he' ? '男生' : '女生')], cuet: '', q: S + AP + 's ___.',
   o: ['a ' + w, w, 'an ' + w, 'a ' + JNEAR[w]],
   h: [null, '職業 前面 要 有 a（一位）', w + ' 第一個 字母 不是 a e i o u ➜ 用 a', '圖 是 ' + JOB[w][1] + '（' + w + '），' + JNEAR[w] + ' ＝ ' + JOB[JNEAR[w]][1]],
   say: S + AP + 's a ' + w + '.', ag: [[S + AP + 's', (s === 'he' ? '他' : '她') + ' 是'], ['a', '一位'], [w, JOB[w][1]]], az: (s === 'he' ? '他' : '她') + ' 是 一位 ' + JOB[w][1] + '。' })));
 /* ⑧ ❓ Is he a ___?（「不是」的 組合 ＝ 已經 有 預錄 語音 的 那些） ➜ Yes, he is.／No, he isn’t. He’s a ___.（是 跟 不是 配對：兩邊 正確 答案 不一樣）*/
 [['he', '👨', 'He', 'She'], ['she', '👩', 'She', 'He']].forEach(([s, ic, S, O]) => {
-  ['cook', 'doctor', 'farmer', 'nurse', 'student', 'teacher'].forEach(w => G4.push({ f: 'yn' + s, w: 'y-' + w, cue: ic + JOB[w][0], cuet: '', q: 'Is ' + s + ' a ' + w + '?',
+  ['cook', 'doctor', 'farmer', 'nurse', 'student', 'teacher'].forEach(w => G4.push({ f: 'yn' + s, w: 'y-' + w, cue: ic + JOB[w][0], jp: [w + '_' + (s === 'he' ? 'm' : 'f'), JOB[w][1] + '・' + (s === 'he' ? '男生' : '女生')], cuet: '', q: 'Is ' + s + ' a ' + w + '?',
     o: ['Yes, ' + s + ' is.', 'Yes, ' + s + AP + 's.', 'Yes, ' + O.toLowerCase() + ' is.', 'No, ' + s + ' isn' + AP + 't.'],
     h: [null, 'Yes 的 回答 不 縮寫：Yes, ' + s + ' is.', '問 ' + s + ' 就 答 ' + s, '圖 就是 ' + JOB[w][1] + ' ➜ Yes'],
     say: 'Is ' + s + ' a ' + w + '? Yes, ' + s + ' is.', ag: [['Yes', '是的'], [s, s === 'he' ? '他' : '她'], ['is', '是']], az: '是的，' + (s === 'he' ? '他' : '她') + ' 是。' }));
   (s === 'he' ? [['cook', 'doctor'], ['cook', 'farmer'], ['cook', 'nurse'], ['doctor', 'cook'], ['doctor', 'nurse'], ['farmer', 'nurse'], ['farmer', 'student'], ['nurse', 'doctor'], ['nurse', 'farmer'], ['nurse', 'teacher'],
     ['student', 'doctor'], ['student', 'teacher'], ['teacher', 'cook'], ['teacher', 'doctor'], ['teacher', 'student']]
    : [['cook', 'nurse'], ['cook', 'student'], ['doctor', 'teacher'], ['farmer', 'cook'], ['farmer', 'doctor'], ['farmer', 'teacher'], ['nurse', 'cook'], ['nurse', 'student'], ['student', 'cook'], ['student', 'nurse'],
-    ['teacher', 'doctor'], ['teacher', 'farmer']]).forEach(([a, b]) => G4.push({ f: 'yn' + s, w: 'n-' + a + '-' + b, cue: ic + JOB[b][0], cuet: '', q: 'Is ' + s + ' a ' + a + '?',
+    ['teacher', 'doctor'], ['teacher', 'farmer']]).forEach(([a, b]) => G4.push({ f: 'yn' + s, w: 'n-' + a + '-' + b, cue: ic + JOB[b][0], jp: [b + '_' + (s === 'he' ? 'm' : 'f'), JOB[b][1] + '・' + (s === 'he' ? '男生' : '女生')], cuet: '', q: 'Is ' + s + ' a ' + a + '?',
     o: ['No, ' + s + ' isn' + AP + 't. ' + S + AP + 's a ' + b + '.', 'Yes, ' + s + ' is. ' + S + AP + 's a ' + b + '.', 'No, ' + s + ' is. ' + S + AP + 's a ' + b + '.', 'No, ' + s + ' isn' + AP + 't. ' + S + AP + 's a ' + a + '.'],
     h: [null, '圖 是 ' + JOB[b][1] + '，不是 ' + JOB[a][1] + ' ➜ No', 'No 要 配 isn' + AP + 't（不是）', (s === 'he' ? '他' : '她') + ' 不是 ' + JOB[a][1] + '，是 ' + JOB[b][1] + '（' + b + '）'],
     say: 'Is ' + s + ' a ' + a + '? No, ' + s + ' isn' + AP + 't. ' + S + AP + 's a ' + b + '.', ag: [['No', '不'], [s, s === 'he' ? '他' : '她'], ['isn' + AP + 't', '不是'], [S + AP + 's', (s === 'he' ? '他' : '她') + ' 是'], ['a', '一位'], [b, JOB[b][1]]],

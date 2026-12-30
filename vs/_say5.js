@@ -17,6 +17,9 @@ function topic(src) {
   const qs = []; SLOT.forEach(([f, , , from, ok], n) => { const L = src.qs.filter(q => q.f === from && ok(q)); if (L.length < 4) throw new Error('口說 5 題：第 ' + (n + 1) + ' 題不到 4 種'); L.forEach(q => qs.push(Object.assign({}, q, { i: qs.length, f }))); });
   return { k: K, g: 4, nm: NM, css: src.css, qs, seq: SLOT.map(s => s[0]), sqp: 0, ls: 0, max: 5, s5: SLOT.map(s => [s[1], s[2]]) };
 }
+/* 〔基礎〕（老師 2026-12-30 訊息 166：「[基礎]題 : 請您直接告訴學生 : 要唸什麼英文句子」）：同樣 5 種問答句、同一份題目（第幾題 i 也一樣），直接給句子，先聽 2 次再說 */
+const KB = 'sayb', NMB = '🎤 四年級 期末句型 口說〔基礎〕5 題';
+function basic(T) { return Object.assign({}, T, { k: KB, nm: NMB, md: 'b', qs: T.qs.map(q => Object.assign({}, q, { t: '看著句子說｜' + q.ae, spk: Object.assign({}, q.spk, { md: 'b' }) })) }); }
 const N = 47;   /* 一共幾種（12＋6＋5＋20＋4；I’m in the … 有一間沒有錄音）；vs/_say_build.js 會核對 */
-const entry = { k: K, nm: NM, sec: SEC, n: N, ls: 0, max: 5, say: 1 };
-module.exports = { K, NM, SEC, SLOT, N, topic, entry };
+const entry = { k: K, nm: NM, sec: SEC, n: N, ls: 0, max: 5, say: 1 }, entryB = Object.assign({}, entry, { k: KB, nm: NMB });
+module.exports = { K, NM, KB, NMB, SEC, SLOT, N, topic, basic, entry, entryB };

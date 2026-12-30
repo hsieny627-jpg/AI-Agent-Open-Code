@@ -1,27 +1,56 @@
 <!DOCTYPE html>
-<!-- listen/2026-12-29_SAY/ — 🎤 口說題試玩頁（老師 2026-12-29 訊息 143）。遊戲本體 ＝ vs/say.html（node vs/_say_build.js 產生）；計畫 vs/2026-12-29_口說題_計畫.md -->
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🎤 口說題（試玩）</title>
+<!-- listen/2026-12-29_SAY/ — 🎤 口說題首頁（老師 2026-12-29 訊息 143；2026-12-30 訊息 173 整頁重做：「請改用秒懂圖示和秒懂動畫方式說明」）
+     左邊 ＝ 動畫「聽 ➜ 說 ➜ 出招」（score/sayhow.js）；右邊 ＝ 年級、基礎｜進階、一個人｜兩個人。遊戲本體 ＝ vs/say.html（node vs/_say_build.js 產生）；規格 vs/CLAUDE.md 最上面。量測 node vs/_verify_sayhome.js -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🎤 說對英文，就出招！</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:14px 16px 20px;background:linear-gradient(#0b1236,#141b52 60%,#0b1236);color:#fff;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-weight:700;text-align:center}
-h1{margin:0;font-size:clamp(32px,5.4vh,60px);line-height:1.2;color:#FFE13A;font-weight:900}.s{margin:2px 0 12px;font-size:clamp(24px,3.6vh,40px);line-height:1.3}
-.r{display:flex;justify-content:center;flex-wrap:wrap;max-width:1300px;margin:0 auto}.c{flex:1 1 300px;margin:8px;padding:14px 12px 16px;border-radius:26px;border:4px solid rgba(255,255,255,.35)}.c b{display:block;font-size:clamp(28px,4vh,44px);line-height:1.25;font-weight:900}.c span{display:block;margin:2px 0 12px;font-size:clamp(20px,2.7vh,30px);line-height:1.3;color:#dfe8ff}
-.c1{background:#0e6b4a}.c2{background:#1f49b8}.c3{background:#8a2466}.c div{display:flex}.c a{flex:1 1 0;margin:0 6px;min-height:76px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:#FFE13A;color:#241a00;text-decoration:none;font-size:clamp(28px,3.8vh,42px);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.35)}
-.g{display:flex;justify-content:center;flex-wrap:wrap;max-width:1300px;margin:10px auto 0}.g p{flex:1 1 230px;margin:6px;padding:10px 8px;border-radius:18px;background:rgba(255,255,255,.1);font-size:clamp(21px,2.9vh,32px);line-height:1.35}.g i{font-style:normal;display:block;font-size:clamp(34px,5vh,56px);line-height:1.15}.g em{font-style:normal;color:#FFE13A;display:inline-block;white-space:nowrap}
-.n{margin:12px 0 0;font-size:clamp(20px,2.6vh,28px);color:#c9d6f5}
-@media (orientation:landscape) and (max-height:640px){body{padding:6px 14px}.s{margin-bottom:4px}.c{padding:6px 10px 10px;margin:5px}.c span{margin-bottom:6px}.c a{min-height:58px}.g{margin-top:2px}.g p{margin:4px;padding:4px 6px}.g i{display:inline;font-size:30px;margin-right:6px}.n{margin-top:4px}}
-@media (min-width:1500px) and (min-height:860px){body{padding-top:34px}h1{font-size:84px}.s{font-size:54px;margin-bottom:26px}.r,.g{max-width:1800px}.c{padding:26px 22px 30px}.c b{font-size:62px}.c span{font-size:40px;margin-bottom:22px}.c a{min-height:130px;font-size:60px}.g{margin-top:26px}.g p{font-size:42px;padding:18px 12px}.g i{font-size:78px}.n{font-size:38px;margin-top:26px}}
-@media (orientation:landscape) and (min-height:641px) and (max-width:1499px){body{padding-top:22px}h1{font-size:46px}.s{font-size:32px;margin-bottom:18px}.c b{font-size:33px}.c span{font-size:23px}.c a{min-height:92px;font-size:34px}.g{margin-top:18px}.g p{font-size:25px}.g i{font-size:46px}.n{font-size:24px;margin-top:18px}}
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;min-height:100vh;color:#fff;font-family:Andika,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700;background:#0a1030;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body:before{content:"";position:fixed;left:0;right:0;top:0;bottom:0;z-index:-1;background:linear-gradient(180deg,rgba(8,13,44,.9),rgba(12,20,70,.8) 50%,rgba(8,13,44,.94)),url(../../deco/bg/colo.jpg) 50% 45%/cover}
+.hwr{min-height:100vh;display:flex;flex-direction:column;padding:14px 22px 18px}
+.htp{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{margin:0;display:flex;align-items:center;font-size:clamp(30px,4.3vw,64px);line-height:1.1;font-weight:900;text-shadow:0 4px 18px rgba(0,0,0,.5)}h1 img{width:1.35em;height:1.35em;margin-right:.2em}h1 em{font-style:normal;color:#FFE13A}
+.hmn{flex:1 1 auto;display:flex;align-items:center}
+.hhw{flex:1 1 59%;min-width:0}.hpk{flex:0 0 39%;margin-left:2%;display:flex;flex-direction:column;justify-content:center}
+.hsg{display:flex;padding:5px;border-radius:32px;background:rgba(6,10,36,.72);border:2px solid rgba(255,255,255,.26)}
+button{font-family:inherit;font-weight:900;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hsg button{flex:1 1 0;min-height:48px;padding:0 20px;border:0;border-radius:26px;background:transparent;font-size:clamp(22px,2.2vw,36px);white-space:nowrap}.hsg button.on{background:#FFD54F;color:#241a00}
+.hlv{display:flex;margin:14px -7px}.hlv button{flex:1 1 0;min-width:0;margin:0 7px;padding:12px 8px 12px;border-radius:26px;border:4px solid rgba(255,255,255,.22);background:rgba(20,34,98,.86);text-align:center;opacity:.72}.hlv button.on{opacity:1;border-color:#FFD54F;background:linear-gradient(160deg,#2c56cf,#1b2f86);box-shadow:0 0 0 4px rgba(255,213,79,.25),0 12px 30px rgba(0,0,0,.4)}
+.hlv b{display:flex;align-items:center;justify-content:center;font-size:clamp(25px,2.5vw,42px);line-height:1.2}.hlv b img{width:1.35em;height:1.35em;margin-right:.18em}
+.hlv i{display:block;margin:8px auto 0;width:98%;padding:9px 2px;border-radius:14px;border:5px solid #11151f;background:#fff;color:#142462;font-style:normal;font-size:clamp(21px,1.95vw,34px);line-height:1.2;white-space:nowrap}
+.hgo{display:flex;align-items:center;width:100%;min-height:clamp(86px,15.6vh,176px);margin:0 0 14px;padding:6px 20px;border:0;border-radius:30px;font-size:clamp(32px,3.4vw,58px);text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.32),0 18px 34px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.35)}.hgo:active{transform:translateY(5px)}
+.hgo.g1{background:linear-gradient(160deg,#23a6ff,#0f5ed6)}.hgo.g2{background:linear-gradient(160deg,#ff5fa2,#b21c78)}
+.hgo .im{display:flex;align-items:center;justify-content:center;flex:0 0 37%;margin-right:3%}.hgo .im img{width:clamp(70px,11.4vh,142px);height:clamp(70px,11.4vh,142px)}.hgo.g2 .im img+img{margin-left:-10%}.hgo b{flex:1 1 auto;white-space:nowrap}
+.hgo u{flex:0 0 auto;width:1.55em;height:1.55em;border-radius:50%;background:#FFE13A;position:relative;text-decoration:none;animation:pu 1.8s ease-in-out infinite}.hgo u:after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border:solid transparent;border-width:.36em 0 .36em .58em;border-left-color:#241a00}@keyframes pu{50%{transform:scale(1.09)}}
+.hdm{align-self:center;display:flex;align-items:center;min-height:52px;padding:4px 24px;border-radius:28px;border:3px solid rgba(255,255,255,.4);background:rgba(8,14,46,.6);font-size:clamp(22px,2vw,34px)}.hdm img{width:1.5em;height:1.5em;margin-right:.35em}
+@media (orientation:portrait){.hwr{padding:18px 20px}.htp{margin-bottom:18px}h1{font-size:clamp(34px,5.6vw,60px)}.hmn{flex-direction:column;justify-content:space-evenly}.hhw{flex:0 0 auto;width:100%}.hpk{flex:0 0 auto;width:100%;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;grid-column-gap:16px}.hlv{grid-column:1/3;margin:0 -7px 14px}.hlv button{padding:8px 8px 10px}.hlv b{font-size:34px}.hlv i{font-size:30px;padding:7px 4px;margin-top:5px}.hgo{flex-direction:column;justify-content:center;min-height:172px;padding:8px;margin:0 0 14px;font-size:40px;text-align:center;position:relative}.hgo .im{flex:0 0 auto;margin:0}.hgo .im img{width:100px;height:100px}.hgo b{flex:0 0 auto;margin-top:4px}.hgo u{position:absolute;right:14px;top:14px;width:52px;height:52px;font-size:34px}.hdm{grid-column:1/3;justify-self:center;font-size:30px;min-height:60px}.hsg button{font-size:30px;min-height:54px}}
+@media (orientation:landscape) and (max-height:640px){.hwr{padding:6px 14px 8px}.htp{margin-bottom:6px}h1{font-size:30px}.hsg button{min-height:44px;font-size:22px;padding:0 16px}.hlv{margin:0 -5px 8px}.hlv button{margin:0 5px;padding:5px 6px 7px;border-radius:20px}.hlv b{font-size:24px}.hlv i{margin-top:4px;padding:4px;border-width:4px;font-size:21px}.hgo{min-height:78px;margin-bottom:9px;border-radius:24px;font-size:32px;padding:3px 16px}.hgo .im img{width:64px;height:64px}.hdm{min-height:44px;font-size:21px}}
+@media (min-width:1500px) and (orientation:landscape){.hwr{padding:26px 46px}.hlv{margin:24px -12px}.hlv button{margin:0 12px;padding:20px 10px}.hgo{margin-bottom:24px;padding:8px 34px}.hdm{min-height:70px}}
 </style></head><body>
-<h1>🎤 口說題（試玩）</h1><p class="s">先看故事 ➜ 輪流說英文 ➜ 說對就出招 ➜ 5 題以後 PK！</p>
-<div class="r">
-<div class="c c1"><b>🤖 先看電腦示範</b><span>不用說話，看完整個流程</span><div><a data-q="g=3&two=1&demo=1">三年級</a><a data-q="g=4&two=1&demo=1">四年級</a></div></div>
-<div class="c c2"><b>👥 兩個人 一台</b><span>左邊、右邊輪流說</span><div><a data-q="g=3&two=1">三年級</a><a data-q="g=4&two=1">四年級</a></div></div>
-<div class="c c3"><b>🙋 一個人 一台</b><span>PK 的對手 ＝ 電腦</span><div><a data-q="g=3&one=1">三年級</a><a data-q="g=4&one=1">四年級</a></div></div>
+<div class="hwr">
+  <div class="htp"><h1><img src="../../saypic/mic.webp" alt=""><span>說對英文，<em>就出招！</em></span></h1><div class="hsg" id="g"><button type="button" data-g="3">三年級</button><button type="button" data-g="4">四年級</button></div></div>
+  <div class="hmn">
+    <div class="hhw" id="how"></div>
+    <div class="hpk">
+      <div class="hlv" id="lv"><button type="button" data-lv="b"><b><img src="../../saypic/basic.webp" alt="">基礎</b><i>Where is she?</i></button><button type="button" data-lv="a"><b><img src="../../saypic/hard.webp" alt="">進階</b><i>她 在 哪裡？</i></button></div>
+      <button type="button" class="hgo g1" data-p="one"><span class="im"><img src="../../saypic/one.webp" alt=""></span><b>一個人</b><u></u></button>
+      <button type="button" class="hgo g2" data-p="two"><span class="im"><img src="../../saypic/boy.webp" alt=""><img src="../../saypic/girl.webp" alt=""></span><b>兩個人</b><u></u></button>
+      <button type="button" class="hdm" data-p="demo"><img src="../../saypic/robot.webp" alt="">看電腦玩</button>
+    </div>
+  </div>
 </div>
-<div class="g"><p><i>🎤</i>沒有按提示就說對 ＝ <em>分數 ✖ 2</em></p><p><i>💡</i>按了提示 ＝ <em>不加倍</em></p><p><i>⏳</i>10 秒沒說 ＝ <em>0 分</em></p><p><i>📊</i>說完點 <em>分數、建議</em></p></div>
-<p class="n">🎤 錄音之前，iPad 跳出視窗，請務必點<b style="color:#5DF29A">〔允許〕</b>，才能錄音。不用登入，不記成績。</p>
+<script src="../../score/sayhow.js"></script>
 <script>
-/* 每一次進去，5 題以後的 PK 換一種。2026-12-29 老師訊息 146：滑動的玩法，學生會不小心滑出網頁，比較喜歡「點一下」的 3D 對戰 ➜ 先用「點一下」的 6 種（6 種都從說 5 題走到 PK 結束，量過）*/
-(function () { var M = ['hoop', 'fish', 'kick', 'hockey', 'race', 'tower'], n = 0; try { n = +localStorage.getItem('sayn') || 0; } catch (e) {} var A = document.querySelectorAll('[data-q]');
-  for (var i = 0; i < A.length; i++) { A[i].href = '../../vs/say.html?try=' + M[(n + (i >> 1)) % M.length] + '&tp=say&' + A[i].getAttribute('data-q'); A[i].onclick = function () { try { localStorage.setItem('sayn', (n + 1) % M.length); } catch (e) {} }; } })();
+(function () {
+  /* 每一次進去，5 題以後的 PK 換一種（點一下的 6 種）。網址可以先選好：?g=3｜4、&lv=b｜a */
+  var M = ['hoop', 'fish', 'kick', 'hockey', 'race', 'tower'], n = 0, Q = location.search, g = /[?&]g=3/.test(Q) ? 3 : 4, lv = /[?&]lv=a/.test(Q) ? 'a' : 'b', H = null, how = document.getElementById('how');
+  try { n = +localStorage.getItem('sayn') || 0; } catch (e) {}
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function url(p) { return '../../vs/say.html?try=' + M[n % M.length] + '&tp=' + (lv === 'b' && g === 4 ? 'sayb' : 'say') + (lv === 'b' ? '&lv=b' : '') + '&g=' + g + (p === 'one' ? '&one=1' : '&two=1') + (p === 'demo' ? '&demo=1' : '') + '&h=1'; }
+  function room() { var land = innerWidth > innerHeight, top = document.querySelector('.htp').offsetHeight; return land ? innerHeight - top - (innerHeight < 640 ? 24 : innerWidth >= 1500 ? 84 : 54) : innerHeight * .43; }
+  function show() { all('#g button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-g') === g); }); all('#lv button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lv') === lv); }); if (!H || H.md !== lv) { if (H) H.stop(); H = SAYHOW.mount(how, { md: lv, base: '../../', h: room }); window.HOW = H; } }
+  all('#g button').forEach(function (b) { b.onclick = function () { g = +b.getAttribute('data-g'); show(); }; }); all('#lv button').forEach(function (b) { b.onclick = function () { lv = b.getAttribute('data-lv'); show(); }; });
+  all('[data-p]').forEach(function (b) { b.onclick = function () { var u = url(b.getAttribute('data-p')); try { localStorage.setItem('sayn', (n + 1) % M.length); } catch (e) {} location.href = u; }; });
+  window.HOMEURL = url; show();
+})();
 </script></body></html>
