@@ -190,6 +190,7 @@
   function send() {
     var g = game(), a = R.a, r = { t: Date.now(), s: a.s || 0, y: a.y || [], h: a.h || [], z: a.z || [], d: Math.round((Date.now() - a.t0) / 1000) }; if (R.g) r.g = R.g; if (R.cls) r.c = R.cls;
     ['y', 'h', 'z'].forEach(function (k) { if (a[k + 'n']) r[k + 'n'] = a[k + 'n']; }); var x = (a.x || '').replace(/\s+/g, ' ').trim(); if (x) r.x = x.slice(0, 160);
+    try { var pf = JSON.parse(sessionStorage.a3pf || '[]'); if (pf.length) { r.p = [0, 1, 2].map(function (i) { return i === 1 ? Math.max.apply(null, pf.map(function (x) { return x[1]; })) : Math.round(pf.reduce(function (a, x) { return a + x[i]; }, 0) / pf.length); }).concat(pf.length); } } catch (e) {} /* p ＝ 平板跑得順不順：平均一秒畫幾張、最慢一張幾毫秒、算一張幾毫秒、玩了幾場 */
     R.out.push([g.k, r]); if (R.db && window.fetch) { try { fetch(R.db + '/rooms/9000/fbq/' + g.k + '.json', { method: 'POST', body: JSON.stringify(r) }).catch(function () {}); } catch (e) {} }
     R.pi = ORD.length; top(); body('<div class="fbzc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M29 52 44 67 73 35"/></svg><div>謝謝你！</div></div>'); foot(''); var my = R;
     setTimeout(function () { if (R !== my) return; R.dn[g.k + '|' + R.wi] = 1; if (R.wi + 1 < R.who.length) { R.wi++; who(); } else if (R.list.length > 1) { R.wi = 0; games(); } else shut(1); }, window.__FBFAST ? 250 : 1700);
