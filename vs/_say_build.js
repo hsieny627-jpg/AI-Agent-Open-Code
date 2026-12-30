@@ -57,8 +57,8 @@ for (const g of [3, 4]) {
 
 /* ── vs/say.html ── */
 /* 口說 5 題：開始以前的計分說明、〔再 PK 一場〕（class、id 一律 s5 開頭）*/
-const S5CSS = '.s5how{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}.s5how>div{min-width:150px;margin:6px;padding:12px 18px;border-radius:22px;background:#16224F;border:3px solid #5B79FF;color:#fff}.s5how b{display:block;font-size:44px;line-height:1.1}.s5how span{display:block;font-size:26px;font-weight:800;line-height:1.3}.s5how i{display:block;font-style:normal;font-size:34px;font-weight:900;color:#FFE13A;line-height:1.2}.s5how .g{border-color:#43D18A;background:#0F3B2A}.s5how .y{border-color:#FFD54F;background:#4A3A08}.s5how u{text-decoration:none;font-size:34px;font-weight:900;color:#fff;margin:0 2px}.s5p{margin:4px 0;font-size:27px;font-weight:700;line-height:1.45}' +
-  '@media (max-height:640px){.s5how>div{min-width:120px;padding:6px 14px;margin:4px}.s5how b{font-size:30px}.s5how span{font-size:22px}.s5how i{font-size:26px}.s5p{font-size:22px;line-height:1.35}}' +
+const S5CSS = '.s5p{margin:4px 0;font-size:27px;font-weight:700;line-height:1.45}' +
+  '@media (max-height:640px){.s5p{font-size:22px;line-height:1.35}}' +
   /* ⏱ 倒數移到上面那一條（在最下面會蓋住〔下一題〕〔回我的成績〕）*/
   'body.s5.sayq.playing #vsplit{top:calc(clamp(54px,8vh,74px) + clamp(30px,4.4vh,42px))}body.s5.sayq #vbeam b,body.s5.sayq #vbeam canvas{visibility:hidden}body.s5.sayq #xlvT{top:calc(clamp(54px,8vh,74px) + 1px)!important;bottom:auto!important;height:calc(clamp(30px,4.4vh,42px) - 3px);box-sizing:border-box;padding:0 16px!important;border-width:2px;font-size:clamp(20px,2.9vh,28px)!important;gap:8px!important;box-shadow:none}body.s5.sayq #xlvT small{font-size:.64em}' +
   'body.s5p .syh.syxe{padding-bottom:84px}body.s5one #s5pk{display:none}#s5pk{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;min-height:60px;padding:6px 26px;border-radius:32px;border:4px solid #FFD54F;background:#B45309;color:#fff;font-size:28px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45)}';
