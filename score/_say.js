@@ -98,8 +98,8 @@ function SAYSRC() {
     REC.ref(q.au, function (r) { R = r; }); (q.fo || []).forEach(function (u) { REC.ref(u, function (r) { if (r) F.push(r); }); });
     function clean() { clearInterval(iv); T.forEach(clearTimeout); T = []; if (stopP) stopP(); stopP = null; if (iniS) iniS(); iniS = null; }
     function end(r) { if (ended) return; clean(); ended = 1; r.hint = hint; r.nf = +NF.toFixed(4); r.th = +TH.toFixed(4); r.en = q.en; r.tries = tries; if (hint && r.sc) r.sc = Math.round(r.sc / 2); r.wt = WT; pts(r); LOG.push(r); show(h, cls, o.who, q, r); o.done(r);
-      /* 老師 12/29：答對、答錯都一樣，馬上把正確的說法唸兩次（字跟著放大發光），唸完才換人 */
-      var alive = function () { return my !== TK || o.dead && o.dead(); }; setTimeout(function () { if (alive()) return; h.classList.add('talk'); stopP = pl({ bar: $(h, '.sypb'), list: [0, 1].map(function () { return { el: $(h, '.syws'), q: q, au: q.au }; }), gap: 600, dead: alive, cb: function () { h.classList.remove('talk'); if (o.after) { var f = o.after; o.after = null; f(); } } }); }, ms(1500)); }
+      /* 老師 12/29：答對、答錯都一樣，馬上把正確的說法唸兩次（字跟著放大發光），唸完才換人；沒有說對的 ＝ 唸三次（老師 12/17：錯的題目每一題至少聽 3 次）*/
+      var alive = function () { return my !== TK || o.dead && o.dead(); }; setTimeout(function () { if (alive()) return; h.classList.add('talk'); stopP = pl({ bar: $(h, '.sypb'), list: (r.kind === 'ok' ? [0, 1] : [0, 1, 2]).map(function () { return { el: $(h, '.syws'), q: q, au: q.au }; }), gap: 600, dead: alive, cb: function () { h.classList.remove('talk'); if (o.after) { var f = o.after; o.after = null; f(); } } }); }, ms(1500)); }
     /* 另一邊：還沒說的人 ＝ 整片蓋起來「請安靜」；說完的人 ＝ 安靜看自己的分析 */
     function hush(t) { var m = o.m; if (!m) return; if (m.classList.contains('res')) { m.classList.add('lo'); var s = $(m, '.syst'); if (s) s.innerHTML = '🤫 安靜看你的分析'; fit(m); return; } cov(m, '<i>🤫</i><b>請安靜</b><span>' + esc(o.who) + t + '</span>' + (o.next ? '<small>等一下換你</small>' : '')); }
     var who = '<div class="sywho"><b>' + esc(o.who) + '</b><span></span></div>', stat = function (t) { var e = $(h, '.sywho span'); if (e) e.innerHTML = t + '<i></i><i></i><i></i>'; };

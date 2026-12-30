@@ -1,5 +1,6 @@
 /* live/_verify_say5h.js — 大螢幕選「🎤 四年級 期末句型 口說 5 題」（老師 2026-12-30 訊息 162～165）：找得到、說明清楚、開始以後的設定、排行榜（說完 5 題才排名次）、全班錯題分析、7 種輪流換上新賽車
- *   假雲端、假伺服器，不連外面。[VP=1920x1080] node live/_verify_say5h.js（要先 node live/_build.js） */
+ *   假雲端、假伺服器，不連外面。[VP=1920x1080] node live/_verify_say5h.js（要先 node live/_build.js） 
+ * 🔒 這裡的號碼、分數、聲音都是測試用的假資料，不是真的學生。 */
 const { chromium } = require('playwright'), { make } = require('../score/_gas_stub.js'), PW = 'pw', URL0 = 'https://script.test/exec', E = []; let n = 0; const ck = (c, m) => { n++; if (!c) E.push(m); };
 const DB = {}, seg = p => p.replace(/^\/+|\.json$/g, '').split('/').filter(Boolean);
 const dget = p => { let o = DB; for (const k of seg(p)) { if (o == null || typeof o !== 'object') return null; o = o[k]; } return o === undefined ? null : o; };

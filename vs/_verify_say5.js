@@ -1,7 +1,8 @@
 /* vs/_verify_say5.js — 量測 🎤 口說 5 題（正式的現場任務，列入成績；老師 2026-12-30 訊息 162～165）。只印失敗和一行總結；不連任何外面的網站、不寫真的雲端
  *   PART=calc  每一種結果 ➜ 分數、送出的成績，用真的 score/_calc.js 算一次（一題 20 分、✖ 2、5 題 100 分、只說 3 題）；雲端存的分析還原以後一樣
  *   PART=fit   成績頁、開始以前的計分說明 ✕ 十一種螢幕：放得下、字夠大
- *   PART=flow VP=寬x高 [ONE=1] [M=me_drive] PLAN=gshwzxq…  從現場任務登入一直走到成績頁（電腦示範的聲音）；[RELOAD=2] 說完第幾題重新整理；[END=up｜off] 說到一半時間到／老師結束；[SWAP=1] 老師換別的主題 */
+ *   PART=flow VP=寬x高 [ONE=1] [M=me_drive] PLAN=gshwzxq…  從現場任務登入一直走到成績頁（電腦示範的聲音）；[RELOAD=2] 說完第幾題重新整理；[END=up｜off] 說到一半時間到／老師結束；[SWAP=1] 老師換別的主題 
+ * 🔒 這裡的號碼、分數、聲音都是測試用的假資料，不是真的學生。 */
 const { chromium } = require('/opt/node22/lib/node_modules/playwright'), fs = require('fs'), path = require('path'), { serve } = require('../tools/serve.js'), SC = require('../score/_calc.js');
 const E = process.env, PART = E.PART || 'calc', VP = (E.VP || '1024x690').split('x').map(Number), ONE = !!E.ONE, PLAN = E.PLAN || 'gshwgsgggs', M = E.M || ''; let N = 0, BAD = 0; const F = {}, ok = (c, m, x) => { N++; if (!c) { BAD++; (F[m] = F[m] || []).push(x === undefined ? '' : String(x).slice(0, 200)); } return !!c; };
 const VPS = [[1180, 820], [1180, 745], [1024, 690], [1024, 768], [820, 1106], [820, 1180], [768, 954], [768, 1024], [810, 1080], [1080, 466], [1920, 1080]];
@@ -54,6 +55,7 @@ const PARTS = {
       (await inside(p).catch(() => [])).forEach(x => { if (!seen[x]) { seen[x] = 1; } else if (seen[x]++ === 2) ok(0, '畫面超出', x); }); await p.waitForTimeout(160); }
     if (done === 2) { console.log('  ' + at + ' ' + Math.round((Date.now() - t0) / 1000) + ' 秒'); await p.context().close(); return; } if (!ok(done, '沒有走到成績頁', JSON.stringify(await st()))) { if (E.SHOT) await p.screenshot({ path: E.SHOT + '_stuck.jpg', type: 'jpeg', quality: 80 }); await p.context().close(); return; }
     await p.waitForTimeout(500); (await inside(p)).forEach(x => ok(0, '成績頁超出', x)); if (E.SHOT) await p.screenshot({ path: E.SHOT + '_9end.jpg', type: 'jpeg', quality: 80 });
+    if (E.SLOW) await p.waitForTimeout(1600);   /* 真的速度：總分的數字 1.2 秒才數完 */
     const R = await p.evaluate(() => ({ rec: window.__VSREC, db: window.__DB, x: window.__XSENT, side: VS.st().side.map(s => s && { id: s.id, an: s.an, Q: s.Q, n: s.n, na: s.na.length, a3: s.a3 }), tot: [...document.querySelectorAll('.syxt')].map(e => +e.textContent), rows: [...document.querySelectorAll('.syxr')].length, msg: document.getElementById('vmsg').hidden ? '' : document.getElementById('vmsg').textContent }));
     R.side.forEach((s, k) => { if (!s) return; const T = R.db['rooms/9410/say5/' + s.id + '/' + (R.db['rooms/9410/say5/' + s.id + '/x'] || Object.keys(R.db).filter(x => x.indexOf('rooms/9410/say5/' + s.id + '/') === 0).map(x => x.split('/').pop())[0])], rec = R.rec.filter(r => r.id === s.id)[0], pr = R.db['rooms/0410/crp/' + s.id], P = s.an.filter(a => a.k !== 'na').reduce((a, c) => a + c.p, 0), n = s.an.filter(a => a.k !== 'na').length, tot = n ? Math.round(P / n * 5) : 0;
       if (!E.END) { ok(s.an.length === 5, '沒有說完 5 題', s.id + ' ' + s.an.length); ok(s.na === 0, '還有要補說的'); ok([...new Set(s.an.map(a => a.f))].length === 5, '5 題不是 5 種題型', s.an.map(a => a.f).join()); } ok([...new Set(s.an.map(a => a.i))].length === s.an.length, '出了一樣的題目');
