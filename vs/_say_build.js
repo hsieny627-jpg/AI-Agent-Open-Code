@@ -12,15 +12,24 @@ for (const g of [3, 4]) {
   const join = t => t.map(x => x[0]).join(' ').replace(/ ([’'.,?!])/g, '$1');
   se.qs.forEach(q => q && (q.gl || []).forEach(l => { const en = join(l.t); if (!LN[en]) LN[en] = l.t.map(x => [x[0], x[1]]); if (q.gl.length === 1 && q.az && !AZ[en]) AZ[en] = q.az; }));
   const src = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), i0 = src.indexOf('var FX = '), FX = eval('(' + src.slice(i0 + 9, src.indexOf(', FN = {', i0)).replace(/\/\*FALLX\*\//, '') + ')'); FX[g].forEach(x => { const en = x[0].join(' '); if (!AZ[en]) AZ[en] = x[2]; });
-  const au = en => { const k = akey(en), a = A[k] || A['m:' + k]; if (!a) { ERR.push(g + ' 年級沒有錄音：' + en); return ''; } const f = '../' + dir + '/audio/' + (Array.isArray(a) ? a[0] : a); if (!fs.existsSync(path.join(__dirname, f))) ERR.push('沒有這個檔：' + f); return f; };
+  /* 期末句型網站沒有錄音的句子（12/31 做的 11 句）＝ vs/sayau/；三年級 I’m／You’re／No, I’m not. I’m … 的逐字中文、整句中文 ＝ 用 He’s … 那一句的形容詞拼出來 */
+  const XA = JSON.parse(fs.readFileSync(path.join(__dirname, 'sayau/list.json'), 'utf8')), ADJ3 = ['tall', 'short', 'strong', 'thin', 'tired', 'angry', 'happy', 'sad'];
+  if (g === 3) ADJ3.forEach(a => { const h = LN['He’s ' + a + '.'], z = AZ['He’s ' + a + '.'], no = LN['No, I’m not.'], nz = AZ['No, I’m not.']; if (!h || !z || !no || !nz) { ERR.push('三年級缺 He’s ' + a + '. 或 No, I’m not.'); return; }
+    const w = h[h.length - 1], put = (en, t, m) => { if (!LN[en]) LN[en] = t; if (!AZ[en]) AZ[en] = m; }, me = z.replace(/^他/, '我');
+    put('I’m ' + a + '.', [['I', '我'], ['’m', '是'], w], me); put('You’re ' + a + '.', [['You', '你'], ['’re', '是'], w], z.replace(/^他/, '你')); put('No, I’m not. I’m ' + a + '.', no.concat(LN['I’m ' + a + '.']), nz + ' ' + me); });
+  const au = en => { const k = akey(en), a = A[k] || A['m:' + k]; if (!a && XA[k]) { if (!fs.existsSync(path.join(__dirname, 'sayau', XA[k][0]))) ERR.push('沒有這個檔：sayau/' + XA[k][0]); return 'sayau/' + XA[k][0]; } if (!a) { ERR.push(g + ' 年級沒有錄音：' + en); return ''; } const f = '../' + dir + '/audio/' + (Array.isArray(a) ? a[0] : a); if (!fs.existsSync(path.join(__dirname, f))) ERR.push('沒有這個檔：' + f); return f; };
   const gl = en => { if (!LN[en]) { ERR.push(g + ' 年級沒有逐字中文：' + en); return [[en, '']]; } return LN[en]; }, az = en => { if (!AZ[en]) { ERR.push(g + ' 年級沒有整句中文：' + en); return ''; } return AZ[en]; };
-  const has = en => !!(LN[en] && (A[akey(en)] || A['m:' + akey(en)]) && AZ[en]);
+  const has = en => !!(LN[en] && (A[akey(en)] || A['m:' + akey(en)] || XA[akey(en)]) && AZ[en]);
   const svg = k => { if (!ART[g].SCENE[k]) ERR.push('沒有圖：' + k); return '<svg class="scv" viewBox="0 0 200 130">' + ART[g].SCENE[k] + '</svg>'; };
   const Q = [], say = (f, en) => { if (!has(en)) return; Q.push({ f, en, ty: 'zh' }); }, pic = (f, k, ask, qen, en, two) => { if (!has(en)) return; Q.push({ f, en, ty: 'pic', k, ask, qen, two }); };
   if (g === 3) {
     const ADJ = ['tall', 'short', 'strong', 'thin', 'tired', 'angry', 'happy', 'sad'], NO = { tall: 'short', short: 'tall', strong: 'thin', thin: 'strong', tired: 'happy', angry: 'happy', happy: 'sad', sad: 'happy' };
     ADJ.forEach(a => ['He is', 'She is', 'I am', 'You are'].forEach(p => say('s1', p + ' ' + a + '.'))); ADJ.forEach(a => say('s2', 'Are you ' + a + '?'));
     ADJ.forEach((a, n) => { const G = n % 2 ? 'G' : 'B', H = n % 2 ? 'B' : 'G'; pic('s3', a + G, '圖是你。聽問題，用英文回答', 'Are you ' + a + '?', 'Yes, I am.', 1); pic('s3', NO[a] + H, '圖是你。聽問題，用英文回答', 'Are you ' + a + '?', 'No, I’m not.', 1); });
+    /* 三年級 期末句型 口說 5 題用的（老師 2026-12-31 訊息 175、177；🔒 只可以接在後面） */
+    const Q6 = { tall: 'short', short: 'tall', strong: 'thin', thin: 'strong', tired: 'happy', angry: 'happy', happy: 'sad', sad: 'happy' };
+    ADJ.forEach(a => ['He’s', 'She’s'].forEach(p => say('s4', p + ' ' + a + '.'))); ADJ.forEach(a => ['I’m', 'You’re'].forEach(p => say('s5', p + ' ' + a + '.')));
+    ADJ.forEach((a, n) => pic('s6', a + (n % 2 ? 'G' : 'B'), '圖是你。聽問題，用英文回答', 'Are you ' + Q6[a] + '?', 'No, I’m not. I’m ' + a + '.'));
   } else {
     const RM = { bath: 'bathroom', kit: 'kitchen', bed: 'bedroom', din: 'dining room', liv: 'living room' }, PET = ['cat', 'dog', 'bird', 'fish', 'rabbit', 'turtle'], R = Object.keys(RM);
     R.forEach(r => ['He is', 'She is', 'I am', 'You are'].forEach(p => say('s1', p + ' in the ' + RM[r] + '.'))); ['Where is he?', 'Where is she?', 'Where are you?', 'Where is your mom?', 'Where is your dad?'].forEach(s => say('s2', s)); PET.forEach(p => say('s3', 'Do you have a ' + p + '?')); PET.forEach(p => say('s4', 'I have a ' + p + '.'));
@@ -28,7 +37,7 @@ for (const g of [3, 4]) {
     PET.forEach((p, n) => { const o = PET[(n + 1 + n % 3) % 6]; pic('s6', 'pt_' + p, '圖是你養的寵物。聽問題，用英文回答', 'Do you have a ' + p + '?', 'Yes, I do.', 1); pic('s6', 'pt_' + o, '圖是你養的寵物。聽問題，用英文回答', 'Do you have a ' + p + '?', 'No, I don’t.', 1); });
   }
   /* 對照句：電腦用來分辨「說的是不是這一句」➜ 選字不一樣的 8 句 */
-  const ALL = [...new Set(Q.map(q => q.en))], ws = s => s.toLowerCase().replace(/[.,?!]/g, '').replace(/[’]/g, "'").split(' '), foil = (en, n) => { const W = ws(en), sc = s => ws(s).filter(w => W.indexOf(w) >= 0).length / Math.max(W.length, ws(s).length); return ALL.filter(s => s !== en && sc(s) < .55).map((s, i) => [(i * 7 + n * 3) % 31, s]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]); };
+  const NEW3 = f => g === 3 && /^s[456]$/.test(f), ALL = [...new Set(Q.map(q => q.en))], ALL0 = [...new Set(Q.filter(q => !NEW3(q.f)).map(q => q.en))], ws = s => s.toLowerCase().replace(/[.,?!]/g, '').replace(/[’]/g, "'").split(' '), foil = (en, n, L) => { const W = ws(en), sc = s => ws(s).filter(w => W.indexOf(w) >= 0).length / Math.max(W.length, ws(s).length); return L.filter(s => s !== en && sc(s) < .55).map((s, i) => [(i * 7 + n * 3) % 31, s]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]); };
   /* 🎬 情境動畫：每一題配一個小故事（一問一答，或兩句話）。t ＝ 等一下要說的是第幾句（0｜1）。沒有逐字中文、整句中文、錄音 ＝ build 失敗 */
   const ZH = { 'Where’s he?': '他 在 哪裡？', 'Where’s she?': '她 在 哪裡？', 'Where’s your mom?': '你的 媽媽 在 哪裡？', 'Where’s your dad?': '你的 爸爸 在 哪裡？' }, iaz = en => AZ[en] || ZH[en] || (ERR.push(g + ' 年級情境沒有整句中文：' + en), ''), one = (en, ic) => ({ ic, en, gl: gl(en), au: au(en), az: iaz(en) });
   const story = (q, i) => { const A = '🧒', B = '👧', mk = (a, b, t, k, sm) => ({ t, pic: svg(k), a: one(a, A), b: one(b, sm ? A : B) }), e = q.en; let m;
@@ -38,22 +47,25 @@ for (const g of [3, 4]) {
       if ((m = /^Where (is|are) (.*)\?$/.exec(e))) { const w = { he: ['He is', 'B'], she: ['She is', 'G'], you: ['I am', 'I'], 'your mom': ['She is', 'mom'], 'your dad': ['He is', 'dad'] }[m[2]]; return mk(e, w[0] + ' in the ' + rm + '.', 0, 'r_' + RK[rm] + '_' + w[1]); }
       if ((m = /^Do you have a (.*)\?$/.exec(e))) return mk(e, 'Yes, I do.', 0, 'pt_' + m[1]);
       if ((m = /^I have a (.*)\.$/.exec(e))) return mk('Do you have a ' + m[1] + '?', e, 1, 'pt_' + m[1]); }
-    else { const NO = { tall: 'short', short: 'tall', strong: 'thin', thin: 'strong', tired: 'happy', angry: 'happy', happy: 'sad', sad: 'happy' }, OT = { 'He is': 'She is', 'She is': 'He is', 'I am': 'You are', 'You are': 'I am' }, SX = { 'He is': 'B', 'She is': 'G', 'I am': 'G', 'You are': 'B' };
-      if ((m = /^(He is|She is|I am|You are) (.*)\.$/.exec(e))) { const sb = OT[m[1]], ad = [NO[m[2]]].concat(Object.keys(NO)).find(x => x !== m[2] && has(sb + ' ' + x + '.')); return mk(sb + ' ' + ad + '.', e, 1, m[2] + SX[m[1]], 1); }
+    else { const NO = { tall: 'short', short: 'tall', strong: 'thin', thin: 'strong', tired: 'happy', angry: 'happy', happy: 'sad', sad: 'happy' }, OT = { 'He is': 'She is', 'She is': 'He is', 'I am': 'You are', 'You are': 'I am', 'He’s': 'She’s', 'She’s': 'He’s', 'I’m': 'You’re', 'You’re': 'I’m' }, SX = { 'He is': 'B', 'She is': 'G', 'I am': 'G', 'You are': 'B', 'He’s': 'B', 'She’s': 'G', 'I’m': 'G', 'You’re': 'B' };
+      if ((m = /^(He is|She is|I am|You are|He’s|She’s|I’m|You’re) (.*)\.$/.exec(e))) { const sb = OT[m[1]], ad = [NO[m[2]]].concat(Object.keys(NO)).find(x => x !== m[2] && has(sb + ' ' + x + '.')); return mk(sb + ' ' + ad + '.', e, 1, m[2] + SX[m[1]], 1); }
       if ((m = /^Are you (.*)\?$/.exec(e))) return mk(e, 'Yes, I am.', 0, m[1] + (i % 2 ? 'G' : 'B')); }
     ERR.push('沒有情境：' + e); };
   const qs = Q.map((q, i) => { const p = q.ty === 'pic', yes = { 3: ['Yes, I am.', 'No, I’m not.'], 4: ['Yes, I do.', 'No, I don’t.'] }[g], Z = az(q.en), o = q.two ? [q.en].concat(yes.filter(x => x !== q.en)) : [q.en], L = en => ({ au: [au(en)], t: gl(en) });
     return { i, f: q.f, t: (p ? q.k + '｜' + q.qen : '看中文說英文｜' + Z.replace(/ /g, '')), o, ot: o, h: o.map(() => ''), gl: p ? [L(q.qen), L(q.en)] : [L(q.en)], az: Z, ae: q.en,
-      spk: { ty: q.ty, az: Z.replace(/ /g, ''), zh: Z, gl: gl(q.en), au: au(q.en), fo: foil(q.en, i).map(au), pic: p ? svg(q.k) : undefined, qau: p ? au(q.qen) : undefined, qen: p ? q.qen : undefined, ask: p ? q.ask : undefined, it: story(q, i) } }; });
+      spk: { ty: q.ty, az: Z.replace(/ /g, ''), zh: Z, gl: gl(q.en), au: au(q.en), fo: foil(q.en, i, NEW3(q.f) ? ALL : ALL0).map(au), pic: p ? svg(q.k) : undefined, qau: p ? au(q.qen) : undefined, qen: p ? q.qen : undefined, ask: p ? q.ask : undefined, it: story(q, i) } }; });
   const seq = g === 3 ? ['s1', 's3', 's1', 's2', 's3', 's1', 's2', 's3', 's1', 's3'] : ['s1', 's5', 's3', 's6', 's2', 's5', 's1', 's4', 's6', 's5'];
   TOP[g] = { k: 'say', g, nm: '🎤 ' + (g === 3 ? '三' : '四') + '年級 口說', css: ART[g].CSS || '', qs, seq, sqp: 0, ls: 0 };
-  fs.writeFileSync(path.join(__dirname, 't', g + '_say.js'), 'VST(' + JSON.stringify(TOP[g]) + ');');
+  /* 口說試用頁（3_say.js）只有 s1～s3；三年級 s4～s6 只給正式的〔基礎〕（3_sayb.js）用 */
+  fs.writeFileSync(path.join(__dirname, 't', g + '_say.js'), 'VST(' + JSON.stringify(Object.assign({}, TOP[g], { qs: qs.filter(q => !NEW3(q.f)) })) + ');');
   const n = {}; qs.forEach(q => { n[q.f] = (n[q.f] || 0) + 1; }); console.log('🎤 ' + g + ' 年級 口說 ' + qs.length + ' 題', JSON.stringify(n)); }
 
 /* 🎤 口說 5 題（獨立主題 say5，正式的現場任務；老師 2026-12-30 訊息 162～165）➜ vs/t/4_say5.js */
 { const S5 = require('./_say5.js'), T5 = S5.topic(TOP[4]); if (T5.qs.length !== S5.N) ERR.push('口說 5 題的題數變了：' + T5.qs.length + '（_say5.js 的 N ＝ ' + S5.N + '；第幾題只可以接在後面）'); /* 平板上還開著 12/30 以前的 index.html（那時候還不認得口說主題）➜ 題目檔自己把網頁換到 say.html；新的 index.html 會自己換，不會走到這裡 */
   const G5 = "if(typeof location!=='undefined'&&/\\/vs\\/(index\\.html)?$/.test(location.pathname)&&/[?&]live=/.test(location.search))location.replace('say.html'+location.search);else ";
-  fs.writeFileSync(path.join(__dirname, 't', '4_say5.js'), G5 + 'VST(' + JSON.stringify(T5) + ');'); fs.writeFileSync(path.join(__dirname, 't', S5.KB.replace(/^/, '4_') + '.js'), G5 + 'VST(' + JSON.stringify(S5.basic(T5)) + ');'); console.log('🎤 口說 5 題 ' + T5.qs.length + ' 題（〔基礎〕一樣多）'); }
+  fs.writeFileSync(path.join(__dirname, 't', '4_say5.js'), G5 + 'VST(' + JSON.stringify(T5) + ');'); fs.writeFileSync(path.join(__dirname, 't', S5.KB.replace(/^/, '4_') + '.js'), G5 + 'VST(' + JSON.stringify(S5.basic(T5)) + ');'); console.log('🎤 口說 5 題 ' + T5.qs.length + ' 題（〔基礎〕一樣多）');
+  /* 三年級 期末句型 口說〔基礎〕5 題（老師 2026-12-31 訊息 175、176、177）➜ vs/t/3_sayb.js */
+  const T3 = S5.topic(TOP[3]); if (T3.qs.length !== S5.N3) ERR.push('三年級口說的題數變了：' + T3.qs.length + '（_say5.js 的 N3 ＝ ' + S5.N3 + '；第幾題只可以接在後面）'); fs.writeFileSync(path.join(__dirname, 't', '3_' + S5.KB + '.js'), G5 + 'VST(' + JSON.stringify(S5.basic(T3)) + ');'); console.log('🎤 三年級 口說〔基礎〕' + T3.qs.length + ' 題'); }
 
 /* ── vs/say.html ── */
 /* 口說 5 題：開始以前的計分說明、〔再 PK 一場〕（class、id 一律 s5 開頭）*/
