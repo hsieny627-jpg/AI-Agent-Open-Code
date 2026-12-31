@@ -14,16 +14,19 @@ const SLOT = [
 ];
 /* 三年級（老師 2026-12-31 訊息 177「三年級口說的 5 題，可以用這 5 種句型」）*/
 const SLOT3 = [
-  ['q1', '回答：你是嗎？', 'Yes, I am.／No, I’m not.', 's3', () => true],
-  ['q2', '問：你是嗎？', 'Are you ___?', 's2', () => true],
+  ['q1', '回答：是、不是', 'Yes, I am.／No, I’m not.', 's3', () => true],
+  ['q2', '問：你…嗎？', 'Are you ___?', 's2', () => true],
   ['q3', '說他／她', 'He’s／She’s ___.', 's4', () => true],
   ['q4', '說我／你', 'I’m／You’re ___.', 's5', () => true],
-  ['q5', '回答：我不是，我是', 'No, I’m not. I’m ___.', 's6', () => true]
+  ['q5', '回答：不是，我…', 'No, I’m not. I’m ___.', 's6', () => true]
 ];
+/* 這一題換的是哪一個單字：每一回合都要換單字（老師 2026-12-31 訊息 175 第 4 點：「每一回合題目的 問答句型 和 所有句型 必須更換單字」）➜ _sayvs.js s5New() 用它避開用過的 */
+const WD = [/\b(tall|short|strong|thin|tired|angry|happy|sad|cat|dog|bird|fish|rabbit|turtle|bathroom|kitchen|bedroom|dining room|living room)\b/g, /\b(mom|dad|he|she|you)\b/g];
+const wordOf = q => { for (const re of WD) for (const x of [q.ae, q.spk.qen || '']) { const m = x.toLowerCase().match(re); if (m) return m[m.length - 1]; } throw new Error('口說 5 題：不認得這一題換的是哪一個單字：' + q.ae); };
 /* 口說試用頁的題目（TOP[3]、TOP[4]）➜ 這一個主題 */
 function topic(src) {
   const g = src.g === 3 ? 3 : 4, SL = g === 3 ? SLOT3 : SLOT;
-  const qs = []; SL.forEach(([f, , , from, ok], n) => { const L = src.qs.filter(q => q.f === from && ok(q)); if (L.length < 4) throw new Error('口說 5 題：第 ' + (n + 1) + ' 題不到 4 種'); L.forEach(q => qs.push(Object.assign({}, q, { i: qs.length, f }))); });
+  const qs = []; SL.forEach(([f, , , from, ok], n) => { const L = src.qs.filter(q => q.f === from && ok(q)); if (L.length < 4) throw new Error('口說 5 題：第 ' + (n + 1) + ' 題不到 4 種'); L.forEach(q => qs.push(Object.assign({}, q, { i: qs.length, f, wk: wordOf(q) }))); });
   return { k: K, g, nm: g === 3 ? NM3 : NM, css: src.css, qs, seq: SL.map(s => s[0]), sqp: 0, ls: 0, max: 5, s5: SL.map(s => [s[1], s[2]]) };
 }
 /* 〔基礎〕（老師 2026-12-30 訊息 166：「[基礎]題 : 請您直接告訴學生 : 要唸什麼英文句子」）：同樣 5 種問答句、同一份題目（第幾題 i 也一樣），直接給句子，先聽 2 次再說 */

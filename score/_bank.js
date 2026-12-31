@@ -179,7 +179,7 @@ function zOfQ(q, e) { const Q = txt(q.q), m = Q.match(/「([^」]*[\u3400-\u9fff
 function fixZ(BK, extra, more) {   /* 還是沒有的：找別的題組同一句（同年級先）；一句一句找也可以 */
   const D = {}, k0 = e => String(e).replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(), put = (g, e, z) => { e = String(e || ''); if (!isSen(e) || !okZ(String(z || ''), e)) return; [g, 0].forEach(x => { const o = D[x + '|' + k0(e)] = D[x + '|' + k0(e)] || {}; o[z] = (o[z] || 0) + 1; }); };
   const best = o => Object.keys(o).sort((a, b) => o[b] - o[a])[0], get = (g, e) => { const o = D[g + '|' + k0(e)] || D['0|' + k0(e)]; return o ? best(o) : ''; };
-  [BK, extra || {}].forEach(B => Object.keys(B).forEach(k => (B[k].qs || []).forEach(q => put(+k.charAt(1) || 0, q.ae, q.az))));
+  [BK, extra || {}].forEach(B => Object.keys(B).forEach(k => k !== 'g3gm_vs-sayb' && (B[k].qs || []).forEach(q => put(+k.charAt(1) || 0, q.ae, q.az))));   /* 三年級口說（2026-12-31）不參加，別的題目的中文才不會跟著變 */
   const miss = []; Object.keys(BK).forEach(k => { const g = +k.charAt(1) || 0; (BK[k].qs || []).forEach((q, i) => { const e = String(q.ae || ''); if (!isSen(e) || okZ(String(q.az || ''), e) || /_{2,}/.test(e) && HZ.test(q.az || '')) return;
     let z = get(g, e); if (!z) { const S = e.match(/[^.?!]+[.?!]+/g) || [], Z = S.map(s => get(g, s.trim())); if (S.length > 1 && Z.every(Boolean)) z = Z.join(''); }
     if (!z && more) z = more(e);
@@ -328,8 +328,10 @@ put('g4gm_l34-x25', { name: '🏠 四年級 第三、四課｜25 題 闖關', qs
 /* 2026-12-30 第一百五十次（老師訊息 162、164）：🎤 四年級 期末句型 口說 5 題（vs/say.html；第幾題 ＝ vs/t/4_say5.js 的 i，只可以接在後面）。選項：0 ＝ 說對、1 ＝ 說的不是這一句；沒有說 ＝ 時間到 */
 { const S5 = require('../vs/_say5.js'), f5 = path.join(ROOT, 'vs/t/4_say5.js'); if (fs.existsSync(f5)) { let D5 = null; new Function('VST', fs.readFileSync(f5, 'utf8'))(d => { D5 = d; });
   put('g4gm_vs-say5', { name: '⚔️ 左右 對戰｜' + S5.NM, qs: D5.qs.map(q => { const s = q.spk, p = s.ty === 'pic'; return { k: 'g', kn: '⚔️ 左右 對戰｜' + S5.NM, q: p ? '🎤 圖：' + picQ(String(q.t).split('｜')[0]) + '　🔊 ' + s.qen + ' ➜ 用英文回答' : '🎤 看中文，用英文說：' + s.az, o: [s.en || q.ae, '（說的不是這一句）'], h: '', ae: q.ae, ag: s.gl.map(x => [x[0], x[1] || '']), az: s.zh, au: s.au, say: q.ae }; }) });
-  /* 〔基礎〕同一份題目，直接給句子（老師 2026-12-30 訊息 166）*/
-  put('g4gm_vs-sayb', { name: '⚔️ 左右 對戰｜' + S5.NMB, qs: D5.qs.map(q => { const s = q.spk; return { k: 'g', kn: '⚔️ 左右 對戰｜' + S5.NMB, q: '🎤 看著句子，用英文說', o: [q.ae, '（還不太像這一句）'], h: '', ae: q.ae, ag: s.gl.map(x => [x[0], x[1] || '']), az: s.zh, au: s.au, say: q.ae }; }) }); } }
+  }
+  /* 〔基礎〕直接給句子（老師 2026-12-30 訊息 166）；三年級（老師 2026-12-31 訊息 175～177）＝ vs/t/3_sayb.js。第幾題 ＝ 題目檔的 i，只可以接在後面 */
+  [[4, S5.NMB], [3, S5.NMB3]].forEach(([g, nm]) => { const fb = path.join(ROOT, 'vs/t/' + g + '_sayb.js'); if (!fs.existsSync(fb)) return; let D = null; new Function('VST', fs.readFileSync(fb, 'utf8'))(d => { D = d; });
+    put('g' + g + 'gm_vs-sayb', { name: '⚔️ 左右 對戰｜' + nm, qs: D.qs.map(q => { const s = q.spk; return { k: 'g', kn: '⚔️ 左右 對戰｜' + nm, q: '🎤 看著句子，用英文說', o: [q.ae, '（還不太像這一句）'], h: '', ae: q.ae, ag: s.gl.map(x => [x[0], x[1] || '']), az: s.zh, au: s.au, say: q.ae }; }) }); }); }
 /* 2026-12-09 第九十一次：⚡ 等人 小遊戲 的 三年級 第三課 題目（三、四年級 都 玩；第幾題 ＝ g3l3/_bank.json 的 位置）*/
 ['g3', 'g4'].forEach(g => { const f = BANK[g + 'gm_' + g + 'f-f25']; if (f) put(g + 'gm_lm-f', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜🏁 期末 練習', lm: 1, qs: f.qs }); });   /* 第一百四十五次 第 5 步 */
 ['g3', 'g4'].forEach(g => put(g + 'gm_lm-l3', { name: (g === 'g3' ? '三年級' : '四年級') + ' ⚡ 等人小遊戲｜📗 三年級 第三課', lm: 1, qs: require('../g3l3/_bank.json') }));

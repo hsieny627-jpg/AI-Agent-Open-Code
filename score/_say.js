@@ -86,8 +86,8 @@ function SAYSRC() {
   function rows(e) { var y = -99, n = 0; all(e, '.syw').forEach(function (w) { if (w.offsetTop > y + 12) { n++; y = w.offsetTop; } }); return n; }
   function ifit(d) { var F = ['i1', 'i2', 'i3', 'i4'], m = $(d, '.syid'); F.some(function (c, i) { if (!(i < 2 && all(d, '.syws').some(function (e) { return rows(e) > 1; })) && d.scrollHeight <= d.clientHeight + 1 && m.scrollHeight <= m.clientHeight + 1 && m.scrollWidth <= m.clientWidth + 1) return true; d.classList.add(c); return false; }); }
   /* ── 開始以前：秒懂動畫「聽 ➜ 說 ➜ 出招」（score/sayhow.js，跟口說首頁同一套；老師 2026-12-30 訊息 173）── 三步都演過才能按 ── */
-  function guide(cb, md) { if (window.__QTSKIP && !window.__SYGD || !window.SAYHOW) { cb(); return; } var d = document.createElement('div'), H; d.className = 'sygd'; d.innerHTML = '<div class="sygh"></div><button type="button" class="sygo" disabled>我懂了 ▶</button>'; document.body.appendChild(d); var b = $(d, '.sygo');
-    H = SAYHOW.mount($(d, '.sygh'), { md: md === 'b' ? 'b' : 'a', base: '../', h: function () { return innerHeight - b.offsetHeight - (innerHeight < 640 ? 34 : 70); }, seen: function () { b.disabled = false; b.classList.add('ok'); } });
+  function guide(cb, md, g) { if (window.__QTSKIP && !window.__SYGD || !window.SAYHOW) { cb(); return; } var d = document.createElement('div'), H; d.className = 'sygd'; d.innerHTML = '<div class="sygh"></div><button type="button" class="sygo" disabled>我懂了 ▶</button>'; document.body.appendChild(d); var b = $(d, '.sygo');
+    H = SAYHOW.mount($(d, '.sygh'), { g: g, md: md === 'b' ? 'b' : 'a', base: '../', h: function () { return innerHeight - b.offsetHeight - (innerHeight < 640 ? 34 : 70); }, seen: function () { b.disabled = false; b.classList.add('ok'); } });
     b.onclick = function () { unlock(); H.stop(); if (d.parentNode) d.parentNode.removeChild(d); cb(); }; }
 
   /* ── 一個人說一題 ── */

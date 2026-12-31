@@ -1,7 +1,7 @@
 /* score/sayhow.js — 🎤 口說題「聽 ➜ 說 ➜ 出招」秒懂動畫（老師 2026-12-30 訊息 172、173）
  *   老師原話：「口說題目[首頁]說明和文字很複雜，版面看起來很粗糙、簡陋, 學生看不懂首頁文字說明的意思，請改用秒懂圖示和秒懂動畫方式說明」
  *   用在：① 口說題首頁 listen/2026-12-29_SAY/（直接連這個檔）② 遊戲開始以前（score/_say.js 的 guide()，vs/_say_build.js 放進 say.html）
- *   SAYHOW.mount(框, { md:'b'（基礎：先聽、再說）｜'a'（進階：看中文、說英文）, base:'../', h: 函式 ➜ 最高可以多高, loop: 函式(演完第幾次), seen: 函式 ➜ 三步都演過了 }) ➜ { stop, seek, md }
+ *   SAYHOW.mount(框, { g:3｜4（示範的句子用那個年級學過的）, md:'b'（基礎：先聽、再說）｜'a'（進階：看中文、說英文）, base:'../', h: 函式 ➜ 最高可以多高, loop: 函式(演完第幾次), seen: 函式 ➜ 三步都演過了 }) ➜ { stop, seek, md }
  *   一條時間軸 draw(t)：暫停、再播、慢速、檢查拍照（seek）都靠它。圖 ＝ saypic/（Microsoft Fluent Emoji，MIT）＋老師的戰士、招式、擂台。iPad 5 也跑得動：只動 transform、opacity */
 (function (W) { 'use strict';
   var FT = 'Andika,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
@@ -29,13 +29,13 @@
   function eo(x) { return 1 - Math.pow(1 - x, 3); }
   function bk(x) { var c = 1.9; return x <= 0 ? 0 : x >= 1 ? 1 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }   /* 彈一下 */
   function hill(t, a, b, d) { return Math.min(p(t, a, a + d), 1 - p(t, b - d, b)); }   /* 出現 ➜ 停住 ➜ 不見 */
-  var WD = [['Where', '在哪裡'], ['is', '是'], ['she?', '她']], T1 = 3700, T2 = 7200, LP = 10800;
+  var WDS = { 3: [['Are', '是'], ['you', '你'], ['tall?', '高的'], '你 很 高 嗎？'], 4: [['Where', '在哪裡'], ['is', '是'], ['she?', '她'], '她 在 哪裡？'] }, T1 = 3700, T2 = 7200, LP = 10800;
   var RAY = (function () { var d = '', n = 18, i, r, a; for (i = 0; i < n * 2; i++) { r = i % 2 ? 34 : [148, 96, 122][(i / 2) % 3]; a = i * Math.PI / n; d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1); } return d + 'Z'; })();
   function mount(el, o) {
-    o = o || {}; css(); var B = o.base || '../', IMG = B + 'saypic/', md = o.md === 'a' ? 'a' : 'b', off = 0, t = 0, last = 0, on = 1, rate = 1, n = 0, sc = -1, i, h = '';
+    o = o || {}; css(); var B = o.base || '../', IMG = B + 'saypic/', gd = +o.g === 3 ? 3 : 4, WD = WDS[gd].slice(0, 3), md = o.md === 'a' ? 'a' : 'b', off = 0, t = 0, last = 0, on = 1, rate = 1, n = 0, sc = -1, i, h = '';
     var im = function (f, c) { return '<img class="' + c + '" src="' + IMG + f + '.webp" alt="">'; }, arc = function (c, col) { return '<div class="ozarc oz' + c + '"><svg viewBox="0 0 104 124" stroke="' + col + '"><path d="M12 40 Q30 62 12 84"/><path d="M40 24 Q68 62 40 100"/><path d="M68 8 Q106 62 68 116"/></svg></div>'; };
     h = '<div class="ozw"><div class="ozs"><div class="ozbg" style="background-image:url(' + B + 'deco/bg/colo.jpg)"></div><div class="ozd2"></div><div class="ozd1"></div>' +
-      '<div class="ozg ozA"><div class="ozpad"><div class="ozscr">' + (md === 'b' ? '<div class="oztag">👉 你說這一句</div><div class="ozln">' + WD.map(function (w) { return '<span><b>' + w[0] + '</b><i>' + w[1] + '</i></span>'; }).join('') + '</div>' : '<div class="oztag">👉 用英文說</div><div class="ozzh">她 在 哪裡？</div>') + '<div class="ozbar">' + new Array(12).join('<u></u>') + '</div><div class="ozchk"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#16A35F" stroke="#fff" stroke-width="7"/><path d="M34 62 L53 81 L88 42" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90"/></svg></div></div></div>' +
+      '<div class="ozg ozA"><div class="ozpad"><div class="ozscr">' + (md === 'b' ? '<div class="oztag">👉 你說這一句</div><div class="ozln">' + WD.map(function (w) { return '<span><b>' + w[0] + '</b><i>' + w[1] + '</i></span>'; }).join('') + '</div>' : '<div class="oztag">👉 用英文說</div><div class="ozzh">' + WDS[gd][3] + '</div>') + '<div class="ozbar">' + new Array(12).join('<u></u>') + '</div><div class="ozchk"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#16A35F" stroke="#fff" stroke-width="7"/><path d="M34 62 L53 81 L88 42" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90"/></svg></div></div></div>' +
       (md === 'b' ? im('speaker', 'ozspk') : im('eyes', 'ozspk')) + arc('Go', '#FFD54F') + arc('Bk', '#5DF29A') + im('girl', 'ozkid') + im('ear', 'ozear') + im('mic', 'ozmic') + '<div class="ozbub">' + WD.map(function (w) { return '<b>' + w[0] + '</b>'; }).join('') + '</div></div>' +
       '<div class="ozg ozZ"><div class="ozcd ozL" style="background-image:url(' + B + 'rpg/chars/b37.jpg)"></div><div class="ozcd ozR" style="background-image:url(' + B + 'rpg/chars/b41.jpg)"></div><div class="ozhp ozL"><i></i></div><div class="ozhp ozR"><i></i></div><div class="ozgl"></div><img class="ozsk" src="' + B + 'rpg/shop/s0702i.webp" alt="">' + '<svg class="ozbm" viewBox="-150 -150 300 300"><defs><radialGradient id="ozgr"><stop offset="0" stop-color="#fff7d6"/><stop offset=".34" stop-color="#ffd257"/><stop offset=".72" stop-color="#ff8a1f" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient></defs><path fill="url(#ozgr)" d="' + RAY + '"/></svg><div class="ozrg"></div>' + new Array(15).join('<div class="ozpt"></div>') + '<div class="ozok">✔ 說對了！</div></div></div>' +
       '<div class="ozc"><button type="button" aria-label="暫停">⏸</button><button type="button" aria-label="再播一次">🔁</button><button type="button" aria-label="慢速">🐢</button></div></div>' +
@@ -81,7 +81,7 @@
     var C = qa('.ozc button'), pau = function (v) { on = v; C[0].textContent = v ? '⏸' : '▶'; C[0].setAttribute('aria-label', v ? '暫停' : '繼續'); };
     C[0].onclick = function () { pau(on ? 0 : 1); }; C[1].onclick = function () { t = 0; pau(1); }; C[2].onclick = function () { rate = rate === 1 ? .5 : 1; C[2].classList.toggle('ozN', rate !== 1); };
     size(); W.addEventListener('resize', size); draw(0); requestAnimationFrame(tick);
-    return { stop: stop, size: size, md: md, LP: LP, seek: function (x) { pau(0); t = x; draw(x); } };
+    return { stop: stop, size: size, md: md, g: gd, LP: LP, seek: function (x) { pau(0); t = x; draw(x); } };
   }
-  W.SAYHOW = { mount: mount };
+  W.SAYHOW = { mount: mount, ex: function (g) { var x = WDS[+g === 3 ? 3 : 4]; return [x.slice(0, 3).map(function (w) { return w[0]; }).join(' '), x[3]]; } };   /* ex(年級) ＝ [示範的英文, 中文]：首頁〔基礎〕〔進階〕按鈕裡的那一句 */
 })(window);

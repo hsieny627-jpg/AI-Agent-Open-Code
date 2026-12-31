@@ -3,10 +3,12 @@
  * 分數 ＝ 老師看板本來就有的成績（一題 20 分，5 題 100 分）；說話的分析 ＝ 雲端 rooms/9班/say5（只讀；🔒 沒有聲音、沒有電腦聽到的話、沒有姓名）。
  * 點一位學生 ＝ 跟學生平板看到的同一張成績卡（SAYAN.end、SAY.show）。🔒 ①②③ 沒有學生名字，可以投影；④⑤ 請不要投影。
  * 用到 _zone_rt.js 的 zn…、_teacher.js 的 $ esc ccol；score/_say.js SAY、score/_sayan.js SAYAN。樣式 score/_zone_say.js；量測 score/_verify_zonesay.js */
-var ZSB = null, ZSD = {}, ZSA = null;
-function zsIs(k) { return /^g4gm_vs-say[5b]$/.test(k || ''); }
+var ZSB = null, ZSF = {}, ZSD = {}, ZSA = null;
+function zsIs(k) { return /^g(4gm_vs-say[5b]|3gm_vs-sayb|3gm_vs-osay[5b]|4gm_vs-osayb)$/.test(k || ''); }
+/* 這一份題目是幾年級的（o ＝ 選了別的年級的題目）；兩個年級的題目不一樣，換班的時候一定要跟著換 */
+function zsG(k) { var m = /^g([34])gm_vs-(o?)/.exec(k || (ZNC && ZNC.k) || ''), g = m ? +m[1] : 4; return m && m[2] ? 7 - g : g; }
 /* 〔基礎〕（直接給句子；老師 2026-12-30 訊息 166）和原本的 5 題 ＝ 同一份題目，雲端的地方不一樣 */
-function zsT(k) { return /-sayb$/.test(k || (ZNC && ZNC.k) || '') ? 'sayb' : 'say5'; }
+function zsT(k) { return /-o?sayb$/.test(k || (ZNC && ZNC.k) || '') ? 'sayb' : 'say5'; }
 function zsB() { return zsT() === 'sayb'; }
 function zsD(c) { return ZSD[c + zsT()]; }
 /* 正式成績的一題 ➜ 幾分（0～20） */
@@ -18,9 +20,9 @@ function zsRec(r) {
 }
 /* 題目檔＋雲端的分析：讀好了只重畫 ②③④ */
 function zsLoad(c, again, k) {
-  var tp = zsT(k), D = ZSD[c + tp], U = String(window.LIVE_DB || '').replace(/[/]+$/, ''); if (D && !again && (D.st === 'wait' || Date.now() - D.at < 45000)) return; var my = ZSD[c + tp] = { st: 'wait', at: Date.now(), v: D && D.v || null };
+  var tp = zsT(k), gr = zsG(k); ZSB = ZSF[gr] || null; var D = ZSD[c + tp], U = String(window.LIVE_DB || '').replace(/[/]+$/, ''); if (D && !again && (D.st === 'wait' || Date.now() - D.at < 45000)) return; var my = ZSD[c + tp] = { st: 'wait', at: Date.now(), v: D && D.v || null };
   var done = function (st, v) { my.st = st; my.at = Date.now(); if (v) my.v = v; if (ZNC && ZNC.say && ZNC.c === c && zsT() === tp && document.getElementById('zn4')) [2, 3, 4].forEach(znRe); }, go = function () { fetch(U + '/rooms/9' + c + '/' + tp + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) { done('ok', v || {}); }).catch(function () { done('err'); }); };
-  if (ZSB) { go(); return; } var o = window.VST, s = document.createElement('script'); window.VST = function (d) { ZSB = d; window.VST = o; }; s.src = '../vs/t/4_say5.js'; s.onload = go; s.onerror = function () { window.VST = o; done('err'); }; document.head.appendChild(s);
+  if (ZSB) { go(); return; } var o = window.VST, s = document.createElement('script'); window.VST = function (d) { ZSF[d.g] = d; if (zsG() === d.g) ZSB = d; window.VST = o; }; s.src = '../vs/t/' + (gr === 3 ? '3_sayb' : '4_say5') + '.js'; s.onload = go; s.onerror = function () { window.VST = o; done('err'); }; document.head.appendChild(s);
 }
 function zsQ(i) { var b = ZSB && ZSB.qs[i], s = b && b.spk; return s ? { ty: s.ty, en: b.ae, az: s.az, zh: s.zh, gl: s.gl, au: s.au, pic: s.pic, qau: s.qau, qen: s.qen, ask: s.ask, it: s.it, md: zsB() ? 'b' : undefined } : null; }
 /* 成績 ↔ 雲端那一次：題目一模一樣，時間最近 */

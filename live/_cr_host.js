@@ -71,7 +71,7 @@ function crStart(){var m=$('#crmsg');if(!crGr()){m.textContent='請 先 選 班'
   LDB.must('PUT','rooms/'+H.code+'/cr',cfg,6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}if(cfg.set==='h4')h4Did(cfg.pk);CRS.cfg=cfg;CRS.ended=0;CRS.rv=false;CRS.ans={};CRS.crp={};CRS.lbp={};CRS.t0=Date.now();crHFetch(H.code);crPrevB();crRun();scr('hcrr');crPoll();if(cfg.d)crTick()})}
 function crPoll(){if(CRS.stop)CRS.stop();var room=H.code,cfg=CRS.cfg;if(!cfg)return;
   var a=LDB.poll('rooms/'+room+'/crp',1200,function(v){CRS.crp=v||{};crRun()}),b=LDB.poll('rooms/'+room+'/cra',1000,function(v){CRS.ans=v||{};crRun()}),d=LDB.poll('rooms/'+room+'/p',1500,function(v){seeP(v);crRun()});CRS.stop=function(){a();b();d()};hqr(true)}
-function crName(){if(say5(CRS.cfg))return '🎤 四年級 期末句型 口說'+(sayB(CRS.cfg)?'〔基礎〕':'')+(sayB(CRS.cfg)?'':' ')+'5 題';if(CRS.cfg.set==='snd')return '🎤 字母的聲音 '+SNN[CRS.cfg.pk==='o'?'o':'a'];if(CRS.cfg.set==='h4')return '🎰 拼音拉霸機 · '+h4Nm(CRS.cfg.pk);for(var i=0;i<CD().sets.length;i++)if(CD().sets[i][0]===CRS.cfg.set)return CD().sets[i][1];return ''}
+function crName(){if(say5(CRS.cfg))return '🎤 '+(sayG(CRS.cfg)===3?'三':'四')+'年級 期末句型 口說'+(sayB(CRS.cfg)?'〔基礎〕':'')+(sayB(CRS.cfg)?'':' ')+'5 題';if(CRS.cfg.set==='snd')return '🎤 字母的聲音 '+SNN[CRS.cfg.pk==='o'?'o':'a'];if(CRS.cfg.set==='h4')return '🎰 拼音拉霸機 · '+h4Nm(CRS.cfg.pk);for(var i=0;i<CD().sets.length;i++)if(CD().sets[i][0]===CRS.cfg.set)return CD().sets[i][1];return ''}
 function crG(id){for(var i=0;i<CD().gs.length;i++)if(CD().gs[i][0]===id)return CD().gs[i];return [id,'','']}
 function crPct(a,b){return b?Math.round(a/b*100):0}
 function crRun(){var cfg=CRS.cfg;if(!cfg)return;crPrevB();var o=$('#hcrr .in'),h='<div class="sett"><h1>'+esc(crName())+'　<small>'+esc(H.cls)+' 班 · '+(cfg.m==='sync'?'👥 全班 同步':'🙋 學生 自己 答')+'</small></h1></div>';
@@ -303,6 +303,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function say5(c){return /^say/.test(c?(c.set==='vs'&&c.tp)||'':CRS.vtp||'')}
 /* 〔基礎〕：直接告訴學生說哪一句（老師 2026-12-30 訊息 166）*/
 function sayB(c){return (c?(c.set==='vs'&&c.tp)||'':CRS.vtp||'')==='sayb'}
+/* 這一場口說是幾年級的題目（老師 2026-12-31 訊息 175～177：三年級也有）*/
+function sayG(c){var g=c&&+c.tg;return g===3||g===4?g:String(H.cls||'').charAt(0)==='4'?4:3}
 function vsBox(){var qs=CRS.vqs||15,g=String(H.cls||'').charAt(0)==='4'?4:3,tg=vsTg(),TL=(typeof VSTL!=='undefined'&&VSTL[tg])||[],tp=CRS.vtp||'';
   if(tp&&!TL.some(function(x){return x.k===tp}))tp=CRS.vtp='';
   var sec={};TL.forEach(function(x){(sec[x.sec]=sec[x.sec]||[]).push(x)});
