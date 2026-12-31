@@ -1,6 +1,6 @@
 #!/bin/bash
 # 第 1 段：存檔、推工作分支、準備正式版資料夾、印出要上線的檔案清單。FIN2P 用環境變數給（不寫進檔案）
-S=/tmp/claude-0/s/371507992290/scratchpad; cd /home/user/AI-Agent-Open-Code || exit 1
+S=${SP:?先設定 SP（這個對話的暫存資料夾）}; cd /home/user/AI-Agent-Open-Code || exit 1
 git add -A -- . ':!g3sent/audio/_todo.json'; git diff --cached --quiet || git commit -q -F $S/w7/cm.txt
 BASE=origin/claude/determined-rubin-uohor6 node tools/fin2_guard.js | tail -n 1 | cut -c1-200 || exit 1
 git push -q origin HEAD:claude/determined-rubin-uohor6 && echo "工作分支推好 $(git rev-parse --short HEAD)"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # 第 2 段：放進正式版、檢查、推 main、背景比對線上檔案。用法：FIN2P=… bash ship2.sh 網頁1 網頁2…
-S=/tmp/claude-0/s/371507992290/scratchpad; cd $S/wtm || exit 1; B=$(git rev-parse HEAD)
+S=${SP:?先設定 SP（這個對話的暫存資料夾）}; cd $S/wtm || exit 1; B=$(git rev-parse HEAD)
 git -c core.quotepath=off checkout FETCH_HEAD --pathspec-from-file=../w7/plist.txt || exit 1
 node tools/link_check.js | tail -n 1 | cut -c1-200; node tools/xlive_swap.js check | tail -n 1 | cut -c1-160
 export NODE_PATH=/opt/node22/lib/node_modules; [ -n "$1" ] && node $S/w7/smoke.js $PWD "$@" 2>&1 | grep -v "fake.test\|agent-proxy" | tail -n 30 | cut -c1-200
