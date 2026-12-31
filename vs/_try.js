@@ -5,7 +5,7 @@
  * 🔒 這裡不可以送任何成績、不可以寫任何資料；「好玩幾顆星」回到試玩頁才給。 */
 var VSTRY = (function () {
   var Q = location.search, g = function (n) { return (new RegExp('[?&]' + n + '=([^&#]*)').exec(Q) || [])[1] || ''; }, m = /^[a-z_]{2,20}$/.test(g('try')) ? g('try') : '', T = [], S = null;
-  var BACK = '../listen/2026-12-28_ACT/index.html';
+  var BACK = '../listen/2026-12-28_ACT/index.html', NW = function () { return typeof VSTP !== 'undefined'; };
   function clr() { T.forEach(clearTimeout); T = []; }
   return {
     m: m, two: g('two') === '1', one: g('one') === '1', now: g('now') === '1', g: g('g') === '3' ? 3 : 4, n: 0,
@@ -14,7 +14,7 @@ var VSTRY = (function () {
     bot: function (st, tap, alive) { clr(); if (this.two || !st || !st.cur) return; var c = st.cur.q[1], n = c && c.ord ? c.ord.length : 0, my = st.cur; if (!n) return; var go = function () { if (alive() !== my || c.pick != null) return; if (c.wt) { T.push(setTimeout(go, window.__VSFAST ? 40 : 1500 + Math.random() * 2000)); return; } tap(1, Math.random() < .8 ? 0 : 1 + Math.floor(Math.random() * (n - 1))); }; T.push(setTimeout(go, window.__VSFAST ? 60 : 2500 + Math.random() * 3500)); },   /* 聽力題：聽完才選 */
     bar: function () { var d = document.createElement('a'); d.id = 'vtryb'; d.href = BACK; d.textContent = '⬅ 回試玩頁'; document.body.appendChild(d); },
     /* 一場 PK 打完：再玩一次、換別種、給星星 */
-    end: function (r, cover, again) { var win = !r ? '' : r.win < 0 ? '🤝 平手！' : r.win === 0 ? '🏆 ' + this.name(0) + '贏了！' : this.one ? '這一次電腦贏了，再挑戰一次！' : '🏆 ' + this.name(1) + '贏了！', x = this; cover(win || '🏁 這一場結束了', '上課的時候：再答 5 題 ➜ 下一場 PK', '<button id="vty1" class="vbig">▶ 再答 5 題，再 PK</button><button id="vty2" class="vghost">⚔️ 只要 PK</button><a class="vbig" href="' + BACK + '?rate=' + m + (this.two ? '&two=1' : '') + '">💬 說說你的想法</a>');
+    end: function (r, cover, again) { var win = !r ? '' : r.win < 0 ? '🤝 平手！' : r.win === 0 ? '🏆 ' + this.name(0) + '贏了！' : this.one ? '這一次電腦贏了，再挑戰一次！' : '🏆 ' + this.name(1) + '贏了！', x = this; if (NW()) { x.n++; VSTP.end(win || '🏁 答完 5 題了！', again); return; } cover(win || '🏁 這一場結束了', '上課的時候：再答 5 題 ➜ 下一場 PK', '<button id="vty1" class="vbig">▶ 再答 5 題，再 PK</button><button id="vty2" class="vghost">⚔️ 只要 PK</button><a class="vbig" href="' + BACK + '?rate=' + m + (this.two ? '&two=1' : '') + '">💬 說說你的想法</a>');
       document.getElementById('vty1').onclick = function () { again(0); }; document.getElementById('vty2').onclick = function () { again(1); }; x.n++; }
   };
 })();
