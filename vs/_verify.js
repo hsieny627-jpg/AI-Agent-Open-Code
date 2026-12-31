@@ -23,7 +23,7 @@ const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAS
   localStorage.setItem('score_act', String(Date.now()));
 };
 async function ctxOf(br, vp) { const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true });
-  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = r.request().url(); if (!/\/crw\//.test(decodeURIComponent(u))) E.push('想 連 真的：' + u.slice(0, 140)); r.abort(); });
+  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = r.request().url(); if (!/\/(crw|ts)\//.test(decodeURIComponent(u)))   /* ts ＝ 15 秒問卷對時間（12/31 早上上線），正常 */  E.push('想 連 真的：' + u.slice(0, 140)); r.abort(); });
   await ctx.route(/script\.test/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"dup":[]}' }));
   return ctx; }
 /* 一回合：等 題目 出來 ➜ 照 計畫 按 ➜ 等 下一題 */
@@ -133,7 +133,7 @@ function dset(p, v, patch) { const S = seg(p); let o = FDB; for (let i = 0; i < 
 async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (const k in FDB) delete FDB[k];
   const { make } = require('../score/_gas_stub.js'), G = make({ TEACHER_PW: PW });
   const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] } });
-  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = r.request().url(); if (!/\/crw\//.test(decodeURIComponent(u))) E.push('想 連 真的：' + u.slice(0, 140)); r.abort(); });
+  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = r.request().url(); if (!/\/(crw|ts)\//.test(decodeURIComponent(u)))   /* ts ＝ 15 秒問卷對時間（12/31 早上上線），正常 */  E.push('想 連 真的：' + u.slice(0, 140)); r.abort(); });
   await ctx.addInitScript(INIT, { u: URL0, db: 1 });
   await ctx.route(/fake\.test/, async r => { const u = new URL(r.request().url()), m = r.request().method(); let b = null;
     if (m === 'GET') b = dget(u.pathname); else { const v = m === 'DELETE' ? null : JSON.parse(r.request().postData() || 'null'); dset(u.pathname, v, m === 'PATCH'); b = v; }
