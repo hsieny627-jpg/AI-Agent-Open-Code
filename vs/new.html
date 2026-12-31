@@ -3466,10 +3466,12 @@ var VS = (function () {
   function goalPop() { var d = document.createElement('div'); d.className = 'vgoal'; d.innerHTML = '<b>🎯 ' + goal() + ' 題 完成！</b><span>繼續 挑戰 到 時間 到 ⏱<br>每 一題 都 算 分 💯</span>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, window.__VSFAST ? 300 : 2600); }
   function acc(sd) { return sd.n ? Math.round(sd.ok / sd.n * 1000) / 10 : 0; }
   function gp(sd) { return sd.n ? Math.round(sd.pt / (sd.n * 1000) * 1000) / 10 : 0; }
+  /* 兩個人一台：dv ＝ 這台平板用哪一個號碼回報「鎖好了」（_xlive_rt.js myId）➜ 大螢幕才不會把另一個人寫成「還沒回應」*/
+  function dvOf(o) { if (S.side[0] && S.side[1]) try { var v = JSON.parse(localStorage.getItem('score_last') || 'null'); if (v) o.dv = String(v); } catch (e) {} return o; }
   /* 大螢幕 即時 排行榜：crp/5碼（一個 人 一行；兩 人 一台 也 各 算 各 的，不 寫 搭檔 ＝ 不 是 一組）*/
   function pub() { if (TRY()) return; /* 🔒 試玩不寫任何資料 */ var D = DB(); if (!D || !CRP) return; S.side.forEach(function (sd) { if (!sd) return;
     var o = { n: sd.n, ok: sd.ok, s: acc(sd), gp: gp(sd), lr: sd.lr, g: 'vs' }; if (sd.b) { o.b0 = sd.b[0]; o.b1 = sd.b[1]; }
-    if (typeof XLV !== 'undefined' && D === LDB) XLV.prog(CRP.room, CRP.t, sd.id, o); else D.set('rooms/' + CRP.room + '/crp/' + sd.id, Object.assign(o, { t: CRP.t })); }); }
+    if (typeof XLV !== 'undefined' && D === LDB) XLV.prog(CRP.room, CRP.t, sd.id, dvOf(o)); else D.set('rooms/' + CRP.room + '/crp/' + sd.id, Object.assign(o, { t: CRP.t })); }); }
 
   /* ── 📈 跟 自己 比：最近 3 次 的 平均 ── */
   function base(id, cb) { if (TRY()) { cb(null); return; } var loc = LS.g('vs_h_' + id, []), done = false, fin = function (h) { if (done) return; done = true; var L = (h && h.length ? h : loc).slice(-3); cb(L.length ? [avg(L, 0), avg(L, 1)] : null); };

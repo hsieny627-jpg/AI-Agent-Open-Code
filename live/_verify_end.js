@@ -98,7 +98,7 @@ function cr(t, o, extra) { return Object.assign({ on: 1, t, d: 10 * 60000, left:
     await h.evaluate(t => { H.code = '0304'; H.cls = 304; CRS.cfg = { on: 1, t, set: 'x25', d: 600000, m: 'self', deck: [] }; CRS.crp = { '30401': { t, n: 3 }, '30407': { t, n: 2 }, '30419': { t, n: 1 } }; }, t);
     dset('rooms/0304/lk', { '30401': t, '30407': t }); await h.evaluate(() => crLk(CRS.cfg.t)); await h.evaluate(() => { const d = document.createElement('div'); d.className = 'crlk'; d.id = 'tlk'; document.body.appendChild(d); }); await h.waitForTimeout(2000);
     n++; const tx = await h.evaluate(() => document.getElementById('tlk').textContent); if (!/2 台 鎖好 了/.test(tx) || !/還 沒 回應：19/.test(tx)) E.push('大螢幕 鎖 的 狀態 不對：' + tx);
-    dset('rooms/0304/lk/30419', t); await h.waitForTimeout(2000); n++; const t2 = await h.evaluate(() => document.getElementById('tlk').textContent); if (!/3 台 鎖好 了/.test(t2) || !/全部 鎖好 了/.test(t2)) E.push('全部 鎖好 了 沒 顯示：' + t2);
+    dset('rooms/0304/lk/30419', t); await h.waitForTimeout(2000); n++; const t2 = await h.evaluate(() => document.getElementById('tlk').textContent); if (!/3 台 都 鎖好 了 ✅/.test(t2)) E.push("全部 鎖好 了 沒 顯示：" + t2);
     await ctx.close(); }
   await br.close(); srv.close();
   if (OLD) { console.log('舊 的 樣子（沒有 結束鎖）：' + (OLDL.length ? '\n' + OLDL.join('\n') : '全部 都 有 蓋 住')); return; }

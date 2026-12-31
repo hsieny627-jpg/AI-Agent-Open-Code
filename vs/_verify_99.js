@@ -20,7 +20,7 @@ async function answer(p, k, good) { return p.evaluate(([k, good]) => { const S =
   return pm; }, [k, good]); }
 async function run(br, vp, room, vm, pm) { const tag = vp.join('×') + ' ' + room + ' ' + vm + ' ' + pm;
   const ctx = await br.newContext({ viewport: { width: vp[0], height: vp[1] }, hasTouch: true });
-  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = decodeURIComponent(r.request().url()); if (!/\/crw\//.test(u)) E.push('想 連 真的：' + u.slice(0, 120)); r.abort(); });
+  await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => { const u = decodeURIComponent(r.request().url()); if (!/\/(crw|ts)\//.test(u)) E.push('想 連 真的：' + u.slice(0, 120)); r.abort(); });
   await ctx.route(/script\.test/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"dup":[]}' }));
   const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   const A = room.slice(1) + '01', B = room.slice(1) + '02';

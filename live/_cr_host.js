@@ -512,8 +512,9 @@ if(typeof lvHL==='function'){lvHL=function(id){return crHMerge('crh_lv_'+id)};
    要 看 的 人 ＝ 這一場 有 作答 進度（crp）的 座號；兩人 一台 的 第 2 個 人（別人 的 p）不 算 一台。 */
 function crLk(t){if(!t||!H.code)return;clearInterval(CRS.lkT);var end=Date.now()+90000,room=H.code,P=JSON.parse(JSON.stringify(CRS.crp||{}));
   function draw(v){CRS.lkv=v||{};var lk=v||{},want=Object.keys(P).filter(function(id){return P[id]&&P[id].t===t}),pt={};want.forEach(function(id){if(P[id].p)pt[P[id].p]=1});
-    want=want.filter(function(id){return !pt[id]||lk[id]===t});var done=want.filter(function(id){return lk[id]===t}),no=want.filter(function(id){return lk[id]!==t});
-    var txt=!want.length?'':'🔒 <b>'+done.length+'</b> 台 鎖好 了'+(no.length?'｜⏳ 還 沒 回應：'+no.sort().map(function(id){return ('0'+(+id.slice(3))).slice(-2)}).join('、'):'｜✅ 全部 鎖好 了');
+    /* 左右對戰兩個人一台：平板只用一個號碼回報，crp 裡的 dv ＝ 那一個號碼 ➜ 以前左邊的人一直被寫成「還沒回應」（2027-01-01 修好）*/
+    var dv=function(id){return P[id].dv||id},ok=function(id){return lk[id]===t||lk[dv(id)]===t},U={};want=want.filter(function(id){return !pt[id]||lk[id]===t});want.forEach(function(id){if(ok(id))U[dv(id)]=1});var done=Object.keys(U),no=want.filter(function(id){return !ok(id)});
+    var txt=!want.length?'':'🔒 <b>'+done.length+'</b> 台 '+(no.length?'':'都 ')+'鎖好 了'+(no.length?'｜⏳ 還 沒 回應：'+no.sort().map(function(id){return ('0'+(+id.slice(3))).slice(-2)}).join('、'):' ✅');
     [].forEach.call(document.querySelectorAll('.crlk'),function(e){e.innerHTML=txt;e.classList.toggle('ok',!!want.length&&!no.length)})}
   function go(){LDB.get('rooms/'+room+'/lk').then(draw,function(){});if(Date.now()>end)clearInterval(CRS.lkT)}
   draw({});go();CRS.lkT=setInterval(go,1500)}
