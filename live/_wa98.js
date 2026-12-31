@@ -23,8 +23,8 @@ function waF2(k, cb) { var K = typeof F2 !== 'undefined' && F2.ok() && F2.saved(
 function waBank(k, cb) { if (WA98.B[k]) { cb(WA98.B[k]); return; } if (F2SET(k) || /^g[34]gm_vs-f2[a-e]$/.test(k)) { waF2(k, cb); return; } var f = QBF[k]; if (!f) { cb(null); return; }
   fetch(BASE + 'live/qb/' + f + '.json').then(function (r) { return r.json(); }).then(function (j) { WA98.B[k] = j; cb(j); }, function () { cb(null); }); }
 /* 全班 這 一場 的 作答 ➜ 每 一題：幾 人 答、幾 人 錯、每 個 選項 幾 人 */
-function waAgg(v, t0) { var S = {}, ids = Object.keys(v || {});
-  ids.forEach(function (id) { var pk = '', R = v[id] || {}, recs = Object.keys(R).map(function (u) { return R[u]; }).filter(function (r) { return r && r.k && r.q && +r.at >= t0 - 60000; })
+function waAgg(v, t0) { var S = {}, ids = Object.keys(v || {}), X = typeof CRS !== 'undefined' && CRS.old && CRS.old.t === t0 ? CRS.old.o : null;   /* X ＝ 開始以前就有的作答（_cr_host.js crOld）；拿不到 ＝ 照舊看時間 */
+  ids.forEach(function (id) { var pk = '', R = v[id] || {}, recs = Object.keys(R).filter(function (u) { var r = R[u]; return r && r.k && r.q && (X ? !X[id + '/' + u] : +r.at >= t0 - 60000); }).map(function (u) { return R[u]; })
       .sort(function (a, b) { return a.at - b.at; }), seen = {};
     recs.forEach(function (r) { var key = waKey(r.k); if (!key) return; (r.q || []).forEach(function (x) { if (!x || x.length < 3) return; var k = key + '#' + x[0], two = pk === k; pk = two ? '' : k; if (seen[k]) { if (two && seen[k] === 2 && !x[2]) { seen[k] = 1; S[k].w++; S[k].p[x[1]] = (S[k].p[x[1]] || 0) + 1; } return; } seen[k] = x[2] ? 2 : 1;   /* 🔢 排 順序 一組 ＝ 連著 兩筆：後 半 錯 ＝ 這 一題 錯 */
       var s = S[k] = S[k] || { k: key, qi: +x[0], n: 0, w: 0, p: {}, nm: r.k }; s.n++; if (!x[2]) { s.w++; s.p[x[1]] = (s.p[x[1]] || 0) + 1; } }); }); });

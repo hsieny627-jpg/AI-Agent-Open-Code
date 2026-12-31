@@ -642,13 +642,15 @@ var VS = (function () {
     intro(vm, function () { if (!hasL || typeof QUIET === 'undefined') return go1(); QUIET.play({ who: S.side.filter(Boolean).map(function (sd) { return (+String(sd.id).slice(3)) + ' 號'; }), tap: unlockAU, done: function () { if (S && !S.over) go1(); } }); });
   }
   /* ── 現場任務：rooms/0班/cr（set 'vs'）── */
+  /* 2027-01-01：老師再開一場 ➜ 上一場的成績頁先收乾淨（以前留在登入頁後面，隱約看得到上一場的分數）*/
+  function wipe() { [0, 1].forEach(function (k) { var h = $('#h' + k), p = $('#vp' + k); if (h) { h.innerHTML = ''; h.className = 'vh'; } if (p) p.innerHTML = ''; }); var m = $('#vmsg'); if (m) { m.innerHTML = ''; m.hidden = true; } $('#vrnd').innerHTML = '⚔️ 左右 對戰'; $('#vmode').textContent = ''; document.body.classList.remove('playing', 's5p', 's5one', 'sayq'); if (NW()) VSTP.stop(); }
   function crOn(v) { if (typeof XLV !== 'undefined') try { XLV.cfg(v); } catch (e) { }
     if (v && +v.left > 0) { CRP.left = +v.left; CRP.lat = Date.now(); }   /* 第一百二十次：👑 決勝 ＝ 最後 3 題 的 時間 */
     if (!v || !v.on || v.set !== 'vs' || Date.now() - (+v.t || 0) > 4 * 36e5) { if (S && !S.over && S.s5) s5Stop('✅ 老師結束了，成績送給老師了。<br>👀 請看大螢幕'); else if (S && !S.over) { send(); endView('✅ 老師 結束 了，成績 送 給 老師 了。<br>👀 請 看 大螢幕'); } else if (!S) cover('⏳ 等 老師 開始 ⚔️ 左右 對戰…'); return; }
     if (v.t !== CRP.t) { var sy = /^say/.test(v.tp || ''); if (S && S.s5) { s5Off(); if (!S.over) s5Send(); S = null; }
       /* 🎤 口說的主題有自己的網頁 vs/say.html（多了錄音、聽寫、分析）➜ 換過去；換回別的主題 ➜ 換回來 */
       if (sy !== (typeof SAY !== 'undefined')) { if (S && !S.over) send(); S = null; location.replace((sy ? 'say' : 'index') + '.html' + location.search); return; }
-      CRP.t = v.t; CRP.tg = +v.tg || 0; CRP.vn = [10, 15, 20, 25].indexOf(+v.vn) >= 0 ? +v.vn : 10; CRP.vm = 'e'; CRP.duo = +v.duo || 0; CRP.pm = PMS[v.pm] || v.pm === 'auto' || A3PM.test(v.pm || '') ? v.pm : ''; a3stop(); if (S && !S.over) { send(); } S = null;
+      CRP.t = v.t; CRP.tg = +v.tg || 0; CRP.vn = [10, 15, 20, 25].indexOf(+v.vn) >= 0 ? +v.vn : 10; CRP.vm = 'e'; CRP.duo = +v.duo || 0; CRP.pm = PMS[v.pm] || v.pm === 'auto' || A3PM.test(v.pm || '') ? v.pm : ''; a3stop(); if (S && !S.over) { send(); } S = null; wipe();
       if (A3ON() && !STK()) { if (VSA3.use(CRP.pm)) VSA3.load(); else { cover('⏳ 換新的遊戲，等一下…'); setTimeout(function () { location.reload(); }, window.__VSFAST ? 60 : 1500); return; } }   /* 🆕 3D 對戰：登入的時候就在背景下載；老師換成另一套 ➜ 這一頁重新打開（剛剛的成績先送出）*/
      
       T = window.__VSFAST ? 4000 : Math.max(5, Math.min(60, +v.qs || 15)) * 1000;
