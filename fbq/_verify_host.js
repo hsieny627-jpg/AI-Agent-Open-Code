@@ -51,14 +51,15 @@ module.exports = async function (br, sv, ok, measure) {
       ok(ex.length === 3 && ex.every(x => x[1] && x[2] >= 44 && x[3]), w + '×' + h + ' 一人一台：結束的三顆按鈕放不下 ' + JSON.stringify(ex)); if (SH) await p.screenshot({ path: SH + '_a3' + w + '.jpg', type: 'jpeg', quality: 80 }); }
     await c.close();
   };
+  /* 現場任務、試玩頁的問卷（15 秒版）：fbq/_verify_15.js */
   /* ⑤ 真的玩完一場 3D ➜ 記下平板跑得順不順 ➜ 跟著問卷送出去（沒有號碼） */
   const speed = async () => {
     const c = await ctxOf(1024, 690), p = await c.newPage(); p.on('pageerror', e => ok(0, '記平板速度 網頁出錯 ' + e.message.slice(0, 90))); await p.addInitScript(() => { window.__VSA3SEC = 4; window.__VSA3TUT = 0; window.__VSFAST = 1; });
     await p.goto(sv.url + '/vs/index.html?try=me_hoop&two=1&g=4&now=1'); const got = await p.waitForFunction(() => sessionStorage.a3pf, null, { timeout: 90000 }).then(() => p.evaluate(() => JSON.parse(sessionStorage.a3pf)), () => null);
     ok(got && got.length === 1 && got[0].length === 3 && got[0].every(x => typeof x === 'number' && x >= 0) && got[0][0] > 0, '玩完一場 3D，沒有記下平板跑得順不順 ' + JSON.stringify(got));
-    await p.evaluate(() => { sessionStorage.a3pf = '[[50,40,6],[40,90,10]]'; }); await p.goto(sv.url + '/listen/2026-12-28_ACT/index.html?rate=me_gem'); await W(p, 500); await fill(p); await W(p, 300); const q = POST.filter(x => x[0] === '/rooms/9000/fbq/me_gem.json');
+    await p.evaluate(() => { sessionStorage.a3pf = '[[50,40,6],[40,90,10]]'; }); await p.goto(sv.url + '/listen/2026-12-28_ACT/index.html?rate=me_gem'); await p.waitForSelector('#fbzR .fbyH', { timeout: 9000 }); await p.evaluate(() => { document.querySelector('#fbzR .fbyZ button:nth-child(5)').click(); FBQ.st().lock(); }); await W(p, 300); const q = POST.filter(x => x[0] === '/rooms/9000/fbq/me_gem.json');
     ok(q.length === 1 && JSON.stringify(q[0][1].p) === '[45,90,8,2]', '問卷裡的平板速度不對 ' + JSON.stringify(q.map(x => x[1].p))); await c.close();
   };
-  const L = (process.env.ONLY || 'live0,live1,trial,ends,speed').split(',');
+  const L = (process.env.ONLY || 'ends,speed').split(',');
   await Promise.all([L.includes('live0') && live(1024, 690, 0), L.includes('live1') && live(768, 954, 1), L.includes('trial') && trial(), L.includes('ends') && ends(), L.includes('speed') && speed()].filter(Boolean));
 };

@@ -56,7 +56,7 @@ h2{margin:0 0 10px;font-size:30px;font-weight:900;display:flex;align-items:cente
   }
   function take(D) {
     ROW = []; var o = D.fbq || {}, a = D.act3d || {};
-    Object.keys(o).forEach(function (k) { Object.keys(o[k] || {}).forEach(function (i) { var r = o[k][i]; if (r && r.t) ROW.push({ k: k, K: kind(k), t: +r.t, s: +r.s || 0, y: r.y || [], h: r.h || [], z: r.z || [], n: { y: r.yn, h: r.hn, z: r.zn }, x: r.x || '', c: String(r.c || ''), d: +r.d || 0, v: 2 }); }); });
+    Object.keys(o).forEach(function (k) { Object.keys(o[k] || {}).forEach(function (i) { var r = o[k][i]; if (r && r.t) ROW.push({ k: k, K: kind(k), t: +r.t, s: +r.s || 0, y: r.y || [], h: r.h || [], z: r.z || [], n: { y: r.yn, h: r.hn, z: r.zn }, x: r.x || '', c: String(r.c || ''), d: r.q ? (+r.d >= 3 ? 40 : 1) : +r.d || 0, v: 2 }); }); });
     Object.keys(a).forEach(function (k0) { var k = Q.gm[k0] ? k0 : Q.gm['me_' + k0] ? 'me_' + k0 : k0; Object.keys(a[k0] || {}).forEach(function (i) { var r = a[k0][i]; if (!r || !r.s) return; var m = function (L, T) { return (L || []).map(function (w) { return T[w]; }).filter(Boolean); }, z = m(r.z, Q.old.z), none = z.indexOf('-') >= 0; ROW.push({ k: k, K: kind(k), t: +r.t || 0, s: +r.s, y: m(r.y, Q.old.y), h: [], z: z.filter(function (c) { return c !== '-'; }), n: { z: none ? '-' : '' }, x: r.x || '', c: '', d: 99, v: 1 }); }); });
     ROW.sort(function (p, q) { return q.t - p.t; }); if (!ROW.some(function (r) { return r.K === F.k; }) && ROW.length) F.k = ROW[0].K; draw();
   }
