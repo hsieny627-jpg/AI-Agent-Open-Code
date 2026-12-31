@@ -113,7 +113,7 @@ function waGate2() { if (!WAG.on) return; clearTimeout(WAG.T); var c = waCfg(); 
   if (typeof LDB === 'undefined' || !LDB.on()) { done({}); return; }
   LDB.get('rooms/' + H.code + '/crw').then(done, function () { done({}); }); }
 function waIco(q) { return waLsn(q) ? '👂' : q.pic || /r_/.test(String((q.o || [])[0])) ? '🖼' : q.dc || q.t ? '🧩' : '📝'; }
-function waOver() { waTtl('🔍 錯題 分析：這 一次 全班 錯 最多 的 前 3 題'); var rr = document.getElementById('wa98r'); if (rr) rr.style.display = ''; var L = WAG.L, mx = Math.max.apply(null, L.map(function (s) { return s.w; }));
+function waOver() { waTtl('🔍 錯題 分析：這 一次 全班 錯 最多 的 前 5 名'); var rr = document.getElementById('wa98r'); if (rr) rr.style.display = ''; var L = WAG.L, mx = Math.max.apply(null, L.map(function (s) { return s.w; }));
   document.getElementById('wa98t').innerHTML = '<span class="wagst">② 📊 全班 最 需要 加強 的 ' + L.length + ' 題（點 一條 ＝ 看 那 一題）</span>';
   document.getElementById('wa98c').innerHTML = '<div class="wagov">' + L.map(function (s, i) { return '<button class="wago' + (i < 3 ? ' must' : '') + (WAG.seen[i] ? ' seen' : '') + '" data-wagi="' + i + '"><span class="wagoi">' + waIco(s.q) + '</span><span class="wagot">' + LV.esc(waO(s.q.q)).slice(0, 60) + '</span>' +
     '<span class="wagob"><i data-w="' + Math.max(4, s.w / mx * 100) + '"></i><b>' + s.w + ' 人 錯 ／ ' + s.n + ' 人 答</b></span><span class="wagok">' + (WAG.seen[i] ? '✔ 看過' : i < 3 ? '👀 一定 要 看' : '想 看 再 點') + '</span></button>'; }).join('') + '</div>';
