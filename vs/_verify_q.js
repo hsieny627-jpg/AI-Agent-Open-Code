@@ -12,10 +12,10 @@ const INIT = o => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__VSREC = 
   for (const vp of VPS) for (const g of GS) { const [W, H] = vp.split('x').map(Number), c = g === '3' ? '304' : '402', ctx = await br.newContext({ viewport: { width: W, height: H }, hasTouch: true });
     await ctx.route(/firebaseio\.com|firebasedatabase\.app|script\.google\.com/, r => r.abort()); await ctx.route(/script\.test/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"dup":[]}' }));
     const p = await ctx.newPage(); p.on('pageerror', e => E.push(vp + ' ' + g + ' JS ' + e.message.slice(0, 160)));
-    if (process.env.ONE1) await p.addInitScript(() => { window.__ONE1 = 1; }); await p.addInitScript(INIT, { ids: [c + '01', c + '02'], cr: { on: 1, t: 1, set: 'vs', vm: 'c', left: 6000000, tp: '', qs: 25, tg: 0, pm: '' } }); await p.goto(SV.url + '/vs/index.html?live=0' + c);
+    if (process.env.ONE1) await p.addInitScript(() => { window.__ONE1 = 1; }); await p.addInitScript(INIT, { ids: [c + '01', c + '02'], cr: { on: 1, t: 1, set: 'vs', vm: 'c', left: 6000000, tp: '', qs: 25, tg: 0, pm: '' } }); await p.goto(SV.url + '/vs/' + (process.env.PG || 'index.html') + '?live=0' + c);
     await p.waitForSelector('#vok', { timeout: 9000 }); await p.waitForTimeout(150); await p.click('#vok'); await p.waitForFunction(() => { const S = VS.st(); return S && S.cur && !S.cur.rev && !S.cur.wait && document.querySelector('#h0 .vb'); }, null, { timeout: 30000 });
     await p.evaluate(() => { VS.st().over = 1; return document.fonts.ready.then(() => 1); });
-    const keys = [''].concat(fs.readdirSync(path.join(R, 'vs', 't')).filter(f => new RegExp('^' + g + '_.*\\.js$').test(f)).map(f => f.replace(/^\d_|\.js$/g, ''))).filter(k => !ONLY.length || ONLY.indexOf(k || 'base') >= 0);
+    const keys = [''].concat(fs.readdirSync(path.join(R, 'vs', 't')).filter(f => new RegExp('^' + g + '_.*\\.js$').test(f)).map(f => f.replace(/^\d_|\.js$/g, ''))).filter(k => !/^say/.test(k))   /* 口說主題在 say.html，另外量（_verify_say5.js） */.filter(k => !ONLY.length || ONLY.indexOf(k || 'base') >= 0);
     for (const k of keys) { const r = await p.evaluate(async k => { await new Promise(o => VS._load(k, o)); const B = VS.bk(), S = VS.st(), bad = []; let n = 0; const rc = e => e.getBoundingClientRect();
         document.body.classList.toggle('one1', !!window.__ONE1); const SD = window.__ONE1 ? [0] : [0, 1], SPK = document.getElementById('vspk');
         /* 按鈕裡每一段真的字（A B C D、鎖頭不算）：字的框、字的大小 */

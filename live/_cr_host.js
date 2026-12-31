@@ -53,7 +53,7 @@ function crDraw(){var c=H.cls||'';if(CRS.cls!==c){CRS.cls=c;CRS.set=crSets()[0][
   $('#hcr .in').innerHTML=h;if(CRS.vq)vsqApply();crWhoStart()}
 /* 第五十九次 老師 1-(1)：設定 畫面 就 看得到 誰 已經 登入；全班 到齊 ➜〔▶ 開始〕發光 */
 function crWhoStart(){var c=H.cls;if(!c||!LDB.on())return;if(CRS.wst)CRS.wst();clearInterval(CRS.wtm);
-  var dw=function(){var e=$('#crwho');if(!e){if(CRS.wst){CRS.wst();CRS.wst=null}clearInterval(CRS.wtm);return}var L=online().filter(function(id){return id.slice(0,3)===String(c)});e.innerHTML=whoHTML(L,c);whoBtn('#crstart',clsSize(c)&&L.length>=clsSize(c))};
+  var dw=function(){var e=$('#crwho');if(!e){if(CRS.wst){CRS.wst();CRS.wst=null}clearInterval(CRS.wtm);return}var L=online().filter(function(id){return id.slice(0,3)===String(c)});e.innerHTML=typeof vzT==='function'?vzT(whoHTML(L,c)):whoHTML(L,c);whoBtn('#crstart',clsSize(c)&&L.length>=clsSize(c))};
   CRS.wst=LDB.poll('rooms/'+LV.room(c)+'/p',1500,function(v){seeP(v);dw()});CRS.wtm=setInterval(dw,2000);dw()}
 function crShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 /* 2026-12-20 第一百四十一次：🏁 期末〔新版〕（f2a～f2e）題庫 加密 ➜ 開始 的 時候 把 鑰匙 寫到 rooms/0班/k2（平板 只 收 3 小時 內 的），〔⏹ 結束〕刪掉。
@@ -65,10 +65,12 @@ function f2C(c){return !!c&&(/^f2[a-er]/.test(c.set||'')||(c.set==='vs'&&/^f2[a-
 function crStart(){var m=$('#crmsg');if(!crGr()){m.textContent='請 先 選 班';return}var gs=crGs().map(function(g){return g[0]}).filter(function(id){return CRS.gs.indexOf(id)>=0});
   if(!gs.length&&!crX()){m.textContent='② 請 選 遊戲';return}if(crX())CRS.m='self';if(!LDB.on()){m.textContent='📶 現場任務 還沒 設定 Firebase';return}
   var deck=[];if(CRS.m==='sync')gs.forEach(function(id){var B=CD().B[CRS.set][id]||[];crShuf(B.map(function(_,i){return i})).slice(0,8).forEach(function(i){deck.push([id,i])})});
-  var cfg={on:1,t:Date.now(),set:CRS.set,gs:gs,m:CRS.m,q:CRS.m==='sync'?0:-1,deck:deck};if(crX()){cfg.d=crMin()*60000;cfg.left=cfg.d;cfg.fin=0}if(CRS.set==='az')cfg.as=CRS.as||25;if(CRS.set==='pm')cfg.pk=CRS.pk||'srA';if(CRS.set==='go')cfg.pk=goPk();if(CRS.set==='h4')cfg.pk=h4Pk();if(CRS.set==='r2s')cfg.pk=CRS.r2k||'1';if(CRS.set==='l3b'){cfg.pk=CRS.l3k||'1';cfg.sp=CRS.l3s==='b'?'b':'a'}if(CRS.set==='se')cfg.sp=CRS.seS==='b'?'b':'a';if(pk5On())cfg.pk5=1;if(CRS.set==='spl'){cfg.pk=CRS.spk||'1';cfg.sm=CRS.spm||'ty'}if(CRS.set==='vs'){cfg.vm='e';cfg.qs=CRS.vqs||15;cfg.vn=vsVn();cfg.tp=CRS.vtp||'';cfg.tg=vsTg();cfg.pm=vsPm()}if(CRS.set==='snd'){cfg.pk=CRS.sndk||'a';cfg.two=CRS.snd2?1:0;cfg.sm=CRS.snds==='b'&&!CRS.snd2?'b':'a';cfg.ph=1}H.code=LV.room(H.cls);m.textContent='⏳ 開始 中…';
+  var cfg={on:1,t:Date.now(),set:CRS.set,gs:gs,m:CRS.m,q:CRS.m==='sync'?0:-1,deck:deck};if(crX()){cfg.d=crMin()*60000;cfg.left=cfg.d;cfg.fin=0}if(CRS.set==='az')cfg.as=CRS.as||25;if(CRS.set==='pm')cfg.pk=CRS.pk||'srA';if(CRS.set==='go')cfg.pk=goPk();if(CRS.set==='h4')cfg.pk=h4Pk();if(CRS.set==='r2s')cfg.pk=CRS.r2k||'1';if(CRS.set==='l3b'){cfg.pk=CRS.l3k||'1';cfg.sp=CRS.l3s==='b'?'b':'a'}if(CRS.set==='se')cfg.sp=CRS.seS==='b'?'b':'a';if(pk5On())cfg.pk5=1;if(CRS.set==='spl'){cfg.pk=CRS.spk||'1';cfg.sm=CRS.spm||'ty'}if(CRS.set==='vs'){cfg.vm='e';cfg.qs=CRS.vqs||15;cfg.vn=vsVn();cfg.tp=CRS.vtp||'';cfg.tg=vsTg();cfg.pm=vsPm();if(CRS.vduo)cfg.duo=CRS.vduo}if(CRS.set==='snd'){cfg.pk=CRS.sndk||'a';cfg.two=CRS.snd2?1:0;cfg.sm=CRS.snds==='b'&&!CRS.snd2?'b':'a';cfg.ph=1}H.code=LV.room(H.cls);m.textContent='⏳ 開始 中…';
   if(f2C({set:CRS.set,tp:CRS.vtp})&&!CRS.k2ok){m.textContent='🔑 準備 期末〔新版〕的 鑰匙…';f2HostKey(function(k){if(!k){m.textContent='❌ 沒有 通關密語（或 打錯），請 再 按 一次〔▶ 開始〕';return}LDB.must('PUT','rooms/'+H.code+'/k2',{k:k,t:Date.now()},6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}CRS.k2ok=1;crStart();CRS.k2ok=0})});return}
   if(crX()&&!crLW()&&CRS.set!=='snd'&&CRS.set!=='c25'&&CRS.set!=='l34'&&CRS.set!=='se'&&CRS.set!=='l3b'&&CRS.set!=='pm'&&CRS.set!=='go'&&CRS.set!=='h4'&&CRS.set!=='r2s'&&CRS.set!=='vs'&&CRS.set!=='f2r'&&crMin()<=10&&!CRS.qgDone){m.textContent='⏳ 找 這一班 最常 錯 的 3 關…';crQG(function(qg){CRS.qgDone=1;CRS.k2ok=1;crStart();CRS.qgDone=0;CRS.k2ok=0},1);return}if(crX()&&!crLW()&&CRS.set!=='snd'&&CRS.set!=='c25'&&CRS.set!=='l34'&&CRS.set!=='se'&&CRS.set!=='l3b'&&CRS.set!=='pm'&&CRS.set!=='go'&&CRS.set!=='h4'&&CRS.set!=='vs'&&CRS.set!=='f2r'&&crMin()<=10){cfg.qk=1;cfg.qg=CRS.qg||[]}   /* 第三十八次 C44 ④ B：5／8／10 分鐘 ＝ ⚡ 快速 模式 */
-  LDB.must('PUT','rooms/'+H.code+'/cr',cfg,6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}if(cfg.set==='h4')h4Did(cfg.pk);CRS.cfg=cfg;CRS.ended=0;CRS.rv=false;CRS.ans={};CRS.crp={};CRS.lbp={};CRS.t0=Date.now();crHFetch(H.code);crPrevB();crRun();scr('hcrr');crPoll();if(cfg.d)crTick()})}
+  LDB.must('PUT','rooms/'+H.code+'/cr',cfg,6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}if(cfg.set==='h4')h4Did(cfg.pk);CRS.cfg=cfg;CRS.ended=0;CRS.rv=false;CRS.ans={};CRS.crp={};CRS.lbp={};CRS.t0=Date.now();crOld(cfg);crHFetch(H.code);crPrevB();crRun();scr('hcrr');crPoll();if(cfg.d)crTick()})}
+/* 2027-01-01：開始的時候先記下「雲端已經有哪些作答」➜ 錯題分析只算這一場新來的。以前只看時間（往前多算 1 分鐘）：老師很快再開一場，會把上一場的錯題也算進來 */
+function crOld(cfg){CRS.old=null;if(!LDB.get)return;LDB.get('rooms/'+H.code+'/crw').then(function(v){if(CRS.cfg!==cfg)return;var o={};Object.keys(v||{}).forEach(function(id){Object.keys(v[id]||{}).forEach(function(u){o[id+'/'+u]=1})});CRS.old={t:cfg.t,o:o}},function(){})}
 function crPoll(){if(CRS.stop)CRS.stop();var room=H.code,cfg=CRS.cfg;if(!cfg)return;
   var a=LDB.poll('rooms/'+room+'/crp',1200,function(v){CRS.crp=v||{};crRun()}),b=LDB.poll('rooms/'+room+'/cra',1000,function(v){CRS.ans=v||{};crRun()}),d=LDB.poll('rooms/'+room+'/p',1500,function(v){seeP(v);crRun()});CRS.stop=function(){a();b();d()};hqr(true)}
 function crName(){if(say5(CRS.cfg))return '🎤 '+(sayG(CRS.cfg)===3?'三':'四')+'年級 期末句型 口說'+(sayB(CRS.cfg)?'〔基礎〕':'')+(sayB(CRS.cfg)?'':' ')+'5 題';if(CRS.cfg.set==='snd')return '🎤 字母的聲音 '+SNN[CRS.cfg.pk==='o'?'o':'a'];if(CRS.cfg.set==='h4')return '🎰 拼音拉霸機 · '+h4Nm(CRS.cfg.pk);for(var i=0;i<CD().sets.length;i++)if(CD().sets[i][0]===CRS.cfg.set)return CD().sets[i][1];return ''}
@@ -120,7 +122,7 @@ document.addEventListener('click',function(e){var t=e.target,c=function(s){retur
   if((b=c('[data-crg]'))){var id=b.getAttribute('data-crg'),i=CRS.gs.indexOf(id);if(i>=0)CRS.gs.splice(i,1);else CRS.gs.push(id);crDraw();return}
   if((b=c('[data-cra]'))){CRS.gs=b.getAttribute('data-cra')==='1'?crGs().map(function(g){return g[0]}):[];crDraw();return}
   if((b=c('[data-cras]'))){CRS.as=+b.getAttribute('data-cras');crDraw();return}   /* 第五十二次 第 7 點：🔠 A～Z 一頁 幾 秒 */
-  if((b=c('[data-crmin]'))){CRS.min=+b.getAttribute('data-crmin');CRS.minSet=CRS.set+'|'+(String((H&&H.cls)||'').charAt(0)==='4');   /* 第四十七次：以前 記 的 跟 crMin 比 的 不一樣 ➜ 按了 分鐘 又 變回 預設 */crDraw();return}
+  if((b=c('[data-crmin]'))){crMin();CRS.min=+b.getAttribute('data-crmin');   /* 先對好「哪一種玩法」再記：以前選了四選一以外的玩法，按 20 分鐘又變回 15（2027-01-01 發現；第四十七次修過一半）*/crDraw();return}
   if((b=c('[data-crm]'))){CRS.m=b.getAttribute('data-crm');crDraw();return}
   if(c('#crstart')){crStart();return}if(c('#crback')||c('#crback2')||c('#crhome')){setDraw();scr('hset');return}if(c('.crprev')){crPrev();return}
   if(c('#crrv')){CRS.rv=true;crRun();return}if(c('#crnx')){crNext();return}if(c('#crend')){if(CRS.cfg&&CRS.cfg.d&&!CRS.cfg.fin){crUp();return}crEnd();return}
@@ -210,8 +212,8 @@ function crFb(c){var room=H.code,P='rooms/'+room+'/',a=Date.now(),e=a+(window.__
 /* 有作答的平板是不是都寫完了：兩個人一台的時候，兩個號碼共用一台（fbd 只記一個），所以用「上鎖名單 lk」的台數比 */
 function crFbT(v,c){var L=CRS.lkv||{},ids=Object.keys(L).filter(function(x){return L[x]===c.t});return ids.length>0&&ids.every(function(x){return v[x]===c.t})}
 function crShowX(){var c=CRS.cfg||CRS.lastX;if(!c)return;CRS.lastX=c;crHSave(c);if(CRS.casv!==c.t){CRS.casv=c.t;var A=crRows().filter(function(x){return x.n>0&&!x.few}).map(function(x){return x.s});if(A.length)caSave(c.set,A.reduce(function(x,y){return x+y},0)/A.length,A.length,c.t)}if(CRS.stop){CRS.stop();CRS.stop=null}var L=crRows().filter(function(x){return x.n>0&&!x.few}),st=$('#crgl');
-  if(!st){st=document.createElement('div');st.id='crgl';st.innerHTML='<div id="crgls"></div><div class="crglb"><span class="crlk"></span><span id="awb2"></span><button id="crxs" class="ghost">⏭ 直接 看 頒獎台</button><button id="crxa" class="ghost">🔁 再 看 一次</button><button id="crxe" class="big go">⏹ 結束（學生 回 現場任務）</button></div>';document.body.appendChild(st)}
-  st.classList.add('on');var S=$('#crgls');$('#awb2').innerHTML=AWD.bar();
+  if(!st){st=document.createElement('div');st.id='crgl';st.innerHTML='<div id="crgls"></div><div class="crglb"><span class="crlk"></span><span id="awb2"></span><button id="crxs" class="ghost">⏭ 直接 看 頒獎台</button><button id="crxa" class="ghost">🔁 再 看 一次</button><button id="crxe" class="big go">⏹ 結束<i class="awsm">（學生 回 現場任務）</i></button></div>';document.body.appendChild(st)}
+  st.classList.add('on');var S=$('#crgls');$('#awb2').innerHTML=AWD.bar();$('#crxs').style.display='';
   if(!L.length){AWD.stop(S);S.className='';S.innerHTML='<div class="crnone">'+(say5(c)?'這一場還沒有人說完 5 題':'這一場 還沒有 人 答題')+'</div>';return}
   /* 2026-11-03 第四十二次 第 4 點（老師）：新 頒獎 典禮 AWD：開場 ➜ 第 10～6 名 ➜ 第 5、4 名 ➜ 第 3、2 名 升 上 頒獎台 ➜ 心跳 懸疑 3 2 1 ➜ 第 1 名 ➜ 全部 站 上 頒獎台；
      3D 舞台、每一次 不同 主題＋配樂；班級 號碼＋中文 全名；下面〔🦸 戰士〕〔🐾 寵物〕〔⚔ 武器〕〔🎵 配樂〕開／關 */
@@ -354,7 +356,7 @@ function vsD(a,b){var d=Math.round((a-(+b))*10)/10;return (d>=0?'＋':'－')+Mat
 function vsProg(L){var o=$('#crpg');if(!o)return;var T=vsTop(L),K=L.filter(vsKeep);
   o.innerHTML=(T.length?T.map(function(t,i){var x=t.x;return '<div class="vsg'+(i===0?' g1':'')+'"><span class="vsgr">'+(i+1)+'</span>'+heroI(x.id,'crhim')+'<span class="vsgn">'+nmI(x.id)+'<small>💯 '+vsD(x.s,x.b0)+(x.b1!=null&&crGP((CRS.cfg||CRS.lastX||{}).set)?'　⚡ '+vsD(x.gp,x.b1):'')+'</small></span><b class="vsgp">📈 ＋'+t.p+'</b></div>'}).join('')
     :'<div class="vsge">🌱 答 滿 5 題、而且 以前 玩過 的 人，進步 了 就 會 出現 在 這裡</div>')+(K.length?'<div class="vsgk">🛡 保持 滿分：'+K.map(function(x){return nmI(x.id)}).join('、')+'</div>':'')}
-function vsAfterAwd(){clearTimeout(CRS.vsT);CRS.vsT=setTimeout(function(){var g=$('#crgl');if(!g||!g.classList.contains('on')||$('#vsgo'))return;var b=$('#awb2');if(b)b.insertAdjacentHTML('afterbegin','<button id="vsgo" class="big go">🌟 下一個：進步 之星 ➜</button>')},window.__AWDFAST?50:5000)}
+function vsAfterAwd(){clearTimeout(CRS.vsT);CRS.vsT=setTimeout(function(){var g=$('#crgl');if(!g||!g.classList.contains('on')||$('#vsgo'))return;var b=$('#awb2');if(b)b.insertAdjacentHTML('afterbegin','<button id="vsgo" class="big go">🌟 下一個：進步 之星 ➜</button>');$('#crxs').style.display='none'},window.__AWDFAST?50:5000)}
 function vsGrow(){var c=CRS.cfg||CRS.lastX;if(!c)return;try{AWD.stop($('#crgls'))}catch(e){}var L=crRows();
   var T=vsTop(L),rows=T.map(function(t,i){var x=t.x;return {rk:i+1,nm:nmI(x.id),hero:heroI(x.id,'grhi'),pr:t.p,ds:vsD(x.s,x.b0),dg:x.b1!=null&&crGP(c.set)?vsD(x.gp,x.b1):''}});
   var g=$('#vsgrow');if(!g){g=document.createElement('div');g.id='vsgrow';document.body.appendChild(g)}
@@ -512,8 +514,9 @@ if(typeof lvHL==='function'){lvHL=function(id){return crHMerge('crh_lv_'+id)};
    要 看 的 人 ＝ 這一場 有 作答 進度（crp）的 座號；兩人 一台 的 第 2 個 人（別人 的 p）不 算 一台。 */
 function crLk(t){if(!t||!H.code)return;clearInterval(CRS.lkT);var end=Date.now()+90000,room=H.code,P=JSON.parse(JSON.stringify(CRS.crp||{}));
   function draw(v){CRS.lkv=v||{};var lk=v||{},want=Object.keys(P).filter(function(id){return P[id]&&P[id].t===t}),pt={};want.forEach(function(id){if(P[id].p)pt[P[id].p]=1});
-    want=want.filter(function(id){return !pt[id]||lk[id]===t});var done=want.filter(function(id){return lk[id]===t}),no=want.filter(function(id){return lk[id]!==t});
-    var txt=!want.length?'':'🔒 <b>'+done.length+'</b> 台 鎖好 了'+(no.length?'｜⏳ 還 沒 回應：'+no.sort().map(function(id){return ('0'+(+id.slice(3))).slice(-2)}).join('、'):'｜✅ 全部 鎖好 了');
+    /* 左右對戰兩個人一台：平板只用一個號碼回報，crp 裡的 dv ＝ 那一個號碼 ➜ 以前左邊的人一直被寫成「還沒回應」（2027-01-01 修好）*/
+    var dv=function(id){return P[id].dv||id},ok=function(id){return lk[id]===t||lk[dv(id)]===t},U={};want=want.filter(function(id){return !pt[id]||lk[id]===t});want.forEach(function(id){if(ok(id))U[dv(id)]=1});var done=Object.keys(U),no=want.filter(function(id){return !ok(id)});
+    var txt=!want.length?'':'🔒 <b>'+done.length+'</b> 台 '+(no.length?'':'都 ')+'鎖好 了'+(no.length?'｜⏳ 還 沒 回應：'+no.sort().map(function(id){return ('0'+(+id.slice(3))).slice(-2)}).join('、'):' ✅');
     [].forEach.call(document.querySelectorAll('.crlk'),function(e){e.innerHTML=txt;e.classList.toggle('ok',!!want.length&&!no.length)})}
   function go(){LDB.get('rooms/'+room+'/lk').then(draw,function(){});if(Date.now()>end)clearInterval(CRS.lkT)}
   draw({});go();CRS.lkT=setInterval(go,1500)}

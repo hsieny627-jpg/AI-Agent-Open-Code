@@ -34,9 +34,9 @@ function AWDSRC() {
   /* ── 8 種 揭曉 特效 ── */
   A.FX = [['flip', '🃏 魔法 卡 翻轉'], ['drop', '☄️ 流星 降落'], ['door', '🚪 黃金 大門'], ['cube', '🧊 光之 方塊'], ['rise', '🛗 升降台'], ['beam', '🛸 光束 傳送'], ['shatter', '💥 水晶 碎裂'], ['coin', '🪙 金幣 旋轉']];
   A.SH = function () { var d = { h: 1, p: 1, w: 1, m: 1 }; try { var v = JSON.parse(ls('awd_show') || 'null'); if (v) for (var k in d) if (v[k] != null) d[k] = v[k] ? 1 : 0; } catch (e) { } return d; };
-  A.bar = function () { var s = A.SH(); return '<span class="awbar">' + [['h', '🦸 戰士'], ['p', '🐾 寵物'], ['w', '⚔ 武器'], ['m', '🎵 配樂']].map(function (x) { return '<button class="awt' + (s[x[0]] ? ' on' : '') + '" data-awt="' + x[0] + '">' + x[1] + '：' + (s[x[0]] ? '開' : '關') + '</button>'; }).join('') + '</span>'; };
+  A.bar = function () { var s = A.SH(); return '<span class="awbar">' + [['h', '🦸 戰士'], ['p', '🐾 寵物'], ['w', '⚔ 武器'], ['m', '🎵 配樂']].map(function (x) { return '<button class="awt' + (s[x[0]] ? ' on' : '') + '" data-awt="' + x[0] + '" title="' + x[1].split(' ')[1] + '"><i class="awi">' + x[1].split(' ')[0] + '</i><span class="awx"> ' + x[1].split(' ')[1] + '：' + (s[x[0]] ? '開' : '關') + '</span></button>'; }).join('') + '</span>'; };
   document.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-awt]') : null; if (!b) return; var k = b.getAttribute('data-awt'), s = A.SH(); s[k] = s[k] ? 0 : 1; ls('awd_show', JSON.stringify(s));
-    [].forEach.call(document.querySelectorAll('[data-awt="' + k + '"]'), function (x) { x.classList.toggle('on', !!s[k]); x.textContent = x.textContent.replace(/：.*$/, '') + '：' + (s[k] ? '開' : '關'); });
+    [].forEach.call(document.querySelectorAll('[data-awt="' + k + '"]'), function (x) { x.classList.toggle('on', !!s[k]); var t = x.querySelector('.awx') || x; t.textContent = t.textContent.replace(/：.*$/, '') + '：' + (s[k] ? '開' : '關'); });
     [].forEach.call(document.querySelectorAll('.awd'), function (h) { h.classList.toggle('no-' + k, !s[k]); });
     if (k === 'm' && A.M) A.M.mute(!s.m); });
 
@@ -256,6 +256,7 @@ const CSS = `
 .awd .awgrp.r1.show:before{animation:awCr 1.6s 1.1s cubic-bezier(.3,1.6,.5,1) both,awCw 2s 2.8s ease-in-out infinite alternate}@keyframes awCr{0%{opacity:0;transform:translate(-50%,-300%) rotate(-30deg)}100%{opacity:1;transform:translateX(-50%)}}@keyframes awCw{to{transform:translateX(-50%) translateY(-8px) rotate(6deg)}}
 .awd.fin .awgrp.r1 .awp{animation:awGl 1.4s ease-in-out infinite alternate}@keyframes awGl{to{box-shadow:0 0 90px var(--aw1),0 0 160px color-mix(in srgb,var(--aw1) 60%,transparent)}}
 .awbar{display:inline-flex;flex-wrap:wrap;gap:8px}.awbar .awt{min-height:52px;min-width:120px;border-radius:14px;border:3px solid #556;background:#1A1F33;color:#9AA3B8;font:inherit;font-size:clamp(17px,2.2vh,22px);font-weight:700;cursor:pointer}
+.awbar .awi{font-style:normal}
 .awbar .awt.on{border-color:#7BF0A8;background:#173A28;color:#fff}
 .awd .awcap.rest{top:50%}.awd .awst{display:flex;flex-direction:column;align-items:center;gap:6px}
 .awd .aws{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:14px;min-width:min(78vw,720px);transform:translateX(calc((var(--i) - (var(--n) - 1) / 2) * -26px));padding:6px 22px;border-radius:12px 12px 4px 4px;font-size:clamp(22px,3.4vh,36px);font-weight:900;color:#fff;
