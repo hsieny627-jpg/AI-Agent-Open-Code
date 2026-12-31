@@ -40,7 +40,7 @@
     if (!na) { sd.n++; sd.ok += r.p / 20; sd.pt += r.p * 50; if (ok) sd.hit++; sd.Q.push(s5Item(r, id)); if (!ok) sd.W.push({ f: x.f, i: id }); }
     sd.an.push(SAYAN.pack(r, x.i, x.f, q)); sd.rs[sd.an.length - 1] = r; s5Pub(); s5Cloud(sd); s5Keep(); }
   /* 說錯的那一題重新說過了（老師訊息 184）：記在同一筆，分數不變 */
-  function s5Redo(k, r) { var sd = S && S.side[k], j = sd ? sd.rs.indexOf(r) : -1; if (j < 0 || !sd.an[j]) return; sd.an[j].rd = r.rd; s5Cloud(sd); s5Keep(); }
+  function s5Redo(k, r) { var sd = S && S.side[k], j = -1, x; if (!sd) return; for (x in sd.rs) if (sd.rs[x] === r) j = +x; if (j < 0 || !sd.an[j]) return; sd.an[j].rd = r.rd; s5Cloud(sd); s5Keep(); }
   function s5Next() { if (!S || S.over) return; if (S.r < 5) { round(); return; } var L = [0, 1].map(function (k) { var sd = S.side[k]; return sd && sd.na.length ? sd.na.shift() : null; });
     if (L[0] || L[1]) { s5Again(L); return; } if (a3due()) { a3war(s5End); return; } s5End(); }
   /* 補說：同一種題型，換一個字（剛剛已經聽過正確的說法 ➜ 不可以出同一句）*/
