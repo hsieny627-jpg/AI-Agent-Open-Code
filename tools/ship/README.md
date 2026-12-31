@@ -9,3 +9,7 @@
 2. `FIN2P=… bash $SP/w7/ship2.sh 網頁1 網頁2 > $SP/act/ship2.out 2>&1` ➜ 打得開、守門、推 main、合併回工作分支。
 3. 2～5 分鐘以後 `bash $SP/ons/cmp.sh 檔名…` ➜ OK ＝ 線上是新的。
 - 合併撞在一起：先確認 main 上的跟工作分支一樣，再 `git checkout --ours`。`sheet.py 輸出.jpg 欄數 每張寬 圖…` ＝ 拼照片。
+
+語音工具（新對話要做新錄音的時候才裝；做法看 `tools/tts_gen.py` 最上面）：
+- `pip install sherpa-onnx lameenc numpy pyworld onnxruntime`；聲音模型兩個（女生 `vits-piper-en_US-hfc_female-medium`、男生 `vits-piper-en_US-hfc_male-medium`）在 https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models ，放進 `$SP/tts/models`，再 `export TTS_MODELS=$SP/tts/models`。
+- 做好以後一定要聽寫檢查（安靜、教室吵、很吵、平板喇叭、快一點），存成 mp3 以後再聽寫一次：存檔前五種全對，存檔以後不一定對（12/31 的 I’m short. 就是這樣）。
