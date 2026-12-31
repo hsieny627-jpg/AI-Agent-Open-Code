@@ -12,14 +12,24 @@ const SLOT = [
   ['q4', '回答：他／她在哪裡？', 'He’s／She’s in the ___.', 's5', q => !/^I’m /.test(q.ae)],
   ['q5', '回答：你在哪裡？', 'I’m in the ___.', 's5', q => /^I’m /.test(q.ae)]
 ];
-/* 口說試用頁四年級的題目（TOP[4]）➜ 這一個主題 */
+/* 三年級（老師 2026-12-31 訊息 177「三年級口說的 5 題，可以用這 5 種句型」）*/
+const SLOT3 = [
+  ['q1', '回答：你是嗎？', 'Yes, I am.／No, I’m not.', 's3', () => true],
+  ['q2', '問：你是嗎？', 'Are you ___?', 's2', () => true],
+  ['q3', '說他／她', 'He’s／She’s ___.', 's4', () => true],
+  ['q4', '說我／你', 'I’m／You’re ___.', 's5', () => true],
+  ['q5', '回答：我不是，我是', 'No, I’m not. I’m ___.', 's6', () => true]
+];
+/* 口說試用頁的題目（TOP[3]、TOP[4]）➜ 這一個主題 */
 function topic(src) {
-  const qs = []; SLOT.forEach(([f, , , from, ok], n) => { const L = src.qs.filter(q => q.f === from && ok(q)); if (L.length < 4) throw new Error('口說 5 題：第 ' + (n + 1) + ' 題不到 4 種'); L.forEach(q => qs.push(Object.assign({}, q, { i: qs.length, f }))); });
-  return { k: K, g: 4, nm: NM, css: src.css, qs, seq: SLOT.map(s => s[0]), sqp: 0, ls: 0, max: 5, s5: SLOT.map(s => [s[1], s[2]]) };
+  const g = src.g === 3 ? 3 : 4, SL = g === 3 ? SLOT3 : SLOT;
+  const qs = []; SL.forEach(([f, , , from, ok], n) => { const L = src.qs.filter(q => q.f === from && ok(q)); if (L.length < 4) throw new Error('口說 5 題：第 ' + (n + 1) + ' 題不到 4 種'); L.forEach(q => qs.push(Object.assign({}, q, { i: qs.length, f }))); });
+  return { k: K, g, nm: g === 3 ? NM3 : NM, css: src.css, qs, seq: SL.map(s => s[0]), sqp: 0, ls: 0, max: 5, s5: SL.map(s => [s[1], s[2]]) };
 }
 /* 〔基礎〕（老師 2026-12-30 訊息 166：「[基礎]題 : 請您直接告訴學生 : 要唸什麼英文句子」）：同樣 5 種問答句、同一份題目（第幾題 i 也一樣），直接給句子，先聽 2 次再說 */
-const KB = 'sayb', NMB = '🎤 四年級 期末句型 口說〔基礎〕5 題';
-function basic(T) { return Object.assign({}, T, { k: KB, nm: NMB, md: 'b', qs: T.qs.map(q => Object.assign({}, q, { t: '看著句子說｜' + q.ae, spk: Object.assign({}, q.spk, { md: 'b' }) })) }); }
+const KB = 'sayb', NMB = '🎤 四年級 期末句型 口說〔基礎〕5 題', NM3 = '🎤 三年級 期末句型 口說 5 題', NMB3 = '🎤 三年級 期末句型 口說〔基礎〕5 題';
+function basic(T) { return Object.assign({}, T, { k: KB, nm: T.g === 3 ? NMB3 : NMB, md: 'b', qs: T.qs.map(q => Object.assign({}, q, { t: '看著句子說｜' + q.ae, spk: Object.assign({}, q.spk, { md: 'b' }) })) }); }
 const N = 47;   /* 一共幾種（12＋6＋5＋20＋4；I’m in the … 有一間沒有錄音）；vs/_say_build.js 會核對 */
-const entry = { k: K, nm: NM, sec: SEC, n: N, ls: 0, max: 5, say: 1 }, entryB = Object.assign({}, entry, { k: KB, nm: NMB });
-module.exports = { K, NM, KB, NMB, SEC, SLOT, N, topic, basic, entry, entryB };
+const N3 = 64;   /* 三年級：16＋8＋16＋16＋8 */
+const entry = { k: K, nm: NM, sec: SEC, n: N, ls: 0, max: 5, say: 1 }, entryB = Object.assign({}, entry, { k: KB, nm: NMB }), entryB3 = Object.assign({}, entry, { k: KB, nm: NMB3, n: N3 });
+module.exports = { K, NM, KB, NMB, SEC, SLOT, SLOT3, NM3, NMB3, N, N3, topic, basic, entry, entryB, entryB3 };
