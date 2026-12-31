@@ -39,8 +39,8 @@ for (const g of [3, 4]) {
     const FAM4 = [['brother', '哥哥'], ['sister', '姊姊'], ['grandma', '奶奶'], ['grandpa', '爺爺']];
     { const m = LN['Where is your mom?'], mz = AZ['Where is your mom?'], lv = LN['I am in the living room.'], lz = AZ['I am in the living room.']; if (!m || !mz || !lv || !lz) ERR.push('四年級缺 Where is your mom? 或 I am in the living room.');
       else { FAM4.forEach(([w, z]) => { const en = 'Where is your ' + w + '?'; if (!LN[en]) LN[en] = m.slice(0, -1).concat([[w + '?', z]]); if (!AZ[en]) AZ[en] = mz.replace('媽媽', z); }); const en = 'I’m in the living room.'; if (!LN[en]) LN[en] = [['I', '我'], ['’m', '是']].concat(lv.slice(2)); if (!AZ[en]) AZ[en] = lz; } }
-    /* 口說 5 題：每一回合都要換單字 ➜ 多 5 題（nw ＝ 後來加的；🔒 只可以接在後面，試用頁 4_say.js 不放） */
-    const n0 = Q.length; FAM4.forEach(([w]) => say('s2', 'Where is your ' + w + '?')); pic('s5', 'r_liv_I', '看圖，聽問題，用英文回答', 'Where are you?', 'I’m in the living room.'); if (Q.length !== n0 + 5) ERR.push('四年級新的 5 題，少了 ' + (n0 + 5 - Q.length) + ' 題（沒有中文或錄音）'); Q.slice(n0).forEach(q => { q.nw = 1; });
+    /* 口說 5 題：每一回合都要換單字 ➜ 多 4 題（nw ＝ 後來加的；🔒 只可以接在後面，試用頁 4_say.js 不放）。FAM4 最後一個人先不放（2027-01-01，等老師說可以；加的時候只可以接在最後面） */
+    const n0 = Q.length; FAM4.slice(0, 3).forEach(([w]) => say('s2', 'Where is your ' + w + '?')); pic('s5', 'r_liv_I', '看圖，聽問題，用英文回答', 'Where are you?', 'I’m in the living room.'); if (Q.length !== n0 + 4) ERR.push('四年級新的 4 題，少了 ' + (n0 + 4 - Q.length) + ' 題（沒有中文或錄音）'); Q.slice(n0).forEach(q => { q.nw = 1; });
   }
   /* 對照句：電腦用來分辨「說的是不是這一句」➜ 選字不一樣的 8 句 */
   const NEW3 = q => q.nw || g === 3 && /^s[456]$/.test(q.f), ALL = [...new Set(Q.map(q => q.en))], ALL0 = [...new Set(Q.filter(q => !NEW3(q)).map(q => q.en))], ws = s => s.toLowerCase().replace(/[.,?!]/g, '').replace(/[’]/g, "'").split(' '), foil = (en, n, L) => { const W = ws(en), sc = s => ws(s).filter(w => W.indexOf(w) >= 0).length / Math.max(W.length, ws(s).length); return L.filter(s => s !== en && sc(s) < .55).map((s, i) => [(i * 7 + n * 3) % 31, s]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]); };
