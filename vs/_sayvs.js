@@ -6,11 +6,13 @@
   function sayRound() { var c = S.cur, my = S; clearInterval(S.tk); c.T = 1e9; c.rev = 1; lsnOff(); document.body.classList.remove('lsn'); document.body.classList.add('sayq'); S.sn = (S.sn || 0) + 1; S.skq = [null, null]; scores();
     if (S.s5) [0, 1].forEach(function (k) { if (S.side[k] && !c.q[k]) { var h = $('#h' + k), w = c.q[1 - k]; h.className = 'syh ' + (k ? 'r' : 'l'); h.innerHTML = ''; SAY.cov(h, '<i>🤫</i><b>請安靜</b><span>' + esc(vno(1 - k)) + '再說一次' + (w && w.rd5 >= 0 ? '（剛剛平板聽不清楚）' : '') + '</span>'); } });
     var side = function (k) { var x = c.q[k]; return x ? { h: $('#h' + k), who: vno(k), q: sayQ(x.i) } : null; };
+    var gem = function (k, ok) { var sd = S.side[k]; var hd = $('#h' + k + ' .syhd'), n5 = (S.r - 1) % 5 + 1, L = sd.a3.slice(-n5), g = $('#h' + k + ' .sygm'); if (hd && g) { g.innerHTML = [0, 1, 2, 3, 4].map(function (j) { return '<i class="' + (L[j] && L[j][1] ? 'g' : '') + (j === n5 - 1 && ok ? ' new' : '') + '">💎</i>'; }).join(''); SAY.fit($('#h' + k)); } };
     S.off = SAY.round({ sides: [side(0), side(1)], first: S.sn % 2 ? 0 : 1, dead: function () { return S !== my || !!S.over || S.cur !== c; },
       each: function (k, r) { var sd = S.side[k], x = c.q[k], ok = r.kind === 'ok'; if (S.s5) s5Each(k, r); else { if (r.kind !== 'na') { sd.n++; sd.ok += r.p / 20; sd.pt += r.p * 50; sd.Q.push([ok ? 1 : 0, ok ? 0 : 1, r.p, 0, r.b / 10, oi(x.i)]); } S.skq[k] = ok ? [1, 0, 0, 0, r.b >= 10 ? .95 : r.b >= 9 ? .75 : .55] : null;
         if (!ok || r.hint) { sd.pend.push({ f: x.f, i: oi(x.i), r: S.r }); sd.W.push({ f: x.f, i: oi(x.i) }); } (sd.a3 = sd.a3 || []).push([x.i, ok ? 1 : 0]); } scores();
         /* 💎 說對一題 ＝ 一顆能量石（按了提示也有）；5 題以後 PK，能量石越多，一開始的武器越強（_vs.js a3war 的 p5）*/
-        var hd = $('#h' + k + ' .syhd'), n5 = (S.r - 1) % 5 + 1, L = sd.a3.slice(-n5), g = $('#h' + k + ' .sygm'); if (hd && g) { g.innerHTML = [0, 1, 2, 3, 4].map(function (j) { return '<i class="' + (L[j] && L[j][1] ? 'g' : '') + (j === n5 - 1 && ok ? ' new' : '') + '">💎</i>'; }).join(''); SAY.fit($('#h' + k)); } },
+        gem(k, ok); },
+      gem: function (k) { gem(k, false); }, redo: function (k, r) { if (S.s5) s5Redo(k, r); },
       done: function () { strike(function () { document.body.classList.remove('sayq'); if (S.s5) { s5Next(); return; } if (a3due()) { a3war(round); return; } round(); }); } }); }
   function sayTry() { var g = VSTRY.g, two = VSTRY.two || !VSTRY.one, demo = /[?&]demo=1/.test(location.search), BK2 = '<a class="vbig" href="../listen/2026-12-29_SAY/index.html">⬅ 回試玩頁</a>'; VSTRY.two = two; CRP = { room: '0' + g + '99', t: 0, tg: 0, vn: 25, vm: 'e', pm: 'a3' }; T = 15000;
     if (!VSA3.only(VSTRY.m + (VSTRY.one && /^me_/.test(VSTRY.m) ? '_1' : ''))) { cover('⚠️ 沒有這一種遊戲', '', BK2); return; } VSTRY.bar(); VSA3.load(); cover('⏳ 準備題目…');
@@ -37,6 +39,8 @@
     if (na && rd == null) { sd.na.push({ f: x.f, i: x.i }); s5Keep(); return; }
     if (!na) { sd.n++; sd.ok += r.p / 20; sd.pt += r.p * 50; if (ok) sd.hit++; sd.Q.push(s5Item(r, id)); if (!ok) sd.W.push({ f: x.f, i: id }); }
     sd.an.push(SAYAN.pack(r, x.i, x.f, q)); sd.rs[sd.an.length - 1] = r; s5Pub(); s5Cloud(sd); s5Keep(); }
+  /* 說錯的那一題重新說過了（老師訊息 184）：記在同一筆，分數不變 */
+  function s5Redo(k, r) { var sd = S && S.side[k], j = -1, x; if (!sd) return; for (x in sd.rs) if (sd.rs[x] === r) j = +x; if (j < 0 || !sd.an[j]) return; sd.an[j].rd = r.rd; s5Cloud(sd); s5Keep(); }
   function s5Next() { if (!S || S.over) return; if (S.r < 5) { round(); return; } var L = [0, 1].map(function (k) { var sd = S.side[k]; return sd && sd.na.length ? sd.na.shift() : null; });
     if (L[0] || L[1]) { s5Again(L); return; } if (a3due()) { a3war(s5End); return; } s5End(); }
   /* 補說：同一種題型，換一個字（剛剛已經聽過正確的說法 ➜ 不可以出同一句）*/
@@ -53,7 +57,7 @@
   /* 說完 5 題、時間到、老師按結束 ➜ 麥克風馬上關掉（保護學生；iPad 關了麥克風，正確說法的聲音也比較大聲）。下一場 s5Begin 會再打開 */
   function s5Mic() { try { REC.close(); } catch (e) { } }
   function s5Send() { if (!S || S.sent || TRY()) return false; S.sent = 1; s5Mic(); LS.s('s5run', null); var any = false;
-    S.side.forEach(function (sd) { if (!sd) return; s5Cloud(sd, 1); if (!sd.Q.length) return; any = true; var T = s5Tot(sd), rec = { id: sd.id, set: setKey(), name: '⚔️ 左右 對戰｜' + TOPIC.nm, m: 'q', qs: sd.Q, raw: T, fix: 0, mp: 0, mw: 0, sec: Math.round((Date.now() - S.t0) / 1000), src: 'school', dev: typeof SCDEV !== 'undefined' ? SCDEV : '', lc: 1, u: sd.id + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() };
+    S.side.forEach(function (sd) { if (!sd) return; s5Cloud(sd, 1); s5Mem(sd); if (!sd.Q.length) return; any = true; var T = s5Tot(sd), rec = { id: sd.id, set: setKey(), name: '⚔️ 左右 對戰｜' + TOPIC.nm, m: 'q', qs: sd.Q, raw: T, fix: 0, mp: 0, mw: 0, sec: Math.round((Date.now() - S.t0) / 1000), src: 'school', dev: typeof SCDEV !== 'undefined' ? SCDEV : '', lc: 1, u: sd.id + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() };
       if (sd.an.length < 5) rec.part = 5; rset(sd);
       try { if (typeof scQAdd === 'function' && typeof SCON !== 'undefined' && SCON) scQAdd(rec); } catch (e) { } if (window.__VSREC) window.__VSREC.push(rec); });
     if (any) window.__XSENT = 1; return any; }
@@ -73,14 +77,23 @@
     /* 還有時間 ➜ 想再 PK 一場可以按（先讓學生看 12 秒自己的分析；PK 輸贏一樣不算成績）*/
     var old = $('#s5pk'); if (old) old.parentNode.removeChild(old); if (!msg && live() && A3ON() && !STK()) S5T = setTimeout(function () { if (!S || !S.over || a3left() < A3MIN || $('#s5pk')) return; var b = document.createElement('button'); b.id = 's5pk'; b.type = 'button'; b.innerHTML = '⚔️ 再 PK 一場'; document.body.appendChild(b); s5Room(1);
       b.onclick = function () { b.parentNode.removeChild(b); if (!S || a3left() < A3MIN) return; stopSay(); S.over = 0; a3war(function () { if (!S) return; S.over = 1; s5View(''); }); }; }, window.__SAYFAST ? 300 : 12000); }
+  /* 🔁 每一回合換單字（老師 2026-12-31 訊息 175 第 4 點：「每5題 為一回合 口說題型。每一回合題目的 問答句型 和 所有句型 必須更換單字」）：
+     這位學生以前每一回合說過哪幾題（這一台平板記的＋雲端的 ➜ 換一台平板也知道）。同一種句型，用過的單字先不出；全部用過了 ➜ 最久以前用的先出。同一回合裡面的 5 題，也盡量用不同的單字 */
+  function s5w(i) { var q = BK()[i]; return q ? q.wk || '' : ''; }
+  function s5New(k, f, L) { var sd = S.side[k], O = (sd.old || []).filter(function (i) { return BK()[i] && BK()[i].f === f; }).map(s5w), U = sd.seen.map(s5w), n, X = [], not = function (M) { return L.filter(function (i) { return M.indexOf(s5w(i)) < 0; }); };
+    for (n = 0; n <= O.length && !X.length; n++) X = not(O.slice(n)); if (X.length) L = X; X = not(U); return X.length ? X : L; }
+  function s5Old() { var my = S, D = TRY() ? null : DB(), M = LS.g('s5old', {}) || {}; S.side.forEach(function (sd) { if (!sd) return; sd.old = SAYAN.arr(M[TG() + TOPIC.k + sd.id]).slice(); if (!D || !D.get) return;
+      try { D.get('rooms/9' + String(sd.id).slice(0, 3) + '/' + TOPIC.k + '/' + sd.id).then(function (v) { if (S !== my || !v || typeof v !== 'object') return; var L = []; Object.keys(v).map(function (t) { return v[t]; }).filter(function (x) { return x && x.q && x.g === TG() && x.t !== S.t0; }).sort(function (a, b) { return a.t - b.t; })
+        .forEach(function (x) { SAYAN.arr(x.q).forEach(function (o) { if (o) L.push(+o.i); }); }); sd.old = L.concat(sd.old.filter(function (i) { return L.indexOf(i) < 0; })); }, function () { }); } catch (e) { } }); }
+  function s5Mem(sd) { var M = LS.g('s5old', {}) || {}, k = TG() + TOPIC.k + sd.id; M[k] = SAYAN.arr(M[k]).concat(sd.an.map(function (a) { return a.i; })).slice(-60); LS.s('s5old', M); }
   /* 登入以後 ➜ 怎麼算分 ➜ 三步動畫 ➜ 安靜、規則動畫（兩個人都按〔我會用心做到〕）➜ 打開麥克風 ➜ 第 1 題 */
   function s5Begin(vm, A, B) { var mk = function (id) { if (!id) return null; var v = rget(id); return { id: id, n: 0, ok: 0, pt: 0, hit: 0, lr: 0, Q: [], pend: [], seen: [], W: [], b: null, rn: v.n + 1, redo: [], an: [], na: [], a3: [], rs: {} }; };
-    S = { vm: vm, s5: 1, side: [mk(A), mk(B)], r: 0, F: famBag(), bag: [], t0: Date.now(), over: 0, max: 0 }; var my = S, two = !!B; S.side.forEach(function (sd) { if (sd) base(sd.id, function (b) { sd.b = b; }); }); var back = s5Back(); BM.v = 0; BM.show = 0; beamOn();
+    S = { vm: vm, s5: 1, side: [mk(A), mk(B)], r: 0, F: famBag(), bag: [], t0: Date.now(), over: 0, max: 0 }; var my = S, two = !!B; S.side.forEach(function (sd) { if (sd) base(sd.id, function (b) { sd.b = b; }); }); var back = s5Back(); s5Old(); BM.v = 0; BM.show = 0; beamOn();
     S.side.forEach(function (sd) { if (!sd || typeof scFetch !== 'function' || typeof SCON === 'undefined' || !SCON) return; try { scFetch('a=rpg&id=' + sd.id, null, 5000).then(function (j) { var e = j && j.ok && j.v && j.v.st && j.v.st.eq; if (e && (e.h || e.p)) sd.eq = { h: e.h || '', p: e.p || '' }; }, function () { }); } catch (x) { } });
     document.body.classList.toggle('one1', !two); document.body.classList.add('playing'); document.body.classList.add('s5'); $('#vmode').textContent = '🎤 口說' + (s5B() ? '〔基礎〕' : '') + '5 題' + (A3ON() && !STK() ? '・⚔️ 3D 對戰' : ''); scores();
     var U = {}; BK().forEach(function (b) { if (b.spk) U[b.spk.au] = 1; }); SAY.warm(Object.keys(U)); var wake = function () { unlockAU(); SAY.unlock(); if (REC.wake) REC.wake(); }, on = function () { return S === my && !S.over; };
     var mic = function () { REC.open(function (e) { if (!on()) return; if (e) { cover('🎤 這台平板現在不能錄音', 'iPad 跳出視窗的時候，要點〔允許〕<br>按〔再試一次〕；還是不行，請舉手找老師', '<button id="vmic" class="vbig">🔁 再試一次</button>'); $('#vmic').onclick = function () { wake(); if (e === 'deny' || window.__S5RL) { S = null; location.reload(); return; } $('#vcv').hidden = true; mic(); }; return; } $('#vcv').hidden = true; if (!back) { S.t0 = Date.now(); s5Pub(); } s5Next(); }); };
-    var go = function () { SAY.guide(function () { if (!on()) return; wake(); QUIET.play({ kind: 'say', rule: TOPIC.md, who: two ? [vno(0), vno(1)] : [''], turn: 1, tap: wake, done: function () { if (!on()) return; wake(); mic(); } }); }, TOPIC.md); };
+    var go = function () { SAY.guide(function () { if (!on()) return; wake(); QUIET.play({ kind: 'say', rule: TOPIC.md, who: two ? [vno(0), vno(1)] : [''], turn: 1, tap: wake, done: function () { if (!on()) return; wake(); mic(); } }); }, TOPIC.md, TG()); };
     /* 老師 2026-12-30 訊息 172、173：看不懂一整頁的字 ➜ 「怎麼算分」那一頁拿掉，規則都在動畫裡用圖演。只有重新整理、接著說的時候才有這一頁 */
     if (!back) { $('#vcv').hidden = true; go(); return; }
     cover('<span class="vih">🎤 說 5 句，滿分 100 分</span>', S.side.filter(Boolean).map(function (sd) { return esc(seat(sd.id)) + (sd.an.length ? '：說完的 <b>' + sd.an.length + '</b> 題，都還在' : '：現在加入'); }).join('<br>'), '<button id="vok" class="vbig">▶ 接著說</button>');
@@ -94,6 +107,6 @@ var SAYDEMO = (function () { if (!/[?&]demo=1/.test(location.search) || /[?&]liv
   function put(u, rate, gain, wait, loud, soft) { T.push(setTimeout(function () { get(u, function (b) { var s = AC.createBufferSource(), g = AC.createGain(), v = AC.createGain(); s.buffer = b; s.playbackRate.value = rate; if (!b._r) { var d = b.getChannelData(0), i, m = 0, q = 0, n = 0; for (i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); for (i = 0; i < d.length; i++) if (Math.abs(d[i]) > m * .05) { q += d[i] * d[i]; n++; } b._r = Math.sqrt(q / Math.max(1, n)); var E = [], j; for (i = 0; i + 4096 <= d.length; i += 1024) { for (q = 0, j = i; j < i + 4096; j++) q += d[j] * d[j]; E.push(Math.sqrt(q / 4096)); } b._p = b._r; for (i = 0; i + 8 < E.length; i++) b._p = Math.max(b._p, Math.min(E[i], E[i + 4], E[i + 8])); } g.gain.value = gain / (soft ? b._p : b._r); v.gain.value = loud === false ? 0 : .8; s.connect(g); g.connect(OUT); g.connect(v); v.connect(AC.destination); s.start(); }); }, wait)); }
   try { var md = navigator.mediaDevices || (navigator.mediaDevices = {}); md.getUserMedia = function () { ctx(); return Promise.resolve(OUT.stream.clone ? OUT.stream.clone() : OUT.stream); }; } catch (e) { }
   window.SpeechRecognition = window.webkitSpeechRecognition = undefined; window.__MICOK = 1;
-  return { log: LOG, wake: ctx, hello: function () { if (window.__NOHELLO) return; put('../g3mid/audio/w/739d89a07634.mp3', 1, .05, window.__SAYFAST ? 200 : 900); }, speak: function (q, h, st) { T.forEach(clearTimeout); T = []; if (!st.again && !st.hint && !st.re) { st.act = PLAN.charAt(N++ % PLAN.length); LOG.push(st.act); } var a = st.act, w = window.__SAYFAST ? 200 : 1300;
-      if (a === 'z') return; if (a === 'h' && !st.hint) { T.push(setTimeout(function () { var b = h.querySelector('.syhb'); if (b) { if (q.md === 'b') { st.re = 1; st.act = 'g'; } b.click(); } }, w + 600)); return; } if (a === 'n') { put(q.au, .92, .0026, w); return; }   /* n ＝ 很遠的聲音（旁邊的同學）*/
+  return { log: LOG, wake: ctx, hello: function () { if (window.__NOHELLO) return; put('../g3mid/audio/w/739d89a07634.mp3', 1, .05, window.__SAYFAST ? 200 : 900); }, speak: function (q, h, st) { T.forEach(clearTimeout); T = []; if (!st.again && !st.hint && !st.re && !st.redo) { st.act = PLAN.charAt(N++ % PLAN.length); LOG.push(st.act); } var a = st.act, w = window.__SAYFAST ? 200 : 1300; if (st.redo) a = a === 'x' || a === 'k' ? a : 'g';   /* 重新說：說對了（x ＝ 還是說錯、k ＝ 一直沒有說）*/
+      if (a === 'z' || a === 'k') return; if (a === 'h' && !st.hint) { T.push(setTimeout(function () { var b = h.querySelector('.syhb'); if (b) { if (q.md === 'b') { st.re = 1; st.act = 'g'; } b.click(); } }, w + 600)); return; } if (a === 'n') { put(q.au, .92, .0026, w); return; }   /* n ＝ 很遠的聲音（旁邊的同學）*/
       if (a === 'x' || a === 'w' && !st.again) { put(q.fo[st.again || 0], 1.08, .05, w); return; } if (a === 'q') { put(q.au, 1.1, .0114, w, true, 1); return; }   /* x ＝ 每一次都說錯、q ＝ 太小聲 */ put(q.au, a === 's' ? .78 : 1.1, .05, w); } }; })();

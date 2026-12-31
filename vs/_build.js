@@ -76,6 +76,7 @@ const LOCKSRC = fs.readFileSync(path.join(__dirname, '_lock.js'), 'utf8');   /* 
 Object.keys(TLIST).forEach(g => TLIST[g].forEach(x => { if (/^o/.test(x.k)) throw new Error('⚔️ 主題 不 可以 o 開頭：' + x.k); if (('vs-o' + x.k).length > 16) throw new Error('⚔️ 主題 名字 太 長（vs-o' + x.k + ' > 16）'); }));
 /* 🎤 口說 5 題（老師 2026-12-30 訊息 162、164：獨立的學習主題，列入正式成績）：題目檔由 vs/_say_build.js 產生，平板用 vs/say.html */
 TLIST[4].unshift(require('./_say5.js').entryB, require('./_say5.js').entry);
+TLIST[3].unshift(require('./_say5.js').entryB3);   /* 三年級（老師 2026-12-31 訊息 175～177）*/
 fs.writeFileSync(path.join(TDIR, 'list.json'), JSON.stringify(TLIST));
 const CSS = `
 

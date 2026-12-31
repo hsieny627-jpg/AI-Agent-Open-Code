@@ -105,6 +105,7 @@ var VS = (function () {
     if (o == null && os) some(function (i) { return F0.some(function (j) { return j !== i && lsk(j, i) && okPair(i, j); }); });   /* 先出的人：挑一題「同一種題型裡，找得到另一題可以給對面」的 */
     if (g) { M = rec(4); some(function (i) { return B[i].g === g && M.indexOf(i) < 0; }); } else if (o != null && !B[o].hw && (B[o].o || []).length === 2) { var eq = Math.random() < .5; some(function (i) { return two2(o, i) && (qk(i)[3] === qk(o)[3]) === eq; }); }   /* 兩個選項 ➜ 答案跟對面一樣、不一樣各一半（丟銅板），看對面猜不出來 */ else if (o != null) some(function (i) { return kd(i) !== kd(o); });
     SN = sd.seen.concat(os ? os.seen : []); if (!some(function (i) { return SN.indexOf(i) < 0; })) for (w = 6; w > 0; w--) { M = rec(w); if (some(function (i) { return M.indexOf(i) < 0; })) break; }   /* 這一場兩邊都沒出過的先出；剛剛出過的（包括對面的）不馬上再出 */
+    if (S.s5) L = s5New(k, f, L);   /* 🎤 口說 5 題：每一回合換單字（_sayvs.js）*/
     return L[Math.floor(Math.random() * L.length)]; }
   /* 最後再檢查一次：還是撞題 ➜ 同一種題型裡換一題 ➜ 整個主題裡找 */
   function mate(o, i, f, k) { if (okPair(o, i) && lsk(i, o)) return i; var B = BK(), q = B[i] || {}, rn = S.side[k].seen.slice(-6), go = function (L) { L = L.filter(function (j) { return B[j].vi === undefined && okPair(o, j) && !B[j].off; }); var M = L.filter(function (j) { return rn.indexOf(j) < 0; }); if (M.length) L = M; return L.length ? L[Math.floor(Math.random() * L.length)] : -1; }, all = B.map(function (x, j) { return j; }), r = go((S.F[f] || []).filter(function (j) { return lsk(j, o); }));
