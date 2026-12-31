@@ -5,6 +5,9 @@
 - 改了共用程式 `live/_xlive_rt.js`：`node tools/xlive_swap.js`＋`check`，再跑 `PG=… node live/_verify_end.js`（四組：`g3mid/index`｜`midterm,vs`｜`g3l34,g4l34,spell`｜`g3l3/,phonics,review2`）。
 - 每一個大螢幕畫面都要多量老師的電腦 1080×466。
 
+## 2027-01-01 🧭 左右對戰新的選擇頁（預覽 `live/pick.html`；老師說可以才換上）
+原始檔 `live/_vz.js`、`_vz.css`、`_vz_try.js`（class 一律 `vz` 開頭），`node live/_build.js` 產生；規格、換上正式版要做的事 ＝ `vs/CLAUDE.md` 最上面那一節。
+
 ## 2026-12-31（最新）：左右對戰、口說結束 ＝ 全班先填 15 秒問卷 ➜ 同一時間上鎖 ➜ 自動進入錯題分析（老師訊息 175）
 `_cr_host.js` `crFb()`：倒數圓圈、四個步驟、「寫完了幾台」、〔停止問卷〕；規格 `fbq/CLAUDE.md` 第 0 節；量測 `node live/_verify_fb15.js`（老師的電腦 1080×466 也有量）。只有 `set:'vs'` 有問卷。
 
