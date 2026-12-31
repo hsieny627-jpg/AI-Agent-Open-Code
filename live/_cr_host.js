@@ -212,8 +212,8 @@ function crFb(c){var room=H.code,P='rooms/'+room+'/',a=Date.now(),e=a+(window.__
 /* 有作答的平板是不是都寫完了：兩個人一台的時候，兩個號碼共用一台（fbd 只記一個），所以用「上鎖名單 lk」的台數比 */
 function crFbT(v,c){var L=CRS.lkv||{},ids=Object.keys(L).filter(function(x){return L[x]===c.t});return ids.length>0&&ids.every(function(x){return v[x]===c.t})}
 function crShowX(){var c=CRS.cfg||CRS.lastX;if(!c)return;CRS.lastX=c;crHSave(c);if(CRS.casv!==c.t){CRS.casv=c.t;var A=crRows().filter(function(x){return x.n>0&&!x.few}).map(function(x){return x.s});if(A.length)caSave(c.set,A.reduce(function(x,y){return x+y},0)/A.length,A.length,c.t)}if(CRS.stop){CRS.stop();CRS.stop=null}var L=crRows().filter(function(x){return x.n>0&&!x.few}),st=$('#crgl');
-  if(!st){st=document.createElement('div');st.id='crgl';st.innerHTML='<div id="crgls"></div><div class="crglb"><span class="crlk"></span><span id="awb2"></span><button id="crxs" class="ghost">⏭ 直接 看 頒獎台</button><button id="crxa" class="ghost">🔁 再 看 一次</button><button id="crxe" class="big go">⏹ 結束（學生 回 現場任務）</button></div>';document.body.appendChild(st)}
-  st.classList.add('on');var S=$('#crgls');$('#awb2').innerHTML=AWD.bar();
+  if(!st){st=document.createElement('div');st.id='crgl';st.innerHTML='<div id="crgls"></div><div class="crglb"><span class="crlk"></span><span id="awb2"></span><button id="crxs" class="ghost">⏭ 直接 看 頒獎台</button><button id="crxa" class="ghost">🔁 再 看 一次</button><button id="crxe" class="big go">⏹ 結束<i class="awsm">（學生 回 現場任務）</i></button></div>';document.body.appendChild(st)}
+  st.classList.add('on');var S=$('#crgls');$('#awb2').innerHTML=AWD.bar();$('#crxs').style.display='';
   if(!L.length){AWD.stop(S);S.className='';S.innerHTML='<div class="crnone">'+(say5(c)?'這一場還沒有人說完 5 題':'這一場 還沒有 人 答題')+'</div>';return}
   /* 2026-11-03 第四十二次 第 4 點（老師）：新 頒獎 典禮 AWD：開場 ➜ 第 10～6 名 ➜ 第 5、4 名 ➜ 第 3、2 名 升 上 頒獎台 ➜ 心跳 懸疑 3 2 1 ➜ 第 1 名 ➜ 全部 站 上 頒獎台；
      3D 舞台、每一次 不同 主題＋配樂；班級 號碼＋中文 全名；下面〔🦸 戰士〕〔🐾 寵物〕〔⚔ 武器〕〔🎵 配樂〕開／關 */
@@ -356,7 +356,7 @@ function vsD(a,b){var d=Math.round((a-(+b))*10)/10;return (d>=0?'＋':'－')+Mat
 function vsProg(L){var o=$('#crpg');if(!o)return;var T=vsTop(L),K=L.filter(vsKeep);
   o.innerHTML=(T.length?T.map(function(t,i){var x=t.x;return '<div class="vsg'+(i===0?' g1':'')+'"><span class="vsgr">'+(i+1)+'</span>'+heroI(x.id,'crhim')+'<span class="vsgn">'+nmI(x.id)+'<small>💯 '+vsD(x.s,x.b0)+(x.b1!=null&&crGP((CRS.cfg||CRS.lastX||{}).set)?'　⚡ '+vsD(x.gp,x.b1):'')+'</small></span><b class="vsgp">📈 ＋'+t.p+'</b></div>'}).join('')
     :'<div class="vsge">🌱 答 滿 5 題、而且 以前 玩過 的 人，進步 了 就 會 出現 在 這裡</div>')+(K.length?'<div class="vsgk">🛡 保持 滿分：'+K.map(function(x){return nmI(x.id)}).join('、')+'</div>':'')}
-function vsAfterAwd(){clearTimeout(CRS.vsT);CRS.vsT=setTimeout(function(){var g=$('#crgl');if(!g||!g.classList.contains('on')||$('#vsgo'))return;var b=$('#awb2');if(b)b.insertAdjacentHTML('afterbegin','<button id="vsgo" class="big go">🌟 下一個：進步 之星 ➜</button>')},window.__AWDFAST?50:5000)}
+function vsAfterAwd(){clearTimeout(CRS.vsT);CRS.vsT=setTimeout(function(){var g=$('#crgl');if(!g||!g.classList.contains('on')||$('#vsgo'))return;var b=$('#awb2');if(b)b.insertAdjacentHTML('afterbegin','<button id="vsgo" class="big go">🌟 下一個：進步 之星 ➜</button>');$('#crxs').style.display='none'},window.__AWDFAST?50:5000)}
 function vsGrow(){var c=CRS.cfg||CRS.lastX;if(!c)return;try{AWD.stop($('#crgls'))}catch(e){}var L=crRows();
   var T=vsTop(L),rows=T.map(function(t,i){var x=t.x;return {rk:i+1,nm:nmI(x.id),hero:heroI(x.id,'grhi'),pr:t.p,ds:vsD(x.s,x.b0),dg:x.b1!=null&&crGP(c.set)?vsD(x.gp,x.b1):''}});
   var g=$('#vsgrow');if(!g){g=document.createElement('div');g.id='vsgrow';document.body.appendChild(g)}
