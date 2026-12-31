@@ -4,10 +4,12 @@
  * 🔒 玩法、題目一個都沒有拿掉；一打開先選好的還是「四選一」（老師訊息 121）。設計 ＝ vs/2026-12-31_還沒完成_總清單.md 附件四。class、名字一律 vz 開頭。 */
 var VZ={p:'who',c:'',on:'',q:'',ov:''};
 var VZT='../listen/2026-12-28_ACT/th/',VZA='../listen/2026-12-24_A3/th/';
-/* 答完 5 題，打 1 場：一個遊戲一張圖 */
-var VZG=[['me_drive','🏎','極速賽車'],['me_hoop','🏀','空中灌籃'],['me_siege','🏹','彈弓攻城'],['me_blade','⚔️','劍氣對決'],['me_light','🔆','神殿光束'],['me_snake','🐉','神龍爭霸'],['me_gem','💎','水晶連線'],['me_race','🏍','原本的賽車'],['me','🔀','每一場換一種'],['a3','👆','更多遊戲']];
-/* 只答題，換一種答題方式 */
-var VZS=[['dragon','🐾','戰士寵物'],['tf','⭕','真假兩步'],['spot','🔍','找碴掃描'],['train','🚂','句子列車'],['balloon','☄️','流星符文'],['auto','🔀','每一題換一種']];
+/* 試玩的網頁（老師說可以、換上正式版以後，改成 ../vs/index.html） */
+var VZU='../vs/new.html',VZH='../listen/2026-12-28_ACT/new.html';
+/* 圖示、名字、一句怎麼玩、示範影片 ＝ vs/_clip.js（跟學生的平板同一份）*/
+function vzG(L){return L.map(function(k){return [k,VSCLIP.G[k][0],k==='a3'?'更多遊戲':VSCLIP.G[k][1]]})}
+/* 答完 5 題，打 1 場：一個遊戲一張圖；只答題，換一種答題方式 */
+var VZG=vzG(['me_drive','me_hoop','me_siege','me_blade','me_light','me_snake','me_gem','me_race','me','a3']),VZS=vzG(['dragon','tf','spot','train','balloon','auto']);
 /* 換一種答題的小圖 ＝ 一句 She is tall. 怎麼玩 */
 var VZM={dragon:'<img src="../rpg/chars/b31.jpg" alt=""><img class="vzpt" src="../rpg/pets/p07.jpg" alt=""><u>She is tall.</u>',tf:'<u>She is tall.</u><b>⭕</b><b>❌</b>',spot:'<u>She</u><u class="vzbad">are</u><u>tall.</u><b>🔍</b>',train:'<b>🚂</b><u>She</u><u>is</u><u>tall.</u>',balloon:'<u>☄️ She is tall.</u><u>☄️ He is tall.</u>',auto:'<b>🐾</b><b>⭕</b><b>🔍</b><b>🚂</b><b>☄️</b>'};
 /* 題目的 12 個分類（第 2 格 ＝ 哪一排；最後一格 ＝ 主題清單裡的分類名字）。有新的分類、這裡沒有寫到 ➜ 自動多一張〔其他〕 */
@@ -29,10 +31,9 @@ function vzNm(x){if(!x)return ['⚔️',(vsTg()===3?'三':'四')+'年級重點�
   return [i,k?k[1]:n,k?k[2]:'']}
 function vzSay(){return say5()}
 function vzHow(){var p=vsPm();return p===''?'four':p==='stk'?'stk':p==='a3'||vsMe()?'war':'six'}
-function vzPm(p){var L=VZG.concat(VZS),i;for(i=0;i<L.length;i++)if(L[i][0]===p)return L[i];return p==='stk'?['stk','⚡','答對 1 題，出 1 招']:['','🅰','四選一']}
-function vzImg(p){return p==='me'||p==='a3'?'':/^me_/.test(p)?VZT+p+'.jpg':p==='stk'?VZT+'stk1.jpg':''}
+function vzPm(p){var L=VZG.concat(VZS),i;for(i=0;i<L.length;i++)if(L[i][0]===p)return L[i];return p==='stk'?['stk','⚡',VSCLIP.G.stk[1]]:['','🅰',VSCLIP.G.four[1]]}
 /* 已經選好的（上面那一排）*/
-function vzVal(n){var t;if(n===1)return CRS.vduo===1?'一個人一台':'兩個人一台';if(n===2){t=vzNm(vzTp());return t[1]}if(n===3){t=vzPm(vsPm());return vzSay()&&!t[0]?'只有口說':t[0]==='a3'?'點一下的 19 種':t[2]}if(n===4)return crMin()+' 分鐘';return ''}
+function vzVal(n){var t;if(n===1)return CRS.vduo===1?'一個人一台':'兩個人一台';if(n===2){t=vzTp();return t&&t.k==='sayb'?'口說〔基礎〕':t&&t.k==='say5'?'口說 5 題':vzNm(t)[1]}if(n===3){t=vzPm(vsPm());return vzSay()&&!t[0]?'只有口說':t[0]==='a3'?'點一下的 19 種':t[2]}if(n===4)return crMin()+' 分鐘';return ''}
 function vzHead(){var n=VZN[VZ.p],nm=['','幾個人','題目','玩法','時間','開始'],h='';for(var i=1;i<=5;i++){var st=i===n?'vznow':i<n||(VZ.max||1)>=i?'vzdn':'';
     h+=(i>1?'<i class="vzar">➜</i>':'')+'<button class="vzst '+st+'" data-vzst="'+i+'"'+(st?'':' disabled')+'><em>'+(st==='vzdn'?'✔':i)+'</em><span><b>'+nm[i]+'</b>'+(st&&i<5?'<small>'+esc(vzVal(i))+'</small>':'')+'</span></button>'}
   return '<div class="vzhd"><div class="vzti"><b>⚔️ 左右對戰</b><small>'+esc(H.cls)+' 班</small></div><div class="vzsts">'+h+'</div><button class="vzx" id="crback2" aria-label="離開">✕</button></div>'}
@@ -42,7 +43,7 @@ function vzFoot(){var last=VZ.p==='go',how=vzHow(),show=(VZ.p==='how'&&(how==='f
     (show?'<b>'+g[1]+' '+(g[0]==='a3'?'更多遊戲：點一下的 19 種':g[2])+'</b><button class="vzsm" data-vzov="demo">▶ 看動畫</button>'+(tr?'<a class="vzsm" href="'+tr+'" target="_blank" rel="noopener">🎮 試玩</a>':''):last?'<span id="crmsg" class="vzmsg"></span><button class="vzsm" data-vzov="set">⚙️ '+(vzSay()?'更多設定':vsVn()+' 題・一題 '+(CRS.vqs||15)+' 秒')+'</button><button class="vzsm" data-vzov="rule">❓ 怎麼算分</button>':'')+'</div>'+
     (last?'<button class="vznx" id="crstart">▶ 開始</button>':'<button class="vznx" data-vzgo="next">下一步 ▶</button>')+'</div>'}
 /* 試玩 ＝ 剛剛選的那一種（不用登入、不記成績）*/
-function vzTry(p){return p==='me'?'':p==='a3'?'../listen/2026-12-24_A3/index.html':/^me_/.test(p)?'../vs/new.html?try='+p+'&g='+vsTg():''}
+function vzTry(p){return p==='me'?VZH+'?g='+vsTg():p==='a3'?'../listen/2026-12-24_A3/index.html':VZU+'?try='+(p||'four')+'&g='+vsTg()}
 /* 一張卡 */
 function vzCard(at,on,pic,nm,sm,cl){return '<button class="vzc'+(on?' vzon':'')+(cl?' '+cl:'')+'" '+at+'>'+(pic||'')+'<b>'+nm+'</b>'+(sm?'<small>'+sm+'</small>':'')+(on?'<i class="vzok">✔</i>':'')+'</button>'}
 function vzQ(t,r){return '<div class="vzq"><h2>'+t+'</h2>'+(r||'')+'</div>'}
@@ -59,14 +60,14 @@ var VZP={
   top:function(){var c=VZC.filter(function(x){return x[0]===VZ.c})[0]||['etc',1,'📁','其他'];return vzQ(c[2]+' '+c[3].replace('<br>','、')+'：哪一個？')+'<div class="vzls">'+vzList(vzIn(VZ.c))+'</div>'},
   lv:function(){return vzQ('🎤 口說：哪一個等級？')+'<div class="vzg vzg2 vzbig">'+vzIn('say').map(function(x){var b=x.k==='sayb';
     return vzCard('data-vtp="'+x.k+'"',CRS.vtp===x.k,'<span class="vzpic"><img src="../saypic/'+(b?'basic':'hard')+'.webp" alt=""></span>',b?'基礎':'原本的 5 題',b?'平板先唸 ➜ 看著句子說':'看圖和中文 ➜ 自己想句子說')}).join('')+'</div>'},
-  how:function(){var h=vzHow(),sy=vzSay(),five=sy?'說完 5 題':'答完 5 題',one=sy?'說對 1 句':'答對 1 題',dot='<span class="vzeq"><i>✔</i></span>',dots='<span class="vzeq vzfive"><i>✔</i><i>✔</i><i>✔</i><i>✔</i><i>✔</i></span>',im=function(s){return '<img src="'+s+'" alt="">'};
+  how:function(){var h=vzHow(),sy=vzSay(),im=function(u,n){return '<span class="vzim vzpx" style="background-image:url('+u+')"><span class="vzeq">'+Array(n+1).join('<i>✔</i>')+'</span></span>'};
     return vzQ('怎麼玩？')+'<div class="vzhow'+(sy?' vzsay':'')+'"><div class="vzgp"><em>'+(sy?'🎤 只有口說':'📝 只答題')+'</em><div>'+
-      (sy?vzCard('data-vzhow="four"',h==='four','<span class="vzpic"><img src="../saypic/mic.webp" alt=""></span>','只有口說',''):
-        vzCard('data-vzhow="four"',h==='four','<span class="vzab"><u>A</u><u>B</u><u class="vzy">C</u><u>D</u></span>','四選一','平常用這個')+
-        vzCard('data-vzhow="six"',h==='six','<span class="vzab vzsix"><u>🐾</u><u>⭕</u><u>🔍</u><u>🚂</u><u>☄️</u><u>🔀</u></span>','換一種答題','6 種'))+
+      (sy?vzCard('data-vzhow="four"',h==='four','<span class="vzim vzmi"><img src="../saypic/mic.webp" alt=""></span>','只有口說','說完 5 題就結束'):
+        vzCard('data-vzhow="four"',h==='four','<span class="vzim vzmi"><span class="vzab"><u>A</u><u>B</u><u class="vzy">C</u><u>D</u></span></span>','四選一','平常用這個')+
+        vzCard('data-vzhow="six"',h==='six','<span class="vzim vzmi"><span class="vzab vzsix"><u>🐾</u><u>⭕</u><u>🔍</u><u>🚂</u><u>☄️</u><u>🔀</u></span></span>','換一種答題','6 種，選 1 種'))+
       '</div></div><div class="vzgp vzwar"><em>⚔️ '+(sy?'口說':'答題')+'＋對戰</em><div>'+
-      vzCard('data-vzhow="stk"',h==='stk','<span class="vzmx">'+dot+'<i>➜</i>'+im(VZT+'stk1.jpg')+'</span>',one,'出 1 招','vzhi')+
-      vzCard('data-vzhow="war"',h==='war','<span class="vzmx">'+dots+'<i>➜</i>'+im(VZT+'me_blade.jpg')+'</span>',five,'打 1 場 3D 遊戲','vzhi')+'</div></div></div>'},
+      vzCard('data-vzhow="stk"',h==='stk',im('vz/stk.jpg',1),'⚡ '+VSCLIP.G.stk[1],(sy?'說對 1 句':'答對 1 題')+'，出 1 招','vzhi')+
+      vzCard('data-vzhow="war"',h==='war',im(VZT+'me_blade.jpg',5),'🎮 3D 對戰',(sy?'說完':'答完')+' 5 題，打 1 場','vzhi')+'</div></div></div>'},
   game:function(){var p=vsPm();return vzQ('玩哪一個遊戲？')+'<div class="vzg vzg5">'+VZG.map(function(g){var pic=g[0]==='me'?vzMix(['me_hoop','me_blade','me_snake','me_drive'].map(function(x){return VZT+x+'.jpg'})):g[0]==='a3'?vzMix(['fish','kick','dragon','tower'].map(function(x){return VZA+x+'.jpg'}),1):'<span class="vzim" style="background-image:url('+VZT+g[0]+'.jpg)"></span>';
     return vzCard('data-vpm="'+g[0]+'"',p===g[0],pic,g[1]+' '+g[2],'','vztile')}).join('')+'</div>'},
   six:function(){var p=vsPm();return vzQ('哪一種答題方式？')+'<div class="vzg vzg3">'+VZS.map(function(g){return vzCard('data-vpm="'+g[0]+'"',p===g[0],'<span class="vzim vzmi vzm-'+g[0]+'">'+VZM[g[0]]+'</span>',g[1]+' '+g[2],'','vztile')}).join('')+'</div>'},
@@ -88,8 +89,8 @@ function vzList(L,all){var S=[],by={},h='';L.forEach(function(x){var s=all?'':x.
 function vzFind(q){var k=String(q).replace(/\s+/g,'').toLowerCase();return vzL().filter(function(x){return (x.sec+x.nm).replace(/\s+/g,'').toLowerCase().indexOf(k)>=0})}
 /* 蓋在上面的小視窗：看動畫、怎麼算分 */
 function vzOv(){if(!VZ.ov)return '';var p=vsPm(),g=vzPm(p),t='',b='';
-  if(VZ.ov==='demo'){t=g[1]+' '+(p==='a3'?'點一下的 19 種':g[2]);b=(typeof VZPM!=='undefined'&&VZPM[p||'four'])||''}else if(VZ.ov==='set'){t='⚙️ 更多設定';b=vzSet()}else{t='❓ 怎麼算分';b='<div class="vzru">'+vzRule()+'</div>'}
-  return '<div class="vzov"><div class="vzbx"><div class="vzbt"><b>'+t+'</b><button class="vzx" data-vzov="">✕</button></div>'+b+'</div></div>'}
+  if(VZ.ov==='demo'){t=g[1]+' '+(p==='a3'?VSCLIP.G.a3[1]:g[2]);b='<div class="vzdm">'+VSCLIP.html(p,'../vs/clip/',typeof VZPM!=='undefined'&&VZPM.a3)+'<div><p>'+VSCLIP.G[p||'four'][2].replace(/，/g,'<br>')+'</p>'+(p==='stk'?'<small>✔ 答對 1 題 ➜ 出 1 招</small>':vzHow()==='war'?'<small>✔✔✔✔✔ 答完 5 題 ➜ 打 1 場</small>':'')+(vzTry(p)?'<a class="vzsm" href="'+vzTry(p)+'" target="_blank" rel="noopener">🎮 試玩</a>':'')+'</div></div>'}else if(VZ.ov==='set'){t='⚙️ 更多設定';b=vzSet()}else{t='❓ 怎麼算分';b='<div class="vzru">'+vzRule()+'</div>'}
+  return '<div class="vzov"><div class="vzbx'+(VZ.ov==='demo'?' vzbw':'')+'"><div class="vzbt"><b>'+t+'</b><button class="vzx" data-vzov="">✕</button></div>'+b+'</div></div>'}
 /* ⚙️ 更多設定：平常不用改 */
 function vzSet(){var o=function(at,on,t){return '<button '+at+' class="'+(on?'vzon':'')+'">'+(on?'✔ ':'')+t+'</button>'},row=function(i,n,h){return '<div class="vzsr"><b>'+i+' '+n+'</b><span class="vzso">'+h+'</span></div>'},sk=typeof waSkip==='function'&&waSkip();
   return (vzSay()?'':row('🎯','一個人幾題',[10,15,20,25].map(function(n){return o('data-vvn="'+n+'"',vsVn()===n,n+' 題')}).join(''))+row('⌛','一題幾秒',[10,12,15,20,25].map(function(n){return o('data-vqs="'+n+'"',(CRS.vqs||15)===n,n+' 秒')}).join('')))+
@@ -103,7 +104,9 @@ function vzDraw(){var k=H.cls+'|'+(CRS.cfg?1:0);if(VZ.on!==H.cls){VZ.on=H.cls;VZ
   if(VZ.p!=='go'&&CRS.wst){CRS.wst();CRS.wst=null;clearInterval(CRS.wtm)}
   var b=$('#vz .vzls'),y=b?b.scrollTop:0,o=VZ.dp===VZ.p;$('#hcr .in').innerHTML='<div id="vz" class="vzpg-'+VZ.p+'">'+vzHead()+'<div class="vzbd'+(o?'':' vzin')+'">'+VZP[VZ.p]()+'</div>'+vzFoot()+vzOv()+'</div>';
   b=$('#vz .vzls');if(b){if(o)b.scrollTop=y;else{var s=b.querySelector('.vzon');if(s&&s.offsetTop>b.clientHeight-60)b.scrollTop=s.offsetTop-b.clientHeight/2}}
-  VZ.dp=VZ.p;if(VZ.p==='go')crWhoStart()}
+  VSCLIP.run($('#vz .vzdm'));vzFit();VZ.dp=VZ.p;if(VZ.p==='go')crWhoStart()}
+/* 上面那一排的字放不下 ➜ 字小一點，不切掉 */
+function vzFit(){[].forEach.call(document.querySelectorAll('#vz .vzst small,#vz .vzc.vztile b'),function(e){var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.offsetWidth&&e.scrollWidth>e.clientWidth&&n++<9)e.style.fontSize=(f*(1-n*.05))+'px'})}
 var vzOld=crDraw;
 crDraw=function(){if(CRS.set!=='vs'||CRS.cls!==(H.cls||'')){vzOld();if(CRS.set!=='vs'){VZ.on='';return}}if(!crSets().some(function(x){return x[0]==='vs'})){vzOld();return}vzDraw()};
 /* 上一步、下一步 */

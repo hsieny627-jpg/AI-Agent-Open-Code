@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>左右對戰：試玩（新版預覽）</title>
+<!-- 2027-01-01（老師 2026-12-31 訊息 185：試玩的版面太凌亂，不知道現在在試玩什麼遊戲、現在點哪裡）：一頁只問一件事「玩哪一個遊戲？」，一個遊戲一張大圖＋名字，不用捲動。點一張 ➜ vs/new.html?try=…（那個遊戲的開始頁：影片＋名字＋一顆黃色按鈕；三年級／四年級、跟誰玩收在那一頁的〔⚙️〕）。
+     舊的 index.html 照舊不動；老師說可以，才用這一頁換掉它。不用登入、不記成績。規格 vs/CLAUDE.md -->
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#10122F;color:#fff;-webkit-user-select:none;user-select:none}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+#home{height:100%;display:flex;flex-direction:column;padding:14px 20px 12px}
+h1{flex:none;font-size:40px;line-height:1.2;text-align:center;font-weight:900}
+#grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);grid-gap:14px;width:100%;max-width:1760px;margin:12px auto}
+.gm{display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;border:4px solid #4A52A8;border-radius:20px;overflow:hidden;background:#1D2156}.gm:active{border-color:#FFD43B}
+.gm i{flex:1 1 0;min-height:0;background:#080620 center/cover no-repeat}.gm b{flex:none;padding:9px 2px 11px;font-size:25px;line-height:1.2;font-weight:900;text-align:center;white-space:nowrap}
+.ft{flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1760px;margin:0 auto}.ft a,.ft button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid #5A62B8;border-radius:23px;background:transparent;color:#D6DAFF;font-size:19px;font-weight:800}.ft a.old{border-color:transparent;color:#8F97DA;font-size:17px}
+@media (orientation:portrait){#grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr)}h1{font-size:44px}.gm b{font-size:28px}}
+@media (orientation:landscape) and (max-height:640px){#home{padding:8px 16px 8px}h1{font-size:30px}#grid{grid-gap:10px;margin:7px auto}.gm b{font-size:23px;padding:5px 2px 6px}.ft a,.ft button{min-height:38px;font-size:17px}.ft a.old{font-size:16px}}
+@media (min-width:1500px){h1{font-size:60px}#grid{grid-gap:22px;margin:18px auto}.gm b{font-size:40px;padding:12px 2px 15px}.ft a,.ft button{font-size:27px;min-height:62px;border-radius:31px;padding:0 28px}.ft a.old{font-size:24px}}
+</style></head><body>
+<div id="home"><h1>玩哪一個遊戲？</h1><div id="grid"></div><div class="ft"><button id="g8" type="button"></button><a class="old" href="index.html">舊的試玩頁</a></div></div>
+<script src="../../live/fb.js"></script><script src="../../fbq/opts.js"></script><script src="../../fbq/q.js"></script><script src="../../vs/clip/names.js"></script>
+<script>
+(function(){'use strict';
+function $(i){return document.getElementById(i)}
+var M=['me_drive','me_hoop','me_siege','me_blade','me_light','me_snake','me_gem','me_race','stk','a3'],G=VSCLIP.G;
+var TT=0;try{TT=+localStorage.getItem('t25ok')>Date.now()}catch(e){}   /* 老師的電腦 */
+/* 三年級／四年級、跟誰玩：在遊戲的開始頁〔⚙️〕選，記在這台（跟舊的試玩頁同一格 act3o）*/
+var F=location.search,O={two:'0',now:'0',g:'4'};try{var o=JSON.parse(localStorage.getItem('act3o')||'{}');['two','now','g'].forEach(function(k){if(/^[0-4]$/.test(o[k]||''))O[k]=o[k]})}catch(e){}
+var q=/[?&]g=([34])/.exec(F);if(q)O.g=q[1];
+$('grid').innerHTML=M.map(function(m){return '<button type="button" class="gm" data-m="'+m+'"><i style="background-image:url('+(m==='stk'?'../../live/vz/stk.jpg':m==='a3'?'../2026-12-24_A3/th/fish.jpg':'th/'+m+'.jpg')+')'+(m==='a3'?';background-size:auto 215%;background-position:50% 9%':'')+'"></i><b>'+G[m][0]+' '+(m==='a3'?'更多遊戲':G[m][1])+'</b></button>'}).join('');
+$('g8').textContent=TT?'💬 看學生的想法':'💬 說說你的想法';
+/* 💬 說說想法 ＝ 問卷 fbq/。bk ＝ 填完回哪裡（live ＝ 現場任務、say ＝ 口說試玩）；only ＝ 這一場玩過的；rate ＝ 剛玩完的那一種 */
+var BK=(/[?&]bk=(live|say)/.exec(F)||[])[1]||'',ON=((/[?&]only=([\w,]+)/.exec(F)||[])[1]||'').split(',').filter(Boolean);
+function home(){if(BK)location.href=BK==='live'?'../../live/index.html':'../2026-12-29_SAY/index.html'}
+function ask(K,two){FBQ.open({list:K,who:two?['左邊','右邊']:null,base:'../../',g:+O.g,db:window.LIVE_DB,done:home})}
+$('grid').onclick=function(e){var b=e.target.closest?e.target.closest('.gm'):null,m;if(!b)return;m=b.getAttribute('data-m');location.href=m==='a3'?'../2026-12-24_A3/index.html':'../../vs/new.html?try='+m+(O.two==='1'?'&two=1':O.two==='2'?'&one=1':'')+(O.now==='1'&&/^me_/.test(m)?'&now=1':'')+'&g='+O.g};
+$('g8').onclick=function(){if(TT)location.href='../../fbq/teacher.html';else ask(M.filter(function(m){return /^me_/.test(m)}))};
+if(/[?&]see=1/.test(F)){if(TT)location.replace('../../fbq/teacher.html');else ask(ON.length?ON:['me_vs'])}var r=/[?&]rate=(\w+)/.exec(F);if(r){ask([r[1]],/[?&]two=1/.test(F));try{history.replaceState(null,'','new.html')}catch(e){}}
+})();
+</script></body></html>
