@@ -22,11 +22,18 @@ function F2BK4(B,base){var AU=B.AU||{},W=B.W||{},E=B.ERR||{},RM={bed:'臥室',ba
     else if(s==='H'){t='📖 讀 短文 ➜ 選 圖：'+en+'　'+ap(q.q);o=q.o.map(pic);nc=1}
     return {k:'g',kn:'🏁 期末〔新版〕',q:t,o:o,h:q.tip||(q.e||[]).map(function(e){return E[e]||''}).filter(function(x,i,A){return x&&A.indexOf(x)===i}).join('；'),ae:en,ag:q.ag||[],az:az,au:u,gid:F2SN4[s][0],gn:F2SN4[s][1],sec:s,fam:q.fam,nc:nc}})}}
 /* 2027-01-02：🎮 3D 闖關 25 題（B.x；題庫 fin2x3.js、fin2x4.js；代號 g50）。一題的逐字中文（ag）、圖的中文名字（PL）都在加密的題庫裡 */
-var F2SNX={A:['na','🏎️ 極速光門'],B:['gs','⚔️ 劍氣斬'],C:['nc','🏀 空中灌籃'],D:['nd','🐉 吞火龍'],E:['ne','🏹 光之弓'],F:['nf','🔮 水晶連線'],G:['ng','🔆 神殿光束'],H:['nh','🗝️ 寶藏密室']};
-function F2BKX(B,base){var AU=B.AU||{},E=B.ERR||{},P=B.P||[],PL=B.PL||{},dir=B.gr===4?'audio/f4/':'audio/f2/';
+var F2SNX={A:['na','🏎️ 極速光門'],B:['gs','⚔️ 劍氣斬'],C:['nc','🏀 空中灌籃'],D:['nd','🐉 神龍出擊'],E:['ne','🏹 光之弓'],F:['nf','💎 水晶連字'],G:['ng','🔆 神殿光束'],H:['nh','🗝️ 寶藏密室']};
+/* 2027-01-02：x5 ＝ 大螢幕的全班錯題分析畫圖、並排用的東西（live/_wa98.js wx5…）*/
+function F2BKX(B,base){var AU=B.AU||{},E=B.ERR||{},P=B.P||[],PL=B.PL||{},W=B.W||{},ART=B.ART||{},ADJ=/^(tall|short|strong|thin|tired|angry|happy|sad|hungry)[BG]?$/,dir=B.gr===4?'audio/f4/':'audio/f2/';
   function ap(s){return String(s).replace(/'/g,'’')}
   function au(v,t){var k=String(t).replace(/[’]/g,"'").replace(/\s+/g,' ').trim().toLowerCase(),c=AU[(v==='m'||v==='M1'?'m:':'')+k]||AU['m:'+k]||AU[k];return c?base+dir+c[0]:''}
   function say(L){return (L||[]).map(function(x){return ap(x[1])}).join(' ')}
+  function wd(w){var a=W[w]||['',''];return [w,a[0],a[1],au('m',w)]}
+  function x5(q,s){var x={t:s};if(s==='A'||s==='B')x.w=q.w.map(wd);
+    else if(s==='C'){x.im=q.o.map(function(k){return ART[k]||''});x.nm=q.o.map(function(k){return PL[k]||''});if(q.o.every(function(k){return ADJ.test(k)}))x.e3=q.o.map(function(k){var w=ADJ.exec(k)[1];return [w,(W[w]||[''])[0]]})}
+    else if(s==='D')x.ln=q.ln.map(function(l){return [ART[l.k]||'',say(l.say),l.z]});
+    else if(s==='F'){x.im=ART[q.k]||'';x.zw=q.zw||''}
+    return x}
   return {name:'🎮 3D 闖關 25 題',qs:B.Q.map(function(q){var s=q.sec,o=(q.o||[]).map(ap),t='',u=(q.sl||[]).map(function(x){return x[2]?base+x[2]:au(x[0],x[1])}).filter(Boolean).join('|'),nc=0;
     if(s==='A')t='🔊 聽 3 個字 ➜ 開頭是哪一個字母？';
     else if(s==='B')t='🔊 聽 3 個字 ➜ 哪一個開頭不一樣？';
@@ -36,7 +43,7 @@ function F2BKX(B,base){var AU=B.AU||{},E=B.ERR||{},P=B.P||[],PL=B.PL||{},dir=B.g
     else if(s==='F'){t='✏️ 看圖拼字：'+(q.zw||'')+(q.cl?'　'+ap(q.cl):'');o=[q.w,'❌ 拼錯了'];nc=1}
     else if(s==='G')t='📖 短文「'+(P[q.p]?ap(P[q.p].t):'')+'」：'+ap(q.q);
     else if(s==='H')t='🪪 看人物卡：'+ap(q.q);
-    return {k:'g',kn:'🎮 3D 闖關 25 題',q:t,o:o,h:(q.e||[]).map(function(e){return E[e]||''}).filter(function(x,i,A){return x&&A.indexOf(x)===i}).join('；'),ae:ap(q.en||''),ag:q.ag||[],az:q.zh||'',au:u,gid:F2SNX[s][0],gn:F2SNX[s][1],sec:s,fam:q.fam,nc:nc}})}}
+    return {k:'g',kn:'🎮 3D 闖關 25 題',q:t,o:o,h:(q.e||[]).map(function(e){return E[e]||''}).filter(function(x,i,A){return x&&A.indexOf(x)===i}).join('；'),ae:ap(q.en||''),ag:q.ag||[],az:q.zh||'',au:u,gid:F2SNX[s][0],gn:F2SNX[s][1],sec:s,fam:q.fam,nc:nc,x5:x5(q,s)}})}}
 function F2BK(B,base){if(B.x)return F2BKX(B,base);if(B.gr===4)return F2BK4(B,base);var AU=B.AU||{},W=B.W||{},E=B.ERR||{},P=B.P||[];
   function ap(s){return String(s).replace(/'/g,'’')}
   function au(v,t){var k=String(t).replace(/[’]/g,"'").replace(/\s+/g,' ').trim().toLowerCase(),c=AU[(v==='m'?'m:':'')+k]||AU['m:'+k]||AU[k];return c?base+'audio/f2/'+c[0]:''}

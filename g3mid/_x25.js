@@ -45,7 +45,9 @@
   function tell(h, c) { var t = X.tip; if (!t) return; t.innerHTML = h || ''; t.className = 'x5t' + (h ? ' on' : '') + (c ? ' ' + c : ''); }
   function start(K, q, st) { X.K = K; X.q = q; X.pi = -1; X.op = K.ear ? 0 : 1; X.lk = 0; X.dn = null; X.tap = [0, 0, 0, 0, 0, 0, 0, 0, 0]; X.el = []; X.idle = 0; st.innerHTML = '';
     var S = X.S = el('div', 'x5 x5-' + K.g, '<svg class="x5l"></svg>', st); X.ln = S.firstChild; X.card = el('div', 'x5c', '', S); K.open(q, S); X.tip = el('div', 'x5t', '', S); X.hd = el('div', 'x5hd', '<i></i>' + HAND, S); S.classList.toggle('lock', !X.op); lay(); wire(st); if (X.z) { X.z.sleep(0); X.z.on = function (i) { pick(i); }; } }
-  function lay() { if (!X.K || !X.S) return; var v = vp(); X.v = v; X.S.style.setProperty('--hh', v.hh + 'px'); X.S.classList.toggle('sm', v.sm); X.S.classList.toggle('po', v.po); X.P = X.K.lay(v); X.P.forEach(function (p, i) { var e = X.el[i]; if (!e || X.K.own) return; e.style.left = (p.x - p.w / 2) + 'px'; e.style.top = (p.y - p.h / 2) + 'px'; e.style.width = p.w + 'px'; e.style.height = p.h + 'px'; }); if (X.K.fit) X.K.fit(v); if (X.z) { if (X.z.P && X.z.P.length === X.P.length && X.z.P.length && X.pd === X.q) X.z.move(X.K.pp ? X.K.pp(X.P) : X.P); else { X.z.set(X.K.pp ? X.K.pp(X.P) : X.P); X.pd = X.q; } } }
+  /* 現場任務剩下的時間（_xlive_rt.js 的 #xlvT）放進最上面那一排，不蓋住題號；離開遊戲放回去 */
+  function tmr() { var t = DC.getElementById('xlvT'), h = $('#game .hud'); if (!t || !h) return; if (X.on) { if (t.parentNode !== h) h.insertBefore(t, $('#cmb')); } else if (t.parentNode === h) DC.body.appendChild(t); }
+  function lay() { tmr(); if (!X.K || !X.S) return; var v = vp(); X.v = v; X.S.style.setProperty('--hh', v.hh + 'px'); X.S.classList.toggle('sm', v.sm); X.S.classList.toggle('po', v.po); X.P = X.K.lay(v); X.P.forEach(function (p, i) { var e = X.el[i]; if (!e || X.K.own) return; e.style.left = (p.x - p.w / 2) + 'px'; e.style.top = (p.y - p.h / 2) + 'px'; e.style.width = p.w + 'px'; e.style.height = p.h + 'px'; }); if (X.K.fit) X.K.fit(v); if (X.z) { if (X.z.P && X.z.P.length === X.P.length && X.z.P.length && X.pd === X.q) X.z.move(X.K.pp ? X.K.pp(X.P) : X.P); else { X.z.set(X.K.pp ? X.K.pp(X.P) : X.P); X.pd = X.q; } } }
   function unlock() { if (X.op) return; X.op = 1; if (X.S) { X.S.classList.remove('lock'); X.S.classList.add('go'); } if (!X.dm) { X.it = Date.now(); idle(); } }
   /* 選好了：示範 ＝ 只演；真的 ＝ 照舊算分 */
   function pick(i, v) { if (X.lk || (!X.dm && BUSY)) return; if (X.dm) { X.lk = 1; X.pi = i; mark(i, 'ok'); X.z.hit(i, X.dmk); return; } X.lk = 1; X.pi = i; aim(-1); hand(0); if (X.K.val) { X.K.val(i, v); return; } var q = X.q, c = X.cs[i]; if (c === 0) { mark(i, 'ok'); good(X.el[i]); } else { mark(i, 'no'); R.pick = q.o[c]; miss(q.o[c]); } }
@@ -247,8 +249,8 @@
   addEventListener('resize', function () { if (X.on && X.S) setTimeout(lay, 180); });
 
   window.F2SH = {
-    start: function () { X.on = 1; DC.body.classList.add('x25on'); if (!X.host) { X.host = el('div', '', ''); X.host.id = 'x5h'; $('#game').insertBefore(X.host, $('#game').firstChild); } VSLOCK.on(); watch(); need(function () { }); },
-    stop: function () { X.on = 0; X.n++; X.hk2 = (X.hk2 || 0) + 1; clearInterval(X.ii); clearInterval(X.hi); kill(); if (X.host) X.host.innerHTML = ''; bar(''); X.S = X.q = X.K = null; DC.body.classList.remove('x25on', 'x5demo', 'x5flat'); var o = $('#go'); if (o) { o.className = ''; } VSLOCK.off(); },
+    start: function () { X.on = 1; DC.body.classList.add('x25on'); if (!X.host) { X.host = el('div', '', ''); X.host.id = 'x5h'; $('#game').insertBefore(X.host, $('#game').firstChild); } VSLOCK.on(); watch(); tmr(); need(function () { }); },
+    stop: function () { X.on = 0; tmr(); X.n++; X.hk2 = (X.hk2 || 0) + 1; clearInterval(X.ii); clearInterval(X.hi); kill(); if (X.host) X.host.innerHTML = ''; bar(''); X.S = X.q = X.K = null; DC.body.classList.remove('x25on', 'x5demo', 'x5flat'); var o = $('#go'); if (o) { o.className = ''; } VSLOCK.off(); },
     on: function () { return !!X.on; }, calm: function () { if (X.z) X.z.sleep(0); }, sec: function () { }, mode: function () { return 5; }, tap: function () { }, st: X, stat: {}, who: who,
     hit: function () { X.got++; X.sn++; if (X.z) X.z.hit(Math.max(0, X.pi)); },
     no: function () { X.sn++; if (X.z) X.z.no(X.pi); },
