@@ -9,7 +9,7 @@ body.x25on .hud .dots{display:flex;align-items:center;justify-content:flex-start
 body.x25on .hud .dots .xpg{font-size:21px;padding:2px 10px;margin:0;background:rgba(255,255,255,.12);border:0;border-radius:99px;color:#CFE2FF;white-space:nowrap}
 body.x25on .hud .cmb{font-size:20px;padding:2px 10px;white-space:nowrap;flex:none;max-width:8.5em;overflow:hidden}body.x25on .hud .cmb:empty{display:none}
 body.x25on .hud .sc{font-size:30px;min-width:1.9em;margin-left:46px;color:#FFD54A;text-align:right}
-body.x25on .hud #xlvT{position:static;transform:none;flex:none;height:36px;padding:0 12px;gap:0;border-width:2px;font-size:21px;box-shadow:none}body.x25on .hud #xlvT small{display:none}
+#xlvT{white-space:nowrap}body.x25on .hud #xlvT{position:static;transform:none;flex:none;height:36px;padding:0 12px;gap:0;border-width:2px;font-size:21px;box-shadow:none}body.x25on .hud #xlvT small{display:none}
 body.x25on .hud .qx{width:46px;min-height:44px;height:44px;padding:0;font-size:0;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1)}body.x25on .hud .qx:after{content:"✕";font-size:24px;color:#fff}
 body.x25on #wsw,body.x25on #how,body.x25on #bossfx{display:none!important}
 body.x25on .tmw{position:absolute;left:0;right:0;top:56px;height:5px;z-index:31;margin:0;gap:0;pointer-events:none}
