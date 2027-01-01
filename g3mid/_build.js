@@ -1405,7 +1405,7 @@ function f2Load(cb,tries){if(NB&&!!NB.x===(NTH==='g')){cb(true);return}if(typeof
 function nInfo(th){return (NSEC[th]||NSEC.a).map(function(s){return NL[s[0]].ic+' '+NL[s[0]].nm+' '+(nS2(s[0])?s[1]/2+(NL[s[0]].id==='ny'?' 句':' 組'):s[1])}).join(' · ')}
 /* 2027-01-02：🎮 3D 闖關自己的開始頁 ＝ 名字、一顆大按鈕、八種遊戲的圖（其他的字都收起來）*/
 ${/^var F2SNX=.*$/m.exec(fs.readFileSync(path.join(__dirname,'f2bank.js'),'utf8'))[0]}   /* 八關的名字（跟大螢幕、老師看板同一份）*/
-function x5Lb(b){document.body.classList.add('x5lb');$('#xrow').innerHTML='<div class="x5L"><h2>🎮 3D 闖關 25 題</h2>'+b+'<div class="x5Lg">'+Object.keys(F2SNX).map(function(s,i){return '<span><i style="background-image:url(img/x25/'+(NB.gr===4?'4':'')+s+'.jpg)"></i>'+(i+1)+' '+F2SNX[s][1]+'</span>'}).join('')+'</div></div>'}
+function x5Lb(b){document.body.classList.add('x5lb');$('#xrow').innerHTML='<div class="x5L"><h2>🎮 3D 闖關 25 題</h2>'+b+'<div class="x5Lg">'+Object.keys(F2SNX).map(function(s,i){return '<span><i style="background-image:url(img/x25/'+s+'.jpg)"></i>'+(i+1)+' '+F2SNX[s][1]+'</span>'}).join('')+'</div></div>'}
 function f2Lobby(th){if(th!=='r')NTH=th;if(th==='g')document.body.classList.add('x5lb');[].forEach.call(document.querySelectorAll('#grid .gc'),function(b){b.style.display='none'});$('#xrow').innerHTML='<div class="xoff">🔑 題目 準備 中…（等 老師 的 大螢幕）</div>';
   f2Load(function(ok){if(!CR||!CR.cfg||CR.cfg.set!=='f2'+th)return;if(!ok){$('#xrow').innerHTML='<div class="xoff">📶 拿不到 題目：請 老師 在 大螢幕 再 按 一次〔▶ 開始〕</div>';return}
     if(f2Path()&&F2PL!==f2Me()){f2Pull(function(){f2Lobby(th)});return}

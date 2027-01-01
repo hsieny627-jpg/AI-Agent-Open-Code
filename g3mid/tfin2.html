@@ -49,7 +49,7 @@ a.b.g{background:#2BD46A;color:#03270F}
  <div id="list"></div>
 </div>
 </div>
-<script src="fin2enc.js"></script><script src="fin2enc4.js"></script><script src="fin2x3.js"></script><script src="fin2rt.js"></script><script src="f2bank.js"></script>
+<script src="fin2enc.js"></script><script src="fin2enc4.js"></script><script src="fin2x3.js"></script><script src="fin2x4.js"></script><script src="fin2rt.js"></script><script src="f2bank.js"></script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},A=new Audio(),B,G4=/[?&]g=4/.test(location.search),X5=/[?&]x=1/.test(location.search),ENC=X5?(G4?window.FIN2X4:window.FIN2X3):G4?window.FIN2E4:window.FIN2E,SN=X5?F2SNX:G4?F2SN4:F2SN;$('#gt').textContent=$('#gt2').textContent=G4?'四年級':'三年級';document.title=(G4?'四':'三')+'年級 期末〔新版〕老師 專用';[].forEach.call(document.querySelectorAll('.grs a'),function(a){a.classList.toggle('on',a.dataset.g===(G4?'4':'3'))});

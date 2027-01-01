@@ -27,7 +27,7 @@ const READY = () => X25.X.S && X25.X.op && !X25.X.dm && !X25.X.lk && X25.X.el.le
 
 /* ══ 版面：每一題都打開 ══ */
 const LAYF = () => { const X = X25.X, v = X.v, bad = [], R0 = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; }, hit = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 2;
-  const L = [['題目', X.card]]; if (X.qs && X.qs.isConnected) L.push(['問題', X.qs]); X.el.forEach((e, i) => L.push(['選項' + (i + 1), X.K.g === 'drive' ? e.firstChild : e])); if (X.bl && X.bl.isConnected) L.push(['球', X.bl]); if (X.wh && X.wh.isConnected) L.push(['光輪', X.wh]);
+  const L = [['題目', X.card]]; if (X.qs && X.qs !== X.card && X.qs.isConnected) L.push(['問題', X.qs]); X.el.forEach((e, i) => L.push(['選項' + (i + 1), X.K.g === 'drive' ? e.firstChild : e])); if (X.bl && X.bl.isConnected) L.push(['球', X.bl]); if (X.wh && X.wh.isConnected) L.push(['光輪', X.wh]);
   const B = L.map(x => [x[0], R0(x[1])]); B.forEach(([k, r]) => { if (r.l < -1 || r.r > innerWidth + 1 || r.b > innerHeight + 1) bad.push(k + ' 超出畫面 ' + [r.l, r.t, r.r, r.b].map(Math.round)); if (r.t < v.hh - 1) bad.push(k + ' 被上面那一條蓋住 ' + Math.round(r.t)); });
   for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) if (hit(B[i][1], B[j][1])) bad.push(B[i][0] + ' 蓋到 ' + B[j][0]);
   /* 字：大小、有沒有跑出自己的框 */

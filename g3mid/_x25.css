@@ -102,3 +102,17 @@ body.x25on #gain{z-index:60}
 .x5hi{transform:scale(1.12)!important}.x5wc.x5hi{background:rgba(255,255,255,.3)}.x5wc.yes.x5hi{background:#FFF27A}.x5wc u.x5hi{transform:scale(1.5)!important}
 #okv .x5fx.ok{flex-direction:row;justify-content:center}#okv .x5fx.ok .x5ws{width:auto;flex:0 1 auto}#okv .x5fx.ok .x5wc{flex:0 0 auto;min-width:clamp(150px,17vw,230px)}#okv .x5fx.ok .x5yes b{font-size:clamp(70px,13vh,120px)}
 @media (max-aspect-ratio:1/1){#okv .x5fx.ok{flex-direction:column}#okv .x5fx.ok .x5wc{min-width:0;flex:1 1 0;width:30vw}#fb .x5wc .gw b,#okv .x5wc .gw b,#end .x5wc .gw b{font-size:clamp(30px,5.6vw,46px)!important}}
+/* ── 四年級的變化（2027-01-02）── */
+.x5e.ask{border-color:#FFE13A;box-shadow:0 0 0 4px rgba(255,225,58,.35)}.x5nq em{font-style:normal;display:inline-block;width:1.12em;height:1.12em;line-height:1.1em;border-radius:50%;background:#FFE13A;color:#2A1C00;text-align:center;margin:0 .08em 0 .06em}.x5qm{font:700 1em/1 Andika,sans-serif}
+.x5bw{font:700 64px/1 Andika,sans-serif;color:#2A1C00;background:#FFE13A;border-radius:16px;padding:.06em .32em .12em}.x5.sm .x5bw{font-size:48px}
+.x5-siege.lt .x5o b{display:inline-block;font-size:76px;line-height:1}
+.x5-light.wide .x5o b{padding:0 12px}
+.x5rd p{margin:0;padding:.2em 0 .1em;border-bottom:2px solid rgba(143,208,255,.22);white-space:nowrap}.x5rd:last-child p{border-bottom:0}
+.x5rf .x5ra{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .5em}.x5rf .x5ra .gls{width:auto;flex:none}.x5rf .ar{font-size:34px;color:#FFE07A}
+/* 答案頁放不下 ➜ 「❌ 答錯了」「你的答案」先排成一行 */
+#fb .box.x5p .hd,#fb .box.x5p .yp{display:inline-flex;vertical-align:middle;margin:0 .35em}#fb .box.x5p .hd{font-size:clamp(26px,3.8vh,38px)}#fb .box.x5p .ft{margin-top:8px}
+#fb .box.x5p .hd+.ca{display:inline-flex;vertical-align:middle;margin:0 .35em}
+@media (orientation:landscape) and (max-height:560px){#fb .box.x5p{padding:8px 14px}#fb .box.x5p .ca{font-size:20px;line-height:1.25;margin-top:0;margin-bottom:0}#fb .box.x5p .n2fb{width:118px;margin-top:2px;margin-bottom:0}#fb .box.x5p .tr{margin-top:3px;padding:3px 14px;font-size:20px}#fb .box.x5p .ft{margin-top:6px;gap:12px}#fb .box.x5p .ft button{min-height:42px;padding:0 20px;font-size:20px}#fb .box.x5p .n2r{gap:4px}#fb .box.x5p .n2q{padding:0 10px}#fb .box.x5p .n2j{width:70px}#fb .box.x5p .gls{margin:2px 0;row-gap:2px}#fb .box.x5p .x5rf .n2ev{font-size:18px;line-height:1.2}#fb .box.x5p.f1 .x5rf{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 2.2em}#fb .box.x5p.f1 .x5rf>.n2ev,#fb .box.x5p.f1 .x5rf>.x5ra{flex:0 0 100%}#fb .box.x5p.f1 .x5rf>.gls{width:auto;flex:none}}
+/* 答案頁：一句話換行的地方；I ’m 框成一塊 */
+#fb .gls>.x5br{flex:0 0 100%;height:0;margin:0;min-height:0;overflow:hidden}
+#fb b.kwok.x5jl{border-top-right-radius:0;border-bottom-right-radius:0;padding-right:0}#fb b.kwok.x5jr{border-top-left-radius:0;border-bottom-left-radius:0;padding-left:0}
