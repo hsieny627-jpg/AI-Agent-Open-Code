@@ -44,9 +44,10 @@ async function tablet(br, vp, room, vm, opt) { opt = opt || {}; const tag = vp.j
   await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
   /* 開場 說明 */
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {});
-  const it = await p.evaluate(() => { const o = document.getElementById('vcv'); return { t: o.innerText, n: o.querySelectorAll('.vil li').length, b: o.querySelector('#vok') ? o.querySelector('#vok').getBoundingClientRect().height : 0 }; });
-  ok(it.n >= 6 && it.n <= 8 /* 第一百二十九次：6 行＋現場任務「🎯 目標」（第一百零一次）＋第 2 次「🔟」（第九十二次）*/ && /一題 .*秒/.test(it.t) && !/戊|丙|乙|防抄/.test(it.t) && /左右 對戰/.test(it.t) && it.b >= 56, tag + ' 開場 說明 不對 n=' + it.n + ' b=' + it.b + ' ' + JSON.stringify(it.t).slice(-260));
-  ok(opt.solo || /題目 不一樣/.test(it.t), tag + ' 開場 沒有 說 兩個人的題目不一樣');
+  const it = await p.evaluate(() => { const o = document.getElementById('vcv'); return { t: o.innerText, n: o.querySelectorAll('.stpk span').length, h: (o.querySelector('.stpt h1') || {}).textContent || '', b: o.querySelector('#vok') ? o.querySelector('#vok').getBoundingClientRect().height : 0 }; });
+  /* 2027-01-01 新的開始頁（vs/_step.js intro）：玩法的名字＋重點 3～6 個（兩個人題目不一樣、一題幾秒、答對又快、目標幾題、第 2 次）*/
+  ok(it.n >= 3 && it.n <= 6 && it.h && /一題\s*\d+\s*秒/.test(it.t) && !/戊|丙|乙|防抄/.test(it.t) && it.b >= 56, tag + ' 開始頁的說明不對 n=' + it.n + ' b=' + it.b + ' ' + JSON.stringify(it.t).slice(-260));
+  ok(opt.solo || /題目不一樣/.test(it.t), tag + ' 開始頁沒有說兩個人的題目不一樣');
   if (opt.tp) { const tk = await p.evaluate(() => VS.topic()); ok(tk === opt.tp, tag + ' 主題 沒有 載入 ' + tk); }
   await p.waitForTimeout(120); await p.click('#vok');
   const R = [], plans = [[1, 0], [0, 1], [1, 1], [0, 0], [1, 0], [1, 1], [1, 1], [1, 1]];

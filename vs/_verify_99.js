@@ -67,6 +67,6 @@ async function run(br, vp, room, vm, pm) { const tag = vp.join('×') + ' ' + roo
   for (const pm of PMS) for (const vp of VP) for (const room of ['0304', '0402']) for (const vm of ['e', 'c']) { if (vp[0] === 1920 && vm === 'c' && room === '0304') continue; await run(br, vp, room, vm, pm); }
   /* 大螢幕 設定 頁 */
   const fs = require('fs'), h = fs.readFileSync(path.join(ROOT, 'live', 'host.html'), 'utf8');
-  ok(/data-vpm/.test(h) && /cfg\.pm=vsPm\(\)/.test(h) && /\['a3','/.test(h) && (h.match(/\['(dragon|tf|spot|train|balloon|auto)','/g) || []).length === 6, '大螢幕 沒有 7 顆 玩法／沒 寫 cfg.pm');
+  ok(/data-vpm/.test(h) && /cfg\.pm=vsPm\(\)/.test(h) && /\['a3','/.test(h) && ['dragon', 'tf', 'spot', 'train', 'balloon', 'auto'].every(k => h.indexOf("['" + k + "','") >= 0), '大螢幕 沒有 7 顆 玩法／沒 寫 cfg.pm');
   await br.close();
   E.slice(0, 40).forEach(e => console.log('✖ ' + e)); console.log((E.length ? '❌ ' : '✅ ') + n + ' 項 ' + E.length + ' 失敗'); process.exit(E.length ? 1 : 0); })();
