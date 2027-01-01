@@ -42,5 +42,85 @@
 "you're tired.": [
 "45c9954f955e.mp3",
 1.295
+],
+"m:i'm happy.": [
+"1e2e0de60b1e.mp3",
+0.99
+],
+"m:i'm sad.": [
+"32c7acdfc5ad.mp3",
+1.12
+],
+"m:i'm strong.": [
+"6434cf05de74.mp3",
+0.94
+],
+"m:i'm tall.": [
+"3ac90be9afb4.mp3",
+0.78
+],
+"m:i'm thin.": [
+"030d13b0f0b8.mp3",
+1.18
+],
+"m:i'm tired.": [
+"069246981ff3.mp3",
+0.89
+],
+"m:i'm angry.": [
+"38fd568b3162.mp3",
+0.99
+],
+"m:i'm short.": [
+"70045bdf8adb.mp3",
+0.81
+],
+"m:i'm in the bathroom.": [
+"00bcddeacf50.mp3",
+1.2
+],
+"m:i'm in the living room.": [
+"4444595a8473.mp3",
+1.28
+],
+"m:no, i don't. i have a bird.": [
+"06ec4ac06978.mp3",
+1.99
+],
+"m:no, i don't. i have a dog.": [
+"11229c8f8228.mp3",
+2.06
+],
+"m:no, i don't. i have a rabbit.": [
+"708a798827a4.mp3",
+2.01
+],
+"m:no, i don't. i have a turtle.": [
+"40bb51017832.mp3",
+2.06
+],
+"no, i don't. i have a bird.": [
+"aff60b169d19.mp3",
+2.19
+],
+"no, i don't. i have a cat.": [
+"a5d7d1731a5a.mp3",
+1.96
+],
+"no, i don't. i have a dog.": [
+"9f2e9f6ed260.mp3",
+2.12
+],
+"no, i don't. i have a fish.": [
+"ca4cd5d2ab0d.mp3",
+2.38
+],
+"no, i don't. i have a rabbit.": [
+"1bf95730c9bf.mp3",
+2.25
+],
+"no, i don't. i have a turtle.": [
+"267082591195.mp3",
+1.99
 ]
 }
