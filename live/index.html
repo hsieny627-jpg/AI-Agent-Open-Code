@@ -1053,6 +1053,8 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 /* 經典搶答的頒獎：教室的大螢幕（1700 以上）也是一排、不放 QR（以前 QR 蓋住第 5 名、〔這個遊戲的成績〕蓋住〔戰士〕）*/
 @media (orientation:landscape) and (min-width:1701px) and (min-height:641px){body[data-scr=hend] .sqrc{display:none}body[data-scr=hend] #tgo small{display:none}body[data-scr=hend] #tgo{min-height:56px;bottom:12px}#hend .hbar{flex-wrap:nowrap;justify-content:flex-end;gap:12px}#hend .hbar button{min-height:56px;font-size:24px;padding:4px 18px;margin:0;white-space:nowrap}#awb1,#awb1 .awbar{display:flex;flex-wrap:nowrap;gap:10px}#awb1 .awbar .awt{min-width:0;width:60px;text-align:center;padding:0;font-size:26px}#awb1 .awx{display:none}}
 @media (orientation:landscape) and (max-height:590px){#crgl,#cerw{--awk:.9}}@media (orientation:landscape) and (max-height:530px){#crgl,#cerw{--awk:.82}}@media (orientation:landscape) and (max-height:480px){#crgl,#cerw{--awk:.78}}
+/* 2027-01-01：放大的 QR Code 在老師的電腦（1080×466）以前只剩 117 像素（被下面的字和按鈕擠掉）➜ 矮的螢幕：QR 在左邊，跟畫面一樣高；字和按鈕放右邊 */
+@media (orientation:landscape) and (max-height:640px){.qrbw{display:grid;grid-template-columns:auto minmax(0,360px);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:32px;row-gap:10px;align-items:center;justify-items:center;padding:0}.qrbw>.qrbb{grid-column:1;grid-row:1/-1;width:calc(100vh - 16px);height:calc(100vh - 16px);max-width:none}.qrbw>.qrbt{grid-column:2;grid-row:2;font-size:34px;white-space:nowrap}.qrbw>.qrbu{grid-column:2;grid-row:3;font-size:18px;text-align:center}.qrbw>.qrcp{grid-column:2;grid-row:4}.qrbw>.qrbx{grid-column:2;grid-row:5}}
 
 </style></head><body class="stu">
 <script>window.SCLIVE=1;</script>
@@ -3322,7 +3324,7 @@ var LV={
   /* 學生 登入 方式（3 步動畫：大螢幕 等人 的 時候、學生 平板 第一頁） */
   LOGIN:[['📱','掃 QR Code'],['🔢','打 5 碼（班級 ＋ 座號）'],['✅','自動 進入 自己 班 的 遊戲']],
   /* QR Code（score/qr.js）：學生 平板 的 網址（大螢幕、老師看板、平板 右下角 都 用 這一個） */
-  stuURL:function(){var u=String(location.href).split('#')[0].split('?')[0];return u.replace(/(host|index)\.html$/,'')},
+  stuURL:function(){var u=String(location.href).split('#')[0].split('?')[0];return u.replace(/(host|index|pick)\.html$/,'')},
   qr:function(u){try{var q=qrcode(0,'M');q.addData(u||LV.stuURL());q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){return ''}},
   /* 步驟條（2026-10-19 第十三次 3(9)：秒懂 現在 做 什麼、等一下 做 什麼）：steps ＝ [[圖示, 字]…]，k ＝ 現在 第幾步 */
   stepsHTML:function(steps,k){return '<div class="stps">'+steps.map(function(s,i){return (i?'<b class="sar">➜</b>':'')+'<span class="stp'+(i<k?' done':i===k?' now':'')+'"><i>'+(i<k?'✔':s[0])+'</i><em>'+s[1]+'</em></span>'}).join('')+'</div>'},

@@ -1053,6 +1053,8 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 /* 經典搶答的頒獎：教室的大螢幕（1700 以上）也是一排、不放 QR（以前 QR 蓋住第 5 名、〔這個遊戲的成績〕蓋住〔戰士〕）*/
 @media (orientation:landscape) and (min-width:1701px) and (min-height:641px){body[data-scr=hend] .sqrc{display:none}body[data-scr=hend] #tgo small{display:none}body[data-scr=hend] #tgo{min-height:56px;bottom:12px}#hend .hbar{flex-wrap:nowrap;justify-content:flex-end;gap:12px}#hend .hbar button{min-height:56px;font-size:24px;padding:4px 18px;margin:0;white-space:nowrap}#awb1,#awb1 .awbar{display:flex;flex-wrap:nowrap;gap:10px}#awb1 .awbar .awt{min-width:0;width:60px;text-align:center;padding:0;font-size:26px}#awb1 .awx{display:none}}
 @media (orientation:landscape) and (max-height:590px){#crgl,#cerw{--awk:.9}}@media (orientation:landscape) and (max-height:530px){#crgl,#cerw{--awk:.82}}@media (orientation:landscape) and (max-height:480px){#crgl,#cerw{--awk:.78}}
+/* 2027-01-01：放大的 QR Code 在老師的電腦（1080×466）以前只剩 117 像素（被下面的字和按鈕擠掉）➜ 矮的螢幕：QR 在左邊，跟畫面一樣高；字和按鈕放右邊 */
+@media (orientation:landscape) and (max-height:640px){.qrbw{display:grid;grid-template-columns:auto minmax(0,360px);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:32px;row-gap:10px;align-items:center;justify-items:center;padding:0}.qrbw>.qrbb{grid-column:1;grid-row:1/-1;width:calc(100vh - 16px);height:calc(100vh - 16px);max-width:none}.qrbw>.qrbt{grid-column:2;grid-row:2;font-size:34px;white-space:nowrap}.qrbw>.qrbu{grid-column:2;grid-row:3;font-size:18px;text-align:center}.qrbw>.qrcp{grid-column:2;grid-row:4}.qrbw>.qrbx{grid-column:2;grid-row:5}}
 
 /* ══ 🏆 頒獎 典禮（score/_awd.js）══ */
 .awd{position:relative;overflow:hidden;width:100%;height:100%;min-height:520px;perspective:1300px;font-family:inherit;color:#fff;--aw1:#FFD54A;--aw2:#fff;--awf:#FFB300}
@@ -1961,6 +1963,8 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 /* 畫出來的平板：左右兩半、整個畫面 */
 .vztab{display:flex;width:calc(var(--u)*20);height:calc(var(--u)*13.4);padding:calc(var(--u)*.7);border-radius:calc(var(--u)*1.6);background:#05060F;box-shadow:0 0 0 calc(var(--u)*.25) #7780C9}.vztab u{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;background:#2F6BFF}.vztab.vztwo u+u{background:#F07F2E}.vztab u:first-child{border-radius:calc(var(--u)*1) 0 0 calc(var(--u)*1)}.vztab u:last-child{border-radius:0 calc(var(--u)*1) calc(var(--u)*1) 0}.vztab u:only-child{border-radius:calc(var(--u)*1)}.vztab img{width:calc(var(--u)*8.6);height:calc(var(--u)*8.6)}
 .vzpic img{width:calc(var(--u)*11.5);height:calc(var(--u)*11.5);display:block}
+/* 口說的等級：分數加幾倍 */
+.vzx2{position:absolute;left:calc(var(--u)*1);top:calc(var(--u)*1);padding:calc(var(--u)*.35) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.6);background:#4B3FD0;color:#fff;font-style:normal;font-size:calc(var(--u)*2);white-space:nowrap}.vzg.vzbig .vzc.vzlvc .vzpic{margin-top:calc(var(--u)*3)}.vzg.vzbig .vzc.vzlvc .vzpic img{width:calc(var(--u)*9.6);height:calc(var(--u)*9.6)}
 /* 題目：三排分類 */
 .vzrows{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1)}.vzrow{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1)}.vzrow>em{flex:none;width:calc(var(--u)*6.4);text-align:right;font-style:normal;color:#AEB6EE;font-size:calc(var(--u)*2)}
 .vzc.vzcat{flex:none;flex-direction:row;justify-content:flex-start;width:calc(var(--u)*22);height:calc(var(--u)*7.6);gap:calc(var(--u)*.8);padding:0 calc(var(--u)*1.1);text-align:left}.vzc.vzcat>i:first-child{font-style:normal;font-size:calc(var(--u)*3)}.vzc.vzcat b{flex:1;font-size:calc(var(--u)*2.15);line-height:1.18}.vzc.vzcat small{font-size:calc(var(--u)*1.9)}
@@ -1985,8 +1989,9 @@ button.vzli:hover{border-color:#8D96FF}.vzli.vzon{border-color:#2BD46A;backgroun
 /* 幾分鐘、幾題、幾秒 */
 .vzg.vznum{grid-auto-columns:calc(var(--u)*16);grid-auto-flow:column;grid-template-columns:none}.vzg.vznum .vzc{height:calc(var(--u)*17);gap:0}.vzg.vznum strong{font-size:calc(var(--u)*7);line-height:1.05}.vzg.vznum small{position:absolute;bottom:calc(var(--u)*-1.3);padding:calc(var(--u)*.2) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.4);background:#4B3FD0;color:#fff!important}
 .vzp{flex:none;margin:calc(var(--u)*.4) 0 calc(var(--u)*1.6);text-align:center;color:#C3C9F7;font-size:calc(var(--u)*2)}
-/* 開始：誰登入了 */
+/* 開始：左邊 ＝ 學生掃的大張 QR Code，右邊 ＝ 誰登入了 */
 #vz .vzwho{flex:1;min-height:0;overflow-y:auto}
+.vzgo{flex:1;min-height:0;display:flex;align-items:center;gap:calc(var(--u)*2)}.vzqr{flex:none;height:100%;max-width:52%;aspect-ratio:1/1;padding:calc(var(--u)*.6);box-sizing:border-box;border:0;border-radius:calc(var(--u)*1.4);background:#fff;cursor:zoom-in}.vzqr svg{display:block;width:100%;height:100%}.vzgr{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.vzgr .vzq{margin-bottom:calc(var(--u)*.8);gap:calc(var(--u)*1.4)}.vzgr .vzq h2{font-size:calc(var(--u)*2.9)}#vz .vzgr .vzwho{flex:0 1 auto}#vz .vzgr .whowait{display:none}#vz .vzgr .who{display:flex;flex-direction:column}#vz .vzgr .who.all .whoh{display:none}#vz .vzgr .whoall{order:-1;margin:0 0 calc(var(--u)*.2)}
 /* 下面：上一步｜選好的遊戲｜唯一的黃色按鈕 */
 .vzft{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*.7) calc(var(--u)*1.2);background:#0A0C22}
 .vzbk{flex:none;height:calc(var(--u)*5);padding:0 calc(var(--u)*1.8);border:0;border-radius:calc(var(--u)*1.4);background:#2A2F66;color:#fff;font-size:calc(var(--u)*2)}
@@ -1995,9 +2000,9 @@ button.vzli:hover{border-color:#8D96FF}.vzli.vzon{border-color:#2BD46A;backgroun
 .vznx{flex:none;min-width:calc(var(--u)*19);height:calc(var(--u)*5.4);padding:0 calc(var(--u)*2.4);border:0;border-radius:calc(var(--u)*1.6);background:#FFD43B;color:#1A1300;font-size:calc(var(--u)*2.7);box-shadow:0 calc(var(--u)*.4) 0 #B98900}.vznx:active{transform:translateY(calc(var(--u)*.3));box-shadow:none}#vz .vznx.allgo{animation:vzgo 1.1s ease-in-out infinite}@keyframes vzgo{50%{box-shadow:0 0 0 calc(var(--u)*.8) rgba(255,212,59,.35),0 calc(var(--u)*.4) 0 #B98900}}
 .vzmsg{color:#FFC9C9;font-size:calc(var(--u)*2)}
 /* 小視窗 */
-.vzov{position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,6,18,.86)}.vzbx{width:calc(var(--u)*86);max-width:96vw;max-height:96vh;overflow-y:auto;padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*1.8);border-radius:calc(var(--u)*2);background:#1D2156;border:2px solid #6A73CF}.vzbt{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(var(--u)*1)}.vzbt b{font-size:calc(var(--u)*3)}.vzru p{margin:0 0 calc(var(--u)*1);font-size:calc(var(--u)*2.2);line-height:1.5}
+.vzov{position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,6,18,.86)}.vzbx{width:calc(var(--u)*86);max-width:96vw;max-height:96vh;overflow-y:auto;padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*1.8);border-radius:calc(var(--u)*2);background:#1D2156;border:2px solid #6A73CF}.vzbt{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(var(--u)*1)}.vzbt b{font-size:calc(var(--u)*3)}.vzru p{margin:0 0 calc(var(--u)*1);font-size:calc(var(--u)*2.2);line-height:1.5}.vzrr{display:flex;align-items:center;gap:calc(var(--u)*1.2);margin:0 0 calc(var(--u)*.8);padding:calc(var(--u)*.7) calc(var(--u)*1.4);border-radius:calc(var(--u)*1.2);background:#12153A;font-size:calc(var(--u)*2.2)}.vzrr i{font-style:normal;font-size:calc(var(--u)*2.8)}.vzrr span{flex:1}.vzrr b{font-size:calc(var(--u)*2.5);white-space:nowrap;color:#9BF0B8}.vzrr+p{margin-top:calc(var(--u)*1.2)}
 /* 直的平板 */
-@media (orientation:portrait){#vz{--u:max(8px,min(1.35vw,1vh))}.vzti{display:none}.vzst{padding:0 calc(var(--u)*.7);gap:calc(var(--u)*.4)}.vzst.vzdn b{display:none}.vzst small{max-width:calc(var(--u)*9)}.vzar{display:none}.vzg.vzbig{grid-template-columns:repeat(2,calc(var(--u)*32))}.vzhow{flex-direction:column}.vzg.vzg5{grid-template-columns:repeat(3,calc(var(--u)*20))}.vzg.vznum{grid-auto-flow:row;grid-template-columns:repeat(3,calc(var(--u)*18));grid-auto-columns:auto;row-gap:calc(var(--u)*2.4)}.vzrow{flex-wrap:wrap}.vzrow>em{width:100%;text-align:center}.vzc.vzcat{width:calc(var(--u)*33)}.vzq{flex-wrap:wrap}}
+@media (orientation:portrait){.vzgo{flex-direction:column}.vzqr{height:auto;width:min(70%,44vh);max-width:none}.vzgr{align-self:auto;width:100%;min-height:0}#vz{--u:max(8px,min(1.35vw,1vh))}.vzti{display:none}.vzst{padding:0 calc(var(--u)*.7);gap:calc(var(--u)*.4)}.vzst.vzdn b{display:none}.vzst small{max-width:calc(var(--u)*9)}.vzar{display:none}.vzg.vzbig{grid-template-columns:repeat(2,calc(var(--u)*32))}.vzhow{flex-direction:column}.vzg.vzg5{grid-template-columns:repeat(3,calc(var(--u)*20))}.vzg.vznum{grid-auto-flow:row;grid-template-columns:repeat(3,calc(var(--u)*18));grid-auto-columns:auto;row-gap:calc(var(--u)*2.4)}.vzrow{flex-wrap:wrap}.vzrow>em{width:100%;text-align:center}.vzc.vzcat{width:calc(var(--u)*33)}.vzq{flex-wrap:wrap}}
 /* 小圖拼起來的「更多遊戲」：放大一點，只看中間的主角 */
 .vzim.vzmix.vzz u{background-size:175%;background-position:50% 34%}
 /* 換一種答題的小圖 */
@@ -2005,7 +2010,7 @@ button.vzli:hover{border-color:#8D96FF}.vzli.vzon{border-color:#2BD46A;backgroun
 /* ⚙️ 更多設定 */
 .vzsr{display:flex;align-items:center;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1)}.vzsr>b{flex:0 0 calc(var(--u)*24);font-size:calc(var(--u)*2.1)}.vzso{display:flex;gap:calc(var(--u)*.8);flex-wrap:wrap}.vzso button{min-width:calc(var(--u)*8);height:calc(var(--u)*4.6);padding:0 calc(var(--u)*1.2);border:2px solid #6A73CF;border-radius:calc(var(--u)*1.1);background:#2A2F73;color:#fff;font-size:calc(var(--u)*2)}.vzso button.vzon{background:#22B463;border-color:#fff}
 /* 誰登入了：一個人一格，全班一頁看完 */
-#vz .who{max-width:none;margin:0;padding:calc(var(--u)*.8) calc(var(--u)*1.1);border-width:2px;border-radius:calc(var(--u)*1.4)}#vz .whoh{font-size:calc(var(--u)*2);gap:calc(var(--u)*1.2)}#vz .whog{grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*5.9),1fr));gap:calc(var(--u)*.6);margin-top:calc(var(--u)*.7)}#vz .ws{min-height:calc(var(--u)*6);border-width:2px;border-radius:calc(var(--u)*.9)}#vz .ws b{font-size:calc(var(--u)*2.5)}#vz .ws small{font-size:calc(var(--u)*1.7);min-height:0}#vz .ws img{width:calc(var(--u)*2);height:calc(var(--u)*2)}#vz .whowait,#vz .whoall{margin:calc(var(--u)*.6) 0 0;font-size:calc(var(--u)*2)}
+#vz .who{max-width:none;margin:0;padding:calc(var(--u)*.8) calc(var(--u)*1.1);border-width:2px;border-radius:calc(var(--u)*1.4)}#vz .whoh{font-size:calc(var(--u)*2);gap:calc(var(--u)*1.2)}#vz .whog{grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*5.6),1fr));gap:calc(var(--u)*.55);margin-top:calc(var(--u)*.7)}#vz .ws{min-height:calc(var(--u)*5.5);border-width:2px;border-radius:calc(var(--u)*.9)}#vz .ws b{font-size:calc(var(--u)*2.5)}#vz .ws small{font-size:calc(var(--u)*1.7);min-height:0}#vz .ws img{width:calc(var(--u)*2);height:calc(var(--u)*2)}#vz .whowait,#vz .whoall{margin:calc(var(--u)*.6) 0 0;font-size:calc(var(--u)*2)}
 /* ▶ 看動畫：左邊真的畫面（影片），右邊一句怎麼玩 */
 .vzdm{display:flex;align-items:center;gap:calc(var(--u)*2.2)}.vzdm .vsclv{display:block;flex:none;height:min(72vh,56vw);width:auto;aspect-ratio:3/2;max-width:66%;border-radius:calc(var(--u)*1.4);background:#05060F}.vzdm .vsclo{flex:0 0 58%}.vzdm>div:last-child{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.4)}.vzdm p{margin:0;font-size:calc(var(--u)*3.2);line-height:1.35;font-weight:900}.vzdm small{font-size:calc(var(--u)*2.1);color:#C9F7DA}
 .vzbx.vzbw{width:auto;max-width:97vw;padding:calc(var(--u)*1) calc(var(--u)*1.6) calc(var(--u)*1.4)}
@@ -2129,7 +2134,7 @@ var LV={
   /* 學生 登入 方式（3 步動畫：大螢幕 等人 的 時候、學生 平板 第一頁） */
   LOGIN:[['📱','掃 QR Code'],['🔢','打 5 碼（班級 ＋ 座號）'],['✅','自動 進入 自己 班 的 遊戲']],
   /* QR Code（score/qr.js）：學生 平板 的 網址（大螢幕、老師看板、平板 右下角 都 用 這一個） */
-  stuURL:function(){var u=String(location.href).split('#')[0].split('?')[0];return u.replace(/(host|index)\.html$/,'')},
+  stuURL:function(){var u=String(location.href).split('#')[0].split('?')[0];return u.replace(/(host|index|pick)\.html$/,'')},
   qr:function(u){try{var q=qrcode(0,'M');q.addData(u||LV.stuURL());q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){return ''}},
   /* 步驟條（2026-10-19 第十三次 3(9)：秒懂 現在 做 什麼、等一下 做 什麼）：steps ＝ [[圖示, 字]…]，k ＝ 現在 第幾步 */
   stepsHTML:function(steps,k){return '<div class="stps">'+steps.map(function(s,i){return (i?'<b class="sar">➜</b>':'')+'<span class="stp'+(i<k?' done':i===k?' now':'')+'"><i>'+(i<k?'✔':s[0])+'</i><em>'+s[1]+'</em></span>'}).join('')+'</div>'},
@@ -3519,7 +3524,7 @@ function stuURL(){return LV.stuURL()}
 function qrSVG(u){return LV.qr(u)}
 /* 右下角 QR Code（3(7)）：每一個 畫面 都 有，不小心 登出 的 學生 掃 這個 回來 */
 /* 2026-10-28 第三十三次 C35-2（老師：右下角 QR 太小 學生 掃不到）：右下角 放大；點 一下 ＝ 全螢幕 大 QR（#qrbig），再 點 一下 收起來 */
-function qrBig(on){var o=$('#qrbig');if(!o){o=document.createElement('div');o.id='qrbig';o.className='qrbig';o.innerHTML='<div class="qrbw"><div class="qrbb"></div><div class="qrbt">📱 掃 我 加入</div><div class="qrbu"></div><button class="big qrcp">📋 一鍵 複製 網址</button><button class="big qrbx">✕ 收起來</button></div>';document.body.appendChild(o);o.onclick=function(e){if(e.target.closest&&e.target.closest('.qrcp')){copyURL(e.target.closest('.qrcp'));return}qrBig(false)}}
+function qrBig(on){var o=$('#qrbig');if(!o){o=document.createElement('div');o.id='qrbig';o.className='qrbig';o.innerHTML='<div class="qrbw"><div class="qrbb"></div><div class="qrbt">📱 掃我登入</div><div class="qrbu"></div><button class="big qrcp">📋 一鍵複製網址</button><button class="big qrbx">✕ 收起來</button></div>';document.body.appendChild(o);o.onclick=function(e){if(e.target.closest&&e.target.closest('.qrcp')){copyURL(e.target.closest('.qrcp'));return}qrBig(false)}}
   if(on){var uu=o.querySelector('.qrbu');if(uu)uu.textContent=taskURL()}
   if(on){o.querySelector('.qrbb').innerHTML=qrSVG(stuURL())}o.hidden=!on}
 function hqr(on){var e=$('#hqrc');if(!e)return;if(!e.getAttribute('data-ck')){e.setAttribute('data-ck',1);e.style.cursor='pointer';e.onclick=function(ev){if(ev.target.closest&&ev.target.closest('.qrcp')){ev.stopPropagation();copyURL(ev.target.closest('.qrcp'));return}qrBig(true)};e.insertAdjacentHTML('beforeend','<button class="qrcp">📋 複製 網址</button>')}if(on&&!e.getAttribute('data-ok')){e.querySelector('.qrb').innerHTML=qrSVG(stuURL());e.setAttribute('data-ok',1)}e.hidden=!on}
@@ -4761,9 +4766,9 @@ var VZT='../listen/2026-12-28_ACT/th/',VZA='../listen/2026-12-24_A3/th/';
 var VZU='../vs/new.html',VZH='../listen/2026-12-28_ACT/new.html';
 /* 圖示、名字、一句怎麼玩、示範影片 ＝ vs/_clip.js（跟學生的平板同一份）*/
 function vzG(L){return L.map(function(k){return [k,VSCLIP.G[k][0],k==='a3'?'更多遊戲':VSCLIP.G[k][1]]})}
-/* 答完 5 題，打 1 場：一個遊戲一張圖；只答題，換一種答題方式 */
+/* 答完 5 題，打 1 場：一個遊戲一張圖；只答題 ＝ 6 種答題小遊戲（老師 2027-01-01：「看不懂 : 「換一種答題」。」）*/
 var VZG=vzG(['me_drive','me_hoop','me_siege','me_blade','me_light','me_snake','me_gem','me_race','me','a3']),VZS=vzG(['dragon','tf','spot','train','balloon','auto']);
-/* 換一種答題的小圖 ＝ 一句 She is tall. 怎麼玩 */
+/* 答題小遊戲的小圖 ＝ 一句 She is tall. 怎麼玩 */
 var VZM={dragon:'<img src="../rpg/chars/b31.jpg" alt=""><img class="vzpt" src="../rpg/pets/p07.jpg" alt=""><u>She is tall.</u>',tf:'<u>She is tall.</u><b>⭕</b><b>❌</b>',spot:'<u>She</u><u class="vzbad">are</u><u>tall.</u><b>🔍</b>',train:'<b>🚂</b><u>She</u><u>is</u><u>tall.</u>',balloon:'<u>☄️ She is tall.</u><u>☄️ He is tall.</u>',auto:'<b>🐾</b><b>⭕</b><b>🔍</b><b>🚂</b><b>☄️</b>'};
 /* 題目的 12 個分類（第 2 格 ＝ 哪一排；最後一格 ＝ 主題清單裡的分類名字）。有新的分類、這裡沒有寫到 ➜ 自動多一張〔其他〕 */
 var VZC=[['say',0,'🎤','口說',/^🎤 口說/],['se',0,'✍️','期末句型',/^✍️ 期末句型/],['f2',0,'🏁','期末<br>終極任務',/期末〔新版〕/],['f25',0,'🎮','期末 25 題',/^🏁 期末 25/],
@@ -4786,14 +4791,14 @@ function vzSay(){return say5()}
 function vzHow(){var p=vsPm();return p===''?'four':p==='stk'?'stk':p==='a3'||vsMe()?'war':'six'}
 function vzPm(p){var L=VZG.concat(VZS),i;for(i=0;i<L.length;i++)if(L[i][0]===p)return L[i];return p==='stk'?['stk','⚡',VSCLIP.G.stk[1]]:['','🅰',VSCLIP.G.four[1]]}
 /* 已經選好的（上面那一排）*/
-function vzVal(n){var t;if(n===1)return CRS.vduo===1?'一個人一台':'兩個人一台';if(n===2){t=vzTp();return t&&t.k==='sayb'?'口說〔基礎〕':t&&t.k==='say5'?'口說 5 題':vzNm(t)[1]}if(n===3){t=vzPm(vsPm());return vzSay()&&!t[0]?'只有口說':t[0]==='a3'?'點一下的 19 種':t[2]}if(n===4)return crMin()+' 分鐘';return ''}
+function vzVal(n){var t;if(n===1)return CRS.vduo===1?'一個人一台':'兩個人一台';if(n===2){t=vzTp();return t&&t.k==='sayb'?'口說〔基礎〕':t&&t.k==='say5'?'口說〔進階〕':vzNm(t)[1]}if(n===3){t=vzPm(vsPm());return vzSay()&&!t[0]?'只有口說':t[0]==='a3'?'點一下的 19 種':t[2]}if(n===4)return crMin()+' 分鐘';return ''}
 function vzHead(){var n=VZN[VZ.p],nm=['','幾個人','題目','玩法','時間','開始'],h='';for(var i=1;i<=5;i++){var st=i===n?'vznow':i<n||(VZ.max||1)>=i?'vzdn':'';
     h+=(i>1?'<i class="vzar">➜</i>':'')+'<button class="vzst '+st+'" data-vzst="'+i+'"'+(st?'':' disabled')+'><em>'+(st==='vzdn'?'✔':i)+'</em><span><b>'+nm[i]+'</b>'+(st&&i<5?'<small>'+esc(vzVal(i))+'</small>':'')+'</span></button>'}
   return '<div class="vzhd"><div class="vzti"><b>⚔️ 左右對戰</b><small>'+esc(H.cls)+' 班</small></div><div class="vzsts">'+h+'</div><button class="vzx" id="crback2" aria-label="離開">✕</button></div>'}
 /* 下面：上一步在左、中間寫著選好的遊戲、唯一的黃色按鈕在右 */
 function vzFoot(){var last=VZ.p==='go',how=vzHow(),show=(VZ.p==='how'&&(how==='four'||how==='stk')&&!vzSay())||VZ.p==='game'||VZ.p==='six',g=vzPm(vsPm()),tr=vzTry(vsPm());
   return '<div class="vzft"><button class="vzbk" data-vzgo="back">◀ '+(VZ.p==='who'?'回設定':'上一步')+'</button><div class="vzmid">'+
-    (show?'<b>'+g[1]+' '+(g[0]==='a3'?'更多遊戲：點一下的 19 種':g[2])+'</b><button class="vzsm" data-vzov="demo">▶ 看動畫</button>'+(tr?'<a class="vzsm" href="'+tr+'" target="_blank" rel="noopener">🎮 試玩</a>':''):last?'<span id="crmsg" class="vzmsg"></span><button class="vzsm" data-vzov="set">⚙️ '+(vzSay()?'更多設定':vsVn()+' 題・一題 '+(CRS.vqs||15)+' 秒')+'</button><button class="vzsm" data-vzov="rule">❓ 怎麼算分</button>':'')+'</div>'+
+    (show?'<b>'+g[1]+' '+(g[0]==='a3'?'更多遊戲：點一下的 19 種':g[2])+'</b><button class="vzsm" data-vzov="demo">▶ 看動畫</button>'+(tr?'<a class="vzsm" href="'+tr+'" target="_blank" rel="noopener">🎮 老師先玩玩看（不算分）</a>':''):last?'<span id="crmsg" class="vzmsg"></span><button class="vzsm" data-vzov="set">⚙️ '+(vzSay()?'更多設定':vsVn()+' 題・一題 '+(CRS.vqs||15)+' 秒')+'</button><button class="vzsm" data-vzov="rule">❓ 怎麼算分</button>':'')+'</div>'+
     (last?'<button class="vznx" id="crstart">▶ 開始</button>':'<button class="vznx" data-vzgo="next">下一步 ▶</button>')+'</div>'}
 /* 試玩 ＝ 剛剛選的那一種（不用登入、不記成績）*/
 function vzTry(p){return p==='me'?VZH+'?g='+vsTg():p==='a3'?'../listen/2026-12-24_A3/index.html':VZU+'?try='+(p||'four')+'&g='+vsTg()}
@@ -4812,20 +4817,21 @@ var VZP={
       return '<button class="vzc vzcat'+(on?' vzon':'')+'" data-vzcat="'+c[0]+'"><i>'+c[2]+'</i><b>'+c[3]+'</b>'+(c[0]==='f2'?'<small title="要通關密語">🔑</small>':'')+(on?'<i class="vzok">✔</i>':'')+'</button>'}).join('')+'</div>'}).join('')+'</div>'},
   top:function(){var c=VZC.filter(function(x){return x[0]===VZ.c})[0]||['etc',1,'📁','其他'];return vzQ(c[2]+' '+c[3].replace('<br>','、')+'：哪一個？')+'<div class="vzls">'+vzList(vzIn(VZ.c))+'</div>'},
   lv:function(){return vzQ('🎤 口說：哪一個等級？')+'<div class="vzg vzg2 vzbig">'+vzIn('say').map(function(x){var b=x.k==='sayb';
-    return vzCard('data-vtp="'+x.k+'"',CRS.vtp===x.k,'<span class="vzpic"><img src="../saypic/'+(b?'basic':'hard')+'.webp" alt=""></span>',b?'基礎':'原本的 5 題',b?'平板先唸 ➜ 看著句子說':'看圖和中文 ➜ 自己想句子說')}).join('')+'</div>'},
+    return vzCard('data-vtp="'+x.k+'"',CRS.vtp===x.k,'<span class="vzpic"><img src="../saypic/'+(b?'basic':'hard')+'.webp" alt=""></span>',b?'基礎':'進階',b?'平板先唸<br>看著句子說':'原本的 5 題<br>看圖和中文，自己想句子說','vzlvc').replace(/<\/button>$/,'<em class="vzx2">'+(b?'說對':'自己說對')+' ✖'+(b?2:3)+'</em></button>')}).join('')+'</div>'},
   how:function(){var h=vzHow(),sy=vzSay(),im=function(u,n){return '<span class="vzim vzpx" style="background-image:url('+u+')"><span class="vzeq">'+Array(n+1).join('<i>✔</i>')+'</span></span>'};
     return vzQ('怎麼玩？')+'<div class="vzhow'+(sy?' vzsay':'')+'"><div class="vzgp"><em>'+(sy?'🎤 只有口說':'📝 只答題')+'</em><div>'+
       (sy?vzCard('data-vzhow="four"',h==='four','<span class="vzim vzmi"><img src="../saypic/mic.webp" alt=""></span>','只有口說','說完 5 題就結束'):
         vzCard('data-vzhow="four"',h==='four','<span class="vzim vzmi"><span class="vzab"><u>A</u><u>B</u><u class="vzy">C</u><u>D</u></span></span>','四選一','平常用這個')+
-        vzCard('data-vzhow="six"',h==='six','<span class="vzim vzmi"><span class="vzab vzsix"><u>🐾</u><u>⭕</u><u>🔍</u><u>🚂</u><u>☄️</u><u>🔀</u></span></span>','換一種答題','6 種，選 1 種'))+
+        vzCard('data-vzhow="six"',h==='six','<span class="vzim vzmi"><span class="vzab vzsix"><u>🐾</u><u>⭕</u><u>🔍</u><u>🚂</u><u>☄️</u><u>🔀</u></span></span>','答題小遊戲','找錯字、排句子…'))+
       '</div></div><div class="vzgp vzwar"><em>⚔️ '+(sy?'口說':'答題')+'＋對戰</em><div>'+
       vzCard('data-vzhow="stk"',h==='stk',im('vz/stk.jpg',1),'⚡ '+VSCLIP.G.stk[1],(sy?'說對 1 句':'答對 1 題')+'，出 1 招','vzhi')+
       vzCard('data-vzhow="war"',h==='war',im(VZT+'me_blade.jpg',5),'🎮 3D 對戰',(sy?'說完':'答完')+' 5 題，打 1 場','vzhi')+'</div></div></div>'},
   game:function(){var p=vsPm();return vzQ('玩哪一個遊戲？')+'<div class="vzg vzg5">'+VZG.map(function(g){var pic=g[0]==='me'?vzMix(['me_hoop','me_blade','me_snake','me_drive'].map(function(x){return VZT+x+'.jpg'})):g[0]==='a3'?vzMix(['fish','kick','dragon','tower'].map(function(x){return VZA+x+'.jpg'}),1):'<span class="vzim" style="background-image:url('+VZT+g[0]+'.jpg)"></span>';
     return vzCard('data-vpm="'+g[0]+'"',p===g[0],pic,g[1]+' '+g[2],'','vztile')}).join('')+'</div>'},
-  six:function(){var p=vsPm();return vzQ('哪一種答題方式？')+'<div class="vzg vzg3">'+VZS.map(function(g){return vzCard('data-vpm="'+g[0]+'"',p===g[0],'<span class="vzim vzmi vzm-'+g[0]+'">'+VZM[g[0]]+'</span>',g[1]+' '+g[2],'','vztile')}).join('')+'</div>'},
+  six:function(){var p=vsPm();return vzQ('玩哪一個小遊戲？')+'<div class="vzg vzg3">'+VZS.map(function(g){return vzCard('data-vpm="'+g[0]+'"',p===g[0],'<span class="vzim vzmi vzm-'+g[0]+'">'+VZM[g[0]]+'</span>',g[1]+' '+g[2],'','vztile')}).join('')+'</div>'},
   min:function(){var m=crMin(),r=vzMinR();return vzQ('玩幾分鐘？')+'<div class="vzg vzg5 vznum">'+[5,8,10,15,20].map(function(n){return vzCard('data-crmin="'+n+'"',m===n,'<strong>'+n+'</strong>','分鐘',r===n?'建議':'')}).join('')+'</div><p class="vzp">'+(vzSay()?'兩個人說完 5 題，大約 6～9 分鐘'+(vsPm()?'；說完還要對戰，選 15～20 分鐘':''):'目標 '+vsVn()+' 題；時間還沒到，會繼續出題')+'</p>'},
-  go:function(){return vzQ('準備好了！等大家登入')+'<div id="crwho" class="vzwho"></div>'}
+  /* 最重要的是學生要掃的那一張（老師 2027-01-01：「請空出一個地方，讓學生一掃清晰且大圖的 QR code就進入現場任務。」）➜ 左邊整塊都給它，點一下放到最大；右邊 ＝ 誰登入了 */
+  go:function(){return '<div class="vzgo"><button class="vzqr" data-vzqr="1" aria-label="把 QR Code 放到最大">'+qrSVG(stuURL())+'</button><div class="vzgr"><div class="vzq"><h2>📱 掃 QR Code 登入</h2><button class="vzsm" data-vzqr="1">🔍 放到最大</button></div><div id="crwho" class="vzwho"></div></div></div>'}
 };
 /* 每一場換一種 ＝ 四張小圖拼在一起 */
 function vzMix(L,z){return '<span class="vzim vzmix'+(z?' vzz':'')+'">'+L.map(function(u){return '<u style="background-image:url('+u+')"></u>'}).join('')+'</span>'}
@@ -4842,14 +4848,15 @@ function vzList(L,all){var S=[],by={},h='';L.forEach(function(x){var s=all?'':x.
 function vzFind(q){var k=String(q).replace(/\s+/g,'').toLowerCase();return vzL().filter(function(x){return (x.sec+x.nm).replace(/\s+/g,'').toLowerCase().indexOf(k)>=0})}
 /* 蓋在上面的小視窗：看動畫、怎麼算分 */
 function vzOv(){if(!VZ.ov)return '';var p=vsPm(),g=vzPm(p),t='',b='';
-  if(VZ.ov==='demo'){t=g[1]+' '+(p==='a3'?VSCLIP.G.a3[1]:g[2]);b='<div class="vzdm">'+VSCLIP.html(p,'../vs/clip/',typeof VZPM!=='undefined'&&VZPM.a3)+'<div><p>'+VSCLIP.G[p||'four'][2].replace(/，/g,'<br>')+'</p>'+(p==='stk'?'<small>✔ 答對 1 題 ➜ 出 1 招</small>':vzHow()==='war'?'<small>✔✔✔✔✔ 答完 5 題 ➜ 打 1 場</small>':'')+(vzTry(p)?'<a class="vzsm" href="'+vzTry(p)+'" target="_blank" rel="noopener">🎮 試玩</a>':'')+'</div></div>'}else if(VZ.ov==='set'){t='⚙️ 更多設定';b=vzSet()}else{t='❓ 怎麼算分';b='<div class="vzru">'+vzRule()+'</div>'}
+  if(VZ.ov==='demo'){t=g[1]+' '+(p==='a3'?VSCLIP.G.a3[1]:g[2]);b='<div class="vzdm">'+VSCLIP.html(p,'../vs/clip/',typeof VZPM!=='undefined'&&VZPM.a3)+'<div><p>'+VSCLIP.G[p||'four'][2].replace(/，/g,'<br>')+'</p>'+(p==='stk'?'<small>✔ 答對 1 題 ➜ 出 1 招</small>':vzHow()==='war'?'<small>✔✔✔✔✔ 答完 5 題 ➜ 打 1 場</small>':'')+(vzTry(p)?'<a class="vzsm" href="'+vzTry(p)+'" target="_blank" rel="noopener">🎮 老師先玩玩看（不算分）</a>':'')+'</div></div>'}else if(VZ.ov==='set'){t='⚙️ 更多設定';b=vzSet()}else{t='❓ 怎麼算分';b='<div class="vzru">'+vzRule()+'</div>'}
   return '<div class="vzov"><div class="vzbx'+(VZ.ov==='demo'?' vzbw':'')+'"><div class="vzbt"><b>'+t+'</b><button class="vzx" data-vzov="">✕</button></div>'+b+'</div></div>'}
 /* ⚙️ 更多設定：平常不用改 */
 function vzSet(){var o=function(at,on,t){return '<button '+at+' class="'+(on?'vzon':'')+'">'+(on?'✔ ':'')+t+'</button>'},row=function(i,n,h){return '<div class="vzsr"><b>'+i+' '+n+'</b><span class="vzso">'+h+'</span></div>'},sk=typeof waSkip==='function'&&waSkip();
   return (vzSay()?'':row('🎯','一個人幾題',[10,15,20,25].map(function(n){return o('data-vvn="'+n+'"',vsVn()===n,n+' 題')}).join(''))+row('⌛','一題幾秒',[10,12,15,20,25].map(function(n){return o('data-vqs="'+n+'"',(CRS.vqs||15)===n,n+' 秒')}).join('')))+
     row('🔊','大螢幕唸正確答案',o('data-vztg="say1"',!!H.say,'開')+o('data-vztg="say0"',!H.say,'關'))+row('🔍','結束先看全班錯題',o('data-vztg="wa1"',!sk,'開')+o('data-vztg="wa0"',sk,'關'))}
-function vzRule(){if(sayB())return '<p>一個人說 <b>5 句</b>，一句 <b>20 分</b>，滿分 <b>100 分</b>，列入正式成績。</p><p>說對 <b>15～20 分</b>・還不太像 <b>4～11 分</b>・10 秒沒有說 <b>0 分</b></p><p>想再聽一次，不扣分。平板聽不清楚 ➜ 換一個字再說一次，不扣分。</p>';
-  if(say5())return '<p>一個人說 <b>5 句</b>，一句 <b>20 分</b>，滿分 <b>100 分</b>，列入正式成績。</p><p>沒有按〔💡 提示〕就說對 <b>16～20 分</b>・按了提示才說對 <b>8～10 分</b>・10 秒沒有說 <b>0 分</b></p><p>平板聽不清楚 ➜ 換一個字再說一次，不扣分。</p>';
+/* 口說怎麼算分（老師 2027-01-01：基礎 ✖2、進階 ✖3、高階 ✖4；再說一次說對 ＝ 加一半）。算法只寫在 score/_say.js 的 pts() */
+function vzRule(){var r=function(i,t,n){return '<div class="vzrr"><i>'+i+'</i><span>'+t+'</span><b>'+n+'</b></div>'};
+  if(say5()){var b=sayB(),k=b?2:3;return r('⭐',b?'說對':'自己說對（沒有按提示）','10 分 ✖ '+k+' ＝ '+k*10+' 分')+(b?'':r('💡','按了提示，說對','10 分'))+r('🔁','說錯 ➜ 聽 3 次 ➜ 再說一次，說對','＋5 分')+r('🤐','10 秒沒有說','0 分')+'<p>一個人說 5 句，滿分 <b>'+k*50+' 分</b>，列入正式成績。'+(b?'想再聽一次，不扣分。':'')+'平板聽不清楚 ➜ 換一個字再說一次，不扣分。</p>'}
   return '<p>🏆 全班排行榜：先比 <b>正確率</b>，一樣再比 <b>正確＋快</b>。</p><p>📈 進步排行榜：跟自己最近 3 次比。</p><p>🔒 兩個人的題目一定不同，正確答案也不同。</p><p>⚔️ 對戰的輸贏不算成績。</p>'}
 /* 畫出來 */
 function vzDraw(){var k=H.cls+'|'+(CRS.cfg?1:0);if(VZ.on!==H.cls){VZ.on=H.cls;VZ.p='who';VZ.max=1;VZ.c='';VZ.q='';VZ.ov=''}
@@ -4866,6 +4873,7 @@ crDraw=function(){if(CRS.set!=='vs'||CRS.cls!==(H.cls||'')){vzOld();if(CRS.set!=
 function vzNext(){var p=VZ.p,c,n;if(p==='who')return 'cat';if(p==='cat'){if(VZ.q)return CRS.vtp?'how':'cat';c=VZ.c||vzCat();VZ.c=c;if(c==='own'){CRS.vtp='';return 'how'}n=vzIn(c);if(!n.some(function(x){return x.k===CRS.vtp}))CRS.vtp=n[0].k;return n.length===1?'how':c==='say'?'lv':'top'}
   if(p==='top'||p==='lv')return 'how';if(p==='how'){n=vzHow();return n==='war'?'game':n==='six'?'six':'min'}if(p==='game'||p==='six')return 'min';if(p==='min')return 'go';return 'go'}
 function vzBack(){var p=VZ.p,c=vzCat(),h;if(p==='cat'){if(VZ.q){VZ.q='';return 'cat'}return 'who'}if(p==='top'||p==='lv')return 'cat';if(p==='how'){VZ.c=c;return c==='own'||vzIn(c).length<2?'cat':c==='say'?'lv':'top'}if(p==='game'||p==='six')return 'how';if(p==='min'){h=vzHow();return h==='war'?'game':h==='six'?'six':'how'}return p==='go'?'min':'who'}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#vz [data-vzqr]'))qrBig(true)});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#vz [data-vzgo],#vz [data-vzst],#vz [data-vzduo],#vz [data-vzcat],#vz [data-vzhow],#vz [data-vztg],#vz [data-vzov]');if(!b)return;var v;
   if((v=b.getAttribute('data-vzduo')))CRS.vduo=+v;
   else if((v=b.getAttribute('data-vzcat')))VZ.c=v;
