@@ -3826,12 +3826,13 @@ var VS = (function () {
     window.VST = function (d) { if (window.VSZH) VSZH.X = d.zx || null; TOPIC = { k: d.k, nm: d.nm, seq: d.seq || 0, sq5: d.sq5 || 0, sqp: d.sqp || 0, bag: d.bag, mix: d.mix, md: d.md, zx: d.zx, art: d.art, B: d.qs.map(function (q) { return { f: q.f || 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, ls: q.ls, dg: q.dg, hw: q.hw, g: q.g, ts: q.ts, ra: q.ra, pma: q.pma, rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, sy: q.sy, cmp: q.cmp }; }), ls: d.ls, max: d.max };
       if (d.tmin && (!window.__VSFAST || window.__VSTMIN)) T = Math.max(T, d.tmin * 1000);   /* 第七十一次：拖曳、短文 一題 至少 幾 秒（老師 選 的 比較 短 也 一樣）*/
       var st = document.getElementById('vstcss'); if (!st) { st = document.createElement('style'); st.id = 'vstcss'; document.head.appendChild(st); } st.textContent = d.css || ''; fin(); };
-    if (/^f2[a-e]$/.test(tp)) { f2Topic(tp, cb); return; }
+    if (/^f2[a-eg]$/.test(tp)) { f2Topic(tp, cb); return; }
     cover('⏳ 載入 題目…'); var sc = document.createElement('script'); sc.src = 't/' + TG() + '_' + tp + '.js'; sc.onerror = fin; document.head.appendChild(sc); setTimeout(fin, 8000); }
   /* 2026-12-25 第一百五十次：🏁 期末〔新版〕5 個主題（f2a～f2e）。題庫加密 ➜ 老師在大螢幕按〔開始〕才把鑰匙放進 rooms/0班/k2（3 小時內）➜ 平板解開 ➜ vs/f2vs.js 換成左右對戰的題目 */
-  function f2Topic(tp, cb) { var g4 = TG() === 4, my = CRP && CRP.t, tries = 0, L = ['../g3mid/' + (g4 ? 'fin2enc4.js' : 'fin2enc.js'), '../g3mid/fin2rt.js', 'f2vs.js', 'f2art.js'].concat(g4 ? ['f2hw.js'] : []);   /* f2hw.js ＝ 四線格寫字板（vs/_hwvs.js）*/
+  /* f2g ＝ 🎮 3D 闖關 25 題的題庫（g3mid/fin2x3.js、fin2x4.js）*/
+  function f2Topic(tp, cb) { var g4 = TG() === 4, gx = tp === 'f2g', my = CRP && CRP.t, tries = 0, L = ['../g3mid/' + (gx ? (g4 ? 'fin2x4.js' : 'fin2x3.js') : g4 ? 'fin2enc4.js' : 'fin2enc.js'), '../g3mid/fin2rt.js', 'f2vs.js', 'f2art.js'].concat(g4 ? ['f2hw.js'] : []);   /* f2hw.js ＝ 四線格寫字板（vs/_hwvs.js）*/
     var on = function () { return !CRP || CRP.t === my; }; cover('🔑 正在打開期末題目…', '老師的電腦要開著');
-    var key = function () { if (!on()) return; var D = DB(); (window.__F2KEY ? Promise.resolve({ k: window.__F2KEY, t: Date.now() }) : D && D.get ? D.get('rooms/' + CRP.room + '/k2') : Promise.reject(0)).then(function (v) { if (!v || !v.k || Date.now() - (+v.t || 0) > 3 * 36e5) throw 0; return F2.dec(v.k, g4 ? window.FIN2E4 : window.FIN2E); })
+    var key = function () { if (!on()) return; var D = DB(); (window.__F2KEY ? Promise.resolve({ k: window.__F2KEY, t: Date.now() }) : D && D.get ? D.get('rooms/' + CRP.room + '/k2') : Promise.reject(0)).then(function (v) { if (!v || !v.k || Date.now() - (+v.t || 0) > 3 * 36e5) throw 0; return F2.dec(v.k, gx ? (g4 ? window.FIN2X4 : window.FIN2X3) : g4 ? window.FIN2E4 : window.FIN2E); })
       .then(function (B) { if (!on()) return; window.VST(F2VS(B, tp.slice(2), '../g3mid/', window.F2ART)); cb(); }, function () { if (!on()) return; if (tries++ < 60) { if (tries === 5) cover('🔑 還沒拿到題目…', '請老師在大螢幕按〔⏹ 結束〕，再按一次〔▶ 開始〕'); setTimeout(key, 3000); } }); };
     (function nx(i) { if (!on()) return; if (i >= L.length) { key(); return; } if (document.querySelector('script[data-f2="' + L[i] + '"]')) { nx(i + 1); return; } var s = document.createElement('script'); s.src = L[i]; s.setAttribute('data-f2', L[i]); s.onload = function () { nx(i + 1); }; s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); setTimeout(function () { nx(i); }, 2000); }; document.head.appendChild(s); })(0); }
   /* 2026-12-09 第九十四次：答錯頁 點 一個 英文 字 ＝ 唸 那 個 字（另外 一個 播放器；正在 唸 的 先 停，原本 的 流程 有 保險 計時 照樣 往下 走）*/
@@ -3850,7 +3851,7 @@ var VS = (function () {
   function init() {
     try { document.fonts.load('700 40px Andika').then(function () { if (S && S.cur && !S.cur.rev) { qfit(0); qfit(1); } }); } catch (e) {} /* 英文字體先下載；晚到 ➜ 題目再量一次大小（2027-01-01）*/
     document.addEventListener('click', function (e) { var tl = e.target.closest && e.target.closest('.vh.fb .vgl .wl'); if (tl) { tapAu(tl.getAttribute('data-au')); tl.classList.add('tap'); setTimeout(function () { tl.classList.remove('tap'); }, 800); return; }
-      var tw = e.target.closest && e.target.closest('.vh.fb .vgl .w'); if (tw && !tw.classList.contains('pu') && !e.target.closest('button')) { var tb = tw.querySelector('b'), w = tb ? tb.textContent.trim().replace(/[.,!?]+$/, '') : '';
+      var tw = e.target.closest && e.target.closest('.vh.fb .vgl .w'); if (tw && !tw.classList.contains('pu') && !e.target.closest('button')) { var tb = tw.querySelector('b'), w = tb ? tb.textContent.trim().replace(/[.,!?]+$/, '').replace(/^[①-⑩👀🎧\s]+/u, '') : '';
         if (/^['’]/.test(w) && tw.previousElementSibling && tw.previousElementSibling.querySelector('b')) w = tw.previousElementSibling.querySelector('b').textContent.trim() + w;
         if (/[A-Za-z]/.test(w)) { tapSay(w); tw.classList.add('tap'); setTimeout(function () { tw.classList.remove('tap'); }, 800); } return; }
       var b = e.target.closest && e.target.closest('.vb'); if (b && !b.classList.contains('vgo') && !b.classList.contains('vtf2')) tap(+b.getAttribute('data-s'), +b.getAttribute('data-o'));

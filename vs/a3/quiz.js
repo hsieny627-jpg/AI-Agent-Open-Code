@@ -12,9 +12,11 @@
   function css() { if (CS) return; CS = 1; var s = document.createElement('style'); s.textContent = '.a3.qz{background:none;pointer-events:none}.a3.qz>.a3y:not(:first-child){display:none!important}.a3.qz .a3o{display:none!important}'; document.head.appendChild(s); }
   function ez(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   /* 用「主角那一塊」的大小算鏡頭，再把畫面往四周延伸到整個平板 */
-  function band(g) { var W = g.cFW, H = g.cFH, b = g.opt.quiz.band ? g.opt.quiz.band(W, H) : null; g.bd = b || { x: 0, y: 0, w: W, h: H }; g.cSH = Math.round(g.bd.y + g.bd.h); }
+  function band(g) { var W = g.cFW, H = g.cFH, b = g.opt.quiz.band ? g.opt.quiz.band(W, H) : null; g.bd = b || { x: 0, y: 0, w: W, h: H }; g.bd.y0 = g.bd.y; if (g.qz) g.qz.hq = 0; g.cSH = Math.round(g.bd.y + g.bd.h); }
   function inBand(g, f) { var e = g.e, W = e.W, H = e.H; e.W = g.bd.w; e.H = g.bd.h; try { f(); } finally { e.W = W; e.H = H; } }
-  function cam(g) { var e = g.e; if (e.qzC) return; e.qzC = 1; var c0 = e.camUp; e.camUp = function (dt, k) { c0.call(e, dt, k); var c = e.cam[k || 0], b = g.bd; c.aspect = b.w / b.h; c.setViewOffset(b.w, b.h, -b.x, -b.y, e.W, e.H); c.updateProjectionMatrix(); }; }
+  /* 題目的卡片到 z.hy 這一條線 ➜ 主角站低一點，頭不會被卡片擋住（整個畫面往下平移，手指照樣對得上）；hd ＝ 頭髮頂端在主角那一塊的幾成高 */
+  function under(g, b, dt) { var z = g.qz, t, d; if (!z || !z.hy || !z.kit || z.kit.hd === undefined) return; t = Math.max(b.y0, Math.min(z.hy + 6 - z.kit.hd * b.h, b.y0 + b.h * .36)); d = t - b.y; if (Math.abs(d) > .3) { b.y += z.hq ? d * Math.min(1, dt * 7) : d; z.re = 1; } z.hq = 1; }
+  function cam(g) { var e = g.e; if (e.qzC) return; e.qzC = 1; var c0 = e.camUp; e.camUp = function (dt, k) { c0.call(e, dt, k); var c = e.cam[k || 0], b = g.bd; under(g, b, dt); c.aspect = b.w / b.h; c.setViewOffset(b.w, b.h, -b.x, -b.y, e.W, e.H); c.updateProjectionMatrix(); }; }
   G.fitC = function () { O.fitC.call(this); var g = this; if (!g.opt.quiz) return; css(); g.R.classList.add('qz'); band(g); g.gl.style.height = '100%'; };
   G.size = function () { var g = this; if (!g.opt.quiz) return O.size.call(g); cam(g); g.W = g.e.W; g.H = g.e.H; g.hw = g.W; g.mx = g.W / 2; g.por = false; g.h1 = 0; g.u = Math.min(g.W, g.H * .8) / 100; g.fs = clamp(g.H * .07, 32, 64); g.sf = g.fs * .8; g.zf = g.sf * .7; g.cy0 = 0; g.y1 = g.H; g.s.forEach(function (s) { s.cy0 = 0; }); if (g.qz) g.qz.re = 1; };
   ['areaC', 'areaS', 'words', 'lay', 'slots', 'tiles', 'botTick', 'bind', 'cutin', 'finish', 'hp', 'pop'].forEach(function (n) { G[n] = function () { if (this.opt.quiz) return; return O[n].apply(this, arguments); }; });
@@ -30,6 +32,7 @@
   /* 螢幕上 px 個點 ＝ 在 z 那個深度是幾公尺 */
   ZP.px = function (x, y, z) { var a = this.g.e.wld(x, y, z, 0), b = this.g.e.wld(x + 20, y, z, 0); return Math.abs(a.x - b.x) / 20; };
   ZP.set = function (P) { var z = this; z.P = P.slice(); z.st = 1; z.ai = -1; z.hk = 0; z.t0 = z.g.t; z.re = 0; if (z.kit.set) z.kit.set(z, z.g, z.g.s[0]); };
+  ZP.head = function (y) { this.hy = y; };
   ZP.move = function (P) { this.P = P.slice(); this.re = 1; };
   ZP.finger = function (on, x, y) { var s = this.g.s[0], t = s.T = s.T || { V: [] }; if (on && !t.on) t.V = []; t.on = on ? 1 : 0; if (x !== undefined) { t.x = x; t.y = y; } if (on) { t.V.push([this.g.t, x, y]); if (t.V.length > 24) t.V.shift(); } };
   ZP.aim = function (i) { this.ai = i; };
@@ -81,7 +84,7 @@
     clear: function (z, g) { crysOff(z, g); } };
 
   /* ③ 🏀 空中灌籃：手指往上推，球飛進圖片下面的籃框 */
-  KIT.hoop = { ht: 1.05, nt: .95,
+  KIT.hoop = { ht: 1.05, nt: .95, hd: .40,
     init: function (z, g) { var f = g.F[0]; z.d = f.h.z - 3.05; f.hp.forEach(function (h, i) { var p0 = h.p; h.p = function () { var q = z.P[i]; if (!q) return p0.call(h).add(V(0, 9, 0)); var v = g.e.wld(q.x, q.y, z.d, 0); v.y += Math.sin(g.t * 1.6 + i) * .015; return v; }; }); },
     pre: function (z, g, s) { var A = s.A = s.A || { st: 0 }, t = s.T; if (z.st === 1 && !z.fly) A.st = t && t.on ? 1 : 0; },
     up: function (z, g) { var f = g.F[0]; f.hp.forEach(function (h, i) { h.G.visible = !!z.P[i] && z.st > 0 && !f.act; if (z.ai === i && z.st === 1) h.k = Math.max(h.k, .8 + .3 * Math.sin(g.t * 8)); }); },
@@ -91,14 +94,14 @@
     clear: function (z, g, s) { z.fly = 0; if (s.A) s.A.st = 0; } };
 
   /* ④ 🐉 神龍：龍跟著手指飛，飛進去 ＝ 吃掉那一張圖 */
-  KIT.snake = { ht: 1.1, nt: .9,
+  KIT.snake = { ht: 1.1, nt: .9, hd: .36,
     pre: function (z, g, s) { var t = s.T, f = g.F[0], m, p; if (!t || !t.on || !f.on || f.act) { z.ox = z.oy = 0; return; } m = g.e.scr(f.dr.mouth(), 0); z.ox = clamp((z.ox || 0) + (t.x - m.x) * .22, -g.W, g.W); z.oy = clamp((z.oy || 0) + (t.y - m.y) * .22, -g.H, g.H); },
     pick: function (z, g, s, i) { var d = g.F[0].dr, p = d.mouth(); d.mo = 1; g.anim('mo0', .3, function () { d.mo = 1; }); ME.spark(g, p, g.F[0].fx, .9); g.e.ring({ x: p.x, y: p.y, z: p.z }, .8, { c: g.F[0].fx, m: .3 }); },
     hit: function (z, g, s) { s.cmb = 3; g.mode.hit1(g, s, { t: '' }); g.after(.3, function () { foeHit(g, 1.2); }); },
     no: function (z, g, s) { g.F[0].sk = 1; } };
 
   /* ⑤ 🏹 彈弓攻城：往後拉、放開，光箭射中那一面盾 */
-  KIT.siege = { ht: 1.05, nt: .95,
+  KIT.siege = { ht: 1.05, nt: .95, hd: .29,
     init: function (z, g) { var t = g.F[0].tw_, top0 = t.top; z.d = g.F[0].h.z - 4.2; t.top = function () { var q = z.tg; return q ? g.e.wld(q.x, q.y, z.d, 0) : top0.call(t); }; },
     pre: function (z, g, s) { var A = s.A = s.A || { st: 0 }; if (z.st === 1) { A.st = z.pl ? 1 : 0; A.r = z.pl || [0, 0]; } },
     sh: function (z, g, s, i) { z.tg = z.P[i]; s.A.st = 2; g.after(.4, function () { s.A.st = 0; }); },
@@ -107,7 +110,7 @@
     clear: function (z, g, s) { z.pl = null; if (s.A) s.A.st = 0; } };
 
   /* ⑥ 💎 水晶連字：手指照順序碰字母水晶，碰對一個 ➜ 一顆光飛出去 */
-  KIT.gem = { ht: 1.05, nt: .85,
+  KIT.gem = { ht: 1.05, nt: .85, hd: .31,
     init: function (z, g) { var f = g.F[0]; z.d = f.h.z + .25; f.ho.o.visible = false; f.ho.at = function (x, y) { return g.e.wld(x, y, z.d, 0); }; f.ho.pt = function (x, y) { return [clamp(x / g.W, 0, 1), clamp(y / g.H, 0, 1)]; }; },
     set: function (z, g) { crysSet(z, g, .25); }, re: function (z, g) { z.o.forEach(function (o) { crysAt(z, g, o); }); }, up: function (z, g, s, dt) { g.F[0].ho.o.visible = false; crysUp(z, g, dt); },
     pick: function (z, g, s, i) { var o = z.o[i], P = z.P[i]; if (!o) return; s.cmb = 1; g.mode.hit1(g, s, { t: '', x: P.x, yy: P.y }); ME.spark(g, o.p, o.c, .7); g.e.ring({ x: o.p.x, y: o.p.y, z: o.p.z }, .45, { c: o.c, m: .28 }); o.gone = 2; },
@@ -116,7 +119,7 @@
     clear: function (z, g) { crysOff(z, g); } };
 
   /* ⑦ 🔆 神殿光束：手指轉金色的光輪，光對準水晶，放開 ＝ 發射 */
-  KIT.light = { ht: 1.05, nt: .9,
+  KIT.light = { ht: 1.05, nt: .9, hd: .41,
     init: function (z, g) { var f = g.F[0]; f.cy.forEach(function (m) { m.visible = false; }); z.b = [0, 1].map(function () { var b = new ME.Beam(g, f.fx); return b; }); z.bA = 0; },
     set: function (z, g) { crysSet(z, g, -1.2); }, re: function (z, g) { z.o.forEach(function (o) { crysAt(z, g, o); }); },
     pre: function (z, g, s) { var A = s.A = s.A || { a: 0 }; A.q = null; A.a = z.wa || 0; },
@@ -129,7 +132,7 @@
   /* ⑧ 🗝 寶藏密室：按住不放，光圈轉滿 ➜ 寶箱打開 */
   var COIN = null;
   function coins(g, p, n) { if (!W1.prop) return; W1.prop('coin', function (c) { COIN = c; }); if (!COIN) return; for (var i = 0; i < n; i++) (function (i) { var m = W1.propMesh(g.e, COIN, W1.PK.gold, { em: 1.3 }), a = rnd(0, 6.28), v = rnd(.5, 1.5), u = rnd(2.4, 4.2), S = rnd(.20, .30), x = Math.cos(a) * v, y = Math.abs(Math.sin(a)) * v * .5 + .4; m.scale.setScalar(.001); g.e.S.add(m); g.after(i * .03, function () { g.anim(0, 1.05, function (t) { var k = t * 1.05; m.position.set(p.x + x * k, p.y + u * k - 5.4 * k * k, p.z + y * k); m.rotation.set(k * 9 + i, k * 7, 0); m.scale.setScalar(S * Math.min(1, t * 8) * (t > .85 ? (1 - t) / .15 + .001 : 1)); }, function () { g.e.S.remove(m); }); }); })(i); }
-  KIT.vault = { ht: 1.25, nt: .95,
+  KIT.vault = { ht: 1.25, nt: .95, hd: .31,
     init: function (z, g) { z.cs = []; if (W1.prop) W1.prop('coin', function (c) { COIN = c; }); },
     set: function (z, g) { z.d = g.F[0].h.z + .2; z.P.forEach(function (P, i) { var q = z.cs[i]; if (!q) { q = z.cs[i] = new W1.Chest(g, 1); g.e.S.add(q.G); } q.k0 = 0; q.op = 0; q.to = 0; q.out = 0; q.sh = 0; q.t = -i * .09; }); this.re(z, g); },
     re: function (z, g) { z.P.forEach(function (P, i) { var q = z.cs[i]; q.p = g.e.wld(P.x, P.y + P.h * .5, z.d, 0); var u = z.px(P.x, P.y, z.d); q.s = Math.min(P.h * u / 1.05, P.w * u / 1.5); }); },

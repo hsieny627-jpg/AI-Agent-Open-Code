@@ -50,7 +50,7 @@ function znCalc(RC, c, k, v) {
   Z.miss = (RCLS[c] || []).filter(function (id) { return !P[id]; }).sort(); Z.re = ids.some(function (id) { return P[id].length > 1; });
   /* 每一題：幾成的人答對。只有一兩個人做到的題目不拿來下結論 */
   Z.Q = SC.questions(Z.st).map(function (x) { x.ok = 100 - x.rate; x.lv = znB(x.ok); return x; }); Z.QM = {}; Z.Q.forEach(function (x) { Z.QM[x.i] = x; }); var need = Math.min(3, ids.length); Z.QQ = Z.Q.filter(function (x) { return x.n >= need; }); if (Z.QQ.length < 3) Z.QQ = Z.Q;
-  Z.nob = !Z.Q.some(function (x) { return qOf(x.k); }); Z.lock = Z.nob && /^g[34]gm_(g[34]f-[xng](25|50)|vs-f2[a-e])$/.test(k);
+  Z.nob = !Z.Q.some(function (x) { return qOf(x.k); }); Z.lock = Z.nob && /^g[34]gm_(g[34]f-[xng](25|50)|vs-f2[a-eg])$/.test(k);
   Z.oth = znOthers(k); Z.same = znProg(P, 'same'); Z.mode = Z.say ? 'same' : ZN.pm || (Z.same.length > 2 ? 'same' : 'own'); Z.pg = Z.mode === 'same' ? Z.same : znProg(P, 'own', RC, v); return Z;
 }
 function znSeat(id) { return '<b class="zn-st">' + (+id.slice(3)) + '</b>'; }
