@@ -1,0 +1,48 @@
+/* vs/_sayc.js — 🎤 三、四年級 期末句型 口說〔高階〕5 題（代號 sayc；老師 2026-12-31 訊息 180：「三、四年級口說的〔最高階 挑戰題〕，可以改成上面這 5 種任務」；
+ *   2027-01-01 訊息 188：「3. 高階 : 不需提示，答對，分數乘以4 (X4)。」）＝ 預覽，老師說可以才放進現場任務
+ *   5 種任務（順序固定，兩個人同一種任務、不同的內容）：h1 我來問｜h2 我來答｜h3 我來轉告｜h4 我來更正｜h5 我自己決定
+ *   這一個檔 ＝ 題目資料；畫面 ＝ score/_sayh.js；引擎 ＝ score/_say.js。用 node vs/_say_build.js 產生 vs/t/3_sayc.js、4_sayc.js
+ *   🔒 第幾題（i）只可以接在後面。句子、逐字中文、整句中文、錄音 ＝ 全部用網站已經有的（少一個 ＝ 停；男聲的句子鑰匙前面有 m:）
+ *   hi ＝ { k 任務, m 中文任務, go 要做什麼, cm 題目卡上的中文任務, S 畫面, L 先聽的話, c 題目卡的兩行話, rp 說對以後對方的回答, alt 也算對的句子, trap 照著唸就錯的句子, key 聽到這些字就不是照著唸, rt 再說一次的提醒 } */
+const K = 'sayc', NM = { 3: '🎤 三年級 期末句型 口說〔高階〕5 題', 4: '🎤 四年級 期末句型 口說〔高階〕5 題' };
+const TASK = { ask: ['🕵️', '我來問'], ans: ['🙋', '我來答'], tell: ['📣', '我來轉告'], fix: ['🦜', '我來更正'], own: ['🧠', '我自己決定'] };
+const SLOT = { 3: [['h1', '我來問', 'Are you ___?'], ['h2', '我來答', 'No, I’m not. I’m ___.'], ['h3', '我來轉告', 'I’m ___. ➜ He’s／She’s ___.'], ['h4', '我來更正', 'He’s／She’s ___.'], ['h5', '我自己決定', 'Are you ___?']],
+  4: [['h1', '我來問', 'Do you have a ___?'], ['h2', '我來答', 'I’m in the ___.／No, I don’t. I have a ___.'], ['h3', '我來轉告', 'I’m in the ___. ➜ He’s／She’s in the ___.'], ['h4', '我來更正', 'He’s／She’s in the ___.'], ['h5', '我自己決定', 'Where is your ___?／Where are you?']] };
+function topic(g, X) {
+  const qs = [], W = { m: ['他', 'He’s'], f: ['她', 'She’s'] };
+  const line = (w, en, v, n) => ({ w, en, gl: X.gl(en), az: X.az(en), au: X.au(en, v), n: n || 1 });
+  const add = (f, en, wk, hi) => { const i = qs.length, zh = X.az(en); ['alt', 'trap'].forEach(k => { if (hi[k]) hi[k] = hi[k].map(a => Object.assign({ en: a[0], au: X.au(a[0], a[1]) }, k === 'alt' ? { gl: X.gl(a[0]), zh: X.az(a[0]), az: X.az(a[0]).replace(/ /g, '') } : { tip: a[2] })); });
+    qs.push({ i, f, t: TASK[hi.k][1] + '｜' + hi.cm, o: [en], ot: [en], h: [''], gl: [{ au: [X.au(en)], t: X.gl(en) }], az: zh, ae: en, wk, spk: { ty: 'pic', md: 'h', az: zh.replace(/ /g, ''), zh, gl: X.gl(en), au: X.au(en), fo: X.foil(en, i), ask: hi.cm, hi } }); };
+  if (g === 3) {
+    const NO = { tall: 'short', short: 'tall', strong: 'thin', thin: 'strong', tired: 'happy', angry: 'happy', happy: 'sad', sad: 'happy' }, AD = Object.keys(NO), Z = { tall: '高', short: '矮', strong: '強壯', thin: '瘦', tired: '累', angry: '生氣', happy: '開心', sad: '難過' };
+    const AQ = { tall: '高不高', strong: '強不強壯', tired: '累不累', angry: '生不生氣', happy: '開不開心', sad: '難不難過' }, V = { B: 'm', G: 'f' }, AK = (p, a) => /tall|short|strong|thin/.test(a) ? p + '長得怎麼樣？' : p + '現在怎麼樣？';
+    /* ① 我來問：布簾後面有一個人。[問什麼, 誰, 其實是什麼]；回答「不是」的男聲、女聲照現有的錄音 */
+    [['tall', 'B', 'tall'], ['tired', 'G', 'tired'], ['angry', 'B', 'happy'], ['happy', 'G', 'happy'], ['strong', 'B', 'strong'], ['sad', 'B', 'happy'], ['tall', 'G', 'short'], ['tired', 'B', 'happy'], ['angry', 'G', 'angry'], ['happy', 'B', 'sad'], ['strong', 'G', 'thin'], ['sad', 'G', 'sad']].forEach(([a, s, r]) => {
+      const v = V[s], p = W[v][0], en = a === r ? 'Yes, I am.' : 'No, I’m not. I’m ' + r + '.'; add('h1', 'Are you ' + a + '?', a, { k: 'ask', m: p + AQ[a] + '？', go: '請問' + p + '！', cm: p + AQ[a] + '？請問' + p, S: { a: r + s, cu: 1 }, rp: line(s, en, v), rt: '再說一次：請問' + p }); });
+    /* ② 我來答：圖是你。只說 No, I’m not. ➜ 還要說出自己怎麼樣 */
+    AD.forEach((a, n) => { const s = n % 2 ? 'G' : 'B', o = s === 'B' ? 'G' : 'B', q = { tall: 'short', short: 'tall', strong: 'thin', thin: 'strong', tired: 'happy', angry: 'happy', happy: 'sad', sad: 'happy' }[a]; add('h2', 'No, I’m not. I’m ' + a + '.', a, { k: 'ans', m: '這是你', go: '看圖，回答' + W.f[0], cm: W.f[0] + '問：你很' + Z[q] + '嗎？', S: { a: a + s, tg: '這是你' }, L: [line('G', 'Are you ' + q + '?', 'f', 2)], trap: [['No, I’m not.', 'f', '說完整：No, I’m not. I’m …']], key: [a], rt: '再說一次：看圖，說你怎麼樣' }); });
+    /* ③ 我來轉告（2027-01-01 老師訊息 191：「學生搞不懂 : 問與答的先後順序」➜ 三步有號碼）：① 朋友問你 ➜ ② 他說 ➜ ③ 你回答朋友。① 沒有學過的英文問句 ➜ 只放中文、不唸 */
+    AD.forEach((a, n) => (n % 2 ? ['G', 'B'] : ['B', 'G']).forEach(s => { const v = V[s], p = W[v][0], S = W[v][1], o = s === 'B' ? 'G' : 'B'; add('h3', S + ' ' + a + '.', a, { k: 'tell', m: '換你說', go: '回答朋友', tt: '我來告訴朋友', to: '朋友', cm: '回答朋友：' + AK(p, a), S: { a: a + s, tri: [o, '朋友', AK(p, a), s, p, '我很' + Z[a] + '。'] }, q0: { w: o, az: AK(p, a), lb: '朋友問你' }, L: [Object.assign(line(s, 'I’m ' + a + '.', v, 2), { lb: p + '說' })], c: [[o, AK(p, a)], [s, '我很' + Z[a] + '。']], trap: [['I’m ' + a + '.', v, '說別人，要換成 ' + S]], key: [S.toLowerCase().replace('’', "'"), v === 'm' ? 'he' : 'she', v === 'm' ? "she's" : "he's"], rt: '再說一次：說「' + p + '…」' }); }));
+    /* ④ 我來更正：鸚鵡說錯了 */
+    AD.forEach((a, n) => (n % 2 ? ['B', 'G'] : ['G', 'B']).forEach(s => { const v = V[s], p = W[v][0], S = W[v][1], x = NO[a]; add('h4', S + ' ' + a + '.', a, { k: 'fix', m: '鸚鵡說錯了！', go: '看圖，說對的', cm: '鸚鵡說錯了，你說對的', S: { a: a + s }, L: [line('🦜', S + ' ' + x + '.', 'f', 2)], c: [['🦜', p + '很' + Z[x] + '。', 1]], trap: [[S + ' ' + x + '.', 'f', '鸚鵡說錯了，看圖說對的']], key: [a], rt: '再說一次：看圖，說對的' }); }));
+    /* ⑤ 我自己決定：看到同學這樣，該說哪一句 */
+    ['sad', 'tired', 'angry', 'happy'].forEach((a, n) => (n % 2 ? ['G', 'B'] : ['B', 'G']).forEach(s => { const v = V[s]; add('h5', 'Are you ' + a + '?', a, { k: 'own', m: '同學這樣，你會對' + W[v][0] + '說什麼？', go: '自己想一句英文', cm: '你會對' + W[v][0] + '說什麼？', S: { a: a + s, in: 1 }, alt: [['You’re ' + a + '.', 'f'], [W[v][1] + ' ' + a + '.', 'f']], rp: line(s, 'Yes, I am.', v), rt: '再說一次：看' + W[v][0] + '的臉，說一句英文' }); }));
+  } else {
+    const R = [['living', 'living room', '客廳'], ['kit', 'kitchen', '廚房'], ['bed', 'bedroom', '臥室'], ['bath', 'bathroom', '浴室'], ['din', 'dining room', '飯廳']], PT = [['dog', '狗'], ['cat', '貓'], ['rabbit', '兔子'], ['bird', '鳥'], ['turtle', '烏龜'], ['fish', '魚']];
+    /* 家人：代號（圖）、英文、中文、聲音。老師給的 sister 圖看起來是妹妹，網站的 sister 一律寫「姊姊」➜ 先不當家人用，只當「她」 */
+    const P = [['gpa', 'grandpa', '爺爺', 'm'], ['mom', 'mom', '媽媽', 'f'], ['dad', 'dad', '爸爸', 'm'], ['gma', 'grandma', '奶奶', 'f'], ['bro', 'brother', '哥哥', 'm']];
+    PT.forEach(([p, z], n) => [[n % 2 ? 'sis' : 'bro', 0], [n % 2 ? 'bro' : 'sis', 1]].forEach(([w, no]) => { const v = w === 'bro' ? 'm' : 'f', o = PT[(n + 1 + n % 3) % 6], r = no ? o : [p, z]; add('h1', 'Do you have a ' + p + '?', p, { k: 'ask', m: W[v][0] + '有沒有養' + z + '？', go: '請問' + W[v][0] + '！', cm: W[v][0] + '有沒有養' + z + '？請問' + W[v][0], S: { bg: 'living', p: [[w, 26]], pet: r[0], cv: 1 }, rp: line(w, no ? 'No, I don’t. I have a ' + o[0] + '.' : 'Yes, I do.', v), rt: '再說一次：請問' + W[v][0] }); }));
+    R.forEach(([k, r, z]) => add('h2', 'I’m in the ' + r + '.', r, { k: 'ans', m: '你在' + z, go: '媽媽打電話找你，回答她', cm: '媽媽問：你在哪裡？', S: { bg: k, pin: z, ph: 'mom' }, L: [line('mom', 'Where are you?', 'f', 2)], rt: '再說一次：看圖，說你在哪裡' }));
+    PT.forEach(([p, z], n) => { const o = PT[(n + 2 + n % 2) % 6]; add('h2', 'No, I don’t. I have a ' + p + '.', p, { k: 'ans', m: '這是你養的寵物', go: '看圖，回答她', cm: '她問：你有養' + o[1] + '嗎？', S: { bg: 'living', p: [['sis', 24]], pet: p, tg: '你養的' }, L: [line('sis', 'Do you have a ' + o[0] + '?', 'f', 2)], trap: [['No, I don’t.', 'f', '說完整：No, I don’t. I have a …']], key: [p], rt: '再說一次：看圖，說你養什麼' }); });
+    /* ③ 我來轉告：① 媽媽問你 ➜ ② 爺爺說 ➜ ③ 你回答媽媽。5 個家人 ✕ 5 個房間；問的人一律女聲（問媽媽的時候是奶奶問，其他是媽媽問）*/
+    for (let d = 0; d < 5; d++) P.forEach(([w, e, z, v], n) => { const [k, r, rz] = R[(n + d) % 5], A = w === 'mom' ? 'gma' : 'mom', az = A === 'mom' ? '媽媽' : '奶奶', S = W[v][1]; add('h3', S + ' in the ' + r + '.', r, { k: 'tell', m: '換你說', go: '回答' + az, tt: '我來告訴' + az, to: az, cm: '回答' + az + '：' + z + '在哪裡？', S: { tri: [A, az, z + '在哪裡？', w, z, '我在' + rz + '。'], ra: k === 'living' ? 'din' : 'living', rs: k }, L: [Object.assign(line(A, 'Where is your ' + e + '?', 'f', 1), { lb: az + '問你' }), Object.assign(line(w, 'I’m in the ' + r + '.', v, 2), { lb: z + '說' })], c: [[A, z + '在哪裡？'], [w, '我在' + rz + '。']], trap: [['I’m in the ' + r + '.', 'f', '說別人，要換成 ' + S]], key: [S.toLowerCase().replace('’', "'"), v === 'm' ? 'he' : 'she', v === 'm' ? "she's" : "he's"], rt: '再說一次：說「' + W[v][0] + '在…」' }); });
+    /* ④ 我來更正：鸚鵡說的房間不對 */
+    for (let d = 0; d < 5; d++) P.forEach(([w, e, z, v], n) => { const [k, r, rz] = R[(n + d + 2) % 5], [, x, xz] = R[(n + d + 3 + d % 3) % 5], S = W[v][1]; add('h4', S + ' in the ' + r + '.', r, { k: 'fix', m: '鸚鵡說錯了！', go: '看圖，說對的', cm: '鸚鵡說錯了，你說對的', S: { bg: k, p: [[w, 50, z]], rz }, L: [line('🦜', S + ' in the ' + x + '.', 'f', 2)], c: [['🦜', W[v][0] + '在' + xz + '。', 1]], trap: [[S + ' in the ' + x + '.', 'f', '鸚鵡說錯了，看圖說對的']], key: [r.split(' ')[0]], rt: '再說一次：看圖，說對的' }); });
+    /* ⑤ 我自己決定：到朋友家吃飯，找不到一個人／打電話找人 */
+    P.forEach(([w, e, z, v], n) => { const o = w === 'bro' ? 'sis' : 'bro', r = R[[2, 1, 0, 3, 0][n]], S = W[v][1], others = ['gpa', 'gma', 'dad', 'mom', o].filter(x => x !== w); add('h5', 'Where is your ' + e + '?', e, { k: 'own', m: '到朋友家吃飯，找不到一個人', go: '你會問什麼？自己想一句英文', cm: '找不到' + z + '，你會問什麼？', S: { bg: 'din', din: others, miss: [w, z], in: 1 }, alt: [['Where is ' + (v === 'm' ? 'he' : 'she') + '?', 'f']], rp: Object.assign(line(o, S + ' in the ' + r[1] + '.', 'f'), { S: { bg: r[0], p: [[w, 50, z]], rz: r[2] } }), rt: '再說一次：想知道' + z + '在哪裡' }); });
+    [['dad', '爸爸', 'm', 2], ['mom', '媽媽', 'f', 1]].forEach(([w, z, v, n]) => add('h5', 'Where are you?', 'you', { k: 'own', m: '回到家，找不到' + z, go: '打電話給' + W[v][0] + '，你會說什麼？', cm: '打電話給' + z + '，你會問什麼？', S: { bg: 'living', call: [w, z], in: 1 }, rp: Object.assign(line(w, 'I’m in the ' + R[n][1] + '.', v), { S: { bg: R[n][0], p: [[w, 50, z]], rz: R[n][2] } }), rt: '再說一次：問' + W[v][0] + '在哪裡' }));
+  }
+  const art = {}; qs.forEach(q => { const a = q.spk.hi.S.a; if (a && !art[a]) art[a] = X.svg(a); });
+  return { k: K, g, nm: NM[g], css: X.css, art, qs, seq: SLOT[g].map(s => s[0]), sqp: 0, ls: 0, max: 5, md: 'h', s5: SLOT[g].map(s => [s[1], s[2]]) };
+}
+module.exports = { K, NM, TASK, SLOT, topic };

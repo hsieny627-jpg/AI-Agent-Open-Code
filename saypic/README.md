@@ -4,6 +4,8 @@
 用在：`score/sayhow.js`（動畫：口說首頁、口說遊戲開始以前的說明）、`listen/2026-12-29_SAY/index.html`、`qr.html`。
 耳朵 ear、眼睛 eyes（進階的「看」、看電腦玩）、麥克風 mic、喇叭 speaker、雙劍 swords、男生 boy、女生 girl、一個人 one、小芽 basic（基礎）、火 hard（進階）。
 
+2027-01-01 老師訊息 191、192 加的（口說分析頁、成績頁、收音孔、我來轉告）：嘴巴 mouth、音符 note、大聲 loud、烏龜 turtle、兔子 rabbit、讚 thumb、手臂 muscle、打勾 ok、慶祝 party、抱抱 hug、再一次 again、獎盃 trophy、星星 star、安靜 hush、鸚鵡 parrot、大腦 brain、大聲公 mega、偵探 detective、手 hand、靶心 target、沙漏 hour、燈泡 bulb、手指 point pointup、「你」child、朋友（黑頭髮）kidb kidg。
+
 圖案：Microsoft Fluent Emoji（https://github.com/microsoft/fluentui-emoji），MIT License。戰士、武器、擂台 ＝ 老師的圖（`rpg/chars/`、`rpg/shop/`、`deco/bg/`），不在這個資料夾。
 
 ---
