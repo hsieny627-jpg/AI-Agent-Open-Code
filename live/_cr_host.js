@@ -118,7 +118,7 @@ function crEnd(){var cfg=CRS.cfg;if(!cfg)return;CRS.ended=1;if(f2C(cfg))LDB.del(
   h+='<div class="crlk crlkb"></div><div class="note">成績 在 老師看板〔🏫 課堂複習〕（只 算 已經 作答 的 題目；時間 到 沒有 選 ＝ 答錯）</div><div class="hbar"><button id="crhome" class="big go">⬅ 回 設定</button></div>';
   $('#hcrr .in').innerHTML=h;crLk(cfg.t);CRS.cfg=null}
 document.addEventListener('click',function(e){var t=e.target,c=function(s){return t.closest?t.closest(s):null},b;
-  if((b=c('[data-crt]'))){if(!crGr()){fdMsg('① 請 先 選 班（上面 的 班級 號碼）');return}var k=b.getAttribute('data-crt');if(k==='f2g'&&!CRS.x5k){x5Ok(function(){CRS.x5k=1;b.click();CRS.x5k=0});return}CRS.cls=H.cls||'';CRS.only=null;CRS.set=k;CRS.gs=null;CRS.fd=crFdOf(k);CRS.q='';CRS.fdT=fdTitle(CRS.fd);crDraw();scr('hcr');return}
+  if((b=c('[data-crt]'))){if(!crGr()){fdMsg('① 請 先 選 班（上面 的 班級 號碼）');return}var k=b.getAttribute('data-crt');var pk=function(){CRS.cls=H.cls||'';CRS.only=null;CRS.set=k;CRS.gs=null;CRS.fd=crFdOf(k);CRS.q='';CRS.fdT=fdTitle(CRS.fd);crDraw();scr('hcr')};if(k==='f2g')x5Ok(pk);else pk();return}
   if((b=c('[data-fdo]'))){var o=b.getAttribute('data-fdo');FDS.o=FDS.o===o?'':o;FDS.q='';try{localStorage.setItem('lv_fd',FDS.o)}catch(e){}setDraw();return}
   if((b=c('[data-crgo]'))){CRS.fdT='';if(!crGr()){var m=$('#mkm');if(m)m.textContent='請 先 選 班';return}var go=b.getAttribute('data-crgo');CRS.only=go==='fin'||go==='mid25'?go:null;CRS.gs=null;crDraw();scr('hcr');return}
   if((b=c('[data-crfd]'))){CRS.fd=b.getAttribute('data-crfd');CRS.q='';var qi=$('#crq');if(qi)qi.value='';crFdApply();return}
