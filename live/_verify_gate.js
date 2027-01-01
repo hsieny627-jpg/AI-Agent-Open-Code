@@ -30,22 +30,22 @@ let n = 0; const F = []; const ok = (c, m) => { n++; if (!c) F.push(m); };
     ok(a.g && a.bars >= 3 && /304 班/.test(a.me) && /80 分/.test(a.me), T + '① 圓環／長條 不對 ' + JSON.stringify(a).slice(0, 200));
     ok(/307 班/.test(a.tx) && /71\.5/.test(a.tx) && /還沒玩過/.test(a.tx) && !/400 班/.test(a.tx), T + '① 別班 平均 不對 ' + a.tx.slice(0, 200));
     ok(/進步 20 分/.test(a.tx) && !/第 \d 名|輸/.test(a.tx), T + '① 一句話 不對（要 正向、不 寫 名次）' + a.tx.slice(0, 160));
-    ok(!a.awd, T + '還 沒 看 錯題 就 開始 頒獎'); if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT + '/g1_' + vp.join('x') + '.png' });
+    const LK = async k => (await require('./_lkchk.js').lkChk(pg, 1)).forEach(x => ok(0, T + k + x)); await LK('① 班級平均'); ok(!a.awd, T + '還 沒 看 錯題 就 開始 頒獎'); if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT + '/g1_' + vp.join('x') + '.png' });
     await pg.evaluate(() => document.getElementById('wagnx').click()); await pg.waitForTimeout(1500);
     const b = await pg.evaluate(() => ({ rows: document.querySelectorAll('.wago').length, must: document.querySelectorAll('.wago.must').length, aw: (document.getElementById('wagaw') || {}).disabled, tx: (document.getElementById('wa98') || {}).innerText || '' }));
     if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT + '/g2_' + vp.join('x') + '.png' }); ok(b.rows === 5 && b.must === 3, T + '② 前 5 題 長條 不對 ' + JSON.stringify(b).slice(0, 160));
-    ok(b.aw === true && /先 看完 3 題/.test(b.tx), T + '〔🏆〕還 沒 看 就 按得下去');
+    await LK('② 前 5 名'); ok(b.aw === true && /先 看完 3 題/.test(b.tx), T + '〔🏆〕還 沒 看 就 按得下去');
     ok(/人 錯 ／ \d+ 人 答/.test(b.tx), T + '長條 沒 寫 幾 人 錯／幾 人 答');
     const fit = await pg.evaluate(() => { const o = document.getElementById('wa98'), bt = [...o.querySelectorAll('button')].map(x => x.getBoundingClientRect()).filter(x => x.width);
       return { sw: document.documentElement.scrollWidth <= innerWidth + 1, out: bt.filter(x => x.right > innerWidth + 1 || x.bottom > innerHeight + 1).length, min: Math.min(...bt.map(x => x.height)), fs: Math.min(...[...o.querySelectorAll('.wago,.wagst')].map(e => parseFloat(getComputedStyle(e).fontSize))) }; });
     ok(fit.sw && fit.out === 0 && fit.min >= (vp[1] < 560 ? 38 : 44) && fit.fs >= 18, T + '② 放不下／字 太 小 ' + JSON.stringify(fit));
     for (let i = 0; i < 3; i++) { await pg.evaluate(i => { const e = document.querySelector('#wagq') || document.querySelector('[data-wagi="' + i + '"]'); e.click(); }, i); await pg.waitForTimeout(900);
       const s = await pg.evaluate(() => ({ i: WA98.i, card: !!document.querySelector('.wa98card'), aw: document.getElementById('wagaw').disabled, tx: document.getElementById('wa98').innerText }));
-      ok(s.i === i && s.card && !/undefined|NaN/.test(s.tx), T + '第 ' + (i + 1) + ' 題 畫面 不對');
+      await LK('第 ' + (i + 1) + ' 題'); ok(s.i === i && s.card && !/undefined|NaN/.test(s.tx), T + '第 ' + (i + 1) + ' 題 畫面 不對');
       ok(i < 2 ? s.aw : !s.aw, T + '看 第 ' + (i + 1) + ' 題 以後〔🏆〕' + (i < 2 ? '不 該 亮' : '該 亮')); }
     ok(await pg.evaluate(() => __SAY.length >= 3), T + '錯題 沒有 唸 正確 答案');
     /* 第一百四十五次：📌 今天 全班 要 記住 的 3 件 事 */
-    ok(await pg.evaluate(() => !!document.getElementById('wr3o')), T + '沒有〔📌 3 件 事〕按鈕'); await pg.evaluate(() => document.getElementById('wr3o').click()); await pg.waitForTimeout(3200); if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT + '/g3_' + vp.join('x') + '.png' });
+    ok(await pg.evaluate(() => !!document.getElementById('wr3o')), T + '沒有〔📌 3 件 事〕按鈕'); await pg.evaluate(() => document.getElementById('wr3o').click()); await pg.waitForTimeout(3200); await LK('3 件事'); if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT + '/g3_' + vp.join('x') + '.png' });
     const c3 = await pg.evaluate(() => { const o = document.getElementById('wa98c').getBoundingClientRect(), C = [...document.querySelectorAll('.wr3c')]; return { n: C.length, in: C.every(c => c.classList.contains('in')), tx: C.map(c => c.innerText.replace(/\s+/g, ' ')), g: C.map(c => (c.querySelector('.wr3g b') || {}).textContent), b: C.map(c => (c.querySelector('.wr3x b') || {}).textContent), out: C.filter(c => { const r = c.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }).length, ov: C.filter(c => c.scrollWidth > c.clientWidth + 2 || c.scrollHeight > c.clientHeight + 2).length, fs: Math.min(...[...document.querySelectorAll('.wr3c b,.wr3c em,.wr3q,.wr3s')].filter(e => e.offsetWidth).map(e => parseFloat(getComputedStyle(e).fontSize))), aw: !!document.getElementById('wagaw'), sv: JSON.parse(localStorage.getItem('cr_rm3_304') || 'null') }; });
     ok(c3.n >= 1 && c3.n <= 3 && c3.in && !/undefined|NaN|null/.test(c3.tx.join()), T + '3 件 事 內容 不對 ' + JSON.stringify(c3.tx)); ok(c3.g.every((x, i) => x && x !== c3.b[i]), T + '3 件 事 對／錯 一樣 ' + JSON.stringify([c3.g, c3.b])); ok(!c3.out && !c3.ov && c3.fs >= (vp[1] < 560 ? 20 : 22), T + '3 件 事 超出／字 太 小 ' + JSON.stringify({ o: c3.out, v: c3.ov, f: c3.fs })); ok(c3.aw && c3.sv && c3.sv.L.length === c3.n && !/\d{5}/.test(JSON.stringify(c3.sv.L)), T + '3 件 事 沒有 存／沒有 頒獎 按鈕');
     await pg.evaluate(() => document.getElementById('wagaw').click()); await pg.waitForTimeout(800);

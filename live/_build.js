@@ -95,7 +95,7 @@ const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
 /* ⚔️ 左右對戰的設定頁：一頁只問一件事（live/_vz.js；老師 2026-12-31 訊息 185、2027-01-01 訊息 188 ➜ 換上正式版）*/
 const PMD = require('../vs/_pmdemo.js'), VZJS = '<script>var VZPM=' + J(Object.fromEntries((PMD.ALL || PMD.ORD.concat(['auto'])).map(k => [k, PMD.html(k)]))) + ';\n' + R('../vs/_clip.js') + R('_vz.js') + '</script>';
-const host = head('現場任務 大螢幕', CER + R('_first.css') + R('_vz.css') + PMD.CSS) + `<body class="host">
+const host = head('現場任務 大螢幕', CER + R('_first.css') + R('_vz.css') + R('_lkb.css') + PMD.CSS) + `<body class="host">
 <script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
 <div id="net" class="net" hidden>📶 網路 不穩：重新 連線 中…（不用 按 任何 東西）</div>
 <div id="hnav" class="hnav"><a href="../index.html">🏠 總首頁</a><a class="t" href="../teacher/index.html">老師看板</a></div>
@@ -130,6 +130,7 @@ var SNAU=${J(Object.fromEntries(require('../phonics/_abc.js').A.map(x => [x.L, x
 ${R('_snd_host.js')}
 var QBF=${J(QBF)};
 ${R('_wa98.js')}
+${R('_lkb.js')}
 ${R('_tgo.js')}
 /* 2026-10-30 第三十四次：〔🏠 總首頁〕〔老師看板〕只 在 密碼、設定、等人（大廳）、全班 錯題 分析 畫面 出現；出題、排行榜、頒獎、課堂複習 進行中 收起來 */
 (function(){var nv=document.getElementById('hnav'),ok={hpw:1,hset:1,hlob:1,hana:1},f=function(){var on=[].filter.call(document.querySelectorAll('body>.scr'),function(x){return !x.hidden}).map(function(x){return x.id});var h=!on.length||on.some(function(id){return !ok[id]});if(nv.hidden!==h)nv.hidden=h};new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});f()})();
