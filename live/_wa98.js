@@ -19,7 +19,8 @@ function waKey(set) {
   for (var i = 0; i < c.length; i++) if (QBF[c[i]]) return c[i]; return ''; }
 /* 期末〔新版〕題庫 ＝ 這台 電腦 存 的 鑰匙 解開 g3mid/fin2enc.js ➜ g3mid/f2bank.js 換 成 一樣 的 格式 */
 function waF2(k, cb) { var K = typeof F2 !== 'undefined' && F2.ok() && F2.saved(), mv = /^g([34])gm_vs-f2([a-e])$/.exec(k); if (!K) { cb(null); return; }
-  if (mv) { F2.dec(K, mv[1] === '4' ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2VS.bank(B, '../g3mid/'); b.name = '⚔️ 左右對戰｜' + F2VS.nm(+mv[1], mv[2]); WA98.B[k] = b; cb(b); }, function () { cb(null); }); return; } F2.dec(K, /^g4/.test(k) ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2BK(B, '../g3mid/'); b.name += '｜' + f2nm(k); WA98.B[k] = b; cb(b); }, function () { cb(null); }); }
+  if (mv) { F2.dec(K, mv[1] === '4' ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2VS.bank(B, '../g3mid/'); b.name = '⚔️ 左右對戰｜' + F2VS.nm(+mv[1], mv[2]); WA98.B[k] = b; cb(b); }, function () { cb(null); }); return; } var EN = /-g50$/.test(k) ? (/^g4/.test(k) ? window.FIN2X4 : window.FIN2X3) : /^g4/.test(k) ? window.FIN2E4 : window.FIN2E; if (!EN) { cb(null); return; }   /* g50 ＝ 🎮 3D 闖關 25 題 */
+  F2.dec(K, EN).then(function (B) { var b = F2BK(B, '../g3mid/'), nm = f2nm(k); if (nm) b.name += '｜' + nm; WA98.B[k] = b; cb(b); }, function () { cb(null); }); }
 function waBank(k, cb) { if (WA98.B[k]) { cb(WA98.B[k]); return; } if (F2SET(k) || /^g[34]gm_vs-f2[a-e]$/.test(k)) { waF2(k, cb); return; } var f = QBF[k]; if (!f) { cb(null); return; }
   fetch(BASE + 'live/qb/' + f + '.json').then(function (r) { return r.json(); }).then(function (j) { WA98.B[k] = j; cb(j); }, function () { cb(null); }); }
 /* 全班 這 一場 的 作答 ➜ 每 一題：幾 人 答、幾 人 錯、每 個 選項 幾 人 */
