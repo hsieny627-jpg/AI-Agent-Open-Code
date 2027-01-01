@@ -397,7 +397,7 @@ var VS = (function () {
     pub(); scores(); keepRun();
     var go = function (i) { if (!S || S.over) return; if (i >= seq.length) { if (!S.cur.stk && skOn()) { S.cur.stk = 1; strike(function () { go(i); }); return; } if (live() && S.r === goal() && !S.gd) { S.gd = 1; goalPop(); }
       if (!live() && lim() && S.r >= lim()) { send(); endView('🏁 ' + lim() + ' 題 做完 了！成績 送 給 老師 了。<br>👀 請 看 大螢幕'); return; }
-      if (TRY() && NW() && !VSTP.kind(pmNow()).match(/war/) && S.r >= (VSTRY.mv ? 8 : 5)) { setTimeout(function () { if (S && !S.over) VSTRY.end(null, cover, function () { $('#vcv').hidden = true; S.r = 0; round(); }); }, window.__VSFAST ? 60 : 900); return; }   /* 試玩其他玩法：5 題就結束 */
+      if (TRY() && NW() && !VSTP.kind(pmNow()).match(/war/) && S.r >= (VSTRY.mv ? 8 : 5)) { setTimeout(function () { if (S && !S.over) VSTRY.end(null, cover, function () { $('#vcv').hidden = true; S.r = 0; S.mp = S.mw = S.hp = null; round(); }); }, window.__VSFAST ? 60 : 900); return; }   /* 試玩其他玩法：5 題就結束 */
       if (a3due()) { setTimeout(function () { if (S && !S.over) a3war(round); }, window.__VSFAST ? 60 : 700); return; }   /* 🆕 每 5 題 ➜ 一場 3D 對戰 */
       setTimeout(round, window.__VSFAST ? 100 : 900); return; }   /* 第七十次：一回 最多 10 題 */
       var k = seq[i][0], q = seq[i][1], nOf = function () { return seq[i][2] ? 1 : (RP2() ? 2 : 1); }, sp = [].slice.call(document.querySelectorAll('#h' + k + ' .vgl .w'));

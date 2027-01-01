@@ -4052,7 +4052,7 @@ var VSTRY = (function () {
     bye: function () { try { window.close(); } catch (e) { } setTimeout(function () { location.href = '../g3mid/x25go.html'; }, 250); },
     bar: function () { var d = document.createElement('a'); d.id = 'vtryb'; d.href = BACK; d.textContent = '⬅ 回試玩頁'; if (this.fr) { d.href = '#'; d.textContent = '⬅ 結束'; d.onclick = function (e) { e.preventDefault(); VSTRY.bye(); }; } document.body.appendChild(d); },
     /* 一場 PK 打完：再玩一次、換別種、給星星 */
-    end: function (r, cover, again) { if (this.fr) { this.frEnd(r, cover, again); return; } this.keep(r); var win = !r ? '' : r.win < 0 ? '🤝 平手！' : r.win === 0 ? '🏆 ' + this.name(0) + '贏了！' : this.one ? '這一次電腦贏了，再挑戰一次！' : '🏆 ' + this.name(1) + '贏了！', x = this; if (NW()) { x.n++; VSTP.end(win || '🏁 答完 5 題了！', again); return; } cover(win || '🏁 這一場結束了', '再說 5 題 ➜ 下一場 PK', '<button id="vty1" class="vbig">▶ 再說 5 題，再 PK</button><button id="vty2" class="vghost">⚔️ 只要 PK</button><a class="vbig" href="../listen/2026-12-28_ACT/index.html?bk=say&rate=' + (/[?&](tp=sayb|lv=b)/.test(location.search) ? 'sayb' : 'say5') + (this.two ? '&two=1' : '') + '">💬 說說你的想法</a>');
+    end: function (r, cover, again) { if (this.fr) { this.frEnd(r, cover, again); return; } this.keep(r); var win = !r ? '' : r.win < 0 ? '🤝 平手！' : r.win === 0 ? '🏆 ' + this.name(0) + '贏了！' : this.one ? '這一次電腦贏了，再挑戰一次！' : '🏆 ' + this.name(1) + '贏了！', x = this; if (NW()) { x.n++; VSTP.end(win || '🏁 答完 ' + (x.mv ? 8 : 5) + ' 題了！', again); return; } cover(win || '🏁 這一場結束了', '再說 5 題 ➜ 下一場 PK', '<button id="vty1" class="vbig">▶ 再說 5 題，再 PK</button><button id="vty2" class="vghost">⚔️ 只要 PK</button><a class="vbig" href="../listen/2026-12-28_ACT/index.html?bk=say&rate=' + (/[?&](tp=sayb|lv=b)/.test(location.search) ? 'sayb' : 'say5') + (this.two ? '&two=1' : '') + '">💬 說說你的想法</a>');
       document.getElementById('vty1').onclick = function () { again(0); }; document.getElementById('vty2').onclick = function () { again(1); }; x.n++; }
   };
 })();
@@ -4457,7 +4457,7 @@ var VS = (function () {
     pub(); scores(); keepRun();
     var go = function (i) { if (!S || S.over) return; if (i >= seq.length) { if (!S.cur.stk && skOn()) { S.cur.stk = 1; strike(function () { go(i); }); return; } if (live() && S.r === goal() && !S.gd) { S.gd = 1; goalPop(); }
       if (!live() && lim() && S.r >= lim()) { send(); endView('🏁 ' + lim() + ' 題 做完 了！成績 送 給 老師 了。<br>👀 請 看 大螢幕'); return; }
-      if (TRY() && NW() && !VSTP.kind(pmNow()).match(/war/) && S.r >= (VSTRY.mv ? 8 : 5)) { setTimeout(function () { if (S && !S.over) VSTRY.end(null, cover, function () { $('#vcv').hidden = true; S.r = 0; round(); }); }, window.__VSFAST ? 60 : 900); return; }   /* 試玩其他玩法：5 題就結束 */
+      if (TRY() && NW() && !VSTP.kind(pmNow()).match(/war/) && S.r >= (VSTRY.mv ? 8 : 5)) { setTimeout(function () { if (S && !S.over) VSTRY.end(null, cover, function () { $('#vcv').hidden = true; S.r = 0; S.mp = S.mw = S.hp = null; round(); }); }, window.__VSFAST ? 60 : 900); return; }   /* 試玩其他玩法：5 題就結束 */
       if (a3due()) { setTimeout(function () { if (S && !S.over) a3war(round); }, window.__VSFAST ? 60 : 700); return; }   /* 🆕 每 5 題 ➜ 一場 3D 對戰 */
       setTimeout(round, window.__VSFAST ? 100 : 900); return; }   /* 第七十次：一回 最多 10 題 */
       var k = seq[i][0], q = seq[i][1], nOf = function () { return seq[i][2] ? 1 : (RP2() ? 2 : 1); }, sp = [].slice.call(document.querySelectorAll('#h' + k + ' .vgl .w'));
