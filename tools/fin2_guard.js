@@ -15,10 +15,11 @@ const C0 = '5a7364dd', BOOK = ['g4l34/index.html', 'g4l34/_bank.json', 'g4l3/ind
 const SAIDOK = ['f34d2dffec8c336ad2b95dc7'], fp = t => crypto.createHash('sha256').update(t).digest('hex').slice(0, 24);
 /* 網頁 檔 一行 很 長：改 一個 字 ＝ 整行 都 算「新增」➜ 上一版 同 一個 檔 裡 本來 就 看得到 的 句子 不算 新 洩出 去（第一百四十五次）*/
 const was = files.filter(f => /\.(html|js|json|css)$/.test(f)).map(f => { try { return execSync('git show "' + (process.env.BASE || 'HEAD') + ':' + f + '" 2>/dev/null', { cwd: ROOT, maxBuffer: 1 << 28 }).toString('utf8').replace(/’/g, "'"); } catch (e) { return ''; } }).join('\n');
-for (const g of ['fin2enc.js', 'fin2enc4.js']) { const f = path.join(ROOT, 'g3mid', g); if (!fs.existsSync(f)) { E.push('找不到 ' + g); continue; } global.window = {}; eval(fs.readFileSync(f, 'utf8')); const FE = window.FIN2E || window.FIN2E4;
+for (const g of ['fin2enc.js', 'fin2enc4.js', 'fin2x3.js', 'fin2x4.js']) { const f = path.join(ROOT, 'g3mid', g); if (!fs.existsSync(f)) { if (!/x/.test(g)) E.push('找不到 ' + g); continue; } global.window = {}; eval(fs.readFileSync(f, 'utf8')); const FE = window.FIN2E || window.FIN2E4 || window.FIN2X3 || window.FIN2X4;
   const KEY = crypto.pbkdf2Sync(P.trim(), Buffer.from(FE.s, 'base64'), FE.n, 32, 'sha256');
   const d = Buffer.from(FE.d, 'base64'), dc = crypto.createDecipheriv('aes-256-gcm', KEY, Buffer.from(FE.iv, 'base64')); dc.setAuthTag(d.slice(-16)); const B = JSON.parse(Buffer.concat([dc.update(d.slice(0, -16)), dc.final()]));
   const S = new Set(); B.Q.forEach(q => { [q.en].concat((q.say || []).map(s => s[1])).forEach(t => { if (t && t.split(/\s+/).length >= 4) S.add(t.replace(/’/g, "'")); }); });
+  if (B.x) [].concat(...B.Q.map(q => [q.q, q.cl, (q.cl || '').replace('___', q.w)].concat((q.ln || []).map(l => Array.isArray(l) ? l[1] : '')))).concat(...(B.P || []).map(p => p.ln.map(l => l[1]))).forEach(t => { if (t && t.split(/\s+/).length >= 4) S.add(t.replace(/’/g, "'")); });   /* 2027-01-01「一個畫面」的題庫：題目、短文、提示句也查 */
   S.forEach(t => { if (diff.indexOf(t) >= 0 && old.indexOf(t) < 0 && was.indexOf(t) < 0) if (BOOK.indexOf(t) >= 0) nBook++; else if (SAIDOK.indexOf(fp(t)) >= 0) nOk++; else E.push(g + ' 題庫 句子 出現 在 要 提交 的 內容：' + t.slice(0, 12) + '…'); });
   if (diff.indexOf(KEY.toString('base64')) >= 0) E.push(g + ' 鑰匙 出現 在 要 提交 的 內容'); }
 if (diff.indexOf(P.trim()) >= 0) E.push('通關密語 出現 在 要 提交 的 內容');

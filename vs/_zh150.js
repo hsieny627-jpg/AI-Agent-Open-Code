@@ -45,6 +45,11 @@ var VSZH = (function () {
   function split(G, z) { var R = [], Z = String(z).replace(/[。？！，]/g, '').split(/\s+/), i = 0; while (i < G.length) { var ph = i + 1 < G.length && nrm(G[i].w) + ' ' + nrm(G[i + 1].w), k = ph && own_(P, ph) ? 2 : 1; R.push([k, /^(to|the)$/.test(nrm(G[i].w)) ? '' : null]); i += k; }
     if (R.filter(function (x) { return x[1] === null; }).length !== Z.length || R.length < 2) return null; R.forEach(function (x) { if (x[1] === null) x[1] = Z.shift(); }); return R; }
   /* 把 hs（一個或好幾個元素：上面的提示句、題目）裡的英文字包成〔字／中文〕兩層；回傳 false ＝ 有字查不到，什麼都不改（查不到的字在 VSZH.miss）*/
+  /* 同一個字在不同句子裡的中文（期末題庫的 CX，跟 g3mid/_fin2ui.js zhAt 同一份）：一次問好幾個人的 you ＝ 你們、No＋東西 的 No ＝ 沒有 */
+  function cxz(T, i, gap, tail) { var C = api.C; if (!C || T[i].bl) return; var K = [], at = 0, pu = function (s) { (String(s).match(/[.,?!]/g) || []).forEach(function (x) { K.push(x); }); };
+    for (var j = Math.max(0, i - 2); j < T.length && j <= i + 2; j++) { if (j > Math.max(0, i - 2)) pu(gap(T[j - 1], T[j])); if (j === i) at = K.length; K.push(T[j].bl ? '＿' : nrm(T[j].w)); } if (j === T.length) pu(tail(T[j - 1]));
+    var k = function (n) { return K[at + n] || ''; }, a = k(0), c = [k(-2) + ' ' + k(-1) + '>' + a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1), k(-1) + '>' + a];
+    for (var z = 0; z < 4; z++) if (own_(C, c[z])) return C[c[z]]; }
   function mark(hs, q) { hs = [].concat(hs).filter(Boolean); api.miss = '';
     var M = own(q), LN = [[]], n = 0, d = document.createElement('div'); d.innerHTML = String((q.ot || q.o || [''])[0]); var ANS = (d.textContent.match(/[A-Za-z][A-Za-zé’']*/g) || []); if (ANS.length > 3 || /[\u4e00-\u9fff]/.test(d.textContent)) ANS = [];
     /* 一行一行收：文字、空格 */
@@ -58,16 +63,19 @@ var VSZH = (function () {
       L.forEach(function (pc, pi) { if (pc.b) { (ANS.length ? ANS : ['\u0001']).forEach(function (w) { T.push({ w: w, p: pi, bl: 1 }); }); return; } var s = pc.n.nodeValue, re = /[A-Za-z][A-Za-zé’']*|['’](?:s|m|re)(?![A-Za-z])/g, m; while ((m = re.exec(s))) T.push({ w: m[0], p: pi, a: m.index, z: m.index + m[0].length }); });
       /* 兩個字中間的文字（有句點、逗號 ＝ 不是同一個片語）*/
       var gap = function (x, y) { if (x.p === y.p) return x.bl ? '' : L[x.p].n.nodeValue.slice(x.z, y.a); var g = x.bl ? '' : L[x.p].n.nodeValue.slice(x.z); for (var k = x.p + 1; k < y.p; k++) g += L[k].n ? L[k].n.nodeValue : ''; return g + (y.bl ? '' : L[y.p].n.nodeValue.slice(0, y.a)); };
-      for (var i = 0; i < T.length;) { var hit = null;
+      var tail = function (x) { var g = x.bl ? '' : L[x.p].n.nodeValue.slice(x.z); for (var k = x.p + 1; k < L.length; k++) g += L[k].n ? L[k].n.nodeValue : ''; return g; };
+      for (var i = 0; i < T.length;) { var hit = null, cz = cxz(T, i, gap, tail); if (cz !== undefined) hit = [1, cz];
         for (var pass = 0; pass < 2 && !hit; pass++) { var z1 = undefined;
           if (pass) { if (T[i].bl) break; z1 = zhOf(T[i].w, T[i + 1] && !T[i + 1].bl && T[i + 1].w, M, !i || /[.?!]/.test(gap(T[i - 1], T[i]))); if (z1 !== undefined) break; }   /* 先查固定片語 ➜ 一個字一個字 ➜ 這一題自己的片語 */
           for (var len = 4; len > 1 && !hit; len--) { if (i + len > T.length) continue; var G = T.slice(i, i + len); if (G.every(function (x) { return x.bl; })) continue; var bad = false; for (var k = 1; k < len; k++) if (/[.?!,\u4e00-\u9fff]/.test(gap(G[k - 1], G[k]))) bad = true; if (bad) continue;
             var ph = G.map(function (x) { return nrm(x.w); }).join(' '), mix = G.some(function (x) { return x.bl; }), z = own_(P, ph) ? (own_(M, ph) && M[ph] || P[ph]) : (pass || mix) && own_(M, ph) && M[ph] ? M[ph] : !mix && api.X && own_(api.X, ph) ? api.X[ph] : undefined; if (z !== undefined) { hit = [len, z]; var U = split(G, z); if (pass && !mix && U) hit = [len, z, U]; } } }
         if (!hit) { if (T[i].bl) { i++; continue; } var w = T[i].w, z2 = zhOf(w, T[i + 1] && !T[i + 1].bl && T[i + 1].w, M, !i || /[.?!]/.test(gap(T[i - 1], T[i])));
+          if (/^an?$/i.test(w) && T[i + 1] && T[i + 1].bl && /^一[^個]$/.test(z2 || '')) z2 = api.C ? '一個' : z2 === '一條' ? '一隻' : z2;   /* 空格前面的 a：一棵、一條 ＝ 看中文就知道答案 ➜ 換成每一個選項都能用的 */
           if (z2 === undefined && (NAME.test(w) || (/^[A-Z][a-z]+$/.test(w) && i > 0 && !/[.?!]\s*$/.test(gap(T[i - 1], T[i]))))) z2 = w;   /* 句子中間大寫開頭、字典裡沒有的字 ＝ 人名 */
           if (z2 === undefined) { api.miss = w; return false; } hit = [1, z2]; }
-        var A = T[i], B = T[i + hit[0] - 1], ed = B.bl ? { p: B.p } : { p: B.p, z: B.z }, nx = B.bl ? L[B.p + 1] : L[B.p], pu = nx && nx.n ? /^[.,?!]+/.exec(nx.n.nodeValue.slice(B.bl ? 0 : B.z)) : null; if (pu) ed = { p: B.bl ? B.p + 1 : B.p, z: (B.bl ? 0 : B.z) + pu[0].length };
-        if (hit[2]) { for (var u = 0, at = i; u < hit[2].length; u++) { var ux = hit[2][u], ua = T[at], ub = T[at + ux[0] - 1], last = u === hit[2].length - 1; JOB.push([L, ua, last ? ed : { p: ub.p, z: ub.z }, ux[1]]); at += ux[0]; } } else JOB.push([L, A, ed, String(hit[1]).replace(/[。？！，]/g, '')]); n += hit[0]; i += hit[0]; } }
+        var A = T[i], B = T[i + hit[0] - 1], ed = B.bl ? { p: B.p } : { p: B.p, z: B.z }, nx = B.bl ? L[B.p + 1] : L[B.p], pu = nx && nx.n ? /^(?:[.,?!:]+[”"]?|[”"])/.exec(nx.n.nodeValue.slice(B.bl ? 0 : B.z)) : null;   /* 2027-01-02：冒號、引號跟著那個字走（以前「Victor :」「Amy! ”」多空一格）*/
+        if (pu) ed = { p: B.bl ? B.p + 1 : B.p, z: (B.bl ? 0 : B.z) + pu[0].length };
+        if (hit[2]) { for (var u = 0, at = i; u < hit[2].length; u++) { var ux = hit[2][u], ua = T[at], ub = T[at + ux[0] - 1], last = u === hit[2].length - 1; JOB.push([L, ua, last ? ed : { p: ub.p, z: ub.z }, ux[1]]); at += ux[0]; } } else JOB.push([L, A, ed, String(hit[1]).replace(/[。？！，]/g, '')]); if (!A.bl && A.a > 0 && /[“"]/.test(L[A.p].n.nodeValue.charAt(A.a - 1))) JOB[JOB.length - 1][1] = { p: A.p, a: A.a - 1 }; n += hit[0]; i += hit[0]; } }
     if (!n) return false;
     /* 從最後面往前包（前面的位置才不會變）*/
     for (var j = JOB.length - 1; j >= 0; j--) { var J = JOB[j], r = document.createRange(), pa = J[0][J[1].p], pe = J[0][J[2].p]; if (J[1].bl) r.setStartBefore(pa.b); else r.setStart(pa.n, J[1].a); if (J[2].z == null) r.setEndAfter(pe.b); else r.setEnd(pe.n, J[2].z);

@@ -2452,7 +2452,7 @@ var LDB=(function(){
    大螢幕〔複製網址〕（live/_host_rt.js taskURL）、學生等待頁自己跳（live/_stu_rt.js）、作答頁換任務（下面 XEND 的 jump）都用這一個；以後加新任務只要加一行。
    以前的錯：平板停在一個任務的網頁，老師接著開另一種任務 ➜ 一直停在「等老師開始」；〔複製網址〕給的是三年級／四年級複習頁。 */
 function LVPAGE(set,room,pk){var g4=String(room||'').charAt(1)==='4',m={vs:'vs/index.html',c25:'phonics/games.html',go:'phonics/go.html',pm:'phonics/map.html',h4:'phonics/map4.html',l34:(g4?'g4l34':'g3l34')+'/index.html',se:(g4?'g4sent':'g3sent')+'/index.html',l3b:'g3l3/b'+(+pk||1)+'/index.html',r2s:'review2/secret.html',spl:'spell/index.html',snd:'snd/index.html'};
-  if(Object.prototype.hasOwnProperty.call(m,set))return m[set];if(set==='g25'||set==='az'||/^f2[a-er]$/.test(set||''))return 'g3mid/index.html';return (g4?'midterm':'g3mid')+'/index.html'}
+  if(Object.prototype.hasOwnProperty.call(m,set))return m[set];if(set==='g25'||set==='az'||/^f2[a-egr]$/.test(set||''))return 'g3mid/index.html';return (g4?'midterm':'g3mid')+'/index.html'}
 /* 金色的鎖頭（o ＝ 打開的）：大螢幕右上角的〔上鎖〕〔開鎖〕、平板鎖住的畫面都用這一個 */
 function LVLOCK(o){return '<svg class="lvk'+(o?' o':'')+'" viewBox="0 -4 120 136" aria-hidden="true"><defs><linearGradient id="lvkA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".42" stop-color="#FFD24A"/><stop offset="1" stop-color="#E39A00"/></linearGradient><linearGradient id="lvkB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FA0C8"/><stop offset=".45" stop-color="#F4F7FF"/><stop offset="1" stop-color="#7C8CB4"/></linearGradient></defs>'+
   '<g class="sh" fill="none" stroke-linecap="round"'+(o?' transform="rotate(-32 32 68)"':'')+'><path d="M32 72V42a28 28 0 0 1 56 0v'+(o?8:30)+'" stroke="#3B4668" stroke-width="18"/><path d="M32 72V42a28 28 0 0 1 56 0v'+(o?8:30)+'" stroke="url(#lvkB)" stroke-width="12"/></g>'+
@@ -2661,7 +2661,7 @@ var XEND=(function(){
     if(!mine){if(h)hold(h,0);else release(0);return}
     if(o.ul===1&&first){leave(h,1);return}
     T=t;save();end('end')}
-  function ask(){var u=URL0(),r=room,g;if(!u||!r)return;g=ok0?null:get('hb');get('cr').then(function(v){if(r!==room)return;if(!g){seen(v);return}g.then(function(x){hbS(x)},function(){}).then(function(){if(r===room)seen(v)})},function(){if(g)g.then(null,function(){})})}
+  function ask(){var u=URL0(),r=room,g;if(!u||!r)return;g=ok0?null:get('hb');if(g)g.then(null,function(){});get('cr').then(function(v){if(r!==room)return;if(!g){seen(v);return}g.then(function(x){hbS(x)},function(){}).then(function(){if(r===room)seen(v)})},function(){if(g)g.then(null,function(){})})}
   /* 哪一班：作答頁 ＝ 網址；等待頁 ＝ 登入以後（登出 ＝ 空的）*/
   function setRoom(r){r=String(r||'');if(HOLD&&r!==room)open();room=r;K='xend_'+r;T=null;DL=0;SET='';did=0;ok0=0;SG='';hbV=null;hbT=hbA=hbN=0;if(!r)return;
     if(!WT)try{var o=JSON.parse(ss(K)||'null');if(o&&num(o.t)){T=o.t;DL=+o.d||0;SET=o.s||''}}catch(e){}   /* 等待頁沒有作答 ➜ 不用自己算結束時間 */
