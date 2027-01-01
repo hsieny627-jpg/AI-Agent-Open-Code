@@ -25,13 +25,14 @@ const JS = function () {
   function n2Gk(s, key, K) { var d = document.createElement('div'); d.innerHTML = gloss(s); var T = n2T(s), A = n2T(key), at = -1; for (var i = 0; i + A.length <= T.length; i++) if (A.every(function (w, j) { return T[i + j] === w; })) at = i;
     if (at >= 0) [].forEach.call(d.querySelectorAll('.gw'), function (g, i) { if (i >= at && i < at + A.length && K.indexOf(T[i]) >= 0) g.querySelector('b').classList.add('kwok'); }); return d.innerHTML; }
   /* 兩個字一格的片語（How old、living room）＝ 整個一起標紅，不可以只找單一個字（2026-12-25 抓到：以前會漏標）*/
-  function n2You(p, right) { var K = n2D2(p, right), W = String(p).split(' '), h = [], i = 0, P = K.filter(function (k) { return k.indexOf(' ') > 0; }).map(function (k) { return k.split(' '); }),
+  function n2You(p, right) { if (NB && NB.x) return '<span class="kwx">' + esc(String(p).replace(/'/g, '’')) + '</span>'; var K = n2D2(p, right), W = String(p).split(' '), h = [], i = 0, P = K.filter(function (k) { return k.indexOf(' ') > 0; }).map(function (k) { return k.split(' '); }),
       nz = function (w) { return String(w == null ? '' : w).replace(/’/g, "'").replace(/[.,?!]+$/, '').toLowerCase(); };
     for (; i < W.length; i++) { var n = 1, hit = 0; P.forEach(function (a) { if (a.length > n && a.every(function (x, j) { return nz(W[i + j]) === x; })) { n = a.length; hit = 1; } });
       if (!hit) hit = n2T(W[i]).some(function (x) { return K.indexOf(x) >= 0; });
       var t = esc(W.slice(i, i + n).join(' ').replace(/'/g, '’')); h.push(hit ? '<span class="kwx">' + t + '</span>' : t); i += n - 1; }
     return h.join(' '); }
-  function n2Ga(L, q, p) { var K = n2D2(q.o[0], p); return L.map(function (s) { return n2Gk(s, q.o[0], K); }).join('').replace(/ id="gls"/g, '').replace('class="gls"', 'class="gls" id="gls"'); }
+  window.n2Ga = n2Ga;
+  function n2Ga(L, q, p) { var K = NB && NB.x ? n2T(q.o[0]) : n2D2(q.o[0], p); return L.map(function (s) { return n2Gk(s, q.o[0], K); }).join('').replace(/ id="gls"/g, '').replace('class="gls"', 'class="gls" id="gls"'); }
   function n2G(L) { return L.map(function (s) { return gloss(s); }).join('').replace(/ id="gls"/g, '').replace('class="gls"', 'class="gls" id="gls"'); }
   /* 3 選 1 的 按鈕（E、G、H 共用）*/
   function n2Opt(q, st) { var o = shuf(q.o.slice()), long = o.some(function (x) { return x.length > 13; }), w = H('div', 'n2o' + (long ? ' n2l' : ''));
@@ -70,7 +71,7 @@ const JS = function () {
     w.innerHTML = (q.k ? '<div class="n2u">' + gcPic(q.k) + '</div>' : '') + '<div class="n2h">' + q.ln.map(function (l, i) { return '<div class="n2g' + (i % 2 ? ' r' : '') + (l[0] ? '' : ' one') + '">' + (l[0] ? '<span class="n2f">' + (n2V(l[0]) ? '👦 ' : '👧 ') + esc(l[0]) + '</span>' : '') + '<span class="n2v">' + n2W(l[1]) + '</span></div>'; }).join('') + '</div>';
     st.appendChild(H('div', 'ask', '👀 讀 一讀 ➜ 選 一個 放進 <b>空格</b>')); st.appendChild(w); st.appendChild(n2Opt(q, st)); };
   FB.ne = function (q, p) { var L = q.say.filter(function (s, i) { return /___/.test(q.ln[i][1]); })[0] || q.say[0];
-    var K = n2D2(q.o[0], p); return { you: p ? n2You(p, q.o[0]) : '', nokw: 1, body: (q.k ? '<div class="gcfb n2fb">' + gcPic(q.k) + '</div>' : '') + q.say.map(function (s, i) { return /___/.test(q.ln[i][1]) ? n2Gk(s[1], q.o[0], K) : gloss(s[1]); }).join('').replace(/ id="gls"/g, '').replace('class="gls"', 'class="gls" id="gls"') + n2Err(q, p), say: L[1], sl: q.say, show: q.en }; };
+    var K = NB && NB.x ? n2T(q.o[0]) : n2D2(q.o[0], p); return { you: p ? n2You(p, q.o[0]) : '', nokw: 1, body: (q.k ? '<div class="gcfb n2fb">' + gcPic(q.k) + '</div>' : '') + q.say.map(function (s, i) { return /___/.test(q.ln[i][1]) ? n2Gk(s[1], q.o[0], K) : gloss(s[1]); }).join('').replace(/ id="gls"/g, '').replace('class="gls"', 'class="gls" id="gls"') + n2Err(q, p), say: L[1], sl: q.say, show: q.en }; };
 
   /* ✏️ 看 圖＋中文 補 字母（整個 字 對 才 算 對）*/
   REN.nf = function (q, st) { $('#how').textContent = ''; var M = q.m.split(''), miss0 = M.map(function (c, i) { return c === '_' ? i : -1; }).filter(function (i) { return i >= 0; }), T = shuf(miss0.map(function (i) { return q.w[i]; }).concat(q.x)), put = {}, my = QID;
