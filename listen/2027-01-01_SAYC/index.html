@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- listen/2027-01-01_SAYC/ — 🎤 口說〔高階〕5 種任務的預覽頁（給老師看；老師 2026-12-31 訊息 180、2027-01-01 訊息 188、191）。老師說可以，才放進現場任務
+     點一張 ➜ vs/say.html?…&tp=sayc&hk=h3（5 題都是那一種任務）；最下面大按鈕 ➜ 5 種各 1 題（上課的樣子，有規則動畫）。不用登入、不記成績。小圖 ＝ 真的題目的圖。規格 vs/2027-01-01_下一步_設計總表.md 第一節；量測 PART=home node vs/_verify_sayc.js -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>🎤 口說〔高階〕預覽</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%}
+body{color:#fff;font-family:Andika,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700;background:#0a1030;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+body:before{content:"";position:fixed;left:0;right:0;top:0;bottom:0;z-index:-1;background:linear-gradient(180deg,rgba(8,13,44,.9),rgba(12,20,70,.8) 50%,rgba(8,13,44,.94)),url(../../deco/bg/colo.jpg) 50% 45%/cover}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#w{min-height:100%;display:flex;flex-direction:column;padding:16px 22px}
+#t{flex:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{display:flex;align-items:center;font-size:clamp(28px,3.4vw,58px);line-height:1.15;font-weight:900}h1 img{width:1.3em;height:1.3em;margin-right:.25em}h1 em{font-style:normal;color:#FFE13A;margin-left:.35em}
+.sg{display:flex;padding:4px;border-radius:30px;background:rgba(6,10,36,.72);border:2px solid rgba(255,255,255,.26)}.sg button{min-height:46px;padding:0 20px;border:0;border-radius:24px;background:transparent;font-size:clamp(20px,2vw,32px);font-weight:900;white-space:nowrap}.sg button.on{background:#FFD54F;color:#241a00}
+#g{flex:0 0 auto;display:flex;align-items:stretch;margin:auto -7px}
+.c{display:flex;flex-direction:column;justify-content:flex-start;flex:1 1 0;min-width:0;margin:0 7px;padding:0 0 12px;border:4px solid rgba(255,255,255,.28);border-radius:22px;overflow:hidden;background:#15205C;text-align:center}.c:active{border-color:#FFD54F}
+.c i{display:block;flex:none;width:100%;height:0;padding-bottom:66%;background:#0b1138 center/cover no-repeat}
+.c b{display:flex;align-items:center;justify-content:center;margin:10px 4px 4px;font-size:clamp(21px,2.05vw,38px);line-height:1.2;font-weight:900;white-space:nowrap}.c b u{flex:none;width:1.4em;height:1.4em;line-height:1.4em;margin-right:.3em;border-radius:50%;background:#FFE13A;color:#241a00;text-decoration:none;text-align:center;font-size:.82em}
+.c p{padding:0 6px;font-size:clamp(18px,1.62vw,30px);line-height:1.35;color:#D6DDFF;word-break:keep-all}.c p span{display:block}
+.c s{display:block;margin:7px 8px 0;padding:4px 4px 6px;border-radius:12px;background:#fff;color:#14235A;text-decoration:none;font-size:clamp(18px,1.6vw,30px);line-height:1.25}
+#b{flex:none;display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+#all{min-height:58px;padding:0 26px;border:0;border-radius:30px;background:#FFD54F;color:#241a00;font-size:clamp(22px,2.1vw,36px);font-weight:900;white-space:nowrap}
+@media (orientation:portrait){#t{margin-bottom:10px}#g{flex:1 1 auto;flex-direction:column;justify-content:space-evenly;margin:0}.c{justify-content:center;flex:0 0 auto;position:relative;width:100%;min-height:15.4vh;margin:0;padding:8px 14px 10px 40%;text-align:left}.c i{position:absolute;left:0;top:0;bottom:0;width:37%;height:auto;padding:0}.c b{justify-content:flex-start;margin:2px 0 5px;font-size:clamp(28px,4vw,40px)}.c p{padding:0;font-size:clamp(21px,2.9vw,30px)}.c p span{display:inline}.c s{align-self:flex-start;margin:8px 0 0;padding:3px 14px 5px;font-size:clamp(21px,2.9vw,30px)}h1{font-size:clamp(28px,4vw,40px)}#b{margin-top:10px}}
+@media (orientation:landscape) and (max-height:560px){#w{padding:7px 14px}#t{margin-bottom:6px}h1{font-size:27px}.sg button{min-height:38px;font-size:19px;padding:0 14px}.c{border-width:3px;border-radius:18px;padding-bottom:7px}.c i{padding-bottom:66%}.c b{margin:6px 2px 2px;font-size:22px}.c p{font-size:18px;line-height:1.25}.c s{margin-top:4px;padding:2px 4px 4px;font-size:18px}#b{margin-top:7px}#all{min-height:42px;font-size:20px;padding:0 20px}}
+</style></head><body>
+<div id="w">
+  <div id="t"><h1><img src="../../saypic/hard.webp" alt="">口說〔高階〕<em>點一張看看</em></h1><div class="sg" id="gr"><button type="button" data-g="3">三年級</button><button type="button" data-g="4">四年級</button></div></div>
+  <div id="g"></div>
+  <div id="b"><div class="sg" id="md"><button type="button" data-d="1">👀 看電腦玩</button><button type="button" data-d="0">🎤 自己說</button></div><button type="button" id="all">▶ 5 種各 1 題</button></div>
+</div>
+<script>
+(function () {
+  var C = { 3: [['我來問', ['他高不高？', '請問他'], 'Are you tall?'], ['我來答', ['看圖，', '說你自己'], 'I’m short.'], ['我來告訴朋友', ['他長得怎麼樣？', '告訴朋友'], 'He’s tall.'], ['我來更正', ['鸚鵡說錯了，', '你說對的'], 'He’s tall.'], ['我自己決定', ['他在哭，', '你會說什麼？'], 'Are you sad?']],
+    4: [['我來問', ['有沒有養狗？', '請問他'], 'Do you have a dog?'], ['我來答', ['媽媽問：', '你在哪裡？'], 'I’m in the living room.'], ['我來告訴媽媽', ['爺爺在哪裡？', '告訴媽媽'], 'He’s in the living room.'], ['我來更正', ['鸚鵡說錯了，', '你說對的'], 'He’s in the bedroom.'], ['我自己決定', ['找不到爺爺，', '你會問什麼？'], 'Where is your grandpa?']] };
+  var Q = location.search, g = /[?&]g=3/.test(Q) ? 3 : 4, d = /[?&]d=0/.test(Q) ? 0 : 1, $ = function (i) { return document.getElementById(i); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  try { if (!/[?&]g=/.test(Q)) g = +sessionStorage.saycg || g; if (!/[?&]d=/.test(Q) && sessionStorage.saycd === '0') d = 0; } catch (e) {}
+  function url(h) { return '../../vs/say.html?try=me_race&tp=sayc&g=' + g + '&two=1' + (d ? '&demo=1' : '') + (h ? '&hk=' + h : ''); }
+  function show() { try { sessionStorage.saycg = g; sessionStorage.saycd = d; } catch (e) {} all('#gr button').forEach(function (b) { b.className = +b.getAttribute('data-g') === g ? 'on' : ''; }); all('#md button').forEach(function (b) { b.className = +b.getAttribute('data-d') === d ? 'on' : ''; });
+    $('g').innerHTML = C[g].map(function (c, i) { return '<button type="button" class="c" data-h="h' + (i + 1) + '"><i style="background-image:url(th/' + g + 'h' + (i + 1) + '.jpg)"></i><b><u>' + (i + 1) + '</u>' + c[0] + '</b><p><span>' + c[1][0] + '</span><span>' + c[1][1] + '</span></p><s>' + c[2] + '</s></button>'; }).join(''); }
+  $('gr').onclick = function (e) { var v = e.target.getAttribute && e.target.getAttribute('data-g'); if (v) { g = +v; show(); } }; $('md').onclick = function (e) { var v = e.target.getAttribute && e.target.getAttribute('data-d'); if (v) { d = +v; show(); } };
+  $('g').onclick = function (e) { var b = e.target; while (b && b !== this && !(b.getAttribute && b.getAttribute('data-h'))) b = b.parentNode; if (b && b !== this) location.href = url(b.getAttribute('data-h')); }; $('all').onclick = function () { location.href = url(''); };
+  window.HOMEURL = url; show();
+})();
+</script></body></html>

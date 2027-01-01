@@ -14,12 +14,12 @@
         gem(k, ok); },
       gem: function (k) { gem(k, false); }, redo: function (k, r) { if (S.s5) s5Redo(k, r); },
       done: function () { strike(function () { document.body.classList.remove('sayq'); if (S.s5) { s5Next(); return; } if (a3due()) { a3war(round); return; } round(); }); } }); }
-  function sayTry() { var g = VSTRY.g, two = VSTRY.two || !VSTRY.one, demo = /[?&]demo=1/.test(location.search), BK2 = '<a class="vbig" href="../listen/2026-12-29_SAY/index.html">⬅ 回試玩頁</a>'; VSTRY.two = two; CRP = { room: '0' + g + '99', t: 0, tg: 0, vn: 25, vm: 'e', pm: 'a3' }; T = 15000;
+  function sayTry() { var g = VSTRY.g, two = VSTRY.two || !VSTRY.one, demo = /[?&]demo=1/.test(location.search), BK2 = '<a class="vbig" href="../listen/' + (/[?&]tp=sayc/.test(location.search) ? '2027-01-01_SAYC' : '2026-12-29_SAY') + '/index.html">⬅ 回試玩頁</a>'; VSTRY.two = two; CRP = { room: '0' + g + '99', t: 0, tg: 0, vn: 25, vm: 'e', pm: 'a3' }; T = 15000;
     if (!VSA3.only(VSTRY.m + (VSTRY.one && /^me_/.test(VSTRY.m) ? '_1' : ''))) { cover('⚠️ 沒有這一種遊戲', '', BK2); return; } var HK0 = /[?&]tp=sayc/.test(location.search), TK0 = HK0 ? 'sayc' : /[?&]tp=sayb/.test(location.search) ? 'sayb' : 'say', BA0 = TK0 === 'sayb' || /[?&]lv=b/.test(location.search);
     if (NW()) VSTP.start({ pm: VSTRY.m, tr: 1, say: HK0 ? '〔高階〕' : BA0 ? '〔基礎〕' : '〔進階〕', war: 1 }); else VSTRY.bar(); VSA3.load(); cover('⏳ 準備題目…');
     var HM = /[?&]h=1/.test(location.search);   /* lv=b ＝ 基礎（三年級也有）；h=1 ＝ 從口說首頁來的（動畫看過了 ➜ 不再放一次封面和說明）*/ loadTopic(TK0, function () { if (!TOPIC || TOPIC.k !== TK0) { cover('📶 題目沒有下載好', '請按下面的按鈕，再試一次', BK2); return; }
       if (BA0) { TOPIC.md = 'b'; BK().forEach(function (b) { if (b.spk && b.spk.it) b.spk.md = 'b'; }); }
-      if (HK0) { SAYH.art(TOPIC.art); var h1 = (/[?&]hk=(h[1-5])/.exec(location.search) || [])[1]; if (h1) TOPIC.seq = [h1, h1, h1, h1, h1]; }   /* 〔高階〕預覽；hk=h3 ＝ 5 題都是同一種任務 */
+      if (HK0) { SAYH.art(TOPIC.art); var h1 = (/[?&]hk=(h[1-5])/.exec(location.search) || [])[1]; if (h1) { TOPIC.seq = [h1, h1, h1, h1, h1]; if (demo) window.__QTSKIP = 1; } }   /* 〔高階〕預覽（listen/2027-01-01_SAYC/）；hk=h3 ＝ 5 題都是同一種任務；看電腦玩一種任務 ＝ 給老師快快看，不放規則動畫（〔5 種各 1 題〕、自己說 ＝ 照舊會放）*/
       cover('<span class="vih">🎤 說對英文，就出招！</span>', demo ? '👀 電腦示範：<b>電腦的聲音</b>' : '不用登入，不記成績', '<button id="vtg" class="vbig">▶ 開始</button>');
       $('#vtg').onclick = function () { unlockAU(); SAY.unlock(); if (REC.wake) REC.wake(); var mk = function (id) { return { id: id, n: 0, ok: 0, pt: 0, lr: 0, Q: [], pend: [], seen: [], W: [], b: null, rn: 1, redo: [] }; };
         if (!two) document.body.classList.add('one1'); S = { vm: 'e', side: [mk('t1'), two ? mk('t2') : null], r: 0, F: famBag(), bag: [], t0: Date.now(), over: 0, max: 0 }; BM.v = 0; BM.show = 0; document.body.classList.add('playing'); $('#vmode').textContent = demo ? '👀 電腦示範（電腦的聲音）' : '🎤 口說（試玩，不記成績）'; $('#vcv').hidden = true; scores();

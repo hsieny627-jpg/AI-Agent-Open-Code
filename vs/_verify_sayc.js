@@ -2,6 +2,7 @@
  *   PART=data [G=3｜4] ：每一題的句子、中文、錄音、圖都有；男生女生的聲音對；照著唸的陷阱句跟答案不一樣
  *   PART=fit G=3｜4 VP=寬x高 [ONE=1] [SHOT=資料夾/] ：每一題 ✕ 情境、題目卡、對方回答、答錯頁：不超出、不疊在一起、字夠大、圖都看得到
  *   PART=flow G=3｜4 VP=寬x高 [TWO=1] PLAN=字母 ：電腦示範從第 1 題走到 PK（g 說對、t 先照著唸再說對、o 說另一句也算對的、h 按提示、x 說錯、z 沒有說）
+ *   PART=home ：預覽頁 listen/2027-01-01_SAYC/（點一張 ➜ 看到那一種任務 ➜ 回來）
  *   NODE_PATH=/opt/node22/lib/node_modules node vs/_verify_sayc.js */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const PART = process.env.PART || 'data', GS = process.env.G ? [+process.env.G] : [3, 4], [W, H] = (process.env.VP || '1180x745').split('x').map(Number), SHOT = process.env.SHOT || '', t0 = Date.now(); let N = 0; const bad = {};
@@ -46,5 +47,5 @@ async function fit() { const sv = await require('../tools/serve.js').serve(), br
         if (i % 6 === 5) await WT(); }
       return [n, out]; }, process.env.ONE ? 1 : 0); N += R[0]; R[1].forEach(x => (bad[g + ' 年級 ' + x[0]] = bad[g + ' 年級 ' + x[0]] || []).push(x[1])); }
   await br.close(); sv.close(); done(); }
-if (PART === 'data') data(); else if (PART === 'fit') fit().catch(e => { console.log('✗ 量測當掉：' + e.message.slice(0, 300)); process.exit(1); });
+if (PART === 'home') require('./_verify_sayc_home.js'); else if (PART === 'data') data(); else if (PART === 'fit') fit().catch(e => { console.log('✗ 量測當掉：' + e.message.slice(0, 300)); process.exit(1); });
 else require('./_verify_sayc_flow.js')({ PART, GS, W, H, SHOT, ok, done, load }).catch(e => { console.log('✗ 量測當掉：' + e.message.slice(0, 300)); process.exit(1); });
