@@ -2014,6 +2014,33 @@ button.vzli:hover{border-color:#8D96FF}.vzli.vzon{border-color:#2BD46A;backgroun
 .vzdm{display:flex;align-items:center;gap:calc(var(--u)*2.2)}.vzdm .vsclv{display:block;flex:none;height:min(72vh,56vw);width:auto;aspect-ratio:3/2;max-width:66%;border-radius:calc(var(--u)*1.4);background:#05060F}.vzdm .vsclo{flex:0 0 58%}.vzdm>div:last-child{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.4)}.vzdm p{margin:0;font-size:calc(var(--u)*3.2);line-height:1.35;font-weight:900}.vzdm small{font-size:calc(var(--u)*2.1);color:#C9F7DA}
 .vzbx.vzbw{width:auto;max-width:97vw;padding:calc(var(--u)*1) calc(var(--u)*1.6) calc(var(--u)*1.4)}
 @media (orientation:portrait){.vzdm{flex-direction:column}.vzdm .vsclv{width:86vw;height:auto;max-width:none}.vzdm .vsclo{flex:none;width:86vw}}
+/* live/_lkb.css — 🔒 上鎖／🔓 開鎖：大螢幕右上角那一顆（配 live/_lkb.js）。每一頁都在同一個地方、同一個大小；原本放在右上角的按鈕往左讓（body.lkbon）。不放一直會動的東西（頒獎、分析的時候不要搶走注意力）*/
+:root{--lkh:clamp(58px,7.8vh,92px);--lkw:calc(var(--lkh)*2.72);--lkr:calc(var(--lkw) + 18px)}
+#lkb{position:fixed;top:6px;right:8px;z-index:8000;width:var(--lkw);height:var(--lkh);display:flex;align-items:center;justify-content:center;gap:calc(var(--lkh)*.13);margin:0;padding:0 calc(var(--lkh)*.1);box-sizing:border-box;border:3px solid #FFD54A;border-radius:calc(var(--lkh)*.3);background:linear-gradient(#232B78,#10143F);color:#fff;font-family:inherit;font-weight:900;line-height:1.1;cursor:pointer;box-shadow:0 4px 0 #060820,0 6px 20px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#lkb[hidden]{display:none!important}
+#lkb i{flex:none;display:block;width:calc(var(--lkh)*.66);line-height:0}#lkb svg{width:100%;height:auto;overflow:visible}
+#lkb span{display:flex;flex-direction:column;align-items:center}#lkb b{font-size:calc(var(--lkh)*.5);letter-spacing:.03em;white-space:nowrap}#lkb small{display:none;font-size:calc(var(--lkh)*.25);font-weight:800;white-space:nowrap}
+#lkb.s2 b{font-size:calc(var(--lkh)*.43)}#lkb.s2 small{display:block}#lkb.s2{gap:calc(var(--lkh)*.08)}#lkb.s2 i{width:calc(var(--lkh)*.56)}
+#lkb.op{border-color:#fff;background:linear-gradient(#27BC68,#0F7F40);box-shadow:0 4px 0 #07401F,0 0 22px rgba(70,230,140,.55)}
+#lkb.bad small{color:#FFD54A}
+#lkb:active{transform:translateY(3px)}
+/* 右上角原本的東西往左讓 */
+body.lkbon .hnav{right:var(--lkr)}
+body.lkbon .crtr{right:var(--lkr)}
+body.lkbon #vz .vzhd{padding-right:var(--lkr)}
+body.lkbon .wa98h{padding-right:calc(var(--lkr) - 10px)}
+body.lkbon #vsgrow .grsw,body.lkbon #lvgrow .grsw{right:var(--lkr)}
+/* 設定頁的小視窗：右邊讓出鎖頭的位置（✕ 才按得到）*/
+@media (orientation:landscape){body.lkbon #vz .vzov{padding-right:var(--lkr);box-sizing:border-box}body.lkbon #vz .vzbx{max-width:calc(100vw - var(--lkr) - 14px)}}
+/* 頒獎典禮開場的大標題：往下一點，長的名字也不會碰到鎖頭 */
+body.lkbon #crgl .awd.st0 .awtop,body.lkbon #hend .awd.st0 .awtop{padding:calc(var(--lkh) + 10px) 8% 0;box-sizing:border-box}
+/* 直的平板、比較窄的平板當大螢幕：鎖頭剛好放在最上面那一條裡 */
+@media (orientation:portrait){:root{--lkh:56px}#lkb{top:2px}body.lkbon #vz .vzar,body.lkbon #vz .vzst.vzdn em{display:none}body.lkbon #vz .vzst{padding:0 7px}body.lkbon #lvnav button:disabled{display:none}}
+@media (orientation:landscape) and (max-width:1060px){body.lkbon #vz .vzti b{display:none}body.lkbon #vz .vzhd{gap:6px;padding-left:8px}body.lkbon #vz .vzsts{gap:1px}body.lkbon #vz .vzst{padding:0 6px;gap:4px}body.lkbon #vsgrow .grsw,body.lkbon #lvgrow .grsw{right:8px;top:calc(var(--lkh) + 14px)}}
+/* 設定頁（比較寬的電腦）：步驟那一排在〔總首頁〕〔老師看板〕〔上鎖〕的下面，不要被蓋住 */
+@media (min-width:1100px){#hset .sett{padding-top:calc(var(--lkh) - 4px)}}
+/* 很寬的大螢幕：進行中那一頁右邊有一條空的（放 QR 的那一邊）➜〔回上一頁〕放在鎖頭下面，不要碰到時鐘 */
+@media (min-width:1641px){body.lkbon #hcrr .crtr{top:calc(var(--lkh) + 18px);right:8px}}
 .pmd{position:relative;width:100%;max-width:760px;height:clamp(170px,30vh,300px);margin:0 auto;border-radius:20px;background:linear-gradient(#1B2550,#0E1430);border:3px solid #6A7BD6;overflow:hidden;font-family:Andika,system-ui,sans-serif}.pmd .q{position:absolute;left:0;right:0;top:6%;text-align:center;color:#FFF8E1;font-weight:800;font-size:clamp(20px,3.4vh,32px)}.pmd .w{position:absolute;padding:6px 16px;border-radius:999px;font-weight:900;font-size:clamp(20px,3.4vh,32px);color:#10172A;background:#FFE27A;white-space:nowrap}.pmd .h{position:absolute;font-size:clamp(34px,6vh,56px);z-index:3;filter:drop-shadow(0 3px 4px #000)}.pmd .ok{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(50px,9vh,90px);opacity:0;z-index:4}.pmd.dragon{background:radial-gradient(ellipse at 50% 105%,#2E4A8F,#0D1B4A)}.pmd.dragon .w{top:26%;background:radial-gradient(ellipse at 30% 25%,#B2EBF2,#1B2F6B 75%);color:#fff;border:3px solid #80DEEA;border-radius:22px}.pmd.dragon .w1{left:4%}.pmd.dragon .w2{left:36%;top:46%;animation:pmGrab 4.5s infinite}.pmd.dragon .w3{right:4%}.pmd.dragon .pi{position:absolute;bottom:4%;width:clamp(40px,7vh,60px);height:clamp(40px,7vh,60px);object-fit:cover;border:3px solid #FFD24A;border-radius:14px}.pmd.dragon .hi{left:40%}.pmd.dragon .pe{left:52%;border-radius:50%;border-color:#fff;animation:pmDash 4.5s infinite}@keyframes pmGrab{0%,48%{transform:none;box-shadow:none}52%,80%{transform:scale(1.1);box-shadow:0 0 0 5px #69F0AE;background:#1B5E20}100%{transform:none}}@keyframes pmDash{0%,50%{transform:none}62%,78%{transform:translate(-20%,-170%) scale(1.2)}95%,100%{transform:none}}.pmd.dragon .h{animation:pmTapD 4.5s infinite}.pmd.dragon .ok{animation:pmOk 4.5s infinite}@keyframes pmFly{from{left:100%}to{left:-30%}}@keyframes pmFly2{0%{left:100%}48%{left:42%;transform:none;opacity:1}58%{left:42%;transform:scale(1.6);opacity:0}100%{left:42%;opacity:0}}@keyframes pmTapD{0%,30%{left:80%;top:95%}46%{left:47%;top:70%}50%{left:47%;top:72%;transform:scale(.85)}60%,100%{left:47%;top:70%}}@keyframes pmOk{0%,50%{opacity:0;transform:translate(-50%,-50%) scale(.3)}58%,85%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0}}.pmd.tf .w{left:50%;top:36%;transform:translateX(-50%);background:#FFFFFF}.pmd.tf .b{position:absolute;top:66%;width:22%;height:24%;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,5vh,48px);font-weight:900}.pmd.tf .yes{left:22%;background:#22C77E}.pmd.tf .no{right:22%;background:#FF6B6B}.pmd.tf .yes{animation:pmPress 4.5s infinite}.pmd.tf .h{animation:pmTapT 4.5s infinite}.pmd.tf .ok{animation:pmOk2 4.5s infinite}.pmd.tf .yes{animation:none}.pmd.tf .no{animation:pmPress2 4.5s infinite}.pmd.tf .bw{display:inline-block;border-radius:8px;padding:0 4px;animation:pmBad2 4.5s infinite}@keyframes pmTapT{0%,10%{left:60%;top:100%}24%{left:68%;top:76%}28%{left:68%;top:78%;transform:scale(.85)}34%{left:68%;top:76%}52%{left:50%;top:40%}56%{left:50%;top:42%;transform:scale(.85)}64%,100%{left:50%;top:40%}}@keyframes pmPress2{0%,26%{transform:none}29%,100%{transform:scale(.94);box-shadow:0 0 0 6px #FFE08A}}@keyframes pmBad2{0%,30%{outline:none;background:none}34%,54%{outline:2px dashed #7986CB}58%,100%{background:#E53935;color:#fff;outline:none}}@keyframes pmPress{0%,46%{transform:none}50%{transform:scale(.9)}56%,100%{transform:scale(1.08);box-shadow:0 0 0 6px #FFE08A}}.pmd.spot .s{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(28px,5vh,48px);font-weight:900;color:#FFF8E1}.pmd.spot .bad{display:inline-block;padding:0 8px;border-radius:10px;animation:pmBad 4.5s infinite}.pmd.spot .bad:after{content:"are";animation:pmFixT 4.5s infinite}.pmd.spot .o{position:absolute;top:68%;padding:6px 22px;border-radius:14px;background:#FFE27A;font-weight:900;font-size:clamp(22px,3.6vh,34px);opacity:0;animation:pmShowO 4.5s infinite}.pmd.spot .o1{left:28%}.pmd.spot .o2{right:28%}.pmd.spot .h{animation:pmTapS 4.5s infinite}.pmd.spot .ok{animation:pmOk2 4.5s infinite}@keyframes pmBad{0%,18%{background:none}22%,62%{background:#FF6B6B}68%,100%{background:#22C77E}}@keyframes pmFixT{0%,64%{content:"are"}66%,100%{content:"is"}}@keyframes pmShowO{0%,24%{opacity:0}30%,64%{opacity:1}70%,100%{opacity:0}}@keyframes pmTapS{0%,8%{left:70%;top:100%}18%{left:46%;top:44%}22%{left:46%;top:46%;transform:scale(.85)}30%{left:46%;top:44%}52%{left:31%;top:76%}58%{left:31%;top:78%;transform:scale(.85)}66%,100%{left:31%;top:76%}}@keyframes pmOk2{0%,68%{opacity:0}74%,92%{opacity:1}100%{opacity:0}}.pmd.train .tr{position:absolute;left:8%;right:8%;top:40%;display:flex;justify-content:center;gap:10px;animation:pmGo 4.5s infinite}.pmd.train .c{min-width:22%;padding:10px 6px;border-radius:12px;background:#7FD1FF;text-align:center;font-weight:900;font-size:clamp(22px,3.8vh,36px)}.pmd.train .c1:after{content:"tall.";animation:pmC1 4.5s infinite}.pmd.train .c3:after{content:"She";animation:pmC3 4.5s infinite}.pmd.train .c2:after{content:"is"}.pmd.train .c1,.pmd.train .c3{animation:pmSel 4.5s infinite}.pmd.train .go{position:absolute;left:50%;top:76%;transform:translateX(-50%);padding:4px 18px;border-radius:14px;background:#22C77E;font-weight:900;font-size:clamp(20px,3.2vh,30px)}.pmd.train .h{animation:pmTapR 4.5s infinite}@keyframes pmC1{0%,44%{content:"tall."}46%,100%{content:"She"}}@keyframes pmC3{0%,44%{content:"She"}46%,100%{content:"tall."}}@keyframes pmSel{0%,14%{box-shadow:none}18%,44%{box-shadow:0 0 0 5px #FFE08A}48%,100%{box-shadow:none}}@keyframes pmTapR{0%,6%{left:60%;top:100%}14%{left:20%;top:48%}18%{left:20%;top:50%;transform:scale(.85)}30%{left:73%;top:48%}34%{left:73%;top:50%;transform:scale(.85)}56%{left:52%;top:80%}60%{left:52%;top:82%;transform:scale(.85)}66%,100%{left:52%;top:80%;opacity:1}}@keyframes pmGo{0%,62%{transform:none}95%,100%{transform:translateX(-140%)}}.pmd.balloon{background:radial-gradient(ellipse at 50% 100%,#1A237E,#0A0F2C 70%)}.pmd.balloon .w{left:-40%;background:linear-gradient(90deg,rgba(124,77,255,0),#311B92 60%);color:#fff;border:3px solid #B39DDB;animation:pmRun 4.5s linear infinite}.pmd.balloon .w:after{content:" ✦";color:#E1BEE7}.pmd.balloon .w1{top:24%;animation-delay:-1s}.pmd.balloon .w2{top:44%;animation:pmRun2 4.5s linear infinite}.pmd.balloon .w3{top:64%;animation-delay:-2.4s}@keyframes pmRun{from{left:-40%}to{left:105%}}@keyframes pmRun2{0%{left:-40%}48%{left:38%;opacity:1;transform:none}58%{left:38%;opacity:0;transform:scale(1.6)}100%{left:38%;opacity:0}}.pmd.balloon .h{animation:pmTapB 4.5s infinite}.pmd.balloon .ok{animation:pmOk 4.5s infinite}@keyframes pmUp{from{bottom:-25%}to{bottom:110%}}@keyframes pmUp2{0%{bottom:-25%}48%{bottom:40%;opacity:1;transform:none}58%{bottom:40%;opacity:0;transform:scale(1.8)}100%{opacity:0}}@keyframes pmTapB{0%,28%{left:80%;top:100%}46%{left:49%;top:50%}50%{left:49%;top:52%;transform:scale(.85)}60%,100%{left:49%;top:50%}}.pmd.a3{background:linear-gradient(#141046,#07051C)}.pmd.a3 .c{position:absolute;top:7%;height:86%;width:29%;border-radius:16px;overflow:hidden;border:4px solid #5B53A8;background:#1B1650;animation:pmA3 9s ease-in-out infinite}.pmd.a3 .c1{left:2%}.pmd.a3 .c2{left:35.5%;animation-delay:3s}.pmd.a3 .c3{left:69%;animation-delay:6s}.pmd.a3 .c img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}.pmd.a3 .c em{position:absolute;left:0;right:0;bottom:0;padding:3px 4px;background:rgba(5,4,20,.82);color:#FFE27A;font-style:normal;font-weight:900;text-align:center;font-size:clamp(17px,min(2.9vh,2.45vw),23px);white-space:nowrap}.pmd.a3 .fg{position:absolute;left:14%;top:52%;font-style:normal;font-size:clamp(40px,7vh,66px);filter:drop-shadow(0 3px 5px #000);animation:pmMeF 2.6s ease-in-out infinite}@keyframes pmMeF{0%,12%{transform:translate(0,40%)}60%,78%{transform:translate(170%,-60%)}100%{transform:translate(0,40%)}}.pmd.a3 .q3{position:absolute;left:0;right:0;top:10%;text-align:center;color:#FFF8E1;font-weight:800;font-size:clamp(18px,3vh,30px)}.pmd.a3 .tk{position:absolute;left:0;right:0;top:40%;display:flex;justify-content:center;gap:5%;font-size:clamp(26px,5vh,48px)}.pmd.a3 .tk.t5{gap:1%;font-size:clamp(18px,min(3.6vh,3.4vw),30px)}.pmd.a3 .ar{position:absolute;top:36%;width:5%;text-align:center;color:#FFE27A;font-weight:900;font-size:clamp(24px,4.4vh,44px)}.pmd.a3 .a1{left:30.7%}.pmd.a3 .a2{left:64.2%}.pmd.a3 .c3 img{animation:pmA3p 9s infinite}.pmd.a3 .c3 img:nth-child(2){animation-delay:3s}.pmd.a3 .c3 img:nth-child(3){animation-delay:6s}@keyframes pmA3{0%,30%{border-color:#FFD23C;transform:scale(1.03)}36%,96%{border-color:#5B53A8;transform:none}100%{border-color:#FFD23C;transform:scale(1.03)}}@keyframes pmA3p{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}.pmd.auto .r{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3%;font-size:clamp(40px,8vh,80px)}.pmd.auto .r span{animation:pmLit 5s infinite}.pmd.auto .r span:nth-child(2){animation-delay:1s}.pmd.auto .r span:nth-child(3){animation-delay:2s}.pmd.auto .r span:nth-child(4){animation-delay:3s}.pmd.auto .r span:nth-child(5){animation-delay:4s}@keyframes pmLit{0%,18%{transform:scale(1.4);filter:none}22%,100%{transform:none;filter:grayscale(1) brightness(.6)}}.pmst{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:900px}.pmst span{padding:6px 14px;border-radius:14px;background:#24305A;color:#FFF8E1;font-weight:800;font-size:clamp(18px,2.6vh,26px)}@media (prefers-reduced-motion:reduce){.pmd *{animation-duration:9s!important}}
 </style></head><body class="host">
 <script>window.PICK=1;</script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
@@ -2080,6 +2107,10 @@ var LDB=(function(){
    以前的錯：平板停在一個任務的網頁，老師接著開另一種任務 ➜ 一直停在「等老師開始」；〔複製網址〕給的是三年級／四年級複習頁。 */
 function LVPAGE(set,room,pk){var g4=String(room||'').charAt(1)==='4',m={vs:'vs/index.html',c25:'phonics/games.html',go:'phonics/go.html',pm:'phonics/map.html',h4:'phonics/map4.html',l34:(g4?'g4l34':'g3l34')+'/index.html',se:(g4?'g4sent':'g3sent')+'/index.html',l3b:'g3l3/b'+(+pk||1)+'/index.html',r2s:'review2/secret.html',spl:'spell/index.html',snd:'snd/index.html'};
   if(Object.prototype.hasOwnProperty.call(m,set))return m[set];if(set==='g25'||set==='az'||/^f2[a-er]$/.test(set||''))return 'g3mid/index.html';return (g4?'midterm':'g3mid')+'/index.html'}
+/* 金色的鎖頭（o ＝ 打開的）：大螢幕右上角的〔上鎖〕〔開鎖〕、平板鎖住的畫面都用這一個 */
+function LVLOCK(o){return '<svg class="lvk'+(o?' o':'')+'" viewBox="0 -4 120 136" aria-hidden="true"><defs><linearGradient id="lvkA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".42" stop-color="#FFD24A"/><stop offset="1" stop-color="#E39A00"/></linearGradient><linearGradient id="lvkB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FA0C8"/><stop offset=".45" stop-color="#F4F7FF"/><stop offset="1" stop-color="#7C8CB4"/></linearGradient></defs>'+
+  '<g class="sh" fill="none" stroke-linecap="round"'+(o?' transform="rotate(-32 32 68)"':'')+'><path d="M32 72V42a28 28 0 0 1 56 0v'+(o?8:30)+'" stroke="#3B4668" stroke-width="18"/><path d="M32 72V42a28 28 0 0 1 56 0v'+(o?8:30)+'" stroke="url(#lvkB)" stroke-width="12"/></g>'+
+  '<rect x="12" y="58" width="96" height="70" rx="17" fill="url(#lvkA)" stroke="#7A4B00" stroke-width="4"/><rect x="21" y="65" width="78" height="18" rx="9" fill="#fff" opacity=".42"/><circle cx="60" cy="88" r="10.5" fill="#5A3600"/><path d="M60 90l8 24H52z" fill="#5A3600"/></svg>'}
 
 /* live/_common.js — ⚡ 現場任務：老師大螢幕（host.html）和學生平板（index.html）共用的東西。只寫 ES5。
    2026-10-18 第十一次（老師試用以後，需求檔 sentences/2026-10-16_C_需求與問題.md 第四節最下面「第十一次」）：
@@ -3457,7 +3488,7 @@ function caCer(key,title,onEnd){caLoad(key,function(M){var R=caRank(M),K=typeof 
   var st=$('#cacs');if(!R.length){st.className='cx';st.innerHTML='<div class="crnone">還沒有 班級 的 平均（每 一班 做完 一次 這 個 任務 就 會 有）</div>';return}
   var one=R.filter(function(x){return x.rk===1}),k=CLSX.pick();
   CLSX.play(st,k,{ribbon:'🏫 班級 頒獎 典禮',sub:esc(title)+(K>1?'　全班平均（滿分 '+K*100+' 分）':'　全班 平均（百分制）'),cls:'👑 '+one.map(function(x){return '<span style="color:'+clsCol(x.c)+'">'+esc(x.c)+' 班</span>'}).join('、'),
-    say:'🌟 全班 一起 用心，一起 進步！',rank:R.map(function(x){return {rk:x.rk,cls:esc(x.c)+' 班',col:clsCol(x.c),vt:'平均 '+Math.round(x.a*K*10)/10+' 分'}})},{snd:1});
+    say:'🌟 全班 一起 用心，一起 進步！',rank:R.map(function(x){return {rk:x.rk,cls:esc(x.c)+' 班',col:clsCol(x.c),vt:'平均 '+Math.round(x.a*K*10)/10+' 分'}})},{snd:1});if(key!=='lv')setTimeout(function(){if($('#cacs')===st&&o.classList.contains('on'))LKB.last()},CLSX.TT[3]+3000);   /* 最後一個典禮演完 ➜ 15 秒以後平板自動開鎖（live/_lkb.js）*/
   /* 疊 上去 的 3D：每 一班 的 班旗 從 遠方 翻轉 飛 進來（愈 前面 名次 愈 高、愈 亮），每 一次 角度、顏色 都 不一樣 */
   var fl=document.createElement('div');fl.className='ca3d';var rot=Math.round(Math.random()*40-20);fl.style.setProperty('--ry',rot+'deg');
   fl.innerHTML=R.slice(0,5).map(function(x,i){return '<span class="caf" style="--cc:'+clsCol(x.c)+';--i:'+i+';--h:'+(100-i*14)+'%"><b>'+esc(x.c)+'</b></span>'}).join('');st.appendChild(fl)})}
@@ -3752,7 +3783,7 @@ function give(){var b=$('#give'),m=$('#gm');if(H.done){m.textContent='✅ 已經
   post({a:'rpgb',pw:H.pw,room:H.code,t0:H.start,list:bonusList()}).then(function(j){if(j&&j.ok){H.done=true;hstep(5);b.textContent='✅ 獎勵 發好了';m.textContent='✅ 發好了（'+j.n+' 人）：〔戰神之路〕拿到 獎勵、老師看板 練習次數 ＋1';putM({given:1})}else{b.disabled=false;m.textContent='❌ 沒有 發成（'+((j&&j.err)||'')+'）'}},
     function(){b.disabled=false;m.textContent='📶 連不到 成績系統'})}
 /* 結束 這一場：清掉 遊戲（留著 p：學生 還 登入 著，下一場 直接 進來）*/
-function closeGame(){LV.stopSay();stopAll();if(H.code)LDB.must('PATCH',R(),{m:null,v:Date.now(),a:null,rw:null,xt:null,ch:null},6).then(function(){location.reload()});else location.reload()}
+function closeGame(){LV.stopSay();stopAll();var fr=LKB.st().lk?LKB.free():0;if(H.code)LDB.must('PATCH',R(),{m:null,v:Date.now(),a:null,rw:null,xt:null,ch:null},6).then(function(){return fr}).then(function(){location.reload()});else location.reload()}
 /* 2026-11-01 第三十八次 第 9 點：老師 一鍵 複製 學生 作答 任務 的 網址（期中複習 進行 中 ＝ 直接 到 那個 任務：g3mid／midterm ?live=0班；其他 ＝ 現場任務 頁）*/
 function taskURL(){try{if(typeof CRS!=='undefined'&&CRS.cfg&&H.code)return new URL('../'+LVPAGE(CRS.cfg.set,H.code,CRS.cfg.pk)+'?live='+H.code,location.href).href}catch(e){}return stuURL()}
 function copyURL(b){var u=taskURL(),t0=b.textContent,ok=function(){b.textContent='✅ 複製 好了';setTimeout(function(){b.textContent=t0},2000)};
@@ -3921,7 +3952,7 @@ function crStart(){var m=$('#crmsg');if(!crGr()){m.textContent='請 先 選 班'
   var cfg={on:1,t:Date.now(),set:CRS.set,gs:gs,m:CRS.m,q:CRS.m==='sync'?0:-1,deck:deck};if(crX()){cfg.d=crMin()*60000;cfg.left=cfg.d;cfg.fin=0}if(CRS.set==='az')cfg.as=CRS.as||25;if(CRS.set==='pm')cfg.pk=CRS.pk||'srA';if(CRS.set==='go')cfg.pk=goPk();if(CRS.set==='h4')cfg.pk=h4Pk();if(CRS.set==='r2s')cfg.pk=CRS.r2k||'1';if(CRS.set==='l3b'){cfg.pk=CRS.l3k||'1';cfg.sp=CRS.l3s==='b'?'b':'a'}if(CRS.set==='se')cfg.sp=CRS.seS==='b'?'b':'a';if(pk5On())cfg.pk5=1;if(CRS.set==='spl'){cfg.pk=CRS.spk||'1';cfg.sm=CRS.spm||'ty'}if(CRS.set==='vs'){cfg.vm='e';cfg.qs=CRS.vqs||15;cfg.vn=vsVn();cfg.tp=CRS.vtp||'';cfg.tg=vsTg();cfg.pm=vsPm();if(CRS.vduo)cfg.duo=CRS.vduo}if(CRS.set==='snd'){cfg.pk=CRS.sndk||'a';cfg.two=CRS.snd2?1:0;cfg.sm=CRS.snds==='b'&&!CRS.snd2?'b':'a';cfg.ph=1}H.code=LV.room(H.cls);m.textContent='⏳ 開始 中…';
   if(f2C({set:CRS.set,tp:CRS.vtp})&&!CRS.k2ok){m.textContent='🔑 準備 期末〔新版〕的 鑰匙…';f2HostKey(function(k){if(!k){m.textContent='❌ 沒有 通關密語（或 打錯），請 再 按 一次〔▶ 開始〕';return}LDB.must('PUT','rooms/'+H.code+'/k2',{k:k,t:Date.now()},6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}CRS.k2ok=1;crStart();CRS.k2ok=0})});return}
   if(crX()&&!crLW()&&CRS.set!=='snd'&&CRS.set!=='c25'&&CRS.set!=='l34'&&CRS.set!=='se'&&CRS.set!=='l3b'&&CRS.set!=='pm'&&CRS.set!=='go'&&CRS.set!=='h4'&&CRS.set!=='r2s'&&CRS.set!=='vs'&&CRS.set!=='f2r'&&crMin()<=10&&!CRS.qgDone){m.textContent='⏳ 找 這一班 最常 錯 的 3 關…';crQG(function(qg){CRS.qgDone=1;CRS.k2ok=1;crStart();CRS.qgDone=0;CRS.k2ok=0},1);return}if(crX()&&!crLW()&&CRS.set!=='snd'&&CRS.set!=='c25'&&CRS.set!=='l34'&&CRS.set!=='se'&&CRS.set!=='l3b'&&CRS.set!=='pm'&&CRS.set!=='go'&&CRS.set!=='h4'&&CRS.set!=='vs'&&CRS.set!=='f2r'&&crMin()<=10){cfg.qk=1;cfg.qg=CRS.qg||[]}   /* 第三十八次 C44 ④ B：5／8／10 分鐘 ＝ ⚡ 快速 模式 */
-  LDB.must('PUT','rooms/'+H.code+'/cr',cfg,6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}if(cfg.set==='h4')h4Did(cfg.pk);CRS.cfg=cfg;CRS.ended=0;CRS.rv=false;CRS.ans={};CRS.crp={};CRS.lbp={};CRS.t0=Date.now();crOld(cfg);crHFetch(H.code);crPrevB();crRun();scr('hcrr');crPoll();if(cfg.d)crTick()})}
+  LDB.must('PUT','rooms/'+H.code+'/cr',cfg,6).then(function(ok){if(!ok){m.textContent='📶 連不到 Firebase，請 再 按 一次';return}if(cfg.set==='h4')h4Did(cfg.pk);CRS.cfg=cfg;CRS.ended=0;CRS.rv=false;CRS.ans={};CRS.crp={};CRS.lbp={};CRS.t0=Date.now();LKB.start();crOld(cfg);crHFetch(H.code);crPrevB();crRun();scr('hcrr');crPoll();if(cfg.d)crTick()})}
 /* 2027-01-01：開始的時候先記下「雲端已經有哪些作答」➜ 錯題分析只算這一場新來的。以前只看時間（往前多算 1 分鐘）：老師很快再開一場，會把上一場的錯題也算進來 */
 function crOld(cfg){CRS.old=null;if(!LDB.get)return;LDB.get('rooms/'+H.code+'/crw').then(function(v){if(CRS.cfg!==cfg)return;var o={};Object.keys(v||{}).forEach(function(id){Object.keys(v[id]||{}).forEach(function(u){o[id+'/'+u]=1})});CRS.old={t:cfg.t,o:o}},function(){})}
 function crPoll(){if(CRS.stop)CRS.stop();var room=H.code,cfg=CRS.cfg;if(!cfg)return;
@@ -3956,7 +3987,7 @@ function crTbl(cfg){var R=[];
   if(R.length<3)return '';R.sort(function(a,b){return a.id<b.id?-1:1});
   return '<div class="crtw crendp"><button id="crtb" class="ghost">📋 看 全班 成績表（老師 看）</button><div id="crtt" hidden><table class="crtt"><tr><th>號碼</th><th>姓名</th><th>'+(say5(cfg)?'總分（滿分 '+sayMx(cfg)+'）':'正確率')+'</th><th>'+(say5(cfg)?'說對幾句':'答對／題數')+'</th></tr>'+R.map(function(x){return '<tr><td>'+(+x.id.slice(3))+'</td><td>'+esc(nmOf(x.id)||'')+'</td><td class="'+(x.s>=81?'p2':x.s>=60?'p1':'p0')+'">'+(say5(cfg)?x.sc+' 分':x.s+'%')+'</td><td>'+x.ok+'／'+x.n+'</td></tr>'}).join('')+'</table></div></div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#crtb');if(!b)return;var t=$('#crtt');t.hidden=!t.hidden;b.textContent=t.hidden?'📋 看 全班 成績表（老師 看）':'📋 收起來'});
-function crEnd(){var cfg=CRS.cfg;if(!cfg)return;CRS.ended=1;if(f2C(cfg))LDB.del('rooms/'+H.code+'/k2');LDB.must('PATCH','rooms/'+H.code+'/cr',{on:0},6);if(CRS.stop)CRS.stop();CRS.stop=null;
+function crEnd(){var cfg=CRS.cfg;if(!cfg)return;CRS.ended=1;if(f2C(cfg))LDB.del('rooms/'+H.code+'/k2');LKB.end(cfg);   /* 寫 on:0；平板打開還是繼續鎖著看結果 ＝ live/_lkb.js */if(CRS.stop)CRS.stop();CRS.stop=null;
   if(cfg.set==='snd'){sndEnd();crLk(cfg.t);CRS.cfg=null;return}
   /* 結果：同步 ＝ 每一種 遊戲 的 正確率；自己 答 ＝ 每一個 座號 */
   var h='<div class="sett crendp"><h1>🏁 '+esc(crName())+' 結束 了</h1></div>';
@@ -3985,10 +4016,10 @@ document.addEventListener('click',function(e){var t=e.target,c=function(s){retur
    ① 限時（crTick：每 0.5 秒 算 還剩 多久，每 5 秒 寫 一次 rooms/0班/cr/left 給 平板 倒數）② 作答 中 ＝ 即時 排行榜（crLB：前 10 名 一列 一列，名次 換 了 ＝ 滑 上去／下去、▲ 往上 幾名、👑 新 的 第 1 名）
    ③ 時間 到（crUp）＝ 寫 fin:1 ➜ 平板 答了 幾題 就 送 幾題 ➜ 等 6 秒 收 最後 的 分數 ➜ crShowX：🏆 前 10 名（最 後面 的 名次 在 最下面，一個一個 往上 翻開）➜ ⚔ 前 5 名 決戰 ➜ 🥉🥈🥇 ➜ 頒獎台（榮譽榜 那一套 GLORY，每一次 不同 風格，沒有 聲音）
    兩人 一台：crp/5碼 的 p ＝ 另一個 人 ➜ 最上面 一條、排行榜 都 寫「12 👥 15」 */
-function crLeft(){var c=CRS.cfg;return c&&c.d?Math.max(0,c.d-(Date.now()-CRS.t0)):0}
+function crLeft(){var c=CRS.cfg;return c&&c.d?Math.max(0,c.d-((CRS.hold||Date.now())-CRS.t0)):0}   /* hold ＝ 老師上鎖的那一刻：時間停住 */
 function crMM(ms){var x=Math.ceil(ms/1000);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
 function crTick(){clearInterval(CRS.tk);var last=0;CRS.tk=setInterval(function(){var c=CRS.cfg;if(!c||!c.d||c.fin){clearInterval(CRS.tk);return}var l=crLeft(),k=$('#crclk');
-  if(k){k.textContent='⏱ '+crMM(l);k.classList.toggle('lo',l<60000)}
+  if(k){k.textContent=(CRS.hold?'⏸ ':'⏱ ')+crMM(l);k.classList.toggle('lo',l<60000)}
   if(Date.now()-last>5000){last=Date.now();LDB.must('PATCH','rooms/'+H.code+'/cr',{left:l},3)}if(c.set==='snd')sndTick();if(l<=0)crUp()},500)}
 /* 2026-12-08 第八十三次（老師：第 2 次 以後 10 題；最後 呈現「第（N）次 任務 的 全班 前 10 名＋進步 前 5 名」）：
    平板 送 r ＝ 現在 第 幾 次、rh ＝ 前面 每 一次 做完 的 {s,ok,n}。crRows(第幾次)：預設 ＝ 大螢幕 上面 選 的〔第 N 次〕（CRS.lbr，沒 選 ＝ 第 1 次）；
@@ -4048,7 +4079,7 @@ function crCls(L){var e=$('#crcls'),c=CRS.cfg;if(!e||!c)return;L=L||crRows();var
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#crsimp')){CRS.simp=!CRS.simp;try{localStorage.setItem('cr_simp',CRS.simp?'1':'0')}catch(x){}var h=$('#hcrr');if(h)h.classList.toggle('simp',CRS.simp);t.closest('#crsimp').textContent=CRS.simp?'🎨 完整版':'🧹 簡潔版'}
   if(t.closest('#vsca')){var c=CRS.cfg||CRS.lastX;caCer(crTK(c),crTN(c),function(){var g=$('#vsgrow');if(g){try{GROW.stop(g)}catch(x){}g.remove()}crEnd()})}});
 try{CRS.simp=localStorage.getItem('cr_simp')==='1'}catch(e){}
-function crUp(){var c=CRS.cfg;if(!c||c.fin)return;c.fin=1;clearInterval(CRS.tk);crLk(c.t);if(f2C(c))LDB.del('rooms/'+H.code+'/k2');/* 第一百四十三次：時間 到 ＝ 平板 都 鎖 了，期末〔新版〕鑰匙 也 收回 */LDB.must('PATCH','rooms/'+H.code+'/cr',{fin:1,left:0},6);if(c.set==='vs'){crFb(c);return}
+function crUp(){var c=CRS.cfg;if(!c||c.fin)return;c.fin=1;clearInterval(CRS.tk);crLk(c.t);if(f2C(c))LDB.del('rooms/'+H.code+'/k2');/* 第一百四十三次：時間 到 ＝ 平板 都 鎖 了，期末〔新版〕鑰匙 也 收回 */LKB.up(c);if(c.set==='vs'){crFb(c);return}
   var o=$('#hcrr .in'),n=6;o.innerHTML='<div class="crup0"><div class="cru1">⏰</div><div class="cru2">時間 到！</div><div class="cru3">📝 收 成績 中… <b id="crun">'+n+'</b></div></div>';
   var tm=setInterval(function(){n--;var e=$('#crun');if(e)e.textContent=n;if(n<=0){clearInterval(tm);if(c.set==='snd')sndDone();else if(typeof waGate==='function')waGate(crShowX);else crShowX()}},1000)}
 /* 💬 問卷 15 秒（老師 2026-12-31 訊息 175）：時間到 ➜ 全班平板同時出現問卷（先演 8.6 秒動畫：星星越多 ＝ 分數越高 ➜ 怎麼填；大螢幕同時演一樣的階梯）➜ 15 秒到、全班都寫完、或老師按〔⏹ 停止問卷〕➜ 寫 cr.fbx ➜ 全班同時上鎖 ➜ 自動進入錯題分析。
@@ -4058,8 +4089,8 @@ function crFb(c){var room=H.code,P='rooms/'+room+'/',a=Date.now(),e=a+(window.__
   var F=o.querySelector('.crfbr .f'),B=o.querySelector('.crfbr b'),S=o.querySelectorAll('.crfbs p'),N=o.querySelector('.crfbn');
   function send(){LDB.must('PATCH','rooms/'+room+'/cr',{fb:{e:Math.round(e+of),s:15}},6)}
   LDB.set(P+'ts/h',{'.sv':'timestamp'}).then(function(){var b=Date.now();return LDB.get(P+'ts/h').then(function(n){if(typeof n==='number'&&n>1e12)of=n-(a+b)/2})}).then(send,send);
-  function stop(){if(over)return;over=1;clearInterval(iv);LDB.must('PATCH','rooms/'+room+'/cr',{fbx:1},6);if(CRS.cfg!==c||H.scr!=='hcrr')return;var x=o.querySelector('.crfb');if(x){x.className='crfb lk';x.innerHTML='<h1>🔒 全班上鎖</h1><p class="crfbe">👀 請看大螢幕</p><div class="crlk crlkb"></div>'}crLk(c.t);setTimeout(function(){if(CRS.cfg!==c||H.scr!=='hcrr')return;if(typeof waGate==='function')waGate(crShowX);else crShowX()},2200)}
-  o.querySelector('#crfbx').onclick=stop;FBSTAIR.play(o,2900,function(t,f){setTimeout(f,t+120)});
+  function stop(){if(over)return;over=1;CRS.fbStop=null;clearInterval(iv);LDB.must('PATCH','rooms/'+room+'/cr',{fbx:1},6);if(CRS.cfg!==c||H.scr!=='hcrr')return;var x=o.querySelector('.crfb');if(x){x.className='crfb lk';x.innerHTML='<h1>🔒 全班上鎖</h1><p class="crfbe">👀 請看大螢幕</p><div class="crlk crlkb"></div>'}crLk(c.t);setTimeout(function(){if(CRS.cfg!==c||H.scr!=='hcrr')return;if(typeof waGate==='function')waGate(crShowX);else crShowX()},2200)}
+  o.querySelector('#crfbx').onclick=stop;CRS.fbStop=stop;FBSTAIR.play(o,2900,function(t,f){setTimeout(f,t+120)});
   iv=setInterval(function(){if(CRS.cfg!==c||H.scr!=='hcrr'){stop();return}var l=e-Date.now(),i=l>15000?l>18600?0:l>17200?1:2:l>0?3:4,sx=l<=20000&&o.querySelector('.crfb.st');if(sx)sx.classList.remove('st');B.textContent=Math.max(0,Math.min(15,Math.ceil(l/1000)));F.style.strokeDashoffset=276.5*(1-Math.max(0,Math.min(1,l/15000)));[].forEach.call(S,function(p,j){p.classList.toggle('on',i===3||j===i)});
     if(l<=0){stop();return}if(++k%5===0)LDB.get(P+'fbd').then(function(v){if(over)return;v=v||{};dn=Object.keys(v).filter(function(x){return v[x]===c.t}).length;want=Object.keys(CRS.crp||{}).filter(function(x){var p=CRS.crp[x];return p&&p.t===c.t}).length;N.innerHTML=dn?'✔ 寫完了 <b>'+dn+'</b> 台平板':'';if(l<15000&&dn&&want&&crFbT(v,c)){N.innerHTML='✔ 全班都寫完了';stop()}},function(){})},200)}
 /* 有作答的平板是不是都寫完了：兩個人一台的時候，兩個號碼共用一台（fbd 只記一個），所以用「上鎖名單 lk」的台數比 */
@@ -4067,7 +4098,7 @@ function crFbT(v,c){var L=CRS.lkv||{},ids=Object.keys(L).filter(function(x){retu
 function crShowX(){var c=CRS.cfg||CRS.lastX;if(!c)return;CRS.lastX=c;crHSave(c);if(CRS.casv!==c.t){CRS.casv=c.t;var A=crRows().filter(function(x){return x.n>0&&!x.few}).map(function(x){return x.s});if(A.length)caSave(crTK(c),A.reduce(function(x,y){return x+y},0)/A.length,A.length,c.t)}if(CRS.stop){CRS.stop();CRS.stop=null}var L=crRows().filter(function(x){return x.n>0&&!x.few}),st=$('#crgl');
   if(!st){st=document.createElement('div');st.id='crgl';st.innerHTML='<div id="crgls"></div><div class="crglb"><span class="crlk"></span><span id="awb2"></span><button id="crxs" class="ghost">⏭ 直接 看 頒獎台</button><button id="crxa" class="ghost">🔁 再 看 一次</button><button id="crxe" class="big go">⏹ 結束<i class="awsm">（學生 回 現場任務）</i></button></div>';document.body.appendChild(st)}
   st.classList.add('on');var S=$('#crgls');$('#awb2').innerHTML=AWD.bar();$('#crxs').style.display='';
-  if(!L.length){AWD.stop(S);S.className='';S.innerHTML='<div class="crnone">'+(say5(c)?'這一場還沒有人說完 5 題':'這一場 還沒有 人 答題')+'</div>';return}
+  if(!L.length){AWD.stop(S);S.className='';S.innerHTML='<div class="crnone">'+(say5(c)?'這一場還沒有人說完 5 題':'這一場 還沒有 人 答題')+'</div>';LKB.free();return}
   /* 2026-11-03 第四十二次 第 4 點（老師）：新 頒獎 典禮 AWD：開場 ➜ 第 10～6 名 ➜ 第 5、4 名 ➜ 第 3、2 名 升 上 頒獎台 ➜ 心跳 懸疑 3 2 1 ➜ 第 1 名 ➜ 全部 站 上 頒獎台；
      3D 舞台、每一次 不同 主題＋配樂；班級 號碼＋中文 全名；下面〔🦸 戰士〕〔🐾 寵物〕〔⚔ 武器〕〔🎵 配樂〕開／關 */
   var rows=L.filter(function(x){return x.rk>=1&&x.rk<=crTop(c.set)}).map(function(x){return awRow(x.id,x.rk,crSc(x)+' 分',say5(c)?'🎤 口說 5 題，說對 '+x.ok+' 句':'答 '+x.n+' 題 · ✅ 答對 '+x.ok+(crLW(c.set)||c.set==='vs'?' · ⚡ '+x.gp:''))});
@@ -4095,7 +4126,7 @@ function crQG2(fin,d){var F=/^f2[a-e]$/.test(CRS.set)?CRS.f2sec:null;CRS.f2sec=n
       try{qs=typeof r[iQ]==='string'?JSON.parse(r[iQ]||'[]'):(r[iQ]||[])}catch(e){qs=[]}qs.forEach(function(q){var id=xo[+q[5]];if(!id)return;N[id]=(N[id]||0)+1;if(!q[0])W[id]=(W[id]||0)+1})});
     fin(Object.keys(N).filter(function(id){return N[id]>=3}).sort(function(a,b){return W[b]/N[b]-W[a]/N[a]||(W[b]||0)-(W[a]||0)}).slice(0,3))},function(){fin([])})}
 /* 作答 中：〔5／8／10 分鐘〕＝ 從 現在 起 */
-function crSetLeft(mn){var c=CRS.cfg;if(!c||!c.d||c.fin)return;c.d=Date.now()-CRS.t0+mn*60000;c.qk=1;LDB.must('PATCH','rooms/'+H.code+'/cr',{d:c.d,left:mn*60000,qk:1},6);var k=$('#crclk');if(k)k.textContent='⏱ '+crMM(crLeft());
+function crSetLeft(mn){var c=CRS.cfg;if(!c||!c.d||c.fin)return;c.d=(CRS.hold||Date.now())-CRS.t0+mn*60000;c.qk=1;LDB.must('PATCH','rooms/'+H.code+'/cr',{d:c.d,left:mn*60000,qk:1},6);var k=$('#crclk');if(k)k.textContent='⏱ '+crMM(crLeft());
   var b=$('#crlead');if(b){b.innerHTML='⏱ 從 現在 起 還 剩 '+mn+' 分鐘（⚡ 快速：不 再 演 動畫）';b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-crleft]');if(b)crSetLeft(+b.getAttribute('data-crleft'))});
 
@@ -4104,7 +4135,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function crPrevB(){var w=$('#hcrr');if(w&&!w.querySelector('.crprev'))w.insertAdjacentHTML('afterbegin','<button class="crprev crtr">⬅ 回 上一頁</button><button class="crprev crbr">⬅ 回 上一頁</button>')}
 function crPrev(){var c=CRS.cfg,run=c&&c.on&&!c.fin&&!CRS.ended;
   if(run&&!(window.__CRPREVOK||confirm('這一場 還 在 進行。\n回 上一頁 ＝ 先 結束 這一場（已經 答 的 題目 都 會 記 成績）。\n確定 嗎？')))return;
-  clearInterval(CRS.tk);if(CRS.stop)CRS.stop();CRS.stop=null;if(run)LDB.must('PATCH','rooms/'+H.code+'/cr',{on:0},6);if(H.code)LDB.del('rooms/'+H.code+'/k2');
+  clearInterval(CRS.tk);if(CRS.stop)CRS.stop();CRS.stop=null;if(run||LKB.st().end)LKB.free();if(H.code)LDB.del('rooms/'+H.code+'/k2');
   var A=document.querySelector('.awd');if(A&&window.AWD)AWD.stop(A);CRS.cfg=null;crDraw();scr('hcr')}
 
 /* ══ 2026-11-14 第五十四次：⚔️ 左右 對戰（兩人 一台 iPad 左右 分割；平板 vs/index.html；規格 vs/CLAUDE.md）══
@@ -4222,7 +4253,7 @@ function vsAfterAwd(){clearTimeout(CRS.vsT);CRS.vsT=setTimeout(function(){var g=
 function vsGrow(){var c=CRS.cfg||CRS.lastX;if(!c)return;try{AWD.stop($('#crgls'))}catch(e){}var L=crRows();
   var T=vsTop(L),rows=T.map(function(t,i){var x=t.x;return {rk:i+1,nm:nmI(x.id),hero:heroI(x.id,'grhi'),pr:t.p,ds:say5(c)?'＋'+t.p:vsD(x.s,x.b0),dg:!say5(c)&&x.b1!=null&&crGP(c.set)?vsD(x.gp,x.b1):''}});
   var g=$('#vsgrow');if(!g){g=document.createElement('div');g.id='vsgrow';document.body.appendChild(g)}
-  GROW.play(g,{kick:esc(H.cls)+' 班',sub:'同一個主題，跟自己最近 3 次的平均比｜'+esc(crTN(c)),rows:rows,keep:L.filter(vsKeep).map(function(x){return nmI(x.id)})},{done:function(){if(!$('#vsgx'))g.insertAdjacentHTML('beforeend','<div class="grbar" id="vsgx"><button id="vsgr" class="ghost">🔁 再 看 一次</button>'+(caIn(H.cls)?'<button id="vsca" class="big go">🏫 下一個：班級 頒獎 典禮 ➜</button>':'')+'<button id="vsge" class="ghost">⏹ 結束（學生 回 現場任務）</button></div>')}});
+  GROW.play(g,{kick:esc(H.cls)+' 班',sub:'同一個主題，跟自己最近 3 次的平均比｜'+esc(crTN(c)),rows:rows,keep:L.filter(vsKeep).map(function(x){return nmI(x.id)})},{done:function(){if(!$('#vsgx'))g.insertAdjacentHTML('beforeend','<div class="grbar" id="vsgx"><button id="vsgr" class="ghost">🔁 再 看 一次</button>'+(caIn(H.cls)?'<button id="vsca" class="big go">🏫 下一個：班級 頒獎 典禮 ➜</button>':'')+'<button id="vsge" class="ghost">⏹ 結束（學生 回 現場任務）</button></div>');if(!caIn(H.cls))LKB.last()}});
   g.insertAdjacentHTML('beforeend','<div class="grbar0"><button id="vsgs" class="ghost">⏭ 直接 看 最後</button></div>')}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#vsgo')||t.closest('#vsgr')){vsGrow();return}
   if(t.closest('#vsgs')){window.__GROWFAST=1;vsGrow();setTimeout(function(){window.__GROWFAST=0},3000);return}
@@ -4571,7 +4602,7 @@ function waGateEnd() { var d = WAG.done; clearTimeout(WAG.T); WAG = { on: 0 }; w
 /* ① 本班 總平均 🆚 別班 */
 function waAvgPage() { var c = waCfg(), K = typeof crK === 'function' ? crK() : 1, g = String(H.cls).charAt(0), A = (typeof crRows === 'function' ? crRows() : []).filter(function (x) { return x.n > 0 && !x.few; }).map(function (x) { return x.s; });
   var me = A.length ? Math.round(A.reduce(function (x, y) { return x + y; }, 0) / A.length * 10) / 10 : null;
-  waShell('<div class="wa98m">⏳ 讀取 各 班 的 平均…</div>'); waTtl('🏫 班級 平均'); var rr0 = document.getElementById('wa98r'); if (rr0) rr0.style.display = 'none'; document.getElementById('wa98t').innerHTML = '<span class="wagst">① 🏫 班級 平均 ➜ ② 🔍 錯題 分析 ➜ ③ 🏆 頒獎 典禮</span><span class="crlk"></span>'; waHd1();
+  waShell('<div class="wa98m">⏳ 讀取 各 班 的 平均…</div>'); waTtl('🏫 班級 平均'); var rr0 = document.getElementById('wa98r'); if (rr0) rr0.style.display = 'none'; var hs0 = document.querySelector('#wa98 .hsay'); if (hs0) hs0.style.display = 'none';   /* 這一頁不唸答案；位置讓給「🔒 幾台鎖好了」*/ document.getElementById('wa98t').innerHTML = '<span class="wagst">① 🏫 班級 平均 ➜ ② 🔍 錯題 分析 ➜ ③ 🏆 頒獎 典禮</span><span class="crlk"></span>'; waHd1();
   var draw = function (M) { if (!WAG.on) return; var prev = M[H.cls] ? +M[H.cls].a : null, L = caIn(H.cls) ? (CLS[g] || []).filter(caIn) : [];
     var rows = L.map(function (k) { var v = String(k) === String(H.cls) ? me : (M[k] ? +M[k].a : null);
       return '<div class="wagr' + (String(k) === String(H.cls) ? ' me' : '') + (v == null ? ' no' : '') + '" style="--cc:' + clsCol(k) + '"><b>' + LV.esc(k) + ' 班</b><span class="wagbt"><i data-w="' + (v == null ? 0 : Math.max(2, Math.min(100, v))) + '"></i></span><strong>' + (v == null ? '還沒玩過' : Math.round(v * K * 10) / 10 + ' 分') + '</strong></div>'; }).join('');
@@ -4688,6 +4719,66 @@ document.addEventListener('click', function (e) { var t = e.target; if (!t.close
   if (t.closest('[data-wr3go]')) { var m = WR3.M[H.cls]; if (!m) return; waShell(''); WR3.L = m.L; WR3.rv = 1; wr3Draw(); return; }
   if (t.closest('#wr3cl')) { waClose(); return; }
   var b = t.closest('[data-wr3]'); if (b) { b.classList.remove('hid'); b.classList.add('in'); try { LV.stopSay(); } catch (x) {} wr3Say(WR3.L[+b.getAttribute('data-wr3')]); } });
+
+/* live/_lkb.js — 🔒 上鎖／🔓 開鎖：大螢幕右上角那一顆大鎖頭（2027-01-01；總清單 1-21；計畫 live/2027-01-01_上鎖開鎖_計畫.md）
+   老師原話：「點擊「上鎖」(「上鎖」必須是秒懂，大按鈕的 icon) : 全班每一位學生iPad平板 同一時間 畫面全鎖…學生必須等到老師點擊 : [開鎖]…或是等到[全班錯題分析]以及[頒獎典禮]--完全結束之後，學生iPad畫面才能自動解鎖。」
+   選了班級以後，每一頁都在同一個地方（密碼頁沒有）。寫在雲端 rooms/0班/cr（平板 ＝ live/_xlive_rt.js 的 XEND）：
+     lk ＝ {on:1, t:按的時間}：老師按〔上鎖〕➜ 平板整片蓋住、時間停住（這裡的時鐘也停）；lk 拿掉 ＝ 打開（做到一半的先 3、2、1）
+     ul ＝ 0：這一場結束了，平板一直鎖著（看錯題分析、頒獎）；ul ＝ 1：全部結束、或老師按〔開鎖〕➜ 平板自己回等待頁
+     left ＝ 還剩多久，鎖住的時候不會變少
+   rooms/0班/hb ＝ 現在的時間，每 30 秒寫一次：老師的電腦關掉 10 分鐘 ➜ 平板自己打開。
+   AI 自己決定的（老師沒說過，已經告訴老師）：最後一個頒獎典禮演完 15 秒自動開鎖；問卷的時候按〔上鎖〕＝ 停止問卷。
+   量測 node live/_verify_lkb.js */
+var LKB=(function(){
+  var B=null,room='',ready=0,lk=0,end=0,mine=0,n=0,bad=0,wr=0,cd=0,cdT=0,rsT=0,qz=0,last1=0,hT=0,lT=0,nT=0,tap=0,fake=0,pn=0;
+  function NB(x){return typeof x==='number'&&isFinite(x)}
+  function P(){return 'rooms/'+room+'/'}
+  /* 正在作答的那一場（時間到、結束以後 ＝ 沒有）*/
+  function run(){var c=CRS.cfg;return H.scr==='hcrr'&&c&&c.on&&!c.fin&&!CRS.ended?c:null}
+  function locked(){return !!(lk||end)&&!CRS.fbStop}
+  function send(p,no){var r=room;wr=Date.now();bad=0;if(window.PICK){draw();return Promise.resolve(true)}pn++;draw();return LDB.must('PATCH',P()+'cr',p,6).then(function(ok){pn--;wr=Date.now();if(!ok&&r===room){bad=1;if(no)no()}draw();return ok})}
+  /* 時鐘：鎖住就停；開鎖以後平板先演 3、2、1，這裡晚 2.5 秒才接著走 */
+  function hold(on,ms){clearTimeout(rsT);
+    if(on){if(run()&&!CRS.hold)CRS.hold=Date.now();if(H.scr==='hq'&&!H.pz&&!$('#hctl2').hidden){qz=1;$('#hpz').click()}return}
+    rsT=setTimeout(function(){if(CRS.hold){CRS.t0+=Date.now()-CRS.hold;CRS.hold=0}if(qz){qz=0;if(H.pz&&$('#hpz'))$('#hpz').click()}},ms||0)}
+  function stopCd(){clearTimeout(cdT);cd=0}
+  function lock(){var t=Date.now(),c=run(),p={lk:{on:1,t:t}};if(CRS.fbStop){CRS.fbStop();draw();return}
+    lk=t;n=fake=0;stopCd();hold(1);if(c&&c.d)p.left=Math.round(crLeft());send(p,function(){if(lk===t){lk=0;hold(0)}});count()}
+  function open(){var c=run(),p={lk:null},t=lk;if(end){free();return}if(!lk)return;lk=0;stopCd();if(c&&c.d)p.left=Math.round(crLeft()+2500);hold(0,c?2500:700);send(p,function(){if(!lk){lk=t;hold(1)}})}
+  /* 這一場的鎖整個打開 ➜ 學生回等待頁 */
+  function free(){end=lk=last1=0;stopCd();hold(0);if(CRS.cfg)CRS.cfg.rel=1;return send({on:0,ul:1,lk:null})}
+  /* 全部的頒獎典禮都演完了 ➜ 15 秒以後自動開鎖（老師按別的、再看一次 ＝ 先不開）*/
+  function last(){if(!(end||lk))return;stopCd();last1=1;cd=window.__LKFAST?3:15;(function f(){draw();cdT=setTimeout(function(){if(document.getElementById('wa98')){stopCd();draw();return}cd--;if(cd<=0){cd=0;last1=0;open();return}f()},1000)})()}
+  /* 幾台鎖好了 */
+  function count(){clearTimeout(nT);if(!locked()||!room)return;var r=room,t=lk||end;if(window.PICK){fake=Math.min(24,fake+5);n=fake;draw();nT=setTimeout(count,260);return}
+    LDB.get(P()+'lk').then(function(v){if(r!==room||t!==(lk||end))return;v=v||{};n=Object.keys(v).filter(function(k){return v[k]===t}).length;draw()},function(){}).then(function(){if(r===room)nT=setTimeout(count,1500)})}
+  function beat(){if(room&&ready&&!window.PICK)LDB.set(P()+'hb',Date.now())}
+  /* 雲端現在是不是鎖著（大螢幕重新整理、老師有兩台電腦都開著大螢幕）。昨天忘了開鎖（心跳停了 10 分鐘以上）➜ 先清掉 */
+  function look(){if(!room||pn||window.PICK)return;var r=room,w0=wr,g=ready?Promise.resolve(Date.now()):LDB.get(P()+'hb');
+    Promise.all([LDB.get(P()+'cr'),g]).then(function(a){if(r!==room||pn||w0!==wr)return;var v=a[0]||{},k=v.lk&&v.lk.on&&NB(v.lk.t)?v.lk.t:0,e=v.ul===0&&NB(v.t)&&(!v.on||(v.fin===1&&v.set!=='az'))?v.t:0;
+      if(!ready){ready=1;if((k||e)&&!(NB(a[1])&&Date.now()-a[1]<6e5)){send(e?{on:0,ul:1,lk:null}:{lk:null});beat();return}beat()}
+      if(run()&&!!k!==!!lk)hold(k?1:0,2500);lk=k;if(!(mine&&end===e)){end=e;mine=0}draw();if(locked())count()},function(){})}
+  function el(){if(B)return B;B=document.createElement('button');B.id='lkb';B.type='button';B.hidden=true;document.body.appendChild(B);
+    B.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-tap<500)return;tap=Date.now();B.blur();if(locked())open();else lock()});return B}
+  function draw(){var b=el(),on=!!(room&&H.cls&&H.scr&&H.scr!=='hpw'&&(window.PICK||LDB.on())),L=locked(),h;if(b.hidden===on)b.hidden=!on;document.body.classList.toggle('lkbon',on);if(!on)return;
+    var sm=bad?'沒連上，再按':!L?'':cd?cd+' 秒後自動':n?n+' 台鎖好了':'';h=(L?1:0)+'|'+sm;if(b.__h===h)return;var p=b.__h;b.__h=h;b.className=(L?'op':'cl')+(sm?' s2':'')+(bad?' bad':'');
+    if(!p||p.charAt(0)!==h.charAt(0))b.innerHTML='<i>'+LVLOCK(L?1:0)+'</i><span><b>'+(L?'開鎖':'上鎖')+'</b><small></small></span>';b.querySelector('small').textContent=sm;b.setAttribute('aria-label',L?'開鎖：全班的平板打開':'上鎖：全班的平板鎖住')}
+  setInterval(function(){var r=H.cls?LV.room(H.cls):'',now=Date.now();
+    if(r!==room){if(room&&(lk||end)&&!window.PICK)LDB.must('PATCH',P()+'cr',end?{on:0,ul:1,lk:null}:{lk:null},6);stopCd();clearTimeout(rsT);CRS.hold=0;room=r;ready=lk=end=n=bad=last1=0;hT=now;lT=now;if(r)look()}   /* 換班 ➜ 上一班先打開 */
+    if(room&&now-hT>30000){hT=now;beat()}
+    if(room&&now-lT>3000){lT=now;look()}
+    if(end&&mine&&H.scr!=='hcrr')free();   /* 離開這一場的畫面 ＝ 結束了 */
+    if(last1&&!cd&&!document.getElementById('wa98'))last();
+    draw()},400);
+  /* 頒獎典禮那幾頁按了別的按鈕 ➜ 自動開鎖先停 */
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#vsgrow button,#cacer button,#crgl button,#lvgrow button');if(!t||!last1)return;stopCd();if(!t.hasAttribute('data-wa98'))last1=0;draw()},true);
+  return {start:function(){clearTimeout(rsT);stopCd();CRS.hold=0;lk=end=n=last1=qz=0;wr=Date.now();draw()},
+    /* 時間到：平板鎖起來，一直到全部結束。A～Z 時間到以後還有第二次 ➜ 不鎖 */
+    up:function(c){clearTimeout(rsT);stopCd();CRS.hold=0;lk=0;if(c.set!=='az'){end=c.t;mine=1;n=0}send({fin:1,left:0,lk:null,ul:0});count()},
+    /* 老師按〔⏹ 結束〕：限時的任務 ＝ 分析、頒獎都看完了 ➜ 開鎖；沒有限時的 ＝ 現在才要看結果 ➜ 先鎖著 */
+    end:function(c){if(c.fin||c.rel){free();return}clearTimeout(rsT);stopCd();CRS.hold=0;lk=0;end=c.t;mine=1;n=0;send({on:0,ul:0,lk:null});count()},
+    free:function(){return room?free():Promise.resolve(true)},last:last,draw:draw,st:function(){return {room:room,lk:lk,end:end,n:n,cd:cd,ready:ready,bad:bad}}}
+})();
 
 /* live/_tgo.js — 2026-12-17 第一百二十四次 老師 4：每 一次 現場任務 的 學習 遊戲 結束 以後，大螢幕 左下角 出現
  *〔📊 這 個 遊戲 的 成績 ➜ 老師看板〕：開 新 分頁 teacher/index.html?go=last&cls=班&t0=開始時間

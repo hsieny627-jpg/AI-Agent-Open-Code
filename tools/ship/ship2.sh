@@ -1,6 +1,6 @@
 #!/bin/bash
 # 第 2 段：放進正式版、檢查、推 main、背景比對線上檔案。用法：FIN2P=… bash ship2.sh 網頁1 網頁2…
-S=${SP:?先設定 SP（這個對話的暫存資料夾）}; cd $S/wtm || exit 1; B=$(git rev-parse HEAD)
+S=${SP:?先設定 SP（這個對話的暫存資料夾）}; BR=$(git -C /home/user/AI-Agent-Open-Code rev-parse --abbrev-ref HEAD); cd $S/wtm || exit 1; B=$(git rev-parse HEAD)
 git -c core.quotepath=off checkout FETCH_HEAD --pathspec-from-file=../w7/plist.txt || exit 1
 node tools/link_check.js | tail -n 1 | cut -c1-200; node tools/xlive_swap.js check | tail -n 1 | cut -c1-160
 export NODE_PATH=/opt/node22/lib/node_modules; [ -n "$1" ] && node $S/w7/smoke.js $PWD "$@" 2>&1 | grep -v "fake.test\|agent-proxy" | tail -n 30 | cut -c1-200
@@ -12,4 +12,4 @@ BASE=$B node tools/fin2_guard.js > ../w7/guard.txt 2>&1; G=$?; tail -n 1 ../w7/g
 git push -q origin HEAD:main && echo "main 推好 $(git rev-parse --short HEAD)" || exit 1
 git -c core.quotepath=off diff --name-only HEAD~1 HEAD | grep -v "/_\|\.md$\|\.py$" > ../w7/list.txt; C=$(git rev-parse --short=8 HEAD)
 nohup bash ../w7/pg2.sh $C ../w7/list.txt > ../w7/pg_$C.txt 2>&1 &
-cd /home/user/AI-Agent-Open-Code && git fetch -q origin main && git merge -q --no-edit origin/main && BASE=origin/claude/vigilant-noether-22d1ke node tools/fin2_guard.js | tail -n 1 | cut -c1-120 && git push -q origin HEAD:claude/vigilant-noether-22d1ke && echo "工作分支合併好 $(git rev-parse --short HEAD)"
+cd /home/user/AI-Agent-Open-Code && git fetch -q origin main && git merge -q --no-edit origin/main && BASE=origin/$BR node tools/fin2_guard.js | tail -n 1 | cut -c1-120 && git push -q origin HEAD:$BR && echo "工作分支合併好 $(git rev-parse --short HEAD)"

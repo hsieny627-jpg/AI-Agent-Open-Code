@@ -80,7 +80,7 @@ const head = (t, extra) => `<!DOCTYPE html>
 ${CSS}${extra || ''}
 </style></head>`;
 /* 哪一個任務在哪一個網頁：只寫在 _xlive_rt.js（作答頁也帶同一份）*/
-const WHERE = /\/\*WHERE\*\/([\s\S]*?)\/\*WHERE_END\*\//.exec(R('_xlive_rt.js'))[1];
+const WHERE = /\/\*WHERE\*\/([\s\S]*?)\/\*WHERE_END\*\//.exec(R('_xlive_rt.js'))[1], LOCKJS = /\/\*LOCK\*\/([\s\S]*)$/.exec(R('_xlive_rt.js'))[1];   /* LOCKJS ＝ 上鎖、開鎖（學生等待頁）*/
 const RT = R('_db.js') + '\n' + WHERE + '\n' + R('_common.js') + '\n' + require('../score/_kw.js').JS + '\n' + require('../score/_why3.js').js;   /* 第八十九次 C 第二部分 ② */   /* 第七十二次 C2 */
 /* ── 老師大螢幕 ── */
 const CER = require('../score/_awd.js').CSS + require('../score/_grow.js').CSS + fs.readFileSync(path.join(ROOT, 'score/_clsx.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'score/_cer.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'rpg/_fx.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'score/_honor.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'score/_glory.css'), 'utf8'), CERRT = fs.readFileSync(path.join(ROOT, 'score/_cer_rt.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'rpg/_fx_rt.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'score/_glory_rt.js'), 'utf8') + require('../score/_awd.js').JS + require('../score/_grow.js').JS + fs.readFileSync(path.join(ROOT, 'score/_clsx_rt.js'), 'utf8');   /* 第五十九次：🏫 班級 頒獎 典禮 CLSX */   /* 2026-11-03 第四十二次 第 4 點：🏆 新 頒獎 典禮 AWD */   /* 2026-10-30 第三十四次 第 12-(4) 點：期中 挑戰 時間 到 ＝ 🏆 前 10 名（榮譽榜 那一套 GLORY，沒有 聲音）   /* 2026-10-20 第十四次：特效引擎＋自己畫的 金幣（大螢幕） */
@@ -95,7 +95,7 @@ const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
 /* ⚔️ 左右對戰的設定頁：一頁只問一件事（live/_vz.js；老師 2026-12-31 訊息 185、2027-01-01 訊息 188 ➜ 換上正式版）*/
 const PMD = require('../vs/_pmdemo.js'), VZJS = '<script>var VZPM=' + J(Object.fromEntries((PMD.ALL || PMD.ORD.concat(['auto'])).map(k => [k, PMD.html(k)]))) + ';\n' + R('../vs/_clip.js') + R('_vz.js') + '</script>';
-const host = head('現場任務 大螢幕', CER + R('_first.css') + R('_vz.css') + PMD.CSS) + `<body class="host">
+const host = head('現場任務 大螢幕', CER + R('_first.css') + R('_vz.css') + R('_lkb.css') + PMD.CSS) + `<body class="host">
 <script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
 <div id="net" class="net" hidden>📶 網路 不穩：重新 連線 中…（不用 按 任何 東西）</div>
 <div id="hnav" class="hnav"><a href="../index.html">🏠 總首頁</a><a class="t" href="../teacher/index.html">老師看板</a></div>
@@ -130,6 +130,7 @@ var SNAU=${J(Object.fromEntries(require('../phonics/_abc.js').A.map(x => [x.L, x
 ${R('_snd_host.js')}
 var QBF=${J(QBF)};
 ${R('_wa98.js')}
+${R('_lkb.js')}
 ${R('_tgo.js')}
 /* 2026-10-30 第三十四次：〔🏠 總首頁〕〔老師看板〕只 在 密碼、設定、等人（大廳）、全班 錯題 分析 畫面 出現；出題、排行榜、頒獎、課堂複習 進行中 收起來 */
 (function(){var nv=document.getElementById('hnav'),ok={hpw:1,hset:1,hlob:1,hana:1},f=function(){var on=[].filter.call(document.querySelectorAll('body>.scr'),function(x){return !x.hidden}).map(function(x){return x.id});var h=!on.length||on.some(function(id){return !ok[id]});if(nv.hidden!==h)nv.hidden=h};new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});f()})();
@@ -151,8 +152,9 @@ ${CL.home(0, '../', 'school')}
 <div class="scr" id="send" hidden><div class="in"><h1>🏁 任務 完成！</h1><div id="ew"></div></div></div>
 <div id="sqrc" class="sqrc" hidden><div class="qrb"></div><span>📱 掃 我<br>登入</span></div>
 <div id="res"></div><div id="gift"></div><div id="fxo"></div>
-<script>var BASE='../',MINIB=${J(QB.MINI)},MINIPM=${J(MINIPM())},MINIL3=${J(MINIL3())},MINIL3W=${J(MINIL3W())},MINIFIN=${J(MINIFIN())};
+<script>window.XENDW=1;var BASE='../',MINIB=${J(QB.MINI)},MINIPM=${J(MINIPM())},MINIL3=${J(MINIL3())},MINIL3W=${J(MINIL3W())},MINIFIN=${J(MINIFIN())};
 ${RT}
+${LOCKJS}
 ${R('_mini.js')}
 ${R('_stu_rt.js')}
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;

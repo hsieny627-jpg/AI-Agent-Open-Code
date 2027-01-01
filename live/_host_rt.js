@@ -103,7 +103,7 @@ function caCer(key,title,onEnd){caLoad(key,function(M){var R=caRank(M),K=typeof 
   var st=$('#cacs');if(!R.length){st.className='cx';st.innerHTML='<div class="crnone">還沒有 班級 的 平均（每 一班 做完 一次 這 個 任務 就 會 有）</div>';return}
   var one=R.filter(function(x){return x.rk===1}),k=CLSX.pick();
   CLSX.play(st,k,{ribbon:'🏫 班級 頒獎 典禮',sub:esc(title)+(K>1?'　全班平均（滿分 '+K*100+' 分）':'　全班 平均（百分制）'),cls:'👑 '+one.map(function(x){return '<span style="color:'+clsCol(x.c)+'">'+esc(x.c)+' 班</span>'}).join('、'),
-    say:'🌟 全班 一起 用心，一起 進步！',rank:R.map(function(x){return {rk:x.rk,cls:esc(x.c)+' 班',col:clsCol(x.c),vt:'平均 '+Math.round(x.a*K*10)/10+' 分'}})},{snd:1});
+    say:'🌟 全班 一起 用心，一起 進步！',rank:R.map(function(x){return {rk:x.rk,cls:esc(x.c)+' 班',col:clsCol(x.c),vt:'平均 '+Math.round(x.a*K*10)/10+' 分'}})},{snd:1});if(key!=='lv')setTimeout(function(){if($('#cacs')===st&&o.classList.contains('on'))LKB.last()},CLSX.TT[3]+3000);   /* 最後一個典禮演完 ➜ 15 秒以後平板自動開鎖（live/_lkb.js）*/
   /* 疊 上去 的 3D：每 一班 的 班旗 從 遠方 翻轉 飛 進來（愈 前面 名次 愈 高、愈 亮），每 一次 角度、顏色 都 不一樣 */
   var fl=document.createElement('div');fl.className='ca3d';var rot=Math.round(Math.random()*40-20);fl.style.setProperty('--ry',rot+'deg');
   fl.innerHTML=R.slice(0,5).map(function(x,i){return '<span class="caf" style="--cc:'+clsCol(x.c)+';--i:'+i+';--h:'+(100-i*14)+'%"><b>'+esc(x.c)+'</b></span>'}).join('');st.appendChild(fl)})}
@@ -398,7 +398,7 @@ function give(){var b=$('#give'),m=$('#gm');if(H.done){m.textContent='✅ 已經
   post({a:'rpgb',pw:H.pw,room:H.code,t0:H.start,list:bonusList()}).then(function(j){if(j&&j.ok){H.done=true;hstep(5);b.textContent='✅ 獎勵 發好了';m.textContent='✅ 發好了（'+j.n+' 人）：〔戰神之路〕拿到 獎勵、老師看板 練習次數 ＋1';putM({given:1})}else{b.disabled=false;m.textContent='❌ 沒有 發成（'+((j&&j.err)||'')+'）'}},
     function(){b.disabled=false;m.textContent='📶 連不到 成績系統'})}
 /* 結束 這一場：清掉 遊戲（留著 p：學生 還 登入 著，下一場 直接 進來）*/
-function closeGame(){LV.stopSay();stopAll();if(H.code)LDB.must('PATCH',R(),{m:null,v:Date.now(),a:null,rw:null,xt:null,ch:null},6).then(function(){location.reload()});else location.reload()}
+function closeGame(){LV.stopSay();stopAll();var fr=LKB.st().lk?LKB.free():0;if(H.code)LDB.must('PATCH',R(),{m:null,v:Date.now(),a:null,rw:null,xt:null,ch:null},6).then(function(){return fr}).then(function(){location.reload()});else location.reload()}
 /* 2026-11-01 第三十八次 第 9 點：老師 一鍵 複製 學生 作答 任務 的 網址（期中複習 進行 中 ＝ 直接 到 那個 任務：g3mid／midterm ?live=0班；其他 ＝ 現場任務 頁）*/
 function taskURL(){try{if(typeof CRS!=='undefined'&&CRS.cfg&&H.code)return new URL('../'+LVPAGE(CRS.cfg.set,H.code,CRS.cfg.pk)+'?live='+H.code,location.href).href}catch(e){}return stuURL()}
 function copyURL(b){var u=taskURL(),t0=b.textContent,ok=function(){b.textContent='✅ 複製 好了';setTimeout(function(){b.textContent=t0},2000)};

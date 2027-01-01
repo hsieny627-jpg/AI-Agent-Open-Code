@@ -1,0 +1,27 @@
+/* live/_lkb.css — 🔒 上鎖／🔓 開鎖：大螢幕右上角那一顆（配 live/_lkb.js）。每一頁都在同一個地方、同一個大小；原本放在右上角的按鈕往左讓（body.lkbon）。不放一直會動的東西（頒獎、分析的時候不要搶走注意力）*/
+:root{--lkh:clamp(58px,7.8vh,92px);--lkw:calc(var(--lkh)*2.72);--lkr:calc(var(--lkw) + 18px)}
+#lkb{position:fixed;top:6px;right:8px;z-index:8000;width:var(--lkw);height:var(--lkh);display:flex;align-items:center;justify-content:center;gap:calc(var(--lkh)*.13);margin:0;padding:0 calc(var(--lkh)*.1);box-sizing:border-box;border:3px solid #FFD54A;border-radius:calc(var(--lkh)*.3);background:linear-gradient(#232B78,#10143F);color:#fff;font-family:inherit;font-weight:900;line-height:1.1;cursor:pointer;box-shadow:0 4px 0 #060820,0 6px 20px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#lkb[hidden]{display:none!important}
+#lkb i{flex:none;display:block;width:calc(var(--lkh)*.66);line-height:0}#lkb svg{width:100%;height:auto;overflow:visible}
+#lkb span{display:flex;flex-direction:column;align-items:center}#lkb b{font-size:calc(var(--lkh)*.5);letter-spacing:.03em;white-space:nowrap}#lkb small{display:none;font-size:calc(var(--lkh)*.25);font-weight:800;white-space:nowrap}
+#lkb.s2 b{font-size:calc(var(--lkh)*.43)}#lkb.s2 small{display:block}#lkb.s2{gap:calc(var(--lkh)*.08)}#lkb.s2 i{width:calc(var(--lkh)*.56)}
+#lkb.op{border-color:#fff;background:linear-gradient(#27BC68,#0F7F40);box-shadow:0 4px 0 #07401F,0 0 22px rgba(70,230,140,.55)}
+#lkb.bad small{color:#FFD54A}
+#lkb:active{transform:translateY(3px)}
+/* 右上角原本的東西往左讓 */
+body.lkbon .hnav{right:var(--lkr)}
+body.lkbon .crtr{right:var(--lkr)}
+body.lkbon #vz .vzhd{padding-right:var(--lkr)}
+body.lkbon .wa98h{padding-right:calc(var(--lkr) - 10px)}
+body.lkbon #vsgrow .grsw,body.lkbon #lvgrow .grsw{right:var(--lkr)}
+/* 設定頁的小視窗：右邊讓出鎖頭的位置（✕ 才按得到）*/
+@media (orientation:landscape){body.lkbon #vz .vzov{padding-right:var(--lkr);box-sizing:border-box}body.lkbon #vz .vzbx{max-width:calc(100vw - var(--lkr) - 14px)}}
+/* 頒獎典禮開場的大標題：往下一點，長的名字也不會碰到鎖頭 */
+body.lkbon #crgl .awd.st0 .awtop,body.lkbon #hend .awd.st0 .awtop{padding:calc(var(--lkh) + 10px) 8% 0;box-sizing:border-box}
+/* 直的平板、比較窄的平板當大螢幕：鎖頭剛好放在最上面那一條裡 */
+@media (orientation:portrait){:root{--lkh:56px}#lkb{top:2px}body.lkbon #vz .vzar,body.lkbon #vz .vzst.vzdn em{display:none}body.lkbon #vz .vzst{padding:0 7px}body.lkbon #lvnav button:disabled{display:none}}
+@media (orientation:landscape) and (max-width:1060px){body.lkbon #vz .vzti b{display:none}body.lkbon #vz .vzhd{gap:6px;padding-left:8px}body.lkbon #vz .vzsts{gap:1px}body.lkbon #vz .vzst{padding:0 6px;gap:4px}body.lkbon #vsgrow .grsw,body.lkbon #lvgrow .grsw{right:8px;top:calc(var(--lkh) + 14px)}}
+/* 設定頁（比較寬的電腦）：步驟那一排在〔總首頁〕〔老師看板〕〔上鎖〕的下面，不要被蓋住 */
+@media (min-width:1100px){#hset .sett{padding-top:calc(var(--lkh) - 4px)}}
+/* 很寬的大螢幕：進行中那一頁右邊有一條空的（放 QR 的那一邊）➜〔回上一頁〕放在鎖頭下面，不要碰到時鐘 */
+@media (min-width:1641px){body.lkbon #hcrr .crtr{top:calc(var(--lkh) + 18px);right:8px}}
