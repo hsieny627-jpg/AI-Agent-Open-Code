@@ -200,7 +200,7 @@
     aim: function (i) { blank(X.qs, i >= 0 ? X.q.o[X.cs[i]].replace(/'/g, '’') : ''); },
     lay: function (v) { var b = twoLay(v), cx = v.po ? .5 : .768, dx = v.po ? .32 : .154, w = v.W * (v.po ? .28 : .146), h = v.H * (v.sm ? .44 : v.po ? .24 : .36), y = Math.max(v.H - h / 2 - 10, b + 8 + h / 2);   /* 寶箱放最下面，中間留給主角 */ return [-1, 0, 1].map(function (k) { return { x: v.W * (cx + k * dx), y: y, w: w, h: h }; }); },
     pp: function (P) { return P.map(function (p) { var h = Math.min(p.w * .86, p.h * .6); return { x: p.x, y: p.y + p.h / 2 - h / 2 - 4, w: p.w * .96, h: h }; }); },
-    fit: function (v) { fitA(v.sm ? 34 : 42, 20, 16, .345); },
+    fit: function (v) { fitA(v.sm ? 34 : 42, 20, 16, v.sm ? .345 : .29); },
     dn: function (x, y) { X.ti = at(x, y); aim(X.ti); X.ht = Date.now(); X.hp = 0; }, mv: function (x, y) { if (X.ti >= 0 && at(x, y, 24) !== X.ti) { X.ti = -1; aim(-1); KH.ring(-1, 0); X.z.hold(0); } },
     tick: function () { if (!X.dn || X.ti < 0 || X.lk) return; var k = cl((Date.now() - X.ht) / 900, 0, 1); KH.ring(X.ti, k); X.z.hold(k); if (k >= 1) { var i = X.ti; X.ti = -1; X.dn = null; pick(i); } },
     ring: function (i, k) { X.el.forEach(function (e, j) { var c = e.querySelector('.g'); if (c) c.style.strokeDashoffset = (276.5 * (1 - (j === i ? k : 0))).toFixed(1); }); },

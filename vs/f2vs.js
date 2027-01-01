@@ -105,7 +105,7 @@ var F2VS = (function () {
     function toksC(s) { var n = 0; nk(s).replace(PX || /look at/g, function (x) { return B.PH || x === 'look at' ? x.replace(/ /g, '_') : x; }).split(' ').forEach(function (w) { n += /^[a-z]+'(s|m|re)[.,?!]*$/.test(w) && !/^let's/.test(w) ? 2 : 1; }); return n; }
     var zx = {}; B.Q.forEach(function (q) { (q.ag || []).forEach(function (x) { var w = nk(x[0]).replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, ''), z = String(x[1] || '').replace(/[。？！，]/g, ''); w = w.replace(/-/g, ' ').replace(/[.?!,]/g, ''); if (w && z && !zx[w]) zx[w] = z; }); }); for (k in W) if (W[k] && W[k][0] && !zx[nk(k)]) zx[nk(k)] = W[k][0]; if (!zx.name) zx.name = '名字';
     var bag = []; sec.forEach(function (x) { for (var i = 0; i < x[1]; i++) bag.push(x[0]); });
-    return { k: 'f2' + th, nm: make.nm(g, th), bag: bag, mix: 1, zx: zx, css: CSS + (typeof window !== 'undefined' && (window.F2ARTCSS || '') + (window.F2HWCSS || '') || ''), qs: out };
+    return { k: 'f2' + th, nm: make.nm(g, th), bag: bag, mix: 1, zx: zx, cx: g4 ? null : B.CX || null, css: CSS + (typeof window !== 'undefined' && (window.F2ARTCSS || '') + (window.F2HWCSS || '') || ''), qs: out };
   }
   make.bad = [];
   make.nm = function (g, th) { if (th === 'g') return NMG; var t = TN[th] || 0; return '🏁 期末主題' + NO.charAt(t) + ' ' + RG[g][t]; };

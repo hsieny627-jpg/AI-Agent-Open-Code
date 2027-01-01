@@ -15,7 +15,7 @@ const nk = s => String(s).replace(/’/g, "'"), ck = (ok, m) => { N++; if (!ok) 
 const YN = /^(are|is|am|can|do|does)\s/i, sents = t => nk(t).split(/(?<=[.?!])\s+/).filter(Boolean);
 /* 一段對話：L ＝ [[誰, 說什麼], …]；blank ＝ 有空格（題目要學生選的那一句，不檢查）*/
 function dlg(tag, L) {
-  const said = {}; let ask = '';   /* ask ＝ 剛剛問全班的那一句（沒有叫名字）➜ 可以一個一個回答 */
+  const said = {}; let ask = '', aL = null, aW = {};   /* ask ＝ 剛剛問全班的那一句（沒有叫名字）➜ 可以一個一個回答 */
   L.forEach((l, j) => {
     const S = sents(l[1]), last = S[S.length - 1] || '', n = L[j + 1], who = (/,\s*([A-Z][a-z]+)\?$/.exec(last) || [])[1], p = L[j - 1];
     if (YN.test(last) && /\?$/.test(last) && !/_{2,}/.test(last)) {
@@ -24,6 +24,10 @@ function dlg(tag, L) {
     }
     if (/^(yes|no)[,.]/i.test(nk(l[1]))) ck(p && (/(\?|_{2,})\s*["”]?$/.test(p[1]) || ask), `${tag}：前面沒有人問，就說 Yes／No ➜ ${l.join(': ')}`);
     [[/thank you,\s*([A-Z][a-z]+)/i, 1], [/can help you,\s*([A-Z][a-z]+)/i, 0], [/good job,\s*([A-Z][a-z]+)/i, 0]].forEach(r => { const m = r[0].exec(l[1]); if (m && L.length > 1 && !(m[1] === 'Santa' && said.Santa)) ck(said[m[1]], `${tag}：${m[1]} 還沒有說過話 ➜ ${l.join(': ')}`); });
+    /* 老師 2027-01-02 訊息 201：一次問好幾個人 ➜ you ＝ 你們；只問一個人 ➜ 你 */
+    if (aL && /^(yes|no)[,.]/i.test(nk(l[1]))) { aW[l[0]] = 1; if (Object.keys(aW).length === 2) ck(!/\byou\b/i.test(nk(aL[1])) || !aL[2] || /你們/.test(aL[2]), `${tag}：問好幾個人，you 要寫「你們」 ➜ ${aL[1]}｜${aL[2]}`); }
+    if (who && l[2]) ck(!/你們/.test(l[2]), `${tag}：只問一個人，you 要寫「你」 ➜ ${l[1]}｜${l[2]}`);
+    if (YN.test(last) && /\?$/.test(last)) { aL = who ? null : l; aW = {}; }
     if (YN.test(last) && /\?$/.test(last)) ask = who ? '' : last; else if (!/^(yes|no)[,.]/i.test(nk(l[1]))) ask = '';
     said[l[0]] = 1;
   });

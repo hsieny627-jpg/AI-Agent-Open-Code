@@ -9,8 +9,8 @@ const JS = function () {
   var toks0 = toks; toks = function (s) { var T = toks0(s), o = []; for (var i = 0; i < T.length; i++) { if (/^let$/i.test(T[i]) && T[i + 1] === "'s") { o.push(T[i] + "'s"); i++; } else if (/^look$/i.test(T[i]) && T[i + 1] === 'at') { o.push(T[i] + ' at'); i++; } else o.push(T[i]); }
     var P = NB && NB.PH; if (!P) return o; var r = [];   /* 題庫 給 的 片語（living room ＝ 客廳 一欄）*/
     for (i = 0; i < o.length; i++) { for (var n = 5; n > 1; n--) { var t = o.slice(i, i + n).join(' '); if (i + n <= o.length && P[t.replace(/’/g, "'").toLowerCase()]) { r.push(t); i += n - 1; break; } } if (n === 1) r.push(o[i]); } return r; };
-  /* 同 一個 字 在 不同 句子 裡 的 中文（題庫 的 CX：「這個 字 後面 的 字」或「前面 的 字>這個 字」；Do you ＝ 嗎、a fish ＝ 一條）*/
-  window.zhAt = function (T, i) { var X = NB && NB.CX, k = function (j) { return String(T[j] || '').replace(/’/g, "'").toLowerCase(); }; if (X) { var a = k(i), c = [a + ' ' + k(i + 1) + ' ' + k(i + 2).split(' ')[0], a + ' ' + k(i + 1).split(' ')[0], k(i - 1) + '>' + a]; for (var z = 0; z < 3; z++) if (X[c[z]] != null) return X[c[z]]; } return zhOf(T[i]); };
+  /* 同 一個 字 在 不同 句子 裡 的 中文（題庫 的 CX：「這個 字 後面 的 字」或「前面 的 字>這個 字」；Do you ＝ 嗎、a fish ＝ 一條；2027-01-02 加「前兩個 前一個>這個字 後一個 後兩個」：老師問全班 Are you…? 的 you ＝ 你們）。左右對戰同一份 ＝ vs/_zh150.js cxz() */
+  window.zhAt = function (T, i) { var X = NB && NB.CX, k = function (j) { return String(T[j] || '').replace(/’/g, "'").toLowerCase(); }; if (X) { var a = k(i), c = [k(i - 2) + ' ' + k(i - 1) + '>' + a + ' ' + k(i + 1) + ' ' + k(i + 2), a + ' ' + k(i + 1) + ' ' + k(i + 2).split(' ')[0], a + ' ' + k(i + 1).split(' ')[0], k(i - 1) + '>' + a]; for (var z = 0; z < 4; z++) if (X[c[z]] != null) return X[c[z]]; } return zhOf(T[i]); };
   GL['look at'] = '看看';   /* Look at ＝ 一個 片語 一欄 */
   function n2W(s) { return String(s).split('___').map(function (p) { var T = toks(p), h = '', i = 0, lead = ''; while (/^[.,?!]$/.test(T[i] || '')) lead += T[i++];
     if (lead) h += '<span class="n2w n2p"><b>' + lead + '</b><i></i></span>';
