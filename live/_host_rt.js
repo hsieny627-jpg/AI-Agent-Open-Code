@@ -89,10 +89,13 @@ function whoBtn(sel,all){var b=$(sel);if(b)b.classList.toggle('allgo',!!all)}
 var CLC={3:['#FFD400','#FF6FB5','#3DDC84'],4:['#FFD400','#4DA3FF','#FF6FB5','#3DDC84','#FF8A1F']};
 function clsCol(c){var g=String(c).charAt(0)==='3'?3:4,i=(CLS[g]||[]).indexOf(String(c));return i<0?'#C9A0FF':CLC[g][i]}
 function caSave(key,avg,n,t){if(avg==null||!H.cls||!LDB.on())return;LDB.must('PUT','rooms/'+LV.room(H.cls)+'/ca/'+key,{a:Math.round(avg*10)/10,n:n,t:t||Date.now()},6)}
-function caLoad(key,cb){var g=String(H.cls).charAt(0),L=(CLS[g]||[]).slice(),out={},k=0;if(!L.length||!LDB.on()){cb(out);return}
+/* 2027-01-01 老師訊息 190 第 4 點：①「同一個主題」才放在一起比（以前只看同一種任務，左右對戰玩不同主題也排在一起）②「請您暫時刪除 400 班」➜ 400 班不列入排行；400 班自己上課 ＝ 只看得到自己班的平均。要放回來 ➜ 把 CAOFF 清空 */
+var CAOFF={'400':1};
+function caIn(c){return !CAOFF[String(c)]}
+function caLoad(key,cb){var g=String(H.cls).charAt(0),L=caIn(H.cls)?(CLS[g]||[]).filter(caIn):[String(H.cls)],out={},k=0;if(!L.length||!LDB.on()){cb(out);return}
   L.forEach(function(c){LDB.get('rooms/'+LV.room(c)+'/ca/'+key).then(function(v){if(v&&v.a!=null)out[c]=v},function(){}).then(function(){if(++k===L.length)cb(out)})})}
-function caRank(M){var R=Object.keys(M).map(function(c){return {c:c,a:+M[c].a,n:+M[c].n||0,t:+M[c].t||0,live:!!M[c].live}}).sort(function(a,b){return b.a-a.a});R.forEach(function(x,i){x.rk=i&&R[i-1].a===x.a?R[i-1].rk:i+1});return R}
-function caStrip(M,k){k=k||1;var R=caRank(M);if(!R.length)return '';return '<span class="cat">🏫 班級 平均</span>'+R.map(function(x){return '<span class="cab'+(x.live?' me':'')+'" style="--cc:'+clsCol(x.c)+'"><em>'+(x.rk<=3?['🥇','🥈','🥉'][x.rk-1]:x.rk)+'</em><b>'+esc(x.c)+' 班</b><span class="cabt"><i style="width:'+Math.max(2,Math.min(100,x.a))+'%"></i></span><strong>'+Math.round(x.a*k*10)/10+'</strong><small>'+(x.live?'（本班 即時）':'（'+new Date(x.t+288e5).toISOString().slice(5,10).replace('-','/')+'）')+'</small></span>'}).join('')}
+function caRank(M){var R=Object.keys(M).filter(caIn).map(function(c){return {c:c,a:+M[c].a,n:+M[c].n||0,t:+M[c].t||0,live:!!M[c].live}}).sort(function(a,b){return b.a-a.a});R.forEach(function(x,i){x.rk=i&&R[i-1].a===x.a?R[i-1].rk:i+1});return R}
+function caStrip(M,k){k=k||1;var R=caRank(M);if(!caIn(H.cls))return M[H.cls]?'<span class="cat">🏫 全班平均</span><span class="cab me" style="--cc:'+clsCol(H.cls)+'"><b>'+esc(H.cls)+' 班</b><span class="cabt"><i style="width:'+Math.max(2,Math.min(100,+M[H.cls].a))+'%"></i></span><strong>'+Math.round(M[H.cls].a*k*10)/10+'</strong></span>':'';if(!R.length)return '';return '<span class="cat">🏫 班級平均<small>同一個主題</small></span>'+R.map(function(x){return '<span class="cab'+(x.live?' me':'')+'" style="--cc:'+clsCol(x.c)+'"><em>'+(x.rk<=3?['🥇','🥈','🥉'][x.rk-1]:x.rk)+'</em><b>'+esc(x.c)+' 班</b><span class="cabt"><i style="width:'+Math.max(2,Math.min(100,x.a))+'%"></i></span><strong>'+Math.round(x.a*k*10)/10+'</strong><small>'+(x.live?'（本班 即時）':'（'+new Date(x.t+288e5).toISOString().slice(5,10).replace('-','/')+'）')+'</small></span>'}).join('')}
 /* ══ 1-(2)(c) 🏫 班級 頒獎 典禮 ＝ CLSX（探照燈、銅管 管弦樂、領獎台；10 種 主題 ✕ 10 首 配樂，每 一次 都 跟 上一次 不一樣）＋ 這裡 疊 上 3D 班旗 旋轉 登場 ═ 跟 個人 前 10 名（AWD 3D 舞台）、進步 之星（夜空 日出）完全 不同 ══ */
 function caCer(key,title,onEnd){caLoad(key,function(M){var R=caRank(M),K=typeof crK==='function'?crK():1,o=$('#cacer');if(!o){o=document.createElement('div');o.id='cacer';document.body.appendChild(o)}
   o.innerHTML='<div class="cx" id="cacs"></div><div class="cabar"><button id="caag" class="ghost">🔁 再 看 一次</button><button id="cax" class="big go">⏹ 結束</button></div>';o.classList.add('on');
@@ -275,7 +278,7 @@ function drawLB(){var el=$('#lb');var R0=H.rk0||[],R1=rank().slice(0,10),P=lvPro
   el.innerHTML='<div class="lbt">🏆 全班 前 10 名　<small>第 '+(H.qi+1)+' ／ '+H.n+' 題 以後</small></div><div class="vsw2 lvw2"><div class="vsl">'+R1.map(function(x,i){var was=R0.indexOf(x.id),dy=(was<0?10:Math.min(10,was))-i;
     return '<div class="lbr'+(i===0?' top':'')+'" style="--dy:'+dy+'"><b class="lbn">'+(i+1)+'</b>'+heroI(x.id,'lbi')+'<span class="lbs">'+nmI(x.id)+' '+tbI(x.id)+'</span>'+(dy>0?'<i class="up">▲ '+dy+'</i>':'')+
       ((H.st[x.id]||0)>=2?'<i class="fire">🔥 連對 '+H.st[x.id]+'</i>':'')+'<em>'+(x.v||0).toLocaleString()+'</em></div>'}).join('')+'</div>'+
-    '<div class="vsr"><div class="vsh pg">🚀 進步 排行榜 <small>前 5 名・跟 最近 的 自己 比</small><a class="pgq" href="prog.html" target="_blank">❓ 怎麼 算</a></div><div class="crpg">'+(P.length?P.map(function(o,i){return '<div class="vsg'+(i===0?' g1':'')+'"><span class="vsgr">'+(i+1)+'</span>'+heroI(o.id,'crhim')+'<span class="vsgn">'+nmI(o.id)+'<small>💯 '+o.a+' 分</small></span><b class="vsgp">📈 ＋'+o.p+'</b></div>'}).join('')
+    '<div class="vsr"><div class="vsh pg">🚀 進步 排行榜 <small>前 5 名・跟自己最近 3 次的平均比</small><a class="pgq" href="prog.html" target="_blank">❓ 怎麼 算</a></div><div class="crpg">'+(P.length?P.map(function(o,i){return '<div class="vsg'+(i===0?' g1':'')+'"><span class="vsgr">'+(i+1)+'</span>'+heroI(o.id,'crhim')+'<span class="vsgn">'+nmI(o.id)+'<small>💯 '+o.a+' 分</small></span><b class="vsgp">📈 ＋'+o.p+'</b></div>'}).join('')
       :'<div class="vsge">🌱 第 5 題 以後，以前 玩過 的 人 進步 了 就 會 出現 在 這裡</div>')+'</div></div></div>'}
 /* ⚔ 戰力階級 徽章（2026-10-20 第十五次）：學生 平板 送來 的 tr */
 function tbI(id){var p=H.P[id]||{};return p.tr&&typeof RPFX!=='undefined'?RPFX.tb(p.tr):''}
@@ -477,7 +480,7 @@ function lvAfter(){clearTimeout(H.lvT);H.lvT=setTimeout(function(){if(H.scr!=='h
 function lvGrow(){try{AWD.stop($('#cerst'))}catch(e){}H.qi=Math.max(H.qi,H.n-1);var P=lvProg(),rows=P.map(function(o,i){return {rk:i+1,nm:nmI(o.id),hero:heroI(o.id,'grhi'),pr:o.p,ds:'＋'+o.p,dg:''}});
   var keep=ids().filter(function(id){return lvBase(id)===100&&lvAcc(id)===100}).map(function(id){return nmI(id)});
   var g=$('#lvgrow');if(!g){g=document.createElement('div');g.id='lvgrow';g.className='vsgrowx';document.body.appendChild(g)}
-  GROW.play(g,{kick:H.cls+' 班',rows:rows,keep:keep},{done:function(){if(!$('#lvgx'))g.insertAdjacentHTML('beforeend','<div class="grbar" id="lvgx"><button id="lvgr" class="ghost">🔁 再 看 一次</button><button id="lvca" class="big go">🏫 下一個：班級 頒獎 典禮 ➜</button><button id="lvge" class="big go">📊 全班 錯題 分析 ➜</button></div>')}});
+  GROW.play(g,{kick:H.cls+' 班',rows:rows,keep:keep},{done:function(){if(!$('#lvgx'))g.insertAdjacentHTML('beforeend','<div class="grbar" id="lvgx"><button id="lvgr" class="ghost">🔁 再 看 一次</button>'+(caIn(H.cls)?'<button id="lvca" class="big go">🏫 下一個：班級 頒獎 典禮 ➜</button>':'')+'<button id="lvge" class="big go">📊 全班 錯題 分析 ➜</button></div>')}});
   g.insertAdjacentHTML('beforeend','<div class="grbar0"><button id="lvgs" class="ghost">⏭ 直接 看 最後</button></div>')}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#lvgo')||t.closest('#lvgr')){lvGrow();return}
   if(t.closest('#lvgs')){window.__GROWFAST=1;lvGrow();setTimeout(function(){window.__GROWFAST=0},3000);return}

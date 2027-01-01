@@ -101,18 +101,18 @@ function waGateEnd() { var d = WAG.done; clearTimeout(WAG.T); WAG = { on: 0 }; w
 function waAvgPage() { var c = waCfg(), K = typeof crK === 'function' ? crK() : 1, g = String(H.cls).charAt(0), A = (typeof crRows === 'function' ? crRows() : []).filter(function (x) { return x.n > 0 && !x.few; }).map(function (x) { return x.s; });
   var me = A.length ? Math.round(A.reduce(function (x, y) { return x + y; }, 0) / A.length * 10) / 10 : null;
   waShell('<div class="wa98m">⏳ 讀取 各 班 的 平均…</div>'); waTtl('🏫 班級 平均'); var rr0 = document.getElementById('wa98r'); if (rr0) rr0.style.display = 'none'; document.getElementById('wa98t').innerHTML = '<span class="wagst">① 🏫 班級 平均 ➜ ② 🔍 錯題 分析 ➜ ③ 🏆 頒獎 典禮</span><span class="crlk"></span>'; waHd1();
-  var draw = function (M) { if (!WAG.on) return; var prev = M[H.cls] ? +M[H.cls].a : null, L = (CLS[g] || []).slice(); if (L.indexOf(String(H.cls)) < 0) L.push(String(H.cls));
+  var draw = function (M) { if (!WAG.on) return; var prev = M[H.cls] ? +M[H.cls].a : null, L = caIn(H.cls) ? (CLS[g] || []).filter(caIn) : [];
     var rows = L.map(function (k) { var v = String(k) === String(H.cls) ? me : (M[k] ? +M[k].a : null);
-      return '<div class="wagr' + (String(k) === String(H.cls) ? ' me' : '') + (v == null ? ' no' : '') + '" style="--cc:' + clsCol(k) + '"><b>' + LV.esc(k) + ' 班</b><span class="wagbt"><i data-w="' + (v == null ? 0 : Math.max(2, Math.min(100, v))) + '"></i></span><strong>' + (v == null ? '還沒 做' : Math.round(v * K * 10) / 10 + ' 分') + '</strong></div>'; }).join('');
+      return '<div class="wagr' + (String(k) === String(H.cls) ? ' me' : '') + (v == null ? ' no' : '') + '" style="--cc:' + clsCol(k) + '"><b>' + LV.esc(k) + ' 班</b><span class="wagbt"><i data-w="' + (v == null ? 0 : Math.max(2, Math.min(100, v))) + '"></i></span><strong>' + (v == null ? '還沒玩過' : Math.round(v * K * 10) / 10 + ' 分') + '</strong></div>'; }).join('');
     var one = me == null ? '這 一場 還 沒有 人 答 滿 5 題' : prev != null && me > prev ? '🚀 ' + LV.esc(H.cls) + ' 班 比 上一次 進步 ' + Math.round((me - prev) * K * 10) / 10 + ' 分！' : '🏁 ' + LV.esc(H.cls) + ' 班 加油，下一次 再 往上！';
     document.getElementById('wa98c').innerHTML = '<div class="wagav"><div class="wagring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="wgbg"/><circle cx="60" cy="60" r="52" class="wgfg" id="wagfg" pathLength="100" stroke-dasharray="0 100"/></svg><div class="wagnum"><small>本班 這一次</small><b id="wagn">0</b><small>分' + (K > 1 ? '（滿分 ' + K * 100 + '）' : '') + '</small></div></div>' +
-      '<div class="wagside"><div class="wagone">' + one + '</div><div class="wagsub">同 一個 任務 · 各 班 最近 一次 的 平均（全部 答 滿 5 題 的 人）</div><div class="wagbars">' + rows + '</div></div></div>';
+      '<div class="wagside"><div class="wagone">' + one + '</div>' + (L.length ? '<div class="wagsub">同一個主題才比：<b>' + LV.esc(crTN(c)) + '</b><br>每一班最近一次的平均（算答滿 5 題的人）</div><div class="wagbars">' + rows + '</div>' : '<div class="wagsub"><b>' + LV.esc(crTN(c)) + '</b><br>算答滿 5 題的人</div>') + '</div></div>';
     document.getElementById('wa98n').innerHTML = '<span class="wagct" id="wagct"></span><button class="big go" id="wagnx">▶ 下一步：🔍 錯題 分析</button>';
     var t0 = Date.now(), D = 1400, tgt = me || 0; (function tick() { if (!WAG.on || !document.getElementById('wagn')) return; var p = Math.min(1, (Date.now() - t0) / D), v = Math.round(tgt * p * (2 - p) * 10) / 10;
       document.getElementById('wagn').textContent = Math.round(v * K * 10) / 10; document.getElementById('wagfg').setAttribute('stroke-dasharray', (tgt * p * (2 - p)) + ' 100'); if (p < 1) requestAnimationFrame(tick); })();
     setTimeout(function () { [].forEach.call(document.querySelectorAll('.wagbt i'), function (e, i) { setTimeout(function () { e.style.width = e.getAttribute('data-w') + '%'; }, i * 220); }); }, 300);
     var n = window.__WAGFAST ? 3 : 10; (function cd() { var e = document.getElementById('wagct'); if (!WAG.on || !e) return; if (n <= 0) { waGate2(); return; } e.textContent = n + ' 秒 後 自己 往下'; n--; WAG.T = setTimeout(cd, 1000); })(); };
-  if (typeof caLoad === 'function') caLoad(c.set, draw); else draw({}); }
+  if (typeof caLoad === 'function') caLoad(crTK(c), draw); else draw({}); }
 /* ② 前 5 題 長條 總覽 */
 function waGate2() { if (!WAG.on) return; clearTimeout(WAG.T); var c = waCfg(); waShell('<div class="wa98m">⏳ 讀取 全班 的 作答…</div>');
   var done = function (v) { if (!WAG.on) return; var L = waAgg(v, +c.t).slice(0, 5), k = 0; WAG.L = [];

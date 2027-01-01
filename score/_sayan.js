@@ -31,7 +31,7 @@ function SAYANSRC() {
       (S.ok ? '<div class="syxm"><span>👄 發音 <b>' + S.pr + '</b></span><span>🎵 語調 <b>' + S.it + '</b></span><span>✅ 說對 <b>' + S.ok + '／' + S.n + '</b> 句</span></div>' : '') +
       (S.n ? '<div class="syxg"><div><h4>👍 你最棒的</h4><p>' + G.slice(0, 2).map(function (g) { return '<span>' + g[0] + ' ' + esc(g[1]) + '</span>'; }).join('') + '</p></div><div class="n"><h4>🎯 下一次</h4><p>' + esc(N[1]) + '</p></div></div>' : '') + (L.length ? '<div class="syxk">👆 點一題，看那一題的分析</div>' : '') + (o.msg ? '<div class="syxk">' + o.msg + '</div>' : '');
     [].slice.call(h.querySelectorAll('.syxr')).forEach(function (b) { b.onclick = function () { o.open(+b.getAttribute('data-j')); }; });
-    var e = h.querySelector('.syxt'), t0 = Date.now(), D = window.__SAYFAST ? 1 : 1200; (function up() { var p = Math.min(1, (Date.now() - t0) / D); e.textContent = Math.round(S.tot * (1 - Math.pow(1 - p, 3))); if (p < 1 && document.body.contains(e)) requestAnimationFrame(up); })(); fit(h); }
+    var e = h.querySelector('.syxt'), t0 = Date.now(), D = window.__SAYFAST ? 1 : 1200; e.textContent = S.tot; fit(h);   /* 先用最後的分數量大小，再從 0 跑上去（以前用 0 量 ➜ 135 分在直放的平板多出去 22 個點） */ (function up() { var p = Math.min(1, (Date.now() - t0) / D); e.textContent = Math.round(S.tot * (1 - Math.pow(1 - p, 3))); if (p < 1 && document.body.contains(e)) requestAnimationFrame(up); })(); }
   function fit(h) { var C = ['x1', 'x2', 'x3', 'x4']; C.forEach(function (c) { h.classList.remove(c); }); C.some(function (c) { if (h.scrollHeight <= h.clientHeight + 1 && h.scrollWidth <= h.clientWidth + 1) return true; h.classList.add(c); return false; }); }
   return { LV: LV, pack: pack, un: un, lv: lv, sum: sum, weak: weak, good: good, next: next, end: end, fit: fit, arr: arr, esc: esc };
 }

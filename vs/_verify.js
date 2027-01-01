@@ -18,7 +18,7 @@ const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAS
   HTMLMediaElement.prototype.play = function () { const a = this; window.__PLAYS = (window.__PLAYS || 0) + 1; setTimeout(() => a.onended && a.onended(), 30); return Promise.resolve(); };
   if (o.ids) window.__VSIDS = o.ids;
   if (o.cr) { window.__CR = Object.assign({}, o.cr, { t: Date.now() }); window.__CRP = {}; window.__VSLIVE = { poll: (p, ms, cb) => { window.__crcb = cb; setTimeout(() => cb(window.__CR), 20); return () => {}; }, set: (p, v) => { window.__CRP[p] = v; return Promise.resolve(true); } }; }
-  if (o.hist) Object.keys(o.hist).forEach(k => localStorage.setItem('vs_h_' + k, JSON.stringify(o.hist[k])));
+  if (o.hist) Object.keys(o.hist).forEach(k => { const g = String(k).charAt(0), c = o.cr || {}; localStorage.setItem('vs_h_g' + g + 'gm_vs-' + (c.tg && String(c.tg) !== g ? 'o' : '') + (c.tp || 'q1') + '_' + k, JSON.stringify(o.hist[k])); });   /* 2027-01-01：進步只跟「同一個主題」比 ➜ 假紀錄的名字也要有主題（_vs.js base()）*/
   o.ids && o.ids.forEach(id => { localStorage.setItem('score_last', '"' + id + '"'); });
   localStorage.setItem('score_act', String(Date.now()));
 };

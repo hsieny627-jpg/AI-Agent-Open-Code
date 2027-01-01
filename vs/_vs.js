@@ -446,7 +446,9 @@ var VS = (function () {
     if (typeof XLV !== 'undefined' && D === LDB) XLV.prog(CRP.room, CRP.t, sd.id, dvOf(o)); else D.set('rooms/' + CRP.room + '/crp/' + sd.id, Object.assign(o, { t: CRP.t })); }); }
 
   /* ── 📈 跟 自己 比：最近 3 次 的 平均 ── */
-  function base(id, cb) { if (TRY()) { cb(null); return; } var loc = LS.g('vs_h_' + id, []), done = false, fin = function (h) { if (done) return; done = true; var L = (h && h.length ? h : loc).slice(-3); cb(L.length ? [avg(L, 0), avg(L, 1)] : null); };
+  /* 進步 ＝ 同一個主題，跟自己最近 3 次的平均比（伺服器只給同一個主題的）。2027-01-01 老師訊息 190 第 3 點問「跟哪一個主題、哪一次比」才發現：
+     第一次玩這個主題（伺服器回答「沒有」）會拿這台平板上「別的主題」的紀錄來比 ➜ 現在第一次 ＝ 不比；伺服器連不到，才用這台平板記的同一個主題 */
+  function base(id, cb) { if (TRY()) { cb(null); return; } var loc = LS.g('vs_h_' + setKey() + '_' + id, []), done = false, fin = function (h) { if (done) return; done = true; var L = (h && h.slice ? h : loc).slice(-3); cb(L.length ? [avg(L, 0), avg(L, 1)] : null); };
     if (typeof scFetch !== 'function' || typeof SCURL === 'undefined' || !SCURL) { fin(null); return; }
     setTimeout(function () { fin(null); }, 5000);
     scFetch('a=view&id=' + id + '&set=' + encodeURIComponent(setKey()), null, 5000).then(function (j) { fin(j && j.set && j.set.h); }, function () { fin(null); }); }
@@ -455,7 +457,7 @@ var VS = (function () {
   /* ── 送 成績（兩 個 人 各 一筆）── */
   function send() { if (!S || S.sent || TRY()) return false; S.sent = 1; LS.s('vsrun', null); var any = false;
     S.side.forEach(function (sd) { if (!sd || !sd.Q.length) return; any = true;
-      LS.s('vs_h_' + sd.id, LS.g('vs_h_' + sd.id, []).concat([[acc(sd), gp(sd)]]).slice(-10)); rset(sd);
+      var hk = 'vs_h_' + setKey() + '_' + sd.id; LS.s(hk, LS.g(hk, []).concat([[acc(sd), gp(sd)]]).slice(-10)); rset(sd);
       try { if (typeof scQAdd === 'function' && typeof SCON !== 'undefined' && SCON) scQAdd({ id: sd.id, set: setKey(), name: '⚔️ 左右 對戰｜' + (TOPIC ? TOPIC.nm : '⚔️ 左右 對戰 專用題') + '｜' + MODE[S.vm], m: sd.Q.length > 10 ? 'g' : 'q', qs: sd.Q, raw: gp(sd), fix: sd.lr, mp: 0, mw: 0,
         sec: Math.round((Date.now() - S.t0) / 1000), src: 'school', dev: typeof SCDEV !== 'undefined' ? SCDEV : '', lc: 1, u: sd.id + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() }); } catch (e) { }
       if (window.__VSREC) window.__VSREC.push({ id: sd.id, set: setKey(), n: sd.Q.length, raw: gp(sd), fix: sd.lr }); });
