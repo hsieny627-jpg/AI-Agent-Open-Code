@@ -117,9 +117,9 @@ var REC = (function () {
     ON = true; HQ = 0; QT = lim && lim.nosr ? 1 : 0; LV = onLevel; AUTO = onAuto; SRDONE = null; HL = HEAL = SROFF = SOFT = Z2 = BADN = 0; zero(); watch();
     if (FRESH || !alive()) { FRESH = 0; HEAL = 1; off(); ctx(); grab(1); return; }   /* 有的網頁「再說一次」不會先打開麥克風 */
     plug(); srStart(); }
-  /* 2027-01-01 老師按〔🔒 上鎖〕（live/_xlive_rt.js 的 xhold）：錄到一半 ➜ 先拔掉麥克風、停掉辨識；開鎖 ➜ 這一次從頭錄。drop ＝ 丟掉這一次，不分析 */
+  /* 2027-01-01 老師按〔🔒 上鎖〕（live/_xlive_rt.js 的 xhold）：錄到一半 ➜ 先拔掉麥克風、停掉辨識；開鎖 ➜ 這一次從頭錄。REC.drop（這裡叫 toss，因為 drop 是上面那個關麥克風的）＝ 丟掉這一次，不分析 */
   var HQ = 0, QT = 0;
-  function drop() { ON = false; AUTO = null; HEAL = HQ = 0; clearInterval(W); unplug(); srKill(SR); }
+  function toss() { ON = false; AUTO = null; HEAL = HQ = 0; clearInterval(W); unplug(); srKill(SR); }
   try { window.addEventListener('xhold', function (e) { if (e.detail) { if (ON && !HEAL) { HQ = 1; unplug(); srKill(SR); } return; } if (!HQ) return; HQ = 0; if (!ON) return; zero(); plug(); if (!SROFF) srStart(); if (!QT) tip(2); }); } catch (e) {}
   function zero() { BUF = []; T0 = Date.now(); VO = 0; SIL = 0; SRTXT = []; }
   function plug() {
@@ -295,5 +295,5 @@ var REC = (function () {
     for (i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); }
   function srGo() { SRTXT = []; SRDONE = null; srStart(); }
   function srEnd(cb) { var d = false; function f() { if (d) return; d = true; cb(SRTXT.slice()); } if (SR) { SRDONE = f; try { SR.stop(); } catch (e) { f(); } setTimeout(f, 1600); } else f(); }
-  return { srGo: srGo, srEnd: srEnd, supported: supported, gate: gate, open: open, close: close, start: start, stop: stop, drop: drop, ref: ref, score: score, feat: feat, dtw: dtw, CFG: CFG, CAL: CAL, clear: function () { REF = {}; }, wordMatch: wordMatch, wav: wav, CAL: CAL, srOn: function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !NOSR; } };
+  return { srGo: srGo, srEnd: srEnd, supported: supported, gate: gate, open: open, close: close, start: start, stop: stop, drop: toss, ref: ref, score: score, feat: feat, dtw: dtw, CFG: CFG, CAL: CAL, clear: function () { REF = {}; }, wordMatch: wordMatch, wav: wav, CAL: CAL, srOn: function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !NOSR; } };
 })();

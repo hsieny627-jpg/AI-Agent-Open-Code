@@ -78,8 +78,8 @@ function cr(t, o, extra) { return Object.assign({ on: 1, t, d: 10 * 60000, left:
         n++; if (clk > 0) E.push(W + '：鎖 了 還 點 得到 後面（' + clk + ' 次）');
         n++; if (b.playing) E.push(W + '：鎖 了 還 在 出聲');
         n++; if (b.fs.some(x => x < 26)) E.push(W + '：鎖 的 字 太 小 ' + b.fs);
-        n++; const wantW = /結束|整理|進來/.test(sc) ? /老師 結束 了/ : /時間 到/; if (!wantW.test(b.txt) || !/請 看 大螢幕/.test(b.txt)) E.push(W + '：鎖 的 字 不對 ' + b.txt.slice(0, 60));
-        n++; if (/結束|整理|進來/.test(sc) && !/回 現場任務/.test(b.txt)) E.push(W + '：老師 結束 以後 沒有〔⬅ 回 現場任務〕');
+        n++; const wantW = /結束|整理|進來/.test(sc) ? /老師 ?結束 ?了/ : /時間 ?到/; if (!wantW.test(b.txt) || !/請 ?看 ?大螢幕/.test(b.txt)) E.push(W + '：鎖 的 字 不對 ' + b.txt.slice(0, 60));
+        n++; if (/結束|整理|進來/.test(sc) && !/回 ?現場任務/.test(b.txt)) E.push(W + '：老師 結束 以後 沒有〔⬅ 回 現場任務〕');
         n++; if (sc !== '斷線 中 時間 到' && dget('rooms/' + room + '/lk/' + id) !== t) E.push(W + '：沒有 寫「我 鎖好 了」給 大螢幕 ' + JSON.stringify(dget('rooms/' + room + '/lk')));
         n++; const a2 = await p.evaluate(() => { const a = new Audio(); a.play(); return a.__on || 0; }); if (a2) E.push(W + '：鎖 了 還 能 播 聲音');
         n++; const crp0 = JSON.stringify(dget('rooms/' + room + '/crp') || {}); await p.evaluate(r => { try { LDB.set('rooms/' + r + '/crp/99999', { t: 1, n: 1 }) } catch (e) { } }, room); await p.waitForTimeout(300); if (dget('rooms/' + room + '/crp/99999')) E.push(W + '：鎖 了 還 能 送 排行榜 的 答案');
