@@ -65,7 +65,7 @@
 | 老師專區 | `teacher.html`（`teach.js`）：老師看板〔🎄 聖誕卡片〕分頁用 iframe 放進來；姓名只從老師看板那一頁的 `nm()` 拿，不寫進檔案、不上傳 |
 | 學生〔📊 我的成績〕 | `rep.js`（老師點一位學生看到的是同一張） |
 | 📊 一鍵分析報告 | `result.html`（`result.js` 畫面和圖、`calc.js` 統計、`docx.js` 做真的 Word 檔）：選班級 ➜ 白話結論＋圖＋評審看的統計；〔📄 一鍵 Word 報告〕（只有「學生 1、學生 2」）；〔🎤 聽錄音打分數〕盲評 0～4 存 `xmqs/號/pre|post`。入口在老師專區、現場任務 🎄。算法跟 SciPy 核對過（`_gold.json`）：`node xmas/_verify_r.js [calc|ipadL|ipadP|phone|tv|word]` |
-| 入口 | ⚡ 現場任務第一個資料夾（`live/_cr_host.js` 代號 `n`，三個 QR）、三／四年級在家複習最上面（`sentences/_build_review.js` `#goxm`，`?home=3|4`）；兩個都在 12/31 23:59 以後自己收起來。`…-review/index.html#xmlogin` ＝ 直接打開登入，登入好了回到卡片 |
+| 入口 | ⚡ 現場任務第一個資料夾（`live/_cr_host.js` 代號 `n`，三個 QR）、三／四年級在家複習最上面（`sentences/_build_review.js` `#goxm`，`?home=3|4`）；（在家複習和總首頁的入口 2027-01-01 拿掉：老師訊息 190 第 8 點）兩個都在 12/31 23:59 以後自己收起來。`…-review/index.html#xmlogin` ＝ 直接打開登入，登入好了回到卡片 |
 | Firebase 新增 | `xmw/號/id` 成績、`xmwt/號/id` 縮圖 |
 
 新檔：`work.js`（XW）、`rep.js`（XREP）、`teach.js`＋`teacher.src.html`、`rec.js`（產生的，＝ `review2/_rec.js`）、`tdata.js`＋`test.js`＋`test.src.html`（前測、後測、問卷）。

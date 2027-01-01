@@ -78,18 +78,7 @@ async function hubPage(p,f,vp,e){
  let s=await snap();acts++;
  if(s.ox>0)e.push('關著時橫向溢出'+s.ox);
  if(s.oy>0&&vp.width>vp.height)e.push('橫放有捲軸（投影會被切掉）'+s.oy);
- /* 2026-10-03：三年級在上、四年級在下，每個年級 7 項（words/_grades.js） */
- if(s.grades.join(',')!=='三年級,四年級')e.push('年級順序不對：'+s.grades.join(','));
- if(s.rows!==18)e.push('首頁不是兩個年級各 9 項（'+s.rows+'）');   /* 2026-10-07 使用者第 11 點：9 項 */
- /* 2026-10-12 D1-A：「首頁」右邊金色〔👩‍🏫 老師看板〕➜ teacher/index.html，夠大、在畫面裡 */
- const tb=await p.evaluate(()=>{const b=document.querySelector('h1 .tbtn');if(!b)return null;const r=b.getBoundingClientRect();return{h:r.height,href:b.getAttribute('href'),in:r.right<=innerWidth&&r.top>=0,fs:parseFloat(getComputedStyle(b).fontSize)}});acts++;
- if(!tb)e.push('首頁沒有〔老師看板〕按鈕');
- /* 2026-10-18 第十二次（老師 3）：〔⚡ 開 現場任務 大螢幕〕（老師 用）；學生 的〔⚡ 現場任務〕拿掉 */
- {const lv=await p.evaluate(()=>{const b=document.querySelector('h1 .tbtn.lbtn');if(!b)return null;const r=b.getBoundingClientRect();return{h:r.height,href:b.getAttribute('href'),t:b.textContent,in:r.right<=innerWidth&&r.top>=0,stu:!!document.querySelector('a[href="live/index.html"]')}});acts++;
-  if(!lv||lv.href!=='live/host.html'||!/⚡ 現場任務/.test(lv.t)||lv.h<44||!lv.in)e.push('首頁 沒有〔⚡ 現場任務〕'+JSON.stringify(lv));if(lv&&lv.stu)e.push('首頁 還有 學生 的〔⚡ 現場任務〕');}
- if(/👩/.test(await p.evaluate(()=>(document.querySelector('h1 .tbtn')||{}).textContent||'')))e.push('〔老師看板〕還有 👩‍🏫（2026-10-16 C4 第 1 題：只留字）');
- else{if(tb.href!=='teacher/index.html')e.push('〔老師看板〕連結不對：'+tb.href);if(tb.h<44||tb.fs<18)e.push('〔老師看板〕太小（'+tb.h+'px／字 '+tb.fs+'px）');if(!tb.in)e.push('〔老師看板〕跑出畫面');}
-
+ /* 2027-01-01 老師訊息 190 第 9 點：首頁重新設計 ➜ 版面、按鈕、資料夾都在 words/_verify_hub.js 量 */
  /* 每一個站內連結都要真的存在 */
  const root=require('path').resolve(DIR,'..');
  const miss=[];

@@ -8,8 +8,8 @@ const A = avg(EX.past), D = EX.now - A, G = avg(EX.gpPast), DG = EX.gpNow - G, B
 const bar = (v, c, lab, i) => `<div class="b" style="--v:${v};--c:${c};--i:${i}"><i></i><b>${v}</b><span>${lab}</span></div>`;
 const S = [
   ['🌟 進步 之星 ＝ 跟「自己」比', `<div class="vs"><div class="me old">🧒<span>以前 的 你</span></div><div class="arr">➜</div><div class="me">🧒✨<span>這一次 的 你</span></div></div><p class="k">不是 跟 同學 比，是 跟 <b>自己</b> 比！</p>`],
-  ['📚 同一個 任務 才 比', `<div class="row"><div class="tk ok">📝 25 題 闖關<br>↕<br>📝 25 題 闖關 <b>✔ 比</b></div><div class="tk no">📝 25 題 闖關<br>↕<br>✏️ 拼字 練習 <b>✖ 不比</b></div></div>`],
-  ['🕒 先 算：最近 3 次 的 平均', `<div class="bars">${EX.past.map((v, i) => bar(v, '#7db7ff', '第 ' + (i + 1) + ' 次', i)).join('')}<div class="eq">＝</div>${bar(A, '#ffd54a', '平均', 3)}</div><p class="k">(${EX.past.join(' ＋ ')}) ÷ 3 ＝ <b>${A}</b></p>`],
+  ['📚 同一個主題才比', `<div class="row"><div class="tk ok">⚔️ 期末句型<br>↕<br>⚔️ 期末句型 <b>✔ 比</b></div><div class="tk no">⚔️ 期末句型<br>↕<br>⚔️ 字母的聲音 <b>✖ 不比</b></div></div>`],
+  ['🕒 先算：同一個主題，最近 3 次的平均', `<div class="bars">${EX.past.map((v, i) => bar(v, '#7db7ff', '第 ' + (i + 1) + ' 次', i)).join('')}<div class="eq">＝</div>${bar(A, '#ffd54a', '平均', 3)}</div><p class="k">(${EX.past.join(' ＋ ')}) ÷ 3 ＝ <b>${A}</b></p>`],
   ['📈 這一次 − 平均 ＝ 進步', `<div class="bars">${bar(A, '#ffd54a', '平均', 0)}${bar(EX.now, '#5be28a', '這一次', 1)}</div><p class="k">${EX.now} − ${A} ＝ <b class="up">📈 ＋${D}</b></p>`],
   ['⚡ 有 遊戲 積分 的 任務：兩個 一起 算', `<p class="s">✍️ 字母 書寫、🔠 A～Z、⚔️ 左右 對戰</p><div class="two"><div>💯 正確率 進步 <b class="up">＋${D}</b></div><div>⚡ 遊戲 積分 進步 <b class="up">＋${DG}</b></div></div><p class="k">( ${D} ＋ ${DG} ) ÷ 2 ＝ <b class="up">📈 ＋${BOTH}</b></p>`],
   ['✋ 這些 時候 不比', `<ul class="no3"><li><span>✍️</span>答 不到 <b>5 題</b></li><li><span>🆕</span><b>第一次</b> 玩（還 沒有 以前 的 你）</li><li><span>🌱</span>沒有 進步：<b>不扣分</b>，只是 這次 不上榜</li></ul>`],

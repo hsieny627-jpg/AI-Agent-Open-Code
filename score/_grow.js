@@ -25,7 +25,7 @@ function GROWSRC() {
     var T = function (f, ms) { my.tm.push(setTimeout(function () { if (host._gr === my) f(); }, ms * K())); };
     var rows = (data.rows || []).slice().sort(function (a, b) { return b.rk - a.rk; }), P = shuf(PRAISE);
     host.className = 'grw'; host.innerHTML = '<div class="grsky"></div><div class="grsun"></div><canvas class="grst"></canvas>' +
-      '<div class="grtop"><div class="grk">' + esc(data.kick || '') + '</div><div class="grt">🌟 進步 之星 頒獎 典禮</div><div class="grs">今天 的 主角：比 最近 的 自己 進步 最多 的 人</div></div>' +
+      '<div class="grtop"><div class="grk">' + esc(data.kick || '') + '</div><div class="grt">🌟 進步 之星 頒獎 典禮</div><div class="grs">' + (data.sub || '今天 的 主角：比 最近 的 自己 進步 最多 的 人') + '</div></div>' +
       '<div class="grstage"></div><div class="grkeep"></div><div class="grsw"><button class="grsnd">' + (snd() ? '🎵 配樂 開' : '🔇 配樂 關') + '</button></div>';
     host.querySelector('.grsnd').onclick = function () { try { localStorage.setItem('grow_snd', snd() ? '0' : '1'); } catch (e) { } this.textContent = snd() ? '🎵 配樂 開' : '🔇 配樂 關'; };
     stars(host, my);

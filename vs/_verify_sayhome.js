@@ -96,7 +96,7 @@ const scene = () => {
     if (!ok(await p.waitForURL(/vs\/say\.html\?/, { timeout: 15000 }).then(() => 1, () => 0), nm + ' 打不開')) { await p.context().close(); return; }
     if (!ok(await p.waitForSelector('.hushq', { timeout: 25000 }).then(() => 1, () => 0), nm + ' 沒有安靜＋規則動畫', await p.evaluate(() => document.body.innerText.slice(0, 120)))) { await p.context().close(); return; }
     const r = await p.evaluate(() => ({ b: document.querySelectorAll('.hushb button').length, t: document.querySelector('.hushs').textContent, md: window.VS && window.VS.bk ? window.VS.bk().filter(x => x.spk).map(x => x.spk.md || 'a') : [], gd: !!document.querySelector('.sygd'), u: location.href }));
-    ok(k === 2 ? r.b >= 1 : r.b === k + 1, nm + ' 人數不對', r.b); ok(lv ? /✖ 2/.test(r.t) : /15～20 分/.test(r.t) && !/✖ 2/.test(r.t), nm + ' 規則不對', r.t.slice(-70));
+    ok(k === 2 ? r.b >= 1 : r.b === k + 1, nm + ' 人數不對', r.b); ok(lv ? /✖ 3/.test(r.t) && !/✖ 2/.test(r.t) : /✖ 2/.test(r.t) && !/✖ 3|15～20/.test(r.t), nm + ' 規則不對', r.t.slice(-70));
     ok(!r.gd, nm + ' 首頁看過的動畫又放一次'); ok(r.md.length > 0 && r.md.every(x => x === (lv ? 'a' : 'b')), nm + ' 題目不是' + (lv ? '進階' : '基礎'), JSON.stringify([...new Set(r.md)])); if (k === 2) ok(/demo=1/.test(r.u), nm + ' 不是電腦示範');
     await p.waitForFunction(() => { const x = [...document.querySelectorAll('.hushb button')]; return x.length && x.every(e => !e.disabled); }, null, { timeout: 40000 }).catch(() => ok(0, nm + ' 規則演完還是不能按'));
     for (const x of await p.$$('.hushb button')) await x.click();

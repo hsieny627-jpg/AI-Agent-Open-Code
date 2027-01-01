@@ -12,4 +12,4 @@ BASE=$B node tools/fin2_guard.js > ../w7/guard.txt 2>&1; G=$?; tail -n 1 ../w7/g
 git push -q origin HEAD:main && echo "main 推好 $(git rev-parse --short HEAD)" || exit 1
 git -c core.quotepath=off diff --name-only HEAD~1 HEAD | grep -v "/_\|\.md$\|\.py$" > ../w7/list.txt; C=$(git rev-parse --short=8 HEAD)
 nohup bash ../w7/pg2.sh $C ../w7/list.txt > ../w7/pg_$C.txt 2>&1 &
-cd /home/user/AI-Agent-Open-Code && git fetch -q origin main && git merge -q --no-edit origin/main && BASE=origin/claude/determined-rubin-uohor6 node tools/fin2_guard.js | tail -n 1 | cut -c1-120 && git push -q origin HEAD:claude/determined-rubin-uohor6 && echo "工作分支合併好 $(git rev-parse --short HEAD)"
+cd /home/user/AI-Agent-Open-Code && git fetch -q origin main && git merge -q --no-edit origin/main && BASE=origin/claude/vigilant-noether-22d1ke node tools/fin2_guard.js | tail -n 1 | cut -c1-120 && git push -q origin HEAD:claude/vigilant-noether-22d1ke && echo "工作分支合併好 $(git rev-parse --short HEAD)"

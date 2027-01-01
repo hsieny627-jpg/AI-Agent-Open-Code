@@ -43,6 +43,7 @@ const WORDS = {
   4: [].concat(G4D.SUB.fam.basic, G4D.SUB.fam.adv, G4D.SUB.job4.basic, G4D.SUB.job4.adv).map(x => w3(x[0], x[1], x[2])).concat([w3('who', '誰', '❓'), w3('she', '她', '👧')])
 };
 const DIR = { 3: 'G3 - L1 + L2', 4: 'sentences' };
+const STAIR = /\/\*STAIR>[\s\S]*?\/\*<STAIR\*\//.exec(fs.readFileSync(path.join(ROOT, 'fbq/q.js'), 'utf8'))[0];   /* ⭐ 星星越多 ＝ 分數越高：跟平板的問卷共用同一份 */
 [3, 4].forEach(g => { const seen = new Set(); WORDS[g] = WORDS[g].filter(w => typeof w.en === 'string' && /^[a-z]{3,10}$/.test(w.en) && !seen.has(w.en.toLowerCase()) && seen.add(w.en.toLowerCase()))
   .map(w => Object.assign(w, { au: BK.enrich(DIR[g], { q: w.en, o: [w.zh], sp: w.en }).au || '' })); });
 const CHAL = { 3: { sp: WORDS[3], or: QB.GR['3sg3'].qs }, 4: { sp: WORDS[4], or: QB.GR['4sg3'].qs } };
@@ -92,7 +93,9 @@ const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir
     if (!fs.existsSync(fp) || fs.readFileSync(fp, 'utf8') !== body) fs.writeFileSync(fp, body); });
   fs.readdirSync(dir).forEach(x => { if (!used.has(x.replace(/\.json$/, ''))) fs.unlinkSync(path.join(dir, x)); }); }
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
-const host = head('現場任務 大螢幕', CER + R('_first.css')) + `<body class="host">
+/* ⚔️ 左右對戰的設定頁：一頁只問一件事（live/_vz.js；老師 2026-12-31 訊息 185、2027-01-01 訊息 188 ➜ 換上正式版）*/
+const PMD = require('../vs/_pmdemo.js'), VZJS = '<script>var VZPM=' + J(Object.fromEntries((PMD.ALL || PMD.ORD.concat(['auto'])).map(k => [k, PMD.html(k)]))) + ';\n' + R('../vs/_clip.js') + R('_vz.js') + '</script>';
+const host = head('現場任務 大螢幕', CER + R('_first.css') + R('_vz.css') + PMD.CSS) + `<body class="host">
 <script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
 <div id="net" class="net" hidden>📶 網路 不穩：重新 連線 中…（不用 按 任何 東西）</div>
 <div id="hnav" class="hnav"><a href="../index.html">🏠 總首頁</a><a class="t" href="../teacher/index.html">老師看板</a></div>
@@ -121,6 +124,7 @@ ${CERRT}
 ${R('_first.js')}
 ${R('_host_rt.js')}
 /* 第七十八次 老師：拼音 地圖 遊戲 選單 暫時 跟 預覽 頁 listen/2026-12-07_C77/ 版面 完全 一致（從 預覽 頁 讀 出 每 一區、每 一格）*/var PMV=${J(PMVIEW())};
+${STAIR}
 ${R('_cr_host.js')}
 var SNAU=${J(Object.fromEntries(require('../phonics/_abc.js').A.map(x => [x.L, x.au])))};
 ${R('_snd_host.js')}
@@ -130,7 +134,7 @@ ${R('_tgo.js')}
 /* 2026-10-30 第三十四次：〔🏠 總首頁〕〔老師看板〕只 在 密碼、設定、等人（大廳）、全班 錯題 分析 畫面 出現；出題、排行榜、頒獎、課堂複習 進行中 收起來 */
 (function(){var nv=document.getElementById('hnav'),ok={hpw:1,hset:1,hlob:1,hana:1},f=function(){var on=[].filter.call(document.querySelectorAll('body>.scr'),function(x){return !x.hidden}).map(function(x){return x.id});var h=!on.length||on.some(function(id){return !ok[id]});if(nv.hidden!==h)nv.hidden=h};new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});f()})();
 ${require('../score/_sortbar.js').js}
-</script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
+</script>${VZJS}<script>${require('../score/_dsp.js').js()}</script></body></html>`;
 /* ── 學生平板 ── 最上面 永遠 一行 大字：現在 要 做 什麼（#now）；沒有 任何 音效 */
 const stu = head('現場任務') + `<body class="stu">
 <script>window.SCLIVE=1;</script>
@@ -153,12 +157,11 @@ ${R('_mini.js')}
 ${R('_stu_rt.js')}
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
 fs.writeFileSync(path.join(__dirname, 'host.html'), host);
-/* ⚔️ 左右對戰的新設定頁：一頁只問一件事（老師 2026-12-31 訊息 185）。🔒 老師說「可以」以前，只做在試看頁 live/pick.html，host.html 不放 */
-{ const PMD = require('../vs/_pmdemo.js'), one = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('pick.html：找不到要換的地方 ' + a.slice(0, 40)); return s.replace(a, () => b); };
+/* live/pick.html ＝ 老師練習用：跟正式的大螢幕同一份設定頁，不用密碼、不連雲端、按了不會影響學生（live/_vz_try.js）*/
+{ const one = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('pick.html：找不到要換的地方 ' + a.slice(0, 40)); return s.replace(a, () => b); };
   let pk = one(host, '<script src="../score/url.js"></script><script src="fb.js"></script>', '<script>window.PICK=1;</script>');
-  pk = one(pk, '</style></head>', R('_vz.css') + PMD.CSS + '</style></head>');
-  pk = one(pk, '</body></html>', '<script>var VZPM=' + J(Object.fromEntries((PMD.ALL || PMD.ORD.concat(['auto'])).map(k => [k, PMD.html(k)]))) + ';\n' + R('../vs/_clip.js') + R('_vz.js') + '</script><script>' + R('_vz_try.js') + '</script></body></html>');
-  fs.writeFileSync(path.join(__dirname, 'pick.html'), pk.replace(/<title>[^<]*/, '<title>左右對戰：新的設定頁（試看）')); }
+  pk = one(pk, '</body></html>', '<script>' + R('_vz_try.js') + '</script></body></html>');
+  fs.writeFileSync(path.join(__dirname, 'pick.html'), pk.replace(/<title>[^<]*/, '<title>左右對戰：設定頁（練習用，不影響學生）')); }
 fs.writeFileSync(path.join(__dirname, 'index.html'), require('../lesson/_wrongzoom.js').inject(stu, path.join(__dirname, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
 if (!fs.existsSync(path.join(__dirname, 'fb.js'))) fs.writeFileSync(path.join(__dirname, 'fb.js'), "/* live/fb.js — ⚡ 現場任務的 Firebase Realtime Database 網址（老師照大字版 live/setup.html 做好，把網址交給 Claude 貼在兩個引號中間）\n * 空白 ＝ 現場任務關著。這裡只放網址，沒有密碼、沒有姓名。 */\nwindow.LIVE_DB = '';\n");
 require('./_setup_page.js');

@@ -18,7 +18,7 @@ const INIT = (o) => { window.__SCNOJIT = 1; window.__VSFAST = 1; window.__AWDFAS
   HTMLMediaElement.prototype.play = function () { const a = this; window.__PLAYS = (window.__PLAYS || 0) + 1; setTimeout(() => a.onended && a.onended(), 30); return Promise.resolve(); };
   if (o.ids) window.__VSIDS = o.ids;
   if (o.cr) { window.__CR = Object.assign({}, o.cr, { t: Date.now() }); window.__CRP = {}; window.__VSLIVE = { poll: (p, ms, cb) => { window.__crcb = cb; setTimeout(() => cb(window.__CR), 20); return () => {}; }, set: (p, v) => { window.__CRP[p] = v; return Promise.resolve(true); } }; }
-  if (o.hist) Object.keys(o.hist).forEach(k => localStorage.setItem('vs_h_' + k, JSON.stringify(o.hist[k])));
+  if (o.hist) Object.keys(o.hist).forEach(k => { const g = String(k).charAt(0), c = o.cr || {}; localStorage.setItem('vs_h_g' + g + 'gm_vs-' + (c.tg && String(c.tg) !== g ? 'o' : '') + (c.tp || 'q1') + '_' + k, JSON.stringify(o.hist[k])); });   /* 2027-01-01：進步只跟「同一個主題」比 ➜ 假紀錄的名字也要有主題（_vs.js base()）*/
   o.ids && o.ids.forEach(id => { localStorage.setItem('score_last', '"' + id + '"'); });
   localStorage.setItem('score_act', String(Date.now()));
 };
@@ -44,9 +44,10 @@ async function tablet(br, vp, room, vm, opt) { opt = opt || {}; const tag = vp.j
   await p.goto('file://' + path.join(ROOT, 'vs', 'index.html') + '?live=' + room);
   /* 開場 說明 */
   await p.waitForSelector('#vok', { timeout: 5000 }).catch(() => {});
-  const it = await p.evaluate(() => { const o = document.getElementById('vcv'); return { t: o.innerText, n: o.querySelectorAll('.vil li').length, b: o.querySelector('#vok') ? o.querySelector('#vok').getBoundingClientRect().height : 0 }; });
-  ok(it.n >= 6 && it.n <= 8 /* 第一百二十九次：6 行＋現場任務「🎯 目標」（第一百零一次）＋第 2 次「🔟」（第九十二次）*/ && /一題 .*秒/.test(it.t) && !/戊|丙|乙|防抄/.test(it.t) && /左右 對戰/.test(it.t) && it.b >= 56, tag + ' 開場 說明 不對 n=' + it.n + ' b=' + it.b + ' ' + JSON.stringify(it.t).slice(-260));
-  ok(opt.solo || /題目 不一樣/.test(it.t), tag + ' 開場 沒有 說 兩個人的題目不一樣');
+  const it = await p.evaluate(() => { const o = document.getElementById('vcv'); return { t: o.innerText, n: o.querySelectorAll('.stpk span').length, h: (o.querySelector('.stpt h1') || {}).textContent || '', b: o.querySelector('#vok') ? o.querySelector('#vok').getBoundingClientRect().height : 0 }; });
+  /* 2027-01-01 新的開始頁（vs/_step.js intro）：玩法的名字＋重點 3～6 個（兩個人題目不一樣、一題幾秒、答對又快、目標幾題、第 2 次）*/
+  ok(it.n >= 3 && it.n <= 6 && it.h && /一題\s*\d+\s*秒/.test(it.t) && !/戊|丙|乙|防抄/.test(it.t) && it.b >= 56, tag + ' 開始頁的說明不對 n=' + it.n + ' b=' + it.b + ' ' + JSON.stringify(it.t).slice(-260));
+  ok(opt.solo || /題目不一樣/.test(it.t), tag + ' 開始頁沒有說兩個人的題目不一樣');
   if (opt.tp) { const tk = await p.evaluate(() => VS.topic()); ok(tk === opt.tp, tag + ' 主題 沒有 載入 ' + tk); }
   await p.waitForTimeout(120); await p.click('#vok');
   const R = [], plans = [[1, 0], [0, 1], [1, 1], [0, 0], [1, 0], [1, 1], [1, 1], [1, 1]];
@@ -139,33 +140,27 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
     if (m === 'GET') b = dget(u.pathname); else { const v = m === 'DELETE' ? null : JSON.parse(r.request().postData() || 'null'); dset(u.pathname, v, m === 'PATCH'); b = v; }
     await r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(b) }); });
   await ctx.route(URL0 + '**', async r => { const q = Object.fromEntries(new URL(r.request().url()).searchParams); const body = r.request().method() === 'POST' ? G.post(r.request().postData()) : G.get(q);
+    /* 2027-01-01 老師訊息 190 第 3 點：同一個主題才比 ➜ 以前的成績由伺服器給（給空的 ＝ 第一次玩，不比）*/ const HX = { 30401: [[50, 40], [60, 50], [70, 60]], 30402: [[100, 90], [100, 100], [100, 100]] }; if (q.a === 'view' && q.set === 'g3gm_vs-q1' && HX[q.id] && body) body.set = Object.assign(body.set || {}, { h: HX[q.id] });
     await r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) }); });
   const h = await ctx.newPage(), errs = []; h.on('pageerror', e => errs.push('大螢幕 ' + e.message));
   await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); await h.fill('#pw', PW); await h.click('#pwgo'); await h.waitForTimeout(500);
   await h.click('[data-sc="304"]'); await h.waitForTimeout(200); await h.click('[data-crgo]'); await h.waitForTimeout(200);
   const has = await h.evaluate(() => [].some.call(document.querySelectorAll('[data-crs]'), b => b.getAttribute('data-crs') === 'vs'));
   ok(has, tag + ' 三年級 沒有〔⚔️ 左右 對戰〕');
-  await h.click('[data-crs="vs"]'); await h.waitForTimeout(200);
-  const md = await h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vsm]'), b => b.getAttribute('data-vsm') + (b.classList.contains('on') ? '*' : '')), mn: (document.querySelector('[data-crmin].on') || {}).textContent, gs: document.querySelectorAll('[data-crg]').length,
-    small: [].filter.call(document.querySelectorAll('[data-vsm],[data-vtp],[data-vqs]'), b => b.getBoundingClientRect().height < 48).length, tp: document.querySelectorAll('[data-vtp]').length, qs: [].map.call(document.querySelectorAll('[data-vqs]'), b => b.textContent).join(), txt: document.body.innerText }));
-  ok(!md.b.length && /兩個人的題目一定不同/.test(md.txt) && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /15 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
-  await h.click('[data-vqs="12"]'); await h.waitForTimeout(100);
-  /* 第九十三次 H：〔三年級 的 題目〕〔四年級 的 題目〕兩顆；三年級 班 選 四年級 ➜ 主題 換成 四年級 的、有 ⚠ 提醒、cfg.tg＝4；換 回 三年級 */
-  const tg = async () => h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vtg]'), b => b.getAttribute('data-vtg') + (b.classList.contains('on') ? '*' : '')).join(), tp: [].map.call(document.querySelectorAll('[data-vtp]'), b => b.getAttribute('data-vtp')), warn: !!document.querySelector('.vtgn'), small: [].filter.call(document.querySelectorAll('[data-vtg]'), b => b.getBoundingClientRect().height < 48).length }));
-  const t3 = await tg(); ok(t3.b === '3*,4' && !t3.warn && !t3.small, tag + ' 三年級 班 一開始 不是〔三年級 的 題目〕 ' + JSON.stringify(t3).slice(0, 200));
-  await h.click('[data-vtg="4"]'); await h.waitForTimeout(150); const t4 = await tg();
-  ok(t4.b === '3,4*' && t4.warn && t4.tp.indexOf('rd') >= 0 && t3.tp.indexOf('rd') < 0, tag + ' 選〔四年級 的 題目〕主題 沒有 換 ' + JSON.stringify({ b: t4.b, w: t4.warn, n: t4.tp.length }));
-  await h.click('[data-vtp="phm2"]'); await h.waitForTimeout(100);
-  ok(await h.evaluate(() => vsTg() === 4 && CRS.vtp === 'phm2'), tag + ' 四年級 的 題目 沒有 選到');
-  await h.click('[data-vtg="3"]'); await h.waitForTimeout(150); ok(await h.evaluate(() => vsTg() === 3 && CRS.vtp === ''), tag + ' 換 回 三年級 主題 沒有 清掉');
-  /* 2026-12-27 晚上（老師訊息 121）：玩法 一打開 ＝ 🅰 四選一（3D 對戰修改中，3D 的流程在 _verify_a3.js）*/
-  ok(await h.evaluate(() => { const b = document.querySelector('[data-vpm].on'); return b && b.getAttribute('data-vpm') === ''; }), tag + ' 玩法一打開不是四選一'); await h.click('[data-vpm=""]'); await h.waitForTimeout(100);
+  /* 2027-01-01 起：一頁只問一件事的設定頁（live/_vz.js；版面、每一頁 ＝ live/_verify_vz.js 量）。這裡量：三年級班選四年級的題目 ➜ 主題跟著換；換回來 ➜ 清掉；一打開 ＝ 四選一、15 分鐘、25 題 */
+  await h.click('[data-crs="vs"]'); await h.waitForSelector('#vz', { timeout: 5000 }); await h.click('[data-vzgo="next"]');
+  const tg = async () => h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vtg]'), b => b.getAttribute('data-vtg') + (b.classList.contains('vzon') ? '*' : '')).join(), tp: vzL().map(x => x.k), pm: vsPm(), vn: vsVn(), mn: crMin(), qs: CRS.vqs || 15 }));
+  const t3 = await tg(); ok(t3.b === '3*,4' && t3.pm === '' && t3.vn === 25 && t3.mn === 15 && t3.qs === 15, tag + ' 三年級班一打開選好的不對 ' + JSON.stringify(Object.assign({}, t3, { tp: t3.tp.length })));
+  await h.click('[data-vtg="4"]'); await h.waitForTimeout(150); const t4 = await tg(); ok(t4.b === '3,4*' && t4.tp.indexOf('rd') >= 0 && t3.tp.indexOf('rd') < 0, tag + ' 選〔四年級〕主題沒有換 ' + t4.b + ' ' + t4.tp.length);
+  await h.click('[data-vzcat="map"]'); await h.click('[data-vzgo="next"]'); await h.click('[data-vtp="phm2"]'); await h.waitForTimeout(100); ok(await h.evaluate(() => vsTg() === 4 && CRS.vtp === 'phm2'), tag + ' 四年級的題目沒有選到');
+  await h.click('[data-vzst="2"]'); await h.click('[data-vtg="3"]'); await h.waitForTimeout(150); ok(await h.evaluate(() => vsTg() === 3 && CRS.vtp === ''), tag + ' 換回三年級，主題沒有清掉');
+  await h.click('[data-vzst="1"]'); await require('../live/_vzgo.js').vzGo(h, { tg: 3, qs: 12 }).catch(e => ok(0, tag + ' ' + e.message)); await h.click('[data-vzov="rule"]'); ok(/兩個人的題目一定不同/.test(await h.$eval('.vzbx', e => e.textContent)), tag + ' 怎麼算分沒有寫兩個人的題目不同'); await h.click('.vzbx [data-vzov=""]');
   await h.click('#crstart'); await h.waitForTimeout(800);
   const cr = dget('/rooms/0304/cr'); ok(cr && cr.on && cr.set === 'vs' && cr.vm === 'e' && cr.qs === 12 && cr.tp === '' && cr.tg === 3 && cr.d === 900000 && cr.vn === 25 && cr.pm === '' && !cr.qk, tag + ' Firebase cr 不對 ' + JSON.stringify(cr));
   ok(/vs\/index\.html\?live=0304/.test(await h.evaluate(() => taskURL())), tag + ' QR 網址 不是 vs 頁');
   /* 平板：從 現場任務 的 g3mid 頁 也 會 自己 跳 過來 */
   const t = await ctx.newPage(); t.on('pageerror', e => errs.push('平板 ' + e.message));
-  await t.addInitScript(() => { window.__VSIDS = ['30401', '30402']; localStorage.setItem('score_last', '"30401"'); localStorage.setItem('score_id_g3', '"30401"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', '30401'); localStorage.setItem('vs_h_30401', '[[50,40],[60,50],[70,60]]'); localStorage.setItem('vs_h_30402', '[[100,90],[100,100],[100,100]]'); });
+  await t.addInitScript(() => { window.__VSIDS = ['30401', '30402']; localStorage.setItem('score_last', '"30401"'); localStorage.setItem('score_id_g3', '"30401"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', '30401'); });
   await t.goto(HTTP + '/g3mid/index.html?live=0304'); await t.waitForURL(/vs\/index\.html/, { timeout: 8000 }).catch(() => E.push(tag + ' g3mid 頁 沒有 跳到 vs'));
   await t.waitForSelector('#vok', { timeout: 8000 }).catch(() => {}); await t.waitForTimeout(150); await t.click('#vok').catch(() => {});
   for (let i = 0; i < 6; i++) { const st = await playRound(t, [1, 1]); await waitNext(t, st.r); }

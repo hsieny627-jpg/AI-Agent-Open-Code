@@ -224,10 +224,19 @@
     return { close: shut, el: el };
   }
   /* ===== ⏱ 15 秒版（老師 2026-12-31 訊息 175；🔒 現在用的是這一版。上面 5 頁的版本和打字「暫時關閉」：opts.js 的 full 改成 1 才會打開）=====
-   * 先演 5 秒秒懂動畫（點星星 ➜ 點 3 個理由 ➜ 15 秒到上鎖 ➜ 看大螢幕）➜ 15 秒：一個人一台 ＝ 一整頁；兩個人一台 ＝ 左右兩邊同時各填各的 ➜ 時間到、或老師按〔停止問卷〕➜ 一起上鎖。
+   * 先演秒懂動畫：星星越多 ＝ 分數越高（3.6 秒）➜ 點星星 ➜ 點 3 個理由 ➜ 15 秒到上鎖 ➜ 看大螢幕（5 秒）➜ 15 秒：一個人一台 ＝ 一整頁；兩個人一台 ＝ 左右兩邊同時各填各的 ➜ 時間到、或老師按〔停止問卷〕➜ 一起上鎖。
    * 點一下就記住，沒有〔送出〕。時間到，點了多少就送多少（沒有點星星 ＝ 不送）。
-   * o.end() ＝ 現場任務：離「全班一起上鎖」還有幾毫秒（用雲端的時間算，每一台平板一樣）；沒有 ＝ 自己算 5＋15 秒。o.hold ＝ 上鎖以後一直鎖著（等老師開下一個任務）。o.full() ＝ 這一台的人都寫完了 */
-  var CSS2 = `#fbzR.fbyR{padding:0;overflow:hidden}
+   * o.end() ＝ 現場任務：離「全班一起上鎖」還有幾毫秒（用雲端的時間算，每一台平板一樣）；沒有 ＝ 自己算 8.6＋15 秒。o.hold ＝ 上鎖以後一直鎖著（等老師開下一個任務）。o.full() ＝ 這一台的人都寫完了 */
+  /*STAIR> ⭐「星星越多 ＝ 分數越高」（老師 2027-01-01 訊息 188：「請您用簡潔、秒懂的動畫事先提示學生：星星給予越多，分數越高。」）
+     星星一顆一顆疊高：1 顆 ＝ 20 分 … 5 顆 ＝ 100 分。每一格一樣亮、不特別標「最好」（不暗示學生要給幾顆）。平板的問卷、大螢幕共用（live/_build.js 抄這一段，不要在那邊另外改）*/
+  var FBSTAIR = {
+    css: '.fst{--fh:min(70vh,64vw);display:flex;align-items:flex-end;justify-content:center;width:100%;max-width:calc(var(--fh)*1.9);margin:0 auto}.fst>div{flex:1 1 0;min-width:0;margin:0 .8%}.fst b{display:block;text-align:center;font-size:calc(var(--fh)*.11);line-height:1.25;font-weight:900;color:#fff;white-space:nowrap;opacity:0;transform:translateY(60%);transition:opacity .25s,transform .25s}.fst b small{font-size:.58em;margin-left:.12em}.fst u{display:flex;flex-direction:column;align-items:center;border-radius:16px;background:rgba(255,197,39,.2);box-shadow:inset 0 0 0 3px rgba(255,213,79,.6);padding:calc(var(--fh)*.012) 0;text-decoration:none;transform:scaleY(0);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.3,1.25,.5,1)}.fst svg{display:block;height:calc(var(--fh)*.145);width:calc(var(--fh)*.15);margin:calc(var(--fh)*.004) 0}.fst path{fill:#FFC527;stroke:#FFF3B0;stroke-width:4;stroke-linejoin:round}.fst .on b{opacity:1}.fst .on b,.fst .on u{transform:none}',
+    html: function () { var P = '<svg viewBox="0 0 100 96"><path d="M50 6 62.8 35.2 94.4 38.2 70.6 59.2 77.6 90.2 50 74 22.4 90.2 29.4 59.2 5.6 38.2 37.2 35.2Z"/></svg>', o = '', i, j; for (i = 1; i < 6; i++) { o += '<div><b>' + i * 20 + '<small>分</small></b><u>'; for (j = 0; j < i; j++) o += P; o += '</u></div>'; } return '<div class="fst">' + o + '</div>'; },
+    /* ms ＝ 幾毫秒長完五格；at(毫秒, 做什麼) ＝ 排時間（離開這一頁就不做）*/
+    play: function (el, ms, at) { [].forEach.call(el.querySelectorAll('.fst>div'), function (d, i) { at(ms * (.08 + i * .23), function () { d.classList.add('on'); }); }); }
+  };
+  /*<STAIR*/
+  var CSS2 = FBSTAIR.css + `#fbzR.fbyR{padding:0;overflow:hidden}
     #fbzR .fbyV{position:absolute;left:0;right:0;top:0;bottom:0;display:flex}
     #fbzR .fbyH{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 16px 14px}
     #fbzR .fbyH+.fbyH{border-left:4px solid rgba(255,255,255,.3)}
@@ -270,6 +279,7 @@
     #fbzR .fbyI,#fbzR .fbyL{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
     #fbzR .fbyI h2{margin:0 0 3vh;font-size:clamp(44px,8vh,104px);line-height:1.1;font-weight:900}
     #fbzR .fbyI h2 em{font-style:normal;color:#FFD54F;margin-left:.35em}
+    #fbzR .fbyJ h2{margin-bottom:2vh}#fbzR .fbyJ h2 i{font-style:normal;margin:0 .16em}#fbzR .fbyJ h2 em{margin-left:0}
     #fbzR .fbyS{display:flex;align-items:stretch;justify-content:center;width:100%;max-width:1500px}
     #fbzR .fbyA{flex:1 1 0;min-width:0;margin:0 1vw;padding:2.2vh 8px;border-radius:26px;background:rgba(255,255,255,.09);border:4px solid transparent;opacity:.3;transition:opacity .3s,border-color .3s,background .3s}
     #fbzR .fbyA.fbzON{opacity:1;background:rgba(255,255,255,.16)}
@@ -340,16 +350,17 @@
   function quick(o) {
     if ((o.list || []).length > 1 && !o.hold) { open(o); if (R) R.qk = o; return; }   /* 試玩頁：好幾種遊戲 ➜ 先點一種 */
     if (R) { R.done = 0; shut(); } css(); if (!D.getElementById('fbycss')) { var s0 = mk('style'); s0.id = 'fbycss'; s0.textContent = CSS2; D.head.appendChild(s0); }
-    var L = (o.list || []).filter(function (k) { return Q.gm[k]; }), k = L[L.length - 1] || 'me_vs', g = Q.gm[k], K = g[1], RS = Q.r[g[3] || K], W = o.who && o.who.length ? o.who : [''], TM = window.__FBSEC || [5, 15], sec = TM[1] * 1000, t0 = Date.now(), T1 = 0, tms = [], me;
+    var L = (o.list || []).filter(function (k) { return Q.gm[k]; }), k = L[L.length - 1] || 'me_vs', g = Q.gm[k], K = g[1], RS = Q.r[g[3] || K], W = o.who && o.who.length ? o.who : [''], TM = window.__FBSEC || [8.6, 15], sec = TM[1] * 1000, t0 = Date.now(), T1 = 0, tms = [], me;
     var el = mk('div', 'fbz fbyR ' + (W.length > 1 ? 'fby2' : 'fby1'), ''); el.id = 'fbzR'; (o.root || D.body).appendChild(el);
     var live = /github\.io$/.test(location.hostname) && !navigator.webdriver;
     me = R = { q1: 1, el: el, base: o.base || '../', k: k, who: W, A: W.map(function () { return { s: 0, p: [], t: 0, od: {} }; }), out: [], st: 'i', done: o.done, db: o.try ? '' : (window.__FBQDB || (live ? o.db || window.LIVE_DB || '' : '')), lock: lock, left: function () { return o.end ? o.end() : t0 + TM[0] * 1000 + sec - Date.now(); } };
     function at(ms, f) { tms.push(setTimeout(function () { if (R === me && me.st === 'i') f(); }, ms)); }
-    /* 秒懂動畫：先告訴學生怎麼填、15 秒到會上鎖 */
-    function notice() {
+    /* 秒懂動畫：① 星星越多 ＝ 分數越高（3.6 秒）② 怎麼填、15 秒到會上鎖（5 秒）*/
+    function notice() { var m = TM[0] * 420; el.innerHTML = '<div class="fbyI fbyJ"><h2>星星越多<i>＝</i><em>分數越高</em></h2>' + FBSTAIR.html() + '</div>'; el.offsetWidth; FBSTAIR.play(el, m * .66, at); at(m, how); }
+    function how() {
       var st = '<svg viewBox="0 0 100 96"><path d="' + STAR + '"/></svg>', ic = RS.y.split(' ').slice(0, 3).map(function (c) { return find('y:' + c).i; });
       el.innerHTML = '<div class="fbyI"><h2>問卷<em>' + TM[1] + ' 秒</em></h2><div class="fbyS"><div class="fbyA"><div class="fbyP">' + st + st + st + st + st + '</div><b>點星星</b></div><div class="fbyA"><div class="fbyP">' + ic.map(function (x, i) { return '<u data-r="' + (i + 1) + '">' + img(x) + '</u>'; }).join('') + '</div><b>點 3 個理由</b></div><div class="fbyA"><div class="fbyP"><div class="fbyG">' + ringH(TM[1]) + '</div></div><b>時間到，上鎖</b></div></div><div class="fbyE">👀 ' + (o.hold ? '看大螢幕' : '時間到就結束') + '</div></div>';
-      var A = el.querySelectorAll('.fbyA'), S = A[0].querySelectorAll('svg'), U = A[1].querySelectorAll('u'), f = A[2].querySelector('.fbyF'), b = A[2].querySelector('.fbyG b'), on = function (i) { [].forEach.call(A, function (e, j) { if (j === i) e.classList.add('fbzON'); e.classList.toggle('fbzAC', j === i); }); }, z = TM[0] / 5;
+      var A = el.querySelectorAll('.fbyA'), S = A[0].querySelectorAll('svg'), U = A[1].querySelectorAll('u'), f = A[2].querySelector('.fbyF'), b = A[2].querySelector('.fbyG b'), on = function (i) { [].forEach.call(A, function (e, j) { if (j === i) e.classList.add('fbzON'); e.classList.toggle('fbzAC', j === i); }); }, z = TM[0] * .58 / 5;
       at(30, function () { on(0); }); [0, 1, 2, 3, 4].forEach(function (i) { at((280 + i * 110) * z, function () { S[i].classList.add('fbzON'); }); });
       at(1350 * z, function () { on(1); }); [0, 1, 2].forEach(function (i) { at((1600 + i * 300) * z, function () { U[i].classList.add('fbzON'); }); });
       at(2800 * z, function () { on(2); f.style.strokeDashoffset = RG; }); [1, 2, 3, 4, 5].forEach(function (i) { at((2800 + i * 230) * z, function () { b.textContent = Math.round(TM[1] * (1 - i / 5)); }); }); at(4050 * z, function () { b.textContent = '🔒'; el.querySelector('.fbyE').classList.add('fbzON'); });

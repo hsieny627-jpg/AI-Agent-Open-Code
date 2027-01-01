@@ -1895,7 +1895,7 @@ function paneV(){var g=VQ.g||F.g||3;VQ.g=g;var CC=SC.CLASSES[g]||[];if(CC.indexO
   var h='<div class="hBar"><span class="hLb">① 年級</span>'+[3,4].map(function(x){return '<button data-vg="'+x+'" class="'+(x===g?'on':'')+'">'+(x===3?'三':'四')+'年級</button>'}).join('')+'</div>'+
     '<div class="hBar"><span class="hLb">② 👆 點 班級</span>'+CC.map(function(x){return '<button data-vc="'+x+'" class="'+(x===c?'on':'')+'">'+SC.cname(x)+'</button>'}).join('')+'</div>';
   /* 各班 總平均（修改 過後 的 算法）＋〔🏆 頒獎〕*/
-  var CA=CC.map(function(x){var d=effCls(x,sc);return [x,d.avg,d.acc,d.eff,d.acch,d.avgh]});
+  var CA=CC.filter(function(x){return String(x)!=='400'}).map(function(x){var d=effCls(x,sc);return [x,d.avg,d.acc,d.eff,d.acch,d.avgh]});   /* 各班 比較 不放 400（老師 2027-01-01 訊息 190 第 4 點）；上面 選班 照舊 有 400 */
   h+='<div class="vClsH">'+(g===3?'三':'四')+'年級 各班 總平均<button class="awB" data-vaw="s">🏆 頒獎：最認真 學生</button><button class="awB" data-vaw="c">🏆 頒獎：最認真 班級</button></div>'+
     '<div class="vCls">'+CA.map(function(a,i){return '<button data-vc="'+a[0]+'" class="vCb'+(a[0]===c?' on':'')+'"><span class="vCn">'+SC.cname(a[0])+'</span><span class="vTr"><i class="vFl '+vCol(a[1])+'" style="--w:'+(a[1]||0)+'%;animation-delay:'+(i*.12).toFixed(2)+'s"></i></span><b>'+vIc(a[1])+' '+(a[1]==null?'—':a[1])+'<em class="vT2">🌙 '+(a[5]==null?'—':a[5])+'</em></b><small class="vCs">🎯 全部 '+(a[2]==null?'—':a[2])+'　🌙 非上課 '+(a[4]==null?'—':a[4])+'　'+EFI+' '+(a[3]==null?'—':a[3])+'</small></button>'}).join('')+'</div>';
   var R=effCls(c,sc);

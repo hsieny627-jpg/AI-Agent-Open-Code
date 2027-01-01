@@ -90,6 +90,8 @@ const card = (s) => s.href === '#cards'
    <span class="n">${s.n}</span><span class="ic">${s.ic}</span>
    <span class="t">${s.t}</span><span class="d">${s.d}</span></a>`;
 
+/* 2027-01-01 老師訊息 190 第 9 點：整頁重新設計；內容、樣式都在 words/_hubfd.js（上面的 STEPS、GROUPS、card 是以前的，只留著參考） */
+const HX = require('./_hubfd.js');
 const HTML = `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -99,138 +101,16 @@ const HTML = `<!DOCTYPE html>
 <title>首頁</title>
 <!-- 本檔由 words/_build_hub.js 產生，不要手改。 -->
 <style>
-@font-face{font-family:Andika;font-style:normal;font-weight:400;font-display:swap;
- src:url(words/fonts/andika-400.woff2) format("woff2")}
-@font-face{font-family:Andika;font-style:normal;font-weight:700;font-display:swap;
- src:url(words/fonts/andika-700.woff2) format("woff2")}
-
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%}
-body{margin:0;background:#000;color:#F2F2F2;
- font-family:Andika,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- padding:clamp(8px,1.6vh,20px) clamp(14px,3vw,30px);overflow-x:hidden}
-
-header{text-align:center;margin-bottom:clamp(6px,1.2vh,14px)}
-h1{margin:0;font-size:clamp(26px,4.4vh,42px);font-weight:700;letter-spacing:.04em}
-.sub{margin-top:6px;font-size:clamp(13px,1.9vh,17px);color:#9FB4C8;letter-spacing:.16em}
-/* 首頁網址：老師只要記這一個（使用者 2026-09-20 指定寫在畫面上） */
-.url{margin-left:12px;font-weight:400;font-size:clamp(11.5px,1.6vh,14px);color:#6F6F6F;letter-spacing:.02em}
-.url b{color:#9E9E9E;font-weight:400}
-
-/* 2026-09-26 分成四年級／三年級兩區（使用者指定）。關著的時候照樣不可以有捲軸 */
-#hub{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);width:100%;max-width:1100px}
-.grade{border:1px solid #1E1E1E;border-radius:20px;padding:clamp(8px,1.3vh,14px) clamp(10px,1.4vw,16px);
- background:#060606}
-.grade h2{margin:0 0 clamp(6px,1vh,10px);font-size:clamp(20px,3.2vh,30px);color:#FFD66B;letter-spacing:.08em}
-.row{display:flex;align-items:stretch;gap:clamp(8px,1.2vw,14px);margin-top:clamp(4px,.6vh,8px)}
-.rl{flex:0 0 auto;white-space:pre-line;width:clamp(64px,8vw,92px);display:flex;align-items:center;justify-content:center;
- font-size:clamp(15px,2.2vh,20px);font-weight:700;color:#9FB4C8;text-align:center}
-.rc{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));
- gap:clamp(7px,1.1vh,12px)}
-.row:not(.many) .rc{grid-template-columns:1fr}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
-@media (max-width:700px){.row{flex-direction:column}.rl{width:auto;justify-content:flex-start}.duo{grid-template-columns:1fr}}
-
-.card{position:relative;display:flex;flex-direction:column;align-items:flex-start;
- gap:clamp(2px,.4vh,5px);text-align:left;text-decoration:none;cursor:pointer;
- background:linear-gradient(180deg,#0E0E0E 0%,#050505 100%);
- border:1px solid #2A2A2A;border-radius:16px;color:#F2F2F2;font-family:inherit;
- padding:clamp(8px,1.3vh,14px) clamp(9px,1.2vw,14px);
- min-height:clamp(78px,11vh,120px);transition:border-color .2s,transform .12s}
-.row:not(.many) .card{min-height:0;flex-direction:row;align-items:center;gap:clamp(8px,1.2vw,14px)}
-.row:not(.many) .t{white-space:nowrap}
-.many .t{font-size:clamp(14px,2.1vh,19px)}
-.card:hover{border-color:#9FB4C8}
-.card:active{transform:scale(.985)}
-.n{position:absolute;top:clamp(7px,1.2vh,12px);right:clamp(9px,1.2vw,14px);
- font-size:clamp(18px,2.8vh,26px);font-weight:700;color:#2E2E2E;line-height:1}
-.ic{font-size:clamp(24px,3.8vh,36px);line-height:1.1}
-.t{font-size:clamp(15px,2.3vh,21px);font-weight:700;letter-spacing:.02em}
-.d{font-size:clamp(11.5px,1.6vh,14.5px);color:#9E9E9E;line-height:1.4}
-.caret{color:#9FB4C8;font-size:.8em}
-#cardsBtn[aria-expanded="true"] .caret{color:#F2F2F2}
-
-#cards{display:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));
- gap:clamp(6px,1vh,10px);width:100%;max-width:1000px;margin-top:clamp(9px,1.5vh,15px)}
-#cards.on{display:grid}
-#cards a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#F2F2F2;
- background:#101010;border:1px solid #2A2A2A;border-radius:13px;
- padding:clamp(8px,1.3vh,13px) clamp(9px,1.2vw,14px);min-height:52px}
-#cards a:hover{border-color:#9FB4C8}
-#cards .w{font-size:clamp(14px,2vh,18px);font-weight:700}
-#cards .z{font-size:clamp(11px,1.5vh,13px);color:#8E8E8E;margin-left:auto}
-
-${require('./_grades').CSS}${require('./_grades').CSS12}
-/* 2026-10-07：兩個年級各 9 項（使用者第 11 點），iPad 橫放 1024×768 不可以有捲軸 ➜ 總首頁每一列壓扁一點（按鈕照樣 ≧ 44px 高） */
-header{margin-bottom:clamp(4px,.7vh,10px)}
-h1{font-size:clamp(24px,3.6vh,40px)}
-.gl{gap:clamp(3px,.45vh,7px) clamp(8px,1.2vw,14px)}
-.gr h2{margin-bottom:clamp(2px,.4vh,6px);font-size:clamp(19px,2.8vh,28px)}
-.gi{padding:2px clamp(8px,1vw,12px);min-height:48px}
-.gi .gb a{min-height:44px;padding:4px clamp(10px,1.3vw,15px)}
-/* 2026-10-12 使用者 D 組第 3 點（D1 A、D2 A）：「首頁」右邊一顆金色會發光的〔👩‍🏫 老師看板〕，按了直接到密碼畫面；不擋學生（有密碼）；2026-10-16 C4 第 1 題：拿掉 👩‍🏫，只留字。（2026-10-17：這一句原本寫在註解外面，把 .tbtn 整條樣子吃掉了，量出來才修好） */
-.tbtn{display:inline-flex;align-items:center;gap:.3em;vertical-align:middle;margin-left:.5em;text-decoration:none;
- font-size:clamp(18px,2.9vh,28px);font-weight:700;letter-spacing:.02em;line-height:1.1;color:#2A1A00;
- background:linear-gradient(#FFE07A,#E8A900);border-radius:999px;padding:clamp(5px,.8vh,9px) clamp(14px,1.6vw,22px);min-height:44px;
- box-shadow:0 0 0 3px #5A4300,0 0 18px #FFD54A88;animation:tglow 2.2s ease-in-out infinite}
-.tbtn:active{transform:scale(.97)}
-@keyframes tglow{50%{box-shadow:0 0 0 3px #5A4300,0 0 34px #FFD54ACC}}
-@media (prefers-reduced-motion:reduce){.tbtn{animation:none}}
-/* 2026-10-18 第十二次（老師 3）：學生 的〔⚡ 現場任務〕拿掉（學生 一律 掃 QR Code）；換成 老師 的〔⚡ 開 現場任務 大螢幕〕：橘紅色、醒目，跟 老師看板（金色）分得出來 */
-.tbtn.lbtn{color:#fff;background:linear-gradient(#FF8A3D,#D9381E);box-shadow:0 0 0 3px #5A1A00,0 0 18px #FF6B3D99;animation:none}
-@media (max-width:1300px){h1 .url{display:none}}
-/* 2026-10-26 第二十七次 第 3 點：〔⚡ 開 現場任務 大螢幕〕➜〔⚡ 現場任務〕、〔四年級 期中複習〕➜〔四年級 複習〕（只改 總首頁 的 字） */
-/* 2026-10-19 第十三次 3(11)：〔📝 四年級 期中複習〕只放 總首頁（老師 上課 用；在家複習 沒有） */
-/* 2026-10-25 第二十四次：〔📝 三年級 複習〕（g3mid/，三年級期中考範圍 10 種遊戲）也只放 總首頁、不記成績 */
-.tbtn .hx{white-space:pre}@media (max-width:1300px){.tbtn .hx{display:none}}
-.tbtn .ix{white-space:pre}@media (max-width:1300px){.tbtn{margin-left:.3em;padding-left:11px;padding-right:11px;letter-spacing:0}.tbtn .ix{display:none}}  /* 2026-10-25：多了〔三年級 複習〕，iPad 橫放 一排 放得下 */
-@media (max-width:1300px){body.scq .tbtn.mbtn{display:none}}  /* 問「請問 這是您嗎？」那一下（按 ✅ 以前）兩顆複習按鈕先收起來，總首頁才不會多一排、有捲軸 */
-.tbtn.mbtn.g3m{background:linear-gradient(#38C7A3,#12806A);box-shadow:0 0 0 3px #0B4A3C,0 0 18px #38C7A399}
-/* 2026-10-30 第三十四次 第 1～4 點：每個 年級 標題 旁邊〔📱 25 題 闖關 QR〕（go25/?g=3、?g=4；放 標題 那一行，總首頁 不 多 一行）*/
-#hub .gr h2 a.h25{color:#FFB84A;border-bottom-color:#FFB84A}
-#hub .gr h2 a.h25.hfin{color:#7FE3FF;border-bottom-color:#7FE3FF}
-#hub .gr h2 a.l34{display:inline-block;font-size:clamp(18px,2.6vh,24px);font-weight:900;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:2px 14px;text-decoration:none;margin-left:.3em}   /* 2026-12-02 第六十七次：三年級 第三、四課 句型 動畫＋25 題 闖關（g3l34/）*/   /* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關 QR〕（go25/fin.html?g=3、?g=4）*/
-#hub .gr h2 a.bkbig{display:inline-block;font-size:1.05em;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:4px 14px;text-decoration:none;margin:4px}
-.tbtn.mbtn{white-space:nowrap;color:#fff;background:linear-gradient(#9C6BFF,#5A2BD6);box-shadow:0 0 0 3px #2A1070,0 0 18px #7C4DFF99;animation:none}
-body.scin .lbtn{display:inline-flex}   /* 2026-11-18 第六十一次 老師：總首頁 加回〔⚡ 現場任務〕＝ 一直 都 在；學生 登入 了 ＝ 連到 學生 的 現場任務（live/index.html），沒 登入 ＝ 老師 大螢幕 */   /* 按鈕 變長了：窄的 螢幕 不放 網址（一行 放得下，不 多出 捲軸） */
-/* 2026-10-12：四年級 Unit 2 那一列有 3 顆按鈕（含〔職業單字網站〕），標題被擠成三行、iPad 橫放多出 33px 捲軸 ➜ 只在總首頁：按鈕內距縮一點、標題兩行；矮的螢幕不放那一列的小字 */
-.gi.b3w .gb{gap:5px}
-.gi.b3w .gb a{padding:4px 9px;gap:3px}
-.gi.b3w .gx b{font-size:clamp(14px,2.1vh,19px)}
-.gi.b3w .gx b .gic{margin-right:3px}
-@media (max-height:800px){.gi.b3w .gx i{display:none}.gi.b3w{padding-top:2px;padding-bottom:2px}}
-footer{width:100%;max-width:1000px;margin-top:clamp(6px,1.2vh,16px);
- display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center}
-footer a{color:#7E7E7E;text-decoration:none;font-size:clamp(12px,1.7vh,14.5px);
- border-bottom:1px solid #242424;padding-bottom:1px}
-footer a:hover{color:#9FB4C8;border-bottom-color:#9FB4C8}
-footer .sep{color:#2A2A2A;font-size:12px}
-/* 2026-11-19 第六十二次 老師 1-(2)：自然發音 右半邊 字 太 小、擠 在 一起 ➜ 一顆 一顆 大 按鈕（跟 年級 按鈕 一樣 大），一排 3 顆 */
-.phg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,.8vh,9px) clamp(8px,1vw,12px)}
-@media (max-width:1000px){.phg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:600px){.phg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gr.phm h2{margin-bottom:4px}
-.phg a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#F2F2F2;background:#18222B;border:1px solid #3A4A58;border-radius:14px;
- padding:4px 10px;font-size:clamp(15px,2.2vh,20px);font-weight:700;min-height:44px;line-height:1.2}
-.phg a.bkbig{color:#0B1236;background:#5BE38C;border:2px solid #fff}
-${require('./_hubfd').CSS}</style>
+@font-face{font-family:Andika;font-style:normal;font-weight:400;font-display:swap;src:url(words/fonts/andika-400.woff2) format("woff2")}
+@font-face{font-family:Andika;font-style:normal;font-weight:700;font-display:swap;src:url(words/fonts/andika-700.woff2) format("woff2")}
+${HX.CSS}</style>
 ${require('../score/_c25.js').hideLinks()}${require('../score/_cfin.js').hideLinks(3)}${require('../score/_cfin.js').hideLinks(4)}</head>
 <body>
 ${require('../score/_client.js').home(0, '', 'school', 1)}
-<header>
- <h1>首頁 <a class="tbtn" href="teacher/index.html">老師看板</a><span id="scbar" class="inl" hidden></span><a class="tbtn lbtn" href="live/host.html">⚡ 現場任務</a><a class="tbtn mbtn g3m" href="g3mid/index.html"><span class="ix">📝 </span>三年級 複習</a><a class="tbtn mbtn" href="midterm/index.html"><span class="ix">📝 </span><span class="hx">四年級 </span>複習</a> <span class="url">🔗 <b>hsieny627-jpg.github.io/AI-Agent-Open-Code</b></span></h1>
-</header>
-
-<main id="hub" class="hf">
-${require('./_hubfd').HTML}
-</main>
-${require('./_hubfd').JS}
-
-<footer>
-${TEACHER.map(x => `<a href="${x.href}">${x.t}</a>`).join('<span class="sep">·</span>\n')}
-</footer>
-
-<script>(function(){function f(){var a=document.querySelector('.lbtn');if(a)a.href=document.body.classList.contains('scin')?'live/index.html':'live/host.html'}f();try{new MutationObserver(f).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}})()</script>
+${HX.TOP}
+${HX.HTML}
+${HX.FOOT}
+${HX.JS}
 </body>
 </html>
 `;

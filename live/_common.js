@@ -51,7 +51,7 @@ var LV={
   /* 學生 登入 方式（3 步動畫：大螢幕 等人 的 時候、學生 平板 第一頁） */
   LOGIN:[['📱','掃 QR Code'],['🔢','打 5 碼（班級 ＋ 座號）'],['✅','自動 進入 自己 班 的 遊戲']],
   /* QR Code（score/qr.js）：學生 平板 的 網址（大螢幕、老師看板、平板 右下角 都 用 這一個） */
-  stuURL:function(){var u=String(location.href).split('#')[0].split('?')[0];return u.replace(/(host|index)\.html$/,'')},
+  stuURL:function(){var u=String(location.href).split('#')[0].split('?')[0];return u.replace(/(host|index|pick)\.html$/,'')},
   qr:function(u){try{var q=qrcode(0,'M');q.addData(u||LV.stuURL());q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){return ''}},
   /* 步驟條（2026-10-19 第十三次 3(9)：秒懂 現在 做 什麼、等一下 做 什麼）：steps ＝ [[圖示, 字]…]，k ＝ 現在 第幾步 */
   stepsHTML:function(steps,k){return '<div class="stps">'+steps.map(function(s,i){return (i?'<b class="sar">➜</b>':'')+'<span class="stp'+(i<k?' done':i===k?' now':'')+'"><i>'+(i<k?'✔':s[0])+'</i><em>'+s[1]+'</em></span>'}).join('')+'</div>'},
