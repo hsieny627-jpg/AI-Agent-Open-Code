@@ -43,6 +43,7 @@ const WORDS = {
   4: [].concat(G4D.SUB.fam.basic, G4D.SUB.fam.adv, G4D.SUB.job4.basic, G4D.SUB.job4.adv).map(x => w3(x[0], x[1], x[2])).concat([w3('who', '誰', '❓'), w3('she', '她', '👧')])
 };
 const DIR = { 3: 'G3 - L1 + L2', 4: 'sentences' };
+const STAIR = /\/\*STAIR>[\s\S]*?\/\*<STAIR\*\//.exec(fs.readFileSync(path.join(ROOT, 'fbq/q.js'), 'utf8'))[0];   /* ⭐ 星星越多 ＝ 分數越高：跟平板的問卷共用同一份 */
 [3, 4].forEach(g => { const seen = new Set(); WORDS[g] = WORDS[g].filter(w => typeof w.en === 'string' && /^[a-z]{3,10}$/.test(w.en) && !seen.has(w.en.toLowerCase()) && seen.add(w.en.toLowerCase()))
   .map(w => Object.assign(w, { au: BK.enrich(DIR[g], { q: w.en, o: [w.zh], sp: w.en }).au || '' })); });
 const CHAL = { 3: { sp: WORDS[3], or: QB.GR['3sg3'].qs }, 4: { sp: WORDS[4], or: QB.GR['4sg3'].qs } };
@@ -121,6 +122,7 @@ ${CERRT}
 ${R('_first.js')}
 ${R('_host_rt.js')}
 /* 第七十八次 老師：拼音 地圖 遊戲 選單 暫時 跟 預覽 頁 listen/2026-12-07_C77/ 版面 完全 一致（從 預覽 頁 讀 出 每 一區、每 一格）*/var PMV=${J(PMVIEW())};
+${STAIR}
 ${R('_cr_host.js')}
 var SNAU=${J(Object.fromEntries(require('../phonics/_abc.js').A.map(x => [x.L, x.au])))};
 ${R('_snd_host.js')}
