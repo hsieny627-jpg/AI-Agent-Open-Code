@@ -29,13 +29,21 @@ function F2BKX(B,base){var AU=B.AU||{},E=B.ERR||{},P=B.P||[],PL=B.PL||{},W=B.W||
   function au(v,t){var k=String(t).replace(/[’]/g,"'").replace(/\s+/g,' ').trim().toLowerCase(),c=AU[(v==='m'||v==='M1'?'m:':'')+k]||AU['m:'+k]||AU[k];return c?base+dir+c[0]:''}
   function say(L){return (L||[]).map(function(x){return ap(x[1])}).join(' ')}
   function wd(w){var a=W[w]||['',''];return [w,a[0],a[1],au('m',w)]}
-  function x5(q,s){var x={t:s};if(s==='A'||s==='B')x.w=q.w.map(wd);
+  function gz(w){return (B.PH&&B.PH[w])||(B.GL&&B.GL[w])||(W[w]||[''])[0]||''}   /* 選項的中文（四年級謎語：房間、動物）*/
+  /* 四年級：N ＝ 第幾個字是哪一個、T ＝ 哪一個聲音唸這個字、A ＝ 開頭是哪一個字母、E ＝ 對話選答案、R ＝ 線索猜答案；C D F 跟三年級一樣 */
+  function x5(q,s){var x={t:s};if(B.gr===4&&/[ABEGH]/.test(s)){x.t={A:'N',B:'T',E:'A',G:'E',H:'R'}[s];if(s==='A'||s==='B'){x.w=q.w.map(wd);x.k=s==='A'?q.n:q.x1;x.ow=q.o.map(wd);x.g=q.t||''}else if(s==='E')x.w=q.w.map(wd);else if(s==='H')x.oz=q.o.map(gz)}
+    else if(s==='A'||s==='B')x.w=q.w.map(wd);
     else if(s==='C'){x.im=q.o.map(function(k){return ART[k]||''});x.nm=q.o.map(function(k){return PL[k]||''});if(q.o.every(function(k){return ADJ.test(k)}))x.e3=q.o.map(function(k){var w=ADJ.exec(k)[1];return [w,(W[w]||[''])[0]]})}
     else if(s==='D')x.ln=q.ln.map(function(l){return [ART[l.k]||'',say(l.say),l.z]});
     else if(s==='F'){x.im=ART[q.k]||'';x.zw=q.zw||''}
     return x}
   return {name:'🎮 3D 闖關 25 題',qs:B.Q.map(function(q){var s=q.sec,o=(q.o||[]).map(ap),t='',u=(q.sl||[]).map(function(x){return x[2]?base+x[2]:au(x[0],x[1])}).filter(Boolean).join('|'),nc=0;
-    if(s==='A')t='🔊 聽 3 個字 ➜ 開頭是哪一個字母？';
+    if(B.gr===4&&s==='A')t='🔊 聽 3 個字 ➜ 第 '+(q.n+1)+' 個字是哪一個？';
+    else if(B.gr===4&&s==='B')t='🔊 聽 3 個字 ➜ 哪一個是 '+q.t+'？';
+    else if(B.gr===4&&s==='E')t='🔊 聽 3 個字 ➜ 開頭是哪一個字母？';
+    else if(B.gr===4&&s==='G')t='💬 '+q.ln.map(function(l){return (l[0]?l[0]+'：':'')+ap(l[1])}).join('　');
+    else if(B.gr===4&&s==='H')t='🔎 讀線索 ➜ '+ap(q.q);
+    else if(s==='A')t='🔊 聽 3 個字 ➜ 開頭是哪一個字母？';
     else if(s==='B')t='🔊 聽 3 個字 ➜ 哪一個開頭不一樣？';
     else if(s==='C'){t='🔊 聽對話 ➜ 選圖：'+ap(q.en||'');o=q.o.map(function(k){return PL[k]||k})}
     else if(s==='D'){t='🔊 聽 4 句 ➜ 排圖的順序：'+q.ln.map(function(l){return say(l.say)}).join(' ➜ ');o=['✅ 順序全對','❌ 順序錯了'];nc=1}
