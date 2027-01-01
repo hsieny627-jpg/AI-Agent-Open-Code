@@ -4536,7 +4536,9 @@ function waKey(set) {
   for (var i = 0; i < c.length; i++) if (QBF[c[i]]) return c[i]; return ''; }
 /* 期末〔新版〕題庫 ＝ 這台 電腦 存 的 鑰匙 解開 g3mid/fin2enc.js ➜ g3mid/f2bank.js 換 成 一樣 的 格式 */
 function waF2(k, cb) { var K = typeof F2 !== 'undefined' && F2.ok() && F2.saved(), mv = /^g([34])gm_vs-f2([a-e])$/.exec(k); if (!K) { cb(null); return; }
-  if (mv) { F2.dec(K, mv[1] === '4' ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2VS.bank(B, '../g3mid/'); b.name = '⚔️ 左右對戰｜' + F2VS.nm(+mv[1], mv[2]); WA98.B[k] = b; cb(b); }, function () { cb(null); }); return; } var EN = /-g50$/.test(k) ? (/^g4/.test(k) ? window.FIN2X4 : window.FIN2X3) : /^g4/.test(k) ? window.FIN2E4 : window.FIN2E; if (!EN) { cb(null); return; }   /* g50 ＝ 🎮 3D 闖關 25 題 */
+  if (mv) { F2.dec(K, mv[1] === '4' ? window.FIN2E4 : window.FIN2E).then(function (B) { var b = F2VS.bank(B, '../g3mid/'); b.name = '⚔️ 左右對戰｜' + F2VS.nm(+mv[1], mv[2]); WA98.B[k] = b; cb(b); }, function () { cb(null); }); return; } var EN = /-g50$/.test(k) ? (/^g4/.test(k) ? window.FIN2X4 : window.FIN2X3) : /^g4/.test(k) ? window.FIN2E4 : window.FIN2E; if (!EN) { cb(null); return; }
+  if (/-g50$/.test(k) && !window.F2ART && !WA98.art) { WA98.art = 1; var sa = document.createElement('script'); sa.src = '../vs/f2art.js'; sa.onload = sa.onerror = function () { waF2(k, cb); }; document.head.appendChild(sa); return; }   /* 一格漫畫（形容詞、人物）的圖：第一次看這一種錯題才載入 */
+    /* g50 ＝ 🎮 3D 闖關 25 題 */
   F2.dec(K, EN).then(function (B) { var b = F2BK(B, '../g3mid/'), nm = f2nm(k); if (nm) b.name += '｜' + nm; WA98.B[k] = b; cb(b); }, function () { cb(null); }); }
 function waBank(k, cb) { if (WA98.B[k]) { cb(WA98.B[k]); return; } if (F2SET(k) || /^g[34]gm_vs-f2[a-e]$/.test(k)) { waF2(k, cb); return; } var f = QBF[k]; if (!f) { cb(null); return; }
   fetch(BASE + 'live/qb/' + f + '.json').then(function (r) { return r.json(); }).then(function (j) { WA98.B[k] = j; cb(j); }, function () { cb(null); }); }
@@ -4577,7 +4579,7 @@ function wx5Body(s) { var q = s.q, x = q.x5, e = LV.esc, ws = wx5Ws(s), bad = ws
 function wx5Fit() { var o = document.getElementById('wx5'), b = o && o.parentNode; if (!o) return; for (var f = Math.min(b.clientHeight / 8.6, b.clientWidth / 23), k = 0; k < 34; k++, f *= .96) { o.style.fontSize = f + 'px'; if (o.scrollHeight <= o.clientHeight + 1 && o.scrollWidth <= o.clientWidth + 1 && b.scrollHeight <= b.clientHeight + 1) break; } }
 addEventListener('resize', function () { wx5Fit(); });
 /* 前 5 名清單的那一行：單字題 ＝ 三個字；排順序 ＝ 四張小圖；其他 ＝ 最後一、兩句（字正下方中文）*/
-function wx5Line(q) { var x = q.x5; if (x.t === 'D') return '<span class="wagot wx5l"><b>聽 4 句，排順序</b>' + x.ln.map(function (l, k) { return '<span class="im"><em>' + (k + 1) + '</em>' + l[0] + '</span>'; }).join('') + '</span>'; var A = q.ag, n = 0, i = A.length, cut = 0; if (x.t !== 'A' && x.t !== 'B') { while (i > 0) { i--; n += A[i][0].length + 1; if (i > 0 && /[.?!]$/.test(A[i - 1][0]) && /^[A-Z]/.test(A[i][0])) { if (n > 30) break; cut = i; } } if (n <= 30) cut = 0; } return waAg({ ag: A.slice(cut) }, 'wagot'); }
+function wx5Line(q) { var x = q.x5; if (x.t === 'D') return '<span class="wagot wx5l"><b>排順序</b>' + x.ln.map(function (l, k) { return '<span class="im"><em>' + (k + 1) + '</em>' + l[0] + '</span>'; }).join('') + '</span>'; var A = q.ag, n = 0, i = A.length, cut = 0; if (x.t !== 'A' && x.t !== 'B') { while (i > 0) { i--; n += A[i][0].length + 1; if (i > 0 && /[.?!]$/.test(A[i - 1][0]) && /^[A-Z]/.test(A[i][0])) { if (n > 30) break; cut = i; } } if (n <= 30) cut = 0; } return waAg({ ag: A.slice(cut) }, 'wagot'); }
 /* 要記住的 3 件事：0 ＝ 照原本的做法（句子、短文、人物卡）*/
 function wx5Pair(s) { var q = s.q, x = q.x5, ws = wx5Ws(s), i = ws.length ? +ws[0] : 0, o = { q: '', ae: q.ae || '', au: q.au || '', al: '', say: '', n: s.w, g: '', gz: '', b: '', bz: '' };
   if (x.t === 'A') { o.g = q.o[0]; o.b = i ? q.o[i] : ''; o.q = '👂 聽 3 個字：第一個字母 ＝ ？'; return o; }

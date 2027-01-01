@@ -24,7 +24,7 @@ function F2BK4(B,base){var AU=B.AU||{},W=B.W||{},E=B.ERR||{},RM={bed:'臥室',ba
 /* 2027-01-02：🎮 3D 闖關 25 題（B.x；題庫 fin2x3.js、fin2x4.js；代號 g50）。一題的逐字中文（ag）、圖的中文名字（PL）都在加密的題庫裡 */
 var F2SNX={A:['na','🏎️ 極速光門'],B:['gs','⚔️ 劍氣斬'],C:['nc','🏀 空中灌籃'],D:['nd','🐉 神龍出擊'],E:['ne','🏹 光之弓'],F:['nf','💎 水晶連字'],G:['ng','🔆 神殿光束'],H:['nh','🗝️ 寶藏密室']};
 /* 2027-01-02：x5 ＝ 大螢幕的全班錯題分析畫圖、並排用的東西（live/_wa98.js wx5…）*/
-function F2BKX(B,base){var AU=B.AU||{},E=B.ERR||{},P=B.P||[],PL=B.PL||{},W=B.W||{},ART=B.ART||{},ADJ=/^(tall|short|strong|thin|tired|angry|happy|sad|hungry)[BG]?$/,dir=B.gr===4?'audio/f4/':'audio/f2/';
+function F2BKX(B,base){var AU=B.AU||{},E=B.ERR||{},P=B.P||[],PL=B.PL||{},W=B.W||{},ART=Object.assign({},(typeof window!=='undefined'&&window.F2ART)||{},B.ART||{}),ADJ=/^(tall|short|strong|thin|tired|angry|happy|sad|hungry)[BG]?$/,dir=B.gr===4?'audio/f4/':'audio/f2/';
   function ap(s){return String(s).replace(/'/g,'’')}
   function au(v,t){var k=String(t).replace(/[’]/g,"'").replace(/\s+/g,' ').trim().toLowerCase(),c=AU[(v==='m'||v==='M1'?'m:':'')+k]||AU['m:'+k]||AU[k];return c?base+dir+c[0]:''}
   function say(L){return (L||[]).map(function(x){return ap(x[1])}).join(' ')}
