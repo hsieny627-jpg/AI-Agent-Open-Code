@@ -92,15 +92,15 @@ function caSave(key,avg,n,t){if(avg==null||!H.cls||!LDB.on())return;LDB.must('PU
 function caLoad(key,cb){var g=String(H.cls).charAt(0),L=(CLS[g]||[]).slice(),out={},k=0;if(!L.length||!LDB.on()){cb(out);return}
   L.forEach(function(c){LDB.get('rooms/'+LV.room(c)+'/ca/'+key).then(function(v){if(v&&v.a!=null)out[c]=v},function(){}).then(function(){if(++k===L.length)cb(out)})})}
 function caRank(M){var R=Object.keys(M).map(function(c){return {c:c,a:+M[c].a,n:+M[c].n||0,t:+M[c].t||0,live:!!M[c].live}}).sort(function(a,b){return b.a-a.a});R.forEach(function(x,i){x.rk=i&&R[i-1].a===x.a?R[i-1].rk:i+1});return R}
-function caStrip(M){var R=caRank(M);if(!R.length)return '';return '<span class="cat">🏫 班級 平均</span>'+R.map(function(x){return '<span class="cab'+(x.live?' me':'')+'" style="--cc:'+clsCol(x.c)+'"><em>'+(x.rk<=3?['🥇','🥈','🥉'][x.rk-1]:x.rk)+'</em><b>'+esc(x.c)+' 班</b><span class="cabt"><i style="width:'+Math.max(2,Math.min(100,x.a))+'%"></i></span><strong>'+x.a+'</strong><small>'+(x.live?'（本班 即時）':'（'+new Date(x.t+288e5).toISOString().slice(5,10).replace('-','/')+'）')+'</small></span>'}).join('')}
+function caStrip(M,k){k=k||1;var R=caRank(M);if(!R.length)return '';return '<span class="cat">🏫 班級 平均</span>'+R.map(function(x){return '<span class="cab'+(x.live?' me':'')+'" style="--cc:'+clsCol(x.c)+'"><em>'+(x.rk<=3?['🥇','🥈','🥉'][x.rk-1]:x.rk)+'</em><b>'+esc(x.c)+' 班</b><span class="cabt"><i style="width:'+Math.max(2,Math.min(100,x.a))+'%"></i></span><strong>'+Math.round(x.a*k*10)/10+'</strong><small>'+(x.live?'（本班 即時）':'（'+new Date(x.t+288e5).toISOString().slice(5,10).replace('-','/')+'）')+'</small></span>'}).join('')}
 /* ══ 1-(2)(c) 🏫 班級 頒獎 典禮 ＝ CLSX（探照燈、銅管 管弦樂、領獎台；10 種 主題 ✕ 10 首 配樂，每 一次 都 跟 上一次 不一樣）＋ 這裡 疊 上 3D 班旗 旋轉 登場 ═ 跟 個人 前 10 名（AWD 3D 舞台）、進步 之星（夜空 日出）完全 不同 ══ */
-function caCer(key,title,onEnd){caLoad(key,function(M){var R=caRank(M),o=$('#cacer');if(!o){o=document.createElement('div');o.id='cacer';document.body.appendChild(o)}
+function caCer(key,title,onEnd){caLoad(key,function(M){var R=caRank(M),K=typeof crK==='function'?crK():1,o=$('#cacer');if(!o){o=document.createElement('div');o.id='cacer';document.body.appendChild(o)}
   o.innerHTML='<div class="cx" id="cacs"></div><div class="cabar"><button id="caag" class="ghost">🔁 再 看 一次</button><button id="cax" class="big go">⏹ 結束</button></div>';o.classList.add('on');
   $('#caag').onclick=function(){caCer(key,title,onEnd)};$('#cax').onclick=function(){try{CLSX.stop($('#cacs'))}catch(e){}o.classList.remove('on');o.innerHTML='';if(onEnd)onEnd()};
   var st=$('#cacs');if(!R.length){st.className='cx';st.innerHTML='<div class="crnone">還沒有 班級 的 平均（每 一班 做完 一次 這 個 任務 就 會 有）</div>';return}
   var one=R.filter(function(x){return x.rk===1}),k=CLSX.pick();
-  CLSX.play(st,k,{ribbon:'🏫 班級 頒獎 典禮',sub:esc(title)+'　全班 平均（百分制）',cls:'👑 '+one.map(function(x){return '<span style="color:'+clsCol(x.c)+'">'+esc(x.c)+' 班</span>'}).join('、'),
-    say:'🌟 全班 一起 用心，一起 進步！',rank:R.map(function(x){return {rk:x.rk,cls:esc(x.c)+' 班',col:clsCol(x.c),vt:'平均 '+x.a+' 分'}})},{snd:1});
+  CLSX.play(st,k,{ribbon:'🏫 班級 頒獎 典禮',sub:esc(title)+(K>1?'　全班平均（滿分 '+K*100+' 分）':'　全班 平均（百分制）'),cls:'👑 '+one.map(function(x){return '<span style="color:'+clsCol(x.c)+'">'+esc(x.c)+' 班</span>'}).join('、'),
+    say:'🌟 全班 一起 用心，一起 進步！',rank:R.map(function(x){return {rk:x.rk,cls:esc(x.c)+' 班',col:clsCol(x.c),vt:'平均 '+Math.round(x.a*K*10)/10+' 分'}})},{snd:1});
   /* 疊 上去 的 3D：每 一班 的 班旗 從 遠方 翻轉 飛 進來（愈 前面 名次 愈 高、愈 亮），每 一次 角度、顏色 都 不一樣 */
   var fl=document.createElement('div');fl.className='ca3d';var rot=Math.round(Math.random()*40-20);fl.style.setProperty('--ry',rot+'deg');
   fl.innerHTML=R.slice(0,5).map(function(x,i){return '<span class="caf" style="--cc:'+clsCol(x.c)+';--i:'+i+';--h:'+(100-i*14)+'%"><b>'+esc(x.c)+'</b></span>'}).join('');st.appendChild(fl)})}

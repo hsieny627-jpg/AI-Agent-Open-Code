@@ -39,8 +39,10 @@ for (const g of [3, 4]) {
     const FAM4 = [['brother', '哥哥'], ['sister', '姊姊'], ['grandma', '奶奶'], ['grandpa', '爺爺']];
     { const m = LN['Where is your mom?'], mz = AZ['Where is your mom?'], lv = LN['I am in the living room.'], lz = AZ['I am in the living room.']; if (!m || !mz || !lv || !lz) ERR.push('四年級缺 Where is your mom? 或 I am in the living room.');
       else { FAM4.forEach(([w, z]) => { const en = 'Where is your ' + w + '?'; if (!LN[en]) LN[en] = m.slice(0, -1).concat([[w + '?', z]]); if (!AZ[en]) AZ[en] = mz.replace('媽媽', z); }); const en = 'I’m in the living room.'; if (!LN[en]) LN[en] = [['I', '我'], ['’m', '是']].concat(lv.slice(2)); if (!AZ[en]) AZ[en] = lz; } }
-    /* 口說 5 題：每一回合都要換單字 ➜ 多 4 題（nw ＝ 後來加的；🔒 只可以接在後面，試用頁 4_say.js 不放）。FAM4 最後一個人先不放（2027-01-01，等老師說可以；加的時候只可以接在最後面） */
+    /* 口說 5 題：每一回合都要換單字 ➜ 多 4 題（nw ＝ 第幾批後來加的；🔒 只可以接在後面，試用頁 4_say.js 不放）*/
     const n0 = Q.length; FAM4.slice(0, 3).forEach(([w]) => say('s2', 'Where is your ' + w + '?')); pic('s5', 'r_liv_I', '看圖，聽問題，用英文回答', 'Where are you?', 'I’m in the living room.'); if (Q.length !== n0 + 4) ERR.push('四年級新的 4 題，少了 ' + (n0 + 4 - Q.length) + ' 題（沒有中文或錄音）'); Q.slice(n0).forEach(q => { q.nw = 1; });
+    /* 第 4 個家人那一句（老師 2027-01-01 訊息 186：「放」）➜ 第 2 批，接在最後面（題號 51） */
+    const n1 = Q.length; say('s2', 'Where is your ' + FAM4[3][0] + '?'); if (Q.length !== n1 + 1) ERR.push('四年級第 4 個家人那一句沒有中文或錄音'); else Q[n1].nw = 2;
   }
   /* 對照句：電腦用來分辨「說的是不是這一句」➜ 選字不一樣的 8 句 */
   const NEW3 = q => q.nw || g === 3 && /^s[456]$/.test(q.f), ALL = [...new Set(Q.map(q => q.en))], ALL0 = [...new Set(Q.filter(q => !NEW3(q)).map(q => q.en))], ws = s => s.toLowerCase().replace(/[.,?!]/g, '').replace(/[’]/g, "'").split(' '), foil = (en, n, L) => { const W = ws(en), sc = s => ws(s).filter(w => W.indexOf(w) >= 0).length / Math.max(W.length, ws(s).length); return L.filter(s => s !== en && sc(s) < .55).map((s, i) => [(i * 7 + n * 3) % 31, s]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]); };
@@ -91,7 +93,7 @@ rp('function lsk(i, o) { return o == null || ', 'function lsk(i, o) { return o =
 /* 現場任務：這一頁也會自己跳到老師開的任務；口說的主題 ＝ 留在這一頁 */
 rp('||!/^(g3mid|midterm|vs|', '||!/^vs\\/say\\.html$|^(g3mid|midterm|vs|'); rp('to=LVPAGE(v.set,room,v.pk);if(to===h)return 0;', "to=LVPAGE(v.set,room,v.pk);if(v.set==='vs'&&/^say/.test(v.tp||''))to='vs/say.html';if(to===h)return 0;");
 /* 大螢幕的全班錯題分析：按了提示、說對了 ＝ 不算錯 */
-rp('x[0]?1:0]}).filter(function(x){return x[0]>=0})', "x[0]||/^~c([89]|1[0-2])\\.12$/.test(x[6]||'')?1:0]}).filter(function(x){return x[0]>=0})");
+rp('x[0]?1:0]}).filter(function(x){return x[0]>=0})', "x[0]||(x[1]===0&&/^~c/.test(x[6]||''))?1:0]}).filter(function(x){return x[0]>=0})");   /* 按了提示才說對 ＝ 也是說對（第 2 格 0）；以前看分數 8～12 分，〔基礎〕「快要對了」8～11 分會被算成說對 */
 const REC = require('./_near.js').near(fs.readFileSync(path.join(ROOT, 'review2/_rec.js'), 'utf8')), S1 = require('../score/_say.js'), SA = require('../score/_sayan.js'), QT = require('../score/_quiet.js'), DEMO = fs.readFileSync(path.join(__dirname, '_sayvs.js'), 'utf8').split('/*＝＝＝*/')[2];
 const HOW = fs.readFileSync(path.join(ROOT, 'score/sayhow.js'), 'utf8');   /* 秒懂動畫「聽 ➜ 說 ➜ 出招」：跟口說首頁同一個檔 */
 const js = [DEMO, REC, HOW, S1.js, SA.js, QT.js].join('\n'); if (/<\/script/i.test(js)) ERR.push('程式裡有 </script');
