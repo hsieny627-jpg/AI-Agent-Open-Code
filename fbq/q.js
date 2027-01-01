@@ -279,7 +279,7 @@
     #fbzR .fbyI,#fbzR .fbyL{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
     #fbzR .fbyI h2{margin:0 0 3vh;font-size:clamp(44px,8vh,104px);line-height:1.1;font-weight:900}
     #fbzR .fbyI h2 em{font-style:normal;color:#FFD54F;margin-left:.35em}
-    #fbzR .fbyJ h2{margin-bottom:2vh}
+    #fbzR .fbyJ h2{margin-bottom:2vh}#fbzR .fbyJ h2 i{font-style:normal;margin:0 .16em}#fbzR .fbyJ h2 em{margin-left:0}
     #fbzR .fbyS{display:flex;align-items:stretch;justify-content:center;width:100%;max-width:1500px}
     #fbzR .fbyA{flex:1 1 0;min-width:0;margin:0 1vw;padding:2.2vh 8px;border-radius:26px;background:rgba(255,255,255,.09);border:4px solid transparent;opacity:.3;transition:opacity .3s,border-color .3s,background .3s}
     #fbzR .fbyA.fbzON{opacity:1;background:rgba(255,255,255,.16)}
@@ -356,7 +356,7 @@
     me = R = { q1: 1, el: el, base: o.base || '../', k: k, who: W, A: W.map(function () { return { s: 0, p: [], t: 0, od: {} }; }), out: [], st: 'i', done: o.done, db: o.try ? '' : (window.__FBQDB || (live ? o.db || window.LIVE_DB || '' : '')), lock: lock, left: function () { return o.end ? o.end() : t0 + TM[0] * 1000 + sec - Date.now(); } };
     function at(ms, f) { tms.push(setTimeout(function () { if (R === me && me.st === 'i') f(); }, ms)); }
     /* 秒懂動畫：① 星星越多 ＝ 分數越高（3.6 秒）② 怎麼填、15 秒到會上鎖（5 秒）*/
-    function notice() { var m = TM[0] * 420; el.innerHTML = '<div class="fbyI fbyJ"><h2>星星越多 ＝<em>分數越高</em></h2>' + FBSTAIR.html() + '</div>'; el.offsetWidth; FBSTAIR.play(el, m * .66, at); at(m, how); }
+    function notice() { var m = TM[0] * 420; el.innerHTML = '<div class="fbyI fbyJ"><h2>星星越多<i>＝</i><em>分數越高</em></h2>' + FBSTAIR.html() + '</div>'; el.offsetWidth; FBSTAIR.play(el, m * .66, at); at(m, how); }
     function how() {
       var st = '<svg viewBox="0 0 100 96"><path d="' + STAR + '"/></svg>', ic = RS.y.split(' ').slice(0, 3).map(function (c) { return find('y:' + c).i; });
       el.innerHTML = '<div class="fbyI"><h2>問卷<em>' + TM[1] + ' 秒</em></h2><div class="fbyS"><div class="fbyA"><div class="fbyP">' + st + st + st + st + st + '</div><b>點星星</b></div><div class="fbyA"><div class="fbyP">' + ic.map(function (x, i) { return '<u data-r="' + (i + 1) + '">' + img(x) + '</u>'; }).join('') + '</div><b>點 3 個理由</b></div><div class="fbyA"><div class="fbyP"><div class="fbyG">' + ringH(TM[1]) + '</div></div><b>時間到，上鎖</b></div></div><div class="fbyE">👀 ' + (o.hold ? '看大螢幕' : '時間到就結束') + '</div></div>';

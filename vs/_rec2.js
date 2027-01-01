@@ -1,6 +1,6 @@
 /* vs/_rec2.js — 不是 3D 的玩法也錄成示範影片：四選一 four、答對就出招 stk、6 種答題方式 dragon tf spot train balloon（2027-01-01；跟 vs/_rec.js 同一套，產生 vs/clip/名字.mp4＋名字.jpg）
  *   TMP=暫存資料夾 node vs/_rec2.js four stk …   一種約 20 秒
- * 做法：打開試玩的真畫面（vs/new.html?try=…，一個人、整個畫面），時間用 Playwright 的假時鐘一格一格推；小手 ＝ 這支程式畫的，點的是真的按鈕。題目 ＝ 題庫真的那一題 Who’s he?
+ * 做法：打開試玩的真畫面（vs/index.html?try=…，一個人、整個畫面），時間用 Playwright 的假時鐘一格一格推；小手 ＝ 這支程式畫的，點的是真的按鈕。題目 ＝ 題庫真的那一題 Who’s he?
  * 🔒 不連外面、不記成績。先跑 node vs/_build.js。 */
 const { enc, serve, chromium, TMP, W, H, FPS } = require('./_rec.js'), fs = require('fs'), path = require('path');
 const L = process.argv.slice(2);
@@ -71,7 +71,7 @@ async function flat(m, b, sv) {
   await p.route(u => u.href.indexOf(sv.url) !== 0 && !/^(data|blob):/.test(u.href), r => r.abort());
   await p.addInitScript(() => { window.__QTSKIP = 1; window.__VSM = [[0, 2, 9], [3, 4, 5]]; HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => a.dispatchEvent(new Event('ended')), 1500); return Promise.resolve(); }; });
   await p.clock.install({ time: new Date('2027-01-04T08:30:00+08:00') });
-  await p.goto(sv.url + '/vs/new.html?try=' + m + '&one=1&g=4'); await p.waitForSelector('#vtg');
+  await p.goto(sv.url + '/vs/index.html?try=' + m + '&one=1&g=4'); await p.waitForSelector('#vtg');
   await p.evaluate(() => { VSTP.stop(); document.getElementById('vtg').click(); }); await p.clock.runFor(100); await p.waitForLoadState('networkidle').catch(() => 0);
   await p.evaluate(setup, m);
   let i = 0, st = {};

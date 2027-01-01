@@ -37,17 +37,15 @@ const inV = (b, vw, vh) => b && b.w > 0 && b.l >= -1 && b.t >= -1 && b.r <= vw +
     await h.click('[data-sc="304"]'); await h.waitForTimeout(200); await h.click('[data-crgo]'); await h.waitForTimeout(250);
     const s0 = await h.evaluate(() => H.scr); if (process.env.SHOT) await h.screenshot({ path: process.env.SHOT + '/hcr_' + vp[0] + '.png' }); await chk('選 任務 ' + s0, true);
     await h.click('#hnvP'); await h.waitForTimeout(200); ok(await h.evaluate(() => H.scr === 'hset'), tag + ' 前一頁 沒有 回 設定 首頁');
-    await h.click('[data-crgo]'); await h.waitForTimeout(250);
-    await h.click('[data-crs="vs"]').catch(() => E.push(tag + ' 沒有 ⚔️')); await h.waitForTimeout(200);
-    const pmb = await h.$$eval('[data-vpm]', b => b.map(x => x.getAttribute('data-vpm'))); ok(pmb.join() === ',me,a3,dragon,tf,spot,train,balloon,auto'/* 2026-12-29：原本的四選一放第一個（老師訊息 121）、🆕 你就是主角放第二個 *//* 2026-12-27：🆕 3D 對戰放第一個，原本的都留著 */, tag + ' 玩法 按鈕 ' + pmb);
-    await h.click('[data-vpm="spot"]'); await h.waitForTimeout(150); await chk('⚔️ 設定', true);
+    await h.click('#hnvN'); await h.waitForTimeout(250); ok(await h.evaluate(() => H.scr === 'hcr'), tag + ' 後一頁沒有回去');
+    await require('./_vzgo.js').vzGo(h, { pm: 'spot' }).catch(e => ok(0, tag + ' ⚔️ ' + e.message));   /* 2027-01-01 起：一頁只問一件事的設定頁；版面 ＝ live/_verify_vz.js 量 */
     await h.click('#crstart'); await h.waitForTimeout(900);
     ok((dget('rooms/0304/cr') || {}).pm === 'spot', tag + ' 開始 沒有 寫 cfg.pm ' + JSON.stringify(dget('rooms/0304/cr') || {}).slice(0, 80));
     ok(await h.evaluate(() => H.scr === 'hcrr'), tag + ' 沒有 開始'); await chk('⚔️ 進行 中', true); if (process.env.SHOT) await h.screenshot({ path: process.env.SHOT + '/hcrr_' + vp[0] + '.png' });
     await h.click('#hnvP'); await h.waitForTimeout(300);
     ok(await h.evaluate(() => H.scr === 'hcr'), tag + ' 進行 中 前一頁 沒有 回 這一套 設定'); ok((dget('rooms/0304/cr') || {}).on === 0, tag + ' 前一頁 沒有 先 結束 這一場');
-    await h.click('#hnvP'); await h.waitForTimeout(200); const sp = await h.evaluate(() => H.scr);
-    await h.click('#hnvN'); await h.waitForTimeout(200); ok(await h.evaluate(() => H.scr === 'hcr'), tag + ' 後一頁 沒有 回去（' + sp + '）');
+    await h.click('#crback2'); await h.waitForTimeout(200); const sp = await h.evaluate(() => H.scr);
+    ok(sp === 'hset', tag + ' 左右對戰的 ✕ 沒有回設定首頁（' + sp + '）'); await h.click('[data-crgo]'); await h.waitForTimeout(200);
     await h.click('#crstart'); await h.waitForTimeout(900); await h.click('#hnvH'); await h.waitForTimeout(300);
     ok(await h.evaluate(() => H.scr === 'hset'), tag + ' 回 設定 首頁 不對'); ok((dget('rooms/0304/cr') || {}).on === 0, tag + ' 回 設定 首頁 沒有 先 結束'); await chk('回 首頁 後', false);
     /* 經典 搶答：每 一頁 也 有 */

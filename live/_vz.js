@@ -4,8 +4,8 @@
  * 🔒 玩法、題目一個都沒有拿掉；一打開先選好的還是「四選一」（老師訊息 121）。設計 ＝ vs/2026-12-31_還沒完成_總清單.md 附件四。class、名字一律 vz 開頭。 */
 var VZ={p:'who',c:'',on:'',q:'',ov:''};
 var VZT='../listen/2026-12-28_ACT/th/',VZA='../listen/2026-12-24_A3/th/';
-/* 試玩的網頁（老師說可以、換上正式版以後，改成 ../vs/index.html） */
-var VZU='../vs/new.html',VZH='../listen/2026-12-28_ACT/new.html';
+/* 老師先玩玩看的網頁 */
+var VZU='../vs/index.html',VZH='../listen/2026-12-28_ACT/index.html';
 /* 圖示、名字、一句怎麼玩、示範影片 ＝ vs/_clip.js（跟學生的平板同一份）*/
 function vzG(L){return L.map(function(k){return [k,VSCLIP.G[k][0],k==='a3'?'更多遊戲':VSCLIP.G[k][1]]})}
 /* 答完 5 題，打 1 場：一個遊戲一張圖；只答題 ＝ 6 種答題小遊戲（老師 2027-01-01：「看不懂 : 「換一種答題」。」）*/
@@ -29,11 +29,13 @@ function vzCat(){var t=vzTp();return t?vzCatOf(t):'own'}
 /* 主題的名字 ➜ [圖示, 名字, 小字] */
 function vzNm(x){if(!x)return ['⚔️',(vsTg()===3?'三':'四')+'年級重點句型',''];var s=vzT(x.nm),m=/^([^\u3000-\u303F\u3100-\u312F\u4E00-\u9FFFA-Za-z0-9①-⑩〔（]+)\s*/.exec(s),i=m?m[1].trim():'',n=m?s.slice(m[0].length):s,k=/^(.*?)（(.+)）$/.exec(n);
   return [i,k?k[1]:n,k?k[2]:'']}
+/* 上面那一排用的短名字：冒號後面、括號裡的說明、圖示不寫（太長字會縮到看不清楚）；年級跟這一班一樣就不寫 */
+function vzSn(x){if(!x)return (vsTg()===vzCls4()?'':(vsTg()===3?'三':'四')+'年級')+'重點句型';return vzNm(x)[1].replace(/^(.{3,}?)：.*$/,'$1').replace(/（.*$/,'').replace(/\u3000.*$/,'').replace(/(第 ?[\d一二三四] ?課) .*$/,'$1').replace(/[\u2600-\u27BF\uFE0F]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g,'').replace(/｜\s+/,'｜').trim()}
 function vzSay(){return say5()}
 function vzHow(){var p=vsPm();return p===''?'four':p==='stk'?'stk':p==='a3'||vsMe()?'war':'six'}
 function vzPm(p){var L=VZG.concat(VZS),i;for(i=0;i<L.length;i++)if(L[i][0]===p)return L[i];return p==='stk'?['stk','⚡',VSCLIP.G.stk[1]]:['','🅰',VSCLIP.G.four[1]]}
 /* 已經選好的（上面那一排）*/
-function vzVal(n){var t;if(n===1)return CRS.vduo===1?'一個人一台':'兩個人一台';if(n===2){t=vzTp();return t&&t.k==='sayb'?'口說〔基礎〕':t&&t.k==='say5'?'口說〔進階〕':vzNm(t)[1]}if(n===3){t=vzPm(vsPm());return vzSay()&&!t[0]?'只有口說':t[0]==='a3'?'點一下的 19 種':t[2]}if(n===4)return crMin()+' 分鐘';return ''}
+function vzVal(n){var t;if(n===1)return CRS.vduo===1?'一個人一台':'兩個人一台';if(n===2){t=vzTp();return t&&t.k==='sayb'?'口說〔基礎〕':t&&t.k==='say5'?'口說〔進階〕':vzSn(t)}if(n===3){t=vzPm(vsPm());return vzSay()&&!t[0]?'只有口說':t[0]==='a3'?'點一下的 19 種':t[2]}if(n===4)return crMin()+' 分鐘';return ''}
 function vzHead(){var n=VZN[VZ.p],nm=['','幾個人','題目','玩法','時間','開始'],h='';for(var i=1;i<=5;i++){var st=i===n?'vznow':i<n||(VZ.max||1)>=i?'vzdn':'';
     h+=(i>1?'<i class="vzar">➜</i>':'')+'<button class="vzst '+st+'" data-vzst="'+i+'"'+(st?'':' disabled')+'><em>'+(st==='vzdn'?'✔':i)+'</em><span><b>'+nm[i]+'</b>'+(st&&i<5?'<small>'+esc(vzVal(i))+'</small>':'')+'</span></button>'}
   return '<div class="vzhd"><div class="vzti"><b>⚔️ 左右對戰</b><small>'+esc(H.cls)+' 班</small></div><div class="vzsts">'+h+'</div><button class="vzx" id="crback2" aria-label="離開">✕</button></div>'}
@@ -107,8 +109,8 @@ function vzDraw(){var k=H.cls+'|'+(CRS.cfg?1:0);if(VZ.on!==H.cls){VZ.on=H.cls;VZ
   var b=$('#vz .vzls'),y=b?b.scrollTop:0,o=VZ.dp===VZ.p;$('#hcr .in').innerHTML='<div id="vz" class="vzpg-'+VZ.p+'">'+vzHead()+'<div class="vzbd'+(o?'':' vzin')+'">'+VZP[VZ.p]()+'</div>'+vzFoot()+vzOv()+'</div>';
   b=$('#vz .vzls');if(b){if(o)b.scrollTop=y;else{var s=b.querySelector('.vzon');if(s&&s.offsetTop>b.clientHeight-60)b.scrollTop=s.offsetTop-b.clientHeight/2}}
   VSCLIP.run($('#vz .vzdm'));vzFit();VZ.dp=VZ.p;if(VZ.p==='go')crWhoStart()}
-/* 上面那一排的字放不下 ➜ 字小一點，不切掉 */
-function vzFit(){[].forEach.call(document.querySelectorAll('#vz .vzst small,#vz .vzc.vztile b'),function(e){var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.offsetWidth&&e.scrollWidth>e.clientWidth&&n++<9)e.style.fontSize=(f*(1-n*.05))+'px'})}
+/* 上面那一排的字放不下 ➜ 字小一點（最小 15 像素）*/
+function vzFit(){[].forEach.call(document.querySelectorAll('#vz .vzst small,#vz .vzc.vztile b'),function(e){var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.offsetWidth&&e.scrollWidth>e.clientWidth&&n++<9&&f*(1-n*.05)>=15)e.style.fontSize=(f*(1-n*.05))+'px'})}
 var vzOld=crDraw;
 crDraw=function(){if(CRS.set!=='vs'||CRS.cls!==(H.cls||'')){vzOld();if(CRS.set!=='vs'){VZ.on='';return}}if(!crSets().some(function(x){return x[0]==='vs'})){vzOld();return}vzDraw()};
 /* 上一步、下一步 */

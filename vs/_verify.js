@@ -145,21 +145,14 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   await h.click('[data-sc="304"]'); await h.waitForTimeout(200); await h.click('[data-crgo]'); await h.waitForTimeout(200);
   const has = await h.evaluate(() => [].some.call(document.querySelectorAll('[data-crs]'), b => b.getAttribute('data-crs') === 'vs'));
   ok(has, tag + ' 三年級 沒有〔⚔️ 左右 對戰〕');
-  await h.click('[data-crs="vs"]'); await h.waitForTimeout(200);
-  const md = await h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vsm]'), b => b.getAttribute('data-vsm') + (b.classList.contains('on') ? '*' : '')), mn: (document.querySelector('[data-crmin].on') || {}).textContent, gs: document.querySelectorAll('[data-crg]').length,
-    small: [].filter.call(document.querySelectorAll('[data-vsm],[data-vtp],[data-vqs]'), b => b.getBoundingClientRect().height < 48).length, tp: document.querySelectorAll('[data-vtp]').length, qs: [].map.call(document.querySelectorAll('[data-vqs]'), b => b.textContent).join(), txt: document.body.innerText }));
-  ok(!md.b.length && /兩個人的題目一定不同/.test(md.txt) && md.tp >= 10 && /10 秒,12 秒,15 秒/.test(md.qs) && !/戊|丙|乙 |防抄/.test(md.txt) && /15 分鐘/.test(md.mn) && md.gs === 0 && !md.small, tag + ' 設定 頁 不對 ' + JSON.stringify(md));
-  await h.click('[data-vqs="12"]'); await h.waitForTimeout(100);
-  /* 第九十三次 H：〔三年級 的 題目〕〔四年級 的 題目〕兩顆；三年級 班 選 四年級 ➜ 主題 換成 四年級 的、有 ⚠ 提醒、cfg.tg＝4；換 回 三年級 */
-  const tg = async () => h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vtg]'), b => b.getAttribute('data-vtg') + (b.classList.contains('on') ? '*' : '')).join(), tp: [].map.call(document.querySelectorAll('[data-vtp]'), b => b.getAttribute('data-vtp')), warn: !!document.querySelector('.vtgn'), small: [].filter.call(document.querySelectorAll('[data-vtg]'), b => b.getBoundingClientRect().height < 48).length }));
-  const t3 = await tg(); ok(t3.b === '3*,4' && !t3.warn && !t3.small, tag + ' 三年級 班 一開始 不是〔三年級 的 題目〕 ' + JSON.stringify(t3).slice(0, 200));
-  await h.click('[data-vtg="4"]'); await h.waitForTimeout(150); const t4 = await tg();
-  ok(t4.b === '3,4*' && t4.warn && t4.tp.indexOf('rd') >= 0 && t3.tp.indexOf('rd') < 0, tag + ' 選〔四年級 的 題目〕主題 沒有 換 ' + JSON.stringify({ b: t4.b, w: t4.warn, n: t4.tp.length }));
-  await h.click('[data-vtp="phm2"]'); await h.waitForTimeout(100);
-  ok(await h.evaluate(() => vsTg() === 4 && CRS.vtp === 'phm2'), tag + ' 四年級 的 題目 沒有 選到');
-  await h.click('[data-vtg="3"]'); await h.waitForTimeout(150); ok(await h.evaluate(() => vsTg() === 3 && CRS.vtp === ''), tag + ' 換 回 三年級 主題 沒有 清掉');
-  /* 2026-12-27 晚上（老師訊息 121）：玩法 一打開 ＝ 🅰 四選一（3D 對戰修改中，3D 的流程在 _verify_a3.js）*/
-  ok(await h.evaluate(() => { const b = document.querySelector('[data-vpm].on'); return b && b.getAttribute('data-vpm') === ''; }), tag + ' 玩法一打開不是四選一'); await h.click('[data-vpm=""]'); await h.waitForTimeout(100);
+  /* 2027-01-01 起：一頁只問一件事的設定頁（live/_vz.js；版面、每一頁 ＝ live/_verify_vz.js 量）。這裡量：三年級班選四年級的題目 ➜ 主題跟著換；換回來 ➜ 清掉；一打開 ＝ 四選一、15 分鐘、25 題 */
+  await h.click('[data-crs="vs"]'); await h.waitForSelector('#vz', { timeout: 5000 }); await h.click('[data-vzgo="next"]');
+  const tg = async () => h.evaluate(() => ({ b: [].map.call(document.querySelectorAll('[data-vtg]'), b => b.getAttribute('data-vtg') + (b.classList.contains('vzon') ? '*' : '')).join(), tp: vzL().map(x => x.k), pm: vsPm(), vn: vsVn(), mn: crMin(), qs: CRS.vqs || 15 }));
+  const t3 = await tg(); ok(t3.b === '3*,4' && t3.pm === '' && t3.vn === 25 && t3.mn === 15 && t3.qs === 15, tag + ' 三年級班一打開選好的不對 ' + JSON.stringify(Object.assign({}, t3, { tp: t3.tp.length })));
+  await h.click('[data-vtg="4"]'); await h.waitForTimeout(150); const t4 = await tg(); ok(t4.b === '3,4*' && t4.tp.indexOf('rd') >= 0 && t3.tp.indexOf('rd') < 0, tag + ' 選〔四年級〕主題沒有換 ' + t4.b + ' ' + t4.tp.length);
+  await h.click('[data-vzcat="map"]'); await h.click('[data-vzgo="next"]'); await h.click('[data-vtp="phm2"]'); await h.waitForTimeout(100); ok(await h.evaluate(() => vsTg() === 4 && CRS.vtp === 'phm2'), tag + ' 四年級的題目沒有選到');
+  await h.click('[data-vzst="2"]'); await h.click('[data-vtg="3"]'); await h.waitForTimeout(150); ok(await h.evaluate(() => vsTg() === 3 && CRS.vtp === ''), tag + ' 換回三年級，主題沒有清掉');
+  await h.click('[data-vzst="1"]'); await require('../live/_vzgo.js').vzGo(h, { tg: 3, qs: 12 }).catch(e => ok(0, tag + ' ' + e.message)); await h.click('[data-vzov="rule"]'); ok(/兩個人的題目一定不同/.test(await h.$eval('.vzbx', e => e.textContent)), tag + ' 怎麼算分沒有寫兩個人的題目不同'); await h.click('.vzbx [data-vzov=""]');
   await h.click('#crstart'); await h.waitForTimeout(800);
   const cr = dget('/rooms/0304/cr'); ok(cr && cr.on && cr.set === 'vs' && cr.vm === 'e' && cr.qs === 12 && cr.tp === '' && cr.tg === 3 && cr.d === 900000 && cr.vn === 25 && cr.pm === '' && !cr.qk, tag + ' Firebase cr 不對 ' + JSON.stringify(cr));
   ok(/vs\/index\.html\?live=0304/.test(await h.evaluate(() => taskURL())), tag + ' QR 網址 不是 vs 頁');

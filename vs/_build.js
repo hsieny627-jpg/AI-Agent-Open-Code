@@ -277,11 +277,12 @@ VSLOCK.on();
 ${A3SRC}
 ${fs.readFileSync(path.join(__dirname, '_try.js'), 'utf8')}
 ${fs.readFileSync(path.join(__dirname, '_vs.js'), 'utf8')}
-VS.init();
+${fs.readFileSync(path.join(__dirname, '_clip.js'), 'utf8')}${fs.readFileSync(path.join(__dirname, '_step.js'), 'utf8')}VS.init();
 </script><script>${require('../score/_dsp.js').js()}</script></body></html>`;
 fs.writeFileSync(path.join(__dirname, 'index.html'), require('../lesson/_wrongzoom.js').inject(html, path.join(__dirname, 'index.html')));
-/* 2027-01-01 新版預覽 vs/new.html ＝ 正式的 index.html＋vs/_step.js（上面固定一條、開始頁、結束頁）。沒有任何一頁連過去；老師說可以 ➜ 把 _step.js 放進 index.html、say.html */
-{ const N = path.join(__dirname, 'new.html'), h = html.replace('\nVS.init();\n', () => '\n' + (fs.writeFileSync(path.join(__dirname, 'clip/names.js'), '/* 自動產生：node vs/_build.js（原始檔 vs/_clip.js）*/\n' + fs.readFileSync(path.join(__dirname, '_clip.js'), 'utf8')), ['_clip.js', '_step.js']).map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('') + 'VS.init();\n').replace('<title>左右 對戰</title>', '<meta name="robots" content="noindex"><title>左右對戰（新版預覽）</title>'); if (h.indexOf('var VSTP =') < 0) throw new Error('new.html 沒有放進 _step.js'); fs.writeFileSync(N, require('../lesson/_wrongzoom.js').inject(h, N)); }   /* 第九十七次：答錯頁〔🔍〕*/
+/* 遊戲名字、一句怎麼玩（vs/_clip.js）另外寫一份給試玩選單頁 listen/2026-12-28_ACT/index.html 用。vs/new.html ＝ 2027-01-01 的預覽網址 ➜ 直接轉到正式的網頁 */
+fs.writeFileSync(path.join(__dirname, 'clip/names.js'), '/* 自動產生：node vs/_build.js（原始檔 vs/_clip.js）*/\n' + fs.readFileSync(path.join(__dirname, '_clip.js'), 'utf8'));
+fs.writeFileSync(path.join(__dirname, 'new.html'), '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>左右對戰</title><script>location.replace("index.html"+location.search+location.hash)</script></head><body></body></html>\n');   /* 第九十七次：答錯頁〔🔍〕*/
 console.log('vs ok：主題 三年級 ' + TLIST[3].length + ' 個、四年級 ' + TLIST[4].length + ' 個；三年級 ' + LIVEQ[3].length + ' 題、四年級 ' + LIVEQ[4].length + ' 題；語音 ' + Object.keys(AUD).length + ' 句；' + Math.round(html.length / 1024) + ' KB');
 /* 2026-12-14 第一百一十八次：vs/pm.html ＝ ⚔️ 5 種 玩法 秒懂 動畫（老師 大螢幕〔🎬 玩法 秒懂 動畫〕、學生 在家 也 能 看）*/
 fs.writeFileSync(path.join(__dirname, 'pm.html'), `<!DOCTYPE html>

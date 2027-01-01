@@ -2,24 +2,28 @@
  * ① 上面固定一條 #stpb：「🏀 空中灌籃　① 答 5 題 ➜ ② 選主角 ➜ ③ 對戰 ➜ ④ 給星星」，現在那一步 ＝ 白底；自己看畫面知道到哪一步（每 0.2 秒看一次），不用改遊戲的程式。
  * ② 開始頁 first()、上課的說明頁 intro()：左邊 ＝ 真的玩給你看的影片（vs/clip/，node vs/_rec.js 錄的），右邊 ＝ 遊戲名字、一句怎麼玩、一顆黃色按鈕；其他設定收進〔⚙️〕。
  * ③ 結束頁 end()：一顆黃色〔⭐ 給星星〕，其他是小按鈕。
- * 🔒 只有 vs/new.html（預覽）有這一支；正式的 index.html、say.html 沒有，畫面一點都不變，等老師說可以才放進去。class、id 一律 stp 開頭。只寫 iOS 14 看得懂的寫法。 */
+ * ④ 口說（vs/say.html）：start({ say:'〔基礎〕'｜'〔進階〕', war:有沒有 3D 對戰 }) ＝「🎤 口說〔進階〕　① 說 5 題 ➜ ② 選主角 ➜ ③ 對戰 ➜ ④ 看成績 ➜ ⑤ 給星星」。
+ * 2027-01-01 老師訊息 186 以後 ＝ 正式版：node vs/_build.js 放進 index.html，say.html 從它產生。class、id 一律 stp 開頭。只寫 iOS 14 看得懂的寫法。 */
 var VSTP = (function () {
-  var BACK = '../listen/2026-12-28_ACT/new.html', C = null, box = null, tm = 0, was = '', last = -1, fin = 0;
+  var BACK = '../listen/2026-12-28_ACT/index.html', C = null, box = null, tm = 0, was = '', last = -1, fin = 0;
   var G = VSCLIP.G, kind = VSCLIP.kind;   /* 圖示、名字、一句怎麼玩、影片 ＝ vs/_clip.js（跟大螢幕同一份）*/
   function $(s) { return document.querySelector(s); }
   function back(q) { return BACK + '?g=' + VSTRY.g + (q || ''); }   /* 回到「玩哪一個遊戲？」*/
-  function steps(k) { return k === 'war' ? ['答 5 題', '選主角', '對戰', '給星星'] : k === 'stk' ? ['答 1 題', '選 1 招', '給星星'] : C && C.tr ? ['答 5 題', '給星星'] : []; }   /* 上課的四選一、換一種答題 ＝ 只有答題，不放這一條 */
+  function say() { return !!(C && C.say != null); }
+  function star() { var T = VSTRY, two = T.two ? '&two=1' : ''; return say() ? '../listen/2026-12-28_ACT/index.html?bk=say&rate=' + (/[?&](tp=sayb|lv=b)/.test(location.search) ? 'sayb' : 'say5') + two : back('&rate=' + (T.m === 'stk' ? 'me_stk' : /^me_/.test(T.m) ? T.m : 'me_vs') + two); }   /* 給星星的那一頁 */
+  function steps(k) { return k === 'say' ? ['說 5 題'].concat(C.war ? ['選主角', '對戰'] : [], C.tr ? [] : ['看成績'], ['給星星']) : k === 'war' ? ['答 5 題', '選主角', '對戰', '給星星'] : k === 'stk' ? ['答 1 題', '選 1 招', '給星星'] : C && C.tr ? ['答 5 題', '給星星'] : []; }   /* 上課的四選一、換一種答題 ＝ 只有答題，不放這一條 */
   /* ── 現在玩的是哪一個遊戲（每一場換一種 ➜ 寫出這一場、下一場是哪一個）── */
-  function now() { var pm = C && C.pm || 'four', m = ''; if (pm === 'me' || pm === 'a3') { try { m = VSA3.st().on && VSA3.st().mode || VSA3.nx() || ''; } catch (e) { } m = String(m).replace(/_1$/, ''); if (G[m]) return G[m]; try { if (A3.MODES[m] && A3.MODES[m].name) return ['⚔️', A3.MODES[m].name]; } catch (e) { } } return G[pm] || G.four; }
+  function now() { var pm = C && C.pm || 'four', m = ''; if (say() && !$('#va3') && !$('#va3w')) return ['🎤', '口說' + C.say]; if (pm === 'me' || pm === 'a3') { try { m = VSA3.st().on && VSA3.st().mode || VSA3.nx() || ''; } catch (e) { } m = String(m).replace(/_1$/, ''); if (G[m]) return G[m]; if (say()) return ['⚔️', '對戰']; try { if (A3.MODES[m] && A3.MODES[m].name) return ['⚔️', A3.MODES[m].name]; } catch (e) { } } return G[pm] || G.four; }
   function css() { if ($('#stpcss')) return; var e = document.createElement('style'); e.id = 'stpcss'; e.textContent = CSS; document.head.appendChild(e); }
   /* ── ① 上面固定一條 ── */
   function start(o) { css(); C = o; fin = 0; last = -1; was = ''; if (!box) { box = document.createElement('div'); box.id = 'stpb'; document.body.appendChild(box); } clearInterval(tm); tm = setInterval(tick, 200); tick(); }
   function stop() { clearInterval(tm); tm = 0; C = null; if (box) box.innerHTML = ''; was = ''; document.body.classList.remove('stpon'); }
   function picked(S) { return S.side.every(function (sd) { try { return !sd || !!localStorage.getItem('vsme:' + sd.id); } catch (e) { return true; } }); }
-  function tick() { var S = window.VS && VS.st(), k = C ? kind(C.pm) : '', L = steps(k), war = k === 'war', i, h, a, s, v, b, d; document.body.classList.toggle('lvt', !!$('#xlvT.on'));
+  function tick() { var S = window.VS && VS.st(), k = !C ? '' : say() ? 'say' : kind(C.pm), L = steps(k), sy = k === 'say', war = k === 'war' || sy && C.war, i, h, a, s, v, b, d; document.body.classList.toggle('lvt', !!$('#xlvT.on'));
     v = $('#vcv'); if (!S || !L.length || war && typeof VSA3 !== 'undefined' && !VSA3.on() || v && !v.hidden && v.className === 'stpc') { if (was !== '-') { was = '-'; document.body.classList.remove('stpon'); } return; }
     v = $('#va3'); b = $('#vstk'); d = ((S.r || 1) - 1) % 5 + (b || S.cur && S.cur.rev ? 1 : 0);
-    if (fin || S.over) i = L.length - 1; else if (war) i = v ? (v.querySelector('.hf') ? 1 : 2) : $('#va3w') ? 2 : b && last === 2 ? 2 : 0; else i = b && k ? 1 : 0;
+    if (sy) d = Math.min(5, (S.r || 1) - 1 + (S.side.every(function (x) { return !x || (x.a3 || []).length >= S.r; }) ? 1 : 0));
+    if (sy && S.over && !fin) i = C.tr ? L.length - 1 : L.indexOf('看成績'); else if (fin || S.over) i = L.length - 1; else if (war) i = v ? (v.querySelector('.hf') ? 1 : 2) : $('#va3w') ? 2 : b && last === 2 ? 2 : 0; else i = b && k && !sy ? 1 : 0;
     last = i; a = now(); s = [i, i === 0 && k !== 'stk' ? d : 0, a[1], war && picked(S)].join('|'); if (s === was) return; was = s; document.body.classList.add('stpon');
     h = '<b class="stpn">' + a[0] + ' ' + a[1] + '</b><span class="stpl">' + L.map(function (t, j) { var ok = j < i || war && j === 1 && i !== 1 && picked(S), dots = '', q; if (k !== 'stk' && j === 0 && i === 0) { for (q = 0; q < 5; q++) dots += '<u class="' + (q < d ? 'on' : '') + '"></u>'; } return (j ? '<i>➜</i>' : '') + '<em class="' + (j === i ? 'now' : ok ? 'ok' : '') + '"><s>' + (j === i ? j + 1 : ok ? '✔' : j + 1) + '</s>' + t + dots + '</em>'; }).join('') + '</span>' + (C.tr ? '<button type="button" class="stpx" id="stpx" aria-label="離開試玩">✕</button>' : '');
     box.innerHTML = h; if (C.tr) $('#stpx').onclick = function () { location.href = back(); }; }
@@ -39,7 +43,7 @@ var VSTP = (function () {
   /* 上課：老師按〔開始〕以後，第一頁說明。L ＝ 幾個小重點 */
   function intro(pm, L, ok) { var V = page(pm, '<button id="vok" class="vbig" type="button" disabled>▶ 我懂了，開始！</button>', L.length ? '<div class="stpk">' + L.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' : ''), b = $('#vok'); setTimeout(function () { b.disabled = false; }, window.__VSFAST ? 50 : 3000); b.onclick = function () { if (b.disabled) return; V.className = ''; V.hidden = true; ok(); }; }
   /* ── ③ 試玩的結束頁：一顆黃色按鈕 ── */
-  function end(t, again) { css(); fin = 1; tick(); var V = $('#vcv'), T = VSTRY, war = kind(C && C.pm) === 'war'; V.className = 'stpc stpe'; V.innerHTML = '<div class="vci">' + t + '</div><a class="vbig" id="stpstar" href="' + back('&rate=' + (T.m === 'stk' ? 'me_stk' : /^me_/.test(T.m) ? T.m : 'me_vs') + (T.two ? '&two=1' : '')) + '">⭐ 給星星</a><div class="stpeg"><button type="button" class="stpg" id="vty1">🔁 再玩一次</button>' + (war ? '<button type="button" class="stpg" id="vty2">⚔️ 只要對戰</button>' : '') + '<a class="stpg" href="' + back() + '">⬅ 換一個遊戲</a></div>'; V.hidden = false;
+  function end(t, again) { css(); fin = 1; tick(); var V = $('#vcv'), T = VSTRY, war = say() || kind(C && C.pm) === 'war'; V.className = 'stpc stpe'; V.innerHTML = '<div class="vci">' + t + '</div><a class="vbig" id="stpstar" href="' + star() + '">⭐ 給星星</a><div class="stpeg"><button type="button" class="stpg" id="vty1">🔁 再玩一次</button>' + (war ? '<button type="button" class="stpg" id="vty2">⚔️ 只要對戰</button>' : '') + '<a class="stpg" href="' + back() + '">⬅ ' + (say() ? '回口說首頁' : '換一個遊戲') + '</a></div>'; V.hidden = false;
     var go = function (pk) { fin = 0; last = -1; V.className = ''; again(pk); }; $('#vty1').onclick = function () { go(0); }; if (war) $('#vty2').onclick = function () { go(1); }; }
   var CSS = ':root{--sh:40px;--sv:calc(clamp(54px,8vh,74px) - 10px)}' +   /* --sh ＝ 這一條多高、--sv ＝ 分數那一排（縮 10 像素，題目的空間才跟以前一樣大）*/
     '#stpb{position:fixed;left:0;right:0;top:0;height:var(--sh);z-index:6001;display:none;align-items:center;justify-content:center;background:#0B0A26;border-bottom:1px solid rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:21px;line-height:1;white-space:nowrap;-webkit-user-select:none;user-select:none}body.stpon #stpb{display:flex}' +
