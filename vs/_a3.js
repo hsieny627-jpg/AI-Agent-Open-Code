@@ -8,7 +8,7 @@ var VSA3 = (function () {
     /* 🔒 只放改成「點一下就算、畫面不動」的（vs/a3/calm.js；老師訊息 121、122）。19 種全部改好了；2026-12-28 老師：「17 種 3D 對戰，請 放進 現場任務 左右對戰。」 */
     ORD = ['fish', 'hoop', 'light', 'kick', 'swing', 'hammer', 'beam', 'snake', 'gem', 'hockey', 'tower', 'gun', 'storm', 'dragon', 'top', 'cannon', 'race', 'siege', 'blade'],
     /* 「你就是主角」7 種（vs/a3/me*.js；主角、場景、武器 ＝ world1/）：老師 2026-12-29 訊息 137「以上這 7 種學習遊戲都可以套用在 : 所有的題目 以及 25 題闖關」➜ 現場任務 cfg.pm ＝ 'me'（7 種輪流）或 'me_race'…（只玩這一種）*/
-    MEO = ['me_blade', 'me_gem', 'me_siege', 'me_light', 'me_hoop', 'me_snake', 'me_drive'], /* 2026-12-30（老師 訊息 162：「新的賽車…請放進左右對戰的 7 種輪流」）：輪流的賽車換成新的 me_drive；原本的 me_race 還可以在大螢幕單獨選。兩種寫在同一個檔 a3/me_race.js */ NEW = ['me_race'], FL = function (m) { return m === 'me_drive' ? 'me_race' : m; }, WD = function (n) { return '../../world1/' + n; },
+    MEO = ['me_blade', 'me_gem', 'me_siege', 'me_light', 'me_hoop', 'me_snake', 'me_drive'], /* 2026-12-30（老師 訊息 162：「新的賽車…請放進左右對戰的 7 種輪流」）：輪流的賽車換成新的 me_drive；原本的 me_race 還可以在大螢幕單獨選。兩種寫在同一個檔 a3/me_race.js */ NEW = ['me_race', 'me_dv'], /* me_dv ＝ 一個畫面的賽車（2-21 預覽；選到才下載 a3/me_dv.js，不在 7 種輪流裡）*/ FL = function (m) { return m === 'me_drive' || m === 'me_dv' ? 'me_race' : m; }, WD = function (n) { return '../../world1/' + n; },
     MEK = ['three.min', WD('bend'), 'eng', WD('terr'), WD('fx'), WD('rig'), WD('hero'), function () { window.W1.Game = window.W1.Game || function () { }; window.W1.HDIR = '../world1/h/'; window.W1.RD = window.W1.RD || {}; window.W1.RIDES = window.W1.RIDES || []; }, WD('gear'), WD('ride2'), 'h/list', 'stages', 'game', 'calm', 'cast', 'kit', 'k_fire', 'm_race', 'acts', 'me', 'me_fx', 'me_pick'],
     EASY = ['hoop', 'fish'],   /* 第一場先出最容易懂的 */
     SEC = 22, st = 0, cbs = [], G = null, box = null, iv = 0, iv2 = 0, PK = null, cur = null, bad = 0, bag = [], ME = 0, BASE = '', BKY = 'vsa3bag';
@@ -18,7 +18,7 @@ var VSA3 = (function () {
   function gl() { try { var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; } }
   /* 程式：一個一個照順序下載；每個最多試 2 次 */
   function load(cb) { if (cb) { if (st === 2 || st === -1) { cb(st === 2); return; } cbs.push(cb); } if (st) return; st = 1; if (!gl()) { fin(-1); return; }
-    var L = ME ? MEK.concat(MEO.map(FL)) : KIT.concat(ORD.map(function (m) { return 'm_' + m; }));
+    var L = ME ? MEK.concat(MEO.map(FL), /me_dv/.test(ORD.join()) ? ['me_dv'] : []) : KIT.concat(ORD.map(function (m) { return 'm_' + m; }));
     (function nx(i, n) { if (i >= L.length) { try { E3.base(BASE + 'a3/'); if (typeof A3 !== 'undefined' && A3.MODES) ORD = ORD.filter(function (m) { return A3.MODES[m] && A3.MODES[m].calm; }); if (ME && !A3.ME) ORD = []; /* 🔒 只出「點一下就算、畫面不動」的（calm.js；老師訊息 121）*/ fin(ORD.length ? 2 : -1); } catch (e) { fin(-1); } return; }
       if (typeof L[i] === 'function') { L[i](); nx(i + 1, 0); return; }
       var s = document.createElement('script'); s.src = BASE + 'a3/' + L[i] + '.js'; s.onload = function () { nx(i + 1, 0); }; s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); if (n < 1) setTimeout(function () { nx(i, n + 1); }, 900); else if (/^m_/.test(L[i]) || MEO.map(FL).indexOf(L[i]) >= 0) { ORD = ORD.filter(function (m) { return 'm_' + m !== L[i] && FL(m.replace(/_1$/, '')) !== L[i]; }); nx(i + 1, 0); } else fin(-1); }; document.head.appendChild(s); })(0, 0); }

@@ -27,12 +27,12 @@ h1{margin:0;font-size:clamp(26px,min(6vh,3vw),44px);color:#FFE13A;flex:1 1 auto;
 <p class="p" id="tp" hidden>👇 點一張圖 ＝ 只玩那一關（試玩不記成績）。👥 ＝ 兩位同學上台，不用平板。</p>
 <div class="g" id="g" hidden></div>
 </div>
-<script src="fin2x3.js"></script><script src="fin2rt.js"></script><script src="f2bank.js"></script>
+<script src="fin2x3.js"></script><script src="fin2x4.js"></script><script src="fin2rt.js"></script><script src="f2bank.js"></script>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},G4=/[?&]g=4/.test(location.search),ENC=G4?window.FIN2X4:window.FIN2X3,g4=G4?'&g=4':'';
 $('gr').textContent=G4?'四年級':'三年級';
 function show(){$('lk').hidden=true;['ls','pk','go','tp','g'].forEach(function(i){$(i).hidden=false});$('pk').href='../vs/index.html?try=mix&two=1&g='+(G4?4:3)+'&tp=f2g&fr=1';var U='index.html?f2t=g&sh=5'+g4;$('go').href=U;$('ls').href='tfin2.html?x=1'+g4;
- $('g').innerHTML=Object.keys(F2SNX).map(function(s,i){return '<a class="c" href="'+U+'&sec='+s+'"><span class="im" style="background-image:url(img/x25/'+(G4?'4':'')+s+'.jpg)"></span><b>'+(i+1)+' '+F2SNX[s][1]+'</b></a>'}).join('')}
+ $('g').innerHTML=Object.keys(F2SNX).map(function(s,i){return '<a class="c" href="'+U+'&sec='+s+'"><span class="im" style="background-image:url(img/x25/'+s+'.jpg)"></span><b>'+(i+1)+' '+F2SNX[s][1]+'</b></a>'}).join('')}
 function ask(){$('lk').hidden=false}
 if(!F2.ok()||!ENC){ask();$('ms').textContent='這台電腦的瀏覽器不能解開題目（請用 https 網址打開）';return}
 var k=F2.saved();if(k)F2.dec(k,ENC).then(show,ask);else ask();
