@@ -101,6 +101,8 @@ function SAYSRC() {
   function pts(r) { var m = mul(r.md), lim = function (v, a, b) { return Math.max(a, Math.min(b, Math.round(v))); }; r.mx = m * 10;
     r.b = r.kind === 'ok' ? lim((r.hint ? r.sc * 2 : r.sc) / 10, 8, 10) : r.kind === 'off' ? (r.md === 'b' ? lim(4 + 3 * Math.min(100, r.wm != null ? r.wm : r.ac || 0) / 100, 4, 7) : lim(r.sc / 10, 1, 4)) : 0;
     r.p = (r.kind === 'ok' && !r.hint ? r.b * m : r.b) + (r.rd === 1 ? 5 : 0); return r; }
+  /* 2027-01-01 老師按〔🔒 上鎖〕（live/_xlive_rt.js 的 xhold）：說到一半 ➜ 這一次丟掉；開鎖 ➜ 重新說，10 秒重新算 */
+  var HK = null; try { window.addEventListener('xhold', function (e) { if (HK) HK(e.detail); }); } catch (e) {}
   function turn(o) {
     var my = ++TK, h = o.h, q = o.q, NF = 0, NFX = 0, TH = C.MIN, hint = 0, tries = 0, stopP = null, iniS = null, iv = 0, T = [], ended = 0, offn = 0, R = null, F = [], D = {}, WT = 0, cls = 'syh ' + (o.side ? 'r' : 'l'), BA = q.md === 'b' && !!q.it, IT = q.it, HI = !!q.hi, ASK = BA && !IT.t || HI && !!q.hi.rp, HR = 0, RA = [], RP = [], R0 = null, RQ = 0;
     var dead = function () { return my !== TK || ended || o.dead && o.dead(); }, later = function (f, n) { T.push(setTimeout(function () { if (!dead()) f(); }, ms(n))); };
@@ -150,7 +152,8 @@ function SAYSRC() {
     /* ② 說：10 秒內要開始說；說完安靜 1.2 秒自動停 */
     function speak(again) { if (dead()) return; if (!$(h, '.sym')) card(); stat('正在說'); hush('在說'); h.classList.add('on'); var t0 = now(), vo = 0, HH = [], soft = 0, bad = 0, busy = 0, B = all(h, '.sybar u'), go = $(h, '.syr .go'), TX = $(h, '.sytx'), hb = $(h, '.syhb'), said = 0, tot = C.WAIT * 1000;
       if (hint || BA && HR >= 3) hb.style.display = 'none'; else hb.style.visibility = 'visible'; TX.className = 'sytx' + (again ? ' ag' : ''); TX.innerHTML = again || (BA ? '換你說！' : '請靠近平板收音孔，大聲說'); if (BA) fit(h); go.style.strokeDashoffset = 0;
-      h._off = function () { busy = 1; clearInterval(iv); }; if (window.SAYDEMO) { D.again = tries; D.hint = hint; SAYDEMO.speak(q, h, D); }
+      h._off = function () { busy = 1; clearInterval(iv); }; var hq = 0; HK = function (on) { if (dead()) { HK = null; return; } if (on) { if (busy) return; hq = busy = 1; clearInterval(iv); (REC.drop || REC.stop)(function () {}); h.classList.remove('on'); } else if (hq) { hq = 0; speak('換你說'); } };
+      if (window.SAYDEMO) { D.again = tries; D.hint = hint; SAYDEMO.speak(q, h, D); }
       var stop = function () { if (busy || dead()) return; busy = 1; clearInterval(iv); h.classList.remove('on'); TX.className = 'sytx'; TX.innerHTML = '📊 分析中…'; hb.style.visibility = 'hidden'; REC.stop(function (rec) { if (!dead()) judge(rec); }); };
       REC.start(function (l, r, dt) { if (busy) return; r = r == null ? l / 12 : r; dt = dt || 85; HH.push(r); var V = vad(HH, NF, o.lv, dt); TH = V.th; NFX = V.lo; soft = V.soft; if (V.a < 0) vo = 0; else if ((HH.length - 1 - V.z) * dt > C.SIL) { stop(); return; } if (V.a >= 0 && !vo) { vo = now(); WT = Math.round(Math.max(0, vo - t0) / 100) / 10; TX.className = 'sytx go'; TX.innerHTML = '👂 正在聽你說…'; hb.style.visibility = 'hidden'; }
           var v = Math.min(1, r / Math.max(.03, TH * 3)); for (var i = 0; i < B.length; i++) B[i].style.transform = 'scaleY(' + (.16 + v * (.35 + .65 * Math.abs(Math.sin(now() / 90 + i * 1.7)))).toFixed(2) + ')'; },

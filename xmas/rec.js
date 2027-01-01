@@ -114,9 +114,13 @@ var REC = (function () {
   function close() { ON = false; AUTO = null; HEAL = 0; clearInterval(W); unplug(); srKill(SR); off(); }
   /* lim：{max 最長幾毫秒, sil 說完安靜多久自動停}；沒寫 ＝ 照舊 9 秒、1.3 秒。最後一句比較長、中間會停一下 ➜ 放寬（2026-12-26 第一百五十次） */
   function start(onLevel, onAuto, lim) { MXN = (lim && lim.max) || MAXMS; SLN = (lim && lim.sil) || 1300;
-    ON = true; LV = onLevel; AUTO = onAuto; SRDONE = null; HL = HEAL = SROFF = SOFT = Z2 = BADN = 0; zero(); watch();
+    ON = true; HQ = 0; QT = lim && lim.nosr ? 1 : 0; LV = onLevel; AUTO = onAuto; SRDONE = null; HL = HEAL = SROFF = SOFT = Z2 = BADN = 0; zero(); watch();
     if (FRESH || !alive()) { FRESH = 0; HEAL = 1; off(); ctx(); grab(1); return; }   /* 有的網頁「再說一次」不會先打開麥克風 */
     plug(); srStart(); }
+  /* 2027-01-01 老師按〔🔒 上鎖〕（live/_xlive_rt.js 的 xhold）：錄到一半 ➜ 先拔掉麥克風、停掉辨識；開鎖 ➜ 這一次從頭錄。drop ＝ 丟掉這一次，不分析 */
+  var HQ = 0, QT = 0;
+  function drop() { ON = false; AUTO = null; HEAL = HQ = 0; clearInterval(W); unplug(); srKill(SR); }
+  try { window.addEventListener('xhold', function (e) { if (e.detail) { if (ON && !HEAL) { HQ = 1; unplug(); srKill(SR); } return; } if (!HQ) return; HQ = 0; if (!ON) return; zero(); plug(); if (!SROFF) srStart(); if (!QT) tip(2); }); } catch (e) {}
   function zero() { BUF = []; T0 = Date.now(); VO = 0; SIL = 0; SRTXT = []; }
   function plug() {
     var my = ++GEN, a; CBN = LAST = PK = TK = 0; TP = Date.now();
@@ -144,7 +148,7 @@ var REC = (function () {
   function grab(a) { gate(mic, function (e, s) { if (!ON) { drop(s); HEAL = 0; return; } if (e) { log('heal', e.name || e); HEAL = 0; give(); return; }
     ST = s; zero(); plug(); if (!SROFF) srStart(); HEAL = 0; tip(a); }); }
   function give() { FRESH = 1; if (AUTO) { var f = AUTO; AUTO = null; f(); } }
-  function tip(a) { var d = document.getElementById('mcqtip'); if (!d) { d = document.createElement('div'); d.id = 'mcqtip'; d.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147479000;pointer-events:none;background:#0B7A3B;color:#fff;font:900 clamp(24px,3.6vh,38px)/1.3 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:12px 26px;border-radius:22px;border:3px solid #9BF5B8;text-align:center;max-width:92vw'; document.body.appendChild(d); } d.textContent = a ? '🎤 麥克風打開了，請說' : '🎤 麥克風打開了，請再說一次'; clearTimeout(TIP); TIP = setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3200); }
+  function tip(a) { var d = document.getElementById('mcqtip'); if (!d) { d = document.createElement('div'); d.id = 'mcqtip'; d.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147479000;pointer-events:none;background:#0B7A3B;color:#fff;font:900 clamp(24px,3.6vh,38px)/1.3 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:12px 26px;border-radius:22px;border:3px solid #9BF5B8;text-align:center;max-width:92vw'; document.body.appendChild(d); } d.textContent = a === 2 ? '🎤 請再說一次' : a ? '🎤 麥克風打開了，請說' : '🎤 麥克風打開了，請再說一次'; clearTimeout(TIP); TIP = setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3200); }
   function srStart() {
     var C = window.SpeechRecognition || window.webkitSpeechRecognition, r; if (!C || NOSR || SROFF) return;
     try {
@@ -158,7 +162,7 @@ var REC = (function () {
   function srKill(r) { if (!r) return; if (SR === r) SR = null; try { r.onresult = r.onerror = r.onend = r.onstart = null; r.abort(); } catch (e) {} }
   /* 停 ➜ 等 辨識 結果（最多 1.6 秒）➜ cb({pcm, sr, txt:[…], srOk, dead 整段沒有聲音進來}) */
   function stop(cb) {
-    var dead = !CBN || !PK, r = SR; ON = false; AUTO = null; HEAL = 0; clearInterval(W); unplug();
+    var dead = !CBN || !PK, r = SR; ON = false; AUTO = null; HEAL = HQ = 0; clearInterval(W); unplug();
     var n = 0, i, k = 0; for (i = 0; i < BUF.length; i++) n += BUF[i].length; var pcm = new Float32Array(n); for (i = 0; i < BUF.length; i++) { pcm.set(BUF[i], k); k += BUF[i].length; }
     var out = { pcm: pcm, sr: RATE, txt: SRTXT, srOk: false, dead: dead }, done = false;
     if (dead) { FRESH = 1; DEADN++; log('dead', DEADN); } else { DEADN = 0; if (Z2) QUIET = 1; if (HL === 2) { NOSR = true; log('sr', 'off'); } }   /* 這台安靜的時候本來就是 0（不是停住）➜ 以後不為了這個重新打開 */
@@ -291,5 +295,5 @@ var REC = (function () {
     for (i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); }
   function srGo() { SRTXT = []; SRDONE = null; srStart(); }
   function srEnd(cb) { var d = false; function f() { if (d) return; d = true; cb(SRTXT.slice()); } if (SR) { SRDONE = f; try { SR.stop(); } catch (e) { f(); } setTimeout(f, 1600); } else f(); }
-  return { srGo: srGo, srEnd: srEnd, supported: supported, gate: gate, open: open, close: close, start: start, stop: stop, ref: ref, score: score, feat: feat, dtw: dtw, CFG: CFG, CAL: CAL, clear: function () { REF = {}; }, wordMatch: wordMatch, wav: wav, CAL: CAL, srOn: function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !NOSR; } };
+  return { srGo: srGo, srEnd: srEnd, supported: supported, gate: gate, open: open, close: close, start: start, stop: stop, drop: drop, ref: ref, score: score, feat: feat, dtw: dtw, CFG: CFG, CAL: CAL, clear: function () { REF = {}; }, wordMatch: wordMatch, wav: wav, CAL: CAL, srOn: function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !NOSR; } };
 })();
