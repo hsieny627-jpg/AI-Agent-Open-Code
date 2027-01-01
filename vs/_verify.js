@@ -159,7 +159,7 @@ async function host(br, vp) { const tag = '大螢幕 ' + vp.join('×'); for (con
   ok(/vs\/index\.html\?live=0304/.test(await h.evaluate(() => taskURL())), tag + ' QR 網址 不是 vs 頁');
   /* 平板：從 現場任務 的 g3mid 頁 也 會 自己 跳 過來 */
   const t = await ctx.newPage(); t.on('pageerror', e => errs.push('平板 ' + e.message));
-  await t.addInitScript(() => { window.__VSIDS = ['30401', '30402']; localStorage.setItem('score_last', '"30401"'); localStorage.setItem('score_id_g3', '"30401"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', '30401'); localStorage.setItem('vs_h_30401', '[[50,40],[60,50],[70,60]]'); localStorage.setItem('vs_h_30402', '[[100,90],[100,100],[100,100]]'); });
+  await t.addInitScript(() => { window.__VSIDS = ['30401', '30402']; localStorage.setItem('score_last', '"30401"'); localStorage.setItem('score_id_g3', '"30401"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', '30401'); localStorage.setItem('vs_h_g3gm_vs-q1_30401', '[[50,40],[60,50],[70,60]]'); localStorage.setItem('vs_h_g3gm_vs-q1_30402', '[[100,90],[100,100],[100,100]]');   /* 2027-01-01 老師訊息 190 第 3 點：同一個主題才比 ➜ 名字裡有主題 */ });
   await t.goto(HTTP + '/g3mid/index.html?live=0304'); await t.waitForURL(/vs\/index\.html/, { timeout: 8000 }).catch(() => E.push(tag + ' g3mid 頁 沒有 跳到 vs'));
   await t.waitForSelector('#vok', { timeout: 8000 }).catch(() => {}); await t.waitForTimeout(150); await t.click('#vok').catch(() => {});
   for (let i = 0; i < 6; i++) { const st = await playRound(t, [1, 1]); await waitNext(t, st.r); }
