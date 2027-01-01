@@ -691,7 +691,10 @@ var VS = (function () {
   /* 🏫 教室前面的觸控螢幕：兩位學生上台 PK（不用平板；規格 vs/_try.js 最上面）*/
   function frGo() { var g = VSTRY.g, mk = function (k) { return { id: 't' + (k + 1), n: 0, ok: 0, pt: 0, lr: 0, Q: [], pend: [], seen: VSTRY.seen[k].slice(), W: [], b: null, rn: 1, redo: [] }; },
       on = function () { S = { vm: 'e', side: [mk(0), mk(1)], r: 0, F: famBag(), bag: [], t0: Date.now(), over: 0, max: 0 }; BM.v = 0; BM.show = 0; beamOn(); document.body.classList.add('playing'); $('#vmode').textContent = '不記成績'; $('#vcv').hidden = true; scores(); round(); },
-      full = function () { var d = document.documentElement; if (window.__VSFAST || document.fullscreenElement || !d.requestFullscreen) { on(); return; } var go1 = 0, go = function () { if (!go1) { go1 = 1; setTimeout(on, 350); } }; try { d.requestFullscreen().then(go, go); } catch (e) { go(); } setTimeout(go, 900); },
+      /* 第一組 ➜ 先看怎麼玩；每一組 ➜ 先演「全程安靜」，兩位都按〔我會用心做到〕才開始（老師 2026-12-29 訊息 143，🔒 永久）*/
+      hush = function () { if (typeof QUIET === 'undefined') { on(); return; } QUIET.play({ who: ['👈 左邊', '右邊 👉'], tap: unlockAU, done: on }); },
+      rule = function () { if (VSTRY.rl || !NW() || window.__VSFAST) { hush(); return; } VSTRY.rl = 1; $('#vcv').hidden = true; VSTP.intro('me', ['👈👉 兩個人的題目不一樣', '⏱ 一題 ' + Math.round(T / 1000) + ' 秒', '⚡ 答對又快，分數高'], hush); },
+      full = function () { var d = document.documentElement; if (window.__VSFAST || document.fullscreenElement || !d.requestFullscreen) { rule(); return; } var go1 = 0, go = function () { if (!go1) { go1 = 1; setTimeout(rule, 350); } }; try { d.requestFullscreen().then(go, go); } catch (e) { go(); } setTimeout(go, 900); },
       ask = function () { cover('<span class="vih">👈 左邊一位　右邊一位 👉</span>', '每人答 5 題 ➜ PK 對戰！', '<button id="vtg" class="vbig">▶ 開始</button>'); $('#vtg').onclick = full; };
     CRP = { room: '0' + g + '99', t: 0, tg: g, vn: 25, vm: 'e', pm: 'me' }; T = window.__VSFAST ? 4000 : 20000; VSTRY.bar(); VSA3.use('me'); VSA3.load();
     /* 換兩位同學：分數從 0 開始；前面兩組出過的題目先不出（題庫快用完 ➜ 只避開最近 20 題）*/
