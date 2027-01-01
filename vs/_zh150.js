@@ -24,15 +24,19 @@ var VSZH = (function () {
   function own(q) { var M = {}, L = q.gl ? [].concat.apply([], q.gl.map(function (l) { return l.t; })) : q.ag || [];
     for (var i = 0; i < L.length; i++) { var a = L[i]; if (!a || !a[0] || !/[A-Za-z]/.test(a[0])) continue; var w = String(a[0]), z = String(a[1] || ''); M[nrm(w)] = z;
       for (var j = i + 1; j < L.length && L[j] && /^['’]/.test(String(L[j][0] || '')); j++) { w += L[j][0]; z += L[j][1] || ''; M[nrm(w)] = z; } }
+    /* 同一題裡，同一個字有兩種中文（a bird 一隻、a fish 一條）➜ 記住「這個字＋下一個字」，以前一律用最後一個 ＝ 「一條 鳥」*/
+    for (var g = 0; g + 1 < L.length; g++) { var a1 = L[g], a2 = L[g + 1]; if (a1 && a2 && /[A-Za-z]/.test(a1[0] || '') && /^[A-Za-z]/.test(a2[0] || '') && M[nrm(a1[0])] !== String(a1[1] || '')) M['\u0002' + nrm(a1[0]) + ' ' + nrm(a2[0])] = String(a1[1] || ''); }
     return M; }
   /* 一個字的中文；undefined ＝ 查不到。first ＝ 句子的第一個字 */
   function zhOf(w, nx, M, first) { var k = nrm(w), n = nrm(nx || ''), z = Object.prototype.hasOwnProperty.call(M, k) && (M[k] || k === 'to' || k === 'the') ? M[k] : undefined;
+    if (M['\u0002' + k + ' ' + n]) return M['\u0002' + k + ' ' + n].replace(/[。？！，]/g, '');
     if (/^['’](m|s|re)$/i.test(w)) return '是';
     if (k === 'do' && /^(you|they|we)$/.test(n)) return first ? '嗎' : '';   /* 問句開頭的 Do ＝ 嗎；What do you… 的 do 不翻；Yes, I do. 的 do ＝ 有 */
     if (k === 'does') return first ? '嗎' : '';
-    if (k === 'the') return ROOM.test(n) ? '這間' : z !== undefined ? z : /^(piano|drums|guitar|park)$/.test(n) ? '' : '這';
+    if (k === 'the') return ROOM.test(n) ? '這間' : z !== undefined ? z : api.C && api.X && api.X.the ? api.X.the : /^(piano|drums|guitar|park)$/.test(n) ? '' : '這';
     if (k === 'a' || k === 'an') return z || (n === 'fish' ? '一條' : ANI.test(n) ? '一隻' : MAN.test(n) ? '一位' : '一個');
     if (z !== undefined) return z.replace(/[。？！，]/g, '');
+    var m0 = api.C && api.X && /^([a-z]+)'(m|s|re)$/.exec(k); if (m0 && api.X[m0[1]] && !api.X[k]) return api.X[m0[1]] + BE[m0[2]];   /* 3D 闖關 25 題：It’s ＝ 牠是、Where’s ＝ 在哪裡是（跟一人一台同一份）*/
     if (api.X && Object.prototype.hasOwnProperty.call(api.X, k)) return api.X[k];   /* 期末主題：題庫自己的逐字中文（加密，平板上才有）*/
     if (Object.prototype.hasOwnProperty.call(W, k)) return W[k];
     if (/s$/.test(k) && Object.prototype.hasOwnProperty.call(W, k.slice(0, -1))) return W[k.slice(0, -1)];   /* doctors ＝ doctor */
@@ -46,10 +50,11 @@ var VSZH = (function () {
     if (R.filter(function (x) { return x[1] === null; }).length !== Z.length || R.length < 2) return null; R.forEach(function (x) { if (x[1] === null) x[1] = Z.shift(); }); return R; }
   /* 把 hs（一個或好幾個元素：上面的提示句、題目）裡的英文字包成〔字／中文〕兩層；回傳 false ＝ 有字查不到，什麼都不改（查不到的字在 VSZH.miss）*/
   /* 同一個字在不同句子裡的中文（期末題庫的 CX，跟 g3mid/_fin2ui.js zhAt 同一份）：一次問好幾個人的 you ＝ 你們、No＋東西 的 No ＝ 沒有 */
-  function cxz(T, i, gap, tail) { var C = api.C; if (!C || T[i].bl) return; var K = [], at = 0, pu = function (s) { (String(s).match(/[.,?!]/g) || []).forEach(function (x) { K.push(x); }); };
-    for (var j = Math.max(0, i - 2); j < T.length && j <= i + 2; j++) { if (j > Math.max(0, i - 2)) pu(gap(T[j - 1], T[j])); if (j === i) at = K.length; K.push(T[j].bl ? '＿' : nrm(T[j].w)); } if (j === T.length) pu(tail(T[j - 1]));
-    var k = function (n) { return K[at + n] || ''; }, a = k(0), c = [k(-2) + ' ' + k(-1) + '>' + a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1), k(-1) + '>' + a];
-    for (var z = 0; z < 4; z++) if (own_(C, c[z])) return C[c[z]]; }
+  function cxz(T, i, gap, tail) { var C = api.C; if (!C || T[i].bl) return; var K = [], at = 0, ap = 0, pu = function (s) { (String(s).match(/[.,?!]/g) || []).forEach(function (x) { K.push(x); }); },
+      sp = function (w) { var m = /^([a-z]+)('(?:s|m|re))$/.exec(nrm(w)); return m ? [m[1], m[2]] : [nrm(w)]; };   /* 題庫的寫法 ＝ it 's time（縮寫拆開）*/
+    for (var j = Math.max(0, i - 2); j < T.length && j <= i + 2; j++) { if (j > Math.max(0, i - 2)) pu(gap(T[j - 1], T[j])); if (j === i) at = K.length; if (T[j].bl) K.push('＿'); else { var y = sp(T[j].w); K.push.apply(K, y); if (j === i) ap = y.length - 1; } } if (j === T.length) pu(tail(T[j - 1]));
+    var look = function (at) { var k = function (n) { return K[at + n] || ''; }, a = k(0), c = [k(-2) + ' ' + k(-1) + '>' + a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1), k(-1) + '>' + a];
+      for (var z = 0; z < 4; z++) { if (own_(C, c[z])) return C[c[z]]; var w = c[z].replace(/＿/g, '___'); /* 題庫把空格寫成 ___ */ if (own_(C, w)) return C[w]; } }, v = look(at), v2; if (v === undefined || !ap) return v; v2 = look(at + 1); return v + (v2 === undefined ? '是' : v2); }
   function mark(hs, q) { hs = [].concat(hs).filter(Boolean); api.miss = '';
     var M = own(q), LN = [[]], n = 0, d = document.createElement('div'); d.innerHTML = String((q.ot || q.o || [''])[0]); var ANS = (d.textContent.match(/[A-Za-z][A-Za-zé’']*/g) || []); if (ANS.length > 3 || /[\u4e00-\u9fff]/.test(d.textContent)) ANS = [];
     /* 一行一行收：文字、空格 */

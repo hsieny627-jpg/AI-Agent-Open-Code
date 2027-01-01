@@ -2944,15 +2944,19 @@ var VSZH = (function () {
   function own(q) { var M = {}, L = q.gl ? [].concat.apply([], q.gl.map(function (l) { return l.t; })) : q.ag || [];
     for (var i = 0; i < L.length; i++) { var a = L[i]; if (!a || !a[0] || !/[A-Za-z]/.test(a[0])) continue; var w = String(a[0]), z = String(a[1] || ''); M[nrm(w)] = z;
       for (var j = i + 1; j < L.length && L[j] && /^['’]/.test(String(L[j][0] || '')); j++) { w += L[j][0]; z += L[j][1] || ''; M[nrm(w)] = z; } }
+    /* 同一題裡，同一個字有兩種中文（a bird 一隻、a fish 一條）➜ 記住「這個字＋下一個字」，以前一律用最後一個 ＝ 「一條 鳥」*/
+    for (var g = 0; g + 1 < L.length; g++) { var a1 = L[g], a2 = L[g + 1]; if (a1 && a2 && /[A-Za-z]/.test(a1[0] || '') && /^[A-Za-z]/.test(a2[0] || '') && M[nrm(a1[0])] !== String(a1[1] || '')) M['\u0002' + nrm(a1[0]) + ' ' + nrm(a2[0])] = String(a1[1] || ''); }
     return M; }
   /* 一個字的中文；undefined ＝ 查不到。first ＝ 句子的第一個字 */
   function zhOf(w, nx, M, first) { var k = nrm(w), n = nrm(nx || ''), z = Object.prototype.hasOwnProperty.call(M, k) && (M[k] || k === 'to' || k === 'the') ? M[k] : undefined;
+    if (M['\u0002' + k + ' ' + n]) return M['\u0002' + k + ' ' + n].replace(/[。？！，]/g, '');
     if (/^['’](m|s|re)$/i.test(w)) return '是';
     if (k === 'do' && /^(you|they|we)$/.test(n)) return first ? '嗎' : '';   /* 問句開頭的 Do ＝ 嗎；What do you… 的 do 不翻；Yes, I do. 的 do ＝ 有 */
     if (k === 'does') return first ? '嗎' : '';
-    if (k === 'the') return ROOM.test(n) ? '這間' : z !== undefined ? z : /^(piano|drums|guitar|park)$/.test(n) ? '' : '這';
+    if (k === 'the') return ROOM.test(n) ? '這間' : z !== undefined ? z : api.C && api.X && api.X.the ? api.X.the : /^(piano|drums|guitar|park)$/.test(n) ? '' : '這';
     if (k === 'a' || k === 'an') return z || (n === 'fish' ? '一條' : ANI.test(n) ? '一隻' : MAN.test(n) ? '一位' : '一個');
     if (z !== undefined) return z.replace(/[。？！，]/g, '');
+    var m0 = api.C && api.X && /^([a-z]+)'(m|s|re)$/.exec(k); if (m0 && api.X[m0[1]] && !api.X[k]) return api.X[m0[1]] + BE[m0[2]];   /* 3D 闖關 25 題：It’s ＝ 牠是、Where’s ＝ 在哪裡是（跟一人一台同一份）*/
     if (api.X && Object.prototype.hasOwnProperty.call(api.X, k)) return api.X[k];   /* 期末主題：題庫自己的逐字中文（加密，平板上才有）*/
     if (Object.prototype.hasOwnProperty.call(W, k)) return W[k];
     if (/s$/.test(k) && Object.prototype.hasOwnProperty.call(W, k.slice(0, -1))) return W[k.slice(0, -1)];   /* doctors ＝ doctor */
@@ -2966,10 +2970,11 @@ var VSZH = (function () {
     if (R.filter(function (x) { return x[1] === null; }).length !== Z.length || R.length < 2) return null; R.forEach(function (x) { if (x[1] === null) x[1] = Z.shift(); }); return R; }
   /* 把 hs（一個或好幾個元素：上面的提示句、題目）裡的英文字包成〔字／中文〕兩層；回傳 false ＝ 有字查不到，什麼都不改（查不到的字在 VSZH.miss）*/
   /* 同一個字在不同句子裡的中文（期末題庫的 CX，跟 g3mid/_fin2ui.js zhAt 同一份）：一次問好幾個人的 you ＝ 你們、No＋東西 的 No ＝ 沒有 */
-  function cxz(T, i, gap, tail) { var C = api.C; if (!C || T[i].bl) return; var K = [], at = 0, pu = function (s) { (String(s).match(/[.,?!]/g) || []).forEach(function (x) { K.push(x); }); };
-    for (var j = Math.max(0, i - 2); j < T.length && j <= i + 2; j++) { if (j > Math.max(0, i - 2)) pu(gap(T[j - 1], T[j])); if (j === i) at = K.length; K.push(T[j].bl ? '＿' : nrm(T[j].w)); } if (j === T.length) pu(tail(T[j - 1]));
-    var k = function (n) { return K[at + n] || ''; }, a = k(0), c = [k(-2) + ' ' + k(-1) + '>' + a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1), k(-1) + '>' + a];
-    for (var z = 0; z < 4; z++) if (own_(C, c[z])) return C[c[z]]; }
+  function cxz(T, i, gap, tail) { var C = api.C; if (!C || T[i].bl) return; var K = [], at = 0, ap = 0, pu = function (s) { (String(s).match(/[.,?!]/g) || []).forEach(function (x) { K.push(x); }); },
+      sp = function (w) { var m = /^([a-z]+)('(?:s|m|re))$/.exec(nrm(w)); return m ? [m[1], m[2]] : [nrm(w)]; };   /* 題庫的寫法 ＝ it 's time（縮寫拆開）*/
+    for (var j = Math.max(0, i - 2); j < T.length && j <= i + 2; j++) { if (j > Math.max(0, i - 2)) pu(gap(T[j - 1], T[j])); if (j === i) at = K.length; if (T[j].bl) K.push('＿'); else { var y = sp(T[j].w); K.push.apply(K, y); if (j === i) ap = y.length - 1; } } if (j === T.length) pu(tail(T[j - 1]));
+    var look = function (at) { var k = function (n) { return K[at + n] || ''; }, a = k(0), c = [k(-2) + ' ' + k(-1) + '>' + a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1) + ' ' + k(2), a + ' ' + k(1), k(-1) + '>' + a];
+      for (var z = 0; z < 4; z++) { if (own_(C, c[z])) return C[c[z]]; var w = c[z].replace(/＿/g, '___'); /* 題庫把空格寫成 ___ */ if (own_(C, w)) return C[w]; } }, v = look(at), v2; if (v === undefined || !ap) return v; v2 = look(at + 1); return v + (v2 === undefined ? '是' : v2); }
   function mark(hs, q) { hs = [].concat(hs).filter(Boolean); api.miss = '';
     var M = own(q), LN = [[]], n = 0, d = document.createElement('div'); d.innerHTML = String((q.ot || q.o || [''])[0]); var ANS = (d.textContent.match(/[A-Za-z][A-Za-zé’']*/g) || []); if (ANS.length > 3 || /[\u4e00-\u9fff]/.test(d.textContent)) ANS = [];
     /* 一行一行收：文字、空格 */
@@ -3047,7 +3052,7 @@ var VSA3 = (function () {
     /* 🔒 只放改成「點一下就算、畫面不動」的（vs/a3/calm.js；老師訊息 121、122）。19 種全部改好了；2026-12-28 老師：「17 種 3D 對戰，請 放進 現場任務 左右對戰。」 */
     ORD = ['fish', 'hoop', 'light', 'kick', 'swing', 'hammer', 'beam', 'snake', 'gem', 'hockey', 'tower', 'gun', 'storm', 'dragon', 'top', 'cannon', 'race', 'siege', 'blade'],
     /* 「你就是主角」7 種（vs/a3/me*.js；主角、場景、武器 ＝ world1/）：老師 2026-12-29 訊息 137「以上這 7 種學習遊戲都可以套用在 : 所有的題目 以及 25 題闖關」➜ 現場任務 cfg.pm ＝ 'me'（7 種輪流）或 'me_race'…（只玩這一種）*/
-    MEO = ['me_blade', 'me_gem', 'me_siege', 'me_light', 'me_hoop', 'me_snake', 'me_drive'], /* 2026-12-30（老師 訊息 162：「新的賽車…請放進左右對戰的 7 種輪流」）：輪流的賽車換成新的 me_drive；原本的 me_race 還可以在大螢幕單獨選。兩種寫在同一個檔 a3/me_race.js */ NEW = ['me_race'], FL = function (m) { return m === 'me_drive' ? 'me_race' : m; }, WD = function (n) { return '../../world1/' + n; },
+    MEO = ['me_blade', 'me_gem', 'me_siege', 'me_light', 'me_hoop', 'me_snake', 'me_drive'], /* 2026-12-30（老師 訊息 162：「新的賽車…請放進左右對戰的 7 種輪流」）：輪流的賽車換成新的 me_drive；原本的 me_race 還可以在大螢幕單獨選。兩種寫在同一個檔 a3/me_race.js */ NEW = ['me_race', 'me_dv'], /* me_dv ＝ 一個畫面的賽車（2-21 預覽；選到才下載 a3/me_dv.js，不在 7 種輪流裡）*/ FL = function (m) { return m === 'me_drive' || m === 'me_dv' ? 'me_race' : m; }, WD = function (n) { return '../../world1/' + n; },
     MEK = ['three.min', WD('bend'), 'eng', WD('terr'), WD('fx'), WD('rig'), WD('hero'), function () { window.W1.Game = window.W1.Game || function () { }; window.W1.HDIR = '../world1/h/'; window.W1.RD = window.W1.RD || {}; window.W1.RIDES = window.W1.RIDES || []; }, WD('gear'), WD('ride2'), 'h/list', 'stages', 'game', 'calm', 'cast', 'kit', 'k_fire', 'm_race', 'acts', 'me', 'me_fx', 'me_pick'],
     EASY = ['hoop', 'fish'],   /* 第一場先出最容易懂的 */
     SEC = 22, st = 0, cbs = [], G = null, box = null, iv = 0, iv2 = 0, PK = null, cur = null, bad = 0, bag = [], ME = 0, BASE = '', BKY = 'vsa3bag';
@@ -3057,7 +3062,7 @@ var VSA3 = (function () {
   function gl() { try { var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; } }
   /* 程式：一個一個照順序下載；每個最多試 2 次 */
   function load(cb) { if (cb) { if (st === 2 || st === -1) { cb(st === 2); return; } cbs.push(cb); } if (st) return; st = 1; if (!gl()) { fin(-1); return; }
-    var L = ME ? MEK.concat(MEO.map(FL)) : KIT.concat(ORD.map(function (m) { return 'm_' + m; }));
+    var L = ME ? MEK.concat(MEO.map(FL), /me_dv/.test(ORD.join()) ? ['me_dv'] : []) : KIT.concat(ORD.map(function (m) { return 'm_' + m; }));
     (function nx(i, n) { if (i >= L.length) { try { E3.base(BASE + 'a3/'); if (typeof A3 !== 'undefined' && A3.MODES) ORD = ORD.filter(function (m) { return A3.MODES[m] && A3.MODES[m].calm; }); if (ME && !A3.ME) ORD = []; /* 🔒 只出「點一下就算、畫面不動」的（calm.js；老師訊息 121）*/ fin(ORD.length ? 2 : -1); } catch (e) { fin(-1); } return; }
       if (typeof L[i] === 'function') { L[i](); nx(i + 1, 0); return; }
       var s = document.createElement('script'); s.src = BASE + 'a3/' + L[i] + '.js'; s.onload = function () { nx(i + 1, 0); }; s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); if (n < 1) setTimeout(function () { nx(i, n + 1); }, 900); else if (/^m_/.test(L[i]) || MEO.map(FL).indexOf(L[i]) >= 0) { ORD = ORD.filter(function (m) { return 'm_' + m !== L[i] && FL(m.replace(/_1$/, '')) !== L[i]; }); nx(i + 1, 0); } else fin(-1); }; document.head.appendChild(s); })(0, 0); }
@@ -3585,7 +3590,7 @@ var VS = (function () {
     h.innerHTML = ok ? '<div class="vfh">✅ 答對 了！<b>＋' + p + '</b>' + (S.cur.first === k + 1 && S.side[1 - k] ? '<i>⚡ 搶先！</i>' : '') + (c.rc ? '<i>✨ 學會 了！</i>' : '') + '</div>' + (S.side[1 - k] && em > 1 ? '<div class="vcombo">' + (S.side[k].st >= 3 ? '🔥 ' + S.side[k].st + ' 連對' : '👑 決勝') + '・能量 ✖' + em + '</div>' : '') + '<div class="vrgt">' + (RT[1] ? '<div class="vok">' + RT[0] + '</div>' + RT[1] : '') + gl + '</div>'
       : '<div class="vfh">' + (c.pick == null ? '⏰ 時間 到' : '❌ 再 想 一下') + (em <= -3 ? '<small class="vcz">🔥 連對 歸零（不 扣 分）</small>' : '') + '</div>' +
         (c.pick != null ? '<div class="vme vwrg en"><span>✖ 你 選 的</span><s>' + (c.my != null ? esc(c.my) : q.dg ? '' : q.html ? q.o[c.pick] : esc(q.o[c.pick])) + '</s></div>' : '') +
-        '<div class="vrgt"><div class="vok">' + RT[0] + '</div>' + RT[1] + gl + '</div>' + (c.pick != null && q.h[c.pick] && !c.noh ? '<div class="vwhy">💡 ' + esc(q.h[c.pick]).replace(/\u0001(\d)/g, '<b class="k$1">').replace(/\u0002/g, '</b>') + '</div>' : '') + '<div class="vnext">🔁 等一下 會 換 一個 字 再 考 一次 ' + RP2BTN() + '</div>';
+        '<div class="vrgt"><div class="vok">' + RT[0] + '</div>' + RT[1] + gl + '</div>' + (c.pick != null && q.h[c.pick] && !c.noh ? '<div class="vwhy' + (q.pas ? ' pas' : '') + '">💡 ' + esc(q.h[c.pick]).replace(/\u0001(\d)/g, '<b class="k$1">').replace(/\u0002/g, '</b>') + '</div>' : '') + '<div class="vnext">🔁 等一下 會 換 一個 字 再 考 一次 ' + RP2BTN() + '</div>';
     var sb = h.querySelector('.sybx'); if (sb) { var vy = h.querySelector('.vwhy'); if (vy) vy.parentNode.removeChild(vy); /* 動畫裡已經說了 */ SYCUT.still(sb, q.sy); }
     /* 2026-12-05 第七十二次 C2：答錯 的 關鍵字 紅底、正確 答案 的 關鍵字 金黃 底＋發光；預設 唸 1 次＋〔🔁 唸 2 次〕（score/_kw.js）*/
     if (q.hw && window.VSHW) { var bx = document.createElement('div'); bx.className = 'vhwok'; bx.appendChild(VSHW.letter(q.hw, Math.min(130, Math.max(80, innerHeight * .12)))); var at = h.querySelector('.vgls,.vgl'); if (at) at.parentNode.insertBefore(bx, at); }
@@ -3623,7 +3628,7 @@ var VS = (function () {
   /* 老師 2026-12-30 訊息 169：一樣／不一樣的題目 ➜ 兩個字放在一起比；不同的音兩種顏色（藍、橘），一樣的 ＝ 綠；上面是注音，字下面是中文 */
   function cmpHTML(q) { var C = q.cmp, one = C.same && q.gl.length === 1; return '<div class="vgls vcmp' + (one ? ' one' : '') + (C.L.some(function (x) { return x[0].length > 4; }) ? ' f2lg' : '') + '">' + q.gl.map(function (l, j) { var x = C.L[j], r = x[2]; return '<div class="vgl en k' + r[2] + '"><em class="f2kt">' + (one ? '👀 看到 ＝ 🎧 聽到' : esc(x[4])) + '</em><em class="f2kz">' + (esc(x[5]).replace(/\^(.)/, '<sup>$1</sup>') || '&nbsp;') + '</em><span class="w"><b>' + esc(x[0].slice(0, r[0])) + '<u class="f2h k' + r[2] + '">' + esc(x[0].slice(r[0], r[1])) + '</u>' + esc(x[0].slice(r[1])) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span></div>'; }).join('<div class="f2kx">' + (C.same ? '＝' : '≠') + '</div>') + '</div>'; }
   function glHTML(q) { if (q.cmp) return cmpHTML(q); var n = 0; q.gl.forEach(function (l) { n += l.t.length; });
-    return '<div class="vgls' + (n > 9 ? ' long' : '') + '">' + q.gl.map(function (l) { return '<div class="vgl en' + (l.t[0] && l.t[0][4] != null ? ' vll' : '') + (l.t.some(function (x) { return /\bbk\b/.test(x[5] || ''); }) ? ' v2r' : '') + '">' + l.t.map(function (x) { if (x[4] != null) return (/\bbk\b/.test(x[5] || '') ? '<i class="vbk"></i>' : '') + '<span class="wl ' + (x[5] || '') + '" data-au="' + x[4] + '"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; return '<span class="w' + (x[2] ? ' pu' : '') + (TOPIC && TOPIC.mix && /^[’']/.test(x[0]) ? ' ct' : '') + '"><b>' + (x[3] ? esc(x[0].slice(0, x[3][0])) + '<u class="f2h' + (x[3][2] ? ' k' + x[3][2] : '') + '">' + esc(x[0].slice(x[3][0], x[3][1])) + '</u>' + esc(x[0].slice(x[3][1])) : esc(x[0])) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') + '</div>'; }).join('') + '</div>' + (q.wd ? '<div class="vgl en vwd"><span class="w"><b>' + esc(q.wd[0]) + '</b><small class="keepsp">' + esc(q.wd[1]) + '</small></span></div>' : '<div class="vaz keepsp">' + esc(q.az) + '</div>'); }
+    return '<div class="vgls' + (n > 9 ? ' long' : '') + (q.pas ? ' pas' : '') + '">' + q.gl.map(function (l) { return '<div class="vgl en' + (l.t[0] && l.t[0][4] != null ? ' vll' : '') + (l.t.some(function (x) { return /\bbk\b/.test(x[5] || ''); }) ? ' v2r' : '') + '">' + l.t.map(function (x) { if (x[4] != null) return (/\bbk\b/.test(x[5] || '') ? '<i class="vbk"></i>' : '') + '<span class="wl ' + (x[5] || '') + '" data-au="' + x[4] + '"><b>' + esc(x[0]) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; return '<span class="w' + (x[2] ? ' pu' : '') + (TOPIC && TOPIC.mix && /^[’']/.test(x[0]) ? ' ct' : '') + '"><b>' + (x[3] ? esc(x[0].slice(0, x[3][0])) + '<u class="f2h' + (x[3][2] ? ' k' + x[3][2] : '') + '">' + esc(x[0].slice(x[3][0], x[3][1])) + '</u>' + esc(x[0].slice(x[3][1])) : esc(x[0])) + '</b><small class="keepsp">' + esc(x[1]) + '</small></span>'; }).join('') + '</div>'; }).join('') + '</div>' + (q.wd ? '<div class="vgl en vwd"><span class="w"><b>' + esc(q.wd[0]) + '</b><small class="keepsp">' + esc(q.wd[1]) + '</small></span></div>' : '<div class="vaz keepsp">' + esc(q.az) + '</div>'); }
   /* 2026-12-25 第一百五十次（🎰 拼音拉霸機）：一個字母一個字母比 ➜ 你選的只紅「不一樣的字母」，正確答案同一格綠框 */
   function ltrDiff(h) { var V = h.querySelectorAll('.vll'), R = V.length ? V[V.length - 1].querySelectorAll('.wl') : [], s = h.querySelector('.vme s'), any = 0; if (!s) return;
     [].forEach.call(s.querySelectorAll('[data-p]'), function (e) { var r = R[+e.getAttribute('data-p')], b = r && r.querySelector('b'); if (!b || b.textContent === e.textContent) return; e.classList.add('kwx'); r.classList.add('lk'); any = 1; });
@@ -3868,7 +3873,7 @@ var VS = (function () {
         login(function (A, B) { (sy ? s5Begin : begin)('e', A, B); }); }); } }   /* 老師 2026-12-29 訊息 140：兩個人的題目一定不同（以前的〔同 一題〕作廢）*/
   /* 主題 題目：vs/t/年級_主題.js ➜ VST(資料)；載入 失敗 ＝ 用 專用 題 */
   function loadTopic(tp, cb) { TOPIC = null; if (!tp) { cb(); return; } var done = false, fin = function () { if (done) return; done = true; cb(); };
-    window.VST = function (d) { if (window.VSZH) { VSZH.X = d.zx || null; VSZH.C = d.cx || null; } TOPIC = { k: d.k, nm: d.nm, seq: d.seq || 0, sq5: d.sq5 || 0, sqp: d.sqp || 0, bag: d.bag, mix: d.mix, md: d.md, zx: d.zx, art: d.art, B: d.qs.map(function (q) { return { f: q.f || 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, fx: q.fx, nx: q.nx, ls: q.ls, dg: q.dg, hw: q.hw, g: q.g, ts: q.ts, ra: q.ra, pma: q.pma, rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, sy: q.sy, cmp: q.cmp }; }), ls: d.ls, max: d.max };
+    window.VST = function (d) { if (window.VSZH) { VSZH.X = d.zx || null; VSZH.C = d.cx || null; } TOPIC = { k: d.k, nm: d.nm, seq: d.seq || 0, sq5: d.sq5 || 0, sqp: d.sqp || 0, bag: d.bag, mix: d.mix, md: d.md, zx: d.zx, art: d.art, B: d.qs.map(function (q) { return { f: q.f || 't', html: 1, cue: '', q: q.t, o: q.o, ot: q.ot, h: q.h, ag: q.ag, az: q.az, say: q.ae, au: q.au, i: q.i, gl: q.gl, pk: q.pk, rec1: q.rec1, fx: q.fx, nx: q.nx, ls: q.ls, dg: q.dg, hw: q.hw, g: q.g, ts: q.ts, ra: q.ra, pma: q.pma, rt: q.rt, nk: q.nk, sq: q.sq, wd: q.wd, sy: q.sy, cmp: q.cmp, pas: q.pas }; }), ls: d.ls, max: d.max };
       if (d.tmin && (!window.__VSFAST || window.__VSTMIN)) T = Math.max(T, d.tmin * 1000);   /* 第七十一次：拖曳、短文 一題 至少 幾 秒（老師 選 的 比較 短 也 一樣）*/
       var st = document.getElementById('vstcss'); if (!st) { st = document.createElement('style'); st.id = 'vstcss'; document.head.appendChild(st); } st.textContent = d.css || ''; fin(); };
     if (/^f2[a-eg]$/.test(tp)) { f2Topic(tp, cb); return; }
@@ -3929,7 +3934,7 @@ var VSCLIP = (function () {
   var G = {
     four: ['🅰', '四選一', '點一個答案'], stk: ['⚡', '答對就出招', '答對 1 題，選 1 招'],
     me_drive: ['🏎', '極速賽車', '按住加速，左右滑，衝過對的光門'], me_hoop: ['🏀', '空中灌籃', '點對的字，球就投進去'], me_siege: ['🏹', '彈弓攻城', '往後拉，放開，射對的字'], me_blade: ['⚔️', '劍氣對決', '手指劃過去，切開對的字'],
-    me_light: ['🔆', '神殿光束', '轉時光輪，照到對的字就放開'], me_snake: ['🐉', '神龍爭霸', '手指帶你的龍，去吃對的字'], me_gem: ['💎', '水晶連線', '手指連起來，連成一句'], me_race: ['🏍', '原本的賽車', '左右滑，開到對的字'],
+    me_light: ['🔆', '神殿光束', '轉時光輪，照到對的字就放開'], me_snake: ['🐉', '神龍爭霸', '手指帶你的龍，去吃對的字'], me_gem: ['💎', '水晶連線', '手指連起來，連成一句'], me_race: ['🏍', '原本的賽車', '左右滑，開到對的字'], me_dv: ['🏎', '極速賽車：一個畫面', '手指放在下面左右滑，衝過對的光門'],
     me: ['🔀', '每一場換一種', '答 5 題，就玩一場新的遊戲'], a3: ['👆', '點一下的 19 種', '點對的字，你的戰士就出招'],
     dragon: ['🐾', '戰士寵物', '點對的光球，寵物去拿回來'], tf: ['⭕', '真假兩步', '先選對不對，再點錯的字'], spot: ['🔍', '找碴掃描', '點錯的字，換成對的'], train: ['🚂', '句子列車', '點兩節車廂，交換位置'], balloon: ['☄️', '流星符文', '流星飛走以前，點對的'], auto: ['🔀', '每一題換一種', '一題換一種答題方式']
   };
