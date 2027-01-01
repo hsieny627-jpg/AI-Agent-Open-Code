@@ -9,9 +9,9 @@
 body{background:#05081C;color:#fff;font-family:"Andika","Noto Sans TC","PingFang TC",sans-serif}
 .w{min-height:100%;max-width:1320px;margin:0 auto;padding:1.6vh 18px 2vh;display:flex;flex-direction:column;gap:1.6vh}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(28px,6.6vh,46px);color:#FFE13A;flex:1 1 auto;white-space:nowrap}
-.go{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(54px,11.6vh,84px);padding:4px 30px;border-radius:18px;background:#2BD46A;color:#04210F;font-size:clamp(25px,5.4vh,38px);text-decoration:none;box-shadow:0 0 22px rgba(43,212,106,.45)}
-.ls{display:inline-flex;align-items:center;min-height:44px;padding:2px 16px;border-radius:99px;border:2px solid #7C8CB4;color:#DCE5FF;font-size:20px;text-decoration:none}
+h1{margin:0;font-size:clamp(26px,6vh,44px);color:#FFE13A;flex:1 1 auto;white-space:nowrap}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(54px,11.6vh,84px);padding:4px 24px;border-radius:18px;background:#2BD46A;color:#04210F;font-size:clamp(25px,5.4vh,38px);text-decoration:none;box-shadow:0 0 22px rgba(43,212,106,.45)}
+.go.pk{background:#FF7AB0;color:#3A0420;box-shadow:0 0 22px rgba(255,122,176,.45)}.ls{display:inline-flex;align-items:center;min-height:44px;padding:2px 16px;border-radius:99px;border:2px solid #7C8CB4;color:#DCE5FF;font-size:20px;text-decoration:none}
 .p{margin:0;font-size:clamp(20px,4.3vh,27px);color:#CFE0FF}
 .g{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:12px;min-height:0}
 .c{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:18px;overflow:hidden;border:3px solid #3E6BFF;background:#0B1440;color:#fff;text-decoration:none;box-shadow:0 0 16px rgba(62,107,255,.35)}
@@ -22,16 +22,16 @@ h1{margin:0;font-size:clamp(28px,6.6vh,46px);color:#FFE13A;flex:1 1 auto;white-s
 .ms{min-height:1.4em;color:#FFB4B4;font-size:24px;margin-top:10px}[hidden]{display:none!important}
 @media (max-width:820px){.g{grid-template-columns:repeat(2,1fr)}h1{white-space:normal}}
 </style></head><body><div class="w">
-<div class="top"><h1>🎮 <span id="gr">三年級</span> 3D 闖關 25 題</h1><a class="ls" id="ls" hidden>📋 看題目和答案</a><a class="go" id="go" hidden>▶ 從頭玩 25 題</a></div>
+<div class="top"><h1>🎮 <span id="gr">三年級</span> 3D 闖關 25 題</h1><a class="ls" id="ls" hidden>📋 看題目和答案</a><a class="go pk" id="pk" hidden>👥 兩人 PK</a><a class="go" id="go" hidden>▶ 從頭玩 25 題</a></div>
 <div class="lk" id="lk" hidden><div>🔑 請輸入通關密語（這台電腦只要輸入一次）</div><div style="margin-top:14px"><input id="pw" type="password" autocomplete="off"> <button id="ok">✅ 打開</button></div><div class="ms" id="ms"></div></div>
-<p class="p" id="tp" hidden>老師試玩：不記成績，跟學生的畫面一模一樣。點一張圖 ＝ 只玩那一關。</p>
+<p class="p" id="tp" hidden>老師試玩：不記成績，跟學生的畫面一模一樣。點一張圖 ＝ 只玩那一關。粉紅色 ＝ 兩位同學在教室前面的觸控螢幕 PK，不用平板。</p>
 <div class="g" id="g" hidden></div>
 </div>
 <script src="fin2x3.js"></script><script src="fin2rt.js"></script><script src="f2bank.js"></script>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},G4=/[?&]g=4/.test(location.search),ENC=G4?window.FIN2X4:window.FIN2X3,g4=G4?'&g=4':'';
 $('gr').textContent=G4?'四年級':'三年級';
-function show(){$('lk').hidden=true;['ls','go','tp','g'].forEach(function(i){$(i).hidden=false});var U='index.html?f2t=g&sh=5'+g4;$('go').href=U;$('ls').href='tfin2.html?x=1'+g4;
+function show(){$('lk').hidden=true;['ls','pk','go','tp','g'].forEach(function(i){$(i).hidden=false});$('pk').href='../vs/index.html?try=mix&two=1&g='+(G4?4:3)+'&tp=f2g&fr=1';var U='index.html?f2t=g&sh=5'+g4;$('go').href=U;$('ls').href='tfin2.html?x=1'+g4;
  $('g').innerHTML=Object.keys(F2SNX).map(function(s,i){return '<a class="c" href="'+U+'&sec='+s+'"><span class="im" style="background-image:url(img/x25/'+(G4?'4':'')+s+'.jpg)"></span><b>'+(i+1)+' '+F2SNX[s][1]+'</b></a>'}).join('')}
 function ask(){$('lk').hidden=false}
 if(!F2.ok()||!ENC){ask();$('ms').textContent='這台電腦的瀏覽器不能解開題目（請用 https 網址打開）';return}
