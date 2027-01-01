@@ -41,7 +41,7 @@ for (const g of [3, 4]) {
       else { FAM4.forEach(([w, z]) => { const en = 'Where is your ' + w + '?'; if (!LN[en]) LN[en] = m.slice(0, -1).concat([[w + '?', z]]); if (!AZ[en]) AZ[en] = mz.replace('媽媽', z); }); const en = 'I’m in the living room.'; if (!LN[en]) LN[en] = [['I', '我'], ['’m', '是']].concat(lv.slice(2)); if (!AZ[en]) AZ[en] = lz; } }
     /* 口說 5 題：每一回合都要換單字 ➜ 多 4 題（nw ＝ 第幾批後來加的；🔒 只可以接在後面，試用頁 4_say.js 不放）*/
     const n0 = Q.length; FAM4.slice(0, 3).forEach(([w]) => say('s2', 'Where is your ' + w + '?')); pic('s5', 'r_liv_I', '看圖，聽問題，用英文回答', 'Where are you?', 'I’m in the living room.'); if (Q.length !== n0 + 4) ERR.push('四年級新的 4 題，少了 ' + (n0 + 4 - Q.length) + ' 題（沒有中文或錄音）'); Q.slice(n0).forEach(q => { q.nw = 1; });
-    /* 第 4 個家人那一句（老師 2027-01-01 訊息 186：「放」）➜ 第 2 批，接在最後面（題號 51） */
+    /* 第 4 個家人那一句（老師 2027-01-01 訊息 188：「放」）➜ 第 2 批，接在最後面（題號 51） */
     const n1 = Q.length; say('s2', 'Where is your ' + FAM4[3][0] + '?'); if (Q.length !== n1 + 1) ERR.push('四年級第 4 個家人那一句沒有中文或錄音'); else Q[n1].nw = 2;
   }
   /* 對照句：電腦用來分辨「說的是不是這一句」➜ 選字不一樣的 8 句 */

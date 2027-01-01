@@ -305,7 +305,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function say5(c){return /^say/.test(c?(c.set==='vs'&&c.tp)||'':CRS.vtp||'')}
 /* 〔基礎〕：直接告訴學生說哪一句（老師 2026-12-30 訊息 166）*/
 function sayB(c){return (c?(c.set==='vs'&&c.tp)||'':CRS.vtp||'')==='sayb'}
-/* 口說 5 題的滿分（老師 2027-01-01 訊息 186：基礎 ✖ 2、進階 ✖ 3）：平板送來的 s ＝ 換算成 100 分（名次、進步、班級平均用它），gp ＝ 真的分數（畫面上寫這個）*/
+/* 口說 5 題的滿分（老師 2027-01-01 訊息 188：基礎 ✖ 2、進階 ✖ 3）：平板送來的 s ＝ 換算成 100 分（名次、進步、班級平均用它），gp ＝ 真的分數（畫面上寫這個）*/
 function sayMx(c){return say5(c)&&!sayB(c)?150:100}
 function crK(){var c=CRS.cfg||CRS.lastX;return c&&say5(c)?sayMx(c)/100:1}
 function crSc(x){var c=CRS.cfg||CRS.lastX;return c&&say5(c)?(x.gp||Math.round(x.s*crK())):x.s}

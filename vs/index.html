@@ -3644,7 +3644,7 @@ var VS = (function () {
       else { document.removeEventListener('click', h); after(A, null); } });
     if (window.__VSIDS) { var P = window.__VSIDS; setTimeout(function () { after(P[0], P[1] || null); }, 10); return; }
     stepA(); }
-  /* 新的說明頁、上面固定一條（vs/_step.js；2027-01-01 老師訊息 186 以後放進正式版）*/
+  /* 新的說明頁、上面固定一條（vs/_step.js；2027-01-01 老師訊息 188 以後放進正式版）*/
   function NW() { return typeof VSTP !== 'undefined'; }
   function pmNow() { var p = CRP && CRP.pm || window.__VSPM || 'four'; return A3ON() && VSA3.me() && !/^me/.test(p) ? 'me' : p; }
   function introN(done) { var two = S.side[0] && S.side[1], L = [two ? '👈👉 兩個人的題目不一樣' : '🙋 一個人玩' + (A3ON() && !STK() ? '，對手是電腦' : ''), '⏱ 一題 ' + Math.round(T / 1000) + ' 秒', '⚡ 答對又快，分數高']; if (live()) L.push('🎯 目標 ' + goal() + ' 題');
@@ -3767,7 +3767,7 @@ var VSCLIP = (function () {
  * ② 開始頁 first()、上課的說明頁 intro()：左邊 ＝ 真的玩給你看的影片（vs/clip/，node vs/_rec.js 錄的），右邊 ＝ 遊戲名字、一句怎麼玩、一顆黃色按鈕；其他設定收進〔⚙️〕。
  * ③ 結束頁 end()：一顆黃色〔⭐ 給星星〕，其他是小按鈕。
  * ④ 口說（vs/say.html）：start({ say:'〔基礎〕'｜'〔進階〕', war:有沒有 3D 對戰 }) ＝「🎤 口說〔進階〕　① 說 5 題 ➜ ② 選主角 ➜ ③ 對戰 ➜ ④ 看成績 ➜ ⑤ 給星星」。
- * 2027-01-01 老師訊息 186 以後 ＝ 正式版：node vs/_build.js 放進 index.html，say.html 從它產生。class、id 一律 stp 開頭。只寫 iOS 14 看得懂的寫法。 */
+ * 2027-01-01 老師訊息 188 以後 ＝ 正式版：node vs/_build.js 放進 index.html，say.html 從它產生。class、id 一律 stp 開頭。只寫 iOS 14 看得懂的寫法。 */
 var VSTP = (function () {
   var BACK = '../listen/2026-12-28_ACT/index.html', C = null, box = null, tm = 0, was = '', last = -1, fin = 0;
   var G = VSCLIP.G, kind = VSCLIP.kind;   /* 圖示、名字、一句怎麼玩、影片 ＝ vs/_clip.js（跟大螢幕同一份）*/

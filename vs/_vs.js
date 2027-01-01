@@ -606,7 +606,7 @@ var VS = (function () {
       else { document.removeEventListener('click', h); after(A, null); } });
     if (window.__VSIDS) { var P = window.__VSIDS; setTimeout(function () { after(P[0], P[1] || null); }, 10); return; }
     stepA(); }
-  /* 新的說明頁、上面固定一條（vs/_step.js；2027-01-01 老師訊息 186 以後放進正式版）*/
+  /* 新的說明頁、上面固定一條（vs/_step.js；2027-01-01 老師訊息 188 以後放進正式版）*/
   function NW() { return typeof VSTP !== 'undefined'; }
   function pmNow() { var p = CRP && CRP.pm || window.__VSPM || 'four'; return A3ON() && VSA3.me() && !/^me/.test(p) ? 'me' : p; }
   function introN(done) { var two = S.side[0] && S.side[1], L = [two ? '👈👉 兩個人的題目不一樣' : '🙋 一個人玩' + (A3ON() && !STK() ? '，對手是電腦' : ''), '⏱ 一題 ' + Math.round(T / 1000) + ' 秒', '⚡ 答對又快，分數高']; if (live()) L.push('🎯 目標 ' + goal() + ' 題');

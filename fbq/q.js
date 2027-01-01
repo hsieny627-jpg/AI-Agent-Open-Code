@@ -227,7 +227,7 @@
    * 先演秒懂動畫：星星越多 ＝ 分數越高（3.6 秒）➜ 點星星 ➜ 點 3 個理由 ➜ 15 秒到上鎖 ➜ 看大螢幕（5 秒）➜ 15 秒：一個人一台 ＝ 一整頁；兩個人一台 ＝ 左右兩邊同時各填各的 ➜ 時間到、或老師按〔停止問卷〕➜ 一起上鎖。
    * 點一下就記住，沒有〔送出〕。時間到，點了多少就送多少（沒有點星星 ＝ 不送）。
    * o.end() ＝ 現場任務：離「全班一起上鎖」還有幾毫秒（用雲端的時間算，每一台平板一樣）；沒有 ＝ 自己算 8.6＋15 秒。o.hold ＝ 上鎖以後一直鎖著（等老師開下一個任務）。o.full() ＝ 這一台的人都寫完了 */
-  /*STAIR> ⭐「星星越多 ＝ 分數越高」（老師 2027-01-01 訊息 186：「請您用簡潔、秒懂的動畫事先提示學生：星星給予越多，分數越高。」）
+  /*STAIR> ⭐「星星越多 ＝ 分數越高」（老師 2027-01-01 訊息 188：「請您用簡潔、秒懂的動畫事先提示學生：星星給予越多，分數越高。」）
      星星一顆一顆疊高：1 顆 ＝ 20 分 … 5 顆 ＝ 100 分。每一格一樣亮、不特別標「最好」（不暗示學生要給幾顆）。平板的問卷、大螢幕共用（live/_build.js 抄這一段，不要在那邊另外改）*/
   var FBSTAIR = {
     css: '.fst{--fh:min(70vh,64vw);display:flex;align-items:flex-end;justify-content:center;width:100%;max-width:calc(var(--fh)*1.9);margin:0 auto}.fst>div{flex:1 1 0;min-width:0;margin:0 .8%}.fst b{display:block;text-align:center;font-size:calc(var(--fh)*.11);line-height:1.25;font-weight:900;color:#fff;white-space:nowrap;opacity:0;transform:translateY(60%);transition:opacity .25s,transform .25s}.fst b small{font-size:.58em;margin-left:.12em}.fst u{display:flex;flex-direction:column;align-items:center;border-radius:16px;background:rgba(255,197,39,.2);box-shadow:inset 0 0 0 3px rgba(255,213,79,.6);padding:calc(var(--fh)*.012) 0;text-decoration:none;transform:scaleY(0);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.3,1.25,.5,1)}.fst svg{display:block;height:calc(var(--fh)*.145);width:calc(var(--fh)*.15);margin:calc(var(--fh)*.004) 0}.fst path{fill:#FFC527;stroke:#FFF3B0;stroke-width:4;stroke-linejoin:round}.fst .on b{opacity:1}.fst .on b,.fst .on u{transform:none}',

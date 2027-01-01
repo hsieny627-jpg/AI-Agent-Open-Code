@@ -26,7 +26,7 @@
         (HM ? function (f) { f(); } : SAY.guide)(function () { wake(); QUIET.play({ kind: 'say', rule: TOPIC.md, who: two ? [vno(0), vno(1)] : [''], tap: wake, done: function () { wake(); REC.open(function (e) { if (e) { cover('🎤 這台平板現在不能錄音', '沒有麥克風，或是剛剛沒有點〔允許〕', BK2); return; } round(); }); } }); }, TOPIC.md); }; if (HM) $('#vtg').click(); }); }
 
   /* ═══ 🎤 口說 5 題（say5）＝ 正式的現場任務，列入成績（老師 2026-12-30 訊息 162～165；題目 vs/_say5.js、分數 score/_say.js pts、分析 score/_sayan.js）═══
-     一題滿分 ＝ r.mx（基礎 20、進階 30；老師 2027-01-01 訊息 186），5 題 100／150 分；兩個人每一題同一種題型、字不一樣、答案也不一樣。平板聽不清楚 3 次 ＝ 先不算，5 題以後換一個字補說一次。
+     一題滿分 ＝ r.mx（基礎 20、進階 30；老師 2027-01-01 訊息 188），5 題 100／150 分；兩個人每一題同一種題型、字不一樣、答案也不一樣。平板聽不清楚 3 次 ＝ 先不算，5 題以後換一個字補說一次。
      5 題說完 ➜ PK 一場（輸贏不算成績）➜ 成績頁。網頁重新整理 ➜ 同一個號碼再登入，從剛剛那一題接著說。 */
   function s5On() { return !!(TOPIC && /^say[5b]$/.test(TOPIC.k)); }
   function s5B() { return !!(TOPIC && TOPIC.md === 'b'); }   /* 〔基礎〕：直接告訴學生說哪一句 */
@@ -41,7 +41,7 @@
     if (na && rd == null) { sd.na.push({ f: x.f, i: x.i }); s5Keep(); return; }
     if (!na) { sd.n++; sd.ok += r.p / r.mx; sd.pt += r.p * 1000 / r.mx; if (ok) sd.hit++; sd.Q.push(s5Item(r, id)); if (!ok) sd.W.push({ f: x.f, i: id }); }
     sd.an.push(SAYAN.pack(r, x.i, x.f, q)); sd.rs[sd.an.length - 1] = r; s5Pub(); s5Cloud(sd); s5Keep(); }
-  /* 說錯的那一題重新說過了（老師訊息 184）：記在同一筆；說對 ＝ 加 5 分（老師 2027-01-01 訊息 186），成績、排行榜、雲端一起改 */
+  /* 說錯的那一題重新說過了（老師訊息 184）：記在同一筆；說對 ＝ 加 5 分（老師 2027-01-01 訊息 188），成績、排行榜、雲端一起改 */
   function s5Redo(k, r) { var sd = S && S.side[k], j = -1, x, n = 0, d; if (!sd) return; for (x in sd.rs) if (sd.rs[x] === r) j = +x; if (j < 0 || !sd.an[j]) return; sd.an[j].rd = r.rd; d = r.p - (+sd.an[j].p || 0);
     if (d > 0) { for (x = 0; x < j; x++) if (sd.an[x].k !== 'na') n++; sd.an[j].p = r.p; if (sd.Q[n]) sd.Q[n] = s5Item(r, sd.Q[n][5]); sd.ok += d / r.mx; sd.pt += d * 1000 / r.mx; scores(); s5Pub(); } s5Cloud(sd); s5Keep(); }
   function s5Next() { if (!S || S.over) return; if (S.r < 5) { round(); return; } var L = [0, 1].map(function (k) { var sd = S.side[k]; return sd && sd.na.length ? sd.na.shift() : null; });

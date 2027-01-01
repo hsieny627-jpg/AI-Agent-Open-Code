@@ -93,7 +93,7 @@ const QBF = {}; { const dir = path.join(__dirname, 'qb'); if (!fs.existsSync(dir
     if (!fs.existsSync(fp) || fs.readFileSync(fp, 'utf8') !== body) fs.writeFileSync(fp, body); });
   fs.readdirSync(dir).forEach(x => { if (!used.has(x.replace(/\.json$/, ''))) fs.unlinkSync(path.join(dir, x)); }); }
 /* ── 老師大螢幕 ── 按鈕 永遠 在 右下角 同一個 位置（#hgo）；沒有 音樂、音效 */
-/* ⚔️ 左右對戰的設定頁：一頁只問一件事（live/_vz.js；老師 2026-12-31 訊息 185、2027-01-01 訊息 186 ➜ 換上正式版）*/
+/* ⚔️ 左右對戰的設定頁：一頁只問一件事（live/_vz.js；老師 2026-12-31 訊息 185、2027-01-01 訊息 188 ➜ 換上正式版）*/
 const PMD = require('../vs/_pmdemo.js'), VZJS = '<script>var VZPM=' + J(Object.fromEntries((PMD.ALL || PMD.ORD.concat(['auto'])).map(k => [k, PMD.html(k)]))) + ';\n' + R('../vs/_clip.js') + R('_vz.js') + '</script>';
 const host = head('現場任務 大螢幕', CER + R('_first.css') + R('_vz.css') + PMD.CSS) + `<body class="host">
 <script src="../score/url.js"></script><script src="fb.js"></script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
