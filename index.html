@@ -7,168 +7,55 @@
 <title>首頁</title>
 <!-- 本檔由 words/_build_hub.js 產生，不要手改。 -->
 <style>
-@font-face{font-family:Andika;font-style:normal;font-weight:400;font-display:swap;
- src:url(words/fonts/andika-400.woff2) format("woff2")}
-@font-face{font-family:Andika;font-style:normal;font-weight:700;font-display:swap;
- src:url(words/fonts/andika-700.woff2) format("woff2")}
+@font-face{font-family:Andika;font-style:normal;font-weight:400;font-display:swap;src:url(words/fonts/andika-400.woff2) format("woff2")}
+@font-face{font-family:Andika;font-style:normal;font-weight:700;font-display:swap;src:url(words/fonts/andika-700.woff2) format("woff2")}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%}
-body{margin:0;background:#000;color:#F2F2F2;
- font-family:Andika,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- padding:clamp(8px,1.6vh,20px) clamp(14px,3vw,30px);overflow-x:hidden}
-
-header{text-align:center;margin-bottom:clamp(6px,1.2vh,14px)}
-h1{margin:0;font-size:clamp(26px,4.4vh,42px);font-weight:700;letter-spacing:.04em}
-.sub{margin-top:6px;font-size:clamp(13px,1.9vh,17px);color:#9FB4C8;letter-spacing:.16em}
-/* 首頁網址：老師只要記這一個（使用者 2026-09-20 指定寫在畫面上） */
-.url{margin-left:12px;font-weight:400;font-size:clamp(11.5px,1.6vh,14px);color:#6F6F6F;letter-spacing:.02em}
-.url b{color:#9E9E9E;font-weight:400}
-
-/* 2026-09-26 分成四年級／三年級兩區（使用者指定）。關著的時候照樣不可以有捲軸 */
-#hub{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);width:100%;max-width:1100px}
-.grade{border:1px solid #1E1E1E;border-radius:20px;padding:clamp(8px,1.3vh,14px) clamp(10px,1.4vw,16px);
- background:#060606}
-.grade h2{margin:0 0 clamp(6px,1vh,10px);font-size:clamp(20px,3.2vh,30px);color:#FFD66B;letter-spacing:.08em}
-.row{display:flex;align-items:stretch;gap:clamp(8px,1.2vw,14px);margin-top:clamp(4px,.6vh,8px)}
-.rl{flex:0 0 auto;white-space:pre-line;width:clamp(64px,8vw,92px);display:flex;align-items:center;justify-content:center;
- font-size:clamp(15px,2.2vh,20px);font-weight:700;color:#9FB4C8;text-align:center}
-.rc{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));
- gap:clamp(7px,1.1vh,12px)}
-.row:not(.many) .rc{grid-template-columns:1fr}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
-@media (max-width:700px){.row{flex-direction:column}.rl{width:auto;justify-content:flex-start}.duo{grid-template-columns:1fr}}
-
-.card{position:relative;display:flex;flex-direction:column;align-items:flex-start;
- gap:clamp(2px,.4vh,5px);text-align:left;text-decoration:none;cursor:pointer;
- background:linear-gradient(180deg,#0E0E0E 0%,#050505 100%);
- border:1px solid #2A2A2A;border-radius:16px;color:#F2F2F2;font-family:inherit;
- padding:clamp(8px,1.3vh,14px) clamp(9px,1.2vw,14px);
- min-height:clamp(78px,11vh,120px);transition:border-color .2s,transform .12s}
-.row:not(.many) .card{min-height:0;flex-direction:row;align-items:center;gap:clamp(8px,1.2vw,14px)}
-.row:not(.many) .t{white-space:nowrap}
-.many .t{font-size:clamp(14px,2.1vh,19px)}
-.card:hover{border-color:#9FB4C8}
-.card:active{transform:scale(.985)}
-.n{position:absolute;top:clamp(7px,1.2vh,12px);right:clamp(9px,1.2vw,14px);
- font-size:clamp(18px,2.8vh,26px);font-weight:700;color:#2E2E2E;line-height:1}
-.ic{font-size:clamp(24px,3.8vh,36px);line-height:1.1}
-.t{font-size:clamp(15px,2.3vh,21px);font-weight:700;letter-spacing:.02em}
-.d{font-size:clamp(11.5px,1.6vh,14.5px);color:#9E9E9E;line-height:1.4}
-.caret{color:#9FB4C8;font-size:.8em}
-#cardsBtn[aria-expanded="true"] .caret{color:#F2F2F2}
-
-#cards{display:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));
- gap:clamp(6px,1vh,10px);width:100%;max-width:1000px;margin-top:clamp(9px,1.5vh,15px)}
-#cards.on{display:grid}
-#cards a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#F2F2F2;
- background:#101010;border:1px solid #2A2A2A;border-radius:13px;
- padding:clamp(8px,1.3vh,13px) clamp(9px,1.2vw,14px);min-height:52px}
-#cards a:hover{border-color:#9FB4C8}
-#cards .w{font-size:clamp(14px,2vh,18px);font-weight:700}
-#cards .z{font-size:clamp(11px,1.5vh,13px);color:#8E8E8E;margin-left:auto}
-
-
-.gr{width:100%;max-width:1100px;border:1px solid #1E1E1E;border-radius:18px;background:#060606;
- padding:clamp(6px,1.1vh,12px) clamp(10px,1.4vw,16px)}
-.gr h2{margin:0 0 clamp(4px,.7vh,8px);font-size:clamp(20px,3.2vh,30px);color:#FFD66B;letter-spacing:.08em;display:flex;align-items:baseline;gap:12px}
-.gr h2 a{font-size:clamp(12px,1.7vh,15px);color:#9FB4C8;text-decoration:none;letter-spacing:.04em;border-bottom:1px solid #2A3A48}
-.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:clamp(5px,.8vh,9px) clamp(8px,1.2vw,14px)}
-@media (max-width:860px){.gl{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
-.gi{display:flex;align-items:center;gap:clamp(8px,1vw,12px);background:#0C0C0C;border:1px solid #232323;border-radius:14px;
- padding:clamp(4px,.7vh,8px) clamp(8px,1vw,12px);min-height:clamp(46px,6.4vh,62px)}
-.gi .gn{flex:0 0 auto;width:1.7em;height:1.7em;border-radius:50%;background:#1A2530;color:#9FB4C8;font-weight:700;
- display:flex;align-items:center;justify-content:center;font-size:clamp(13px,1.9vh,17px)}
-.gi .gx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.gi .gx b{font-size:clamp(15px,2.3vh,21px);line-height:1.25}
-.gi .gx b .gic{margin-right:6px}
-.gi .gx b .gic svg{height:1em;width:auto;vertical-align:-.12em}
-.gi .gx i{font-style:normal;font-size:clamp(11.5px,1.6vh,14px);color:#8E8E8E;white-space:nowrap}
-.gi .gb{flex:0 0 auto;display:flex;gap:clamp(5px,.7vw,8px)}
-.gi .gb a{display:flex;align-items:center;gap:5px;text-decoration:none;color:#F2F2F2;background:#18222B;border:1px solid #3A4A58;
- border-radius:99px;padding:clamp(6px,.9vh,9px) clamp(10px,1.3vw,15px);font-size:clamp(14px,2.1vh,18px);font-weight:700;white-space:nowrap;min-height:42px}
-.gi .gb a:hover{border-color:#9FB4C8}
-.gi .gb a:active{transform:scale(.97)}
-.gi.u12{align-items:stretch}.gi.u12 .gx{justify-content:center}
-.gi.u12 .gb{flex-direction:column;gap:clamp(3px,.5vh,6px)}
-.gi.u12 .ur{display:flex;align-items:center;gap:clamp(5px,.7vw,8px);justify-content:flex-end}
-.gi.u12 .ur u{text-decoration:none;font-size:clamp(13px,1.9vh,17px);color:#FFD66B;font-weight:700;white-space:nowrap}
-.gi.u12 .gb a{min-height:40px;padding:3px clamp(8px,1vw,12px)}
-.gl.m12{grid-template-rows:repeat(4,auto)}
-/* 2026-10-07：兩個年級各 9 項（使用者第 11 點），iPad 橫放 1024×768 不可以有捲軸 ➜ 總首頁每一列壓扁一點（按鈕照樣 ≧ 44px 高） */
-header{margin-bottom:clamp(4px,.7vh,10px)}
-h1{font-size:clamp(24px,3.6vh,40px)}
-.gl{gap:clamp(3px,.45vh,7px) clamp(8px,1.2vw,14px)}
-.gr h2{margin-bottom:clamp(2px,.4vh,6px);font-size:clamp(19px,2.8vh,28px)}
-.gi{padding:2px clamp(8px,1vw,12px);min-height:48px}
-.gi .gb a{min-height:44px;padding:4px clamp(10px,1.3vw,15px)}
-/* 2026-10-12 使用者 D 組第 3 點（D1 A、D2 A）：「首頁」右邊一顆金色會發光的〔👩‍🏫 老師看板〕，按了直接到密碼畫面；不擋學生（有密碼）；2026-10-16 C4 第 1 題：拿掉 👩‍🏫，只留字。（2026-10-17：這一句原本寫在註解外面，把 .tbtn 整條樣子吃掉了，量出來才修好） */
-.tbtn{display:inline-flex;align-items:center;gap:.3em;vertical-align:middle;margin-left:.5em;text-decoration:none;
- font-size:clamp(18px,2.9vh,28px);font-weight:700;letter-spacing:.02em;line-height:1.1;color:#2A1A00;
- background:linear-gradient(#FFE07A,#E8A900);border-radius:999px;padding:clamp(5px,.8vh,9px) clamp(14px,1.6vw,22px);min-height:44px;
- box-shadow:0 0 0 3px #5A4300,0 0 18px #FFD54A88;animation:tglow 2.2s ease-in-out infinite}
-.tbtn:active{transform:scale(.97)}
-@keyframes tglow{50%{box-shadow:0 0 0 3px #5A4300,0 0 34px #FFD54ACC}}
-@media (prefers-reduced-motion:reduce){.tbtn{animation:none}}
-/* 2026-10-18 第十二次（老師 3）：學生 的〔⚡ 現場任務〕拿掉（學生 一律 掃 QR Code）；換成 老師 的〔⚡ 開 現場任務 大螢幕〕：橘紅色、醒目，跟 老師看板（金色）分得出來 */
-.tbtn.lbtn{color:#fff;background:linear-gradient(#FF8A3D,#D9381E);box-shadow:0 0 0 3px #5A1A00,0 0 18px #FF6B3D99;animation:none}
-@media (max-width:1300px){h1 .url{display:none}}
-/* 2026-10-26 第二十七次 第 3 點：〔⚡ 開 現場任務 大螢幕〕➜〔⚡ 現場任務〕、〔四年級 期中複習〕➜〔四年級 複習〕（只改 總首頁 的 字） */
-/* 2026-10-19 第十三次 3(11)：〔📝 四年級 期中複習〕只放 總首頁（老師 上課 用；在家複習 沒有） */
-/* 2026-10-25 第二十四次：〔📝 三年級 複習〕（g3mid/，三年級期中考範圍 10 種遊戲）也只放 總首頁、不記成績 */
-.tbtn .hx{white-space:pre}@media (max-width:1300px){.tbtn .hx{display:none}}
-.tbtn .ix{white-space:pre}@media (max-width:1300px){.tbtn{margin-left:.3em;padding-left:11px;padding-right:11px;letter-spacing:0}.tbtn .ix{display:none}}  /* 2026-10-25：多了〔三年級 複習〕，iPad 橫放 一排 放得下 */
-@media (max-width:1300px){body.scq .tbtn.mbtn{display:none}}  /* 問「請問 這是您嗎？」那一下（按 ✅ 以前）兩顆複習按鈕先收起來，總首頁才不會多一排、有捲軸 */
-.tbtn.mbtn.g3m{background:linear-gradient(#38C7A3,#12806A);box-shadow:0 0 0 3px #0B4A3C,0 0 18px #38C7A399}
-/* 2026-10-30 第三十四次 第 1～4 點：每個 年級 標題 旁邊〔📱 25 題 闖關 QR〕（go25/?g=3、?g=4；放 標題 那一行，總首頁 不 多 一行）*/
-#hub .gr h2 a.h25{color:#FFB84A;border-bottom-color:#FFB84A}
-#hub .gr h2 a.h25.hfin{color:#7FE3FF;border-bottom-color:#7FE3FF}
-#hub .gr h2 a.l34{display:inline-block;font-size:clamp(18px,2.6vh,24px);font-weight:900;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:2px 14px;text-decoration:none;margin-left:.3em}   /* 2026-12-02 第六十七次：三年級 第三、四課 句型 動畫＋25 題 闖關（g3l34/）*/   /* 2026-11-26 第六十五次：〔🏁 期末 25 題 闖關 QR〕（go25/fin.html?g=3、?g=4）*/
-#hub .gr h2 a.bkbig{display:inline-block;font-size:1.05em;color:#0B1236;background:#5BE38C;border:3px solid #fff;border-radius:14px;padding:4px 14px;text-decoration:none;margin:4px}
-.tbtn.mbtn{white-space:nowrap;color:#fff;background:linear-gradient(#9C6BFF,#5A2BD6);box-shadow:0 0 0 3px #2A1070,0 0 18px #7C4DFF99;animation:none}
-body.scin .lbtn{display:inline-flex}   /* 2026-11-18 第六十一次 老師：總首頁 加回〔⚡ 現場任務〕＝ 一直 都 在；學生 登入 了 ＝ 連到 學生 的 現場任務（live/index.html），沒 登入 ＝ 老師 大螢幕 */   /* 按鈕 變長了：窄的 螢幕 不放 網址（一行 放得下，不 多出 捲軸） */
-/* 2026-10-12：四年級 Unit 2 那一列有 3 顆按鈕（含〔職業單字網站〕），標題被擠成三行、iPad 橫放多出 33px 捲軸 ➜ 只在總首頁：按鈕內距縮一點、標題兩行；矮的螢幕不放那一列的小字 */
-.gi.b3w .gb{gap:5px}
-.gi.b3w .gb a{padding:4px 9px;gap:3px}
-.gi.b3w .gx b{font-size:clamp(14px,2.1vh,19px)}
-.gi.b3w .gx b .gic{margin-right:3px}
-@media (max-height:800px){.gi.b3w .gx i{display:none}.gi.b3w{padding-top:2px;padding-bottom:2px}}
-footer{width:100%;max-width:1000px;margin-top:clamp(6px,1.2vh,16px);
- display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center}
-footer a{color:#7E7E7E;text-decoration:none;font-size:clamp(12px,1.7vh,14.5px);
- border-bottom:1px solid #242424;padding-bottom:1px}
-footer a:hover{color:#9FB4C8;border-bottom-color:#9FB4C8}
-footer .sep{color:#2A2A2A;font-size:12px}
-/* 2026-11-19 第六十二次 老師 1-(2)：自然發音 右半邊 字 太 小、擠 在 一起 ➜ 一顆 一顆 大 按鈕（跟 年級 按鈕 一樣 大），一排 3 顆 */
-.phg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,.8vh,9px) clamp(8px,1vw,12px)}
-@media (max-width:1000px){.phg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:600px){.phg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gr.phm h2{margin-bottom:4px}
-.phg a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#F2F2F2;background:#18222B;border:1px solid #3A4A58;border-radius:14px;
- padding:4px 10px;font-size:clamp(15px,2.2vh,20px);font-weight:700;min-height:44px;line-height:1.2}
-.phg a.bkbig{color:#0B1236;background:#5BE38C;border:2px solid #fff}
-
-#hub.hf{display:block;width:100%;max-width:1500px}
-.hf-sub{text-align:center;color:#C8D3F5;font-size:clamp(18px,1.9vw,24px);margin:4px 0 14px;font-weight:700}
-.hf-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 6px}
-.hf-gb{--c:#3FB6FF;min-height:150px;border-radius:26px;border:4px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#141B3D),#141B3D);color:#fff;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .2s}
-.hf-gb .i{font-size:clamp(50px,6vw,78px);line-height:1}.hf-gb b{font-size:clamp(30px,3.4vw,44px)}.hf-gb small{font-size:clamp(16px,1.6vw,20px);color:#DDE6FF;padding:0 8px;text-align:center}
-.hf-gb.on{transform:translateY(-4px);box-shadow:0 0 0 4px #fff,0 0 34px var(--c)}.hf-gb:active{transform:scale(.97)}
-.hf-w{margin:18px auto 20px;padding:0 6px}
-.hf-fds{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.hf-fd{border-radius:22px;background:#141B3D;border:3px solid #34406E;overflow:hidden}
-.hf-fd>button{width:100%;display:flex;align-items:center;gap:12px;min-height:76px;padding:8px 18px;border:0;background:transparent;color:#fff;font-family:inherit;font-size:clamp(24px,2.4vw,32px);font-weight:900;cursor:pointer;text-align:left}
-.hf-fd>button .hfn{margin-left:auto;flex:none;white-space:nowrap;font-size:.7em;color:#FFD24A}.hf-fd>button .hfar{transition:transform .25s}
-.hf-fd.open{border-color:var(--c)}.hf-fd.open>button .hfar{transform:rotate(90deg)}
-.hf-fd .its{display:none;padding:4px 14px 16px;gap:10px;flex-direction:column}
-.hf-fd.open .its{display:flex;animation:hfIn .3s ease}
-@keyframes hfIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.hf-fd .its a{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 16px;border-radius:16px;background:#1E2752;color:#fff;text-decoration:none;font-size:clamp(20px,2vw,26px);font-weight:700}
-.hf-fd .its a:hover,.hf-fd .its a:focus{background:#2C3870}
-.hf-xm{display:flex;margin:0 6px 12px}.hf-xm a{display:flex;align-items:center;justify-content:center;min-height:72px;border-radius:22px;text-decoration:none;color:#fff;border:3px solid #FFE3A0;background:linear-gradient(110deg,#0E6A44,#C21D33 55%,#8D1FB0);padding:6px 18px;box-shadow:0 0 22px rgba(255,200,110,.45)}.hf-xm .x1{flex:1;margin-right:12px}.hf-xm span{font-size:clamp(30px,3.2vw,44px);margin-right:10px}.hf-xm b{font-size:clamp(23px,2.5vw,34px)}.hf-xm small{font-size:clamp(16px,1.6vw,22px);margin-left:14px;color:#FFF2CE}
-@media (max-width:640px){.hf-xm small{display:none}.hf-xm .x2 b{font-size:20px}}
-.hf-hint{text-align:center;color:#C8D3F5;font-size:clamp(18px,1.8vw,24px);margin:18px}
-@media (max-width:800px){.hf-gr{grid-template-columns:1fr}.hf-gb{min-height:100px;flex-direction:row;gap:16px}}
+html{height:100%}
+body{--c:77,178,255;margin:0;min-height:100%;color:#F4F7FF;font-family:Andika,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+ background:radial-gradient(60% 46% at 50% -8%,rgba(120,146,255,.30),rgba(120,146,255,0) 70%),radial-gradient(70% 60% at 86% 108%,rgba(var(--c),.20),rgba(var(--c),0) 70%),#0A1024;
+ background-attachment:fixed;display:flex;flex-direction:column;align-items:center;padding:clamp(10px,2.2vh,26px) clamp(14px,2.4vw,36px) clamp(6px,1.2vh,14px);overflow-x:hidden;transition:background .4s}
+a{color:inherit;text-decoration:none}button{font-family:inherit;color:inherit;cursor:pointer;border:0}
+/* 最上面：只有兩顆，放中間 */
+.hxt{display:flex;justify-content:center;width:100%}
+.hxb{display:flex;align-items:center;justify-content:center;min-width:clamp(200px,21vw,300px);min-height:clamp(54px,8.4vh,84px);margin:0 clamp(7px,.9vw,14px);padding:4px clamp(18px,2vw,32px);border-radius:22px;font-size:clamp(25px,4.4vh,38px);font-weight:700;letter-spacing:.04em;color:#1F1400;
+ background:linear-gradient(180deg,#FFEDB0,#FFCF4A 52%,#F2AE1D);box-shadow:0 10px 26px rgba(242,174,29,.28),inset 0 1px 0 rgba(255,255,255,.75);transition:transform .16s,box-shadow .16s}
+.hxb.lbtn{color:#fff;background:linear-gradient(180deg,#FF9A62,#F4592E 55%,#D53C17);box-shadow:0 10px 26px rgba(232,77,35,.32),inset 0 1px 0 rgba(255,255,255,.45)}
+.hxb img{width:clamp(38px,6.2vh,60px);height:auto;margin-right:.4em;padding:.14em;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 6px rgba(0,0,0,.18)}.hxb:hover{transform:translateY(-2px)}.hxb:active{transform:scale(.97)}
+/* 三個年級 */
+.hxs{display:flex;justify-content:center;margin:clamp(10px,2vh,24px) auto clamp(10px,1.9vh,22px);padding:5px;border-radius:20px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.hxs button{min-width:clamp(128px,14vw,210px);min-height:clamp(44px,6.6vh,64px);padding:0 18px;border-radius:16px;background:transparent;font-size:clamp(22px,3.7vh,32px);font-weight:700;color:#C9D4F5;transition:background .2s,color .2s}
+.hxs button.on{color:#0A1024;background:rgb(var(--c));box-shadow:0 6px 18px rgba(var(--c),.35)}
+/* 左邊資料夾、右邊內容 */
+#hub{width:100%;max-width:1640px;flex:0 0 auto}
+.hxg{display:none;align-items:stretch}.hxg.on{display:flex}
+.hxn{flex:0 0 clamp(214px,22vw,330px);display:flex;flex-direction:column;margin-right:clamp(12px,1.4vw,22px)}
+.hxn button{display:flex;align-items:center;min-height:clamp(54px,8.6vh,82px);margin:0 0 clamp(6px,1vh,12px);padding:4px 10px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);font-size:clamp(20px,3vh,27px);font-weight:700;text-align:left;line-height:1.2;transition:background .2s,transform .16s}
+.hxn button img{width:clamp(34px,5.4vh,52px);height:auto;margin-right:10px;flex:0 0 auto}.hxn button span{word-break:keep-all}.hxn button:hover{background:rgba(255,255,255,.11)}
+.hxn button.on{background:linear-gradient(100deg,rgba(var(--c),.42),rgba(var(--c),.16));box-shadow:inset 0 0 0 2px rgb(var(--c))}
+.hxp{flex:1 1 auto;min-width:0;border-radius:24px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);padding:clamp(8px,1.5vh,20px) clamp(6px,1vw,20px)}
+.hxq{display:none}.hxq.on{display:flex;animation:hxin .28s ease}@keyframes hxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hxc{flex:1 1 0;min-width:0;padding:0 clamp(3px,.45vw,9px)}
+.hxc h2{margin:0 0 clamp(4px,.9vh,10px);padding-left:6px;font-size:clamp(18px,2.7vh,24px);font-weight:700;color:rgb(var(--c));letter-spacing:.06em}
+.hxi{display:flex;align-items:center;min-height:clamp(46px,7.5vh,76px);margin-bottom:clamp(5px,.9vh,11px);padding:4px clamp(8px,.9vw,14px);border-radius:16px;background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .16s,transform .16s}
+.hxi img{width:clamp(27px,4.6vh,46px);height:auto;margin-right:clamp(7px,.8vw,12px);flex:0 0 auto}.hxi span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}.hxi b{display:block;font-size:clamp(19px,2.8vh,26px);line-height:1.2;font-weight:700}
+.hxi small{display:block;font-size:clamp(16px,2.1vh,20px);line-height:1.2;color:#AEBBE0}
+.hxi:hover{background:rgba(var(--c),.24);transform:translateY(-1px)}.hxi:active{transform:scale(.98)}
+.hxq.one{flex-wrap:wrap}.hxq.one .hxc{flex:1 1 100%;display:flex;flex-wrap:wrap}.hxq.one .hxi{flex:1 1 40%;min-height:clamp(84px,14vh,130px);margin:clamp(4px,.7vh,8px);padding:8px 20px}.hxq.one .hxi img{width:clamp(50px,8.4vh,78px);margin-right:16px}.hxq.one .hxi b{font-size:clamp(24px,3.9vh,36px)}.hxq.one .hxi small{font-size:clamp(17px,2.5vh,23px)}
+/* 高的螢幕：放大、放中間 */
+@media (min-height:640px) and (min-width:901px){body{justify-content:center}.hxb{min-height:clamp(70px,10vh,104px);font-size:clamp(30px,4.6vh,46px)}.hxs button{min-height:clamp(54px,7.4vh,76px)}.hxn button{min-height:clamp(70px,10.6vh,112px);font-size:clamp(21px,3.1vh,32px)}.hxi{min-height:clamp(62px,9.4vh,98px)}.hxi b{font-size:clamp(20px,2.9vh,30px)}.hxc h2{font-size:clamp(20px,3vh,28px)}.hxp{min-height:52vh}.hxq.one .hxi{min-height:17vh}}
+/* 老師的電腦（畫面放大 175% ＝ 1080×466）：一個畫面看得完 */
+@media (max-height:560px) and (min-width:901px){body{padding-top:7px;padding-bottom:4px}.hxb{min-height:50px}.hxs{margin:7px auto 8px;padding:3px}.hxs button{min-height:44px}.hxn button{min-height:46px;margin-bottom:5px;font-size:20px}.hxn button img{width:32px}.hxp{padding:5px 8px 2px}.hxc h2{font-size:19px;margin-bottom:3px}.hxi{min-height:44px;margin-bottom:4px;padding-top:2px;padding-bottom:2px}.hxi span{display:flex;flex-wrap:wrap;align-items:baseline}.hxi b{margin-right:7px;font-size:19px;line-height:1.16}.hxi small{line-height:1.16}.hxq.one .hxi{min-height:96px}.hxq.one .hxi b{font-size:26px}.hxf{margin-top:4px;min-height:44px}}
+/* 最下面：很少用的收起來 */
+.hxf{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:1420px;margin-top:clamp(6px,1.2vh,16px);min-height:40px}
+.hxf #scbar{margin:0 14px 0 0!important;transform-origin:50% 50%}.hxf #scbar.inl{font-size:20px!important;border-width:1px;background:rgba(255,255,255,.05)!important}.hxf #scbar.inl button{min-height:44px!important;font-size:20px!important}
+.hxm{min-height:44px;padding:0 18px;border-radius:14px;background:rgba(255,255,255,.07);color:#C9D4F5;font-size:20px;font-weight:700;display:inline-flex;align-items:center}.hxm img{width:28px;margin-right:8px}
+.hxo{display:none;position:absolute;bottom:52px;left:50%;transform:translateX(-50%);width:min(92vw,460px);padding:12px;border-radius:22px;background:#18224A;box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.16);z-index:5}.hxo.on{display:block;animation:hxin .2s ease}
+.hxu{font-size:17px;color:#8FA0CF;text-align:center;padding:6px 0 2px;word-break:break-all}
+@media (max-width:900px){.hxg.on{display:block}.hxn{flex-direction:row;flex-wrap:wrap;margin:0 -5px 8px}.hxn button{flex:1 1 30%;margin:0 5px 10px;min-height:70px}.hxq.on{flex-wrap:wrap}.hxc{flex:1 1 46%;margin-bottom:8px}.hxq.one .hxi{flex:1 1 42%;min-height:104px;padding:8px 14px}.hxi{min-height:62px}}
+@media (max-width:900px){.hxn button:first-child:nth-last-child(4),.hxn button:first-child:nth-last-child(4)~button{flex-basis:44%}}
+@media (max-width:560px){.hxb{min-width:0;flex:1 1 0;font-size:22px;padding:4px 8px}.hxs button{min-width:0;padding:0 12px;font-size:20px}.hxn button{flex:1 1 44%}.hxc{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>var C25={END:1793808000000,off:0,now:function(){return (window.__C25NOW||Date.now())+C25.off},closed:function(){return C25.now()>=C25.END},
  tok:function(){try{return +localStorage.getItem('t25ok')>Date.now()}catch(e){return false}},
@@ -2331,29 +2218,16 @@ SCH={on:function(){return hOv().classList.contains('on')},open:function(){hOv().
  back:'<div class="scnav"><button data-sca="close">⬅ 回首頁</button></div>',key:function(){return ''},name:function(){return ''},reopen:function(){SCH.close();scBar()},act:function(){SCH.close()},btns:function(){return ''},miss:function(){return ''}};
 </script>
 
-<header>
- <h1>首頁 <a class="tbtn" href="teacher/index.html">老師看板</a><span id="scbar" class="inl" hidden></span><a class="tbtn lbtn" href="live/host.html">⚡ 現場任務</a><a class="tbtn mbtn g3m" href="g3mid/index.html"><span class="ix">📝 </span>三年級 複習</a><a class="tbtn mbtn" href="midterm/index.html"><span class="ix">📝 </span><span class="hx">四年級 </span>複習</a> <span class="url">🔗 <b>hsieny627-jpg.github.io/AI-Agent-Open-Code</b></span></h1>
-</header>
-
-<main id="hub" class="hf">
-<div class="hf-xm"><a class="x1" href="xmas/index.html"><span>🎄</span><b>聖誕創意卡</b><small>做一張會說話的 3D 聖誕卡片</small></a><a class="x2" href="xmas/index.html?v=qr"><span>📱</span><b>QR</b></a></div><div class="hf-sub">① 點 年級 ➜ ② 點 資料夾 ➜ ③ 點 要 上 的 內容</div><div class="hf-gr"><button class="hf-gb" data-g="g3" style="--c:#3FB6FF"><b>三年級</b><small>第一、二課＋期中・第三、四課＋期末・Review 1・在家 複習</small></button><button class="hf-gb" data-g="g4" style="--c:#FF9A3C"><b>四年級</b><small>第一、二課＋期中・第三、四課＋期末・Review 1・Review 2・在家 複習</small></button><button class="hf-gb" data-g="ph" style="--c:#39D98A"><span class="i">🔤</span><b>自然 發音</b><small>拼字遊戲：從 CVC 到課本單字・字母 和 聲音・拼音 地圖・CVC 遊戲</small></button></div><div class="hf-w" id="hfw"><div class="hf-hint">👆 先 點 上面 的 年級</div></div>
-</main>
-<script>(function(){var D=[{"k":"g3","nm":"三年級","col":"#3FB6FF","fd":[{"ic":"📘","nm":"第一、二課＋期中","it":[["🏠","年級首頁","G3%20-%20L1%20+%20L2/index.html",""],["💬","Unit 1 句型","G3%20-%20L1%20+%20L2/unit1.html",""],["💬","Unit 2 句型","G3%20-%20L1%20+%20L2/unit2.html",""],["👀","Sight Words","G3%20-%20L1%20+%20L2/sight/index.html",""],["🔢","數字 單字","G3%20-%20L1%20+%20L2/numbers/index.html",""],["🎮","職業 單字 網站","https://hsieny627-jpg.github.io/English-Jobs-New/index.html",""],["🧭","職業 興趣 探險","https://hsieny627-jpg.github.io/English-Jobs-New/quiz.html",""],["🌟","職業 代表 人物","https://hsieny627-jpg.github.io/English-Jobs-New/heroes.html",""],["⚡","縮寫 動畫","G3%20-%20L1%20+%20L2/contract.html",""],["⚖️","比較","G3%20-%20L1%20+%20L2/compare.html",""],["🎯","暖身 24 題","G3%20-%20L1%20+%20L2/warmup.html",""],["🎮","10 種 遊戲","G3%20-%20L1%20+%20L2/games.html",""],["📝","三年級 複習（期中）","g3mid/index.html",""],["📱","期中 25 題 闖關 QR","go25/index.html?g=3","c25"]]},{"ic":"📗","nm":"第三、四課＋期末","it":[["✍️","期末句型：秒懂動畫＋25題","g3sent/index.html",""],["📗","第三、四課 句型 動畫＋25 題","g3l34/index.html",""],["🌟","我 的 夢想 動畫＋25 題＋寫 短文","dream/g3/index.html",""],["📗","第三課 I’m tall. 動畫＋25 題","g3l3/index.html",""],["📑","第三、四課 老師 上課 版","g3l34/teach/index.html",""],["📗","第三、四課 單字","phonics/games.html?book=3",""],["🤖","從 CVC 到 課本單字 25 題","phonics/go.html#g3",""],["🏁","期末 25 題 闖關 QR","go25/fin.html?g=3","cfin3"]]},{"ic":"📘","nm":"Review 1","it":[["💬","句型","G3%20-%20L1%20+%20L2/review1.html",""],["🃏","單字","review1/index.html",""],["🕹️","遊戲","review1/games.html",""],["🌍","別的 國家 怎麼 說","G3%20-%20L1%20+%20L2/sight/sight-world.html",""]]},{"ic":"🏠","nm":"在家 複習","it":[["🏠","三年級 在家 複習","g3-review/index.html",""]]}]},{"k":"g4","nm":"四年級","col":"#FF9A3C","fd":[{"ic":"📘","nm":"第一、二課＋期中","it":[["🏠","年級首頁","sentences/index.html",""],["🔤","Unit 1 單字","words/index.html",""],["💬","Unit 1 句型","sentences/unit1.html",""],["💼","Unit 2 單字","words/jobs.html",""],["💬","Unit 2 句型","sentences/unit2.html",""],["🎮","職業 單字 網站","https://hsieny627-jpg.github.io/English-Jobs-New/index.html",""],["🧭","職業 興趣 探險","https://hsieny627-jpg.github.io/English-Jobs-New/quiz.html",""],["🌟","職業 代表 人物","https://hsieny627-jpg.github.io/English-Jobs-New/heroes.html",""],["⚡","縮寫 動畫","sentences/contract.html",""],["⚖️","比較","sentences/compare.html",""],["🔤","單字 20 題","words/quiz.html",""],["💬","句型 22 題","sentences/warmup.html",""],["🎮","10 種 遊戲","sentences/games.html",""],["📝","四年級 複習（期中）","midterm/index.html",""],["📱","期中 25 題 闖關 QR","go25/index.html?g=4","c25"]]},{"ic":"📗","nm":"第三、四課＋期末","it":[["✍️","期末句型：秒懂動畫＋25題","g4sent/index.html",""],["📗","第三、四課 句型 動畫＋25 題","g4l34/index.html",""],["🌟","我 的 夢想 動畫＋25 題＋寫 短文","dream/index.html",""],["🎰","夢想 拉霸機（上課 引起 動機）","dream/slot.html",""],["📑","第三、四課 老師 上課 版","g4l34/teach/index.html",""],["📗","第三、四課 單字","phonics/games.html?book=4",""],["🤖","從 CVC 到 課本單字 25 題","phonics/go.html#g4",""],["🏁","期末 25 題 闖關 QR","go25/fin.html?g=4","cfin4"]]},{"ic":"📘","nm":"Review 1","it":[["💬","句型","sentences/review1.html",""],["🃏","單字","review1/index.html",""],["🕹️","遊戲","review1/games.html",""],["🌍","別的 國家 怎麼 說","sentences/world.html",""]]},{"ic":"🐾","nm":"Review 2","it":[["📱","老師：QR＋一鍵 複製 網址","review2/qr.html",""],["🐾","Review 2 任務 地圖（About My Pet）","review2/index.html",""],["👩‍🏫","老師 專區（🔓 開放、作品）","review2/teacher.html",""]]},{"ic":"🏠","nm":"在家 複習","it":[["🏠","四年級 在家 複習","g4-review/index.html",""]]}]},{"k":"ph","nm":"自然 發音","col":"#39D98A","fd":[{"ic":"🎮","nm":"拼字遊戲：從 CVC 到課本單字","it":[["🎬","拼音的秘密（秒懂動畫）","phonics/go.html#secret",""],["👂","短的字：c＋a＋t（10 題）","phonics/go.html#lab",""],["✂️","長的字：bed＋room（10 題）","phonics/go.html#lab2",""],["🏁","三年級單字 25 題闖關","phonics/go.html#g3",""],["🏁","四年級單字 25 題闖關","phonics/go.html#g4",""],["🚀","全部 秒懂 動畫（一條路）","phonics/map.html#ani",""]]},{"ic":"🔤","nm":"字母 和 聲音","it":[["🃏","CVC 字卡","phonics/index.html",""],["🔤","44 音 字卡","phonics/sounds.html",""]]},{"ic":"🗺️","nm":"拼音 地圖","it":[["🗺️","拼音 地圖（動畫＋遊戲）","phonics/map.html",""],["🗺️","新版 拼音 地圖","phonics/map2.html",""]]},{"ic":"🎮","nm":"CVC 遊戲","it":[["🎮","CVC 遊戲","phonics/games.html",""],["🏁","三年級 CVC 25 題","phonics/games.html?c25=3",""],["🏁","四年級 CVC 25 題","phonics/games.html?c25=4",""]]}]}];
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-function show(k){var g=D.filter(function(x){return x.k===k})[0];if(!g)return;try{localStorage.setItem('hubg',k)}catch(e){}
-  [].forEach.call(document.querySelectorAll('.hf-gb'),function(b){b.classList.toggle('on',b.getAttribute('data-g')===k)});
-  document.getElementById('hfw').innerHTML='<div class="hf-fds" style="--c:'+g.col+'">'+g.fd.map(function(f,i){return '<div class="hf-fd'+(i===0?' open':'')+'"><button type="button"><span class="hfar">▶</span><span>'+f.ic+' '+esc(f.nm)+'</span><span class="hfn">'+f.it.length+' 個</span></button><div class="its">'+
-    f.it.map(function(x){return '<a href="'+esc(x[2])+'"'+(x[3]?' class="'+x[3]+'"':'')+(/^https?:/.test(x[2])?' target="_blank" rel="noopener"':'')+'>'+x[0]+' '+esc(x[1])+'</a>'}).join('')+'</div></div>'}).join('')+'</div>'}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hf-gb');if(b){show(b.getAttribute('data-g'));return}
-  var f=e.target.closest&&e.target.closest('.hf-fd>button');if(f)f.parentNode.classList.toggle('open')});
-try{show(localStorage.getItem('hubg')||'g3')}catch(e){show('g3')}})();</script>
-
-<footer>
-<a href="https://github.com/hsieny627-jpg/AI-Agent-Open-Code/blob/main/kahoot_20_%E9%A1%8C%E7%9B%AE%E8%88%87%E4%B8%8A%E6%9E%B6%E8%AA%AA%E6%98%8E.md">📋 Kahoot 20 題與上架說明</a><span class="sep">·</span>
-<a href="words/quiz-demo.html">🎮 暖身題試玩一題</a><span class="sep">·</span>
-<a href="offline.html">💾 離線版：沒有網路也能上課</a>
-</footer>
-
-<script>(function(){function f(){var a=document.querySelector('.lbtn');if(a)a.href=document.body.classList.contains('scin')?'live/index.html':'live/host.html'}f();try{new MutationObserver(f).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}})()</script>
+<header class="hxt"><a class="hxb tbtn" href="teacher/index.html"><img alt="" class="" src="icon3d/chart.webp">老師看板</a><a class="hxb lbtn" href="live/host.html"><img alt="" class="" src="icon3d/bolt.webp">現場任務</a></header>
+<nav class="hxs"><button type="button" data-g="g3">三年級</button><button type="button" data-g="g4">四年級</button><button type="button" data-g="ph">自然發音</button></nav><main id="hub"><section class="hxg" data-g="g3"><nav class="hxn"><button type="button" data-f="0"><img alt="" class="" src="icon3d/green.webp"><span>第三、四課＋期末</span></button><button type="button" data-f="1"><img alt="" class="" src="icon3d/blue.webp"><span>第一、二課＋期中</span></button><button type="button" data-f="2"><img alt="" class="" src="icon3d/books.webp"><span>Review 1</span></button><button type="button" data-f="3"><img alt="" class="" src="icon3d/home.webp"><span>在家複習</span></button></nav><div class="hxp"><div class="hxq" data-f="0"><div class="hxc"><h2>期末</h2><a class="hxi" href="g3sent/index.html"><img alt="" class="" src="icon3d/write.webp"><span><b>期末句型</b><small>動畫＋25題</small></span></a><a class="hxi cfin3" href="go25/fin.html?g=3"><img alt="" class="" src="icon3d/phone.webp"><span><b>期末 25 題</b><small>QR</small></span></a></div><div class="hxc"><h2>句型</h2><a class="hxi" href="g3l34/index.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>第三、四課</b><small>動畫＋25題</small></span></a><a class="hxi" href="g3l3/index.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>第三課 I’m tall.</b><small>動畫＋25題</small></span></a><a class="hxi" href="g3l34/teach/index.html"><img alt="" class="" src="icon3d/teacher.webp"><span><b>老師上課版</b></span></a></div><div class="hxc"><h2>單字</h2><a class="hxi" href="phonics/games.html?book=3"><img alt="" class="" src="icon3d/abc.webp"><span><b>第三、四課</b></span></a><a class="hxi" href="phonics/go.html#g3"><img alt="" class="" src="icon3d/robot.webp"><span><b>從 CVC 到課本單字</b><small>25題</small></span></a></div><div class="hxc"><h2>短文</h2><a class="hxi" href="dream/g3/index.html"><img alt="" class="" src="icon3d/star.webp"><span><b>我的夢想</b><small>動畫＋25題＋寫短文</small></span></a></div></div><div class="hxq" data-f="1"><div class="hxc"><h2>句型</h2><a class="hxi" href="G3%20-%20L1%20+%20L2/unit1.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>Unit 1 句型</b></span></a><a class="hxi" href="G3%20-%20L1%20+%20L2/unit2.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>Unit 2 句型</b></span></a><a class="hxi" href="G3%20-%20L1%20+%20L2/contract.html"><img alt="" class="" src="icon3d/bolt.webp"><span><b>縮寫動畫</b></span></a><a class="hxi" href="G3%20-%20L1%20+%20L2/compare.html"><img alt="" class="" src="icon3d/scale.webp"><span><b>比較</b></span></a></div><div class="hxc"><h2>單字</h2><a class="hxi" href="G3%20-%20L1%20+%20L2/sight/index.html"><img alt="" class="" src="icon3d/eyes.webp"><span><b>Sight Words</b></span></a><a class="hxi" href="G3%20-%20L1%20+%20L2/numbers/index.html"><img alt="" class="" src="icon3d/num.webp"><span><b>數字單字</b></span></a></div><div class="hxc"><h2>職業</h2><a class="hxi" href="https://hsieny627-jpg.github.io/English-Jobs-New/index.html"><img alt="" class="" src="icon3d/case.webp"><span><b>職業單字</b></span></a><a class="hxi" href="https://hsieny627-jpg.github.io/English-Jobs-New/quiz.html"><img alt="" class="" src="icon3d/compass.webp"><span><b>職業興趣探險</b></span></a><a class="hxi" href="https://hsieny627-jpg.github.io/English-Jobs-New/heroes.html"><img alt="" class="" src="icon3d/star.webp"><span><b>職業代表人物</b></span></a></div><div class="hxc"><h2>遊戲、複習</h2><a class="hxi" href="G3%20-%20L1%20+%20L2/warmup.html"><img alt="" class="" src="icon3d/target.webp"><span><b>暖身 24 題</b></span></a><a class="hxi" href="G3%20-%20L1%20+%20L2/games.html"><img alt="" class="" src="icon3d/game.webp"><span><b>10 種遊戲</b></span></a><a class="hxi" href="g3mid/index.html"><img alt="" class="" src="icon3d/memo.webp"><span><b>三年級複習</b><small>期中</small></span></a><a class="hxi c25" href="go25/index.html?g=3"><img alt="" class="" src="icon3d/phone.webp"><span><b>期中 25 題</b><small>QR</small></span></a><a class="hxi" href="G3%20-%20L1%20+%20L2/index.html"><img alt="" class="" src="icon3d/home.webp"><span><b>年級首頁</b></span></a></div></div><div class="hxq one" data-f="2"><div class="hxc"><a class="hxi" href="G3%20-%20L1%20+%20L2/review1.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>句型</b></span></a><a class="hxi" href="review1/index.html"><img alt="" class="" src="icon3d/abc.webp"><span><b>單字</b></span></a><a class="hxi" href="review1/games.html"><img alt="" class="" src="icon3d/joy.webp"><span><b>遊戲</b></span></a><a class="hxi" href="G3%20-%20L1%20+%20L2/sight/sight-world.html"><img alt="" class="" src="icon3d/globe.webp"><span><b>別的國家怎麼說</b></span></a></div></div><div class="hxq one" data-f="3"><div class="hxc"><a class="hxi" href="g3-review/index.html"><img alt="" class="" src="icon3d/home.webp"><span><b>三年級在家複習</b><small>學生在家用的</small></span></a></div></div></div></section><section class="hxg" data-g="g4"><nav class="hxn"><button type="button" data-f="0"><img alt="" class="" src="icon3d/green.webp"><span>第三、四課＋期末</span></button><button type="button" data-f="1"><img alt="" class="" src="icon3d/blue.webp"><span>第一、二課＋期中</span></button><button type="button" data-f="2"><img alt="" class="" src="icon3d/books.webp"><span>Review 1</span></button><button type="button" data-f="3"><img alt="" class="" src="icon3d/paw.webp"><span>Review 2</span></button><button type="button" data-f="4"><img alt="" class="" src="icon3d/home.webp"><span>在家複習</span></button></nav><div class="hxp"><div class="hxq" data-f="0"><div class="hxc"><h2>期末</h2><a class="hxi" href="g4sent/index.html"><img alt="" class="" src="icon3d/write.webp"><span><b>期末句型</b><small>動畫＋25題</small></span></a><a class="hxi cfin4" href="go25/fin.html?g=4"><img alt="" class="" src="icon3d/phone.webp"><span><b>期末 25 題</b><small>QR</small></span></a></div><div class="hxc"><h2>句型</h2><a class="hxi" href="g4l34/index.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>第三、四課</b><small>動畫＋25題</small></span></a><a class="hxi" href="g4l34/teach/index.html"><img alt="" class="" src="icon3d/teacher.webp"><span><b>老師上課版</b></span></a></div><div class="hxc"><h2>單字</h2><a class="hxi" href="phonics/games.html?book=4"><img alt="" class="" src="icon3d/abc.webp"><span><b>第三、四課</b></span></a><a class="hxi" href="phonics/go.html#g4"><img alt="" class="" src="icon3d/robot.webp"><span><b>從 CVC 到課本單字</b><small>25題</small></span></a></div><div class="hxc"><h2>短文</h2><a class="hxi" href="dream/index.html"><img alt="" class="" src="icon3d/star.webp"><span><b>我的夢想</b><small>動畫＋25題＋寫短文</small></span></a><a class="hxi" href="dream/slot.html"><img alt="" class="" src="icon3d/slot.webp"><span><b>夢想拉霸機</b><small>引起動機</small></span></a></div></div><div class="hxq" data-f="1"><div class="hxc"><h2>句型</h2><a class="hxi" href="sentences/unit1.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>Unit 1 句型</b></span></a><a class="hxi" href="sentences/unit2.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>Unit 2 句型</b></span></a><a class="hxi" href="sentences/contract.html"><img alt="" class="" src="icon3d/bolt.webp"><span><b>縮寫動畫</b></span></a><a class="hxi" href="sentences/compare.html"><img alt="" class="" src="icon3d/scale.webp"><span><b>比較</b></span></a><a class="hxi" href="sentences/warmup.html"><img alt="" class="" src="icon3d/target.webp"><span><b>句型 22 題</b></span></a></div><div class="hxc"><h2>單字</h2><a class="hxi" href="words/index.html"><img alt="" class="" src="icon3d/abc.webp"><span><b>Unit 1 單字</b></span></a><a class="hxi" href="words/jobs.html"><img alt="" class="" src="icon3d/case.webp"><span><b>Unit 2 單字</b></span></a><a class="hxi" href="words/quiz.html"><img alt="" class="" src="icon3d/target.webp"><span><b>單字 20 題</b></span></a></div><div class="hxc"><h2>職業</h2><a class="hxi" href="https://hsieny627-jpg.github.io/English-Jobs-New/index.html"><img alt="" class="" src="icon3d/case.webp"><span><b>職業單字</b></span></a><a class="hxi" href="https://hsieny627-jpg.github.io/English-Jobs-New/quiz.html"><img alt="" class="" src="icon3d/compass.webp"><span><b>職業興趣探險</b></span></a><a class="hxi" href="https://hsieny627-jpg.github.io/English-Jobs-New/heroes.html"><img alt="" class="" src="icon3d/star.webp"><span><b>職業代表人物</b></span></a></div><div class="hxc"><h2>遊戲、複習</h2><a class="hxi" href="sentences/games.html"><img alt="" class="" src="icon3d/game.webp"><span><b>10 種遊戲</b></span></a><a class="hxi" href="midterm/index.html"><img alt="" class="" src="icon3d/memo.webp"><span><b>四年級複習</b><small>期中</small></span></a><a class="hxi c25" href="go25/index.html?g=4"><img alt="" class="" src="icon3d/phone.webp"><span><b>期中 25 題</b><small>QR</small></span></a><a class="hxi" href="sentences/index.html"><img alt="" class="" src="icon3d/home.webp"><span><b>年級首頁</b></span></a></div></div><div class="hxq one" data-f="2"><div class="hxc"><a class="hxi" href="sentences/review1.html"><img alt="" class="" src="icon3d/talk.webp"><span><b>句型</b></span></a><a class="hxi" href="review1/index.html"><img alt="" class="" src="icon3d/abc.webp"><span><b>單字</b></span></a><a class="hxi" href="review1/games.html"><img alt="" class="" src="icon3d/joy.webp"><span><b>遊戲</b></span></a><a class="hxi" href="sentences/world.html"><img alt="" class="" src="icon3d/globe.webp"><span><b>別的國家怎麼說</b></span></a></div></div><div class="hxq one" data-f="3"><div class="hxc"><a class="hxi" href="review2/index.html"><img alt="" class="" src="icon3d/paw.webp"><span><b>任務地圖</b><small>About My Pet</small></span></a><a class="hxi" href="review2/qr.html"><img alt="" class="" src="icon3d/phone.webp"><span><b>QR＋複製網址</b><small>老師用</small></span></a><a class="hxi" href="review2/teacher.html"><img alt="" class="" src="icon3d/teacher.webp"><span><b>老師專區</b><small>開放、作品</small></span></a></div></div><div class="hxq one" data-f="4"><div class="hxc"><a class="hxi" href="g4-review/index.html"><img alt="" class="" src="icon3d/home.webp"><span><b>四年級在家複習</b><small>學生在家用的</small></span></a></div></div></div></section><section class="hxg" data-g="ph"><nav class="hxn"><button type="button" data-f="0"><img alt="" class="" src="icon3d/game.webp"><span>拼字遊戲</span></button><button type="button" data-f="1"><img alt="" class="" src="icon3d/abc.webp"><span>字母和聲音</span></button><button type="button" data-f="2"><img alt="" class="" src="icon3d/map.webp"><span>拼音地圖</span></button><button type="button" data-f="3"><img alt="" class="" src="icon3d/joy.webp"><span>CVC 遊戲</span></button></nav><div class="hxp"><div class="hxq" data-f="0"><div class="hxc"><h2>先看</h2><a class="hxi" href="phonics/go.html#secret"><img alt="" class="" src="icon3d/film.webp"><span><b>拼音的秘密</b><small>動畫</small></span></a><a class="hxi" href="phonics/map.html#ani"><img alt="" class="" src="icon3d/rocket.webp"><span><b>全部動畫</b><small>一條路看完</small></span></a></div><div class="hxc"><h2>練習</h2><a class="hxi" href="phonics/go.html#lab"><img alt="" class="" src="icon3d/ear.webp"><span><b>短的字 c＋a＋t</b><small>10題</small></span></a><a class="hxi" href="phonics/go.html#lab2"><img alt="" class="" src="icon3d/cut.webp"><span><b>長的字 bed＋room</b><small>10題</small></span></a></div><div class="hxc"><h2>闖關</h2><a class="hxi" href="phonics/go.html#g3"><img alt="" class="" src="icon3d/flag.webp"><span><b>三年級單字</b><small>25題</small></span></a><a class="hxi" href="phonics/go.html#g4"><img alt="" class="" src="icon3d/flag.webp"><span><b>四年級單字</b><small>25題</small></span></a></div></div><div class="hxq one" data-f="1"><div class="hxc"><a class="hxi" href="phonics/index.html"><img alt="" class="" src="icon3d/abc.webp"><span><b>CVC 字卡</b></span></a><a class="hxi" href="phonics/sounds.html"><img alt="" class="" src="icon3d/ear.webp"><span><b>44 音字卡</b></span></a></div></div><div class="hxq one" data-f="2"><div class="hxc"><a class="hxi" href="phonics/map.html"><img alt="" class="" src="icon3d/map.webp"><span><b>拼音地圖</b><small>動畫＋遊戲</small></span></a><a class="hxi" href="phonics/map2.html"><img alt="" class="" src="icon3d/map.webp"><span><b>新版拼音地圖</b></span></a></div></div><div class="hxq one" data-f="3"><div class="hxc"><a class="hxi" href="phonics/games.html"><img alt="" class="" src="icon3d/joy.webp"><span><b>CVC 遊戲</b></span></a><a class="hxi" href="phonics/games.html?c25=3"><img alt="" class="" src="icon3d/flag.webp"><span><b>三年級 CVC</b><small>25題</small></span></a><a class="hxi" href="phonics/games.html?c25=4"><img alt="" class="" src="icon3d/flag.webp"><span><b>四年級 CVC</b><small>25題</small></span></a></div></div></div></section></main>
+<footer class="hxf"><span id="scbar" class="inl" hidden></span><button type="button" class="hxm" id="hxm"><img alt="" class="" src="icon3d/folder.webp">更多</button><div class="hxo" id="hxo"><a class="hxi" href="https://github.com/hsieny627-jpg/AI-Agent-Open-Code/blob/main/kahoot_20_%E9%A1%8C%E7%9B%AE%E8%88%87%E4%B8%8A%E6%9E%B6%E8%AA%AA%E6%98%8E.md"><img alt="" class="" src="icon3d/memo.webp"><span><b>Kahoot 20 題說明</b></span></a><a class="hxi" href="words/quiz-demo.html"><img alt="" class="" src="icon3d/game.webp"><span><b>暖身題試玩一題</b></span></a><a class="hxi" href="offline.html"><img alt="" class="" src="icon3d/box.webp"><span><b>離線版</b><small>沒有網路也能上課</small></span></a><div class="hxu">hsieny627-jpg.github.io/AI-Agent-Open-Code</div></div></footer>
+<script>(function(){var C={"g3":"77,178,255","g4":"255,170,84","ph":"86,224,156"},S={};try{S=JSON.parse(localStorage.getItem('hubx')||'{}')}catch(e){}
+function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}function save(){try{localStorage.setItem('hubx',JSON.stringify(S))}catch(e){}}
+function grade(k){if(!C[k])k='g3';S.g=k;document.body.style.setProperty('--c',C[k]);all('.hxs button,.hxg').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-g')===k)});fold(k,S[k]||0)}
+function fold(k,i){var g=document.querySelector('.hxg[data-g="'+k+'"]');if(!g.querySelector('.hxq[data-f="'+i+'"]'))i=0;S[k]=+i;all('.hxn button,.hxq',g).forEach(function(e){e.classList.toggle('on',e.getAttribute('data-f')===String(i))});save()}
+document.addEventListener('click',function(e){var o=document.getElementById('hxo'),b=e.target.closest&&e.target.closest('button');if(b&&b.id==='hxm'){o.classList.toggle('on');return}if(!(e.target.closest&&e.target.closest('#hxo')))o.classList.remove('on');if(!b)return;if(b.parentNode.className==='hxs')grade(b.getAttribute('data-g'));else if(b.parentNode.className==='hxn')fold(S.g,b.getAttribute('data-f'))});
+grade(S.g||'g3');
+/* 學生登入了 ＝ 現場任務連到學生的頁；沒登入 ＝ 老師的大螢幕 */
+function f(){var a=document.querySelector('.lbtn');a.href=document.body.classList.contains('scin')?'live/index.html':'live/host.html'}f();try{new MutationObserver(f).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}})()</script>
 </body>
 </html>
