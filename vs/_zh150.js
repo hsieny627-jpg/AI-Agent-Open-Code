@@ -66,8 +66,9 @@ var VSZH = (function () {
         if (!hit) { if (T[i].bl) { i++; continue; } var w = T[i].w, z2 = zhOf(w, T[i + 1] && !T[i + 1].bl && T[i + 1].w, M, !i || /[.?!]/.test(gap(T[i - 1], T[i])));
           if (z2 === undefined && (NAME.test(w) || (/^[A-Z][a-z]+$/.test(w) && i > 0 && !/[.?!]\s*$/.test(gap(T[i - 1], T[i]))))) z2 = w;   /* 句子中間大寫開頭、字典裡沒有的字 ＝ 人名 */
           if (z2 === undefined) { api.miss = w; return false; } hit = [1, z2]; }
-        var A = T[i], B = T[i + hit[0] - 1], ed = B.bl ? { p: B.p } : { p: B.p, z: B.z }, nx = B.bl ? L[B.p + 1] : L[B.p], pu = nx && nx.n ? /^[.,?!]+/.exec(nx.n.nodeValue.slice(B.bl ? 0 : B.z)) : null; if (pu) ed = { p: B.bl ? B.p + 1 : B.p, z: (B.bl ? 0 : B.z) + pu[0].length };
-        if (hit[2]) { for (var u = 0, at = i; u < hit[2].length; u++) { var ux = hit[2][u], ua = T[at], ub = T[at + ux[0] - 1], last = u === hit[2].length - 1; JOB.push([L, ua, last ? ed : { p: ub.p, z: ub.z }, ux[1]]); at += ux[0]; } } else JOB.push([L, A, ed, String(hit[1]).replace(/[。？！，]/g, '')]); n += hit[0]; i += hit[0]; } }
+        var A = T[i], B = T[i + hit[0] - 1], ed = B.bl ? { p: B.p } : { p: B.p, z: B.z }, nx = B.bl ? L[B.p + 1] : L[B.p], pu = nx && nx.n ? /^(?:[.,?!:]+[”"]?|[”"])/.exec(nx.n.nodeValue.slice(B.bl ? 0 : B.z)) : null;   /* 2027-01-02：冒號、引號跟著那個字走（以前「Victor :」「Amy! ”」多空一格）*/
+        if (pu) ed = { p: B.bl ? B.p + 1 : B.p, z: (B.bl ? 0 : B.z) + pu[0].length };
+        if (hit[2]) { for (var u = 0, at = i; u < hit[2].length; u++) { var ux = hit[2][u], ua = T[at], ub = T[at + ux[0] - 1], last = u === hit[2].length - 1; JOB.push([L, ua, last ? ed : { p: ub.p, z: ub.z }, ux[1]]); at += ux[0]; } } else JOB.push([L, A, ed, String(hit[1]).replace(/[。？！，]/g, '')]); if (!A.bl && A.a > 0 && /[“"]/.test(L[A.p].n.nodeValue.charAt(A.a - 1))) JOB[JOB.length - 1][1] = { p: A.p, a: A.a - 1 }; n += hit[0]; i += hit[0]; } }
     if (!n) return false;
     /* 從最後面往前包（前面的位置才不會變）*/
     for (var j = JOB.length - 1; j >= 0; j--) { var J = JOB[j], r = document.createRange(), pa = J[0][J[1].p], pe = J[0][J[2].p]; if (J[1].bl) r.setStartBefore(pa.b); else r.setStart(pa.n, J[1].a); if (J[2].z == null) r.setEndAfter(pe.b); else r.setEnd(pe.n, J[2].z);

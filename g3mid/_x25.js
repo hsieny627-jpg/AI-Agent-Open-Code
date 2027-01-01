@@ -27,7 +27,7 @@
   function slow() { var s = X.g3 && X.g3.stat; return !!(s && s.n > 40 && s.sum / s.n > .09 && !window.__X25NOFLAT); }
   function scene(g, cb) {
     if (slow()) X.flat = 1; kill(); X.g = g; var d = 0, tm = 0, k = ++X.n, host = X.host, end = function (z) { if (d || k !== X.n) return; d = 1; clearTimeout(tm); X.z = z; DC.body.classList.toggle('x5flat', !!z.flat); loop(); cb(); }, fl = function () { X.flat = 1; kill(); host.innerHTML = ''; end(new Flat(g)); };
-    host.innerHTML = ''; host.style.backgroundImage = 'url(../vs/a3/o/act/bg_' + BG[g] + '.jpg)';
+    host.innerHTML = ''; host.style.backgroundImage = 'linear-gradient(rgba(8,10,40,.66),rgba(8,10,40,.42)),url(../vs/a3/o/act/bg_' + BG[g] + '.jpg)';   /* 3D 還沒載入完 ➜ 先放暗一點的場地，不會閃一下整片橘色（2027-01-02）*/
     if (X.flat || window.__X25FLAT) { end(new Flat(g)); return; } tm = setTimeout(fl, window.__X25WAIT || 26000);
     need(function (ok) { if (d || k !== X.n) return; if (!ok) { fl(); return; } try { X.g3 = A3.Quiz({ host: host, g: g, who: X.who || 'b24', dpr: X.dpr, band: band(g), ready: function (z) { if (k === X.n) end(z); } }); if (!X.g3) fl(); } catch (e) { fl(); } }); }
   function need(cb) { if (window.A3 && A3.Quiz) { cb(1); return; } var go = function () { if (typeof VSA3 === 'undefined') { cb(0); return; } VSA3.load(function (ok) { if (!ok) { cb(0); return; } if (window.A3 && A3.Quiz) { cb(1); return; } js('../vs/a3/quiz.js', cb); }); }; if (typeof VSA3 !== 'undefined') go(); else js('../vs/a3one.js', go); }
@@ -200,7 +200,7 @@
     aim: function (i) { blank(X.qs, i >= 0 ? X.q.o[X.cs[i]].replace(/'/g, '’') : ''); },
     lay: function (v) { var b = twoLay(v), cx = v.po ? .5 : .768, dx = v.po ? .32 : .154, w = v.W * (v.po ? .28 : .146), h = v.H * (v.sm ? .44 : v.po ? .24 : .36), y = Math.max(v.H - h / 2 - 10, b + 8 + h / 2);   /* 寶箱放最下面，中間留給主角 */ return [-1, 0, 1].map(function (k) { return { x: v.W * (cx + k * dx), y: y, w: w, h: h }; }); },
     pp: function (P) { return P.map(function (p) { var h = Math.min(p.w * .86, p.h * .6); return { x: p.x, y: p.y + p.h / 2 - h / 2 - 4, w: p.w * .96, h: h }; }); },
-    fit: function (v) { fitA(v.sm ? 34 : 42, 20, 16, .38); },
+    fit: function (v) { fitA(v.sm ? 34 : 42, 20, 16, .345); },
     dn: function (x, y) { X.ti = at(x, y); aim(X.ti); X.ht = Date.now(); X.hp = 0; }, mv: function (x, y) { if (X.ti >= 0 && at(x, y, 24) !== X.ti) { X.ti = -1; aim(-1); KH.ring(-1, 0); X.z.hold(0); } },
     tick: function () { if (!X.dn || X.ti < 0 || X.lk) return; var k = cl((Date.now() - X.ht) / 900, 0, 1); KH.ring(X.ti, k); X.z.hold(k); if (k >= 1) { var i = X.ti; X.ti = -1; X.dn = null; pick(i); } },
     ring: function (i, k) { X.el.forEach(function (e, j) { var c = e.querySelector('.g'); if (c) c.style.strokeDashoffset = (276.5 * (1 - (j === i ? k : 0))).toFixed(1); }); },
