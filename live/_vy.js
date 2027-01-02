@@ -54,7 +54,7 @@ function vyName(){var s=CRS.set,x;if(VY.t==='c')return LV.game(H.game).nm;if(VY.
   if(s==='spl')return '拼字比賽 5～'+[7,9,11,13,15][+(CRS.spk||1)-1]+' 頁';if(s==='snd')return '說字母的聲音 '+(CRS.sndk==='o'?'Oo～Zz':'Aa～Nn');return vyT(s)[1]}
 function vyNoE(s){return String(s).replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/,'').trim()}
 /* ── 點一張卡 ➜ 選好 ➜ 下一頁是哪一頁（代號 ＝ 任務，或「任務:哪一個」）── */
-function vySet(k){CRS.cls=H.cls||'';CRS.only=null;if(CRS.set!==k)CRS.gs=null;CRS.set=k;CRS.fd=crFdOf(k);CRS.q='';CRS.fdT=fdTitle(CRS.fd)}
+function vySet(k){CRS.cls=H.cls||'';CRS.only=null;if(CRS.set!==k)CRS.gs=null;CRS.set=k;CRS.fd=crFdOf(k);CRS.q='';CRS.fdT=fdTitle(CRS.fd);crNx()}
 function vyPick(code){var a=String(code).split(':'),k=a[0],v=a[1]||'',key={l3b:'l3k',h4:'h4k',pm:'pk',go:'gok',spl:'spk',snd:'sndk'}[k];
   if(k==='q'){H.game=v;VY.t='c';return 'go'}
   if(k==='vs'){vySet('vs');VY.t='vs';VZ.on='';return 'vs'}

@@ -1299,7 +1299,9 @@ if(SHM){document.addEventListener(window.PointerEvent?'pointerdown':'touchstart'
 /* ⚡ 現場任務：老師在大螢幕選〔⚔️ 每 5 題 PK 一場：開〕（cfg.pk5）➜ 平板才下載 3D；沒選 ＝ 跟以前一樣 */
 /* 🎮 f2g ＝「一個畫面」的 3D 闖關（_x25.js；老師 2027-01-01 訊息 198 第 ② 件）：題庫另外一份 fin2x3.js，開這個任務才下載 */
 function x5Need(cb){if(window.X25){if(cb)cb(1);return}var s=document.createElement('script');s.src='x25.js';s.onload=function(){if(cb)cb(1)};s.onerror=function(){if(cb)cb(0)};document.head.appendChild(s)}
-function pkLive(v){if(window.F2T)return;if(v&&v.set==='f2g'){SHM=5;x5Need(function(ok){if(ok)X25.need(function(){})});x5Fb('one_f2');return}if(v&&v.pk5&&/^f2[a-e]$/.test(v.set||'')){SHM=4;x5Fb('one_25');if(!pkLive.o){pkLive.o=1;var s=document.createElement('script');s.src='../vs/a3one.js';s.onload=function(){try{A3ONE.load()}catch(e){}};document.head.appendChild(s)}}else SHM=0}
+function pkLive(v){if(window.F2T)return;if(v&&v.set==='f2g'){SHM=5;x5Need(function(ok){if(ok)X25.need(function(){x5Pre()})});x5Fb('one_f2');return}if(v&&v.pk5&&/^f2[a-e]$/.test(v.set||'')){SHM=4;x5Fb('one_25');if(!pkLive.o){pkLive.o=1;var s=document.createElement('script');s.src='../vs/a3one.js';s.onload=function(){try{A3ONE.load()}catch(e){}};document.head.appendChild(s)}}else SHM=0}
+/* 3D 的圖先在背景下載（g3mid/x25pre.js；看「全程安靜」、選主角的時候就在下載了）。學生等待頁 live/ 更早就開始：老師一選好 3D 闖關（rooms/0班/nx）*/
+function x5Pre(){if(x5Pre.o)return;x5Pre.o=1;var s=document.createElement('script');s.src='x25pre.js';s.onload=function(){X25PRE.go('../')};s.onerror=function(){x5Pre.o=0};document.head.appendChild(s)}
 /* 💬 3D 闖關結束以後的 15 秒問卷（老師永久規定：每一次遊戲結束都有問卷；共用 fbq/tab.js） */
 function x5Fb(k){x5Fb.k=k;var go=function(){FBTAB.on({list:[x5Fb.k],base:'../'})};if(window.FBTAB){go();return}if(x5Fb.o)return;x5Fb.o=1;var s=document.createElement('script');s.src='../fbq/tab.js';s.onload=go;s.onerror=function(){x5Fb.o=0};document.head.appendChild(s)}
 function shOn(){return !!(SHM&&window.F2SH&&F2SH.on())}

@@ -23,8 +23,8 @@
     BG = { drive: 'blade', blade: 'blade', hoop: 'hoop', snake: 'snake', siege: 'siege', gem: 'gem', light: 'light', vault: 'hoop' };
   var BAND4 = { light: [[0, .14, 1, .86], [0, .34, 1, .66]] };   /* 四年級：對話在最上面、光輪在正中間 */
   function band(g) { return function (W, H) { var B = (NB && NB.gr === 4 && BAND4[g]) || BAND[g], b = B[H > W * 1.02 && B[1] ? 1 : 0]; return { x: b[0] * W, y: b[1] * H, w: b[2] * W, h: b[3] * H }; }; }
-  /* 平板跑得順不順（一關一筆）➜ 15 秒問卷一起送（fbq/q.js 的 p）：平均一秒畫幾張、最慢一張幾毫秒、算一張幾毫秒；中間的數字 9999 ＝ 跑不動，換成圖片背景。只記速度，不記是誰 */
-  function perf(s, no) { if (!no && (!s || s.n < 40)) return; s = s && s.n ? s : { n: 0, sum: 1, worst: 0 }; try { var p = JSON.parse(sessionStorage.a3pf || '[]'); p.push([Math.round(s.n / (s.sum || 1)), no ? 9999 : Math.round(s.worst * 1000), Math.round((s.cpu || 0) / (s.f || 1))]); sessionStorage.a3pf = JSON.stringify(p.slice(-12)); } catch (e) { } }
+  /* 平板跑得順不順（一關一筆）➜ 15 秒問卷一起送（fbq/q.js 的 p）：平均一秒畫幾張、最慢一張幾毫秒、算一張幾毫秒；中間的數字 9999 ＝ 跑不動，換成圖片背景；9998 ＝ 網路慢，這一關先用圖片。只記速度，不記是誰 */
+  function perf(s, no) { if (!no && (!s || s.n < 40)) return; s = s && s.n ? s : { n: 0, sum: 1, worst: 0 }; try { var p = JSON.parse(sessionStorage.a3pf || '[]'); p.push([Math.round(s.n / (s.sum || 1)), no ? (no === 2 ? 9998 : 9999) : Math.round(s.worst * 1000), Math.round((s.cpu || 0) / (s.f || 1))]); sessionStorage.a3pf = JSON.stringify(p.slice(-12)); } catch (e) { } }
   /* 🔒 3D 開著的時候，網頁自己重新整理（舊平板記憶體不夠；第 5、6 代只有 2 GB）➜ 第 1 次：畫質降一級；第 2 次：今天改用圖片背景（題目、手勢一樣）。學生自己重新整理、離開、切到別的 App ＝ 先收掉記號，不算（2027-01-02；跟左右對戰 _a3.js mark() 同一個道理）*/
   function run3(on) { try { if (on) localStorage.setItem('x25run', String(Date.now())); else localStorage.removeItem('x25run'); } catch (e) { } }
   (function () { try { var d = new Date(), y = d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(), t = +localStorage.getItem('x25run') || 0, B = JSON.parse(localStorage.getItem('x25bad') || 'null'); if (!B || B.d !== y) B = { d: y, n: 0 }; run3(0);
@@ -35,9 +35,9 @@
   /* 平板跑不動 3D（一秒不到 11 張，看滿 4 秒；最慢的那一張不算：剛打開、離開再回來都會停一下）➜ 下一題就換成圖片背景（2027-01-02；以前要等到下一關） */
   function slow() { var s = X.g3 && X.g3.stat, t = s ? s.sum - s.worst : 0; return !!(s && s.n > 12 && t > 4 && t / (s.n - 1) > .09 && !window.__X25NOFLAT); }
   function scene(g, cb) {
-    var sl = slow() && !X.flat; if (sl) X.flat = 1; kill(sl); X.g = g; var d = 0, tm = 0, k = ++X.n, host = X.host, end = function (z) { if (d || k !== X.n) return; d = 1; clearTimeout(tm); X.z = z; DC.body.classList.toggle('x5flat', !!z.flat); loop(); cb(); }, fl = function () { X.flat = 1; kill(1); host.innerHTML = ''; end(new Flat(g)); };
+    var sl = slow() && !X.flat; if (sl) X.flat = 1; kill(sl); X.g = g; var d = 0, tm = 0, k = ++X.n, host = X.host, end = function (z) { if (d || k !== X.n) return; d = 1; clearTimeout(tm); X.z = z; DC.body.classList.toggle('x5flat', !!z.flat); loop(); cb(); }, fl = function (nt) { if (nt !== 2 || X.nt) X.flat = 1; else X.nt = 1; kill(nt === 2 ? 2 : 1); host.innerHTML = ''; end(new Flat(g)); };   /* nt 2 ＝ 圖還沒下載完（學校網路慢，不是平板跑不動）➜ 只有這一關先用圖片，下一關再開 3D；第 2 次還是等不到 ➜ 整回都用圖片（2027-01-02）*/
     host.innerHTML = ''; host.style.backgroundImage = 'linear-gradient(rgba(8,10,40,.66),rgba(8,10,40,.42)),url(../vs/a3/o/act/bg_' + BG[g] + '.jpg)';   /* 3D 還沒載入完 ➜ 先放暗一點的場地，不會閃一下整片橘色（2027-01-02）*/
-    if (X.flat || window.__X25FLAT) { end(new Flat(g)); return; } run3(1); tm = setTimeout(fl, window.__X25WAIT || 26000);
+    if (X.flat || window.__X25FLAT) { end(new Flat(g)); return; } run3(1); tm = setTimeout(function () { fl(2); }, window.__X25WAIT || (X.nt ? 14000 : 26000));
     need(function (ok) { if (d || k !== X.n) return; if (!ok) { fl(); return; } try { X.g3 = A3.Quiz({ host: host, g: g, who: X.who || 'b24', dpr: X.dpr, band: band(g), ready: function (z) { if (k === X.n) end(z); } }); if (!X.g3) fl(); } catch (e) { fl(); } }); }
   function need(cb) { if (window.A3 && A3.Quiz) { cb(1); return; } var go = function () { if (typeof VSA3 === 'undefined') { cb(0); return; } VSA3.load(function (ok) { if (!ok) { cb(0); return; } if (window.A3 && A3.Quiz) { cb(1); return; } js('../vs/a3/quiz.js', cb); }); }; if (typeof VSA3 !== 'undefined') go(); else js('../vs/a3one.js', go); }
   /* 沒有 3D 的時候：同樣的開關，用圖片和 CSS 畫 */
