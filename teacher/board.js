@@ -23,8 +23,10 @@
   function dOf(t) { var d = new Date(t + TZ); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + WK.charAt(d.getUTCDay()) + '）'; }
   function hm(t) { var d = new Date(t + TZ); return d.getUTCHours() + ':' + p2(d.getUTCMinutes()); }
   function day0(t) { return Math.floor((t + TZ) / DAY) * DAY - TZ; }
-  function isSch(d, c) { return !SC.xmOut(d + 10 * 36e5, c); }
-  function outAt(d, c) { for (var m = 12 * 60; m < 18 * 60; m += 10) if (SC.offF(d + m * 6e4, c)) return d + m * 6e4; return d + 16 * 36e5; }
+  var MS = {}, MO = {};
+  function isSch(d, c) { var k = c + d; return k in MS ? MS[k] : (MS[k] = !SC.xmOut(d + 10 * 36e5, c)); }
+  function outAt(d, c) { var k = c + d; return MO[k] || (MO[k] = outAt0(d, c)); }
+  function outAt0(d, c) { for (var m = 12 * 60; m < 18 * 60; m += 10) if (SC.offF(d + m * 6e4, c)) return d + m * 6e4; return d + 16 * 36e5; }
   /* 在家學習的「一次」＝ 從放學到下一次上學（早上 8 點）：老師的放學時間照 score/_calc.js offF，12/25、1/1 放假 */
   function per(t, c) {
     if (!SC.xmOut(t, c)) return null; var d = day0(t), i = 0, a, b;
@@ -168,12 +170,16 @@
   }
   /* ══ 以前就有的功能 ══ */
   function pPane() { var f = FN[S.t] || FN.s, tl = 'pbcwkyrfgm'.indexOf(S.t) >= 0; return '<div class="zkhd"><button class="zkb" data-zk="bk">⬅ 看板首頁</button><b class="zktt" style="display:inline-flex;align-items:center;gap:.3em">' + im(f[0]).replace('<img', '<img style="width:1.35em;height:1.35em"') + fnm(S.t, '') + '</b><span style="flex:1"></span>' + (tl ? '<button class="zkb" data-zk="tl">' + im('chart') + '全班數字</button>' : '') + gsw() + '</div>'; }
+  var KP = null;
+  function setP(v) { F.p = v; var e = D.getElementById('fp'); if (e) e.value = v; }
+  function perAll() { if (KP == null) KP = F.p; setP('all'); }
+  function perBack() { if (KP != null) { setP(KP); KP = null; } }
   function fn(k) {
     var c = function (id) { var b = D.getElementById(id); if (b) b.click(); };
     if (k === 'QR') return c('lvqr'); if (k === 'XL') return c('dl'); if (k === 'ZI') { c('zi'); return say('看板裡面的字變大了'); } if (k === 'ZO') { c('zo'); return say('看板裡面的字變小了'); } if (k === 'LV') { window.open('../live/host.html', '_blank', 'noopener'); return; } if (k === 'R2') { window.open('../review2/teacher.html', '_blank', 'noopener'); return; }
     if (k === 'OUT') { c('out'); off(); return; }
     var a = (ls('zkrc') || []).filter(function (x) { return x !== k; }); if ('uw'.indexOf(k) < 0) { a.unshift(k); ls('zkrc', a.slice(0, 6)); }
-    HIS.push(snap()); S.pg = 'pane'; S.t = k; F.cls = S.c && 'puw'.indexOf(k) >= 0 ? S.c : F.cls; if (k === 'u') { ZN.c = S.c; ZN.k = ''; } if (k === 'w') { F.p = 'all'; var fp = D.getElementById('fp'); if (fp) fp.value = 'all'; } clsSel(); TAB = k; [].forEach.call(D.querySelectorAll('#tabs button'), function (x) { x.classList.toggle('on', x.getAttribute('data-t') === k); }); paint(); draw(); scrollTo(0, 0);
+    HIS.push(snap()); S.pg = 'pane'; S.t = k; F.cls = S.c && 'pw'.indexOf(k) >= 0 ? S.c : ''; if (k === 'u') { ZN.c = S.c; ZN.k = ''; } if (k === 'w') perAll(); else perBack(); clsSel(); TAB = k; [].forEach.call(D.querySelectorAll('#tabs button'), function (x) { x.classList.toggle('on', x.getAttribute('data-t') === k); }); paint(); draw(); scrollTo(0, 0);
   }
   function say(t) { var e = D.createElement('div'); e.className = 'zkb'; e.style.cssText = 'position:fixed;left:50%;bottom:calc(var(--u)*3);transform:translateX(-50%);z-index:99;background:#FFD54A;color:#1B1400;border-color:#fff'; e.textContent = t; BOX.appendChild(e); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 1800); }
   /* ══ 最近一次 ══ */
@@ -198,12 +204,13 @@
   function film(e, ms, f, done) {
     var cv = D.createElement('canvas'), w = e.clientWidth, h = e.clientHeight, r = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), me = { off: 0 }, t0 = 0, fin = 0; cv.width = Math.round(w * r); cv.height = Math.round(h * r); var bg0 = e.querySelector('.zkbg'); e.insertBefore(cv, bg0 ? bg0.nextSibling : e.firstChild); var c = cv.getContext('2d'); AN = me;
     var dr = function (t) { c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, w, h); f(c, w, h, t); }, end = function () { if (fin) return; fin = 1; dr(ms); e.classList.add('zkdn'); if (done) done(); }; me.end = function () { me.off = 1; end(); }; me.at = function (t) { me.off = 1; dr(t); };
-    if (NOANIM || matchMedia('(prefers-reduced-motion:reduce)').matches) { end(); return me; }
+    if (nomo()) { end(); return me; }
     (function go1(n) { if (me.off) return; if (!t0 && n) t0 = n; var t = n ? n - t0 : 0; if (t >= ms) { end(); return; } dr(t); requestAnimationFrame(go1); })(0); return me;
   }
   function ez(t) { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
   function eio(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
-  function rl(el, to, ms, d, sf) { if (!el) return; var a = AN, t0 = 0, done = function () { el.firstChild.nodeValue = to; }; if (NOANIM) { done(); return; } (function go1(n) { if (a && a.off && !(a.off && n && n - t0 < ms + d)) { done(); return; } if (!t0 && n) t0 = n; var t = n ? (n - t0 - d) / ms : 0; if (t >= 1 || !D.body.contains(el)) { done(); return; } el.firstChild.nodeValue = Math.round(to * ez(t)); requestAnimationFrame(go1); })(0); }
+  function nomo() { return NOANIM || matchMedia('(prefers-reduced-motion:reduce)').matches; }
+  function rl(el, to, ms, d, fr, cb) { if (!el) return; var a = AN, t0 = 0, b = fr || 0, done = function () { el.firstChild.nodeValue = to; if (cb) cb(); }; if (nomo()) { done(); return; } (function go1(n) { if (!t0 && n) t0 = n; var t = n ? (n - t0 - d) / ms : 0; if (t >= 1 || (a && a.off) || !D.body.contains(el)) { done(); return; } el.firstChild.nodeValue = Math.round(b + (to - b) * ez(t)); requestAnimationFrame(go1); })(0); }
   function rgba(h, a) { var n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
   function glow(c, x, y, r, h, a) { var g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(h, a)); g.addColorStop(.4, rgba(h, a * .35)); g.addColorStop(1, rgba(h, 0)); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
   var PX = {}; function pic(u, cb) { var o = PX[u]; if (!o) { o = PX[u] = new Image(); o.src = u; } if (o.complete && o.naturalWidth) cb(); else { o.addEventListener('load', cb); o.addEventListener('error', cb); } return o; }
@@ -217,7 +224,7 @@
     e.innerHTML = '<div class="zkbg" style="background-image:radial-gradient(circle at ' + (cx / W * 100).toFixed(1) + '% ' + (cy / Hh * 100).toFixed(1) + '%,#12508A,#050716 62%);opacity:1"></div><div class="zkco" style="left:' + cx + 'px;top:' + cy + 'px;--u:' + (R / 13).toFixed(2) + 'px"><b><span style="all:unset">0</span><u>' + (hm1 ? '%' : '分') + '</u></b><span>' + (hm1 ? '全班有練習的人' : '全班的認真度') + '</span></div>' +
       '<div class="zk4i" style="left:' + bx.l + 'px;top:' + bx.t + 'px;right:' + bx.r + 'px;bottom:' + bx.b + 'px">' + I.map(function (x, i) { return '<div style="--c:' + x[5] + ';--d:' + (i * .22) + 's"><p>' + im(x[0]) + x[1] + '</p><b>' + x[2] + '<u>' + x[3] + '</u></b><i></i><small>' + x[6] + '</small></div>'; }).join('') + '</div>';
     var C = [].slice.call(e.querySelectorAll('.zk4i>div')), q = C.map(function (b) { var r = b.getBoundingClientRect(), o = e.getBoundingClientRect(); return [v ? r.left - o.left + r.width / 2 : r.left - o.left, v ? r.top - o.top : r.top - o.top + r.height / 2]; }), num = e.querySelector('.zkco b span');
-    setTimeout(function () { C.forEach(function (b, i) { b.style.setProperty('--w', Math.max(3, Math.min(100, I[i][4])).toFixed(1) + '%'); }); }, NOANIM ? 0 : 60); if (NOANIM) C.forEach(function (b, i) { b.style.setProperty('--w', Math.max(3, Math.min(100, I[i][4])).toFixed(1) + '%'); });
+    setTimeout(function () { C.forEach(function (b, i) { b.style.setProperty('--w', Math.max(3, Math.min(100, I[i][4])).toFixed(1) + '%'); }); }, nomo() ? 0 : 60); if (nomo()) C.forEach(function (b, i) { b.style.setProperty('--w', Math.max(3, Math.min(100, I[i][4])).toFixed(1) + '%'); });
     film(e, 3200, function (c, w, h, t) {
       var p = ez((t - 350) / 2300), k = val / 100 * p, a0 = -Math.PI / 2, i, n, A; c.lineCap = 'round';
       c.globalCompositeOperation = 'lighter'; glow(c, cx, cy, R * (1.5 + .25 * p), '#1E9BFF', .34 + .2 * p);
@@ -242,16 +249,16 @@
         var p = eio((t - 450 - i * 32) / 1300), x = X(i), a = Y(o.bf), y = a + (Y(o.nw) - a) * p, k = col(o.d), ap = ez(t / 400); glow(c, x, a, u * .9, '#FFFFFF', .22 * ap);
         if (Math.abs(a - y) > 1) { var q = c.createLinearGradient(0, a, 0, y); q.addColorStop(0, rgba(k, 0)); q.addColorStop(1, rgba(k, .85)); c.strokeStyle = q; c.lineWidth = u * .5; c.beginPath(); c.moveTo(x, a); c.lineTo(x, y); c.stroke(); } glow(c, x, y, u * 1.9, k, ap); c.fillStyle = 'rgba(255,255,255,' + ap + ')'; c.beginPath(); c.arc(x, y, u * .42, 0, 7); c.fill();
       });
-    }); rl(e.querySelector('.zkn2'), m.nw, 1600, 450);
+    }); rl(e.querySelector('.zkn2'), m.nw, 1600, 450, m.bf, function () { e.querySelector('.zkpd').classList.add('zksh'); });   /* 從「以前平均」跑到「這一次」，跑完才寫進步幾分 */
   }
   /* ── 同年級・最認真：一班一台 3D 跑車 ── */
   var CC = { '#FFD400': 'y', '#4DA3FF': 'b', '#FF6FB5': 'p', '#3DDC84': 'g', '#FF8A1F': 'o' };
   function vRace(e, s) {
     var G = grade(s), hm1 = s.k === 'home', u = U(), W = e.clientWidth, Hh = e.clientHeight, one = s.c === '400';
     if (one) { e.innerHTML = '<div class="zklo">' + im('flag') + '<b>400 課後班不跟別班比</b>人數和上課時間都不一樣</div>'; return; }
-    var V = G.map(function (g) { return !g.S ? null : hm1 ? Math.round(g.S.per * 10) / 10 : g.S.eff; }), M = Math.max.apply(0, V.map(function (x) { return x || 0; })) || 1, n = G.length, top = u * 7.5, lh = (Hh - top - u * .8) / n, ch = Math.min(lh * .84, u * 9), cw = ch * 656 / 197, x0 = u * 11.5, xe = W - cw - u * 9.5, fx = G.map(function (g, i) { return V[i] == null ? 0 : hm1 ? V[i] / M * .97 : V[i] / 100; }), mxv = Math.max.apply(0, V.map(function (x) { return x == null ? -1 : x; })), win = function (i) { return mxv > 0 && V[i] === mxv; };
+    var V = G.map(function (g) { return !g.S ? null : hm1 ? Math.round(g.S.per * 10) / 10 : g.S.eff; }), M = Math.max.apply(0, V.map(function (x) { return x || 0; })) || 1, n = G.length, top = u * 7.5, lh = (Hh - top - u * .8) / n, ch = Math.min(lh * .84, u * 9), cw = ch * 656 / 197, x0 = u * 11.5, xe = W - cw - u * (hm1 ? 14.4 : 11.5), fx = G.map(function (g, i) { return V[i] == null ? 0 : hm1 ? V[i] / M * .97 : V[i] / 100; }), mxv = Math.max.apply(0, V.map(function (x) { return x == null ? -1 : x; })), win = function (i) { return mxv > 0 && V[i] === mxv; };
     e.innerHTML = G.map(function (g, i) {
-      var y = top + lh * i; return '<div class="zkLn" style="--c:' + ccol(g.c) + ';left:' + u * 1.2 + 'px;top:' + y + 'px;height:' + lh + 'px"><span class="zkpl">' + g.c + ' 班</span></div>' + (g.S ? '<div class="zkLn zknu" data-n="' + i + '" style="top:' + y + 'px;height:' + lh + 'px;left:' + (x0 + fx[i] * (xe - x0) + cw + u * .9) + 'px;transition-delay:' + (win(i) ? .35 : .05 * i) + 's"><span>' + (win(i) ? im('crown').replace('<img', '<img style="width:' + u * 2.8 + 'px;height:' + u * 2.8 + 'px;margin:0 auto -.2em"') : '') + '<b style="color:' + ccol(g.c) + '">' + V[i] + '</b><small>' + (hm1 ? ' 分鐘' : ' 分') + '</small></span></div>' : '<div class="zkLn" style="top:' + y + 'px;height:' + lh + 'px;left:' + (x0 + cw + u * 1.5) + 'px"><small style="font-size:' + u * 2 + 'px">' + (hm1 ? '這段時間沒有人練習' : '還沒玩過這個主題') + '</small></div>');
+      var y = top + lh * i; return '<div class="zkLn" style="--c:' + ccol(g.c) + ';left:' + u * 1.2 + 'px;top:' + y + 'px;height:' + lh + 'px"><span class="zkpl">' + g.c + ' 班</span></div>' + (g.S ? '<div class="zkLn zknu" data-n="' + i + '" style="top:' + y + 'px;height:' + lh + 'px;left:' + (x0 + fx[i] * (xe - x0) + cw + u * .9) + 'px;transition-delay:' + (win(i) ? .35 : .05 * i) + 's"><span class="zkpi" style="--c:' + ccol(g.c) + '">' + (win(i) ? im('crown') : '') + '<b>' + V[i] + '</b><small>' + (hm1 ? '分鐘' : '分') + '</small></span></div>' : '<div class="zkLn" style="top:' + y + 'px;height:' + lh + 'px;left:' + (x0 + cw + u * 1.5) + 'px"><small style="font-size:' + u * 2 + 'px">' + (hm1 ? '這段時間沒有人練習' : '還沒玩過這個主題') + '</small></div>');
     }).join('') + '<div class="zkLn" style="left:0;right:0;top:' + u * .8 + 'px;height:' + u * 4 + 'px;justify-content:center;gap:' + u * 1.2 + 'px;text-shadow:0 0 ' + u + 'px #000"><b>哪一班最認真？</b><small style="font-size:' + u * 1.95 + 'px">' + (hm1 ? '平均一個人在家練習幾分鐘' : '全班的認真度（同一個主題，各班最近一次）') + '</small></div>';
     var P = G.map(function (g) { return TD + 'b/car_' + (CC[ccol(g.c)] || 'o') + '.webp'; }), bg = '../deco/bg/neon.jpg', wh = TD + 'b/wheel.webp', me = AN = { off: 0 }, sd = G.map(function (g, i) { return [1.7 + i * 1.31 % 2, .55 + i * .37 % .5]; });
     pics(P.concat([bg, wh]), function () {
@@ -276,15 +283,15 @@
   function vRock(e, s) {
     var G = grade(s), hm0 = s.k === 'home', u = U(), W = e.clientWidth, Hh = e.clientHeight; if (s.c === '400') return vRace(e, s);
     var O = G.filter(function (g) { return g.S && g.S.np; }); if (!O.length) { e.innerHTML = '<div class="zklo">' + im('rocket') + '<b>各班都是第一次做，還不能比</b>下一次再做同一個主題，就看得到哪一班進步最多</div>'; return; }
-    var v = BOX.classList.contains('zkv'), n = G.length, B = Hh - u * (v ? 8.4 : 5.6), T = u * 10, cw = W / n, rh = Math.min(u * 10, Hh * .3), rw = rh * 123 / 260, mx = Math.max.apply(0, O.map(function (g) { return Math.max(g.S.bf, g.S.nw); })), mi = Math.min.apply(0, O.map(function (g) { return Math.min(g.S.bf, g.S.nw); })), sp = Math.max(12, mx - mi), Y = function (q) { return B - rh * .35 - (q - mi) / sp * (B - T - rh * .85); }, d = function (g) { return g.S.nw - g.S.bf; }, mxd = Math.max.apply(0, O.map(d)), win = function (g) { return mxd > 0 && d(g) === mxd; };
+    var v = BOX.classList.contains('zkv'), n = G.length, B = Hh - u * (v ? 8.4 : 5.6), T = u * (v ? 12.8 : 10), cw = W / n, ox = v ? 0 : u * 5.4, rh = Math.min(u * 10, Hh * .3), rw = rh * 123 / 260, mx = Math.max.apply(0, O.map(function (g) { return Math.max(g.S.bf, g.S.nw); })), mi = Math.min.apply(0, O.map(function (g) { return Math.min(g.S.bf, g.S.nw); })), sp = Math.max(12, mx - mi), Y = function (q) { return B - rh * .35 - (q - mi) / sp * (B - T - rh * .85); }, d = function (g) { return g.S.nw - g.S.bf; }, mxd = Math.max.apply(0, O.map(d)), win = function (g) { return mxd > 0 && d(g) === mxd; };
     e.innerHTML = '<div class="zkbg" style="background-image:url(../deco/bg/gala.jpg);opacity:.5"></div><div class="zkLn" style="left:0;right:0;top:' + u * .8 + 'px;height:' + u * 4 + 'px;justify-content:center;gap:' + u * 1.2 + 'px;text-shadow:0 0 ' + u + 'px #000"><b>哪一班進步最多？</b><small style="font-size:' + u * 1.95 + 'px">跟自己班以前比（同一個主題）</small></div>' + G.map(function (g, i) {
-      var cx = cw * (i + .5) - u * (v ? 6.2 : 5.4), c = ccol(g.c), ok = g.S && g.S.np; return '<div class="zkLn" style="--c:' + c + ';left:' + cw * i + 'px;width:' + cw + 'px;bottom:' + u * .9 + 'px;justify-content:center;gap:' + u * (v ? .4 : .8) + 'px' + (v ? ';flex-direction:column' : '') + '"><span class="zkpl">' + g.c + ' 班</span><small style="font-size:' + u * 1.95 + 'px">' + (ok ? g.S.bf + ' ➜ ' + g.S.nw + ' 分' : g.S ? '第一次做，還不能比' : hm0 ? '沒有人練習' : '還沒玩過') + '</small></div>' +
-        (ok ? '<div class="zkLn zknu" style="left:' + (cx + rw * .75 + u * .6) + 'px;top:' + (Math.min(Y(g.S.nw), Y(g.S.bf)) - u * 3.2) + 'px;transition-delay:' + (win(g) ? .3 : 0) + 's"><span style="text-shadow:0 0 ' + u + 'px #000">' + (win(g) ? im('crown').replace('<img', '<img style="width:' + u * 3.4 + 'px;height:' + u * 3.4 + 'px"') : '') + '<b style="color:' + c + ';font-size:' + u * (v ? 4 : 4.6) + 'px">' + (d(g) > 0 ? '＋' : d(g) < 0 ? '－' : '') + Math.abs(d(g)) + '</b><small> 分</small></span></div>' : '');
+      var cx = cw * (i + .5) - ox, c = ccol(g.c), ok = g.S && g.S.np; return '<div class="zkLn" style="--c:' + c + ';left:' + cw * i + 'px;width:' + cw + 'px;bottom:' + u * .9 + 'px;justify-content:center;gap:' + u * (v ? .4 : .8) + 'px' + (v ? ';flex-direction:column' : '') + '"><span class="zkpl">' + g.c + ' 班</span><small style="font-size:' + u * 1.95 + 'px">' + (ok ? g.S.bf + ' ➜ ' + g.S.nw + ' 分' : g.S ? '第一次做，還不能比' : hm0 ? '沒有人練習' : '還沒玩過') + '</small></div>' +
+        (ok ? '<div class="zkLn zknu" style="' + (v ? 'left:' + cw * i + 'px;width:' + cw + 'px;justify-content:center;top:' + (Y(g.S.nw) - rh * .5 - u * 5.9) : 'left:' + (cx + rw * .75 + u * .6) + 'px;top:' + (Math.min(Y(g.S.nw), Y(g.S.bf)) - u * 3.2)) + 'px;transition-delay:' + (win(g) ? .3 : 0) + 's"><span class="zkpi" style="--c:' + c + '">' + (win(g) ? im('crown') : '') + '<b style="font-size:' + u * (v ? 4 : 4.6) + 'px">' + (d(g) > 0 ? '＋' : d(g) < 0 ? '－' : '') + Math.abs(d(g)) + '</b><small>分</small></span></div>' : '');
     }).join('');
     var rk = TD + 'b/rocket.webp', me = AN = { off: 0 }; pics([rk], function () {
       if (me.off) return; var DUR = 3600; film(e, DUR, function (c, w, h, t) {
         G.forEach(function (g, i) {
-          if (!g.S || !g.S.np) return; var cx = cw * (i + .5) - u * (v ? 6.2 : 5.4), cc = ccol(g.c), a = Y(g.S.bf), b = Y(g.S.nw), p = eio((t - 500 - i * 110) / 2100), sh = t < 900 ? Math.sin(t / 23 + i) * u * .12 : Math.sin(t / 60 + i) * u * .05, y = a + (b - a) * p, fl = t < 400 ? t / 400 : p < 1 ? 1 : Math.max(.35, 1 - (t - 2700) / 900), R = PX[rk];
+          if (!g.S || !g.S.np) return; var cx = cw * (i + .5) - ox, cc = ccol(g.c), a = Y(g.S.bf), b = Y(g.S.nw), p = eio((t - 500 - i * 110) / 2100), sh = t < 900 ? Math.sin(t / 23 + i) * u * .12 : Math.sin(t / 60 + i) * u * .05, y = a + (b - a) * p, fl = t < 400 ? t / 400 : p < 1 ? 1 : Math.max(.35, 1 - (t - 2700) / 900), R = PX[rk];
           c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = u * .18; c.setLineDash([u * .8, u * .7]); c.beginPath(); c.moveTo(cx - rw * 1.5, a); c.lineTo(cx + rw * 1.5, a); c.stroke(); c.setLineDash([]);
           c.globalCompositeOperation = 'lighter'; var bt = y + rh * .36, ed = Math.max(bt + u * 2, a + rh * .5), q = c.createLinearGradient(0, bt, 0, ed + u * 2); q.addColorStop(0, rgba(cc, .8 * fl)); q.addColorStop(1, rgba(cc, 0)); c.fillStyle = q; c.beginPath(); c.moveTo(cx - rw * .2, bt); c.lineTo(cx + rw * .2, bt); c.lineTo(cx + rw * .62, ed + u * 2); c.lineTo(cx - rw * .62, ed + u * 2); c.fill();
           for (var k = 0; k < 14; k++) { var f = (t / 420 + k / 14 + i * .13) % 1, r = u * (1.5 - f) * (.5 + .5 * fl); glow(c, cx + Math.sin(k * 7.1 + t / 90) * u * .5 * f, bt + f * u * 5 * fl, Math.max(.5, r), k % 2 ? '#FFB04A' : '#FFF1B8', (1 - f) * .75 * fl); }
@@ -299,7 +306,7 @@
   function nmx(id) { return '<span style="color:' + ccol(id.slice(0, 3)) + '">' + id.slice(3) + '</span> ' + (esc(nm(id)) || '號'); }
   function vMe(e, s) {
     var L = mets(s), A = L.slice(0, 5), B = L.slice(5), v = BOX.classList.contains('zkv'), n = Math.max(v ? 7 : 8, Math.ceil(B.length / (v ? 3 : 2)));
-    e.innerHTML = '<div class="zkP"><div class="zkP5">' + A.map(function (o, i) { return '<button class="zkpw" data-zk="st:' + o.id + '" style="--w:' + Math.max(8, o.eff) + '%;--d:' + (i * .13) + 's"><i></i>' + (o.rk < 4 ? im('m' + o.rk, 'zkmd') : '<span class="zkrk">' + o.rk + '</span>') + face(o.id) + '<span class="zkpn"><b>' + nmx(o.id) + '</b><small>' + mn(o.sec) + ' 分鐘・' + o.q + ' 題</small></span><span class="zkpv">' + o.eff + '</span></button>'; }).join('') + '</div>' +
+    e.innerHTML = '<div class="zkP"><div class="zkP5">' + A.map(function (o, i) { return '<button class="zkpw" data-zk="st:' + o.id + '" style="--w:' + Math.max(8, o.eff) + '%;--d:' + (i * .13) + 's"><i><em></em></i>' + (o.rk < 4 ? im('m' + o.rk, 'zkmd') : '<span class="zkrk">' + o.rk + '</span>') + face(o.id) + '<span class="zkpn"><b>' + nmx(o.id) + '</b><small>' + mn(o.sec) + ' 分鐘・' + o.q + ' 題</small></span><span class="zkpv">' + o.eff + '</span></button>'; }).join('') + '</div>' +
       (B.length ? '<div class="zkPr" style="--n:' + n + '">' + B.map(function (o) { return '<button data-zk="st:' + o.id + '"><em>' + o.rk + '</em><span>' + nmx(o.id) + '</span><b>' + o.eff + '</b></button>'; }).join('') + '</div>' : '') + '</div>';
   }
   function vMeUp(e, s) {
@@ -349,16 +356,16 @@
   function hit(k, b) {
     var a = k.split(':'), x = a[0], v = a[1];
     if (x === 'g') { grade0(+v); S.c = best(+v); S.i = 0; ls('zkcl', S.c); if (S.pg === 'pane') { paint(); return; } return paint(); }
-    if (x === 'c') { S.c = v; S.i = 0; ls('zkcl', v); return paint(); }
+    if (x === 'c') { setC(v); S.i = 0; return paint(); }
     if (x === 'l') return go('last', { k: v, w: a[2], m: 'eff', i: 0 });
     if (x === 'cl') { setC(v); if (a[2] === 'u') return fn('u'); return go('last', { k: a[2], w: 'cls', m: 'eff', i: 0 }); }
     if (x === 'k') { S.k = v; S.i = 0; return paint(); } if (x === 'w') { S.w = v; return paint(); } if (x === 'm') { S.m = v; return paint(); } if (x === 'i') { S.i = Math.max(0, S.i + +v); return paint(); }
     if (x === 'see') { S.see = 1; return stage(); } if (x === 're') return stage(); if (x === 'how') return how(); if (x === 'hx') return hx();
     if (x === 'st') { var c = v.slice(0, 3); grade0(gOf(c)); return go('stu', { id: v, c: c, i: 0 }); } if (x === 'sn') { S.id = v; return paint(); }
-    if (x === 'pr') { var fp = D.getElementById('fp'); F.p = 'all'; if (fp) fp.value = 'all'; person(S.id); return; }
+    if (x === 'pr') { perAll(); person(S.id); return; }
     if (x === 'all') { var s = cur(), T = sTasks(ALL.filter(function (r) { return r.cls === s.c && r.set === s.set; })), o = T.filter(function (y) { return y.t1 >= s.t0 && y.t0 <= s.t1 && y.R[0].src !== 'home'; })[0]; if (o) { SQ.T = SQ.T || {}; SQ.T[o.k] = o; sOpen(o.k); } return; }
     if (x === 'tk') { var t = FTK[+v]; if (t) { var w = t.R[0].src === 'home' ? [] : liveS(t.cls), j = -1; w.some(function (y, n) { if (y.set === t.set && y.t0 <= t.t1 && y.t1 >= t.t0) { j = n; return true; } return false; }); if (j >= 0) { setC(t.cls); go('last', { k: 'live', w: 'cls', m: 'eff', i: j }); } else { SQ.T = SQ.T || {}; SQ.T[t.k] = t; sOpen(t.k); } } return; }
-    if (x === 'f') return fn(v); if (x === 'more') return go('more'); if (x === 'bk') return S.pg === 'pane' ? (HIS.length ? back() : home0()) : back(); if (x === 'tl') { H.classList.toggle('zkt'); return; } if (x === 'rf') return rf(b);
+    if (x === 'f') return fn(v); if (x === 'more') return go('more'); if (x === 'bk') return S.pg === 'pane' ? home0() : back(); if (x === 'tl') { H.classList.toggle('zkt'); return; } if (x === 'rf') return rf(b);
     if (x === 'qx') { S.q = ''; var i = BOX.querySelector('#zkq'); i.value = ''; i.focus(); return find(); }
   }
   function init() {

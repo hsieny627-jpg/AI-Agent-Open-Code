@@ -15,7 +15,7 @@ html.zkfull,html.zkfull body{overflow:hidden}
 .zkb.zkon{background:#FFD54A;border-color:#fff;color:#1B1400}
 .zkb[disabled]{opacity:.3;cursor:default}
 .zksq{width:calc(var(--u)*5);padding:0;flex:none}
-.zkgo{background:linear-gradient(#FF8A3D,#D9381E);border-color:#FFC4A3;box-shadow:0 0 calc(var(--u)*1.4) rgba(255,110,50,.55)}.zkgo:hover{background:linear-gradient(#FF9D58,#E8492D);border-color:#fff}
+.zkgo{background:linear-gradient(#DD4F17,#AE2C10);border-color:#FFC4A3;box-shadow:0 0 calc(var(--u)*1.4) rgba(255,110,50,.55)}.zkgo:hover{background:linear-gradient(#E65B22,#BE3515);border-color:#fff}
 /* 班級：一班一個顏色（跟大螢幕一樣） */
 .zkc{display:inline-flex;align-items:center;justify-content:center;height:calc(var(--u)*5);min-width:calc(var(--u)*6.6);padding:0 calc(var(--u)*.9);border-radius:calc(var(--u)*1.3);border:calc(var(--u)*.28) solid var(--c);background:#10142E;color:var(--c);font-size:calc(var(--u)*2.5);letter-spacing:.02em}
 .zkc:hover{background:#1E2752}.zkc.zkon{background:var(--c);color:#14120A;box-shadow:0 0 0 calc(var(--u)*.25) #fff,0 0 calc(var(--u)*1.8) var(--c)}
@@ -53,7 +53,7 @@ html.zkfull,html.zkfull body{overflow:hidden}
 .zkf{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.7);height:calc(var(--u)*5.6);padding:0 calc(var(--u)*.8);border-radius:calc(var(--u)*1.5);background:#1A2146;border:calc(var(--u)*.2) solid #333F78;font-size:calc(var(--u)*2.15);white-space:nowrap}
 .zkf:hover{background:#2C3870;border-color:#8D9AF0}.zkf img{width:calc(var(--u)*3.9);height:calc(var(--u)*3.9);object-fit:contain}.zkf span{overflow:hidden;text-overflow:ellipsis}
 .zkmo{flex:1.25;background:linear-gradient(#FFE07A,#E8A900);border-color:#fff3c0;color:#2A1A00;box-shadow:0 0 calc(var(--u)*1.4) rgba(255,213,74,.45)}.zkmo:hover{background:linear-gradient(#FFEA9E,#F2B705);border-color:#fff}
-.zkrd{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;padding:0 .35em;border-radius:1em;background:#E5322D;color:#fff;font-size:calc(var(--u)*1.75);font-style:normal}
+.zkrd{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;padding:0 .35em;border-radius:1em;background:#D12822;color:#fff;font-size:calc(var(--u)*1.75);font-style:normal}
 /* ── 搜尋的結果 ── */
 .zkfr{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*.9);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--u)*.2)}
 .zkfh{flex:none;display:flex;align-items:center;gap:calc(var(--u)*.9);font-size:calc(var(--u)*2);color:#FFE08A;white-space:nowrap}.zkfh b{color:#fff;font-size:calc(var(--u)*2.8)}
@@ -101,25 +101,26 @@ html.zkfull,html.zkfull body{overflow:hidden}
 /* 班級・進步：右邊的大字 */
 .zkpr{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8)}
 .zkpb{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1);border-radius:calc(var(--u)*1.5);background:rgba(20,28,66,.86);border:calc(var(--u)*.24) solid #5A68B8}.zkpb span{text-align:center;font-size:calc(var(--u)*1.8);color:#C9D2FF;white-space:nowrap}.zkpb span b{display:block;font-size:calc(var(--u)*4.6);line-height:1;color:#fff}.zkpb em{font-style:normal;font-size:calc(var(--u)*3);line-height:1.5;color:#8D9AF0}
-.zkpd{text-align:center;font-size:calc(var(--u)*6);line-height:1;white-space:nowrap}.zkpd u{text-decoration:none;font-size:.36em;margin-left:.2em}
+.zkpd{opacity:0;transform:scale(.5);transition:opacity .2s,transform .4s cubic-bezier(.2,1.8,.4,1);text-align:center;font-size:calc(var(--u)*6);line-height:1;white-space:nowrap}.zkpd.zksh{opacity:1;transform:none}.zkpd u{text-decoration:none;font-size:.36em;margin-left:.2em}
 .zkp3{display:grid;gap:calc(var(--u)*.55)}.zkp3 p{margin:0;display:flex;align-items:center;gap:calc(var(--u)*.7);font-size:calc(var(--u)*2);white-space:nowrap}.zkp3 p i{flex:none;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);border-radius:50%;background:var(--c);box-shadow:0 0 calc(var(--u)*1) var(--c)}.zkp3 p b{margin-left:auto;font-size:calc(var(--u)*2.6);color:var(--c)}
 /* 同年級：字放在畫布上面 */
 .zkLn{position:absolute;display:flex;align-items:center;white-space:nowrap}
 .zkLn b{font-size:calc(var(--u)*3.2)}.zkLn small{font-size:calc(var(--u)*1.8);color:#DCE3FF}
 .zkpl{display:inline-flex;align-items:center;justify-content:center;height:calc(var(--u)*3.8);padding:0 calc(var(--u)*.8);border-radius:calc(var(--u)*.9);background:var(--c);color:#14120A;font-size:calc(var(--u)*2.3);white-space:nowrap}
+.zkpi{position:relative;display:inline-flex;align-items:baseline;gap:calc(var(--u)*.35);padding:calc(var(--u)*.15) calc(var(--u)*.9);border-radius:calc(var(--u)*1.3);background:rgba(6,9,30,.92);box-shadow:0 0 0 calc(var(--u)*.2) var(--c)}.zkpi b{color:var(--c);line-height:1.15}.zkpi>img{position:absolute;left:calc(var(--u)*-1.5);top:calc(var(--u)*-2);width:calc(var(--u)*3);height:calc(var(--u)*3);transform:rotate(-16deg)}
 .zknu{opacity:0;transform:scale(.4);transition:opacity .25s,transform .4s cubic-bezier(.2,1.8,.4,1)}.zkdn .zknu{opacity:1;transform:none}
 /* 個人 */
 .zkP{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1)}
 .zkP5{flex:1.1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.6)}
-.zkpw{position:relative;flex:1;min-height:0;display:flex;align-items:center;gap:calc(var(--u)*.8);padding:0 calc(var(--u)*1.2) 0 calc(var(--u)*.5);border-radius:calc(var(--u)*1.4);background:#12183C;overflow:hidden;width:100%;text-align:left}
+.zkpw{position:relative;flex:1;min-height:0;display:flex;align-items:center;gap:calc(var(--u)*.8);padding:0 calc(var(--u)*.4) 0 calc(var(--u)*.5);border-radius:calc(var(--u)*1.4);background:#12183C;overflow:hidden;width:100%;text-align:left}
 .zkpw:hover{box-shadow:inset 0 0 0 calc(var(--u)*.24) #fff}
-.zkpw>i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,rgba(255,196,0,.16),rgba(255,160,30,.75) 85%,#FFE89A);transform-origin:0 50%;animation:zkgw 1.3s cubic-bezier(.2,.75,.2,1) var(--d) both}
-.zkpw.zkgr2>i{background:linear-gradient(90deg,rgba(60,210,150,.14),rgba(50,200,140,.72) 85%,#B8FFE0)}
+.zkpw>i{position:absolute;left:0;top:0;bottom:0;right:calc(var(--u)*7.6)}.zkpw>i>em{display:block;height:100%;width:var(--w);border-radius:calc(var(--u)*1.4);background:linear-gradient(90deg,rgba(150,92,0,.35),#8F5A00);border-right:calc(var(--u)*.5) solid #FFD54A;box-shadow:0 0 calc(var(--u)*1.2) rgba(255,213,74,.45);transform-origin:0 50%;animation:zkgw 1.3s cubic-bezier(.2,.75,.2,1) var(--d) both}
+.zkpw.zkgr2>i>em{background:linear-gradient(90deg,rgba(16,120,78,.35),#0F6B45);border-right-color:#6CFFB9;box-shadow:0 0 calc(var(--u)*1.2) rgba(108,255,185,.45)}
 @keyframes zkgw{from{transform:scaleX(0)}to{transform:none}}
 .zkpw>*{position:relative}.zkpw .zkmd{flex:none;width:calc(var(--u)*3.9);height:calc(var(--u)*3.9);object-fit:contain}.zkpw .zkrk{flex:none;width:calc(var(--u)*3.9);text-align:center;font-size:calc(var(--u)*2.6)}
 .zkph{flex:none;display:block;width:calc(var(--u)*4.9);height:calc(var(--u)*4.9);border-radius:50%;border:calc(var(--u)*.26) solid #FFE08A;background:#26305F;object-fit:cover;object-position:50% 12%}
 .zkpn{flex:1;min-width:0}.zkpn b{display:block;font-size:calc(var(--u)*2.45);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 calc(var(--u)*.6) #000}.zkpn small{display:block;font-size:calc(var(--u)*1.7);color:#F2F4FF;white-space:nowrap;text-shadow:0 0 calc(var(--u)*.6) #000}
-.zkpv{flex:none;font-size:calc(var(--u)*3.9);line-height:1;text-shadow:0 0 calc(var(--u)*.7) #000}
+.zkpv{flex:none;width:calc(var(--u)*6.8);text-align:center;font-size:calc(var(--u)*3.9);line-height:1}
 .zkPr{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--n),minmax(0,1fr));grid-auto-columns:minmax(0,1fr);gap:calc(var(--u)*.35) calc(var(--u)*.6)}
 .zkPr button{display:flex;align-items:center;gap:calc(var(--u)*.4);min-width:0;padding:0 calc(var(--u)*.6);border-radius:calc(var(--u)*.8);background:#141A3D;font-size:calc(var(--u)*1.75);white-space:nowrap}.zkPr button:hover{background:#2C3870}.zkPr em{flex:none;min-width:1.5em;font-style:normal;text-align:center;color:#9AA6EA}.zkPr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.zkPr b{flex:none}
 /* 個人・進步：五道光柱 */
