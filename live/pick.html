@@ -4159,7 +4159,7 @@ function crCls(L){var e=$('#crcls'),c=CRS.cfg;if(!e||!c)return;L=L||crRows();var
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#crsimp')){CRS.simp=!CRS.simp;try{localStorage.setItem('cr_simp',CRS.simp?'1':'0')}catch(x){}var h=$('#hcrr');if(h)h.classList.toggle('simp',CRS.simp);t.closest('#crsimp').textContent=CRS.simp?'🎨 完整版':'🧹 簡潔版'}
   if(t.closest('#vsca')){var c=CRS.cfg||CRS.lastX;caCer(crTK(c),crTN(c),function(){var g=$('#vsgrow');if(g){try{GROW.stop(g)}catch(x){}g.remove()}crEnd()})}});
 try{CRS.simp=localStorage.getItem('cr_simp')==='1'}catch(e){}
-function crUp(){var c=CRS.cfg;if(!c||c.fin)return;c.fin=1;clearInterval(CRS.tk);crLk(c.t);if(f2C(c))LDB.del('rooms/'+H.code+'/k2');/* 第一百四十三次：時間 到 ＝ 平板 都 鎖 了，期末〔新版〕鑰匙 也 收回 */LKB.up(c);if(c.set==='vs'||c.set==='f2g'){crFb(c);return}   /* 結束以後有 15 秒問卷的任務：左右對戰（vs/_vs.js FS）、3D 闖關 25 題（fbq/tab.js） */
+function crUp(){var c=CRS.cfg;if(!c||c.fin)return;c.fin=1;clearInterval(CRS.tk);crLk(c.t);if(f2C(c))LDB.del('rooms/'+H.code+'/k2');/* 第一百四十三次：時間 到 ＝ 平板 都 鎖 了，期末〔新版〕鑰匙 也 收回 */LKB.up(c);if(c.set==='vs'||c.set==='f2g'||c.pk5){crFb(c);return}   /* 結束以後有 15 秒問卷的任務：左右對戰（vs/_vs.js FS）、3D 闖關 25 題、每答 5 題 PK 一場（fbq/tab.js） */
   var o=$('#hcrr .in'),n=6;o.innerHTML='<div class="crup0"><div class="cru1">⏰</div><div class="cru2">時間 到！</div><div class="cru3">📝 收 成績 中… <b id="crun">'+n+'</b></div></div>';
   var tm=setInterval(function(){n--;var e=$('#crun');if(e)e.textContent=n;if(n<=0){clearInterval(tm);if(c.set==='snd')sndDone();else if(typeof waGate==='function')waGate(crShowX);else crShowX()}},1000)}
 /* 💬 問卷 15 秒（老師 2026-12-31 訊息 175）：時間到 ➜ 全班平板同時出現問卷（先演 8.6 秒動畫：星星越多 ＝ 分數越高 ➜ 怎麼填；大螢幕同時演一樣的階梯）➜ 15 秒到、全班都寫完、或老師按〔⏹ 停止問卷〕➜ 寫 cr.fbx ➜ 全班同時上鎖 ➜ 自動進入錯題分析。

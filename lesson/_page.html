@@ -508,6 +508,8 @@ function optsHTML(q){var ord=shuf(q.o.map(function(o,i){return i}));return '<div
 /* ⚡ 現場任務：老師在大螢幕選〔開〕（cfg.pk5）才有。?pk=1 ＝ 老師自己試玩：不用登入、不記成績 */
 var PKT=/[?&]pk=1/.test(location.search)&&!/[?&]live=/.test(location.search),PKON=PKT;
 function pkLoad(){if(pkLoad.o)return;pkLoad.o=1;var s=document.createElement('script');s.src='../vs/a3one.js';s.onload=function(){try{A3ONE.load()}catch(e){}};document.head.appendChild(s)}
+/* 💬 每答 5 題 PK 一場：老師結束以後有 15 秒問卷（老師永久規定：每一次遊戲結束都有問卷；共用 fbq/tab.js，大螢幕 live/_cr_host.js crUp()） */
+function pkFb(){if(pkFb.o)return;pkFb.o=1;var s=document.createElement('script');s.src='../fbq/tab.js';s.onload=function(){try{FBTAB.on({list:['one_25'],base:'../'})}catch(e){}};s.onerror=function(){pkFb.o=0};document.head.appendChild(s)}
 if(PKT){if(typeof SCON!=='undefined')SCON=0;pkLoad();setTimeout(function(){if(!window.__L34FAST)startGame()},400)}
 function pkGo(go){if(!PKON||!window.A3ONE||!G||G.two||G.k<0||(G.k+1)%5||G.pkk===G.k)return false;G.pkk=G.k;if(!A3ONE.on())return false;
   var me=G,L=[],n=0,t0=Date.now(),id=typeof SCID!=='undefined'&&SCID?String(SCID):'';
@@ -705,7 +707,7 @@ function lOn(v){if(!LP)return;if(typeof XLV!=='undefined')try{XLV.cfg(v)}catch(e
   if(v&&v.on&&CFG.lset&&v.set===CFG.lset&&CFG.lpk&&v.pk&&+v.pk!==+CFG.lpk&&Date.now()-(+v.t||0)<4*36e5&&!window.__L34LIVE){location.href='../b'+(+v.pk)+'/index.html?live='+LP.room;return}
   if(!v||!v.on||v.set!==(CFG.lset||'l34')||(CFG.lpk&&+v.pk!==+CFG.lpk)||Date.now()-(+v.t||0)>4*36e5){if(G&&G.live&&!G.sent&&G.rec&&G.rec.length){rec();lPub();G.live=0;lMsg('✅ 老師 結束 了，謝謝！','<a class="lmgo" href="../live/index.html">⬅ 回 現場任務</a>')}
     else if(!G||!G.live)lMsg('⏳ 等 老師 開始 25 題 闖關…');return}
-  if(v.t!==LP.t){LP.t=v.t;PKON=!!v.pk5;if(PKON)pkLoad();
+  if(v.t!==LP.t){LP.t=v.t;PKON=!!v.pk5;if(PKON){pkLoad();pkFb()}
     /* 2026-12-29：做到一半網頁重新整理（舊平板記憶體不夠、不小心按到）➜ 同一場任務、同一位學生從剛剛那一題接著做，以前會從第 1 題重來 */
     var sv=runGet();if(sv&&sv.live&&sv.lt===v.t){G=sv;RUNK=runK();if(sv.ta!=null)sv.t0=Date.now()-sv.ta;sv.tq0=0;show('game');trailDraw();lPub();quietG(next);return}
     try{localStorage.removeItem(RUNK)}catch(e){}G=newG(1);goG()}}
