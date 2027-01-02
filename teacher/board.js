@@ -288,6 +288,7 @@
       var cx = cw * (i + .5) - ox, c = ccol(g.c), ok = g.S && g.S.np; return '<div class="zkLn" style="--c:' + c + ';left:' + cw * i + 'px;width:' + cw + 'px;bottom:' + u * .9 + 'px;justify-content:center;gap:' + u * (v ? .4 : .8) + 'px' + (v ? ';flex-direction:column' : '') + '"><span class="zkpl">' + g.c + ' 班</span><small style="font-size:' + u * 1.95 + 'px">' + (ok ? g.S.bf + ' ➜ ' + g.S.nw + ' 分' : g.S ? '第一次做，還不能比' : hm0 ? '沒有人練習' : '還沒玩過') + '</small></div>' +
         (ok ? '<div class="zkLn zknu" style="' + (v ? 'left:' + cw * i + 'px;width:' + cw + 'px;justify-content:center;top:' + (Y(g.S.nw) - rh * .5 - u * 5.9) : 'left:' + (cx + rw * .75 + u * .6) + 'px;top:' + (Math.min(Y(g.S.nw), Y(g.S.bf)) - u * 3.2)) + 'px;transition-delay:' + (win(g) ? .3 : 0) + 's"><span class="zkpi" style="--c:' + c + '">' + (win(g) ? im('crown') : '') + '<b style="font-size:' + u * (v ? 4 : 4.6) + 'px">' + (d(g) > 0 ? '＋' : d(g) < 0 ? '－' : '') + Math.abs(d(g)) + '</b><small>分</small></span></div>' : '');
     }).join('');
+    if (!v) [].forEach.call(e.querySelectorAll('.zknu'), function (o) { var r = o.offsetLeft + o.offsetWidth - (W - u * .9); if (r > 0) o.style.left = o.offsetLeft - r + 'px'; });   /* 最右邊那一班的牌子不可以超出畫面 */
     var rk = TD + 'b/rocket.webp', me = AN = { off: 0 }; pics([rk], function () {
       if (me.off) return; var DUR = 3600; film(e, DUR, function (c, w, h, t) {
         G.forEach(function (g, i) {

@@ -30,11 +30,13 @@
     eg: { g: '例：我想增加接力賽。兩人輪流答題，先對 10 題的贏。', o: '例：我想增加大魔王。答對 5 題，大魔王才會出現。', s: '例：我想跟同學一問一答，兩個人都說對，才能出招。' },
     st: { g: ['不好玩', '普通', '還不錯', '好玩', '超好玩'], o: ['不好玩', '普通', '還不錯', '好玩', '超好玩'], s: ['不喜歡', '普通', '還不錯', '喜歡', '超喜歡'] },
     /* ⏱ 15 秒版（老師 2026-12-31 訊息 175：打字暫時關閉，只留星星＋理由前三名）。full ＝ 1 ➜ 打開以前 5 頁＋打字的版本
-       r ＝ 理由：y 喜歡的、z 要改的，各 10 個。4～5 顆星看 y、1～2 顆星看 z、3 顆星各看前 5 個。a ＝ 口說〔進階〕 */
+       r ＝ 理由：y 喜歡的、z 要改的，各 10 個。4～5 顆星看 y、1～2 顆星看 z、3 顆星各看前 5 個。a ＝ 口說〔進階〕、f ＝ 3D 闖關 25 題 */
     full: 0,
     r: {
       g: { y: 'sk vw pk hit ln op me ex nw ag', z: 'op fz hw hd sk ms tf wt ez sm' }, o: { y: 'sk vw bs hit ln op me ex nw ag', z: 'op fz hw hd sk ms tf wt ez sm' },
-      s: { y: 'kw hit sc tp dr rd sn tg cm ag', z: 'mi wh tf hd nv wt sd ns sc fz' }, a: { y: 'tk hit sc tp dr hn sn tg cm ag', z: 'mi wh tf hd nv wt sd ns sc fz' }
+      s: { y: 'kw hit sc tp dr rd sn tg cm ag', z: 'mi wh tf hd nv wt sd ns sc fz' }, a: { y: 'tk hit sc tp dr hn sn tg cm ag', z: 'mi wh tf hd nv wt sd ns sc fz' },
+      /* f ＝ 3D 闖關 25 題（一個人一台、8 關 8 種遊戲，沒有對手）*/
+      f: { y: 'vw sk op ex hit qz ln nw me ag', z: 'op fz hw hd ez sd ms tf wt sm' }
     },
     /* 遊戲：代號 ➜ [名字, 哪一套選項, 圖]；圖的路徑從網站根目錄算 */
     gm: {
@@ -43,7 +45,7 @@
       me_snake: ['神龍爭霸', 'g', 'listen/2026-12-28_ACT/th/me_snake.jpg'], me_gem: ['水晶連線', 'g', 'listen/2026-12-28_ACT/th/me_gem.jpg'],
       me_stk: ['答對就出招', 'g', 'listen/2026-12-28_ACT/th/stk1.jpg'], me_vs: ['左右對戰', 'g', 'deco/bg/colo.jpg'],
       one_raid: ['城堡闖關', 'o', 'listen/2026-12-24_A3/th/raid.jpg'], one_fps: ['太空站', 'o', 'listen/2026-12-24_A3/th/fps.jpg'], one_run: ['屋頂跑酷', 'o', 'listen/2026-12-24_A3/th/run.jpg'], one_jet: ['噴射戰機', 'o', 'listen/2026-12-24_A3/th/jet.jpg'],
-      one_25: ['25 題闖關', 'o', 'deco/bg/colo.jpg'],
+      one_25: ['25 題闖關', 'o', 'deco/bg/colo.jpg'], one_f2: ['3D 闖關 25 題', 'o', 'g3mid/img/x25/C.jpg', 'f'],
       me_say: ['口說', 's', ''], say5: ['口說 5 題', 's', ''], sayb: ['口說〔基礎〕', 's', ''], saya: ['口說〔進階〕', 's', '', 'a']
     },
     /* 12/29 第一版問卷（rooms/9000/act3d）的字 ➜ 現在的代號（老師的統計把兩版加在一起） */
