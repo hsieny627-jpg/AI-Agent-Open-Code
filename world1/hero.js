@@ -56,7 +56,14 @@
   W.HEROES = [['b24', '藍光巨劍'], ['b25', '金色光劍']];
   W.WHO = {
     b24: { n: '時光鍊金術士', male: 1, main: ['#14284f', '#3f6fd6'], sec: ['#0b0e1c', '#2a3350'], gold: '#ffcf73', lite: ['#c9d8f0', '#ffffff'], acc: ['#2a6bff', '#8fd8ff'], glow: ['#1fb4ff', '#d8fbff'], fx: '#46d2ff', f2: '#ffd27a', rim: '#8fd8ff' },
-    b25: { n: '時光鍊金術士', sw: 'sw25', gl: 'astro', gfx: 1, main: ['#f4ead2', '#5f8fc4'], sec: ['#1c2740', '#3a4a6c'], gold: '#ffcf73', lite: ['#fff6e2', '#ffffff'], acc: ['#ffb43a', '#ffe9a6'], glow: ['#ffb52e', '#fff3c4'], fx: '#ffc64a', f2: '#8fe0ff', rim: '#ffe3a8' }
+    b25: { n: '時光鍊金術士', sw: 'sw25', gl: 'astro', gfx: 1, main: ['#f4ead2', '#5f8fc4'], sec: ['#1c2740', '#3a4a6c'], gold: '#ffcf73', lite: ['#fff6e2', '#ffffff'], acc: ['#ffb43a', '#ffe9a6'], glow: ['#ffb52e', '#fff3c4'], fx: '#ffc64a', f2: '#8fe0ff', rim: '#ffe3a8' },
+    /* 新主角（2027-01-02；總清單 1-10）：照老師的八方向圖做的，做法 ＝ world1/_hero8/；28～31 ＝ 同一個人換衣服和頭髮的顏色（等老師另外兩張圖）。現在只有預覽頁用得到，不在 W.HEROES 裡 */
+    b26: { n: '藍騎士', en: 'Ice', zh: '冰', male: 1, main: ['#14284f', '#3f6fd6'], sec: ['#0b0e1c', '#2a3350'], gold: '#ffcf73', lite: ['#c9d8f0', '#ffffff'], acc: ['#2a6bff', '#8fd8ff'], glow: ['#1f9bff', '#dff3ff'], fx: '#3fb4ff', f2: '#ffd27a', rim: '#8fd8ff' },
+    b27: { n: '白衣女戰士', en: 'Star', zh: '星星', sw: 'sw25_v', gl: 'astro', main: ['#f4ead2', '#5f8fc4'], sec: ['#1c2740', '#3a4a6c'], gold: '#ffcf73', lite: ['#fff6e2', '#ffffff'], acc: ['#b98cff', '#eadbff'], glow: ['#a06bff', '#f3eaff'], fx: '#c49bff', f2: '#8fe0ff', rim: '#e6d2ff' },
+    b30: { n: '綠騎士', en: 'Wind', zh: '風', male: 1, sw: 'sw24_g', main: ['#0e5a3c', '#3fbf8a'], sec: ['#1a1410', '#4a3a2a'], gold: '#ffcf73', lite: ['#fff6e2', '#ffffff'], acc: ['#1fd68a', '#b8ffe0'], glow: ['#16d98a', '#dcffef'], fx: '#43f0a8', f2: '#ffe27a', rim: '#a8ffd8' },
+    b28: { n: '紅騎士', en: 'Fire', zh: '火', male: 1, sw: 'sw24_r', main: ['#7a1226', '#d6404f'], sec: ['#120c10', '#3a2a30'], gold: '#ffcf73', lite: ['#e8ecf6', '#ffffff'], acc: ['#ff4a3a', '#ffb39a'], glow: ['#ff4a2e', '#ffe6d6'], fx: '#ff6a4a', f2: '#ffd27a', rim: '#ffb8a0' },
+    b29: { n: '黑衣女戰士', en: 'Sun', zh: '太陽', sw: 'sw25_y', gl: 'astro', gfx: 1, main: ['#1c1a24', '#4a4658'], sec: ['#0d0b14', '#2a2638'], gold: '#ffcf73', lite: ['#fff0d8', '#ffffff'], acc: ['#ffb43a', '#ffe9a6'], glow: ['#ffb52e', '#fff3c4'], fx: '#ffc64a', f2: '#ff8a6a', rim: '#ffe3a8' },
+    b31: { n: '紫衣女戰士', en: 'Moon', zh: '月亮', sw: 'sw25_p', gl: 'astro', main: ['#4a1f86', '#9a5cff'], sec: ['#120c1e', '#332a4a'], gold: '#ffcf73', lite: ['#f6e8ff', '#ffffff'], acc: ['#ff5ac8', '#ffd0f0'], glow: ['#ff4fc0', '#ffe6f8'], fx: '#ff7ad6', f2: '#c49bff', rim: '#ffc0ec' }
   };
   W.HDIR = '../../world1/h/';
   /* 光羽毛翅膀的材質：金色骨架照原圖，羽毛會發光、光會流動；sw ＝ 1 ➜ 藍光換成金光（棕髮主角） */

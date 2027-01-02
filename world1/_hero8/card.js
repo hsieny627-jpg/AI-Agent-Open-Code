@@ -1,0 +1,24 @@
+// 主角的卡片圖（透明背景）：WHO=b26,b27 OUT=資料夾 CL='[["ready",20,25],…]'（動作、第幾格、轉幾度） [W=寬 H=高] [DIR=主角檔的資料夾] node card.js ➜ 名字_編號_k.png（黑底）、_w.png（白底）
+const R=process.env.REPO||require('path').join(__dirname,'../..'),{chromium}=require('/opt/node22/lib/node_modules/playwright'),{serve}=require(R+'/tools/serve.js'),fs=require('fs'),E=process.env;
+let CL=JSON.parse(E.CL||'[["ready",20,25]]');const WHO=(E.WHO||'b26').split(','),OUT=E.OUT,D=E.DIR||'',VW=+(E.W||700),VH=+(E.H||1400);
+if(E.TURN){const b0=CL[0],n=+E.TURN;CL=[];for(let i=0;i<n;i++)CL.push([b0[0],b0[1],b0[2]+360/n*i,b0[3],b0[4]])}
+(async()=>{fs.mkdirSync(OUT,{recursive:true});const sv=await serve(),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),c=await b.newContext({viewport:{width:VW,height:VH}});
+await c.route(u=>u.href.indexOf(sv.url)!==0&&!/^(data|blob):/.test(u.href),r=>r.abort());if(D)await c.route(u=>/world1\/h\/(b(2[6-9]|3\d)|sw2\d_)/.test(u.href),r=>{const f=D+decodeURIComponent(r.request().url().split('/').pop().split('?')[0]);fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:/webp$/.test(f)?'image/webp':'application/octet-stream'}):r.continue()});
+for(let w=0;w<WHO.length;w+=2){const p=await c.newPage(),two=[WHO[w],WHO[w+1]||WHO[w]];p.on('pageerror',e=>console.log('✗ 錯誤',e.message.slice(0,300)));
+await p.addInitScript(()=>{window.__VSA3FRZ=9e8;window.__VSA3MAX=9e8;window.__VSA3SLOW=9e8});await p.goto(sv.url+'/listen/2026-12-28_ACT/dev2.html');
+await p.evaluate(two=>{document.querySelectorAll('#home,#see').forEach(x=>x.classList.remove('on'));const h=document.getElementById('war');h.classList.add('on');const L=ACTP.ALL;window.G=A3.play({host:document.getElementById('ho'),mode:'me_blade',act:1,sec:60,intro:0,tut:0,skip:0,q:3,sides:[0,1].map(k=>({name:'左',hero:'b11',pet:'p18',who:two[k],pow:0,say:L.slice(k*20,k*20+20),bot:.6})),onEnd(){}})},two);
+const ok=await p.waitForFunction(()=>window.G&&G.phase!=='load'&&G.F&&G.F.every(f=>f.h.real),null,{timeout:120000}).then(()=>1,()=>0);if(!ok){console.log('✗ 沒有開始');process.exit(1)}await p.waitForTimeout(2500);
+await p.addStyleTag({content:'#ho *{visibility:hidden!important} #ho canvas{visibility:visible!important;height:100vh!important}'});
+await p.evaluate(()=>{window.requestAnimationFrame=()=>0;const e=G.e;e.camUp=function(){};e.heroUp=function(){};e.preView=null;
+ window.CARD=function(k,clip,fr,ang,white,z,arm){const T=THREE,f=G.F[k],h=f.h,r=h.rig,S=e.S;
+  S.children.forEach(o=>{if(o!==h.root&&!o.isLight)o.visible=false});h.root.visible=true;h.J.sw.traverse(o=>{o.visible=!window.NOSW});
+  f.c={n:clip,f:fr,sp:0,lp:0};f.p=null;f.bl=1;f.R.w=f.L.w=0;f.my=null;h.fi=f;try{h.update?h.update(0.0001):0}catch(x){}
+  const q=r.q;q.forEach(a=>a.set(0,0,0,0));r.T.set(0,0,0);if(arm){const v=a=>a?new T.Vector3(a[0],a[1],a[2]):undefined,A=a=>a?{w:1,tw:1,p:v(a[0]),z:v(a[1]),yy:v(a[2]),h:v(a[3])}:{w:0,tw:0};f.R=A(arm.R);f.L=A(arm.L);f.pose(r);f.R={w:0,tw:0};f.L={w:0,tw:0}}else r.clip(clip,fr,1);const N=W1.moBones();N.forEach((n,i)=>{const b=r.B[n];if(b){q[i].normalize();b.quaternion.copy(q[i])}});r.B.hips.position.set(r.T.x+r.B.hips.userData.p0.x,r.T.y+r.B.hips.userData.p0.y,r.T.z+r.B.hips.userData.p0.z);
+  h.root.position.set(0,0,0);h.root.rotation.set(0,0,0);h.root.scale.setScalar(1);h.root.updateMatrixWorld(true);
+  const d=new T.Vector3(0,0,1).transformDirection(r.r.matrixWorld),a=Math.atan2(d.x,d.z)+ang*Math.PI/180,Z=Object.assign({cy:.97,dist:3.3,fov:38,el:.03,ox:0},z||{}),C=new T.PerspectiveCamera(Z.fov,innerWidth/innerHeight,.05,200),P=new T.Vector3();P.setFromMatrixPosition(r.B.hips.matrixWorld);
+  const rx=Math.cos(a)*Z.ox,rz=-Math.sin(a)*Z.ox;C.position.set(P.x+rx+Math.sin(a)*Z.dist*Math.cos(Z.el),Z.cy+Z.dist*Math.sin(Z.el),P.z+rz+Math.cos(a)*Z.dist*Math.cos(Z.el));C.lookAt(P.x+rx,Z.cy,P.z+rz);C.updateMatrixWorld(true);
+  e.views=1;e.cam[0].copy(C);e.cam[0].updateMatrixWorld(true);e.pp.bloom=white===2?1:0;e.pp.vig=0;e.pp.fl=0;e.pp.ca=0;e.pp.lift.set(0,0,0);e.R.setClearColor(white===1?0xffffff:0x000000,1);S.background=new T.Color(white===1?0xffffff:0x000000);S.fog=null;e.render()}});
+await p.evaluate(v=>{window.NOSW=v},E.NOSW?1:0);const sz=await p.evaluate(([VW,VH])=>{const e=G.e,cv=e.cv;G.gl.style.height=VH+'px';e.size?e.size(VW,VH):e.resize?e.resize(VW,VH):0;return [cv.width,cv.height,e.W,e.H,Object.keys(e).filter(k=>/size/i.test(k)).join()]},[VW,VH]);if(w===0)console.log('畫布',sz.join(' '));
+for(let k=0;k<(WHO[w+1]?2:1);k++)for(let i=0;i<CL.length;i++){const x=CL[i];if(E.ONLYT&&E.ONLYT.split(',')[k]!==String(i)&&!E.TURN)continue;for(const wt of E.ALPHA?[0,1,2]:[2]){for(let n=0;n<2;n++)await p.evaluate(a=>CARD.apply(null,a),[k,x[0],x[1],x[2],wt,x[3]||null,x[4]||null]);await (await p.$('#ho canvas')).screenshot({path:OUT+two[k]+'_'+i+(wt===1?'_w':wt===0?'_k':'')+'.png'})}}
+await p.close()}
+await b.close();sv.close&&sv.close()})();

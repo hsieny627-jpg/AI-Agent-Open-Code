@@ -44,13 +44,15 @@ var VSA3 = (function () {
     MEK = ['three.min', WD('bend'), 'eng', WD('terr'), WD('fx'), WD('rig'), WD('hero'), function () { window.W1.Game = window.W1.Game || function () { }; window.W1.HDIR = '../world1/h/'; window.W1.RD = window.W1.RD || {}; window.W1.RIDES = window.W1.RIDES || []; }, WD('gear'), WD('ride2'), 'h/list', 'stages', 'game', 'calm', 'cast', 'kit', 'k_fire', 'm_race', 'acts', 'me', 'me_fx', 'me_pick'],
     EASY = ['hoop', 'fish'],   /* 第一場先出最容易懂的 */
     SEC = 22, st = 0, cbs = [], G = null, box = null, iv = 0, iv2 = 0, PK = null, cur = null, bad = 0, bag = [], ME = 0, BASE = '', BKY = 'vsa3bag';
+  /* hr=1 ＝ 六位新主角的預覽頁（listen/2027-01-02_HERO/；總清單 1-10）；正式的左右對戰照舊，也不會下載新的檔 */
+  function HR() { return typeof VSTRY !== 'undefined' && VSTRY.hr; }
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var clean = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); };
   /* 平板有沒有 3D（只量一次）*/
   function gl() { try { var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; } }
   /* 程式：一個一個照順序下載；每個最多試 2 次 */
   function load(cb) { if (cb) { if (st === 2 || st === -1) { cb(st === 2); return; } cbs.push(cb); } if (st) return; st = 1; if (!gl()) { fin(-1); return; }
-    var L = ME ? MEK.concat(MEO.map(FL), /me_dv/.test(ORD.join()) ? ['me_dv'] : []) : KIT.concat(ORD.map(function (m) { return 'm_' + m; }));
+    var L = ME ? MEK.concat(MEO.map(FL), /me_dv/.test(ORD.join()) ? ['me_dv'] : [], HR() ? ['me_pick2'] : []) : KIT.concat(ORD.map(function (m) { return 'm_' + m; }));
     (function nx(i, n) { if (i >= L.length) { try { E3.base(BASE + 'a3/'); if (typeof A3 !== 'undefined' && A3.MODES) ORD = ORD.filter(function (m) { return A3.MODES[m] && A3.MODES[m].calm; }); if (ME && !A3.ME) ORD = []; /* 🔒 只出「點一下就算、畫面不動」的（calm.js；老師訊息 121）*/ fin(ORD.length ? 2 : -1); } catch (e) { fin(-1); } return; }
       if (typeof L[i] === 'function') { L[i](); nx(i + 1, 0); return; }
       var s = document.createElement('script'); s.src = BASE + 'a3/' + L[i] + '.js'; s.onload = function () { nx(i + 1, 0); }; s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); if (n < 1) setTimeout(function () { nx(i, n + 1); }, 900); else if (/^m_/.test(L[i]) || MEO.map(FL).indexOf(L[i]) >= 0) { ORD = ORD.filter(function (m) { return 'm_' + m !== L[i] && FL(m.replace(/_1$/, '')) !== L[i]; }); nx(i + 1, 0); } else fin(-1); }; document.head.appendChild(s); })(0, 0); }
@@ -125,11 +127,11 @@ var VSA3 = (function () {
     box = document.createElement('div'); box.id = 'va3'; var h = document.createElement('div'); h.id = 'va3h'; box.appendChild(h); document.body.appendChild(box); document.body.classList.add('va3on'); iv2 = setTimeout(end, window.__VSA3PICK || 60000);
     try { P = A3.pick({ host: h, base: 'a3/', sides: sides, done: end }); PK = P; } catch (e) { end(); } }
   /* 「我就是主角」：左右各選一位主角（vs/a3/me_pick.js）；一個號碼記一次，下一場不用再選 */
-  function pickMe(sides, done) { var over = 0, P = null, end = function () { if (over) return; over = 1; clearTimeout(iv2); try { if (P) P.stop(); } catch (e) { } PK = null; close(); sides.forEach(function (s, k) { if (!s.who) s.who = k ? 'b25' : 'b24'; if (s.id && !s.bot) try { localStorage.setItem('vsme:' + s.id, s.who); } catch (e) { } }); done(sides); };
+  function pickMe(sides, done) { var over = 0, P = null, end = function () { if (over) return; over = 1; clearTimeout(iv2); try { if (P) P.stop(); } catch (e) { } PK = null; close(); sides.forEach(function (s, k) { if (!s.who) s.who = HR() ? (k ? 'b28' : 'b26') : k ? 'b25' : 'b24'; if (s.id && !s.bot) try { localStorage.setItem('vsme:' + s.id, s.who); } catch (e) { } }); done(sides); };
     sides.forEach(function (s) { if (s.id && !s.bot && !s.who) try { var w = localStorage.getItem('vsme:' + s.id); if (/^b2[45]$/.test(w || '')) s.who = w; } catch (e) { } });
     if (typeof A3.pickMe !== 'function' || sides.every(function (s) { return s.who || s.bot; })) { sides.forEach(function (s, k) { if (!s.who) s.who = sides[1 - k].who === 'b25' ? 'b24' : 'b25'; }); end(); return; }
     box = document.createElement('div'); box.id = 'va3'; var h = document.createElement('div'); h.id = 'va3h'; box.appendChild(h); document.body.appendChild(box); document.body.classList.add('va3on'); iv2 = setTimeout(end, window.__VSA3PICK || 30000);
-    try { P = A3.pickMe({ host: h, base: '../world1/h/', sides: sides, wait: window.__VSA3PICK || 15000, done: end }); PK = P; } catch (e) { end(); } }
+    try { P = (HR() && A3.pickMe2 || A3.pickMe)({ host: h, base: '../world1/h/', one: document.body.classList.contains('one1'), sides: sides, wait: window.__VSA3PICK || 15000, done: end }); PK = P; } catch (e) { end(); } }
   return { me: function () { return !!ME; }, nx: function () { return bag[0] || ''; }, load: load, warm: warm, _pre: function () { return { L: PRE, wm: wm }; }, use: use, solo1: solo1, only: only, on: on, ok: function () { return st === 2; }, play: play, pick: pick, stop: stop, lines: lines, fall: fall, used: used, who: who, st: function () { return { st: st, bad: bad, mode: cur, G: G, on: !!box }; }, _bag: function (L) { bag = L.slice(); }, ORD: function () { return ORD.slice(); } };
 })();
 /* vs/_a3one.js — 🙋 一人一台的 3D 對戰，給別的 25 題闖關網頁用（老師 2026-12-29 訊息 135：「優化…一人一台 3D 立體特效動畫學習遊戲，以及優化新版期末考25題闖關」）
