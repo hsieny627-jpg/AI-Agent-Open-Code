@@ -20,8 +20,10 @@
 
   /* ══ 3D 場景：一關一個；開不起來、太慢 ➜ 圖片背景（X.flat）══ */
   var BAND = { drive: [[0, 0, 1, 1]], blade: [[0, .10, 1, .86], [0, .24, 1, .7]], hoop: [[0, .2, 1, .8], [0, .32, 1, .68]], snake: [[0, .12, 1, .86], [0, .40, 1, .58]], siege: [[0, .2, 1, .8], [0, .34, 1, .66]], gem: [[0, .12, 1, .72], [0, .22, 1, .6]], light: [[.54, .12, .46, .88], [0, .5, 1, .5]], vault: [[.54, .04, .46, .72], [0, .46, 1, .44]] },
-    BG = { drive: 'blade', blade: 'blade', hoop: 'hoop', snake: 'snake', siege: 'siege', gem: 'gem', light: 'light', vault: 'hoop' };
+    BKS = ['drive', 'blade', 'hoop', 'snake', 'siege', 'gem', 'light', 'vault'];
   var BAND4 = { light: [[0, .14, 1, .86], [0, .34, 1, .66]] };   /* 四年級：對話在最上面、光輪在正中間 */
+  /* 圖片版：頭髮頂端在主角那一塊的幾成高（跟 vs/a3/quiz.js 每一種玩法的 hd 一樣；_x25flat.js 會核對）*/
+  var HDF = { hoop: .40, snake: .36, siege: .29, gem: .31, light: .41, vault: .31 };
   function band(g) { return function (W, H) { var B = (NB && NB.gr === 4 && BAND4[g]) || BAND[g], b = B[H > W * 1.02 && B[1] ? 1 : 0]; return { x: b[0] * W, y: b[1] * H, w: b[2] * W, h: b[3] * H }; }; }
   /* 平板跑得順不順（一關一筆）➜ 15 秒問卷一起送（fbq/q.js 的 p）：平均一秒畫幾張、最慢一張幾毫秒、算一張幾毫秒；中間的數字 9999 ＝ 跑不動，換成圖片背景；9998 ＝ 網路慢，這一關先用圖片。只記速度，不記是誰 */
   function perf(s, no) { if (!no && (!s || s.n < 40)) return; s = s && s.n ? s : { n: 0, sum: 1, worst: 0 }; try { var p = JSON.parse(sessionStorage.a3pf || '[]'); p.push([Math.round(s.n / (s.sum || 1)), no ? (no === 2 ? 9998 : 9999) : Math.round(s.worst * 1000), Math.round((s.cpu || 0) / (s.f || 1))]); sessionStorage.a3pf = JSON.stringify(p.slice(-12)); } catch (e) { } }
@@ -35,19 +37,34 @@
   /* 平板跑不動 3D（一秒不到 11 張，看滿 4 秒；最慢的那一張不算：剛打開、離開再回來都會停一下）➜ 下一題就換成圖片背景（2027-01-02；以前要等到下一關） */
   function slow() { var s = X.g3 && X.g3.stat, t = s ? s.sum - s.worst : 0; return !!(s && s.n > 12 && t > 4 && t / (s.n - 1) > .09 && !window.__X25NOFLAT); }
   function scene(g, cb) {
-    var sl = slow() && !X.flat; if (sl) X.flat = 1; kill(sl); X.g = g; var d = 0, tm = 0, k = ++X.n, host = X.host, end = function (z) { if (d || k !== X.n) return; d = 1; clearTimeout(tm); X.z = z; DC.body.classList.toggle('x5flat', !!z.flat); loop(); cb(); }, fl = function (nt) { if (nt !== 2 || X.nt) X.flat = 1; else X.nt = 1; kill(nt === 2 ? 2 : 1); host.innerHTML = ''; end(new Flat(g)); };   /* nt 2 ＝ 圖還沒下載完（學校網路慢，不是平板跑不動）➜ 只有這一關先用圖片，下一關再開 3D；第 2 次還是等不到 ➜ 整回都用圖片（2027-01-02）*/
-    host.innerHTML = ''; host.style.backgroundImage = 'linear-gradient(rgba(8,10,40,.66),rgba(8,10,40,.42)),url(../vs/a3/o/act/bg_' + BG[g] + '.jpg)';   /* 3D 還沒載入完 ➜ 先放暗一點的場地，不會閃一下整片橘色（2027-01-02）*/
-    if (X.flat || window.__X25FLAT) { end(new Flat(g)); return; } run3(1); tm = setTimeout(function () { fl(2); }, window.__X25WAIT || (X.nt ? 14000 : 26000));
+    var sl = slow() && !X.flat; if (sl) X.flat = 1; kill(sl); X.g = g; var d = 0, tm = 0, k = ++X.n, host = X.host, pc, end = function (z) { if (d || k !== X.n) return; d = 1; clearTimeout(tm); X.z = z; DC.body.classList.toggle('x5flat', !!z.flat); if (!z.flat) setTimeout(function () { if (pc.b.parentNode) pc.b.parentNode.removeChild(pc.b); }, 1200); loop(); cb(); }, fl = function (nt) { if (nt !== 2 || X.nt) X.flat = 1; else X.nt = 1; kill(nt === 2 ? 2 : 1); host.innerHTML = ''; host.appendChild(pc.b); pc.t = Date.now(); end(pc); };   /* nt 2 ＝ 圖還沒下載完（學校網路慢，不是平板跑不動）➜ 只有這一關先用圖片，下一關再開 3D；第 2 次還是等不到 ➜ 整回都用圖片（2027-01-02）*/
+    host.innerHTML = ''; pc = new Flat(g);   /* 3D 還沒載入完 ➜ 先看到同一個場地、同一位主角的照片（x25p/），3D 好了直接蓋上去，不會閃一下別的畫面（2027-01-02）*/
+    if (X.flat || window.__X25FLAT) { end(pc); return; } run3(1); tm = setTimeout(function () { fl(2); }, window.__X25WAIT || (X.nt ? 14000 : 26000));
     need(function (ok) { if (d || k !== X.n) return; if (!ok) { fl(); return; } try { X.g3 = A3.Quiz({ host: host, g: g, who: X.who || 'b24', dpr: X.dpr, band: band(g), ready: function (z) { if (k === X.n) end(z); } }); if (!X.g3) fl(); } catch (e) { fl(); } }); }
   function need(cb) { if (window.A3 && A3.Quiz) { cb(1); return; } var go = function () { if (typeof VSA3 === 'undefined') { cb(0); return; } VSA3.load(function (ok) { if (!ok) { cb(0); return; } if (window.A3 && A3.Quiz) { cb(1); return; } js('../vs/a3/quiz.js', cb); }); }; if (typeof VSA3 !== 'undefined') go(); else js('../vs/a3one.js', go); }
-  /* 沒有 3D 的時候：同樣的開關，用圖片和 CSS 畫 */
-  function Flat(g) { this.flat = 1; this.g = g; this.P = []; this.p = 0; this.lx = 1; this.hk = 0; this.ai = -1; this.t = Date.now(); }
-  var FP = Flat.prototype; ['finger', 'move', 'sleep', 'clear', 'pick', 'head'].forEach(function (n) { FP[n] = function (a, cb) { if (typeof cb === 'function') setTimeout(cb, 200); }; });
-  FP.set = function (P) { this.P = P; this.p = 0; this.hk = 0; this.ai = -1; }; FP.move = function (P) { this.P = P; };
-  FP.aim = function (i) { this.ai = i; }; FP.hold = function (k) { this.hk = k; };
-  FP.hit = FP.no = function (i, cb) { if (cb) setTimeout(cb, 700); }; FP.fin = function (cb) { setTimeout(cb, 900); };
-  FP.at = function (i) { var P = this.P[i], v = vp(), e; if (!P) return null; e = this.p * this.p; return { x: lp(P.x, v.W * (.5 + (i - 1) * .30), e), y: lp(P.y, v.H * .60, e), h: lp(P.h, P.h * 1.5, e), on: Math.round(this.lx) === i, a: 1 }; };
-  FP.step = function () { var n = Date.now(), dt = Math.min(.1, (n - this.t) / 1000); this.t = n; if (this.tx !== undefined) this.lx += (this.tx - this.lx) * Math.min(1, dt * 10); this.ai = this.g === 'drive' ? Math.round(this.lx) : this.ai; if (this.g === 'drive' && this.hk > 0 && this.p < 1) { this.p = Math.min(1, this.p + dt / 1.7); if (this.p >= 1 && this.on) this.on(cl(Math.round(this.lx), 0, 2)); } };
+  /* ══ 沒有 3D 的時候（圖片版）：同樣的開關，用照片和 CSS 畫 ══
+     x25p/ ＝ 用我們自己的 3D 場景拍的照片（node g3mid/_x25flat.js）：場地、主角的位置跟 3D 一樣；題目卡片比較高 ➜ 整張往下移，頭不會被擋住；
+     兩層：賽車 ＝ 路＋機車（跟著手指左右走）；灌籃 ＝ 場地 ➜ 籃框 ➜ 兩位主角。一次只下載這一關的圖，再先拿下一關的 */
+  var PV = { l: [1024, 690], p: [768, 954], w: [1080, 466] }, P2 = { drive: 'car', hoop: 'duo' };
+  function pu(g, s, c) { var w = X.who === 'b25' ? '_25' : '_24'; return 'x25p/' + (c ? P2[g] : g + (NB && NB.gr === 4 && BAND4[g] ? '4' : '')) + '_' + s + (c || !P2[g] ? w : '') + '.webp'; }
+  function shp(g) { var h = X.host, r = h.clientWidth / (h.clientHeight || 1); return r > (g === 'drive' ? 1.52 : 1.8) ? 'w' : r > 1.02 ? 'l' : 'p'; }   /* 用哪一種形狀的照片：扁、橫、直（賽車早一點換成扁的，騎士的頭上面才放得下字母）*/
+  function Flat(g) { this.flat = 1; this.g = g; this.P = []; this.p = 0; this.lx = 1; this.hk = 0; this.ai = -1; this.t = Date.now(); this.b = el('div', 'x5pic x5p-' + g, '<img alt="" class="a"><span></span>' + (P2[g] ? '<img alt="" class="c">' : ''), X.host); this.im = this.b.firstChild; this.hp = this.im.nextSibling; this.car = this.hp.nextSibling; this.place(); }
+  var FP = Flat.prototype; ['finger', 'sleep', 'clear', 'pick'].forEach(function (n) { FP[n] = function (a, cb) { if (typeof cb === 'function') setTimeout(cb, 200); }; });
+  FP.set = function (P) { this.P = P; this.p = 0; this.hk = 0; this.ai = -1; this.place(); }; FP.move = function (P) { this.P = P; this.place(); };
+  FP.head = function (y) { this.hy = y; this.place(); };
+  FP.place = function () { var z = this, h = X.host, W = h.clientWidth, H = h.clientHeight, n = shp(z.g), V = PV[n], b = band(z.g)(V[0], V[1]), hd = HDF[z.g], tp = hd ? Math.ceil(b.h * .36) : 0, k = Math.max(W / V[0], H / V[1]), y0 = H - V[1] * k, d = 0, x, y, w, S = z.b.style; if (!W || !H) return;
+    if (n !== z.n) { z.n = n; z.im.onload = function () { z.b.classList.add('on'); var q = BKS[BKS.indexOf(z.g) + 1]; if (q) { new Image().src = pu(q, shp(q)); if (P2[q]) new Image().src = pu(q, shp(q), 1); } }; z.im.src = pu(z.g, n); if (z.car) z.car.src = pu(z.g, n, 1); }
+    if (hd && z.hy) d = cl(z.hy + 6 - (y0 + (b.y + hd * b.h) * k), 0, tp * k); z.W = W; x = (W - V[0] * k) / 2; y = y0 - tp * k + d; S.width = V[0] * k + 'px'; S.height = (V[1] + tp) * k + 'px'; S.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    if (z.g === 'drive') { z.cy = n === 'w' ? H * .06 : 0; z.rh = y + { l: 287, p: 520, w: 194 }[n] * k + z.cy; }   /* rh ＝ 騎士頭頂在畫面上的高度；扁的螢幕車子往下一點，字母才放得下 */
+    if (z.g === 'hoop') { w = b.h * k * .145; z.hp.innerHTML = z.P.map(function (p) { return '<i style="left:' + (p.x - x - w / 2).toFixed(1) + 'px;top:' + (p.y - y - w * .1).toFixed(1) + 'px;width:' + w.toFixed(1) + 'px;height:' + (w * .7).toFixed(1) + 'px"></i>'; }).join(''); } };
+  FP.aim = function (i) { var H = this.hp.children, j; this.ai = i; for (j = 0; j < H.length; j++) H[j].className = j === i ? 'on' : ''; }; FP.hold = function (k) { this.hk = k; };
+  /* 答對：球、箭飛過去 ➜ 金色光圈；答錯：灰色的煙。都只動位置、大小、透明，舊平板也很順 */
+  FP.fx = function (i, ok) { var z = this, g = z.g, p = g === 'drive' ? z.at(i) : z.P[i], S = X.S, e, t = 0; if (!S || !p) return; if (g === 'gem' || g === 'snake') p = { x: z.W * .58, y: X.v.H * .62 }; if ((g === 'hoop' || g === 'siege') && X.bx) { t = 300; e = el('i', 'x5fy ' + g, '', S); e.style.cssText = 'left:' + X.bx + 'px;top:' + X.by + 'px'; void e.offsetWidth; e.style.transform = 'translate(' + (p.x - X.bx) + 'px,' + (p.y - X.by) + 'px) scale(.5)'; }
+    setTimeout(function () { if (e && e.parentNode) e.parentNode.removeChild(e); if (X.S !== S) return; var o = el('i', 'x5bo' + (ok ? '' : ' n') + (g === 'blade' ? ' sl' : ''), '<b></b><b></b>', S); o.style.cssText = 'left:' + p.x + 'px;top:' + p.y + 'px'; setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 800); }, t); };
+  FP.hit = function (i, cb) { this.fx(i, 1); if (cb) setTimeout(cb, 700); }; FP.no = function (i, cb) { this.fx(i, 0); if (cb) setTimeout(cb, 700); }; FP.fin = function (cb) { setTimeout(cb, 900); };
+  /* 賽車的字母：從遠遠的前面往兩邊、往我靠近；一直在騎士的頭上面，不擋住他 */
+  FP.at = function (i) { var P = this.P[i], v = vp(), e = this.p * this.p, r = this.rh, f0 = cl((r - X.cb - 6) / 1.26, 58, v.H * .135), f1 = Math.min(Math.max(f0 * 1.35, v.H * .2), v.W * .19), f = lp(f0, f1, e); if (!P) return null; return { x: lp(P.x, v.W * (.5 + (i - 1) * .31), e), y: lp(r - 2 - f0 * 1.24, Math.max(X.cb + 4, r - f1 * .95), e) + f * .62, f: f, on: Math.round(this.lx) === i, a: 1 }; };
+  FP.step = function () { var z = this, n = Date.now(), dt = Math.min(.1, (n - z.t) / 1000), tx = z.tx === undefined ? z.lx : z.tx; z.t = n; if (z.g !== 'drive') return; z.lx += (tx - z.lx) * Math.min(1, dt * 10); z.ai = Math.round(z.lx); if (z.hk > 0 && z.p < 1) { z.p = Math.min(1, z.p + dt / 1.7); if (z.p >= 1 && z.on) z.on(cl(Math.round(z.lx), 0, 2)); } z.car.style.transform = 'translate3d(' + ((z.lx - 1) * .30 * z.W).toFixed(1) + 'px,' + z.cy.toFixed(1) + 'px,0) rotate(' + cl((tx - z.lx) * 9, -9, 9).toFixed(1) + 'deg)'; z.im.style.transform = 'scale(' + (1 + z.p * .16).toFixed(3) + ')'; };
   function loop() { cancelAnimationFrame(X.raf); (function f() { if (!X.on || !X.z) return; X.raf = requestAnimationFrame(f); if (X.z.step) X.z.step(); if (X.K && X.K.tick && X.q && X.S) X.K.tick(); })(); }
 
   /* ══ 一題 ══ */
@@ -113,7 +130,7 @@
     say: function (n, then) { listen(X.q.w.map(function (w) { return gv(w); }), lit, n, then); },
     lay: function (v) { X.cb = cardBot(); return row3(v, v.po ? v.H * .42 : v.sm ? v.H * .52 : v.H * .47, v.W * (v.po ? .28 : .245), v.H * (v.po ? .24 : v.sm ? .44 : .36), .31); },
     tick: function () { var gp = 1e9, a0 = X.z.at(0), a1 = X.z.at(1); if (X.lw > 1 && a0 && a1) gp = (Math.abs(a1.x - a0.x) * .95 - 16) / (X.lw * .57 + (X.z.flat ? .62 : .1));   /* 字比較長 ➜ 隔壁的字不會碰在一起 */
-      for (var i = 0; i < X.el.length; i++) { var a = X.z.at(i), e = X.el[i], f; if (!a) { if (!X.lk) e.style.opacity = 0; continue; } f = Math.min(gp, Math.max(X.v.sm ? 76 : 88, a.h * .56)); e.style.opacity = a.a === undefined ? 1 : a.a; e.style.fontSize = f.toFixed(0) + 'px'; e.style.transform = 'translate3d(' + (a.x - 100).toFixed(1) + 'px,' + Math.max(a.y - f * .62, X.cb + 2).toFixed(1) + 'px,0)'; e.classList.toggle('on', !!a.on && !X.lk && !!X.op); } },
+      for (var i = 0; i < X.el.length; i++) { var a = X.z.at(i), e = X.el[i], f; if (!a) { if (!X.lk) e.style.opacity = 0; continue; } f = Math.min(gp, a.f || Math.max(X.v.sm ? 76 : 88, a.h * .56)); e.style.opacity = a.a === undefined ? 1 : a.a; e.style.fontSize = f.toFixed(0) + 'px'; e.style.transform = 'translate3d(' + (a.x - 100).toFixed(1) + 'px,' + Math.max(a.y - f * .62, X.cb + 2).toFixed(1) + 'px,0)'; e.classList.toggle('on', !!a.on && !X.lk && !!X.op); } },
     st: function (x) { var P = X.P; return x < P[1].x ? cl((x - P[0].x) / (P[1].x - P[0].x), 0, 1) : 1 + cl((x - P[1].x) / (P[2].x - P[1].x), 0, 1); },
     dn: function (x) { X.z.tx = KA.st(x); X.z.hold(1); }, mv: function (x) { X.z.tx = KA.st(x); }, up: function () { X.z.hold(0); },
     path: function (i) { var v = X.v, y = v.H * .84, x = X.P[i].x; return [[v.W * .5, y, 0], [v.W * .5, y, 1, 80], [x, y, 1], [x, y, 1, 420]]; } };
@@ -284,7 +301,7 @@
 
   var goS0 = goSplash, rva0 = rvaGo;
   goSplash = function (done) { if (!X.on) { goS0(done); return; } var my = R, lv = R.lv, sec = R.qs[R.k].sec, t0 = Date.now(), K = KT[G.id]; X.got = X.sn = 0; $('#stage').innerHTML = ''; X.S = null; X.q = null;
-    var o = $('#go'); o.className = 'x5go on'; o.innerHTML = '<div class="x5gw"><div class="x5lv">' + LVS.map(function (x, i) { return '<i class="' + (i < lv ? 'ok' : i === lv ? 'on' : '') + '">' + x.ic + '</i>'; }).join('') + '</div><div class="x5gi">' + G.ic + '</div><div class="x5gn">' + esc(G.nm) + '</div><div class="x5gh">' + esc(G.how) + '</div><div class="x5ld"><i></i></div></div>';
+    var o = $('#go'); o.className = 'x5go pv on'; o.innerHTML = '<div class="x5gw"><div class="x5lv">' + LVS.map(function (x, i) { return '<i class="' + (i < lv ? 'ok' : i === lv ? 'on' : '') + '">' + x.ic + '</i>'; }).join('') + '</div><div class="x5gi">' + G.ic + '</div><div class="x5gn">' + esc(G.nm) + '</div><div class="x5gh">' + esc(G.how) + '</div><div class="x5ld"><i></i></div></div>';
     scene(K.g, function () { if (R !== my || $('#game').hidden) return; setTimeout(function () { if (R !== my || $('#game').hidden) return; o.classList.add('bye'); setTimeout(function () { o.className = ''; o.innerHTML = ''; }, 330); demo(sec, done); }, Math.max(60, (window.__NOGO ? 80 : 1700) - (Date.now() - t0))); }); };
   rvaGo = function (id, done) { if (X.on) { done(); return; } rva0(id, done); };
   /* 選主角：只有第一次（記在這台平板、這個號碼）*/
