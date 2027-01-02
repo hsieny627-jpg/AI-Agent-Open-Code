@@ -15,11 +15,12 @@
 | 大螢幕 | 主題〔🎮 3D 闖關 25 題〕；第一次按〔▶ 開始〕先問老師「可以了嗎」（`live/_cr_host.js` `x5Ok`，記在老師的電腦 `x5ok`）；預設 20 分鐘；成績 `g3gm_g3f-g50`（不用重新部署），老師看板「🎮 3D 闖關」 |
 | 不用平板的班 | 設定頁〔👥 兩位同學到前面 PK〕➜ `vs/index.html?try=mix&two=1&g=3&tp=f2g&fr=1`（做法在 `vs/CLAUDE.md` 同一天那一節） |
 | 程式 | 畫面、手勢 `g3mid/_x25.js`＋`_x25.css` ➜ `node g3mid/_x25_build.js` ➜ `x25.js`；3D 世界 `vs/a3/quiz.js`；出題、開始頁、結束頁 `g3mid/_build.js`（`x5Lb`、`endX`）；加密 `FIN2KEY=通關密語 node tools/fin2_crypt.js enc x3 檔案 [語音對照]` |
-| 量測 | `FIN2P=通關密語 PART=lay｜touch｜run｜demo [VP=] [SEC=A,B] node g3mid/_verify_x25.js`；大螢幕＋平板走一次 `FIN2P=… [HV=1080x466] node live/_verify_x25live.js`；兩人 `X=1 G=3 FIN2P=… node vs/_verify_f2.js`；對話、選項 `FIN2P=… node vs/_verify_dlg.js`；老師看板 `X=1 FIN2P=… node score/_verify_f2.js` |
+| 量測 | `FIN2P=通關密語 PART=lay｜touch｜run｜demo [VP=] [SEC=A,B] node g3mid/_verify_x25.js`；大螢幕＋平板走一次（有 15 秒問卷、〔停止問卷〕） `FIN2P=… [HV=1080x466] [G=4] node live/_verify_x25live.js`；兩人 `X=1 G=3 FIN2P=… node vs/_verify_f2.js`；對話、選項 `FIN2P=… node vs/_verify_dlg.js`；老師看板 `X=1 FIN2P=… node score/_verify_f2.js` |
 | 四年級跟三年級不一樣的地方 | A ＝ 聽三個字，第幾個字是什麼；B ＝ 聽三個字，哪一個是看到的這個字；E ＝ 聽三個字，一樣的開頭字母；G ＝ 對話填空；H ＝ 看線索猜（在哪裡、是誰）。8 種遊戲、手勢、封面都一樣 |
 | 🔒 手指（D 神龍，2027-01-02） | 手指**停住**（0.22 秒沒有動）才算碰到那一張圖；滑過去不算（直的平板往上滑，以前會碰到下面那一張） |
 | 🔒 答錯頁放得下 | `_fin2ui.js` `fbFit()` 一步一步縮：`x5p ➜ f1 ➜ f2 ➜ f3`，黃色的正確答案最後才縮；老師的電腦 1080×466 也放得下。量測 `FIN2P=… [G=3｜4] [VP=寬x高] node g3mid/_verify_x25fb.js`（每一題 ✕ 每一個錯的選項，真的打開一次） |
 | 🔒 缺字母的題（兩人版） | 選項只放「缺的那幾個字母」，不放拼錯的整個字 |
+| 結束以後的 15 秒問卷（2027-01-02；老師永久規定：每一次遊戲結束都有問卷） | `_build.js` `x5Fb()` ➜ 共用 `fbq/tab.js`（規格 `fbq/CLAUDE.md` 第 0 節）；大螢幕 `crUp()` ➜ `crFb()`。上台兩人 PK（`fr=1`）沒有問卷（AI 的判斷：下面還有同學等著上台） |
 | 大螢幕的全班錯題分析 | `g3mid/f2bank.js` `F2BKX()` 給每一題一個 `x5.t`：三年級 A～H；四年級 A ➜ `N`、B ➜ `T`、E ➜ `A`、G ➜ `E`、H ➜ `R`，其他同三年級（不可以再用 H：三年級已經用了）。畫面 `live/_wa98.js` `wx5…`；太長 ➜ 整排一起縮，不可以切掉。量測 `FIN2P=… [G=] [VP=] node live/_verify_x25ana.js`（每一題 ✕ 每一個錯的選項，約 6 秒） |
 | AI 自己的判斷（老師沒說過） | 名字「3D 闖關」、一人一台、20 分鐘、第一次要老師按「可以」、上台 PK 一次 5 題、一題 20 秒、全班先比手指 |
 
