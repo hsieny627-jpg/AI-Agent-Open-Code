@@ -8,6 +8,7 @@ var MSD=[null,{c:'304',t:'期末句型 25 題',ok:function(){return H.cls==='304
   /* 假的登入燈：一個一個亮起來 */
   crWhoStart=function(){clearInterval(CRS.wtm);var c=H.cls,S=clsSeats(c),dw=function(){var e=$('#crwho');if(!e){clearInterval(CRS.wtm);return}if(VZ.fkc!==c){VZ.fkc=c;VZ.fake=0}VZ.fake=Math.min(S.length,(VZ.fake||0)+2);var L=S.slice().sort(function(a,b){return (a*7)%31-(b*7)%31}).slice(0,VZ.fake).map(function(s){return c+(s<10?'0':'')+s});e.innerHTML=vzT(whoHTML(L,c));whoBtn('#crstart',L.length>=S.length)};dw();CRS.wtm=setInterval(dw,700)};
   crStart=function(){if(MS){msEnd();return}var m=$('#crmsg');if(m)m.innerHTML=OKM+'全班的平板一起開始'};
+  crNx=function(){};
   mkRoom=function(){if(MS){msEnd();return}var m=$('#mkm');if(m)m.innerHTML=OKM+'出現 QR Code'};
   if(ALL||OLD){
     /* 夢想、Review 2 的開關：只在這一頁變色，不會存到雲端 */

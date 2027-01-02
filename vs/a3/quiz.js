@@ -31,7 +31,9 @@
   var ZP = Z.prototype;
   /* 螢幕上 px 個點 ＝ 在 z 那個深度是幾公尺 */
   ZP.px = function (x, y, z) { var a = this.g.e.wld(x, y, z, 0), b = this.g.e.wld(x + 20, y, z, 0); return Math.abs(a.x - b.x) / 20; };
-  ZP.set = function (P) { var z = this; z.P = P.slice(); z.st = 1; z.ai = -1; z.hk = 0; z.t0 = z.g.t; z.re = 0; if (z.kit.set) z.kit.set(z, z.g, z.g.s[0]); };
+  /* 🔒 特效的計時只管自己那一題：答對頁蓋住的時候 3D 停著，慢的平板 3D 的時間也走得慢 ➜ 上一題的「寶箱關起來、水晶收掉、盾牌放下」會晚到，不可以動到下一題的（2027-01-02；以前寶藏密室第 2 題，剛剛打開的那一個寶箱會不見）*/
+  function aft(z, g, t, f) { var n = z.gen; g.after(t, function () { if (z.gen === n) f(); }); }
+  ZP.set = function (P) { var z = this; z.gen = (z.gen || 0) + 1; z.P = P.slice(); z.st = 1; z.ai = -1; z.hk = 0; z.t0 = z.g.t; z.re = 0; if (z.kit.set) z.kit.set(z, z.g, z.g.s[0]); };
   ZP.head = function (y) { this.hy = y; };
   ZP.move = function (P) { this.P = P.slice(); this.re = 1; };
   ZP.finger = function (on, x, y) { var s = this.g.s[0], t = s.T = s.T || { V: [] }; if (on && !t.on) t.V = []; t.on = on ? 1 : 0; if (x !== undefined) { t.x = x; t.y = y; } if (on) { t.V.push([this.g.t, x, y]); if (t.V.length > 24) t.V.shift(); } };
@@ -72,15 +74,15 @@
       if (z.st === 1) { if (go && !z.pass) z.gz += s.sp * dt * .92; var e = ez(clamp(z.in / .6, 0, 1)), p = clamp(1 - z.gz / GZ, 0, 1), q = Math.pow(p, .8); for (i = 0; i < z.P.length; i++) { var G = s.gt[i]; G.st = 9; G.a = Math.min(1, e * 1.2); G.x = lerp(G.fx, z.x0 + s.ln[i], q); G.w = lerp(G.fw, 1.9, q); G.y = lerp(G.fh, 2.5, q); G.z = lerp(-95, z.gz, e); } if (z.gz > -.6 && !z.pass) { z.pass = 1; if (z.on) z.on(clamp(Math.round(z.lx), 0, z.P.length - 1)); } } },
     up: function (z, g, s) { if (z.st !== 1) return; var n = clamp(Math.round(z.lx), 0, z.P.length - 1); z.ai = n; for (var i = 0; i < z.P.length; i++) { var q = s.gt[i], on = i === n && z.in > .6; q.m.uniforms.uA.value = q.a * (on ? 1.5 : .62); q.p.visible = on; q.pm.uniforms.uE.value.set(z.x0 + s.px, q.x, -3.4, q.z); q.pm.uniforms.uL.value = Math.max(2, Math.abs(q.z) * .42); q.pm.uniforms.uA.value = on ? .9 : 0; } },
     at: function (z, g, s, i) { var q = s.gt[i]; if (!q || z.st !== 1 || !q.y) return null; var a = g.e.scr(V(q.o.position.x, q.o.position.y + q.y * .55, q.z), 0), b = g.e.scr(V(q.o.position.x, q.o.position.y + q.y, q.z), 0), c = g.e.scr(V(q.o.position.x, q.o.position.y, q.z), 0); return { x: a.x, y: a.y, h: Math.abs(c.y - b.y), on: z.ai === i, a: q.a }; },
-    hit: function (z, g, s, i) { var m = g.mode, q = s.gt[i]; q.st = 2; q.t = 0; s.gt.forEach(function (o) { if (o !== q && o.st === 9) o.st = 3; }); g.after(.10, function () { s.cmb = Math.min(3, z.n); m.pass(g, s, q, 1); s.bo = Math.min(95, s.bo + 46); ME.spark(g, V(q.x, 1.3, -1), g.F[0].fx, 1); }); },
-    no: function (z, g, s, i) { var q = s.gt[i < 0 ? 0 : i]; if (i >= 0) { q.k = 1; q.st = 3; g.e.sparks(V(z.x0 + s.px, .8, -1.8), 18, 6, '#ffb0ba', .13, { x: 0, y: .3, z: .9 }); g.anim('wb0', .42, function (t) { s.wb = Math.sin(t * Math.PI * 4) * .30 * (1 - t); }, function () { s.wb = 0; }); } g.after(.2, function () { s.gt.forEach(function (o) { if (o.st === 9) o.st = 3; }); }); },
+    hit: function (z, g, s, i) { var m = g.mode, q = s.gt[i]; q.st = 2; q.t = 0; s.gt.forEach(function (o) { if (o !== q && o.st === 9) o.st = 3; }); aft(z, g, .10, function () { s.cmb = Math.min(3, z.n); m.pass(g, s, q, 1); s.bo = Math.min(95, s.bo + 46); ME.spark(g, V(q.x, 1.3, -1), g.F[0].fx, 1); }); },
+    no: function (z, g, s, i) { var q = s.gt[i < 0 ? 0 : i]; if (i >= 0) { q.k = 1; q.st = 3; g.e.sparks(V(z.x0 + s.px, .8, -1.8), 18, 6, '#ffb0ba', .13, { x: 0, y: .3, z: .9 }); g.anim('wb0', .42, function (t) { s.wb = Math.sin(t * Math.PI * 4) * .30 * (1 - t); }, function () { s.wb = 0; }); } aft(z, g, .2, function () { s.gt.forEach(function (o) { if (o.st === 9) o.st = 3; }); }); },
     clear: function (z, g, s) { s.gt.forEach(function (q) { if (q.st === 9) q.st = 3; }); z.tx = 1; } };
 
   /* ② ⚔️ 劍氣對決：手指劃過去，劈開不一樣的那一顆水晶 */
   KIT.blade = { ht: 1, nt: .85,
     set: function (z, g) { crysSet(z, g, .35); }, re: function (z, g) { z.o.forEach(function (o) { crysAt(z, g, o); }); }, up: function (z, g, s, dt) { crysUp(z, g, dt); },
-    hit: function (z, g, s, i) { var o = z.o[i]; s.cmb = Math.min(3, z.n); g.mode.hit1(g, s, { t: '' }); burst(g, o.p, o.c, 1.1); o.gone = 2; g.after(.25, function () { crysOff(z, g); }); },
-    no: function (z, g, s, i) { var o = z.o[i], f = g.F[0]; if (o) { o.sh = 1; g.mode.hit1(g, s, { t: '' }); g.after(.12, function () { ME.block(g, f.fo); }); } g.after(.45, function () { crysOff(z, g); }); },
+    hit: function (z, g, s, i) { var o = z.o[i]; s.cmb = Math.min(3, z.n); g.mode.hit1(g, s, { t: '' }); burst(g, o.p, o.c, 1.1); o.gone = 2; aft(z, g, .25, function () { crysOff(z, g); }); },
+    no: function (z, g, s, i) { var o = z.o[i], f = g.F[0]; if (o) { o.sh = 1; g.mode.hit1(g, s, { t: '' }); aft(z, g, .12, function () { ME.block(g, f.fo); }); } aft(z, g, .45, function () { crysOff(z, g); }); },
     clear: function (z, g) { crysOff(z, g); } };
 
   /* ③ 🏀 空中灌籃：手指往上推，球飛進圖片下面的籃框 */
@@ -88,25 +90,25 @@
     init: function (z, g) { var f = g.F[0]; z.d = f.h.z - 3.05; f.hp.forEach(function (h, i) { var p0 = h.p; h.p = function () { var q = z.P[i]; if (!q) return p0.call(h).add(V(0, 9, 0)); var v = g.e.wld(q.x, q.y, z.d, 0); v.y += Math.sin(g.t * 1.6 + i) * .015; return v; }; }); },
     pre: function (z, g, s) { var A = s.A = s.A || { st: 0 }, t = s.T; if (z.st === 1 && !z.fly) A.st = t && t.on ? 1 : 0; },
     up: function (z, g) { var f = g.F[0]; f.hp.forEach(function (h, i) { h.G.visible = !!z.P[i] && z.st > 0 && !f.act; if (z.ai === i && z.st === 1) h.k = Math.max(h.k, .8 + .3 * Math.sin(g.t * 8)); }); },
-    thr: function (z, g, s, i, d) { z.fly = 1; s.A.F = { q: { ln: i }, d: d }; s.A.st = 2; g.after(d + .1, function () { z.fly = 0; s.A.st = 0; }); },
-    hit: function (z, g, s, i) { this.thr(z, g, s, i, .36); g.after(.45, function () { s.cmb = Math.min(3, z.n); g.mode.hit1(g, s, { ln: i, t: '' }); }); },
-    no: function (z, g, s, i) { if (i < 0) return; this.thr(z, g, s, i, .36); g.after(.45, function () { g.mode.miss(g, s, { ln: i }); }); },
+    thr: function (z, g, s, i, d) { z.fly = 1; s.A.F = { q: { ln: i }, d: d }; s.A.st = 2; aft(z, g, d + .1, function () { z.fly = 0; s.A.st = 0; }); },
+    hit: function (z, g, s, i) { this.thr(z, g, s, i, .36); aft(z, g, .45, function () { s.cmb = Math.min(3, z.n); g.mode.hit1(g, s, { ln: i, t: '' }); }); },
+    no: function (z, g, s, i) { if (i < 0) return; this.thr(z, g, s, i, .36); aft(z, g, .45, function () { g.mode.miss(g, s, { ln: i }); }); },
     clear: function (z, g, s) { z.fly = 0; if (s.A) s.A.st = 0; } };
 
   /* ④ 🐉 神龍：龍跟著手指飛，飛進去 ＝ 吃掉那一張圖 */
   KIT.snake = { ht: 1.1, nt: .9, hd: .36,
     pre: function (z, g, s) { var t = s.T, f = g.F[0], m, p; if (!t || !t.on || !f.on || f.act) { z.ox = z.oy = 0; return; } m = g.e.scr(f.dr.mouth(), 0); z.ox = clamp((z.ox || 0) + (t.x - m.x) * .22, -g.W, g.W); z.oy = clamp((z.oy || 0) + (t.y - m.y) * .22, -g.H, g.H); },
     pick: function (z, g, s, i) { var d = g.F[0].dr, p = d.mouth(); d.mo = 1; g.anim('mo0', .3, function () { d.mo = 1; }); ME.spark(g, p, g.F[0].fx, .9); g.e.ring({ x: p.x, y: p.y, z: p.z }, .8, { c: g.F[0].fx, m: .3 }); },
-    hit: function (z, g, s) { s.cmb = 3; g.mode.hit1(g, s, { t: '' }); g.after(.3, function () { foeHit(g, 1.2); }); },
+    hit: function (z, g, s) { s.cmb = 3; g.mode.hit1(g, s, { t: '' }); aft(z, g, .3, function () { foeHit(g, 1.2); }); },
     no: function (z, g, s) { g.F[0].sk = 1; } };
 
   /* ⑤ 🏹 彈弓攻城：往後拉、放開，光箭射中那一面盾 */
   KIT.siege = { ht: 1.05, nt: .95, hd: .29,
     init: function (z, g) { var t = g.F[0].tw_, top0 = t.top; z.d = g.F[0].h.z - 4.2; t.top = function () { var q = z.tg; return q ? g.e.wld(q.x, q.y, z.d, 0) : top0.call(t); }; },
     pre: function (z, g, s) { var A = s.A = s.A || { st: 0 }; if (z.st === 1) { A.st = z.pl ? 1 : 0; A.r = z.pl || [0, 0]; } },
-    sh: function (z, g, s, i) { z.tg = z.P[i]; s.A.st = 2; g.after(.4, function () { s.A.st = 0; }); },
-    hit: function (z, g, s, i) { this.sh(z, g, s, i); g.after(.32, function () { s.cmb = Math.min(3, z.n); g.mode.hit1(g, s, { t: '' }); var p = g.e.wld(z.tg.x, z.tg.y, z.d, 0); burst(g, p, g.F[0].fx, 1.2); foeHit(g, 1); }); g.after(.9, function () { z.tg = null; }); },
-    no: function (z, g, s, i) { if (i < 0) return; this.sh(z, g, s, i); g.after(.32, function () { var p = g.e.wld(z.tg.x, z.tg.y, z.d, 0); g.e.sparks(p, 18, 5, '#ffb0ba', .12, { x: 0, y: .4, z: .9 }); }); g.after(.8, function () { z.tg = null; }); },
+    sh: function (z, g, s, i) { z.tg = z.P[i]; s.A.st = 2; aft(z, g, .4, function () { s.A.st = 0; }); },
+    hit: function (z, g, s, i) { this.sh(z, g, s, i); var T = z.tg; /* 記住是哪一面盾：慢的平板，下一題射得快，上一題的「收起來」會晚到 */ aft(z, g, .32, function () { s.cmb = Math.min(3, z.n); g.mode.hit1(g, s, { t: '' }); if (T) burst(g, g.e.wld(T.x, T.y, z.d, 0), g.F[0].fx, 1.2); foeHit(g, 1); }); aft(z, g, .9, function () { if (z.tg === T) z.tg = null; }); },
+    no: function (z, g, s, i) { if (i < 0) return; this.sh(z, g, s, i); var T = z.tg; aft(z, g, .32, function () { if (T) g.e.sparks(g.e.wld(T.x, T.y, z.d, 0), 18, 5, '#ffb0ba', .12, { x: 0, y: .4, z: .9 }); }); aft(z, g, .8, function () { if (z.tg === T) z.tg = null; }); },
     clear: function (z, g, s) { z.pl = null; if (s.A) s.A.st = 0; } };
 
   /* ⑥ 💎 水晶連字：手指照順序碰字母水晶，碰對一個 ➜ 一顆光飛出去 */
@@ -114,8 +116,8 @@
     init: function (z, g) { var f = g.F[0]; z.d = f.h.z + .25; f.ho.o.visible = false; f.ho.at = function (x, y) { return g.e.wld(x, y, z.d, 0); }; f.ho.pt = function (x, y) { return [clamp(x / g.W, 0, 1), clamp(y / g.H, 0, 1)]; }; },
     set: function (z, g) { crysSet(z, g, .25); }, re: function (z, g) { z.o.forEach(function (o) { crysAt(z, g, o); }); }, up: function (z, g, s, dt) { g.F[0].ho.o.visible = false; crysUp(z, g, dt); },
     pick: function (z, g, s, i) { var o = z.o[i], P = z.P[i]; if (!o) return; s.cmb = 1; g.mode.hit1(g, s, { t: '', x: P.x, yy: P.y }); ME.spark(g, o.p, o.c, .7); g.e.ring({ x: o.p.x, y: o.p.y, z: o.p.z }, .45, { c: o.c, m: .28 }); o.gone = 2; },
-    hit: function (z, g, s) { s.cmb = 3; z.o.forEach(function (o) { if (!o.gone) o.gone = 1; }); var i, n = Math.min(5, z.P.length); for (i = 0; i < n; i++) (function (i) { g.after(i * .08, function () { var P = z.P[i]; if (P) g.mode.hit1(g, s, { t: '', x: P.x, yy: P.y }); }); })(i); g.after(.5, function () { foeHit(g, 1.5); }); },
-    no: function (z, g, s, i) { if (z.o[i]) z.o[i].sh = 1; g.after(.45, function () { crysOff(z, g); }); },
+    hit: function (z, g, s) { s.cmb = 3; z.o.forEach(function (o) { if (!o.gone) o.gone = 1; }); var i, n = Math.min(5, z.P.length); for (i = 0; i < n; i++) (function (i) { aft(z, g, i * .08, function () { var P = z.P[i]; if (P) g.mode.hit1(g, s, { t: '', x: P.x, yy: P.y }); }); })(i); aft(z, g, .5, function () { foeHit(g, 1.5); }); },
+    no: function (z, g, s, i) { if (z.o[i]) z.o[i].sh = 1; aft(z, g, .45, function () { crysOff(z, g); }); },
     clear: function (z, g) { crysOff(z, g); } };
 
   /* ⑦ 🔆 神殿光束：手指轉金色的光輪，光對準水晶，放開 ＝ 發射 */
@@ -125,8 +127,8 @@
     pre: function (z, g, s) { var A = s.A = s.A || { a: 0 }; A.q = null; A.a = z.wa || 0; },
     up: function (z, g, s, dt) { var f = g.F[0], p = f.at(-.02, 1.36, .56), o = z.st === 1 && z.ai >= 0 ? z.o[z.ai] : null; f.cy.forEach(function (m) { m.visible = false; }); crysUp(z, g, dt); z.bA += ((o && z.hk ? 1 : 0) - z.bA) * Math.min(1, dt * 16); if (!z.zap) { if (o) z.b[0].set(p, o.m.position, .05, z.bA); else z.b[0].set(p, p, 0, 0); } },
     zip: function (z, g, i, ok) { var f = g.F[0], p = f.at(-.02, 1.36, .56), o = z.o[i], b0 = z.b[0], b1 = z.b[1], q = f.fo.at(0, 1.2, .1), N = V(); z.zap = 1; g.anim('zp', .42, function (t) { var w = t < .2 ? t / .2 : 1 - (t - .2) / .8; b0.set(p, o.p, .09 * w, w); if (ok) b1.set(o.p, q, .12 * w, w); }, function () { z.zap = 0; b0.set(N, N, 0, 0); b1.set(N, N, 0, 0); }); },
-    hit: function (z, g, s, i) { var o = z.o[i]; this.zip(z, g, i, 1); g.after(.10, function () { burst(g, o.p, o.c, 1.1); o.gone = 2; foeHit(g, 1.3); }); g.after(.35, function () { crysOff(z, g); }); },
-    no: function (z, g, s, i) { var o = z.o[i]; if (o) { this.zip(z, g, i, 0); o.sh = 1; g.e.sparks(o.p, 14, 4, '#ffb0ba', .11, { x: 0, y: .4, z: .9 }); } g.after(.5, function () { crysOff(z, g); }); },
+    hit: function (z, g, s, i) { var o = z.o[i]; this.zip(z, g, i, 1); aft(z, g, .10, function () { burst(g, o.p, o.c, 1.1); o.gone = 2; foeHit(g, 1.3); }); aft(z, g, .35, function () { crysOff(z, g); }); },
+    no: function (z, g, s, i) { var o = z.o[i]; if (o) { this.zip(z, g, i, 0); o.sh = 1; g.e.sparks(o.p, 14, 4, '#ffb0ba', .11, { x: 0, y: .4, z: .9 }); } aft(z, g, .5, function () { crysOff(z, g); }); },
     clear: function (z, g) { crysOff(z, g); } };
 
   /* ⑧ 🗝 寶藏密室：按住不放，光圈轉滿 ➜ 寶箱打開 */
@@ -137,8 +139,8 @@
     set: function (z, g) { z.d = g.F[0].h.z + .2; z.P.forEach(function (P, i) { var q = z.cs[i]; if (!q) { q = z.cs[i] = new W1.Chest(g, 1); g.e.S.add(q.G); } q.k0 = 0; q.op = 0; q.to = 0; q.out = 0; q.sh = 0; q.t = -i * .09; }); this.re(z, g); },
     re: function (z, g) { z.P.forEach(function (P, i) { var q = z.cs[i]; q.p = g.e.wld(P.x, P.y + P.h * .5, z.d, 0); var u = z.px(P.x, P.y, z.d); q.s = Math.min(P.h * u / 1.05, P.w * u / 1.5); }); },
     up: function (z, g, s, dt) { z.cs.forEach(function (q, i) { q.t += dt; var on = z.ai === i && z.st === 1, hk = on ? z.hk : 0, k; if (!q.p) return; if (q.out) q.k0 = Math.max(0, q.k0 - dt * 5); else q.k0 = clamp(q.t / .3, 0, 1); k = ez(q.k0); q.op += ((q.to || hk * .18) - q.op) * Math.min(1, dt * (q.to ? 13 : 9)); if (q.m) q.open(q.op); q.sh = Math.max(0, q.sh - dt * 2); var sh = (hk > .05 ? .012 + hk * .02 : 0) + q.sh * .05; q.G.visible = q.k0 > .01 && (z.st > 0 || q.out); q.G.position.set(q.p.x + Math.sin(g.t * 55 + i) * sh, q.p.y + (1 - k) * .7, q.p.z); q.G.rotation.y = (i - (z.P.length - 1) / 2) * -.22; q.G.scale.setScalar(Math.max(.001, q.s * (.3 + .7 * k) * (on ? 1.06 : 1))); if (hk > .1 && Math.random() < hk) g.e.p(q.p.x + rnd(-.3, .3), q.p.y + rnd(.3, .6) * q.s, q.p.z + .2, 0, rnd(.6, 1.6), 0, .5, .09, lin('#ffe27a').multiplyScalar(1.4), 3, 0, 1); }); },
-    hit: function (z, g, s, i) { var q = z.cs[i], p = V(q.p.x, q.p.y + .45 * q.s, q.p.z); q.to = 1; g.after(.12, function () { coins(g, p, 16); ME.spark(g, p, '#ffd75a', 1.3); g.e.ring({ x: p.x, y: p.y, z: p.z }, 1.1, { c: '#ffe27a', m: .4 }); g.mode.hit1(g, s, { t: '' }); }); z.cs.forEach(function (o, j) { if (j !== i) g.after(.3, function () { o.out = 1; }); }); g.after(1.15, function () { q.out = 1; }); },
-    no: function (z, g, s, i) { var q = z.cs[i]; if (q) { q.to = .32; q.sh = 1; g.e.smoke(V(q.p.x, q.p.y + .4 * q.s, q.p.z + .2), 5, 1.2, '#8a86a8', .5, .7); g.after(.35, function () { q.to = .001; }); } g.after(.6, function () { z.cs.forEach(function (o) { o.out = 1; }); }); },
+    hit: function (z, g, s, i) { var q = z.cs[i], p = V(q.p.x, q.p.y + .45 * q.s, q.p.z); q.to = 1; aft(z, g, .12, function () { coins(g, p, 16); ME.spark(g, p, '#ffd75a', 1.3); g.e.ring({ x: p.x, y: p.y, z: p.z }, 1.1, { c: '#ffe27a', m: .4 }); g.mode.hit1(g, s, { t: '' }); }); z.cs.forEach(function (o, j) { if (j !== i) aft(z, g, .3, function () { o.out = 1; }); }); aft(z, g, 1.15, function () { q.out = 1; }); },
+    no: function (z, g, s, i) { var q = z.cs[i]; if (q) { q.to = .32; q.sh = 1; g.e.smoke(V(q.p.x, q.p.y + .4 * q.s, q.p.z + .2), 5, 1.2, '#8a86a8', .5, .7); aft(z, g, .35, function () { q.to = .001; }); } aft(z, g, .6, function () { z.cs.forEach(function (o) { o.out = 1; }); }); },
     clear: function (z) { z.cs.forEach(function (o) { o.out = 1; }); } };
 
   function mk(id, from, o) { var b = A3.MODES[from], m = {}, k; if (A3.MODES[id] || !b) return; for (k in b) if (k !== 'qzW') m[k] = b[k]; for (k in o) m[k] = o[k]; m.id = id; A3.MODES[id] = m; }
