@@ -49,13 +49,21 @@ if(typeof VSLOCK==="undefined"){window.VSLOCK= (function () {
     BG = { drive: 'blade', blade: 'blade', hoop: 'hoop', snake: 'snake', siege: 'siege', gem: 'gem', light: 'light', vault: 'hoop' };
   var BAND4 = { light: [[0, .14, 1, .86], [0, .34, 1, .66]] };   /* 四年級：對話在最上面、光輪在正中間 */
   function band(g) { return function (W, H) { var B = (NB && NB.gr === 4 && BAND4[g]) || BAND[g], b = B[H > W * 1.02 && B[1] ? 1 : 0]; return { x: b[0] * W, y: b[1] * H, w: b[2] * W, h: b[3] * H }; }; }
-  function kill() { if (X.g3) { try { X.g3.stop(); } catch (e) { } } X.g3 = X.z = null; cancelAnimationFrame(X.raf); }
+  /* 平板跑得順不順（一關一筆）➜ 15 秒問卷一起送（fbq/q.js 的 p）：平均一秒畫幾張、最慢一張幾毫秒、算一張幾毫秒；中間的數字 9999 ＝ 跑不動，換成圖片背景。只記速度，不記是誰 */
+  function perf(s, no) { if (!no && (!s || s.n < 40)) return; s = s && s.n ? s : { n: 0, sum: 1, worst: 0 }; try { var p = JSON.parse(sessionStorage.a3pf || '[]'); p.push([Math.round(s.n / (s.sum || 1)), no ? 9999 : Math.round(s.worst * 1000), Math.round((s.cpu || 0) / (s.f || 1))]); sessionStorage.a3pf = JSON.stringify(p.slice(-12)); } catch (e) { } }
+  /* 🔒 3D 開著的時候，網頁自己重新整理（舊平板記憶體不夠；第 5、6 代只有 2 GB）➜ 第 1 次：畫質降一級；第 2 次：今天改用圖片背景（題目、手勢一樣）。學生自己重新整理、離開、切到別的 App ＝ 先收掉記號，不算（2027-01-02；跟左右對戰 _a3.js mark() 同一個道理）*/
+  function run3(on) { try { if (on) localStorage.setItem('x25run', String(Date.now())); else localStorage.removeItem('x25run'); } catch (e) { } }
+  (function () { try { var d = new Date(), y = d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(), t = +localStorage.getItem('x25run') || 0, B = JSON.parse(localStorage.getItem('x25bad') || 'null'); if (!B || B.d !== y) B = { d: y, n: 0 }; run3(0);
+    if (t && Date.now() - t < 36e5) { B.n++; localStorage.setItem('x25bad', JSON.stringify(B)); localStorage.a3q = Math.max(1, +(localStorage.a3q || (Math.min(screen.width, screen.height) <= 768 ? 2 : 3)) - 1); } if (B.n >= 2) X.flat = 1; } catch (e) { } })();
+  addEventListener('pagehide', function () { run3(0); }); DC.addEventListener('visibilitychange', function () { run3(!DC.hidden && X.g3 ? 1 : 0); });
+  function kill(no) { run3(0); if (X.g3 || no) { perf(X.g3 && X.g3.stat, no); } if (X.g3) { try { X.g3.stop(); } catch (e) { } } X.g3 = X.z = null; cancelAnimationFrame(X.raf); }
   function js(u, cb) { var s = DC.createElement('script'); s.src = u; s.onload = function () { cb(1); }; s.onerror = function () { cb(0); }; DC.head.appendChild(s); }
-  function slow() { var s = X.g3 && X.g3.stat; return !!(s && s.n > 40 && s.sum / s.n > .09 && !window.__X25NOFLAT); }
+  /* 平板跑不動 3D（一秒不到 11 張，看滿 4 秒；最慢的那一張不算：剛打開、離開再回來都會停一下）➜ 下一題就換成圖片背景（2027-01-02；以前要等到下一關） */
+  function slow() { var s = X.g3 && X.g3.stat, t = s ? s.sum - s.worst : 0; return !!(s && s.n > 12 && t > 4 && t / (s.n - 1) > .09 && !window.__X25NOFLAT); }
   function scene(g, cb) {
-    if (slow()) X.flat = 1; kill(); X.g = g; var d = 0, tm = 0, k = ++X.n, host = X.host, end = function (z) { if (d || k !== X.n) return; d = 1; clearTimeout(tm); X.z = z; DC.body.classList.toggle('x5flat', !!z.flat); loop(); cb(); }, fl = function () { X.flat = 1; kill(); host.innerHTML = ''; end(new Flat(g)); };
+    var sl = slow() && !X.flat; if (sl) X.flat = 1; kill(sl); X.g = g; var d = 0, tm = 0, k = ++X.n, host = X.host, end = function (z) { if (d || k !== X.n) return; d = 1; clearTimeout(tm); X.z = z; DC.body.classList.toggle('x5flat', !!z.flat); loop(); cb(); }, fl = function () { X.flat = 1; kill(1); host.innerHTML = ''; end(new Flat(g)); };
     host.innerHTML = ''; host.style.backgroundImage = 'linear-gradient(rgba(8,10,40,.66),rgba(8,10,40,.42)),url(../vs/a3/o/act/bg_' + BG[g] + '.jpg)';   /* 3D 還沒載入完 ➜ 先放暗一點的場地，不會閃一下整片橘色（2027-01-02）*/
-    if (X.flat || window.__X25FLAT) { end(new Flat(g)); return; } tm = setTimeout(fl, window.__X25WAIT || 26000);
+    if (X.flat || window.__X25FLAT) { end(new Flat(g)); return; } run3(1); tm = setTimeout(fl, window.__X25WAIT || 26000);
     need(function (ok) { if (d || k !== X.n) return; if (!ok) { fl(); return; } try { X.g3 = A3.Quiz({ host: host, g: g, who: X.who || 'b24', dpr: X.dpr, band: band(g), ready: function (z) { if (k === X.n) end(z); } }); if (!X.g3) fl(); } catch (e) { fl(); } }); }
   function need(cb) { if (window.A3 && A3.Quiz) { cb(1); return; } var go = function () { if (typeof VSA3 === 'undefined') { cb(0); return; } VSA3.load(function (ok) { if (!ok) { cb(0); return; } if (window.A3 && A3.Quiz) { cb(1); return; } js('../vs/a3/quiz.js', cb); }); }; if (typeof VSA3 !== 'undefined') go(); else js('../vs/a3one.js', go); }
   /* 沒有 3D 的時候：同樣的開關，用圖片和 CSS 畫 */
@@ -71,7 +79,7 @@ if(typeof VSLOCK==="undefined"){window.VSLOCK= (function () {
   /* ══ 一題 ══ */
   function tell(h, c) { var t = X.tip; if (!t) return; t.innerHTML = h || ''; t.className = 'x5t' + (h ? ' on' : '') + (c ? ' ' + c : ''); }
   function ear(K, q) { return !!(K.ear || (K === KE && q && q.w)); }   /* 這一題要先聽嗎 */
-  function start(K, q, st) { X.K = K; X.q = q; X.pi = -1; X.op = ear(K, q) ? 0 : 1; X.lk = 0; X.dn = null; X.tap = [0, 0, 0, 0, 0, 0, 0, 0, 0]; X.el = []; X.idle = 0; st.innerHTML = '';
+  function start(K, q, st) { if (!X.flat && slow()) scene(X.g, function () { }); X.K = K; X.q = q; X.pi = -1; X.op = ear(K, q) ? 0 : 1; X.lk = 0; X.dn = null; X.tap = [0, 0, 0, 0, 0, 0, 0, 0, 0]; X.el = []; X.idle = 0; st.innerHTML = '';
     var S = X.S = el('div', 'x5 x5-' + K.g, '<svg class="x5l"></svg>', st); X.ln = S.firstChild; X.card = el('div', 'x5c', '', S); K.open(q, S); X.tip = el('div', 'x5t', '', S); X.hd = el('div', 'x5hd', '<i></i>' + HAND, S); S.classList.toggle('lock', !X.op); lay(); wire(st); if (X.z) { X.z.sleep(0); X.z.on = function (i) { pick(i); }; } }
   /* 現場任務剩下的時間（_xlive_rt.js 的 #xlvT）放進最上面那一排，不蓋住題號；離開遊戲放回去 */
   function tmr() { var t = DC.getElementById('xlvT'), h = $('#game .hud'); if (!t || !h) return; if (X.on) { if (t.parentNode !== h) h.insertBefore(t, $('#cmb')); } else if (t.parentNode === h) DC.body.appendChild(t); }
