@@ -18,9 +18,12 @@ fs.writeFileSync(path.join(__dirname, 'Code.gs'),
   ' * 部署步驟：score/deploy.html（大字版）。密碼放在「專案設定 ➜ 指令碼屬性」的 TEACHER_PW，不要寫在這裡。 */\n\n' +
   CALC + '\n' + fs.readFileSync(path.join(__dirname, '_server.js'), 'utf8'));
 
+/* 2027-01-02 老師看板新版（總清單 2-16、2-17）＝ 預覽：網址有 ?new=1 才下載 teacher/board.css、board.js（改了那兩個檔要重跑這一支，版號 ?v= 才會換）；沒有 ?new=1 ＝ 現在的看板，完全一樣 */
+function ZKLD() { const h = require('crypto').createHash('md5'); ['board.css', 'board.js'].forEach(f => h.update(fs.readFileSync(path.join(ROOT, 'teacher', f)))); const v = h.digest('hex').slice(0, 8);
+  return '<script>if(/[?&]new=1/.test(location.search))(function(d,l,s){d.documentElement.classList.add("zkw");l=d.createElement("link");l.rel="stylesheet";l.href="board.css?v=' + v + '";d.head.appendChild(l);s=d.createElement("script");s.src="board.js?v=' + v + '";s.onerror=function(){d.documentElement.classList.remove("zkw")};d.body.appendChild(s)})(document)</scr' + 'ipt>'; }
 const BANK = require('./_bank.js');
 fs.mkdirSync(path.join(ROOT, 'teacher'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'teacher', 'index.html'), require('./_teacher.js')(CALC, XL, BANK).replace(/<\/body>\s*<\/html>\s*$/, () => '<script>/* 第一百四十五次：全班 成績表 的 排序 按鈕 */' + require('./_sortbar.js').js + '</scr' + 'ipt></body></html>'));
+fs.writeFileSync(path.join(ROOT, 'teacher', 'index.html'), require('./_teacher.js')(CALC, XL, BANK).replace(/<\/body>\s*<\/html>\s*$/, () => '<script>/* 第一百四十五次：全班 成績表 的 排序 按鈕 */' + require('./_sortbar.js').js + '</scr' + 'ipt>' + ZKLD() + '</body></html>'));
 /* 部署步驟的大字秒懂網頁（使用者 2026-10-07：說明看不懂、視力不佳） */
 fs.writeFileSync(path.join(__dirname, 'deploy.html'), require('./_deploy_page.js')(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8')));
 fs.writeFileSync(path.join(__dirname, 'update.html'), require('./_deploy_page.js')(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), 'update'));   /* 2026-10-09 程式更新＋貼名單 */
