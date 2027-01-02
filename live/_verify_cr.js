@@ -27,6 +27,8 @@ async function ctxOf(br, vp, G) { const ctx = await br.newContext({ viewport: { 
 async function stuPage(ctx, url, id) { id = id || '30401'; const p = await ctx.newPage(); p.on('pageerror', e => E.push('平板 JS：' + e.message));
   await p.addInitScript(id => { localStorage.setItem('score_last', '"' + id + '"'); localStorage.setItem('score_id_g' + id.charAt(0), '"' + id + '"'); localStorage.setItem('score_act', String(Date.now())); sessionStorage.setItem('sc_ok', id); try { sessionStorage.setItem('lv_intro', id); } catch (e) { } }, id);
   await p.goto(url); return p; }
+/* 2027-01-01 起：上一場開鎖以後，平板先回等待頁，再自己跳到新的任務（約 6 秒）➜ 等到平板真的進到「這一場」 */
+async function arr(p, page, room, tag) { const t = (dget('rooms/' + room + '/cr') || {}).t, t0 = Date.now(); n++; while (Date.now() - t0 < 15000) { const o = p.url().indexOf('/' + page + '/index.html') > 0 ? await p.evaluate(() => XEND.st()).catch(() => null) : null; if (o && !o.lock && o.t === t) return; await new Promise(z => setTimeout(z, 200)); } E.push(tag + ' 老師再開一場，平板 15 秒還沒有進到新的任務 ' + p.url()); }
 const ans = p => p.evaluate(() => { const q = R.q, id = G.id; if (id === 'q1') { [].find.call(document.querySelectorAll('.hole'), h => h.dataset.v === q.o[0]).click(); return 1; }
   if (id === 'q10') { const c = [].find.call(document.querySelectorAll('[data-v],[data-c],.crate'), x => (x.dataset.v || x.dataset.c || x.textContent).indexOf(q.code) >= 0); if (c) { c.click(); return 1; } } return 0; });
 (async () => { const srv = await serve(), br = await chromium.launch();
@@ -37,7 +39,7 @@ const ans = p => p.evaluate(() => { const q = R.q, id = G.id; if (id === 'q1') {
     /* 2026-10-27 第三十一次：四年級 的 班 ＝〔📝 四年級 複習〕一套 12 種（陷阱 偵測器 放回 最後；沒有「四年級 複習 0」）*/
     await h.click('[data-sc="402"]'); await h.waitForTimeout(200); await h.click('[data-crgo]'); await h.waitForTimeout(200);
     n++; const s4 = await h.evaluate(() => ({ scr: H.scr, h1: document.querySelector('#hcr h1').textContent, sets: [].map.call(document.querySelectorAll('[data-crs]'), b => b.textContent), gs: [].map.call(document.querySelectorAll('[data-crg]'), b => b.textContent) }));
-    if (s4.scr !== 'hcr' || !/四年級 期中複習/.test(s4.h1) || s4.sets.join('|') !== '📝 四年級 複習|🏁 期末 25 題 闖關|🏁 期末〔新版〕① 1～3|🏁 期末〔新版〕② 1～5|🏁 期末〔新版〕③ 1～6|🏁 期末〔新版〕④ 1～8|🏁 期末〔新版〕⑤ 6～8|🔁 上一節的錯題 10 題（期末〔新版〕）|✍️ 期末句型 25 題 闖關|📗 第三、四課 25 題 闖關|🧱 第三課〔基本〕6 個 主題|📝 25 題 挑戰|📝 50 題 挑戰|📝 新 25 題 挑戰|📝 新 50 題 挑戰|🎤 字母的聲音（錄音）|📝 成長測驗 25 題 挑戰|🏁 CVC 單字 25 題 闖關|🎰 拼音拉霸機 25 題闖關|🎮 拼字遊戲：從 CVC 到課本單字|🗺️ 拼音 地圖 遊戲|🔠 A～Z 依序 背寫|⚔️ 左右 對戰|🧩 句子 的 秘密|✏️ 拼字 比賽' ||   /* 第一百一十九次：補 上 第一百零三、一百一十、一百一十七次 加 的 */ s4.gs.length !== 12 || !/陷阱/.test(s4.gs[11]) || !/字首音/.test(s4.gs[0])) E.push(tag + ' 四年級 複習 設定 畫面 ' + JSON.stringify(s4).slice(0, 300));
+    if (s4.scr !== 'hcr' || !/四年級 期中複習/.test(s4.h1) || s4.sets.join('|') !== '📝 四年級 複習|🏁 期末 25 題 闖關|🎮 3D 闖關 25 題|🏁 期末〔新版〕① 1～3|🏁 期末〔新版〕② 1～5|🏁 期末〔新版〕③ 1～6|🏁 期末〔新版〕④ 1～8|🏁 期末〔新版〕⑤ 6～8|🔁 上一節的錯題 10 題（期末〔新版〕）|✍️ 期末句型 25 題 闖關|📗 第三、四課 25 題 闖關|🧱 第三課〔基本〕6 個 主題|📝 25 題 挑戰|📝 50 題 挑戰|📝 新 25 題 挑戰|📝 新 50 題 挑戰|🎤 字母的聲音（錄音）|📝 成長測驗 25 題 挑戰|🏁 CVC 單字 25 題 闖關|🎰 拼音拉霸機 25 題闖關|🎮 拼字遊戲：從 CVC 到課本單字|🗺️ 拼音 地圖 遊戲|🔠 A～Z 依序 背寫|⚔️ 左右 對戰|🧩 句子 的 秘密|✏️ 拼字 比賽' ||   /* 第一百一十九次：補 上 第一百零三、一百一十、一百一十七次 加 的 */ s4.gs.length !== 12 || !/陷阱/.test(s4.gs[11]) || !/字首音/.test(s4.gs[0])) E.push(tag + ' 四年級 複習 設定 畫面 ' + JSON.stringify(s4).slice(0, 300));
     n++; if (!s4.gs.every(t => /☑/.test(t))) E.push(tag + ' 四年級 複習 12 種 沒有 預設 全選 ' + JSON.stringify(s4.gs));
     await h.click('#crback'); await h.waitForTimeout(150);
     await h.click('[data-sc="304"]'); await h.waitForTimeout(200); await h.click('[data-crgo]'); await h.waitForTimeout(200);
@@ -66,7 +68,7 @@ const ans = p => p.evaluate(() => { const q = R.q, id = G.id; if (id === 'q1') {
     if (!/結束/.test(e1.t) || !sent.length && !e1.q.some(r => r.set === 'g3gm_c1-q1')) E.push(tag + ' 結束 以後 沒有 送 成績 g3gm_c1-q1 ' + e1.t.slice(0, 40) + ' ' + POSTS.length);
     n++; const res = await h.evaluate(() => document.getElementById('hcrr').textContent); if (!/結束 了/.test(res) || !/打地鼠/.test(res)) E.push(tag + ' 大螢幕 結束 沒有 每一種 遊戲 的 結果 ' + res.slice(0, 100));
     /* 〔🙋 學生 自己 答〕三年級 複習：只 有 空投 */
-    await h.click('#crhome'); await h.click('[data-crgo]'); await h.click('[data-crs="g3m"]'); await h.click('[data-cra="0"]'); await h.click('[data-crg="q10"]'); await h.click('[data-crm="self"]'); await h.click('#crstart'); await h.waitForTimeout(2600);
+    await h.click('#crhome'); await h.click('[data-crgo]'); await h.click('[data-crs="g3m"]'); await h.click('[data-cra="0"]'); await h.click('[data-crg="q10"]'); await h.click('[data-crm="self"]'); await h.click('#crstart'); await arr(s, 'g3mid', '0304', tag); await h.waitForTimeout(2600);
     n++; const lb = await s.evaluate(() => ({ cards: [].filter.call(document.querySelectorAll('#grid .gc'), b => b.style.display !== 'none').map(b => b.textContent.slice(0, 12)), x: document.getElementById('xrow').innerHTML, lob: !document.getElementById('lobby').hidden }));
     if (!lb.lob || lb.cards.length !== 1 || !/空投/.test(lb.cards[0]) || lb.x) E.push(tag + ' 自己 答 的 大廳 不是 只有 老師 選 的 遊戲 ' + JSON.stringify(lb));
     await s.evaluate(() => start(GM.findIndex(g => g.id === 'q10'))); await s.waitForTimeout(1500); await ans(s); await s.waitForTimeout(1800);
@@ -147,7 +149,7 @@ const ans = p => p.evaluate(() => { const q = R.q, id = G.id; if (id === 'q1') {
     const r4 = [].concat(...sent4.map(x => x.recs || [x.r])).concat(e4.q).filter(r => r && r.set === 'g4gm_mt-m12').pop();
     if (!/結束/.test(e4.t) || !r4 || r4.qs.length !== 2 || r4.qs[0][0] !== 1 || r4.qs[1][0] !== 0 || !/^📝 四年級 複習｜🪤/.test(r4.name)) E.push(tag + ' 四年級 結束 沒有 送 成績 g4gm_mt-m12（2 題：對、沒答 ＝ 錯）' + JSON.stringify(r4 || null).slice(0, 160));
     /* 〔🙋 學生 自己 答〕📝 四年級 複習：只 有 數字 神射手 */
-    await h.click('#crhome'); await h.click('[data-crgo]'); await h.click('[data-crs="mt"]'); await h.click('[data-cra="0"]'); await h.click('[data-crg="m5"]'); await h.click('[data-crm="self"]'); await h.click('#crstart'); await h.waitForTimeout(2600);
+    await h.click('#crhome'); await h.click('[data-crgo]'); await h.click('[data-crs="mt"]'); await h.click('[data-cra="0"]'); await h.click('[data-crg="m5"]'); await h.click('[data-crm="self"]'); await h.click('#crstart'); await arr(s4p, 'midterm', '0402', tag); await h.waitForTimeout(2600);
     n++; const lb4 = await s4p.evaluate(() => ({ cards: [].map.call(document.querySelectorAll('[data-g]'), b => b.getAttribute('data-g')), x: !!document.querySelector('.xrow'), h1: document.querySelector('.top h1').textContent, home: getComputedStyle(document.querySelector('.top .home')).display }));
     if (lb4.cards.join() !== 'm5' || lb4.x || !/四年級 複習/.test(lb4.h1) || lb4.home !== 'none') E.push(tag + ' 四年級 自己 答 的 大廳 不是 只有 老師 選 的 遊戲 ' + JSON.stringify(lb4));
     await s4p.click('[data-g="m5"]'); await s4p.waitForTimeout(2500); await s4p.click('#stage [data-o="0"]'); await s4p.waitForTimeout(800);

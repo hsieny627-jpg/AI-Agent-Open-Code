@@ -26,9 +26,11 @@ const inV = (b, vw, vh) => b && b.w > 0 && b.l >= -1 && b.t >= -1 && b.r <= vw +
     await h.goto(HTTP + '/live/host.html'); await h.waitForTimeout(400); await h.fill('#pw', PW); await h.click('#pwgo'); await h.waitForTimeout(500);
     await h.click('[data-sc="304"]'); await h.waitForTimeout(200); await h.click('[data-crgo]'); await h.waitForTimeout(200); await h.click('[data-crs="x25"]'); await h.waitForTimeout(150);
     /* 3-(1) 快下課 1／2／3 分鐘 */
-    const s1 = await h.evaluate(() => ({ qk: [...document.querySelectorAll('.crmin.qk')].map(b => +b.getAttribute('data-crmin')), tr: (() => { const b = document.getElementById('crback2'); if (!b) return null; const r = b.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, fs: parseFloat(getComputedStyle(b).fontSize) }; })() }));
+    const s1 = await h.evaluate(() => ({ qk: [...document.querySelectorAll('.crmin.qk')].map(b => +b.getAttribute('data-crmin')), tr: (() => { const b = document.getElementById('crback2'); if (!b) return null; const r = b.getBoundingClientRect(), k = document.getElementById('lkb'), q = k && k.offsetWidth ? k.getBoundingClientRect() : null; return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, fs: parseFloat(getComputedStyle(b).fontSize), lk: q ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null }; })() }));
     ok(s1.qk.join() === '1,2,3,5,8,10', tag + ' 快下課 不是 1 2 3 5 8 10 分鐘 ' + s1.qk);
-    ok(inV(s1.tr, vp[0], vp[1]) && s1.tr.t < 80 && s1.tr.r > vp[0] - 40 && s1.tr.fs >= 20, tag + ' 右上角 沒有〔⬅ 回 設定〕' + JSON.stringify(s1.tr));
+    /* 2027-01-01 起右上角是〔🔒 上鎖〕，〔⬅ 回 設定〕在它的左邊（或正下方），兩顆不可以疊在一起 */
+    const byLk = (b, k) => !k ? b.r > vp[0] - 40 && b.t < 90 : (b.r <= k.l + 1 || b.t >= k.b - 1) && b.r > k.l - 60 && b.t < k.b + 40;
+    ok(s1.tr && s1.tr.lk, tag + ' 右上角 沒有〔🔒 上鎖〕'); ok(inV(s1.tr, vp[0], vp[1]) && byLk(s1.tr, s1.tr.lk) && s1.tr.fs >= 20, tag + ' 右上角 沒有〔⬅ 回 設定〕' + JSON.stringify(s1.tr));
     await h.click('[data-crmin="1"]'); await h.waitForTimeout(100);
     ok(await h.evaluate(() => crMin() === 1 && document.querySelector('[data-crmin="1"]').classList.contains('on')), tag + ' 按〔1 分鐘 作答〕沒有 選 起來');
     /* 右上角 回 設定 ＝ 回到 現場任務 設定 */
@@ -37,10 +39,10 @@ const inV = (b, vw, vh) => b && b.w > 0 && b.l >= -1 && b.t >= -1 && b.r <= vw +
     const cr = dget('rooms/0304/cr'); ok(cr && cr.on === 1 && cr.d === 120000 && cr.qk === 1, tag + ' 2 分鐘 快速 模式 寫 的 Firebase 不對 ' + JSON.stringify(cr || {}).slice(0, 120));
     /* 3-(3) 開始 以後 右上角＋右下角〔⬅ 回 上一頁〕；只 剩 1、2 分鐘 */
     const s2 = await h.evaluate(() => { const R = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width }; };
-      const pv = [...document.querySelectorAll('#hcrr .crprev')].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed').map(R), q = document.getElementById('hqrc');
-      return { pv, qr: q && !q.hidden ? R(q) : null, left: [...document.querySelectorAll('[data-crleft]')].map(b => +b.getAttribute('data-crleft')), th: (document.querySelector('.crlbth') || {}).textContent || '', scr: H.scr }; });
+      const pv = [...document.querySelectorAll('#hcrr .crprev')].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed').map(R), q = document.getElementById('hqrc'), k = document.getElementById('lkb');
+      return { lk: k && k.offsetWidth ? R(k) : null, pv, qr: q && !q.hidden ? R(q) : null, left: [...document.querySelectorAll('[data-crleft]')].map(b => +b.getAttribute('data-crleft')), th: (document.querySelector('.crlbth') || {}).textContent || '', scr: H.scr }; });
     ok(s2.scr === 'hcrr' && s2.pv.length === 2 && s2.pv.every(b => inV(b, vp[0], vp[1])), tag + ' 開始 以後 沒有 兩顆〔⬅ 回 上一頁〕' + JSON.stringify(s2.pv));
-    if (s2.pv.length === 2) { const [a, b] = s2.pv.sort((x, y) => x.t - y.t); ok(a.t < 90 && a.r > vp[0] - 40, tag + '〔回 上一頁〕不在 右上角 ' + JSON.stringify(a)); ok(b.b > vp[1] - 40 && b.r > vp[0] * .5, tag + '〔回 上一頁〕不在 右下角 ' + JSON.stringify(b));
+    if (s2.pv.length === 2) { const [a, b] = s2.pv.sort((x, y) => x.t - y.t); ok(byLk(a, s2.lk), tag + '〔回 上一頁〕不在 右上角 ' + JSON.stringify(a)); ok(b.b > vp[1] - 40 && b.r > vp[0] * .5, tag + '〔回 上一頁〕不在 右下角 ' + JSON.stringify(b));
       ok(!s2.qr || b.r <= s2.qr.l + 1 || b.b <= s2.qr.t + 1, tag + '〔回 上一頁〕蓋住 QR ' + JSON.stringify([b, s2.qr])); }
     ok(s2.left.join() === '1,2,3,5,8,10', tag + ' ⏱ 只 剩 不是 1 2 3 5 8 10 分鐘 ' + s2.left);
     ok(!s2.th, tag + ' 排行榜 還有 主題 名稱 ' + s2.th);
