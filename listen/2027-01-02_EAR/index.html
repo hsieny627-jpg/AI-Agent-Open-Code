@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- listen/2027-01-02_EAR/index.html — 請老師用耳朵聽：口說的 11 句新錄音（總清單 1-7）＋四年級複習很吵的時候容易聽錯的 4 個字（2-1）。
+     一個畫面只聽一個；選了什麼只留在這一頁，不寫雲端。錄音 ＝ vs/sayau/、midterm/audio/m1、m2（檔名對照 vs/sayau/list.json、midterm/_aspa.json）。量測 node listen/2027-01-02_EAR/_verify.js -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>👂 請您聽：哪一個不清楚？</title>
+<style>
+@font-face{font-family:Andika;src:url(../../words/fonts/andika-700.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{color:#fff;background:#060A1E;font-family:Andika,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700;overflow:hidden;touch-action:manipulation}
+#w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.6vh 3vw 3vh;text-align:center}
+#tp{display:flex;align-items:center;justify-content:center;width:100%}#tp h1{font-size:clamp(22px,4.6vh,40px);line-height:1.3}#tp b{margin-left:.9em;font-size:clamp(19px,3.8vh,32px);color:#FFD54F;white-space:nowrap}
+#pg{width:min(920px,66%);height:8px;border-radius:4px;background:#1D2752;overflow:hidden;margin-top:1.2vh}#pg i{display:block;height:100%;width:0;background:#FFD54F;border-radius:4px;transition:width .25s}
+#md{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:0}
+#en{font-size:clamp(40px,12vh,104px);line-height:1.16;white-space:nowrap}#zh{font-size:clamp(20px,4.8vh,40px);color:#B9C6FF;line-height:1.35;margin-top:.5vh}#zh em{font-style:normal;color:#FFE13A}
+#pl{margin-top:2.4vh;display:flex;align-items:center;justify-content:center}
+#pl button{border:0;color:#04102E;background:#4FD8FF;border-radius:999px;font:inherit;font-size:clamp(22px,4.9vh,42px);height:clamp(68px,15.5vh,130px);padding:0 1.5em;margin:0 10px;box-shadow:0 0 0 4px rgba(79,216,255,.28);cursor:pointer;white-space:nowrap}
+#pl button.s{background:#fff;font-size:clamp(20px,4vh,34px);padding:0 1.1em;box-shadow:0 0 0 4px rgba(255,255,255,.22)}#pl button.on{background:#FFD54F;box-shadow:0 0 0 7px rgba(255,213,79,.45)}
+#bt{display:flex;width:min(920px,96%)}#bt button{flex:1;border:0;border-radius:20px;font:inherit;font-size:clamp(23px,5vh,42px);height:clamp(66px,14.5vh,118px);margin:0 10px;cursor:pointer;color:#06220F;background:#5DE08A}#bt button.n{background:#FF9F5A;color:#331300}
+#bk{position:fixed;left:14px;top:12px;height:48px;padding:0 18px;border-radius:24px;border:2px solid #4E5DA8;background:#0E1540;color:#fff;font:inherit;font-size:20px;cursor:pointer}
+.end #pl,.end #zh em{display:none}.end #en{white-space:normal;font-size:clamp(30px,7.6vh,64px)}
+@media (orientation:landscape) and (max-height:640px){#tp h1{font-size:28px}#tp b{font-size:26px}#en{font-size:min(80px,17.2vh);line-height:1.22}#zh{font-size:32px;margin-top:5px}#pl{margin-top:10px}#pl button{height:94px;font-size:38px}#pl button.s{font-size:32px}#bt button{height:78px;font-size:38px}.end #en{font-size:46px}}
+@media (orientation:portrait){#tp{flex-direction:column}#tp b{margin-left:0}#en{font-size:clamp(25px,7.2vw,70px)}.end #en{font-size:clamp(28px,5.6vw,54px)}#bk{display:none}#pg{width:92%}}
+</style></head><body><div id="w">
+<div style="width:100%;display:flex;flex-direction:column;align-items:center"><div id="tp"><h1>👂 聽一聽，清楚嗎？</h1><b id="no"></b></div><div id="pg"><i></i></div></div>
+<div id="md"><div id="en"></div><div id="zh"></div><div id="pl"><button type="button" id="p1">▶ 聽</button><button type="button" id="p2" class="s">🐢 慢</button></div></div>
+<div id="bt"><button type="button" id="ok">✔ 清楚</button><button type="button" id="no2" class="n">✖ 不清楚</button></div>
+</div><button type="button" id="bk">⬅ 上一個</button>
+<script>
+(function () {
+  var S = '../../vs/sayau/', M = '../../midterm/audio/';
+  /* [英文, 中文, 錄音, 慢的錄音, 要聽哪一個聲音] */
+  var L = [["I’m short.", '我 很矮。', S + '456032cdab66.mp3'], ["I’m angry.", '我 很生氣。', S + 'b4f4ee6b6a6c.mp3'], ["You’re tired.", '你 很累。', S + '45c9954f955e.mp3'],
+    ["No, I’m not. I’m short.", '不， 我 不是。 我 很矮。', S + '16fd60805f27.mp3'], ["No, I’m not. I’m thin.", '不， 我 不是。 我 很瘦。', S + '38168e091e0e.mp3'], ["No, I’m not. I’m tired.", '不， 我 不是。 我 很累。', S + 'cb3049f6594b.mp3'], ["No, I’m not. I’m angry.", '不， 我 不是。 我 很生氣。', S + '91ed51688910.mp3'],
+    ['Where is your brother?', '你的 哥哥 在 哪裡？', S + '63ac609e5a9c.mp3'], ['Where is your sister?', '你的 姊姊 在 哪裡？', S + 'd9bb9995c3db.mp3'], ['Where is your grandma?', '你的 奶奶 在 哪裡？', S + 'a8344e7b0a7f.mp3'], ['Where is your grandpa?', '你的 爺爺 在 哪裡？', S + '97daeaba4151.mp3'],
+    ['tip', '聽第一個聲音：', M + 'm1/53684fd8fe26.mp3', M + 'm2/a4c0876aef97.mp3', 't'], ['fest', '聽第一個聲音：', M + 'm1/e7624956df3c.mp3', M + 'm2/6c5c4ee62de9.mp3', 'f'], ['vet', '聽第一個聲音：', M + 'm1/c438748c1314.mp3', M + 'm2/8a8cc0a72d90.mp3', 'v'], ['vest', '聽第一個聲音：', M + 'm1/bc762d4e6d5d.mp3', M + 'm2/68f5464e65e8.mp3', 'v']];
+  var i = 0, R = [], A = null, $ = function (x) { return document.getElementById(x); };
+  function stop() { if (A) { A.onended = null; A.pause(); A = null; } $('p1').className = ''; $('p2').className = 's'; }
+  function play(u, b) { stop(); var a = A = new Audio(u); b.className += ' on'; a.onended = function () { if (A === a) stop(); }; var p = a.play(); if (p && p.catch) p.catch(function () { if (A === a) stop(); }); }
+  function draw(go) { var q = L[i]; stop(); document.body.className = q ? '' : 'end'; $('bk').style.visibility = i ? 'visible' : 'hidden'; document.querySelector('#pg i').style.width = (i / L.length * 100) + '%';
+    if (q) { $('no').textContent = '第 ' + (i + 1) + ' 個，一共 ' + L.length + ' 個'; $('en').textContent = q[0]; $('zh').textContent = q[1]; if (q[4]) { var e = document.createElement('em'); e.textContent = q[4]; $('zh').appendChild(e); } $('p2').style.display = q[3] ? '' : 'none'; $('ok').textContent = '✔ 清楚'; $('no2').textContent = '✖ 不清楚'; $('no2').style.display = ''; if (go) play(q[2], $('p1')); return; }
+    var b = []; for (var k = 0; k < L.length; k++) if (R[k] === 0) b.push(k + 1); $('no').textContent = '聽完了'; $('en').textContent = b.length ? '請跟 AI 說：第 ' + b.join('、') + ' 個不清楚' : '全部都清楚，謝謝您！'; $('zh').textContent = b.length ? 'AI 會把這幾個重新錄' : ''; $('ok').textContent = '🔁 從頭再聽'; $('no2').style.display = 'none'; }
+  $('p1').onclick = function () { play(L[i][2], this); }; $('p2').onclick = function () { play(L[i][3], this); };
+  $('ok').onclick = function () { if (!L[i]) { i = 0; R = []; draw(1); return; } R[i] = 1; i++; draw(1); }; $('no2').onclick = function () { R[i] = 0; i++; draw(1); };
+  $('bk').onclick = function () { if (i) { i--; draw(1); } }; draw(0);
+})();
+</script></body></html>
