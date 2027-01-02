@@ -162,7 +162,9 @@ fs.writeFileSync(path.join(__dirname, 'host.html'), host);
 /* live/pick.html ＝ 老師練習用：跟正式的大螢幕同一份設定頁，不用密碼、不連雲端、按了不會影響學生（live/_vz_try.js）*/
 { const one = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('pick.html：找不到要換的地方 ' + a.slice(0, 40)); return s.replace(a, () => b); };
   let pk = one(host, '<script src="../score/url.js"></script><script src="fb.js"></script>', '<script>window.PICK=1;</script>');
-  pk = one(pk, '</body></html>', '<script>' + R('_vz_try.js') + '</script></body></html>');
+  /* 2027-01-02 預覽：全部任務的設定頁（live/_vy.js、_vy.css）只放進練習頁；老師說「同意」➜ 搬到上面的 host（做法 ＝ live/CLAUDE.md「🧭 全部任務的設定頁」）*/
+  pk = one(pk, '</style></head>', R('_vy.css') + '</style></head>');
+  pk = one(pk, '</body></html>', '<script>' + R('_vy.js') + '</script><script>' + R('_vz_try.js') + '</script></body></html>');
   fs.writeFileSync(path.join(__dirname, 'pick.html'), pk.replace(/<title>[^<]*/, '<title>左右對戰：設定頁（練習用，不影響學生）')); }
 fs.writeFileSync(path.join(__dirname, 'index.html'), require('../lesson/_wrongzoom.js').inject(stu, path.join(__dirname, 'index.html')));   /* 第九十七次：答錯頁〔🔍〕*/
 if (!fs.existsSync(path.join(__dirname, 'fb.js'))) fs.writeFileSync(path.join(__dirname, 'fb.js'), "/* live/fb.js — ⚡ 現場任務的 Firebase Realtime Database 網址（老師照大字版 live/setup.html 做好，把網址交給 Claude 貼在兩個引號中間）\n * 空白 ＝ 現場任務關著。這裡只放網址，沒有密碼、沒有姓名。 */\nwindow.LIVE_DB = '';\n");
