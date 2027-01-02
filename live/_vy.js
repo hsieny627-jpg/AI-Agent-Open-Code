@@ -68,7 +68,7 @@ function vyBig(L){return '<div class="vzg vzg2 vzbig vybig">'+L.join('')+'</div>
 function vyNum(L,at,on,un,best){return '<div class="vzg vzg5 vznum">'+L.map(function(n){return vzCard(at+'="'+n+'" data-vyp="go"',on===n,'<strong>'+n+'</strong>',un,best===n?'建議':'')}).join('')+'</div>'}
 /* ── 幾分鐘：可以選的跟以前一樣；建議 ＝ 以前一打開就選好的那一個 ── */
 function vyDef(){var a=CRS.min,b=CRS.minSet,r;CRS.min=0;r=crMin();CRS.min=a;CRS.minSet=b;return r}
-function vyMinL(){var s=CRS.set,M={snd:[4,6,8,10,12],spl:[3,5,8,10,12],pm:[5,8,10,12],r2s:[5,8,10,12],go:[5,8,10,12,15],h4:[5,8,10,12,15],se:[10,12,15,20],l34:[8,10,12,15],l3b:[8,10,12,15],c25:[8,10,12,15],f2g:[12,15,20,25,30],az:[5,8,10,11,15],lw:[3,5,8,10],la:[3,5,8,10],lf:[3,5,8,10],f2r:[3,5,6,8,10]};return M[s]||null}
+function vyMinL(){var s=CRS.set,M={snd:[4,6,8,10,12],spl:[3,5,8,10,12],pm:[5,8,10,12],r2s:[5,8,10,12],go:[5,8,10,12,15],h4:[5,8,10,12,15],se:[10,12,15,20],l34:[8,10,12,15],l3b:[8,10,12,15],c25:[8,10,12,15],f2g:[12,15,20,25,30],az:[5,8,10,11,15],lw:[3,5,8,10],la:[3,5,8,10],lf:[3,5,8,10]};return M[s]||null}
 function vyAdd(L,n){return L.indexOf(n)>=0?L:L.concat([n]).sort(function(a,b){return a-b})}
 /* ── 〔開始〕那一頁：先幫老師選好的，一格一件事，點了才改 ── */
 function vyOpts(){var s=CRS.set,L=[];if(VY.t==='c')return ['qs','sn'];
@@ -115,7 +115,8 @@ function vyH4(){h4Load();var nx=h4Nx(),g=crGr()||'3',B=function(k,b,s,cl){return
 var VYO={
   min:function(){var d=vyDef(),m=crMin(),L=vyMinL(),q=vzQ('玩幾分鐘？');if(L)return q+vyNum(vyAdd(L,d),'data-crmin',m,'分鐘',d);
     var row=function(t,s,L){return '<div class="vzrow"><em>'+t+'<small>'+s+'</small></em>'+L.map(function(n){return '<button class="vzc vynu'+(m===n?' vzon':'')+'" data-crmin="'+n+'" data-vyp="go"><strong>'+n+'</strong>'+(d===n?'<small>建議</small>':'')+(m===n?'<i class="vzok">✔</i>':'')+'</button>'}).join('')+'</div>'};
-    return q+'<div class="vzrows vymn">'+row('⚡ 快下課','先練最常錯的 3 關',[1,2,3,5,8,10])+row('📝 完整','全部關卡',vyAdd([12,15,20,25,30,40],d>10?d:12))+'</div>'},
+    var r2=CRS.set==='f2r';   /* 上一節的錯題只有 10 題，沒有「3 關／全部關卡」*/
+    return q+'<div class="vzrows vymn">'+row(r2?'10 分鐘以內':'⚡ 快下課',r2?'':'先練最常錯的 3 關',r2?[1,2,3,5,6,8,10]:[1,2,3,5,8,10])+row(r2?'超過 10 分鐘':'📝 完整',r2?'':'全部關卡',vyAdd([12,15,20,25,30,40],d>10?d:12))+'</div>'},
   ses:function(){return vySpk('data-ses',CRS.seS)},
   l3s:function(){return vySpk('data-l3s',CRS.l3s)},
   pk5:function(){return vzQ('要不要加對戰？')+vyBig([vzCard('data-pk5="" data-vyp="go"',!CRS.pk5,'<span class="vzpic"><img src="../icon3d/memo.webp" alt=""></span>','只有答題',''),vzCard('data-pk5="1" data-vyp="go"',!!CRS.pk5,'<span class="vzim vyim" style="background-image:url('+VZT+'me_blade.jpg)"></span>','答題＋3D 對戰','每答 5 題，打一場 30 秒')])+'<p class="vzp">對戰的輸贏不算成績；時間自動多 5 分鐘</p>'},
@@ -195,7 +196,7 @@ function vyHow(){var s=CRS.set,t=VY.t,g4=crGr()==='4',L=[],p=function(x){L.push(
   else if(s==='pm')p('🔀 每一個學生的題目都不一樣。玩完一回可以再玩，到時間為止。');
   else if(!crX())p(CRS.m==='sync'?'👥 全班一起做同一題，老師按〔▶ 下一題〕。':'🙋 每個人照自己的速度，玩老師選的遊戲，一種 '+(g4?10:8)+' 題。');
   else p('📝 全部關卡連著玩；每一次重新抽題，做過的題目先不出。一個人，或兩個人輪流。');
-  if(crX()&&!vyMinL())p('⚡ 選 10 分鐘以內 ＝ 先出這一班最常錯的 3 關。');
+  if(crX()&&!vyMinL()&&s!=='f2r')p('⚡ 選 10 分鐘以內 ＝ 先出這一班最常錯的 3 關。');
   if(crX())p('⏱ 時間到就結束，答了幾題就算幾題。');if(crX()&&s!=='spl'&&s!=='snd')p('🏆 排行榜先比正確率；一樣，再比答對幾題。至少答 5 題才排名次。');return L.join('')}
 /* ── 畫出來。班級、任務、搶答 ＝ #hset；其他 ＝ #hcr（跟以前一樣）── */
 function vyBox(){return /^(cls|home|fd|qr)$/.test(VY.p)||VY.t==='c'&&/^(go|opt)$/.test(VY.p)?'hset':'hcr'}

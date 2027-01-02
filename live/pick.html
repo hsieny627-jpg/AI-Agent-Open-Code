@@ -2116,8 +2116,8 @@ body.lkbon #crgl .awd.st0 .awtop,body.lkbon #hend .awd.st0 .awtop{padding:calc(v
 @media (orientation:portrait){.vyls{display:none}.vyg.vyn6,.vyg.vyn8,.vyg.vyn9,.vyg.vyt{grid-template-columns:repeat(2,calc(var(--u)*36.5));grid-auto-rows:minmax(0,calc(var(--u)*15))}.vyt .vzc.vyc{flex-direction:row;justify-content:flex-start;text-align:left;padding:calc(var(--u)*.7) calc(var(--u)*1)}.vyt .vynm{flex:1;width:auto}#vz .vyt .vypc{height:calc(var(--u)*8.4);min-width:calc(var(--u)*8.4)}.vyt .vypc img{width:calc(var(--u)*6.8);height:calc(var(--u)*6.8)}.vyt .vytx.vyx1 u{font-size:calc(var(--u)*4.4)}
   .vyl3,.vyl3.vyl33,.vyl3.vyl44{grid-template-columns:repeat(2,minmax(0,1fr))}.vyl3.vyfew{grid-template-columns:minmax(0,calc(var(--u)*62))}.vypg-go .vzqr,.vypg-qr .vzqr{max-width:none;width:min(70%,44vh)}.vygq{flex-direction:column}.vygr{width:100%;flex:none}.vytg.vytg5,.vytg.vytg6{grid-template-columns:repeat(3,calc(var(--u)*23))}.vypg-cls .vzrow>em,.vypg-sub .vzrow>em,.vymn .vzrow>em{width:100%}.vych{flex:1 1 0}.vyl4{grid-template-columns:repeat(2,1fr)}#vz .vzov.vyqb{flex-direction:column;justify-content:flex-start;gap:calc(var(--u)*1.6);padding-top:calc(var(--lkh) + 16px)}.vyqq{height:auto;width:min(calc(100vw - 24px),calc(100vh - var(--lkh) - 180px))}.vyqs{flex:none;align-items:center}.vyons{justify-content:center}.vylk{justify-content:center}.vzc.vynu{flex:0 0 calc(var(--u)*11)}.vyqz .vzgp>div{flex-wrap:wrap;justify-content:center}.vyg.vyt.vyn3{grid-template-columns:calc(var(--u)*60)}.vyst{text-align:center}.vyqr .vzq,.vyqr{justify-content:center;text-align:center}}
 /* 找任務小比賽（練習頁才有）*/
-#pkms{position:fixed;left:8px;top:8px;z-index:900;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:14px;background:#fff;color:#14173A;font-size:19px;white-space:nowrap;box-shadow:0 3px 14px rgba(0,0,0,.5);pointer-events:none}#pkms span{font-weight:900;color:#4B3FD0}body.pkmsb #vz .vzti{visibility:hidden;min-width:300px}
-#pkmr{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:rgba(5,6,18,.88);color:#14173A}#pkmr>div{padding:26px 44px 30px;border-radius:26px;background:#fff;text-align:center}#pkmr h2{margin:0 0 12px;font-size:36px}#pkmr p{margin:0 0 22px;font-size:24px}#pkmr .n b{font-size:52px;color:#4B3FD0}#pkmr a,#pkmr button{display:inline-block;padding:14px 34px;border:0;border-radius:18px;background:#FFD43B;color:#1A1300;font-size:26px;font-weight:900;text-decoration:none}
+#pkms,#pkbk{position:fixed;left:8px;top:7px;z-index:900;display:flex;align-items:center;gap:9px;height:46px;padding:0 12px;border-radius:14px;background:#fff;color:#14173A;font-size:16px;line-height:1.25;white-space:nowrap;box-shadow:0 3px 14px rgba(0,0,0,.5)}#pkms{pointer-events:none}#pkms i{font-style:normal;font-size:24px}#pkms u{text-decoration:none}#pkms b{display:block}#pkms span{min-width:50px;text-align:right;font-size:20px;font-weight:900;color:#4B3FD0}#pkbk{font-size:19px;font-weight:900;text-decoration:none}body.pkmsb #vz .vzti{visibility:hidden;min-width:260px}
+#pkmr{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:rgba(5,6,18,.88);color:#14173A}#pkmr>div{padding:26px 44px 30px;border-radius:26px;background:#fff;text-align:center}#pkmr h2{margin:0 0 12px;font-size:36px;color:#14173A}#pkmr p{margin:0 0 22px;font-size:24px}#pkmr .n b{font-size:52px;color:#4B3FD0}#pkmr a,#pkmr button{display:inline-block;padding:14px 34px;border:0;border-radius:18px;background:#FFD43B;color:#1A1300;font-size:26px;font-weight:900;text-decoration:none}
 </style></head><body class="host">
 <script>window.PICK=1;</script><script src="../score/qr.js"></script><script src="../g3mid/fin2enc.js"></script><script src="../g3mid/fin2enc4.js"></script><script src="../g3mid/fin2x3.js"></script><script src="../g3mid/fin2x4.js"></script><script src="../g3mid/f2bank.js"></script><script src="../g3mid/fin2rt.js"></script><script src="../vs/f2vs.js"></script>
 <div id="net" class="net" hidden>📶 網路 不穩：重新 連線 中…（不用 按 任何 東西）</div>
@@ -5190,7 +5190,7 @@ function vyBig(L){return '<div class="vzg vzg2 vzbig vybig">'+L.join('')+'</div>
 function vyNum(L,at,on,un,best){return '<div class="vzg vzg5 vznum">'+L.map(function(n){return vzCard(at+'="'+n+'" data-vyp="go"',on===n,'<strong>'+n+'</strong>',un,best===n?'建議':'')}).join('')+'</div>'}
 /* ── 幾分鐘：可以選的跟以前一樣；建議 ＝ 以前一打開就選好的那一個 ── */
 function vyDef(){var a=CRS.min,b=CRS.minSet,r;CRS.min=0;r=crMin();CRS.min=a;CRS.minSet=b;return r}
-function vyMinL(){var s=CRS.set,M={snd:[4,6,8,10,12],spl:[3,5,8,10,12],pm:[5,8,10,12],r2s:[5,8,10,12],go:[5,8,10,12,15],h4:[5,8,10,12,15],se:[10,12,15,20],l34:[8,10,12,15],l3b:[8,10,12,15],c25:[8,10,12,15],f2g:[12,15,20,25,30],az:[5,8,10,11,15],lw:[3,5,8,10],la:[3,5,8,10],lf:[3,5,8,10],f2r:[3,5,6,8,10]};return M[s]||null}
+function vyMinL(){var s=CRS.set,M={snd:[4,6,8,10,12],spl:[3,5,8,10,12],pm:[5,8,10,12],r2s:[5,8,10,12],go:[5,8,10,12,15],h4:[5,8,10,12,15],se:[10,12,15,20],l34:[8,10,12,15],l3b:[8,10,12,15],c25:[8,10,12,15],f2g:[12,15,20,25,30],az:[5,8,10,11,15],lw:[3,5,8,10],la:[3,5,8,10],lf:[3,5,8,10]};return M[s]||null}
 function vyAdd(L,n){return L.indexOf(n)>=0?L:L.concat([n]).sort(function(a,b){return a-b})}
 /* ── 〔開始〕那一頁：先幫老師選好的，一格一件事，點了才改 ── */
 function vyOpts(){var s=CRS.set,L=[];if(VY.t==='c')return ['qs','sn'];
@@ -5237,7 +5237,8 @@ function vyH4(){h4Load();var nx=h4Nx(),g=crGr()||'3',B=function(k,b,s,cl){return
 var VYO={
   min:function(){var d=vyDef(),m=crMin(),L=vyMinL(),q=vzQ('玩幾分鐘？');if(L)return q+vyNum(vyAdd(L,d),'data-crmin',m,'分鐘',d);
     var row=function(t,s,L){return '<div class="vzrow"><em>'+t+'<small>'+s+'</small></em>'+L.map(function(n){return '<button class="vzc vynu'+(m===n?' vzon':'')+'" data-crmin="'+n+'" data-vyp="go"><strong>'+n+'</strong>'+(d===n?'<small>建議</small>':'')+(m===n?'<i class="vzok">✔</i>':'')+'</button>'}).join('')+'</div>'};
-    return q+'<div class="vzrows vymn">'+row('⚡ 快下課','先練最常錯的 3 關',[1,2,3,5,8,10])+row('📝 完整','全部關卡',vyAdd([12,15,20,25,30,40],d>10?d:12))+'</div>'},
+    var r2=CRS.set==='f2r';   /* 上一節的錯題只有 10 題，沒有「3 關／全部關卡」*/
+    return q+'<div class="vzrows vymn">'+row(r2?'10 分鐘以內':'⚡ 快下課',r2?'':'先練最常錯的 3 關',r2?[1,2,3,5,6,8,10]:[1,2,3,5,8,10])+row(r2?'超過 10 分鐘':'📝 完整',r2?'':'全部關卡',vyAdd([12,15,20,25,30,40],d>10?d:12))+'</div>'},
   ses:function(){return vySpk('data-ses',CRS.seS)},
   l3s:function(){return vySpk('data-l3s',CRS.l3s)},
   pk5:function(){return vzQ('要不要加對戰？')+vyBig([vzCard('data-pk5="" data-vyp="go"',!CRS.pk5,'<span class="vzpic"><img src="../icon3d/memo.webp" alt=""></span>','只有答題',''),vzCard('data-pk5="1" data-vyp="go"',!!CRS.pk5,'<span class="vzim vyim" style="background-image:url('+VZT+'me_blade.jpg)"></span>','答題＋3D 對戰','每答 5 題，打一場 30 秒')])+'<p class="vzp">對戰的輸贏不算成績；時間自動多 5 分鐘</p>'},
@@ -5317,7 +5318,7 @@ function vyHow(){var s=CRS.set,t=VY.t,g4=crGr()==='4',L=[],p=function(x){L.push(
   else if(s==='pm')p('🔀 每一個學生的題目都不一樣。玩完一回可以再玩，到時間為止。');
   else if(!crX())p(CRS.m==='sync'?'👥 全班一起做同一題，老師按〔▶ 下一題〕。':'🙋 每個人照自己的速度，玩老師選的遊戲，一種 '+(g4?10:8)+' 題。');
   else p('📝 全部關卡連著玩；每一次重新抽題，做過的題目先不出。一個人，或兩個人輪流。');
-  if(crX()&&!vyMinL())p('⚡ 選 10 分鐘以內 ＝ 先出這一班最常錯的 3 關。');
+  if(crX()&&!vyMinL()&&s!=='f2r')p('⚡ 選 10 分鐘以內 ＝ 先出這一班最常錯的 3 關。');
   if(crX())p('⏱ 時間到就結束，答了幾題就算幾題。');if(crX()&&s!=='spl'&&s!=='snd')p('🏆 排行榜先比正確率；一樣，再比答對幾題。至少答 5 題才排名次。');return L.join('')}
 /* ── 畫出來。班級、任務、搶答 ＝ #hset；其他 ＝ #hcr（跟以前一樣）── */
 function vyBox(){return /^(cls|home|fd|qr)$/.test(VY.p)||VY.t==='c'&&/^(go|opt)$/.test(VY.p)?'hset':'hcr'}
@@ -5358,7 +5359,7 @@ document.addEventListener('click',function(e){if(!VY.on||!e.target.closest)retur
   vyDraw()});
 document.addEventListener('input',function(e){if(VY.on&&e.target&&e.target.id==='vys'){VY.q=e.target.value;vyDraw()}});
 </script><script>/* live/_vz_try.js — 老師練習用的 live/pick.html 專用：不用密碼、不連雲端、不會影響學生；沒有任何學生的名字，登入的燈是假的
- *   pick.html ＝ ⚔️ 左右對戰的設定頁｜?all=1 ＝ 全部任務的新設定頁（預覽，live/_vy.js）｜?old=1 ＝ 現在上課用的設定頁（給老師比較）｜&ms=1～3 ＝ 找任務小比賽（listen/2027-01-02_SET/；秒數只記在這一台）｜&c=304 ＝ 先選好班級 */
+ *   pick.html ＝ ⚔️ 左右對戰的設定頁｜?all=1 ＝ 全部任務的新設定頁（預覽，live/_vy.js）｜?old=1 ＝ 現在上課用的設定頁（給老師比較）｜&ms=1～3 ＝ 找任務小比賽（listen/2027-01-02_SET/；秒數只記在這一台）｜&c=304 ＝ 先選好班級｜&cmp=1 ＝ 左上角多一顆〔◀ 回比較頁〕 */
 var MSD=[null,{c:'304',t:'期末句型 25 題',ok:function(){return H.cls==='304'&&CRS.set==='se'}},{c:'410',t:'拼音地圖：母音 25 題 ①',ok:function(){return H.cls==='410'&&CRS.set==='pm'&&CRS.pk==='vw1'}},{c:'311',t:'經典搶答，10 題',ok:function(){return H.cls==='311'&&H.game==='classic'&&H.n===10}}];
 (function(){
   var Q=location.search,ALL=/[?&]all=1/.test(Q),OLD=/[?&]old=1/.test(Q),MS=+((/[?&]ms=([1-3])/.exec(Q)||[])[1]||0),C=(/[?&]c=(\d{3})/.exec(Q)||[])[1]||'',
@@ -5374,12 +5375,12 @@ var MSD=[null,{c:'304',t:'期末句型 25 題',ok:function(){return H.cls==='304
     r2mLoad=function(){if(R2MO.c!==H.cls){R2MO.c=H.cls;R2MO.v=''}r2mDraw()};r2mSet=function(m){R2MO.v=String(m);r2mDraw('（練習用，沒有存）')};
     if(ALL){VY.nosv=!!MS;vyOn();VY.p='cls'}
     if(C){H.cls=C;H.g=H.qg=C.charAt(0)==='3'?3:4;CRS.cls=C;if(ALL)VY.p='home'}
-    setDraw();scr('hset');if(MS)msGo();return}
+    setDraw();scr('hset');if(MS)msGo();else if(/[?&]cmp=1/.test(Q)){var bk=document.createElement('a');bk.id='pkbk';bk.href='../listen/2027-01-02_SET/index.html';bk.textContent='◀ 回比較頁';document.body.classList.add('pkmsb');document.body.appendChild(bk)}return}
   /* ── 🎯 找任務小比賽：老師自己比「現在的」和「新的」哪一個快 ── */
   function msGo(){var M=MSD[MS],b=document.createElement('div'),t0=Date.now(),n=0,px=0,pos=new Map(),W=function(){return {s:Math.max(1,Math.round((Date.now()-t0)/1000)),n:n,p:Math.round(px/innerHeight*10)/10}};b.id='pkms';document.body.classList.add('pkmsb');document.body.appendChild(b);
-    var tk=setInterval(function(){b.innerHTML='🎯 <b>'+M.c+' 班</b> '+M.t+'<span>'+W().s+' 秒</span>'},250);
+    var tk=setInterval(function(){b.innerHTML='<i>🎯</i><u><b>'+M.c+' 班</b>'+M.t+'</u><span>'+W().s+' 秒</span>'},250);
     document.addEventListener('click',function(e){if(e.isTrusted!==false||window.__MST)n++},true);
-    document.addEventListener('scroll',function(e){var t=e.target===document?document.scrollingElement:e.target,y=t.scrollTop,o=pos.has(t)?pos.get(t):0;px+=Math.abs(y-o);pos.set(t,y)},true);
+    document.addEventListener('scroll',function(e){var t=e.target===document?document.scrollingElement:e.target,y=t.scrollTop,o=pos.has(t)?pos.get(t):0;if(y>o)px+=y-o;pos.set(t,y)},true);
     msGo.end=function(){var ok=M.ok(),r=W(),o=document.getElementById('pkmr')||document.createElement('div'),K=ALL?'new':'old';o.id='pkmr';if(!ok){o.innerHTML='<div><h2>🔍 這一個不是，再找一次</h2><p>要找的是：<b>'+M.c+' 班</b> '+M.t+'</p><button onclick="this.parentNode.parentNode.remove()">繼續找</button></div>';document.body.appendChild(o);return}
       clearInterval(tk);try{var A=JSON.parse(localStorage.getItem('setcmp')||'{}');A[K]=A[K]||{};A[K][MS]=r;localStorage.setItem('setcmp',JSON.stringify(A))}catch(e){}
       o.innerHTML='<div><h2>🎉 找到了！</h2><p class="n"><b>'+r.s+'</b> 秒　<b>'+r.n+'</b> 下　往下捲 <b>'+r.p+'</b> 個畫面</p><a href="../listen/2027-01-02_SET/index.html#ms">➜ 回去比較</a></div>';document.body.appendChild(o)}}
