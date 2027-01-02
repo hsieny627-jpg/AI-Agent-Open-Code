@@ -18,7 +18,7 @@ if 'turn' in sys.argv:
         fr=[]; i=0
         while os.path.exists(S+'shot/tn/%s_%d_w.png'%(w,i)): fr.append(rgba(S+'shot/tn/%s_%d'%(w,i),.5)); i+=1
         if len(fr)<36: print(w,'還沒有',len(fr)); continue
-        h,wd=fr[0].shape[:2]; sh=np.zeros((h*4,wd*9,4),np.uint8)
+        fr=[np.pad(f,((0,0),((300-f.shape[1])//2,)*2,(0,0))) if f.shape[1]<300 else f for f in fr]; h,wd=fr[0].shape[:2]; sh=np.zeros((h*4,wd*9,4),np.uint8)
         for j,f in enumerate(fr): sh[(j//9)*h:(j//9+1)*h,(j%9)*wd:(j%9+1)*wd]=f
         cv2.imwrite(O+w+'t.webp',sh,[cv2.IMWRITE_WEBP_QUALITY,74]); print(w,sh.shape,os.path.getsize(O+w+'t.webp')//1024,'KB')
 if 'face' in sys.argv:

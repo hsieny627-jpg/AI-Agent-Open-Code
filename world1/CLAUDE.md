@@ -120,6 +120,23 @@
 3. 動作：`python world1/_motion.py BVH資料夾` ➜ `h/mo.bin`。自己設計的招（天頂劈 s1、一閃 s3、昇龍斬 s4）寫在 `_motion.py` 的 `keys([(時間, 姿勢, 快慢)…])`，`bR` ＝ 劍指哪裡。
 4. `listen/2026-12-25_W1/dev.html` 的 `shot({…})` 拍每一個動作；`window.ok && window.ok2 && E3.pend() === 0` 才可以拍。
 
+### 八方向圖怎麼做成主角（2027-01-02；六位新主角 b26～b31；老師訊息 189、190-1；**預覽中，老師說「同意」才換進遊戲**）
+| 代號 | 誰（名字是 AI 取的） | 從哪裡來 |
+|---|---|---|
+| `b26` | Ice 冰：男騎士，藍外套、深藍短髮 | 老師 01/01 上傳的八方向圖 |
+| `b27` | Star 星星：齒輪女戰士，白外套、淡紫馬尾 | 老師 01/01 上傳的八方向圖 |
+| `b30`、`b28` | Wind 風（綠外套、金髮）、Fire 火（紅外套、銀髮） | 同一張男騎士圖，**AI 換顏色**（臉一樣） |
+| `b29`、`b31` | Sun 太陽（黑外套、紅髮）、Moon 月亮（紫外套、深紫髮） | 同一張女戰士圖，**AI 換顏色**（臉一樣） |
+
+老師再給右邊兩位的新圖（提示詞在 `vs/2027-01-01_下一步_設計總表.md` 八）➜ 照下面重做，換掉換顏色的那幾位。
+1. 工具都在 `world1/_hero8/`（工作資料夾放在 repo 外面：`HR=資料夾/`；Python 套件 numpy opencv scipy numba onnxruntime xatlas fast_simplification）。去背好的 8 張圖 ＝ `_hero8/v/`（0 正面、1 前斜、2 側、3 後斜、4 背面、5 後斜、6 側、7 前斜）。
+2. `mat.py` 去背 ➜ `srx.py` 放大變清楚 ➜ `calib.py`、`hcal.py` 算相機（已經算好：`boy_cam.json girl_cam.json boy_hcam.npz girl_hcam.npz`）➜ 換了新的圖，要重畫頭跟領子的分界線 `line_boy.py`、`line_girl.py`。
+3. `recolor.py` 換顏色（在 8 張圖上換，不會換到臉、眼睛）➜ `build.py boy b26 輸出/ 1.86`、`girl b27 輸出/ 1.80`、`PIC=r boy b28`、`PIC=r girl b29`、`PIC=g boy b30`、`PIC=p girl b31`（一位約 45 秒）➜ `b29` 多跑一次 `skinfix.py`。形狀 ＝ 從 8 個輪廓自己算出來的，不是別人的 3D 產生器。
+4. 劍 ＝ 一人一種顏色：`swcol.py`（`h/sw24_gc sw24_rc sw25_pc sw25_vc sw25_yc .webp`；`W.prop('sw24_r')` ＝ 同一把劍換顏色的圖）。
+5. 照片：`card.js`（任何姿勢、透明背景）➜ `cards3.sh`（選主角的卡片 `k.webp`）、`turn2.sh`（轉一圈 36 張）➜ `compose.py`（`card turn face`：卡片、轉一圈 `listen/2027-01-02_HERO/turn/`、頭像 `p.webp`）；近照 `near.sh`、四位一起 `four.sh`。
+6. 新主角的檔頭有 `soft:1` ➜ `rig.js` 的光柔一點、`vs/a3/me.js` 從骨頭讀身材；舊主角（b24、b25）一個數字都沒變。
+7. 順便修好：舊女主角的金色光劍 `sw25.bin` 旁邊，有一小塊金色碎片浮在空中 ➜ 拿掉（`swfix.py`）。
+
 ### 素材從哪裡來（網站是公開的，一定要合法）
 | 素材 | 授權 |
 |---|---|
@@ -127,6 +144,7 @@
 | 脖子、手 | VRoid 官方公開樣品，**CC0**（https://opengameart.org/content/vroid-studio-cc0-models ）|
 | 真人動作 | **Open Motion Project by ACCAD/The Ohio State University，CC BY 3.0（一定要署名）** https://accad.osu.edu/research/motion-lab/mocap-system-and-data |
 | 圖片放大 | Real-ESRGAN（BSD-3）|
+| 六位新主角（2027-01-02） | 圖 ＝ 老師給的八方向圖；去背 ＝ BiRefNet_lite（MIT，https://huggingface.co/ZhengPeng7/BiRefNet_lite ）；放大 ＝ Swin2SR（Apache 2.0，https://huggingface.co/caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr ）；3D 形狀 ＝ 自己的程式從 8 個輪廓算的；手 ＝ 上面那一種 CC0。圖片只在自己的電腦處理，沒有傳到別的網站 |
 | 石頭、草的照片材質 | Poly Haven（CC0）|
 
 ## 戰士位階、升階典禮、⚡ 用完、規則動畫（2026-12-27，老師訊息 68、69、72、89～91；試玩頁 12/27 07:42 上線，main `b1a6d5f9`；**老師說「同意」才接到學生的網頁**）
