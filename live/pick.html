@@ -661,7 +661,7 @@ body.host #hlob .lobr{padding-top:62px}   /* 右上角〔🏠 總首頁〕〔老
 .crrun{position:absolute;top:50%;transform:translate(-50%,-50%);transition:left 1s cubic-bezier(.4,1.3,.5,1);width:2.3em;height:2.3em;display:flex;align-items:center;justify-content:center;animation:crRun .5s ease-in-out infinite alternate;z-index:2}
 .crrun .crhim{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.5)}
 @keyframes crRun{to{transform:translate(-50%,-62%)}}
-.crcw{position:absolute;top:-.95em;left:50%;transform:translateX(-50%);font-size:.9em;animation:crCw 1s ease-in-out infinite alternate}@keyframes crCw{to{transform:translateX(-50%) translateY(-4px) rotate(8deg)}}
+.crrun .noh{width:auto;height:auto;padding:0 .12em;font-size:1.5em;line-height:1.3;border-width:2px;border-radius:8px}.crcw{position:absolute;top:-.95em;left:50%;transform:translateX(-50%);font-size:.9em;animation:crCw 1s ease-in-out infinite alternate}@keyframes crCw{to{transform:translateX(-50%) translateY(-4px) rotate(8deg)}}
 .crfl{position:absolute;right:100%;top:50%;transform:translateY(-50%) scaleX(-1);font-style:normal;font-size:.95em;animation:crFl .3s ease-in-out infinite alternate}@keyframes crFl{to{opacity:.55;transform:translateY(-50%) scaleX(-1) scale(1.25)}}
 .crfin{position:absolute;right:-.3em;top:50%;transform:translateY(-50%);font-size:1.1em}
 .crlr.up{animation:crUp .9s,crShk .5s}@keyframes crShk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -1021,7 +1021,7 @@ button.allgo{animation:allgo .9s ease-in-out 6;box-shadow:0 0 0 6px #FFD54A,0 0 
 #hcrr .crj{min-width:42px;height:34px;padding:0 8px;font-size:20px;border-width:2px;border-radius:10px}
 #hcrr .crcls{margin:2px 0}#hcrr .crcls .cat{font-size:17px}
 #hcrr .vsw2{grid-template-columns:6fr 4fr;gap:10px;padding-right:122px}#hcrr .vsh{font-size:20px;margin:0 0 2px;white-space:nowrap}#hcrr .vsh .pgq{margin-left:4px}#hcrr .vsh .pgq{min-height:0;line-height:1.5}
-#hcrr .crlbw{height:420px;margin:4px 0}#hcrr .crlbe{font-size:22px;padding-top:26px}#hcrr .vsw2 .crlr{font-size:18px;gap:8px;padding:0 10px;border-width:2px;border-radius:11px}
+#hcrr .crlbw{height:420px;margin:4px 0}#hcrr .crlbe{font-size:22px;padding-top:26px}#hcrr .vsw2 .crlr{font-size:18px;gap:8px;padding:0 10px;border-width:2px;border-radius:11px}#hcrr .vsw2 .crrun{width:1.75em;height:1.75em}#hcrr .vsw2 .crrun .crhim{box-shadow:0 0 0 1px #fff}#hcrr .vsw2 .crcw{font-size:.7em;top:-.75em}#hcrr .vsw2 .crveh{font-size:.9em;bottom:-.15em}#hcrr .vsw2 .crsh{display:none}#hcrr .vsw2 .crrun .noh{font-size:1.3em;line-height:1.3;height:auto;width:auto}
 #hcrr .hbar{flex-wrap:nowrap;gap:6px;padding:4px 246px 4px 8px;justify-content:flex-start}#hcrr .hbar button,#hcrr .hbar .ghost,#hcrr .hbar .big{min-height:40px;font-size:17px;padding:2px 9px;border-radius:11px}#hcrr .hbar .crlf{font-size:17px}
 .sqrc.hq2{right:5px;bottom:5px;padding:4px;gap:1px}body[data-scr] .sqrc.hq2 .qrb{width:98px;height:98px;padding:3px}.sqrc.hq2 span{font-size:14px}.sqrc.hq2::after{font-size:13px}.hq2 .qrcp{min-height:32px;margin:2px auto 0;padding:1px 6px;font-size:14px;border-width:2px;border-radius:9px}
 }
@@ -4159,7 +4159,7 @@ function crCls(L){var e=$('#crcls'),c=CRS.cfg;if(!e||!c)return;L=L||crRows();var
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#crsimp')){CRS.simp=!CRS.simp;try{localStorage.setItem('cr_simp',CRS.simp?'1':'0')}catch(x){}var h=$('#hcrr');if(h)h.classList.toggle('simp',CRS.simp);t.closest('#crsimp').textContent=CRS.simp?'🎨 完整版':'🧹 簡潔版'}
   if(t.closest('#vsca')){var c=CRS.cfg||CRS.lastX;caCer(crTK(c),crTN(c),function(){var g=$('#vsgrow');if(g){try{GROW.stop(g)}catch(x){}g.remove()}crEnd()})}});
 try{CRS.simp=localStorage.getItem('cr_simp')==='1'}catch(e){}
-function crUp(){var c=CRS.cfg;if(!c||c.fin)return;c.fin=1;clearInterval(CRS.tk);crLk(c.t);if(f2C(c))LDB.del('rooms/'+H.code+'/k2');/* 第一百四十三次：時間 到 ＝ 平板 都 鎖 了，期末〔新版〕鑰匙 也 收回 */LKB.up(c);if(c.set==='vs'||c.set==='f2g'){crFb(c);return}   /* 結束以後有 15 秒問卷的任務：左右對戰（vs/_vs.js FS）、3D 闖關 25 題（fbq/tab.js） */
+function crUp(){var c=CRS.cfg;if(!c||c.fin)return;c.fin=1;clearInterval(CRS.tk);crLk(c.t);if(f2C(c))LDB.del('rooms/'+H.code+'/k2');/* 第一百四十三次：時間 到 ＝ 平板 都 鎖 了，期末〔新版〕鑰匙 也 收回 */LKB.up(c);if(c.set==='vs'||c.set==='f2g'||c.pk5){crFb(c);return}   /* 結束以後有 15 秒問卷的任務：左右對戰（vs/_vs.js FS）、3D 闖關 25 題、每答 5 題 PK 一場（fbq/tab.js） */
   var o=$('#hcrr .in'),n=6;o.innerHTML='<div class="crup0"><div class="cru1">⏰</div><div class="cru2">時間 到！</div><div class="cru3">📝 收 成績 中… <b id="crun">'+n+'</b></div></div>';
   var tm=setInterval(function(){n--;var e=$('#crun');if(e)e.textContent=n;if(n<=0){clearInterval(tm);if(c.set==='snd')sndDone();else if(typeof waGate==='function')waGate(crShowX);else crShowX()}},1000)}
 /* 💬 問卷 15 秒（老師 2026-12-31 訊息 175）：時間到 ➜ 全班平板同時出現問卷（先演 8.6 秒動畫：星星越多 ＝ 分數越高 ➜ 怎麼填；大螢幕同時演一樣的階梯）➜ 15 秒到、全班都寫完、或老師按〔⏹ 停止問卷〕➜ 寫 cr.fbx ➜ 全班同時上鎖 ➜ 自動進入錯題分析。

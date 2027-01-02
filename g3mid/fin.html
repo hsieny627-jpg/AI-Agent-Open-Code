@@ -5233,7 +5233,7 @@ function hudX(){$('#gnm').textContent='第 '+(R.lv+1)+' 關 · '+G.ic+' '+G.nm;s
    大廳〔▶ 繼續 25 題 挑戰〕＝ 從 下一題 接著 做（分數、答對 幾題 接著 算），做完 才 送 成績；〔🔄 重新 開始〕＝ 丟掉 存 的。
    3-(2)：這一位 做過 的 題目（g3m_seen_5碼）先 不出，全部 做過 才 重新 洗 */
 function xKey(n){return 'g3m_xs'+n+XS()+'_'+((typeof SCID!=='undefined'&&SCID)||'0')}
-function xSave(){if(!R||!R.x||R.crs||DUO)return;try{ls(xKey(R.x),JSON.stringify({rn:R.rn,rt:R.rt,pv:R.pv,pu:R.pu,x:R.x,qi:R.qs.map(function(q){return XA().indexOf(q)}),lvOf:R.lvOf,cnt:R.cnt,nsim:R.nsim,score:R.score,res:R.res,wrong:R.wrong,Q:R.Q,t0:R.t0,t:Date.now()}))}catch(e){}}
+function xSave(){if(!R||!R.x||R.crs||DUO)return;try{ls(xKey(R.x),JSON.stringify({rn:R.rn,rt:R.rt,pv:R.pv,pu:R.pu,x:R.x,qi:R.qs.map(function(q){return XA().indexOf(q)}),lvOf:R.lvOf,cnt:R.cnt,nsim:R.nsim,score:R.score,res:R.res,wrong:R.wrong,Q:R.Q,t0:R.t0,t:Date.now(),ct:CR&&CR.t||0,lo:R.bk==='N'&&LVS?LVS.map(function(s){for(var k in NL)if(NL[k]===s)return k;return ''}):0}))}catch(e){}}
 function xLoad(n){try{var v=JSON.parse(ls(xKey(n))||'null');if(!v||v.x!==n||!v.Q||v.Q.length>=v.qi.length||Date.now()-v.t>14*864e5||v.qi.some(function(i){return i<0||!XA()[i]}))return null;return v}catch(e){return null}}
 /* 2026-11-03 第四十二次 第 5 點（老師 選「長 的 任務 換 平板 也 可以」）：這台 平板 沒有 存 ＝ 問 伺服器 有沒有 做到 一半 的 進度 ➜ 有 ＝ 存 到 這台、按鈕 變〔▶ 繼續〕*/
 /* 2026-11-10 第四十六次（老師：400 課後班 要 做 成長測驗）：四年級 的 班 從 ⚡ 現場任務 進來（?live=04xx）＝ 這一頁 當 四年級（SCG 4），成績 g4gm_g3m-g25（伺服器：題組 年級 ＝ 登入 年級）*/
@@ -5963,9 +5963,9 @@ if(SHM){document.addEventListener(window.PointerEvent?'pointerdown':'touchstart'
 /* ⚡ 現場任務：老師在大螢幕選〔⚔️ 每 5 題 PK 一場：開〕（cfg.pk5）➜ 平板才下載 3D；沒選 ＝ 跟以前一樣 */
 /* 🎮 f2g ＝「一個畫面」的 3D 闖關（_x25.js；老師 2027-01-01 訊息 198 第 ② 件）：題庫另外一份 fin2x3.js，開這個任務才下載 */
 function x5Need(cb){if(window.X25){if(cb)cb(1);return}var s=document.createElement('script');s.src='x25.js';s.onload=function(){if(cb)cb(1)};s.onerror=function(){if(cb)cb(0)};document.head.appendChild(s)}
-function pkLive(v){if(window.F2T)return;if(v&&v.set==='f2g'){SHM=5;x5Need(function(ok){if(ok)X25.need(function(){})});x5Fb();return}if(v&&v.pk5&&/^f2[a-e]$/.test(v.set||'')){SHM=4;if(!pkLive.o){pkLive.o=1;var s=document.createElement('script');s.src='../vs/a3one.js';s.onload=function(){try{A3ONE.load()}catch(e){}};document.head.appendChild(s)}}else SHM=0}
+function pkLive(v){if(window.F2T)return;if(v&&v.set==='f2g'){SHM=5;x5Need(function(ok){if(ok)X25.need(function(){})});x5Fb('one_f2');return}if(v&&v.pk5&&/^f2[a-e]$/.test(v.set||'')){SHM=4;x5Fb('one_25');if(!pkLive.o){pkLive.o=1;var s=document.createElement('script');s.src='../vs/a3one.js';s.onload=function(){try{A3ONE.load()}catch(e){}};document.head.appendChild(s)}}else SHM=0}
 /* 💬 3D 闖關結束以後的 15 秒問卷（老師永久規定：每一次遊戲結束都有問卷；共用 fbq/tab.js） */
-function x5Fb(){if(x5Fb.o)return;x5Fb.o=1;var s=document.createElement('script');s.src='../fbq/tab.js';s.onload=function(){FBTAB.on({list:['one_f2'],base:'../'})};s.onerror=function(){x5Fb.o=0};document.head.appendChild(s)}
+function x5Fb(k){x5Fb.k=k;var go=function(){FBTAB.on({list:[x5Fb.k],base:'../'})};if(window.FBTAB){go();return}if(x5Fb.o)return;x5Fb.o=1;var s=document.createElement('script');s.src='../fbq/tab.js';s.onload=go;s.onerror=function(){x5Fb.o=0};document.head.appendChild(s)}
 function shOn(){return !!(SHM&&window.F2SH&&F2SH.on())}
 function shOff(){if(shOn())F2SH.stop();if(window.A3ONE)A3ONE.stop()}
 /* ⚔️ 丁 3D 對戰（老師 2026-12-29 訊息 135；12/28 訊息 131：「學生必須答完 5 題，才能進入 PK 戰鬥的遊戲畫面。」）：每答完 5 題 ➜ 用剛剛那 5 題的句子 PK 一場（vs/a3one.js，7 種手勢輪流）➜ 再答 5 題。輸贏不算成績；跑不動 ➜ 直接下一題 */
@@ -6007,14 +6007,18 @@ function startNX(th,CAP){var all=Object.keys(NL),out,ord=all,n;XBK='N';
   n=+(ls(nK('n'))||0);var g=nGroup(out,ord),N2=g.qs.length;R={x:N2,bk:'N',pt:100/N2,i:-1,qs:g.qs,lvOf:g.lv,cnt:g.cnt,nsim:g.cnt.map(function(){return 0}),k:-1,lv:-1,gk:-1,score:0,streak:0,res:[],wrong:[],Q:[],t0:Date.now(),qk:0,rn:Math.max(2,n+1),nosend:!!window.F2T,nx:th==='r'?'r':'q',nend:n?0:1};
   nGo(th==='r'?'🔁 上一節的錯題：'+N2+' 題':'⚡ 快速複習：'+N2+' 題（先練最常錯的）')}
 function nGo(msg){if(XQUIET)return;if(SHM&&window.F2SH)F2SH.start(SHM,'../');if(SHM===4&&window.A3ONE)A3ONE.load();document.body.classList.add('ing');$('#lobby').hidden=true;$('#endv').hidden=true;$('#game').hidden=false;$('#sc').textContent='0';$('#cmb').className='cmb';$('#cmb').textContent='';$('#stage').innerHTML='';
-  if(msg){var b=H('div','xoff',msg);b.style.cssText='position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:60;font-size:clamp(26px,4vh,40px);background:#3B1D7A;color:#fff;padding:18px 30px;border-radius:20px';document.body.appendChild(b);setTimeout(function(){b.remove();next()},2200);return}
+  if(msg){var b=H('div','xoff',msg);b.style.cssText='position:fixed;left:50%;top:40%;transform:translateX(-50%);width:max-content;max-width:92vw;box-sizing:border-box;z-index:60;font-size:clamp(26px,4vh,40px);background:#3B1D7A;color:#fff;padding:18px 30px;border-radius:20px';document.body.appendChild(b);setTimeout(function(){b.remove();next()},2200);return}
   next()}
+/* 🔁 2027-01-02：3D 闖關做到一半，平板當掉、重新整理 ➜ 按〔開始〕從下一題接著做（同一位、老師同一場；每答一題 xSave 就存在這台平板，做完、老師結束就刪掉）。同一個編號 R.pu ＝ 老師那裡還是同一筆成績 */
+function nBack(){if(!CR||!CR.t||window.F2T)return null;for(var n=25,v;n>0;n--){v=xLoad(n);if(v&&v.ct===CR.t&&v.lo&&v.lo.every(function(s){return NL[s]})&&v.Q.length)return v}return null}
+function nRes(v){var n=v.Q.length,ok=0;v.Q.forEach(function(x){if(x[0])ok++});LVS=v.lo.map(function(s){return NL[s]});R={x:v.x,bk:'N',pt:100/v.qi.length,i:-1,qs:v.qi.map(function(i){return NB.Q[i]}),lvOf:v.lvOf,cnt:v.cnt,nsim:v.nsim,k:n-1,lv:-1,gk:-1,score:v.score,streak:0,res:v.res,wrong:v.wrong||[],Q:v.Q,t0:v.t0,pu:v.pu,qk:0,rn:v.rn,nosend:false};
+  CR.pn=CR.pn||{};CR.pn[SCID]={n:n,ok:ok};xPub();nGo('▶ 從第 '+(n+1)+' 題接著做')}
 function startN(th){if(typeof SCON!=='undefined'&&SCON&&!SCID&&!window.F2T){scLogin(function(){SCH.close();scBar();startN(th)});return}
   if(NB&&f2Path()&&F2PL!==f2Me()){$('#xrow').innerHTML='<div class="xoff">⏳ 找 上次 的 錯題…</div>';f2Pull(function(){startN(th)});return}
   if(NB&&(th==='r'||f2Qk())){startNX(th||NTH,th==='r'?10:f2Qk());return}
   if(!NB){$('#xrow').innerHTML='<div class="xoff">🔑 題目 還沒 準備 好，請 等 老師</div>';return}
   if(NB.x&&!window.X25){$('#xrow').innerHTML='<div class="xoff">⏳ 準備 遊戲 中…</div>';x5Need(function(ok){if(ok)startN(th);else $('#xrow').innerHTML='<div class="xoff">📶 網路 慢：請 重新 整理 一次</div>'});return}
-  NTH=th||NTH;XBK='N';var done=+(ls(nK('n'))||0),rn=done+1,wr=nJ('w',[]),secs=NSEC[NTH]||NSEC.a,qs=[],lv=[],cnt=[];LVS=secs.map(function(s){return NL[s[0]]});
+  NTH=th||NTH;XBK='N';if(NB.x){var v9=nBack();if(v9){nRes(v9);return}}var done=+(ls(nK('n'))||0),rn=done+1,wr=nJ('w',[]),secs=NSEC[NTH]||NSEC.a,qs=[],lv=[],cnt=[];LVS=secs.map(function(s){return NL[s[0]]});
   var byId={};NB.Q.forEach(function(q){byId[q.id]=q});
   if(rn===1){secs.forEach(function(s,i){var P=nPick(s[0],s[1]),c=0;P.forEach(function(q){for(var z=0;z<nW(q);z++){qs.push(q);lv.push(i);c++}});cnt.push(c)})}
   else{var pick={},want=secs.map(function(){return []});
